@@ -762,7 +762,7 @@ class _BatchReader:
                     "BATCH_BLOB_BINDING_INVALID")
             if digest not in self.seen:
                 self.total += size
-                require(self.total <= 12 * 1024**3 + 192 * 1024**2, "BATCH_CAS_INPUT_LIMIT")
+                require(self.total <= 12 * 1024**3 + 640 * 1024**2, "BATCH_CAS_INPUT_LIMIT")
                 self.seen[digest] = (size, git_sha.hexdigest())
             if git_kind is not None:
                 raw = b''.join(chunks)

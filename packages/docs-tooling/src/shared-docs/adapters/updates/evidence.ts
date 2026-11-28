@@ -397,7 +397,9 @@ async function reserveBatchBlob(store: EvidenceStore, bytes: Uint8Array) {
     if (state.seen.get(digest) !== bytes.length) throw Error('BATCH_CAS_BINDING_INVALID')
     return
   }
-  const cap = state.category === 'page' ? Math.min(state.pages * 128 * MiB, 12 * GiB) : state.category === 'qualifier' ? 128 * MiB : 64 * MiB
+  // Discovery evidence and per-edge closure obligations across all registered pages
+  // share the 'other' CAS bucket; keep a bounded 512 MiB ceiling matching prepare.py.
+  const cap = state.category === 'page' ? Math.min(state.pages * 128 * MiB, 12 * GiB) : state.category === 'qualifier' ? 128 * MiB : 512 * MiB
   if (state.totals[state.category] + bytes.length > cap) throw Error('BATCH_CAS_TOTAL_LIMIT')
   // CAS has its own ceiling, independent of the transient ceiling.
   const fs = await statfs(store.root, {bigint: true})
