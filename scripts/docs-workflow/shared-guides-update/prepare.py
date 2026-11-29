@@ -2287,9 +2287,9 @@ def batch_archive_admission(members):
     total = 0
     for name, raw in members:
         batch_path(name)
-        require(len(raw) <= 1024**2, 'BATCH_ARCHIVE_ENTRY_LIMIT')
+        require(len(raw) <= 16 * 1024**2, 'BATCH_ARCHIVE_ENTRY_LIMIT')
         total += len(raw)
-        require(total <= 16 * 1024**2, 'BATCH_ARCHIVE_EXPANDED_LIMIT')
+        require(total <= 64 * 1024**2, 'BATCH_ARCHIVE_EXPANDED_LIMIT')
     return total
 
 

@@ -141,7 +141,7 @@ export async function authenticateBatchPrepare(contract, transport, ctx) {
   need(accepted !== ctx.run && ctx.attempt === 1 && ctx.event === 'workflow_dispatch' && oid(ctx.master),
     'Invalid batch acceptance context')
   const name = 'shared-guides-batch-handoff-' + accepted + '-1'
-  const limit = 2 * 1024 * 1024
+  const limit = 32 * 1024 * 1024
 
   async function get(suffix, maximum = limit, zip = false) {
     const response = await transport({method:'GET',path:'/repos/' + repo + suffix,maximum,signal:AbortSignal.timeout(30000)})
