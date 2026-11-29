@@ -1,6 +1,6 @@
 # guides Canonical Link Audit
 
-Generated: 2026-11-29T03:06:29.025Z
+Generated: 2026-11-29T13:29:19.160Z
 Target: (not specified)
 Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 
