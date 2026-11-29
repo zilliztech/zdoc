@@ -132,7 +132,7 @@ it('authenticates a scheduled producer definition with its matching schedule eve
 })
 it.each([true,false])('parses synthetic deflate ZIP with descriptor=%s using central and actual CRC/size',descriptor=>{const archive=zip({'provenance.json':Buffer.from('{}')},descriptor);expect(Buffer.from(parseRemoteZip(archive).get('provenance.json')!).toString()).toBe('{}')})
 it('decodes the bounded single batch handoff without widening the ordinary ZIP contract', () => {
-  const payload = Buffer.alloc(2 * 1024 ** 2, 'x')
+  const payload = Buffer.alloc(32 * 1024 ** 2, 'x')
   const archive = zip({'handoff.json': payload})
   expect(() => parseRemoteZip(archive)).toThrow('ZIP_UNSUPPORTED')
   const extracted = parseBatchHandoffZip(archive).get('handoff.json')!

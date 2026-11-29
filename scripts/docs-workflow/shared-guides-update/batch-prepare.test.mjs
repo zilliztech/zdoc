@@ -235,7 +235,7 @@ test('rejects replay, mismatched measured data, CAS aliases, and tampering befor
   fail(ready, /BATCH_PREPARE_INDEX/, {...ctx, master: producer})
   fail({...ready, handoff: {...reference, path: 'blobs/../../escape'}}, /BATCH_PREPARE_REFERENCE/)
   fail({...ready, handoff: {...reference, bytes: reference.bytes + 1}}, /BATCH_PREPARE_BLOB_IDENTITY/)
-  fail({...ready, handoff: {...reference, bytes: 2 * 1024 ** 2 + 1}}, /BATCH_PREPARE_REFERENCE/)
+  fail({...ready, handoff: {...reference, bytes: 32 * 1024 ** 2 + 1}}, /BATCH_PREPARE_REFERENCE/)
   const substitutions = [
     [value => { value.manifest.collection.origin = {kind: 'replay'} }, /BATCH_PREPARE_HANDOFF/],
     [value => { value.manifest.collection.indexDigest = 'c'.repeat(64) }, /BATCH_PREPARE_HANDOFF/],

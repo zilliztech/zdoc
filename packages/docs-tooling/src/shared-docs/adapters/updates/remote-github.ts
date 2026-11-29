@@ -102,7 +102,7 @@ export function parseFetchSelectionZip(input: Uint8Array): Uint8Array {
 
 /** A compact handoff is one bounded JSON member, separate from v1 archives. */
 export function parseBatchHandoffZip(input: Uint8Array): ReadonlyMap<string, Uint8Array> {
-  const handoffLimit = 2 * 1024 ** 2
+  const handoffLimit = 32 * 1024 ** 2
   return parseZip(input, handoffLimit, 1, handoffLimit, 'handoff.json')
 }
 
@@ -137,7 +137,7 @@ function parseZip(input: Uint8Array, archiveLimit: number, memberLimit: number, 
     } else if(!same(localValues,actual))fail('ZIP_LOCAL')
     if(ranges.some(range=>local<range.end&&rangeEnd>range.start))fail('ZIP_OVERLAP')
     ranges.push({start:local,end:rangeEnd})
-    expanded+=size;if(expanded>IO.expandedBytes)fail('ZIP_LIMIT')
+    expanded+=size;if(expanded>Math.max(IO.expandedBytes,entryLimit))fail('ZIP_LIMIT')
     const inflated=method===8?(inflateRawSync(bytes.subarray(start,stop),{maxOutputLength:entryLimit,info:true}) as unknown as {buffer:Buffer;engine:{bytesWritten:number}}):null
     if(inflated&&inflated.engine.bytesWritten!==compressed)fail('ZIP_COMPRESSED_TRAILING')
     const data=inflated?inflated.buffer:bytes.subarray(start,stop)

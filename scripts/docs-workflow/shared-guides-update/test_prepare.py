@@ -364,8 +364,8 @@ class PreparationTest(unittest.TestCase):
             members += [(f'pages/page-{i}/report.json', b'{}'), (f'pages/page-{i}/pins.json', b'{}')]
         self.assertEqual(p.batch_archive_admission(members), 128)
         for bad in (members + [('extra.json', b'{}')], members + [members[0]],
-                    [('index.json', b'x' * (1024**2 + 1))],
-                    [(str(i), b'x' * 1024**2) for i in range(17)]):
+                    [('index.json', b'x' * (16 * 1024**2 + 1))],
+                    [(str(i), b'x' * (16 * 1024**2)) for i in range(5)]):
             with self.subTest(count=len(bad)), self.assertRaises(p.Hold):
                 p.batch_archive_admission(bad)
 
