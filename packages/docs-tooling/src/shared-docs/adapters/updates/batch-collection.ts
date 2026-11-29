@@ -1046,6 +1046,13 @@ async function buildCompletedCandidate(qualified: Extract<BatchQualifiedCollecti
   return {...prepared, checkPaths}
 }
 
+function boundedBatchWorkerReason(message: string, fallback: string): string {
+  if (/^[A-Z][A-Z0-9_]*$/.test(message)) return message
+  if (message === 'Guides worker timeout') return 'BATCH_QUALIFICATION_TIMEOUT'
+  const match = /^Guides worker failed: (BATCH_[A-Z0-9_]{1,64})$/.exec(message.trim())
+  return match ? match[1] : fallback
+}
+
 async function qualifyMaterialTicket(ticket: BatchMaterialClosureTicket, kind: BatchOrigin['kind'], publish = false, preparation?: CandidatePreparation): Promise<BatchQualifiedCollection> {
   const map = kind === 'observed' ? observedMaterialClosures : replayMaterialClosures, sealed = map.get(ticket)
   // Retire synchronously before lease reads/capture/launch. Failure never permits retry.
@@ -1083,7 +1090,7 @@ async function qualifyMaterialTicket(ticket: BatchMaterialClosureTicket, kind: B
     return await qualifier.qualify()
   } catch (error) {
     const message = error instanceof Error ? error.message : ''
-    return {status: 'held', reasons: [/^[A-Z][A-Z0-9_]*$/.test(message) ? message : 'BATCH_QUALIFICATION_FAILED']}
+    return {status: 'held', reasons: [boundedBatchWorkerReason(message, 'BATCH_QUALIFICATION_FAILED')]}
   } finally {if (operation) operation.active = false}
 }
 /** Internal fixed coordinator consumers. Public Task 4 entry never exposes a ticket. */
@@ -1484,7 +1491,7 @@ async function collectCompleteBatch(options: Readonly<{sourceRepository: string;
       return immutable({...result('collected', [], qualified.indexRef), localCandidate, ...(handoff ? {handoff} : {})})
     } catch (error) {
       const message = error instanceof Error ? error.message : ''
-      return result('held', [/^[A-Z][A-Z0-9_]*$/.test(message) ? message : 'BATCH_COLLECTION_FAILED'], collectedIndex)
+      return result('held', [boundedBatchWorkerReason(message, 'BATCH_COLLECTION_FAILED')], collectedIndex)
     } finally {
       if (stopSampling && store) {
         const validate = () => {

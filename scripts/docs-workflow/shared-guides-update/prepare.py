@@ -597,29 +597,46 @@ def batch_exact(value, fields):
     return value
 
 
+_BATCH_RARE_CTRL_RE = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f]')
+_BATCH_RARE_CTRL_MAP = {chr(i): f'\\u{i:04x}' for i in range(32) if i not in (9, 10, 13)}
+
+
 def batch_canonical(value):
     def quote(text):
-        require(type(text) is str and not any(0xd800 <= ord(c) <= 0xdfff for c in text), "BATCH_UNICODE_INVALID")
-        return '"' + ''.join('\\"' if c == '"' else '\\\\' if c == '\\' else f'\\u{ord(c):04x}' if ord(c) < 32 else c for c in text) + '"'
+        require(type(text) is str, "BATCH_UNICODE_INVALID")
+        if '\\' in text:
+            text = text.replace('\\', '\\\\')
+        if '"' in text:
+            text = text.replace('"', '\\"')
+        if '\n' in text:
+            text = text.replace('\n', '\\u000a')
+        if '\r' in text:
+            text = text.replace('\r', '\\u000d')
+        if '\t' in text:
+            text = text.replace('\t', '\\u0009')
+        if _BATCH_RARE_CTRL_RE.search(text) is not None:
+            text = _BATCH_RARE_CTRL_RE.sub(lambda match: _BATCH_RARE_CTRL_MAP[match.group(0)], text)
+        return '"' + text + '"'
 
     def encode(item):
+        item_type = type(item)
         if item is None:
             return "null"
-        if type(item) is bool:
+        if item_type is bool:
             return "true" if item else "false"
-        if type(item) is int:
+        if item_type is int:
             require(abs(item) <= 9007199254740991, "BATCH_NUMBER_INVALID")
             return str(item)
-        if type(item) is str:
+        if item_type is str:
             return quote(item)
-        if type(item) is list:
+        if item_type is list:
             return '[' + ','.join(encode(v) for v in item) + ']'
-        require(type(item) is dict and all(type(k) is str for k in item), "BATCH_SCHEMA_INVALID")
-        for key in item:
-            quote(key)
-        return '{' + ','.join(quote(k) + ':' + encode(item[k]) for k in sorted(item, key=lambda k: k.encode('utf-8'))) + '}'
+        require(item_type is dict and all(type(k) is str for k in item), "BATCH_SCHEMA_INVALID")
+        return '{' + ','.join(quote(k) + ':' + encode(item[k]) for k in sorted(item)) + '}'
     try:
         return encode(value).encode('utf-8')
+    except UnicodeEncodeError:
+        raise Hold("BATCH_UNICODE_INVALID")
     except (UnicodeError, RecursionError):
         raise Hold("BATCH_CANONICAL_INVALID")
 
@@ -646,7 +663,10 @@ def batch_parse(raw, canonical=True):
 
     def original_unicode(value):
         if type(value) is str:
-            require(not any(0xd800 <= ord(c) <= 0xdfff for c in value), "BATCH_UNICODE_INVALID")
+            try:
+                value.encode('utf-8')
+            except UnicodeEncodeError:
+                raise Hold("BATCH_UNICODE_INVALID")
         elif type(value) is dict:
             for key, child in value.items():
                 original_unicode(key)
