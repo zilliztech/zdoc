@@ -1456,7 +1456,8 @@ def _batch_material(reader, retained, base, *, collateral_history=None, collater
                                     or has_image_fetch_failed and observation['outputStatus'] == 'observed' and observation['imageStatus'] == 'unavailable'))
         if collateral_interval:
             if observation['outputStatus'] == 'error':
-                require([{k: row[k] for k in ('manual', 'path')} for row in observation['manuals']] == header['targets'],
+                require(sorted((row['manual'], row['path']) for row in observation['manuals']) ==
+                        sorted((row['manual'], row['path']) for row in header['targets']),
                         'BATCH_COLLATERAL_HISTORY_INVALID')
                 for row in observation['manuals']:
                     batch_exact(row, 'manual path ref')
