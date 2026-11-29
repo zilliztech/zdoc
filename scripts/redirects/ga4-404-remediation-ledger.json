@@ -483,9 +483,9 @@
     {
       "from": "/docs/query",
       "status": "fixed",
-      "to": "/reference/restful/query",
-      "note": "GA4 window 7d: unique-basename ladder (1 events / 1 users)",
-      "decided_at": "2026-11-28T03:24:44.463Z"
+      "to": "/docs/get-and-scalar-query",
+      "note": "GA4 window 7d: unique-basename ladder matched /reference/restful/query, overridden by operator mapping to the content successor /docs/get-and-scalar-query (Get & Scalar Query docs page)",
+      "decided_at": "2026-11-29T23:13:01.308Z"
     }
   ]
 }
