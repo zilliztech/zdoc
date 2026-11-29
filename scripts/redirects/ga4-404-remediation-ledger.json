@@ -486,6 +486,148 @@
       "to": "/docs/get-and-scalar-query",
       "note": "GA4 window 7d: unique-basename ladder matched /reference/restful/query, overridden by operator mapping to the content successor /docs/get-and-scalar-query (Get & Scalar Query docs page)",
       "decided_at": "2026-11-29T23:13:01.308Z"
+    },
+    {
+      "from": "/docs/byoc-overview",
+      "status": "fixed",
+      "to": "/docs/byoc/byoc-intro",
+      "note": "Current BYOC overview; target page title is 'BYOC Overview'",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/docs/cloud-regions",
+      "status": "fixed",
+      "to": "/docs/cloud-providers-and-regions",
+      "note": "Current cloud providers and regions page",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/docs/compute-units",
+      "status": "fixed",
+      "to": "/docs/cu-types-explained",
+      "note": "Current Compute Unit (CU) explainer, retitled 'Select the Right Cluster Type'",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/docs/connect-to-zilliz",
+      "status": "fixed",
+      "to": "/docs/connect-to-clusters",
+      "note": "Current connect how-to hub",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/docs/create-free-cluster",
+      "status": "fixed",
+      "to": "/docs/free-and-serverless-clusters",
+      "note": "Sibling precedent: create-free-serverless-cluster and free-serverless-clusters both resolve here; page covers free cluster creation and lifecycle",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/docs/data-import-jsonline",
+      "status": "fixed",
+      "to": "/docs/data-import-json",
+      "note": "Target 'Import from a JSON/JSON Lines File' covers the JSON Lines import flow",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/docs/manage-connections",
+      "status": "fixed",
+      "to": "/docs/connect-to-clusters",
+      "note": "Connection management now lives in the connect hub; no dedicated successor page",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/docs/pricing",
+      "status": "fixed",
+      "to": "/docs/payment-billing",
+      "note": "Family precedent: /docs/pricing-and-billing resolves to payment-billing",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/docs/scalar-index-overview",
+      "status": "fixed",
+      "to": "/docs/bitmap-index-type",
+      "note": "Sibling precedent: /docs/scalar-index and /docs/index-with-scalar-fields both resolve to bitmap-index-type",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/reference/go/go/About",
+      "status": "fixed",
+      "to": "/reference/go",
+      "note": "Old SDK About landing page; reference root is the current landing",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/reference/java/java/v2-About",
+      "status": "fixed",
+      "to": "/reference/java",
+      "note": "Old SDK About landing page; reference root is the current landing",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/reference/nodejs/nodejs/About",
+      "status": "fixed",
+      "to": "/reference/nodejs",
+      "note": "Old SDK About landing page; reference root is the current landing",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/reference/python/python/About",
+      "status": "fixed",
+      "to": "/reference/python",
+      "note": "Old SDK About landing page; reference root is the current landing",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/reference/restful/About",
+      "status": "fixed",
+      "to": "/reference/restful",
+      "note": "Old REST About landing page; reference root is the current landing",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/reference/python/python/EmbeddingModels-BGEM3EmbeddingFunction:5BGEM3EmbeddingFunction",
+      "status": "fixed",
+      "to": "/reference/python/python/EmbeddingModels-BGEM3EmbeddingFunction",
+      "note": "Mangled anchor artifact (:5B suffix); clean BGEM3EmbeddingFunction page is live",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/reference/restful/update-dedicated-cluster-info-v2",
+      "status": "fixed",
+      "to": "/reference/restful/update-dedicated-cluster-v2",
+      "note": "Old operation name variant; current update-dedicated-cluster operation page",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/llms/cli.txt",
+      "status": "declined",
+      "note": "Crawler-invented AI-surface path; site publishes /llms.txt family only (sibling /llms-full.txt was declined)",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/docs/release-notes-137",
+      "status": "declined",
+      "note": "No matching release route or historical source (precedent: release-notes-57/239/21 declined)",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/docs/release-notes-189",
+      "status": "declined",
+      "note": "No matching release route or historical source (precedent: release-notes-57/239/21 declined)",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/docs/release-notes-2608",
+      "status": "declined",
+      "note": "No matching release route or historical source (precedent: release-notes-57/239/21 declined)",
+      "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/docs/release-notes-2611",
+      "status": "declined",
+      "note": "No matching release route or historical source (precedent: release-notes-57/239/21 declined)",
+      "decided_at": "2026-11-29T23:25:04.634Z"
     }
   ]
 }
