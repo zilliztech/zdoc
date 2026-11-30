@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "外部コレクションは、AWS S3 や Iceberg などの外部ストレージシステムまたはデータベーステーブルのデータに、Zilliz Cloud にコピーすることなくアクセスする、Zilliz Cloud のデータコレクションの一種です。Zilliz Cloud のクエリインターフェイスとの互換性を維持しながら、データレイク上のクエリレイヤーとして機能します。 | Cloud"
+description: "外部コレクションは、データを Zilliz Cloud にコピーすることなく、AWS S3 や Iceberg などの外部ストレージシステムまたはデータベーステーブルのデータにアクセスする、Zilliz Cloud のコレクションの一種です。データレイクに対するクエリレイヤーとして機能し、Zilliz Cloud のクエリインターフェースとの互換性を維持します。 | Cloud"
 type: origin
 token: RsGAwmgAYiE6fgkOiokcijsBnEg
 sidebar_position: 1
@@ -21,71 +21,71 @@ import TabItem from '@theme/TabItem';
 
 # 外部コレクションを作成する
 
-外部コレクションは、Zilliz Cloud におけるデータコレクションの一種で、AWS S3 や Iceberg などの外部ストレージシステムまたはデータベーステーブルのデータに、Zilliz Cloud にコピーすることなくアクセスします。Zilliz Cloud のクエリインターフェイスとの互換性を維持しながら、データレイク上のクエリレイヤーとして機能します。
+外部コレクションは、データを Zilliz Cloud にコピーすることなく、AWS S3 や Iceberg などの外部ストレージシステムまたはデータベーステーブルのデータにアクセスする、Zilliz Cloud のコレクションの一種です。データレイクに対するクエリレイヤーとして機能し、Zilliz Cloud のクエリインターフェースとの互換性を維持します。
 
 <Admonition type="info" title="Notes">
 
-外部コレクションは、ベクトル Lakebase データベースでのみ作成できます。サービング用の Dedicated クラスターでの外部コレクションの作成は、近日提供予定です。
+外部コレクションは、Lake-Search データベースでのみ作成できます。サービング Dedicated クラスターでの外部コレクション作成のサポートは近日提供予定です。
 
 </Admonition>
 
 ## 概要\{#overview}
 
-一般的な AI データパイプラインでは、ユーザーがすでに AWS S3 などのストレージシステムに Parquet 形式などのデータを保存している場合があります。Zilliz Cloud でこの外部保存データを使用するには、通常、Extract-Transform-Load（ETL）パイプラインを使用してデータを Zilliz Cloud 自体のストレージにインポートする必要があります。
+一般的な AI データパイプラインでは、ユーザーはすでに AWS S3 などのストレージシステムに Parquet その他の形式でデータを保存している場合があります。Zilliz Cloud でこの外部保存データを使用するには、通常、Extract-Transform-Load（ETL）パイプラインを使用して、そのデータを Zilliz Cloud 独自のストレージにインポートする必要があります。
 
-このようにデータを Zilliz Cloud に持ち込むワークフローでは、同期が困難な冗長データが作成され、データ整合性を確保するためのエンジニアリング保守の負担が増加します。
+このようにデータを Zilliz Cloud に持ち込むワークフローでは、同期が困難な冗長データが作成され、データの整合性を確保するためのエンジニアリング保守負担が増加します。
 
 ![YQXWwPQ3vheYa4b8398cWoPNnyN](https://zdoc-images.s3.us-west-2.amazonaws.com/YQXWwPQ3vheYa4b8398cWoPNnyN.png)
 
-こうした問題を解決するために、Zilliz Cloud は外部コレクションを提供しています。外部コレクションを使用すると、データ同期や ETL パイプラインを気にすることなく、Zilliz Cloud から外部に保存されたデータにアクセスできます。
+これらの問題を解決するため、Zilliz Cloud は外部コレクションを提供します。これにより、データの同期や ETL パイプラインを気にすることなく、Zilliz Cloud から外部に保存されたデータにアクセスできます。
 
 ![Q6F4wtcd2h3PnKbnMxncw3urn3f](https://zdoc-images.s3.us-west-2.amazonaws.com/Q6F4wtcd2h3PnKbnMxncw3urn3f.png)
 
-作成後、外部コレクションはデータに直接アクセスし、データを保存している同じ場所にそのまま保持できます。バックグラウンドでは、Zilliz Cloud がマニフェストファイルを作成して、Zilliz Cloud のメタデータと外部データファイルの行との間のマッピングを記録します。マニフェストファイルの準備ができたら、マネージドコレクションの場合と同様に、外部コレクションにインデックスを作成できます。
+作成された外部コレクションはデータに直接アクセスでき、データは保管場所にそのまま維持されます。バックグラウンドでは、Zilliz Cloud がマニフェストファイルを作成し、Zilliz Cloud のメタデータと外部データファイルの行との間のマッピングを記録します。マニフェストファイルの準備が完了すると、管理対象コレクションの場合と同様に、外部コレクションにインデックスを作成できます。
 
-データが変更された場合は、手動で 1 秒未満のリフレッシュをトリガーするとメタデータが更新され、Zilliz Cloud は常に最新の状態に保たれます。
+データが変更された場合は、手動で 1 秒未満のリフレッシュをトリガーするとメタデータが更新され、Zilliz Cloud が常に最新の状態に保たれます。
 
-外部コレクションは、オンデマンドコンピューティング用のデータベースで使用できます。
+外部コレクションは、オンデマンドコンピューティング用のデータベースで利用できます。
 
 ## ステップ 1：スキーマを作成する\{#step-1-create-schema}
 
-マネージドコレクションを作成する場合と同様に、外部コレクションを作成する前にもスキーマを作成する必要があります。ただし、スキーマはマネージドコレクションのスキーマとは多少異なります。
+管理対象コレクションを作成する場合と同様に、外部コレクションを作成する前にスキーマを作成する必要があります。ただし、スキーマは管理対象コレクションのスキーマとは少し異なります。
 
 ### 事前準備\{#preparation}
 
-- 対象に対する read/write 権限、およびクロスクラスターソースの場合はソースに対する読み取り権限を含む、十分な権限を持つ **API キー** を取得していること。ユーザー名:パスワード形式のトークンは使用できません。
+- 十分な権限（ターゲットに対する read/write 権限と、クロスクラスターソースの場合はソースに対する読み取り権限）を持つ **API キー**を取得していること。ユーザー名:パスワードのトークンは受け入れられません。
 
     詳細は、[API キー](./manage-api-keys) を参照してください。
 
-- データファイルソース（parquet、iceberg-table、lance-table、vortex）の場合は、オブジェクトストレージバケットを統合し、対象のデータファイルを含む外部ボリュームを作成していること。
+- データファイルソース（parquet、iceberg-table、lance-table、vortex）の場合は、オブジェクトストレージバケットを統合し、ターゲットデータファイルを含む外部ボリュームを作成していること。
 
     詳細は、[AWS](./integrate-with-aws-s3)、[GCP](./integrate-with-gcp)、[Azure](./integrate-with-azure-blob-storage) のドキュメントを参照してください。
 
     詳細は、[外部ボリューム](./external-volume) を参照してください。
 
-- 別の Dedicated クラスター上のコレクションの場合、ソースは、対象と同じ**プロジェクトおよびリージョン**内にある**Milvus v3.0.x と互換性のある Dedicated クラスター**上の通常のコレクション（別の外部コレクションではないもの）であり、対象は、クエリクラスターを備えたプロジェクトエンドポイントを介してアクセスされるベクトル Lakebase 検索用データベースであること。
+- 別の Dedicated クラスターのコレクションの場合、ソースは、ターゲットと同じ**プロジェクトおよびリージョン**にある **Milvus v3.0.x と互換性のある Dedicated クラスター**上の通常のコレクション（別の外部コレクションではない）であり、ターゲットは、クエリクラスターを使用してプロジェクトエンドポイント経由でアクセスする Lake-Search の Search 用データベースです。
 
-- クロスクラスターソース（`milvus://`）は、現在のリリースでは SDK と RESTful API を通じてのみ利用できます。コンソールはこのソースタイプにまだ対応していません。クラウドプロバイダー：**AWS リージョンがサポートされています。**
+- クロスクラスターソース（`milvus://`）は、現在のリリースでは SDK と RESTful API を通じてのみ利用できます。コンソールはまだこのソースタイプをサポートしていません。クラウドプロバイダー：**AWS リージョンがサポートされています。**
 
 ### サポートされるデータソース\{#support-data-sources}
 
-Zilliz Cloud は以下のデータソースをサポートしています。選択した形式で、対応する外部ソースを指定する必要があります。
+Zilliz Cloud は次のデータソースをサポートしており、選択した形式で対応する外部ソースを提供する必要があります。
 
 - `parquet`
 
-    `external_source` には、対象の Parquet ファイルを含むフォルダーを設定します。
+    `external_source` を、ターゲットの Parquet ファイルを含むフォルダーに設定します。
 
-- `vortex`,
+- `vortex`
 
-    `external_source` には、バージョン 0.56 の Vortex 列指向ファイルを含むフォルダーを設定します。
+    `external_source` を、バージョン 0.56 の Vortex 列指向ファイルを含むフォルダーに設定します。
 
 - `lance-table`
 
-    `external_source` には、**_transactions**、**_versions**、**data** などのサブフォルダーを含むフォルダーパスを設定します。
+    `external_source` を、**_transactions**、**_versions**、**data** などのサブフォルダーを含むフォルダーパスに設定します。
 
 - `iceberg-table`
 
-    `external_source` には、Iceberg テーブルの `metadata.json` ファイルを設定し、次のようにスナップショット ID を渡します。
+    `external_source` を Iceberg テーブルの `metadata.json` ファイルに設定し、次のようにスナップショット ID を渡します。
 
     ```python
     external_spec={
@@ -96,25 +96,25 @@ Zilliz Cloud は以下のデータソースをサポートしています。選�
 
 - `milvus-table`
 
-    `external_source` を `milvus://` URI に設定します。Zilliz Cloud では、`external_source` は `volume://<volume_name>/<path>` と `milvus://<instance_id>/<db_name>/<collection_name>` の 2 つのスキームを受け付けます。`milvus://` スキームは、同じプロジェクトおよびリージョン内にある Milvus v3.0.x と互換性のある別の Dedicated クラスター上のコレクションを指します。スキームは小文字である必要があり、3 つのセグメントはすべて必須です（データベース名として `default` を含む）。末尾のスラッシュは 1 つまで許容されます。
+    `external_source` を `milvus://` URI に設定します。Zilliz Cloud では、`external_source` は `volume://<volume_name>/<path>` と `milvus://<instance_id>/<db_name>/<collection_name>` の 2 つのスキームを受け入れます。`milvus://` スキームは、同じプロジェクトおよびリージョンにある Milvus v3.0.x と互換性のある別の Dedicated クラスター上のコレクションを指します。スキームは小文字である必要があり、3 つのセグメントはすべて必須です（データベース名として `default` を含む）。末尾のスラッシュは 1 つまで許容されます。
 
-    このソースでは、`external_spec` は省略可能です。これを省略した場合、またはその `format` フィールドを省略した場合、形式は `milvus-table` にデフォルト設定されます。詳細は、[サービングクラスターのコレクションをデータソースとして使用する](./use-collection-from-a-dedicated-cluster-as-data-source) を参照してください。
+    このソースでは、`external_spec` はオプションです。省略した場合、またはその `format` フィールドを省略した場合、形式はデフォルトで `milvus-table` になります。詳細は、[データソースとしてサービングクラスターのコレクションを使用する](./use-collection-from-a-dedicated-cluster-as-data-source) を参照してください。
 
 ### スキーマを設定する\{#set-up-schema}
 
-対象のデータファイルを含む外部ボリュームを用意したら、コレクションの列を Parquet ファイル（`parquet`）、Lance テーブル（`lance-table`）、Iceberg テーブル（`iceberg-table`）、または 0.56.0 形式の Vortex ファイル（`vortex`）にマッピングするスキーマを作成します。
+ターゲットデータファイルを含む外部ボリュームを用意したら、コレクションの列を Parquet ファイル（`parquet`）、lance テーブル（`lance-table`）、Iceberg テーブル（`iceberg-table`）、または 0.56.0 形式の Vortex ファイル（`vortex`）にマッピングするスキーマを作成します。
 
-クロスクラスターソースの場合は、代わりに `external_source` を `milvus://` URI に設定します。このようなソースでは、`external_spec` パラメーターは省略可能です。省略した場合、またはその `format` フィールドを省略した場合、形式は `milvus-table` にデフォルト設定されます。`snapshot_id` および `extfs` の設定は、`milvus://` ソースには適用されません。
+クロスクラスターソースの場合は、代わりに `external_source` を `milvus://` URI に設定します。このようなソースでは `external_spec` パラメーターはオプションです。省略した場合、またはその `format` フィールドを省略した場合、形式はデフォルトで `milvus-table` になります。`snapshot_id` と `extfs` の設定は `milvus://` ソースには適用されません。
 
 <NextChannel action="include">
 
-ソースコレクションに StructArray フィールドがある場合、ターゲットの外部コレクションでは、ソースの Struct サブフィールドのサブセットを射影できます。これには、ソース行内の NULL の StructArray 値、空のサブフィールド配列、個々の Struct 要素内の null 値（要素単位で null を許容するサブフィールド）、および Struct 内のネストされた Array サブフィールドが含まれます。
+ソースコレクションに StructArray フィールドがある場合、ターゲットの外部コレクションはソース Struct サブフィールドのサブセットを投影できます。これには、ソース行の NULL StructArray 値、空のサブフィールド配列、個々の Struct 要素内の null 値（要素で null を許容するサブフィールド）、および Struct 内のネストされた Array サブフィールドが含まれます。
 
 </NextChannel>
 
 <Admonition type="info" title="Notes">
 
-外部ソースは、フォルダーであることを示すために、フォワードスラッシュ (/) で終わる必要があります。
+外部ソースは、フォルダーであることを示すためにフォワードスラッシュ (/) で終わる必要があります。
 
 </Admonition>
 
@@ -367,7 +367,7 @@ export schema="{
 
 <Admonition type="info" title="Notes">
 
-外部コレクションは、通常はベクトル Lakebase に関連付けられたプロジェクトレベルのデータベースで作成できます。
+外部コレクションは、通常 Lake-Search に関連付けられているプロジェクトレベルのデータベースで作成できます。
 
 </Admonition>
 
@@ -559,7 +559,7 @@ curl --request POST \
 
 ## ステップ 4：インデックスを作成する\{#step-4-create-indexes}
 
-マネージドコレクションの場合と同様に、外部コレクションの列にインデックスを作成できます。
+管理対象コレクションの場合と同様に、外部コレクションの列にインデックスを作成できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -730,11 +730,11 @@ curl --request POST \
 
 コレクションの準備ができたら、リフレッシュしてデータのメタデータとインデックスを作成します。
 
-別の Dedicated クラスター上のコレクション（`milvus://`）から作成された外部コレクションの場合：
+別の Dedicated クラスター（`milvus://`）上のコレクションから作成された外部コレクションの場合：
 
-- リフレッシュでは、外部コレクションをリクエストで渡された `external_source` に再バインドし、最新のデータを同期します。`external_source` を省略すると永続化されたソースが再利用され、リフレッシュはそのソースから最新のデータを引き続き同期します。
+- リフレッシュを実行すると、外部コレクションがリクエストで渡された `external_source` に再バインドされ、最新データが同期されます。`external_source` を省略すると、永続化されたソースが再利用され、リフレッシュはそのソースから最新データを引き続き同期します。
 
-- リフレッシュジョブは `RefreshInProgress` から `RefreshCompleted` または `RefreshFailed` に遷移します。実行中に送信された 2 回目のリフレッシュは拒否されます。リフレッシュはインデックス構築の完了を待機するため、その所要時間はデータサイズに比例し、大規模なコレクションでは数秒から数時間に及ぶことがあります。
+- リフレッシュジョブは `RefreshInProgress` から `RefreshCompleted` または `RefreshFailed` に遷移します。実行中に送信された 2 回目のリフレッシュは拒否されます。リフレッシュはインデックス構築の完了を待つため、その所要時間はデータサイズに比例し、大規模なコレクションでは数秒から数時間に及ぶことがあります。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -921,38 +921,38 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-リフレッシュ操作は非同期であるため、その進捗を監視する反復処理を設定する必要があります。
+リフレッシュ操作は非同期であるため、進行状況を監視する反復処理を設定する必要があります。
 
-RESTful API を使用する場合は、[Describe External コレクション Refresh Job](/reference/restful/describe-external-collection-refresh-job-v2) でリフレッシュジョブの進捗状況を確認するか、[List External Collection Refresh Jobs](/reference/restful/list-external-collection-refresh-jobs-v2) でリフレッシュジョブを一覧表示します。
+RESTful API を使用する場合は、[外部コレクションのリフレッシュジョブを説明する](/reference/restful/describe-external-collection-refresh-job-v2) でリフレッシュジョブの進行状況を確認するか、[外部コレクションのリフレッシュジョブを一覧表示する](/reference/restful/list-external-collection-refresh-jobs-v2) でリフレッシュジョブを一覧表示します。
 
 <Admonition type="info" title="Notes">
 
-- リフレッシュ操作では、データファイルのメタデータをスキャンし、それに応じてマニフェストファイルを生成します。通常、150-250 ms かかります。
+- リフレッシュ操作はデータファイルのメタデータをスキャンし、それに応じてマニフェストファイルを生成します。通常、150-250 ms かかります。
 
-- マニフェストファイルには、Milvus のメタデータと外部ファイルの行との間のマッピングが記録されます。
+- マニフェストファイルは、Milvus のメタデータと外部ファイルの行との間のマッピングを記録します。
 
-- ソースデータが更新された場合は、Zilliz Cloud を最新の状態に保つために、手動で再度リフレッシュを呼び出す必要があります。
+- ソースデータに更新がある場合は、Zilliz Cloud を最新の状態に保つために、手動で再度リフレッシュを呼び出す必要があります。
 
-- 挿入を伴わずにすべてのアクティブなメタデータを削除する必要があるリフレッシュは、拒否されます。
+- アクティブなメタデータをすべて削除する必要があり、挿入を伴わないリフレッシュは拒否されます。
 
-- オンデマンドコンピューティング用データベースの外部コレクションは、手動でロードおよびリリースする必要はありません。
+- オンデマンドコンピューティング用データベース内の外部コレクションの場合は、手動でロードおよびリリースする必要はありません。
 
 </Admonition>
 
 ## トラブルシューティング\{#troubleshooting}
 
-次の表に、ソースが別の Dedicated クラスター上のコレクション（`milvus://`）である外部コレクションを作成またはリフレッシュする際に発生する可能性があるエラーと、その解決方法を示します。
+次の表に、別の Dedicated クラスター（`milvus://`）上のコレクションをソースとする外部コレクションを作成またはリフレッシュするときに発生する可能性があるエラーと、その解決方法を示します。
 
 | シナリオ | エラーメッセージ | 解決方法 |
 | --- | --- | --- |
-| URI の形式が不正、またはセグメントが不足 | `invalid external_source: external_source must be milvus://<instance_id>/<db_name>/<collection_name>` | URI に 3 つのセグメントがすべて含まれるように修正します。 |
-| ソースインスタンスが存在しない、または読み取り権限がない | `Source cluster <id> does not exist or you do not have permission to read it.` | インスタンス ID と API キーの権限を確認します。 |
-| ソースコレクションが存在しない | `Source collection <name> on cluster <id> is unavailable: ... collection not found ...` | データベース名とコレクション名を確認します。 |
+| 不正な URI、またはセグメントの欠落 | `invalid external_source: external_source must be milvus://<instance_id>/<db_name>/<collection_name>` | URI を修正して、3 つのセグメントをすべて含めます。 |
+| ソースインスタンスが存在しないか、その読み取り権限がありません | `Source cluster <id> does not exist or you do not have permission to read it.` | インスタンス ID と API キーの権限を確認します。 |
+| ソースコレクションが存在しません | `Source collection <name> on cluster <id> is unavailable: ... collection not found ...` | データベース名とコレクション名を確認します。 |
 | 形式の競合 | `external_spec.format must be "milvus-table" (or omitted) for a milvus:// source, got "parquet"` | `external_spec` を省略するか、その `format` を `milvus-table` に設定します。 |
-| 同時リフレッシュ | `Refresh job <id> is already in progress for collection <name>; wait for it to complete before refreshing again.` | 現在のリフレッシュジョブが完了するまで待機します。 |
+| 同時リフレッシュ | `Refresh job <id> is already in progress for collection <name>; wait for it to complete before refreshing again.` | 現在のリフレッシュジョブが完了するまで待ってから、再度リフレッシュしてください。 |
 
 ## 次のステップ\{#follow-ups}
 
-外部コレクションをリフレッシュしたら、マネージドコレクションの場合と同様に、外部コレクションで類似性検索とクエリを実行できます。ただし、オンデマンドコンピューティング用データベースのコレクションは、検索とクエリのためにベクトル Lakebase に関連付ける必要があります。詳細は、[ベクトル Lakebase を作成する](./create-vector-lakebase) および関連ページを参照してください。
+外部コレクションをリフレッシュしたら、管理対象コレクションの場合と同様に、外部コレクションで類似検索とクエリを実行できます。ただし、オンデマンドコンピューティング用データベース内のコレクションは、検索とクエリのために Lake-Search にアタッチする必要があります。詳細は、[オンデマンドクラスターを作成する](./create-lake-search-cluster) およびその関連ページを参照してください。
 
-検索、クエリ、get、ハイブリッド検索などの DQL 操作を実行する前に、ベクトル Lakebase のコンピューティングリソースを関連付けるセッションを作成する必要があります。詳細は、[オンデマンド DQL 操作](./dql-sessions-external-collection) を参照してください。
+検索、クエリ、取得、ハイブリッド検索などの DQL 操作を実行する前に、Lake-Search のコンピューティングリソースをアタッチするセッションを作成する必要があります。詳細は、[オンデマンド DQL 操作](./dql-sessions-external-collection) を参照してください。

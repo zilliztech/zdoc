@@ -158,7 +158,7 @@ Node.js SDK で Zilliz Cloud に接続できない場合は、次の点を試し
 
 ### 接続エンドポイントを取得するにはどうすればよいですか？\{#how-to-obtain-a-connection-endpoint}
 
-エンドポイントは、Zilliz Cloud Web コンソールから取得できます。使用するエンドポイントの種類については、[サービングクラスターへの接続](./connect-to-vector-database) および [オンデマンド検索のための接続](./connect-for-vector-lakebase) を参照してください。
+エンドポイントは、Zilliz Cloud Web コンソールから取得できます。使用するエンドポイントの種類の詳細については、[Serving クラスターへの接続](./connect-to-serving-cluster) および [Lake-Search への接続](./connect-for-lake-search) を参照してください。
 
 ### Zilliz Cloud を Attu に接続できますか？\{#can-i-connect-zilliz-cloud-to-attu}
 

@@ -36,7 +36,7 @@ Zilliz Cloud は AWS、Google Cloud、Microsoft Azure で利用できます。�
 
 ## サポートされているリージョン\{#supported-regions}
 
-次の表は、各クラウドプロバイダーでサポートされているリージョンの一覧です。Zilliz-Managed Cloud では、常時稼働コンピュート（[ベクトルデータベース](./manage-cluster)）と [ベクトル Lakebase](./create-vector-lakebase) の可用性がそれぞれ別に示されています。BYOC の可用性は別途記載されています。チェックマーク（✅）は、そのリージョンで利用可能であることを示します。
+次の表に、クラウドプロバイダーごとのサポート対象リージョンを示します。Zilliz-Managed Cloud では、常時稼働のコンピューティング（[ベクトルデータベース](./manage-cluster)）と [Lake-Search](./create-lake-search-cluster) の可用性を別々に示しています。BYOC の可用性は別途示します。チェックマーク（✅）は、そのリージョンで利用可能であることを示します。
 
 <Admonition type="info" title="Note">
 

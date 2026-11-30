@@ -1,0 +1,134 @@
+---
+title: "Lake-Search のデータベース | Cloud"
+slug: /lake-search-database
+sidebar_label: "Lake-Search のデータベース"
+beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
+notebook: FALSE
+description: "Search in Lake-Search 用のデータベースは、Zilliz Cloud が管理するプロジェクトレベルのデータベースです。ベクトルデータベースとは関連付けられていません。このページでは、プロジェクトエンドポイント経由でデータベースを作成、表示、削除する方法について説明します。 | Cloud"
+type: origin
+token: KTWtw4V6SiTpDMkeGMQc8lChn8b
+sidebar_position: 3
+displayed_sidebar: default
+
+---
+
+import Admonition from '@theme/Admonition';
+
+
+import Procedures from '@site/src/components/Procedures';
+
+# Lake-Search のデータベース
+
+<FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
+
+この機能は、Enterprise プラン以上でのみ利用できます。
+
+</FeatureNote>
+
+Search in Lake-Search 用のデータベースは、Zilliz Cloud が管理するプロジェクトレベルのデータベースです。ベクトルデータベースとは関連付けられていません。このページでは、プロジェクトエンドポイント経由でデータベースを作成、表示、削除する方法について説明します。
+
+<Admonition type="info" title="Notes">
+
+このページでは、Search in Lake-Search で使用されるプロジェクトレベルのデータベースについて説明します。ベクトルデータベースでホストされるデータベースについては、[サービングクラスター内のデータベース](./database) を参照してください。データベースモデルの比較については、[データベースの概要](./database-concept) を参照してください。
+
+</Admonition>
+
+## 事前準備\{#before-you-begin}
+
+以下の条件を満たしていることを確認してください。
+
+- **Project Admin** へのアクセス権を持っていること。ロールと権限の詳細については、[プラットフォームユーザーの管理](./manage-platform-users#project-users) を参照してください。
+
+- プロジェクトエンドポイント（例: `https://{project-id}.{region}.api.zillizcloud.com`）を取得していること。
+
+- プロジェクトへのアクセス権を持つ API キーを持っていること。
+
+各プロジェクトでは、Search in Lake-Search 用のデータベースを最大 100 個作成できます。
+
+## サポートされている操作\{#supported-operations}
+
+| 操作 | サポート |
+| --- | --- |
+| データベースの作成/drop | 可 |
+| コレクションの作成/drop | 可 |
+| コレクションのロード/release | 不要 |
+| 検索/query | 可 |
+| インポート | 可 |
+| Insert/upsert/delete | 不可 |
+
+Lake-Search データベース内のすべてのコレクション（マネージドコレクションおよび外部コレクションを含む）では、インデックスの削除はサポートされていません。
+
+## データベースの作成\{#create-database}
+
+このデータベースは、プロジェクト内の Lake-Search クラスターで共有されるプロジェクトレベルのリソースです。
+
+```bash
+curl --request POST \
+  --url "YOUR_PROJECT_ENDPOINT/v2/vectordb/databases/create" \
+  --header "Authorization: Bearer YOUR_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "dbName": "my_database"
+  }'
+```
+
+Zilliz Cloud コンソールからデータベースを作成することもできます。
+
+<Procedures>
+
+1. プロジェクトに移動します。
+
+1. **Lake-Search** をクリックします。
+
+1. **データベース** をクリックします。
+
+1. **Create データベース** をクリックします。
+
+1. データベース名を入力します。
+
+1. **Create** をクリックします。
+
+</Procedures>
+
+## データベースの表示\{#view-databases}
+
+```bash
+curl --request POST \
+  --url "YOUR_PROJECT_ENDPOINT/v2/vectordb/databases/list" \
+  --header "Authorization: Bearer YOUR_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data '{}'
+```
+
+Zilliz Cloud コンソールでデータベースを表示するには、プロジェクトに移動し、**Lake-Search** をクリックしてから、**データベース** をクリックします。
+
+## データベースの削除\{#drop-database}
+
+<Admonition type="danger" title="Danger">
+
+データベースを削除すると、直ちに削除され、復元できません。この操作は元に戻せません。
+
+</Admonition>
+
+データベースを削除する前に、まずデータベース内のすべてのコレクションを削除してください。
+
+```bash
+curl --request POST \
+  --url "YOUR_PROJECT_ENDPOINT/v2/vectordb/databases/drop" \
+  --header "Authorization: Bearer YOUR_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "dbName": "my_database"
+  }'
+```
+
+Zilliz Cloud コンソールからデータベースを削除するには、プロジェクトに移動し、**Lake-Search** をクリックし、**データベース** をクリックしてから、対象のデータベースを削除します。
+
+## 次のステップ\{#next-steps}
+
+- [データベースの概要](./database-concept)
+
+- [サービングクラスター内のデータベース](./database)

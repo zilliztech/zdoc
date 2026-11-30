@@ -157,7 +157,7 @@ npx skills add zilliztech/zilliz-skill
 
 - 再現可能なワークフロー向けに自動運用スクリプトを作成する場合。
 
-- エージェントがベクトルデータベースまたは ベクトル Lakebase サービスを自動的に呼び出せるようにする場合。
+- エージェントが Serving クラスターまたは Lake-Search サービスを自動的に呼び出せるようにする場合。
 
 ### ツールの比較\{#tool-comparison}
 
@@ -244,4 +244,3 @@ Claude Code Plugin、Zilliz Skill、および Zilliz CLI は、同じ主要な�
     zilliz role grant-privilege --role analytics_readonly --object-type Collection --object-name analytics --privilege Search
     zilliz role grant-privilege --role analytics_readonly --object-type Collection --object-name analytics --privilege Query
     ```
-

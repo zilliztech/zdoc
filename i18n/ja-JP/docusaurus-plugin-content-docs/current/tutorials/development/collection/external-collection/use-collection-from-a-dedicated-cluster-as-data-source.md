@@ -41,7 +41,7 @@ Zilliz Cloud では、`external_source` は `volume://<volume_name>/<path>` と 
 
 - 十分な権限（ターゲットでの read/write、およびクロスクラスターソースの場合はソースでの読み取り）を持つ **API キー**を取得していること。ユーザー名:パスワード形式のトークンは受け付けられません。
 
-- 別の Dedicated クラスターのコレクションを使用する場合、ソースは、ターゲットと同じ**プロジェクトおよびリージョン**内の**Milvus v3.0.x と互換性のある Dedicated クラスター**上にある通常のコレクション（別の外部コレクションではない）であり、ターゲットは、クエリクラスターを使用してプロジェクトエンドポイント経由でアクセスする ベクトル Lakebase 検索用のデータベースです。
+- 別の Dedicated クラスターのコレクションを使用する場合、ソースは、ターゲットと同じプロジェクトおよびリージョン内にある **Milvus v3.0.x と互換性のある Dedicated クラスター**上の通常のコレクション（別の外部コレクションではない）であり、ターゲットは、クエリクラスターを指定してプロジェクトエンドポイント経由でアクセスする Search in Lake-Search 用のデータベースです。
 
 - クロスクラスターソース（`milvus://`）は、現在のリリースでは SDK と RESTful API を通じてのみ利用できます。コンソールはこのソースタイプをサポートしていません。`milvus://` スキームは **AWS リージョン**でのみサポートされていることに注意してください。
 
@@ -51,7 +51,7 @@ Zilliz Cloud では、`external_source` は `volume://<volume_name>/<path>` と 
 
 <Admonition type="info" title="Notes">
 
-Python では、API キーと `option={"cluster_id": "<query cluster id>"}` を使用してプロジェクトエンドポイントに接続します。ここで、`<query cluster id>` は、ターゲットデータベースにコンピューティングリソースを提供する ベクトル Lakebase の ID です。プロジェクトエンドポイントの詳細については、[ベクトル Lakebase 検索用の接続](./connect-for-vector-lakebase) を参照してください。
+Python では、API キーと `option={"cluster_id": "<query cluster id>"}` を指定してプロジェクトエンドポイントに接続します。ここで、`<query cluster id>` は、ターゲットデータベースにコンピューティングを提供する Lake-Search の ID です。プロジェクトエンドポイントの詳細については、[Search in Lake-Search への接続](./connect-for-lake-search) を参照してください。
 
 </Admonition>
 
