@@ -1,13 +1,13 @@
 ---
-title: "ベクトルデータベースのクイックスタート | BYOC"
+title: "サービングクラスターのクイックスタート | BYOC"
 slug: /quick-start
-sidebar_label: "ベクトルデータベースのクイックスタート"
+sidebar_label: "サービングクラスターのクイックスタート"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "ベクトルデータベースは、リアルタイムの本番サービス提供向けにコンピューティングとストレージを一体化した自己完結型サーバーです。抽出・変換・ロード（ETL）パイプラインを通じてデータをクレンジングしたら、そのデータをベクトルデータベースにインポートすることで、大幅なパフォーマンス向上を実現できます。 | BYOC"
+description: "ベクトルデータベースは、リアルタイムの本番環境での提供のために、コンピューティングとストレージの両方を組み合わせた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインを通じてデータをクレンジングした後、そのデータをベクトルデータベースにインポートすると、パフォーマンスを大幅に向上できます。 | BYOC"
 type: origin
 token: B1XTwQgNRizAMTkZQvrclGSonyc
 sidebar_position: 2
@@ -19,51 +19,51 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# ベクトルデータベースのクイックスタート
+# サービングクラスターのクイックスタート
 
-ベクトルデータベースは、リアルタイムの本番サービス提供向けにコンピューティングとストレージを一体化した自己完結型サーバーです。抽出・変換・ロード（ETL）パイプラインを通じてデータをクレンジングしたら、そのデータをベクトルデータベースにインポートすることで、大幅なパフォーマンス向上を実現できます。
+ベクトルデータベースは、リアルタイムの本番環境での提供のために、コンピューティングとストレージの両方を組み合わせた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインを通じてデータをクレンジングした後、そのデータをベクトルデータベースにインポートすると、パフォーマンスを大幅に向上できます。
 
 ## 事前準備\{#before-you-start}
 
-Zilliz Cloud は、Bring-Your-Own-Cloud（BYOC）ソリューションを提供しており、組織がアプリケーションとデータを Zilliz Cloud のインフラストラクチャ上ではなく、自社のクラウドアカウントでホストできるようにします。BYOC ソリューションの詳細については、[BYOC の概要](./byoc-intro) を参照してください。
+Zilliz Cloud は Bring-Your-Own-Cloud（BYOC）ソリューションを提供しており、組織は Zilliz Cloud のインフラストラクチャではなく、自社のクラウドアカウントでアプリケーションとデータをホストできます。BYOC ソリューションの詳細については、[BYOC の概要](./byoc-intro) を参照してください。
 
 次の図は、BYOC ソリューションを使い始めるための手順を示しています。
 
 ![W1G2wotilhctoibaBlocf2bfngf](https://zdoc-images.s3.us-west-2.amazonaws.com/W1G2wotilhctoibaBlocf2bfngf.png)
 
-このクイックスタートを進める前に、以下の条件を満たしていることを確認してください。
+このクイックスタートを進める前に、次の条件を満たしていることを確認してください。
 
-- Zilliz Cloud のアカウントを登録していること。
+- Zilliz Cloud のアカウントを登録済みであること。
 
     手順については、Zilliz Cloud への登録を参照してください。
 
-- Zilliz Cloud の営業担当者に連絡し、アカウント情報を提供していること。
+- Zilliz Cloud の営業担当者に連絡し、当社にアカウントを提供済みであること。
 
     <Admonition type="info" title="Notes">
 
-    Zilliz BYOC は現在 **General Availability** で提供されています。アクセスと実装の詳細については、[Zilliz Cloud の営業担当者](https://zilliz.com/contact-sales) にお問い合わせください。
+    Zilliz BYOC は現在、**General Availability** で提供されています。アクセスと実装の詳細については、[Zilliz Cloud の営業担当者](https://zilliz.com/contact-sales) にお問い合わせください。
 
     </Admonition>
 
-- BYOC 組織でプロジェクトを作成し、そのプロジェクトのデータプレーンインフラストラクチャをデプロイしていること。
+- BYOC 組織でプロジェクトを作成し、そのプロジェクトのデータプレーンインフラストラクチャをデプロイ済みであること。
 
-    Zilliz BYOC はお客様の Virtual Private Cloud（VPC）内で動作するため、データプレーンコンポーネントのデプロイを開始する必要があります。データプレーンは、以下のクラウドプロバイダーでホストされている VPC にデプロイできます。
+    Zilliz BYOC は Virtual Private Cloud（VPC）内で動作するため、データプレーンコンポーネントのデプロイを開始する必要があります。データプレーンは、次のクラウドプロバイダーでホストされている VPC にデプロイできます。
 
-    - [AWS への BYOC のデプロイ](./deploy-byoc-aws)
+    - [AWS に BYOC をデプロイする](./deploy-byoc-aws)
 
-    - [AWS への BYOC-I のデプロイ](./deploy-byoc-i-aws)
+    - [AWS に BYOC-I をデプロイする](./deploy-byoc-i-aws)
 
-    - [GCP への BYOC のデプロイ](./deploy-byoc-gcp)
+    - [GCP に BYOC をデプロイする](./deploy-byoc-gcp)
 
-    - [Microsoft Azure への BYOC-I のデプロイ](./deploy-byoc-i-azure)
+    - [Microsoft Azure に BYOC-I をデプロイする](./deploy-byoc-i-azure)
 
-    上記に利用可能なクラウドプロバイダーがない場合は、[Zilliz Cloud サポート](https://zilliz.com/contact-sales) にお問い合わせください。
+    上記にご利用のクラウドプロバイダーが含まれていない場合は、[Zilliz Cloud サポート](https://zilliz.com/contact-sales) にお問い合わせください。
 
 - BYOC クラスターへの接続方法を決定していること。詳細については、[クラスター接続の準備](./prepare-for-cluster-connection) を参照してください。
 
-以下の手順では、ベクトルデータベースをすでに作成し、そのエンドポイントとアクセス認証情報を取得していることを前提としています。
+次の手順では、ベクトルデータベースをすでに作成し、そのエンドポイントとアクセス認証情報を取得していることを前提としています。
 
-## ステップ 1: 接続をセットアップする\{#step-1-set-up-connection}
+## ステップ 1：接続を設定する\{#step-1-set-up-connection}
 
 クラスターの認証情報を取得したら、それを使用してクラスターに接続できます。
 
@@ -248,9 +248,9 @@ export TOKEN="YOUR_ZILLIZ_API_KEY"
 </TabItem>
 </Tabs>
 
-## ステップ 2: （任意）データベースを作成する\{#step-2-optional-create-a-database}
+## ステップ 2：（任意）データベースを作成する\{#step-2-optional-create-a-database}
 
-ベクトルデータベースにはデフォルトのデータベースが含まれています。デフォルトのデータベースを使用する場合は、このステップをスキップしてください。以下のようにデータベースを作成することもできます。
+ベクトルデータベースにはデフォルトのデータベースが付属しています。これを使用する場合は、このステップをスキップしてください。データベースは次のように作成することもできます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -344,11 +344,11 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## ステップ 3: コレクションを作成する\{#step-3-create-a-collection}
+## ステップ 3：コレクションを作成する\{#step-3-create-a-collection}
 
-データベースの準備ができたら、その中にマネージドコレクションを作成できます。コレクションの列を外部データファイルにマッピングする外部コレクションとは異なり、マネージドコレクションでは、大幅なパフォーマンス向上を得るためにデータをインポートする必要があります。
+データベースの準備ができたら、その中にマネージドコレクションを作成できます。コレクションの列を外部データファイルにマッピングする外部コレクションとは異なり、マネージドコレクションでは、大幅なパフォーマンス向上のためにデータをインポートすることが求められます。
 
-次の例では、コレクションスキーマを設定してコレクションを作成する方法を示します。
+次の例では、コレクションスキーマを設定し、コレクションを作成する方法を示します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -640,9 +640,9 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## ステップ 4: インデックスを作成する\{#step-4-create-indexes}
+## ステップ 4：インデックスを作成する\{#step-4-create-indexes}
 
-すべてのベクトルフィールドに対してインデックスを作成する必要があります。また、任意で選択したスカラーフィールドにもインデックスを作成できます。
+すべてのベクトルフィールドにインデックスを作成する必要があります。また、任意で、選択したスカラーフィールドにもインデックスを作成できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -835,7 +835,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## ステップ 5: コレクションをロードする\{#step-5-load-the-collection}
+## ステップ 5：コレクションをロードする\{#step-5-load-the-collection}
 
 インデックスの準備ができたら、コレクションをメモリにロードします。
 
@@ -942,11 +942,11 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## ステップ 6: データをインポートする\{#step-6-import-data}
+## ステップ 6：データをインポートする\{#step-6-import-data}
 
 すべての設定が完了したら、処理済みのデータをインポートできます。次の例では、処理済みのデータを外部ストレージバケットに保存していることを前提としています。
 
-バケットまたはストレージ統合でのデータ形式については、[フォーマットオプション](./data-import-format-options) を参照してください。
+バケットまたはストレージ統合におけるデータ形式については、[形式オプション](./data-import-format-options) を参照してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1273,9 +1273,9 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## ステップ 7: データを提供する\{#step-7-serve-your-data}
+## ステップ 7：データを提供する\{#step-7-serve-your-data}
 
-インポートが完了したら、検索、クエリ、ハイブリッド検索を通じてデータを利用するようユーザーに案内できます。
+インポートが完了したら、ユーザーを招待し、検索、クエリ、ハイブリッド検索を通じてデータを利用してもらうことができます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

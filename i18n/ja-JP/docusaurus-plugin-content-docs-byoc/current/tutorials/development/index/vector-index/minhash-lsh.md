@@ -1352,11 +1352,31 @@ for _, resultSet := range resultSets {
 <TabItem value='rust'>
 
 ```rust
-// Note: Refined search (`mh_search_with_jaccard` / `refine_k`) is not supported
-// in milvus-sdk-rust as of v3.0.2 — search params are string-typed, and the
-// server rejects the string form for MINHASH refinement. Use the approximate
-// LSH search above instead; refined Jaccard search is available in the
-// Python, Java, Go, and Node.js SDKs.
+// Refined search: re-computes the exact Jaccard similarity on the candidates.
+// The JSON search params are passed under the "params" key (mirrors the Go SDK).
+let mut extra_params = std::collections::HashMap::new();
+extra_params.insert("params".to_string(), r#"{"mh_search_with_jaccard":true,"refine_k":5}"#.to_string());
+
+let response = client
+    .search(
+        SearchRequest::builder()
+            .collection_name("minhash_demo")
+            .vector_field("minhash_signature")
+            .vectors(SearchVectors::Binary(vec![query_signature]))
+            .metric_type(MetricType::MhJaccard)
+            .limit(3)
+            .output_fields(["doc_id", "document"])
+            .extra_params(extra_params)
+            .build()?,
+    )
+    .await?;
+
+for result in response.results() {
+    for row in result.rows()? {
+        let entity = row.to_entity_row()?;
+        println!("{:?}", entity);
+    }
+}
 ```
 
 </TabItem>
@@ -1421,11 +1441,28 @@ for (const hit of refined_results.results) {
 <TabItem value='csharp'>
 
 ```csharp
-// Note: Refined search (`mh_search_with_jaccard` / `refine_k`) is not supported
-// in milvus-sdk-csharp as of v3.0.0 — search params are string-typed, and the
-// server rejects the string form for MINHASH refinement. Use the approximate
-// LSH search above instead; refined Jaccard search is available in the
-// Python, Java, Go, and Node.js SDKs.
+// Refined search: re-computes the exact Jaccard similarity on the candidates.
+// The JSON search params are passed under the "params" key (mirrors the Go SDK).
+var searchParams = new SearchParameters
+{
+    OutputFields = { "doc_id", "document" }
+};
+searchParams.ExtraParameters["params"] = "{\"mh_search_with_jaccard\":true,\"refine_k\":5}";
+
+SearchResp resp = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "minhash_demo",
+    BinaryVectors = [querySignature],
+    VectorFieldName = "minhash_signature",
+    MetricType = MetricType.MhJaccard,
+    Limit = 3,
+    Parameters = searchParams
+});
+
+for (int i = 0; i < resp.Scores.Count; i++)
+{
+    Console.WriteLine($"{i + 1}. Similarity: {resp.Scores[i]:F3}");
+}
 ```
 
 </TabItem>

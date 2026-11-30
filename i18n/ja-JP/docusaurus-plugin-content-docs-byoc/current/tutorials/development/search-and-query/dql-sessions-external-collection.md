@@ -1,5 +1,5 @@
 ---
-title: "ベクトル Lakebase DQL 操作 | BYOC"
+title: "Lake-Search DQL 操作 | BYOC"
 slug: /dql-sessions-external-collection
 sidebar_label: "DQL セッション"
 beta: FALSE
@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "オンデマンドコンピューティングを目的としたコレクション内の DQL 操作（検索、クエリ、取得、ハイブリッド検索など）では、コンピュートクラスターからコンピューティングリソースをアタッチする必要があります。Zilliz Cloud では、ベクトル Lakebase のニーズを満たすセッションを作成できます。 | BYOC"
+description: "オンデマンドコンピューティング向けのコレクションでの DQL 操作（検索、クエリ、取得、ハイブリッド検索など）では、Lake-Search クラスターのコンピューティングリソースをアタッチする必要があります。Zilliz Cloud では、Lake-Search のニーズに合わせてセッションを作成できます。 | BYOC"
 type: origin
 token: BcjLwmXTni1fiMkkyx9ct5iWngc
 sidebar_position: 2
@@ -19,17 +19,17 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# ベクトル Lakebase DQL 操作
+# Lake-Search DQL 操作
 
-オンデマンドコンピューティングを目的としたコレクション内の DQL 操作（検索、クエリ、取得、ハイブリッド検索など）では、コンピュートクラスターからコンピューティングリソースをアタッチする必要があります。Zilliz Cloud では、ベクトル Lakebase のニーズを満たすセッションを作成できます。
+オンデマンドコンピューティング向けのコレクションでの DQL 操作（検索、クエリ、取得、ハイブリッド検索など）では、Lake-Search クラスターのコンピューティングリソースをアタッチする必要があります。Zilliz Cloud では、Lake-Search のニーズに合わせてセッションを作成できます。
 
-この記事では、プロジェクトエンドポイントを使用してデータベース内にコレクションを作成済みであることを前提としています。詳細については、[外部コレクションの作成](./create-external-collection) を参照してください。
+この記事では、プロジェクトエンドポイントを使用してデータベース内にコレクションを作成済みであることを前提としています。詳細については、[外部コレクションを作成する](./create-external-collection) を参照してください。
 
 ## プロジェクトエンドポイントに接続する\{#connect-to-a-project-endpoint}
 
-プロジェクトエンドポイントは、ベクトル Lakebase のリソースへのアクセスを提供するように設計されています。これを使用すると、ベクトル Lakebase とデータベースを管理し、コレクションに保存されているデータを操作できます。
+プロジェクトエンドポイントは、Lake-Search リソースへのアクセスを提供するために設計されています。プロジェクトエンドポイントを使用すると、Lake-Search とデータベースを管理し、コレクションに保存されたデータを操作できます。
 
-次のコード例では、デフォルトデータベースに `my_collection` という名前の外部コレクションがあることを前提としています。また、接続を設定する際は、十分な権限を持つ有効な API キーを常に使用してください。
+次のコード例では、デフォルトのデータベースに `my_collection` という名前の外部コレクションがあることを前提としています。また、接続を確立するには、十分な権限を持つ有効な API キーを常に使用してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -163,13 +163,13 @@ curl --request POST \
 
 ## セッションを作成する\{#create-a-session}
 
-プロジェクトエンドポイントへの接続を設定したら、指定したベクトル Lakebase のコンピューティングリソースをアタッチするセッションを作成します。
+プロジェクトエンドポイントへの接続を設定したら、指定した Lake-Search のコンピューティングリソースをアタッチするセッションを作成します。
 
-次の例では、ID が `inxx-xxxxxxxxxxxxxxxxx` のコンピュートクラスターをすでに作成していることを前提としています。
+次の例では、ID が `inxx-xxxxxxxxxxxxxxxxx` の Lake-Search クラスターをすでに作成していることを前提としています。
 
 <Admonition type="info" title="Notes">
 
-RESTful リクエストの場合は、セッションを作成する代わりに、クラスター ID をクエリパラメーターとして DQL 呼び出しに渡してください。
+RESTful リクエストの場合は、セッションを作成する代わりに、クラスター ID をクエリパラメーターとして DQL 呼び出しに渡す必要があります。
 
 </Admonition>
 
@@ -228,7 +228,7 @@ const session = client.session("inxx-xxxxxxxxxxxxxxxxx");
 <TabItem value='csharp'>
 
 ```csharp
-// Note: the cluster session is not yet supported in milvus-sdk-csharp as of v3.0.0.
+var session = client.Session("inxx-xxxxxxxxxxxxxxxxx");
 ```
 
 </TabItem>
@@ -244,7 +244,7 @@ export CLUSTER_ID="inxx-xxxxxxxxxxxxxxxxx"
 
 ## DQL 操作を実行する\{#conduct-dql-operations}
 
-セッションの準備ができたら、検索を実行できます。次の例では、基本的なベクトル検索を例として使用しています。これは、query、get、hybrid search にも適用されます。
+セッションの準備ができたら、検索を実行できます。次の例では、基本的なベクトル検索を例として使用しています。これは、クエリ、取得、ハイブリッド検索にも適用されます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -356,7 +356,19 @@ const res = session.search({
 <TabItem value='csharp'>
 
 ```csharp
-// Note: the cluster session is not yet supported in milvus-sdk-csharp as of v3.0.0.
+var queryVector = new ReadOnlyMemory<float>(new float[] { 0.3580376395471989f, -0.6023495712049978f, 0.18414012509913835f, -0.26286205330961354f, 0.9029438446296592f });
+var searchResp = await session.SearchAsync(new SearchReq
+{
+    DatabaseName = "my_database",
+    CollectionName = "my_collection",
+    Vectors = [queryVector],
+    VectorFieldName = "vector",
+    Limit = 3,
+    Parameters = new SearchParameters
+    {
+        OutputFields = { "product_id", "title", "main_category", "price", "average_rating", "rating_number" }
+    }
+});
 ```
 
 </TabItem>
@@ -402,7 +414,7 @@ curl --request POST \
 
 <Admonition type="info" title="Notes">
 
-RESTful 呼び出しには必要ありません。
+RESTful 呼び出しでは、これは必要ありません。
 
 </Admonition>
 
@@ -458,7 +470,7 @@ session.close();
 <TabItem value='csharp'>
 
 ```csharp
-// Note: the cluster session is not yet supported in milvus-sdk-csharp as of v3.0.0.
+session.Close();
 ```
 
 </TabItem>

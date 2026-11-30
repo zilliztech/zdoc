@@ -36,16 +36,16 @@ Zilliz Cloud は外部コレクションの生データを保存せず、外部�
 
 - 外部コレクションでは、バックアップ、復元、および移行は現在サポートされていません。
 
-- 外部コレクションは、ベクトル Lakebase データベースでのみ作成できます。サービング Dedicated クラスターでの外部コレクションの作成は近日中にサポートされる予定です。
+- 外部コレクションは Lake-Search データベース内でのみ作成できます。サービング中の Dedicated クラスターでの外部コレクションの作成は、近日中にサポートされる予定です。
 
 次の表では、外部コレクションとマネージドコレクションでサポートされる操作を詳しく比較します。
 
 <table>
    <tr>
      <th colspan="2"></th>
-     <th><p><strong>マネージドコレクション</strong></p><p>（ベクトルデータベース）</p></th>
-     <th><p><strong>外部コレクション</strong></p><p>（ベクトル Lakebase 用データベース）</p></th>
-     <th><p><strong>マネージドコレクション</strong></p><p>（ベクトル Lakebase データベース）</p></th>
+     <th><p><strong>マネージドコレクション</strong></p><p>（サービングクラスター）</p></th>
+     <th><p><strong>外部コレクション</strong></p><p>（Lake-Search 用データベース）</p></th>
+     <th><p><strong>マネージドコレクション</strong></p><p>（Lake-Search データベース）</p></th>
    </tr>
    <tr>
      <td rowspan="13"><p><strong>コレクション管理</strong></p></td>
