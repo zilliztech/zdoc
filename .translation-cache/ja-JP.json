@@ -1755,6 +1755,16 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/view-collections.md",
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
+    "content/en/guides/tutorials/development/connect-for-vector-lakebase.md": {
+      "sourceHash": "3adae4aba95c4fa4e207583af992795ae8cb4b53463965a95808475a5309f7d7",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/connect-for-vector-lakebase.md",
+      "translatedAt": "2026-11-30T07:40:39.074Z"
+    },
+    "content/en/guides/tutorials/development/connect-to-vector-database.md": {
+      "sourceHash": "bed3f1c826c3f4e02e319c6bf2011d021bd90296a98904c18e70da398717ab8f",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/connect-to-vector-database.md",
+      "translatedAt": "2026-11-30T07:40:39.074Z"
+    },
     "content/en/guides/tutorials/development/data-export/export-data-iterators.md": {
       "sourceHash": "3eb899efc9c3e1630a4c934505e28809afc418222d3aeb515de0d2d6c3ffa72b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-export/export-data-iterators.md",
@@ -1796,9 +1806,9 @@
       "translatedAt": "2026-11-10T13:19:53.736Z"
     },
     "content/en/guides/tutorials/development/data-import/import-data/import-data-via-restful-api.md": {
-      "sourceHash": "36d0774f9c110099d8db20448d956d517039b5baffa6536bf3a407fc63ef43db",
+      "sourceHash": "a86b1e67172b8f76d19b42321d98d25631194d6a4cc58501e15fc3f4fb91415f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
-      "translatedAt": "2026-11-11T04:48:46.318Z"
+      "translatedAt": "2026-11-30T07:40:39.074Z"
     },
     "content/en/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md": {
       "sourceHash": "9491d308779b3665601c138c17e9367c5edd791f3ead3c152c37930d95d901b0",
@@ -1821,14 +1831,19 @@
       "translatedAt": "2026-11-09T13:42:33.325Z"
     },
     "content/en/guides/tutorials/development/database/database-concept.md": {
-      "sourceHash": "d604f6ffb87a7f69d527af4a06b29474429a2e28debdd0315a4c8106897f8b6f",
+      "sourceHash": "87da94b12b64d98ab8f64540477737a7aafdfe7fd1a0377ee8b5842a5152cb5f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/database/database-concept.md",
-      "translatedAt": "2026-09-19T14:05:52.293Z"
+      "translatedAt": "2026-11-30T07:40:39.074Z"
     },
     "content/en/guides/tutorials/development/database/database.md": {
       "sourceHash": "29bc810be3867f8f460117d416d35e34b6c5ac0d59c1123d5b69e9e07c2ad11f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/database/database.md",
       "translatedAt": "2026-11-09T13:42:33.325Z"
+    },
+    "content/en/guides/tutorials/development/database/vector-lakebase-database.md": {
+      "sourceHash": "52d4d583075cda0b1379b2b393f68c95c5f2bb87bf8ee3006b5506b622f9d884",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/database/vector-lakebase-database.md",
+      "translatedAt": "2026-11-30T07:40:39.074Z"
     },
     "content/en/guides/tutorials/development/function/bm25-function.md": {
       "sourceHash": "16b2fd926baa417c94121142c771adffa9121d06b89c9dc24dbb00ac4fdbb46d",
@@ -1839,6 +1854,11 @@
       "sourceHash": "60b6ddfde42c9cf7479594932fe617f682756a44a9794e4c50b23e8f8b1410b8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/minhash-function.md",
       "translatedAt": "2026-11-09T13:42:33.325Z"
+    },
+    "content/en/guides/tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking.md": {
+      "sourceHash": "796e7309cf14b77839f9e04422f41be391f624ecac2d762a47ff617e9d1847a6",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking.md",
+      "translatedAt": "2026-11-30T07:40:39.074Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf.md": {
       "sourceHash": "5df7dba230cd30aa9c82e6506aeaab374227b8738099fa8a2ffe6fabac128f40",
@@ -1851,9 +1871,9 @@
       "translatedAt": "2026-11-09T13:42:33.325Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/model-based-rerankers/cohere-model-ranker.md": {
-      "sourceHash": "eec50fad0c1e0057a114ec1bbcb7e21c17236dde7c4f870920f977cf21c1c2ba",
+      "sourceHash": "2bcc3e44b91a3e8bfc86f40844a4c1f4e3ac24fdbcf10d6ce26b93324fe847d2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/model-based-rerankers/cohere-model-ranker.md",
-      "translatedAt": "2026-11-09T13:42:33.325Z"
+      "translatedAt": "2026-11-30T07:40:39.074Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/model-based-rerankers/hugging-face-ranker.md": {
       "sourceHash": "a365c26c2103c7e9356da4d60ee529938d33664ce39cdc051e0f70f8b2a241c8",
@@ -1861,9 +1881,9 @@
       "translatedAt": "2026-11-09T13:42:33.325Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/model-based-rerankers/voyage-ai-model-ranker.md": {
-      "sourceHash": "917d9597616a259f9ded3107805c7646c15117a635b3acb7f7482321719373cc",
+      "sourceHash": "17d98de987578534a7a56e6d34905eec7ce4bdb83a5b6938026a125c6c0794bd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/model-based-rerankers/voyage-ai-model-ranker.md",
-      "translatedAt": "2026-11-09T13:42:33.325Z"
+      "translatedAt": "2026-11-30T07:40:39.074Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker.md": {
       "sourceHash": "e41ac710f4c7dd4b8cc768e4060d56eb9f6896ee78f7b00c762d731dfb330fef",
@@ -1910,10 +1930,25 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/text-embedding-funcs/voyage-ai.md",
       "translatedAt": "2026-11-09T13:43:52.937Z"
     },
+    "content/en/guides/tutorials/development/index/autoindex-explained.md": {
+      "sourceHash": "5a1d144755d3bbb234b8274cefc257aecb6878d70946498c0f30a7e2985f6a5e",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/autoindex-explained.md",
+      "translatedAt": "2026-11-30T07:40:39.074Z"
+    },
+    "content/en/guides/tutorials/development/index/vector-index/minhash-lsh.md": {
+      "sourceHash": "cf8484838dd74eb9ecdefa94f625034f1a33ea3b345c23e23b6c92e3d83a3a8d",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/vector-index/minhash-lsh.md",
+      "translatedAt": "2026-11-30T07:40:39.074Z"
+    },
+    "content/en/guides/tutorials/development/index/vector-index/tune-index-build-level.md": {
+      "sourceHash": "213d9ee7f8bfba400abb1fc0f7672d48dbfc6bfffdd12e7678e26e622565abb6",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/vector-index/tune-index-build-level.md",
+      "translatedAt": "2026-11-30T07:40:39.074Z"
+    },
     "content/en/guides/tutorials/development/insert-and-delete/count-entities.md": {
-      "sourceHash": "012bbeff66e12dc83f47c120628f26d8cf80296aa3ba92ca927354d7159798f6",
+      "sourceHash": "e41d7313f69ad3d8f7952e19309a11d76b3f6bd742d72554e390ffe6b988b008",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/insert-and-delete/count-entities.md",
-      "translatedAt": "2026-11-13T12:00:34.881Z"
+      "translatedAt": "2026-11-30T07:40:39.074Z"
     },
     "content/en/guides/tutorials/development/insert-and-delete/delete-entities.md": {
       "sourceHash": "33c0303b15c620e76e491a6c18fdd9917ce0034aec1c053676dd4d26ce513e69",
@@ -2111,9 +2146,9 @@
       "translatedAt": "2026-11-10T13:19:53.736Z"
     },
     "content/en/guides/tutorials/development/search-and-query/dql-sessions-external-collection.md": {
-      "sourceHash": "12e8a14d3939ed237a2926c7e5d0de5fa9dc059eb6a85143182fb0d363d8948c",
+      "sourceHash": "b8e066a65104af7895e65d7a96c461d3d8f85093582de2a6a3eafff92c630283",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/dql-sessions-external-collection.md",
-      "translatedAt": "2026-11-09T13:47:51.369Z"
+      "translatedAt": "2026-11-30T07:40:39.074Z"
     },
     "content/en/guides/tutorials/development/search-and-query/elasticsearch-queries-to-milvus.md": {
       "sourceHash": "51d48784d4d94ad1afe4d8a0e798b4e59d05e166be96d40de2a66d7ac8a8ad1c",
@@ -2286,9 +2321,9 @@
       "translatedAt": "2026-11-09T13:49:19.042Z"
     },
     "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md": {
-      "sourceHash": "3f9ae6c7e81fa39e95b5f07ef69b5338a96981cc63121e1ffc88c20563b906a3",
+      "sourceHash": "6adddf5ed2aef20cbe3303ee553723cc6ecff19d5e35b847a518b58d569a2a92",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/snapshots/manage-snapshots-console.md",
-      "translatedAt": "2026-11-25T05:43:59.613Z"
+      "translatedAt": "2026-11-30T07:40:39.074Z"
     },
     "content/en/guides/tutorials/development/snapshots/manage-snapshots.md": {
       "sourceHash": "b2c8fafff3b340130ac13d0520ab3b359e19df7fe1495f9cee095cc10728cb84",
@@ -2296,9 +2331,9 @@
       "translatedAt": "2026-11-18T03:42:53.031Z"
     },
     "content/en/guides/tutorials/development/snapshots/snapshots.md": {
-      "sourceHash": "f58f79a0129ef1f29f8a310a49fe938593c7da4a71a6a4a581edae5b7452c02b",
+      "sourceHash": "e063172ce51730dbcd6c7c5d134536b5f4bae67858e8575380696a6459df8cd2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/snapshots/snapshots.md",
-      "translatedAt": "2026-11-09T13:53:59.156Z"
+      "translatedAt": "2026-11-30T07:40:39.074Z"
     },
     "content/en/guides/tutorials/development/volume/external-volume.md": {
       "sourceHash": "ef6e5a03447cc82bee44eeb6c68153de2dbf1384eeb39e73429bd3113c4303ed",

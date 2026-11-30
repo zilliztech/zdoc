@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: shared-snapshots
 sidebar_label: "スナップショット"
-sidebar_position: 16
+sidebar_position: 15
 custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/snapshots.md"
 
 ---
