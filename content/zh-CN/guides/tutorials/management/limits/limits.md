@@ -80,7 +80,7 @@ import Admonition from '@theme/Admonition';
     | Serving - Free | 1 | 不论是否绑定有效支付方式，每个组织中最多只可创建一个 Free 集群。如需创建新的 Free 集群，请先删除现有的 Free 集群。 |
     | Serving - Serverless | 100 | 每个项目中最多创建 100 个 Serving 的 Serverless 集群。 |
     | Serving - Dedicated | 100 | 每个项目中最多创建 100 个 Serving 的 Dedicated 集群。 |
-    | On-demand | 20 | 每个项目中最多创建 100 个 Vector Lakebase。 |
+    | On-demand | 20 | 每个项目中最多创建 100 个湖检索型。 |
 
 ### CU\{#cus}
 
@@ -89,7 +89,7 @@ import Admonition from '@theme/Admonition';
 | **集群部署方式** | **限制** | **描述** |
 | --- | --- | --- |
 | Serving-Dedicated | CU 规格 &ast; Replica 数量 &lt;=204,800 | 在自助操作时，单个 Serving-Dedicated 集群最多使用 2,048 个 CU。如果创建了 Replica，CU 规格与 Replica 数量的乘积不得超过 204,800。 |
-| On-demand | 8&lt;= CU 规格 &lt;= 256 | 自助操作时，单个 Vector Lakebase 的 CU 配置范围为 8–256。 |
+| On-demand | 8&lt;= CU 规格 &lt;= 256 | 自助操作时，单个湖检索型的 CU 配置范围为 8–256。 |
 
 如需创建超过 2048 个 CU 规格的集群，请[联系我们](https://zilliz.com.cn/contact-sales?firstname=xushuang&lastname=hu&company=Zilliz&name=Zilliz&email=xushuang.hu@zilliz.com&fullname=hu%20xushuang&phone=--&country=)。
 
@@ -120,7 +120,7 @@ Dedicated 集群的容量上限会根据您选择的 CU 类型与 CU 大小的�
 
 - 每个 Serving-Dedicated 集群中最多可创建 1024 个 Database。
 
-- 每个 项目中最多可创建 100 个 Vector Lakebase 的 Database。
+- 每个 项目中最多可创建 100 个湖检索型的 Database。
 
 - 默认的 Default Database 不可删除。
 

@@ -1,7 +1,7 @@
 ---
-title: "快速开始：Vector Database | BYOC"
+title: "快速开始：使用 Serving 集群 | BYOC"
 slug: /quick-start
-sidebar_label: "快速开始：Vector Database"
+sidebar_label: "快速开始：使用 Serving 集群"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -19,7 +19,7 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# 快速开始：Vector Database
+# 快速开始：使用 Serving 集群
 
 Serving Cluster 同时集成了计算和存储能力，用于实时生产服务。在通过 Extract-Transform-Load（ETL）流水线清洗数据之后，您可以将数据导入 Serving Cluster。
 
@@ -47,7 +47,7 @@ Zilliz Cloud 提供 Bring-Your-Own-Cloud（BYOC）解决方案，使组织能够
 
 - 您的 BYOC 组织和项目均已就绪。
 
-如下步骤假设您已经创建了 Zilliz Cloud Vector Database，获取了可以访问该集群的 API Key 或鉴权凭据，并安装了相关 SDK。
+如下步骤假设您已经创建了 Zilliz Cloud Serving 集群，获取了可以访问该集群的 API Key 或鉴权凭据，并安装了相关 SDK。
 
 ## 步骤 1：建立连接\{#step-1-set-up-connection}
 
@@ -421,7 +421,7 @@ curl --request POST \
 
 ## 步骤 7：执行搜索\{#step-6-conduct-searches}
 
-当您需要执行 Search、Query 或 Hybrid Search 时，可以通过 session 将请求附加到上一步创建的 Vector Lakebase。
+当您需要执行 Search、Query 或 Hybrid Search 时，可以通过 session 将请求附加到上一步创建的湖检索型。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

@@ -26,7 +26,7 @@ import Procedures from '@site/src/components/Procedures';
 
 通过将 Zilliz Cloud 与 Prometheus 集成，您可以收集并监控与 Zilliz Cloud 集群相关的指标。
 
-Prometheus 集成仅导出 Vector Database 指标，不导出 Vector Lakebase Database 指标。
+Prometheus 集成仅导出 Serving 集群指标，不导出湖检索型 Database 指标。
 
 <Admonition type="info" title="说明">
 

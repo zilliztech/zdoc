@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: IEqzwRohQiApM6kTrMLccyWcncb
-sidebar_position: 5
+sidebar_position: 6
 displayed_sidebar: releasesSidebar
 
 ---
@@ -104,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 功能增强（Enhancements）\{#enhancements}
 
-        - **Vector Lakebase 支持私网连接（Private Endpoint）** — Vector Lakebase 现已支持 Private Endpoint，可通过私有网络安全访问 Vector Lakebase 搜索工作负载。设置流程与 Serving Cluster 一致。更多详情，请参考 [配置 Private Endpoint](./aliyun-private-link)。
+        - **湖检索型支持私网连接（Private Endpoint）** — 湖检索型现已支持 Private Endpoint，可通过私有网络安全访问湖检索工作负载。设置流程与 Serving Cluster 一致。更多详情，请参考 [配置 Private Endpoint](./aliyun-private-link)。
 
         - **数据预览增强** — 数据预览页面现已支持 Upsert 就地编辑单条记录、一键插入 10、50 或 100 条样例记录，以及无限翻页流畅浏览大规模数据集。
 

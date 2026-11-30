@@ -26,13 +26,13 @@ import TabItem from '@theme/TabItem';
 
 您可以将另一 Zilliz Cloud Serving 集群上的 Collection 用作 External Collection 的数据源。
 
-在 Zilliz Cloud 上，`external_source` 支持两种格式：`volume://<volume_name>/<path>` 与 `milvus://<instance_id>/<db_name>/<collection_name>`。`milvus://` 指向与目标集群同项目、同地域的另一 Vector Database（兼容 Milvus v3.0.x）上的 Collection。前缀必须小写；三段（实例/数据库/Collection）缺一不可，数据库为 `default` 时也须写明；末尾允许多一个 `/`。
+在 Zilliz Cloud 上，`external_source` 支持两种格式：`volume://<volume_name>/<path>` 与 `milvus://<instance_id>/<db_name>/<collection_name>`。`milvus://` 指向与目标集群同项目、同地域的另一 Serving 集群（兼容 Milvus v3.0.x）上的 Collection。前缀必须小写；三段（实例/数据库/Collection）缺一不可，数据库为 `default` 时也须写明；末尾允许多一个 `/`。
 
 ## 开始前\{#before-you-start}
 
 - 已获取具有足够权限的 **API key**（跨集群源：对目标读写、对源只读）；不支持“用户名:密码”。
 
-- 跨集群源：源为与目标**同项目、同地域**的另一 Vector Database（**兼容 Milvus v3.0.x**）上的普通 Collection（不能是另一张外表）；目标为 Vector Lakebase 搜索数据库，经项目端点 + 查询集群访问。
+- 跨集群源：源为与目标**同项目、同地域**的另一 Serving 集群（**兼容 Milvus v3.0.x**）上的普通 Collection（不能是另一张外表）；目标为湖检索型数据库，经项目端点 + 查询集群访问。
 
 - 跨集群源（`milvus://`）当前仅支持 SDK 与 RESTful API，控制台不支持此源类型。值得注意的是，`milvus://` 仅支持如下云厂商：**阿里云、腾讯云。**
 
@@ -42,7 +42,7 @@ import TabItem from '@theme/TabItem';
 
 <Admonition type="info" title="说明">
 
-使用 Python 时，请使用 API key 连接项目端点，并传入 `option={"cluster_id": "<query cluster id>"}`，其中 `<query cluster id>` 为查询集群的 ID，即为目标数据库提供计算资源的 Vector Lakebase。有关项目端点的详细信息，请参见[连接 Vector Lakebase 搜索](./connect-for-vector-lakebase)。
+使用 Python 时，请使用 API key 连接项目端点，并传入 `option={"cluster_id": "<query cluster id>"}`，其中 `<query cluster id>` 为查询集群的 ID，即为目标数据库提供计算资源的湖检索型。有关项目端点的详细信息，请参见[连接湖检索](./connect-for-lake-search)。
 
 </Admonition>
 

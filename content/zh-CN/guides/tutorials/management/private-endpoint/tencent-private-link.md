@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 本小节主要介绍如何在您的腾讯云 VPC 和您托管在腾讯云上的 Zilliz Cloud 集群之间建立私网连接。
 
-您需要在 Zilliz Cloud 项目中创建 Private Endpoint。创建完成后，Private Endpoint 将适用于项目下所有与 Private Endpoint 云服务提供商和地域相同的**Dedicated** **Serving** **集群**或 **Vector Lakebase**。
+您需要在 Zilliz Cloud 项目中创建 Private Endpoint。创建完成后，Private Endpoint 将适用于项目下所有与 Private Endpoint 云服务提供商和地域相同的**Dedicated** **Serving** **集群**或 **湖检索型**。
 
 <Admonition type="info" title="说明">
 

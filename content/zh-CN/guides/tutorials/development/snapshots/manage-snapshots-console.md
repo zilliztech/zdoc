@@ -43,7 +43,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Procedures>
 
-1. 在左侧导航中单击 **Vector Database**，然后在集群列表中单击目标集群。
+1. 在左侧导航中单击 **Serving 集群**，然后在集群列表中单击目标集群。
 
 1. 在集群树中单击目标 Collection。
 

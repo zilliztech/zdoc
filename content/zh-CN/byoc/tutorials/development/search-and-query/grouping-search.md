@@ -940,8 +940,25 @@ console.log(response.results);
 <TabItem value='csharp'>
 
 ```csharp
-// Note: Ordering groups by a scalar field uses the project-endpoint session API,
-// which is not yet supported in milvus-sdk-csharp as of v3.0.0.
+// Prerequisite: client is connected to the project endpoint;
+// clusterId identifies the on-demand cluster containing product_catalog.
+var session = client.Session(clusterId);
+var queryVector = new ReadOnlyMemory<float>(new float[] { 0.14529211512077012f, 0.9147257273453546f, 0.7965055218724449f, 0.7009258593102812f, 0.5605206522382088f });
+SearchResp response = await session.SearchAsync(new SearchReq
+{
+    CollectionName = "product_catalog",
+    Vectors = [queryVector],
+    VectorFieldName = "embedding",
+    Limit = 20,
+    Parameters = new SearchParameters
+    {
+        OutputFields = { "category", "price", "rating" },
+        GroupByField = "category",
+        GroupSize = 3,
+        StrictGroupSize = true,
+        OrderByFields = { new OrderByField("price", AggregationDirection.Asc) }
+    }
+});
 ```
 
 </TabItem>

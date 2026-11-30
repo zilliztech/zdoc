@@ -1,13 +1,13 @@
 ---
-title: "连接到 Vector Database | Cloud"
-slug: /connect-to-vector-database
-sidebar_label: "连接到 Vector Database"
+title: "连接到 Serving 集群 | BYOC"
+slug: /connect-to-serving-cluster
+sidebar_label: "连接到 Serving 集群"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud 提供多种 Vector Database 部署选项，以满足不同的业务需求。 | Cloud"
+description: "Zilliz Cloud 提供多种 Serving 集群部署选项，以满足不同的业务需求。 | BYOC"
 type: origin
 token: BPy2wUkRkiVfDjkdIB7cKiYSnud
 sidebar_position: 1
@@ -19,9 +19,9 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# 连接到 Vector Database
+# 连接到 Serving 集群
 
-Zilliz Cloud 提供多种 Vector Database 部署选项，以满足不同的业务需求。
+Zilliz Cloud 提供多种 Serving 集群部署选项，以满足不同的业务需求。
 
 - **Free**：适合学习和个人项目入门使用，但在存储容量、vCU 消耗和 Collection 数量上有限制。
 

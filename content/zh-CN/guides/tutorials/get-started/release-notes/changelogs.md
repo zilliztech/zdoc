@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "最近更新：2026 年 10 月 29 日 | Cloud"
+description: "最近更新：2026 年 11 月 30 日 | Cloud"
 type: origin
 token: JziCwn071iCV1tkX4NZcwGSDnmc
 sidebar_position: 1
@@ -22,7 +22,7 @@ import Grid from '@site/src/components/Grid';
 
 # 变更日志
 
-**最近更新**：2026 年 10 月 29 日
+**最近更新**：2026 年 11 月 30 日
 
 <Grid columnSize="2" widthRatios="24,75">
 
@@ -34,13 +34,37 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 更多 Vector Lakebase 特性正在开发中。
+        - 更多湖检索型特性正在开发中。
 
     </div>
 
 </Grid>
 
 ## 2026\{#2026}
+
+<Grid columnSize="2" widthRatios="24,75">
+
+    <div>
+
+        **[2026 年 11 月 30 日](./release-notes-2611#lake-search-ga)**
+
+    </div>
+
+    <div>
+
+        - 湖检索型现已在 Zilliz Cloud 支持区域正式开放，适用于企业版及以上套餐的项目。湖检索型最初作为 Vector Lakebase 的一部分用于公测。你可以使用按需计算资源直接在对象存储中搜索数据。
+
+            - **External Collection**。可直接对 Parquet、Lance 与 Iceberg 数据集构建索引并执行搜索。刷新 External Collection 即可同步源数据的变更。更多内容，可以参考 [创建 External Collection](./create-external-collection)。
+
+            - <strong>湖检索型集群。</strong>通过向量搜索和查询来探索数据集。集群会在收到请求时自动启动，并在可配置的空闲时段后自动缩容至零。详情请参阅[创建湖检索型集群](./create-lake-search-cluster)。
+
+            开始使用湖检索，请参阅[快速开始：湖检索（Managed Collection）](./quick-start-to-lake-search)和[快速开始：湖检索（External Collection）](./quick-start-to-external-data-lake-search)。
+
+            关于开放云地域，可以参考自 [云服务提供商和地域](./cloud-providers-and-regions)。
+
+    </div>
+
+</Grid>
 
 <Grid columnSize="2" widthRatios="24,75">
 
@@ -90,7 +114,7 @@ import Grid from '@site/src/components/Grid';
 
         - 📥 [数据回填](./data-backfill)功能会基于主键，从 Parquet 文件中对现有实体的选定字段进行批量更新，支持 `coalesce`、`overwrite` 和 `replace` 模式，还附带无变更预检查功能。
 
-        - ⏱️ [Vector Lakebase 的 Keep-warm 策略](./manage-vector-lakebase#configure-keep-warm-schedule)采用每周运行窗口机制，可在控制台中管理，也可通过 `keepWarm` API 对象进行管理。
+        - ⏱️ [湖检索型的 Keep-warm 策略](./manage-lake-search-clusters#configure-keep-warm-schedule)采用每周运行窗口机制，可在控制台中管理，也可通过 `keepWarm` API 对象进行管理。
 
         - 📦 从 Milvus 迁移数据时，现在可以[跳过为每个集合创建索引的步骤](./via-endpoint)，后续再统一构建索引。
 
@@ -132,9 +156,9 @@ import Grid from '@site/src/components/Grid';
 
         - 💾 [存储集成](./integrate-with-alibaba-cloud-oss)及[外部 Volume](./external-volume) 在 BYOC 项目中可用。
 
-        - 📈 Vector Lakebase 支持 [Collection 级监控指标](./metrics-alerts-reference)。
+        - 📈 湖检索型支持 [Collection 级监控指标](./metrics-alerts-reference)。
 
-        - 💳 Vector Lakebase 和外部 Volume 开始计费。关于费用相关说明，可以参考[按需计算费用](./vector-lakebase-cost)及[存储费用](./storage-cost)。
+        - 💳 湖检索型和外部 Volume 开始计费。关于费用相关说明，可以参考[按需计算费用](./lake-search-cost)及[存储费用](./storage-cost)。
 
         - 💻 [可编程第三方存储集成](/reference/restful/storage-integration-operations-v2)支持通过 RESTful 接口进行创建。
 
@@ -194,19 +218,19 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        **[2026 年 5 月 20 日](./release-notes-2605#vector-lakebase-public-preview)**
+        **[2026 年 5 月 20 日](./release-notes-2605#public-preview)**
 
     </div>
 
     <div>
 
-        - 🏠 Zilliz Cloud 从向量数据库产品演进为 Vector Lakebase 平台，重点功能包括： 
+        - 🏠 Zilliz Cloud 从向量数据库产品演进为湖检索型平台，重点功能包括： 
 
-            - [Vector Lakebase 搜索](./connect-for-vector-lakebase)
+            - [湖检索](./connect-for-lake-search)
 
             - [外部数据湖搜索](./create-external-collection)
 
-        - 🐦 Milvus v3.0.x 在 Zilliz Cloud 针对 Vector Lakebase 能力进入公测（Public Review），主要功能包括：    
+        - 🐦 Milvus v3.0.x 在 Zilliz Cloud 针对湖检索型能力进入公测（Public Review），主要功能包括：    
 
             - [外部集合](./create-external-collection)与回填
 

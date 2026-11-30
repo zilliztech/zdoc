@@ -62,7 +62,7 @@ import Admonition from '@theme/Admonition';
 
 <Admonition type="info" title="说明">
 
-在 Vector Lakebase Database 中，当前仅支持部分 Collection 级别监控指标。支持的指标包括：**读请求 QPS**、**每秒 Search NQ**、**读请求延时**、**读请求失败率**、**Entity 数量**。这些指标可在控制台中查看。本版本暂不支持通过 Prometheus 导出 Vector Lakebase Database 指标。
+在湖检索型 Database 中，当前仅支持部分 Collection 级别监控指标。支持的指标包括：**读请求 QPS**、**每秒 Search NQ**、**读请求延时**、**读请求失败率**、**Entity 数量**。这些指标可在控制台中查看。本版本暂不支持通过 Prometheus 导出湖检索型 Database 指标。
 
 </Admonition>
 
@@ -91,13 +91,13 @@ import Admonition from '@theme/Admonition';
 
 | 指标名称 | 描述 | 推荐操作 |
 | --- | --- | --- |
-| 读请求 QPS ✦ | 每秒读取请求（vector search, hybrid search and query）的数量。<br/>该指标同样适用于 Vector Lakebase Database 中的 Managed Collection 和 External Collection。 | 有关系统性能监控，请参阅[向量数据库性能测试工具](https://zilliz.com.cn/vector-database-benchmark-tool?database=ZillizCloud,Milvus,PgVector,ElasticCloud,Pinecone,QdrantCloud,WeaviateCloud&dataset=medium&filter=none,low,high)。 |
+| 读请求 QPS ✦ | 每秒读取请求（vector search, hybrid search and query）的数量。<br/>该指标同样适用于湖检索型 Database 中的 Managed Collection 和 External Collection。 | 有关系统性能监控，请参阅[向量数据库性能测试工具](https://zilliz.com.cn/vector-database-benchmark-tool?database=ZillizCloud,Milvus,PgVector,ElasticCloud,Pinecone,QdrantCloud,WeaviateCloud&dataset=medium&filter=none,low,high)。 |
 | 写请求 QPS ✦ | 每秒写入请求（insert、bulk insert、upsert 和 delete）的数量。 | 有关系统性能监控，请参阅[向量数据库性能测试工具](https://zilliz.com.cn/vector-database-benchmark-tool?database=ZillizCloud,Milvus,PgVector,ElasticCloud,Pinecone,QdrantCloud,WeaviateCloud&dataset=medium&filter=none,low,high)。 |
-| 每秒 Search NQ ✦ | 每秒搜索请求中携带的查询向量数量。<br/>该指标同样适用于 Vector Lakebase Database 中的 Managed Collection 和 External Collection。 |  |
+| 每秒 Search NQ ✦ | 每秒搜索请求中携带的查询向量数量。<br/>该指标同样适用于湖检索型 Database 中的 Managed Collection 和 External Collection。 |  |
 | 每秒写请求 Entity 数量 ✦ | 所有写操作（insert、upsert、bulk insert 和 delete）中每秒写入的 Entity 数量。 |  |
-| 读请求延时（Latency）✦ | 客户端向服务器发起读请求（search 和 query）到客户端收到响应之间的时间差。<br/>该指标同样适用于 Vector Lakebase Database 中的 Managed Collection 和 External Collection。<br/>在右侧扩展的下拉菜单中选择**平均值**或 **P99** 将显示对应的平均延时或 P99 延时。 | - |
+| 读请求延时（Latency）✦ | 客户端向服务器发起读请求（search 和 query）到客户端收到响应之间的时间差。<br/>该指标同样适用于湖检索型 Database 中的 Managed Collection 和 External Collection。<br/>在右侧扩展的下拉菜单中选择**平均值**或 **P99** 将显示对应的平均延时或 P99 延时。 | - |
 | 写请求延时（Latency）✦ | 客户端向服务器发起写请求（insert、upsert 和 delete）到客户端收到响应之间的时间差。<br/>在右侧扩展的下拉菜单中选择**平均值**或 **P99** 将显示对应的平均延时或 P99 延时。 | - |
-| 读请求失败率 ✦ | 失败读请求（search 和 query）在每秒所有读请求中所占的百分比。<br/>该指标同样适用于 Vector Lakebase Database 中的 Managed Collection 和 External Collection。 | [配置告警](./manage-project-alerts)以监控读请求失败率。 |
+| 读请求失败率 ✦ | 失败读请求（search 和 query）在每秒所有读请求中所占的百分比。<br/>该指标同样适用于湖检索型 Database 中的 Managed Collection 和 External Collection。 | [配置告警](./manage-project-alerts)以监控读请求失败率。 |
 | 写请求失败率 ✦ | 失败写请求（insert、bulk insert、upsert 和 delete）在每秒所有写请求中所占的百分比。 | [配置告警](./manage-project-alerts)以监控写请求失败率。 |
 | 慢查询数量 ✦ | 统计慢查询数量，包括 search 和 query 请求数。默认情况下，查询延时超过 5 秒的查询被视为慢查询。<br/>有关更多集群类型信息，请参阅 [Zilliz Cloud 版本对比](./select-zilliz-cloud-service-plans)。 | 通过适当调整集群配置，可以识别存在问题的查询并优化性能。 |
 | 集群写入性能使用率 | 集群的 insert/upsert 操作存在相应的速率限制。当前写入速率与限制的比值即为集群的写入性能利用率。<br/>有关更多集群类型信息，请参阅 [Zilliz Cloud 版本对比](./select-zilliz-cloud-service-plans)。 | 如果该利用率过高（建议超过 80%），建议您降低写入速率。 |
@@ -109,7 +109,7 @@ import Admonition from '@theme/Admonition';
 | 指标名称 | 描述 | 推荐操作 |
 | --- | --- | --- |
 | Collection 数量 | 集群中已创建的 Collection 数量。 | - |
-| Entity 数量 ✦ | 集群或 Collection 中通过 Insert 和 Bulk Insert 操作插入的 Entity 总数。<br/>该指标同样适用于 Vector Lakebase Database 中的 Managed Collection 和 External Collection。<br/>在右侧扩展的下拉菜单中选择指定的 collection，将显示该 collection 中已插入的 entity 数量。 | - |
+| Entity 数量 ✦ | 集群或 Collection 中通过 Insert 和 Bulk Insert 操作插入的 Entity 总数。<br/>该指标同样适用于湖检索型 Database 中的 Managed Collection 和 External Collection。<br/>在右侧扩展的下拉菜单中选择指定的 collection，将显示该 collection 中已插入的 entity 数量。 | - |
 | 已加载 Entity 数量近似值 ✦ | 集群或 Collection 中已加载 Entity 数量的近似值。<br/>在右侧扩展的下拉菜单中选择指定的 collection，将显示该 collection 中已加载的 entity 数量。<br/>该指标仅适用于 **Dedicated 企业版** 或 **BYOC**。有关更多集群类型信息，请参阅 [Zilliz Cloud 版本对比](./select-zilliz-cloud-service-plans)。 | 如需查看精确、实时的 Entity 计数，请参考 Collection 详情页中的“已加载 Entity 数量”或者使用 [count(&ast;)](./count-entities)。 |
 | 未加载的 Collection 数量 | 统计集群中未加载的 collection 数量。<br/>该指标仅适用于 **Dedicated 企业版** 或 **BYOC**。有关更多集群类型信息，请参阅 [Zilliz Cloud 版本对比](./select-zilliz-cloud-service-plans)。 | 可凭借该指标判断是否需要清理数据或继续加载 collection。 |
 

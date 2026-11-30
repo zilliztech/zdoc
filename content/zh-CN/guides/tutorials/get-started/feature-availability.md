@@ -82,7 +82,7 @@ Zilliz Cloud 文档中，每个功能会以标签形式标注其当前支持阶�
 
 ### 公测版\{#public-preview}
 
-- [Vector Lakebase](./create-vector-lakebase)（腾讯云、亚马逊云科技）
+- [湖检索型](./create-lake-search-cluster)（腾讯云、亚马逊云科技）
 
 <Admonition type="info" title="说明">
 

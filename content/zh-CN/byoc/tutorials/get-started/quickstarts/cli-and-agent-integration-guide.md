@@ -155,7 +155,7 @@ npx skills add zilliztech/zilliz-skill
 
 - 编写自动化运维脚本，以支持可重复执行的工作流。
 
-- 让您的 Agent 自动调用 Vector Database 或 Vector Lakebase 服务。
+- 让您的 Agent 自动调用 Serving 集群或湖检索型服务。
 
 ### 工具对比\{#tool-comparison}
 

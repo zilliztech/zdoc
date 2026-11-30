@@ -30,7 +30,7 @@ import Admonition from '@theme/Admonition';
 
 - **Serverless 集群**：存储在您的 Serverless cluster 中的数据。
 
-- **Database**：存储在用于 Vector Lakebase 搜索的 Database 中的数据。
+- **Database**：存储在用于湖检索的 Database 中的数据。
 
     - Managed Collection 中的数据和索引。
 

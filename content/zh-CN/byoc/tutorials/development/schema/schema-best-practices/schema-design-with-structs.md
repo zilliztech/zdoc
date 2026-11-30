@@ -121,7 +121,7 @@ CoVLA 数据集是一个大规模、多模态的驾驶数据集，包含 10000 �
 
 您会发现 CoVLA 数据集的结构非常复杂，层级较多。收集到的数据分成了多个 `.jsonl` 文件与原始视频片段（`.mp4`）一起存放在数据集中。
 
-在 Zilliz Cloud 中，您可以使用 JSON 字段或者 Struct Array 字段来处理多层嵌套结构。当内层嵌套结构中包含向量字段时，Struct Array 成为了唯一选择。但是，Struct Array 字段内的 Struct 不支持再嵌套 JSON 字段或 Struct 字段在兼容 Milvus v3.0.x 的 Dedicated 集群上，支持在 Struct 内包含一层标量 array 子字段；Vector Lakebase 暂不支持该能力。为了将 CoVLA 数据集存入 Collection，您需要移除不必要的嵌套层级。
+在 Zilliz Cloud 中，您可以使用 JSON 字段或者 Struct Array 字段来处理多层嵌套结构。当内层嵌套结构中包含向量字段时，Struct Array 成为了唯一选择。但是，Struct Array 字段内的 Struct 不支持再嵌套 JSON 字段或 Struct 字段在兼容 Milvus v3.0.x 的 Dedicated 集群上，支持在 Struct 内包含一层标量 array 子字段；湖检索型暂不支持该能力。为了将 CoVLA 数据集存入 Collection，您需要移除不必要的嵌套层级。
 
 下图展示了最终的建模结果：
 

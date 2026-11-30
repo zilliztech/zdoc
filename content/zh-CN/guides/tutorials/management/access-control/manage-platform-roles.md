@@ -46,7 +46,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 管理项目角色\{#manage-project-roles}
 
-项目角色控制特定项目内的访问权限。使用项目角色管理项目成员、集群生命周期操作、Vector Lakebase 访问、集成、备份、迁移、告警、Volume 以及项目作用域的数据访问。
+项目角色控制特定项目内的访问权限。使用项目角色管理项目成员、集群生命周期操作、湖检索型访问、集成、备份、迁移、告警、Volume 以及项目作用域的数据访问。
 
 <Admonition type="info" title="说明">
 

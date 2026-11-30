@@ -1,7 +1,7 @@
 ---
-title: "Vector Lakebase 搜索 | Cloud"
-slug: /vector-lakebase-search
-sidebar_label: "Vector Lakebase 搜索"
+title: "湖检索 | Cloud"
+slug: /search-in-lake-search
+sidebar_label: "湖检索"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -18,7 +18,7 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 
 
-# Vector Lakebase 搜索
+# 湖检索
 
 ## Prompt\{#prompt}
 

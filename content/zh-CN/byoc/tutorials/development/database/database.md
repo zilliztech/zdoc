@@ -1,7 +1,7 @@
 ---
-title: "Vector Database 中的 Database | BYOC"
+title: "Serving 集群中的 Database | BYOC"
 slug: /database
-sidebar_label: "Vector Database 中的 Database"
+sidebar_label: "Serving 集群中的 Database"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -21,7 +21,7 @@ import TabItem from '@theme/TabItem';
 
 import Procedures from '@site/src/components/Procedures';
 
-# Vector Database 中的 Database
+# Serving 集群中的 Database
 
 Zilliz Cloud 在集群和 Collection 之间引入了一层 **Database**，可帮助您更高效地组织和管理数据，同时满足您的多租需求。
 

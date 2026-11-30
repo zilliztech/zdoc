@@ -30,7 +30,7 @@ module.exports = [
           {
             "type": "doc",
             "id": "tutorials/get-started/quickstarts/quick-start",
-            "label": "快速开始：Vector Database",
+            "label": "快速开始：使用 Serving 集群",
             "key": "doc:tutorials/get-started/quickstarts/quick-start"
           }
         ]
@@ -147,9 +147,9 @@ module.exports = [
     "items": [
       {
         "type": "doc",
-        "id": "tutorials/development/connect-to-vector-database",
-        "label": "连接到 Vector Database",
-        "key": "doc:tutorials/development/connect-to-vector-database"
+        "id": "tutorials/development/connect-to-serving-cluster",
+        "label": "连接到 Serving 集群",
+        "key": "doc:tutorials/development/connect-to-serving-cluster"
       },
       {
         "type": "category",
@@ -396,7 +396,7 @@ module.exports = [
           {
             "type": "doc",
             "id": "tutorials/development/database/database",
-            "label": "Vector Database 中的 Database",
+            "label": "Serving 集群中的 Database",
             "key": "doc:tutorials/development/database/database"
           }
         ]
@@ -1337,14 +1337,14 @@ module.exports = [
               {
                 "type": "link",
                 "href": "/docs/byoc/database",
-                "label": "Vector Database 中的 Database",
+                "label": "Serving 集群中的 Database",
                 "key": "ref:tutorials/management/clusters/dedicated-cluster/database"
               }
             ]
           },
           {
             "type": "category",
-            "label": "按需计算",
+            "label": "湖检索型",
             "key": "category:tutorials/management/clusters/on-demand-compute",
             "items": []
           },

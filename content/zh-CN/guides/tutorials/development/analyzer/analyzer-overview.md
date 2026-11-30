@@ -485,7 +485,7 @@ Zilliz Cloud 提供以下内置 Analyzer，每种 Analyzer 都针对特定的文
 
 **分词器**是自定义 Analyzer 的**必需**组件，它通过将输入文本拆分为独立单元（即 **token**）来启动 Analyzer 管道。根据分词器类型，分词过程会遵循特定规则，例如按空格或标点符号拆分。这样可以更精确、独立地处理每个单词或短语。
 
-例如，分词器会将文本 `"Vector Database Built for Scale"` 转换为多个独立的 token：
+例如，分词器会将文本 `"Serving 集群 Built for Scale"` 转换为多个独立的 token：
 
 ```plaintext
 ["Vector", "Database", "Built", "for", "Scale"]

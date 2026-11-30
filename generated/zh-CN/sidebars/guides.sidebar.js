@@ -24,19 +24,19 @@ module.exports = [
           {
             "type": "doc",
             "id": "tutorials/get-started/quickstarts/quick-start",
-            "label": "快速开始：Vector Database",
+            "label": "快速开始：使用 Serving 集群",
             "key": "doc:tutorials/get-started/quickstarts/quick-start"
           },
           {
             "type": "doc",
-            "id": "tutorials/get-started/quickstarts/quick-start-to-vector-lakebase",
-            "label": "快速开始：Vector Lakebase",
-            "key": "doc:tutorials/get-started/quickstarts/quick-start-to-vector-lakebase"
+            "id": "tutorials/get-started/quickstarts/quick-start-to-lake-search",
+            "label": "快速开始：湖检索（Managed Collection）",
+            "key": "doc:tutorials/get-started/quickstarts/quick-start-to-lake-search"
           },
           {
             "type": "doc",
             "id": "tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search",
-            "label": "快速开始：External Data Lake Search",
+            "label": "快速开始：湖检索（External Collection）",
             "key": "doc:tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search"
           }
         ]
@@ -166,6 +166,12 @@ module.exports = [
             "id": "tutorials/get-started/release-notes/changelogs",
             "label": "变更日志",
             "key": "doc:tutorials/get-started/release-notes/changelogs"
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/get-started/release-notes/release-notes-2611",
+            "label": "2026/11",
+            "key": "doc:tutorials/get-started/release-notes/release-notes-2611"
           },
           {
             "type": "doc",
@@ -364,15 +370,15 @@ module.exports = [
     "items": [
       {
         "type": "doc",
-        "id": "tutorials/development/connect-to-vector-database",
-        "label": "连接到 Vector Database",
-        "key": "doc:tutorials/development/connect-to-vector-database"
+        "id": "tutorials/development/connect-to-serving-cluster",
+        "label": "连接到 Serving 集群",
+        "key": "doc:tutorials/development/connect-to-serving-cluster"
       },
       {
         "type": "doc",
-        "id": "tutorials/development/connect-for-vector-lakebase",
-        "label": "连接 Vector Lakebase",
-        "key": "doc:tutorials/development/connect-for-vector-lakebase"
+        "id": "tutorials/development/connect-for-lake-search",
+        "label": "连接湖检索型",
+        "key": "doc:tutorials/development/connect-for-lake-search"
       },
       {
         "type": "category",
@@ -388,7 +394,7 @@ module.exports = [
           {
             "type": "doc",
             "id": "tutorials/development/search-and-query/dql-sessions-external-collection",
-            "label": "按需 DQL 操作",
+            "label": "湖检索型 DQL 操作",
             "key": "doc:tutorials/development/search-and-query/dql-sessions-external-collection"
           },
           {
@@ -625,14 +631,14 @@ module.exports = [
           {
             "type": "doc",
             "id": "tutorials/development/database/database",
-            "label": "Vector Database 中的 Database",
+            "label": "Serving 集群中的 Database",
             "key": "doc:tutorials/development/database/database"
           },
           {
             "type": "doc",
-            "id": "tutorials/development/database/vector-lakebase-database",
-            "label": "Vector Lakebase 中的 Database",
-            "key": "doc:tutorials/development/database/vector-lakebase-database"
+            "id": "tutorials/development/database/lake-search-database",
+            "label": "湖检索型中的 Database",
+            "key": "doc:tutorials/development/database/lake-search-database"
           }
         ]
       },
@@ -1711,39 +1717,39 @@ module.exports = [
               {
                 "type": "link",
                 "href": "/docs/database",
-                "label": "Vector Database 中的 Database",
+                "label": "Serving 集群中的 Database",
                 "key": "ref:tutorials/management/clusters/dedicated-cluster/database"
               }
             ]
           },
           {
             "type": "category",
-            "label": "按需计算",
+            "label": "湖检索型",
             "key": "category:tutorials/management/clusters/on-demand-compute",
             "items": [
               {
                 "type": "doc",
-                "id": "tutorials/management/clusters/on-demand-compute/create-vector-lakebase",
-                "label": "创建 Compute Cluster",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/create-vector-lakebase"
+                "id": "tutorials/management/clusters/on-demand-compute/create-lake-search-cluster",
+                "label": "创建湖检索型集群",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/create-lake-search-cluster"
               },
               {
                 "type": "link",
-                "href": "/docs/connect-for-vector-lakebase",
-                "label": "连接 Vector Lakebase",
-                "key": "ref:tutorials/management/clusters/on-demand-compute/connect-for-vector-lakebase"
+                "href": "/docs/connect-for-lake-search",
+                "label": "连接 湖检索型",
+                "key": "ref:tutorials/management/clusters/on-demand-compute/connect-for-lake-search"
               },
               {
                 "type": "doc",
-                "id": "tutorials/management/clusters/on-demand-compute/manage-vector-lakebase",
-                "label": "管理 Compute Cluster",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/manage-vector-lakebase"
+                "id": "tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters",
+                "label": "管理湖检索型集群",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters"
               },
               {
                 "type": "link",
-                "href": "/docs/vector-lakebase-database",
-                "label": "Vector Lakebase 中的 Database",
-                "key": "ref:tutorials/management/clusters/on-demand-compute/vector-lakebase-database"
+                "href": "/docs/lake-search-database",
+                "label": "湖检索型中的 Database",
+                "key": "ref:tutorials/management/clusters/on-demand-compute/lake-search-database"
               }
             ]
           },
@@ -2386,9 +2392,9 @@ module.exports = [
             "items": [
               {
                 "type": "doc",
-                "id": "tutorials/management/cost-management/understand-cost/vector-lakebase-cost",
-                "label": "Vector Lakebase 费用",
-                "key": "doc:tutorials/management/cost-management/understand-cost/vector-lakebase-cost"
+                "id": "tutorials/management/cost-management/understand-cost/lake-search-cost",
+                "label": "湖检索型费用",
+                "key": "doc:tutorials/management/cost-management/understand-cost/lake-search-cost"
               },
               {
                 "type": "doc",
@@ -2642,9 +2648,9 @@ module.exports = [
               },
               {
                 "type": "doc",
-                "id": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/vector-lakebase-search",
-                "label": "Vector Lakebase 搜索",
-                "key": "doc:tutorials/tools/agents-and-prompts/zilliz-ai-prompts/vector-lakebase-search"
+                "id": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search",
+                "label": "湖检索",
+                "key": "doc:tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search"
               },
               {
                 "type": "doc",

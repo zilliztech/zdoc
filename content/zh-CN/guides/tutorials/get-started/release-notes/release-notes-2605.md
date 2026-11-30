@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: A2JWwWmori22ZMkvZfEch3wZn5e
-sidebar_position: 6
+sidebar_position: 7
 displayed_sidebar: releasesSidebar
 
 ---
@@ -56,13 +56,13 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Vector Lakebase 进入公测版（Public Preview）\{#vector-lakebase-public-preview}
+        ## 湖检索型进入公测版（Public Preview）\{#public-preview}
 
-        在这次重要发布中，Zilliz Cloud 从“向量数据库产品”进化为“Vector Lakebase 平台”。
+        在这次重要发布中，Zilliz Cloud 从“向量数据库产品”进化为“湖检索型平台”。
 
         升级后，原有向量数据库服务成为面向低时延关键负载的实时服务层；同时平台整体扩展了数据与计算能力，以更好支持现代 AI 与 Agent 应用所需的语义搜索与分析闭环。
 
-        Vector Lakebase 基于 S3 的统一数据底座，通过三种访问模式支撑 AI 与 Agent 负载：
+        湖检索型基于 S3 的统一数据底座，通过三种访问模式支撑 AI 与 Agent 负载：
 
         - **实时检索（Real-time Retrieval）**：用于低时延生产服务；
 
@@ -70,23 +70,23 @@ import Grid from '@site/src/components/Grid';
 
         - **批处理分析（Batch Analytics）**：用于离线挖掘与数据集优化。
 
-        Vector Lakebase 采用完全解耦的存储-计算架构。数据存储在“数据库（Databases）”中——这是项目级向量存储，独立于任何计算集群——团队可在其中存储无限量向量，以及文本、JSON、标签、地理空间数据和其他属性类型。
+        湖检索型采用完全解耦的存储-计算架构。数据存储在“数据库（Databases）”中——这是项目级向量存储，独立于任何计算集群——团队可在其中存储无限量向量，以及文本、JSON、标签、地理空间数据和其他属性类型。
 
-        尤其值得关注的是，Zilliz Vector Lakebase 引入了以下关键能力：
+        尤其值得关注的是，Zilliz 湖检索型引入了以下关键能力：
 
-        **Vector Lakebase 搜索（Vector Lakebase 搜索）**
+        **湖检索**
 
         交互式探索与批处理分析通常运行在比在线服务大 1 到 3 个数量级的数据集上，包含反馈数据、日志、Agent 笔记和爬取语料等。这类负载通常是任务驱动而非持续运行，计算资源有超过 97% 的时间处于空闲状态。因此，从成本角度看，使用长期常开的超大向量数据库集群往往难以合理化。
 
-        Zilliz Vector Lakebase 搜索 直接按对象存储与 Vector Lakebase 计费——类似 AWS Lambda，费用主要由分配资源规模和执行时间决定，同时存储成本基本贴近底层 S3 成本。
+        Zilliz &#36;1&#36;2湖检索&#36;1&#36;2直&#36;1&#36;2接按对象存储与湖检索型计费——类似 AWS Lambda，费用主要由分配资源规模和执行时间决定，同时存储成本基本贴近底层 S3 成本。
 
-        对于这类非持续在线负载，Vector Lakebase 搜索 与 Serverless 都采用按量付费模型。但实验显示：在 10 亿向量规模、每月累计 10 小时活跃计算的场景下，Vector Lakebase 搜索 总成本仅约为 Serverless 的 1/15（318 美元 vs. 4,937 美元）。
+        对于这类非持续在线负载，&#36;1&#36;2湖检索&#36;1&#36;2与&#36;1&#36;2 Serverless 都采用按量付费模型。但实验显示：在 10 亿向量规模、每月累计 10 小时活跃计算的场景下，&#36;1&#36;2湖检索&#36;1&#36;2总&#36;1&#36;2成本仅约为 Serverless 的 1/15（318 美元 vs. 4,937 美元）。
 
-        详情请参考 [快速开始：按需搜索](./quick-start-to-vector-lakebase) 与 [按需计算费用](./vector-lakebase-cost)。
+        详情请参考 [快速开始：按需搜索](./quick-start-to-lake-search) 与 [按需计算费用](./lake-search-cost)。
 
         **外部数据湖搜索（External Data Lake Search）**
 
-        Zilliz Vector Lakebase 提供全托管存储与查询计算，同时也支持已具备自有数据湖基础设施与治理流水线的客户。
+        Zilliz 湖检索型提供全托管存储与查询计算，同时也支持已具备自有数据湖基础设施与治理流水线的客户。
 
         对于 AI 负载，关键挑战在于如何直接在湖数据之上实现高效检索与语义探索。传统系统如 Spark、Ray 更擅长全量扫描与 Map-Reduce 计算，而非基于索引加速的语义检索。
 
@@ -94,11 +94,11 @@ import Grid from '@site/src/components/Grid';
 
         了解如何为现有数据湖建立索引与加速，请参见 [快速开始：External Data Lake Search](./quick-start-to-external-data-lake-search)。
 
-        Vector Lakebase 可通过 Zilliz Cloud 控制台、REST API、PyMilvus 与 Zilliz CLI 访问。其引入了基于使用量的计费模型，覆盖计算、存储与存储请求，包括 Query CU、Indexing CU、Project Database Storage 与 Storage Requests。
+        湖检索型可通过 Zilliz Cloud 控制台、REST API、PyMilvus 与 Zilliz CLI 访问。其引入了基于使用量的计费模型，覆盖计算、存储与存储请求，包括 Query CU、Indexing CU、Project Database Storage 与 Storage Requests。
 
         ## Milvus 3.0 公测预览（Public Preview）\{#milvus-30-public-preview}
 
-        随着 Vector Lakebase 发布，Zilliz 同步推出 Milvus 3.0 公测预览。该版本中，Milvus 通过开放数据格式及与现有数据湖和大规模数据处理引擎的更广泛集成，将向量数据库能力扩展到 AI 数据基础设施栈。
+        随着湖检索型发布，Zilliz 同步推出 Milvus 3.0 公测预览。该版本中，Milvus 通过开放数据格式及与现有数据湖和大规模数据处理引擎的更广泛集成，将向量数据库能力扩展到 AI 数据基础设施栈。
 
         <Admonition type="info" title="说明">
 
@@ -168,7 +168,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Large TopK\{#large-topk}
 
-        现已在集合级支持 Large TopK，将启用集合的最大返回实体数从 16,384 扩展到 1,000,000。该能力同时适用于 Serving Cluster 与 Vector Lakebase，尤其适合数据挖掘和批量分析场景，可为候选生成、模型评估与大规模相似性搜索提供更广的候选召回范围。
+        现已在集合级支持 Large TopK，将启用集合的最大返回实体数从 16,384 扩展到 1,000,000。该能力同时适用于 Serving Cluster 与湖检索型，尤其适合数据挖掘和批量分析场景，可为候选生成、模型评估与大规模相似性搜索提供更广的候选召回范围。
 
         详情请参见[使用大 TopK](./use-large-topk)。
 

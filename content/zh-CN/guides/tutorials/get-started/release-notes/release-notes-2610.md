@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: AmAGw7C78ir35FkC0n6c6cEGnBd
-sidebar_position: 2
+sidebar_position: 3
 displayed_sidebar: releasesSidebar
 
 ---
@@ -110,15 +110,15 @@ import Grid from '@site/src/components/Grid';
 
         此功能可根据需求启用。如需开启，请[联系我们](https://support.zilliz.com.cn/hc/zh-cn)。相关详情请参阅[数据回填](./data-backfill)。
 
-        ## Vector Lakebase 支持腾讯云\{#on-demand-compute-on-tencent-cloud}
+        ## 湖检索型支持腾讯云\{#on-demand-compute-on-tencent-cloud}
 
-        - Vector Lakebase 及 Vector Lakebase 中的 Database 现已支持腾讯云。该地域暂不支持 External Collection 和 Volume。
+        - 湖检索型及湖检索型中的 Database 现已支持腾讯云。该地域暂不支持 External Collection 和 Volume。
 
         更多内容，可以查看[云服务提供商和地域](./cloud-providers-and-regions)。
 
         ## 功能增强\{#enhancements}
 
-        - **Vector Lakebase 的 Keep-warm 策略** —— 设置 Vector Lakebase 保持运行的每周时间窗口。当窗口启动时，若集群处于暂停状态，Zilliz Cloud 会恢复该集群，并暂停自动挂起功能直至窗口结束，窗口结束后将重新应用常规的自动暂停设置。在您组织的系统时区下，一个定时计划最多可包含 10 条规则，您可以在控制台中或通过 Vector Lakebase API 的 keepWarm 对象对其进行管理。详情请参考[管理 Vector Lakebase](./manage-vector-lakebase#configure-keep-warm-schedule)。
+        - **湖检索型的 Keep-warm 策略** —— 设置湖检索型保持运行的每周时间窗口。当窗口启动时，若集群处于暂停状态，Zilliz Cloud 会恢复该集群，并暂停自动挂起功能直至窗口结束，窗口结束后将重新应用常规的自动暂停设置。在您组织的系统时区下，一个定时计划最多可包含 10 条规则，您可以在控制台中或通过湖检索型 API 的 keepWarm 对象对其进行管理。详情请参考[管理湖检索型](./manage-lake-search-clusters#configure-keep-warm-schedule)。
 
         - **从 Milvus 迁移时跳过索引创建**  —— 当您通过端点从 Milvus 迁移时，您现在可以在**高级设置**中为单个 Collection 启用**跳过索引创建**，以迁移架构和数据而无需构建索引，然后在准备好时创建索引并加载集合。有关详细信息，请参阅[通过 Endpoint 从 Milvus 迁移至 Zilliz Cloud](./via-endpoint)。
 

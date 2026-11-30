@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: ZVtsw12VCipuFNkRdrdcz9U2nKN
-sidebar_position: 3
+sidebar_position: 4
 displayed_sidebar: releasesSidebar
 
 ---
@@ -82,7 +82,7 @@ import Grid from '@site/src/components/Grid';
 
         控制台现在按地域组织项目资源，多地域项目的管理更加清晰。
 
-        - **项目级地域选择器**：集群、Volume、备份、Vector Lakebase及 API Playground 页面每次只展示一个地域，选择结果按项目记忆。
+        - **项目级地域选择器**：集群、Volume、备份、湖检索型及 API Playground 页面每次只展示一个地域，选择结果按项目记忆。
 
         - **项目设置页面**：集中查看项目信息与已绑定的全部地域，并可在此添加地域。改版后的创建项目与添加地域对话框会展示每个地域的云服务商及支持的集群类型。
 
@@ -94,7 +94,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 功能增强（Enhancements）\{#enhancements-0903}
 
-        - **Vector Lakebase 支持变配**：您现在可以在控制台或通过更新 Vector Lakebase API，直接修改已有 Vector Lakebase 的 Query CU 数量，以及名称、描述和自动挂起时间。更多内容，可以查看[管理 Vector Lakebase](./manage-vector-lakebase)。
+        - **湖检索型支持变配**：您现在可以在控制台或通过更新湖检索型 API，直接修改已有湖检索型的 Query CU 数量，以及名称、描述和自动挂起时间。更多内容，可以查看[管理湖检索型](./manage-lake-search-clusters)。
 
         - **支持删除默认项目**：默认项目在清空集群与 Volume 等后，可与其他项目一样删除。更多内容，可以查看[项目管理](./manage-projects)。
 

@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "存储请求费用属于存储费用，包含由 Vector Lakebase 搜索、索引构建任务以及 Volume 文件读写等操作产生的费用。 | Cloud"
+description: "存储请求费用属于存储费用，包含由湖检索、索引构建任务以及 Volume 文件读写等操作产生的费用。 | Cloud"
 type: origin
 token: LuNmwpQRKiOz4ZkEkl4cTkNtnpk
 sidebar_position: 5
@@ -20,7 +20,7 @@ import Admonition from '@theme/Admonition';
 
 # 存储请求费用
 
-存储请求费用属于存储费用，包含由 Vector Lakebase 搜索、索引构建任务以及 Volume 文件读写等操作产生的费用。
+存储请求费用属于存储费用，包含由湖检索、索引构建任务以及 Volume 文件读写等操作产生的费用。
 
 ## 存储请求费用来源\{#sources-of-storage-request-cost}
 
@@ -44,7 +44,7 @@ Zilliz Cloud 中以下操作会产生存储请求费用：
 
 - 将对象存储中的数据导入到按需场景的 Database 中。
 
-- 在性能型或容量型 Vector Database 上创建索引或执行 Search。
+- 在性能型或容量型 Serving 集群上创建索引或执行 Search。
 
 ### 计算公式\{#cost-calculation}
 

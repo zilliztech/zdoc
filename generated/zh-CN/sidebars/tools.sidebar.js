@@ -133,9 +133,9 @@ module.exports = [
               },
               {
                 "type": "doc",
-                "id": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/vector-lakebase-search",
-                "label": "Vector Lakebase 搜索",
-                "key": "doc:tutorials/tools/agents-and-prompts/zilliz-ai-prompts/vector-lakebase-search"
+                "id": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search",
+                "label": "湖检索",
+                "key": "doc:tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search"
               },
               {
                 "type": "doc",

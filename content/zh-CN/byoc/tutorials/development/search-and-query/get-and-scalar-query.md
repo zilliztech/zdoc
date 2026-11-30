@@ -622,7 +622,20 @@ console.log(res.data);
 <TabItem value='csharp'>
 
 ```csharp
-// Note: Query ORDER BY is not supported in milvus-sdk-csharp as of v3.0.0.
+var queryParams = new QueryParameters
+{
+    OutputFields = { "vector", "color" },
+    Limit = 3
+};
+// highlight-next-line
+queryParams.OrderByFields.Add(new OrderByField("id", AggregationDirection.Asc));
+
+QueryResp queryResp = await client.QueryAsync(new QueryReq
+{
+    CollectionName = "my_collection",
+    Expression = "color like \"red%\"",
+    Parameters = queryParams
+});
 ```
 
 </TabItem>
@@ -783,7 +796,21 @@ console.log(res.data);
 <TabItem value='csharp'>
 
 ```csharp
-// Note: Query ORDER BY is not supported in milvus-sdk-csharp as of v3.0.0.
+var queryParams = new QueryParameters
+{
+    OutputFields = { "color", "rating", "price" },
+    Limit = 10
+};
+// highlight-next-line
+queryParams.OrderByFields.Add(new OrderByField("rating", AggregationDirection.Desc));
+queryParams.OrderByFields.Add(new OrderByField("price", AggregationDirection.Asc));
+
+QueryResp queryResp = await client.QueryAsync(new QueryReq
+{
+    CollectionName = "my_collection",
+    Expression = "",
+    Parameters = queryParams
+});
 ```
 
 </TabItem>
@@ -1020,32 +1047,34 @@ console.log(page2.data);
 <TabItem value='csharp'>
 
 ```csharp
-// Note: order_by is not supported in milvus-sdk-csharp as of v3.0.0.
-
 // Page 1
+var page1Params = new QueryParameters
+{
+    OutputFields = { "color", "price" },
+    Limit = 5,
+    Offset = 0
+};
+page1Params.OrderByFields.Add(new OrderByField("price", AggregationDirection.Asc));
 QueryResp page1 = await client.QueryAsync(new QueryReq
 {
     CollectionName = "my_collection",
     Expression = "color like \"red%\"",
-    Parameters = new QueryParameters
-    {
-        OutputFields = { "color", "price" },
-        Limit = 5,
-        Offset = 0
-    }
+    Parameters = page1Params
 });
 
 // Page 2
+var page2Params = new QueryParameters
+{
+    OutputFields = { "color", "price" },
+    Limit = 5,
+    Offset = 5
+};
+page2Params.OrderByFields.Add(new OrderByField("price", AggregationDirection.Asc));
 QueryResp page2 = await client.QueryAsync(new QueryReq
 {
     CollectionName = "my_collection",
     Expression = "color like \"red%\"",
-    Parameters = new QueryParameters
-    {
-        OutputFields = { "color", "price" },
-        Limit = 5,
-        Offset = 5
-    }
+    Parameters = page2Params
 });
 ```
 
@@ -1219,7 +1248,19 @@ console.log(res.data);
 <TabItem value='csharp'>
 
 ```csharp
-// Note: Query GROUP BY is not supported in milvus-sdk-csharp as of v3.0.0.
+var queryParams = new QueryParameters
+{
+    OutputFields = { "color", "count(*)" }
+};
+// highlight-next-line
+queryParams.GroupByFields.Add("color");
+
+QueryResp queryResp = await client.QueryAsync(new QueryReq
+{
+    CollectionName = "my_collection",
+    Expression = "",
+    Parameters = queryParams
+});
 ```
 
 </TabItem>
@@ -1372,7 +1413,19 @@ console.log(res.data);
 <TabItem value='csharp'>
 
 ```csharp
-// Note: Query GROUP BY is not supported in milvus-sdk-csharp as of v3.0.0.
+var queryParams = new QueryParameters
+{
+    OutputFields = { "color", "count(*)", "avg(price)", "max(rating)" }
+};
+// highlight-next-line
+queryParams.GroupByFields.Add("color");
+
+QueryResp queryResp = await client.QueryAsync(new QueryReq
+{
+    CollectionName = "my_collection",
+    Expression = "",
+    Parameters = queryParams
+});
 ```
 
 </TabItem>
@@ -1527,7 +1580,20 @@ console.log(res.data);
 <TabItem value='csharp'>
 
 ```csharp
-// Note: Query GROUP BY is not supported in milvus-sdk-csharp as of v3.0.0.
+var queryParams = new QueryParameters
+{
+    OutputFields = { "color", "rating", "min(price)", "max(price)" }
+};
+// highlight-next-line
+queryParams.GroupByFields.Add("color");
+queryParams.GroupByFields.Add("rating");
+
+QueryResp queryResp = await client.QueryAsync(new QueryReq
+{
+    CollectionName = "my_collection",
+    Expression = "",
+    Parameters = queryParams
+});
 ```
 
 </TabItem>
@@ -1683,7 +1749,20 @@ console.log(res.data);
 <TabItem value='csharp'>
 
 ```csharp
-// Note: Query GROUP BY is not supported in milvus-sdk-csharp as of v3.0.0.
+var queryParams = new QueryParameters
+{
+    OutputFields = { "color", "avg(price)", "count(*)" },
+    Limit = 5
+};
+// highlight-next-line
+queryParams.GroupByFields.Add("color");
+
+QueryResp queryResp = await client.QueryAsync(new QueryReq
+{
+    CollectionName = "my_collection",
+    Expression = "",
+    Parameters = queryParams
+});
 ```
 
 </TabItem>

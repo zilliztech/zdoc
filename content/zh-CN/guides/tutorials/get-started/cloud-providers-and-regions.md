@@ -46,7 +46,7 @@ Zilliz Cloud 支持阿里云、腾讯云、亚马逊云科技上的多个云服�
 
 </Admonition>
 
-下表按云服务商列出支持的地域，并分别展示 Zilliz 托管云（SaaS）的 [Vector Database](/docs/create-cluster)（分为 Free 和 Serverless、Dedicated）、[Vector Lakebase](/docs/on-demand-cluster)及 BYOC 的可用性。✅ 表示支持。
+下表按云服务商列出支持的地域，并分别展示 Zilliz 托管云（SaaS）的 [Serving 集群](/docs/create-cluster)（分为 Free 和 Serverless、Dedicated）、[湖检索型](/docs/on-demand-cluster)及 BYOC 的可用性。✅ 表示支持。
 
 ### 阿里云\{#alibaba-cloud}
 
@@ -58,7 +58,7 @@ Zilliz Cloud 支持阿里云、腾讯云、亚马逊云科技上的多个云服�
 
 <Admonition type="info" title="说明">
 
-如需在腾讯云上使用 Vector Lakebase 功能，请[联系我们](http://support.zilliz.com.cn)。
+如需在腾讯云上使用湖检索型功能，请[联系我们](http://support.zilliz.com.cn)。
 
 </Admonition>
 
@@ -68,7 +68,7 @@ Zilliz Cloud 支持阿里云、腾讯云、亚马逊云科技上的多个云服�
 
 <Admonition type="info" title="说明">
 
-如需在亚马逊云科技上使用 Vector Lakebase 功能，请[联系我们](http://support.zilliz.com.cn)。
+如需在亚马逊云科技上使用湖检索型功能，请[联系我们](http://support.zilliz.com.cn)。
 
 </Admonition>
 

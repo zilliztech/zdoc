@@ -1,13 +1,13 @@
 ---
-title: "Vector Lakebase 费用 | Cloud"
-slug: /vector-lakebase-cost
-sidebar_label: "Vector Lakebase 费用"
+title: "湖检索型费用 | Cloud"
+slug: /lake-search-cost
+sidebar_label: "湖检索型费用"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Vector Lakebase 在 Zilliz Cloud 中采用基于用量的计费模式。系统会根据您的工作负载所消耗的查询计算资源和索引构建计算资源进行计费。 | Cloud"
+description: "湖检索型在 Zilliz Cloud 中采用基于用量的计费模式。系统会根据您的工作负载所消耗的查询计算资源和索引构建计算资源进行计费。 | Cloud"
 type: origin
 token: XEvpwUMfFirFkNkQZofcwUTcnvd
 sidebar_position: 1
@@ -18,11 +18,11 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 
 
-# Vector Lakebase 费用
+# 湖检索型费用
 
-Vector Lakebase 在 Zilliz Cloud 中采用基于用量的计费模式。系统会根据您的工作负载所消耗的查询计算资源和索引构建计算资源进行计费。
+湖检索型在 Zilliz Cloud 中采用基于用量的计费模式。系统会根据您的工作负载所消耗的查询计算资源和索引构建计算资源进行计费。
 
-Vector Lakebase 的总费用由以下部分组成：
+湖检索型的总费用由以下部分组成：
 
 - Query CU 费用
 
@@ -30,7 +30,7 @@ Vector Lakebase 的总费用由以下部分组成：
 
 ## Query CU 费用\{#query-cu-cost}
 
-Query CU 费用用于衡量 Vector Lakebase 所消耗的计算资源。
+Query CU 费用用于衡量湖检索型所消耗的计算资源。
 
 ### 计算公式\{#cost-calculation}
 
@@ -40,19 +40,19 @@ Query CU 费用 = Query CU 单价 × Query CU 数量 × 运行时长
 
 - **Query CU 单价**: ：由您的云地域和项目版本决定。详见 [Zilliz Cloud 列表价](https://zilliz.com.cn/pricing/pricing-guide)。
 
-- **Query CU 数量**: 为 Vector Lakebase 配置的 Query CU 数量。
+- **Query CU 数量**: 为湖检索型配置的 Query CU 数量。
 
-- **运行时长**: Vector Lakebase 的计算资源处于使用状态时的计费时长。
+- **运行时长**: 湖检索型的计算资源处于使用状态时的计费时长。
 
-    - 当 Vector Lakebase 处于**运行中**状态时，开始计费。
+    - 当湖检索型处于**运行中**状态时，开始计费。
 
-    - 当 Vector Lakebase 自动挂起，并进入**挂起中**或**已挂起**状态时，停止计费。
+    - 当湖检索型自动挂起，并进入**挂起中**或**已挂起**状态时，停止计费。
 
     - 最小计费单位为 **1 分钟**。不足 1 分钟按 1 分钟计费。
 
 ## Indexing CU 费用\{#indexing-cu-cost}
 
-Indexing CU 费用用于衡量在 Vector Lakebase 中为 [Managed Collection](./manage-collections-sdks) 和 [External Collection](./create-external-collection) 构建索引时所消耗的计算资源。
+Indexing CU 费用用于衡量在湖检索型中为 [Managed Collection](./manage-collections-sdks) 和 [External Collection](./create-external-collection) 构建索引时所消耗的计算资源。
 
 ### Indexing CU 费用来源\{#sources-of-indexing-cu-cost}
 
@@ -82,7 +82,7 @@ Indexing CU 费用 = Indexing CU 单价 × Indexing CU 数量 x 时长
 
 ## 计算示例\{#example}
 
-假设您的 Vector Lakebase 用量如下：
+假设您的湖检索型用量如下：
 
 - 地域：阿里云华北2（北京）
 
@@ -90,7 +90,7 @@ Indexing CU 费用 = Indexing CU 单价 × Indexing CU 数量 x 时长
 
 - Query CU 数量：8 CU
 
-- Vector Lakebase 运行时间：30 分钟
+- 湖检索型运行时间：30 分钟
 
 - 索引用量：120 CU-分钟
 
@@ -106,5 +106,5 @@ Indexing CU 费用 = Indexing CU 单价 × Indexing CU 数量 x 时长
 
 `Indexing CU 费用 = (120 ÷ 60) × ¥1.88 = ¥3.76`
 
-`Vector Lakebase 总费用 = ¥7.52 + ¥3.76 = ¥11.28`
+`湖检索型总费用 = ¥7.52 + ¥3.76 = ¥11.28`
 
