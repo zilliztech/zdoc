@@ -223,15 +223,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to Vector Lakebase clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Vector Lakebase Compute Clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase 集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase Compute Cluster 和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の Vector Lakebase cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Vector Lakebase Compute Cluster およびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -254,15 +254,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to Vector Lakebase clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Vector Lakebase Compute Clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase 集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase Compute Cluster 和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の Vector Lakebase cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Vector Lakebase Compute Cluster およびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -590,15 +590,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to Vector Lakebase clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Vector Lakebase Compute Clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase 集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase Compute Cluster 和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の Vector Lakebase cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Vector Lakebase Compute Cluster およびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -621,15 +621,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to Vector Lakebase clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Vector Lakebase Compute Clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase 集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase Compute Cluster 和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の Vector Lakebase cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Vector Lakebase Compute Cluster およびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -1465,15 +1465,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to Vector Lakebase clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Vector Lakebase Compute Clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase 集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase Compute Cluster 和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の Vector Lakebase cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Vector Lakebase Compute Cluster およびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -1496,15 +1496,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to Vector Lakebase clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Vector Lakebase Compute Clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase 集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase Compute Cluster 和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の Vector Lakebase cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Vector Lakebase Compute Cluster およびデータベースにのみ適用されます。"
                               }
                             }
                           }

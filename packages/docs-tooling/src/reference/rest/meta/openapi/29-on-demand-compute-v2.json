@@ -340,7 +340,7 @@
     },
     "/v2/on-demand-compute": {
       "get": {
-        "summary": "Describe Vector Lakebase Status",
+        "summary": "Describe Compute Cluster in Vector Lakebase Status",
         "deprecated": false,
         "description": "Describe the Vector Lakebase status for a project region.",
         "x-i18n": {
