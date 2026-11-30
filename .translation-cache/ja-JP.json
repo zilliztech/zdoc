@@ -2581,64 +2581,69 @@
       "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2602.md": {
-      "sourceHash": "3bd9d81b76ff571edd68bae41302ff170f6c106b516fdd8af8b8354adfc8a356",
+      "sourceHash": "887097abb40d7e421acc4b33340bb5a0a568f6f71d2564680f7031862bc2d30b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2602.md",
-      "translatedAt": "2026-10-19T23:23:36.984Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2604.md": {
-      "sourceHash": "6459eb774da41b3c5e30661746dfe550f1a7a7acc77f0fb61c178e19155e8017",
+      "sourceHash": "fa65ec520964875c9ffeba475f39423ad0c43b11c918c7c883aa3190960f415a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2604.md",
-      "translatedAt": "2026-10-19T23:23:36.984Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2605.md": {
-      "sourceHash": "911fe7220a34616819c6cc58c3f5d7f139e9484b91cd7a39c11420391b347090",
+      "sourceHash": "13409f2a48a451756ca63b8cb7aadfaeae50d5a3cabf3f5df682ee795a75e76f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2605.md",
-      "translatedAt": "2026-11-30T07:54:32.399Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2606.md": {
-      "sourceHash": "8484340d38e4a9b3a1c158dc34a637e2c6a49c5d8f6af69c1f1981cc4835022e",
+      "sourceHash": "00eb2549009c176fa1da789dd5e6ff241271278d7006e904a0ef0aa8f774601e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2606.md",
-      "translatedAt": "2026-11-30T07:54:32.399Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2607.md": {
-      "sourceHash": "c4b50e5807f2bcb449d15386efb9aaa794cd6c0d6340e45738fc15d48da4db73",
+      "sourceHash": "23a4de752b03568563b66c2e8fa10336e8e4bbe3efeb836bc60d7f495a354dbc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2607.md",
-      "translatedAt": "2026-11-30T07:54:32.399Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2609.md": {
-      "sourceHash": "9a1c14727a10c41e392313fdb40ce47d57f8a6a94041de7eaa86f05f2d138e26",
+      "sourceHash": "b809b457111edeef224c580571f92ad7363d8dcd55f501344e0e21b5d5c4e5cb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2609.md",
-      "translatedAt": "2026-11-30T07:54:32.399Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2610.md": {
-      "sourceHash": "639e5f3e37b6bfeaffa11ece8114d9e4a1ab10200fb3aa5d5313ae74d021be6f",
+      "sourceHash": "7fe672ccc3ea63e759525b5150dd2ffcd20d056120de0ca3bea3b5e68d7c1aa2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2610.md",
-      "translatedAt": "2026-11-30T07:54:32.399Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
+    },
+    "content/en/guides/tutorials/get-started/release-notes/release-notes-2611.md": {
+      "sourceHash": "4d17a12308e2ebd6c89a90872d9dad26be2a5785238a65aa56ed11b0dc8c0f1c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2611.md",
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-270.md": {
-      "sourceHash": "88909936a784590840504abe6ce458eb2fd7dd7bc14ea636c8c4c9c84d29f54a",
+      "sourceHash": "ee283db6a97cc8d6cf4c66cfdd95be1a0e9e265eee609dcf16e902624874edad",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-270.md",
-      "translatedAt": "2026-10-19T23:25:07.913Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-280.md": {
-      "sourceHash": "5a011deee57f06a225409ef286e53e386f36741adde4f2fa144ebc5ab0654ae8",
+      "sourceHash": "af55533b264afd765bdc182c8037a53d586aebe0033aa7003cdb40c8c6b5a1de",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-280.md",
-      "translatedAt": "2026-10-28T03:40:58.002Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-290.md": {
-      "sourceHash": "8607f4af03c414b9f8f8ab010e844406dce4ef0cc1eafdba0d2309c105ab87f5",
+      "sourceHash": "5e1ecc397544c70b8d983aaf645175641268322916c16d68e6379463bf5549f8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-290.md",
-      "translatedAt": "2026-11-07T12:07:26.759Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-291.md": {
-      "sourceHash": "1ce46726853cfecfa2f4324157aca46446b69d4fdee88332a3197159b9b7412f",
+      "sourceHash": "b0f8401c1a825810977d9804220ebd7d786f7769b94704d1e697f754e7e78e4e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-291.md",
-      "translatedAt": "2026-10-19T23:25:07.913Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md": {
-      "sourceHash": "8a736fb734e187876a6db728201d45699dab55e452a4f73d5a963617db731b85",
+      "sourceHash": "c099bd987e4445244bc819e60536954247ce962790c7aa38a41d466f39c5d606",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "translatedAt": "2026-11-30T07:54:32.399Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/home.md": {
       "sourceHash": "07f4aaec526bfd71e60e70f945f014396c491aa00c9a06a973a03058ba1f1744",
@@ -2661,9 +2666,9 @@
       "translatedAt": "2026-11-10T13:19:53.736Z"
     },
     "content/en/guides/tutorials/management/access-control/manage-platform-roles.md": {
-      "sourceHash": "6905a6c55426a1382cc524b53159f568e35825fa69e4407f112effb965329a35",
+      "sourceHash": "2398003e938e91018087d9ed262a13386ff8c7a94968ab4d6aae7339d668f340",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-control/manage-platform-roles.md",
-      "translatedAt": "2026-11-30T07:54:32.399Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/management/access-control/privilege-reference/cluster-privileges.md": {
       "sourceHash": "eb5e5e283b2c028e112f3ac429dac7e1c42d958ec1265c16273f43cbeef84fd1",
@@ -2801,9 +2806,9 @@
       "translatedAt": "2026-09-19T14:19:41.492Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial.md": {
-      "sourceHash": "392dd97358a6667da84d8c4b1a6cc9c14f7398aead57ec511cf1c44fe01f25c3",
+      "sourceHash": "e50a3195c7fe27d6d187093590ff242c00a4ac456d7334c04ac6f5ba3f622336",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial.md",
-      "translatedAt": "2026-10-28T02:47:20.007Z"
+      "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer.md": {
       "sourceHash": "70b595b9b7460f4f45d31336686f21bcfae600fc62da0d9da94e563786d4d5cf",

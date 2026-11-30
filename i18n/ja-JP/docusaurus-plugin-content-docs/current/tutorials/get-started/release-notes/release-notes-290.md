@@ -10,7 +10,7 @@ notebook: FALSE
 description: "このリリースでは、Zilliz Cloud が Milvus 2.4 に支えられた数々の新機能を発表しました。スパースベクトルサポート、強化されたマルチベクトル検索とハイブリッド検索、より高速なクエリのための転置インデックスとファジーマッチング、ドキュメントレベルのリコールのためのグループ化検索などが含まれます。また、検索効率を向上させる Float16 および BFloat16 データ型も導入されています。さらに、Pipelines 機能は、すべてのデータ取り込みリクエストと検索リクエストでトークン使用量の統計を追跡するようになり、パフォーマンスの監視が効率化されました。詳細な統計は請求書ページで確認できます。 | Cloud"
 type: origin
 token: GanXwLnJkiymKVkNPhecdi9MnGf
-sidebar_position: 24
+sidebar_position: 25
 displayed_sidebar: releasesSidebar
 
 ---
@@ -95,3 +95,4 @@ Zilliz Cloud は、パイプラインリクエストのトークン使用量を�
 このリリースには、一連の機能強化も含まれています：
 
 - セルフサービス方式で Dedicated クラスターを 256 CU までスケールできるようになりました。さらに大規模なクラスターが必要な場合は、お問い合わせください。
+

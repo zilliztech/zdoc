@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(プレースホルダー) | Cloud"
 type: origin
 token: O1kHwD3jsioeD1km983cCRx7ndh
-sidebar_position: 3
+sidebar_position: 4
 displayed_sidebar: releasesSidebar
 
 ---
@@ -86,7 +86,7 @@ import Grid from '@site/src/components/Grid';
 
         Web コンソールでプロジェクトのリソースがリージョンごとに整理されるようになり、マルチリージョンプロジェクトを扱いやすくなりました。
 
-        - **プロジェクトレベルのリージョンセレクター:** クラスター、Volumes、Backups、ベクトル Lakebase、API Playground の各ページでは一度に 1 つのリージョンが表示され、選択内容はプロジェクトごとに記憶されます。
+        - **プロジェクトレベルのリージョンセレクター:** クラスター、ボリューム、バックアップ、Lake-Search、API Playground の各ページには、一度に 1 つのリージョンが表示され、選択内容はプロジェクトごとに保存されます。
 
         - **Project Settings ページ:** プロジェクトの情報とバインドされているすべてのリージョンを確認し、1 か所からリージョンを追加できます。刷新された Create Project ダイアログと Add Region ダイアログには、クラウドプロバイダーと各リージョンでサポートされるクラスタータイプが表示されます。
 
@@ -98,7 +98,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 機能強化\{#enhancements}
 
-        - **ベクトル Lakebase のインプレースリサイズ** — コンソールまたは Update ベクトル Lakebase API から、既存のベクトル Lakebase のクエリ CU 数、名前、説明、自動サスペンド間隔を変更できるようになりました。詳細は、[ベクトル Lakebase の管理](./manage-vector-lakebase) を参照してください。
+        - **Lake-Search のインプレースサイズ変更** — コンソールまたは Update Lake-Search API から、既存の Lake-Search のクエリ CU 数、名前、説明、自動停止間隔を変更できるようになりました。詳細は、[Manage Lake-Search](./manage-lake-search-clusters) を参照してください。
 
         - **デフォルトプロジェクトの削除** — デフォルトプロジェクトも、クラスターやボリュームなどが存在しなくなれば、他のプロジェクトと同様に削除できるようになりました。詳細は、[Manage Projects](./manage-projects) を参照してください。
 
@@ -108,7 +108,7 @@ import Grid from '@site/src/components/Grid';
 
         - **ログ転送失敗に対するプロジェクトアラート** — Audit Log、Access Log、Slow Log の転送失敗に対してプロジェクトアラートを作成できるようになりました。転送が失敗すると、Zilliz Cloud が設定された受信者に通知するため、問題をすばやく特定できます。Audit Log の課金は自動的に一時停止され、転送が復旧すると再開されます。詳細は、[Manage Project Alerts](./manage-project-alerts) を参照してください。
 
-        - **BYOC 向けベクトル Lakebase** — BYOC プロジェクトでは、ベクトルデータベースの新しいベクトル Lakebase エントリから、データプレーンごとにベクトル Lakebase を有効化できるようになりました。また、ご自身のクラウドアカウント内でベクトル Lakebase、外部コレクション、プロジェクトデータベースを使用できます。詳細は、[ベクトル Lakebase 検索のクイックスタート](/docs/byoc/quick-start-to-on-demand-search)、[ベクトル Lakebase データベース](/docs/byoc/on-demand-database)、および [外部コレクションの管理（コンソール）](/docs/byoc/manage-external-collections-console) を参照してください。
+        - **BYOC 向け Lake-Search** — BYOC プロジェクトでは、Serving Clusters の下にある新しい Lake-Search エントリから Data Plane ごとに Lake-Search を有効にし、ご自身のクラウドアカウント内で Lake-Search、外部コレクション、プロジェクトデータベースを使用できるようになりました。詳細は、[Quick Start to Search in Lake-Search](/docs/byoc/quick-start-to-on-demand-search)、[Lake-Search データベース](/docs/byoc/on-demand-database)、および [Manage External コレクション (Console)](/docs/byoc/manage-external-collections-console) を参照してください。
 
     </div>
 

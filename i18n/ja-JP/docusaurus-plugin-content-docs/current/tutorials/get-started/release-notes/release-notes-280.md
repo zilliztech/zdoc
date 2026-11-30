@@ -10,7 +10,7 @@ notebook: FALSE
 description: "今回の Zilliz Cloud のアップデートでは、BETA 版の Serverless プランが導入されます。これは、クエリ量が変動するアプリケーション向けに設計されており、最小限の設定でシームレスなスケーラビリティを提供します。このプランは現在 GCP us-west1 (Oregon) で利用可能で、BETA 期間中は無料トライアルが含まれます。さらに、Dedicated クラスター向けの新しいリージョンとして、Azure では Germany West Central (Frankfurt)、GCP では europe-west3 (Frankfurt) および us-east-4 (Virginia) がサポートされます。このリリースでは、監視メトリクス、検索精度制御、インポートジョブに関するいくつかの機能強化も導入されます。 | Cloud"
 type: origin
 token: EL8jwqHsPikz2okhYzXcuLscnhf
-sidebar_position: 25
+sidebar_position: 26
 displayed_sidebar: releasesSidebar
 
 ---
@@ -69,3 +69,4 @@ Serverless は現在 **BETA** として提供されており、**GCP us-west1 (O
 - 検索精度制御用の検索パラメーターが用意され、recall と検索パフォーマンスのトレードオフに対して 5つのレベルを提供します。詳細については、[level パラメーターについて](./autoindex-explained#about-the-level-parameter) を参照してください。
 
 - 1 つのコレクションに対して、実行中または保留中のインポートジョブを最大 10 件まで許可します。
+

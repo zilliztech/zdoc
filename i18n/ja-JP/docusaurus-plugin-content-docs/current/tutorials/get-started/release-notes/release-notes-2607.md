@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(プレースホルダー) | Cloud"
 type: origin
 token: CUuywySLVil4MKkmYZecUl9snLg
-sidebar_position: 4
+sidebar_position: 5
 displayed_sidebar: releasesSidebar
 
 ---
@@ -36,7 +36,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Hugging Face 埋め込みモデル** — Bring Your Own Key 統合を通じて、Hugging Face がモデルプロバイダーとして利用可能になりました。詳細は、[Hugging Face](./hugging-face) を参照してください。
 
-        - **BYOC 向け ベクトル Lakebase の利用**: BYOC 組織は、オンデマンド利用を有効にすることで、コミット済みの vCPU 容量を超えてスケーリングを継続できるようになりました。コミット済み容量を超える使用量は vCPU-分単位で計測され、Usage ページと請求書ページに反映されます。詳細は、[BYOC の請求を理解する](/docs/byoc/understand-byoc-billing) を参照してください。
+        - **BYOC 向け Lake-Search 利用**: BYOC 組織は、オンデマンド使用量を有効にすることで、コミット済み vCPU 容量を超えてスケールし続けることができるようになりました。コミット済み容量を超える使用量は vCPU-分単位で計測され、Usage ページと請求書ページに反映されます。詳細は、[BYOC の請求を理解する](/docs/byoc/understand-byoc-billing) を参照してください。
 
     </div>
 
@@ -66,17 +66,17 @@ import Grid from '@site/src/components/Grid';
 
         詳細は、[API Keys](/docs/byoc/manage-api-keys) を参照してください。
 
-        ## ベクトル Lakebase のコレクションレベルメトリクス\{#collection-level-metrics-for-vector-lakebase}
+        ## Lake-Search のコレクションレベルメトリクス\{#collection-level-metrics-for-lake-search}
 
-        ベクトル Lakebase は、Web コンソールでレイテンシと QPS を含むコレクションレベルのパフォーマンスメトリクスを公開するようになりました。これにより、ワークロードの動作を切り分け、個々のコレクションをより正確にトラブルシューティングできます。
+        Lake-Search は、Web コンソールでレイテンシと QPS を含むコレクションレベルのパフォーマンスメトリクスを公開するようになりました。これにより、ワークロードの動作を切り分け、個々のコレクションをより正確にトラブルシューティングできます。
 
         詳細は、[Metrics Reference](./metrics-alerts-reference) を参照してください。
 
-        ## ベクトル Lakebase データベースと有料ボリュームのストレージおよびストレージリクエストの課金\{#storage-and-storage-request-billing-for-vector-lakebase-databases-and-paid-volumes}
+        ## Lake-Search データベースおよび有料ボリュームにおけるストレージとストレージリクエストの課金\{#storage-and-storage-request-billing-for-lake-search-databases-and-paid-volumes}
 
-        ベクトル Lakebase は、AWS 上の ベクトル Lakebase データベースのストレージ容量を計測し、課金するようになりました。ストレージリクエストは、ベクトル Lakebase データベースと有料ボリュームの両方に対して課金され、コストに寄与するストレージリソースと操作をより明確に把握できます。
+        Lake-Search は、AWS 上の Lake-Search データベースのストレージ容量を計測し、課金するようになりました。ストレージリクエストは、Lake-Search データベースと有料ボリュームの両方に対して課金され、コストの要因となるストレージリソースと操作をより明確に把握できます。
 
-        詳細は、[ベクトル Lakebase Cost](./vector-lakebase-cost) および [ストレージリクエストコスト](./storage-request-cost) を参照してください。
+        詳細は、[Lake-Search Cost](./lake-search-cost) および [ストレージリクエストコスト](./storage-request-cost) を参照してください。
 
         ## RESTful API による Storage Integration の管理\{#manage-storage-integrations-through-restful-apis}
 
@@ -102,11 +102,11 @@ import Grid from '@site/src/components/Grid';
 
         - **グローバルクラスター:** グローバルクラスターは、自動化ワークフロー向けに RESTful API と Terraform の両方をサポートするようになりました。
 
-        - **ベクトル Lakebase Search の Azure 可用性の拡大:** マネージドコレクションを備えた ベクトル Lakebase Search が Azure East US で利用できるようになりました。詳細は、[クラウドプロバイダーとリージョン](./cloud-providers-and-regions) および [ベクトル Lakebase](/docs/on-demand-cluster) を参照してください。
+        - **Search in Lake-Search の Azure 可用性拡大:** マネージドコレクションを使用する Search in Lake-Search が、Azure East US で利用できるようになりました。詳細は、[クラウドプロバイダーとリージョン](./cloud-providers-and-regions) および [Lake-Search](/docs/on-demand-cluster) を参照してください。
 
         - **スケール上限の引き上げ:** 最大レプリカ数が 100 になり、Dedicated Query CU の上限が 2,048 になりました。詳細は、[Zilliz Cloud Limits](./limits) を参照してください。
 
-        - **ベクトル Lakebase の自動サスペンドのカスタマイズ:** クラスターの作成後に、ベクトル Lakebase の自動サスペンド間隔を更新できるようになりました。これにより、ワークロードパターンの変化に応じて、クエリの準備状態とアイドル時のコンピューティングコストのバランスをより細かく制御できます。詳細は、[ベクトル Lakebase](/docs/on-demand-cluster) を参照してください。
+        - **Lake-Search の自動サスペンドをカスタマイズ:** クラスターの作成後に、Lake-Search の自動サスペンド間隔を更新できるようになりました。これにより、ワークロードパターンの変化に応じて、クエリの準備状態とアイドル時のコンピューティングコストのバランスをより細かく制御できます。詳細は、[Lake-Search](/docs/on-demand-cluster) を参照してください。
 
         - **機能ガイダンスの改善:** 製品内の新しいガイダンスにより、CMEK、グローバルクラスター、Cross-Region Backup を見つけて設定しやすくなりました。
 
@@ -136,7 +136,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 機能強化\{#enhancements}
 
-        - **ベクトル Lakebase の利用可能リージョンの拡大** — ベクトル Lakebase がすべての AWS リージョンで利用できるようになり、Serving Dedicated がサポートするリージョンと整合しています。
+        - **Lake-Search の提供リージョンを拡大** — Lake-Search は、Serving Dedicated でサポートされているリージョンに合わせて、すべての AWS リージョンで利用できるようになりました。
 
     </div>
 

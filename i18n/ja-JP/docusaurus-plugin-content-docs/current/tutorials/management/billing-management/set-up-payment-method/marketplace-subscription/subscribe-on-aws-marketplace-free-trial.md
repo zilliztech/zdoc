@@ -44,7 +44,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Procedures>
 
-1. 検索ボックスで **Zilliz Cloud** を検索し、**Milvus ベクトル データベース, Zilliz Cloud (Pay-as-you-go)** をクリックします。
+1. 検索ボックスで **Zilliz Cloud** を検索し、**Milvus Serving クラスター, Zilliz Cloud (Pay-as-you-go)** をクリックします。
 
     または、[このページ](https://aws.amazon.com/marketplace/pp/prodview-iqbidum7feuio?trk=8d276e92-b310-40ce-908f-23a198ca7ffc&sc_channel=el&source=zilliz) に直接アクセスすることもできます。
 
@@ -64,7 +64,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ![set-up-account](https://zdoc-images.s3.us-west-2.amazonaws.com/set-up-account.png "set-up-account")
 
-1. 新しいタブで、以下の手順に従ってサブスクリプションを完了します。
+1.  新しいタブで、以下の手順に従ってサブスクリプションを完了します。
 
     1. Zilliz Cloud アカウントをすでにお持ちの場合は、ログインするだけで済みます。お持ちでない場合は、サインアップオプションを選択し、その手順に従います。AWS の ID を Zilliz Cloud アカウントにリンクするため、URL 内のすべてのクエリ文字列を保持してください。
 

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(プレースホルダー) | Cloud"
 type: origin
 token: OZtawoDUci0CKokf9RlchvInnMf
-sidebar_position: 5
+sidebar_position: 6
 displayed_sidebar: releasesSidebar
 
 ---
@@ -86,7 +86,7 @@ import Grid from '@site/src/components/Grid';
 
         <Admonition type="info" title="Notes">
 
-        ベクトル データベース で Nullable ベクトルを使用するには、最新の Milvus 2.6.x バージョンが必要です。Milvus 3.0.x を実行している ベクトル Lakebase では、この機能がすでにサポートされています。
+        Serving クラスターでは、Nullable ベクトルに最新の Milvus 2.6.x バージョンが必要です。Milvus 3.0.x を実行している Lake-Search では、この機能がすでにサポートされています。
 
         </Admonition>
 
@@ -104,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 機能強化\{#enhancements}
 
-        - **ベクトル Lakebase がプライベートエンドポイントをサポート** — ベクトル Lakebase は、ベクトル Lakebase 検索ワークロードへの安全でプライベートなネットワークアクセスのためにプライベートエンドポイントをサポートするようになりました。セットアップは ベクトル データベース と同じワークフローに従います。詳細については、[PrivateLink（AWS）を設定する](./setup-a-private-link-aws) を参照してください。
+        - **Lake-Search の Private Endpoint サポート** — Lake-Search は、Lake-Search ワークロードでの検索にプライベートネットワーク経由で安全にアクセスするための Private Endpoint をサポートするようになりました。設定は Serving クラスターと同じワークフローに従います。詳細については、[PrivateLink の設定（AWS）](./setup-a-private-link-aws) を参照してください。
 
         - **強化された Data Preview** — Data Preview ページで、個々のレコードをその場で編集するための upsert、10、50、100 件のサンプルレコードをワンクリックで挿入する機能、大規模データセットをよりスムーズに移動するための無限ページングがサポートされるようになりました。
 

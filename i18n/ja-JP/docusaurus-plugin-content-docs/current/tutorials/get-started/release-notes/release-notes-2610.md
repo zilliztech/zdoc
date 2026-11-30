@@ -10,7 +10,7 @@ notebook: FALSE
 description: "（プレースホルダー） | Cloud"
 type: origin
 token: A4jhweVMMigHOpkwDlLcKo0SnFe
-sidebar_position: 2
+sidebar_position: 3
 displayed_sidebar: releasesSidebar
 
 ---
@@ -68,7 +68,7 @@ import Grid from '@site/src/components/Grid';
 
         **データ操作**
 
-        - **エンティティレベル TTL:** コレクションの `ttl_field` プロパティで `TIMESTAMPTZ` フィールドを指定すると、個々のエンティティを期限切れにできます。TTL 値が `NULL` のエンティティは期限切れにならず、より後のタイムスタンプをアップサートするとエンティティの有効期間を延長できます。詳細は、[Set Collection TTL](./set-collection-ttl) を参照してください。
+        - **エンティティレベルの TTL:** `ttl_field` コレクションプロパティを `TIMESTAMPTZ` フィールドに指定すると、個々のエンティティを期限切れにできます。TTL 値が `NULL` のエンティティは期限切れにならず、より後のタイムスタンプをアップサートすることでエンティティの有効期間を延長できます。詳細は、[Set Collection TTL](./set-collection-ttl) を参照してください。
 
         <Admonition type="info" title="Notes">
 
@@ -142,7 +142,7 @@ import Grid from '@site/src/components/Grid';
 
         - **SAML 2.0 を使用した SSO 向け Ping Identity（PingOne プラットフォーム）** — **Configure Single Sign-On (SSO)** ダイアログで、専用の **Ping Identity (SAML 2.0)** オプションを選択できるようになり、PingOne との SSO を設定するためのステップバイステップガイドが提供されます。詳細は、[PingOne (SAML 2.0)](./single-sign-on-with-ping-one) を参照してください。
 
-        - **ベクトル Lakebase のキープウォームスケジュール** — ベクトル Lakebase が稼働し続ける毎週の時間枠を設定します。時間枠が始まると、Zilliz Cloud はクラスターが一時停止している場合に再開し、時間枠が終了するまで自動サスペンドを抑制します。その後、通常の自動サスペンド設定が再び適用されます。スケジュールには、組織のシステムタイムゾーンで最大 10 件のルールを含めることができ、コンソールから、またはベクトル Lakebase API の `keepWarm` オブジェクトを通じて管理できます。詳細は、[Manage ベクトル Lakebase](./manage-vector-lakebase) を参照してください。
+        - **Lake-Search のキープウォームスケジュール** — Lake-Search を稼働させ続ける週次の時間枠を設定します。時間枠が開始されると、Zilliz Cloud はクラスターがサスペンドされている場合に再開し、時間枠が終了するまで自動サスペンドを抑止します。時間枠の終了後は、通常の自動サスペンド設定が再び適用されます。スケジュールには、組織のシステムタイムゾーンで最大 10 個のルールを保持でき、コンソールまたは Lake-Search API の `keepWarm` オブジェクトを使用して管理できます。詳細は、[Manage Lake-Search](./manage-lake-search-clusters) を参照してください。
 
         - **Milvus からの移行時にインデックス作成をスキップ** — エンドポイント経由で Milvus から移行するときに、**Advanced Settings** で個々のコレクションに対して **Skip インデックス Creation** をオンにすることで、インデックスを作成せずにスキーマとデータを移行し、準備ができたときにインデックスを作成してコレクションをロードできます。詳細は、[Migrate from Milvus to Zilliz Cloud Via Endpoint](./via-endpoint) を参照してください。
 
