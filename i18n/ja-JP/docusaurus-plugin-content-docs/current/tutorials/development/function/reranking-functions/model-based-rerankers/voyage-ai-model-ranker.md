@@ -21,45 +21,45 @@ import TabItem from '@theme/TabItem';
 
 # Voyage AI Ranker
 
-Voyage AI Ranker は、[Voyage AI](https://www.voyageai.com/) の特化型リランカーを活用し、セマンティックリランキングによって検索の関連性を向上させます。retrieval-augmented generation（RAG）および検索アプリケーション向けに最適化された高性能なリランキング機能を提供します。
+Voyage AI Ranker は、[Voyage AI](https://www.voyageai.com/) の専用リランカーを活用し、セマンティックリランキングによって検索の関連性を高めます。検索拡張生成（RAG）と検索アプリケーション向けに最適化された高性能なリランキング機能を提供します。
 
-Voyage AI Ranker は、次のようなアプリケーションで特に有用です。
+Voyage AI Ranker は、次の要件を満たすアプリケーションに特に有効です。
 
-- リランキングタスク向けに特別にトレーニングされたモデルによる高度なセマンティック理解
+- リランキングタスク専用にトレーニングされたモデルによる高度なセマンティック理解
 
-- 本番ワークロード向けに最適化された推論による高性能な処理
+- 本番ワークロード向けに推論を最適化した高性能処理
 
-- 多様なドキュメント長に対応する柔軟な切り捨て制御
+- 多様なドキュメント長に対応する柔軟なトランケーション制御
 
-- さまざまなモデルバリアント（rerank-2、rerank-lite など）にわたる微調整済みの性能
+- 異なるモデルバリアント（rerank-2、rerank-lite など）にわたる調整済みのパフォーマンス
 
 ## 事前準備\{#before-you-start}
 
 Voyage AI Ranker を使用する前に、次の前提条件を満たしていることを確認してください。
 
-- **rerank モデルを選択する**
+- **リランクモデルを選択する**
 
-    `rerank-2.5` など、使用する Cohere rerank モデルを決定します。選択したモデルによって、リランキング時にセマンティックな関連性をどのように評価するかが決まります。詳細については、[Voyage AI 公式ドキュメント](https://docs.voyageai.com/docs/reranker) を参照してください。
+    `rerank-2.5` などの Cohere のリランクモデルのうち、使用するものを決定します。選択したモデルによって、リランキング時にセマンティックな関連性がどのように評価されるかが決まります。詳細については、[Voyage AI 公式ドキュメント](https://docs.voyageai.com/docs/reranker) を参照してください。
 
-- **Voyage AI と統合して integration ID を取得する**
+- **Voyage AI と連携して統合 ID を取得する**
 
-    Voyage AI Ranker を使用するには、まず [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) で Voyage AI をモデルプロバイダーとして統合する必要があります。
+    Voyage AI Ranker を使用するには、まず [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) で Voyage AI をモデルプロバイダーとして連携する必要があります。
 
-    統合後、Zilliz Cloud によって **integration ID** が生成されます。これは、rerank 関数を定義する際に参照します。詳細な手順については、[モデルプロバイダーとの統合](./integrate-with-model-providers) を参照してください。
+    連携後、Zilliz Cloud によって **統合 ID** が生成されます。これは、リランク関数を定義するときに参照します。詳細な手順については、[モデルプロバイダーとの連携](./integrate-with-model-providers) を参照してください。
 
-- **rerank 可能なテキストフィールドを含むコレクションスキーマを計画する**
+- **リランク可能なテキストフィールドを含むコレクションスキーマを計画する**
 
-    コレクションに、rerank 対象のテキストを含む `VARCHAR` フィールドが 1 つ含まれていることを確認してください。
+    コレクションに、リランク対象のテキストを含む `VARCHAR` フィールドが 1 つ含まれていることを確認してください。
 
 ## Voyage AI Ranker を使用する\{#use-voyage-ai-ranker}
 
-このセクションでは、検索時に Voyage AI Ranker を適用して、取得した結果を rerank する方法を説明します。
+このセクションでは、検索時に Voyage AI Ranker を適用して、取得した結果をリランクする方法を説明します。
 
-rerank 関数は検索時に定義および適用されるため、クエリごとにリランキングの動作を有効化、無効化、または変更できます。
+リランク関数は検索時に定義・適用されるため、クエリごとにリランキングの動作を有効化、無効化、または変更できます。
 
 ### 準備\{#preparations}
 
-次のセットアップでは、検索およびリランキングに使用するコレクションとサンプルデータを準備します。
+次の設定では、検索とリランキング用のコレクションとサンプルデータを準備します。
 
 <details>
 
@@ -496,17 +496,17 @@ curl --request POST \
 
 </details>
 
-### rerank 関数を定義する\{#define-the-rerank-function}
+### リランク関数を定義する\{#define-the-rerank-function}
 
-Voyage AI Ranker は、コレクションスキーマの一部としてではなく、**検索時**に定義されます。
+Voyage AI Ranker は、コレクションスキーマの一部としてではなく、**検索時に**定義します。
 
-rerank 関数では、次の項目を指定します。
+リランク関数では、次の項目を指定します。
 
-- rerank するテキストフィールド（`VARCHAR`）
+- リランク対象のテキストフィールド（`VARCHAR`）
 
 - 使用する Voyage AI モデル
 
-- クエリとドキュメントをどのように切り捨てるか、または検証するか
+- クエリとドキュメントをトランケーションまたは検証する方法
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -562,7 +562,7 @@ voyage_ranker := entity.NewFunction().
     WithParam("model_name", "rerank-2.5").
     WithParam("queries", []string{"renewable energy developments"}).
     WithParam("truncation", true)
-    .WithParam("integration_id", "YOUR_INTEGRATION_ID")
+voyage_ranker.WithParam("integration_id", "YOUR_INTEGRATION_ID")
 ```
 
 </TabItem>
@@ -623,7 +623,12 @@ const voyage_ranker = {
 <TabItem value='csharp'>
 
 ```csharp
-// Note: Creating a rerank function via FunctionSchema is not supported in milvus-sdk-csharp as of v3.0.0; use ModelRerank on the search instead.
+var voyageRanker = new ModelRerank("voyage_semantic_ranker")
+    .WithProvider("voyageai")
+    .WithQueries(new[] { "renewable energy developments" });
+voyageRanker.InputFieldNames.Add("document");
+voyageRanker.Params["model_name"] = "rerank-2.5";
+voyageRanker.Params["integration_id"] = "YOUR_INTEGRATION_ID";
 ```
 
 </TabItem>
@@ -645,7 +650,7 @@ const voyage_ranker = {
 
 </Admonition>
 
-### rerank 関数を使用して検索する\{#search-with-the-rerank-function}
+### リランク関数を使用して検索する\{#search-with-the-rerank-function}
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -671,9 +676,11 @@ print(results)
 <TabItem value='java'>
 
 ```java
+List<Float> queryVector = Arrays.asList(0.12f, 0.21f, 0.29f, 0.41f);
+
 SearchReq searchReq = SearchReq.builder()
         .collectionName(collectionName)
-        .data(Collections.singletonList(new FloatVec(Arrays.asList(0.12f, 0.21f, 0.29f, 0.41f))))
+        .data(Collections.singletonList(new FloatVec(queryVector)))
         .annsField("dense")
         .topK(3)
         .outputFields(Arrays.asList("document"))
@@ -689,8 +696,10 @@ System.out.println(results.getSearchResults());
 <TabItem value='go'>
 
 ```go
+query_vector := entity.FloatVector{0.12, 0.21, 0.29, 0.41}
+
 results, err := client.Search(ctx, milvusclient.NewSearchOption("voyage_rerank_demo", 3,
-    []entity.Vector{entity.FloatVector{0.12, 0.21, 0.29, 0.41}}).
+    []entity.Vector{query_vector}).
     WithANNSField("dense").
     WithOutputFields("document").
     WithFunctionReranker(voyage_ranker))
@@ -729,17 +738,18 @@ println!("{results:?}");
 <TabItem value='c++'>
 
 ```c++
+std::vector<float> query_vector = {0.12f, 0.21f, 0.29f, 0.41f};
+
 milvus::SearchRequest search_request;
 search_request.WithCollectionName("voyage_rerank_demo")
     .WithLimit(3)
     .WithAnnsField("dense")
     .WithOutputFields({"document"});
-search_request.AddFloatVector(std::vector<float>{0.12f, 0.21f, 0.29f, 0.41f});
+search_request.AddFloatVector(query_vector);
 
 milvus::FunctionScorePtr function_score = std::make_shared<milvus::FunctionScore>();
 function_score->AddFunction(voyage_ranker);
 search_request.WithRerank(function_score);
-
 milvus::SearchResponse search_response;
 status = client->Search(search_request, search_response);
 if (!status.IsOk()) {
@@ -833,20 +843,20 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-この検索では、次の処理が実行されます。
+この検索では、次の処理が行われます。
 
 1. ベクトル検索を使用して候補が取得されます。
 
 1. Voyage AI Ranker が各候補のセマンティックな関連性を評価します。
 
-1. 結果セットは返される前に並べ替えられます。
+1. 結果セットは、返される前に並べ替えられます。
 
 ## 次のステップ\{#next-steps}
 
-Voyage AI Ranker はハイブリッド検索と組み合わせて使用することもできます。
+Voyage AI Ranker は、ハイブリッド検索でも使用できます。
 
 検索とハイブリッド検索では、同じ方法でランカーを適用します。
 
-どちらの場合も、検索時に `ranker` パラメーターを介して rerank 関数を渡します。
+どちらの場合も、検索時に `ranker` パラメーターを介してリランク関数を渡します。
 
 詳細については、[マルチベクトルハイブリッド検索](./hybrid-search) を参照してください。

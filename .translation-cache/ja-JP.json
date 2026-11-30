@@ -1876,14 +1876,14 @@
       "translatedAt": "2026-11-30T16:48:46.984Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/model-based-rerankers/hugging-face-ranker.md": {
-      "sourceHash": "a365c26c2103c7e9356da4d60ee529938d33664ce39cdc051e0f70f8b2a241c8",
+      "sourceHash": "cc18e96df6e022e70e3bbc827cea45e6ac360ffe46e8c6e55dee068c72f2e55e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/model-based-rerankers/hugging-face-ranker.md",
-      "translatedAt": "2026-11-09T13:42:33.325Z"
+      "translatedAt": "2026-11-30T16:56:56.817Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/model-based-rerankers/voyage-ai-model-ranker.md": {
-      "sourceHash": "17d98de987578534a7a56e6d34905eec7ce4bdb83a5b6938026a125c6c0794bd",
+      "sourceHash": "3e8c0f890d7c6c5a5be1b338a0d76f11b5ac967b9f889d4e485fb3776a9acbb2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/model-based-rerankers/voyage-ai-model-ranker.md",
-      "translatedAt": "2026-11-30T07:40:39.074Z"
+      "translatedAt": "2026-11-30T16:56:56.817Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker.md": {
       "sourceHash": "e41ac710f4c7dd4b8cc768e4060d56eb9f6896ee78f7b00c762d731dfb330fef",
@@ -2066,9 +2066,9 @@
       "translatedAt": "2026-11-16T11:45:56.248Z"
     },
     "content/en/guides/tutorials/development/schema/schema-explained.md": {
-      "sourceHash": "f8ba4f9d4f2db857ec16bd881f91f9923c5a1d461b6fcc24508302587c404056",
+      "sourceHash": "fbc29bf8895de7c423f9f51e05b9fa19815d697ba2e8038be838f747ef5c1fb9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/schema-explained.md",
-      "translatedAt": "2026-11-05T13:58:33.841Z"
+      "translatedAt": "2026-11-30T16:56:56.817Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/create-struct-array.md": {
       "sourceHash": "04f248723ea653f733e9dd7231cd968861bc9e5fd53e6f6d603d451ca80a3466",
@@ -2086,9 +2086,9 @@
       "translatedAt": "2026-11-11T12:07:36.534Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/struct-array-limits.md": {
-      "sourceHash": "1f44eaf760467c9bdfdfc3f0cf662f84a0ce26032f8792cfc072e6aeeb49b430",
+      "sourceHash": "e061353771ef75fd9f4f0ede7ad9dc79fab86a3f48941ca87f0e317d36423654",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/struct-array/struct-array-limits.md",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
+      "translatedAt": "2026-11-30T16:56:56.817Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/use-array-of-structs.md": {
       "sourceHash": "331d627cdb22a28720f661133593521fb3af0d264fe2e50d7801febac68d4dd2",
@@ -2226,9 +2226,9 @@
       "translatedAt": "2026-11-09T13:49:19.042Z"
     },
     "content/en/guides/tutorials/development/search-and-query/hybrid-search.md": {
-      "sourceHash": "c5cb0d45c1fcb1a9d4f7d61bb9ee16206b792e95c8165ac15329127221450b48",
+      "sourceHash": "5ffb33e99749a38fbe784db72477442529d4a5f7cfceff4124379b78738465cd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/hybrid-search.md",
-      "translatedAt": "2026-11-26T07:41:12.555Z"
+      "translatedAt": "2026-11-30T16:56:56.817Z"
     },
     "content/en/guides/tutorials/development/search-and-query/phrase-match.md": {
       "sourceHash": "2dc61380aeb2c1fa96d07a19188bc9607200adbd3aedce58d13d0cec13d81842",
@@ -3021,9 +3021,9 @@
       "translatedAt": "2026-11-30T16:28:01.715Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md": {
-      "sourceHash": "40b2d89612ee20f57fda457d2ba30aedc7030e3ccdd89181e34da988fff9dbb8",
+      "sourceHash": "0333c700e6ab74a485d0f1d0a4bd0036ca91a91e87dedc3f8dd768863dab73fe",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
-      "translatedAt": "2026-11-30T08:05:22.976Z"
+      "translatedAt": "2026-11-30T16:56:56.817Z"
     },
     "content/en/guides/tutorials/management/identity-management/identity-management-overview.md": {
       "sourceHash": "025c7296504d1332820984ba1459bc4171470bd396ea7a804eff0303e230c020",

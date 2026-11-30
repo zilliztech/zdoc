@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "多くのアプリケーションでは、オブジェクトをタイトルや説明などの豊富な情報、またはテキスト、画像、音声などの複数のモダリティで検索できます。たとえば、テキストと画像を含むツイートは、テキストまたは画像のいずれかが検索クエリの意味と一致する場合に検索対象とする必要があります。ハイブリッド検索は、こうした多様なフィールドにわたる検索を組み合わせて検索エクスペリエンスを向上させます。Zilliz Cloud は、複数のベクトルフィールドに対する検索を可能にし、複数の近似最近傍探索（ANN）を同時に実行することで、これをサポートします。マルチベクトルハイブリッド検索は、テキストと画像の両方、同じオブジェクトを説明する複数のテキストフィールド、または検索品質を向上させる密ベクトルと疎ベクトルを検索する場合に特に便利です。 | Cloud"
+description: "多くのアプリケーションでは、オブジェクトをタイトルや説明などの豊富な情報、またはテキスト、画像、音声などの複数のモダリティを使用して検索できます。たとえば、テキストと画像を含むツイートは、テキストまたは画像のいずれかが検索クエリの意味と一致する場合に検索対象とする必要があります。ハイブリッド検索は、これらの多様なフィールドにわたる検索を組み合わせることで検索体験を向上させます。Zilliz Cloud は、複数のベクトルフィールドでの検索を可能にし、複数の近似最近傍（ANN）検索を同時に実行することでこれをサポートします。マルチベクトルハイブリッド検索は、テキストと画像の両方、同じオブジェクトを説明する複数のテキストフィールド、または検索品質を向上させるための密ベクトルと疎ベクトルを検索する場合に特に役立ちます。 | Cloud"
 type: origin
 token: WTsmwWdgOiKnwpkdZdScp093njh
 sidebar_position: 9
@@ -21,49 +21,49 @@ import TabItem from '@theme/TabItem';
 
 # マルチベクトルハイブリッド検索
 
-多くのアプリケーションでは、オブジェクトをタイトルや説明などの豊富な情報、またはテキスト、画像、音声などの複数のモダリティで検索できます。たとえば、テキストと画像を含むツイートは、テキストまたは画像のいずれかが検索クエリの意味と一致する場合に検索対象とする必要があります。ハイブリッド検索は、こうした多様なフィールドにわたる検索を組み合わせて検索エクスペリエンスを向上させます。Zilliz Cloud は、複数のベクトルフィールドに対する検索を可能にし、複数の近似最近傍探索（ANN）を同時に実行することで、これをサポートします。マルチベクトルハイブリッド検索は、テキストと画像の両方、同じオブジェクトを説明する複数のテキストフィールド、または検索品質を向上させる密ベクトルと疎ベクトルを検索する場合に特に便利です。
+多くのアプリケーションでは、オブジェクトをタイトルや説明などの豊富な情報、またはテキスト、画像、音声などの複数のモダリティを使用して検索できます。たとえば、テキストと画像を含むツイートは、テキストまたは画像のいずれかが検索クエリの意味と一致する場合に検索対象とする必要があります。ハイブリッド検索は、これらの多様なフィールドにわたる検索を組み合わせることで検索体験を向上させます。Zilliz Cloud は、複数のベクトルフィールドでの検索を可能にし、複数の近似最近傍（ANN）検索を同時に実行することでこれをサポートします。マルチベクトルハイブリッド検索は、テキストと画像の両方、同じオブジェクトを説明する複数のテキストフィールド、または検索品質を向上させるための密ベクトルと疎ベクトルを検索する場合に特に役立ちます。
 
 ![Qx7UwgI6jhrku8bAxZqcYxZMnSe](https://zdoc-images.s3.us-west-2.amazonaws.com/Qx7UwgI6jhrku8bAxZqcYxZMnSe.png)
 
-マルチベクトルハイブリッド検索は、異なる検索方法を統合するか、さまざまなモダリティの埋め込みにまたがります。
+マルチベクトルハイブリッド検索は、異なる検索方法を統合したり、さまざまなモダリティの埋め込みを横断したりします：
 
-- **疎密ベクトル検索**: [密ベクトル](./use-dense-vector) は意味的な関係を捉えるのに優れており、[疎ベクトル](./use-sparse-vector) は正確なキーワードマッチングに非常に効果的です。ハイブリッド検索はこれらのアプローチを組み合わせて、幅広い概念的な理解と正確な用語の関連性の両方を提供し、検索結果を改善します。各手法の強みを活用することで、ハイブリッド検索は個々のアプローチの制限を克服し、複雑なクエリに対して優れたパフォーマンスを提供します。セマンティック検索と全文検索を組み合わせたハイブリッド取得の詳細な[ガイド](https://milvus.io/docs/full_text_search_with_milvus.md)があります。
+- **スパース・デンスベクトル検索**：[密ベクトル](./use-dense-vector) は意味的な関係を捉えるのに優れており、[疎ベクトル](./use-sparse-vector) は正確なキーワード一致に非常に効果的です。ハイブリッド検索はこれらのアプローチを組み合わせ、広範な概念的理解と正確な用語の関連性の両方を提供することで、検索結果を改善します。各方法の強みを活用することで、ハイブリッド検索は個々のアプローチの制限を克服し、複雑なクエリに対して優れたパフォーマンスを提供します。意味検索と全文検索を組み合わせたハイブリッド検索の詳細な[ガイド](https://milvus.io/docs/full_text_search_with_milvus.md)はこちらです。
 
-- **マルチモーダルベクトル検索**: マルチモーダルベクトル検索は、テキスト、画像、音声など、さまざまなデータ型を横断して検索できる強力な手法です。このアプローチの主な利点は、異なるモダリティをシームレスで一貫性のある検索エクスペリエンスに統合できることです。たとえば、商品検索では、ユーザーがテキストクエリを入力して、テキストと画像の両方で説明されている商品を探すことがあります。ハイブリッド検索手法を通じてこれらのモダリティを組み合わせることで、検索精度を高めたり、検索結果を充実させたりできます。
+- **マルチモーダルベクトル検索**：マルチモーダルベクトル検索は、テキスト、画像、音声など、さまざまなデータ型を横断して検索できる強力な手法です。このアプローチの主な利点は、異なるモダリティをシームレスで一貫性のある検索体験に統合できることです。たとえば、商品検索では、ユーザーがテキストクエリを入力して、テキストと画像の両方で説明されている商品を探す場合があります。ハイブリッド検索手法を通じてこれらのモダリティを組み合わせることで、検索精度を高めたり、検索結果を充実させたりできます。
 
 ## 例\{#example}
 
-各商品にテキスト説明と画像が含まれる実際のユースケースを考えてみます。利用可能なデータに基づいて、3 種類の検索を実行できます。
+商品ごとにテキストの説明と画像が含まれる実世界のユースケースを考えてみましょう。利用可能なデータに基づいて、次の 3 種類の検索を実行できます：
 
-- **セマンティックテキスト検索:** 商品のテキスト説明を密ベクトルを使用してクエリします。テキスト埋め込みは、[BERT](https://zilliz.com/learn/explore-colbert-token-level-embedding-and-ranking-model-for-similarity-search?_gl=1*d243m9*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.#A-Quick-Recap-of-BERT) や [Transformers](https://zilliz.com/learn/NLP-essentials-understanding-transformers-in-AI?_gl=1*d243m9*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.) などのモデル、または [OpenAI](https://zilliz.com/learn/guide-to-using-openai-text-embedding-models) などのサービスを使用して生成できます。
+- **セマンティックテキスト検索：** 商品のテキスト説明を密ベクトルでクエリします。テキスト埋め込みは、[BERT](https://zilliz.com/learn/explore-colbert-token-level-embedding-and-ranking-model-for-similarity-search?_gl=1*d243m9*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.#A-Quick-Recap-of-BERT) や [Transformers](https://zilliz.com/learn/NLP-essentials-understanding-transformers-in-AI?_gl=1*d243m9*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.) などのモデル、または [OpenAI](https://zilliz.com/learn/guide-to-using-openai-text-embedding-models) のようなサービスを使用して生成できます。
 
-- **全文検索**: ここでは、疎ベクトルによるキーワードマッチングを使用して、商品のテキスト説明をクエリします。[BM25](https://zilliz.com/learn/mastering-bm25-a-deep-dive-into-the-algorithm-and-application-in-milvus) などのアルゴリズム、または [BGE-M3](https://zilliz.com/learn/bge-m3-and-splade-two-machine-learning-models-for-generating-sparse-embeddings?_gl=1*1cde1oq*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.#BGE-M3) や [SPLADE](https://zilliz.com/learn/bge-m3-and-splade-two-machine-learning-models-for-generating-sparse-embeddings?_gl=1*ov2die*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.#SPLADE) などの疎埋め込みモデルをこの目的に使用できます。
+- **全文検索**：商品のテキスト説明を、疎ベクトルによるキーワード一致でクエリします。[BM25](https://zilliz.com/learn/mastering-bm25-a-deep-dive-into-the-algorithm-and-application-in-milvus) などのアルゴリズムや、[BGE-M3](https://zilliz.com/learn/bge-m3-and-splade-two-machine-learning-models-for-generating-sparse-embeddings?_gl=1*1cde1oq*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.#BGE-M3) や [SPLADE](https://zilliz.com/learn/bge-m3-and-splade-two-machine-learning-models-for-generating-sparse-embeddings?_gl=1*ov2die*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.#SPLADE) などのスパース埋め込みモデルをこの目的に利用できます。
 
-- **マルチモーダル画像検索:** この方法では、密ベクトルを使用したテキストクエリで画像を検索します。画像埋め込みは、[CLIP](https://zilliz.com/learn/exploring-openai-clip-the-future-of-multimodal-ai-learning) などのモデルで生成できます。
+- **マルチモーダル画像検索：** この方法では、密ベクトルを使用したテキストクエリで画像をクエリします。画像埋め込みは、[CLIP](https://zilliz.com/learn/exploring-openai-clip-the-future-of-multimodal-ai-learning) などのモデルで生成できます。
 
-このガイドでは、商品の生のテキスト説明と画像埋め込みが与えられた状態で、上記の検索方法を組み合わせたマルチモーダルハイブリッド検索の例を順を追って説明します。マルチベクトルデータを保存し、再ランキング戦略を使用してハイブリッド検索を実行する方法を説明します。
+このガイドでは、商品の生のテキスト説明と画像埋め込みを前提に、上記の検索方法を組み合わせたマルチモーダルハイブリッド検索の例を順を追って説明します。マルチベクトルデータを保存し、リランキング戦略を使用してハイブリッド検索を実行する方法を示します。
 
 ## 複数のベクトルフィールドを持つコレクションを作成する\{#create-a-collection-with-multiple-vector-fields}
 
-コレクションの作成プロセスには、コレクションスキーマの定義、インデックスパラメーターの構成、コレクションの作成という 3 つの主要なステップがあります。
+コレクションを作成するプロセスには、コレクションスキーマの定義、インデックスパラメーターの構成、コレクションの作成という 3 つの主要な手順があります。
 
 ### スキーマを定義する\{#define-schema}
 
-マルチベクトルハイブリッド検索では、コレクションスキーマ内に複数のベクトルフィールドを定義する必要があります。コレクションで許可されるベクトルフィールド数の制限については、[Zilliz Cloud の制限](./limits#fields) を参照してください。
+マルチベクトルハイブリッド検索では、コレクションスキーマ内に複数のベクトルフィールドを定義する必要があります。コレクション内で許可されるベクトルフィールド数の制限については、[Zilliz Cloud の制限](./limits#fields) を参照してください。
 
-この例では、次のフィールドをスキーマに組み込みます。
+この例では、次のフィールドをスキーマに組み込みます：
 
-- `id`: テキスト ID を格納する主キーとして機能します。このフィールドのデータ型は `INT64` です。
+- `id`：テキスト ID を格納するための主キーとして使用します。このフィールドのデータ型は `INT64` です。
 
-- `text`: テキストコンテンツの保存に使用します。このフィールドのデータ型は `VARCHAR` で、最大長は 1000 バイトです。`enable_analyzer` オプションは、全文検索を容易にするために `True` に設定します。
+- `text`：テキストコンテンツの格納に使用します。このフィールドのデータ型は `VARCHAR` で、最大長は 1000 バイトです。全文検索を有効にするため、`enable_analyzer` オプションは `True` に設定されています。
 
-- `text_dense`: テキストの密ベクトルを格納するために使用します。このフィールドのデータ型は `FLOAT_VECTOR` で、ベクトル次元は 768 です。
+- `text_dense`：テキストの密ベクトルを格納するために使用します。このフィールドのデータ型は `FLOAT_VECTOR` で、ベクトル次元は 768 です。
 
-- `text_sparse`: テキストの疎ベクトルを格納するために使用します。このフィールドのデータ型は `SPARSE_FLOAT_VECTOR` です。
+- `text_sparse`：テキストの疎ベクトルを格納するために使用します。このフィールドのデータ型は `SPARSE_FLOAT_VECTOR` です。
 
-- `image_dense`: 商品画像の密ベクトルを格納するために使用します。このフィールドのデータ型は `FLOAT_VETOR` で、ベクトル次元は 512 です。
+- `image_dense`：商品画像の密ベクトルを格納するために使用します。このフィールドのデータ型は `FLOAT_VETOR` で、ベクトル次元は 512 です。
 
-テキストフィールドに対して全文検索を実行するために組み込みの BM25 アルゴリズムを使用するため、Milvus の `Function` をスキーマに追加する必要があります。詳細については、[全文検索](./full-text-search) を参照してください。
+テキストフィールドで全文検索を実行するために組み込みの BM25 アルゴリズムを使用するため、Milvus の `Function` をスキーマに追加する必要があります。詳細については、[全文検索](./full-text-search) を参照してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -491,13 +491,13 @@ EOF
 
 ### インデックスを作成する\{#create-index}
 
-コレクションスキーマを定義した後の次のステップは、ベクトルインデックスを構成し、類似度メトリクスを指定することです。次の例では、以下のとおりです。
+コレクションスキーマを定義したら、次の手順ではベクトルインデックスを構成し、類似度メトリクスを指定します。次の例では：
 
-- `text_dense_index`: テキスト密ベクトルフィールド用に、`IP` メトリクスタイプの `AUTOINDEX` タイプのインデックスが作成されます。
+- `text_dense_index`：テキスト密ベクトルフィールドに対して、`IP` メトリクスタイプの `AUTOINDEX` タイプのインデックスが作成されます。
 
-- `text_sparse_index`: テキスト疎ベクトルフィールドには、`BM25` メトリクスタイプの `SPARSE_INVERTED_INDEX` タイプのインデックスが使用されます。
+- `text_sparse_index`：テキスト疎ベクトルフィールドには、`BM25` メトリクスタイプの `SPARSE_INVERTED_INDEX` タイプのインデックスが使用されます。
 
-- `image_dense_index`: 画像密ベクトルフィールド用に、`IP` メトリクスタイプの `AUTOINDEX` タイプのインデックスが作成されます。
+- `image_dense_index`：画像密ベクトルフィールドに対して、`IP` メトリクスタイプの `AUTOINDEX` タイプのインデックスが作成されます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -704,7 +704,7 @@ EOF
 
 ### コレクションを作成する\{#create-collection}
 
-前の 2 つのステップで構成したコレクションスキーマとインデックスを使用して、`demo` という名前のコレクションを作成します。
+前の 2 つの手順で構成したコレクションスキーマとインデックスを使用して、`demo` という名前のコレクションを作成します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -857,19 +857,19 @@ zilliz collection create --body file://collection.json
 
 ## データを挿入する\{#insert-data}
 
-このセクションでは、前述のスキーマに基づいて `my_collection` コレクションにデータを挿入します。挿入時には、自動生成された値を除くすべてのフィールドに、正しい形式でデータが指定されていることを確認してください。この例では、以下のとおりです。
+このセクションでは、前に定義したスキーマに基づいて、`my_collection` コレクションにデータを挿入します。挿入時は、自動生成された値を持つフィールドを除くすべてのフィールドに、正しい形式でデータを指定してください。この例では：
 
-- `id`: 商品 ID を表す整数
+- `id`：商品 ID を表す整数
 
-- `text`: 商品説明を含む文字列
+- `text`：商品の説明を含む文字列
 
-- `text_dense`: テキスト説明の密埋め込みを表す 768 個の浮動小数点値のリスト
+- `text_dense`：テキスト説明の密埋め込みを表す 768 個の浮動小数点値のリスト
 
-- `image_dense`: 商品画像の密埋め込みを表す 512 個の浮動小数点値のリスト
+- `image_dense`：商品画像の密埋め込みを表す 512 個の浮動小数点値のリスト
 
-各フィールドの密埋め込みを生成するには、同じモデルまたは異なるモデルを使用できます。この例では、2 つの密埋め込みの次元が異なるため、異なるモデルで生成されたことを示しています。後で各検索を定義する際は、対応するモデルを使用して適切なクエリ埋め込みを生成してください。
+各フィールドの密埋め込みを生成するには、同じモデルまたは異なるモデルを使用できます。この例では、2 つの密埋め込みの次元が異なるため、異なるモデルによって生成されたことを示唆しています。後で各検索を定義する際は、対応するモデルを使用して適切なクエリ埋め込みを生成してください。
 
-この例では組み込みの BM25 関数を使用してテキストフィールドから疎埋め込みを生成するため、疎ベクトルを手動で指定する必要はありません。ただし、BM25 を使用しない場合は、疎埋め込みを事前に計算して指定する必要があります。
+この例では、組み込みの BM25 関数を使用してテキストフィールドから疎埋め込みを生成するため、疎ベクトルを手動で指定する必要はありません。ただし、BM25 を使用しない場合は、疎埋め込みを事前に計算して指定する必要があります。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1037,8 +1037,7 @@ let res = client.insert(
 <TabItem value='c++'>
 
 ```c++
-std::vector<float>
-GenerateFloatVector(int dimension) {
+auto GenerateFloatVector = [](int dimension) {
     std::random_device rd;
     std::mt19937 ran(rd());
     std::uniform_real_distribution<float> float_gen(0.0, 1.0);
@@ -1047,12 +1046,12 @@ GenerateFloatVector(int dimension) {
         vector[d] = float_gen(ran);
     }
     return vector;
-}
+};
 
 milvus::EntityRows data = {
     {{"id", 0}, {"text", "Red cotton t-shirt with round neck"}, {"text_dense", GenerateFloatVector(768)}, {"image_dense", GenerateFloatVector(512)}},
-    {{"id", 0}, {"text", "Wireless noise-cancelling over-ear headphones"}, {"text_dense", GenerateFloatVector(768)}, {"image_dense", GenerateFloatVector(512)}},
-    {{"id", 0}, {"text", "Stainless steel water bottle, 500ml"}, {"text_dense", GenerateFloatVector(768)}, {"image_dense", GenerateFloatVector(512)}}
+    {{"id", 1}, {"text", "Wireless noise-cancelling over-ear headphones"}, {"text_dense", GenerateFloatVector(768)}, {"image_dense", GenerateFloatVector(512)}},
+    {{"id", 2}, {"text", "Stainless steel water bottle, 500ml"}, {"text_dense", GenerateFloatVector(768)}, {"image_dense", GenerateFloatVector(512)}}
 };
 
 milvus::InsertResponse response;
@@ -1097,17 +1096,14 @@ float[] GenerateDenseVector(int dimension)
     return vector;
 }
 
-var textDense = GenerateDenseVector(768);
-var imageDense = GenerateDenseVector(512);
-
 await client.InsertAsync(new InsertReq
 {
     CollectionName = "my_collection",
     RowsData =
     [
-        new Dictionary<string, object?> { ["id"] = 0L, ["text"] = "Red cotton t-shirt with round neck", ["text_dense"] = textDense, ["image_dense"] = imageDense },
-        new Dictionary<string, object?> { ["id"] = 1L, ["text"] = "Wireless noise-cancelling over-ear headphones", ["text_dense"] = textDense, ["image_dense"] = imageDense },
-        new Dictionary<string, object?> { ["id"] = 2L, ["text"] = "Stainless steel water bottle, 500ml", ["text_dense"] = textDense, ["image_dense"] = imageDense }
+        new Dictionary<string, object?> { ["id"] = 0L, ["text"] = "Red cotton t-shirt with round neck", ["text_dense"] = GenerateDenseVector(768), ["image_dense"] = GenerateDenseVector(512) },
+        new Dictionary<string, object?> { ["id"] = 1L, ["text"] = "Wireless noise-cancelling over-ear headphones", ["text_dense"] = GenerateDenseVector(768), ["image_dense"] = GenerateDenseVector(512) },
+        new Dictionary<string, object?> { ["id"] = 2L, ["text"] = "Stainless steel water bottle, 500ml", ["text_dense"] = GenerateDenseVector(768), ["image_dense"] = GenerateDenseVector(512) }
     ]
 });
 ```
@@ -1146,11 +1142,11 @@ zilliz vector insert --collection my_collection --body file://insert.json
 
 ## ハイブリッド検索を実行する\{#perform-hybrid-search}
 
-### ステップ 1: 複数の AnnSearchRequest インスタンスを作成する\{#step-1-create-multiple-annsearchrequest-instances}
+### ステップ 1：複数の AnnSearchRequest インスタンスを作成する\{#step-1-create-multiple-annsearchrequest-instances}
 
-ハイブリッド検索は、`hybrid_search()` 関数で複数の `AnnSearchRequest` を作成することで実装されます。各 `AnnSearchRequest` は、特定のベクトルフィールドに対する基本的な ANN 検索リクエストを表します。したがって、ハイブリッド検索を実行する前に、各ベクトルフィールドの `AnnSearchRequest` を作成する必要があります。
+ハイブリッド検索は、`hybrid_search()` 関数内で複数の `AnnSearchRequest` を作成することによって実装されます。各 `AnnSearchRequest` は、特定のベクトルフィールドに対する基本的な ANN 検索リクエストを表します。したがって、ハイブリッド検索を実行する前に、ベクトルフィールドごとに `AnnSearchRequest` を作成する必要があります。
 
-また、`AnnSearchRequest` の `expr` パラメーターを構成することで、ハイブリッド検索のフィルター条件を設定できます。[フィルター付き検索](./filtered-search) および [フィルタリングの概要](./filtering-overview) を参照してください。
+また、`AnnSearchRequest` の `expr` パラメーターを構成することで、ハイブリッド検索のフィルタリング条件を設定できます。[フィルター検索](./filtered-search) および [フィルタリングの概要](./filtering-overview) を参照してください。
 
 <Admonition type="info" title="Notes">
 
@@ -1158,13 +1154,13 @@ zilliz vector insert --collection my_collection --body file://insert.json
 
 </Admonition>
 
-さまざまな検索ベクトルフィールドの機能を実証するため、サンプルクエリを使用して 3 つの `AnnSearchRequest` 検索リクエストを構築します。このプロセスでは、その事前計算済みの密ベクトルも使用します。検索リクエストは、次のベクトルフィールドを対象とします。
+さまざまな検索ベクトルフィールドの機能を示すため、サンプルクエリを使用して 3 つの `AnnSearchRequest` 検索リクエストを作成します。このプロセスでは、あらかじめ計算された密ベクトルも使用します。検索リクエストは、次のベクトルフィールドを対象とします：
 
-- `text_dense`: セマンティックテキスト検索用。直接的なキーワードマッチングではなく、意味に基づく文脈理解と取得を可能にします。
+- `text_dense`：セマンティックテキスト検索用です。キーワードの直接一致ではなく、意味に基づくコンテキストの理解と取得を可能にします。
 
-- `text_sparse`: 全文検索またはキーワードマッチング用。テキスト内の正確な単語またはフレーズの一致に焦点を当てます。
+- `text_sparse`：全文検索またはキーワード一致用です。テキスト内の正確な単語またはフレーズの一致に重点を置きます。
 
-- `image_dense`: マルチモーダルなテキストから画像への検索用。クエリのセマンティックコンテンツに基づいて関連する商品画像を取得します。
+- `image_dense`：マルチモーダルなテキストから画像への検索用です。クエリのセマンティックコンテンツに基づいて、関連する商品画像を取得します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1294,8 +1290,8 @@ let reqs = vec![request_1, request_2, request_3];
 
 ```c++
 auto query_text = "white headphones, quiet and comfortable";
-auto query_dense_vector = generate_dense_vector(768);
-auto query_multimodal_vector = generate_dense_vector(512);
+auto query_dense_vector = GenerateFloatVector(768);
+auto query_multimodal_vector = GenerateFloatVector(512);
 
 auto sub_req1 = milvus::SubSearchRequest()
                     .AddFloatVector(query_dense_vector)
@@ -1418,13 +1414,13 @@ EOF
 </TabItem>
 </Tabs>
 
-パラメーター `limit` が 2 に設定されているため、各 `AnnSearchRequest` は 2 つの検索結果を返します。この例では、3 つの `AnnSearchRequest` インスタンスが作成されるため、合計 6 つの検索結果が得られます。
+パラメーター `limit` が 2 に設定されているため、各 `AnnSearchRequest` は 2 つの検索結果を返します。この例では 3 つの `AnnSearchRequest` インスタンスが作成され、合計 6 つの検索結果になります。
 
-### ステップ 2: 再ランキング戦略を構成する\{#step-2-configure-a-reranking-strategy}
+### ステップ 2：リランキング戦略を構成する\{#step-2-configure-a-reranking-strategy}
 
-ANN 検索結果のセットをマージして再ランキングするには、適切な再ランキング戦略を選択することが不可欠です。Zilliz Cloud は、いくつかのタイプの再ランキング戦略を提供しています。これらの再ランキングメカニズムの詳細については、[Weighted Ranker](./reranking-weighted-reranker) または [RRF Ranker](./reranking-rrf) を参照してください。
+ANN 検索結果のセットをマージしてリランキングするには、適切なリランキング戦略を選択することが重要です。Zilliz Cloud は、いくつかのタイプのリランキング戦略を提供しています。これらのリランキングメカニズムの詳細については、[Weighted Ranker](./reranking-weighted-reranker) または [RRF Ranker](./reranking-rrf) を参照してください。
 
-この例では、特定の検索クエリを特に重視しないため、RRFRanker 戦略を使用して進めます。
+この例では、特定の検索クエリを特に重視しないため、RRFRanker 戦略を使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1538,9 +1534,9 @@ EOF
 </TabItem>
 </Tabs>
 
-### ステップ 3: ハイブリッド検索を実行する\{#step-3-perform-a-hybrid-search}
+### ステップ 3：ハイブリッド検索を実行する\{#step-3-perform-a-hybrid-search}
 
-ハイブリッド検索を開始する前に、コレクションがロードされていることを確認してください。コレクション内のベクトルフィールドにインデックスがないか、メモリにロードされていない場合、ハイブリッド検索メソッドの実行時にエラーが発生します。
+ハイブリッド検索を開始する前に、コレクションがロードされていることを確認してください。コレクション内のベクトルフィールドにインデックスがない場合、またはメモリにロードされていない場合、ハイブリッド検索メソッドの実行時にエラーが発生します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1741,11 +1737,10 @@ zilliz vector hybrid-search --collection my_collection --body file://hybrid.json
 </TabItem>
 </Tabs>
 
-出力は以下のとおりです。
+出力は次のとおりです：
 
 ```plaintext
 ["['id: 1, distance: 0.006047376897186041, entity: {}', 'id: 2, distance: 0.006422005593776703, entity: {}']"]
 ```
 
-ハイブリッド検索に `limit=2` パラメーターを指定すると、Zilliz Cloud は 3 つの検索から取得した 6 つの結果を再ランキングします。最終的に、最も類似した上位 2 つの結果のみが返されます。
-
+ハイブリッド検索に `limit=2` パラメーターを指定すると、Zilliz Cloud は 3 つの検索から得られた 6 つの結果をリランキングします。最終的には、類似度が最も高い上位 2 つの結果のみが返されます。
