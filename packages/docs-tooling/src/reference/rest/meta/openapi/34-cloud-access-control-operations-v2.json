@@ -344,7 +344,7 @@
                   "value": {
                     "projectId": "proj-xxxxxxxx",
                     "roleName": "Data Reader",
-                    "description": "Can read vector databases",
+                    "description": "Can read serving clusters",
                     "policies": [
                       {
                         "resourceType": "serving_cluster",
@@ -671,7 +671,7 @@
                         "roleType": "project",
                         "roleKind": "custom",
                         "projectId": "proj-xxxxxxxx",
-                        "description": "Can read vector databases",
+                        "description": "Can read serving clusters",
                         "policies": [
                           {
                             "resourceType": "serving_cluster",
@@ -896,7 +896,7 @@
                         "roleType": "project",
                         "roleKind": "custom",
                         "projectId": "proj-xxxxxxxx",
-                        "description": "Can read vector databases",
+                        "description": "Can read serving clusters",
                         "policies": [
                           {
                             "resourceType": "serving_cluster",
