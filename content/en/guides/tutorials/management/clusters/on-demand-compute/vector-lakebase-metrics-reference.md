@@ -10,7 +10,7 @@ notebook: FALSE
 channel: next
 sidebar_custom_props:
   channel: next
-description: "This page describes metrics for Vector Lakebase databases and Compute Clusters. Use these metrics to monitor collection activity, compute readiness, request performance, and resource activity. | Cloud"
+description: "This page describes metrics for Lake-Search databases and Lake-Search clusters. Use these metrics to monitor collection activity, compute readiness, request performance, and resource activity. | Cloud"
 type: origin
 token: Yvpwwtoywix0B6k3phVc5pQ0nSf
 sidebar_position: 6
@@ -21,13 +21,13 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 
 
-# Vector Lakebase Metrics Reference
+# Lake-Search Metrics Reference
 
-This page describes metrics for Vector Lakebase databases and Compute Clusters. Use these metrics to monitor collection activity, compute readiness, request performance, and resource activity.
+This page describes metrics for Lake-Search databases and Lake-Search clusters. Use these metrics to monitor collection activity, compute readiness, request performance, and resource activity.
 
 ## On-demand database and collection metrics\{#on-demand-database-and-collection-metrics}
 
-The following metrics are available in the console for managed and external collections in Vector Lakebase databases. The existing documentation states that Prometheus export is not supported for these database metrics in this release. Confirm any alert or other integration support separately.
+The following metrics are available in the console for managed and external collections in Lake-Search databases. The existing documentation states that Prometheus export is not supported for these database metrics in this release. Confirm any alert or other integration support separately.
 
 ### Performance\{#performance}
 
@@ -50,9 +50,9 @@ Review: Existing online wording describes read latency as client-to-server-to-cl
 
 </Admonition>
 
-## Vector Lakebase metrics\{#vector-lakebase-metrics}
+## Lake-Search metrics\{#lake-search-metrics}
 
-These metrics describe compute activation, request performance, outcomes, and CU activity for an individual Compute Cluster. They are distinct from the collection-level metrics available for Vector Lakebase databases. For instructions on inspecting requests and runs, see [Monitor On-Demand Clusters](./monitor-vector-lakebase).
+These metrics describe compute activation, request performance, outcomes, and CU activity for an individual Lake-Search cluster. They are distinct from the collection-level metrics available for Lake-Search databases. For instructions on inspecting requests and runs, see [Monitor On-Demand Clusters](./monitor-vector-lakebase).
 
 Duration percentiles are estimated from histograms. Use the associated sample count to assess how much data is represented. Do not add, subtract, or average percentiles from different distributions. A missing value means the measurement is unavailable; it is not necessarily zero.
 

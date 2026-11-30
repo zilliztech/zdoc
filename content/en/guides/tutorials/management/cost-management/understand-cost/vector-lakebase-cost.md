@@ -18,7 +18,7 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 
 
-# Vector Lakebase Cost
+# Lake-Search Cost
 
 Vector Lakebase in Zilliz Cloud follows a usage-based billing model. You are charged for query compute and index-building compute consumed by your workloads.
 

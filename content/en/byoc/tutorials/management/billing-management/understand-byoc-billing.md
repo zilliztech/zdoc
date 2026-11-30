@@ -43,13 +43,13 @@ Committed vCPU pricing is contract-based and may use tiered pricing. Larger comm
 
 For exact pricing, refer to your contract or contact your executive account team.
 
-## Vector Lakebase vCPU\{#vector-lakebase-vcpu}
+## Lake-Search vCPU\{#lake-search-vcpu}
 
-Vector Lakebase vCPU applies only to the **Commit + on-demand** purchase option. You can contact your account executive team to enable on-demand usage for your BYOC deployments.
+Lake-Search vCPU applies only to the **Commit + on-demand** purchase option. You can contact your account executive team to enable on-demand usage for your BYOC deployments.
 
 If on-demand usage is enabled and your actual BYOC usage exceeds your committed vCPU capacity, Zilliz Cloud records the exceeded portion as on-demand vCPU usage.
 
-Vector Lakebase usage is measured in `vCPU-minute`.
+Lake-Search usage is measured in `vCPU-minute`.
 
 The following formula explains how the on-demand unit price is calculated:
 
@@ -61,13 +61,13 @@ The applicable unit price is based on the pricing tier unlocked by your committe
 
 ### Example\{#example}
 
-Suppose your applicable committed vCPU unit price is `$900 / vCPU / year`. The per-minute Vector Lakebase unit price is calculated as follows:
+Suppose your applicable committed vCPU unit price is `$900 / vCPU / year`. The per-minute Lake-Search unit price is calculated as follows:
 
 ```plaintext
 $900 / (365 × 24 × 60) ≈ $0.0017 / vCPU / minute
 ```
 
-If your usage exceeds the committed capacity by `600 vCPU-minute` in a billing period, the estimated Vector Lakebase vCPU usage cost is:
+If your usage exceeds the committed capacity by `600 vCPU-minute` in a billing period, the estimated Lake-Search vCPU usage cost is:
 
 ```plaintext
 600 × $0.0017 = $1.02

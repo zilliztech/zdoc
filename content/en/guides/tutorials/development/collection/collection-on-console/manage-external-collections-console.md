@@ -34,7 +34,7 @@ Before you start, ensure you have created an [external volume](./external-volume
 
 <Procedures>
 
-1. Navigate to your target database. You can either select a database in Vector Databases or in Vector Lakebase.
+1. Navigate to your target database. You can either select a database in Serving Clusters or in Lake-Search.
 
 1. Click on **...** and select **Create Collection**.
 
@@ -46,9 +46,9 @@ Before you start, ensure you have created an [external volume](./external-volume
 
 <Admonition type="info" title="Notes">
 
-- External collections created in an Vector Lakebase database do not support dropping indexes.
+- External collections created in an Lake-Search database do not support dropping indexes.
 
-- You can create an external collection only in an Vector Lakebase database. Support for creating external collections in serving Dedicated clusters is coming soon.
+- You can create an external collection only in an Lake-Search database. Support for creating external collections in serving Dedicated clusters is coming soon.
 
 - Creating an external collection from a collection on another dedicated cluster (the `milvus://` source) is currently available through SDKs and the RESTful API only — the console does not support this source type.
 

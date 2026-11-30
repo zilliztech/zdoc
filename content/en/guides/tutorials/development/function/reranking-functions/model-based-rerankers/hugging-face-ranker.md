@@ -153,8 +153,6 @@ import io.milvus.v2.client.MilvusClientV2;
 import io.milvus.v2.common.DataType;
 import io.milvus.v2.common.IndexParam;
 import io.milvus.v2.service.collection.request.CreateCollectionReq;
-import io.milvus.v2.service.index.request.CreateIndexReq;
-import io.milvus.v2.service.collection.request.LoadCollectionReq;
 import io.milvus.v2.service.vector.request.InsertReq;
 import io.milvus.v2.service.vector.response.InsertResp;
 import com.google.gson.JsonObject;
@@ -184,10 +182,6 @@ CreateCollectionReq.CollectionSchema schema = CreateCollectionReq.CollectionSche
 client.createCollection(CreateCollectionReq.builder()
         .collectionName(collectionName)
         .collectionSchema(schema)
-        .build());
-
-client.createIndex(CreateIndexReq.builder()
-        .collectionName(collectionName)
         .indexParams(Collections.singletonList(
                 IndexParam.builder()
                         .fieldName("dense")
@@ -195,10 +189,6 @@ client.createIndex(CreateIndexReq.builder()
                         .metricType(IndexParam.MetricType.COSINE)
                         .build()
         ))
-        .build());
-
-client.loadCollection(LoadCollectionReq.builder()
-        .collectionName(collectionName)
         .build());
 
 JsonObject row1 = new JsonObject();
@@ -257,12 +247,8 @@ schema := entity.NewSchema().
     WithField(entity.NewField().WithName("document").WithDataType(entity.FieldTypeVarChar).WithMaxLength(1000)).
     WithField(entity.NewField().WithName("dense").WithDataType(entity.FieldTypeFloatVector).WithDim(4))
 
-err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption(collectionName, schema))
-if err != nil {
-    log.Fatal(err)
-}
-
-_, err = client.CreateIndex(ctx, milvusclient.NewCreateIndexOption(collectionName, "dense", index.NewAutoIndex(entity.COSINE)))
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption(collectionName, schema).
+    WithIndexOptions(milvusclient.NewCreateIndexOption(collectionName, "dense", index.NewAutoIndex(entity.COSINE))))
 if err != nil {
     log.Fatal(err)
 }
@@ -311,13 +297,6 @@ client.create_collection(
 )
 .await?;
 
-client.load_collection(
-    LoadCollectionRequest::builder()
-        .collection_name(collection_name)
-        .build()?,
-)
-.await?;
-
 client.insert(
     InsertRequest::builder()
         .collection_name(collection_name)
@@ -355,21 +334,10 @@ schema.AddField(milvus::FieldSchema("document", milvus::DataType::VARCHAR).WithM
 schema.AddField(milvus::FieldSchema("dense", milvus::DataType::FLOAT_VECTOR).WithDimension(4));
 
 milvus::CreateCollectionRequest request;
-request.WithCollectionName(collection_name).WithCollectionSchema(std::make_shared<milvus::CollectionSchema>(schema));
+request.WithCollectionName(collection_name)
+    .WithCollectionSchema(std::make_shared<milvus::CollectionSchema>(schema))
+    .WithIndexes({milvus::IndexDesc("dense", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE)});
 status = client->CreateCollection(request);
-if (!status.IsOk()) {
-    std::cout << status.Message() << std::endl;
-}
-
-milvus::IndexDesc index_desc("dense", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE);
-milvus::CreateIndexRequest index_request;
-index_request.WithCollectionName(collection_name).WithIndexes({index_desc});
-status = client->CreateIndex(index_request);
-if (!status.IsOk()) {
-    std::cout << status.Message() << std::endl;
-}
-
-status = client->LoadCollection(milvus::LoadCollectionRequest().WithCollectionName(collection_name));
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
@@ -414,17 +382,9 @@ const schema = {
 await client.createCollection({
   collection_name: collectionName,
   fields: schema.fields,
-});
-
-await client.createIndex({
-  collection_name: collectionName,
-  field_name: 'dense',
-  index_type: 'AUTOINDEX',
-  metric_type: 'COSINE',
-});
-
-await client.loadCollection({
-  collection_name: collectionName,
+  index_params: [
+    { field_name: 'dense', index_type: 'AUTOINDEX', metric_type: 'COSINE' },
+  ],
 });
 
 const data = [
@@ -515,13 +475,6 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
     "indexParams": [
         {"fieldName": "dense", "indexType": "AUTOINDEX", "metricType": "COSINE"}
     ]
-  }'
-
-curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/load" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer ${MILVUS_TOKEN}" \
-  -d '{
-    "collectionName": "hugging_face_rerank_demo"
   }'
 
 curl -X POST "http://${MILVUS_HOST}/v2/vectordb/entities/insert" \

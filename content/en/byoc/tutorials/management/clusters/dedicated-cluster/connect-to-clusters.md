@@ -25,7 +25,7 @@ Use a Dedicated cluster endpoint when your application needs the full Collection
 
 <Admonition type="info" title="Note">
 
-This page demonstrates how to connect to a Dedicated vector database. To connect to a Free or Serverless cluster, see [Free & Serverless Clusters](./free-and-serverless-clusters). For Vector Lakebase over a project endpoint, see [Connect for Vector Lakebase Search](./connect-for-vector-lakebase).
+This page demonstrates how to connect to a Dedicated vector database. To connect to a Free or Serverless cluster, see [Free & Serverless Clusters](./free-and-serverless-clusters). For Lake-Search over a project endpoint, see [Connect for Search in Lake-Search](./connect-for-vector-lakebase).
 
 </Admonition>
 
@@ -222,4 +222,4 @@ print(collections)
 
 Once connected, use the same client instance to create collections, load data, and run real-time search or query operations against the Dedicated cluster.
 
-For Free or Serverless vector databases, see [Free & Serverless Clusters](./free-and-serverless-clusters). For Vector Lakebase through a project endpoint, see [Connect for Vector Lakebase Search](./connect-for-vector-lakebase).
+For Free or Serverless vector databases, see [Free & Serverless Clusters](./free-and-serverless-clusters). For Lake-Search through a project endpoint, see [Connect for Search in Lake-Search](./connect-for-vector-lakebase).

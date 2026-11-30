@@ -19,7 +19,7 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Connect for Vector Lakebase
+# Connect for Lake-Search
 
 Use a project endpoint when you want to run Vector Lakebase search or query workloads with compute from a Compute Cluster.
 

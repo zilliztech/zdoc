@@ -19,7 +19,7 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Connect to Vector Databases
+# Connect to Serving Clusters
 
 Zilliz Cloud provides various vector database deployment options to accommodate the distinct business needs. 
 

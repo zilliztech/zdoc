@@ -23,7 +23,7 @@ import Admonition from '@theme/Admonition';
 
 import Procedures from '@site/src/components/Procedures';
 
-# Monitor Compute Clusters
+# Monitor Lake-Search Clusters
 
 Use the Zilliz Cloud console to monitor a Compute Cluster's activity, investigate individual requests, and review the requests associated with a compute run. These views help you distinguish the time spent preparing resources from the time spent processing a request.
 

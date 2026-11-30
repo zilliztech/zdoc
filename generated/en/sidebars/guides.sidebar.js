@@ -1073,62 +1073,56 @@ module.exports = [
             "type": "category",
             "label": "Scalar Index",
             "key": "category:tutorials/development/index/scalar-index",
-            "items": []
-          }
-        ]
-      },
-      {
-        "type": "category",
-        "key": "category:tutorials/development/scalar-index",
-        "label": "Scalar Index",
-        "items": [
-          {
-            "type": "doc",
-            "id": "tutorials/development/scalar-index/scalar-index-overview",
-            "label": "Overview",
-            "key": "doc:tutorials/development/scalar-index/scalar-index-overview",
-            "customProps": {
-              "channel": "next"
-            }
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/development/scalar-index/bitmap-index-type",
-            "label": "BITMAP",
-            "key": "doc:tutorials/development/scalar-index/bitmap-index-type"
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/development/scalar-index/inverted-index-type",
-            "label": "INVERTED",
-            "key": "doc:tutorials/development/scalar-index/inverted-index-type"
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/development/scalar-index/ngram-index-type",
-            "label": "NGRAM",
-            "key": "doc:tutorials/development/scalar-index/ngram-index-type"
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/development/scalar-index/rtree-index-type",
-            "label": "RTREE",
-            "key": "doc:tutorials/development/scalar-index/rtree-index-type"
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/development/scalar-index/slt-sort-index-type",
-            "label": "STL_SORT",
-            "key": "doc:tutorials/development/scalar-index/slt-sort-index-type"
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/development/scalar-index/trie-index-type",
-            "label": "TRIE",
-            "key": "doc:tutorials/development/scalar-index/trie-index-type",
-            "customProps": {
-              "channel": "next"
-            }
+            "items": [
+              {
+                "type": "doc",
+                "id": "tutorials/development/scalar-index/scalar-index-overview",
+                "label": "Overview",
+                "key": "doc:tutorials/development/scalar-index/scalar-index-overview",
+                "customProps": {
+                  "channel": "next"
+                }
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/scalar-index/bitmap-index-type",
+                "label": "BITMAP",
+                "key": "doc:tutorials/development/scalar-index/bitmap-index-type"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/scalar-index/inverted-index-type",
+                "label": "INVERTED",
+                "key": "doc:tutorials/development/scalar-index/inverted-index-type"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/scalar-index/ngram-index-type",
+                "label": "NGRAM",
+                "key": "doc:tutorials/development/scalar-index/ngram-index-type"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/scalar-index/rtree-index-type",
+                "label": "RTREE",
+                "key": "doc:tutorials/development/scalar-index/rtree-index-type"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/scalar-index/slt-sort-index-type",
+                "label": "STL_SORT",
+                "key": "doc:tutorials/development/scalar-index/slt-sort-index-type"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/scalar-index/trie-index-type",
+                "label": "TRIE",
+                "key": "doc:tutorials/development/scalar-index/trie-index-type",
+                "customProps": {
+                  "channel": "next"
+                }
+              }
+            ]
           }
         ]
       },
@@ -1402,53 +1396,33 @@ module.exports = [
                 "items": [
                   {
                     "type": "doc",
+                    "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview",
+                    "label": "Decay Ranker Overview",
+                    "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview"
+                  },
+                  {
+                    "type": "doc",
+                    "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay",
+                    "label": "Gaussian Decay",
+                    "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay"
+                  },
+                  {
+                    "type": "doc",
+                    "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay",
+                    "label": "Exponential Decay",
+                    "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay"
+                  },
+                  {
+                    "type": "doc",
+                    "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay",
+                    "label": "Linear Decay",
+                    "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay"
+                  },
+                  {
+                    "type": "doc",
                     "id": "tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking",
                     "label": "Tutorial: Implement Time-based Ranking",
                     "key": "doc:tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking"
-                  }
-                ]
-              },
-              {
-                "type": "category",
-                "key": "category:tutorials/development/function/reranking-functions/rule-based-rerankers",
-                "label": "Rule-based Rerankers",
-                "items": [
-                  {
-                    "type": "doc",
-                    "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker",
-                    "label": "Boost Ranker",
-                    "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker"
-                  },
-                  {
-                    "type": "category",
-                    "key": "category:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers",
-                    "label": "Decay Rankers",
-                    "items": [
-                      {
-                        "type": "doc",
-                        "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview",
-                        "label": "Decay Ranker Overview",
-                        "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview"
-                      },
-                      {
-                        "type": "doc",
-                        "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay",
-                        "label": "Gaussian Decay",
-                        "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay"
-                      },
-                      {
-                        "type": "doc",
-                        "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay",
-                        "label": "Exponential Decay",
-                        "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay"
-                      },
-                      {
-                        "type": "doc",
-                        "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay",
-                        "label": "Linear Decay",
-                        "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay"
-                      }
-                    ]
                   }
                 ]
               },
@@ -1480,6 +1454,12 @@ module.exports = [
             ]
           }
         ]
+      },
+      {
+        "type": "doc",
+        "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker",
+        "label": "Boost Ranker",
+        "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker"
       },
       {
         "type": "category",

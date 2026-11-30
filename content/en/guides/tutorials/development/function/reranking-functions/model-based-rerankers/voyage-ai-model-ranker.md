@@ -562,7 +562,7 @@ voyage_ranker := entity.NewFunction().
     WithParam("model_name", "rerank-2.5").
     WithParam("queries", []string{"renewable energy developments"}).
     WithParam("truncation", true)
-    .WithParam("integration_id", "YOUR_INTEGRATION_ID")
+voyage_ranker.WithParam("integration_id", "YOUR_INTEGRATION_ID")
 ```
 
 </TabItem>
@@ -623,7 +623,12 @@ const voyage_ranker = {
 <TabItem value='csharp'>
 
 ```csharp
-// Note: Creating a rerank function via FunctionSchema is not supported in milvus-sdk-csharp as of v3.0.0; use ModelRerank on the search instead.
+var voyageRanker = new ModelRerank("voyage_semantic_ranker")
+    .WithProvider("voyageai")
+    .WithQueries(new[] { "renewable energy developments" });
+voyageRanker.InputFieldNames.Add("document");
+voyageRanker.Params["model_name"] = "rerank-2.5";
+voyageRanker.Params["integration_id"] = "YOUR_INTEGRATION_ID";
 ```
 
 </TabItem>
@@ -671,9 +676,11 @@ print(results)
 <TabItem value='java'>
 
 ```java
+List<Float> queryVector = Arrays.asList(0.12f, 0.21f, 0.29f, 0.41f);
+
 SearchReq searchReq = SearchReq.builder()
         .collectionName(collectionName)
-        .data(Collections.singletonList(new FloatVec(Arrays.asList(0.12f, 0.21f, 0.29f, 0.41f))))
+        .data(Collections.singletonList(new FloatVec(queryVector)))
         .annsField("dense")
         .topK(3)
         .outputFields(Arrays.asList("document"))
@@ -689,8 +696,10 @@ System.out.println(results.getSearchResults());
 <TabItem value='go'>
 
 ```go
+query_vector := entity.FloatVector{0.12, 0.21, 0.29, 0.41}
+
 results, err := client.Search(ctx, milvusclient.NewSearchOption("voyage_rerank_demo", 3,
-    []entity.Vector{entity.FloatVector{0.12, 0.21, 0.29, 0.41}}).
+    []entity.Vector{query_vector}).
     WithANNSField("dense").
     WithOutputFields("document").
     WithFunctionReranker(voyage_ranker))
@@ -729,17 +738,18 @@ println!("{results:?}");
 <TabItem value='c++'>
 
 ```c++
+std::vector<float> query_vector = {0.12f, 0.21f, 0.29f, 0.41f};
+
 milvus::SearchRequest search_request;
 search_request.WithCollectionName("voyage_rerank_demo")
     .WithLimit(3)
     .WithAnnsField("dense")
     .WithOutputFields({"document"});
-search_request.AddFloatVector(std::vector<float>{0.12f, 0.21f, 0.29f, 0.41f});
+search_request.AddFloatVector(query_vector);
 
 milvus::FunctionScorePtr function_score = std::make_shared<milvus::FunctionScore>();
 function_score->AddFunction(voyage_ranker);
 search_request.WithRerank(function_score);
-
 milvus::SearchResponse search_response;
 status = client->Search(search_request, search_response);
 if (!status.IsOk()) {

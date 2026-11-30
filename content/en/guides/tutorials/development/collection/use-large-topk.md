@@ -57,7 +57,7 @@ Before enabling Large TopK, be aware of the following trade-offs:
 
 - **Resource usage**: A single large TopK query can consume several gigabytes of memory for result sorting. On Perf clusters, this may affect other queries running on the same cluster.
 
-- **Offline preference**: For batch workloads, consider using an Vector Lakebase database. Databases use on-demand CUs and do not affect online services.
+- **Offline preference**: For batch workloads, consider using an Lake-Search database. Databases use on-demand CUs and do not affect online services.
 
 - **Index rebuild required**: If your collection already has a vector index, you must release and drop the existing index before enabling Large TopK. Search will be unavailable during the rebuild.
 
@@ -1138,7 +1138,7 @@ curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/load" \
 
 Once Large TopK is enabled, use the standard `search` method with a large `limit` value:
 
-### Online search (Vector Database)\{#online-search-vector-database}
+### Online search (Serving Cluster)\{#online-search-serving-cluster}
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1262,7 +1262,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-### Offline search (Vector Lakebase)\{#offline-search-vector-lakebase}
+### Offline search (Lake-Search)\{#offline-search-lake-search}
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1541,4 +1541,4 @@ Zilliz Cloud applies concurrency control to Large TopK queries to prevent resour
 
 **Q: Can I switch back and forth frequently?**
 
-Technically, yes, but it is not recommended. Each switch requires releasing, dropping, and recreating the index, during which search is unavailable. In an Vector Lakebase, each rebuild also incurs Index Build CU charges.
+Technically, yes, but it is not recommended. Each switch requires releasing, dropping, and recreating the index, during which search is unavailable. In an Lake-Search, each rebuild also incurs Index Build CU charges.

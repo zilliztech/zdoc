@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T04:46:44.722Z",
+  "generated_at": "2026-11-30T11:10:41.386Z",
   "manual": "guides",
   "target": null,
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/guides",
@@ -434,7 +434,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "befefec4abc50d7ced2c80d3803b8c08d1343cc2e44830e8988c03e251269f9a",
+                "inputs_sha256": "8e3a0dcd07b6b9bc7098114eb4a3867d6e91607db7e4b02c1d793c71784117dd",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -457,7 +457,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-filtering-operators",
-                "inputs_sha256": "8ac939aa73127d0c0bc47bdc2a4394f00ecc2e09ae114a9ad8a0057cc2ea8f86",
+                "inputs_sha256": "0523e052def0736576a91b1b8d497b94a7a36430ea3103bf0074241c3b7c17ab",
                 "record": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json"
               },
               "score": 86,
@@ -1004,7 +1004,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "trie-index-type",
-                "inputs_sha256": "b2a7177ce10ae2b87a049d2d0501efb8fd6679f275570e089e7b9b9e3a979ea0",
+                "inputs_sha256": "42d7192e81e06bd2ff0885897e5b17672ea1a0ec5d3f6c346ab093b2d9db0bbe",
                 "record": "generated/en/manifests/shared-pages/guides/trie-index-type.json"
               },
               "score": 86,
@@ -1217,6 +1217,22 @@
               "score": 62,
               "priority": 29,
               "reason": "word overlap title",
+              "query": "Connect to Cluster",
+              "confidence": "possible"
+            },
+            {
+              "record_id": "recvlPnjpHEiSf",
+              "table_id": "tblWv7PjNDsexddH",
+              "table_name": "Development",
+              "title": "Connect to Serving Clusters",
+              "labels": "",
+              "slug": "connect-to-serving-cluster",
+              "release_channel": "current",
+              "doc_token": "SFPlwOh8cigh8wkm9xLcXHlfnVh",
+              "doc_link": "https://zilliverse.feishu.cn/wiki/SFPlwOh8cigh8wkm9xLcXHlfnVh",
+              "score": 62,
+              "priority": 28,
+              "reason": "word overlap slug",
               "query": "Connect to Cluster",
               "confidence": "possible"
             }

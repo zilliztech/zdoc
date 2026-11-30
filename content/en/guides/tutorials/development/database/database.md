@@ -1,12 +1,12 @@
 ---
-title: "Database in Serving Clusters | Cloud"
+title: "Databases in Vector Database | Cloud"
 slug: /database
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "A database in a serving cluster is a logical container for collections hosted by a Dedicated serving cluster. Use this page to create, view, configure, use, and drop databases through a serving cluster endpoint. | Cloud"
+description: "A database in a Vector Database is a logical container for collections hosted by a Dedicated cluster. Use this page to create, view, configure, use, and drop databases through a Vector Database endpoint. | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-database
@@ -20,9 +20,9 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Database in Serving Clusters
+# Databases in Vector Database
 
-A database in a serving cluster is a logical container for collections hosted by a Dedicated serving cluster. Use this page to create, view, configure, use, and drop databases through a serving cluster endpoint.
+A database in a Vector Database is a logical container for collections hosted by a Dedicated cluster. Use this page to create, view, configure, use, and drop databases through a Vector Database endpoint.
 
 <Admonition type="info" icon="📘" title="Notes">
 
@@ -32,7 +32,7 @@ This feature is available only with the Enterprise plan or higher.
 
 <Admonition type="info" icon="📘" title="Notes">
 
-This page is for databases in serving clusters. For project-level databases queried with on-demand compute, see [Database for On-Demand Search](./on-demand-database). For a comparison of database models, see [Database Explained](./database-concept).
+This page is for databases in Vector Databases. For project-level databases queried with Vector Lakebase, see [Databases in Vector Lakebase](./on-demand-database). For a comparison of database models, see [Database Explained](./database-concept).
 
 </Admonition>
 
@@ -504,7 +504,7 @@ curl --request POST \
 
 Each database has its own properties, you can set the properties of a database when you create the database as described in [Create database](./database#create-database) or you can alter and drop the properties of any existing database.
 
-The following database properties can be configured for databases in serving clusters.
+The following database properties can be configured for databases in Vector Databases.
 
 | Property | Description |
 | --- | --- |
@@ -986,4 +986,4 @@ Yes, Zilliz Cloud allows you to set quota limitations for a database, such as th
 
 - [Database Explained](./database-concept)
 
-- [Database for On-Demand Search](./on-demand-database)
+- [Databases in Vector Lakebase](./on-demand-database)

@@ -23,7 +23,7 @@ import Admonition from '@theme/Admonition';
 
 import Procedures from '@site/src/components/Procedures';
 
-# Understand Vector Lakebase Usage
+# Understand Lake-Search Usage
 
 Vector Lakebase usage details help you understand the query and indexing compute usage included in an invoice. You can download usage details for an existing invoice as a CSV file and review them alongside the invoice.
 
