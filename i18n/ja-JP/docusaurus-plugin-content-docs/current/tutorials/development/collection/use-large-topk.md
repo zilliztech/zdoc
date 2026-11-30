@@ -57,7 +57,7 @@ Large TopK を有効にする前に、次のトレードオフに注意してく
 
 - **リソース使用量**: 1 回の大規模な TopK クエリは、結果の並べ替えに数ギガバイトのメモリを消費する場合があります。Perf クラスターでは、同じクラスターで実行されている他のクエリに影響する可能性があります。
 
-- **オフラインでの利用を推奨**: バッチワークロードでは、ベクトル Lakebase データベースの使用を検討してください。データベースはオンデマンド CU を使用し、オンラインサービスに影響を与えません。
+- **オフライン利用の推奨**: バッチワークロードでは、Lake-Search データベースの使用を検討してください。データベースはオンデマンド CU を使用し、オンラインサービスには影響しません。
 
 - **インデックスの再構築が必要**: コレクションにすでにベクトルインデックスがある場合は、Large TopK を有効にする前に、既存のインデックスをリリースして削除する必要があります。再構築中は検索を利用できません。
 
@@ -1138,7 +1138,7 @@ curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/load" \
 
 Large TopK を有効にしたら、標準の `search` メソッドで大きな `limit` 値を使用します。
 
-### オンライン検索（ベクトル データベース）\{#online-search-vector-database}
+### オンライン検索（Serving クラスター）\{#online-search-serving-cluster}
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1262,7 +1262,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-### オフライン検索（ベクトル Lakebase）\{#offline-search-vector-lakebase}
+### オフライン検索（Lake-Search）\{#offline-search-lake-search}
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1541,4 +1541,4 @@ Zilliz Cloud は、リソースの枯渇を防ぐため、Large TopK クエリ�
 
 **Q: 頻繁に切り替えることはできますか？**
 
-技術的には可能ですが、推奨されません。切り替えるたびにインデックスのリリース、削除、再作成が必要になり、その間は検索を利用できません。ベクトル Lakebase では、再構築のたびに インデックス Build CU の料金も発生します。
+技術的には可能ですが、推奨されません。切り替えのたびにインデックスをリリース、削除、再作成する必要があり、その間は検索を利用できません。Lake-Search では、再構築のたびにインデックス構築 CU の料金も発生します。

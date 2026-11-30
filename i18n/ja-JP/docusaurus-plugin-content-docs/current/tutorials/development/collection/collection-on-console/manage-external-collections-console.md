@@ -34,7 +34,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Procedures>
 
-1. 対象のデータベースに移動します。データベースは、ベクトルデータベースまたはベクトル Lakebase のいずれかで選択できます。
+1. 対象のデータベースに移動します。データベースは、Serving クラスター または Lake-Search のいずれかで選択できます。
 
 1. **...** をクリックし、**Create コレクション** を選択します。
 
@@ -46,9 +46,9 @@ import Procedures from '@site/src/components/Procedures';
 
 <Admonition type="info" title="Notes">
 
-- ベクトル Lakebase データベースで作成した外部コレクションは、インデックスの削除をサポートしていません。
+- Lake-Search データベースで作成された外部コレクションでは、インデックスの削除はサポートされていません。
 
-- 外部コレクションは、ベクトル Lakebase データベースでのみ作成できます。サービング用の Dedicated クラスターでの外部コレクションの作成は、近日提供予定です。
+- 外部コレクションは、Lake-Search データベースでのみ作成できます。Serving Dedicated クラスターでの外部コレクションの作成は、近日中にサポートされる予定です。
 
 - 別の Dedicated クラスター上のコレクションから外部コレクションを作成する場合（`milvus://` ソース）、現在は SDK および RESTful API を通じてのみ利用でき、コンソールではこのソースタイプはサポートされていません。
 

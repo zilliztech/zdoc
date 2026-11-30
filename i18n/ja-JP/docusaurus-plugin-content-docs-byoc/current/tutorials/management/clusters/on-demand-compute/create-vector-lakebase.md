@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "ベクトル Lakebase は、ベクトル Lakebase の検索およびクエリのワークロードにコンピューティングリソースを提供します。リクエストが到着すると起動し、アイドル状態になるとゼロまでスケールバックするため、バッチ検索、検証、探索、および常時稼働のサービスを必要としないワークロードに適しています。 | BYOC"
+description: "Lake-Search は、Lake-Search での検索およびクエリワークロード向けのコンピュートリソースを提供します。リクエストが到着すると起動し、アイドル状態になるとゼロにスケールバックするため、バッチ検索、検証、探索、常時稼働のサービス提供を必要としないワークロードに適しています。 | BYOC"
 type: origin
 token: RoxawNJhki1vXXkFsEEc7laMnxe
 sidebar_position: 1
@@ -22,7 +22,7 @@ import Supademo from '@site/src/components/Supademo';
 
 import Procedures from '@site/src/components/Procedures';
 
-# コンピュートクラスターを作成する
+# Lake-Search クラスターを作成する
 
 <FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
 
@@ -30,38 +30,38 @@ import Procedures from '@site/src/components/Procedures';
 
 </FeatureNote>
 
-ベクトル Lakebase は、ベクトル Lakebase の検索およびクエリのワークロードにコンピューティングリソースを提供します。リクエストが到着すると起動し、アイドル状態になるとゼロまでスケールバックするため、バッチ検索、検証、探索、および常時稼働のサービスを必要としないワークロードに適しています。
+Lake-Search は、Lake-Search での検索およびクエリワークロード向けのコンピュートリソースを提供します。リクエストが到着すると起動し、アイドル状態になるとゼロにスケールバックするため、バッチ検索、検証、探索、常時稼働のサービス提供を必要としないワークロードに適しています。
 
 ## 事前準備\{#prerequisites}
 
-コンピュートクラスターを作成する前に、以下を満たしていることを確認してください。
+Lake-Search クラスターを作成する前に、以下の条件を満たしていることを確認してください。
 
 - 対象プロジェクトで **Project Admin** であること。ロールと権限の詳細については、[プラットフォームロールの管理](./manage-platform-roles#predefined-project-roles) を参照してください。
 
-- ベクトル Lakebase を作成するプロジェクトの ID を保有していること。
+- Lake-Search を作成するプロジェクトの ID を持っていること。
 
 - プロジェクト内のリソースを管理する権限を持つ API キーを保有していること。
 
-- プロジェクトがベクトル Lakebase と同じリージョンにあること。現在サポートされているリージョンは `aws-us-west-2` であること。
+- プロジェクトが Lake-Search と同じリージョンにあること。現在サポートされているリージョンは `aws-us-west-2` です。
 
 ## 制限事項\{#limitations}
 
 | 制限 | 説明 |
 | --- | --- |
-| プロジェクトタイプ | コンピュートクラスターは Enterprise プロジェクトでのみ利用できます。 |
-| リージョン | 現在、コンピュートクラスターは AWS us-west-2 でのみ作成できます。 |
-| 権限 | コンピュートクラスターを管理するには、Project Admin である必要があります。 |
-| クラスター数 | 各プロジェクトには最大 20 個のコンピュートクラスターを作成できます。 |
-| データ量 | ベクトル Lakebase は、8 CU ごとに最大 3 TB の生データをクエリできます。この制限を超えるクエリはエラーを返します。 |
-| <NextChannel action="include">Milvus バージョン</NextChannel> | <NextChannel action="include">ベクトル Lakebase では、Milvus バージョンの選択はサポートされていません。</NextChannel> |
+| プロジェクトタイプ | Lake-Search クラスターは、Enterprise プロジェクトでのみ利用できます。 |
+| リージョン | 現在、Lake-Search クラスターを作成できるのは AWS us-west-2 のみです。 |
+| 権限 | Lake-Search クラスターを管理するには、Project Admin である必要があります。 |
+| クラスター数 | 各プロジェクトで最大 20 個の Lake-Search クラスターを作成できます。 |
+| データ量 | Lake-Search は、8 CU ごとに最大 3 TB の生データをクエリできます。この制限を超えるクエリはエラーを返します。 |
+| <NextChannel action="include">Milvus バージョン</NextChannel> | <NextChannel action="include">Lake-Search では、Milvus のバージョン選択はサポートされていません。</NextChannel> |
 
-## コンピュートクラスターを作成する\{#create-a-compute-cluster}
+## Lake-Search クラスターを作成する\{#create-a-lake-search-cluster}
 
-コンピュートクラスターは、Zilliz Cloud コンソールから、または RESTful API を呼び出すことで作成できます。
+Lake-Search クラスターは、Zilliz Cloud コンソールから、または RESTful API を呼び出して作成できます。
 
 ### RESTful API を使用する\{#via-restful-api}
 
-次の例では、コンピュートクラスターを作成します。詳細については、[Create ベクトル Lakebase](https://docs-test.cloud-uat3.zilliz.com/reference/restful/create-on-demand-cluster-v2) を参照してください。
+次の例では、Lake-Search クラスターを作成します。詳細については、[Create Lake-Search](https://docs-test.cloud-uat3.zilliz.com/reference/restful/create-on-demand-cluster-v2) を参照してください。
 
 ```bash
 export BASE_URL="https://api.cloud.zilliz.com"
@@ -86,12 +86,12 @@ curl --request POST \
 
 | パラメーター | 説明 |
 | --- | --- |
-| `projectId` | ベクトル Lakebase を作成するプロジェクトの ID です。 |
-| `regionId` | ベクトル Lakebase をデプロイするリージョンです。リージョンはプロジェクトのリージョンと一致する必要があります。現在は、`aws-us-west-2` を使用してください。 |
-| `clusterName` | 作成するベクトル Lakebase の名前です。 |
+| `projectId` | Lake-Search を作成するプロジェクトの ID です。 |
+| `regionId` | Lake-Search をデプロイするリージョンです。リージョンはプロジェクトのリージョンと一致している必要があります。現在は `aws-us-west-2` を使用してください。 |
+| `clusterName` | 作成する Lake-Search の名前です。 |
 | `cuSize` | 割り当てるクエリ CU の数です。クラスターはワークロードに基づいてゼロからこの値まで自動的にスケールします。最小値は 8 CU、最大値は 256 CU で、値は 8 ずつ増加します。この値は作成後に固定され、変更できません。 |
 | `autoSuspend` | クラスターが自動的にサスペンドするまでのアイドルタイムアウト（秒）です。この期間内にリクエストを受信しない場合、クラスターはサスペンドし、コンピューティングコストの発生を停止します。最小値は 60 秒で、デフォルトは 60 秒です。 |
-| `description`（任意） | 作成するベクトル Lakebase の説明です。最大 255 文字です。 |
+| `description`（任意） | 作成する Lake-Search の説明です。最大 255 文字です。 |
 
 出力例は以下の通りです。
 
@@ -113,7 +113,7 @@ curl --request POST \
 
 1. Zilliz Cloud コンソールで、対象のプロジェクトを開きます。
 
-1. **ベクトル Lakebase > Compute** に移動します。
+1. **Lake-Search > クラスター** に移動します。
 
 1. **+ Compute** をクリックします。
 
@@ -121,8 +121,8 @@ curl --request POST \
 
     | パラメーター | 説明 |
     | --- | --- |
-    | クラスター Name | 作成するベクトル Lakebase の名前です。 |
-    | クラスター Description | 作成するベクトル Lakebase の説明です。最大 255 文字です。 |
+    | クラスター Name | 作成する Lake-Search の名前です。 |
+    | クラスター Description | 作成する Lake-Search の説明です。最大 255 文字です。 |
     | Query CU | 割り当てるクエリ CU の数です。クラスターはゼロからこの値まで自動的にスケールします。最小値は 8 CU、最大値は 256 CU で、値は 8 ずつ増加します。この値は作成後に固定され、変更できません。 |
     | Auto suspend | クラスターが自動的にサスペンドするまでのアイドル時間（秒）です。デフォルトは 1 分です。 |
 
@@ -132,6 +132,6 @@ curl --request POST \
 
 ## 次のステップ\{#next-steps}
 
-クラスターの作成後、ベクトル Lakebase 検索用のプロジェクトエンドポイントに接続する際にクラスター ID を使用します。詳細については、[ベクトル Lakebase 検索用の接続](./connect-for-vector-lakebase) を参照してください。
+クラスターを作成した後、Lake-Search での検索用のプロジェクトエンドポイントに接続する際は、クラスター ID を使用します。詳細については、[Lake-Search での検索に接続する](./connect-for-vector-lakebase) を参照してください。
 
-ベクトル Lakebase の一覧表示、検査、または削除については、[ベクトル Lakebase の管理](./manage-vector-lakebase) を参照してください。
+Lake-Search の一覧表示、確認、削除を行うには、[Lake-Search の管理](./manage-vector-lakebase) を参照してください。

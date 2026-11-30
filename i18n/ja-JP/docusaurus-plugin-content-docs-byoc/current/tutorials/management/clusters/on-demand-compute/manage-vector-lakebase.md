@@ -20,7 +20,7 @@ import Admonition from '@theme/Admonition';
 
 import Procedures from '@site/src/components/Procedures';
 
-# コンピュートクラスターの管理
+# Lake-Search クラスターを管理する
 
 <FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
 
@@ -603,4 +603,3 @@ curl --request DELETE \
 - コンピュートクラスターを作成するには、[ベクトル Lakebase の作成](./create-vector-lakebase) を参照してください。
 
 - プロジェクトエンドポイント経由で接続するには、[ベクトル Lakebase 検索用の接続](./connect-for-vector-lakebase) を参照してください。
-

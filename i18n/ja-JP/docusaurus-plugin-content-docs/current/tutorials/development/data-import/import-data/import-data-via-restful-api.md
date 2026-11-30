@@ -53,7 +53,7 @@ Zilliz Cloud では、クラスターをホストするクラウドプロバイ�
 
 <Tabs groupId="create-import">
 
-<TabItem value="serving" label="Vector Database">
+<TabItem value="serving" label="Serving Cluster">
 
 ```bash
 export API_KEY="YOUR_API_KEY"
@@ -78,7 +78,7 @@ curl --request POST \
 
 </TabItem>
 
-<TabItem value="on-demand" label="Vector Lakebase">
+<TabItem value="on-demand" label="Lake-Search">
 
 ```bash
 export API_KEY="YOUR_API_KEY"
@@ -150,7 +150,7 @@ curl --request POST \
 
 <Tabs groupId="create-import">
 
-<TabItem value="serving" label="Vector Database">
+<TabItem value="serving" label="Serving Cluster">
 
 ```bash
 # replace url and token with your own
@@ -173,7 +173,7 @@ curl --request POST \
 
 </TabItem>
 
-<TabItem value="on-demand" label="Vector Lakebase">
+<TabItem value="on-demand" label="Lake-Search">
 
 ```bash
 # replace url and token with your own
@@ -205,7 +205,7 @@ Zilliz Cloud が上記のリクエストを処理すると、ジョブ ID を受
 
 <Tabs groupId="create-import">
 
-<TabItem value="serving" label="Vector Database">
+<TabItem value="serving" label="Serving Cluster">
 
 ```bash
 export API_KEY="YOUR_API_KEY"
@@ -223,7 +223,7 @@ curl --request POST \
 
 </TabItem>
 
-<TabItem value="on-demand" label="Vector Lakebase">
+<TabItem value="on-demand" label="Lake-Search">
 
 ```bash
 export API_KEY="YOUR_API_KEY"

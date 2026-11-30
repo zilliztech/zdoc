@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 
 <Admonition type="info" title="Notes">
 
-外部コレクションは、ベクトル Lakebase データベースでのみ作成できます。サービング用の Dedicated クラスターでの外部コレクションの作成は、近日提供予定です。
+外部コレクションは、Lake-Search データベースでのみ作成できます。Serving Dedicated クラスターでの外部コレクションの作成は、近日中にサポートされる予定です。
 
 </Admonition>
 
@@ -63,7 +63,7 @@ import TabItem from '@theme/TabItem';
 
     詳細は、[外部ボリューム](./external-volume) を参照してください。
 
-- 別の Dedicated クラスター上のコレクションの場合、ソースは、対象と同じ**プロジェクトおよびリージョン**内にある**Milvus v3.0.x と互換性のある Dedicated クラスター**上の通常のコレクション（別の外部コレクションではないもの）であり、対象は、クエリクラスターを備えたプロジェクトエンドポイントを介してアクセスされるベクトル Lakebase 検索用データベースであること。
+- 別の Dedicated クラスターのコレクションの場合、ソースは、ターゲットと同じ**プロジェクトおよびリージョン**内の**Milvus v3.0.x と互換性のある Dedicated クラスター**上にある通常のコレクション（別の外部コレクションではない）であり、ターゲットは、クエリクラスターを使用してプロジェクトエンドポイント経由でアクセスする Lake-Search での検索用のデータベースです。
 
 - クロスクラスターソース（`milvus://`）は、現在のリリースでは SDK と RESTful API を通じてのみ利用できます。コンソールはこのソースタイプにまだ対応していません。クラウドプロバイダー：**AWS リージョンがサポートされています。**
 
@@ -367,7 +367,7 @@ export schema="{
 
 <Admonition type="info" title="Notes">
 
-外部コレクションは、通常はベクトル Lakebase に関連付けられたプロジェクトレベルのデータベースで作成できます。
+外部コレクションは、通常は Lake-Search に関連付けられているプロジェクトレベルのデータベースで作成できます。
 
 </Admonition>
 
@@ -923,7 +923,7 @@ curl --request POST \
 
 リフレッシュ操作は非同期であるため、その進捗を監視する反復処理を設定する必要があります。
 
-RESTful API を使用する場合は、[Describe External コレクション Refresh Job](/reference/restful/describe-external-collection-refresh-job-v2) でリフレッシュジョブの進捗状況を確認するか、[List External Collection Refresh Jobs](/reference/restful/list-external-collection-refresh-jobs-v2) でリフレッシュジョブを一覧表示します。
+RESTful API を使用する場合は、[Describe External コレクション Refresh Job](/reference/restful/describe-external-collection-refresh-job-v2) でリフレッシュジョブの進行状況を確認するか、[List External Collection Refresh Jobs](/reference/restful/list-external-collection-refresh-jobs-v2) でリフレッシュジョブを一覧表示してください。
 
 <Admonition type="info" title="Notes">
 
@@ -953,6 +953,6 @@ RESTful API を使用する場合は、[Describe External コレクション Ref
 
 ## 次のステップ\{#follow-ups}
 
-外部コレクションをリフレッシュしたら、マネージドコレクションの場合と同様に、外部コレクションで類似性検索とクエリを実行できます。ただし、オンデマンドコンピューティング用データベースのコレクションは、検索とクエリのためにベクトル Lakebase に関連付ける必要があります。詳細は、[ベクトル Lakebase を作成する](./create-vector-lakebase) および関連ページを参照してください。
+外部コレクションをリフレッシュしたら、マネージドコレクションの場合と同様に、外部コレクションで類似検索とクエリを実行できます。ただし、オンデマンドコンピューティング用のデータベース内のコレクションは、検索およびクエリのために Lake-Search にアタッチする必要があります。詳細については、[オンデマンドクラスターを作成する](./create-vector-lakebase) と関連ページを参照してください。
 
-検索、クエリ、get、ハイブリッド検索などの DQL 操作を実行する前に、ベクトル Lakebase のコンピューティングリソースを関連付けるセッションを作成する必要があります。詳細は、[オンデマンド DQL 操作](./dql-sessions-external-collection) を参照してください。
+search、query、get、hybrid search などの DQL 操作を実行する前に、Lake-Search のコンピューティングリソースをアタッチするセッションを作成する必要があります。詳細については、[オンデマンド DQL 操作](./dql-sessions-external-collection) を参照してください。

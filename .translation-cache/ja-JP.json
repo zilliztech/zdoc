@@ -1221,29 +1221,29 @@
       "translatedAt": "2026-11-09T12:57:16.914Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/create-vector-lakebase.md": {
-      "sourceHash": "1b21a0d3518fbd9eb1d8341dccbaa909ccef7b31dea8827e5af9be4e6a75682c",
+      "sourceHash": "4b40a138b55dc4e9c3fddc330e48d5327dfb05016f4d53eeb036f8c1f120872e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/create-vector-lakebase.md",
-      "translatedAt": "2026-11-30T07:20:02.264Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/manage-vector-lakebase.md": {
-      "sourceHash": "a339fa41ee79577d9c74893d1997c67c2862d3a3551b4b77d41cdb43411fa235",
+      "sourceHash": "8973b2de03d3cf8165b826a600254d1e30369de323da7943c3cedd53c0798c48",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/manage-vector-lakebase.md",
-      "translatedAt": "2026-11-30T07:31:45.589Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/monitor-vector-lakebase.md": {
-      "sourceHash": "716735ba51ea414b6baa8d3304376d5dc2461292d9a54e2503dc5319a853eaf7",
+      "sourceHash": "24e9535d5eeb1a95d2f117efd3967eb84f9391ae1b29b607006d93b75bd6b32f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/monitor-vector-lakebase.md",
-      "translatedAt": "2026-11-30T07:31:45.589Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/understand-vector-lakebase-usage.md": {
-      "sourceHash": "5e596af97bbda393fda1d2f405f8222add5a9668e8431cea29cd8353bd845fd4",
+      "sourceHash": "b1703c81d0050dd91dd8328177357eb2869b6a67d980d0e5ad36192c812a2660",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/understand-vector-lakebase-usage.md",
-      "translatedAt": "2026-11-30T07:31:45.589Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/vector-lakebase-metrics-reference.md": {
-      "sourceHash": "f9d4033d2a4d432d1ee0ed3fdb3cf29750cd528d722301a4ad6256ed07e54231",
+      "sourceHash": "f64bc059acc644c175f0c8d3c3f0d38cf652c9c5c9a3e8889db05d2c444cea08",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/vector-lakebase-metrics-reference.md",
-      "translatedAt": "2026-11-30T07:31:45.589Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/byoc/tutorials/management/cmek/aws-kms.md": {
       "sourceHash": "529dd815ddd01fe597cf8dba2edfaeb64ed63f8b13b9fdcab8f303381e52bed1",
@@ -1681,9 +1681,9 @@
       "translatedAt": "2026-11-30T07:31:45.589Z"
     },
     "content/en/guides/tutorials/development/collection/collection-on-console/manage-external-collections-console.md": {
-      "sourceHash": "2710214c9bc220bec40466c0ecd31573dc3c8bb5306b992599bd468fe5b4a86f",
+      "sourceHash": "26f6c8205ffdfce740d382fa9ba7679dddedfc09ede29912fe67938df6c512f3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/collection-on-console/manage-external-collections-console.md",
-      "translatedAt": "2026-11-30T07:31:45.589Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/guides/tutorials/development/collection/drop-collection.md": {
       "sourceHash": "a1566e7f780bbc31f400aa60ba90aceefed109887d405ad1477f526e5f1a0a77",
@@ -1691,9 +1691,9 @@
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
     "content/en/guides/tutorials/development/collection/external-collection/create-external-collection.md": {
-      "sourceHash": "6aeb00e2a03db9ed6f4402262a57492929e1ef633e2ae2bd49290878cf9afb1d",
+      "sourceHash": "0b3669e66bd612156c99fe979f8e14810d8dd877b6760990c8f27a783b131b1f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/external-collection/create-external-collection.md",
-      "translatedAt": "2026-11-30T07:31:45.589Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/guides/tutorials/development/collection/external-collection/external-collection-limits.md": {
       "sourceHash": "a3d56d9c1e9d2db6d60a6b0fc1ed69a96b0eb2f13c6d6e87f4b8175a6f612ce4",
@@ -1746,9 +1746,9 @@
       "translatedAt": "2026-11-05T12:48:14.916Z"
     },
     "content/en/guides/tutorials/development/collection/use-large-topk.md": {
-      "sourceHash": "5b66105d03389fa0a28c16e1dd96a626f9823071ba953c1ec00daa3784f642cc",
+      "sourceHash": "62c820f57e1a0aecae249be28e08462716f097eb4def442cea5eda2c6caaf9b3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/use-large-topk.md",
-      "translatedAt": "2026-11-30T07:31:45.589Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/guides/tutorials/development/collection/view-collections.md": {
       "sourceHash": "cc99c882df6ddf3282565927da694e1cfc5760f3ef5c5e8ff1bb2491e6974f3e",
@@ -1756,14 +1756,14 @@
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
     "content/en/guides/tutorials/development/connect-for-vector-lakebase.md": {
-      "sourceHash": "3adae4aba95c4fa4e207583af992795ae8cb4b53463965a95808475a5309f7d7",
+      "sourceHash": "2b60a0ccd90981fa4df9c72d37df6792da0a7979e182c88c7cc1a67f6d7194c4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/connect-for-vector-lakebase.md",
-      "translatedAt": "2026-11-30T07:40:39.074Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/guides/tutorials/development/connect-to-vector-database.md": {
-      "sourceHash": "bed3f1c826c3f4e02e319c6bf2011d021bd90296a98904c18e70da398717ab8f",
+      "sourceHash": "4accf6f3f29dae1a0b085bb43f8ac15b87ca78f343c623895c308201ce312445",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/connect-to-vector-database.md",
-      "translatedAt": "2026-11-30T07:40:39.074Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/guides/tutorials/development/data-export/export-data-iterators.md": {
       "sourceHash": "3eb899efc9c3e1630a4c934505e28809afc418222d3aeb515de0d2d6c3ffa72b",
@@ -1806,9 +1806,9 @@
       "translatedAt": "2026-11-10T13:19:53.736Z"
     },
     "content/en/guides/tutorials/development/data-import/import-data/import-data-via-restful-api.md": {
-      "sourceHash": "a86b1e67172b8f76d19b42321d98d25631194d6a4cc58501e15fc3f4fb91415f",
+      "sourceHash": "0ff5478f99ab939578a08dcfff603332df0d65844a464082fa7feb55454518ce",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
-      "translatedAt": "2026-11-30T07:40:39.074Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md": {
       "sourceHash": "9491d308779b3665601c138c17e9367c5edd791f3ead3c152c37930d95d901b0",
@@ -1836,14 +1836,14 @@
       "translatedAt": "2026-11-30T07:40:39.074Z"
     },
     "content/en/guides/tutorials/development/database/database.md": {
-      "sourceHash": "29bc810be3867f8f460117d416d35e34b6c5ac0d59c1123d5b69e9e07c2ad11f",
+      "sourceHash": "a7a2b0258a369e73d2d4f1df7cc4179b92d1a14663af769fa9f22f4656b85c36",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/database/database.md",
-      "translatedAt": "2026-11-09T13:42:33.325Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/guides/tutorials/development/database/vector-lakebase-database.md": {
-      "sourceHash": "52d4d583075cda0b1379b2b393f68c95c5f2bb87bf8ee3006b5506b622f9d884",
+      "sourceHash": "6011bf2268d7ea1374849faf59a0a36f0cfa2ec8b7a42028eea3675b87339d2b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/database/vector-lakebase-database.md",
-      "translatedAt": "2026-11-30T07:40:39.074Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/guides/tutorials/development/function/bm25-function.md": {
       "sourceHash": "16b2fd926baa417c94121142c771adffa9121d06b89c9dc24dbb00ac4fdbb46d",
@@ -1871,14 +1871,14 @@
       "translatedAt": "2026-11-09T13:42:33.325Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/model-based-rerankers/cohere-model-ranker.md": {
-      "sourceHash": "2bcc3e44b91a3e8bfc86f40844a4c1f4e3ac24fdbcf10d6ce26b93324fe847d2",
+      "sourceHash": "c4616b700dbb786170b2f46fac54c18a685e54fbb699ccc9d2fa6ddbe347bfef",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/model-based-rerankers/cohere-model-ranker.md",
-      "translatedAt": "2026-11-30T07:40:39.074Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/model-based-rerankers/hugging-face-ranker.md": {
-      "sourceHash": "a365c26c2103c7e9356da4d60ee529938d33664ce39cdc051e0f70f8b2a241c8",
+      "sourceHash": "cc18e96df6e022e70e3bbc827cea45e6ac360ffe46e8c6e55dee068c72f2e55e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/model-based-rerankers/hugging-face-ranker.md",
-      "translatedAt": "2026-11-09T13:42:33.325Z"
+      "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/model-based-rerankers/voyage-ai-model-ranker.md": {
       "sourceHash": "17d98de987578534a7a56e6d34905eec7ce4bdb83a5b6938026a125c6c0794bd",

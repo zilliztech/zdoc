@@ -600,9 +600,12 @@ const cohere_ranker = {
 <TabItem value='csharp'>
 
 ```csharp
-// Note: model rerank functions with provider-specific params (provider/model_name/
-// credential/integration_id) are not yet supported in milvus-sdk-csharp as of v3.0.0
-// (FunctionSchema.Params cannot be populated externally).
+var cohereRanker = new ModelRerank("cohere_semantic_ranker")
+    .WithProvider("cohere")
+    .WithQueries(new[] { "renewable energy developments" });
+cohereRanker.InputFieldNames.Add("document");
+cohereRanker.Params["model_name"] = "rerank-english-v3.0";
+cohereRanker.Params["integration_id"] = "YOUR_INTEGRATION_ID";
 ```
 
 </TabItem>
@@ -694,7 +697,9 @@ cohere_ranker := entity.NewFunction().
     WithParam("queries", []string{"renewable energy developments"})
 cohere_ranker.WithParam("integration_id", "YOUR_INTEGRATION_ID")
 
-results, err := client.Search(ctx, milvusclient.NewSearchOption(collectionName, 3, []entity.Vector{entity.FloatVector{0.12, 0.21, 0.29, 0.41}}).
+query_vector := entity.FloatVector{0.12, 0.21, 0.29, 0.41}
+
+results, err := client.Search(ctx, milvusclient.NewSearchOption(collectionName, 3, []entity.Vector{query_vector}).
     WithANNSField("dense").
     WithOutputFields("document").
     // highlight-next-line
@@ -761,13 +766,15 @@ cohere_function->AddParam("queries", "[\"renewable energy developments\"]");
 cohere_function->AddParam("integration_id", "YOUR_INTEGRATION_ID");
 cohere_ranker->AddFunction(cohere_function);
 
+std::vector<float> query_vector = {0.12f, 0.21f, 0.29f, 0.41f};
+
 milvus::SearchRequest request = milvus::SearchRequest()
     .WithCollectionName(collection_name)
     .WithRerank(cohere_ranker)
     .WithLimit(3)
     .WithAnnsField("dense")
     .AddOutputField("document")
-    .AddFloatVector(std::vector<float>{0.12f, 0.21f, 0.29f, 0.41f});
+    .AddFloatVector(query_vector);
 
 milvus::SearchResponse response;
 auto status = client->Search(request, response);
@@ -825,8 +832,21 @@ console.log(results);
 <TabItem value='csharp'>
 
 ```csharp
-// Note: searching with a model rerank function is not yet supported in
-// milvus-sdk-csharp as of v3.0.0 (FunctionSchema.Params cannot be populated externally).
+// Execute search with the Cohere rerank function
+var queryVector = new ReadOnlyMemory<float>(new float[] { 0.12f, 0.21f, 0.29f, 0.41f }); // Replace with your query vector
+
+SearchResp results = await client.SearchAsync(new SearchReq
+{
+    CollectionName = collectionName,
+    Vectors = [queryVector],
+    VectorFieldName = "dense",
+    Limit = 3,
+    Parameters = new SearchParameters
+    {
+        OutputFields = { "document" },
+        FunctionScoreReranker = cohereRanker
+    }
+});
 ```
 
 </TabItem>

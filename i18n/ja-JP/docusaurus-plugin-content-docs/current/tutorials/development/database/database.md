@@ -1,12 +1,12 @@
 ---
-title: "Serving クラスターのデータベース | Cloud"
+title: "ベクトルデータベース内のデータベース | Cloud"
 slug: /database
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Serving クラスターのデータベースは、Dedicated Serving クラスターでホストされるコレクションの論理コンテナです。このページでは、Serving クラスターのエンドポイントを通じて、データベースの作成、表示、設定、使用、削除を行います。 | Cloud"
+description: "ベクトルデータベース内のデータベースは、Dedicated クラスターでホストされるコレクションの論理コンテナです。このページでは、ベクトルデータベースのエンドポイントを通じてデータベースの作成、表示、設定、使用、削除を行う方法について説明します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-database
@@ -20,9 +20,9 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Serving クラスターのデータベース
+# ベクトルデータベース内のデータベース
 
-Serving クラスターのデータベースは、Dedicated Serving クラスターでホストされるコレクションの論理コンテナです。このページでは、Serving クラスターのエンドポイントを通じて、データベースの作成、表示、設定、使用、削除を行います。
+ベクトルデータベース内のデータベースは、Dedicated クラスターでホストされるコレクションの論理コンテナです。このページでは、ベクトルデータベースのエンドポイントを通じてデータベースの作成、表示、設定、使用、削除を行う方法について説明します。
 
 <Admonition type="info" icon="📘" title="Notes">
 
@@ -32,7 +32,7 @@ Serving クラスターのデータベースは、Dedicated Serving クラスタ
 
 <Admonition type="info" icon="📘" title="Notes">
 
-このページは、Serving クラスターのデータベースを対象としています。オンデマンドコンピューティングでクエリされるプロジェクトレベルのデータベースについては、[オンデマンド検索用のデータベース](./on-demand-database) を参照してください。データベースモデルの比較については、[データベースの解説](./database-concept) を参照してください。
+このページでは、ベクトルデータベース内のデータベースについて説明します。ベクトル Lakebase でクエリを実行するプロジェクトレベルのデータベースについては、[ベクトル Lakebase のデータベース](./on-demand-database) を参照してください。データベースモデルの比較については、[データベースの解説](./database-concept) を参照してください。
 
 </Admonition>
 
@@ -502,9 +502,9 @@ curl --request POST \
 
 ## データベースプロパティを管理する\{#manage-database-properties}
 
-Each データベース has its own properties, you can set the properties of a データベース when you create the データベース as described in [Create データベース](./database#create-database) or you can alter and drop the properties of any existing database.
+各データベースには独自のプロパティがあります。[データベースを作成する](./database#create-database) で説明されているように、データベースの作成時にプロパティを設定するか、既存のデータベースのプロパティを変更および削除できます。
 
-Serving クラスターのデータベースでは、以下のデータベースプロパティを設定できます。
+ベクトルデータベース内のデータベースでは、以下のデータベースプロパティを設定できます。
 
 | プロパティ | 説明 |
 | --- | --- |
@@ -986,4 +986,4 @@ Zilliz Cloud では、ロールベースアクセス制御（RBAC）を使用し
 
 - [データベースの解説](./database-concept)
 
-- [オンデマンド検索用のデータベース](./on-demand-database)
+- [ベクトル Lakebase のデータベース](./on-demand-database)

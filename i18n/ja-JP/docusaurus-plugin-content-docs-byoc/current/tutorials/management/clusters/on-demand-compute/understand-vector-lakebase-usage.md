@@ -23,7 +23,7 @@ import Admonition from '@theme/Admonition';
 
 import Procedures from '@site/src/components/Procedures';
 
-# ベクトル Lakebase の使用量を理解する
+# Lake-Search の使用量を理解する
 
 ベクトル Lakebase の使用量の詳細は、請求書に含まれるクエリコンピュートとインデックス構築コンピュートの使用量を理解するのに役立ちます。既存の請求書の使用量の詳細を CSV ファイルとしてダウンロードし、請求書と並べて確認できます。
 
