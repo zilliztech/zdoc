@@ -2506,79 +2506,79 @@
       "translatedAt": "2026-11-30T16:00:08.068Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2140.md": {
-      "sourceHash": "6b2518fea60fbeb5b2cd392d66874bf9eb71910f27ed566eb86ddb1229ccb278",
+      "sourceHash": "f92061510191e2a4259511f9a12e10b94b15898dae0cf319193a49768781ff62",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2140.md",
-      "translatedAt": "2026-10-28T03:40:58.002Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2150.md": {
-      "sourceHash": "ed40cb78df0dbf844847900f613140f41be9a0396bec892f014b2349b7914909",
+      "sourceHash": "95b4ffeaf1e2d54458c1fa3cb156c1becf29cc7ad72765b1513662180ba75c96",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2150.md",
-      "translatedAt": "2026-10-19T23:22:12.534Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2170.md": {
-      "sourceHash": "858b0794d178dd5351371a349ef673c82b24614a3d19b84b25f45728117770ef",
+      "sourceHash": "b078c8be48ee1348bc2b6bc9bede0eced7a971052f4dfb499d207adc64e60504",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2170.md",
-      "translatedAt": "2026-10-19T23:23:36.984Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2180.md": {
-      "sourceHash": "68fc53c2a03167e8b30bc4ffc770ac859d790e909e45909c268444227daae8a0",
+      "sourceHash": "c28d575cc50481753a25d0869e17b396a99e78531d82053d8098625ae7f40115",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2180.md",
-      "translatedAt": "2026-10-19T23:23:36.984Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-220.md": {
-      "sourceHash": "ddc2756983b2dd0ab4215095316bc32416aefa06106f5a2597513002ad57bc37",
+      "sourceHash": "53d27c65d37345c57a151bb692a50fd79fb16d53e6001f311e6beea0ede2b4b0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-220.md",
-      "translatedAt": "2026-10-19T23:23:36.984Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-221.md": {
-      "sourceHash": "6c3c6bc70c858a31203b539fbd15496c674054be20681669252fe4cd3d3ee1d6",
+      "sourceHash": "81d74f121fdf9e14f522490c8111e44b680abb335f03b77b56e102821531f749",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-221.md",
-      "translatedAt": "2026-10-19T23:23:36.984Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-230.md": {
-      "sourceHash": "f52295b674ed49a623a0d16adb1ba6421462d3ac4b50db21de4d7f4adae6e924",
+      "sourceHash": "0bf4834a5edb301bc417528eee3a7857845c469250e2356183493bdd83fc9044",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-230.md",
-      "translatedAt": "2026-11-07T12:03:18.393Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-240.md": {
-      "sourceHash": "abf6591e54308048a4045faba736f4b0dd6d76e7ae38745d05e0a3a4725fb5df",
+      "sourceHash": "c30f970ef0ced5dde1551cc05357eed9783112bd3335ff26012cea4ce04f8dc9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-240.md",
-      "translatedAt": "2026-10-19T23:23:36.984Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-250.md": {
-      "sourceHash": "cb46639b3573910022a52a7b7d9c4af6717a3c33587f2f217b350b5be55ab7cc",
+      "sourceHash": "83fd8da50399eb679c5a4da21c56440bd43f0a7e2a75d61de1a892ea3b45ffe3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-250.md",
-      "translatedAt": "2026-10-19T23:23:36.984Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2508.md": {
-      "sourceHash": "ff7e84f1190d7e49ded67739dbb06a9d4fbc6c39abe32d499344af07ed386409",
+      "sourceHash": "593289283c0c15305524c64b6ffe56ef8d3ed3c670d1e33a7d52606765d05de7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2508.md",
-      "translatedAt": "2026-10-19T23:23:36.984Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2510.md": {
-      "sourceHash": "0c79df99fc09c960aa1233bdf40b189776bc02f7c985112b745de3efcaacfb99",
+      "sourceHash": "9f96f92a017175e491a2a6a65885cfdef768a7547c1f68189d3697f63d55a378",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2510.md",
-      "translatedAt": "2026-10-19T23:23:36.984Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2511.md": {
-      "sourceHash": "43295568f120c105411a03096d1ed61b930b46ab2f774b49b00cb94aad447fa3",
+      "sourceHash": "dbc4018c43ed53ed2f6d4ed91e16fe2cfc70384b9faed9ec8fe0e6bc9323d7e1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2511.md",
-      "translatedAt": "2026-11-07T12:03:18.393Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2512.md": {
-      "sourceHash": "a84c7e67bd312856cbc9d33774c852eddc7d2aebbdcf051f803ebed1e80c776a",
+      "sourceHash": "c6739f7c4240a80847ea7ab36835f4ff88519876530097ca01b460e2e68dd5fb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2512.md",
-      "translatedAt": "2026-10-19T23:23:36.984Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-260.md": {
-      "sourceHash": "e3628f2ad2b159bda2e1e7efdf400d7086283dd664ad708dbe501eef0d930436",
+      "sourceHash": "55c3ec4575f1cd1cf026b6848649e0eb4cefeaac09e076d99005f9eea917a371",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-260.md",
-      "translatedAt": "2026-10-19T23:23:36.984Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2601.md": {
-      "sourceHash": "70aace93d7a6fbee1d2b97d0e9a0ef4087697f93e06198e93b0e7d306244c62b",
+      "sourceHash": "799ae2f81cabc6adc09bb52a4f1846b0066c21f95a8d4d78c7db26ab3249154f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2601.md",
-      "translatedAt": "2026-11-07T12:03:18.393Z"
+      "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2602.md": {
       "sourceHash": "3bd9d81b76ff571edd68bae41302ff170f6c106b516fdd8af8b8354adfc8a356",

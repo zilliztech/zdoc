@@ -10,7 +10,7 @@ notebook: FALSE
 description: "このリリースでは、PRIVATE PREVIEW の2つの新機能として、BYOC-I という新しい BYOC デプロイメントオプションと、データプレーン監査ログ機能を導入します。前者は、クロスアカウントの IAM 認可をまったく必要とせず、完全なデータ主権を確保するように設計されています。後者は、データプレーンで実行されるアクションの詳細ログを提供することで、データセキュリティの強化を目的としています。これらの機能の提供開始に加え、Zilliz Cloud はクレジット戦略も改定しました。 | Cloud"
 type: origin
 token: FSUqwEEIii9k2sklkcLcIFJJnbf
-sidebar_position: 17
+sidebar_position: 18
 displayed_sidebar: releasesSidebar
 
 ---
@@ -59,3 +59,4 @@ Zilliz Cloud は、コレクション、データベース、エンティティ�
 ## その他の機能強化\{#other-enhancements}
 
 このリリース以降、Zilliz Cloud はクレジット戦略を調整しました。新しいクレジット戦略の詳細については、[Credits](./credits) を参照してください。
+

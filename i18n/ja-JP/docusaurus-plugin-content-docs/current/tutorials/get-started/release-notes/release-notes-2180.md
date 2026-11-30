@@ -10,7 +10,7 @@ notebook: FALSE
 description: "このリリースでは、Zilliz Cloud は、運用効率、柔軟性、ユーザーエクスペリエンスの向上を目的とした複数の強力な機能強化を導入します。これには、クラスターレベルのスケジュールされたオートスケーリングのサポート、新しい Merge Data API によるスキーマ進化、データ取り込みを効率化するクラウドネイティブなデータレイヤーである Stage の導入、クロスデータベース選択によるクラスターレベルのバックアップからの部分リストア、および JSON Path インデックスの UI サポートが含まれます。これらの機能により、ユーザーは複雑なワークロードをより効果的に管理し、メンテナンスのオーバーヘッドを削減し、GenAI 時代における開発サイクルを加速できます。 | Cloud"
 type: origin
 token: WBONwyqFAi02DTkCG41c93wCn6e
-sidebar_position: 14
+sidebar_position: 15
 displayed_sidebar: releasesSidebar
 
 ---
