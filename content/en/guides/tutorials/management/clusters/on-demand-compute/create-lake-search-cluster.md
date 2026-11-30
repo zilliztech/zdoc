@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "An Lake-Search provides compute resources for Search in Lake-Search and query workloads. It spins up when requests arrive and scales back to zero when idle, so it is a good fit for batch search, validation, exploration, and workloads that do not require always-on serving. | Cloud"
+description: "A Lake-Search provides compute resources for Search in Lake-Search and query workloads. It spins up when requests arrive and scales back to zero when idle, so it is a good fit for batch search, validation, exploration, and workloads that do not require always-on serving. | Cloud"
 type: origin
 token: RoxawNJhki1vXXkFsEEc7laMnxe
 sidebar_position: 1
@@ -30,7 +30,7 @@ This feature is available only with the Enterprise plan or higher.
 
 </FeatureNote>
 
-An Lake-Search provides compute resources for Search in Lake-Search and query workloads. It spins up when requests arrive and scales back to zero when idle, so it is a good fit for batch search, validation, exploration, and workloads that do not require always-on serving.
+A Lake-Search provides compute resources for Search in Lake-Search and query workloads. It spins up when requests arrive and scales back to zero when idle, so it is a good fit for batch search, validation, exploration, and workloads that do not require always-on serving.
 
 ## Prerequisites\{#prerequisites}
 
@@ -52,7 +52,7 @@ Before you create a Lake-Search cluster, ensure that:
 | Region | Currently, Lake-Search clusters can be created only in AWS us-west-2. |
 | Permission | To manage a Lake-Search cluster, you need to be a Project Admin. |
 | Cluster count | Each project can have up to 20 Lake-Search clusters. |
-| Data volume | An Lake-Search can query up to 3 TB of raw data for every 8 CUs. Queries that exceed this limit return an error. |
+| Data volume | A Lake-Search can query up to 3 TB of raw data for every 8 CUs. Queries that exceed this limit return an error. |
 | <NextChannel action="include">Milvus version</NextChannel> | <NextChannel action="include">Milvus version selection is not supported for Lake-Search.</NextChannel> |
 
 ## Create a Lake-Search Cluster\{#create-a-lake-search-cluster}

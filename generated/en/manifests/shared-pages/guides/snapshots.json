@@ -2637,7 +2637,7 @@
     },
     "zdoc": {
       "repository": "zilliztech/zdoc",
-      "commit": "8fdc0bfc41bbfad3717734dfbf8fea7305872281",
+      "commit": "91a17d91970f3d61894e32a00fabfa14fe8123de",
       "files": [
         {
           "path": "shared-docs/guides/Variables.json",
@@ -2917,19 +2917,19 @@
         },
         {
           "path": "shared-docs/guides/pages/database/cloud-heading.md",
-          "sha256": "a9803f282cd032d00caa1305f92634cc9a9e8ce0dc6ada88bae84ecd745b7f7b"
+          "sha256": "08d0559037b03832f1dfe15caa6534b399414ac1b3ff6eaf9ac5e15301dd1ff1"
         },
         {
           "path": "shared-docs/guides/pages/database/cloud-introduction.md",
-          "sha256": "914887c57a8dbfbb2ff7b3485752e0b9e27e8fff19dcebaeef21346dbb696f6d"
+          "sha256": "bbc367c0c3f354f7da82a23fa6a4acfd52178273b3900c3b23ab0074a7061925"
         },
         {
           "path": "shared-docs/guides/pages/database/cloud-next-steps.md",
-          "sha256": "9187e4f4fe32ec6bec753d0c7e0a544315f07864ff2669af97499928de1b6e4e"
+          "sha256": "2c688b1fd189d72514f554130e1f9dfd37394d9f39b72d5f870fe5826e80181e"
         },
         {
           "path": "shared-docs/guides/pages/database/cloud-properties-table.md",
-          "sha256": "620bd093fd7c98686db4531474ba45ff5c99d7f95c7bb981d922d24596639c96"
+          "sha256": "024e9f3e8efd1c4fa155c553a76fe7463bf17cd7fe57a5269c77f23b710fe88e"
         },
         {
           "path": "shared-docs/guides/pages/database/lock.yaml",
@@ -2937,7 +2937,7 @@
         },
         {
           "path": "shared-docs/guides/pages/database/page.yaml",
-          "sha256": "fab39fdd309346299b2514da6f7b5cd86d443c63e594175601eec663dab3205c"
+          "sha256": "57ae68ccb18b549eea5de2b7f67875a8d996fcc732f81cb8a802bfa1d5f23a82"
         },
         {
           "path": "shared-docs/guides/pages/decay-ranker-oveview/lock.yaml",
@@ -4190,7 +4190,7 @@
       ]
     },
     "dev": {
-      "commit": "ea8ae2990d01d8c4e361a0d01f083b18ccbee236",
+      "commit": "55352d5eebbeed9c7b2744d7b4a07f5343d96cb9",
       "files": [
         {
           "path": "content/en/byoc/.gitkeep",
@@ -4366,7 +4366,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/development/analyzer/analyzer-overview.md",
-          "sha256": "ef39ef40dfb251074a1c46a7a37266f615fc0c973eb98b1ff7503222b4b667d0"
+          "sha256": "8c24cf0d45f245fa64a32a0cdc293259fbc895317d305bc883bde9d16f0cb624"
         },
         {
           "path": "content/en/byoc/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md",
@@ -4438,11 +4438,11 @@
         },
         {
           "path": "content/en/byoc/tutorials/development/collection/external-collection/create-external-collection.md",
-          "sha256": "c1d6c2960e1181361ded1d36bd252f1232af9c118281b28ccb7e38cad3db4ac7"
+          "sha256": "60541ea8cf072dd29956b46c4aa1fe7b1024105878713766f3860aea81d705cf"
         },
         {
           "path": "content/en/byoc/tutorials/development/collection/external-collection/external-collection-limits.md",
-          "sha256": "95af399505b90630e523120513856eb2cd13d18605e4bcbdd236f12ccea82397"
+          "sha256": "be24872634bdc424be87dab4a691c7417bc8b172079fc87ff5938ee1c9998b4b"
         },
         {
           "path": "content/en/byoc/tutorials/development/collection/load-release-collections.md",
@@ -4481,12 +4481,12 @@
           "sha256": "3e5d5d900f34509abffe69d21a490f1fbfd9c68c9a555eedb0bc9486c38f06b2"
         },
         {
-          "path": "content/en/byoc/tutorials/development/connect-for-vector-lakebase.md",
-          "sha256": "6b775203bbb11b93a53b2d80db38db3a7ed062f0951d0196f977298500f929dd"
+          "path": "content/en/byoc/tutorials/development/connect-for-lake-search.md",
+          "sha256": "64ed2c21ed46bf44b91f9c1b71bd29282b93ff968c7d26b01b5ebe18767b5399"
         },
         {
-          "path": "content/en/byoc/tutorials/development/connect-to-vector-database.md",
-          "sha256": "80d8689c79ca9f13644c8aa2a5e3fab3b518d32e3985b55dd298490dad292d6a"
+          "path": "content/en/byoc/tutorials/development/connect-to-serving-cluster.md",
+          "sha256": "f47b64653e15ac9eef543de084ecc85de498a5adcb852bba0ef9cfd98f72ee23"
         },
         {
           "path": "content/en/byoc/tutorials/development/data-export/export-data-iterators.md",
@@ -4542,15 +4542,15 @@
         },
         {
           "path": "content/en/byoc/tutorials/development/database/database-concept.md",
-          "sha256": "66c74964e84fab853117ab4bec8d0f7ff6fd3f5fd56e77eb27efe963ea86eba4"
+          "sha256": "5d27d22a0fde8e04ec0654aafa23e6a7cefd848b7f8443ba8d881c6df94f3330"
         },
         {
           "path": "content/en/byoc/tutorials/development/database/database.md",
           "sha256": "de26def8c79387fee221c9b614697e1db73ef1783caf5992782d2f3d7488cbc6"
         },
         {
-          "path": "content/en/byoc/tutorials/development/database/vector-lakebase-database.md",
-          "sha256": "29d52a673f8945e5d00fd16f286e5ac640c762c80a7f187672e0ed522a455b94"
+          "path": "content/en/byoc/tutorials/development/database/lake-search-database.md",
+          "sha256": "100731020be26f770986241abd32e158792f51eea1562004c68479a398f8b3b3"
         },
         {
           "path": "content/en/byoc/tutorials/development/function/bm25-function.md",
@@ -4602,7 +4602,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/development/index/vector-index/minhash-lsh.md",
-          "sha256": "f9c52501f6e68db37388d3154fcaef2ea93a43c00d79efd02c8bc06a3d0c07cf"
+          "sha256": "43ec8baf62f28a872553a243939cb7e261ce18c1f439daea4caae9df0ff24033"
         },
         {
           "path": "content/en/byoc/tutorials/development/index/vector-index/tune-index-build-level.md",
@@ -4770,7 +4770,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/development/search-and-query/dql-sessions-external-collection.md",
-          "sha256": "683ef4a8ddec85a589c75ff5ce35b94b15e3d4fda4e41ea32e6138113c474e34"
+          "sha256": "a8e4e061c4eb1241b6fe47b356655938378879101df7f58a39a068d47607d0bb"
         },
         {
           "path": "content/en/byoc/tutorials/development/search-and-query/elasticsearch-queries-to-milvus.md",
@@ -4978,19 +4978,19 @@
         },
         {
           "path": "content/en/byoc/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
-          "sha256": "3b7ef182612d2b6a5ecddb41e4f7f504adfe3ae9a0041413bb4bcf55c2fed212"
+          "sha256": "1055a499fba4304da1cc8056f0da98efdc974536322c2752cb6a1957de2dca2a"
         },
         {
           "path": "content/en/byoc/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
-          "sha256": "5d3ce744d0853beeb10e540488d498f7a0d35cde5a82f6aadcc64941d3a1df30"
+          "sha256": "74d457c4ecb93222060c4ef203ffe48185bd883b1c137110ea27648fca1f0524"
         },
         {
-          "path": "content/en/byoc/tutorials/get-started/quickstarts/quick-start-to-vector-lakebase.md",
-          "sha256": "04268c967f9fb4a274541ef28046331a47dec9e585c3970dd6340596d787cbec"
+          "path": "content/en/byoc/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
+          "sha256": "07eabb4d239a0bcdc30dae55417d11e8af6b97b4a6ac4204a762314e0bcb86fb"
         },
         {
           "path": "content/en/byoc/tutorials/get-started/quickstarts/quick-start.md",
-          "sha256": "90d8b89cb92e304ce2c1c54cbae6055c98ab2fd1f792311c236683c80bd893ef"
+          "sha256": "c4e697f65c405124d76b6fad142403d0032ae6ec9c4e5400d01f33d918bf7ffe"
         },
         {
           "path": "content/en/byoc/tutorials/get-started/register-with-zilliz-cloud.md",
@@ -4998,7 +4998,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-          "sha256": "be9c282a3eaa6a9711275695fde51d6249adeb3a282a3704f8a6e402cbc9e47d"
+          "sha256": "6e6c850c605b5502422b9359c7c17025ec1642bd86a270bd8793a4dce24b712e"
         },
         {
           "path": "content/en/byoc/tutorials/management/access-control/access-control-overview.md",
@@ -5014,7 +5014,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/access-control/manage-platform-roles.md",
-          "sha256": "fd71c1a4be0502ac4a7b15803e0a09c6f592104fb624121815217119ace47fdf"
+          "sha256": "e7c2e81c2dc3045de9be69c82aa96aa176c33d4149674044eae23c8c8d1de25d"
         },
         {
           "path": "content/en/byoc/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
@@ -5106,7 +5106,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace.md",
-          "sha256": "be734232e3fe2b73bbcce25879a5de049d782cbb88cfb958a161138a984e1342"
+          "sha256": "d0fd958e07c0ebff1587b699f80bd4573dc908af91a1bbc546d920ebd1d64522"
         },
         {
           "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace.md",
@@ -5142,7 +5142,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-          "sha256": "e1ce5c930b94020e9ef1f4f818368e19edec4403ca7f242332db8bc78e186dbc"
+          "sha256": "84d565434c39022f913f54ce46ff393a5714f1c69300e91094dd753775552e2e"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
@@ -5154,7 +5154,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-          "sha256": "c8b5b40aab560a355a99639c779837a56469805dcc60922d581da78cec57c7a4"
+          "sha256": "7509124fcbd77abf76c4eda31dae871bdb15b0a308b83376e4bbd5fe4f0a479a"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md",
@@ -5166,11 +5166,11 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
-          "sha256": "54ec5b54f02e3c16424398fd01dab949e34417e0515f6b5b651a23a91fdff728"
+          "sha256": "61df7603881ffcbc62df99803cdcb157b62c0453b60abece0b2c361aea897df6"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
-          "sha256": "20a39dc6eb865f01e4ef4e5e0c427c4ab51421dcacdc8beea3fdaba9669e46e8"
+          "sha256": "e473206ad080daa2f45eca2e001233e37712dbbd03ee48397d5f417fd07c6781"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
@@ -5178,7 +5178,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/free-and-serverless-clusters.md",
-          "sha256": "f48f3bc88ed921ceb91523ae780b035de4754ec8b79a9fb71feb1905063cc565"
+          "sha256": "858a7d040b3ea9d7bfcf4bf9d001826384fabb677776e7a67ffc43114ac1a3b8"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
@@ -5209,24 +5209,24 @@
           "sha256": "4c361dd40453141475445db48f349520aee1ad54c32259828d0d9fc820d4f349"
         },
         {
-          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/create-vector-lakebase.md",
-          "sha256": "4b40a138b55dc4e9c3fddc330e48d5327dfb05016f4d53eeb036f8c1f120872e"
+          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
+          "sha256": "f9bdb4ff3be4b3c2b52a46322669ef21a7bfa28103bb82707d70e774179aa0d1"
         },
         {
-          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/manage-vector-lakebase.md",
-          "sha256": "8973b2de03d3cf8165b826a600254d1e30369de323da7943c3cedd53c0798c48"
+          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
+          "sha256": "be6421f6cdf6fcd5e499a86fda989ebbe77655227b71105d3acfc9464b1722fe"
         },
         {
-          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/monitor-vector-lakebase.md",
-          "sha256": "24e9535d5eeb1a95d2f117efd3967eb84f9391ae1b29b607006d93b75bd6b32f"
+          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
+          "sha256": "b37716afcd526cca6daed12aec0006624f45610b27278347efd63e3278ca9aae"
         },
         {
-          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/understand-vector-lakebase-usage.md",
-          "sha256": "b1703c81d0050dd91dd8328177357eb2869b6a67d980d0e5ad36192c812a2660"
+          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
+          "sha256": "5578ec2cb7820746c8830b3ba09233a72495d2c872714806b4774b009b9844d3"
         },
         {
-          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/vector-lakebase-metrics-reference.md",
-          "sha256": "f64bc059acc644c175f0c8d3c3f0d38cf652c9c5c9a3e8889db05d2c444cea08"
+          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
+          "sha256": "1b1dfd4c4be6f522fe289d9270430b30606af9328a669948b4d6721c0f2375a4"
         },
         {
           "path": "content/en/byoc/tutorials/management/cmek/aws-kms.md",
@@ -5334,7 +5334,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
-          "sha256": "4a310738b6eb212fa86f39828eb6775786189f0b9c8aca71deaf5becff02ab39"
+          "sha256": "b192592106ec2dd4e40c9dc74f6071599aceb6f19c837f2dd5f15f34e28c6520"
         },
         {
           "path": "content/en/byoc/tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint.md",
@@ -5342,11 +5342,11 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
-          "sha256": "512786679e61be4c61d956ee903c7c2bd4adf51412272f06027739d66a133b88"
+          "sha256": "4e61c8786e297478d4c06dc0623dc784ae520a07de7637c97ee749b1e56c42ba"
         },
         {
           "path": "content/en/byoc/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
-          "sha256": "c7379569dfb9779d8d8417658cfb8de65a6bfda0c53ac89b91797e7e8f917c9e"
+          "sha256": "6edfe997d551f09ce9515698008704eeae18c820970d22bdee3241bbfeeec531"
         },
         {
           "path": "content/en/byoc/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
@@ -5554,7 +5554,7 @@
         },
         {
           "path": "content/en/guides/tutorials/development/analyzer/analyzer-overview.md",
-          "sha256": "8f84b03187c67d6bc42eae203a1a2f85f1568e861197eea40c6ec600291e38eb"
+          "sha256": "0484565df8ddf02af6d4da8be04c567bc399129e734b7780a661bc58ad305e88"
         },
         {
           "path": "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md",
@@ -5654,15 +5654,15 @@
         },
         {
           "path": "content/en/guides/tutorials/development/collection/external-collection/create-external-collection.md",
-          "sha256": "0b3669e66bd612156c99fe979f8e14810d8dd877b6760990c8f27a783b131b1f"
+          "sha256": "cd8bb1157bf60db7934efb1a15597f3211794cd9bd1d0125f20f8fc5e3e9edce"
         },
         {
           "path": "content/en/guides/tutorials/development/collection/external-collection/external-collection-limits.md",
-          "sha256": "a3d56d9c1e9d2db6d60a6b0fc1ed69a96b0eb2f13c6d6e87f4b8175a6f612ce4"
+          "sha256": "412be9969fabf18c1adce870496fd1cd897ee61404e11735f383304fde53dc61"
         },
         {
           "path": "content/en/guides/tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source.md",
-          "sha256": "be7ed00309c1f86d18b39453d1946e6171670094adf0771d5a33a11f9538dadf"
+          "sha256": "88ecdc1c77a5e81ee49eba3a1628841d4611dce5e3dbd6911cb12c7bd9f10504"
         },
         {
           "path": "content/en/guides/tutorials/development/collection/load-release-collections.md",
@@ -5705,12 +5705,12 @@
           "sha256": "cc99c882df6ddf3282565927da694e1cfc5760f3ef5c5e8ff1bb2491e6974f3e"
         },
         {
-          "path": "content/en/guides/tutorials/development/connect-for-vector-lakebase.md",
-          "sha256": "2b60a0ccd90981fa4df9c72d37df6792da0a7979e182c88c7cc1a67f6d7194c4"
+          "path": "content/en/guides/tutorials/development/connect-for-lake-search.md",
+          "sha256": "57f54ae17d4cdba5d086b9e1107475bcd0b4a0c52dafbe7a8fb2c4166e039c10"
         },
         {
-          "path": "content/en/guides/tutorials/development/connect-to-vector-database.md",
-          "sha256": "4accf6f3f29dae1a0b085bb43f8ac15b87ca78f343c623895c308201ce312445"
+          "path": "content/en/guides/tutorials/development/connect-to-serving-cluster.md",
+          "sha256": "1ca9f84849876c52679caacf5b169deb868dcccfc0347a5a6a734c7bc8124c80"
         },
         {
           "path": "content/en/guides/tutorials/development/data-export/export-data-iterators.md",
@@ -5766,15 +5766,15 @@
         },
         {
           "path": "content/en/guides/tutorials/development/database/database-concept.md",
-          "sha256": "87da94b12b64d98ab8f64540477737a7aafdfe7fd1a0377ee8b5842a5152cb5f"
+          "sha256": "3cab113f41f02d222c05389a3d8256ccb772a78f4523924e9cce6ee7b7fe7d0a"
         },
         {
           "path": "content/en/guides/tutorials/development/database/database.md",
           "sha256": "a7a2b0258a369e73d2d4f1df7cc4179b92d1a14663af769fa9f22f4656b85c36"
         },
         {
-          "path": "content/en/guides/tutorials/development/database/vector-lakebase-database.md",
-          "sha256": "6011bf2268d7ea1374849faf59a0a36f0cfa2ec8b7a42028eea3675b87339d2b"
+          "path": "content/en/guides/tutorials/development/database/lake-search-database.md",
+          "sha256": "eb357256ee5fc67ad94bf1e0866657745c8f9595f78f9c3e78b7851e981033d9"
         },
         {
           "path": "content/en/guides/tutorials/development/function/bm25-function.md",
@@ -5854,7 +5854,7 @@
         },
         {
           "path": "content/en/guides/tutorials/development/index/vector-index/minhash-lsh.md",
-          "sha256": "cf8484838dd74eb9ecdefa94f625034f1a33ea3b345c23e23b6c92e3d83a3a8d"
+          "sha256": "1768ed8607ad51d015c756f0f872dcd3105cf84d948d3996c7a5e3c519fcc2bf"
         },
         {
           "path": "content/en/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
@@ -6022,7 +6022,7 @@
         },
         {
           "path": "content/en/guides/tutorials/development/search-and-query/dql-sessions-external-collection.md",
-          "sha256": "2c8764366c53063b0fd55068764b163c78f1467eff4e31dc352ec100dc976278"
+          "sha256": "2226851a391d305738a955cc90a215995ababaa8a6de30a762969cb3c42d211d"
         },
         {
           "path": "content/en/guides/tutorials/development/search-and-query/elasticsearch-queries-to-milvus.md",
@@ -6162,7 +6162,7 @@
         },
         {
           "path": "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md",
-          "sha256": "6adddf5ed2aef20cbe3303ee553723cc6ecff19d5e35b847a518b58d569a2a92"
+          "sha256": "3f9ae6c7e81fa39e95b5f07ef69b5338a96981cc63121e1ffc88c20563b906a3"
         },
         {
           "path": "content/en/guides/tutorials/development/snapshots/manage-snapshots.md",
@@ -6194,7 +6194,7 @@
         },
         {
           "path": "content/en/guides/tutorials/get-started/cloud-providers-and-regions.md",
-          "sha256": "c9a2bb267659902f64ee2087769be05026e75f6936563fb406b86462db80af6a"
+          "sha256": "fdac1d56cc5f5f2b24d0787dc33b5b5d867039b9f471b7dd9bc46a6e3db9cd22"
         },
         {
           "path": "content/en/guides/tutorials/get-started/cu-types-explained.md",
@@ -6214,7 +6214,7 @@
         },
         {
           "path": "content/en/guides/tutorials/get-started/faqs/faq-cluster.md",
-          "sha256": "84bb707eebf60c4e97bf4077b23bc065b0da0b9c5f685b60f511e4ec06519a17"
+          "sha256": "ac0e6e5a11752d4c1babc291b45b226b7ca17534b3790c6acae7ec15f2635238"
         },
         {
           "path": "content/en/guides/tutorials/get-started/faqs/faq-collection.md",
@@ -6262,19 +6262,19 @@
         },
         {
           "path": "content/en/guides/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
-          "sha256": "446dd585974adb7d0f309ad42d986213b3ccb832ae64eb65eb111f9c094e6d8c"
+          "sha256": "6cec37312ee872edda943e6e1e79ed275cd8bf40abe904eaa3c0df27474c8edf"
         },
         {
           "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
-          "sha256": "f63e360abaa0ae8ba7a4ba45dc3f30fa5e03b45a99352b2863ba0278c99009e9"
+          "sha256": "9e9750897bd0e15c788e67f3189a897dc4508da43e47bc5400b147bb4864c481"
         },
         {
-          "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-vector-lakebase.md",
-          "sha256": "be86ee005a013d89de5375556fd56c1f5d1c0f2cce000bb3ac7ec0e7dbf15481"
+          "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
+          "sha256": "1fa2b163603be0e1d12e9f02b98afc934798b54436b3f34c5ed2d053c608df16"
         },
         {
           "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start.md",
-          "sha256": "7707fe5ba9ab17673f80452ca9cd72170fdf8ad645417e8b6015338c35d89445"
+          "sha256": "aecffc3aecf53c4f8a5ab6fe59f9df4d96dfab8f656efb01c31cdb905db5dfef"
         },
         {
           "path": "content/en/guides/tutorials/get-started/register-with-zilliz-cloud.md",
@@ -6282,167 +6282,171 @@
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/changelogs.md",
-          "sha256": "4771af449c1d546c9e974ec6bf96ef4159ba16008980ea52554eac0b060bf249"
+          "sha256": "11b218441e1db1303942567585afe777660e860d29e10e0d5dd1260f9bcf883c"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-008.md",
-          "sha256": "43022596b91c315086c6eba306c41aeb40b90066c41b3ab1eb1f5a5d98cf25ba"
+          "sha256": "16591ccfd4a87aca55840f2ad6bf087c9eb6cb927642f4a0f4c5afdbc495f24c"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-009.md",
-          "sha256": "120f57d7c09ab823b29570f762fb18549c47599236aa82b64bea6bf267074c61"
+          "sha256": "b9dd45db4a214a4e0bf3bacf82379b4874ac332b0fc1806346902dffdc7cfcca"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-010.md",
-          "sha256": "fff56716d5b97922521a15eb8c4e2e68e0eeb6b01634d5acce16358670b996c2"
+          "sha256": "bc3af827505fd9919f3e40dacc3ef7230fb1f471b6ada4fe81b080d65ecc70a8"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-011.md",
-          "sha256": "9aa208b29803482de41d9a9d7eac554d117e7c76c62c2b763790b6ed2442bb6b"
+          "sha256": "9034439f88aa75a1719d7c0b81cbdb0ff2f7cac6c78a43227f5e88093e5d2964"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-100.md",
-          "sha256": "3965869b67da15fff634f740258a99875fce00ae20ab1c05ca4a41cf0dde9565"
+          "sha256": "77029f0105b2c03fd1bb2d58e9668af66e5272d75e6c723376dcdf3c21c69f95"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-110.md",
-          "sha256": "eecaa909527ce653d5bd6e4589c3858b65b4e563e3e700cdb8e2a135c9baa006"
+          "sha256": "3bad0b9c6bc169384b6ca5be2922099d5ad402aec4d0f742679243ac9107030c"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-200.md",
-          "sha256": "226935337b253e7601ade2537753d89217b27e6abb8b544b1f5e452a029d9d57"
+          "sha256": "aacf476b9eb7e8aa27b63ffd47815af440c196a7562e79e4cd5e5dd20aa5829c"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-210.md",
-          "sha256": "44539a6299065ebf166f510e4416c9e4e809b369f91f7d07a62c2c7440cdd078"
+          "sha256": "da5601258f9c7498813644e86b800de0b342950fa973d15eb05298017b5547c7"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2100.md",
-          "sha256": "506dcb335d38f062cc10fd896d96a756a01af6c5c9d3a5b74efa3d7e5d4852e9"
+          "sha256": "e19e32284600ee7065737dafffaebee205626f8827a45734361170d33b815616"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2102.md",
-          "sha256": "c3f443a2c0df14201dac66ba9760e2c5a02de47db457d0c113be8cd2c47912d4"
+          "sha256": "5ff0b0a3aeba5046854ca515f33916a4e9452c65eb83ec87e8024480d10d3f8e"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2110.md",
-          "sha256": "11ae45424a454d3e3280b373ad7a723bb2bf491fe772d2e5c040ddb29c163050"
+          "sha256": "4f0cec64e4ed42107803190d5d06ed5d22f459b37416b9083607fb3cc27dce49"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2120.md",
-          "sha256": "92864f6309642220a1bb3570822dc17e460d9332d6e51504cdf5cdf5549284e8"
+          "sha256": "27faf9bac33593098c9958594c764d34093a0cb1224e460349b2c44620d3ccac"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2130.md",
-          "sha256": "5030232643b0dad76108a4bc9aa7f9871022c967073ea847b716367ad9bdb4a6"
+          "sha256": "e828f9f44b4eddce887aa1d4373fa16270e10a1929c59ab7c108976cef198eb0"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2140.md",
-          "sha256": "6b2518fea60fbeb5b2cd392d66874bf9eb71910f27ed566eb86ddb1229ccb278"
+          "sha256": "f92061510191e2a4259511f9a12e10b94b15898dae0cf319193a49768781ff62"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2150.md",
-          "sha256": "ed40cb78df0dbf844847900f613140f41be9a0396bec892f014b2349b7914909"
+          "sha256": "95b4ffeaf1e2d54458c1fa3cb156c1becf29cc7ad72765b1513662180ba75c96"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2170.md",
-          "sha256": "858b0794d178dd5351371a349ef673c82b24614a3d19b84b25f45728117770ef"
+          "sha256": "b078c8be48ee1348bc2b6bc9bede0eced7a971052f4dfb499d207adc64e60504"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2180.md",
-          "sha256": "68fc53c2a03167e8b30bc4ffc770ac859d790e909e45909c268444227daae8a0"
+          "sha256": "c28d575cc50481753a25d0869e17b396a99e78531d82053d8098625ae7f40115"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-220.md",
-          "sha256": "ddc2756983b2dd0ab4215095316bc32416aefa06106f5a2597513002ad57bc37"
+          "sha256": "53d27c65d37345c57a151bb692a50fd79fb16d53e6001f311e6beea0ede2b4b0"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-221.md",
-          "sha256": "6c3c6bc70c858a31203b539fbd15496c674054be20681669252fe4cd3d3ee1d6"
+          "sha256": "81d74f121fdf9e14f522490c8111e44b680abb335f03b77b56e102821531f749"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-230.md",
-          "sha256": "f52295b674ed49a623a0d16adb1ba6421462d3ac4b50db21de4d7f4adae6e924"
+          "sha256": "0bf4834a5edb301bc417528eee3a7857845c469250e2356183493bdd83fc9044"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-240.md",
-          "sha256": "abf6591e54308048a4045faba736f4b0dd6d76e7ae38745d05e0a3a4725fb5df"
+          "sha256": "c30f970ef0ced5dde1551cc05357eed9783112bd3335ff26012cea4ce04f8dc9"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-250.md",
-          "sha256": "cb46639b3573910022a52a7b7d9c4af6717a3c33587f2f217b350b5be55ab7cc"
+          "sha256": "83fd8da50399eb679c5a4da21c56440bd43f0a7e2a75d61de1a892ea3b45ffe3"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2508.md",
-          "sha256": "ff7e84f1190d7e49ded67739dbb06a9d4fbc6c39abe32d499344af07ed386409"
+          "sha256": "593289283c0c15305524c64b6ffe56ef8d3ed3c670d1e33a7d52606765d05de7"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2510.md",
-          "sha256": "0c79df99fc09c960aa1233bdf40b189776bc02f7c985112b745de3efcaacfb99"
+          "sha256": "9f96f92a017175e491a2a6a65885cfdef768a7547c1f68189d3697f63d55a378"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2511.md",
-          "sha256": "43295568f120c105411a03096d1ed61b930b46ab2f774b49b00cb94aad447fa3"
+          "sha256": "dbc4018c43ed53ed2f6d4ed91e16fe2cfc70384b9faed9ec8fe0e6bc9323d7e1"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2512.md",
-          "sha256": "a84c7e67bd312856cbc9d33774c852eddc7d2aebbdcf051f803ebed1e80c776a"
+          "sha256": "c6739f7c4240a80847ea7ab36835f4ff88519876530097ca01b460e2e68dd5fb"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-260.md",
-          "sha256": "e3628f2ad2b159bda2e1e7efdf400d7086283dd664ad708dbe501eef0d930436"
+          "sha256": "55c3ec4575f1cd1cf026b6848649e0eb4cefeaac09e076d99005f9eea917a371"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2601.md",
-          "sha256": "70aace93d7a6fbee1d2b97d0e9a0ef4087697f93e06198e93b0e7d306244c62b"
+          "sha256": "799ae2f81cabc6adc09bb52a4f1846b0066c21f95a8d4d78c7db26ab3249154f"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2602.md",
-          "sha256": "3bd9d81b76ff571edd68bae41302ff170f6c106b516fdd8af8b8354adfc8a356"
+          "sha256": "887097abb40d7e421acc4b33340bb5a0a568f6f71d2564680f7031862bc2d30b"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2604.md",
-          "sha256": "6459eb774da41b3c5e30661746dfe550f1a7a7acc77f0fb61c178e19155e8017"
+          "sha256": "fa65ec520964875c9ffeba475f39423ad0c43b11c918c7c883aa3190960f415a"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2605.md",
-          "sha256": "911fe7220a34616819c6cc58c3f5d7f139e9484b91cd7a39c11420391b347090"
+          "sha256": "13409f2a48a451756ca63b8cb7aadfaeae50d5a3cabf3f5df682ee795a75e76f"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2606.md",
-          "sha256": "8484340d38e4a9b3a1c158dc34a637e2c6a49c5d8f6af69c1f1981cc4835022e"
+          "sha256": "00eb2549009c176fa1da789dd5e6ff241271278d7006e904a0ef0aa8f774601e"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2607.md",
-          "sha256": "c4b50e5807f2bcb449d15386efb9aaa794cd6c0d6340e45738fc15d48da4db73"
+          "sha256": "23a4de752b03568563b66c2e8fa10336e8e4bbe3efeb836bc60d7f495a354dbc"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2609.md",
-          "sha256": "9a1c14727a10c41e392313fdb40ce47d57f8a6a94041de7eaa86f05f2d138e26"
+          "sha256": "b809b457111edeef224c580571f92ad7363d8dcd55f501344e0e21b5d5c4e5cb"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2610.md",
-          "sha256": "639e5f3e37b6bfeaffa11ece8114d9e4a1ab10200fb3aa5d5313ae74d021be6f"
+          "sha256": "7fe672ccc3ea63e759525b5150dd2ffcd20d056120de0ca3bea3b5e68d7c1aa2"
+        },
+        {
+          "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2611.md",
+          "sha256": "4d17a12308e2ebd6c89a90872d9dad26be2a5785238a65aa56ed11b0dc8c0f1c"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-270.md",
-          "sha256": "88909936a784590840504abe6ce458eb2fd7dd7bc14ea636c8c4c9c84d29f54a"
+          "sha256": "ee283db6a97cc8d6cf4c66cfdd95be1a0e9e265eee609dcf16e902624874edad"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-280.md",
-          "sha256": "5a011deee57f06a225409ef286e53e386f36741adde4f2fa144ebc5ab0654ae8"
+          "sha256": "af55533b264afd765bdc182c8037a53d586aebe0033aa7003cdb40c8c6b5a1de"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-290.md",
-          "sha256": "8607f4af03c414b9f8f8ab010e844406dce4ef0cc1eafdba0d2309c105ab87f5"
+          "sha256": "5e1ecc397544c70b8d983aaf645175641268322916c16d68e6379463bf5549f8"
         },
         {
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-291.md",
-          "sha256": "1ce46726853cfecfa2f4324157aca46446b69d4fdee88332a3197159b9b7412f"
+          "sha256": "b0f8401c1a825810977d9804220ebd7d786f7769b94704d1e697f754e7e78e4e"
         },
         {
           "path": "content/en/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-          "sha256": "8a736fb734e187876a6db728201d45699dab55e452a4f73d5a963617db731b85"
+          "sha256": "c099bd987e4445244bc819e60536954247ce962790c7aa38a41d466f39c5d606"
         },
         {
           "path": "content/en/guides/tutorials/home.md",
@@ -6462,7 +6466,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/access-control/manage-platform-roles.md",
-          "sha256": "6905a6c55426a1382cc524b53159f568e35825fa69e4407f112effb965329a35"
+          "sha256": "2398003e938e91018087d9ed262a13386ff8c7a94968ab4d6aae7339d668f340"
         },
         {
           "path": "content/en/guides/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
@@ -6574,7 +6578,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial.md",
-          "sha256": "392dd97358a6667da84d8c4b1a6cc9c14f7398aead57ec511cf1c44fe01f25c3"
+          "sha256": "e50a3195c7fe27d6d187093590ff242c00a4ac456d7334c04ac6f5ba3f622336"
         },
         {
           "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer.md",
@@ -6582,7 +6586,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace.md",
-          "sha256": "b4e191b0701c17101ebe3c5bd820a8ce1bd61e04504795916608e13f68c56c90"
+          "sha256": "81d70e74c0f5d89391781735d051a47ea34d01c91259f81f93e0ce8960cd5564"
         },
         {
           "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace.md",
@@ -6614,7 +6618,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-          "sha256": "4ccaa0feff25d5e639176e13566aede89f272883601ae694aaa2f1ac3d103f5f"
+          "sha256": "0739191defd6a4724e07713f2434629a5163d57429540dd2cb375b15094ca01e"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
@@ -6626,7 +6630,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-          "sha256": "2c532684d9a2e5e197535cb7c5e59fa67f00a9bf642f36c76b68fc3f5b67b715"
+          "sha256": "5160f4fc347738bdd6918214c8315747ae357c13802655d3ce2ecca6ce19e02f"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md",
@@ -6638,11 +6642,11 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
-          "sha256": "4d4ed87aee51bfe33befce5c2ec2afdfda4f3d36a16505f3d8ccce142c9fbe84"
+          "sha256": "d4f0371461d6fbcd7acc4a583983953cf9c08475ee501fd72e26960364fc3925"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
-          "sha256": "d2dc58cec79b4a33911bd0fc4c5c9e8a26b17035911c54dcfd32f13644bccdcc"
+          "sha256": "cb5a47a11ece5b12c751c6b2cefda8e25fdd4fd9a71d4c943f391e5a46b27daa"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
@@ -6650,7 +6654,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/free-and-serverless-clusters.md",
-          "sha256": "a301b4f727297690e7b77ebfb5f54452a170d37c8c4d5c6e412423f2c0d750bd"
+          "sha256": "51e30b13520931f145d5b67604ba53d1185d36a01df41963461a976c6a373b81"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
@@ -6681,24 +6685,24 @@
           "sha256": "207db63cd77878c40750e392c19c271f858568c569f2b663835e72fe4315169d"
         },
         {
-          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/create-vector-lakebase.md",
-          "sha256": "b31c235d53f4ba80a2546c5c52f260ea6078542178422547a3029427010fced7"
+          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
+          "sha256": "13d1323bb85342a41b9683a1ff9a8353b2cbcbac7dde4189b0b825052f7477c8"
         },
         {
-          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/manage-vector-lakebase.md",
-          "sha256": "ee84e16a04cbc8fd44ef05442dceb730c2284304d5705cec9eb57f55199e4b6f"
+          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
+          "sha256": "d602efe89866a8a0459b4a495d080e809da6dd907232672ee71fee96e08dc4d2"
         },
         {
-          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-vector-lakebase.md",
-          "sha256": "40fd5a9f553b47f570580c1e8a84d9a89b55f24495a9dd8c993868373fb19360"
+          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
+          "sha256": "33d0832d253680af7f595db98c1bffc9e7a1abd1c1559ef316e498f7843e77dd"
         },
         {
-          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/understand-vector-lakebase-usage.md",
-          "sha256": "3caebfe38e9a54639027cb11456dd69ef46aaa8bc53ad9a76a84f073caa30778"
+          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
+          "sha256": "524797705ff39915c7021ccf4917ce0340bfb3620eb6c1412cbb980d07af50a9"
         },
         {
-          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/vector-lakebase-metrics-reference.md",
-          "sha256": "5a4f3c1d03bd5ae9403c1817be8f5b8145e1fe976933e9a91b4f608bc80f8766"
+          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
+          "sha256": "a6f7d5418e32b7a5cc5fab3a04536e1856a2dc379dfe307e4c9bf26276238889"
         },
         {
           "path": "content/en/guides/tutorials/management/cmek/aws-kms.md",
@@ -6737,20 +6741,20 @@
           "sha256": "caf0c217a4ad213568c7f976c789df152edebc06b76ec8cb411ca7d64be763d9"
         },
         {
+          "path": "content/en/guides/tutorials/management/cost-management/understand-cost/lake-search-cost.md",
+          "sha256": "29d878b98a2233c941bffbb43310139ca53507276ec35556a4d5e0ec5af3475d"
+        },
+        {
           "path": "content/en/guides/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md",
           "sha256": "3daaa9fdbb6ce742ba4f80655e9c66dbd5053a8549b2b01f2c58f3518ca6aa45"
         },
         {
           "path": "content/en/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
-          "sha256": "c53609ad189b5254a5f6ba2d22884012a1439b2c0e56aa22e82f7364bace80c3"
+          "sha256": "a477dc26b0b4d91f896f7bc4ba704c1f0db83655fc1ed390af94639d4b40c807"
         },
         {
           "path": "content/en/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
           "sha256": "0333c700e6ab74a485d0f1d0a4bd0036ca91a91e87dedc3f8dd768863dab73fe"
-        },
-        {
-          "path": "content/en/guides/tutorials/management/cost-management/understand-cost/vector-lakebase-cost.md",
-          "sha256": "a2f9609c5c7526a618b6fdbcdd9de1f1560521d858203ad383db3524f845fc93"
         },
         {
           "path": "content/en/guides/tutorials/management/identity-management/identity-management-overview.md",
@@ -6830,7 +6834,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/limits/limits.md",
-          "sha256": "baaa338802ae5fed87b9a974a4b40b25b11c098aec35c52fe2adcd5e40a0e1f1"
+          "sha256": "309db899d005b8a4fd0cb1c59b17ef013fe5919896958467fa983793a7ae406f"
         },
         {
           "path": "content/en/guides/tutorials/management/metrics-alerts/manage-notification-channels.md",
@@ -6846,7 +6850,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
-          "sha256": "bf8c9ba62b58239fa46e718d19e0d3c84584a33ddaefa1a793dc1805db63a064"
+          "sha256": "3eac38c54ec70330097d8e1741ea7867177226eebc09fcd7e69da2ea78fdad54"
         },
         {
           "path": "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/integrate-with-datadog.md",
@@ -6858,11 +6862,11 @@
         },
         {
           "path": "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
-          "sha256": "feca3378028be9b82caf0f387230ce94de7c15000f07a557329ecbb704fd69dc"
+          "sha256": "5ad1cf5a321f24f21984951f46dba554d8fc4e56f71f5490eb7edd020b15c9fc"
         },
         {
           "path": "content/en/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
-          "sha256": "a745a004129c593c8d2296f570d04013a494b3d29c3f8e877ea6c129e1088698"
+          "sha256": "62a6585d09d3516b79726052e5876a3c863638598a44180ac6dc1a22ec4f9f01"
         },
         {
           "path": "content/en/guides/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
@@ -6938,7 +6942,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-aws.md",
-          "sha256": "80bd270c4874d2557b1047b56b699321747fbcb00f76ff54a46f5b535b0e220c"
+          "sha256": "9a5b477cdbaea93b26d5ef613a8dc5183f211633f2b0fb0941dc95231c4c9ab0"
         },
         {
           "path": "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-azure.md",
@@ -6989,8 +6993,8 @@
           "sha256": "c7a4aaa1987e572e45102f25f07fa7d0d87f3e2e043be8331d7c2a4d28252963"
         },
         {
-          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/vector-lakebase-search.md",
-          "sha256": "527e18840820369fad0cab10910f7d96790a29cd57c70604059f100b42d99e94"
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md",
+          "sha256": "72272607d4c484039fe3ac6c570a796a46024439edf94197354f3bc646232182"
         },
         {
           "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md",
@@ -7070,7 +7074,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/_publication.json",
-          "sha256": "b19fe14fb3e3a5c21c2cd44761fc0b9b356105d49ff38dbf48a71ed4749396ba"
+          "sha256": "a041ce49a51803c42300013c7b0d1ed98a2057c2f65e1513134281d46b5f495a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/active.json",
@@ -7370,7 +7374,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/snapshots.json",
-          "sha256": "287c602302ce5efa91d46692074636db6b173237a5b3338a8a6a12bc75454d6d"
+          "sha256": "96039023986d710bd473d528eb1ff798346f93cf2f4e5ee5ccac3706a1eb9364"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/standard-analyzer.json",
@@ -7458,7 +7462,7 @@
         },
         {
           "path": "packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json",
-          "sha256": "97fad33f97ce8915a707695d1e00769453d9169cf953769c73b1412f358345d9"
+          "sha256": "64a2fa2cd95e451122355372c0c06d5285e48ccba84b2869fab06b62a6f7b0d0"
         }
       ]
     },
@@ -19091,7 +19095,7 @@
       }
     },
     "tools": {
-      "zdoc": "8fdc0bfc41bbfad3717734dfbf8fea7305872281",
+      "zdoc": "91a17d91970f3d61894e32a00fabfa14fe8123de",
       "md2md": "1.3.0",
       "engine_sha256": "3717bbc83d5548a773d290b4f7b2e329e36f6f032162e7c022ff4dd0ca328188"
     },

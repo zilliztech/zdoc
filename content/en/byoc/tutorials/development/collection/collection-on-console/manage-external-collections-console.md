@@ -46,9 +46,9 @@ Before you start, ensure you have created an [external volume](./external-volume
 
 <Admonition type="info" title="Notes">
 
-- External collections created in an Lake-Search database do not support dropping indexes.
+- External collections created in a Lake-Search database do not support dropping indexes.
 
-- You can create an external collection only in an Lake-Search database. Support for creating external collections in serving Dedicated clusters is coming soon.
+- You can create an external collection only in a Lake-Search database. Support for creating external collections in serving Dedicated clusters is coming soon.
 
 </Admonition>
 

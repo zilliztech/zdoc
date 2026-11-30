@@ -57,7 +57,7 @@ Before enabling Large TopK, be aware of the following trade-offs:
 
 - **Resource usage**: A single large TopK query can consume several gigabytes of memory for result sorting. On Perf clusters, this may affect other queries running on the same cluster.
 
-- **Offline preference**: For batch workloads, consider using an Lake-Search database. Databases use on-demand CUs and do not affect online services.
+- **Offline preference**: For batch workloads, consider using a Lake-Search database. Databases use on-demand CUs and do not affect online services.
 
 - **Index rebuild required**: If your collection already has a vector index, you must release and drop the existing index before enabling Large TopK. Search will be unavailable during the rebuild.
 
@@ -1541,4 +1541,4 @@ Zilliz Cloud applies concurrency control to Large TopK queries to prevent resour
 
 **Q: Can I switch back and forth frequently?**
 
-Technically, yes, but it is not recommended. Each switch requires releasing, dropping, and recreating the index, during which search is unavailable. In an Lake-Search, each rebuild also incurs Index Build CU charges.
+Technically, yes, but it is not recommended. Each switch requires releasing, dropping, and recreating the index, during which search is unavailable. In a Lake-Search, each rebuild also incurs Index Build CU charges.

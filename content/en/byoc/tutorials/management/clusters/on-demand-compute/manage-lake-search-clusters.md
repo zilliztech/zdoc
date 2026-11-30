@@ -144,7 +144,7 @@ Example response:
 
 ## Understand cluster status\{#understand-cluster-status}
 
-An Lake-Search automatically changes status based on request activity.
+A Lake-Search automatically changes status based on request activity.
 
 | Status | Description |
 | --- | --- |

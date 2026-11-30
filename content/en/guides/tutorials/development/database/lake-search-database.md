@@ -59,7 +59,7 @@ You can create up to 100 databases for Search in Lake-Search in each project.
 | Import | Yes |
 | Insert/upsert/delete | No |
 
-All collections, including managed collections and external collections, in an Lake-Search database do not support dropping indexes.
+All collections, including managed collections and external collections, in a Lake-Search database do not support dropping indexes.
 
 ## Create database\{#create-database}
 

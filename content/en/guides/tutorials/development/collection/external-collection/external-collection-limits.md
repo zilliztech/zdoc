@@ -36,7 +36,7 @@ Compared with managed collections, external collections have the following limit
 
 - Backup, restore, and migration are currently not supported for external collections.
 
-- You can create an external collection only in an Lake-Search database. Support for creating external collections in serving Dedicated clusters is coming soon.
+- You can create an external collection only in a Lake-Search database. Support for creating external collections in serving Dedicated clusters is coming soon.
 
 - For cross-cluster sources: the source must be a regular collection on a dedicated cluster compatible with Milvus v3.0.x in the same project and region; the target must be a database for Search in Lake-Search; access requires an API key; SDK and REST only in the current release; AWS regions are supported.
 

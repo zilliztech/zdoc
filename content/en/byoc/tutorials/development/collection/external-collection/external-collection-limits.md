@@ -36,7 +36,7 @@ Compared with managed collections, external collections have the following limit
 
 - Backup, restore, and migration are currently not supported for external collections.
 
-- You can create an external collection only in an Lake-Search database. Support for creating external collections in serving Dedicated clusters is coming soon.
+- You can create an external collection only in a Lake-Search database. Support for creating external collections in serving Dedicated clusters is coming soon.
 
 The following table compares the operations supported by external collections and managed collections in detail.
 

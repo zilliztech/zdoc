@@ -106,7 +106,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Higher scale limits:** The maximum replica count is now 100, and the Dedicated Query CU limit is now 2,048. For details, refer to [Zilliz Cloud Limits](./limits).
 
-        - **Customize auto-suspend for Lake-Search:** You can now update an Lake-Search's auto-suspend interval after the cluster is created. This gives you more control over the balance between query readiness and idle compute cost as workload patterns change. For details, refer to [Lake-Search](/docs/on-demand-cluster).
+        - **Customize auto-suspend for Lake-Search:** You can now update a Lake-Search's auto-suspend interval after the cluster is created. This gives you more control over the balance between query readiness and idle compute cost as workload patterns change. For details, refer to [Lake-Search](/docs/on-demand-cluster).
 
         - **Improved feature guidance:** New in-product guidance makes it easier to discover and configure CMEK, Global Cluster, and Cross-Region Backup.
 
