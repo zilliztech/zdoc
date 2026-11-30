@@ -37,6 +37,7 @@ const path = require('node:path')
 
 const {RUN_REPORT_URL, getAccessToken, loadServiceAccount} = require('../lib/ga4-auth.js')
 const {applyBatch, buildJaRule, formatBatch, parseExactSources, validateBatch} = require('./conf-rules.js')
+const {collectGateSources} = require('./gate-routes.js')
 const {parseReplyMapping} = require('./reply.js')
 const {aggregateRows, classify, DENYLIST_PATHS, filterPaths, selectBatch} = require('./pipeline.js')
 
@@ -248,7 +249,7 @@ function assertLedgerUndecided(mapping, ledgerRaw, site) {
   }
 }
 
-function runApply({args, confText, routes, allowlist, ledgerRaw, nowMs, site}) {
+function runApply({args, confText, routes, allowlist, ledgerRaw, nowMs, site, collectGateSourcesImpl = collectGateSources}) {
   if (args.mapping && args['reply-file']) throw new Error('--mapping and --reply-file are mutually exclusive')
   let mapping
   if (args.mapping) {
@@ -272,6 +273,7 @@ function runApply({args, confText, routes, allowlist, ledgerRaw, nowMs, site}) {
   }
   assertLedgerUndecided(mapping, ledgerRaw, site)
   const confSources = parseExactSources(confText)
+  const gateSources = collectGateSourcesImpl({repoRoot: process.cwd(), site: site ?? 'en'})
   const zhSite = site === 'zh-CN'
   const rules = []
   for (const mappingEntry of mapping.mappings ?? []) {
@@ -289,7 +291,7 @@ function runApply({args, confText, routes, allowlist, ledgerRaw, nowMs, site}) {
   if (!zhSite) {
     for (const rule of rules) rule.ja = buildJaRule(rule.from, rule.to)
   }
-  const verdict = validateBatch({rules, confSources, routes, allowlist, denylist: DENYLIST_PATHS, site})
+  const verdict = validateBatch({rules, confSources, routes, allowlist, denylist: DENYLIST_PATHS, site, gateSources})
   if (verdict.errors.length > 0) {
     throw new Error(`mapping rejected by the conf contract:\n${verdict.errors.map(line => `  - ${line}`).join('\n')}`)
   }
@@ -424,7 +426,7 @@ function buildProposalMarkdown({report, rules, confPath}) {
   return `${lines.join('\n')}\n`
 }
 
-async function run({fetchImpl = fetch, env = process.env, argv = process.argv.slice(2), nowMs = Date.now()} = {}) {
+async function run({fetchImpl = fetch, env = process.env, argv = process.argv.slice(2), nowMs = Date.now(), collectGateSourcesImpl = collectGateSources} = {}) {
   const args = parseArgs(argv)
   const mode = args.mode ?? 'direct'
   if (!MODES.has(mode)) throw new Error(`--mode must be one of ${[...MODES].join(', ')}`)
@@ -456,7 +458,7 @@ async function run({fetchImpl = fetch, env = process.env, argv = process.argv.sl
 
   if (mode === 'apply') {
     if (args.credentials || args['ga4-report']) throw new Error('apply mode does not take GA4 inputs')
-    const outcome = runApply({args, confText, routes, allowlist, ledgerRaw, nowMs, site})
+    const outcome = runApply({args, confText, routes, allowlist, ledgerRaw, nowMs, site, collectGateSourcesImpl})
     const rulesConfPath = writeOutput(outputDir, 'rules.conf', outcome.batchText)
     const ledgerPath = writeOutput(outputDir, 'ledger.json', outcome.ledgerJson)
     // Only rules touch the conf: a ledger-only decision must not splice an
@@ -511,7 +513,7 @@ async function run({fetchImpl = fetch, env = process.env, argv = process.argv.sl
 
   // The en + ja conf block goes through the shared generator and the same
   // contract validation as apply mode; any error is fail-closed.
-  const verdict = validateBatch({rules: direct, confSources, routes, allowlist, denylist: DENYLIST_PATHS})
+  const verdict = validateBatch({rules: direct, confSources, routes, allowlist, denylist: DENYLIST_PATHS, gateSources: collectGateSourcesImpl({repoRoot: process.cwd(), site: 'en'})})
   if (verdict.errors.length > 0) {
     throw new Error(`generated rules rejected by the conf contract (this is a tool bug):\n${verdict.errors.map(line => `  - ${line}`).join('\n')}`)
   }

@@ -17,6 +17,7 @@ const {
 
 const ROUTES = new Set(['/docs/home', '/reference/go/go/v2-Vector-HybridSearch', '/reference/cli/cli/overview'])
 const ALLOWLIST = new Map([['/docs/ja-only-page', 'only exists in the ja-JP build']])
+const NO_GATE_ROUTES = new Set()
 
 const CONF_SAMPLE = `server {
     location = /docs/home { return 301 /docs/index; }
@@ -35,25 +36,25 @@ test('parseExactSources reads every exact location source including ja twins', (
 })
 
 test('lintTarget resolves routes, chains, allowlist, and the out-of-scope shapes', () => {
-  assert.equal(lintTarget('/docs/home', {routes: ROUTES}).kind, 'route')
-  assert.equal(lintTarget('/reference/go/go/v2-Vector-HybridSearch', {routes: ROUTES}).kind, 'route')
+  assert.equal(lintTarget('/docs/home', {routes: ROUTES, gateSources: NO_GATE_ROUTES}).kind, 'route')
+  assert.equal(lintTarget('/reference/go/go/v2-Vector-HybridSearch', {routes: ROUTES, gateSources: NO_GATE_ROUTES}).kind, 'route')
   // A chain target is another exact rule in the same conf file.
   assert.equal(lintTarget('/docs/index', {routes: ROUTES, exactSources: new Set(['/docs/index'])}).kind, 'chain')
   assert.equal(lintTarget('/docs/ja-only-page', {routes: ROUTES, allowlist: ALLOWLIST}).kind, 'allowlist')
   // Absolute URLs and $var targets are out of lint scope but resolved.
-  assert.equal(lintTarget('https://zilliz.com/pricing', {routes: ROUTES}).kind, 'external')
-  assert.equal(lintTarget('/docs/$1', {routes: ROUTES}).kind, 'variable')
+  assert.equal(lintTarget('https://zilliz.com/pricing', {routes: ROUTES, gateSources: NO_GATE_ROUTES}).kind, 'external')
+  assert.equal(lintTarget('/docs/$1', {routes: ROUTES, gateSources: NO_GATE_ROUTES}).kind, 'variable')
 })
 
 test('lintTarget judges ja targets against the English routes after the prefix strip', () => {
-  assert.equal(lintTarget('/ja-JP/docs/home', {routes: ROUTES}).kind, 'route')
-  assert.equal(lintTarget('/ja-JP/docs/retired', {routes: ROUTES}).kind, 'unresolved')
-  assert.equal(lintTarget('/ja-JP/', {routes: ROUTES}).kind, 'bare-locale-root')
-  assert.equal(lintTarget('/ja-JP/', {routes: ROUTES}).resolved, false)
+  assert.equal(lintTarget('/ja-JP/docs/home', {routes: ROUTES, gateSources: NO_GATE_ROUTES}).kind, 'route')
+  assert.equal(lintTarget('/ja-JP/docs/retired', {routes: ROUTES, gateSources: NO_GATE_ROUTES}).kind, 'unresolved')
+  assert.equal(lintTarget('/ja-JP/', {routes: ROUTES, gateSources: NO_GATE_ROUTES}).kind, 'bare-locale-root')
+  assert.equal(lintTarget('/ja-JP/', {routes: ROUTES, gateSources: NO_GATE_ROUTES}).resolved, false)
 })
 
 test('lintTarget strips fragments before resolving', () => {
-  assert.equal(lintTarget('/docs/home#section', {routes: ROUTES}).kind, 'route')
+  assert.equal(lintTarget('/docs/home#section', {routes: ROUTES, gateSources: NO_GATE_ROUTES}).kind, 'route')
 })
 
 test('buildJaRule swaps the /ja-JP prefix on relative targets and repeats absolute ones', () => {
@@ -91,11 +92,12 @@ test('validateBatch rejects duplicates, conf collisions, missing twins, and unre
     rules: [{from: '/docs/old', to: '/docs/home', ja}],
     confSources: new Set(['/docs/older-rule']),
     routes: ROUTES,
+    gateSources: NO_GATE_ROUTES,
   })
   assert.deepEqual(verdict.errors, [])
   assert.deepEqual(verdict.warnings, [])
 
-  const duplicate = validateBatch({rules: [{from: '/docs/old', to: '/docs/home', ja}], confSources: new Set(['/docs/old']), routes: ROUTES})
+  const duplicate = validateBatch({rules: [{from: '/docs/old', to: '/docs/home', ja}], confSources: new Set(['/docs/old']), routes: ROUTES, gateSources: NO_GATE_ROUTES})
   assert.match(duplicate.errors[0], /source already has an exact rule in the conf: \/docs\/old/)
 
   const twinCollision = validateBatch({
@@ -105,16 +107,17 @@ test('validateBatch rejects duplicates, conf collisions, missing twins, and unre
     ],
     confSources: new Set(),
     routes: ROUTES,
+    gateSources: NO_GATE_ROUTES,
   })
   assert.ok(twinCollision.errors.some(error => error.includes('duplicate source inside the batch: /ja-JP/docs/b')))
 
-  const missingTwin = validateBatch({rules: [{from: '/docs/old', to: '/docs/home', ja: null}], confSources: new Set(), routes: ROUTES})
+  const missingTwin = validateBatch({rules: [{from: '/docs/old', to: '/docs/home', ja: null}], confSources: new Set(), routes: ROUTES, gateSources: NO_GATE_ROUTES})
   assert.ok(missingTwin.errors.some(error => error.includes('missing ja twin for /docs/old')))
 
-  const unresolved = validateBatch({rules: [{from: '/docs/old', to: '/docs/retired', ja: buildJaRule('/docs/old', '/docs/retired')}], confSources: new Set(), routes: ROUTES})
+  const unresolved = validateBatch({rules: [{from: '/docs/old', to: '/docs/retired', ja: buildJaRule('/docs/old', '/docs/retired')}], confSources: new Set(), routes: ROUTES, gateSources: NO_GATE_ROUTES})
   assert.ok(unresolved.errors.some(error => error.includes('unresolved target for /docs/old: /docs/retired (unresolved)')))
 
-  const external = validateBatch({rules: [{from: '/pricing', to: 'https://zilliz.com/pricing', ja: buildJaRule('/pricing', 'https://zilliz.com/pricing')}], confSources: new Set(), routes: ROUTES})
+  const external = validateBatch({rules: [{from: '/pricing', to: 'https://zilliz.com/pricing', ja: buildJaRule('/pricing', 'https://zilliz.com/pricing')}], confSources: new Set(), routes: ROUTES, gateSources: NO_GATE_ROUTES})
   assert.deepEqual(external.errors, [])
   assert.ok(external.warnings.some(warning => warning.includes('nginx-only target')))
 })
@@ -132,20 +135,20 @@ test('applyBatch splices the block before the 404 anchor with blank-line separat
 test('validateBatch rejects sources nginx cannot load or that break the twin derivation', () => {
   const routes = ROUTES
   // A source with a space renders an unloadable location token.
-  const whitespace = validateBatch({rules: [{from: '/docs/with space', to: '/docs/home', ja: buildJaRule('/docs/with space', '/docs/home')}], confSources: new Set(), routes})
+  const whitespace = validateBatch({rules: [{from: '/docs/with space', to: '/docs/home', ja: buildJaRule('/docs/with space', '/docs/home')}], confSources: new Set(), routes, gateSources: NO_GATE_ROUTES})
   assert.ok(whitespace.errors.some(error => error.includes('invalid exact-match source') && error.includes('/docs/with space')))
 
   // The en host also serves the ja build, so ja-prefixed GA4 sources can
   // arrive; they must never be submitted — the twin is derived from the en path.
-  const jaSource = validateBatch({rules: [{from: '/ja-JP/docs/old', to: '/docs/home', ja: {from: '/ja-JP/ja-JP/docs/old', to: '/ja-JP/docs/home'}}], confSources: new Set(), routes})
+  const jaSource = validateBatch({rules: [{from: '/ja-JP/docs/old', to: '/docs/home', ja: {from: '/ja-JP/ja-JP/docs/old', to: '/ja-JP/docs/home'}}], confSources: new Set(), routes, gateSources: NO_GATE_ROUTES})
   assert.ok(jaSource.errors.some(error => error.includes('en source must not be /ja-JP-prefixed')))
 })
 
 test('validateBatch accepts the derived twin for absolute targets and rejects non-derived twins', () => {
-  const absolute = validateBatch({rules: [{from: '/pricing', to: 'https://zilliz.com/pricing', ja: buildJaRule('/pricing', 'https://zilliz.com/pricing')}], confSources: new Set(), routes: ROUTES})
+  const absolute = validateBatch({rules: [{from: '/pricing', to: 'https://zilliz.com/pricing', ja: buildJaRule('/pricing', 'https://zilliz.com/pricing')}], confSources: new Set(), routes: ROUTES, gateSources: NO_GATE_ROUTES})
   assert.equal(absolute.errors.filter(error => error.includes('ja twin source')).length, 0)
 
-  const hijacked = validateBatch({rules: [{from: '/docs/old', to: '/docs/home', ja: {from: '/ja-JP/other', to: '/ja-JP/docs/home'}}], confSources: new Set(), routes: ROUTES})
+  const hijacked = validateBatch({rules: [{from: '/docs/old', to: '/docs/home', ja: {from: '/ja-JP/other', to: '/ja-JP/docs/home'}}], confSources: new Set(), routes: ROUTES, gateSources: NO_GATE_ROUTES})
   assert.ok(hijacked.errors.some(error => error.includes('ja twin source must be the derived /ja-JP mirror of the en source: got /ja-JP/other')))
 })
 
@@ -156,20 +159,60 @@ test('findInsertionOffset fails closed when the anchor is missing', () => {
 test('validateBatch with site zh-CN drops the twin contract and rejects ja twins', () => {
   const zhRoutes = new Set(['/docs/live-zh', '/docs/other-zh'])
   // A twin-free zh rule passes against the zh route space.
-  const zh = validateBatch({rules: [{from: '/docs/retired-zh', to: '/docs/live-zh'}], confSources: new Set(), routes: zhRoutes, site: 'zh-CN'})
+  const zh = validateBatch({rules: [{from: '/docs/retired-zh', to: '/docs/live-zh'}], confSources: new Set(), routes: zhRoutes, site: 'zh-CN', gateSources: NO_GATE_ROUTES})
   assert.equal(zh.errors.length, 0)
 
   // A ja twin is not a derivation on the zh site (no ja build) — carrying one
   // is a bug, not a missing mirror.
-  const withTwin = validateBatch({rules: [{from: '/docs/retired-zh', to: '/docs/live-zh', ja: {from: '/ja-JP/docs/retired-zh', to: '/ja-JP/docs/live-zh'}}], confSources: new Set(), routes: zhRoutes, site: 'zh-CN'})
+  const withTwin = validateBatch({rules: [{from: '/docs/retired-zh', to: '/docs/live-zh', ja: {from: '/ja-JP/docs/retired-zh', to: '/ja-JP/docs/live-zh'}}], confSources: new Set(), routes: zhRoutes, site: 'zh-CN', gateSources: NO_GATE_ROUTES})
   assert.ok(withTwin.errors.some(error => error.includes('zh-CN rules must not carry a ja twin')))
 
   // Targets still resolve against the site's own snapshot.
-  const enRoutesOnly = validateBatch({rules: [{from: '/docs/retired-zh', to: '/reference/go/go/v2-Vector-HybridSearch'}], confSources: new Set(), routes: zhRoutes, site: 'zh-CN'})
+  const enRoutesOnly = validateBatch({rules: [{from: '/docs/retired-zh', to: '/reference/go/go/v2-Vector-HybridSearch'}], confSources: new Set(), routes: zhRoutes, site: 'zh-CN', gateSources: NO_GATE_ROUTES})
   assert.ok(enRoutesOnly.errors.some(error => error.includes('unresolved target')))
 })
 
 test('validateBatch without a site keeps the mandatory en twin contract', () => {
-  const untwinned = validateBatch({rules: [{from: '/docs/retired-en', to: '/docs/home'}], confSources: new Set(), routes: ROUTES})
+  const untwinned = validateBatch({rules: [{from: '/docs/retired-en', to: '/docs/home'}], confSources: new Set(), routes: ROUTES, gateSources: NO_GATE_ROUTES})
   assert.ok(untwinned.errors.some(error => error.includes('missing ja twin for /docs/retired-en')))
+})
+
+test('validateBatch refuses sources sitting on a release-channel gate route', () => {
+  // The container entrypoint emits `location = <route> { return 404; }` for
+  // every NEXT/RETIRE-IN-NEXT route into the same server block as the static
+  // conf; a colliding redirect is a duplicate exact location and nginx
+  // refuses to start (zdoc-release #172).
+  const gateSources = new Set(['/docs/next-page', '/docs/next-page/', '/ja-JP/docs/next-page', '/ja-JP/docs/next-page/'])
+  const verdict = validateBatch({
+    rules: [{from: '/docs/next-page', to: '/docs/home', ja: buildJaRule('/docs/next-page', '/docs/home')}],
+    confSources: new Set(),
+    routes: ROUTES,
+    gateSources,
+  })
+  assert.equal(verdict.errors.length, 2)
+  assert.match(verdict.errors[0], /source sits on a release-channel gate route .* \/docs\/next-page/)
+  assert.match(verdict.errors[1], /\/ja-JP\/docs\/next-page/)
+
+  const trailingSlash = validateBatch({
+    rules: [{from: '/docs/next-page/', to: '/docs/home', ja: buildJaRule('/docs/next-page/', '/docs/home')}],
+    confSources: new Set(),
+    routes: ROUTES,
+    gateSources,
+  })
+  assert.equal(trailingSlash.errors.length, 2)
+
+  const clear = validateBatch({
+    rules: [{from: '/docs/other', to: '/docs/home', ja: buildJaRule('/docs/other', '/docs/home')}],
+    confSources: new Set(),
+    routes: ROUTES,
+    gateSources,
+  })
+  assert.deepEqual(clear.errors, [])
+
+  // Required, not defaulted: a caller that skips the collection must fail
+  // loudly rather than emit conf rules un-checked against the runtime gate.
+  assert.throws(
+    () => validateBatch({rules: [], confSources: new Set(), routes: ROUTES}),
+    /requires gateSources/,
+  )
 })

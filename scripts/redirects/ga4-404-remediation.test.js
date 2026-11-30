@@ -16,6 +16,11 @@ const {
   parseArgs,
   run,
 } = require('./ga4-404-remediation.js')
+
+// Tests inject an empty gate-route set: the collector reads the dev branch
+// (fixture tests in gate-routes.test.js cover that derivation), while these
+// suites exercise the batch contract itself.
+const NO_GATE_SOURCES = () => new Set()
 const {mapLimit} = require('./pipeline.js')
 const {loadReportEntries} = require('./triage-agent.js')
 
@@ -160,8 +165,7 @@ test('run() direct mode classifies replayed rows and emits the full artifact set
   const outDir = path.join(dir, 'out')
   try {
     const {rowsPath, confPath, snapshotPath} = replayEnv(dir)
-    const result = await run({
-      argv: ['--ga4-report', rowsPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir, '--mode', 'direct', '--no-probe'],
+    const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--ga4-report', rowsPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir, '--mode', 'direct', '--no-probe'],
     })
     assert.equal(result.status, 'success')
     assert.deepEqual(result.stats, {rows: 3, paths: 3, candidates: 2, filtered: 1, batch_selected: 2, direct: 1, triage: 1, exempt: 0})
@@ -216,8 +220,7 @@ test('run() direct mode fetches live GA4 data when credentials are provided', as
     // real RSA private key (same trick as scripts/ga4-search-404-report.test.js).
     const {privateKey} = require('node:crypto').generateKeyPairSync('rsa', {modulusLength: 2048})
     const credentialsPath = writeFixture(dir, 'sa.json', JSON.stringify({client_email: 'sa@example.iam.gserviceaccount.com', private_key: privateKey.export({type: 'pkcs8', format: 'pem'}).toString()}))
-    const result = await run({
-      fetchImpl: ga4StubFetch([[ga4Row('/reference/go/v2-Vector-HybridSearch', 'United States', 5, 2)]]),
+    const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES, fetchImpl: ga4StubFetch([[ga4Row('/reference/go/v2-Vector-HybridSearch', 'United States', 5, 2)]]),
       env: {GA4_PROPERTY_ID_EN: '123'},
       argv: ['--credentials', credentialsPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir, '--no-probe'],
     })
@@ -237,8 +240,7 @@ test('run() triage mode emits only the triage block and the report', async () =>
   const outDir = path.join(dir, 'out')
   try {
     const {rowsPath, confPath, snapshotPath} = replayEnv(dir)
-    const result = await run({
-      argv: ['--ga4-report', rowsPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir, '--mode', 'triage', '--no-probe'],
+    const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--ga4-report', rowsPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir, '--mode', 'triage', '--no-probe'],
     })
     assert.ok(result.triage_path)
     assert.equal(result.rules_conf_path, undefined)
@@ -255,10 +257,10 @@ test('run() refuses direct/triage runs without GA4 input and rejects conflicting
   try {
     const confPath = writeFixture(dir, 'nginx.conf', CONF)
     const snapshotPath = writeFixture(dir, 'snapshot.json', JSON.stringify(SNAPSHOT))
-    await assert.rejects(() => run({argv: ['--output-dir', outDir, '--conf', confPath, '--snapshot', snapshotPath]}), /--credentials \(live\) or --ga4-report \(replay\)/)
+    await assert.rejects(() => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--output-dir', outDir, '--conf', confPath, '--snapshot', snapshotPath]}), /--credentials \(live\) or --ga4-report \(replay\)/)
     const {rowsPath} = replayEnv(dir)
-    await assert.rejects(() => run({argv: ['--ga4-report', rowsPath, '--credentials', 'sa.json', '--output-dir', outDir, '--no-probe']}), /mutually exclusive/)
-    await assert.rejects(() => run({argv: ['--output-dir', outDir, '--mode', 'bogus']}), /--mode must be one of/)
+    await assert.rejects(() => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--ga4-report', rowsPath, '--credentials', 'sa.json', '--output-dir', outDir, '--no-probe']}), /mutually exclusive/)
+    await assert.rejects(() => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--output-dir', outDir, '--mode', 'bogus']}), /--mode must be one of/)
   } finally {
     fs.rmSync(dir, {recursive: true, force: true})
   }
@@ -271,8 +273,7 @@ test('run() --write-conf splices the generated block into a copy of the conf', a
     const {rowsPath} = replayEnv(dir)
     const confPath = writeFixture(dir, 'nginx.conf', CONF)
     const snapshotPath = writeFixture(dir, 'snapshot.json', JSON.stringify(SNAPSHOT))
-    await run({
-      argv: ['--ga4-report', rowsPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir, '--no-probe', '--write-conf'],
+    await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--ga4-report', rowsPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir, '--no-probe', '--write-conf'],
     })
     const conf = fs.readFileSync(confPath, 'utf8')
     const batchStart = conf.indexOf('# GA4 404 remediation')
@@ -300,8 +301,7 @@ test('run() apply mode validates the mapping through the same generator and emit
       declined: [{from: '/docs/mystery', note: 'one-off external link'}],
       denylist: [{from: '/docs/spam', note: 'never redirect'}],
     }))
-    const result = await run({
-      argv: ['--mode', 'apply', '--mapping', mappingPath, '--ledger', ledgerPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir],
+    const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--mapping', mappingPath, '--ledger', ledgerPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir],
     })
     assert.equal(result.rules, 1)
     const rulesConf = fs.readFileSync(result.rules_conf_path, 'utf8')
@@ -312,6 +312,34 @@ test('run() apply mode validates the mapping through the same generator and emit
     assert.ok(ledger.entries.some(entry => entry.from === '/docs/manual' && entry.status === 'fixed' && entry.to === '/docs/home'))
     assert.ok(ledger.entries.some(entry => entry.from === '/docs/prior' && entry.status === 'denylist'))
     assert.ok(ledger.entries.some(entry => entry.from === '/docs/mystery' && entry.status === 'declined'))
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true})
+  }
+})
+
+test('run() apply mode refuses a mapping whose source sits on a gate route', async () => {
+  // zdoc-release #172: a redirect for a NEXT-channel page collides with the
+  // runtime gate's 404 location and nginx refuses to start. The generator
+  // must reject the batch before anything is written.
+  const dir = makeTempDir('ga4-rem-gate-')
+  const outDir = path.join(dir, 'out')
+  try {
+    const confPath = writeFixture(dir, 'nginx.conf', CONF)
+    const snapshotPath = writeFixture(dir, 'snapshot.json', JSON.stringify(SNAPSHOT))
+    const ledgerPath = writeFixture(dir, 'ledger.json', JSON.stringify({schema_version: SCHEMA_VERSION, entries: []}))
+    const mappingPath = writeFixture(dir, 'mapping.json', JSON.stringify({
+      schema_version: SCHEMA_VERSION,
+      mappings: [{from: '/docs/staged-page', to: '/docs/home', note: 'wrongly redirected staged page'}],
+    }))
+    await assert.rejects(
+      run({
+        collectGateSourcesImpl: () => new Set(['/docs/staged-page', '/docs/staged-page/', '/ja-JP/docs/staged-page', '/ja-JP/docs/staged-page/']),
+        argv: ['--mode', 'apply', '--mapping', mappingPath, '--ledger', ledgerPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir],
+      }),
+      /source sits on a release-channel gate route/,
+    )
+    // Nothing was written: no output ledger, and the conf is untouched.
+    assert.equal(fs.existsSync(path.join(outDir, 'ledger.json')), false)
   } finally {
     fs.rmSync(dir, {recursive: true, force: true})
   }
@@ -332,21 +360,20 @@ test('run() apply mode accepts a triage reply file through the same generator', 
       '<!-- ga4-404-reply-data end -->',
       'Trailing prose.',
     ].join('\n'))
-    const result = await run({
-      argv: ['--mode', 'apply', '--reply-file', replyPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir],
+    const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--reply-file', replyPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir],
     })
     assert.equal(result.rules, 1)
     assert.match(fs.readFileSync(result.rules_conf_path, 'utf8'), /location = \/docs\/manual \{ return 301 \/docs\/home; \}/)
     // Malformed replies are rejected with the parser's reason, fail-closed.
     const badReply = writeFixture(dir, 'bad-comment.md', 'a plain comment with no reply block')
     await assert.rejects(
-      () => run({argv: ['--mode', 'apply', '--reply-file', badReply, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
+      () => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--reply-file', badReply, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
       /reply rejected: no ga4-404-reply-data block found/,
     )
     // --mapping and --reply-file are mutually exclusive.
     const otherMapping = writeFixture(dir, 'other-mapping.json', JSON.stringify({schema_version: SCHEMA_VERSION, mappings: [{from: '/docs/second', to: '/docs/home'}]}))
     await assert.rejects(
-      () => run({argv: ['--mode', 'apply', '--mapping', otherMapping, '--reply-file', replyPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
+      () => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--mapping', otherMapping, '--reply-file', replyPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
       /mutually exclusive/,
     )
   } finally {
@@ -372,7 +399,7 @@ test('run() apply mode refuses to flip a recorded ledger decision but stays retr
       schema_version: SCHEMA_VERSION,
       mappings: [{from: '/docs/fixed-path', to: '/docs/home'}],
     }))
-    const retry = await run({argv: ['--mode', 'apply', '--mapping', retryPath, '--ledger', ledgerPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]})
+    const retry = await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--mapping', retryPath, '--ledger', ledgerPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]})
     assert.equal(retry.rules, 1)
     // ...but flipping the target or the status is rejected fail-closed.
     const flipPath = writeFixture(dir, 'flip.json', JSON.stringify({
@@ -380,7 +407,7 @@ test('run() apply mode refuses to flip a recorded ledger decision but stays retr
       mappings: [{from: '/docs/fixed-path', to: '/reference/cli/cli/overview'}],
     }))
     await assert.rejects(
-      () => run({argv: ['--mode', 'apply', '--mapping', flipPath, '--ledger', ledgerPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
+      () => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--mapping', flipPath, '--ledger', ledgerPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
       /path already decided in the ledger \(status fixed, to \/docs\/home\): \/docs\/fixed-path/,
     )
     const denylistPath = writeFixture(dir, 'denylist.json', JSON.stringify({
@@ -388,7 +415,7 @@ test('run() apply mode refuses to flip a recorded ledger decision but stays retr
       mappings: [{from: '/docs/declined-path', to: '/docs/home'}],
     }))
     await assert.rejects(
-      () => run({argv: ['--mode', 'apply', '--mapping', denylistPath, '--ledger', ledgerPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
+      () => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--mapping', denylistPath, '--ledger', ledgerPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
       /path already decided in the ledger \(status declined\): \/docs\/declined-path/,
     )
   } finally {
@@ -445,7 +472,7 @@ test('run() apply mode refuses empty replies, denylisted probe paths, and never 
     // Empty decisions: rejected with an actionable reason.
     const emptyPath = writeFixture(dir, 'empty.json', JSON.stringify({schema_version: SCHEMA_VERSION, mappings: [], declined: [], denylist: []}))
     await assert.rejects(
-      () => run({argv: ['--mode', 'apply', '--mapping', emptyPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
+      () => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--mapping', emptyPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
       /contains no decisions/,
     )
     // Watchdog e2e probe paths can never receive a rule through any entry point.
@@ -454,7 +481,7 @@ test('run() apply mode refuses empty replies, denylisted probe paths, and never 
       mappings: [{from: '/docs/ga4-e2e-test-404', to: '/docs/home'}],
     }))
     await assert.rejects(
-      () => run({argv: ['--mode', 'apply', '--mapping', probePath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
+      () => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--mapping', probePath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
       /source is on the remediation denylist \(watchdog probe path\): \/docs\/ga4-e2e-test-404/,
     )
     // A declined-only reply updates the ledger and leaves the conf untouched
@@ -464,7 +491,7 @@ test('run() apply mode refuses empty replies, denylisted probe paths, and never 
       declined: [{from: '/docs/one-off', note: 'typo'}],
     }))
     const confBefore = fs.readFileSync(confPath, 'utf8')
-    const result = await run({argv: ['--mode', 'apply', '--mapping', declinedOnly, '--ledger', writeFixture(dir, 'ledger.json', JSON.stringify({schema_version: SCHEMA_VERSION, entries: []})), '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir, '--write-conf']})
+    const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--mapping', declinedOnly, '--ledger', writeFixture(dir, 'ledger.json', JSON.stringify({schema_version: SCHEMA_VERSION, entries: []})), '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir, '--write-conf']})
     assert.equal(result.rules, 0)
     assert.equal(fs.readFileSync(confPath, 'utf8'), confBefore)
     assert.ok(fs.readFileSync(result.ledger_path, 'utf8').includes('"declined"'))
@@ -480,7 +507,7 @@ test('run() apply mode requires --mapping and merges ledger decisions idempotent
     const confPath = writeFixture(dir, 'nginx.conf', CONF)
     const snapshotPath = writeFixture(dir, 'snapshot.json', JSON.stringify(SNAPSHOT))
     await assert.rejects(
-      () => run({argv: ['--mode', 'apply', '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
+      () => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
       /apply mode requires --mapping/,
     )
 
@@ -489,8 +516,8 @@ test('run() apply mode requires --mapping and merges ledger decisions idempotent
       mappings: [{from: '/docs/manual', to: '/docs/home'}],
     }))
     const base = ['--mode', 'apply', '--mapping', mappingPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]
-    await run({argv: base, nowMs: 1_700_000_000_000})
-    await run({argv: base, nowMs: 1_700_000_100_000})
+    await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: base, nowMs: 1_700_000_000_000})
+    await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: base, nowMs: 1_700_000_100_000})
     const ledger = JSON.parse(fs.readFileSync(path.join(outDir, 'ledger.json'), 'utf8'))
     const manualEntries = ledger.entries.filter(entry => entry.from === '/docs/manual')
     assert.equal(manualEntries.length, 1, 're-applying the same mapping must update, not duplicate')
@@ -512,7 +539,7 @@ test('run() apply mode rejects mappings that violate the conf contract', async (
       mappings: [{from: '/docs/home', to: '/reference/cli/cli/overview'}],
     }))
     await assert.rejects(
-      () => run({argv: ['--mode', 'apply', '--mapping', mappingPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
+      () => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--mapping', mappingPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
       /source already has an exact rule in the conf: \/docs\/home/,
     )
     // Unresolved target.
@@ -521,11 +548,11 @@ test('run() apply mode rejects mappings that violate the conf contract', async (
       mappings: [{from: '/docs/manual', to: '/docs/does-not-exist'}],
     }))
     await assert.rejects(
-      () => run({argv: ['--mode', 'apply', '--mapping', badTargetPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
+      () => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--mapping', badTargetPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
       /unresolved target for \/docs\/manual/,
     )
     // GA4 inputs are meaningless in apply mode.
-    await assert.rejects(() => run({argv: ['--mode', 'apply', '--credentials', 'sa.json', '--output-dir', outDir]}), /does not take GA4 inputs/)
+    await assert.rejects(() => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--credentials', 'sa.json', '--output-dir', outDir]}), /does not take GA4 inputs/)
   } finally {
     fs.rmSync(dir, {recursive: true, force: true})
   }
@@ -561,8 +588,7 @@ test('apply --site zh-CN derives no twin and records site-tagged ledger entries'
       schema_version: SCHEMA_VERSION,
       mappings: [{from: '/docs/retired-zh', to: '/docs/live-zh'}],
     }))
-    const result = await run({
-      argv: ['--mode', 'apply', '--site', 'zh-CN', '--mapping', mappingPath, '--ledger', ledgerPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir, '--write-conf'],
+    const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--site', 'zh-CN', '--mapping', mappingPath, '--ledger', ledgerPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir, '--write-conf'],
     })
     assert.equal(result.rules, 1)
     const rulesConf = fs.readFileSync(result.rules_conf_path, 'utf8')
@@ -595,8 +621,7 @@ test('apply --site zh-CN retry with the identical decision stays idempotent', as
       schema_version: SCHEMA_VERSION,
       mappings: [{from: '/docs/retired-zh', to: '/docs/live-zh'}],
     }))
-    const result = await run({
-      argv: ['--mode', 'apply', '--site', 'zh-CN', '--mapping', mappingPath, '--ledger', ledgerPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir],
+    const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--site', 'zh-CN', '--mapping', mappingPath, '--ledger', ledgerPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir],
     })
     const ledger = JSON.parse(fs.readFileSync(result.ledger_path, 'utf8'))
     assert.equal(ledger.entries.filter(entry => entry.from === '/docs/retired-zh').length, 1)
@@ -607,7 +632,7 @@ test('apply --site zh-CN retry with the identical decision stays idempotent', as
 
 test('apply --site zh-CN requires an explicit conf and snapshot pairing', async () => {
   await assert.rejects(
-    () => run({argv: ['--mode', 'apply', '--site', 'zh-CN', '--output-dir', '/tmp/ga4-zh-pairing-out']}),
+    () => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--site', 'zh-CN', '--output-dir', '/tmp/ga4-zh-pairing-out']}),
     /requires explicit --conf and --snapshot/,
   )
 })
@@ -622,16 +647,14 @@ test('apply without --site keeps the GA4 ledger dialect byte-identical', async (
       schema_version: SCHEMA_VERSION,
       mappings: [{from: '/docs/manual', to: '/docs/home'}],
     }))
-    const result = await run({
-      argv: ['--mode', 'apply', '--mapping', mappingPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir],
+    const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--mapping', mappingPath, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir],
     })
     const ledger = JSON.parse(fs.readFileSync(result.ledger_path, 'utf8'))
     for (const entry of ledger.entries) {
       assert.equal(entry.site, undefined, 'the GA4 ledger must stay siteless')
       assert.ok(!ledger.entries.some(candidate => candidate.from === entry.from && candidate.site))
     }
-    const enTagged = await run({
-      argv: ['--mode', 'apply', '--site', 'en', '--mapping', writeFixture(dir, 'mapping2.json', JSON.stringify({schema_version: SCHEMA_VERSION, mappings: [{from: '/docs/other', to: '/docs/home'}]})), '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', path.join(dir, 'out2')],
+    const enTagged = await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--site', 'en', '--mapping', writeFixture(dir, 'mapping2.json', JSON.stringify({schema_version: SCHEMA_VERSION, mappings: [{from: '/docs/other', to: '/docs/home'}]})), '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', path.join(dir, 'out2')],
     })
     const enLedger = JSON.parse(fs.readFileSync(enTagged.ledger_path, 'utf8'))
     assert.ok(enLedger.entries.some(entry => entry.from === '/docs/other' && entry.site === 'en'))
@@ -654,7 +677,7 @@ test('apply refuses a ledger dialect mismatch instead of writing unreadable keys
     }))
     const mappingPath = writeFixture(dir, 'mapping.json', JSON.stringify({schema_version: SCHEMA_VERSION, declined: [{from: '/docs/y'}]}))
     await assert.rejects(
-      () => run({argv: ['--mode', 'apply', '--mapping', mappingPath, '--ledger', taggedLedger, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
+      () => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--mapping', mappingPath, '--ledger', taggedLedger, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
       /pass --site en\|zh-CN to match it/,
     )
     // The untagged GA4 dialect under an explicit --site: the inverse mismatch.
@@ -663,7 +686,7 @@ test('apply refuses a ledger dialect mismatch instead of writing unreadable keys
       entries: [{from: '/docs/prior', status: 'denylist'}],
     }))
     await assert.rejects(
-      () => run({argv: ['--mode', 'apply', '--site', 'en', '--mapping', mappingPath, '--ledger', untaggedLedger, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
+      () => run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--site', 'en', '--mapping', mappingPath, '--ledger', untaggedLedger, '--conf', confPath, '--snapshot', snapshotPath, '--output-dir', outDir]}),
       /requires a site-tagged ledger/,
     )
     // Cross-lane decisions stay independent: a zh decision does not collide
@@ -678,8 +701,7 @@ test('apply refuses a ledger dialect mismatch instead of writing unreadable keys
     }))
     const zhSnapshot = writeFixture(dir, 'zh-snapshot.json', JSON.stringify({schemaVersion: 1, source: '', capturedAt: '', refresh: '', allowlist: {}, routes: ['/docs/home']}))
     const zhConf = writeFixture(dir, 'zh.conf', ZH_CONF)
-    const result = await run({
-      argv: ['--mode', 'apply', '--site', 'zh-CN', '--mapping', zhMapping, '--ledger', multiLedger, '--conf', zhConf, '--snapshot', zhSnapshot, '--output-dir', outDir],
+    const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES, argv: ['--mode', 'apply', '--site', 'zh-CN', '--mapping', zhMapping, '--ledger', multiLedger, '--conf', zhConf, '--snapshot', zhSnapshot, '--output-dir', outDir],
     })
     const ledger = JSON.parse(fs.readFileSync(result.ledger_path, 'utf8'))
     assert.ok(ledger.entries.some(entry => entry.site === 'en' && entry.from === '/docs/both'))

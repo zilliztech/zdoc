@@ -53,6 +53,16 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
 
+      # The lane classifiers and the apply path refuse rules whose source sits
+      # on a release-channel gate route (scripts/redirects/gate-routes.js):
+      # the runtime gate 404s NEXT/RETIRE-IN-NEXT pages and a colliding
+      # redirect is a duplicate nginx location (zdoc-release #172). The route
+      # set derives from the dev branch the next release builds; the fetch is
+      # unauthenticated (public repository) and a failure fails the job
+      # fail-closed.
+      - name: Fetch the dev branch for gate-route collision checks
+        run: git fetch origin dev --depth=1
+
       - name: Install agent dependencies
         uses: pnpm/action-setup@v5
 
@@ -399,6 +409,12 @@ jobs:
         with:
           ref: ${{ steps.gate.outputs.pr_branch }}
           persist-credentials: false
+
+      # Apply mode validates rule sources against the release-channel gate
+      # routes derived from dev (see the fetch comment in the scan job).
+      - name: Fetch the dev branch for gate-route collision checks
+        if: ${{ steps.gate.outputs.should_apply == 'true' }}
+        run: git fetch origin dev --depth=1
 
       - name: Set up Node.js
         if: ${{ steps.gate.outputs.should_apply == 'true' }}

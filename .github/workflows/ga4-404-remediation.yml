@@ -51,6 +51,17 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
 
+      # The remediation generator refuses rules whose source sits on a
+      # release-channel gate route (the runtime gate 404s NEXT/RETIRE-IN-NEXT
+      # pages; a colliding redirect is a duplicate nginx location —
+      # zdoc-release #172). The route set derives from the dev branch the next
+      # release builds, so it must be present before any mode runs. The
+      # repository is public, so this fetch needs no credentials even with
+      # persist-credentials disabled; a failed fetch fails the generator
+      # fail-closed.
+      - name: Fetch the dev branch for gate-route collision checks
+        run: git fetch origin dev --depth=1
+
       - name: Resolve GA4 credentials
         id: credentials
         env:
@@ -354,6 +365,12 @@ jobs:
         with:
           ref: ${{ steps.gate.outputs.pr_branch }}
           persist-credentials: false
+
+      # Apply mode validates rule sources against the release-channel gate
+      # routes derived from dev (see the fetch comment in the proposal job).
+      - name: Fetch the dev branch for gate-route collision checks
+        if: ${{ steps.gate.outputs.should_apply == 'true' }}
+        run: git fetch origin dev --depth=1
 
       - name: Set up Node.js
         if: ${{ steps.gate.outputs.should_apply == 'true' }}
