@@ -74,21 +74,21 @@
                     "properties": {
                       "clusterId": {
                         "type": "string",
-                        "description": "The ID of the serving cluster to which the collection belongs.\nSetting this to a non-existing cluster results in an error. You can get the cluster ID by calling the [`/v2/clusters`](/reference/restful/list-clusters-v2) endpoint, or copy the cluster ID from the [Zilliz Cloud console](/docs/on-zilliz-cloud-console).",
+                        "description": "The ID of the vector database to which the collection belongs.\nSetting this to a non-existing cluster results in an error. You can get the cluster ID by calling the [`/v2/clusters`](/reference/restful/list-clusters-v2) endpoint, or copy the cluster ID from the [Zilliz Cloud console](/docs/on-zilliz-cloud-console).",
                         "example": "inxx-xxxxxxxxxxxxxxxx",
                         "x-i18n": {
                           "zh-CN": {
                             "description": "Collection 所属的服务集群 ID。设置为不存在的集群将导致错误。您可以通过调用 [`/v2/clusters`](/reference/restful/list-clusters-v2) 端点获取集群 ID，或从 [Zilliz Cloud 控制台](/docs/on-zilliz-cloud-console) 复制集群 ID。"
                           },
                           "ja-JP": {
-                            "description": "コレクションが属する serving cluster の ID です。\n存在しない cluster を指定するとエラーになります。cluster ID は [`/v2/clusters`](/reference/restful/list-clusters-v2) エンドポイントを呼び出して取得するか、[Zilliz Cloud console](/docs/on-zilliz-cloud-console) からコピーできます。"
+                            "description": "コレクションが属する vector database の ID です。\n存在しない cluster を指定するとエラーになります。cluster ID は [`/v2/clusters`](/reference/restful/list-clusters-v2) エンドポイントを呼び出して取得するか、[Zilliz Cloud console](/docs/on-zilliz-cloud-console) からコピーできます。"
                           }
                         },
                         "x-admonition": [
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to serving clusters on Zilliz Cloud.",
+                            "content": "This applies only to vector databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
@@ -96,7 +96,7 @@
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の serving cluster にのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の vector database にのみ適用されます。"
                               }
                             }
                           }
@@ -201,7 +201,7 @@
                     }
                   },
                   {
-                    "x-tab-label": "Volume (On-demand)",
+                    "x-tab-label": "Volume (Vector Lakebase)",
                     "x-include-target": [
                       "zilliz"
                     ],
@@ -223,15 +223,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Vector Lakebase clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase 集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Vector Lakebase cluster およびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -254,15 +254,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Vector Lakebase clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase 集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Vector Lakebase cluster およびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -372,21 +372,21 @@
                     "properties": {
                       "clusterId": {
                         "type": "string",
-                        "description": "The ID of the serving cluster to which the collection belongs.\nSetting this to a non-existing cluster results in an error. You can get the cluster ID by calling the [`/v2/clusters`](/reference/restful/list-clusters-v2) endpoint, or copy the cluster ID from the [Zilliz Cloud console](/docs/on-zilliz-cloud-console).",
+                        "description": "The ID of the vector database to which the collection belongs.\nSetting this to a non-existing cluster results in an error. You can get the cluster ID by calling the [`/v2/clusters`](/reference/restful/list-clusters-v2) endpoint, or copy the cluster ID from the [Zilliz Cloud console](/docs/on-zilliz-cloud-console).",
                         "example": "inxx-xxxxxxxxxxxxxxxx",
                         "x-i18n": {
                           "zh-CN": {
                             "description": "Collection 所属的服务集群 ID。设置为不存在的服务集群将导致错误。您可以通过调用 [`/v2/clusters`](/reference/restful/list-clusters-v2) 端点获取集群 ID，或从 [Zilliz Cloud 控制台](/docs/on-zilliz-cloud-console) 复制集群 ID。"
                           },
                           "ja-JP": {
-                            "description": "コレクションが属する serving cluster の ID です。\n存在しない cluster を指定するとエラーになります。cluster ID は [`/v2/clusters`](/reference/restful/list-clusters-v2) エンドポイントを呼び出して取得するか、[Zilliz Cloud console](/docs/on-zilliz-cloud-console) からコピーできます。"
+                            "description": "コレクションが属する vector database の ID です。\n存在しない cluster を指定するとエラーになります。cluster ID は [`/v2/clusters`](/reference/restful/list-clusters-v2) エンドポイントを呼び出して取得するか、[Zilliz Cloud console](/docs/on-zilliz-cloud-console) からコピーできます。"
                           }
                         },
                         "x-admonition": [
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to serving clusters on Zilliz Cloud.",
+                            "content": "This applies only to vector databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
@@ -394,7 +394,7 @@
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の serving cluster にのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の vector database にのみ適用されます。"
                               }
                             }
                           }
@@ -571,7 +571,7 @@
                     }
                   },
                   {
-                    "x-tab-label": "External storage (On-demand)",
+                    "x-tab-label": "External storage (Vector Lakebase)",
                     "type": "object",
                     "properties": {
                       "projectId": {
@@ -590,15 +590,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Vector Lakebase clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase 集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Vector Lakebase cluster およびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -621,15 +621,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Vector Lakebase clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase 集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Vector Lakebase cluster およびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -1465,15 +1465,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Vector Lakebase clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase 集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Vector Lakebase cluster およびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -1496,15 +1496,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Vector Lakebase clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的 Vector Lakebase 集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Vector Lakebase cluster およびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -2598,7 +2598,7 @@
                 "x-deprecated-since": null,
                 "oneOf": [
                   {
-                    "x-tab-label": "Serving Cluster",
+                    "x-tab-label": "Vector Database",
                     "x-include-target": [
                       "zilliz"
                     ],
@@ -2644,7 +2644,7 @@
                     }
                   },
                   {
-                    "x-tab-label": "On-Demand Compute",
+                    "x-tab-label": "Vector Lakebase",
                     "x-include-target": [
                       "zilliz"
                     ],
@@ -2763,7 +2763,7 @@
                   }
                 },
                 "2": {
-                  "summary": "serving cluster",
+                  "summary": "vector database",
                   "x-include-target": [
                     "zilliz"
                   ],
@@ -2773,7 +2773,7 @@
                   }
                 },
                 "3": {
-                  "summary": "on-demand compute",
+                  "summary": "Vector Lakebase",
                   "x-include-target": [
                     "zilliz"
                   ],
@@ -2784,7 +2784,7 @@
                   }
                 },
                 "4": {
-                  "summary": "on-demand compute",
+                  "summary": "Vector Lakebase",
                   "x-include-target": [
                     "zilliz"
                   ],
