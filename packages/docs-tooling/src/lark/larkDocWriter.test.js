@@ -1335,6 +1335,116 @@ function testDocIdForTokenResolvesCanonicalParentThroughBaseRecordFallback() {
   }
 }
 
+async function testFallbackSharedParentStillRendersFeishuChildren() {
+  const sourceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-writer-fallback-src-'));
+  // The legacy source scan reads every docSourceDir entry, so rendered output
+  // and the baseline restore must live outside it.
+  const outRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-writer-fallback-out-'));
+  try {
+    const blocks = () => ({
+      items: [
+        { block_type: 1, page: {}, children: ['text-block'] },
+        { block_id: 'text-block', block_type: 2, text: { elements: [{ text_run: { content: 'body' } }] } },
+      ],
+    });
+    fs.writeFileSync(path.join(sourceDir, 'root.json'), JSON.stringify({
+      title: 'Root', slug: 'root', node_token: 'root', has_child: true,
+      children: [{ title: 'Development', slug: 'development', node_token: 'base:tbl-dev', has_child: true }],
+    }));
+    fs.writeFileSync(path.join(sourceDir, 'base_tbl.json'), JSON.stringify({
+      title: 'Development', slug: 'development', node_token: 'base:tbl-dev', parent_node_token: 'root',
+      base_record_id: 'rec-table', base_placement_type: 'section', base_targets: [], base_status: 'Draft',
+      has_child: true,
+      children: [{ title: 'Snapshots', slug: 'snapshots', node_token: 'base:tbl-dev:rec-parent', has_child: true }],
+    }));
+    fs.writeFileSync(path.join(sourceDir, 'parent.json'), JSON.stringify({
+      title: 'Snapshots', name: 'Snapshots', slug: 'snapshots', node_token: 'base:tbl-dev:rec-parent',
+      parent_node_token: 'base:tbl-dev', has_child: true,
+      children: [
+        { title: 'Manage Snapshots (SDK)', slug: 'manage-snapshots', node_token: 'sdk-token', has_child: false },
+        { title: 'Manage Snapshots (Console)', slug: 'manage-snapshots-console', node_token: 'console-token', has_child: false },
+      ],
+      base_record_id: 'rec-parent', base_placement_type: 'canonical',
+      base_targets: ['Zilliz.SaaS'], base_status: 'Draft',
+    }));
+    for (const [file, title, slug, token, channel] of [
+      ['sdk', 'Manage Snapshots (SDK)', 'manage-snapshots', 'sdk-token', null],
+      ['console', 'Manage Snapshots (Console)', 'manage-snapshots-console', 'console-token', 'NEXT'],
+    ]) {
+      fs.writeFileSync(path.join(sourceDir, `${file}.json`), JSON.stringify({
+        title, name: title, slug, node_token: token, parent_node_token: 'base:tbl-dev:rec-parent',
+        base_record_id: `rec-${file}`, base_placement_type: 'canonical',
+        base_targets: ['Zilliz.SaaS'], base_status: 'Draft', base_channel: channel, blocks: blocks(),
+      }));
+    }
+
+    const writer = new LarkDocWriter(
+      'root', 'base:*', 'default', sourceDir, path.join(sourceDir, 'images'),
+      'zilliz.saas', true, false,
+    );
+    const bundle = {
+      outcomes: [{ status: 'fallback', record_id: 'rec-parent', baseline: { outputs: [{ path: 'content/en/guides/tutorials/development/snapshots/snapshots.md', file: 'baseline-landing' }] } }],
+      effective_active: { pages: [] },
+      preparation: { previous_snapshot: {
+        navigation_records: [{ record_id: 'rec-parent', table_id: 'tbl-dev', table_name: 'Development', placement_type: 'canonical', slug: 'snapshots', title: 'Snapshots', labels: 'Snapshots', parent_record_ids: [], order: 0 }],
+        records: [{ record_id: 'rec-parent', release_channel: 'current' }],
+      } },
+    };
+    writer.sharedBundle = { group: 'guides', bundle };
+
+    try {
+      const outputDir = path.join(outRoot, 'tutorials', 'development');
+      fs.mkdirSync(outputDir, { recursive: true });
+      // The traversal gate under test decides which docs get written; record
+      // the write_doc calls instead of exercising the markdown pipeline.
+      const written = [];
+      writer.write_doc = async options => { written.push(options); };
+      await writer.write_docs(outputDir, 'base:tbl-dev');
+
+      // The fallback parent contributes no landing of its own; its Feishu
+      // children must still be traversed and written beside the restored
+      // baseline file.
+      assert.deepEqual(written.map(options => options.page_slug), ['manage-snapshots', 'manage-snapshots-console']);
+      assert.deepEqual(written.map(options => options.page_token), ['sdk-token', 'console-token']);
+      assert.equal(written[1].page_channel, 'next');
+      assert.equal(written[0].page_channel, 'current');
+
+      const { restoreTableFallbacks } = require('./sharedPageBundle');
+      const handoff = { bundle, files: new Map([['baseline-landing', Buffer.from('---\ntoken: shared-snapshots\n---\nBaseline landing.\n')]]) };
+      const restored = restoreTableFallbacks(handoff, outRoot, 'tmp/docs-tooling/en/guides/content/en/guides/tutorials/development');
+      assert.deepEqual(restored, ['tmp/docs-tooling/en/guides/content/en/guides/tutorials/development/snapshots/snapshots.md']);
+      const landing = fs.readFileSync(path.join(outRoot, 'tmp/docs-tooling/en/guides/content/en/guides/tutorials/development/snapshots/snapshots.md'), 'utf8');
+      assert.match(landing, /token: shared-snapshots/);
+
+      const items = await writer.generate_sidebar('content/en/guides/tutorials', 'content/en/guides');
+      assert.deepEqual(items, [
+        {
+          type: 'category',
+          label: 'Development',
+          key: 'category:tutorials/development',
+          items: [
+            {
+              type: 'category',
+              label: 'Snapshots',
+              key: 'category:tutorials/development/snapshots',
+              link: { type: 'doc', id: 'tutorials/development/snapshots/snapshots' },
+              items: [
+                { type: 'doc', id: 'tutorials/development/snapshots/manage-snapshots', label: 'Manage Snapshots (SDK)', key: 'doc:tutorials/development/snapshots/manage-snapshots' },
+                { type: 'doc', id: 'tutorials/development/snapshots/manage-snapshots-console', label: 'Manage Snapshots (Console)', key: 'doc:tutorials/development/snapshots/manage-snapshots-console', customProps: { channel: 'next' } },
+              ],
+            },
+          ],
+        },
+      ]);
+    } finally {
+      writer.destroy();
+    }
+  } finally {
+    fs.rmSync(sourceDir, { recursive: true, force: true });
+    fs.rmSync(outRoot, { recursive: true, force: true });
+  }
+}
+
 function testSourceIndexSourcesAreClonedBeforeWriterMutation() {
   const sourceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-doc-writer-clone-index-'));
   fs.writeFileSync(path.join(sourceDir, 'source.json'), JSON.stringify({
@@ -1516,6 +1626,7 @@ async function run() {
   testNullAndOmittedSourceIndexKeepLegacyFilesystemLookupSemantics();
   testDocIdForTokenResolvesCanonicalParentThroughBaseRecordFallback();
   testFallbackWithoutPreviousNavigationRecordNamesBaseRecord();
+  await testFallbackSharedParentStillRendersFeishuChildren();
   await testBaseTablesRetriesPrematureClose();
   await testBaseRecordsRetriesDataNotReadyResponse();
   console.log('larkDocWriter tests passed');
