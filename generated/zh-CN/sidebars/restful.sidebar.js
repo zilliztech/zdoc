@@ -400,25 +400,6 @@ module.exports = [
           },
           {
             "type": "category",
-            "label": "On-Demand Compute (V2)",
-            "key": "category:v2/control-plane-v2/on-demand-compute-v2",
-            "items": [
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-compute-v2/enable-on-demand-compute-v2",
-                "label": "启用按需计算 (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-compute-v2/enable-on-demand-compute-v2"
-              },
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-compute-v2/describe-on-demand-compute-v2",
-                "label": "查看按需计算状态 (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-compute-v2/describe-on-demand-compute-v2"
-              }
-            ]
-          },
-          {
-            "type": "category",
             "label": "Global Clusters (V2)",
             "key": "category:v2/control-plane-v2/global-clusters-v2",
             "items": [
@@ -597,43 +578,6 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/batch-job-v2/create-backfill-precheck-job-v2",
                 "label": "创建回填预检任务 (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/batch-job-v2/create-backfill-precheck-job-v2"
-              }
-            ]
-          },
-          {
-            "type": "category",
-            "label": "On-Demand Cluster Operations (V2)",
-            "key": "category:v2/control-plane-v2/on-demand-cluster-operations-v2",
-            "items": [
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/create-on-demand-cluster-v2",
-                "label": "创建按需集群 (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/create-on-demand-cluster-v2"
-              },
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/list-on-demand-clusters-v2",
-                "label": "查看按需集群列表 (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/list-on-demand-clusters-v2"
-              },
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/delete-on-demand-cluster-v2",
-                "label": "删除按需集群 (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/delete-on-demand-cluster-v2"
-              },
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/describe-on-demand-cluster-v2",
-                "label": "查看按需集群详情 (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/describe-on-demand-cluster-v2"
-              },
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/update-on-demand-cluster-v2",
-                "label": "更新按需集群 (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/update-on-demand-cluster-v2"
               }
             ]
           },
@@ -1343,6 +1287,62 @@ module.exports = [
                 "id": "api/restful/restful/v2/data-plane/privilege-group-operations-v2/remove-privileges-from-group-v2",
                 "label": "从权限组移除权限 (V2)",
                 "key": "doc:api/restful/restful/v2/data-plane/privilege-group-operations-v2/remove-privileges-from-group-v2"
+              }
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Vector Lakebase (V2)",
+            "key": "category:v2/data-plane-v2/vector-lakebase-v2",
+            "items": [
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-v2/enable-vector-lakebase-v2",
+                "label": "启用 Vector Lakebase (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-v2/enable-vector-lakebase-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-v2/describe-compute-cluster-in-vector-lakebase-status-v2",
+                "label": "查看 Vector Lakebase 状态 (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-v2/describe-compute-cluster-in-vector-lakebase-status-v2"
+              }
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Vector Lakebase Operations (V2)",
+            "key": "category:v2/data-plane-v2/vector-lakebase-operations-v2",
+            "items": [
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/create-compute-cluster-in-vector-lakebase-v2",
+                "label": "在 Vector Lakebase 中创建 Compute Cluster (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/create-compute-cluster-in-vector-lakebase-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/list-compute-clusters-in-vector-lakebase-v2",
+                "label": "查看 Vector Lakebase 中的 Compute Cluster 列表 (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/list-compute-clusters-in-vector-lakebase-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/delete-compute-cluster-in-vector-lakebase-v2",
+                "label": "删除 Vector Lakebase 中的 Compute Cluster (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/delete-compute-cluster-in-vector-lakebase-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/describe-compute-cluster-in-vector-lakebase-v2",
+                "label": "查看 Vector Lakebase 中的 Compute Cluster 详情 (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/describe-compute-cluster-in-vector-lakebase-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/update-compute-cluster-in-vector-lakebase-v2",
+                "label": "更新 Vector Lakebase 中的 Compute Cluster (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/update-compute-cluster-in-vector-lakebase-v2"
               }
             ]
           },
