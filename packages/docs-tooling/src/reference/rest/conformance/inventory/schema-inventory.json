@@ -26,7 +26,7 @@
   "22-cluster-operations-v2.json": "96d0d9d11cef",
   "23-cloud-migration-v2.json": "b5bb01e8bf7c",
   "24-backup-and-restore-v2.json": "ff9aebb65bc1",
-  "25-metrics-and-alerts-v2.json": "8291ec548711",
+  "25-metrics-and-alerts-v2.json": "6be8270e9f1f",
   "26-cloud-job-v2.json": "ced1a80f1f94",
   "27-invoices-v2.json": "e6d0377f311f",
   "28-usage-v2.json": "846526bc2445",
@@ -37,7 +37,7 @@
   "33-on-demand-cluster-operations-v2.json": "075f13ca6cfc",
   "34-cloud-access-control-operations-v2.json": "67329dd655c7",
   "35-cloud-api-key-operations-v2.json": "3b79107fdc4e",
-  "36-private-endpoint-operations-v2.json": "4397375081f7",
+  "36-private-endpoint-operations-v2.json": "9152d680e987",
   "37-file-resource-operations-v2.json": "5b866390ddf0",
   "38-snapshot-operations-v2.json": "077c94dfdc8d"
  },
@@ -36923,6 +36923,12 @@
            "ON_DEMAND_QUERY_READY_COUNT",
            "ON_DEMAND_QUERY_READY_DURATION_P50",
            "ON_DEMAND_QUERY_READY_DURATION_P95",
+           "ON_DEMAND_ENSURE_QN_START_DURATION_P50",
+           "ON_DEMAND_ENSURE_QN_START_DURATION_P95",
+           "ON_DEMAND_ENSURE_LOAD_COLLECTION_DURATION_P50",
+           "ON_DEMAND_ENSURE_LOAD_COLLECTION_DURATION_P95",
+           "ON_DEMAND_ENSURE_CHANNELS_READY_DURATION_P50",
+           "ON_DEMAND_ENSURE_CHANNELS_READY_DURATION_P95",
            "ON_DEMAND_CONFIGURED_CU_SIZE",
            "ON_DEMAND_REQUEST_QPS",
            "ON_DEMAND_REQUEST_QPM",
@@ -49800,7 +49806,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -49848,19 +49855,22 @@
            "name": "currentPage",
            "in": "body",
            "type": "integer",
-           "required": false
+           "required": false,
+           "format": "int32"
           },
           {
            "name": "pageSize",
            "in": "body",
            "type": "integer",
-           "required": false
+           "required": false,
+           "format": "int32"
           },
           {
            "name": "count",
            "in": "body",
            "type": "integer",
-           "required": false
+           "required": false,
+           "format": "int32"
           }
          ]
         }
@@ -49992,7 +50002,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -50058,19 +50069,22 @@
            "name": "currentPage",
            "in": "body",
            "type": "integer",
-           "required": false
+           "required": false,
+           "format": "int32"
           },
           {
            "name": "pageSize",
            "in": "body",
            "type": "integer",
-           "required": false
+           "required": false,
+           "format": "int32"
           },
           {
            "name": "count",
            "in": "body",
            "type": "integer",
-           "required": false
+           "required": false,
+           "format": "int32"
           }
          ]
         }
@@ -50223,7 +50237,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -50361,7 +50376,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -50496,7 +50512,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",

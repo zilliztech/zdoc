@@ -601,6 +601,16 @@
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
+      "opKey": "get /v2/invoices/{INVOICE_ID}/downloadPdf",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "38f108d5ae96fbacf2172be09f9e7e950ab2bb0a",
+      "firstSeenAt": "2026-11-30",
+      "classification": "deferred",
+      "reason": "New operation get /v2/invoices/{INVOICE_ID}/downloadPdf absent from fragments; needs human placement/documentation decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-11-30"
+    },
+    {
       "opKey": "get /v2/jobs",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
@@ -760,6 +770,16 @@
       "decidedAt": "2026-11-21"
     },
     {
+      "opKey": "patch /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "38f108d5ae96fbacf2172be09f9e7e950ab2bb0a",
+      "firstSeenAt": "2026-11-30",
+      "classification": "deferred",
+      "reason": "New operation patch /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId} absent from fragments; needs human placement/documentation decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-11-30"
+    },
+    {
       "opKey": "patch /v2/serviceAccounts/{serviceAccountId}/roles",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
@@ -877,6 +897,16 @@
       "reason": "New upstream operation post /v2/clusters absent from fragments; operation-level placement deferred to a separate stage.",
       "owner": "rest-decision-stage",
       "decidedAt": "2026-11-24"
+    },
+    {
+      "opKey": "post /v2/clusters/createVectorLake",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "38f108d5ae96fbacf2172be09f9e7e950ab2bb0a",
+      "firstSeenAt": "2026-11-30",
+      "classification": "deferred",
+      "reason": "New operation post /v2/clusters/createVectorLake absent from fragments; needs human placement/documentation decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-11-30"
     },
     {
       "opKey": "post /v2/clusters/onDemandClusters/{CLUSTER_ID}/modifyProperties",
@@ -1093,6 +1123,26 @@
       "fragment": "11-import-operations-v2.json"
     },
     {
+      "opKey": "post /v2/volumes/apply",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "38f108d5ae96fbacf2172be09f9e7e950ab2bb0a",
+      "firstSeenAt": "2026-11-30",
+      "classification": "deferred",
+      "reason": "New operation post /v2/volumes/apply absent from fragments; needs human placement/documentation decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-11-30"
+    },
+    {
+      "opKey": "post /v2/volumes/presignRead",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "38f108d5ae96fbacf2172be09f9e7e950ab2bb0a",
+      "firstSeenAt": "2026-11-30",
+      "classification": "deferred",
+      "reason": "New operation post /v2/volumes/presignRead absent from fragments; needs human placement/documentation decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-11-30"
+    },
+    {
       "opKey": "put /v2/api-keys/{apiKeyId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
@@ -1135,6 +1185,16 @@
       "owner": "rest-upstream-bootstrap",
       "decidedAt": "2026-10-28",
       "fragment": "34-cloud-access-control-operations-v2.json"
+    },
+    {
+      "opKey": "put /v2/serviceAccounts/{serviceAccountId}/access",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "38f108d5ae96fbacf2172be09f9e7e950ab2bb0a",
+      "firstSeenAt": "2026-11-30",
+      "classification": "deferred",
+      "reason": "New operation put /v2/serviceAccounts/{serviceAccountId}/access absent from fragments; needs human placement/documentation decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-11-30"
     }
   ]
 }
