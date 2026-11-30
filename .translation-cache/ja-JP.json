@@ -7446,9 +7446,9 @@
       "translatedAt": "2026-10-25T13:03:00.792Z"
     },
     "content/en/reference/api/python/python/MilvusClient/MilvusClient-Client/Client-AsyncMilvusClient.md": {
-      "sourceHash": "38cc8725341209a695d8c7965d02407ecfd732bcb62977e614014a350d97503d",
+      "sourceHash": "0e28fca0a6bde2d916cb0c1850643c8add74ba7cdb07653525d945762cc34465",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/MilvusClient-Client/Client-AsyncMilvusClient.md",
-      "translatedAt": "2026-10-25T13:03:00.792Z"
+      "translatedAt": "2026-11-30T20:41:26.822Z"
     },
     "content/en/reference/api/python/python/MilvusClient/MilvusClient-Client/Client-MilvusClient.md": {
       "sourceHash": "be9e67826311e0af13f87a75e08f3a451445058cce56e2a528df6edcd6d66275",
