@@ -2941,9 +2941,9 @@
       "translatedAt": "2026-11-09T13:57:51.180Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md": {
-      "sourceHash": "13d1323bb85342a41b9683a1ff9a8353b2cbcbac7dde4189b0b825052f7477c8",
+      "sourceHash": "86119e2a78bd68c21e4e3333493e7210a89be9cb21743f83b5c7d5627abaea7b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-      "translatedAt": "2026-11-30T16:28:01.715Z"
+      "translatedAt": "2026-11-30T17:47:58.214Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md": {
       "sourceHash": "d602efe89866a8a0459b4a495d080e809da6dd907232672ee71fee96e08dc4d2",
@@ -2951,9 +2951,9 @@
       "translatedAt": "2026-11-30T16:28:01.715Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md": {
-      "sourceHash": "33d0832d253680af7f595db98c1bffc9e7a1abd1c1559ef316e498f7843e77dd",
+      "sourceHash": "245ba6d30743168a7637a1659e985c5bb44d6beae80279e6f64099673f26054c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
-      "translatedAt": "2026-11-30T16:28:01.715Z"
+      "translatedAt": "2026-11-30T17:47:58.214Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md": {
       "sourceHash": "524797705ff39915c7021ccf4917ce0340bfb3620eb6c1412cbb980d07af50a9",
