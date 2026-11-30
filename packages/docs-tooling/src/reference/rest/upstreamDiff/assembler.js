@@ -373,6 +373,7 @@ function buildReports() {
         descriptionDrift: [],
         deletions: [],
         crossTrackDeletions: [],
+        crossTrackRequiredArrays: [],
         unplaced: [],
         pendingConfirmation: [],
         unresolvableSubtrees: [],
@@ -543,6 +544,23 @@ function assembleChangeSet({diffDocument, decisions, fragmentLoader, branchPlan 
             }
             entries.push(...additionEntries({entry, targets: [null], fragmentDocument: loader(entry.fragment), reports}))
             continue
+        }
+
+        // Cross-track required-array scoping (2026-11-30, adjudication of the
+        // milvus-data-plane import/list loop): the required-array tripwire
+        // demands a human call, but an operation the ledger attributes to
+        // another source is not this lane's to confirm — the [zilliz]-scoped
+        // scenario branches carry those requireds and the owning lane has
+        // standing over them (#1409 extension; the 2026-11-30 adjudication
+        // keeps the clusterId requirement as intentional cloud-side content).
+        // Without a ledger attribution the entry falls through to the stance
+        // lanes unchanged.
+        if (change.kind === 'required-array-missing-upstream') {
+            const ledgerSource = crossTrackLedgerSource(diffDocument.source, ledger, entry.opKey)
+            if (ledgerSource) {
+                reports.crossTrackRequiredArrays.push({id: entry.id, opKey: entry.opKey, scope: entry.scope, ledgerSource})
+                continue
+            }
         }
 
         // STANCE lanes: everything left needs an explicit decision to act.

@@ -241,6 +241,16 @@ only reclassify ledger entries in their own master PR (the
 `rest-upstream-ledger-bootstrap` merge above); they have no fragment effect
 and do not belong inside the refresh commit.
 
+An empty change set is a legal round (2026-11-30): when every diff entry is
+accounted for by ledger attribution, cross-track reports, or skipped stances,
+the assembler emits zero entries, apply passes, and the run lands a
+lock-only pin bump ("verified at HEAD, nothing adoptable") that opens a
+refresh PR with the full report body — check the unaddressed-diff list and
+the cross-track sections before merging it. Merging quiets the drift
+watchdog; the dispatcher then reports `no-drift` until upstream moves again.
+A schema-invalid change set still rejects the whole run — legality is about
+the entry count, not about skipping validation.
+
 Settled field-level semantic facts ("what the upstream IS") go into
 `packages/docs-tooling/src/reference/rest/meta/upstream/adjudications.json`
 (append-only, reviewed PR, `(source, opKey, scope, branch, fieldPath)`
