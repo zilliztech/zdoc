@@ -8,7 +8,7 @@ This feature is available only with the Enterprise plan or higher.
 
 <div class="alert note">
 
-This page is for databases in serving clusters. For project-level databases queried with Lake-Search, see [Databases in Lake-Search](on-demand-database.md). For a comparison of database models, see [Database Explained](database-concept.md).
+This page is for databases in serving clusters. For project-level databases queried with Lake-Search, see [Databases in Lake-Search](lake-search-database.md). For a comparison of database models, see [Database Explained](database-concept.md).
 
 </div>
 
