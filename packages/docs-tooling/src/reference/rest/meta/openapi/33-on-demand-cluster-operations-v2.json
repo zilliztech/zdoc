@@ -1,20 +1,20 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Vector Lakebase Operations (V2)",
+    "title": "Lake-Search Operations (V2)",
     "description": "",
     "version": "1.0.0"
   },
   "servers": [],
   "tags": [
     {
-      "name": "Vector Lakebase Operations (V2)",
+      "name": "Lake-Search Operations (V2)",
       "x-include-target": [
         "zilliz"
       ],
       "x-i18n": {
         "zh-CN": {
-          "name": "Vector Lakebase Operations (V2)"
+          "name": "Lake-Search Operations (V2)"
         }
       }
     }
@@ -22,22 +22,22 @@
   "paths": {
     "/v2/clusters/createOnDemandCluster": {
       "post": {
-        "summary": "Create Compute Cluster in Vector Lakebase",
+        "summary": "Create Lake-Search Cluster",
         "deprecated": false,
-        "description": "Create a Compute Cluster in Vector Lakebase.",
+        "description": "Create a Lake-Search Cluster.",
         "x-i18n": {
           "zh-CN": {
-            "summary": "在 Vector Lakebase 中创建 Compute Cluster",
-            "description": "在 Vector Lakebase 中创建 Compute Cluster。"
+            "summary": "创建湖检索型集群",
+            "description": "创建湖检索型集群。"
           },
           "ja-JP": {
-            "summary": "Vector Lakebase Compute Clusterの作成",
-            "description": "Vector LakebaseでCompute Clusterを作成します。"
+            "summary": "Lake-Search クラスタの作成",
+            "description": "Lake-Searchでクラスタを作成します。"
           }
         },
         "x-beta": "PUBLIC",
         "tags": [
-          "Vector Lakebase Operations (V2)"
+          "Lake-Search Operations (V2)"
         ],
         "parameters": [
           {
@@ -119,16 +119,16 @@
                   },
                   "description": {
                     "type": "string",
-                    "description": "Description of the Compute Cluster.",
+                    "description": "Description of the Lake-Search cluster.",
                     "maxLength": 255,
                     "minLength": 0,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "Compute Cluster 描述。",
+                        "description": "集群描述。",
                         "example": "Ad hoc analytics query cluster"
                       },
                       "ja-JP": {
-                        "description": "Compute Clusterの説明。"
+                        "description": "クラスタの説明。"
                       }
                     },
                     "example": "Ad hoc analytics query cluster"
@@ -278,13 +278,13 @@
                   "cuSize",
                   "clusterName"
                 ],
-                "description": "Request payload for creating a Compute Cluster. `projectId`, `regionId`, and `cuSize` are required.",
+                "description": "Request payload for creating a Lake-Search cluster. `projectId`, `regionId`, and `cuSize` are required.",
                 "x-i18n": {
                   "zh-CN": {
                     "description": "用于创建按需 Cluster 的请求载荷。`projectId`、`regionId` 和 `cuSize` 为必填项。"
                   },
                   "ja-JP": {
-                    "description": "Vector Lakebase Compute Cluster を作成するためのリクエストペイロードです。`projectId`、`regionId`、`cuSize` は必須です。"
+                    "description": "Lake-Search クラスタを作成するためのリクエストペイロードです。`projectId`、`regionId`、`cuSize` は必須です。"
                   }
                 }
               },
@@ -441,13 +441,13 @@
                       }
                     }
                   ],
-                  "description": "Response body returned after the Compute Cluster creation request is processed.",
+                  "description": "Response body returned after the Lake-Search cluster creation request is processed.",
                   "x-i18n": {
                     "zh-CN": {
                       "description": "处理按需 Cluster 创建请求后返回的响应体。"
                     },
                     "ja-JP": {
-                      "description": "Vector Lakebase Compute Cluster の作成リクエストが処理された後に返されるレスポンスボディです。"
+                      "description": "Lake-Search クラスタの作成リクエストが処理された後に返されるレスポンスボディです。"
                     }
                   }
                 },
@@ -460,7 +460,7 @@
                       "code": 0,
                       "data": {
                         "clusterId": "inxx-xxxxxxxxxxxxxxx",
-                        "prompt": "Successfully submitted. The Compute Cluster is being created. Use the Describe Compute Cluster in Vector Lakebase API to check its creation progress and status. Once the Compute Cluster status is RUNNING, use your API key to access the Compute Cluster."
+                        "prompt": "Successfully submitted. The Lake-Search cluster is being created. Use the Describe Lake-Search Cluster API to check its creation progress and status. Once the cluster status is RUNNING, use your API key to access the cluster."
                       }
                     }
                   },
@@ -472,7 +472,7 @@
                       "code": 0,
                       "data": {
                         "clusterId": "inxx-xxxxxxxxxxxxxxx",
-                        "prompt": "已成功提交，Compute Cluster 正在创建中。您可以使用 Describe Compute Cluster in Vector Lakebase API 查看创建进度和 Compute Cluster 状态。Compute Cluster 状态为 RUNNING 后，使用 API 密钥访问 Compute Cluster。"
+                        "prompt": "已成功提交，湖检索型集群正在创建中。您可以使用 Describe Lake-Search Cluster API 查看创建进度和集群状态。集群状态为 RUNNING 后，使用 API 密钥访问集群。"
                       }
                     }
                   },
@@ -493,21 +493,21 @@
     },
     "/v2/clusters/onDemandClusters": {
       "get": {
-        "summary": "List Compute Clusters in Vector Lakebase",
+        "summary": "List Lake-Search Clusters",
         "deprecated": false,
-        "description": "List all Compute Clusters in Vector Lakebase.",
+        "description": "List all Lake-Search Clusters.",
         "x-i18n": {
           "zh-CN": {
-            "summary": "查看 Vector Lakebase 中的 Compute Cluster 列表",
-            "description": "列出 Vector Lakebase 中的所有 Compute Cluster。"
+            "summary": "查看湖检索型集群列表",
+            "description": "列出湖检索型中的所有集群。"
           },
           "ja-JP": {
-            "summary": "Vector Lakebase Compute Clusterの一覧表示",
-            "description": "Vector Lakebase内のすべてのCompute Clusterを一覧表示します。"
+            "summary": "Lake-Search クラスタの一覧表示",
+            "description": "Lake-Search内のすべてのクラスタを一覧表示します。"
           }
         },
         "tags": [
-          "Vector Lakebase Operations (V2)"
+          "Lake-Search Operations (V2)"
         ],
         "x-beta": "PUBLIC",
         "parameters": [
@@ -584,7 +584,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Returns a list of Compute Clusters.",
+            "description": "Returns a list of Lake-Search clusters.",
             "content": {
               "application/json": {
                 "schema": {
@@ -605,14 +605,14 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "Response payload containing the Compute Cluster records returned by the listing operation.",
+                      "description": "Response payload containing the Lake-Search cluster records returned by the listing operation.",
                       "properties": {
                         "onDemandClusters": {
                           "type": "array",
-                          "description": "List of Compute Clusters.",
+                          "description": "List of Lake-Search clusters.",
                           "items": {
                             "type": "object",
-                            "description": "A Compute Cluster.",
+                            "description": "A Lake-Search cluster.",
                             "properties": {
                               "clusterId": {
                                 "type": "string",
@@ -641,13 +641,13 @@
                               },
                               "description": {
                                 "type": "string",
-                                "description": "Description of the Compute Cluster.",
+                                "description": "Description of the Lake-Search cluster.",
                                 "x-i18n": {
                                   "zh-CN": {
-                                    "description": "Compute Cluster 描述。"
+                                    "description": "集群描述。"
                                   },
                                   "ja-JP": {
-                                    "description": "Compute Clusterの説明。"
+                                    "description": "クラスタの説明。"
                                   }
                                 }
                               },
@@ -714,13 +714,13 @@
                               },
                               "endpoint": {
                                 "type": "string",
-                                "description": "Cluster public endpoint. For a Compute Cluster, the endpoint is a Vector Lakebase endpoint, which is shared among all Compute Clusters in the project. Use that with the target cluster ID for searches and queries.",
+                                "description": "Cluster public endpoint. For a Lake-Search cluster, the endpoint is a Lake-Search endpoint, which is shared among all clusters in the project. Use that with the target cluster ID for searches and queries.",
                                 "x-i18n": {
                                   "zh-CN": {
-                                    "description": "访问 Compute Cluster 时使用的公共端点。注意对于 Vector Lakebase 来说，该端点是一个项目级别的 Vector Lakebase 端点，项目中的所有 Compute Cluster 共享该端点。在进行搜索和查询时，请和集群 ID 共同使用。"
+                                    "description": "访问集群时使用的公共端点。注意对于湖检索型来说，该端点是一个项目级别的湖检索型端点，项目中的所有集群共享该端点。在进行搜索和查询时，请和集群 ID 共同使用。"
                                   },
                                   "ja-JP": {
-                                    "description": "Compute Clusterの public endpoint。Vector Lakebase Compute Clusterの場合、この endpoint はVector Lakebaseコンピュート endpoint であり、プロジェクト内のすべてのCompute Cluster間で共有されます。検索やクエリでは、ターゲットのクラスター ID とともにこの endpoint を使用します。"
+                                    "description": "クラスタの public endpoint。Lake-Search クラスタの場合、この endpoint はLake-Search endpoint であり、プロジェクト内のすべてのクラスタ間で共有されます。検索やクエリでは、ターゲットのクラスター ID とともにこの endpoint を使用します。"
                                   }
                                 },
                                 "example": "https://proj-xxxxxxxxxxxxxxx.aws-us-west-2.zillizcloud.com"
@@ -921,32 +921,32 @@
                             },
                             "x-i18n": {
                               "zh-CN": {
-                                "description": "一个 Compute Cluster。"
+                                "description": "一个集群。"
                               },
                               "ja-JP": {
-                                "description": "Compute Cluster。"
+                                "description": "集群。"
                               }
                             }
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "Compute Cluster 列表。"
+                              "description": "集群列表。"
                             },
                             "ja-JP": {
-                              "description": "Compute Clusterの一覧。"
+                              "description": "クラスタの一覧。"
                             }
                           }
                         },
                         "count": {
                           "type": "integer",
                           "format": "int32",
-                          "description": "The total number of Compute Clusters.",
+                          "description": "The total number of Lake-Search clusters.",
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "Compute Cluster 总数。"
+                              "description": "集群总数。"
                             },
                             "ja-JP": {
-                              "description": "Compute Clusterの合計数。"
+                              "description": "クラスタの合計数。"
                             }
                           }
                         }
@@ -956,18 +956,18 @@
                           "description": "响应载荷，包含列表操作返回的按需 Cluster 记录。"
                         },
                         "ja-JP": {
-                          "description": "一覧取得操作で返されるVector Lakebase Compute Cluster のレコードを含むレスポンスペイロードです。"
+                          "description": "一覧取得操作で返されるLake-Search クラスタのレコードを含むレスポンスペイロードです。"
                         }
                       }
                     }
                   },
-                  "description": "Response body for the Compute Cluster listing, with the returned records carried in `data`.",
+                  "description": "Response body for the Lake-Search cluster listing, with the returned records carried in `data`.",
                   "x-i18n": {
                     "zh-CN": {
                       "description": "按需 Cluster 列表的响应体，返回的记录包含在 `data` 中。"
                     },
                     "ja-JP": {
-                      "description": "Vector Lakebase Compute Cluster 一覧のレスポンスボディで、返されるレコードは `data` に含まれます。"
+                      "description": "Lake-Search クラスタ一覧のレスポンスボディで、返されるレコードは `data` に含まれます。"
                     }
                   }
                 },
@@ -992,7 +992,7 @@
                             "createdBy": "john.doe@zilliz.com",
                             "createTime": "2024-04-21T10:15:15Z",
                             "autoSuspend": 60,
-                            "description": "A Compute Cluster for vector search workloads."
+                            "description": "A Lake-Search cluster for vector search workloads."
                           },
                           {
                             "projectId": "proj-xxxxxxxxxxxxxxx",
@@ -1006,7 +1006,7 @@
                             "createdBy": "john.doe@zilliz.com",
                             "createTime": "2024-04-21T10:15:16Z",
                             "autoSuspend": 60,
-                            "description": "A Compute Cluster for vector search workloads."
+                            "description": "A Lake-Search cluster for vector search workloads."
                           }
                         ]
                       }
@@ -1064,7 +1064,7 @@
             },
             "x-i18n": {
               "ja-JP": {
-                "description": "Vector Lakebase Compute Clusterの一覧を返します。"
+                "description": "Lake-Search クラスタの一覧を返します。"
               }
             }
           }
@@ -1073,21 +1073,21 @@
     },
     "/v2/clusters/onDemandClusters/{CLUSTER_ID}": {
       "delete": {
-        "summary": "Delete Compute Cluster in Vector Lakebase",
+        "summary": "Delete Lake-Search Cluster",
         "deprecated": false,
-        "description": "Delete a Compute Cluster in Vector Lakebase.",
+        "description": "Delete a Lake-Search Cluster.",
         "x-i18n": {
           "zh-CN": {
-            "summary": "删除 Vector Lakebase 中的 Compute Cluster",
-            "description": "删除 Vector Lakebase 中的 Compute Cluster。"
+            "summary": "删除湖检索型集群",
+            "description": "删除湖检索型集群。"
           },
           "ja-JP": {
-            "summary": "Vector Lakebase Compute Clusterの削除",
-            "description": "Vector Lakebase内のCompute Clusterを削除します。"
+            "summary": "Lake-Search クラスタの削除",
+            "description": "Lake-Search内のクラスタを削除します。"
           }
         },
         "tags": [
-          "Vector Lakebase Operations (V2)"
+          "Lake-Search Operations (V2)"
         ],
         "x-beta": "PUBLIC",
         "parameters": [
@@ -1267,13 +1267,13 @@
                       }
                     }
                   ],
-                  "description": "Response body returned after the Compute Cluster deletion request is processed.",
+                  "description": "Response body returned after the Lake-Search cluster deletion request is processed.",
                   "x-i18n": {
                     "zh-CN": {
                       "description": "处理按需 Cluster 删除请求后返回的响应体。"
                     },
                     "ja-JP": {
-                      "description": "Vector Lakebase Compute Cluster の削除リクエストが処理された後に返されるレスポンスボディです。"
+                      "description": "Lake-Search クラスタの削除リクエストが処理された後に返されるレスポンスボディです。"
                     }
                   }
                 },
@@ -1305,21 +1305,21 @@
         "security": []
       },
       "get": {
-        "summary": "Describe Compute Cluster in Vector Lakebase",
+        "summary": "Describe Lake-Search Cluster",
         "deprecated": false,
-        "description": "Describe the details of a specific Compute Cluster in Vector Lakebase.",
+        "description": "Describe the details of a specific Lake-Search Cluster.",
         "x-i18n": {
           "zh-CN": {
-            "summary": "查看 Vector Lakebase 中的 Compute Cluster 详情",
-            "description": "查看 Vector Lakebase 中指定 Compute Cluster 的详细情况。"
+            "summary": "查看湖检索型集群详情",
+            "description": "查看湖检索型中指定集群的详细情况。"
           },
           "ja-JP": {
-            "summary": "Vector Lakebase Compute Clusterの説明",
-            "description": "Vector Lakebase内の特定のCompute Clusterの詳細を説明します。"
+            "summary": "Lake-Search クラスタの説明",
+            "description": "Lake-Search内の特定のクラスタの詳細を説明します。"
           }
         },
         "tags": [
-          "Vector Lakebase Operations (V2)"
+          "Lake-Search Operations (V2)"
         ],
         "x-beta": "PUBLIC",
         "parameters": [
@@ -1377,13 +1377,13 @@
         ],
         "responses": {
           "200": {
-            "description": "Returns the details of a specific Compute Cluster.",
+            "description": "Returns the details of a specific Lake-Search cluster.",
             "x-i18n": {
               "zh-CN": {
-                "description": "返回指定 Vector Lakebase 的详细情况。"
+                "description": "返回指定湖检索型集群的详细情况。"
               },
               "ja-JP": {
-                "description": "特定のCompute Clusterの詳細を返します。"
+                "description": "特定のクラスタの詳細を返します。"
               }
             },
             "content": {
@@ -1717,13 +1717,13 @@
                       }
                     }
                   },
-                  "description": "Response body describing a single Compute Cluster.",
+                  "description": "Response body describing a single Lake-Search cluster.",
                   "x-i18n": {
                     "zh-CN": {
                       "description": "描述单个按需 Cluster 的响应体。"
                     },
                     "ja-JP": {
-                      "description": "単一のVector Lakebase Compute Cluster を表すレスポンスボディです。"
+                      "description": "単一のLake-Search クラスタを表すレスポンスボディです。"
                     }
                   }
                 },
@@ -1782,27 +1782,27 @@
         }
       },
       "patch": {
-        "summary": "Update Compute Cluster in Vector Lakebase",
+        "summary": "Update Lake-Search Cluster",
         "deprecated": false,
-        "description": "Update the name, description, or auto-suspend idle window of a Compute Cluster in Vector Lakebase.",
+        "description": "Update the name, description, or auto-suspend idle window of a Lake-Search Cluster.",
         "x-i18n": {
           "zh-CN": {
-            "summary": "更新 Vector Lakebase 中的 Compute Cluster",
-            "description": "更新 Vector Lakebase 中 Compute Cluster 的名称、描述或自动挂起空闲时间。"
+            "summary": "更新湖检索型集群",
+            "description": "更新湖检索型集群的名称、描述或自动挂起空闲时间。"
           },
           "ja-JP": {
-            "summary": "Vector Lakebase Compute Clusterの更新",
-            "description": "Vector Lakebase内のCompute Clusterの名前、説明、または自動一時停止のアイドルウィンドウを更新します。"
+            "summary": "Lake-Search クラスタの更新",
+            "description": "Lake-Search内のクラスタの名前、説明、または自動一時停止のアイドルウィンドウを更新します。"
           }
         },
         "tags": [
-          "Vector Lakebase Operations (V2)"
+          "Lake-Search Operations (V2)"
         ],
         "parameters": [
           {
             "name": "CLUSTER_ID",
             "in": "path",
-            "description": "The ID of the Compute Cluster to update.",
+            "description": "The ID of the Lake-Search cluster to update.",
             "required": true,
             "example": "inxx-xxxxxxxxxxxxxxx",
             "schema": {
@@ -1813,7 +1813,7 @@
                 "description": "当前操作的目标集群 ID。"
               },
               "ja-JP": {
-                "description": "更新するCompute Clusterの ID。"
+                "description": "更新するクラスタの ID。"
               }
             }
           },
@@ -2030,13 +2030,13 @@
                     }
                   }
                 },
-                "description": "Request payload for updating a Compute Cluster.",
+                "description": "Request payload for updating a Lake-Search cluster.",
                 "x-i18n": {
                   "zh-CN": {
-                    "description": "更新 Compute Cluster 的请求负载。"
+                    "description": "更新集群的请求负载。"
                   },
                   "ja-JP": {
-                    "description": "Compute Clusterを更新するためのリクエストペイロード。"
+                    "description": "クラスタを更新するためのリクエストペイロード。"
                   }
                 }
               },
@@ -2178,13 +2178,13 @@
                       }
                     }
                   ],
-                  "description": "Response body returned after the Compute Cluster update request is processed.",
+                  "description": "Response body returned after the Lake-Search cluster update request is processed.",
                   "x-i18n": {
                     "zh-CN": {
                       "description": "处理按需 Cluster 更新请求后返回的响应体。"
                     },
                     "ja-JP": {
-                      "description": "Vector Lakebase Compute Cluster の更新リクエストが処理された後に返されるレスポンスボディです。"
+                      "description": "Lake-Search クラスタの更新リクエストが処理された後に返されるレスポンスボディです。"
                     }
                   }
                 },
