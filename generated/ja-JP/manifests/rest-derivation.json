@@ -39,8 +39,8 @@
     "37-file-resource-operations-v2.json": "e72da7299dd3191f280216af8f44ba1900335c033ce18fcfc6f950e1602c3eef",
     "38-snapshot-operations-v2.json": "645d719b4ab206d08055ce686cfb0480a486d79c01cec379cc156a5ffdbedcdf"
   },
-  "generatedAt": "2026-11-30T15:56:39.066Z",
+  "generatedAt": "2026-11-30T16:55:58.073Z",
   "locale": "ja-JP",
   "schemaVersion": 1,
-  "toolingSha": "9aeb87eaff50975ed7527ef397472e4649e1b6f7"
+  "toolingSha": "46f5d5e39ba0c4687e33df8aeb9ef0b9bb2fa250"
 }
