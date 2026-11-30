@@ -288,14 +288,14 @@ function testChineseSidebarInventoryExceptionsAreExplicit() {
   const titles = readJson(path.join(__dirname, 'meta', 'titles.json'))
   assert.deepEqual(
     {
-      '创建按需集群': titles['创建按需集群'],
-      '查看按需集群列表': titles['查看按需集群列表'],
-      '删除按需集群': titles['删除按需集群'],
+      '在 Vector Lakebase 中创建 Compute Cluster': titles['在 Vector Lakebase 中创建 Compute Cluster'],
+      '查看 Vector Lakebase 中的 Compute Cluster 列表': titles['查看 Vector Lakebase 中的 Compute Cluster 列表'],
+      '删除 Vector Lakebase 中的 Compute Cluster': titles['删除 Vector Lakebase 中的 Compute Cluster'],
     },
     {
-      '创建按需集群': 'create-on-demand-cluster',
-      '查看按需集群列表': 'list-on-demand-clusters',
-      '删除按需集群': 'delete-on-demand-cluster',
+      '在 Vector Lakebase 中创建 Compute Cluster': 'create-compute-cluster-in-vector-lakebase',
+      '查看 Vector Lakebase 中的 Compute Cluster 列表': 'list-compute-clusters-in-vector-lakebase',
+      '删除 Vector Lakebase 中的 Compute Cluster': 'delete-compute-cluster-in-vector-lakebase',
     },
   )
 
