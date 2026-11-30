@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 このガイドでは、異なる AWS VPC でホストされているサービスに対して、Zilliz Cloud クラスターからプライベートリンクを設定する手順を説明します。
 
-プライベートリンクはプロジェクトレベルで設定され、このプロジェクト配下で同じクラウドプロバイダーおよびリージョンにデプロイされたすべての **Dedicated** サービングクラスターと **on-demand** クラスターに対して有効です。
+プライベートリンクはプロジェクトレベルで設定され、このプロジェクト内の同じクラウドプロバイダーとリージョンにデプロイされているすべての **Dedicated** ベクトルデータベースおよび **on-demand** クラスターに適用されます。
 
 <Admonition type="info" title="Note">
 
@@ -194,7 +194,7 @@ Zilliz Cloud によって割り当てられたプライベートリンク経由�
            </tr>
            <tr>
              <td><p><strong>Domain name</strong></p></td>
-             <td><ul><li><p>サービングクラスター: 対象のサービングクラスターに対して Zilliz Cloud が割り当てた Private Link。</p></li><li><p>オンデマンドコンピューティング: サービスのプロジェクトエンドポイント。</p></li></ul></td>
+             <td><ul><li><p>サービングクラスター: 対象のサービングクラスターに Zilliz Cloud が割り当てる Private Link です。</p></li><li><p>ベクトル Lakebase: サービスのプロジェクトエンドポイントです。</p></li></ul></td>
            </tr>
            <tr>
              <td><p><strong>Description</strong></p></td>
@@ -303,4 +303,3 @@ Zilliz Cloud によって割り当てられたプライベートリンク経由�
 ### 既存のクラスターに対してプライベートエンドポイントを作成できますか？\{#can-i-create-a-private-endpoint-for-an-existing-cluster}
 
 はい。プライベートエンドポイントを作成すると、同じリージョンおよびプロジェクトに存在する既存および今後作成されるすべての Dedicated (Enterprise) クラスターに対して有効になります。必要なのは、異なるクラスターごとに異なる DNS レコードを追加することだけです。
-

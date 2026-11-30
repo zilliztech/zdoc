@@ -3146,14 +3146,14 @@
       "translatedAt": "2026-11-23T11:43:48.679Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md": {
-      "sourceHash": "1512b0160d8439a77da505fbcbb5a206872b472c0662569c15f3335fac313991",
+      "sourceHash": "feca3378028be9b82caf0f387230ce94de7c15000f07a557329ecbb704fd69dc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
-      "translatedAt": "2026-09-19T14:24:19.670Z"
+      "translatedAt": "2026-11-30T08:08:52.736Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md": {
-      "sourceHash": "a3e338c71c19604e6a51ce34a3c2050b769297c5d531414580b046f604a8a2de",
+      "sourceHash": "a745a004129c593c8d2296f570d04013a494b3d29c3f8e877ea6c129e1088698",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
-      "translatedAt": "2026-11-25T05:43:59.613Z"
+      "translatedAt": "2026-11-30T08:08:52.736Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md": {
       "sourceHash": "bba775f26464b2fa0d3b7377009c35ff130072e8b7815042f520763bd04b07ce",
@@ -3246,19 +3246,19 @@
       "translatedAt": "2026-09-19T14:25:42.714Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-aws.md": {
-      "sourceHash": "547846cc9ae2e538bc5caa687cd74debd8ea837423c2d860071e5f4c8c75284a",
+      "sourceHash": "80bd270c4874d2557b1047b56b699321747fbcb00f76ff54a46f5b535b0e220c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-aws.md",
-      "translatedAt": "2026-09-19T14:25:42.714Z"
+      "translatedAt": "2026-11-30T08:08:52.736Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-azure.md": {
-      "sourceHash": "9a6ccd282bafeb64dcaffe3fb9d95e1f9929b0b5e96032c30d9bff2ba5c1627d",
+      "sourceHash": "5605ccb863968d0a78c3b19926fa2e7cbba82a59a993cb3716e3f69a60f57433",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-azure.md",
-      "translatedAt": "2026-09-19T14:25:42.714Z"
+      "translatedAt": "2026-11-30T08:08:52.736Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-gcp.md": {
-      "sourceHash": "1e70146e1d1713b30d2947d2b12201b831250d7fd4e5327f0a2a7e96b6a3995b",
+      "sourceHash": "863bfa8a0ddc9b6f55eeab253360f4456396f62b877ea4f2373b93d77114461f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-gcp.md",
-      "translatedAt": "2026-09-19T14:25:42.714Z"
+      "translatedAt": "2026-11-30T08:08:52.736Z"
     },
     "content/en/guides/tutorials/management/projects/job-center.md": {
       "sourceHash": "01638a05bbfaaaf18a59f457fa6ff8d247421c57f929166653ee6cc4277977ad",
@@ -3294,6 +3294,11 @@
       "sourceHash": "e881131f6ef8ca6416f7b01dfbb37ece2cd0d7fef7a5ea54342ebcf2eb80c5a6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
       "translatedAt": "2026-08-04T05:07:59.795Z"
+    },
+    "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/vector-lakebase-search.md": {
+      "sourceHash": "ca1d5042895666fca1c88a8f85a67afb5c0bbbc8feb0d69b2b3d670c2afdea3a",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/vector-lakebase-search.md",
+      "translatedAt": "2026-11-30T08:08:52.736Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md": {
       "sourceHash": "320f59a43de0157b25b12929cd345a3a86b4dd4c7335afa5b456476975b48ca1",
