@@ -937,9 +937,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/database/database-concept.md",
-      "sha256": "b206824e001c2001d4e48c9a155b4a4bd465111f7c7c19fa7736e2756888d69f",
+      "sha256": "26563f2edd934e8fe86ca0e48d45567c1677a956ea0d6760392dffb37c280b50",
       "docToken": "HOk4wsRngiiDEVkMuF4c4487nxb",
-      "revisionId": "205"
+      "revisionId": "207"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/database/database.md",
@@ -1759,7 +1759,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "24d7cafc2ceeae2d69695ab502b318d0d9b0756dfec7c9948f40d830b9b20cce",
+      "sha256": "c372894737a919b05221074c14dab0ae054e3984f040124197f8b0781a6746a5",
       "docToken": "M3fWwcqJpimd7YkaoLucY7eBnne",
       "revisionId": "265"
     },
@@ -2005,9 +2005,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
-      "sha256": "355fa52529c01202859d1b5fa72c4eb0b416541552a8ecdcad012e3bacfd4192",
+      "sha256": "2ea6ecade7c76578b3c7f86bd70e458d3a028b2945ad5f3986b50cb03ed75d84",
       "docToken": "EeB3wk0tNilfc9kISjycpAgWncd",
-      "revisionId": "3"
+      "revisionId": "4"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md",
@@ -2347,9 +2347,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/collection/external-collection/create-external-collection.md",
-      "sha256": "36e22f8c21c877a27f45e892733fdd54621d2f342a05cb4c47d66ea417378495",
+      "sha256": "3c916e615c78cc7e97d8456998e4a20bf359efae488f3c5928c0177cd2917d22",
       "docToken": "Ksgpw0XJqibTvnkMlPwcHtKinBc",
-      "revisionId": "576"
+      "revisionId": "577"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/collection/external-collection/external-collection-limits.md",
@@ -2413,9 +2413,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/collection/use-large-topk.md",
-      "sha256": "b149ff760909d81e792493cac9a9ca7b7a05f08672f336c3060ce6e971c36347",
+      "sha256": "df950435ea945ca4a90f789da4dc632dea6f45991275b1fb6726d1e915fa23be",
       "docToken": "CdhvwcPwdikA7ak3bNTcfjMInde",
-      "revisionId": "148"
+      "revisionId": "149"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/collection/view-collections.md",
@@ -2515,9 +2515,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/database/database-concept.md",
-      "sha256": "0038dbecf608e06893c81f17e46fd011fa64bf275763cd32f4ee18fed17d9d12",
+      "sha256": "89975e0b81dea003cb3c37eeb9a905c97fc04ce4eb64f2fb61050677bfe60153",
       "docToken": "HOk4wsRngiiDEVkMuF4c4487nxb",
-      "revisionId": "205"
+      "revisionId": "207"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/database/database.md",
@@ -3211,15 +3211,15 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
-      "sha256": "6e48647ec3e5f98db27663bf50c59bf56abb3304a3ce462f89a6b574de5d0549",
+      "sha256": "2aaf12097f05ae4c8e4c66531a2b96d46af8cface95f98a172c017b9be05da02",
       "docToken": "XweAwx0lriFJXhkMyb1c40v9nNh",
-      "revisionId": "411"
+      "revisionId": "413"
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
-      "sha256": "4a7787e121221b4bfcfe38216e2b0a1a5d3ac20dd690e11784245cf34915dc36",
+      "sha256": "1b8766ad67a4494bcfe4f0645f4f5feb12f8901458e6bd0410bc783e9cf45380",
       "docToken": "M4cQwZQ0QiqBy6kzZftc0fQPn1f",
-      "revisionId": "2469"
+      "revisionId": "2473"
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/quick-start.md",
@@ -3385,9 +3385,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2607.md",
-      "sha256": "5bab5396872e6c4e2bc3399b284023fcb8e009941d5ab3af90c3c3ec4402491f",
+      "sha256": "da7a965590db6e493f2bf6248ac0aad3dce8edae0220c24d85541ca501e89b3b",
       "docToken": "F5GVwlcfjiYBK0kSxfDcpas7n8b",
-      "revisionId": "468"
+      "revisionId": "470"
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2609.md",
@@ -3397,9 +3397,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2610.md",
-      "sha256": "7c80bff94b24a0a0f9c2a666df625738bb0283cc33b99e63fb971b1c3e07d70c",
+      "sha256": "593c642dec2eff9b3789c3ffff8c85488dd0dcd7969f0982e8a2cc31a6aac5d3",
       "docToken": "AmAGw7C78ir35FkC0n6c6cEGnBd",
-      "revisionId": "275"
+      "revisionId": "276"
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2611.md",
@@ -3589,7 +3589,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/monitor-billing-alerts.md",
-      "sha256": "1f6b6ca0af7061c1688d9d716e67bd56439e050775242148a4e74db02372d2de",
+      "sha256": "e1d9b888591830b28e8f8cf542368ac3b583b33e2a371cfd1c4d37cf780efb40",
       "docToken": "VHz6wyqArieXOpkujoRctW0hnng",
       "revisionId": "104"
     },
@@ -3661,7 +3661,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "2cda0f4da3d0babb60fd02338415a1ce159b79f7b9f95d0def9205de342192f1",
+      "sha256": "efc7fb657cb2fc0233e3b2a70fd55f0c08ceeff10c9765d640dc953c79c028fb",
       "docToken": "M3fWwcqJpimd7YkaoLucY7eBnne",
       "revisionId": "265"
     },
@@ -3757,15 +3757,15 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-      "sha256": "cb1c6f6cea25863a3f0cecdf5091d55a3ee2a1e136e30303f33049fbe529fc00",
+      "sha256": "629be4c5def680e4a6dd70cda286fe37ae84343e2c8fd4cd589a3b9b205940c0",
       "docToken": "MwLkwFEC3ioojzkBVygc5lGNnuh",
-      "revisionId": "76"
+      "revisionId": "78"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
-      "sha256": "a44580f98601545ee8f6cce5e4be591df4c8782f78a793cf3449cffa20d219ef",
+      "sha256": "3221b6757d25eff731c5bd5d16fbc4bbbffb2abd5bb516f6704bd699313e5eec",
       "docToken": "ETznwYhvpitgrtk4Y7dcLSv0nLc",
-      "revisionId": "338"
+      "revisionId": "342"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/analyze-cost.md",
@@ -4033,7 +4033,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/projects/manage-projects.md",
-      "sha256": "414bda6e7c4d4fc286945fd8b7a0fccdea9210c74a319ae1c2f11dc966107d0d",
+      "sha256": "a12516eebc947547f7cde522051ad828ab728994a22cb0114f4f83889030e0de",
       "docToken": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
       "revisionId": "1073"
     },
@@ -4105,9 +4105,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
-      "sha256": "c83345220d690cd214cfd64095644afbe3d7ce4588c3e80c17389be417c58884",
+      "sha256": "2ea6038d031e565c933f41f7498c1c519da7a9e514405aac6cc99b5e102fef48",
       "docToken": "EeB3wk0tNilfc9kISjycpAgWncd",
-      "revisionId": "3"
+      "revisionId": "4"
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md",
@@ -4135,9 +4135,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts.md",
-      "sha256": "c2d830493851d14acd90c2b50f5e194abb705d92083d595d7dc57c5f39b24a0e",
+      "sha256": "a67b7f60f585f7165e77c24c14203fd2f724853116641941900c6a0ddbe71f23",
       "docToken": "VvVZwWPV7iwwRbkbiALc0woXnTc",
-      "revisionId": "3"
+      "revisionId": "5"
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts.md",

@@ -32,9 +32,9 @@ import Admonition from '@theme/Admonition';
   - Zilliz Cloud 暴露三类职责不同的连接端点：
     - `Control Plane API Endpoint`: `https://api.cloud.zilliz.com`
       - 用于控制面操作，例如创建 clusters 和 volumes，以及管理 backups、restores、migrations 和其他资源生命周期任务。
-    - `Project Endpoint (On-Demand)`: `https://{project-id}.{region}.api.zillizcloud.com`
-      - 用于 on-demand clusters、data import 和 batch search。
-      - 连接到 on-demand compute endpoint 时，还必须提供目标 on-demand `cluster_id`。
+    - `Project Endpoint (Lake-Search)`: `https://{project-id}.{region}.api.zillizcloud.com`
+      - 用于 Lake-Search clusters、data import 和 batch search。
+      - 连接到 Lake-Search endpoint 时，还必须提供目标 on-demand `cluster_id`。
       - 连接到 project endpoint 时使用具有足够权限的有效 API key。
     - `Real-time Serving Endpoint`: 通常为 `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`
       - 用于 serving clusters 上完整的 collection APIs 和低延迟 DDL + DML + DQL 操作。
@@ -69,8 +69,8 @@ import Admonition from '@theme/Admonition';
 
   - 如果任务是 cluster creation、volume management、backup、restore、migration 或其他 control-plane automation：
     - 使用 `Control Plane API Endpoint`
-  - 如果任务是连接到 `on-demand cluster` 进行 search 或 query：
-    - 使用 `Project Endpoint (On-Demand)`
+  - 如果任务是连接到 `Lake-Search cluster` 进行 search 或 query：
+    - 使用 `Project Endpoint (Lake-Search)`
     - 包含 `cluster` 或 `cluster_id` 参数
   - 如果任务是连接到 `Free`、`Serverless` 或 `Dedicated` serving cluster 进行常规 SDK 操作：
     - 使用 `Real-time Serving Endpoint`
@@ -112,13 +112,13 @@ import Admonition from '@theme/Admonition';
 
   - 你使用哪个 SDK 或语言：Python、Node.js、Java、Go 还是 REST？
   - 你使用 API key 还是 cluster credentials？
-  - 这是 real-time serving cluster、on-demand cluster、global cluster，还是 private-endpoint setup？
+  - 这是 real-time serving cluster、Lake-Search cluster、global cluster，还是 private-endpoint setup？
 
   ## 需要检查的常见错误：
 
   - 选择了错误的 endpoint family
   - 混淆 project endpoint 和 serving cluster endpoint
-  - 使用 on-demand cluster 时忘记 `cluster_id`
+  - 使用 Lake-Search cluster 时忘记 `cluster_id`
   - 在更安全或预期选择是 API key 时使用 cluster credentials
   - endpoint type 错误
   - endpoint 错误
@@ -251,12 +251,12 @@ import Admonition from '@theme/Admonition';
 
   ## 验证步骤
 
-  连接后，对于 serving clusters，先运行简单的 list-collections 调用。对于 on-demand cluster，先成功创建 session，然后运行一个简单的 DQL 操作。
+  连接后，对于 serving clusters，先运行简单的 list-collections 调用。对于 Lake-Search cluster，先成功创建 session，然后运行一个简单的 DQL 操作。
 
   ## Zilliz Cloud 关键细节
 
   - `Control Plane API Endpoint` 用于平台和资源生命周期操作。
-  - `Project Endpoint (On-Demand)` 用于 on-demand compute access，并且需要 on-demand cluster ID。
+  - `Project Endpoint (Lake-Search)` 用于 Lake-Search access，并且需要 Lake-Search cluster ID。
   - `Real-time Serving Endpoint` 用于常规 serving-cluster SDK 连接。
   - token 可以是 API key 或 `username:password`，但对于 on-demand project endpoint 访问，应推荐 API key。
   - 对常规 serving cluster，除非你专门设置了 private networking，否则使用 serving endpoint。

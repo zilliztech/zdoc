@@ -143,7 +143,7 @@ results = client.search(
 )
 ```
 
-### 离线搜索（湖检索型）\{#offline-search-on-demand-compute}
+### 离线搜索（湖检索型）\{#offline-search-lake-search}
 
 ```python
 results = client.search(

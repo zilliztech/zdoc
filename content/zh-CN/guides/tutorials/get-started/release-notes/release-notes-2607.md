@@ -64,13 +64,13 @@ import Grid from '@site/src/components/Grid';
 
         更多内容，可以查看[API 密钥](./manage-api-keys)。
 
-        ## On-demand 集群 Collection 级监控指标\{#collection-level-metrics-for-on-demand-clusters}
+        ## On-demand 集群 Collection 级监控指标\{#collection-level-metrics-for-lake-search}
 
         On-demand 集群现已在 Web 控制台中提供 Collection 级性能指标，包括延迟和QPS，让您能够更精准地隔离工作负载并排查单个 Collection 的问题。
 
         更多内容，可以查看[指标快速参考](./metrics-alerts-reference)。
 
-        ## 湖检索型及付费 Volume 涉及的存储能力及其账单\{#storage-and-storage-request-billing-for-on-demand-databases-and-paid-volumes}
+        ## 湖检索型及付费 Volume 涉及的存储能力及其账单\{#storage-and-storage-request-billing-for-lake-search-databases-and-paid-volumes}
 
         湖检索型现已针对阿里云上的湖检索型能力按实际使用计量并收取存储费用。湖检索型及付费 Volume 的存储请求均会产生费用明细，让你能更清晰地了解构成存储资源及相关操作的成本。
 

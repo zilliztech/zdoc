@@ -51,7 +51,7 @@ External Collection 操作需要使用 **API 密钥**进行身份验证。此流
 ```python
 # connect to database
 client = MilvusClient(
-    # a project-specific on-demand compute endpoint
+    # a project-specific Lake-Search endpoint
     uri="https://{project-id}.{region}.api.zillizcloud.com.cn",
     token="YOUR_API_KEY"
 )
@@ -570,7 +570,7 @@ curl --request POST \
 -d '{
     "projectId": "proj-xxxxxxxxxxxxxxxxxxx",
     "regionId": "ali-cn-hangzhou",
-    "clusterName": "my-on-demand",
+    "clusterName": "my-lake-search",
     "cuSize": 8,
     "autoSuspend": 60
 }'

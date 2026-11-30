@@ -52,7 +52,7 @@ Cluster database 适用于需要始终在线、低延迟访问数据的生产工
                └── Collection_04
 ```
 
-## 湖检索型中的 Database\{#database-in-on-demand-compute}
+## 湖检索型中的 Database\{#database-for-search-in-lake-search}
 
 除了 Cluster database 之外，还有另一种项目级别的 Database，它不绑定到任何特定集群。此类 Database 由平台管理，您无需为其预配置或维护集群。您可以指定湖检索型资源，对这类 Database 中的数据执行 query 和 search。
 
@@ -76,7 +76,7 @@ Cluster database 适用于需要始终在线、低延迟访问数据的生产工
  │         ├── Collection_01 
  │         └── Collection_02                                                                                                                                                            
  │                                 
- └── 按需计算 Database 
+ └── 湖检索型 Database 
       ├── External_Collection_01     
       └── External_Collection_02
 ```

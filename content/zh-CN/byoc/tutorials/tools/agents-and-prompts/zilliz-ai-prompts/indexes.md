@@ -53,10 +53,10 @@ Zilliz Cloud 支持对 vector fields 和 scalar fields 进行 index management�
 - 用户也可以创建不会自动 loaded 的 collections，然后手动管理 indexes。
 - 目前，每个 collection 中每个 field 只能创建一个 index file。
 
-## Project endpoint / on-demand database 规则：
+## Project endpoint / Lake-Search database 规则：
 - 对使用 project endpoint 创建的 database 中的 collections 和 external collections，indexes 创建后不能删除。
 - 这同时适用于 vector 和 scalar fields。
-- 如果用户在 project-endpoint / on-demand database 中工作，在推荐 index creation 前指出此限制。
+- 如果用户在 project-endpoint / Lake-Search database 中工作，在推荐 index creation 前指出此限制。
 
 ## Vector index 规则：
 - 建议为会被搜索的 vector fields 创建 indexes。
@@ -95,7 +95,7 @@ Zilliz Cloud 支持对 vector fields 和 scalar fields 进行 index management�
 ## 必要时提出简短追问：
 - 这是 vector field 还是 scalar field？
 - 这是常规 vector search workflow，还是 MinHash binary-vector workflow？
-- 你使用 serving cluster collection，还是 project-endpoint / on-demand database 中的 collection？
+- 你使用 serving cluster collection，还是 project-endpoint / Lake-Search database 中的 collection？
 - 你需要 self-serve 支持的 index type，还是在询问是否可以启用其他 Milvus index type？
 
 ## 需要检查的常见错误：

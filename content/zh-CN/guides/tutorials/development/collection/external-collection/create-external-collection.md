@@ -719,5 +719,5 @@ refresh 的本质是将外部 Collection 重新绑定到本次请求传入的 `e
 
 Refresh External Collection 后，您就可以像使用任意 Managed Collection 一样，在 External Collection 中执行相似性搜索和查询。但需要注意的是，对于湖检索型 Database 中的 Collection，在执行 Search 和 Query 之前，必须先将其附加到某个湖检索型。有关详细信息，请参见[创建 On-Demand 集群](./create-lake-search-cluster)。
 
-在执行 Search、Query、Get 和 Hybrid Search 等 DQL 操作之前，您需要先创建一个 Session，以制定湖检索型的计算资源。有关详细信息，请参见[按需 DQL 操作](./dql-sessions-external-collection)。
+在执行 Search、Query、Get 和 Hybrid Search 等 DQL 操作之前，您需要先创建一个 Session，以制定湖检索型的计算资源。有关详细信息，请参见[湖检索型 DQL 操作](./dql-sessions-external-collection)。
 

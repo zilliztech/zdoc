@@ -110,7 +110,7 @@ import Grid from '@site/src/components/Grid';
 
         此功能可根据需求启用。如需开启，请[联系我们](https://support.zilliz.com.cn/hc/zh-cn)。相关详情请参阅[数据回填](./data-backfill)。
 
-        ## 湖检索型支持腾讯云\{#on-demand-compute-on-tencent-cloud}
+        ## 湖检索型支持腾讯云\{#lake-search-on-tencent-cloud}
 
         - 湖检索型及湖检索型中的 Database 现已支持腾讯云。该地域暂不支持 External Collection 和 Volume。
 

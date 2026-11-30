@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 本指南介绍如何管理湖检索型。
 
-## 查看全部湖检索型集群s\{#view-all-on-demand-clusters}
+## 查看全部湖检索型集群\{#view-all-lake-search}
 
 - **通过 RESTful API**
 
@@ -76,7 +76,7 @@ import Procedures from '@site/src/components/Procedures';
 
     </Procedures>
 
-## 查看湖检索型集群详情\{#check-the-details-of-an-on-demand-cluster}
+## 查看湖检索型集群详情\{#check-the-details-of-a-lake-search-cluster}
 
 - **通过 RESTful API**
 
@@ -125,7 +125,7 @@ import Procedures from '@site/src/components/Procedures';
 
     </Procedures>
 
-## 修改湖检索型集群设置\{#modify-an-on-demand-cluster}
+## 修改湖检索型集群设置\{#modify-a-lake-search-cluster}
 
 您可以修改已创建的湖检索型的设置。
 
@@ -216,7 +216,7 @@ curl --request POST \
     "projectId": "proj-xxxxxxxxxxxxxxxxxxx",
     "regionId": "aws-us-west-2",
     "cuSize": 8,
-    "clusterName": "my-on-demand-cluster",
+    "clusterName": "my-lake-search-cluster",
     "autoSuspend": "5m",
     "keepWarm": {
       "enabled": true,
@@ -262,7 +262,7 @@ curl --request GET \
   "code": 0,
   "data": {
     "clusterId": "inxx-xxxxxxxxxxxxxxx",
-    "clusterName": "my-on-demand-cluster",
+    "clusterName": "my-lake-search-cluster",
     "status": "RUNNING",
     "autoSuspend": 300,
     "keepWarmActive": true,
@@ -428,7 +428,7 @@ curl --request PATCH \
 
 ![N3Smwp2sDhnmerbdPYJcdScInbc](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/N3Smwp2sDhnmerbdPYJcdScInbc.png)
 
-## 删除湖检索型\{#drop-an-on-demand-cluster}
+## 删除湖检索型集群\{#drop-a-lake-search-cluster}
 
 <Admonition type="warning" title="警告">
 

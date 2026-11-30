@@ -44,7 +44,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - <NextChannel action="include">湖检索型不支持在创建时选择 Milvus 版本。</NextChannel>
 
-## 创建湖检索型集群\{#create-an-on-demand-cluster}
+## 创建湖检索型集群\{#create-a-lake-search-cluster}
 
 - **通过 RESTful API**
 
@@ -60,7 +60,7 @@ import Procedures from '@site/src/components/Procedures';
          --data-raw '{
             "projectId": "proj-09ee1f4b1151d5dd1edbc5",
             "regionId": "ali-cn-beijing",
-            "clusterName": "my-on-demand",
+            "clusterName": "my-lake-search",
             "cuSize": 8,
             "autoSuspend": 120
           }'

@@ -43,7 +43,7 @@ Zilliz Cloud 提供了湖检索型资源，允许您按需运行相似性搜索�
 ```python
 # connect to database
 client = MilvusClient(
-    # a project-specific on-demand compute endpoint
+    # a project-specific Lake-Search endpoint
     uri="https://{project-id}.{region}.api.zillizcloud.com.cn",
     token="YOUR_API_KEY"
 )
@@ -254,7 +254,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## 步骤 5：导入数据\{#step-6-import-data}
+## 步骤 5：导入数据\{#step-5-import-data}
 
 完成上述设置后，您可以导入已处理的数据。以下示例假设您已将处理后的数据存储在外部存储桶中。
 
@@ -368,7 +368,7 @@ curl --request POST \
 -d '{
     "projectId": "proj-xxxxxxxxxxxxxxxxxxx",
     "regionId": "ali-cn-hangzhou",
-    "clusterName": "my-on-demand",
+    "clusterName": "my-lake-search",
     "cuSize": 8,
     "autoSuspend": 60
 }'
@@ -376,7 +376,7 @@ curl --request POST \
 # inxx-xxxxxxxxxxxxx
 ```
 
-## 步骤 7：执行搜索\{#step-6-conduct-searches}
+## 步骤 7：执行搜索\{#step-7-conduct-searches}
 
 当您需要执行 Search、Query 或 Hybrid Search 时，可以通过 session 将请求附加到上一步创建的集群。
 
