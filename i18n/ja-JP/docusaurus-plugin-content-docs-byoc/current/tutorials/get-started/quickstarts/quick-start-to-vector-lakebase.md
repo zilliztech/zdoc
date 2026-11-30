@@ -19,7 +19,7 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# ベクトル Lakebase クイックスタート
+# Lake-Search クイックスタート
 
 Zilliz Cloud は、オンデマンドで類似性検索とクエリを実行できる ベクトル Lakebase リソースを提供します。以下の図に示すように、リクエストがないとコンピュートリソースは自動的にサスペンドされ、サスペンド中のコンピュートリソースには料金が発生しません。
 

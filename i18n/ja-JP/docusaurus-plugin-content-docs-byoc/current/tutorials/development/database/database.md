@@ -1,12 +1,12 @@
 ---
-title: "サービングクラスター内のデータベース | BYOC"
+title: "ベクトルデータベース内のデータベース | BYOC"
 slug: /database
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "サービングクラスター内のデータベースは、Dedicated サービングクラスターでホストされるコレクションの論理コンテナです。このページでは、サービングクラスターのエンドポイント経由でデータベースの作成、参照、設定、使用、削除を行う方法について説明します。 | BYOC"
+description: "ベクトルデータベース内のデータベースは、Dedicated クラスターでホストされるコレクションの論理コンテナです。このページでは、ベクトルデータベースのエンドポイントを通じて、データベースの作成、表示、設定、使用、削除を行います。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-database
@@ -20,9 +20,9 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# サービングクラスター内のデータベース
+# ベクトルデータベース内のデータベース
 
-サービングクラスター内のデータベースは、Dedicated サービングクラスターでホストされるコレクションの論理コンテナです。このページでは、サービングクラスターのエンドポイント経由でデータベースの作成、参照、設定、使用、削除を行う方法について説明します。
+ベクトルデータベース内のデータベースは、Dedicated クラスターでホストされるコレクションの論理コンテナです。このページでは、ベクトルデータベースのエンドポイントを通じて、データベースの作成、表示、設定、使用、削除を行います。
 
 <Admonition type="info" icon="📘" title="Notes">
 
@@ -32,7 +32,7 @@ import TabItem from '@theme/TabItem';
 
 <Admonition type="info" icon="📘" title="Notes">
 
-このページでは、サービングクラスター内のデータベースについて説明します。オンデマンドコンピュートでクエリするプロジェクトレベルのデータベースについては、[オンデマンド検索用データベース](./on-demand-database) を参照してください。データベースモデルの比較については、[データベースの概要](./database-concept) を参照してください。
+このページは、ベクトルデータベース内のデータベースを対象としています。ベクトル Lakebase でクエリされるプロジェクトレベルのデータベースについては、[ベクトル Lakebase のデータベース](./on-demand-database) を参照してください。データベースモデルの比較については、[データベースの概要](./database-concept) を参照してください。
 
 </Admonition>
 
@@ -502,9 +502,9 @@ curl --request POST \
 
 ## データベースプロパティの管理\{#manage-database-properties}
 
-Each データベース has its own properties, you can set the properties of a データベース when you create the データベース as described in [Create データベース](./database#create-database) or you can alter and drop the properties of any existing database.
+各データベースには独自のプロパティがあります。データベースの作成時に、[データベースの作成](./database#create-database) で説明されているとおりにプロパティを設定できます。また、任意の既存のデータベースのプロパティを変更および削除することもできます。
 
-サービングクラスター内のデータベースでは、以下のデータベースプロパティを設定できます。
+ベクトルデータベース内のデータベースでは、以下のデータベースプロパティを設定できます。
 
 | プロパティ | 説明 |
 | --- | --- |
@@ -986,4 +986,4 @@ Zilliz Cloud では、権限を管理するためにロールベースアクセ�
 
 - [データベースの概要](./database-concept)
 
-- [オンデマンド検索用データベース](./on-demand-database)
+- [ベクトル Lakebase のデータベース](./on-demand-database)

@@ -604,8 +604,18 @@ const schema = [
 <TabItem value='csharp'>
 
 ```csharp
-// Note: external collections are not yet supported in milvus-sdk-csharp as of v3.0.0
-// (FieldSchema does not expose the external_field mapping).
+var schema = new CollectionSchema
+{
+    ExternalSource = "volume://my_volume/iceberg/metadata/00001-xxx.metadata.json",
+    ExternalSpec = "{\"format\":\"iceberg-table\",\"snapshot_id\":\"1234567890123456789\"}"
+};
+schema.Fields.Add(new FieldSchema("vector", DataType.FloatVector) { Dimension = 1536, ExternalField = "embedding" });
+schema.Fields.Add(FieldSchema.CreateVarchar("product_id", 32, nullable: true) { ExternalField = "product_id" });
+schema.Fields.Add(FieldSchema.CreateVarchar("title", 512, nullable: true) { ExternalField = "title" });
+schema.Fields.Add(FieldSchema.CreateVarchar("main_category", 64, nullable: true) { ExternalField = "main_category" });
+schema.Fields.Add(new FieldSchema("price", DataType.Double) { Nullable = true, ExternalField = "price" });
+schema.Fields.Add(new FieldSchema("average_rating", DataType.Double) { Nullable = true, ExternalField = "average_rating" });
+schema.Fields.Add(new FieldSchema("rating_number", DataType.Int64) { Nullable = true, ExternalField = "rating_number" });
 ```
 
 </TabItem>
@@ -780,8 +790,14 @@ await client.createCollection({
 <TabItem value='csharp'>
 
 ```csharp
-// Note: creating an external collection is not yet supported in milvus-sdk-csharp as of v3.0.0
-// (FieldSchema does not expose the external_field mapping).
+await client.UseDatabaseAsync(new UseDatabaseReq { DatabaseName = "my_database" });
+
+// create the collection
+await client.CreateCollectionAsync(new CreateCollectionReq
+{
+    CollectionName = "my_collection",
+    Schema = schema
+});
 ```
 
 </TabItem>

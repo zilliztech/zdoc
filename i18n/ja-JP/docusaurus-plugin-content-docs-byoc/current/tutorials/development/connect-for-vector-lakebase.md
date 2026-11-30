@@ -19,7 +19,7 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# ベクトル Lakebase への接続
+# Lake-Search への接続
 
 コンピュートクラスターのコンピュートで ベクトル Lakebase の検索またはクエリワークロードを実行する場合は、プロジェクトエンドポイントを使用します。
 

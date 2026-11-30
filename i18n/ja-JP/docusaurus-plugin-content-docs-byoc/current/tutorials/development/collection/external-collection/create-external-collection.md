@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 
 <Admonition type="info" title="Notes">
 
-外部コレクションは、ベクトル Lakebase データベースでのみ作成できます。サービング用の Dedicated クラスターでの外部コレクションの作成は近日提供予定です。
+外部コレクションは、Lake-Search データベースでのみ作成できます。サービング用の Dedicated クラスターでの外部コレクションの作成は、近日提供予定です。
 
 </Admonition>
 
@@ -349,7 +349,7 @@ export schema="{
 
 <Admonition type="info" title="Notes">
 
-外部コレクションは、通常はベクトル Lakebase に関連付けられているプロジェクトレベルのデータベースで作成できます。
+外部コレクションは、通常は Lake-Search に関連付けられたプロジェクトレベルのデータベースで作成できます。
 
 </Admonition>
 
@@ -917,6 +917,6 @@ RESTful API を使用する場合は、[Describe External コレクション Ref
 
 ## フォローアップ\{#follow-ups}
 
-外部コレクションをリフレッシュしたら、マネージドコレクションの場合と同様に、外部コレクションで類似検索とクエリを実行できます。ただし、オンデマンドコンピューティング用のデータベース内のコレクションは、検索およびクエリのためにベクトル Lakebase にアタッチする必要があります。詳細については、[オンデマンドクラスターを作成する](./create-vector-lakebase) と関連ページを参照してください。
+外部コレクションをリフレッシュしたら、マネージドコレクションの場合と同様に、外部コレクションで類似性検索とクエリを実行できます。ただし、オンデマンドコンピューティング用データベースのコレクションは、検索とクエリのために Lake-Search に関連付ける必要があります。詳細は、[オンデマンドクラスターを作成する](./create-vector-lakebase) および関連ページを参照してください。
 
-search、query、get、hybrid search などの DQL 操作を実行する前に、ベクトル Lakebase のコンピューティングリソースをアタッチするセッションを作成する必要があります。詳細については、[オンデマンド DQL 操作](./dql-sessions-external-collection) を参照してください。
+検索、クエリ、get、ハイブリッド検索などの DQL 操作を実行する前に、Lake-Search のコンピューティングリソースを関連付けるセッションを作成する必要があります。詳細は、[オンデマンド DQL 操作](./dql-sessions-external-collection) を参照してください。

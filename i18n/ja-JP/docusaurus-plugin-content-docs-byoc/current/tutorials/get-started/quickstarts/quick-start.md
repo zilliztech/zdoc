@@ -19,7 +19,7 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# ベクトルデータベースのクイックスタート
+# Serving クラスターのクイックスタート
 
 ベクトルデータベースは、リアルタイムの本番サービス提供向けにコンピューティングとストレージを一体化した自己完結型サーバーです。抽出・変換・ロード（ETL）パイプラインを通じてデータをクレンジングしたら、そのデータをベクトルデータベースにインポートすることで、大幅なパフォーマンス向上を実現できます。
 

@@ -19,7 +19,7 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# ベクトルデータベースへの接続
+# Serving クラスターへの接続
 
 Zilliz Cloud は、それぞれ異なるビジネスニーズに対応するため、さまざまなベクトルデータベースのデプロイオプションを提供します。
 
