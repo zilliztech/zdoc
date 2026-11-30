@@ -1508,6 +1508,43 @@ test('pinned fallback sidebar restores missing nested metadata before surviving 
     require('../validate-guides-coverage').validateGuidesCoverage({outputDir, sidebar})
   }
 })
+
+test('fallback shared parent keeps Feishu children through sidebar projection and contract validation', async t => {
+  const api = require('../../packages/docs-tooling/src/lark/sharedPagePublication')
+  const nav = [
+    {record_id: 'rec-parent', table_id: 'table', table_name: 'Development', placement_type: 'canonical', slug: 'snapshots', title: 'Snapshots', labels: 'Snapshots', parent_record_ids: [], order: 0, targets: ['Zilliz.SaaS'], progress: 'Draft'},
+    {record_id: 'rec-sdk', table_id: 'table', table_name: 'Development', placement_type: 'canonical', slug: 'manage-snapshots', title: 'Manage Snapshots (SDK)', labels: 'Manage Snapshots (SDK)', doc_token: 'sdk-token', parent_record_ids: ['rec-parent'], order: 1, targets: ['Zilliz.SaaS'], progress: 'Draft'},
+    {record_id: 'rec-console', table_id: 'table', table_name: 'Development', placement_type: 'canonical', slug: 'manage-snapshots-console', title: 'Manage Snapshots (Console)', labels: 'Manage Snapshots (Console)', doc_token: 'console-token', parent_record_ids: ['rec-parent'], order: 2, targets: ['Zilliz.SaaS'], progress: 'Draft'},
+  ]
+  const records = [{record_id: 'rec-parent', source_kind: 'shared-page', shared_page: {page: 'snapshots'}, release_channel: 'current'}, ...nav.slice(1)]
+  const snapshot = {schema_version: 3, manual: 'guides', navigation_records: nav, records}
+  const handoff = {bundle: {preparation: {previous_snapshot: {navigation_records: nav, records}},
+    outcomes: [{status: 'fallback', record_id: 'rec-parent', baseline: {outputs: [{path: 'content/en/guides/tutorials/development/snapshots/snapshots.md'}]}}]}}
+  const sdkItem = {type: 'doc', id: 'tutorials/development/snapshots/manage-snapshots', label: 'Manage Snapshots (SDK)', key: 'doc:tutorials/development/snapshots/manage-snapshots'}
+  const consoleItem = {type: 'doc', id: 'tutorials/development/snapshots/manage-snapshots-console', label: 'Manage Snapshots (Console)', key: 'doc:tutorials/development/snapshots/manage-snapshots-console', customProps: {channel: 'next'}}
+  const shell = items => ({type: 'category', label: 'Snapshots', key: 'category:tutorials/development/snapshots', items})
+  const table = items => ({type: 'category', label: 'Development', key: 'category:tutorials/development', items})
+
+  // The writer's category shell mounts the baseline landing beside its children
+  // instead of a parallel leaf doc node.
+  const projected = api.projectFallbackSidebar([table([shell([sdkItem, consoleItem])])], handoff, 'guides')
+  assert.deepEqual(projected, [table([{type: 'category', label: 'Snapshots', key: 'category:tutorials/development/snapshots', link: {type: 'doc', id: 'tutorials/development/snapshots/snapshots'}, items: [sdkItem, consoleItem]}])])
+
+  // Output from a writer without the shell still restores the landing as a
+  // plain leaf doc (pre-fix backward compatibility).
+  const legacy = api.projectFallbackSidebar([table([])], handoff, 'guides')
+  assert.deepEqual(legacy, [table([{type: 'doc', id: 'tutorials/development/snapshots/snapshots', label: 'Snapshots', key: 'doc:tutorials/development/snapshots/snapshots'}])])
+
+  // The combined output satisfies the assemble contract for every canonical row.
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wp9-fallback-parent-'))
+  t.after(() => fs.rmSync(root, {recursive: true, force: true}))
+  const outputDir = path.join(root, 'tutorials')
+  await write(outputDir, 'development/snapshots/snapshots.md', '---\ntoken: shared-snapshots\n---\nBaseline landing.\n')
+  await write(outputDir, 'development/snapshots/manage-snapshots.md', '---\ntoken: sdk-token\n---\nManage snapshots with the SDK.\n')
+  await write(outputDir, 'development/snapshots/manage-snapshots-console.md', '---\ntoken: console-token\nchannel: next\n---\nManage snapshots on the console.\n')
+  require('../validate-guides-source-contract').validateGuidesSourceContract({snapshot, target: 'zilliz.saas', outputDir, sidebar: projected})
+  require('../validate-guides-coverage').validateGuidesCoverage({outputDir, sidebar: projected})
+})
 test('[9-3][OWNERSHIP_REVERTED] an activated record removed from Base or demoted from publishable canonical fails the run by name', {timeout: 120000}, async t => {
   const options = await fixture(t, {active: true})
   const demote = [

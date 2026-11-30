@@ -385,6 +385,16 @@ function projectFallbackSidebar(items, handoff, manual, workspace = null) {
         }
         siblings = container.items
       }
+      // A baseline category landing (id === rowPath(nav)/slug(nav)) mounts on
+      // the category shell the writer emits for that fallback parent's
+      // Base-record children, not beside it as a parallel doc node.
+      const landingCategory = siblings.find(row => row.type === 'category' && row.key === `category:${rowPath(nav)}` && !row.link)
+      if (id === `${rowPath(nav)}/${slug(nav)}` && landingCategory) {
+        landingCategory.link = {type: 'doc', id}
+        if (!landingCategory.label) landingCategory.label = nav.labels || nav.title
+        Object.assign(landingCategory, channel(nav))
+        continue
+      }
       const leaf = {type: 'doc', id, label: nav.labels || nav.title, key: `doc:${id}`, ...channel(nav)}
       check(!siblings.some(row => row.key === leaf.key), 'duplicate fallback sidebar output')
       insert(siblings, leaf, nav.order)
