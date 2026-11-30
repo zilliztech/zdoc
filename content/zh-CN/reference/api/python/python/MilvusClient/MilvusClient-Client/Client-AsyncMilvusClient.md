@@ -76,7 +76,7 @@ AsyncMilvusClient(
 
             `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`
 
-    - **项目 Endpoint（按需）**
+    - **项目 Endpoint（Lake-Search）**
 
         `https://{project-id}.{region}.api.zillizcloud.com`
 
@@ -138,4 +138,3 @@ client = AsyncMilvusClient(
 将 **uri** 设置为您的集群 Endpoint。**token** 参数可以是具有足够权限的 Zilliz Cloud API key，也可以是格式为 `username:p@ssw0rd` 的集群用户凭据。
 
 </Admonition>
-
