@@ -25,7 +25,7 @@ Free および Serverless クラスターはベクトルデータベースです
 
 <Admonition type="info" title="Note">
 
-Dedicated クラスターについては、[Dedicated クラスター](./manage-cluster) を参照してください。プロジェクトエンドポイントを使用した ベクトル Lakebase 検索については、[ベクトル Lakebase 検索用の接続](./connect-for-vector-lakebase) を参照してください。
+Dedicated クラスターについては、[Dedicated クラスター](./manage-cluster) を参照してください。プロジェクトエンドポイント経由で Lake-Search で検索するには、[Connect for Search in Lake-Search](./connect-for-lake-search) を参照してください。
 
 </Admonition>
 

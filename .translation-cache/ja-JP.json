@@ -1091,9 +1091,9 @@
       "translatedAt": "2026-09-19T13:58:15.656Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace.md": {
-      "sourceHash": "be734232e3fe2b73bbcce25879a5de049d782cbb88cfb958a161138a984e1342",
+      "sourceHash": "d0fd958e07c0ebff1587b699f80bd4573dc908af91a1bbc546d920ebd1d64522",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace.md",
-      "translatedAt": "2026-10-28T02:47:20.007Z"
+      "translatedAt": "2026-11-30T15:22:54.453Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace.md": {
       "sourceHash": "56ce40ceabac1a6c6cbf0e230cd6a356757ad1be08a015341a9f8d13153a509a",
@@ -1136,9 +1136,9 @@
       "translatedAt": "2026-11-03T02:45:36.946Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md": {
-      "sourceHash": "ce88e8c131cf61f32e0e73afcfb98cb51e73ec4be3dfd3ae61043dbccd575aeb",
+      "sourceHash": "84d565434c39022f913f54ce46ff393a5714f1c69300e91094dd753775552e2e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-      "translatedAt": "2026-11-30T07:20:02.264Z"
+      "translatedAt": "2026-11-30T15:22:54.453Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
       "sourceHash": "d826bfc9e994053d37e922c8934fffc72b448de564a162bd8360a6d6616646b0",
@@ -1151,9 +1151,9 @@
       "translatedAt": "2026-11-09T12:57:16.914Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
-      "sourceHash": "c8b5b40aab560a355a99639c779837a56469805dcc60922d581da78cec57c7a4",
+      "sourceHash": "7509124fcbd77abf76c4eda31dae871bdb15b0a308b83376e4bbd5fe4f0a479a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-      "translatedAt": "2026-11-30T07:20:02.264Z"
+      "translatedAt": "2026-11-30T15:22:54.453Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md": {
       "sourceHash": "76a3909e5cefd7c0b73c4470ed80aa1170bd303d5a88fff97fb88f45235ce827",
@@ -1166,14 +1166,14 @@
       "translatedAt": "2026-09-19T13:59:24.026Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md": {
-      "sourceHash": "54ec5b54f02e3c16424398fd01dab949e34417e0515f6b5b651a23a91fdff728",
+      "sourceHash": "61df7603881ffcbc62df99803cdcb157b62c0453b60abece0b2c361aea897df6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
-      "translatedAt": "2026-11-30T07:20:02.264Z"
+      "translatedAt": "2026-11-30T15:22:54.453Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md": {
-      "sourceHash": "20a39dc6eb865f01e4ef4e5e0c427c4ab51421dcacdc8beea3fdaba9669e46e8",
+      "sourceHash": "e473206ad080daa2f45eca2e001233e37712dbbd03ee48397d5f417fd07c6781",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
-      "translatedAt": "2026-11-30T07:20:02.264Z"
+      "translatedAt": "2026-11-30T15:22:54.453Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md": {
       "sourceHash": "e19c1902cce9799fd8e52fffb07f2931d9bc7d697eebf77f4c1b24ca0ca9658e",
@@ -1181,9 +1181,9 @@
       "translatedAt": "2026-11-30T07:20:02.264Z"
     },
     "content/en/byoc/tutorials/management/clusters/free-and-serverless-clusters.md": {
-      "sourceHash": "f48f3bc88ed921ceb91523ae780b035de4754ec8b79a9fb71feb1905063cc565",
+      "sourceHash": "858a7d040b3ea9d7bfcf4bf9d001826384fabb677776e7a67ffc43114ac1a3b8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/free-and-serverless-clusters.md",
-      "translatedAt": "2026-11-30T07:20:02.264Z"
+      "translatedAt": "2026-11-30T15:22:54.453Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md": {
       "sourceHash": "8e57f4046397f6ee64ba0068bffa3c5c93e19f2a4afaba984d9f0f0ae4ddcfb6",
@@ -1219,6 +1219,31 @@
       "sourceHash": "4c361dd40453141475445db48f349520aee1ad54c32259828d0d9fc820d4f349",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
       "translatedAt": "2026-11-09T12:57:16.914Z"
+    },
+    "content/en/byoc/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md": {
+      "sourceHash": "f9bdb4ff3be4b3c2b52a46322669ef21a7bfa28103bb82707d70e774179aa0d1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
+      "translatedAt": "2026-11-30T15:22:54.453Z"
+    },
+    "content/en/byoc/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md": {
+      "sourceHash": "be6421f6cdf6fcd5e499a86fda989ebbe77655227b71105d3acfc9464b1722fe",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
+      "translatedAt": "2026-11-30T15:22:54.453Z"
+    },
+    "content/en/byoc/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md": {
+      "sourceHash": "b37716afcd526cca6daed12aec0006624f45610b27278347efd63e3278ca9aae",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
+      "translatedAt": "2026-11-30T15:22:54.453Z"
+    },
+    "content/en/byoc/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md": {
+      "sourceHash": "5578ec2cb7820746c8830b3ba09233a72495d2c872714806b4774b009b9844d3",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
+      "translatedAt": "2026-11-30T15:22:54.453Z"
+    },
+    "content/en/byoc/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md": {
+      "sourceHash": "1b1dfd4c4be6f522fe289d9270430b30606af9328a669948b4d6721c0f2375a4",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
+      "translatedAt": "2026-11-30T15:22:54.453Z"
     },
     "content/en/byoc/tutorials/management/cmek/aws-kms.md": {
       "sourceHash": "529dd815ddd01fe597cf8dba2edfaeb64ed63f8b13b9fdcab8f303381e52bed1",
@@ -1346,9 +1371,9 @@
       "translatedAt": "2026-11-10T13:08:08.036Z"
     },
     "content/en/byoc/tutorials/management/metrics-alerts/metrics-alerts-reference.md": {
-      "sourceHash": "4a310738b6eb212fa86f39828eb6775786189f0b9c8aca71deaf5becff02ab39",
+      "sourceHash": "b192592106ec2dd4e40c9dc74f6071599aceb6f19c837f2dd5f15f34e28c6520",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
-      "translatedAt": "2026-11-30T07:31:45.589Z"
+      "translatedAt": "2026-11-30T15:22:54.453Z"
     },
     "content/en/byoc/tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint.md": {
       "sourceHash": "ab29b8fc647c76b36bac5ec190c984dbacb2c7ee9277ead2f2d9583fd0998070",
@@ -1356,14 +1381,14 @@
       "translatedAt": "2026-11-23T11:43:48.679Z"
     },
     "content/en/byoc/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md": {
-      "sourceHash": "512786679e61be4c61d956ee903c7c2bd4adf51412272f06027739d66a133b88",
+      "sourceHash": "4e61c8786e297478d4c06dc0623dc784ae520a07de7637c97ee749b1e56c42ba",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
-      "translatedAt": "2026-11-30T07:31:45.589Z"
+      "translatedAt": "2026-11-30T15:22:54.453Z"
     },
     "content/en/byoc/tutorials/management/metrics-alerts/view-cluster-metric-charts.md": {
-      "sourceHash": "c7379569dfb9779d8d8417658cfb8de65a6bfda0c53ac89b91797e7e8f917c9e",
+      "sourceHash": "6edfe997d551f09ce9515698008704eeae18c820970d22bdee3241bbfeeec531",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
-      "translatedAt": "2026-11-30T07:31:45.589Z"
+      "translatedAt": "2026-11-30T15:22:54.453Z"
     },
     "content/en/byoc/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md": {
       "sourceHash": "1421f3624620b0974015af4ff2813e52cd2a712daca5d4f2dd8532e089e8bea0",
@@ -1541,9 +1566,9 @@
       "translatedAt": "2026-11-09T12:58:44.287Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-overview.md": {
-      "sourceHash": "8f84b03187c67d6bc42eae203a1a2f85f1568e861197eea40c6ec600291e38eb",
+      "sourceHash": "0484565df8ddf02af6d4da8be04c567bc399129e734b7780a661bc58ad305e88",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/analyzer-overview.md",
-      "translatedAt": "2026-11-10T13:19:53.736Z"
+      "translatedAt": "2026-11-30T15:22:54.453Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md": {
       "sourceHash": "6cbcae0ea1040842883772e042b2ce529426dd09d29d19d6bfe131993c828fdf",

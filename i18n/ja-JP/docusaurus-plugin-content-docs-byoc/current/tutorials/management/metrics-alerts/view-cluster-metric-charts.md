@@ -32,7 +32,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Procedures>
 
-1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) でプロジェクトを開き、**ベクトル データベース** を選択します。
+1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) でプロジェクトを開き、**Serving クラスター** を選択します。
 
 1. 調査するクラスターを選択します。複数のクラスターでベクトル検索が遅い場合を調査しているときは、リストの上にある **Latency (P99)** を選択し、各行の **Search** 値を比較します。クラスター名を選択して **Metrics** を開くと、クラスター全体のチャートを表示できます。
 
@@ -58,7 +58,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Procedures>
 
-1. **ベクトル データベース** を開き、アプリケーションにサービスを提供するクラスターを特定します。
+1. **Serving クラスター** を開き、アプリケーションにサービスを提供するクラスターを特定します。
 
 1. 調査するコレクションのメトリクスチャートを開きます。
 

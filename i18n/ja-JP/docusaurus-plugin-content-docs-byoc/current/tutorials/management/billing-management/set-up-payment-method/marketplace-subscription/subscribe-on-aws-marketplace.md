@@ -48,7 +48,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Procedures>
 
-1. 検索ボックスで **Zilliz Cloud** を検索し、**Milvus ベクトルデータベース、Zilliz Cloud (Pay-as-you-go)** をクリックします。
+1. 検索ボックスで **Zilliz Cloud** を検索し、**Milvus Serving クラスター, Zilliz Cloud (Pay-as-you-go)** をクリックします。
 
     または、[このページ](https://aws.amazon.com/marketplace/pp/prodview-iqbidum7feuio?trk=8d276e92-b310-40ce-908f-23a198ca7ffc&sc_channel=el&source=zilliz) に直接アクセスすることもできます。
 

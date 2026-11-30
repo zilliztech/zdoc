@@ -26,7 +26,7 @@ import Procedures from '@site/src/components/Procedures';
 
 Zilliz Cloud を Prometheus と統合すると、Zilliz Cloud デプロイメントに関連するメトリクスを収集して監視できます。
 
-Prometheus 統合は、ベクトルデータベースのメトリクスのみをエクスポートします。ベクトル Lakebase データベースのメトリクスはエクスポートしません。
+Prometheus との統合では、Serving クラスターのメトリクスのみをエクスポートします。Lake-Search データベースのメトリクスはエクスポートしません。
 
 ## Prometheus が Zilliz Cloud メトリクスをスクレイプするよう設定する\{#configure-prometheus-to-scrape-zilliz-cloud-metrics}
 

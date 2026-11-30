@@ -28,7 +28,7 @@ import Admonition from '@theme/Admonition';
 
 Dedicated ベクトルデータベースでは、Query CU またはレプリカを手動でスケーリングするか、自動スケーリングまたはスケジュールスケーリングを構成できます。
 
-ベクトル Lakebase は自動的にスケールし、手動スケーリングは必要ありません。
+Lake-Search は自動的にスケーリングされ、手動でスケーリングする必要はありません。
 
 <Admonition type="info" title="Note">
 

@@ -1,0 +1,606 @@
+---
+title: "Lake-Search クラスターの管理 | BYOC"
+slug: /manage-lake-search-clusters
+sidebar_label: "Lake-Search クラスターの管理"
+beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
+notebook: FALSE
+description: "このガイドでは、Zilliz Cloud で Lake-Search を表示、確認、削除する方法について説明します。 | BYOC"
+type: origin
+token: L11Mw0GRTiKALikJaEycwj1wnKg
+sidebar_position: 3
+displayed_sidebar: default
+
+---
+
+import Admonition from '@theme/Admonition';
+
+
+import Procedures from '@site/src/components/Procedures';
+
+# Lake-Search クラスターの管理
+
+<FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
+
+この機能は、Enterprise プラン以上でのみ利用できます。
+
+</FeatureNote>
+
+このガイドでは、Zilliz Cloud で Lake-Search を表示、確認、削除する方法について説明します。
+
+Lake-Search クラスターは、Lake-Search ワークロードで Search を実行するためのコンピューティングリソースを提供します。リクエストが到着すると起動し、アイドル状態になると、クラスター作成時に設定された自動サスペンドのタイムアウトに基づいて 0 にスケールバックします。
+
+Lake-Search クラスターを管理するには、対象プロジェクトの Project Admin である必要があります。ロールと権限の詳細については、[プラットフォームユーザーの管理](./manage-platform-users#project-users) を参照してください。
+
+## すべての Lake-Search を表示する\{#view-all-lake-search}
+
+この操作を使用して、プロジェクトとリージョン内の Lake-Search を一覧表示します。
+
+### RESTful API を使用する\{#via-restful-api}
+
+```bash
+curl --request GET \
+     --url "${BASE_URL}/v2/clusters/onDemandClusters?projectId=proj-xxxxxxxxxxxxxxx&regionId=aws-us-west-2" \
+     --header "Authorization: Bearer ${TOKEN}" \
+     --header "Accept: application/json"
+```
+
+応答例:
+
+```bash
+{
+    "code": 0,
+    "data": {
+        "count": 2,
+        "onDemandClusters": [
+            {
+                "projectId": "proj-xxxxxxxxxxxxxxx",
+                "clusterId": "inxx-xxxxxxxxxxxxxxx",
+                "clusterName": "Cluster-01",
+                "regionId": "aws-us-west-2",
+                "cuSize": 8,
+                "status": "RUNNING",
+                "endpoint": "https://proj-xxxxxxxxxxxxxxx.aws-us-west-2.api.zillizcloud.com",
+                "privateLink": "",
+                "createdBy": "john.doe@zilliz.com",
+                "createTime": "2024-04-21T10:15:15Z",
+                "autoSuspend": 60,
+                "description": "An on-demand cluster for vector search workloads."
+            },
+            {
+                "projectId": "proj-xxxxxxxxxxxxxxx",
+                "clusterId": "inxx-xxxxxxxxxxxxxxx",
+                "clusterName": "Cluster-02",
+                "regionId": "aws-us-west-2",
+                "status": "RUNNING",
+                "cuSize": 8,
+                "endpoint": "https://proj-xxxxxxxxxxxxxxx.aws-us-west-2.api.zillizcloud.com",
+                "privateLink": "",
+                "createdBy": "john.doe@zilliz.com",
+                "createTime": "2024-04-21T10:15:16Z",
+                "autoSuspend": 60,
+                "description": "An on-demand cluster for vector search workloads."
+            }
+        ]
+    }
+}
+```
+
+### Web コンソールを使用する\{#via-web-console}
+
+![W3nYwPc0AhxRDWbjEsWceJGVnbh](https://zdoc-images.s3.us-west-2.amazonaws.com/W3nYwPc0AhxRDWbjEsWceJGVnbh.png)
+
+<Procedures>
+
+1. 対象プロジェクトを開き、クラスターを含むリージョンを選択します。
+
+1. 左側のナビゲーションで **Lake-Search** を展開し、**Lake-Search クラスター** を選択します。
+
+1. 一覧でクラスターを探し、そのステータスを確認します。
+
+</Procedures>
+
+## Lake-Search クラスターの詳細を確認する\{#check-the-details-of-a-lake-search-cluster}
+
+Lake-Search クラスターのステータスと構成を表示します。
+
+### RESTful API を使用する\{#via-restful-api}
+
+```bash
+curl --request GET \
+     --url "${BASE_URL}/v2/on-demand-compute?projectId=proj-09ee1f4b1151d5dd1edbc5&regionId=aws-us-west-2" \
+     --header "Authorization: Bearer ${TOKEN}" \
+     --header "Accept: application/json"
+```
+
+応答例:
+
+```bash
+{
+  "code": 0,
+  "data": {
+    "projectId": "proj-09ee1f4b1151d5dd1edbc5",
+    "regionId": "aws-us-west-2",
+    "status": "enabled"
+  }
+}
+```
+
+### Web コンソールを使用する\{#via-web-console}
+
+![XiWTwTJ3mhgjHBbS5dycYi4bn4c](https://zdoc-images.s3.us-west-2.amazonaws.com/XiWTwTJ3mhgjHBbS5dycYi4bn4c.png)
+
+<Procedures>
+
+1. プロジェクトとリージョンの [Lake-Search の一覧](./manage-lake-search-clusters#via-web-console) を開きます。
+
+1. 確認するクラスターの名前を選択します。
+
+1. **Overview** タブで、クラスターのステータス、接続の詳細、コンピューティング設定を確認します。
+
+</Procedures>
+
+## クラスターのステータスについて\{#understand-cluster-status}
+
+Lake-Search クラスターは、リクエストのアクティビティに基づいてステータスを自動的に変更します。
+
+| ステータス | 説明 |
+| --- | --- |
+| `RUNNING` | クラスターにはアクティブなコンピューティングリソースがあり、検索またはクエリのリクエストを処理できます。 |
+| `SUSPENDED` | 設定されたアイドルタイムアウト後にクラスターが 0 にスケールダウンしました。サスペンド中はコンピューティングコストが発生しません。 |
+| `DELETING` | クラスターは削除中であり、使用できません。 |
+
+サスペンドされた Lake-Search クラスターにリクエストが届くと、Zilliz Cloud はワークロード用のコンピューティングリソースを起動します。設定された `autoSuspend` 期間内にリクエストを受信しない場合、クラスターは 0 にスケールバックします。
+
+## Lake-Search クラスターの名前を変更する\{#rename-a-lake-search-cluster}
+
+- **RESTful API を使用する場合**
+
+    次の例では、クラスター名を変更します。詳細については、[Update Lake-Search](/reference/restful/update-on-demand-cluster-v2) を参照してください。
+
+    ```bash
+    curl --request PATCH \
+    --url "${BASE_URL}/v2/clusters/onDemandClusters/${CLUSTER_ID}" \
+    --header "Authorization: Bearer ${TOKEN}" \
+    --header "OrgId: org-xxxxxxxxxxxxxxxxxxx" \
+    --header "Content-Type: application/json" \
+    -d '{
+        "clusterName": "New Cluster Name"
+    }'
+    ```
+
+    出力例は以下の通りです。
+
+    ```json
+    {
+        "code": 0,
+        "data": {
+            "clusterId": "inxx-xxxxxxxxxxxxxxx",
+            "prompt": "successfully submitted. Cluster is being upgraded, which is expected to take several minutes. You can access data about the creation progress and status of your cluster by DescribeCluster API. Once the cluster status is RUNNING, you may access your vector database using the SDK."
+        }
+    }
+    ```
+
+- **Web コンソールを使用する場合**
+
+    <Procedures>
+
+    1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console) を開きます。
+
+    1. **Actions** を開き、**Edit** を選択します。
+
+        ![クラスターの Actions メニューの Edit。](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-in-the-cluster-actions-menu.png "クラスターの Actions メニューの Edit。")
+
+    1. **クラスター Name** に新しい名前を入力し、**Save** をクリックします。
+
+        ![Edit On-demand クラスター ダイアログの クラスター Name と Save。](https://zdoc-images.s3.us-west-2.amazonaws.com/cluster-name-and-save-in-the-edit-on-demand-cluster-dialog.png "Edit On-demand クラスター ダイアログの クラスター Name と Save。")
+
+    </Procedures>
+
+## Lake-Search クラスターの説明を編集する\{#edit-the-description-of-a-lake-search-cluster}
+
+- **RESTful API を使用する場合**
+
+    次の例では、クラスターの説明を変更します。詳細については、[Update Lake-Search](/reference/restful/update-on-demand-cluster-v2) を参照してください。
+
+    ```bash
+    curl --request PATCH \
+    --url "${BASE_URL}/v2/clusters/onDemandClusters/${CLUSTER_ID}" \
+    --header "Authorization: Bearer ${TOKEN}" \
+    --header "OrgId: org-xxxxxxxxxxxxxxxxxxx" \
+    --header "Content-Type: application/json" \
+    -d '{
+        "description": ""
+    }'
+    ```
+
+    出力例は以下の通りです。
+
+    ```json
+    {
+        "code": 0,
+        "data": {
+            "clusterId": "inxx-xxxxxxxxxxxxxxx",
+            "prompt": "successfully submitted. Cluster is being upgraded, which is expected to take several minutes. You can access data about the creation progress and status of your cluster by DescribeCluster API. Once the cluster status is RUNNING, you may access your vector database using the SDK."
+        }
+    }
+    ```
+
+- **Web コンソールを使用する場合**
+
+    <Procedures>
+
+    1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console) を開きます。
+
+    1. **Actions** を開き、**Edit** を選択します。
+
+        ![クラスターの Actions メニューの Edit。](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-in-the-cluster-actions-menu.png "クラスターの Actions メニューの Edit。")
+
+    1. **Description** に新しい説明を入力し、**Save** をクリックします。
+
+        ![Edit On-demand クラスター ダイアログの Description と Save。](https://zdoc-images.s3.us-west-2.amazonaws.com/description-and-save-in-the-edit-on-demand-cluster-dialog.png "Edit On-demand Cluster ダイアログの Description と Save。")
+
+    </Procedures>
+
+## Lake-Search クラスターを変更する\{#modify-a-lake-search-cluster}
+
+Lake-Search クラスターの名前、説明、自動サスペンド設定などの設定を変更できます。
+
+- **RESTful API を使用する場合**
+
+    既存の Lake-Search クラスターの名前、説明、自動サスペンド時間、クエリ CU 数を変更できます。詳細については、[Update Lake-Search](/reference/restful/update-on-demand-cluster-v2) を参照してください。
+
+    ```bash
+    export TOKEN="YOUR_API_KEY"
+    export CLUSTER_ID="inxx-xxxxxxxxxxxxxxx"
+    
+    curl --request PATCH \
+         --url "https://${BASE_URL}/v2/clusters/onDemandClusters/in07-7d6ac8697204a6a" \
+         --header "Authorization: Bearer ${API_KEY}" \
+         --header "Accept: application/json" \
+         --header "Content-Type: application/json" \
+         --data-raw '{
+            "autoSuspend": "5m",
+            "clusterName": "my-on-demand-updated",
+            "description": "Updated on-demand cluster description",
+            "cuSize": 32
+          }'
+    ```
+
+    出力例は以下の通りです。
+
+    ```bash
+    {
+      "code": 0,
+      "data": {
+        "clusterId": "inxx-xxxxxxxxxxxxxxx",
+        "prompt": "Successfully submitted."
+      }
+    }
+    ```
+
+- **Web コンソールを使用する場合**
+
+    既存の Lake-Search クラスターの名前、説明、自動サスペンド時間、クエリ CU 数は、Web コンソールから変更できます。
+
+    ![M2XMwoWoih17BRbqhGhcb6i9njg](https://zdoc-images.s3.us-west-2.amazonaws.com/M2XMwoWoih17BRbqhGhcb6i9njg.png)
+
+    <Procedures>
+
+    1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console) を開きます。
+
+    1. **Actions** を開き、**Edit** を選択します。
+
+    1. Lake-Search クラスターの次の設定を変更できます：
+
+        - Lake-Search クラスター名
+
+        - 説明
+
+        - クエリ CU
+
+        - Auto Suspend
+
+    1. **Save** をクリックします。
+
+    </Procedures>
+
+## keep-warm スケジュールを構成する\{#configure-a-keep-warm-schedule}
+
+keep-warm スケジュールは、毎週繰り返される時間枠の間、Lake-Search クラスターを実行状態に保ちます。keep-warm 時間枠が開始されると、Lake-Search クラスターがサスペンドされている場合、Zilliz Cloud はそのクラスターを再開します。時間枠の間は、`Auto Suspend` が抑止されます。時間枠が終了すると、Lake-Search クラスターは既存の自動サスペンドポリシーに再び従います。
+
+keep-warm スケジュールは `Auto Suspend` を永続的に無効化するものではなく、keep-warm 時間枠の終了時に Lake-Search クラスターを能動的にサスペンドするものでもありません。
+
+<Admonition type="info" title="Note">
+
+keep-warm 時間枠中に Lake-Search クラスターをサスペンドするには、先に keep-warm スケジュールを無効化するか削除してください。
+
+</Admonition>
+
+各 Lake-Search クラスターには keep-warm スケジュールを 1 つ設定できます。スケジュールには 1～10 個の週次ルールを含めることができます。各ルールは組織のシステムタイムゾーンを使用し、曜日、開始時刻、終了時刻を含みます。
+
+### RESTful API を使用する\{#via-restful-api}
+
+既存の Lake-Search API を使用して keep-warm スケジュールを構成します。keep-warm 構成は、作成、詳細取得、更新の各 API の `keepWarm` オブジェクトで指定します。
+
+#### keep-warm スケジュールを作成する\{#create-a-keep-warm-schedule}
+
+Lake-Search クラスターの作成時に keep-warm スケジュールを構成するには、作成リクエストに `keepWarm` を含めます。
+
+次の例では、平日の `09:00` から `18:00` までの keep-warm スケジュールを含む Lake-Search クラスターを作成します。
+
+```bash
+curl --request POST \
+  --url "${BASE_URL}/v2/clusters/createOnDemandCluster" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "OrgId: org-xxxxxxxxxxxxxxxxxxx" \
+  --header "Content-Type: application/json" \
+  -d '{
+    "projectId": "proj-xxxxxxxxxxxxxxxxxxx",
+    "regionId": "aws-us-west-2",
+    "cuSize": 8,
+    "clusterName": "my-on-demand-cluster",
+    "autoSuspend": "5m",
+    "keepWarm": {
+      "enabled": true,
+      "schedules": [
+        {
+          "daysOfWeek": [1, 2, 3, 4, 5],
+          "startTime": "09:00",
+          "endTime": "18:00"
+        }
+      ]
+    }
+  }'
+```
+
+応答例:
+
+```json
+{
+  "code": 0,
+  "data": {
+    "clusterId": "inxx-xxxxxxxxxxxxxxx",
+    "prompt": "successfully submitted. Cluster is being created."
+  }
+}
+```
+
+#### keep-warm スケジュールを表示する\{#view-a-keep-warm-schedule}
+
+次の例では、Lake-Search クラスターの keep-warm スケジュールを確認します。
+
+```bash
+curl --request GET \
+  --url "${BASE_URL}/v2/clusters/onDemandClusters/${CLUSTER_ID}" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "OrgId: org-xxxxxxxxxxxxxxxxxxx" \
+  --header "Accept: application/json"
+```
+
+応答例:
+
+```json
+{
+  "code": 0,
+  "data": {
+    "clusterId": "inxx-xxxxxxxxxxxxxxx",
+    "clusterName": "my-on-demand-cluster",
+    "status": "RUNNING",
+    "autoSuspend": 300,
+    "keepWarmActive": true,
+    "keepWarm": {
+      "enabled": true,
+      "systemTimezone": "Asia/Shanghai",
+      "schedules": [
+        {
+          "daysOfWeek": [1, 2, 3, 4, 5],
+          "startTime": "09:00",
+          "endTime": "18:00"
+        }
+      ],
+      "nextTransitionAt": "2026-09-15T10:00:00Z",
+      "nextTransitionType": "END"
+    }
+  }
+}
+```
+
+スケジュールが構成されていない場合、`keepWarm` は `null` で、`keepWarmActive` は `false` です。
+
+#### keep-warm スケジュールを更新する\{#update-a-keep-warm-schedule}
+
+keep-warm スケジュールを更新するには、完全な `keepWarm` オブジェクトを含む `PATCH` リクエストを送信します。Zilliz Cloud は既存のスケジュールを送信されたスケジュールに置き換えます。
+
+次の例では、既存の Lake-Search クラスターの keep-warm スケジュールを更新します。
+
+```bash
+curl --request PATCH \
+  --url "${BASE_URL}/v2/clusters/onDemandClusters/${CLUSTER_ID}" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "OrgId: org-xxxxxxxxxxxxxxxxxxx" \
+  --header "Content-Type: application/json" \
+  -d '{
+    "keepWarm": {
+      "enabled": true,
+      "schedules": [
+        {
+          "daysOfWeek": [1, 2, 3, 4, 5],
+          "startTime": "09:00",
+          "endTime": "18:00"
+        }
+      ]
+    }
+  }'
+```
+
+応答例:
+
+```json
+{
+  "code": 0,
+  "data": {
+    "clusterId": "inxx-xxxxxxxxxxxxxxx"
+  }
+}
+```
+
+#### keep-warm スケジュールを無効化する\{#disable-a-keep-warm-schedule}
+
+keep-warm スケジュールを無効化するには、完全な `keepWarm` オブジェクトを含む `PATCH` リクエストを送信し、`enabled` を `false` に設定します。
+
+<Admonition type="info" title="Note">
+
+スケジュールを無効化しても、構成済みのすべてのルールが保持されます。Lake-Search が keep-warm 時間枠内にある場合、Zilliz Cloud は直ちに keep-warm モードを終了します。スケジュールによって Lake-Search クラスターがサスペンドされることはありません。
+
+</Admonition>
+
+次の例では、既存の keep-warm スケジュールを無効化します。
+
+```bash
+curl --request PATCH \
+  --url "${BASE_URL}/v2/clusters/onDemandClusters/${CLUSTER_ID}" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "OrgId: org-xxxxxxxxxxxxxxxxxxx" \
+  --header "Content-Type: application/json" \
+  -d '{
+    "keepWarm": {
+      "enabled": false,
+      "schedules": [
+        {
+          "daysOfWeek": [1, 2, 3, 4, 5],
+          "startTime": "09:00",
+          "endTime": "18:00"
+        }
+      ]
+    }
+  }'
+```
+
+応答例:
+
+```json
+{
+  "code": 0,
+  "data": {
+    "clusterId": "inxx-xxxxxxxxxxxxxxx"
+  }
+}
+```
+
+#### keep-warm スケジュールを削除する\{#delete-a-keep-warm-schedule}
+
+keep-warm スケジュールを削除すると、スケジュールとすべてのルールが削除されます。Lake-Search、データ、イベント、監査レコードは削除されません。
+
+keep-warm スケジュールを削除するには、空の `schedules` リストを含む `PATCH` リクエストを送信します。
+
+```bash
+curl --request PATCH \
+  --url "${BASE_URL}/v2/clusters/onDemandClusters/${CLUSTER_ID}" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "OrgId: org-xxxxxxxxxxxxxxxxxxx" \
+  --header "Content-Type: application/json" \
+  -d '{
+    "keepWarm": {
+      "enabled": false,
+      "schedules": []
+    }
+  }'
+```
+
+応答例:
+
+```json
+{
+  "code": 0,
+  "data": {
+    "clusterId": "inxx-xxxxxxxxxxxxxxx"
+  }
+}
+```
+
+### Web コンソールを使用する\{#via-web-console}
+
+![EnHUwxZCUhT8hlbvMJRchiAQnfY](https://zdoc-images.s3.us-west-2.amazonaws.com/EnHUwxZCUhT8hlbvMJRchiAQnfY.png)
+
+<Procedures>
+
+1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console) を開きます。
+
+1. **Actions** を開き、**Edit Keep-warm** を選択します。
+
+1. **Enable Schedule** をオンにします。
+
+1. **Rules** で、最初のルールの曜日を選択します。
+
+1. それらの曜日の **Start Time** と **End Time** を設定します。
+
+1. 別の週次ルールを追加するには、**+ Rule** をクリックし、その曜日と時刻を設定します。
+
+1. **Save** をクリックします。
+
+</Procedures>
+
+クラスターの詳細ページには、keep-warm スケジュールのステータスが表示されます。スケジュールが構成されている場合は、次回の切り替え時刻も表示されます。
+
+Lake-Search が現在 keep-warm 時間枠内にある場合、ページにはプライマリのクラスターステータスの横にセカンダリの **Keep-warm** タグが表示されます。
+
+![IF04w32RNhEbr7b8OBUcM8n3nnc](https://zdoc-images.s3.us-west-2.amazonaws.com/IF04w32RNhEbr7b8OBUcM8n3nnc.png)
+
+スケジュールを無効化しても、構成済みのすべてのルールが保持されます。Lake-Search が keep-warm 時間枠内にある場合、Zilliz Cloud は直ちに keep-warm モードを終了します。スケジュールによって Lake-Search クラスターがサスペンドされることはありません。スケジュールを無効化するには、**Actions** を開き、**Edit Keep-warm** を選択し、**Enable Schedule** をオフにして、**Save** をクリックします。
+
+![OzydwQkLjhVsoBbckHzciUAbnmc](https://zdoc-images.s3.us-west-2.amazonaws.com/OzydwQkLjhVsoBbckHzciUAbnmc.png)
+
+## Lake-Search クラスターを削除する\{#drop-a-lake-search-cluster}
+
+<Admonition type="danger" title="Danger">
+
+Lake-Search クラスターを削除すると、直ちに削除され、復元できません。この操作は元に戻せません。
+
+</Admonition>
+
+### RESTful API を使用する\{#via-restful-api}
+
+```bash
+curl --request DELETE \
+     --url "${BASE_URL}/v2/clusters/onDemandClusters/inxx-xxxxxxxxxxxxxxx" \
+     --header "Authorization: Bearer ${TOKEN}" \
+     --header "Accept: application/json"
+```
+
+応答例:
+
+```bash
+{
+  "code": 0,
+  "data": {
+    "clusterId": "inxx-xxxxxxxxxxxxxxx",
+    "status": "DELETING"
+  }
+}
+```
+
+### Web コンソールを使用する\{#via-web-console}
+
+![H9p9wioiohNX3Ub6evBcWGTBnse](https://zdoc-images.s3.us-west-2.amazonaws.com/H9p9wioiohNX3Ub6evBcWGTBnse.png)
+
+<Procedures>
+
+1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console) を開きます。
+
+1. **Actions** を開き、**Drop** を選択します。
+
+1. 確認ダイアログで、表示されているクラスター名を正確に入力します。
+
+1. **Drop** をクリックして確定します。
+
+</Procedures>
+
+## 関連トピック\{#related-topics}
+
+- Lake-Search クラスターを作成するには、[Lake-Search を作成する](./create-lake-search-cluster) を参照してください。
+
+
+- プロジェクトエンドポイント経由で接続するには、[Lake-Search の Search 用の接続](./connect-for-lake-search) を参照してください。
