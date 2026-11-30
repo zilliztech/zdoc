@@ -1,7 +1,7 @@
 ```shell
 # Zilliz CLI
 # Prerequisite: run zilliz login and select your cluster with zilliz context set.
-# Select an on-demand cluster containing product_catalog.
+# Select a Lake-Search cluster containing product_catalog.
 zilliz vector search \
   --collection product_catalog \
   --body '{
