@@ -1817,7 +1817,7 @@
           {
             "name": "clusterId",
             "in": "query",
-            "description": "The ID of the on-demand cluster that this operation will be performed on. This parameter applies only when you use an on-demand compute endpoint.",
+            "description": "The ID of the Compute Cluster that this operation will be performed on. This parameter applies only when you use a Vector Lakebase endpoint.",
             "required": true,
             "schema": {
               "type": "string"
@@ -1825,10 +1825,10 @@
             "example": "inxx-xxxxxxxxxxxxxxxxx",
             "x-i18n": {
               "zh-CN": {
-                "description": "按需集群 ID，此操作将在该集群上执行。此参数仅在使用项目端点（按需）时适用。"
+                "description": "Compute Cluster ID，此操作将在该 Compute Cluster 上执行。此参数仅在使用 Vector Lakebase 端点时适用。"
               },
               "ja-JP": {
-                "description": "この操作の実行対象となる on-demand cluster の ID です。このパラメーターは、on-demand compute endpoint を使用する場合にのみ適用されます。"
+                "description": "この操作の実行対象となる Compute Cluster の ID です。このパラメーターは、Vector Lakebase endpoint を使用する場合にのみ適用されます。"
               }
             },
             "x-include-target": [
@@ -2496,7 +2496,7 @@
           {
             "name": "clusterId",
             "in": "query",
-            "description": "The ID of the on-demand cluster that search will be performed on. This parameter applies only when you use an on-demand compute endpoint.",
+            "description": "The ID of the Compute Cluster that search will be performed on. This parameter applies only when you use a Vector Lakebase endpoint.",
             "required": true,
             "schema": {
               "type": "string"
@@ -2504,10 +2504,10 @@
             "example": "inxx-xxxxxxxxxxxxxxxxx",
             "x-i18n": {
               "zh-CN": {
-                "description": "按需集群 ID，搜索将在该集群上执行。此参数仅在使用项目端点（按需）时适用。"
+                "description": "Compute Cluster ID，搜索将在该 Compute Cluster 上执行。此参数仅在使用 Vector Lakebase 端点时适用。"
               },
               "ja-JP": {
-                "description": "検索を実行する on-demand cluster の ID。このパラメータは、on-demand compute endpoint を使用する場合にのみ適用されます。"
+                "description": "検索を実行する Compute Cluster の ID。このパラメータは、Vector Lakebase endpoint を使用する場合にのみ適用されます。"
               }
             },
             "x-include-target": [
@@ -4239,7 +4239,7 @@
           {
             "name": "clusterId",
             "in": "query",
-            "description": "The ID of the on-demand cluster that this operation will be performed on. This parameter applies only when you use an on-demand compute endpoint.",
+            "description": "The ID of the Compute Cluster that this operation will be performed on. This parameter applies only when you use a Vector Lakebase endpoint.",
             "required": true,
             "schema": {
               "type": "string"
@@ -4247,10 +4247,10 @@
             "example": "inxx-xxxxxxxxxxxxxxxxx",
             "x-i18n": {
               "zh-CN": {
-                "description": "按需集群 ID，此操作将在该集群上执行。此参数仅在使用项目端点（按需）时适用。"
+                "description": "Compute Cluster ID，此操作将在该 Compute Cluster 上执行。此参数仅在使用 Vector Lakebase 端点时适用。"
               },
               "ja-JP": {
-                "description": "この操作の実行対象となる on-demand cluster の ID です。このパラメータは、on-demand compute endpoint を使用する場合にのみ適用されます。"
+                "description": "この操作の実行対象となる Compute Cluster の ID です。このパラメータは、Vector Lakebase endpoint を使用する場合にのみ適用されます。"
               }
             },
             "x-include-target": [
@@ -6018,7 +6018,7 @@
           {
             "name": "clusterId",
             "in": "query",
-            "description": "The ID of the on-demand cluster that this operation will be performed on. This parameter applies only when you use an on-demand compute endpoint.",
+            "description": "The ID of the Compute Cluster that this operation will be performed on. This parameter applies only when you use a Vector Lakebase endpoint.",
             "required": true,
             "schema": {
               "type": "string"
@@ -6026,10 +6026,10 @@
             "example": "inxx-xxxxxxxxxxxxxxxxx",
             "x-i18n": {
               "zh-CN": {
-                "description": "按需集群 ID，此操作将在该集群上执行。此参数仅在使用项目端点（按需）时适用。"
+                "description": "Compute Cluster ID，此操作将在该 Compute Cluster 上执行。此参数仅在使用 Vector Lakebase 端点时适用。"
               },
               "ja-JP": {
-                "description": "この操作を実行する on-demand cluster の ID です。このパラメータは、on-demand compute endpoint を使用する場合にのみ適用されます。"
+                "description": "この操作を実行する Compute Cluster の ID です。このパラメータは、Vector Lakebase endpoint を使用する場合にのみ適用されます。"
               }
             },
             "x-include-target": [
@@ -6681,7 +6681,7 @@
           "key": "cluster",
           "label": "Cluster Endpoint",
           "url": "https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530",
-          "prompt": "Use the cluster endpoint if you are using serving clusters.\n<ul><li><p><b>Free & Serverless</b></p><p><code>https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com</code></p></li><li><p><b>Dedicated</b></p><p><code>https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530</code></p></li></ul>",
+          "prompt": "Use the cluster endpoint if you are using vector databases.\n<ul><li><p><b>Free & Serverless</b></p><p><code>https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com</code></p></li><li><p><b>Dedicated</b></p><p><code>https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530</code></p></li></ul>",
           "x-i18n": {
             "zh-CN": {
               "label": "集群端点",
@@ -6699,17 +6699,17 @@
         },
         {
           "key": "on-demand-compute",
-          "label": "Project Endpoint (On-Demand)",
+          "label": "Project Endpoint (Vector Lakebase)",
           "url": "https://{project-id}.{region}.api.zillizcloud.com",
-          "prompt": "<p>Use the on-demand compute endpoint if you are using on-demand clusters.</p><p><code>https://{project-id}.{region}.api.zillizcloud.com</code></p>",
+          "prompt": "<p>Use the Vector Lakebase endpoint if you are using Compute Clusters.</p><p><code>https://{project-id}.{region}.api.zillizcloud.com</code></p>",
           "x-i18n": {
             "zh-CN": {
-              "label": "项目端点（按需）",
-              "prompt": "<p>如果您使用的是按需集群，请使用项目端点（按需）。</p><p><code>https://{project-id}.{region}.api.zillizcloud.com</code></p>"
+              "label": "项目端点（Vector Lakebase）",
+              "prompt": "<p>如果您使用的是 Compute Cluster，请使用项目端点（Vector Lakebase）。</p><p><code>https://{project-id}.{region}.api.zillizcloud.com</code></p>"
             },
             "ja-JP": {
-              "label": "プロジェクトエンドポイント（オンデマンド）",
-              "prompt": "<p>オンデマンドクラスターを使用している場合は、オンデマンドコンピュートエンドポイントを使用してください。</p><p><code>https://{project-id}.{region}.api.zillizcloud.com</code></p>"
+              "label": "プロジェクトエンドポイント（Vector Lakebase）",
+              "prompt": "<p>Vector Lakebase Compute Clusterを使用している場合は、Vector Lakebaseエンドポイントを使用してください。</p><p><code>https://{project-id}.{region}.api.zillizcloud.com</code></p>"
             }
           },
           "shell": "export PROJECT_ENDPOINT=\"https://{project-id}.{region}.api.zillizcloud.com\"",

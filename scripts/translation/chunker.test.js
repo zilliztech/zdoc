@@ -1,8 +1,6 @@
 'use strict'
 
 const assert = require('node:assert/strict')
-const fs = require('node:fs')
-const path = require('node:path')
 const test = require('node:test')
 const { chunkDocument, DEFAULT_MAX_CHARS } = require('./chunker')
 
@@ -90,24 +88,35 @@ test('ignores Java generic types while finding the end of a JSX container', () =
   assert.ok(chunks.some(chunk => chunk.source.startsWith('## After')))
 })
 
-test('keeps timeout-prone guides below a 20k request budget by default', () => {
-  const files = [
-    'content/en/guides/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/tutorial-implement-time-based-ranking.md',
-    'content/en/guides/tutorials/development/schema/use-number-field.md',
-    'content/en/guides/tutorials/development/search-and-query/single-vector-search.md',
-    'content/en/byoc/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/tutorial-implement-time-based-ranking.md',
-    'content/en/byoc/tutorials/development/schema/use-geometry-field.md',
-    'content/en/byoc/tutorials/development/search-and-query/single-vector-search.md',
-  ]
-  for (const file of files) {
-    const source = fs.readFileSync(path.resolve(file), 'utf8')
-    const chunks = chunkDocument(source)
-    assertLossless(source, chunks)
-    assert.ok(
-      Math.max(...chunks.map(chunk => chunk.source.length)) <= 20000,
-      `${file} exceeded the safe request budget`,
-    )
-  }
+test('keeps worst-case oversized documents below the 20k request budget by default', () => {
+  // Guides pages are Fetch-owned publication state and can disappear from a
+  // checkout at any time, so the budget regression is pinned with a synthetic
+  // worst case (CJK prose, a long code fence, and a wide table) instead of
+  // reading live content paths.
+  const section = [
+    '## Time-based ranking decay',
+    '',
+    'Time-based ranking decays stale scores so the relevance window matches the query intent.',
+    '下面的示例把按小时衰减的分数折叠进排序表达式,并保持可复现的输出结构。',
+    '',
+    '```python',
+    ...Array.from({length: 24}, (_, line) => `score = score * decay(${line}, window_hours=72)  # step ${line}`),
+    '```',
+    '',
+    '| rank | document | decayed score | freshness bucket |',
+    '| ---- | -------- | ------------- | ---------------- |',
+    ...Array.from({length: 60}, (_, row) => `| ${row + 1} | doc-${row + 1} | ${(0.99 ** row).toFixed(6)} | bucket-${row % 7} |`),
+    '',
+  ].join('\n')
+  const source = `# Implement time-based ranking\n\n${Array.from({length: 12}, () => section).join('\n')}\n`
+
+  const chunks = chunkDocument(source)
+  assertLossless(source, chunks)
+  assert.ok(chunks.length > 1, 'the worst-case document must split into multiple requests')
+  assert.ok(
+    Math.max(...chunks.map(chunk => chunk.source.length)) <= 20000,
+    'exceeded the safe request budget',
+  )
   assert.equal(DEFAULT_MAX_CHARS, 20000)
 })
 

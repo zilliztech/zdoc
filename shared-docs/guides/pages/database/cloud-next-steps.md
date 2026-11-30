@@ -2,4 +2,4 @@
 
 - [Database Explained](database-concept.md)
 
-- [Database for On-Demand Search](on-demand-database.md)
+- [Databases in Vector Lakebase](on-demand-database.md)

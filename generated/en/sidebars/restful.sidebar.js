@@ -406,25 +406,6 @@ module.exports = [
           },
           {
             "type": "category",
-            "label": "On-Demand Compute (V2)",
-            "key": "category:v2/control-plane-v2/on-demand-compute-v2",
-            "items": [
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-compute-v2/enable-on-demand-compute-v2",
-                "label": "Enable On-Demand Compute (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-compute-v2/enable-on-demand-compute-v2"
-              },
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-compute-v2/describe-on-demand-compute-v2",
-                "label": "Describe On-Demand Compute (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-compute-v2/describe-on-demand-compute-v2"
-              }
-            ]
-          },
-          {
-            "type": "category",
             "label": "Global Clusters (V2)",
             "key": "category:v2/control-plane-v2/global-clusters-v2",
             "items": [
@@ -603,43 +584,6 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/batch-job-v2/create-backfill-precheck-job-v2",
                 "label": "Create Backfill Precheck Job (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/batch-job-v2/create-backfill-precheck-job-v2"
-              }
-            ]
-          },
-          {
-            "type": "category",
-            "label": "On-Demand Cluster Operations (V2)",
-            "key": "category:v2/control-plane-v2/on-demand-cluster-operations-v2",
-            "items": [
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/create-on-demand-cluster-v2",
-                "label": "Create On-Demand Cluster (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/create-on-demand-cluster-v2"
-              },
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/list-on-demand-clusters-v2",
-                "label": "List On-Demand Clusters (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/list-on-demand-clusters-v2"
-              },
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/delete-on-demand-cluster-v2",
-                "label": "Delete On-Demand Cluster (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/delete-on-demand-cluster-v2"
-              },
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/describe-on-demand-cluster-v2",
-                "label": "Describe On-Demand Cluster (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/describe-on-demand-cluster-v2"
-              },
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/update-on-demand-cluster-v2",
-                "label": "Update On-Demand Cluster (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/on-demand-cluster-operations-v2/update-on-demand-cluster-v2"
               }
             ]
           },
@@ -1379,6 +1323,62 @@ module.exports = [
                 "id": "api/restful/restful/v2/data-plane/privilege-group-operations-v2/remove-privileges-from-group-v2",
                 "label": "Remove Privileges from Group (V2)",
                 "key": "doc:api/restful/restful/v2/data-plane/privilege-group-operations-v2/remove-privileges-from-group-v2"
+              }
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Vector Lakebase (V2)",
+            "key": "category:v2/data-plane-v2/vector-lakebase-v2",
+            "items": [
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-v2/enable-vector-lakebase-v2",
+                "label": "Enable Vector Lakebase (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-v2/enable-vector-lakebase-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-v2/describe-compute-cluster-in-vector-lakebase-status-v2",
+                "label": "Describe Compute Cluster in Vector Lakebase Status (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-v2/describe-compute-cluster-in-vector-lakebase-status-v2"
+              }
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Vector Lakebase Operations (V2)",
+            "key": "category:v2/data-plane-v2/vector-lakebase-operations-v2",
+            "items": [
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/create-compute-cluster-in-vector-lakebase-v2",
+                "label": "Create Compute Cluster in Vector Lakebase (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/create-compute-cluster-in-vector-lakebase-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/list-compute-clusters-in-vector-lakebase-v2",
+                "label": "List Compute Clusters in Vector Lakebase (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/list-compute-clusters-in-vector-lakebase-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/delete-compute-cluster-in-vector-lakebase-v2",
+                "label": "Delete Compute Cluster in Vector Lakebase (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/delete-compute-cluster-in-vector-lakebase-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/describe-compute-cluster-in-vector-lakebase-v2",
+                "label": "Describe Compute Cluster in Vector Lakebase (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/describe-compute-cluster-in-vector-lakebase-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/update-compute-cluster-in-vector-lakebase-v2",
+                "label": "Update Compute Cluster in Vector Lakebase (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/update-compute-cluster-in-vector-lakebase-v2"
               }
             ]
           },

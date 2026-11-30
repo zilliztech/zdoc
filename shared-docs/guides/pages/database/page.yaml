@@ -4,8 +4,8 @@ source:
   file: site/en/userGuide/manage_databases.md
 
 metadata:
-  title: Database in Serving Clusters
-  description: A database in a serving cluster is a logical container for collections hosted by a Dedicated serving cluster. Use this page to create, view, configure, use, and drop databases through a serving cluster endpoint.
+  title: Databases in Vector Database
+  description: A database in a Vector Database is a logical container for collections hosted by a Dedicated cluster. Use this page to create, view, configure, use, and drop databases through a Vector Database endpoint.
 
 publish:
   - manual: guides
