@@ -5,15 +5,15 @@
   "01-import-operations.json": "f60830d79ab1",
   "02-collection-operations.json": "ae8c57b09ca4",
   "03-vector-operations.json": "27bc31e809dd",
-  "04-vector-operations-v2.json": "1871c1e8279c",
-  "05-collection-operations-v2.json": "d46c4d7175b8",
-  "06-database-operations-v2.json": "d8de4315b0db",
-  "07-index-operations-v2.json": "7f74e59f2915",
+  "04-vector-operations-v2.json": "9e7bbab3ec12",
+  "05-collection-operations-v2.json": "67087d52cb9e",
+  "06-database-operations-v2.json": "5a921e66125f",
+  "07-index-operations-v2.json": "8d97e93cc78a",
   "08-partition-operations-v2.json": "77c60f81b12a",
   "09-role-operations-v2.json": "7930c706c338",
   "10-resource-group-v2.json": "f3d4eac72970",
-  "11-import-operations-v2.json": "5923b0334602",
-  "12-alias-operations-v2.json": "9ecfbe24e20c",
+  "11-import-operations-v2.json": "f2d178de15b7",
+  "12-alias-operations-v2.json": "ee3a49401ffb",
   "13-user-operations-v2.json": "10756aa34d80",
   "14-privilege-group-operations-v2.json": "813768dc3ff8",
   "15-cloud-meta.json": "1596c95f7dc7",
@@ -30,16 +30,16 @@
   "26-cloud-job-v2.json": "ced1a80f1f94",
   "27-invoices-v2.json": "e6d0377f311f",
   "28-usage-v2.json": "846526bc2445",
-  "29-on-demand-compute-v2.json": "234706688345",
+  "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "9cba0ce6ed90",
   "31-storage-integration-v2.json": "c046a25cf024",
   "32-spark-job-v2.json": "e02b883ff933",
-  "33-on-demand-cluster-operations-v2.json": "99687e17db09",
-  "34-cloud-access-control-operations-v2.json": "d912f14d9bef",
+  "33-on-demand-cluster-operations-v2.json": "78389d95851a",
+  "34-cloud-access-control-operations-v2.json": "67329dd655c7",
   "35-cloud-api-key-operations-v2.json": "3b79107fdc4e",
   "36-private-endpoint-operations-v2.json": "4397375081f7",
-  "37-file-resource-operations-v2.json": "3a9aa6e9628c",
-  "38-snapshot-operations-v2.json": "08e4332af3eb"
+  "37-file-resource-operations-v2.json": "e72da7299dd3",
+  "38-snapshot-operations-v2.json": "645d719b4ab2"
  },
  "operationCount": 240,
  "operations": [
@@ -38239,9 +38239,9 @@
    "fragment": "29-on-demand-compute-v2.json",
    "path": "/v2/on-demand-compute/enable",
    "method": "post",
-   "summary": "Enable Vector Lakebase",
+   "summary": "Enable Lake-Search",
    "tags": [
-    "Vector Lakebase (V2)"
+    "Lake-Search (V2)"
    ],
    "parameters": [
     {
@@ -38385,9 +38385,9 @@
    "fragment": "29-on-demand-compute-v2.json",
    "path": "/v2/on-demand-compute",
    "method": "get",
-   "summary": "Describe Compute Cluster in Vector Lakebase Status",
+   "summary": "Describe Lake-Search Status",
    "tags": [
-    "Vector Lakebase (V2)"
+    "Lake-Search (V2)"
    ],
    "parameters": [
     {
@@ -44419,9 +44419,9 @@
    "fragment": "33-on-demand-cluster-operations-v2.json",
    "path": "/v2/clusters/createOnDemandCluster",
    "method": "post",
-   "summary": "Create Compute Cluster in Vector Lakebase",
+   "summary": "Create Lake-Search Cluster",
    "tags": [
-    "Vector Lakebase Operations (V2)"
+    "Lake-Search Operations (V2)"
    ],
    "parameters": [
     {
@@ -44610,7 +44610,7 @@
        "code": 0,
        "data": {
         "clusterId": "inxx-xxxxxxxxxxxxxxx",
-        "prompt": "Successfully submitted. The Compute Cluster is being created. Use the Describe Compute Cluster in Vector Lakebase API to check its creation progress and status. Once the Compute Cluster status is RUNNING, use your API key to access the Compute Cluster."
+        "prompt": "Successfully submitted. The Lake-Search cluster is being created. Use the Describe Lake-Search Cluster API to check its creation progress and status. Once the cluster status is RUNNING, use your API key to access the cluster."
        }
       }
      },
@@ -44621,7 +44621,7 @@
        "code": 0,
        "data": {
         "clusterId": "inxx-xxxxxxxxxxxxxxx",
-        "prompt": "已成功提交，Compute Cluster 正在创建中。您可以使用 Describe Compute Cluster in Vector Lakebase API 查看创建进度和 Compute Cluster 状态。Compute Cluster 状态为 RUNNING 后，使用 API 密钥访问 Compute Cluster。"
+        "prompt": "已成功提交，湖检索型集群正在创建中。您可以使用 Describe Lake-Search Cluster API 查看创建进度和集群状态。集群状态为 RUNNING 后，使用 API 密钥访问集群。"
        }
       }
      },
@@ -44641,9 +44641,9 @@
    "fragment": "33-on-demand-cluster-operations-v2.json",
    "path": "/v2/clusters/onDemandClusters",
    "method": "get",
-   "summary": "List Compute Clusters in Vector Lakebase",
+   "summary": "List Lake-Search Clusters",
    "tags": [
-    "Vector Lakebase Operations (V2)"
+    "Lake-Search Operations (V2)"
    ],
    "parameters": [
     {
@@ -44888,7 +44888,7 @@
           "createdBy": "john.doe@zilliz.com",
           "createTime": "2024-04-21T10:15:15Z",
           "autoSuspend": 60,
-          "description": "A Compute Cluster for vector search workloads."
+          "description": "A Lake-Search cluster for vector search workloads."
          }
         ]
        }
@@ -44936,9 +44936,9 @@
    "fragment": "33-on-demand-cluster-operations-v2.json",
    "path": "/v2/clusters/onDemandClusters/{CLUSTER_ID}",
    "method": "delete",
-   "summary": "Delete Compute Cluster in Vector Lakebase",
+   "summary": "Delete Lake-Search Cluster",
    "tags": [
-    "Vector Lakebase Operations (V2)"
+    "Lake-Search Operations (V2)"
    ],
    "parameters": [
     {
@@ -45046,9 +45046,9 @@
    "fragment": "33-on-demand-cluster-operations-v2.json",
    "path": "/v2/clusters/onDemandClusters/{CLUSTER_ID}",
    "method": "get",
-   "summary": "Describe Compute Cluster in Vector Lakebase",
+   "summary": "Describe Lake-Search Cluster",
    "tags": [
-    "Vector Lakebase Operations (V2)"
+    "Lake-Search Operations (V2)"
    ],
    "parameters": [
     {
@@ -45304,9 +45304,9 @@
    "fragment": "33-on-demand-cluster-operations-v2.json",
    "path": "/v2/clusters/onDemandClusters/{CLUSTER_ID}",
    "method": "patch",
-   "summary": "Update Compute Cluster in Vector Lakebase",
+   "summary": "Update Lake-Search Cluster",
    "tags": [
-    "Vector Lakebase Operations (V2)"
+    "Lake-Search Operations (V2)"
    ],
    "parameters": [
     {
@@ -46313,7 +46313,7 @@
         "roleType": "project",
         "roleKind": "custom",
         "projectId": "proj-xxxxxxxx",
-        "description": "Can read vector databases",
+        "description": "Can read serving clusters",
         "policies": [
          {
           "resourceType": "serving_cluster",
@@ -46646,7 +46646,7 @@
         "roleType": "project",
         "roleKind": "custom",
         "projectId": "proj-xxxxxxxx",
-        "description": "Can read vector databases",
+        "description": "Can read serving clusters",
         "policies": [
          {
           "resourceType": "serving_cluster",

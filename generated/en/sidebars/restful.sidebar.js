@@ -1328,57 +1328,57 @@ module.exports = [
           },
           {
             "type": "category",
-            "label": "Vector Lakebase (V2)",
-            "key": "category:v2/data-plane-v2/vector-lakebase-v2",
+            "label": "Lake-Search (V2)",
+            "key": "category:v2/data-plane-v2/lake-search-v2",
             "items": [
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-v2/enable-vector-lakebase-v2",
-                "label": "Enable Vector Lakebase (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-v2/enable-vector-lakebase-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-v2/enable-lake-search-v2",
+                "label": "Enable Lake-Search (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-v2/enable-lake-search-v2"
               },
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-v2/describe-compute-cluster-in-vector-lakebase-status-v2",
-                "label": "Describe Compute Cluster in Vector Lakebase Status (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-v2/describe-compute-cluster-in-vector-lakebase-status-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-v2/describe-lake-search-status-v2",
+                "label": "Describe Lake-Search Status (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-v2/describe-lake-search-status-v2"
               }
             ]
           },
           {
             "type": "category",
-            "label": "Vector Lakebase Operations (V2)",
-            "key": "category:v2/data-plane-v2/vector-lakebase-operations-v2",
+            "label": "Lake-Search Operations (V2)",
+            "key": "category:v2/data-plane-v2/lake-search-operations-v2",
             "items": [
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/create-compute-cluster-in-vector-lakebase-v2",
-                "label": "Create Compute Cluster in Vector Lakebase (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/create-compute-cluster-in-vector-lakebase-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-operations-v2/create-lake-search-cluster-v2",
+                "label": "Create Lake-Search Cluster (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-operations-v2/create-lake-search-cluster-v2"
               },
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/list-compute-clusters-in-vector-lakebase-v2",
-                "label": "List Compute Clusters in Vector Lakebase (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/list-compute-clusters-in-vector-lakebase-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-operations-v2/list-lake-search-clusters-v2",
+                "label": "List Lake-Search Clusters (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-operations-v2/list-lake-search-clusters-v2"
               },
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/delete-compute-cluster-in-vector-lakebase-v2",
-                "label": "Delete Compute Cluster in Vector Lakebase (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/delete-compute-cluster-in-vector-lakebase-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-operations-v2/delete-lake-search-cluster-v2",
+                "label": "Delete Lake-Search Cluster (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-operations-v2/delete-lake-search-cluster-v2"
               },
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/describe-compute-cluster-in-vector-lakebase-v2",
-                "label": "Describe Compute Cluster in Vector Lakebase (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/describe-compute-cluster-in-vector-lakebase-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-operations-v2/describe-lake-search-cluster-v2",
+                "label": "Describe Lake-Search Cluster (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-operations-v2/describe-lake-search-cluster-v2"
               },
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/update-compute-cluster-in-vector-lakebase-v2",
-                "label": "Update Compute Cluster in Vector Lakebase (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/update-compute-cluster-in-vector-lakebase-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-operations-v2/update-lake-search-cluster-v2",
+                "label": "Update Lake-Search Cluster (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-operations-v2/update-lake-search-cluster-v2"
               }
             ]
           },

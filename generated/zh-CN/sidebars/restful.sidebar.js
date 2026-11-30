@@ -1292,57 +1292,57 @@ module.exports = [
           },
           {
             "type": "category",
-            "label": "Vector Lakebase (V2)",
-            "key": "category:v2/data-plane-v2/vector-lakebase-v2",
+            "label": "Lake-Search (V2)",
+            "key": "category:v2/data-plane-v2/lake-search-v2",
             "items": [
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-v2/enable-vector-lakebase-v2",
-                "label": "启用 Vector Lakebase (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-v2/enable-vector-lakebase-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-v2/enable-lake-search-v2",
+                "label": "启用湖检索型 (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-v2/enable-lake-search-v2"
               },
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-v2/describe-compute-cluster-in-vector-lakebase-status-v2",
-                "label": "查看 Vector Lakebase 状态 (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-v2/describe-compute-cluster-in-vector-lakebase-status-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-v2/describe-lake-search-status-v2",
+                "label": "查看湖检索型状态 (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-v2/describe-lake-search-status-v2"
               }
             ]
           },
           {
             "type": "category",
-            "label": "Vector Lakebase Operations (V2)",
-            "key": "category:v2/data-plane-v2/vector-lakebase-operations-v2",
+            "label": "Lake-Search Operations (V2)",
+            "key": "category:v2/data-plane-v2/lake-search-operations-v2",
             "items": [
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/create-compute-cluster-in-vector-lakebase-v2",
-                "label": "在 Vector Lakebase 中创建 Compute Cluster (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/create-compute-cluster-in-vector-lakebase-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-operations-v2/create-lake-search-cluster-v2",
+                "label": "创建湖检索型集群 (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-operations-v2/create-lake-search-cluster-v2"
               },
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/list-compute-clusters-in-vector-lakebase-v2",
-                "label": "查看 Vector Lakebase 中的 Compute Cluster 列表 (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/list-compute-clusters-in-vector-lakebase-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-operations-v2/list-lake-search-clusters-v2",
+                "label": "查看湖检索型集群列表 (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-operations-v2/list-lake-search-clusters-v2"
               },
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/delete-compute-cluster-in-vector-lakebase-v2",
-                "label": "删除 Vector Lakebase 中的 Compute Cluster (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/delete-compute-cluster-in-vector-lakebase-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-operations-v2/delete-lake-search-cluster-v2",
+                "label": "删除湖检索型集群 (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-operations-v2/delete-lake-search-cluster-v2"
               },
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/describe-compute-cluster-in-vector-lakebase-v2",
-                "label": "查看 Vector Lakebase 中的 Compute Cluster 详情 (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/describe-compute-cluster-in-vector-lakebase-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-operations-v2/describe-lake-search-cluster-v2",
+                "label": "查看湖检索型集群详情 (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-operations-v2/describe-lake-search-cluster-v2"
               },
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/update-compute-cluster-in-vector-lakebase-v2",
-                "label": "更新 Vector Lakebase 中的 Compute Cluster (V2)",
-                "key": "doc:api/restful/restful/v2/data-plane/vector-lakebase-operations-v2/update-compute-cluster-in-vector-lakebase-v2"
+                "id": "api/restful/restful/v2/data-plane/lake-search-operations-v2/update-lake-search-cluster-v2",
+                "label": "更新湖检索型集群 (V2)",
+                "key": "doc:api/restful/restful/v2/data-plane/lake-search-operations-v2/update-lake-search-cluster-v2"
               }
             ]
           },
