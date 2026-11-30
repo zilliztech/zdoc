@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "最終更新日 2026年11月11日 | Cloud"
+description: "最終更新日 2026年11月30日 | Cloud"
 type: origin
 token: MUL3wkn7Yi3YoFkYk59csf8bnNc
 sidebar_position: 1
@@ -22,7 +22,7 @@ import Grid from '@site/src/components/Grid';
 
 # 変更履歴
 
-最終更新日: 2026年11月11日
+最終更新日: 2026年11月30日
 
 <Grid columnSize="2" widthRatios="25,74">
 
@@ -34,13 +34,40 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - ベクトル Lakebase のより多くのベクトル機能が近日提供される予定です。
+        - Lake-Search の機能は今後さらに追加される予定です。
 
     </div>
 
 </Grid>
 
+
 ## 2026\{#2026}
+
+<Grid columnSize="2" widthRatios="25,74">
+
+    <div>
+
+        **[Nov 30, 2026](./release-notes-2611#lake-search-ga)**
+
+    </div>
+
+    <div>
+
+        - Lake-Search が一般提供（GA）になりました。
+
+            - **外部コレクション** — Parquet、Lance、Iceberg データセットのインデックスをその場で構築し、検索できます。ソースデータの変更を反映するには、外部コレクションを更新してください。 
+
+                詳細については、[外部コレクションを作成する](/docs/create-external-collection) を参照してください。
+
+            - **Lake-Search クラスター** — ベクトル検索とクエリを使用してデータセットを探索できます。クラスターはリクエストが到着すると自動的に起動し、設定可能なアイドル期間が経過するとゼロにスケールバックします。 
+
+                詳細については、[Lake-Search クラスターガイド](/docs/on-demand-cluster) を参照してください。
+
+            サポートされているリージョンについては、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions) を参照してください。
+
+    </div>
+
+</Grid>
 
 <Grid columnSize="2" widthRatios="25,74">
 
@@ -98,7 +125,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🔑 SSO 強制適用で[Organization Owner を除外](./enforce-sso-in-your-organization)できるようになり、[Ping Identity (PingOne)](./single-sign-on-with-ping-one) が SAML 2.0 経由の SSO オプションに加わりました。
 
-        - ⏱️ [ベクトル Lakebase のキープウォームスケジュール](./manage-vector-lakebase)は、週次の実行時間枠を保持し、コンソールまたは `keepWarm` API オブジェクトで管理できます。
+        - ⏱️ [Lake-Search のキープウォームスケジュール](./manage-lake-search-clusters)では、毎週の稼働時間枠を維持でき、コンソールまたは `keepWarm` API オブジェクトから管理できます。
 
         - 📦 [Milvus からの移行](./via-endpoint)では、コレクションごとのインデックス作成をスキップし、後でインデックスを構築できるようになりました。
 
@@ -204,9 +231,9 @@ import Grid from '@site/src/components/Grid';
 
         - 💾 [ストレージ統合](/docs/byoc/integrate-with-aws-s3)と[外部ボリューム](/docs/byoc/external-volume)が BYOC プロジェクトで利用可能になりました。
 
-        - 📈 ベクトル Lakebase の[コレクションレベルメトリクス](./metrics-alerts-reference)が利用可能になりました。
+        - 📈 Lake-Search で[コレクションレベルのメトリクス](./metrics-alerts-reference)が利用可能になりました。
 
-        - 💳 ベクトル Lakebase と外部ボリュームで料金が発生するようになりました。内訳については、[Vector Lakebase Cost](./vector-lakebase-cost) と [ストレージリクエストコスト](./storage-request-cost) を参照してください。
+        - 💳 Lake-Search と外部ボリュームで料金が発生するようになりました。内訳については、[Lake-Search Cost](./lake-search-cost) と [ストレージリクエストコスト](./storage-request-cost) を参照してください。
 
         - 💻 [プログラム可能なストレージ統合](/reference/restful/storage-integration-operations-v2)が RESTful API を通じて利用できます。
 
@@ -304,13 +331,13 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 🏠 Zilliz Cloud は、ベクトルデータベース製品から ベクトル Lakebase プラットフォームに進化し、次の主要機能を備えています:
+        - 🏠 Zilliz Cloud は、ベクトルデータベース製品から Lake-Search プラットフォームへ進化し、次の主要な機能を提供します：
 
-            - [ベクトル Lakebase 検索](./quick-start-to-vector-lakebase)
+            - [Lake-Search での検索](./quick-start-to-lake-search)
 
             - [外部データレイク検索](./quick-start-to-external-data-lake-search)
 
-        - 🐦 Milvus v3.0.x が Zilliz Cloud のベクトル Lakebase 向けプライベートレビューを開始し、次の機能を提供します:
+        - 🐦 Milvus v3.0.x が Zilliz Cloud の Lake-Search 向けに Private Review に入り、次の機能を提供します：
 
             - [外部コレクションとバックフィル](./create-external-collection)
 
@@ -1357,4 +1384,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

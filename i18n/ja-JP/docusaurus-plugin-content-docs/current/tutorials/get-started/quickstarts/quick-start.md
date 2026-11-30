@@ -1,7 +1,7 @@
 ---
-title: "ベクトルデータベースのクイックスタート | Cloud"
+title: "Serving クラスターのクイックスタート | Cloud"
 slug: /quick-start
-sidebar_label: "ベクトルデータベースのクイックスタート"
+sidebar_label: "Serving クラスターのクイックスタート"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -19,7 +19,7 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# ベクトルデータベースのクイックスタート
+# Serving クラスターのクイックスタート
 
 ベクトルデータベースは、本番環境でのリアルタイムサービス提供向けに、コンピュートとストレージの両方を組み合わせた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインでデータをクレンジングしたら、ベクトルデータベースにインポートすることで、大幅なパフォーマンス向上を実現できます。
 

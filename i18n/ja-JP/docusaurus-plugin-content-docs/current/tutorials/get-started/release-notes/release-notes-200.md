@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud のリリースは、ベクトルデータベース管理に新たな標準を打ち立てます。初心者にとってのユーザー体験を大幅に向上させ、より手頃で柔軟な料金オプションを提供し、チームのシームレスなコラボレーションを可能にし、柔軟なスキーマ管理を実現します。今回のアップデートの主な機能には、Serverless クラスター、多様な階層プラン、組織とコラボレーションのサポート、RBAC のサポート、パーティションキー、動的スキーマ、JSON 型のサポートが含まれます。この革新的なアップデートを今すぐお試しください！ | Cloud"
 type: origin
 token: BcXMwUYQ3iD7mEkWKFhcU5PUnB5
-sidebar_position: 34
+sidebar_position: 35
 displayed_sidebar: releasesSidebar
 
 ---
@@ -26,9 +26,9 @@ Zilliz Cloud のリリースは、ベクトルデータベース管理に新た�
 
 このリリースは **Milvus 2.1.x** と互換性があります。
 
-## Zilliz Cloud Serverless ベクトルデータベースサービスの開始\{#zilliz-cloud-serverless-vector-database-service-launch}
+## Zilliz Cloud Serverless サービングクラスターサービスの提供開始\{#zilliz-cloud-serverless-serving-cluster-service-launch}
 
-Zilliz Cloud の Serverless ベクトルデータベースサービスの開始をお知らせします。この新しいサービスは、当社の Dedicated クラスターソリューションと比べて、さらに手軽なベクトルデータ検索体験を提供します。
+Zilliz Cloud の Serverless サービングクラスターサービスの提供開始をお知らせできることを嬉しく思います。この新しいサービスは、当社の Dedicated クラスターソリューションと比較して、さらに手軽なベクトルデータ検索エクスペリエンスを提供します。
 
 初期段階の企業を支援するため、Serverless サービスの一環として 2 つの無料コレクションを提供しています。各コレクションは、768 次元スケールで 500,000 個のベクトルを処理できる容量を備えており、大規模なインフラストラクチャを必要とせずに十分なデータ処理能力を提供します。当社の革新的な新機能をお試しいただき、今すぐデータ処理能力を向上させてください。詳細は、[デプロイとプランの比較](./select-zilliz-cloud-service-plans) を参照してください。
 
