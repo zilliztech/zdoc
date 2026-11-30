@@ -12,6 +12,11 @@ const {
   run,
 } = require('./product-doc-remediation.js')
 
+// Tests inject an empty gate-route set: the collector reads the dev branch
+// (fixture tests in gate-routes.test.js cover that derivation), while this
+// suite exercises the lane contract itself.
+const NO_GATE_SOURCES = () => new Set()
+
 function makeTempDir(prefix) {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix))
 }
@@ -121,8 +126,8 @@ test('replay run classifies both lanes, suppresses ledgered zh paths, and tags s
   const zhSnapshot = writeFixture(dir, 'zh-routes.json', JSON.stringify(ZH_SNAPSHOT))
   const outDir = path.join(dir, 'out')
 
-  const result = await run({
-    argv: [
+  const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES,
+        argv: [
       '--product-report', reportPath,
       '--output-dir', outDir,
       '--ledger', ledgerPath,
@@ -168,12 +173,42 @@ test('replay run classifies both lanes, suppresses ledgered zh paths, and tags s
   assert.match(proposal, /9dbb3de8de7f7c531c3ea32eb2d7c30966d57358/)
 })
 
+test('replay run refuses a lane rule whose source sits on a gate route', async () => {
+  // The lane classifier must hand validateBatch the real gate route set; a
+  // source the runtime gate 404s is a duplicate nginx location (#172 class).
+  const dir = makeTempDir('pdl-gate-')
+  const reportPath = writeFixture(dir, 'report.json', JSON.stringify(PRODUCT_REPORT))
+  const ledgerPath = writeFixture(dir, 'ledger.json', JSON.stringify(SEEDED_LEDGER))
+  const enConf = writeFixture(dir, 'en.conf', EN_CONF)
+  const zhConf = writeFixture(dir, 'zh.conf', ZH_CONF)
+  const enSnapshot = writeFixture(dir, 'en-routes.json', JSON.stringify(EN_SNAPSHOT))
+  const zhSnapshot = writeFixture(dir, 'zh-routes.json', JSON.stringify(ZH_SNAPSHOT))
+  const outDir = path.join(dir, 'out')
+
+  await assert.rejects(
+    run({
+      collectGateSourcesImpl: ({site}) => new Set(site === 'en' ? ['/docs/retired-en', '/docs/retired-en/', '/ja-JP/docs/retired-en', '/ja-JP/docs/retired-en/'] : []),
+      argv: [
+        '--product-report', reportPath,
+        '--output-dir', outDir,
+        '--ledger', ledgerPath,
+        '--conf', enConf, '--snapshot', enSnapshot,
+        '--conf-zh', zhConf, '--snapshot-zh', zhSnapshot,
+        '--no-probe',
+      ],
+      env: {},
+      nowMs: Date.parse('2026-11-23T00:00:00.000Z'),
+    }),
+    /source sits on a release-channel gate route/,
+  )
+})
+
 test('triage-only mode writes the triage block but no proposal', async () => {
   const dir = makeTempDir('pdl-triage-')
   const reportPath = writeFixture(dir, 'report.json', JSON.stringify(PRODUCT_REPORT))
   const outDir = path.join(dir, 'out')
-  const result = await run({
-    argv: [
+  const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES,
+        argv: [
       '--mode', 'triage',
       '--product-report', reportPath,
       '--output-dir', outDir,
@@ -234,8 +269,8 @@ function triageFile(dir) {
 
 test('split-reply fans a dual-host path out to both lanes and pins explicit sites', async () => {
   const dir = makeTempDir('pdl-split-')
-  const result = await run({
-    argv: [
+  const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES,
+        argv: [
       '--mode', 'split-reply',
       '--reply-file', replyFile(dir, {mappings: [{from: '/docs/retired-both', to: '/docs/live', note: 'renamed'}], declined: [{from: '/docs/retired-zh-only', note: 'product-side'}]}),
       '--triage-file', triageFile(dir),
@@ -252,8 +287,8 @@ test('split-reply fans a dual-host path out to both lanes and pins explicit site
 
 test('split-reply pins an explicit site and rejects off-triage decisions', async () => {
   const dir = makeTempDir('pdl-split-pin-')
-  const result = await run({
-    argv: [
+  const result = await run({collectGateSourcesImpl: NO_GATE_SOURCES,
+        argv: [
       '--mode', 'split-reply',
       '--reply-file', replyFile(dir, {mappings: [{from: '/docs/retired-both', to: '/docs/live', site: 'zh-CN'}]}),
       '--triage-file', triageFile(dir),
