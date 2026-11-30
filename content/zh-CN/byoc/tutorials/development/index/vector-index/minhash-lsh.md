@@ -10,7 +10,7 @@ notebook: FALSE
 description: "对于大规模机器学习数据集而言，高效的去重和相似度搜索至关重要，尤其是在清洗用于训练大语言模型（LLM）的语料库等场景中。当面对数百万乃至数十亿规模的文档时，传统的精确匹配方法往往因速度过慢、成本过高而难以适用。 | BYOC"
 type: origin
 token: FVyuwwzfiimAL1keHx8cHbcinUv
-sidebar_position: 2
+sidebar_position: 1
 displayed_sidebar: default
 
 ---

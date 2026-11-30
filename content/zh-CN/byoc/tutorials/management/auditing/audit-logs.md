@@ -7,9 +7,9 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "审计日志允许管理员跟踪和监控 Zilliz Cloud 集群上的用户驱动的操作和 API 调用。此功能提供了数据平面活动的详细记录，包括向量搜索、查询执行、索引管理和其他数据操作。 | BYOC"
+description: "要追查一次搜索、查询，或确认谁修改了 Collection、索引或数据，可以查看集群的 VectorDB 审计日志。本文介绍如何将审计日志转发到阿里云对象存储（OSS），并在存储桶中找到某次操作的记录。 | BYOC"
 type: origin
-token: OcSgw7LJwiyuC2kdymbcWDV6nNg
+token: OUa5wlLGZiwQBTkaTRWcvSOtnce
 sidebar_position: 3
 displayed_sidebar: default
 
@@ -18,112 +18,42 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 
 
+import Procedures from '@site/src/components/Procedures';
+
 # VectorDB 审计日志
 
-审计日志允许管理员跟踪和监控 Zilliz Cloud 集群上的用户驱动的操作和 API 调用。此功能提供了数据平面活动的详细记录，包括向量搜索、查询执行、索引管理和其他数据操作。
+要追查一次搜索、查询，或确认谁修改了 Collection、索引或数据，可以查看集群的 VectorDB 审计日志。本文介绍如何将审计日志转发到阿里云对象存储（OSS），并在存储桶中找到某次操作的记录。
 
-<Admonition type="info" title="说明">
+如果要查的是集群备份、恢复或迁移等管理操作，请查看[平台审计日志](./view-activities)。
 
-- 审计日志功能仅对 **Dedicated** 集群可见。如有需求，请考虑[升级集群](./manage-cluster)。
+## 开始之前\{#before-you-start}
 
-- 仅 Milvus 2.5.x 版本及以上的集群支持审计日志功能。
+- <strong>集群和套餐。</strong>使用企业版或更高套餐项目中运行的 Dedicated 集群。现有集群须使用 Milvus 2.5.x 或更高版本。
 
-在 BYOC 项目中，VDB 审计日志直接写入您的数据面本地对象存储中指定路径下，确保您的数据不离开您的基础设施。如需启用或配置审计日志，请[联系我们](https://support.zilliz.com.cn/hc/zh-cn)。
+- <strong>账号权限。</strong>使用有权管理目标集群的 **Organization Owner** 或 **Project Admin** 账号，并确认可以使用该项目的存储集成。
 
-</Admonition>
+- <strong>日志选择。</strong>同一集群的审计日志和访问日志只能启用一种。若已启用访问日志，请先确定需要保留哪一种。慢日志可以独立配置。
 
-## 概述\{#overview}
+<strong>BYOC 项目：</strong>审计日志会写入您为数据面配置的对象存储。如需启用或配置审计日志，请[联系支持团队](https://support.zilliz.com.cn/hc/zh-cn/requests/new)。
 
-审计日志记录跟踪数据平面上的各种操作，包括：
+## 确认日志已送达\{#verify-that-logs-arrive}
 
-- **搜索和查询操作**：向量搜索、混合搜索和查询操作。
+<Procedures>
 
-- **数据管理**：索引创建、集合创建、分区管理以及插入、删除和更新等实体操作。
+1. 在审计日志启用后，对已有 Collection 执行一次查询，记下集群 ID、操作时间和 Collection 名称。
 
-- **系统事件**：用户访问尝试、授权检查和其他预定义操作。
+1. 打开接收审计日志的存储桶，在目标目录中查看新写入的日志文件。按集群、操作时间和操作类型找到这次查询的记录，即可确认日志已送达。
 
-<Admonition type="info" title="说明">
+</Procedures>
 
-迁移、备份等数据任务和恢复等集群操作不会产生集群审计日志。您可前往组织事件页面查看相关操作记录。具体可参考[查看事件](./view-activities)。
+支持的操作和字段含义见[VectorDB 审计日志参考](./audit-logs-ref)。
 
-</Admonition>
+## 常见问题\{#faq}
 
-审计日志会定期转发到用户指定的对象存储桶。日志以结构化文件路径和命名格式存储，便于访问和管理：
+- **为什么无法配置审计日志？**
 
-- **文件路径**： `/<Cluster ID>/<Log type>/<Date>`
+    确认集群正在运行，项目套餐、集群类型和账号权限满足“开始之前”列出的条件。如果集群已启用访问日志，请先检查是否仍需保留访问日志。
 
-- **文件命名规则**：具体格式为 `<File name><File name suffix>`。`<File name>`的格式为 *HH:MM:SS-&#36;UUID*：*HH:MM:SS* 代表日志产生时的 UTC 时间戳；*&#36;UUID* 代表一个随机字符串，如 `09:16:53-jz5l7D8Q`。
+- **为什么在存储桶中找不到日志？**
 
-以下是转发到存储桶的审计日志条目示例：
-
-- **创建 Collection**
-
-    ```json
-    {
-      "action": "CreateCollection",
-      "cluster_id": "inxx-xxxxxxxxxxxxxxx",
-      "connection_uid": 456912553983082500,
-      "database": "default",
-      "interface": "Grpc",
-      "log_type": "AUDIT",
-      "params": {
-        "collection": "test_audit",
-        "consistency_level": 2
-      },
-      "status": "Receive",
-      "timestamp": 1742983070463,
-      "trace_id": "216a8129c06fd3d93a47bd69fa0a65ad",
-      "user": "key-hwjsxhwppegkatwjaivsgf"
-    }
-    ```
-
-- **创建 Index**
-
-    ```json
-    {
-      "action": "CreateIndex",
-      "cluster_id": "inxx-xxxxxxxxxxxxxxx",
-      "connection_uid": 456912553983082500,
-      "database": "default",
-      "interface": "Grpc",
-      "log_type": "AUDIT",
-      "params": {
-        "collection": "test_audit"
-      },
-      "status": "Receive",
-      "timestamp": 1742983070645,
-      "trace_id": "4402e7bfc498dd06be1408c7e6a7954d",
-      "user": "key-hwjsxhwppegkatwjaivsgf"
-    }
-    ```
-
-- **删除 Index**
-
-    ```json
-    {
-      "action": "DropIndex",
-      "cluster_id": "inxx-xxxxxxxxxxxxxxx",
-      "connection_uid": 456912553983082500,
-      "database": "default",
-      "interface": "Grpc",
-      "log_type": "AUDIT",
-      "params": {
-        "collection": "test_audit"
-      },
-      "status": "Receive",
-      "timestamp": 1742983073378,
-      "trace_id": "066ec33c3f55d3edbf7d01c6270024e2",
-      "user": "key-hwjsxhwppegkatwjaivsgf"
-    }
-    ```
-
-有关审计日志支持的操作和对应的字段，请参阅[审计日志参考](./audit-logs-ref)。
-
-<Admonition type="info" title="说明">
-
-所有的审计日志将会直接推送到您在部署数据面时指定的对象存储桶内。
-
-如需导出审计日志到您的日志系统做深入分析，请[联系我们](https://support.zilliz.com.cn/hc/zh-cn/requests/new)。
-
-</Admonition>
-
+    先查看**审计日志**卡片上的状态和错误提示。确认目标操作发生在启用审计日志之后，再核对存储桶、目录以及写入权限。如果仍未找到，请将集群 ID、操作时间和错误提示提供给[支持团队](https://support.zilliz.com.cn/hc/zh-cn/requests/new)。

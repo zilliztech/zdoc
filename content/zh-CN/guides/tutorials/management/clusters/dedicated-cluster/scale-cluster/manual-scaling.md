@@ -28,7 +28,7 @@ import Procedures from '@site/src/components/Procedures';
 
 手动扩缩容适用于有计划的变更，例如生产发布、压测、迁移窗口、可预测的流量增长，或流量下降后的一次性成本优化。
 
-请注意，手动扩缩容仅适用于服务集群。On-demand 集群会在请求到达时自动扩缩容，并在空闲时缩容到零。
+请注意，手动扩缩容仅适用于服务集群。Vector Lakebase 会在请求到达时自动扩缩容，并在空闲时缩容到零。
 
 <Admonition type="info" title="说明">
 

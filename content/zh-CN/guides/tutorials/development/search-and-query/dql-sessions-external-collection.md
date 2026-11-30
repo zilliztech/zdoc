@@ -1,13 +1,13 @@
 ---
-title: "按需 DQL 操作 | Cloud"
+title: "Vector Lakebase DQL 操作 | Cloud"
 slug: /dql-sessions-external-collection
 sidebar_label: "按需 DQL 操作"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "对于按需计算 Collection，DQL 操作（例如 search、query、get 和 hybrid search）需要从按需 cluster 挂载计算资源。Zilliz Cloud 允许你创建 session 来满足按需计算需求。 | Cloud"
+description: "对于 Vector Lakebase Collection，DQL 操作（例如 search、query、get 和 hybrid search）需要从按需 cluster 挂载计算资源。Zilliz Cloud 允许你创建 session 来满足 Vector Lakebase 需求。 | Cloud"
 type: origin
 token: H877wYI5hiZybfknCX4c9MBvnNb
 sidebar_position: 2
@@ -19,15 +19,15 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# 按需 DQL 操作
+# Vector Lakebase DQL 操作
 
-对于按需计算 Collection，DQL 操作（例如 search、query、get 和 hybrid search）需要从按需 cluster 挂载计算资源。Zilliz Cloud 允许你创建 session 来满足按需计算需求。
+对于 Vector Lakebase Collection，DQL 操作（例如 search、query、get 和 hybrid search）需要从按需 cluster 挂载计算资源。Zilliz Cloud 允许你创建 session 来满足 Vector Lakebase 需求。
 
 本文假设你已使用 project endpoint 在 Database 中创建了 Collection。详情请参见[创建 External Collection](./create-external-collection)。
 
 ## 连接到 project endpoint\{#connect-to-a-project-endpoint}
 
-project endpoint 用于访问按需计算资源。你可以使用它管理按需 cluster 和 Database，也可以操作 Collection 中存储的数据。
+project endpoint 用于访问 Compute Cluster。你可以使用它管理按需 cluster 和 Database，也可以操作 Collection 中存储的数据。
 
 以下代码示例假设你已在默认 Database 中创建了一个名为 `my_collection` 的 External Collection。建立连接时，请始终使用具有足够权限的有效 API key。
 
@@ -194,7 +194,7 @@ curl --request POST \
 
 ## 关闭 session\{#close-a-session}
 
-按需计算任务完成后，可以关闭 session。已关闭的 session 不能继续用于 DQL 操作。
+Vector Lakebase 任务完成后，可以关闭 session。已关闭的 session 不能继续用于 DQL 操作。
 
 <Admonition type="info" title="Notes">
 

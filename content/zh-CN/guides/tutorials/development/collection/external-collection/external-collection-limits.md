@@ -2,7 +2,7 @@
 title: "External Collection 限制 | Cloud"
 slug: /external-collection-limits
 sidebar_label: "External Collection 限制"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -10,7 +10,7 @@ notebook: FALSE
 description: "因为 Zilliz Cloud 不会为 External Collection 存储原始数据，而只维护元数据以及到外部数据源的映射关系，因此 External Collection 是只读的。您无法从 Zilliz Cloud 侧执行写入或维护操作，包括 `insert`、`upsert`、`delete`、`import`、`flush` 和 `compact`。 | Cloud"
 type: origin
 token: HjpBwVmBiiyz1tkcLxCcyXbvn7g
-sidebar_position: 14
+sidebar_position: 3
 displayed_sidebar: default
 
 ---
@@ -36,11 +36,11 @@ import Admonition from '@theme/Admonition';
 
 - External Collection 当前不支持备份恢复和数据迁移。
 
-- 仅支持在按需计算场景下的 Database 中创建 External Collection。即将支持在 Serving Dedicated 集群中创建 External Collection。
+- 仅支持在 Vector Lakebase 场景下的 Database 中创建 External Collection。即将支持在 Serving Dedicated 集群中创建 External Collection。
 
 <NextChannel action="include">
 
-- 使用另一 Serving 集群上的 Collection（`milvus://`）作为数据源时：源须为与目标同项目、同地域的兼容 Milvus v3.0.x 的 Serving 集群上的普通 Collection（不能是另一张外表）；须使用 API key（对目标读写、对源只读），不支持“用户名:密码”；当前版本仅支持 SDK 与 RESTful API，控制台不支持此源类型；云厂商方面，阿里云、腾讯云即将支持。
+- 使用另一 Vector Database 上的 Collection（`milvus://`）作为数据源时：源须为与目标同项目、同地域的兼容 Milvus v3.0.x 的 Vector Database 上的普通 Collection（不能是另一张外表）；须使用 API key（对目标读写、对源只读），不支持“用户名:密码”；当前版本仅支持 SDK 与 RESTful API，控制台不支持此源类型；云厂商方面，阿里云、腾讯云即将支持。
 
 - 对于以 `milvus://`（跨集群）源创建的 Collection：refresh 省略 `external_source` 时将复用已持久化的源，同样会同步最新数据；若已有刷新任务进行中，重复提交会被拒绝。
 
@@ -57,9 +57,9 @@ import Admonition from '@theme/Admonition';
 <table>
    <tr>
      <th colspan="2"></th>
-     <th><p><strong>Managed Collection</strong></p><p>(Serving 集群)</p></th>
-     <th><p><strong>External Collection</strong></p><p>(按需计算场景下的 Database)</p></th>
-     <th><p><strong>Managed Collection</strong></p><p>(按需计算场景下的 Database)</p></th>
+     <th><p><strong>Managed Collection</strong></p><p>(Vector Database)</p></th>
+     <th><p><strong>External Collection</strong></p><p>(Vector Lakebase 场景下的 Database)</p></th>
+     <th><p><strong>Managed Collection</strong></p><p>(Vector Lakebase 场景下的 Database)</p></th>
    </tr>
    <tr>
      <td rowspan="13"><p><strong>Collection 管理</strong></p></td>

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Partition 是 Collection 的子集。每个 Partition 都与其所在的 Collection 具有相同的数据结构，但只包含该 Collection 的一部分数据。本节将介绍如何管理 Partition 及相关注意事项。 | Cloud"
 type: origin
 token: T944whOEaiDKWbkhJVUcLxmNnRg
-sidebar_position: 9
+sidebar_position: 8
 displayed_sidebar: default
 
 ---

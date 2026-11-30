@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "自动扩缩容会在您配置的最小值和最大值范围内，自动调整 Dedicated Serving 集群。它有助于在工作负载峰值期间保护查询性能，并在流量下降时减少资源使用。 | BYOC"
+description: "自动扩缩容会在您配置的最小值和最大值范围内，自动调整 Dedicated Vector Database。它有助于在工作负载峰值期间保护查询性能，并在流量下降时减少资源使用。 | BYOC"
 type: origin
 token: CZ2KwDHqki8aPok1p0EcJnlWnKW
 sidebar_position: 3
@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 # 自动扩缩容
 
-自动扩缩容会在您配置的最小值和最大值范围内，自动调整 Dedicated Serving 集群。它有助于在工作负载峰值期间保护查询性能，并在流量下降时减少资源使用。
+自动扩缩容会在您配置的最小值和最大值范围内，自动调整 Dedicated Vector Database。它有助于在工作负载峰值期间保护查询性能，并在流量下降时减少资源使用。
 
 自动扩缩容最适合流量不可预测的工作负载，例如 AI Agent、交互式搜索应用、客服机器人和多模态搜索系统。这些工作负载可能长时间空闲，然后突然触发大量检索请求。
 
@@ -219,9 +219,9 @@ curl --request POST \
 
 ## 限制和注意事项\{#limits-and-considerations}
 
-- 自动扩缩容适用于 Dedicated Serving 集群。
+- 自动扩缩容适用于 Dedicated Vector Database。
 
-- On-demand 集群会自动扩缩容，不需要配置自动扩缩容。
+- Vector Lakebase 会自动扩缩容，不需要配置自动扩缩容。
 
 - Replica 扩缩容要求 Query CU 配置至少为 8 CU。
 

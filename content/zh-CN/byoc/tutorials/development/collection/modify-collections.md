@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在 Collection 创建完成后，您还可以对 Collection 的名称及相关设置进行修改。本文主要介绍如何修改 Collection 及进行修改操作时的注意事项。 | BYOC"
 type: origin
 token: QB61wPMzoik03uk2r3ScJdaEnNf
-sidebar_position: 5
+sidebar_position: 4
 displayed_sidebar: default
 
 ---

@@ -24,7 +24,7 @@ Database 是项目内 Collection 的逻辑容器。
 
 Zilliz Cloud 支持两种类型的 Database，具体取决于其托管和访问方式。
 
-## Serving 集群中的 Database\{#database-in-serving-cluster}
+## Vector Database 中的 Database\{#database-in-serving-cluster}
 
 Cluster database 是指在特定的 Serving Cluster 中创建的一类 Database。当创建 Serving Cluster 时，系统会随之自动创建一个默认的 Cluster database。您也可以根据需要，在同一个 Serving Cluster 中创建额外的 Cluster database。
 
@@ -52,9 +52,9 @@ Cluster database 适用于需要始终在线、低延迟访问数据的生产工
                └── Collection_04
 ```
 
-## 按需计算中的 Database\{#database-in-on-demand-compute}
+## Vector Lakebase 中的 Database\{#database-in-on-demand-compute}
 
-除了 Cluster database 之外，还有另一种项目级别的 Database，它不绑定到任何特定集群。此类 Database 由平台管理，您无需为其预配置或维护集群。您可以指定按需计算资源，对这类 Database 中的数据执行 query 和 search。
+除了 Cluster database 之外，还有另一种项目级别的 Database，它不绑定到任何特定集群。此类 Database 由平台管理，您无需为其预配置或维护集群。您可以指定 Vector Lakebase 资源，对这类 Database 中的数据执行 query 和 search。
 
 这种类型的 Database 支持以下操作：
 
@@ -85,11 +85,11 @@ Cluster database 适用于需要始终在线、低延迟访问数据的生产工
 
 下表对这两种 Database 类型进行了比较。
 
-|  | **Serving 集群中的 Database** | **按需计算中的 Database** |
+|  | **Vector Database 中的 Database** | **Vector Lakebase 中的 Database** |
 | --- | --- | --- |
 | 使用场景 | 需要始终在线、低延迟访问数据的生产工作负载 | 具有爆发式 search 和 query 需求的大规模数据集 |
-| 托管位置 | 用户创建的 Serving 集群 | 平台托管 |
-| 计算资源 | 由所属 Serving Cluster 提供 | 由指定的按需集群提供 |
+| 托管位置 | 用户创建的 Vector Database | 平台托管 |
+| 计算资源 | 由所属 Serving Cluster 提供 | 由指定的 Vector Lakebase 提供 |
 | Insert/upsert/delete | 支持 | 不支持 |
 | Import/Truncate | 支持 | 支持 |
 | Search and query | 支持 | 支持 |

@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "扩缩容可以帮助您在数据量、Collection 数量、流量或可用性要求增长时，保持 Dedicated Serving 集群健康运行。在 Zilliz Cloud 中，通常会因为两类原因进行扩缩容： | BYOC"
+description: "扩缩容可以帮助您在数据量、Collection 数量、流量或可用性要求增长时，保持 Dedicated Vector Database 健康运行。在 Zilliz Cloud 中，通常会因为两类原因进行扩缩容： | BYOC"
 type: origin
 token: CGA8w8CE3iHjGJkkax9cISiwnTc
 sidebar_position: 1
@@ -20,15 +20,15 @@ import Admonition from '@theme/Admonition';
 
 # 规划集群扩缩容
 
-扩缩容可以帮助您在数据量、Collection 数量、流量或可用性要求增长时，保持 Dedicated Serving 集群健康运行。在 Zilliz Cloud 中，通常会因为两类原因进行扩缩容：
+扩缩容可以帮助您在数据量、Collection 数量、流量或可用性要求增长时，保持 Dedicated Vector Database 健康运行。在 Zilliz Cloud 中，通常会因为两类原因进行扩缩容：
 
 - **容量压力**：集群需要更多资源来保存和服务数据、Collection、Partition 或索引。
 
 - **查询计算压力**：集群已经可以容纳数据，但查询并发、QPS 或延迟要求需要更强的并行服务能力。
 
-对于 Dedicated Serving 集群，您可以手动扩缩容 Query CU 或 Replica，也可以配置自动扩缩容或定时扩缩容。
+对于 Dedicated Vector Database，您可以手动扩缩容 Query CU 或 Replica，也可以配置自动扩缩容或定时扩缩容。
 
-On-demand 集群会自动扩缩容，不需要手动扩缩容。
+Vector Lakebase 会自动扩缩容，不需要手动扩缩容。
 
 <Admonition type="info" title="说明">
 

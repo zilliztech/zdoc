@@ -90,19 +90,23 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 操作指南\{#getting-started}
 
-以下演示完整离线迁移流程：
+以下演示介绍如何在两个 Zilliz Cloud 集群之间执行离线迁移。
 
-<Supademo id="cmsyc9uzm0ml7qmlarl3wv66c" title=""  />
+<Supademo id="cmx2q8r1t0r0mqm8a15pb75bv" title=""  />
 
 <Procedures>  
 
-1. 在左侧导航栏中，点击 **数据迁移**。
+1. 在项目左侧导航栏的**管理**区域，单击**数据迁移**。
 
-1. 点击 **选择迁移来源位置**，依次选择源组织、项目、集群和数据库。
+1. 在 **Zilliz 内部迁移**卡片中，选择**离线迁移**。
 
-1. 点击 **选择迁移目标位置**，选择目标数据库。
+1. 单击**选择迁移来源位置**，依次选择源组织、项目、集群和数据库，然后勾选要迁移的 Collection。
 
-1. 确认迁移配置后，点击 **迁移**。
+1. 单击**选择迁移目标位置**，选择目标集群和数据库。核对迁移来源、目标和已选 Collection，然后单击**下一步**。
+
+1. 在索引构建级别（**Index Build Level**）页面，选择一个 Collection 查看其索引。对于已建索引的 FloatVector、Float16Vector 和 BFloat16Vector 字段，可分别选择**容量优先**、**平衡型**或**精度优先**。如需比较各档位的存储容量和搜索召回率，请参阅[调整索引构建级别](./tune-index-build-level)。如果能获取源字段的索引构建级别，页面会显示该级别。要沿用默认迁移规则，请保留当前选项（例如**遵循迁移规则**）。其他类型的索引自动遵循迁移规则。
+
+1. 单击**迁移**启动任务。您可以在**任务中心**查看迁移进度。
 
 </Procedures>
 

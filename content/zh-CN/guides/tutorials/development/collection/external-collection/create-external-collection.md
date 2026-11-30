@@ -2,7 +2,7 @@
 title: "创建 External Collection | Cloud"
 slug: /create-external-collection
 sidebar_label: "创建 External Collection"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -10,7 +10,7 @@ notebook: FALSE
 description: "External Collection 是 Zilliz Cloud 中的一种数据 Collection 类型，可直接访问存储在外部存储系统或数据库表（例如 AWS S3 和 Iceberg）中的数据，而无需将数据复制到 Zilliz Cloud 中。它充当数据湖之上的查询层，同时保持与 Zilliz Cloud 查询接口的兼容性。 | Cloud"
 type: origin
 token: Ksgpw0XJqibTvnkMlPwcHtKinBc
-sidebar_position: 3
+sidebar_position: 1
 displayed_sidebar: default
 
 ---
@@ -25,7 +25,7 @@ External Collection 是 Zilliz Cloud 中的一种数据 Collection 类型，可�
 
 <Admonition type="info" title="说明">
 
-仅支持在按需计算场景下的 Database 中创建 External Collection。即将支持在 Serving Dedicated 集群中创建 External Collection。
+仅支持在 Vector Lakebase 场景下的 Database 中创建 External Collection。即将支持在 Serving Dedicated 集群中创建 External Collection。
 
 </Admonition>
 
@@ -45,7 +45,7 @@ External Collection 是 Zilliz Cloud 中的一种数据 Collection 类型，可�
 
 当数据发生变化时，手动触发一次亚秒级 Refresh 即可更新元数据，从而让 Zilliz Cloud 始终保持最新状态。
 
-External Collection 可用于按需计算 Database 中。
+External Collection 可用于Vector Lakebase Database 中。
 
 ## 步骤 1: 创建 Schema\{#step-1-create-schema}
 
@@ -63,7 +63,7 @@ External Collection 可用于按需计算 Database 中。
 
 <NextChannel action="include">
 
-- 跨集群源：源为与目标**同项目、同地域**的另一 Serving 集群（**兼容 Milvus v3.0.x**）上的普通 Collection（不能是另一张外表）；目标为按需搜索数据库，经项目端点 + 查询集群访问。
+- 跨集群源：源为与目标**同项目、同地域**的另一 Vector Database（**兼容 Milvus v3.0.x**）上的普通 Collection（不能是另一张外表）；目标为 Vector Lakebase 搜索数据库，经项目端点 + 查询集群访问。
 
 - 跨集群源（`milvus://`）当前仅支持 SDK 与 RESTful API，控制台不支持此源类型。云厂商：**阿里云、腾讯云即将支持。**
 
@@ -100,7 +100,7 @@ Zilliz Cloud 支持以下数据源，您需要根据所选格式提供对应的 
 
 - `milvus-table`
 
-    在 Zilliz Cloud 上，`external_source` 支持两种格式：`volume://<volume_name>/<path>` 与 `milvus://<instance_id>/<db_name>/<collection_name>`。`milvus://` 指向与目标集群同项目、同地域的另一 Serving 集群（兼容 Milvus v3.0.x）上的 Collection。前缀必须小写；三段（实例/数据库/Collection）缺一不可，数据库为 `default` 时也须写明；末尾允许多一个 `/`。
+    在 Zilliz Cloud 上，`external_source` 支持两种格式：`volume://<volume_name>/<path>` 与 `milvus://<instance_id>/<db_name>/<collection_name>`。`milvus://` 指向与目标集群同项目、同地域的另一 Vector Database（兼容 Milvus v3.0.x）上的 Collection。前缀必须小写；三段（实例/数据库/Collection）缺一不可，数据库为 `default` 时也须写明；末尾允许多一个 `/`。
 
     有关详细信息，请参见[将 Serving 集群的 Collection 用作数据源](./use-collection-from-a-dedicated-cluster-as-data-source)。
 
@@ -332,7 +332,7 @@ export schema="{
 
 <Admonition type="info" title="说明">
 
-您可以在项目层级的 Database 中创建 External Collection。这类 Database 通常需要关联到某个 On-demand 集群。
+您可以在项目层级的 Database 中创建 External Collection。这类 Database 通常需要关联到某个 Vector Lakebase。
 
 </Admonition>
 
@@ -685,7 +685,7 @@ Refresh 操作是异步操作，因此您需要通过轮询来监控其进度。
 
 - 如果一次 Refresh 需要移除所有有效元数据且没有任何新增数据插入，该操作将被拒绝。
 
-- 对于按需计算场景 Database 中的 External Collection，您无需手动执行 load 和 release。
+- 对于 Vector Lakebase 场景 Database 中的 External Collection，您无需手动执行 load 和 release。
 
 </Admonition>
 
@@ -703,7 +703,7 @@ refresh 的本质是将外部 Collection 重新绑定到本次请求传入的 `e
 
 ## 故障排查\{#troubleshooting}
 
-使用另一 Serving 集群上的 Collection（`milvus://`）作为数据源时，可能遇到以下错误：
+使用另一 Vector Database 上的 Collection（`milvus://`）作为数据源时，可能遇到以下错误：
 
 | 场景 | 错误原文 | 应对 |
 | --- | --- | --- |
@@ -717,12 +717,7 @@ refresh 的本质是将外部 Collection 重新绑定到本次请求传入的 `e
 
 ## 后续操作\{#follow-ups}
 
-Refresh External Collection 后，您就可以像使用任意 Managed Collection 一样，在 External Collection 中执行相似性搜索和查询。但需要注意的是，对于按需计算 Database 中的 Collection，在执行 Search 和 Query 之前，必须先将其附加到某个 On-demand 集群。有关详细信息，请参见[创建 On-Demand 集群](./on-demand-cluster)。
+Refresh External Collection 后，您就可以像使用任意 Managed Collection 一样，在 External Collection 中执行相似性搜索和查询。但需要注意的是，对于 Vector Lakebase Database 中的 Collection，在执行 Search 和 Query 之前，必须先将其附加到某个 Vector Lakebase。有关详细信息，请参见[创建 On-Demand 集群](./create-vector-lakebase)。
 
-在执行 Search、Query、Get 和 Hybrid Search 等 DQL 操作之前，您需要先创建一个 Session，以制定 On-demand 集群的计算资源。有关详细信息，请参见[按需 DQL 操作](./dql-sessions-external-collection)。
+在执行 Search、Query、Get 和 Hybrid Search 等 DQL 操作之前，您需要先创建一个 Session，以制定 Vector Lakebase 的计算资源。有关详细信息，请参见[按需 DQL 操作](./dql-sessions-external-collection)。
 
-
-
-import DocCardList from '@theme/DocCardList';
-
-<DocCardList />

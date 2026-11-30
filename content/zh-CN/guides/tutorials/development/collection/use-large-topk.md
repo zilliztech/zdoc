@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 的 Collection 在一次搜索或查询结果中最多可返回 16,384 个实体。若需要突破该 topK 上限，您可以设置查询模式，让 Zilliz Cloud 在单次搜索或查询中返回数百万实体，而无需使用复杂且耗时的迭代器方案。 | Cloud"
 type: origin
 token: CdhvwcPwdikA7ak3bNTcfjMInde
-sidebar_position: 7
+sidebar_position: 6
 displayed_sidebar: default
 
 ---
@@ -56,7 +56,7 @@ Zilliz Cloud 的 Collection 在一次搜索或查询结果中最多可返回 16,
 
 - **资源占用**：单次大 TopK 查询在结果排序阶段可能消耗数 GB 内存。在 Perf 集群上，这可能影响同集群内其他查询。
 
-- **更适合离线场景**：对于批处理负载，建议使用 On-demand Compute 数据库。数据库按需消耗 CU，不会影响在线服务。
+- **更适合离线场景**：对于批处理负载，建议使用 Vector Lakebase 数据库。数据库按需消耗 CU，不会影响在线服务。
 
 - **需要重建索引**：若 Collection 已有向量索引，需先 release 并删除现有索引后再启用大 TopK。重建期间Collection 搜索不可用。
 
@@ -143,7 +143,7 @@ results = client.search(
 )
 ```
 
-### 离线搜索（On-demand Compute）\{#offline-search-on-demand-compute}
+### 离线搜索（Vector Lakebase）\{#offline-search-on-demand-compute}
 
 ```python
 results = client.search(
@@ -216,4 +216,4 @@ Zilliz Cloud 会对大 TopK 查询施加并发控制，以防资源耗尽。超�
 
 **问：我可以频繁来回切换吗？**
 
-技术上可以，但不建议。每次切换都需要 release、删除并重建索引，期间搜索不可用。在按需集群上，每次重建还会产生 Index Build CU 费用。
+技术上可以，但不建议。每次切换都需要 release、删除并重建索引，期间搜索不可用。在 Vector Lakebase 上，每次重建还会产生 Index Build CU 费用。

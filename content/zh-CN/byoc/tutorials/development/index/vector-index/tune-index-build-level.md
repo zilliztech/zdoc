@@ -1,5 +1,5 @@
 ---
-title: "调整索引构建级别 | Cloud"
+title: "调整索引构建级别 | BYOC"
 slug: /tune-index-build-level
 sidebar_label: "调整索引构建级别"
 beta: FALSE
@@ -7,10 +7,10 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud 引入了一个名为 `buildlevel` 的参数，该参数允许用户为目标 Collection 平衡存储容量和搜索召回率。对于不常使用或需要更多存储空间的 Collection，您可以牺牲 2% 的召回率，以换取 30% 至 40% 的存储容量增加，反之亦然。本指南介绍了可用选项以及如何使用它们为 Collection 构建索引。 | Cloud"
+description: "Zilliz Cloud 引入了一个名为 `buildlevel` 的参数，该参数允许用户为目标 Collection 平衡存储容量和搜索召回率。对于不常使用或需要更多存储空间的 Collection，您可以牺牲 2% 的召回率，以换取 30% 至 40% 的存储容量增加，反之亦然。本指南介绍了可用选项以及如何使用它们为 Collection 构建索引。 | BYOC"
 type: origin
 token: KCIawSSnKiuwBWk0PJ9ci5TYnBS
-sidebar_position: 3
+sidebar_position: 2
 displayed_sidebar: default
 
 ---

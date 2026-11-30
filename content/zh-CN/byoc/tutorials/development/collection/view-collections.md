@@ -10,7 +10,7 @@ notebook: FALSE
 description: "您既可以查看当前连接的数据库中已创建的 Collection 名称列表，也可以针对某个 Collection 了解其详细情况。 | BYOC"
 type: origin
 token: WH2nwtc8ZiZ8cokQfxHcO2Mqn6c
-sidebar_position: 4
+sidebar_position: 3
 displayed_sidebar: default
 
 ---

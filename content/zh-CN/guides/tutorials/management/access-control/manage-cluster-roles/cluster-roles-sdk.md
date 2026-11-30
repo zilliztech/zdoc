@@ -37,11 +37,16 @@ import TabItem from '@theme/TabItem';
 
 角色名称必须以字母开头且只可以包含大写或小写字母、数字和下划线。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
 from pymilvus import MilvusClient
+
+client = MilvusClient(
+    uri="YOUR_CLUSTER_ENDPOINT",
+    token="YOUR_CLUSTER_TOKEN",
+)
 
 client.create_role(role_name="role_a", description="a cluster read only role")
 ```
@@ -52,11 +57,27 @@ client.create_role(role_name="role_a", description="a cluster read only role")
 
 ```java
 import io.milvus.v2.service.rbac.request.CreateRoleReq;
+import java.util.List;
+import io.milvus.v2.service.rbac.request.GrantPrivilegeReqV2;
+import io.milvus.v2.service.rbac.request.DescribeRoleReq;
+import io.milvus.v2.service.rbac.response.DescribeRoleResp;
+import io.milvus.v2.service.rbac.request.RevokePrivilegeReqV2;
+import io.milvus.v2.service.rbac.request.DropRoleReq;
+import io.milvus.v2.client.ConnectConfig;
+import io.milvus.v2.client.MilvusClientV2;
+
+ConnectConfig connectConfig = ConnectConfig.builder()
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .token("YOUR_CLUSTER_TOKEN")
+        .build();
+MilvusClientV2 client = new MilvusClientV2(connectConfig);
+
 CreateRoleReq createRoleReq = CreateRoleReq.builder()
         .roleName("role_a")
         .description("a cluster read only role")
         .build();
-       
+
+client.createRole(createRoleReq);
 ```
 
 </TabItem>
@@ -67,7 +88,6 @@ CreateRoleReq createRoleReq = CreateRoleReq.builder()
 import (
     "context"
     "fmt"
-
     "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
@@ -96,6 +116,12 @@ if err != nil {
 
 ```rust
 use milvus::v2::prelude::*;
+let client = ClientV2::new(
+    &ConnectConfig::new()
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .token("YOUR_CLUSTER_TOKEN"),
+)
+.await?;
 
 client
     .create_role(
@@ -104,6 +130,7 @@ client
             .description("a cluster read only role")
             .build()?,
     )
+
     .await?;
 ```
 
@@ -112,7 +139,16 @@ client
 <TabItem value='c++'>
 
 ```c++
-auto status = client->CreateRole(milvus::CreateRoleRequest()
+#include <iostream>
+#include "milvus/MilvusClientV2.h"
+
+auto client = milvus::MilvusClientV2::Create();
+auto status = client->Connect(milvus::ConnectParam("YOUR_CLUSTER_ENDPOINT").WithToken("YOUR_CLUSTER_TOKEN"));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+status = client->CreateRole(milvus::CreateRoleRequest()
                                      .WithRoleName("role_a")
                                      .WithDescription("a cluster read only role"));
 if (!status.IsOk()) {
@@ -135,6 +171,30 @@ const client = new MilvusClient({
 await client.createRole({
   roleName: 'role_a',
   description: 'a cluster read only role',
+});
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Rbac;
+using Milvus.Client.V2.Responses.Rbac;
+using Milvus.Client.V2;
+
+var config = new ConnectConfig
+{
+    Uri = "YOUR_CLUSTER_ENDPOINT"
+};
+using var client = new MilvusClientV2(config);
+
+await client.ConnectAsync();
+
+await client.CreateRoleAsync(new CreateRoleReq
+{
+    RoleName = "role_a",
+    Description = "a cluster read only role"
 });
 ```
 
@@ -163,12 +223,10 @@ curl --request POST \
 
 在创建了多个角色后，您可以查看所有已创建的角色列表。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
-from pymilvus import MilvusClient
-
 client.list_roles()
 ```
 
@@ -185,25 +243,6 @@ List<String> roles = client.listRoles();
 <TabItem value='go'>
 
 ```go
-import (
-    "context"
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
-ctx := context.Background()
-
-client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: "YOUR_CLUSTER_ENDPOINT",
-    APIKey:  "YOUR_CLUSTER_TOKEN",
-})
-if err != nil {
-    fmt.Println(err.Error())
-    // handle error
-}
-defer client.Close(ctx)
-
 roles, err := client.ListRoles(ctx, milvusclient.NewListRoleOption())
 if err != nil {
     fmt.Println(err.Error())
@@ -217,8 +256,6 @@ fmt.Println(roles)
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let roles = client
     .list_roles(ListRolesRequest::builder().build()?)
     .await?;
@@ -242,15 +279,20 @@ if (!status.IsOk()) {
 <TabItem value='javascript'>
 
 ```javascript
-import { MilvusClient } from '@zilliz/milvus2-sdk-node';
-
-const client = new MilvusClient({
-  address: 'YOUR_CLUSTER_ENDPOINT',
-  token: 'YOUR_CLUSTER_TOKEN',
-});
-
 const roles = await client.listRoles();
 console.log(roles);
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+ListRolesResp resp = await client.ListRolesAsync(new ListRolesReq());
+foreach (RoleResult role in resp.Roles)
+{
+    Console.WriteLine(role.Role);
+}
 ```
 
 </TabItem>
@@ -295,12 +337,10 @@ curl --request POST \
 
 以下示例展示了如何为角色 `role_a` 分配在 `default` Database 中的名为 `collection_01` 的 Collection 中的 `PrivilegeSearch` 权限及名为 `privilege_group_1` 的自定义权限组。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
-from pymilvus import MilvusClient
-
 client.grant_privilege_v2(
     role_name="role_a",
     privilege="privilege_group_1",
@@ -321,8 +361,6 @@ client.grant_privilege_v2(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.rbac.request.GrantPrivilegeReqV2
-
 client.grantPrivilegeV2(GrantPrivilegeReqV2.builder()
         .roleName("role_a")
         .privilege("privilege_group_1")
@@ -343,25 +381,6 @@ client.grantPrivilegeV2(GrantPrivilegeReqV2.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "context"
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
-ctx := context.Background()
-
-client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: "YOUR_CLUSTER_ENDPOINT",
-    APIKey:  "YOUR_CLUSTER_TOKEN",
-})
-if err != nil {
-    fmt.Println(err.Error())
-    // handle error
-}
-defer client.Close(ctx)
-
 err = client.GrantV2(ctx, milvusclient.NewGrantV2Option("role_a", "privilege_group_1", "default", "collection_01"))
 if err != nil {
     fmt.Println(err.Error())
@@ -380,8 +399,6 @@ if err != nil {
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 client
     .grant_privilege(
         GrantPrivilegeRequest::builder()
@@ -419,6 +436,15 @@ auto status = client->GrantPrivilegeV2(grant_req);
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
+
+grant_req.WithRoleName("role_a")
+         .WithPrivilege("ClusterReadOnly")
+         .WithDatabaseName("*")
+         .WithCollectionName("*");
+status = client->GrantPrivilegeV2(grant_req);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 </TabItem>
@@ -426,13 +452,6 @@ if (!status.IsOk()) {
 <TabItem value='javascript'>
 
 ```javascript
-import { MilvusClient } from '@zilliz/milvus2-sdk-node';
-
-const client = new MilvusClient({
-  address: 'YOUR_CLUSTER_ENDPOINT',
-  token: 'YOUR_CLUSTER_TOKEN',
-});
-
 await client.grantPrivilegeV2({
   role: 'role_a',
   privilege: 'privilege_group_1',
@@ -445,6 +464,28 @@ await client.grantPrivilegeV2({
   privilege: 'ClusterReadOnly',
   collection_name: '*',
   db_name: '*',
+});
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+await client.GrantPrivilegeV2Async(new GrantPrivilegeReqV2
+{
+    RoleName = "role_a",
+    Privilege = "privilege_group_1",
+    CollectionName = "collection_01",
+    DatabaseName = "default"
+});
+
+await client.GrantPrivilegeV2Async(new GrantPrivilegeReqV2
+{
+    RoleName = "role_a",
+    Privilege = "ClusterReadOnly",
+    CollectionName = "*",
+    DatabaseName = "*"
 });
 ```
 
@@ -533,12 +574,10 @@ curl --request POST \
 
 以下示例展示如何查看角色 `role_a` 的权限。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
-from pymilvus import MilvusClient
-
 client.describe_role(role_name="role_a")
 ```
 
@@ -547,9 +586,6 @@ client.describe_role(role_name="role_a")
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.rbac.response.DescribeRoleResp;
-import io.milvus.v2.service.rbac.request.DescribeRoleReq
-
 DescribeRoleReq describeRoleReq = DescribeRoleReq.builder()
         .roleName("role_a")
         .build();
@@ -562,25 +598,6 @@ List<DescribeRoleResp.GrantInfo> infos = resp.getGrantInfos();
 <TabItem value='go'>
 
 ```go
-import (
-    "context"
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
-ctx := context.Background()
-
-client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: "YOUR_CLUSTER_ENDPOINT",
-    APIKey:  "YOUR_CLUSTER_TOKEN",
-})
-if err != nil {
-    fmt.Println(err.Error())
-    // handle error
-}
-defer client.Close(ctx)
-
 role, err := client.DescribeRole(ctx, milvusclient.NewDescribeRoleOption("role_a"))
 if err != nil {
     fmt.Println(err.Error())
@@ -594,8 +611,6 @@ fmt.Println(role)
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let role = client
     .describe_role(
         DescribeRoleRequest::builder()
@@ -603,7 +618,7 @@ let role = client
             .build()?,
     )
     .await?;
-println!("{:?}", role.role_name());
+println!("{:?}", role.description().get_role_name());
 ```
 
 </TabItem>
@@ -623,15 +638,17 @@ if (!status.IsOk()) {
 <TabItem value='javascript'>
 
 ```javascript
-import { MilvusClient } from '@zilliz/milvus2-sdk-node';
-
-const client = new MilvusClient({
-  address: 'YOUR_CLUSTER_ENDPOINT',
-  token: 'YOUR_CLUSTER_TOKEN',
-});
-
 const role = await client.describeRole({ roleName: 'role_a' });
 console.log(role);
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+DescribeRoleResp resp = await client.DescribeRoleAsync(new DescribeRoleReq { RoleName = "role_a" });
+Console.WriteLine($"Description: {resp.Description}");
 ```
 
 </TabItem>
@@ -668,7 +685,7 @@ curl --request POST \
 
 以下示例展示了如何撤销已分配给角色 `role_a` 的 `privilege_group_1` 自定义权限组和内置权限组 `ClusterReadOnly`。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -692,8 +709,6 @@ client.revoke_privilege_v2(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.rbac.request.RevokePrivilegeReqV2
-
 client.revokePrivilegeV2(RevokePrivilegeReqV2.builder()
         .roleName("role_a")
         .privilege("privilege_group_1")
@@ -734,8 +749,6 @@ if err != nil {
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 client
     .revoke_privilege(
         RevokePrivilegeRequest::builder()
@@ -766,10 +779,19 @@ client
 ```c++
 milvus::RevokePrivilegeV2Request revoke_req;
 revoke_req.WithRoleName("role_a")
-           .WithPrivilege("privilege_group_1")
-           .WithDatabaseName("default")
-           .WithCollectionName("collection_01");
+          .WithPrivilege("privilege_group_1")
+          .WithDatabaseName("default")
+          .WithCollectionName("collection_01");
 auto status = client->RevokePrivilegeV2(revoke_req);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+revoke_req.WithRoleName("role_a")
+          .WithPrivilege("ClusterReadOnly")
+          .WithDatabaseName("*")
+          .WithCollectionName("*");
+status = client->RevokePrivilegeV2(revoke_req);
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
@@ -780,13 +802,6 @@ if (!status.IsOk()) {
 <TabItem value='javascript'>
 
 ```javascript
-import { MilvusClient } from '@zilliz/milvus2-sdk-node';
-
-const client = new MilvusClient({
-  address: 'YOUR_CLUSTER_ENDPOINT',
-  token: 'YOUR_CLUSTER_TOKEN',
-});
-
 await client.revokePrivilegeV2({
   role: 'role_a',
   privilege: 'privilege_group_1',
@@ -799,6 +814,28 @@ await client.revokePrivilegeV2({
   privilege: 'ClusterReadOnly',
   collection_name: '*',
   db_name: '*',
+});
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+await client.RevokePrivilegeV2Async(new RevokePrivilegeReqV2
+{
+    RoleName = "role_a",
+    Privilege = "privilege_group_1",
+    CollectionName = "collection_01",
+    DatabaseName = "default"
+});
+
+await client.RevokePrivilegeV2Async(new RevokePrivilegeReqV2
+{
+    RoleName = "role_a",
+    Privilege = "ClusterReadOnly",
+    CollectionName = "*",
+    DatabaseName = "*"
 });
 ```
 
@@ -846,12 +883,10 @@ curl --request POST \
 
 </Admonition>
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
-from pymilvus import MilvusClient
-
 client.drop_role(role_name="role_a")
 ```
 
@@ -860,8 +895,6 @@ client.drop_role(role_name="role_a")
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.rbac.request.DropRoleReq
-
 DropRoleReq dropRoleReq = DropRoleReq.builder()
         .roleName("role_a")
         .build();
@@ -885,8 +918,6 @@ if err != nil {
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 client
     .drop_role(
         DropRoleRequest::builder()
@@ -912,14 +943,15 @@ if (!status.IsOk()) {
 <TabItem value='javascript'>
 
 ```javascript
-import { MilvusClient } from '@zilliz/milvus2-sdk-node';
-
-const client = new MilvusClient({
-  address: 'YOUR_CLUSTER_ENDPOINT',
-  token: 'YOUR_CLUSTER_TOKEN',
-});
-
 await client.dropRole({ roleName: 'role_a' });
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+await client.DropRoleAsync(new DropRoleReq { RoleName = "role_a" });
 ```
 
 </TabItem>
@@ -944,12 +976,10 @@ curl --request POST \
 
 删除后，您可以通过查看所有角色操作检查是否删除成功。如果列表中未展示此前删除的角色则视为删除成功。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
-from pymilvus import MilvusClient
-
 client.list_roles()
 ```
 
@@ -966,25 +996,6 @@ List<String> resp = client.listRoles();
 <TabItem value='go'>
 
 ```go
-import (
-    "context"
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
-ctx := context.Background()
-
-client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: "YOUR_CLUSTER_ENDPOINT",
-    APIKey:  "YOUR_CLUSTER_TOKEN",
-})
-if err != nil {
-    fmt.Println(err.Error())
-    // handle error
-}
-defer client.Close(ctx)
-
 roles, err := client.ListRoles(ctx, milvusclient.NewListRoleOption())
 if err != nil {
     fmt.Println(err.Error())
@@ -998,8 +1009,6 @@ fmt.Println(roles)
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let roles = client
     .list_roles(ListRolesRequest::builder().build()?)
     .await?;
@@ -1023,15 +1032,20 @@ if (!status.IsOk()) {
 <TabItem value='javascript'>
 
 ```javascript
-import { MilvusClient } from '@zilliz/milvus2-sdk-node';
-
-const client = new MilvusClient({
-  address: 'YOUR_CLUSTER_ENDPOINT',
-  token: 'YOUR_CLUSTER_TOKEN',
-});
-
 const roles = await client.listRoles();
 console.log(roles);
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+ListRolesResp resp = await client.ListRolesAsync(new ListRolesReq());
+foreach (RoleResult role in resp.Roles)
+{
+    Console.WriteLine(role.Role);
+}
 ```
 
 </TabItem>

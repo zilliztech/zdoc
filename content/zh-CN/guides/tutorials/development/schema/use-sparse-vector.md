@@ -115,15 +115,31 @@ schema.add_field(field_name="text", datatype=DataType.VARCHAR, max_length=65535,
 ```java
 import io.milvus.v2.client.ConnectConfig;
 import io.milvus.v2.client.MilvusClientV2;
-
 import io.milvus.v2.common.DataType;
 import io.milvus.v2.service.collection.request.AddFieldReq;
 import io.milvus.v2.service.collection.request.CreateCollectionReq;
+import io.milvus.v2.common.IndexParam;
+import java.util.*;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import io.milvus.v2.service.vector.request.InsertReq;
+import io.milvus.v2.service.vector.response.InsertResp;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
+import io.milvus.v2.service.vector.request.data.SparseFloatVec;
+import java.util.HashMap;
+import java.util.Map;
+import io.milvus.v2.common.ConsistencyLevel;
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.Collections;
 
 MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
         .uri("YOUR_CLUSTER_ENDPOINT")
         .build());
-        
+
 CreateCollectionReq.CollectionSchema schema = client.createSchema();
 schema.setEnableDynamicField(true);
 schema.addField(AddFieldReq.builder()
@@ -156,6 +172,8 @@ import (
 
     "github.com/milvus-io/milvus/client/v3/entity"
     "github.com/milvus-io/milvus/client/v3/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/index"
+    "github.com/milvus-io/milvus/client/v3/column"
 )
 
 ctx := context.Background()
@@ -170,7 +188,7 @@ if err != nil {
 }
 defer client.Close(ctx)
 
-schema := entity.NewSchema()
+schema := entity.NewSchema().WithDynamicFieldEnabled(true)
 schema.WithField(entity.NewField().
     WithName("pk").
     WithDataType(entity.FieldTypeVarChar).
@@ -186,6 +204,7 @@ schema.WithField(entity.NewField().
     WithEnableAnalyzer(true).
     WithMaxLength(65535),
 )
+
 ```
 
 </TabItem>
@@ -193,8 +212,10 @@ schema.WithField(entity.NewField().
 <TabItem value='rust'>
 
 ```rust
-// rust
 use milvus::v2::prelude::*;
+use std::collections::HashMap;
+
+// rust
 
 let client = ClientV2::new(
     &ConnectConfig::new()
@@ -203,7 +224,7 @@ let client = ClientV2::new(
 )
 .await?;
 
-let schema = CollectionSchema::new()
+let schema = CollectionSchema::new().enable_dynamic_field(true)
     .add_field(
         FieldSchema::new()
             .name("pk")
@@ -224,6 +245,7 @@ let schema = CollectionSchema::new()
             .enable_analyzer(true)
             .max_length(65535),
     );
+
 ```
 
 </TabItem>
@@ -243,9 +265,11 @@ if (!status.IsOk()) {
 }
 
 milvus::CollectionSchemaPtr schema = std::make_shared<milvus::CollectionSchema>();
+schema->SetEnableDynamicField(true);
 schema->AddField(milvus::FieldSchema("pk", milvus::DataType::VARCHAR, "", true, true).WithMaxLength(100));
 schema->AddField(milvus::FieldSchema("sparse_vector", milvus::DataType::SPARSE_FLOAT_VECTOR));
 schema->AddField(milvus::FieldSchema("text", milvus::DataType::VARCHAR).WithMaxLength(65535).EnableAnalyzer(true));
+
 ```
 
 </TabItem>
@@ -254,6 +278,7 @@ schema->AddField(milvus::FieldSchema("text", milvus::DataType::VARCHAR).WithMaxL
 
 ```javascript
 import { MilvusClient, DataType, MetricType, IndexType } from "@zilliz/milvus2-sdk-node";
+import { MetricType, IndexType } from "@zilliz/milvus2-sdk-node";
 
 const client = new MilvusClient({
   address: "YOUR_CLUSTER_ENDPOINT",
@@ -288,6 +313,10 @@ const schema = [
 ```csharp
 using Milvus.Client.V2;
 using Milvus.Client.V2.Types;
+using Milvus.Client.V2.Requests.Index;
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Requests.Dml;
+using Milvus.Client.V2.Requests.Dql;
 
 using var client = new MilvusClientV2(new ConnectConfig { Uri = "YOUR_CLUSTER_ENDPOINT", ApiKey = "YOUR_CLUSTER_TOKEN" });
 await client.ConnectAsync();
@@ -383,9 +412,6 @@ index_params.add_index(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.common.IndexParam;
-import java.util.*;
-
 List<IndexParam> indexes = new ArrayList<>();
 
 Map<String,Object> extraParams = new HashMap<>();
@@ -405,15 +431,11 @@ indexes.add(IndexParam.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "github.com/milvus-io/milvus/client/v3/entity"
-
-    "github.com/milvus-io/milvus/client/v3/index"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 idx := index.NewSparseInvertedIndex(entity.IP, 0.2)
-indexOption := milvusclient.NewCreateIndexOption("my_collection", "sparse_vector", idx)
+indexOption := milvusclient.NewCreateIndexOption("my_collection", "sparse_vector", idx).
+    WithIndexName("sparse_inverted_index")
+indexOption.WithExtraParam("inverted_index_algo", "DAAT_MAXSCORE")
+
 ```
 
 </TabItem>
@@ -422,8 +444,6 @@ indexOption := milvusclient.NewCreateIndexOption("my_collection", "sparse_vector
 
 ```rust
 // rust
-use milvus::v2::prelude::*;
-use std::collections::HashMap;
 
 let index_param = IndexParam::new()
     .field_name("sparse_vector")
@@ -450,8 +470,6 @@ sparse_index.AddExtraParam("inverted_index_algo", "DAAT_MAXSCORE");
 <TabItem value='javascript'>
 
 ```javascript
-import { MetricType, IndexType } from "@zilliz/milvus2-sdk-node";
-
 const indexParams = {
     field_name: 'sparse_vector',
     metric_type: MetricType.IP,
@@ -468,10 +486,6 @@ const indexParams = {
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
 var indexes = new[]
 {
     new IndexParam("sparse_vector", "sparse_inverted_index", IndexType.SparseInvertedIndex, MetricType.Ip)
@@ -526,8 +540,6 @@ client.create_collection(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.collection.request.CreateCollectionReq;
-
 CreateCollectionReq requestCreate = CreateCollectionReq.builder()
         .collectionName("my_collection")
         .collectionSchema(schema)
@@ -541,12 +553,6 @@ client.createCollection(requestCreate);
 <TabItem value='go'>
 
 ```go
-import (
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 err = client.CreateCollection(ctx,
     milvusclient.NewCreateCollectionOption("my_collection", schema).
         WithIndexOptions(indexOption))
@@ -573,7 +579,6 @@ if err != nil {
 
 ```rust
 // rust
-use milvus::v2::prelude::*;
 
 client
     .create_collection(
@@ -591,8 +596,6 @@ client
 <TabItem value='c++'>
 
 ```c++
-#include <iostream>
-
 auto status = client->CreateCollection(milvus::CreateCollectionRequest()
                                         .WithCollectionName("my_collection")
                                         .AddIndex(std::move(sparse_index))
@@ -610,6 +613,7 @@ if (!status.IsOk()) {
 await client.createCollection({
     collection_name: 'my_collection',
     schema: schema,
+    enableDynamicField: true,
 });
 
 await client.createIndex({
@@ -620,6 +624,7 @@ await client.createIndex({
 await client.loadCollection({
     collection_name: 'my_collection',
 });
+
 ```
 
 </TabItem>
@@ -627,8 +632,6 @@ await client.loadCollection({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Requests.Collection;
-
 await client.CreateCollectionAsync(new CreateCollectionReq
 {
     CollectionName = "my_collection",
@@ -690,23 +693,13 @@ client.insert(
 <TabItem value='java'>
 
 ```java
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import io.milvus.v2.service.vector.request.InsertReq;
-import io.milvus.v2.service.vector.response.InsertResp;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.SortedMap;
-import java.util.TreeMap;
-
 Gson gson = new Gson();
 List<JsonObject> rows = new ArrayList<>();
 
 {
     JsonObject row = new JsonObject();
     row.addProperty("text", "information retrieval is a field of study.");
-    
+
     SortedMap<Long, Float> sparse = new TreeMap<>();
     sparse.put(1L, 0.5f);
     sparse.put(100L, 0.3f);
@@ -717,7 +710,7 @@ List<JsonObject> rows = new ArrayList<>();
 {
     JsonObject row = new JsonObject();
     row.addProperty("text", "information retrieval focuses on finding relevant information in large datasets.");
-    
+
     SortedMap<Long, Float> sparse = new TreeMap<>();
     sparse.put(10L, 0.1f);
     sparse.put(200L, 0.7f);
@@ -737,14 +730,6 @@ InsertResp insertResp = client.insert(InsertReq.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/column"
-    "github.com/milvus-io/milvus/client/v3/entity"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 texts := []string{
     "information retrieval is a field of study.",
     "information retrieval focuses on finding relevant information in large datasets.",
@@ -776,7 +761,6 @@ if err != nil {
 
 ```rust
 // rust
-use milvus::v2::prelude::*;
 
 client
     .insert(
@@ -796,8 +780,6 @@ client
 <TabItem value='c++'>
 
 ```c++
-#include <iostream>
-
 milvus::EntityRows data = {{{"text", "information retrieval is a field of study."}, {"sparse_vector", {{"1", 0.5}, {"100", 0.3}, {"500", 0.8}}}},
                            {{"text", "information retrieval focuses on finding relevant information in large datasets."}, {"sparse_vector", {{"10", 0.1}, {"200", 0.7}, {"1000", 0.9}}}}};
 
@@ -838,8 +820,6 @@ await client.insert({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Requests.Dml;
-
 await client.InsertAsync(new InsertReq
 {
     CollectionName = "my_collection",
@@ -909,13 +889,6 @@ query_data = [{1: 0.2, 50: 0.4, 1000: 0.7}]
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.data.SparseFloatVec;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.SortedMap;
-import java.util.TreeMap;
-
 // Prepare search parameters
 Map<String,Object> searchParams = new HashMap<>();
 searchParams.put("drop_ratio_search", 0.2);
@@ -933,12 +906,6 @@ SparseFloatVec queryData = new SparseFloatVec(sparse);
 <TabItem value='go'>
 
 ```go
-import (
-    "github.com/milvus-io/milvus/client/v3/entity"
-
-    "github.com/milvus-io/milvus/client/v3/index"
-)
-
 // Prepare search parameters
 annSearchParams := index.NewCustomAnnParam()
 annSearchParams.WithExtraParam("drop_ratio_search", 0.2)
@@ -953,8 +920,6 @@ queryData, _ := entity.NewSliceSparseEmbedding([]uint32{1, 50, 1000}, []float32{
 
 ```rust
 // rust
-use milvus::v2::prelude::*;
-use std::collections::HashMap;
 
 // Prepare search parameters
 let search_params = HashMap::from([("drop_ratio_search".to_string(), "0.2".to_string())]);
@@ -992,8 +957,6 @@ const queryData = [{1: 0.2, 50: 0.4, 1000: 0.7}]
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Types;
-
 // Prepare search parameters
 var searchParams = new SearchParameters
 {
@@ -1045,12 +1008,6 @@ print(res)
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.common.ConsistencyLevel;
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.response.SearchResp;
-
-import java.util.Collections;
-
 SearchResp searchR = client.search(SearchReq.builder()
         .collectionName("my_collection")
         .data(Collections.singletonList(queryData))
@@ -1073,20 +1030,14 @@ System.out.println(searchR.getSearchResults());
 <TabItem value='go'>
 
 ```go
-import (
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/entity"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
     "my_collection",
     3, // limit
     []entity.Vector{queryData},
 ).WithANNSField("sparse_vector").
     WithOutputFields("pk").
-    WithAnnParam(annSearchParams))
+    WithAnnParam(annSearchParams).
+    WithConsistencyLevel(entity.ClStrong))
 if err != nil {
     fmt.Println(err.Error())
     // handle err
@@ -1102,6 +1053,7 @@ for _, resultSet := range resultSets {
 //   IDs:  string_data:{data:"457270974427187705"  data:"457270974427187704"}
 //   Scores:  [0.63 0.1]
 //   Pks:  string_data:{data:"457270974427187705"  data:"457270974427187704"}
+
 ```
 
 </TabItem>
@@ -1110,7 +1062,6 @@ for _, resultSet := range resultSets {
 
 ```rust
 // rust
-use milvus::v2::prelude::*;
 
 let results = client
     .search(
@@ -1121,6 +1072,7 @@ let results = client
             .limit(3)
             .output_fields(["pk"])
             .extra_params(search_params)
+            .consistency_level(ConsistencyLevel::Strong)
             .build()?,
     )
     .await?;
@@ -1133,14 +1085,13 @@ println!("{:?}", results);
 <TabItem value='c++'>
 
 ```c++
-#include <iostream>
-
 auto request = milvus::SearchRequest()
                    .WithCollectionName("my_collection")
                    .WithAnnsField("sparse_vector")
                    .WithLimit(3)
                    .AddExtraParam("drop_ratio_search", drop_ratio_search)
                    .AddOutputField("pk")
+                   .WithConsistencyLevel(milvus::ConsistencyLevel::STRONG)
                    .AddSparseVector(query_vector);
 
 milvus::SearchResponse response;
@@ -1163,7 +1114,7 @@ for (auto& result : search_results.Results()) {
 <TabItem value='javascript'>
 
 ```javascript
-await client.search({
+const res = await client.search({
     collection_name: 'my_collection',
     data: queryData,
     limit: 3,
@@ -1171,6 +1122,8 @@ await client.search({
     params: searchParams,
     consistency_level: "Strong"
 });
+
+console.log(res);
 ```
 
 </TabItem>
@@ -1178,9 +1131,6 @@ await client.search({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Types;
-
 var res = await client.SearchAsync(new SearchReq
 {
     CollectionName = "my_collection",
@@ -1194,6 +1144,8 @@ var res = await client.SearchAsync(new SearchReq
         ConsistencyLevel = ConsistencyLevel.Strong
     }
 });
+
+Console.WriteLine(res);
 ```
 
 </TabItem>

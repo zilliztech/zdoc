@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Boost Ranker 不单纯依赖基于向量距离计算的语义相似度，而是让你能够以有意义的方式影响搜索结果。它非常适合使用元数据过滤快速调整搜索结果的场景。 | BYOC"
 type: origin
 token: HUDPwedOIi1eqikLQUVcvACgnwg
-sidebar_position: 1
+sidebar_position: 3
 displayed_sidebar: default
 
 ---
@@ -151,8 +151,6 @@ Boost Ranker 不单纯依赖基于向量距离计算的语义相似度，而是�
 <TabItem value='python'>
 
 ```python
-from pymilvus import Function, FunctionType
-
 rerank = Function(
     name="boost",
     input_field_names=[], # Must be an empty list
@@ -174,11 +172,9 @@ rerank = Function(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.ranker.BoostRanker;
-
 BoostRanker rerank = BoostRanker.builder()
         .name("boost")
-        .filter("doctype == \"abstract\"")
+        .filter("doctype == 'abstract'")
         .weight(0.5f)
         .randomScoreField("id")
         .randomScoreSeed(126L)
@@ -190,8 +186,6 @@ BoostRanker rerank = BoostRanker.builder()
 <TabItem value='go'>
 
 ```go
-import "github.com/milvus-io/milvus/client/v3/entity"
-
 rerank := entity.NewFunction().
     WithName("boost").
     WithType(entity.FunctionTypeRerank).
@@ -206,8 +200,6 @@ rerank := entity.NewFunction().
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let rerank = Function::new()
     .name("boost")
     .function_type(FunctionType::Rerank)
@@ -235,8 +227,6 @@ rerank->SetWeight(0.5);
 <TabItem value='javascript'>
 
 ```javascript
-import {FunctionType} from '@zilliz/milvus2-sdk-node';
-
 const rerank = {
   name: "boost",
   input_field_names: [],
@@ -335,7 +325,7 @@ export RANKER='{
 <TabItem value='python'>
 
 ```python
-from pymilvus import MilvusClient
+from pymilvus import Function, FunctionType, MilvusClient, FunctionScore
 
 # Connect to the Milvus server
 client = MilvusClient(
@@ -361,6 +351,7 @@ client.search(
 <TabItem value='java'>
 
 ```java
+import io.milvus.v2.service.vector.request.ranker.BoostRanker;
 import io.milvus.v2.client.ConnectConfig;
 import io.milvus.v2.client.MilvusClientV2;
 import io.milvus.v2.service.vector.request.FunctionScore;
@@ -368,6 +359,8 @@ import io.milvus.v2.service.vector.request.SearchReq;
 import io.milvus.v2.service.vector.request.data.FloatVec;
 import io.milvus.v2.service.vector.response.SearchResp;
 import java.util.*;
+import io.milvus.common.clientenum.FunctionType;
+import io.milvus.v2.service.collection.request.CreateCollectionReq;
 
 MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
         .uri("YOUR_CLUSTER_ENDPOINT")
@@ -418,6 +411,7 @@ fmt.Println(resultSet)
 
 ```rust
 use milvus::v2::prelude::*;
+use std::collections::HashMap;
 
 let client = ClientV2::new(&ConnectConfig::new().uri("YOUR_CLUSTER_ENDPOINT").token("YOUR_CLUSTER_TOKEN")).await?;
 
@@ -477,7 +471,7 @@ if (!status.IsOk()) {
 <TabItem value='javascript'>
 
 ```javascript
-import { MilvusClient } from '@zilliz/milvus2-sdk-node';
+import { FunctionType, MilvusClient } from "@zilliz/milvus2-sdk-node";
 
 // Connect to the Milvus server
 const client = new MilvusClient({
@@ -486,7 +480,6 @@ const client = new MilvusClient({
 });
 
 // Assume you have a collection set up
-
 // Conduct a similarity search
 const searchResults = await client.search({
   collection_name: 'my_collection',
@@ -550,8 +543,6 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/entities/search" \
 <TabItem value='python'>
 
 ```python
-from pymilvus import MilvusClient, Function, FunctionType, FunctionScore
-
 # Create a Boost Ranker with a fixed weight
 fix_weight_ranker = Function(
     name="boost",
@@ -605,14 +596,6 @@ client.search(
 <TabItem value='java'>
 
 ```java
-import io.milvus.common.clientenum.FunctionType;
-import io.milvus.v2.service.collection.request.CreateCollectionReq;
-import io.milvus.v2.service.vector.request.FunctionScore;
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.request.data.FloatVec;
-import io.milvus.v2.service.vector.response.SearchResp;
-import java.util.*;
-
 CreateCollectionReq.Function fixWeightRanker = CreateCollectionReq.Function.builder()
         .functionType(FunctionType.RERANK)
         .name("boost")
@@ -653,14 +636,6 @@ SearchResp searchResp = client.search(SearchReq.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "context"
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/entity"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 fixWeightRanker := entity.NewFunction().
     WithName("boost").
     WithType(entity.FunctionTypeRerank).
@@ -696,9 +671,6 @@ fmt.Println(resultSet)
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-use std::collections::HashMap;
-
 let client = ClientV2::new(&ConnectConfig::new().uri("YOUR_CLUSTER_ENDPOINT").token("YOUR_CLUSTER_TOKEN")).await?;
 
 let fix_weight_ranker = Function::new()
@@ -742,9 +714,6 @@ println!("{:?}", response);
 <TabItem value='c++'>
 
 ```c++
-#include <iostream>
-#include <vector>
-
 auto fix_weight_ranker = std::make_shared<milvus::BoostRerank>("boost");
 fix_weight_ranker->SetWeight(0.8);
 
@@ -778,8 +747,6 @@ if (!status.IsOk()) {
 <TabItem value='javascript'>
 
 ```javascript
-import {FunctionType} from '@zilliz/milvus2-sdk-node';
-
 const fix_weight_ranker = {
   name: "boost",
   input_field_names: [],

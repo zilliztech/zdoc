@@ -115,7 +115,7 @@ extraParams.put("range_filter", 0.6);
 SearchReq searchReq = SearchReq.builder()
         .collectionName("my_collection")
         .data(Collections.singletonList(queryVector))
-        .topK(5)
+        .topK(3)
         .searchParams(extraParams)
         .build();
 
@@ -169,7 +169,7 @@ annParam.WithRadius(0.4)
 annParam.WithRangeFilter(0.6)
 resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
     "my_collection", // collectionName
-    5,               // limit
+    3,               // limit
     []entity.Vector{entity.FloatVector(queryVector)},
 ).WithConsistencyLevel(entity.ClStrong).
     WithANNSField("vector").
@@ -201,7 +201,7 @@ let response = client
             .collection_name("my_collection")
             .vector_field("vector")
             .vectors(SearchVectors::Float(vec![query_vector]))
-            .limit(5)
+            .limit(3)
             .radius(0.4)
             .range_filter(0.6)
             .build()?,
@@ -235,7 +235,7 @@ std::vector<float> query_vector = {0.3580376395471989, -0.6023495712049978, 0.18
 auto request = milvus::SearchRequest()
                    .WithCollectionName("my_collection")
                    .AddFloatVector(query_vector)
-                   .WithLimit(5)
+                   .WithLimit(3)
                    .WithAnnsField("vector")
                    .WithRadius(0.4)
                    .WithRangeFilter(0.6);
@@ -272,7 +272,7 @@ var query_vector = [0.3580376395471989, -0.6023495712049978, 0.18414012509913835
 const res = await client.search({
     collection_name: "my_collection",
     data: [query_vector],
-    limit: 5,
+    limit: 3,
     // highlight-start
     params: {
         "radius": 0.4,
@@ -342,7 +342,7 @@ curl --request POST \
         [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592]
     ],
     "annsField": "vector",
-    "limit": 5,
+    "limit": 3,
     "searchParams": {
         "params": {
             "radius": 0.4,

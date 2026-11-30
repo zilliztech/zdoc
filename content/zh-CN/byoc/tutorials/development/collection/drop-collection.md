@@ -10,7 +10,7 @@ notebook: FALSE
 description: "当 Collection 不再使用时，可以考虑删除 Collection。 | BYOC"
 type: origin
 token: OrvrwaSgFiNT5EkYZUvc8yWVnHQ
-sidebar_position: 12
+sidebar_position: 11
 displayed_sidebar: default
 
 ---

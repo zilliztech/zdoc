@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 可以通过 Time-to-Live (TTL) 策略自动让 Entity 过期。过期的 Entity 会立刻停止出现在查询和搜索结果中，并会在下一次 Compaction 周期从存储中被物理删除——通常在 24 小时内完成。 | BYOC"
 type: origin
 token: NYFIwLbc7iFeMbkP7T4cFfXJnLT
-sidebar_position: 6
+sidebar_position: 5
 displayed_sidebar: default
 
 ---

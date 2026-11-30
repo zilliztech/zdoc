@@ -1,13 +1,13 @@
 ---
-title: "按需计算中的 Database | Cloud"
-slug: /on-demand-database
-sidebar_label: "按需计算中的 Database"
-beta: PUBLIC
+title: "Vector Lakebase 中的 Database | Cloud"
+slug: /vector-lakebase-database
+sidebar_label: "Vector Lakebase 中的 Database"
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "按需计算中的数据库由平台管理，您无需为其预配置或维护集群。您可以指定按需计算集群，对这类数据库中的数据执行 Query 和 Search。详情请参见 Database。 | Cloud"
+description: "Vector Lakebase 中的数据库由平台管理，您无需为其预配置或维护集群。您可以指定 Compute Cluster，对这类数据库中的数据执行 Query 和 Search。详情请参见 Database。 | Cloud"
 type: origin
 token: CV70wkhwiiBsplkxFJicEbgEnab
 sidebar_position: 3
@@ -20,11 +20,11 @@ import Admonition from '@theme/Admonition';
 
 import Procedures from '@site/src/components/Procedures';
 
-# 按需计算中的 Database
+# Vector Lakebase 中的 Database
 
-按需计算中的数据库由平台管理，您无需为其预配置或维护集群。您可以指定按需计算集群，对这类数据库中的数据执行 Query 和 Search。详情请参见 [Database](./database-concept)。
+Vector Lakebase 中的数据库由平台管理，您无需为其预配置或维护集群。您可以指定 Compute Cluster，对这类数据库中的数据执行 Query 和 Search。详情请参见 [Database](./database-concept)。
 
-本指南说明如何管理按需计算中的数据库。
+本指南说明如何管理 Vector Lakebase 中的数据库。
 
 <Admonition type="info" title="说明">
 
@@ -36,13 +36,13 @@ import Procedures from '@site/src/components/Procedures';
 
 - 您需要具备**项目管理员**权限才能管理 Database。如需了解角色权限，请参考[管理平台用户](./manage-platform-users#project-users)。
 
-- 在每个项目中，最多可以在按需计算中创建 100 个 Database。
+- 在每个项目中，最多可以在 Vector Lakebase 中创建 100 个 Database。
 
-- 按需计算下的 Database 中所有 Collection（[Managed](./manage-collections-sdks) 或 [External](./create-external-collection)） 均不支持删除 Index。
+- Vector Lakebase 下的 Database 中所有 Collection（[Managed](./manage-collections-sdks) 或 [External](./create-external-collection)） 均不支持删除 Index。
 
 ## 创建 Database\{#create-database}
 
-这种类型的 Database 是项目级资源，由项目中的所有按需集群共享。
+这种类型的 Database 是项目级资源，由项目中的所有 Compute Clusters 共享。
 
 - **通过 RESTful API**
 
@@ -65,7 +65,7 @@ import Procedures from '@site/src/components/Procedures';
 
     <Procedures>
 
-    1. 前往目标项目并点击**按需计算**。
+    1. 前往目标项目并点击**Vector Lakebase**。
 
     1. 点击 **Database**。
 
@@ -98,7 +98,7 @@ import Procedures from '@site/src/components/Procedures';
 
     <Procedures>
 
-    1. 前往项目，点击**按需计算资源**  **> Databases**。
+    1. 前往项目，点击**Compute Cluster**  **> Databases**。
 
     1. 查看 Database 列表。
 
@@ -133,7 +133,7 @@ Database 会被立刻删除且无法恢复。该操作不可撤销。
 
     <Procedures>
 
-    1. 前往项目，点击**按需计算资源**  **> Databases**。
+    1. 前往项目，点击**Compute Cluster**  **> Databases**。
 
     1. 点击目标 Database, 点击 **...**, 选择**删除**。
 

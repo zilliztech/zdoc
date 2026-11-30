@@ -1,15 +1,15 @@
 ---
-title: "查看平台审计日志 | BYOC"
+title: "平台审计日志 | BYOC"
 slug: /view-activities
-sidebar_label: "查看平台审计日志"
+sidebar_label: "平台审计日志"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud 平台审计日志页面记录了组织中的所有事件，包括账单和资源访问情况等。 | BYOC"
+description: "想知道谁在什么时候删除了集群，或谁更改了组织设置，可以查看平台审计日志。每条日志记录一次管理操作，包括涉及的资源、发生时间和操作者。需要离线分析或向审计人员提供记录时，可以下载筛选结果。需要持续归档或接入日志系统时，可以开启自动转发。 | BYOC"
 type: origin
-token: L7IZwws2oiiByGk53YWcJJ3ynFg
+token: DlpNwcmvpiO26VkLalmcNG2Cnbb
 sidebar_position: 2
 displayed_sidebar: default
 
@@ -18,41 +18,97 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 
 
-# 查看平台审计日志
+import Procedures from '@site/src/components/Procedures';
 
-Zilliz Cloud **平台审计日志**页面记录了组织中的所有事件，包括账单和资源访问情况等。
+# 平台审计日志
+
+想知道谁在什么时候删除了集群，或谁更改了组织设置，可以查看平台审计日志。每条日志记录一次管理操作，包括涉及的资源、发生时间和操作者。需要离线分析或向审计人员提供记录时，可以下载筛选结果。需要持续归档或接入日志系统时，可以开启[自动转发](./view-activities#forward-platform-audit-logs)。
 
 ## 查看平台审计日志\{#view-platform-audit-logs}
 
-点击进入组织。在左侧导航栏中，点击**平台审计日志**。在**平台审计日志**页面，您可以查看日志内容、日志发生时间以及对应的操作人。
+<Procedures>
 
-![view-activities-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/view-activities-cn.png "view-activities-cn")
+1. 登录[Zilliz Cloud 控制台](https://cloud.zilliz.com.cn/login)，选择目标组织，在组织的左侧导航栏中点击**平台审计日志**。
 
-## 筛选平台审计日志\{#filter-platform-audit-logs}
+1. 根据已知线索缩小范围。各筛选条件可以组合使用，点击**重置**可恢复默认筛选条件。
 
-您可以根据平台审计日志类型和日志发生的时段来筛选展示的日志。您可以组合这 2 个筛选条件。
-
-- **根据时间筛选**
-
-    如需查看特定时间段内的平台审计日志，请点击时间组件，选择起始日期和终止日期，点击**确认**。 
-
-    <Admonition type="info" title="说明">
-
-    起始日期和终止日期之间应小于 30 天。
-
-    </Admonition>
-
-    ![filter-by-time-range-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/filter-by-time-range-cn.png "filter-by-time-range-cn")
-
-- **根据类型筛选**
-
-    如需根据类型筛选，请点击类型下拉框并选择您想要查看的平台审计日志类型。Zilliz Cloud 中有 3 种类型：**信息**、**警告**和**错误**。
-
-    | **类型** | **描述** |
+    | 筛选条件 | 何时使用 |
     | --- | --- |
-    | 信息 | 集群、权限、账单等相关信息。<br/>例如：集群 in01-xxxxxxxxxxxxxxx 已创建。 |
-    | 警告 | 资源状态更新等需要留意的信息。<br/>例如：集群 in01-xxxxxxxxxxxxxxx 已删除。 |
-    | 错误 | 账单支付失败或系统出错等需要立刻注意或采取行动的信息。<br/>例如：账单 invo-xxxxxxxxxxxxxxxxxxxxxxxx 支付失败。 |
+    | 日期范围 | 选择起始日期和终止日期，然后点击**确认**。单次查询的时间跨度最多为 90 × 24 小时。要查看更长时段的日志，请分段查询。 |
+    | 所有服务 | 知道涉及哪类资源时，选择相应服务。例如，排查集群变更时选择集群相关服务。 |
+    | 所有级别 | 选择**信息**查看一般操作，选择**警告**查找删除集群等需要留意的变更，或选择**错误**查找已报告的失败事件。 |
 
-    ![filter-by-activity-type-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/filter-by-activity-type-cn.png "filter-by-activity-type-cn")
+1. 在**消息**列找到目标操作和受影响的资源，然后查看同一行的**发生时间**和**操作者**，确认操作由谁在何时执行。
 
+</Procedures>
+
+## 下载平台审计日志\{#download-platform-audit-logs}
+
+<Procedures>
+
+1. 在组织的**平台审计日志**页面设置筛选条件。下载范围包括所有分页中符合条件的记录。单次最多下载 100,000 条；如果超出上限，请缩小筛选范围后分批下载。若已开启转发，也可从目标端读取已送达的记录。
+
+1. 点击**下载**，根据用途选择文件格式。
+
+    - **CSV（.csv）**：在电子表格中查看、排序或共享记录。
+
+    - **JSON（.jsonl）**：用程序逐行处理，每行是一条独立的 JSON 记录。
+
+</Procedures>
+
+## 转发平台审计日志\{#forward-platform-audit-logs}
+
+需要持续归档或分析组织的管理操作时，可以开启**自动转发**。每个组织选择一个转发目标。目标集成建在哪个项目、当前日志列表使用了哪些筛选条件，都不会缩小转发范围。
+
+### 开始之前\{#before-you-start}
+
+使用目标组织的 **Organization Owner** 账号，并确认有权使用目标集成。在同一组织下的一个项目中，根据日志用途准备集成。
+
+| 用途 | 需要准备什么 |
+| --- | --- |
+| 将日志文件归档到对象存储 | 准备存储桶，并在项目的**集成中心**创建具有写入权限的存储集成。使用阿里云 OSS 时，可参阅[配置 OSS 存储集成](./integrate-with-alibaba-cloud-oss)。配置转发时，从可用目标中选择集成。 |
+| 将日志发送到自己的日志系统 | 准备接收日志的 HTTPS 服务，取得接收地址及所需的认证信息，然后在项目中[创建 HTTPS Endpoint 集成](./integrate-with-https-endpoint)。 |
+
+### 配置转发\{#configure-forwarding}
+
+<Procedures>
+
+1. 在组织的**平台审计日志**页面打开**自动转发**开关。
+
+1. 在**发送目标**中，选择已准备好的项目集成。如果找不到目标，请到该项目的**集成中心**创建集成，再返回此处选择。
+
+1. 如果选择对象存储，可以填写存储桶内的相对目录，例如 `platform-audit/`。目录须以 `/` 结尾，开头不能有 `/`。无需额外目录时可留空。选择 HTTPS 端点时无需填写目录。
+
+1. 在**格式**中选择下游工具可读取的格式：使用 **JSON** 归档或自行解析，使用 **ECS** 对接采用 Elastic Common Schema 的工具，或使用 **OTel** 对接采用 OpenTelemetry 日志格式的工具。
+
+1. 如果只需从现在起转发新日志，保持**同时发送所有未送达的历史日志**未勾选。要补发历史记录，请勾选此项；补发范围包括仍保留且尚未成功送达的历史日志，与列表的日期筛选无关。
+
+1. 核对目标、格式和补发范围，点击**开始转发**。
+
+</Procedures>
+
+### 确认日志已送达\{#confirm-that-logs-arrive}
+
+<Procedures>
+
+1. 在**自动转发**区域查看**最近一次送达**、**今日已送达**和**待送达**，确认投递是否在推进。
+
+1. 在控制台选一条近期事件，记下消息和发生时间。如果只转发新日志，选择开启转发后发生的事件。
+
+1. 在接收端查找同一事件。使用对象存储时，打开目标存储桶和目录，查看新写入的文件；使用 HTTPS 时，查看接收服务中已保存或索引的记录。核对消息和发生时间，并确认下游工具能按所选格式读取该记录。
+
+</Procedures>
+
+### 停止转发\{#stop-forwarding}
+
+先查看**待送达**数量。如果有必须归档的记录，请先在目标端确认收齐，再关闭**自动转发**。回到页面确认转发已关闭。关闭后，新的审计日志停止向该目标发送，您仍可在控制台查看和下载日志。
+
+## 常见问题\{#faq}
+
+- **目标端为什么找不到某条日志？**
+
+    先检查事件是否在本次转发范围内，再查看待送达数量和页面上的错误提示。使用对象存储时，核对存储桶、目录和写入权限；使用 HTTPS 时，核对接收地址、认证、证书以及接收服务的错误记录。
+
+- **集成的连接测试成功，是否就代表审计日志已送达？**
+
+    连接测试只能验证集成连接。要确认实际投递，请在开启转发后到目标端找到一条与控制台事件匹配的审计日志。

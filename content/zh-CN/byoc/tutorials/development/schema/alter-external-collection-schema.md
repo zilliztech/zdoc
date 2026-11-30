@@ -2,7 +2,7 @@
 title: "修改外部 Collection Schema | BYOC"
 slug: /alter-external-collection-schema
 sidebar_label: "修改外部 Collection Schema"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE

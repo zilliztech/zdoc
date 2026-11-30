@@ -90,7 +90,7 @@ import Grid from '@site/src/components/Grid';
 
         - 📥 [数据回填](./data-backfill)功能会基于主键，从 Parquet 文件中对现有实体的选定字段进行批量更新，支持 `coalesce`、`overwrite` 和 `replace` 模式，还附带无变更预检查功能。
 
-        - ⏱️ [按需集群的 Keep-warm 策略](./manage-on-demand-clusters#configure-keep-warm-schedule)采用每周运行窗口机制，可在控制台中管理，也可通过 `keepWarm` API 对象进行管理。
+        - ⏱️ [Vector Lakebase 的 Keep-warm 策略](./manage-vector-lakebase#configure-keep-warm-schedule)采用每周运行窗口机制，可在控制台中管理，也可通过 `keepWarm` API 对象进行管理。
 
         - 📦 从 Milvus 迁移数据时，现在可以[跳过为每个集合创建索引的步骤](./via-endpoint)，后续再统一构建索引。
 
@@ -132,9 +132,9 @@ import Grid from '@site/src/components/Grid';
 
         - 💾 [存储集成](./integrate-with-alibaba-cloud-oss)及[外部 Volume](./external-volume) 在 BYOC 项目中可用。
 
-        - 📈 按需计算支持 [Collection 级监控指标](./metrics-alerts-reference)。
+        - 📈 Vector Lakebase 支持 [Collection 级监控指标](./metrics-alerts-reference)。
 
-        - 💳 按需计算和外部 Volume 开始计费。关于费用相关说明，可以参考[按需计算费用](./on-demand-compute-cost)及[存储费用](./storage-cost)。
+        - 💳 Vector Lakebase 和外部 Volume 开始计费。关于费用相关说明，可以参考[按需计算费用](./vector-lakebase-cost)及[存储费用](./storage-cost)。
 
         - 💻 [可编程第三方存储集成](/reference/restful/storage-integration-operations-v2)支持通过 RESTful 接口进行创建。
 
@@ -202,11 +202,11 @@ import Grid from '@site/src/components/Grid';
 
         - 🏠 Zilliz Cloud 从向量数据库产品演进为 Vector Lakebase 平台，重点功能包括： 
 
-            - [按需搜索](./connect-for-on-demand-search)
+            - [Vector Lakebase 搜索](./connect-for-vector-lakebase)
 
             - [外部数据湖搜索](./create-external-collection)
 
-        - 🐦 Milvus v3.0.x 在 Zilliz Cloud 针对按需计算能力进入公测（Public Review），主要功能包括：    
+        - 🐦 Milvus v3.0.x 在 Zilliz Cloud 针对 Vector Lakebase 能力进入公测（Public Review），主要功能包括：    
 
             - [外部集合](./create-external-collection)与回填
 

@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 本小节主要介绍如何在您的阿里云 VPC 和您托管在阿里云上的 Zilliz Cloud 集群之间建立私网连接。
 
-您需要在 Zilliz Cloud 项目中创建 Private Endpoint。创建完成后，Private Endpoint 将适用于项目下所有与 Private Endpoint 云服务提供商和地域相同的**Dedicated** **Serving** **集群**或 **On-demand 集群**。
+您需要在 Zilliz Cloud 项目中创建 Private Endpoint。创建完成后，Private Endpoint 将适用于项目下所有与 Private Endpoint 云服务提供商和地域相同的**Dedicated** **Serving** **集群**或 **Vector Lakebase**。
 
 <Admonition type="info" title="说明">
 
@@ -243,7 +243,7 @@ Private Endpoint 创建完成后，您可以前往**集群详情**页查看该�
        </tr>
        <tr>
          <td><p>主机记录</p></td>
-         <td><ul><li><p>Serving 集群: Zilliz Cloud 为目标 Serving 集群分配的 Private Link。</p></li><li><p>On-demand 计算: 服务的 Project Endpoint。</p></li></ul></td>
+         <td><ul><li><p>Vector Database: Zilliz Cloud 为目标 Vector Database 分配的 Private Link。</p></li><li><p>On-demand 计算: 服务的 Project Endpoint。</p></li></ul></td>
        </tr>
        <tr>
          <td><p>记录值</p></td>

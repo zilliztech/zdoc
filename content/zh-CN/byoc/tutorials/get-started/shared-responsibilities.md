@@ -2,7 +2,7 @@
 title: "共同责任 | BYOC"
 slug: /shared-responsibilities
 sidebar_label: "共同责任"
-beta: FALSE
+beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE

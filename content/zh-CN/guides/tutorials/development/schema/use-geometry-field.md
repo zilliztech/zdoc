@@ -244,6 +244,7 @@ if (!status.IsOk()) {
 
 const std::string collection_name = "geo_collection";
 milvus::CollectionSchemaPtr schema = std::make_shared<milvus::CollectionSchema>();
+schema->SetEnableDynamicField(true);
 schema->AddField({"id", milvus::DataType::INT64, "", true, false});
 schema->AddField(milvus::FieldSchema("embeddings", milvus::DataType::FLOAT_VECTOR).WithDimension(8));
 schema->AddField(milvus::FieldSchema("geo", milvus::DataType::GEOMETRY).WithNullable(true));
@@ -278,6 +279,7 @@ await client.createCollection({
   collection_name: 'geo_collection',
   fields: schema,
   consistency_level: 'Strong',
+  enableDynamicField: true,
 });
 ```
 
@@ -422,8 +424,6 @@ print(insert_result)
 <TabItem value='java'>
 
 ```java
-String COLLECTION_NAME = "geo_collection";
-
 List<String> geoPoints = Arrays.asList(
         "POINT(13.399710 52.518010)",
         "POINT(13.403934 52.522877)",
@@ -467,8 +467,6 @@ client.insert(InsertReq.builder()
 <TabItem value='go'>
 
 ```go
-collectionName := "geo_collection"
-
 geoPoints := []string{
     "POINT(13.399710 52.518010)",
     "POINT(13.403934 52.522877)",
@@ -506,8 +504,6 @@ log.Println("insert count:", result.InsertCount)
 ```rust
 use milvus::v2::prelude::*;
 use serde_json::json;
-
-let collection_name = "geo_collection";
 
 let geo_points = [
     "POINT(13.399710 52.518010)",
@@ -550,7 +546,6 @@ for i in 0..6 {
 <TabItem value='c++'>
 
 ```c++
-const std::string collection_name = "geo_collection";
 
 milvus::EntityRows data = {{{"id", 1}, {"name", "Shop A"}, {"embeddings", std::vector<float>{0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8}}, {"geo", "POINT(13.399710 52.518010)"}},
                            {{"id", 2}, {"name", "Shop B"}, {"embeddings", std::vector<float>{0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}}, {"geo", "POINT(13.403934 52.522877)"}},
@@ -604,7 +599,6 @@ console.log(insert_result);
 <TabItem value='csharp'>
 
 ```csharp
-const string COLLECTION_NAME = "geo_collection";
 
 var geoPoints = new[]
 {
@@ -731,8 +725,6 @@ client.load_collection(collection_name)
 <TabItem value='java'>
 
 ```java
-String COLLECTION_NAME = "geo_collection";
-
 List<IndexParam> indexParams = new ArrayList<>();
 indexParams.add(IndexParam.builder()
         .fieldName("embeddings")
@@ -754,8 +746,6 @@ client.loadCollection(LoadCollectionReq.builder()
 <TabItem value='go'>
 
 ```go
-collectionName := "geo_collection"
-
 task, err := client.CreateIndex(ctx, milvusclient.NewCreateIndexOption(collectionName, "embeddings", index.NewAutoIndex(entity.L2)).WithIndexName("embeddings_index"))
 if err != nil {
     log.Fatal(err)
@@ -779,8 +769,6 @@ if err = loadTask.Await(ctx); err != nil {
 
 ```rust
 use milvus::v2::prelude::*;
-
-let collection_name = "geo_collection";
 
 client
     .create_index(
@@ -810,7 +798,6 @@ client
 <TabItem value='c++'>
 
 ```c++
-const std::string collection_name = "geo_collection";
 
 milvus::IndexDesc index_vector("embeddings", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::L2);
 
@@ -851,7 +838,6 @@ await client.loadCollection({
 <TabItem value='csharp'>
 
 ```csharp
-const string COLLECTION_NAME = "geo_collection";
 
 await client.CreateIndexAsync(new CreateIndexReq
 {
@@ -957,8 +943,6 @@ for ret in query_results:
 <TabItem value='java'>
 
 ```java
-String COLLECTION_NAME = "geo_collection";
-
 float topLeftLon = 13.403683f;
 float topLeftLat = 52.520711f;
 float bottomRightLon = 13.455868f;
@@ -985,8 +969,6 @@ for (QueryResp.QueryResult result : queryResults) {
 <TabItem value='go'>
 
 ```go
-collectionName := "geo_collection"
-
 boundingBoxWkt := "POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))"
 
 filter := "st_within(geo, '" + boundingBoxWkt + "')"
@@ -1015,8 +997,6 @@ for i := 0; i < rs.ResultCount; i++ {
 ```rust
 use milvus::v2::prelude::*;
 
-let collection_name = "geo_collection";
-
 let bounding_box_wkt = "POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))";
 
 let filter = format!("st_within(geo, '{}')", bounding_box_wkt);
@@ -1041,7 +1021,6 @@ for row in response.results().rows()? {
 <TabItem value='c++'>
 
 ```c++
-const std::string collection_name = "geo_collection";
 
 std::string filter = "st_within(geo, 'POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))')";
 auto request = milvus::QueryRequest()
@@ -1090,7 +1069,6 @@ for (const ret of query_results.data) {
 <TabItem value='csharp'>
 
 ```csharp
-const string COLLECTION_NAME = "geo_collection";
 
 float topLeftLon = 13.403683f;
 float topLeftLat = 52.520711f;
@@ -1164,8 +1142,6 @@ for ret in query_results:
 <TabItem value='java'>
 
 ```java
-String COLLECTION_NAME = "geo_collection";
-
 float centerPointLon = 13.403683f;
 float centerPointLat = 52.520711f;
 float radiusMeters = 1000.0f;
@@ -1188,8 +1164,6 @@ for (QueryResp.QueryResult result : queryResults) {
 <TabItem value='go'>
 
 ```go
-collectionName := "geo_collection"
-
 centralPointWkt := "POINT(13.403683 52.520711)"
 
 filter := "st_dwithin(geo, '" + centralPointWkt + "', 1000.0)"
@@ -1218,8 +1192,6 @@ for i := 0; i < rs.ResultCount; i++ {
 ```rust
 use milvus::v2::prelude::*;
 
-let collection_name = "geo_collection";
-
 let central_point_wkt = "POINT(13.403683 52.520711)";
 
 let filter = format!("st_dwithin(geo, '{}', 1000.0)", central_point_wkt);
@@ -1244,7 +1216,6 @@ for row in response.results().rows()? {
 <TabItem value='c++'>
 
 ```c++
-const std::string collection_name = "geo_collection";
 
 std::string filter = "st_dwithin(geo, 'POINT(13.403683 52.520711)', 1000.0)";
 auto request = milvus::QueryRequest()
@@ -1292,7 +1263,6 @@ for (const ret of query_results_dwithin.data) {
 <TabItem value='csharp'>
 
 ```csharp
-const string COLLECTION_NAME = "geo_collection";
 
 float centerPointLon = 13.403683f;
 float centerPointLat = 52.520711f;
@@ -1361,7 +1331,6 @@ for hits in result:
 <TabItem value='java'>
 
 ```java
-String COLLECTION_NAME = "geo_collection";
 String boundingBoxWkt = "POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))";
 
 List<Float> vector = Arrays.asList(0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.7f, 0.8f);
@@ -1387,8 +1356,6 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 <TabItem value='go'>
 
 ```go
-collectionName := "geo_collection"
-
 queryVector := []float32{0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8}
 boundingBoxWkt := "POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))"
 
@@ -1420,8 +1387,6 @@ for _, resultSet := range resultSets {
 ```rust
 use milvus::v2::prelude::*;
 
-let collection_name = "geo_collection";
-
 let bounding_box_wkt = "POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))";
 
 let filter = format!("st_within(geo, '{}')", bounding_box_wkt);
@@ -1451,7 +1416,6 @@ for result in response.results() {
 <TabItem value='c++'>
 
 ```c++
-const std::string collection_name = "geo_collection";
 
 std::vector<float> query_vector = {0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8};
 std::string filter = "st_within(geo, 'POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))')";
@@ -1505,7 +1469,7 @@ for (const hit of search_results.results) {
 <TabItem value='csharp'>
 
 ```csharp
-const string COLLECTION_NAME = "geo_collection";
+
 string boundingBoxWkt = "POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))";
 
 var result = await client.SearchAsync(new SearchReq

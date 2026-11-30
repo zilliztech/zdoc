@@ -101,6 +101,14 @@ res = client.search(
 
 # Retrieve the values in the `docId` column
 doc_ids = [result['entity']['docId'] for result in res[0]]
+
+for result in res[0]:
+    print(result)
+
+# Output
+# {'id': 1, 'distance': 0.7476718425750732, 'entity': {'docId': 5}}
+# {'id': 7, 'distance': 0.6254269480705261, 'entity': {'docId': 2}}
+# {'id': 3, 'distance': 0.3611898124217987, 'entity': {'docId': 3}}
 ```
 
 </TabItem>
@@ -110,9 +118,13 @@ doc_ids = [result['entity']['docId'] for result in res[0]]
 ```java
 import io.milvus.v2.client.ConnectConfig;
 import io.milvus.v2.client.MilvusClientV2;
-import io.milvus.v2.service.vector.request.SearchReq
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.data.BaseVector;
 import io.milvus.v2.service.vector.request.data.FloatVec;
-import io.milvus.v2.service.vector.response.SearchResp
+import io.milvus.v2.service.vector.request.aggregation.AggDirection;
+import io.milvus.v2.service.vector.request.aggregation.OrderByField;
+import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.*;
 
 MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
         .uri("YOUR_CLUSTER_ENDPOINT")
@@ -140,9 +152,9 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 
 // Output
 // TopK results:
-// SearchResp.SearchResult(entity={docId=5}, score=0.74767184, id=1)
-// SearchResp.SearchResult(entity={docId=2}, score=0.6254269, id=7)
-// SearchResp.SearchResult(entity={docId=3}, score=0.3611898, id=3)
+// {id: 1, Score: 0.74767184, OutputFields: {docId=5}}
+// {id: 7, Score: 0.62542695, OutputFields: {docId=2}}
+// {id: 3, Score: 0.3611898, OutputFields: {docId=3}}
 ```
 
 </TabItem>
@@ -171,7 +183,7 @@ if err != nil {
 }
 defer client.Close(ctx)
 
-queryVector := []float32{0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592}
+queryVector := []float32{0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088}
 
 resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
     "my_collection", // collectionName
@@ -190,6 +202,11 @@ for _, resultSet := range resultSets {
     fmt.Println("Scores: ", resultSet.Scores)
     fmt.Println("docId: ", resultSet.GetColumn("docId").FieldData().GetScalars())
 }
+
+// Output
+// IDs:  long_data:{data:1  data:7  data:3}
+// Scores:  [0.74767184 0.62542695 0.3611898]
+// docId:  long_data:{data:5  data:2  data:3}
 ```
 
 </TabItem>
@@ -221,9 +238,14 @@ let res = client.search(SearchRequest::builder()
 let mut doc_ids = Vec::new();
 for result in res.results() {
     for row in result.rows()? {
-        doc_ids.push(row.get_i32("docId")?);
+        doc_ids.push(row.get_i64("docId")?);
     }
 }
+
+println!("{:?}", doc_ids);
+
+// Output
+// [5, 2, 3]
 ```
 
 </TabItem>
@@ -232,6 +254,9 @@ for result in res.results() {
 
 ```c++
 #include "milvus/MilvusClientV2.h"
+#include <iostream>
+#include <vector>
+#include <stdexcept>
 
 auto client = milvus::MilvusClientV2::Create();
 
@@ -241,7 +266,7 @@ if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
 
-std::vector<float> query_vector = {0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592};
+std::vector<float> query_vector = {0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088};
 auto request = milvus::SearchRequest()
                    .WithCollectionName("my_collection")
                    .AddFloatVector(query_vector)
@@ -264,6 +289,12 @@ for (auto& result : response.Results().Results()) {
         std::cout << "\t" << row << std::endl;
     }
 }
+
+// Output
+// TopK results:
+// {"docId":5,"id":1,"score":0.7476718425750732}
+// {"docId":2,"id":7,"score":0.6254269480705261}
+// {"docId":3,"id":3,"score":0.3611898124217987}
 ```
 
 </TabItem>
@@ -277,19 +308,23 @@ const address = "YOUR_CLUSTER_ENDPOINT";
 const token = "YOUR_CLUSTER_TOKEN";
 const client = new MilvusClient({address, token});
 
-var query_vector = [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592]
+var query_vector = [0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]
 
 const res = await client.search({
     collection_name: "my_collection",
     data: [query_vector],
     limit: 3,
-    // highlight-start
-    group_by_field: "docId"
-    // highlight-end
+    group_by_field: "docId",
+    output_fields: ["docId"]
 })
 
 // Retrieve the values in the `docId` column
 var docIds = res.results.map(result => result.docId)
+
+console.log(docIds);
+
+// Output
+// [ '5', '2', '3' ]
 ```
 
 </TabItem>
@@ -298,10 +333,7 @@ var docIds = res.results.map(result => result.docId)
 
 ```csharp
 using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
 using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
 using Milvus.Client.V2.Types;
 
 var client = new MilvusClientV2(new ConnectConfig
@@ -317,6 +349,7 @@ float[] queryVectors = new[] { 0.14529211512077012f, 0.9147257273453546f, 0.7965
 var res = await client.SearchAsync(new SearchReq
 {
     CollectionName = "my_collection",
+    VectorFieldName = "vector",
     Vectors = new[] { new ReadOnlyMemory<float>(queryVectors) },
     Limit = 3,
     Parameters = new SearchParameters
@@ -325,6 +358,19 @@ var res = await client.SearchAsync(new SearchReq
         OutputFields = { "docId" }
     }
 });
+
+foreach (var single in res.SingleResults!)
+{
+    for (int i = 0; i < single.Scores.Count; i++)
+    {
+        Console.WriteLine($"id={single.Ids.LongIds![i]}, score={single.Scores[i]}, docId={single.GetRow(i)["docId"]}");
+    }
+}
+
+// Output
+// id=1, score=0.74767184, docId=5
+// id=7, score=0.62542695, docId=2
+// id=3, score=0.3611898, docId=3
 ```
 
 </TabItem>
@@ -343,13 +389,16 @@ curl --request POST \
 -d '{
     "collectionName": "my_collection",
     "data": [
-        [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592]
+        [0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]
     ],
     "annsField": "vector",
     "limit": 3,
     "groupingField": "docId",
     "outputFields": ["docId"]
 }'
+
+# Output
+# {"code":0,"cost":0,"data":[{"distance":0.74767184,"docId":5,"id":1},{"distance":0.62542695,"docId":2,"id":7},{"distance":0.3611898,"docId":3,"id":3}],"topks":[3]}
 ```
 
 </TabItem>
@@ -405,6 +454,20 @@ res = client.search(
     strict_group_size=True, # return exact 2 entities from each group
     output_fields=["docId"]
 )
+
+for result in res[0]:
+    print(result)
+
+# Output
+# {'id': 1, 'distance': 0.7476718425750732, 'entity': {'docId': 5}}
+# {'id': 8, 'distance': -0.4914870262145996, 'entity': {'docId': 5}}
+# {'id': 7, 'distance': 0.6254269480705261, 'entity': {'docId': 2}}
+# {'id': 2, 'distance': 0.3851557970046997, 'entity': {'docId': 2}}
+# {'id': 3, 'distance': 0.3611898124217987, 'entity': {'docId': 3}}
+# {'id': 4, 'distance': 0.19556210935115814, 'entity': {'docId': 3}}
+# {'id': 0, 'distance': -0.016906820237636566, 'entity': {'docId': 1}}
+# {'id': 6, 'distance': -0.49409809708595276, 'entity': {'docId': 1}}
+# {'id': 5, 'distance': -0.04427973926067352, 'entity': {'docId': 4}}
 ```
 
 </TabItem>
@@ -435,12 +498,15 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 
 // Output
 // TopK results:
-// SearchResp.SearchResult(entity={docId=5}, score=0.74767184, id=1)
-// SearchResp.SearchResult(entity={docId=5}, score=-0.49148706, id=8)
-// SearchResp.SearchResult(entity={docId=2}, score=0.6254269, id=7)
-// SearchResp.SearchResult(entity={docId=2}, score=0.38515577, id=2)
-// SearchResp.SearchResult(entity={docId=3}, score=0.3611898, id=3)
-// SearchResp.SearchResult(entity={docId=3}, score=0.19556211, id=4)
+// {id: 1, Score: 0.74767184, OutputFields: {docId=5}}
+// {id: 8, Score: -0.49148703, OutputFields: {docId=5}}
+// {id: 7, Score: 0.62542695, OutputFields: {docId=2}}
+// {id: 2, Score: 0.3851558, OutputFields: {docId=2}}
+// {id: 3, Score: 0.3611898, OutputFields: {docId=3}}
+// {id: 4, Score: 0.19556211, OutputFields: {docId=3}}
+// {id: 0, Score: -0.01690682, OutputFields: {docId=1}}
+// {id: 6, Score: -0.4940981, OutputFields: {docId=1}}
+// {id: 5, Score: -0.04427974, OutputFields: {docId=4}}
 ```
 
 </TabItem>
@@ -448,28 +514,7 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 <TabItem value='go'>
 
 ```go
-import (
-    "context"
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/entity"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
-ctx, cancel := context.WithCancel(context.Background())
-defer cancel()
-
-milvusAddr := "YOUR_CLUSTER_ENDPOINT"
-client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: milvusAddr,
-})
-if err != nil {
-    fmt.Println(err.Error())
-    // handle error
-}
-defer client.Close(ctx)
-
-queryVector := []float32{0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592}
+queryVector := []float32{0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088}
 
 resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
     "my_collection", // collectionName
@@ -490,6 +535,11 @@ for _, resultSet := range resultSets {
     fmt.Println("Scores: ", resultSet.Scores)
     fmt.Println("docId: ", resultSet.GetColumn("docId").FieldData().GetScalars())
 }
+
+// Output
+// IDs:  long_data:{data:1  data:8  data:7  data:2  data:3  data:4  data:0  data:6  data:5}
+// Scores:  [0.74767184 -0.49148703 0.62542695 0.3851558 0.3611898 0.19556211 -0.01690682 -0.4940981 -0.04427974]
+// docId:  long_data:{data:5  data:5  data:2  data:2  data:3  data:3  data:1  data:1  data:4}
 ```
 
 </TabItem>
@@ -497,11 +547,6 @@ for _, resultSet := range resultSets {
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
-let config = ConnectConfig::new().uri("YOUR_CLUSTER_ENDPOINT").token("YOUR_CLUSTER_TOKEN");
-let client = ClientV2::new(&config).await?;
-
 let query_vectors = vec![
     vec![0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088],
 ];
@@ -523,9 +568,14 @@ let res = client.search(SearchRequest::builder()
 let mut doc_ids = Vec::new();
 for result in res.results() {
     for row in result.rows()? {
-        doc_ids.push(row.get_i32("docId")?);
+        doc_ids.push(row.get_i64("docId")?);
     }
 }
+
+println!("{:?}", doc_ids);
+
+// Output
+// [5, 5, 2, 2, 3, 3, 1, 1, 4]
 ```
 
 </TabItem>
@@ -533,17 +583,7 @@ for result in res.results() {
 <TabItem value='c++'>
 
 ```c++
-#include "milvus/MilvusClientV2.h"
-
-auto client = milvus::MilvusClientV2::Create();
-
-milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
-auto status = client->Connect(connect_param);
-if (!status.IsOk()) {
-    std::cout << status.Message() << std::endl;
-}
-
-std::vector<float> query_vector = {0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592};
+std::vector<float> query_vector = {0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088};
 auto request = milvus::SearchRequest()
                    .WithCollectionName("my_collection")
                    .AddFloatVector(query_vector)
@@ -568,6 +608,18 @@ for (auto& result : response.Results().Results()) {
         std::cout << "\t" << row << std::endl;
     }
 }
+
+// Output
+// TopK results:
+// {"docId":5,"id":1,"score":0.7476718425750732}
+// {"docId":5,"id":8,"score":-0.4914870262145996}
+// {"docId":2,"id":7,"score":0.6254269480705261}
+// {"docId":2,"id":2,"score":0.3851557970046997}
+// {"docId":3,"id":3,"score":0.3611898124217987}
+// {"docId":3,"id":4,"score":0.19556210935115814}
+// {"docId":1,"id":0,"score":-0.016906820237636566}
+// {"docId":1,"id":6,"score":-0.49409809708595276}
+// {"docId":4,"id":5,"score":-0.04427973926067352}
 ```
 
 </TabItem>
@@ -575,19 +627,14 @@ for (auto& result : response.Results().Results()) {
 <TabItem value='javascript'>
 
 ```javascript
-import { MilvusClient, DataType } from "@zilliz/milvus2-sdk-node";
-
-const address = "YOUR_CLUSTER_ENDPOINT";
-const token = "YOUR_CLUSTER_TOKEN";
-const client = new MilvusClient({address, token});
-
-var query_vector = [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592]
+var query_vector = [0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]
 
 const res = await client.search({
     collection_name: "my_collection",
     data: [query_vector],
     limit: 5,
     group_by_field: "docId",
+    output_fields: ["docId"],
     // highlight-start
     group_size: 2,
     strict_group_size: true
@@ -596,6 +643,11 @@ const res = await client.search({
 
 // Retrieve the values in the `docId` column
 var docIds = res.results.map(result => result.docId)
+
+console.log(docIds);
+
+// Output
+// [ '5', '5', '2', '2', '3', '3', '1', '1', '4' ]
 ```
 
 </TabItem>
@@ -603,17 +655,11 @@ var docIds = res.results.map(result => result.docId)
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
 // Group search results
 var res = await client.SearchAsync(new SearchReq
 {
     CollectionName = "my_collection",
+    VectorFieldName = "vector",
     Vectors = new[] { new ReadOnlyMemory<float>(queryVectors) },  // Query vector
     Limit = 5,                               // Number of groups to return
     Parameters = new SearchParameters
@@ -624,6 +670,25 @@ var res = await client.SearchAsync(new SearchReq
         OutputFields = { "docId" }
     }
 });
+
+foreach (var single in res.SingleResults!)
+{
+    for (int i = 0; i < single.Scores.Count; i++)
+    {
+        Console.WriteLine($"id={single.Ids.LongIds![i]}, score={single.Scores[i]}, docId={single.GetRow(i)["docId"]}");
+    }
+}
+
+// Output
+// id=1, score=0.74767184, docId=5
+// id=8, score=-0.49148703, docId=5
+// id=7, score=0.62542695, docId=2
+// id=2, score=0.3851558, docId=2
+// id=3, score=0.3611898, docId=3
+// id=4, score=0.19556211, docId=3
+// id=0, score=-0.01690682, docId=1
+// id=6, score=-0.4940981, docId=1
+// id=5, score=-0.04427974, docId=4
 ```
 
 </TabItem>
@@ -639,7 +704,7 @@ curl --request POST \
 -d '{
     "collectionName": "my_collection",
     "data": [
-        [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592]
+        [0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]
     ],
     "annsField": "vector",
     "limit": 5,
@@ -648,6 +713,9 @@ curl --request POST \
     "strictGroupSize":true,
     "outputFields": ["docId"]
 }'
+
+# Output
+# {"code":0,"cost":0,"data":[{"distance":0.74767184,"docId":5,"id":1},{"distance":-0.49148703,"docId":5,"id":8},{"distance":0.62542695,"docId":2,"id":7},{"distance":0.3851558,"docId":2,"id":2},{"distance":0.3611898,"docId":3,"id":3},{"distance":0.19556211,"docId":3,"id":4},{"distance":-0.01690682,"docId":1,"id":0},{"distance":-0.4940981,"docId":1,"id":6},{"distance":-0.04427974,"docId":4,"id":5}],"topks":[9]}
 ```
 
 </TabItem>
@@ -717,6 +785,9 @@ res = client.search(
     ],
     # highlight-end
 )
+
+for result in res[0]:
+    print(result)
 ```
 
 </TabItem>
@@ -724,13 +795,6 @@ res = client.search(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.request.data.FloatVec;
-import io.milvus.v2.service.vector.request.aggregation.AggDirection;
-import io.milvus.v2.service.vector.request.aggregation.OrderByField;
-import io.milvus.v2.service.vector.response.SearchResp;
-import java.util.List;
-
 // Prerequisite: client is connected to the project endpoint;
 // clusterId identifies the on-demand cluster containing product_catalog.
 var session = client.session(clusterId);
@@ -756,12 +820,6 @@ System.out.println(response.getSearchResults());
 <TabItem value='go'>
 
 ```go
-import (
-    "fmt"
-    "github.com/milvus-io/milvus/client/v3/entity"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 // Prerequisite: client is connected to the project endpoint;
 // clusterID identifies the on-demand cluster containing product_catalog.
 queryVector := []float32{0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088}
@@ -789,11 +847,6 @@ for _, result := range results {
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
-let config = ConnectConfig::new().uri("YOUR_CLUSTER_ENDPOINT").token("YOUR_CLUSTER_TOKEN");
-let client = ClientV2::new(&config).await?;
-
 // Prerequisite: client is connected to the project endpoint;
 // cluster_id identifies the on-demand cluster containing product_catalog.
 let cluster_id = "YOUR_CLUSTER_ID";
@@ -830,10 +883,6 @@ for result in res.results() {
 <TabItem value='c++'>
 
 ```c++
-#include "milvus/MilvusClientV2.h"
-#include <iostream>
-#include <stdexcept>
-
 // Prerequisite: client is connected to the project endpoint;
 // cluster_id identifies the on-demand cluster containing product_catalog.
 milvus::MilvusClientV2SessionPtr session;
@@ -891,8 +940,6 @@ console.log(response.results);
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-
 // Note: Ordering groups by a scalar field uses the project-endpoint session API,
 // which is not yet supported in milvus-sdk-csharp as of v3.0.0.
 ```

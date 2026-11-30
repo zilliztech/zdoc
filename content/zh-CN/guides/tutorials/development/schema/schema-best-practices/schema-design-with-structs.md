@@ -121,7 +121,7 @@ CoVLA 数据集是一个大规模、多模态的驾驶数据集，包含 10000 �
 
 您会发现 CoVLA 数据集的结构非常复杂，层级较多。收集到的数据分成了多个 `.jsonl` 文件与原始视频片段（`.mp4`）一起存放在数据集中。
 
-在 Zilliz Cloud 中，您可以使用 JSON 字段或者 Struct Array 字段来处理多层嵌套结构。当内层嵌套结构中包含向量字段时，Struct Array 成为了唯一选择。但是，Struct Array 字段内的 Struct 不支持再嵌套 JSON 字段或 Struct 字段在兼容 Milvus v3.0.x 的 Dedicated 集群上，支持在 Struct 内包含一层标量 array 子字段；On-Demand 集群暂不支持该能力。为了将 CoVLA 数据集存入 Collection，您需要移除不必要的嵌套层级。
+在 Zilliz Cloud 中，您可以使用 JSON 字段或者 Struct Array 字段来处理多层嵌套结构。当内层嵌套结构中包含向量字段时，Struct Array 成为了唯一选择。但是，Struct Array 字段内的 Struct 不支持再嵌套 JSON 字段或 Struct 字段在兼容 Milvus v3.0.x 的 Dedicated 集群上，支持在 Struct 内包含一层标量 array 子字段；Vector Lakebase 暂不支持该能力。为了将 CoVLA 数据集存入 Collection，您需要移除不必要的嵌套层级。
 
 下图展示了最终的建模结果：
 
@@ -593,6 +593,19 @@ CoVLA 数据集是一个大规模、多模态的驾驶数据集，包含 10000 �
     schemaForCaption.Fields.Add(new FieldSchema("rich_cap_vector", DataType.FloatVector) { Dimension = 768 });
     schemaForCaption.Fields.Add(FieldSchema.CreateVarchar("risk", 512));
     schemaForCaption.Fields.Add(new FieldSchema("risk_vector", DataType.FloatVector) { Dimension = 768 });
+    schemaForCaption.Fields.Add(new FieldSchema("risk_correct", DataType.Bool, description: "whether the risk assessment is correct"));
+    schemaForCaption.Fields.Add(new FieldSchema("risk_yes_rate", DataType.Float, description: "probability/confidence of risk being present"));
+    schemaForCaption.Fields.Add(FieldSchema.CreateVarchar("weather", 64, description: "weather condition"));
+    schemaForCaption.Fields.Add(new FieldSchema("weather_rate", DataType.Float, description: "probability/confidence of the weather condition"));
+    schemaForCaption.Fields.Add(FieldSchema.CreateVarchar("road", 64, description: "road type"));
+    schemaForCaption.Fields.Add(new FieldSchema("road_rate", DataType.Float, description: "probability/confidence of the road type"));
+    schemaForCaption.Fields.Add(new FieldSchema("is_tunnel", DataType.Bool, description: "whether the road is a tunnel"));
+    schemaForCaption.Fields.Add(new FieldSchema("is_tunnel_yes_rate", DataType.Float, description: "probability/confidence of the road being a tunnel"));
+    schemaForCaption.Fields.Add(new FieldSchema("is_highway", DataType.Bool, description: "whether the road is a highway"));
+    schemaForCaption.Fields.Add(new FieldSchema("is_highway_yes_rate", DataType.Float, description: "probability/confidence of the road being a highway"));
+    schemaForCaption.Fields.Add(new FieldSchema("has_pedestrian", DataType.Bool, description: "whether there is a pedestrian present"));
+    schemaForCaption.Fields.Add(new FieldSchema("has_pedestrian_yes_rate", DataType.Float, description: "probability/confidence of pedestrian presence"));
+    schemaForCaption.Fields.Add(new FieldSchema("has_carrier_car", DataType.Bool, description: "whether there is a carrier car present"));
     ```
 
     </TabItem>
@@ -791,7 +804,10 @@ CoVLA 数据集是一个大规模、多模态的驾驶数据集，包含 10000 �
     schemaForFrontCar.Fields.Add(new FieldSchema("frame_id", DataType.Int64, description: "ID of the frame to which the ego vehicle's behavior belongs"));
     schemaForFrontCar.Fields.Add(new FieldSchema("has_lead", DataType.Bool, description: "whether there is a leading vehicle"));
     schemaForFrontCar.Fields.Add(new FieldSchema("lead_prob", DataType.Float, description: "probability/confidence of the leading vehicle's presence"));
-    schemaForFrontCar.Fields.Add(new FieldSchema("distance", DataType.Float, description: "distance to the leading vehicle"));
+    schemaForFrontCar.Fields.Add(new FieldSchema("lead_x", DataType.Float, description: "x position of the leading vehicle relative to the ego vehicle"));
+    schemaForFrontCar.Fields.Add(new FieldSchema("lead_y", DataType.Float, description: "y position of the leading vehicle relative to the ego vehicle"));
+    schemaForFrontCar.Fields.Add(new FieldSchema("lead_speed_kmh", DataType.Float, description: "speed of the leading vehicle in km/h"));
+    schemaForFrontCar.Fields.Add(new FieldSchema("lead_a", DataType.Float, description: "acceleration of the leading vehicle"));
     ```
 
     </TabItem>
@@ -1664,12 +1680,34 @@ await client.InsertAsync(new InsertReq
                     ["rich_caption"] = "Merge left while yielding to oncoming traffic on a sunny highway",
                     ["rich_cap_vector"] = vector768,
                     ["risk"] = "Potential collision with the leading vehicle",
-                    ["risk_vector"] = vector768
+                    ["risk_vector"] = vector768,
+                    ["risk_correct"] = true,
+                    ["risk_yes_rate"] = 0.8f,
+                    ["weather"] = "sunny",
+                    ["weather_rate"] = 0.9f,
+                    ["road"] = "highway",
+                    ["road_rate"] = 0.7f,
+                    ["is_tunnel"] = false,
+                    ["is_tunnel_yes_rate"] = 0.1f,
+                    ["is_highway"] = true,
+                    ["is_highway_yes_rate"] = 0.9f,
+                    ["has_pedestrian"] = true,
+                    ["has_pedestrian_yes_rate"] = 0.6f,
+                    ["has_carrier_car"] = false
                 }
             },
             ["front_cars"] = new object[]
             {
-                new Dictionary<string, object?> { ["frame_id"] = 0L, ["has_lead"] = true, ["lead_prob"] = 0.9f, ["distance"] = 5.5f }
+                new Dictionary<string, object?>
+                {
+                    ["frame_id"] = 0L,
+                    ["has_lead"] = true,
+                    ["lead_prob"] = 0.9f,
+                    ["lead_x"] = 1.5f,
+                    ["lead_y"] = 0.5f,
+                    ["lead_speed_kmh"] = 60f,
+                    ["lead_a"] = 0.2f
+                }
             }
         }
     ]

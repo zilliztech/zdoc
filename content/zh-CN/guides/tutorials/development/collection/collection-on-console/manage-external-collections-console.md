@@ -2,7 +2,7 @@
 title: "管理 External Collection | Cloud"
 slug: /manage-external-collections-console
 sidebar_label: "管理 External Collection"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -34,7 +34,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Procedures>  
 
-1. 进入目标项目，在左侧导航栏中选择 **按需计算资源** > **Database**。
+1. 进入目标项目，在左侧导航栏中选择 **Vector Lakebase 资源** > **Database**。
 
 1. 点击目标 Database 旁的 **...**，选择 **创建 Collection**。
 
@@ -52,9 +52,9 @@ import Procedures from '@site/src/components/Procedures';
 
 <Admonition type="info" title="说明">
 
-- 在按需计算 Database 中创建的 External Collection 不支持删除索引。
+- 在 Vector Lakebase Database 中创建的 External Collection 不支持删除索引。
 
-- 仅支持在按需计算场景下的 Database 中创建 External Collection。即将支持在 Serving Dedicated 集群中创建 External Collection。
+- 仅支持在 Vector Lakebase 场景下的 Database 中创建 External Collection。即将支持在 Serving Dedicated 集群中创建 External Collection。
 
 <NextChannel action="include">
 

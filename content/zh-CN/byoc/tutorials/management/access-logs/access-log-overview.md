@@ -7,9 +7,9 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "在高查询负载场景下，了解哪些数据被最频繁访问对于索引调优、分区策略等优化决策至关重要。缺乏查询模式的可见性，这些决策只能依赖猜测。 | BYOC"
+description: "访问日志记录集群上的搜索和查询活动。您可以使用自己的分析工具了解请求性能，以及应用如何使用您的数据。 | BYOC"
 type: origin
-token: R0Jiw6mWPiPLo1kU3rocWfoCneg
+token: RZnCwYXGSisHlJkKanRcq6YTnbf
 sidebar_position: 1
 displayed_sidebar: default
 
@@ -20,77 +20,45 @@ import Admonition from '@theme/Admonition';
 
 # 访问日志概述
 
-在高查询负载场景下，了解哪些数据被最频繁访问对于索引调优、分区策略等优化决策至关重要。缺乏查询模式的可见性，这些决策只能依赖猜测。
+访问日志记录集群上的搜索和查询活动。您可以使用自己的分析工具了解请求性能，以及应用如何使用您的数据。
 
-访问日志为您提供这种可见性。在 Zilliz Cloud 集群上启用后，访问日志会捕获查询活动，并将结构化日志文件传输到您自己的对象存储中。您可以将这些日志加载到数据仓库中，按 Entity ID 聚合，从而识别热点数据和使用趋势。
+## 何时使用访问日志\{#when-to-use-access-logs}
+
+- <strong>找出经常返回的 Entity。</strong>查看哪些 Entity 在搜索和查询结果中出现得最频繁。
+
+- <strong>排查请求性能问题。</strong>比较日志记录的请求耗时，找出耗时较长的搜索和查询有哪些共同点。
+
+- <strong>查看搜索结果得分。</strong>分析 Search 和 HybridSearch 请求中各条返回结果的得分。
+
+## 访问日志如何工作\{#how-access-logs-work}
+
+您可以指定 Zilliz Cloud 记录哪些内容，以及将日志转发到哪里。
+
+1. <strong>选择记录内容。</strong>从 Search、HybridSearch 和 Query 中选择要记录的操作。调整采样率以控制日志量，并选择分析所需的请求和结果字段。
+
+1. <strong>转发日志。</strong>对于阿里云集群，先在集群所属项目中准备阿里云对象存储服务（OSS）集成，再为集群启用访问日志转发。仅创建集成不会启动转发。
+
+1. <strong>在自己的系统中分析日志。</strong>使用接收服务或分析工具存储、查询和可视化收到的日志。
+
+## 使用注意事项\{#what-to-consider}
+
+- <strong>日志条数可能少于实际请求数。</strong>部分请求可能未被采样，部分日志也可能被丢弃。解读请求数量和变化趋势时，请考虑这两种情况。
+
+- <strong>返回结果只反映部分数据访问情况。</strong>统计返回的 Entity 可以了解每个 Entity 在已记录的结果中出现了多少次。仅凭这项统计，无法得知请求执行期间每个 Entity 被检查了多少次。
 
 <Admonition type="info" title="说明">
 
-- 本版本仅支持搜索和查询类操作的日志记录：Search、HybridSearch 和 Query。完整操作列表的支持将在后续版本中提供。
-
-- 本版本中，审计日志和访问日志互斥，同一时间只能开启其中一个。
-
-- 访问日志仅适用于 Enterprise 项目下的 Dedicated 集群。如果你的集群使用的是其他套餐或集群类型，建议升级到 Enterprise Dedicated 集群后再启用访问日志。
+同一集群无法同时启用访问日志和审计日志。慢日志可单独配置。如果您只想排查耗时达到或超过阈值的请求，请参阅[配置慢查询日志](./configure-slow-logs)。
 
 </Admonition>
 
-## 工作原理\{#how-the-pipeline-works}
+## 计费\{#billing}
 
-访问日志分为两个阶段：Zilliz Cloud 侧的采集和用户侧的日志分析。
+访问日志功能目前处于公开预览阶段，可免费使用。
 
-![F2PlbhS6FoqmabxuP8FcRRSyncc](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/f2plbhs6foqmabxup8fcrrsyncc.png "F2PlbhS6FoqmabxuP8FcRRSyncc")
+## 开始使用\{#get-started}
 
-### Zilliz Cloud 采集并传输日志\{#zilliz-cloud-collects-and-delivers-logs}
+- [配置访问日志](./configure-access-logs)：查看前提条件，配置日志转发，并确认日志已送达。
 
-在集群上启用 访问日志 后，Zilliz Cloud 开始在代理层捕获查询活动。你可以在集群级别配置两项设置：
-
-- **采样率**：控制记录到访问日志的请求占比。取值范围为 0～100，表示随机抽样并写入访问日志的请求百分比。例如，将采样率设置为 1 时，大约会有 1% 的请求产生访问日志条目。对于高吞吐量工作负载，较低的采样率可以在保持足够分析访问模式的数据前提下，降低日志存储成本。
-
-- **输出字段**：控制在每条访问日志记录中包含哪些额外的响应字段。常见选项包括：
-
-    - `params.result_pks`：记录查询结果中返回的主键 ID 列表。借助这些 ID，你可以在后续按实体维度进行聚合，识别热点数据和访问频率。
-
-    - `params.result_scores`：记录与 `params.result_pks` 中每个 ID 对应的相似度分数，帮助你判断哪些结果是高置信度匹配，哪些则更接近边界情况。
-
-日志以 **JSON Lines** 格式（每行一个 JSON 对象）写入，并自动传输到你在设置过程中配置的对象存储桶。每个文件遵循固定的路径约定：
-
-```plaintext
-/<Cluster ID>/<Log type>/<Date>/<HH:MM:SS>-<UUID>.log
-```
-
-例如：`/in03-c7be749d5f403ad/access/2024-12-20/09:16:53-jz5l7D8Q.log`
-
-### 用户侧日志分析\{#you-analyze-the-logs}
-
-由于日志以标准 JSON Lines 文件的形式存储在你自己的存储桶中，你可以使用任何能够读取 JSON 的工具来处理它们。每条日志记录包含结构化字段，包括 `action`、`cluster_id`、`timestamp` 和 `params.result_pks`（查询结果中的主键列表）。
-
-一般分析流程如下：
-
-1. 将 JSON Lines 文件加载到数据仓库或分析工具中。
-
-1. 从每条记录中解析 `action` 和 `params.result_pks` 字段。
-
-1. 在一个时间窗口内按主键聚合，以呈现访问频率。
-
-最终结果是一张数据热力图——哪些实体被查询最频繁、通过哪些操作、在什么时间。
-
-## 可靠性与计费\{#reliability-and-billing}
-
-访问日志围绕一个核心原则设计：日志记录绝不影响查询性能。
-
-### 非阻塞保证\{#non-blocking-guarantee}
-
-访问日志的采集永远不会延迟或阻塞用户请求。如果系统必须在完成查询和写入日志之间做出选择，查询始终优先。
-
-### 优雅降级\{#graceful-degradation}
-
-在极端负载下，系统可能会丢弃访问日志记录以保障查询吞吐量。这意味着访问日志提供的是尽力而为的查询活动记录，而非保证完整的记录。
-
-### 计费\{#billing}
-
-## 下一步\{#whats-next}
-
-- [配置访问日志](./configure-access-logs)：启用访问日志、调整采样率和输出参数，或停用日志记录。
-
-- [访问日志参考](./access-log-reference)：完整的字段 Schema、操作列表和文件路径约定。
+- [访问日志参考](./access-log-reference)：查阅日志字段及其含义。
 

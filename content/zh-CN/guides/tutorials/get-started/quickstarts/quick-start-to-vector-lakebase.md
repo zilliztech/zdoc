@@ -1,13 +1,13 @@
 ---
-title: "快速开始：按需搜索 | Cloud"
-slug: /quick-start-to-on-demand-search
-sidebar_label: "快速开始：按需搜索"
-beta: PUBLIC
+title: "快速开始：Vector Lakebase | Cloud"
+slug: /quick-start-to-vector-lakebase
+sidebar_label: "快速开始：Vector Lakebase"
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud 提供了按需计算资源，允许您按需运行相似性搜索和查询任务。如下图所示，按需计算资源在没有请求需要处理时会自动挂起，挂起的计算资源不产生任何费用。 | Cloud"
+description: "Zilliz Cloud 提供了 Compute Cluster，允许您按需运行相似性搜索和查询任务。如下图所示，Compute Cluster在没有请求需要处理时会自动挂起，挂起的计算资源不产生任何费用。 | Cloud"
 type: origin
 token: M4cQwZQ0QiqBy6kzZftc0fQPn1f
 sidebar_position: 3
@@ -19,21 +19,21 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# 快速开始：按需搜索
+# 快速开始：Vector Lakebase
 
-Zilliz Cloud 提供了按需计算资源，允许您按需运行相似性搜索和查询任务。如下图所示，按需计算资源在没有请求需要处理时会自动挂起，挂起的计算资源不产生任何费用。
+Zilliz Cloud 提供了 Compute Cluster，允许您按需运行相似性搜索和查询任务。如下图所示，Compute Cluster在没有请求需要处理时会自动挂起，挂起的计算资源不产生任何费用。
 
 ![WQjDbnFikoqFicxKr2McTwxSnFf](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/wqjdbnfikoqficxkr2mctwxsnff.png "WQjDbnFikoqFicxKr2McTwxSnFf")
 
 ## 步骤 1：连接项目 Endpoint \{#step-1-connect-to-a-project-endpoint}
 
-在操作 Database 之前，请先连接到项目 Endpoint。启用 Zilliz Cloud Console 中的按需计算后，您可以在**快速开始**页面获取项目 Endpoint。
+在操作 Database 之前，请先连接到项目 Endpoint。启用 Zilliz Cloud Console 中的 Vector Lakebase 后，您可以在**快速开始**页面获取项目 Endpoint。
 
 <Admonition type="info" title="说明">
 
 - Managed Collection 操作需要使用 **API 密钥**进行身份验证。此流程不支持 `username:password` 身份验证。
 
-- 用于按需计算的 Database 中创建的 Managed Collection 无需执行 Load 操作即可查询。
+- 用于 Vector Lakebase 的 Database 中创建的 Managed Collection 无需执行 Load 操作即可查询。
 
 </Admonition>
 
@@ -354,9 +354,9 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## 步骤 6：创建 On-demand 集群\{#step-5-create-an-on-demand-cluster}
+## 步骤 6：创建 Compute Cluster\{#step-5-create-an-on-demand-cluster}
 
-在 Collection 准备就绪后，您需要将其附加到 On-demand 集群，以执行按需搜索。以下命令将创建一个集群并返回其 ID。
+在 Collection 准备就绪后，您需要将其附加到 Compute Cluster，以执行 Vector Lakebase 搜索。以下命令将创建一个Compute Cluster并返回其 ID。
 
 ```bash
 export CONTROL_PLANE_ENDPOINT="https://api.cloud.zilliz.com.cn"
@@ -378,7 +378,7 @@ curl --request POST \
 
 ## 步骤 7：执行搜索\{#step-6-conduct-searches}
 
-当您需要执行 Search、Query 或 Hybrid Search 时，可以通过 session 将请求附加到上一步创建的 On-demand 集群。
+当您需要执行 Search、Query 或 Hybrid Search 时，可以通过 session 将请求附加到上一步创建的 Compute Cluster。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -437,4 +437,4 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-随后，您可以进一步探索数据并找出最有价值的数据子集。然后，您可以连接到 Serving Cluster，将这些数据导入其中，并用于生产环境服务。
+随后，您可以进一步探索数据并找出最有价值的数据子集。然后，您可以连接到 Vector Database，将这些数据导入其中，并用于生产环境服务。

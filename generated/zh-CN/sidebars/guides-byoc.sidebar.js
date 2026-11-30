@@ -30,7 +30,7 @@ module.exports = [
           {
             "type": "doc",
             "id": "tutorials/get-started/quickstarts/quick-start",
-            "label": "快速开始：使用 Serving 集群",
+            "label": "快速开始：Vector Database",
             "key": "doc:tutorials/get-started/quickstarts/quick-start"
           }
         ]
@@ -147,9 +147,9 @@ module.exports = [
     "items": [
       {
         "type": "doc",
-        "id": "tutorials/development/connect-to-serving-cluster",
-        "label": "连接到 Serving 集群",
-        "key": "doc:tutorials/development/connect-to-serving-cluster"
+        "id": "tutorials/development/connect-to-vector-database",
+        "label": "连接到 Vector Database",
+        "key": "doc:tutorials/development/connect-to-vector-database"
       },
       {
         "type": "category",
@@ -396,7 +396,7 @@ module.exports = [
           {
             "type": "doc",
             "id": "tutorials/development/database/database",
-            "label": "Serving 集群中的 Database",
+            "label": "Vector Database 中的 Database",
             "key": "doc:tutorials/development/database/database"
           }
         ]
@@ -478,6 +478,12 @@ module.exports = [
                 "key": "doc:tutorials/development/collection/collection-on-console/manage-collections-console"
               }
             ]
+          },
+          {
+            "type": "category",
+            "label": "External Collection",
+            "key": "category:tutorials/development/collection/external-collection",
+            "items": []
           }
         ]
       },
@@ -699,68 +705,6 @@ module.exports = [
       },
       {
         "type": "category",
-        "label": "向量索引",
-        "key": "category:tutorials/development/vector-index",
-        "items": [
-          {
-            "type": "doc",
-            "id": "tutorials/development/vector-index/autoindex-explained",
-            "label": "AUTOINDEX",
-            "key": "doc:tutorials/development/vector-index/autoindex-explained"
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/development/vector-index/minhash-lsh",
-            "label": "MINHASH_LSH",
-            "key": "doc:tutorials/development/vector-index/minhash-lsh"
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/development/vector-index/tune-index-build-level",
-            "label": "调整索引构建级别",
-            "key": "doc:tutorials/development/vector-index/tune-index-build-level"
-          }
-        ]
-      },
-      {
-        "type": "category",
-        "label": "标量索引",
-        "key": "category:tutorials/development/scalar-index",
-        "items": [
-          {
-            "type": "doc",
-            "id": "tutorials/development/scalar-index/bitmap-index-type",
-            "label": "BITMAP",
-            "key": "doc:tutorials/development/scalar-index/bitmap-index-type"
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/development/scalar-index/inverted-index-type",
-            "label": "INVERTED",
-            "key": "doc:tutorials/development/scalar-index/inverted-index-type"
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/development/scalar-index/ngram-index-type",
-            "label": "NGRAM",
-            "key": "doc:tutorials/development/scalar-index/ngram-index-type"
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/development/scalar-index/rtree-index-type",
-            "label": "RTREE",
-            "key": "doc:tutorials/development/scalar-index/rtree-index-type"
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/development/scalar-index/slt-sort-index-type",
-            "label": "STL_SORT",
-            "key": "doc:tutorials/development/scalar-index/slt-sort-index-type"
-          }
-        ]
-      },
-      {
-        "type": "category",
         "label": "插入与删除",
         "key": "category:tutorials/development/insert-and-delete",
         "items": [
@@ -952,59 +896,52 @@ module.exports = [
               },
               {
                 "type": "category",
-                "label": "Rule-based Reranker",
-                "key": "category:tutorials/development/function/reranking-functions/rule-based-rerankers",
-                "items": [
-                  {
-                    "type": "doc",
-                    "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker",
-                    "label": "Boost Ranker",
-                    "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker"
-                  },
-                  {
-                    "type": "category",
-                    "label": "Decay Reranker",
-                    "key": "category:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers",
-                    "items": [
-                      {
-                        "type": "doc",
-                        "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview",
-                        "label": "Decay Ranker 概述",
-                        "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview"
-                      },
-                      {
-                        "type": "doc",
-                        "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay",
-                        "label": "高斯衰减",
-                        "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay"
-                      },
-                      {
-                        "type": "doc",
-                        "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay",
-                        "label": "指数衰减",
-                        "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay"
-                      },
-                      {
-                        "type": "doc",
-                        "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay",
-                        "label": "线性衰减",
-                        "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay"
-                      },
-                      {
-                        "type": "doc",
-                        "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/tutorial-implement-time-based-ranking",
-                        "label": "教程：实现基于时间的排序",
-                        "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/tutorial-implement-time-based-ranking"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "category",
                 "label": "Model Reranker",
                 "key": "category:tutorials/development/function/reranking-functions/model-based-rerankers",
                 "items": []
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/function/reranking-functions/boost-ranker",
+                "label": "Boost Ranker",
+                "key": "doc:tutorials/development/function/reranking-functions/boost-ranker"
+              },
+              {
+                "type": "category",
+                "label": "Decay Reranker",
+                "key": "category:tutorials/development/function/reranking-functions/decay-rankers",
+                "items": [
+                  {
+                    "type": "doc",
+                    "id": "tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview",
+                    "label": "Decay Ranker 概述",
+                    "key": "doc:tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview"
+                  },
+                  {
+                    "type": "doc",
+                    "id": "tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay",
+                    "label": "高斯衰减",
+                    "key": "doc:tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay"
+                  },
+                  {
+                    "type": "doc",
+                    "id": "tutorials/development/function/reranking-functions/decay-rankers/exponential-decay",
+                    "label": "指数衰减",
+                    "key": "doc:tutorials/development/function/reranking-functions/decay-rankers/exponential-decay"
+                  },
+                  {
+                    "type": "doc",
+                    "id": "tutorials/development/function/reranking-functions/decay-rankers/linear-decay",
+                    "label": "线性衰减",
+                    "key": "doc:tutorials/development/function/reranking-functions/decay-rankers/linear-decay"
+                  },
+                  {
+                    "type": "doc",
+                    "id": "tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking",
+                    "label": "教程：实现基于时间的排序",
+                    "key": "doc:tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking"
+                  }
+                ]
               }
             ]
           }
@@ -1205,6 +1142,75 @@ module.exports = [
             "key": "doc:tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case"
           }
         ]
+      },
+      {
+        "type": "category",
+        "label": "索引",
+        "key": "category:tutorials/development/index",
+        "items": [
+          {
+            "type": "category",
+            "label": "向量索引",
+            "key": "category:tutorials/development/index/vector-index",
+            "items": [
+              {
+                "type": "doc",
+                "id": "tutorials/development/index/vector-index/minhash-lsh",
+                "label": "MINHASH_LSH",
+                "key": "doc:tutorials/development/index/vector-index/minhash-lsh"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/index/vector-index/tune-index-build-level",
+                "label": "调整索引构建级别",
+                "key": "doc:tutorials/development/index/vector-index/tune-index-build-level"
+              }
+            ]
+          },
+          {
+            "type": "category",
+            "label": "标量索引",
+            "key": "category:tutorials/development/index/scalar-index",
+            "items": [
+              {
+                "type": "doc",
+                "id": "tutorials/development/index/scalar-index/bitmap-index-type",
+                "label": "BITMAP",
+                "key": "doc:tutorials/development/index/scalar-index/bitmap-index-type"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/index/scalar-index/inverted-index-type",
+                "label": "INVERTED",
+                "key": "doc:tutorials/development/index/scalar-index/inverted-index-type"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/index/scalar-index/ngram-index-type",
+                "label": "NGRAM",
+                "key": "doc:tutorials/development/index/scalar-index/ngram-index-type"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/index/scalar-index/rtree-index-type",
+                "label": "RTREE",
+                "key": "doc:tutorials/development/index/scalar-index/rtree-index-type"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/index/scalar-index/slt-sort-index-type",
+                "label": "STL_SORT",
+                "key": "doc:tutorials/development/index/scalar-index/slt-sort-index-type"
+              }
+            ]
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/development/index/autoindex-explained",
+            "label": "AUTOINDEX",
+            "key": "doc:tutorials/development/index/autoindex-explained"
+          }
+        ]
       }
     ]
   },
@@ -1331,7 +1337,7 @@ module.exports = [
               {
                 "type": "link",
                 "href": "/docs/byoc/database",
-                "label": "Serving 集群中的 Database",
+                "label": "Vector Database 中的 Database",
                 "key": "ref:tutorials/management/clusters/dedicated-cluster/database"
               }
             ]
@@ -1501,6 +1507,12 @@ module.exports = [
                 "key": "doc:tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring"
               }
             ]
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/management/metrics-alerts/integrate-with-https-endpoint",
+            "label": "HTTPS Endpoint",
+            "key": "doc:tutorials/management/metrics-alerts/integrate-with-https-endpoint"
           }
         ]
       },
@@ -1619,7 +1631,7 @@ module.exports = [
           {
             "type": "doc",
             "id": "tutorials/management/auditing/view-activities",
-            "label": "查看平台审计日志",
+            "label": "平台审计日志",
             "key": "doc:tutorials/management/auditing/view-activities"
           },
           {
@@ -1663,7 +1675,7 @@ module.exports = [
           {
             "type": "doc",
             "id": "tutorials/management/slow-logs/configure-slow-logs",
-            "label": "配置慢日志",
+            "label": "配置慢查询日志",
             "key": "doc:tutorials/management/slow-logs/configure-slow-logs"
           },
           {

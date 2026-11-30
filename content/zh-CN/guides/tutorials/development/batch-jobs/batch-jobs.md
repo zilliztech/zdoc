@@ -10,7 +10,7 @@ notebook: FALSE
 description: "批量任务让你可以以分布式、离线的方式处理托管在 Zilliz Cloud 上的大规模数据集。具体来说，您可以创建批量任务，完成去重、聚类等任务，或分析您的向量数据。 | Cloud"
 type: origin
 token: KQT0wFr1TiDE72ksEUDcJ1B8nyc
-sidebar_position: 13
+sidebar_position: 11
 displayed_sidebar: default
 
 ---

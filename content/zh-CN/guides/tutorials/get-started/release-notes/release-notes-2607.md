@@ -70,11 +70,11 @@ import Grid from '@site/src/components/Grid';
 
         更多内容，可以查看[指标快速参考](./metrics-alerts-reference)。
 
-        ## 按需计算及付费 Volume 涉及的存储能力及其账单\{#storage-and-storage-request-billing-for-on-demand-databases-and-paid-volumes}
+        ## Vector Lakebase 及付费 Volume 涉及的存储能力及其账单\{#storage-and-storage-request-billing-for-on-demand-databases-and-paid-volumes}
 
-        Vector Lakebase 现已针对阿里云上的按需计算能力按实际使用计量并收取存储费用。按需计算及付费 Volume 的存储请求均会产生费用明细，让你能更清晰地了解构成存储资源及相关操作的成本。
+        Vector Lakebase 现已针对阿里云上的 Vector Lakebase 能力按实际使用计量并收取存储费用。Vector Lakebase 及付费 Volume 的存储请求均会产生费用明细，让你能更清晰地了解构成存储资源及相关操作的成本。
 
-        更多内容，可以查看[按需计算费用](./on-demand-compute-cost)及[存储费用](./storage-cost)。
+        更多内容，可以查看[按需计算费用](./vector-lakebase-cost)及[存储费用](./storage-cost)。
 
         ## 通过 RESTful API 管理存储集成\{#manage-storage-integrations-through-restful-apis}
 
@@ -100,7 +100,7 @@ import Grid from '@site/src/components/Grid';
 
         - **更高的规模限制**：最大 Replica 数现在为 100，Dedicated 集群的 Query CU 限制现在为 2,048。有关详细信息，请参阅[使用限制](./limits)。
 
-        - **为按需集群自定义自动挂起设置**：您现在可以在创建按需集群后，修改其自动挂起间隔。随着工作负载模式的变化，这一功能让您能更灵活地在查询就绪度与闲置计算成本之间把控平衡。详情请参阅[创建 On-Demand 集群](./on-demand-cluster)。
+        - **为 Vector Lakebase 自定义自动挂起设置**：您现在可以在创建 Vector Lakebase 后，修改其自动挂起间隔。随着工作负载模式的变化，这一功能让您能更灵活地在查询就绪度与闲置计算成本之间把控平衡。详情请参阅[创建 On-Demand 集群](./create-vector-lakebase)。
 
         - **功能引导优化**：全新的产品内引导功能可帮助用户更轻松地发现并配置跨区域备份。
 
@@ -120,7 +120,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 功能增强（Enhancements）\{#enhancements}
 
-        - **On-Demand 集群区域覆盖扩展** — On-Demand 集群现已开通阿里云所有区域，与 Serving Dedicated 支持区域对齐。
+        - **Vector Lakebase 区域覆盖扩展** — Vector Lakebase 现已开通阿里云所有区域，与 Serving Dedicated 支持区域对齐。
 
     </div>
 

@@ -362,6 +362,7 @@ if (has_resp.Has()) {
 }
 
 milvus::CollectionSchemaPtr schema = std::make_shared<milvus::CollectionSchema>();
+schema->SetEnableDynamicField(true);
 schema->AddField({"id", milvus::DataType::INT64, "", true, false});
 schema->AddField(milvus::FieldSchema("vector", milvus::DataType::FLOAT_VECTOR).WithDimension(5));
 // highlight-start
@@ -450,6 +451,7 @@ await client.loadCollection({ collection_name: collectionName });
 <TabItem value='csharp'>
 
 ```csharp
+
 using Milvus.Client.V2;
 using Milvus.Client.V2.Requests.Collection;
 using Milvus.Client.V2.Requests.Index;
@@ -458,6 +460,7 @@ using Milvus.Client.V2.Requests.Dml;
 using Milvus.Client.V2.Requests.Dql;
 using Milvus.Client.V2.Responses.Dql;
 
+const string COLLECTION_NAME = "my_collection";
 var config = new ConnectConfig
 {
     Uri = "YOUR_CLUSTER_ENDPOINT"
@@ -466,9 +469,9 @@ using var client = new MilvusClientV2(config);
 await client.ConnectAsync();
 
 // Drop the collection if it already exists
-if ((await client.HasCollectionAsync(new HasCollectionReq { CollectionName = "my_collection" })).Has)
+if ((await client.HasCollectionAsync(new HasCollectionReq { CollectionName = COLLECTION_NAME })).Has)
 {
-    await client.DropCollectionAsync(new DropCollectionReq { CollectionName = "my_collection" });
+    await client.DropCollectionAsync(new DropCollectionReq { CollectionName = COLLECTION_NAME });
 }
 
 // Define collection schema
@@ -497,13 +500,13 @@ var indexParam = new IndexParam(
 // Create collection
 await client.CreateCollectionAsync(new CreateCollectionReq
 {
-    CollectionName = "my_collection",
+    CollectionName = COLLECTION_NAME,
     Schema = schema,
     Indexes = [indexParam]
 });
 
 // Load the collection
-await client.LoadCollectionAsync(new LoadCollectionReq { CollectionName = "my_collection" });
+await client.LoadCollectionAsync(new LoadCollectionReq { CollectionName = COLLECTION_NAME });
 ```
 
 </TabItem>
@@ -724,8 +727,6 @@ if err := flushTask.Await(ctx); err != nil {
 use milvus::v2::prelude::*;
 use serde_json::json;
 
-const COLLECTION_NAME: &str = "my_collection";
-
 let rows = vec![
     json!({"id": 1, "vector": [0.1, 0.2, 0.3, 0.4, 0.5], "age": 30, "status": "premium"}),
     json!({"id": 2, "vector": [0.2, 0.3, 0.4, 0.5, 0.6]}),
@@ -757,8 +758,6 @@ client
 <TabItem value='c++'>
 
 ```c++
-const std::string collection_name = "my_collection";
-
 milvus::EntityRows rows;
 rows.push_back({{"id", 1}, {"vector", std::vector<float>{0.1f, 0.2f, 0.3f, 0.4f, 0.5f}}, {"age", 30}, {"status", "premium"}});
 rows.push_back({{"id", 2}, {"vector", std::vector<float>{0.2f, 0.3f, 0.4f, 0.5f, 0.6f}}});
@@ -838,12 +837,12 @@ var data = new[]
 
 await client.InsertAsync(new InsertReq
 {
-    CollectionName = "my_collection",
+    CollectionName = COLLECTION_NAME,
     RowsData = data
 });
 
 // Flush so the inserted rows are immediately queryable
-await client.FlushAsync(new Milvus.Client.V2.Requests.Utility.FlushReq { CollectionNames = ["my_collection"] });
+await client.FlushAsync(new Milvus.Client.V2.Requests.Utility.FlushReq { CollectionNames = [COLLECTION_NAME] });
 ```
 
 </TabItem>
@@ -984,8 +983,6 @@ for _, resultSet := range searchResults {
 use milvus::v2::prelude::*;
 use std::collections::HashMap;
 
-const COLLECTION_NAME: &str = "my_collection";
-
 let response = client
     .search(
         SearchRequest::builder()
@@ -1014,8 +1011,6 @@ for result in response.results() {
 <TabItem value='c++'>
 
 ```c++
-const std::string collection_name = "my_collection";
-
 std::string filter = "age == 18";
 std::vector<float> query_vector = {0.1f, 0.2f, 0.4f, 0.3f, 0.5f};
 auto request = milvus::SearchRequest()
@@ -1071,9 +1066,10 @@ for (const hit of searchResults.results) {
 <TabItem value='csharp'>
 
 ```csharp
+
 SearchResp res = await client.SearchAsync(new SearchReq
 {
-    CollectionName = "my_collection",
+    CollectionName = COLLECTION_NAME,
     Vectors = [new ReadOnlyMemory<float>(new[] { 0.1f, 0.2f, 0.4f, 0.3f, 0.5f })],
     VectorFieldName = "vector",
     MetricType = MetricType.L2,
@@ -1237,8 +1233,6 @@ fmt.Println(defaultStatusResults.Fields)
 ```rust
 use milvus::v2::prelude::*;
 
-const COLLECTION_NAME: &str = "my_collection";
-
 let response = client
     .query(
         QueryRequest::builder()
@@ -1277,8 +1271,6 @@ for row in response.results().rows()? {
 <TabItem value='c++'>
 
 ```c++
-const std::string collection_name = "my_collection";
-
 // Query entities where age equals the default value (18)
 std::string filter = "age == 18";
 auto request = milvus::QueryRequest()
@@ -1361,9 +1353,10 @@ for (const row of defaultStatusResults.data) {
 <TabItem value='csharp'>
 
 ```csharp
+
 QueryResp defaultAgeResults = await client.QueryAsync(new QueryReq
 {
-    CollectionName = "my_collection",
+    CollectionName = COLLECTION_NAME,
     Expression = "age == 18",
     Parameters = new QueryParameters
     {
@@ -1375,7 +1368,7 @@ Console.WriteLine("Query results (age == 18):");
 
 QueryResp defaultStatusResults = await client.QueryAsync(new QueryReq
 {
-    CollectionName = "my_collection",
+    CollectionName = COLLECTION_NAME,
     Expression = "status == \"active\"",
     Parameters = new QueryParameters
     {

@@ -103,10 +103,18 @@ schema.add_field(field_name="dense_vector", datatype=DataType.FLOAT_VECTOR, dim=
 ```java
 import io.milvus.v2.client.ConnectConfig;
 import io.milvus.v2.client.MilvusClientV2;
-
 import io.milvus.v2.common.DataType;
 import io.milvus.v2.service.collection.request.AddFieldReq;
 import io.milvus.v2.service.collection.request.CreateCollectionReq;
+import io.milvus.v2.common.IndexParam;
+import java.util.*;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import io.milvus.v2.service.vector.request.InsertReq;
+import io.milvus.v2.service.vector.response.InsertResp;
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.data.FloatVec;
+import io.milvus.v2.service.vector.response.SearchResp;
 
 MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
         .uri("YOUR_CLUSTER_ENDPOINT")
@@ -135,29 +143,29 @@ schema.addField(AddFieldReq.builder()
 
 ```go
 import (
+    "context"
     "fmt"
 
     "github.com/milvus-io/milvus/client/v3/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/index"
 )
 
-err = client.CreateCollection(ctx,
-    milvusclient.NewCreateCollectionOption("my_collection", schema).
-        WithIndexOptions(indexOption))
-if err != nil {
-    fmt.Println(err.Error())
-    // handle error
-}
+ctx, cancel := context.WithCancel(context.Background())
+defer cancel()
 
-// CreateCollection does not implicitly load the collection; load it before search.
-loadTask, err := client.LoadCollection(ctx, milvusclient.NewLoadCollectionOption("my_collection"))
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: "YOUR_CLUSTER_ENDPOINT",
+})
 if err != nil {
     fmt.Println(err.Error())
     // handle error
 }
-if err := loadTask.Await(ctx); err != nil {
-    fmt.Println(err.Error())
-    // handle error
-}
+defer client.Close(ctx)
+
+schema := entity.NewSchema().WithAutoID(true).WithDynamicFieldEnabled(true).
+        WithField(entity.NewField().WithName("pk").WithIsAutoID(true).WithDataType(entity.FieldTypeVarChar).WithIsPrimaryKey(true).WithMaxLength(100)).
+        WithField(entity.NewField().WithName("dense_vector").WithDataType(entity.FieldTypeFloatVector).WithDim(4))
 ```
 
 </TabItem>
@@ -166,6 +174,7 @@ if err := loadTask.Await(ctx); err != nil {
 
 ```rust
 use milvus::v2::prelude::*;
+use std::collections::HashMap;
 
 let client = ClientV2::new(
     &ConnectConfig::new()
@@ -200,6 +209,7 @@ let schema = CollectionSchema::new()
 #include <iostream>
 #include <memory>
 #include "milvus/MilvusClientV2.h"
+#include <vector>
 
 auto client = milvus::MilvusClientV2::Create();
 
@@ -221,6 +231,7 @@ schema->AddField(milvus::FieldSchema("dense_vector", milvus::DataType::FLOAT_VEC
 
 ```javascript
 import { MilvusClient, DataType } from "@zilliz/milvus2-sdk-node";
+import { MetricType, IndexType } from "@zilliz/milvus2-sdk-node";
 
 const client = new MilvusClient({
     address: "YOUR_CLUSTER_ENDPOINT"
@@ -249,6 +260,10 @@ const schema = [
 ```csharp
 using Milvus.Client.V2;
 using Milvus.Client.V2.Types;
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Requests.Dml;
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Responses.Dql;
 
 var client = new MilvusClientV2(new ConnectConfig
 {
@@ -333,9 +348,6 @@ index_params.add_index(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.common.IndexParam;
-import java.util.*;
-
 List<IndexParam> indexes = new ArrayList<>();
 
 indexes.add(IndexParam.builder()
@@ -351,13 +363,6 @@ indexes.add(IndexParam.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "github.com/milvus-io/milvus/client/v3/entity"
-
-    "github.com/milvus-io/milvus/client/v3/index"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 idx := index.NewAutoIndex(entity.IP)
 indexOption := milvusclient.NewCreateIndexOption("my_collection", "dense_vector", idx)
 ```
@@ -367,8 +372,6 @@ indexOption := milvusclient.NewCreateIndexOption("my_collection", "dense_vector"
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let index_params = vec![IndexParam::new()
     .field_name("dense_vector")
     .index_name("dense_vector_index")
@@ -381,8 +384,6 @@ let index_params = vec![IndexParam::new()
 <TabItem value='c++'>
 
 ```c++
-#include <vector>
-
 std::vector<milvus::IndexDesc> indexes = {
     milvus::IndexDesc("dense_vector", "dense_vector_index", milvus::IndexType::AUTOINDEX, milvus::MetricType::IP)
 };
@@ -393,8 +394,6 @@ std::vector<milvus::IndexDesc> indexes = {
 <TabItem value='javascript'>
 
 ```javascript
-import { MetricType, IndexType } from "@zilliz/milvus2-sdk-node";
-
 const indexParams = {
     index_name: 'dense_vector_index',
     field_name: 'dense_vector',
@@ -408,9 +407,6 @@ const indexParams = {
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Types;
-
 var indexParams = new[]
 {
     new IndexParam(
@@ -463,8 +459,6 @@ client.create_collection(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.collection.request.CreateCollectionReq;
-
 CreateCollectionReq requestCreate = CreateCollectionReq.builder()
         .collectionName("my_collection")
         .collectionSchema(schema)
@@ -478,12 +472,6 @@ client.createCollection(requestCreate);
 <TabItem value='go'>
 
 ```go
-import (
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 err = client.CreateCollection(ctx,
     milvusclient.NewCreateCollectionOption("my_collection", schema).
         WithIndexOptions(indexOption))
@@ -508,8 +496,6 @@ if err := loadTask.Await(ctx); err != nil {
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 client
     .create_collection(
         CreateCollectionRequest::builder()
@@ -555,10 +541,6 @@ console.log(createRes);
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Types;
-
 await client.CreateCollectionAsync(new CreateCollectionReq
 {
     CollectionName = "my_collection",
@@ -614,11 +596,6 @@ client.insert(
 <TabItem value='java'>
 
 ```java
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import io.milvus.v2.service.vector.request.InsertReq;
-import io.milvus.v2.service.vector.response.InsertResp;
-
 List<JsonObject> rows = new ArrayList<>();
 Gson gson = new Gson();
 rows.add(gson.fromJson("{\"dense_vector\": [0.1, 0.2, 0.3, 0.7]}", JsonObject.class));
@@ -635,12 +612,6 @@ InsertResp insertR = client.insert(InsertReq.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 _, err = client.Insert(ctx, milvusclient.NewColumnBasedInsertOption("my_collection").
     WithFloatVectorColumn("dense_vector", 4, [][]float32{
         {0.1, 0.2, 0.3, 0.7},
@@ -668,8 +639,6 @@ if err := flushTask.Await(ctx); err != nil {
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let rows = vec![
     serde_json::json!({"dense_vector": [0.1, 0.2, 0.3, 0.7]}),
     serde_json::json!({"dense_vector": [0.2, 0.3, 0.4, 0.8]}),
@@ -732,10 +701,6 @@ console.log(insertRes);
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Types;
-
 var data = new[]
 {
     new Dictionary<string, object?>
@@ -816,10 +781,6 @@ print(res)
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.request.data.FloatVec;
-import io.milvus.v2.service.vector.response.SearchResp;
-
 Map<String,Object> searchParams = new HashMap<>();
 searchParams.put("nprobe", 10);
 
@@ -842,14 +803,6 @@ System.out.println(searchR.getSearchResults());
 <TabItem value='go'>
 
 ```go
-import (
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/entity"
-    "github.com/milvus-io/milvus/client/v3/index"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 queryVector := []float32{0.1, 0.2, 0.3, 0.7}
 
 annParam := index.NewCustomAnnParam()
@@ -878,9 +831,6 @@ for _, resultSet := range resultSets {
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-use std::collections::HashMap;
-
 let query_vector = vec![0.1, 0.2, 0.3, 0.7];
 
 let search = client
@@ -954,11 +904,6 @@ console.log(searchRes);
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Responses.Dql;
-using Milvus.Client.V2.Types;
-
 var queryVector = new ReadOnlyMemory<float>(new[] { 0.1f, 0.2f, 0.3f, 0.7f });
 
 SearchResp res = await client.SearchAsync(new SearchReq

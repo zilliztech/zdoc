@@ -61,8 +61,6 @@ Milvus supports full text search. Use BM25 for keyword relevance. Filters can na
 <TabItem value='python'>
 
 ```python
-from pymilvus import LexicalHighlighter
-
 highlighter = LexicalHighlighter(
     pre_tags=["{"],              # Tag inserted before each highlighted term
     post_tags=["}"],             # Tag inserted after each highlighted term
@@ -75,9 +73,6 @@ highlighter = LexicalHighlighter(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.highlighter.LexicalHighlighter;
-import java.util.*;
-
 LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .preTags(Arrays.asList("{"))
         .postTags(Arrays.asList("}"))
@@ -98,8 +93,6 @@ LexicalHighlighter highlighter = LexicalHighlighter.builder()
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let highlighter = LexicalHighlighter::new()
     .pre_tags(["{"])
     .post_tags(["}"])
@@ -122,8 +115,6 @@ highlighter->WithHighlightSearchText(true);
 <TabItem value='javascript'>
 
 ```javascript
-import { HighlightType } from "@zilliz/milvus2-sdk-node";
-
 const highlighter = {
     type: HighlightType.Lexical,
     pre_tags: ["{"],
@@ -137,13 +128,6 @@ const highlighter = {
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
 var highlighter = new SearchParameters
 {
     HighlightType = HighlightType.Lexical,
@@ -201,13 +185,6 @@ results = client.search(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.request.data.EmbeddedText;
-import io.milvus.v2.service.vector.response.SearchResp;
-import io.milvus.v2.service.vector.request.highlighter.LexicalHighlighter;
-import io.milvus.v2.common.IndexParam;
-import java.util.*;
-
 LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .preTags(Arrays.asList("{"))
         .postTags(Arrays.asList("}"))
@@ -240,8 +217,6 @@ SearchResp searchResp = client.search(searchReq);
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let highlighter = LexicalHighlighter::new()
     .pre_tags(["{"])
     .post_tags(["}"])
@@ -275,6 +250,7 @@ highlighter->WithHighlightSearchText(true);
 auto request = milvus::SearchRequest()
     .WithCollectionName("highlighter_demo")
     .WithAnnsField("sparse_vector")
+    .WithMetricType(milvus::MetricType::BM25)
     .WithLimit(10)
     .AddOutputField("text")
     .AddEmbeddedText("BM25")
@@ -289,8 +265,6 @@ auto status = client->Search(request, response);
 <TabItem value='javascript'>
 
 ```javascript
-import { HighlightType } from "@zilliz/milvus2-sdk-node";
-
 const highlighter = {
     type: HighlightType.Lexical,
     pre_tags: ["{"],
@@ -302,6 +276,7 @@ const res = await client.search({
     collection_name: "highlighter_demo",
     data: ["BM25"],
     anns_field: "sparse_vector",
+    metric_type: "BM25",
     limit: 10,
     output_fields: ["text"],
     highlighter,
@@ -313,13 +288,6 @@ const res = await client.search({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
 var highlighter = new SearchParameters
 {
     OutputFields = { "text" },
@@ -407,8 +375,6 @@ This document explains how text filtering works in Milvus.
 <TabItem value='python'>
 
 ```python
-from pymilvus import LexicalHighlighter
-
 highlighter = LexicalHighlighter(
     pre_tags=["{"],              # Tag inserted before each highlighted term
     post_tags=["}"],             # Tag inserted after each highlighted term
@@ -425,9 +391,6 @@ highlighter = LexicalHighlighter(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.highlighter.LexicalHighlighter;
-import java.util.*;
-
 LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .preTags(Arrays.asList("{"))
         .postTags(Arrays.asList("}"))
@@ -448,8 +411,6 @@ LexicalHighlighter highlighter = LexicalHighlighter.builder()
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let highlighter = LexicalHighlighter::new()
     .pre_tags(["{"])
     .post_tags(["}"])
@@ -475,8 +436,6 @@ highlighter->AddHighlightQuery("TextMatch", "text", "text filtering");
 <TabItem value='javascript'>
 
 ```javascript
-import { HighlightType } from "@zilliz/milvus2-sdk-node";
-
 const highlighter = {
     type: HighlightType.Lexical,
     pre_tags: ["{"],
@@ -492,13 +451,6 @@ const highlighter = {
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
 var highlighter = new SearchParameters
 {
     HighlightType = HighlightType.Lexical,
@@ -557,13 +509,6 @@ results = client.search(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.request.data.EmbeddedText;
-import io.milvus.v2.service.vector.response.SearchResp;
-import io.milvus.v2.service.vector.request.highlighter.LexicalHighlighter;
-import io.milvus.v2.common.IndexParam;
-import java.util.*;
-
 LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .preTags(Arrays.asList("{"))
         .postTags(Arrays.asList("}"))
@@ -597,8 +542,6 @@ SearchResp searchResp = client.search(searchReq);
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let highlighter = LexicalHighlighter::new()
     .pre_tags(["{"])
     .post_tags(["}"])
@@ -636,6 +579,7 @@ highlighter->AddHighlightQuery("TextMatch", "text", "text filtering");
 auto request = milvus::SearchRequest()
     .WithCollectionName("highlighter_demo")
     .WithAnnsField("sparse_vector")
+    .WithMetricType(milvus::MetricType::BM25)
     .WithFilter(R"(TEXT_MATCH(text, "text filtering"))")
     .WithLimit(10)
     .AddOutputField("text")
@@ -651,8 +595,6 @@ auto status = client->Search(request, response);
 <TabItem value='javascript'>
 
 ```javascript
-import { HighlightType } from "@zilliz/milvus2-sdk-node";
-
 const highlighter = {
     type: HighlightType.Lexical,
     pre_tags: ["{"],
@@ -666,6 +608,7 @@ const res = await client.search({
     collection_name: "highlighter_demo",
     data: ["BM25"],
     anns_field: "sparse_vector",
+    metric_type: "BM25",
     filter: 'TEXT_MATCH(text, "text filtering")',
     limit: 10,
     output_fields: ["text"],
@@ -678,13 +621,6 @@ const res = await client.search({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
 var highlighter = new SearchParameters
 {
     OutputFields = { "text" },
@@ -765,8 +701,6 @@ Milvus supports full text search. Use BM25 for keyword relevance. Filters can na
 <TabItem value='python'>
 
 ```python
-from pymilvus import LexicalHighlighter
-
 highlighter = LexicalHighlighter(
     pre_tags=["{"],
     post_tags=["}"],
@@ -782,9 +716,6 @@ highlighter = LexicalHighlighter(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.highlighter.LexicalHighlighter;
-import java.util.*;
-
 LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .preTags(Arrays.asList("{"))
         .postTags(Arrays.asList("}"))
@@ -808,8 +739,6 @@ LexicalHighlighter highlighter = LexicalHighlighter.builder()
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let highlighter = LexicalHighlighter::new()
     .pre_tags(["{"])
     .post_tags(["}"])
@@ -838,8 +767,6 @@ highlighter->WithNumOfFragments(1);
 <TabItem value='javascript'>
 
 ```javascript
-import { HighlightType } from "@zilliz/milvus2-sdk-node";
-
 const highlighter = {
     type: HighlightType.Lexical,
     pre_tags: ["{"],
@@ -856,13 +783,6 @@ const highlighter = {
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
 var highlighter = new SearchParameters
 {
     HighlightType = HighlightType.Lexical,
@@ -925,13 +845,6 @@ results = client.search(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.request.data.EmbeddedText;
-import io.milvus.v2.service.vector.response.SearchResp;
-import io.milvus.v2.service.vector.request.highlighter.LexicalHighlighter;
-import io.milvus.v2.common.IndexParam;
-import java.util.*;
-
 LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .preTags(Arrays.asList("{"))
         .postTags(Arrays.asList("}"))
@@ -964,8 +877,6 @@ SearchResp searchResp = client.search(searchReq);
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let highlighter = LexicalHighlighter::new()
     .pre_tags(["{"])
     .post_tags(["}"])
@@ -999,6 +910,7 @@ highlighter->WithHighlightSearchText(true);
 auto request = milvus::SearchRequest()
     .WithCollectionName("highlighter_demo")
     .WithAnnsField("sparse_vector")
+    .WithMetricType(milvus::MetricType::BM25)
     .WithLimit(10)
     .AddOutputField("text")
     .AddEmbeddedText("BM25")
@@ -1013,8 +925,6 @@ auto status = client->Search(request, response);
 <TabItem value='javascript'>
 
 ```javascript
-import { HighlightType } from "@zilliz/milvus2-sdk-node";
-
 const highlighter = {
     type: HighlightType.Lexical,
     pre_tags: ["{"],
@@ -1026,6 +936,7 @@ const res = await client.search({
     collection_name: "highlighter_demo",
     data: ["BM25"],
     anns_field: "sparse_vector",
+    metric_type: "BM25",
     limit: 10,
     output_fields: ["text"],
     highlighter,
@@ -1037,13 +948,6 @@ const res = await client.search({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
 var highlighter = new SearchParameters
 {
     OutputFields = { "text" },
@@ -1137,11 +1041,10 @@ from pymilvus import (
 )
 
 client = MilvusClient(uri="YOUR_CLUSTER_ENDPOINT")
-COLLECTION_NAME = "highlighter_demo"
 
 # Clean up existing collection
-if client.has_collection(COLLECTION_NAME):
-    client.drop_collection(COLLECTION_NAME)
+if client.has_collection("highlighter_demo"):
+    client.drop_collection("highlighter_demo")
 
 # Define schema
 schema = client.create_schema(enable_dynamic_field=False)
@@ -1172,7 +1075,7 @@ index_params.add_index(
     params={"inverted_index_algo": "DAAT_MAXSCORE", "bm25_k1": 1.2, "bm25_b": 0.75},
 )
 
-client.create_collection(collection_name=COLLECTION_NAME, schema=schema, index_params=index_params)
+client.create_collection(collection_name="highlighter_demo", schema=schema, index_params=index_params)
 
 # Insert sample documents
 docs = [
@@ -1182,7 +1085,7 @@ docs = [
     "my second test doc. Milvus is an open-source vector database that suits AI applications "
     "of every size from running a demo chatbot to building web-scale search.",
 ]
-client.insert(collection_name=COLLECTION_NAME, data=[{"text": t} for t in docs])
+client.insert(collection_name="highlighter_demo", data=[{"text": t} for t in docs])
 print(f"✓ Collection created with {len(docs)} documents\n")
 
 # Helper for search params
@@ -1208,16 +1111,19 @@ import io.milvus.v2.service.collection.request.CreateCollectionReq.Function;
 import io.milvus.v2.service.collection.request.DropCollectionReq;
 import io.milvus.v2.service.collection.request.HasCollectionReq;
 import io.milvus.v2.service.vector.request.InsertReq;
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.data.EmbeddedText;
+import io.milvus.v2.service.vector.response.SearchResp;
+import io.milvus.v2.service.vector.request.highlighter.LexicalHighlighter;
 import com.google.gson.JsonObject;
 import java.util.*;
 
 MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
         .uri("YOUR_CLUSTER_ENDPOINT")
         .build());
-String COLLECTION_NAME = "highlighter_demo";
 
-if (client.hasCollection(HasCollectionReq.builder().collectionName(COLLECTION_NAME).build())) {
-    client.dropCollection(DropCollectionReq.builder().collectionName(COLLECTION_NAME).build());
+if (client.hasCollection(HasCollectionReq.builder().collectionName("highlighter_demo").build())) {
+    client.dropCollection(DropCollectionReq.builder().collectionName("highlighter_demo").build());
 }
 
 CreateCollectionReq.CollectionSchema schema = client.createSchema();
@@ -1245,14 +1151,20 @@ schema.addFunction(Function.builder()
         .outputFieldNames(Collections.singletonList("sparse_vector"))
         .build());
 
+Map<String, Object> extraParams = new HashMap<>();
+extraParams.put("inverted_index_algo", "DAAT_MAXSCORE");
+extraParams.put("bm25_k1", 1.2);
+extraParams.put("bm25_b", 0.75);
+
 IndexParam indexParam = IndexParam.builder()
         .fieldName("sparse_vector")
         .indexType(IndexParam.IndexType.SPARSE_INVERTED_INDEX)
         .metricType(IndexParam.MetricType.BM25)
+        .extraParams(extraParams)
         .build();
 
 client.createCollection(CreateCollectionReq.builder()
-        .collectionName(COLLECTION_NAME)
+        .collectionName("highlighter_demo")
         .collectionSchema(schema)
         .indexParams(Collections.singletonList(indexParam))
         .build());
@@ -1269,7 +1181,7 @@ for (String doc : docs) {
     row.addProperty("text", doc);
     rows.add(row);
 }
-client.insert(InsertReq.builder().collectionName(COLLECTION_NAME).data(rows).build());
+client.insert(InsertReq.builder().collectionName("highlighter_demo").data(rows).build());
 ```
 
 </TabItem>
@@ -1286,13 +1198,13 @@ client.insert(InsertReq.builder().collectionName(COLLECTION_NAME).data(rows).bui
 
 ```rust
 use milvus::v2::prelude::*;
+use serde_json::json;
 use std::collections::HashMap;
 
 let client = ClientV2::new(&ConnectConfig::new().uri("YOUR_CLUSTER_ENDPOINT")).await?;
-const COLLECTION_NAME: &str = "highlighter_demo";
 
-if client.has_collection(HasCollectionRequest::builder().collection_name(COLLECTION_NAME).build()?).await?.exists() {
-    client.drop_collection(DropCollectionRequest::builder().collection_name(COLLECTION_NAME).build()?).await?;
+if client.has_collection(HasCollectionRequest::builder().collection_name("highlighter_demo").build()?).await?.exists() {
+    client.drop_collection(DropCollectionRequest::builder().collection_name("highlighter_demo").build()?).await?;
 }
 
 let schema = CollectionSchema::new()
@@ -1314,14 +1226,26 @@ let index_param = IndexParam::new()
 client
     .create_collection(
         CreateCollectionRequest::builder()
-            .collection_name(COLLECTION_NAME)
+            .collection_name("highlighter_demo")
             .schema(schema)
             .index_param(index_param)
             .build()?,
     )
     .await?;
 
-// insert + SEARCH_PARAMS (see full text search guide)
+client
+    .insert(
+        InsertRequest::builder()
+            .collection_name("highlighter_demo")
+            .rows(vec![
+                json!({"text": "my first test doc"}),
+                json!({"text": "my second test doc"}),
+                json!({"text": "my first test doc. Milvus is an open-source vector database built for GenAI applications."}),
+                json!({"text": "my second test doc. Milvus is an open-source vector database that suits AI applications of every size from running a demo chatbot to building web-scale search."}),
+            ])
+            .build()?,
+    )
+    .await?;
 ```
 
 </TabItem>
@@ -1335,24 +1259,42 @@ client
 auto client = milvus::MilvusClientV2::Create();
 auto status = client->Connect(milvus::ConnectParam("YOUR_CLUSTER_ENDPOINT"));
 
-const std::string COLLECTION_NAME = "highlighter_demo";
-if (client->HasCollection(COLLECTION_NAME)) {
-    client->DropCollection(COLLECTION_NAME);
+if (client->HasCollection("highlighter_demo")) {
+    client->DropCollection("highlighter_demo");
 }
 
 milvus::CreateCollectionRequest request;
-request.WithCollectionName(COLLECTION_NAME);
+request.WithCollectionName("highlighter_demo");
 request.AddField(milvus::FieldSchema("id", milvus::DataType::INT64, "", true, true));
 request.AddField(milvus::FieldSchema("text", milvus::DataType::VARCHAR, "", false, false, 2000));
 request.AddField(milvus::FieldSchema("sparse_vector", milvus::DataType::SPARSE_FLOAT_VECTOR, "", false, false));
 request.AddFunction(milvus::FunctionSchema("text_bm25", milvus::FunctionType::BM25, {"text"}, {"sparse_vector"}));
+milvus::IndexDesc index_desc("sparse_vector", "", milvus::IndexType::SPARSE_INVERTED_INDEX, milvus::MetricType::BM25);
+index_desc.AddExtraParam("inverted_index_algo", "DAAT_MAXSCORE");
+index_desc.AddExtraParam("bm25_k1", "1.2");
+index_desc.AddExtraParam("bm25_b", "0.75");
+request.AddIndex(std::move(index_desc));
 
 status = client->CreateCollection(request);
 if (!status.IsOk()) {
     std::cerr << status.Message() << std::endl;
 }
 
-// index + insert + SEARCH_PARAMS (see full text search guide)
+milvus::EntityRows data = {
+    {{"text", "my first test doc"}},
+    {{"text", "my second test doc"}},
+    {{"text", "my first test doc. Milvus is an open-source vector database built for GenAI applications."}},
+    {{"text", "my second test doc. Milvus is an open-source vector database that suits AI applications of every size from running a demo chatbot to building web-scale search."}}
+};
+
+milvus::InsertResponse response;
+status = client->Insert(milvus::InsertRequest()
+                            .WithCollectionName("highlighter_demo")
+                            .WithRowsData(std::move(data)),
+                        response);
+if (!status.IsOk()) {
+    std::cerr << status.Message() << std::endl;
+}
 ```
 
 </TabItem>
@@ -1360,17 +1302,16 @@ if (!status.IsOk()) {
 <TabItem value='javascript'>
 
 ```javascript
-import { MilvusClient, DataType } from "@zilliz/milvus2-sdk-node";
+import { MilvusClient, DataType, HighlightType } from "@zilliz/milvus2-sdk-node";
 
 const client = new MilvusClient({ address: "YOUR_CLUSTER_ENDPOINT" });
-const COLLECTION_NAME = "highlighter_demo";
 
-if (await client.hasCollection({ collection_name: COLLECTION_NAME })) {
-    await client.dropCollection({ collection_name: COLLECTION_NAME });
+if (await client.hasCollection({ collection_name: "highlighter_demo" })) {
+    await client.dropCollection({ collection_name: "highlighter_demo" });
 }
 
 await client.createCollection({
-    collection_name: COLLECTION_NAME,
+    collection_name: "highlighter_demo",
     schema: [
         { name: "id", data_type: DataType.Int64, is_primary_key: true, auto_id: true },
         { name: "text", data_type: DataType.VarChar, max_length: 2000, enable_analyzer: true, enable_match: true },
@@ -1400,9 +1341,9 @@ const docs = [
     "my first test doc. Milvus is an open-source vector database built for GenAI applications.",
     "my second test doc. Milvus is an open-source vector database that suits AI applications of every size from running a demo chatbot to building web-scale search.",
 ];
-await client.insert({ collection_name: COLLECTION_NAME, data: docs.map(text => ({ text })) });
+await client.insert({ collection_name: "highlighter_demo", data: docs.map(text => ({ text })) });
 
-const SEARCH_PARAMS = { params: { drop_ratio_search: 0.0 } };
+const SEARCH_PARAMS = { metric_type: "BM25", params: { drop_ratio_search: 0.0 } };
 ```
 
 </TabItem>
@@ -1416,18 +1357,18 @@ using Milvus.Client.V2.Requests.Dml;
 using Milvus.Client.V2.Requests.Dql;
 using Milvus.Client.V2.Requests.Index;
 using Milvus.Client.V2.Types;
+using System.Collections.Generic;
 
 var client = new MilvusClientV2(new ConnectConfig { Uri = "YOUR_CLUSTER_ENDPOINT" });
-const string collectionName = "highlighter_demo";
 
 // Clean up existing collection
-if ((await client.HasCollectionAsync(new HasCollectionReq { CollectionName = collectionName })).Has)
+if ((await client.HasCollectionAsync(new HasCollectionReq { CollectionName = "highlighter_demo" })).Has)
 {
-    await client.DropCollectionAsync(new DropCollectionReq { CollectionName = collectionName });
+    await client.DropCollectionAsync(new DropCollectionReq { CollectionName = "highlighter_demo" });
 }
 
 // Define schema
-var schema = new CollectionSchema { Name = collectionName };
+var schema = new CollectionSchema { Name = "highlighter_demo" };
 schema.Fields.Add(new FieldSchema("id", DataType.Int64, isPrimaryKey: true, autoId: true));
 schema.Fields.Add(FieldSchema.CreateVarchar("text", maxLength: 2000, enableAnalyzer: true, enableMatch: true));
 schema.Fields.Add(new FieldSchema("sparse_vector", DataType.SparseFloatVector));
@@ -1436,7 +1377,7 @@ schema.Functions.Add(FunctionSchema.CreateBm25("text_bm25", "text", "sparse_vect
 // Create collection and index
 await client.CreateCollectionAsync(new CreateCollectionReq
 {
-    CollectionName = collectionName,
+    CollectionName = "highlighter_demo",
     Schema = schema,
     Indexes = new[] { new IndexParam("sparse_vector", null, IndexType.SparseInvertedIndex, MetricType.Bm25)
     {
@@ -1454,7 +1395,7 @@ string[] docs =
 ];
 await client.InsertAsync(new InsertReq
 {
-    CollectionName = collectionName,
+    CollectionName = "highlighter_demo",
     RowsData = docs.Select(text => (IDictionary<string, object?>)new Dictionary<string, object?> { ["text"] = text }).ToList()
 });
 ```
@@ -1501,7 +1442,7 @@ highlighter = LexicalHighlighter(
 # highlight-end
 
 results = client.search(
-    collection_name=COLLECTION_NAME,
+    collection_name="highlighter_demo",
     data=["test"],
     anns_field="sparse_vector",
     limit=10,
@@ -1521,15 +1462,6 @@ print()
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.request.data.EmbeddedText;
-import io.milvus.v2.service.vector.response.SearchResp;
-import io.milvus.v2.service.vector.request.highlighter.LexicalHighlighter;
-import io.milvus.v2.common.IndexParam;
-import java.util.*;
-
-String COLLECTION_NAME = "highlighter_demo";
-
 LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .preTags(Arrays.asList("{"))
         .postTags(Arrays.asList("}"))
@@ -1537,7 +1469,7 @@ LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .build();
 
 SearchReq searchReq = SearchReq.builder()
-        .collectionName(COLLECTION_NAME)
+        .collectionName("highlighter_demo")
         .data(Collections.singletonList(new EmbeddedText("test")))
         .annsField("sparse_vector")
         .topK(10)
@@ -1562,8 +1494,6 @@ SearchResp searchResp = client.search(searchReq);
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let highlighter = LexicalHighlighter::new()
     .pre_tags(["{"])
     .post_tags(["}"])
@@ -1572,7 +1502,7 @@ let highlighter = LexicalHighlighter::new()
 let res = client
     .search(
         SearchRequest::builder()
-            .collection_name(COLLECTION_NAME)
+            .collection_name("highlighter_demo")
             .vector_field("sparse_vector")
             .vectors(SearchVectors::EmbeddedText(vec!["test".to_string()]))
             .limit(10)
@@ -1589,15 +1519,13 @@ let res = client
 <TabItem value='c++'>
 
 ```c++
-const std::string COLLECTION_NAME = "highlighter_demo";
-
 auto highlighter = std::make_shared<milvus::LexicalHighlighter>();
 highlighter->WithPreTags({"{"});
 highlighter->WithPostTags({"}"});
 highlighter->WithHighlightSearchText(true);
 
 auto request = milvus::SearchRequest()
-    .WithCollectionName(COLLECTION_NAME)
+    .WithCollectionName("highlighter_demo")
     .WithAnnsField("sparse_vector")
     .WithLimit(10)
     .AddOutputField("text")
@@ -1613,9 +1541,6 @@ auto status = client->Search(request, response);
 <TabItem value='javascript'>
 
 ```javascript
-import { HighlightType } from "@zilliz/milvus2-sdk-node";
-const COLLECTION_NAME = "highlighter_demo";
-
 const highlighter = {
     type: HighlightType.Lexical,
     pre_tags: ["{"],
@@ -1624,7 +1549,7 @@ const highlighter = {
 };
 
 const res = await client.search({
-    collection_name: COLLECTION_NAME,
+    collection_name: "highlighter_demo",
     data: ["test"],
     anns_field: "sparse_vector",
     limit: 10,
@@ -1638,15 +1563,6 @@ const res = await client.search({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
-const string collectionName = "highlighter_demo";
-
 var highlighter = new SearchParameters
 {
     OutputFields = { "text" },
@@ -1661,7 +1577,7 @@ var highlighter = new SearchParameters
 
 var results = await client.SearchAsync(new SearchReq
 {
-    CollectionName = collectionName,
+    CollectionName = "highlighter_demo",
     VectorFieldName = "sparse_vector",
     Texts = new[] { "test" },
     MetricType = MetricType.Bm25,
@@ -1728,7 +1644,7 @@ highlighter = LexicalHighlighter(
 # highlight-end
 
 results = client.search(
-    collection_name=COLLECTION_NAME,
+    collection_name="highlighter_demo",
     data=["test"],
     anns_field="sparse_vector",
     limit=10,
@@ -1748,15 +1664,6 @@ print()
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.request.data.EmbeddedText;
-import io.milvus.v2.service.vector.response.SearchResp;
-import io.milvus.v2.service.vector.request.highlighter.LexicalHighlighter;
-import io.milvus.v2.common.IndexParam;
-import java.util.*;
-
-String COLLECTION_NAME = "highlighter_demo";
-
 LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .preTags(Arrays.asList("{"))
         .postTags(Arrays.asList("}"))
@@ -1765,7 +1672,7 @@ LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .build();
 
 SearchReq searchReq = SearchReq.builder()
-        .collectionName(COLLECTION_NAME)
+        .collectionName("highlighter_demo")
         .data(Collections.singletonList(new EmbeddedText("test")))
         .annsField("sparse_vector")
         .topK(10)
@@ -1790,8 +1697,6 @@ SearchResp searchResp = client.search(searchReq);
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let highlighter = LexicalHighlighter::new()
     .pre_tags(["{"])
     .post_tags(["}"])
@@ -1804,7 +1709,7 @@ let highlighter = LexicalHighlighter::new()
 let res = client
     .search(
         SearchRequest::builder()
-            .collection_name(COLLECTION_NAME)
+            .collection_name("highlighter_demo")
             .vector_field("sparse_vector")
             .vectors(SearchVectors::EmbeddedText(vec!["test".to_string()]))
             .limit(10)
@@ -1821,8 +1726,6 @@ let res = client
 <TabItem value='c++'>
 
 ```c++
-const std::string COLLECTION_NAME = "highlighter_demo";
-
 auto highlighter = std::make_shared<milvus::LexicalHighlighter>();
 highlighter->WithPreTags({"{"});
 highlighter->WithPostTags({"}"});
@@ -1830,7 +1733,7 @@ highlighter->WithHighlightSearchText(true);
 highlighter->AddHighlightQuery("TextMatch", "text", "my doc");
 
 auto request = milvus::SearchRequest()
-    .WithCollectionName(COLLECTION_NAME)
+    .WithCollectionName("highlighter_demo")
     .WithAnnsField("sparse_vector")
     .WithLimit(10)
     .AddOutputField("text")
@@ -1846,9 +1749,6 @@ auto status = client->Search(request, response);
 <TabItem value='javascript'>
 
 ```javascript
-import { HighlightType } from "@zilliz/milvus2-sdk-node";
-const COLLECTION_NAME = "highlighter_demo";
-
 const highlighter = {
     type: HighlightType.Lexical,
     pre_tags: ["{"],
@@ -1860,7 +1760,7 @@ const highlighter = {
 };
 
 const res = await client.search({
-    collection_name: COLLECTION_NAME,
+    collection_name: "highlighter_demo",
     data: ["test"],
     anns_field: "sparse_vector",
     limit: 10,
@@ -1874,15 +1774,6 @@ const res = await client.search({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
-const string collectionName = "highlighter_demo";
-
 var highlighter = new SearchParameters
 {
     OutputFields = { "text" },
@@ -1898,7 +1789,7 @@ var highlighter = new SearchParameters
 
 var results = await client.SearchAsync(new SearchReq
 {
-    CollectionName = collectionName,
+    CollectionName = "highlighter_demo",
     VectorFieldName = "sparse_vector",
     Texts = new[] { "test" },
     MetricType = MetricType.Bm25,
@@ -1964,7 +1855,7 @@ highlighter = LexicalHighlighter(
 # highlight-end
 
 results = client.search(
-    collection_name=COLLECTION_NAME,
+    collection_name="highlighter_demo",
     data=["Milvus"],
     anns_field="sparse_vector",
     limit=10,
@@ -1985,15 +1876,6 @@ print()
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.request.data.EmbeddedText;
-import io.milvus.v2.service.vector.response.SearchResp;
-import io.milvus.v2.service.vector.request.highlighter.LexicalHighlighter;
-import io.milvus.v2.common.IndexParam;
-import java.util.*;
-
-String COLLECTION_NAME = "highlighter_demo";
-
 LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .preTags(Arrays.asList("{"))
         .postTags(Arrays.asList("}"))
@@ -2003,7 +1885,7 @@ LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .build();
 
 SearchReq searchReq = SearchReq.builder()
-        .collectionName(COLLECTION_NAME)
+        .collectionName("highlighter_demo")
         .data(Collections.singletonList(new EmbeddedText("Milvus")))
         .annsField("sparse_vector")
         .topK(10)
@@ -2028,8 +1910,6 @@ SearchResp searchResp = client.search(searchReq);
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let highlighter = LexicalHighlighter::new()
     .pre_tags(["{"])
     .post_tags(["}"])
@@ -2040,7 +1920,7 @@ let highlighter = LexicalHighlighter::new()
 let res = client
     .search(
         SearchRequest::builder()
-            .collection_name(COLLECTION_NAME)
+            .collection_name("highlighter_demo")
             .vector_field("sparse_vector")
             .vectors(SearchVectors::EmbeddedText(vec!["Milvus".to_string()]))
             .limit(10)
@@ -2057,8 +1937,6 @@ let res = client
 <TabItem value='c++'>
 
 ```c++
-const std::string COLLECTION_NAME = "highlighter_demo";
-
 auto highlighter = std::make_shared<milvus::LexicalHighlighter>();
 highlighter->WithPreTags({"{"});
 highlighter->WithPostTags({"}"});
@@ -2067,7 +1945,7 @@ highlighter->WithFragmentOffset(20);
 highlighter->WithFragmentSize(60);
 
 auto request = milvus::SearchRequest()
-    .WithCollectionName(COLLECTION_NAME)
+    .WithCollectionName("highlighter_demo")
     .WithAnnsField("sparse_vector")
     .WithLimit(10)
     .AddOutputField("text")
@@ -2083,9 +1961,6 @@ auto status = client->Search(request, response);
 <TabItem value='javascript'>
 
 ```javascript
-import { HighlightType } from "@zilliz/milvus2-sdk-node";
-const COLLECTION_NAME = "highlighter_demo";
-
 const highlighter = {
     type: HighlightType.Lexical,
     pre_tags: ["{"],
@@ -2096,7 +1971,7 @@ const highlighter = {
 };
 
 const res = await client.search({
-    collection_name: COLLECTION_NAME,
+    collection_name: "highlighter_demo",
     data: ["Milvus"],
     anns_field: "sparse_vector",
     limit: 10,
@@ -2110,15 +1985,6 @@ const res = await client.search({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
-const string collectionName = "highlighter_demo";
-
 var highlighter = new SearchParameters
 {
     OutputFields = { "text" },
@@ -2135,7 +2001,7 @@ var highlighter = new SearchParameters
 
 var results = await client.SearchAsync(new SearchReq
 {
-    CollectionName = collectionName,
+    CollectionName = "highlighter_demo",
     VectorFieldName = "sparse_vector",
     Texts = new[] { "Milvus" },
     MetricType = MetricType.Bm25,
@@ -2197,7 +2063,7 @@ highlighter = LexicalHighlighter(
 # highlight-end
 
 results = client.search(
-    collection_name=COLLECTION_NAME,
+    collection_name="highlighter_demo",
     data=["test", "Milvus"],  # Two queries
     anns_field="sparse_vector",
     limit=2,
@@ -2220,15 +2086,6 @@ print()
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.request.data.EmbeddedText;
-import io.milvus.v2.service.vector.response.SearchResp;
-import io.milvus.v2.service.vector.request.highlighter.LexicalHighlighter;
-import io.milvus.v2.common.IndexParam;
-import java.util.*;
-
-String COLLECTION_NAME = "highlighter_demo";
-
 LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .preTags(Arrays.asList("{"))
         .postTags(Arrays.asList("}"))
@@ -2236,10 +2093,10 @@ LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .build();
 
 SearchReq searchReq = SearchReq.builder()
-        .collectionName(COLLECTION_NAME)
+        .collectionName("highlighter_demo")
         .data(Arrays.asList(new EmbeddedText("test"), new EmbeddedText("Milvus")))
         .annsField("sparse_vector")
-        .topK(10)
+        .topK(2)
         .outputFields(Collections.singletonList("text"))
         .metricType(IndexParam.MetricType.BM25)
         .highlighter(highlighter)
@@ -2261,8 +2118,6 @@ SearchResp searchResp = client.search(searchReq);
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let highlighter = LexicalHighlighter::new()
     .pre_tags(["{"])
     .post_tags(["}"])
@@ -2271,10 +2126,10 @@ let highlighter = LexicalHighlighter::new()
 let res = client
     .search(
         SearchRequest::builder()
-            .collection_name(COLLECTION_NAME)
+            .collection_name("highlighter_demo")
             .vector_field("sparse_vector")
             .vectors(SearchVectors::EmbeddedText(vec!["test".to_string(), "Milvus".to_string()]))
-            .limit(10)
+            .limit(2)
             .metric_type(MetricType::Bm25)
             .output_fields(["text"])
             .highlighter(highlighter)
@@ -2288,17 +2143,15 @@ let res = client
 <TabItem value='c++'>
 
 ```c++
-const std::string COLLECTION_NAME = "highlighter_demo";
-
 auto highlighter = std::make_shared<milvus::LexicalHighlighter>();
 highlighter->WithPreTags({"{"});
 highlighter->WithPostTags({"}"});
 highlighter->WithHighlightSearchText(true);
 
 auto request = milvus::SearchRequest()
-    .WithCollectionName(COLLECTION_NAME)
+    .WithCollectionName("highlighter_demo")
     .WithAnnsField("sparse_vector")
-    .WithLimit(10)
+    .WithLimit(2)
     .AddOutputField("text")
     .AddEmbeddedText("test")
     .AddEmbeddedText("Milvus")
@@ -2313,9 +2166,6 @@ auto status = client->Search(request, response);
 <TabItem value='javascript'>
 
 ```javascript
-import { HighlightType } from "@zilliz/milvus2-sdk-node";
-const COLLECTION_NAME = "highlighter_demo";
-
 const highlighter = {
     type: HighlightType.Lexical,
     pre_tags: ["{"],
@@ -2324,10 +2174,10 @@ const highlighter = {
 };
 
 const res = await client.search({
-    collection_name: COLLECTION_NAME,
+    collection_name: "highlighter_demo",
     data: ["test", "Milvus"],
     anns_field: "sparse_vector",
-    limit: 10,
+    limit: 2,
     output_fields: ["text"],
     highlighter,
 });
@@ -2338,15 +2188,6 @@ const res = await client.search({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
-const string collectionName = "highlighter_demo";
-
 var highlighter = new SearchParameters
 {
     OutputFields = { "text" },
@@ -2361,7 +2202,7 @@ var highlighter = new SearchParameters
 
 var results = await client.SearchAsync(new SearchReq
 {
-    CollectionName = collectionName,
+    CollectionName = "highlighter_demo",
     VectorFieldName = "sparse_vector",
     Texts = new[] { "test", "Milvus" },   // Two queries
     MetricType = MetricType.Bm25,
@@ -2421,7 +2262,7 @@ highlighter = LexicalHighlighter(
 # highlight-end
 
 results = client.search(
-    collection_name=COLLECTION_NAME,
+    collection_name="highlighter_demo",
     data=["test"],
     anns_field="sparse_vector",
     limit=2,
@@ -2441,15 +2282,6 @@ print()
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.request.data.EmbeddedText;
-import io.milvus.v2.service.vector.response.SearchResp;
-import io.milvus.v2.service.vector.request.highlighter.LexicalHighlighter;
-import io.milvus.v2.common.IndexParam;
-import java.util.*;
-
-String COLLECTION_NAME = "highlighter_demo";
-
 LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .preTags(Arrays.asList("<mark>"))
         .postTags(Arrays.asList("</mark>"))
@@ -2457,10 +2289,10 @@ LexicalHighlighter highlighter = LexicalHighlighter.builder()
         .build();
 
 SearchReq searchReq = SearchReq.builder()
-        .collectionName(COLLECTION_NAME)
+        .collectionName("highlighter_demo")
         .data(Collections.singletonList(new EmbeddedText("test")))
         .annsField("sparse_vector")
-        .topK(10)
+        .topK(2)
         .outputFields(Collections.singletonList("text"))
         .metricType(IndexParam.MetricType.BM25)
         .highlighter(highlighter)
@@ -2482,8 +2314,6 @@ SearchResp searchResp = client.search(searchReq);
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let highlighter = LexicalHighlighter::new()
     .pre_tags(["<mark>"])
     .post_tags(["</mark>"])
@@ -2492,10 +2322,10 @@ let highlighter = LexicalHighlighter::new()
 let res = client
     .search(
         SearchRequest::builder()
-            .collection_name(COLLECTION_NAME)
+            .collection_name("highlighter_demo")
             .vector_field("sparse_vector")
             .vectors(SearchVectors::EmbeddedText(vec!["test".to_string()]))
-            .limit(10)
+            .limit(2)
             .metric_type(MetricType::Bm25)
             .output_fields(["text"])
             .highlighter(highlighter)
@@ -2509,17 +2339,15 @@ let res = client
 <TabItem value='c++'>
 
 ```c++
-const std::string COLLECTION_NAME = "highlighter_demo";
-
 auto highlighter = std::make_shared<milvus::LexicalHighlighter>();
 highlighter->WithPreTags({"<mark>"});
 highlighter->WithPostTags({"</mark>"});
 highlighter->WithHighlightSearchText(true);
 
 auto request = milvus::SearchRequest()
-    .WithCollectionName(COLLECTION_NAME)
+    .WithCollectionName("highlighter_demo")
     .WithAnnsField("sparse_vector")
-    .WithLimit(10)
+    .WithLimit(2)
     .AddOutputField("text")
     .AddEmbeddedText("test")
     .WithHighlighter(highlighter);
@@ -2533,9 +2361,6 @@ auto status = client->Search(request, response);
 <TabItem value='javascript'>
 
 ```javascript
-import { HighlightType } from "@zilliz/milvus2-sdk-node";
-const COLLECTION_NAME = "highlighter_demo";
-
 const highlighter = {
     type: HighlightType.Lexical,
     pre_tags: ["<mark>"],
@@ -2544,10 +2369,10 @@ const highlighter = {
 };
 
 const res = await client.search({
-    collection_name: COLLECTION_NAME,
+    collection_name: "highlighter_demo",
     data: ["test"],
     anns_field: "sparse_vector",
-    limit: 10,
+    limit: 2,
     output_fields: ["text"],
     highlighter,
 });
@@ -2558,15 +2383,6 @@ const res = await client.search({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
-const string collectionName = "highlighter_demo";
-
 var highlighter = new SearchParameters
 {
     OutputFields = { "text" },
@@ -2581,7 +2397,7 @@ var highlighter = new SearchParameters
 
 var results = await client.SearchAsync(new SearchReq
 {
-    CollectionName = collectionName,
+    CollectionName = "highlighter_demo",
     VectorFieldName = "sparse_vector",
     Texts = new[] { "test" },
     MetricType = MetricType.Bm25,

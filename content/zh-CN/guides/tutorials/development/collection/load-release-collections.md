@@ -10,7 +10,7 @@ notebook: FALSE
 description: "对 Collection 执行 Load 操作是在 Collection 中进行 Search 和 Query 的前提条件。本节主要介绍如何 Load 和 Release Collection。 | Cloud"
 type: origin
 token: G7jYwhWH4iVtGakm2BHcGuzIn3f
-sidebar_position: 8
+sidebar_position: 7
 displayed_sidebar: default
 
 ---

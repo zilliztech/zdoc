@@ -104,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 功能增强（Enhancements）\{#enhancements}
 
-        - **按需计算支持私网连接（Private Endpoint）** — On-Demand Compute 现已支持 Private Endpoint，可通过私有网络安全访问按需搜索工作负载。设置流程与 Serving Cluster 一致。更多详情，请参考 [配置 Private Endpoint](./aliyun-private-link)。
+        - **Vector Lakebase 支持私网连接（Private Endpoint）** — Vector Lakebase 现已支持 Private Endpoint，可通过私有网络安全访问 Vector Lakebase 搜索工作负载。设置流程与 Serving Cluster 一致。更多详情，请参考 [配置 Private Endpoint](./aliyun-private-link)。
 
         - **数据预览增强** — 数据预览页面现已支持 Upsert 就地编辑单条记录、一键插入 10、50 或 100 条样例记录，以及无限翻页流畅浏览大规模数据集。
 

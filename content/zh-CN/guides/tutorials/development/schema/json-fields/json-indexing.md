@@ -255,6 +255,11 @@ import io.milvus.v2.service.vector.request.InsertReq;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+import io.milvus.v2.service.index.request.CreateIndexReq;
+import io.milvus.v2.service.index.request.DescribeIndexReq;
+import io.milvus.v2.service.index.response.DescribeIndexResp;
 
 ConnectConfig connectConfig = ConnectConfig.builder()
         .uri("YOUR_CLUSTER_ENDPOINT")
@@ -316,8 +321,6 @@ client.insert(InsertReq.builder()
 <TabItem value='go'>
 
 ```go
-package main
-
 import (
     "context"
     "log"
@@ -330,13 +333,13 @@ import (
 
 ctx := context.Background()
 
-cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
     Address: "YOUR_CLUSTER_ENDPOINT",
 })
 if err != nil {
     log.Fatal(err)
 }
-defer cli.Close(ctx)
+defer client.Close(ctx)
 
 // Define a schema with a JSON field
 schema := entity.NewSchema().WithDynamicFieldEnabled(false).
@@ -347,7 +350,7 @@ schema := entity.NewSchema().WithDynamicFieldEnabled(false).
 // Minimal vector index so the collection can be loaded
 vecIndex := milvusclient.NewCreateIndexOption("your_collection_name", "vec", index.NewAutoIndex(entity.L2))
 
-err = cli.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("your_collection_name", schema).
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("your_collection_name", schema).
     WithIndexOptions(vecIndex))
 if err != nil {
     log.Fatal(err)
@@ -370,7 +373,7 @@ metadata := []byte(`{
         }
     }
 }`)
-result, err := cli.Insert(ctx, milvusclient.NewColumnBasedInsertOption("your_collection_name").
+result, err := client.Insert(ctx, milvusclient.NewColumnBasedInsertOption("your_collection_name").
     WithInt64Column("pk", []int64{1}).
     WithFloatVectorColumn("vec", 4, [][]float32{{0.1, 0.2, 0.3, 0.4}}).
     WithColumns(column.NewColumnJSONBytes("metadata", [][]byte{metadata})))
@@ -387,6 +390,7 @@ log.Printf("inserted %d rows", result.InsertCount)
 ```rust
 use milvus::v2::prelude::*;
 use serde_json::json;
+use std::collections::HashMap;
 
 let config = ConnectConfig::new().uri("YOUR_CLUSTER_ENDPOINT");
 let client = ClientV2::new(&config).await?;
@@ -455,6 +459,8 @@ client.insert(
 
 ```c++
 #include "milvus/MilvusClientV2.h"
+#include <utility>
+#include <iostream>
 
 auto client = milvus::MilvusClientV2::Create();
 auto status = client->Connect(milvus::ConnectParam("YOUR_CLUSTER_ENDPOINT"));
@@ -644,6 +650,9 @@ await client.InsertAsync(new InsertReq
 <TabItem value='bash'>
 
 ```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
 curl --request POST \
   --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
   --header "Authorization: Bearer ${TOKEN}" \
@@ -724,8 +733,6 @@ const indexParams = [];
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Types;
-
 var indexParams = new List<IndexParam>();
 ```
 
@@ -768,10 +775,6 @@ index_params.add_index(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.common.IndexParam;
-import java.util.HashMap;
-import java.util.Map;
-
 Map<String, Object> extraParams = new HashMap<>();
 extraParams.put("json_path", "metadata[\"category\"]");
 extraParams.put("json_cast_type", "VARCHAR");
@@ -788,12 +791,6 @@ indexParams.add(IndexParam.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "github.com/milvus-io/milvus/client/v3/index"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, "varchar", `metadata["category"]`).
     WithIndexName("category_index")
 indexOpts = append(indexOpts, milvusclient.NewCreateIndexOption("your_collection_name", "metadata", jsonIndex1).
@@ -805,9 +802,6 @@ indexOpts = append(indexOpts, milvusclient.NewCreateIndexOption("your_collection
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-use std::collections::HashMap;
-
 index_params.push(
     IndexParam::new()
         .field_name("metadata")
@@ -825,9 +819,6 @@ index_params.push(
 <TabItem value='c++'>
 
 ```c++
-#include <utility>
-#include "milvus/MilvusClientV2.h"
-
 milvus::IndexDesc category_index("metadata", "category_index", milvus::IndexType::AUTOINDEX);
 category_index.AddExtraParam("json_path", "metadata[\"category\"]");
 category_index.AddExtraParam("json_cast_type", "VARCHAR");
@@ -856,8 +847,6 @@ indexParams.push({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Types;
-
 indexParams.Add(new IndexParam("metadata", "category_index", IndexType.AutoIndex)
 {
     ExtraParams =
@@ -912,10 +901,6 @@ index_params.add_index(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.common.IndexParam;
-import java.util.HashMap;
-import java.util.Map;
-
 Map<String, Object> extraParams = new HashMap<>();
 extraParams.put("json_path", "metadata[\"supplier\"][\"contact\"][\"email\"]");
 extraParams.put("json_cast_type", "VARCHAR");
@@ -932,12 +917,6 @@ indexParams.add(IndexParam.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "github.com/milvus-io/milvus/client/v3/index"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, "varchar", `metadata["supplier"]["contact"]["email"]`).
     WithIndexName("email_index")
 indexOpts = append(indexOpts, milvusclient.NewCreateIndexOption("your_collection_name", "metadata", jsonIndex2).
@@ -949,9 +928,6 @@ indexOpts = append(indexOpts, milvusclient.NewCreateIndexOption("your_collection
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-use std::collections::HashMap;
-
 index_params.push(
     IndexParam::new()
         .field_name("metadata")
@@ -969,9 +945,6 @@ index_params.push(
 <TabItem value='c++'>
 
 ```c++
-#include <utility>
-#include "milvus/MilvusClientV2.h"
-
 milvus::IndexDesc email_index("metadata", "email_index", milvus::IndexType::AUTOINDEX);
 email_index.AddExtraParam("json_path", "metadata[\"supplier\"][\"contact\"][\"email\"]");
 email_index.AddExtraParam("json_cast_type", "VARCHAR");
@@ -1000,8 +973,6 @@ indexParams.push({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Types;
-
 indexParams.Add(new IndexParam("metadata", "email_index", IndexType.AutoIndex)
 {
     ExtraParams =
@@ -1056,10 +1027,6 @@ index_params.add_index(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.common.IndexParam;
-import java.util.HashMap;
-import java.util.Map;
-
 Map<String, Object> extraParams = new HashMap<>();
 extraParams.put("json_path", "metadata[\"price\"]");
 extraParams.put("json_cast_type", "DOUBLE");
@@ -1076,12 +1043,6 @@ indexParams.add(IndexParam.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "github.com/milvus-io/milvus/client/v3/index"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 jsonIndex3 := index.NewJSONPathIndex(index.Sorted, "double", `metadata["price"]`).
     WithIndexName("price_index")
 indexOpts = append(indexOpts, milvusclient.NewCreateIndexOption("your_collection_name", "metadata", jsonIndex3).
@@ -1093,9 +1054,6 @@ indexOpts = append(indexOpts, milvusclient.NewCreateIndexOption("your_collection
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-use std::collections::HashMap;
-
 index_params.push(
     IndexParam::new()
         .field_name("metadata")
@@ -1113,9 +1071,6 @@ index_params.push(
 <TabItem value='c++'>
 
 ```c++
-#include <utility>
-#include "milvus/MilvusClientV2.h"
-
 milvus::IndexDesc price_index("metadata", "price_index", milvus::IndexType::STL_SORT);
 price_index.AddExtraParam("json_path", "metadata[\"price\"]");
 price_index.AddExtraParam("json_cast_type", "DOUBLE");
@@ -1144,8 +1099,6 @@ indexParams.push({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Types;
-
 indexParams.Add(new IndexParam("metadata", "price_index", IndexType.StlSort)
 {
     ExtraParams =
@@ -1202,10 +1155,6 @@ index_params.add_index(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.common.IndexParam;
-import java.util.HashMap;
-import java.util.Map;
-
 Map<String, Object> extraParams = new HashMap<>();
 extraParams.put("json_path", "metadata[\"in_stock\"]");
 extraParams.put("json_cast_type", "BOOL");
@@ -1222,12 +1171,6 @@ indexParams.add(IndexParam.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "github.com/milvus-io/milvus/client/v3/index"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 jsonIndex4 := index.NewJSONPathIndex(index.BITMAP, "bool", `metadata["in_stock"]`).
     WithIndexName("in_stock_index")
 indexOpts = append(indexOpts, milvusclient.NewCreateIndexOption("your_collection_name", "metadata", jsonIndex4).
@@ -1239,9 +1182,6 @@ indexOpts = append(indexOpts, milvusclient.NewCreateIndexOption("your_collection
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-use std::collections::HashMap;
-
 index_params.push(
     IndexParam::new()
         .field_name("metadata")
@@ -1259,9 +1199,6 @@ index_params.push(
 <TabItem value='c++'>
 
 ```c++
-#include <utility>
-#include "milvus/MilvusClientV2.h"
-
 milvus::IndexDesc in_stock_index("metadata", "in_stock_index", milvus::IndexType::BITMAP);
 in_stock_index.AddExtraParam("json_path", "metadata[\"in_stock\"]");
 in_stock_index.AddExtraParam("json_cast_type", "BOOL");
@@ -1290,8 +1227,6 @@ indexParams.push({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Types;
-
 indexParams.Add(new IndexParam("metadata", "in_stock_index", IndexType.Bitmap)
 {
     ExtraParams =
@@ -1350,10 +1285,6 @@ index_params.add_index(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.common.IndexParam;
-import java.util.HashMap;
-import java.util.Map;
-
 Map<String, Object> extraParams = new HashMap<>();
 extraParams.put("json_path", "metadata[\"string_price\"]");
 extraParams.put("json_cast_type", "DOUBLE");
@@ -1371,12 +1302,6 @@ indexParams.add(IndexParam.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "github.com/milvus-io/milvus/client/v3/index"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 jsonIndex5 := index.NewJSONPathIndex(index.AUTOINDEX, "double", `metadata["string_price"]`).
     WithIndexName("string_to_double_index")
 opt5 := milvusclient.NewCreateIndexOption("your_collection_name", "metadata", jsonIndex5).
@@ -1390,9 +1315,6 @@ indexOpts = append(indexOpts, opt5)
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-use std::collections::HashMap;
-
 index_params.push(
     IndexParam::new()
         .field_name("metadata")
@@ -1411,9 +1333,6 @@ index_params.push(
 <TabItem value='c++'>
 
 ```c++
-#include <utility>
-#include "milvus/MilvusClientV2.h"
-
 milvus::IndexDesc string_to_double_index("metadata", "string_to_double_index", milvus::IndexType::AUTOINDEX);
 string_to_double_index.AddExtraParam("json_path", "metadata[\"string_price\"]");
 string_to_double_index.AddExtraParam("json_cast_type", "DOUBLE");
@@ -1444,8 +1363,6 @@ indexParams.push({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Types;
-
 indexParams.Add(new IndexParam("metadata", "string_to_double_index", IndexType.AutoIndex)
 {
     ExtraParams =
@@ -1508,10 +1425,6 @@ index_params.add_index(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.common.IndexParam;
-import java.util.HashMap;
-import java.util.Map;
-
 Map<String, Object> extraParams = new HashMap<>();
 extraParams.put("json_path", "metadata");
 extraParams.put("json_cast_type", "JSON");
@@ -1528,12 +1441,6 @@ indexParams.add(IndexParam.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "github.com/milvus-io/milvus/client/v3/index"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 jsonIndex6 := index.NewJSONPathIndex(index.AUTOINDEX, "json", `metadata`).
     WithIndexName("metadata_full_index")
 indexOpts = append(indexOpts, milvusclient.NewCreateIndexOption("your_collection_name", "metadata", jsonIndex6).
@@ -1545,9 +1452,6 @@ indexOpts = append(indexOpts, milvusclient.NewCreateIndexOption("your_collection
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-use std::collections::HashMap;
-
 index_params.push(
     IndexParam::new()
         .field_name("metadata")
@@ -1565,9 +1469,6 @@ index_params.push(
 <TabItem value='c++'>
 
 ```c++
-#include <utility>
-#include "milvus/MilvusClientV2.h"
-
 milvus::IndexDesc metadata_full_index("metadata", "metadata_full_index", milvus::IndexType::AUTOINDEX);
 metadata_full_index.AddExtraParam("json_path", "metadata");
 metadata_full_index.AddExtraParam("json_cast_type", "JSON");
@@ -1596,8 +1497,6 @@ indexParams.push({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Types;
-
 indexParams.Add(new IndexParam("metadata", "metadata_full_index", IndexType.AutoIndex)
 {
     ExtraParams =
@@ -1650,10 +1549,6 @@ index_params.add_index(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.common.IndexParam;
-import java.util.HashMap;
-import java.util.Map;
-
 Map<String, Object> extraParams = new HashMap<>();
 extraParams.put("json_path", "metadata[\"supplier\"]");
 extraParams.put("json_cast_type", "JSON");
@@ -1670,12 +1565,6 @@ indexParams.add(IndexParam.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "github.com/milvus-io/milvus/client/v3/index"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 jsonIndex7 := index.NewJSONPathIndex(index.AUTOINDEX, "json", `metadata["supplier"]`).
     WithIndexName("supplier_index")
 indexOpts = append(indexOpts, milvusclient.NewCreateIndexOption("your_collection_name", "metadata", jsonIndex7).
@@ -1687,9 +1576,6 @@ indexOpts = append(indexOpts, milvusclient.NewCreateIndexOption("your_collection
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-use std::collections::HashMap;
-
 index_params.push(
     IndexParam::new()
         .field_name("metadata")
@@ -1707,9 +1593,6 @@ index_params.push(
 <TabItem value='c++'>
 
 ```c++
-#include <utility>
-#include "milvus/MilvusClientV2.h"
-
 milvus::IndexDesc supplier_index("metadata", "supplier_index", milvus::IndexType::AUTOINDEX);
 supplier_index.AddExtraParam("json_path", "metadata[\"supplier\"]");
 supplier_index.AddExtraParam("json_cast_type", "JSON");
@@ -1738,8 +1621,6 @@ indexParams.push({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Types;
-
 indexParams.Add(new IndexParam("metadata", "supplier_index", IndexType.AutoIndex)
 {
     ExtraParams =
@@ -1790,8 +1671,6 @@ client.create_index(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.index.request.CreateIndexReq;
-
 client.createIndex(CreateIndexReq.builder()
         .collectionName("your_collection_name")
         .indexParams(indexParams)
@@ -1803,10 +1682,8 @@ client.createIndex(CreateIndexReq.builder()
 <TabItem value='go'>
 
 ```go
-import "log"
-
 for _, opt := range indexOpts {
-    _, err := cli.CreateIndex(ctx, opt)
+    _, err := client.CreateIndex(ctx, opt)
     if err != nil {
         log.Fatal(err)
     }
@@ -1818,8 +1695,6 @@ for _, opt := range indexOpts {
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 client.create_index(
     CreateIndexRequest::builder()
         .collection_name("your_collection_name")
@@ -1834,10 +1709,6 @@ client.create_index(
 <TabItem value='c++'>
 
 ```c++
-#include <iostream>
-#include <utility>
-#include "milvus/MilvusClientV2.h"
-
 status = client->CreateIndex(milvus::CreateIndexRequest()
     .WithCollectionName("your_collection_name")
     .WithIndexes(std::move(index_params))
@@ -1860,9 +1731,6 @@ await client.createIndex(indexParams);
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
 await client.CreateIndexAsync(new CreateIndexReq
 {
     CollectionName = "your_collection_name",
@@ -1875,6 +1743,9 @@ await client.CreateIndexAsync(new CreateIndexReq
 <TabItem value='bash'>
 
 ```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
 export indexParams="[
   $categoryIndex,
   $emailIndex,
@@ -1914,9 +1785,6 @@ client.describe_index(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.index.request.DescribeIndexReq;
-import io.milvus.v2.service.index.response.DescribeIndexResp;
-
 DescribeIndexResp descResp = client.describeIndex(DescribeIndexReq.builder()
         .collectionName("your_collection_name")
         .indexName("category_index")
@@ -1929,13 +1797,7 @@ System.out.println(descResp);
 <TabItem value='go'>
 
 ```go
-import (
-    "log"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
-desc, err := cli.DescribeIndex(ctx, milvusclient.NewDescribeIndexOption("your_collection_name", "category_index"))
+desc, err := client.DescribeIndex(ctx, milvusclient.NewDescribeIndexOption("your_collection_name", "category_index"))
 if err != nil {
     log.Fatal(err)
 }
@@ -1947,8 +1809,6 @@ log.Printf("state=%s totalRows=%d indexedRows=%d", desc.State, desc.TotalRows, d
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let desc = client
     .describe_index(
         DescribeIndexRequest::builder()
@@ -1965,9 +1825,6 @@ println!("{:?}", desc);
 <TabItem value='c++'>
 
 ```c++
-#include <iostream>
-#include "milvus/MilvusClientV2.h"
-
 milvus::DescribeIndexRequest describe_req;
 describe_req.WithCollectionName("your_collection_name");
 describe_req.WithIndexName("category_index");
@@ -1991,8 +1848,6 @@ await client.describeIndex({ collection_name: "your_collection_name", index_name
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Requests.Index;
-
 var describeResp = await client.DescribeIndexAsync(new DescribeIndexReq
 {
     CollectionName = "your_collection_name",
@@ -2005,6 +1860,9 @@ var describeResp = await client.DescribeIndexAsync(new DescribeIndexReq
 <TabItem value='bash'>
 
 ```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
 curl --request POST \
   --url "${CLUSTER_ENDPOINT}/v2/vectordb/indexes/describe" \
   --header "Authorization: Bearer ${TOKEN}" \
@@ -2088,10 +1946,6 @@ index_params.add_index(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.common.IndexParam;
-import java.util.HashMap;
-import java.util.Map;
-
 Map<String, Object> extraParams = new HashMap<>();
 extraParams.put("json_path", "metadata[\"category\"]");
 extraParams.put("json_cast_type", "VARCHAR");
@@ -2109,12 +1963,6 @@ indexParams.add(IndexParam.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "github.com/milvus-io/milvus/client/v3/index"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 jsonIndex8 := index.NewJSONPathIndex(index.AUTOINDEX, "varchar", `metadata["category"]`).
     WithIndexName("category_index")
 opt8 := milvusclient.NewCreateIndexOption("your_collection_name", "metadata", jsonIndex8).
@@ -2128,9 +1976,6 @@ indexOpts = append(indexOpts, opt8)
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-use std::collections::HashMap;
-
 index_params.push(
     IndexParam::new()
         .field_name("metadata")
@@ -2149,9 +1994,6 @@ index_params.push(
 <TabItem value='c++'>
 
 ```c++
-#include <utility>
-#include "milvus/MilvusClientV2.h"
-
 milvus::IndexDesc category_limit_index("metadata", "category_index", milvus::IndexType::AUTOINDEX);
 category_limit_index.AddExtraParam("json_path", "metadata[\"category\"]");
 category_limit_index.AddExtraParam("json_cast_type", "VARCHAR");
@@ -2182,8 +2024,6 @@ indexParams.push({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Types;
-
 indexParams.Add(new IndexParam("metadata", "category_index", IndexType.AutoIndex)
 {
     ExtraParams =

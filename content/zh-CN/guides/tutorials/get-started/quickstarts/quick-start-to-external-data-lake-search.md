@@ -2,12 +2,12 @@
 title: "快速开始：External Data Lake Search | Cloud"
 slug: /quick-start-to-external-data-lake-search
 sidebar_label: "快速开始：External Data Lake Search"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "按需搜索使您能够在无需持续运行计算资源的情况下，对存储在外部存储中的数据或已导入 Zilliz Cloud 的数据进行搜索。您可以基于 External Volume 或导入的文件创建 Collection，通过项目数据面 Endpoint 构建索引并 Refresh 元数据，并仅在需要执行 Search 或 Query 工作负载时启动 On-demand 集群。 | Cloud"
+description: "Vector Lakebase 搜索使您能够在无需持续运行计算资源的情况下，对存储在外部存储中的数据或已导入 Zilliz Cloud 的数据进行搜索。您可以基于 External Volume 或导入的文件创建 Collection，通过项目数据面 Endpoint 构建索引并 Refresh 元数据，并仅在需要执行 Search 或 Query 工作负载时启动 Vector Lakebase。 | Cloud"
 type: origin
 token: XweAwx0lriFJXhkMyb1c40v9nNh
 sidebar_position: 4
@@ -21,7 +21,7 @@ import TabItem from '@theme/TabItem';
 
 # 快速开始：External Data Lake Search
 
-按需搜索使您能够在无需持续运行计算资源的情况下，对存储在外部存储中的数据或已导入 Zilliz Cloud 的数据进行搜索。您可以基于 External Volume 或导入的文件创建 Collection，通过项目数据面 Endpoint 构建索引并 Refresh 元数据，并仅在需要执行 Search 或 Query 工作负载时启动 On-demand 集群。
+Vector Lakebase 搜索使您能够在无需持续运行计算资源的情况下，对存储在外部存储中的数据或已导入 Zilliz Cloud 的数据进行搜索。您可以基于 External Volume 或导入的文件创建 Collection，通过项目数据面 Endpoint 构建索引并 Refresh 元数据，并仅在需要执行 Search 或 Query 工作负载时启动 Vector Lakebase。
 
 您可以按以下流程操作：
 
@@ -37,7 +37,7 @@ import TabItem from '@theme/TabItem';
 
 ## 步骤 1：连接项目 Endpoint \{#step-1-connect-to-a-project-endpoint}
 
-在操作 Database 之前，请先连接到项目 Endpoint。启用 Zilliz Cloud Console 中的按需计算后，您可以在**快速开始**页面获取项目 Endpoint。
+在操作 Database 之前，请先连接到项目 Endpoint。启用 Zilliz Cloud Console 中的 Vector Lakebase 后，您可以在**快速开始**页面获取项目 Endpoint。
 
 <Admonition type="info" title="说明">
 
@@ -100,7 +100,7 @@ curl --request POST \
 
 ## 步骤 3：创建 External Collection\{#step-3-create-an-external-collection}
 
-Database 准备就绪后，您可以在其中创建 External Collection。External Collection 会将其列映射到您指定的数据文件，并为该 Collection 中的搜索附加按需计算资源。
+Database 准备就绪后，您可以在其中创建 External Collection。External Collection 会将其列映射到您指定的数据文件，并为该 Collection 中的搜索附加 Vector Lakebase 资源。
 
 与需要将原始数据导入 Collection 的 Managed Collection 不同，External Collection 通过亚秒级的 Refresh 操作从原始数据生成元数据。
 
@@ -287,13 +287,13 @@ curl --request POST \
 
 <NextChannel action="include">
 
-### 将 Serving 集群的 Collection 用作数据源\{#use-a-collection-from-a-serving-cluster-as-the-data-source}
+### 将 Vector Database 的 Collection 用作数据源\{#use-a-collection-from-a-serving-cluster-as-the-data-source}
 
-上面的步骤基于 External Volume 中的数据文件创建 External Collection。您也可以使用另一 Serving 集群上的 Collection 作为数据源：创建 Schema 时，将 `external_source` 设置为源 Collection 的 `milvus://` URI。
+上面的步骤基于 External Volume 中的数据文件创建 External Collection。您也可以使用另一 Vector Database 上的 Collection 作为数据源：创建 Schema 时，将 `external_source` 设置为源 Collection 的 `milvus://` URI。
 
-在 Zilliz Cloud 上，`external_source` 支持两种格式：`volume://<volume_name>/<path>` 与 `milvus://<instance_id>/<db_name>/<collection_name>`。`milvus://` 指向与目标集群同项目、同地域的另一 Serving 集群（兼容 Milvus v3.0.x）上的 Collection。前缀必须小写；三段（实例/数据库/Collection）缺一不可，数据库为 `default` 时也须写明；末尾允许多一个 `/`。
+在 Zilliz Cloud 上，`external_source` 支持两种格式：`volume://<volume_name>/<path>` 与 `milvus://<instance_id>/<db_name>/<collection_name>`。`milvus://` 指向与目标集群同项目、同地域的另一 Vector Database（兼容 Milvus v3.0.x）上的 Collection。前缀必须小写；三段（实例/数据库/Collection）缺一不可，数据库为 `default` 时也须写明；末尾允许多一个 `/`。
 
-- 源为与目标**同项目、同地域**的另一 Serving 集群（**兼容 Milvus v3.0.x**）上的普通 Collection（不能是另一张外表）。
+- 源为与目标**同项目、同地域**的另一 Vector Database（**兼容 Milvus v3.0.x**）上的普通 Collection（不能是另一张外表）。
 
 - 连接项目端点时，请使用 API key 并传入查询集群 ID（Python 中为 `option={"cluster_id": "<query cluster id>"}`）。
 
@@ -431,7 +431,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-Refresh 完成后，按步骤 5 与步骤 6 创建 On-demand 集群并执行搜索。有关详细信息，请参见[将 Serving 集群的 Collection 用作数据源](./use-collection-from-a-dedicated-cluster-as-data-source)。
+Refresh 完成后，按步骤 5 与步骤 6 创建 Vector Lakebase 并执行搜索。有关详细信息，请参见[将 Serving 集群的 Collection 用作数据源](./use-collection-from-a-dedicated-cluster-as-data-source)。
 
 </NextChannel>
 
@@ -556,9 +556,9 @@ curl -s --request POST \
 </TabItem>
 </Tabs>
 
-## 步骤 5：创建 On-demand 集群\{#step-5-create-an-on-demand-cluster}
+## 步骤 5：创建 Vector Lakebase\{#step-5-create-an-on-demand-cluster}
 
-External Collection 准备就绪后，您需要将其附加到 On-demand 集群，以执行按需搜索。以下命令将创建一个集群并返回其 ID。
+External Collection 准备就绪后，您需要将其附加到 Vector Lakebase，以执行 Vector Lakebase 搜索。以下命令将创建一个集群并返回其 ID。
 
 ```bash
 export CONTROL_PLANE_ENDPOINT="https://api.cloud.zilliz.com.cn"
@@ -580,7 +580,7 @@ curl --request POST \
 
 ## 步骤 6：执行搜索\{#step-6-conduct-searches}
 
-当您需要执行 Search、Query 或 Hybrid Search 时，可以通过 session 将请求附加到上一步创建的 On-demand 集群。
+当您需要执行 Search、Query 或 Hybrid Search 时，可以通过 session 将请求附加到上一步创建的 Vector Lakebase。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

@@ -74,15 +74,15 @@ import Grid from '@site/src/components/Grid';
 
         尤其值得关注的是，Zilliz Vector Lakebase 引入了以下关键能力：
 
-        **按需搜索（On-Demand Search）**
+        **Vector Lakebase 搜索（Vector Lakebase 搜索）**
 
         交互式探索与批处理分析通常运行在比在线服务大 1 到 3 个数量级的数据集上，包含反馈数据、日志、Agent 笔记和爬取语料等。这类负载通常是任务驱动而非持续运行，计算资源有超过 97% 的时间处于空闲状态。因此，从成本角度看，使用长期常开的超大向量数据库集群往往难以合理化。
 
-        Zilliz On-Demand Search 直接按对象存储与按需计算计费——类似 AWS Lambda，费用主要由分配资源规模和执行时间决定，同时存储成本基本贴近底层 S3 成本。
+        Zilliz Vector Lakebase 搜索 直接按对象存储与 Vector Lakebase 计费——类似 AWS Lambda，费用主要由分配资源规模和执行时间决定，同时存储成本基本贴近底层 S3 成本。
 
-        对于这类非持续在线负载，On-Demand Search 与 Serverless 都采用按量付费模型。但实验显示：在 10 亿向量规模、每月累计 10 小时活跃计算的场景下，On-Demand Search 总成本仅约为 Serverless 的 1/15（318 美元 vs. 4,937 美元）。
+        对于这类非持续在线负载，Vector Lakebase 搜索 与 Serverless 都采用按量付费模型。但实验显示：在 10 亿向量规模、每月累计 10 小时活跃计算的场景下，Vector Lakebase 搜索 总成本仅约为 Serverless 的 1/15（318 美元 vs. 4,937 美元）。
 
-        详情请参考 [快速开始：按需搜索](./quick-start-to-on-demand-search) 与 [按需计算费用](./on-demand-compute-cost)。
+        详情请参考 [快速开始：按需搜索](./quick-start-to-vector-lakebase) 与 [按需计算费用](./vector-lakebase-cost)。
 
         **外部数据湖搜索（External Data Lake Search）**
 
@@ -168,7 +168,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Large TopK\{#large-topk}
 
-        现已在集合级支持 Large TopK，将启用集合的最大返回实体数从 16,384 扩展到 1,000,000。该能力同时适用于 Serving Cluster 与 On-demand Compute，尤其适合数据挖掘和批量分析场景，可为候选生成、模型评估与大规模相似性搜索提供更广的候选召回范围。
+        现已在集合级支持 Large TopK，将启用集合的最大返回实体数从 16,384 扩展到 1,000,000。该能力同时适用于 Serving Cluster 与 Vector Lakebase，尤其适合数据挖掘和批量分析场景，可为候选生成、模型评估与大规模相似性搜索提供更广的候选召回范围。
 
         详情请参见[使用大 TopK](./use-large-topk)。
 
