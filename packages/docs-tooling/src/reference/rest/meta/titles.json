@@ -181,7 +181,7 @@
   "查看 Vector Lakebase 中的 Compute Cluster 详情": "describe-compute-cluster-in-vector-lakebase",
   "从远端迁移": "migrate-from-remote",
   "启用 Vector Lakebase": "enable-vector-lakebase",
-  "查看 Vector Lakebase 状态": "describe-vector-lakebase-status",
+  "查看 Vector Lakebase 状态": "describe-compute-cluster-in-vector-lakebase-status",
   "列出 Storage Integration": "list-storage-integrations",
   "创建 Storage Integration": "create-storage-integration",
   "查看 Storage Integration": "describe-storage-integration",
