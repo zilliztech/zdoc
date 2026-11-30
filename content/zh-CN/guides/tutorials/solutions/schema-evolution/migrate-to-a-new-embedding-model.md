@@ -2,7 +2,7 @@
 title: "替换向量嵌入模型 | Cloud"
 slug: /migrate-to-a-new-embedding-model
 sidebar_label: "替换向量嵌入模型"
-beta: FALSE
+beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
