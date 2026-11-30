@@ -1037,8 +1037,7 @@ let res = client.insert(
 <TabItem value='c++'>
 
 ```c++
-std::vector<float>
-GenerateFloatVector(int dimension) {
+auto GenerateFloatVector = [](int dimension) {
     std::random_device rd;
     std::mt19937 ran(rd());
     std::uniform_real_distribution<float> float_gen(0.0, 1.0);
@@ -1047,12 +1046,12 @@ GenerateFloatVector(int dimension) {
         vector[d] = float_gen(ran);
     }
     return vector;
-}
+};
 
 milvus::EntityRows data = {
     {{"id", 0}, {"text", "Red cotton t-shirt with round neck"}, {"text_dense", GenerateFloatVector(768)}, {"image_dense", GenerateFloatVector(512)}},
-    {{"id", 0}, {"text", "Wireless noise-cancelling over-ear headphones"}, {"text_dense", GenerateFloatVector(768)}, {"image_dense", GenerateFloatVector(512)}},
-    {{"id", 0}, {"text", "Stainless steel water bottle, 500ml"}, {"text_dense", GenerateFloatVector(768)}, {"image_dense", GenerateFloatVector(512)}}
+    {{"id", 1}, {"text", "Wireless noise-cancelling over-ear headphones"}, {"text_dense", GenerateFloatVector(768)}, {"image_dense", GenerateFloatVector(512)}},
+    {{"id", 2}, {"text", "Stainless steel water bottle, 500ml"}, {"text_dense", GenerateFloatVector(768)}, {"image_dense", GenerateFloatVector(512)}}
 };
 
 milvus::InsertResponse response;
@@ -1097,17 +1096,14 @@ float[] GenerateDenseVector(int dimension)
     return vector;
 }
 
-var textDense = GenerateDenseVector(768);
-var imageDense = GenerateDenseVector(512);
-
 await client.InsertAsync(new InsertReq
 {
     CollectionName = "my_collection",
     RowsData =
     [
-        new Dictionary<string, object?> { ["id"] = 0L, ["text"] = "Red cotton t-shirt with round neck", ["text_dense"] = textDense, ["image_dense"] = imageDense },
-        new Dictionary<string, object?> { ["id"] = 1L, ["text"] = "Wireless noise-cancelling over-ear headphones", ["text_dense"] = textDense, ["image_dense"] = imageDense },
-        new Dictionary<string, object?> { ["id"] = 2L, ["text"] = "Stainless steel water bottle, 500ml", ["text_dense"] = textDense, ["image_dense"] = imageDense }
+        new Dictionary<string, object?> { ["id"] = 0L, ["text"] = "Red cotton t-shirt with round neck", ["text_dense"] = GenerateDenseVector(768), ["image_dense"] = GenerateDenseVector(512) },
+        new Dictionary<string, object?> { ["id"] = 1L, ["text"] = "Wireless noise-cancelling over-ear headphones", ["text_dense"] = GenerateDenseVector(768), ["image_dense"] = GenerateDenseVector(512) },
+        new Dictionary<string, object?> { ["id"] = 2L, ["text"] = "Stainless steel water bottle, 500ml", ["text_dense"] = GenerateDenseVector(768), ["image_dense"] = GenerateDenseVector(512) }
     ]
 });
 ```
@@ -1294,8 +1290,8 @@ let reqs = vec![request_1, request_2, request_3];
 
 ```c++
 auto query_text = "white headphones, quiet and comfortable";
-auto query_dense_vector = generate_dense_vector(768);
-auto query_multimodal_vector = generate_dense_vector(512);
+auto query_dense_vector = GenerateFloatVector(768);
+auto query_multimodal_vector = GenerateFloatVector(512);
 
 auto sub_req1 = milvus::SubSearchRequest()
                     .AddFloatVector(query_dense_vector)

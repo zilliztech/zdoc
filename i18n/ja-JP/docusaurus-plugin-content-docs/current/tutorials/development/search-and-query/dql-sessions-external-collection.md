@@ -19,7 +19,7 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# ベクトル Lakebase DQL 操作
+# Lake-Search DQL 操作
 
 オンデマンドコンピューティング向けのコレクションで実行する検索、クエリ、取得、ハイブリッド検索などの DQL 操作では、コンピューティングクラスターのコンピューティングリソースをアタッチする必要があります。Zilliz Cloud では、ベクトル Lakebase のニーズを満たすセッションを作成できます。
 
@@ -228,7 +228,7 @@ const session = client.session("inxx-xxxxxxxxxxxxxxxxx");
 <TabItem value='csharp'>
 
 ```csharp
-// Note: the cluster session is not yet supported in milvus-sdk-csharp as of v3.0.0.
+var session = client.Session("inxx-xxxxxxxxxxxxxxxxx");
 ```
 
 </TabItem>
@@ -356,7 +356,19 @@ const res = session.search({
 <TabItem value='csharp'>
 
 ```csharp
-// Note: the cluster session is not yet supported in milvus-sdk-csharp as of v3.0.0.
+var queryVector = new ReadOnlyMemory<float>(new float[] { 0.3580376395471989f, -0.6023495712049978f, 0.18414012509913835f, -0.26286205330961354f, 0.9029438446296592f });
+var searchResp = await session.SearchAsync(new SearchReq
+{
+    DatabaseName = "my_database",
+    CollectionName = "my_collection",
+    Vectors = [queryVector],
+    VectorFieldName = "vector",
+    Limit = 3,
+    Parameters = new SearchParameters
+    {
+        OutputFields = { "product_id", "title", "main_category", "price", "average_rating", "rating_number" }
+    }
+});
 ```
 
 </TabItem>
@@ -458,7 +470,7 @@ session.close();
 <TabItem value='csharp'>
 
 ```csharp
-// Note: the cluster session is not yet supported in milvus-sdk-csharp as of v3.0.0.
+session.Close();
 ```
 
 </TabItem>

@@ -23,7 +23,7 @@ import Admonition from '@theme/Admonition';
 
 import Procedures from '@site/src/components/Procedures';
 
-# ベクトル Lakebase の使用量を理解する
+# Lake-Search の使用量を理解する
 
 ベクトル Lakebase の使用量の詳細は、請求書に含まれるクエリとインデックス構築のコンピュート使用量を理解するのに役立ちます。既存の請求書の使用量の詳細を CSV ファイルとしてダウンロードし、請求書と併せて確認できます。
 
@@ -83,7 +83,7 @@ Indexing CU の CSV には、請求書明細項目内のコレクションごと
 | Period Start and Period End | UTC での請求期間の開始と終了です。開始は含み、終了は含みません。 |
 | Region ID, Project ID, and Instance ID | 使用量に関連するリージョン、プロジェクト、コンピュートインスタンスを識別します。 |
 | データベース ID and データベース Name | コレクションに関連するデータベースを識別します。 |
-| コレクション ID and Collection Name | その行で請求対象の使用量が集計されているコレクションを識別します。 |
+| コレクション ID とコレクション名 | その行で請求対象の使用量が集計されているコレクションを識別します。 |
 | CU-minutes | コレクションについて集計された、請求対象のインデックス作成使用量です。 |
 | Calculation | 使用量の計算方法の説明です。 |
 

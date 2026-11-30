@@ -23,7 +23,7 @@ import Admonition from '@theme/Admonition';
 
 import Procedures from '@site/src/components/Procedures';
 
-# コンピュートクラスターの監視
+# Lake-Search クラスターを監視する
 
 Zilliz Cloud コンソールを使用して、コンピュートクラスターのアクティビティを監視し、個々のリクエストを調査し、コンピュート実行に関連するリクエストを確認します。これらのビューは、リソースの準備に費やした時間と、リクエストの処理に費やした時間を区別するのに役立ちます。
 

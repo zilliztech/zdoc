@@ -1881,9 +1881,9 @@
       "translatedAt": "2026-11-30T13:10:16.346Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/model-based-rerankers/voyage-ai-model-ranker.md": {
-      "sourceHash": "17d98de987578534a7a56e6d34905eec7ce4bdb83a5b6938026a125c6c0794bd",
+      "sourceHash": "3e8c0f890d7c6c5a5be1b338a0d76f11b5ac967b9f889d4e485fb3776a9acbb2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/model-based-rerankers/voyage-ai-model-ranker.md",
-      "translatedAt": "2026-11-30T07:40:39.074Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker.md": {
       "sourceHash": "e41ac710f4c7dd4b8cc768e4060d56eb9f6896ee78f7b00c762d731dfb330fef",
@@ -2066,9 +2066,9 @@
       "translatedAt": "2026-11-16T11:45:56.248Z"
     },
     "content/en/guides/tutorials/development/schema/schema-explained.md": {
-      "sourceHash": "f8ba4f9d4f2db857ec16bd881f91f9923c5a1d461b6fcc24508302587c404056",
+      "sourceHash": "fbc29bf8895de7c423f9f51e05b9fa19815d697ba2e8038be838f747ef5c1fb9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/schema-explained.md",
-      "translatedAt": "2026-11-05T13:58:33.841Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/create-struct-array.md": {
       "sourceHash": "04f248723ea653f733e9dd7231cd968861bc9e5fd53e6f6d603d451ca80a3466",
@@ -2086,9 +2086,9 @@
       "translatedAt": "2026-11-11T12:07:36.534Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/struct-array-limits.md": {
-      "sourceHash": "1f44eaf760467c9bdfdfc3f0cf662f84a0ce26032f8792cfc072e6aeeb49b430",
+      "sourceHash": "e061353771ef75fd9f4f0ede7ad9dc79fab86a3f48941ca87f0e317d36423654",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/struct-array/struct-array-limits.md",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/use-array-of-structs.md": {
       "sourceHash": "331d627cdb22a28720f661133593521fb3af0d264fe2e50d7801febac68d4dd2",
@@ -2146,9 +2146,9 @@
       "translatedAt": "2026-11-10T13:19:53.736Z"
     },
     "content/en/guides/tutorials/development/search-and-query/dql-sessions-external-collection.md": {
-      "sourceHash": "b8e066a65104af7895e65d7a96c461d3d8f85093582de2a6a3eafff92c630283",
+      "sourceHash": "2c8764366c53063b0fd55068764b163c78f1467eff4e31dc352ec100dc976278",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/dql-sessions-external-collection.md",
-      "translatedAt": "2026-11-30T07:40:39.074Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/development/search-and-query/elasticsearch-queries-to-milvus.md": {
       "sourceHash": "51d48784d4d94ad1afe4d8a0e798b4e59d05e166be96d40de2a66d7ac8a8ad1c",
@@ -2226,9 +2226,9 @@
       "translatedAt": "2026-11-09T13:49:19.042Z"
     },
     "content/en/guides/tutorials/development/search-and-query/hybrid-search.md": {
-      "sourceHash": "c5cb0d45c1fcb1a9d4f7d61bb9ee16206b792e95c8165ac15329127221450b48",
+      "sourceHash": "5ffb33e99749a38fbe784db72477442529d4a5f7cfceff4124379b78738465cd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/hybrid-search.md",
-      "translatedAt": "2026-11-26T07:41:12.555Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/development/search-and-query/phrase-match.md": {
       "sourceHash": "2dc61380aeb2c1fa96d07a19188bc9607200adbd3aedce58d13d0cec13d81842",
@@ -2416,19 +2416,19 @@
       "translatedAt": "2026-09-19T14:14:40.742Z"
     },
     "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md": {
-      "sourceHash": "2b1d161587ebba384db79b7c161515e65f3139b82fc6ff8bc40bafab5022c52d",
+      "sourceHash": "f63e360abaa0ae8ba7a4ba45dc3f30fa5e03b45a99352b2863ba0278c99009e9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
-      "translatedAt": "2026-11-30T07:54:32.399Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-vector-lakebase.md": {
-      "sourceHash": "0a1c2582bfd4cdc8d7425851145526c54a30a8f68fd1022ddb078c37b56d4fc7",
+      "sourceHash": "be86ee005a013d89de5375556fd56c1f5d1c0f2cce000bb3ac7ec0e7dbf15481",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/quickstarts/quick-start-to-vector-lakebase.md",
-      "translatedAt": "2026-11-30T07:54:32.399Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/get-started/quickstarts/quick-start.md": {
-      "sourceHash": "a3c84aa9fac68ed1edb7dc13dec249229beb512c7ff1cda5b7d1c451cdb7b143",
+      "sourceHash": "7707fe5ba9ab17673f80452ca9cd72170fdf8ad645417e8b6015338c35d89445",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/quickstarts/quick-start.md",
-      "translatedAt": "2026-11-30T07:54:32.399Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/get-started/register-with-zilliz-cloud.md": {
       "sourceHash": "786f02741e230b48039dd88fb377534de37d56e09ccdb23fba4a9a701e5fb25a",
@@ -2851,9 +2851,9 @@
       "translatedAt": "2026-11-03T02:45:36.946Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md": {
-      "sourceHash": "0ec925489373f4c1c5ebbc520d659c90d0e908ae2625b8b124c94a01274cbf24",
+      "sourceHash": "4ccaa0feff25d5e639176e13566aede89f272883601ae694aaa2f1ac3d103f5f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-      "translatedAt": "2026-11-30T07:54:32.399Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
       "sourceHash": "7d470451b3f4a48a7e647e0a009d7716eb9f91fb07cd8334274adec47bfe8fe4",
@@ -2936,29 +2936,29 @@
       "translatedAt": "2026-11-09T13:57:51.180Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/create-vector-lakebase.md": {
-      "sourceHash": "d76de574f46036dd743c1baaea96685e10720e747019d1ffb40ac0959038f353",
+      "sourceHash": "b31c235d53f4ba80a2546c5c52f260ea6078542178422547a3029427010fced7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/create-vector-lakebase.md",
-      "translatedAt": "2026-11-30T08:05:22.976Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/manage-vector-lakebase.md": {
-      "sourceHash": "5b88333a00239b2890966c6ce21d50c4e7371bacb3a5e8e3603a8525924d3d8e",
+      "sourceHash": "ee84e16a04cbc8fd44ef05442dceb730c2284304d5705cec9eb57f55199e4b6f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/manage-vector-lakebase.md",
-      "translatedAt": "2026-11-30T08:05:22.976Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-vector-lakebase.md": {
-      "sourceHash": "6446e88671bf3c087dded869adfdfbc24f158253cb7d7785caabb60594728a98",
+      "sourceHash": "40fd5a9f553b47f570580c1e8a84d9a89b55f24495a9dd8c993868373fb19360",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/monitor-vector-lakebase.md",
-      "translatedAt": "2026-11-30T08:05:22.976Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/understand-vector-lakebase-usage.md": {
-      "sourceHash": "f4544bb44c86c850d6fe20dd624eb775c404c896479b307cb09c995389790507",
+      "sourceHash": "3caebfe38e9a54639027cb11456dd69ef46aaa8bc53ad9a76a84f073caa30778",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/understand-vector-lakebase-usage.md",
-      "translatedAt": "2026-11-30T08:05:22.976Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/vector-lakebase-metrics-reference.md": {
-      "sourceHash": "cb23ebac5721269dbcad2fec828b308fb4fba2acc9942a6cfad9919f14e49929",
+      "sourceHash": "5a4f3c1d03bd5ae9403c1817be8f5b8145e1fe976933e9a91b4f608bc80f8766",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/vector-lakebase-metrics-reference.md",
-      "translatedAt": "2026-11-30T08:05:22.976Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/management/cmek/aws-kms.md": {
       "sourceHash": "0e8289e79673034a0ce02f4b218e6b9c6360512c32d77f594872b95acb28af97",
@@ -3011,9 +3011,9 @@
       "translatedAt": "2026-11-30T08:05:22.976Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md": {
-      "sourceHash": "40b2d89612ee20f57fda457d2ba30aedc7030e3ccdd89181e34da988fff9dbb8",
+      "sourceHash": "0333c700e6ab74a485d0f1d0a4bd0036ca91a91e87dedc3f8dd768863dab73fe",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
-      "translatedAt": "2026-11-30T08:05:22.976Z"
+      "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/vector-lakebase-cost.md": {
       "sourceHash": "ce1003fc80be0037dc4ceff7cf5e81cfb51c752d8c6afdfe0ad3dd12fbd9bff1",

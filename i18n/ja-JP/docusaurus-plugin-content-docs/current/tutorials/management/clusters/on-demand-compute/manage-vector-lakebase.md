@@ -20,7 +20,7 @@ import Admonition from '@theme/Admonition';
 
 import Procedures from '@site/src/components/Procedures';
 
-# Compute クラスターの管理
+# Lake-Search クラスターの管理
 
 <FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
 
@@ -146,10 +146,10 @@ curl --request GET \
 
 ベクトル Lakebase は、リクエストのアクティビティに基づいてステータスを自動的に変更します。
 
-| ステータス | 説明 |
+| ステータス | Description |
 | --- | --- |
 | `RUNNING` | クラスターにはアクティブなコンピューティングリソースがあり、検索またはクエリのリクエストを処理できます。 |
-| `SUSPENDED` | 構成されたアイドルタイムアウト後にゼロにスケールバックされています。サスペンド中はコンピューティングコストが発生しません。 |
+| `SUSPENDED` | 構成したアイドルタイムアウト後に、クラスターがゼロにスケールバックしました。サスペンド中はコンピューティングコストが発生しません。 |
 | `DELETING` | クラスターは削除中であり、使用できません。 |
 
 サスペンドされた Compute クラスターにリクエストが到着すると、Zilliz Cloud はワークロード用のコンピューティングリソースを起動します。構成された `autoSuspend` 期間内にリクエストを受信しないと、クラスターはゼロにスケールバックします。

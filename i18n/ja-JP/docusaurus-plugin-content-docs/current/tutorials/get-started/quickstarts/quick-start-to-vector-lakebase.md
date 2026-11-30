@@ -19,7 +19,7 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# ベクトル Lakebase のクイックスタート
+# Lake-Search のクイックスタート
 
 Zilliz Cloud は ベクトル Lakebase リソースを提供し、類似検索やクエリをオンデマンドで実行できるようにします。次の図に示すように、リクエストがない場合、コンピューティングリソースは自動的に一時停止され、一時停止中のコンピューティングリソースには課金されません。
 
@@ -1340,4 +1340,3 @@ zilliz vector search \
 </Tabs>
 
 その後、データを探索して最も価値の高いサブセットを見つけることができます。次に、ベクトルデータベースに接続し、そのデータベースにデータをインポートして、本番環境で提供できます。
-
