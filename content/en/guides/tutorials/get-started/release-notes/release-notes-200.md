@@ -10,7 +10,7 @@ notebook: FALSE
 description: "The release of Zilliz Cloud sets a new standard in vector database management. It significantly enhances the user experience for beginners, offers more affordable and flexible pricing options, enables seamless team collaboration, and provides flexible schema management. Key features of this update include a serverless cluster, diverse tier plans, organization and collaboration support, RBAC support, partition key, dynamic schema, and JSON type support. Try out this game-changing update today! | Cloud"
 type: origin
 token: BcXMwUYQ3iD7mEkWKFhcU5PUnB5
-sidebar_position: 34
+sidebar_position: 35
 displayed_sidebar: releasesSidebar
 
 ---
@@ -26,9 +26,9 @@ The release of Zilliz Cloud sets a new standard in vector database management. I
 
 This release is compatible with **Milvus 2.1.x**.
 
-## Zilliz Cloud Serverless Vector Database Service Launch\{#zilliz-cloud-serverless-vector-database-service-launch}
+## Zilliz Cloud Serverless Serving Cluster Service Launch\{#zilliz-cloud-serverless-serving-cluster-service-launch}
 
-We are excited to announce the launch of Zilliz Cloud's Serverless Vector Database Service. This new offering provides an even more effortless vector data search experience compared to our dedicated cluster solutions.
+We are excited to announce the launch of Zilliz Cloud's Serverless Serving Cluster Service. This new offering provides an even more effortless vector data search experience compared to our dedicated cluster solutions.
 
 To support early-stage ventures, we are offering two free collections as part of our Serverless Service. Each collection has the capacity to handle 500,000 vectors on a 768-dimensional scale, providing substantial data handling capabilities without the need for extensive infrastructure. Try our innovative new feature and boost your data processing capabilities today. For details, see [Deployment and Plan Comparison](./select-zilliz-cloud-service-plans).
 

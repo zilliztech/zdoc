@@ -41,7 +41,7 @@ On Zilliz Cloud, `external_source` accepts two schemes: `volume://<volume_name>/
 
 - You have obtained an **API key** with sufficient permissions (read/write on the target and read on the source for cross-cluster sources). Username:password tokens are not accepted.
 
-- For a collection from another dedicated cluster, the source is a regular collection (not another external collection) on **a dedicated cluster compatible with Milvus v3.0.x** in the **same project and region** as the target, and the target is a database for Vector Lakebase search accessed through the project endpoint with a query cluster.
+- For a collection from another dedicated cluster, the source is a regular collection (not another external collection) on **a dedicated cluster compatible with Milvus v3.0.x** in the **same project and region** as the target, and the target is a database for Search in Lake-Search accessed through the project endpoint with a query cluster.
 
 - Cross-cluster sources (`milvus://`) are available through SDKs and the RESTful API only in the current release — the console does not support this source type. Note that the `milvus://` scheme is supported only in **AWS regions.**
 
@@ -51,7 +51,7 @@ Create a schema with `external_source` set to the `milvus://` URI of the source 
 
 <Admonition type="info" title="Notes">
 
-In Python, connect to the project endpoint with an API key and `option={"cluster_id": "<query cluster id>"}`, where `<query cluster id>` is the ID of the Vector Lakebase that provides compute for the target database. For details about project endpoints, see [Connect for Vector Lakebase Search](./connect-for-vector-lakebase).
+In Python, connect to the project endpoint with an API key and `option={"cluster_id": "<query cluster id>"}`, where `<query cluster id>` is the ID of the Lake-Search that provides compute for the target database. For details about project endpoints, see [Connect for Search in Lake-Search](./connect-for-lake-search).
 
 </Admonition>
 

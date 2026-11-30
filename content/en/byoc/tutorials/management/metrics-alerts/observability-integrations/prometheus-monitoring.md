@@ -26,7 +26,7 @@ import Procedures from '@site/src/components/Procedures';
 
 By integrating Zilliz Cloud with Prometheus, you can collect and monitor metrics related to your Zilliz Cloud deployment.
 
-Prometheus integration exports Vector Database metrics only. It does not export Vector Lakebase database metrics.
+Prometheus integration exports Serving Cluster metrics only. It does not export Lake-Search database metrics.
 
 ## Configure Prometheus to scrape Zilliz Cloud metrics\{#configure-prometheus-to-scrape-zilliz-cloud-metrics}
 

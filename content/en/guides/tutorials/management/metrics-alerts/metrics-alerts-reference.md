@@ -36,7 +36,7 @@ Organization metrics describe the billing status of a Zilliz Cloud organization 
 
 ## Serving cluster metrics\{#serving-cluster-metrics}
 
-These metrics apply to clusters listed under **Vector Databases** in the console. Cluster-level values cover the entire cluster. Collection-level values cover one collection. The charts available in the console depend on the cluster type.
+These metrics apply to clusters listed under **Serving Clusters** in the console. Cluster-level values cover the entire cluster. Collection-level values cover one collection. The charts available in the console depend on the cluster type.
 
 ### Resources\{#resources}
 

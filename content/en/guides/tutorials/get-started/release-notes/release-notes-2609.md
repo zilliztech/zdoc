@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: O1kHwD3jsioeD1km983cCRx7ndh
-sidebar_position: 3
+sidebar_position: 4
 displayed_sidebar: releasesSidebar
 
 ---
@@ -86,7 +86,7 @@ import Grid from '@site/src/components/Grid';
 
         The web console now organizes project resources by region, which makes multi-region projects easier to work with.
 
-        - **Project-level region selector:** The Clusters, Volumes, Backups, Vector Lakebase, and API Playground pages show one region at a time, and the selection is remembered per project.
+        - **Project-level region selector:** The Clusters, Volumes, Backups, Lake-Search, and API Playground pages show one region at a time, and the selection is remembered per project.
 
         - **Project Settings page:** View project information and all bound regions, and add regions from one place. The redesigned Create Project and Add Region dialogs show the cloud provider and the supported cluster types for each region.
 
@@ -98,7 +98,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Enhancements\{#enhancements}
 
-        - **Resize Vector Lakebase in place** — You can now change the number of query CUs, along with the name, description, and auto-suspend interval, on an existing Vector Lakebase from the console or the Update Vector Lakebase API. For details, refer to [Manage Vector Lakebase](./manage-vector-lakebase).
+        - **Resize Lake-Search in place** — You can now change the number of query CUs, along with the name, description, and auto-suspend interval, on an existing Lake-Search from the console or the Update Lake-Search API. For details, refer to [Manage Lake-Search](./manage-lake-search-clusters).
 
         - **Delete the default project** — The default project can now be deleted like any other project once it holds no clusters or volumes, e.t.c. For details, refer to [Manage Projects](./manage-projects).
 
@@ -108,7 +108,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Project alerts for log forwarding failures** — You can now create project alerts for Audit Log, Access Log, and Slow Log forwarding failures. Zilliz Cloud notifies configured recipients when forwarding fails, helping you identify issues quickly. Audit Log billing is automatically paused and resumes when forwarding recovers. For details, refer to [Manage Project Alerts](./manage-project-alerts)
 
-        - **Vector Lakebase for BYOC** — BYOC projects can now enable Vector Lakebase per Data Plane from the new Vector Lakebase entry under Vector Databases, and use Vector Lakebase, external collections, and project databases inside your own cloud account. For details, refer to [Quick Start to Vector Lakebase Search](/docs/byoc/quick-start-to-on-demand-search), [Vector Lakebase Database](/docs/byoc/on-demand-database), and [Manage External Collections (Console)](/docs/byoc/manage-external-collections-console).
+        - **Lake-Search for BYOC** — BYOC projects can now enable Lake-Search per Data Plane from the new Lake-Search entry under Serving Clusters, and use Lake-Search, external collections, and project databases inside your own cloud account. For details, refer to [Quick Start to Search in Lake-Search](/docs/byoc/quick-start-to-on-demand-search), [Lake-Search Database](/docs/byoc/on-demand-database), and [Manage External Collections (Console)](/docs/byoc/manage-external-collections-console).
 
     </div>
 

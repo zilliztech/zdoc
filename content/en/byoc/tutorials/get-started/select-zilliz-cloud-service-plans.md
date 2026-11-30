@@ -87,7 +87,7 @@ If you choose BYOC, you do not need to further choose the plan. The feature supp
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><a href="./create-vector-lakebase">Vector Lakebase</a></p></td>
+     <td><p><a href="./create-lake-search-cluster">Lake-Search</a></p></td>
      <td><p>❌</p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>

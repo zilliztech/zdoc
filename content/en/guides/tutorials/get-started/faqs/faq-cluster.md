@@ -158,7 +158,7 @@ When your cluster is suspended, you will only be charged for storage, not comput
 
 ### How to obtain a connection endpoint?\{#how-to-obtain-a-connection-endpoint}
 
-You can obtain the endpoints from the Zilliz Cloud web console. For details about which type of endpoints to use, refer to [Connect to Serving Clusters](./connect-to-vector-database) and [Connect for On-Demand Search](./connect-for-vector-lakebase).
+You can obtain the endpoints from the Zilliz Cloud web console. For details about which type of endpoints to use, refer to [Connect to Serving Clusters](./connect-to-serving-cluster) and [Connect for On-Demand Search](./connect-for-lake-search).
 
 ### Can I connect Zilliz Cloud to Attu?\{#can-i-connect-zilliz-cloud-to-attu}
 

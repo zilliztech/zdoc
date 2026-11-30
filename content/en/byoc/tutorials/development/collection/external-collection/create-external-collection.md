@@ -917,7 +917,7 @@ If you use the RESTful API, check the progress of a refresh job with [Describe E
 
 ## Follow-ups\{#follow-ups}
 
-Once you have refreshed the external collection, you can  perform similarity searches and queries in the external collection as you would in any managed collection, except that collections in a database for on-demand computing must be attached to an Lake-Search for searches and queries. For details, refer to [Create On-Demand Cluster](./create-vector-lakebase) and its sibling pages.
+Once you have refreshed the external collection, you can  perform similarity searches and queries in the external collection as you would in any managed collection, except that collections in a database for on-demand computing must be attached to an Lake-Search for searches and queries. For details, refer to [Create On-Demand Cluster](./create-lake-search-cluster) and its sibling pages.
 
 Before conducting DQL operations, such as search, query, get, and hybrid search, you need to create a session to attach the compute resources of an Lake-Search. For details, refer to [On-Demand DQL Operations](./dql-sessions-external-collection).
 

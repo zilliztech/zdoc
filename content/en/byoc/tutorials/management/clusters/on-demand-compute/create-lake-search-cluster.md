@@ -1,7 +1,7 @@
 ---
-title: "Create a Compute Cluster | BYOC"
-slug: /create-vector-lakebase
-sidebar_label: "Create a Compute Cluster"
+title: "Create a Lake-Search Cluster | BYOC"
+slug: /create-lake-search-cluster
+sidebar_label: "Create a Lake-Search Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -132,6 +132,6 @@ The following is an example output.
 
 ## Next steps\{#next-steps}
 
-After the cluster is created, use the cluster ID when connecting to a project endpoint for Search in Lake-Search. For details, see [Connect for Search in Lake-Search](./connect-for-vector-lakebase).
+After the cluster is created, use the cluster ID when connecting to a project endpoint for Search in Lake-Search. For details, see [Connect for Search in Lake-Search](./connect-for-lake-search).
 
-To list, inspect, or drop Lake-Search, see [Manage Lake-Search](./manage-vector-lakebase).
+To list, inspect, or drop Lake-Search, see [Manage Lake-Search](./manage-lake-search-clusters).

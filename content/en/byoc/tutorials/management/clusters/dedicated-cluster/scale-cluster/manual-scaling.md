@@ -28,7 +28,7 @@ Manual scaling lets you resize a Dedicated vector database when you know the tar
 
 Manual scaling is useful for planned changes, such as production launches, load tests, migration windows, predictable traffic increases, or one-time cost optimization after traffic drops.
 
-Note that manual scaling applies to vector databases only. Vector Lakebase scale automatically when requests arrive and scale back to zero when idle.
+Note that manual scaling applies to vector databases only. Lake-Search scale automatically when requests arrive and scale back to zero when idle.
 
 <Admonition type="info" title="Note">
 

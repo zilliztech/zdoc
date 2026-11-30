@@ -1,13 +1,13 @@
 ---
-title: "Databases in Vector Lakebase | Cloud"
-slug: /vector-lakebase-database
-sidebar_label: "Databases in Vector Lakebase"
+title: "Databases in Lake-Search | BYOC"
+slug: /lake-search-database
+sidebar_label: "Databases in Lake-Search"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "A database for Vector Lakebase search is a project-level database managed by Zilliz Cloud. It is not tied to a vector database. Use this page to create, view, and drop databases through a project endpoint. | Cloud"
+description: "A database for Search in Lake-Search is a project-level database managed by Zilliz Cloud. It is not tied to a vector database. Use this page to create, view, and drop databases through a project endpoint. | BYOC"
 type: origin
 token: KTWtw4V6SiTpDMkeGMQc8lChn8b
 sidebar_position: 3
@@ -28,11 +28,11 @@ This feature is available only with the Enterprise plan or higher.
 
 </FeatureNote>
 
-A database for Vector Lakebase search is a project-level database managed by Zilliz Cloud. It is not tied to a vector database. Use this page to create, view, and drop databases through a project endpoint.
+A database for Search in Lake-Search is a project-level database managed by Zilliz Cloud. It is not tied to a vector database. Use this page to create, view, and drop databases through a project endpoint.
 
 <Admonition type="info" title="Notes">
 
-This page is for project-level databases used by Vector Lakebase search. For databases hosted by vector databases, see [Database in Vector Databases](./database). For a comparison of database models, see [Database Explained](./database-concept).
+This page is for project-level databases used by Search in Lake-Search. For databases hosted by vector databases, see [Database in Serving Clusters](./database). For a comparison of database models, see [Database Explained](./database-concept).
 
 </Admonition>
 
@@ -46,7 +46,7 @@ Ensure that:
 
 - You have an API key with access to the project.
 
-You can create up to 100 databases for Vector Lakebase search in each project.
+You can create up to 100 databases for Search in Lake-Search in each project.
 
 ## Supported operations\{#supported-operations}
 
@@ -59,11 +59,11 @@ You can create up to 100 databases for Vector Lakebase search in each project.
 | Import | Yes |
 | Insert/upsert/delete | No |
 
-All collections, including managed collections and external collections, in an vector lakebase database do not support dropping indexes.
+All collections, including managed collections and external collections, in an Lake-Search database do not support dropping indexes.
 
 ## Create database\{#create-database}
 
-This database is a project-level resource shared by the Compute Clusters in the project.
+This database is a project-level resource shared by the Lake-Search clusters in the project.
 
 ```bash
 curl --request POST \
@@ -81,7 +81,7 @@ You can also create a database from the Zilliz Cloud console:
 
 1. Navigate to your project.
 
-1. Click **Vector Lakebase**.
+1. Click **Lake-Search**.
 
 1. Click **Databases**.
 
@@ -103,7 +103,7 @@ curl --request POST \
   --data '{}'
 ```
 
-To view databases in the Zilliz Cloud console, navigate to your project, click **Vector Lakebase**, and then click **Databases**.
+To view databases in the Zilliz Cloud console, navigate to your project, click **Lake-Search**, and then click **Databases**.
 
 ## Drop database\{#drop-database}
 
@@ -125,11 +125,11 @@ curl --request POST \
   }'
 ```
 
-To drop a database from the Zilliz Cloud console, navigate to your project, click **Vector Lakebase**, click **Databases**, and drop the target database.
+To drop a database from the Zilliz Cloud console, navigate to your project, click **Lake-Search**, click **Databases**, and drop the target database.
 
 ## Next steps\{#next-steps}
 
 - [Database Explained](./database-concept)
 
-- [Database in Vector Databases](./database)
+- [Database in Serving Clusters](./database)
 

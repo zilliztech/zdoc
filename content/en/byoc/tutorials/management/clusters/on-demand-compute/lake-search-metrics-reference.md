@@ -1,7 +1,7 @@
 ---
-title: "Vector Lakebase Metrics Reference | Cloud"
-slug: /vector-lakebase-metrics-reference
-sidebar_label: "Metrics Reference"
+title: "Lake-Search Metrics Reference | BYOC"
+slug: /lake-search-metrics-reference
+sidebar_label: "Lake-Search Metrics Reference"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -10,7 +10,7 @@ notebook: FALSE
 channel: next
 sidebar_custom_props:
   channel: next
-description: "This page describes metrics for Lake-Search databases and Lake-Search clusters. Use these metrics to monitor collection activity, compute readiness, request performance, and resource activity. | Cloud"
+description: "This page describes metrics for Lake-Search databases and Lake-Search clusters. Use these metrics to monitor collection activity, compute readiness, request performance, and resource activity. | BYOC"
 type: origin
 token: Yvpwwtoywix0B6k3phVc5pQ0nSf
 sidebar_position: 6
@@ -52,7 +52,7 @@ Review: Existing online wording describes read latency as client-to-server-to-cl
 
 ## Lake-Search metrics\{#lake-search-metrics}
 
-These metrics describe compute activation, request performance, outcomes, and CU activity for an individual Lake-Search cluster. They are distinct from the collection-level metrics available for Lake-Search databases. For instructions on inspecting requests and runs, see [Monitor On-Demand Clusters](./monitor-vector-lakebase).
+These metrics describe compute activation, request performance, outcomes, and CU activity for an individual Lake-Search cluster. They are distinct from the collection-level metrics available for Lake-Search databases. For instructions on inspecting requests and runs, see [Monitor On-Demand Clusters](./monitor-lake-search-clusters).
 
 Duration percentiles are estimated from histograms. Use the associated sample count to assess how much data is represented. Do not add, subtract, or average percentiles from different distributions. A missing value means the measurement is unavailable; it is not necessarily zero.
 

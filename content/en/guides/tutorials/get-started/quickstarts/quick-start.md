@@ -1,7 +1,7 @@
 ---
-title: "Quickstart to Vector Database | Cloud"
+title: "Quickstart to Serving Cluster | Cloud"
 slug: /quick-start
-sidebar_label: "Quickstart to Vector Database"
+sidebar_label: "Quickstart to Serving Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE

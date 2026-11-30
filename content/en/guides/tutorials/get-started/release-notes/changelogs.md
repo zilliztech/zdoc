@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Last updated Nov 11, 2026 | Cloud"
+description: "Last updated Nov 30, 2026 | Cloud"
 type: origin
 token: MUL3wkn7Yi3YoFkYk59csf8bnNc
 sidebar_position: 1
@@ -22,7 +22,7 @@ import Grid from '@site/src/components/Grid';
 
 # Changelogs
 
-Last updated: Nov 11, 2026
+Last updated: Nov 30, 2026
 
 <Grid columnSize="2" widthRatios="25,74">
 
@@ -34,13 +34,39 @@ Last updated: Nov 11, 2026
 
     <div>
 
-        - More vector lakebase features are on the way.
+        - More Lake-Search features are on the way.
 
     </div>
 
 </Grid>
 
 ## 2026\{#2026}
+
+<Grid columnSize="2" widthRatios="25,74">
+
+    <div>
+
+        **[Nov 30, 2026](./release-notes-2611#lake-search-ga)**
+
+    </div>
+
+    <div>
+
+        - Lake-search becomes generally available (GA).
+
+            - **External collections.** Build indexes and search Parquet, Lance, and Iceberg datasets in place. Refresh an external collection to reflect changes in the source data. 
+
+                For details, refer to [Create an External Collection](/docs/create-external-collection).
+
+            - **Lake-search clusters.** Explore datasets with vector searches and queries. Clusters start automatically when requests arrive and scale to zero after a configurable idle period. 
+
+                For details, refer to the [Lake-search cluster guide](/docs/on-demand-cluster).
+
+            For supported regions, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions).
+
+    </div>
+
+</Grid>
 
 <Grid columnSize="2" widthRatios="25,74">
 
@@ -98,7 +124,7 @@ Last updated: Nov 11, 2026
 
         - 🔑 SSO enforcement can now [exempt Organization Owners](./enforce-sso-in-your-organization), and [Ping Identity (PingOne)](./single-sign-on-with-ping-one) joins the SSO options via SAML 2.0.
 
-        - ⏱️ [Keep-warm schedules for Vector Lakebase](./manage-vector-lakebase) hold weekly running windows, managed in the console or through the `keepWarm` API object.
+        - ⏱️ [Keep-warm schedules for Lake-Search](./manage-lake-search-clusters) hold weekly running windows, managed in the console or through the `keepWarm` API object.
 
         - 📦 [Migrating from Milvus](./via-endpoint) can now skip index creation per collection and build the indexes later.
 
@@ -204,9 +230,9 @@ Last updated: Nov 11, 2026
 
         - 💾 [Storage integration](/docs/byoc/integrate-with-aws-s3) and [external volumes](/docs/byoc/external-volume) become available for BYOC projects.
 
-        - 📈 [Collection-level metrics](./metrics-alerts-reference) go online for Vector Lakebase.
+        - 📈 [Collection-level metrics](./metrics-alerts-reference) go online for Lake-Search.
 
-        - 💳 Vector Lakebase and external volumes now incur charges. For the breakdown, see [Vector Lakebase Cost](./vector-lakebase-cost) and [Storage Request Cost](./storage-request-cost).
+        - 💳 Lake-Search and external volumes now incur charges. For the breakdown, see [Lake-Search Cost](./lake-search-cost) and [Storage Request Cost](./storage-request-cost).
 
         - 💻 [Programmable storage integrations](/reference/restful/storage-integration-operations-v2) are available through RESTful APIs.
 
@@ -304,13 +330,13 @@ Last updated: Nov 11, 2026
 
     <div>
 
-        - 🏠 Zilliz Cloud evolves from a vector database product into a Vector Lakebase platform with the following highlighted features:
+        - 🏠 Zilliz Cloud evolves from a vector database product into a Lake-Search platform with the following highlighted features:
 
-            - [Vector Lakebase search](./quick-start-to-vector-lakebase)
+            - [Search in Lake-Search](./quick-start-to-lake-search)
 
             - [External data lake search](./quick-start-to-external-data-lake-search)
 
-        - 🐦 Milvus v3.0.x enters Private Review for Vector Lakebase in Zilliz Cloud with the following features:
+        - 🐦 Milvus v3.0.x enters Private Review for Lake-Search in Zilliz Cloud with the following features:
 
             - [External collections and backfill](./create-external-collection)
 

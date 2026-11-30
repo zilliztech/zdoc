@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: CUuywySLVil4MKkmYZecUl9snLg
-sidebar_position: 4
+sidebar_position: 5
 displayed_sidebar: releasesSidebar
 
 ---
@@ -36,7 +36,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Hugging Face embedding models** — Hugging Face is now available as a model provider via Bring Your Own Key integration. For details, refer to [Hugging Face](./hugging-face).
 
-        - **Vector Lakebase usage for BYOC**: BYOC organizations can now continue scaling beyond their committed vCPU capacity by enabling on-demand usage. Usage beyond the commitment is metered in vCPU-minutes and reflected in the Usage and invoice pages. For details, refer to [Understand BYOC Billing](/docs/byoc/understand-byoc-billing).
+        - **Lake-Search usage for BYOC**: BYOC organizations can now continue scaling beyond their committed vCPU capacity by enabling on-demand usage. Usage beyond the commitment is metered in vCPU-minutes and reflected in the Usage and invoice pages. For details, refer to [Understand BYOC Billing](/docs/byoc/understand-byoc-billing).
 
     </div>
 
@@ -66,17 +66,17 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [API Keys](/docs/byoc/manage-api-keys).
 
-        ## Collection-level metrics for Vector Lakebase\{#collection-level-metrics-for-vector-lakebase}
+        ## Collection-level metrics for Lake-Search\{#collection-level-metrics-for-lake-search}
 
-        Vector Lakebase now expose collection-level performance metrics, including latency and QPS in the web console, so you can isolate workload behavior and troubleshoot individual collections more precisely.
+        Lake-Search now expose collection-level performance metrics, including latency and QPS in the web console, so you can isolate workload behavior and troubleshoot individual collections more precisely.
 
         For details, refer to [Metrics Reference](./metrics-alerts-reference).
 
-        ## Storage and storage-request billing for Vector Lakebase databases and paid volumes\{#storage-and-storage-request-billing-for-vector-lakebase-databases-and-paid-volumes}
+        ## Storage and storage-request billing for Lake-Search databases and paid volumes\{#storage-and-storage-request-billing-for-lake-search-databases-and-paid-volumes}
 
-        Vector Lakebase now meters and bills storage capacity for Vector Lakebase databases on AWS. Storage requests are billed for both Vector Lakebase databases and paid volumes, giving you a clearer view of the storage resources and operations that contribute to your costs.
+        Lake-Search now meters and bills storage capacity for Lake-Search databases on AWS. Storage requests are billed for both Lake-Search databases and paid volumes, giving you a clearer view of the storage resources and operations that contribute to your costs.
 
-        For details, refer to [Vector Lakebase Cost](./vector-lakebase-cost) and [Storage Request Cost](./storage-request-cost).
+        For details, refer to [Lake-Search Cost](./lake-search-cost) and [Storage Request Cost](./storage-request-cost).
 
         ## Manage storage integrations through RESTful APIs\{#manage-storage-integrations-through-restful-apis}
 
@@ -102,11 +102,11 @@ import Grid from '@site/src/components/Grid';
 
         - **Global Cluster:** The global cluster supports both RESTful APIs and Terraform for your automation workflows.
 
-        - **Expanded Azure availability for Vector Lakebase Search:** Vector Lakebase Search with managed collections is now available in Azure East US. For details, refer to [Cloud Providers & Regions](./cloud-providers-and-regions) and [Vector Lakebase](/docs/on-demand-cluster).
+        - **Expanded Azure availability for Search in Lake-Search:** Search in Lake-Search with managed collections is now available in Azure East US. For details, refer to [Cloud Providers & Regions](./cloud-providers-and-regions) and [Lake-Search](/docs/on-demand-cluster).
 
         - **Higher scale limits:** The maximum replica count is now 100, and the Dedicated Query CU limit is now 2,048. For details, refer to [Zilliz Cloud Limits](./limits).
 
-        - **Customize auto-suspend for Vector Lakebase:** You can now update an Vector Lakebase's auto-suspend interval after the cluster is created. This gives you more control over the balance between query readiness and idle compute cost as workload patterns change. For details, refer to [Vector Lakebase](/docs/on-demand-cluster).
+        - **Customize auto-suspend for Lake-Search:** You can now update an Lake-Search's auto-suspend interval after the cluster is created. This gives you more control over the balance between query readiness and idle compute cost as workload patterns change. For details, refer to [Lake-Search](/docs/on-demand-cluster).
 
         - **Improved feature guidance:** New in-product guidance makes it easier to discover and configure CMEK, Global Cluster, and Cross-Region Backup.
 
@@ -136,7 +136,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Enhancements\{#enhancements}
 
-        - **Expanded region availability for Vector Lakebase** — Vector Lakebase are now available in all AWS regions, aligned with Serving Dedicated supported regions.
+        - **Expanded region availability for Lake-Search** — Lake-Search are now available in all AWS regions, aligned with Serving Dedicated supported regions.
 
     </div>
 

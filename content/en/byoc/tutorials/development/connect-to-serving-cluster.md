@@ -1,7 +1,7 @@
 ---
-title: "Connect to Vector Databases | BYOC"
-slug: /connect-to-vector-database
-sidebar_label: "Connect to Vector Databases"
+title: "Connect to Serving Clusters | BYOC"
+slug: /connect-to-serving-cluster
+sidebar_label: "Connect to Serving Clusters"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE

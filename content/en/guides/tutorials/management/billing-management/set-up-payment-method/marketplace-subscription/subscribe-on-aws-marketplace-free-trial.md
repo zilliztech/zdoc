@@ -44,7 +44,7 @@ Visit [AWS Marketplace](https://aws.amazon.com/marketplace) and start subscribin
 
 <Procedures>
 
-1. Search for **Zilliz Cloud** in the search box, then click **Milvus Vector Database, Zilliz Cloud (Pay-as-you-go)**.
+1. Search for **Zilliz Cloud** in the search box, then click **Milvus Serving Cluster, Zilliz Cloud (Pay-as-you-go)**.
 
     Or you can directly visit [this page](https://aws.amazon.com/marketplace/pp/prodview-iqbidum7feuio?trk=8d276e92-b310-40ce-908f-23a198ca7ffc&sc_channel=el&source=zilliz). 
 

@@ -1,13 +1,13 @@
 ---
-title: "Vector Lakebase Cost | Cloud"
-slug: /vector-lakebase-cost
-sidebar_label: "Vector Lakebase Cost"
+title: "Lake-Search Cost | Cloud"
+slug: /lake-search-cost
+sidebar_label: "Lake-Search Cost"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Vector Lakebase in Zilliz Cloud follows a usage-based billing model. You are charged for query compute and index-building compute consumed by your workloads. | Cloud"
+description: "Lake-Search in Zilliz Cloud follows a usage-based billing model. You are charged for query compute and index-building compute consumed by your workloads. | Cloud"
 type: origin
 token: O1qjwpv0Ri9afmkSUwWcU2aTn5f
 sidebar_position: 1
@@ -20,9 +20,9 @@ import Admonition from '@theme/Admonition';
 
 # Lake-Search Cost
 
-Vector Lakebase in Zilliz Cloud follows a usage-based billing model. You are charged for query compute and index-building compute consumed by your workloads.
+Lake-Search in Zilliz Cloud follows a usage-based billing model. You are charged for query compute and index-building compute consumed by your workloads.
 
-The total Vector Lakebase cost is the sum of the following components:
+The total Lake-Search cost is the sum of the following components:
 
 - Query CU cost
 
@@ -30,7 +30,7 @@ The total Vector Lakebase cost is the sum of the following components:
 
 ## Query CU cost\{#query-cu-cost}
 
-Query CU cost measures the compute resources consumed by your Compute Cluster.
+Query CU cost measures the compute resources consumed by your Lake-Search cluster.
 
 ### Cost calculation\{#cost-calculation}
 
@@ -40,19 +40,19 @@ Query CU Cost = Query CU Unit Price × Number of Query CU × Active Runtime
 
 - **Query CU Unit Price**: Determined by your cloud region and project plan. For detailed rates, refer to [Zilliz Cloud Pricing Guide](https://zilliz.com/pricing/pricing-guide).
 
-- **Number of Query CU**: The number of query CUs configured for the Compute Cluster.
+- **Number of Query CU**: The number of query CUs configured for the Lake-Search cluster.
 
-- **Active Runtime**: The billable runtime when the compute resources of a Compute Cluster is used.
+- **Active Runtime**: The billable runtime when the compute resources of a Lake-Search cluster is used.
 
-    - Billing starts when the Vector Lakebase is in the **Running** status.
+    - Billing starts when the Lake-Search is in the **Running** status.
 
-    - Billing stops when the Vector Lakebase is auto-suspended (in the **Suspending** or **Suspended** status) due to inactivity.
+    - Billing stops when the Lake-Search is auto-suspended (in the **Suspending** or **Suspended** status) due to inactivity.
 
     - The minimum billing unit is **1 minute**. Any usage shorter than 1 minute is billed as 1 minute.
 
 ## Indexing CU cost\{#indexing-cu-cost}
 
-Indexing CU cost measures compute resources consumed when you build indexes for data in both [managed](./manage-collections-sdks) and [external collections](./create-external-collection) in Vector Lakebase.
+Indexing CU cost measures compute resources consumed when you build indexes for data in both [managed](./manage-collections-sdks) and [external collections](./create-external-collection) in Lake-Search.
 
 ### Sources of indexing CU cost\{#sources-of-indexing-cu-cost}
 
@@ -82,7 +82,7 @@ On the [Usage](./analyze-cost) and [Invoice](./view-invoice) pages, indexing CU 
 
 ## Example\{#example}
 
-Suppose your Vector Lakebase usage is as follows:
+Suppose your Lake-Search usage is as follows:
 
 - **Region**: AWS us-west-2
 
@@ -90,7 +90,7 @@ Suppose your Vector Lakebase usage is as follows:
 
 - **Query CU Quantity**: 8 CU
 
-- **Vector Lakebase Runtime**: 30 minutes
+- **Lake-Search Runtime**: 30 minutes
 
 - **Indexing Usage**: 120 CU-minutes
 
@@ -106,5 +106,5 @@ Then:
 
 `Indexing CU Cost = (120 ÷ 60) x $0.41 = $0.82`
 
-`Total Vector Lakebase Cost = $1.64 + $0.82 = $2.46`
+`Total Lake-Search Cost = $1.64 + $0.82 = $2.46`
 

@@ -24,19 +24,19 @@ module.exports = [
           {
             "type": "doc",
             "id": "tutorials/get-started/quickstarts/quick-start",
-            "label": "Quickstart to Vector Database",
+            "label": "Quickstart to Serving Cluster",
             "key": "doc:tutorials/get-started/quickstarts/quick-start"
           },
           {
             "type": "doc",
-            "id": "tutorials/get-started/quickstarts/quick-start-to-vector-lakebase",
-            "label": "Quickstart to Vector Lakebase",
-            "key": "doc:tutorials/get-started/quickstarts/quick-start-to-vector-lakebase"
+            "id": "tutorials/get-started/quickstarts/quick-start-to-lake-search",
+            "label": "Quickstart to Lake-Search (Managed Collection)",
+            "key": "doc:tutorials/get-started/quickstarts/quick-start-to-lake-search"
           },
           {
             "type": "doc",
             "id": "tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search",
-            "label": "Quickstart to External Data Lake Search",
+            "label": "Quickstart to Lake-Search (External Collection)",
             "key": "doc:tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search"
           }
         ]
@@ -166,6 +166,12 @@ module.exports = [
             "id": "tutorials/get-started/release-notes/changelogs",
             "label": "Changelogs",
             "key": "doc:tutorials/get-started/release-notes/changelogs"
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/get-started/release-notes/release-notes-2611",
+            "label": "Nov, 2026",
+            "key": "doc:tutorials/get-started/release-notes/release-notes-2611"
           },
           {
             "type": "doc",
@@ -412,15 +418,15 @@ module.exports = [
     "items": [
       {
         "type": "doc",
-        "id": "tutorials/development/connect-to-vector-database",
-        "label": "Connect to Vector Databases",
-        "key": "doc:tutorials/development/connect-to-vector-database"
+        "id": "tutorials/development/connect-to-serving-cluster",
+        "label": "Connect to Serving Clusters",
+        "key": "doc:tutorials/development/connect-to-serving-cluster"
       },
       {
         "type": "doc",
-        "id": "tutorials/development/connect-for-vector-lakebase",
-        "label": "Connect for Vector Lakebase",
-        "key": "doc:tutorials/development/connect-for-vector-lakebase"
+        "id": "tutorials/development/connect-for-lake-search",
+        "label": "Connect for Lake-Search",
+        "key": "doc:tutorials/development/connect-for-lake-search"
       },
       {
         "type": "category",
@@ -678,9 +684,9 @@ module.exports = [
           },
           {
             "type": "doc",
-            "id": "tutorials/development/database/vector-lakebase-database",
-            "label": "Databases in Vector Lakebase",
-            "key": "doc:tutorials/development/database/vector-lakebase-database"
+            "id": "tutorials/development/database/lake-search-database",
+            "label": "Databases in Lake-Search",
+            "key": "doc:tutorials/development/database/lake-search-database"
           }
         ]
       },
@@ -1808,7 +1814,7 @@ module.exports = [
               {
                 "type": "link",
                 "href": "/docs/database",
-                "label": "Databases in Vector Database",
+                "label": "Database in Serving Clusters",
                 "key": "ref:tutorials/management/clusters/dedicated-cluster/database"
               }
             ]
@@ -1864,56 +1870,56 @@ module.exports = [
           },
           {
             "type": "category",
-            "label": "Vector Lakebase",
+            "label": "Lake-Search",
             "key": "category:tutorials/management/clusters/on-demand-compute",
             "items": [
               {
                 "type": "doc",
-                "id": "tutorials/management/clusters/on-demand-compute/create-vector-lakebase",
-                "label": "Create a Compute Cluster",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/create-vector-lakebase"
+                "id": "tutorials/management/clusters/on-demand-compute/create-lake-search-cluster",
+                "label": "Create a Lake-Search Cluster",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/create-lake-search-cluster"
               },
               {
                 "type": "link",
-                "href": "/docs/connect-for-vector-lakebase",
-                "label": "Connect for Vector Lakebase",
-                "key": "ref:tutorials/management/clusters/on-demand-compute/connect-for-vector-lakebase"
+                "href": "/docs/connect-for-lake-search",
+                "label": "Connect for Lake-Search",
+                "key": "ref:tutorials/management/clusters/on-demand-compute/connect-for-lake-search"
               },
               {
                 "type": "doc",
-                "id": "tutorials/management/clusters/on-demand-compute/manage-vector-lakebase",
-                "label": "Manage Compute Clusters",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/manage-vector-lakebase"
+                "id": "tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters",
+                "label": "Manage Lake-Search Clusters",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters"
               },
               {
                 "type": "link",
-                "href": "/docs/vector-lakebase-database",
-                "label": "Databases in Vector Lakebase",
-                "key": "ref:tutorials/management/clusters/on-demand-compute/vector-lakebase-database"
+                "href": "/docs/lake-search-database",
+                "label": "Databases in Lake-Search",
+                "key": "ref:tutorials/management/clusters/on-demand-compute/lake-search-database"
               },
               {
                 "type": "doc",
-                "id": "tutorials/management/clusters/on-demand-compute/monitor-vector-lakebase",
-                "label": "Monitor Compute Clusters",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/monitor-vector-lakebase",
+                "id": "tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters",
+                "label": "Monitor Lake-Search Clusters",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters",
                 "customProps": {
                   "channel": "next"
                 }
               },
               {
                 "type": "doc",
-                "id": "tutorials/management/clusters/on-demand-compute/vector-lakebase-metrics-reference",
-                "label": "Metrics Reference",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/vector-lakebase-metrics-reference",
+                "id": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
+                "label": "Lake-Search Metrics Reference",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
                 "customProps": {
                   "channel": "next"
                 }
               },
               {
                 "type": "doc",
-                "id": "tutorials/management/clusters/on-demand-compute/understand-vector-lakebase-usage",
-                "label": "Understand Usage",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/understand-vector-lakebase-usage",
+                "id": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
+                "label": "Understand Lake-Search Usage",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
                 "customProps": {
                   "channel": "next"
                 }
@@ -2698,9 +2704,9 @@ module.exports = [
             "items": [
               {
                 "type": "doc",
-                "id": "tutorials/management/cost-management/understand-cost/vector-lakebase-cost",
-                "label": "Vector Lakebase Cost",
-                "key": "doc:tutorials/management/cost-management/understand-cost/vector-lakebase-cost"
+                "id": "tutorials/management/cost-management/understand-cost/lake-search-cost",
+                "label": "Lake-Search Cost",
+                "key": "doc:tutorials/management/cost-management/understand-cost/lake-search-cost"
               },
               {
                 "type": "doc",
@@ -2954,9 +2960,9 @@ module.exports = [
               },
               {
                 "type": "doc",
-                "id": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/vector-lakebase-search",
-                "label": "Vector Lakebase Search",
-                "key": "doc:tutorials/tools/agents-and-prompts/zilliz-ai-prompts/vector-lakebase-search"
+                "id": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search",
+                "label": "Search in Lake-Search",
+                "key": "doc:tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search"
               },
               {
                 "type": "doc",

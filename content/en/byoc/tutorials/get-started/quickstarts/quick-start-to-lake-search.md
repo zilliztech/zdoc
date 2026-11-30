@@ -1,13 +1,13 @@
 ---
-title: "Quickstart to Vector Lakebase | Cloud"
-slug: /quick-start-to-vector-lakebase
-sidebar_label: "Quickstart to Vector Lakebase"
+title: "Quickstart to Lake-Search (Managed Collection) | BYOC"
+slug: /quick-start-to-lake-search
+sidebar_label: "Quickstart to Lake-Search (Managed Collection)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud provides Vector Lakebase resources, allowing you to run similarity searches and queries on demand. As shown in the figure below, compute resources automatically suspend when no requests arrive, and suspended compute resources do not incur charges. | Cloud"
+description: "Zilliz Cloud provides Lake-Search resources, allowing you to run similarity searches and queries on demand. As shown in the figure below, compute resources automatically suspend when no requests arrive, and suspended compute resources do not incur charges. | BYOC"
 type: origin
 token: GQN0wDCrni4n36kyeVQcF41Lned
 sidebar_position: 3
@@ -19,21 +19,21 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Quickstart to Lake-Search
+# Quickstart to Lake-Search (Managed Collection)
 
-Zilliz Cloud provides Vector Lakebase resources, allowing you to run similarity searches and queries on demand. As shown in the figure below, compute resources automatically suspend when no requests arrive, and suspended compute resources do not incur charges.
+Zilliz Cloud provides Lake-Search resources, allowing you to run similarity searches and queries on demand. As shown in the figure below, compute resources automatically suspend when no requests arrive, and suspended compute resources do not incur charges.
 
 ![ZhWHbgOD0o56IpxbQ32ctGaInBe](https://zdoc-images.s3.us-west-2.amazonaws.com/zhwhbgod0o56ipxbq32ctgainbe.png "ZhWHbgOD0o56IpxbQ32ctGaInBe")
 
 ## Step 1: Connect to a project endpoint.\{#step-1-connect-to-a-project-endpoint}
 
-Before working on a database, connect to the project endpoint. You can obtain the project endpoint on the quickstart page after enabling Vector Lakebase on the Zilliz Cloud console.
+Before working on a database, connect to the project endpoint. You can obtain the project endpoint on the quickstart page after enabling Lake-Search on the Zilliz Cloud console.
 
 <Admonition type="info" title="Notes">
 
 - Managed collection operations require an **API key** for authentication. This flow does not support `username:password` authentication.
 
-- Managed collections in databases for Vector Lakebase do not require load operations.
+- Managed collections in databases for Lake-Search do not require load operations.
 
 </Admonition>
 
@@ -1109,9 +1109,9 @@ zilliz import status \
 </TabItem>
 </Tabs>
 
-## Step 6: Create a Compute Cluster\{#step-6-create-a-compute-cluster}
+## Step 6: Create a Lake-Search Cluster\{#step-6-create-a-lake-search-cluster}
 
-Once your collection is ready, you need to attach it to a Compute Cluster for on-demand searches. The following command creates a cluster and returns its ID.
+Once your collection is ready, you need to attach it to a Lake-Search cluster for on-demand searches. The following command creates a cluster and returns its ID.
 
 ```bash
 export CONTROL_PLANE_ENDPOINT="https://api.cloud.zilliz.com"
@@ -1135,7 +1135,7 @@ By default, the cluster automatically suspends for 60 seconds after the last req
 
 ## Step 7: Conduct searches.\{#step-7-conduct-searches}
 
-When you need to conduct searches, queries, or hybrid searches, you can attach to the Compute Cluster created in the previous step through a session.
+When you need to conduct searches, queries, or hybrid searches, you can attach to the Lake-Search cluster created in the previous step through a session.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>

@@ -1,7 +1,7 @@
 ---
-title: "Monitor Compute Clusters | BYOC"
-slug: /monitor-vector-lakebase
-sidebar_label: "Monitor Compute Clusters"
+title: "Monitor Lake-Search Clusters | BYOC"
+slug: /monitor-lake-search-clusters
+sidebar_label: "Monitor Lake-Search Clusters"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -10,7 +10,7 @@ notebook: FALSE
 channel: next
 sidebar_custom_props:
   channel: next
-description: "Use the Zilliz Cloud console to monitor a Compute Cluster's activity, investigate individual requests, and review the requests associated with a compute run. These views help you distinguish the time spent preparing resources from the time spent processing a request. | BYOC"
+description: "Use the Zilliz Cloud console to monitor a Lake-Search cluster's activity, investigate individual requests, and review the requests associated with a compute run. These views help you distinguish the time spent preparing resources from the time spent processing a request. | BYOC"
 type: origin
 token: NcIMw9y7Wi8O6BkRc7HcBbbrnPg
 sidebar_position: 5
@@ -25,7 +25,7 @@ import Procedures from '@site/src/components/Procedures';
 
 # Monitor Lake-Search Clusters
 
-Use the Zilliz Cloud console to monitor a Compute Cluster's activity, investigate individual requests, and review the requests associated with a compute run. These views help you distinguish the time spent preparing resources from the time spent processing a request.
+Use the Zilliz Cloud console to monitor a Lake-Search cluster's activity, investigate individual requests, and review the requests associated with a compute run. These views help you distinguish the time spent preparing resources from the time spent processing a request.
 
 ## View cluster activity\{#view-cluster-activity}
 
@@ -33,9 +33,9 @@ Use the Zilliz Cloud console to monitor a Compute Cluster's activity, investigat
 
 <Procedures>
 
-1. In the Zilliz Cloud console, open the project containing your Vector Lakebase.
+1. In the Zilliz Cloud console, open the project containing your Lake-Search.
 
-1. Go to **Vector Lakebase > Compute** and select the cluster you want to inspect.
+1. Go to **Lake-Search > Clusters** and select the cluster you want to inspect.
 
 1. Select a time range and review the cluster activity charts and summaries.
 
@@ -99,7 +99,7 @@ A run groups the requests associated with one compute activation. It starts when
 
 A request is associated with the first run it actually enters or waits for. An internal retry that reaches another run is marked as a cross-run retry and is not counted again in the original request's run statistics. A request without a reliable run association is not included in a run's request count. A run created by prewarming can have no associated requests.
 
-Run counts reflect recorded, associated requests. They are not billing figures. A billing session ID identifies a billing interval and is different from a run ID. For billing details, see [Vector Lakebase Cost](/docs/on-demand-compute-cost).
+Run counts reflect recorded, associated requests. They are not billing figures. A billing session ID identifies a billing interval and is different from a run ID. For billing details, see [Lake-Search Cost](/docs/on-demand-compute-cost).
 
 ## Interpret readiness and missing data\{#interpret-readiness-and-missing-data}
 

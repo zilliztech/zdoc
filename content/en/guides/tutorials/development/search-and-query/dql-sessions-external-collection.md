@@ -1,5 +1,5 @@
 ---
-title: "Vector Lakebase DQL Operations | Cloud"
+title: "Lake-Search DQL Operations | Cloud"
 slug: /dql-sessions-external-collection
 sidebar_label: "DQL sessions"
 beta: FALSE
@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "DQL operations in collections for on-demand computing, such as search, query, get, and hybrid search, require attaching compute resources from a Compute Cluster. Zilliz Cloud allows you to create a session to meet your Vector Lakebase needs. | Cloud"
+description: "DQL operations in collections for on-demand computing, such as search, query, get, and hybrid search, require attaching compute resources from a Lake-Search cluster. Zilliz Cloud allows you to create a session to meet your Lake-Search needs. | Cloud"
 type: origin
 token: BcjLwmXTni1fiMkkyx9ct5iWngc
 sidebar_position: 2
@@ -21,13 +21,13 @@ import TabItem from '@theme/TabItem';
 
 # Lake-Search DQL Operations
 
-DQL operations in collections for on-demand computing, such as search, query, get, and hybrid search, require attaching compute resources from a Compute Cluster. Zilliz Cloud allows you to create a session to meet your Vector Lakebase needs.
+DQL operations in collections for on-demand computing, such as search, query, get, and hybrid search, require attaching compute resources from a Lake-Search cluster. Zilliz Cloud allows you to create a session to meet your Lake-Search needs.
 
 This article assumes that you have created a collection in a database using the project endpoint. For details, refer to [Create an External Collection](./create-external-collection).
 
 ## Connect to a project endpoint\{#connect-to-a-project-endpoint}
 
-A project endpoint is designed to provide your access to Vector Lakebase resources. You can use it to manage Vector Lakebase and databases, as well as manipulate data stored in collections.
+A project endpoint is designed to provide your access to Lake-Search resources. You can use it to manage Lake-Search and databases, as well as manipulate data stored in collections.
 
 The following code example assumes that you have an external collection named `my_collection` in the default database. And you should always use a valid API key with sufficient permissions to set up the connection.
 
@@ -163,9 +163,9 @@ curl --request POST \
 
 ## Create a session\{#create-a-session}
 
-Once you set up a connection to the project endpoint, create a session to attach the compute resource from a specified Vector Lakebase.
+Once you set up a connection to the project endpoint, create a session to attach the compute resource from a specified Lake-Search.
 
-The following example assumes that you have already created a Compute Cluster, whose ID is `inxx-xxxxxxxxxxxxxxxxx`.
+The following example assumes that you have already created a Lake-Search cluster, whose ID is `inxx-xxxxxxxxxxxxxxxxx`.
 
 <Admonition type="info" title="Notes">
 

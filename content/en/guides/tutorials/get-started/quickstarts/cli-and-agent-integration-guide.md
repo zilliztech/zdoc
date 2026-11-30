@@ -157,7 +157,7 @@ Use these tools when you need to:
 
 - Write automated operations scripts for repeatable workflows.
 
-- Enable your agent to call Vector Database or Vector Lakebase services automatically.
+- Enable your agent to call Serving Cluster or Lake-Search services automatically.
 
 ### Tool comparison\{#tool-comparison}
 

@@ -1,16 +1,16 @@
 # guides Canonical Link Audit
 
-Generated: 2026-11-30T11:10:41.386Z
+Generated: 2026-11-30T12:27:08.445Z
 Target: (not specified)
 Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 
 ## Summary
 
-- Canonical records: 416
-- Scanned canonical sources: 330
+- Canonical records: 417
+- Scanned canonical sources: 331
 - Skipped non-canonical sources: 89
-- Internal Feishu references: 1917
-- Valid references: 1892
+- Internal Feishu references: 1918
+- Valid references: 1893
 - Broken references: 25
 
 ## Release Notes (Dec 11, 2023)
@@ -34,7 +34,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | exact | 100 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | exact title; query: Access Control Explained |
 | 2 | strong | 86 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | substring title; query: Access Control Explained |
 
-## Quickstart to Vector Database
+## Quickstart to Serving Cluster
 - Source file: `B1XTwQgNRizAMTkZQvrclGSonyc.json`
 - Source token: `B1XTwQgNRizAMTkZQvrclGSonyc`
 - Source slug: `quick-start`
@@ -305,7 +305,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Type: `href_link`
 - Block: `B4ThdUQPyofIItxevAbcYTaRn9e`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#B4ThdUQPyofIItxevAbcYTaRn9e)
-- JSON path: `$.blocks.items[49].text.elements[0].text_run.text_element_style.link`
+- JSON path: `$.blocks.items[59].text.elements[0].text_run.text_element_style.link`
 - Current token: `RiylwqPvoi1mrNk79qOc7M2cnph`
 - Current URL: https://zilliverse.feishu.cn/wiki/RiylwqPvoi1mrNk79qOc7M2cnph
 - Recommended action: Choose a canonical Base-listed replacement, then update the Feishu source manually.
@@ -316,7 +316,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Type: `href_link`
 - Block: `B4ThdUQPyofIItxevAbcYTaRn9e`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#B4ThdUQPyofIItxevAbcYTaRn9e)
-- JSON path: `$.blocks.items[49].text.elements[1].text_run.text_element_style.link`
+- JSON path: `$.blocks.items[59].text.elements[1].text_run.text_element_style.link`
 - Current token: `RiylwqPvoi1mrNk79qOc7M2cnph`
 - Current URL: https://zilliverse.feishu.cn/wiki/RiylwqPvoi1mrNk79qOc7M2cnph
 - Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/KtAgwMSa6iEoFkkEqzAcEJgRnjc.
@@ -333,7 +333,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Type: `href_link`
 - Block: `WuxtdPBrko1lT4xF4EecyFwRn07`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#WuxtdPBrko1lT4xF4EecyFwRn07)
-- JSON path: `$.blocks.items[393].bullet.elements[0].text_run.text_element_style.link`
+- JSON path: `$.blocks.items[403].bullet.elements[0].text_run.text_element_style.link`
 - Current token: `UDjcwWISuixYjqkQy3GcmBpsnmV`
 - Current URL: https://zilliverse.feishu.cn/wiki/UDjcwWISuixYjqkQy3GcmBpsnmV
 - Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf.
@@ -347,7 +347,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Type: `href_link`
 - Block: `IUejdTuhXoTztlx2agCcMzt3nZb`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#IUejdTuhXoTztlx2agCcMzt3nZb)
-- JSON path: `$.blocks.items[428].bullet.elements[1].text_run.text_element_style.link`
+- JSON path: `$.blocks.items[438].bullet.elements[1].text_run.text_element_style.link`
 - Current token: `UDjcwWISuixYjqkQy3GcmBpsnmV`
 - Current URL: https://zilliverse.feishu.cn/wiki/UDjcwWISuixYjqkQy3GcmBpsnmV
 - Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf.

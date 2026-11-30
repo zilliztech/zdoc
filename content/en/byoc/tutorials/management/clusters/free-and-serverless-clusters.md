@@ -25,7 +25,7 @@ Free and Serverless clusters are vector databases. Use this page for the basic l
 
 <Admonition type="info" title="Note">
 
-For Dedicated clusters, see [Dedicated Cluster](./manage-cluster). For Vector Lakebase search through a project endpoint, see [Connect for Vector Lakebase Search](./connect-for-vector-lakebase).
+For Dedicated clusters, see [Dedicated Cluster](./manage-cluster). For Search in Lake-Search through a project endpoint, see [Connect for Search in Lake-Search](./connect-for-lake-search).
 
 </Admonition>
 

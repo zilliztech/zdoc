@@ -28,7 +28,7 @@ Scaling helps you keep a Dedicated vector database healthy as your data volume, 
 
 For Dedicated vector databases, you can scale Query CUs or replicas manually, or configure auto-scaling or scheduled scaling. 
 
-Vector Lakebase scale automatically and do not require manual scaling.
+Lake-Search scale automatically and do not require manual scaling.
 
 <Admonition type="info" title="Note">
 

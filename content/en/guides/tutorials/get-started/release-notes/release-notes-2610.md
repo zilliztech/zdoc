@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: A4jhweVMMigHOpkwDlLcKo0SnFe
-sidebar_position: 2
+sidebar_position: 3
 displayed_sidebar: releasesSidebar
 
 ---
@@ -142,7 +142,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Ping Identity (with PingOne platform) using SAML 2.0 for SSO** — The **Configure Single Sign-On (SSO)** dialog now offers a dedicated **Ping Identity (SAML 2.0)** option, with a step-by-step guide for setting up SSO with PingOne. For details, refer to [PingOne (SAML 2.0)](./single-sign-on-with-ping-one).
 
-        - **Keep-warm schedules for Vector Lakebase** — Set weekly time windows in which an Vector Lakebase stays running. When a window starts, Zilliz Cloud resumes the cluster if it is suspended and pauses auto-suspend until the window ends, after which the usual auto-suspend setting applies again. A schedule holds up to 10 rules in your organization's system time zone, and you can manage it in the console or through the `keepWarm` object of the Vector Lakebase APIs. For details, refer to [Manage Vector Lakebase](./manage-vector-lakebase).
+        - **Keep-warm schedules for Lake-Search** — Set weekly time windows in which an Lake-Search stays running. When a window starts, Zilliz Cloud resumes the cluster if it is suspended and pauses auto-suspend until the window ends, after which the usual auto-suspend setting applies again. A schedule holds up to 10 rules in your organization's system time zone, and you can manage it in the console or through the `keepWarm` object of the Lake-Search APIs. For details, refer to [Manage Lake-Search](./manage-lake-search-clusters).
 
         - **Skip index creation when migrating from Milvus** — When you migrate from Milvus via endpoint, you can now turn on **Skip Index Creation** for individual collections in **Advanced Settings** to migrate the schema and data without building indexes, then create indexes and load the collections when you are ready. For details, refer to [Migrate from Milvus to Zilliz Cloud Via Endpoint](./via-endpoint).
 

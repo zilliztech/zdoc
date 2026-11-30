@@ -1,7 +1,7 @@
 ---
-title: "Vector Lakebase Search | Cloud"
-slug: /vector-lakebase-search
-sidebar_label: "Vector Lakebase Search"
+title: "Search in Lake-Search | Cloud"
+slug: /search-in-lake-search
+sidebar_label: "Search in Lake-Search"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE

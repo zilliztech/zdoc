@@ -30,7 +30,7 @@ You will be billed for storage in the following scenarios:
 
 - Serverless cluster: data stored in your Serverless cluster.
 
-- [Database](./database): data stored in your databases used for Vector Lakebase search.
+- [Database](./database): data stored in your databases used for Search in Lake-Search.
 
     - Data and indexes in your managed collections.
 

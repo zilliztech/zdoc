@@ -36,9 +36,9 @@ Compared with managed collections, external collections have the following limit
 
 - Backup, restore, and migration are currently not supported for external collections.
 
-- You can create an external collection only in an Vector Lakebase database. Support for creating external collections in serving Dedicated clusters is coming soon.
+- You can create an external collection only in an Lake-Search database. Support for creating external collections in serving Dedicated clusters is coming soon.
 
-- For cross-cluster sources: the source must be a regular collection on a dedicated cluster compatible with Milvus v3.0.x in the same project and region; the target must be a database for Vector Lakebase search; access requires an API key; SDK and REST only in the current release; AWS regions are supported.
+- For cross-cluster sources: the source must be a regular collection on a dedicated cluster compatible with Milvus v3.0.x in the same project and region; the target must be a database for Search in Lake-Search; access requires an API key; SDK and REST only in the current release; AWS regions are supported.
 
 - For external collections created from a collection on another dedicated cluster (`milvus://`), a refresh that omits `external_source` reuses the persisted source and still syncs the latest data; a second refresh while one is in progress is rejected.
 
@@ -53,9 +53,9 @@ The following table compares the operations supported by external collections an
 <table>
    <tr>
      <th colspan="2"></th>
-     <th><p><strong>Managed Collection</strong></p><p>(Vector Database)</p></th>
-     <th><p><strong>External Collection</strong></p><p>(Databases for Vector Lakebase)</p></th>
-     <th><p><strong>Managed Collection</strong></p><p>(Vector Lakebase Database)</p></th>
+     <th><p><strong>Managed Collection</strong></p><p>(Serving Cluster)</p></th>
+     <th><p><strong>External Collection</strong></p><p>(Databases for Lake-Search)</p></th>
+     <th><p><strong>Managed Collection</strong></p><p>(Lake-Search Database)</p></th>
    </tr>
    <tr>
      <td rowspan="13"><p><strong>Collection Management</strong></p></td>

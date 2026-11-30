@@ -1,7 +1,7 @@
 ---
-title: "Understand Vector Lakebase Usage | BYOC"
-slug: /understand-vector-lakebase-usage
-sidebar_label: "Understand Usage"
+title: "Understand Lake-Search Usage | Cloud"
+slug: /understand-lake-search-usage
+sidebar_label: "Understand Lake-Search Usage"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -10,7 +10,7 @@ notebook: FALSE
 channel: next
 sidebar_custom_props:
   channel: next
-description: "Vector Lakebase usage details help you understand the query and indexing compute usage included in an invoice. You can download usage details for an existing invoice as a CSV file and review them alongside the invoice. | BYOC"
+description: "Lake-Search usage details help you understand the query and indexing compute usage included in an invoice. You can download usage details for an existing invoice as a CSV file and review them alongside the invoice. | Cloud"
 type: origin
 token: EOApwoWKPipHLHk7VKdci4QlnPc
 sidebar_position: 7
@@ -25,17 +25,17 @@ import Procedures from '@site/src/components/Procedures';
 
 # Understand Lake-Search Usage
 
-Vector Lakebase usage details help you understand the query and indexing compute usage included in an invoice. You can download usage details for an existing invoice as a CSV file and review them alongside the invoice.
+Lake-Search usage details help you understand the query and indexing compute usage included in an invoice. You can download usage details for an existing invoice as a CSV file and review them alongside the invoice.
 
-## Vector Lakebase usage\{#vector-lakebase-usage}
+## Lake-Search usage\{#lake-search-usage}
 
-Vector Lakebase includes two types of compute usage:
+Lake-Search includes two types of compute usage:
 
-- **Query CU usage** measures the compute resources consumed by Compute Clusters while they are active.
+- **Query CU usage** measures the compute resources consumed by Lake-Search clusters while they are active.
 
 - **Indexing CU usage** measures the compute resources consumed by index-building workloads for managed and external collections.
 
-Usage details are expressed in CU-minutes. Charges depend on usage and applicable unit prices. For the cost calculation and billing rules, see [Vector Lakebase Cost](/docs/on-demand-compute-cost).
+Usage details are expressed in CU-minutes. Charges depend on usage and applicable unit prices. For the cost calculation and billing rules, see [Lake-Search Cost](/docs/on-demand-compute-cost).
 
 ## Download usage details\{#download-usage-details}
 
@@ -45,7 +45,7 @@ Usage details are expressed in CU-minutes. Charges depend on usage and applicabl
 
 1. In the Zilliz Cloud console, open the invoice whose usage you want to inspect.
 
-1. Select the option to download Vector Lakebase usage details.
+1. Select the option to download Lake-Search usage details.
 
 1. Choose **Query CU** or **Indexing CU**, and download the CSV file.
 
@@ -61,7 +61,7 @@ The Query CU CSV contains one row for each billing interval.
 | --- | --- |
 | Invoice ID and invoice line item ID | Identify the invoice and the associated line item. |
 | Period Start and Period End | Start and end of the invoice period, in UTC. The start is inclusive and the end is exclusive. |
-| Region ID, Project ID, and Instance ID | Identify the region, project, and Compute Cluster associated with the usage. |
+| Region ID, Project ID, and Instance ID | Identify the region, project, and Lake-Search cluster associated with the usage. |
 | Session ID | Identifies the billing interval. |
 | Start Time and End Time | Start and end of the billing interval in UTC, recorded to second precision. |
 | CU | Query CU capacity used for the billing interval. |
@@ -71,7 +71,7 @@ The Query CU CSV contains one row for each billing interval.
 
 Each billing interval is rounded up to a whole minute. Because the exported start and end times have second precision, a duration calculated from those timestamps may not reproduce the original billed minutes. Use the **Billable Minutes** and **CU-minutes** values in the export when reviewing the billed usage.
 
-A billing session ID identifies a billing interval. It is different from the run ID used in the cluster monitoring view; do not assume a one-to-one mapping. A run groups requests associated with a compute activation, whereas the CSV reports billed usage. For run details, see [Monitor Vector Lakebase](./monitor-vector-lakebase).
+A billing session ID identifies a billing interval. It is different from the run ID used in the cluster monitoring view; do not assume a one-to-one mapping. A run groups requests associated with a compute activation, whereas the CSV reports billed usage. For run details, see [Monitor Lake-Search](./monitor-lake-search-clusters).
 
 ## Understand Indexing CU usage\{#understand-indexing-cu-usage}
 

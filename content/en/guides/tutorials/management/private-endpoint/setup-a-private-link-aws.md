@@ -194,7 +194,7 @@ Before you can access your cluster via the private link allocated by Zilliz Clou
            </tr>
            <tr>
              <td><p><strong>Domain name</strong></p></td>
-             <td><ul><li><p>Serving cluster: Private Link allocated by Zilliz Cloud for the target serving cluster.</p></li><li><p>Vector Lakebase: Project endpoint of the service.</p></li></ul></td>
+             <td><ul><li><p>Serving cluster: Private Link allocated by Zilliz Cloud for the target serving cluster.</p></li><li><p>Lake-Search: Project endpoint of the service.</p></li></ul></td>
            </tr>
            <tr>
              <td><p><strong>Description</strong></p></td>

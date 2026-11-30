@@ -36,16 +36,16 @@ Compared with managed collections, external collections have the following limit
 
 - Backup, restore, and migration are currently not supported for external collections.
 
-- You can create an external collection only in an Vector Lakebase database. Support for creating external collections in serving Dedicated clusters is coming soon.
+- You can create an external collection only in an Lake-Search database. Support for creating external collections in serving Dedicated clusters is coming soon.
 
 The following table compares the operations supported by external collections and managed collections in detail.
 
 <table>
    <tr>
      <th colspan="2"></th>
-     <th><p><strong>Managed Collection</strong></p><p>(Vector Database)</p></th>
-     <th><p><strong>External Collection</strong></p><p>(Databases for Vector Lakebase)</p></th>
-     <th><p><strong>Managed Collection</strong></p><p>(Vector Lakebase Database)</p></th>
+     <th><p><strong>Managed Collection</strong></p><p>(Serving Cluster)</p></th>
+     <th><p><strong>External Collection</strong></p><p>(Databases for Lake-Search)</p></th>
+     <th><p><strong>Managed Collection</strong></p><p>(Lake-Search Database)</p></th>
    </tr>
    <tr>
      <td rowspan="13"><p><strong>Collection Management</strong></p></td>

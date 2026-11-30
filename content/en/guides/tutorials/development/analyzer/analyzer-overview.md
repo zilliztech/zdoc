@@ -485,7 +485,7 @@ For more advanced text processing, custom analyzers in Zilliz Cloud allow you to
 
 The **tokenizer** is a **mandatory** component for a custom analyzer, which initiates the analyzer pipeline by breaking down input text into discrete units or **tokens**. Tokenization follows specific rules, such as splitting by whitespace or punctuation, depending on the tokenizer type. This process allows for more precise and independent handling of each word or phrase.
 
-For example, a tokenizer would convert text `"Vector Database Built for Scale"` into separate tokens:
+For example, a tokenizer would convert text `"Serving Cluster Built for Scale"` into separate tokens:
 
 ```plaintext
 ["Vector", "Database", "Built", "for", "Scale"]

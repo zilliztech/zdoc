@@ -1,13 +1,13 @@
 ---
-title: "Connect for Vector Lakebase | Cloud"
-slug: /connect-for-vector-lakebase
-sidebar_label: "Connect for Vector Lakebase"
+title: "Connect for Lake-Search | Cloud"
+slug: /connect-for-lake-search
+sidebar_label: "Connect for Lake-Search"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Use a project endpoint when you want to run Vector Lakebase search or query workloads with compute from a Compute Cluster. | Cloud"
+description: "Use a project endpoint when you want to run Search in Lake-Search or query workloads with compute from a Lake-Search cluster. | Cloud"
 type: origin
 token: BTrNwoEfYii1e9kf0BScWDpcnA2
 sidebar_position: 2
@@ -21,11 +21,11 @@ import TabItem from '@theme/TabItem';
 
 # Connect for Lake-Search
 
-Use a project endpoint when you want to run Vector Lakebase search or query workloads with compute from a Compute Cluster.
+Use a project endpoint when you want to run Search in Lake-Search or query workloads with compute from a Lake-Search cluster.
 
 <Admonition type="info" title="Note">
 
-This page is for connecting to a project endpoint for Vector Lakebase search. If you want to connect to a Free, Serverless, or Dedicated vector database, see [Connect to Vector Databases](./connect-to-clusters).
+This page is for connecting to a project endpoint for Search in Lake-Search. If you want to connect to a Free, Serverless, or Dedicated vector database, see [Connect to Serving Clusters](./connect-to-clusters).
 
 </Admonition>
 
@@ -33,13 +33,13 @@ This page is for connecting to a project endpoint for Vector Lakebase search. If
 
 | Endpoint type | Endpoint pattern | Use for |
 | --- | --- | --- |
-| Project endpoint | `https://{project-id}.{region}.api.zillizcloud.com` | Data import, batch search, query, get, search, and hybrid search through a Compute Cluster. |
+| Project endpoint | `https://{project-id}.{region}.api.zillizcloud.com` | Data import, batch search, query, get, search, and hybrid search through a Lake-Search cluster. |
 
 ## Before you begin\{#before-you-begin}
 
 - Get the project endpoint from the Zilliz Cloud console.
 
-- Get the Compute Cluster ID that should provide compute resources for the search workload.
+- Get the Lake-Search cluster ID that should provide compute resources for the search workload.
 
 - Create an API key with sufficient permissions for the project and target data.
 
@@ -47,7 +47,7 @@ This page is for connecting to a project endpoint for Vector Lakebase search. If
 
 ## Connect to a Project Endpoint\{#connect-to-a-project-endpoint}
 
-Create a `MilvusClient` with the project endpoint and specify the Compute Cluster that should serve the request.
+Create a `MilvusClient` with the project endpoint and specify the Lake-Search cluster that should serve the request.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -162,7 +162,7 @@ using Milvus.Client.V2.Types;
 
 ## Create a Search Session\{#create-a-search-session}
 
-Use a session object to attach your operations to the Compute Cluster.
+Use a session object to attach your operations to the Lake-Search cluster.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -350,10 +350,10 @@ using Milvus.Client.V2;
 
 When connecting to a project endpoint, use a valid API key as the authentication token.
 
-Cluster credentials in `username:password` format are for vector database endpoints. For Vector Lakebase search through a project endpoint, use an API key with the required project permissions.
+Cluster credentials in `username:password` format are for vector database endpoints. For Search in Lake-Search through a project endpoint, use an API key with the required project permissions.
 
 ## When to Use This Connection\{#when-to-use-this-connection}
 
-Use the project endpoint for batch processing, exploration, validation, experiments, and other workloads where Vector Lakebase is a better fit than always-on serving.
+Use the project endpoint for batch processing, exploration, validation, experiments, and other workloads where Lake-Search is a better fit than always-on serving.
 
-For production applications that require the full Collection API and always-on low-latency serving, connect to a Free, Serverless, or Dedicated vector database instead. See [Connect to Vector Databases](./connect-to-clusters) for the vector database endpoint formats and connection examples.
+For production applications that require the full Collection API and always-on low-latency serving, connect to a Free, Serverless, or Dedicated vector database instead. See [Connect to Serving Clusters](./connect-to-clusters) for the vector database endpoint formats and connection examples.

@@ -26,11 +26,11 @@ Zilliz Cloud uses two database models:
 
 - **Database in vector databases**: A database hosted by a Dedicated vector database. It supports schema management, data writes, deletes, search, query, and other collection operations through the vector database endpoint.
 
-- **Database for Vector Lakebase search**: A project-level database managed by Zilliz Cloud. It is independent of vector databases and is queried through a project endpoint with Vector Lakebase.
+- **Database for Search in Lake-Search**: A project-level database managed by Zilliz Cloud. It is independent of vector databases and is queried through a project endpoint with Lake-Search.
 
 <Admonition type="info" title="Note">
 
-This page explains the database models. To create and manage databases, see [Database in Vector Databases](./database) and [Database for Vector Lakebase Search](./vector-lakebase-database).
+This page explains the database models. To create and manage databases, see [Database in Serving Clusters](./database) and [Database for Search in Lake-Search](./lake-search-database).
 
 </Admonition>
 
@@ -57,9 +57,9 @@ Project
         └── Collection_04
 ```
 
-## Database for Vector Lakebase search\{#database-for-vector-lakebase-search}
+## Database for Search in Lake-Search\{#database-for-search-in-lake-search}
 
-A database for Vector Lakebase search is a project-level database managed by Zilliz Cloud. It is not tied to a vector database. You use a project endpoint and specify Vector Lakebase when you search or query data in this database.
+A database for Search in Lake-Search is a project-level database managed by Zilliz Cloud. It is not tied to a vector database. You use a project endpoint and specify Lake-Search when you search or query data in this database.
 
 This model supports database and collection management, import, search, and query. It does not support insert, upsert, or delete operations.
 
@@ -80,12 +80,12 @@ Project
 
 ## Comparison\{#comparison}
 
-|  | **Database in Vector Databases** | **Database for Vector Lakebase Search** |
+|  | **Database in Serving Clusters** | **Database for Search in Lake-Search** |
 | --- | --- | --- |
 | Best for | Production workloads that require always-on, low-latency access to data. | Large-scale datasets with bursty searches and queries. |
 | Hosted on | A vector database | Platform-managed project resources |
 | Endpoint | Serving cluster endpoint | Project endpoint |
-| Compute resource | Hosting vector database | Specified Vector Lakebase |
+| Compute resource | Hosting vector database | Specified Lake-Search |
 | Create/drop database | Yes | Yes |
 | Create/drop collection | Yes | Yes |
 | Load/release collection | Yes | No need |
@@ -96,7 +96,7 @@ Project
 
 ## Next steps\{#next-steps}
 
-- [Database in Vector Databases](./database)
+- [Database in Serving Clusters](./database)
 
-- [Database for Vector Lakebase Search](./vector-lakebase-database)
+- [Database for Search in Lake-Search](./lake-search-database)
 

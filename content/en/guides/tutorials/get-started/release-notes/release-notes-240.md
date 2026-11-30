@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Now Zilliz Cloud services are available on Azure, starting with the East US region. Additionally, we introduce Zilliz Cloud Pipelines (Beta) which transforms unstructured data into vector embeddings for ingestion and retrieval. The release also brings improved RBAC and credential management within Clusters, with three predefined roles (admin, read-write, read-only) for user administration. Other updates include enhanced error message content and stability improvements for more reliable service. | Cloud"
 type: origin
 token: A5lpwIZcZiTLqakdt6rcCmPcnEe
-sidebar_position: 29
+sidebar_position: 30
 displayed_sidebar: releasesSidebar
 
 ---
@@ -36,7 +36,7 @@ Today, we are thrilled to introduce Zilliz Cloud Pipelines (Beta), a new additio
 
 Zilliz Cloud Pipelines consists of three specific pipelines: Ingestion, Search, and Deletion.
 
-- **Ingestion pipeline** is the workhorse that processes unstructured data, transforming it into searchable vector embeddings and ingesting them into Zilliz Vector Database for storage and retrieval.
+- **Ingestion pipeline** is the workhorse that processes unstructured data, transforming it into searchable vector embeddings and ingesting them into Zilliz Serving Cluster for storage and retrieval.
 
 - **Search pipelines** facilitate semantic search by converting a query string into vector embeddings and sending them into Zilliz Cloud for retrieving the top-K most similar vectors.
 

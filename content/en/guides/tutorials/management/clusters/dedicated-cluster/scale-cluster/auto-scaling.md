@@ -221,7 +221,7 @@ During a scaling job, Zilliz Cloud continues to bill the cluster based on the pr
 
 - Auto-scaling applies to Dedicated vector databases.
 
-- Vector Lakebase scale automatically and do not require auto-scaling configuration.
+- Lake-Search scale automatically and do not require auto-scaling configuration.
 
 - Replica scaling requires a minimum Query CU configuration of 8 CUs.
 

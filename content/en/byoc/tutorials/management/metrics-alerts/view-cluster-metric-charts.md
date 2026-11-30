@@ -32,7 +32,7 @@ Use metric charts to track traffic, latency, and resource usage for a vector dat
 
 <Procedures>
 
-1. Open your project in the [Zilliz Cloud console](https://cloud.zilliz.com/login) and select **Vector Databases**.
+1. Open your project in the [Zilliz Cloud console](https://cloud.zilliz.com/login) and select **Serving Clusters**.
 
 1. Choose the cluster you want to inspect. If you are investigating slow vector searches across several clusters, select **Latency (P99)** above the list and compare the **Search** value in each row. Select the cluster name and open **Metrics** to see its cluster-wide charts.
 
@@ -58,7 +58,7 @@ These charts show metrics for one collection in a vector database.
 
 <Procedures>
 
-1. Open **Vector Databases** and locate the cluster that serves your application.
+1. Open **Serving Clusters** and locate the cluster that serves your application.
 
 1. Open the metric charts for the collection you want to inspect.
 
