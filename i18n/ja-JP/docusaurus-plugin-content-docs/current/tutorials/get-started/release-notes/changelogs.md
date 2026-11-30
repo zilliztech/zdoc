@@ -98,7 +98,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🔑 SSO 強制適用で[Organization Owner を除外](./enforce-sso-in-your-organization)できるようになり、[Ping Identity (PingOne)](./single-sign-on-with-ping-one) が SAML 2.0 経由の SSO オプションに加わりました。
 
-        - ⏱️ [オンデマンドクラスターのキープウォームスケジュール](./manage-on-demand-clusters)では、コンソールまたは `keepWarm` API オブジェクトで管理される毎週の実行時間枠を維持します。
+        - ⏱️ [ベクトル Lakebase のキープウォームスケジュール](./manage-vector-lakebase)は、週次の実行時間枠を保持し、コンソールまたは `keepWarm` API オブジェクトで管理できます。
 
         - 📦 [Milvus からの移行](./via-endpoint)では、コレクションごとのインデックス作成をスキップし、後でインデックスを構築できるようになりました。
 
@@ -204,9 +204,9 @@ import Grid from '@site/src/components/Grid';
 
         - 💾 [ストレージ統合](/docs/byoc/integrate-with-aws-s3)と[外部ボリューム](/docs/byoc/external-volume)が BYOC プロジェクトで利用可能になりました。
 
-        - 📈 [コレクションレベルのメトリクス](./metrics-alerts-reference)がオンデマンドクラスターで利用可能になりました。
+        - 📈 ベクトル Lakebase の[コレクションレベルメトリクス](./metrics-alerts-reference)が利用可能になりました。
 
-        - 💳 オンデマンドコンピューティングと外部ボリュームには、今後料金が発生します。内訳については、[オンデマンドコンピューティングのコスト](./on-demand-compute-cost)と[ストレージリクエストのコスト](./storage-request-cost)を参照してください。
+        - 💳 ベクトル Lakebase と外部ボリュームで料金が発生するようになりました。内訳については、[Vector Lakebase Cost](./vector-lakebase-cost) と [ストレージリクエストコスト](./storage-request-cost) を参照してください。
 
         - 💻 [プログラム可能なストレージ統合](/reference/restful/storage-integration-operations-v2)が RESTful API を通じて利用できます。
 
@@ -306,11 +306,11 @@ import Grid from '@site/src/components/Grid';
 
         - 🏠 Zilliz Cloud は、ベクトルデータベース製品から ベクトル Lakebase プラットフォームに進化し、次の主要機能を備えています:
 
-            - [オンデマンド検索](./quick-start-to-on-demand-search)
+            - [ベクトル Lakebase 検索](./quick-start-to-vector-lakebase)
 
             - [外部データレイク検索](./quick-start-to-external-data-lake-search)
 
-        - 🐦 Milvus v3.0.x が Zilliz Cloud のオンデマンドコンピューティング向けに Private Review に入り、次の機能を備えています:
+        - 🐦 Milvus v3.0.x が Zilliz Cloud のベクトル Lakebase 向けプライベートレビューを開始し、次の機能を提供します:
 
             - [外部コレクションとバックフィル](./create-external-collection)
 
@@ -1357,3 +1357,4 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
+

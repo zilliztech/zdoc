@@ -86,7 +86,7 @@ import Grid from '@site/src/components/Grid';
 
         <Admonition type="info" title="Notes">
 
-        Nullable ベクトル を使用するには、Serving クラスター で最新の Milvus 2.6.x バージョンが必要です。Milvus 3.0.x を実行している On-Demand クラスター では、この機能はすでにサポートされています。
+        ベクトル データベース で Nullable ベクトルを使用するには、最新の Milvus 2.6.x バージョンが必要です。Milvus 3.0.x を実行している ベクトル Lakebase では、この機能がすでにサポートされています。
 
         </Admonition>
 
@@ -104,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 機能強化\{#enhancements}
 
-        - **On-Demand Compute が Private Endpoint をサポート** — On-Demand Compute が Private Endpoint をサポートし、オンデマンド検索ワークロードへの安全なプライベートネットワークアクセスが可能になりました。設定手順は Serving クラスター と同じワークフローに従います。詳細については、[PrivateLink を設定する（AWS）](./setup-a-private-link-aws) を参照してください。
+        - **ベクトル Lakebase がプライベートエンドポイントをサポート** — ベクトル Lakebase は、ベクトル Lakebase 検索ワークロードへの安全でプライベートなネットワークアクセスのためにプライベートエンドポイントをサポートするようになりました。セットアップは ベクトル データベース と同じワークフローに従います。詳細については、[PrivateLink（AWS）を設定する](./setup-a-private-link-aws) を参照してください。
 
         - **強化された Data Preview** — Data Preview ページで、個々のレコードをその場で編集するための upsert、10、50、100 件のサンプルレコードをワンクリックで挿入する機能、大規模データセットをよりスムーズに移動するための無限ページングがサポートされるようになりました。
 
@@ -113,4 +113,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

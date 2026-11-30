@@ -2361,9 +2361,9 @@
       "translatedAt": "2026-11-10T13:19:53.736Z"
     },
     "content/en/guides/tutorials/get-started/cloud-providers-and-regions.md": {
-      "sourceHash": "96df855d70c38a26612dcf67eda8ca39e325ee9e3d91e0f4f56db0d091af5d3a",
+      "sourceHash": "c9a2bb267659902f64ee2087769be05026e75f6936563fb406b86462db80af6a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/cloud-providers-and-regions.md",
-      "translatedAt": "2026-10-28T03:40:58.002Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/get-started/cu-types-explained.md": {
       "sourceHash": "9ddcb032abdda161b207cd576c5327e72920adeb74d7d1e85bd6dabc80a74d68",
@@ -2376,14 +2376,14 @@
       "translatedAt": "2026-09-19T14:13:27.901Z"
     },
     "content/en/guides/tutorials/get-started/faqs/faq-cluster.md": {
-      "sourceHash": "8117f3b9166df307f23a90f006e5e647e9ba358eb16fe2a95c50b7a87db3b3c6",
+      "sourceHash": "84bb707eebf60c4e97bf4077b23bc065b0da0b9c5f685b60f511e4ec06519a17",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/faqs/faq-cluster.md",
-      "translatedAt": "2026-11-05T14:43:45.949Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/get-started/faqs/faq-collection.md": {
-      "sourceHash": "71b8eabee2fe3f58c9a00ecebfa5e0eaa8a9fe34524491a5575a91b3063314d9",
+      "sourceHash": "9f1b16d43f286b12eab59d16a8508af3a335a3526ca541315ea3aa0938d202ee",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/faqs/faq-collection.md",
-      "translatedAt": "2026-10-10T05:41:19.585Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/get-started/faqs/faq-data-import.md": {
       "sourceHash": "7d7937104e4f7ccd2890c7b1ba6bcaf4452a5a0fd47fc413f2cbfa271e87d8f0",
@@ -2416,14 +2416,19 @@
       "translatedAt": "2026-09-19T14:14:40.742Z"
     },
     "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md": {
-      "sourceHash": "0c21e852cce4cfb20a3ae5bb41d14d3c5a283d0e3a6215349373bf8d8978cf74",
+      "sourceHash": "2b1d161587ebba384db79b7c161515e65f3139b82fc6ff8bc40bafab5022c52d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
-      "translatedAt": "2026-11-11T16:50:08.974Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
+    },
+    "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-vector-lakebase.md": {
+      "sourceHash": "0a1c2582bfd4cdc8d7425851145526c54a30a8f68fd1022ddb078c37b56d4fc7",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/quickstarts/quick-start-to-vector-lakebase.md",
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/get-started/quickstarts/quick-start.md": {
-      "sourceHash": "f913e2864fe1721a16a1c6e574fb54b9191fb1e509fbd814cbbaa3327917993d",
+      "sourceHash": "a3c84aa9fac68ed1edb7dc13dec249229beb512c7ff1cda5b7d1c451cdb7b143",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/quickstarts/quick-start.md",
-      "translatedAt": "2026-11-05T13:25:51.545Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/get-started/register-with-zilliz-cloud.md": {
       "sourceHash": "786f02741e230b48039dd88fb377534de37d56e09ccdb23fba4a9a701e5fb25a",
@@ -2431,9 +2436,9 @@
       "translatedAt": "2026-10-28T02:47:20.007Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/changelogs.md": {
-      "sourceHash": "0c0084143e4380f7d52ee52e32ad81705301f182717d42b2fc3f31b9878ef6f6",
+      "sourceHash": "4771af449c1d546c9e974ec6bf96ef4159ba16008980ea52554eac0b060bf249",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/changelogs.md",
-      "translatedAt": "2026-11-24T11:59:48.651Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-008.md": {
       "sourceHash": "43022596b91c315086c6eba306c41aeb40b90066c41b3ab1eb1f5a5d98cf25ba",
@@ -2586,29 +2591,29 @@
       "translatedAt": "2026-10-19T23:23:36.984Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2605.md": {
-      "sourceHash": "7db87a2105b1592b15a6922fc235a5e667e1203a6bf94f9ae431721953a7d19c",
+      "sourceHash": "911fe7220a34616819c6cc58c3f5d7f139e9484b91cd7a39c11420391b347090",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2605.md",
-      "translatedAt": "2026-11-07T12:03:18.393Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2606.md": {
-      "sourceHash": "03929fff4ea7f814508e657db760e40c7a8b5ca3c36db78dac09ad564d8bb118",
+      "sourceHash": "8484340d38e4a9b3a1c158dc34a637e2c6a49c5d8f6af69c1f1981cc4835022e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2606.md",
-      "translatedAt": "2026-10-19T23:25:07.913Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2607.md": {
-      "sourceHash": "7bbcb08f13caec70ec53e8c96ec8c6a48399dae6c27c16f31cb1a7ee1ccb92fa",
+      "sourceHash": "c4b50e5807f2bcb449d15386efb9aaa794cd6c0d6340e45738fc15d48da4db73",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2607.md",
-      "translatedAt": "2026-10-19T23:25:07.913Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2609.md": {
-      "sourceHash": "18e3f7862b2a19b3e5f0e9b4b1a94e297bdceb68181ac6688802e7f522931063",
+      "sourceHash": "9a1c14727a10c41e392313fdb40ce47d57f8a6a94041de7eaa86f05f2d138e26",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2609.md",
-      "translatedAt": "2026-10-19T23:25:07.913Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2610.md": {
-      "sourceHash": "b0472ae7c247277074e8dd6e8508df6e4ff01cc9e3acb2a1b18a26a9d940babe",
+      "sourceHash": "639e5f3e37b6bfeaffa11ece8114d9e4a1ab10200fb3aa5d5313ae74d021be6f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2610.md",
-      "translatedAt": "2026-11-09T13:53:59.156Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-270.md": {
       "sourceHash": "88909936a784590840504abe6ce458eb2fd7dd7bc14ea636c8c4c9c84d29f54a",
@@ -2631,9 +2636,9 @@
       "translatedAt": "2026-10-19T23:25:07.913Z"
     },
     "content/en/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md": {
-      "sourceHash": "6151f57b9beb42af2b512bf93caef53aa2d9ea514ab66d1e7570f8abf74afb70",
+      "sourceHash": "8a736fb734e187876a6db728201d45699dab55e452a4f73d5a963617db731b85",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "translatedAt": "2026-10-27T03:55:25.719Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/home.md": {
       "sourceHash": "07f4aaec526bfd71e60e70f945f014396c491aa00c9a06a973a03058ba1f1744",
@@ -2656,9 +2661,9 @@
       "translatedAt": "2026-11-10T13:19:53.736Z"
     },
     "content/en/guides/tutorials/management/access-control/manage-platform-roles.md": {
-      "sourceHash": "c084cf6d7d91ac2a863505e9f15be09cb15ec076a565b515b56e73c1cbb2a73a",
+      "sourceHash": "6905a6c55426a1382cc524b53159f568e35825fa69e4407f112effb965329a35",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-control/manage-platform-roles.md",
-      "translatedAt": "2026-09-19T14:18:28.626Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/management/access-control/privilege-reference/cluster-privileges.md": {
       "sourceHash": "eb5e5e283b2c028e112f3ac429dac7e1c42d958ec1265c16273f43cbeef84fd1",
@@ -2846,9 +2851,9 @@
       "translatedAt": "2026-11-03T02:45:36.946Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md": {
-      "sourceHash": "448cc5e02f987bf2229c265706658423db148e3d1b068a18048465acb5c4df04",
+      "sourceHash": "0ec925489373f4c1c5ebbc520d659c90d0e908ae2625b8b124c94a01274cbf24",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-      "translatedAt": "2026-10-28T02:47:20.007Z"
+      "translatedAt": "2026-11-30T07:54:32.399Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
       "sourceHash": "7d470451b3f4a48a7e647e0a009d7716eb9f91fb07cd8334274adec47bfe8fe4",

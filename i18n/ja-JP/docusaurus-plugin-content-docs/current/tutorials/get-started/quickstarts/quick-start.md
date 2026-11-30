@@ -1,13 +1,13 @@
 ---
-title: "Serving クラスターのクイックスタート | Cloud"
+title: "ベクトルデータベースのクイックスタート | Cloud"
 slug: /quick-start
-sidebar_label: "Serving クラスターのクイックスタート"
+sidebar_label: "ベクトルデータベースのクイックスタート"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Serving クラスターは、リアルタイムの本番サービング向けにコンピューティングとストレージの両方を兼ね備えた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインを通じてデータをクレンジングしたら、そのデータを Serving クラスターにインポートすることで、大幅なパフォーマンス向上を実現できます。 | Cloud"
+description: "ベクトルデータベースは、本番環境でのリアルタイムサービス提供向けに、コンピュートとストレージの両方を組み合わせた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインでデータをクレンジングしたら、ベクトルデータベースにインポートすることで、大幅なパフォーマンス向上を実現できます。 | Cloud"
 type: origin
 token: B1XTwQgNRizAMTkZQvrclGSonyc
 sidebar_position: 2
@@ -19,13 +19,13 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Serving クラスターのクイックスタート
+# ベクトルデータベースのクイックスタート
 
-Serving クラスターは、リアルタイムの本番サービング向けにコンピューティングとストレージの両方を兼ね備えた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインを通じてデータをクレンジングしたら、そのデータを Serving クラスターにインポートすることで、大幅なパフォーマンス向上を実現できます。
+ベクトルデータベースは、本番環境でのリアルタイムサービス提供向けに、コンピュートとストレージの両方を組み合わせた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインでデータをクレンジングしたら、ベクトルデータベースにインポートすることで、大幅なパフォーマンス向上を実現できます。
 
 ## 事前準備\{#before-you-start}
 
-以下の手順では、Serving クラスターをすでに作成し、そのエンドポイントとアクセス認証情報を取得していることを前提としています。
+次の手順は、ベクトルデータベースをすでに作成し、そのエンドポイントとアクセス認証情報を取得していることを前提としています。
 
 ## ステップ 1: 接続をセットアップする\{#step-1-set-up-connection}
 
@@ -214,7 +214,7 @@ export TOKEN="YOUR_ZILLIZ_API_KEY"
 
 ## ステップ 2: （任意）データベースを作成する\{#step-2-optional-create-a-database}
 
-Serving クラスターにはデフォルトのデータベースが付属しています。これを使用する場合は、このステップをスキップしてください。次のようにデータベースを作成することもできます。
+ベクトルデータベースにはデフォルトのデータベースが付属しています。デフォルトのデータベースを選択する場合は、このステップをスキップしてください。データベースは次のように作成することもできます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

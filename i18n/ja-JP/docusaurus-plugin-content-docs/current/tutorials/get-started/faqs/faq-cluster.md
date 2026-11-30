@@ -22,7 +22,7 @@ displayed_sidebar: default
 - ["quota exceeded\[reason=disk quota exceeded, please allocate more resources" というエラーが発生した場合はどうすればよいですか？](#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources)
 - [専用クラスターの作成後にクラスタータイプを変更できますか？](#can-i-change-the-cluster-type-after-my-dedicated-cluster-is-created)
 - [プロジェクトの作成後にクラウドリージョンを変更できますか？](#can-i-change-the-cloud-region-of-my-project-after-it-is-created)
-- [サービングクラスターの Query CU をスケールダウンするにはどうすればよいですか？](#how-can-i-scale-down-the-query-cus-of-my-serving-cluster)
+- [ベクトルデータベースのクエリ CU をスケールダウンするにはどうすればよいですか？](#how-can-i-scale-down-the-query-cus-of-my-vector-database)
 - [Zilliz Cloud への接続時に接続タイムアウトエラーが発生した場合はどうすればよいですか？](#how-can-i-deal-with-a-connection-timeout-error-when-i-attempt-to-connect-to-zilliz-cloud)
 - [クラスターの作成後にクラスターに接続できないのはなぜですか？](#why-cant-i-connect-to-the-cluster-after-the-cluster-is-created)
 - [Node.js SDK で Zilliz Cloud に接続できない場合はどうすればよいですか？](#what-can-i-do-if-i-cannot-connect-to-zilliz-cloud-with-nodejs-sdk)
@@ -44,7 +44,7 @@ displayed_sidebar: default
 
 ### "quota exceeded\[reason=disk quota exceeded, please allocate more resources" というエラーが発生した場合はどうすればよいですか？\{#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources}
 
-データを挿入またはアップサートするときに、データがサービングクラスターの CU 容量を超えているため、このエラーが発生します。無料クラスターは 100 万個の 768 次元ベクトルを処理できます。専用クラスターの容量は、[クラスタータイプと CU サイズ](./cu-types-explained#assess-capacity)によって異なります。
+データを挿入またはアップサートすると、データがベクトルデータベースの CU 容量を超えるため、このエラーが発生します。無料クラスターは 100 万個の 768 次元ベクトルを処理できます。Dedicated クラスターの容量は、[クラスタータイプと CU サイズ](./cu-types-explained#assess-capacity) によって異なります。
 
 この問題を解決するには、以下の手順に従ってください。
 
@@ -56,17 +56,17 @@ displayed_sidebar: default
 
 はい。クラスタータイプを変更するには、以下の手順に従ってください。
 
-1. 希望するクラスタータイプで新しいサービングクラスターを作成します。[計算ツール](https://zilliz.com/pricing#calculator)を使用して、この新しいサービングクラスターの Query CU を決定してください。
+1. 希望するクラスタータイプで新しいベクトルデータベースを作成します。この新しいベクトルデータベースのクエリ CU を決定するには、[計算ツール](https://zilliz.com/pricing#calculator) を使用します。
 
-1. 現在のサービングクラスターから、作成した新しいクラスターに[データを移行](./offline-migration)します。または、[お問い合わせ](https://support.zilliz.com/hc/en-us)いただき、クラスター間のデータ移行を依頼することもできます。お問い合わせの際は、ソースクラスターとターゲットクラスターを指定してください。
+1. 現在のベクトルデータベースから、作成したばかりの新しいクラスターに[データを移行](./offline-migration)します。または、[お問い合わせ](https://support.zilliz.com/hc/en-us) により、クラスター間のデータ移行を当社で代行することもできます。お問い合わせの際は、ソースクラスターとターゲットクラスターを指定してください。
 
 ### プロジェクトの作成後にクラウドリージョンを変更できますか？\{#can-i-change-the-cloud-region-of-my-project-after-it-is-created}
 
 いいえ。プロジェクトのリージョンは、プロジェクトの作成後に変更できません。別のリージョンを使用する場合は、新しいプロジェクトを作成してください。詳細については、[プロジェクトの管理](./manage-projects) を参照してください。
 
-### サービングクラスターの Query CU をスケールダウンするにはどうすればよいですか？\{#how-can-i-scale-down-the-query-cus-of-my-serving-cluster}
+### ベクトルデータベースのクエリ CU をスケールダウンするにはどうすればよいですか？\{#how-can-i-scale-down-the-query-cus-of-my-vector-database}
 
-はい。サービングクラスターの Query CU をスケールダウンするには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/signup)の **Summary** セクションに移動し、**Query CU** の横にある **Scale** をクリックします。スケーリングページが開き、Query CU の数を増減できます。サービングクラスターをスケールダウンする前に、新しい Query CU 数がデータ量とワークロード容量に対応できることを確認してください。
+はい。ベクトルデータベースのクエリ CU をスケールダウンするには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/signup) の **Summary** セクションに移動し、**Query CU** の横にある **Scale** をクリックします。スケーリングページが開き、クエリ CU の数を増減できます。ベクトルデータベースをスケールダウンする前に、新しいクエリ CU 数がデータ量とワークロード容量に対応できることを確認してください。
 
 詳細については、[クラスタースケーリングの計画](./plan-cluster-scaling) を参照してください。
 
@@ -150,7 +150,7 @@ Node.js SDK で Zilliz Cloud に接続できない場合は、次の点を試し
 
 ### 非アクティブなクラスターはどうなりますか？\{#what-happens-to-my-inactive-clusters}
 
-無料クラスターは、7 日間非アクティブな状態が続くと、通知のうえで自動的に一時停止されます。必要に応じていつでも再開できます。ただし、専用クラスターは、長期間非アクティブであっても自動的には一時停止されません。コストを節約するには、専用クラスターを手動で一時停止することをお勧めします。
+無料クラスターは、7 日間非アクティブな状態が続くと、通知の後に自動的に一時停止されます。必要に応じて、いつでもクラスターを再開できます。ただし、Dedicated クラスターは、長期間非アクティブな状態が続いても自動的に一時停止されません。コストを節約するには、Dedicated クラスターを手動で一時停止することをお勧めします。
 
 ### クラスターを一時停止すると料金が発生しますか？\{#will-i-be-charged-if-i-suspend-my-cluster}
 
@@ -158,7 +158,7 @@ Node.js SDK で Zilliz Cloud に接続できない場合は、次の点を試し
 
 ### 接続エンドポイントを取得するにはどうすればよいですか？\{#how-to-obtain-a-connection-endpoint}
 
-接続エンドポイントは、Zilliz Cloud Web コンソールから取得できます。使用するエンドポイントの種類の詳細については、[サービングクラスターへの接続](./connect-to-serving-cluster) および [オンデマンド検索用の接続](./connect-for-on-demand-search) を参照してください。
+エンドポイントは、Zilliz Cloud Web コンソールから取得できます。使用するエンドポイントの種類については、[サービングクラスターへの接続](./connect-to-vector-database) および [オンデマンド検索のための接続](./connect-for-vector-lakebase) を参照してください。
 
 ### Zilliz Cloud を Attu に接続できますか？\{#can-i-connect-zilliz-cloud-to-attu}
 
