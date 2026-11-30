@@ -1,4 +1,4 @@
-A database in a serving cluster is a logical container for collections hosted by a Dedicated serving cluster. Use this page to create, view, configure, use, and drop databases through a serving cluster endpoint.
+A database in a Vector Database is a logical container for collections hosted by a Dedicated cluster. Use this page to create, view, configure, use, and drop databases through a Vector Database endpoint.
 
 <div class="alert note">
 
@@ -8,7 +8,7 @@ This feature is available only with the Enterprise plan or higher.
 
 <div class="alert note">
 
-This page is for databases in serving clusters. For project-level databases queried with on-demand compute, see [Database for On-Demand Search](on-demand-database.md). For a comparison of database models, see [Database Explained](database-concept.md).
+This page is for databases in Vector Databases. For project-level databases queried with Vector Lakebase, see [Databases in Vector Lakebase](on-demand-database.md). For a comparison of database models, see [Database Explained](database-concept.md).
 
 </div>
 
