@@ -144,7 +144,7 @@ curl --request GET \
 
 ## クラスターのステータスについて\{#understand-cluster-status}
 
-Lake-Search クラスターは、リクエストのアクティビティに基づいてステータスを自動的に変更します。
+Lake-Search は、リクエストのアクティビティに基づいて自動的にステータスを変更します。
 
 | ステータス | 説明 |
 | --- | --- |
@@ -283,7 +283,7 @@ Lake-Search クラスターの名前、説明、自動サスペンド設定な�
 
 - **Web コンソールを使用する場合**
 
-    既存の Lake-Search クラスターの名前、説明、自動サスペンド時間、クエリ CU 数は、Web コンソールから変更できます。
+    Web コンソールでは、既存の Lake-Search クラスターのクラスター名、説明、自動サスペンド時間、クエリ CU 数を変更できます。
 
     ![M2XMwoWoih17BRbqhGhcb6i9njg](https://zdoc-images.s3.us-west-2.amazonaws.com/M2XMwoWoih17BRbqhGhcb6i9njg.png)
 
@@ -601,6 +601,5 @@ curl --request DELETE \
 ## 関連トピック\{#related-topics}
 
 - Lake-Search クラスターを作成するには、[Lake-Search を作成する](./create-lake-search-cluster) を参照してください。
-
 
 - プロジェクトエンドポイント経由で接続するには、[Lake-Search の Search 用の接続](./connect-for-lake-search) を参照してください。

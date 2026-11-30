@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Lake-Search は、Lake-Search での検索とクエリワークロードにコンピュートリソースを提供します。リクエストを受信すると起動し、アイドル状態になるとゼロにスケールバックするため、バッチ検索、検証、探索、および常時稼働の提供を必要としないワークロードに適しています。 | BYOC"
+description: "Lake-Search は、Lake-Search での検索とクエリワークロード向けのコンピュートリソースを提供します。リクエストが到着すると起動し、アイドル状態になるとゼロにスケールバックするため、バッチ検索、検証、探索、および常時稼働のサービス提供を必要としないワークロードに適しています。 | BYOC"
 type: origin
 token: RoxawNJhki1vXXkFsEEc7laMnxe
 sidebar_position: 1
@@ -30,7 +30,7 @@ import Procedures from '@site/src/components/Procedures';
 
 </FeatureNote>
 
-Lake-Search は、Lake-Search での検索とクエリワークロードにコンピュートリソースを提供します。リクエストが到着すると起動し、アイドル状態になるとゼロにスケールバックするため、バッチ検索、検証、探索、常時稼働の提供を必要としないワークロードに適しています。
+Lake-Search は、Lake-Search での検索とクエリワークロード向けのコンピュートリソースを提供します。リクエストが到着すると起動し、アイドル状態になるとゼロにスケールバックするため、バッチ検索、検証、探索、および常時稼働のサービス提供を必要としないワークロードに適しています。
 
 ## 事前準備\{#prerequisites}
 

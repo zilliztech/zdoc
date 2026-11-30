@@ -1,12 +1,12 @@
 ---
-title: "ベクトルデータベース内のデータベース | BYOC"
+title: "サービングクラスター内のデータベース | BYOC"
 slug: /database
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "ベクトルデータベース内のデータベースは、Dedicated クラスターでホストされるコレクションの論理コンテナです。このページでは、ベクトルデータベースのエンドポイント経由でデータベースの作成、参照、設定、使用、削除を行う方法について説明します。 | BYOC"
+description: "サービングクラスター内のデータベースは、Dedicated サービングクラスターでホストされるコレクションの論理コンテナーです。このページでは、サービングクラスターのエンドポイントを通じて、データベースの作成、表示、設定、使用、削除を行う方法について説明します。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-database
@@ -20,9 +20,9 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# ベクトルデータベース内のデータベース
+# サービングクラスター内のデータベース
 
-ベクトルデータベース内のデータベースは、Dedicated クラスターでホストされるコレクションの論理コンテナです。このページでは、ベクトルデータベースのエンドポイント経由でデータベースの作成、参照、設定、使用、削除を行う方法について説明します。
+サービングクラスター内のデータベースは、Dedicated サービングクラスターでホストされるコレクションの論理コンテナーです。このページでは、サービングクラスターのエンドポイントを通じて、データベースの作成、表示、設定、使用、削除を行う方法について説明します。
 
 <Admonition type="info" icon="📘" title="Notes">
 
@@ -32,7 +32,7 @@ import TabItem from '@theme/TabItem';
 
 <Admonition type="info" icon="📘" title="Notes">
 
-このページは、ベクトルデータベース内のデータベースを対象としています。ベクトル Lakebase でクエリするプロジェクトレベルのデータベースについては、[ベクトル Lakebase のデータベース](./on-demand-database) を参照してください。データベースモデルの比較については、[データベースの概要](./database-concept) を参照してください。
+このページでは、サービングクラスター内のデータベースについて説明します。Lake-Search でクエリされるプロジェクトレベルのデータベースについては、[Lake-Search 内のデータベース](./on-demand-database) を参照してください。データベースモデルの比較については、[データベースの概要](./database-concept) を参照してください。
 
 </Admonition>
 
@@ -502,9 +502,9 @@ curl --request POST \
 
 ## データベースプロパティの管理\{#manage-database-properties}
 
-各データベースには独自のプロパティがあります。[データベースの作成](./database#create-database) で説明されているように、データベースの作成時にプロパティを設定するか、既存のデータベースのプロパティを変更および削除できます。
+各データベースには独自のプロパティがあります。[データベースの作成](./database#create-database) で説明されているようにデータベースの作成時にプロパティを設定するか、既存のデータベースのプロパティを変更および削除できます。
 
-ベクトルデータベース内のデータベースでは、以下のデータベースプロパティを設定できます。
+サービングクラスター内のデータベースでは、次のデータベースプロパティを設定できます。
 
 | プロパティ | 説明 |
 | --- | --- |
@@ -986,4 +986,4 @@ Zilliz Cloud では、権限を管理するためにロールベースアクセ�
 
 - [データベースの概要](./database-concept)
 
-- [ベクトル Lakebase のデータベース](./on-demand-database)
+- [Lake-Search 内のデータベース](./on-demand-database)

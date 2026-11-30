@@ -46,9 +46,9 @@ import Procedures from '@site/src/components/Procedures';
 
 <Admonition type="info" title="Notes">
 
-- Lake-Search データベースで作成した外部コレクションは、インデックスの削除をサポートしていません。
+- Lake-Search データベースで作成した外部コレクションでは、インデックスの削除はサポートされていません。
 
-- 外部コレクションは Lake-Search データベースでのみ作成できます。Serving 用の Dedicated クラスターでの外部コレクションの作成は、近日中にサポートされる予定です。
+- 外部コレクションは Lake-Search データベースでのみ作成できます。Serving Dedicated クラスターでの外部コレクションの作成は、近日サポート予定です。
 
 - 別の Dedicated クラスター上のコレクションから外部コレクションを作成する場合（`milvus://` ソース）、現在は SDK および RESTful API を通じてのみ利用でき、コンソールではこのソースタイプはサポートされていません。
 
