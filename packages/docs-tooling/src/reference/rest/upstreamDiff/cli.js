@@ -427,7 +427,7 @@ function registerAssembleCommand(command) {
             const tally = Object.entries(stances).sort(([left], [right]) => left.localeCompare(right)).map(([action, count]) => `${action}=${count}`).join(', ')
             console.log(`assembled ${changeSet.entries.length} entr(ies) from ${decisions.length} decision(s) (${tally}); `
                 + `auto lanes: ${reports.placementsApplied.length} placed, ${reports.unplaced.length} unplaced, ${reports.pendingConfirmation.length} pending confirmation; `
-                + `reports: ${reports.descriptionDrift.length} prose, ${reports.deletions.length} retirement(s), ${reports.crossTrackDeletions.length} cross-track retirement(s), ${reports.adjudicationDeviations.length} adjudication deviation(s) -> ${opts.out}`)
+                + `reports: ${reports.descriptionDrift.length} prose, ${reports.deletions.length} retirement(s), ${reports.crossTrackDeletions.length} cross-track retirement(s), ${reports.crossTrackRequiredArrays.length} cross-track required-array(s), ${reports.adjudicationDeviations.length} adjudication deviation(s) -> ${opts.out}`)
         })
 }
 
