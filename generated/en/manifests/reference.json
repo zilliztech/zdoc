@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "2cf6a0c4499654c5c6aa1c5ae8d2379bdb399f3b",
+  "sourceCommit": "8cf0cfcca382b43c7c8c22e4bab3b8fe93cd618d",
   "records": [
     {
       "manual": "cli",
@@ -4725,7 +4725,7 @@
     {
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Client/Client-AsyncMilvusClient.md",
-      "sourceHash": "38cc8725341209a695d8c7965d02407ecfd732bcb62977e614014a350d97503d"
+      "sourceHash": "0e28fca0a6bde2d916cb0c1850643c8add74ba7cdb07653525d945762cc34465"
     },
     {
       "manual": "python",
