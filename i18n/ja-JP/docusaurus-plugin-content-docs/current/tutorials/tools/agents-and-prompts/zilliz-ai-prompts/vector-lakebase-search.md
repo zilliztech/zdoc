@@ -18,7 +18,7 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 
 
-# ベクトル Lakebase Search
+# Lake-Search での検索
 
 AI 搭載 IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できます。
 

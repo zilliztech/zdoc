@@ -3016,9 +3016,9 @@
       "translatedAt": "2026-11-30T13:25:38.992Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/vector-lakebase-cost.md": {
-      "sourceHash": "ce1003fc80be0037dc4ceff7cf5e81cfb51c752d8c6afdfe0ad3dd12fbd9bff1",
+      "sourceHash": "a2f9609c5c7526a618b6fdbcdd9de1f1560521d858203ad383db3524f845fc93",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/vector-lakebase-cost.md",
-      "translatedAt": "2026-11-30T08:05:22.976Z"
+      "translatedAt": "2026-11-30T13:30:25.901Z"
     },
     "content/en/guides/tutorials/management/identity-management/identity-management-overview.md": {
       "sourceHash": "025c7296504d1332820984ba1459bc4171470bd396ea7a804eff0303e230c020",
@@ -3296,9 +3296,9 @@
       "translatedAt": "2026-08-04T05:07:59.795Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/vector-lakebase-search.md": {
-      "sourceHash": "ca1d5042895666fca1c88a8f85a67afb5c0bbbc8feb0d69b2b3d670c2afdea3a",
+      "sourceHash": "527e18840820369fad0cab10910f7d96790a29cd57c70604059f100b42d99e94",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/vector-lakebase-search.md",
-      "translatedAt": "2026-11-30T08:08:52.736Z"
+      "translatedAt": "2026-11-30T13:30:25.901Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md": {
       "sourceHash": "320f59a43de0157b25b12929cd345a3a86b4dd4c7335afa5b456476975b48ca1",

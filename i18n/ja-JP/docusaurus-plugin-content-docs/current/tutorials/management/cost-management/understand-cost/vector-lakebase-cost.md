@@ -18,7 +18,7 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 
 
-# ベクトル Lakebase のコスト
+# Lake-Search のコスト
 
 Zilliz Cloud の ベクトル Lakebase は従量課金モデルを採用しています。ワークロードで消費されたクエリコンピュートとインデックス構築コンピュートに対して課金されます。
 
