@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Cohere Ranker は Cohere の rerank モデルを活用し、取得した候補にセマンティックリランキングを適用することで結果の順序を改善します。 | Cloud"
+description: "Cohere Ranker は Cohere のリランクモデルを活用し、取得した候補にセマンティックなリランキングを適用することで、結果の順序を改善します。 | Cloud"
 type: origin
 token: Mtxfwvu2fiOLwXkcURCcJxDPnLd
 sidebar_position: 1
@@ -21,43 +21,43 @@ import TabItem from '@theme/TabItem';
 
 # Cohere Ranker
 
-Cohere Ranker は、[Cohere](https://cohere.com/) の rerank モデルを活用し、取得した候補にセマンティックリランキングを適用することで結果の順序を改善します。
+Cohere Ranker は、[Cohere](https://cohere.com/) のリランクモデルを活用し、取得した候補にセマンティックなリランキングを適用することで、結果の順序を改善します。
 
-取得関数や埋め込み関数とは異なり、Cohere Ranker は**取得後のステップ**として実行されます。クエリとドキュメントテキストの間のセマンティックな関連性を評価し、それに応じて候補結果を並べ替えます。
+検索や埋め込み関数とは異なり、Cohere Ranker は**検索後のステップ**として実行されます。クエリとドキュメントテキスト間のセマンティックな関連性を評価し、それに応じて候補結果を並べ替えます。
 
 Cohere Ranker は、次のような場合に特に役立ちます。
 
-- 取得した結果は関連しているものの、順序が最適ではない場合
+- 取得された結果は関連性があるものの、理想的な順序になっていない場合
 
-- ベクトル距離だけでなく、セマンティックな関連性がより重要な場合
+- ベクトル距離だけよりもセマンティックな関連性が重要な場合
 
-- 多言語または長文テキストのリランキングが必要な場合
+- 多言語または長いテキストのリランキングが必要な場合
 
 ## 事前準備\{#before-you-start}
 
 Cohere Ranker を使用する前に、次の前提条件を満たしていることを確認してください。
 
-- **rerank モデルを選択する**
+- **リランクモデルを選択する**
 
-    `rerank-english-v3.0` など、使用する Cohere rerank モデルを決定します。選択したモデルによって、リランキング時にセマンティックな関連性をどのように評価するかが決まります。詳細については、[Cohere 公式ドキュメント](https://docs.cohere.com/docs/models#rerank) を参照してください。
+    使用する Cohere のリランクモデル（`rerank-english-v3.0` など）を決定します。この選択により、リランキング時にセマンティックな関連性を評価する方法が決まります。詳細については、[Cohere 公式ドキュメント](https://docs.cohere.com/docs/models#rerank) を参照してください。
 
-- **Cohere と統合し、integration ID を取得する**
+- **Cohere と連携して連携 ID を取得する**
 
-    Cohere Ranker を使用するには、まず [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) で Cohere をモデルプロバイダーとして統合する必要があります。詳細な手順については、[モデルプロバイダーとの統合](./integrate-with-model-providers) を参照してください。
+    Cohere Ranker を使用するには、まず [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) で Cohere をモデルプロバイダーとして連携する必要があります。詳細な手順については、[モデルプロバイダーとの連携](./integrate-with-model-providers) を参照してください。
 
-- **rerank 可能なテキストフィールドを含むコレクションスキーマを計画する**
+- **リランク可能なテキストフィールドを含むコレクションスキーマを計画する**
 
-    コレクションに、rerank 対象のテキストを含む `VARCHAR` フィールドが 1 つ含まれていることを確認してください。
+    コレクションに、リランクするテキストを格納する `VARCHAR` フィールドが 1つ含まれていることを確認してください。
 
 ## Cohere Ranker を使用する\{#use-cohere-ranker}
 
-このセクションでは、検索時に Cohere Ranker を適用して取得した結果をリランキングする方法を説明します。
+このセクションでは、検索時に Cohere Ranker を適用して、取得した結果をリランクする方法を説明します。
 
 Cohere Ranker は検索時に定義および適用されるため、クエリごとにリランキングを有効または無効にできます。
 
 ### 準備\{#preparations}
 
-次のセットアップでは、検索とリランキングに使用するコレクションとサンプルデータを準備します。
+次の設定では、検索とリランキング用のコレクションとサンプルデータを準備します。
 
 <details>
 
@@ -478,17 +478,17 @@ curl --request POST \
 
 </details>
 
-### rerank 関数を定義する\{#define-the-rerank-function}
+### リランク関数を定義する\{#define-the-rerank-function}
 
-Cohere Ranker は、コレクションスキーマの一部としてではなく、**検索時に**定義されます。
+Cohere Ranker は、コレクションスキーマの一部ではなく、**検索時に**定義されます。
 
-rerank 関数では、次の項目を指定します。
+リランク関数では、次の項目を指定します。
 
-- リランキングの対象となるテキストフィールド（`VARCHAR`）
+- リランクするテキストフィールド（`VARCHAR`）
 
-- 使用する Cohere rerank モデル
+- 使用する Cohere のリランクモデル
 
-- 関連性を評価する対象のクエリテキスト
+- 関連性の評価対象となるクエリテキスト
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -600,9 +600,12 @@ const cohere_ranker = {
 <TabItem value='csharp'>
 
 ```csharp
-// Note: model rerank functions with provider-specific params (provider/model_name/
-// credential/integration_id) are not yet supported in milvus-sdk-csharp as of v3.0.0
-// (FunctionSchema.Params cannot be populated externally).
+var cohereRanker = new ModelRerank("cohere_semantic_ranker")
+    .WithProvider("cohere")
+    .WithQueries(new[] { "renewable energy developments" });
+cohereRanker.InputFieldNames.Add("document");
+cohereRanker.Params["model_name"] = "rerank-english-v3.0";
+cohereRanker.Params["integration_id"] = "YOUR_INTEGRATION_ID";
 ```
 
 </TabItem>
@@ -619,11 +622,11 @@ const cohere_ranker = {
 
 <Admonition type="info" title="Notes">
 
-`queries` 内の文字列数は、検索リクエストで発行されるクエリ数と一致している必要があります。
+`queries` 内の文字列数は、検索リクエストで発行されるクエリの数と一致する必要があります。
 
 </Admonition>
 
-### rerank 関数を使用して検索する\{#search-with-the-rerank-function}
+### リランク関数を使用して検索する\{#search-with-the-rerank-function}
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -694,7 +697,9 @@ cohere_ranker := entity.NewFunction().
     WithParam("queries", []string{"renewable energy developments"})
 cohere_ranker.WithParam("integration_id", "YOUR_INTEGRATION_ID")
 
-results, err := client.Search(ctx, milvusclient.NewSearchOption(collectionName, 3, []entity.Vector{entity.FloatVector{0.12, 0.21, 0.29, 0.41}}).
+query_vector := entity.FloatVector{0.12, 0.21, 0.29, 0.41}
+
+results, err := client.Search(ctx, milvusclient.NewSearchOption(collectionName, 3, []entity.Vector{query_vector}).
     WithANNSField("dense").
     WithOutputFields("document").
     // highlight-next-line
@@ -761,13 +766,15 @@ cohere_function->AddParam("queries", "[\"renewable energy developments\"]");
 cohere_function->AddParam("integration_id", "YOUR_INTEGRATION_ID");
 cohere_ranker->AddFunction(cohere_function);
 
+std::vector<float> query_vector = {0.12f, 0.21f, 0.29f, 0.41f};
+
 milvus::SearchRequest request = milvus::SearchRequest()
     .WithCollectionName(collection_name)
     .WithRerank(cohere_ranker)
     .WithLimit(3)
     .WithAnnsField("dense")
     .AddOutputField("document")
-    .AddFloatVector(std::vector<float>{0.12f, 0.21f, 0.29f, 0.41f});
+    .AddFloatVector(query_vector);
 
 milvus::SearchResponse response;
 auto status = client->Search(request, response);
@@ -825,8 +832,21 @@ console.log(results);
 <TabItem value='csharp'>
 
 ```csharp
-// Note: searching with a model rerank function is not yet supported in
-// milvus-sdk-csharp as of v3.0.0 (FunctionSchema.Params cannot be populated externally).
+// Execute search with the Cohere rerank function
+var queryVector = new ReadOnlyMemory<float>(new float[] { 0.12f, 0.21f, 0.29f, 0.41f }); // Replace with your query vector
+
+SearchResp results = await client.SearchAsync(new SearchReq
+{
+    CollectionName = collectionName,
+    Vectors = [queryVector],
+    VectorFieldName = "dense",
+    Limit = 3,
+    Parameters = new SearchParameters
+    {
+        OutputFields = { "document" },
+        FunctionScoreReranker = cohereRanker
+    }
+});
 ```
 
 </TabItem>
@@ -866,21 +886,20 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-この検索では、次の処理が実行されます。
+この検索では、次の処理が行われます。
 
 1. Zilliz Cloud がベクトル検索を使用して候補を取得します。
 
 1. Cohere Ranker が各候補のセマンティックな関連性を評価します。
 
-1. 結果セットが返される前に並べ替えられます。
+1. 結果セットは返される前に並べ替えられます。
 
 ## 次のステップ\{#next-steps}
 
 Cohere Ranker はハイブリッド検索でも使用できます。
 
-検索とハイブリッド検索では、同じ方法でランカーを適用します。
+検索とハイブリッド検索では、ランカーが同じ方法で適用されます。
 
-どちらの場合も、検索時に `ranker` パラメーターを介して rerank 関数を渡します。
+どちらの場合も、検索時に `ranker` パラメーターを介してリランク関数を渡します。
 
 詳細については、[マルチベクトルハイブリッド検索](./hybrid-search) を参照してください。
-

@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud のコレクションでは、検索またはクエリの結果として最大 16,384 件のエンティティを取得できます。topK の上限を超えてさらに多くのエンティティを取得するには、複雑で時間のかかるイテレーターを使用する代わりに、クエリモードを設定して、Zilliz Cloud が 1 回の検索またはクエリの結果に数百万件のエンティティを含められるようにします。 | Cloud"
+description: "Zilliz Cloud のコレクションでは、検索またはクエリの結果で最大 16,384 エンティティを取得できます。topK の上限を超えてさらに多くのエンティティを取得するには、複雑で時間のかかるイテレーターを使用する代わりに、クエリモードを設定して、Zilliz Cloud が単一の検索またはクエリ結果に数百万のエンティティを含められるようにします。 | Cloud"
 type: origin
 token: RH6MwFlaCig6LRkR6Qec206OnUc
 sidebar_position: 7
@@ -19,53 +19,53 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Large TopK の使用方法
+# Large TopK の使用
 
-Zilliz Cloud のコレクションでは、検索またはクエリの結果として最大 16,384 件のエンティティを取得できます。topK の上限を超えてさらに多くのエンティティを取得するには、複雑で時間のかかるイテレーターを使用する代わりに、クエリモードを設定して、Zilliz Cloud が 1 回の検索またはクエリの結果に数百万件のエンティティを含められるようにします。
+Zilliz Cloud のコレクションでは、検索またはクエリの結果で最大 16,384 エンティティを取得できます。topK の上限を超えてさらに多くのエンティティを取得するには、複雑で時間のかかるイテレーターを使用する代わりに、クエリモードを設定して、Zilliz Cloud が単一の検索またはクエリ結果に数百万のエンティティを含められるようにします。
 
 <Admonition type="info" title="Notes">
 
-この機能は、Milvus v2.6.x と互換性のある Zilliz Cloud クラスターで利用できます。この機能を試す場合は、[お問い合わせください](https://support.zilliz.com/hc/en-us)。
+この機能は、Milvus v2.6.x と互換性のある Zilliz Cloud クラスターで利用できます。この機能をお試しいただく場合は、[お問い合わせください](https://support.zilliz.com/hc/en-us)。
 
 </Admonition>
 
 ## 概要\{#overview}
 
-デフォルトでは、Zilliz Cloud のコレクションは、検索またはクエリ操作で最大 **16,384** の topK をサポートします。バッチ類似検索やデータマイニングなどのシナリオで、1 回のリクエストでより多くのエンティティを取得する必要がある場合は、コレクションの `query_mode` プロパティを `large_topk` に設定して、**Large TopK** モードを有効にできます。これにより、topK の上限が **1,000,000**（100 万）件のエンティティに引き上げられます。
+デフォルトでは、Zilliz Cloud のコレクションは、検索またはクエリ操作で最大 **16,384** の topK をサポートします。バッチ類似検索やデータマイニングなどのシナリオで、1 回のリクエストでより多くのエンティティを取得する必要がある場合は、コレクションの `query_mode` プロパティを `large_topk` に設定して、**Large TopK** モードを有効にできます。これにより、topK の上限が **1,000,000**（100 万）エンティティに引き上げられます。
 
-Large TopK を有効にすると、基盤となるインデックス戦略がデフォルトの Auto インデックス から、**RaBitQ** のディープ圧縮を備えた **IVF（Inverted File インデックス）** に変更されます。この戦略は、小規模な K のクエリ性能と引き換えに、高い再現率での大規模範囲検索に最適化されています。
+Large TopK を有効にすると、基盤となるインデックス戦略がデフォルトの Auto インデックス から、**RaBitQ** による高度な圧縮を備えた **IVF（Inverted File インデックス）** に変更されます。この戦略は、small-K クエリのパフォーマンスと引き換えに、高い再現率と広範囲の取得に最適化されています。
 
 ## Large TopK を使用する場合\{#when-to-use-large-topk}
 
-Large TopK は、1 回の検索で非常に多くの類似エンティティを取得する必要があるシナリオ向けに設計されています。例えば、次のような場合です。
+Large TopK は、1 回の検索で非常に多数の類似エンティティを取得する必要がある次のようなシナリオ向けに設計されています。
 
-- **バッチ類似検索**: 指定したクエリベクトルに対して、最も類似する上位 100,000 件または 1,000,000 件の項目を検索します。
+- **バッチ類似検索**: 指定したクエリベクトルに対して、最も類似する上位 100,000 または 1,000,000 件のアイテムを検索します。
 
-- **データマイニングと分析**: 後続の処理、フィルタリング、またはモデルトレーニング用に大規模な候補セットを抽出します。
+- **データマイニングと分析**: ダウンストリーム処理、フィルタリング、またはモデルトレーニング用の大規模な候補セットを抽出します。
 
-- **リグレッションテストの準備**: 大規模な結果セットを取得し、シミュレーションチーム用のテストコーパスを構築します。
+- **回帰テストの準備**: シミュレーションチーム用のテストコーパスを構築するため、大規模な結果セットを取得します。
 
-topK が小さい（例: 上位 10 件または上位 100 件）対話型のレイテンシー重視のオンラインクエリには、デフォルトのクエリモードをお勧めします。
+small topK（例：top 10 または top 100）を使用する、対話型でレイテンシーに敏感なオンラインクエリには、デフォルトのクエリモードをお勧めします。
 
-## 前提条件とトレードオフ\{#prerequisites-and-trade-offs}
+## 事前準備とトレードオフ\{#prerequisites-and-trade-offs}
 
 Large TopK を有効にする前に、次のトレードオフに注意してください。
 
-- **小規模な K の性能低下**: `large_topk` に切り替えると、小規模な K のクエリ（K < 16,384）は、デフォルトモードと比較してレイテンシーが増加し、再現率が低下します。
+- **Small-K のパフォーマンス低下**: `large_topk` に切り替えると、small-K クエリ（K < 16,384）はデフォルトモードと比べてレイテンシーが増加し、再現率が低下します。
 
-- **クエリレイテンシー**: Large TopK クエリは、標準のクエリよりもレイテンシーが大幅に高くなります。topK が 100,000 の場合は数秒、topK が 1,000,000 の場合は数分かかることがあります。
+- **クエリのレイテンシー**: Large TopK クエリは標準クエリよりレイテンシーが大幅に高くなります。topK が 100,000 の場合、数秒かかることがあり、topK が 1,000,000 の場合は数分かかることがあります。
 
-- **リソース使用量**: 1 回の大規模な TopK クエリは、結果の並べ替えに数ギガバイトのメモリを消費する場合があります。Perf クラスターでは、同じクラスターで実行されている他のクエリに影響する可能性があります。
+- **リソース使用量**: 1 つの Large TopK クエリは、結果の並べ替えに数ギガバイトのメモリを消費する可能性があります。Perf クラスターでは、同じクラスターで実行されている他のクエリに影響する可能性があります。
 
-- **オフラインでの利用を推奨**: バッチワークロードでは、ベクトル Lakebase データベースの使用を検討してください。データベースはオンデマンド CU を使用し、オンラインサービスに影響を与えません。
+- **オフライン利用の推奨**: バッチワークロードには、Lake-Search データベースの使用を検討してください。データベースはオンデマンド CU を使用し、オンラインサービスには影響しません。
 
-- **インデックスの再構築が必要**: コレクションにすでにベクトルインデックスがある場合は、Large TopK を有効にする前に、既存のインデックスをリリースして削除する必要があります。再構築中は検索を利用できません。
+- **インデックスの再構築が必要**: コレクションに既にベクトルインデックスがある場合は、Large TopK を有効にする前に既存のインデックスをリリースして削除する必要があります。再構築中は検索を利用できません。
 
 ## Large TopK を有効にする\{#enable-large-topk}
 
 ### コレクション作成時（推奨）\{#during-collection-creation-recommended}
 
-コレクションで Large TopK が必要になることがわかっている場合は、後から切り替えるコストを避けるため、作成時に指定します。
+コレクションで Large TopK が必要になるとわかっている場合は、後から切り替えるコストを避けるため、作成時に指定してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -348,7 +348,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-### 既存のコレクション\{#on-an-existing-collection}
+### 既存のコレクションの場合\{#on-an-existing-collection}
 
 ベクトルインデックスのない既存のコレクションでは、Large TopK を直接有効にできます。
 
@@ -556,7 +556,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-ベクトルインデックスの**ある**既存のコレクションでは、最初にインデックスを削除し、次にモードを有効にして、最後にインデックスを再作成する必要があります。
+ベクトルインデックスが**ある**既存のコレクションでは、まずインデックスを削除し、次にモードを有効にしてから、最後にインデックスを再作成する必要があります。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -897,7 +897,7 @@ curl --request POST \
 
 ### Large TopK を無効にする\{#disable-large-topk}
 
-デフォルトのクエリモードに戻すには、`query_mode` プロパティを削除します。この場合も、最初に既存のインデックスをリリースして削除する必要があることに注意してください。
+デフォルトのクエリモードに戻すには、`query_mode` プロパティを削除します。この場合も、先に既存のインデックスをリリースして削除する必要があることに注意してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1136,9 +1136,9 @@ curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/load" \
 
 ## Large TopK 検索を実行する\{#perform-a-large-topk-search}
 
-Large TopK を有効にしたら、標準の `search` メソッドで大きな `limit` 値を使用します。
+Large TopK を有効にしたら、大きな `limit` 値を指定して標準の `search` メソッドを使用します。
 
-### オンライン検索（ベクトル データベース）\{#online-search-vector-database}
+### オンライン検索（Serving クラスター）\{#online-search-serving-cluster}
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1262,7 +1262,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-### オフライン検索（ベクトル Lakebase）\{#offline-search-vector-lakebase}
+### オフライン検索（Lake-Search）\{#offline-search-lake-search}
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1514,31 +1514,31 @@ UploadFilesResult result = volumeFileManager.uploadFilesAsync(request).get();
 </TabItem>
 </Tabs>
 
-## パフォーマンスの見積もり\{#performance-expectations}
+## パフォーマンスの目安\{#performance-expectations}
 
-次の表は、Large TopK クエリのパフォーマンス特性をまとめたものです。
+次の表に、Large TopK クエリのパフォーマンス特性をまとめます。
 
 | メトリクス | デフォルトモード | Large TopK モード |
 | --- | --- | --- |
 | TopK の上限 | 16,384 | 1,000,000 |
-| 小規模な K のレイテンシー | ミリ秒 | 高くなる（低下） |
-| 大規模な K のレイテンシー | 非サポート | 数秒から数分 |
+| Small-K のレイテンシー | ミリ秒 | 高くなる（低下） |
+| Large-K のレイテンシー | サポートされていません | 数秒から数分 |
 | クエリあたりのメモリ | 低 | 最大数 GB |
-| 同時実行性 | 高 | 制限あり（キューイング） |
+| 同時実行数 | 高 | 制限あり（キューイング） |
 | 最適な用途 | オンラインでの対話 | バッチ、データマイニング |
 
-Zilliz Cloud は、リソースの枯渇を防ぐため、Large TopK クエリに同時実行制御を適用します。同時実行数の上限を超えたリクエストはキューに入り、リソースが利用可能になったときに処理されます。
+Zilliz Cloud は、リソースの枯渇を防ぐために Large TopK クエリに同時実行制御を適用します。同時実行数の上限を超えたリクエストはキューに追加され、リソースが利用可能になると処理されます。
 
 ## 制限事項\{#limitations}
 
 - クエリモードを切り替えるには、ベクトルインデックスを再構築する必要があります。再構築中は、コレクションの検索を利用できません。
 
-- Large TopK はコレクションレベルの設定です。コレクション上のすべてのインデックスが影響を受けます。
+- Large TopK はコレクションレベル設定です。コレクション上のすべてのインデックスが影響を受けます。
 
-- 3 つのクラスタータイプ（Performance-optimized、Capacity-optimized、Tiered Storage）はすべて Large TopK をサポートします。
+- 3 種類のクラスター（Performance-optimized、Capacity-optimized、Tiered Storage）はすべて Large TopK をサポートしています。
 
 ## FAQ\{#faq}
 
 **Q: 頻繁に切り替えることはできますか？**
 
-技術的には可能ですが、推奨されません。切り替えるたびにインデックスのリリース、削除、再作成が必要になり、その間は検索を利用できません。ベクトル Lakebase では、再構築のたびに インデックス Build CU の料金も発生します。
+技術的には可能ですが、推奨されません。切り替えるたびにインデックスのリリース、削除、再作成が必要となり、その間は検索を利用できません。Lake-Search では、再構築のたびに インデックス Build CU の料金が発生します。

@@ -1,5 +1,5 @@
 ---
-title: "スキーマの概要 | BYOC"
+title: "スキーマの説明 | BYOC"
 slug: /schema-explained
 sidebar_label: "概要"
 beta: FALSE
@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "スキーマはコレクションのデータ構造を定義します。コレクションを作成する前に、スキーマの設計を検討する必要があります。このページでは、コレクションスキーマを理解し、独自のサンプルスキーマを設計できるように説明します。 | BYOC"
+description: "スキーマはコレクションのデータ構造を定義します。コレクションを作成する前に、そのスキーマの設計を検討する必要があります。このページでは、コレクションスキーマを理解し、独自のサンプルスキーマを設計できるように説明します。 | BYOC"
 type: origin
 token: Vs4YwNnvzitoQ8kunlGcWMJInbf
 sidebar_position: 1
@@ -19,13 +19,13 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# スキーマの概要
+# スキーマの説明
 
 スキーマはコレクションのデータ構造を定義します。コレクションを作成する前に、そのスキーマの設計を検討する必要があります。このページでは、コレクションスキーマを理解し、独自のサンプルスキーマを設計できるように説明します。
 
 ## 概要\{#overview}
 
-Zilliz Cloud では、コレクションスキーマはリレーショナルデータベースのテーブルに相当し、Zilliz Cloud がコレクション内のデータをどのように整理するかを定義します。
+Zilliz Cloud では、コレクションスキーマはリレーショナルデータベースのテーブルを構成し、Zilliz Cloud がコレクション内のデータをどのように整理するかを定義します。
 
 適切に設計されたスキーマは、データモデルを抽象化し、検索を通じてビジネス目標を達成できるかどうかを決定するため、不可欠です。さらに、コレクションに挿入されるデータの各行はスキーマに従う必要があるため、データの一貫性と長期的な品質の維持に役立ちます。技術的な観点では、明確に定義されたスキーマにより、列データのストレージが適切に整理され、インデックス構造がよりクリーンになるため、検索パフォーマンスが向上します。
 
@@ -33,7 +33,7 @@ Zilliz Cloud では、コレクションスキーマはリレーショナルデ�
 
 ![RoJFbyTsuoY8mHxoBBicgBH9nTc](https://zdoc-images.s3.us-west-2.amazonaws.com/rojfbytsuoy8mhxobbicgbh9ntc.png "RoJFbyTsuoY8mHxoBBicgBH9nTc")
 
-検索システムのデータモデル設計では、ビジネスニーズを分析し、情報をスキーマで表現されたデータモデルに抽象化します。たとえば、テキストを検索するには、リテラル文字列を「埋め込み」によってベクトルに変換し、ベクトル検索を有効にして「インデックス付け」する必要があります。この基本的な要件に加えて、公開タイムスタンプや著者などの他のプロパティを保存する必要がある場合があります。このメタデータにより、フィルタリングを通じてセマンティック検索を絞り込み、特定の日付以降に公開されたテキストや特定の著者によるテキストのみを返すことができます。また、これらのスカラーをメインテキストとともに取得して、アプリケーションで検索結果を表示することもできます。これらのテキスト部分を整理するために、それぞれに整数または文字列で表現される一意の識別子を割り当てる必要があります。これらの要素は、高度な検索ロジックを実現するために不可欠です。
+検索システムのデータモデル設計では、ビジネスニーズを分析し、情報をスキーマで表現されたデータモデルに抽象化します。たとえば、テキストを検索するには、リテラル文字列を「埋め込み」によってベクトルに変換し、ベクトル検索を有効にして「インデックス化」する必要があります。この基本的な要件に加えて、公開タイムスタンプや著者などの他のプロパティを保存する必要がある場合があります。このメタデータにより、フィルタリングを通じてセマンティック検索を絞り込み、特定の日付以降に公開されたテキストや特定の著者によるテキストのみを返すことができます。また、これらのスカラーを本文とともに取得して、アプリケーションで検索結果をレンダリングすることもできます。これらのテキスト断片を整理するために、各テキスト断片に一意の識別子を割り当て、整数または文字列として表現する必要があります。これらの要素は、高度な検索ロジックを実現するために不可欠です。
 
 適切に設計されたスキーマを作成する方法については、[スキーマ設計の実践](./schema-design-hands-on) を参照してください。
 
@@ -127,9 +127,9 @@ export schema='{
 </TabItem>
 </Tabs>
 
-## 主フィールドを追加する\{#add-primary-field}
+## プライマリフィールドを追加する\{#add-primary-field}
 
-コレクションの主フィールドはエンティティを一意に識別します。受け付ける値は **Int64** または **VarChar** のみです。次のコードスニペットは、主フィールドを追加する方法を示しています。
+コレクションのプライマリフィールドは、エンティティを一意に識別します。受け付ける値は **Int64** または **VarChar** のみです。次のコードスニペットは、プライマリフィールドを追加する方法を示しています。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -240,17 +240,17 @@ export schema="{
 </TabItem>
 </Tabs>
 
-フィールドを追加するときに、その `is_primary` プロパティを `True` に設定すると、フィールドを主フィールドとして明示的に指定できます。主フィールドはデフォルトで **Int64** 値を受け付けます。この場合、主フィールドの値は `12345` のような整数にする必要があります。主フィールドで **VarChar** 値を使用する場合、値は `my_entity_1234` のような文字列にする必要があります。
+フィールドを追加するときに、その `is_primary` プロパティを `True` に設定すると、フィールドをプライマリフィールドとして明示的に指定できます。プライマリフィールドはデフォルトで **Int64** 値を受け付けます。この場合、プライマリフィールドの値は `12345` のような整数にする必要があります。プライマリフィールドで **VarChar** 値を使用する場合、値は `my_entity_1234` のような文字列にする必要があります。
 
-また、`autoId` プロパティを `True` に設定すると、データ挿入時に Zilliz Cloud が主フィールドの値を自動的に割り当てるようにできます。
+また、`autoId` プロパティを `True` に設定すると、データ挿入時に Zilliz Cloud がプライマリフィールドの値を自動的に割り当てるようにできます。
 
 <Admonition type="info" title="Notes">
 
-手動で主キーを設定することが有益な場合を除き、すべての場合で `autoId` に依存することをお勧めします。
+手動でプライマリキーを設定することが有益な場合を除き、すべての場合で `autoId` に依存することをお勧めします。
 
 </Admonition>
 
-詳細は、[主フィールドと AutoId](./primary-field-auto-id) を参照してください。
+詳細は、[プライマリフィールドと AutoId](./primary-field-auto-id) を参照してください。
 
 ## ベクトルフィールドを追加する\{#add-vector-fields}
 
@@ -494,7 +494,7 @@ export schema="{
 
 ### TEXT フィールドを追加する\{#add-text-fields}
 
-Milvus 3.0 以降では、`TEXT` フィールドを使用して、ドキュメントのテキスト、パッセージ、ログ、その他の長いテキストコンテンツを保存できます。`VARCHAR` とは異なり、`TEXT` フィールドには `max_length` は必要ありません。`TEXT` フィールドの詳細は、[TEXT フィールド](./use-text-field) を参照してください。
+Milvus 3.0 以降では、`TEXT` フィールドを使用して、ドキュメントのテキスト、パッセージ、ログ、その他の長いテキストコンテンツを保存できます。`VARCHAR` とは異なり、`TEXT` フィールドには `max_length` は不要です。`TEXT` フィールドの詳細は、[TEXT フィールド](./use-text-field) を参照してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -531,7 +531,11 @@ schema.WithField(entity.NewField().WithName("my_text").
 <TabItem value='rust'>
 
 ```rust
-// Note: Not yet supported in milvus-sdk-rust as of v3.0.2.
+schema = schema.add_field(
+    FieldSchema::new()
+        .name("my_text")
+        .data_type(DataType::Text),
+);
 ```
 
 </TabItem>
@@ -683,9 +687,9 @@ export schema="{
 </TabItem>
 </Tabs>
 
-### ブールフィールドを追加する\{#add-boolean-fields}
+### Boolean フィールドを追加する\{#add-boolean-fields}
 
-Zilliz Cloud はブールフィールドをサポートしています。次のコードスニペットは、ブールフィールドを追加する方法を示しています。
+Zilliz Cloud は Boolean フィールドをサポートしています。次のコードスニペットは、Boolean フィールドを追加する方法を示しています。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -784,7 +788,7 @@ export schema="{
 
 ## 複合フィールドを追加する\{#add-composite-fields}
 
-Zilliz Cloud では、複合フィールドは、JSON フィールドのキーや Array フィールドのインデックスなど、より小さなサブフィールドに分割できるフィールドです。
+Zilliz Cloud では、複合フィールドとは、JSON フィールドのキーや Array フィールドのインデックスなど、より小さなサブフィールドに分割できるフィールドです。
 
 ### JSON フィールドを追加する\{#add-json-fields}
 
@@ -886,9 +890,9 @@ export schema="{
 </TabItem>
 </Tabs>
 
-### 配列フィールドを追加する\{#add-array-fields}
+### Array フィールドを追加する\{#add-array-fields}
 
-配列フィールドは要素のリストを保存します。配列フィールド内のすべての要素のデータ型は同じである必要があります。配列フィールドの詳細は、[配列フィールド](./use-array-fields) を参照してください。
+Array フィールドは要素のリストを保存します。Array フィールド内のすべての要素のデータ型は同じである必要があります。Array フィールドの詳細は、[Array フィールド](./use-array-fields) を参照してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

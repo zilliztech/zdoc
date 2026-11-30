@@ -1,12 +1,12 @@
 ---
-title: "Serving クラスターのデータベース | Cloud"
+title: "ベクトル データベース のデータベース | Cloud"
 slug: /database
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Serving クラスターのデータベースは、Dedicated Serving クラスターでホストされるコレクションの論理コンテナです。このページでは、Serving クラスターのエンドポイントを通じて、データベースの作成、表示、設定、使用、削除を行います。 | Cloud"
+description: "ベクトル データベース のデータベースは、Dedicated クラスターでホストされるコレクションの論理コンテナーです。このページでは、ベクトル データベース エンドポイントを通じてデータベースを作成、表示、構成、使用、削除する方法について説明します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-database
@@ -20,9 +20,9 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Serving クラスターのデータベース
+# ベクトル データベース のデータベース
 
-Serving クラスターのデータベースは、Dedicated Serving クラスターでホストされるコレクションの論理コンテナです。このページでは、Serving クラスターのエンドポイントを通じて、データベースの作成、表示、設定、使用、削除を行います。
+ベクトル データベース のデータベースは、Dedicated クラスターでホストされるコレクションの論理コンテナーです。このページでは、ベクトル データベース エンドポイントを通じてデータベースを作成、表示、構成、使用、削除する方法について説明します。
 
 <Admonition type="info" icon="📘" title="Notes">
 
@@ -32,7 +32,7 @@ Serving クラスターのデータベースは、Dedicated Serving クラスタ
 
 <Admonition type="info" icon="📘" title="Notes">
 
-このページは、Serving クラスターのデータベースを対象としています。オンデマンドコンピューティングでクエリされるプロジェクトレベルのデータベースについては、[オンデマンド検索用のデータベース](./on-demand-database) を参照してください。データベースモデルの比較については、[データベースの解説](./database-concept) を参照してください。
+このページでは、ベクトル データベース のデータベースについて説明します。ベクトル Lakebase でクエリするプロジェクトレベルのデータベースについては、[ベクトル Lakebase のデータベース](./on-demand-database) を参照してください。データベースモデルの比較については、[データベースの説明](./database-concept) を参照してください。
 
 </Admonition>
 
@@ -40,19 +40,19 @@ Serving クラスターのデータベースは、Dedicated Serving クラスタ
 
 以下を満たしていることを確認してください。
 
-- Dedicated Serving クラスターを作成済みであること。
+- Dedicated の Serving クラスターを作成していること。
 
-- Serving クラスターのエンドポイント（例: `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`）があること。
+- Serving クラスターのエンドポイント（例: `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`）を持っていること。
 
-- 認証トークンがあること。これは、ターゲットクラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報です。
+- 認証トークンを所持していること。これは、ターゲットクラスターにアクセスできる API キー、または `username:password` 形式のクラスター認証情報です。
 
-- データベースを管理するための **Organization Owner** または **Project Admin** アクセス権があること。
+- データベースを管理するための **Organization Owner** または **Project Admin** アクセス権を持っていること。
 
-Dedicated クラスターが作成されると、デフォルトのデータベースが自動的に作成されます。Dedicated クラスター内には最大 1,024 個のデータベースを作成できます。
+Dedicated クラスターを作成すると、デフォルトのデータベースが自動的に作成されます。Dedicated クラスター内には最大 1,024 個のデータベースを作成できます。
 
 ## データベースを作成する\{#create-database}
 
-Zilliz Cloud RESTful API または SDK を使用すると、データベースをプログラムで作成できます。
+Zilliz Cloud RESTful API または SDK を使用して、データベースをプログラムから作成できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -353,7 +353,7 @@ curl --request POST \
 
 ## データベースを表示する\{#view-databases}
 
-Zilliz Cloud RESTful API または SDK を使用すると、既存のすべてのデータベースを一覧表示し、その詳細を確認できます。
+Zilliz Cloud RESTful API または SDK を使用して、既存のデータベースをすべて一覧表示し、その詳細を表示できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -500,22 +500,22 @@ curl --request POST \
 </Tabs>
 
 
-## データベースプロパティを管理する\{#manage-database-properties}
+## データベースのプロパティを管理する\{#manage-database-properties}
 
-Each データベース has its own properties, you can set the properties of a データベース when you create the データベース as described in [Create データベース](./database#create-database) or you can alter and drop the properties of any existing database.
+各データベースには独自のプロパティがあります。[データベースを作成する](./database#create-database) で説明したようにデータベースの作成時にプロパティを設定するか、既存のデータベースのプロパティを変更および削除できます。
 
-Serving クラスターのデータベースでは、以下のデータベースプロパティを設定できます。
+ベクトル データベース のデータベースには、次のプロパティを設定できます。
 
 | プロパティ | 説明 |
 | --- | --- |
 | `database.replica.number` | データベースのレプリカ数です。 |
-| `database.max.collections` | データベースで許可されるコレクションの最大数です。 |
+| `database.max.collections` | データベース内で許可されるコレクションの最大数です。 |
 | `database.force.deny.writing` | データベースの書き込み操作を拒否するかどうかです。 |
 | `database.force.deny.reading` | データベースの読み取り操作を拒否するかどうかです。 |
 
-### データベースプロパティを変更する\{#alter-database-properties}
+### データベースのプロパティを変更する\{#alter-database-properties}
 
-既存のデータベースのプロパティは、次のように変更できます。次の例では、データベース内に作成できるコレクション数を制限します。
+既存のデータベースのプロパティは、次のように変更できます。次の例では、データベース内で作成できるコレクションの数を制限します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -641,9 +641,9 @@ curl --request POST \
 </Tabs>
 
 
-### データベースプロパティを削除する\{#drop-database-properties}
+### データベースのプロパティを削除する\{#drop-database-properties}
 
-また、次のようにプロパティを削除して、データベースプロパティをリセットすることもできます。次の例では、データベース内に作成できるコレクション数の制限を解除します。
+データベースのプロパティは、次のように削除してリセットすることもできます。次の例では、データベース内で作成できるコレクションの数に対する制限を解除します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -770,7 +770,7 @@ Zilliz Cloud から切断せずに、あるデータベースから別のデー�
 
 <Admonition type="info" icon="📘" title="Notes">
 
-RESTful API は、永続接続でのデータベースの切り替えをサポートしていません。RESTful API リクエストでは、操作が `dbName` をサポートしている場合、各リクエスト本文でターゲットデータベースを指定します。
+RESTful API は、永続的な接続でのデータベースの切り替えをサポートしていません。RESTful API リクエストでは、操作が `dbName` をサポートしている場合、各リクエスト本文でターゲットデータベースを指定してください。
 
 </Admonition>
 
@@ -866,7 +866,7 @@ await client.UseDatabaseAsync(new UseDatabaseReq
 
 - データベースを削除する前に、データベース内のすべてのコレクションを先に削除する必要があります。
 
-Zilliz Cloud RESTful API または SDK を使用すると、データベースをプログラムで削除できます。
+Zilliz Cloud RESTful API または SDK を使用して、データベースをプログラムから削除できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -972,18 +972,18 @@ curl --request POST \
 </Tabs>
 
 
-## よくある質問\{#faq}
+## FAQ\{#faq}
 
-### データベースの権限はどのように管理しますか？\{#how-do-i-manage-permissions-for-a-database}
+### データベースの権限を管理するにはどうすればよいですか？\{#how-do-i-manage-permissions-for-a-database}
 
-Zilliz Cloud では、ロールベースアクセス制御（RBAC）を使用して権限を管理します。特定の権限を持つロールを作成してユーザーに割り当てることで、さまざまなデータベースへのアクセスを制御できます。詳細は、[RBAC ドキュメント](./access-control-overview) を参照してください。
+Zilliz Cloud は、ロールベースアクセス制御（RBAC）を使用して権限を管理します。特定の権限を持つロールを作成してユーザーに割り当てることで、ユーザーのさまざまなデータベースへのアクセスを制御できます。詳細については、[RBAC ドキュメント](./access-control-overview) を参照してください。
 
 ### データベースにクォータ制限はありますか？\{#are-there-any-quota-limitations-for-a-database}
 
-はい。Zilliz Cloud では、コレクションの最大数など、データベースにクォータ制限を設定できます。制限の包括的な一覧については、[Zilliz Cloud の制限事項ドキュメント](./limits) を参照してください。
+はい。Zilliz Cloud では、コレクションの最大数など、データベースにクォータ制限を設定できます。制限の包括的な一覧については、[Zilliz Cloud の制限ドキュメント](./limits) を参照してください。
 
 ## 次のステップ\{#next-steps}
 
-- [データベースの解説](./database-concept)
+- [データベースの説明](./database-concept)
 
-- [オンデマンド検索用のデータベース](./on-demand-database)
+- [ベクトル Lakebase のデータベース](./on-demand-database)

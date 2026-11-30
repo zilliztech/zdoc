@@ -28,13 +28,13 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 外部コレクションの作成\{#create-an-external-collection}
 
-作業を開始する前に、[外部ボリューム](./external-volume)が作成済みであることを確認してください。
+開始する前に、[外部ボリューム](./external-volume) を作成済みであることを確認してください。
 
 <Supademo id="cmokttyiy05dxpimdm3d8vnxv" title=""  />
 
 <Procedures>
 
-1. 対象のデータベースに移動します。データベースは、ベクトルデータベースまたは ベクトル Lakebase のいずれかで選択できます。
+1. 対象のデータベースに移動します。データベースは、Serving クラスターまたは Lake-Search のいずれかで選択できます。
 
 1. **...** をクリックし、**Create コレクション** を選択します。
 
@@ -46,9 +46,9 @@ import Procedures from '@site/src/components/Procedures';
 
 <Admonition type="info" title="Notes">
 
-- ベクトル Lakebase データベースで作成した外部コレクションは、インデックスの削除をサポートしていません。
+- Lake-Search データベースで作成した外部コレクションは、インデックスの削除をサポートしていません。
 
-- 外部コレクションは、ベクトル Lakebase データベースでのみ作成できます。Dedicated サービングクラスターでの外部コレクションの作成は、近日中にサポートされる予定です。
+- 外部コレクションは Lake-Search データベースでのみ作成できます。Serving 用の Dedicated クラスターでの外部コレクションの作成は、近日中にサポートされる予定です。
 
 </Admonition>
 
@@ -68,7 +68,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ## クエリモードの有効化\{#enable-query-mode}
 
-作業を開始する前に、ベクトルインデックスが削除済みであることを確認してください。
+開始する前に、ベクトルインデックスを削除済みであることを確認してください。
 
 ![ZF6gw5l8rh3zT9bsgv8c52Y5nNb](https://zdoc-images.s3.us-west-2.amazonaws.com/ZF6gw5l8rh3zT9bsgv8c52Y5nNb.png)
 
@@ -84,7 +84,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 外部コレクションの削除\{#drop-an-external-collection}
 
-外部コレクションを削除しても、Zilliz Cloud 上のスキーマ、マニフェスト、インデックスのみが削除されます。データ自体はオブジェクトストレージにそのまま保持されます。
+外部コレクションを削除しても、Zilliz Cloud 上のスキーマ、マニフェスト、インデックスのみが削除されます。データはオブジェクトストレージにそのまま保持されます。
 
 <Supademo id="cmokvd5hr06grpimd8ugly112" title=""  />
 

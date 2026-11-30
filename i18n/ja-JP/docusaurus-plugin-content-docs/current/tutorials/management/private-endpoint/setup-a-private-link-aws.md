@@ -194,7 +194,7 @@ Zilliz Cloud によって割り当てられたプライベートリンク経由�
            </tr>
            <tr>
              <td><p><strong>Domain name</strong></p></td>
-             <td><ul><li><p>サービングクラスター: 対象のサービングクラスターに Zilliz Cloud が割り当てる Private Link です。</p></li><li><p>ベクトル Lakebase: サービスのプロジェクトエンドポイントです。</p></li></ul></td>
+             <td><ul><li><p>Serving クラスター: 対象のサービングクラスターに Zilliz Cloud が割り当てるプライベートリンク。</p></li><li><p>Lake-Search: サービスのプロジェクトエンドポイント。</p></li></ul></td>
            </tr>
            <tr>
              <td><p><strong>Description</strong></p></td>
