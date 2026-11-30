@@ -8,7 +8,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-11-30T10:36:00.665Z",
+  "generated_at": "2026-11-30T18:35:51.790Z",
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/python/v3.0.x",
   "base_app_token": "Hk05b5eI6aXXSSsd6j9cqwwMn5a",
   "records": [
@@ -1299,14 +1299,14 @@
       "doc_token": "MIKkdpGuuoEaGWx1m7Fcw52inKg",
       "doc_link": "https://zilliverse.feishu.cn/docx/MIKkdpGuuoEaGWx1m7Fcw52inKg",
       "source_file": "MIKkdpGuuoEaGWx1m7Fcw52inKg.json",
-      "source_hash": "591508ac314b5c834bb3872b3c4241660d2e51a7b33d88ba222357956682e989",
+      "source_hash": "cb6e6364c61ad1eb282b5da17f1434680b518bdeae99746a6a2b3c898fa067ff",
       "node_metadata": null,
       "node_token": null,
       "origin_node_token": null,
       "obj_token": null,
       "obj_type": null,
       "obj_edit_time": null,
-      "revision_id": "211",
+      "revision_id": "212",
       "publish_targets": [
         "Milvus",
         "Zilliz"

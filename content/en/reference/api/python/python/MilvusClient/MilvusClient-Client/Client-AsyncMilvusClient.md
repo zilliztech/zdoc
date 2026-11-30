@@ -76,7 +76,7 @@ AsyncMilvusClient(
 
             `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`
 
-    - **Project Endpoint (On-Demand)**
+    - **Project Endpoint (Lake-Search)**
 
         `https://{project-id}.{region}.api.zillizcloud.com`
 
