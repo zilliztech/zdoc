@@ -5,7 +5,7 @@ source:
 
 publish:
   - manual: guides
-    path: tutorials/development/snapshots/snapshots
+    path: tutorials/development/snapshots
 
 # Content provenance:
 #   Cloud-only differences: the backup-link paragraph uses Zilliz Cloud wording

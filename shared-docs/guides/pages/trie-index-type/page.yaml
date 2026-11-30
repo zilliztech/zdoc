@@ -5,6 +5,6 @@ source:
 
 publish:
   - manual: guides
-    path: tutorials/development/scalar-index/trie-index-type
+    path: tutorials/development/index/scalar-index/trie-index-type
   - manual: guides-byoc
-    path: tutorials/development/scalar-index/trie-index-type
+    path: tutorials/development/index/scalar-index/trie-index-type

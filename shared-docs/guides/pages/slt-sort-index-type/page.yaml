@@ -5,9 +5,9 @@ source:
 
 publish:
   - manual: guides
-    path: tutorials/development/scalar-index/slt-sort-index-type
+    path: tutorials/development/index/scalar-index/slt-sort-index-type
   - manual: guides-byoc
-    path: tutorials/development/scalar-index/slt-sort-index-type
+    path: tutorials/development/index/scalar-index/slt-sort-index-type
 
 transforms:
   - operation: replace
