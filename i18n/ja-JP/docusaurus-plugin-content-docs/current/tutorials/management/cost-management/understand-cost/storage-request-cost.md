@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "ストレージリクエストコストは、オンデマンド検索、インデックス構築タスク、ボリュームファイルの読み取りまたは書き込みによって生成される操作を対象とするストレージコストの一種です。 | Cloud"
+description: "ストレージリクエストコストは、ベクトル Lakebase の検索、インデックス構築タスク、ボリュームファイルの読み取りまたは書き込みによって生成される操作を対象とするストレージコストの一種です。 | Cloud"
 type: origin
 token: YMYFwJhUuibUTxkJ1lTcNVSxnhg
 sidebar_position: 5
@@ -20,7 +20,7 @@ import Admonition from '@theme/Admonition';
 
 # ストレージリクエストコスト
 
-ストレージリクエストコストは、オンデマンド検索、インデックス構築タスク、ボリュームファイルの読み取りまたは書き込みによって生成される操作を対象とするストレージコストの一種です。
+ストレージリクエストコストは、ベクトル Lakebase の検索、インデックス構築タスク、ボリュームファイルの読み取りまたは書き込みによって生成される操作を対象とするストレージコストの一種です。
 
 ## ストレージリクエストコストの発生源\{#sources-of-storage-request-cost}
 
@@ -44,7 +44,7 @@ Zilliz Cloud では、次の操作でストレージリクエストコストが�
 
 - オブジェクトストレージからオンデマンドシナリオ向けのデータベースにデータをインポートします。
 
-- パフォーマンス最適化または容量最適化されたサービングクラスターでインデックスの構築/search を実行します。
+- Performance-optimized または Capacity-optimized のベクトルデータベースで、インデックス構築/search を実行します。
 
 ### コストの計算\{#cost-calculation}
 

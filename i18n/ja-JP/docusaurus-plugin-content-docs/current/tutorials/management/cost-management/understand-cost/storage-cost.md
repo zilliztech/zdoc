@@ -30,7 +30,7 @@ Zilliz Cloud では、クラスターが稼働しているかどうかにかか�
 
 - Serverless クラスター: Serverless クラスターに保存されているデータ。
 
-- [データベース](./database): オンデマンド検索に使用されるデータベースに保存されているデータ。
+- [データベース](./database): ベクトル Lakebase 検索に使用されるデータベースに保存されているデータ。
 
     - マネージドコレクション内のデータとインデックス。
 
@@ -38,7 +38,7 @@ Zilliz Cloud では、クラスターが稼働しているかどうかにかか�
 
 - [バックアップ](./create-backup) ストレージ: 障害復旧のために作成するバックアップファイル。
 
-- [マネージドボリューム](./managed-volume) ストレージ: ボリュームに保存されている構造化データ、または非構造化データファイルの集合。
+- [マネージドボリューム](./managed-volume) ストレージ: ボリュームに保存される構造化データ、または非構造化データファイルのコレクション。
 
 ## コスト計算\{#cost-calculation}
 
@@ -66,7 +66,7 @@ Storage Cost = Storage Unit Price x Data Size x Duration
 
 ### 例 1: Dedicated クラスターのストレージコスト\{#example-1-dedicated-cluster-storage-cost}
 
-サービングクラスターの構成が次のとおりであるとします。
+ベクトルデータベースの構成が次のとおりであるとします。
 
 - **Cloud Provider & Region**: AWS us-east-1 (Virginia)
 
@@ -116,4 +116,3 @@ Storage Cost = Storage Unit Price x Data Size x Duration
     - クラスターおよびボリュームストレージ: 最低 1 時間分の請求。
 
     - バックアップストレージ: 最低 1 日分の請求。
-

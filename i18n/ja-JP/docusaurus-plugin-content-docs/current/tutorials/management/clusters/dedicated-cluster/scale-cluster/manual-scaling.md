@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Manual scaling lets you resize a Dedicated serving クラスター when you know the target resource configuration you need. You can increase or decrease Query CU to adjust クラスター capacity, or increase or decrease replicas to adjust query throughput and availability. | Cloud"
+description: "手動スケーリングを使用すると、必要なターゲットリソース構成がわかっている場合に、Dedicated ベクトルデータベースのサイズを変更できます。Query CU を増減してクラスター容量を調整するか、レプリカを増減してクエリのスループットと可用性を調整できます。 | Cloud"
 type: origin
 token: ByBTwOfgIie7e2k090Mc1EPknSf
 sidebar_position: 2
@@ -24,11 +24,11 @@ import Procedures from '@site/src/components/Procedures';
 
 # 手動スケーリング
 
-Manual scaling lets you resize a Dedicated serving クラスター when you know the target resource configuration you need. You can increase or decrease Query CU to adjust クラスター capacity, or increase or decrease replicas to adjust query throughput and availability.
+手動スケーリングを使用すると、必要なターゲットリソース構成がわかっている場合に、Dedicated ベクトルデータベースのサイズを変更できます。Query CU を増減してクラスター容量を調整するか、レプリカを増減してクエリのスループットと可用性を調整できます。
 
 手動スケーリングは、本番リリース、負荷テスト、移行期間、予測可能なトラフィック増加、またはトラフィック減少後の一時的なコスト最適化など、計画的な変更に役立ちます。
 
-Note that manual scaling applies to serving クラスター only. On-demand クラスター scale automatically when requests arrive and scale back to zero when idle.
+手動スケーリングはベクトルデータベースにのみ適用されることに注意してください。ベクトル Lakebase は、リクエストが到着すると自動的にスケーリングし、アイドル状態になるとゼロにスケールバックします。
 
 <Admonition type="info" title="Note">
 
@@ -129,4 +129,3 @@ A scale-down request may fail if the target Query CU size cannot support the cur
 **手動スケーリング、スケジュールスケーリング、動的スケーリングのどれを使うべきですか？**
 
 いつ、どの程度スケーリングするかが正確に分かっている場合は手動スケーリングを使用してください。繰り返し発生するトラフィックパターンにはスケジュールスケーリングを使用してください。予測不能なワークロードで、設定した範囲内で Zilliz Cloud に自動的にリソース調整を行わせたい場合は動的スケーリングを使用してください。
-

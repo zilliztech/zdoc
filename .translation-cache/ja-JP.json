@@ -2866,9 +2866,9 @@
       "translatedAt": "2026-11-09T13:57:51.180Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
-      "sourceHash": "840d805292e49fa4b4db4f638f7fe98ac462aeebb6ef173e876cdd2f7bf38817",
+      "sourceHash": "2c532684d9a2e5e197535cb7c5e59fa67f00a9bf642f36c76b68fc3f5b67b715",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-      "translatedAt": "2026-11-25T11:50:14.728Z"
+      "translatedAt": "2026-11-30T08:05:22.976Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md": {
       "sourceHash": "7222ef3c778662286ed69b65d7df4c06eac68567e6abbee1e640e73bc5686a6f",
@@ -2881,24 +2881,24 @@
       "translatedAt": "2026-09-19T14:22:01.285Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md": {
-      "sourceHash": "f1a654abd4721535b0e4543aba4b92ef0e2dddddc17635a00e6fd0cb4d23ff3f",
+      "sourceHash": "4d4ed87aee51bfe33befce5c2ec2afdfda4f3d36a16505f3d8ccce142c9fbe84",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
-      "translatedAt": "2026-11-09T13:57:51.180Z"
+      "translatedAt": "2026-11-30T08:05:22.976Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md": {
-      "sourceHash": "93c567c1db7cbf75856b49d4ca9055eb116a3389c224d0f88e6f22f65fc346d2",
+      "sourceHash": "d2dc58cec79b4a33911bd0fc4c5c9e8a26b17035911c54dcfd32f13644bccdcc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
-      "translatedAt": "2026-11-25T11:50:14.728Z"
+      "translatedAt": "2026-11-30T08:05:22.976Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md": {
-      "sourceHash": "6215316c08541f6821287c208bd717a36882d887caf545f8af1531eafc806479",
+      "sourceHash": "42dede30ed47114bc7f47aff68ecd1355fa4ea041d219b3bf53bb8a87e52bba6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
-      "translatedAt": "2026-09-19T14:22:01.285Z"
+      "translatedAt": "2026-11-30T08:05:22.976Z"
     },
     "content/en/guides/tutorials/management/clusters/free-and-serverless-clusters.md": {
-      "sourceHash": "593af9bbdc8ea0709b813d373482a9c2a969de324751d996a98ff06f17a4352d",
+      "sourceHash": "a301b4f727297690e7b77ebfb5f54452a170d37c8c4d5c6e412423f2c0d750bd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/free-and-serverless-clusters.md",
-      "translatedAt": "2026-10-29T12:57:57.824Z"
+      "translatedAt": "2026-11-30T08:05:22.976Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md": {
       "sourceHash": "4cd6d357b042565b684ff296cbf1532f74f0b20da6873cf306b88f0f7c591f1f",
@@ -2934,6 +2934,31 @@
       "sourceHash": "207db63cd77878c40750e392c19c271f858568c569f2b663835e72fe4315169d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
       "translatedAt": "2026-11-09T13:57:51.180Z"
+    },
+    "content/en/guides/tutorials/management/clusters/on-demand-compute/create-vector-lakebase.md": {
+      "sourceHash": "d76de574f46036dd743c1baaea96685e10720e747019d1ffb40ac0959038f353",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/create-vector-lakebase.md",
+      "translatedAt": "2026-11-30T08:05:22.976Z"
+    },
+    "content/en/guides/tutorials/management/clusters/on-demand-compute/manage-vector-lakebase.md": {
+      "sourceHash": "5b88333a00239b2890966c6ce21d50c4e7371bacb3a5e8e3603a8525924d3d8e",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/manage-vector-lakebase.md",
+      "translatedAt": "2026-11-30T08:05:22.976Z"
+    },
+    "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-vector-lakebase.md": {
+      "sourceHash": "6446e88671bf3c087dded869adfdfbc24f158253cb7d7785caabb60594728a98",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/monitor-vector-lakebase.md",
+      "translatedAt": "2026-11-30T08:05:22.976Z"
+    },
+    "content/en/guides/tutorials/management/clusters/on-demand-compute/understand-vector-lakebase-usage.md": {
+      "sourceHash": "f4544bb44c86c850d6fe20dd624eb775c404c896479b307cb09c995389790507",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/understand-vector-lakebase-usage.md",
+      "translatedAt": "2026-11-30T08:05:22.976Z"
+    },
+    "content/en/guides/tutorials/management/clusters/on-demand-compute/vector-lakebase-metrics-reference.md": {
+      "sourceHash": "cb23ebac5721269dbcad2fec828b308fb4fba2acc9942a6cfad9919f14e49929",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/vector-lakebase-metrics-reference.md",
+      "translatedAt": "2026-11-30T08:05:22.976Z"
     },
     "content/en/guides/tutorials/management/cmek/aws-kms.md": {
       "sourceHash": "0e8289e79673034a0ce02f4b218e6b9c6360512c32d77f594872b95acb28af97",
@@ -2981,14 +3006,19 @@
       "translatedAt": "2026-11-05T15:06:20.053Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/storage-cost.md": {
-      "sourceHash": "11920a546c5efd57293d878bc6072c095f4f518d7ed4c60202e02b5d2941b89b",
+      "sourceHash": "c53609ad189b5254a5f6ba2d22884012a1439b2c0e56aa22e82f7364bace80c3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/storage-cost.md",
-      "translatedAt": "2026-09-19T14:23:03.631Z"
+      "translatedAt": "2026-11-30T08:05:22.976Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md": {
-      "sourceHash": "f6d423fd7c4c60962b1ae627c3cf3134c08032b87e0d4ab0276b64d618381a3e",
+      "sourceHash": "40b2d89612ee20f57fda457d2ba30aedc7030e3ccdd89181e34da988fff9dbb8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
-      "translatedAt": "2026-10-19T17:54:52.956Z"
+      "translatedAt": "2026-11-30T08:05:22.976Z"
+    },
+    "content/en/guides/tutorials/management/cost-management/understand-cost/vector-lakebase-cost.md": {
+      "sourceHash": "ce1003fc80be0037dc4ceff7cf5e81cfb51c752d8c6afdfe0ad3dd12fbd9bff1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/vector-lakebase-cost.md",
+      "translatedAt": "2026-11-30T08:05:22.976Z"
     },
     "content/en/guides/tutorials/management/identity-management/identity-management-overview.md": {
       "sourceHash": "025c7296504d1332820984ba1459bc4171470bd396ea7a804eff0303e230c020",
@@ -3081,9 +3111,9 @@
       "translatedAt": "2026-10-28T03:00:26.017Z"
     },
     "content/en/guides/tutorials/management/limits/limits.md": {
-      "sourceHash": "909c7be1719c93fbbffc09eafe258098839e848a4957df1b72761c142f136ba0",
+      "sourceHash": "baaa338802ae5fed87b9a974a4b40b25b11c098aec35c52fe2adcd5e40a0e1f1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/limits/limits.md",
-      "translatedAt": "2026-11-27T08:46:21.875Z"
+      "translatedAt": "2026-11-30T08:05:22.976Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/manage-notification-channels.md": {
       "sourceHash": "d2c31aecd0a69746128078f0a98ab1b6056d4364c7613456bbc58be3d0385efa",
@@ -3101,9 +3131,9 @@
       "translatedAt": "2026-11-10T13:46:21.178Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/metrics-alerts-reference.md": {
-      "sourceHash": "ef0d9d0ff36bb7b7c777b13c0ec82094d1d24d112e2bde437a552a6e7893b5f8",
+      "sourceHash": "bf8c9ba62b58239fa46e718d19e0d3c84584a33ddaefa1a793dc1805db63a064",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
-      "translatedAt": "2026-11-25T05:43:59.613Z"
+      "translatedAt": "2026-11-30T08:05:22.976Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/integrate-with-datadog.md": {
       "sourceHash": "ad5f0d5c118aea2e638fe9e583c93786f36cefdbb98c60eb8aa2d5093ce4ede2",

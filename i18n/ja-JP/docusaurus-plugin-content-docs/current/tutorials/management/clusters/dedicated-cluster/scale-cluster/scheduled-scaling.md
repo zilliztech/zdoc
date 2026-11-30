@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "スケジュールスケーリングを使用すると、事前に定義した時刻に Dedicated サービングクラスターのサイズを変更できます。平日の業務時間帯のトラフィック増加、週末の低トラフィック期間、予測可能なバッチ/query ウィンドウなど、ワークロードに定期的なパターンがある場合に有効です。 | Cloud"
+description: "スケジュールスケーリングを使用すると、事前に定義した時刻に Dedicated ベクトルデータベースのサイズを変更できます。平日の業務時間帯のトラフィック、週末の低トラフィック期間、予測可能なバッチ/queryウィンドウなど、ワークロードに繰り返しのパターンがある場合に使用します。 | Cloud"
 type: origin
 token: ZACVwXqTbiCqR3kS9YAccuaQnId
 sidebar_position: 4
@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 # スケジュールスケーリング
 
-スケジュールスケーリングを使用すると、事前に定義した時刻に Dedicated サービングクラスターのサイズを変更できます。平日の業務時間帯のトラフィック増加、週末の低トラフィック期間、予測可能なバッチ/query ウィンドウなど、ワークロードに定期的なパターンがある場合に有効です。
+スケジュールスケーリングを使用すると、事前に定義した時刻に Dedicated ベクトルデータベースのサイズを変更できます。平日の業務時間帯のトラフィック、週末の低トラフィック期間、予測可能なバッチ/queryウィンドウなど、ワークロードに繰り返しのパターンがある場合に使用します。
 
 <Admonition type="info" title="Note">
 
@@ -171,4 +171,3 @@ curl --request POST \
 **cron はどのタイムゾーンを使用しますか？**
 
 cron スケジュールは、スケジュールスケーリングの設定時に選択したタイムゾーンに基づいて評価されます。
-

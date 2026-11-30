@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Free および Serverless クラスターはサービングクラスターです。このページは、作成、接続、管理という基本的なライフサイクルに使用します。 | Cloud"
+description: "Free および Serverless クラスターはベクトルデータベースです。このページでは、作成、接続、管理という基本的なライフサイクルについて説明します。 | Cloud"
 type: origin
 token: EO58wVRLpiTBXQkceRjccN28nrh
 sidebar_position: 1
@@ -21,11 +21,11 @@ import TabItem from '@theme/TabItem';
 
 # Free & Serverless クラスター
 
-Free および Serverless クラスターはサービングクラスターです。作成、接続、管理という基本的なライフサイクルについては、このページを参照してください。
+Free および Serverless クラスターはベクトルデータベースです。このページでは、作成、接続、管理という基本的なライフサイクルについて説明します。
 
 <Admonition type="info" title="Note">
 
-Dedicated クラスターについては、[Dedicated クラスター](./manage-cluster) を参照してください。プロジェクトエンドポイントを介したオンデマンド検索については、[オンデマンド検索のための接続](./connect-for-on-demand-search) を参照してください。
+Dedicated クラスターについては、[Dedicated クラスター](./manage-cluster) を参照してください。プロジェクトエンドポイントを介した ベクトル Lakebase 検索については、[Connect for ベクトル Lakebase Search](./connect-for-vector-lakebase) を参照してください。
 
 </Admonition>
 
@@ -35,7 +35,7 @@ Free または Serverless クラスターを作成する前に、Zilliz Cloud �
 
 <Admonition type="info" title="Note">
 
-各組織で作成できる Free クラスターは 1 つのみです。追加のサービングクラスターが必要な場合は、Serverless または Dedicated を使用してください。
+各組織が保有できる Free クラスターは 1 つだけです。追加のベクトルデータベースには、Serverless または Dedicated を使用してください。
 
 <NextChannel action="include">Free および Serverless クラスターの Milvus バージョンは Zilliz Cloud によって管理されており、作成時に選択することはできません。</NextChannel>
 
