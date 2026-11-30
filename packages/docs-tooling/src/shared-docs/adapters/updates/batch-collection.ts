@@ -1046,11 +1046,19 @@ async function buildCompletedCandidate(qualified: Extract<BatchQualifiedCollecti
   return {...prepared, checkPaths}
 }
 
-function boundedBatchWorkerReason(message: string, fallback: string): string {
+function boundedBatchWorkerReason(error: unknown, fallback: string): string {
+  if (error instanceof Error && error.name === 'ZodError') return fallback + '_SCHEMA'
+  const message = error instanceof Error ? error.message : ''
   if (/^[A-Z][A-Z0-9_]*$/.test(message)) return message
   if (message === 'Guides worker timeout') return 'BATCH_QUALIFICATION_TIMEOUT'
-  const match = /^Guides worker failed: (BATCH_[A-Z0-9_]{1,64})$/.exec(message.trim())
-  return match ? match[1] : fallback
+  if (message === 'Guides worker output exceeds byte bound') return 'BATCH_WORKER_OUTPUT_LIMIT'
+  if (message === 'Guides worker input exceeds byte bound') return 'BATCH_WORKER_INPUT_LIMIT'
+  const firstLine = message.trim().split('\n', 1)[0] ?? ''
+  const upperCode = /^Guides worker failed: (?:Error: )?([A-Z][A-Z0-9_]{1,64})$/.exec(firstLine)
+  if (upperCode) return upperCode[1]
+  const pyExc = /^Guides worker failed: ([A-Za-z][A-Za-z0-9]{0,32}(?:Error|Exception))$/.exec(firstLine)
+  if (pyExc) return 'BATCH_VERIFIER_EXC_' + pyExc[1].toUpperCase()
+  return fallback
 }
 
 async function qualifyMaterialTicket(ticket: BatchMaterialClosureTicket, kind: BatchOrigin['kind'], publish = false, preparation?: CandidatePreparation): Promise<BatchQualifiedCollection> {
@@ -1059,6 +1067,7 @@ async function qualifyMaterialTicket(ticket: BatchMaterialClosureTicket, kind: B
   if (!sealed) return {status: 'held', reasons: ['BATCH_LAUNCH_BINDING_INVALID']}
   map.delete(ticket)
   let operation: QualificationOperation | undefined
+  const stage = {current: 'LEASE'}
   try {
     const {base, capture, store} = sealed, provenance = describeTrustedToolset(capture)
     if (base.origin.kind !== kind || provenance.commit !== base.pins.master || base.pins.trustedTools !== base.pins.master || provenance.root !== capture.root) invalid()
@@ -1085,19 +1094,19 @@ async function qualifyMaterialTicket(ticket: BatchMaterialClosureTicket, kind: B
     const qualifier = Object.freeze({async qualify() {
       if (started || !operation!.active) invalid()
       started = true
-      return executeQualification(operation!, publish, preparation)
+      return executeQualification(operation!, publish, preparation, stage)
     }})
     return await qualifier.qualify()
   } catch (error) {
-    const message = error instanceof Error ? error.message : ''
-    return {status: 'held', reasons: [boundedBatchWorkerReason(message, 'BATCH_QUALIFICATION_FAILED')]}
+    return {status: 'held', reasons: [boundedBatchWorkerReason(error, 'BATCH_QUALIFICATION_FAILED_' + stage.current)]}
   } finally {if (operation) operation.active = false}
 }
 /** Internal fixed coordinator consumers. Public Task 4 entry never exposes a ticket. */
 export const qualifyObservedBatchMaterial = (ticket: BatchMaterialClosureTicket) => qualifyMaterialTicket(ticket, 'observed')
 export const qualifyReplayBatchMaterial = (ticket: BatchMaterialClosureTicket) => qualifyMaterialTicket(ticket, 'replay')
 
-async function executeQualification(operation: QualificationOperation, publish: boolean, preparation?: CandidatePreparation): Promise<BatchQualifiedCollection> {
+async function executeQualification(operation: QualificationOperation, publish: boolean, preparation?: CandidatePreparation, stage = {current: 'QUALIFY'}): Promise<BatchQualifiedCollection> {
+  stage.current = 'QUALIFY'
   const {sealed, scope, request, lease} = operation, {store, capture} = sealed
   const check = () => {currentBatchLifetime()?.check(); if (!operation.active) invalid()}
   const retain = async (bytes: Uint8Array) => {
@@ -1127,6 +1136,7 @@ async function executeQualification(operation: QualificationOperation, publish: 
   // Settle the independent stream/profile roots before constructing or reading I.
   batchCasCategory(store, 'qualifier')
   const qualifierRef = await retain(raw), qualifierDigest = batchDigest('qualifier', q), profileDigest = q.method.profileSha256
+  stage.current = 'RECEIPTS'
   const dev = await BatchGitStore.open(sealed.devRepository, batchBudget()); check()
   const receipts = []
   const outputPaths = new Set<string>()
@@ -1176,6 +1186,7 @@ async function executeQualification(operation: QualificationOperation, publish: 
       disposition: disposition.disposition, supportRefs: batchSorted([material.materialRef], r => r.sha256)}))
     pages.push({pageId: row.pageId, materialDigest: row.materialDigest, disposition: disposition.disposition, reportRef, pinsRef})
   }
+  stage.current = 'INDEX'
   const index = BatchCollectionIndexSchema.parse({kind: 'guides-batch-collection-index-v1', base: scope.base, run: scope.run, discoveryRef: scope.discoveryRef,
     discoveryDigest: scope.discoveryDigest, scopeDigest, closureRef: scope.closureRef, groupSha256: scope.groupSha256, materialRoot: scope.materialRoot,
     materialDigest: scope.materialDigest, qualifierRef, qualifierDigest, method: q.method, receiptsRoot, pages, obligationsRef: closure.obligationRefs, writeEligible: false, operations: []})
@@ -1220,6 +1231,7 @@ async function executeQualification(operation: QualificationOperation, publish: 
         completionValidity.set(store, {deadline: sampled + remaining, scanStartMs: q.scanStartMs, origin: scope.base.origin})
         return remaining
       }} : {})})
+    stage.current = 'VERIFY'
     await reserveBatchAllocation(store, 16 * 1024 ** 2 + 65536, 3)
     let verified
     try {
@@ -1239,6 +1251,7 @@ async function executeQualification(operation: QualificationOperation, publish: 
       qualifierDigest, controlDigest: batchDigest('control', control),
       measurement: {qualifier: measured, settlement: child.settlement, verifierSettlement: verified.settlement}})
     if (publish && preparation) {
+      stage.current = 'POINTER'
       const budget = () => assertCompletionValidity(store)
       const reread = parseBatchCanonical(await store.readBlob(indexRef), BatchCollectionIndexSchema)
       if (batchDigest('index', reread) !== indexDigest || !same(reread, index)) invalid()
@@ -1490,8 +1503,7 @@ async function collectCompleteBatch(options: Readonly<{sourceRepository: string;
       // issuing this internal reference. Orphaned CAS bytes carry no authority.
       return immutable({...result('collected', [], qualified.indexRef), localCandidate, ...(handoff ? {handoff} : {})})
     } catch (error) {
-      const message = error instanceof Error ? error.message : ''
-      return result('held', [boundedBatchWorkerReason(message, 'BATCH_COLLECTION_FAILED')], collectedIndex)
+      return result('held', [boundedBatchWorkerReason(error, 'BATCH_COLLECTION_FAILED')], collectedIndex)
     } finally {
       if (stopSampling && store) {
         const validate = () => {
