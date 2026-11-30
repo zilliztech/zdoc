@@ -1,4 +1,4 @@
-The following database properties can be configured for databases in serving clusters.
+The following database properties can be configured for databases in Vector Databases.
 
 | Property | Description |
 | --- | --- |
