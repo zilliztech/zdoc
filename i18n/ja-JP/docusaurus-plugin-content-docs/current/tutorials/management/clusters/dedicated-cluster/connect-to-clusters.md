@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "アプリケーションで、スキーマ管理、insert、upsert、delete、search、query、hybrid search を含む コレクション API の全機能が必要な場合は、Dedicated クラスターのエンドポイントを使用します。 | Cloud"
+description: "アプリケーションで、スキーマ管理、insert、upsert、delete、search、query、hybrid search を含む完全なコレクション API が必要な場合は、Dedicated クラスターのエンドポイントを使用します。 | Cloud"
 type: origin
 token: ZWwJwKjeDi7SJGkzUQ0c7XfBnqh
 sidebar_position: 2
@@ -21,11 +21,11 @@ import TabItem from '@theme/TabItem';
 
 # クラスターへの接続
 
-アプリケーションで、スキーマ管理、insert、upsert、delete、search、query、hybrid search を含む コレクション API の全機能が必要な場合は、Dedicated クラスターのエンドポイントを使用します。
+アプリケーションで、スキーマ管理、insert、upsert、delete、search、query、hybrid search を含む完全なコレクション API が必要な場合は、Dedicated クラスターのエンドポイントを使用します。
 
 <Admonition type="info" title="Note">
 
-このページでは、Dedicated ベクトルデータベースへの接続方法を説明します。Free または Serverless クラスターに接続するには、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介したベクトル Lakebase については、[ベクトル Lakebase 検索のための接続](./connect-for-vector-lakebase) を参照してください。
+このページでは、Dedicated ベクトルデータベースへの接続方法を説明します。Free または Serverless クラスターに接続するには、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索のための接続](./connect-for-lake-search) を参照してください。
 
 </Admonition>
 
@@ -37,13 +37,13 @@ import TabItem from '@theme/TabItem';
 
 ## 事前準備\{#before-you-begin}
 
-Dedicated クラスターに接続する前に、以下を確認してください。
+Dedicated クラスターに接続する前に、以下の条件を満たしていることを確認してください。
 
 - Zilliz Cloud のアカウントを登録していること。詳細については、Zilliz Cloud への登録を参照してください。
 
 - Dedicated クラスターを作成していること。
 
-- ユースケースに応じた Milvus SDK をインストールしていること。詳細については、[SDK のインストール](./install-sdks) を参照してください。
+- ユースケースに合った Milvus SDK をインストールしていること。詳細については、[SDK のインストール](./install-sdks) を参照してください。
 
 - クラスターのパブリックエンドポイントを取得していること。
 
@@ -210,6 +210,6 @@ print(collections)
 
 ## 次のステップ\{#next-steps}
 
-接続した後は、同じクライアントインスタンスを使用して、コレクションの作成、データの読み込み、Dedicated クラスターに対するリアルタイムの検索またはクエリ操作を実行します。
+接続後は、同じクライアントインスタンスを使用して、Dedicated クラスターに対してコレクションの作成、データの読み込み、リアルタイムの検索またはクエリ操作を実行します。
 
-Free または Serverless ベクトルデータベースについては、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介したベクトル Lakebase については、[ベクトル Lakebase 検索のための接続](./connect-for-vector-lakebase) を参照してください。
+Free または Serverless ベクトルデータベースについては、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索のための接続](./connect-for-lake-search) を参照してください。
