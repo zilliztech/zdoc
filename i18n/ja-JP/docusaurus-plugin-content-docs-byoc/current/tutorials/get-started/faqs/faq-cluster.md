@@ -19,7 +19,7 @@ displayed_sidebar: default
 ## 目次
 
 - ["quota exceeded\[reason=disk quota exceeded, please allocate more resources" というエラーが発生した場合はどうすればよいですか？](#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources)
-- [サービングクラスターのクエリ CU をスケールダウンするにはどうすればよいですか？](#how-can-i-scale-down-the-query-cus-of-my-serving-cluster)
+- [ベクトルデータベースのクエリ CU をスケールダウンするにはどうすればよいですか？](#how-can-i-scale-down-the-query-cus-of-my-vector-database)
 - [Zilliz Cloud に接続しようとしたときに接続タイムアウトエラーが発生した場合はどう対処すればよいですか？](#how-can-i-deal-with-a-connection-timeout-error-when-i-attempt-to-connect-to-zilliz-cloud)
 - [クラスターの作成後にクラスターに接続できないのはなぜですか？](#why-cant-i-connect-to-the-cluster-after-the-cluster-is-created)
 - [Node.js SDK で Zilliz Cloud に接続できない場合はどうすればよいですか？](#what-can-i-do-if-i-cannot-connect-to-zilliz-cloud-with-nodejs-sdk)
@@ -32,13 +32,13 @@ displayed_sidebar: default
 
 ### "quota exceeded\[reason=disk quota exceeded, please allocate more resources" というエラーが発生した場合はどうすればよいですか？\{#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources}
 
-データの挿入または upsert を行うと、データがサービングクラスターの CU 容量を超えるため、このエラーが発生します。クラスターの容量は、[クラスタータイプと CU サイズ](./cu-types-explained#assess-capacity) によって異なります。
+データを挿入またはアップサートするときに、データがベクトルデータベースの CU 容量を超えているため、このエラーが発生します。クラスターの容量は、[クラスタータイプと CU サイズ](./cu-types-explained#assess-capacity)によって異なります。
 
 この問題に対処するには、以下の手順に従ってください。
 
-このような場合は、クエリ CU を増やして[サービングクラスターをスケールアップ](./auto-scaling)することをお勧めします。
+このような場合は、クエリ CU を増やして [ベクトルデータベースをスケールアップ](./auto-scaling) することをお勧めします。
 
-### サービングクラスターのクエリ CU をスケールダウンするにはどうすればよいですか？\{#how-can-i-scale-down-the-query-cus-of-my-serving-cluster}
+### ベクトルデータベースのクエリ CU をスケールダウンするにはどうすればよいですか？\{#how-can-i-scale-down-the-query-cus-of-my-vector-database}
 
 クラスターをスケールダウンする必要がある場合は、[リクエストを送信](https://support.zilliz.com/hc/en-us) してください。
 

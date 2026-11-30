@@ -87,7 +87,7 @@ BYOC を選択した場合、プランをさらに選択する必要はありま
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><a href="./on-demand-cluster">オンデマンドコンピュート</a></p></td>
+     <td><p><a href="./create-vector-lakebase">ベクトル Lakebase</a></p></td>
      <td><p>❌</p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>
@@ -195,4 +195,3 @@ BYOC を選択した場合、プランをさらに選択する必要はありま
      <td><p>✅</p></td>
    </tr>
 </table>
-

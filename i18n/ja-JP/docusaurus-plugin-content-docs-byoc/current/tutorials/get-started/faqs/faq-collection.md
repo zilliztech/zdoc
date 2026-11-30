@@ -39,9 +39,9 @@ displayed_sidebar: default
 
 クラスターで許可されるコレクション数は、クラスターの CU サイズによって異なります。詳細については、[Zilliz Cloud Limits](./limits#collections) を参照してください。
 
-serving クラスターで許可されるコレクション数の上限に達した場合は、次の方法を実行できます。
+ベクトルデータベースで許可されているコレクションの最大数に達した場合は、次の操作を実行できます。
 
-1. serving クラスターを、より大きい query CU 数に[スケール](./manage-cluster)します。
+1. より多くのクエリ CU を使用するように、ベクトルデータベースを[スケール](./manage-cluster)します。
 
 1. 使用していないコレクションを[削除](./drop-collection)します。
 

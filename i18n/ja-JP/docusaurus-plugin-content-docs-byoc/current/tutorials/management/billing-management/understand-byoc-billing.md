@@ -43,13 +43,13 @@ Zilliz Cloud は、**Commit only** と **Commit + on-demand** の 2 つの BYOC 
 
 正確な価格については、契約を参照するか、アカウントエグゼクティブチームにお問い合わせください。
 
-## オンデマンド vCPU\{#on-demand-vcpu}
+## ベクトル Lakebase vCPU\{#vector-lakebase-vcpu}
 
-オンデマンド vCPU は、**Commit + on-demand** 購入オプションにのみ適用されます。BYOC デプロイメントに対してオンデマンド使用量を有効にするには、アカウントエグゼクティブチームにお問い合わせください。
+ベクトル Lakebase vCPU は、**Commit + on-demand** 購入オプションにのみ適用されます。BYOC デプロイメントでオンデマンド使用量を有効にするには、アカウントエグゼクティブチームにお問い合わせください。
 
 オンデマンド使用量が有効になっており、実際の BYOC 使用量がコミット済み vCPU 容量を超えた場合、Zilliz Cloud は超過分をオンデマンド vCPU 使用量として記録します。
 
-オンデマンド使用量は `vCPU-minute` で測定されます。
+ベクトル Lakebase の使用量は `vCPU-minute` で計測されます。
 
 以下の式は、オンデマンドの単価がどのように計算されるかを示しています。
 
@@ -61,13 +61,13 @@ On-demand per-minute unit price = applicable committed vCPU unit price / (365 ×
 
 ### 例\{#example}
 
-適用されるコミット済み vCPU の単価が `$900 / vCPU / year` であるとします。1 分あたりの On-Demand 単価は次のように計算されます。
+適用されるコミット済み vCPU の単価が `$900 / vCPU / year` であるとします。ベクトル Lakebase の 1 分あたりの単価は、次のように計算されます。
 
 ```plaintext
 $900 / (365 × 24 × 60) ≈ $0.0017 / vCPU / minute
 ```
 
-請求期間中に使用量がコミット済み容量を `600 vCPU-minute` 超過した場合、推定されるオンデマンド vCPU 使用量のコストは次のとおりです。
+請求期間中に使用量がコミット済み容量を `600 vCPU-minute` 超えた場合、推定されるベクトル Lakebase vCPU 使用量コストは次のとおりです。
 
 ```plaintext
 600 × $0.0017 = $1.02

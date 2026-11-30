@@ -1,13 +1,13 @@
 ---
-title: "サービングクラスターのクイックスタート | BYOC"
+title: "ベクトルデータベースのクイックスタート | BYOC"
 slug: /quick-start
-sidebar_label: "サービングクラスターのクイックスタート"
+sidebar_label: "ベクトルデータベースのクイックスタート"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "サービングクラスターは、リアルタイムの本番サービング向けにコンピューティングとストレージの両方を兼ね備えた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインを通じてデータをクレンジングしたら、そのデータをサービングクラスターにインポートすることで、大幅なパフォーマンス向上を実現できます。 | BYOC"
+description: "ベクトルデータベースは、リアルタイムの本番サービス提供向けにコンピューティングとストレージを一体化した自己完結型サーバーです。抽出・変換・ロード（ETL）パイプラインを通じてデータをクレンジングしたら、そのデータをベクトルデータベースにインポートすることで、大幅なパフォーマンス向上を実現できます。 | BYOC"
 type: origin
 token: B1XTwQgNRizAMTkZQvrclGSonyc
 sidebar_position: 2
@@ -19,9 +19,9 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# サービングクラスターのクイックスタート
+# ベクトルデータベースのクイックスタート
 
-サービングクラスターは、リアルタイムの本番サービング向けにコンピューティングとストレージの両方を兼ね備えた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインを通じてデータをクレンジングしたら、そのデータをサービングクラスターにインポートすることで、大幅なパフォーマンス向上を実現できます。
+ベクトルデータベースは、リアルタイムの本番サービス提供向けにコンピューティングとストレージを一体化した自己完結型サーバーです。抽出・変換・ロード（ETL）パイプラインを通じてデータをクレンジングしたら、そのデータをベクトルデータベースにインポートすることで、大幅なパフォーマンス向上を実現できます。
 
 ## 事前準備\{#before-you-start}
 
@@ -61,7 +61,7 @@ Zilliz Cloud は、Bring-Your-Own-Cloud（BYOC）ソリューションを提供�
 
 - BYOC クラスターへの接続方法を決定していること。詳細については、[クラスター接続の準備](./prepare-for-cluster-connection) を参照してください。
 
-以下の手順では、サービングクラスターをすでに作成し、そのエンドポイントとアクセス認証情報を取得していることを前提としています。
+以下の手順では、ベクトルデータベースをすでに作成し、そのエンドポイントとアクセス認証情報を取得していることを前提としています。
 
 ## ステップ 1: 接続をセットアップする\{#step-1-set-up-connection}
 
@@ -250,7 +250,7 @@ export TOKEN="YOUR_ZILLIZ_API_KEY"
 
 ## ステップ 2: （任意）データベースを作成する\{#step-2-optional-create-a-database}
 
-サービングクラスターにはデフォルトのデータベースが付属しています。これを使用する場合は、このステップをスキップしてください。次のようにデータベースを作成することもできます。
+ベクトルデータベースにはデフォルトのデータベースが含まれています。デフォルトのデータベースを使用する場合は、このステップをスキップしてください。以下のようにデータベースを作成することもできます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
