@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "サービングクラスターまたは個別のコレクションのトラフィック、レイテンシ、リソース使用量を追跡するには、メトリクスチャートを使用します。 | BYOC"
+description: "ベクトルデータベースまたは個々のコレクションのトラフィック、レイテンシ、リソース使用量を追跡するには、メトリクスチャートを使用します。 | BYOC"
 type: origin
 token: DbPIw4jLOiEabCk5uptc6EZ1nbf
 sidebar_position: 2
@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 # メトリックチャートの表示
 
-サービングクラスターまたは個別のコレクションのトラフィック、レイテンシ、リソース使用量を追跡するには、メトリクスチャートを使用します。
+ベクトルデータベースまたは個々のコレクションのトラフィック、レイテンシ、リソース使用量を追跡するには、メトリクスチャートを使用します。
 
 ## クラスターチャート\{#cluster-charts}
 
@@ -32,7 +32,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Procedures>
 
-1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) でプロジェクトを開き、**Serving Clusters**（サービングクラスター）を選択します。
+1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) でプロジェクトを開き、**ベクトル データベース** を選択します。
 
 1. 調査するクラスターを選択します。複数のクラスターでベクトル検索が遅い場合を調査しているときは、リストの上にある **Latency (P99)** を選択し、各行の **Search** 値を比較します。クラスター名を選択して **Metrics** を開くと、クラスター全体のチャートを表示できます。
 
@@ -52,13 +52,13 @@ import Procedures from '@site/src/components/Procedures';
 
 ## コレクションチャート\{#collection-charts}
 
-これらのチャートには、サービングクラスター内の 1 つのコレクションのメトリクスが表示されます。
+これらのチャートは、ベクトルデータベース内の1つのコレクションのメトリクスを示します。
 
 <Supademo id="cmwu3bdzt00q6qmq1j8730zt5" title=""  />
 
 <Procedures>
 
-1. **Serving Clusters**（サービングクラスター）を開き、アプリケーションにサービスを提供しているクラスターを見つけます。
+1. **ベクトル データベース** を開き、アプリケーションにサービスを提供するクラスターを特定します。
 
 1. 調査するコレクションのメトリクスチャートを開きます。
 

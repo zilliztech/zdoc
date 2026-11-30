@@ -57,7 +57,7 @@ Large TopK を有効にする前に、次のトレードオフに注意してく
 
 - **リソース使用量**: 1 回の大規模な TopK クエリは、結果の並べ替えに数ギガバイトのメモリを消費する場合があります。Perf クラスターでは、同じクラスターで実行されている他のクエリに影響する可能性があります。
 
-- **オフラインの使用**: バッチワークロードには、On-demand Compute データベースの使用を検討してください。データベースはオンデマンドの CU を使用し、オンラインサービスに影響しません。
+- **オフラインでの利用を推奨**: バッチワークロードでは、ベクトル Lakebase データベースの使用を検討してください。データベースはオンデマンド CU を使用し、オンラインサービスに影響を与えません。
 
 - **インデックスの再構築が必要**: コレクションにすでにベクトルインデックスがある場合は、Large TopK を有効にする前に、既存のインデックスをリリースして削除する必要があります。再構築中は検索を利用できません。
 
@@ -1138,7 +1138,7 @@ curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/load" \
 
 Large TopK を有効にしたら、標準の `search` メソッドで大きな `limit` 値を使用します。
 
-### オンライン検索（Serving クラスター）\{#online-search-serving-cluster}
+### オンライン検索（ベクトル データベース）\{#online-search-vector-database}
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1262,7 +1262,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-### オフライン検索（On-demand Compute）\{#offline-search-on-demand-compute}
+### オフライン検索（ベクトル Lakebase）\{#offline-search-vector-lakebase}
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1443,6 +1443,19 @@ VolumeFileManagerParam param = VolumeFileManagerParam.newBuilder()
         .build();
 VolumeFileManager volumeFileManager = new VolumeFileManager(param);
 
+for (int i = 0; i < queryVectors.size(); i++) {
+    SearchResp results = client.search(SearchReq.builder()
+            .collectionName("scenarios_corpus")
+            .data(Arrays.asList(new FloatVec(queryVectors.get(i))))
+            .topK(100000)
+            .outputFields(Arrays.asList("scenario_id", "title"))
+            .build());
+}
+
+// Note: writing the search results to a local Parquet file is not supported by
+// milvus-sdk-java as of v3.0.13; /tmp/results.parquet is assumed to be ready
+// before the upload below.
+
 UploadFilesRequest request = UploadFilesRequest.builder()
         .sourceFilePath("/tmp/results.parquet")
         .targetVolumePath("results/batch.parquet")
@@ -1528,4 +1541,4 @@ Zilliz Cloud は、リソースの枯渇を防ぐため、Large TopK クエリ�
 
 **Q: 頻繁に切り替えることはできますか？**
 
-技術的には可能ですが、お勧めしません。切り替えるたびにインデックスのリリース、削除、再作成が必要になり、その間は検索を利用できません。オンデマンドクラスターでは、再構築のたびに インデックス Build CU の料金も発生します。
+技術的には可能ですが、推奨されません。切り替えるたびにインデックスのリリース、削除、再作成が必要になり、その間は検索を利用できません。ベクトル Lakebase では、再構築のたびに インデックス Build CU の料金も発生します。

@@ -59,8 +59,8 @@ CU は、データの並列処理に使用されるコンピュートリソー�
 
 | **プロジェクトプランとクラスターデプロイオプション** | **制限** | **備考** |
 | --- | --- | --- |
-| Standard プロジェクトの Dedicated サービングクラスター | CU size &lt;=32 | コンソールでは、1 つのクラスターに対して最大 32 CUs を作成できます。 |
-| Enterprise プロジェクトの Dedicated サービングクラスター | CU size x Replica Count &lt;=204,800 | コンソールでは、1 つのクラスターに対して最大 2,048 CUs を作成できます。<br/>ただし、レプリカを追加する場合の制限は CU size x Replica Count &lt;=204,800 です。 |
+| Standard プロジェクトの Dedicated ベクトルデータベース | CU size &lt;=32 | コンソールでは、1 つのクラスターに対して最大 32 CUs を作成できます。 |
+| Enterprise プロジェクトの Dedicated ベクトルデータベース | CU size x Replica Count &lt;=204,800 | コンソールでは、1 つのクラスターに対して最大 2,048 CUs を作成できます。<br/>ただし、レプリカを追加する場合の制限は CU size x Replica Count &lt;=204,800 です。 |
 
 以下の場合は、[お問い合わせ](https://support.zilliz.com/hc/en-us) ください。
 

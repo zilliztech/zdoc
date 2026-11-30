@@ -10,7 +10,7 @@ notebook: FALSE
 description: "バッチジョブでは、Zilliz Cloud で管理されている大規模データセットに対して分散オフライン処理を実行できます。組み込みジョブを使用して、ベクトルデータの重複排除、クラスター化、検査を行えます。 | Cloud"
 type: origin
 token: K4F3wDpFciHWwJkZd5qc302OnWg
-sidebar_position: 13
+sidebar_position: 12
 displayed_sidebar: default
 
 ---

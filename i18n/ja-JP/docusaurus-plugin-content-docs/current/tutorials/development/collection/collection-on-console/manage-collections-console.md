@@ -10,7 +10,7 @@ notebook: FALSE
 description: "コレクションは、ベクトル埋め込みとメタデータを保存するために使用される 2 次元テーブルです。コレクション内のすべてのエンティティは同じスキーマを共有します。データ管理やマルチテナンシーを目的として、複数のコレクションを作成できます。 | Cloud"
 type: origin
 token: CmR5wFcybi3iMokOJBxcXDQcntg
-sidebar_position: 1
+sidebar_position: 2
 displayed_sidebar: default
 
 ---
