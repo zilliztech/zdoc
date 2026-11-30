@@ -1,16 +1,16 @@
 ---
 title: "外部コレクションを作成する | BYOC"
 slug: /create-external-collection
-sidebar_label: "外部コレクション"
-beta: PUBLIC
+sidebar_label: "外部コレクションを作成する"
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "外部コレクションは、AWS S3 や Iceberg などの外部ストレージシステムまたはデータベーステーブルのデータにアクセスする Zilliz Cloud のデータコレクションの一種です。データを Zilliz Cloud にコピーすることなく、データレイクに対するクエリレイヤーとして機能し、Zilliz Cloud のクエリインターフェースとの互換性を維持します。 | BYOC"
+description: "外部コレクションは、AWS S3 や Iceberg などの外部ストレージシステムまたはデータベーステーブルのデータを Zilliz Cloud にコピーせずにアクセスできる、Zilliz Cloud のデータコレクションの一種です。データレイク上のクエリレイヤーとして機能しながら、Zilliz Cloud のクエリインターフェースとの互換性を維持します。 | BYOC"
 type: origin
 token: RsGAwmgAYiE6fgkOiokcijsBnEg
-sidebar_position: 3
+sidebar_position: 1
 displayed_sidebar: default
 
 ---
@@ -21,35 +21,35 @@ import TabItem from '@theme/TabItem';
 
 # 外部コレクションを作成する
 
-外部コレクションは、AWS S3 や Iceberg などの外部ストレージシステムまたはデータベーステーブルのデータにアクセスする Zilliz Cloud のデータコレクションの一種です。データを Zilliz Cloud にコピーすることなく、データレイクに対するクエリレイヤーとして機能し、Zilliz Cloud のクエリインターフェースとの互換性を維持します。
+外部コレクションは、AWS S3 や Iceberg などの外部ストレージシステムまたはデータベーステーブルのデータを Zilliz Cloud にコピーせずにアクセスできる、Zilliz Cloud のデータコレクションの一種です。データレイク上のクエリレイヤーとして機能しながら、Zilliz Cloud のクエリインターフェースとの互換性を維持します。
 
 <Admonition type="info" title="Notes">
 
-外部コレクションは、オンデマンドコンピューティング用データベースでのみ作成できます。Dedicated クラスターを提供する環境での外部コレクションの作成は、近日中にサポートされる予定です。
+外部コレクションは、ベクトル Lakebase データベースでのみ作成できます。サービング用の Dedicated クラスターでの外部コレクションの作成は近日提供予定です。
 
 </Admonition>
 
 ## 概要\{#overview}
 
-一般的な AI データパイプラインでは、ユーザーが AWS S3 などのストレージシステムに Parquet などの形式でデータをすでに保存している場合があります。Zilliz Cloud でこの外部に保存されたデータを使用するには、通常、Extract-Transform-Load（ETL）パイプラインを使用して Zilliz Cloud 独自のストレージにデータをインポートする必要があります。
+一般的な AI データパイプラインでは、ユーザーが AWS S3 などのストレージシステムに Parquet などの形式でデータをすでに保存している場合があります。Zilliz Cloud でこの外部保存データを利用するには、通常、Extract-Transform-Load（ETL）パイプラインを使用して Zilliz Cloud 独自のストレージにインポートする必要があります。
 
-このようにデータを Zilliz Cloud に持ち込むワークフローでは、同期が困難な冗長データが作成され、データの整合性を確保するためのエンジニアリング保守の負担が増加します。
+このようにデータを Zilliz Cloud に持ち込むワークフローでは、同期が困難な重複データが作成され、データの整合性を確保するためのエンジニアリング保守負担が増加します。
 
 ![YQXWwPQ3vheYa4b8398cWoPNnyN](https://zdoc-images.s3.us-west-2.amazonaws.com/YQXWwPQ3vheYa4b8398cWoPNnyN.png)
 
-これらの問題を解決するため、Zilliz Cloud は外部コレクションを提供しています。外部コレクションを使用すると、データの同期や ETL パイプラインを気にすることなく、Zilliz Cloud から外部に保存されたデータにアクセスできます。
+これらの問題を解決するため、Zilliz Cloud は外部コレクションを提供しています。これにより、データの同期や ETL パイプラインを気にすることなく、Zilliz Cloud から外部保存データにアクセスできます。
 
 ![Q6F4wtcd2h3PnKbnMxncw3urn3f](https://zdoc-images.s3.us-west-2.amazonaws.com/Q6F4wtcd2h3PnKbnMxncw3urn3f.png)
 
-作成された外部コレクションはデータに直接アクセスし、データを保存している同じ場所にそのまま保持します。バックグラウンドで、Zilliz Cloud はマニフェストファイルを作成し、Zilliz Cloud のメタデータと外部データファイル内の行とのマッピングを記録します。マニフェストファイルの準備ができたら、マネージドコレクションの場合と同様に、外部コレクションにインデックスを作成できます。
+作成後、外部コレクションはデータに直接アクセスし、データを保存されている場所にそのまま保持できます。バックグラウンドで、Zilliz Cloud はマニフェストファイルを作成し、Zilliz Cloud メタデータと外部データファイルの行との間のマッピングを記録します。マニフェストファイルの準備ができたら、マネージドコレクションの場合と同様に、外部コレクションにインデックスを作成できます。
 
-データが変更された場合は、手動で 1 秒未満の更新をトリガーするとメタデータが更新され、Zilliz Cloud が常に最新の状態に保たれます。
+データが変更されたときに、1 秒未満で完了するリフレッシュを手動でトリガーするとメタデータが更新され、Zilliz Cloud を常に最新の状態に保つことができます。
 
-外部コレクションは、オンデマンドコンピューティング用のデータベースで使用できます。
+外部コレクションは、オンデマンドコンピューティング用のデータベースで利用できます。
 
 ## ステップ 1: スキーマを作成する\{#step-1-create-schema}
 
-マネージドコレクションを作成する場合と同様に、外部コレクションを作成する前にもスキーマを作成する必要があります。ただし、スキーマはマネージドコレクションのスキーマとは少し異なります。
+マネージドコレクションを作成する場合と同様に、外部コレクションを作成する前にスキーマも作成する必要があります。ただし、スキーマはマネージドコレクションのスキーマとは若干異なります。
 
 ### 事前準備\{#preparation}
 
@@ -57,31 +57,31 @@ import TabItem from '@theme/TabItem';
 
     詳細については、[API キー](./manage-api-keys) を参照してください。
 
-- データファイルソース（parquet、iceberg-table、lance-table、vortex）の場合、オブジェクトストレージバケットを統合し、対象のデータファイルを含む外部ボリュームを作成していること。
+- データファイルソース（parquet、iceberg-table、lance-table、vortex）では、オブジェクトストレージバケットを連携し、対象のデータファイルを含む外部ボリュームを作成していること。
 
-    詳細については、[AWS](./integrate-with-aws-s3)、[GCP](./integrate-with-gcp)、[Azure](./integrate-with-azure-blob-storage) の各ドキュメントを参照してください。
+    詳細については、[AWS](./integrate-with-aws-s3)、[GCP](./integrate-with-gcp)、[Azure](./integrate-with-azure-blob-storage) のドキュメントを参照してください。
 
     詳細については、[外部ボリューム](./external-volume) を参照してください。
 
 ### サポートされるデータソース\{#support-data-sources}
 
-Zilliz Cloud は次のデータソースをサポートしています。選択した形式に応じて、対応する外部ソースを指定してください。
+Zilliz Cloud は次のデータソースをサポートしており、選択した形式で対応する外部ソースを指定する必要があります。
 
 - `parquet`
 
-    `external_source` には、対象の Parquet ファイルを含むフォルダーを設定します。
+    対象の Parquet ファイルを含むフォルダーに `external_source` を設定します。
 
 - `vortex`,
 
-    `external_source` には、バージョン 0.56 の Vortex 列指向ファイルを含むフォルダーを設定します。
+    バージョン 0.56 の Vortex 列指向ファイルを含むフォルダーに `external_source` を設定します。
 
 - `lance-table`
 
-    `external_source` には、**_transactions**、**_versions**、**data** などのサブフォルダーを含むフォルダーパスを設定します。
+    **_transactions**、**_versions**、**data** などのサブフォルダーを含むフォルダーパスに `external_source` を設定します。
 
 - `iceberg-table`
 
-    `external_source` には Iceberg テーブルの `metadata.json` ファイルを設定し、次のようにスナップショット ID を渡します。
+    Iceberg テーブルの `metadata.json` ファイルに `external_source` を設定し、次の例のようにスナップショット ID を渡します。
 
     ```python
     external_spec={
@@ -96,7 +96,7 @@ Zilliz Cloud は次のデータソースをサポートしています。選択�
 
 <Admonition type="info" title="Notes">
 
-外部ソースは、フォルダーであることを示すためにスラッシュ (/) で終わる必要があります。
+外部ソースの末尾には、フォルダーであることを示すスラッシュ (/) を付ける必要があります。
 
 </Admonition>
 
@@ -349,7 +349,7 @@ export schema="{
 
 <Admonition type="info" title="Notes">
 
-外部コレクションは、通常オンデマンドクラスターに関連付けられているプロジェクトレベルのデータベースで作成できます。
+外部コレクションは、通常はベクトル Lakebase に関連付けられているプロジェクトレベルのデータベースで作成できます。
 
 </Admonition>
 
@@ -708,9 +708,9 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## ステップ 5: データを更新する\{#step-5-refresh-data}
+## ステップ 5: データをリフレッシュする\{#step-5-refresh-data}
 
-コレクションの準備ができたら、データのメタデータとインデックスを作成するために更新します。
+コレクションの準備ができたら、リフレッシュしてデータのメタデータとインデックスを作成します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -897,32 +897,26 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-更新操作は非同期で実行されるため、進行状況を監視するループを設定する必要があります。
+リフレッシュ操作は非同期であるため、進行状況を監視する反復処理を設定する必要があります。
 
-If you use the RESTful API, check the progress of a refresh job with [Describe External コレクション Refresh Job](/reference/restful/describe-external-collection-refresh-job-v2), or list the refresh jobs with [List External Collection Refresh Jobs](/reference/restful/list-external-collection-refresh-jobs-v2).
+RESTful API を使用する場合は、[Describe External コレクション Refresh Job](/reference/restful/describe-external-collection-refresh-job-v2) でリフレッシュジョブの進行状況を確認するか、[List External コレクション Refresh Jobs](/reference/restful/list-external-collection-refresh-jobs-v2) でリフレッシュジョブを一覧表示します。
 
 <Admonition type="info" title="Notes">
 
-- 更新操作では、データファイルのメタデータをスキャンし、それに応じてマニフェストファイルを生成します。通常、150-250 ms かかります。
+- リフレッシュ操作はデータファイルのメタデータをスキャンし、それに応じてマニフェストファイルを生成します。通常、150-250 ms かかります。
 
-- マニフェストファイルには、Milvus のメタデータと外部ファイル内の行とのマッピングが記録されます。
+- マニフェストファイルは、Milvus のメタデータと外部ファイルの行との間のマッピングを記録します。
 
-- ソースデータに更新がある場合は、Zilliz Cloud を最新の状態に保つために、手動で再度更新を呼び出す必要があります。
+- ソースデータに更新がある場合は、Zilliz Cloud を最新の状態に保つため、リフレッシュを再度手動で呼び出す必要があります。
 
-- 挿入を伴わずにアクティブなメタデータをすべて削除する必要がある更新は拒否されます。
+- すべてのアクティブなメタデータを削除する必要があり、挿入がまったくないリフレッシュは拒否されます。
 
-- オンデマンドコンピューティング用のデータベース内の外部コレクションは、手動でロードおよびリリースする必要はありません。
+- オンデマンドコンピューティング用のデータベース内の外部コレクションでは、手動でロードおよびリリースする必要はありません。
 
 </Admonition>
 
-## 次のステップ\{#follow-ups}
+## フォローアップ\{#follow-ups}
 
-外部コレクションを更新したら、マネージドコレクションの場合と同様に、外部コレクションで類似検索およびクエリを実行できます。ただし、オンデマンドコンピューティング用のデータベース内のコレクションは、検索およびクエリのためにオンデマンドクラスターにアタッチする必要があります。詳細については、[オンデマンドクラスターを作成する](./on-demand-cluster) およびその関連ページを参照してください。
+外部コレクションをリフレッシュしたら、マネージドコレクションの場合と同様に、外部コレクションで類似検索とクエリを実行できます。ただし、オンデマンドコンピューティング用のデータベース内のコレクションは、検索およびクエリのためにベクトル Lakebase にアタッチする必要があります。詳細については、[オンデマンドクラスターを作成する](./create-vector-lakebase) と関連ページを参照してください。
 
-search、query、get、ハイブリッド検索などの DQL 操作を実行する前に、オンデマンドクラスターのコンピューティングリソースをアタッチするセッションを作成する必要があります。詳細については、[オンデマンド DQL 操作](./dql-sessions-external-collection) を参照してください。
-
-
-
-import DocCardList from '@theme/DocCardList';
-
-<DocCardList />
+search、query、get、hybrid search などの DQL 操作を実行する前に、ベクトル Lakebase のコンピューティングリソースをアタッチするセッションを作成する必要があります。詳細については、[オンデマンド DQL 操作](./dql-sessions-external-collection) を参照してください。

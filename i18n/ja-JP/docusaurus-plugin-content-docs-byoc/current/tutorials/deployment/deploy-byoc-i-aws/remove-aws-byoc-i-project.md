@@ -57,13 +57,13 @@ import Procedures from '@site/src/components/Procedures';
 | 変数ファイル | `<terraform.tfvars>` |
 | 承認者 | `<data-owner>`、`<infrastructure-owner>` |
 
-## ステップ 1: すべてのサービングクラスターを削除する\{#step-1-delete-every-serving-cluster}
+## ステップ 1: すべてのベクトルデータベースを削除する\{#step-1-delete-every-vector-database}
 
 <Procedures>
 
 1. Zilliz Cloud にサインインし、対象の BYOC プロジェクトを開きます。
 
-1. データプレーン内のすべてのサービングクラスターまたはアプリケーションを削除します。
+1. データプレーン内のすべてのベクトルデータベースまたはアプリケーションを削除します。
 
 1. すべてのクラスター削除操作が完了するまで待ちます。
 
@@ -371,4 +371,3 @@ ZILLIZCLOUD_API_KEY=<api_key> terraform apply \
 表示されたプランが上記のすべての確認を通過した後にのみ、`yes` を入力して削除を開始してください。
 
 一般的なブロッカーには、S3 オブジェクトロックや保持ポリシー、Kubernetes が作成したロードバランサーと ENI、アタッチされた EBS ボリューム、まだ使用中の IAM ロール、AWS 権限の不足などがあります。
-

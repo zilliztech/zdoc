@@ -1,13 +1,13 @@
 ---
-title: "オンデマンド DQL 操作 | BYOC"
+title: "ベクトル Lakebase DQL 操作 | BYOC"
 slug: /dql-sessions-external-collection
 sidebar_label: "DQL セッション"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "オンデマンドコンピューティング向けのコレクションにおける DQL 操作（search、query、get、hybrid search など）では、オンデマンドクラスターのコンピューティングリソースをアタッチする必要があります。Zilliz Cloud では、オンデマンドのコンピューティングニーズを満たすセッションを作成できます。 | BYOC"
+description: "オンデマンドコンピューティングを目的としたコレクション内の DQL 操作（検索、クエリ、取得、ハイブリッド検索など）では、コンピュートクラスターからコンピューティングリソースをアタッチする必要があります。Zilliz Cloud では、ベクトル Lakebase のニーズを満たすセッションを作成できます。 | BYOC"
 type: origin
 token: BcjLwmXTni1fiMkkyx9ct5iWngc
 sidebar_position: 2
@@ -19,15 +19,15 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# オンデマンド DQL 操作
+# ベクトル Lakebase DQL 操作
 
-オンデマンドコンピューティング向けのコレクションにおける DQL 操作（search、query、get、hybrid search など）では、オンデマンドクラスターのコンピューティングリソースをアタッチする必要があります。Zilliz Cloud では、オンデマンドのコンピューティングニーズを満たすセッションを作成できます。
+オンデマンドコンピューティングを目的としたコレクション内の DQL 操作（検索、クエリ、取得、ハイブリッド検索など）では、コンピュートクラスターからコンピューティングリソースをアタッチする必要があります。Zilliz Cloud では、ベクトル Lakebase のニーズを満たすセッションを作成できます。
 
 この記事では、プロジェクトエンドポイントを使用してデータベース内にコレクションを作成済みであることを前提としています。詳細については、[外部コレクションの作成](./create-external-collection) を参照してください。
 
 ## プロジェクトエンドポイントに接続する\{#connect-to-a-project-endpoint}
 
-プロジェクトエンドポイントは、オンデマンドコンピューティングリソースへのアクセスを提供するために設計されています。これを使用して、オンデマンドクラスターとデータベースを管理し、コレクションに格納されたデータを操作できます。
+プロジェクトエンドポイントは、ベクトル Lakebase のリソースへのアクセスを提供するように設計されています。これを使用すると、ベクトル Lakebase とデータベースを管理し、コレクションに保存されているデータを操作できます。
 
 次のコード例では、デフォルトデータベースに `my_collection` という名前の外部コレクションがあることを前提としています。また、接続を設定する際は、十分な権限を持つ有効な API キーを常に使用してください。
 
@@ -163,9 +163,9 @@ curl --request POST \
 
 ## セッションを作成する\{#create-a-session}
 
-プロジェクトエンドポイントへの接続を設定したら、セッションを作成して、指定したオンデマンドクラスターからコンピューティングリソースをアタッチします。
+プロジェクトエンドポイントへの接続を設定したら、指定したベクトル Lakebase のコンピューティングリソースをアタッチするセッションを作成します。
 
-次の例では、ID が `inxx-xxxxxxxxxxxxxxxxx` のオンデマンドクラスターをすでに作成していることを前提としています。
+次の例では、ID が `inxx-xxxxxxxxxxxxxxxxx` のコンピュートクラスターをすでに作成していることを前提としています。
 
 <Admonition type="info" title="Notes">
 
@@ -471,4 +471,3 @@ session.close();
 
 </TabItem>
 </Tabs>
-

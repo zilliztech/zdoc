@@ -1,5 +1,5 @@
 ---
-title: "インデックスビルドレベルを調整する | Cloud"
+title: "インデックスのビルドレベルを調整する | BYOC"
 slug: /tune-index-build-level
 sidebar_label: "ビルドレベルを調整する"
 beta: FALSE
@@ -7,10 +7,10 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud には、対象コレクションのストレージ容量と検索再現率のバランスを取るための `buildlevel` というパラメーターがあります。使用頻度が低いコレクションや、より多くのストレージ容量が必要なコレクションでは、再現率がわずかに低下する代わりにストレージ容量を大幅に増やすことができます。その逆も同様です。本ガイドでは、利用可能なオプションと、それらを使用してコレクションのインデックスを構築する方法について説明します。 | Cloud"
+description: "Zilliz Cloud では、`buildlevel` というパラメーターが導入されており、ユーザーは対象コレクションのストレージ容量と検索再現率のバランスを取ることができます。使用頻度が低いコレクションやより多くのストレージ容量が必要なコレクションでは、再現率がわずかに低下する代わりにストレージ容量を大幅に増やすことができ、その逆も同様です。このガイドでは、使用可能なオプションと、それらを使用してコレクションのインデックスを構築する方法について説明します。 | BYOC"
 type: origin
 token: WQvUw9c9lifskGkgz0fcmUWvnFb
-sidebar_position: 3
+sidebar_position: 2
 displayed_sidebar: default
 
 ---
@@ -21,55 +21,55 @@ import TabItem from '@theme/TabItem';
 
 import Supademo from '@site/src/components/Supademo';
 
-# インデックスビルドレベルを調整する
+# インデックスのビルドレベルを調整する
 
-Zilliz Cloud には `build_level` というパラメーターがあり、対象コレクションのストレージ容量と検索再現率のバランスを取ることができます。使用頻度が低いコレクションや、より多くのストレージ容量が必要なコレクションでは、再現率がわずかに低下する代わりにストレージ容量を大幅に増やすことができます。その逆も同様です。本ガイドでは、利用可能なオプションと、それらを使用してコレクションのインデックスを構築する方法について説明します。
+Zilliz Cloud では、`build_level` というパラメーターが導入されており、対象コレクションのストレージ容量と検索再現率のバランスを取ることができます。使用頻度が低いコレクションや、より多くのストレージ容量が必要なコレクションでは、再現率がわずかに低下する代わりにストレージ容量を大幅に増やすことができ、その逆も同様です。このガイドでは、使用可能なオプションと、それらを使用してコレクションのインデックスを構築する方法について説明します。
 
 <Admonition type="info" title="Notes">
 
-この機能は現在 **PUBLIC REVIEW** 段階にあり、以下の条件を満たす Dedicated クラスターにのみ適用されます。
+この機能は現在 **PUBLIC REVIEW** 段階にあり、次の条件を満たす Dedicated クラスターにのみ適用されます。
 
-- クラスターが **Performance-optimized**、**Capacity-optimized**、**Tiered-storage** タイプです。
+- クラスターが **Performance-optimized**、**Capacity-optimized**、**Tiered-storage** タイプであること。
 
-- クラスターが **Milvus v2.6.x** と互換性があります。
+- クラスターが **Milvus v2.6.x** と互換性があること。
 
-この機能をテストするためにクラスターをアップグレードできます。さらに確認が必要な事項がある場合は、お問い合わせください。
+クラスターをアップグレードしてこの機能を試すことができます。さらに説明が必要な事項が発生した場合は、お問い合わせください。
 
 </Admonition>
 
 ## 概要\{#overview}
 
-Zilliz Cloud のクラスターはタイプによって公称ストレージ容量が大きく異なります。Performance-optimized クラスター内のコレクションが使用頻度の低い用途を想定している場合や、追加のストレージが必要な場合は、そのコレクション内の **FLOAT_VECTOR**、**FLOAT16_VECTOR**、**BFLOAT16_VECTOR** などの浮動小数点ベクトル型のベクトルフィールドにインデックスを作成する際に、`build_level` を Capacity-first オプションに設定することを検討してください。これにより再現率がわずかに低下する可能性がありますが、ストレージ容量を **30%** から **40%** 増やすことができます。
+タイプの異なる Zilliz Cloud クラスターでは、公称ストレージ容量が大きく異なります。Performance-optimized クラスター内のコレクションが低頻度利用を目的としている場合、または追加のストレージが必要な場合は、コレクション内の **FLOAT_VECTOR**、**FLOAT16_VECTOR**、**BFLOAT16_VECTOR** などの浮動小数点ベクトル型のベクトルフィールドにインデックスを作成する際に、`build_level` を Capacity-first オプションに設定することを検討してください。これにより再現率がわずかに低下する可能性がありますが、ストレージ容量を **30%** から **40%** 増やすことができます。
 
-`build_level` パラメーターには、**Precision-first** (2)、**Balanced** (1)、**Capacity-first** (0) の 3 つのオプションがあります。
+`build_level` パラメーターには、**Precision-first**（2）、**Balanced**（1）、**Capacity-first**（0）の 3つのオプションがあります。
 
-- **Balanced** (1)
+- **Balanced**（1）
 
-    これはデフォルトのオプションで、ほとんどのシナリオで検索精度とストレージ容量のバランスを取ります。
+    これはデフォルトのオプションであり、ほとんどのシナリオで検索精度とストレージ容量のバランスを取ります。
 
-- **Precision-first** (2)
+- **Precision-first**（2）
 
     このオプションは検索パフォーマンスと高い再現率を優先し、高い精度が求められるコレクションに適しています。
 
-- **Capacity-first** (0)
+- **Capacity-first**（0）
 
-    このオプションはストレージ容量を重視し、追加のストレージ容量が必要なコレクションに最適です。
+    このオプションはストレージ容量を重視し、追加のストレージスペースが必要なコレクションに最適です。
 
-社内ベンチマークテストで示されているように、デフォルトのオプションはクラスターのタイプに関係なく、すべてのクラスターのストレージ容量を増やします。Performance-optimized クラスターでは、デフォルトのオプションによってストレージ容量が **60%** 増加し、パフォーマンス（QPS）が **17%** 向上します。
+社内ベンチマークテストでは、デフォルトオプションにより、クラスターのタイプに関係なくすべてのクラスターのストレージ容量が増加することが示されています。Performance-optimized クラスターでは、デフォルトオプションによりストレージ容量が **60%** 増加し、パフォーマンス（QPS）が **17%** 向上することも確認されています。
 
 ### Performance-optimized クラスター\{#performance-optimized-clusters}
 
-次の表は、`build_level` の導入前後で Performance-optimized クラスターの容量、QPS、再現率を比較したものです。デフォルトのオプションが再現率を維持しながら、QPS とストレージ容量の両方を増やしていることがわかります。
+次の表では、`build_level` の導入前後における Performance-optimized クラスターの容量、QPS、再現率を比較しています。デフォルトオプションでは再現率が維持され、QPS とストレージ容量の両方が増加していることがわかります。
 
 | ビルドレベルオプション | 容量（CU あたり） | QPS | 再現率 |
 | --- | --- | --- | --- |
 | Capacity-first (0) | 500 万個の 768 次元ベクトル | &#126; 1,800 | 90% - 95% |
 | Balanced (1) | 200 万個の 768 次元ベクトル | &#126; 2,800 | 91% - 97% |
-| Precison-first (2) | 150 万個の 768 次元ベクトル | &#126; 2,900 | 92% - 98% (↑) |
+| Precison-first (2) | 150 万個の 768 次元ベクトル | &#126; 2,900 | 92% - 98%（↑） |
 
 ### Capacity-optimized クラスター\{#capacity-optimized-clusters}
 
-次の表は、`build_level` の導入前後で Capacity-optimized クラスターの容量、QPS、再現率を比較したものです。デフォルトのオプションが再現率を維持しながら、QPS とストレージ容量の両方を増やしていることがわかります。
+次の表では、`build_level` の導入前後における Capacity-optimized クラスターの容量、QPS、再現率を比較しています。デフォルトオプションでは再現率が維持され、QPS とストレージ容量の両方が増加していることがわかります。
 
 | ビルドレベルオプション | 容量（CU あたり） | QPS | 再現率 |
 | --- | --- | --- | --- |
@@ -79,35 +79,35 @@ Zilliz Cloud のクラスターはタイプによって公称ストレージ容�
 
 ### Tiered-storage クラスター\{#tiered-storage-clusters}
 
-データの大部分が S3 に保存されるため、メモリはもはや主要なボトルネックではありません。その結果、クラスターの最大容量は比較的安定したままになります。最も大きな影響を受けるのは **再現率** であり、量子化レベルの違いによりパフォーマンスがわずかに変動します。
+大部分のデータが S3 に保存されるため、メモリはもはや主要なボトルネックではありません。その結果、クラスターの最大容量は比較的安定したままとなります。最も大きな影響を受けるのは **再現率** であり、量子化レベルの違いによりパフォーマンスがわずかに変動します。
 
 - **Balanced (1):** これは現在の状態を表しており、パフォーマンスは既存のベンチマークと一致したままです。
 
-- **Precision-first (2):** ビルドレベルを上げると **再現率が約 3%–4% 向上** しますが、QPS がわずかに低下し、レイテンシーが若干増加します。
+- **Precision-first (2):** ビルドレベルを上げると **再現率が約 3%～4% 向上** しますが、QPS がわずかに低下し、レイテンシーが若干増加します。
 
-- **Capacity-first (0):** この構成はメリットが最小限であるため、まれであると想定されます。容量は変わらないまま、QPS とレイテンシーがわずかに改善される代わりに **再現率が 3%–4% 低下** します。
+- **Capacity-first (0):** メリットが最小限であるため、この構成はまれであることが予想されます。容量は変わらないものの、QPS とレイテンシーがわずかに改善される代わりに、**再現率が 3%～4% 低下** します。
 
 ## 制限事項\{#limits}
 
 操作を開始する前に、以下の制限事項を確認してください。
 
-- コレクションのインデックスを作成する際は、**FLOAT_VECTOR**、**FLOAT16_VECTOR**、**BFLOAT16_VECTOR** などの浮動小数点ベクトル型のベクトルフィールドにこのパラメーターを設定する必要があります。
+- このパラメーターは、コレクションにインデックスを作成する際に、**FLOAT_VECTOR**、**FLOAT16_VECTOR**、**BFLOAT16_VECTOR** などの浮動小数点ベクトル型のベクトルフィールドに設定する必要があります。
 
 - 一度設定すると、このパラメーターは変更できません。ただし、必要に応じてインデックスを削除し、目的の設定で別のインデックスを作成できます。
 
-- 移行またはバックアップを行うと、`build_level` の設定は削除されます。移行または復元が完了した後は、必要に応じてインデックスを削除し、目的の設定で別のインデックスを作成できます。
+- 移行またはバックアップを行うと、`build_level` の設定は削除されます。移行または復元が完了した後、必要に応じてインデックスを削除し、目的の設定で別のインデックスを作成できます。
 
 ## 手順\{#procedure}
 
 ほとんどの場合、`build_level` を設定する必要はありません。デフォルト設定により、検索パフォーマンス、精度、ストレージ容量のバランスを取ることができます。
 
-Zilliz Cloud では、`build_level` をプログラムから、または Zilliz Cloud コンソールで設定できます。
+Zilliz Cloud では、プログラムまたは Zilliz Cloud コンソールで `build_level` を設定できます。
 
-### build_level をプログラムで設定する\{#set-buildlevel-programmatically}
+### プログラムで build_level を設定する\{#set-buildlevel-programmatically}
 
-`build_level` を設定するには、**FLOAT_VECTOR**、**FLOAT16_VECTOR**、**BFLOAT16_VECTOR** などの浮動小数点型の[ベクトルフィールドにインデックスを作成する](./autoindex-explained)ときに行う必要があります。
+`build_level` を設定するには、**FLOAT_VECTOR**、**FLOAT16_VECTOR**、**BFLOAT16_VECTOR** などの浮動小数点型の[ベクトルフィールドにインデックスを作成する](./autoindex-explained) ときに設定する必要があります。
 
-次の例では、コレクションがすでに作成されていることを前提としています。`build_level` を `1` に設定すると、**Balanced** オプションが適用されることを示します。
+次の例では、コレクションがすでに作成されていることを前提としています。`build_level` を `1` に設定すると、**Balanced** オプションが適用されます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -411,13 +411,12 @@ curl --request POST \
 
 <Supademo id="cmfkua8whed1839ozdau9fzqp?utm_source=link" title=""  />
 
-1. Click **+ Create コレクション** on the Collection tab in the target cluster.
+1. 対象クラスターの **コレクション** タブで **+ Create Collection** をクリックします。
 
-1. On the **Create Collection** page, set up the スキーマ.
+1. **Create Collection** ページでスキーマを設定します。
 
-    ベクトルフィールドのデータ型が、**FLOAT_VECTOR**、**FLOAT16_VECTOR**、**BFLOAT16_VECTOR** のいずれかの有効なオプションであることを確認してください。
+    ベクトルフィールドのデータ型が、有効なオプションである **FLOAT_VECTOR**、**FLOAT16_VECTOR**、**BFLOAT16_VECTOR** のいずれかであることを確認してください。
 
-1. In the **Create インデックス** section, click **Edit Index**.
+1. **Create インデックス** セクションで **Edit Index** をクリックします。
 
-1. In the prompted Edit ベクトル Index field, you can set **Metric Type** and **Index Build Level**.
-
+1. 表示される **Edit ベクトル Index** フィールドで、**Metric Type** と **Index Build Level** を設定できます。

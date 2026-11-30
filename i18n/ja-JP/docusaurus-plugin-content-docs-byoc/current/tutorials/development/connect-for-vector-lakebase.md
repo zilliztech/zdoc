@@ -1,13 +1,13 @@
 ---
-title: "オンデマンド検索のための接続 | BYOC"
-slug: /connect-for-on-demand-search
-sidebar_label: "オンデマンド検索のための接続"
-beta: PUBLIC
+title: "ベクトル Lakebase への接続 | BYOC"
+slug: /connect-for-vector-lakebase
+sidebar_label: "ベクトル Lakebase への接続"
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "オンデマンド検索またはクエリのワークロードを、オンデマンドクラスターのコンピュートで実行する場合は、プロジェクトエンドポイントを使用します。 | BYOC"
+description: "コンピュートクラスターのコンピュートで ベクトル Lakebase の検索またはクエリワークロードを実行する場合は、プロジェクトエンドポイントを使用します。 | BYOC"
 type: origin
 token: BTrNwoEfYii1e9kf0BScWDpcnA2
 sidebar_position: 2
@@ -19,35 +19,35 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# オンデマンド検索のための接続
+# ベクトル Lakebase への接続
 
-オンデマンド検索やクエリのワークロードを、オンデマンドクラスターのコンピュートで実行する場合は、プロジェクトエンドポイントを使用します。
+コンピュートクラスターのコンピュートで ベクトル Lakebase の検索またはクエリワークロードを実行する場合は、プロジェクトエンドポイントを使用します。
 
 <Admonition type="info" title="Note">
 
-このページは、オンデマンド検索用にプロジェクトエンドポイントへ接続するためのものです。Free、Serverless、または Dedicated のサービングクラスターに接続する場合は、[サービングクラスターへの接続](./connect-to-clusters) を参照してください。
+このページは、ベクトル Lakebase 検索用のプロジェクトエンドポイントへの接続について説明します。Free、Serverless、Dedicated のベクトルデータベースに接続する場合は、[ベクトルデータベースへの接続](./connect-to-clusters) を参照してください。
 
 </Admonition>
 
 ## エンドポイント形式\{#endpoint-format}
 
-| エンドポイントタイプ | エンドポイントのパターン | 用途 |
+| エンドポイントタイプ | エンドポイントパターン | 用途 |
 | --- | --- | --- |
-| プロジェクトエンドポイント | `https://{project-id}.{region}.api.zillizcloud.com` | オンデマンドクラスターを介したデータインポート、バッチ検索、クエリ、get、検索、ハイブリッド検索。 |
+| プロジェクトエンドポイント | `https://{project-id}.{region}.api.zillizcloud.com` | コンピュートクラスターを介したデータインポート、バッチ検索、クエリ、取得、検索、ハイブリッド検索。 |
 
 ## 事前準備\{#before-you-begin}
 
 - Zilliz Cloud コンソールからプロジェクトエンドポイントを取得すること。
 
-- 検索ワークロードにコンピュートリソースを提供するオンデマンドクラスターの ID を取得すること。
+- 検索ワークロードにコンピュートリソースを提供するコンピュートクラスター ID を取得すること。
 
-- プロジェクトおよび対象データに対して十分な権限を持つ API キーを作成すること。
+- プロジェクトおよび対象データに対する十分な権限を持つ API キーを作成すること。
 
-- 用途に応じた Milvus SDK をインストールすること。詳細については、[SDK のインストール](./install-sdks) を参照してください。
+- ユースケースに応じた Milvus SDK をインストールすること。詳細については、[SDK のインストール](./install-sdks) を参照してください。
 
-## プロジェクトエンドポイントへの接続\{#connect-to-a-project-endpoint}
+## プロジェクトエンドポイントに接続する\{#connect-to-a-project-endpoint}
 
-プロジェクトエンドポイントを使用して `MilvusClient` を作成し、リクエストを処理するオンデマンドクラスターを指定します。
+プロジェクトエンドポイントを指定して `MilvusClient` を作成し、リクエストを処理するコンピュートクラスターを指定します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -160,9 +160,9 @@ using Milvus.Client.V2.Types;
 </TabItem>
 </Tabs>
 
-## 検索セッションの作成\{#create-a-search-session}
+## 検索セッションを作成する\{#create-a-search-session}
 
-セッションオブジェクトを使用して、操作をオンデマンドクラスターに関連付けます。
+セッションオブジェクトを使用して、操作をコンピュートクラスターに紐付けます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -236,7 +236,7 @@ using Milvus.Client.V2;
 </TabItem>
 </Tabs>
 
-次に、セッションを使用して `query`、`get`、`search`、`hybrid_search` などの DQL 操作を実行します。
+次に、セッションを使用して、`query`、`get`、`search`、`hybrid_search` などの DQL 操作を実行します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -350,10 +350,10 @@ using Milvus.Client.V2;
 
 プロジェクトエンドポイントに接続する場合は、有効な API キーを認証トークンとして使用します。
 
-`username:password` 形式のクラスター認証情報は、サービングクラスターエンドポイント用です。プロジェクトエンドポイントを介したオンデマンド検索では、必要なプロジェクト権限を持つ API キーを使用します。
+`username:password` 形式のクラスター認証情報は、ベクトルデータベースエンドポイント用です。プロジェクトエンドポイントを介した ベクトル Lakebase 検索では、必要なプロジェクト権限を持つ API キーを使用します。
 
 ## この接続を使用する場合\{#when-to-use-this-connection}
 
-バッチ処理、探索、検証、実験など、常時稼働のサービングよりもオンデマンドコンピュートの方が適しているワークロードには、プロジェクトエンドポイントを使用します。
+バッチ処理、探索、検証、実験、および常時稼働のサービングよりも ベクトル Lakebase が適しているその他のワークロードには、プロジェクトエンドポイントを使用します。
 
-完全なコレクション API と常時稼働の低レイテンシサービングを必要とする本番アプリケーションでは、代わりに Free、Serverless、または Dedicated のサービングクラスターに接続してください。サービングクラスターのエンドポイント形式と接続例については、[サービングクラスターへの接続](./connect-to-clusters) を参照してください。
+コレクション API 全体と、常時稼働かつ低レイテンシーのサービングを必要とする本番アプリケーションでは、代わりに Free、Serverless、Dedicated のベクトルデータベースに接続してください。ベクトルデータベースのエンドポイント形式と接続例については、[ベクトルデータベースへの接続](./connect-to-clusters) を参照してください。

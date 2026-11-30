@@ -1,13 +1,13 @@
 ---
-title: "サービングクラスターに接続する | Cloud"
-slug: /connect-to-serving-cluster
-sidebar_label: "サービングクラスターに接続する"
+title: "ベクトルデータベースへの接続 | BYOC"
+slug: /connect-to-vector-database
+sidebar_label: "ベクトルデータベースへの接続"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud は、多様なビジネスニーズに対応するさまざまなサービングクラスターのデプロイオプションを提供します。 | Cloud"
+description: "Zilliz Cloud は、それぞれ異なるビジネスニーズに対応するため、さまざまなベクトルデータベースのデプロイオプションを提供します。 | BYOC"
 type: origin
 token: SFPlwOh8cigh8wkm9xLcXHlfnVh
 sidebar_position: 1
@@ -19,26 +19,26 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# サービングクラスターに接続する
+# ベクトルデータベースへの接続
 
-Zilliz Cloud は、多様なビジネスニーズに対応するさまざまなサービングクラスターのデプロイオプションを提供します。
+Zilliz Cloud は、それぞれ異なるビジネスニーズに対応するため、さまざまなベクトルデータベースのデプロイオプションを提供します。
 
-- **Free**: 学習や個人プロジェクトの出発点となるオプションで、ストレージ、vCU 消費量、コレクション数に制限があります。
+- **Free**：学習や個人プロジェクトの出発点を提供します。ただし、ストレージ、vCU 消費量、コレクション数には制限があります。
 
-- **Serverless**: ワークロードに合わせて自動的にスケールする共有環境を提供し、リソースをプロビジョニングする必要はありません。予測不能なトラフィックや急増するトラフィックに対して、優れたコスト効率と伸縮性を実現します。
+- **Serverless**：ワークロードに合わせて自動的にスケールする共有環境を提供し、リソースをプロビジョニングする必要はありません。このオプションは、予測不能または急増するトラフィックに対して、優れたコスト効率と伸縮性を提供します。
 
-- **Dedicated**: 一貫した予測可能なパフォーマンスが求められる本番ワークロード向けに、分離された予約済み環境を提供します。このオプションは、持続的な高スループットと低レイテンシが重要なアプリケーションに最適です。
+- **Dedicated**：一貫した予測可能なパフォーマンスを求める本番ワークロード向けに、分離された予約済み環境を提供します。このオプションは、持続的な高スループットおよびレイテンシーに敏感なアプリケーションに最適です。
 
-## エンドポイント形式\{#endpoint-formats}
+## エンドポイントの形式\{#endpoint-formats}
 
-| クラスタータイプ | エンドポイントパターン | 備考 |
+| クラスタータイプ | エンドポイントの形式 | 備考 |
 | --- | --- | --- |
-| Free/Serverless | `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com` | Free/Serverless クラスターは、専用ポートなしでリアルタイムサービングエンドポイントを使用します。 |
-| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` | Dedicated クラスターは、ポート `19530` を使用するリアルタイムサービングエンドポイントを使用します。 |
+| Free/Serverless | `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com` | Free/Serverless クラスターは、専用ポートを使用せずにリアルタイムサービングエンドポイントを使用します。 |
+| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` | Dedicated クラスターは、ポート `19530` 付きのリアルタイムサービングエンドポイントを使用します。 |
 
-## Free/Serverless クラスターに接続する\{#connect-to-freeserverless-clusters}
+## Free/Serverless クラスターへの接続\{#connect-to-freeserverless-clusters}
 
-クラスターの詳細ページにある **Connect** カードから、クラスターのパブリックエンドポイントをコピーします。トークンには、クラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報を使用します。
+クラスターの詳細ページにある **Connect** カードから、クラスターのパブリックエンドポイントをコピーします。トークンには、クラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報のいずれかを使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -178,9 +178,9 @@ collections = client.list_collections()
 print(collections)
 ```
 
-## Dedicated クラスターに接続する\{#connect-to-dedicated-clusters}
+## Dedicated クラスターへの接続\{#connect-to-dedicated-clusters}
 
-SDK 間でクラスターのエンドポイントとトークンを一貫して使用します。`YOUR_CLUSTER_ENDPOINT` は、クラスターの **Connect** カードからコピーしたパブリックエンドポイントです。`YOUR_CLUSTER_TOKEN` には、ターゲットクラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報を使用します。
+各 SDK で、クラスターのエンドポイントとトークンを一貫して使用します。`YOUR_CLUSTER_ENDPOINT` は、クラスターの **Connect** カードからコピーしたパブリックエンドポイントです。`YOUR_CLUSTER_TOKEN` は、ターゲットクラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報です。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

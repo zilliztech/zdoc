@@ -1,13 +1,13 @@
 ---
-title: "チュートリアル：時間ベースのランキングを実装する | Cloud"
+title: "チュートリアル: 時間ベースのランキングを実装する | BYOC"
 slug: /tutorial-implement-time-based-ranking
-sidebar_label: "チュートリアル：時間ベースのランキングを実装する"
+sidebar_label: "チュートリアル: 時間ベースのランキングを実装する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "多くの検索アプリケーションでは、コンテンツの鮮度は関連性と同じくらい重要です。ニュース記事、商品リスティング、ソーシャルメディア投稿、研究論文はすべて、セマンティックな関連性と新しさのバランスを取るランキングシステムの恩恵を受けます。このチュートリアルでは、減衰ランカーを使用して Zilliz Cloud に時間ベースのランキングを実装する方法を説明します。 | Cloud"
+description: "多くの検索アプリケーションでは、コンテンツの鮮度は関連性と同じくらい重要です。ニュース記事、商品一覧、ソーシャルメディアの投稿、研究論文はすべて、意味的な関連性と新しさのバランスを取るランキングシステムによってメリットを得られます。このチュートリアルでは、Decay ランカーを使用して Zilliz Cloud で時間ベースのランキングを実装する方法を説明します。 | BYOC"
 type: origin
 token: Dj2NwrlqTiYlmDkwfAbcJNWSntd
 sidebar_position: 5
@@ -19,27 +19,27 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# チュートリアル：時間ベースのランキングを実装する
+# チュートリアル: 時間ベースのランキングを実装する
 
-多くの検索アプリケーションでは、コンテンツの鮮度は関連性と同じくらい重要です。ニュース記事、商品リスティング、ソーシャルメディア投稿、研究論文はすべて、セマンティックな関連性と新しさのバランスを取るランキングシステムの恩恵を受けます。このチュートリアルでは、減衰ランカーを使用して Zilliz Cloud に時間ベースのランキングを実装する方法を説明します。
+多くの検索アプリケーションでは、コンテンツの鮮度は関連性と同じくらい重要です。ニュース記事、商品一覧、ソーシャルメディアの投稿、研究論文はすべて、意味的な関連性と新しさのバランスを取るランキングシステムによってメリットを得られます。このチュートリアルでは、Decay ランカーを使用して Zilliz Cloud で時間ベースのランキングを実装する方法を説明します。
 
-## 減衰ランカーを理解する\{#understand-decay-rankers}
+## Decay ランカーを理解する\{#understand-decay-rankers}
 
-減衰ランカーを使用すると、基準点を基準にした数値（タイムスタンプなど）に基づいてドキュメントをブーストまたはペナルティ付与できます。時間ベースのランキングでは、セマンティックな関連性が同程度であっても、新しいドキュメントが古いドキュメントよりも高いスコアを受け取ることができます。
+Decay ランカーを使用すると、基準点に対する数値（タイムスタンプなど）に基づいてドキュメントをブーストまたはペナルティできます。時間ベースのランキングでは、意味的な関連性が同程度であっても、新しいドキュメントが古いドキュメントより高いスコアを受け取ることができます。
 
-Zilliz Cloud は、3 種類の減衰ランカーをサポートしています：
+Zilliz Cloud は 3 種類の Decay ランカーをサポートしています：
 
-- **Gaussian**（`gauss`）：滑らかで段階的な減衰を実現する釣鐘型の曲線です。
+- **ガウス**（`gauss`）：滑らかで段階的な減衰を提供するベル型の曲線
 
-- **Exponential**（`exp`）：最近のコンテンツを強く重視するため、最初の低下がより急峻になります。
+- **指数**（`exp`）：最近のコンテンツを強く強調するために、初期の低下をより急峻にします
 
-- **Linear**（`linear`）：予測しやすく理解しやすい直線的な減衰です。
+- **線形**（`linear`）：予測可能で理解しやすい直線的な減衰
 
-各ランカーにはそれぞれ異なる特性があり、さまざまなユースケースに適しています。詳細については、[減衰ランカーの概要](./decay-ranker-oveview) を参照してください。
+各ランカーには異なる特性があり、さまざまなユースケースに適しています。詳細については、[Decay Ranker の概要](./decay-ranker-oveview) を参照してください。
 
 ## 時間を考慮した検索システムを構築する\{#build-a-time-aware-search-system}
 
-関連性と時間の両方に基づいてコンテンツを効果的にランク付けする方法を示す、ニュース記事の検索システムを作成します。実装を開始します。
+ニュース記事の検索システムを作成し、関連性と時間の両方に基づいてコンテンツを効果的にランキングする方法を示します。まずは実装を始めます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -240,7 +240,7 @@ curl --request POST \
 
 ## ステップ 1: スキーマを設計する\{#step-1-design-the-schema}
 
-時間ベースの検索では、コンテンツとともに公開タイムスタンプを保存する必要があります。
+時間ベースの検索では、コンテンツとともに公開タイムスタンプを保存する必要があります：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -367,7 +367,7 @@ fields='[
 
 ## ステップ 2: 埋め込み関数を設定する\{#step-2-set-up-embedding-functions}
 
-密（セマンティック）および疎（キーワード）の両方の埋め込み関数を構成します。
+密（セマンティック）とスパース（キーワード）の両方の埋め込み関数を構成します：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -551,7 +551,7 @@ functions='[
 
 ## ステップ 3: インデックスパラメーターを構成する\{#step-3-configure-index-parameters}
 
-高速なベクトル検索に適したインデックスパラメーターを設定します。
+高速なベクトル検索に適したインデックスパラメーターを設定します：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -755,7 +755,7 @@ curl --request POST \
 
 ## ステップ 4: サンプルデータを準備する\{#step-4-prepare-sample-data}
 
-このチュートリアルでは、公開日が異なるニュース記事のセットを作成します。内容がほぼ同じで日付だけが異なる記事のペアを含めることで、減衰ランキングの効果を明確に示している点に注目してください。
+このチュートリアルでは、公開日が異なるニュース記事のセットを作成します。Decay ランキングの効果を明確に示すために、ほぼ同一のコンテンツで日付が異なる記事のペアを含めている点に注目してください：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1002,9 +1002,9 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## ステップ 5: さまざまな減衰ランカーを構成する\{#step-5-configure-different-decay-rankers}
+## ステップ 5: さまざまな Decay ランカーを構成する\{#step-5-configure-different-decay-rankers}
 
-それぞれ異なるパラメーターを持つ 3 つの減衰ランカーを作成し、その違いを明確にします。
+次に、それぞれ異なるパラメーターを持つ 3 つの Decay ランカーを作成し、その違いを明らかにします：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1302,23 +1302,23 @@ gaussian_ranker='{
 
 上記のコードでは：
 
-- `reranker`：時間ベースの減衰関数では `decay` に設定します。
+- `reranker`: 時間ベースの減衰関数では `decay` に設定します。
 
-- `function`：減衰関数のタイプ（gauss、exp または linear）です。
+- `function`: 減衰関数の種類（gauss、exp、linear）です。
 
-- `origin`：基準点（通常は現在時刻）です。
+- `origin`: 基準点（通常は現在時刻）です。
 
-- `offset`：ドキュメントが完全な関連性を維持する期間です。
+- `offset`: ドキュメントが完全な関連性を維持する期間です。
 
-- `scale`：オフセットを超えて関連性が低下する速さを制御します。
+- `scale`: offset を超えた後に関連性がどのくらい急速に低下するかを制御します。
 
-- `decay`：offset+scale での減衰係数です（0.5 は関連性が半分になることを意味します）。
+- `decay`: offset+scale における減衰係数です（たとえば、0.5 は関連性が半分になることを意味します）。
 
-指数ランカーには、異なる動作になるようにこれらの関数を調整できることを示すため、異なるパラメーターを設定している点に注目してください。
+異なる動作に合わせてこれらの関数をチューニングする方法を示すため、指数ランカーには異なるパラメーターを設定している点に注目してください。
 
-## ステップ 6: 減衰ランカーを可視化する\{#step-6-visualize-the-decay-rankers}
+## ステップ 6: Decay ランカーを可視化する\{#step-6-visualize-the-decay-rankers}
 
-検索を実行する前に、異なる構成の減衰ランカーがどのように動作するかを視覚的に比較できるようにします。
+検索を実行する前に、構成の異なるこれらの Decay ランカーがどのように動作するかを視覚的に比較します：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1629,9 +1629,9 @@ print_search_results() {
 </TabItem>
 </Tabs>
 
-## ステップ 8: 標準検索と減衰ベースの検索を比較する\{#step-8-compare-standard-vs-decay-based-search}
+## ステップ 8: 標準検索と Decay ベースの検索を比較する\{#step-8-compare-standard-vs-decay-based-search}
 
-検索クエリを実行し、減衰ランキングありとなしの結果を比較します。
+次に、検索クエリを実行し、Decay ランキングを使用した場合と使用しない場合の結果を比較します：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -2118,7 +2118,7 @@ curl --request POST \
 
 ## ステップ 9: スコアの計算を理解する\{#step-9-understand-score-calculation}
 
-元の関連性と減衰係数を組み合わせて最終スコアがどのように計算されるかを詳しく見ていきます。
+元の関連性と減衰係数を組み合わせて最終スコアがどのように計算されるかを説明します：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -2304,7 +2304,7 @@ Item: AI Development Updates Released Yesterday
 
 ## ステップ 10: 時間減衰を使用したハイブリッド検索\{#step-10-hybrid-search-with-time-decay}
 
-より複雑なシナリオでは、ハイブリッド検索を使用して密（セマンティック）ベクトルと疎（キーワード）ベクトルを組み合わせることができます。
+より複雑なシナリオでは、ハイブリッド検索を使用して密（セマンティック）ベクトルとスパース（キーワード）ベクトルを組み合わせることができます：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -2668,9 +2668,9 @@ curl --request POST \
    Score: 0.0000
 ```
 
-## ステップ 11: 異なるパラメーター値を試す\{#step-11-experiment-with-different-parameter-values}
+## ステップ 11: さまざまなパラメーター値を試す\{#step-11-experiment-with-different-parameter-values}
 
-スケールパラメーターを調整するとガウス減衰関数にどのような影響があるかを確認します。
+scale パラメーターを調整すると、ガウス減衰関数がどのように変化するかを確認します：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -2987,9 +2987,9 @@ foreach (int scaleDays in new[] { 7, 14, 30 })
    Score: 0.0000
 ```
 
-## ステップ 12: 異なるクエリでテストする\{#step-12-testing-with-different-queries}
+## ステップ 12: さまざまなクエリでテストする\{#step-12-testing-with-different-queries}
 
-異なる検索クエリで減衰ランキングがどのように機能するかを確認します。
+Decay ランキングがさまざまな検索クエリでどのように機能するかを確認します：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -3218,18 +3218,18 @@ foreach (string testQuery in new[] { "machine learning", "neural networks", "eth
 
 ## まとめ\{#conclusion}
 
-Milvus の減衰関数を使用した時間ベースのランキングは、セマンティックな関連性と新しさのバランスを取る強力な方法を提供します。適切な減衰関数とパラメーターを構成することで、セマンティックな関連性を尊重しながら新しいコンテンツを強調する検索エクスペリエンスを作成できます。
+Milvus の減衰関数を使用した時間ベースのランキングは、意味的な関連性と新しさのバランスを取る強力な方法を提供します。適切な減衰関数とパラメーターを構成することで、意味的な関連性を尊重しながら新鮮なコンテンツを強調する検索体験を作成できます。
 
-このアプローチは、次のような場合に特に役立ちます：
+このアプローチは、特に次のような場合に有効です：
 
 - ニュースおよびメディアプラットフォーム
 
-- E コマースの商品リスティング
+- E コマースの商品一覧
 
 - ソーシャルメディアのコンテンツフィード
 
-- ナレッジベースおよびドキュメンテーションシステム
+- ナレッジベースとドキュメントシステム
 
 - 研究論文リポジトリ
 
-減衰関数の背後にある数学を理解し、さまざまなパラメーターを試すことで、特定のユースケースに合わせて関連性と新しさの最適なバランスを提供するように検索システムを微調整できます。
+減衰関数の背後にある数学を理解し、さまざまなパラメーターを試すことで、特定のユースケースに合わせて関連性と鮮度の最適なバランスを提供するように検索システムを微調整できます。

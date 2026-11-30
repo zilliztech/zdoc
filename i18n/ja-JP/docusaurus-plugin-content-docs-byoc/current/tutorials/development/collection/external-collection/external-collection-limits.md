@@ -1,16 +1,16 @@
 ---
-title: "外部コレクションの制限 | Cloud"
+title: "外部コレクションの制限 | BYOC"
 slug: /external-collection-limits
 sidebar_label: "外部コレクションの制限"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud は外部コレクションの生データを保存せず、外部データソースへのメタデータとマッピングのみを維持するため、外部コレクションは読み取り専用です。そのため、Zilliz Cloud 側から `insert`、`upsert`、`delete`、`import`、`flush`、`compact` を含む書き込み操作やメンテナンス操作を実行することはできません。 | Cloud"
+description: "Zilliz Cloud は外部コレクションの生データを保存せず、外部データソースへのメタデータとマッピングのみを保持するため、外部コレクションは読み取り専用です。そのため、`insert`、`upsert`、`delete`、`import`、`flush`、`compact` などの書き込み操作やメンテナンス操作を Zilliz Cloud 側から実行することはできません。 | BYOC"
 type: origin
 token: P9HuwHZyXilwRTkVoDBcjAMlnrb
-sidebar_position: 14
+sidebar_position: 3
 displayed_sidebar: default
 
 ---
@@ -20,42 +20,32 @@ import Admonition from '@theme/Admonition';
 
 # 外部コレクションの制限
 
-Zilliz Cloud は外部コレクションの生データを保存せず、外部データソースへのメタデータとマッピングのみを維持するため、外部コレクションは読み取り専用です。そのため、Zilliz Cloud 側から `insert`、`upsert`、`delete`、`import`、`flush`、`compact` を含む書き込み操作やメンテナンス操作を実行することはできません。
+Zilliz Cloud は外部コレクションの生データを保存せず、外部データソースへのメタデータとマッピングのみを保持するため、外部コレクションは読み取り専用です。そのため、`insert`、`upsert`、`delete`、`import`、`flush`、`compact` などの書き込み操作やメンテナンス操作を Zilliz Cloud 側から実行することはできません。
 
 マネージドコレクションと比較すると、外部コレクションには次の制限があります。
 
 - 外部コレクションにアクセスするには、API キーを使用する必要があります。
 
-- Zilliz Cloud はプライマリキーの一意性を強制せず、プライマリキーや `AutoID` を設定することもできません。
+- Zilliz Cloud はプライマリキーの一意性を強制せず、プライマリキーや `AutoID` を構成することもできません。
 
 - 動的フィールドを有効にすることはできません。
 
-- パーティションを使用することはできません。そのため、パーティションキーと  はサポートされていません。
+- パーティションを使用することはできません。そのため、パーティションキーはサポートされていません。
 
-- 外部データをクエリ可能にするには、まずインデックスを作成し、その後 `RefreshExternalCollection` を手動でトリガーして、Zilliz Cloud がデータのメタデータとインデックスを構築できるようにする必要があります。
+- 外部データをクエリ可能にするには、まずインデックスを作成し、次に `RefreshExternalCollection` を手動でトリガーして、Zilliz Cloud がデータのメタデータとインデックスを構築できるようにする必要があります。
 
-- 外部コレクションでは、バックアップ、復元、移行は現在サポートされていません。
+- 外部コレクションでは、バックアップ、復元、および移行は現在サポートされていません。
 
-- 外部コレクションは、オンデマンドコンピューティング用データベースでのみ作成できます。サービング Dedicated クラスターでの外部コレクション作成のサポートは、近日提供予定です。
+- 外部コレクションは、ベクトル Lakebase データベースでのみ作成できます。サービング Dedicated クラスターでの外部コレクションの作成は近日中にサポートされる予定です。
 
-- クロスクラスターソースの場合、ソースは同じプロジェクトおよびリージョン内にある Milvus v3.0.x と互換性のある Dedicated クラスター上の通常のコレクションである必要があります。ターゲットはオンデマンド検索用のデータベースである必要があります。アクセスには API キーが必要です。現在のリリースでは SDK と REST のみがサポートされています。AWS リージョンがサポートされています。
-
-- 別の Dedicated クラスター上のコレクション（`milvus://`）から作成された外部コレクションの場合、`external_source` を省略したリフレッシュでは永続化されたソースが再利用され、最新のデータが引き続き同期されます。リフレッシュの実行中に 2 回目のリフレッシュを実行すると拒否されます。
-
-<NextChannel action="include">
-
-ソースコレクションに StructArray フィールドがある場合、ターゲットの外部コレクションは、ソースの Struct サブフィールドのサブセットを射影できます。これには、ソース行の NULL の StructArray 値、空のサブフィールド配列、個々の Struct 要素内の null 値（要素単位で null を許容するサブフィールド）、および Struct 内のネストされた Array サブフィールドが含まれます。
-
-</NextChannel>
-
-次の表は、外部コレクションとマネージドコレクションでサポートされる操作を詳細に比較したものです。
+次の表では、外部コレクションとマネージドコレクションでサポートされる操作を詳しく比較します。
 
 <table>
    <tr>
      <th colspan="2"></th>
-     <th><p><strong>マネージドコレクション</strong></p><p>（サービングクラスター）</p></th>
-     <th><p><strong>外部コレクション</strong></p><p>（オンデマンドコンピューティング用データベース）</p></th>
-     <th><p><strong>マネージドコレクション</strong></p><p>（オンデマンドコンピューティングデータベース）</p></th>
+     <th><p><strong>マネージドコレクション</strong></p><p>（ベクトルデータベース）</p></th>
+     <th><p><strong>外部コレクション</strong></p><p>（ベクトル Lakebase 用データベース）</p></th>
+     <th><p><strong>マネージドコレクション</strong></p><p>（ベクトル Lakebase データベース）</p></th>
    </tr>
    <tr>
      <td rowspan="13"><p><strong>コレクション管理</strong></p></td>
@@ -83,13 +73,13 @@ Zilliz Cloud は外部コレクションの生データを保存せず、外部�
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><strong>Dynamic Field</strong></p></td>
+     <td><p><strong>動的フィールド</strong></p></td>
      <td><p>✅</p></td>
      <td><p>❌</p></td>
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><strong>Primary Key</strong></p></td>
+     <td><p><strong>プライマリキー</strong></p></td>
      <td><p>✅</p></td>
      <td><p>❌</p></td>
      <td><p>✅</p></td>
@@ -104,7 +94,7 @@ Zilliz Cloud は外部コレクションの生データを保存せず、外部�
      <td><p><strong>TTL</strong></p></td>
      <td><p>✅</p></td>
      <td><p>❌</p></td>
-     <td><p>❌</p></td>
+     <td><p>✅</p></td>
    </tr>
    <tr>
      <td><p><strong>Nullable/Default Value</strong></p></td>
@@ -113,7 +103,7 @@ Zilliz Cloud は外部コレクションの生データを保存せず、外部�
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><strong>Loaded Entities</strong></p></td>
+     <td><p><strong>ロード済みエンティティ</strong></p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>
@@ -131,7 +121,7 @@ Zilliz Cloud は外部コレクションの生データを保存せず、外部�
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><strong>Timezone</strong></p></td>
+     <td><p><strong>タイムゾーン</strong></p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>
@@ -163,7 +153,7 @@ Zilliz Cloud は外部コレクションの生データを保存せず、外部�
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><strong>Partition Key</strong></p></td>
+     <td><p><strong>パーティションキー</strong></p></td>
      <td><p>✅</p></td>
      <td><p>❌</p></td>
      <td><p>✅</p></td>
@@ -241,7 +231,7 @@ Zilliz Cloud は外部コレクションの生データを保存せず、外部�
      <td><p><strong>DropIndex</strong></p></td>
      <td><p>✅</p></td>
      <td><p>❌</p></td>
-     <td><p>❌</p></td>
+     <td><p>✅</p></td>
    </tr>
    <tr>
      <td><p><strong>DescribeIndex</strong></p></td>
@@ -282,7 +272,7 @@ Zilliz Cloud は外部コレクションの生データを保存せず、外部�
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><strong>Functions</strong></p></td>
+     <td><p><strong>関数</strong></p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>
@@ -295,25 +285,25 @@ Zilliz Cloud は外部コレクションの生データを保存せず、外部�
    </tr>
    <tr>
      <td rowspan="4"><p><strong>メンテナンス</strong></p></td>
-     <td><p><strong>Manual Compaction</strong></p></td>
+     <td><p><strong>手動 Compaction</strong></p></td>
      <td><p>✅</p></td>
      <td><p>❌</p></td>
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><strong>Clustering Key</strong></p></td>
+     <td><p><strong>クラスタリングキー</strong></p></td>
      <td><p>✅</p></td>
      <td><p>❌</p></td>
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><strong>Backup & restore</strong></p></td>
+     <td><p><strong>バックアップと復元</strong></p></td>
      <td><p>✅</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
    </tr>
    <tr>
-     <td><p><strong>Migration</strong></p></td>
+     <td><p><strong>移行</strong></p></td>
      <td><p>✅</p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
