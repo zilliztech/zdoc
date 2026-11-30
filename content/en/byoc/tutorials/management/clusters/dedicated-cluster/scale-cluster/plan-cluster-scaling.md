@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Scaling helps you keep a Dedicated serving cluster healthy as your data volume, collection count, traffic, or availability requirements grow. In Zilliz Cloud, you usually scale for two reasons | BYOC"
+description: "Scaling helps you keep a Dedicated vector database healthy as your data volume, collection count, traffic, or availability requirements grow. In Zilliz Cloud, you usually scale for two reasons | BYOC"
 type: origin
 token: GOCJwJktXizGTXkRfCEc9GGLnsb
 sidebar_position: 1
@@ -20,15 +20,15 @@ import Admonition from '@theme/Admonition';
 
 # Plan Cluster Scaling
 
-Scaling helps you keep a Dedicated serving cluster healthy as your data volume, collection count, traffic, or availability requirements grow. In Zilliz Cloud, you usually scale for two reasons:
+Scaling helps you keep a Dedicated vector database healthy as your data volume, collection count, traffic, or availability requirements grow. In Zilliz Cloud, you usually scale for two reasons:
 
 - **Capacity pressure**: The cluster needs more resources to hold and serve data, collections, partitions, or indexes.
 
 - **Query compute pressure**: The cluster can hold the data, but query concurrency, QPS, or latency requires more parallel serving capabilities.
 
-For Dedicated serving clusters, you can scale Query CUs or replicas manually, or configure auto-scaling or scheduled scaling. 
+For Dedicated vector databases, you can scale Query CUs or replicas manually, or configure auto-scaling or scheduled scaling. 
 
-On-demand clusters scale automatically and do not require manual scaling.
+Vector Lakebase scale automatically and do not require manual scaling.
 
 <Admonition type="info" title="Note">
 

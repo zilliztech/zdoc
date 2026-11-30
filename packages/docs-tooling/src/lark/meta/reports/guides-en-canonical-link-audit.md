@@ -1,6 +1,6 @@
 # guides Canonical Link Audit
 
-Generated: 2026-11-29T22:44:02.725Z
+Generated: 2026-11-30T04:46:44.722Z
 Target: (not specified)
 Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 
@@ -34,7 +34,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | exact | 100 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | exact title; query: Access Control Explained |
 | 2 | strong | 86 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | substring title; query: Access Control Explained |
 
-## Quickstart to Serving Cluster
+## Quickstart to Vector Database
 - Source file: `B1XTwQgNRizAMTkZQvrclGSonyc.json`
 - Source token: `B1XTwQgNRizAMTkZQvrclGSonyc`
 - Source slug: `quick-start`
@@ -457,7 +457,6 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | strong | 86 | Connect to Clusters | `connect-to-clusters` | `recvlVUCtGcPVF` | [open](https://zilliverse.feishu.cn/wiki/ZWwJwKjeDi7SJGkzUQ0c7XfBnqh) | substring title; query: Connect to Cluster |
 | 2 | possible | 62 | Connect to Global Cluster | `connect-to-global-cluster` | `recvlVU8oclC54` | [open](https://zilliverse.feishu.cn/wiki/DknbwaLS3iAAiUk9ifPc1Vmvnze) | word overlap title; query: Connect to Cluster |
-| 3 | possible | 62 | Connect to Serving Clusters | `connect-to-serving-cluster` | `recvlPnjpHEiSf` | [open](https://zilliverse.feishu.cn/wiki/SFPlwOh8cigh8wkm9xLcXHlfnVh) | word overlap slug; query: Connect to Cluster |
 
 ## Connect to Clusters
 - Source file: `ZWwJwKjeDi7SJGkzUQ0c7XfBnqh.json`

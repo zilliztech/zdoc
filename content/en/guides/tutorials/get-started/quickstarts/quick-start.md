@@ -1,13 +1,13 @@
 ---
-title: "Quickstart to Serving Cluster | Cloud"
+title: "Quickstart to Vector Database | Cloud"
 slug: /quick-start
-sidebar_label: "Quickstart to Serving Cluster"
+sidebar_label: "Quickstart to Vector Database"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "A serving cluster is a self-contained server that combines both compute and storage for real-time production serving. Once you have cleaned your data through your Extract-Transform-Load (ETL) pipelines, you can import it into a serving cluster to deliver significant performance gains. | Cloud"
+description: "A vector database is a self-contained server that combines both compute and storage for real-time production serving. Once you have cleaned your data through your Extract-Transform-Load (ETL) pipelines, you can import it into a vector database to deliver significant performance gains. | Cloud"
 type: origin
 token: B1XTwQgNRizAMTkZQvrclGSonyc
 sidebar_position: 2
@@ -19,13 +19,13 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Quickstart to Serving Cluster
+# Quickstart to Vector Database
 
-A serving cluster is a self-contained server that combines both compute and storage for real-time production serving. Once you have cleaned your data through your Extract-Transform-Load (ETL) pipelines, you can import it into a serving cluster to deliver significant performance gains.
+A vector database is a self-contained server that combines both compute and storage for real-time production serving. Once you have cleaned your data through your Extract-Transform-Load (ETL) pipelines, you can import it into a vector database to deliver significant performance gains.
 
 ## Before you start\{#before-you-start}
 
-The following procedure assumes that you have already created a serving cluster and obtained its endpoint and access credentials.
+The following procedure assumes that you have already created a vector database and obtained its endpoint and access credentials.
 
 ## Step 1: Set up connection\{#step-1-set-up-connection}
 
@@ -214,7 +214,7 @@ export TOKEN="YOUR_ZILLIZ_API_KEY"
 
 ## Step 2: (Optional) Create a database.\{#step-2-optional-create-a-database}
 
-A serving cluster ships with a default database. If you choose that, skip this step. You can also create a database as follows:
+A vector database ships with a default database. If you choose that, skip this step. You can also create a database as follows:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

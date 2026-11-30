@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "This page describes organization metrics and metrics for serving clusters and their collections. | Cloud"
+description: "This page describes organization metrics and metrics for vector databases and their collections. | Cloud"
 type: origin
 token: KnnBwce9JifxvXkd070cvgUPnag
 sidebar_position: 1
@@ -20,7 +20,7 @@ import Admonition from '@theme/Admonition';
 
 # Metrics Reference
 
-This page describes organization metrics and metrics for serving clusters and their collections.
+This page describes organization metrics and metrics for vector databases and their collections.
 
 ## Organization metrics\{#organization-metrics}
 
@@ -36,7 +36,7 @@ Organization metrics describe the billing status of a Zilliz Cloud organization 
 
 ## Serving cluster metrics\{#serving-cluster-metrics}
 
-These metrics apply to clusters listed under **Serving Clusters** in the console. Cluster-level values cover the entire cluster. Collection-level values cover one collection. The charts available in the console depend on the cluster type.
+These metrics apply to clusters listed under **Vector Databases** in the console. Cluster-level values cover the entire cluster. Collection-level values cover one collection. The charts available in the console depend on the cluster type.
 
 ### Resources\{#resources}
 
@@ -50,11 +50,11 @@ These metrics measure the entire cluster. Query CU and replica metrics apply to 
 | Query CU Capacity (%) | The higher of the percentage of memory used by loaded data and the percentage of the cluster storage quota in use. A sustained high value means that at least one of these resources is nearing its limit. |
 | Total Query CU (count) | Query CUs per replica multiplied by the number of replicas. Two query CUs per replica and two replicas give four total query CUs. |
 | Replica (count) | Number of replicas in the cluster. |
-| Storage (GB) | Persistent storage used by data and indexes. *Applies to all serving cluster types.* |
+| Storage (GB) | Persistent storage used by data and indexes. *Applies to all vector database types.* |
 
 ### Performance\{#performance}
 
-Unless an entry specifies a restriction, these metrics apply to all serving cluster types at both the cluster and collection levels.
+Unless an entry specifies a restriction, these metrics apply to all vector database types at both the cluster and collection levels.
 
 | Metric | Description |
 | --- | --- |
@@ -73,7 +73,7 @@ Unless an entry specifies a restriction, these metrics apply to all serving clus
 
 ### Data\{#data}
 
-These metrics count collections and entities. Unless an entry specifies otherwise, they apply to the entire cluster across all serving cluster types.
+These metrics count collections and entities. Unless an entry specifies otherwise, they apply to the entire cluster across all vector database types.
 
 | Metric | Description |
 | --- | --- |

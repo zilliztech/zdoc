@@ -98,7 +98,7 @@ Last updated: Nov 11, 2026
 
         - 🔑 SSO enforcement can now [exempt Organization Owners](./enforce-sso-in-your-organization), and [Ping Identity (PingOne)](./single-sign-on-with-ping-one) joins the SSO options via SAML 2.0.
 
-        - ⏱️ [Keep-warm schedules for On-Demand Clusters](./manage-on-demand-clusters) hold weekly running windows, managed in the console or through the `keepWarm` API object.
+        - ⏱️ [Keep-warm schedules for Vector Lakebase](./manage-vector-lakebase) hold weekly running windows, managed in the console or through the `keepWarm` API object.
 
         - 📦 [Migrating from Milvus](./via-endpoint) can now skip index creation per collection and build the indexes later.
 
@@ -204,9 +204,9 @@ Last updated: Nov 11, 2026
 
         - 💾 [Storage integration](/docs/byoc/integrate-with-aws-s3) and [external volumes](/docs/byoc/external-volume) become available for BYOC projects.
 
-        - 📈 [Collection-level metrics](./metrics-alerts-reference) go online for on-demand clusters.
+        - 📈 [Collection-level metrics](./metrics-alerts-reference) go online for Vector Lakebase.
 
-        - 💳 On-demand compute and external volumes now incur charges. For the breakdown, see [On-Demand Compute Cost](./on-demand-compute-cost) and [Storage Request Cost](./storage-request-cost).
+        - 💳 Vector Lakebase and external volumes now incur charges. For the breakdown, see [Vector Lakebase Cost](./vector-lakebase-cost) and [Storage Request Cost](./storage-request-cost).
 
         - 💻 [Programmable storage integrations](/reference/restful/storage-integration-operations-v2) are available through RESTful APIs.
 
@@ -306,11 +306,11 @@ Last updated: Nov 11, 2026
 
         - 🏠 Zilliz Cloud evolves from a vector database product into a Vector Lakebase platform with the following highlighted features:
 
-            - [On-demand search](./quick-start-to-on-demand-search)
+            - [Vector Lakebase search](./quick-start-to-vector-lakebase)
 
             - [External data lake search](./quick-start-to-external-data-lake-search)
 
-        - 🐦 Milvus v3.0.x enters Private Review for on-demand compute in Zilliz Cloud with the following features:
+        - 🐦 Milvus v3.0.x enters Private Review for Vector Lakebase in Zilliz Cloud with the following features:
 
             - [External collections and backfill](./create-external-collection)
 

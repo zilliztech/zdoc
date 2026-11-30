@@ -24,25 +24,25 @@ A database is a logical container for collections within a project. It helps you
 
 Zilliz Cloud uses two database models:
 
-- **Database in serving clusters**: A database hosted by a Dedicated serving cluster. It supports schema management, data writes, deletes, search, query, and other collection operations through the serving cluster endpoint.
+- **Database in vector databases**: A database hosted by a Dedicated vector database. It supports schema management, data writes, deletes, search, query, and other collection operations through the vector database endpoint.
 
-- **Database for on-demand search**: A project-level database managed by Zilliz Cloud. It is independent of serving clusters and is queried through a project endpoint with on-demand compute.
+- **Database for Vector Lakebase search**: A project-level database managed by Zilliz Cloud. It is independent of vector databases and is queried through a project endpoint with Vector Lakebase.
 
 <Admonition type="info" title="Note">
 
-This page explains the database models. To create and manage databases, see [Database in Serving Clusters](./database) and [Database for On-Demand Search](./on-demand-database).
+This page explains the database models. To create and manage databases, see [Database in Vector Databases](./database) and [Database for Vector Lakebase Search](./vector-lakebase-database).
 
 </Admonition>
 
-## Database in serving clusters\{#database-in-serving-clusters}
+## Database in vector databases\{#database-in-vector-databases}
 
-A database in a serving cluster is created inside a specific Dedicated serving cluster. When a Dedicated cluster is created, a default database is created with it. You can create additional databases in the same serving cluster as needed.
+A database in a vector database is created inside a specific Dedicated vector database. When a Dedicated cluster is created, a default database is created with it. You can create additional databases in the same vector database as needed.
 
-Databases in serving clusters are tied to the lifecycle of the hosting cluster:
+Databases in vector databases are tied to the lifecycle of the hosting cluster:
 
-- If the serving cluster is suspended, its databases and collections become unavailable until the cluster is resumed.
+- If the vector database is suspended, its databases and collections become unavailable until the cluster is resumed.
 
-- If the serving cluster is dropped, its databases and collections are deleted as well.
+- If the vector database is dropped, its databases and collections are deleted as well.
 
 Use this model for production workloads that need always-on, low-latency access to data.
 
@@ -57,9 +57,9 @@ Project
         └── Collection_04
 ```
 
-## Database for on-demand search\{#database-for-on-demand-search}
+## Database for Vector Lakebase search\{#database-for-vector-lakebase-search}
 
-A database for on-demand search is a project-level database managed by Zilliz Cloud. It is not tied to a serving cluster. You use a project endpoint and specify on-demand compute when you search or query data in this database.
+A database for Vector Lakebase search is a project-level database managed by Zilliz Cloud. It is not tied to a vector database. You use a project endpoint and specify Vector Lakebase when you search or query data in this database.
 
 This model supports database and collection management, import, search, and query. It does not support insert, upsert, or delete operations.
 
@@ -80,23 +80,23 @@ Project
 
 ## Comparison\{#comparison}
 
-|  | **Database in Serving Clusters** | **Database for On-Demand Search** |
+|  | **Database in Vector Databases** | **Database for Vector Lakebase Search** |
 | --- | --- | --- |
 | Best for | Production workloads that require always-on, low-latency access to data. | Large-scale datasets with bursty searches and queries. |
-| Hosted on | A serving cluster | Platform-managed project resources |
+| Hosted on | A vector database | Platform-managed project resources |
 | Endpoint | Serving cluster endpoint | Project endpoint |
-| Compute resource | Hosting serving cluster | Specified on-demand compute |
+| Compute resource | Hosting vector database | Specified Vector Lakebase |
 | Create/drop database | Yes | Yes |
 | Create/drop collection | Yes | Yes |
 | Load/release collection | Yes | No need |
 | Insert/upsert/delete | Yes | No |
 | Import | Yes | Yes |
 | Search and query | Yes | Yes |
-| Lifecycle | Tied to the serving cluster | Independent of serving clusters |
+| Lifecycle | Tied to the vector database | Independent of vector databases |
 
 ## Next steps\{#next-steps}
 
-- [Database in Serving Clusters](./database)
+- [Database in Vector Databases](./database)
 
-- [Database for On-Demand Search](./on-demand-database)
+- [Database for Vector Lakebase Search](./vector-lakebase-database)
 

@@ -76,15 +76,15 @@ import Grid from '@site/src/components/Grid';
 
         In particular, Zilliz Vector Lakebase introduces several key capabilities:
 
-        **On-Demand Search**
+        **Vector Lakebase Search**
 
         Interactive discovery and batch analytics often operate on datasets one to three orders of magnitude larger than online serving, including feedback data, logs, agent notes, and crawled corpora. These workloads are typically task-driven rather than continuously active, with compute resources remaining idle over 97% of the time. As a result, using large always-on vector database clusters is often hard to justify from a cost perspective.
 
-        Zilliz On-Demand Search charges directly for object storage and on-demand compute — similar to AWS Lambda, where pricing is primarily based on allocated resource size and execution time, while storage cost remains close to the underlying S3 cost.
+        Zilliz Vector Lakebase Search charges directly for object storage and Vector Lakebase — similar to AWS Lambda, where pricing is primarily based on allocated resource size and execution time, while storage cost remains close to the underlying S3 cost.
 
-        For these non-always-on workloads, both On-Demand Search and Serverless follow a pay-as-you-go model. However, as our experiment shows, for a 1B-vector workload with 10 hours of accumulated active compute per month, the total cost of On-Demand Search is only about 1/15 that of Serverless (&#36;318 vs. &#36;4,937).
+        For these non-always-on workloads, both Vector Lakebase Search and Serverless follow a pay-as-you-go model. However, as our experiment shows, for a 1B-vector workload with 10 hours of accumulated active compute per month, the total cost of Vector Lakebase Search is only about 1/15 that of Serverless (&#36;318 vs. &#36;4,937).
 
-        For details, please refer to [Quickstart to On-Demand Search](./quick-start-to-on-demand-search) and [On-Demand Compute Cost](./on-demand-compute-cost).
+        For details, please refer to [Quickstart to On-Demand Search](./quick-start-to-vector-lakebase) and [On-Demand Compute Cost](./vector-lakebase-cost).
 
         **External Data Lake Search**
 
@@ -104,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
         <Admonition type="info" title="Notes">
 
-        In this release, Milvus 3.0 capabilities are supported on On-demand Clusters only. Serving Clusters are not yet supported.
+        In this release, Milvus 3.0 capabilities are supported on Vector Lakebase only. Vector Databases are not yet supported.
 
         </Admonition>
 
@@ -172,7 +172,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Large TopK\{#large-topk}
 
-        Large TopK is now supported at the collection level, expanding the maximum number of returned entities from 16,384 to 1,000,000 for enabled collections. Available on both Serving Cluster and On-demand Compute, it is ideal for data mining and batch analysis workloads — enabling broader candidate recall for use cases such as candidate generation, model evaluation, and large-scale similarity search.
+        Large TopK is now supported at the collection level, expanding the maximum number of returned entities from 16,384 to 1,000,000 for enabled collections. Available on both Vector Database and Vector Lakebase, it is ideal for data mining and batch analysis workloads — enabling broader candidate recall for use cases such as candidate generation, model evaluation, and large-scale similarity search.
 
         For details, refer to [Use Large TopK](./use-large-topk).
 

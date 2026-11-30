@@ -36,7 +36,7 @@ When choosing a region, consider the following:
 
 ## Supported regions\{#supported-regions}
 
-The following tables list the supported regions for each cloud provider. Under Zilliz-Managed Cloud, availability is shown separately for always-on compute ([serving clusters](./manage-cluster)) and [on-demand compute](./on-demand-cluster). BYOC availability is listed separately. A check mark (✅) indicates availability in that region.
+The following tables list the supported regions for each cloud provider. Under Zilliz-Managed Cloud, availability is shown separately for always-on compute ([vector databases](./manage-cluster)) and [Vector Lakebase](./create-vector-lakebase). BYOC availability is listed separately. A check mark (✅) indicates availability in that region.
 
 <Admonition type="info" title="Note">
 

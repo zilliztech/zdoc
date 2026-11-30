@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Manual scaling lets you resize a Dedicated serving cluster when you know the target resource configuration you need. You can increase or decrease Query CU to adjust cluster capacity, or increase or decrease replicas to adjust query throughput and availability. | Cloud"
+description: "Manual scaling lets you resize a Dedicated vector database when you know the target resource configuration you need. You can increase or decrease Query CU to adjust cluster capacity, or increase or decrease replicas to adjust query throughput and availability. | Cloud"
 type: origin
 token: ByBTwOfgIie7e2k090Mc1EPknSf
 sidebar_position: 2
@@ -24,11 +24,11 @@ import Procedures from '@site/src/components/Procedures';
 
 # Manual Scaling
 
-Manual scaling lets you resize a Dedicated serving cluster when you know the target resource configuration you need. You can increase or decrease Query CU to adjust cluster capacity, or increase or decrease replicas to adjust query throughput and availability.
+Manual scaling lets you resize a Dedicated vector database when you know the target resource configuration you need. You can increase or decrease Query CU to adjust cluster capacity, or increase or decrease replicas to adjust query throughput and availability.
 
 Manual scaling is useful for planned changes, such as production launches, load tests, migration windows, predictable traffic increases, or one-time cost optimization after traffic drops.
 
-Note that manual scaling applies to serving clusters only. On-demand clusters scale automatically when requests arrive and scale back to zero when idle.
+Note that manual scaling applies to vector databases only. Vector Lakebase scale automatically when requests arrive and scale back to zero when idle.
 
 <Admonition type="info" title="Note">
 

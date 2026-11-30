@@ -2,12 +2,12 @@
 title: "Quickstart to External Data Lake Search | Cloud"
 slug: /quick-start-to-external-data-lake-search
 sidebar_label: "Quickstart to External Data Lake Search"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "External data lake search lets you search massive datasets with zero-copy access to data in external storage or imported into Zilliz Cloud, without keeping compute resources running continuously. You can create collections from external volumes or imported files, build indexes and refresh metadata via the project data plane endpoint, and start an on-demand cluster only when you need to run search or query workloads. | Cloud"
+description: "External data lake search lets you search massive datasets with zero-copy access to data in external storage or imported into Zilliz Cloud, without keeping compute resources running continuously. You can create collections from external volumes or imported files, build indexes and refresh metadata via the project data plane endpoint, and start an Vector Lakebase only when you need to run search or query workloads. | Cloud"
 type: origin
 token: KdwFwQnDNisT4skHH6Hc16uInji
 sidebar_position: 4
@@ -21,7 +21,7 @@ import TabItem from '@theme/TabItem';
 
 # Quickstart to External Data Lake Search
 
-External data lake search lets you search massive datasets with zero-copy access to data in external storage or imported into Zilliz Cloud, without keeping compute resources running continuously. You can create collections from external volumes or imported files, build indexes and refresh metadata via the project data plane endpoint, and start an on-demand cluster only when you need to run search or query workloads.
+External data lake search lets you search massive datasets with zero-copy access to data in external storage or imported into Zilliz Cloud, without keeping compute resources running continuously. You can create collections from external volumes or imported files, build indexes and refresh metadata via the project data plane endpoint, and start an Vector Lakebase only when you need to run search or query workloads.
 
 To do so, the procedure is as follows:
 
@@ -37,7 +37,7 @@ To do so, the procedure is as follows:
 
 ## Step 1: Connect to a project endpoint.\{#step-1-connect-to-a-project-endpoint}
 
-Before working on a database, connect to the project endpoint. You can obtain the project endpoint on the quickstart page after enabling on-demand compute on the Zilliz Cloud console.
+Before working on a database, connect to the project endpoint. You can obtain the project endpoint on the quickstart page after enabling Vector Lakebase on the Zilliz Cloud console.
 
 <Admonition type="info" title="Notes">
 
@@ -283,7 +283,7 @@ curl --request POST \
 
 ## Step 3: Create an external collection.\{#step-3-create-an-external-collection}
 
-Once the database is ready, you can create external collections in it. An external collection maps its columns to the data files you specify and attaches on-demand compute resources for the searches in that collection.
+Once the database is ready, you can create external collections in it. An external collection maps its columns to the data files you specify and attaches Vector Lakebase resources for the searches in that collection.
 
 Unlike managed collections that require you to import your raw data into the collection, external collections generate metadata from your raw data via sub-second refresh operations.
 
@@ -947,7 +947,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-Once the refresh completes, create an on-demand cluster and conduct searches as described in Step 5 and Step 6. For details, see [Use a Collection from a Serving Cluster as Data Source](./use-collection-from-a-dedicated-cluster-as-data-source).
+Once the refresh completes, create an Vector Lakebase and conduct searches as described in Step 5 and Step 6. For details, see [Use a Collection from a Serving Cluster as Data Source](./use-collection-from-a-dedicated-cluster-as-data-source).
 
 ## Step 4: Create indexes and refresh the collection.\{#step-4-create-indexes-and-refresh-the-collection}
 
@@ -1334,9 +1334,9 @@ curl -s --request POST \
 </TabItem>
 </Tabs>
 
-## Step 5: Create an on-demand cluster\{#step-5-create-an-on-demand-cluster}
+## Step 5: Create an Vector Lakebase\{#step-5-create-an-vector-lakebase}
 
-Once your external collection is ready, you need to attach it to an on-demand cluster for on-demand searches. The following command creates a cluster and returns its ID.
+Once your external collection is ready, you need to attach it to an Vector Lakebase for on-demand searches. The following command creates a cluster and returns its ID.
 
 ```bash
 export CONTROL_PLANE_ENDPOINT="https://api.cloud.zilliz.com"
@@ -1360,7 +1360,7 @@ By default, the cluster automatically suspends for 60 seconds after the last req
 
 ## Step 6: Conduct searches.\{#step-6-conduct-searches}
 
-When you need to conduct searches, queries, or hybrid searches, you can attach to the on-demand cluster created in the previous step through a session.
+When you need to conduct searches, queries, or hybrid searches, you can attach to the Vector Lakebase created in the previous step through a session.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1541,4 +1541,4 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-Then, you can explore your data and find the most valuable subset. Then you can connect to a serving cluster, import the data into it, and serve it for production.
+Then, you can explore your data and find the most valuable subset. Then you can connect to a vector database, import the data into it, and serve it for production.

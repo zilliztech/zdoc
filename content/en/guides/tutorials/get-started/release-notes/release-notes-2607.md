@@ -36,7 +36,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Hugging Face embedding models** — Hugging Face is now available as a model provider via Bring Your Own Key integration. For details, refer to [Hugging Face](./hugging-face).
 
-        - **On-demand usage for BYOC**: BYOC organizations can now continue scaling beyond their committed vCPU capacity by enabling on-demand usage. Usage beyond the commitment is metered in vCPU-minutes and reflected in the Usage and invoice pages. For details, refer to [Understand BYOC Billing](/docs/byoc/understand-byoc-billing).
+        - **Vector Lakebase usage for BYOC**: BYOC organizations can now continue scaling beyond their committed vCPU capacity by enabling on-demand usage. Usage beyond the commitment is metered in vCPU-minutes and reflected in the Usage and invoice pages. For details, refer to [Understand BYOC Billing](/docs/byoc/understand-byoc-billing).
 
     </div>
 
@@ -66,17 +66,17 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [API Keys](/docs/byoc/manage-api-keys).
 
-        ## Collection-level metrics for On-Demand Clusters\{#collection-level-metrics-for-on-demand-clusters}
+        ## Collection-level metrics for Vector Lakebase\{#collection-level-metrics-for-vector-lakebase}
 
-        On-Demand Clusters now expose collection-level performance metrics, including latency and QPS in the web console, so you can isolate workload behavior and troubleshoot individual collections more precisely.
+        Vector Lakebase now expose collection-level performance metrics, including latency and QPS in the web console, so you can isolate workload behavior and troubleshoot individual collections more precisely.
 
         For details, refer to [Metrics Reference](./metrics-alerts-reference).
 
-        ## Storage and storage-request billing for On-Demand databases and paid volumes\{#storage-and-storage-request-billing-for-on-demand-databases-and-paid-volumes}
+        ## Storage and storage-request billing for Vector Lakebase databases and paid volumes\{#storage-and-storage-request-billing-for-vector-lakebase-databases-and-paid-volumes}
 
-        Vector Lakebase now meters and bills storage capacity for On-Demand databases on AWS. Storage requests are billed for both On-Demand databases and paid volumes, giving you a clearer view of the storage resources and operations that contribute to your costs.
+        Vector Lakebase now meters and bills storage capacity for Vector Lakebase databases on AWS. Storage requests are billed for both Vector Lakebase databases and paid volumes, giving you a clearer view of the storage resources and operations that contribute to your costs.
 
-        For details, refer to [On-Demand Compute Cost](./on-demand-compute-cost) and [Storage Request Cost](./storage-request-cost).
+        For details, refer to [Vector Lakebase Cost](./vector-lakebase-cost) and [Storage Request Cost](./storage-request-cost).
 
         ## Manage storage integrations through RESTful APIs\{#manage-storage-integrations-through-restful-apis}
 
@@ -102,11 +102,11 @@ import Grid from '@site/src/components/Grid';
 
         - **Global Cluster:** The global cluster supports both RESTful APIs and Terraform for your automation workflows.
 
-        - **Expanded Azure availability for On-Demand Search:** On-Demand Search with managed collections is now available in Azure East US. For details, refer to [Cloud Providers & Regions](./cloud-providers-and-regions) and [On-Demand Cluster](/docs/on-demand-cluster).
+        - **Expanded Azure availability for Vector Lakebase Search:** Vector Lakebase Search with managed collections is now available in Azure East US. For details, refer to [Cloud Providers & Regions](./cloud-providers-and-regions) and [Vector Lakebase](/docs/on-demand-cluster).
 
         - **Higher scale limits:** The maximum replica count is now 100, and the Dedicated Query CU limit is now 2,048. For details, refer to [Zilliz Cloud Limits](./limits).
 
-        - **Customize auto-suspend for On-Demand Clusters:** You can now update an On-Demand Cluster's auto-suspend interval after the cluster is created. This gives you more control over the balance between query readiness and idle compute cost as workload patterns change. For details, refer to [On-Demand Cluster](/docs/on-demand-cluster).
+        - **Customize auto-suspend for Vector Lakebase:** You can now update an Vector Lakebase's auto-suspend interval after the cluster is created. This gives you more control over the balance between query readiness and idle compute cost as workload patterns change. For details, refer to [Vector Lakebase](/docs/on-demand-cluster).
 
         - **Improved feature guidance:** New in-product guidance makes it easier to discover and configure CMEK, Global Cluster, and Cross-Region Backup.
 
@@ -136,7 +136,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Enhancements\{#enhancements}
 
-        - **Expanded region availability for On-Demand Clusters** — On-Demand Clusters are now available in all AWS regions, aligned with Serving Dedicated supported regions.
+        - **Expanded region availability for Vector Lakebase** — Vector Lakebase are now available in all AWS regions, aligned with Serving Dedicated supported regions.
 
     </div>
 

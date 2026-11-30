@@ -86,7 +86,7 @@ import Grid from '@site/src/components/Grid';
 
         The web console now organizes project resources by region, which makes multi-region projects easier to work with.
 
-        - **Project-level region selector:** The Clusters, Volumes, Backups, On-Demand, and API Playground pages show one region at a time, and the selection is remembered per project.
+        - **Project-level region selector:** The Clusters, Volumes, Backups, Vector Lakebase, and API Playground pages show one region at a time, and the selection is remembered per project.
 
         - **Project Settings page:** View project information and all bound regions, and add regions from one place. The redesigned Create Project and Add Region dialogs show the cloud provider and the supported cluster types for each region.
 
@@ -98,7 +98,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Enhancements\{#enhancements}
 
-        - **Resize On-Demand Clusters in place** — You can now change the number of query CUs, along with the name, description, and auto-suspend interval, on an existing On-Demand Cluster from the console or the Update On-Demand Cluster API. For details, refer to [Manage On-Demand Cluster](./manage-on-demand-clusters).
+        - **Resize Vector Lakebase in place** — You can now change the number of query CUs, along with the name, description, and auto-suspend interval, on an existing Vector Lakebase from the console or the Update Vector Lakebase API. For details, refer to [Manage Vector Lakebase](./manage-vector-lakebase).
 
         - **Delete the default project** — The default project can now be deleted like any other project once it holds no clusters or volumes, e.t.c. For details, refer to [Manage Projects](./manage-projects).
 
@@ -108,7 +108,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Project alerts for log forwarding failures** — You can now create project alerts for Audit Log, Access Log, and Slow Log forwarding failures. Zilliz Cloud notifies configured recipients when forwarding fails, helping you identify issues quickly. Audit Log billing is automatically paused and resumes when forwarding recovers. For details, refer to [Manage Project Alerts](./manage-project-alerts)
 
-        - **On-Demand Compute for BYOC** — BYOC projects can now enable On-Demand Compute per Data Plane from the new On-Demand entry under Serving Clusters, and use On-Demand Clusters, external collections, and project databases inside your own cloud account. For details, refer to [Quick Start to On-Demand Search](/docs/byoc/quick-start-to-on-demand-search), [On-Demand Database](/docs/byoc/on-demand-database), and [Manage External Collections (Console)](/docs/byoc/manage-external-collections-console).
+        - **Vector Lakebase for BYOC** — BYOC projects can now enable Vector Lakebase per Data Plane from the new Vector Lakebase entry under Vector Databases, and use Vector Lakebase, external collections, and project databases inside your own cloud account. For details, refer to [Quick Start to Vector Lakebase Search](/docs/byoc/quick-start-to-on-demand-search), [Vector Lakebase Database](/docs/byoc/on-demand-database), and [Manage External Collections (Console)](/docs/byoc/manage-external-collections-console).
 
     </div>
 

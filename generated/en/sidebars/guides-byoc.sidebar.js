@@ -178,14 +178,14 @@ module.exports = [
           {
             "type": "doc",
             "id": "tutorials/get-started/quickstarts/quick-start",
-            "label": "Quickstart to Serving Cluster",
+            "label": "Quickstart to Vector Database",
             "key": "doc:tutorials/get-started/quickstarts/quick-start"
           },
           {
             "type": "doc",
-            "id": "tutorials/get-started/quickstarts/quick-start-to-on-demand-search",
-            "label": "Quickstart to On-Demand Search",
-            "key": "doc:tutorials/get-started/quickstarts/quick-start-to-on-demand-search"
+            "id": "tutorials/get-started/quickstarts/quick-start-to-vector-lakebase",
+            "label": "Quickstart to Vector Lakebase",
+            "key": "doc:tutorials/get-started/quickstarts/quick-start-to-vector-lakebase"
           },
           {
             "type": "doc",
@@ -301,15 +301,15 @@ module.exports = [
     "items": [
       {
         "type": "doc",
-        "id": "tutorials/development/connect-to-serving-cluster",
-        "label": "Connect to Serving Clusters",
-        "key": "doc:tutorials/development/connect-to-serving-cluster"
+        "id": "tutorials/development/connect-to-vector-database",
+        "label": "Connect to Vector Databases",
+        "key": "doc:tutorials/development/connect-to-vector-database"
       },
       {
         "type": "doc",
-        "id": "tutorials/development/connect-for-on-demand-search",
-        "label": "Connect for On-Demand Search",
-        "key": "doc:tutorials/development/connect-for-on-demand-search"
+        "id": "tutorials/development/connect-for-vector-lakebase",
+        "label": "Connect for Vector Lakebase",
+        "key": "doc:tutorials/development/connect-for-vector-lakebase"
       },
       {
         "type": "category",
@@ -567,9 +567,9 @@ module.exports = [
           },
           {
             "type": "doc",
-            "id": "tutorials/development/database/on-demand-database",
-            "label": "Database for On-Demand Search",
-            "key": "doc:tutorials/development/database/on-demand-database"
+            "id": "tutorials/development/database/vector-lakebase-database",
+            "label": "Databases in Vector Lakebase",
+            "key": "doc:tutorials/development/database/vector-lakebase-database"
           }
         ]
       },
@@ -593,12 +593,21 @@ module.exports = [
           {
             "type": "category",
             "label": "External Collection",
-            "key": "category:tutorials/development/collection/create-external-collection",
-            "link": {
-              "type": "doc",
-              "id": "tutorials/development/collection/create-external-collection/create-external-collection"
-            },
-            "items": []
+            "key": "category:tutorials/development/collection/external-collection",
+            "items": [
+              {
+                "type": "doc",
+                "id": "tutorials/development/collection/external-collection/create-external-collection",
+                "label": "Create an External Collection",
+                "key": "doc:tutorials/development/collection/external-collection/create-external-collection"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/collection/external-collection/external-collection-limits",
+                "label": "External Collection Limits",
+                "key": "doc:tutorials/development/collection/external-collection/external-collection-limits"
+              }
+            ]
           },
           {
             "type": "doc",
@@ -655,23 +664,17 @@ module.exports = [
             "items": [
               {
                 "type": "doc",
-                "id": "tutorials/development/collection/collection-on-console/manage-collections-console",
-                "label": "Manage Collections (Console)",
-                "key": "doc:tutorials/development/collection/collection-on-console/manage-collections-console"
-              },
-              {
-                "type": "doc",
                 "id": "tutorials/development/collection/collection-on-console/manage-external-collections-console",
                 "label": "Manage External Collections (Console)",
                 "key": "doc:tutorials/development/collection/collection-on-console/manage-external-collections-console"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/collection/collection-on-console/manage-collections-console",
+                "label": "Manage Collections (Console)",
+                "key": "doc:tutorials/development/collection/collection-on-console/manage-collections-console"
               }
             ]
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/development/collection/external-collection-limits",
-            "label": "External Collection Limits",
-            "key": "doc:tutorials/development/collection/external-collection-limits"
           }
         ]
       },
@@ -909,33 +912,46 @@ module.exports = [
       },
       {
         "type": "category",
-        "label": "Vector Index",
-        "key": "category:tutorials/development/vector-index",
+        "label": "Index",
+        "key": "category:tutorials/development/index",
         "items": [
           {
             "type": "doc",
-            "id": "tutorials/development/vector-index/autoindex-explained",
+            "id": "tutorials/development/index/autoindex-explained",
             "label": "AUTOINDEX",
-            "key": "doc:tutorials/development/vector-index/autoindex-explained"
+            "key": "doc:tutorials/development/index/autoindex-explained"
           },
           {
-            "type": "doc",
-            "id": "tutorials/development/vector-index/minhash-lsh",
-            "label": "MINHASH_LSH",
-            "key": "doc:tutorials/development/vector-index/minhash-lsh"
+            "type": "category",
+            "label": "Vector Index",
+            "key": "category:tutorials/development/index/vector-index",
+            "items": [
+              {
+                "type": "doc",
+                "id": "tutorials/development/index/vector-index/minhash-lsh",
+                "label": "MINHASH_LSH",
+                "key": "doc:tutorials/development/index/vector-index/minhash-lsh"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/index/vector-index/tune-index-build-level",
+                "label": "Tune Build Level",
+                "key": "doc:tutorials/development/index/vector-index/tune-index-build-level"
+              }
+            ]
           },
           {
-            "type": "doc",
-            "id": "tutorials/development/vector-index/tune-index-build-level",
-            "label": "Tune Build Level",
-            "key": "doc:tutorials/development/vector-index/tune-index-build-level"
+            "type": "category",
+            "label": "Scalar Index",
+            "key": "category:tutorials/development/index/scalar-index",
+            "items": []
           }
         ]
       },
       {
         "type": "category",
-        "label": "Scalar Index",
         "key": "category:tutorials/development/scalar-index",
+        "label": "Scalar Index",
         "items": [
           {
             "type": "doc",
@@ -1180,8 +1196,21 @@ module.exports = [
               },
               {
                 "type": "category",
-                "label": "Rule-based Rerankers",
+                "label": "Decay Rankers",
+                "key": "category:tutorials/development/function/reranking-functions/decay-rankers",
+                "items": [
+                  {
+                    "type": "doc",
+                    "id": "tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking",
+                    "label": "Tutorial: Implement Time-based Ranking",
+                    "key": "doc:tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking"
+                  }
+                ]
+              },
+              {
+                "type": "category",
                 "key": "category:tutorials/development/function/reranking-functions/rule-based-rerankers",
+                "label": "Rule-based Rerankers",
                 "items": [
                   {
                     "type": "doc",
@@ -1191,8 +1220,8 @@ module.exports = [
                   },
                   {
                     "type": "category",
-                    "label": "Decay Rankers",
                     "key": "category:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers",
+                    "label": "Decay Rankers",
                     "items": [
                       {
                         "type": "doc",
@@ -1217,12 +1246,6 @@ module.exports = [
                         "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay",
                         "label": "Linear Decay",
                         "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay"
-                      },
-                      {
-                        "type": "doc",
-                        "id": "tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/tutorial-implement-time-based-ranking",
-                        "label": "Tutorial: Implement Time-based Ranking",
-                        "key": "doc:tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/tutorial-implement-time-based-ranking"
                       }
                     ]
                   }
@@ -1559,66 +1582,8 @@ module.exports = [
               {
                 "type": "link",
                 "href": "/docs/byoc/database",
-                "label": "Database in Serving Clusters",
+                "label": "Databases in Vector Database",
                 "key": "ref:tutorials/management/clusters/dedicated-cluster/database"
-              }
-            ]
-          },
-          {
-            "type": "category",
-            "label": "On-Demand Cluster",
-            "key": "category:tutorials/management/clusters/on-demand-compute",
-            "items": [
-              {
-                "type": "doc",
-                "id": "tutorials/management/clusters/on-demand-compute/on-demand-cluster",
-                "label": "Create Cluster",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/on-demand-cluster"
-              },
-              {
-                "type": "link",
-                "href": "/docs/byoc/connect-for-on-demand-search",
-                "label": "Connect for On-Demand Search",
-                "key": "ref:tutorials/management/clusters/on-demand-compute/connect-for-on-demand-search"
-              },
-              {
-                "type": "doc",
-                "id": "tutorials/management/clusters/on-demand-compute/manage-on-demand-clusters",
-                "label": "Manage Cluster",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/manage-on-demand-clusters"
-              },
-              {
-                "type": "link",
-                "href": "/docs/byoc/on-demand-database",
-                "label": "Database for On-Demand Search",
-                "key": "ref:tutorials/management/clusters/on-demand-compute/on-demand-database"
-              },
-              {
-                "type": "doc",
-                "id": "tutorials/management/clusters/on-demand-compute/monitor-on-demand-cluster",
-                "label": "Monitor On-Demand Clusters",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/monitor-on-demand-cluster",
-                "customProps": {
-                  "channel": "next"
-                }
-              },
-              {
-                "type": "doc",
-                "id": "tutorials/management/clusters/on-demand-compute/on-demand-metrics-reference",
-                "label": "Metrics Reference",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/on-demand-metrics-reference",
-                "customProps": {
-                  "channel": "next"
-                }
-              },
-              {
-                "type": "doc",
-                "id": "tutorials/management/clusters/on-demand-compute/understand-on-demand-compute-usage",
-                "label": "Understand Usage",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/understand-on-demand-compute-usage",
-                "customProps": {
-                  "channel": "next"
-                }
               }
             ]
           },
@@ -1668,6 +1633,64 @@ module.exports = [
                 "id": "tutorials/management/clusters/global-cluster/manage-global-cluster",
                 "label": "Manage Global Cluster",
                 "key": "doc:tutorials/management/clusters/global-cluster/manage-global-cluster"
+              }
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Vector Lakebase",
+            "key": "category:tutorials/management/clusters/on-demand-compute",
+            "items": [
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/on-demand-compute/create-vector-lakebase",
+                "label": "Create a Compute Cluster",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/create-vector-lakebase"
+              },
+              {
+                "type": "link",
+                "href": "/docs/byoc/connect-for-vector-lakebase",
+                "label": "Connect for Vector Lakebase",
+                "key": "ref:tutorials/management/clusters/on-demand-compute/connect-for-vector-lakebase"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/on-demand-compute/manage-vector-lakebase",
+                "label": "Manage Compute Clusters",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/manage-vector-lakebase"
+              },
+              {
+                "type": "link",
+                "href": "/docs/byoc/vector-lakebase-database",
+                "label": "Databases in Vector Lakebase",
+                "key": "ref:tutorials/management/clusters/on-demand-compute/vector-lakebase-database"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/on-demand-compute/monitor-vector-lakebase",
+                "label": "Monitor Compute Clusters",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/monitor-vector-lakebase",
+                "customProps": {
+                  "channel": "next"
+                }
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/on-demand-compute/vector-lakebase-metrics-reference",
+                "label": "Metrics Reference",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/vector-lakebase-metrics-reference",
+                "customProps": {
+                  "channel": "next"
+                }
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/on-demand-compute/understand-vector-lakebase-usage",
+                "label": "Understand Usage",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/understand-vector-lakebase-usage",
+                "customProps": {
+                  "channel": "next"
+                }
               }
             ]
           }

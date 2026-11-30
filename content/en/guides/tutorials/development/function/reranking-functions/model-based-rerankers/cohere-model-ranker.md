@@ -234,12 +234,6 @@ if err != nil {
     panic(err)
 }
 
-// Load collection
-_, err = client.LoadCollection(ctx, milvusclient.NewLoadCollectionOption(collectionName))
-if err != nil {
-    panic(err)
-}
-
 // Insert sample data
 _, err = client.Insert(ctx, milvusclient.NewRowBasedInsertOption(collectionName,
     map[string]any{"id": int64(1), "document": "Recent renewable energy developments include improved solar efficiency.", "dense": []float32{0.10, 0.20, 0.30, 0.40}},
@@ -324,24 +318,13 @@ schema->AddField(milvus::FieldSchema("id", milvus::DataType::INT64, "", true, fa
 schema->AddField(milvus::FieldSchema("document", milvus::DataType::VARCHAR, "").WithMaxLength(1000));
 schema->AddField(milvus::FieldSchema("dense", milvus::DataType::FLOAT_VECTOR, "").WithDimension(4));
 
-// Configure index
+// Configure index and create collection
 milvus::IndexDesc index_desc("dense", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE);
+std::vector<milvus::IndexDesc> indexes;
+indexes.emplace_back(std::move(index_desc));
 
-// Create collection
 status = client->CreateCollection(
-    milvus::CreateCollectionRequest().WithCollectionName(collection_name).WithCollectionSchema(schema));
-if (!status.IsOk()) {
-    std::cout << status.Message() << std::endl;
-}
-
-status = client->CreateIndex(
-    milvus::CreateIndexRequest().WithCollectionName(collection_name).AddIndex(std::move(index_desc)));
-if (!status.IsOk()) {
-    std::cout << status.Message() << std::endl;
-}
-
-status = client->LoadCollection(
-    milvus::LoadCollectionRequest().WithCollectionName(collection_name));
+    milvus::CreateCollectionRequest().WithCollectionName(collection_name).WithCollectionSchema(schema).WithIndexes(std::move(indexes)));
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
@@ -352,7 +335,6 @@ rows.emplace_back(milvus::EntityRow{{"id", 1}, {"document", "Recent renewable en
 rows.emplace_back(milvus::EntityRow{{"id", 2}, {"document", "Climate policy and carbon markets have evolved rapidly in recent years."}, {"dense", std::vector<float>{0.11f, 0.19f, 0.28f, 0.39f}}});
 rows.emplace_back(milvus::EntityRow{{"id", 3}, {"document", "New battery technology helps stabilize wind and solar power generation."}, {"dense", std::vector<float>{0.90f, 0.10f, 0.05f, 0.02f}}});
 rows.emplace_back(milvus::EntityRow{{"id", 4}, {"document", "Vector databases support similarity search for machine learning applications."}, {"dense", std::vector<float>{0.01f, 0.02f, 0.03f, 0.04f}}});
-
 milvus::InsertResponse resp;
 status = client->Insert(
     milvus::InsertRequest().WithCollectionName(collection_name).WithRowsData(std::move(rows)), resp);
@@ -391,11 +373,6 @@ await client.createCollection({
 await client.createIndex({
     collection_name: collection_name,
     ...index_params,
-});
-
-// Load the collection
-await client.loadCollection({
-    collection_name: collection_name,
 });
 
 // Insert sample data

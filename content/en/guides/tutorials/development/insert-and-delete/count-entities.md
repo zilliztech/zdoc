@@ -481,7 +481,9 @@ System.out.print(partitionStats.getNumOfEntities());
 <TabItem value='go'>
 
 ```go
-// 1. Get the entity count of a collection
+// 1. Set up a milvus client
+
+// 2. Get the entity count of a collection
 stats, err := client.GetCollectionStats(ctx, milvusclient.NewGetCollectionStatsOption("test_collection"))
 if err != nil {
     fmt.Println(err.Error())
@@ -489,7 +491,7 @@ if err != nil {
 }
 fmt.Println("row_count: ", stats["row_count"])
 
-// 2. Get the entity count of a partition
+// 3. Get the entity count of a partition
 partitionStats, err := client.GetPartitionStats(ctx, milvusclient.NewGetPartitionStatsOption("test_collection", "_default"))
 if err != nil {
     fmt.Println(err.Error())

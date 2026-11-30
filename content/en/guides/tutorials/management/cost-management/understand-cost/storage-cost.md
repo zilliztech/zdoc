@@ -30,7 +30,7 @@ You will be billed for storage in the following scenarios:
 
 - Serverless cluster: data stored in your Serverless cluster.
 
-- [Database](./database): data stored in your databases used for on-demand search.
+- [Database](./database): data stored in your databases used for Vector Lakebase search.
 
     - Data and indexes in your managed collections.
 
@@ -66,7 +66,7 @@ The following are some examples to help you understand how storage costs are cal
 
 ### Example 1: Dedicated cluster storage cost\{#example-1-dedicated-cluster-storage-cost}
 
-Suppose your serving cluster configuration is as follows:
+Suppose your vector database configuration is as follows:
 
 - **Cloud Provider & Region**: AWS us-east-1 (Virginia)
 

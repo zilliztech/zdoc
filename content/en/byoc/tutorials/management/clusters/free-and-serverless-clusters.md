@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Free and Serverless clusters are serving clusters. Use this page for the basic lifecycle create, connect, and manage. | BYOC"
+description: "Free and Serverless clusters are vector databases. Use this page for the basic lifecycle create, connect, and manage. | BYOC"
 type: origin
 token: EO58wVRLpiTBXQkceRjccN28nrh
 sidebar_position: 1
@@ -21,11 +21,11 @@ import TabItem from '@theme/TabItem';
 
 # Free & Serverless Clusters
 
-Free and Serverless clusters are serving clusters. Use this page for the basic lifecycle: create, connect, and manage.
+Free and Serverless clusters are vector databases. Use this page for the basic lifecycle: create, connect, and manage.
 
 <Admonition type="info" title="Note">
 
-For Dedicated clusters, see [Dedicated Cluster](./manage-cluster). For on-demand search through a project endpoint, see [Connect for On-Demand Search](./connect-for-on-demand-search).
+For Dedicated clusters, see [Dedicated Cluster](./manage-cluster). For Vector Lakebase search through a project endpoint, see [Connect for Vector Lakebase Search](./connect-for-vector-lakebase).
 
 </Admonition>
 
@@ -35,7 +35,7 @@ Before creating a Free or Serverless cluster, make sure you have registered with
 
 <Admonition type="info" title="Note">
 
-Each organization can have only one Free cluster. For additional serving clusters, use Serverless or Dedicated.
+Each organization can have only one Free cluster. For additional vector databases, use Serverless or Dedicated.
 
 <NextChannel action="include">The Milvus version of Free and Serverless clusters is managed by Zilliz Cloud and cannot be selected during creation.</NextChannel>
 

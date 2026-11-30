@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Auto-scaling automatically adjusts a Dedicated serving cluster within the minimum and maximum limits that you configure. It helps protect query performance during workload spikes and reduce resource usage when traffic decreases. | Cloud"
+description: "Auto-scaling automatically adjusts a Dedicated vector database within the minimum and maximum limits that you configure. It helps protect query performance during workload spikes and reduce resource usage when traffic decreases. | Cloud"
 type: origin
 token: I5qmw4fxDiBxBQksrNwcLHQpnTc
 sidebar_position: 3
@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 # Auto-scaling
 
-Auto-scaling automatically adjusts a Dedicated serving cluster within the minimum and maximum limits that you configure. It helps protect query performance during workload spikes and reduce resource usage when traffic decreases.
+Auto-scaling automatically adjusts a Dedicated vector database within the minimum and maximum limits that you configure. It helps protect query performance during workload spikes and reduce resource usage when traffic decreases.
 
 Auto-scaling is most useful for workloads with unpredictable traffic, such as AI agents, interactive search applications, customer support bots, and multimodal search systems. These workloads may stay idle for long periods and then trigger bursts of retrieval requests.
 
@@ -219,9 +219,9 @@ During a scaling job, Zilliz Cloud continues to bill the cluster based on the pr
 
 ## Limits and considerations\{#limits-and-considerations}
 
-- Auto-scaling applies to Dedicated serving clusters.
+- Auto-scaling applies to Dedicated vector databases.
 
-- On-demand clusters scale automatically and do not require auto-scaling configuration.
+- Vector Lakebase scale automatically and do not require auto-scaling configuration.
 
 - Replica scaling requires a minimum Query CU configuration of 8 CUs.
 

@@ -2637,7 +2637,7 @@
     },
     "zdoc": {
       "repository": "zilliztech/zdoc",
-      "commit": "414a6e89d5d4637696f8f23a3bb312a22604c7be",
+      "commit": "ef299a4fe144de2ff74747f83378e9d0b5d4f47b",
       "files": [
         {
           "path": "shared-docs/guides/Variables.json",
@@ -4190,7 +4190,7 @@
       ]
     },
     "dev": {
-      "commit": "a91a3cf761dc207586d92e04d5efc80253588d23",
+      "commit": "74a063ae6bdafbd3b49abd060ad3cfac550d325e",
       "files": [
         {
           "path": "content/en/byoc/.gitkeep",
@@ -7070,7 +7070,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/_publication.json",
-          "sha256": "1986ff2aebb83e73a5e8a5d32d027f83082d4f317ca6827244523586f9ba5707"
+          "sha256": "1418fcdcb15c6b547b25bc5e50f6f27362dc5b69a16acf7b22831066874f1331"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/active.json",
@@ -7078,387 +7078,387 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/add-fields-to-an-existing-collection.json",
-          "sha256": "3c1a1f00e9af318a9ae207425cf1c74e0a8103ffc82c6a7b87e4a7d9f1c1d94d"
+          "sha256": "9cb0fb764e81cb059f0137b5a9888f6e1e6c04de022978cc12ca7f722ee33c8c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/alphanumonly-filter.json",
-          "sha256": "02c3a84c6f8b70c720b9de24b23c76f4b622c07097bcdafff806511d69eee3fc"
+          "sha256": "82aad94661e242ee327cd3e6180af1338b5e17614dc232d75d84b7ec4989565a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/alter-collection-field.json",
-          "sha256": "78b1b199e2c3dfb94967811b179cfc39ca60c14f2a6153a48605008197d3dc06"
+          "sha256": "2a4a55ca2029538333ed5993b9f13e89243905aee45e6895ee5396fd8336def7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/alter-external-collection-schema.json",
-          "sha256": "9ecfbc168fd168f80344d6f20f94de04194df858f3ebf5719bfc82b036b22991"
+          "sha256": "032c3322bbab94a54b016d970410b378179079669c8a0299138de4f04f73c339"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/array-filtering-operators.json",
-          "sha256": "1e5152f6e28230c6a87f2861e86c0cfc803aa1f710a4f1f14760afaba18a34f1"
+          "sha256": "9ce997f5b8b0d04f1594fb837a7d6be2d9b3989d6dd5ad490b1c0b32285aca60"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/ascii-folding-filter.json",
-          "sha256": "1fc46bac1abb7fe038fd7f6ce0ad7ba892c5251763ac9f92bb1f43c3d06911c3"
+          "sha256": "1f37671efe1d60a543b87bf0822c205e049dbb84f1b288367b108f316298e7e4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/basic-filtering-operators.json",
-          "sha256": "ebe303d2bba71fed0a400a36ffbe915e138bdb60829808e72f4197ebf9eb982c"
+          "sha256": "966c578a17a52e65b715bff22432ec3a5b4700afeb813e29eef61a8c0e757b52"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/bitmap-index-type.json",
-          "sha256": "ae5357f6683ff9761182440486e53e85eef89d643522edaea25a7049f16c940b"
+          "sha256": "f10a1757c0d97840575ec3db82106f4d07fb3348b05f09a5f94c175a353df821"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/bm25-function.json",
-          "sha256": "45a8e8eb92effa0135d2cfdc9b632d9ee29c49a23dba1cda6e74e04302ba308d"
+          "sha256": "dcb37184709f6911bdab3d7c8d68d8ba0887cff5bb5af4802658350e3209466f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/boost-ranker.json",
-          "sha256": "d78a0a7fd1d98708c510f14f17c7b24d4594654312ddadd29398c1c2b01fb50f"
+          "sha256": "c58086b851b3de224d891d26803c098a7617933af4bbe216ffd0b7b88a787045"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/chinese-analyzer.json",
-          "sha256": "b8a3438ad5e9a5b50516fde1e3f95b91e98da95220b87e1370c99a5484c0d365"
+          "sha256": "2552e81a50065de71eb13da6c50169adab2355638ca907efc8129bb4590ce806"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/cnalphanumonly-filter.json",
-          "sha256": "6b95ca35d1ebaede9d05d90b53cc75a15eddb90749788f031293b7ea90260bd0"
+          "sha256": "17e31e08d908ec55fb22189be158facea04ebb234da4a6c58bcf61ed9b3905ed"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/cncharonly-filter.json",
-          "sha256": "35fc3399d5cb34b0a49158b314321add22daefd29de556647ca3ad05352acd38"
+          "sha256": "b552e7f3f3d53bb400db0b1a86344fd0cda62035ae3891771701fc0118685538"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/create-struct-array.json",
-          "sha256": "1f92ddc16ba9a1687104c50371d9e72d658aee6550e38fde35acf2af70617fe0"
+          "sha256": "165a09bc6d479571d4d6d592bee4490065898a27f6e6b7ad40baad64a85ffdcf"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/database.json",
-          "sha256": "d9c855f8af59f57e84ddbd0ac297e8fc931a071e9039cc75fadeea8aabbabc3a"
+          "sha256": "5a9190075c9e7da459a33b071e1d663431d9a890d3e573a366edf7a308d982e5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/decay-ranker-oveview.json",
-          "sha256": "72cadc56f3a2528099bbbf22814b5f6dd9cdd811a3ad3a92d03b7ec0e130eeef"
+          "sha256": "e66d1ee7dade712744c468373de410c942e670f92f5e9b4c11d3439f917e0961"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/decompounder-filter.json",
-          "sha256": "fd87965f4b27ef0f5a70c5d6af9e618752f7650e72d6974296128ae6dde89db6"
+          "sha256": "35cd98c41487af7aa3a374eee15b25697d8b7e170429f282a646df900c50e6e4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/default-fields.json",
-          "sha256": "1e445a2c464a9003e364c59a859cb9ae0b116b8d2b16f067944c52934f68e72c"
+          "sha256": "35118b09e35215509f567a6db5e0419152873292db88bd7f2a8d52e4a4d2737b"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/delete-entities.json",
-          "sha256": "b38e3b96e8b4a6182c3974bd3a502396017ade46ff15d7738133ed336bbe7c9b"
+          "sha256": "18a60d305c456ba98c43b1e3d75b624edb12237588e0299e56fcf9adc7930951"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/drop-collection.json",
-          "sha256": "1384cf3c9b6564158bc83fc160a7e0dbe9e99df79a09dd01e66ba942f0dadd06"
+          "sha256": "d84d739814456ec2780aa3bfc060bdc395e9dc208de415127b7a629bb27c2010"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/enable-dynamic-field.json",
-          "sha256": "ad6614e2913d1fa0460699d1c66c8a3710c9e9083306b326027aef494b7724ce"
+          "sha256": "1ee54b7e714038020e1b802408d59488bfdef879c8d4d54f42daa8448f2d1c3d"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/english-analyzer.json",
-          "sha256": "c76cec14804a8abe44983bc380dcf15bf13c266edcff8c69722e383083f9ec5d"
+          "sha256": "036a7081828c9c31ac0647c1bbb6f92c93b1fa339a16f5accf444a53c0549203"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/exponential-decay.json",
-          "sha256": "2d92bccaf8cf90cdaa1e6ad8632ec5176285f80ec55d7c9e94da6213203da868"
+          "sha256": "e2bf42c426fd5bdfdc3f4188ad06f10a1d559e9e9f83abb5417629545860542d"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/filtered-search-with-struct-arrays.json",
-          "sha256": "0c6bd49de980418c56f00396fdb4644fb59da1c3f3e114b61203ee78e5204c52"
+          "sha256": "76193f0cac94ae9eca795f3dbe7ced5efa21b7a0fcd03ac81dd3010f0e471144"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/filtered-search.json",
-          "sha256": "3b289c072300d9c9c3bdaf968c403935cffe381720420dcbb9aee5956ba0369f"
+          "sha256": "dc12e2fa13f0816ca8fbe87f1a72f0f19051ca3d49cdbecfba620d0581c4351e"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/filtering-templating.json",
-          "sha256": "b161cf78a04150b85e452d38fec05803edee917a30fd74960af096605874bc24"
+          "sha256": "0cca606fada1279f5910bc0554a36a51e33d68099cb15f8d89008c548287c5ed"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/full-text-search.json",
-          "sha256": "b4a192e969106ea377a20e186d816f8f5796c234cd45168abfe500f2c648cf95"
+          "sha256": "14796ebce8b40173d9d3c26d01009d9d49f282d03b731f690adcc2f770d28032"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/gaussian-decay.json",
-          "sha256": "b24c63bc66d050f32dc37e13c6929314e2772a0da784041a4b63c60fba1c4a91"
+          "sha256": "30402020a632444c72453d1c815b39becb362e22b9e4270204070a9b30a3bf46"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/get-and-scalar-query.json",
-          "sha256": "5766e3244693eb0c02391cab6f6078fd318fd70c44c654c1eef342284a71bf82"
+          "sha256": "0711c543e0375710e1ef2cf3344f12cfd1c8a816126be15e6ca76fada4059df1"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/grouping-search-with-struct-array.json",
-          "sha256": "17b9e37e024b8c3dca3fab908a70b41873a5760b859495307ff5a8c3d05cde6a"
+          "sha256": "92ef909ebddc7b83552d203c17a4a97161a8e2f37da930fcb0db6022a53bbc00"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/grouping-search.json",
-          "sha256": "f2f5b2747924c0201569694238543db88e41da32cd9860aedbba1e0e1cb9b695"
+          "sha256": "26aec20aa664041003867d5da141b04137d55e49298f9e66d50132b4849eec1f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/hybrid-search-with-struct-array.json",
-          "sha256": "0598fe4cb45bfa71aabb778ece03e238aab6cad93b1b0adc420b9f5cb79c210f"
+          "sha256": "fcf6e06f051f08a75b633d80074a5511cb77824338ffeb334daf1f4b2df763e2"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/icu-tokenizer.json",
-          "sha256": "f91751c7b247edc963a5fdc539fca8afb3115bb23e7bacdc05511229127c0aa2"
+          "sha256": "52daff739ba464511343676fbfa2fd5c2597fc5a9e431cb4d55a9b5aade863f4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/index-struct-array.json",
-          "sha256": "0657b4b80b71ce1ba2d5ddfddecf8ba6c70ffb41e11efe2a8828df496b8512d5"
+          "sha256": "9e86254375c5fb7b25c29213220afd8756df0d68c1792dc0e6052fee0b714808"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/insert-entities.json",
-          "sha256": "b764a49d63961d4ff9d83699321a88c86cd8ae74bfd41cfc5211891c8a63c338"
+          "sha256": "b3c0d269c298f577fb1c8f9acf35d60c39876ded7f6c026794f9870ef31516fe"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/insert-struct-array.json",
-          "sha256": "9d480359378a016f78bb5150c10fca348a33128c4c4c084b425a6cb7b422e741"
+          "sha256": "792e3d3597b78176a0633414da81f519c2e66db1d31ad4d03923d301486f445e"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/inverted-index-type.json",
-          "sha256": "1c41e5ca5ba892b0642d6b47f6684194d9c341b3bcaef912c7abd7bbfb1fdf28"
+          "sha256": "e11f569b8a562da6d0def8eefb435d54f298c7f56cbd67b1c2b18ed91522ff61"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/jieba-tokenizer.json",
-          "sha256": "5b96c77808dbda7f13c338cfce33bdb8ea82342dfcf59c4736c88d61bfd81e46"
+          "sha256": "e240e34448d3505612823cc19252a2632d2b9f26c24d0124e3a9eb5d3c3f9f9d"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-field-overview.json",
-          "sha256": "9c18356844559d1676fcc7d4cd460e2bdd587c44ecc9a37785b9e4d5fd00af2e"
+          "sha256": "0c2162179f669c45e9dfc4059e54b22765fb905ea4a208b5fd123c7680a10bbf"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json",
-          "sha256": "c974cdec1cc68b8fce78a56c79c85b756e094a9ee5e858f8be63fdb4fe1136c0"
+          "sha256": "89c247f8aacdfe0825a708ae5e2738450e19cc0c6684ecc0018cc372669c839d"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-indexing.json",
-          "sha256": "02095e58535a6652e136957608f4b3de08cc51a95e77a9bdeaa6de52c25b5327"
+          "sha256": "40621bda3ca2cd1972895503e7471a2bb550d8c818b49850aa552091a09ba42c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-shredding.json",
-          "sha256": "f61790dce55645f0a74447867b0e3eb0376eff2f37155f2e826d370ea33ee4e5"
+          "sha256": "e1efe0ddeaa6625a2d1a6ac3a0239e21595f67bc840c5c2553553dfe53a8a3aa"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/language-identifier-tokenizer.json",
-          "sha256": "250899e19219d5428b6e0e8fddae1b0f6deb2edc796f38515ae24c20d0081544"
+          "sha256": "83337cb84ba0d6d29bc165ed2bd284fe7056c328c83d8817678b26924c6481a7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/length-filter.json",
-          "sha256": "a484195cfd15e6c3643932df70c4fb70c1453df3ed1ca690e8e566d2f02bce06"
+          "sha256": "4a780fd7f100f87ade5c56ff117ab4dd53e387a146825d07ea8855ae4807a965"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/lindera-tokenizer.json",
-          "sha256": "5deb2bb9a3d6f7a629ab4bda958370fecfd98ed54df8e4047bf57c8cb2b0532c"
+          "sha256": "d0dd0ea1f15329c3f510a6de6e010b946f6ee804f955630bba13cd858ac27264"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/linear-decay.json",
-          "sha256": "406a1a91d8fc7c91467352165df191ed190aa3ed3a389408a912ca53f3f2bea3"
+          "sha256": "21e318896439f7cc7e87eba8bb41526d6028cad2c6c6c98a3c1b7f1ecf13a63b"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/load-release-collections.json",
-          "sha256": "0d866548194049a9cbfc7bd63ae29fbc22bafbd95b736e6b2b163023ec59c263"
+          "sha256": "5f6761e014f2ff92fc1ad2969ebd4456b75a24b5544f93e5a9287b44603aed87"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/lowercase-filter.json",
-          "sha256": "99f676cb5df4b028145268f4438a596a3ee0383284c8ccace496f5e669614077"
+          "sha256": "713c3922e4c15426f8111838831229b7faefc0ad9ef14909f9f5bad45f075a22"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-aliases.json",
-          "sha256": "5da1e0edafb9f80059bbc3b2d9a39c9576ae7acb3fd9bdda1811d4dd54833073"
+          "sha256": "bff4970560c74dec3ed70eabd6f0fe73d349e0425184a1cc2f4afa9d93560c32"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-collections-sdks.json",
-          "sha256": "0c369f8500ac609e8fcf231c463202e2ae373ee61fc02f6015a5063263b10d56"
+          "sha256": "193955c415f595874ea492fc14f7eb2bc35fc29775f506973da4e37260b9bdc8"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-collections.json",
-          "sha256": "2655871be5dd054b4a5ba0d41953ad8a274bb53374ba12c3b899a4d7e052b5d9"
+          "sha256": "e50bcac72430223c4a8dc591793e10ada928bd329f5a1ac9174579a6124fffc2"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-partitions.json",
-          "sha256": "cae83f30d312f306cb854887d01751f1b54d6b72501f1cd5f1f8100485d3134e"
+          "sha256": "e06ad876df4b7fe436b0a5eed7f617193517731867f57abe17c926645a664ec7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/modify-collections.json",
-          "sha256": "f15d628f9dc05351b9e33b93c7b731c642bb8fffb87dafd1892ada54a878d9f9"
+          "sha256": "47d7184bbd2fb7e0fc90fdf89c63c150b601aa30d85008ff37ec0e58225eeb5f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/multi-tenancy.json",
-          "sha256": "e4ae073a9cbbd6ee81e1f2c7d79c61acd5990f361fa01dfa9f9c4a3c1fa7a3e5"
+          "sha256": "7af846b5d4c24fec671440e89f5ede0459bb4c7d909bf2f936a15141a0edb09f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/ngram-index-type.json",
-          "sha256": "6691e4631f19c0bc40eaea34fe0e8a06bdb827ec311831faf0e6d82de6eee884"
+          "sha256": "56d9d05b9020872d60c96477b524fa7e60d4efc41623cef067f2afdb546ba9be"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/nullable-fields.json",
-          "sha256": "18f55cee55439ed80bf4ed50ab489f137d91eef0c13b934ffdd27c4ba5161d5c"
+          "sha256": "4745eb1c7e5c3c644bb694e53a0b8b9b11e6a497b259c7eb3654c6685833afd4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/pattern-match.json",
-          "sha256": "9dfed68a3d92bb3fd505e431aded0cabf8623806a5c044a1371caf5d9a8e4c8a"
+          "sha256": "a5e6cf79eacb8b5c85067945a779ee0adc7c0ae54017b31fea7d681c4047c2d5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/pinyin-filter.json",
-          "sha256": "f1f162dfbf8d75512f8b87e85e0887110711e8d34c8026dc5b26e5837769aea7"
+          "sha256": "8feb2575a0ac2472415b5679db054cb5b86a8016c938d3cb2b8b4c483931c903"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/primary-field-auto-id.json",
-          "sha256": "50cac6f96533775dbed1f4ea73838f8d493f2318c0feaab6abae304e327ca6b4"
+          "sha256": "4ae6786217ad449a0078d48d81319f8cf9cd4ac544d811bb22575e2cccae8592"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/ramdom-sampling.json",
-          "sha256": "3f42d9ba6f233c7f47d0ca8c30f4f26c366ce9f0cea715be5c72ae6e673afc79"
+          "sha256": "63a0923b4a9bf0cb68b022c0a4ce357ef43ea07edae6c6b8e849980560a37fbd"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/range-search-with-struct-arrays.json",
-          "sha256": "76e32dcf47904396f1c8ef18e919c71852836790418a290e0b0f32c1c3dfec56"
+          "sha256": "ef041a9e281331b8358c87d4767ddd0635a4daf984451b1a07644b46b2f135d8"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/range-search.json",
-          "sha256": "3af194bc80230c0955e4baa6030407c888a171d826a1b2f8de2410aa340959bc"
+          "sha256": "6952351c509b89d73ab4a3fcc69a60c31a9e4f75286d9591f2c878296dc94913"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/regex-filter.json",
-          "sha256": "d4ba15f755edd0441707a1cc131e3490b75002919e396c4572db285d45e6c31f"
+          "sha256": "79167710093f89de0a4165ef5b04f5eac7422712e5f931c8428f52eebd7dc88c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/remove-punct-filter.json",
-          "sha256": "7154ba820e6fda326237308e46c452737bf80671d7c4359dad6687c580342329"
+          "sha256": "b06b028eb8de10dc6b41679acc339e71ada052c552befd1b48b6a8d7c3d6ba09"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/reranking-rrf.json",
-          "sha256": "a0a5ff58eda6f3e63fbb594ff2bf01547d81ebba5cd7dcfe7b446beac74195db"
+          "sha256": "bbd841f69277e398197fd9cefce41de917e85fef813249410477e1b14fdff5ec"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/reranking-weighted-reranker.json",
-          "sha256": "e38f03be6e111b55d09370dc9fea28620c9fa799c2194c8fd866e00e9b7beff1"
+          "sha256": "c4f826368097c95bc7aeeebbf0b94ae38b83d6f551b58e63d7e30133dd640799"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/rtree-index-type.json",
-          "sha256": "b84f176a8e6da5136ab33daa3ed2f54bb5d098232dbf4075a2d64766c4790053"
+          "sha256": "00e2ea0d20803c26f777b342d63bbe323ea24458eafca534bfe81921b4d3d43e"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json",
-          "sha256": "f5efd7b10a2387b4ad05f22e3f190bc2cf728e55ebd5bb881b5b8edf770b6442"
+          "sha256": "06b38d6d8442817a86a6719735c4cedd21cb76af957b1016a3abca373b459b64"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/schema-design-with-structs.json",
-          "sha256": "72e44279bb29f255e5b98eec24191bcb5590d2210e121d403a2d4b09d62f5b46"
+          "sha256": "3e189733f2926f4378e9f534441950725f8b761f7818b274f9ffd74b7f256c4a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/search-with-struct-array.json",
-          "sha256": "7d08fa4e4355285501884a1a47f5bc41bf35af97d1be7f34c6dde9e5d7c83b35"
+          "sha256": "0902a4e224a30252a4a1237ca82d6b1a81bfd39636e0a2b2b1d8a63865e3ef22"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/set-collection-ttl.json",
-          "sha256": "ff8fdf4ec62db76c14e2534006f3d67ee688fff6a7814ab9de1442c3e054ae9b"
+          "sha256": "eb7920d4d383c7cba9f9123ea28ea2e9dc357d870cfe5d2f55df8781ecd9fa94"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/single-vector-search.json",
-          "sha256": "572c236ff8481e3065050f33b7ffb803722bbeaa149526e485a9655a8a537e59"
+          "sha256": "f024c37b879f249c167a77b5ce139ab56c7c66ecc86bfdb786ae589c7cb27dbe"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/slt-sort-index-type.json",
-          "sha256": "1af22202ab5997cd6dab4d8b112f809999afda8ff354f47958b9105af853f817"
+          "sha256": "23aaa8b42544366387704fdbf702d0d229f67a8192e0ca31e229deaf2fa3e9b3"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/snapshots.json",
-          "sha256": "1069d4199e51dbed52931519fa48cd527462ca3884e366dde9dd35e2b09d7dd2"
+          "sha256": "9964e5c16ba6635e0b1383ca4c16be2814dc1bd8fed079e0d83d75fcfc1df928"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/standard-analyzer.json",
-          "sha256": "557667d103bf5bb7920c57e1bbe9326ab0c68b6b308da70e3ecd081e41f02ca2"
+          "sha256": "659ec7cd71c3f0fcce38e13a205ec1f2df12a80713984757f542eb2bb0195928"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/standard-tokenizer.json",
-          "sha256": "1cec3aa83514fd7f44f1225feb55641e41d1cce29bf08ae71b6e7966cfa9ca44"
+          "sha256": "4e27d5f9574423a638737947caf4bbd61b88edd4378a516d3c4d513085ce3073"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/stemmer-filter.json",
-          "sha256": "6e46f56b466f475d42b23f05911db87491c256ad9958000331f3c4c8c69f4502"
+          "sha256": "0f5488cc3a7317d59d059a5da32f6382c71cc349dc371459fec286b0a3fe9745"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/stop-filter.json",
-          "sha256": "e46cf6c97a7bd18076d5575c1f175d4aaebb1b7d140512151ca5bd06ad464c0c"
+          "sha256": "6ad8de201e36b24c008422b77cbae7ab62c6f9e9df804d2f7e2cd7d8a6033c31"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/struct-array-filtering.json",
-          "sha256": "73cae93d71c9c44f2b267d05cf9a89478642c2ec9feac601e00df08be9c0294f"
+          "sha256": "00a78296345b00522550229b8e65c22e8da9c2a8458f7874fa7fce8eb022a9c5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/struct-array-limits.json",
-          "sha256": "543493d07b1a75900a2fafe1b0d00f48edf4b9f617e5d96135abbe4a5007eacb"
+          "sha256": "21ebe1a0c1238344c4ea926ba7fd8f7689f389f4f00b2844b964df9a07f71d13"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/text-match.json",
-          "sha256": "0e390cb55404324c13cb8ce5c30b162dc967eaf78a43127f957f69c4f4caeb40"
+          "sha256": "fef9092276b863bb26dd850cc3b20393749a2df75a644eac6d05327c90adb3b6"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/trie-index-type.json",
-          "sha256": "45f4313723a68a283b10cb28def70130d95fb576f73018b023e2b44c23d4b839"
+          "sha256": "cfd891bf7727c25ba062c82b6b1a24450499288a3a179d5d8d18d4fe94d7c4c7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/tutorial-colbert-colpali.json",
-          "sha256": "22c08869df911c26c1ad2ad8c8a2c150e2fc58168c7649d56aef5e94554e889b"
+          "sha256": "6ac5a38f5458ac4ee4c6a595b657799e985efcea56fd586763db8f7130701ae8"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/upsert-entities.json",
-          "sha256": "ebe28d0a3722030fad2512db8e71da0ef636b4af41bf0f30b7f5c32489642597"
+          "sha256": "3136c3d500b93ff085f2344ca370fefeb449ea5dbbfe2e75215d6cdb287d6844"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-array-fields.json",
-          "sha256": "b50cc88911ae238b2e63612a650502c1245744dfed2d7330f6547d59c3c9c15e"
+          "sha256": "dc708b274999cb6242cbea9df034a47c25a8fd1e91dc54173a00fa5212bc15ac"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-array-of-structs.json",
-          "sha256": "0cc7d792d4d8fde319d7a062a9cd57c2ab084c188daa3b697a0fc18a14968388"
+          "sha256": "c42f425ed1ed0252333072ce9f2cf423fd73a63d8b98f4d0cb89bd802e000471"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-binary-vector.json",
-          "sha256": "3b9d4445f27d0fa2d56685f5a457516588a38a56f865deae3f31c150b54334a5"
+          "sha256": "f80659c4ef8a31d46dd2886ab72adff1a414bf6f6b64451c598bac1b3eb4bd90"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-dense-vector.json",
-          "sha256": "34ac345973233413467f9487b2fbf88504610a2e6c2c648384945499f9d4ee3f"
+          "sha256": "50e8b32061bbaeb16e68a9971cd4dc48bab355314e368909197c31a45eafea80"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-number-field.json",
-          "sha256": "ace38fddf1555fcf116d8394d0741295accef40d015d4213d91fe97848511d1e"
+          "sha256": "4a161d46bf5f314d117c4e6d50567f1ea30ecb9f5e01a98c9d60ec66ce580889"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-partition-key.json",
-          "sha256": "c3b9894c1e7ae98053625962f26fde7dbe1912fcccccbb5f037d70f48d6a77fb"
+          "sha256": "fb64ab1e021977bd94ca2237da35d076c97e66420010e33f2e6afdd8f1a66eef"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-sparse-vector.json",
-          "sha256": "6d3407efe63eb9a30fefc62902aefe63165c5108d85c84553dbb60698eac6766"
+          "sha256": "d8be8afc2175335bb8c89d056e88086b84e1ca5617473168bee113c92f513216"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-string-field.json",
-          "sha256": "24f0361532d006f512c5cbff96402bd5cba6cd4d1902c8a7a48fa16a4fa3e13b"
+          "sha256": "7c90ac404cb52b5c36972c364feda710c94636b57b6d8aa39f973bcb9e6ea276"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/view-collections.json",
-          "sha256": "6ee559967401874e8752a13414da6577f7fc1588699a49287c4d6a91f7684354"
+          "sha256": "69e207c19242fb64eedab0afe3312116228617d21700b8505e469075b4026e8e"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/whitespace-tokenizer.json",
-          "sha256": "ebe1ca2cc64d4e426430825d2f47aaf324b15b3c4fac3e2c3d1b9717dd4ba972"
+          "sha256": "1723b55dd826af385d0595ee7f1ba06510a824d1e9b1654648474a632a3e09a4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/with-iterators.json",
-          "sha256": "824910aded6d31422fe5399bd9be8fe123248275634127a3eec0d7d740ba00b5"
+          "sha256": "add943607c58046cf666d87d54f69d4a3889110f4d9b8cd1e5f36d36922137fd"
         },
         {
           "path": "packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json",
-          "sha256": "ba44e13dd37184a1752effbdb4ce6105256a6af3341201717115a05e2360fd8b"
+          "sha256": "5c74967bd1b7f694d98785a181ce0653e120b3b0b6657d96e74569b448fbece3"
         }
       ]
     },
@@ -7536,8 +7536,8 @@
               "recvlPmvqG84ii"
             ],
             "order": 3,
-            "title": "Quickstart to Serving Cluster",
-            "labels": "Quickstart to Serving Cluster",
+            "title": "Quickstart to Vector Database",
+            "labels": "Quickstart to Vector Database",
             "slug": "quick-start",
             "targets": [
               "zilliz.paas",
@@ -7559,9 +7559,9 @@
               "recvlPmvqG84ii"
             ],
             "order": 4,
-            "title": "Quickstart to On-Demand Search",
-            "labels": "Quickstart to On-Demand Search",
-            "slug": "quick-start-to-on-demand-search",
+            "title": "Quickstart to Vector Lakebase",
+            "labels": "Quickstart to Vector Lakebase",
+            "slug": "quick-start-to-vector-lakebase",
             "targets": [
               "zilliz.paas",
               "zilliz.saas"
@@ -10025,9 +10025,9 @@
               "recvlW4yumWZ5U"
             ],
             "order": 19,
-            "title": "On-Demand Search",
-            "labels": "On-Demand Search",
-            "slug": "on-demand-search",
+            "title": "Vector Lakebase Search",
+            "labels": "Vector Lakebase Search",
+            "slug": "vector-lakebase-search",
             "targets": [
               "zilliz.saas"
             ],
@@ -10152,9 +10152,9 @@
             "placement_type": "canonical",
             "parent_record_ids": [],
             "order": 0,
-            "title": "Connect to Serving Clusters",
+            "title": "Connect to Vector Databases",
             "labels": "",
-            "slug": "connect-to-serving-cluster",
+            "slug": "connect-to-vector-database",
             "targets": [
               "zilliz.paas",
               "zilliz.saas"
@@ -10173,9 +10173,9 @@
             "placement_type": "canonical",
             "parent_record_ids": [],
             "order": 1,
-            "title": "Connect for On-Demand Search",
+            "title": "Connect for Vector Lakebase",
             "labels": "",
-            "slug": "connect-for-on-demand-search",
+            "slug": "connect-for-vector-lakebase",
             "targets": [
               "zilliz.paas",
               "zilliz.saas"
@@ -10242,7 +10242,7 @@
               "recvlPnndXsUTo"
             ],
             "order": 4,
-            "title": "On-Demand DQL Operations",
+            "title": "Vector Lakebase DQL Operations",
             "labels": "DQL sessions",
             "slug": "dql-sessions-external-collection",
             "targets": [
@@ -11261,9 +11261,9 @@
               "recvlPnpn6mhCU"
             ],
             "order": 44,
-            "title": "Database for On-Demand Search",
+            "title": "Databases in Vector Lakebase",
             "labels": "",
-            "slug": "on-demand-database",
+            "slug": "vector-lakebase-database",
             "targets": [
               "zilliz.paas",
               "zilliz.saas"
@@ -11350,16 +11350,36 @@
             }
           },
           {
+            "record_id": "reczz28ffQ5rQvfv",
+            "table_id": "tblWv7PjNDsexddH",
+            "table_name": "Development",
+            "placement_type": "section",
+            "parent_record_ids": [
+              "recvlPnrtMmScA"
+            ],
+            "order": 48,
+            "title": "External Collection",
+            "labels": "",
+            "slug": "external-collection",
+            "targets": [],
+            "progress": "",
+            "doc_token": null,
+            "doc_link": "",
+            "ref_target": null,
+            "ref_target_token": null,
+            "ref_target_anchor": null
+          },
+          {
             "record_id": "recvlPs65wqwyk",
             "table_id": "tblWv7PjNDsexddH",
             "table_name": "Development",
             "placement_type": "canonical",
             "parent_record_ids": [
-              "recvlPnrtMmScA"
+              "reczz28ffQ5rQvfv"
             ],
-            "order": 48,
+            "order": 49,
             "title": "Create an External Collection",
-            "labels": "External Collection",
+            "labels": "",
             "slug": "create-external-collection",
             "targets": [
               "zilliz.paas",
@@ -11378,9 +11398,9 @@
             "table_name": "Development",
             "placement_type": "canonical",
             "parent_record_ids": [
-              "recvlPs65wqwyk"
+              "reczz28ffQ5rQvfv"
             ],
-            "order": 49,
+            "order": 50,
             "title": "Use a Collection from a Dedicated Cluster as Data Source",
             "labels": "Collection as Source",
             "slug": "use-collection-from-a-dedicated-cluster-as-data-source",
@@ -11395,6 +11415,29 @@
             "ref_target_anchor": null
           },
           {
+            "record_id": "recvm1Rp4w1C43",
+            "table_id": "tblWv7PjNDsexddH",
+            "table_name": "Development",
+            "placement_type": "canonical",
+            "parent_record_ids": [
+              "reczz28ffQ5rQvfv"
+            ],
+            "order": 51,
+            "title": "External Collection Limits",
+            "labels": "",
+            "slug": "external-collection-limits",
+            "targets": [
+              "zilliz.paas",
+              "zilliz.saas"
+            ],
+            "progress": "Draft",
+            "doc_token": "P9HuwHZyXilwRTkVoDBcjAMlnrb",
+            "doc_link": "https://zilliverse.feishu.cn/wiki/P9HuwHZyXilwRTkVoDBcjAMlnrb",
+            "ref_target": null,
+            "ref_target_token": null,
+            "ref_target_anchor": null
+          },
+          {
             "record_id": "recvlPs8qTFnJf",
             "table_id": "tblWv7PjNDsexddH",
             "table_name": "Development",
@@ -11402,7 +11445,7 @@
             "parent_record_ids": [
               "recvlPnrtMmScA"
             ],
-            "order": 50,
+            "order": 52,
             "title": "View Collections",
             "labels": "View",
             "slug": "view-collections",
@@ -11430,7 +11473,7 @@
             "parent_record_ids": [
               "recvlPnrtMmScA"
             ],
-            "order": 51,
+            "order": 53,
             "title": "Modify Collection",
             "labels": "Modify",
             "slug": "modify-collections",
@@ -11458,7 +11501,7 @@
             "parent_record_ids": [
               "recvlPnrtMmScA"
             ],
-            "order": 52,
+            "order": 54,
             "title": "Set Collection TTL",
             "labels": "TTL",
             "slug": "set-collection-ttl",
@@ -11486,7 +11529,7 @@
             "parent_record_ids": [
               "recvlPnrtMmScA"
             ],
-            "order": 53,
+            "order": 55,
             "title": "Use Large TopK",
             "labels": "Large TopK",
             "slug": "use-large-topk",
@@ -11508,7 +11551,7 @@
             "parent_record_ids": [
               "recvlPnrtMmScA"
             ],
-            "order": 54,
+            "order": 56,
             "title": "Load & Release",
             "labels": "Load & Release",
             "slug": "load-release-collections",
@@ -11536,7 +11579,7 @@
             "parent_record_ids": [
               "recvlPnrtMmScA"
             ],
-            "order": 55,
+            "order": 57,
             "title": "Manage Partitions",
             "labels": "Partitions",
             "slug": "manage-partitions",
@@ -11564,7 +11607,7 @@
             "parent_record_ids": [
               "recvlPnrtMmScA"
             ],
-            "order": 56,
+            "order": 58,
             "title": "Manage Aliases",
             "labels": "Aliases",
             "slug": "manage-aliases",
@@ -11592,7 +11635,7 @@
             "parent_record_ids": [
               "recvlPnrtMmScA"
             ],
-            "order": 57,
+            "order": 59,
             "title": "Truncate Collection",
             "labels": "Truncate Collection",
             "slug": "truncate-collection",
@@ -11615,7 +11658,7 @@
             "parent_record_ids": [
               "recvlPnrtMmScA"
             ],
-            "order": 58,
+            "order": 60,
             "title": "Drop Collection",
             "labels": "Drop",
             "slug": "drop-collection",
@@ -11636,14 +11679,14 @@
             }
           },
           {
-            "record_id": "recvlPsu74mphG",
+            "record_id": "reczz28ffh6UrOYK",
             "table_id": "tblWv7PjNDsexddH",
             "table_name": "Development",
             "placement_type": "section",
             "parent_record_ids": [
               "recvlPnrtMmScA"
             ],
-            "order": 59,
+            "order": 61,
             "title": "Collection on Console",
             "labels": "",
             "slug": "collection-on-console",
@@ -11656,37 +11699,14 @@
             "ref_target_anchor": null
           },
           {
-            "record_id": "recvlPsvZigTEf",
-            "table_id": "tblWv7PjNDsexddH",
-            "table_name": "Development",
-            "placement_type": "canonical",
-            "parent_record_ids": [
-              "recvlPsu74mphG"
-            ],
-            "order": 60,
-            "title": "Manage Collections (Console)",
-            "labels": "",
-            "slug": "manage-collections-console",
-            "targets": [
-              "zilliz.paas",
-              "zilliz.saas"
-            ],
-            "progress": "Draft",
-            "doc_token": "CmR5wFcybi3iMokOJBxcXDQcntg",
-            "doc_link": "https://zilliverse.feishu.cn/wiki/CmR5wFcybi3iMokOJBxcXDQcntg",
-            "ref_target": null,
-            "ref_target_token": null,
-            "ref_target_anchor": null
-          },
-          {
             "record_id": "recvlPsAL7yguD",
             "table_id": "tblWv7PjNDsexddH",
             "table_name": "Development",
             "placement_type": "canonical",
             "parent_record_ids": [
-              "recvlPsu74mphG"
+              "reczz28ffh6UrOYK"
             ],
-            "order": 61,
+            "order": 62,
             "title": "Manage External Collections (Console)",
             "labels": "",
             "slug": "manage-external-collections-console",
@@ -11702,24 +11722,24 @@
             "ref_target_anchor": null
           },
           {
-            "record_id": "recvm1Rp4w1C43",
+            "record_id": "recvlPsvZigTEf",
             "table_id": "tblWv7PjNDsexddH",
             "table_name": "Development",
             "placement_type": "canonical",
             "parent_record_ids": [
-              "recvlPnrtMmScA"
+              "reczz28ffh6UrOYK"
             ],
-            "order": 62,
-            "title": "External Collection Limits",
+            "order": 63,
+            "title": "Manage Collections (Console)",
             "labels": "",
-            "slug": "external-collection-limits",
+            "slug": "manage-collections-console",
             "targets": [
               "zilliz.paas",
               "zilliz.saas"
             ],
             "progress": "Draft",
-            "doc_token": "P9HuwHZyXilwRTkVoDBcjAMlnrb",
-            "doc_link": "https://zilliverse.feishu.cn/wiki/P9HuwHZyXilwRTkVoDBcjAMlnrb",
+            "doc_token": "CmR5wFcybi3iMokOJBxcXDQcntg",
+            "doc_link": "https://zilliverse.feishu.cn/wiki/CmR5wFcybi3iMokOJBxcXDQcntg",
             "ref_target": null,
             "ref_target_token": null,
             "ref_target_anchor": null
@@ -11730,7 +11750,7 @@
             "table_name": "Development",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 63,
+            "order": 64,
             "title": "Volume",
             "labels": "Volume",
             "slug": "volume",
@@ -11750,7 +11770,7 @@
             "parent_record_ids": [
               "recvlPnt69nRDV"
             ],
-            "order": 64,
+            "order": 65,
             "title": "Managed Volumes",
             "labels": "Managed Volumes",
             "slug": "managed-volume",
@@ -11772,7 +11792,7 @@
             "parent_record_ids": [
               "recvlPnt69nRDV"
             ],
-            "order": 65,
+            "order": 66,
             "title": "External Volumes",
             "labels": "External Volumes",
             "slug": "external-volume",
@@ -11795,7 +11815,7 @@
             "parent_record_ids": [
               "recvlPnt69nRDV"
             ],
-            "order": 66,
+            "order": 67,
             "title": "Storage Integration",
             "labels": "Storage Integration",
             "slug": "storage-integration",
@@ -11815,7 +11835,7 @@
             "parent_record_ids": [
               "recvlW3nt9PgV8"
             ],
-            "order": 67,
+            "order": 68,
             "title": "Integrate with AWS S3",
             "labels": "AWS S3",
             "slug": "integrate-with-aws-s3",
@@ -11837,7 +11857,7 @@
             "parent_record_ids": [
               "recvlW3nt9PgV8"
             ],
-            "order": 68,
+            "order": 69,
             "title": "Integrate with Google Cloud Storage",
             "labels": "Google Cloud Storage",
             "slug": "integrate-with-gcp",
@@ -11859,7 +11879,7 @@
             "parent_record_ids": [
               "recvlW3nt9PgV8"
             ],
-            "order": 69,
+            "order": 70,
             "title": "Integrate with Azure Blob Storage",
             "labels": "Azure Blob Storage",
             "slug": "integrate-with-azure-blob-storage",
@@ -11881,7 +11901,7 @@
             "parent_record_ids": [
               "recvlW3nt9PgV8"
             ],
-            "order": 70,
+            "order": 71,
             "title": "Integrate with Amazon S3",
             "labels": "AWS S3",
             "slug": "integrate-with-aws-s3",
@@ -11903,7 +11923,7 @@
             "parent_record_ids": [
               "recvlW3nt9PgV8"
             ],
-            "order": 71,
+            "order": 72,
             "title": "Integrate with Azure Blob Storage",
             "labels": "Azure Blob Storage",
             "slug": "integrate-with-azure-blob-storage",
@@ -11925,7 +11945,7 @@
             "parent_record_ids": [
               "recvlW3nt9PgV8"
             ],
-            "order": 72,
+            "order": 73,
             "title": "Integrate with Google Cloud Storage",
             "labels": "Google Cloud Storage",
             "slug": "integrate-with-gcp",
@@ -11945,7 +11965,7 @@
             "table_name": "Development",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 73,
+            "order": 74,
             "title": "Schema",
             "labels": "Schema",
             "slug": "schema",
@@ -11965,7 +11985,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 74,
+            "order": 75,
             "title": "Schema Explained",
             "labels": "Overview",
             "slug": "schema-explained",
@@ -11988,7 +12008,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 75,
+            "order": 76,
             "title": "Primary Field & AutoID",
             "labels": "Primary Field",
             "slug": "primary-field-auto-id",
@@ -12016,7 +12036,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 76,
+            "order": 77,
             "title": "Dense Vector",
             "labels": "Dense Vector",
             "slug": "use-dense-vector",
@@ -12044,7 +12064,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 77,
+            "order": 78,
             "title": "Binary Vector",
             "labels": "Binary Vector",
             "slug": "use-binary-vector",
@@ -12072,7 +12092,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 78,
+            "order": 79,
             "title": "Sparse Vector",
             "labels": "Sparse Vector",
             "slug": "use-sparse-vector",
@@ -12100,7 +12120,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 79,
+            "order": 80,
             "title": "VarChar Field",
             "labels": "VarChar",
             "slug": "use-string-field",
@@ -12128,7 +12148,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 80,
+            "order": 81,
             "title": "Text Field",
             "labels": "Text Field",
             "slug": "use-text-field",
@@ -12151,7 +12171,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 81,
+            "order": 82,
             "title": "Boolean & Number",
             "labels": "Boolean & Number",
             "slug": "use-number-field",
@@ -12179,7 +12199,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 82,
+            "order": 83,
             "title": "JSON Field",
             "labels": "",
             "slug": "json-fields",
@@ -12199,7 +12219,7 @@
             "parent_record_ids": [
               "recvlPtcx5rI2g"
             ],
-            "order": 83,
+            "order": 84,
             "title": "JSON Field Overview",
             "labels": "Overview",
             "slug": "json-field-overview",
@@ -12227,7 +12247,7 @@
             "parent_record_ids": [
               "recvlPtcx5rI2g"
             ],
-            "order": 84,
+            "order": 85,
             "title": "JSON Indexing",
             "labels": "Indexing",
             "slug": "json-indexing",
@@ -12255,7 +12275,7 @@
             "parent_record_ids": [
               "recvlPtcx5rI2g"
             ],
-            "order": 85,
+            "order": 86,
             "title": "JSON Shredding",
             "labels": "Shredding",
             "slug": "json-shredding",
@@ -12283,7 +12303,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 86,
+            "order": 87,
             "title": "Array Field",
             "labels": "Array",
             "slug": "use-array-fields",
@@ -12311,7 +12331,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 87,
+            "order": 88,
             "title": "StructArray",
             "labels": "",
             "slug": "struct-array",
@@ -12331,7 +12351,7 @@
             "parent_record_ids": [
               "recvlPtk8BZ2aP"
             ],
-            "order": 88,
+            "order": 89,
             "title": "StructArray Overview",
             "labels": "Overview",
             "slug": "use-array-of-structs",
@@ -12359,7 +12379,7 @@
             "parent_record_ids": [
               "recvlPtk8BZ2aP"
             ],
-            "order": 89,
+            "order": 90,
             "title": "Create a StructArray Field",
             "labels": "",
             "slug": "create-struct-array",
@@ -12387,7 +12407,7 @@
             "parent_record_ids": [
               "recvlPtk8BZ2aP"
             ],
-            "order": 90,
+            "order": 91,
             "title": "Insert Data into StructArray Fields",
             "labels": "",
             "slug": "insert-struct-array",
@@ -12415,7 +12435,7 @@
             "parent_record_ids": [
               "recvlPtk8BZ2aP"
             ],
-            "order": 91,
+            "order": 92,
             "title": "Index StructArray Fields",
             "labels": "",
             "slug": "index-struct-array",
@@ -12443,7 +12463,7 @@
             "parent_record_ids": [
               "recvlPtk8BZ2aP"
             ],
-            "order": 92,
+            "order": 93,
             "title": "StructArray Limits",
             "labels": "",
             "slug": "struct-array-limits",
@@ -12471,7 +12491,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 93,
+            "order": 94,
             "title": "Geometry Field",
             "labels": "Geometry",
             "slug": "use-geometry-field",
@@ -12494,7 +12514,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 94,
+            "order": 95,
             "title": "TIMESTAMPTZ Field",
             "labels": "TIMSTAMPTZ",
             "slug": "use-timestamptz-field",
@@ -12517,7 +12537,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 95,
+            "order": 96,
             "title": "Dynamic Field",
             "labels": "Dynamic Field",
             "slug": "enable-dynamic-field",
@@ -12545,7 +12565,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 96,
+            "order": 97,
             "title": "Nullable Fields",
             "labels": "Nullable Fields",
             "slug": "nullable-fields",
@@ -12573,7 +12593,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 97,
+            "order": 98,
             "title": "Default Values",
             "labels": "Default Values",
             "slug": "default-fields",
@@ -12601,7 +12621,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 98,
+            "order": 99,
             "title": "Alter Collection Field",
             "labels": "Alter Field",
             "slug": "alter-collection-field",
@@ -12629,7 +12649,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 99,
+            "order": 100,
             "title": "Alter Collection Schema",
             "labels": "Alter Schema (Managed Collection)",
             "slug": "add-fields-to-an-existing-collection",
@@ -12657,7 +12677,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 100,
+            "order": 101,
             "title": "Alter External Collection Schema",
             "labels": "Alter Schema (External Collection)",
             "slug": "alter-external-collection-schema",
@@ -12685,7 +12705,7 @@
             "parent_record_ids": [
               "recvlPny7w8bvX"
             ],
-            "order": 101,
+            "order": 102,
             "title": "Best Practices for Schema Design",
             "labels": "Best Practices",
             "slug": "schema-best-practices",
@@ -12708,7 +12728,7 @@
             "parent_record_ids": [
               "recvlPtAbhhqgZ"
             ],
-            "order": 102,
+            "order": 103,
             "title": "Data Model Design for Search",
             "labels": "Data Model Design",
             "slug": "schema-design-hands-on",
@@ -12731,7 +12751,7 @@
             "parent_record_ids": [
               "recvlPtAbhhqgZ"
             ],
-            "order": 103,
+            "order": 104,
             "title": "Data Model Design with an Array of Structs",
             "labels": "Data Model with Structs",
             "slug": "schema-design-with-structs",
@@ -12752,15 +12772,15 @@
             }
           },
           {
-            "record_id": "recvlPnCX5Uxxw",
+            "record_id": "reczz28ffkU9aA8W",
             "table_id": "tblWv7PjNDsexddH",
             "table_name": "Development",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 104,
-            "title": "Vector Index",
+            "order": 105,
+            "title": "Index",
             "labels": "",
-            "slug": "vector-index",
+            "slug": "index",
             "targets": [],
             "progress": "",
             "doc_token": null,
@@ -12775,9 +12795,9 @@
             "table_name": "Development",
             "placement_type": "canonical",
             "parent_record_ids": [
-              "recvlPnCX5Uxxw"
+              "reczz28ffkU9aA8W"
             ],
-            "order": 105,
+            "order": 106,
             "title": "AUTOINDEX Explained",
             "labels": "AUTOINDEX",
             "slug": "autoindex-explained",
@@ -12793,6 +12813,26 @@
             "ref_target_anchor": null
           },
           {
+            "record_id": "recvlPnCX5Uxxw",
+            "table_id": "tblWv7PjNDsexddH",
+            "table_name": "Development",
+            "placement_type": "section",
+            "parent_record_ids": [
+              "reczz28ffkU9aA8W"
+            ],
+            "order": 107,
+            "title": "Vector Index",
+            "labels": "",
+            "slug": "vector-index",
+            "targets": [],
+            "progress": "",
+            "doc_token": null,
+            "doc_link": "",
+            "ref_target": null,
+            "ref_target_token": null,
+            "ref_target_anchor": null
+          },
+          {
             "record_id": "recvlPurEmtjkR",
             "table_id": "tblWv7PjNDsexddH",
             "table_name": "Development",
@@ -12800,7 +12840,7 @@
             "parent_record_ids": [
               "recvlPnCX5Uxxw"
             ],
-            "order": 106,
+            "order": 108,
             "title": "MINHASH_LSH",
             "labels": "MINHASH_LSH",
             "slug": "minhash-lsh",
@@ -12823,7 +12863,7 @@
             "parent_record_ids": [
               "recvlPnCX5Uxxw"
             ],
-            "order": 107,
+            "order": 109,
             "title": "Tune Index Build Level",
             "labels": "Tune Build Level",
             "slug": "tune-index-build-level",
@@ -12843,8 +12883,10 @@
             "table_id": "tblWv7PjNDsexddH",
             "table_name": "Development",
             "placement_type": "section",
-            "parent_record_ids": [],
-            "order": 108,
+            "parent_record_ids": [
+              "reczz28ffkU9aA8W"
+            ],
+            "order": 110,
             "title": "Scalar Index",
             "labels": "",
             "slug": "scalar-index",
@@ -12864,7 +12906,7 @@
             "parent_record_ids": [
               "recvlPnE6a17dr"
             ],
-            "order": 109,
+            "order": 111,
             "title": "Scalar Index",
             "labels": "Overview",
             "slug": "scalar-index-overview",
@@ -12892,7 +12934,7 @@
             "parent_record_ids": [
               "recvlPnE6a17dr"
             ],
-            "order": 110,
+            "order": 112,
             "title": "BITMAP",
             "labels": "BITMAP",
             "slug": "bitmap-index-type",
@@ -12920,7 +12962,7 @@
             "parent_record_ids": [
               "recvlPnE6a17dr"
             ],
-            "order": 111,
+            "order": 113,
             "title": "INVERTED",
             "labels": "INVERTED",
             "slug": "inverted-index-type",
@@ -12948,7 +12990,7 @@
             "parent_record_ids": [
               "recvlPnE6a17dr"
             ],
-            "order": 112,
+            "order": 114,
             "title": "NGRAM",
             "labels": "NGRAM",
             "slug": "ngram-index-type",
@@ -12976,7 +13018,7 @@
             "parent_record_ids": [
               "recvlPnE6a17dr"
             ],
-            "order": 113,
+            "order": 115,
             "title": "RTREE",
             "labels": "RTREE",
             "slug": "rtree-index-type",
@@ -13004,7 +13046,7 @@
             "parent_record_ids": [
               "recvlPnE6a17dr"
             ],
-            "order": 114,
+            "order": 116,
             "title": "STL_SORT",
             "labels": "STL_SORT",
             "slug": "slt-sort-index-type",
@@ -13032,7 +13074,7 @@
             "parent_record_ids": [
               "recvlPnE6a17dr"
             ],
-            "order": 115,
+            "order": 117,
             "title": "TRIE",
             "labels": "TRIE",
             "slug": "trie-index-type",
@@ -13058,7 +13100,7 @@
             "table_name": "Development",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 116,
+            "order": 118,
             "title": "Insert & Delete",
             "labels": "Insert & Delete",
             "slug": "insert-and-delete",
@@ -13078,7 +13120,7 @@
             "parent_record_ids": [
               "recvlPnzHpvWyr"
             ],
-            "order": 117,
+            "order": 119,
             "title": "Insert Entities",
             "labels": "Insert",
             "slug": "insert-entities",
@@ -13106,7 +13148,7 @@
             "parent_record_ids": [
               "recvlPnzHpvWyr"
             ],
-            "order": 118,
+            "order": 120,
             "title": "Upsert Entities",
             "labels": "Upsert",
             "slug": "upsert-entities",
@@ -13134,7 +13176,7 @@
             "parent_record_ids": [
               "recvlPnzHpvWyr"
             ],
-            "order": 119,
+            "order": 121,
             "title": "Count Entities",
             "labels": "Count",
             "slug": "count-entities",
@@ -13157,7 +13199,7 @@
             "parent_record_ids": [
               "recvlPnzHpvWyr"
             ],
-            "order": 120,
+            "order": 122,
             "title": "Delete Entities",
             "labels": "Delete",
             "slug": "delete-entities",
@@ -13183,7 +13225,7 @@
             "table_name": "Development",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 121,
+            "order": 123,
             "title": "Data Import",
             "labels": "Data Import",
             "slug": "data-import",
@@ -13203,7 +13245,7 @@
             "parent_record_ids": [
               "recvlPnBLDpKsL"
             ],
-            "order": 122,
+            "order": 124,
             "title": "Storage Options",
             "labels": "Storage Options",
             "slug": "data-import-storage-options",
@@ -13226,7 +13268,7 @@
             "parent_record_ids": [
               "recvlPnBLDpKsL"
             ],
-            "order": 123,
+            "order": 125,
             "title": "Format Options",
             "labels": "Format Options",
             "slug": "data-import-format-options",
@@ -13249,7 +13291,7 @@
             "parent_record_ids": [
               "recvlPtZzDu4ca"
             ],
-            "order": 124,
+            "order": 126,
             "title": "Import from a Parquet File",
             "labels": "Parquet (Recommended)",
             "slug": "data-import-parquet",
@@ -13272,7 +13314,7 @@
             "parent_record_ids": [
               "recvlPtZzDu4ca"
             ],
-            "order": 125,
+            "order": 127,
             "title": "Import from a JSON/JSON Lines File",
             "labels": "JSON/JSON Line",
             "slug": "data-import-json",
@@ -13295,7 +13337,7 @@
             "parent_record_ids": [
               "recvlPtZzDu4ca"
             ],
-            "order": 126,
+            "order": 128,
             "title": "Import from NumPy Files",
             "labels": "NumPy",
             "slug": "data-import-numpy",
@@ -13318,7 +13360,7 @@
             "parent_record_ids": [
               "recvlPnBLDpKsL"
             ],
-            "order": 127,
+            "order": 129,
             "title": "Convert Your Data",
             "labels": "Convert Your Data",
             "slug": "prepare-data-import",
@@ -13341,7 +13383,7 @@
             "parent_record_ids": [
               "recvlPu1cVScQt"
             ],
-            "order": 128,
+            "order": 130,
             "title": "Use BulkWriter",
             "labels": "Use BulkWriter",
             "slug": "use-bulkwriter",
@@ -13364,7 +13406,7 @@
             "parent_record_ids": [
               "recvlPnBLDpKsL"
             ],
-            "order": 129,
+            "order": 131,
             "title": "Import Data",
             "labels": "Import Data",
             "slug": "import-data",
@@ -13387,7 +13429,7 @@
             "parent_record_ids": [
               "recvlPu38A4xlI"
             ],
-            "order": 130,
+            "order": 132,
             "title": "Import Data (Console)",
             "labels": "Console",
             "slug": "import-data-on-web-ui",
@@ -13410,7 +13452,7 @@
             "parent_record_ids": [
               "recvlPu38A4xlI"
             ],
-            "order": 131,
+            "order": 133,
             "title": "Import Data (RESTful API)",
             "labels": "RESTful API",
             "slug": "import-data-via-restful-api",
@@ -13433,7 +13475,7 @@
             "parent_record_ids": [
               "recvlPu38A4xlI"
             ],
-            "order": 132,
+            "order": 134,
             "title": "Import Data (SDK)",
             "labels": "SDKs",
             "slug": "import-data-via-sdks",
@@ -13456,7 +13498,7 @@
             "parent_record_ids": [
               "recvlPnBLDpKsL"
             ],
-            "order": 133,
+            "order": 135,
             "title": "Data Import Hands-On",
             "labels": "Zero to Hero",
             "slug": "data-import-zero-to-hero",
@@ -13477,7 +13519,7 @@
             "table_name": "Development",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 134,
+            "order": 136,
             "title": "Data Export",
             "labels": "Data Export",
             "slug": "data-export",
@@ -13497,7 +13539,7 @@
             "parent_record_ids": [
               "recvlWdyCXBd20"
             ],
-            "order": 135,
+            "order": 137,
             "title": "Export Data Using Iterators",
             "labels": "Using Iterators",
             "slug": "export-data-iterators",
@@ -13518,7 +13560,7 @@
             "table_name": "Development",
             "placement_type": "canonical",
             "parent_record_ids": [],
-            "order": 136,
+            "order": 138,
             "title": "Batch Jobs",
             "labels": "",
             "slug": "batch-jobs",
@@ -13540,7 +13582,7 @@
             "parent_record_ids": [
               "recvsp9OcjDGNq"
             ],
-            "order": 137,
+            "order": 139,
             "title": "Primary-Key Deduplication",
             "labels": "",
             "slug": "primary-key-dedup",
@@ -13562,7 +13604,7 @@
             "parent_record_ids": [
               "recvsp9OcjDGNq"
             ],
-            "order": 138,
+            "order": 140,
             "title": "Vector Similarity Deduplication",
             "labels": "",
             "slug": "vector-similarity-dedup",
@@ -13584,7 +13626,7 @@
             "parent_record_ids": [
               "recvsp9OcjDGNq"
             ],
-            "order": 139,
+            "order": 141,
             "title": "K-Means Clustering",
             "labels": "",
             "slug": "k-means-clustering",
@@ -13606,7 +13648,7 @@
             "parent_record_ids": [
               "recvsp9OcjDGNq"
             ],
-            "order": 140,
+            "order": 142,
             "title": "Anomaly Detection",
             "labels": "",
             "slug": "anomaly-detection",
@@ -13628,7 +13670,7 @@
             "parent_record_ids": [
               "recvsp9OcjDGNq"
             ],
-            "order": 141,
+            "order": 143,
             "title": "Data Backfill ",
             "labels": "",
             "slug": "data-backfill",
@@ -13650,7 +13692,7 @@
             "parent_record_ids": [
               "recvsp9OcjDGNq"
             ],
-            "order": 142,
+            "order": 144,
             "title": "Custom JAR Jobs",
             "labels": "",
             "slug": "custom-jar-jobs",
@@ -13672,7 +13714,7 @@
             "parent_record_ids": [
               "recvspa0Z0wVKh"
             ],
-            "order": 143,
+            "order": 145,
             "title": "Prepare a Compatible JAR",
             "labels": "",
             "slug": "prepare-a-compatible-jar",
@@ -13694,7 +13736,7 @@
             "parent_record_ids": [
               "recvsp9OcjDGNq"
             ],
-            "order": 144,
+            "order": 146,
             "title": "Manage Batch Jobs",
             "labels": "",
             "slug": "manage-batch-jobs",
@@ -13714,7 +13756,7 @@
             "table_name": "Development",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 145,
+            "order": 147,
             "title": "Function",
             "labels": "",
             "slug": "function",
@@ -13734,7 +13776,7 @@
             "parent_record_ids": [
               "recvlPnFfzrDnj"
             ],
-            "order": 146,
+            "order": 148,
             "title": "Function Overview",
             "labels": "Overview",
             "slug": "function-and-model-inference-overview",
@@ -13757,7 +13799,7 @@
             "parent_record_ids": [
               "recvlPnFfzrDnj"
             ],
-            "order": 147,
+            "order": 149,
             "title": "BM25 Function",
             "labels": "BM25 Function",
             "slug": "bm25-function",
@@ -13785,7 +13827,7 @@
             "parent_record_ids": [
               "recvlPnFfzrDnj"
             ],
-            "order": 148,
+            "order": 150,
             "title": "Text Embedding Functions",
             "labels": "",
             "slug": "text-embedding-funcs",
@@ -13805,7 +13847,7 @@
             "parent_record_ids": [
               "recvlUIJBq9oCb"
             ],
-            "order": 149,
+            "order": 151,
             "title": "OpenAI",
             "labels": "OpenAI",
             "slug": "openai",
@@ -13827,7 +13869,7 @@
             "parent_record_ids": [
               "recvlUIJBq9oCb"
             ],
-            "order": 150,
+            "order": 152,
             "title": "Voyage AI",
             "labels": "Voyage AI",
             "slug": "voyage-ai",
@@ -13849,7 +13891,7 @@
             "parent_record_ids": [
               "recvlUIJBq9oCb"
             ],
-            "order": 151,
+            "order": 153,
             "title": "Cohere",
             "labels": "Cohere",
             "slug": "cohere",
@@ -13871,7 +13913,7 @@
             "parent_record_ids": [
               "recvlUIJBq9oCb"
             ],
-            "order": 152,
+            "order": 154,
             "title": "Hugging Face",
             "labels": "Hugging Face",
             "slug": "hugging-face",
@@ -13893,7 +13935,7 @@
             "parent_record_ids": [
               "recvlPnFfzrDnj"
             ],
-            "order": 153,
+            "order": 155,
             "title": "MinHash Function",
             "labels": "MinHash Function",
             "slug": "minhash-function",
@@ -13916,7 +13958,7 @@
             "parent_record_ids": [
               "recvlPnFfzrDnj"
             ],
-            "order": 154,
+            "order": 156,
             "title": "Reranking Functions",
             "labels": "Reranking Functions",
             "slug": "reranking-functions",
@@ -13936,7 +13978,7 @@
             "parent_record_ids": [
               "recvlUIQUnhIus"
             ],
-            "order": 155,
+            "order": 157,
             "title": "Hybrid Search Rerankers",
             "labels": "Hybrid Search Rerankers",
             "slug": "hybrid-search-rerankers",
@@ -13956,7 +13998,7 @@
             "parent_record_ids": [
               "recvlUVSjFLHeB"
             ],
-            "order": 156,
+            "order": 158,
             "title": "Weighted Ranker",
             "labels": "Weighted Ranker",
             "slug": "reranking-weighted-reranker",
@@ -13984,7 +14026,7 @@
             "parent_record_ids": [
               "recvlUVSjFLHeB"
             ],
-            "order": 157,
+            "order": 159,
             "title": "RRF Ranker",
             "labels": "RRF Ranker",
             "slug": "reranking-rrf",
@@ -14005,34 +14047,14 @@
             }
           },
           {
-            "record_id": "recvlUWkShmhNL",
-            "table_id": "tblWv7PjNDsexddH",
-            "table_name": "Development",
-            "placement_type": "section",
-            "parent_record_ids": [
-              "recvlUIQUnhIus"
-            ],
-            "order": 158,
-            "title": "Rule-based Rerankers",
-            "labels": "Rule-based Rerankers",
-            "slug": "rule-based-rerankers",
-            "targets": [],
-            "progress": "",
-            "doc_token": null,
-            "doc_link": "",
-            "ref_target": null,
-            "ref_target_token": null,
-            "ref_target_anchor": null
-          },
-          {
             "record_id": "recvlUWBvd2QTv",
             "table_id": "tblWv7PjNDsexddH",
             "table_name": "Development",
             "placement_type": "canonical",
             "parent_record_ids": [
-              "recvlUWkShmhNL"
+              "recvlUIQUnhIus"
             ],
-            "order": 159,
+            "order": 160,
             "title": "Boost Ranker",
             "labels": "Boost Ranker",
             "slug": "boost-ranker",
@@ -14058,9 +14080,9 @@
             "table_name": "Development",
             "placement_type": "section",
             "parent_record_ids": [
-              "recvlUWkShmhNL"
+              "recvlUIQUnhIus"
             ],
-            "order": 160,
+            "order": 161,
             "title": "Decay Rankers",
             "labels": "Decay Rankers",
             "slug": "decay-rankers",
@@ -14080,7 +14102,7 @@
             "parent_record_ids": [
               "recvlUWDF9fLUJ"
             ],
-            "order": 161,
+            "order": 162,
             "title": "Decay Ranker Overview",
             "labels": "Decay Ranker Overview",
             "slug": "decay-ranker-oveview",
@@ -14108,7 +14130,7 @@
             "parent_record_ids": [
               "recvlUWDF9fLUJ"
             ],
-            "order": 162,
+            "order": 163,
             "title": "Gaussian Decay",
             "labels": "Gaussian Decay",
             "slug": "gaussian-decay",
@@ -14136,7 +14158,7 @@
             "parent_record_ids": [
               "recvlUWDF9fLUJ"
             ],
-            "order": 163,
+            "order": 164,
             "title": "Exponential Decay",
             "labels": "Exponential Decay",
             "slug": "exponential-decay",
@@ -14164,7 +14186,7 @@
             "parent_record_ids": [
               "recvlUWDF9fLUJ"
             ],
-            "order": 164,
+            "order": 165,
             "title": "Linear Decay",
             "labels": "Linear Decay",
             "slug": "linear-decay",
@@ -14192,7 +14214,7 @@
             "parent_record_ids": [
               "recvlUWDF9fLUJ"
             ],
-            "order": 165,
+            "order": 166,
             "title": "Tutorial: Implement Time-based Ranking",
             "labels": "Tutorial: Implement Time-based Ranking",
             "slug": "tutorial-implement-time-based-ranking",
@@ -14215,7 +14237,7 @@
             "parent_record_ids": [
               "recvlUIQUnhIus"
             ],
-            "order": 166,
+            "order": 167,
             "title": "Model-based Rerankers",
             "labels": "Model-based Rerankers",
             "slug": "model-based-rerankers",
@@ -14235,7 +14257,7 @@
             "parent_record_ids": [
               "recvlUWp51iTns"
             ],
-            "order": 167,
+            "order": 168,
             "title": "Cohere Ranker",
             "labels": "Cohere Ranker",
             "slug": "cohere-model-ranker",
@@ -14257,7 +14279,7 @@
             "parent_record_ids": [
               "recvlUWp51iTns"
             ],
-            "order": 168,
+            "order": 169,
             "title": "Voyage AI Ranker",
             "labels": "Voyage AI Ranker",
             "slug": "voyage-ai-model-ranker",
@@ -14279,7 +14301,7 @@
             "parent_record_ids": [
               "recvlUWp51iTns"
             ],
-            "order": 169,
+            "order": 170,
             "title": "Hugging Face Ranker",
             "labels": "",
             "slug": "hugging-face-ranker",
@@ -14299,7 +14321,7 @@
             "table_name": "Development",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 170,
+            "order": 171,
             "title": "Analyzer",
             "labels": "Analyzer",
             "slug": "analyzer",
@@ -14319,7 +14341,7 @@
             "parent_record_ids": [
               "recvlPnG9F2Psi"
             ],
-            "order": 171,
+            "order": 172,
             "title": "Analyzer Overview",
             "labels": "Overview",
             "slug": "analyzer-overview",
@@ -14342,7 +14364,7 @@
             "parent_record_ids": [
               "recvlPnG9F2Psi"
             ],
-            "order": 172,
+            "order": 173,
             "title": "Built-in Analyzers",
             "labels": "Built-in Analyzer",
             "slug": "built-in-analyzer",
@@ -14362,7 +14384,7 @@
             "parent_record_ids": [
               "recvlPv0j8Fc2r"
             ],
-            "order": 173,
+            "order": 174,
             "title": "Standard Analyzer",
             "labels": "Standard",
             "slug": "standard-analyzer",
@@ -14390,7 +14412,7 @@
             "parent_record_ids": [
               "recvlPv0j8Fc2r"
             ],
-            "order": 174,
+            "order": 175,
             "title": "English",
             "labels": "English",
             "slug": "english-analyzer",
@@ -14418,7 +14440,7 @@
             "parent_record_ids": [
               "recvlPv0j8Fc2r"
             ],
-            "order": 175,
+            "order": 176,
             "title": "Chinese",
             "labels": "Chinese",
             "slug": "chinese-analyzer",
@@ -14446,7 +14468,7 @@
             "parent_record_ids": [
               "recvlPv0j8Fc2r"
             ],
-            "order": 176,
+            "order": 177,
             "title": "Arabic",
             "labels": "Arabic",
             "slug": "arabic-analyzer",
@@ -14469,7 +14491,7 @@
             "parent_record_ids": [
               "recvlPv0j8Fc2r"
             ],
-            "order": 177,
+            "order": 178,
             "title": "Thai",
             "labels": "Thai",
             "slug": "thai-analyzer",
@@ -14492,7 +14514,7 @@
             "parent_record_ids": [
               "recvlPnG9F2Psi"
             ],
-            "order": 178,
+            "order": 179,
             "title": "Tokenizers",
             "labels": "Tokenizer",
             "slug": "analyzer-tokenizers",
@@ -14512,7 +14534,7 @@
             "parent_record_ids": [
               "recvlPv2oXHh4w"
             ],
-            "order": 179,
+            "order": 180,
             "title": "Standard Tokenizer",
             "labels": "Standard",
             "slug": "standard-tokenizer",
@@ -14540,7 +14562,7 @@
             "parent_record_ids": [
               "recvlPv2oXHh4w"
             ],
-            "order": 180,
+            "order": 181,
             "title": "Whitespace",
             "labels": "Whitespace",
             "slug": "whitespace-tokenizer",
@@ -14568,7 +14590,7 @@
             "parent_record_ids": [
               "recvlPv2oXHh4w"
             ],
-            "order": 181,
+            "order": 182,
             "title": "Jieba",
             "labels": "Jieba",
             "slug": "jieba-tokenizer",
@@ -14596,7 +14618,7 @@
             "parent_record_ids": [
               "recvlPv2oXHh4w"
             ],
-            "order": 182,
+            "order": 183,
             "title": "Lindera",
             "labels": "Lindera",
             "slug": "lindera-tokenizer",
@@ -14624,7 +14646,7 @@
             "parent_record_ids": [
               "recvlPv2oXHh4w"
             ],
-            "order": 183,
+            "order": 184,
             "title": "ICU",
             "labels": "ICU",
             "slug": "icu-tokenizer",
@@ -14652,7 +14674,7 @@
             "parent_record_ids": [
               "recvlPv2oXHh4w"
             ],
-            "order": 184,
+            "order": 185,
             "title": "Language Identifier",
             "labels": "Language Identifier",
             "slug": "language-identifier-tokenizer",
@@ -14680,7 +14702,7 @@
             "parent_record_ids": [
               "recvlPv2oXHh4w"
             ],
-            "order": 185,
+            "order": 186,
             "title": "Thai",
             "labels": "Thai",
             "slug": "thai-tokenizer",
@@ -14703,7 +14725,7 @@
             "parent_record_ids": [
               "recvlPnG9F2Psi"
             ],
-            "order": 186,
+            "order": 187,
             "title": "Analyzer Filters",
             "labels": "",
             "slug": "analyzer-filters",
@@ -14723,7 +14745,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 187,
+            "order": 188,
             "title": "Lowercase",
             "labels": "Lowercase",
             "slug": "lowercase-filter",
@@ -14751,7 +14773,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 188,
+            "order": 189,
             "title": "ASCII folding",
             "labels": "ASCII folding",
             "slug": "ascii-folding-filter",
@@ -14779,7 +14801,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 189,
+            "order": 190,
             "title": "Alphanumonly",
             "labels": "Alphanumonly",
             "slug": "alphanumonly-filter",
@@ -14807,7 +14829,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 190,
+            "order": 191,
             "title": "Cnalphanumonly",
             "labels": "Cnalphanumonly",
             "slug": "cnalphanumonly-filter",
@@ -14835,7 +14857,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 191,
+            "order": 192,
             "title": "Cncharonly",
             "labels": "Cncharonly",
             "slug": "cncharonly-filter",
@@ -14863,7 +14885,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 192,
+            "order": 193,
             "title": "Pinyin",
             "labels": "pinyin",
             "slug": "pinyin-filter",
@@ -14891,7 +14913,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 193,
+            "order": 194,
             "title": "Length",
             "labels": "Length",
             "slug": "length-filter",
@@ -14919,7 +14941,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 194,
+            "order": 195,
             "title": "Stop",
             "labels": "Stop",
             "slug": "stop-filter",
@@ -14947,7 +14969,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 195,
+            "order": 196,
             "title": "Decompounder",
             "labels": "Decompounder",
             "slug": "decompounder-filter",
@@ -14975,7 +14997,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 196,
+            "order": 197,
             "title": "Stemmer",
             "labels": "Stemmer",
             "slug": "stemmer-filter",
@@ -15003,7 +15025,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 197,
+            "order": 198,
             "title": "Remove Punct",
             "labels": "Remove Punct",
             "slug": "remove-punct-filter",
@@ -15031,7 +15053,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 198,
+            "order": 199,
             "title": "Regex",
             "labels": "Regex Analyzer Filter",
             "slug": "regex-filter",
@@ -15059,7 +15081,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 199,
+            "order": 200,
             "title": "Synonym",
             "labels": "Synonym",
             "slug": "synonym-filter",
@@ -15082,7 +15104,7 @@
             "parent_record_ids": [
               "recvlPv4fk6kId"
             ],
-            "order": 200,
+            "order": 201,
             "title": "Arabic Normalization",
             "labels": "Arabic Normalization",
             "slug": "arabic-normalization",
@@ -15105,7 +15127,7 @@
             "parent_record_ids": [
               "recvlPnG9F2Psi"
             ],
-            "order": 201,
+            "order": 202,
             "title": "Multi-language Analyzers",
             "labels": "Multi-language Analyzers",
             "slug": "multi-language-analyzers",
@@ -15128,7 +15150,7 @@
             "parent_record_ids": [
               "recvlPnG9F2Psi"
             ],
-            "order": 202,
+            "order": 203,
             "title": "Choose the Right Analyzer for Your Use Case",
             "labels": "Best Practice",
             "slug": "choose-the-right-analyzer-for-your-use-case",
@@ -15151,7 +15173,7 @@
             "parent_record_ids": [
               "recvlPnG9F2Psi"
             ],
-            "order": 203,
+            "order": 204,
             "title": "Manage File Resources",
             "labels": "Manage File Resources",
             "slug": "manage-file-resources",
@@ -15172,7 +15194,7 @@
             "table_name": "Development",
             "placement_type": "canonical",
             "parent_record_ids": [],
-            "order": 204,
+            "order": 205,
             "title": "Snapshots",
             "labels": "Snapshots",
             "slug": "snapshots",
@@ -15199,7 +15221,7 @@
             "parent_record_ids": [
               "recvlPnHgnRg7i"
             ],
-            "order": 205,
+            "order": 206,
             "title": "Manage Snapshots (SDK)",
             "labels": "",
             "slug": "manage-snapshots",
@@ -15221,7 +15243,7 @@
             "parent_record_ids": [
               "recvlPnHgnRg7i"
             ],
-            "order": 206,
+            "order": 207,
             "title": "Manage Snapshots (Console)",
             "labels": "",
             "slug": "manage-snapshots-console",
@@ -15661,7 +15683,7 @@
             ],
             "order": 19,
             "title": "Database in Serving Clusters",
-            "labels": "",
+            "labels": "Databases in Vector Database",
             "slug": "",
             "targets": [],
             "progress": "",
@@ -15672,181 +15694,6 @@
             "ref_target_anchor": null
           },
           {
-            "record_id": "recvlVTQ2LY8N8",
-            "table_id": "tblZMzoITXNsyKmQ",
-            "table_name": "Management",
-            "placement_type": "section",
-            "parent_record_ids": [
-              "recvlVQHtk9luZ"
-            ],
-            "order": 20,
-            "title": "On-Demand Cluster",
-            "labels": "",
-            "slug": "on-demand-compute",
-            "targets": [],
-            "progress": "",
-            "doc_token": null,
-            "doc_link": "",
-            "ref_target": null,
-            "ref_target_token": null,
-            "ref_target_anchor": null
-          },
-          {
-            "record_id": "recvlVUuLjtEkf",
-            "table_id": "tblZMzoITXNsyKmQ",
-            "table_name": "Management",
-            "placement_type": "canonical",
-            "parent_record_ids": [
-              "recvlVTQ2LY8N8"
-            ],
-            "order": 21,
-            "title": "Create On-Demand Cluster",
-            "labels": "Create Cluster",
-            "slug": "on-demand-cluster",
-            "targets": [
-              "zilliz.paas",
-              "zilliz.saas"
-            ],
-            "progress": "Draft",
-            "doc_token": "RoxawNJhki1vXXkFsEEc7laMnxe",
-            "doc_link": "https://zilliverse.feishu.cn/wiki/RoxawNJhki1vXXkFsEEc7laMnxe",
-            "ref_target": null,
-            "ref_target_token": null,
-            "ref_target_anchor": null
-          },
-          {
-            "record_id": "recvmj5892hUOP",
-            "table_id": "tblZMzoITXNsyKmQ",
-            "table_name": "Management",
-            "placement_type": "ref",
-            "parent_record_ids": [
-              "recvlVTQ2LY8N8"
-            ],
-            "order": 22,
-            "title": "Connect for On-Demand Search",
-            "labels": "",
-            "slug": "",
-            "targets": [],
-            "progress": "",
-            "doc_token": "BTrNwoEfYii1e9kf0BScWDpcnA2",
-            "doc_link": "https://zilliverse.feishu.cn/wiki/BTrNwoEfYii1e9kf0BScWDpcnA2",
-            "ref_target": "BTrNwoEfYii1e9kf0BScWDpcnA2",
-            "ref_target_token": "BTrNwoEfYii1e9kf0BScWDpcnA2",
-            "ref_target_anchor": null
-          },
-          {
-            "record_id": "recvmj2HcIj79t",
-            "table_id": "tblZMzoITXNsyKmQ",
-            "table_name": "Management",
-            "placement_type": "canonical",
-            "parent_record_ids": [
-              "recvlVTQ2LY8N8"
-            ],
-            "order": 23,
-            "title": "Manage On-Demand Cluster",
-            "labels": "Manage Cluster",
-            "slug": "manage-on-demand-clusters",
-            "targets": [
-              "zilliz.paas",
-              "zilliz.saas"
-            ],
-            "progress": "Draft",
-            "doc_token": "L11Mw0GRTiKALikJaEycwj1wnKg",
-            "doc_link": "https://zilliverse.feishu.cn/wiki/L11Mw0GRTiKALikJaEycwj1wnKg",
-            "ref_target": null,
-            "ref_target_token": null,
-            "ref_target_anchor": null
-          },
-          {
-            "record_id": "recvmjn820xYUj",
-            "table_id": "tblZMzoITXNsyKmQ",
-            "table_name": "Management",
-            "placement_type": "ref",
-            "parent_record_ids": [
-              "recvlVTQ2LY8N8"
-            ],
-            "order": 24,
-            "title": "Database for On-Demand Search",
-            "labels": "",
-            "slug": "",
-            "targets": [],
-            "progress": "",
-            "doc_token": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
-            "doc_link": "https://zilliverse.feishu.cn/wiki/KTWtw4V6SiTpDMkeGMQc8lChn8b",
-            "ref_target": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
-            "ref_target_token": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
-            "ref_target_anchor": null
-          },
-          {
-            "record_id": "reczz28brpObPLan",
-            "table_id": "tblZMzoITXNsyKmQ",
-            "table_name": "Management",
-            "placement_type": "canonical",
-            "parent_record_ids": [
-              "recvlVTQ2LY8N8"
-            ],
-            "order": 25,
-            "title": "Monitor On-Demand Clusters",
-            "labels": "",
-            "slug": "monitor-on-demand-cluster",
-            "targets": [
-              "zilliz.paas",
-              "zilliz.saas"
-            ],
-            "progress": "Draft",
-            "doc_token": "NcIMw9y7Wi8O6BkRc7HcBbbrnPg",
-            "doc_link": "https://zilliverse.feishu.cn/wiki/NcIMw9y7Wi8O6BkRc7HcBbbrnPg",
-            "ref_target": null,
-            "ref_target_token": null,
-            "ref_target_anchor": null
-          },
-          {
-            "record_id": "reczz28brpPAKIVD",
-            "table_id": "tblZMzoITXNsyKmQ",
-            "table_name": "Management",
-            "placement_type": "canonical",
-            "parent_record_ids": [
-              "recvlVTQ2LY8N8"
-            ],
-            "order": 26,
-            "title": "On-Demand Metrics Reference",
-            "labels": "Metrics Reference",
-            "slug": "on-demand-metrics-reference",
-            "targets": [
-              "zilliz.paas",
-              "zilliz.saas"
-            ],
-            "progress": "Draft",
-            "doc_token": "Yvpwwtoywix0B6k3phVc5pQ0nSf",
-            "doc_link": "https://zilliverse.feishu.cn/wiki/Yvpwwtoywix0B6k3phVc5pQ0nSf",
-            "ref_target": null,
-            "ref_target_token": null,
-            "ref_target_anchor": null
-          },
-          {
-            "record_id": "reczz28brpPpcRhF",
-            "table_id": "tblZMzoITXNsyKmQ",
-            "table_name": "Management",
-            "placement_type": "canonical",
-            "parent_record_ids": [
-              "recvlVTQ2LY8N8"
-            ],
-            "order": 27,
-            "title": "Understand On-Demand Compute Usage",
-            "labels": "Understand Usage",
-            "slug": "understand-on-demand-compute-usage",
-            "targets": [
-              "zilliz.paas",
-              "zilliz.saas"
-            ],
-            "progress": "Draft",
-            "doc_token": "EOApwoWKPipHLHk7VKdci4QlnPc",
-            "doc_link": "https://zilliverse.feishu.cn/wiki/EOApwoWKPipHLHk7VKdci4QlnPc",
-            "ref_target": null,
-            "ref_target_token": null,
-            "ref_target_anchor": null
-          },
-          {
             "record_id": "recvlVTYwtcMqn",
             "table_id": "tblZMzoITXNsyKmQ",
             "table_name": "Management",
@@ -15854,7 +15701,7 @@
             "parent_record_ids": [
               "recvlVQHtk9luZ"
             ],
-            "order": 28,
+            "order": 20,
             "title": "Global Cluster",
             "labels": "Global Cluster",
             "slug": "global-cluster",
@@ -15874,7 +15721,7 @@
             "parent_record_ids": [
               "recvlVTYwtcMqn"
             ],
-            "order": 29,
+            "order": 21,
             "title": "Global Cluster Explained",
             "labels": "Global Cluster Explained",
             "slug": "global-cluster-explained",
@@ -15897,7 +15744,7 @@
             "parent_record_ids": [
               "recvlVTYwtcMqn"
             ],
-            "order": 30,
+            "order": 22,
             "title": "Create Global Cluster",
             "labels": "Create Global Cluster",
             "slug": "create-global-cluster",
@@ -15920,7 +15767,7 @@
             "parent_record_ids": [
               "recvlVTYwtcMqn"
             ],
-            "order": 31,
+            "order": 23,
             "title": "Connect to Global Cluster",
             "labels": "Connect to Global Cluster",
             "slug": "connect-to-global-cluster",
@@ -15943,7 +15790,7 @@
             "parent_record_ids": [
               "recvlVTYwtcMqn"
             ],
-            "order": 32,
+            "order": 24,
             "title": "Switchover and Failover",
             "labels": "Switchover and Failover",
             "slug": "switchover-and-failover",
@@ -15966,7 +15813,7 @@
             "parent_record_ids": [
               "recvlVTYwtcMqn"
             ],
-            "order": 33,
+            "order": 25,
             "title": "Scale Global Cluster",
             "labels": "Scale Global Cluster",
             "slug": "scale-global-cluster",
@@ -15989,7 +15836,7 @@
             "parent_record_ids": [
               "recvlVTYwtcMqn"
             ],
-            "order": 34,
+            "order": 26,
             "title": "Monitor Global Cluster",
             "labels": "Monitor Global Cluster",
             "slug": "monitor-global-cluster",
@@ -16012,7 +15859,7 @@
             "parent_record_ids": [
               "recvlVTYwtcMqn"
             ],
-            "order": 35,
+            "order": 27,
             "title": "Manage Global Cluster",
             "labels": "Manage Global Cluster",
             "slug": "manage-global-cluster",
@@ -16023,6 +15870,181 @@
             "progress": "Draft",
             "doc_token": "DW9wwFlgAiwOhBk2PgucY4URnke",
             "doc_link": "https://zilliverse.feishu.cn/wiki/DW9wwFlgAiwOhBk2PgucY4URnke",
+            "ref_target": null,
+            "ref_target_token": null,
+            "ref_target_anchor": null
+          },
+          {
+            "record_id": "recvlVTQ2LY8N8",
+            "table_id": "tblZMzoITXNsyKmQ",
+            "table_name": "Management",
+            "placement_type": "section",
+            "parent_record_ids": [
+              "recvlVQHtk9luZ"
+            ],
+            "order": 28,
+            "title": "Vector Lakebase",
+            "labels": "",
+            "slug": "on-demand-compute",
+            "targets": [],
+            "progress": "",
+            "doc_token": null,
+            "doc_link": "",
+            "ref_target": null,
+            "ref_target_token": null,
+            "ref_target_anchor": null
+          },
+          {
+            "record_id": "recvlVUuLjtEkf",
+            "table_id": "tblZMzoITXNsyKmQ",
+            "table_name": "Management",
+            "placement_type": "canonical",
+            "parent_record_ids": [
+              "recvlVTQ2LY8N8"
+            ],
+            "order": 29,
+            "title": "Create a Compute Cluster",
+            "labels": "Create a Compute Cluster",
+            "slug": "create-vector-lakebase",
+            "targets": [
+              "zilliz.paas",
+              "zilliz.saas"
+            ],
+            "progress": "Draft",
+            "doc_token": "RoxawNJhki1vXXkFsEEc7laMnxe",
+            "doc_link": "https://zilliverse.feishu.cn/wiki/RoxawNJhki1vXXkFsEEc7laMnxe",
+            "ref_target": null,
+            "ref_target_token": null,
+            "ref_target_anchor": null
+          },
+          {
+            "record_id": "recvmj5892hUOP",
+            "table_id": "tblZMzoITXNsyKmQ",
+            "table_name": "Management",
+            "placement_type": "ref",
+            "parent_record_ids": [
+              "recvlVTQ2LY8N8"
+            ],
+            "order": 30,
+            "title": "Connect for Vector Lakebase",
+            "labels": "",
+            "slug": "",
+            "targets": [],
+            "progress": "",
+            "doc_token": "BTrNwoEfYii1e9kf0BScWDpcnA2",
+            "doc_link": "https://zilliverse.feishu.cn/wiki/BTrNwoEfYii1e9kf0BScWDpcnA2",
+            "ref_target": "BTrNwoEfYii1e9kf0BScWDpcnA2",
+            "ref_target_token": "BTrNwoEfYii1e9kf0BScWDpcnA2",
+            "ref_target_anchor": null
+          },
+          {
+            "record_id": "recvmj2HcIj79t",
+            "table_id": "tblZMzoITXNsyKmQ",
+            "table_name": "Management",
+            "placement_type": "canonical",
+            "parent_record_ids": [
+              "recvlVTQ2LY8N8"
+            ],
+            "order": 31,
+            "title": "Manage Compute Clusters",
+            "labels": "Manage Compute Clusters",
+            "slug": "manage-vector-lakebase",
+            "targets": [
+              "zilliz.paas",
+              "zilliz.saas"
+            ],
+            "progress": "Draft",
+            "doc_token": "L11Mw0GRTiKALikJaEycwj1wnKg",
+            "doc_link": "https://zilliverse.feishu.cn/wiki/L11Mw0GRTiKALikJaEycwj1wnKg",
+            "ref_target": null,
+            "ref_target_token": null,
+            "ref_target_anchor": null
+          },
+          {
+            "record_id": "recvmjn820xYUj",
+            "table_id": "tblZMzoITXNsyKmQ",
+            "table_name": "Management",
+            "placement_type": "ref",
+            "parent_record_ids": [
+              "recvlVTQ2LY8N8"
+            ],
+            "order": 32,
+            "title": "Databases in Vector Lakebase",
+            "labels": "",
+            "slug": "",
+            "targets": [],
+            "progress": "",
+            "doc_token": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
+            "doc_link": "https://zilliverse.feishu.cn/wiki/KTWtw4V6SiTpDMkeGMQc8lChn8b",
+            "ref_target": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
+            "ref_target_token": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
+            "ref_target_anchor": null
+          },
+          {
+            "record_id": "reczz28brpObPLan",
+            "table_id": "tblZMzoITXNsyKmQ",
+            "table_name": "Management",
+            "placement_type": "canonical",
+            "parent_record_ids": [
+              "recvlVTQ2LY8N8"
+            ],
+            "order": 33,
+            "title": "Monitor Compute Clusters",
+            "labels": "",
+            "slug": "monitor-vector-lakebase",
+            "targets": [
+              "zilliz.paas",
+              "zilliz.saas"
+            ],
+            "progress": "Draft",
+            "doc_token": "NcIMw9y7Wi8O6BkRc7HcBbbrnPg",
+            "doc_link": "https://zilliverse.feishu.cn/wiki/NcIMw9y7Wi8O6BkRc7HcBbbrnPg",
+            "ref_target": null,
+            "ref_target_token": null,
+            "ref_target_anchor": null
+          },
+          {
+            "record_id": "reczz28brpPAKIVD",
+            "table_id": "tblZMzoITXNsyKmQ",
+            "table_name": "Management",
+            "placement_type": "canonical",
+            "parent_record_ids": [
+              "recvlVTQ2LY8N8"
+            ],
+            "order": 34,
+            "title": "Vector Lakebase Metrics Reference",
+            "labels": "Metrics Reference",
+            "slug": "vector-lakebase-metrics-reference",
+            "targets": [
+              "zilliz.paas",
+              "zilliz.saas"
+            ],
+            "progress": "Draft",
+            "doc_token": "Yvpwwtoywix0B6k3phVc5pQ0nSf",
+            "doc_link": "https://zilliverse.feishu.cn/wiki/Yvpwwtoywix0B6k3phVc5pQ0nSf",
+            "ref_target": null,
+            "ref_target_token": null,
+            "ref_target_anchor": null
+          },
+          {
+            "record_id": "reczz28brpPpcRhF",
+            "table_id": "tblZMzoITXNsyKmQ",
+            "table_name": "Management",
+            "placement_type": "canonical",
+            "parent_record_ids": [
+              "recvlVTQ2LY8N8"
+            ],
+            "order": 35,
+            "title": "Understand Vector Lakebase Usage",
+            "labels": "Understand Usage",
+            "slug": "understand-vector-lakebase-usage",
+            "targets": [
+              "zilliz.paas",
+              "zilliz.saas"
+            ],
+            "progress": "Draft",
+            "doc_token": "EOApwoWKPipHLHk7VKdci4QlnPc",
+            "doc_link": "https://zilliverse.feishu.cn/wiki/EOApwoWKPipHLHk7VKdci4QlnPc",
             "ref_target": null,
             "ref_target_token": null,
             "ref_target_anchor": null
@@ -18771,9 +18793,9 @@
               "recvlW2jZs1VIn"
             ],
             "order": 161,
-            "title": "On-Demand Compute Cost",
-            "labels": "On-Demand Compute",
-            "slug": "on-demand-compute-cost",
+            "title": "Vector Lakebase Cost",
+            "labels": "Vector Lakebase Cost",
+            "slug": "vector-lakebase-cost",
             "targets": [
               "zilliz.saas"
             ],
@@ -19007,15 +19029,15 @@
           }
         ],
         "tableDigests": {
-          "tbl9BeCMjBmalJVb": "106786f1889d17b16ebc24188e1f146e55b32b78eb129268cf8a07c1e2f17a7d",
+          "tbl9BeCMjBmalJVb": "3dbd661761e4ad69a099a244592e2cd40e1ff86535f30ff6708606c84e1bf9eb",
           "tblb929onfgAPW90": "fe4ab9929269c9609f1058670285a0a5f485003bae665597ad8d80d9406ec322",
           "tblbIuN0ns3QWcQR": "f2afa8aabef9a603601d353eedfa8eee4f785b1f814087b0314267c46dcc6463",
           "tblgHPdSvZP8gUz6": "33fc47a02240b6fdf9ba7739a886843bca0b258b8b27d9e85e66f99191896d6d",
           "tblh7utKxg0dgdTo": "6b07e5f75af5c936da0fd7d9dde0a65af5e40cf24e24ab24d900dc79bb603c9b",
           "tblLMqwkNDtAEK5p": "fb380db4131135ed0e0d92b6f425457c7c420d3988851ba221ca5dad18c14768",
-          "tblm1SbEPZaZrGZQ": "15955e2d7f7198a7a821c4da5c93237adad1d5b0adc4a7f875ef128e5df9f3e2",
-          "tblWv7PjNDsexddH": "818169f7249861eb63aa9d26a0af352a27af7891f0cb3b8e9684143245438b85",
-          "tblZMzoITXNsyKmQ": "cc51a6bf60179d25226a17547dadf6998123c93c152f2f1b6331ea19ae465978"
+          "tblm1SbEPZaZrGZQ": "f6243de8f6b107ba2ce99cbdf021f2d94368258e799a22143d0aaa1944d04def",
+          "tblWv7PjNDsexddH": "c7d42a675064d92894cdf104959a0a11887c8d59fd259c48932b772d36add5d3",
+          "tblZMzoITXNsyKmQ": "0d0320514ef18ed7737ab1a02969c0cebf8acf41d8c304af5b3d964889805133"
         }
       },
       "image_base_url": "https://zdoc-images.s3.us-west-2.amazonaws.com",
@@ -19060,9 +19082,9 @@
       }
     },
     "tools": {
-      "zdoc": "414a6e89d5d4637696f8f23a3bb312a22604c7be",
+      "zdoc": "ef299a4fe144de2ff74747f83378e9d0b5d4f47b",
       "md2md": "1.3.0",
-      "engine_sha256": "a7b0aaa1edd9d1c38c2ad09add860c2f7d66bdbe4608b39fa504e0575f28a6ce"
+      "engine_sha256": "3717bbc83d5548a773d290b4f7b2e329e36f6f032162e7c022ff4dd0ca328188"
     },
     "images": []
   },

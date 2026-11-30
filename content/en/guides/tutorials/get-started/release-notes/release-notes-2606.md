@@ -86,7 +86,7 @@ import Grid from '@site/src/components/Grid';
 
         <Admonition type="info" title="Notes">
 
-        Nullable Vector requires the latest Milvus 2.6.x version on Serving Clusters. On-Demand Clusters running Milvus 3.0.x already support this feature.
+        Nullable Vector requires the latest Milvus 2.6.x version on Vector Databases. Vector Lakebase running Milvus 3.0.x already support this feature.
 
         </Admonition>
 
@@ -104,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Enhancements\{#enhancements}
 
-        - **On-Demand Compute supports Private Endpoint** — On-Demand Compute now supports Private Endpoint for secure, private network access to your on-demand search workloads. The setup follows the same workflow as Serving Clusters. For details, refer to [Set up a PrivateLink (AWS)](./setup-a-private-link-aws).
+        - **Vector Lakebase supports Private Endpoint** — Vector Lakebase now supports Private Endpoint for secure, private network access to your Vector Lakebase search workloads. The setup follows the same workflow as Vector Databases. For details, refer to [Set up a PrivateLink (AWS)](./setup-a-private-link-aws).
 
         - **Enhanced Data Preview** — The Data Preview page now supports upsert for editing individual records in place, one-click insertion of 10, 50, or 100 sample records, and infinite paging for smoother navigation through large datasets.
 

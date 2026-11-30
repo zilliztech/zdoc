@@ -46,7 +46,7 @@ The following table explains the 3 predefined organization roles.
 
 ## Manage project roles\{#manage-project-roles}
 
-Project roles control access within a specific project. Use project roles to manage project members, cluster lifecycle operations, on-demand compute access, integrations, backups, migrations, alerts, volumes, and project-scoped data access.
+Project roles control access within a specific project. Use project roles to manage project members, cluster lifecycle operations, Vector Lakebase access, integrations, backups, migrations, alerts, volumes, and project-scoped data access.
 
 <Admonition type="info" title="Note">
 

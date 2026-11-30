@@ -80,7 +80,7 @@ The maximum number of clusters varies with your payment method and deployment op
     | Serving - Free | 1 | Only 1 Free cluster is allowed in each organization. You can drop an existing Free cluster and replace it with a new one if required. |
     | Serving - Serverless | 100 | You can only create up to 100 Serverless clusters in each project. |
     | Serving - Dedicated | 100 | You can only create up to 100 Dedicated clusters in each project. |
-    | On-demand | 20 | You can only create up to 20 on-demand clusters in each project. |
+    | Vector Lakebase | 20 | You can only create up to 20 Vector Lakebase in each project. |
 
 ### CUs\{#cus}
 
@@ -88,9 +88,9 @@ A CU is the basic unit of compute resources used for parallel processing of data
 
 | **Project Plan & Cluster Deployment Option** | **Limits** | **Remarks** |
 | --- | --- | --- |
-| Dedicated serving cluster in a Standard project | CU size &lt;=32 | On the console, you can create up to 32 CUs for a single cluster. |
-| Dedicated serving cluster in an Enterprise project | CU size x Replica Count &lt;=204,800 | On the console, you can create up to 2,048 CUs for a single cluster.<br/>However, the limit is CU size x Replica Count &lt;=204,800 if replicas are added. |
-| On-demand cluster in an Enterprise project | 8&lt;= CU size &lt;= 256 | On the console, a single on-demand cluster supports 8 to 256 CUs.<br/>Every 8 CU enables searches across up to 3 TB of data. |
+| Dedicated vector database in a Standard project | CU size &lt;=32 | On the console, you can create up to 32 CUs for a single cluster. |
+| Dedicated vector database in an Enterprise project | CU size x Replica Count &lt;=204,800 | On the console, you can create up to 2,048 CUs for a single cluster.<br/>However, the limit is CU size x Replica Count &lt;=204,800 if replicas are added. |
+| Vector Lakebase in an Enterprise project | 8&lt;= CU size &lt;= 256 | On the console, a single Vector Lakebase supports 8 to 256 CUs.<br/>Every 8 CU enables searches across up to 3 TB of data. |
 
 You are welcome to [contact us](https://support.zilliz.com/hc/en-us) 
 
@@ -144,7 +144,7 @@ To add replicas for clusters with fewer query CUs, [contact us](https://support.
 
 - Each Serving-Dedicated cluster can have up to 1024 databases.
 
-- You can create up to 64 on-demand compute databases per project per region.
+- You can create up to 64 Vector Lakebase databases per project per region.
 
 - Default database cannot be dropped.
 

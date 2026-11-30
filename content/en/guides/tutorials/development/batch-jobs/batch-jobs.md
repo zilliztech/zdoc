@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Batch jobs let you run distributed, offline processing on large datasets managed in Zilliz Cloud. Use built-in jobs to deduplicate, cluster, or inspect vector data. | Cloud"
 type: origin
 token: K4F3wDpFciHWwJkZd5qc302OnWg
-sidebar_position: 13
+sidebar_position: 12
 displayed_sidebar: default
 
 ---

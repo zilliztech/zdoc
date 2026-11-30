@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T22:44:02.725Z",
+  "generated_at": "2026-11-30T04:46:44.722Z",
   "manual": "guides",
   "target": null,
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/guides",
@@ -74,7 +74,7 @@
     },
     {
       "source_file": "B1XTwQgNRizAMTkZQvrclGSonyc.json",
-      "source_title": "Quickstart to Serving Cluster",
+      "source_title": "Quickstart to Vector Database",
       "source_token": "B1XTwQgNRizAMTkZQvrclGSonyc",
       "source_slug": "quick-start",
       "source_doc_url": "https://zilliverse.feishu.cn/wiki/B1XTwQgNRizAMTkZQvrclGSonyc",
@@ -82,7 +82,7 @@
         {
           "source_type": "mention_doc",
           "source_token": "B1XTwQgNRizAMTkZQvrclGSonyc",
-          "source_title": "Quickstart to Serving Cluster",
+          "source_title": "Quickstart to Vector Database",
           "source_slug": "quick-start",
           "block_id": "Bv0xdhsjjozXYrxgkvwceI5Qnkg",
           "json_path": "$.blocks.items[9].text.elements[1].mention_doc",
@@ -434,7 +434,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "b6dbb525650b56b4a1d3b00f1310034dbdfa5c3bea95e8a3d843e7cf903574fa",
+                "inputs_sha256": "befefec4abc50d7ced2c80d3803b8c08d1343cc2e44830e8988c03e251269f9a",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -457,7 +457,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-filtering-operators",
-                "inputs_sha256": "9f8f8b1b15df8adecd824e4587b940f58f74a9663f39da76675519c985f62438",
+                "inputs_sha256": "8ac939aa73127d0c0bc47bdc2a4394f00ecc2e09ae114a9ad8a0057cc2ea8f86",
                 "record": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json"
               },
               "score": 86,
@@ -1004,7 +1004,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "trie-index-type",
-                "inputs_sha256": "08419c820cabe305865df6c063c148359fe0765e2e6bb56d19711c432c506515",
+                "inputs_sha256": "b2a7177ce10ae2b87a049d2d0501efb8fd6679f275570e089e7b9b9e3a979ea0",
                 "record": "generated/en/manifests/shared-pages/guides/trie-index-type.json"
               },
               "score": 86,
@@ -1217,22 +1217,6 @@
               "score": 62,
               "priority": 29,
               "reason": "word overlap title",
-              "query": "Connect to Cluster",
-              "confidence": "possible"
-            },
-            {
-              "record_id": "recvlPnjpHEiSf",
-              "table_id": "tblWv7PjNDsexddH",
-              "table_name": "Development",
-              "title": "Connect to Serving Clusters",
-              "labels": "",
-              "slug": "connect-to-serving-cluster",
-              "release_channel": "current",
-              "doc_token": "SFPlwOh8cigh8wkm9xLcXHlfnVh",
-              "doc_link": "https://zilliverse.feishu.cn/wiki/SFPlwOh8cigh8wkm9xLcXHlfnVh",
-              "score": 62,
-              "priority": 28,
-              "reason": "word overlap slug",
               "query": "Connect to Cluster",
               "confidence": "possible"
             }

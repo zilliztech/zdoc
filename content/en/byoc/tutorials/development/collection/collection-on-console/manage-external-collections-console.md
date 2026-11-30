@@ -2,7 +2,7 @@
 title: "Manage External Collections (Console) | BYOC"
 slug: /manage-external-collections-console
 sidebar_label: "Manage External Collections (Console)"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -10,7 +10,7 @@ notebook: FALSE
 description: "This page covers how to manage an external collection via the Zilliz Cloud web console. | BYOC"
 type: origin
 token: W04nwxHqNiqyrykxMZOcu4ianle
-sidebar_position: 2
+sidebar_position: 1
 displayed_sidebar: default
 
 ---
@@ -34,7 +34,7 @@ Before you start, ensure you have created an [external volume](./external-volume
 
 <Procedures>
 
-1. Navigate to your target database. You can either select a database in Serving Clusters or in On-Demand Compute.
+1. Navigate to your target database. You can either select a database in Vector Databases or in Vector Lakebase.
 
 1. Click on **...** and select **Create Collection**.
 
@@ -46,9 +46,9 @@ Before you start, ensure you have created an [external volume](./external-volume
 
 <Admonition type="info" title="Notes">
 
-- External collections created in an on-demand compute database do not support dropping indexes.
+- External collections created in an Vector Lakebase database do not support dropping indexes.
 
-- You can create an external collection only in an on-demand compute database. Support for creating external collections in serving Dedicated clusters is coming soon.
+- You can create an external collection only in an Vector Lakebase database. Support for creating external collections in serving Dedicated clusters is coming soon.
 
 </Admonition>
 

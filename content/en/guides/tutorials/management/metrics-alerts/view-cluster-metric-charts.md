@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Use metric charts to track traffic, latency, and resource usage for a serving cluster or an individual collection. | Cloud"
+description: "Use metric charts to track traffic, latency, and resource usage for a vector database or an individual collection. | Cloud"
 type: origin
 token: DbPIw4jLOiEabCk5uptc6EZ1nbf
 sidebar_position: 2
@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 # View Metric Charts
 
-Use metric charts to track traffic, latency, and resource usage for a serving cluster or an individual collection.
+Use metric charts to track traffic, latency, and resource usage for a vector database or an individual collection.
 
 ## Cluster charts\{#cluster-charts}
 
@@ -32,7 +32,7 @@ Use metric charts to track traffic, latency, and resource usage for a serving cl
 
 <Procedures>
 
-1. Open your project in the [Zilliz Cloud console](https://cloud.zilliz.com/login) and select **Serving Clusters**.
+1. Open your project in the [Zilliz Cloud console](https://cloud.zilliz.com/login) and select **Vector Databases**.
 
 1. Choose the cluster you want to inspect. If you are investigating slow vector searches across several clusters, select **Latency (P99)** above the list and compare the **Search** value in each row. Select the cluster name and open **Metrics** to see its cluster-wide charts.
 
@@ -52,13 +52,13 @@ Use metric charts to track traffic, latency, and resource usage for a serving cl
 
 ## Collection charts\{#collection-charts}
 
-These charts show metrics for one collection in a serving cluster.
+These charts show metrics for one collection in a vector database.
 
 <Supademo id="cmwu3bdzt00q6qmq1j8730zt5" title=""  />
 
 <Procedures>
 
-1. Open **Serving Clusters** and locate the cluster that serves your application.
+1. Open **Vector Databases** and locate the cluster that serves your application.
 
 1. Open the metric charts for the collection you want to inspect.
 

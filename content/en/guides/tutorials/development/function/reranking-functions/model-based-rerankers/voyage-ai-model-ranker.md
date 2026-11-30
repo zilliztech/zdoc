@@ -237,12 +237,9 @@ schema.WithField(entity.NewField().WithName("id").WithDataType(entity.FieldTypeI
 schema.WithField(entity.NewField().WithName("document").WithDataType(entity.FieldTypeVarChar).WithMaxLength(1000))
 schema.WithField(entity.NewField().WithName("dense").WithDataType(entity.FieldTypeFloatVector).WithDim(4))
 
-err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("voyage_rerank_demo", schema))
-if err != nil {
-    // handle err
-}
-
-_, err = client.CreateIndex(ctx, milvusclient.NewCreateIndexOption("voyage_rerank_demo", "dense", index.NewAutoIndex(entity.COSINE)))
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("voyage_rerank_demo", schema).WithIndexOptions(
+    milvusclient.NewCreateIndexOption("voyage_rerank_demo", "dense", index.NewAutoIndex(entity.COSINE)),
+))
 if err != nil {
     // handle err
 }
@@ -397,18 +394,12 @@ await client.createIndex({
   metric_type: "COSINE",
 });
 
-// Load the collection
-await client.loadCollection({
-  collection_name,
-});
-
 const data = [
   { id: 1, document: "Recent renewable energy developments include improved solar efficiency.", dense: [0.10, 0.20, 0.30, 0.40] },
   { id: 2, document: "Climate policy and carbon markets have evolved rapidly in recent years.", dense: [0.11, 0.19, 0.28, 0.39] },
   { id: 3, document: "New battery technology helps stabilize wind and solar power generation.", dense: [0.90, 0.10, 0.05, 0.02] },
   { id: 4, document: "Vector databases support similarity search for machine learning applications.", dense: [0.01, 0.02, 0.03, 0.04] },
 ];
-
 await client.insert({ collection_name, data });
 ```
 

@@ -59,8 +59,8 @@ A CU is the basic unit of compute resources used for parallel processing of data
 
 | **Project Plan & Cluster Deployment Option** | **Limits** | **Remarks** |
 | --- | --- | --- |
-| Dedicated serving cluster in a Standard project | CU size &lt;=32 | On the console, you can create up to 32 CUs for a single cluster. |
-| Dedicated serving cluster in an Enterprise project | CU size x Replica Count &lt;=204,800 | On the console, you can create up to 2,048 CUs for a single cluster.<br/>However, the limit is CU size x Replica Count &lt;=204,800 if replicas are added. |
+| Dedicated vector database in a Standard project | CU size &lt;=32 | On the console, you can create up to 32 CUs for a single cluster. |
+| Dedicated vector database in an Enterprise project | CU size x Replica Count &lt;=204,800 | On the console, you can create up to 2,048 CUs for a single cluster.<br/>However, the limit is CU size x Replica Count &lt;=204,800 if replicas are added. |
 
 You are welcome to [contact us](https://support.zilliz.com/hc/en-us) 
 

@@ -44,9 +44,9 @@ A Serverless cluster can have up to 100 collections.
 
 The number of collections allowed in a Dedicated cluster varies with the cluster CU size. For more information, please refer to [Zilliz Cloud Limits](./limits#collections).
 
-If you have reached the maximum number of collections allowed in a serving cluster, you can:
+If you have reached the maximum number of collections allowed in a vector database, you can:
 
-1. [Scale](./manage-cluster) your serving cluster to larger numbers of query CUs.
+1. [Scale](./manage-cluster) your vector database to larger numbers of query CUs.
 
 1. [Drop](./drop-collection) unused collections.
 

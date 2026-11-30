@@ -57,13 +57,13 @@ Before you begin, ensure that:
 | Variable files | `<terraform.tfvars>` |
 | Approvers | `<data-owner>`, `<infrastructure-owner>` |
 
-## Step 1: Delete every serving cluster.\{#step-1-delete-every-serving-cluster}
+## Step 1: Delete every vector database.\{#step-1-delete-every-vector-database}
 
 <Procedures>
 
 1. Sign in to Zilliz Cloud and open the target BYOC project.
 
-1. Delete every serving cluster or application in the data plane.
+1. Delete every vector database or application in the data plane.
 
 1. Wait for every cluster deletion operation to finish.
 

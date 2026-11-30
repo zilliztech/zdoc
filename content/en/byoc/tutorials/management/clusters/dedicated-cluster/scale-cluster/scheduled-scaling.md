@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Scheduled scaling lets you resize a Dedicated serving cluster at predefined times. Use it when your workload has recurring patterns, such as weekday business-hour traffic, weekend low-traffic periods, or predictable batch/query windows. | BYOC"
+description: "Scheduled scaling lets you resize a Dedicated vector database at predefined times. Use it when your workload has recurring patterns, such as weekday business-hour traffic, weekend low-traffic periods, or predictable batch/query windows. | BYOC"
 type: origin
 token: ZACVwXqTbiCqR3kS9YAccuaQnId
 sidebar_position: 4
@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 # Scheduled Scaling
 
-Scheduled scaling lets you resize a Dedicated serving cluster at predefined times. Use it when your workload has recurring patterns, such as weekday business-hour traffic, weekend low-traffic periods, or predictable batch/query windows.
+Scheduled scaling lets you resize a Dedicated vector database at predefined times. Use it when your workload has recurring patterns, such as weekday business-hour traffic, weekend low-traffic periods, or predictable batch/query windows.
 
 <Admonition type="info" title="Note">
 

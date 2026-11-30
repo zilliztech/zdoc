@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 This guide demonstrates the procedure for setting up a private link from a Zilliz Cloud cluster to your service hosted in different AWS VPCs.
 
-A private link is set up at the project level and is effective for all **Dedicated** serving clusters and **on-demand** clusters deployed within the same cloud provider and region under this project.
+A private link is set up at the project level and is effective for all **Dedicated** vector databases and **on-demand** clusters deployed within the same cloud provider and region under this project.
 
 <Admonition type="info" title="Note">
 
@@ -194,7 +194,7 @@ Before you can access your cluster via the private link allocated by Zilliz Clou
            </tr>
            <tr>
              <td><p><strong>Domain name</strong></p></td>
-             <td><ul><li><p>Serving cluster: Private Link allocated by Zilliz Cloud for the target serving cluster.</p></li><li><p>On-demand compute: Project endpoint of the service.</p></li></ul></td>
+             <td><ul><li><p>Serving cluster: Private Link allocated by Zilliz Cloud for the target serving cluster.</p></li><li><p>Vector Lakebase: Project endpoint of the service.</p></li></ul></td>
            </tr>
            <tr>
              <td><p><strong>Description</strong></p></td>

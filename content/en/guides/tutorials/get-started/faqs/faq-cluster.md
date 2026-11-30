@@ -22,7 +22,7 @@ This topic lists the possible issues that you may encounter while you use Zilliz
 - [What can I do if I receive the error "quota exceeded\[reason=disk quota exceeded, please allocate more resources"?](#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources)
 - [Can I change the cluster type after my dedicated cluster is created?](#can-i-change-the-cluster-type-after-my-dedicated-cluster-is-created)
 - [Can I change the cloud region of my project after it is created?](#can-i-change-the-cloud-region-of-my-project-after-it-is-created)
-- [How can I scale down the query CUs of my serving cluster?](#how-can-i-scale-down-the-query-cus-of-my-serving-cluster)
+- [How can I scale down the query CUs of my vector database?](#how-can-i-scale-down-the-query-cus-of-my-vector-database)
 - [How can I deal with a connection timeout error when I attempt to connect to Zilliz Cloud?](#how-can-i-deal-with-a-connection-timeout-error-when-i-attempt-to-connect-to-zilliz-cloud)
 - [Why can’t I connect to the cluster after the cluster is created?](#why-cant-i-connect-to-the-cluster-after-the-cluster-is-created)
 - [What can I do if I cannot connect to Zilliz Cloud with Node.js SDK?](#what-can-i-do-if-i-cannot-connect-to-zilliz-cloud-with-nodejs-sdk)
@@ -44,7 +44,7 @@ If your data exceeds the maximum capacity of a free cluster, please [upgrade](./
 
 ### What can I do if I receive the error "quota exceeded\[reason=disk quota exceeded, please allocate more resources"?\{#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources}
 
-When inserting or upserting data, you will receive this error because your data exceeds the serving cluster CU capacity. A free cluster can handle 1 million 768-dimensional vectors. The capacity of a dedicated cluster depends on its [cluster type and CU size](./cu-types-explained#assess-capacity).
+When inserting or upserting data, you will receive this error because your data exceeds the vector database CU capacity. A free cluster can handle 1 million 768-dimensional vectors. The capacity of a dedicated cluster depends on its [cluster type and CU size](./cu-types-explained#assess-capacity).
 
 To address this issue, you can follow the instructions below.
 
@@ -56,17 +56,17 @@ To address this issue, you can follow the instructions below.
 
 Yes. To change the cluster type, you need to follow the steps below.
 
-1. Create a new serving cluster with the desired cluster type. Use the [calculator](https://zilliz.com/pricing#calculator) to determine the query CU of this new serving cluster.
+1. Create a new vector database with the desired cluster type. Use the [calculator](https://zilliz.com/pricing#calculator) to determine the query CU of this new vector database.
 
-1. [Migrate](./offline-migration) the data from the current serving cluster to the new cluster you just created. Alternatively, you can also [contact us](https://support.zilliz.com/hc/en-us) to handle the data migration between clusters for you. Please specify your source cluster and target cluster when reaching out to us.
+1. [Migrate](./offline-migration) the data from the current vector database to the new cluster you just created. Alternatively, you can also [contact us](https://support.zilliz.com/hc/en-us) to handle the data migration between clusters for you. Please specify your source cluster and target cluster when reaching out to us.
 
 ### Can I change the cloud region of my project after it is created?\{#can-i-change-the-cloud-region-of-my-project-after-it-is-created}
 
 No. The project region cannot be changed once the project is created. To use a different region, create a new project. For details, see [Manage Projects](./manage-projects).
 
-### How can I scale down the query CUs of my serving cluster?\{#how-can-i-scale-down-the-query-cus-of-my-serving-cluster}
+### How can I scale down the query CUs of my vector database?\{#how-can-i-scale-down-the-query-cus-of-my-vector-database}
 
-Yes. To scale down your the query CU of your serving cluster,  go to the **Summary** section in the [Zilliz Cloud console](https://cloud.zilliz.com/signup) and click **Scale** next to the **Query CU**. This will open the scaling page where you can increase or decrease the amount of query CUs. Before scaling down your serving cluster, make sure the new number query CUs can accommodate your data volume and workload capacity.
+Yes. To scale down your the query CU of your vector database,  go to the **Summary** section in the [Zilliz Cloud console](https://cloud.zilliz.com/signup) and click **Scale** next to the **Query CU**. This will open the scaling page where you can increase or decrease the amount of query CUs. Before scaling down your vector database, make sure the new number query CUs can accommodate your data volume and workload capacity.
 
 For more information, refer to [Plan Cluster Scaling](./plan-cluster-scaling).
 
@@ -158,7 +158,7 @@ When your cluster is suspended, you will only be charged for storage, not comput
 
 ### How to obtain a connection endpoint?\{#how-to-obtain-a-connection-endpoint}
 
-You can obtain the endpoints from the Zilliz Cloud web console. For details about which type of endpoints to use, refer to [Connect to Serving Clusters](./connect-to-serving-cluster) and [Connect for On-Demand Search](./connect-for-on-demand-search).
+You can obtain the endpoints from the Zilliz Cloud web console. For details about which type of endpoints to use, refer to [Connect to Serving Clusters](./connect-to-vector-database) and [Connect for On-Demand Search](./connect-for-vector-lakebase).
 
 ### Can I connect Zilliz Cloud to Attu?\{#can-i-connect-zilliz-cloud-to-attu}
 
