@@ -71,6 +71,7 @@ test('every workflow that invokes docs-tooling uses its supported Node runtime',
     'fetch-docs.yml',
     'ga4-engagement-report.yml',
     'ga4-search-404-report.yml',
+    'localized-docs-validate.yml',
     'product-doc-links-remediation.yml',
     'product-doc-links-watchdog.yml',
     'rest-upstream-drift-watchdog.yml',
@@ -82,6 +83,7 @@ test('every workflow that invokes docs-tooling uses its supported Node runtime',
     'site-validation.yml',
     'sync-master-tooling-to-dev.yml',
     'translate-codex.yml',
+    'translate-zh-guides.yml',
   ])
   for (const file of invoking) {
     const source = fs.readFileSync(path.join(workflowDirectory, file), 'utf8')

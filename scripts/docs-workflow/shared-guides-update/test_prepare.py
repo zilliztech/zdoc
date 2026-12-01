@@ -300,6 +300,13 @@ class PreparationTest(unittest.TestCase):
                     b'{"x":"\\ud800"}', b'{"x":"\\n"}', b' {"x":1}', b'{"x":NaN}'):
             with self.subTest(raw=raw), self.assertRaises(p.Hold):
                 p.batch_parse(raw)
+        with self.assertRaisesRegex(p.Hold, 'BATCH_UNICODE_INVALID'):
+            p.batch_parse(b'{"x":"\\ud800"}', canonical=False)
+        for bad in ({"a": "\ud800"}, {"\ud800": 1}):
+            with self.subTest(bad=bad), self.assertRaisesRegex(p.Hold, 'BATCH_UNICODE_INVALID'):
+                p.batch_canonical(bad)
+        tricky = {"k": "\\n \\\\n \\\\\\n \\b \\r \\t \\f \\\" \x01\x08\x0b\x0c\x1f"}
+        self.assertEqual(p.batch_parse(p.batch_canonical(tricky)), tricky)
 
     def test_batch_profile_method_has_no_legacy_or_v1_fallback(self):
         method = {"kind": "fetch-producer-profile-v2", "trustedTools": MASTER,
@@ -364,8 +371,8 @@ class PreparationTest(unittest.TestCase):
             members += [(f'pages/page-{i}/report.json', b'{}'), (f'pages/page-{i}/pins.json', b'{}')]
         self.assertEqual(p.batch_archive_admission(members), 128)
         for bad in (members + [('extra.json', b'{}')], members + [members[0]],
-                    [('index.json', b'x' * (1024**2 + 1))],
-                    [(str(i), b'x' * 1024**2) for i in range(17)]):
+                    [('index.json', b'x' * (16 * 1024**2 + 1))],
+                    [(str(i), b'x' * (16 * 1024**2)) for i in range(5)]):
             with self.subTest(count=len(bad)), self.assertRaises(p.Hold):
                 p.batch_archive_admission(bad)
 

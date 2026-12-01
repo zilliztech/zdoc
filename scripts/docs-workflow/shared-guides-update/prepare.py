@@ -597,29 +597,46 @@ def batch_exact(value, fields):
     return value
 
 
+_BATCH_RARE_CTRL_RE = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f]')
+_BATCH_RARE_CTRL_MAP = {chr(i): f'\\u{i:04x}' for i in range(32) if i not in (9, 10, 13)}
+
+
 def batch_canonical(value):
     def quote(text):
-        require(type(text) is str and not any(0xd800 <= ord(c) <= 0xdfff for c in text), "BATCH_UNICODE_INVALID")
-        return '"' + ''.join('\\"' if c == '"' else '\\\\' if c == '\\' else f'\\u{ord(c):04x}' if ord(c) < 32 else c for c in text) + '"'
+        require(type(text) is str, "BATCH_UNICODE_INVALID")
+        if '\\' in text:
+            text = text.replace('\\', '\\\\')
+        if '"' in text:
+            text = text.replace('"', '\\"')
+        if '\n' in text:
+            text = text.replace('\n', '\\u000a')
+        if '\r' in text:
+            text = text.replace('\r', '\\u000d')
+        if '\t' in text:
+            text = text.replace('\t', '\\u0009')
+        if _BATCH_RARE_CTRL_RE.search(text) is not None:
+            text = _BATCH_RARE_CTRL_RE.sub(lambda match: _BATCH_RARE_CTRL_MAP[match.group(0)], text)
+        return '"' + text + '"'
 
     def encode(item):
+        item_type = type(item)
         if item is None:
             return "null"
-        if type(item) is bool:
+        if item_type is bool:
             return "true" if item else "false"
-        if type(item) is int:
+        if item_type is int:
             require(abs(item) <= 9007199254740991, "BATCH_NUMBER_INVALID")
             return str(item)
-        if type(item) is str:
+        if item_type is str:
             return quote(item)
-        if type(item) is list:
+        if item_type is list:
             return '[' + ','.join(encode(v) for v in item) + ']'
-        require(type(item) is dict and all(type(k) is str for k in item), "BATCH_SCHEMA_INVALID")
-        for key in item:
-            quote(key)
-        return '{' + ','.join(quote(k) + ':' + encode(item[k]) for k in sorted(item, key=lambda k: k.encode('utf-8'))) + '}'
+        require(item_type is dict and all(type(k) is str for k in item), "BATCH_SCHEMA_INVALID")
+        return '{' + ','.join(quote(k) + ':' + encode(item[k]) for k in sorted(item)) + '}'
     try:
         return encode(value).encode('utf-8')
+    except UnicodeEncodeError:
+        raise Hold("BATCH_UNICODE_INVALID")
     except (UnicodeError, RecursionError):
         raise Hold("BATCH_CANONICAL_INVALID")
 
@@ -646,7 +663,10 @@ def batch_parse(raw, canonical=True):
 
     def original_unicode(value):
         if type(value) is str:
-            require(not any(0xd800 <= ord(c) <= 0xdfff for c in value), "BATCH_UNICODE_INVALID")
+            try:
+                value.encode('utf-8')
+            except UnicodeEncodeError:
+                raise Hold("BATCH_UNICODE_INVALID")
         elif type(value) is dict:
             for key, child in value.items():
                 original_unicode(key)
@@ -762,7 +782,7 @@ class _BatchReader:
                     "BATCH_BLOB_BINDING_INVALID")
             if digest not in self.seen:
                 self.total += size
-                require(self.total <= 12 * 1024**3 + 192 * 1024**2, "BATCH_CAS_INPUT_LIMIT")
+                require(self.total <= 12 * 1024**3 + 640 * 1024**2, "BATCH_CAS_INPUT_LIMIT")
                 self.seen[digest] = (size, git_sha.hexdigest())
             if git_kind is not None:
                 raw = b''.join(chunks)
@@ -1436,7 +1456,8 @@ def _batch_material(reader, retained, base, *, collateral_history=None, collater
                                     or has_image_fetch_failed and observation['outputStatus'] == 'observed' and observation['imageStatus'] == 'unavailable'))
         if collateral_interval:
             if observation['outputStatus'] == 'error':
-                require([{k: row[k] for k in ('manual', 'path')} for row in observation['manuals']] == header['targets'],
+                require(sorted((row['manual'], row['path']) for row in observation['manuals']) ==
+                        sorted((row['manual'], row['path']) for row in header['targets']),
                         'BATCH_COLLATERAL_HISTORY_INVALID')
                 for row in observation['manuals']:
                     batch_exact(row, 'manual path ref')
@@ -2287,9 +2308,9 @@ def batch_archive_admission(members):
     total = 0
     for name, raw in members:
         batch_path(name)
-        require(len(raw) <= 1024**2, 'BATCH_ARCHIVE_ENTRY_LIMIT')
+        require(len(raw) <= 16 * 1024**2, 'BATCH_ARCHIVE_ENTRY_LIMIT')
         total += len(raw)
-        require(total <= 16 * 1024**2, 'BATCH_ARCHIVE_EXPANDED_LIMIT')
+        require(total <= 64 * 1024**2, 'BATCH_ARCHIVE_EXPANDED_LIMIT')
     return total
 
 

@@ -631,6 +631,7 @@ jobs:
           const descriptionShown = head(assembleReports.descriptionDrift, descriptionKeep)
           const deletionsShown = head(assembleReports.deletions, 40)
           const crossTrackShown = head(assembleReports.crossTrackDeletions ?? [], 40)
+          const crossTrackRequiredArraysShown = head(assembleReports.crossTrackRequiredArrays ?? [], 40)
           const unplacedShown = head(assembleReports.unplaced, 30)
           const pendingShown = head(assembleReports.pendingConfirmation, 20)
           const proseLine = entry => `- ${entry.templateProse ? '[template copy] ' : ''}\`${entry.opKey}\`${entry.field ? ` \`${entry.field}\`` : ''}${entry.branch ? ` (${entry.branch})` : ''}: ${JSON.stringify(entry.before)} → ${JSON.stringify(entry.after)}`
@@ -693,6 +694,9 @@ jobs:
             '',
             '### Cross-track retirements (ledger attributes the operation to another source — keep the fields, no action here)', '',
             crossTrackShown.length ? crossTrackShown.map(entry => `- \`${entry.opKey}\`${entry.field ? ` \`${entry.field}\`` : ''} (${entry.kind}) — ledger owner: ${entry.ledgerSource}`).join('\n') : '- none',
+            '',
+            '### Cross-track required-array drift (ledger attributes the operation to another source — keep the required arrays, no action here)', '',
+            crossTrackRequiredArraysShown.length ? crossTrackRequiredArraysShown.map(entry => `- \`${entry.opKey}\` \`${entry.scope}\` — ledger owner: ${entry.ledgerSource}`).join('\n') : '- none',
             '',
             '### Retired lifecycle-evidence elements (rewritten away by mirrored subtrees)', '',
             retireReport && retireReport.retired.length

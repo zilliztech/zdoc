@@ -3607,3 +3607,171 @@ test('the GA4 404 remediation Git writer inventory rejects renamed or extra push
     fs.rmSync(directory, {recursive: true, force: true})
   }
 })
+
+test('localized-docs PR validation workflow policy rejects permission, queue, trigger, SHA, PR body interpolation, and command mutations', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'localized-docs-policy-'))
+  const file = 'localized-docs-validate.yml'
+  const original = fs.readFileSync(path.join('.github/workflows', file), 'utf8')
+  const objectMutation = mutate => source => {
+    const workflow = yaml.load(source)
+    mutate(workflow)
+    return yaml.dump(workflow, { lineWidth: -1, noRefs: true })
+  }
+  const step = (workflow, job, name) => workflow.jobs[job].steps.find(item => item.name === name)
+  const fixtures = [
+    [objectMutation(w => { w.permissions.contents = 'write' }), 'must remain strictly read-only'],
+    [objectMutation(w => { w.jobs.validate.permissions = { contents: 'write' } }), 'must remain strictly read-only'],
+    [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_TOKEN: '${{ github.token }}' } }), 'must remain strictly read-only without secrets, tokens, or writers'],
+    [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_TOKEN: "${{ github['token'] }}" } }), 'must remain strictly read-only without secrets, tokens, or writers'],
+    [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), ALL_SECRETS: '${{ toJSON(secrets) }}' } }), 'must remain strictly read-only without secrets, tokens, or writers'],
+    [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_SECRET: "${{ secrets['DEPLOY_KEY'] }}" } }), 'must remain strictly read-only without secrets, tokens, or writers'],
+    [objectMutation(w => { w.concurrency.group = 'docs-production-dev' }), 'only production dev queue owners may use docs-production-dev'],
+    [objectMutation(w => { w.concurrency.queue = 'max' }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.concurrency['cancel-in-progress'] = false }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.on.pull_request.branches = ['master', 'dev'] }), 'must target master'],
+    [objectMutation(w => { w.on.pull_request.types = ['opened', 'synchronize', 'reopened', 'ready_for_review'] }), 'edited in pull_request types'],
+    [objectMutation(w => { w.on.pull_request.paths = ['config/translation/zh-CN-common.json', 'config/translation/zh-CN-guides.json'] }), 'on localized-docs paths'],
+    [objectMutation(w => { w.on.workflow_dispatch.inputs.source_sha.required = false }), 'dispatch must expose immutable identities'],
+    [objectMutation(w => { w.jobs.validate['timeout-minutes'] = 15 }), '30-minute timeout'],
+    [objectMutation(w => { step(w, 'validate', 'Check out exact PR head').with.ref = '${{ github.head_ref }}' }), 'exact immutable PR head'],
+    [objectMutation(w => { step(w, 'validate', 'Check out exact PR head').with['persist-credentials'] = true }), 'exact immutable PR head'],
+    [objectMutation(w => { step(w, 'validate', 'Validate immutable PR identities').env.SOURCE_SHA = '${{ github.sha }}' }), 'immutable PR/SHA identities'],
+    [s => s.replace('test "$GITHUB_SHA" = "$SOURCE_SHA"', 'true'), 'immutable PR/SHA identities'],
+    [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.run = `${target.run}\necho '\${{ github.event.pull_request.body }}'` }), 'never interpolate PR body in shell scripts'],
+    [s => s.replace('pnpm docs-tooling localized-docs pr-check', 'pnpm docs-tooling localized-docs check'), 'fail-closed invoke pnpm docs-tooling localized-docs pr-check'],
+    [s => s.replace('exit "$status"', 'exit 0'), 'fail-closed invoke pnpm docs-tooling localized-docs pr-check'],
+    [objectMutation(w => { step(w, 'validate', 'Validate localized Chinese Guides candidate')['continue-on-error'] = true }), 'fail-closed invoke pnpm docs-tooling localized-docs pr-check'],
+    [objectMutation(w => { step(w, 'validate', 'Upload dual-channel preview artifact').with['retention-days'] = 7 }), '14-day retention'],
+  ]
+  try {
+    for (const [mutate, expected] of fixtures) {
+      const changed = mutate(original)
+      assert.notEqual(changed, original, `${file}: ${expected} mutation must change the source`)
+      const destination = path.join(directory, file)
+      fs.writeFileSync(destination, changed)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(
+        errors.some(error => error.includes(expected)),
+        `${file}: expected "${expected}"; got:\n${errors.join('\n')}`,
+      )
+      fs.unlinkSync(destination)
+    }
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('translate-zh-guides workflow policy rejects queue, permission, kill-switch, secret-leak, push, interpolation, and dispatch mutations', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'translate-zh-guides-policy-'))
+  const file = 'translate-zh-guides.yml'
+  const original = fs.readFileSync(path.join('.github/workflows', file), 'utf8')
+  const objectMutation = mutate => source => {
+    const workflow = yaml.load(source)
+    mutate(workflow)
+    return yaml.dump(workflow, { lineWidth: -1, noRefs: true })
+  }
+  const step = (workflow, job, name) => workflow.jobs[job].steps.find(item => item.name === name)
+  const fixtures = [
+    [objectMutation(w => { w.concurrency.group = 'docs-production-dev' }), 'only production dev queue owners may use docs-production-dev'],
+    [objectMutation(w => { w.concurrency['cancel-in-progress'] = true }), 'independent concurrency group translate-zh-guides'],
+    [objectMutation(w => { w.concurrency.queue = 'max' }), 'independent concurrency group translate-zh-guides'],
+    [objectMutation(w => { w.jobs.schedule.concurrency = { group: 'docs-production-dev', queue: 'max' } }), 'job-level concurrency must not acquire docs-production-dev'],
+    [objectMutation(w => { delete w.env.FEISHU_NOTIFICATIONS_DISABLED }), 'FEISHU_NOTIFICATIONS_DISABLED kill switch'],
+    [objectMutation(w => { delete step(w, 'daily_digest', 'Create daily zh-CN Guides digest card').env.FEISHU_NOTIFICATIONS_DISABLED }), 'honor FEISHU_NOTIFICATIONS_DISABLED'],
+    [objectMutation(w => { step(w, 'daily_digest', 'Finish daily zh-CN Guides digest card')['continue-on-error'] = false }), 'best-effort and honor FEISHU_NOTIFICATIONS_DISABLED'],
+    [objectMutation(w => { const target = step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs'); target.env = { ...(target.env || {}), APP_SECRET: '${{ secrets.APP_SECRET }}' } }), 'isolate Feishu secrets and report-card calls out of the schedule job'],
+    [objectMutation(w => { const target = step(w, 'daily_digest', 'Download daily digest artifact'); target.env = { APP_ID: '${{ secrets.APP_ID }}' } }), 'only best-effort report-card steps in daily_digest may receive Feishu secrets'],
+    [objectMutation(w => { w.permissions = { contents: 'write' } }), 'minimal top-level contents: read'],
+    [objectMutation(w => { delete w.jobs.schedule.permissions.actions }), 'minimal top-level contents: read and exact job permissions'],
+    [objectMutation(w => { w.jobs.schedule.permissions.packages = 'write' }), 'minimal top-level contents: read and exact job permissions'],
+    [objectMutation(w => { w.jobs.daily_digest.permissions.contents = 'write' }), 'minimal top-level contents: read and exact job permissions'],
+    [objectMutation(w => { w.on.workflow_dispatch.inputs.dry_run.default = false }), 'dry_run (default true)'],
+    [objectMutation(w => { w.on.schedule = [{ cron: '0 2 * * *' }] }), 'weekday 08:00 CST schedule (0 0 * * 1-5)'],
+    [objectMutation(w => { w.on.push = { branches: ['master'] } }), 'weekday 08:00 CST schedule'],
+    [objectMutation(w => { step(w, 'schedule', 'Check out pinned master').with['persist-credentials'] = true }), 'persist-credentials: false'],
+    [objectMutation(w => { const target = step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs'); target.run = `${target.run}\necho '\${{ inputs.page }}'` }), 'pass GitHub expressions through step env'],
+    [objectMutation(w => { const target = step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs'); target.run = `${target.run}\ngit push origin HEAD:refs/heads/master` }), 'must never push directly to master or dev'],
+    [objectMutation(w => { const target = step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs'); target.run = `${target.run}\ngit push origin HEAD:refs/heads/dev` }), 'must never push directly to master or dev'],
+    [s => s.replace('--validation-workflow localized-docs-validate.yml', '--no-dispatch-validate'), 'localized-docs-validate.yml dispatch enabled'],
+    [objectMutation(w => { w.jobs.daily_digest.if = 'always()' }), 'daily_digest must run only after a successful non-dry-run schedule job'],
+    [objectMutation(w => { w.jobs.daily_digest.if = "${{ needs.schedule.result == 'success' && needs.schedule.outputs.should_notify == 'true' }}" }), 'daily_digest must run only after a successful non-dry-run schedule job'],
+    [s => s.replace('--manual-state-file "$manual_state_file"\n', ''), 'manual dedup state'],
+    [s => s.replace('--file tmp/zh-guides-schedule/digest-note.md', '--file /tmp/digest-note.md'), 'repository-relative path tmp/zh-guides-schedule/digest-note.md'],
+  ]
+  try {
+    for (const [mutate, expected] of fixtures) {
+      const changed = mutate(original)
+      assert.notEqual(changed, original, `${file}: ${expected} mutation must change the source`)
+      const destination = path.join(directory, file)
+      fs.writeFileSync(destination, changed)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(
+        errors.some(error => error.includes(expected)),
+        `${file}: expected "${expected}"; got:\n${errors.join('\n')}`,
+      )
+      fs.unlinkSync(destination)
+    }
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('localized Chinese Guides wiring in reusable Fetch workflows stays isolated to zh-CN and never reacquires docs-production-dev', () => {
+  const sourceDirectory = path.join(process.cwd(), '.github/workflows')
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'localized-guides-fetch-policy-'))
+  try {
+    fs.cpSync(sourceDirectory, directory, { recursive: true })
+    const fetchFile = path.join(directory, '_fetch-guides-sources.yml')
+    const fetchOrig = fs.readFileSync(fetchFile, 'utf8')
+    const assembleFile = path.join(directory, '_assemble-guides.yml')
+    const assembleOrig = fs.readFileSync(assembleFile, 'utf8')
+
+    // 1. Removing site == 'zh-CN' guard on source generation must fail
+    fs.writeFileSync(
+      fetchFile,
+      fetchOrig.replace(
+        "      - name: Generate selected localized Chinese Guides sources\n        if: ${{ inputs.site == 'zh-CN' }}",
+        '      - name: Generate selected localized Chinese Guides sources',
+      ),
+    )
+    assert.ok(
+      validateWorkflowPolicies(directory).includes(
+        '_fetch-guides-sources.yml: localized Chinese Guides source generation must stay isolated to site zh-CN',
+      ),
+    )
+    fs.writeFileSync(fetchFile, fetchOrig)
+
+    // 2. Removing the zh-CN guard on localized finalization must fail
+    fs.writeFileSync(
+      assembleFile,
+      assembleOrig.replace(
+        'if [[ "${{ inputs.site }}" == "zh-CN" && -d tmp/docs-tooling/zh-CN/localized-pages/guides ]]; then',
+        'if [[ -d tmp/docs-tooling/zh-CN/localized-pages/guides ]]; then',
+      ),
+    )
+    assert.ok(
+      validateWorkflowPolicies(directory).includes(
+        '_assemble-guides.yml: localized Chinese Guides finalization must run only on zh-CN and precede combined guides validation',
+      ),
+    )
+    fs.writeFileSync(assembleFile, assembleOrig)
+
+    // 3. Adding concurrency: docs-production-dev to either reusable workflow must fail
+    fs.writeFileSync(fetchFile, `concurrency:\n  group: docs-production-dev\n  queue: max\n\n${fetchOrig}`)
+    assert.ok(
+      validateWorkflowPolicies(directory).includes(
+        '_fetch-guides-sources.yml: reusable workflow must not reacquire docs-production-dev',
+      ),
+    )
+    fs.writeFileSync(fetchFile, fetchOrig)
+
+    fs.writeFileSync(assembleFile, `concurrency:\n  group: docs-production-dev\n  queue: max\n\n${assembleOrig}`)
+    assert.ok(
+      validateWorkflowPolicies(directory).includes(
+        '_assemble-guides.yml: reusable workflow must not reacquire docs-production-dev',
+      ),
+    )
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
+})

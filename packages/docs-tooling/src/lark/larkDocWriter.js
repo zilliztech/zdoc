@@ -41,6 +41,11 @@ const {
 } = require('./guidesBaseRecordSemantics')
 const { guidesTableSlug } = require('./guidesTableSlugs')
 
+// Guides tables rendered as plain HTML chapter headings in the sidebar
+// (Development / Management and their zh twins) instead of collapsible
+// categories. Every other guides table keeps the category rendering.
+const SIDEBAR_HTML_TABLES = new Set(['Development', 'Management', '开发指南', '运维指南'])
+
 // Sidebar entries and front matter carry the Base Release Channel verbatim
 // whenever it deviates from CURRENT; NEXT hides the entry on CURRENT
 // deployments and RETIRE-IN-NEXT hides it on NEXT deployments (the mirror).
@@ -234,6 +239,26 @@ class larkDocWriter {
             if (/^base:tbl[^:]+$/.test(tableToken || '')) {
                 const site = node_path.basename(this.docSourceDir) === 'guides-zh-CN' ? 'zh-CN' : 'en'
                 child = { ...child, slug: guidesTableSlug(site, childSource?.title || child.title) }
+                // The Development / Management tables render as plain HTML chapter
+                // headings (NOT Docusaurus categories): html items are leaves, so
+                // their entries render flattened beneath the heading while doc ids
+                // keep the table-slug path segment unchanged. Other tables keep the
+                // regular collapsible-category rendering.
+                const tableTitle = childSource?.title || child.title || ''
+                if (SIDEBAR_HTML_TABLES.has(tableTitle)) {
+                    const childItems = child.has_child
+                        ? await this.__sidebar_items(`${currentPath}/${child.slug}`, contentRoot, child.node_token)
+                        : []
+                    if (childItems.length === 0) continue
+                    items.push({
+                        type: 'html',
+                        value: `<span class="sidebar-chapter-hat">${this.__escapeJsxAttribute(tableTitle)}</span>`,
+                        defaultStyle: false,
+                        className: 'sidebar-chapter-hat',
+                    })
+                    items.push(...childItems)
+                    continue
+                }
             }
 
             if (childSource?.base_placement_type === 'section') {
@@ -331,13 +356,16 @@ class larkDocWriter {
             }
 
             const meta = await this.__is_to_publish(child.title, child.slug, child.node_token)
-            if (!meta.publish) continue
+            // A fallback shared parent contributes no doc entry of its own, but
+            // its Base-record children still navigate (projectFallbackSidebar
+            // merges the baseline landing link onto the emitted category shell).
+            if (!meta.publish && !(child.has_child && meta.traverseChildren)) continue
 
             const slug = child.slug
             const label = meta.labels || child.title
 
             if (child.has_child) {
-                const categoryHasLandingPage = childSource ? this.__category_has_landing_page(childSource) : true
+                const categoryHasLandingPage = meta.publish && (childSource ? this.__category_has_landing_page(childSource) : true)
                 const childItems = await this.__sidebar_items(`${currentPath}/${slug}`, contentRoot, child.node_token)
 
                 if (categoryHasLandingPage) {
@@ -360,7 +388,7 @@ class larkDocWriter {
                         items: childItems,
                     })
                 }
-            } else if (child.slug !== 'faqs') {
+            } else if (child.slug !== 'faqs' && meta.publish) {
                 let childSource = null
                 try { childSource = this.__fetch_doc_source('node_token', child.node_token, child.slug) } catch (e) {
                     if (this.sourceIndex) throw e
@@ -701,7 +729,7 @@ class larkDocWriter {
             await forEachAsync(children, async (child, index) => {
                 if (child.has_child) {
                     const meta = await this.__is_to_publish(child.title, child.slug, child.node_token)
-                    if (meta['publish']) {
+                    if (meta['publish'] || meta['traverseChildren']) {
                         const token = child.node_token
                         const type = child.node_type
                         const slug = child.slug
@@ -717,31 +745,35 @@ class larkDocWriter {
                             fs.mkdirSync(`${current_path}/${slug}`)
                         }
 
-                        let childSource
-                        try { childSource = this.__fetch_doc_source('node_token', child.node_token) } catch (e) { childSource = null }
-                        const categoryHasLandingPage = childSource ? this.__category_has_landing_page(childSource) : true
+                        if (meta['publish']) {
+                            let childSource
+                            try { childSource = this.__fetch_doc_source('node_token', child.node_token) } catch (e) { childSource = null }
+                            const categoryHasLandingPage = childSource ? this.__category_has_landing_page(childSource) : true
 
-                        if (categoryHasLandingPage) {
-                            console.log(`${current_path}/${slug}/${slug}.md`)
-                            await this.write_doc({
-                                path: `${current_path}/${slug}`,
-                                page_title: child.title,
-                                page_slug: slug,
-                                page_beta: beta,
-                                page_channel: meta['channel'],
-                                notebook: notebook,
-                                addedSince: addedSince,
-                                lastModified: lastModified,
-                                deprecateSince: deprecateSince,
-                                page_type: type,
-                                page_token: child.node_token,
-                                sidebar_position: index+1,
-                                sidebar_label: labels,
-                                keywords: keywords,
-                                doc_card_list: true,
-                            })
+                            if (categoryHasLandingPage) {
+                                console.log(`${current_path}/${slug}/${slug}.md`)
+                                await this.write_doc({
+                                    path: `${current_path}/${slug}`,
+                                    page_title: child.title,
+                                    page_slug: slug,
+                                    page_beta: beta,
+                                    page_channel: meta['channel'],
+                                    notebook: notebook,
+                                    addedSince: addedSince,
+                                    lastModified: lastModified,
+                                    deprecateSince: deprecateSince,
+                                    page_type: type,
+                                    page_token: child.node_token,
+                                    sidebar_position: index+1,
+                                    sidebar_label: labels,
+                                    keywords: keywords,
+                                    doc_card_list: true,
+                                })
+                            } else {
+                                console.log(`${current_path}/${slug}/ [meaningless category — no index page generated]`)
+                            }
                         } else {
-                            console.log(`${current_path}/${slug}/ [meaningless category — no index page generated]`)
+                            console.log(`${current_path}/${slug}/ [fallback shared category — landing restored from baseline]`)
                         }
 
                         await this.write_docs(`${current_path}/${slug}`, token)
@@ -833,7 +865,7 @@ class larkDocWriter {
         }
 
         const meta = await this.__is_to_publish(node.title, node.slug, node.node_token)
-        if (!meta.publish) return
+        if (!meta.publish && !meta.traverseChildren) return
 
         const writeCurrentPage = async (pagePath, docCardList) => {
             console.log(`${pagePath}/${node.slug}.md`.replace(/\/+/g, '/'))
@@ -861,13 +893,17 @@ class larkDocWriter {
             if (!fs.existsSync(nodePath)) {
                 fs.mkdirSync(nodePath, { recursive: true })
             }
-            if (this.__category_has_landing_page(node)) {
-                await writeCurrentPage(nodePath, true)
+            if (meta.publish) {
+                if (this.__category_has_landing_page(node)) {
+                    await writeCurrentPage(nodePath, true)
+                } else {
+                    console.log(`${nodePath}/ [meaningless category — no index page generated]`)
+                }
             } else {
-                console.log(`${nodePath}/ [meaningless category — no index page generated]`)
+                console.log(`${nodePath}/ [fallback shared category — landing restored from baseline]`)
             }
             await this.write_docs(nodePath, token)
-        } else {
+        } else if (meta.publish) {
             await writeCurrentPage(parentPath, false)
         }
     }
@@ -1249,7 +1285,13 @@ class larkDocWriter {
                 }
                 const shared = this.sharedBundle?.bundle.outcomes.find(outcome => outcome.record_id === baseSource.base_record_id)
                 if (shared) {
-                    return {publish: ['success', 'reused', 'inherited'].includes(shared.status) && this.__base_source_is_publishable(baseSource),
+                    const basePublishable = this.__base_source_is_publishable(baseSource)
+                    return {publish: ['success', 'reused', 'inherited'].includes(shared.status) && basePublishable,
+                        // A fallback shared parent still owns its Base-record
+                        // subtree: traversal continues so Feishu-native children
+                        // render and navigate, while the parent's own landing
+                        // waits for the baseline restore.
+                        traverseChildren: shared.status === 'fallback' && basePublishable,
                         title: baseSource.title || title, slug, beta: null, channel: guidesRecordChannel(baseSource),
                         labels: this.__plain_value(baseSource.base_labels) || baseSource.title || title}
                 }

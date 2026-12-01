@@ -5,9 +5,9 @@ source:
 
 publish:
   - manual: guides
-    path: tutorials/development/scalar-index/scalar-index-overview
+    path: tutorials/development/index/scalar-index/scalar-index-overview
   - manual: guides-byoc
-    path: tutorials/development/scalar-index/scalar-index-overview
+    path: tutorials/development/index/scalar-index/scalar-index-overview
 
 transforms:
   - operation: replace

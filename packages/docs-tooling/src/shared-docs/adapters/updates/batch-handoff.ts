@@ -14,7 +14,7 @@ import {inspectNewGuidesBatchCandidate} from './remote-transaction'
 // The ZIP contains one file. Inside it, count one manifest, seven shared
 // documents, up to three documents per page, four common Git directories
 // and one commit, and a directory plus lock blob per changed page.
-export const BATCH_HANDOFF_LIMITS = Object.freeze({encodedBytes: 2 * 1024 ** 2, entryBytes: 1024 ** 2,
+export const BATCH_HANDOFF_LIMITS = Object.freeze({encodedBytes: 32 * 1024 ** 2, entryBytes: 16 * 1024 ** 2,
   members: 13 + 3 * METADATA_LIMITS.subjects + 2 * METADATA_LIMITS.lockDeltas})
 
 type RawObject = {oid: string; type: 'blob' | 'tree' | 'commit'; bytes: Uint8Array}

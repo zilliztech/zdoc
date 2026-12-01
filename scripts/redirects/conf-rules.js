@@ -13,6 +13,11 @@
 //     source (chain), or the reviewed allowlist; absolute URLs and `$var`
 //     targets are allowed but stay nginx-only
 //   - no duplicate `location =` sources (nginx rejects them at load time)
+//   - no source may sit on a release-channel gate route (scripts/redirects/
+//     gate-routes.js): the container entrypoint emits `location = <route>
+//     { return 404; }` for every NEXT/RETIRE-IN-NEXT route into the same
+//     server block, so a colliding redirect is a duplicate exact location
+//     and nginx refuses to start (zdoc-release #172)
 
 const ANCHOR = 'error_page 404 /404.html;'
 const ANCHOR_LINE_PATTERN = /^[ \t]*error_page 404 \/404\.html;[ \t]*$/mu
@@ -101,7 +106,12 @@ function findInsertionOffset(confText) {
 // the conf dialect: the en site derives a mandatory /ja-JP twin for every
 // rule (the mirror contract), while the zh-CN site serves no ja build and its
 // rules stand alone against the zh route snapshot.
-function validateBatch({rules, confSources, routes, allowlist = new Map(), denylist = [], site}) {
+function validateBatch({rules, confSources, routes, allowlist = new Map(), denylist = [], site, gateSources}) {
+  if (!(gateSources instanceof Set)) {
+    // Required, not defaulted: a caller that skips the collection must fail
+    // loudly rather than emit conf rules un-checked against the runtime gate.
+    throw new TypeError('validateBatch requires gateSources (a Set of release-channel gate routes; see scripts/redirects/gate-routes.js)')
+  }
   const errors = []
   const warnings = []
   const seen = new Set()
@@ -118,6 +128,9 @@ function validateBatch({rules, confSources, routes, allowlist = new Map(), denyl
       if (seen.has(source)) errors.push(`duplicate source inside the batch: ${source}`)
       seen.add(source)
       if (confSources.has(source)) errors.push(`source already has an exact rule in the conf: ${source}`)
+      if (gateSources.has(source)) {
+        errors.push(`source sits on a release-channel gate route (the container entrypoint emits location = ${source} { return 404; } for it, and a duplicate exact location crashes nginx at load time; the page is staged, not retired — decline the candidate instead): ${source}`)
+      }
     }
     // The en source is the single input of the pair: twins are derived from
     // it, so a ja-prefixed source (the en host also serves the ja build, so

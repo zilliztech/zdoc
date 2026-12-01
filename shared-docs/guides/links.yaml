@@ -68,7 +68,7 @@ single-vector-search.md: single-vector-search
 limitations.md: limits
 rbac.md: access-control-overview
 database-concept.md: database-concept
-on-demand-database.md: on-demand-database
+on-demand-database.md: lake-search-database
 insert-update-delete.md: insert-entities
 
 # Collection lifecycle pages onboarded with this change.

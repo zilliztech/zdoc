@@ -76,6 +76,22 @@ For a new interface, the minimum review checklist is: source operation and
 matrix coverage; generated English/Chinese output; and the English build's
 Japanese localization provenance.
 
+For a refresh PR, review the **derived availability badge expectation**, not
+just the fragment diff: nodes whose `x-added-at` is at or after the derivation
+floor resolve to `x-zilliz-availability: PUBLIC_PREVIEW` on zilliz v2 pages —
+an explicit `x-zilliz-availability` mark wins over the derivation, and pages
+carrying their own page-level preview badge do not materialize per-node chips.
+The floor (`AVAILABILITY_DERIVATION_FLOOR` in
+`packages/docs-tooling/src/reference/rest/refGen.js`) pins the **current
+Public Preview track and is a moving pin, not a constant rule**: 3.0.x today;
+when 3.0.x reaches GA and 3.1.x becomes the Public Preview track, the floor
+must move in the same change that updates the release-note tiers — otherwise
+3.0.x nodes keep badging Public Preview after GA. Diff the regenerated page
+payload (or run the availability suites) on every refresh PR to catch
+unintended chip appearance or disappearance, and revisit the floor at every
+GA/preview transition. (Known limitation: the floor is a hardcoded constant;
+sourcing it from version-tier metadata is the durable fix candidate.)
+
 ### Narrowed variants of shared schema components
 
 Scenario-branched bodies often reuse one component with per-branch
@@ -240,6 +256,16 @@ agreed batch as a follow-up commit on the refresh branch. Keep decisions that
 only reclassify ledger entries in their own master PR (the
 `rest-upstream-ledger-bootstrap` merge above); they have no fragment effect
 and do not belong inside the refresh commit.
+
+An empty change set is a legal round (2026-11-30): when every diff entry is
+accounted for by ledger attribution, cross-track reports, or skipped stances,
+the assembler emits zero entries, apply passes, and the run lands a
+lock-only pin bump ("verified at HEAD, nothing adoptable") that opens a
+refresh PR with the full report body — check the unaddressed-diff list and
+the cross-track sections before merging it. Merging quiets the drift
+watchdog; the dispatcher then reports `no-drift` until upstream moves again.
+A schema-invalid change set still rejects the whole run — legality is about
+the entry count, not about skipping validation.
 
 Settled field-level semantic facts ("what the upstream IS") go into
 `packages/docs-tooling/src/reference/rest/meta/upstream/adjudications.json`

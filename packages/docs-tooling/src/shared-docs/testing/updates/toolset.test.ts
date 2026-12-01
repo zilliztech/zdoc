@@ -1186,7 +1186,7 @@ it('passes the measured bootstrap capability on supported hosts and refuses Linu
   // The list must carry the worker's runtime import closure: every non-type import of a
   // copied file needs its own entry, or the macOS bootstrap run (the Linux branch returns
   // before this fixture is exercised) fails on the missing module.
-  for (const path of ['adapters/updates/trusted-fetch-producer.ts', 'adapters/updates/fetch-producer-profile.ts', 'adapters/updates/guides-batch-registry.ts', 'adapters/updates/batch-collection-contract.ts', 'adapters/updates/batch-git-object.ts', 'adapters/updates/historical-render.ts', 'core/links/milvus-page-path.ts', 'core/links/milvus-page-metadata.ts', 'core/links/map.ts', 'core/config.ts', 'core/transforms/schema.ts', 'core/variants.ts', 'core/lock.ts', 'core/yaml.ts', 'core/updates/envelope.ts', 'core/updates/canonical.ts']) {
+  for (const path of ['adapters/updates/trusted-fetch-producer.ts', 'adapters/updates/fetch-producer-profile.ts', 'adapters/updates/guides-batch-registry.ts', 'adapters/updates/batch-collection-contract.ts', 'adapters/updates/batch-git-object.ts', 'adapters/updates/historical-render.ts', 'core/links/milvus-page-path.ts', 'core/links/milvus-page-metadata.ts', 'core/links/map.ts', 'core/links/types.ts', 'core/types.ts', 'core/config.ts', 'core/transforms/schema.ts', 'core/variants.ts', 'core/lock.ts', 'core/yaml.ts', 'core/updates/envelope.ts', 'core/updates/canonical.ts']) {
     const full = 'packages/docs-tooling/src/shared-docs/' + path
     await put(a.root, full, await readFile(join(process.cwd(), full), 'utf8'))
   }

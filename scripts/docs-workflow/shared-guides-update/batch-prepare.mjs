@@ -12,8 +12,8 @@ const sourceUrl = 'https://github.com/milvus-io/milvus-docs.git'
 const checkout = fileURLToPath(new URL('../../../', import.meta.url))
 const script = fileURLToPath(import.meta.url)
 // Keep this outer archive allowance aligned with BATCH_HANDOFF_LIMITS.
-const handoffLimit = 2 * 1024 ** 2
-const memberLimit = 1024 ** 2
+const handoffLimit = 32 * 1024 ** 2
+const memberLimit = 16 * 1024 ** 2
 const resultLimit = 65536
 const pageResponseLimit = 128 * 1024 ** 2
 const materialPhases = new Set(['discovery-retention', 'launcher', 'allocation', 'worker', 'page-retention', 'projection', 'closure'])

@@ -5,9 +5,9 @@ source:
 
 publish:
   - manual: guides
-    path: tutorials/development/scalar-index/ngram-index-type
+    path: tutorials/development/index/scalar-index/ngram-index-type
   - manual: guides-byoc
-    path: tutorials/development/scalar-index/ngram-index-type
+    path: tutorials/development/index/scalar-index/ngram-index-type
 
 transforms:
   - operation: replace

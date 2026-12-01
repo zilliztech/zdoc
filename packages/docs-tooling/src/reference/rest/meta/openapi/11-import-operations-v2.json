@@ -201,7 +201,7 @@
                     }
                   },
                   {
-                    "x-tab-label": "Volume (On-demand)",
+                    "x-tab-label": "Volume (Lake-Search)",
                     "x-include-target": [
                       "zilliz"
                     ],
@@ -223,15 +223,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -254,15 +254,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -571,7 +571,7 @@
                     }
                   },
                   {
-                    "x-tab-label": "External storage (On-demand)",
+                    "x-tab-label": "External storage (Lake-Search)",
                     "type": "object",
                     "properties": {
                       "projectId": {
@@ -590,15 +590,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -621,15 +621,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -1465,15 +1465,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -1496,15 +1496,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -2644,7 +2644,7 @@
                     }
                   },
                   {
-                    "x-tab-label": "On-Demand Compute",
+                    "x-tab-label": "Lake-Search",
                     "x-include-target": [
                       "zilliz"
                     ],
@@ -2763,7 +2763,7 @@
                   }
                 },
                 "2": {
-                  "summary": "serving cluster",
+                  "summary": "vector database",
                   "x-include-target": [
                     "zilliz"
                   ],
@@ -2773,7 +2773,7 @@
                   }
                 },
                 "3": {
-                  "summary": "on-demand compute",
+                  "summary": "Lake-Search",
                   "x-include-target": [
                     "zilliz"
                   ],
@@ -2784,7 +2784,7 @@
                   }
                 },
                 "4": {
-                  "summary": "on-demand compute",
+                  "summary": "Lake-Search",
                   "x-include-target": [
                     "zilliz"
                   ],
