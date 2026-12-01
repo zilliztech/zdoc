@@ -76,6 +76,22 @@ For a new interface, the minimum review checklist is: source operation and
 matrix coverage; generated English/Chinese output; and the English build's
 Japanese localization provenance.
 
+For a refresh PR, review the **derived availability badge expectation**, not
+just the fragment diff: nodes whose `x-added-at` is at or after the derivation
+floor resolve to `x-zilliz-availability: PUBLIC_PREVIEW` on zilliz v2 pages —
+an explicit `x-zilliz-availability` mark wins over the derivation, and pages
+carrying their own page-level preview badge do not materialize per-node chips.
+The floor (`AVAILABILITY_DERIVATION_FLOOR` in
+`packages/docs-tooling/src/reference/rest/refGen.js`) pins the **current
+Public Preview track and is a moving pin, not a constant rule**: 3.0.x today;
+when 3.0.x reaches GA and 3.1.x becomes the Public Preview track, the floor
+must move in the same change that updates the release-note tiers — otherwise
+3.0.x nodes keep badging Public Preview after GA. Diff the regenerated page
+payload (or run the availability suites) on every refresh PR to catch
+unintended chip appearance or disappearance, and revisit the floor at every
+GA/preview transition. (Known limitation: the floor is a hardcoded constant;
+sourcing it from version-tier metadata is the durable fix candidate.)
+
 ### Narrowed variants of shared schema components
 
 Scenario-branched bodies often reuse one component with per-branch
