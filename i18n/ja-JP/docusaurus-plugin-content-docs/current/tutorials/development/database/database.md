@@ -32,7 +32,7 @@ Serving クラスターのデータベースは、Dedicated の Serving クラ�
 
 <Admonition type="info" icon="📘" title="Notes">
 
-このページは、Serving クラスター内のデータベースを対象としています。Lake-Search でクエリするプロジェクトレベルのデータベースについては、[Lake-Search のデータベース](./on-demand-database) を参照してください。データベースモデルの比較については、[データベースの説明](./database-concept) を参照してください。
+このページは、Serving クラスター内のデータベースを対象としています。Lake-Search を使用してクエリするプロジェクトレベルのデータベースについては、[Lake-Search のデータベース](./lake-search-database) を参照してください。データベースモデルの比較については、[データベースの説明](./database-concept) を参照してください。
 
 </Admonition>
 
@@ -502,7 +502,7 @@ curl --request POST \
 
 ## データベースのプロパティを管理する\{#manage-database-properties}
 
-各データベースには独自のプロパティがあります。データベースの作成時に、[データベースの作成](./database#create-database) で説明されているとおりにプロパティを設定できます。また、既存の任意のデータベースのプロパティを変更および削除することもできます。
+各データベースには独自のプロパティがあります。データベースの作成時に、[データベースを作成する](./database#create-database) で説明されているようにプロパティを設定できます。また、既存のデータベースのプロパティを変更したり削除したりできます。
 
 Serving クラスター内のデータベースでは、次のデータベースプロパティを設定できます。
 
@@ -986,4 +986,4 @@ Zilliz Cloud は、ロールベースアクセス制御（RBAC）を使用して
 
 - [データベースの説明](./database-concept)
 
-- [Lake-Search のデータベース](./on-demand-database)
+- [Lake-Search のデータベース](./lake-search-database)

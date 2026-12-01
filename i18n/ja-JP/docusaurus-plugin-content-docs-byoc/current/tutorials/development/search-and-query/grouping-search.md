@@ -803,7 +803,7 @@ let config = ConnectConfig::new().uri("YOUR_CLUSTER_ENDPOINT").token("YOUR_CLUST
 let client = ClientV2::new(&config).await?;
 
 // Prerequisite: client is connected to the project endpoint;
-// cluster_id identifies the on-demand cluster containing product_catalog.
+// cluster_id identifies the Lake-Search cluster containing product_catalog.
 let cluster_id = "YOUR_CLUSTER_ID";
 let session = client.session(cluster_id)?;
 
@@ -929,7 +929,7 @@ curl --request POST \
 ```shell
 # Zilliz CLI
 # Prerequisite: run zilliz login and select your cluster with zilliz context set.
-# Select an on-demand cluster containing product_catalog.
+# Select a Lake-Search cluster containing product_catalog.
 zilliz vector search \
   --collection product_catalog \
   --body '{

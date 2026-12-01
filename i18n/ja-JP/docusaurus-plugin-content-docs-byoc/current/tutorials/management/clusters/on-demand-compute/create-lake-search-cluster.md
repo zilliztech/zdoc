@@ -75,7 +75,7 @@ curl --request POST \
 -d '{
     "projectId": "proj-xxxxxxxxxxxxxxxxxxx",
     "regionId": "aws-us-west-2",
-    "clusterName": "my-on-demand",
+    "clusterName": "my-lake-search",
     "cuSize": 8,
     "autoSuspend": 60,
     "description": "A cluster for vector search workloads."
@@ -100,7 +100,7 @@ curl --request POST \
     "code": 0,
     "data": {
         "clusterId": "inxx-xxxxxxxxxxxxxxx",
-        "prompt": "Successfully submitted. The on-demand cluster is being created. Use the Describe On-Demand Cluster API to check its creation progress and status. Once the cluster status is RUNNING, use your API key to access the on-demand cluster."
+        "prompt": "Successfully submitted. The Lake-Search cluster is being created. Use the Describe Lake-Search Cluster API to check its creation progress and status. Once the cluster status is RUNNING, use your API key to access the cluster."
     }
 }
 ```

@@ -520,6 +520,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/slt-sort-index-type.md",
       "translatedAt": "2026-12-01T02:07:13.781Z"
     },
+    "content/en/byoc/tutorials/development/index/scalar-index/trie-index-type.mdx": {
+      "sourceHash": "84d0c25f6916a4e1dbccd2b56d6209cd250873e80e835a7d2403f875750a7825",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/trie-index-type.mdx",
+      "translatedAt": "2026-12-01T02:15:40.798Z"
+    },
     "content/en/byoc/tutorials/development/index/vector-index/minhash-lsh.md": {
       "sourceHash": "43ec8baf62f28a872553a243939cb7e261ce18c1f439daea4caae9df0ff24033",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/vector-index/minhash-lsh.md",
@@ -771,9 +776,9 @@
       "translatedAt": "2026-11-18T12:31:16.860Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/grouping-search.md": {
-      "sourceHash": "21e3352caee92844b57ead22a7a50150d728a9c02f5f803391359d67a56fa907",
+      "sourceHash": "3422b46b127c58151a6f64832db22dbd99fd404528611e423d0f88bd3ad97e94",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/grouping-search.md",
-      "translatedAt": "2026-11-09T12:51:17.825Z"
+      "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/hybrid-search.md": {
       "sourceHash": "591a64b26982f8db45b8accd0a2abfef51fd31e06a8d3bef610ff5a4eb6aaa29",
@@ -931,14 +936,14 @@
       "translatedAt": "2026-11-30T15:01:58.359Z"
     },
     "content/en/byoc/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md": {
-      "sourceHash": "74d457c4ecb93222060c4ef203ffe48185bd883b1c137110ea27648fca1f0524",
+      "sourceHash": "eda46864c57a2f9bdc9f15b1eba9408b8cea3d1c345d15160e4796a9b38d1e3e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
-      "translatedAt": "2026-11-30T15:01:58.359Z"
+      "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/byoc/tutorials/get-started/quickstarts/quick-start-to-lake-search.md": {
-      "sourceHash": "07eabb4d239a0bcdc30dae55417d11e8af6b97b4a6ac4204a762314e0bcb86fb",
+      "sourceHash": "604a8febe18b84382304ece4564c3333db030dfd61c741e110688816696798e8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
-      "translatedAt": "2026-11-30T15:01:58.359Z"
+      "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/byoc/tutorials/get-started/quickstarts/quick-start.md": {
       "sourceHash": "c4e697f65c405124d76b6fad142403d0032ae6ec9c4e5400d01f33d918bf7ffe",
@@ -1216,9 +1221,9 @@
       "translatedAt": "2026-11-09T12:57:16.914Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md": {
-      "sourceHash": "310d1a5001067be9972451060339ad5180c473213c4b0d82b09dcce01c7e3715",
+      "sourceHash": "5f7f2f59e7a67e3fe6a0200a645a2a43bf3cd8d7d7ac9e032e7e435c2b0d15a0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-      "translatedAt": "2026-11-30T17:46:13.173Z"
+      "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md": {
       "sourceHash": "be6421f6cdf6fcd5e499a86fda989ebbe77655227b71105d3acfc9464b1722fe",
@@ -1226,9 +1231,9 @@
       "translatedAt": "2026-11-30T15:22:54.453Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md": {
-      "sourceHash": "ab3110f5c76557d7d18081abf7875f5a2415e5934b1d7f6e29d4934798df169f",
+      "sourceHash": "673a356da7242d0fe6fedd89dce895e4709583fdeaca3d0a607f3cae149cc734",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
-      "translatedAt": "2026-11-30T17:46:13.173Z"
+      "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md": {
       "sourceHash": "5578ec2cb7820746c8830b3ba09233a72495d2c872714806b4774b009b9844d3",
@@ -1434,6 +1439,11 @@
       "sourceHash": "94f2d919490f9cd3269a48f46063741c1d4c8d2c47d87ceb73488003891b41df",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/slow-logs/slow-log-reference.md",
       "translatedAt": "2026-11-18T12:31:16.860Z"
+    },
+    "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md": {
+      "sourceHash": "400884dd149b96214c822932c5b6dd3bbeb952f1d67ea84a3d19f906af760792",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
+      "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md": {
       "sourceHash": "518f417364096be9cc6a16e3359cdc08855d8fb229b26038cc5f68e3c18a2805",
@@ -1686,9 +1696,9 @@
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
     "content/en/guides/tutorials/development/collection/external-collection/create-external-collection.md": {
-      "sourceHash": "f9fae843a4f6a306ef3c9a2dee7515f07e487f7516397c4503729a140c5ba7bf",
+      "sourceHash": "cf2aa13ab8316801b6495f4418bb3384c0d8eebe9b053ec4e0396d59aa1c269e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/external-collection/create-external-collection.md",
-      "translatedAt": "2026-11-30T17:46:13.173Z"
+      "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/guides/tutorials/development/collection/external-collection/external-collection-limits.md": {
       "sourceHash": "2c16ae45e916836deb9d91b16da76202ed4950058f27991eb9f735ba06069e7b",
@@ -1751,9 +1761,9 @@
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
     "content/en/guides/tutorials/development/connect-for-lake-search.md": {
-      "sourceHash": "57f54ae17d4cdba5d086b9e1107475bcd0b4a0c52dafbe7a8fb2c4166e039c10",
+      "sourceHash": "68a3a428fc8b7ecbe72a1c3e5eff3939bf69bf2cd3505657ecc7deebed0995ab",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/connect-for-lake-search.md",
-      "translatedAt": "2026-11-30T15:52:48.484Z"
+      "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/guides/tutorials/development/connect-to-serving-cluster.md": {
       "sourceHash": "1ca9f84849876c52679caacf5b169deb868dcccfc0347a5a6a734c7bc8124c80",
@@ -1826,14 +1836,14 @@
       "translatedAt": "2026-11-09T13:42:33.325Z"
     },
     "content/en/guides/tutorials/development/database/database-concept.md": {
-      "sourceHash": "3cab113f41f02d222c05389a3d8256ccb772a78f4523924e9cce6ee7b7fe7d0a",
+      "sourceHash": "9e85b68463f19285bb0297268721f7d11ffc11d1f0c1a2f3148591d0ab4b1480",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/database/database-concept.md",
-      "translatedAt": "2026-11-30T15:52:48.484Z"
+      "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/guides/tutorials/development/database/database.md": {
-      "sourceHash": "933561bc2ee3194e6315399946eb29b078aad815c3489a856a918c235b893cfe",
+      "sourceHash": "b881894b489083a42b70b5a247c1ac9174faa0b7fb95c3dc6fabaedf4e5d14c4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/database/database.md",
-      "translatedAt": "2026-11-30T17:46:13.173Z"
+      "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/guides/tutorials/development/database/lake-search-database.md": {
       "sourceHash": "51c775b92ffcb590f72c76b5f60f46567b25c9fb52fb10e40f7be4e8d3a38685",
@@ -1849,6 +1859,26 @@
       "sourceHash": "60b6ddfde42c9cf7479594932fe617f682756a44a9794e4c50b23e8f8b1410b8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/minhash-function.md",
       "translatedAt": "2026-11-09T13:42:33.325Z"
+    },
+    "content/en/guides/tutorials/development/function/reranking-functions/boost-ranker.md": {
+      "sourceHash": "7bc716209026fea616dd6da4272cd077d56e476d0b90dddf2b8c0851d824bca5",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/boost-ranker.md",
+      "translatedAt": "2026-12-01T02:15:40.798Z"
+    },
+    "content/en/guides/tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview.md": {
+      "sourceHash": "2f3cd983aa15e62d2e2d5a9f4541f0c036762aae47276029669cf9a615faba19",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview.md",
+      "translatedAt": "2026-12-01T02:15:40.798Z"
+    },
+    "content/en/guides/tutorials/development/function/reranking-functions/decay-rankers/exponential-decay.md": {
+      "sourceHash": "37c3d63a829cc4a47b11379032a9a0f9464652f5f97ac0e2795c20560dfd90b1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/decay-rankers/exponential-decay.md",
+      "translatedAt": "2026-12-01T02:15:40.798Z"
+    },
+    "content/en/guides/tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay.md": {
+      "sourceHash": "3549a1c71ea72f2c037271371d6cae8d3fb74b271e6e90bb29b0c5aa3da38b47",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay.md",
+      "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking.md": {
       "sourceHash": "796e7309cf14b77839f9e04422f41be391f624ecac2d762a47ff617e9d1847a6",

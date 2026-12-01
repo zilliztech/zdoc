@@ -67,7 +67,7 @@ curl --request GET \
                 "createdBy": "john.doe@zilliz.com",
                 "createTime": "2024-04-21T10:15:15Z",
                 "autoSuspend": 60,
-                "description": "An on-demand cluster for vector search workloads."
+                "description": "A Lake-Search cluster for vector search workloads."
             },
             {
                 "projectId": "proj-xxxxxxxxxxxxxxx",
@@ -81,7 +81,7 @@ curl --request GET \
                 "createdBy": "john.doe@zilliz.com",
                 "createTime": "2024-04-21T10:15:16Z",
                 "autoSuspend": 60,
-                "description": "An on-demand cluster for vector search workloads."
+                "description": "A Lake-Search cluster for vector search workloads."
             }
         ]
     }
@@ -240,7 +240,7 @@ Lake-Search は、リクエストのアクティビティに基づいて自動�
 
     1. **Description** に新しい説明を入力し、**Save** をクリックします。
 
-        ![Edit On-demand クラスター ダイアログの Description と Save。](https://zdoc-images.s3.us-west-2.amazonaws.com/description-and-save-in-the-edit-on-demand-cluster-dialog.png "Edit On-demand Cluster ダイアログの Description と Save。")
+        ![Description and Save in the Edit On-demand クラスター dialog.](https://zdoc-images.s3.us-west-2.amazonaws.com/description-and-save-in-the-edit-on-demand-cluster-dialog.png "Description and Save in the Edit On-demand Cluster dialog.")
 
     </Procedures>
 
@@ -341,7 +341,7 @@ curl --request POST \
     "projectId": "proj-xxxxxxxxxxxxxxxxxxx",
     "regionId": "aws-us-west-2",
     "cuSize": 8,
-    "clusterName": "my-on-demand-cluster",
+    "clusterName": "my-lake-search-cluster",
     "autoSuspend": "5m",
     "keepWarm": {
       "enabled": true,
@@ -387,7 +387,7 @@ curl --request GET \
   "code": 0,
   "data": {
     "clusterId": "inxx-xxxxxxxxxxxxxxx",
-    "clusterName": "my-on-demand-cluster",
+    "clusterName": "my-lake-search-cluster",
     "status": "RUNNING",
     "autoSuspend": 300,
     "keepWarmActive": true,
@@ -603,3 +603,4 @@ curl --request DELETE \
 - Lake-Search クラスターを作成するには、[Lake-Search を作成する](./create-lake-search-cluster) を参照してください。
 
 - プロジェクトエンドポイント経由で接続するには、[Lake-Search の Search 用の接続](./connect-for-lake-search) を参照してください。
+
