@@ -1,6 +1,6 @@
 # guides Canonical Link Audit
 
-Generated: 2026-12-01T03:07:19.692Z
+Generated: 2026-12-01T12:58:46.623Z
 Target: (not specified)
 Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 
@@ -9,9 +9,9 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Canonical records: 417
 - Scanned canonical sources: 331
 - Skipped non-canonical sources: 89
-- Internal Feishu references: 1918
-- Valid references: 1893
-- Broken references: 25
+- Internal Feishu references: 1932
+- Valid references: 1895
+- Broken references: 37
 
 ## Release Notes (Dec 11, 2023)
 - Source file: `A5lpwIZcZiTLqakdt6rcCmPcnEe.json`
@@ -75,6 +75,54 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | exact | 100 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | exact title; query: Access Control Explained |
 | 2 | strong | 86 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | substring title; query: Access Control Explained |
 
+## Terraform Provider
+- Source file: `BX6iwjUzLi7udfksJoxc7jK1nsW.json`
+- Source token: `BX6iwjUzLi7udfksJoxc7jK1nsW`
+- Source slug: `terraform-provider`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/BX6iwjUzLi7udfksJoxc7jK1nsW)
+- Broken references: 3
+
+### 1. [Create a service account](https://zilliverse.feishu.cn/wiki/BX6iwjUzLi7udfksJoxc7jK1nsW#doxcnR0nMhwdQDefbFMl7mFZtAg)
+- Type: `href_link`
+- Block: `doxcnR0nMhwdQDefbFMl7mFZtAg`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/BX6iwjUzLi7udfksJoxc7jK1nsW#doxcnR0nMhwdQDefbFMl7mFZtAg)
+- JSON path: `$.blocks.items[18].ordered.elements[0].text_run.text_element_style.link`
+- Current token: `UxGmwzyqLiJhkRkSFHNcv0HBnOc`
+- Current URL: https://zilliverse.feishu.cn/wiki/UxGmwzyqLiJhkRkSFHNcv0HBnOc
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/OfUIwNWVuimZgFk3gBVc61GnnKW.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | strong | 86 | Count Entities | `count-entities` | `recvlPtSQmCgeP` | [open](https://zilliverse.feishu.cn/wiki/OfUIwNWVuimZgFk3gBVc61GnnKW) | substring label; query: Create a service account |
+| 2 | possible | 62 | Create a Cross-Account Service Account | `create-cross-account-sa` | `recvlPlR3CmUaN` | [open](https://zilliverse.feishu.cn/wiki/GeaswUCLVi04xQkLl4vc7cbdnVh) | word overlap title; query: Create a service account |
+| 3 | possible | 62 | Create GKE Service Account | `create-gke-service-account` | `recvlPlPupwziJ` | [open](https://zilliverse.feishu.cn/wiki/JkXDwmB2QijMfvkLoWEclz9Nnbe) | similar title; query: Create a service account |
+| 4 | weak | 51 | Create Cloud Storage Bucket and Service Account | `create-bucket-and-service-account` | `recvlPlNC0A1sL` | [open](https://zilliverse.feishu.cn/wiki/RymGwWsFMi3VV1kXGmHckc2WnKc) | similar slug; query: Create a service account |
+| 5 | weak | 47 | Create Your Account | `register-with-zilliz-cloud` | `recvlPmobt0mM2` | [open](https://zilliverse.feishu.cn/wiki/B3JxwyvmHiI8CZkUFp4cvRp9nrh?from=from_copylink) | similar title; query: Create a service account |
+
+### 2. [Create an API key](https://zilliverse.feishu.cn/wiki/BX6iwjUzLi7udfksJoxc7jK1nsW#doxcnuYXZvZjulOQOkkwgUwbXbh)
+- Type: `href_link`
+- Block: `doxcnuYXZvZjulOQOkkwgUwbXbh`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/BX6iwjUzLi7udfksJoxc7jK1nsW#doxcnuYXZvZjulOQOkkwgUwbXbh)
+- JSON path: `$.blocks.items[19].ordered.elements[0].text_run.text_element_style.link`
+- Current token: `BUzzwfdtgi026ykbQarcLD0CnrY`
+- Current URL: https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY
+- Recommended action: Choose a canonical Base-listed replacement, then update the Feishu source manually.
+
+- No candidate above threshold.
+
+### 3. [API Keys](https://zilliverse.feishu.cn/wiki/BX6iwjUzLi7udfksJoxc7jK1nsW#doxcnE0ZpDELddusJbHIHkDYGJd)
+- Type: `href_link`
+- Block: `doxcnE0ZpDELddusJbHIHkDYGJd`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/BX6iwjUzLi7udfksJoxc7jK1nsW#doxcnE0ZpDELddusJbHIHkDYGJd)
+- JSON path: `$.blocks.items[22].text.elements[1].text_run.text_element_style.link`
+- Current token: `BUzzwfdtgi026ykbQarcLD0CnrY`
+- Current URL: https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | API Keys | `manage-api-keys` | `recvlVZpunuWrG` | [open](https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze) | exact title; query: API Keys |
+
 ## Release Notes (June 11, 2023)
 - Source file: `BcXMwUYQ3iD7mEkWKFhcU5PUnB5.json`
 - Source token: `BcXMwUYQ3iD7mEkWKFhcU5PUnB5`
@@ -95,6 +143,40 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | exact | 100 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | exact title; query: Access Control Explained |
 | 2 | strong | 86 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | substring title; query: Access Control Explained |
+
+## Identity Management Overview
+- Source file: `Eez3wXKnPii2DekIQ76c9jbtnWd.json`
+- Source token: `Eez3wXKnPii2DekIQ76c9jbtnWd`
+- Source slug: `identity-management-overview`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/Eez3wXKnPii2DekIQ76c9jbtnWd)
+- Broken references: 2
+
+### 1. [Manage Service Accounts](https://zilliverse.feishu.cn/wiki/Eez3wXKnPii2DekIQ76c9jbtnWd#PXIedypeYow0PPx1hlIcqm9Yn3b)
+- Type: `mention_doc`
+- Block: `PXIedypeYow0PPx1hlIcqm9Yn3b`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/Eez3wXKnPii2DekIQ76c9jbtnWd#PXIedypeYow0PPx1hlIcqm9Yn3b)
+- JSON path: `$.blocks.items[132].text.elements[1].mention_doc`
+- Current token: `UxGmwzyqLiJhkRkSFHNcv0HBnOc`
+- Current URL: https://zilliverse.feishu.cn/wiki/UxGmwzyqLiJhkRkSFHNcv0HBnOc
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "Count Entities" (https://zilliverse.feishu.cn/wiki/OfUIwNWVuimZgFk3gBVc61GnnKW).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | strong | 86 | Count Entities | `count-entities` | `recvlPtSQmCgeP` | [open](https://zilliverse.feishu.cn/wiki/OfUIwNWVuimZgFk3gBVc61GnnKW) | substring label; query: Manage Service Accounts |
+| 2 | weak | 48 | Create GKE Service Account | `create-gke-service-account` | `recvlPlPupwziJ` | [open](https://zilliverse.feishu.cn/wiki/JkXDwmB2QijMfvkLoWEclz9Nnbe) | similar title; query: Manage Service Accounts |
+
+### 2. [API Keys](https://zilliverse.feishu.cn/wiki/Eez3wXKnPii2DekIQ76c9jbtnWd#PXIedypeYow0PPx1hlIcqm9Yn3b)
+- Type: `mention_doc`
+- Block: `PXIedypeYow0PPx1hlIcqm9Yn3b`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/Eez3wXKnPii2DekIQ76c9jbtnWd#PXIedypeYow0PPx1hlIcqm9Yn3b)
+- JSON path: `$.blocks.items[132].text.elements[3].mention_doc`
+- Current token: `BUzzwfdtgi026ykbQarcLD0CnrY`
+- Current URL: https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "API Keys" (https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | API Keys | `manage-api-keys` | `recvlVZpunuWrG` | [open](https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze) | exact title; query: API Keys |
 
 ## Set up Cluster IP Allowlist
 - Source file: `FnS1wY0iuia4qgkMycVclZyHnOf.json`
@@ -357,6 +439,68 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | exact | 100 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | exact title; query: access control |
 | 2 | strong | 86 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | substring title; query: access control |
 
+## Access Control Explained
+- Source file: `NmFBwTRj9iFuC8kXno6cqRbmnfh.json`
+- Source token: `NmFBwTRj9iFuC8kXno6cqRbmnfh`
+- Source slug: `access-control-overview`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh)
+- Broken references: 4
+
+### 1. [Manage Service Accounts](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh#IjWrdF0HVoh757xWsltcwuO6nqd)
+- Type: `mention_doc`
+- Block: `IjWrdF0HVoh757xWsltcwuO6nqd`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh#IjWrdF0HVoh757xWsltcwuO6nqd)
+- JSON path: `$.blocks.items[19].text.elements[1].mention_doc`
+- Current token: `UxGmwzyqLiJhkRkSFHNcv0HBnOc`
+- Current URL: https://zilliverse.feishu.cn/wiki/UxGmwzyqLiJhkRkSFHNcv0HBnOc
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "Count Entities" (https://zilliverse.feishu.cn/wiki/OfUIwNWVuimZgFk3gBVc61GnnKW).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | strong | 86 | Count Entities | `count-entities` | `recvlPtSQmCgeP` | [open](https://zilliverse.feishu.cn/wiki/OfUIwNWVuimZgFk3gBVc61GnnKW) | substring label; query: Manage Service Accounts |
+| 2 | weak | 48 | Create GKE Service Account | `create-gke-service-account` | `recvlPlPupwziJ` | [open](https://zilliverse.feishu.cn/wiki/JkXDwmB2QijMfvkLoWEclz9Nnbe) | similar title; query: Manage Service Accounts |
+
+### 2. [API Keys](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh#IjWrdF0HVoh757xWsltcwuO6nqd)
+- Type: `mention_doc`
+- Block: `IjWrdF0HVoh757xWsltcwuO6nqd`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh#IjWrdF0HVoh757xWsltcwuO6nqd)
+- JSON path: `$.blocks.items[19].text.elements[3].mention_doc`
+- Current token: `BUzzwfdtgi026ykbQarcLD0CnrY`
+- Current URL: https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "API Keys" (https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | API Keys | `manage-api-keys` | `recvlVZpunuWrG` | [open](https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze) | exact title; query: API Keys |
+
+### 3. [Manage Service Accounts](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh#VxO2dcYN6oKAebxHMVjcbZ7Gn3c)
+- Type: `mention_doc`
+- Block: `VxO2dcYN6oKAebxHMVjcbZ7Gn3c`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh#VxO2dcYN6oKAebxHMVjcbZ7Gn3c)
+- JSON path: `$.blocks.items[26].ordered.elements[4].mention_doc`
+- Current token: `UxGmwzyqLiJhkRkSFHNcv0HBnOc`
+- Current URL: https://zilliverse.feishu.cn/wiki/UxGmwzyqLiJhkRkSFHNcv0HBnOc
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "Count Entities" (https://zilliverse.feishu.cn/wiki/OfUIwNWVuimZgFk3gBVc61GnnKW).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | strong | 86 | Count Entities | `count-entities` | `recvlPtSQmCgeP` | [open](https://zilliverse.feishu.cn/wiki/OfUIwNWVuimZgFk3gBVc61GnnKW) | substring label; query: Manage Service Accounts |
+| 2 | weak | 48 | Create GKE Service Account | `create-gke-service-account` | `recvlPlPupwziJ` | [open](https://zilliverse.feishu.cn/wiki/JkXDwmB2QijMfvkLoWEclz9Nnbe) | similar title; query: Manage Service Accounts |
+
+### 4. [Manage Service Accounts](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh#Be7ddMtIaopKJOxlJBzcCdWbn9g)
+- Type: `mention_doc`
+- Block: `Be7ddMtIaopKJOxlJBzcCdWbn9g`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh#Be7ddMtIaopKJOxlJBzcCdWbn9g)
+- JSON path: `$.blocks.items[56].text.elements[1].mention_doc`
+- Current token: `UxGmwzyqLiJhkRkSFHNcv0HBnOc`
+- Current URL: https://zilliverse.feishu.cn/wiki/UxGmwzyqLiJhkRkSFHNcv0HBnOc
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "Count Entities" (https://zilliverse.feishu.cn/wiki/OfUIwNWVuimZgFk3gBVc61GnnKW).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | strong | 86 | Count Entities | `count-entities` | `recvlPtSQmCgeP` | [open](https://zilliverse.feishu.cn/wiki/OfUIwNWVuimZgFk3gBVc61GnnKW) | substring label; query: Manage Service Accounts |
+| 2 | weak | 48 | Create GKE Service Account | `create-gke-service-account` | `recvlPlPupwziJ` | [open](https://zilliverse.feishu.cn/wiki/JkXDwmB2QijMfvkLoWEclz9Nnbe) | similar title; query: Manage Service Accounts |
+
 ## Migrate to a New Embedding Model
 - Source file: `QTdywCXmKi0q10kWnencBLQinuc.json`
 - Source token: `QTdywCXmKi0q10kWnencBLQinuc`
@@ -459,12 +603,35 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 2 | possible | 62 | Connect to Global Cluster | `connect-to-global-cluster` | `recvlVU8oclC54` | [open](https://zilliverse.feishu.cn/wiki/DknbwaLS3iAAiUk9ifPc1Vmvnze) | word overlap title; query: Connect to Cluster |
 | 3 | possible | 62 | Connect to Serving Clusters | `connect-to-serving-cluster` | `recvlPnjpHEiSf` | [open](https://zilliverse.feishu.cn/wiki/SFPlwOh8cigh8wkm9xLcXHlfnVh) | word overlap slug; query: Connect to Cluster |
 
+## Manage Platform Users
+- Source file: `XvTLwH1TEiEHdJksnyIcMCixnic.json`
+- Source token: `XvTLwH1TEiEHdJksnyIcMCixnic`
+- Source slug: `manage-platform-users`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/XvTLwH1TEiEHdJksnyIcMCixnic)
+- Broken references: 1
+
+### 1. [service account](https://zilliverse.feishu.cn/wiki/XvTLwH1TEiEHdJksnyIcMCixnic#doxcnQFBKqP5yucPip0UbxhEkWe)
+- Type: `href_link`
+- Block: `doxcnQFBKqP5yucPip0UbxhEkWe`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/XvTLwH1TEiEHdJksnyIcMCixnic#doxcnQFBKqP5yucPip0UbxhEkWe)
+- JSON path: `$.blocks.items[85].text.elements[1].text_run.text_element_style.link`
+- Current token: `UxGmwzyqLiJhkRkSFHNcv0HBnOc`
+- Current URL: https://zilliverse.feishu.cn/wiki/UxGmwzyqLiJhkRkSFHNcv0HBnOc
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/GeaswUCLVi04xQkLl4vc7cbdnVh.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | strong | 86 | Create a Cross-Account Service Account | `create-cross-account-sa` | `recvlPlR3CmUaN` | [open](https://zilliverse.feishu.cn/wiki/GeaswUCLVi04xQkLl4vc7cbdnVh) | substring title; query: service account |
+| 2 | strong | 86 | Create Cloud Storage Bucket and Service Account | `create-bucket-and-service-account` | `recvlPlNC0A1sL` | [open](https://zilliverse.feishu.cn/wiki/RymGwWsFMi3VV1kXGmHckc2WnKc) | substring title; query: service account |
+| 3 | strong | 86 | Create GKE Service Account | `create-gke-service-account` | `recvlPlPupwziJ` | [open](https://zilliverse.feishu.cn/wiki/JkXDwmB2QijMfvkLoWEclz9Nnbe) | substring title; query: service account |
+| 4 | strong | 86 | Count Entities | `count-entities` | `recvlPtSQmCgeP` | [open](https://zilliverse.feishu.cn/wiki/OfUIwNWVuimZgFk3gBVc61GnnKW) | substring label; query: service account |
+
 ## Connect to Clusters
 - Source file: `ZWwJwKjeDi7SJGkzUQ0c7XfBnqh.json`
 - Source token: `ZWwJwKjeDi7SJGkzUQ0c7XfBnqh`
 - Source slug: `connect-to-clusters`
 - Source doc: [open](https://zilliverse.feishu.cn/wiki/ZWwJwKjeDi7SJGkzUQ0c7XfBnqh)
-- Broken references: 1
+- Broken references: 3
 
 ### 1. [Register with Zilliz Cloud](https://zilliverse.feishu.cn/wiki/ZWwJwKjeDi7SJGkzUQ0c7XfBnqh#YRdodS7nyoXSv2xu2Z7c4sngnzc)
 - Type: `mention_doc`
@@ -478,3 +645,32 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | exact | 100 | Create Your Account | `register-with-zilliz-cloud` | `recvlPmobt0mM2` | [open](https://zilliverse.feishu.cn/wiki/B3JxwyvmHiI8CZkUFp4cvRp9nrh?from=from_copylink) | exact slug; query: Register with Zilliz Cloud |
+
+### 2. [service account](https://zilliverse.feishu.cn/wiki/ZWwJwKjeDi7SJGkzUQ0c7XfBnqh#doxcnaORM4QbacKiWkuD3UmR3je)
+- Type: `href_link`
+- Block: `doxcnaORM4QbacKiWkuD3UmR3je`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/ZWwJwKjeDi7SJGkzUQ0c7XfBnqh#doxcnaORM4QbacKiWkuD3UmR3je)
+- JSON path: `$.blocks.items[37].text.elements[1].text_run.text_element_style.link`
+- Current token: `UxGmwzyqLiJhkRkSFHNcv0HBnOc`
+- Current URL: https://zilliverse.feishu.cn/wiki/UxGmwzyqLiJhkRkSFHNcv0HBnOc
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/GeaswUCLVi04xQkLl4vc7cbdnVh.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | strong | 86 | Create a Cross-Account Service Account | `create-cross-account-sa` | `recvlPlR3CmUaN` | [open](https://zilliverse.feishu.cn/wiki/GeaswUCLVi04xQkLl4vc7cbdnVh) | substring title; query: service account |
+| 2 | strong | 86 | Create Cloud Storage Bucket and Service Account | `create-bucket-and-service-account` | `recvlPlNC0A1sL` | [open](https://zilliverse.feishu.cn/wiki/RymGwWsFMi3VV1kXGmHckc2WnKc) | substring title; query: service account |
+| 3 | strong | 86 | Create GKE Service Account | `create-gke-service-account` | `recvlPlPupwziJ` | [open](https://zilliverse.feishu.cn/wiki/JkXDwmB2QijMfvkLoWEclz9Nnbe) | substring title; query: service account |
+| 4 | strong | 86 | Count Entities | `count-entities` | `recvlPtSQmCgeP` | [open](https://zilliverse.feishu.cn/wiki/OfUIwNWVuimZgFk3gBVc61GnnKW) | substring label; query: service account |
+
+### 3. [API Keys](https://zilliverse.feishu.cn/wiki/ZWwJwKjeDi7SJGkzUQ0c7XfBnqh#doxcnaORM4QbacKiWkuD3UmR3je)
+- Type: `href_link`
+- Block: `doxcnaORM4QbacKiWkuD3UmR3je`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/ZWwJwKjeDi7SJGkzUQ0c7XfBnqh#doxcnaORM4QbacKiWkuD3UmR3je)
+- JSON path: `$.blocks.items[37].text.elements[3].text_run.text_element_style.link`
+- Current token: `BUzzwfdtgi026ykbQarcLD0CnrY`
+- Current URL: https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | API Keys | `manage-api-keys` | `recvlVZpunuWrG` | [open](https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze) | exact title; query: API Keys |

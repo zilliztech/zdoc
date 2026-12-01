@@ -35,11 +35,14 @@ Zilliz Cloud offers a managed Milvus vector database as a service. Six SDK optio
 
 The following table lists the compatible SDK versions of each Milvus version.
 
-| **Milvus Version** | **Python SDK** | **Node.js SDK** | **Java SDK** | **Go SDK** | **C++** | **Rust SDK** |
-| --- | --- | --- | --- | --- | --- | --- |
-| `3.0.x` | `3.0.3` | `3.0.6` | `3.0.12` | `3.0.0` | `3.0.4` | `3.0.3` |
-| `2.6.x` | `2.6.17` | `2.6.17` | `2.6.24` | `2.6.5` | `2.6.6` | `2.6.1` |
-| `2.5.x` | `2.5.18` | `2.5.13` | `2.5.15` | `2.5.6` | -- | -- |
+| **SDK** | **Milvus 3.0.x** | **Milvus 2.6.x** | **Milvus 2.5.x** |
+| --- | --- | --- | --- |
+| **Python SDK** | `3.0.3` | `2.6.17` | `2.5.18` |
+| **Node.js SDK** | `3.0.6` | `2.6.17` | `2.5.13` |
+| **Java SDK** | `3.0.12` | `2.6.24` | `2.5.15` |
+| **Go SDK** | `3.0.0` | `2.6.5` | `2.5.6` |
+| **C++ SDK** | `3.0.4` | `2.6.6` | -- |
+| **Rust SDK** | `3.0.3` | `2.6.1` | -- |
 
 ## Install PyMilvus: Python SDK\{#install-pymilvus-python-sdk}
 

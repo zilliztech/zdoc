@@ -57,7 +57,17 @@ The role mapping tables use the following values:
 | `Read, Write` | The role can read and write data for the resource. |
 | `-` | The role does not include privileges for the resource. |
 
+<NextChannel action="exclude">
+
 For project roles, privileges apply only within the assigned project. A Project Admin in one project does not automatically become a Project Admin in another project.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+Project role assignments apply only to the selected project, including when the assignee is a service account. An organization service account can be assigned roles in selected projects. A project service account is limited to the project where it was created.
+
+</NextChannel>
 
 ## Predefined roles covered\{#predefined-roles-covered}
 
@@ -70,17 +80,30 @@ This reference covers the following built-in roles:
 
 ## RBAC resources\{#rbac-resources}
 
+<NextChannel action="exclude">
+
 IAM resources control identities, credentials, and roles used by the Zilliz Cloud platform.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+IAM resources control the identities, credentials, and roles used by the Zilliz Cloud platform. These include users, groups, service accounts, API keys, and role assignments.
+
+</NextChannel>
 
 | Resource | Display category | Available privileges | Object-level grant | Org Owner | Billing Admin | Public | Project Admin | Data Admin | Data Operator | Data Viewer |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `org_member` | Identity | view, create, modify, delete | No | `*` | `view` | `-` | `-` | `-` | `-` | `-` |
 | `project_member` | Identity | view, create, modify, delete | No | `-` | `-` | `-` | `*` | `-` | `-` | `-` |
 | `group` | Identity | view, create, modify, delete | No | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
-| `custom_api_key` | Credential | view, create, modify, delete | No | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
+| <NextChannel action="exclude">`custom_api_key`</NextChannel> | <NextChannel action="exclude">Credential</NextChannel> | <NextChannel action="exclude">view, create, modify, delete</NextChannel> | <NextChannel action="exclude">No</NextChannel> | <NextChannel action="exclude">`*`</NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> |
+| <NextChannel action="include">`service_account`<br/></NextChannel> | <NextChannel action="include">Credential<br/></NextChannel> | <NextChannel action="include">view, create, modify, delete<br/></NextChannel> | <NextChannel action="include">No<br/></NextChannel> | <NextChannel action="include">`*`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> |
 | `org_role` | Role | view, grant | No | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
 | `project_role` | Role | view, grant | No | `*` across all projects | `-` | `-` | `*` in the assigned project | `view` in the assigned project | `view` in the assigned project | `view` in the assigned project |
 | `project_custom_role` | Role | view, create, modify, delete, grant | No | `*` | `-` | `-` | `*` | `-` | `-` | `-` |
+
+<NextChannel action="exclude">
 
 <Admonition type="info" title="Notes">
 
@@ -91,6 +114,26 @@ IAM resources control identities, credentials, and roles used by the Zilliz Clou
 - Custom API keys are managed at the organization level.
 
 </Admonition>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Admonition type="info" title="Notes">
+
+- Personal API keys are associated with individual users and use their access permissions. Each user can reset their own personal API key.
+
+- A service account is an identity that can be assigned organization and project roles. Its API keys authenticate requests as that service account and use its permissions. All valid API keys under the same service account share those permissions.
+
+- Permissions to manage service accounts, manage their API keys, and assign roles are separate. Permission to manage API keys does not automatically grant permission to assign roles.
+
+- Project role assignments are project-scoped. A Project Admin can manage project roles only within the project where the role is assigned.
+
+- An organization service account can be assigned roles in selected projects. A project service account is limited to the project where it was created.
+
+</Admonition>
+
+</NextChannel>
 
 ## Organization resources\{#organization-resources}
 
@@ -105,7 +148,17 @@ Organization resources control organization-wide settings and capabilities.
 | Project | Project provisioning | create | No | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
 | All project | Organization-wide project visibility | view | No | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
 
+<NextChannel action="exclude">
+
 Organization resources are not project-scoped. Grant these privileges only to users or groups that need organization-wide administration.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+Organization resources are not project-scoped. Grant these privileges only to users, groups, or service accounts that need the corresponding organization-level access.
+
+</NextChannel>
 
 ## Project resources\{#project-resources}
 
@@ -124,6 +177,7 @@ Project resources control project lifecycle, project capabilities, resource prov
 | Security | Project security configuration | view, manage | No | `-` | `-` | `-` | `*` | `view` | `view` | `view` |
 | Backup | Project backup configuration and backup access | view, manage | No | `-` | `-` | `-` | `*` | `view` | `view` | `view` |
 | Observability | Project monitoring, metrics, and observability access | view, manage | No | `-` | `-` | `-` | `*` | `*` | `view` | `view` |
+| <NextChannel action="include">Service account</NextChannel> | <NextChannel action="include">Project service account and API key access.</NextChannel> | <NextChannel action="include">view, manage<br/></NextChannel> | <NextChannel action="include">No<br/></NextChannel> | <NextChannel action="include">`*`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`*`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> |
 
 ### Resource provisioning\{#resource-provisioning}
 

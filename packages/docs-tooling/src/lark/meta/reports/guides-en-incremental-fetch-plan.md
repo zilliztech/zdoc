@@ -1,15 +1,15 @@
 # guides Incremental Fetch Plan
 
-Generated: 2026-12-01T00:26:01.858Z
+Generated: 2026-12-01T02:48:34.300Z
 Mode: incremental
 Build env: uat
 Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
-Previous snapshot: 2026-12-01T00:26:01.858Z
+Previous snapshot: 2026-12-01T02:48:34.300Z
 
 ## Summary
 
-- Changed docs: 95 (0 with Feishu tokens)
-- Expanded docs: 57
+- Changed docs: 107 (12 with Feishu tokens)
+- Expanded docs: 134
 - Removed docs: 0
 - Warnings: 0
 
@@ -43,6 +43,7 @@ Previous snapshot: 2026-12-01T00:26:01.858Z
 - View Collections (shared:recvlPs8qTFnJf): shared inputs changed
 - Modify Collection (shared:recvlPs9FBazpP): shared inputs changed
 - Set Collection TTL (shared:recvlPsbs7JQy4): shared inputs changed
+- Use Large TopK (RH6MwFlaCig6LRkR6Qec206OnUc): wiki node revision changed
 - Load & Release (shared:recvlPsgF6xRb2): shared inputs changed
 - Manage Partitions (shared:recvlPsisxHlZC): shared inputs changed
 - Manage Aliases (shared:recvlPsksPcET1): shared inputs changed
@@ -109,67 +110,155 @@ Previous snapshot: 2026-12-01T00:26:01.858Z
 - Remove Punct (shared:recvlPvJP0pbh9): shared inputs changed
 - Regex (shared:recvlPvLU6eZIJ): shared inputs changed
 - Snapshots (shared:recvlPnHgnRg7i): shared inputs changed
+- Connect to Clusters (ZWwJwKjeDi7SJGkzUQ0c7XfBnqh): wiki node revision changed
+- Lake-Search Metrics Reference (Yvpwwtoywix0B6k3phVc5pQ0nSf): wiki node revision changed
+- Identity Management Overview (Eez3wXKnPii2DekIQ76c9jbtnWd): wiki node revision changed
+- Manage Platform Users (XvTLwH1TEiEHdJksnyIcMCixnic): wiki node revision changed
+- Access Control Explained (NmFBwTRj9iFuC8kXno6cqRbmnfh): wiki node revision changed
+- Manage Platform Roles (MyKpwdBxUizDsukJm5Kc8orenbT): wiki node revision changed
+- Platform Resource Privilege  (GsofwhPKqi0Bfkkk7YqcRzndnah): wiki node revision changed
+- Zilliz Cloud Limits (PuxkwMWvbiHxvTkHsVkcMZP9n5f): wiki node revision changed
+- Install SDKs (J274wT61xiEM4fkYeL8cMb4Pnbd): wiki node revision changed
+- Access Control (QxYZwB4SKiLz5HkDE9LcISZsnCf): wiki node revision changed
+- Terraform Provider (BX6iwjUzLi7udfksJoxc7jK1nsW): wiki node revision changed
 - Implement Multi-tenancy (shared:recvm2lliV1DA6): shared inputs changed
 
 ## Expanded Tokens
 
+- A3YdwRQwoiDLfkkPbwOcEOr3nLe: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
 - A4jhweVMMigHOpkwDlLcKo0SnFe: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
+- AAqUwQW3qia3akkjfDNc0kwanlh: outgoing reference from J274wT61xiEM4fkYeL8cMb4Pnbd
 - AIb1wNAE3iiKVSk8MHAcVA4QnJb: incoming reference to LBbUwOGcwi1UMak3eE2cM1gvnUe
+- ARpTwYXlIi7ZLtkEHx5ciUK6nuc: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
+- Ah0DwMIWsilLa4kVbYocJGCMnlh: outgoing reference from ZWwJwKjeDi7SJGkzUQ0c7XfBnqh
 - B7SFwbn76iUM06kkYzBcffE8nYf: incoming reference to DtLVw8EUyi6MqMkXh3Cc3rfZnic
 - BClgwKlHaiushBkPPssclTkYnef: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
 - BJCjwpj8JizP0nkI11uci1pPndh: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
+- BRsZwqOUTiBbrPk9b5WcvFgTnze: outgoing reference from Eez3wXKnPii2DekIQ76c9jbtnWd
+- BTrNwoEfYii1e9kf0BScWDpcnA2: incoming reference to J274wT61xiEM4fkYeL8cMb4Pnbd
+- BX6iwjUzLi7udfksJoxc7jK1nsW: wiki node revision changed
 - BYtDwHuOXiG7imkyIjHcWa6fnlb: incoming reference to NTwawtvYdiXTkukbss7ccw2RnXc
 - BcXMwUYQ3iD7mEkWKFhcU5PUnB5: incoming reference to Neq4wR0EdiXokRkhXwbcMPfanCd
 - BnYLwepruiGNpwkJfBHcdrrOnOh: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
+- C94rw7r38ij0eCkvQKBcEFJ1n0e: incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW
 - CK0ewQWC2iz6lakP0kscqogbnGh: incoming reference to WMh8w3tbKiBhukk3ICMc4ctznEg
-- CmR5wFcybi3iMokOJBxcXDQcntg: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
+- CUuywySLVil4MKkmYZecUl9snLg: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
+- CWT2wh5YriZfPZkGlgCcWxVnnAf: outgoing reference from NmFBwTRj9iFuC8kXno6cqRbmnfh
+- CmR5wFcybi3iMokOJBxcXDQcntg: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
+- D1E4wLr5xiuHoFkJgblcHZ1FnLb: incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW
+- DAk8w3GCJiuUTTkms6IcMtnAnMf: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
+- DbPIw4jLOiEabCk5uptc6EZ1nbf: incoming reference to Yvpwwtoywix0B6k3phVc5pQ0nSf
 - Dj2NwrlqTiYlmDkwfAbcJNWSntd: incoming reference to QZYhwcQhWigYTVkLnHeczkwYnZb
+- DknbwaLS3iAAiUk9ifPc1Vmvnze: incoming reference to J274wT61xiEM4fkYeL8cMb4Pnbd
+- DsqzwjegpiYSdtk1k75c1zXsnZc: incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW
 - EA2twSf5oiERMDkriKScU9GInc4: incoming reference to ARalwpaVDiCwDZkoSHtcPNgXnRg
 - EAwdw2ZbtiBKttk66FTctUebn7f: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
+- EO58wVRLpiTBXQkceRjccN28nrh: outgoing reference from ZWwJwKjeDi7SJGkzUQ0c7XfBnqh
 - EOxmwUDxMiy2cpkOfIsc1dYzn4c: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
-- EV41wG08BiOWW8kbo9xcTGoPnKd: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
+- ESVGwTkn8iLfUakSSrkc5dWJnye: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
+- EV41wG08BiOWW8kbo9xcTGoPnKd: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
+- Eez3wXKnPii2DekIQ76c9jbtnWd: wiki node revision changed
+- Er7Yw6Qnuiy8CBkDkH3cetOHnDf: outgoing reference from NmFBwTRj9iFuC8kXno6cqRbmnfh
+- Fd8EwsD0JiIt98kmps4c5wGlnrh: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
 - Fighwx5zFiwaoIkV4q5cAJ1enDg: incoming reference to JWZGw89MBiUDBNkhtGfcyyUcnsd
+- FnS1wY0iuia4qgkMycVclZyHnOf: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
+- G6xpwyghRitwbqkwl86cpb3Gn2g: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
 - GBynwwkyBihIHukvJXfc76dMnth: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
+- GOCJwJktXizGTXkRfCEc9GGLnsb: outgoing reference from PuxkwMWvbiHxvTkHsVkcMZP9n5f
 - GanXwLnJkiymKVkNPhecdi9MnGf: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
+- GeaswUCLVi04xQkLl4vc7cbdnVh: incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW
+- Ghq9wEiOOivgeIkmj2HcHC9onXe: incoming reference to NmFBwTRj9iFuC8kXno6cqRbmnfh
+- GsofwhPKqi0Bfkkk7YqcRzndnah: wiki node revision changed
 - H2GHwE8umiuP6WkwjxPcQOfGn0e: incoming reference to DjROwgK6ziCf7Rkoji6ccyEUnsg
 - H8MVwnjdgihp0hkRHHKcjBe9n5e: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
-- HHXewT7wTiM1zqkySjHcMNX5n9b: incoming reference to XC1ow3jGBi7hVvkINtBcXhQ6n8g
+- HDmKwGeGLi2P67kGdNXcigXDn3e: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
+- HHXewT7wTiM1zqkySjHcMNX5n9b: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
+- I2CHwfDHKilTMukoZ13cR2M4nzb: outgoing reference from NmFBwTRj9iFuC8kXno6cqRbmnfh
+- I5qmw4fxDiBxBQksrNwcLHQpnTc: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
+- IJBcwPCeGirLRGkVt1Vc580ynff: incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW
 - IO4fwm5fJiroaoktKeIcbdkDnRb: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
 - IrQ2wm2oaiAWl4kqQhkc303Rnlg: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
 - IxO5wZ1meiYrTckUPkQca9JOnbS: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
+- J274wT61xiEM4fkYeL8cMb4Pnbd: wiki node revision changed
+- JIZEwUFZJilFtVkhlS8cD8GRnyg: incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW
 - JPNiwF6rPiNe0pkx460cr321nTc: incoming reference to MBVVww2Zii8k6Bk77GJcXbZJnpf
 - JaTxw9EtHivMv9kMSAnckG0vn1b: incoming reference to OVxRwZWxNi4pYrkdKxCcOuY2nf1
-- KTWtw4V6SiTpDMkeGMQc8lChn8b: incoming reference to DtLVw8EUyi6MqMkXh3Cc3rfZnic
+- JkXDwmB2QijMfvkLoWEclz9Nnbe: incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW
+- KIPiw0RqSieKkjkACwGcvgfLnSe: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
+- KTWtw4V6SiTpDMkeGMQc8lChn8b: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
+- KhJhw2lOBirGhekK8jbcZkb2nVg: outgoing reference from Eez3wXKnPii2DekIQ76c9jbtnWd
+- KmYgwHNOFiPQ9sk4bSDcMuIHnjC: incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW
+- KnnBwce9JifxvXkd070cvgUPnag: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
+- KrbjwFhy3iojF3k97XmcvvXMnW7: incoming reference to J274wT61xiEM4fkYeL8cMb4Pnbd
+- KtAgwMSa6iEoFkkEqzAcEJgRnjc: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
+- L11Mw0GRTiKALikJaEycwj1wnKg: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
+- LDlOweEzmiLkdQkvPFec5lrcnbf: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
+- LQwnwNY73iCd8Hkj55ZczQTOn6g: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
 - LRRVwYzxKioMiMk7cf6czQuhn7d: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
+- LbFXwpruviFWWokwtkhcVmnhnFh: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
 - LqMIw1DXyiHUjAk9TEAcqHp6nDd: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
+- Lv1Pw8lORiaX44kjGL0cNnpPnub: incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW
+- MIqTw7iJ4iQAtVkYKiEc98a7nsh: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
 - MTqjwwUKhiyns4kGV7Lc7PRlnwb: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
-- MUL3wkn7Yi3YoFkYk59csf8bnNc: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
+- MUL3wkn7Yi3YoFkYk59csf8bnNc: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
 - MYHwwhKtri4MMJku6BbcMjF4n1d: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
-- MocQwCCItiHYEbkkJtOcROPTnod: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
+- MocQwCCItiHYEbkkJtOcROPTnod: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
+- MtGywZwmXiHg0AkJMavcWAtxnCg: outgoing reference from PuxkwMWvbiHxvTkHsVkcMZP9n5f
+- MyKpwdBxUizDsukJm5Kc8orenbT: wiki node revision changed
+- N2XtwwchPi79M7kW1UjcnjC4nzc: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
 - N6fZwCUXqiqoJEkFiVNcvDJEnnc: incoming reference to QVTnwVz2aifvSAkgomAc9KWRnHb
-- NRF1wGr3AiWWC1kVfWucZD6Xneb: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
+- NRF1wGr3AiWWC1kVfWucZD6Xneb: incoming reference to RH6MwFlaCig6LRkR6Qec206OnUc
+- NXypwJ2ySiv7RAkyKb5cZ9SKnvf: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
+- NcIMw9y7Wi8O6BkRc7HcBbbrnPg: outgoing reference from Yvpwwtoywix0B6k3phVc5pQ0nSf
+- NitBwKVzzi0hXBkjdDFcfwRsngb: outgoing reference from GsofwhPKqi0Bfkkk7YqcRzndnah
+- NmFBwTRj9iFuC8kXno6cqRbmnfh: wiki node revision changed
+- O1kHwD3jsioeD1km983cCRx7ndh: incoming reference to GsofwhPKqi0Bfkkk7YqcRzndnah
 - O1qjwpv0Ri9afmkSUwWcU2aTn5f: incoming reference to EmcowmwYpiFbWgkmnqfcMf3knVc
 - O2YiwLai5iSjT1k1WEsc06E8nEe: incoming reference to WMSvwXXz4iR7mZkGmUscF3Y1nxs
 - OFl9wHXpriM8aEkoONScpU1lnIf: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
 - OJVrwOiE4i3fFjk2J3NcneLznfh: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
+- OLAEwETZtitiNFkkA9JcE5YZnXf: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
+- OQ2ZwpH9ki5EZIkwK21cghexnOh: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
 - OZtawoDUci0CKokf9RlchvInnMf: incoming reference to DjROwgK6ziCf7Rkoji6ccyEUnsg
+- PBEbwjRu9iyyaFkZnuzcINHCnke: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
+- PBZwwNqWjiikeYkXgHPcGhLznTh: outgoing reference from NmFBwTRj9iFuC8kXno6cqRbmnfh
+- PJ4hwwD1DiVnv0kWPZBceLrdnSf: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
 - PNj2w5fY9ifr82kbX8ucKgXAn0r: incoming reference to DtLVw8EUyi6MqMkXh3Cc3rfZnic
 - PV2bwNENViEjXWkOgzZcXoKHnce: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
 - PlX3wo82Di6oWVkg2ercRWCUnvV: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
 - PmaowiSUaiTa8ckPMYJcqdRYnQg: incoming reference to ARalwpaVDiCwDZkoSHtcPNgXnRg
 - Pulhw06e5iXJTFkidFXcGbylnod: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
-- PuxkwMWvbiHxvTkHsVkcMZP9n5f: outgoing reference from UR9SwucAIiQ2TYkc9EucsgvSnng
+- PuxkwMWvbiHxvTkHsVkcMZP9n5f: wiki node revision changed
+- QGVxwmnGTidbjtk1LcYcEfqbnOe: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
+- QUC4wfVYTi73ctkMzEec17oVnjh: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
+- Qkm3wPF9Titu1MkQ0fgcENs4nZc: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
+- QuBiwrIJdiDw3ckVDKBcPofinfe: incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW
+- QxYZwB4SKiLz5HkDE9LcISZsnCf: wiki node revision changed
 - R33EwQchxiO3HKk4vPnce6vkntc: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
+- RH6MwFlaCig6LRkR6Qec206OnUc: wiki node revision changed
+- RoxawNJhki1vXXkFsEEc7laMnxe: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
 - RxUiwJ77WiFKZGkC8rEcLeopnTf: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
+- RymGwWsFMi3VV1kXGmHckc2WnKc: incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW
 - SwgXwdHG6iqpbUknXrHcOPd7nRe: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
+- TQpDw2mkViTQ98k9RbfcxUarneb: incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW
+- TjxAw7lx6iNluBkR4a6czoHpn0f: outgoing reference from PuxkwMWvbiHxvTkHsVkcMZP9n5f
+- U3mEwtr42i7GJsk25nzcc4KonUc: incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW
 - Uk0Nw1ZdbiOEBtkAOKacLTf8nGe: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
 - V7xfwDariioU5GkcmfXctzSEnyc: incoming reference to Oyy6w5DYJiVCMYkdduEc6eD9nZg
 - Vs4YwNnvzitoQ8kunlGcWMJInbf: incoming reference to D2ctwKZhNilLY0ke1vpcHL62n5G
 - WBONwyqFAi02DTkCG41c93wCn6e: incoming reference to MBVVww2Zii8k6Bk77GJcXbZJnpf
-- WTsmwWdgOiKnwpkdZdScp093njh: incoming reference to CpBbwcJ87irHp0k9oCSc2RNIn3d
+- WDOJwtKkAijW4gkUpQhcAL0Rn1d: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
+- WTsmwWdgOiKnwpkdZdScp093njh: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
 - WZe4w7lNji6RVHkR5alcrTw8nQ2: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
+- X6nAwrgYAiJ3Lzku8mBczdbXnuo: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
 - XDoSwZodyigAEVkjkWfc9nsfnCg: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
+- XvTLwH1TEiEHdJksnyIcMCixnic: wiki node revision changed
+- Xx9EwWtekinLZfkWKqic37dDnFb: outgoing reference from PuxkwMWvbiHxvTkHsVkcMZP9n5f
+- Y6Qqw4a3XiWPlCkQYMqcLEORnAU: incoming reference to XvTLwH1TEiEHdJksnyIcMCixnic
+- YHG0wCYxfiZILvkZ2VLclmvsn7g: outgoing reference from NmFBwTRj9iFuC8kXno6cqRbmnfh
+- Yvpwwtoywix0B6k3phVc5pQ0nSf: wiki node revision changed
 - ZBEiwpvlbijhYDkmnNScc7zyn5d: incoming reference to WMh8w3tbKiBhukk3ICMc4ctznEg
+- ZWwJwKjeDi7SJGkzUQ0c7XfBnqh: wiki node revision changed
 
 ## Removed Docs
 

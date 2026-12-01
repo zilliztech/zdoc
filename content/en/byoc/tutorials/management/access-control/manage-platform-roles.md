@@ -26,7 +26,17 @@ This guide introduces the two types of platform roles in Zilliz Cloud: organizat
 
 ## Manage organization roles\{#manage-organization-roles}
 
+<NextChannel action="exclude">
+
 Organization roles control organization-level access. Use organization roles to manage permissions for members, groups, organization settings, billing and subscriptions, security settings, organization alerts, platform audit log visibility, API keys, project management, and recycle bin operations.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+Organization roles control organization-level access. They can be assigned to users, groups, or service accounts to grant permissions for organization-level resources and operations, such as managing members, service accounts, organization settings, billing and subscriptions, security settings, organization alerts, platform audit logs, API keys, projects, and the recycle bin.
+
+</NextChannel>
 
 <Admonition type="info" title="Note">
 
@@ -40,11 +50,13 @@ The following table explains the 3 predefined organization roles.
 
 | Role | Description | Can be edited? |
 | --- | --- | --- |
-| Organization Owner | Full organization-level administration, including access control, settings, billing, security, service principals, and project role assignments. | No |
+| Organization Owner | <NextChannel action="exclude"><br/>Full organization-level administration, including access control, settings, billing, security, service principals, and project role assignments.<br/></NextChannel><br/><NextChannel action="include"><br/>Full organization-level administration, including access control, settings, billing, security, service account management, and project role assignments.<br/></NextChannel> | No |
 | Billing Admin | Manage billing and subscriptions with read-only access to relevant organization and project context. | No |
 | Public | Baseline login-only role automatically granted to every organization member. | No |
 
 ## Manage project roles\{#manage-project-roles}
+
+<NextChannel action="exclude">
 
 Project roles control access within a specific project. Use project roles to manage project members, cluster lifecycle operations, Lake-Search access, integrations, backups, migrations, alerts, volumes, and project-scoped data access.
 
@@ -53,6 +65,20 @@ Project roles control access within a specific project. Use project roles to man
 A project role belongs to a specific project. When you assign a project role, the assignment applies only to the selected project.
 
 </Admonition>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+Project roles control access within a specific project. You can assign project roles to users, groups, or service accounts to grant permissions for project resources and operations, such as managing project members, cluster lifecycle operations, Lake-Search access, integrations, backups, migrations, alerts, volumes, and project-scoped data access.
+
+<Admonition type="info" title="Note">
+
+A project role assignment applies only to the selected project. An organization service account can be assigned roles in selected projects. A project service account is limited to the project where it was created and cannot be assigned to another project.
+
+</Admonition>
+
+</NextChannel>
 
 ### Predefined project roles\{#predefined-project-roles}
 
@@ -99,7 +125,17 @@ Create a custom project role when predefined roles do not match your team's resp
 
 #### Edit a custom project role\{#edit-a-custom-project-role}
 
+<NextChannel action="exclude">
+
 Edit a custom project role when the permission set needs to change. Changes apply to all users, groups, or customized API keys that are granted the role.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+Edit a custom project role when its permissions need to change. Changes apply to all users, groups, and service accounts assigned the role. For a service account, the updated permissions also apply to its existing valid API keys.
+
+</NextChannel>
 
 <Procedures>
 
@@ -121,11 +157,25 @@ Edit a custom project role when the permission set needs to change. Changes appl
 
 #### Delete a custom project role\{#delete-a-custom-project-role}
 
+<NextChannel action="exclude">
+
 <Admonition type="info" title="Note">
 
 You cannot delete a project role that is still assigned to users, groups, or service principals. Remove existing assignments before deleting the role.
 
 </Admonition>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Admonition type="info" title="Note">
+
+You cannot delete a project role that is still assigned to users, groups, or service accounts. Remove the existing assignments before deleting the role.
+
+</Admonition>
+
+</NextChannel>
 
 ![L4qGwxOVch3VRRbDLdRczHiZnBc](https://zdoc-images.s3.us-west-2.amazonaws.com/L4qGwxOVch3VRRbDLdRczHiZnBc.png)
 

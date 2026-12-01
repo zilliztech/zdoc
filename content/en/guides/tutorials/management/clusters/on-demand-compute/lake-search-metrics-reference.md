@@ -25,7 +25,7 @@ import Admonition from '@theme/Admonition';
 
 This page describes metrics for Lake-Search databases and Lake-Search clusters. Use these metrics to monitor collection activity, compute readiness, request performance, and resource activity.
 
-## On-demand database and collection metrics\{#on-demand-database-and-collection-metrics}
+## Lake-search database and collection metrics\{#lake-search-database-and-collection-metrics}
 
 The following metrics are available in the console for managed and external collections in Lake-Search databases. The existing documentation states that Prometheus export is not supported for these database metrics in this release. Confirm any alert or other integration support separately.
 

@@ -28,6 +28,8 @@ The [Zilliz Cloud Terraform Provider](https://registry.terraform.io/providers/zi
 
 ## Authentication\{#authentication}
 
+<NextChannel action="exclude">
+
 Before you begin a resource deployment using Terraform, you must authenticate Terraform with the Zilliz Cloud platform. You must use a Zilliz Cloud API key with the appropriate permissions to complete authentication before cloud-plane operations with this Terraform provider. To create a Zilliz Cloud API key, follow these steps:
 
 <Procedures>
@@ -43,6 +45,28 @@ Before you begin a resource deployment using Terraform, you must authenticate Te
 </Procedures>
 
 For more information about managing API keys, refer to [API Keys](/docs/byoc/manage-api-keys).
+
+</NextChannel>
+
+<NextChannel action="include">
+
+Before using the Terraform provider, configure it with a Zilliz Cloud API key that has the permissions required for the resources you manage. For applications and automated workflows, use a service account API key.
+
+To obtain a service account API key:
+
+<Procedures>
+
+1. Create a service account and assign only the roles required for your Terraform operations.
+
+1. Create an API key for the service account. Copy or download the key when it is displayed and store it securely.
+
+1. Configure the provider to use the API key.
+
+</Procedures>
+
+For API key management and rotation, see API Keys.
+
+</NextChannel>
 
 To perform data-plane operations, such as collection manipulation, search, and query, you need to use a colon-separated username and password of the target cluster, in the format `username:password`, as the cluster access token.
 

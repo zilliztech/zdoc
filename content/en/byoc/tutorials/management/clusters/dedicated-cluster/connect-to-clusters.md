@@ -61,6 +61,12 @@ Before connecting to a Dedicated cluster, ensure that:
 
 You can obtain the cluster public endpoint from the Zilliz Cloud console. Navigate to the **Cluster Details** page of the target cluster. On the **Connect** card, copy the cluster public endpoint.
 
+<NextChannel action="include">
+
+For production applications, use an API key associated with a service account that has the access required for the target cluster. Create and save the key as described in API Keys. For BYOC, use cluster credentials in `username:password` format for cluster data operations.
+
+</NextChannel>
+
 <Admonition type="info" title="Note">
 
 If you use RESTful APIs instead of SDKs, a continuous connection is not established because HTTP follows a request-response communication model.
