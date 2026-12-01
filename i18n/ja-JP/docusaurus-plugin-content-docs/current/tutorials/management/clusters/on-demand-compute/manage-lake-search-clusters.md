@@ -67,7 +67,7 @@ curl --request GET \
                 "createdBy": "john.doe@zilliz.com",
                 "createTime": "2024-04-21T10:15:15Z",
                 "autoSuspend": 60,
-                "description": "An on-demand cluster for vector search workloads."
+                "description": "A Lake-Search cluster for vector search workloads."
             },
             {
                 "projectId": "proj-xxxxxxxxxxxxxxx",
@@ -81,7 +81,7 @@ curl --request GET \
                 "createdBy": "john.doe@zilliz.com",
                 "createTime": "2024-04-21T10:15:16Z",
                 "autoSuspend": 60,
-                "description": "An on-demand cluster for vector search workloads."
+                "description": "A Lake-Search cluster for vector search workloads."
             }
         ]
     }
@@ -283,7 +283,7 @@ Lake-Search クラスターの名前、説明、自動サスペンド設定な�
 
 - **Web コンソールを使用する**
 
-    Web コンソールでは、既存の Lake-Search クラスターの名前、説明、自動サスペンド時間、クエリ CU 数を変更できます。
+    You can modify the クラスター name, description, auto-suspend time, and number of query CUs of an existing Lake-Search クラスター via the web console.
 
     ![M2XMwoWoih17BRbqhGhcb6i9njg](https://zdoc-images.s3.us-west-2.amazonaws.com/M2XMwoWoih17BRbqhGhcb6i9njg.png)
 
@@ -341,7 +341,7 @@ curl --request POST \
     "projectId": "proj-xxxxxxxxxxxxxxxxxxx",
     "regionId": "aws-us-west-2",
     "cuSize": 8,
-    "clusterName": "my-on-demand-cluster",
+    "clusterName": "my-lake-search-cluster",
     "autoSuspend": "5m",
     "keepWarm": {
       "enabled": true,
@@ -387,7 +387,7 @@ curl --request GET \
   "code": 0,
   "data": {
     "clusterId": "inxx-xxxxxxxxxxxxxxx",
-    "clusterName": "my-on-demand-cluster",
+    "clusterName": "my-lake-search-cluster",
     "status": "RUNNING",
     "autoSuspend": 300,
     "keepWarmActive": true,
@@ -603,3 +603,4 @@ curl --request DELETE \
 - Lake-Search クラスターを作成するには、[Lake-Search の作成](./create-lake-search-cluster) を参照してください。
 
 - プロジェクトエンドポイントを介して接続するには、[Lake-Search での検索のための接続](./connect-for-lake-search) を参照してください。
+

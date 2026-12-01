@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 このガイドでは、異なる AWS VPC でホストされているサービスに対して、Zilliz Cloud クラスターからプライベートリンクを設定する手順を説明します。
 
-プライベートリンクはプロジェクトレベルで設定され、このプロジェクト内の同じクラウドプロバイダーとリージョンにデプロイされているすべての **Dedicated** ベクトルデータベースおよび **on-demand** クラスターに適用されます。
+プライベートリンクはプロジェクトレベルで設定され、このプロジェクト配下の同じクラウドプロバイダーおよびリージョンにデプロイされたすべての **Dedicated** ベクトルデータベースと **Lake-Search** クラスターに有効になります。
 
 <Admonition type="info" title="Note">
 

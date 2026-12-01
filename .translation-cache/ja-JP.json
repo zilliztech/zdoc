@@ -2956,9 +2956,9 @@
       "translatedAt": "2026-11-30T16:28:01.715Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md": {
-      "sourceHash": "245ba6d30743168a7637a1659e985c5bb44d6beae80279e6f64099673f26054c",
+      "sourceHash": "01c06215c26c10e776430669affacb1d72c77774ee3b1064b11e9c836acbf895",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
-      "translatedAt": "2026-11-30T17:47:58.214Z"
+      "translatedAt": "2026-12-01T02:28:51.880Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md": {
       "sourceHash": "524797705ff39915c7021ccf4917ce0340bfb3620eb6c1412cbb980d07af50a9",
@@ -3256,19 +3256,19 @@
       "translatedAt": "2026-09-19T14:25:42.714Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-aws.md": {
-      "sourceHash": "9a5b477cdbaea93b26d5ef613a8dc5183f211633f2b0fb0941dc95231c4c9ab0",
+      "sourceHash": "334a9afada9e166672cc0af2b24c7a173be31739156ac616354a039b155f5af4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-aws.md",
-      "translatedAt": "2026-11-30T16:48:46.984Z"
+      "translatedAt": "2026-12-01T02:28:51.880Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-azure.md": {
-      "sourceHash": "5605ccb863968d0a78c3b19926fa2e7cbba82a59a993cb3716e3f69a60f57433",
+      "sourceHash": "8e244888ba144a0e08e6c4ac9b0cf5478be5839b5e5c622b9c534fb945387f9b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-azure.md",
-      "translatedAt": "2026-11-30T08:08:52.736Z"
+      "translatedAt": "2026-12-01T02:28:51.880Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-gcp.md": {
-      "sourceHash": "863bfa8a0ddc9b6f55eeab253360f4456396f62b877ea4f2373b93d77114461f",
+      "sourceHash": "879b9fcda423d9bcdd3f2bc77c11b695976fd4592174610b5581bea5194091e9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-gcp.md",
-      "translatedAt": "2026-11-30T08:08:52.736Z"
+      "translatedAt": "2026-12-01T02:28:51.880Z"
     },
     "content/en/guides/tutorials/management/projects/job-center.md": {
       "sourceHash": "01638a05bbfaaaf18a59f457fa6ff8d247421c57f929166653ee6cc4277977ad",
@@ -3305,6 +3305,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
       "translatedAt": "2026-08-04T05:07:59.795Z"
     },
+    "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md": {
+      "sourceHash": "0f35e52fc226c996b4f2ca72386a53e8e23044969f91850e9d6e7f384c11e680",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
+      "translatedAt": "2026-12-01T02:28:51.880Z"
+    },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md": {
       "sourceHash": "72272607d4c484039fe3ac6c570a796a46024439edf94197354f3bc646232182",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md",
@@ -3326,9 +3331,9 @@
       "translatedAt": "2026-08-04T05:08:34.358Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts.md": {
-      "sourceHash": "49a5cca21689812824a7ccd69aa55ff072b16f45ab580b8e325fb25bf82362e2",
+      "sourceHash": "569f8756796e6aaa4baa80e6433b96a43fa87a5243bca21fac169a4de828c77f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts.md",
-      "translatedAt": "2026-08-04T05:10:27.329Z"
+      "translatedAt": "2026-12-01T02:28:51.880Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts.md": {
       "sourceHash": "da620d67d441d6dbae0c688b6ddb8aba181af7820d43f4c9fd16d56099b8170d",
