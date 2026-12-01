@@ -116,7 +116,7 @@
           {
             "name": "regionId",
             "in": "query",
-            "required": false,
+            "required": true,
             "description": "The cloud region of the Zilliz Cloud cluster. If specified, it must match the region of `clusterId`.",
             "schema": {
               "type": "string"
@@ -171,6 +171,77 @@
                 "description": "1ページあたりのバッチジョブ数です。デフォルト値は 20、最大値は 100 です。"
               }
             }
+          },
+          {
+            "name": "createdAfter",
+            "in": "query",
+            "description": "Optional ISO-8601 UTC lower bound on job creation time.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": {},
+            "x-i18n": {
+              "zh-CN": {
+                "description": "可选的任务创建时间下界（ISO-8601 UTC）。"
+              },
+              "ja-JP": {
+                "description": "ジョブ作成時刻の下限を指定する省略可能な ISO-8601 UTC 値。"
+              }
+            }
+          },
+          {
+            "name": "createdBefore",
+            "in": "query",
+            "description": "Optional ISO-8601 UTC upper bound on job creation time.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": {},
+            "x-i18n": {
+              "zh-CN": {
+                "description": "可选的任务创建时间上界（ISO-8601 UTC）。"
+              },
+              "ja-JP": {
+                "description": "ジョブ作成時刻のオプションの ISO-8601 UTC 上限。"
+              }
+            }
+          },
+          {
+            "name": "pageToken",
+            "in": "query",
+            "description": "Pagination cursor token from the previous response.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "上一页返回的分页游标。"
+              },
+              "ja-JP": {
+                "description": "前回のレスポンスからのページネーションカーソルトークン。"
+              }
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Optional Spark batch job status filter.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "RUNNING",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "可选的任务状态过滤条件。"
+              },
+              "ja-JP": {
+                "description": "オプションの Spark バッチジョブステータスフィルター。"
+              }
+            }
           }
         ],
         "responses": {
@@ -194,6 +265,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "Response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -447,6 +519,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "Response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -3819,6 +3892,7 @@
           },
           "timeoutSeconds": {
             "type": "integer",
+            "format": "int32",
             "description": "The timeout in seconds.",
             "x-i18n": {
               "zh-CN": {
@@ -3915,6 +3989,7 @@
           },
           "timeoutSeconds": {
             "type": "integer",
+            "format": "int32",
             "description": "The timeout in seconds.",
             "x-i18n": {
               "zh-CN": {
@@ -4086,6 +4161,7 @@
           },
           "timeoutSeconds": {
             "type": "integer",
+            "format": "int32",
             "description": "The timeout in seconds.",
             "x-i18n": {
               "zh-CN": {
@@ -4134,6 +4210,7 @@
           },
           "numClusters": {
             "type": "integer",
+            "format": "int32",
             "description": "The number of clusters.",
             "x-i18n": {
               "zh-CN": {
@@ -4149,7 +4226,8 @@
           "regionId",
           "primaryKeyField",
           "vectorField",
-          "numClusters"
+          "numClusters",
+          "metric"
         ]
       },
       "CreateSparkAnomalyDetectionJobRequestV2": {
@@ -4208,6 +4286,7 @@
           },
           "timeoutSeconds": {
             "type": "integer",
+            "format": "int32",
             "description": "The timeout in seconds.",
             "x-i18n": {
               "zh-CN": {
@@ -4256,6 +4335,7 @@
           },
           "topK": {
             "type": "integer",
+            "format": "int32",
             "description": "The number of top anomalies.",
             "x-i18n": {
               "zh-CN": {

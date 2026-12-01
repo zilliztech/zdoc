@@ -26,18 +26,18 @@
   "22-cluster-operations-v2.json": "96d0d9d11cef",
   "23-cloud-migration-v2.json": "b5bb01e8bf7c",
   "24-backup-and-restore-v2.json": "ff9aebb65bc1",
-  "25-metrics-and-alerts-v2.json": "8291ec548711",
+  "25-metrics-and-alerts-v2.json": "6be8270e9f1f",
   "26-cloud-job-v2.json": "ced1a80f1f94",
   "27-invoices-v2.json": "e6d0377f311f",
   "28-usage-v2.json": "846526bc2445",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "9cba0ce6ed90",
   "31-storage-integration-v2.json": "c046a25cf024",
-  "32-spark-job-v2.json": "e02b883ff933",
+  "32-spark-job-v2.json": "098372f04fa2",
   "33-on-demand-cluster-operations-v2.json": "78389d95851a",
-  "34-cloud-access-control-operations-v2.json": "67329dd655c7",
+  "34-cloud-access-control-operations-v2.json": "44480756ee78",
   "35-cloud-api-key-operations-v2.json": "3b79107fdc4e",
-  "36-private-endpoint-operations-v2.json": "4397375081f7",
+  "36-private-endpoint-operations-v2.json": "3554af9b1a65",
   "37-file-resource-operations-v2.json": "e72da7299dd3",
   "38-snapshot-operations-v2.json": "645d719b4ab2"
  },
@@ -36923,6 +36923,12 @@
            "ON_DEMAND_QUERY_READY_COUNT",
            "ON_DEMAND_QUERY_READY_DURATION_P50",
            "ON_DEMAND_QUERY_READY_DURATION_P95",
+           "ON_DEMAND_ENSURE_QN_START_DURATION_P50",
+           "ON_DEMAND_ENSURE_QN_START_DURATION_P95",
+           "ON_DEMAND_ENSURE_LOAD_COLLECTION_DURATION_P50",
+           "ON_DEMAND_ENSURE_LOAD_COLLECTION_DURATION_P95",
+           "ON_DEMAND_ENSURE_CHANNELS_READY_DURATION_P50",
+           "ON_DEMAND_ENSURE_CHANNELS_READY_DURATION_P95",
            "ON_DEMAND_CONFIGURED_CU_SIZE",
            "ON_DEMAND_REQUEST_QPS",
            "ON_DEMAND_REQUEST_QPM",
@@ -42500,7 +42506,7 @@
     {
      "name": "regionId",
      "in": "query",
-     "required": false,
+     "required": true,
      "schemaType": "string"
     },
     {
@@ -42514,6 +42520,30 @@
      "in": "query",
      "required": false,
      "schemaType": "integer"
+    },
+    {
+     "name": "createdAfter",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    },
+    {
+     "name": "createdBefore",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    },
+    {
+     "name": "pageToken",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    },
+    {
+     "name": "status",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
     }
    ],
    "requestBody": null,
@@ -42528,7 +42558,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -42730,7 +42761,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -43549,7 +43581,8 @@
        "name": "timeoutSeconds",
        "in": "body",
        "type": "integer",
-       "required": false
+       "required": false,
+       "format": "int32"
       },
       {
        "name": "primaryKeyField",
@@ -43736,7 +43769,8 @@
        "name": "timeoutSeconds",
        "in": "body",
        "type": "integer",
-       "required": false
+       "required": false,
+       "format": "int32"
       },
       {
        "name": "primaryKeyField",
@@ -43962,7 +43996,8 @@
        "name": "timeoutSeconds",
        "in": "body",
        "type": "integer",
-       "required": false
+       "required": false,
+       "format": "int32"
       },
       {
        "name": "primaryKeyField",
@@ -43980,20 +44015,22 @@
        "name": "metric",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": true
       },
       {
        "name": "numClusters",
        "in": "body",
        "type": "integer",
-       "required": true
+       "required": true,
+       "format": "int32"
       }
      ],
      "required": [
       "regionId",
       "primaryKeyField",
       "vectorField",
-      "numClusters"
+      "numClusters",
+      "metric"
      ]
     }
    },
@@ -44163,7 +44200,8 @@
        "name": "timeoutSeconds",
        "in": "body",
        "type": "integer",
-       "required": false
+       "required": false,
+       "format": "int32"
       },
       {
        "name": "primaryKeyField",
@@ -44187,7 +44225,8 @@
        "name": "topK",
        "in": "body",
        "type": "integer",
-       "required": false
+       "required": false,
+       "format": "int32"
       }
      ],
      "required": [
@@ -45527,13 +45566,13 @@
     {
      "name": "currentPage",
      "in": "query",
-     "required": false,
+     "required": true,
      "schemaType": "integer"
     },
     {
      "name": "pageSize",
      "in": "query",
-     "required": false,
+     "required": true,
      "schemaType": "integer"
     }
    ],
@@ -45549,7 +45588,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -45805,7 +45845,7 @@
        "name": "projectId",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": true
       },
       {
        "name": "roleName",
@@ -45895,7 +45935,8 @@
      ],
      "required": [
       "roleName",
-      "policies"
+      "policies",
+      "projectId"
      ]
     }
    },
@@ -45910,7 +45951,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -46140,7 +46182,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -46473,7 +46516,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -46707,7 +46751,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -46795,13 +46840,13 @@
     {
      "name": "currentPage",
      "in": "query",
-     "required": false,
+     "required": true,
      "schemaType": "integer"
     },
     {
      "name": "pageSize",
      "in": "query",
-     "required": false,
+     "required": true,
      "schemaType": "integer"
     }
    ],
@@ -46817,7 +46862,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -46991,13 +47037,13 @@
     {
      "name": "currentPage",
      "in": "query",
-     "required": false,
+     "required": true,
      "schemaType": "integer"
     },
     {
      "name": "pageSize",
      "in": "query",
-     "required": false,
+     "required": true,
      "schemaType": "integer"
     }
    ],
@@ -47013,7 +47059,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -47175,7 +47222,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -47395,13 +47443,13 @@
     {
      "name": "currentPage",
      "in": "query",
-     "required": false,
+     "required": true,
      "schemaType": "integer"
     },
     {
      "name": "pageSize",
      "in": "query",
-     "required": false,
+     "required": true,
      "schemaType": "integer"
     }
    ],
@@ -47417,7 +47465,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -47584,7 +47633,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -47688,7 +47738,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -49800,7 +49851,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -49848,19 +49900,22 @@
            "name": "currentPage",
            "in": "body",
            "type": "integer",
-           "required": false
+           "required": false,
+           "format": "int32"
           },
           {
            "name": "pageSize",
            "in": "body",
            "type": "integer",
-           "required": false
+           "required": false,
+           "format": "int32"
           },
           {
            "name": "count",
            "in": "body",
            "type": "integer",
-           "required": false
+           "required": false,
+           "format": "int32"
           }
          ]
         }
@@ -49992,7 +50047,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -50058,19 +50114,22 @@
            "name": "currentPage",
            "in": "body",
            "type": "integer",
-           "required": false
+           "required": false,
+           "format": "int32"
           },
           {
            "name": "pageSize",
            "in": "body",
            "type": "integer",
-           "required": false
+           "required": false,
+           "format": "int32"
           },
           {
            "name": "count",
            "in": "body",
            "type": "integer",
-           "required": false
+           "required": false,
+           "format": "int32"
           }
          ]
         }
@@ -50223,7 +50282,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -50361,7 +50421,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -50496,7 +50557,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",
