@@ -390,7 +390,7 @@
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
       "classification": "adopted",
-      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
+      "reason": "Adopted in the 99ee664 adjudication: replaces the removed api-keys family; published immediately without channel gating.",
       "owner": "rest-decision-stage",
       "decidedAt": "2026-12-01",
       "fragment": "35-cloud-api-key-operations-v2.json"
@@ -610,7 +610,7 @@
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
       "classification": "adopted",
-      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
+      "reason": "Adopted in the 99ee664 adjudication: replaces the removed api-keys family; published immediately without channel gating.",
       "owner": "rest-decision-stage",
       "decidedAt": "2026-12-01",
       "fragment": "35-cloud-api-key-operations-v2.json"
@@ -1038,7 +1038,7 @@
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
       "classification": "adopted",
-      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
+      "reason": "Adopted in the 99ee664 adjudication: replaces the removed api-keys family; published immediately without channel gating.",
       "owner": "rest-decision-stage",
       "decidedAt": "2026-12-01",
       "fragment": "35-cloud-api-key-operations-v2.json"
@@ -1367,7 +1367,7 @@
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
       "classification": "adopted",
-      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
+      "reason": "Adopted in the 99ee664 adjudication: replaces the removed api-keys family; published immediately without channel gating.",
       "owner": "rest-decision-stage",
       "decidedAt": "2026-12-01",
       "fragment": "35-cloud-api-key-operations-v2.json"

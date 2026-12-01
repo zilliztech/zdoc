@@ -250,7 +250,7 @@
       "file": "35-cloud-api-key-operations-v2.json",
       "apiSurface": "control-plane",
       "service": "cloud-api-keys-v2",
-      "operationCount": 9,
+      "operationCount": 4,
       "migrationState": "legacy-shadow-required"
     },
     {
