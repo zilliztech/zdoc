@@ -265,8 +265,74 @@ export function createBatchGitHub(budget: BatchBudget, seam: BatchGitHubTestSeam
 
 import {retainedMetadata, boundArtifact, object, type ReadonlyGitHub} from './github'
 import {batchSelectionArtifact, latestGuidesRun, sameBatchFetchRun, selectBatchFetchRun, stepWindow, successfulJob} from './guides-run-metadata'
-import {coordinatorBodyReader} from './guides-lifecycle-transport'
+import {coordinatorBodyReader, LifecycleHttpError} from './guides-lifecycle-transport'
 import {replayMetadataReader, type ReplayMetadataRow} from './guides-metadata-broker'
+
+const batchPinSha = (value: unknown): value is string => typeof value === 'string' && /^[0-9a-f]{40}$/.test(value) && !/^0+$/.test(value)
+const batchMasterProtectedExact = new Set([
+  '.github/workflows/shared-guides-update.yml',
+  'package.json',
+  'pnpm-lock.yaml',
+  'pnpm-workspace.yaml',
+])
+const batchMasterProtectedPrefixes = [
+  'shared-docs/guides/',
+  'packages/docs-tooling/src/shared-docs/',
+  'scripts/docs-workflow/shared-guides-update/',
+]
+const batchDevProtectedExact = new Set([
+  'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json',
+])
+const batchDevProtectedPrefixes = [
+  'generated/en/manifests/shared-pages/guides/',
+  'content/en/guides/',
+  'generated/en/sidebars/guides',
+]
+
+export function isBatchMasterProtectedPath(path: string): boolean {
+  return batchMasterProtectedExact.has(path) || batchMasterProtectedPrefixes.some(prefix => path.startsWith(prefix))
+}
+export function isBatchDevProtectedPath(path: string): boolean {
+  return batchDevProtectedExact.has(path) || batchDevProtectedPrefixes.some(prefix => path.startsWith(prefix))
+}
+
+/** Validates that a moved branch tip is a strict forward descendant of expected, and when
+ * protectedPath is provided, proves no protected file changed (fail-closed on truncation). */
+export function assertScopedForwardCompare(
+  rawCompare: unknown,
+  expected: string,
+  live: string,
+  protectedPath?: (path: string) => boolean,
+  errorCode = 'BATCH_PIN_CHANGED',
+): void {
+  if (!batchPinSha(expected) || !batchPinSha(live)) throw Error(errorCode)
+  if (expected === live) return
+  let compare: Record<string, any>
+  try { compare = object(rawCompare) } catch { throw Error(errorCode) }
+  if (
+    compare.status !== 'ahead' ||
+    !Number.isSafeInteger(compare.ahead_by) || compare.ahead_by < 1 ||
+    compare.behind_by !== 0 ||
+    compare.base_commit?.sha !== expected ||
+    compare.merge_base_commit?.sha !== expected
+  ) throw Error(errorCode)
+  if (!protectedPath) return
+  if (
+    !Number.isSafeInteger(compare.total_commits) || compare.total_commits < 1 || compare.total_commits > 100 ||
+    !Array.isArray(compare.files) || compare.files.length >= 300
+  ) throw Error(errorCode)
+  for (const entry of compare.files) {
+    if (!entry || typeof entry !== 'object' || typeof entry.filename !== 'string' || !entry.filename) throw Error(errorCode)
+    if (protectedPath(entry.filename)) throw Error(errorCode)
+    if (entry.status === 'renamed' && (typeof entry.previous_filename !== 'string' || !entry.previous_filename)) throw Error(errorCode)
+    if (entry.previous_filename !== undefined) {
+      if (typeof entry.previous_filename !== 'string' || !entry.previous_filename || protectedPath(entry.previous_filename)) {
+        throw Error(errorCode)
+      }
+    }
+  }
+}
+
 /** A separate fixed GET sequence, after Python has finished reading. No broker
  * channels, archive grant or caller-supplied positive classification is reused. */
 export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; sourceJobId: number; run: {id: number; attempt: 1; head: string};
@@ -306,9 +372,27 @@ export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; 
     const value = object(await api.get('repos/' + repo))
     if (value.id !== id || value.full_name !== repo) throw Error('GITHUB_REPOSITORY_MISMATCH')
   }
-  for (const [repo, branch, sha] of [['zilliztech/zdoc', 'master', expected.pins.master], ['zilliztech/zdoc', 'dev', expected.pins.dev], ['milvus-io/milvus-docs', 'v3.0.x', expected.pins.source]]) {
+  const pinChecks: readonly [string, string, string, ((path: string) => boolean) | undefined][] = [
+    ['zilliztech/zdoc', 'master', expected.pins.master, isBatchMasterProtectedPath],
+    ['zilliztech/zdoc', 'dev', expected.pins.dev, isBatchDevProtectedPath],
+    ['milvus-io/milvus-docs', 'v3.0.x', expected.pins.source, undefined],
+  ]
+  for (const [repo, branch, sha, protectedPath] of pinChecks) {
     const value = object(await api.get(`repos/${repo}/git/ref/heads/${branch}`))
-    if (value.ref !== 'refs/heads/' + branch || value.object?.type !== 'commit' || value.object.sha !== sha) throw Error('BATCH_PIN_CHANGED')
+    const liveSha = value.object?.sha
+    if (value.ref !== 'refs/heads/' + branch || value.object?.type !== 'commit' || !batchPinSha(liveSha)) throw Error('BATCH_PIN_CHANGED')
+    if (liveSha !== sha) {
+      const comparePath = `repos/${repo}/compare/${sha}...${liveSha}?per_page=${protectedPath ? 100 : 1}`
+      if (replay !== undefined && !replay.some(row => row.path === comparePath)) throw Error('BATCH_PIN_CHANGED')
+      let compare: unknown
+      try {
+        compare = await api.get(comparePath)
+      } catch (error) {
+        if (error instanceof LifecycleHttpError && (error.status === 404 || error.status === 422)) throw Error('BATCH_PIN_CHANGED')
+        throw error
+      }
+      assertScopedForwardCompare(compare, sha, liveSha, protectedPath, 'BATCH_PIN_CHANGED')
+    }
   }
   raw?.finish(); signal?.throwIfAborted()
 }

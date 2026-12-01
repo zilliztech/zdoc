@@ -279,29 +279,88 @@ function livePins(read) {
   return Promise.all([branch(read, zdoc, 'master'), branch(read, zdoc, 'dev'), branch(read, milvus, track)])
 }
 
+const batchMasterProtectedExact = new Set([
+  '.github/workflows/shared-guides-update.yml',
+  'package.json',
+  'pnpm-lock.yaml',
+  'pnpm-workspace.yaml',
+])
+const batchMasterProtectedPrefixes = [
+  'shared-docs/guides/',
+  'packages/docs-tooling/src/shared-docs/',
+  'scripts/docs-workflow/shared-guides-update/',
+]
+const batchDevProtectedExact = new Set([
+  'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json',
+])
+const batchDevProtectedPrefixes = [
+  'generated/en/manifests/shared-pages/guides/',
+  'content/en/guides/',
+  'generated/en/sidebars/guides',
+]
+const isBatchMasterProtectedPath = path => batchMasterProtectedExact.has(path) || batchMasterProtectedPrefixes.some(prefix => path.startsWith(prefix))
+const isBatchDevProtectedPath = path => batchDevProtectedExact.has(path) || batchDevProtectedPrefixes.some(prefix => path.startsWith(prefix))
+
+async function assertBatchPinFresh(read, repository, expected, live, protectedPath) {
+  check(sha(expected) && sha(live), 'BATCH_WRITER_PINS_CHANGED')
+  if (expected === live) return
+  const perPage = protectedPath ? 100 : 1
+  let compare
+  try {
+    compare = await read(repository, `/compare/${expected}...${live}?per_page=${perPage}`)
+  } catch (error) {
+    if (error instanceof Error && /^GITHUB_READ_FAILED (?:404|422)\b/.test(error.message)) throw new Error('BATCH_WRITER_PINS_CHANGED')
+    throw error
+  }
+  check(
+    compare?.status === 'ahead' && positive(compare.ahead_by) && compare.behind_by === 0 &&
+    compare.base_commit?.sha === expected && compare.merge_base_commit?.sha === expected,
+    'BATCH_WRITER_PINS_CHANGED',
+  )
+  if (!protectedPath) return
+  check(
+    positive(compare.total_commits) && compare.total_commits <= 100 &&
+    Array.isArray(compare.files) && compare.files.length < 300,
+    'BATCH_WRITER_PINS_CHANGED',
+  )
+  for (const entry of compare.files) {
+    check(entry && typeof entry === 'object' && typeof entry.filename === 'string' && entry.filename.length > 0, 'BATCH_WRITER_PINS_CHANGED')
+    check(!protectedPath(entry.filename), 'BATCH_WRITER_PINS_CHANGED')
+    if (entry.status === 'renamed') check(typeof entry.previous_filename === 'string' && entry.previous_filename.length > 0, 'BATCH_WRITER_PINS_CHANGED')
+    if (entry.previous_filename !== undefined) {
+      check(typeof entry.previous_filename === 'string' && entry.previous_filename.length > 0 && !protectedPath(entry.previous_filename), 'BATCH_WRITER_PINS_CHANGED')
+    }
+  }
+}
+
+async function verifyBatchWriterPins(read, expected, live) {
+  await assertBatchPinFresh(read, zdoc, expected.master, live[0], isBatchMasterProtectedPath)
+  await assertBatchPinFresh(read, zdoc, expected.dev, live[1], isBatchDevProtectedPath)
+  await assertBatchPinFresh(read, milvus, expected.source, live[2], undefined)
+}
+
 // Called with the verified handoff's complete group and exact changed subset.
 // No authority to publish is implied by this read-only check.
-export async function inspectBatchWriterScope({ token, read = githubReader(token), expected, pageIds, changedPageIds, target, stage,
-  ownedHead, ownedStage, ownedPull, runId = Number(process.env.GITHUB_RUN_ID), runNumber = Number(process.env.GITHUB_RUN_NUMBER) }) {
+export async function inspectBatchWriterScope({ token, read = githubReader(token), expected, writerMaster = expected?.master, pageIds, changedPageIds, target, stage,
+  ownedHead, ownedStage, ownedPull, onLivePins, runId = Number(process.env.GITHUB_RUN_ID), runNumber = Number(process.env.GITHUB_RUN_NUMBER) }) {
   const validPages = ids => Array.isArray(ids) && ids.length > 0 && ids.length <= 64 && ids.every((id, index) =>
     typeof id === 'string' && id.length <= 128 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && (!index || ids[index - 1] < id))
   check(validPages(pageIds) && validPages(changedPageIds) && changedPageIds.every(id => pageIds.includes(id)) &&
     typeof target === 'string' && /^shared-update\/[0-9a-f]{64}$/.test(target) && target !== targetRef &&
     typeof stage === 'string' && /^shared-update-staging\/[0-9a-f]{64}$/.test(stage), 'INVALID_BATCH_WRITER_SCOPE')
+  const pins = [expected?.master, expected?.dev, expected?.source]
+  check(pins.every(sha) && sha(writerMaster), 'INVALID_BATCH_WRITER_PINS')
   const directory = id => `shared-docs/guides/pages/${id}/`
   const scope = {directories:pageIds.map(directory), locks:new Set(changedPageIds.map(id => directory(id) + 'lock.yaml')),
     targetRef:target, stageRef:stage}
-  const pins = [expected?.master, expected?.dev, expected?.source]
-  check(pins.every(sha), 'INVALID_BATCH_WRITER_PINS')
   await assertRepositories(read)
-  function requirePins(live) {
-    check(JSON.stringify(pins) === JSON.stringify(live), 'BATCH_WRITER_PINS_CHANGED')
-  }
-  requirePins(await livePins(read))
+  await verifyBatchWriterPins(read, expected, await livePins(read))
   const reasons = await overlapReasons(read, ownedHead, ownedStage, ownedPull, scope)
-  const historyReasons = await writerHistory(read, runId, runNumber, expected.master)
+  const historyReasons = await writerHistory(read, runId, runNumber, writerMaster)
   reasons.push(...historyReasons)
-  requirePins(await livePins(read))
+  const liveAfter = await livePins(read)
+  await verifyBatchWriterPins(read, expected, liveAfter)
+  if (typeof onLivePins === 'function') onLivePins({ master: liveAfter[0], dev: liveAfter[1], source: liveAfter[2] })
   return {status:reasons.length ? 'held' : 'clear', historyVerified:historyReasons.length === 0, reasons}
 }
 

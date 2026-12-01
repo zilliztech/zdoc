@@ -76,7 +76,9 @@ export function coordinatorBodyReader(token: string, signal?: AbortSignal, optio
   const zdoc = createRemoteTransport({repositoryFullName: 'zilliztech/zdoc', token})
   const milvus = options?.includeMilvusPins ? createRemoteTransport({repositoryFullName: 'milvus-io/milvus-docs', token}) : null
   return async (path: string, maximum: number, milliseconds: number) => {
-    const transport = milvus && (path === 'repos/milvus-io/milvus-docs' || path === 'repos/milvus-io/milvus-docs/git/ref/heads/v3.0.x')
+    const transport = milvus && (path === 'repos/milvus-io/milvus-docs' ||
+      path === 'repos/milvus-io/milvus-docs/git/ref/heads/v3.0.x' ||
+      /^repos\/milvus-io\/milvus-docs\/compare\/[0-9a-f]{40}\.\.\.[0-9a-f]{40}\?per_page=1$/.test(path))
       ? milvus : zdoc
     const result = await transport({method: 'GET', path: '/' + path, maximum, signal: deadline(milliseconds, signal)})
     if (result.status !== 200) throw new LifecycleHttpError(result.status)
