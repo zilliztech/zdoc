@@ -280,4 +280,4 @@ it('loads and validates envelopes through the actual app-local TypeScript launch
     process.stdout.write('app-local-loader-ok')
   `, launcher, envelope, JSON.stringify(report())], { encoding: 'utf8', timeout: 30_000 })
   expect(output).toBe('app-local-loader-ok')
-})
+}, 30_000)
