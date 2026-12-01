@@ -11,6 +11,11 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { serveGuidesMetadata, serveReplayGuidesMetadata } from '../../adapters/updates/guides-metadata-broker'
 
 vi.mock('node:https', async original => ({...await original<typeof import('node:https')>(), request: vi.fn()}))
+// Every case here drives a real child node process that compiles production adapters
+// through jiti with JITI_CACHE disabled; under CI load that easily exceeds the 5s
+// default while the child's own budget is 10s (same genus as the providers.test.ts
+// timeout flake fixed in #1500).
+vi.setConfig({testTimeout: 30_000, hookTimeout: 30_000})
 const repository = 'repos/zilliztech/zdoc'
 const token = 'only-the-coordinator-may-read-this'
 const run = {id: 123, repository: {id: 660446555}, run_attempt: 2, head_sha: '1'.repeat(40), head_branch: 'master',

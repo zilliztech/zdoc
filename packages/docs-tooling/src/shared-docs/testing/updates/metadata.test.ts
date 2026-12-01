@@ -99,4 +99,4 @@ it('loads patcher, codec and local metadata boundary through the actual app-loca
     store.createMetadataStore().read({}).then(result=>{assert.equal(result.status,'unknown');process.stdout.write('app-local-task4-ok')});
   `,launcher,...modules,JSON.stringify(revision())],{encoding:'utf8',timeout:30_000})
   expect(output).toBe('app-local-task4-ok')
-})
+}, 30_000)
