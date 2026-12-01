@@ -8,7 +8,7 @@ import { request as httpsRequest } from 'node:https'
 import type { AddressInfo } from 'node:net'
 vi.mock('node:https', async importOriginal => ({...await importOriginal<typeof import('node:https')>(), request: vi.fn()}))
 import { initializeEvidence, rawSha256 } from '../../adapters/updates/evidence'
-import { verifyBatchFinalFreshness } from '../../adapters/updates/batch-github'
+import { verifyBatchFinalFreshness, verifyBatchPinsFreshness } from '../../adapters/updates/batch-github'
 import { acquireBatchRunLease, coordinatorBodyReader, LifecycleHttpError, publicGuidesReads, stageGuidesArchives } from '../../adapters/updates/guides-lifecycle-transport'
 import { createRemoteTransport } from '../../adapters/updates/remote-github'
 
@@ -126,25 +126,30 @@ it('rechecks both repositories over the stock transport and holds an unknown or 
   responses.set(devCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.dev}, merge_base_commit: {sha: pins.dev},
     files: [{filename: 'content/zh-CN/guides/tutorials/home.md', status: 'modified'}, {filename: 'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/home.md', status: 'modified'}]})
   await expect(verifyBatchFinalFreshness(expected, now)).resolves.toBeUndefined()
+  await expect(verifyBatchPinsFreshness(pins)).resolves.toBeUndefined()
 
   // Diverged/rewritten upstream history fails closed.
   responses.set(sourceCompare, {status: 'diverged', ahead_by: 1, behind_by: 1, base_commit: {sha: pins.source}, merge_base_commit: {sha: '8'.repeat(40)}})
   await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+  await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
   responses.set(sourceCompare, {status: 'ahead', ahead_by: 2, behind_by: 0, base_commit: {sha: pins.source}, merge_base_commit: {sha: pins.source}})
 
   // Protected master path or truncated diff fails closed.
   responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
     files: [{filename: 'shared-docs/guides/pages/database/page.yaml', status: 'modified'}]})
   await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+  await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
   responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
     files: Array.from({length: 300}, (_, index) => ({filename: `deploy/file-${index}.conf`, status: 'modified'}))})
   await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+  await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
   responses.set(zdoc + '/git/ref/heads/master', ref('master', pins.master))
 
   // Protected English Guides dev path fails closed.
   responses.set(devCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.dev}, merge_base_commit: {sha: pins.dev},
     files: [{filename: 'content/en/guides/tutorials/home.md', status: 'modified'}]})
   await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+  await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
   responses.set(zdoc + '/git/ref/heads/dev', ref('dev', pins.dev))
 
   responses.delete(sourceRef)

@@ -975,7 +975,7 @@ import {join, dirname, basename} from 'node:path'
 import {BatchScopeSchema, BatchQualifierRequestSchema, BatchQualificationSchema, BatchReceiptsRootSchema, BatchQualifiedPinsSchema,
   BatchQualifiedReportSchema, BatchCollectionIndexSchema, BatchCollectionPointerSchema, BatchVerifyControlSchema, BatchReplayFixtureSchema,
   type BatchScope, type BatchQualifierRequest, type BatchVerifyControl, type BatchReplayFixture, type BatchQualification} from './batch-collection-contract'
-import {acquireBatchRunLease, readBatchAttachmentPins, type BatchRunLease} from './guides-lifecycle-transport'
+import {acquireBatchRunLease, type BatchRunLease} from './guides-lifecycle-transport'
 import {createOwnedDirectory, readRegularBytes} from './evidence'
 import {takeMeasuredBatchQualification, type BatchQualifiedChild} from './toolset'
 import {BatchGitStore, batchBudget} from './batch-source'
@@ -1077,9 +1077,10 @@ async function qualifyMaterialTicket(ticket: BatchMaterialClosureTicket, kind: B
       if (!sealed.replayFixtureBytes || base.origin.kind !== 'replay' || batchSha256(sealed.replayFixtureBytes) !== base.origin.fixtureSha256) invalid()
       replay = parseBatchCanonical(sealed.replayFixtureBytes, BatchReplayFixtureSchema)
     }
-    const lease = await acquireBatchRunLease(store, replay), pins = await readBatchAttachmentPins(replay)
-    if (!same(pins, {master: base.pins.master, dev: base.pins.dev, source: base.pins.source}) ||
-      await resolveCommit(capture.root) !== base.pins.master) throw Error('BATCH_PIN_CHANGED')
+    const lease = await acquireBatchRunLease(store, replay)
+    const {verifyBatchPinsFreshness} = await import('./batch-github')
+    await verifyBatchPinsFreshness({master: base.pins.master, dev: base.pins.dev, source: base.pins.source}, replay?.pins, currentBatchLifetime()?.signal)
+    if (await resolveCommit(capture.root) !== base.pins.master) throw Error('BATCH_PIN_CHANGED')
     await recheckBatchSourceHead(sealed.sourceRepository, base.pins.source)
     if (replay) await verifyBatchReplayHeads(sealed.devRepository, base.pins)
     const scope = immutable(BatchScopeSchema.parse({base, run: lease.run, discoveryRef: sealed.discoveryRef, discoveryDigest: sealed.discoveryDigest,
