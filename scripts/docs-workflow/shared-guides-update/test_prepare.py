@@ -1019,6 +1019,81 @@ class AuthorityMethodTest(unittest.TestCase):
         codes = ["FETCH_PROFILE_CONTEXT_UNAVAILABLE", "FETCH_PROFILE_MISMATCH", "FETCH_PROFILE_ANCESTRY_UNPROVEN"]
         self.assertEqual(p.reason_codes(codes + ["FETCH_PROFILE_UNTRUSTED_PATH"]), codes)
 
+    def test_proved_edge_obligation_rereads_transient_history(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            blobs = root / "blobs"
+            blobs.mkdir()
+
+            def put(obj):
+                raw = p.batch_canonical(obj)
+                digest = p.sha256(raw)
+                (blobs / digest).write_bytes(raw)
+                return {"path": f"blobs/{digest}", "sha256": digest, "bytes": len(raw)}
+
+            parent_commit = "a" * 40
+            merge_commit = "b" * 40
+            old_next = "c" * 40
+            source_tip = "d" * 40
+            path = "site/en/userGuide/search-query-get/snapshots.md"
+            old_oid = "1" * 40
+            new_oid = "2" * 40
+
+            raw_parent = put({"commit": parent_commit, "entries": [{"path": path, "oid": old_oid}]})
+            raw_merge = put({"commit": merge_commit, "entries": [{"path": path, "oid": new_oid}]})
+            history_ref = put({
+                "commits": [parent_commit, merge_commit],
+                "interval": [
+                    {"commit": parent_commit, "rawRef": raw_parent},
+                    {"commit": merge_commit, "rawRef": raw_merge},
+                ],
+            })
+            evidence_ref = put({"objects": []})
+            at_lock_ref = put({"pageId": "snapshots"})
+
+            root_fd = os.open(root, os.O_RDONLY)
+            blobs_fd = os.open(blobs, os.O_RDONLY)
+            try:
+                reader = p._BatchReader(
+                    root_fd,
+                    blobs_fd,
+                    {
+                        "rootIdentity": p._BatchReader.identity(root_fd),
+                        "blobsIdentity": p._BatchReader.identity(blobs_fd),
+                    },
+                )
+                # Mirror _batch_material's initial transient read of header['historyRef'].
+                reader.blob(history_ref, parse=True, transient=True)
+                header = {
+                    "oldNext": old_next,
+                    "base": {"pins": {"source": source_tip}},
+                    "historyRef": history_ref,
+                    "rawMaterialRefs": [],
+                }
+                edge = {
+                    "parent": parent_commit,
+                    "commit": merge_commit,
+                    "oldOid": old_oid,
+                    "newOid": new_oid,
+                    "newPath": path,
+                    "seedKey": "pr:3824",
+                    "associationResult": "complete",
+                    "evidenceRefs": [evidence_ref],
+                    "atLockRef": at_lock_ref,
+                }
+                obligation = {
+                    "range": {"from": old_next, "to": source_tip},
+                    "seedKey": "pr:3824",
+                    "supportRefs": sorted([evidence_ref, at_lock_ref], key=lambda r: r["sha256"]),
+                    "status": "consumed",
+                    "reason": "ACTUAL_CONSUMED_PATH",
+                    "consumedPaths": [path],
+                }
+                p._batch_verify_proved_edge_obligation(reader, obligation, header, edge, deferred=False)
+            finally:
+                os.close(root_fd)
+                os.close(blobs_fd)
+
 
 if __name__ == "__main__":
     unittest.main()

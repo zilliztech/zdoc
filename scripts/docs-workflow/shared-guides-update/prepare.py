@@ -2004,7 +2004,7 @@ def _batch_verify_proved_edge_obligation(reader, obligation, header, edge, defer
     require(obligation['range'] == {'from': header['oldNext'], 'to': header['base']['pins']['source']}
             and obligation['seedKey'] == edge['seedKey']
             and obligation['supportRefs'] == sorted(edge['evidenceRefs'] + [subtype], key=lambda r: r['sha256']), reason)
-    history = reader.blob(header['historyRef'], parse=True)
+    history = reader.blob(header['historyRef'], parse=True, transient=True)
     raw_refs = [(r['commit'], r['ref']) for r in header['rawMaterialRefs']]
     raw_refs.extend((r['commit'], r['rawRef']) for r in history['interval'])
     used = False
