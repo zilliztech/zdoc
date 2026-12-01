@@ -472,8 +472,29 @@ async function testValidateChannelCodeDirectivesRejectsStructuralErrors() {
     })
 }
 
+async function testFilterContentLiftsNextChannelTagsFromInlineCode() {
+    await withWriter(async writer => {
+        const markdown = [
+            '| `<NextChannel action="exclude">custom_api_key`</NextChannel> | `<NextChannel action="exclude">*`</NextChannel> | `<NextChannel action="exclude">-`<br/></NextChannel> |',
+            '| `<NextChannel action="include">service_account`<br/></NextChannel> | <NextChannel action="include">`org_role</NextChannel>` |',
+            'Balanced literal example: `<NextChannel action="include">staged</NextChannel>` stays intact.',
+            '```markdown',
+            '| `<NextChannel action="exclude">fenced_example`</NextChannel> |',
+            '```',
+        ].join('\n')
+
+        const filtered = writer.__filter_content(markdown, 'zilliz.saas')
+
+        assert.ok(filtered.includes('| <NextChannel action="exclude">`custom_api_key`</NextChannel> | <NextChannel action="exclude">`*`</NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> |'))
+        assert.ok(filtered.includes('| <NextChannel action="include">`service_account`<br/></NextChannel> | <NextChannel action="include">`org_role`</NextChannel> |'))
+        assert.ok(filtered.includes('Balanced literal example: `<NextChannel action="include">staged</NextChannel>` stays intact.'))
+        assert.ok(filtered.includes('| `<NextChannel action="exclude">fenced_example`</NextChannel> |'))
+    })
+}
+
 async function run() {
     await testFilterContentPassesNextChannelTagsThrough()
+    await testFilterContentLiftsNextChannelTagsFromInlineCode()
     await testFilterContentRejectsReservedChannelTargets()
     await testValidateNextChannelTagsAcceptsWellFormedTags()
     await testValidateNextChannelTagsRejectsStructuralErrors()

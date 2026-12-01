@@ -1388,11 +1388,59 @@ class larkDocWriter {
         this.__reject_reserved_channel_targets(matchFilterTags(text))
 
         const resolved = resolveIncludeSpans(text, targets)
-        return resolved.replace(/(\s*\n){3,}/g, '\n\n')
-            .replace(/<br>/g, '<br/>')
-            .replace(/(<br\/>){2,}/, "<br/>")
-            .replace("<br\/></p>", "</p>")
-            .replace(/\n\s*<tr>\n(\s*<td.*><p><\/p><\/td>\n)*\s*<\/tr>/g, '');
+        return this.__lift_next_channel_tags_from_inline_code(
+            resolved.replace(/(\s*\n){3,}/g, '\n\n')
+                .replace(/<br>/g, '<br/>')
+                .replace(/(<br\/>){2,}/, "<br/>")
+                .replace("<br\/></p>", "</p>")
+                .replace(/\n\s*<tr>\n(\s*<td.*><p><\/p><\/td>\n)*\s*<\/tr>/g, ''),
+        );
+    }
+
+    // In Feishu's rich-text editor, typing `<NextChannel action="include|exclude">`
+    // immediately before an inline-code token (or `</NextChannel>` immediately after
+    // it) inherits the inline-code style on the tag, emitting shapes like
+    // `` `<NextChannel action="exclude">custom_api_key`</NextChannel> ``. MDX parses
+    // backticks before JSX and rejects the unmatched closing tag. Lift an unbalanced
+    // leading open tag or trailing close tag outside the inline-code delimiters while
+    // leaving balanced literal examples (both tags inside the same span) and fenced
+    // code blocks untouched.
+    __lift_next_channel_tags_from_inline_code (markdown) {
+        if (typeof markdown !== 'string' || !markdown.includes('NextChannel')) return markdown
+        const lines = markdown.split('\n')
+        let fenceChar = null
+        let fenceLen = 0
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i]
+            const fenceMatch = line.match(/^\s*(`{3,}|~{3,})/)
+            if (fenceMatch) {
+                const marker = fenceMatch[1]
+                if (!fenceChar) {
+                    fenceChar = marker[0]
+                    fenceLen = marker.length
+                } else if (marker[0] === fenceChar && marker.length >= fenceLen && /^\s*(`{3,}|~{3,})\s*$/.test(line)) {
+                    fenceChar = null
+                    fenceLen = 0
+                }
+                continue
+            }
+            if (fenceChar || !line.includes('NextChannel') || !line.includes('`')) continue
+            lines[i] = line.replace(/(`+)([^`\n]+?)\1/g, (full, ticks, inner) => {
+                const hasOpen = /<NextChannel\b[^>]*>/.test(inner)
+                const hasClose = inner.includes('</NextChannel>')
+                if (hasOpen && hasClose) return full
+                if (hasOpen) {
+                    const openMatch = inner.match(/^(<NextChannel\s+action="(?:include|exclude)">)([\s\S]+)$/)
+                    if (openMatch) return `${openMatch[1]}${ticks}${openMatch[2]}${ticks}`
+                }
+                if (hasClose) {
+                    const closeMatch = inner.match(/^([\s\S]+)(<\/NextChannel>)$/)
+                    if (closeMatch) return `${ticks}${closeMatch[1]}${ticks}${closeMatch[2]}`
+                }
+                return full
+            })
+        }
+        return lines.join('\n')
     }
 
     // The include/exclude tags filter on the product/edition axis only. A
