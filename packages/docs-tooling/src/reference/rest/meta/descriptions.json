@@ -517,5 +517,41 @@
     "milvus": {
       "name": "Snapshot (v2)"
     }
+  },
+  {
+    "name": "service-accounts-v2",
+    "description": "Endpoints for managing service accounts, their project assignments, and their API keys.",
+    "x-i18n": {
+      "zh-CN": {
+        "description": "管理 Service Account、其项目分配及其 API Key 的接口。"
+      },
+      "ja-JP": {
+        "description": "サービスアカウント、そのプロジェクト割り当て、API Key を管理するエンドポイント。"
+      }
+    }
+  },
+  {
+    "name": "model-integrations-v2",
+    "description": "Endpoints for managing model provider integrations and validating their credentials.",
+    "x-i18n": {
+      "zh-CN": {
+        "description": "管理模型服务商集成并校验其凭据的接口。"
+      },
+      "ja-JP": {
+        "description": "モデルプロバイダー統合を管理し、認証情報を検証するエンドポイント。"
+      }
+    }
+  },
+  {
+    "name": "cluster-version-selection-v2",
+    "description": "Endpoints for querying eligible cluster version options for creation and restore.",
+    "x-i18n": {
+      "zh-CN": {
+        "description": "查询新建与恢复场景下可选集群版本的接口。"
+      },
+      "ja-JP": {
+        "description": "作成とリストアで選択可能なクラスターバージョンのオプションを照会するエンドポイント。"
+      }
+    }
   }
 ]

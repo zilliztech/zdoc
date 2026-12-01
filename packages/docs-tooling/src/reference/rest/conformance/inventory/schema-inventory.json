@@ -12,7 +12,7 @@
   "08-partition-operations-v2.json": "77c60f81b12a",
   "09-role-operations-v2.json": "7930c706c338",
   "10-resource-group-v2.json": "f3d4eac72970",
-  "11-import-operations-v2.json": "f2d178de15b7",
+  "11-import-operations-v2.json": "e7388b178afd",
   "12-alias-operations-v2.json": "ee3a49401ffb",
   "13-user-operations-v2.json": "10756aa34d80",
   "14-privilege-group-operations-v2.json": "813768dc3ff8",
@@ -20,28 +20,31 @@
   "16-cluster-operations.json": "916016983ec0",
   "17-pipeline-operations.json": "e4786d64b14d",
   "18-cloud-meta-v2.json": "d8020e32b257",
-  "19-extract-load-and-transform-v2.json": "d94b1ce6f5d1",
-  "20-volume-operations-v2.json": "b81e8c51da3b",
+  "19-extract-load-and-transform-v2.json": "22d968006116",
+  "20-volume-operations-v2.json": "aa8abdc4d781",
   "21-project-operations-v2.json": "ac3db53599f7",
-  "22-cluster-operations-v2.json": "96d0d9d11cef",
-  "23-cloud-migration-v2.json": "b5bb01e8bf7c",
-  "24-backup-and-restore-v2.json": "ff9aebb65bc1",
-  "25-metrics-and-alerts-v2.json": "6be8270e9f1f",
+  "22-cluster-operations-v2.json": "3a8551fa2a43",
+  "23-cloud-migration-v2.json": "3b838a159f91",
+  "24-backup-and-restore-v2.json": "23458b364f70",
+  "25-metrics-and-alerts-v2.json": "8660bd661237",
   "26-cloud-job-v2.json": "ced1a80f1f94",
-  "27-invoices-v2.json": "e6d0377f311f",
+  "27-invoices-v2.json": "72f16e0e01c7",
   "28-usage-v2.json": "846526bc2445",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "9cba0ce6ed90",
-  "31-storage-integration-v2.json": "c046a25cf024",
-  "32-spark-job-v2.json": "098372f04fa2",
+  "31-storage-integration-v2.json": "19edbb071c9f",
+  "32-spark-job-v2.json": "2af891fe994f",
   "33-on-demand-cluster-operations-v2.json": "78389d95851a",
-  "34-cloud-access-control-operations-v2.json": "44480756ee78",
-  "35-cloud-api-key-operations-v2.json": "3b79107fdc4e",
+  "34-cloud-access-control-operations-v2.json": "1191df463986",
+  "35-cloud-api-key-operations-v2.json": "a1e3d0e0da13",
   "36-private-endpoint-operations-v2.json": "3554af9b1a65",
   "37-file-resource-operations-v2.json": "e72da7299dd3",
-  "38-snapshot-operations-v2.json": "645d719b4ab2"
+  "38-snapshot-operations-v2.json": "645d719b4ab2",
+  "39-service-account-operations-v2.json": "593b904f3b02",
+  "40-model-integration-operations-v2.json": "57c17b0ab16d",
+  "41-cluster-version-selection-v2.json": "fc2fde5bdb46"
  },
- "operationCount": 240,
+ "operationCount": 283,
  "operations": [
   {
    "fragment": "01-import-operations.json",
@@ -17818,7 +17821,7 @@
          "name": "collectionName",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "partitionName",
@@ -17845,9 +17848,7 @@
          }
         }
        ],
-       "required": [
-        "collectionName"
-       ]
+       "required": []
       },
       {
        "type": "object",
@@ -17874,7 +17875,7 @@
          "name": "collectionName",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "partitionName",
@@ -17901,9 +17902,7 @@
          }
         }
        ],
-       "required": [
-        "collectionName"
-       ]
+       "required": []
       },
       {
        "type": "object",
@@ -17924,7 +17923,7 @@
          "name": "collectionName",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "partitionName",
@@ -17983,9 +17982,7 @@
          "required": false
         }
        ],
-       "required": [
-        "collectionName"
-       ]
+       "required": []
       },
       {
        "type": "object",
@@ -18012,7 +18009,7 @@
          "name": "collectionName",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "partitionName",
@@ -18071,9 +18068,7 @@
          "required": false
         }
        ],
-       "required": [
-        "collectionName"
-       ]
+       "required": []
       },
       {
        "type": "object",
@@ -18088,7 +18083,7 @@
          "name": "collectionName",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "partitionName",
@@ -18100,7 +18095,7 @@
          "name": "files",
          "in": "body",
          "type": "array",
-         "required": true,
+         "required": false,
          "items": {
           "type": "array",
           "items": {
@@ -18117,10 +18112,7 @@
          "dynamic": true
         }
        ],
-       "required": [
-        "collectionName",
-        "files"
-       ]
+       "required": []
       }
      ]
     }
@@ -18241,7 +18233,7 @@
          "name": "clusterId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "projectId",
@@ -18276,9 +18268,7 @@
          "required": false
         }
        ],
-       "required": [
-        "clusterId"
-       ]
+       "required": []
       },
       {
        "type": "object",
@@ -18734,12 +18724,11 @@
          "name": "clusterId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         }
        ],
        "required": [
-        "jobId",
-        "clusterId"
+        "jobId"
        ]
       },
       {
@@ -18755,19 +18744,17 @@
          "name": "projectId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "regionId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         }
        ],
        "required": [
-        "jobId",
-        "projectId",
-        "regionId"
+        "jobId"
        ]
       },
       {
@@ -28303,31 +28290,31 @@
          "name": "clusterId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "dbName",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "collectionName",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "destDbName",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "destCollectionName",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "dataSource",
@@ -28467,13 +28454,7 @@
          "required": false
         }
        ],
-       "required": [
-        "clusterId",
-        "dbName",
-        "collectionName",
-        "destDbName",
-        "destCollectionName"
-       ]
+       "required": []
       },
       {
        "type": "object",
@@ -28482,31 +28463,31 @@
          "name": "clusterId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "dbName",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "collectionName",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "destDbName",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "destCollectionName",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "dataSource",
@@ -28646,13 +28627,7 @@
          "required": false
         }
        ],
-       "required": [
-        "clusterId",
-        "dbName",
-        "collectionName",
-        "destDbName",
-        "destCollectionName"
-       ]
+       "required": []
       }
      ]
     }
@@ -28757,7 +28732,7 @@
     {
      "name": "projectId",
      "in": "query",
-     "required": true,
+     "required": false,
      "schemaType": "string"
     },
     {
@@ -29587,6 +29562,608 @@
       }
      }
     ]
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "20-volume-operations-v2.json",
+   "path": "/v2/volumes/{VOLUME_NAME}/files",
+   "method": "get",
+   "summary": "List Volume Files",
+   "tags": [
+    "Volume Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "VOLUME_NAME",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "prefix",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    },
+    {
+     "name": "continuationToken",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "items",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "name",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "path",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "size",
+              "in": "body",
+              "type": "integer",
+              "required": false,
+              "format": "int64"
+             },
+             {
+              "name": "etag",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "dir",
+              "in": "body",
+              "type": "boolean",
+              "required": false
+             },
+             {
+              "name": "lastUpdateMilli",
+              "in": "body",
+              "type": "integer",
+              "required": false,
+              "format": "int64"
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "prefix",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "continuationToken",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "truncated",
+           "in": "body",
+           "type": "boolean",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "20-volume-operations-v2.json",
+   "path": "/v2/volumes/{VOLUME_NAME}/files",
+   "method": "delete",
+   "summary": "Delete Volume Files",
+   "tags": [
+    "Volume Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "VOLUME_NAME",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "prefix",
+     "in": "query",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "dir",
+     "in": "query",
+     "required": true,
+     "schemaType": "boolean"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "volumeName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "prefix",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "dir",
+           "in": "body",
+           "type": "boolean",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "20-volume-operations-v2.json",
+   "path": "/v2/volumes/apply",
+   "method": "post",
+   "summary": "Apply for Volume Upload Credentials",
+   "tags": [
+    "Volume Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "volumeName",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "projectId",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "regionId",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "clusterId",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "path",
+       "in": "body",
+       "type": "string",
+       "required": false
+      }
+     ],
+     "required": []
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "endpoint",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "cloud",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "region",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "bucketName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "uploadPath",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "remotePath",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "credentials",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
+            {
+             "name": "tmpAK",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "tmpSK",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "sessionToken",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "expireTime",
+             "in": "body",
+             "type": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "condition",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
+            {
+             "name": "maxContentLength",
+             "in": "body",
+             "type": "integer",
+             "required": false,
+             "format": "int64"
+            },
+            {
+             "name": "maxFileNumber",
+             "in": "body",
+             "type": "integer",
+             "required": false,
+             "format": "int64"
+            }
+           ]
+          },
+          {
+           "name": "volumeName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "volumePrefix",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "20-volume-operations-v2.json",
+   "path": "/v2/volumes/presignRead",
+   "method": "post",
+   "summary": "Presign a Volume File for Download",
+   "tags": [
+    "Volume Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "volumeName",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "relativePath",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "expireSeconds",
+       "in": "body",
+       "type": "integer",
+       "required": false,
+       "default": 3600,
+       "format": "int32"
+      }
+     ],
+     "required": [
+      "relativePath",
+      "volumeName"
+     ]
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [
+          "contentLength",
+          "expiresAt",
+          "url"
+         ],
+         "fields": [
+          {
+           "name": "url",
+           "in": "body",
+           "type": "string",
+           "required": true
+          },
+          {
+           "name": "expiresAt",
+           "in": "body",
+           "type": "integer",
+           "required": true,
+           "format": "int64"
+          },
+          {
+           "name": "contentLength",
+           "in": "body",
+           "type": "integer",
+           "required": true,
+           "format": "int64"
+          },
+          {
+           "name": "etag",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "lastUpdateMilli",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int64"
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -31123,13 +31700,15 @@
        "name": "bucketInfo",
        "in": "body",
        "type": "object",
-       "required": [],
+       "required": [
+        "bucketName"
+       ],
        "fields": [
         {
          "name": "bucketName",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": true
         },
         {
          "name": "prefix",
@@ -31271,6 +31850,33 @@
        "type": "integer",
        "required": false,
        "format": "int64"
+      },
+      {
+       "name": "version",
+       "in": "body",
+       "type": "object",
+       "required": [
+        "channel",
+        "milvusVersion"
+       ],
+       "fields": [
+        {
+         "name": "milvusVersion",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "channel",
+         "in": "body",
+         "type": "string",
+         "required": true,
+         "enum": [
+          "GA",
+          "PUBLIC_PREVIEW"
+         ]
+        }
+       ]
       }
      ],
      "required": [
@@ -32800,7 +33406,7 @@
        "name": "replica",
        "in": "body",
        "type": "integer",
-       "required": true,
+       "required": false,
        "format": "int64"
       },
       {
@@ -32865,9 +33471,7 @@
        ]
       }
      ],
-     "required": [
-      "replica"
-     ]
+     "required": []
     }
    },
    "response": {
@@ -33168,6 +33772,561 @@
       }
      }
     ]
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "22-cluster-operations-v2.json",
+   "path": "/v2/clusters/{CLUSTER_ID}/labels",
+   "method": "get",
+   "summary": "Get Cluster Labels",
+   "tags": [
+    "Cluster Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "CLUSTER_ID",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "labels",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [],
+           "dynamic": true
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "22-cluster-operations-v2.json",
+   "path": "/v2/clusters/{CLUSTER_ID}/labels",
+   "method": "put",
+   "summary": "Replace Cluster Labels",
+   "tags": [
+    "Cluster Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "CLUSTER_ID",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "labels",
+       "in": "body",
+       "type": "object",
+       "required": [],
+       "fields": [],
+       "dynamic": true
+      }
+     ],
+     "required": []
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "clusterId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "prompt",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "22-cluster-operations-v2.json",
+   "path": "/v2/clusters/createVectorLake",
+   "method": "post",
+   "summary": "Create VectorLake Instance",
+   "tags": [
+    "Cluster Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "projectId",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "regionId",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "sessionTTL",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "maxQueryNodeCU",
+       "in": "body",
+       "type": "integer",
+       "required": false,
+       "format": "int32"
+      },
+      {
+       "name": "maxQueryNodeReplicas",
+       "in": "body",
+       "type": "integer",
+       "required": false,
+       "format": "int32"
+      }
+     ],
+     "required": [
+      "projectId",
+      "regionId"
+     ]
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "clusterId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "prompt",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "username",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "password",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "22-cluster-operations-v2.json",
+   "path": "/v2/clusters/{CLUSTER_ID}/modifyProperties",
+   "method": "post",
+   "summary": "Modify Cluster Properties",
+   "tags": [
+    "Cluster Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "CLUSTER_ID",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "Accept",
+     "in": "header",
+     "required": false,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "clusterName",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "description",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "publicAddressEnabled",
+       "in": "body",
+       "type": "boolean",
+       "required": false
+      }
+     ],
+     "required": []
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "clusterId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "prompt",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "22-cluster-operations-v2.json",
+   "path": "/v2/clusters/onDemandClusters/{CLUSTER_ID}/modifyProperties",
+   "method": "post",
+   "summary": "Update On-Demand Cluster Info",
+   "tags": [
+    "Cluster Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "CLUSTER_ID",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "OrgId",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "clusterName",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "description",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "publicAddressEnabled",
+       "in": "body",
+       "type": "boolean",
+       "required": false
+      }
+     ],
+     "required": []
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "clusterId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "prompt",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -33574,11 +34733,10 @@
        "type": "object",
        "required": [
         "clusterName",
-        "projectId",
-        "regionId",
-        "plan",
+        "cuSize",
         "cuType",
-        "cuSize"
+        "projectId",
+        "regionId"
        ],
        "fields": [
         {
@@ -33603,10 +34761,11 @@
          "name": "plan",
          "in": "body",
          "type": "string",
-         "required": true,
+         "required": false,
          "enum": [
           "Standard",
-          "Enterprise"
+          "Enterprise",
+          "BusinessCritical"
          ]
         },
         {
@@ -33624,7 +34783,8 @@
          "name": "cuSize",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int64"
         }
        ]
       },
@@ -35547,7 +36707,7 @@
     {
      "name": "projectId",
      "in": "query",
-     "required": true,
+     "required": false,
      "schemaType": "string"
     },
     {
@@ -37136,6 +38296,32 @@
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
   {
+   "fragment": "25-metrics-and-alerts-v2.json",
+   "path": "/v2/clusters/{CLUSTER_ID}/metrics/export",
+   "method": "get",
+   "summary": "Export Cluster Metrics",
+   "tags": [
+    "Metrics & Alerts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "CLUSTER_ID",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": null,
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
    "fragment": "26-cloud-job-v2.json",
    "path": "/v2/jobs/{JOB_ID}",
    "method": "get",
@@ -37863,6 +39049,78 @@
       }
      }
     ]
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "27-invoices-v2.json",
+   "path": "/v2/invoices/{INVOICE_ID}/downloadPdf",
+   "method": "get",
+   "summary": "Download Invoice PDF",
+   "tags": [
+    "Invoices (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "INVOICE_ID",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "string",
+         "required": false
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -40931,7 +42189,7 @@
     {
      "name": "projectId",
      "in": "query",
-     "required": true,
+     "required": false,
      "schemaType": "string"
     },
     {
@@ -41151,7 +42409,7 @@
          "name": "projectId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "name",
@@ -41169,7 +42427,7 @@
          "name": "regionId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "bucketName",
@@ -41229,9 +42487,7 @@
         }
        ],
        "required": [
-        "projectId",
         "name",
-        "regionId",
         "bucketName"
        ]
       },
@@ -41242,7 +42498,7 @@
          "name": "projectId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "name",
@@ -41260,7 +42516,7 @@
          "name": "regionId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "bucketName",
@@ -41320,9 +42576,7 @@
         }
        ],
        "required": [
-        "projectId",
         "name",
-        "regionId",
         "bucketName"
        ]
       },
@@ -41333,7 +42587,7 @@
          "name": "projectId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "name",
@@ -41351,7 +42605,7 @@
          "name": "regionId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "bucketName",
@@ -41411,9 +42665,7 @@
         }
        ],
        "required": [
-        "projectId",
         "name",
-        "regionId",
         "bucketName"
        ]
       },
@@ -41424,7 +42676,7 @@
          "name": "projectId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "name",
@@ -41442,7 +42694,7 @@
          "name": "regionId",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         },
         {
          "name": "bucketName",
@@ -41502,9 +42754,7 @@
         }
        ],
        "required": [
-        "projectId",
         "name",
-        "regionId",
         "bucketName"
        ]
       }
@@ -42494,7 +43744,7 @@
     {
      "name": "type",
      "in": "query",
-     "required": true,
+     "required": false,
      "schemaType": "string"
     },
     {
@@ -42571,7 +43821,8 @@
            "name": "total",
            "in": "body",
            "type": "integer",
-           "required": false
+           "required": false,
+           "format": "int64"
           },
           {
            "name": "items",
@@ -42585,19 +43836,19 @@
               "name": "jobId",
               "in": "body",
               "type": "string",
-              "required": true
+              "required": false
              },
              {
               "name": "projectId",
               "in": "body",
               "type": "string",
-              "required": true
+              "required": false
              },
              {
               "name": "type",
               "in": "body",
               "type": "string",
-              "required": true
+              "required": false
              },
              {
               "name": "description",
@@ -42609,13 +43860,23 @@
               "name": "status",
               "in": "body",
               "type": "string",
-              "required": true
+              "required": false,
+              "enum": [
+               "PENDING",
+               "PREPARING",
+               "RUNNING",
+               "SUCCEEDED",
+               "FAILED",
+               "TIMEOUT",
+               "CANCELED",
+               "CANCELLING"
+              ]
              },
              {
               "name": "regionId",
               "in": "body",
               "type": "string",
-              "required": true
+              "required": false
              },
              {
               "name": "clusterId",
@@ -42649,14 +43910,14 @@
               "format": "int64"
              }
             ],
-            "required": [
-             "jobId",
-             "projectId",
-             "type",
-             "status",
-             "regionId"
-            ]
+            "required": []
            }
+          },
+          {
+           "name": "nextPageToken",
+           "in": "body",
+           "type": "string",
+           "required": false
           }
          ]
         }
@@ -42768,31 +44029,95 @@
          "name": "data",
          "in": "body",
          "type": "object",
-         "required": [
-          "jobId",
-          "projectId",
-          "type",
-          "status",
-          "regionId"
-         ],
+         "required": [],
          "fields": [
+          {
+           "name": "result",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
+            {
+             "name": "volumeName",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "manifestPath",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "format",
+             "in": "body",
+             "type": "string",
+             "required": false,
+             "enum": [
+              "parquet"
+             ]
+            },
+            {
+             "name": "queryCount",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "hitCount",
+             "in": "body",
+             "type": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "progress",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
+            {
+             "name": "phase",
+             "in": "body",
+             "type": "string",
+             "required": false,
+             "enum": [
+              "DONE"
+             ]
+            },
+            {
+             "name": "queryCount",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "completedQueries",
+             "in": "body",
+             "type": "string",
+             "required": false
+            }
+           ]
+          },
           {
            "name": "jobId",
            "in": "body",
            "type": "string",
-           "required": true
+           "required": false
           },
           {
            "name": "projectId",
            "in": "body",
            "type": "string",
-           "required": true
+           "required": false
           },
           {
            "name": "type",
            "in": "body",
            "type": "string",
-           "required": true
+           "required": false
           },
           {
            "name": "description",
@@ -42804,13 +44129,13 @@
            "name": "status",
            "in": "body",
            "type": "string",
-           "required": true
+           "required": false
           },
           {
            "name": "regionId",
            "in": "body",
            "type": "string",
-           "required": true
+           "required": false
           },
           {
            "name": "clusterId",
@@ -42822,22 +44147,19 @@
            "name": "artifact",
            "in": "body",
            "type": "object",
-           "required": [
-            "volumeName",
-            "path"
-           ],
+           "required": [],
            "fields": [
             {
              "name": "volumeName",
              "in": "body",
              "type": "string",
-             "required": true
+             "required": false
             },
             {
              "name": "path",
              "in": "body",
              "type": "string",
-             "required": true
+             "required": false
             }
            ]
           },
@@ -43016,7 +44338,11 @@
                 "name": "code",
                 "in": "body",
                 "type": "string",
-                "required": false
+                "required": false,
+                "enum": [
+                 "SOURCE_COLUMN_MISSING",
+                 "SOURCE_COLUMN_TYPE_MISMATCH"
+                ]
                },
                {
                 "name": "sourceColumn",
@@ -43461,7 +44787,7 @@
        "name": "regionId",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "input",
@@ -43588,7 +44914,7 @@
        "name": "primaryKeyField",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "keepBy",
@@ -43597,10 +44923,7 @@
        "required": false
       }
      ],
-     "required": [
-      "regionId",
-      "primaryKeyField"
-     ]
+     "required": []
     }
    },
    "response": null,
@@ -43649,7 +44972,7 @@
        "name": "regionId",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "input",
@@ -43776,13 +45099,13 @@
        "name": "primaryKeyField",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "vectorField",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "keepBy",
@@ -43823,11 +45146,7 @@
        "format": "double"
       }
      ],
-     "required": [
-      "regionId",
-      "primaryKeyField",
-      "vectorField"
-     ]
+     "required": []
     }
    },
    "response": null,
@@ -44080,7 +45399,7 @@
        "name": "regionId",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "input",
@@ -44207,13 +45526,13 @@
        "name": "primaryKeyField",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "vectorField",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "outputWithFeatures",
@@ -44229,11 +45548,7 @@
        "format": "int32"
       }
      ],
-     "required": [
-      "regionId",
-      "primaryKeyField",
-      "vectorField"
-     ]
+     "required": []
     }
    },
    "response": null,
@@ -44276,25 +45591,25 @@
        "name": "clusterId",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "dbName",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "collectionName",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "fields",
        "in": "body",
        "type": "array",
-       "required": true,
+       "required": false,
        "items": {
         "type": "string"
        }
@@ -44311,13 +45626,13 @@
        "name": "mode",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "resourceSize",
        "in": "body",
        "type": "string",
-       "required": true,
+       "required": false,
        "enum": [
         "SMALL",
         "MEDIUM",
@@ -44331,20 +45646,11 @@
        "name": "timeoutSeconds",
        "in": "body",
        "type": "integer",
-       "required": true,
+       "required": false,
        "format": "int64"
       }
      ],
-     "required": [
-      "clusterId",
-      "dbName",
-      "collectionName",
-      "fields",
-      "columnMapping",
-      "mode",
-      "resourceSize",
-      "timeoutSeconds"
-     ]
+     "required": []
     }
    },
    "response": null,
@@ -44387,25 +45693,25 @@
        "name": "clusterId",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "dbName",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "collectionName",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "fields",
        "in": "body",
        "type": "array",
-       "required": true,
+       "required": false,
        "items": {
         "type": "string"
        }
@@ -44422,7 +45728,7 @@
        "name": "resourceSize",
        "in": "body",
        "type": "string",
-       "required": true,
+       "required": false,
        "enum": [
         "SMALL",
         "MEDIUM",
@@ -44436,22 +45742,816 @@
        "name": "timeoutSeconds",
        "in": "body",
        "type": "integer",
-       "required": true,
+       "required": false,
        "format": "int64"
       }
      ],
-     "required": [
-      "clusterId",
-      "dbName",
-      "collectionName",
-      "fields",
-      "columnMapping",
-      "resourceSize",
-      "timeoutSeconds"
-     ]
+     "required": []
     }
    },
    "response": null,
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "32-spark-job-v2.json",
+   "path": "/v2/projects/{projectId}/jobs/{jobId}/logs",
+   "method": "get",
+   "summary": "Get Spark Job Logs",
+   "tags": [
+    "Batch Job (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "projectId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "jobId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "start",
+     "in": "query",
+     "required": false,
+     "schemaType": "integer"
+    },
+    {
+     "name": "end",
+     "in": "query",
+     "required": false,
+     "schemaType": "integer"
+    },
+    {
+     "name": "keyword",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    },
+    {
+     "name": "limit",
+     "in": "query",
+     "required": false,
+     "schemaType": "integer"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "jobId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "applicationId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "entries",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "timestamp",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "pod",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "container",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "line",
+              "in": "body",
+              "type": "string",
+              "required": false
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "truncated",
+           "in": "body",
+           "type": "boolean",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "32-spark-job-v2.json",
+   "path": "/v2/projects/{projectId}/jobs/exactSearch",
+   "method": "post",
+   "summary": "Create Exact Search Job",
+   "tags": [
+    "Batch Job (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "projectId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "Idempotency-Key",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "description",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "regionId",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "input",
+       "in": "body",
+       "type": "object",
+       "required": [
+        "type",
+        "vectorField"
+       ],
+       "fields": [
+        {
+         "name": "type",
+         "in": "body",
+         "type": "string",
+         "required": true,
+         "enum": [
+          "collection",
+          "volume"
+         ]
+        },
+        {
+         "name": "volumeName",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "primaryKeyField",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "vectorField",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "paths",
+         "in": "body",
+         "type": "array",
+         "required": false,
+         "items": {
+          "type": "string"
+         }
+        },
+        {
+         "name": "format",
+         "in": "body",
+         "type": "string",
+         "required": false,
+         "enum": [
+          "parquet",
+          "json"
+         ],
+         "default": "parquet"
+        },
+        {
+         "name": "clusterId",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "dbName",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "collectionName",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "snapshotName",
+         "in": "body",
+         "type": "string",
+         "required": false
+        }
+       ]
+      },
+      {
+       "name": "output",
+       "in": "body",
+       "type": "object",
+       "required": [
+        "path",
+        "type",
+        "volumeName"
+       ],
+       "fields": [
+        {
+         "name": "type",
+         "in": "body",
+         "type": "string",
+         "required": true,
+         "enum": [
+          "volume"
+         ]
+        },
+        {
+         "name": "volumeName",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "path",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "format",
+         "in": "body",
+         "type": "string",
+         "required": false,
+         "enum": [
+          "parquet"
+         ],
+         "default": "parquet"
+        },
+        {
+         "name": "writeMode",
+         "in": "body",
+         "type": "string",
+         "required": false,
+         "enum": [
+          "ERROR_IF_EXISTS"
+         ],
+         "default": "ERROR_IF_EXISTS"
+        }
+       ]
+      },
+      {
+       "name": "query",
+       "in": "body",
+       "type": "object",
+       "required": [
+        "metric",
+        "paths",
+        "vectorField",
+        "volumeName"
+       ],
+       "fields": [
+        {
+         "name": "volumeName",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "paths",
+         "in": "body",
+         "type": "array",
+         "required": true,
+         "items": {
+          "type": "string"
+         }
+        },
+        {
+         "name": "format",
+         "in": "body",
+         "type": "string",
+         "required": false,
+         "enum": [
+          "parquet",
+          "json"
+         ],
+         "default": "parquet"
+        },
+        {
+         "name": "primaryKeyField",
+         "in": "body",
+         "type": "string",
+         "required": false,
+         "default": "query_id"
+        },
+        {
+         "name": "vectorField",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "metric",
+         "in": "body",
+         "type": "string",
+         "required": true,
+         "enum": [
+          "L2",
+          "IP",
+          "COSINE"
+         ]
+        },
+        {
+         "name": "topK",
+         "in": "body",
+         "type": "integer",
+         "required": false,
+         "default": 100,
+         "format": "int32"
+        }
+       ]
+      },
+      {
+       "name": "resourceSize",
+       "in": "body",
+       "type": "string",
+       "required": false,
+       "enum": [
+        "SMALL",
+        "MEDIUM",
+        "LARGE",
+        "XLARGE",
+        "2XLARGE",
+        "3XLARGE"
+       ],
+       "default": "SMALL"
+      },
+      {
+       "name": "timeoutSeconds",
+       "in": "body",
+       "type": "integer",
+       "required": false,
+       "format": "int32"
+      }
+     ],
+     "required": [
+      "input",
+      "output",
+      "query",
+      "regionId"
+     ]
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": []
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "32-spark-job-v2.json",
+   "path": "/v2/projects/{projectId}/jobs/pyspark",
+   "method": "post",
+   "summary": "Create PySpark Job",
+   "tags": [
+    "Batch Job (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "projectId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "Idempotency-Key",
+     "in": "header",
+     "required": false,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "description",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "regionId",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "input",
+       "in": "body",
+       "type": "object",
+       "required": [],
+       "fields": [
+        {
+         "name": "type",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "volumeName",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "path",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "format",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "writeMode",
+         "in": "body",
+         "type": "string",
+         "required": false
+        }
+       ]
+      },
+      {
+       "name": "output",
+       "in": "body",
+       "type": "object",
+       "required": [],
+       "fields": [
+        {
+         "name": "type",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "volumeName",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "path",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "format",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "writeMode",
+         "in": "body",
+         "type": "string",
+         "required": false
+        }
+       ]
+      },
+      {
+       "name": "resourceSize",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "timeoutSeconds",
+       "in": "body",
+       "type": "integer",
+       "required": false,
+       "format": "int32"
+      },
+      {
+       "name": "artifact",
+       "in": "body",
+       "type": "object",
+       "required": [],
+       "fields": [
+        {
+         "name": "volumeName",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "path",
+         "in": "body",
+         "type": "string",
+         "required": false
+        }
+       ]
+      },
+      {
+       "name": "arguments",
+       "in": "body",
+       "type": "array",
+       "required": false,
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "name": "jobParameters",
+       "in": "body",
+       "type": "object",
+       "required": [],
+       "fields": [],
+       "dynamic": true
+      },
+      {
+       "name": "sparkConf",
+       "in": "body",
+       "type": "object",
+       "required": [],
+       "fields": [],
+       "dynamic": true
+      }
+     ],
+     "required": []
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "jobId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projectId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "type",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "PENDING",
+            "PREPARING",
+            "RUNNING",
+            "SUCCEEDED",
+            "FAILED",
+            "TIMEOUT",
+            "CANCELED",
+            "CANCELLING"
+           ]
+          },
+          {
+           "name": "regionId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "clusterId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createdAt",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "startedAt",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "finishedAt",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "durationSeconds",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int64"
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
   {
@@ -47801,7 +49901,7 @@
    "fragment": "34-cloud-access-control-operations-v2.json",
    "path": "/v2/members/{userId}/roles",
    "method": "get",
-   "summary": "List Member Roles",
+   "summary": "List Member Roles (Old)",
    "tags": [
     "Cloud Access Control Operations (V2)"
    ],
@@ -48031,7 +50131,7 @@
    "fragment": "34-cloud-access-control-operations-v2.json",
    "path": "/v2/members/{userId}/roles/{roleId}",
    "method": "put",
-   "summary": "Grant Role To Member",
+   "summary": "Grant Role To Member (Old)",
    "tags": [
     "Cloud Access Control Operations (V2)"
    ],
@@ -48135,7 +50235,7 @@
    "fragment": "34-cloud-access-control-operations-v2.json",
    "path": "/v2/members/{userId}/roles/{roleId}",
    "method": "delete",
-   "summary": "Revoke Role From Member",
+   "summary": "Revoke Role From Member (Old)",
    "tags": [
     "Cloud Access Control Operations (V2)"
    ],
@@ -48358,10 +50458,342 @@
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
   {
+   "fragment": "34-cloud-access-control-operations-v2.json",
+   "path": "/v2/members/{user_id}/roles",
+   "method": "get",
+   "summary": "List Member Roles (New)",
+   "tags": [
+    "Cloud Access Control Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "user_id",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "orgRoles",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "roleId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "roleName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "roleKind",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "assignedBy",
+              "in": "body",
+              "type": "string",
+              "required": false
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "projectRoles",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "projectId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "roles",
+              "in": "body",
+              "type": "array",
+              "required": false,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "roleId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "roleName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "roleKind",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "assignedBy",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             }
+            ],
+            "required": []
+           }
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "34-cloud-access-control-operations-v2.json",
+   "path": "/v2/members/{user_id}/roles/{roleId}",
+   "method": "put",
+   "summary": "Grant Role to Member (New)",
+   "tags": [
+    "Cloud Access Control Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "user_id",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "roleId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "projectId",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "boolean",
+         "required": false
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "34-cloud-access-control-operations-v2.json",
+   "path": "/v2/members/{user_id}/roles/{roleId}",
+   "method": "delete",
+   "summary": "Revoke Role from Member (New)",
+   "tags": [
+    "Cloud Access Control Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "user_id",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "roleId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "projectId",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "boolean",
+         "required": false
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
    "fragment": "35-cloud-api-key-operations-v2.json",
    "path": "/v2/api-keys",
    "method": "get",
-   "summary": "List API Keys",
+   "summary": "List API Keys (Old)",
    "tags": [
     "Cloud API Key Operations (V2)"
    ],
@@ -48686,7 +51118,7 @@
    "fragment": "35-cloud-api-key-operations-v2.json",
    "path": "/v2/api-keys",
    "method": "post",
-   "summary": "Create API Key",
+   "summary": "Create API Key (Old)",
    "tags": [
     "Cloud API Key Operations (V2)"
    ],
@@ -48888,7 +51320,7 @@
    "fragment": "35-cloud-api-key-operations-v2.json",
    "path": "/v2/api-keys/{apiKeyId}",
    "method": "get",
-   "summary": "Describe API Key",
+   "summary": "Describe API Key (Old)",
    "tags": [
     "Cloud API Key Operations (V2)"
    ],
@@ -49161,7 +51593,7 @@
    "fragment": "35-cloud-api-key-operations-v2.json",
    "path": "/v2/api-keys/{apiKeyId}",
    "method": "put",
-   "summary": "Update API Key",
+   "summary": "Update API Key (Old)",
    "tags": [
     "Cloud API Key Operations (V2)"
    ],
@@ -49530,7 +51962,7 @@
    "fragment": "35-cloud-api-key-operations-v2.json",
    "path": "/v2/api-keys/{apiKeyId}",
    "method": "delete",
-   "summary": "Delete API Key",
+   "summary": "Delete API Key (Old)",
    "tags": [
     "Cloud API Key Operations (V2)"
    ],
@@ -49796,6 +52228,876 @@
       }
      }
     ]
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "35-cloud-api-key-operations-v2.json",
+   "path": "/v2/apiKeys",
+   "method": "post",
+   "summary": "Create API Key (New)",
+   "tags": [
+    "Cloud API Key Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "name",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "description",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "orgRole",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "projects",
+       "in": "body",
+       "type": "array",
+       "required": false,
+       "items": {
+        "type": "object",
+        "fields": [
+         {
+          "name": "projectId",
+          "in": "body",
+          "type": "string",
+          "required": true
+         },
+         {
+          "name": "role",
+          "in": "body",
+          "type": "string",
+          "required": true
+         },
+         {
+          "name": "allCluster",
+          "in": "body",
+          "type": "boolean",
+          "required": false
+         },
+         {
+          "name": "clusterIds",
+          "in": "body",
+          "type": "array",
+          "required": false,
+          "items": {
+           "type": "string"
+          }
+         },
+         {
+          "name": "allVolume",
+          "in": "body",
+          "type": "boolean",
+          "required": false
+         },
+         {
+          "name": "volumeIds",
+          "in": "body",
+          "type": "array",
+          "required": false,
+          "items": {
+           "type": "string"
+          }
+         }
+        ],
+        "required": [
+         "projectId",
+         "role"
+        ]
+       }
+      }
+     ],
+     "required": [
+      "name",
+      "orgRole"
+     ]
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "apiKeyId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "apiKey",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "35-cloud-api-key-operations-v2.json",
+   "path": "/v2/apiKeys/{apiKeyId}",
+   "method": "get",
+   "summary": "Describe API Key (New)",
+   "tags": [
+    "Cloud API Key Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "apiKeyId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "apiKeyId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "creatorName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createdBy",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "orgRole",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projects",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "projectId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "projectName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "role",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "allCluster",
+              "in": "body",
+              "type": "boolean",
+              "required": false
+             },
+             {
+              "name": "clusters",
+              "in": "body",
+              "type": "array",
+              "required": false,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "clusterId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "clusterName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             },
+             {
+              "name": "allVolume",
+              "in": "body",
+              "type": "boolean",
+              "required": false
+             },
+             {
+              "name": "volumes",
+              "in": "body",
+              "type": "array",
+              "required": false,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "volumeId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "volumeName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "35-cloud-api-key-operations-v2.json",
+   "path": "/v2/apiKeys/{apiKeyId}",
+   "method": "put",
+   "summary": "Update API Key (New)",
+   "tags": [
+    "Cloud API Key Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "apiKeyId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "name",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "description",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "orgRole",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "projects",
+       "in": "body",
+       "type": "array",
+       "required": false,
+       "items": {
+        "type": "object",
+        "fields": [
+         {
+          "name": "projectId",
+          "in": "body",
+          "type": "string",
+          "required": true
+         },
+         {
+          "name": "role",
+          "in": "body",
+          "type": "string",
+          "required": true
+         },
+         {
+          "name": "allCluster",
+          "in": "body",
+          "type": "boolean",
+          "required": false
+         },
+         {
+          "name": "clusterIds",
+          "in": "body",
+          "type": "array",
+          "required": false,
+          "items": {
+           "type": "string"
+          }
+         },
+         {
+          "name": "allVolume",
+          "in": "body",
+          "type": "boolean",
+          "required": false
+         },
+         {
+          "name": "volumeIds",
+          "in": "body",
+          "type": "array",
+          "required": false,
+          "items": {
+           "type": "string"
+          }
+         }
+        ],
+        "required": [
+         "projectId",
+         "role"
+        ]
+       }
+      }
+     ],
+     "required": [
+      "name",
+      "orgRole"
+     ]
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "apiKeyId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "creatorName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createdBy",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "orgRole",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projects",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "projectId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "projectName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "role",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "allCluster",
+              "in": "body",
+              "type": "boolean",
+              "required": false
+             },
+             {
+              "name": "clusters",
+              "in": "body",
+              "type": "array",
+              "required": false,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "clusterId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "clusterName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             },
+             {
+              "name": "allVolume",
+              "in": "body",
+              "type": "boolean",
+              "required": false
+             },
+             {
+              "name": "volumes",
+              "in": "body",
+              "type": "array",
+              "required": false,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "volumeId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "volumeName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "35-cloud-api-key-operations-v2.json",
+   "path": "/v2/apiKeys/{apiKeyId}",
+   "method": "delete",
+   "summary": "Delete API Key (New)",
+   "tags": [
+    "Cloud API Key Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "apiKeyId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "apiKeyId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "creatorName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createdBy",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "orgRole",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projects",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "projectId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "projectName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "role",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "allCluster",
+              "in": "body",
+              "type": "boolean",
+              "required": false
+             },
+             {
+              "name": "clusters",
+              "in": "body",
+              "type": "array",
+              "required": false,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "clusterId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "clusterName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             },
+             {
+              "name": "allVolume",
+              "in": "body",
+              "type": "boolean",
+              "required": false
+             },
+             {
+              "name": "volumes",
+              "in": "body",
+              "type": "array",
+              "required": false,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "volumeId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "volumeName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -51589,6 +54891,3546 @@
       }
      }
     ]
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts/{serviceAccountId}/access",
+   "method": "put",
+   "summary": "Replace Service Account Access",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "serviceAccountId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "orgRoleId",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "projectAssignments",
+       "in": "body",
+       "type": "array",
+       "required": false,
+       "items": {
+        "type": "object",
+        "fields": [
+         {
+          "name": "projectRoleIds",
+          "in": "body",
+          "type": "array",
+          "required": true,
+          "items": {
+           "type": "string"
+          }
+         },
+         {
+          "name": "projectId",
+          "in": "body",
+          "type": "string",
+          "required": true
+         }
+        ],
+        "required": [
+         "projectId",
+         "projectRoleIds"
+        ]
+       }
+      }
+     ],
+     "required": []
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "serviceAccountId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "orgRoles",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "roleId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "roleName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "projectAssignments",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "projectId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "projectRoles",
+              "in": "body",
+              "type": "array",
+              "required": true,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "roleId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "roleName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             }
+            ],
+            "required": [
+             "projectRoles"
+            ]
+           }
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts",
+   "method": "get",
+   "summary": "List Service Accounts",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "serviceAccountId",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    },
+    {
+     "name": "projectId",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    },
+    {
+     "name": "status",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    },
+    {
+     "name": "currentPage",
+     "in": "query",
+     "required": false,
+     "schemaType": "integer"
+    },
+    {
+     "name": "pageSize",
+     "in": "query",
+     "required": false,
+     "schemaType": "integer"
+    },
+    {
+     "name": "name",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "count",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int64"
+          },
+          {
+           "name": "currentPage",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int32"
+          },
+          {
+           "name": "pageSize",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int32"
+          },
+          {
+           "name": "serviceAccounts",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "serviceAccountId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "name",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "description",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "status",
+              "in": "body",
+              "type": "string",
+              "required": false,
+              "enum": [
+               "active",
+               "disable"
+              ]
+             },
+             {
+              "name": "projectScope",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "createdBy",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "creatorName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "createTime",
+              "in": "body",
+              "type": "string",
+              "required": false,
+              "format": "date-time"
+             },
+             {
+              "name": "orgRoles",
+              "in": "body",
+              "type": "array",
+              "required": false,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "roleId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "roleName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             },
+             {
+              "name": "projectAssignments",
+              "in": "body",
+              "type": "array",
+              "required": false,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "projectId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "projectRoles",
+                 "in": "body",
+                 "type": "array",
+                 "required": true,
+                 "items": {
+                  "type": "object",
+                  "fields": [
+                   {
+                    "name": "roleId",
+                    "in": "body",
+                    "type": "string",
+                    "required": false
+                   },
+                   {
+                    "name": "roleName",
+                    "in": "body",
+                    "type": "string",
+                    "required": false
+                   }
+                  ],
+                  "required": []
+                 }
+                }
+               ],
+               "required": [
+                "projectRoles"
+               ]
+              }
+             }
+            ],
+            "required": []
+           }
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts",
+   "method": "post",
+   "summary": "Create Service Account",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "name",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "description",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "orgRoleId",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "projectAssignments",
+       "in": "body",
+       "type": "array",
+       "required": false,
+       "items": {
+        "type": "object",
+        "fields": [
+         {
+          "name": "projectId",
+          "in": "body",
+          "type": "string",
+          "required": true
+         },
+         {
+          "name": "projectRoleIds",
+          "in": "body",
+          "type": "array",
+          "required": false,
+          "items": {
+           "type": "string"
+          }
+         }
+        ],
+        "required": [
+         "projectId"
+        ]
+       }
+      }
+     ],
+     "required": [
+      "name"
+     ]
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "serviceAccountId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "active",
+            "disable"
+           ]
+          },
+          {
+           "name": "projectScope",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createdBy",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "creatorName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "format": "date-time"
+          },
+          {
+           "name": "orgRoles",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "roleId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "roleName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "projectAssignments",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "projectId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "projectRoles",
+              "in": "body",
+              "type": "array",
+              "required": true,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "roleId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "roleName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             }
+            ],
+            "required": [
+             "projectRoles"
+            ]
+           }
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}",
+   "method": "post",
+   "summary": "Assign Service Account to Project",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "serviceAccountId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "projectId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "projectRoleIds",
+       "in": "body",
+       "type": "array",
+       "required": false,
+       "items": {
+        "type": "string"
+       }
+      }
+     ],
+     "required": []
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [
+          "projectRoles"
+         ],
+         "fields": [
+          {
+           "name": "serviceAccountId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projectId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projectRoles",
+           "in": "body",
+           "type": "array",
+           "required": true,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "roleId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "roleName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             }
+            ],
+            "required": []
+           }
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}",
+   "method": "delete",
+   "summary": "Unassign Service Account from Project",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "serviceAccountId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "projectId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "boolean",
+         "required": false
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}",
+   "method": "patch",
+   "summary": "Update Service Account Project Roles",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "serviceAccountId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "projectId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "projectRoleIds",
+       "in": "body",
+       "type": "array",
+       "required": true,
+       "items": {
+        "type": "string"
+       }
+      }
+     ],
+     "required": [
+      "projectRoleIds"
+     ]
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [
+          "projectRoles"
+         ],
+         "fields": [
+          {
+           "name": "serviceAccountId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projectId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projectRoles",
+           "in": "body",
+           "type": "array",
+           "required": true,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "roleId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "roleName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             }
+            ],
+            "required": []
+           }
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts/{serviceAccountId}/apiKeys",
+   "method": "get",
+   "summary": "List Service Account API Keys",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "serviceAccountId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "apiKeyId",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    },
+    {
+     "name": "currentPage",
+     "in": "query",
+     "required": false,
+     "schemaType": "integer"
+    },
+    {
+     "name": "pageSize",
+     "in": "query",
+     "required": false,
+     "schemaType": "integer"
+    },
+    {
+     "name": "name",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "count",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int64"
+          },
+          {
+           "name": "currentPage",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int32"
+          },
+          {
+           "name": "pageSize",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int32"
+          },
+          {
+           "name": "apiKeys",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "apiKeyId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "serviceAccountId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "name",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "description",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "expireTime",
+              "in": "body",
+              "type": "string",
+              "required": false,
+              "format": "date-time"
+             },
+             {
+              "name": "createdBy",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "creatorName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "createTime",
+              "in": "body",
+              "type": "string",
+              "required": false,
+              "format": "date-time"
+             }
+            ],
+            "required": []
+           }
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts/{serviceAccountId}/apiKeys",
+   "method": "post",
+   "summary": "Create Service Account API Key",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "serviceAccountId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "name",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "description",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "expireDays",
+       "in": "body",
+       "type": "integer",
+       "required": true,
+       "format": "int32"
+      }
+     ],
+     "required": [
+      "expireDays",
+      "name"
+     ]
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "apiKey",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
+            {
+             "name": "apiKeyId",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "serviceAccountId",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "name",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "description",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "expireTime",
+             "in": "body",
+             "type": "string",
+             "required": false,
+             "format": "date-time"
+            },
+            {
+             "name": "createdBy",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "creatorName",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "createTime",
+             "in": "body",
+             "type": "string",
+             "required": false,
+             "format": "date-time"
+            }
+           ]
+          },
+          {
+           "name": "secret",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/project/{projectId}/serviceAccounts",
+   "method": "post",
+   "summary": "Create Project Service Account",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "projectId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "name",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "description",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "projectRoleIds",
+       "in": "body",
+       "type": "array",
+       "required": false,
+       "items": {
+        "type": "string"
+       }
+      }
+     ],
+     "required": [
+      "name"
+     ]
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "serviceAccountId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "active",
+            "disable"
+           ]
+          },
+          {
+           "name": "projectScope",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createdBy",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "creatorName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "format": "date-time"
+          },
+          {
+           "name": "orgRoles",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "roleId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "roleName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "projectAssignments",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "projectId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "projectRoles",
+              "in": "body",
+              "type": "array",
+              "required": true,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "roleId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "roleName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             }
+            ],
+            "required": [
+             "projectRoles"
+            ]
+           }
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts/{serviceAccountId}",
+   "method": "get",
+   "summary": "Get Service Account",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "serviceAccountId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "serviceAccountId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "active",
+            "disable"
+           ]
+          },
+          {
+           "name": "projectScope",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createdBy",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "creatorName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "format": "date-time"
+          },
+          {
+           "name": "orgRoles",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "roleId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "roleName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "projectAssignments",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "projectId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "projectRoles",
+              "in": "body",
+              "type": "array",
+              "required": true,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "roleId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "roleName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             }
+            ],
+            "required": [
+             "projectRoles"
+            ]
+           }
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts/{serviceAccountId}",
+   "method": "delete",
+   "summary": "Delete Service Account",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "serviceAccountId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "boolean",
+         "required": false
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts/{serviceAccountId}",
+   "method": "patch",
+   "summary": "Update Service Account",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "serviceAccountId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "name",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "description",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "status",
+       "in": "body",
+       "type": "string",
+       "required": false,
+       "enum": [
+        "active",
+        "disable"
+       ]
+      }
+     ],
+     "required": []
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "serviceAccountId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "active",
+            "disable"
+           ]
+          },
+          {
+           "name": "projectScope",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createdBy",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "creatorName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "format": "date-time"
+          },
+          {
+           "name": "orgRoles",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "roleId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "roleName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "projectAssignments",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "projectId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "projectRoles",
+              "in": "body",
+              "type": "array",
+              "required": true,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "roleId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "roleName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             }
+            ],
+            "required": [
+             "projectRoles"
+            ]
+           }
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}",
+   "method": "get",
+   "summary": "Get Service Account API Key",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "serviceAccountId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "apiKeyId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "apiKeyId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "serviceAccountId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "expireTime",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "format": "date-time"
+          },
+          {
+           "name": "createdBy",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "creatorName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "format": "date-time"
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}",
+   "method": "delete",
+   "summary": "Delete Service Account API Key",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "serviceAccountId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "apiKeyId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "boolean",
+         "required": false
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "39-service-account-operations-v2.json",
+   "path": "/v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}",
+   "method": "patch",
+   "summary": "Update Service Account API Key",
+   "tags": [
+    "Service Accounts (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "serviceAccountId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "apiKeyId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "name",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "description",
+       "in": "body",
+       "type": "string",
+       "required": false
+      }
+     ],
+     "required": []
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "apiKeyId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "serviceAccountId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "expireTime",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "format": "date-time"
+          },
+          {
+           "name": "createdBy",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "creatorName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "format": "date-time"
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "40-model-integration-operations-v2.json",
+   "path": "/v2/model-integrations/{integrationId}",
+   "method": "get",
+   "summary": "Describe Model Integration",
+   "tags": [
+    "Model Integrations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "integrationId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "integrationId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projectId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "provider",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "openai",
+            "cohere",
+            "voyageai",
+            "siliconflow",
+            "azure_openai",
+            "bedrock",
+            "vertexai",
+            "TEI",
+            "dashscope",
+            "zilliz",
+            "huggingface",
+            "unknown"
+           ]
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "ACTIVE",
+            "ERROR"
+           ]
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "config",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
+            {
+             "name": "apiKey",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "hfProvider",
+             "in": "body",
+             "type": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "40-model-integration-operations-v2.json",
+   "path": "/v2/model-integrations/{integrationId}",
+   "method": "put",
+   "summary": "Update Model Integration",
+   "tags": [
+    "Model Integrations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "integrationId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "name",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "description",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "config",
+       "in": "body",
+       "type": "object",
+       "required": [],
+       "fields": [
+        {
+         "name": "apiKey",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "hfProvider",
+         "in": "body",
+         "type": "string",
+         "required": false
+        }
+       ]
+      }
+     ],
+     "required": []
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "integrationId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projectId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "provider",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "openai",
+            "cohere",
+            "voyageai",
+            "siliconflow",
+            "azure_openai",
+            "bedrock",
+            "vertexai",
+            "TEI",
+            "dashscope",
+            "zilliz",
+            "huggingface",
+            "unknown"
+           ]
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "ACTIVE",
+            "ERROR"
+           ]
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "config",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
+            {
+             "name": "apiKey",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "hfProvider",
+             "in": "body",
+             "type": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "40-model-integration-operations-v2.json",
+   "path": "/v2/model-integrations/{integrationId}",
+   "method": "delete",
+   "summary": "Delete Model Integration",
+   "tags": [
+    "Model Integrations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "integrationId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "integrationId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "40-model-integration-operations-v2.json",
+   "path": "/v2/model-integrations",
+   "method": "get",
+   "summary": "List Model Integrations",
+   "tags": [
+    "Model Integrations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "projectId",
+     "in": "query",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "provider",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    },
+    {
+     "name": "currentPage",
+     "in": "query",
+     "required": true,
+     "schemaType": "integer"
+    },
+    {
+     "name": "pageSize",
+     "in": "query",
+     "required": true,
+     "schemaType": "integer"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "modelIntegrations",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "integrationId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "name",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "description",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "projectId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "provider",
+              "in": "body",
+              "type": "string",
+              "required": false,
+              "enum": [
+               "openai",
+               "cohere",
+               "voyageai",
+               "siliconflow",
+               "azure_openai",
+               "bedrock",
+               "vertexai",
+               "TEI",
+               "dashscope",
+               "zilliz",
+               "huggingface",
+               "unknown"
+              ]
+             },
+             {
+              "name": "status",
+              "in": "body",
+              "type": "string",
+              "required": false,
+              "enum": [
+               "ACTIVE",
+               "ERROR"
+              ]
+             },
+             {
+              "name": "createTime",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "config",
+              "in": "body",
+              "type": "object",
+              "required": [],
+              "fields": [
+               {
+                "name": "apiKey",
+                "in": "body",
+                "type": "string",
+                "required": false
+               },
+               {
+                "name": "hfProvider",
+                "in": "body",
+                "type": "string",
+                "required": false
+               }
+              ]
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "count",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int32"
+          },
+          {
+           "name": "currentPage",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int32"
+          },
+          {
+           "name": "pageSize",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int32"
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "40-model-integration-operations-v2.json",
+   "path": "/v2/model-integrations",
+   "method": "post",
+   "summary": "Create Model Integration",
+   "tags": [
+    "Model Integrations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "projectId",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "name",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "description",
+       "in": "body",
+       "type": "string",
+       "required": false
+      },
+      {
+       "name": "provider",
+       "in": "body",
+       "type": "string",
+       "required": true,
+       "enum": [
+        "openai",
+        "cohere",
+        "voyageai",
+        "siliconflow",
+        "azure_openai",
+        "bedrock",
+        "vertexai",
+        "TEI",
+        "dashscope",
+        "zilliz",
+        "huggingface",
+        "unknown"
+       ]
+      },
+      {
+       "name": "config",
+       "in": "body",
+       "type": "object",
+       "required": [],
+       "fields": [
+        {
+         "name": "apiKey",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "hfProvider",
+         "in": "body",
+         "type": "string",
+         "required": false
+        }
+       ]
+      }
+     ],
+     "required": [
+      "config",
+      "name",
+      "projectId",
+      "provider"
+     ]
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "integrationId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projectId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "provider",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "openai",
+            "cohere",
+            "voyageai",
+            "siliconflow",
+            "azure_openai",
+            "bedrock",
+            "vertexai",
+            "TEI",
+            "dashscope",
+            "zilliz",
+            "huggingface",
+            "unknown"
+           ]
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "ACTIVE",
+            "ERROR"
+           ]
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "config",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
+            {
+             "name": "apiKey",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "hfProvider",
+             "in": "body",
+             "type": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "40-model-integration-operations-v2.json",
+   "path": "/v2/model-integrations/validate",
+   "method": "post",
+   "summary": "Validate Model Integration",
+   "tags": [
+    "Model Integrations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "projectId",
+       "in": "body",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "provider",
+       "in": "body",
+       "type": "string",
+       "required": true,
+       "enum": [
+        "openai",
+        "cohere",
+        "voyageai",
+        "siliconflow",
+        "azure_openai",
+        "bedrock",
+        "vertexai",
+        "TEI",
+        "dashscope",
+        "zilliz",
+        "huggingface",
+        "unknown"
+       ]
+      },
+      {
+       "name": "config",
+       "in": "body",
+       "type": "object",
+       "required": [],
+       "fields": [
+        {
+         "name": "apiKey",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "hfProvider",
+         "in": "body",
+         "type": "string",
+         "required": false
+        }
+       ]
+      }
+     ],
+     "required": [
+      "config",
+      "projectId",
+      "provider"
+     ]
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "validated",
+           "in": "body",
+           "type": "boolean",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "41-cluster-version-selection-v2.json",
+   "path": "/v2/clusters/versions",
+   "method": "get",
+   "summary": "List Cluster Version Options",
+   "tags": [
+    "Cluster Version Selection (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "regionId",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    },
+    {
+     "name": "backupId",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": []
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": null
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   }

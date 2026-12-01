@@ -389,10 +389,11 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation delete /v2/apiKeys/{apiKeyId}; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "35-cloud-api-key-operations-v2.json"
     },
     {
       "opKey": "delete /v2/groups/{groupId}/roles/{roleId}",
@@ -421,20 +422,22 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation delete /v2/members/{user_id}/roles/{roleId}; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
       "opKey": "delete /v2/model-integrations/{integrationId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation delete /v2/model-integrations/{integrationId}; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "40-model-integration-operations-v2.json"
     },
     {
       "opKey": "delete /v2/projects/{projectId}/privateEndpoints/{endpointId}",
@@ -463,40 +466,44 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
       "firstSeenAt": "2026-11-21",
-      "classification": "deferred",
-      "reason": "new upstream operation delete /v2/serviceAccounts/{serviceAccountId}; field: operation",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-21"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "delete /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
       "firstSeenAt": "2026-11-21",
-      "classification": "deferred",
-      "reason": "new upstream operation delete /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}; field: operation",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-21"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "delete /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
       "firstSeenAt": "2026-11-21",
-      "classification": "deferred",
-      "reason": "new upstream operation delete /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}; field: operation",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-21"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "delete /v2/volumes/{VOLUME_NAME}/files",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation delete /v2/volumes/{VOLUME_NAME}/files; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "20-volume-operations-v2.json"
     },
     {
       "opKey": "get /v1/clouds",
@@ -602,40 +609,44 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation get /v2/apiKeys/{apiKeyId}; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "35-cloud-api-key-operations-v2.json"
     },
     {
       "opKey": "get /v2/clusters/versions",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "b46b400349cc0659ebfb4e43ee1bdc7e44f5691c",
       "firstSeenAt": "2026-11-24",
-      "classification": "deferred",
-      "reason": "New upstream operation get /v2/clusters/versions absent from fragments; operation-level placement deferred to a separate stage.",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-24"
+      "decidedAt": "2026-12-01",
+      "fragment": "41-cluster-version-selection-v2.json"
     },
     {
       "opKey": "get /v2/clusters/{CLUSTER_ID}/labels",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation get /v2/clusters/{CLUSTER_ID}/labels; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "22-cluster-operations-v2.json"
     },
     {
       "opKey": "get /v2/clusters/{CLUSTER_ID}/metrics/export",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation get /v2/clusters/{CLUSTER_ID}/metrics/export; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "25-metrics-and-alerts-v2.json"
     },
     {
       "opKey": "get /v2/groups",
@@ -675,10 +686,11 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation get /v2/invoices/{INVOICE_ID}/downloadPdf; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "27-invoices-v2.json"
     },
     {
       "opKey": "get /v2/jobs",
@@ -718,30 +730,33 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation get /v2/members/{user_id}/roles; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
       "opKey": "get /v2/model-integrations",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation get /v2/model-integrations; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "40-model-integration-operations-v2.json"
     },
     {
       "opKey": "get /v2/model-integrations/{integrationId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation get /v2/model-integrations/{integrationId}; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "40-model-integration-operations-v2.json"
     },
     {
       "opKey": "get /v2/privateEndpointServices",
@@ -770,10 +785,11 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation get /v2/projects/{projectId}/jobs/{jobId}/logs; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "32-spark-job-v2.json"
     },
     {
       "opKey": "get /v2/projects/{projectId}/privateEndpoints",
@@ -824,80 +840,88 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
       "firstSeenAt": "2026-11-21",
-      "classification": "deferred",
-      "reason": "new upstream operation get /v2/serviceAccounts; field: operation",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-21"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "get /v2/serviceAccounts/{serviceAccountId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
       "firstSeenAt": "2026-11-21",
-      "classification": "deferred",
-      "reason": "new upstream operation get /v2/serviceAccounts/{serviceAccountId}; field: operation",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-21"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "get /v2/serviceAccounts/{serviceAccountId}/apiKeys",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
       "firstSeenAt": "2026-11-21",
-      "classification": "deferred",
-      "reason": "new upstream operation get /v2/serviceAccounts/{serviceAccountId}/apiKeys; field: operation",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-21"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "get /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
       "firstSeenAt": "2026-11-21",
-      "classification": "deferred",
-      "reason": "new upstream operation get /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}; field: operation",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-21"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "get /v2/volumes/{VOLUME_NAME}/files",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation get /v2/volumes/{VOLUME_NAME}/files; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "20-volume-operations-v2.json"
     },
     {
       "opKey": "patch /v2/serviceAccounts/{serviceAccountId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
       "firstSeenAt": "2026-11-21",
-      "classification": "deferred",
-      "reason": "new upstream operation patch /v2/serviceAccounts/{serviceAccountId}; field: operation",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-21"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "patch /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
       "firstSeenAt": "2026-11-21",
-      "classification": "deferred",
-      "reason": "new upstream operation patch /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}; field: operation",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-21"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "patch /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation patch /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "patch /v2/serviceAccounts/{serviceAccountId}/roles",
@@ -1013,10 +1037,11 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation post /v2/apiKeys; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "35-cloud-api-key-operations-v2.json"
     },
     {
       "opKey": "post /v2/clusters",
@@ -1033,30 +1058,33 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation post /v2/clusters/createVectorLake; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "22-cluster-operations-v2.json"
     },
     {
       "opKey": "post /v2/clusters/onDemandClusters/{CLUSTER_ID}/modifyProperties",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "deferred",
-      "reason": "Bootstrap: new operation in the zilliz-cloud-control-plane upstream spec without a fragment. Adoption (fragment + zh-CN titles.json mapping) is pending a decision.",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28"
+      "decidedAt": "2026-12-01",
+      "fragment": "22-cluster-operations-v2.json"
     },
     {
       "opKey": "post /v2/clusters/{CLUSTER_ID}/modifyProperties",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation post /v2/clusters/{CLUSTER_ID}/modifyProperties; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "22-cluster-operations-v2.json"
     },
     {
       "opKey": "post /v2/etl/merge",
@@ -1074,30 +1102,33 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation post /v2/model-integrations; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "40-model-integration-operations-v2.json"
     },
     {
       "opKey": "post /v2/model-integrations/validate",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation post /v2/model-integrations/validate; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "40-model-integration-operations-v2.json"
     },
     {
       "opKey": "post /v2/project/{projectId}/serviceAccounts",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
       "firstSeenAt": "2026-11-21",
-      "classification": "deferred",
-      "reason": "new upstream operation post /v2/project/{projectId}/serviceAccounts; field: operation",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-21"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "post /v2/projects/{projectId}/jobs/anomaly-detection",
@@ -1159,10 +1190,11 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "aadaafe0b4e47b52141eea6d34d094e8c4ebcab5",
       "firstSeenAt": "2026-11-06",
-      "classification": "deferred",
-      "reason": "New upstream operation post /v2/projects/{projectId}/jobs/exactSearch is absent from fragments; needs a human authoring decision before it can be documented.",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-06"
+      "decidedAt": "2026-12-01",
+      "fragment": "32-spark-job-v2.json"
     },
     {
       "opKey": "post /v2/projects/{projectId}/jobs/kmeans",
@@ -1180,10 +1212,11 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation post /v2/projects/{projectId}/jobs/pyspark; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "32-spark-job-v2.json"
     },
     {
       "opKey": "post /v2/projects/{projectId}/jobs/{jobId}/cancel",
@@ -1234,30 +1267,33 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
       "firstSeenAt": "2026-11-21",
-      "classification": "deferred",
-      "reason": "new upstream operation post /v2/serviceAccounts; field: operation",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-21"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "post /v2/serviceAccounts/{serviceAccountId}/apiKeys",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
       "firstSeenAt": "2026-11-21",
-      "classification": "deferred",
-      "reason": "new upstream operation post /v2/serviceAccounts/{serviceAccountId}/apiKeys; field: operation",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-21"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "post /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",
       "firstSeenAt": "2026-11-21",
-      "classification": "deferred",
-      "reason": "new upstream operation post /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}; field: operation",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-11-21"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     },
     {
       "opKey": "post /v2/vectordb/jobs/import/create",
@@ -1297,20 +1333,22 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation post /v2/volumes/apply; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "20-volume-operations-v2.json"
     },
     {
       "opKey": "post /v2/volumes/presignRead",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation post /v2/volumes/presignRead; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "20-volume-operations-v2.json"
     },
     {
       "opKey": "put /v2/api-keys/{apiKeyId}",
@@ -1328,20 +1366,22 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation put /v2/apiKeys/{apiKeyId}; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "35-cloud-api-key-operations-v2.json"
     },
     {
       "opKey": "put /v2/clusters/{CLUSTER_ID}/labels",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation put /v2/clusters/{CLUSTER_ID}/labels; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "22-cluster-operations-v2.json"
     },
     {
       "opKey": "put /v2/groups/{groupId}/roles/{roleId}",
@@ -1370,20 +1410,22 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation put /v2/members/{user_id}/roles/{roleId}; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
       "opKey": "put /v2/model-integrations/{integrationId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation put /v2/model-integrations/{integrationId}; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "40-model-integration-operations-v2.json"
     },
     {
       "opKey": "put /v2/roles/{roleId}",
@@ -1401,10 +1443,11 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "deferred",
-      "reason": "New upstream operation put /v2/serviceAccounts/{serviceAccountId}/access; operation field absent from fragments — needs placement review",
+      "classification": "adopted",
+      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01"
+      "decidedAt": "2026-12-01",
+      "fragment": "39-service-account-operations-v2.json"
     }
   ]
 }
