@@ -333,6 +333,62 @@ export function assertScopedForwardCompare(
   }
 }
 
+async function checkBatchPinsForwardFreshness(
+  api: ReadonlyGitHub,
+  expectedPins: {master: string; dev: string; source: string},
+  replay?: readonly ReplayMetadataRow[],
+) {
+  for (const [repo, id] of [['zilliztech/zdoc', 660446555], ['milvus-io/milvus-docs', 267273319]] as const) {
+    const value = object(await api.get('repos/' + repo))
+    if (value.id !== id || value.full_name !== repo) throw Error('GITHUB_REPOSITORY_MISMATCH')
+  }
+  const pinChecks: readonly [string, string, string, ((path: string) => boolean) | undefined][] = [
+    ['zilliztech/zdoc', 'master', expectedPins.master, isBatchMasterProtectedPath],
+    ['zilliztech/zdoc', 'dev', expectedPins.dev, isBatchDevProtectedPath],
+    ['milvus-io/milvus-docs', 'v3.0.x', expectedPins.source, undefined],
+  ]
+  for (const [repo, branch, sha, protectedPath] of pinChecks) {
+    const value = object(await api.get(`repos/${repo}/git/ref/heads/${branch}`))
+    const liveSha = value.object?.sha
+    if (value.ref !== 'refs/heads/' + branch || value.object?.type !== 'commit' || !batchPinSha(liveSha)) throw Error('BATCH_PIN_CHANGED')
+    if (liveSha !== sha) {
+      const comparePath = `repos/${repo}/compare/${sha}...${liveSha}?per_page=${protectedPath ? 100 : 1}`
+      if (replay !== undefined && !replay.some(row => row.path === comparePath)) throw Error('BATCH_PIN_CHANGED')
+      let compare: unknown
+      try {
+        compare = await api.get(comparePath)
+      } catch (error) {
+        if (error instanceof LifecycleHttpError && (error.status === 404 || error.status === 422)) throw Error('BATCH_PIN_CHANGED')
+        throw error
+      }
+      assertScopedForwardCompare(compare, sha, liveSha, protectedPath, 'BATCH_PIN_CHANGED')
+    }
+  }
+}
+
+/** Independently bounded attachment-time pin freshness check. Allows forward advances on
+ * milvus-docs v3.0.x and non-protected paths on zdoc master/dev (e.g., i18n translations),
+ * failing closed on protected paths, history divergence, or truncated diffs. */
+export async function verifyBatchPinsFreshness(
+  expectedPins: {master: string; dev: string; source: string},
+  replay?: readonly ReplayMetadataRow[],
+  signal?: AbortSignal,
+) {
+  const raw = replay === undefined ? undefined : replayMetadataReader(replay)
+  const read = coordinatorBodyReader(process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN ?? '', signal, {includeMilvusPins: true})
+  let count = 0, total = 0
+  const api: ReadonlyGitHub = {async get(path) {
+    signal?.throwIfAborted()
+    if (++count > 12) throw Error('BATCH_FINAL_METADATA_LIMIT')
+    const bytes = raw ? await raw.read(path) : await read(path, 16 * 1024 * 1024, 30_000)
+    total += bytes.length
+    if (total > 32 * 1024 * 1024) throw Error('BATCH_FINAL_METADATA_LIMIT')
+    signal?.throwIfAborted(); return parseStrictJson(bytes)
+  }, async zip() {throw Error('BATCH_FINAL_ARCHIVE_REQUEST_INVALID')}}
+  await checkBatchPinsForwardFreshness(api, expectedPins, replay)
+  raw?.finish(); signal?.throwIfAborted()
+}
+
 /** A separate fixed GET sequence, after Python has finished reading. No broker
  * channels, archive grant or caller-supplied positive classification is reused. */
 export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; sourceJobId: number; run: {id: number; attempt: 1; head: string};
@@ -368,31 +424,6 @@ export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; 
   if (!scan || scan.start !== expected.scanStartMs || sourceJob?.id !== expected.sourceJobId) throw Error('BATCH_FINAL_SCAN_CHANGED')
   if (!scan || !Number.isSafeInteger(now) || now - scan.start > 36 * 3600_000 || scan.start - now > 5 * 60_000) throw Error('BATCH_FRESHNESS_EXPIRED')
   if (!await latestGuidesRun(api, run, scan.start)) throw Error('BATCH_FINAL_HISTORY_CHANGED')
-  for (const [repo, id] of [['zilliztech/zdoc', 660446555], ['milvus-io/milvus-docs', 267273319]] as const) {
-    const value = object(await api.get('repos/' + repo))
-    if (value.id !== id || value.full_name !== repo) throw Error('GITHUB_REPOSITORY_MISMATCH')
-  }
-  const pinChecks: readonly [string, string, string, ((path: string) => boolean) | undefined][] = [
-    ['zilliztech/zdoc', 'master', expected.pins.master, isBatchMasterProtectedPath],
-    ['zilliztech/zdoc', 'dev', expected.pins.dev, isBatchDevProtectedPath],
-    ['milvus-io/milvus-docs', 'v3.0.x', expected.pins.source, undefined],
-  ]
-  for (const [repo, branch, sha, protectedPath] of pinChecks) {
-    const value = object(await api.get(`repos/${repo}/git/ref/heads/${branch}`))
-    const liveSha = value.object?.sha
-    if (value.ref !== 'refs/heads/' + branch || value.object?.type !== 'commit' || !batchPinSha(liveSha)) throw Error('BATCH_PIN_CHANGED')
-    if (liveSha !== sha) {
-      const comparePath = `repos/${repo}/compare/${sha}...${liveSha}?per_page=${protectedPath ? 100 : 1}`
-      if (replay !== undefined && !replay.some(row => row.path === comparePath)) throw Error('BATCH_PIN_CHANGED')
-      let compare: unknown
-      try {
-        compare = await api.get(comparePath)
-      } catch (error) {
-        if (error instanceof LifecycleHttpError && (error.status === 404 || error.status === 422)) throw Error('BATCH_PIN_CHANGED')
-        throw error
-      }
-      assertScopedForwardCompare(compare, sha, liveSha, protectedPath, 'BATCH_PIN_CHANGED')
-    }
-  }
+  await checkBatchPinsForwardFreshness(api, expected.pins, replay)
   raw?.finish(); signal?.throwIfAborted()
 }
