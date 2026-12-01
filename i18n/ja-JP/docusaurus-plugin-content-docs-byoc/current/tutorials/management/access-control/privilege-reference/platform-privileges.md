@@ -57,7 +57,17 @@ import Admonition from '@theme/Admonition';
 | `Read, Write` | ロールはリソースのデータを読み取りおよび書き込むことができます。 |
 | `-` | ロールにはそのリソースの権限が含まれていません。 |
 
+<NextChannel action="exclude">
+
 プロジェクトロールの場合、権限は割り当てられたプロジェクト内でのみ適用されます。あるプロジェクトの Project Admin が、別のプロジェクトでも自動的に Project Admin になるわけではありません。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+プロジェクトロールの割り当ては、割り当て先がサービスアカウントの場合も含め、選択したプロジェクトにのみ適用されます。組織のサービスアカウントには、選択したプロジェクトでロールを割り当てることができます。プロジェクトのサービスアカウントは、作成されたプロジェクトに限定されます。
+
+</NextChannel>
 
 ## 対象となる定義済みロール\{#predefined-roles-covered}
 
@@ -70,17 +80,30 @@ import Admonition from '@theme/Admonition';
 
 ## RBAC リソース\{#rbac-resources}
 
+<NextChannel action="exclude">
+
 IAM リソースは、Zilliz Cloud プラットフォームで使用される ID、認証情報、およびロールを制御します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+IAM リソースは、Zilliz Cloud プラットフォームで使用される ID、認証情報、およびロールを制御します。これらには、ユーザー、グループ、サービスアカウント、API キー、およびロールの割り当てが含まれます。
+
+</NextChannel>
 
 | リソース | 表示カテゴリ | 利用可能な権限 | オブジェクトレベルの付与 | Org Owner | Billing Admin | Public | Project Admin | Data Admin | Data Operator | Data Viewer |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `org_member` | Identity | view、create、modify、delete | いいえ | `*` | `view` | `-` | `-` | `-` | `-` | `-` |
 | `project_member` | Identity | view、create、modify、delete | いいえ | `-` | `-` | `-` | `*` | `-` | `-` | `-` |
 | `group` | Identity | view、create、modify、delete | いいえ | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
-| `custom_api_key` | Credential | view、create、modify、delete | いいえ | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
+| <NextChannel action="exclude">`custom_api_key`</NextChannel> | <NextChannel action="exclude">Credential</NextChannel> | <NextChannel action="exclude">view、create、modify、delete</NextChannel> | <NextChannel action="exclude">いいえ</NextChannel> | <NextChannel action="exclude">`*`</NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> |
+| <NextChannel action="include">`service_account`<br/></NextChannel> | <NextChannel action="include">Credential<br/></NextChannel> | <NextChannel action="include">view、create、modify、delete<br/></NextChannel> | <NextChannel action="include">いいえ<br/></NextChannel> | <NextChannel action="include">`*`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> |
 | `org_role` | Role | view、grant | いいえ | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
 | `project_role` | Role | view、grant | いいえ | `*`（すべてのプロジェクト） | `-` | `-` | `*`（割り当てられたプロジェクト） | `view`（割り当てられたプロジェクト） | `view`（割り当てられたプロジェクト） | `view`（割り当てられたプロジェクト） |
 | `project_custom_role` | Role | view、create、modify、delete、grant | いいえ | `*` | `-` | `-` | `*` | `-` | `-` | `-` |
+
+<NextChannel action="exclude">
 
 <Admonition type="info" title="Notes">
 
@@ -91,6 +114,26 @@ IAM リソースは、Zilliz Cloud プラットフォームで使用される ID
 - カスタム API キーは組織レベルで管理されます。
 
 </Admonition>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Admonition type="info" title="Notes">
+
+- 個人用 API キーは個々のユーザーに関連付けられ、そのユーザーのアクセス権限を使用します。各ユーザーは自身の個人用 API キーをリセットできます。
+
+- サービスアカウントは、組織ロールおよびプロジェクトロールを割り当てることができる ID です。サービスアカウントの API キーは、そのサービスアカウントとしてリクエストを認証し、その権限を使用します。同じサービスアカウント内のすべての有効な API キーは、これらの権限を共有します。
+
+- サービスアカウントの管理、その API キーの管理、およびロールの割り当てを行う権限は、それぞれ別個のものです。API キーを管理する権限では、ロールを割り当てる権限は自動的に付与されません。
+
+- プロジェクトロールの割り当てはプロジェクト単位です。Project Admin は、ロールが割り当てられているプロジェクト内でのみプロジェクトロールを管理できます。
+
+- 組織のサービスアカウントには、選択したプロジェクトでロールを割り当てることができます。プロジェクトのサービスアカウントは、作成されたプロジェクトに限定されます。
+
+</Admonition>
+
+</NextChannel>
 
 ## 組織リソース\{#organization-resources}
 
@@ -105,7 +148,17 @@ IAM リソースは、Zilliz Cloud プラットフォームで使用される ID
 | Project | プロジェクトのプロビジョニング | create | いいえ | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
 | All project | 組織全体のプロジェクトの可視性 | view | いいえ | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
 
+<NextChannel action="exclude">
+
 組織リソースはプロジェクト単位ではありません。これらの権限は、組織全体の管理を必要とするユーザーまたはグループにのみ付与してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+組織リソースはプロジェクト単位ではありません。これらの権限は、対応する組織レベルのアクセスを必要とするユーザー、グループ、またはサービスアカウントにのみ付与してください。
+
+</NextChannel>
 
 ## プロジェクトリソース\{#project-resources}
 
@@ -124,6 +177,7 @@ IAM リソースは、Zilliz Cloud プラットフォームで使用される ID
 | Security | プロジェクトのセキュリティ構成 | view、manage | いいえ | `-` | `-` | `-` | `*` | `view` | `view` | `view` |
 | Backup | プロジェクトのバックアップ構成およびバックアップへのアクセス | view、manage | いいえ | `-` | `-` | `-` | `*` | `view` | `view` | `view` |
 | Observability | プロジェクトの監視、メトリクス、およびオブザーバビリティへのアクセス | view、manage | いいえ | `-` | `-` | `-` | `*` | `*` | `view` | `view` |
+| <NextChannel action="include">Service account</NextChannel> | <NextChannel action="include">プロジェクトのサービスアカウントおよび API キーへのアクセス。</NextChannel> | <NextChannel action="include">view、manage<br/></NextChannel> | <NextChannel action="include">いいえ<br/></NextChannel> | <NextChannel action="include">`*`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`*`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> |
 
 ### リソースのプロビジョニング\{#resource-provisioning}
 

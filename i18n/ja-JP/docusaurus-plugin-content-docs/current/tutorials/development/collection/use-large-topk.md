@@ -279,10 +279,11 @@ await client.createCollection({
 ```csharp
 using Milvus.Client.V2;
 using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Requests.Dql;
 using Milvus.Client.V2.Requests.Index;
 using Milvus.Client.V2.Types;
 using Milvus.Client.V2.Responses.Collection;
-
+using Milvus.Client.V2.Responses.Dql;
 var config = new ConnectConfig
 {
     Uri = "your_uri",
@@ -290,7 +291,6 @@ var config = new ConnectConfig
 };
 using var client = new MilvusClientV2(config);
 await client.ConnectAsync();
-
 var schema = new CollectionSchema
 {
     Fields =
@@ -301,13 +301,11 @@ var schema = new CollectionSchema
         FieldSchema.CreateFloatVector("vector", dimension: 4)
     }
 };
-
 var indexParam = new IndexParam(
     fieldName: "vector",
     indexName: "vector_idx",
     indexType: IndexType.AutoIndex,
     metricType: MetricType.Cosine);
-
 await client.CreateCollectionAsync(new CreateCollectionReq
 {
     CollectionName = "scenarios_corpus",
@@ -1236,7 +1234,14 @@ const results = await client.search({
 <TabItem value='csharp'>
 
 ```csharp
-// Note: Large TopK (top-K > 16384) is not supported in milvus-sdk-csharp as of v3.0.0.
+var queryVector = new ReadOnlyMemory<float>(new[] { 0.1f, 0.2f, 0.3f, 0.4f });
+SearchResp results = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "scenarios_serving",
+    VectorFieldName = "vector",
+    Limit = 500000,
+    Vectors = [queryVector]
+});
 ```
 
 </TabItem>
@@ -1360,7 +1365,14 @@ const results = await client.search({
 <TabItem value='csharp'>
 
 ```csharp
-// Note: Large TopK (top-K > 16384) is not supported in milvus-sdk-csharp as of v3.0.0.
+var queryVector = new ReadOnlyMemory<float>(new[] { 0.1f, 0.2f, 0.3f, 0.4f });
+SearchResp results = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "scenarios_corpus",
+    VectorFieldName = "vector",
+    Limit = 500000,
+    Vectors = [queryVector]
+});
 ```
 
 </TabItem>

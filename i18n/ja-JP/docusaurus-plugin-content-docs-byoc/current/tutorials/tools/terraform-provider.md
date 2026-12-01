@@ -28,6 +28,8 @@ Zilliz はフルマネージドの Milvus サービスを提供しており、�
 
 ## Authentication\{#authentication}
 
+<NextChannel action="exclude">
+
 Terraform を使用してリソースのデプロイを開始する前に、Terraform を Zilliz Cloud プラットフォームで認証する必要があります。この Terraform provider を使用して cloud-plane 操作を行う前に、適切な権限を持つ Zilliz Cloud API key を使用して認証を完了する必要があります。Zilliz Cloud API key を作成するには、以下の手順に従ってください。
 
 <Procedures>
@@ -43,6 +45,28 @@ Terraform を使用してリソースのデプロイを開始する前に、Terr
 </Procedures>
 
 API key の管理に関する詳細は、[API Keys](/docs/byoc/manage-api-keys) を参照してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+Terraform プロバイダーを使用する前に、管理対象のリソースに必要な権限を持つ Zilliz Cloud API キーでプロバイダーを構成します。アプリケーションおよび自動化されたワークフローでは、サービスアカウントの API キーを使用します。
+
+サービスアカウントの API キーを取得する手順は次のとおりです。
+
+<Procedures>
+
+1. サービスアカウントを作成し、Terraform の操作に必要なロールのみを割り当てます。
+
+1. サービスアカウントの API キーを作成します。キーが表示されたらコピーまたはダウンロードし、安全に保管します。
+
+1. API キーを使用するようにプロバイダーを構成します。
+
+</Procedures>
+
+API キーの管理とローテーションについては、API Keys を参照してください。
+
+</NextChannel>
 
 コレクション操作、検索、クエリなどのデータプレーン操作を実行するには、対象クラスターのユーザー名とパスワードをコロンで区切った文字列を、`username:password` 形式のクラスターアクセストークンとして使用する必要があります。
 
@@ -135,4 +159,3 @@ Zilliz Cloud Terraform Provider を使用して、BYOC または BYOC-I project 
 - [Terraform を使用して BYOC-I Project を作成する](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/create-a-byoc-i-project)
 
 - [BYOC 環境で Milvus クラスターを管理する](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/managing-milvus-in-byoc)
-

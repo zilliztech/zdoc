@@ -25,7 +25,7 @@ import Admonition from '@theme/Admonition';
 
 このページでは、Lake-Search データベースと Lake-Search クラスターのメトリクスについて説明します。これらのメトリクスを使用して、コレクションのアクティビティ、コンピュートの準備状況、リクエストのパフォーマンス、リソースのアクティビティを監視できます。
 
-## オンデマンドデータベースおよびコレクションのメトリクス\{#on-demand-database-and-collection-metrics}
+## Lake-Search データベースとコレクションのメトリクス\{#lake-search-database-and-collection-metrics}
 
 次のメトリクスは、Lake-Search データベースのマネージドコレクションおよび外部コレクションについて、コンソールで使用できます。既存のドキュメントには、このリリースではこれらのデータベースメトリクスの Prometheus エクスポートがサポートされないと記載されています。アラートやその他の統合のサポートについては、別途確認してください。
 

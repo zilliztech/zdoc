@@ -128,11 +128,25 @@ import Procedures from '@site/src/components/Procedures';
 
 メンバーが組織に所属する必要がなくなった場合は、そのメンバーを削除します。組織メンバーを削除すると、組織への所属と、組織内での直接的なロール割り当てが解除されます。
 
+<NextChannel action="exclude">
+
 <Admonition type="danger" title="Notes">
 
 メンバーを削除すると、対応する個人用 API キーが直ちに無効化され、アクセスが拒否されます。サービスの中断を防ぐには、削除前に環境で使用している個人用キーをすべて置き換えてください。この操作は元に戻せません。
 
 </Admonition>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Admonition type="danger" title="Notes">
+
+メンバーを削除すると、そのメンバーの個人用 API キーが無効になり、そのキーを使用するアプリケーションは認証できなくなります。メンバーを削除する前に、影響を受けるアプリケーションが別の有効な認証情報を使用するように更新してください。本番アプリケーションや自動化されたワークロードでは、サービスアカウントとその API キーを使用してください。メンバーを削除する操作は元に戻せません。
+
+</Admonition>
+
+</NextChannel>
 
 次の図は、組織メンバーを削除する方法を示しています。
 

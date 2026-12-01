@@ -26,7 +26,17 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 組織ロールの管理\{#manage-organization-roles}
 
+<NextChannel action="exclude">
+
 組織ロールは、組織レベルのアクセスを制御します。組織ロールを使用すると、メンバー、グループ、組織設定、請求とサブスクリプション、セキュリティ設定、組織アラート、プラットフォーム監査ログの表示、API キー、プロジェクト管理、ごみ箱操作の権限を管理できます。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+組織ロールは、組織レベルのアクセスを制御します。組織ロールは、ユーザー、グループ、またはサービスアカウントに割り当てることで、メンバー、サービスアカウント、組織設定、請求とサブスクリプション、セキュリティ設定、組織アラート、プラットフォーム監査ログ、API キー、プロジェクト、ごみ箱の管理など、組織レベルのリソースおよび操作に対する権限を付与できます。
+
+</NextChannel>
 
 <Admonition type="info" title="Note">
 
@@ -40,11 +50,13 @@ import Procedures from '@site/src/components/Procedures';
 
 | ロール | 説明 | 編集可否 |
 | --- | --- | --- |
-| Organization Owner | アクセス制御、設定、請求、セキュリティ、サービスプリンシパル、プロジェクトロールの割り当てを含む、組織レベルの完全な管理を行います。 | 不可 |
+| Organization Owner | <NextChannel action="exclude"><br/>アクセス制御、設定、請求、セキュリティ、サービスプリンシパル、プロジェクトロールの割り当てを含む、組織レベルの完全な管理<br/></NextChannel><br/><NextChannel action="include"><br/>アクセス制御、設定、請求、セキュリティ、サービスアカウント管理、プロジェクトロールの割り当てを含む、組織レベルの完全な管理<br/></NextChannel> | 不可 |
 | Billing Admin | 関連する組織およびプロジェクトのコンテキストへの読み取り専用アクセスを使用して、請求とサブスクリプションを管理します。 | 不可 |
 | Public | すべての組織メンバーに自動的に付与される、ログインのみの基本ロールです。 | 不可 |
 
 ## プロジェクトロールの管理\{#manage-project-roles}
+
+<NextChannel action="exclude">
 
 プロジェクトロールは、特定のプロジェクト内のアクセスを制御します。プロジェクトロールを使用すると、プロジェクトのメンバー、クラスターのライフサイクル操作、Lake-Search へのアクセス、統合、バックアップ、移行、アラート、ボリューム、およびプロジェクトスコープのデータアクセスを管理できます。
 
@@ -53,6 +65,20 @@ import Procedures from '@site/src/components/Procedures';
 プロジェクトロールは特定のプロジェクトに属します。プロジェクトロールを割り当てると、その割り当ては選択したプロジェクトにのみ適用されます。
 
 </Admonition>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+プロジェクトロールは、特定のプロジェクト内のアクセスを制御します。プロジェクトロールは、ユーザー、グループ、またはサービスアカウントに割り当てることで、プロジェクトメンバー、クラスターのライフサイクル操作、Lake-Search へのアクセス、統合、バックアップ、移行、アラート、ボリューム、プロジェクトスコープのデータアクセスの管理など、プロジェクトのリソースおよび操作に対する権限を付与できます。
+
+<Admonition type="info" title="Note">
+
+プロジェクトロールの割り当ては、選択したプロジェクトにのみ適用されます。組織のサービスアカウントには、選択したプロジェクトでロールを割り当てることができます。プロジェクトのサービスアカウントは、作成されたプロジェクトに限定され、別のプロジェクトには割り当てられません。
+
+</Admonition>
+
+</NextChannel>
 
 ### 事前定義済みプロジェクトロール\{#predefined-project-roles}
 
@@ -99,7 +125,17 @@ import Procedures from '@site/src/components/Procedures';
 
 #### カスタムプロジェクトロールの編集\{#edit-a-custom-project-role}
 
+<NextChannel action="exclude">
+
 権限セットを変更する必要がある場合は、カスタムプロジェクトロールを編集します。変更内容は、そのロールが付与されているすべてのユーザー、グループ、またはカスタマイズされた API キーに適用されます。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+権限を変更する必要がある場合は、カスタムプロジェクトロールを編集します。変更内容は、そのロールが割り当てられているすべてのユーザー、グループ、およびサービスアカウントに適用されます。サービスアカウントの場合、更新された権限は既存の有効な API キーにも適用されます。
+
+</NextChannel>
 
 <Procedures>
 
@@ -121,11 +157,25 @@ import Procedures from '@site/src/components/Procedures';
 
 #### カスタムプロジェクトロールの削除\{#delete-a-custom-project-role}
 
+<NextChannel action="exclude">
+
 <Admonition type="info" title="Note">
 
 ユーザー、グループ、またはサービスプリンシパルに割り当てられているプロジェクトロールは削除できません。ロールを削除する前に、既存の割り当てを解除してください。
 
 </Admonition>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Admonition type="info" title="Note">
+
+ユーザー、グループ、またはサービスアカウントに割り当てられているプロジェクトロールは削除できません。ロールを削除する前に、既存の割り当てを解除してください。
+
+</Admonition>
+
+</NextChannel>
 
 ![L4qGwxOVch3VRRbDLdRczHiZnBc](https://zdoc-images.s3.us-west-2.amazonaws.com/L4qGwxOVch3VRRbDLdRczHiZnBc.png)
 
