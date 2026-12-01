@@ -18,6 +18,8 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 
 
+import Procedures from '@site/src/components/Procedures';
+
 # Terraform Provider
 
 Zilliz 提供全托管 Milvus 服务，在安全设计的基础上简化向量搜索应用的部署和扩展，并避免你构建和维护复杂基础设施，包括 Zilliz 提供的云基础设施以及你自己的基础设施。
@@ -25,6 +27,8 @@ Zilliz 提供全托管 Milvus 服务，在安全设计的基础上简化向量�
 [Zilliz Cloud Terraform Provider](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest) 是一个开源 Infrastructure as Code (IaC) 方案，使你能够动态构建、更改和版本化 Zilliz Cloud 资源。使用前，你必须使用适当凭据配置 provider，例如具有相应权限的 Zilliz Cloud API key。
 
 ## 身份验证\{#authentication}
+
+<NextChannel action="exclude">
 
 在开始使用 Terraform 部署资源前，必须向 Zilliz Cloud 平台验证 Terraform 身份。在使用此 Terraform provider 执行 任何 操作前，必须使用具有适当权限的 Zilliz Cloud API key 完成身份验证。要创建 Zilliz Cloud API key，请按以下步骤操作：
 
@@ -37,6 +41,28 @@ Zilliz 提供全托管 Milvus 服务，在安全设计的基础上简化向量�
 1. 在出现的 **Create API Key** 对话框中，输入 API key 名称并配置其访问权限，然后点击 **Create** 生成 API key。
 
 有关管理 API keys 的更多信息，请参阅 [API Keys](/docs/byoc/manage-api-keys)。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+使用 Terraform Provider 前，请为其配置具有所需资源操作权限的 Zilliz Cloud API 密钥。对于应用程序和自动化工作流，请使用服务账号 API 密钥。
+
+获取服务账号 API 密钥：
+
+<Procedures>
+
+1. 创建服务账号，并仅为其分配 Terraform 操作所需的角色。
+
+1. 为服务账号创建 API 密钥。密钥显示时请复制或下载，并安全保存。
+
+1. 配置 Provider 使用该 API 密钥。
+
+</Procedures>
+
+有关 API 密钥管理和轮换的详情，请参阅 API 密钥。
+
+</NextChannel>
 
 要执行 collection 操作、search 和 query 等 data-plane operations，需要使用目标 cluster 的冒号分隔用户名和密码，格式为 `username:password`，作为 cluster access token。
 
