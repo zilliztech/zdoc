@@ -55,10 +55,15 @@ function inventory() {
       return { ref: `refs/heads/${name}`, object: { type: 'commit', sha: oid } }
     }
     if (path.startsWith('/compare/')) {
-      assert.equal(owner, source)
-      const [base, target] = path.slice('/compare/'.length).split('...')
-      assert.ok([current, next, head].includes(base) && [next, head].includes(target))
-      return { status: 'ahead', ahead_by: 1, behind_by: 0, base_commit: { sha: base }, merge_base_commit: { sha: base } }
+      const key = `${owner}:${route}`
+      if (fixture.compares && Object.hasOwn(fixture.compares, key)) return structuredClone(fixture.compares[key])
+      if (owner === source) {
+        const [base, target] = path.slice('/compare/'.length).split('...')
+        if ([current, next, head].includes(base) && [next, head].includes(target)) {
+          return { status: 'ahead', ahead_by: 1, behind_by: 0, base_commit: { sha: base }, merge_base_commit: { sha: base } }
+        }
+      }
+      throw new Error(`GITHUB_READ_FAILED 404 /repos/${owner}${path}`)
     }
     assert.equal(owner, repo)
     if (path.startsWith('/contents/')) {
@@ -194,6 +199,48 @@ test('checks the whole batch against open PRs and verifies precisely the changed
     return result
   }
   await assert.rejects(inspect,/BATCH_WRITER_PINS_CHANGED/)
+
+  // Scoped forward commits on master (unrelated), dev (translations), and milvus-docs v3.0.x pass, while protected paths fail closed.
+  const nextMaster = '7'.repeat(40), nextDev = '8'.repeat(40), nextSource = '9'.repeat(40)
+  f.runs = [run(1, { status: 'in_progress', head_sha: nextMaster })]
+  f.compares = {
+    [`${repo}:/compare/${master}...${nextMaster}?per_page=100`]: {
+      status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1,
+      base_commit: { sha: master }, merge_base_commit: { sha: master },
+      files: [{ filename: 'deploy/en/nginx.conf', status: 'modified' }],
+    },
+    [`${repo}:/compare/${dev}...${nextDev}?per_page=100`]: {
+      status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1,
+      base_commit: { sha: dev }, merge_base_commit: { sha: dev },
+      files: [{ filename: 'content/zh-CN/guides/tutorials/home.md', status: 'modified' }],
+    },
+    [`${source}:/compare/${head}...${nextSource}?per_page=1`]: {
+      status: 'ahead', ahead_by: 2, behind_by: 0,
+      base_commit: { sha: head }, merge_base_commit: { sha: head },
+    },
+  }
+  f.adjust = (owner, route, result) => {
+    if (owner === repo && route === '/git/ref/heads/master') result.object.sha = nextMaster
+    if (owner === repo && route === '/git/ref/heads/dev') result.object.sha = nextDev
+    if (owner === source && route === '/git/ref/heads/v3.0.x') result.object.sha = nextSource
+    return result
+  }
+  let observedLive
+  assert.deepEqual(await inspectBatchWriterScope({...f,...args,writerMaster:nextMaster,onLivePins:pins => { observedLive = pins }}),
+    {status:'clear',historyVerified:true,reasons:[]})
+  assert.deepEqual(observedLive,{master:nextMaster,dev:nextDev,source:nextSource})
+
+  f.compares[`${repo}:/compare/${master}...${nextMaster}?per_page=100`].files = [
+    { filename: 'packages/docs-tooling/src/shared-docs/adapters/updates/batch-github.ts', status: 'modified' },
+  ]
+  await assert.rejects(inspectBatchWriterScope({...f,...args,writerMaster:nextMaster}),/BATCH_WRITER_PINS_CHANGED/)
+  f.compares[`${repo}:/compare/${master}...${nextMaster}?per_page=100`].files = [
+    { filename: 'deploy/en/nginx.conf', status: 'modified' },
+  ]
+  f.compares[`${repo}:/compare/${dev}...${nextDev}?per_page=100`].files = [
+    { filename: 'generated/en/manifests/shared-pages/guides/active.json', status: 'modified' },
+  ]
+  await assert.rejects(inspectBatchWriterScope({...f,...args,writerMaster:nextMaster}),/BATCH_WRITER_PINS_CHANGED/)
 })
 
 test('rejects incomplete, capped, duplicate or moved PR observations', async () => {

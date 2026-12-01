@@ -111,16 +111,50 @@ it('rechecks both repositories over the stock transport and holds an unknown or 
   await expect(verifyBatchFinalFreshness(expected, now)).resolves.toBeUndefined()
   const paths = [...responses.keys()]; paths.splice(paths.indexOf(source), 0, zdoc)
   expect(calls).toEqual(paths)
-  responses.set(sourceRef, ref('v3.0.x', '5'.repeat(40)))
+
+  // Scoped forward advances on milvus-docs v3.0.x, zdoc master (unrelated files), and zdoc dev (translations/sync) succeed.
+  const nextSource = '5'.repeat(40), nextMaster = '6'.repeat(40), nextDev = '7'.repeat(40)
+  const sourceCompare = `${source}/compare/${pins.source}...${nextSource}?per_page=1`
+  const masterCompare = `${zdoc}/compare/${pins.master}...${nextMaster}?per_page=100`
+  const devCompare = `${zdoc}/compare/${pins.dev}...${nextDev}?per_page=100`
+  responses.set(sourceRef, ref('v3.0.x', nextSource))
+  responses.set(sourceCompare, {status: 'ahead', ahead_by: 2, behind_by: 0, base_commit: {sha: pins.source}, merge_base_commit: {sha: pins.source}})
+  responses.set(zdoc + '/git/ref/heads/master', ref('master', nextMaster))
+  responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
+    files: [{filename: 'deploy/en/nginx.conf', status: 'modified'}, {filename: 'packages/docs-tooling/src/reference/rest/meta/titles.json', status: 'modified'}]})
+  responses.set(zdoc + '/git/ref/heads/dev', ref('dev', nextDev))
+  responses.set(devCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.dev}, merge_base_commit: {sha: pins.dev},
+    files: [{filename: 'content/zh-CN/guides/tutorials/home.md', status: 'modified'}, {filename: 'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/home.md', status: 'modified'}]})
+  await expect(verifyBatchFinalFreshness(expected, now)).resolves.toBeUndefined()
+
+  // Diverged/rewritten upstream history fails closed.
+  responses.set(sourceCompare, {status: 'diverged', ahead_by: 1, behind_by: 1, base_commit: {sha: pins.source}, merge_base_commit: {sha: '8'.repeat(40)}})
   await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+  responses.set(sourceCompare, {status: 'ahead', ahead_by: 2, behind_by: 0, base_commit: {sha: pins.source}, merge_base_commit: {sha: pins.source}})
+
+  // Protected master path or truncated diff fails closed.
+  responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
+    files: [{filename: 'shared-docs/guides/pages/database/page.yaml', status: 'modified'}]})
+  await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+  responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
+    files: Array.from({length: 300}, (_, index) => ({filename: `deploy/file-${index}.conf`, status: 'modified'}))})
+  await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+  responses.set(zdoc + '/git/ref/heads/master', ref('master', pins.master))
+
+  // Protected English Guides dev path fails closed.
+  responses.set(devCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.dev}, merge_base_commit: {sha: pins.dev},
+    files: [{filename: 'content/en/guides/tutorials/home.md', status: 'modified'}]})
+  await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+  responses.set(zdoc + '/git/ref/heads/dev', ref('dev', pins.dev))
+
   responses.delete(sourceRef)
   await expect(verifyBatchFinalFreshness(expected, now)).rejects.toMatchObject({status: 503})
   await expect(coordinatorBodyReader(token)(source.slice(1), 1024, 1000)).rejects.toThrow('ENDPOINT_INVALID')
   const finalReader = coordinatorBodyReader(token, undefined, {includeMilvusPins: true})
-  for (const path of [sourceRef.replace('v3.0.x', 'master'), sourceRef + '?per_page=1', source + '/pulls/123']) {
+  for (const path of [sourceRef.replace('v3.0.x', 'master'), sourceRef + '?per_page=1', source + '/pulls/123',
+    `${source}/compare/${pins.source}...${nextSource}?per_page=100`]) {
     await expect(finalReader(path.slice(1), 1024, 1000)).rejects.toThrow('ENDPOINT_INVALID')
   }
-  expect(calls).toEqual([...paths, ...paths, ...paths])
 })
 
 it('observes only fixed lifecycle endpoints directly over public TLS without credentials or redirects', async () => {

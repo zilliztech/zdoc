@@ -9,4 +9,4 @@ export { createRemoteReads, remoteReadContext, createCheckWriter } from '../../.
 export { initializeEvidence, rawSha256 } from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/evidence'
 export { loadTargetCheckRegistration } from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/remote-finalize'
 export { inspectObservedBatchHandoff } from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/batch-handoff'
-export { verifyBatchFinalFreshness } from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/batch-github'
+export { assertScopedForwardCompare, isBatchDevProtectedPath, isBatchMasterProtectedPath, verifyBatchFinalFreshness } from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/batch-github'
