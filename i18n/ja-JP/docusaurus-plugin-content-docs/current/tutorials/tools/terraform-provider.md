@@ -28,6 +28,8 @@ Zilliz はフルマネージドの Milvus サービスを提供しており、�
 
 ## Authentication\{#authentication}
 
+<NextChannel action="exclude">
+
 Terraform を使用してリソースのデプロイを開始する前に、Terraform を Zilliz Cloud プラットフォームで認証する必要があります。この Terraform プロバイダーで操作を行う前に、適切な権限を持つ Zilliz Cloud API キーを使用して認証を完了する必要があります。Zilliz Cloud API キーを作成するには、以下の手順に従ってください。
 
 <Procedures>
@@ -43,6 +45,28 @@ Terraform を使用してリソースのデプロイを開始する前に、Terr
 </Procedures>
 
 API キーの管理に関する詳細は、[API Keys](/docs/byoc/manage-api-keys) を参照してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+Terraform プロバイダーを使用する前に、管理するリソースに必要な権限を持つ Zilliz Cloud API キーでプロバイダーを設定します。アプリケーションおよび自動化されたワークフローでは、サービスアカウント API キーを使用します。
+
+サービスアカウント API キーを取得するには、以下の手順に従ってください。
+
+<Procedures>
+
+1. サービスアカウントを作成し、Terraform の操作に必要なロールのみを割り当てます。
+
+1. サービスアカウントの API キーを作成します。キーが表示されたらコピーまたはダウンロードし、安全に保管してください。
+
+1. API キーを使用するようにプロバイダーを設定します。
+
+</Procedures>
+
+API キーの管理とローテーションについては、API Keys を参照してください。
+
+</NextChannel>
 
 ## Manageable Resources\{#manageable-resources}
 
@@ -117,4 +141,3 @@ Zilliz Cloud では、クラスター ユーザーを作成し、それらにク
 - [Role (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/user_role)
 
 - [Roles (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/roles)
-

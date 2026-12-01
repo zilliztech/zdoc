@@ -51,6 +51,12 @@ Dedicated クラスターに接続する前に、以下の条件を満たして�
 
 クラスターのパブリックエンドポイントは、Zilliz Cloud コンソールから取得できます。対象クラスターの **クラスター Details** ページに移動します。**Connect** カードで、クラスターのパブリックエンドポイントをコピーします。
 
+<NextChannel action="include">
+
+本番環境のアプリケーションでは、対象クラスターに必要なアクセス権を持つサービスアカウントに関連付けられた API キーを使用してください。API キーの作成と保存については、API Keys の説明に従ってください。BYOC の場合は、クラスターデータ操作に `username:password` 形式のクラスター認証情報を使用してください。
+
+</NextChannel>
+
 <Admonition type="info" title="Note">
 
 SDK ではなく RESTful API を使用する場合、HTTP はリクエストとレスポンスの通信モデルに従うため、継続的な接続は確立されません。
