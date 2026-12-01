@@ -71,7 +71,7 @@ Project
 │   └── Database (default)
 │       ├── Collection_01
 │       └── Collection_02
-└── Databases for on-demand search
+└── Databases for Lake-Search
     ├── Database
     │   └── External_Collection_01
     └── Database
@@ -99,3 +99,4 @@ Project
 - [サービングクラスター内のデータベース](./database)
 
 - [Lake-Search での検索用データベース](./lake-search-database)
+

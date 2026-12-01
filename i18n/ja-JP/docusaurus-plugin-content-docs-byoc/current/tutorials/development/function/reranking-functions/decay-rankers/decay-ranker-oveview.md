@@ -1,12 +1,12 @@
 ---
-title: "Decay Ranker の概要 | Cloud"
+title: "Decay Ranker の概要 | BYOC"
 slug: /decay-ranker-oveview
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "従来のベクトル検索では、結果はベクトルの類似度、つまり数学空間でベクトルがどれだけ一致するかだけに基づいてランク付けされます。しかし、実際のアプリケーションでは、コンテンツが本当に関連しているかどうかは、意味的な類似度だけでは決まらないことがよくあります。 | Cloud"
+description: "従来のベクトル検索では、結果は純粋にベクトルの類似性によってランク付けされます。つまり、数学空間でベクトルがどれだけ近いかによって順位が決まります。しかし実際のアプリケーションでは、コンテンツが本当に関連するかどうかは、意味的な類似性だけでは決まらないことがよくあります。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-decay-ranker-oveview
@@ -22,19 +22,19 @@ import TabItem from '@theme/TabItem';
 
 # Decay Ranker の概要
 
-従来のベクトル検索では、結果はベクトルの類似度、つまり数学空間でベクトルがどれだけ一致するかだけに基づいてランク付けされます。しかし、実際のアプリケーションでは、コンテンツが本当に関連しているかどうかは、意味的な類似度だけでは決まらないことがよくあります。
+従来のベクトル検索では、結果は純粋にベクトルの類似性によってランク付けされます。つまり、数学空間でベクトルがどれだけ近いかによって順位が決まります。しかし実際のアプリケーションでは、コンテンツが本当に関連するかどうかは、意味的な類似性だけでは決まらないことがよくあります。
 
 次のような日常的なシナリオを考えてみましょう。
 
-- 昨日の記事が、3 年前の類似記事よりも上位にランク付けされるべきニュース検索
+- 昨日の記事が、3 年前の類似記事よりも上位にランク付けされるニュース検索
 
-- 5 分の距離にある店舗を、30 分の移動を要する店舗よりも優先するレストラン検索
+- 車で 30 分かかる場所よりも、5 分圏内の場所を優先するレストラン検索
 
-- 検索クエリとの類似度が多少低くても、トレンドの商品をブーストする E コマースプラットフォーム
+- 検索クエリとの類似性がやや低い場合でも、トレンドの商品をブーストする e コマースプラットフォーム
 
-これらのシナリオには共通のニーズがあります。それは、ベクトルの類似度と、時間、距離、人気度などの他の数値要因のバランスを取ることです。
+これらのシナリオには共通のニーズがあります。それは、ベクトルの類似性と、時間、距離、人気などの他の数値要素のバランスを取ることです。
 
-Zilliz Cloud の Decay Ranker は、数値フィールドの値に基づいて検索ランキングを調整することで、このニーズに対応します。ベクトルの類似度と、データの「鮮度」「近さ」、その他の数値特性のバランスを取ることができ、より直感的で文脈に即した検索体験を実現します。
+Zilliz Cloud の Decay ランカーは、数値フィールドの値に基づいて検索ランキングを調整することで、このニーズに対応します。Decay ランカーを使用すると、ベクトルの類似性とデータの「鮮度」、「近さ」、その他の数値属性のバランスを取り、より直感的で文脈に関連した検索体験を作成できます。
 
 ## 使用上の注意\{#usage-notes}
 
@@ -42,67 +42,67 @@ Zilliz Cloud の Decay Ranker は、数値フィールドの値に基づいて�
 
 - Decay ランキングに使用するフィールドは数値型（`INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE`）である必要があります。
 
-- 各 Decay Ranker は、数値フィールドを 1 つだけ使用できます。
+- 各 Decay ランカーは、使用できる数値フィールドが 1 つだけです。
 
-- **時間単位の一貫性**: 時間ベースの Decay ランキングを使用する場合、`origin`、`scale`、`offset` パラメーターの単位は、コレクションデータで使用されている単位と一致している必要があります。
+- **時間単位の一貫性**：時間ベースの Decay ランキングを使用する場合、`origin`、`scale`、`offset` パラメーターの単位は、コレクションデータで使用されている単位と一致している必要があります。
 
-    - コレクションがタイムスタンプを**秒**で保存している場合は、すべてのパラメーターに秒を使用します。
+    - コレクションがタイムスタンプを**秒**単位で保存している場合は、すべてのパラメーターで秒を使用します。
 
-    - コレクションがタイムスタンプを**ミリ秒**で保存している場合は、すべてのパラメーターにミリ秒を使用します。
+    - コレクションがタイムスタンプを**ミリ秒**単位で保存している場合は、すべてのパラメーターでミリ秒を使用します。
 
-    - コレクションがタイムスタンプを**マイクロ秒**で保存している場合は、すべてのパラメーターにマイクロ秒を使用します。
+    - コレクションがタイムスタンプを**マイクロ秒**単位で保存している場合は、すべてのパラメーターでマイクロ秒を使用します。
 
 ## 仕組み\{#how-it-works}
 
-Decay ランキングは、時間や地理的距離などの数値要因をランキングプロセスに組み込むことで、従来のベクトル検索を強化します。プロセス全体は次の段階に従います。
+Decay ランキングは、時間や地理的な距離などの数値要素をランキングプロセスに組み込むことで、従来のベクトル検索を強化します。プロセス全体は次のステージで構成されます。
 
 ### ステージ 1: 正規化された類似度スコアを計算する\{#stage-1-calculate-normalized-similarity-scores}
 
-まず、Zilliz Cloud はベクトルの類似度スコアを計算して正規化し、一貫した比較を行えるようにします。
+まず、Zilliz Cloud はベクトルの類似度スコアを計算して正規化し、一貫した比較を可能にします。
 
-- **L2** および **JACCARD** 距離メトリクス（値が小さいほど類似度が高い）の場合:
+- **L2** および **JACCARD** 距離メトリクスの場合（値が小さいほど類似度が高いことを示します）：
 
     ```plaintext
     normalized_score = 1.0 - (2 × arctan(score))/π
     ```
 
-    これにより、距離が 0～1 の類似度スコアに変換されます。値が大きいほど類似度が高くなります。
+    これにより、距離が 0〜1 の類似度スコアに変換されます。値が大きいほど類似度が高くなります。
 
-- **IP**、**COSINE**、**BM25** メトリクス（値が大きいほど一致度が高い）の場合: スコアは正規化せずにそのまま使用されます。
+- **IP**、**COSINE**、**BM25** メトリクスの場合（値が大きいほど一致度が高いことを示します）：スコアは正規化せずにそのまま使用されます。
 
-### ステージ 2: 減衰スコアを計算する\{#stage-2-calculate-decay-scores}
+### ステージ 2: Decay スコアを計算する\{#stage-2-calculate-decay-scores}
 
-次に、Zilliz Cloud は、選択した Decay Ranker を使用して、数値フィールドの値（タイムスタンプや距離など）に基づいて減衰スコアを計算します。
+次に、Zilliz Cloud は、選択した Decay ランカーを使用して、数値フィールドの値（タイムスタンプや距離など）に基づいて Decay スコアを計算します。
 
-- 各 Decay Ranker は、生の数値を 0～1 の正規化された関連度スコアに変換します。
+- 各 Decay ランカーは、生の数値を 0〜1 の正規化された関連度スコアに変換します。
 
-- 減衰スコアは、理想的なポイントからの「距離」に基づいて、アイテムがどれだけ関連しているかを表します。
+- Decay スコアは、理想的なポイントからの「距離」に基づいてアイテムがどの程度関連しているかを表します。
 
-具体的な計算式は、Decay Ranker の種類によって異なります。減衰スコアの計算方法の詳細については、[Gaussian Decay](./gaussian-decay#formula)、[Exponential Decay](./exponential-decay#formula)、[Linear Decay](./linear-decay#formula) の各ページを参照してください。
+具体的な計算式は Decay ランカーの種類によって異なります。Decay スコアの計算方法の詳細については、[ガウス型 Decay](./gaussian-decay#formula)、[指数型 Decay](./exponential-decay#formula)、[線形 Decay](./linear-decay#formula) の各ページを参照してください。
 
 ### ステージ 3: 最終スコアを計算する\{#stage-3-compute-final-scores}
 
-最後に、Zilliz Cloud は正規化された類似度スコアと減衰スコアを組み合わせて、最終的なランキングスコアを生成します。
+最後に、Zilliz Cloud は正規化された類似度スコアと Decay スコアを組み合わせて、最終的なランキングスコアを算出します。
 
 ```plaintext
 final_score = normalized_similarity_score × decay_score
 ```
 
-ハイブリッド検索（複数のベクトルフィールドを組み合わせる検索）の場合、Zilliz Cloud は検索リクエスト間で最大の正規化類似度スコアを取得します。
+ハイブリッド検索（複数のベクトルフィールドを組み合わせる検索）の場合、Zilliz Cloud は検索リクエスト間で正規化された類似度スコアの最大値を使用します。
 
 ```plaintext
 final_score = max([normalized_score₁, normalized_score₂, ..., normalized_scoreₙ]) × decay_score
 ```
 
-たとえば、ハイブリッド検索で論文のベクトル類似度スコアが 0.82、BM25 ベースのテキスト検索のスコアが 0.91 の場合、Zilliz Cloud は減衰係数を適用する前に 0.91 を基準の類似度スコアとして使用します。
+たとえば、ハイブリッド検索で研究論文のベクトル類似度スコアが 0.82、BM25 ベースのテキスト検索スコアが 0.91 の場合、Zilliz Cloud は Decay 係数を適用する前の基本類似度スコアとして 0.91 を使用します。
 
-### 実際の Decay ランキング\{#decay-ranking-in-action}
+### Decay ランキングの動作例\{#decay-ranking-in-action}
 
-時間ベースの減衰を使用して **「AI 研究論文」** を検索する実用的なシナリオで、Decay ランキングを見てみましょう：
+時間ベースの Decay を使用して **「AI 研究論文」** を検索する実際のシナリオで、Decay ランキングを見てみましょう。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-この例では、減衰スコアは時間の経過とともに関連度がどのように低下するかを反映しています。新しい論文ほど 1.0 に近いスコアを受け取り、古い論文ほど低いスコアを受け取ります。これらの値は、特定の Decay Ranker を使用して計算されます。詳細については、[適切な Decay Ranker を選択する](./decay-ranker-oveview#choose-the-right-decay-ranker) を参照してください。
+この例では、Decay スコアは時間の経過とともに関連性がどのように低下するかを表します。新しい論文ほど 1.0 に近いスコアを受け取り、古い論文ほど低いスコアを受け取ります。これらの値は特定の Decay ランカーを使用して計算されます。詳細については、[適切な Decay ランカーを選択する](./decay-ranker-oveview#choose-the-right-decay-ranker) を参照してください。
 
 </Admonition>
 
@@ -110,9 +110,9 @@ final_score = max([normalized_score₁, normalized_score₂, ..., normalized_sco
    <tr>
      <th><p>論文</p></th>
      <th><p>ベクトル類似度</p></th>
-     <th><p>正規化類似度スコア</p></th>
+     <th><p>正規化された類似度スコア</p></th>
      <th><p>公開日</p></th>
-     <th><p>減衰スコア</p></th>
+     <th><p>Decay スコア</p></th>
      <th><p>最終スコア</p></th>
      <th><p>最終順位</p></th>
    </tr>
@@ -136,7 +136,7 @@ final_score = max([normalized_score₁, normalized_score₂, ..., normalized_sco
    </tr>
    <tr>
      <td><p>論文 C</p></td>
-     <td><p>中程度</p></td>
+     <td><p>中</p></td>
      <td><p>0.75 (<code>COSINE</code>)</p></td>
      <td><p>1 日前</p></td>
      <td><p>0.98</p></td>
@@ -145,7 +145,7 @@ final_score = max([normalized_score₁, normalized_score₂, ..., normalized_sco
    </tr>
    <tr>
      <td><p>論文 D</p></td>
-     <td><p>中〜高</p></td>
+     <td><p>中～高</p></td>
      <td><p>0.76 (<code>COSINE</code>)</p></td>
      <td><p>3 週間前</p></td>
      <td><p>0.70</p></td>
@@ -154,66 +154,66 @@ final_score = max([normalized_score₁, normalized_score₂, ..., normalized_sco
    </tr>
 </table>
 
-Decay 再ランキングを行わない場合、論文 B は純粋なベクトル類似度（0.92）に基づいて最高位にランク付けされます。しかし、Decay 再ランキングを適用すると、次のようになります。
+Decay リランキングを適用しない場合、論文 B は純粋なベクトル類似度（0.92）に基づいて最も上位にランク付けされます。しかし、Decay リランキングを適用すると、次のようになります。
 
-- 論文 C は中程度の類似度にもかかわらず、非常に新しい（昨日公開された）ため、1 位に浮上します。
+- 論文 C は類似度が中程度であるにもかかわらず、非常に新しい（昨日公開された）ため、1 位に浮上します。
 
-- 論文 B は類似度が非常に高くても、比較的古いため 4 位に下がります。
+- 論文 B は類似度が非常に高いにもかかわらず、比較的古いため、4 位に下がります。
 
-- 論文 D は COSINE 類似度を使用しているため、減衰を適用する前に 0.76 のスコアがそのまま使用されます。
+- 論文 D は COSINE 類似度を使用しているため、Decay を適用する前に 0.76 のスコアがそのまま使用されます。
 
-## 適切な Decay Ranker を選択する\{#choose-the-right-decay-ranker}
+## 適切な Decay ランカーを選択する\{#choose-the-right-decay-ranker}
 
-Zilliz Cloud は `gauss`、`exp`、`linear` という異なる Decay Ranker を提供しており、それぞれ特定のユースケース向けに設計されています。
+Zilliz Cloud は、`gauss`、`exp`、`linear` という個別の Decay ランカーを提供しており、それぞれが特定のユースケース向けに設計されています。
 
 <table>
    <tr>
-     <th><p>Decay Ranker</p></th>
+     <th><p>Decay ランカー</p></th>
      <th><p>特性</p></th>
-     <th><p>理想的なユースケース</p></th>
+     <th><p>最適なユースケース</p></th>
      <th><p>シナリオ例</p></th>
    </tr>
    <tr>
-     <td><p>Gaussian（<code>gauss</code>）</p></td>
-     <td><p>自然な感覚で、適度に広がる緩やかな減少</p></td>
-     <td><ul><li><p>バランスの取れた結果を必要とする一般的な検索</p></li><li><p>ユーザーが距離を直感的に把握できるアプリケーション</p></li><li><p>中程度の距離が結果に大きなペナルティを与えるべきでない場合</p></li></ul></td>
-     <td><p>レストラン検索では、3 km 離れた良質な店舗も、近くの選択肢より下位ながら引き続き見つけることができます。</p></td>
+     <td><p>ガウス（<code>gauss</code>）</p></td>
+     <td><p>自然な感覚で、適度に長く続く緩やかな低下</p></td>
+     <td><ul><li><p>バランスの取れた結果を必要とする一般的な検索</p></li><li><p>ユーザーが距離に対して直感的な感覚を持っているアプリケーション</p></li><li><p>中程度の距離が結果に厳しいペナルティを与えるべきでない場合</p></li></ul></td>
+     <td><p>レストラン検索では、3 km 離れた良質な店舗は、近くの選択肢より下位にランク付けされながらも、引き続き見つけられます</p></td>
    </tr>
    <tr>
-     <td><p>Exponential（<code>exp</code>）</p></td>
-     <td><p>初期は急速に減少しつつ、ロングテールを維持する性質</p></td>
-     <td><ul><li><p>新しさが重要なニュースフィード</p></li><li><p>新しいコンテンツが優先されるべきソーシャルメディア</p></li><li><p>近接性を強く優先しつつ、例外的に遠いアイテムも表示し続けるべき場合</p></li></ul></td>
-     <td><p>ニュースアプリでは、昨日の記事は 1 週間前のコンテンツよりもはるかに上位にランク付けされますが、非常に関連性の高い古い記事も表示されることがあります。</p></td>
+     <td><p>指数（<code>exp</code>）</p></td>
+     <td><p>最初は急速に低下しますが、ロングテールを維持します</p></td>
+     <td><ul><li><p>鮮度が重要なニュースフィード</p></li><li><p>新しいコンテンツが優先されるソーシャルメディア</p></li><li><p>近接性が強く優先されながらも、例外的な遠方のアイテムが引き続き表示されるべき場合</p></li></ul></td>
+     <td><p>ニュースアプリでは、昨日の記事は 1 週間前のコンテンツよりはるかに上位にランク付けされますが、非常に関連性の高い古い記事も引き続き表示される可能性があります</p></td>
    </tr>
    <tr>
-     <td><p>Linear（<code>linear</code>）</p></td>
-     <td><p>明確なカットオフを伴う、一貫性があり予測可能な減少</p></td>
+     <td><p>線形（<code>linear</code>）</p></td>
+     <td><p>明確なカットオフを伴う、一貫性のある予測可能な低下</p></td>
      <td><ul><li><p>自然な境界があるアプリケーション</p></li><li><p>距離制限があるサービス</p></li><li><p>有効期限や明確なしきい値があるコンテンツ</p></li></ul></td>
-     <td><p>イベント検索では、2 週間より先のイベントはまったく表示されません。</p></td>
+     <td><p>イベント検索では、2 週間先までの範囲を超えるイベントは、まったく表示されません</p></td>
    </tr>
 </table>
 
-各 Decay Ranker のスコア計算方法と具体的な減少パターンの詳細については、専用のドキュメントを参照してください。
+各 Decay ランカーがスコアを計算する方法と具体的な低下パターンの詳細については、専用のドキュメントを参照してください。
 
-- [Gaussian Decay](./gaussian-decay)
+- [ガウス型 Decay](./gaussian-decay)
 
-- [Exponential Decay](./exponential-decay)
+- [指数型 Decay](./exponential-decay)
 
-- [Linear Decay](./linear-decay)
+- [線形 Decay](./linear-decay)
 
 ## 実装例\{#implementation-example}
 
-Decay Ranker は、Zilliz Cloud の標準ベクトル検索とハイブリッド検索の両方に適用できます。以下に、この機能を実装するための主要なコードスニペットを示します。
+Decay ランカーは、Zilliz Cloud の標準ベクトル検索とハイブリッド検索の両方に適用できます。以下に、この機能を実装するための主要なコードスニペットを示します。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-減衰関数を使用する前に、まず減衰計算に使用する適切な数値フィールド（タイムスタンプ、距離など）を含むコレクションを作成する必要があります。コレクションの設定、スキーマ定義、データ挿入を含む完全な動作例については、[チュートリアル: Zilliz Cloud で時間ベースのランキングを実装する](./tutorial-implement-time-based-ranking) を参照してください。
+Decay 関数を使用する前に、まず Decay 計算に使用する適切な数値フィールド（タイムスタンプ、距離など）を含むコレクションを作成する必要があります。コレクションの設定、スキーマ定義、データ挿入を含む完全な動作例については、[チュートリアル: Zilliz Cloud で時間ベースのランキングを実装する](./tutorial-implement-time-based-ranking) を参照してください。
 
 </Admonition>
 
-### Decay Ranker を作成する\{#create-a-decay-ranker}
+### Decay ランカーを作成する\{#create-a-decay-ranker}
 
-Decay ランキングを実装するには、まず適切な設定で `Function` オブジェクトを定義します。
+Decay ランキングを実装するには、まず適切な構成の `Function` オブジェクトを定義します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -375,67 +375,67 @@ var rerank = new DecayRerank("time_decay")     // Function identifier
      <th><p>パラメーター</p></th>
      <th><p>必須</p></th>
      <th><p>説明</p></th>
-     <th><p>Value/Example</p></th>
+     <th><p>値/例（Value/Example）</p></th>
    </tr>
    <tr>
      <td><p><code>name</code></p></td>
      <td><p>はい</p></td>
-     <td><p>検索実行時に使用する関数の識別子です。ユースケースに合ったわかりやすい名前を選択してください。</p></td>
+     <td><p>検索の実行時に使用する関数の識別子です。ユースケースに関連した説明的な名前を選択してください。</p></td>
      <td><p><code>"time_decay"</code></p></td>
    </tr>
    <tr>
      <td><p><code>input_field_names</code></p></td>
      <td><p>はい</p></td>
-     <td><p>減衰スコア計算用の数値フィールドです。減衰の計算に使用するデータ属性を決定します（例：時間ベースの減衰ではタイムスタンプ、位置ベースの減衰では座標）。</p><p>関連する数値を含むコレクション内のフィールドである必要があります。INT8/16/32/64, FLOAT, DOUBLE をサポートします。</p></td>
+     <td><p>Decay スコア計算に使用する数値フィールドです。Decay の計算に使用するデータ属性を決定します（時間ベースの Decay ではタイムスタンプ、位置ベースの Decay では座標など）。</p><p>関連する数値を含むコレクション内のフィールドである必要があります。INT8/16/32/64, FLOAT, DOUBLE をサポートします。</p></td>
      <td><p><code>["timestamp"]</code></p></td>
    </tr>
    <tr>
      <td><p><code>function_type</code></p></td>
      <td><p>はい</p></td>
-     <td><p>作成する関数の種類を指定します。</p><p>すべての Decay Ranker で <code>RERANK</code> に設定する必要があります。</p></td>
+     <td><p>作成する関数の種類を指定します。</p><p>すべての Decay ランカーで <code>RERANK</code> に設定する必要があります。</p></td>
      <td><p><code>FunctionType.RERANK</code></p></td>
    </tr>
    <tr>
      <td><p><code>params.reranker</code></p></td>
      <td><p>はい</p></td>
-     <td><p>使用する再ランキング方法を指定します。</p><p>Decay ランキング機能を有効にするには、<code>"decay"</code> に設定する必要があります。</p></td>
+     <td><p>使用するリランキング方法を指定します。</p><p>Decay ランキング機能を有効にするには、<code>"decay"</code> に設定する必要があります。</p></td>
      <td><p><code>"decay"</code></p></td>
    </tr>
    <tr>
      <td><p><code>params.function</code></p></td>
      <td><p>はい</p></td>
-     <td><p>適用する数学的な Decay Ranker を指定します。関連度の低下曲線の形状を決定します。</p><p>適切な関数の選択については、<a href="./decay-ranker-oveview#choose-the-right-decay-ranker">適切な Decay Ranker を選択する</a>セクションを参照してください。</p></td>
-     <td><p><code>"gauss"</code>、<code>"exp"</code>、または <code>"linear"</code></p></td>
+     <td><p>適用する数学的 Decay ランカーを指定します。関連性の低下を示す曲線の形状を決定します。</p><p>適切な関数の選択方法については、<a href="./decay-ranker-oveview#choose-the-right-decay-ranker">適切な Decay ランカーを選択する</a> セクションを参照してください。</p></td>
+     <td><p><code>"gauss"</code>, <code>"exp"</code>, or <code>"linear"</code></p></td>
    </tr>
    <tr>
      <td><p><code>params.origin</code></p></td>
      <td><p>はい</p></td>
-     <td><p>減衰スコアの計算基準となる参照ポイントです。この値を持つアイテムは最大の関連度スコアを受け取ります。</p><p>時間ベースの減衰では、時間単位がコレクションデータと一致している必要があります。</p></td>
-     <td><ul><li><p>タイムスタンプの場合：現在時刻（例：<code>int(time.time())</code>）</p></li><li><p>位置情報の場合：ユーザーの現在の座標</p></li></ul></td>
+     <td><p>Decay スコアの計算基準となる基準点です。この値のアイテムは最大の関連度スコアを受け取ります。</p><p>時間ベースの Decay では、時間単位がコレクションデータと一致している必要があります。</p></td>
+     <td><ul><li><p>タイムスタンプの場合：現在時刻（例：<code>int(time.time())</code>）</p></li><li><p>地理位置情報の場合：ユーザーの現在の座標</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code>params.scale</code></p></td>
      <td><p>はい</p></td>
-     <td><p><code>decay</code> の値まで関連度が低下する距離または時間です。関連度が低下する速さを制御します。</p><p>時間ベースの減衰では、時間単位をコレクションデータと一致させる必要があります。</p><p>値が大きいほど関連度の低下が緩やかになり、値が小さいほど低下が急になります。</p></td>
-     <td><ul><li><p>時間の場合：秒単位の期間（例：7 日間の場合は <code>7 * 24 * 60 * 60</code>）</p></li><li><p>距離の場合：メートル（例：5 km の場合は <code>5000</code>）</p></li></ul></td>
+     <td><p>関連性が <code>decay</code> 値まで低下する距離または時間です。関連性が低下する速さを制御します。</p><p>時間ベースの Decay では、時間単位がコレクションデータと一致している必要があります。</p><p>値が大きいほど関連性の低下は緩やかになり、値が小さいほど低下は急峻になります。</p></td>
+     <td><ul><li><p>時間の場合：秒単位の期間（例：7 日間の <code>7 * 24 * 60 * 60</code>）</p></li><li><p>距離の場合：メートル（例：5 km の <code>5000</code>）</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code>params.offset</code></p></td>
      <td><p>いいえ</p></td>
-     <td><p><code>origin</code> の周囲に、アイテムが満点のスコア（減衰スコア = 1.0）を維持する「減衰なしゾーン」を作成します。</p><p>時間ベースの減衰では、時間単位をコレクションデータと一致させる必要があります。</p><p><code>origin</code> からこの範囲内にあるアイテムは、最大の関連度を維持します。</p></td>
-     <td><ul><li><p>時間の場合：秒単位の期間（例：1 日間の場合は <code>24 * 60 * 60</code>）</p></li><li><p>距離の場合：メートル（例：500 m の場合は <code>500</code>）</p></li></ul></td>
+     <td><p>アイテムが満点のスコア（Decay スコア = 1.0）を維持する「Decay なしゾーン」を <code>origin</code> の周囲に作成します。</p><p>時間ベースの Decay では、時間単位がコレクションデータと一致している必要があります。</p><p><code>origin</code> からこの範囲内にあるアイテムは最大の関連性を維持します。</p></td>
+     <td><ul><li><p>時間の場合：秒単位の期間（例：1 日間の <code>24 * 60 * 60</code>）</p></li><li><p>距離の場合：メートル（例：500 m の <code>500</code>）</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code>params.decay</code></p></td>
      <td><p>いいえ</p></td>
-     <td><p><code>scale</code> の距離でのスコア値で、曲線の急峻さを制御します。値が小さいほど低下曲線が急になり、値が大きいほど低下曲線が緩やかになります。</p><p>0 から 1 の間である必要があります。</p></td>
+     <td><p><code>scale</code> 距離でのスコア値であり、曲線の急峻さを制御します。値が小さいほど低下曲線は急峻になり、値が大きいほど低下曲線は緩やかになります。</p><p>0 から 1 の間である必要があります。</p></td>
      <td><p><code>0.5</code>（デフォルト）</p></td>
    </tr>
 </table>
 
 ### 標準ベクトル検索に適用する\{#apply-to-standard-vector-search}
 
-Decay Ranker を定義したら、`ranker` パラメーターに渡すことで検索操作中に適用できます。
+Decay ランカーを定義した後、検索操作時に `ranker` パラメーターに渡すことで適用できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

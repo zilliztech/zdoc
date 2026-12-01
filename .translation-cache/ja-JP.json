@@ -291,9 +291,9 @@
       "translatedAt": "2026-11-09T12:44:47.358Z"
     },
     "content/en/byoc/tutorials/development/collection/external-collection/create-external-collection.md": {
-      "sourceHash": "e0d48d0dd330952cad1bd16fac3b6eb206f38f6a236af8e81dd9ca7e8aef4daa",
+      "sourceHash": "3d2164f2c4cf95fcb636ddbf34b7ae8c54c40362409dae5d5d49d1db2f3ff646",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/external-collection/create-external-collection.md",
-      "translatedAt": "2026-11-30T17:46:13.173Z"
+      "translatedAt": "2026-12-01T02:07:13.781Z"
     },
     "content/en/byoc/tutorials/development/collection/external-collection/external-collection-limits.md": {
       "sourceHash": "563d0845bf16f24c994e408468bd79f30450b8bf602bb14a5b94949c904a2001",
@@ -346,9 +346,9 @@
       "translatedAt": "2026-11-09T12:44:47.358Z"
     },
     "content/en/byoc/tutorials/development/connect-for-lake-search.md": {
-      "sourceHash": "64ed2c21ed46bf44b91f9c1b71bd29282b93ff968c7d26b01b5ebe18767b5399",
+      "sourceHash": "9dcff4207aea59f144a857ccf37134ca5ecc0b3f6881e45b09e56302614fa2cd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/connect-for-lake-search.md",
-      "translatedAt": "2026-11-30T15:01:58.359Z"
+      "translatedAt": "2026-12-01T02:07:13.781Z"
     },
     "content/en/byoc/tutorials/development/connect-to-serving-cluster.md": {
       "sourceHash": "f47b64653e15ac9eef543de084ecc85de498a5adcb852bba0ef9cfd98f72ee23",
@@ -421,14 +421,14 @@
       "translatedAt": "2026-11-09T12:46:01.582Z"
     },
     "content/en/byoc/tutorials/development/database/database-concept.md": {
-      "sourceHash": "5d27d22a0fde8e04ec0654aafa23e6a7cefd848b7f8443ba8d881c6df94f3330",
+      "sourceHash": "00b7769ebd7c94ea11c807a06ed20eb6bc34e4d54e0e5d78cb3f1a95a6ac7d5e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/database/database-concept.md",
-      "translatedAt": "2026-11-30T15:01:58.359Z"
+      "translatedAt": "2026-12-01T02:07:13.781Z"
     },
     "content/en/byoc/tutorials/development/database/database.md": {
-      "sourceHash": "1312765975175f03dc2a1cb8a49fcdef9a3dc4e8523e2d9a0bd961f65d14e0c1",
+      "sourceHash": "b0d0ca63b013d3d47e7240bc8d9e752252905512d89e0758319225a0ce3e3fe5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/database/database.md",
-      "translatedAt": "2026-11-30T17:46:13.173Z"
+      "translatedAt": "2026-12-01T02:07:13.781Z"
     },
     "content/en/byoc/tutorials/development/database/lake-search-database.md": {
       "sourceHash": "293c822a9423ac2395d0b8e8286fba8c5e2eea74c237052d173f51767e85309a",
@@ -445,6 +445,31 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/minhash-function.md",
       "translatedAt": "2026-11-09T12:46:01.582Z"
     },
+    "content/en/byoc/tutorials/development/function/reranking-functions/boost-ranker.md": {
+      "sourceHash": "4e70a77086b84a74c64a12226fd61028f688b5f53abc0dff189b75bf58e067ff",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/boost-ranker.md",
+      "translatedAt": "2026-12-01T02:07:13.781Z"
+    },
+    "content/en/byoc/tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview.md": {
+      "sourceHash": "c411643b8998111d9ec55d344f7c348ca5398ffa5d0765dfa988357bc77260a5",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview.md",
+      "translatedAt": "2026-12-01T02:07:13.781Z"
+    },
+    "content/en/byoc/tutorials/development/function/reranking-functions/decay-rankers/exponential-decay.md": {
+      "sourceHash": "931a238b76ef6d9091ee9c1b308edb72acc0c6cfb2ef1581b96a4a7bdcbda22b",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/decay-rankers/exponential-decay.md",
+      "translatedAt": "2026-12-01T02:07:13.781Z"
+    },
+    "content/en/byoc/tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay.md": {
+      "sourceHash": "71854d69817308fc0cef3508f1fdcd43a85ada5462eb99927f86f42af55fecd1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay.md",
+      "translatedAt": "2026-12-01T02:07:13.781Z"
+    },
+    "content/en/byoc/tutorials/development/function/reranking-functions/decay-rankers/linear-decay.md": {
+      "sourceHash": "8d3b4ec3de9a9accc2f3d36dde848b98e96df98f0e5419b4bcb4d3f37fb4639b",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/decay-rankers/linear-decay.md",
+      "translatedAt": "2026-12-01T02:07:13.781Z"
+    },
     "content/en/byoc/tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking.md": {
       "sourceHash": "420bd1d6543296553225dba2f4e7e7db34a039e3e75b12206300617fad122aac",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking.md",
@@ -460,35 +485,40 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-weighted-reranker.md",
       "translatedAt": "2026-11-09T12:46:01.582Z"
     },
-    "content/en/byoc/tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker.md": {
-      "sourceHash": "6b7c03e157cf7d2651c4cd51bfc89e7c626ad539a22a65adc73de3f37cb224cb",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker.md",
-      "translatedAt": "2026-11-09T12:46:01.582Z"
-    },
-    "content/en/byoc/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview.md": {
-      "sourceHash": "c411643b8998111d9ec55d344f7c348ca5398ffa5d0765dfa988357bc77260a5",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview.md",
-      "translatedAt": "2026-11-09T12:46:01.582Z"
-    },
-    "content/en/byoc/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay.md": {
-      "sourceHash": "931a238b76ef6d9091ee9c1b308edb72acc0c6cfb2ef1581b96a4a7bdcbda22b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay.md",
-      "translatedAt": "2026-11-09T12:46:01.582Z"
-    },
-    "content/en/byoc/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay.md": {
-      "sourceHash": "71854d69817308fc0cef3508f1fdcd43a85ada5462eb99927f86f42af55fecd1",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay.md",
-      "translatedAt": "2026-11-09T12:46:01.582Z"
-    },
-    "content/en/byoc/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay.md": {
-      "sourceHash": "8d3b4ec3de9a9accc2f3d36dde848b98e96df98f0e5419b4bcb4d3f37fb4639b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay.md",
-      "translatedAt": "2026-11-09T12:47:48.664Z"
-    },
     "content/en/byoc/tutorials/development/index/autoindex-explained.md": {
       "sourceHash": "67a8af1c136b37cd29208a4a4fd3034d1f79c3ddc998e28fc03d998502873e8b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/autoindex-explained.md",
       "translatedAt": "2026-11-30T07:12:09.305Z"
+    },
+    "content/en/byoc/tutorials/development/index/scalar-index/bitmap-index-type.md": {
+      "sourceHash": "a4342cb7dde3a663a09d47f363695c9ec0ad30a44635048c6ece5b2bc51f0155",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/bitmap-index-type.md",
+      "translatedAt": "2026-12-01T02:07:13.781Z"
+    },
+    "content/en/byoc/tutorials/development/index/scalar-index/inverted-index-type.md": {
+      "sourceHash": "c6bb24b92e09d6a9fac12284e5ef48f2feabba4eef76de182bef9283b75b7030",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/inverted-index-type.md",
+      "translatedAt": "2026-12-01T02:07:13.781Z"
+    },
+    "content/en/byoc/tutorials/development/index/scalar-index/ngram-index-type.md": {
+      "sourceHash": "bbefb5ef1445fbbd7109c0e908c2e6af63bb72896c38bed9f8da246eb8eea993",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/ngram-index-type.md",
+      "translatedAt": "2026-12-01T02:07:13.781Z"
+    },
+    "content/en/byoc/tutorials/development/index/scalar-index/rtree-index-type.md": {
+      "sourceHash": "a44bd4df582cae38a145275b69d2b719bd58f021b37fd59c30f45432be085c9e",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/rtree-index-type.md",
+      "translatedAt": "2026-12-01T02:07:13.781Z"
+    },
+    "content/en/byoc/tutorials/development/index/scalar-index/scalar-index-overview.mdx": {
+      "sourceHash": "7cb91255fd37a8f443e11705ec5ca6bf6f78735d1572c2357342a485d34909b5",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
+      "translatedAt": "2026-12-01T02:07:13.781Z"
+    },
+    "content/en/byoc/tutorials/development/index/scalar-index/slt-sort-index-type.md": {
+      "sourceHash": "d1d28656a0b9136728c3c0ae46b4caf0dea606f41a8888b64d3c682e85512078",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/slt-sort-index-type.md",
+      "translatedAt": "2026-12-01T02:07:13.781Z"
     },
     "content/en/byoc/tutorials/development/index/vector-index/minhash-lsh.md": {
       "sourceHash": "43ec8baf62f28a872553a243939cb7e261ce18c1f439daea4caae9df0ff24033",
@@ -518,41 +548,6 @@
     "content/en/byoc/tutorials/development/insert-and-delete/upsert-entities.md": {
       "sourceHash": "4fc3e44462d38a3adfeb242db8536a1ad214495e739321c9ebda803f3a9e04c2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/insert-and-delete/upsert-entities.md",
-      "translatedAt": "2026-11-18T12:05:06.383Z"
-    },
-    "content/en/byoc/tutorials/development/scalar-index/bitmap-index-type.md": {
-      "sourceHash": "a4342cb7dde3a663a09d47f363695c9ec0ad30a44635048c6ece5b2bc51f0155",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/scalar-index/bitmap-index-type.md",
-      "translatedAt": "2026-11-18T12:05:06.383Z"
-    },
-    "content/en/byoc/tutorials/development/scalar-index/inverted-index-type.md": {
-      "sourceHash": "c6bb24b92e09d6a9fac12284e5ef48f2feabba4eef76de182bef9283b75b7030",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/scalar-index/inverted-index-type.md",
-      "translatedAt": "2026-11-18T12:05:06.383Z"
-    },
-    "content/en/byoc/tutorials/development/scalar-index/ngram-index-type.md": {
-      "sourceHash": "bbefb5ef1445fbbd7109c0e908c2e6af63bb72896c38bed9f8da246eb8eea993",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/scalar-index/ngram-index-type.md",
-      "translatedAt": "2026-11-18T12:05:06.383Z"
-    },
-    "content/en/byoc/tutorials/development/scalar-index/rtree-index-type.md": {
-      "sourceHash": "a44bd4df582cae38a145275b69d2b719bd58f021b37fd59c30f45432be085c9e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/scalar-index/rtree-index-type.md",
-      "translatedAt": "2026-11-18T12:05:06.383Z"
-    },
-    "content/en/byoc/tutorials/development/scalar-index/scalar-index-overview.mdx": {
-      "sourceHash": "e82089a86e1ee59f754a56f69ca93a3517ab0efb069fd5d414852a79de0d48bf",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/scalar-index/scalar-index-overview.mdx",
-      "translatedAt": "2026-11-18T12:05:06.383Z"
-    },
-    "content/en/byoc/tutorials/development/scalar-index/slt-sort-index-type.md": {
-      "sourceHash": "d1d28656a0b9136728c3c0ae46b4caf0dea606f41a8888b64d3c682e85512078",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/scalar-index/slt-sort-index-type.md",
-      "translatedAt": "2026-11-18T12:05:06.383Z"
-    },
-    "content/en/byoc/tutorials/development/scalar-index/trie-index-type.mdx": {
-      "sourceHash": "84d0c25f6916a4e1dbccd2b56d6209cd250873e80e835a7d2403f875750a7825",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/scalar-index/trie-index-type.mdx",
       "translatedAt": "2026-11-18T12:05:06.383Z"
     },
     "content/en/byoc/tutorials/development/schema/add-fields-to-an-existing-collection.md": {
@@ -1885,31 +1880,6 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/model-based-rerankers/voyage-ai-model-ranker.md",
       "translatedAt": "2026-11-30T16:56:56.817Z"
     },
-    "content/en/guides/tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker.md": {
-      "sourceHash": "e41ac710f4c7dd4b8cc768e4060d56eb9f6896ee78f7b00c762d731dfb330fef",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker.md",
-      "translatedAt": "2026-11-09T13:42:33.325Z"
-    },
-    "content/en/guides/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview.md": {
-      "sourceHash": "2f3cd983aa15e62d2e2d5a9f4541f0c036762aae47276029669cf9a615faba19",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview.md",
-      "translatedAt": "2026-11-09T13:43:52.937Z"
-    },
-    "content/en/guides/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay.md": {
-      "sourceHash": "37c3d63a829cc4a47b11379032a9a0f9464652f5f97ac0e2795c20560dfd90b1",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay.md",
-      "translatedAt": "2026-11-09T13:43:52.937Z"
-    },
-    "content/en/guides/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay.md": {
-      "sourceHash": "3549a1c71ea72f2c037271371d6cae8d3fb74b271e6e90bb29b0c5aa3da38b47",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay.md",
-      "translatedAt": "2026-11-09T13:43:52.937Z"
-    },
-    "content/en/guides/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay.md": {
-      "sourceHash": "9a6af9983f5907844ec171b303609d469f07083127be4f09dc73e89dadbdd9a1",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay.md",
-      "translatedAt": "2026-11-09T13:43:52.937Z"
-    },
     "content/en/guides/tutorials/development/function/text-embedding-funcs/cohere.md": {
       "sourceHash": "d8d679f71794534640e6030162107897e19e28a09d61a9bb5116f3af58dfe155",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/text-embedding-funcs/cohere.md",
@@ -1964,41 +1934,6 @@
       "sourceHash": "51aea04aab0c1f00bc5fd2461b0e550a6251d9afea476b07ca387b44834c7318",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/insert-and-delete/upsert-entities.md",
       "translatedAt": "2026-11-18T12:31:16.860Z"
-    },
-    "content/en/guides/tutorials/development/scalar-index/bitmap-index-type.md": {
-      "sourceHash": "8a9b14ebe018baeaff6c45007541a0fcdd0d12f6dc46005bd23e732b5bcb8098",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/scalar-index/bitmap-index-type.md",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
-    },
-    "content/en/guides/tutorials/development/scalar-index/inverted-index-type.md": {
-      "sourceHash": "8da82d4653fc1d81f37b49e1a09a6b286c3083118e3aa4a3bb682456293e7160",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/scalar-index/inverted-index-type.md",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
-    },
-    "content/en/guides/tutorials/development/scalar-index/ngram-index-type.md": {
-      "sourceHash": "e5911e3ed8c304913a5ad6962c3a7b80fb042a1959432c07eb8fe50c00d0e68d",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/scalar-index/ngram-index-type.md",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
-    },
-    "content/en/guides/tutorials/development/scalar-index/rtree-index-type.md": {
-      "sourceHash": "15a46fa860f767e8a90ea9527c6584ceeeafe42c45f11948cf594732f4ee09ea",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/scalar-index/rtree-index-type.md",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
-    },
-    "content/en/guides/tutorials/development/scalar-index/scalar-index-overview.mdx": {
-      "sourceHash": "85bca082645bd8bb21fbbac6ea1388ac5d036ad98177c1caf8435c801625306e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/scalar-index/scalar-index-overview.mdx",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
-    },
-    "content/en/guides/tutorials/development/scalar-index/slt-sort-index-type.md": {
-      "sourceHash": "40cfc3a5884b6e5ec2c1e4b5506e368a0b636b8bde1fe3ebc6518d85b6aa23a8",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/scalar-index/slt-sort-index-type.md",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
-    },
-    "content/en/guides/tutorials/development/scalar-index/trie-index-type.mdx": {
-      "sourceHash": "2735b58ebe36611a630f8dee49032769b5aa0f428215d79fec702f4d4eb09013",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/scalar-index/trie-index-type.mdx",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
     },
     "content/en/guides/tutorials/development/schema/add-fields-to-an-existing-collection.md": {
       "sourceHash": "7981eb4fb15e139c5ec6f65351654f1d1421b59dde109723591cd790e0cbddc3",
@@ -10750,31 +10685,6 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-weighted-reranker.md",
       "translatedAt": "2026-07-13T19:50:16.510Z"
     },
-    "docs-byoc/tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker.md": {
-      "sourceHash": "5e28e649ac5a5c8e33baca882f4bae5385fd7ed41c0c5e11dd75be2eac731a19",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker.md",
-      "translatedAt": "2026-08-31T22:33:38.000Z"
-    },
-    "docs-byoc/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview.md": {
-      "sourceHash": "3a58237fdd16aa65baafe68b267b077333fd2b74d090331c061169b11d4176be",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview.md",
-      "translatedAt": "2026-07-13T19:52:18.763Z"
-    },
-    "docs-byoc/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay.md": {
-      "sourceHash": "18d63ba54da996525413f7e2dcfddf1a177f859392a15f969e70355c42476607",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay.md",
-      "translatedAt": "2026-07-13T19:53:00.612Z"
-    },
-    "docs-byoc/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay.md": {
-      "sourceHash": "4c6f39bdcabccf385b6edcd4e44e6c40c49095a4762668edbc978c401adc3b44",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay.md",
-      "translatedAt": "2026-07-13T19:51:43.660Z"
-    },
-    "docs-byoc/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay.md": {
-      "sourceHash": "8e6db70bd3945a8e5bbd82a568ef742e7e04ff9d8431e4d5763deded94bbef3e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay.md",
-      "translatedAt": "2026-07-13T19:54:27.442Z"
-    },
     "docs-byoc/tutorials/development/insert-and-delete/count-entities.md": {
       "sourceHash": "04e2f82f13864755126721e0312b68199362d9b560a0ac8b1c80ae9c60e9be63",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/insert-and-delete/count-entities.md",
@@ -10794,31 +10704,6 @@
       "sourceHash": "4c2e06dcd25782274ad89267e064aeee7dca315258465ac822b0ba9c65cae35a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/insert-and-delete/upsert-entities.md",
       "translatedAt": "2026-07-13T20:01:48.536Z"
-    },
-    "docs-byoc/tutorials/development/scalar-index/bitmap-index-type.md": {
-      "sourceHash": "69be2dae913108b9f0aadc22e4ae33a81081b22d16f81e7a805f10411e1ec562",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/scalar-index/bitmap-index-type.md",
-      "translatedAt": "2026-07-13T19:56:03.980Z"
-    },
-    "docs-byoc/tutorials/development/scalar-index/inverted-index-type.md": {
-      "sourceHash": "98e135389d88ddabb0138479ae74e9ecd9112d6e528fb8206c4a5718094e8142",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/scalar-index/inverted-index-type.md",
-      "translatedAt": "2026-07-13T19:57:29.585Z"
-    },
-    "docs-byoc/tutorials/development/scalar-index/ngram-index-type.md": {
-      "sourceHash": "d5a1721e7322f48927e4b556bbf3205809f3432a5982b74144db9e65b158052f",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/scalar-index/ngram-index-type.md",
-      "translatedAt": "2026-07-13T19:57:39.779Z"
-    },
-    "docs-byoc/tutorials/development/scalar-index/rtree-index-type.md": {
-      "sourceHash": "1ee36f83f650d74984e477e07612d138841c9e8471bd26ca34c01ac6344f1428",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/scalar-index/rtree-index-type.md",
-      "translatedAt": "2026-07-13T19:58:56.580Z"
-    },
-    "docs-byoc/tutorials/development/scalar-index/slt-sort-index-type.md": {
-      "sourceHash": "0e6a6760fa47405b608fe9a412205b46aac8ba0687979fe52d4f40a4bc1e4e52",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/scalar-index/slt-sort-index-type.md",
-      "translatedAt": "2026-07-13T19:58:13.947Z"
     },
     "docs-byoc/tutorials/development/schema/add-fields-to-an-existing-collection.md": {
       "sourceHash": "faf0e34a6b93ba833fccb75ad623b4ff10872d8fa0ed7e0336f0f68e35c5fbb1",
@@ -11835,31 +11720,6 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/model-based-rerankers/voyage-ai-model-ranker.md",
       "translatedAt": "2026-07-13T16:22:36.298Z"
     },
-    "docs/tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker.md": {
-      "sourceHash": "529a0b9b867181f4aa81d53b0e8a4965105ab49c9a73d31487216a0ad1351647",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/rule-based-rerankers/boost-ranker.md",
-      "translatedAt": "2026-07-13T16:27:13.891Z"
-    },
-    "docs/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview.md": {
-      "sourceHash": "40710ef5cb967d36ce4191530a530eef437e87c72087459c22b936136e962aff",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/decay-ranker-oveview.md",
-      "translatedAt": "2026-07-13T16:26:11.777Z"
-    },
-    "docs/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay.md": {
-      "sourceHash": "5c5fda8a9bad1807834bf309a4d7fef4b9f2a59a4849762e12fbe17946ec492a",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/exponential-decay.md",
-      "translatedAt": "2026-07-13T16:25:08.660Z"
-    },
-    "docs/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay.md": {
-      "sourceHash": "19ecb508fe75a620820a435d6782011091833980d02df2fc138470ee20f8acbf",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/gaussian-decay.md",
-      "translatedAt": "2026-07-13T16:23:51.600Z"
-    },
-    "docs/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay.md": {
-      "sourceHash": "39e80b2a71a5f0bb33b5973fce241ee6ae98408a9dc1a5130f6dd3914ad96bee",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/rule-based-rerankers/decay-rankers/linear-decay.md",
-      "translatedAt": "2026-07-13T16:26:31.675Z"
-    },
     "docs/tutorials/development/insert-and-delete/count-entities.md": {
       "sourceHash": "55b6fe59e0d2b999544fb45a5532f6be3e467280ede9b11d0c30b25f454764f8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/insert-and-delete/count-entities.md",
@@ -11879,31 +11739,6 @@
       "sourceHash": "305ba33dfa22cd8bf5c5c913ded7e36ee825cecaa133ff7dfad0936a358562db",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/insert-and-delete/upsert-entities.md",
       "translatedAt": "2026-07-13T16:39:28.515Z"
-    },
-    "docs/tutorials/development/scalar-index/bitmap-index-type.md": {
-      "sourceHash": "7160d522c2b3882e99e6927a3eeec88ac53ffd63cfd0b9bdb67a604fc4b00323",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/scalar-index/bitmap-index-type.md",
-      "translatedAt": "2026-07-13T16:34:15.407Z"
-    },
-    "docs/tutorials/development/scalar-index/inverted-index-type.md": {
-      "sourceHash": "783de5c1a33ffda451672ec29654ae51e7ffe8465b927e2675f59d72234a0b68",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/scalar-index/inverted-index-type.md",
-      "translatedAt": "2026-07-13T16:35:01.312Z"
-    },
-    "docs/tutorials/development/scalar-index/ngram-index-type.md": {
-      "sourceHash": "075420de59bee6a1b5b625fac513f49cf9dec170c2627724a18ca045c9ecb242",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/scalar-index/ngram-index-type.md",
-      "translatedAt": "2026-07-13T16:35:50.256Z"
-    },
-    "docs/tutorials/development/scalar-index/rtree-index-type.md": {
-      "sourceHash": "3803306bfcf537229d082854650c1d0ca0957364e5cf5606bca9e8f89d89c169",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/scalar-index/rtree-index-type.md",
-      "translatedAt": "2026-07-13T16:35:40.951Z"
-    },
-    "docs/tutorials/development/scalar-index/slt-sort-index-type.md": {
-      "sourceHash": "0012aea419335961c28c0cf6bf58560fa9c9f48a73395f3ba747102d5b0705d9",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/scalar-index/slt-sort-index-type.md",
-      "translatedAt": "2026-07-13T16:36:32.383Z"
     },
     "docs/tutorials/development/schema/add-fields-to-an-existing-collection.md": {
       "sourceHash": "e8e2b605c5da465ae92aa81f7513783177904f6aace1e4b19c436b3be0913338",

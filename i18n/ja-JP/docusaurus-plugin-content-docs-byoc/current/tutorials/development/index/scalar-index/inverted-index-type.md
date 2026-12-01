@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "データに対してフィルタークエリを頻繁に実行する必要がある場合、INVERTED インデックスはクエリパフォーマンスを大幅に向上させることができます。すべてのドキュメントをスキャンする代わりに、転置インデックスはフィルター条件に一致する正確なレコードを迅速に特定します。 | BYOC"
+description: "データに対して頻繁にフィルタークエリを実行する必要がある場合、INVERTED インデックスはクエリパフォーマンスを大幅に向上させることができます。すべてのドキュメントをスキャンする代わりに、転置インデックスによってフィルター条件に一致する正確なレコードをすばやく特定できます。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-inverted-index-type
@@ -24,50 +24,50 @@ import TabItem from '@theme/TabItem';
 
 <NextChannel action="exclude">
 
-データに対してフィルタークエリを頻繁に実行する必要がある場合、`INVERTED` インデックスはクエリパフォーマンスを大幅に向上させることができます。すべてのドキュメントをスキャンする代わりに、Zilliz Cloud は転置インデックスを使用して、フィルター条件に一致する正確なレコードを迅速に特定します。
+データに対して頻繁にフィルタークエリを実行する必要がある場合、`INVERTED` インデックスはクエリパフォーマンスを大幅に向上させることができます。すべてのドキュメントをスキャンする代わりに、Zilliz Cloud は転置インデックスを使用して、フィルター条件に一致する正確なレコードをすばやく特定します。
 
 ## INVERTED インデックスを使用する場合\{#when-to-use-inverted-indexes}
 
-INVERTED インデックスは、次の場合に使用します。
+INVERTED インデックスは、次の場合に使用します：
 
-- **特定の値でフィルターする**: フィールドが特定の値と等しいすべてのレコードを検索します（例: `category == "electronics"`）
+- **特定の値でフィルターする**：フィールドが特定の値と等しいすべてのレコードを検索します（例：`category == "electronics"`）。
 
-- **テキストコンテンツをフィルターする**: `VARCHAR` フィールドに対して効率的な検索を実行します
+- **テキストコンテンツをフィルターする**：`VARCHAR` フィールドに対して効率的な検索を実行します。
 
-- **JSON フィールドの値をクエリする**: JSON 構造内の特定のキーでフィルターします
+- **JSON フィールドの値をクエリする**：JSON 構造内の特定のキーでフィルターします。
 
-**パフォーマンス上の利点**: INVERTED インデックスは、コレクション全体のスキャンが不要になるため、大規模なデータセットでクエリ時間を数秒からミリ秒に短縮できます。
+**パフォーマンス上の利点**：INVERTED インデックスは、コレクション全体のスキャンが不要になるため、大規模なデータセットでクエリ時間を数秒からミリ秒に短縮できます。
 
 ## INVERTED インデックスの仕組み\{#how-inverted-indexes-work}
 
-Zilliz Cloud の **INVERTED インデックス**は、各一意のフィールド値（ターム）を、その値が出現するドキュメント ID のセットにマッピングします。この構造により、値が繰り返されるフィールドやカテゴリ型のフィールドを高速にルックアップできます。
+Zilliz Cloud の **INVERTED インデックス**は、各一意のフィールド値（ターム）を、その値が出現するドキュメント ID のセットにマッピングします。この構造により、値が繰り返されるフィールドやカテゴリ型のフィールドを高速に検索できます。
 
-図に示すように、このプロセスは 2 つのステップで構成されます。
+図に示すように、このプロセスは 2 つのステップで機能します：
 
-1. **順方向マッピング（ID → ターム）:** 各ドキュメント ID は、それが含むフィールド値を指します。
+1. **順方向マッピング（ID → ターム）：** 各ドキュメント ID は、それが含むフィールド値を指します。
 
-1. **逆方向マッピング（ターム → ID）:** Zilliz Cloud は一意のタームを収集し、各タームからそれを含むすべての ID への逆マッピングを構築します。
+1. **転置マッピング（ターム → ID）：** Zilliz Cloud は一意のタームを収集し、各タームからそのタームを含むすべての ID への逆マッピングを構築します。
 
 たとえば、値 **"electronics"** は ID **1** と **3** にマッピングされ、**"books"** は ID **2** と **5** にマッピングされます。
 
 ![INVERTED インデックスの仕組み](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/b051da6520dabc1f7e1295a22f7a971ac076899887c806655dc8a8088b15c291.png)
 
-特定の値（例: `category == "electronics"`）でフィルターする場合、Zilliz Cloud はインデックス内のタームをルックアップし、一致する ID を直接取得します。これによりデータセット全体のスキャンが回避され、特にカテゴリ型の値や繰り返し出現する値に対して高速なフィルタリングが可能になります。
+特定の値（例：`category == "electronics"`）でフィルターする場合、Zilliz Cloud はインデックス内のタームを検索するだけで、一致する ID を直接取得します。これによりデータセット全体のスキャンが回避され、特にカテゴリ値や繰り返し値に対して高速なフィルタリングが可能になります。
 
-INVERTED インデックスは、**BOOL**、**INT8**、**INT16**、**INT32**、**INT64**、**FLOAT**、**DOUBLE**、**VARCHAR**、**JSON**、**ARRAY** などのすべてのスカラーフィールド型をサポートします。ただし、JSON フィールドにインデックスを作成する場合のインデックスパラメーターは、通常のスカラーフィールドとは若干異なります。
+INVERTED インデックスは、**BOOL**、**INT8**、**INT16**、**INT32**、**INT64**、**FLOAT**、**DOUBLE**、**VARCHAR**、**JSON**、**ARRAY** などのすべてのスカラーフィールド型をサポートします。ただし、JSON フィールドにインデックスを作成するためのインデックスパラメーターは、通常のスカラーフィールドとは少し異なります。
 
 </NextChannel>
 
 <NextChannel action="include">
 
-`INVERTED` は、フィールド値をその値を含むエンティティにマッピングし、スカラーフィルタリングを高速化します。
+`INVERTED` は、フィールド値をそれを含むエンティティにマッピングし、スカラーフィルタリングを高速化します。
 
 ## 概要\{#overview}
 
 <a id="when-to-use-inverted-indexes"></a>
 <a id="When-to-use-INVERTED-indexes"></a>
 
-互換性のあるフィールドまたは JSON パスで、等価、メンバーシップ、範囲フィルターに `INVERTED` を使用します（例: `category == "electronics"`）。
+`category == "electronics"` など、互換性のあるフィールドまたは JSON パスに対する等値、メンバーシップ、範囲フィルターには `INVERTED` を使用します。
 
 <a id="supported-data-types"></a>
 <a id="Supported-data-types"></a>
@@ -80,41 +80,41 @@ INVERTED インデックスは、**BOOL**、**INT8**、**INT16**、**INT32**、*
 
 ### インデックスの対象とフィルター\{#index-targets-and-filters}
 
-次の表では、サポートされる `INVERTED` インデックスの対象と、インデックスが評価を支援できるフィルターを対応付けています。
+次の表は、サポートされる `INVERTED` インデックスの対象と、そのインデックスが評価に役立つフィルターを対比したものです：
 
 | インデックスの対象 | インデックスを使用できるフィルター |
 | --- | --- |
-| `BOOL` フィールド | 等価（`==`、`!=`）およびメンバーシップ（`in`、`not in`）。 |
-| 数値フィールド（`INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE`） | 等価、メンバーシップ、および範囲（`<`、`<=`、`>`、`>=`）。 |
-| `VARCHAR` フィールド | 等価、メンバーシップ、範囲、`name LIKE "abc%"` などの前方一致、および `name LIKE "a%b_c"` などの一般的な LIKE。 |
-| `BOOL`、`INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE`、または `VARCHAR` の要素を持つ通常の `ARRAY` フィールド | 要素の包含、および対象となる配列全体の比較。詳細については、[配列インデックスのサポート](./use-array-fields#Array-index-support) を参照してください。 |
-| 型付き JSON パス | インデックス対象のキャストに適したフィルターです。パスとキャストのパラメーターを指定します。キャストの互換性については [JSON Indexing](./json-indexing#understand-cast-types) を、クエリの動作については [JSON filter details](./json-indexing#Supported-filters) を参照してください。 |
+| `BOOL` フィールド | 等値（`==`、`!=`）およびメンバーシップ（`in`、`not in`）。 |
+| 数値フィールド（`INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE`） | 等値、メンバーシップ、範囲（`<`、`<=`、`>`、`>=`）。 |
+| `VARCHAR` フィールド | 等値、メンバーシップ、範囲、`name LIKE "abc%"` などのプレフィックスマッチング、および `name LIKE "a%b_c"` などの一般的な LIKE。 |
+| `BOOL`、`INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE`、または `VARCHAR` 要素を持つ通常の `ARRAY` フィールド | 要素の包含と、対象となる配列全体の比較。詳細は [配列インデックスのサポート](./use-array-fields#Array-index-support) を参照してください。 |
+| 型付き JSON パス | インデックス付きキャストに適したフィルター。パスとキャストのパラメーターを指定します。キャストの互換性については [JSON インデックス](./json-indexing#understand-cast-types) を、クエリの動作については [JSON フィルターの詳細](./json-indexing#Supported-filters) を参照してください。 |
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> `AUTOINDEX` を含むスカラーインデックスは、再帰的な ARRAY フィールドや、NULL 許容の要素を持つ配列をサポートしていません。通常の ARRAY フィールドのフィルターについては [配列インデックスのサポート](./use-array-fields#Array-index-support) を、サブフィールドのルールについては [StructArray フィールドのインデックス](./index-struct-array#create-scalar-indexes) を参照してください。
+> `AUTOINDEX` を含むスカラーインデックスは、再帰的な ARRAY フィールドや NULL 許容要素を持つ配列をサポートしていません。通常の配列フィルターについては [配列インデックスのサポート](./use-array-fields#Array-index-support) を、サブフィールドのルールについては [StructArray フィールドのインデックス](./index-struct-array#create-scalar-indexes) を参照してください。
 
 </Admonition>
 
-単純なサフィックス（`LIKE "%abc"`）および部分文字列（`LIKE "%abc%"`）フィルターは、より複雑な LIKE パターンがこのインデックスを使用できる場合でも、スキャンパスを使用します。正規表現フィルターは、INVERTED インデックスによる直接のパターンルックアップを使用しません。これらのルールは、[クエリプランニングの簡略化](./pattern-match#accelerate-pattern-matching-with-indexes) の後に適用されます。
+単純なサフィックス（`LIKE "%abc"`）および部分文字列（`LIKE "%abc%"`）フィルターは、より複雑な LIKE パターンがこのインデックスを使用できる場合でも、スキャンパスを使用します。正規表現フィルターは、INVERTED の直接的なパターン検索を使用しません。これらのルールは、[クエリプランニングの簡略化](./pattern-match#accelerate-pattern-matching-with-indexes) の後に適用されます。
 
-スカラーの `INVERTED` インデックスでは、トークンベースの `TEXT_MATCH` または `PHRASE_MATCH` は有効になりません。詳細は、[Text Match](https://milvus.io/docs/keyword-match.md) を参照してください。
+スカラー `INVERTED` インデックスでは、トークンベースの `TEXT_MATCH` や `PHRASE_MATCH` は有効になりません。詳細は [テキストマッチ](https://milvus.io/docs/keyword-match.md) を参照してください。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> これらはインデックスの機能であり、有効なフィルター式に対する制限ではありません。共通のルックアップ制約については、[スカラーインデックス](./scalar-index-overview#Filter-execution) を参照してください。`AND`、`OR`、`NOT`、および NULL テスト（`IS NULL`、`IS NOT NULL`）については、[基本演算子](./basic-filtering-operators) を参照してください。
+> これらはインデックスの機能であり、有効なフィルター式に対する制限ではありません。共通の検索制約については [スカラーインデックス](./scalar-index-overview#Filter-execution) を参照してください。`AND`、`OR`、`NOT`、および NULL テスト（`IS NULL`、`IS NOT NULL`）については、[基本演算子](./basic-filtering-operators) を参照してください。
 
 </Admonition>
 
 ### メモリに関する考慮事項\{#memory-considerations}
 
-ロード済みメモリの概算には、`S` バイトを使用します。ここで、`S` はストレージ圧縮前の構築済みインデックスのサイズです。`S` を取得するには、代表的なデータでインデックスを構築します。生のフィールドデータサイズは代用できません。
+読み込み後のメモリの概算には、`S` バイトを使用します。ここで、`S` はストレージ圧縮前の構築済みインデックスのサイズです。`S` を取得するには、代表的なデータでインデックスを構築します。生のフィールドデータサイズは代用できません。
 
-これらの概算値は、メモリマッピングを無効にした状態でロードされたインデックスのメモリを対象としています。セグメントごとに計算し、ロード済みのセグメントとレプリカ全体で合計してください。
+これらの概算は、メモリマッピングを無効にした状態で読み込まれたインデックスメモリを対象としています。セグメントごとに計算し、読み込まれたセグメントとレプリカ全体で合計します。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> ロードされたフィールドデータ、ベクトルインデックス、コレクションとインデックスのオーバーヘッド、および一時的な割り当てには、追加のメモリを見込んでください。代表的なデータとクエリで検証してください。配列、JSON、古いインデックス形式、およびメモリマッピングについては、個別に測定する必要があります。
+> 読み込まれたフィールドデータ、ベクトルインデックス、コレクションとインデックスのオーバーヘッド、および一時的な割り当てには、追加のメモリを確保してください。代表的なデータとクエリで検証してください。配列、JSON、古いインデックス形式、メモリマッピングには個別の測定が必要です。
 
 </Admonition>
 
@@ -124,13 +124,13 @@ INVERTED インデックスは、**BOOL**、**INT8**、**INT16**、**INT32**、*
 ### INVERTED の仕組み\{#how-inverted-works}
 
 <details>
-<summary><strong>値のルックアップ例を表示</strong></summary>
+<summary><strong>値の検索例を表示する</strong></summary>
 
-転置インデックスは、エンティティ ID からフィールド値へのマッピングを逆にします。図では、**"electronics"** は ID **1** と **3** にマッピングされ、**"books"** は ID **2** と **5** にマッピングされています。
+転置インデックスは、エンティティ ID からフィールド値へのマッピングを逆にします。図では、**"electronics"** は ID **1** と **3** に、**"books"** は ID **2** と **5** にマッピングされています。
 
 ![INVERTED インデックスの仕組み](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/b051da6520dabc1f7e1295a22f7a971ac076899887c806655dc8a8088b15c291.png)
 
-`category == "electronics"` の場合、Zilliz Cloud は各エンティティのカテゴリを確認するのではなく、インデックスから ID **1** と **3** を取得します。
+`category == "electronics"` の場合、Zilliz Cloud はすべてのエンティティの category を確認するのではなく、インデックスから ID **1** と **3** を取得します。
 
 </details>
 
@@ -138,9 +138,9 @@ INVERTED インデックスは、**BOOL**、**INT8**、**INT16**、**INT32**、*
 
 ## JSON 以外のフィールドにインデックスを作成する\{#create-indexes-on-non-json-fields}
 
-JSON 以外のフィールドにインデックスを作成するには、次の手順に従います。
+JSON 以外のフィールドにインデックスを作成するには、次のステップに従います：
 
-1. インデックスパラメーターを準備します。
+1. インデックスパラメーターを準備します：
 
     <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
     <TabItem value='python'>
@@ -246,7 +246,7 @@ JSON 以外のフィールドにインデックスを作成するには、次の
 
     </Tabs>
 
-1. `INVERTED` インデックスを追加します。
+1. `INVERTED` インデックスを追加します：
 
     <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
     <TabItem value='python'>
@@ -343,7 +343,7 @@ JSON 以外のフィールドにインデックスを作成するには、次の
 
     </Tabs>
 
-1. インデックスを作成します。
+1. インデックスを作成します：
 
     <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
     <TabItem value='python'>
@@ -457,7 +457,7 @@ JSON 以外のフィールドにインデックスを作成するには、次の
 
 ## JSON フィールドにインデックスを作成する\{#create-indexes-on-json-fields}
 
-JSON フィールド内の特定のパスに INVERTED インデックスを作成することもできます。そのためには、JSON パスとデータ型を指定する追加のパラメーターが必要です。
+JSON フィールド内の特定のパスに INVERTED インデックスを作成することもできます。この場合は、JSON パスとデータ型を指定する追加のパラメーターが必要です：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -638,7 +638,7 @@ curl --request POST \
 
 </Tabs>
 
-サポートされるパス、データ型、制限事項など、JSON フィールドのインデックス作成の詳細については、[JSON Indexing](./json-indexing) を参照してください。
+サポートされるパス、データ型、制限事項など、JSON フィールドのインデックス作成の詳細については、[JSON インデックス](./json-indexing) を参照してください。
 
 ## インデックスを削除する\{#drop-an-index}
 
@@ -648,7 +648,7 @@ curl --request POST \
 
 <Admonition type="info" icon="📘" title="Notes">
 
-**Milvus v2.6.x** と互換性のあるクラスターでは、スカラーインデックスが不要になったら、コレクションを先にリリースする必要なく、直接削除できます。
+**Milvus v2.6.x** と互換性のあるクラスターでは、不要になったスカラーインデックスを直接削除できます。コレクションを先に解放する必要はありません。
 
 </Admonition>
 
@@ -658,7 +658,7 @@ curl --request POST \
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> スカラーインデックスを削除する際のリリース要件については、[スカラーインデックス](./scalar-index-overview#Drop-index-compatibility) を参照してください。
+> スカラーインデックスを削除する際の解放要件については、[スカラーインデックス](./scalar-index-overview#Drop-index-compatibility) を参照してください。
 
 </Admonition>
 
@@ -799,13 +799,13 @@ curl --request POST \
 
 ## ベストプラクティス\{#best-practices}
 
-- **データをロードした後にインデックスを作成する**: パフォーマンスを向上させるため、すでにデータが含まれているコレクションにインデックスを構築します
+- **データの読み込み後にインデックスを作成する**：パフォーマンスを向上させるには、すでにデータが含まれているコレクションにインデックスを構築します。
 
-- **説明的なインデックス名を使用する**: フィールドと目的を明確に示す名前を選択します
+- **わかりやすいインデックス名を使用する**：フィールドと目的を明確に示す名前を選択します。
 
-- **インデックスのパフォーマンスを監視する**: インデックス作成の前後でクエリパフォーマンスを確認します
+- **インデックスのパフォーマンスを監視する**：インデックスを作成する前後でクエリのパフォーマンスを確認します。
 
-- **クエリパターンを考慮する**: 頻繁にフィルターするフィールドにインデックスを作成します
+- **クエリパターンを考慮する**：頻繁にフィルターするフィールドにインデックスを作成します。
 
 </NextChannel>
 
@@ -822,14 +822,14 @@ curl --request POST \
 
 - [AUTOINDEX](./autoindex-explained) について学習します。
 
-- 高度な JSON インデックス作成シナリオについては、[JSON Indexing](./json-indexing) を参照してください。
+- 高度な JSON インデックス作成シナリオについては、[JSON インデックス](./json-indexing) を参照してください。
 
 </NextChannel>
 
 <NextChannel action="include">
 
-- スカラーインデックスを比較してリソースを計画するには、[スカラーインデックス](./scalar-index-overview#whats-next) を参照してください。
+- [スカラーインデックス](./scalar-index-overview#whats-next) でスカラーインデックスを比較し、リソースを計画します。
 
-- 高度な JSON インデックス作成シナリオについては、[JSON Indexing](./json-indexing) を参照してください。
+- 高度な JSON インデックス作成シナリオについては、[JSON インデックス](./json-indexing) を参照してください。
 
 </NextChannel>

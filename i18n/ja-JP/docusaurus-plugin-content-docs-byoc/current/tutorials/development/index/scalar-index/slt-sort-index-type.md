@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "STL_SORT インデックスは、データをソートされた順序で整理することで、数値フィールド（INT8、INT16 など）、VARCHAR フィールド、または TIMESTAMPTZ フィールドのクエリパフォーマンスを向上させるために特別に設計されたインデックスタイプです。 | BYOC"
+description: "STL_SORT インデックスは、データをソート順に整理することで、数値フィールド（INT8、INT16 など）、VARCHAR フィールド、または TIMESTAMPTZ フィールドのクエリパフォーマンスを向上させるために特別に設計されたインデックスタイプです。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-slt-sort-index-type
@@ -24,13 +24,13 @@ import TabItem from '@theme/TabItem';
 
 <NextChannel action="exclude">
 
-`STL_SORT` インデックスは、データをソートされた順序で整理することで、Zilliz Cloud 内の数値フィールド（INT8、INT16 など）、`VARCHAR` フィールド、または `TIMESTAMPTZ` フィールドのクエリパフォーマンスを向上させるために特別に設計されたインデックスタイプです。
+`STL_SORT` インデックスは、データをソート順に整理することで、Zilliz Cloud 内の数値フィールド（INT8、INT16 など）、`VARCHAR` フィールド、または `TIMESTAMPTZ` フィールドのクエリパフォーマンスを向上させるために特別に設計されたインデックスタイプです。
 
-次のようなクエリを頻繁に実行する場合は、`STL_SORT` インデックスを使用してください。
+`STL_SORT` インデックスは、次のクエリを頻繁に実行する場合に使用します：
 
 - `==`、`!=`、`>`、`<`、`>=`、`<=` 演算子を使用した比較フィルタリング
 
--  `IN` および `LIKE` 演算子を使用した範囲フィルタリング
+- `IN` 演算子と `LIKE` 演算子を使用した範囲フィルタリング
 
 ## サポートされるデータ型\{#supported-data-types}
 
@@ -38,7 +38,7 @@ import TabItem from '@theme/TabItem';
 
 <NextChannel action="include">
 
-`STL_SORT` は、値をソート順で保存し、値の検索、範囲フィルター、文字列のプレフィックスマッチングを高速化します。
+`STL_SORT` は値をソート順に格納し、値の検索、範囲フィルター、文字列のプレフィックス一致を高速化します。
 
 ## 概要\{#overview}
 
@@ -48,7 +48,7 @@ import TabItem from '@theme/TabItem';
 
 </NextChannel>
 
-- 数値フィールド（例: `INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE`）。詳細については、[Boolean & Number](./use-number-field) を参照してください。
+- 数値フィールド（例：`INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE`）。詳細については、[Boolean & Number](./use-number-field) を参照してください。
 
 - `VARCHAR` フィールド。詳細については、[String Field](./use-string-field) を参照してください。
 
@@ -58,35 +58,35 @@ import TabItem from '@theme/TabItem';
 
 ## 仕組み\{#how-it-works}
 
-Zilliz Cloud は、`STL_SORT` を 2 つのフェーズで実装しています。
+Zilliz Cloud は `STL_SORT` を2つのフェーズで実装します：
 
 1. **インデックスの構築**
 
     - 取り込み中、Zilliz Cloud はインデックス対象フィールドのすべての値を収集します。
 
-    - 値は、C++ STL の [std::sort](https://en.cppreference.com/w/cpp/algorithm/sort.html) を使用して昇順にソートされます。
+    - 値は C++ STL の [std::sort](https://en.cppreference.com/w/cpp/algorithm/sort.html) を使用して昇順にソートされます。
 
-    - 各値はエンティティ ID とペアにされ、ソートされた配列がインデックスとして永続化されます。
+    - 各値はエンティティ ID と組み合わせられ、ソートされた配列がインデックスとして永続化されます。
 
 1. **クエリの高速化**
 
-    - クエリ時、Zilliz Cloud はソートされた配列に対して **バイナリ検索**（[std::lower_bound](https://en.cppreference.com/w/cpp/algorithm/lower_bound.html) および [std::upper_bound](https://en.cppreference.com/w/cpp/algorithm/upper_bound.html)）を使用します。
+    - クエリ時、Zilliz Cloud はソートされた配列に対して**二分探索**（[std::lower_bound](https://en.cppreference.com/w/cpp/algorithm/lower_bound.html) および [std::upper_bound](https://en.cppreference.com/w/cpp/algorithm/upper_bound.html)）を使用します。
 
     - 等価検索では、Zilliz Cloud は一致するすべての値をすばやく見つけます。
 
     - 範囲検索では、Zilliz Cloud は開始位置と終了位置を特定し、その間のすべての値を返します。
 
-    - 一致したエンティティ ID は、最終的な結果の組み立てのためにクエリエグゼキューターに渡されます。
+    - 一致するエンティティ ID は、最終的な結果の組み立てのためにクエリ実行エンジンに渡されます。
 
-これにより、クエリの計算量が **O(n)**（全件スキャン）から **O(log n + m)** に削減されます。ここで、*m* は一致件数です。
+これにより、クエリの複雑さが **O(n)**（フルスキャン）から **O(log n + m)** に軽減されます。ここで、*m* は一致件数です。
 
 </NextChannel>
 
 <NextChannel action="include">
 
-StructArray の数値、VARCHAR、または TIMESTAMPTZ サブフィールドについては、[インデックス StructArray Fields](./index-struct-array#create-scalar-indexes) を参照してください。通常の ARRAY フィールドは `STL_SORT` をサポートしていません。インデックスの選択肢については、[Array インデックス support](./use-array-fields#Array-index-support) を参照してください。
+StructArray 内の数値、VARCHAR、または TIMESTAMPTZ のサブフィールドについては、[インデックス StructArray Fields](./index-struct-array#create-scalar-indexes) を参照してください。通常の ARRAY フィールドは `STL_SORT` をサポートしていません。インデックスの選択肢については、[Array index support](./use-array-fields#Array-index-support) を参照してください。
 
-`DOUBLE` または `VARCHAR` にキャストされた JSON パスについては、`STL_SORT` を選択する前に [JSON インデックス requirements](./json-indexing#index-requirements) を確認してください。
+`DOUBLE` または `VARCHAR` にキャストされた JSON パスについては、`STL_SORT` を選択する前に [JSON インデックスの要件](./json-indexing#index-requirements) を確認してください。
 
 <a id="queries-accelerated-by-stlsort"></a>
 <a id="Queries-accelerated-by-STLSORT"></a>
@@ -96,18 +96,18 @@ StructArray の数値、VARCHAR、または TIMESTAMPTZ サブフィールドに
 
 ### フィルターの高速化\{#filter-acceleration}
 
-`STL_SORT` インデックスは、フィールドとキャストの互換性に応じて、次の条件の評価に役立ちます。
+`STL_SORT` インデックスは、フィールドおよびキャストの互換性を条件として、次の条件の評価に役立ちます：
 
 - 等価（`==`、`!=`）およびメンバーシップ（`in`、`not in`）。
-- 範囲: `<`、`<=`、`>`、`>=`。`10 <= price < 50` などの区間を含みます。
-- VARCHAR のプレフィックスマッチング（例: `name LIKE "abc%"`）。
-- 対象となる JSON スカラーパスでの比較。[JSON filters](./json-indexing#Supported-filters) を参照してください。
+- 範囲：`<`、`<=`、`>`、`>=`。`10 <= price < 50` などの区間を含みます。
+- `name LIKE "abc%"` などの VARCHAR プレフィックス一致。
+- 対象となる JSON スカラーパスでの比較。詳細については、[JSON フィルター](./json-indexing#Supported-filters) を参照してください。
 
-サフィックス、部分文字列、一般的な LIKE、および正規表現フィルターの場合、Zilliz Cloud はインデックスに保存された文字列に対してパターンを評価できます。これには、多数の異なる文字列を走査する必要がある場合があります。構文とプランニングの簡略化については、[Pattern Matching](./pattern-match) を参照してください。
+サフィックス、部分文字列、一般的な LIKE、および正規表現フィルターでは、Zilliz Cloud はインデックスに格納された文字列に対してパターンを評価できます。これには、多数の異なる文字列へのアクセスが必要になる場合があります。構文とプランニングの簡略化については、[パターンマッチング](./pattern-match) を参照してください。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> これらはインデックスの機能であり、有効なフィルター式の制限ではありません。共通のルックアップ制約については、[スカラー インデックス](./scalar-index-overview#Filter-execution) を参照してください。`AND`、`OR`、`NOT`、および NULL テスト（`IS NULL`、`IS NOT NULL`）については、[Basic Operators](./basic-filtering-operators) を参照してください。
+> これらはインデックスの機能であり、有効なフィルター式の制限ではありません。共通のルックアップ制約については、[スカラーインデックス](./scalar-index-overview#Filter-execution) を参照してください。`AND`、`OR`、`NOT`、および NULL テスト（`IS NULL`、`IS NOT NULL`）については、[基本演算子](./basic-filtering-operators) を参照してください。
 
 </Admonition>
 
@@ -118,21 +118,21 @@ StructArray の数値、VARCHAR、または TIMESTAMPTZ サブフィールドに
 
 明示的な `STL_SORT` インデックスは、メモリマップモードをサポートしていません。
 
-NULL 値のない数値フィールドおよびタイムスタンプフィールドでは、次のバイト単位の概算を使用してください。`N` はエンティティ数です。
+NULL 値を含まない数値フィールドおよびタイムスタンプフィールドでは、次のバイト単位の概算を使用してください。`N` はエンティティ数です：
 
-| フィールドタイプ | 概算 |
+| フィールド型 | 見積もり |
 | --- | --- |
 | `INT8`, `INT16`, `INT32`, `FLOAT` | `12 * N` |
 | `INT64`, `DOUBLE`, `TIMESTAMPTZ` | `20 * N` |
-| `VARCHAR` | 代表的なデータで測定してください。読み込まれるメモリは、文字列の保存方法、重複しない値の数、およびポスティングリストの容量によって異なります。 |
+| `VARCHAR` | 代表的なデータで測定してください。読み込み後のメモリは、文字列ストレージ、個別の値、およびポスティングリストの容量によって異なります。 |
 
-バイトを MiB に変換するには、`1024 * 1024` で除算します。NULL ではない INT64 値 100 万件では、メインのインデックス構造に約 19 MiB が必要です。VARCHAR インデックスは読み込み後に測定してください。シリアル化されたインデックスサイズには、メモリ内の文字列とポスティングリストの割り当てがすべて含まれるわけではありません。
+`1024 * 1024` で割ると、バイトを MiB に変換できます。NULL 以外の INT64 値が 100 万個ある場合、メインのインデックス構造に約 19 MiB が必要です。VARCHAR インデックスは読み込み後に測定してください。シリアル化されたインデックスサイズには、メモリ内の文字列およびポスティングリストのすべての割り当てが含まれるわけではありません。
 
-これらの概算は、メモリマッピングを無効にした状態で読み込まれるインデックスメモリを対象としています。セグメントごとに計算し、読み込まれたセグメントとレプリカ全体で合計してください。
+これらの概算は、メモリマッピングを無効にした状態で読み込まれたインデックスメモリを対象としています。セグメントごとに計算し、読み込まれたセグメントとレプリカ全体で合計してください。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> 読み込まれたフィールドデータ、ベクトルインデックス、コレクションとインデックスのオーバーヘッド、および一時的な割り当てのために、追加のメモリを確保してください。代表的なデータとクエリを使用して検証してください。配列、JSON、古いインデックス形式、およびメモリマッピングについては、個別に測定する必要があります。
+> 読み込まれたフィールドデータ、ベクトルインデックス、コレクションとインデックスのオーバーヘッド、および一時的な割り当てには、追加のメモリを確保してください。代表的なデータとクエリを使用して検証してください。配列、JSON、古いインデックス形式、およびメモリマッピングには、個別の測定が必要です。
 
 </Admonition>
 
@@ -142,13 +142,13 @@ NULL 値のない数値フィールドおよびタイムスタンプフィール
 ### STL_SORT の仕組み\{#how-stlsort-works}
 
 <details>
-<summary><strong>ソートとルックアップのプロセスを表示</strong></summary>
+<summary><strong>ソートとルックアップのプロセスを表示する</strong></summary>
 
-インデックス構築中、Zilliz Cloud はフィールドの値をエンティティ ID とペアにし、[std::sort](https://en.cppreference.com/w/cpp/algorithm/sort.html) を使用して昇順にソートし、ソート済みの配列を永続化します。
+インデックスの構築中、Zilliz Cloud はフィールド値をエンティティ ID と組み合わせ、[std::sort](https://en.cppreference.com/w/cpp/algorithm/sort.html) を使用して昇順にソートし、ソートされた配列を永続化します。
 
-等価クエリおよび範囲クエリでは、バイナリ検索（[std::lower_bound](https://en.cppreference.com/w/cpp/algorithm/lower_bound.html) および [std::upper_bound](https://en.cppreference.com/w/cpp/algorithm/upper_bound.html)）が一致する区間を特定します。クエリエグゼキューターは、その区間に含まれるエンティティ ID を受け取ります。
+等価クエリおよび範囲クエリでは、二分探索（[std::lower_bound](https://en.cppreference.com/w/cpp/algorithm/lower_bound.html) および [std::upper_bound](https://en.cppreference.com/w/cpp/algorithm/upper_bound.html)）によって一致する区間が特定されます。クエリ実行エンジンは、その区間内のエンティティ ID を受け取ります。
 
-これにより、クエリの計算量が **O(n)**（全件スキャン）から **O(log n + m)** に削減されます。ここで、*m* は一致件数です。
+これにより、クエリの複雑さが **O(n)**（フルスキャン）から **O(log n + m)** に軽減されます。ここで、*m* は一致件数です。
 
 </details>
 
@@ -158,15 +158,15 @@ NULL 値のない数値フィールドおよびタイムスタンプフィール
 
 <NextChannel action="exclude">
 
-数値、`VARCHAR`、または `TIMESTAMPTZ` フィールドに `STL_SORT` インデックスを作成できます。追加のパラメーターは必要ありません。
+数値、`VARCHAR`、または `TIMESTAMPTZ` フィールドに `STL_SORT` インデックスを作成できます。追加のパラメーターは不要です。
 
-以下の例では、`TIMESTAMPTZ` フィールドに `STL_SORT` インデックスを作成する方法を示します。
+次の例は、`TIMESTAMPTZ` フィールドに `STL_SORT` インデックスを作成する方法を示しています：
 
 </NextChannel>
 
 <NextChannel action="include">
 
-`index_type` を `STL_SORT` に設定します。追加のインデックスパラメーターは必要ありません。この例では、`TIMESTAMPTZ` フィールドにインデックスを作成します。
+`index_type` を `STL_SORT` に設定します。追加のインデックスパラメーターは不要です。この例では、`TIMESTAMPTZ` フィールドにインデックスを作成します：
 
 </NextChannel>
 
@@ -364,7 +364,7 @@ curl --request POST \
 
 <Admonition type="info" icon="📘" title="Notes">
 
-**Milvus v2.6.x** 互換のクラスターでは、スカラーインデックスが不要になったら、コレクションを先にリリースすることなく、直接削除できます。
+**Milvus v2.6.x** と互換性のあるクラスターでは、不要になったスカラーインデックスを直接削除できます。コレクションを先に解放する必要はありません。
 
 </Admonition>
 
@@ -374,7 +374,7 @@ curl --request POST \
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> スカラーインデックスを削除する際のリリース要件については、[スカラー Index](./scalar-index-overview#Drop-index-compatibility) を参照してください。
+> スカラーインデックスを削除する際の解放要件については、[スカラーインデックス](./scalar-index-overview#Drop-index-compatibility) を参照してください。
 
 </Admonition>
 
@@ -531,10 +531,10 @@ curl --request POST \
 
 ## 使用上の注意\{#usage-notes}
 
-- **フィールドタイプ:** 数値、`VARCHAR`、および `TIMESTAMPTZ` フィールドで動作します。データ型の詳細については、[Boolean & Number](./use-number-field) および [TIMESTAMPTZ Field](./use-timestamptz-field) を参照してください。
+- **フィールド型：** 数値、`VARCHAR`、`TIMESTAMPTZ` フィールドで使用できます。データ型の詳細については、[Boolean & Number](./use-number-field) および [TIMESTAMPTZ Field](./use-timestamptz-field) を参照してください。
 
-- **パラメーター:** インデックスパラメーターは必要ありません。
+- **パラメーター：** インデックスパラメーターは不要です。
 
-- **Mmap 非対応:** `STL_SORT` ではメモリマップモードは使用できません。
+- **Mmap 非対応：** `STL_SORT` ではメモリマップモードを使用できません。
 
 </NextChannel>

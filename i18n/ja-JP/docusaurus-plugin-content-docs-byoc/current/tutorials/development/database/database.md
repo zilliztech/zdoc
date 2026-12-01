@@ -32,7 +32,7 @@ import TabItem from '@theme/TabItem';
 
 <Admonition type="info" icon="📘" title="Notes">
 
-このページでは、サービングクラスター内のデータベースについて説明します。Lake-Search でクエリされるプロジェクトレベルのデータベースについては、[Lake-Search 内のデータベース](./on-demand-database) を参照してください。データベースモデルの比較については、[データベースの概要](./database-concept) を参照してください。
+このページは、サービングクラスター内のデータベースを対象としています。Lake-Search でクエリするプロジェクトレベルのデータベースについては、[Lake-Search のデータベース](./lake-search-database) を参照してください。データベースモデルの比較については、[データベースの概要](./database-concept) を参照してください。
 
 </Admonition>
 
@@ -502,7 +502,7 @@ curl --request POST \
 
 ## データベースプロパティの管理\{#manage-database-properties}
 
-各データベースには独自のプロパティがあります。[データベースの作成](./database#create-database) で説明されているようにデータベースの作成時にプロパティを設定するか、既存のデータベースのプロパティを変更および削除できます。
+各データベースには独自のプロパティがあり、[データベースの作成](./database#create-database) の説明に従ってデータベースを作成するときにそのデータベースのプロパティを設定できます。また、既存のデータベースのプロパティを変更および削除できます。
 
 サービングクラスター内のデータベースでは、次のデータベースプロパティを設定できます。
 
@@ -986,4 +986,4 @@ Zilliz Cloud では、権限を管理するためにロールベースアクセ�
 
 - [データベースの概要](./database-concept)
 
-- [Lake-Search 内のデータベース](./on-demand-database)
+- [Lake-Search のデータベース](./lake-search-database)

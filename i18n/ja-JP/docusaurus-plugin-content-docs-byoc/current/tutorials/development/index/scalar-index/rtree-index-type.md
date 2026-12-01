@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "RTREE インデックスは、GEOMETRY フィールドに対するクエリを高速化するツリーベースのデータ構造です。コレクションに点、線、ポリゴンなどの幾何学オブジェクトが Well-known text（WKT）形式で格納されており、空間フィルタリングを高速化したい場合、RTREE は理想的な選択肢です。 | BYOC"
+description: "RTREE インデックスは、GEOMETRY フィールドに対するクエリを高速化するツリーベースのデータ構造です。コレクションにポイント、ライン、ポリゴンなどのジオメトリオブジェクトを Well-known text（WKT）形式で保存していて、空間フィルタリングを高速化したい場合は、RTREE が最適な選択肢です。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-rtree-index-type
@@ -24,50 +24,50 @@ import TabItem from '@theme/TabItem';
 
 <NextChannel action="exclude">
 
-`RTREE` インデックスは、Zilliz Cloud の `GEOMETRY` フィールドに対するクエリを高速化するツリーベースのデータ構造です。コレクションに点、線、ポリゴンなどの幾何学オブジェクトが [Well-known text (WKT)](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry) 形式で格納されており、空間フィルタリングを高速化したい場合、`RTREE` は理想的な選択肢です。
+`RTREE` インデックスは、Zilliz Cloud の `GEOMETRY` フィールドに対するクエリを高速化するツリーベースのデータ構造です。コレクションにポイント、ライン、ポリゴンなどのジオメトリオブジェクトを [Well-known text（WKT）](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry) 形式で保存していて、空間フィルタリングを高速化したい場合は、`RTREE` が最適な選択肢です。
 
 ## 仕組み\{#how-it-works}
 
-Zilliz Cloud は `RTREE` インデックスを使用して、2 段階のプロセスでジオメトリデータを効率的に整理およびフィルタリングします。
+Zilliz Cloud は、2 つのフェーズからなるプロセスで `RTREE` インデックスを使用し、ジオメトリデータを効率的に整理およびフィルタリングします。
 
-### フェーズ 1: インデックスを構築する\{#phase-1-build-the-index}
+### フェーズ 1：インデックスを構築する\{#phase-1-build-the-index}
 
-1. **リーフノードを作成する:** 各ジオメトリオブジェクトについて、そのオブジェクトを完全に含む最小の矩形である [Minimum Bounding Rectangle](https://en.wikipedia.org/wiki/Minimum_bounding_rectangle)（MBR）を計算し、リーフノードとして格納します。
+1. **リーフノードを作成：** 各ジオメトリオブジェクトについて、そのオブジェクトを完全に囲む最小の長方形である [Minimum Bounding Rectangle](https://en.wikipedia.org/wiki/Minimum_bounding_rectangle)（MBR）を計算し、リーフノードとして保存します。
 
-1. **より大きなボックスにグループ化する:** 近接するリーフノードをまとめてクラスター化し、各グループを新しい MBR で包んで内部ノードを形成します。たとえば、グループ **B** には **D** と **E** が含まれ、グループ **C** には **F** と **G** が含まれます。
+1. **より大きなボックスにグループ化：** 近くのリーフノードをまとめてクラスター化し、各グループを新しい MBR で囲んで内部ノードを形成します。たとえば、グループ **B** には **D** と **E** が含まれ、グループ **C** には **F** と **G** が含まれます。
 
-1. **ルートノードを追加する:** すべての内部グループを MBR が覆うルートノードを追加し、高さのバランスが取れたツリー構造を形成します。
+1. **ルートノードを追加：** すべての内部グループを MBR で覆うルートノードを追加します。その結果、高さのバランスが取れたツリー構造になります。
 
 ![RTREE の仕組み](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/3c531355142535757c91cd396b45f80beb23425dd634f801adf07460bf9d3a54.png)
 
-### フェーズ 2: クエリを高速化する\{#phase-2-accelerate-queries}
+### フェーズ 2：クエリを高速化する\{#phase-2-accelerate-queries}
 
-1. **クエリ MBR を形成する:** クエリ対象のジオメトリの MBR を計算します。
+1. **クエリ MBR を作成：** クエリジオメトリの MBR を計算します。
 
-1. **ブランチを枝刈りする:** ルートから開始し、クエリ MBR を各内部ノードと比較します。MBR がクエリ MBR と交差しないブランチはスキップします。
+1. **ブランチを枝刈り：** ルートから開始し、クエリ MBR を各内部ノードと比較します。MBR がクエリ MBR と交差しないブランチはスキップします。
 
-1. **候補を収集する:** 交差するブランチに降りて、候補となるリーフノードを収集します。
+1. **候補を収集：** 交差するブランチをたどり、候補のリーフノードを収集します。
 
-1. **完全一致:** 各候補について、厳密な空間述語を実行して真の一致を判定します。
+1. **完全一致：** 各候補に対して正確な空間述語を実行し、真に一致するかどうかを判定します。
 
 </NextChannel>
 
 <NextChannel action="include">
 
-`RTREE` は、[Well-known text (WKT)](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry) 形式の点、線、またはポリゴンを含む `GEOMETRY` フィールドに対する空間フィルタリングを高速化します。
+`RTREE` は、ポイント、ライン、ポリゴンを [Well-known text（WKT）](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry) 形式で格納した `GEOMETRY` フィールドの空間フィルタリングを高速化します。
 
 ## 概要\{#overview}
 
 ### サポートされるデータ型\{#supported-data-types}
 
-`GEOMETRY` フィールドです。フィールド定義については、[ジオメトリフィールド](./use-geometry-field) を参照してください。
+`GEOMETRY` フィールドです。フィールドの定義については、[ジオメトリフィールド](./use-geometry-field) を参照してください。
 
 <a id="supported-filters"></a>
 <a id="Supported-filters"></a>
 
 ### フィルターの高速化\{#filter-acceleration}
 
-`RTREE` はバウンディングボックスを使用して候補を検索し、その後、Zilliz Cloud が正確な空間関係を確認します。次の[ジオメトリ演算子](./geometry-operators)をサポートしています：
+`RTREE` は境界ボックスを使用して候補を検索し、その後 Zilliz Cloud が正確な空間関係を確認します。次の [ジオメトリ演算子](./geometry-operators) をサポートします。
 
 - `ST_EQUALS`、`ST_INTERSECTS`、`ST_CONTAINS`、および `ST_WITHIN`。
 - `ST_TOUCHES`、`ST_OVERLAPS`、`ST_CROSSES`、および `ST_DWITHIN`。
@@ -76,7 +76,7 @@ Zilliz Cloud は `RTREE` インデックスを使用して、2 段階のプロ�
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> これらはインデックスの機能であり、有効なフィルター式に対する制限ではありません。共通のルックアップ制約については、[スカラーインデックス](./scalar-index-overview#Filter-execution) を参照してください。`AND`、`OR`、`NOT`、および NULL テスト（`IS NULL`、`IS NOT NULL`）については、[基本演算子](./basic-filtering-operators) を参照してください。
+> これらはインデックスが備える機能であり、有効なフィルター式の制限ではありません。共通のルックアップ制約については、[スカラーインデックス](./scalar-index-overview#Filter-execution) を参照してください。`AND`、`OR`、`NOT`、および NULL テスト（`IS NULL`、`IS NOT NULL`）については、[基本演算子](./basic-filtering-operators) を参照してください。
 
 </Admonition>
 
@@ -91,29 +91,29 @@ Zilliz Cloud は `RTREE` インデックスを使用して、2 段階のプロ�
 <a id="Phase-2-Accelerate-queries"></a>
 
 <details>
-<summary><strong>ビルドとクエリのプロセスを表示する</strong></summary>
+<summary><strong>構築とクエリのプロセスを表示</strong></summary>
 
-Zilliz Cloud は `RTREE` インデックスを使用して、2 段階のプロセスでジオメトリデータを効率的に整理およびフィルタリングします。
+Zilliz Cloud は、2 つのフェーズからなるプロセスで `RTREE` インデックスを使用し、ジオメトリデータを効率的に整理およびフィルタリングします。
 
-**フェーズ 1: インデックスを構築する**
+**フェーズ 1：インデックスを構築する**
 
-1. **リーフノードを作成する:** 各ジオメトリオブジェクトについて、そのオブジェクトを完全に含む最小の矩形である [Minimum Bounding Rectangle](https://en.wikipedia.org/wiki/Minimum_bounding_rectangle)（MBR）を計算し、リーフノードとして格納します。
+1. **リーフノードを作成：** 各ジオメトリオブジェクトについて、そのオブジェクトを完全に囲む最小の長方形である [Minimum Bounding Rectangle](https://en.wikipedia.org/wiki/Minimum_bounding_rectangle)（MBR）を計算し、リーフノードとして保存します。
 
-1. **より大きなボックスにグループ化する:** 近接するリーフノードをまとめてクラスター化し、各グループを新しい MBR で包んで内部ノードを形成します。たとえば、グループ **B** には **D** と **E** が含まれ、グループ **C** には **F** と **G** が含まれます。
+1. **より大きなボックスにグループ化：** 近くのリーフノードをまとめてクラスター化し、各グループを新しい MBR で囲んで内部ノードを形成します。たとえば、グループ **B** には **D** と **E** が含まれ、グループ **C** には **F** と **G** が含まれます。
 
-1. **ルートノードを追加する:** すべての内部グループを MBR が覆うルートノードを追加し、高さのバランスが取れたツリー構造を形成します。
+1. **ルートノードを追加：** すべての内部グループを MBR で覆うルートノードを追加します。その結果、高さのバランスが取れたツリー構造になります。
 
 ![RTREE の仕組み](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/3c531355142535757c91cd396b45f80beb23425dd634f801adf07460bf9d3a54.png)
 
-**フェーズ 2: クエリを高速化する**
+**フェーズ 2：クエリを高速化する**
 
-1. **クエリ MBR を形成する:** クエリ対象のジオメトリの MBR を計算します。
+1. **クエリ MBR を作成：** クエリジオメトリの MBR を計算します。
 
-1. **ブランチを枝刈りする:** ルートから開始し、クエリ MBR を各内部ノードと比較します。MBR がクエリ MBR と交差しないブランチはスキップします。
+1. **ブランチを枝刈り：** ルートから開始し、クエリ MBR を各内部ノードと比較します。MBR がクエリ MBR と交差しないブランチはスキップします。
 
-1. **候補を収集する:** 交差するブランチに降りて、候補となるリーフノードを収集します。
+1. **候補を収集：** 交差するブランチをたどり、候補のリーフノードを収集します。
 
-1. **完全一致:** 各候補について、厳密な空間述語を実行して真の一致を判定します。
+1. **完全一致：** 各候補に対して正確な空間述語を実行し、真に一致するかどうかを判定します。
 
 </details>
 
@@ -346,9 +346,9 @@ curl --request POST \
 
 <NextChannel action="exclude">
 
-`filter` 式でジオメトリ演算子を使用してフィルタリングします。対象の `GEOMETRY` フィールドに `RTREE` が存在する場合、Zilliz Cloud はそれを使用して候補を自動的に枝刈りします。インデックスがない場合、フィルターはフルスキャンにフォールバックします。
+`filter` 式でジオメトリ演算子を使用してフィルタリングします。対象の `GEOMETRY` フィールドに `RTREE` がある場合、Zilliz Cloud はそれを用いて候補を自動的に枝刈りします。インデックスがない場合、フィルターはフルスキャンにフォールバックします。
 
-使用可能なジオメトリ固有の演算子の一覧については、[ジオメトリ演算子](./geometry-operators) を参照してください。
+利用可能なジオメトリ固有の演算子の一覧については、[ジオメトリ演算子](./geometry-operators) を参照してください。
 
 </NextChannel>
 
@@ -358,9 +358,9 @@ curl --request POST \
 
 </NextChannel>
 
-### 例 1: フィルターのみ\{#example-1-filter-only}
+### 例 1：フィルターのみ\{#example-1-filter-only}
 
-指定されたポリゴン内にあるすべてのジオメトリオブジェクトを検索します。
+指定したポリゴン内にあるすべてのジオメトリオブジェクトを検索します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -525,9 +525,9 @@ EOF
 
 </Tabs>
 
-### 例 2: ベクトル検索 + 空間フィルター\{#example-2-vector-search-spatial-filter}
+### 例 2：ベクトル検索 + 空間フィルター\{#example-2-vector-search-spatial-filter}
 
-直線と交差する最近傍ベクトルを検索します。
+ラインとも交差する最も近いベクトルを検索します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -722,13 +722,13 @@ EOF
 
 ## インデックスを削除する\{#drop-an-index}
 
-`drop_index()` メソッドを使用して、コレクションから既存のインデックスを削除します。
+コレクションから既存のインデックスを削除するには、`drop_index()` メソッドを使用します。
 
 <NextChannel action="exclude">
 
 <Admonition type="info" icon="📘" title="Notes">
 
-**Milvus v2.6.x** と互換性のあるクラスターでは、不要になったスカラーインデックスを直接削除できます。コレクションを先にリリースする必要はありません。
+**Milvus v2.6.x** と互換性のあるクラスターでは、不要になったスカラーインデックスを直接削除できます。コレクションを先に解放する必要はありません。
 
 </Admonition>
 
@@ -738,7 +738,7 @@ EOF
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> スカラーインデックスを削除する際のリリース要件については、[スカラーインデックス](./scalar-index-overview#Drop-index-compatibility) を参照してください。
+> スカラーインデックスを削除する際の解放要件については、[スカラーインデックス](./scalar-index-overview#Drop-index-compatibility) を参照してください。
 
 </Admonition>
 
