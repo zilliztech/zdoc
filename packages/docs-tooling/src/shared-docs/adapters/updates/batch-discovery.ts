@@ -152,19 +152,22 @@ export async function readBatchPublicationInventory(store: BatchGitStore, input:
 }
 
 interface PageRange { page: BatchPageObservation; members: Set<string>; fragments: Set<string>; interval: BatchInterval }
-// This proves a repeated PR-file clue without discharging the ordinary merge edge.
+// This proves a repeated PR-file clue across the pre-merge lock interval without discharging the ordinary merge edge.
 async function provePathAtLock(store: BatchGitStore, history: BatchHistory, range: PageRange, merge: BatchEdge, ledger: BatchEdge[]) {
   const {page, members} = range
-  if (members.size > 128) return false
+  if (!merge.parent || !members.has(merge.commit)) return false
+  const preMerge = new Set(history.range(page.oldNext, merge.commit))
+  if (!preMerge.size || preMerge.size > 128) return false
   const entries = new Map<string, Awaited<ReturnType<BatchGitStore['regularIdentity']>>>()
   async function entry(commit: string) {
     if (!entries.has(commit)) entries.set(commit, await store.regularIdentity(commit, page.sourceFile))
     return entries.get(commit)
   }
-  const pinned = await entry(page.oldNext), target = await entry(page.target)
+  const pinned = await entry(page.oldNext), merged = await entry(merge.commit), base = await entry(merge.parent)
   if (!pinned || pinned.oid !== merge.newOid || pinned.mode !== merge.newMode ||
-      !target || target.oid !== pinned.oid || target.mode !== pinned.mode) return false
-  for (const commit of members) {
+      !merged || merged.oid !== pinned.oid || merged.mode !== pinned.mode ||
+      !base || base.oid !== merge.oldOid || base.mode !== merge.oldMode) return false
+  for (const commit of preMerge) {
     const after = await entry(commit)
     if (!after) return false
     const parents = history.parents(commit)
