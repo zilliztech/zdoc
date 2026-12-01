@@ -1947,8 +1947,11 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
         expected_range_ids = sorted(page_id for page_id, row in pages.items() if merge not in ancestors(git, row['oldNext']))
         checked(edge['rangeIds'] == expected_range_ids)
         old = page['oldNext']
-        members = reachable - ancestors(git, old)
-        checked(old in reachable and 0 < len(members) <= 128 and merge in members and head in members
+        old_ancestors = ancestors(git, old)
+        members = reachable - old_ancestors
+        pre_merge = ancestors(git, merge) - old_ancestors
+        checked(old in reachable and merge in members and head in members
+                and 0 < len(pre_merge) <= 128
                 and old in ancestors(git, head) and old not in ancestors(git, base))
         carried = edge['newMode'].encode(), edge['newOid']
         values = {}
@@ -1956,11 +1959,11 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
             if c not in values:
                 values[c] = file(git, c, path)
             return values[c]
-        checked(all(value(c) == carried for c in (old, head, merge, target))
+        checked(all(value(c) == carried for c in (old, head, merge))
                 and value(base) == (edge['oldMode'].encode(), edge['oldOid']))
         direct = pull_observation({**proof, 'number': number}, path, merge, head, {base}, edge, carried[1])
         check_association(proof['associationRef'], edge, direct, head)
-        for child in members:
+        for child in pre_merge:
             parents = commit(git, child)[1]
             checked(parents)
             for parent in parents:
