@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: shared-boost-ranker
 sidebar_label: "Boost Ranker"
-sidebar_position: 1
+sidebar_position: 2
 custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/reranking/boost-ranker.md"
 
 ---

@@ -48,7 +48,7 @@ from pymilvus.bulk_writer import get_import_progress
 
 # connect to database
 client = MilvusClient(
-    # a project-specific on-demand compute endpoint
+    # a project-specific Lake-Search endpoint
     uri="https://{project-id}.{region}.api.zillizcloud.com",
     token="YOUR_API_KEY"
 )
@@ -872,7 +872,7 @@ System.out.println(res);
 ```go
 // Note: milvus-sdk-go (client/v3) exposes cloud bulk import via
 // "github.com/milvus-io/milvus/client/v3/bulkwriter" for cluster-based
-// (clusterId) imports as of v3.0.0, but project-database (on-demand) imports
+// (clusterId) imports as of v3.0.0, but project-database (Lake-Search) imports
 // with projectId/regionId are not supported. Use the REST API (bash) instead.
 ```
 
@@ -1111,7 +1111,7 @@ zilliz import status \
 
 ## Step 6: Create a Lake-Search Cluster\{#step-6-create-a-lake-search-cluster}
 
-Once your collection is ready, you need to attach it to a Lake-Search cluster for on-demand searches. The following command creates a cluster and returns its ID.
+Once your collection is ready, you need to attach it to a Lake-Search cluster for Lake-Search searches. The following command creates a cluster and returns its ID.
 
 ```bash
 export CONTROL_PLANE_ENDPOINT="https://api.cloud.zilliz.com"
@@ -1123,7 +1123,7 @@ curl --request POST \
 -d '{
     "projectId": "proj-xxxxxxxxxxxxxxxxxxx",
     "regionId": "aws-us-west-2",
-    "clusterName": "my-on-demand",
+    "clusterName": "my-lake-search",
     "cuSize": 8,
     "autoSuspend": 60
 }'
@@ -1183,7 +1183,7 @@ SearchResp res = session.search(SearchReq.builder()
 <TabItem value='go'>
 
 ```go
-// Note: on-demand sessions (client.session) are not supported in
+// Note: Lake-Search sessions (client.session) are not supported in
 // milvus-sdk-go as of client/v3.0.0; the search below runs on the
 // default connection of the client.
 queryVector := []float32{0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385 /* ...remaining dims */}

@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 This guide demonstrates the procedure for setting up a private link from a Zilliz Cloud cluster to your service hosted in different AWS VPCs.
 
-A private link is set up at the project level and is effective for all **Dedicated** vector databases and **on-demand** clusters deployed within the same cloud provider and region under this project.
+A private link is set up at the project level and is effective for all **Dedicated** vector databases and **Lake-Search** clusters deployed within the same cloud provider and region under this project.
 
 <Admonition type="info" title="Note">
 

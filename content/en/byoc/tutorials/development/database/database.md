@@ -32,7 +32,7 @@ This feature is available only with the Enterprise plan or higher.
 
 <Admonition type="info" icon="📘" title="Notes">
 
-This page is for databases in serving clusters. For project-level databases queried with Lake-Search, see [Databases in Lake-Search](./on-demand-database). For a comparison of database models, see [Database Explained](./database-concept).
+This page is for databases in serving clusters. For project-level databases queried with Lake-Search, see [Databases in Lake-Search](./lake-search-database). For a comparison of database models, see [Database Explained](./database-concept).
 
 </Admonition>
 
@@ -986,4 +986,4 @@ Yes, Zilliz Cloud allows you to set quota limitations for a database, such as th
 
 - [Database Explained](./database-concept)
 
-- [Databases in Lake-Search](./on-demand-database)
+- [Databases in Lake-Search](./lake-search-database)

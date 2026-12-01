@@ -84,7 +84,7 @@ import Grid from '@site/src/components/Grid';
 
         For these non-always-on workloads, both Search in Lake-Search and Serverless follow a pay-as-you-go model. However, as our experiment shows, for a 1B-vector workload with 10 hours of accumulated active compute per month, the total cost of Search in Lake-Search is only about 1/15 that of Serverless (&#36;318 vs. &#36;4,937).
 
-        For details, please refer to [Quickstart to On-Demand Search](./quick-start-to-lake-search) and [On-Demand Compute Cost](./lake-search-cost).
+        For details, please refer to [Quickstart to Lake-Search (Managed Collection)](./quick-start-to-lake-search) and [Lake-Search Cost](./lake-search-cost).
 
         **External Data Lake Search**
 

@@ -32,15 +32,15 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Lake-search GA\{#lake-search-ga}
+        ## Lake-Search GA\{#lake-search-ga}
 
-        Lake-search is now generally available in supported Zilliz-managed Cloud regions for projects on the Enterprise plan or higher. First previewed as part of Vector Lakebase, Lake-search lets you search data directly in your object storage using on-demand compute.
+        Lake-Search is now generally available in supported Zilliz-managed Cloud regions for projects on the Enterprise plan or higher. Lake-Search lets you search data directly in your object storage using Lake-Search clusters.
 
         - **External collections.** Build indexes and search Parquet, Lance, and Iceberg datasets in place. Refresh an external collection to reflect changes in the source data. For details, refer to [Create an External Collection](/docs/create-external-collection).
 
-        - **Lake-search clusters.** Explore datasets with vector searches and queries. Clusters start automatically when requests arrive and scale to zero after a configurable idle period. For details, refer to the [Lake-search cluster guide](/docs/on-demand-cluster).
+        - **Lake-Search clusters.** Explore datasets with vector searches and queries. Clusters start automatically when requests arrive and scale to zero after a configurable idle period. For details, refer to the [Lake-Search cluster guide](/docs/on-demand-cluster).
 
-        To get started, see [Quickstart to External Data Lake Search](/docs/quick-start-to-external-data-lake-search) and [Quickstart to On-Demand Search](/docs/quick-start-to-on-demand-search).
+        To get started, see [Quickstart to External Data Lake Search](/docs/quick-start-to-external-data-lake-search) and [Quickstart to Lake-Search (Managed Collection)](/docs/quick-start-to-on-demand-search).
 
         For supported regions, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions).
 

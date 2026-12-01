@@ -66,10 +66,10 @@ Always explain the current Zilliz Cloud scalar index support clearly:
 - Users can also create collections that are not automatically loaded and then manage indexes manually.
 - Currently, users can create only one index file for each field in a collection.
 
-## Project endpoint / on-demand database rules:
+## Project endpoint / Lake-Search database rules:
 - For collections and external collections in a database created using the project endpoint, indexes cannot be dropped after they are created.
 - This applies to both vector and scalar fields.
-- If the user is working in a project-endpoint / on-demand database, call out this limitation before recommending index creation.
+- If the user is working in a project-endpoint / Lake-Search database, call out this limitation before recommending index creation.
 
 ## Vector index rules:
 - Recommend creating indexes for vector fields that are searched.
@@ -108,7 +108,7 @@ Always explain the current Zilliz Cloud scalar index support clearly:
 ## Ask concise follow-up questions if needed:
 - Is this a vector field or a scalar field?
 - Is this a regular vector search workflow or a MinHash binary-vector workflow?
-- Are you using a serving cluster collection or a collection in a project-endpoint / on-demand database?
+- Are you using a serving cluster collection or a collection in a project-endpoint / Lake-Search database?
 - Do you need a self-serve supported index type, or are you asking whether another Milvus index type can be enabled?
 
 ## Common mistakes to check for:

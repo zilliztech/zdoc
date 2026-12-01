@@ -53,7 +53,7 @@ from pymilvus import MilvusClient, DataType
 
 # connect to database
 client = MilvusClient(
-    # a project-specific on-demand compute endpoint
+    # a project-specific Lake-Search endpoint
     uri="https://{project-id}.{region}.api.zillizcloud.com",
     token="YOUR_API_KEY"
 )
@@ -163,8 +163,8 @@ const client = new MilvusClient({
 <TabItem value='csharp'>
 
 ```csharp
-// Note: connecting to a project-specific on-demand compute endpoint with
-// on-demand cluster routing is not yet supported in milvus-sdk-csharp as of v3.0.0.
+// Note: connecting to a project-specific Lake-Search endpoint with
+// Lake-Search cluster routing is not yet supported in milvus-sdk-csharp as of v3.0.0.
 ```
 
 </TabItem>
@@ -1364,7 +1364,7 @@ curl --request POST \
 -d '{
     "projectId": "proj-xxxxxxxxxxxxxxxxxxx",
     "regionId": "aws-us-west-2",
-    "clusterName": "my-on-demand",
+    "clusterName": "my-lake-search",
     "cuSize": 8,
     "autoSuspend": 60
 }'
@@ -1516,7 +1516,7 @@ const res = await session.search({
 <TabItem value='csharp'>
 
 ```csharp
-// Note: searching through an on-demand cluster session (client.session(clusterId))
+// Note: searching through an Lake-Search cluster session (client.session(clusterId))
 // is not yet supported in milvus-sdk-csharp as of v3.0.0.
 ```
 

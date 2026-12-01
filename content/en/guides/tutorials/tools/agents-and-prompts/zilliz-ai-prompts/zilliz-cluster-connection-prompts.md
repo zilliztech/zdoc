@@ -45,9 +45,9 @@ Save the Zilliz Cloud prompt to a file in your repo, then include it in your AI 
   - Zilliz Cloud exposes three connection endpoints with different responsibilities:
     - `Control Plane API Endpoint`: `https://api.cloud.zilliz.com`
       - Use for control-plane operations such as creating clusters and volumes, and managing backups, restores, migrations, and other resource lifecycle tasks.
-    - `Project Endpoint (On-Demand)`: `https://{project-id}.{region}.api.zillizcloud.com`
-      - Use for on-demand clusters, data import, and batch search.
-      - When connecting to an on-demand compute endpoint, you must also provide the target on-demand `cluster_id`.
+    - `Project Endpoint (Lake-Search)`: `https://{project-id}.{region}.api.zillizcloud.com`
+      - Use for Lake-Search clusters, data import, and batch search.
+      - When connecting to an Lake-Search endpoint, you must also provide the target on-demand `cluster_id`.
       - Use a valid API key with sufficient permissions when connecting to a project endpoint.
     - `Real-time Serving Endpoint`: typically `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`
       - Use for full collection APIs and low-latency DDL + DML + DQL operations on serving clusters.
@@ -82,8 +82,8 @@ Save the Zilliz Cloud prompt to a file in your repo, then include it in your AI 
 
   - If the task is cluster creation, volume management, backup, restore, migration, or other control-plane automation:
     - use the `Control Plane API Endpoint`
-  - If the task is connecting to an `on-demand cluster` for search or query:
-    - use the `Project Endpoint (On-Demand)`
+  - If the task is connecting to an `Lake-Search cluster` for search or query:
+    - use the `Project Endpoint (Lake-Search)`
     - include the `cluster` or `cluster_id` parameter
   - If the task is connecting to a `Free`, `Serverless`, or `Dedicated` serving cluster for normal SDK operations:
     - use the `Real-time Serving Endpoint`
@@ -125,13 +125,13 @@ Save the Zilliz Cloud prompt to a file in your repo, then include it in your AI 
 
   - Which SDK or language are you using: Python, Node.js, Java, Go, or REST?
   - Are you using an API key or cluster credentials?
-  - Is this a real-time serving cluster, an on-demand cluster, a global cluster, or a private-endpoint setup?
+  - Is this a real-time serving cluster, an Lake-Search cluster, a global cluster, or a private-endpoint setup?
 
   ## Common mistakes to check for:
 
   - choosing the wrong endpoint family
   - confusing the project endpoint with the serving cluster endpoint
-  - forgetting the `cluster_id` when using an on-demand cluster
+  - forgetting the `cluster_id` when using an Lake-Search cluster
   - using cluster credentials where the safer or intended choice is an API key
   - wrong endpoint type
   - wrong endpoint
@@ -168,7 +168,7 @@ Save the Zilliz Cloud prompt to a file in your repo, then include it in your AI 
   print(client.list_collections())
   ```
 
-  ## Python example for an on-demand cluster
+  ## Python example for an Lake-Search cluster
 
   ```python
   from pymilvus import MilvusClient
@@ -264,12 +264,12 @@ Save the Zilliz Cloud prompt to a file in your repo, then include it in your AI 
 
   ## Verification step
 
-  After connecting, run a simple list-collections call first for serving clusters. For an on-demand cluster, create the session successfully and then run a simple DQL operation.
+  After connecting, run a simple list-collections call first for serving clusters. For an Lake-Search cluster, create the session successfully and then run a simple DQL operation.
 
   ## Key Zilliz Cloud details
 
   - `Control Plane API Endpoint` is for platform and resource lifecycle operations.
-  - `Project Endpoint (On-Demand)` is for on-demand compute access and requires the on-demand cluster ID.
+  - `Project Endpoint (Lake-Search)` is for Lake-Search access and requires the Lake-Search cluster ID.
   - `Real-time Serving Endpoint` is for normal serving-cluster SDK connections.
   - The token can be either an API key or `username:password`, but for on-demand project endpoint access you should recommend an API key.
   - For a regular serving cluster, use the serving endpoint unless you specifically set up private networking.

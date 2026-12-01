@@ -89,7 +89,7 @@ MilvusClientV2 client = new MilvusClientV2(connectConfig);
 
 ```go
 // Note: The Go SDK does not support project-endpoint connections with
-// on-demand cluster routing as of client/v3.0.0. Use a serving-cluster
+// Lake-Search cluster routing as of client/v3.0.0. Use a serving-cluster
 // endpoint with the Go SDK instead.
 ```
 
@@ -144,7 +144,7 @@ using Milvus.Client.V2;
 using Milvus.Client.V2.Types;
 
 // Note: milvus-sdk-csharp does not support project-endpoint connections with
-// on-demand cluster routing as of v3.0.0. Use a serving-cluster endpoint with
+// Lake-Search cluster routing as of v3.0.0. Use a serving-cluster endpoint with
 // the C# SDK instead.
 ```
 
@@ -153,7 +153,7 @@ using Milvus.Client.V2.Types;
 <TabItem value='bash'>
 
 ```bash
-# Note: The RESTful API does not expose on-demand cluster routing.
+# Note: The RESTful API does not expose Lake-Search cluster routing.
 # Connect to the project endpoint with the /v2/vectordb/* endpoints directly.
 ```
 
@@ -230,7 +230,7 @@ using Milvus.Client.V2;
 <TabItem value='bash'>
 
 ```bash
-# Note: REST does not expose session objects or on-demand cluster routing.
+# Note: REST does not expose session objects or Lake-Search cluster routing.
 ```
 
 </TabItem>
@@ -339,8 +339,8 @@ using Milvus.Client.V2;
 <TabItem value='bash'>
 
 ```bash
-# Note: REST does not expose session objects or on-demand cluster routing.
-# Search an on-demand cluster via the /v2/vectordb/search endpoint on the project endpoint.
+# Note: REST does not expose session objects or Lake-Search cluster routing.
+# Search an Lake-Search cluster via the /v2/vectordb/search endpoint on the project endpoint.
 ```
 
 </TabItem>

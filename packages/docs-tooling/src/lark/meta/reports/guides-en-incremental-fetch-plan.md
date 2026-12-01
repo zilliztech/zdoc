@@ -8,8 +8,8 @@ Previous snapshot: 2026-11-29T18:38:08.627Z
 
 ## Summary
 
-- Changed docs: 159 (64 with Feishu tokens)
-- Expanded docs: 233
+- Changed docs: 161 (66 with Feishu tokens)
+- Expanded docs: 235
 - Removed docs: 0
 - Warnings: 0
 
@@ -172,7 +172,9 @@ Previous snapshot: 2026-11-29T18:38:08.627Z
 - Storage Cost (PNj2w5fY9ifr82kbX8ucKgXAn0r): wiki node revision changed
 - Storage Request Cost (YMYFwJhUuibUTxkJ1lTcNVSxnhg): wiki node revision changed
 - Zilliz Cloud Limits (PuxkwMWvbiHxvTkHsVkcMZP9n5f): wiki node revision changed
+- Cluster Connection (XgbAwy9ZUimC1Pk7kBtcEKsIn7d): wiki node revision changed
 - Search in Lake-Search (Rru4wUtrfiPkeYkuuTIc7pQGnLh): title changed; slug changed; wiki node revision changed
+- Indexes (I8K6wRTMmiyt64k4b5CcBb32nuh): wiki node revision changed
 - Implement Multi-tenancy (shared:recvm2lliV1DA6): shared inputs changed
 
 ## Expanded Tokens
@@ -261,6 +263,7 @@ Previous snapshot: 2026-11-29T18:38:08.627Z
 - HxWmwteOEi1Egukx26pcBnnknSd: wiki node revision changed
 - I2CHwfDHKilTMukoZ13cR2M4nzb: outgoing reference from CUuywySLVil4MKkmYZecUl9snLg
 - I5qmw4fxDiBxBQksrNwcLHQpnTc: wiki node revision changed
+- I8K6wRTMmiyt64k4b5CcBb32nuh: wiki node revision changed
 - INoRwFTjfiindPkaNlwc9XAgnkh: outgoing reference from KdwFwQnDNisT4skHH6Hc16uInji
 - IO4fwm5fJiroaoktKeIcbdkDnRb: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
 - IojuwADAwiRK0hkl4pgcvC2QnQd: wiki node revision changed
@@ -322,7 +325,7 @@ Previous snapshot: 2026-11-29T18:38:08.627Z
 - O1qjwpv0Ri9afmkSUwWcU2aTn5f: title changed; slug changed; wiki node revision changed
 - O2YiwLai5iSjT1k1WEsc06E8nEe: outgoing reference from H8MVwnjdgihp0hkRHHKcjBe9n5e
 - OFjswbvuoit64pk5eGqc9Yx3nGg: incoming reference to X6nAwrgYAiJ3Lzku8mBczdbXnuo
-- OFl9wHXpriM8aEkoONScpU1lnIf: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
+- OFl9wHXpriM8aEkoONScpU1lnIf: incoming reference to I8K6wRTMmiyt64k4b5CcBb32nuh
 - OJVrwOiE4i3fFjk2J3NcneLznfh: outgoing reference from MUL3wkn7Yi3YoFkYk59csf8bnNc
 - OZtawoDUci0CKokf9RlchvInnMf: wiki node revision changed
 - OfUIwNWVuimZgFk3gBVc61GnnKW: wiki node revision changed
@@ -390,6 +393,7 @@ Previous snapshot: 2026-11-29T18:38:08.627Z
 - WZe4w7lNji6RVHkR5alcrTw8nQ2: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
 - X6nAwrgYAiJ3Lzku8mBczdbXnuo: wiki node revision changed
 - XDoSwZodyigAEVkjkWfc9nsfnCg: outgoing reference from A4jhweVMMigHOpkwDlLcKo0SnFe
+- XgbAwy9ZUimC1Pk7kBtcEKsIn7d: wiki node revision changed
 - XmUYwRgNDitesQkl9QDc3IslnOh: incoming reference to LDlOweEzmiLkdQkvPFec5lrcnbf
 - XvTLwH1TEiEHdJksnyIcMCixnic: outgoing reference from EV41wG08BiOWW8kbo9xcTGoPnKd
 - Xx9EwWtekinLZfkWKqic37dDnFb: outgoing reference from PuxkwMWvbiHxvTkHsVkcMZP9n5f

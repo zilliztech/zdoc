@@ -67,7 +67,7 @@ Example response:
                 "createdBy": "john.doe@zilliz.com",
                 "createTime": "2024-04-21T10:15:15Z",
                 "autoSuspend": 60,
-                "description": "An on-demand cluster for vector search workloads."
+                "description": "A Lake-Search cluster for vector search workloads."
             },
             {
                 "projectId": "proj-xxxxxxxxxxxxxxx",
@@ -81,7 +81,7 @@ Example response:
                 "createdBy": "john.doe@zilliz.com",
                 "createTime": "2024-04-21T10:15:16Z",
                 "autoSuspend": 60,
-                "description": "An on-demand cluster for vector search workloads."
+                "description": "A Lake-Search cluster for vector search workloads."
             }
         ]
     }
@@ -341,7 +341,7 @@ curl --request POST \
     "projectId": "proj-xxxxxxxxxxxxxxxxxxx",
     "regionId": "aws-us-west-2",
     "cuSize": 8,
-    "clusterName": "my-on-demand-cluster",
+    "clusterName": "my-lake-search-cluster",
     "autoSuspend": "5m",
     "keepWarm": {
       "enabled": true,
@@ -387,7 +387,7 @@ Example response:
   "code": 0,
   "data": {
     "clusterId": "inxx-xxxxxxxxxxxxxxx",
-    "clusterName": "my-on-demand-cluster",
+    "clusterName": "my-lake-search-cluster",
     "status": "RUNNING",
     "autoSuspend": 300,
     "keepWarmActive": true,

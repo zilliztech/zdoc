@@ -45,7 +45,7 @@ Once created, an external collection can access your data directly and keep it i
 
 When your data changes, manually triggering a sub-second refresh updates the metadata, keeping Zilliz Cloud always up to date.
 
-External collections are available in the databases for on-demand computing.
+External collections are available in the databases for Lake-Search.
 
 ## Step 1: Create schema\{#step-1-create-schema}
 
@@ -935,7 +935,7 @@ If you use the RESTful API, check the progress of a refresh job with [Describe E
 
 - A refresh that requires removing all active metadata without any insertions results in a denial.
 
-- For external collections in a database for on-demand computing, you do not need to load and release them manually.
+- For external collections in a database for Lake-Search, you do not need to load and release them manually.
 
 </Admonition>
 
@@ -953,7 +953,7 @@ The following table lists the errors you may encounter when you create or refres
 
 ## Follow-ups\{#follow-ups}
 
-Once you have refreshed the external collection, you can  perform similarity searches and queries in the external collection as you would in any managed collection, except that collections in a database for on-demand computing must be attached to a Lake-Search for searches and queries. For details, refer to [Create On-Demand Cluster](./create-lake-search-cluster) and its sibling pages.
+Once you have refreshed the external collection, you can  perform similarity searches and queries in the external collection as you would in any managed collection, except that collections in a database for Lake-Search must be attached to a Lake-Search for searches and queries. For details, refer to [Create a Lake-Search Cluster](./create-lake-search-cluster) and its sibling pages.
 
-Before conducting DQL operations, such as search, query, get, and hybrid search, you need to create a session to attach the compute resources of a Lake-Search. For details, refer to [On-Demand DQL Operations](./dql-sessions-external-collection).
+Before conducting DQL operations, such as search, query, get, and hybrid search, you need to create a session to attach the compute resources of a Lake-Search. For details, refer to [Lake-Search DQL Operations](./dql-sessions-external-collection).
 
