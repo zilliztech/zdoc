@@ -40,6 +40,11 @@ export function createRemoteTransport(options: { repositoryFullName: string; tok
     const milvusRef = options.repositoryFullName === 'milvus-io/milvus-docs' && input.path === prefix + '/git/ref/heads/v3.0.x'
     const milvusBatchPage = options.repositoryFullName === 'milvus-io/milvus-docs' &&
       /^\/repos\/milvus-io\/milvus-docs\/(?:commits\/[0-9a-f]{40}\/pulls|pulls\/[1-9][0-9]*\/files)\?per_page=100&page=(?:[1-9]|1[0-9]|20)$/.test(input.path)
+    const batchCompare =
+      (options.repositoryFullName === 'zilliztech/zdoc' &&
+        /^\/repos\/zilliztech\/zdoc\/compare\/[0-9a-f]{40}\.\.\.[0-9a-f]{40}\?per_page=(?:1|100)$/.test(input.path)) ||
+      (options.repositoryFullName === 'milvus-io/milvus-docs' &&
+        /^\/repos\/milvus-io\/milvus-docs\/compare\/[0-9a-f]{40}\.\.\.[0-9a-f]{40}\?per_page=1$/.test(input.path))
     if(input.method==='POST') {
       if(input.path!=='/graphql'||!input.body)fail('ENDPOINT_INVALID')
       const body=obj(parseStrictJson(input.body)),variables=obj(body.variables)
@@ -48,7 +53,7 @@ export function createRemoteTransport(options: { repositoryFullName: string; tok
       if(input.method!=='GET')fail('ENDPOINT_INVALID')
       if(input.body||!input.path.startsWith(prefix))fail('ENDPOINT_INVALID')
       const suffix=input.path.slice(prefix.length),parts=suffix.split('?')
-      if (!lifecycleList && !batchFetch && !lifecycleTip && !milvusRef && !milvusBatchPage) {
+      if (!lifecycleList && !batchFetch && !lifecycleTip && !milvusRef && !milvusBatchPage && !batchCompare) {
         if(parts.length>2||parts[0].includes('..')||! /^(?:|\/git\/(?:ref\/heads\/[A-Za-z0-9_/-]+|matching-refs\/heads\/)|\/pulls(?:\/[1-9][0-9]*)?|\/commits\/[a-f0-9]{40}(?:\/check-runs)?|\/actions\/runs\/[1-9][0-9]*(?:\/attempts\/[1-9][0-9]*(?:\/jobs)?|\/artifacts)?|\/actions\/workflows\/[1-9][0-9]*(?:\/runs)?|\/actions\/artifacts\/[1-9][0-9]*(?:\/zip)?|\/contents\/\.github\/workflows\/[A-Za-z0-9_.-]+)$/.test(parts[0]))fail('ENDPOINT_INVALID')
         for(const [key,value] of new URLSearchParams(parts[1]??''))if(!['page','per_page','state','base','filter','ref','event','head_sha'].includes(key)||! /^(?:[1-9][0-9]*|all|open|master|workflow_dispatch|[a-f0-9]{40})$/.test(value))fail('ENDPOINT_INVALID')
       }

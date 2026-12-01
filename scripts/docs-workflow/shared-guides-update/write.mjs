@@ -154,16 +154,18 @@ export async function authenticateBatchPrepare(contract, transport, ctx) {
     get('/actions/runs/' + ctx.run), get(attemptPath), get(attemptPath + '/jobs?per_page=100'),
     get(runPath + '/artifacts?per_page=100')
   ])
-  function boundRun(run, id) {
-    return run.id === id && run.run_attempt === 1 && run.head_sha === ctx.master && run.head_branch === 'master' &&
-      run.event === 'workflow_dispatch' && run.path === workflow && run.workflow_id === 414826845 &&
-      run.repository?.id === repoId && run.head_repository?.id === repoId && Number.isSafeInteger(run.actor?.id) &&
-      run.actor.id > 0 && run.triggering_actor?.id === run.actor.id
+  const acceptedMaster = run.head_sha
+  need(oid(acceptedMaster), 'Batch acceptance head invalid')
+  function boundRun(candidateRun, id, expectedSha) {
+    return candidateRun.id === id && candidateRun.run_attempt === 1 && candidateRun.head_sha === expectedSha && candidateRun.head_branch === 'master' &&
+      candidateRun.event === 'workflow_dispatch' && candidateRun.path === workflow && candidateRun.workflow_id === 414826845 &&
+      candidateRun.repository?.id === repoId && candidateRun.head_repository?.id === repoId && Number.isSafeInteger(candidateRun.actor?.id) &&
+      candidateRun.actor.id > 0 && candidateRun.triggering_actor?.id === candidateRun.actor.id
   }
-  need(boundRun(writer, ctx.run) && writer.status === 'in_progress' && writer.conclusion === null &&
+  need(boundRun(writer, ctx.run, ctx.master) && writer.status === 'in_progress' && writer.conclusion === null &&
     writer.run_number === ctx.runNumber && writer.actor.id === ctx.actor, 'Batch writer run identity changed')
   function acceptedRun(raw) {
-    need(boundRun(raw, accepted) && raw.status === 'completed' && raw.conclusion === 'success' &&
+    need(boundRun(raw, accepted, acceptedMaster) && raw.status === 'completed' && raw.conclusion === 'success' &&
       Number.isSafeInteger(raw.run_number) && raw.run_number > 0 && raw.run_number < writer.run_number &&
       raw.run_number === run.run_number && raw.actor.id === run.actor.id, 'Batch acceptance run identity changed')
   }
@@ -177,7 +179,7 @@ export async function authenticateBatchPrepare(contract, transport, ctx) {
   function completedJob(name, conclusion) {
     const matches = jobs.filter(j => j.name === name)
     const job = matches[0]
-    need(matches.length === 1 && job.run_id === accepted && job.run_attempt === 1 && job.head_sha === ctx.master &&
+    need(matches.length === 1 && job.run_id === accepted && job.run_attempt === 1 && job.head_sha === acceptedMaster &&
       job.status === 'completed' && job.conclusion === conclusion, 'Batch acceptance job not authenticated')
     return job
   }
@@ -199,7 +201,7 @@ export async function authenticateBatchPrepare(contract, transport, ctx) {
     need(artifact.id === artifactId && artifact.name === name && artifact.expired === false &&
       Number.isSafeInteger(artifact.size_in_bytes) && artifact.size_in_bytes > 0 && artifact.size_in_bytes <= limit &&
       artifact.digest === 'sha256:' + digest && created >= uploadStart && created <= uploadEnd &&
-      origin?.id === accepted && origin.head_sha === ctx.master && origin.head_branch === 'master' &&
+      origin?.id === accepted && origin.head_sha === acceptedMaster && origin.head_branch === 'master' &&
       origin.repository_id === repoId && origin.head_repository_id === repoId, 'Batch handoff artifact binding changed')
     return artifact
   }
@@ -223,15 +225,31 @@ export async function authenticateBatchPrepare(contract, transport, ctx) {
   const files = contract.parseBatchHandoffZip(bytes)
   need(files.size === 1 && files.has('handoff.json'), 'Unexpected batch handoff archive members')
   const handoff = Buffer.from(files.get('handoff.json'))
-  return {bytes:handoff, artifact:artifactId, digest, handoffDigest:hash(handoff), recheckAcceptance}
+  return {bytes:handoff, artifact:artifactId, digest, handoffDigest:hash(handoff), acceptedMaster, recheckAcceptance}
 }
 
 export async function inspectPreparedBatch(contract, transport, ctx, git) {
   need(git.head === ctx.master, 'Batch writer checkout identity invalid')
-  const {bytes,artifact,digest,handoffDigest:sha256,recheckAcceptance} = await authenticateBatchPrepare(contract, transport, ctx)
+  const {bytes,artifact,digest,handoffDigest:sha256,acceptedMaster,recheckAcceptance} = await authenticateBatchPrepare(contract, transport, ctx)
   const {manifest} = contract.parseStrictJson(bytes)
   const {pins} = manifest.base
-  need(pins.master === ctx.master && pins.trustedTools === git.head, 'Batch tool revision changed')
+  need(pins.master === acceptedMaster && pins.trustedTools === acceptedMaster, 'Batch tool revision changed')
+  if (acceptedMaster !== ctx.master) {
+    const compare = await transport({
+      method: 'GET',
+      path: '/repos/' + repo + '/compare/' + acceptedMaster + '...' + ctx.master + '?per_page=100',
+      maximum: 16 * 1024 * 1024,
+      signal: AbortSignal.timeout(30000),
+    })
+    need(compare.status === 200 && compare.body.length <= 16 * 1024 * 1024 && !compare.headers?.link, 'Batch tool revision changed')
+    contract.assertScopedForwardCompare(
+      contract.parseStrictJson(compare.body),
+      acceptedMaster,
+      ctx.master,
+      contract.isBatchMasterProtectedPath,
+      'Batch tool revision changed',
+    )
+  }
   // The verified Actions archive binds the producer's measured toolset.
   // Git objects and live authority are independently checked by the reader.
   const result = await contract.inspectObservedBatchHandoff({
@@ -240,7 +258,7 @@ export async function inspectPreparedBatch(contract, transport, ctx, git) {
   })
   need(result.status === 'verified-witness' && result.observation === 'observed', 'Batch witness not authenticated')
   await contract.verifyBatchFinalFreshness({...result.manifest.fetch,pins:result.manifest.base.pins},Date.now(),undefined,AbortSignal.timeout(180000))
-  return {witness:result, artifact, digest, handoffDigest:sha256, recheckAcceptance}
+  return {witness:result, artifact, digest, handoffDigest:sha256, acceptedMaster, recheckAcceptance}
 }
 
 export async function material(contract, ctx, files, git) {
@@ -487,7 +505,7 @@ export async function createDraft({api, candidate, fresh, form, verify, journal,
     dev:prep.dev,target:edit.target,candidate:k,seal:s,...signed,stage,targetRef}
 }
 
-async function openSignedDraft({api,fresh,journal,waitRef,targetRef,stage,ownedStage,s,master,changeCount,title,body}) {
+async function openSignedDraft({api,fresh,journal,waitRef,targetRef,stage,ownedStage,s,master,baseMaster,changeCount,title,body}) {
   const owned = {ownedStage}
   const mutate = writerMutation(fresh,journal,stage,targetRef,owned)
   await createRef(api,waitRef,mutate,'create-target',targetRef,s)
@@ -497,9 +515,14 @@ async function openSignedDraft({api,fresh,journal,waitRef,targetRef,stage,ownedS
   const pr = await api.rest('/pulls/' + prNumber)
   need(pr.id === created.id && pr.number === prNumber && pr.state === 'open' && pr.draft === true && pr.merged === false &&
     pr.user.id === bot && pr.changed_files === changeCount && pr.base.repo.id === repoId && pr.head.repo.id === repoId &&
-    pr.base.ref === 'master' && pr.base.sha === master && pr.head.ref === targetRef && pr.head.sha === s,
+    pr.base.ref === 'master' && oid(pr.base.sha) && pr.head.ref === targetRef && pr.head.sha === s,
     'Draft PR readback differs')
+  if (!baseMaster) need(pr.base.sha === master, 'Draft PR readback differs')
   await fresh({...owned,ownedPull:{number:prNumber,...owned.ownedHead}})
+  if (baseMaster) {
+    const allowedBase = baseMaster()
+    need(pr.base.sha === master || pr.base.sha === allowedBase, 'Draft PR readback differs')
+  }
   return prNumber
 }
 
@@ -508,7 +531,8 @@ export function batchDraftMaterial(contract, ctx, witness) {
     'Batch writer requires an observed verified witness')
   const {manifest, plan, proof, objects, baseTree, upstream, nextLocks} = witness
   const {master,dev,source} = manifest.base.pins
-  need(master === ctx.master && ctx.attempt === 1 && manifest.members.length > 0 &&
+  const acceptedMaster = ctx.acceptedMaster ?? ctx.master
+  need(master === acceptedMaster && ctx.attempt === 1 && manifest.members.length > 0 &&
     plan.disposition === 'candidate', 'Batch writer requires a complete candidate group')
   const blobs = new Map(objects.filter(item => item.type === 'blob').map(item => [hash(item.bytes),item.bytes]))
   const rawCommit = Buffer.from(objects.find(item => item.type === 'commit' && item.oid === proof.candidate).bytes)
@@ -528,7 +552,7 @@ export function batchDraftMaterial(contract, ctx, witness) {
   return {manifest,unit:plan,proof,seal,baseTree,commit,overlays,upstream,nextLocks,acceptedRun:ctx.acceptedRun,targetRef,stage:'shared-update-staging/' + transactionId}
 }
 
-export async function createBatchDraft({api,candidate,fresh,form,verify,journal,provenance,waitRef = awaitRef}) {
+export async function createBatchDraft({api,candidate,fresh,form,verify,journal,provenance,baseMaster,waitRef = awaitRef}) {
   const {manifest,seal,stage,targetRef,overlays,upstream,nextLocks} = candidate
   const changes = [
     ...upstream.pulls.map(pr => '- [milvus-io/milvus-docs#' + pr + '](' + upstreamRepository + '/pull/' + pr + ')'),
@@ -548,7 +572,7 @@ export async function createBatchDraft({api,candidate,fresh,form,verify,journal,
   need(Buffer.byteLength(draftBody(seal.candidate)) <= 65536, 'Batch Draft body exceeds limit')
   const {candidate:k,seal:s,signed,ownedStage} = await stageSignedCandidate({api,candidate,overlays,fresh,form,verify,journal,waitRef})
   provenance(s,signed)
-  const prNumber = await openSignedDraft({api,fresh,journal,waitRef,targetRef,stage,ownedStage,s,master,changeCount:overlays.length,
+  const prNumber = await openSignedDraft({api,fresh,journal,waitRef,targetRef,stage,ownedStage,s,master,baseMaster,changeCount:overlays.length,
     title:'Update the shared Guides batch to ' + source.slice(0,8),body:draftBody(s)})
   return {status:'created',repository:repo,prNumber,url:'https://github.com/' + repo + '/pull/' + prNumber,master,dev,target:source,
     candidate:k,seal:s,...signed,stage,targetRef,groupSha256:manifest.groupSha256}
@@ -601,19 +625,21 @@ async function main() {
     need(git.head === ctx.master, 'Writer checkout differs from workflow head')
     const transport = contract.createRemoteTransport({repositoryFullName:repo,token})
     if (mode === 'batch') {
-      const {witness,artifact,digest,handoffDigest,recheckAcceptance} = await inspectPreparedBatch(contract,transport,ctx,git)
+      const {witness,artifact,digest,handoffDigest,acceptedMaster,recheckAcceptance} = await inspectPreparedBatch(contract,transport,ctx,git)
       const acceptedEvidence = {acceptedRun:ctx.acceptedRun,acceptedAttempt:1,artifactId:artifact,archiveSha256:digest,handoffSha256:handoffDigest}
       journal({state:'acceptance-verified',...acceptedEvidence})
-      const candidate = batchDraftMaterial(contract,{...ctx,artifact,digest,handoffDigest},witness)
+      const candidate = batchDraftMaterial(contract,{...ctx,acceptedMaster,artifact,digest,handoffDigest},witness)
       const {manifest,seal,overlays,stage,targetRef} = candidate
       const expected = manifest.base.pins
       const pageIds = manifest.members.map(member => member.pageId)
       const changedPageIds = manifest.members.filter(member => member.disposition === 'advance').map(member => member.pageId)
       need(changedPageIds.length === overlays.length, 'Batch advance list differs from overlays')
+      let liveMaster = ctx.master
       const fresh = async owned => {
         await recheckAcceptance()
         await contract.verifyBatchFinalFreshness({...manifest.fetch,pins:expected},Date.now(),undefined,AbortSignal.timeout(180000))
-        const scope = await inspectBatchWriterScope({token,expected,pageIds,changedPageIds,target:targetRef,stage,...owned})
+        const scope = await inspectBatchWriterScope({token,expected,writerMaster:ctx.master,pageIds,changedPageIds,target:targetRef,stage,...owned,
+          onLivePins:pins => { liveMaster = pins.master }})
         need(scope.status === 'clear' && scope.historyVerified, 'Batch writer paused: ' + scope.reasons.join(','))
       }
       const provenance = (s,signed) => {
@@ -626,7 +652,7 @@ async function main() {
       }
       const api = apiClient(token)
       const draft = await createBatchDraft({api,candidate,fresh,form:contract.formalValidation,
-        verify:(metadata,s) => verifySignature(api,git,contract,metadata,s),journal,provenance})
+        verify:(metadata,s) => verifySignature(api,git,contract,metadata,s),journal,provenance,baseMaster:() => liveMaster})
       write('draft.json',contract.canonicalBytes({...draft,...acceptedEvidence}))
       return draft
     }
