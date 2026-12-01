@@ -53,7 +53,7 @@ from pymilvus import MilvusClient, DataType
 
 # connect to database
 client = MilvusClient(
-    # a project-specific on-demand compute endpoint
+    # a project-specific Lake-Search endpoint
     uri="https://{project-id}.{region}.api.zillizcloud.com",
     token="YOUR_API_KEY"
 )
@@ -163,8 +163,8 @@ const client = new MilvusClient({
 <TabItem value='csharp'>
 
 ```csharp
-// Note: connecting to a project-specific on-demand compute endpoint with
-// on-demand cluster routing is not yet supported in milvus-sdk-csharp as of v3.0.0.
+// Note: connecting to a project-specific Lake-Search endpoint with
+// Lake-Search cluster routing is not yet supported in milvus-sdk-csharp as of v3.0.0.
 ```
 
 </TabItem>
@@ -965,7 +965,6 @@ curl --request POST \
 
 更新が完了したら、ステップ 5 とステップ 6 の説明に従って Lake-Search を作成し、検索を実行します。詳細については、[データソースとしてサービングクラスターのコレクションを使用する](./use-collection-from-a-dedicated-cluster-as-data-source) を参照してください。
 
-
 ## ステップ 4: インデックスを作成してコレクションを更新する\{#step-4-create-indexes-and-refresh-the-collection}
 
 外部データベースでは、マネージドコレクションの場合と同じようにインデックスを作成できます。すべてのベクトルフィールドにインデックスを作成する必要があります。また、メタデータフィルタリングを高速化するために、一部のスカラーフィールドにインデックスを作成するよう選択できます。ただし、インデックスを構築するには refresh を呼び出す必要があります。
@@ -1149,7 +1148,6 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-
 次に、外部コレクションを更新します。`externalSource` と `externalSpec` を省略するとコレクションスキーマが再利用され、両方を指定すると新しいソースからコレクションスキーマが更新されます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
@@ -1257,7 +1255,6 @@ curl --request POST \
 
 </TabItem>
 </Tabs>
-
 
 次に、進捗監視呼び出しをラップするループを作成し、更新操作の進捗を追跡できます。
 
@@ -1367,7 +1364,7 @@ curl --request POST \
 -d '{
     "projectId": "proj-xxxxxxxxxxxxxxxxxxx",
     "regionId": "aws-us-west-2",
-    "clusterName": "my-on-demand",
+    "clusterName": "my-lake-search",
     "cuSize": 8,
     "autoSuspend": 60
 }'
@@ -1519,7 +1516,7 @@ const res = await session.search({
 <TabItem value='csharp'>
 
 ```csharp
-// Note: searching through an on-demand cluster session (client.session(clusterId))
+// Note: searching through an Lake-Search cluster session (client.session(clusterId))
 // is not yet supported in milvus-sdk-csharp as of v3.0.0.
 ```
 

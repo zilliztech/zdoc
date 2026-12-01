@@ -32,15 +32,15 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Lake-Search の一般提供\{#lake-search-ga}
+        ## Lake-Search GA\{#lake-search-ga}
 
-        Lake-Search は、Enterprise プラン以上のプロジェクトを対象に、サポートされている Zilliz 管理の Cloud リージョンで一般提供になりました。ベクトル Lakebase の一部として最初にプレビューされた Lake-Search では、オンデマンドコンピュートを使用してオブジェクトストレージ内のデータを直接検索できます。
+        Lake-Search は、Enterprise プラン以上のプロジェクトを対象に、Zilliz マネージドクラウドのサポート対象リージョンで一般提供されるようになりました。Lake-Search では、Lake-Search クラスターを使用してオブジェクトストレージ内のデータを直接検索できます。
 
         - **外部コレクション:** インデックスを構築し、Parquet、Lance、Iceberg データセットをその場で検索できます。外部コレクションを更新すると、ソースデータの変更が反映されます。詳細は、[外部コレクションを作成する](/docs/create-external-collection) を参照してください。
 
-        - **Lake-Search クラスター:** ベクトル検索とクエリを使用してデータセットを探索できます。クラスターはリクエストが到着すると自動的に起動し、設定可能なアイドル期間が経過するとゼロにスケールバックします。詳細は、[Lake-search クラスター guide](/docs/on-demand-cluster) を参照してください。
+        - **Lake-Search クラスター:** ベクトル検索とクエリを使用してデータセットを探索できます。クラスターはリクエストが到着すると自動的に起動し、設定可能なアイドル期間が経過するとゼロにスケールバックします。詳細は、[Lake-Search クラスターガイド](/docs/on-demand-cluster) を参照してください。
 
-        使い始めるには、[外部データレイク検索のクイックスタート](/docs/quick-start-to-external-data-lake-search) と [Quickstart to On-Demand Search](/docs/quick-start-to-on-demand-search) を参照してください。
+        開始するには、[外部データレイク検索のクイックスタート](/docs/quick-start-to-external-data-lake-search) および [Lake-Search（マネージドコレクション）のクイックスタート](/docs/quick-start-to-on-demand-search) を参照してください。
 
         サポート対象のリージョンについては、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions) を参照してください。
 

@@ -1880,6 +1880,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay.md",
       "translatedAt": "2026-12-01T02:15:40.798Z"
     },
+    "content/en/guides/tutorials/development/function/reranking-functions/decay-rankers/linear-decay.md": {
+      "sourceHash": "9a6af9983f5907844ec171b303609d469f07083127be4f09dc73e89dadbdd9a1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/decay-rankers/linear-decay.md",
+      "translatedAt": "2026-12-01T02:26:47.777Z"
+    },
     "content/en/guides/tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking.md": {
       "sourceHash": "796e7309cf14b77839f9e04422f41be391f624ecac2d762a47ff617e9d1847a6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking.md",
@@ -1934,6 +1939,41 @@
       "sourceHash": "5a1d144755d3bbb234b8274cefc257aecb6878d70946498c0f30a7e2985f6a5e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/autoindex-explained.md",
       "translatedAt": "2026-11-30T07:40:39.074Z"
+    },
+    "content/en/guides/tutorials/development/index/scalar-index/bitmap-index-type.md": {
+      "sourceHash": "8a9b14ebe018baeaff6c45007541a0fcdd0d12f6dc46005bd23e732b5bcb8098",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/bitmap-index-type.md",
+      "translatedAt": "2026-12-01T02:26:47.777Z"
+    },
+    "content/en/guides/tutorials/development/index/scalar-index/inverted-index-type.md": {
+      "sourceHash": "8da82d4653fc1d81f37b49e1a09a6b286c3083118e3aa4a3bb682456293e7160",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/inverted-index-type.md",
+      "translatedAt": "2026-12-01T02:26:47.777Z"
+    },
+    "content/en/guides/tutorials/development/index/scalar-index/ngram-index-type.md": {
+      "sourceHash": "e5911e3ed8c304913a5ad6962c3a7b80fb042a1959432c07eb8fe50c00d0e68d",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/ngram-index-type.md",
+      "translatedAt": "2026-12-01T02:26:47.777Z"
+    },
+    "content/en/guides/tutorials/development/index/scalar-index/rtree-index-type.md": {
+      "sourceHash": "15a46fa860f767e8a90ea9527c6584ceeeafe42c45f11948cf594732f4ee09ea",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/rtree-index-type.md",
+      "translatedAt": "2026-12-01T02:26:47.777Z"
+    },
+    "content/en/guides/tutorials/development/index/scalar-index/scalar-index-overview.mdx": {
+      "sourceHash": "2473ace310aa9c4b73efaea98ba60786dd74b442a08b1eea0e32812f29f0be96",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
+      "translatedAt": "2026-12-01T02:26:47.777Z"
+    },
+    "content/en/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md": {
+      "sourceHash": "40cfc3a5884b6e5ec2c1e4b5506e368a0b636b8bde1fe3ebc6518d85b6aa23a8",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/slt-sort-index-type.md",
+      "translatedAt": "2026-12-01T02:26:47.777Z"
+    },
+    "content/en/guides/tutorials/development/index/scalar-index/trie-index-type.mdx": {
+      "sourceHash": "2735b58ebe36611a630f8dee49032769b5aa0f428215d79fec702f4d4eb09013",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/trie-index-type.mdx",
+      "translatedAt": "2026-12-01T02:26:47.777Z"
     },
     "content/en/guides/tutorials/development/index/vector-index/minhash-lsh.md": {
       "sourceHash": "1768ed8607ad51d015c756f0f872dcd3105cf84d948d3996c7a5e3c519fcc2bf",
@@ -2186,9 +2226,9 @@
       "translatedAt": "2026-11-18T13:09:46.230Z"
     },
     "content/en/guides/tutorials/development/search-and-query/grouping-search.md": {
-      "sourceHash": "fe0d01c8b0ba90f5eb99ba7f9b2273356b2951749fca085e1eadfbbeb17c2071",
+      "sourceHash": "e396b7971a2ddadf84e843fc13b1c31f12451af4946e627e45ef00d66bd5c9d3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/grouping-search.md",
-      "translatedAt": "2026-11-09T13:49:19.042Z"
+      "translatedAt": "2026-12-01T02:26:47.777Z"
     },
     "content/en/guides/tutorials/development/search-and-query/hybrid-search.md": {
       "sourceHash": "5ffb33e99749a38fbe784db72477442529d4a5f7cfceff4124379b78738465cd",
@@ -2341,9 +2381,9 @@
       "translatedAt": "2026-09-19T14:13:27.901Z"
     },
     "content/en/guides/tutorials/get-started/faqs/faq-cluster.md": {
-      "sourceHash": "ac0e6e5a11752d4c1babc291b45b226b7ca17534b3790c6acae7ec15f2635238",
+      "sourceHash": "41a0db7e0e8622ff1f5e44cbb74951737da5ff3f5e3a98c3de51c6f524d2f73b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/faqs/faq-cluster.md",
-      "translatedAt": "2026-11-30T15:52:48.484Z"
+      "translatedAt": "2026-12-01T02:26:47.777Z"
     },
     "content/en/guides/tutorials/get-started/faqs/faq-collection.md": {
       "sourceHash": "9f1b16d43f286b12eab59d16a8508af3a335a3526ca541315ea3aa0938d202ee",
@@ -2381,14 +2421,14 @@
       "translatedAt": "2026-11-30T15:52:48.484Z"
     },
     "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md": {
-      "sourceHash": "9e9750897bd0e15c788e67f3189a897dc4508da43e47bc5400b147bb4864c481",
+      "sourceHash": "0bf2d6259671f05cc2f7b2397f1dd411f0dbcbba3340085245728a7930d508eb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
-      "translatedAt": "2026-11-30T15:52:48.484Z"
+      "translatedAt": "2026-12-01T02:26:47.777Z"
     },
     "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-lake-search.md": {
-      "sourceHash": "1fa2b163603be0e1d12e9f02b98afc934798b54436b3f34c5ed2d053c608df16",
+      "sourceHash": "b4f59a92b30f635e31985c4821393deb2065110fb974256abaf991f85a082435",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
-      "translatedAt": "2026-11-30T15:52:48.484Z"
+      "translatedAt": "2026-12-01T02:26:47.777Z"
     },
     "content/en/guides/tutorials/get-started/quickstarts/quick-start.md": {
       "sourceHash": "aecffc3aecf53c4f8a5ab6fe59f9df4d96dfab8f656efb01c31cdb905db5dfef",
@@ -2556,9 +2596,9 @@
       "translatedAt": "2026-11-30T16:11:44.009Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2605.md": {
-      "sourceHash": "13409f2a48a451756ca63b8cb7aadfaeae50d5a3cabf3f5df682ee795a75e76f",
+      "sourceHash": "103d2bb5a0d63a4b8cce4c307a0f56cb2999ac857d7aa059aeed537206e4bb1b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2605.md",
-      "translatedAt": "2026-11-30T16:11:44.009Z"
+      "translatedAt": "2026-12-01T02:26:47.777Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2606.md": {
       "sourceHash": "00eb2549009c176fa1da789dd5e6ff241271278d7006e904a0ef0aa8f774601e",
@@ -2581,9 +2621,9 @@
       "translatedAt": "2026-11-30T17:46:13.173Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2611.md": {
-      "sourceHash": "4d17a12308e2ebd6c89a90872d9dad26be2a5785238a65aa56ed11b0dc8c0f1c",
+      "sourceHash": "cbf67d29acb516df18baaba2f39a9c738984e4acd66973f78d4d552529f24d21",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2611.md",
-      "translatedAt": "2026-11-30T16:11:44.009Z"
+      "translatedAt": "2026-12-01T02:26:47.777Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-270.md": {
       "sourceHash": "ee283db6a97cc8d6cf4c66cfdd95be1a0e9e265eee609dcf16e902624874edad",
@@ -2906,9 +2946,9 @@
       "translatedAt": "2026-11-09T13:57:51.180Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md": {
-      "sourceHash": "86119e2a78bd68c21e4e3333493e7210a89be9cb21743f83b5c7d5627abaea7b",
+      "sourceHash": "95b354068e720206d5d35b9aae788a8b3037fe26d70996ed21f26094fb760b65",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-      "translatedAt": "2026-11-30T17:47:58.214Z"
+      "translatedAt": "2026-12-01T02:26:47.777Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md": {
       "sourceHash": "d602efe89866a8a0459b4a495d080e809da6dd907232672ee71fee96e08dc4d2",

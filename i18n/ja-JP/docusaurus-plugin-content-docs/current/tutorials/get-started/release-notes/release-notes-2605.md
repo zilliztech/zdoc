@@ -84,7 +84,7 @@ import Grid from '@site/src/components/Grid';
 
         これらの非常時稼働ワークロードでは、Lake-Search での検索と Serverless の両方が従量課金モデルに従います。しかし、当社の実験によると、毎月累計 10 時間のアクティブなコンピュートを伴う 10 億ベクトルのワークロードでは、Lake-Search での検索の総コストは Serverless の約 1/15 です（&#36;318 対 &#36;4,937）。
 
-        詳細については、[オンデマンド検索のクイックスタート](./quick-start-to-lake-search) および [オンデマンドコンピュートのコスト](./lake-search-cost) を参照してください。
+        詳細については、[Lake-Search（マネージドコレクション）のクイックスタート](./quick-start-to-lake-search) および [Lake-Search のコスト](./lake-search-cost) を参照してください。
 
         **External Data Lake Search**
 
@@ -96,7 +96,7 @@ import Grid from '@site/src/components/Grid';
 
         既存のデータレイクのインデックス作成と高速化の方法については、[外部データレイク検索のクイックスタート](./quick-start-to-external-data-lake-search) を参照してください。
 
-        Lake-Search は、Zilliz Cloud コンソール、REST API、PyMilvus、Zilliz CLI からアクセスできます。コンピュート、ストレージ、ストレージリクエストにわたる使用量ベースの課金を導入し、Query CU、Indexing CU、Project Database Storage、Storage Requests が含まれます。
+        Lake-Search は、Zilliz Cloud コンソール、REST API、PyMilvus、Zilliz CLI から利用できます。コンピュート、ストレージ、ストレージリクエストにわたる使用量ベースの課金を導入しており、Query CU、Indexing CU、Project Database Storage、Storage Requests が含まれます。
 
         ## Milvus 3.0 パブリックプレビュー\{#milvus-30-public-preview}
 
@@ -185,3 +185,4 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
+
