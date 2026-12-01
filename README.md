@@ -13,6 +13,7 @@ This file is the operator runbook: setup, branch ownership, the publication runb
 - [Shared-docs variants](runbook/shared-docs-variants.md) — adopting unmerged upstream PR content, the adoption workflow, pin drift watchdog and reconciliation
 - [Analytics](runbook/analytics.md) — GA4 reports and console reconciliation
 - [Content production recipes](runbook/content-production.md) — adding a new reference manual
+- [Screenshot and illustration spec](runbook/screenshot-spec.md) — capture configuration, partial-shot canvas rules, QA guards, refresh triggers
 
 ## Prerequisites
 
@@ -205,6 +206,7 @@ Task recipes and deep-dives live under [`runbook/`](runbook/):
 - Adding a new reference manual: [runbook/content-production.md](runbook/content-production.md).
 - Editing REST spec fragments, the REST upstream drift watchdog and refresh, and the REST upstream and availability operations cadence: [runbook/rest-reference-pipeline.md](runbook/rest-reference-pipeline.md).
 - Syncing the milvus.io RESTful reference mirror: [runbook/web-content-restful-mirror.md](runbook/web-content-restful-mirror.md).
+- Capturing or refreshing docs screenshots and illustrations: [runbook/screenshot-spec.md](runbook/screenshot-spec.md).
 
 ## Production publication runbook
 
