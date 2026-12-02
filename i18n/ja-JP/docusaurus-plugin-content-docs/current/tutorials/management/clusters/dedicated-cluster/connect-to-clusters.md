@@ -53,7 +53,7 @@ Dedicated クラスターに接続する前に、以下の条件を満たして�
 
 <NextChannel action="include">
 
-本番環境のアプリケーションでは、対象クラスターに必要なアクセス権を持つサービスアカウントに関連付けられた API キーを使用してください。API キーの作成と保存については、API Keys の説明に従ってください。BYOC の場合は、クラスターデータ操作に `username:password` 形式のクラスター認証情報を使用してください。
+本番アプリケーションでは、対象クラスターに必要なアクセス権を持つ [サービスアカウント](./manage-service-accounts) に関連付けられた API キーを使用します。[API キー](./manage-api-keys-next) の説明に従って、キーを作成して保存します。BYOC では、クラスターのデータ操作に `username:password` 形式のクラスター認証情報を使用します。
 
 </NextChannel>
 
