@@ -717,8 +717,11 @@ function validateTranslateZhGuidesWorkflow(workflow, source, file, errors) {
   }
 }
 
-/** Manual-layout update/promote lane (design 10 WP12/WP13): one candidate PR per
- *  group and mode, delivered only through a PAT, never touching master or dev.
+/** Manual-layout update/promote lane (design 10 WP12/WP13 + CA-WP0c): discovers
+ *  every registered manual-layout group on schedule (or validates one explicit group
+ *  on dispatch), fans out independently per group with fail-fast: false, enforces
+ *  single-flight open-PR gating inside each per-group concurrency lock, and delivers
+ *  at most one candidate PR per group through a PAT without touching master or dev.
  *  Publish-surface safety: a removal that would retire a live route blocks the lane
  *  before staging, additions ride behind exclude entries plus deferred ledger entries,
  *  and the model stage drafts advisory proposals only — humans decide. */
@@ -729,8 +732,8 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   const step = (job, name) => stepsOf(job).find(item => item.name === name)
   const run = (job, name) => String(step(job, name)?.run || '')
   const modeFallback = "${{ inputs.mode || 'update' }}"
-  const groupFallback = "${{ inputs.group || 'node' }}"
   const baseFallback = "${{ inputs.base_ref || 'master' }}"
+  const proceedGuard = "steps.single_flight.outputs.proceed == 'true'"
   if (JSON.stringify(Object.keys(workflow.on || {}).sort()) !== JSON.stringify(['schedule', 'workflow_dispatch'])) {
     fail('must keep the scheduled update and dispatch-only lane triggers')
   }
@@ -738,34 +741,79 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   if (JSON.stringify(Object.keys(dispatch).sort()) !== JSON.stringify(['base_ref', 'draft_pr', 'group', 'mode']) ||
       dispatch.mode?.default !== 'update' || dispatch.group?.default !== 'node' || dispatch.base_ref?.default !== 'master' ||
       dispatch.draft_pr?.default !== 'true') fail('must keep the default update/node/master/draft dispatch inputs')
-  if (workflow.concurrency?.group !== `shared-docs-manual-update-${modeFallback}-${groupFallback}` ||
+  const expectedWorkflowConcurrency = "shared-docs-manual-update-${{ github.event_name == 'workflow_dispatch' && inputs.group || 'schedule' }}"
+  if (workflow.concurrency?.group !== expectedWorkflowConcurrency ||
       workflow.concurrency?.['cancel-in-progress'] !== false || workflow.concurrency?.queue !== undefined) {
-    fail('must serialize lane runs per mode and group without the production queue')
+    fail('must serialize schedule runs and per-group dispatches without the production queue')
   }
   if (JSON.stringify(workflow.permissions) !== JSON.stringify({contents: 'read'}) ||
-      JSON.stringify(jobs.gate?.permissions) !== JSON.stringify({contents: 'read', 'pull-requests': 'read'}) ||
-      JSON.stringify(jobs.lane?.permissions) !== JSON.stringify({contents: 'read'}) || jobs.lane?.needs !== 'gate' ||
-      jobs.lane?.if !== "needs.gate.outputs.proceed == 'true'") {
-    fail('gate and lane must stay least-privileged with the lane behind the single-flight gate')
+      JSON.stringify(Object.keys(jobs)) !== JSON.stringify(['discover', 'lane']) ||
+      JSON.stringify(jobs.discover?.permissions) !== JSON.stringify({contents: 'read'}) ||
+      JSON.stringify(jobs.lane?.permissions) !== JSON.stringify({contents: 'read', 'pull-requests': 'read'}) ||
+      jobs.discover?.outputs?.groups !== '${{ steps.groups.outputs.groups }}' ||
+      jobs.lane?.needs !== 'discover') {
+    fail('discover and lane must stay least-privileged with lane wired to discover outputs')
   }
-  const gateEnv = jobs.gate?.env || {}
-  if (gateEnv.GH_TOKEN !== '${{ github.token }}' || gateEnv.MODE !== modeFallback || gateEnv.GROUP !== groupFallback || gateEnv.BASE_REF !== baseFallback) {
-    fail('gate identity must fall back to the scheduled update/node/master defaults')
+  if (jobs.lane?.strategy?.['fail-fast'] !== false ||
+      jobs.lane?.strategy?.matrix?.group !== '${{ fromJSON(needs.discover.outputs.groups) }}') {
+    fail('lane must fan out across discovered groups with fail-fast: false')
   }
-  const gateCheckout = step('gate', 'Check out pinned master for the layout gate')
-  if (gateCheckout?.with?.ref !== '${{ github.sha }}' || gateCheckout?.with?.['persist-credentials'] !== false) {
-    fail('the gate must check out the pinned master without credential persistence')
+  if (jobs.lane?.concurrency?.group !== 'shared-docs-manual-lane-${{ matrix.group }}' ||
+      jobs.lane?.concurrency?.['cancel-in-progress'] !== false || jobs.lane?.concurrency?.queue !== undefined) {
+    fail('lane must serialize per matrix group without cancellation or the production queue')
   }
-  const guard = run('gate', 'Validate the dispatch inputs before any upstream access')
+  const discoverEnv = jobs.discover?.env || {}
+  if (discoverEnv.EVENT_NAME !== '${{ github.event_name }}' || discoverEnv.MODE !== modeFallback ||
+      discoverEnv.GROUP !== "${{ inputs.group || '' }}" || discoverEnv.BASE_REF !== baseFallback) {
+    fail('discover identity must bind event name, mode, optional dispatch group and master base')
+  }
+  const discoverCheckout = step('discover', 'Check out pinned master for group discovery')
+  if (discoverCheckout?.with?.ref !== '${{ github.sha }}' || discoverCheckout?.with?.['persist-credentials'] !== false) {
+    fail('discover must check out the pinned master without credential persistence')
+  }
+  const discoverGuard = run('discover', 'Validate the dispatch inputs before discovery')
+  if (!discoverGuard.includes("test -f \"shared-docs/$GROUP/manual.yaml\"") || !discoverGuard.includes("== master") ||
+      !discoverGuard.includes('^[a-z0-9]+(-[a-z0-9]+)*$') || !discoverGuard.includes('== update || "$MODE" == promote')) {
+    fail('discover must require a manual-layout group on dispatch, a slug group, master base and a known mode')
+  }
+  const discoverGroupsStep = step('discover', 'Discover manual-layout groups')
+  const discoverGroupsRun = run('discover', 'Discover manual-layout groups')
+  if (discoverGroupsStep?.id !== 'groups' ||
+      !discoverGroupsRun.includes('node scripts/docs-workflow/discover-manual-groups.js --group "$GROUP"') ||
+      !discoverGroupsRun.includes('node scripts/docs-workflow/discover-manual-groups.js') ||
+      !discoverGroupsRun.includes('groups=%s')) {
+    fail('discover must invoke discover-manual-groups.js in passthrough mode on dispatch and full discovery mode on schedule')
+  }
+  const laneEnv = jobs.lane?.env || {}
+  if (laneEnv.GH_TOKEN !== undefined || laneEnv.MODE !== modeFallback ||
+      laneEnv.GROUP !== '${{ matrix.group }}' || laneEnv.BASE_REF !== baseFallback) {
+    fail('lane identity must bind matrix.group with update/master defaults and keep GH_TOKEN out of job-level env')
+  }
+  const guard = run('lane', 'Validate the dispatch inputs before any upstream access')
   if (!guard.includes("test -f \"shared-docs/$GROUP/manual.yaml\"") || !guard.includes("== master") ||
       !guard.includes('^[a-z0-9]+(-[a-z0-9]+)*$') || !guard.includes('== update || "$MODE" == promote')) {
-    fail('the gate must require a manual-layout group, a slug group, master base and a known mode')
+    fail('the lane gate must require a manual-layout group, a slug group, master base and a known mode')
   }
-  const flight = run('gate', 'Gate the single-flight lane per group')
-  if (!flight.includes('--state open --limit 500 --json headRefName') ||
+  const flightStep = step('lane', 'Gate the single-flight lane per group')
+  const flight = run('lane', 'Gate the single-flight lane per group')
+  if (flightStep?.id !== 'single_flight' || flightStep?.env?.GH_TOKEN !== '${{ github.token }}' ||
+      !flight.includes('--state open --limit 500 --json headRefName') ||
       !flight.includes('grep -E "^shared-docs-(update|promote)/${GROUP}-[0-9a-f]{7,40}$"') ||
       !flight.includes("echo 'proceed=false' >> \"$GITHUB_OUTPUT\"")) {
-    fail('the single-flight gate must match open candidate branches per group across both modes')
+    fail('the single-flight gate must run per group with step-scoped github.token and match open candidate branches across both modes')
+  }
+  const gatedSteps = [
+    'Install pnpm',
+    'Set up Node.js',
+    'Install tooling',
+    'Read public source configuration',
+    'Clone complete tracking history',
+    'Check out read-only upstream dev snapshot',
+    'Prepare the lane candidate',
+    'Classify the lane result',
+  ]
+  if (gatedSteps.some(name => step('lane', name)?.if !== proceedGuard)) {
+    fail('every lane work step must stay gated behind the per-group single-flight check')
   }
   const checkouts = Object.values(jobs).flatMap(job => job.steps || []).filter(item => String(item.uses || '').startsWith('actions/checkout@'))
   if (checkouts.some(item => item.uses !== 'actions/checkout@v5' || item.with?.['persist-credentials'] !== false)) {
@@ -795,13 +843,13 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
     fail('the lane must classify blocked, up-to-date, no-op and candidate outcomes from the authenticated report')
   }
   const blocked = run('lane', 'Report the blocked surface')
-  if (step('lane', 'Report the blocked surface')?.if !== "steps.classify.outputs.result == 'blocked'" ||
+  if (step('lane', 'Report the blocked surface')?.if !== `${proceedGuard} && steps.classify.outputs.result == 'blocked'` ||
       !blocked.includes("jq -r '.removedPublished[]'") || !blocked.includes('exit 1')) {
     fail('a blocked surface must fail the lane without staging anything and list the retired-live-route removals')
   }
   const decideStep = step('lane', 'Draft the advisory proposals')
   const decide = run('lane', 'Draft the advisory proposals')
-  if (decideStep?.if !== "steps.classify.outputs.result == 'candidate' && env.MODE == 'update'") {
+  if (decideStep?.if !== `${proceedGuard} && steps.classify.outputs.result == 'candidate' && env.MODE == 'update'`) {
     fail('the advisory stage must run only for update-mode candidates: the promote report carries no surface counts')
   }
   const decideEnv = decideStep?.env || {}
@@ -816,20 +864,23 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
     fail('the advisory stage must skip zero-pending runs, preflight the wiring vars and run the gated decide script')
   }
   const merge = run('lane', 'Merge the advisory proposals')
-  if (step('lane', 'Merge the advisory proposals')?.if !== "steps.classify.outputs.result == 'candidate'" ||
+  if (step('lane', 'Merge the advisory proposals')?.if !== `${proceedGuard} && steps.classify.outputs.result == 'candidate'` ||
       !merge.includes('shared-docs-manual-merge-proposals.js') || !merge.includes('[ -f "$out/proposals.jsonl" ]')) {
     fail('proposal landing must be deterministic and absent when the advisory stage drafted nothing')
   }
   const laneStepNames = stepsOf('lane').map(item => item.name)
   const position = name => laneStepNames.indexOf(name)
-  if (position('Draft the advisory proposals') > position('Merge the advisory proposals') ||
+  if (position('Gate the single-flight lane per group') > position('Install pnpm') ||
+      position('Draft the advisory proposals') > position('Merge the advisory proposals') ||
       position('Merge the advisory proposals') > position('Apply the candidate to the group')) {
-    fail('proposals must be drafted and merged before the candidate is applied')
+    fail('single-flight gating must precede install and proposals must be drafted and merged before the candidate is applied')
   }
+  const applyStep = step('lane', 'Apply the candidate to the group')
   const apply = run('lane', 'Apply the candidate to the group')
-  if (!apply.includes('grep -Eq "^next: [0-9a-f]{40}$"') || !apply.includes('grep -Eq "^current: [0-9a-f]{40}$"') ||
+  if (applyStep?.if !== `${proceedGuard} && steps.classify.outputs.result == 'candidate'` ||
+      !apply.includes('grep -Eq "^next: [0-9a-f]{40}$"') || !apply.includes('grep -Eq "^current: [0-9a-f]{40}$"') ||
       !apply.includes('git add -- ') || /git add -A|git add \./.test(apply)) {
-    fail('candidate application must authenticate the lock identity and stage explicit paths only')
+    fail('candidate application must stay single-flight gated, authenticate the lock identity and stage explicit paths only')
   }
   if (!apply.includes('if [ -f "$out/manual.yaml" ]') || !apply.includes('if [ -f "$out/ledger.json" ]') ||
       !apply.includes('staged_paths=') || !apply.includes('git add -- "${staged_paths[@]}"')) {
@@ -837,8 +888,9 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   }
   const deliverStep = step('lane', 'Deliver the candidate as a PR')
   const deliver = run('lane', 'Deliver the candidate as a PR')
-  if (deliverStep?.env?.SHARED_DOCS_UPDATE_PAT !== '${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}') {
-    fail('delivery credentials must flow only through the delivery step env')
+  if (deliverStep?.if !== `${proceedGuard} && steps.apply.outputs.result == 'staged'` ||
+      deliverStep?.env?.SHARED_DOCS_UPDATE_PAT !== '${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}') {
+    fail('delivery must stay single-flight gated and credentials must flow only through the delivery step env')
   }
   if (!deliver.includes('if [ -z "$SHARED_DOCS_UPDATE_PAT" ]') || !deliver.includes('exit 1') ||
       !deliver.includes('Provision the PAT and re-dispatch')) {
@@ -860,8 +912,10 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   if (!summary.includes('[ "$CLASSIFY_RESULT" = blocked ]') || !summary.includes('[ "$CLASSIFY_RESULT" = no-op ]')) {
     fail('the lane summary must report the blocked outcome and point at the adjudication recipe, and must explain the zero-diff no-op outcome')
   }
-  if (step('lane', 'Retain the lane evidence')?.if !== 'always()') {
-    fail('lane evidence must be retained even when the lane fails')
+  const retainStep = step('lane', 'Retain the lane evidence')
+  if (retainStep?.if !== `always() && ${proceedGuard}` ||
+      !String(retainStep?.with?.name || '').includes('${{ matrix.group }}')) {
+    fail('lane evidence must be retained per matrix group even when the lane fails')
   }
 }
 
