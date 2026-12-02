@@ -129,6 +129,12 @@ For planned regional rotation, you can perform a switchover to promote a seconda
 
 - No Query CU or Replica [scaling](./scale-global-cluster) operation is in progress.
 
+<NextChannel action="include">
+
+- If a data import or restore is in progress, the switchover proceeds and the task is interrupted.
+
+</NextChannel>
+
 ### Procedures\{#procedures}
 
 - **Via web console**
@@ -193,7 +199,17 @@ For planned regional rotation, you can perform a switchover to promote a seconda
 
 - You can verify the new **Global Topology** view. All clusters should return to RUNNING status.
 
+<NextChannel action="exclude">
+
 - Reconfigure your backup policy on the new primary cluster. Backup policies do not automatically transfer to the new primary.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- The backup policy automatically transfers to the new primary cluster.
+
+</NextChannel>
 
 ## Perform a failover\{#perform-a-failover}
 
@@ -274,7 +290,17 @@ Failover is an emergency operation. Unlike a switchover, it does not wait for fu
 
 - The global endpoint updates to direct writes to the new primary.
 
+<NextChannel action="exclude">
+
 - Reconfigure your backup policy on the new primary cluster. Backup policies do not automatically transfer to the new primary.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- The backup policy automatically transfers to the new primary cluster.
+
+</NextChannel>
 
 ## Routing behavior\{#routing-behavior}
 
@@ -305,8 +331,24 @@ The following table summarizes how the global endpoint and public endpoints beha
 
 The following table summarizes how in-progress tasks are handled during switchover and failover.
 
+<NextChannel action="exclude">
+
 | **Task** | **During switchover** | **During failover** |
 | --- | --- | --- |
 | Backup | Task fails. Automatically retried on the new primary after the switchover completes. | Task fails. Automatically retried on the new primary after the failover completes. |
 | Query CU scaling | Switchover is blocked while scaling is in progress. | Task fails. Retried after failover completes. |
 | Replica scaling | Switchover is blocked while scaling is in progress. | Task fails. Retried after failover completes. |
+
+</NextChannel>
+
+<NextChannel action="include">
+
+| **Task** | **During switchover** | **During failover** |
+| --- | --- | --- |
+| Backup | Task fails. Automatically retried on the new primary after the switchover completes. | Task fails. Automatically retried on the new primary after the failover completes. |
+| Import | Switchover proceeds and the import is interrupted. | Failover proceeds and the import is interrupted. |
+| Restore | Switchover proceeds and the restore is interrupted. | Failover proceeds and the restore is interrupted. |
+| Query CU scaling | Switchover is blocked while scaling is in progress. | Task fails. Retried after failover completes. |
+| Replica scaling | Switchover is blocked while scaling is in progress. | Task fails. Retried after failover completes. |
+
+</NextChannel>

@@ -39,15 +39,17 @@ Usage details are expressed in CU-minutes. Charges depend on usage and applicabl
 
 ## Download usage details\{#download-usage-details}
 
-![K0AXwjpuNhNvUQbnym4cDCFMnZb](https://zdoc-images.s3.us-west-2.amazonaws.com/K0AXwjpuNhNvUQbnym4cDCFMnZb.png)
-
 <Procedures>
 
 1. In the Zilliz Cloud console, open the invoice whose usage you want to inspect.
 
-1. Select the option to download Lake-Search usage details.
+1. In the Compute Cost section, click **Download Usage Details**.
 
-1. Choose **Query CU** or **Indexing CU**, and download the CSV file.
+    ![JQGVbK7ggoQaDKxraIpcMhyBnph](https://zdoc-images.s3.us-west-2.amazonaws.com/jqgvbk7ggoqadkxraipcmhybnph.png "JQGVbK7ggoQaDKxraIpcMhyBnph")
+
+1. Select Query CU or Indexing CU.
+
+    ![Hry1bsQTEoEmkBxPtWAcD04knag](https://zdoc-images.s3.us-west-2.amazonaws.com/hry1bsqteoemkbxptwacd04knag.png "Hry1bsQTEoEmkBxPtWAcD04knag")
 
 </Procedures>
 

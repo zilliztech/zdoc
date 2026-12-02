@@ -116,11 +116,23 @@ Discarded clusters in the recycle bin after a [failover](./switchover-and-failov
 
     - Query CU count is controlled by the primary; secondaries follow automatically.
 
+    <NextChannel action="exclude">
+
     - Replica count is controlled independently per cluster. Dynamic Scaling and Schedule Scaling are also independent per cluster.
+
+    </NextChannel>
+
+    <NextChannel action="include">
+
+    - Query CU auto-scaling and scheduled scaling policies are configured at the global cluster level. Replica counts and replica auto-scaling and scheduled scaling policies are configured independently for each cluster.
+
+    </NextChannel>
 
 - **Cluster operations:**
 
     Not all cluster operations are available on both primary and secondary clusters. The following table summarizes what is supported on each.
+
+    <NextChannel action="exclude">
 
     | **Operation** | **Primary** | **Secondary** | **Notes** |
     | --- | --- | --- | --- |
@@ -135,6 +147,26 @@ Discarded clusters in the recycle bin after a [failover](./switchover-and-failov
     | Suspend / Resume | No | No | All primary and secondary clusters cannot be suspended. |
     | Switchover | Yes | — | Can only be triggered when all of the primary and secondary clusters are RUNNING. |
     | Failover | Yes | — | Can be triggered anytime. This is a high-risk emergency operation. |
+
+    </NextChannel>
+
+    <NextChannel action="include">
+
+    | **Operation** | **Primary** | **Secondary** | **Notes** |
+    | --- | --- | --- | --- |
+    | Read (search, query) | Yes | Yes | -- |
+    | Write (insert, upsert, delete) | Yes | No | Only the primary cluster accepts write operations. Writing to a secondary cluster will fail. |
+    | Query CU scaling | Yes | No | Query CU changes are applied to the primary; secondaries follow automatically. |
+    | Replica scaling | Yes | Yes | Each cluster independently controls its replica count and replica auto-scaling and scheduled scaling policies. |
+    | Import | Yes | No | Import data into the primary cluster. Imported data is replicated to secondary clusters. The procedure is the same as for a regular cluster. See [Import Data](/docs/import-data). |
+    | Migration | Yes | No | Migration is only supported on the primary cluster. All data migrated to the primary cluster will be replicated to secondary clusters. |
+    | Backup | Yes | No | Backups run only on the current primary. The backup policy automatically transfers to the new primary after a switchover or failover. |
+    | Restore | Yes | No | Restore is supported on the primary cluster only. For the procedure, see [Restore from Backup Files](./restore-from-backup-files). |
+    | Suspend / Resume | No | No | All primary and secondary clusters cannot be suspended. |
+    | Switchover | Yes | — | Can only be triggered when all of the primary and secondary clusters are RUNNING. |
+    | Failover | Yes | — | Can be triggered anytime. This is a high-risk emergency operation. |
+
+    </NextChannel>
 
 - **Unsupported features**
 

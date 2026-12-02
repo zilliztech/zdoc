@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-01T19:01:28.599Z",
+  "generated_at": "2026-12-02T04:56:48.881Z",
   "manual": "guides",
   "target": null,
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/guides",
   "summary": {
-    "canonical_records": 417,
-    "scanned_sources": 331,
+    "canonical_records": 418,
+    "scanned_sources": 332,
     "skipped_noncanonical_sources": 89,
-    "internal_references": 1932,
-    "valid_references": 1895,
+    "internal_references": 1938,
+    "valid_references": 1901,
     "broken_references": 37
   },
   "files": [
@@ -690,7 +690,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "70f3834faccfc44325d769b20dcc013250bf28c743d66a61c2aac35817f9f615",
+                "inputs_sha256": "b75ff0607c95e0bb3b09cf3e939864932408d8ae900fb2e18819a522f2534471",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -713,7 +713,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-filtering-operators",
-                "inputs_sha256": "fa3cc6b2933f356be395a056f2386292638ce190ffe7fb018d508b6f03c94a20",
+                "inputs_sha256": "9e7a1a09961a75288995ba4c4a479bc671aa3e6aa8a05ec536d6ff8367a34967",
                 "record": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json"
               },
               "score": 86,
@@ -1457,7 +1457,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "trie-index-type",
-                "inputs_sha256": "1594b345bee939ad76a3349da451df7b0113b89b98e2532326bf91bec07e692f",
+                "inputs_sha256": "20774be028e868980f1dc23c9370a52681fc6bc016ffda0984553f49e1ff1562",
                 "record": "generated/en/manifests/shared-pages/guides/trie-index-type.json"
               },
               "score": 86,
@@ -1604,7 +1604,7 @@
           "source_title": "Subscribe to a Free Trial on AWS Marketplace",
           "source_slug": "subscribe-on-aws-marketplace-free-trial",
           "block_id": "DowXdHwm8ox8sLxzxnCcJiZAnNq",
-          "json_path": "$.blocks.items[22].ordered.elements[1].text_run.text_element_style.link",
+          "json_path": "$.blocks.items[23].ordered.elements[1].text_run.text_element_style.link",
           "link_text": "sign-up option",
           "raw_url": "https://zilliverse.feishu.cn/wiki/HriHwEU3qiQrgskz3a0cdkcpnyf",
           "url": "https://zilliverse.feishu.cn/wiki/HriHwEU3qiQrgskz3a0cdkcpnyf",

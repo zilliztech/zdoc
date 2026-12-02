@@ -3106,6 +3106,12 @@ module.exports = [
             "id": "tutorials/architecture/best-practices/perf-benchmark-vectordb",
             "label": "Performance Benchmarking with VectorDBBench",
             "key": "doc:tutorials/architecture/best-practices/perf-benchmark-vectordb"
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/architecture/best-practices/multi-stage-reranking",
+            "label": "Multi-Stage Reranking",
+            "key": "doc:tutorials/architecture/best-practices/multi-stage-reranking"
           }
         ]
       }

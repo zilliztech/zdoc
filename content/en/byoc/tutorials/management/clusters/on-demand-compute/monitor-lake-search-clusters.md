@@ -37,7 +37,9 @@ Use the Zilliz Cloud console to monitor a Lake-Search cluster's activity, invest
 
 1. Go to **Lake-Search > Clusters** and select the cluster you want to inspect.
 
-1. Select a time range and review the cluster activity charts and summaries.
+1. Switch to the **Activity** tab.
+
+1. Select a time range and review the cluster activity summaries.
 
 </Procedures>
 
@@ -52,6 +54,14 @@ The request history shows recorded Search, HybridSearch, and Query requests. Use
 ![N9qmwYpQFhuBhkbAT8Kc2HHDnmc](https://zdoc-images.s3.us-west-2.amazonaws.com/N9qmwYpQFhuBhkbAT8Kc2HHDnmc.png)
 
 <Procedures>
+
+1. In the Zilliz Cloud console, open the project containing your Lake-Search.
+
+1. Go to **Lake-Search > Clusters** and select the cluster you want to inspect.
+
+1. Switch to the **Activity** tab.
+
+1. Open the **Requests** list.
 
 1. In the cluster's request history, select a time range. The time filter applies to the request start time.
 
@@ -89,7 +99,13 @@ A run groups the requests associated with one compute activation. It starts when
 
 <Procedures>
 
-1. Open the run list for the cluster and select a time range.
+1. In the Zilliz Cloud console, open the project containing your Lake-Search.
+
+1. Go to **Lake-Search > Clusters** and select the cluster you want to inspect.
+
+1. Switch to the **Activity** tab.
+
+1. Open the **Runs** list.
 
 1. Select a run to inspect its details and associated requests. You can also follow the run associated with a request, when available.
 

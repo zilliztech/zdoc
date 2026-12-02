@@ -1,16 +1,16 @@
 # guides Canonical Link Audit
 
-Generated: 2026-12-01T19:01:28.599Z
+Generated: 2026-12-02T04:56:48.881Z
 Target: (not specified)
 Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 
 ## Summary
 
-- Canonical records: 417
-- Scanned canonical sources: 331
+- Canonical records: 418
+- Scanned canonical sources: 332
 - Skipped non-canonical sources: 89
-- Internal Feishu references: 1932
-- Valid references: 1895
+- Internal Feishu references: 1938
+- Valid references: 1901
 - Broken references: 37
 
 ## Release Notes (Dec 11, 2023)
@@ -574,7 +574,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Type: `href_link`
 - Block: `DowXdHwm8ox8sLxzxnCcJiZAnNq`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/X6nAwrgYAiJ3Lzku8mBczdbXnuo#DowXdHwm8ox8sLxzxnCcJiZAnNq)
-- JSON path: `$.blocks.items[22].ordered.elements[1].text_run.text_element_style.link`
+- JSON path: `$.blocks.items[23].ordered.elements[1].text_run.text_element_style.link`
 - Current token: `HriHwEU3qiQrgskz3a0cdkcpnyf`
 - Current URL: https://zilliverse.feishu.cn/wiki/HriHwEU3qiQrgskz3a0cdkcpnyf
 - Recommended action: Choose a canonical Base-listed replacement, then update the Feishu source manually.

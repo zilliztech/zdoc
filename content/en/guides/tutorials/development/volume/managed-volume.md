@@ -924,6 +924,8 @@ You can upload your data file or folder into a managed volume via SDKs or the we
 
 </NextChannel>
 
+<NextChannel action="exclude">
+
 Currently, you can only upload your data file or folder into a managed volume via SDKs.
 
 1. **Initiate a volume file manager**
@@ -1189,6 +1191,8 @@ Currently, you can only upload your data file or folder into a managed volume vi
 
         </TabItem>
         </Tabs>
+
+</NextChannel>
 
 ## Delete data from a managed volume\{#delete-data-from-a-managed-volume}
 
