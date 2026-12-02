@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T15:55:55.502Z",
+  "generated_at": "2026-12-02T19:04:24.905Z",
   "manual": "guides",
   "target": null,
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/guides",
@@ -434,7 +434,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "b92239c6aab7dbbb60b09688124699fc78e0fa2bcf0f09f88d1699fedb35dcde",
+                "inputs_sha256": "3474b8e994851147442c95ba9a0e15ab75114afeef8348c2cc03336a60ea5e3e",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -457,7 +457,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-filtering-operators",
-                "inputs_sha256": "3284cf8cc523252e5c3c811c92bcbdf2c1928f55a61fd3b3ca34a025e8428dda",
+                "inputs_sha256": "1901342d0637f58c9b58435e9272f44a7db87b1e1e7ed99c90f3f34a3eef7310",
                 "record": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json"
               },
               "score": 86,
@@ -1004,7 +1004,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "trie-index-type",
-                "inputs_sha256": "996a620c5c39f75d23094ba7ff84506ad02c1e3e34297d7d1b27d212d27ba761",
+                "inputs_sha256": "1058fb7163285dbfa7a0970c6681111728b53791e9fdf5cc15fada6dd1becff5",
                 "record": "generated/en/manifests/shared-pages/guides/trie-index-type.json"
               },
               "score": 86,
