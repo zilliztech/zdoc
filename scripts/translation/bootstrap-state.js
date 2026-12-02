@@ -12,7 +12,8 @@ const {
   parseReferenceTranslationManifest,
   referenceLanguageExclusionReason,
 } = loadTypeScript('../../packages/docs-tooling/src/reference/translationManifest.ts');
-const {referenceLandingsEn} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts');
+const {referenceLandingsEn, referenceRootsZhCn} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts');
+const {referenceManualForPath} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/referenceOwnership.ts');
 
 const NOFOLLOW = typeof fs.constants.O_NOFOLLOW === 'number' ? fs.constants.O_NOFOLLOW : 0;
 const SHA256 = /^[a-f0-9]{64}$/;
@@ -65,17 +66,13 @@ function bootstrapGroupRecords(state, group, key) {
   return (Array.isArray(state?.[key]) ? state[key] : []).filter(record => record && landingSources.has(record.sourcePath));
 }
 
+// Both maps derive from the manual registry (workflowUnits.referenceRootsZhCn
+// and derive/referenceOwnership) so a new reference manual needs no edit here.
+const ZH_CN_REFERENCE_ROOTS = referenceRootsZhCn();
+
 function groupTargetRoots(group) {
-  return {
-    python: ['content/zh-CN/reference/api/python'],
-    java: ['content/zh-CN/reference/api/java'],
-    node: ['content/zh-CN/reference/api/nodejs'],
-    go: ['content/zh-CN/reference/api/go'],
-    cli: ['content/zh-CN/reference/cli'],
-    cpp: ['content/zh-CN/reference/api/cpp'],
-    rust: ['content/zh-CN/reference/api/rust'],
-    rest: ['content/zh-CN/reference/api/restful'],
-  }[group] || [];
+  const root = ZH_CN_REFERENCE_ROOTS[group];
+  return root ? [root] : [];
 }
 
 function groupHasMaterializedTargets(root, group) {
@@ -98,13 +95,11 @@ function treeHasMarkdown(root, relativePath) {
 }
 
 function expectedReferenceManual(sourcePath) {
-  if (sourcePath === 'content/en/guides/tutorials/home.md') return 'guides';
-  if (typeof sourcePath !== 'string' || !sourcePath.startsWith('content/en/reference/')) return undefined;
-  const relative = sourcePath.slice('content/en/reference/'.length);
-  return [
-    ['api/python', 'python'], ['api/java', 'java'], ['api/nodejs', 'node'],
-    ['api/go', 'go'], ['api/cpp', 'cpp'], ['api/rust', 'rust'], ['api/restful', 'rest'], ['cli', 'cli'],
-  ].find(([prefix]) => relative === prefix || relative.startsWith(`${prefix}/`))?.[1];
+  if (typeof sourcePath !== 'string') return undefined;
+  // Bootstrap state records English sources; referenceManualForPath also
+  // answers for zh-CN targets (the manifest needs both), so scope it here.
+  if (sourcePath !== 'content/en/guides/tutorials/home.md' && !sourcePath.startsWith('content/en/reference/')) return undefined;
+  return referenceManualForPath(sourcePath);
 }
 
 function expectedLandingTarget(sourcePath) {
