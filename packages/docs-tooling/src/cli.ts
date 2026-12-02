@@ -69,7 +69,7 @@ import {
   type TranslationSourceProvenance,
   type TranslationSourceProvenanceVerifier,
 } from './validation/translation.ts';
-import {scanIntegrity} from './validation/integrity.mjs';
+import {scanIntegrity, validateAllowlist} from './validation/integrity.mjs';
 import {
   assertPublicationOwnership,
   assertSafeRepositoryRelativePath,
@@ -113,6 +113,17 @@ export type PublicationStagePaths = Readonly<{
   sidebarPath: string;
 }>;
 
+export type PublicationIntegrityAllowlistEntry = Readonly<{
+  sourceRepository: 'zdoc' | 'zdoc_cn';
+  rule: string;
+  path: string;
+  expectedSha256: string;
+  owner: string;
+  reason: string;
+}>;
+
+export const PUBLICATION_INTEGRITY_ALLOWLIST_PATH = 'config/publication-integrity-allowlist.json';
+
 export type CliDependencies = {
   repositoryRoot?: string;
   environment?: NodeJS.ProcessEnv;
@@ -121,6 +132,7 @@ export type CliDependencies = {
   atomicReplace?: (options: AtomicReplaceOptions) => Promise<void>;
   spawnSync?: GeneratorRunner;
   aliyunOssValidator?: AliyunOssValidator;
+  integrityAllowlist?: readonly PublicationIntegrityAllowlistEntry[];
   write?: (message: string) => void;
 };
 
@@ -1166,12 +1178,15 @@ function diagnosticsIdentity(context: CommandContext): PublicationDiagnosticsIde
   };
 }
 
-async function validatePublicationStage(context: CommandContext): Promise<Readonly<{
+async function validatePublicationStage(
+  context: CommandContext,
+  integrityAllowlist?: readonly PublicationIntegrityAllowlistEntry[],
+): Promise<Readonly<{
   inventory: StageInventory;
   diagnostics: PublicationDiagnostics;
 }>> {
   const diagnostics = readAndValidatePublicationDiagnostics(context.repositoryRoot, context.stagePath, diagnosticsIdentity(context));
-  const inventory = await validatePublicationFilesystem(context, context.stagePath);
+  const inventory = await validatePublicationFilesystem(context, context.stagePath, integrityAllowlist);
   return {inventory, diagnostics};
 }
 
@@ -1242,7 +1257,60 @@ async function validateSelectedPublicationAdapters(
   await selected.registry.validatePublication(selected.ids, publicationAdapterContext(context, publicationRoot));
 }
 
-async function validatePublicationFilesystem(context: CommandContext, root: string): Promise<StageInventory> {
+export function loadPublicationIntegrityAllowlist(
+  repositoryRoot: string,
+  injected?: readonly PublicationIntegrityAllowlistEntry[],
+): readonly PublicationIntegrityAllowlistEntry[] {
+  if (injected !== undefined) {
+    validateAllowlist(injected);
+    return [...injected];
+  }
+  const allowlistPath = resolveSecureRepositoryPath(
+    repositoryRoot,
+    PUBLICATION_INTEGRITY_ALLOWLIST_PATH,
+    'Publication integrity allowlist',
+    {allowMissing: true},
+  );
+  if (!securePathExists(repositoryRoot, allowlistPath, 'Publication integrity allowlist')) return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readSecureFile(repositoryRoot, allowlistPath, 'Publication integrity allowlist').toString('utf8'));
+  } catch (error) {
+    throw new Error(`Invalid JSON in ${PUBLICATION_INTEGRITY_ALLOWLIST_PATH}: ${error instanceof Error ? error.message : String(error)}`, {cause: error});
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error(`${PUBLICATION_INTEGRITY_ALLOWLIST_PATH} must be a JSON object`);
+  }
+  const document = parsed as {schemaVersion?: unknown; exceptions?: unknown};
+  if (document.schemaVersion !== 2) {
+    throw new Error(`${PUBLICATION_INTEGRITY_ALLOWLIST_PATH} schemaVersion must be 2`);
+  }
+  validateAllowlist(document.exceptions);
+  return [...(document.exceptions as PublicationIntegrityAllowlistEntry[])];
+}
+
+function publicationIntegrityAllowlistForScope(
+  context: CommandContext,
+  exceptions: readonly PublicationIntegrityAllowlistEntry[],
+): readonly PublicationIntegrityAllowlistEntry[] {
+  if (exceptions.length === 0) return [];
+  const ownedTargets = publicationDiagnosticsOwnedTargets({
+    site: context.request.site,
+    manual: context.request.manual,
+    stage: context.request.stage,
+    publication: context.publication as ManualPublication,
+    sourceChain: context.sourceChain,
+  });
+  return exceptions.filter(entry =>
+    ownedTargets.some(target => entry.path === target || entry.path.startsWith(`${target}/`)),
+  );
+}
+
+async function validatePublicationFilesystem(
+  context: CommandContext,
+  root: string,
+  integrityAllowlist?: readonly PublicationIntegrityAllowlistEntry[],
+): Promise<StageInventory> {
   const publication = context.publication as ManualPublication;
   const outputPath = resolveSecureRepositoryPath(root, publication.outputDir, 'Publication content artifact', {allowMissing: true});
   const sidebarPath = resolveSecureRepositoryPath(root, publication.sidebarPath, 'Publication sidebar artifact', {allowMissing: true});
@@ -1258,11 +1326,14 @@ async function validatePublicationFilesystem(context: CommandContext, root: stri
     }
   }
   const inventory = validateStageFilesystem(root);
+  const allExceptions = loadPublicationIntegrityAllowlist(context.repositoryRoot, integrityAllowlist);
+  const scopedAllowlist = publicationIntegrityAllowlistForScope(context, allExceptions);
   const integrity = await scanIntegrity(root, {
     repository: 'zdoc',
     contentRoots: [publication.outputDir],
     allowedRoutePrefixes: ['/docs', '/img', '/reference'],
     allowedExactRoutes: ['/'],
+    allowlist: scopedAllowlist,
   });
   const unreviewed = integrity.findings.filter((finding: {status: string}) => finding.status === 'unreviewed');
   if (unreviewed.length > 0) {
@@ -1276,6 +1347,7 @@ async function validatePublicationSnapshot(
   context: CommandContext,
   selected: SelectedPublicationAdapters,
   snapshot: AtomicValidationSnapshot,
+  integrityAllowlist?: readonly PublicationIntegrityAllowlistEntry[],
 ): Promise<void> {
   // One owned-target derivation with capture and manifest (the drift between those
   // sets was the deterministic stale-baseline failure of the first production node
@@ -1291,7 +1363,7 @@ async function validatePublicationSnapshot(
     || expectedOwnedPaths.some((target, index) => snapshot.ownedPaths[index] !== target)) {
     throw new Error('Atomic publication snapshot owned paths do not match the validated publication contract');
   }
-  await validatePublicationFilesystem(context, snapshot.publicationRoot);
+  await validatePublicationFilesystem(context, snapshot.publicationRoot, integrityAllowlist);
   await validateSelectedPublicationAdapters(context, selected, snapshot.publicationRoot);
 }
 
@@ -1520,6 +1592,7 @@ async function defaultPublish(
   context: CommandContext,
   selected: SelectedPublicationAdapters,
   replace: (options: AtomicReplaceOptions) => Promise<void> = atomicReplace,
+  integrityAllowlist?: readonly PublicationIntegrityAllowlistEntry[],
 ): Promise<void> {
   const staged = publicationStagePaths(context);
   if (!context.publicationDiagnostics) throw new Error('Validated publication diagnostics are missing');
@@ -1557,7 +1630,7 @@ async function defaultPublish(
       }] : []),
     ],
     removals: removalTargets,
-    validatePublication: snapshot => validatePublicationSnapshot(context, selected, snapshot),
+    validatePublication: snapshot => validatePublicationSnapshot(context, selected, snapshot, integrityAllowlist),
   });
 }
 
@@ -1612,13 +1685,13 @@ async function executeParsedDocsToolingCommand(
     if (publicationDiagnostics) {
       stagePreservedPublicationFiles(fetchContext, true);
       transformStagedMarkdown(fetchContext, selectedAdapters);
-      await validatePublicationStage(fetchContext);
+      await validatePublicationStage(fetchContext, dependencies.integrityAllowlist);
     }
     dependencies.write?.(`fetched ${request.manual}/${request.site} into ${request.stage}`);
     return fetchContext;
   }
 
-  const {inventory, diagnostics} = await validatePublicationStage(baseContext);
+  const {inventory, diagnostics} = await validatePublicationStage(baseContext, dependencies.integrityAllowlist);
   const validatedContext: CommandContext = {
     ...baseContext,
     inventory,
@@ -1628,7 +1701,7 @@ async function executeParsedDocsToolingCommand(
   await validateSelectedPublicationAdapters(validatedContext, selectedAdapters);
   if (request.command === 'publish') {
     if (dependencies.publish) await dependencies.publish(validatedContext);
-    else await defaultPublish(validatedContext, selectedAdapters, dependencies.atomicReplace);
+    else await defaultPublish(validatedContext, selectedAdapters, dependencies.atomicReplace, dependencies.integrityAllowlist);
   }
   dependencies.write?.(`${request.command === 'publish' ? 'published' : 'validated'} ${request.manual}/${request.site} from ${request.stage}`);
   return validatedContext;

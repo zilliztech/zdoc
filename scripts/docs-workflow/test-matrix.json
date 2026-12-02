@@ -907,19 +907,23 @@
     {
       "id": "docs-tooling-cli-dispatch",
       "paths": [
+        "config/publication-integrity-allowlist.json",
         "packages/docs-tooling/src/cli-main*",
         "packages/docs-tooling/src/cli.ts",
         "packages/docs-tooling/src/index.ts",
+        "packages/docs-tooling/src/validation/integrity.mjs",
+        "packages/docs-tooling/src/validation/integrity-parity.test.ts",
         "packages/docs-tooling/src/validation/validation.test.ts"
       ],
       "focusedTests": [
-        "pnpm vitest run packages/docs-tooling/src/cli-main.integration.test.ts packages/docs-tooling/src/validation/validation.test.ts"
+        "pnpm vitest run packages/docs-tooling/src/cli-main.integration.test.ts packages/docs-tooling/src/validation/validation.test.ts packages/docs-tooling/src/validation/integrity-parity.test.ts",
+        "node --test scripts/migration/integrity.test.mjs"
       ],
       "harnesses": [],
       "gates": [
         "pnpm test:workflow-policy"
       ],
-      "reason": "The docs-tooling CLI composes dispatch, secure staging, validation, and atomic publication; its integration and validation suites must stay green for any boundary change."
+      "reason": "The docs-tooling CLI composes dispatch, secure staging, publication integrity scanning (with its checked-in scoped allowlist), validation, and atomic publication; its integration, validation, and integrity-parity suites must stay green for any boundary change."
     },
     {
       "id": "external-link-watchdog-tooling",
