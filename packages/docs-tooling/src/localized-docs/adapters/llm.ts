@@ -11,12 +11,21 @@ export interface FakeDraftLlmOptions {
   modelName?: string
 }
 
+export const DEFAULT_LLM_TIMEOUT_MS = 300_000
+export const DEFAULT_MAX_UNITS_PER_BATCH = 10
+export const DEFAULT_MAX_RETRIES = 1
+
+const RETRYABLE_HTTP_STATUSES = new Set([408, 429, 500, 502, 503, 504])
+
 export interface OpenAiCompatibleProviderConfig {
   baseUrl: string
   apiKey: string
   model: string
   timeoutMs?: number
   maxTokens?: number
+  maxUnitsPerBatch?: number
+  maxRetries?: number
+  fetchImpl?: typeof fetch
 }
 
 function defaultFakeSynthesis(unit: DraftLlmUnitInput): string {
@@ -100,6 +109,30 @@ export class FakeDraftLlmProvider implements DraftLlmProvider {
   }
 }
 
+function parsePositiveInt(raw: string | undefined): number | undefined {
+  if (!raw) return undefined
+  const trimmed = raw.trim()
+  if (!/^[1-9][0-9]*$/.test(trimmed)) return undefined
+  const value = Number.parseInt(trimmed, 10)
+  return Number.isSafeInteger(value) && value > 0 ? value : undefined
+}
+
+export function extractJsonObjectText(raw: string): string {
+  const trimmed = raw.trim()
+  const fenced = /^```(?:json)?\s*\r?\n([\s\S]*?)\r?\n```\s*$/i.exec(trimmed)
+  if (fenced) return fenced[1].trim()
+  return trimmed
+}
+
+function isRetryableError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false
+  const err = error as { name?: string; message?: string; status?: number }
+  if (typeof err.status === 'number' && RETRYABLE_HTTP_STATUSES.has(err.status)) return true
+  if (err.name === 'AbortError' || err.name === 'TimeoutError') return true
+  const message = String(err.message ?? '')
+  return /timed?\s*out|aborted|fetch failed|econnreset|etimedout|eai_again|socket hang up/i.test(message)
+}
+
 export class OpenAiCompatibleDraftLlmProvider implements DraftLlmProvider {
   readonly name = 'openai'
   private readonly config: OpenAiCompatibleProviderConfig
@@ -108,9 +141,103 @@ export class OpenAiCompatibleDraftLlmProvider implements DraftLlmProvider {
     this.config = config
   }
 
-  async draft(request: DraftLlmRequest): Promise<DraftLlmResponse> {
+  private async requestBatch(
+    request: DraftLlmRequest,
+    units: readonly DraftLlmUnitInput[],
+    systemPrompt: string,
+  ): Promise<Record<string, string>> {
     const baseUrl = this.config.baseUrl.replace(/\/+$/, '')
-    const timeoutMs = this.config.timeoutMs ?? 60_000
+    const timeoutMs = this.config.timeoutMs ?? DEFAULT_LLM_TIMEOUT_MS
+    const maxRetries = this.config.maxRetries ?? DEFAULT_MAX_RETRIES
+    const fetchFn = this.config.fetchImpl ?? fetch
+
+    const userPrompt = JSON.stringify({
+      pageId: request.pageId,
+      manual: request.manual,
+      isInitialTranslation: request.isInitialTranslation,
+      units,
+    })
+
+    let lastError: unknown
+    for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+      try {
+        const response = await fetchFn(`${baseUrl}/chat/completions`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${this.config.apiKey}`,
+          },
+          body: JSON.stringify({
+            model: this.config.model,
+            temperature: 0,
+            ...(this.config.maxTokens !== undefined ? { max_tokens: this.config.maxTokens } : {}),
+            response_format: { type: 'json_object' },
+            messages: [
+              { role: 'system', content: systemPrompt },
+              { role: 'user', content: userPrompt },
+            ],
+          }),
+          signal: AbortSignal.timeout(timeoutMs),
+        })
+
+        if (!response.ok) {
+          const errText = await response.text().catch(() => '')
+          const httpError = new Error(
+            `OpenAI-compatible draft request failed (${response.status}): ${errText.slice(0, 300)}`,
+          ) as Error & { status?: number }
+          httpError.status = response.status
+          throw httpError
+        }
+
+        const payload = (await response.json()) as {
+          choices?: { finish_reason?: string; message?: { content?: string; reasoning_content?: string } }[]
+        }
+        const choice = payload.choices?.[0]
+        if (choice?.finish_reason === 'length') {
+          throw new Error('OpenAI-compatible draft response truncated (finish_reason=length)')
+        }
+        const rawContent = choice?.message?.content
+        if (typeof rawContent !== 'string' || !rawContent.trim()) {
+          throw new Error('OpenAI-compatible draft response missing message content')
+        }
+
+        const parsed = JSON.parse(extractJsonObjectText(rawContent)) as { proposals?: unknown }
+        if (
+          !parsed ||
+          typeof parsed.proposals !== 'object' ||
+          parsed.proposals === null ||
+          Array.isArray(parsed.proposals)
+        ) {
+          throw new Error('OpenAI-compatible draft response must contain a "proposals" object')
+        }
+
+        const proposals: Record<string, string> = {}
+        for (const [k, v] of Object.entries(parsed.proposals as Record<string, unknown>)) {
+          if (typeof v !== 'string') {
+            throw new Error(`OpenAI-compatible proposal for "${k}" must be a string`)
+          }
+          proposals[k] = v
+        }
+        return proposals
+      } catch (error) {
+        lastError = error
+        if (attempt >= maxRetries || !isRetryableError(error)) {
+          throw error
+        }
+      }
+    }
+    throw lastError instanceof Error ? lastError : new Error(String(lastError))
+  }
+
+  async draft(request: DraftLlmRequest): Promise<DraftLlmResponse> {
+    if (request.units.length === 0) {
+      return {
+        proposals: {},
+        providerName: this.name,
+        model: this.config.model,
+      }
+    }
+
     const systemPrompt = [
       'You are a bounded Chinese (zh-CN) technical documentation translator for Zilliz Cloud Guides.',
       'Rules:',
@@ -127,60 +254,16 @@ export class OpenAiCompatibleDraftLlmProvider implements DraftLlmProvider {
       .filter(Boolean)
       .join('\n')
 
-    const userPrompt = JSON.stringify({
-      pageId: request.pageId,
-      manual: request.manual,
-      isInitialTranslation: request.isInitialTranslation,
-      units: request.units,
-    })
-
-    const response = await fetch(`${baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${this.config.apiKey}`,
-      },
-      body: JSON.stringify({
-        model: this.config.model,
-        temperature: 0,
-        ...(this.config.maxTokens !== undefined ? { max_tokens: this.config.maxTokens } : {}),
-        response_format: { type: 'json_object' },
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt },
-        ],
-      }),
-      signal: AbortSignal.timeout(timeoutMs),
-    })
-
-    if (!response.ok) {
-      const errText = await response.text().catch(() => '')
-      throw new Error(`OpenAI-compatible draft request failed (${response.status}): ${errText.slice(0, 300)}`)
-    }
-
-    const payload = (await response.json()) as {
-      choices?: { message?: { content?: string } }[]
-    }
-    const content = payload.choices?.[0]?.message?.content
-    if (typeof content !== 'string' || !content.trim()) {
-      throw new Error('OpenAI-compatible draft response missing message content')
-    }
-
-    const parsed = JSON.parse(content) as { proposals?: unknown }
-    if (!parsed || typeof parsed.proposals !== 'object' || parsed.proposals === null || Array.isArray(parsed.proposals)) {
-      throw new Error('OpenAI-compatible draft response must contain a "proposals" object')
-    }
-
-    const proposals: Record<string, string> = {}
-    for (const [k, v] of Object.entries(parsed.proposals as Record<string, unknown>)) {
-      if (typeof v !== 'string') {
-        throw new Error(`OpenAI-compatible proposal for "${k}" must be a string`)
-      }
-      proposals[k] = v
+    const batchSize = Math.max(1, this.config.maxUnitsPerBatch ?? DEFAULT_MAX_UNITS_PER_BATCH)
+    const mergedProposals: Record<string, string> = {}
+    for (let offset = 0; offset < request.units.length; offset += batchSize) {
+      const batchUnits = request.units.slice(offset, offset + batchSize)
+      const batchProposals = await this.requestBatch(request, batchUnits, systemPrompt)
+      Object.assign(mergedProposals, batchProposals)
     }
 
     return {
-      proposals,
+      proposals: mergedProposals,
       providerName: this.name,
       model: this.config.model,
     }
@@ -205,7 +288,19 @@ export function createDraftLlmProvider(options: {
         'OpenAI-compatible draft provider requires ZDOC_DRAFT_LLM_BASE_URL, ZDOC_DRAFT_LLM_API_KEY, and ZDOC_DRAFT_LLM_MODEL',
       )
     }
-    return new OpenAiCompatibleDraftLlmProvider({ baseUrl, apiKey, model })
+    const timeoutMs =
+      parsePositiveInt(env.ZDOC_DRAFT_LLM_TIMEOUT_MS) ??
+      parsePositiveInt(env.TRANSLATION_AGENT_TIMEOUT_MS) ??
+      DEFAULT_LLM_TIMEOUT_MS
+    const maxUnitsPerBatch =
+      parsePositiveInt(env.ZDOC_DRAFT_LLM_BATCH_SIZE) ?? DEFAULT_MAX_UNITS_PER_BATCH
+    return new OpenAiCompatibleDraftLlmProvider({
+      baseUrl,
+      apiKey,
+      model,
+      timeoutMs,
+      maxUnitsPerBatch,
+    })
   }
   throw new Error(`Unsupported draft LLM provider "${options.provider}"; expected "fake" or "openai"`)
 }

@@ -976,32 +976,45 @@ export async function runSchedule(
         activePr.prBaseline != null &&
         prBaseEn != null
 
-      const draftResult = await executeDraftEngine({
-        pageId: page.pageId,
-        pageConfig: page.config,
-        curZh: usePrBranchCurZh
-          ? {
-              hasSourceMd: true,
-              sourceMdText: activePr!.prSourceMdText!,
-              hasBaselineJson: true,
-              baseline: activePr!.prBaseline!,
-              lifecycleState: 'ready',
-            }
-          : {
-              hasSourceMd: page.hasSourceMd,
-              sourceMdText: page.sourceMdText,
-              hasBaselineJson: page.hasBaselineJson,
-              baselineJsonText: page.baselineJsonText,
-              baseline: page.baseline,
-              lifecycleState: page.lifecycleState,
-            },
-        newEn: newEn!,
-        baseEn: usePrBranchCurZh ? prBaseEn : masterBaseEn,
-        llmProvider,
-        contractSupport,
-        reviewedPr: activePr?.number ?? page.baseline?.zh_reviewed.reviewed_pr ?? 1,
-        nowIso,
-      })
+      let draftResult: Awaited<ReturnType<typeof executeDraftEngine>>
+      try {
+        draftResult = await executeDraftEngine({
+          pageId: page.pageId,
+          pageConfig: page.config,
+          curZh: usePrBranchCurZh
+            ? {
+                hasSourceMd: true,
+                sourceMdText: activePr!.prSourceMdText!,
+                hasBaselineJson: true,
+                baseline: activePr!.prBaseline!,
+                lifecycleState: 'ready',
+              }
+            : {
+                hasSourceMd: page.hasSourceMd,
+                sourceMdText: page.sourceMdText,
+                hasBaselineJson: page.hasBaselineJson,
+                baselineJsonText: page.baselineJsonText,
+                baseline: page.baseline,
+                lifecycleState: page.lifecycleState,
+              },
+          newEn: newEn!,
+          baseEn: usePrBranchCurZh ? prBaseEn : masterBaseEn,
+          llmProvider,
+          contractSupport,
+          reviewedPr: activePr?.number ?? page.baseline?.zh_reviewed.reviewed_pr ?? 1,
+          nowIso,
+        })
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error)
+        summary.blocked.push({
+          pageId: page.pageId,
+          reason: 'llm-request-failed',
+          message,
+          ...(activePr ? { prNumber: activePr.number, prUrl: activePr.url } : {}),
+        })
+        write(`[${page.pageId}] llm-request-failed: ${message}\n`)
+        continue
+      }
 
       if (draftResult.status === 'skipped') {
         summary.skipped_pages.push({ pageId: page.pageId, reason: draftResult.reason })
