@@ -6,13 +6,27 @@ import {fileURLToPath, pathToFileURL} from 'node:url'
 
 const repositoryId = 660446555
 const fetchPath = '.github/workflows/fetch-docs.yml'
-const latestFetch = 'repos/zilliztech/zdoc/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=1'
+const recentFetches = 'repos/zilliztech/zdoc/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=20'
+const guidesJobName = /^(?:produce_guides_sources|produce_guides|render_guides_tables)(?:\s|$)/
 const summaryLimit = 64 * 1024 + 1
 const indexLimit = 16 * 1024 * 1024
 const pageResponseLimit = 128 * 1024 * 1024
 const oid = /^[a-f0-9]{40}$/
 const digest = /^[a-f0-9]{64}$/
 const pageId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
+export function isProvenNonGuidesFetchJobs(jobs, run) {
+  if (!Array.isArray(jobs) || !Number.isSafeInteger(run?.id) || run.id < 1 || run.run_attempt !== 1) return false
+  let skippedSources = false, skippedAssemble = false
+  for (const job of jobs) {
+    if (!job || typeof job !== 'object' || job.run_id !== run.id || job.run_attempt !== 1 || typeof job.name !== 'string') return false
+    if (!guidesJobName.test(job.name)) continue
+    if (job.status !== 'completed' || job.conclusion !== 'skipped') return false
+    if (job.name === 'produce_guides_sources') skippedSources = true
+    if (job.name === 'produce_guides') skippedAssemble = true
+  }
+  return skippedSources && skippedAssemble
+}
 
 export function previewBatchFetch(value) {
   const runs = value?.workflow_runs
@@ -131,13 +145,55 @@ export function collectionSummary(resultPath, exitCode) {
   return {...report, ...collectionCounts(JSON.parse(rawIndex), measurement)}
 }
 
+function ghGetJson(path) {
+  const raw = execFileSync('gh', ['api', '--hostname', 'github.com', '--method', 'GET', path],
+    {stdio: ['ignore', 'pipe', 'pipe'], timeout: 25000, maxBuffer: 2 * 1024 * 1024})
+  return JSON.parse(raw)
+}
+
+function isNonGuidesFetchRun(run) {
+  if (!Number.isSafeInteger(run?.id) || run.id < 1 || run.run_attempt !== 1 ||
+      run.repository?.id !== repositoryId || run.workflow_id !== 83360731 || run.path !== fetchPath) return false
+  try {
+    let total
+    const ids = new Set()
+    const jobs = []
+    for (let page = 1; page <= 20; page++) {
+      const data = ghGetJson(`repos/zilliztech/zdoc/actions/runs/${run.id}/attempts/1/jobs?per_page=100&page=${page}`)
+      if (!Number.isSafeInteger(data?.total_count) || data.total_count < 0 || data.total_count > 2000 ||
+          (total !== undefined && total !== data.total_count) || !Array.isArray(data.jobs) || data.jobs.length > 100) return false
+      total = data.total_count
+      for (const job of data.jobs) {
+        if (!Number.isSafeInteger(job?.id) || job.id < 1 || ids.has(job.id)) return false
+        ids.add(job.id)
+        jobs.push(job)
+      }
+      if (ids.size === total) return isProvenNonGuidesFetchJobs(jobs, run)
+      if (data.jobs.length < 100 || page === 20) return false
+    }
+    return false
+  } catch {
+    return false
+  }
+}
+
+export function selectPreviewBatchFetch(value, isNonGuides = () => false) {
+  const runs = value?.workflow_runs
+  if (!Array.isArray(runs) || !runs.length) return {status: 'held', reason: 'BATCH_FETCH_UNOBSERVED'}
+  for (const candidate of runs) {
+    const first = previewBatchFetch({workflow_runs: [candidate]})
+    if (first.status === 'check' && candidate?.event === 'schedule') return first
+    if (isNonGuides(candidate)) continue
+    return first
+  }
+  return {status: 'held', reason: 'BATCH_FETCH_UNAVAILABLE'}
+}
+
 function run(args) {
   if (args.length === 1 && args[0] === 'preview') {
     let preview
     try {
-      const raw = execFileSync('gh', ['api', '--hostname', 'github.com', '--method', 'GET', latestFetch],
-        {stdio: ['ignore', 'pipe', 'pipe'], timeout: 25000, maxBuffer: 256 * 1024})
-      preview = previewBatchFetch(JSON.parse(raw))
+      preview = selectPreviewBatchFetch(ghGetJson(recentFetches), isNonGuidesFetchRun)
     } catch {
       preview = {status: 'held', reason: 'BATCH_FETCH_UNOBSERVED'}
     }
