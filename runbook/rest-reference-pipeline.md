@@ -312,10 +312,12 @@ inventory in the same commit as the fragment edit (atomic adoption).
 
 The ceremony adds three steps the workflow does not have. The preflight
 checks the LOCAL base ref against `git ls-remote origin` and fails with the
-fetch-and-merge instruction when they diverge — the selector union computes
-changed paths against the local ref, and a stale `origin/master` once
-dragged master-side tests into the union producing failures unrelated to the
-branch (`--allow-stale-base` is the reviewed escape hatch; a concurrent
+fetch-and-merge instruction on either drift flavor — a stale ref
+(master-side tests get dragged into the union, producing failures unrelated
+to the branch) or a branch behind an already-fetched base (master landed
+commits after the branch was cut; the auto-computed delta would include
+master-side files; explicit-path runs skip this check)
+(`--allow-stale-base` is the reviewed escape hatch; a concurrent
 shared-docs grouped-gate run produces a warning, since overlapping runs
 flake). Fragment edits then run the integrated-spec generation smoke
 (`scripts/rest-upstream/smoke-integrated-spec.mjs`) — generation is the only
