@@ -54,7 +54,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_PAGE: ${{ inputs.page || '' }}
           INPUT_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
-          INPUT_PROVIDER: ${{ inputs.provider || vars.ZH_GUIDES_DRAFT_PROVIDER || 'fake' }}
+          INPUT_PROVIDER: ${{ inputs.provider || vars.ZH_GUIDES_DRAFT_PROVIDER || ((vars.ZDOC_DRAFT_LLM_BASE_URL || vars.TRANSLATION_AGENT_BASE_URL) && (vars.ZDOC_DRAFT_LLM_MODEL || vars.TRANSLATION_AGENT_MODEL) && 'openai') || 'fake' }}
         run: |
           set -euo pipefail
           if [[ -n "$INPUT_PAGE" ]]; then
@@ -123,9 +123,9 @@ jobs:
           DRY_RUN: ${{ steps.dispatch_inputs.outputs.dry_run }}
           DRAFT_PROVIDER: ${{ steps.dispatch_inputs.outputs.provider }}
           DEV_COMMIT: ${{ steps.dev_ref.outputs.sha }}
-          ZDOC_DRAFT_LLM_BASE_URL: ${{ vars.ZDOC_DRAFT_LLM_BASE_URL || '' }}
-          ZDOC_DRAFT_LLM_MODEL: ${{ vars.ZDOC_DRAFT_LLM_MODEL || '' }}
-          ZDOC_DRAFT_LLM_API_KEY: ${{ secrets.ZDOC_DRAFT_LLM_API_KEY || '' }}
+          ZDOC_DRAFT_LLM_BASE_URL: ${{ vars.ZDOC_DRAFT_LLM_BASE_URL || vars.TRANSLATION_AGENT_BASE_URL || '' }}
+          ZDOC_DRAFT_LLM_MODEL: ${{ vars.ZDOC_DRAFT_LLM_MODEL || vars.TRANSLATION_AGENT_MODEL || '' }}
+          ZDOC_DRAFT_LLM_API_KEY: ${{ secrets.ZDOC_DRAFT_LLM_API_KEY || secrets.TRANSLATION_AGENT_API_KEY || '' }}
         run: |
           set -euo pipefail
           out_dir="$RUNNER_TEMP/zh-guides-schedule"
