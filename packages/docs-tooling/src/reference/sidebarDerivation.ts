@@ -130,6 +130,14 @@ function englishSidebarPresent(repositoryRoot: string, name: ReferenceSidebarNam
   return existsSync(path.join(repositoryRoot, `generated/en/sidebars/${name}.sidebar.js`));
 }
 
+// Manual sidebars are dev-owned fetch products: a newly registered manual has no
+// canonical English sidebar until its first publish lands on dev, so derivation
+// skips it instead of failing the whole publication (same tolerance as the per-
+// group zh lane and the en site sidebar loader).
+function publishedReferenceSidebars(repositoryRoot: string, names: readonly ReferenceSidebarName[] = REFERENCE_SIDEBARS): readonly ReferenceSidebarName[] {
+  return names.filter(name => englishSidebarPresent(repositoryRoot, name));
+}
+
 function loadEnglishTemplate(repositoryRoot: string, name: ReferenceSidebarName): SidebarItem[] {
   const relativePath = `generated/en/sidebars/${name}.sidebar.js`;
   const templatePath = path.join(repositoryRoot, relativePath);
@@ -294,7 +302,7 @@ export function deriveZhCnReferenceSidebarEntries(
   excludedDocIds: ReadonlySet<string> = new Set<string>(),
 ): readonly (readonly [string, string])[] {
   const targetRoot = path.join(repositoryRoot, 'content/zh-CN/reference');
-  return REFERENCE_SIDEBARS.map(name => {
+  return publishedReferenceSidebars(repositoryRoot).map(name => {
     const template = loadEnglishTemplate(repositoryRoot, name);
     const derived = deriveReferenceSidebar({targetRoot, template, excludedDocIds});
     return [
@@ -316,7 +324,7 @@ export function deriveReferenceSidebarPublicationEntries(
   const englishEntries: Array<readonly [string, string]> = [];
   const chineseEntries: Array<readonly [string, string]> = [];
 
-  for (const name of REFERENCE_SIDEBARS) {
+  for (const name of publishedReferenceSidebars(repositoryRoot)) {
     const target = targets.get(name)!;
     const normalized = normalizeLandingDocument(loadEnglishTemplate(repositoryRoot, name), sourceDocuments, target.landingId);
     const derivedExcludedDocIds = name === 'restful' && restDocumentIdPrefix
@@ -341,8 +349,7 @@ export function deriveZhCnReferenceSidebarGroupEntries(
   const sourceDocuments = readMetadata(path.join(repositoryRoot, 'content/en/reference'));
   const targetRoot = path.join(repositoryRoot, 'content/zh-CN/reference');
 
-  return names
-    .filter(name => englishSidebarPresent(repositoryRoot, name))
+  return publishedReferenceSidebars(repositoryRoot, names)
     .map(name => {
       const target = targets.get(name)!;
       const normalized = normalizeLandingDocument(loadEnglishTemplate(repositoryRoot, name), sourceDocuments, target.landingId);

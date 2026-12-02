@@ -5,10 +5,37 @@ import path from 'node:path';
 
 import {afterEach, describe, expect, it} from 'vitest';
 
-import {deriveReferenceSidebar, deriveZhCnReferenceSidebarEntries} from './sidebarDerivation';
+import {manualRegistry} from '../manuals/registry';
+import {
+  deriveReferenceSidebar,
+  deriveReferenceSidebarPublicationEntries,
+  deriveZhCnReferenceSidebarEntries,
+} from './sidebarDerivation';
 
 const roots: string[] = [];
 const require = createRequire(import.meta.url);
+
+// Mirror sidebarDerivation's registry projection: every reference manual with a
+// presentation, ordered by the English nav order.
+function referenceSidebarNames(): string[] {
+  return manualRegistry
+    .filter(
+      (manual): manual is typeof manual & {presentation: NonNullable<typeof manual.presentation>} =>
+        manual.kind === 'reference' && manual.presentation !== undefined,
+    )
+    .slice()
+    .sort((left, right) => left.presentation.navOrder.en - right.presentation.navOrder.en)
+    .map(manual => manual.presentation.sidebar);
+}
+
+function seedSidebar(repositoryRoot: string, sidebar: string): void {
+  const id = `api/${sidebar}/${sidebar}/page`;
+  write(repositoryRoot, `content/zh-CN/reference/${id}.md`, `# ${sidebar} 中文\n`);
+  write(repositoryRoot, `generated/en/sidebars/${sidebar}.sidebar.js`, [
+    `module.exports = [{type: 'doc', id: '${id}', label: '${sidebar} English'}]`,
+    '',
+  ].join('\n'));
+}
 
 function fixture(): string {
   const root = mkdtempSync(path.join(tmpdir(), 'reference-sidebar-'));
@@ -123,27 +150,78 @@ describe('Chinese Reference sidebar derivation', () => {
     })).toEqual([{type: 'doc', id: 'api/python/python/Active', label: '活跃'}]);
   });
 
-  it('derives all seven site-owned modules from the published English templates', () => {
+  it('derives every site-owned module from the published English templates', () => {
     const repositoryRoot = fixture();
-    const manuals = ['python', 'java', 'node', 'go', 'cpp', 'cli', 'restful'];
-    for (const manual of manuals) {
-      const id = `api/${manual}/${manual}/page`;
-      write(repositoryRoot, `content/zh-CN/reference/${id}.md`, `# ${manual} 中文\n`);
-      write(repositoryRoot, `generated/en/sidebars/${manual}.sidebar.js`, [
-        `module.exports = [{type: 'doc', id: '${id}', label: '${manual} English'}]`,
-        '',
-      ].join('\n'));
+    const sidebars = referenceSidebarNames();
+    expect(sidebars.length).toBeGreaterThan(0);
+    for (const sidebar of sidebars) seedSidebar(repositoryRoot, sidebar);
+
+    const entries = deriveZhCnReferenceSidebarEntries(repositoryRoot);
+
+    expect(entries.map(([relativePath]) => relativePath)).toEqual(sidebars.map(
+      sidebar => `generated/zh-CN/sidebars/${sidebar}.sidebar.js`,
+    ));
+    for (const [relativePath, contents] of entries) {
+      const sidebar = path.basename(relativePath, '.sidebar.js');
+      expect(contents).toContain(`"label": "${sidebar} 中文"`);
+      expect(contents).toMatch(/^module\.exports = \[/u);
+    }
+  });
+
+  it('skips a manual whose canonical English sidebar has not been published yet', () => {
+    const repositoryRoot = fixture();
+    const sidebars = referenceSidebarNames();
+    const unpublished = sidebars[sidebars.length - 1];
+    for (const sidebar of sidebars) {
+      if (sidebar === unpublished) continue;
+      seedSidebar(repositoryRoot, sidebar);
     }
 
     const entries = deriveZhCnReferenceSidebarEntries(repositoryRoot);
 
-    expect(entries.map(([relativePath]) => relativePath)).toEqual(manuals.map(
-      manual => `generated/zh-CN/sidebars/${manual}.sidebar.js`,
+    const published = sidebars.filter(sidebar => sidebar !== unpublished);
+    expect(entries.map(([relativePath]) => relativePath)).toEqual(published.map(
+      sidebar => `generated/zh-CN/sidebars/${sidebar}.sidebar.js`,
     ));
+  });
+
+  it('omits a manual without a canonical sidebar from the publication entries', () => {
+    const repositoryRoot = fixture();
+    const sidebars = referenceSidebarNames();
+    const unpublished = sidebars[sidebars.length - 1];
+    write(repositoryRoot, 'config/reference-navigation.json', JSON.stringify({
+      targets: sidebars.map(sidebar => ({sidebar, landingPage: `api/${sidebar}/${sidebar}/${sidebar}.md`})),
+    }));
+    for (const sidebar of sidebars) {
+      // The landing document is registered and present on master the moment a
+      // manual is wired; only the generated sidebar is a later fetch product.
+      write(repositoryRoot, `content/en/reference/api/${sidebar}/${sidebar}/${sidebar}.md`, [
+        '---',
+        `sidebar_label: ${sidebar} overview`,
+        '---',
+        `# ${sidebar}`,
+        '',
+      ].join('\n'));
+      if (sidebar === unpublished) continue;
+      // The derived zh sidebar must resolve every template document, the
+      // prepended landing included, against the Chinese tree.
+      write(repositoryRoot, `content/zh-CN/reference/api/${sidebar}/${sidebar}/${sidebar}.md`, `# ${sidebar} 概览\n`);
+      seedSidebar(repositoryRoot, sidebar);
+    }
+
+    const entries = deriveReferenceSidebarPublicationEntries(repositoryRoot);
+
+    const published = sidebars.filter(sidebar => sidebar !== unpublished);
+    expect(entries.map(([relativePath]) => relativePath)).toEqual([
+      ...published.map(sidebar => `generated/en/sidebars/${sidebar}.sidebar.js`),
+      ...published.map(sidebar => `generated/zh-CN/sidebars/${sidebar}.sidebar.js`),
+    ]);
+    expect(entries.find(([relativePath]) => relativePath === `generated/en/sidebars/${unpublished}.sidebar.js`))
+      .toBeUndefined();
     for (const [relativePath, contents] of entries) {
-      const manual = path.basename(relativePath, '.sidebar.js');
-      expect(contents).toContain(`"label": "${manual} 中文"`);
-      expect(contents).toMatch(/^module\.exports = \[/u);
+      if (!relativePath.startsWith('generated/en/')) continue;
+      const sidebar = path.basename(relativePath, '.sidebar.js');
+      expect(contents).toContain(`api/${sidebar}/${sidebar}/${sidebar}`);
     }
   });
 });
