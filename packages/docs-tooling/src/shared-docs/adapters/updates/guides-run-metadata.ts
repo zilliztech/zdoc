@@ -27,6 +27,7 @@ export function sameBatchFetchRun(first: Row, second: Row) {
  * executed English Guides production (e.g. a group=rust/python/rest dispatch or a
  * failed/cancelled prepare). Fails closed on any missing/running/ambiguous state. */
 export function isProvenNonGuidesFetchJobs(jobs: Row[], run: Row) {
+  if (jobs.length === 0) return run.status === 'completed' && run.conclusion === 'cancelled'
   let skippedSources = false, skippedAssemble = false
   for (const job of jobs) {
     if (!job || typeof job !== 'object' || job.run_id !== run.id || job.run_attempt !== 1 || typeof job.name !== 'string') return false
