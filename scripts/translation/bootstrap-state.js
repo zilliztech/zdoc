@@ -96,6 +96,9 @@ function treeHasMarkdown(root, relativePath) {
 
 function expectedReferenceManual(sourcePath) {
   if (typeof sourcePath !== 'string') return undefined;
+  // Bootstrap state records English sources; referenceManualForPath also
+  // answers for zh-CN targets (the manifest needs both), so scope it here.
+  if (sourcePath !== 'content/en/guides/tutorials/home.md' && !sourcePath.startsWith('content/en/reference/')) return undefined;
   return referenceManualForPath(sourcePath);
 }
 

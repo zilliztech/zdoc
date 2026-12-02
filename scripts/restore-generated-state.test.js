@@ -125,7 +125,6 @@ test('source preserves the fixed restore path list exactly', () => {
 })
 
 test('restore list covers every REST derivation manifest consumed by build provenance', () => {
-  const {loadTypeScript} = require('./lib/load-typescript')
   const {restDerivationManifestTargets} = loadTypeScript('../../packages/docs-tooling/src/publication/diagnostics.ts')
   const publications = {
     en: {

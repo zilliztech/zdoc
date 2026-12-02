@@ -19,6 +19,11 @@ describe('reference ownership derivation', () => {
     expect(referenceManualForPath('content/en/guides/tutorials/home.md')).toBe('guides');
   });
 
+  it('also answers for Chinese reference targets (the manifest resolves ownership on both sites)', () => {
+    expect(referenceManualForPath('content/zh-CN/reference/api/python/python/python.md')).toBe('python');
+    expect(referenceManualForPath('content/zh-CN/reference/cli/cli/cli.md')).toBe('cli');
+  });
+
   it('returns undefined outside registered ownership', () => {
     expect(referenceManualForPath('content/en/reference/api/unknown/manual.md')).toBeUndefined();
     expect(referenceManualForPath('content/en/guides/tutorials/other.md')).toBeUndefined();

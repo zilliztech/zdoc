@@ -34,18 +34,19 @@ The sequence matters: tooling on master → fetch produces dev state → sync ca
 
 1. **Declare** the manual in `registry.ts` (sources, publications, presentation).
 2. **Regenerate derived tooling** and commit to `master`:
-   - `pnpm generate:reference-presentation` — writes `packages/site-config/src/sidebars/{en,zh-CN}/reference.ts` (how the manual's `<manual>Sidebar` key gets registered) and `packages/docs-ui/src/shared/navigation/referenceTargets.generated.ts`.
+   - `pnpm generate:reference-presentation` — writes `packages/site-config/src/sidebars/{en,zh-CN}/reference.ts` (how the manual's `<manual>Sidebar` key gets registered), `config/reference-navigation.json`, `packages/site-config/src/generated/referencePresentation.ts`, and `packages/docs-ui/src/shared/navigation/referenceTargets.generated.ts`.
    - `pnpm generate:reconciliation-policy` — writes `config/translation/reconciliation-policy.json`.
    - `pnpm generate:lark-config` — writes `config/lark-docs.config.ts`.
    - `pnpm generate:localization-input-inventory` — writes `deploy/contracts/localization-inputs.inventory.json`.
 3. **Landing page** (if `preservedFiles`): commit the file to `master` **and** add its path to `masterAuthoritativePaths`.
 4. **Static contracts** (all on `master`):
-   - If the manual has a generated English sidebar, add `generated/en/sidebars/<manual>.sidebar.js` to the fixed restore path list in `scripts/restore-generated-state.sh` (the test asserts that list against the registry-derived sidebars, so it fails closed if the script lags).
+   - If the manual has a generated English sidebar, add `generated/en/sidebars/<manual>.sidebar.js` to the fixed restore path list in `scripts/restore-generated-state.sh` (the registry-side parity test under `manuals/derive/` runs on every registry PR and fails when this list lags).
    - Add the manual to `deploy/contracts/path-filters.json`.
-   - Add the manual to the translation `GROUPS` in `scripts/translation/selection.js`.
+   - Create `sidebar-overrides/zh-CN/<sidebar>.json` on `master` (an empty `[]` seed is enough): the generated zh-CN `reference.ts` resolves it unconditionally, and the file must exist before that generated module lands.
+   - If the manual introduces a new navigation icon, add its mapping in `packages/docs-ui/src/en/navigation/navIcons.tsx`.
    - Add the manual to the dispatch lists in `.github/workflows/fetch-docs.yml`.
 
-   Everything else about a reference manual derives from `registry.ts`: content-group contracts, publish order, sidebar names, zh target roots, and English-reference ownership (`manuals/derive/referenceOwnership.ts` resolves the source path → manual mapping for the CLI, translation candidates, and the translation bootstrap state). There are no per-consumer manual lists to edit.
+   Everything else about a reference manual derives from `registry.ts`: content-group contracts, publish order, sidebar names, zh target roots, the translation selection groups, and reference ownership (`manuals/derive/referenceOwnership.ts` resolves the reference path → manual mapping for the CLI, translation candidates, and the translation bootstrap state, on both the en and zh-CN sites). There are no per-consumer manual lists to edit.
 5. **Seed `dev`** (one-time, see below).
 6. **Fetch** (publish) so `dev` gains the generated state.
 7. **Sync** (or let the master push trigger it) so the master tooling — including `reference.ts` — lands on `dev`.
