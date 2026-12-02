@@ -472,6 +472,31 @@ test('candidate workspace accepts regenerated English sidebars that differ from 
   })}));
 });
 
+test('candidate workspace hashes an untracked greenfield English sidebar while normal builds and non-sidebar files still fail closed', () => {
+  const root = fixture();
+  write(root, 'generated/en/sidebars/rust.sidebar.js', 'module.exports = [{type: "doc", id: "api/rust/rust/rust"}]\n');
+
+  // Normal (non-candidate) release builds must still reject untracked sidebars.
+  assert.throws(() => run(root), /Localization input must be tracked: generated\/en\/sidebars\/rust\.sidebar\.js/);
+
+  // Candidate builds (e.g., first Fetch of a newly registered manual) accept and attest the new sidebar,
+  // keeping candidateWorkspace.records scoped strictly to target-owned ja-JP files.
+  const {manifest} = run(root, {environment: candidateEnvironment({
+    ZDOC_PROVENANCE_CANDIDATE_TARGET: 'ja-JP',
+  })});
+  assert.ok(manifest.localizationInputs.records.some(record =>
+    record.path === 'generated/en/sidebars/rust.sidebar.js' && /^[0-9a-f]{64}$/u.test(record.sha256)));
+  assert.equal(manifest.localizationInputs.candidateWorkspace.records.some(record =>
+    record.path === 'generated/en/sidebars/rust.sidebar.js'), false);
+
+  // Arbitrary non-sidebar files under generated/en/sidebars are still rejected even in candidate mode.
+  write(root, 'generated/en/sidebars/scratch.txt', 'unexpected\n');
+  assert.throws(
+    () => run(root, {environment: candidateEnvironment({ZDOC_PROVENANCE_CANDIDATE_TARGET: 'ja-JP'})}),
+    /cannot accept dirty English release input: generated\/en\/sidebars\/scratch\.txt/i,
+  );
+});
+
 test('candidate workspace requires an exact target and two immutable Git identities', () => {
   const root = fixture();
   write(root, 'build/zh-CN/index.html', '<html>zh</html>');

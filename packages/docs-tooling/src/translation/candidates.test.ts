@@ -490,6 +490,26 @@ describe('translation candidates', () => {
     expect(buildTranslationCandidates(options(repositoryRoot)).candidates).toEqual([]);
   });
 
+  it('maps Rust SDK reference sources to the rust manual without ownership mismatch', () => {
+    const repositoryRoot = fixture();
+    const rustRoot = 'content/en/reference/api/rust/rust';
+    const sourcePath = `${rustRoot}/Client/Client-MilvusClientV2.md`;
+    const targetPath = 'content/zh-CN/reference/api/rust/rust/Client/Client-MilvusClientV2.md';
+    write(repositoryRoot, sourcePath, '# MilvusClientV2\n');
+    write(repositoryRoot, targetPath, '# MilvusClientV2\n');
+    writeJson(repositoryRoot, 'generated/zh-CN/manifests/reference-translations.json', {
+      schemaVersion: 1,
+      records: [referenceRecord({manual: 'rust', sourcePath, targetPath, sourceHash: sha256('# MilvusClientV2\n')})],
+    });
+    const result = buildTranslationCandidates(options(repositoryRoot, {
+      targetId: 'zh-CN-reference',
+      group: 'rust',
+      ownedSourcePaths: [rustRoot],
+      preservedSourcePaths: [`${rustRoot}/rust.md`],
+    }));
+    expect(result.candidates).toEqual([]);
+  });
+
   it('rejects non-NFC names and symlink ancestors while scanning source files', () => {
     const nfcRoot = fixture();
     write(nfcRoot, `${GUIDES_ROOT}/cafe\u0301.md`, '# decomposed\n');
