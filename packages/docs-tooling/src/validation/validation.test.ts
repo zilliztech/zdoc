@@ -7,8 +7,14 @@ import path from 'node:path';
 
 import {describe, expect, it, vi} from 'vitest';
 
-import {executeDocsToolingCommand, parseCliArgs, publicationStagePaths} from '../cli';
-import {resolveManualPublication} from '../manuals/registry';
+import {
+  executeDocsToolingCommand,
+  loadPublicationIntegrityAllowlist,
+  parseCliArgs,
+  PUBLICATION_INTEGRITY_ALLOWLIST_PATH,
+  publicationStagePaths,
+} from '../cli';
+import {manualRegistry, resolveManualPublication} from '../manuals/registry';
 import {atomicReplace as realAtomicReplace, ownedTreeCommit} from '../publication/atomicReplace';
 import {
   createPublicationDiagnostics,
@@ -1236,6 +1242,86 @@ describe('docs-tooling CLI boundary', () => {
     )).rejects.toThrow(/secret|credential|private key|token|traversal|integrity/i);
     expect(publish).not.toHaveBeenCalled();
     expect(existsSync(path.join(repositoryRoot, 'content/en/reference/api/python/python'))).toBe(false);
+  });
+
+  it('honors hash-pinned publication integrity allowlist entries scoped to the validated publication', async () => {
+    const repositoryRoot = temporaryRoot();
+    const output = path.join(repositoryRoot, 'tmp/docs-tooling/en/python/content/en/reference/api/python/python');
+    const relativePage = 'content/en/reference/api/python/python/note.md';
+    const contents = '[escape](../../../../../../../../.env)\n';
+    const digest = createHash('sha256').update(contents).digest('hex');
+    mkdirSync(output, {recursive: true});
+    writeFileSync(path.join(output, 'note.md'), contents);
+    mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/generated/en/sidebars'), {recursive: true});
+    writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/generated/en/sidebars/python.sidebar.js'), 'module.exports = []\n');
+    writeDiagnosticsFixture(repositoryRoot, 'python', 'en', 'tmp/docs-tooling/en/python');
+    mkdirSync(path.join(repositoryRoot, 'config'), {recursive: true});
+    writeFileSync(path.join(repositoryRoot, PUBLICATION_INTEGRITY_ALLOWLIST_PATH), `${JSON.stringify({
+      schemaVersion: 2,
+      exceptions: [
+        {
+          sourceRepository: 'zdoc',
+          rule: 'link.traversal',
+          path: relativePage,
+          expectedSha256: digest,
+          owner: 'docs-tooling',
+          reason: 'Reviewed synthetic traversal fixture for scoped publication allowlist test.',
+        },
+        {
+          sourceRepository: 'zdoc',
+          rule: 'link.traversal',
+          path: 'content/en/reference/api/rust/rust/other.md',
+          expectedSha256: 'a'.repeat(64),
+          owner: 'docs-tooling',
+          reason: 'Unrelated manual entry must not cause stale-exception failures when validating python.',
+        },
+      ],
+    }, null, 2)}\n`);
+
+    await executeDocsToolingCommand(
+      ['publish', '--manual', 'python', '--group', 'python', '--site', 'en', '--stage', 'tmp/docs-tooling/en/python'],
+      {repositoryRoot},
+    );
+    expect(readFileSync(path.join(repositoryRoot, relativePage), 'utf8')).toBe(contents);
+
+    // Changing the file invalidates the hash pin and fails closed with allowlist.stale-exception.
+    writeFileSync(path.join(output, 'note.md'), '# cleaned\n');
+    await expect(executeDocsToolingCommand(
+      ['validate', '--manual', 'python', '--group', 'python', '--site', 'en', '--stage', 'tmp/docs-tooling/en/python'],
+      {repositoryRoot},
+    )).rejects.toThrow(/allowlist\.stale-exception/i);
+  });
+
+  it('fails closed on a malformed checked-in publication integrity allowlist file', async () => {
+    const repositoryRoot = temporaryRoot();
+    const output = path.join(repositoryRoot, 'tmp/docs-tooling/en/python/content/en/reference/api/python/python');
+    mkdirSync(output, {recursive: true});
+    writeFileSync(path.join(output, 'page.md'), '# ok\n');
+    mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/generated/en/sidebars'), {recursive: true});
+    writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/generated/en/sidebars/python.sidebar.js'), 'module.exports = []\n');
+    writeDiagnosticsFixture(repositoryRoot, 'python', 'en', 'tmp/docs-tooling/en/python');
+    mkdirSync(path.join(repositoryRoot, 'config'), {recursive: true});
+    writeFileSync(path.join(repositoryRoot, PUBLICATION_INTEGRITY_ALLOWLIST_PATH), '{"schemaVersion": 1, "exceptions": []}\n');
+
+    await expect(executeDocsToolingCommand(
+      ['validate', '--manual', 'python', '--group', 'python', '--site', 'en', '--stage', 'tmp/docs-tooling/en/python'],
+      {repositoryRoot},
+    )).rejects.toThrow(/schemaVersion must be 2/i);
+  });
+
+  it('validates the checked-in publication integrity allowlist against registered publication targets', () => {
+    const repositoryRoot = path.resolve(__dirname, '../../../..');
+    const exceptions = loadPublicationIntegrityAllowlist(repositoryRoot);
+    const registeredTargets = manualRegistry.flatMap(manual =>
+      Object.entries(manual.publications).flatMap(([site, publication]) =>
+        publication ? publicationOwnedTargets(site as 'en' | 'zh-CN', publication) : [],
+      ),
+    );
+    for (const entry of exceptions) {
+      expect(
+        registeredTargets.some(target => entry.path === target || entry.path.startsWith(`${target}/`)),
+      ).toBe(true);
+    }
   });
 
   it('clears stale REST stages before generation and leaves failures unpublishable', async () => {
