@@ -7,6 +7,9 @@ const {
   validateSdkCliCompletenessReceipt,
   validateSdkCliDeletionEvidence,
 } = require('./sdkCliCompletenessReceipt')
+const {loadTypeScript} = require('../lib/load-typescript')
+
+const {sdkCliGroupIds} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
 
 const BASELINE = '1'.repeat(40)
 const CHECKPOINT = '2'.repeat(40)
@@ -65,4 +68,25 @@ test('validates SDK/CLI deletion evidence against the complete output inventory'
   assert.equal(validateSdkCliDeletionEvidence({receipt, sourcePath: deletedPath}), receipt)
   assert.throws(() => validateSdkCliDeletionEvidence({receipt, sourcePath: receipt.outputInventory[0].path}), /present in the complete output inventory/)
   assert.throws(() => validateSdkCliDeletionEvidence({receipt, sourcePath: deletedPath, sourceMissingAtCheckpoint: false}), /absent from the complete checkpoint/)
+})
+
+test('accepts every registry-derived SDK/CLI group (including rust) and rejects rest', () => {
+  const groups = sdkCliGroupIds()
+  assert.ok(groups.includes('rust'), 'sdkCliGroupIds must include rust')
+  assert.ok(!groups.includes('rest'), 'sdkCliGroupIds must exclude rest')
+  for (const group of groups) {
+    const receipt = createSdkCliCompletenessReceipt({
+      manifest: manifest({group}),
+      sourceBaselineSha: BASELINE,
+      sourceCheckpointSha: CHECKPOINT,
+    })
+    assert.equal(validateSdkCliCompletenessReceipt(receipt), receipt)
+    assert.equal(receipt.group, group)
+    assert.equal(receipt.manual, group)
+  }
+  assert.throws(() => createSdkCliCompletenessReceipt({
+    manifest: manifest({group: 'rest'}),
+    sourceBaselineSha: BASELINE,
+    sourceCheckpointSha: CHECKPOINT,
+  }), /target\/group is invalid/)
 })
