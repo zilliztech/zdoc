@@ -6,7 +6,7 @@ import path from 'node:path';
 import {describe, expect, it} from 'vitest';
 
 const cliMain = path.resolve(import.meta.dirname, '../cli-main.ts');
-const referenceSidebarNames = ['python', 'java', 'node', 'go', 'cpp', 'restful', 'cli'] as const;
+const referenceSidebarNames = ['python', 'java', 'node', 'go', 'cpp', 'rust', 'restful', 'cli'] as const;
 
 function navigationConfig(landingPage = 'api/python/landing.md') {
   return {
@@ -17,6 +17,7 @@ function navigationConfig(landingPage = 'api/python/landing.md') {
       {manual: 'node', sidebarKey: 'nodeSidebar', sidebar: 'node'},
       {manual: 'go', sidebarKey: 'goSidebar', sidebar: 'go'},
       {manual: 'cpp', sidebarKey: 'cppSidebar', sidebar: 'cpp'},
+      {manual: 'rust', sidebarKey: 'rustSidebar', sidebar: 'rust'},
       {manual: 'rest', sidebarKey: 'restfulSidebar', sidebar: 'restful'},
       {manual: 'cli', sidebarKey: 'cliSidebar', sidebar: 'cli'},
     ].map(target => ({
@@ -415,14 +416,25 @@ describe('Reference manifest executable security boundary', () => {
     expect(translations.records.find((record: {sourcePath: string}) => record.sourcePath.endsWith('/page.md'))?.status).toBe('retired');
   });
 
-  it('fails through the executable when an English Reference sidebar template is missing', () => {
+  it('skips a manual whose English sidebar template is missing instead of failing the executable', () => {
     const root = repository();
     rmSync(path.join(root, 'generated/en/sidebars/python.sidebar.js'));
 
     const result = generate(root);
 
+    expect(result.status, result.stderr || result.stdout).toBe(0);
+    expect(existsSync(path.join(root, 'generated/en/sidebars/python.sidebar.js'))).toBe(false);
+    expect(existsSync(path.join(root, 'generated/zh-CN/sidebars/python.sidebar.js'))).toBe(false);
+  });
+
+  it('fails through the executable when an English sidebar template exists but is broken', () => {
+    const root = repository();
+    writeFileSync(path.join(root, 'generated/en/sidebars/python.sidebar.js'), 'module.exports = []\n');
+
+    const result = generate(root);
+
     expect(result.status).not.toBe(0);
-    expect(result.stderr).toMatch(/cannot load English Reference sidebar template.*python\.sidebar\.js/i);
+    expect(result.stderr).toMatch(/must be a non-empty array.*python\.sidebar\.js/i);
   });
 
   it('rejects an ignored source file absent from the declared commit tree', () => {

@@ -1481,6 +1481,23 @@
       "reason": "The staged REST sidebar derivation keeps the English and Chinese generated inventories aligned except for operations deliberately excluded from Chinese through x-include-langs; the focused test pins that exception list."
     },
     {
+      "id": "reference-sidebar-derivation",
+      "paths": [
+        "packages/docs-tooling/src/reference/sidebarDerivation.ts",
+        "packages/docs-tooling/src/reference/sidebarDerivation.test.ts",
+        "packages/docs-tooling/src/manuals/registry.ts",
+        "config/reference-navigation.json"
+      ],
+      "focusedTests": [
+        "pnpm vitest run packages/docs-tooling/src/reference/sidebarDerivation.test.ts"
+      ],
+      "harnesses": [],
+      "gates": [
+        "git diff --check"
+      ],
+      "reason": "The full-lane Reference sidebar derivation (reference-manifest) reads every registered manual's canonical English sidebar. Manual sidebars are dev-owned fetch products, so registration changes (manuals/registry.ts) must re-run the derivation tests that pin the skip-when-unpublished tolerance; the 2026-12-02 sync failure was exactly this blind spot."
+    },
+    {
       "id": "release-channel-gating",
       "paths": [
         "packages/docs-ui/src/shared/utils/releaseChannel*",

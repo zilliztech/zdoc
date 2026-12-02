@@ -39,6 +39,7 @@ const sidebarTargets = [
   {manual: 'node', sidebarKey: 'nodeSidebar', sidebar: 'node'},
   {manual: 'go', sidebarKey: 'goSidebar', sidebar: 'go'},
   {manual: 'cpp', sidebarKey: 'cppSidebar', sidebar: 'cpp'},
+  {manual: 'rust', sidebarKey: 'rustSidebar', sidebar: 'rust'},
   {manual: 'rest', sidebarKey: 'restfulSidebar', sidebar: 'restful'},
   {manual: 'cli', sidebarKey: 'cliSidebar', sidebar: 'cli'},
 ] as const;
@@ -64,7 +65,7 @@ function writeReferenceNavigationConfig(
 function writeMinimalReferenceSidebarTemplates(repositoryRoot: string): void {
   const directory = path.join(repositoryRoot, 'generated/en/sidebars');
   mkdirSync(directory, {recursive: true});
-  for (const manual of ['python', 'java', 'node', 'go', 'cpp', 'restful', 'cli']) {
+  for (const manual of ['python', 'java', 'node', 'go', 'cpp', 'rust', 'restful', 'cli']) {
     writeFileSync(path.join(directory, `${manual}.sidebar.js`), 'module.exports = ["api/python/page"]\n');
   }
   writeReferenceNavigationConfig(repositoryRoot);
@@ -1434,21 +1435,35 @@ describe('Reference translation provenance', () => {
     expect(validateReferenceNavigation).toHaveBeenCalledWith(expect.objectContaining({repositoryRoot: roots.repositoryRoot, site: 'zh-CN'}));
   });
 
-  it('fails when an English Reference sidebar template is missing', async () => {
+  it('skips a registered manual without a canonical sidebar and still fails closed on a broken template', async () => {
     const roots = fixture();
     writeFileSync(path.join(roots.repositoryRoot, 'content/en/reference/api/python/page.md'), '# source\n');
     writeFileSync(path.join(roots.repositoryRoot, 'content/zh-CN/reference/api/python/page.md'), '# target\n');
     writeReferenceNavigationConfig(roots.repositoryRoot);
 
-    await expect(executeReferenceDocsToolingCommand([
-      'reference-manifest', '--source', roots.sourceRoot, '--target', roots.targetRoot, '--source-commit', 'HEAD', '--write',
-    ], {
+    const dependencies = {
       repositoryRoot: roots.repositoryRoot,
       resolveSourceCommit: () => 'a'.repeat(40),
       verifySourceRevision: () => undefined,
       manualForPath: () => 'python',
-      retirementRegistry: {schemaVersion: 2, retirements: []},
-    })).rejects.toThrow(/cannot load English Reference sidebar template.*python\.sidebar\.js/i);
+      retirementRegistry: {schemaVersion: 2 as const, retirements: []},
+    };
+
+    // A registered manual whose canonical English sidebar has not been published
+    // yet (dev-owned fetch product) is skipped, not fatal — this is the exact
+    // shape of the master-to-dev sync candidate right after a greenfield wiring.
+    await executeReferenceDocsToolingCommand([
+      'reference-manifest', '--source', roots.sourceRoot, '--target', roots.targetRoot, '--source-commit', 'HEAD', '--write',
+    ], dependencies);
+    expect(existsSync(path.join(roots.repositoryRoot, 'generated/en/sidebars/rust.sidebar.js'))).toBe(false);
+    expect(existsSync(path.join(roots.repositoryRoot, 'generated/zh-CN/sidebars/rust.sidebar.js'))).toBe(false);
+
+    // A template that exists but is broken still fails closed.
+    mkdirSync(path.join(roots.repositoryRoot, 'generated/en/sidebars'), {recursive: true});
+    writeFileSync(path.join(roots.repositoryRoot, 'generated/en/sidebars/python.sidebar.js'), 'module.exports = []\n');
+    await expect(executeReferenceDocsToolingCommand([
+      'reference-manifest', '--source', roots.sourceRoot, '--target', roots.targetRoot, '--source-commit', 'HEAD', '--write',
+    ], dependencies)).rejects.toThrow(/must be a non-empty array.*python\.sidebar\.js/i);
   });
 
   it('regenerates Chinese Reference sidebars when writing the translation manifest', async () => {
