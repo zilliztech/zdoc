@@ -7,20 +7,14 @@ const {spawnSync} = require('node:child_process')
 
 const {runPublicationStrategyTransaction} = require('./publication-transaction')
 const {validatePublicationResults, validatePublicationSelection} = require('./publication-contracts')
+const {loadTypeScript} = require('../lib/load-typescript')
+
+const {referenceSidebarsByGroup} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
 
 const SUCCESSFUL_STATUSES = new Set(['published', 'no_changes'])
 const TERMINAL_STATUSES = new Set(['producer_failed', 'candidate_rejected', 'published', 'no_changes', 'publish_failed'])
 const INVENTORY_PATH = 'deploy/contracts/localization-inputs.inventory.json'
-const SIDEBARS_BY_GROUP = Object.freeze({
-  python: Object.freeze(['python']),
-  java: Object.freeze(['java']),
-  node: Object.freeze(['node']),
-  go: Object.freeze(['go']),
-  cli: Object.freeze(['cli']),
-  cpp: Object.freeze(['cpp']),
-  rest: Object.freeze(['restful']),
-  'reference-landings': Object.freeze(['python', 'java', 'node', 'go', 'cli', 'cpp']),
-})
+const SIDEBARS_BY_GROUP = referenceSidebarsByGroup()
 
 function defaultRunCommand({cwd, executable, args, environment}) {
   const result = spawnSync(executable, args, {
@@ -141,7 +135,7 @@ function successfulReferenceGroups(selection, results) {
   const groups = []
   for (const unit of selection.units) {
     if (unit.target !== 'zh-CN-reference' || !SUCCESSFUL_STATUSES.has(resultsByUnit.get(unit.unitKey)?.status)) continue
-    if (!SIDEBARS_BY_GROUP[unit.group]) throw new Error(`Unsupported Chinese Reference reconciliation group: ${unit.group}`)
+    if (!Object.hasOwn(SIDEBARS_BY_GROUP, unit.group)) throw new Error(`Unsupported Chinese Reference reconciliation group: ${unit.group}`)
     if (!groups.includes(unit.group)) groups.push(unit.group)
   }
   return Object.freeze(groups)
