@@ -55,7 +55,10 @@ export const MANUAL_TABS_RULES: TabsRules = { schema_version: 1, group_id: 'shar
 const EMPTY_LINK_MAP = new Map<string, string>()
 const milvusParser = new MarkdownIt({ html: false })
 
-/** First level-1 heading and the first paragraph after it; manual pages have no front matter. */
+/** First level-1 heading and the first paragraph after it; manual pages have no front matter.
+ * The description lands in front matter as meta copy, where the link rewriter never runs, so
+ * inline links keep their label but lose the raw relative target — an unrewritten `../` path
+ * there both renders badly as meta text and fails the publication integrity traversal scan. */
 export function deriveHeadingMetadata(markdown: string): { title?: string; description?: string } {
   const lines = markdown.split(/\r?\n/)
   let title: string | undefined
@@ -76,7 +79,8 @@ export function deriveHeadingMetadata(markdown: string): { title?: string; descr
     if (/^#{1,6}\s/.test(line)) break
     paragraph.push(line.trim())
   }
-  return { title, description: paragraph.length ? paragraph.join(' ') : undefined }
+  const description = paragraph.length ? paragraph.join(' ').replace(/!?\[((?:[^\][\\]|\[[^\]]*\])+)\]\([^)\s]*(?:\s+["'][^"']*["'])?\)/gu, '$1') : undefined
+  return { title, description }
 }
 
 function mergedMetadata(manual: ManualConfig, logical: string, consumed: Set<string>): ManualMetadata | undefined {
@@ -178,7 +182,12 @@ export function expandManualPages(files: readonly string[] | { current: readonly
     const segments = logical.split('/')
     const stem = segments[segments.length - 1].slice(0, -3)
     const module = segments.length > 1 ? segments[0] : undefined
-    const pageId = module ? `${module}-${stem}` : stem
+    // The page ID names the defining module (the immediate parent, mirroring the node
+    // `<Module>-<Page>` precedent), while the publish directory keeps the top-level
+    // section: `Collections/Function/BoostRerank.md` publishes as
+    // `Collections/Function-BoostRerank`, one directory deep like every other manual.
+    const idModule = segments.length > 2 ? segments[segments.length - 2] : module
+    const pageId = idModule ? `${idModule}-${stem}` : stem
     return { pageId, publishPath: module ? `${module}/${pageId}` : pageId,
       basename: logical.slice(logical.lastIndexOf('/') + 1).toLowerCase() }
   }
