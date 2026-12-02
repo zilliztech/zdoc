@@ -21,6 +21,7 @@
     "react-dom": "^18.0.0"
   },
   "devDependencies": {
+    "@types/prismjs": "1.26.6",
     "@types/react": "^18.0.0",
     "@types/react-dom": "^18.0.0",
     "@vitejs/plugin-react": "^4.0.0",
@@ -32,6 +33,7 @@
   },
   "dependencies": {
     "lucide-react": "^0.577.0",
+    "prismjs": "^1.30.0",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1"
   }

@@ -1,5 +1,14 @@
 import React from 'react';
-import Markdown from 'react-markdown';
+import Markdown, {type Components} from 'react-markdown';
+import Prism from 'prismjs';
+import 'prismjs/components/prism-bash.min.js';
+import 'prismjs/components/prism-go.min.js';
+import 'prismjs/components/prism-java.min.js';
+import 'prismjs/components/prism-json.min.js';
+import 'prismjs/components/prism-python.min.js';
+import 'prismjs/components/prism-sql.min.js';
+import 'prismjs/components/prism-typescript.min.js';
+import 'prismjs/components/prism-yaml.min.js';
 import remarkGfm from 'remark-gfm';
 import type { GroundingCitation, Source } from '../types';
 import styles from './GroundedMarkdown.module.css';
@@ -30,7 +39,33 @@ function splitParagraphs(text: string): string[] {
   return parts;
 }
 
-const markdownComponents = {
+function renderTokens(tokens: Prism.TokenStream): React.ReactNode {
+  return (Array.isArray(tokens) ? tokens : [tokens]).map((token, index) => {
+    if (typeof token === 'string') return token;
+    const classes = ['token', token.type, ...(token.alias ? [token.alias].flat() : [])];
+    return (
+      <span key={index} className={classes.join(' ')}>
+        {renderTokens(token.content)}
+      </span>
+    );
+  });
+}
+
+const markdownComponents: Components = {
+  code: ({node: _node, className, children, ...props}) => {
+    const language = className?.match(/^language-([^\s]+)/)?.[1]?.toLowerCase();
+    const grammar = language && Object.prototype.hasOwnProperty.call(Prism.languages, language)
+      ? Prism.languages[language]
+      : undefined;
+    if (!grammar || typeof grammar !== 'object' || typeof children !== 'string') {
+      return <code {...props} className={className}>{children}</code>;
+    }
+    return (
+      <code {...props} className={`${className} prism-code`}>
+        {renderTokens(Prism.tokenize(children, grammar))}
+      </code>
+    );
+  },
   table: ({ children, ...props }: React.HTMLAttributes<HTMLTableElement>) => {
     const wrapped = React.Children.map(children, child => {
       if (React.isValidElement(child) && child.type === 'tr') {
