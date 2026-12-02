@@ -393,13 +393,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "clusterId",
-                      "dbName",
-                      "collectionName",
-                      "destDbName",
-                      "destCollectionName"
-                    ],
                     "description": "One of the accepted payload shapes for the merge request; each variant requires `clusterId`, `dbName`, `collectionName`, `destDbName` and `destCollectionName`.",
                     "x-i18n": {
                       "zh-CN": {
@@ -736,13 +729,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "clusterId",
-                      "dbName",
-                      "collectionName",
-                      "destDbName",
-                      "destCollectionName"
-                    ],
                     "description": "One of the accepted payload shapes for the merge request; each variant requires `clusterId`, `dbName`, `collectionName`, `destDbName` and `destCollectionName`.",
                     "x-i18n": {
                       "zh-CN": {
