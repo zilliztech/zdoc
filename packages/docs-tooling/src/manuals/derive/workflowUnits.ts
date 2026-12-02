@@ -123,6 +123,27 @@ export function referenceSidebars(): readonly string[] {
   return Object.freeze(referenceManuals().map((manual) => manual.presentation!.sidebar));
 }
 
+export type ReferenceSidebarTarget = Readonly<{
+  sidebar: string;
+  idPrefix: string;
+}>;
+
+export function referenceSidebarTargets(): readonly ReferenceSidebarTarget[] {
+  const referenceRoot = 'content/en/reference/';
+  return Object.freeze(
+    referenceManuals().map((manual) => {
+      const outputDir = manual.publications.en!.outputDir;
+      const idPrefix = outputDir.startsWith(referenceRoot)
+        ? outputDir.slice(referenceRoot.length)
+        : manual.presentation!.documentIdPrefix;
+      return Object.freeze({
+        sidebar: manual.presentation!.sidebar,
+        idPrefix,
+      });
+    }),
+  );
+}
+
 export function referenceLandingSidebars(): readonly string[] {
   return Object.freeze(
     referenceManuals()
