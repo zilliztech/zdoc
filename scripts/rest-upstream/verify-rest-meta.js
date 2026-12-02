@@ -104,14 +104,15 @@ const touchesDir = (changedPath, dir) => changedPath === dir || changedPath.star
 
 const commandLabel = (file, args) => [file, ...args].join(' ')
 
-// The selector union is computed against the LOCAL base ref. If that ref is
-// stale, the union silently swallows every test the commits that landed on
-// the remote since the last fetch would have selected — the run then fails
-// (or passes) against the wrong change set. The 12-02 #1583 round hit
-// exactly this: a stale origin/master pulled master-side tests into the
-// union and produced failures unrelated to the branch. Fail loudly and name
-// the fix; --allow-stale-base is the reviewed escape hatch.
-function preflightBase({args, spawnFn, gitFn, cwd, record}) {
+// The selector union is computed against the LOCAL base ref. Two drift
+// flavors poison the default changed-path delta, both seen live on 12-02:
+// a stale ref (master-side tests dragged into the union, failures unrelated
+// to the branch) and a branch behind an already-fetched base (same
+// pollution, opposite direction — master landed commits after the branch
+// was cut). Fail loudly and name the fix; --allow-stale-base is the
+// reviewed escape hatch. The branch-behind check applies only when paths
+// are auto-computed; explicit paths are the caller's own scope.
+function preflightBase({args, spawnFn, gitFn, cwd, record, explicitPaths}) {
   const remoteBranch = args.base.startsWith('origin/') ? args.base.slice('origin/'.length) : null
   if (!remoteBranch) {
     record('preflight', null, 'skipped', 'base is not remote-tracking; freshness not checked')
@@ -130,22 +131,25 @@ function preflightBase({args, spawnFn, gitFn, cwd, record}) {
     }
   }
   const warningNote = warnings.length > 0 ? ` — ${warnings.join('; ')}` : ''
-  if (!remote) {
-    if (args.allowStaleBase) {
-      record('preflight', label, 'pass', `remote unreachable — tolerated by --allow-stale-base${warningNote}`)
-      return true
-    }
-    record('preflight', label, 'fail', `could not read ${remoteBranch} from origin (offline?) — retry online or pass --allow-stale-base`)
-    return false
-  }
-  if (remote !== local) {
-    const detail = `local ${args.base} (${local.slice(0, 12)}) diverges from origin (${remote.slice(0, 12)}) — git fetch origin, then merge origin/${remoteBranch} into this branch${warningNote}`
+  const tolerate = detail => {
     if (args.allowStaleBase) {
       record('preflight', label, 'pass', `stale base tolerated by --allow-stale-base: ${detail}`)
       return true
     }
     record('preflight', label, 'fail', detail)
     return false
+  }
+  if (!remote) {
+    return tolerate(`could not read ${remoteBranch} from origin (offline?) — retry online or pass --allow-stale-base`)
+  }
+  if (remote !== local) {
+    return tolerate(`local ${args.base} (${local.slice(0, 12)}) diverges from origin (${remote.slice(0, 12)}) — git fetch origin, then merge origin/${remoteBranch} into this branch${warningNote}`)
+  }
+  if (!explicitPaths) {
+    const behind = gitFn(['rev-list', '--count', `HEAD..${args.base}`]).trim()
+    if (behind !== '0') {
+      return tolerate(`branch is ${behind} commit(s) behind ${args.base} — the auto-computed changed-path delta would include master-side changes; merge origin/${remoteBranch} into this branch${warningNote}`)
+    }
   }
   record('preflight', label, 'pass', `base fresh${warningNote}`)
   return true
@@ -167,7 +171,7 @@ async function runVerifyMeta({
   let paths = []
   const finish = ok => ({ok, base: args.base, changedPaths: paths, steps})
 
-  if (!preflightBase({args, spawnFn, gitFn, cwd, record})) return finish(false)
+  if (!preflightBase({args, spawnFn, gitFn, cwd, record, explicitPaths: args.paths.length > 0})) return finish(false)
 
   paths = changedPaths({base: args.base, explicit: args.paths, gitFn})
   if (paths.length === 0) {

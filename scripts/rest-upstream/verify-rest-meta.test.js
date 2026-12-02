@@ -28,12 +28,13 @@ function fakeSpawn(log, outcomes = {}) {
   }
 }
 
-function gitFake({tracked = [], untracked = [], inventoryDirty = '', localSha = REMOTE_SHA} = {}) {
+function gitFake({tracked = [], untracked = [], inventoryDirty = '', localSha = REMOTE_SHA, behindCount = '0'} = {}) {
   return args => {
     if (args[0] === 'diff' && args[1] === '--name-only') return tracked.join('\n')
     if (args[0] === 'ls-files') return untracked.join('\n')
     if (args[0] === 'status') return inventoryDirty
     if (args[0] === 'rev-parse') return `${localSha}\n`
+    if (args[0] === 'rev-list' && args[1] === '--count') return `${behindCount}\n`
     throw new Error(`unexpected git call: ${args.join(' ')}`)
   }
 }
@@ -113,6 +114,27 @@ test('preflightBase skips for a non-remote-tracking base', () => {
   assert.match(steps[0].detail, /not remote-tracking/)
 })
 
+test('preflightBase fails when the branch is behind the fetched base in default mode', () => {
+  const steps = []
+  const record = (name, command, status, detail) => steps.push({name, command, status, detail})
+  assert.equal(preflightForTest({record, behindCount: '2'}), false)
+  assert.equal(steps[0].status, 'fail')
+  assert.match(steps[0].detail, /branch is 2 commit\(s\) behind/)
+  assert.match(steps[0].detail, /master-side changes/)
+})
+
+test('preflightBase skips the behind check for explicit paths and tolerates it under the flag', () => {
+  const steps = []
+  const record = (name, command, status, detail) => steps.push({name, command, status, detail})
+  assert.equal(preflightForTest({record, behindCount: '2', explicitPaths: true}), true)
+  assert.match(steps[0].detail, /base fresh/)
+  const tolerated = []
+  const record2 = (name, command, status, detail) => tolerated.push({name, command, status, detail})
+  assert.equal(preflightForTest({record: record2, behindCount: '2', allowStaleBase: true}), true)
+  assert.equal(tolerated[0].status, 'pass')
+  assert.match(tolerated[0].detail, /tolerated by --allow-stale-base/)
+})
+
 test('preflightBase warns when a grouped-gate run is already active', () => {
   const steps = []
   const record = (name, command, status, detail) => steps.push({name, command, status, detail})
@@ -121,7 +143,7 @@ test('preflightBase warns when a grouped-gate run is already active', () => {
   assert.match(steps[0].detail, /grouped-gate run appears active/)
 })
 
-function preflightForTest({record, args = {base: 'origin/master', allowStaleBase: false, skipSmoke: true}, localSha, busy = '', allowStaleBase, skipSmoke}) {
+function preflightForTest({record, args = {base: 'origin/master', allowStaleBase: false, skipSmoke: true}, localSha, busy = '', allowStaleBase, skipSmoke, behindCount = '0', explicitPaths = false}) {
   const merged = {
     ...args,
     ...(allowStaleBase !== undefined ? {allowStaleBase} : {}),
@@ -133,7 +155,7 @@ function preflightForTest({record, args = {base: 'origin/master', allowStaleBase
     if (command === PS_CHECK) return {status: 0, stdout: busy}
     throw new Error(`unexpected spawn: ${command}`)
   }
-  return preflightBase({args: merged, spawnFn, gitFn: gitFake({localSha}), cwd: process.cwd(), record})
+  return preflightBase({args: merged, spawnFn, gitFn: gitFake({localSha, behindCount}), cwd: process.cwd(), record, explicitPaths})
 }
 
 test('a fragment edit runs the full ceremony: preflight, generator, format, smoke, audit, union, gates, whitespace', async () => {
