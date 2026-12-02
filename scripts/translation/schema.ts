@@ -1,5 +1,7 @@
+import type {RegisteredManualId} from '../../packages/docs-tooling/src/manuals/registry.ts';
+
 export type ReconciliationTarget = 'ja-JP' | 'zh-CN-reference';
-export type ReconciliationGroup = 'guides' | 'python' | 'java' | 'node' | 'go' | 'cli' | 'cpp' | 'rust' | 'rest' | 'reference-landings';
+export type ReconciliationGroup = RegisteredManualId | 'reference-landings';
 export type ReconciliationOperationKind = 'delete_target' | 'replace_path' | 'remove_navigation_only' | 'preserve_target';
 export type ReconciliationOperationReason = 'source_deleted' | 'source_replaced' | 'navigation_removed' | 'reviewed_exception';
 export type ReconciliationAuthorizationStatus = 'approved' | 'review_required' | 'rejected';

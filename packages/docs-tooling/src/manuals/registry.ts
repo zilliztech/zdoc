@@ -277,7 +277,7 @@ export function publicationPreservedPaths(publication: Readonly<{
   ]);
 }
 
-const definitions: ManualDefinition[] = [
+const definitions = [
   {
     id: 'cli',
     kind: 'reference',
@@ -585,7 +585,9 @@ const definitions: ManualDefinition[] = [
       requireSourceDifference: true,
     },
   },
-];
+] as const satisfies readonly DeepReadonly<ManualDefinition>[];
+
+export type RegisteredManualId = (typeof definitions)[number]['id'];
 
 export const manualRegistry = deepFreeze(validateManualRegistry(definitions));
 
