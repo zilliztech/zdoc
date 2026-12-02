@@ -240,6 +240,8 @@ it('skips proven non-Guides Fetch runs in selectBatchFetchRun and latestGuidesRu
   const rustFailed = {...baseRun, id: 11, event: 'workflow_dispatch', actor: {id: 7}, triggering_actor: {id: 7}, status: 'completed', conclusion: 'failure', updated_at: new Date(now + 120_000).toISOString()}
   const rustSucceeded = {...baseRun, id: 12, event: 'workflow_dispatch', actor: {id: 7}, triggering_actor: {id: 7}, status: 'completed', conclusion: 'success', updated_at: new Date(now + 180_000).toISOString()}
   const cancelledBeforeJobs = {...baseRun, id: 14, event: 'workflow_dispatch', actor: {id: 7}, triggering_actor: {id: 7}, status: 'completed', conclusion: 'cancelled', updated_at: new Date(now + 210_000).toISOString()}
+  const cancelledMidGuidesFetch = {...baseRun, id: 15, event: 'schedule', status: 'completed', conclusion: 'cancelled', updated_at: new Date(now + 220_000).toISOString()}
+  const cancelledAfterGuidesFetch = {...baseRun, id: 16, event: 'schedule', status: 'completed', conclusion: 'cancelled', updated_at: new Date(now + 230_000).toISOString()}
   const guidesFailed = {...baseRun, id: 13, event: 'workflow_dispatch', actor: {id: 7}, triggering_actor: {id: 7}, status: 'completed', conclusion: 'failure', updated_at: new Date(now + 240_000).toISOString()}
   const jobsByRun = new Map<number, any[]>([
     [11, [
@@ -259,6 +261,16 @@ it('skips proven non-Guides Fetch runs in selectBatchFetchRun and latestGuidesRu
       {id: 10, run_id: 13, run_attempt: 1, name: 'produce_guides_sources / fetch', status: 'completed', conclusion: 'success'},
       {id: 11, run_id: 13, run_attempt: 1, name: 'produce_guides / assemble', status: 'completed', conclusion: 'failure'},
     ]],
+    [15, [
+      {id: 12, run_id: 15, run_attempt: 1, name: 'prepare', status: 'completed', conclusion: 'success'},
+      {id: 13, run_id: 15, run_attempt: 1, name: 'produce_zh_guides_sources / fetch', status: 'completed', conclusion: 'failure'},
+      {id: 14, run_id: 15, run_attempt: 1, name: 'produce_guides_sources / fetch', status: 'completed', conclusion: 'cancelled'},
+    ]],
+    [16, [
+      {id: 15, run_id: 16, run_attempt: 1, name: 'prepare', status: 'completed', conclusion: 'success'},
+      {id: 16, run_id: 16, run_attempt: 1, name: 'produce_guides_sources / fetch', status: 'completed', conclusion: 'success'},
+      {id: 17, run_id: 16, run_attempt: 1, name: 'produce_guides / assemble', status: 'completed', conclusion: 'cancelled'},
+    ]],
   ])
   const mkApi = (runs: any[]) => ({
     zip: async () => new Uint8Array(),
@@ -275,10 +287,12 @@ it('skips proven non-Guides Fetch runs in selectBatchFetchRun and latestGuidesRu
       throw new Error('Unexpected path: ' + path)
     },
   })
-  // Both failed/succeeded non-Guides runs and zero-job cancelled runs are skipped to select the latest Guides Fetch.
-  expect((await selectBatchFetchRun(mkApi([cancelledBeforeJobs, rustFailed, rustSucceeded, guidesRun]))).id).toBe(10)
+  // Both failed/succeeded non-Guides runs and cancelled-before-Guides-completion runs are skipped to select the latest Guides Fetch.
+  expect((await selectBatchFetchRun(mkApi([cancelledMidGuidesFetch, cancelledBeforeJobs, rustFailed, rustSucceeded, guidesRun]))).id).toBe(10)
   expect((await selectBatchFetchRun(mkApi([rustSucceeded, guidesRun]))).id).toBe(10)
-  expect(await latestGuidesRun(mkApi([cancelledBeforeJobs, rustFailed, rustSucceeded, guidesRun]), guidesRun, now)).toBe(true)
+  expect(await latestGuidesRun(mkApi([cancelledMidGuidesFetch, cancelledBeforeJobs, rustFailed, rustSucceeded, guidesRun]), guidesRun, now)).toBe(true)
+  // A cancelled run after produce_guides_sources / fetch already succeeded still fails closed.
+  expect(await latestGuidesRun(mkApi([cancelledAfterGuidesFetch, guidesRun]), guidesRun, now)).toBe(false)
   // A queued/non-cancelled zero-job run still fails closed.
   expect(await latestGuidesRun(mkApi([{...cancelledBeforeJobs, status: 'queued', conclusion: null}, guidesRun]), guidesRun, now)).toBe(false)
   // A newer Guides-affecting failure still fails closed.

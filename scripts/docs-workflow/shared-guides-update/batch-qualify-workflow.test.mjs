@@ -52,6 +52,16 @@ test('preview skips proven non-Guides Fetch runs and fails closed on Guides-affe
     job(102, 'produce_guides', '', 'in_progress'),
   ], nonGuidesFailed), false)
   assert.equal(isProvenNonGuidesFetchJobs([], {...nonGuidesFailed, status: 'completed', conclusion: 'cancelled'}), true)
+  assert.equal(isProvenNonGuidesFetchJobs([
+    job(102, 'prepare', 'success'),
+    job(102, 'produce_zh_guides_sources / fetch', 'failure'),
+    job(102, 'produce_guides_sources / fetch', 'cancelled'),
+  ], {...nonGuidesFailed, status: 'completed', conclusion: 'cancelled'}), true)
+  assert.equal(isProvenNonGuidesFetchJobs([
+    job(102, 'prepare', 'success'),
+    job(102, 'produce_guides_sources / fetch', 'success'),
+    job(102, 'produce_guides / assemble', 'cancelled'),
+  ], {...nonGuidesFailed, status: 'completed', conclusion: 'cancelled'}), false)
   assert.equal(isProvenNonGuidesFetchJobs([], {...nonGuidesFailed, status: 'queued', conclusion: null}), false)
   assert.equal(isProvenNonGuidesFetchJobs([], {...nonGuidesFailed, status: 'completed', conclusion: 'failure'}), false)
   assert.equal(isProvenNonGuidesFetchJobs([
