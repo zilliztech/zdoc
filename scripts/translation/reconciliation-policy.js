@@ -15,6 +15,9 @@ const {
   validateSdkCliCompletenessReceipt,
   validateSdkCliDeletionEvidence,
 } = require('./sdkCliCompletenessReceipt')
+const {loadTypeScript} = require('../lib/load-typescript')
+
+const {sdkCliGroupIds} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
 
 const SHA = /^[0-9a-f]{40}$/u
 const DIGEST = /^sha256:[0-9a-f]{64}$/u
@@ -326,7 +329,7 @@ function evaluateReconciliationPolicy(options) {
           ? completenessReceipts.find(item => item?.receiptSha256 === digest)
           : completenessReceipts[digest]
         try {
-          const sdkCli = target === 'zh-CN-reference' && ['python', 'java', 'node', 'go', 'cli', 'cpp'].includes(group)
+          const sdkCli = target === 'zh-CN-reference' && sdkCliGroupIds().includes(group)
           const validated = sdkCli ? validateSdkCliCompletenessReceipt(receipt) : validateRestCompletenessReceipt(receipt)
           if (sdkCli) {
             validateSdkCliDeletionEvidence({
