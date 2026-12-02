@@ -1032,50 +1032,52 @@ body {
   background: var(--zd-sidebar-active-bg-sub) !important;
 }
 
-/* Leaf nav with no secondary pane (e.g. CLI → "Overview"): collapse the whole
-   sidebar column down to the first-level rail width, so there's no empty blank
-   column beside the rail (the doc content takes the freed space). Scoped tightly:
-   only matches a two-level sidebar that currently has NO secondary pane. */
-.theme-doc-sidebar-container:has([class*='twoLevelSidebar']):not(:has([class*='secondaryPane'])) {
-  /* hug the rail's natural (fit-content) width via max-content — fit-content
-     collapses to 0 here (its "available space" is 0 in the flex row); max-content
-     uses the intrinsic rail width. flex:0 0 so the doc content takes the rest. */
-  flex: 0 0 auto !important;
-  width: -moz-max-content !important;
-  width: max-content !important;
-  min-width: 0 !important;
-  overflow: visible !important;
-  border-right: 1px solid var(--zd-surface-border-subtle) !important;
-}
-.theme-doc-sidebar-container:has([class*='twoLevelSidebar']):not(:has([class*='secondaryPane'])) [class*='sidebarViewport'],
-.theme-doc-sidebar-container:has([class*='twoLevelSidebar']):not(:has([class*='secondaryPane'])) [class*='twoLevelSidebar'],
-.theme-doc-sidebar-container:has([class*='twoLevelSidebar']):not(:has([class*='secondaryPane'])) [class*='twoLevelBody'] {
-  width: -moz-max-content !important;
-  width: max-content !important;
-  min-width: 0 !important;
-  /* overflow:auto/scroll zeroes an element's intrinsic width for the parent —
-     make this leaf chain non-scrolling so max-content can hug the rail */
-  overflow: visible !important;
-}
-/* the viewport is position:fixed (out of flow), so the container can't size to
-   it → make it in-flow here so the container hugs the rail (the short leaf rail
-   doesn't need the sticky/scroll viewport). */
-.theme-doc-sidebar-container:has([class*='twoLevelSidebar']):not(:has([class*='secondaryPane'])) [class*='sidebarViewport'] {
-  position: static !important;
-  height: auto !important;
-  /* No border here — the container (below) owns the single divider. viewport +
-     rail + container all hug max-content, so their right edges coincide; three
-     1px borders stacked read as one THICK line. Keep only the container's. */
-  border-right: none !important;
-}
-/* rail keeps its natural .primaryRail width (fit-content, max 12rem) so its items
-   + hover/selected highlight match the other sections and Cloud Guides — NOT
-   stretched to fill, which made "Overview" wider than the rest. Drop its scroll
-   (the sticky sidebar scrolls with the page) so its width propagates upward. */
-.theme-doc-sidebar-container:has([class*='twoLevelSidebar']):not(:has([class*='secondaryPane'])) nav[class*='primaryRail'] {
-  overflow: visible !important;
-  /* No border here either — only the container draws the single thin divider. */
-  border-right: none !important;
+@media (min-width: 1512px) {
+  /* Leaf nav with no secondary pane (e.g. CLI → "Overview"): collapse the whole
+     sidebar column down to the first-level rail width, so there's no empty blank
+     column beside the rail (the doc content takes the freed space). Scoped tightly:
+     only matches a two-level sidebar that currently has NO secondary pane. */
+  body:not(.docs-nav-compact) .theme-doc-sidebar-container:has([class*='twoLevelSidebar']):not(:has([class*='twoLevelSidebar'] [class*='secondaryPane'])) {
+    /* hug the rail's natural (fit-content) width via max-content — fit-content
+       collapses to 0 here (its "available space" is 0 in the flex row); max-content
+       uses the intrinsic rail width. flex:0 0 so the doc content takes the rest. */
+    flex: 0 0 auto !important;
+    width: -moz-max-content !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    border-right: 1px solid var(--zd-surface-border-subtle) !important;
+  }
+  body:not(.docs-nav-compact) .theme-doc-sidebar-container:has([class*='twoLevelSidebar']):not(:has([class*='twoLevelSidebar'] [class*='secondaryPane'])) [class*='sidebarViewport'],
+  body:not(.docs-nav-compact) .theme-doc-sidebar-container:has([class*='twoLevelSidebar']):not(:has([class*='twoLevelSidebar'] [class*='secondaryPane'])) [class*='twoLevelSidebar'],
+  body:not(.docs-nav-compact) .theme-doc-sidebar-container:has([class*='twoLevelSidebar']):not(:has([class*='twoLevelSidebar'] [class*='secondaryPane'])) [class*='twoLevelBody'] {
+    width: -moz-max-content !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    /* overflow:auto/scroll zeroes an element's intrinsic width for the parent —
+       make this leaf chain non-scrolling so max-content can hug the rail */
+    overflow: visible !important;
+  }
+  /* the viewport is position:fixed (out of flow), so the container can't size to
+     it → make it in-flow here so the container hugs the rail (the short leaf rail
+     doesn't need the sticky/scroll viewport). */
+  body:not(.docs-nav-compact) .theme-doc-sidebar-container:has([class*='twoLevelSidebar']):not(:has([class*='twoLevelSidebar'] [class*='secondaryPane'])) [class*='sidebarViewport'] {
+    position: static !important;
+    height: auto !important;
+    /* No border here — the container (below) owns the single divider. viewport +
+       rail + container all hug max-content, so their right edges coincide; three
+       1px borders stacked read as one THICK line. Keep only the container's. */
+    border-right: none !important;
+  }
+  /* rail keeps its natural .primaryRail width (fit-content, max 12rem) so its items
+     + hover/selected highlight match the other sections and Cloud Guides — NOT
+     stretched to fill, which made "Overview" wider than the rest. Drop its scroll
+     (the sticky sidebar scrolls with the page) so its width propagates upward. */
+  body:not(.docs-nav-compact) .theme-doc-sidebar-container:has([class*='twoLevelSidebar']):not(:has([class*='twoLevelSidebar'] [class*='secondaryPane'])) nav[class*='primaryRail'] {
+    overflow: visible !important;
+    /* No border here either — only the container draws the single thin divider. */
+    border-right: none !important;
+  }
 }
 
 /* Remove the 56px top padding Docusaurus adds to the sidebar div for sticky
@@ -1990,9 +1992,7 @@ pre {
    hit the 380px two-column rail and lose ~164px of reading width vs. the merged
    nav. 1440 would not be enough — it misses the 13.6" Air. The two-column rail
    starts at 1512 (14" MBP default) and up, so 14"+ is unaffected.
-   Keep in sync with SIDEBAR_MERGE_MAX in
-   packages/docs-ui/src/en/theme/DocSidebar/index.tsx and the floating-input band
-   in packages/docs-ui/src/shared/theme/DocRoot/Layout/styles.module.css. ── */
+   Keep in sync with the topbar, sidebar, and floating-input media queries. ── */
 @media (min-width: 768px) and (max-width: 1511px) {
   .theme-doc-sidebar-container {
     --doc-sidebar-width: calc(13.5rem + 10px);
