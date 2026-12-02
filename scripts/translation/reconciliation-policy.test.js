@@ -16,6 +16,9 @@ const {
 const {createRestCompletenessReceipt} = require('../../packages/docs-tooling/src/reference/rest/restCompletenessReceipt')
 const {sha256Digest} = require('../../packages/docs-tooling/src/reference/rest/fragmentCollection')
 const {createSdkCliCompletenessReceipt} = require('./sdkCliCompletenessReceipt')
+const {loadTypeScript} = require('../lib/load-typescript')
+
+const {sdkCliGroupIds} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
 
 const IDENTITIES = Object.freeze({
   toolingSha: '1'.repeat(40),
@@ -120,7 +123,7 @@ test('loads the exact initial automatic and review-required policy', () => {
   assert.equal(policy.targets['ja-JP'].rest.requiresCompletenessEvidence, true)
   assert.equal(policy.targets['zh-CN-reference'].rest.mode, 'review_required')
   assert.equal(policy.targets['zh-CN-reference'].rest.requiresCompletenessEvidence, true)
-  for (const group of ['python', 'java', 'node', 'go', 'cli', 'cpp']) {
+  for (const group of sdkCliGroupIds()) {
     assert.equal(policy.targets['zh-CN-reference'][group].mode, 'automatic')
     assert.equal(policy.targets['zh-CN-reference'][group].requiresCompletenessEvidence, false)
     assert.deepEqual(policy.targets['zh-CN-reference'][group].automaticKinds, ['delete_target', 'remove_navigation_only', 'replace_path'])
