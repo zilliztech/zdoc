@@ -131,6 +131,15 @@ export function referenceLandingSidebars(): readonly string[] {
   );
 }
 
+export function referenceSidebarsByGroup(): Readonly<Record<string, readonly string[]>> {
+  const map: Record<string, readonly string[]> = {};
+  for (const manual of referenceManuals()) {
+    map[manual.id] = Object.freeze([manual.presentation!.sidebar]);
+  }
+  map['reference-landings'] = referenceLandingSidebars();
+  return Object.freeze(map);
+}
+
 // Stable translation unit order matching the committed Translation
 // publication selection. REST units are intentionally absent for both
 // ja-JP and zh-CN-reference (the REST reference is spec-generated).

@@ -40,6 +40,7 @@ function manualForSource(sourcePath) {
   if (relative.startsWith('api/nodejs/')) return 'node'
   if (relative.startsWith('api/go/')) return 'go'
   if (relative.startsWith('api/cpp/')) return 'cpp'
+  if (relative.startsWith('api/rust/')) return 'rust'
   if (relative.startsWith('cli/')) return 'cli'
   if (relative.startsWith('api/restful/')) return 'rest'
   throw new Error(`Japanese source has no canonical manual owner: ${sourcePath}`)

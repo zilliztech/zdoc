@@ -12,6 +12,8 @@ const {
   reviewActionsFor,
   selectEffectiveTranslationJobs,
 } = require('./translation-progress-state')
+const {loadTypeScript} = require('../lib/load-typescript')
+const {sdkGroupIds} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
 
 function fixture(name) {
   return JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'translation-progress', name), 'utf8'))
@@ -23,9 +25,11 @@ const selectedUnits = [
   {target: 'zh-CN-reference', group: 'python'},
 ]
 
-const sdkGroups = ['python', 'java', 'node', 'go', 'cli', 'cpp', 'rest', 'reference-landings']
+const sdkGroups = [...sdkGroupIds(), 'reference-landings']
 
 test('parses bounded job names observed in child workflow runs', () => {
+  assert.deepEqual(parseSdkTranslationJob({name: 'translate:zh-CN-reference/rust / translate'}), {target: 'zh-CN-reference', group: 'rust'})
+  assert.deepEqual(parseSdkTranslationJob({name: 'translate:ja-JP/rust / translate'}), {target: 'ja-JP', group: 'rust'})
   assert.deepEqual(parseSdkTranslationJob({name: 'translate_sdk (ja-JP, python, python, e1d9a70506356cd8d985d557734ee0ae4bd1c269, 1) / translate'}), {target: 'ja-JP', group: 'python'})
   assert.deepEqual(parseGuidesBatchJob({name: 'translate_guides_batches (10, 11) / translate'}), {batchIndex: 10, batchNumber: 11})
   assert.equal(parseSdkTranslationJob({name: 'translate_sdk (ja-JP, python) / translate'}), null)
@@ -64,15 +68,16 @@ test('parses live truncated SDK matrix names and counts completed SDK translatio
     ...sdkGroups.filter(group => group !== 'rest').map(group => ({target: 'zh-CN-reference', group})),
   ]
   const state = deriveTranslationProgressState({selectedUnits: units, publishEnabled: false, jobs: [{name: 'prepare', status: 'completed', conclusion: 'success'}, ...jobs]})
-  // The fixture is a real historical run that predates the cpp manual: cpp is selected
-  // (it is in the SDK group list) but has no completed job, so each target stays running.
-  // ja-JP/rest is spec-generated, not translated, so only the six translated SDK groups
-  // are selected for ja-JP.
+  // The fixture is a real historical run that predates cpp and rust: newer manuals are
+  // selected (they are in the registry-derived SDK group list) but have no completed job,
+  // so each target stays running. ja-JP/rest is spec-generated, not translated.
+  const jaTotal = sdkGroups.filter(group => group !== 'reference-landings' && group !== 'rest').length
+  const zhTotal = sdkGroups.filter(group => group !== 'rest').length
   assert.deepEqual(state.targets.map(target => target.translate), [
-    {done: 5, total: 6, status: 'running', detail: null},
-    {done: 6, total: 7, status: 'running', detail: null},
+    {done: 5, total: jaTotal, status: 'running', detail: null},
+    {done: 6, total: zhTotal, status: 'running', detail: null},
   ])
-  assert.deepEqual(state.phases.find(phase => phase.key === 'translate'), {key: 'translate', label: 'Translate', done: 11, total: 13, status: 'running', detail: null})
+  assert.deepEqual(state.phases.find(phase => phase.key === 'translate'), {key: 'translate', label: 'Translate', done: 11, total: jaTotal + zhTotal, status: 'running', detail: null})
 })
 
 test('derives the approved Translation card categories from selected handoff units', () => {
