@@ -265,7 +265,7 @@ async function inventoryFixture(scenario: string) {
   const consumesFragment = scenario === 'fragment' || scenario === 'next-required-fragment'
   let old = await source.change(sourcePath, consumesFragment ? '{{fragments/shared.md}}' : 'hello\n')
   const unrelated = await source.change('unmapped', 'unrelated')
-  let t: string, topic = '', syncCommit = '', firstRestore = '', syncedBase = '', postLock = ''
+  let t: string, topic = '', syncCommit = '', firstRestore = '', syncedBase = '', postLock = '', mergeCommit = ''
   if (sync) {
     source.git('checkout', '-b', 'topic'); await source.change(prPath, 'topic edit')
     source.git('checkout', 'main'); syncedBase = await source.change(sourcePath, 'base version')
@@ -299,7 +299,10 @@ async function inventoryFixture(scenario: string) {
     }
     source.git('checkout', 'main')
     source.git('merge', '--no-ff', 'topic', '-m', 'Join the already pinned feature branch')
-    t = source.git('rev-parse', 'HEAD')
+    mergeCommit = t = source.git('rev-parse', 'HEAD')
+    if (scenario === 'pr-path-at-lock-post-merge') {
+      t = await source.change(sourcePath, 'later post-merge PR bytes')
+    }
   } else if (lockSideCopy) {
     source.git('checkout', '-b', 'topic'); old = topic = await source.change(prPath, 'ordinary PR change')
     source.git('checkout', 'main'); syncedBase = await source.change(sourcePath, 'ordinary first-parent origin')
@@ -378,26 +381,36 @@ next: ${next}
     const branch = path.split('/heads/')[1]
     const pr = { number: sync ? 3707 : 5, id: 55, state: 'closed', merged_at: '2026-01-01T00:00:00Z', merged: true,
       base: { repo, ref: 'v3.0.x', sha: restore || atLock ? unrelated : syncedBase || old }, head: { repo: null, sha: topic || 'f'.repeat(40) },
-      merge_commit_sha: t, commits: restore ? 2 : 1, changed_files: scenario === '3707-later-edit' || atLock ? 2 : 1 }
+      merge_commit_sha: atLock ? mergeCommit : t, commits: restore ? 2 : 1, changed_files: scenario === '3707-later-edit' || atLock ? 2 : 1 }
+    const postMergePr = { number: 6, id: 66, state: 'closed', merged_at: '2026-01-02T00:00:00Z', merged: true,
+      base: { repo, ref: 'v3.0.x', sha: mergeCommit || old }, head: { repo: null, sha: t },
+      merge_commit_sha: t, commits: 1, changed_files: 1 }
     let data: unknown
     if (branch) data = { ref: 'refs/heads/' + branch, object: { type: 'commit', sha: branch === 'master' ? m : branch === 'dev'
       ? scenario === 'missing-dev' ? 'd'.repeat(40) : d : scenario === 'ref-moved' && rounds > 1 ? unrelated : t } }
     else if (path.includes('/commits/')) {
       if (scenario === 'api-failed' && path.includes(t)) return { status: 500, headers: {}, body: Buffer.from('private-token') }
-      data = scenario === 'merged' && path.includes(t) || lockSideCopy && (path.includes(t) || path.includes(topic)) ||
-        atLock && (path.includes(t) || path.includes(topic) || path.includes(postLock)) || sync && (path.includes(syncCommit) || path.includes(topic) || path.includes(t)) ||
+      if (scenario === 'pr-path-at-lock-post-merge' && path.includes(t)) data = [postMergePr]
+      else data = scenario === 'merged' && path.includes(t) || lockSideCopy && (path.includes(t) || path.includes(topic)) ||
+        atLock && (path.includes(mergeCommit) || path.includes(topic) || path.includes(postLock)) || sync && (path.includes(syncCommit) || path.includes(topic) || path.includes(t)) ||
         restore && (path.includes(firstRestore) || path.includes(topic) || path.includes(t)) ? [pr] : []
-    } else if (path.endsWith('/pulls/' + pr.number)) data = pr
+    } else if (path.endsWith('/pulls/' + postMergePr.number)) data = postMergePr
+    else if (path.endsWith('/pulls/' + pr.number)) data = pr
     else if (path.includes('/files?')) {
-      const filenames = atLock ? [sourcePath, 'site/en/owned.md'] : scenario === '3707-later-edit' ? [prPath, sourcePath] : [prPath]
-      data = filenames.map(filename => ({ filename, sha: source.git('rev-parse', t + ':' + filename), status: atLock && filename !== sourcePath ? 'added' : 'modified' }))
+      if (path.includes('/pulls/' + postMergePr.number + '/files?')) {
+        data = [{ filename: sourcePath, sha: source.git('rev-parse', t + ':' + sourcePath), status: 'modified' }]
+      } else {
+        const refCommit = atLock ? mergeCommit : t
+        const filenames = atLock ? [sourcePath, 'site/en/owned.md'] : scenario === '3707-later-edit' ? [prPath, sourcePath] : [prPath]
+        data = filenames.map(filename => ({ filename, sha: source.git('rev-parse', refCommit + ':' + filename), status: atLock && filename !== sourcePath ? 'added' : 'modified' }))
+      }
     }
     else data = path.endsWith('zdoc') ? { id: 660446555, full_name: 'zilliztech/zdoc' } : repo
     return { status: 200, body: Buffer.from(JSON.stringify(data)), headers: {} }
   }
   const run = () => collectBatchDiscovery({ zdocRepository: zdoc.root, sourceRepository: scenario === 'missing-source' ? join(source.root, 'absent') : source.root,
     tools: old }, { transport })
-  return { run, t, old, m, d, unrelated, records, source, zdoc, transport, sourcePath, syncCommit, firstRestore, topic, syncedBase, rounds: () => rounds }
+  return { run, t, old, m, d, unrelated, records, source, zdoc, transport, sourcePath, syncCommit, firstRestore, topic, syncedBase, mergeCommit, rounds: () => rounds }
 }
 
 it('stops observed discovery on master drift before opening the registry', async () => {
@@ -443,18 +456,18 @@ it('retains both edges of a verified merged-branch edit and revert and rejects e
 }, 30_000)
 
 
-it.each(['pr-path-at-lock', 'pr-path-at-lock-restore', 'pr-path-at-lock-root'])('checks the full locked path interval (%s)', async scenario => {
+it.each(['pr-path-at-lock', 'pr-path-at-lock-post-merge', 'pr-path-at-lock-restore', 'pr-path-at-lock-root'])('checks the full locked path interval (%s)', async scenario => {
   const f = await inventoryFixture(scenario)
   const view = readBatchDiscoveryCapture(await replayBatchDiscovery(
     {zdocRepository: f.zdoc.root, sourceRepository: f.source.root, tools: f.m},
     {fixtureBytes: Buffer.from(scenario), replayClockMs: 0}, {transport: f.transport}))
-  const joinEdge = view.ledger.find(edge => edge.commit === f.t && edge.newPath === f.sourcePath)!
+  const joinEdge = view.ledger.find(edge => edge.commit === f.mergeCommit && edge.newPath === f.sourcePath)!
   expect(joinEdge).toMatchObject({associationResult: 'complete', seedKey: 'pr:5', parent: f.unrelated, rangeIds: ['a', 'b']})
   const hint = view.report.dependencies.find(dep => dep.pageIds.includes('a') && dep.paths.includes(f.sourcePath)
     && dep.reasons.includes('PR_PATH_REQUIRES_COLLECTOR'))!
   expect(hint.reasons).toEqual(['PR_PATH_REQUIRES_COLLECTOR'])
   expect(view.report.reasons).toContain('PR_PATH_REQUIRES_COLLECTOR')
-  if (scenario !== 'pr-path-at-lock') {
+  if (scenario !== 'pr-path-at-lock' && scenario !== 'pr-path-at-lock-post-merge') {
     expect(joinEdge.atLockRef).toBeUndefined()
     expect(hint.evidence.some(e => e.startsWith('at-lock:'))).toBe(false)
     if (scenario.endsWith('restore')) expect(view.ledger.filter(e => e.newPath === f.sourcePath)).toHaveLength(3)
@@ -462,6 +475,12 @@ it.each(['pr-path-at-lock', 'pr-path-at-lock-restore', 'pr-path-at-lock-root'])(
   }
   expect(hint.evidence).toContain('at-lock:' + joinEdge.atLockRef?.sha256)
   expect(view.report.pages.find(p => p.pageId === 'a')?.seedKeys).toContain('pr:5')
+  if (scenario === 'pr-path-at-lock-post-merge') {
+    expect(view.report.pages.find(p => p.pageId === 'a')?.seedKeys).toContain('pr:6')
+    expect(view.ledger.find(edge => edge.commit === f.t && edge.newPath === f.sourcePath)).toMatchObject({
+      associationResult: 'complete', seedKey: 'pr:6', parent: f.mergeCommit, rangeIds: ['a', 'b'],
+    })
+  }
   await verifyRetainedCertificates(view, 'at-lock', 2)
   const {analyzeBatchClosure} = await import('../../adapters/updates/batch-collection')
   const {BatchAtLockProofSchema, parseBatchCanonical} = await import('../../adapters/updates/batch-collection-contract')
