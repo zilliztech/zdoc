@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "由已配置的模型支持的重排序器。使用 `ModelRerank::new()` 构建它，并将其添加到传给 search 的 `rerank(...)` 的 FunctionScore 中。它会解引用为 Function，因此所有 `Function` 成员均可用。 | Rust"
+description: "由已配置模型提供支持的 Reranker。使用 `ModelRerank::new()` 构建它，并将其添加到传给 search 的 `rerank(...)` 的 FunctionScore 中。它会解引用为 Function，因此所有 `Function` 成员均可用。 | Rust"
 type: origin
 token: shared-Function-ModelRerank
 displayed_sidebar: rustSidebar
@@ -16,17 +16,17 @@ displayed_sidebar: rustSidebar
 
 # ModelRerank
 
-由已配置的模型支持的重排序器。使用 `ModelRerank::new()` 构建它，并将其添加到传给 [search](./Vector-search) 的 `rerank(...)` 的 [FunctionScore](./Vector-FunctionScore) 中。它会解引用为 [Function](./Function-Function)，因此所有 `Function` 成员均可用。
+由已配置模型提供支持的 Reranker。使用 `ModelRerank::new()` 构建它，并将其添加到传给 [search](./Vector-search) 的 `rerank(...)` 的 [FunctionScore](./Vector-FunctionScore) 中。它会解引用为 [Function](./Function-Function)，因此所有 `Function` 成员均可使用。
 
 ```rust
 pub struct ModelRerank
 ```
 
-**方法：**
+**METHODS：**
 
-- `new()` - 创建一个使用其 SDK 默认值初始化的值。
+- `new()` - 创建一个使用 SDK 默认值初始化的值。
 - `name(value)` - 设置名称并返回更新后的值。
-- `provider(value)` - 设置模型提供程序并返回更新后的值。
+- `provider(value)` - 设置模型提供商并返回更新后的值。
 - `queries(value)` - 设置查询并返回更新后的值。
 - `endpoint(value)` - 设置模型 Endpoint 并返回更新后的值。
 - `max_client_batch_size(value)` - 设置客户端最大批处理大小并返回更新后的值。

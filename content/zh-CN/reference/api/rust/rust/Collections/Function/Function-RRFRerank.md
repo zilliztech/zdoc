@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "由 hybrid_search 用于合并多个子搜索结果的倒数排名融合（RRF）重排配置。它会解引用为 Function，因此所有 `Function` 成员均可用。 | Rust"
+description: "由 hybrid_search 使用、用于合并多个子搜索结果的倒数排名融合（RRF）重排配置。它会解引用为 Function，因此所有 `Function` 成员均可使用。 | Rust"
 type: origin
 token: shared-Function-RRFRerank
 displayed_sidebar: rustSidebar
@@ -16,7 +16,7 @@ displayed_sidebar: rustSidebar
 
 # RRFRerank
 
-倒数排名融合（RRF）重排配置，由 [hybrid_search](./Vector-hybrid_search) 用于合并多个子搜索结果。它会解引用为 [Function](./Function-Function)，因此所有 `Function` 成员均可用。
+由 [hybrid_search](./Vector-hybrid_search) 使用、用于合并多个子搜索结果的倒数排名融合（RRF）重排配置。它会解引用为 [Function](./Function-Function)，因此所有 `Function` 成员均可使用。
 
 ```rust
 pub struct RRFRerank
@@ -24,7 +24,7 @@ pub struct RRFRerank
 
 **方法：**
 
-- `new()` - 创建一个使用其 SDK 默认值初始化的值（即 `k = 60` 的 RRF 重排器）。
+- `new()` - 创建一个使用 SDK 默认值初始化的值（即 `k = 60` 的 RRF 重排器）。
 - `k(value)` - 设置 `k` 参数并返回更新后的值。
 - `function(value)` / `set_function(value)` / `get_function()` - 设置或返回底层函数。
 

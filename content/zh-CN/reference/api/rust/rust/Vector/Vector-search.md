@@ -114,7 +114,7 @@ let request = SearchRequest::builder()
 
 - `order_by_fields: Vec<OrderByField>`
 
-    用于对搜索结果排序的标量字段。参见 OrderByField。
+    用于对搜索结果进行排序的标量字段。参见 [OrderByField](./Vector-OrderByField)。
 
 - `extra_params: HashMap<String, String>`
 

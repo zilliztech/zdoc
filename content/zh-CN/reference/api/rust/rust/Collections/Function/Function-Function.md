@@ -26,47 +26,47 @@ pub struct Function
 
 - `id: i64`
 
-    函数的 ID，由服务器分配。
+    由服务器分配的函数 ID。
 
 - `name: String`
 
-    函数名称。
+    函数的名称。
 
 - `description: String`
 
-    函数的描述。
+    函数的说明。
 
 - `function_type: FunctionType`
 
     函数的类型。请参见 [FunctionType](./Collections-FunctionType)。
 
-    搜索和混合搜索重排所使用的基于函数的重排器会解引用到 `Function`（请参见[相关类型](#related-types)）。
+    搜索和混合搜索重排序所用的基于函数的重排器会解引用为 `Function`（请参见[相关类型](#related-types)）。
 
 - `input_fields: Vec<String>`
 
-    函数所使用的输入字段的名称。
+    函数使用的输入字段的名称。
 
 - `output_fields: Vec<String>`
 
-    函数所生成的输出字段的名称。
+    函数生成的输出字段的名称。
 
 - `input_field_ids: Vec<i64>`
 
-    输入字段的 ID，由服务器分配。
+    由服务器分配的输入字段 ID。
 
 - `output_field_ids: Vec<i64>`
 
-    输出字段的 ID，由服务器分配。
+    由服务器分配的输出字段 ID。
 
 - `params: HashMap<String, String>`
 
-    函数参数，例如用于 BM25 的 `enable_analyzer`。
+    函数参数，例如 BM25 的 `enable_analyzer`。
 
 **方法：**
 
-- `new()` - 创建一个使用其 SDK 默认值初始化的值。
+- `new()` - 创建一个使用 SDK 默认值初始化的值。
 - `name(value)` / `set_name(value)` / `get_name()` - 设置或返回函数名称。
-- `description(value)` / `set_description(value)` / `get_description()` - 设置或返回描述。
+- `description(value)` / `set_description(value)` / `get_description()` - 设置或返回说明。
 - `function_type(value)` / `set_function_type(value)` / `get_function_type()` - 设置或返回函数类型。
 - `input_fields(values)` / `set_input_fields(values)` / `get_input_fields()` - 设置或返回输入字段。
 - `output_fields(values)` / `set_output_fields(values)` / `get_output_fields()` - 设置或返回输出字段。

@@ -86,7 +86,7 @@ let request = QueryRequest::builder()
 
 - `order_by_fields: Vec<OrderByField>`
 
-    用于对查询结果排序的标量字段。请参见 OrderByField。
+    用于对查询结果排序的标量字段。请参见 [OrderByField](./Vector-OrderByField)。
 
 - `extra_params: HashMap<String, String>`
 
