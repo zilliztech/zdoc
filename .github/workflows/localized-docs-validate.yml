@@ -4,10 +4,6 @@ run-name: localized-docs-validate ${{ inputs.request_id || github.event.pull_req
 on:
   pull_request:
     branches: [master]
-    paths:
-      - 'localized-docs/zh-CN/guides/**'
-      - 'config/translation/zh-CN-common.json'
-      - 'config/translation/zh-CN-guides.json'
     types: [opened, synchronize, reopened, ready_for_review, edited]
   workflow_dispatch:
     inputs:
@@ -64,19 +60,34 @@ jobs:
           filter: blob:none
           persist-credentials: false
 
+      - name: Detect localized Chinese Guides changes
+        id: changes
+        env:
+          SOURCE_SHA: ${{ steps.identity.outputs.source_sha }}
+          BASE_SHA: ${{ steps.identity.outputs.base_sha }}
+        run: node packages/docs-tooling/src/localized-docs/adapters/detect-changes.cjs
+
+      - name: Report unchanged localized Chinese Guides inputs
+        if: steps.changes.outputs.changed != 'true'
+        run: echo 'No localized Chinese Guides inputs changed; validation passed without dependency installation.' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Install pnpm
+        if: steps.changes.outputs.changed == 'true'
         uses: pnpm/action-setup@v5
 
       - name: Set up Node.js
+        if: steps.changes.outputs.changed == 'true'
         uses: actions/setup-node@v5
         with:
           node-version: '22'
 
       - name: Install tooling
+        if: steps.changes.outputs.changed == 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Extract PR body metadata
         id: pr_body
+        if: steps.changes.outputs.changed == 'true'
         run: |
           set -euo pipefail
           node <<'NODE'
@@ -100,6 +111,7 @@ jobs:
           NODE
 
       - name: Validate localized Chinese Guides candidate
+        if: steps.changes.outputs.changed == 'true'
         env:
           HAS_PR_BODY_FILE: ${{ steps.pr_body.outputs.has_file }}
         run: |
@@ -123,7 +135,7 @@ jobs:
           exit "$status"
 
       - name: Upload dual-channel preview artifact
-        if: ${{ always() }}
+        if: ${{ always() && steps.changes.outputs.changed == 'true' }}
         uses: actions/upload-artifact@v6
         with:
           name: localized-docs-preview-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.run_id }}-${{ github.run_attempt }}
