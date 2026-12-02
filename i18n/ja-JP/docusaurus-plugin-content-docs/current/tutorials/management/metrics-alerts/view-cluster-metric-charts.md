@@ -28,23 +28,25 @@ import Procedures from '@site/src/components/Procedures';
 
 ## クラスターチャート\{#cluster-charts}
 
+このデモでは、クラスター一覧からクラスターを開き、**Key Metrics** でリクエストパフォーマンスを確認する方法を説明します。
+
 <Supademo id="cmwu34ytl00lmqmq1do1j6xfd" title=""  />
 
 <Procedures>
 
 1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) でプロジェクトを開き、**Serving クラスター** を選択します。
 
-1. 調査するクラスターを選択します。複数のクラスターでベクトル検索が遅い場合を調査しているときは、リストの上にある **Latency (P99)** を選択し、各行の **Search** 値を比較します。クラスター名を選択して **Metrics** を開くと、クラスター全体のチャートを表示できます。
+1. 調査するクラスターを探します。クラスターを比較するには、まず一覧の上部で **QPS**、**Latency (P99)**、または **Error Rate** を選択します。クラスター間で同じ列（Search、Query、Hybrid Search）の値を比較します。クラスター名を選択し、**Metrics** を開きます。
 
 1. 時間範囲を選択します。最近のアクティビティには相対時間範囲を使用するか、インシデントに合わせて開始時刻と終了時刻を入力します。同じタイムスタンプのメトリクスを比較するには、**Sync Tooltips** をオンにして、チャート内のデータポイントにカーソルを合わせます。
 
-1. Dedicated クラスターでは、**Key Metrics** から始め、次に以下から調査するチャートグループを選択します。利用可能なチャートはクラスタータイプによって異なります。
+1. 使用できるチャートはクラスタータイプによって異なります。Dedicated クラスターでは、概要を確認するためにまず **Key Metrics** から始めます。以下の表からチャートグループを選択するか、**All Metrics** を開いて使用可能なすべてのチャートを参照します。
 
-    | チャートグループ | 確認するポイント |
+    | チャートグループ | メトリクスの例と使用するタイミング |
     | --- | --- |
-    | パフォーマンス | 検索が遅くなった場合は、同じ期間の検索レイテンシと検索 QPS を比較します。これにより、速度低下がトラフィックの変化と同時に発生したかどうかを確認できます。 |
-    | リソース | 速度低下中の CPU 負荷については Query CU Computation を確認します。クラスターがメモリまたはストレージの上限にどの程度近づいているかを確認するには、Query CU Capacity を確認します。 |
-    | データ | データ量の変化については Entity Count を、コレクション数の変化については Collection Count（コレクション数）を確認します。 |
+    | パフォーマンス | リクエスト量を追跡するには読み取り QPS を、リクエストにかかる時間を確認するにはレイテンシを、リクエストの失敗頻度を確認するには失敗率を確認します。 |
+    | リソース | CPU 使用率を確認するには Query CU Computation を、クラスターがメモリまたはストレージの上限にどの程度近づいているかを確認するには Query CU Capacity を確認します。 |
+    | データ | データ量の変化については Entity Count を、コレクション数の変化については コレクション Count（コレクション数）を確認します。 |
 
     定義、単位、クラスタータイプ別の可用性については、[resource metrics](./metrics-alerts-reference#resources)、[performance metrics](./metrics-alerts-reference#performance)、[data metrics](./metrics-alerts-reference#data) を参照してください。
 
@@ -53,6 +55,8 @@ import Procedures from '@site/src/components/Procedures';
 ## コレクションチャート\{#collection-charts}
 
 これらのチャートには、ベクトルデータベース内の 1つのコレクションのメトリクスが表示されます。
+
+このデモでは、リソースツリーからコレクションを開き、QPS（Read）を使用して、読み取りリクエストレートが時間の経過とともにどのように変化するかを示します。
 
 <Supademo id="cmwu3bdzt00q6qmq1j8730zt5" title=""  />
 
@@ -64,11 +68,11 @@ import Procedures from '@site/src/components/Procedures';
 
     - 名前がわかっている場合は、クラスターを開き、リソースツリーでデータベースを展開してコレクション名を選択し、**Metrics** を開きます。
 
-    - 先にコレクションを比較する場合は、**Cluster**（クラスター）列でクラスター名を確認します。名前のすぐ右、**ID** バッジの前にある小さなウィンドウ型のボタンをクリックします。**Collection Overview**（コレクションの概要）が開きます。 
+    - コレクションを比較するには、まずクラスター名の横にあるアイコンを使用して **Collection Overview** を開きます。
 
-        たとえば、**Latency (P99)** を選択して **Search** 値を比較し、検索が遅いコレクションを見つけます。その名前をクリックしてチャートを開きます。
+        データベースを選択してから、**QPS**、**Latency (P99)**、または **Error Rate** を選択します。コレクション間で同じ列（Search、Query、Hybrid Search）の値を比較します。コレクション名を選択して、そのチャートを開きます。
 
-1. **Key Metrics** の下で、**QPS (Read)** を使用して、選択したコレクションが 1 秒あたりに受信した読み取りリクエスト数を確認します。
+1. コレクションのメトリクスが時間の経過とともにどのように変化するかを確認するには、時間範囲を選択します。概要を確認するには、まず **Key Metrics** から始めます。読み取り QPS、レイテンシ、失敗率を確認するには、**Performance** を開きます。エンティティ数を追跡するには、**Data** を開きます。
 
     コレクションレベルのリクエストメトリクスについては、[Performance](./metrics-alerts-reference#performance) を参照してください。エンティティ数については、[Data](./metrics-alerts-reference#data) を参照してください。
 

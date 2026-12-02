@@ -2936,9 +2936,9 @@
       "translatedAt": "2026-12-02T12:03:50.613Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md": {
-      "sourceHash": "d8e510ef5b992d0e6ed8e7a8846e5283f89256a15bf44d8fae85836b663d149d",
+      "sourceHash": "6c2ee0430db163b97495cfe6bc07dfab1df7740c9f2cb6043777d00289107d68",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "translatedAt": "2026-10-26T11:56:32.471Z"
+      "translatedAt": "2026-12-02T12:09:05.336Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md": {
       "sourceHash": "b6376229b91d50553fb8083dcc1c57a8947447e1fddef363a35ac485ba96a431",
@@ -2951,14 +2951,14 @@
       "translatedAt": "2026-10-26T11:56:32.471Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md": {
-      "sourceHash": "7ebaafac2e7c719243aadd366c42bfab530ba7cfd920328811784b88d51a2922",
+      "sourceHash": "1d2508b6e1a80fcd6db5c8de6223185847fa38f2c2ee59836fda6c6d44a8cb56",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-      "translatedAt": "2026-10-26T11:56:32.471Z"
+      "translatedAt": "2026-12-02T12:09:05.336Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md": {
-      "sourceHash": "207db63cd77878c40750e392c19c271f858568c569f2b663835e72fe4315169d",
+      "sourceHash": "ad9f005834ca64ec0078c37662ac5c235e88e7a9ac47f5d5fd439438fbd4bf19",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "translatedAt": "2026-11-09T13:57:51.180Z"
+      "translatedAt": "2026-12-02T12:09:05.336Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md": {
       "sourceHash": "95b354068e720206d5d35b9aae788a8b3037fe26d70996ed21f26094fb760b65",
@@ -2976,14 +2976,14 @@
       "translatedAt": "2026-12-01T02:28:51.880Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md": {
-      "sourceHash": "524797705ff39915c7021ccf4917ce0340bfb3620eb6c1412cbb980d07af50a9",
+      "sourceHash": "d56f49bda329044308cfa82c5bb148d5d1ce37eba2522da7ac29c3d3936ba2e7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
-      "translatedAt": "2026-11-30T16:28:01.715Z"
+      "translatedAt": "2026-12-02T12:09:05.336Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md": {
-      "sourceHash": "a6f7d5418e32b7a5cc5fab3a04536e1856a2dc379dfe307e4c9bf26276238889",
+      "sourceHash": "f8b5c0d48e754197f037498aca9affa37ae2e4f38a951cf9643d19483cc23807",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
-      "translatedAt": "2026-11-30T16:28:01.715Z"
+      "translatedAt": "2026-12-02T12:09:05.336Z"
     },
     "content/en/guides/tutorials/management/cmek/aws-kms.md": {
       "sourceHash": "0e8289e79673034a0ce02f4b218e6b9c6360512c32d77f594872b95acb28af97",
@@ -3176,9 +3176,9 @@
       "translatedAt": "2026-11-30T16:48:46.984Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md": {
-      "sourceHash": "62a6585d09d3516b79726052e5876a3c863638598a44180ac6dc1a22ec4f9f01",
+      "sourceHash": "0717da229dd48a8778d23866aa20ef375c0826d6a3f7f738efd04859116eda74",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
-      "translatedAt": "2026-11-30T16:48:46.984Z"
+      "translatedAt": "2026-12-02T12:09:05.336Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md": {
       "sourceHash": "bba775f26464b2fa0d3b7377009c35ff130072e8b7815042f520763bd04b07ce",

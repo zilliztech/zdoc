@@ -53,6 +53,12 @@ import Admonition from '@theme/Admonition';
 
 Query CU のスケーリングは、プライマリクラスターのレベルで制御されます。プライマリの query CU 数を変更すると、Zilliz Cloud は新しい query CU 数をすべてのセカンダリクラスターに自動的に適用します。セカンダリクラスターの query CU を個別にスケールすることはできません。これは常にプライマリと一致します。
 
+<NextChannel action="include">
+
+グローバルクラスターレベルで Query CU のオートスケーリングポリシーとスケジュールスケーリングポリシーを構成します。変更はプライマリに適用され、セカンダリクラスターに自動的に反映されます。一般的な構成ガイダンスについては、[オートスケーリング](./auto-scaling) および [スケジュールスケーリング](./scheduled-scaling) を参照してください。
+
+</NextChannel>
+
 プライマリクラスターの query CU のスケーリングは、通常の Dedicated クラスターと同じ手順に従います。詳細については、以下を参照してください。
 
 - [手動スケーリング](./manual-scaling#scale-query-cu-manually) (web コンソール)
@@ -75,6 +81,12 @@ Query CU のスケーリングは、プライマリクラスターのレベル�
 
 Replica のスケーリングは、クラスターごとに独立して制御されます。グローバルクラスター内の各クラスター（プライマリおよびセカンダリ）は、それぞれのリージョンのワークロードに合わせて異なる replica 数を設定できます。これにより、トラフィックの多いリージョンにより多くのリソースを割り当て、他のリージョンでは過剰なプロビジョニングを避けることができます。
 
+<NextChannel action="include">
+
+プライマリクラスターまたはセカンダリクラスターのそれぞれについて、replica のオートスケーリングポリシーとスケジュールスケーリングポリシーを個別に構成します。一般的な構成ガイダンスについては、[オートスケーリング](./auto-scaling) および [スケジュールスケーリング](./scheduled-scaling) を参照してください。
+
+</NextChannel>
+
 以下は、各クラスターの replica を構成する例です。
 
 | **クラスター** | **Region** | **Replica** | **Reason** |
@@ -91,7 +103,7 @@ Replica のスケーリングは、クラスターごとに独立して制御さ
 
 - [スケジュールスケーリング](./scheduled-scaling#replica-scheduled-scaling) (web コンソール)
 
-- [Modify Cluster Replica](/reference/restful/modify-cluster-replica-v2)（RESTful API）
+- [Modify Cluster Replica](/reference/restful/modify-cluster-replica-v2) (RESTful API)
 
 ### 考慮事項\{#considerations}
 
