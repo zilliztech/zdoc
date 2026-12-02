@@ -36,13 +36,29 @@
   flex-shrink: 0; /* Prevent items from collapsing — parent scrolls instead */
 }
 
-.measurementItems {
-  position: fixed;
-  left: -10000px;
-  top: -10000px;
-  visibility: hidden;
-  pointer-events: none;
-  contain: layout style;
+.compactTopbar {
+  display: none;
+}
+
+/* Match the merged sidebar breakpoint and the compact mode set by the assistant pane. */
+@media (min-width: 768px) and (max-width: 1511px) {
+  .expandedTopbar {
+    display: none;
+  }
+
+  .compactTopbar {
+    display: block;
+  }
+}
+
+@media (min-width: 768px) {
+  :global(body.docs-nav-compact) .expandedTopbar {
+    display: none;
+  }
+
+  :global(body.docs-nav-compact) .compactTopbar {
+    display: block;
+  }
 }
 
 .item {
