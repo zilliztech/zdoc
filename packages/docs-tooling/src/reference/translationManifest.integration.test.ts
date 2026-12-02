@@ -705,4 +705,47 @@ describe('Reference manifest executable security boundary', () => {
     }));
     expect(validateChinese(root).status).toBe(0);
   });
+
+  it('reconciles a newly seeded manual against a historical manifest generated before its English sidebar existed', () => {
+    const root = repository();
+    // Before Rust is first fetched, its master-authoritative landing page already exists on the
+    // branch, while generated/en/sidebars/rust.sidebar.js does not.
+    rmSync(path.join(root, 'generated/en/sidebars/rust.sidebar.js'));
+    mkdirSync(path.join(root, 'content/en/reference/api/rust/rust'), {recursive: true});
+    writeFileSync(path.join(root, 'content/en/reference/api/rust/rust/rust.md'), '# Rust SDK\n');
+    git(root, ['add', '-A']);
+    git(root, ['commit', '--quiet', '-m', 'unseeded rust landing before first fetch']);
+    const initial = generate(root);
+    expect(initial.status, initial.stderr).toBe(0);
+    const beforeManifest = JSON.parse(readFileSync(path.join(root, 'generated/en/manifests/reference.json'), 'utf8'));
+    expect(beforeManifest.records.some((record: {sourcePath: string}) => record.sourcePath === 'content/en/reference/api/rust/rust/rust.md')).toBe(false);
+    git(root, ['add', '-A']);
+    git(root, ['commit', '--quiet', '-m', 'chore(dev): reconcile manifests before rust publish']);
+
+    // Now the first Rust Fetch lands generated/en/sidebars/rust.sidebar.js and a generated page.
+    writeFileSync(
+      path.join(root, 'generated/en/sidebars/rust.sidebar.js'),
+      "module.exports = [{type: 'doc', id: 'api/python/landing', label: 'Rust'}]\n",
+    );
+    mkdirSync(path.join(root, 'content/en/reference/api/rust/rust/Client'), {recursive: true});
+    writeFileSync(path.join(root, 'content/en/reference/api/rust/rust/Client/Client-Connect.md'), '# Connect\n');
+    git(root, ['add', '-A']);
+    git(root, ['commit', '--quiet', '-m', 'docs(rust): publish SDK reference']);
+
+    // Reconciling at the new commit must authenticate the previous manifest against its own commit
+    // tree (where rust.sidebar.js was absent), then include rust.md and Client-Connect.md in the new manifest.
+    const reconciled = runReferenceManifest(root, [
+      'reference-manifest', '--source', 'content/en/reference', '--target', 'content/zh-CN/reference',
+      '--source-commit', 'HEAD', '--authorize-checkpoint-deletions', '--write',
+    ]);
+    expect(reconciled.status, reconciled.stderr).toBe(0);
+    const afterSource = JSON.parse(readFileSync(path.join(root, 'generated/en/manifests/reference.json'), 'utf8'));
+    expect(afterSource.records.map((record: {sourcePath: string}) => record.sourcePath)).toEqual(
+      expect.arrayContaining([
+        'content/en/reference/api/rust/rust/rust.md',
+        'content/en/reference/api/rust/rust/Client/Client-Connect.md',
+      ]),
+    );
+    expect(validateChinese(root).status).toBe(0);
+  });
 });
