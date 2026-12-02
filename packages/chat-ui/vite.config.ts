@@ -14,7 +14,7 @@ export default defineConfig({
       formats: ['es'],
     },
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime', 'react-markdown', 'remark-gfm'],
+      external: ['react', 'react-dom', 'react/jsx-runtime', 'react-markdown', 'remark-gfm', /^prismjs(?:\/|$)/],
       output: {
         globals: {
           react: 'React',
