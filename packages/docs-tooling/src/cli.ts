@@ -203,10 +203,26 @@ function referenceContentPath(filePath: string, root: string): boolean {
   return filePath !== `${root}/.gitkeep` && filePath !== `${root}/content-manifest.json`;
 }
 
+function gitCommitSidebarSet(repositoryRoot: string, commit: string): ReadonlySet<string> {
+  const listing = nodeSpawnSync('git', ['ls-tree', '-rz', '--full-tree', '--name-only', commit, '--', 'generated/en/sidebars'], {
+    cwd: repositoryRoot,
+    encoding: 'utf8',
+    maxBuffer: 1024 * 1024,
+  });
+  if (listing.error || listing.status !== 0) {
+    throw new Error(`Could not enumerate declared commit sidebars ${commit}: ${listing.stderr || listing.error?.message || 'git failed'}`);
+  }
+  return new Set(listing.stdout.split('\0').filter(Boolean));
+}
+
 function gitCommitSnapshot(repositoryRoot: string, commit: string, sourceRoot: string): ReferenceTreeSnapshot {
   const listing = nodeSpawnSync('git', ['ls-tree', '-rz', '--full-tree', commit, '--', sourceRoot], {cwd: repositoryRoot, encoding: 'buffer', maxBuffer: 64 * 1024 * 1024});
   if (listing.error || listing.status !== 0) throw new Error(`Could not enumerate declared commit tree ${commit}: ${listing.stderr?.toString() || listing.error?.message || 'git failed'}`);
-  const excludedSourcePaths = unseededReferencePreservedSourcePaths(repositoryRoot);
+  const commitSidebars = gitCommitSidebarSet(repositoryRoot, commit);
+  const excludedSourcePaths = unseededReferencePreservedSourcePaths(
+    repositoryRoot,
+    sidebarPath => commitSidebars.has(sidebarPath),
+  );
   const files = new Map<string, string>();
   for (const entry of listing.stdout.toString('utf8').split('\0')) {
     if (!entry) continue;
