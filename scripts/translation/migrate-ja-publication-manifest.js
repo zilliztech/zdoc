@@ -5,7 +5,9 @@ const fs = require('node:fs')
 const path = require('node:path')
 const {execFileSync} = require('node:child_process')
 
+const {loadTypeScript} = require('../lib/load-typescript')
 const {parseReferenceTranslationManifest} = require('../../packages/docs-tooling/src/reference/translationManifest.ts')
+const {referenceManualForPath} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/referenceOwnership.ts')
 
 const CACHE_PATH = '.translation-cache/ja-JP.json'
 const MANIFEST_PATH = 'generated/ja-JP/manifests/reference-translations.json'
@@ -34,15 +36,8 @@ function targetForSource(sourcePath) {
 }
 function manualForSource(sourcePath) {
   if (sourcePath.startsWith('content/en/guides/') || sourcePath.startsWith('content/en/byoc/')) return 'guides'
-  const relative = sourcePath.slice('content/en/reference/'.length)
-  if (relative.startsWith('api/python/')) return 'python'
-  if (relative.startsWith('api/java/')) return 'java'
-  if (relative.startsWith('api/nodejs/')) return 'node'
-  if (relative.startsWith('api/go/')) return 'go'
-  if (relative.startsWith('api/cpp/')) return 'cpp'
-  if (relative.startsWith('api/rust/')) return 'rust'
-  if (relative.startsWith('cli/')) return 'cli'
-  if (relative.startsWith('api/restful/')) return 'rest'
+  const owner = referenceManualForPath(sourcePath)
+  if (owner) return owner
   throw new Error(`Japanese source has no canonical manual owner: ${sourcePath}`)
 }
 function regularFile(root, relativePath) {

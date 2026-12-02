@@ -18,6 +18,7 @@ const {
 const {loadTypeScript} = require('../lib/load-typescript')
 
 const {sdkCliGroupIds} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
+const {referenceManualForPath} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/referenceOwnership.ts')
 
 const SHA = /^[0-9a-f]{40}$/u
 const DIGEST = /^sha256:[0-9a-f]{64}$/u
@@ -173,14 +174,8 @@ function durablePolicyAuthorization(candidate, policy, exceptions, target, group
 
 function manualForCandidate(group, sourcePath) {
   if (group !== 'reference-landings') return group
-  const ownership = [
-    ['content/en/reference/api/python/', 'python'],
-    ['content/en/reference/api/java/', 'java'],
-    ['content/en/reference/api/nodejs/', 'node'],
-    ['content/en/reference/api/go/', 'go'],
-    ['content/en/reference/cli/', 'cli'],
-  ]
-  return ownership.find(([prefix]) => sourcePath.startsWith(prefix))?.[1] || null
+  const owner = referenceManualForPath(sourcePath)
+  return owner && owner !== 'guides' ? owner : null
 }
 
 function legacyApproval(candidate, retirements, group) {
