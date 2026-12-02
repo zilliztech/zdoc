@@ -54,16 +54,19 @@ it('rejects upstream pages that collide case-insensitively', () => {
   expect(errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE')).toBe(true)
 })
 
-it('expands snake_case pages and nested module directories into underscore page IDs', () => {
+it('expands snake_case pages and nested module directories preserving upstream hierarchy', () => {
   // The rust upstream names method pages snake_case and nests Collections/Function/;
-  // the page ID names the immediate parent module while the publish directory keeps
-  // the top-level section, one directory deep like every other manual.
-  const manual: ManualConfig = { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'rust' } }
+  // the page ID names the immediate parent module and the publish directory preserves
+  // the nested directory structure.
+  const manual: ManualConfig = { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'rust' },
+    metadata: { 'Collections/Function/': { beta: 'PUBLIC' } } }
   const { pages, errors } = expandManualPages(
     [`${sourceDir}/Database/list_databases.md`, `${sourceDir}/Collections/Function/BoostRerank.md`], manual)
   expect(errors).toEqual([])
   expect([...pages.keys()].sort()).toEqual(['Database-list_databases', 'Function-BoostRerank'])
-  expect(JSON.parse(pages.get('Function-BoostRerank')!.pageYaml).publish[0].path).toBe('Collections/Function-BoostRerank')
+  const rerank = pages.get('Function-BoostRerank')!
+  expect(JSON.parse(rerank.pageYaml).publish[0].path).toBe('Collections/Function/Function-BoostRerank')
+  expect(rerank.config.metadata).toEqual({ beta: 'PUBLIC' })
 })
 
 it('expands excluded pages out of the manual while consuming their metadata', () => {
