@@ -8,6 +8,7 @@ const repositoryId = 660446555
 const fetchPath = '.github/workflows/fetch-docs.yml'
 const recentFetches = 'repos/zilliztech/zdoc/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=20'
 const guidesJobName = /^(?:produce_guides_sources|produce_guides|render_guides_tables)(?:\s|$)/
+const guidesOrPublishJobName = /^(?:produce_guides_sources|produce_guides|render_guides_tables|publish_ready)(?:\s|$)/
 const summaryLimit = 64 * 1024 + 1
 const indexLimit = 16 * 1024 * 1024
 const pageResponseLimit = 128 * 1024 * 1024
@@ -17,16 +18,24 @@ const pageId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 export function isProvenNonGuidesFetchJobs(jobs, run) {
   if (!Array.isArray(jobs) || !Number.isSafeInteger(run?.id) || run.id < 1 || run.run_attempt !== 1) return false
-  if (jobs.length === 0) return run.status === 'completed' && run.conclusion === 'cancelled'
+  const cancelledRun = run.status === 'completed' && run.conclusion === 'cancelled'
+  if (jobs.length === 0) return cancelledRun
   let skippedSources = false, skippedAssemble = false
+  let cancelledClean = cancelledRun
   for (const job of jobs) {
     if (!job || typeof job !== 'object' || job.run_id !== run.id || job.run_attempt !== 1 || typeof job.name !== 'string') return false
+    if (cancelledClean && guidesOrPublishJobName.test(job.name)) {
+      if (job.status !== 'completed' || (job.conclusion !== 'skipped' && job.conclusion !== 'cancelled')) cancelledClean = false
+    }
     if (!guidesJobName.test(job.name)) continue
-    if (job.status !== 'completed' || job.conclusion !== 'skipped') return false
+    if (job.status !== 'completed' || job.conclusion !== 'skipped') {
+      if (!cancelledClean) return false
+      continue
+    }
     if (job.name === 'produce_guides_sources') skippedSources = true
     if (job.name === 'produce_guides') skippedAssemble = true
   }
-  return skippedSources && skippedAssemble
+  return (skippedSources && skippedAssemble) || cancelledClean
 }
 
 export function previewBatchFetch(value) {
