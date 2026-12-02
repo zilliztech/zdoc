@@ -8,6 +8,12 @@ const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
 const { createCheckpointArtifact } = require('./docs-workflow/create-checkpoint-artifact')
+const { loadTypeScript } = require('./lib/load-typescript')
+
+// The managed per-manual sidebar paths derive from the manual registry
+// (group order, matching the fetch publish order), so a new manual needs no
+// test edit — only the shell list must match this.
+const { referenceSidebars } = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
 
 const scriptPath = path.resolve('scripts/restore-generated-state.sh')
 const revisionInventoryRoot = 'generated/en/manifests/lark-revisions'
@@ -25,14 +31,7 @@ const restorePaths = [
   'config/generated',
   'generated/en/sidebars/guides.sidebar.js',
   'generated/en/sidebars/guides-byoc.sidebar.js',
-  'generated/en/sidebars/python.sidebar.js',
-  'generated/en/sidebars/java.sidebar.js',
-  'generated/en/sidebars/node.sidebar.js',
-  'generated/en/sidebars/go.sidebar.js',
-  'generated/en/sidebars/cli.sidebar.js',
-  'generated/en/sidebars/cpp.sidebar.js',
-  'generated/en/sidebars/rust.sidebar.js',
-  'generated/en/sidebars/restful.sidebar.js',
+  ...referenceSidebars().map((sidebar) => `generated/en/sidebars/${sidebar}.sidebar.js`),
   referenceSourceManifest,
   revisionInventoryRoot,
   'generated/en/manifests/rest-derivation.json',

@@ -14,7 +14,8 @@ import type {AliyunOssValidator, PublicationContext} from '@zilliz/publication-a
 import {resolveSiteProfile} from '@zilliz/site-config';
 
 import {resolveManualPublication, type SourceEntry} from './manuals/registry.ts';
-import {manualRegistry, publicationEntries, publicationPreservedPaths} from './manuals/registry.ts';
+import {publicationPreservedPaths} from './manuals/registry.ts';
+import {referenceManualForPath} from './manuals/derive/referenceOwnership.ts';
 import type {ManualDefinition, ManualPublication, ManualSource, SiteId} from './manuals/schema.ts';
 import {atomicReplace, withAtomicPublicationGroupFence, type AtomicReplaceOptions, type AtomicValidationSnapshot} from './publication/atomicReplace.ts';
 import {
@@ -487,25 +488,9 @@ function createPrevalidatedExternalSnapshotProvenanceVerifier(
 }
 
 export function defaultReferenceManualForPath(filePath: string): string {
-  // The Guides home participates in reference publication as a supplemental
-  // landing mapping and as the reference-landings translation group, but it
-  // lives in the Guides tree outside every reference manual's output prefix.
-  if (filePath === 'content/en/guides/tutorials/home.md') return 'guides';
-  const candidates = publicationEntries(manualRegistry)
-    .filter(entry => entry.manual.kind === 'reference')
-    .flatMap(entry => {
-      const active = entry.publication.outputDir;
-      const retired = (entry.publication.retiredPaths ?? []).map(retiredPath => `content/${entry.site}/${retiredPath}`);
-      const referenceRoot = `content/${entry.site}/reference/`;
-      const relative = active.slice(referenceRoot.length).split('/');
-      const family = `${referenceRoot}${relative[0] === 'api' ? relative.slice(0, 2).join('/') : relative[0]}`;
-      return [active, ...retired, family].map(prefix => ({manual: entry.manual.id, prefix}));
-    })
-    .filter(candidate => filePath === candidate.prefix || filePath.startsWith(`${candidate.prefix}/`))
-    .sort((left, right) => right.prefix.length - left.prefix.length || (left.manual < right.manual ? -1 : left.manual > right.manual ? 1 : 0));
-  const selected = candidates[0];
-  if (!selected) throw new Error(`Reference file is not owned by a registered manual: ${filePath}`);
-  return selected.manual;
+  const manual = referenceManualForPath(filePath);
+  if (!manual) throw new Error(`Reference file is not owned by a registered manual: ${filePath}`);
+  return manual;
 }
 
 function compareReferenceRecords(

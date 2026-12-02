@@ -40,11 +40,12 @@ The sequence matters: tooling on master → fetch produces dev state → sync ca
    - `pnpm generate:localization-input-inventory` — writes `deploy/contracts/localization-inputs.inventory.json`.
 3. **Landing page** (if `preservedFiles`): commit the file to `master` **and** add its path to `masterAuthoritativePaths`.
 4. **Static contracts** (all on `master`):
-   - If the manual has a generated English sidebar, add `generated/en/sidebars/<manual>.sidebar.js` to the fixed restore path list in `scripts/restore-generated-state.sh` **and** to the matching `restorePaths` array in `scripts/restore-generated-state.test.js` (the test asserts the two lists are identical).
+   - If the manual has a generated English sidebar, add `generated/en/sidebars/<manual>.sidebar.js` to the fixed restore path list in `scripts/restore-generated-state.sh` (the test asserts that list against the registry-derived sidebars, so it fails closed if the script lags).
    - Add the manual to `deploy/contracts/path-filters.json`.
    - Add the manual to the translation `GROUPS` in `scripts/translation/selection.js`.
-   - If the manual has a reference source (`content/en/reference/api/<manual>/...`), add its `<manual>` mapping to the two hardcoded ownership lists: `expectedReferenceManual` in `scripts/translation/bootstrap-state.js` and `manualForReferenceSource` in `packages/docs-tooling/src/translation/candidates.ts`. These duplicate the registry-derived `defaultReferenceManualForPath`; omitting them makes `zh-CN-reference/<manual>` translation fail with a canonical-ownership mismatch.
    - Add the manual to the dispatch lists in `.github/workflows/fetch-docs.yml`.
+
+   Everything else about a reference manual derives from `registry.ts`: content-group contracts, publish order, sidebar names, zh target roots, and English-reference ownership (`manuals/derive/referenceOwnership.ts` resolves the source path → manual mapping for the CLI, translation candidates, and the translation bootstrap state). There are no per-consumer manual lists to edit.
 5. **Seed `dev`** (one-time, see below).
 6. **Fetch** (publish) so `dev` gains the generated state.
 7. **Sync** (or let the master push trigger it) so the master tooling — including `reference.ts` — lands on `dev`.
@@ -79,7 +80,7 @@ Pitfalls 1–3 are now caught at PR time by the two master gates described below
 4. **Sync runs before the fetch** → `validate-revision-inventory --site en` fails: `Revision inventory path is missing: generated/en/manifests/lark-revisions/<manual>.json`. `REVISION_GROUPS` is derived from `registry.ts`, so the new manual is expected immediately. Fetch first (or seed a clean-room inventory).
 5. **Stale `reference.json` sourceCommit** → `Reference source commit tree path set does not match the declared snapshot`. A real fetch's reconcile step regenerates it. If the reconcile itself failed first (see pitfall 8), the stale manifest persists until the cause is resolved and a fetch reconciles again.
 6. **`reference.ts` missing the `<manual>Sidebar` key on `dev`** → site build fails: `wants to display sidebar <manual>Sidebar but a sidebar with this name doesn't exist`. `reference.ts` is a master tooling file; it is fixed by `generate:reference-presentation` on `master` **and** the sync carrying it to `dev`.
-7. **Manual missing from the hardcoded reference ownership lists** → `zh-CN-reference/<manual>` translation fails with a canonical-ownership mismatch (`Historical translation manual does not match selected group ownership`). `expectedReferenceManual` (bootstrap-state.js) and `manualForReferenceSource` (candidates.ts) each hardcode the SDK→manual map and must include every reference manual.
+7. **Reference ownership mismatch in a translation manifest** → `zh-CN-reference` translation fails with `Historical translation manual does not match selected group ownership`. Ownership now derives from `registry.ts` through `manuals/derive/referenceOwnership.ts` (consumed by the CLI, translation candidates, and the bootstrap state), so this error means the manifest's recorded manual disagrees with the registry's derived mapping for that source path — fix the registry declaration or re-run reconcile, never re-introduce a hardcoded copy.
 8. **Reference source removed without a declared retirement** → manifest generation fails: `Reference path requires an explicit retirement before generation`. Two legal ways out: declare the pair in `config/reference-retirements.json` (permanent removal, master PR), or let the reconcile's `--authorize-checkpoint-deletions` retire it from checkpoint evidence (see below). A vanish with neither still fails closed — that is the guard against accidental source loss.
 
 ## Deleting a Reference page: the two retirement lanes
