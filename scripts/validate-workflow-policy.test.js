@@ -3775,3 +3775,33 @@ test('localized Chinese Guides wiring in reusable Fetch workflows stays isolated
     fs.rmSync(directory, { recursive: true, force: true })
   }
 })
+
+test('fetch dispatch group allowlist stays aligned with the registry', () => {
+  // The early shell guard runs before pnpm install, so it cannot invoke the
+  // derived validator; this policy check is the guard's registry alignment.
+  // The derived --validate-groups step later in prepare remains the strict
+  // authority (it also rejects unknown tokens inside comma lists, which the
+  // `*,*` shell pattern intentionally lets through).
+  const { loadTypeScript } = require('./lib/load-typescript')
+  const { sourcePublicationGroups } = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
+  const expected = ['all', ...sourcePublicationGroups()]
+
+  const source = fs.readFileSync('.github/workflows/fetch-docs.yml', 'utf8')
+
+  const caseMatch = source.match(/case "\$SELECTED_GROUP" in ([^\s]+)\) ;; \*\) exit 2 ;; esac/)
+  assert.ok(caseMatch, 'fetch-docs.yml must keep the SELECTED_GROUP early allowlist guard')
+  const caseTokens = caseMatch[1].split('|').filter((token) => token !== '*,*')
+  assert.deepEqual(
+    [...caseTokens].sort(),
+    [...expected].sort(),
+    'fetch-docs.yml SELECTED_GROUP allowlist must equal the registry-derived publication groups plus all',
+  )
+
+  const description = source.match(/Valid groups: ([^"]+)"/)
+  assert.ok(description, 'fetch-docs.yml must document the valid dispatch groups in the input description')
+  assert.deepEqual(
+    description[1].split(',').map((group) => group.trim()).sort(),
+    [...expected].sort(),
+    'fetch-docs.yml input description must list the registry-derived publication groups plus all',
+  )
+})
