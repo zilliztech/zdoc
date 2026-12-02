@@ -56,12 +56,14 @@ it('rejects upstream pages that collide case-insensitively', () => {
 
 it('expands snake_case pages and nested module directories into underscore page IDs', () => {
   // The rust upstream names method pages snake_case and nests Collections/Function/;
-  // both derive legal page IDs (`Database-list_databases`, `Collections-BoostRerank`).
+  // the page ID names the immediate parent module while the publish directory keeps
+  // the top-level section, one directory deep like every other manual.
   const manual: ManualConfig = { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'rust' } }
   const { pages, errors } = expandManualPages(
     [`${sourceDir}/Database/list_databases.md`, `${sourceDir}/Collections/Function/BoostRerank.md`], manual)
   expect(errors).toEqual([])
-  expect([...pages.keys()].sort()).toEqual(['Collections-BoostRerank', 'Database-list_databases'])
+  expect([...pages.keys()].sort()).toEqual(['Database-list_databases', 'Function-BoostRerank'])
+  expect(JSON.parse(pages.get('Function-BoostRerank')!.pageYaml).publish[0].path).toBe('Collections/Function-BoostRerank')
 })
 
 it('expands excluded pages out of the manual while consuming their metadata', () => {
@@ -99,6 +101,11 @@ it('derives the title and description from the first heading', () => {
   expect(deriveHeadingMetadata('# createCollection()\n\nCreates a collection.\n\n## Example\n...')).toEqual({
     title: 'createCollection()', description: 'Creates a collection.' })
   expect(deriveHeadingMetadata('No heading here.').title).toBeUndefined()
+  // The description is meta copy: inline links keep their label but never carry a raw
+  // relative target past the link rewriter, which only rewrites body prose.
+  expect(deriveHeadingMetadata('# BoostRerank\n\nBuild it with [FunctionScore](../../Vector/FunctionScore.md) and [search](../../Vector/search.md)\u0027s `rerank(...)`.'))
+    .toEqual({ title: 'BoostRerank',
+      description: 'Build it with FunctionScore and search\u0027s `rerank(...)`.' })
 })
 
 it('classifies one-sided pages and channel-absent basenames over the union of both trees', () => {
