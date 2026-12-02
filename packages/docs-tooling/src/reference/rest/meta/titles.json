@@ -238,7 +238,6 @@
   "校验模型集成配置": "validate-model-integration",
   "修改集群属性": "modify-cluster-properties",
   "更新按需集群信息": "update-on-demand-cluster-info",
-  "创建 VectorLake 实例": "create-vectorlake-instance",
   "查询 Service Account": "get-service-account",
   "删除 Service Account": "delete-service-account",
   "更新 Service Account": "update-service-account",

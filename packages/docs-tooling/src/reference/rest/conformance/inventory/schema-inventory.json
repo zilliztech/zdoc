@@ -23,7 +23,7 @@
   "19-extract-load-and-transform-v2.json": "22d968006116",
   "20-volume-operations-v2.json": "02156c158083",
   "21-project-operations-v2.json": "ac3db53599f7",
-  "22-cluster-operations-v2.json": "324b72bf3cc5",
+  "22-cluster-operations-v2.json": "83c336ee4c1b",
   "23-cloud-migration-v2.json": "3b838a159f91",
   "24-backup-and-restore-v2.json": "23458b364f70",
   "25-metrics-and-alerts-v2.json": "8660bd661237",
@@ -41,10 +41,9 @@
   "37-file-resource-operations-v2.json": "e72da7299dd3",
   "38-snapshot-operations-v2.json": "645d719b4ab2",
   "39-service-account-operations-v2.json": "7b46b747a941",
-  "40-model-integration-operations-v2.json": "a4730487e542",
-  "41-cluster-version-selection-v2.json": "f7463b76fe18"
+  "40-model-integration-operations-v2.json": "a4730487e542"
  },
- "operationCount": 275,
+ "operationCount": 274,
  "operations": [
   {
    "fragment": "01-import-operations.json",
@@ -34071,141 +34070,6 @@
   },
   {
    "fragment": "22-cluster-operations-v2.json",
-   "path": "/v2/clusters/createVectorLake",
-   "method": "post",
-   "summary": "Create VectorLake Instance",
-   "tags": [
-    "Cluster Operations (V2)"
-   ],
-   "parameters": [
-    {
-     "name": "Authorization",
-     "in": "header",
-     "required": true,
-     "schemaType": "string"
-    }
-   ],
-   "requestBody": {
-    "required": true,
-    "shape": {
-     "type": "object",
-     "fields": [
-      {
-       "name": "projectId",
-       "in": "body",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "regionId",
-       "in": "body",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "sessionTTL",
-       "in": "body",
-       "type": "string",
-       "required": false
-      },
-      {
-       "name": "maxQueryNodeCU",
-       "in": "body",
-       "type": "integer",
-       "required": false,
-       "format": "int32"
-      },
-      {
-       "name": "maxQueryNodeReplicas",
-       "in": "body",
-       "type": "integer",
-       "required": false,
-       "format": "int32"
-      }
-     ],
-     "required": [
-      "projectId",
-      "regionId"
-     ]
-    }
-   },
-   "response": {
-    "shape": {
-     "type": "oneOf",
-     "branches": [
-      {
-       "type": "object",
-       "fields": [
-        {
-         "name": "code",
-         "in": "body",
-         "type": "integer",
-         "required": false
-        },
-        {
-         "name": "data",
-         "in": "body",
-         "type": "object",
-         "required": [],
-         "fields": [
-          {
-           "name": "clusterId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "prompt",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "username",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "password",
-           "in": "body",
-           "type": "string",
-           "required": false
-          }
-         ]
-        }
-       ],
-       "required": []
-      },
-      {
-       "type": "object",
-       "fields": [
-        {
-         "name": "code",
-         "in": "body",
-         "type": "integer",
-         "required": true
-        },
-        {
-         "name": "message",
-         "in": "body",
-         "type": "string",
-         "required": true
-        }
-       ],
-       "required": [
-        "code",
-        "message"
-       ]
-      }
-     ]
-    },
-    "examples": null
-   },
-   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
-  },
-  {
-   "fragment": "22-cluster-operations-v2.json",
    "path": "/v2/clusters/{CLUSTER_ID}/modifyProperties",
    "method": "post",
    "summary": "Modify Cluster Properties",
@@ -34437,6 +34301,170 @@
      ]
     },
     "examples": null
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "22-cluster-operations-v2.json",
+   "path": "/v2/clusters/versions",
+   "method": "get",
+   "summary": "List Cluster Version Options",
+   "tags": [
+    "Cluster Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "regionId",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    },
+    {
+     "name": "backupId",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "array",
+         "required": false,
+         "items": {
+          "type": "object",
+          "fields": [
+           {
+            "name": "regionId",
+            "in": "body",
+            "type": "string",
+            "required": false
+           },
+           {
+            "name": "versions",
+            "in": "body",
+            "type": "array",
+            "required": false,
+            "items": {
+             "type": "object",
+             "fields": [
+              {
+               "name": "milvusVersion",
+               "in": "body",
+               "type": "string",
+               "required": false
+              },
+              {
+               "name": "channel",
+               "in": "body",
+               "type": "string",
+               "required": false,
+               "enum": [
+                "GA",
+                "PUBLIC_PREVIEW",
+                "ORIGIN"
+               ]
+              }
+             ],
+             "required": []
+            }
+           }
+          ],
+          "required": []
+         }
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": [
+     {
+      "key": "1",
+      "summary": "New cluster in the requested region",
+      "value": {
+       "code": 0,
+       "data": [
+        {
+         "regionId": "gcp-us-west1",
+         "versions": [
+          {
+           "milvusVersion": "2.6.x",
+           "channel": "GA"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "key": "2",
+      "summary": "Restore a backup in its source region",
+      "value": {
+       "code": 0,
+       "data": [
+        {
+         "regionId": "gcp-us-west1",
+         "versions": [
+          {
+           "milvusVersion": "2.6.x",
+           "channel": "GA"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "key": "3",
+      "summary": "Restore region filter differs from the backup source region",
+      "value": {
+       "code": 0,
+       "data": []
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -57431,170 +57459,6 @@
       "value": {
        "code": 1800,
        "message": "User hasn't authenticated"
-      }
-     }
-    ]
-   },
-   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
-  },
-  {
-   "fragment": "41-cluster-version-selection-v2.json",
-   "path": "/v2/clusters/versions",
-   "method": "get",
-   "summary": "List Cluster Version Options",
-   "tags": [
-    "Cluster Version Selection (V2)"
-   ],
-   "parameters": [
-    {
-     "name": "Authorization",
-     "in": "header",
-     "required": true,
-     "schemaType": "string"
-    },
-    {
-     "name": "regionId",
-     "in": "query",
-     "required": false,
-     "schemaType": "string"
-    },
-    {
-     "name": "backupId",
-     "in": "query",
-     "required": false,
-     "schemaType": "string"
-    }
-   ],
-   "requestBody": null,
-   "response": {
-    "shape": {
-     "type": "oneOf",
-     "branches": [
-      {
-       "type": "object",
-       "fields": [
-        {
-         "name": "code",
-         "in": "body",
-         "type": "integer",
-         "required": false
-        },
-        {
-         "name": "data",
-         "in": "body",
-         "type": "array",
-         "required": false,
-         "items": {
-          "type": "object",
-          "fields": [
-           {
-            "name": "regionId",
-            "in": "body",
-            "type": "string",
-            "required": false
-           },
-           {
-            "name": "versions",
-            "in": "body",
-            "type": "array",
-            "required": false,
-            "items": {
-             "type": "object",
-             "fields": [
-              {
-               "name": "milvusVersion",
-               "in": "body",
-               "type": "string",
-               "required": false
-              },
-              {
-               "name": "channel",
-               "in": "body",
-               "type": "string",
-               "required": false,
-               "enum": [
-                "GA",
-                "PUBLIC_PREVIEW",
-                "ORIGIN"
-               ]
-              }
-             ],
-             "required": []
-            }
-           }
-          ],
-          "required": []
-         }
-        }
-       ],
-       "required": []
-      },
-      {
-       "type": "object",
-       "fields": [
-        {
-         "name": "code",
-         "in": "body",
-         "type": "integer",
-         "required": true
-        },
-        {
-         "name": "message",
-         "in": "body",
-         "type": "string",
-         "required": true
-        }
-       ],
-       "required": [
-        "code",
-        "message"
-       ]
-      }
-     ]
-    },
-    "examples": [
-     {
-      "key": "1",
-      "summary": "New cluster in the requested region",
-      "value": {
-       "code": 0,
-       "data": [
-        {
-         "regionId": "gcp-us-west1",
-         "versions": [
-          {
-           "milvusVersion": "2.6.x",
-           "channel": "GA"
-          }
-         ]
-        }
-       ]
-      }
-     },
-     {
-      "key": "2",
-      "summary": "Restore a backup in its source region",
-      "value": {
-       "code": 0,
-       "data": [
-        {
-         "regionId": "gcp-us-west1",
-         "versions": [
-          {
-           "milvusVersion": "2.6.x",
-           "channel": "GA"
-          }
-         ]
-        }
-       ]
-      }
-     },
-     {
-      "key": "3",
-      "summary": "Restore region filter differs from the backup source region",
-      "value": {
-       "code": 0,
-       "data": []
       }
      }
     ]

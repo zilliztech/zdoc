@@ -624,7 +624,7 @@
       "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
       "owner": "rest-decision-stage",
       "decidedAt": "2026-12-01",
-      "fragment": "41-cluster-version-selection-v2.json"
+      "fragment": "22-cluster-operations-v2.json"
     },
     {
       "opKey": "get /v2/clusters/{CLUSTER_ID}/labels",
@@ -1058,11 +1058,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",
       "firstSeenAt": "2026-12-01",
-      "classification": "adopted",
-      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
+      "classification": "rejected",
+      "reason": "Never publicly exposed; upstream marks the op deprecated. Removed from the fragment per doc-team decision (2026-12-02).",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01",
-      "fragment": "22-cluster-operations-v2.json"
+      "decidedAt": "2026-12-02"
     },
     {
       "opKey": "post /v2/clusters/onDemandClusters/{CLUSTER_ID}/modifyProperties",

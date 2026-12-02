@@ -287,13 +287,6 @@
       "service": "model-integrations-v2",
       "operationCount": 6,
       "migrationState": "legacy-shadow-required"
-    },
-    {
-      "file": "41-cluster-version-selection-v2.json",
-      "apiSurface": "control-plane",
-      "service": "cluster-version-selection-v2",
-      "operationCount": 1,
-      "migrationState": "legacy-shadow-required"
     }
   ]
 }

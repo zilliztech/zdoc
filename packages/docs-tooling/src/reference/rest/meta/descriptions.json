@@ -541,17 +541,5 @@
         "description": "モデルプロバイダー統合を管理し、認証情報を検証するエンドポイント。"
       }
     }
-  },
-  {
-    "name": "cluster-version-selection-v2",
-    "description": "Endpoints for querying eligible cluster version options for creation and restore.",
-    "x-i18n": {
-      "zh-CN": {
-        "description": "查询新建与恢复场景下可选集群版本的接口。"
-      },
-      "ja-JP": {
-        "description": "作成とリストアで選択可能なクラスターバージョンのオプションを照会するエンドポイント。"
-      }
-    }
   }
 ]
