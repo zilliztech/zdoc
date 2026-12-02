@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "multi-tenancy",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "multi-tenancy",
+    "dev_commit": "d01d6eccbb2298a9ce95eb00428ef945ee56f2ce",
+    "en_path": "content/en/guides/tutorials/architecture/best-practices/multi-tenancy.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/multi-tenancy.json",
+    "file_sha256": "ba6d71b70deb83727663e16706a4a4ec6d081f87857bf65b22d2bf427e8e1169",
+    "channels": {
+      "current_sha256": "6e523bbdb42c19e16cc0d51542268ab168cb1a97770f0a533814ec8835332327",
+      "next_sha256": "6e523bbdb42c19e16cc0d51542268ab168cb1a97770f0a533814ec8835332327"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "8645921d287ce522a02522417a94a348ef5bb982d3665f0bfad7a3922b57e69c",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-02T03:19:40.768Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "514e344b44cf8e07f55c7bbf83ced70ec5e06a5db9fbb66c8fdba08d6846345f",
+      "zh_sha256": "38b0d1674b88e78421bb0afa8e55768c5d7fa2dea791d4012db3cf355a01d5bb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "multi-tenancy-strategies",
+      "en_sha256": "51d05c22d07b35a87af979a5ef18e781663f183c4ab8d2a73a93898f0ea466fa",
+      "zh_sha256": "e4f2801f0a9a2081f730442a8406501c29648c0616d8e6c1ad32c987598ab547",
+      "code_blocks": []
+    },
+    {
+      "anchor": "database-level-multi-tenancy",
+      "en_sha256": "7257639ba79f5fa16e5b0ae8b0028176f878c3596bba868b01538e8b41e5078a",
+      "zh_sha256": "53fae12bfaf2d135a6bec7c30ba3c955041246aff24d5fd8e1168054dd85684b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "collection-level-multi-tenancy",
+      "en_sha256": "f7a0e549a5b643033e4e86bbc6ac977068512515ac1f9024e18cb6f5e74a922d",
+      "zh_sha256": "86399196872758c5972876fef672d68501b6d83d06198221b2d2a7c7015644e6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "partition-level-multi-tenancy",
+      "en_sha256": "4b29fcae316497e67df8c048dfa5641f83b8501b0b454e7f6399eb5ae22d5cd4",
+      "zh_sha256": "2c088380f0ddb575e4d7f0cbaa40715ee4e17f7a8721417700a7f20f511dce70",
+      "code_blocks": []
+    },
+    {
+      "anchor": "partition-key-level-multi-tenancy",
+      "en_sha256": "1cc257099f3097890ec4e7d670b5f80c605fa52de57b44c344b0a1ea8899acfb",
+      "zh_sha256": "94f83d3be811757354e94002dea9523d1fdcde50a0c53d3374ff3616f17cfb8e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choosing-the-right-multi-tenancy-strategy",
+      "en_sha256": "9ab5b3ef25419c673ce43e0c9f5d95c5efa98e117a9ee9c09436e9b4d20c4472",
+      "zh_sha256": "228ae05b00e36b5f3d629268661d8c252d5b70fdc5a8c26ae667d519f1cf8c4e",
+      "code_blocks": []
+    }
+  ]
+}
