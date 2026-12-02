@@ -1,27 +1,39 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const {DEFAULT_BASE, changedPaths, parseArgs, renderSummary, runVerifyMeta, touchesDir} = require('./verify-rest-meta')
+const {DEFAULT_BASE, changedPaths, parseArgs, preflightBase, renderSummary, runVerifyMeta, touchesDir} = require('./verify-rest-meta')
 
 const NODE = process.execPath
 const GENERATOR = `${NODE} packages/docs-tooling/src/reference/rest/conformance/inventory/generate-inventory.mjs`
 const FORMAT = `${NODE} packages/docs-tooling/src/reference/rest/index.js rest-upstream-format`
 const LIFECYCLE = `${NODE} scripts/verify-rest-lifecycle-evidence.mjs`
 const SELECTOR = path => `${NODE} scripts/docs-workflow/select-tests-for-changes.js --json ${path}`
+const SMOKE = `${NODE} scripts/rest-upstream/smoke-integrated-spec.mjs`
+const AUDIT = `${NODE} scripts/rest-upstream/fragment-audit-report.mjs --json`
+const LS_REMOTE = 'git ls-remote origin master'
+const PS_CHECK = '/bin/sh -c ps -eo command 2>/dev/null | grep "[r]un-vitest-groups" || true'
+const REMOTE_SHA = '1'.repeat(40)
 
 function fakeSpawn(log, outcomes = {}) {
+  // Preflight defaults keep existing scenarios focused on their own steps:
+  // a fresh base and no concurrent grouped-gate run.
+  const defaults = {
+    [LS_REMOTE]: {stdout: `${REMOTE_SHA}\trefs/heads/master\n`},
+    [PS_CHECK]: {stdout: ''},
+  }
   return (file, args, options) => {
     const command = [file, ...args].join(' ')
     log.push({command, stdio: options?.stdio})
-    const canned = outcomes[command]
+    const canned = outcomes[command] !== undefined ? outcomes[command] : defaults[command]
     return {status: 0, stdout: '', stderr: '', ...(canned === undefined ? {} : canned)}
   }
 }
 
-function gitFake({tracked = [], untracked = [], inventoryDirty = ''} = {}) {
+function gitFake({tracked = [], untracked = [], inventoryDirty = '', localSha = REMOTE_SHA} = {}) {
   return args => {
     if (args[0] === 'diff' && args[1] === '--name-only') return tracked.join('\n')
     if (args[0] === 'ls-files') return untracked.join('\n')
     if (args[0] === 'status') return inventoryDirty
+    if (args[0] === 'rev-parse') return `${localSha}\n`
     throw new Error(`unexpected git call: ${args.join(' ')}`)
   }
 }
@@ -32,13 +44,17 @@ test('parseArgs defaults to the origin base and collects positional paths', () =
   assert.equal(args.base, 'origin/master')
   assert.deepEqual(args.paths, ['a', 'b'])
   assert.equal(args.skipPnpm, false)
+  assert.equal(args.skipSmoke, false)
+  assert.equal(args.allowStaleBase, false)
   assert.equal(args.json, false)
 })
 
 test('parseArgs accepts --base, flags, and a -- separator', () => {
-  const args = parseArgs(['--base', 'origin/main', '--skip-pnpm', '--json', '--', 'x', '--weird'])
+  const args = parseArgs(['--base', 'origin/main', '--skip-pnpm', '--skip-smoke', '--allow-stale-base', '--json', '--', 'x', '--weird'])
   assert.equal(args.base, 'origin/main')
   assert.equal(args.skipPnpm, true)
+  assert.equal(args.skipSmoke, true)
+  assert.equal(args.allowStaleBase, true)
   assert.equal(args.json, true)
   assert.deepEqual(args.paths, ['x', '--weird'])
   assert.throws(() => parseArgs(['--unknown']), /Unsupported argument/)
@@ -69,22 +85,106 @@ test('touchesDir covers the directory itself and children, not siblings', () => 
   assert.equal(touchesDir('packages/x/meta/lifecycle-evidence/a.json', dir), false)
 })
 
-test('a fragment edit runs the full ceremony: generator, format, union, gates, whitespace', async () => {
+test('preflightBase fails on a stale base and names the fix', () => {
+  const steps = []
+  const record = (name, command, status, detail) => steps.push({name, command, status, detail})
+  const ok = preflightForTest({record, localSha: '2'.repeat(40)})
+  assert.equal(ok, false)
+  const preflight = steps[0]
+  assert.equal(preflight.status, 'fail')
+  assert.match(preflight.detail, /diverges from origin/)
+  assert.match(preflight.detail, /merge origin\/master into this branch/)
+})
+
+test('preflightBase tolerates a stale base only under --allow-stale-base', () => {
+  const steps = []
+  const record = (name, command, status, detail) => steps.push({name, command, status, detail})
+  assert.equal(preflightForTest({record, localSha: '2'.repeat(40), allowStaleBase: true}), true)
+  assert.equal(steps[0].status, 'pass')
+  assert.match(steps[0].detail, /tolerated by --allow-stale-base/)
+})
+
+test('preflightBase skips for a non-remote-tracking base', () => {
+  const steps = []
+  const record = (name, command, status, detail) => steps.push({name, command, status, detail})
+  const args = {base: 'HEAD', allowStaleBase: false, skipSmoke: true}
+  assert.equal(preflightForTest({record, args}), true)
+  assert.equal(steps[0].status, 'skipped')
+  assert.match(steps[0].detail, /not remote-tracking/)
+})
+
+test('preflightBase warns when a grouped-gate run is already active', () => {
+  const steps = []
+  const record = (name, command, status, detail) => steps.push({name, command, status, detail})
+  assert.equal(preflightForTest({record, busy: 'node run-vitest-groups.mjs --scope shared-docs\n', skipSmoke: false}), true)
+  assert.equal(steps[0].status, 'pass')
+  assert.match(steps[0].detail, /grouped-gate run appears active/)
+})
+
+function preflightForTest({record, args = {base: 'origin/master', allowStaleBase: false, skipSmoke: true}, localSha, busy = '', allowStaleBase, skipSmoke}) {
+  const merged = {
+    ...args,
+    ...(allowStaleBase !== undefined ? {allowStaleBase} : {}),
+    ...(skipSmoke !== undefined ? {skipSmoke} : {}),
+  }
+  const spawnFn = (file, commandArgs) => {
+    const command = [file, ...commandArgs].join(' ')
+    if (command === LS_REMOTE) return {status: 0, stdout: `${REMOTE_SHA}\trefs/heads/master\n`}
+    if (command === PS_CHECK) return {status: 0, stdout: busy}
+    throw new Error(`unexpected spawn: ${command}`)
+  }
+  return preflightBase({args: merged, spawnFn, gitFn: gitFake({localSha}), cwd: process.cwd(), record})
+}
+
+test('a fragment edit runs the full ceremony: preflight, generator, format, smoke, audit, union, gates, whitespace', async () => {
   const log = []
   const fragment = 'packages/docs-tooling/src/reference/rest/meta/openapi/04-vector-operations-v2.json'
   const spawnFn = fakeSpawn(log, {
     [SELECTOR(fragment)]: {stdout: `${JSON.stringify({commands: ['echo one', 'echo two']})}\n`},
+    [AUDIT]: {stdout: JSON.stringify({misplacedExamples: [1, 2], placeholderData: [], opaqueData: [], successNoData: [], exampleShapeMismatches: []})},
   })
   const result = await runVerifyMeta({argv: [fragment], spawnFn, gitFn: gitFake({inventoryDirty: 'M schema-inventory.json'})})
   assert.equal(result.ok, true)
   const names = log.map(entry => entry.command)
-  assert.equal(names[0], GENERATOR)
-  assert.equal(names[1], FORMAT)
-  assert.equal(names[2], SELECTOR(fragment))
-  assert.deepEqual(names.slice(3), ['/bin/sh -c echo one', '/bin/sh -c echo two', 'pnpm test:rest-publication-contract', 'pnpm test:workflow-policy', `git diff --check origin/master`])
+  assert.deepEqual(names.slice(0, 6), [LS_REMOTE, PS_CHECK, GENERATOR, FORMAT, SMOKE, AUDIT])
+  assert.equal(names[6], SELECTOR(fragment))
+  assert.deepEqual(names.slice(7), ['/bin/sh -c echo one', '/bin/sh -c echo two', 'pnpm test:rest-publication-contract', 'pnpm test:workflow-policy', `git diff --check origin/master`])
   const inventory = result.steps.find(step => step.name === 'schema-inventory')
   assert.match(inventory.detail, /commit it with the fragments/)
   assert.equal(result.steps.find(step => step.name === 'lifecycle-evidence').status, 'skipped')
+  assert.equal(result.steps.find(step => step.name === 'preflight').status, 'pass')
+  assert.equal(result.steps.find(step => step.name === 'integrated-spec-smoke').status, 'pass')
+  const audit = result.steps.find(step => step.name === 'fragment-audit-report')
+  assert.equal(audit.status, 'pass')
+  assert.match(audit.detail, /2 finding\(s\) across 5 classes/)
+})
+
+test('--skip-smoke skips the generation smoke but keeps the audit report', async () => {
+  const log = []
+  const fragment = 'packages/docs-tooling/src/reference/rest/meta/openapi/05-collection-operations-v2.json'
+  const result = await runVerifyMeta({
+    argv: ['--skip-smoke', '--skip-pnpm', fragment],
+    spawnFn: fakeSpawn(log, {[SELECTOR(fragment)]: {stdout: JSON.stringify({commands: []})}}),
+    gitFn: gitFake({}),
+  })
+  assert.equal(result.ok, true)
+  const commands = log.map(entry => entry.command)
+  assert.equal(commands.includes(SMOKE), false)
+  assert.equal(commands.includes(AUDIT), true)
+  assert.equal(result.steps.find(step => step.name === 'integrated-spec-smoke').status, 'skipped')
+})
+
+test('a fragment edit that fails generation stops the ceremony', async () => {
+  const log = []
+  const fragment = 'packages/docs-tooling/src/reference/rest/meta/openapi/06-database-operations-v2.json'
+  const result = await runVerifyMeta({
+    argv: [fragment],
+    spawnFn: fakeSpawn(log, {[SMOKE]: {status: 1}}),
+    gitFn: gitFake({}),
+  })
+  assert.equal(result.ok, false)
+  assert.equal(result.steps.find(step => step.name === 'integrated-spec-smoke').status, 'fail')
+  assert.equal(result.steps.find(step => step.name === 'test-union'), undefined)
 })
 
 test('a clean regeneration reports the inventory as already current', async () => {
@@ -115,6 +215,8 @@ test('a lifecycle-evidence edit verifies the evidence tree without the fragment 
   assert.equal(commands.includes(GENERATOR), false)
   assert.equal(commands.includes(LIFECYCLE), true)
   assert.equal(commands.includes(FORMAT), true)
+  assert.equal(commands.includes(SMOKE), false)
+  assert.equal(result.steps.find(step => step.name === 'integrated-spec-smoke').status, 'skipped')
 })
 
 test('a selector throw fails the run and stops before any union command', async () => {
@@ -168,12 +270,13 @@ test('a failing contract gate stops before the whitespace check', async () => {
   assert.equal(result.steps.find(step => step.name === 'whitespace'), undefined)
 })
 
-test('no changed paths short-circuits the ceremony', async () => {
+test('no changed paths short-circuits the ceremony after the preflight', async () => {
   const log = []
   const result = await runVerifyMeta({argv: [], spawnFn: fakeSpawn(log), gitFn: gitFake({})})
   assert.equal(result.ok, true)
   assert.match(result.note, /no changed paths/)
-  assert.equal(log.length, 0)
+  const commands = log.map(entry => entry.command)
+  assert.deepEqual(commands, [LS_REMOTE, PS_CHECK])
 })
 
 test('renderSummary keeps failures visible in the final line', () => {

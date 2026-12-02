@@ -275,14 +275,21 @@
         "packages/docs-tooling/src/reference/rest/customAttributes.contract.test.js",
         "packages/docs-tooling/src/reference/rest/refGen.next-channel.test.js",
         "packages/docs-tooling/src/reference/rest/templates/**",
-        "packages/docs-tooling/src/reference/rest/templates/reference.mdx"
+        "packages/docs-tooling/src/reference/rest/templates/reference.mdx",
+        "packages/docs-tooling/src/reference/rest/conformance/suites/**",
+        "packages/docs-tooling/src/reference/rest/conformance/fragmentQualityScan.mjs",
+        "packages/docs-tooling/src/reference/rest/conformance/fragment-lint.test.mjs",
+        "packages/docs-tooling/src/reference/rest/conformance/fragment-quality-baseline.json"
       ],
       "focusedTests": [
         "node --test packages/docs-tooling/src/reference/rest/integratedSpecBuilder.test.js packages/docs-tooling/src/reference/rest/integratedSpecArtifacts.test.js packages/docs-tooling/src/reference/rest/fragmentCollection.test.js packages/docs-tooling/src/reference/rest/index.integrated-spec.test.js packages/docs-tooling/src/reference/rest/restCompletenessReceipt.test.js packages/docs-tooling/src/reference/rest/restDerivationManifest.test.js packages/docs-tooling/src/reference/rest/refGen.route-scope.test.js packages/docs-tooling/src/reference/rest/specLoader.test.js packages/docs-tooling/src/reference/rest/refGen.next-channel.test.js packages/docs-tooling/src/reference/rest/lifecycle.test.js packages/docs-tooling/src/reference/rest/milvusTargetHygiene.test.js packages/docs-tooling/src/reference/rest/refGen.beta-tier.test.js packages/docs-tooling/src/reference/rest/refGen.availability.test.js",
         "node --test packages/docs-tooling/src/reference/rest/conformance/inventory/inventory.test.mjs",
         "node --test scripts/rest-upstream/assert-track-projection.test.js",
         "node packages/docs-tooling/src/reference/rest/refGen.plane.test.js",
-        "node packages/docs-tooling/src/reference/rest/refGen.lang-filter.test.js"
+        "node packages/docs-tooling/src/reference/rest/refGen.lang-filter.test.js",
+        "node --test packages/docs-tooling/src/reference/rest/conformance/fragment-lint.test.mjs",
+        "node --test packages/docs-tooling/src/reference/rest/conformance/suites/cases-integrity.test.mjs",
+        "node --test packages/docs-tooling/src/reference/rest/conformance/suites/goldens-integrity.test.mjs"
       ],
       "harnesses": [
         "pnpm test:rest-publication-contract"
@@ -335,7 +342,10 @@
         "node --test scripts/rest-upstream/refresh-lifecycle-inventory.test.js",
         "node --test scripts/rest-upstream/assert-track-projection.test.js",
         "node --test scripts/rest-upstream/verify-rest-meta.test.js",
-        "node --test scripts/rest-upstream/webcontent-sync-drift.test.js"
+        "node --test scripts/rest-upstream/webcontent-sync-drift.test.js",
+        "node --test scripts/rest-upstream/fragment-audit-report.test.js",
+        "node --test scripts/rest-upstream/smoke-integrated-spec.test.js",
+        "node --test scripts/rest-upstream/adjudication-lib.test.js"
       ],
       "harnesses": [
         "pnpm test:rest-publication-contract"
