@@ -86,6 +86,10 @@ test('rejects generated REST endpoint documents omitted from the sidebar', () =>
 })
 
 test('validates document targets for every generated reference sidebar', () => {
+  assert.ok(referenceSidebarTargets.length >= 8)
+  for (const target of referenceSidebarTargets) {
+    assert.match(target.sidebar, /\.sidebar\.js$/, `expected .sidebar.js filename, got ${target.sidebar}`)
+  }
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'reference-sidebar-targets-'))
   const generatedDir = path.join(root, 'config/generated')
   const referenceDir = path.join(root, 'reference')

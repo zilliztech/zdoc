@@ -137,7 +137,7 @@ export function referenceSidebarTargets(): readonly ReferenceSidebarTarget[] {
         ? outputDir.slice(referenceRoot.length)
         : manual.presentation!.documentIdPrefix;
       return Object.freeze({
-        sidebar: manual.presentation!.sidebar,
+        sidebar: `${manual.presentation!.sidebar}.sidebar.js`,
         idPrefix,
       });
     }),
