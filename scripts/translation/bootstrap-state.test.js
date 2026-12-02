@@ -65,6 +65,7 @@ const REFERENCE_LANDING_SOURCES = [
   'content/en/reference/api/go/go/go.md',
   'content/en/reference/cli/cli/Overview.md',
   'content/en/reference/api/cpp/cpp/cpp.md',
+  'content/en/reference/api/rust/rust/rust.md',
 ];
 
 function referenceLandingsFixture({state = {}, targetFiles = true} = {}) {
@@ -79,7 +80,8 @@ function referenceLandingsFixture({state = {}, targetFiles = true} = {}) {
         : sourcePath.includes('/api/java/') ? 'java'
           : sourcePath.includes('/api/nodejs/') ? 'node'
             : sourcePath.includes('/api/go/') ? 'go'
-              : sourcePath.includes('/api/cpp/') ? 'cpp' : 'cli',
+              : sourcePath.includes('/api/cpp/') ? 'cpp'
+                : sourcePath.includes('/api/rust/') ? 'rust' : 'cli',
       sourcePath,
       sourceHash: sha256(`# ${sourcePath}\n`),
     })).sort((left, right) => left.manual.localeCompare(right.manual) || left.sourcePath.localeCompare(right.sourcePath)),
