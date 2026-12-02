@@ -1085,6 +1085,9 @@ export async function runSchedule(
       const prBodyInput = buildPrBodyInputFromDraftResult(draftResult, {
         baseCommit: decision.baseEnCommit ?? undefined,
         newCommit: decision.newEnCommit,
+        repo,
+        branch: decision.branch,
+        sourcePath: `localized-docs/zh-CN/guides/pages/${page.pageId}/source.md`,
       })
       let prBody = renderPrBody(prBodyInput)
 

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   REVIEW_TODOS_END_MARKER,
   REVIEW_TODOS_START_MARKER,
+  extractChannelDiffSections,
   projectChannelPreview,
   renderPrBody,
   type PrBodyInput,
@@ -23,18 +24,26 @@ function makeBasePrBodyInput(overrides: Partial<PrBodyInput> = {}): PrBodyInput 
     mode: 'incremental',
     enBaseVersion: {
       devCommit: '5a62906a45a4e3250c619a5efcfa4de3f83a8eb6',
-      summary: 'Prod 与 UAT 一致',
     },
     enNewVersion: {
       devCommit: '9f8e7d6c5b4a3210fedcba9876543210abcdef12',
-      summary: 'Prod 无变化；仅 UAT 合并两段并新增 1 步检查',
+      summary: 'Prod 无变化；仅 UAT 通道更新',
     },
-    factChanges: {
-      numbersAndLimits: [],
-      codeBlocks: ['python: 无变化；若有变化且无中国站定制则程序原样同步，不走 LLM'],
-      links: [],
-      steps: ['UAT 新增 1 步'],
+    links: {
+      enSourceUrl:
+        'https://github.com/zilliztech/zdoc/blob/9f8e7d6c5b4a3210fedcba9876543210abcdef12/content/en/guides/tutorials/development/insert-and-delete/delete-entities.md',
+      enCompareUrl:
+        'https://github.com/zilliztech/zdoc/compare/5a62906a45a4e3250c619a5efcfa4de3f83a8eb6...9f8e7d6c5b4a3210fedcba9876543210abcdef12',
+      zhRenderedUrl:
+        'https://github.com/zilliztech/zdoc/blob/translate/zh-guides-delete-entities/localized-docs/zh-CN/guides/pages/delete-entities/source.md',
     },
+    sectionChanges: [
+      {
+        sectionAnchor: 'delete-entities-by-filtering-conditions',
+        summary: '更新 2 处正文',
+      },
+    ],
+    codeBlockSyncNotes: ['`delete-entities-by-filtering-conditions::code-0`（python）：与英文一致，已原样同步'],
     autoChecks: {
       untouchedBytePreserved: true,
       codeProtectionPassed: true,
@@ -42,9 +51,6 @@ function makeBasePrBodyInput(overrides: Partial<PrBodyInput> = {}): PrBodyInput 
       mdxAndChannelPassed: true,
       linksAndImagesChecked: true,
     },
-    reliableChanges: [
-      '英文在 UAT 通道将两段操作合并并新增检查句，工具已译为“提交删除请求前，请核对过滤表达式。”，其余未涉及段落逐字保留。',
-    ],
     reviewTodos: [
       {
         id: 'interstitial-zh:1',
@@ -57,36 +63,31 @@ function makeBasePrBodyInput(overrides: Partial<PrBodyInput> = {}): PrBodyInput 
         zhCurrent: '**提示：** 下方示例中的颜色值仅作演示。',
       },
     ],
-    dualChannelEvidence: [
+    channelDiffSections: [
       {
-        sectionAnchor: 'delete-entities-by-filtering-conditions',
-        baseSummary: '两段操作',
-        currentSummary: '未变，仍为两段',
-        nextSummary: '合并为一段并新增过滤表达式核对句',
+        label: '基于过滤表达式批量删除 Entity (`#delete-entities-by-filtering-conditions`)',
+        currentMarkdown: '使用过滤表达式选中要删除的 Entity。\n\n**提示：** 下方示例中的颜色值仅作演示。',
+        nextMarkdown: '使用过滤表达式选中要删除的 Entity。提交删除请求前，请核对过滤表达式。',
       },
     ],
-    previewExcerpts: {
-      anchor: 'delete-entities-by-filtering-conditions',
-      currentNote: '预期：与现网完全一致，保留原有两段操作及中间提示。',
-      nextNote: '预期：两段合并并出现新增检查句，颜色提示拟移至代码示例正上方。',
-      currentMarkdown: '使用过滤表达式选中要删除的 Entity。\n\n**提示：** 下方示例中的颜色值仅作演示。',
-      nextMarkdown: '使用过滤表达式选中要删除的 Entity。提交删除请求前，请核对过滤表达式。',
-    },
     ...overrides,
   }
 }
 
-describe('localized-docs core/pr-body (Design §5.3 & WP4 controlled markers)', () => {
-  it('renders Sections ①, ②, ③ for delete-entities with exact controlled review-todos markers', () => {
+describe('localized-docs core/pr-body (Option A concise template & WP4 controlled markers)', () => {
+  it('renders concise header with clickable links, section table, review-todos, and collapsible channel diff only when Prod != UAT', () => {
     const md = renderPrBody(makeBasePrBodyInput())
 
-    expect(md).toContain('#### ① PR 页首信息与变更摘要（只给主审）')
-    expect(md).toContain('#### ② 改稿说明与待主审决定（只留在 PR）')
-    expect(md).toContain('#### ③ 对照中文页面：网站读者会看到什么？（候选预览摘录）')
-    expect(md).toContain('`dev@5a62906`')
-    expect(md).toContain('`dev@9f8e7d6`')
-    expect(md).toContain('**Prod 候选预览 · 当前版**')
-    expect(md).toContain('**UAT 候选预览 · 下一版**')
+    expect(md).toContain('## 中文 Guides 翻译审校：`delete-entities`')
+    expect(md).toContain('`dev@5a62906` ➔ [`dev@9f8e7d6`](https://github.com/zilliztech/zdoc/blob/')
+    expect(md).toContain('[查看英文 Diff](https://github.com/zilliztech/zdoc/compare/')
+    expect(md).toContain('[查看完整中文渲染页（`source.md`）](https://github.com/zilliztech/zdoc/blob/translate/zh-guides-delete-entities/')
+    expect(md).toContain('### 变更摘要')
+    expect(md).toContain('| `#delete-entities-by-filtering-conditions` | 更新 2 处正文 |')
+    expect(md).toContain('### Prod / UAT 通道差异小节')
+    expect(md).toContain('<details>')
+    expect(md).toContain('**Prod（当前版）**')
+    expect(md).toContain('**UAT（下一版）**')
 
     const controlled = extractControlledTodoBlock(md)
     const checkboxes = controlled.match(/^- \[[ xX]\] /gm) ?? []
@@ -95,11 +96,32 @@ describe('localized-docs core/pr-body (Design §5.3 & WP4 controlled markers)', 
     expect(controlled).toContain('interstitial-zh')
   })
 
-  it('emits zero checkboxes inside controlled markers when reviewTodos is empty', () => {
-    const md = renderPrBody(makeBasePrBodyInput({ reviewTodos: [] }))
+  it('omits duplicate body previews when Prod and UAT are identical and humanizes __h1__ for initial translations', () => {
+    const md = renderPrBody(
+      makeBasePrBodyInput({
+        pageId: 'scalar-index-overview',
+        mode: 'initial',
+        enBaseVersion: null,
+        sectionChanges: [
+          { sectionAnchor: '__h1__', summary: '新增 4 处正文' },
+          { sectionAnchor: 'index-types', summary: '新增 9 处正文' },
+        ],
+        codeBlockSyncNotes: [],
+        reviewTodos: [],
+        channelDiffSections: [],
+      }),
+    )
+
+    expect(md).toContain('新页首译（Cloud Guides）')
+    expect(md).toContain('Prod 与 UAT 通道内容一致（无 `<NextChannel>` 差异）')
+    expect(md).toContain('| 文首概览 | 新增 4 处正文 |')
+    expect(md).not.toContain('__h1__')
+    expect(md).not.toContain('未涉及段落逐字保留')
+    expect(md).not.toContain('### Prod / UAT 通道差异小节')
     expect(md).toContain('✅ 待确认项（0 项）')
+
     const controlled = extractControlledTodoBlock(md)
-    expect(controlled).toContain('_当前无待主审确认项。_')
+    expect(controlled).toContain('_当前无待主审确认项，审校译文无误即可合入。_')
     const checkboxes = controlled.match(/^- \[[ xX]\] /gm) ?? []
     expect(checkboxes).toHaveLength(0)
   })
@@ -129,7 +151,6 @@ describe('localized-docs core/pr-body (Design §5.3 & WP4 controlled markers)', 
       }),
     )
 
-    // Only one pair of markers exists
     expect(md.split(REVIEW_TODOS_START_MARKER)).toHaveLength(2)
     expect(md.split(REVIEW_TODOS_END_MARKER)).toHaveLength(2)
 
@@ -138,6 +159,19 @@ describe('localized-docs core/pr-body (Design §5.3 & WP4 controlled markers)', 
     const checked = controlled.match(/^[ \t]*- \[[xX]\] /gm) ?? []
     expect(unchecked).toHaveLength(2)
     expect(checked).toHaveLength(0)
+  })
+
+  it('extractChannelDiffSections returns empty when identical and only differing sections otherwise', () => {
+    const identical = '# 标题\n\n## 小节 A\\{#sec-a}\n\n同样内容。\n'
+    expect(extractChannelDiffSections(identical, identical)).toEqual([])
+
+    const current = '# 标题\n\n## 小节 A\\{#sec-a}\n\n相同内容。\n\n## 小节 B\\{#sec-b}\n\n现网版本。\n'
+    const next = '# 标题\n\n## 小节 A\\{#sec-a}\n\n相同内容。\n\n## 小节 B\\{#sec-b}\n\n下一版内容。\n'
+    const diffs = extractChannelDiffSections(current, next)
+    expect(diffs).toHaveLength(1)
+    expect(diffs[0].label).toContain('#sec-b')
+    expect(diffs[0].currentMarkdown).toContain('现网版本。')
+    expect(diffs[0].nextMarkdown).toContain('下一版内容。')
   })
 
   it('projects CURRENT and NEXT preview markdown cleanly with projectChannelPreview', () => {
