@@ -17,6 +17,7 @@ const pageId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 export function isProvenNonGuidesFetchJobs(jobs, run) {
   if (!Array.isArray(jobs) || !Number.isSafeInteger(run?.id) || run.id < 1 || run.run_attempt !== 1) return false
+  if (jobs.length === 0) return run.status === 'completed' && run.conclusion === 'cancelled'
   let skippedSources = false, skippedAssemble = false
   for (const job of jobs) {
     if (!job || typeof job !== 'object' || job.run_id !== run.id || job.run_attempt !== 1 || typeof job.name !== 'string') return false
