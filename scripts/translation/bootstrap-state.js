@@ -72,6 +72,8 @@ function groupTargetRoots(group) {
     node: ['content/zh-CN/reference/api/nodejs'],
     go: ['content/zh-CN/reference/api/go'],
     cli: ['content/zh-CN/reference/cli'],
+    cpp: ['content/zh-CN/reference/api/cpp'],
+    rust: ['content/zh-CN/reference/api/rust'],
     rest: ['content/zh-CN/reference/api/restful'],
   }[group] || [];
 }
@@ -101,7 +103,7 @@ function expectedReferenceManual(sourcePath) {
   const relative = sourcePath.slice('content/en/reference/'.length);
   return [
     ['api/python', 'python'], ['api/java', 'java'], ['api/nodejs', 'node'],
-    ['api/go', 'go'], ['api/cpp', 'cpp'], ['api/restful', 'rest'], ['cli', 'cli'],
+    ['api/go', 'go'], ['api/cpp', 'cpp'], ['api/rust', 'rust'], ['api/restful', 'rest'], ['cli', 'cli'],
   ].find(([prefix]) => relative === prefix || relative.startsWith(`${prefix}/`))?.[1];
 }
 

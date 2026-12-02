@@ -335,6 +335,9 @@ function hashLocalizationInputs(repositoryRoot, site, {trackedInputInventory, ca
   let candidateActual = [];
   let candidateDirty = [];
   let candidateDeleted = [];
+  let candidateEnglishSidebars = [];
+  const isCandidateEnglishSidebar = relativePath =>
+    /^generated\/en\/sidebars\/[a-z0-9-]+\.(?:sidebar|items)\.js$/u.test(relativePath);
   if (candidateWorkspace) {
     const targetDefinitions = translationTargets.map(target => ({
       target,
@@ -363,11 +366,15 @@ function hashLocalizationInputs(repositoryRoot, site, {trackedInputInventory, ca
       owner: localizationDefinitions.find(entry => isInputPath(relativePath, entry.definition)),
     })).find(({relativePath, owner}) => owner &&
       !isInputPath(relativePath, candidateWorkspace.definition) &&
-      !(owner.label === 'English release' && pathInRoot(relativePath, 'generated/en/sidebars')));
+      !(owner.label === 'English release' && isCandidateEnglishSidebar(relativePath)));
     if (unrelated) {
       throw new Error(`Candidate workspace ${candidateWorkspace.target} cannot accept dirty ${unrelated.owner.label} input: ${unrelated.relativePath}`);
     }
     candidateDirty = dirty.filter(relativePath => isInputPath(relativePath, candidateWorkspace.definition));
+    if (site === 'en') {
+      candidateEnglishSidebars = dirty.filter(relativePath =>
+        isCandidateEnglishSidebar(relativePath) && isInputPath(relativePath, definition));
+    }
     const candidateActualSet = new Set(candidateActual);
     candidateDeleted = targetOwnedTracked
       .filter(relativePath => isInputPath(relativePath, candidateWorkspace.definition))
@@ -376,16 +383,18 @@ function hashLocalizationInputs(repositoryRoot, site, {trackedInputInventory, ca
     assertNoInputPathCollisions([...new Set([...targetOwnedTracked, ...candidateActual])]);
   }
   const allowedCandidates = new Set(candidateDirty);
+  const allowedCandidateSidebars = new Set(candidateEnglishSidebars);
   const candidateDeletedSet = new Set(candidateDeleted);
   const selected = [...new Set([
     ...[...tracked].filter(relativePath =>
       isInputPath(relativePath, definition) && !candidateDeletedSet.has(relativePath)),
-    ...actual.filter(relativePath => allowedCandidates.has(relativePath)),
+    ...actual.filter(relativePath => allowedCandidates.has(relativePath) || allowedCandidateSidebars.has(relativePath)),
   ])].sort(compareBinary);
   assertNoInputPathCollisions(selected);
   assertNoRetiredManifestInputs([...selected, ...candidateDirty, ...candidateDeleted]);
   const actualSet = new Set(actual);
-  const untracked = actual.filter(relativePath => !tracked.has(relativePath) && !allowedCandidates.has(relativePath));
+  const untracked = actual.filter(relativePath =>
+    !tracked.has(relativePath) && !allowedCandidates.has(relativePath) && !allowedCandidateSidebars.has(relativePath));
   if (untracked.length > 0) {
     throw new Error(`Localization input must be tracked: ${untracked[0]}`);
   }
@@ -396,7 +405,7 @@ function hashLocalizationInputs(repositoryRoot, site, {trackedInputInventory, ca
   }
   const records = selected.map(relativePath => {
     const {bytes, mode, nlink} = secureReadRegularFile(repositoryRoot, relativePath, 'localization input');
-    if (candidateWorkspace && allowedCandidates.has(relativePath) && nlink !== 1) {
+    if (candidateWorkspace && (allowedCandidates.has(relativePath) || allowedCandidateSidebars.has(relativePath)) && nlink !== 1) {
       throw new Error(`Candidate workspace localization input must not be a hard link: ${relativePath}`);
     }
     return {path: relativePath, mode, sha256: hashBytes(bytes)};
