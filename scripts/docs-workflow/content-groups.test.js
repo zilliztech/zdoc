@@ -11,7 +11,7 @@ const {
 } = require('./content-groups');
 
 test('lists content groups in publication order', () => {
-  assert.deepEqual(listContentGroups(), ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rest']);
+  assert.deepEqual(listContentGroups(), ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest']);
 });
 
 test('defines the Python content group ownership contract', () => {
@@ -32,13 +32,16 @@ test('defines the Python content group ownership contract', () => {
 });
 
 test('exposes publication-registry snapshots for revision inventory generation', () => {
-  // rest is spec-generated and node generates from the shared-docs Git lock; neither
-  // resolves a Lark source snapshot.
+  // rest is spec-generated, and node and rust generate from the shared-docs Git
+  // lock; none of them resolves a Lark source snapshot.
   assert.equal(getContentGroup('rest').sourceSnapshots.length, 0);
   assert.equal(getContentGroup('node').sourceSnapshots.length, 0);
   assert.equal(getContentGroup('node').hasLarkSources, false);
   assert.equal(getContentGroup('node').hasSharedSources, true);
-  for (const group of listContentGroups().filter((name) => name !== 'rest' && name !== 'node')) {
+  assert.equal(getContentGroup('rust').sourceSnapshots.length, 0);
+  assert.equal(getContentGroup('rust').hasLarkSources, false);
+  assert.equal(getContentGroup('rust').hasSharedSources, true);
+  for (const group of listContentGroups().filter((name) => name !== 'rest' && name !== 'node' && name !== 'rust')) {
     assert.ok(getContentGroup(group).sourceSnapshots.length > 0, group);
     assert.equal(Object.isFrozen(getContentGroup(group).sourceSnapshots), true, group);
     assert.equal(getContentGroup(group).hasSharedSources, false, group);
@@ -55,7 +58,7 @@ test('owns exactly one revision inventory per English publication group', () => 
 
 test('checkpoints the English Reference root manifest with every English producer', () => {
   const manifest = 'content/en/reference/content-manifest.json';
-  for (const group of ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rest']) {
+  for (const group of ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest']) {
     assert.equal(getContentGroup(group).ownedPaths.includes(manifest), true, group);
   }
 });
@@ -73,11 +76,12 @@ test('defines a bounded translation-only landing group', () => {
     'content/en/reference/api/go/go/go.md',
     'content/en/reference/cli/cli/Overview.md',
     'content/en/reference/api/cpp/cpp/cpp.md',
+    'content/en/reference/api/rust/rust/rust.md',
   ]);
   assert.deepEqual(landings.forceTranslationPaths, landings.ownedPaths);
   assert.equal(Object.isFrozen(landings.forceTranslationPaths), true);
   for (const group of listContentGroups()) assert.equal(getContentGroup(group).forceTranslationPaths, undefined, group);
-  assert.deepEqual(listContentGroups(), ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rest']);
+  assert.deepEqual(listContentGroups(), ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest']);
 });
 
 test('consumes the Chinese manifest-owned Guides registry contract', () => {
@@ -110,7 +114,7 @@ test('derives preservation metadata without a legacy path map', () => {
 
 test('configures durable translation batches for Guides only', () => {
   assert.equal(getContentGroup('guides').durableTranslationBatchSize, 15);
-  for (const group of ['python', 'java', 'node', 'go', 'cli', 'cpp', 'rest']) {
+  for (const group of ['python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest']) {
     assert.equal(getContentGroup(group).durableTranslationBatchSize, 0);
   }
   assert.throws(() => { getContentGroup('guides').durableTranslationBatchSize = 10; }, TypeError);
