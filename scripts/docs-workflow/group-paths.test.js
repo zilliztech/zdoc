@@ -11,6 +11,9 @@ test('rest group paths include English outputs and translated reference root', (
   assert.deepEqual(paths.englishOutputs, [
     'content/en/reference/api/restful/restful',
     'generated/en/sidebars/restful.sidebar.js',
+    'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful',
+    'generated/en/manifests/rest-derivation.json',
+    'generated/ja-JP/manifests/rest-derivation.json',
   ]);
   assert.deepEqual(paths.translationOutputs, [
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful',
@@ -53,6 +56,9 @@ test('reference groups map reference outputs into docs-reference i18n', () => {
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/v0.1',
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/v1.3',
   ]);
+  assert.deepEqual(getGroupPaths('rust').translationOutputs, [
+    'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust',
+  ]);
 });
 
 test('landing paths remain a bounded translation-only group', () => {
@@ -66,6 +72,7 @@ test('landing paths remain a bounded translation-only group', () => {
     'content/en/reference/api/go/go/go.md',
     'content/en/reference/cli/cli/Overview.md',
     'content/en/reference/api/cpp/cpp/cpp.md',
+    'content/en/reference/api/rust/rust/rust.md',
   ]);
   assert.deepEqual(paths.translationOutputs, [
     'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/home.md',
@@ -75,6 +82,7 @@ test('landing paths remain a bounded translation-only group', () => {
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/go.md',
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli/Overview.md',
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/cpp.md',
+    'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/rust.md',
   ]);
   assert.deepEqual(paths.sidebars, []);
 });
@@ -97,6 +105,9 @@ test('SDK and CLI groups declare master-owned landing pages to preserve', () => 
   ]);
   assert.deepEqual(getGroupPaths('cli').preservedEnglish, [
     'content/en/reference/cli/cli/Overview.md',
+  ]);
+  assert.deepEqual(getGroupPaths('rust').preservedEnglish, [
+    'content/en/reference/api/rust/rust/rust.md',
   ]);
   assert.deepEqual(getGroupPaths('guides').preservedEnglish, ['content/en/guides/tutorials/home.md']);
   assert.deepEqual(getGroupPaths('rest').preservedEnglish, [

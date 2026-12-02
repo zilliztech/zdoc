@@ -747,6 +747,7 @@
       "id": "manual-registry-and-workflow-units",
       "paths": [
         "packages/docs-tooling/src/manuals/**",
+        "config/reference-navigation.json",
         "scripts/docs-workflow/content-groups*",
         "scripts/docs-workflow/group-paths*",
         "scripts/docs-workflow/print-workflow-groups*",
@@ -754,7 +755,7 @@
       ],
       "focusedTests": [
         "pnpm vitest run packages/docs-tooling/src/manuals",
-        "node --test scripts/docs-workflow/prepare-shared-upstream.test.js"
+        "node --test scripts/docs-workflow/content-groups.test.js scripts/docs-workflow/group-paths.test.js scripts/docs-workflow/prepare-shared-upstream.test.js"
       ],
       "harnesses": [
         "pnpm test:replay:all"
@@ -763,7 +764,7 @@
         "pnpm test:workflow-policy",
         "node --test deploy/contracts/fetch-translation-workflow.test.mjs"
       ],
-      "reason": "Manual registry changes alter unit order, matrix jobs, artifact names, sidebars, and replay cardinality; the shared-docs upstream prep derives from the same group contract."
+      "reason": "Manual registry changes alter unit order, matrix jobs, artifact names, sidebars, and replay cardinality; the shared-docs upstream prep derives from the same group contract. The pinned content-group list (including the fetch readiness gate's own suite) must enumerate every registered group — the rust wiring (#1515) updated the registry but not the pinned lists, which failed the fetch readiness gate on the first group=rust dispatch."
     },
     {
       "id": "shared-mdx-normalization",
@@ -1238,6 +1239,22 @@
       "reason": "Docs UI text dictionary drives navbar, sidebar, search, and chat copy per site and locale; keep locale selection, secondary navbar label mapping, and Japanese copy deterministic."
     },
     {
+      "id": "docs-ui-reference-icons",
+      "paths": [
+        "packages/docs-ui/src/en/navigation/navIcons*",
+        "packages/docs-ui/src/shared/icons/**"
+      ],
+      "focusedTests": [
+        "pnpm vitest run packages/docs-ui/src/en/navigation/navIcons.test.tsx"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Navbar and sidebar SDK icons are keyed by reference kind; a new SDK section without a registered icon renders an iconless dropdown entry, so every generated reference target kind must resolve to a registry icon."
+    },
+    {
       "id": "docs-ui-docusaurus-plugin",
       "paths": [
         "packages/docs-ui/src/docusaurus*"
@@ -1463,6 +1480,23 @@
         "git diff --check"
       ],
       "reason": "The staged REST sidebar derivation keeps the English and Chinese generated inventories aligned except for operations deliberately excluded from Chinese through x-include-langs; the focused test pins that exception list."
+    },
+    {
+      "id": "reference-sidebar-derivation",
+      "paths": [
+        "packages/docs-tooling/src/reference/sidebarDerivation.ts",
+        "packages/docs-tooling/src/reference/sidebarDerivation.test.ts",
+        "packages/docs-tooling/src/manuals/registry.ts",
+        "config/reference-navigation.json"
+      ],
+      "focusedTests": [
+        "pnpm vitest run packages/docs-tooling/src/reference/sidebarDerivation.test.ts"
+      ],
+      "harnesses": [],
+      "gates": [
+        "git diff --check"
+      ],
+      "reason": "The full-lane Reference sidebar derivation (reference-manifest) reads every registered manual's canonical English sidebar. Manual sidebars are dev-owned fetch products, so registration changes (manuals/registry.ts) must re-run the derivation tests that pin the skip-when-unpublished tolerance; the 2026-12-02 sync failure was exactly this blind spot."
     },
     {
       "id": "release-channel-gating",
