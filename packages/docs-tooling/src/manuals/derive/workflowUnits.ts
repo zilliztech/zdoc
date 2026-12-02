@@ -38,6 +38,16 @@ export function sdkGroupIds(): readonly string[] {
   return Object.freeze(referenceManuals().map((manual) => manual.id));
 }
 
+// Non-REST reference manuals (SDKs and CLI) whose zh-CN-reference translations
+// use SDK/CLI completeness receipts rather than spec-generated REST receipts.
+export function sdkCliGroupIds(): readonly string[] {
+  return Object.freeze(
+    referenceManuals()
+      .filter((manual) => manual.presentation!.referenceKind !== 'restful')
+      .map((manual) => manual.id),
+  );
+}
+
 // SDK groups that carry a Lark snapshot source (excludes spec-generated
 // manuals such as rest); used by the SDK snapshot update wrapper.
 export function sdkSnapshotGroupIds(): readonly string[] {
