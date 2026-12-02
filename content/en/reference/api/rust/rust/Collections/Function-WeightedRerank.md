@@ -1,0 +1,50 @@
+---
+title: "WeightedRerank | Rust"
+slug: /rust/rust/Function-WeightedRerank
+sidebar_label: "WeightedRerank"
+beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
+notebook: FALSE
+description: "Weighted-score reranking configuration used by hybrid_search to combine the results of multiple sub-searches. It derefs to Function, so all `Function` members are available. | Rust"
+type: origin
+token: shared-Function-WeightedRerank
+displayed_sidebar: rustSidebar
+
+---
+
+# WeightedRerank
+
+Weighted-score reranking configuration used by [hybrid_search](./Vector-hybrid_search) to combine the results of multiple sub-searches. It derefs to [Function](./Function-Function), so all `Function` members are available.
+
+```rust
+pub struct WeightedRerank
+```
+
+**METHODS:**
+
+- `new()` - Creates a value initialized with its SDK defaults (the weighted reranker with empty weights).
+- `weights(value)` - Sets the per-sub-request weights and returns the updated value.
+- `function(value)` / `set_function(value)` / `get_function()` - Sets or returns the underlying function.
+
+## Example\{#example}
+
+```rust
+let request = HybridSearchRequest::builder()
+    .collection_name("books")
+    .sub_requests(vec![
+        SubSearchRequest::builder()
+            .vector_field("embedding")
+            .vectors(SearchVectors::Float(vec![vec![0.1, 0.2, 0.3, 0.4]]))
+            .build()?,
+        SubSearchRequest::builder()
+            .vector_field("sparse_vector")
+            .vectors(SearchVectors::SparseFloat(vec![]))
+            .build()?,
+    ])
+    .rerank(WeightedRerank::new().weights(vec![0.5, 0.5]))
+    .limit(5)
+    .build()?;
+client.hybrid_search(request).await?;
+```

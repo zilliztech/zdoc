@@ -1,0 +1,130 @@
+---
+title: "compact() | Rust"
+slug: /rust/rust/Management-compact
+sidebar_label: "compact()"
+beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
+notebook: FALSE
+description: "Starts a compaction action for a collection. | Rust"
+type: origin
+token: shared-Management-compact
+displayed_sidebar: rustSidebar
+
+---
+
+# compact()
+
+Starts a compaction action for a collection.
+
+```rust
+pub async fn compact(&self, request: CompactRequest) -> Result<CompactResponse>
+```
+
+## Request Syntax\{#request-syntax}
+
+```rust
+let request = CompactRequest::builder()
+    .collection_name("books")
+    .build()?;
+```
+
+**REQUEST FIELDS:**
+
+- `database_name: Option<String>`
+
+    Name of the target database; uses the default database when empty.
+
+- `collection_name: String`
+
+    Name of the collection to compact. Required.
+
+- `target_size: i64`
+
+    Target segment size after compaction, expressed in `target_size_unit`. Zero means the server chooses its default target size.
+
+- `target_size_unit: TargetSizeUnit`
+
+    Unit of `target_size`; the value is converted to MB before being sent to Milvus. Defaults to `TargetSizeUnit::MB`.
+
+    This enum specifies the unit of the `target_size` parameter in `Compact()`.
+
+    ```rust
+    pub enum TargetSizeUnit {
+        B,
+        KB,
+        MB,
+        GB,
+        TB,
+        PB,
+    }
+    ```
+
+    **Constants:**
+
+    - **B**
+
+        Bytes.
+
+    - **KB**
+
+        Kilobytes.
+
+    - **MB**
+
+        Megabytes.
+
+    - **GB**
+
+        Gigabytes.
+
+    - **TB**
+
+        Terabytes.
+
+    - **PB**
+
+        Petabytes.
+
+- `clustering_compaction: bool`
+
+    Whether to run a clustering compaction. Defaults to `false`.
+
+- `is_l0: bool`
+
+    Whether to run an L0 compaction. Defaults to `false`.
+
+**RETURN TYPE:**
+
+*Result\<CompactResponse\>*
+
+**RETURNS:**
+
+A **CompactResponse** containing the ID and plan count of the compaction action. Returns an `Error` if the operation fails.
+
+```rust
+CompactResponse
+    compaction_id() // -> i64
+    plan_count() // -> i64
+```
+
+**METHODS:**
+
+- `compaction_id()` (*i64*) -
+
+    The ID of the compaction action.
+
+- `plan_count()` (*i64*) -
+
+    The number of compaction plans produced.
+
+## Example\{#example}
+
+```rust
+let request = CompactRequest::builder()
+    .collection_name("books")
+    .build()?;
+let resp = client.compact(request).await?;
+println!("compaction_id: {}", resp.compaction_id());
+```
