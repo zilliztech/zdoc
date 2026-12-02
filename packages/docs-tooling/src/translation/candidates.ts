@@ -10,6 +10,7 @@ import {
   type ReferenceRetirementRegistry,
   type TranslationRecord,
 } from '../reference/translationManifest.ts';
+import {referenceManualForPath} from '../manuals/derive/referenceOwnership.ts';
 import {assertSafeRepositoryRelativePath} from '../validation/ownership.ts';
 import {
   type TranslationCandidateReason,
@@ -234,22 +235,6 @@ function mappingForSource(target: TranslationTarget, sourcePath: string): {sourc
   return mappings(target).find(mapping => sourcePath.startsWith(`${mapping.sourceRoot}/`));
 }
 
-function manualForReferenceSource(sourcePath: string): string | undefined {
-  if (sourcePath === 'content/en/guides/tutorials/home.md') return 'guides';
-  const relativePath = sourcePath.slice('content/en/reference/'.length);
-  const ownership = [
-    ['api/python', 'python'],
-    ['api/java', 'java'],
-    ['api/nodejs', 'node'],
-    ['api/go', 'go'],
-    ['api/cpp', 'cpp'],
-    ['api/rust', 'rust'],
-    ['api/restful', 'rest'],
-    ['cli', 'cli'],
-  ] as const;
-  return ownership.find(([prefix]) => relativePath === prefix || relativePath.startsWith(`${prefix}/`))?.[1];
-}
-
 function compareCandidates(left: TranslationCandidate, right: TranslationCandidate): number {
   const reasonOrder: Record<TranslationCandidateReason, number> = {current_delta: 0, missing_target: 1, stale_source: 2};
   return reasonOrder[left.reason] - reasonOrder[right.reason] || compareText(left.sourcePath, right.sourcePath);
@@ -311,7 +296,7 @@ export function buildTranslationCandidates(options: CandidateBuildOptions): Read
     for (const record of previousState.records) {
       const mapping = mappingForSource(target, record.sourcePath);
       if (!mapping) throw new Error(`Historical translation source is outside target mappings: ${record.sourcePath}`);
-      const expectedManual = manualForReferenceSource(record.sourcePath);
+      const expectedManual = referenceManualForPath(record.sourcePath);
       if (!expectedManual || record.manual !== expectedManual || (options.group !== 'reference-landings' && record.manual !== options.group)) {
         throw new Error(`Historical translation manual does not match selected group ownership: ${record.sourcePath}`);
       }
