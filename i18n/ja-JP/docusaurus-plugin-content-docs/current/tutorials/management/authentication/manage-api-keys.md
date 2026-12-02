@@ -7,6 +7,9 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
+channel: retire-in-next
+sidebar_custom_props:
+  channel: retire-in-next
 description: "API キーは、Zilliz Cloud のコントロールプレーンおよびデータプレーンのリソースにアクセスするために API 呼び出しや SDK 呼び出しを行うユーザーまたはアプリケーションを認証するために使用されます。API キーは、名前や ID などの独自のプロパティを持つ英数字の文字列です。 | Cloud"
 type: origin
 token: BRsZwqOUTiBbrPk9b5WcvFgTnze
@@ -380,3 +383,4 @@ API キーを削除すると、そのキーを使用しているすべてのサ�
 いいえ。**パーソナル API キー**は個々のユーザーアカウントに紐付けられており、ユーザーが組織を離れると自動的に削除されます。キーの所有者のアカウントが削除されると、そのキーに依存しているアプリケーションまたはサービスは直ちに Zilliz Cloud リソースへのアクセスを失います。 
 
 本番環境では、代わりに**カスタマイズされた API キー**を使用してください。カスタマイズされたキーは個々のユーザーアカウントから独立しているため、チームメンバーが組織を離れてもサービスの継続性を保証します。    
+

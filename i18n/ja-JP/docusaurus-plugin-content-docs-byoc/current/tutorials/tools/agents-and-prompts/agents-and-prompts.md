@@ -62,7 +62,7 @@ Zilliz Skills は、Zilliz Cloud を扱うための特化した機能を提供�
 
 **主な機能:**
 
-- 14 の機能領域（cluster、collection、vector、index など）
+- 14 の機能領域（クラスター、コレクション、ベクトル、インデックスなど）
 
 - 自然言語インターフェース
 
@@ -104,7 +104,7 @@ AI 搭載 IDE 向けに厳選されたプロンプトライブラリで、AI ア
 
 - プロジェクト間で一貫した AI 支援
 
-- ドメイン特化ガイダンス（search、schema design、migrations）
+- ドメイン固有のガイダンス（検索、スキーマ設計、マイグレーション）
 
 - チームの標準化
 
@@ -114,7 +114,7 @@ AI 搭載 IDE 向けに厳選されたプロンプトライブラリで、AI ア
 
 - IDE 非依存（複数のツールで動作）
 
-- resource planning、pricing、search、import、migrations、integrations、access control、schema design をカバー
+- リソース計画、料金、検索、インポート、マイグレーション、連携、アクセス制御、スキーマ設計をカバーします。
 
 ## Decision Matrix\{#decision-matrix}
 
@@ -129,7 +129,7 @@ AI 搭載 IDE 向けに厳選されたプロンプトライブラリで、AI ア
 
 - **Zilliz CLI**: スクリプト作成と自動化のためのコマンドラインインターフェース。詳細は [Zilliz CLI Reference](/reference/cli/cli/overview) を参照してください。
 
-- **SDKs**: プログラムによるアクセスのための Python、Java、Node.js、Go。詳細は以下を参照してください。 
+- **SDKs**: プログラムによるアクセスのための Python、Java、Node.js、Go、Rust。詳細は以下を参照してください。
 
     - [Python](/reference/python)
 
@@ -138,6 +138,8 @@ AI 搭載 IDE 向けに厳選されたプロンプトライブラリで、AI ア
     - [Golang](/reference/go)
 
     - [Node.js](/reference/nodejs)
+
+    - [Rust](/reference/rust)
 
     - [RESTful API](/reference/restful)
 
