@@ -162,11 +162,11 @@ await milvusClient.query(data)
 
     此操作的超时持续时间。将其设置为 **None** 表示当收到任意响应或发生任何错误时，此操作即超时。
 
-- **order_by_fields** （*OrderByFields*） -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     用于对查询结果排序的字段。可选。
 
-- **order_by** （*OrderByFields*） -
+- **order_by** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     order_by_fields 的别名。可选。
 
@@ -260,11 +260,11 @@ await milvusClient.query(data)
 
     此操作的超时持续时间。将其设置为 **None** 表示当收到任意响应或发生任何错误时，此操作即超时。
 
-- **order_by_fields** （*OrderByFields*） -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     用于对查询结果排序的字段。可选。
 
-- **order_by** （*OrderByFields*） -
+- **order_by** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     order_by_fields 的别名。可选。
 
@@ -280,7 +280,7 @@ await milvusClient.query(data)
 
     以键值对形式提供的其他查询参数。可选。
 
-- **function_chains** (*FunctionChain* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
 
     应用于查询结果的可选服务端 **QUERY_SCAN** 链。仅支持一个链，且该链必须至少包含一个操作。
 

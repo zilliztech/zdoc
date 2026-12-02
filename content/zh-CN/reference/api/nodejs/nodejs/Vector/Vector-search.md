@@ -247,7 +247,7 @@ await milvusClient.search({
 
     带有自定义参数的重排序策略。您可以使用 **RerankerObj**、**FunctionObject** 或 **FunctionScore**。请参见 [RerankerObj](./Vector-RerankerObj) 和 [FunctionObject](./Collections-FunctionObject)。
 
-- **order_by_fields**（*OrderByFields*） -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     用于对搜索结果排序的字段。可选。
 
@@ -469,11 +469,11 @@ await milvusClient.search({
 
     基于函数的重排序器。也可通过 **rerank** 传入。请参见 [FunctionScore](./Vector-FunctionScore)。
 
-- **function_chains** (*FunctionChain* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
 
     应用于搜索候选结果的服务器端处理链。可选。
 
-- **order_by_fields**（*OrderByFields*） -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     用于对搜索结果排序的字段。可选。
 
@@ -551,7 +551,7 @@ await milvusClient.search({
 
 - **highlighter**（*Highlighter*） -
 
-    用于搜索结果的高亮器。请参见 Highlighter。
+    用于搜索结果的高亮器。请参见 [Highlighter](./Vector-Highlighter)。
 
 - **timeout**（*number*） -
 

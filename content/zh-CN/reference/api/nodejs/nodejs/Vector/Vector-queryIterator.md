@@ -90,11 +90,11 @@ await milvusClient.queryIterator({
 
     用于对聚合结果进行分组的标量字段。
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     用于对查询结果排序的字段。
 
-- **order_by** (*OrderByFields*) -
+- **order_by** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     **order_by_fields** 的别名。
 

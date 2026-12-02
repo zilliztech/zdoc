@@ -145,7 +145,7 @@ await milvusClient.searchIterator({
 
     分组搜索中是否严格强制执行 **group_size**。
 
-- **order_by_fields** （*OrderByFields*） -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     用于对搜索结果排序的字段。
 
@@ -269,7 +269,7 @@ await milvusClient.searchIterator({
 
     分组搜索中是否严格强制执行 **group_size**。
 
-- **order_by_fields** （*OrderByFields*） -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     用于对搜索结果排序的字段。
 
@@ -295,7 +295,7 @@ await milvusClient.searchIterator({
 
 - **highlighter** （*Highlighter*） -
 
-    用于搜索结果的高亮器。请参见 Highlighter。
+    用于搜索结果的高亮器。请参见 [Highlighter](./Vector-Highlighter)。
 
 - **rerank** （*[RerankerObj](./Vector-RerankerObj)* | *[FunctionObject](./Collections-FunctionObject)* | *[FunctionScore](./Vector-FunctionScore)*） -
 

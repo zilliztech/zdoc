@@ -259,7 +259,7 @@ await milvusClient.hybridSearch({
 
     基于函数的重新排序器。也可通过 **rerank** 接受。请参见 [FunctionScore](./Vector-FunctionScore)。
 
-- **function_chains** (*FunctionChain* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
 
     可选的服务器端链，在子搜索结果合并后应用。混合搜索也可以针对单个 ANN 请求设置链。
 
@@ -309,7 +309,7 @@ await milvusClient.hybridSearch({
 
 - **highlighter** (*Highlighter*) -
 
-    用于搜索结果的高亮器。请参见 Highlighter。
+    用于搜索结果的高亮器。请参见 [Highlighter](./Vector-Highlighter)。
 
 - **db_name** (*string*) -
 
@@ -417,7 +417,7 @@ await milvusClient.hybridSearch({
 
     用于 BFloat16Vector 和 Float16Vector 等特殊向量类型的自定义转换器。
 
-- **function_chains** (*FunctionChain* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
 
     此 ANN 请求的可选服务器端链。
 
