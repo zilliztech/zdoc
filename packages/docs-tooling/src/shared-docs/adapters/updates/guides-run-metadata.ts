@@ -6,6 +6,7 @@ export const recentBatchFetchRunsPath = `${apiRoot}/actions/workflows/fetch-docs
 export const batchSelectionLimit = 1024 * 1024
 type Row = Record<string, any>
 const guidesJobName = /^(?:produce_guides_sources|produce_guides|render_guides_tables)(?:\s|$)/
+const guidesOrPublishJobName = /^(?:produce_guides_sources|produce_guides|render_guides_tables|publish_ready)(?:\s|$)/
 
 export function isBatchFetchRun(run: Row) {
   return Number.isSafeInteger(run.id) && run.id > 0 && run.run_attempt === 1 &&
@@ -24,19 +25,28 @@ export function sameBatchFetchRun(first: Row, second: Row) {
 }
 
 /** Proves from the complete attempt-1 job inventory that a fetch-docs.yml run never
- * executed English Guides production (e.g. a group=rust/python/rest dispatch or a
- * failed/cancelled prepare). Fails closed on any missing/running/ambiguous state. */
+ * completed or published English Guides production (e.g. a group=rust/python/rest
+ * dispatch, a failed prepare, or a cancelled run whose Guides/publish jobs never
+ * completed). Fails closed on any missing/running/succeeded/failed Guides state. */
 export function isProvenNonGuidesFetchJobs(jobs: Row[], run: Row) {
-  if (jobs.length === 0) return run.status === 'completed' && run.conclusion === 'cancelled'
+  const cancelledRun = run.status === 'completed' && run.conclusion === 'cancelled'
+  if (jobs.length === 0) return cancelledRun
   let skippedSources = false, skippedAssemble = false
+  let cancelledClean = cancelledRun
   for (const job of jobs) {
     if (!job || typeof job !== 'object' || job.run_id !== run.id || job.run_attempt !== 1 || typeof job.name !== 'string') return false
+    if (cancelledClean && guidesOrPublishJobName.test(job.name)) {
+      if (job.status !== 'completed' || (job.conclusion !== 'skipped' && job.conclusion !== 'cancelled')) cancelledClean = false
+    }
     if (!guidesJobName.test(job.name)) continue
-    if (job.status !== 'completed' || job.conclusion !== 'skipped') return false
+    if (job.status !== 'completed' || job.conclusion !== 'skipped') {
+      if (!cancelledClean) return false
+      continue
+    }
     if (job.name === 'produce_guides_sources') skippedSources = true
     if (job.name === 'produce_guides') skippedAssemble = true
   }
-  return skippedSources && skippedAssemble
+  return (skippedSources && skippedAssemble) || cancelledClean
 }
 
 export async function isProvenNonGuidesFetchRun(api: ReadonlyGitHub, run: Row) {
