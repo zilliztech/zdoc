@@ -1,0 +1,33 @@
+---
+displayed_sidebar: restfulSidebar
+sidebar_position: 13
+slug: /restful/modify-cluster-properties-v2
+beta: FALSE
+channel: next
+title: "修改集群属性 (V2) | RESTful"
+description: "修改当前项目中 Dedicated 集群的名称或描述。 | RESTful"
+hide_table_of_contents: true
+sidebar_label: "修改集群属性 (V2)"
+sidebar_custom_props:
+  badges:
+    - "post"
+  channel: next
+keywords: 
+  - zilliz cloud
+  - zilliz
+  - cloud
+  - "修改集群属性 (V2)"
+  - "post"
+  - RESTful
+  - API
+---
+
+# 修改集群属性 (V2)
+
+import RestSpecs from '@site/src/components/RestSpecs';
+
+<RestSpecs specs={specs} endpoint={endpoint} method={method} target="zilliz" lang="zh-CN" />
+
+export const specs = {"summary":"Modify Cluster Properties","description":"Update the name or description of a dedicated cluster in the current project.","tags":["Cluster Operations (V2)"],"parameters":[{"name":"Authorization","in":"header","description":"The authentication token should be an API key with appropriate privileges.","required":true,"schema":{"type":"string"},"example":"Bearer {{TOKEN}}","x-i18n":{"zh-CN":{"description":"认证令牌，应为具备适当权限的 API 密钥。"},"ja-JP":{"description":"認証トークンには、適切な権限を持つ API key を使用する必要があります。"}},"x-i18n-langs":["zh-CN"]},{"name":"CLUSTER_ID","in":"path","description":"The ID of the dedicated cluster to modify.","required":true,"schema":{"type":"string"},"example":"inxx-xxxxxxxxxxxxxxx","x-i18n":{"zh-CN":{"description":"目标集群 ID。"},"ja-JP":{"description":"変更対象の専用クラスターの ID。"}}},{"name":"Accept","in":"header","description":"Use `application/json`.","required":false,"schema":{"type":"string"},"example":"application/json","x-i18n":{"zh-CN":{"description":"使用 `application/json`。"},"ja-JP":{"description":"`application/json` を使用します。"}}}],"responses":{"200":{"description":"Returns a successful result or an error message.","x-i18n":{"zh-CN":{"description":"返回成功结果或错误消息。"},"ja-JP":{"description":"成功した結果またはエラーメッセージを返します。"}},"content":{"application/json":{"schema":{"oneOf":[{"x-tab-label":"success","type":"object","description":"A successful response.","x-i18n":{"zh-CN":{"description":"成功响应。"},"ja-JP":{"description":"成功したレスポンス。"}},"properties":{"code":{"type":"integer","description":"The response code.","x-i18n":{"zh-CN":{"description":"响应码。"},"ja-JP":{"description":"レスポンスコード。"}},"example":0},"data":{"type":"object","description":"The ID of the affected cluster and the prompt message.","properties":{"clusterId":{"type":"string","description":"ID of the cluster the action applies to.","x-i18n":{"zh-CN":{"description":"操作目标集群的 ID。"},"ja-JP":{"description":"この操作の対象となるクラスターの ID。"}}},"prompt":{"type":"string","description":"Prompt message returned for the action.","x-i18n":{"zh-CN":{"description":"操作返回的提示信息。"},"ja-JP":{"description":"この操作に対して返されるプロンプトメッセージ。"}}}},"x-i18n":{"zh-CN":{"description":"受影响集群的 ID 和提示消息。"},"ja-JP":{"description":"対象クラスターの ID とプロンプトメッセージ。"}}}}},{"x-tab-label":"failure","type":"object","description":"A failure response.","x-i18n":{"zh-CN":{"description":"失败响应。"},"ja-JP":{"description":"失敗したレスポンス。"}},"properties":{"code":{"type":"integer","description":"The response code.","x-i18n":{"zh-CN":{"description":"响应码。"},"ja-JP":{"description":"レスポンスコード。"}}},"message":{"type":"string","description":"The error message.","x-i18n":{"zh-CN":{"description":"错误消息。"},"ja-JP":{"description":"エラーメッセージ。"}}}},"required":["code","message"]}]}}}}},"x-i18n":{"zh-CN":{"summary":"修改集群属性","description":"修改当前项目中 Dedicated 集群的名称或描述。"},"ja-JP":{"summary":"クラスタープロパティの変更","description":"現在のプロジェクト内の専用クラスターの名前または説明を更新します。"}},"x-next-channel":"include","requestBody":{"description":"Updated cluster name or description.","content":{"application/json":{"schema":{"type":"object","description":"Request payload for updating a cluster.","properties":{"clusterName":{"type":"string","description":"New name of the cluster.","x-i18n":{"zh-CN":{"description":"集群的新名称。"},"ja-JP":{"description":"クラスターの新しい名前。"}}},"description":{"type":"string","description":"New description of the cluster. At most 255 characters.","maxLength":255,"minLength":0,"x-i18n":{"zh-CN":{"description":"集群的新描述，最长 255 个字符。"},"ja-JP":{"description":"クラスターの新しい説明。最大 255 文字。"}}},"publicAddressEnabled":{"type":"boolean","description":"Whether the cluster's public address is enabled; null leaves it unchanged and the flag only applies to dedicated (non-BYOC) clusters.","x-i18n":{"zh-CN":{"description":"是否启用集群的公网地址；为 null 时表示保持不变，仅适用于 Dedicated（非 BYOC）集群。"},"ja-JP":{"description":"クラスターの公開アドレスが有効かどうか。null は変更なしを意味し、このフラグは専用（BYOC 以外）クラスターにのみ適用されます。"}}}},"x-i18n":{"zh-CN":{"description":"更新集群的请求负载。"},"ja-JP":{"description":"クラスターを更新するためのリクエストペイロード。"}}}}},"required":true,"x-i18n":{"zh-CN":{"description":"要更新的集群名称或描述。"},"ja-JP":{"description":"更新するクラスター名または説明。"}}}}
+export const endpoint = "/v2/clusters/{CLUSTER_ID}/modifyProperties"
+export const method = "post"

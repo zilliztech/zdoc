@@ -37,7 +37,11 @@
       "/v2/groups",
       "/v2/api-keys",
       "private-endpoint",
-      "privateEndpoint"
+      "privateEndpoint",
+      "service-accounts",
+      "/v2/serviceAccounts",
+      "model-integrations",
+      "/v2/apiKeys"
     ],
     "milvus": []
   }

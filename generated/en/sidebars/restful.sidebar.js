@@ -105,6 +105,30 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/volume-operations-v2/update-volume-v2",
                 "label": "Update Volume (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/volume-operations-v2/update-volume-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/volume-operations-v2/list-volume-files-v2",
+                "label": "List Volume Files (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/volume-operations-v2/list-volume-files-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/volume-operations-v2/delete-volume-files-v2",
+                "label": "Delete Volume Files (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/volume-operations-v2/delete-volume-files-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/volume-operations-v2/apply-for-volume-upload-credentials-v2",
+                "label": "Apply for Volume Upload Credentials (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/volume-operations-v2/apply-for-volume-upload-credentials-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/volume-operations-v2/presign-a-volume-file-for-download-v2",
+                "label": "Presign a Volume File for Download (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/volume-operations-v2/presign-a-volume-file-for-download-v2"
               }
             ]
           },
@@ -233,6 +257,36 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/cluster-operations-v2/suspend-cluster-v2",
                 "label": "Suspend Cluster (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/cluster-operations-v2/suspend-cluster-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/cluster-operations-v2/get-cluster-labels-v2",
+                "label": "Get Cluster Labels (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/cluster-operations-v2/get-cluster-labels-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/cluster-operations-v2/replace-cluster-labels-v2",
+                "label": "Replace Cluster Labels (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/cluster-operations-v2/replace-cluster-labels-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/cluster-operations-v2/modify-cluster-properties-v2",
+                "label": "Modify Cluster Properties (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/cluster-operations-v2/modify-cluster-properties-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/cluster-operations-v2/update-on-demand-cluster-info-v2",
+                "label": "Update On-Demand Cluster Info (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/cluster-operations-v2/update-on-demand-cluster-info-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/cluster-operations-v2/list-cluster-version-options-v2",
+                "label": "List Cluster Version Options (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/cluster-operations-v2/list-cluster-version-options-v2"
               }
             ]
           },
@@ -356,6 +410,12 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/metrics-and-alerts-v2/query-cluster-metrics-v2",
                 "label": "Query Cluster Metrics (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/metrics-and-alerts-v2/query-cluster-metrics-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/metrics-and-alerts-v2/export-cluster-metrics-v2",
+                "label": "Export Cluster Metrics (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/metrics-and-alerts-v2/export-cluster-metrics-v2"
               }
             ]
           },
@@ -388,6 +448,12 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/invoices-v2/describe-invoice-v2",
                 "label": "Describe Invoice (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/invoices-v2/describe-invoice-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/invoices-v2/download-invoice-pdf-v2",
+                "label": "Download Invoice PDF (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/invoices-v2/download-invoice-pdf-v2"
               }
             ]
           },
@@ -584,6 +650,24 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/batch-job-v2/create-backfill-precheck-job-v2",
                 "label": "Create Backfill Precheck Job (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/batch-job-v2/create-backfill-precheck-job-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/batch-job-v2/get-spark-job-logs-v2",
+                "label": "Get Spark Job Logs (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/batch-job-v2/get-spark-job-logs-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/batch-job-v2/create-exact-search-job-v2",
+                "label": "Create Exact Search Job (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/batch-job-v2/create-exact-search-job-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/batch-job-v2/create-pyspark-job-v2",
+                "label": "Create PySpark Job (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/batch-job-v2/create-pyspark-job-v2"
               }
             ]
           },
@@ -660,6 +744,12 @@ module.exports = [
               },
               {
                 "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/resolve-member-v2",
+                "label": "Resolve Member (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/resolve-member-v2"
+              },
+              {
+                "type": "doc",
                 "id": "api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-member-roles-v2",
                 "label": "List Member Roles (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-member-roles-v2"
@@ -667,20 +757,14 @@ module.exports = [
               {
                 "type": "doc",
                 "id": "api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/grant-role-to-member-v2",
-                "label": "Grant Role To Member (V2)",
+                "label": "Grant Role to Member (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/grant-role-to-member-v2"
               },
               {
                 "type": "doc",
                 "id": "api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/revoke-role-from-member-v2",
-                "label": "Revoke Role From Member (V2)",
+                "label": "Revoke Role from Member (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/revoke-role-from-member-v2"
-              },
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/resolve-member-v2",
-                "label": "Resolve Member (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/resolve-member-v2"
               }
             ]
           },
@@ -689,12 +773,6 @@ module.exports = [
             "label": "Cloud API Key Operations (V2)",
             "key": "category:v2/control-plane-v2/cloud-api-key-operations-v2",
             "items": [
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/cloud-api-key-operations-v2/list-api-keys-v2",
-                "label": "List API Keys (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/cloud-api-key-operations-v2/list-api-keys-v2"
-              },
               {
                 "type": "doc",
                 "id": "api/restful/restful/v2/control-plane/cloud-api-key-operations-v2/create-api-key-v2",
@@ -755,6 +833,146 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/private-endpoint-operations-v2/add-private-endpoint-whitelist-entry-v2",
                 "label": "Add Private Endpoint Whitelist Entry (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/private-endpoint-operations-v2/add-private-endpoint-whitelist-entry-v2"
+              }
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Service Accounts (V2)",
+            "key": "category:v2/control-plane-v2/service-accounts-v2",
+            "items": [
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/replace-service-account-access-v2",
+                "label": "Replace Service Account Access (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/replace-service-account-access-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/list-service-accounts-v2",
+                "label": "List Service Accounts (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/list-service-accounts-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/create-service-account-v2",
+                "label": "Create Service Account (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/create-service-account-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/assign-service-account-to-project-v2",
+                "label": "Assign Service Account to Project (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/assign-service-account-to-project-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/unassign-service-account-from-project-v2",
+                "label": "Unassign Service Account from Project (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/unassign-service-account-from-project-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-project-roles-v2",
+                "label": "Update Service Account Project Roles (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-project-roles-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/list-service-account-api-keys-v2",
+                "label": "List Service Account API Keys (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/list-service-account-api-keys-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/create-service-account-api-key-v2",
+                "label": "Create Service Account API Key (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/create-service-account-api-key-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/create-project-service-account-v2",
+                "label": "Create Project Service Account (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/create-project-service-account-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/get-service-account-v2",
+                "label": "Get Service Account (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/get-service-account-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/delete-service-account-v2",
+                "label": "Delete Service Account (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/delete-service-account-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-v2",
+                "label": "Update Service Account (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/get-service-account-api-key-v2",
+                "label": "Get Service Account API Key (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/get-service-account-api-key-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/delete-service-account-api-key-v2",
+                "label": "Delete Service Account API Key (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/delete-service-account-api-key-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-api-key-v2",
+                "label": "Update Service Account API Key (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-api-key-v2"
+              }
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Model Integrations (V2)",
+            "key": "category:v2/control-plane-v2/model-integrations-v2",
+            "items": [
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/model-integrations-v2/describe-model-integration-v2",
+                "label": "Describe Model Integration (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/describe-model-integration-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/model-integrations-v2/update-model-integration-v2",
+                "label": "Update Model Integration (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/update-model-integration-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/model-integrations-v2/delete-model-integration-v2",
+                "label": "Delete Model Integration (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/delete-model-integration-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/model-integrations-v2/list-model-integrations-v2",
+                "label": "List Model Integrations (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/list-model-integrations-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/model-integrations-v2/create-model-integration-v2",
+                "label": "Create Model Integration (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/create-model-integration-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/model-integrations-v2/validate-model-integration-v2",
+                "label": "Validate Model Integration (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/validate-model-integration-v2"
               }
             ]
           }

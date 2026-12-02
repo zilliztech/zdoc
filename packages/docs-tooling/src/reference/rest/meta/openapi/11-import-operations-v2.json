@@ -187,9 +187,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "collectionName"
-                    ],
                     "description": "One supported form of the import job creation request. Every form must specify the target `collectionName`.",
                     "x-i18n": {
                       "zh-CN": {
@@ -353,9 +350,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "collectionName"
-                    ],
                     "description": "One supported form of the import job creation request. Every form must specify the target `collectionName`.",
                     "x-i18n": {
                       "zh-CN": {
@@ -554,9 +548,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "collectionName"
-                    ],
                     "x-include-target": [
                       "zilliz"
                     ],
@@ -789,9 +780,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "collectionName"
-                    ],
                     "x-include-target": [
                       "zilliz"
                     ],
@@ -930,10 +918,6 @@
                         "x-deprecated-since": null
                       }
                     },
-                    "required": [
-                      "collectionName",
-                      "files"
-                    ],
                     "x-added-at": "2.6.x",
                     "x-last-modified": "2.6.x",
                     "x-deprecated-since": null,
@@ -1546,9 +1530,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "clusterId"
-                    ],
                     "description": "The request body for listing import jobs; `clusterId` is required when the request targets a cluster.",
                     "x-i18n": {
                       "zh-CN": {
@@ -2630,8 +2611,7 @@
                       }
                     },
                     "required": [
-                      "jobId",
-                      "clusterId"
+                      "jobId"
                     ],
                     "description": "The request requires `jobId`; it may be combined with `clusterId`, combined with both `projectId` and `regionId`, or supplied alone.",
                     "x-i18n": {
@@ -2688,9 +2668,7 @@
                       }
                     },
                     "required": [
-                      "jobId",
-                      "projectId",
-                      "regionId"
+                      "jobId"
                     ],
                     "description": "The request requires `jobId`; it may be combined with `clusterId`, combined with both `projectId` and `regionId`, or supplied alone.",
                     "x-i18n": {
