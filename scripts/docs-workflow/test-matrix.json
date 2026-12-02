@@ -1726,6 +1726,25 @@
       "reason": "Shared docs PR checks must preserve the read-only whole-group candidate boundary, NUL-safe affected-group detection and unsupported-layout rejection, same-repository grouped lock-only writer, immutable SHA-bound child validation, fork notice and isolated infrastructure reporting. Actual workflow shell blocks run offline against local Git and GitHub stubs; run actionlint on both workflows. The adoption dispatch workflow stays dispatch-only, read-only on the checkout, PAT-delivered, and single-flight per page and pull request."
     },
     {
+      "id": "generated-sidebars-validation",
+      "paths": [
+        "scripts/validate-generated-sidebars.js",
+        "scripts/validate-generated-sidebars.test.js"
+      ],
+      "focusedTests": [
+        "node --test scripts/validate-generated-sidebars.test.js"
+      ],
+      "harnesses": [
+        "pnpm test:replay:fetch"
+      ],
+      "gates": [
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Generated sidebar validation checks duplicate doc/key identities and verifies every registered reference sidebar's doc targets against content/en/reference; targets are derived from the manual registry so adding a new manual is covered automatically."
+    },
+    {
       "id": "shared-handoff-routing",
       "paths": [
         "packages/docs-tooling/src/lark/sharedPageRouting*",
