@@ -12,7 +12,7 @@ This file is the operator runbook: setup, branch ownership, the publication runb
 - [Release Channel gating](runbook/release-channel-gating.md) — CURRENT / NEXT / RETIRE-IN-NEXT and `<NextChannel>`
 - [Shared-docs variants](runbook/shared-docs-variants.md) — adopting unmerged upstream PR content, the adoption workflow, pin drift watchdog and reconciliation
 - [Analytics](runbook/analytics.md) — GA4 reports and console reconciliation
-- [Content production recipes](runbook/content-production.md) — adding a new reference manual
+- [Content production recipes](runbook/content-production.md) — adding a new reference manual (`shared-docs` and Lark Drive onboarding, sync-before-fetch rollout, troubleshooting)
 - [Screenshot and illustration spec](runbook/screenshot-spec.md) — capture configuration, partial-shot canvas rules, QA guards, refresh triggers
 
 ## Prerequisites
