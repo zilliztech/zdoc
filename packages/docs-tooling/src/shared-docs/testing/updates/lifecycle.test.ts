@@ -239,6 +239,7 @@ it('skips proven non-Guides Fetch runs in selectBatchFetchRun and latestGuidesRu
   const guidesRun = {...baseRun, id: 10, event: 'schedule', status: 'completed', conclusion: 'success', updated_at: new Date(now + 60_000).toISOString()}
   const rustFailed = {...baseRun, id: 11, event: 'workflow_dispatch', actor: {id: 7}, triggering_actor: {id: 7}, status: 'completed', conclusion: 'failure', updated_at: new Date(now + 120_000).toISOString()}
   const rustSucceeded = {...baseRun, id: 12, event: 'workflow_dispatch', actor: {id: 7}, triggering_actor: {id: 7}, status: 'completed', conclusion: 'success', updated_at: new Date(now + 180_000).toISOString()}
+  const cancelledBeforeJobs = {...baseRun, id: 14, event: 'workflow_dispatch', actor: {id: 7}, triggering_actor: {id: 7}, status: 'completed', conclusion: 'cancelled', updated_at: new Date(now + 210_000).toISOString()}
   const guidesFailed = {...baseRun, id: 13, event: 'workflow_dispatch', actor: {id: 7}, triggering_actor: {id: 7}, status: 'completed', conclusion: 'failure', updated_at: new Date(now + 240_000).toISOString()}
   const jobsByRun = new Map<number, any[]>([
     [11, [
@@ -274,10 +275,12 @@ it('skips proven non-Guides Fetch runs in selectBatchFetchRun and latestGuidesRu
       throw new Error('Unexpected path: ' + path)
     },
   })
-  // Both failed and succeeded non-Guides runs are skipped to select the latest Guides Fetch.
-  expect((await selectBatchFetchRun(mkApi([rustFailed, rustSucceeded, guidesRun]))).id).toBe(10)
+  // Both failed/succeeded non-Guides runs and zero-job cancelled runs are skipped to select the latest Guides Fetch.
+  expect((await selectBatchFetchRun(mkApi([cancelledBeforeJobs, rustFailed, rustSucceeded, guidesRun]))).id).toBe(10)
   expect((await selectBatchFetchRun(mkApi([rustSucceeded, guidesRun]))).id).toBe(10)
-  expect(await latestGuidesRun(mkApi([rustFailed, rustSucceeded, guidesRun]), guidesRun, now)).toBe(true)
+  expect(await latestGuidesRun(mkApi([cancelledBeforeJobs, rustFailed, rustSucceeded, guidesRun]), guidesRun, now)).toBe(true)
+  // A queued/non-cancelled zero-job run still fails closed.
+  expect(await latestGuidesRun(mkApi([{...cancelledBeforeJobs, status: 'queued', conclusion: null}, guidesRun]), guidesRun, now)).toBe(false)
   // A newer Guides-affecting failure still fails closed.
   await expect(selectBatchFetchRun(mkApi([rustFailed, guidesFailed, guidesRun]))).rejects.toThrow('BATCH_FETCH_UNAVAILABLE')
   expect(await latestGuidesRun(mkApi([rustFailed, guidesFailed, guidesRun]), guidesRun, now)).toBe(false)
