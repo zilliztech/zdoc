@@ -2,6 +2,10 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const {
+  parseNginxLocationsFromFile,
+  findNginxGateCollisions,
+} = require('../../../../deploy/contracts/nginx-gate-guards.js');
 
 function pluginTranslationDirectoryName(id) {
   return id === 'default'
@@ -87,20 +91,11 @@ function validateSources(sources) {
 }
 
 function exactLocationsFromNginxConf(confPath) {
-  let content;
   try {
-    content = fs.readFileSync(confPath, 'utf-8');
+    return parseNginxLocationsFromFile(confPath).exact;
   } catch (error) {
-    throw new Error(`[release-channel-routes] Unable to read nginx config at ${confPath}: ${String(error)}`);
+    throw new Error(`[release-channel-routes] ${error instanceof Error ? error.message : String(error)}`);
   }
-  const locations = new Set();
-  for (const rawLine of content.split(/\r?\n/u)) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith('#')) continue;
-    const match = line.match(/^location\s+=\s+([^\s{]+)\s*\{/u);
-    if (match) locations.add(match[1]);
-  }
-  return locations;
 }
 
 /**
@@ -219,11 +214,7 @@ module.exports = function pluginReleaseChannelRoutes(context, options) {
           // `location = <route>/` into the same nginx server block as
           // deploy/<site>/nginx.conf. Any exact-match overlap aborts nginx
           // startup with `[emerg] duplicate location`.
-          const collisions = [];
-          for (const route of routes) {
-            if (nginxExactLocations.has(route)) collisions.push(route);
-            if (nginxExactLocations.has(`${route}/`)) collisions.push(`${route}/`);
-          }
+          const collisions = findNginxGateCollisions(routes, nginxExactLocations);
           if (collisions.length > 0) {
             throw new Error(
               `[release-channel-routes] ${label} gate route(s) collide with exact location blocks in ${nginxConfPath}: ${collisions.join(', ')}. Remove the conflicting redirect rule(s) from nginx.conf before building.`,
