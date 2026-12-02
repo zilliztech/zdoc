@@ -1974,7 +1974,22 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "Localized zh-CN guides PR validation workflow, scheduled rolling-PR/digest workflow, and CODEOWNERS keep candidate checks read-only, immutable-SHA-bound, isolated from docs-production-dev, and owned by @zilliztech/techcomms."
+      "reason": "Localized zh-CN guides PR validation workflow, scheduled rolling-PR/digest workflow, and CODEOWNERS keep candidate checks read-only, immutable-SHA-bound, required-check-safe via in-job change detection, isolated from docs-production-dev, credential-reusing with TRANSLATION_AGENT_* fallbacks, and owned by @zilliztech/techcomms."
+    },
+    {
+      "id": "localized-docs-content",
+      "paths": [
+        "localized-docs/zh-CN/guides/**"
+      ],
+      "focusedTests": [
+        "pnpm docs-tooling localized-docs check --root localized-docs/zh-CN/guides"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Localized zh-CN Guides source inputs (Variables.json and pages/<page-id>/{page.yaml,source.md,.baseline.json}) are master-authored and validated offline by localized-docs check/pr-check before Fetch consumes them."
     },
     {
       "id": "localized-pages-fetch-and-replay",

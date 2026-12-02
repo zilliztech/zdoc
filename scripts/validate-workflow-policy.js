@@ -483,16 +483,12 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
   }
 
   const expectedTypes = ['opened', 'synchronize', 'reopened', 'ready_for_review', 'edited']
-  const expectedPaths = [
-    'localized-docs/zh-CN/guides/**',
-    'config/translation/zh-CN-common.json',
-    'config/translation/zh-CN-guides.json',
-  ]
   if (Object.keys(workflow.on || {}).sort().join(',') !== 'pull_request,workflow_dispatch' ||
       JSON.stringify(workflow.on?.pull_request?.branches) !== JSON.stringify(['master']) ||
-      JSON.stringify(workflow.on?.pull_request?.paths) !== JSON.stringify(expectedPaths) ||
+      workflow.on?.pull_request?.paths !== undefined ||
+      workflow.on?.pull_request?.['paths-ignore'] !== undefined ||
       JSON.stringify(workflow.on?.pull_request?.types) !== JSON.stringify(expectedTypes)) {
-    fail('must target master on localized-docs paths with edited in pull_request types plus workflow_dispatch')
+    fail('must target master without top-level pull_request paths filters (using in-job change detection for required-check safety) with edited in pull_request types plus workflow_dispatch')
   }
 
   const inputs = workflow.on?.workflow_dispatch?.inputs || {}
@@ -535,11 +531,25 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
     fail('must check out exact immutable PR head after identity validation with persist-credentials disabled')
   }
 
+  const detectStep = step('validate', 'Detect localized Chinese Guides changes')
+  const detectRun = run('validate', 'Detect localized Chinese Guides changes')
+  const unchangedStep = step('validate', 'Report unchanged localized Chinese Guides inputs')
   const prBodyStep = step('validate', 'Extract PR body metadata')
   const prBodyRun = run('validate', 'Extract PR body metadata')
   const checkStep = step('validate', 'Validate localized Chinese Guides candidate')
   const checkRun = run('validate', 'Validate localized Chinese Guides candidate')
+  if (detectStep?.id !== 'changes' ||
+      detectStep?.env?.SOURCE_SHA !== '${{ steps.identity.outputs.source_sha }}' ||
+      detectStep?.env?.BASE_SHA !== '${{ steps.identity.outputs.base_sha }}' ||
+      !detectRun.includes('node packages/docs-tooling/src/localized-docs/adapters/detect-changes.cjs') ||
+      steps.indexOf(detectStep) <= steps.indexOf(headCheckout) ||
+      steps.indexOf(detectStep) >= steps.indexOf(checkStep) ||
+      unchangedStep?.if !== "steps.changes.outputs.changed != 'true'") {
+    fail('must detect localized Chinese Guides input changes via detect-changes.cjs after checkout and short-circuit unchanged PRs cleanly')
+  }
+
   if (prBodyStep?.id !== 'pr_body' ||
+      prBodyStep?.if !== "steps.changes.outputs.changed == 'true'" ||
       !prBodyRun.includes('GITHUB_EVENT_PATH') ||
       !prBodyRun.includes('localized-docs-pr-body.md') ||
       steps.indexOf(prBodyStep) < 0 ||
@@ -548,6 +558,7 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
   }
 
   if (checkStep?.['continue-on-error'] === true ||
+      checkStep?.if !== "steps.changes.outputs.changed == 'true'" ||
       checkStep?.env?.HAS_PR_BODY_FILE !== '${{ steps.pr_body.outputs.has_file }}' ||
       !checkRun.includes('pnpm docs-tooling localized-docs pr-check') ||
       !checkRun.includes('--root localized-docs/zh-CN/guides') ||
@@ -560,6 +571,7 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
 
   const uploadStep = step('validate', 'Upload dual-channel preview artifact')
   if (uploadStep?.uses !== 'actions/upload-artifact@v6' ||
+      uploadStep?.if !== "${{ always() && steps.changes.outputs.changed == 'true' }}" ||
       uploadStep?.with?.path !== '${{ runner.temp }}/localized-docs-preview' ||
       uploadStep?.with?.['retention-days'] !== 14) {
     fail('must upload read-only dual-channel preview artifact with 14-day retention')
@@ -644,13 +656,21 @@ function validateTranslateZhGuidesWorkflow(workflow, source, file, errors) {
   if (!scanStep ||
       scanStep.id !== 'scan' ||
       scanStep['continue-on-error'] === true ||
+      scanStep.env?.ZDOC_DRAFT_LLM_BASE_URL !== "${{ vars.ZDOC_DRAFT_LLM_BASE_URL || vars.TRANSLATION_AGENT_BASE_URL || '' }}" ||
+      scanStep.env?.ZDOC_DRAFT_LLM_MODEL !== "${{ vars.ZDOC_DRAFT_LLM_MODEL || vars.TRANSLATION_AGENT_MODEL || '' }}" ||
+      scanStep.env?.ZDOC_DRAFT_LLM_API_KEY !== "${{ secrets.ZDOC_DRAFT_LLM_API_KEY || secrets.TRANSLATION_AGENT_API_KEY || '' }}" ||
       !scanRun.includes('localized-docs schedule') ||
       !scanRun.includes('--root localized-docs/zh-CN/guides') ||
       !scanRun.includes('--base-branch master') ||
       !scanRun.includes('--manual-state-file "$manual_state_file"') ||
       !scanRun.includes('--validation-workflow localized-docs-validate.yml') ||
       scanRun.includes('--no-dispatch-validate')) {
-    fail('must invoke localized-docs schedule targeting master with manual dedup state and localized-docs-validate.yml dispatch enabled')
+    fail('must invoke localized-docs schedule targeting master with credential fallbacks, manual dedup state, and localized-docs-validate.yml dispatch enabled')
+  }
+
+  const digestSerialized = JSON.stringify(jobs.daily_digest || {})
+  if (/\bZDOC_DRAFT_LLM_API_KEY\b|\bTRANSLATION_AGENT_API_KEY\b/.test(digestSerialized)) {
+    fail('must isolate draft LLM secrets out of the daily_digest job')
   }
 
   // 7. Feishu kill switch & secret isolation (only best-effort report-card steps in daily_digest)
