@@ -295,6 +295,7 @@ function evaluateReconciliationPolicy(options) {
   const percentage = options.activeSourceCount === 0 ? (operationCount === 0 ? 0 : 100) : operationCount * 100 / options.activeSourceCount
   const thresholdExceeded = operationCount > rule.maxOperations || percentage > rule.maxPercent || (operationCount > 0 && operationCount >= options.activeSourceCount)
   const decisions = []
+  const sdkCliGroups = sdkCliGroupIds()
   const operations = options.candidates.map(candidate => {
     const legacy = legacyApproval(candidate, retirements, group)
     let authorization
@@ -329,7 +330,7 @@ function evaluateReconciliationPolicy(options) {
           ? completenessReceipts.find(item => item?.receiptSha256 === digest)
           : completenessReceipts[digest]
         try {
-          const sdkCli = target === 'zh-CN-reference' && sdkCliGroupIds().includes(group)
+          const sdkCli = target === 'zh-CN-reference' && sdkCliGroups.includes(group)
           const validated = sdkCli ? validateSdkCliCompletenessReceipt(receipt) : validateRestCompletenessReceipt(receipt)
           if (sdkCli) {
             validateSdkCliDeletionEvidence({

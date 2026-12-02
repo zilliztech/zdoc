@@ -604,3 +604,44 @@ test('refreshReferenceDerivedState publishes a minimal inventory and sidebar ref
   assert.equal(git(setup.repository, ['ls-remote', '--heads', 'origin', 'dev']).split(/\s+/)[0], refreshed.resultSha)
   assertNoReconciliationWorktrees(setup)
 })
+
+test('successfulReferenceGroups and refreshReferenceDerivedState support rust and reference-landings', async t => {
+  const selected = {units: [
+    {unitKey: 'rust', target: 'zh-CN-reference', group: 'rust'},
+    {unitKey: 'landings', target: 'zh-CN-reference', group: 'reference-landings'},
+  ]}
+  const published = {units: [
+    {unitKey: 'rust', status: 'published'},
+    {unitKey: 'landings', status: 'no_changes'},
+  ]}
+  assert.deepEqual(successfulReferenceGroups(selected, published), ['rust', 'reference-landings'])
+  assert.throws(
+    () => successfulReferenceGroups(
+      {units: [{unitKey: 'bad', target: 'zh-CN-reference', group: 'toString'}]},
+      {units: [{unitKey: 'bad', status: 'published'}]},
+    ),
+    /Unsupported Chinese Reference reconciliation group: toString/,
+  )
+
+  const setup = fixture(t)
+  const rustSelection = selection(setup.baseline, [unit(setup.baseline, 'zh-CN-reference', 'rust')])
+  const calls = []
+  const refreshed = await refreshReferenceDerivedState({
+    selection: rustSelection,
+    groups: ['rust'],
+    repositoryRoot: setup.repository,
+    runnerTemp: setup.runnerTemp,
+    transactionContext: {dependencies: {runCommand: deterministicCommands(calls)}},
+  })
+
+  assert.equal(refreshed.status, 'published')
+  assert.deepEqual(calls.filter(command => !command.startsWith('bash ')), [
+    'pnpm generate:localization-input-inventory',
+    'pnpm docs-tooling reference-sidebar --group rust --write',
+  ])
+  assert.deepEqual(git(setup.repository, ['diff-tree', '--no-commit-id', '--name-only', '-r', refreshed.resultSha]).split('\n').sort(), [
+    'deploy/contracts/localization-inputs.inventory.json',
+    'generated/zh-CN/sidebars/rust.sidebar.js',
+  ])
+  assertNoReconciliationWorktrees(setup)
+})
