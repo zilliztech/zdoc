@@ -135,7 +135,7 @@ function successfulReferenceGroups(selection, results) {
   const groups = []
   for (const unit of selection.units) {
     if (unit.target !== 'zh-CN-reference' || !SUCCESSFUL_STATUSES.has(resultsByUnit.get(unit.unitKey)?.status)) continue
-    if (!SIDEBARS_BY_GROUP[unit.group]) throw new Error(`Unsupported Chinese Reference reconciliation group: ${unit.group}`)
+    if (!Object.hasOwn(SIDEBARS_BY_GROUP, unit.group)) throw new Error(`Unsupported Chinese Reference reconciliation group: ${unit.group}`)
     if (!groups.includes(unit.group)) groups.push(unit.group)
   }
   return Object.freeze(groups)
