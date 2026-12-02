@@ -682,6 +682,87 @@ test('the runtime entrypoint generates matching nginx 404 gates from both channe
   assert.match(entrypoint, /rm -f "\$gate_dir\/blocked-retired-routes\.conf"/);
 });
 
+test('nginx site configs contain no duplicate location blocks and no exact redirect colliding with staged REST channel routes', () => {
+  const httpMethods = new Set(['get', 'put', 'post', 'delete', 'patch', 'options', 'head', 'trace']);
+  const exactLocationsBySite = {};
+  for (const site of ['en', 'zh-CN']) {
+    const nginx = read(`deploy/${site}/nginx.conf`);
+    const seen = new Map();
+    const duplicates = [];
+    const exact = new Set();
+    const lines = nginx.split(/\r?\n/u);
+    for (let index = 0; index < lines.length; index++) {
+      const trimmed = lines[index].trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const match = trimmed.match(/^location\s+(.+?)\s*\{/u);
+      if (!match) continue;
+      const key = match[1].trim().replace(/\s+/gu, ' ');
+      if (seen.has(key)) duplicates.push(`${key} (lines ${seen.get(key)} and ${index + 1})`);
+      else seen.set(key, index + 1);
+      const exactMatch = key.match(/^=\s+(\S+)$/u);
+      if (exactMatch) exact.add(exactMatch[1]);
+    }
+    assert.deepEqual(duplicates, [], `deploy/${site}/nginx.conf has duplicate location blocks: ${duplicates.join(', ')}`);
+    exactLocationsBySite[site] = exact;
+  }
+
+  // Re-adding a retired REST operation under x-next-channel ("include" or
+  // "exclude") generates a gated route that deploy/runtime/40-zdoc-env.sh turns
+  // into `location = <route>` and `location = <route>/`. Any legacy 301 still
+  // matching that route crashes nginx at container startup with duplicate location.
+  const openapiDir = path.join(repositoryRoot, 'packages/docs-tooling/src/reference/rest/meta/openapi');
+  const titles = JSON.parse(read('packages/docs-tooling/src/reference/rest/meta/titles.json'));
+  const toTagSlug = name => name.replace('&', 'and').split(' ').join('-').replace(/\(|\)|,/gu, '').toLowerCase();
+  const toEnOpSlug = summary => summary.replace('&', 'and').split(' ').join('-').replace(/\(|\)/gu, '').toLowerCase();
+  const includesTarget = (entity, target) => !entity?.['x-include-target'] || entity['x-include-target'].includes(target);
+  const includesLang = (entity, lang) => {
+    const langs = entity?.['x-include-langs'];
+    return !langs || (Array.isArray(langs) ? langs : [langs]).includes(lang);
+  };
+
+  const collisions = [];
+  for (const file of fs.readdirSync(openapiDir).filter(name => name.endsWith('.json')).sort()) {
+    const spec = JSON.parse(fs.readFileSync(path.join(openapiDir, file), 'utf8'));
+    const tagsByName = new Map((spec.tags || []).map(tag => [tag.name, tag]));
+    for (const [opPath, pathItem] of Object.entries(spec.paths || {})) {
+      for (const [method, operation] of Object.entries(pathItem || {})) {
+        if (!httpMethods.has(method.toLowerCase())) continue;
+        const stagedChannel = operation?.['x-next-channel'];
+        if (stagedChannel !== 'include' && stagedChannel !== 'exclude') continue;
+        const tagName = operation.tags?.[0];
+        const tagObj = tagName ? tagsByName.get(tagName) : null;
+        if (!tagObj || !includesTarget(operation, 'zilliz') || !includesTarget(tagObj, 'zilliz')) continue;
+        const suffix = toTagSlug(tagName).includes('v2') ? '-v2' : '';
+        if (includesLang(operation, 'en-US') && includesLang(tagObj, 'en-US') && operation.summary) {
+          const enRoute = `/reference/restful/${toEnOpSlug(operation.summary)}${suffix}`;
+          for (const candidate of [enRoute, `${enRoute}/`, `/ja-JP${enRoute}`, `/ja-JP${enRoute}/`]) {
+            if (exactLocationsBySite.en.has(candidate)) {
+              collisions.push(`deploy/en/nginx.conf: ${candidate} (${file} ${method.toUpperCase()} ${opPath})`);
+            }
+          }
+        }
+        if (includesLang(operation, 'zh-CN') && includesLang(tagObj, 'zh-CN')) {
+          const zhTitle = operation?.['x-i18n']?.['zh-CN']?.summary || operation.summary;
+          const zhSlug = zhTitle ? titles[zhTitle] : null;
+          if (zhSlug) {
+            const zhRoute = `/reference/restful/${zhSlug}${suffix}`;
+            for (const candidate of [zhRoute, `${zhRoute}/`]) {
+              if (exactLocationsBySite['zh-CN'].has(candidate)) {
+                collisions.push(`deploy/zh-CN/nginx.conf: ${candidate} (${file} ${method.toUpperCase()} ${opPath})`);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  assert.deepEqual(
+    collisions,
+    [],
+    `nginx.conf exact locations collide with release-channel-gated REST routes:\n${collisions.join('\n')}`,
+  );
+});
+
 test('browser chat assets keep UI and SSE ownership in docs-ui without server-only configuration', () => {
   const chatRoot = path.join(repositoryRoot, 'packages/docs-ui/src/shared/components/ChatPanel');
   const sources = fs.readdirSync(chatRoot)
