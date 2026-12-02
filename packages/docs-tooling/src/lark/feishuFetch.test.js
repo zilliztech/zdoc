@@ -290,6 +290,151 @@ async function testFeishuGenericBitableFailRetriesUntilSuccess() {
   });
 }
 
+async function testFeishuBitableTooManyRequestsRetriesWithConservativeFallback() {
+  let attempts = 0;
+  const stderrWrite = process.stderr.write;
+  const logs = [];
+  process.stderr.write = (message) => {
+    logs.push(String(message));
+    return true;
+  };
+
+  try {
+    await withMockedFetch(async () => {
+      attempts += 1;
+      return {
+        status: 200,
+        headers: { get: () => null },
+        text: async () => JSON.stringify(attempts === 1 ? {
+          code: 1254290,
+          msg: 'TooManyRequest',
+          error: { log_id: 'log-rate-1' },
+        } : {
+          code: 0,
+          data: { items: [{ record_id: 'record-1' }] },
+        }),
+      };
+    }, async ({ fetchFeishuJsonWithRetry }) => {
+      const json = await fetchFeishuJsonWithRetry(
+        'https://open.feishu.cn/open-apis/bitable/v1/apps/app/tables/table/records',
+        {},
+        'list bitable records'
+      );
+
+      assert.equal(attempts, 2);
+      assert.equal(json.data.items[0].record_id, 'record-1');
+      assert.match(logs.join(''), /code=1254290/);
+      assert.match(logs.join(''), /retrying in 20ms/);
+    });
+  } finally {
+    process.stderr.write = stderrWrite;
+  }
+}
+
+async function testFeishuBitableTooManyRequestsRespectsResetHeader() {
+  let attempts = 0;
+  const stderrWrite = process.stderr.write;
+  const logs = [];
+  process.stderr.write = (message) => {
+    logs.push(String(message));
+    return true;
+  };
+
+  try {
+    await withMockedFetch(async () => {
+      attempts += 1;
+      return {
+        status: 200,
+        headers: { get: (name) => (name === 'retry-after' ? '0.005' : null) },
+        text: async () => JSON.stringify(attempts === 1 ? {
+          code: 1254290,
+          msg: 'TooManyRequest',
+        } : {
+          code: 0,
+          data: { items: [{ record_id: 'record-2' }] },
+        }),
+      };
+    }, async ({ fetchFeishuJsonWithRetry }) => {
+      const json = await fetchFeishuJsonWithRetry(
+        'https://open.feishu.cn/open-apis/bitable/v1/apps/app/tables/table/records',
+        {},
+        'list bitable records'
+      );
+
+      assert.equal(attempts, 2);
+      assert.equal(json.data.items[0].record_id, 'record-2');
+      assert.match(logs.join(''), /retrying in 5ms/);
+    });
+  } finally {
+    process.stderr.write = stderrWrite;
+  }
+}
+
+async function testFeishuBitableWriteConflictRetriesUntilSuccess() {
+  let attempts = 0;
+
+  await withMockedFetch(async () => {
+    attempts += 1;
+    return {
+      status: 200,
+      headers: { get: () => null },
+      text: async () => JSON.stringify(attempts === 1 ? {
+        code: 1254291,
+        msg: 'Write conflict',
+      } : {
+        code: 0,
+        data: { ok: true },
+      }),
+    };
+  }, async ({ fetchFeishuJsonWithRetry }) => {
+    const json = await fetchFeishuJsonWithRetry(
+      'https://open.feishu.cn/open-apis/bitable/v1/apps/app/tables/table/records',
+      {},
+      'write Base records'
+    );
+
+    assert.equal(attempts, 2);
+    assert.equal(json.data.ok, true);
+  });
+}
+
+async function testHttp429WithoutResetHeaderUsesConservativeFallback() {
+  let attempts = 0;
+  const stderrWrite = process.stderr.write;
+  const logs = [];
+  process.stderr.write = (message) => {
+    logs.push(String(message));
+    return true;
+  };
+
+  try {
+    await withMockedFetch(async () => {
+      attempts += 1;
+      if (attempts === 1) {
+        return {
+          status: 429,
+          headers: { get: () => null },
+          text: async () => '{"msg":"rate limited"}',
+        };
+      }
+
+      return {
+        status: 200,
+        headers: { get: () => null },
+        text: async () => '{"code":0,"data":{"ok":true}}',
+      };
+    }, async ({ fetchFeishuJsonWithRetry }) => {
+      const json = await fetchFeishuJsonWithRetry('https://open.feishu.cn/wiki', {}, 'get wiki node');
+
+      assert.equal(attempts, 2);
+      assert.equal(json.data.ok, true);
+      assert.match(logs.join(''), /retrying in 20ms/);
+    });
+  } finally {
+    process.stderr.write = stderrWrite;
+  }
+}
+
 async function testNonTransientFeishuErrorsAreNotRetried() {
   let attempts = 0;
 
@@ -398,6 +543,10 @@ async function run() {
   await testFeishuDataNotReadyRetriesUntilRecordsAreAvailable();
   await testFeishuDataNotReadyStopsAfterBoundedRetries();
   await testFeishuGenericBitableFailRetriesUntilSuccess();
+  await testFeishuBitableTooManyRequestsRetriesWithConservativeFallback();
+  await testFeishuBitableTooManyRequestsRespectsResetHeader();
+  await testFeishuBitableWriteConflictRetriesUntilSuccess();
+  await testHttp429WithoutResetHeaderUsesConservativeFallback();
   await testNonTransientFeishuErrorsAreNotRetried();
   await testAbortErrorIsRetryable();
   await testTimeoutMsBoundsEachAttemptWithFreshSignal();

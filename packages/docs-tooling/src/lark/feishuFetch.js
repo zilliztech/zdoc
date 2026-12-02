@@ -19,11 +19,20 @@ function isRetryableFetchError(err) {
     ].includes(err?.code) || ['system', 'request-timeout', 'body-timeout', 'aborted'].includes(err?.type)
 }
 
+const FEISHU_RATE_LIMIT_CODES = [99991400, 1254290]
+const FEISHU_TRANSIENT_BITABLE_CODES = [1254607, 1254002, 1254291]
+
 function shouldRetryJsonResponse(res, json) {
-    // 1254607 (data not ready) and 1254002 (generic bitable Fail) are transient
-    // bitable-side failures observed under request pressure; permanent request
-    // errors like 1254000 must keep failing closed on the first attempt.
-    return res.status === 429 || res.status >= 500 || [1254607, 1254002, 99991400].includes(json?.code) || json?.status === 429
+    // 1254607 (data not ready), 1254002 (generic bitable Fail), 1254290
+    // (bitable TooManyRequest), and 1254291 (bitable write conflict) are
+    // transient bitable-side failures observed under request pressure;
+    // permanent request errors like 1254000 must keep failing closed on the
+    // first attempt.
+    return res.status === 429
+        || res.status >= 500
+        || FEISHU_RATE_LIMIT_CODES.includes(json?.code)
+        || FEISHU_TRANSIENT_BITABLE_CODES.includes(json?.code)
+        || json?.status === 429
 }
 
 function parseRetryAfterHeader(value) {
@@ -43,7 +52,7 @@ function parseRetryAfterHeader(value) {
 }
 
 function isFeishuFrequencyLimit(body) {
-    return body && typeof body === 'object' && body.code === 99991400
+    return body && typeof body === 'object' && FEISHU_RATE_LIMIT_CODES.includes(body.code)
 }
 
 function retryAfterMs(res, attempt, body) {
@@ -55,7 +64,7 @@ function retryAfterMs(res, attempt, body) {
         return headerDelay
     }
 
-    if (isFeishuFrequencyLimit(body)) {
+    if (res?.status === 429 || body?.status === 429 || isFeishuFrequencyLimit(body)) {
         return FEISHU_RATE_LIMIT_FALLBACK_MS
     }
 
