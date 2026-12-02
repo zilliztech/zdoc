@@ -247,7 +247,7 @@ await milvusClient.search({
 
     カスタムパラメーターを備えた再ランキング戦略です。**RerankerObj**、**FunctionObject**、または **FunctionScore** のいずれかを使用できます。詳しくは、[RerankerObj](./Vector-RerankerObj) および [FunctionObject](./Collections-FunctionObject) を参照してください。
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     検索結果を並べ替える対象のフィールドです。任意です。
 
@@ -469,11 +469,11 @@ await milvusClient.search({
 
     関数ベースの再ランカーです。**rerank** 経由でも受け付けられます。詳細は、[FunctionScore](./Vector-FunctionScore) を参照してください。
 
-- **function_chains** (*FunctionChain* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
 
     検索候補に適用されるサーバー側の処理チェーンです。任意です。
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     検索結果を並べ替える対象のフィールドです。任意です。
 
@@ -551,7 +551,7 @@ await milvusClient.search({
 
 - **highlighter** (*Highlighter*) -
 
-    検索結果のハイライターです。Highlighter を参照してください。
+    検索結果のハイライターです。詳細は、[Highlighter](./Vector-Highlighter) を参照してください。
 
 - **timeout** (*number*) -
 

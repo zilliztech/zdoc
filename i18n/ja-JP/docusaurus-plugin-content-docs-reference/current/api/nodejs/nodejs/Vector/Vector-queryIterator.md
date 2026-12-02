@@ -90,11 +90,11 @@ await milvusClient.queryIterator({
 
     集計結果をグループ化するために使用するスカラーフィールドです。
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     クエリ結果を並べ替える基準となるフィールドです。
 
-- **order_by** (*OrderByFields*) -
+- **order_by** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     **order_by_fields** のエイリアスです。
 

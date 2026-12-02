@@ -259,7 +259,7 @@ await milvusClient.hybridSearch({
 
     関数ベースの再ランキング機能です。**rerank** を使用して指定することもできます。詳細については、[FunctionScore](./Vector-FunctionScore) を参照してください。
 
-- **function_chains** (*FunctionChain* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
 
     サブ検索の結果がマージされた後に適用される任意のサーバー側チェーンです。ハイブリッド検索では、個々の ANN リクエストにチェーンを設定することもできます。
 
@@ -309,7 +309,7 @@ await milvusClient.hybridSearch({
 
 - **highlighter** (*Highlighter*) -
 
-    検索結果用のハイライターです。Highlighter を参照してください。
+    検索結果用のハイライターです。詳細については、[Highlighter](./Vector-Highlighter) を参照してください。
 
 - **db_name** (*string*) -
 
@@ -417,7 +417,7 @@ await milvusClient.hybridSearch({
 
     BFloat16Vector や Float16Vector などの特殊なベクトル型用のカスタムトランスフォーマーです。
 
-- **function_chains** (*FunctionChain* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
 
     この ANN リクエスト用の任意のサーバー側チェーンです。
 

@@ -145,7 +145,7 @@ await milvusClient.searchIterator({
 
     グループ化検索で **group_size** を厳密に適用するかどうかを指定します。
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     検索結果を並べ替える基準となるフィールドです。
 
@@ -269,7 +269,7 @@ await milvusClient.searchIterator({
 
     グループ化検索で **group_size** を厳密に適用するかどうかを指定します。
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     検索結果を並べ替える基準となるフィールドです。
 
@@ -295,7 +295,7 @@ await milvusClient.searchIterator({
 
 - **highlighter** (*Highlighter*) -
 
-    検索結果のハイライターです。詳細は Highlighter を参照してください。
+    検索結果のハイライターです。詳細は [Highlighter](./Vector-Highlighter) を参照してください。
 
 - **rerank** (*[RerankerObj](./Vector-RerankerObj)* | *[FunctionObject](./Collections-FunctionObject)* | *[FunctionScore](./Vector-FunctionScore)*) -
 

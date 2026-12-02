@@ -162,11 +162,11 @@ await milvusClient.query(data)
 
     この操作のタイムアウト時間です。これを **None** に設定すると、何らかのレスポンスが到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     クエリ結果を並べ替える基準となるフィールドです。任意です。
 
-- **order_by** (*OrderByFields*) -
+- **order_by** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     order_by_fields のエイリアスです。任意です。
 
@@ -260,11 +260,11 @@ await milvusClient.query(data)
 
     この操作のタイムアウト時間です。これを **None** に設定すると、何らかのレスポンスが到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     クエリ結果を並べ替える基準となるフィールドです。任意です。
 
-- **order_by** (*OrderByFields*) -
+- **order_by** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     order_by_fields のエイリアスです。任意です。
 
@@ -280,7 +280,7 @@ await milvusClient.query(data)
 
     キーと値のペアで指定する追加のクエリパラメータです。任意です。
 
-- **function_chains** (*FunctionChain* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
 
     クエリ結果に適用されるオプションのサーバー側 **QUERY_SCAN** チェーンです。サポートされるチェーンは 1 つだけであり、少なくとも 1 つの操作を含む必要があります。
 

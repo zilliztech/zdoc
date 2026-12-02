@@ -6905,15 +6905,30 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Snapshot/Snapshot-unpinSnapshotData.md",
       "translatedAt": "2026-11-25T03:47:15.322Z"
     },
+    "content/en/reference/api/nodejs/nodejs/Vector/Vector-FunctionChain.md": {
+      "sourceHash": "0fb4537b9d56b882b4f78e6ba7dd2a13324d1ab928c2f2887234c5e93b3c8eb4",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Vector/Vector-FunctionChain.md",
+      "translatedAt": "2026-12-02T16:53:16.418Z"
+    },
     "content/en/reference/api/nodejs/nodejs/Vector/Vector-FunctionScore.md": {
       "sourceHash": "3a80eb856900a8782208c0d63d612f60cf1abc7fa79524586badca138b1848b3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Vector/Vector-FunctionScore.md",
       "translatedAt": "2026-11-23T19:49:48.559Z"
     },
+    "content/en/reference/api/nodejs/nodejs/Vector/Vector-Highlighter.md": {
+      "sourceHash": "4ea437d668c960bb39a9804ba9b443b2b166c6721d58eaa470f18b93e8d15671",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Vector/Vector-Highlighter.md",
+      "translatedAt": "2026-12-02T16:53:16.418Z"
+    },
     "content/en/reference/api/nodejs/nodejs/Vector/Vector-NumberArrayId.md": {
       "sourceHash": "a560a2b31435f2c4c0856340bfb27dba2aa5e4ee7e7190b6752026ea46e65ffa",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Vector/Vector-NumberArrayId.md",
       "translatedAt": "2026-11-23T19:49:48.559Z"
+    },
+    "content/en/reference/api/nodejs/nodejs/Vector/Vector-OrderByFields.md": {
+      "sourceHash": "b1f44c6690970cffd2f75df30768002cce1229ea50f1c824067ebc2de7e23639",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Vector/Vector-OrderByFields.md",
+      "translatedAt": "2026-12-02T16:53:16.418Z"
     },
     "content/en/reference/api/nodejs/nodejs/Vector/Vector-OutputTransformers.md": {
       "sourceHash": "3fb66e72209a3005def10427603a8bbedf6b8b2c4545b88c76a01c96e6f6461d",
@@ -6966,9 +6981,9 @@
       "translatedAt": "2026-11-23T19:49:48.559Z"
     },
     "content/en/reference/api/nodejs/nodejs/Vector/Vector-hybridSearch.md": {
-      "sourceHash": "3b21681b92b4acf03b046da563e612dd515ad6415217a830cd1c1dbedb8c6eb1",
+      "sourceHash": "c99d422e0aa5318ff4dc28a977fbb8c5946333f7f5a0608bba525d831e8bc1fa",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Vector/Vector-hybridSearch.md",
-      "translatedAt": "2026-11-26T11:42:13.893Z"
+      "translatedAt": "2026-12-02T16:53:16.418Z"
     },
     "content/en/reference/api/nodejs/nodejs/Vector/Vector-insert.md": {
       "sourceHash": "170bae549cf49322104568a7384a5cfb1682dee215cbd14e30d08edea90ce88d",
@@ -6976,24 +6991,24 @@
       "translatedAt": "2026-11-23T19:49:48.559Z"
     },
     "content/en/reference/api/nodejs/nodejs/Vector/Vector-query.md": {
-      "sourceHash": "196c370058343461c4dee42eae208c25de826eedb416dba1ad77bc8d59c1e75e",
+      "sourceHash": "dd05e6569f84eecf80e911643a03c073478cf329bdbf7bebe669738ead911727",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Vector/Vector-query.md",
-      "translatedAt": "2026-11-25T03:47:15.322Z"
+      "translatedAt": "2026-12-02T16:53:16.418Z"
     },
     "content/en/reference/api/nodejs/nodejs/Vector/Vector-queryIterator.md": {
-      "sourceHash": "52873288f15a5145eba9869057341abe2733f6f49ea066b60c43821f4a7bf49c",
+      "sourceHash": "d7c36d99fb6ba1881640f203d18c1df650645f0fceb14a6c0ea84094af7771a7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Vector/Vector-queryIterator.md",
-      "translatedAt": "2026-11-23T19:49:48.559Z"
+      "translatedAt": "2026-12-02T16:53:16.418Z"
     },
     "content/en/reference/api/nodejs/nodejs/Vector/Vector-search.md": {
-      "sourceHash": "5cfd866207b689e104aa0e1ce9a7049e2de084a71696aff261ce37f7e34fcae3",
+      "sourceHash": "44a5d496c5f263990f99cee2f5f53d32d0788d5b97b795221e47a428fa44be05",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Vector/Vector-search.md",
-      "translatedAt": "2026-11-26T11:42:13.893Z"
+      "translatedAt": "2026-12-02T16:53:16.418Z"
     },
     "content/en/reference/api/nodejs/nodejs/Vector/Vector-searchIterator.md": {
-      "sourceHash": "9a4b0029d6f0f8a8125b9d67a35bb138de6547d5e0c9c5533311b2658233b45e",
+      "sourceHash": "fc72eb583a689f08818586a19bb877abab83d9a7adc7aa8bb8140c8b2c6c4809",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Vector/Vector-searchIterator.md",
-      "translatedAt": "2026-11-26T11:42:13.893Z"
+      "translatedAt": "2026-12-02T16:53:16.418Z"
     },
     "content/en/reference/api/nodejs/nodejs/Vector/Vector-upsert.md": {
       "sourceHash": "2b0c066d6935bb3c5e5452adf6a2dc44ce2ea2fb041a2c8dd9d43e063e5d6889",
