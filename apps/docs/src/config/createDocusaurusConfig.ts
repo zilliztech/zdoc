@@ -82,23 +82,6 @@ function contentPlugin(
   ];
 }
 
-function buildCapabilityPlugins(profile: DeepReadonly<SiteProfile>): PluginConfig[] {
-  const sources = profile.content.map(content => ({
-    id: content.id,
-    folder: repositoryPath(content.sourcePath),
-    route: `/${canonicalRouteKey(content.routeBasePath)}`,
-    outputFile: content.id === 'default' ? 'cloud-guides' : content.id,
-    label: content.id === 'default' ? 'Cloud Guides' : content.id,
-  }));
-
-  return [
-    [repositoryPath('apps/docs/plugins/embed-markdown'), {sources}],
-    [repositoryPath('apps/docs/plugins/llms-txt'), {sources}],
-    [repositoryPath('apps/docs/plugins/structured-data'), {sources}],
-    [repositoryPath('apps/docs/plugins/release-channel-routes'), {sources}],
-  ];
-}
-
 // The hand-maintained nginx map lives under the site's deploy directory; the
 // client-side SPA map derives from the same file so the two surfaces cannot
 // drift apart (nginx 301s cover full page loads, the SPA map covers in-app
@@ -107,6 +90,27 @@ const SITE_NGINX_CONF: Record<string, string> = {
   en: 'deploy/en/nginx.conf',
   'zh-CN': 'deploy/zh-CN/nginx.conf',
 };
+
+function buildCapabilityPlugins(profile: DeepReadonly<SiteProfile>): PluginConfig[] {
+  const sources = profile.content.map(content => ({
+    id: content.id,
+    folder: repositoryPath(content.sourcePath),
+    route: `/${canonicalRouteKey(content.routeBasePath)}`,
+    outputFile: content.id === 'default' ? 'cloud-guides' : content.id,
+    label: content.id === 'default' ? 'Cloud Guides' : content.id,
+  }));
+  const nginxConfRelativePath = SITE_NGINX_CONF[profile.id];
+  const releaseChannelOptions = nginxConfRelativePath
+    ? {sources, nginxConfPath: repositoryPath(nginxConfRelativePath)}
+    : {sources};
+
+  return [
+    [repositoryPath('apps/docs/plugins/embed-markdown'), {sources}],
+    [repositoryPath('apps/docs/plugins/llms-txt'), {sources}],
+    [repositoryPath('apps/docs/plugins/structured-data'), {sources}],
+    [repositoryPath('apps/docs/plugins/release-channel-routes'), releaseChannelOptions],
+  ];
+}
 
 // The redirect-target route snapshots (deploy/contracts) record which pages
 // production actually serves. postBuild uses them to tell "this checkout's

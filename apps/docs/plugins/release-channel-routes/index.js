@@ -86,6 +86,23 @@ function validateSources(sources) {
   return sources;
 }
 
+function exactLocationsFromNginxConf(confPath) {
+  let content;
+  try {
+    content = fs.readFileSync(confPath, 'utf-8');
+  } catch (error) {
+    throw new Error(`[release-channel-routes] Unable to read nginx config at ${confPath}: ${String(error)}`);
+  }
+  const locations = new Set();
+  for (const rawLine of content.split(/\r?\n/u)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const match = line.match(/^location\s+=\s+([^\s{]+)\s*\{/u);
+    if (match) locations.add(match[1]);
+  }
+  return locations;
+}
+
 /**
  * Docusaurus plugin: emits per-channel route listings into the build output.
  * `release-channel-routes.txt` lists NEXT-channel URL paths (one per line);
@@ -99,9 +116,15 @@ module.exports = function pluginReleaseChannelRoutes(context, options) {
   const sources = validateSources((options && options.sources) || []);
   const outputFile = (options && options.outputFile) || 'release-channel-routes.txt';
   const retiredOutputFile = (options && options.retiredOutputFile) || 'release-channel-retired-routes.txt';
+  const nginxConfPath = options && options.nginxConfPath;
   for (const derived of [outputFile, retiredOutputFile]) {
     if (path.isAbsolute(derived) || derived.split('/').includes('..')) {
       throw new Error(`[release-channel-routes] Output file must be a safe relative path: ${derived}`);
+    }
+  }
+  if (nginxConfPath !== undefined) {
+    if (typeof nginxConfPath !== 'string' || !path.isAbsolute(nginxConfPath)) {
+      throw new Error(`[release-channel-routes] nginxConfPath must be an absolute path: ${nginxConfPath}`);
     }
   }
 
@@ -181,6 +204,8 @@ module.exports = function pluginReleaseChannelRoutes(context, options) {
         if (token && retiredTokens.has(token)) retiredRoutesByPath.set(routeRelative, true);
       }
 
+      const nginxExactLocations = nginxConfPath ? exactLocationsFromNginxConf(nginxConfPath) : null;
+
       const emitRoutesFile = (routesByPath, name, label) => {
         const routes = [...new Set(
           routesPaths
@@ -188,6 +213,23 @@ module.exports = function pluginReleaseChannelRoutes(context, options) {
             .filter(({matchPath}) => matchPath && routesByPath.has(matchPath))
             .map(({urlPath}) => urlPath),
         )].sort();
+
+        if (nginxExactLocations) {
+          // deploy/runtime/40-zdoc-env.sh emits `location = <route>` and
+          // `location = <route>/` into the same nginx server block as
+          // deploy/<site>/nginx.conf. Any exact-match overlap aborts nginx
+          // startup with `[emerg] duplicate location`.
+          const collisions = [];
+          for (const route of routes) {
+            if (nginxExactLocations.has(route)) collisions.push(route);
+            if (nginxExactLocations.has(`${route}/`)) collisions.push(`${route}/`);
+          }
+          if (collisions.length > 0) {
+            throw new Error(
+              `[release-channel-routes] ${label} gate route(s) collide with exact location blocks in ${nginxConfPath}: ${collisions.join(', ')}. Remove the conflicting redirect rule(s) from nginx.conf before building.`,
+            );
+          }
+        }
 
         const dest = path.join(outDir, name);
         if (path.relative(outDir, dest).startsWith('..')) {
