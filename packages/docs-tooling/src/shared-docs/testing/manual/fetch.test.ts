@@ -195,3 +195,31 @@ it('derives sidebar items with pinned shapes and validates landing labels', () =
   expect(manualLandingEntry(undefined, 'x.md')).toBeNull()
   expect(() => manualLandingEntry('no heading here\n', 'x.md')).toThrow('no sidebar_label, title, or first H1')
 })
+
+it('derives nested sidebar categories matching nested publish paths', () => {
+  const page = (path: string, mdx: string) => ({ path, mdx })
+  const manual = { schema_version: 1 as const, source: { dir: 'API' }, publish: { manual: 'rust' },
+    metadata: { 'Collections/': { sidebar_position: 1 }, 'Collections/Function/': { title: 'Function', sidebar_position: 2 },
+      'Collections/Manager/': { sidebar_position: 1 } } }
+  const { items } = deriveManualSidebar({ documentIdPrefix: 'api/rust/rust', manual, pages: [
+    page('Collections/Collections-create_collection', '---\nsidebar_label: "create_collection()"\n---\n\n# create_collection()\n'),
+    page('Collections/Manager/Manager-x', '---\nsidebar_label: "x"\n---\n\n# x\n'),
+    page('Collections/Function/Function-BoostRerank', '---\nsidebar_label: "BoostRerank"\n---\n\n# BoostRerank\n'),
+  ] })
+  expect(items).toEqual([
+    { type: 'category', label: 'Collections', key: 'category:api/rust/rust/collections', items: [
+      { type: 'doc', id: 'api/rust/rust/Collections/Collections-create_collection', label: 'create_collection()',
+        key: 'doc:api/rust/rust/Collections/collections-createcollection' },
+      // Sibling nested categories order by their own directory sidebar_position; a
+      // category without a title falls back to the directory name.
+      { type: 'category', label: 'Manager', key: 'category:api/rust/rust/Collections/manager', items: [
+        { type: 'doc', id: 'api/rust/rust/Collections/Manager/Manager-x', label: 'x',
+          key: 'doc:api/rust/rust/Collections/Manager/manager-x' },
+      ] },
+      { type: 'category', label: 'Function', key: 'category:api/rust/rust/Collections/function', items: [
+        { type: 'doc', id: 'api/rust/rust/Collections/Function/Function-BoostRerank', label: 'BoostRerank',
+          key: 'doc:api/rust/rust/Collections/Function/function-boostrerank' },
+      ] },
+    ] },
+  ])
+})

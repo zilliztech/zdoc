@@ -10,12 +10,13 @@ import type { ManualConfig } from '../core/types'
  * - doc id `<documentIdPrefix>/<publishPath>` (original case), label `sidebar_label` (the
  *   built front matter's clean H1; the lark precedence sidebar_label > title > slug ends at
  *   the same value because manual front matter always emits sidebar_label),
- * - doc key `doc:<prefix>/<module>/<slugify(stem)>` — the module directory keeps its
+ * - doc key `doc:<prefix>/<dir…>/<slugify(stem)>` — every directory segment keeps its
  *   original case, only the final segment is slugified,
- * - categories group each top-level module; label from module metadata `title` (R2-d
- *   backfills the Feishu truth) falling back to the directory name; key slugifies the
- *   directory name (`DataImport` -> `dataimport`, never the display label),
- * - ordering is `sidebar_position` (page front matter; module entry orders its category)
+ * - categories group each directory and nest recursively with the publish tree; label
+ *   from directory metadata `title` (R2-d backfills the Feishu truth) falling back to
+ *   the directory name; key slugifies the final directory name (`DataImport` ->
+ *   `dataimport`, never the display label),
+ * - ordering is `sidebar_position` (page front matter; directory entry orders its category)
  *   then id; absent positions sort last. Reproducing the Feishu tree order exactly waits
  *   on the R2-d per-page `sidebar_position` backfill — until then ordering is by id.
  * - whole-page channel pages carry `customProps: {channel}` exactly like the writer's
@@ -79,41 +80,56 @@ function moduleEntry(manual: ManualConfig, module: string): { title?: string; si
     ...(entry.sidebar_position !== undefined ? { sidebar_position: entry.sidebar_position } : {}) }
 }
 
+interface SidebarDirNode {
+  pages: ManualSidebarPage[]
+  children: Map<string, SidebarDirNode>
+}
+
 export function deriveManualSidebar(input: { pages: readonly ManualSidebarPage[]; documentIdPrefix: string; manual: ManualConfig }):
   { items: ManualSidebarItem[] } {
   const prefix = input.documentIdPrefix.replace(/\/+$/u, '')
-  const byModule = new Map<string, ManualSidebarPage[]>()
-  const topLevel: ManualSidebarPage[] = []
+  const root: SidebarDirNode = { pages: [], children: new Map() }
   for (const page of input.pages) {
-    const module = page.path.includes('/') ? page.path.slice(0, page.path.indexOf('/')) : null
-    if (module) { const bucket = byModule.get(module); if (bucket) bucket.push(page); else byModule.set(module, [page]) }
-    else topLevel.push(page)
+    const segments = page.path.split('/')
+    let node = root
+    for (const dir of segments.slice(0, -1)) {
+      let child = node.children.get(dir)
+      if (!child) { child = { pages: [], children: new Map() }; node.children.set(dir, child) }
+      node = child
+    }
+    node.pages.push(page)
   }
-  const docItem = (page: ManualSidebarPage, module: string | null): ManualSidebarItem => {
+  const docItem = (page: ManualSidebarPage, dirSegments: readonly string[]): ManualSidebarItem => {
     const fields = frontMatterOf(page.mdx)
     const stem = page.path.slice(page.path.lastIndexOf('/') + 1)
     const item: ManualSidebarItem = { type: 'doc', id: `${prefix}/${page.path}`,
       label: fields.sidebar_label ?? stem,
-      key: `doc:${[prefix, module, slugify(stem, { lower: true, strict: true }) || 'item'].filter(Boolean).join('/')}` }
+      key: `doc:${[prefix, ...dirSegments, slugify(stem, { lower: true, strict: true }) || 'item'].filter(Boolean).join('/')}` }
     if (fields.channel === 'next' || fields.channel === 'retire-in-next') item.customProps = { channel: fields.channel }
     return item
   }
-  const categories = [...byModule.keys()].sort((left, right) => {
-    const position = (module: string) => moduleEntry(input.manual, module)?.sidebar_position ?? Number.MAX_SAFE_INTEGER
-    return position(left) - position(right) || left.localeCompare(right)
-  }).map(module => ({
-    label: moduleEntry(input.manual, module)?.title ?? module,
-    key: `category:${[prefix, slugify(module, { lower: true, strict: true }) || 'item'].join('/')}`,
-    items: byModule.get(module)!.sort((left, right) =>
-      (frontMatterOf(left.mdx).sidebar_position ?? Number.MAX_SAFE_INTEGER) - (frontMatterOf(right.mdx).sidebar_position ?? Number.MAX_SAFE_INTEGER)
-      || `${prefix}/${left.path}`.localeCompare(`${prefix}/${right.path}`))
-      .map(page => docItem(page, module)),
-  }))
-  const items = topLevel.sort((left, right) =>
+  const sortPages = (pages: ManualSidebarPage[]) => pages.sort((left, right) =>
     (frontMatterOf(left.mdx).sidebar_position ?? Number.MAX_SAFE_INTEGER) - (frontMatterOf(right.mdx).sidebar_position ?? Number.MAX_SAFE_INTEGER)
-    || `${prefix}/${left.path}`.localeCompare(`${prefix}/${right.path}`)).map(page => docItem(page, null))
-  for (const category of categories) items.push({ type: 'category', label: category.label, key: category.key, items: category.items })
-  return { items }
+    || `${prefix}/${left.path}`.localeCompare(`${prefix}/${right.path}`))
+  const buildItems = (node: SidebarDirNode, parentDirs: readonly string[]): ManualSidebarItem[] => {
+    const items = sortPages([...node.pages]).map(page => docItem(page, parentDirs))
+    const childNames = [...node.children.keys()].sort((left, right) => {
+      const position = (dir: string) => moduleEntry(input.manual, [...parentDirs, dir].join('/'))?.sidebar_position ?? Number.MAX_SAFE_INTEGER
+      return position(left) - position(right) || left.localeCompare(right)
+    })
+    for (const dir of childNames) {
+      const modulePath = [...parentDirs, dir].join('/')
+      const meta = moduleEntry(input.manual, modulePath)
+      items.push({
+        type: 'category',
+        label: meta?.title ?? dir,
+        key: `category:${[prefix, ...parentDirs, slugify(dir, { lower: true, strict: true }) || 'item'].join('/')}`,
+        items: buildItems(node.children.get(dir)!, [...parentDirs, dir]),
+      })
+    }
+    return items
+  }
+  return { items: buildItems(root, []) }
 }
 
 /** Byte-identical serialization with the Lark writer (lark/index.js sidebarModuleContents). */

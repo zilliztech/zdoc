@@ -229,7 +229,8 @@
         "packages/docs-ui/src/en/inkeep.config.ts",
         "packages/chat-ui/src/components/GroundedMarkdown*",
         "packages/chat-ui/dist/**",
-        "packages/chat-ui/tsconfig.json"
+        "packages/chat-ui/tsconfig.json",
+        "packages/chat-ui/vite.config.ts"
       ],
       "focusedTests": [
         "pnpm vitest run packages/docs-ui/src/shared/utils/analytics.test.ts packages/docs-ui/src/shared/components/ChatPanel/ChatContext.test.tsx packages/docs-ui/src/shared/components/ChatPanel/sourceAnalytics.test.ts packages/docs-ui/src/shared/theme/Search/index.test.tsx packages/docs-ui/src/shared/theme/DocFeedback/index.test.tsx packages/docs-ui/src/en/inkeepEventBridge.test.ts packages/chat-ui/src/components/GroundedMarkdown.test.tsx",
@@ -1974,7 +1975,22 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "Localized zh-CN guides PR validation workflow, scheduled rolling-PR/digest workflow, and CODEOWNERS keep candidate checks read-only, immutable-SHA-bound, isolated from docs-production-dev, and owned by @zilliztech/techcomms."
+      "reason": "Localized zh-CN guides PR validation workflow, scheduled rolling-PR/digest workflow, and CODEOWNERS keep candidate checks read-only, immutable-SHA-bound, required-check-safe via in-job change detection, isolated from docs-production-dev, credential-reusing with TRANSLATION_AGENT_* fallbacks, and owned by @zilliztech/techcomms."
+    },
+    {
+      "id": "localized-docs-content",
+      "paths": [
+        "localized-docs/zh-CN/guides/**"
+      ],
+      "focusedTests": [
+        "pnpm docs-tooling localized-docs check --root localized-docs/zh-CN/guides"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Localized zh-CN Guides source inputs (Variables.json and pages/<page-id>/{page.yaml,source.md,.baseline.json}) are master-authored and validated offline by localized-docs check/pr-check before Fetch consumes them."
     },
     {
       "id": "localized-pages-fetch-and-replay",
