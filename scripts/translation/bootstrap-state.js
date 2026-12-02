@@ -256,11 +256,31 @@ function assessLegacyBootstrap({target, group, state, sourceManifest, repository
         throw new Error(`Bootstrap state for ${group} is inconsistent: target hash mismatch for ${source.sourcePath}`);
       }
     } else if (entry.kind === 'pending') {
-      if (record.sourceCommit !== parsedSourceManifest.sourceCommit || !COMMIT_SHA.test(record.sourceCommit || '') || sha256File(repositoryRoot, record.targetPath)) {
+      // The former strict `record.sourceCommit === manifest.sourceCommit`
+      // anchor equality is deliberately absent here. The hash checks above
+      // already prove the record describes exactly the manifest's declared
+      // bytes, so the anchor is bookkeeping, not a safety property. Strict
+      // equality is also unsatisfiable for a first-pending group in the
+      // dispatcher counting replay: the replay restores the source manifest
+      // from the source-checkpoint tree (the reconcile commit's own,
+      // one-generation-older declaration) while the target baseline
+      // materializes pending records anchored at the newer tip generation —
+      // the anchor mismatch made rust zh-CN dispatch fail deterministically
+      // with a misleading "pending target is not absent" error. Provenance
+      // drift is harmless downstream: reconciliation re-stamps anchors on
+      // every run and translated records are written from the manifest
+      // anchor, never from the pending record's.
+      if (!COMMIT_SHA.test(record.sourceCommit || '')) {
+        throw new Error(`Bootstrap state for ${group} is inconsistent: pending record has an invalid source commit for ${source.sourcePath}`);
+      }
+      if (sha256File(repositoryRoot, record.targetPath)) {
         throw new Error(`Bootstrap state for ${group} is inconsistent: pending target is not absent for ${source.sourcePath}`);
       }
     } else {
-      if (record.sourceCommit !== parsedSourceManifest.sourceCommit || record.locale !== 'zh-CN' || record.reason !== referenceLanguageExclusionReason(repositoryRoot, source.sourcePath, 'zh-CN') || sha256File(repositoryRoot, record.targetPath)) {
+      if (!COMMIT_SHA.test(record.sourceCommit || '')) {
+        throw new Error(`Bootstrap state for ${group} is inconsistent: language exclusion has an invalid source commit for ${source.sourcePath}`);
+      }
+      if (record.locale !== 'zh-CN' || record.reason !== referenceLanguageExclusionReason(repositoryRoot, source.sourcePath, 'zh-CN') || sha256File(repositoryRoot, record.targetPath)) {
         throw new Error(`Bootstrap state for ${group} is inconsistent: invalid language exclusion for ${source.sourcePath}`);
       }
     }
