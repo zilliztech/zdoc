@@ -202,7 +202,7 @@ export function validateScanConfig(config) {
   return config;
 }
 
-function validateAllowlist(allowlist) {
+export function validateAllowlist(allowlist) {
   if (!Array.isArray(allowlist)) throw new Error('allowlist must be an array');
   for (const [index, item] of allowlist.entries()) {
     for (const field of ['sourceRepository', 'rule', 'path', 'expectedSha256', 'owner', 'reason']) if (typeof item?.[field] !== 'string' || item[field].length === 0) throw new Error(`allowlist[${index}].${field} must be nonempty`);

@@ -196,6 +196,9 @@ jobs:
             exit 0
           fi
           echo '::warning::immutable target localization inventory is stale; repairing Fetch Reference derived state before retrying'
+          if [[ "$(git rev-parse --is-shallow-repository)" == true ]]; then
+            git fetch --no-tags --unshallow origin "+refs/heads/$TARGET_BRANCH:refs/remotes/origin/$TARGET_BRANCH"
+          fi
           node scripts/docs-workflow/repair-fetch-dev.js repair \
             --repository-root "$GITHUB_WORKSPACE" \
             --runner-temp "$RUNNER_TEMP" \
