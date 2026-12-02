@@ -2162,8 +2162,12 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       errors.push('fetch-docs.yml: prepare must validate the immutable target localization inventory before paid work starts')
     }
     const repairIndex = inventoryCommands.findIndex(command => /^node\s+scripts\/docs-workflow\/repair-fetch-dev\.js\s+repair(?:\s|$)/.test(command))
+    const unshallowIndex = inventoryCommands.findIndex(command => /^git\s+fetch\s+--no-tags\s+--unshallow\s+origin\s+"\+refs\/heads\/\$TARGET_BRANCH:refs\/remotes\/origin\/\$TARGET_BRANCH"$/.test(command))
     const inventoryRun = String(inventoryStep?.run || '')
     if (repairIndex < 0 ||
+        unshallowIndex < 0 ||
+        unshallowIndex >= repairIndex ||
+        !/if \[\[ "\$\(git rev-parse --is-shallow-repository\)" == true \]\]; then[\s\S]*git fetch --no-tags --unshallow origin "\+refs\/heads\/\$TARGET_BRANCH:refs\/remotes\/origin\/\$TARGET_BRANCH"/.test(inventoryRun) ||
         inventoryStep?.env?.TOOLING_SHA !== '${{ steps.refs.outputs.tooling_sha }}' ||
         inventoryStep?.env?.TARGET_BRANCH !== '${{ steps.refs.outputs.target_branch }}' ||
         !/repair-fetch-dev\.js repair[\s\S]*--target-branch "\$TARGET_BRANCH"[\s\S]*--remote origin/.test(inventoryRun) ||

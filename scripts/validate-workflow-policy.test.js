@@ -2499,6 +2499,7 @@ test('fetch preparation blocks paid translation until publication readiness regr
   assert.match(inventory.run, /git fetch --no-tags origin "\$INITIAL_TARGET_SHA"/)
   assert.match(inventory.run, /restore-generated-state\.sh --exact --ref "\$INITIAL_TARGET_SHA"/)
   assert.match(inventory.run, /pnpm check:localization-input-inventory/)
+  assert.match(inventory.run, /if \[\[ "\$\(git rev-parse --is-shallow-repository\)" == true \]\]; then[\s\S]*git fetch --no-tags --unshallow origin "\+refs\/heads\/\$TARGET_BRANCH:refs\/remotes\/origin\/\$TARGET_BRANCH"/)
   assert.match(inventory.run, /repair-fetch-dev\.js repair[\s\S]*--target-branch "\$TARGET_BRANCH"[\s\S]*--remote origin/)
   assert.match(inventory.run, /repaired_target_sha=\$\(git rev-parse "refs\/remotes\/origin\/\$TARGET_BRANCH\^\{commit\}"\)/)
   assert.match(inventory.run, /restore-generated-state\.sh --exact --ref "\$repaired_target_sha"/)
@@ -2576,6 +2577,28 @@ test('workflow policy rejects fetch preparation without inventory self-heal', ()
     const mutated = original.replace(
       '            --target-branch "$TARGET_BRANCH" \\\n            --remote origin',
       '            --target-branch "$TARGET_BRANCH"',
+    )
+    assert.notEqual(mutated, original)
+    fs.writeFileSync(file, mutated)
+    assert.ok(validateWorkflowPolicies(directory).includes(
+      'fetch-docs.yml: prepare must self-heal a stale inventory via repair-fetch-dev and re-validate the repaired target tip',
+    ))
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
+
+test('workflow policy rejects fetch preparation self-heal that invokes repair-fetch-dev on a shallow clone without unshallowing', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'fetch-inventory-unshallow-policy-'))
+  try {
+    fs.cpSync('.github/workflows', directory, {recursive: true})
+    const file = path.join(directory, 'fetch-docs.yml')
+    const original = fs.readFileSync(file, 'utf8')
+    const mutated = original.replace(
+      '          if [[ "$(git rev-parse --is-shallow-repository)" == true ]]; then\n' +
+      '            git fetch --no-tags --unshallow origin "+refs/heads/$TARGET_BRANCH:refs/remotes/origin/$TARGET_BRANCH"\n' +
+      '          fi\n',
+      '',
     )
     assert.notEqual(mutated, original)
     fs.writeFileSync(file, mutated)
