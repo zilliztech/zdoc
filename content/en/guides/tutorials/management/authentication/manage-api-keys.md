@@ -7,6 +7,9 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
+channel: retire-in-next
+sidebar_custom_props:
+  channel: retire-in-next
 description: "API keys are used to authenticate users or applications making API or SDK calls to access Zilliz Cloud control plane and data plane resources. An API key is an alphanumeric string with its own properties, such as a name and an ID. | Cloud"
 type: origin
 token: BRsZwqOUTiBbrPk9b5WcvFgTnze

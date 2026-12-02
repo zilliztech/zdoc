@@ -2373,6 +2373,15 @@ module.exports = [
             "key": "doc:tutorials/management/access-control/privilege-reference/cluster-privileges"
           }
         ]
+      },
+      {
+        "type": "doc",
+        "id": "tutorials/management/access-control/manage-service-accounts",
+        "label": "Manage Service Accounts",
+        "key": "doc:tutorials/management/access-control/manage-service-accounts",
+        "customProps": {
+          "channel": "next"
+        }
       }
     ]
   },
@@ -2391,7 +2400,10 @@ module.exports = [
         "type": "doc",
         "id": "tutorials/management/authentication/manage-api-keys",
         "label": "API Keys",
-        "key": "doc:tutorials/management/authentication/manage-api-keys"
+        "key": "doc:tutorials/management/authentication/manage-api-keys",
+        "customProps": {
+          "channel": "retire-in-next"
+        }
       },
       {
         "type": "doc",
@@ -2404,6 +2416,15 @@ module.exports = [
         "id": "tutorials/management/authentication/multi-factor-auth",
         "label": "MFA",
         "key": "doc:tutorials/management/authentication/multi-factor-auth"
+      },
+      {
+        "type": "doc",
+        "id": "tutorials/management/authentication/manage-api-keys-next",
+        "label": "API Keys",
+        "key": "doc:tutorials/management/authentication/manage-api-keys-next",
+        "customProps": {
+          "channel": "next"
+        }
       }
     ]
   },
@@ -2823,6 +2844,12 @@ module.exports = [
         "href": "/reference/cpp",
         "label": "C++",
         "key": "link:tutorials/client-libraries/cpp"
+      },
+      {
+        "type": "link",
+        "href": "/reference/rust",
+        "label": "Rust",
+        "key": "link:tutorials/client-libraries/rust"
       }
     ]
   },

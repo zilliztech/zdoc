@@ -53,7 +53,7 @@ You can obtain the cluster public endpoint from the Zilliz Cloud console. Naviga
 
 <NextChannel action="include">
 
-For production applications, use an API key associated with a service account that has the access required for the target cluster. Create and save the key as described in API Keys. For BYOC, use cluster credentials in `username:password` format for cluster data operations.
+For production applications, use an API key associated with a [service account](./manage-service-accounts) that has the access required for the target cluster. Create and save the key as described in [API Keys](./manage-api-keys-next). For BYOC, use cluster credentials in `username:password` format for cluster data operations.
 
 </NextChannel>
 

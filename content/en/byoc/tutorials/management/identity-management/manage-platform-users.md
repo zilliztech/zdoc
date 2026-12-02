@@ -142,7 +142,7 @@ Upon removing a member, the corresponding personal API key will be immediately r
 
 <Admonition type="danger" title="Notes">
 
-Removing a member invalidates their personal API key, preventing applications that use it from authenticating. Before removing the member, update affected applications to use another valid credential. For production applications and automated workloads, use a service account and its API key. Removing a member cannot be undone.
+Removing a member invalidates their personal API key, preventing applications that use it from authenticating. Before removing the member, update affected applications to use another valid credential. For production applications and automated workloads, use a [service account](./manage-service-accounts) and its API key. Removing a member cannot be undone.
 
 </Admonition>
 

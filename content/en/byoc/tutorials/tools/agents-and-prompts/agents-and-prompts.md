@@ -129,7 +129,7 @@ Curated prompt library for AI-powered IDEs to help AI assistants implement Zilli
 
 - **Zilliz CLI**: Command-line interface for scripting and automation. For details, refer to [Zilliz CLI Reference](/reference/cli/cli/overview).
 
-- **SDKs**: Python, Java, Node.js, Go for programmatic access. For details, refer to 
+- **SDKs**: Python, Java, Node.js, Go, and Rust for programmatic access. For details, refer to 
 
     - [Python](/reference/python)
 
@@ -138,6 +138,8 @@ Curated prompt library for AI-powered IDEs to help AI assistants implement Zilli
     - [Golang](/reference/go)
 
     - [Node.js](/reference/nodejs)
+
+    - [Rust](/reference/rust)
 
     - [RESTful API](/reference/restful)
 

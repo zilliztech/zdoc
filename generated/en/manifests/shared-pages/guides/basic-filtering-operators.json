@@ -2682,7 +2682,7 @@
     },
     "zdoc": {
       "repository": "zilliztech/zdoc",
-      "commit": "7c86b45402ea26b932a351785dc3d37e84846415",
+      "commit": "a28ffc721f8395a86e98de7c4524ad5dfa7fbe65",
       "files": [
         {
           "path": "shared-docs/guides/Variables.json",
@@ -4235,7 +4235,7 @@
       ]
     },
     "dev": {
-      "commit": "45c739418863f8665179b0d2301da7de7201851a",
+      "commit": "660d1561ec159f130959f28daff70bc33045bb9f",
       "files": [
         {
           "path": "content/en/byoc/.gitkeep",
@@ -4248,6 +4248,10 @@
         {
           "path": "content/en/byoc/tutorials/architecture/best-practices/environment-isolation.md",
           "sha256": "286a86b0d9771695aac5802b4e697f4eee30abc18680f5b3e2e4b08b2d44c145"
+        },
+        {
+          "path": "content/en/byoc/tutorials/architecture/best-practices/multi-stage-reranking.md",
+          "sha256": "9679ecca8e094333fa386d796a4fceb0449ca70a77ca32f5d142a8eea9b8eb08"
         },
         {
           "path": "content/en/byoc/tutorials/architecture/best-practices/multi-tenancy.md",
@@ -5195,7 +5199,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-          "sha256": "3430bd6d04e84010f14fe15037a841d14bb8cf44f95420a6cdc7b07334040e80"
+          "sha256": "50aef47d38c347d5d8f0c150a6ebf1692ce6d318363aafddbc62fd5e9766a235"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
@@ -5227,15 +5231,15 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
-          "sha256": "8e57f4046397f6ee64ba0068bffa3c5c93e19f2a4afaba984d9f0f0ae4ddcfb6"
+          "sha256": "88d2be319aa956eb66c4a376c497b11069461e5925f09d6f1b2e1ed0321bb4ab"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-          "sha256": "b96472ac06c34e2613482cd4f46df544afe452918502925e6c47e8266c534138"
+          "sha256": "0a84b5f4fd0349c2416683c5aa8182fa37b13f39e2b216da60e4914d8c3f38f9"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-          "sha256": "0e26ceeed5e0b7c44779983d1e60857af17a967430d82894d40c75ad7d4a0062"
+          "sha256": "60badefa77c93c89ae965c95b434e3abdcaa40531224e7a55a977dcfbc3a013f"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
@@ -5247,11 +5251,11 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-          "sha256": "67dca0881e20a7dad02d884ba7a9ce51acc419c78af34c1747c6997f2d16a434"
+          "sha256": "a46ffff18712b3b2cbcf7c8f488205356db591d061aea192a388f7a64ea8ac40"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-          "sha256": "4c361dd40453141475445db48f349520aee1ad54c32259828d0d9fc820d4f349"
+          "sha256": "ffe681400453e466b7b3b90268cc1d91bece1702f6c7abf95b8f4cb260ac9771"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
@@ -5267,11 +5271,11 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
-          "sha256": "5578ec2cb7820746c8830b3ba09233a72495d2c872714806b4774b009b9844d3"
+          "sha256": "32cba6a1c0e7e531b5daa32307c92154917b1ce98a40cb1c2d07bec01aac6d44"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
-          "sha256": "1b1dfd4c4be6f522fe289d9270430b30606af9328a669948b4d6721c0f2375a4"
+          "sha256": "1b6cc9f921d5c3fbf02c1eb45c68ce33d5986a50f32c22751342fd7c1c8e4a52"
         },
         {
           "path": "content/en/byoc/tutorials/management/cmek/aws-kms.md",
@@ -5391,7 +5395,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
-          "sha256": "6edfe997d551f09ce9515698008704eeae18c820970d22bdee3241bbfeeec531"
+          "sha256": "77ac9fa35a729e658ee5b07fd910c7854d95e3993440fe6d659c01467034bdfc"
         },
         {
           "path": "content/en/byoc/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
@@ -5524,6 +5528,10 @@
         {
           "path": "content/en/guides/tutorials/architecture/best-practices/environment-isolation.md",
           "sha256": "3f5d5554a1acdd6ebe760a1f2aca7f07325eb952b144b10438828f493e9c3d7a"
+        },
+        {
+          "path": "content/en/guides/tutorials/architecture/best-practices/multi-stage-reranking.md",
+          "sha256": "f43b76d5a49536102fb84aabc5f0135c004cce046295ca276df242b00a7c4ed7"
         },
         {
           "path": "content/en/guides/tutorials/architecture/best-practices/multi-tenancy.md",
@@ -6223,7 +6231,7 @@
         },
         {
           "path": "content/en/guides/tutorials/development/volume/managed-volume.md",
-          "sha256": "6ec0ae95f13c98baad3c07f51b2523fa37b768d8157701ed355a5d57f81dd7bf"
+          "sha256": "6423c232faca1a297e981d8dfb374dd1b4585c2438fd44e7eca83495b8a50707"
         },
         {
           "path": "content/en/guides/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md",
@@ -6671,7 +6679,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-          "sha256": "4b7f2cf04eba0a8bce45024ed4f61a0445f9ac030a4e08a4ea428d6155d03515"
+          "sha256": "fafb439d22bac1bee1c35cfb591f234c002f1c9d22549370e89c2d541afdde92"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
@@ -6703,15 +6711,15 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
-          "sha256": "4cd6d357b042565b684ff296cbf1532f74f0b20da6873cf306b88f0f7c591f1f"
+          "sha256": "2774ba3a2848860a35f0f0a86e287e948115970efcbcfdd439db75e8fd1e3bd7"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-          "sha256": "b286291bdcf7a5d9273b71822f3e92ff3067d61009a660f7bcc4cf35ba526b19"
+          "sha256": "eece1e083fe607bf04ab67d5dca0498e5e166f03cfb2e32e9300fabf8bc8712a"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-          "sha256": "d8e510ef5b992d0e6ed8e7a8846e5283f89256a15bf44d8fae85836b663d149d"
+          "sha256": "6c2ee0430db163b97495cfe6bc07dfab1df7740c9f2cb6043777d00289107d68"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
@@ -6723,11 +6731,11 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-          "sha256": "7ebaafac2e7c719243aadd366c42bfab530ba7cfd920328811784b88d51a2922"
+          "sha256": "1d2508b6e1a80fcd6db5c8de6223185847fa38f2c2ee59836fda6c6d44a8cb56"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-          "sha256": "207db63cd77878c40750e392c19c271f858568c569f2b663835e72fe4315169d"
+          "sha256": "ad9f005834ca64ec0078c37662ac5c235e88e7a9ac47f5d5fd439438fbd4bf19"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
@@ -6743,11 +6751,11 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
-          "sha256": "524797705ff39915c7021ccf4917ce0340bfb3620eb6c1412cbb980d07af50a9"
+          "sha256": "d56f49bda329044308cfa82c5bb148d5d1ce37eba2522da7ac29c3d3936ba2e7"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
-          "sha256": "a6f7d5418e32b7a5cc5fab3a04536e1856a2dc379dfe307e4c9bf26276238889"
+          "sha256": "f8b5c0d48e754197f037498aca9affa37ae2e4f38a951cf9643d19483cc23807"
         },
         {
           "path": "content/en/guides/tutorials/management/cmek/aws-kms.md",
@@ -6911,7 +6919,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
-          "sha256": "62a6585d09d3516b79726052e5876a3c863638598a44180ac6dc1a22ec4f9f01"
+          "sha256": "0717da229dd48a8778d23866aa20ef375c0826d6a3f7f738efd04859116eda74"
         },
         {
           "path": "content/en/guides/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
@@ -7119,7 +7127,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/_publication.json",
-          "sha256": "a0551f0dfb1adece59ee576bd91a0e73c4208d78aafea86c342c86cdb60062ad"
+          "sha256": "ee246b96be88e5d7b6644db38cd071704d548141acbc887ac4ce96119069ae14"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/active.json",
@@ -7127,387 +7135,387 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/add-fields-to-an-existing-collection.json",
-          "sha256": "295b3a5a0c7388104920c8c28c747f68bf5ea9f729ec815dabb08a91db4b79f0"
+          "sha256": "b58b417c16e55a9ba4332d226113b1acba3ca8a75418e1b2a2382b51be605e78"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/alphanumonly-filter.json",
-          "sha256": "1f048a11c035d9a55b21dd754880d36e0c7310d2ea028320ad1bb211fde1c66b"
+          "sha256": "3139e21e81b88cce758bfa44fd4d571bd52f2062298f25f56c499ef1f15db602"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/alter-collection-field.json",
-          "sha256": "e682d65c889f400434d38afc0a9239fb398f0072d6f9096f3dc1ace1da5fc5f9"
+          "sha256": "c17249867a56bd0b5837b1726fd3126520665406ea0d716f3d5e11246ea3f47b"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/alter-external-collection-schema.json",
-          "sha256": "ce047eb4ff6627804acc138d42aac6c8ebe71ce9cdd1280a91726af9cce36268"
+          "sha256": "5fe6016d9d4dc12cf561506b19fae164517e4f12f3c27d501a487f0820cc34bf"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/array-filtering-operators.json",
-          "sha256": "d953160985e415aa653d5539a16626438b71322cc09b728eaa0d3cd894e91eb9"
+          "sha256": "c36ad62cf7cb789116e127a94e9d5c27cab22271b6eadfface80961c56eb7a36"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/ascii-folding-filter.json",
-          "sha256": "e07f5b7d22a447a5e3e1c089a5897c1a2741670fad7e15400cd1ab939dde125a"
+          "sha256": "66492b1a3b35b4f0e3aef8dcc5935b4f45b4c4ba2bd2f96c2a02e35b484028b5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/basic-filtering-operators.json",
-          "sha256": "f90668e631ff34c3082775d8fa2c0a5254c33cfda8c251b153a85fc17390827e"
+          "sha256": "3afc184a410806e1518000de778f6fc8b9fa7cc70ba2bafe293e898da756c251"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/bitmap-index-type.json",
-          "sha256": "3b3790b3795dfd06b504310cba43adc899bbe30f2cec13dc268cf42eef5d18c0"
+          "sha256": "07d38c176ee27b99b0a483c0b6e59a9380f8ae5af621137b7efe23cb6d3c3e5f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/bm25-function.json",
-          "sha256": "f153bcc1d7af00fb356bce4b253c45142b6d975eb9cf76c47391e284e69198f4"
+          "sha256": "628c28b525b20cc9ecdbcafed64628f89f300d8e3522a480deba52da834262ca"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/boost-ranker.json",
-          "sha256": "c1de7a07267a0188848942c438ef4744427530b9efe941af0ae4a9b72a10ef16"
+          "sha256": "6c00127455ae624ef5ce19d52c80df191582bf65a8bc29e749e1c2c0a4bc6854"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/chinese-analyzer.json",
-          "sha256": "77cca641d9d47d5d57e85b5717571dac8ea5421d24dfb8671cfc0911554bd388"
+          "sha256": "ef84df3dee689acb110e557e97d7f952f86723c25ee8e192fd600f3fb1727359"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/cnalphanumonly-filter.json",
-          "sha256": "e745263710bdbfa72eea2416107d72aee44b54ae1ddaed28f879188ff5d02529"
+          "sha256": "4850f2d46707891b2dbc87c52f7bc8a81ba17ebba6a924b0f1ddd0941bfe33be"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/cncharonly-filter.json",
-          "sha256": "39102d9cb1c8b22620489bfb4d93e6d703bf6c6264ba3ae6ca4cab3f6cba6afe"
+          "sha256": "81f15bab698750e7105d1010a414762729a8586fc989bf428c6a6ec94a8026cc"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/create-struct-array.json",
-          "sha256": "6d489f960460cb61eb693884ba7bd326fbb2e80094314b15af5e47963893d824"
+          "sha256": "d04691b633c83a9ac14552e160ecee91c0cf96e0061c5753c4f6d50b1ab8d560"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/database.json",
-          "sha256": "fae892188e6c83cd82d74b673c20cf0751a81b39012ec975337d36e66b324c98"
+          "sha256": "841ec2f7cae3e19aec225dfd0cc921332334d871d79e41fc72aa580674d2f7f3"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/decay-ranker-oveview.json",
-          "sha256": "3959c85c75a4e1b61643f119f26ec34f733c84428ae987f74d9fe153633fc212"
+          "sha256": "fa8a314efc4a73c78582aeb69d7f1503799d359f9b848921c45ce46f7e7aa17e"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/decompounder-filter.json",
-          "sha256": "2f09ffd1039ab0068f538251a9cd5b88c67f3b9c10a6bd4e2346c9d393d2e08b"
+          "sha256": "7d8db5c9fe2d736d58b4d286af9714cfe816343e03daeb6daf73600e2f28775e"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/default-fields.json",
-          "sha256": "bd55439122b5f5a16b4b12d52b4886c5135be8a60c1354c65e651249ce13600a"
+          "sha256": "dc444960feb94f3786bc509cfa86696057a70e3517d688eb00f58c570f9c9467"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/delete-entities.json",
-          "sha256": "60730fb3c9eeab40ec246871acee8c12fd3835809a3b03007e20c970f9547cdf"
+          "sha256": "6a99756c25a86514d373d554c0106a7d465acfebc2433d9f5e143a54310dc43e"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/drop-collection.json",
-          "sha256": "22aeb0da9f063a5ef45ad9891385979bf79f7de0fa9b661d8cd7089e815207f7"
+          "sha256": "80bb3eb4f0858c970d05d872f914d1d60fcf20372e61b3779b626221833c6ebb"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/enable-dynamic-field.json",
-          "sha256": "b95c145ed9204c44ad979f2ad3247f4f88179239a670d88c972676be498b7ef7"
+          "sha256": "3efd4b0c3f96ef4ad9c1f7c4a2d7e8011462cc9475be4f6f295c1cf7aac7d4b7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/english-analyzer.json",
-          "sha256": "5059063c3cc9093ee406ed53fa2dacf7f102768a90e6937ec94488575002b3c1"
+          "sha256": "72ea7f67efb71bf2bba6ecdc0e5eaa05605edf31f6a73e7f188f7fccbaeaf763"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/exponential-decay.json",
-          "sha256": "cd5198f10d535bec2d901ac2962fbdc67f93a3d18ca791df24f77e72da19f29a"
+          "sha256": "35782cdaf6c8205d98e6291d66f3a3da24b5386cb44bc23fa2566d0742ad2a1b"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/filtered-search-with-struct-arrays.json",
-          "sha256": "82f0f8d8fb7ef75bc2993876929e2167cafe822233d36d9280db141b6b6766bb"
+          "sha256": "679c6edc800b65ea797282747f6d0ad2827a4f69af1fc9a5f6696efc4a8e1291"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/filtered-search.json",
-          "sha256": "c5220d699b43dfee8ae801e7422953a9992003864657dc7a6660be9afe8fd2b0"
+          "sha256": "9521591e19c7b8b2525bd73722430e2b30c293e185277d018c9fce5a32aed4f6"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/filtering-templating.json",
-          "sha256": "15847fcb7cf3e0b0e473cc67f75ca46402f5ec83e1a2b693f640685b454fe492"
+          "sha256": "2831bd7c1167aa68d3bdb16368638749b5cb7740159c5400ae73dc5e011a49f3"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/full-text-search.json",
-          "sha256": "3ace0dcb72db650cef6347cfaabe8445fe13103792bc5f0c5b894bf3b1250e05"
+          "sha256": "7d47086fc1f12e3d44c525c029c425c006d93146e26c493a13878275aabc8886"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/gaussian-decay.json",
-          "sha256": "e7903ceae31ecfb3a462973f2797ab32183aaa0052c5bc6caaabbac5382df84a"
+          "sha256": "fb8a905160777262dbe67d19c2070cdc46fd4f44beb4a6a6d4b3b88d492892dd"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/get-and-scalar-query.json",
-          "sha256": "ef11763ce9313045a48e22c0710a6c7ac6cade32a1a47a5a77df9304ede73820"
+          "sha256": "9716201547b7ee9395810c601df06186f9576ff3bc85ccd6904fc3c02b2e145f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/grouping-search-with-struct-array.json",
-          "sha256": "721054006801a31e1639713a53094c48a30f50f12033ec0fad46d3a225313e54"
+          "sha256": "4461141af37f43b771dc062d2daa404b421211f95ec2623d1106e7045047b2c1"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/grouping-search.json",
-          "sha256": "a27b5c44cf00333d2ce2743a6bcac3dfbbd80a24a2ae658b97cc624b0eecb3bd"
+          "sha256": "dfd8856d97d8bc4467a14aa6b5a6714d3a8b1fd843295ce2c113160ddfc9d250"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/hybrid-search-with-struct-array.json",
-          "sha256": "889dd95dd516c8ca586be369b52e327bc8433c364de66874a536e915bcf1f4fe"
+          "sha256": "fb0f404eb85d98847d9ff048ef0d7cbc2f0fc46749a88b4e9cd4c8a00e0e5e4a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/icu-tokenizer.json",
-          "sha256": "1e586b367576f723f5ff70de78f0a28d5ef7f1acc922d079c3018b736b13802d"
+          "sha256": "dbb1ef531825d00bc65ed9203a5b40be5e287cbb7bf589dec529b518b3575e73"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/index-struct-array.json",
-          "sha256": "a0940358931f57be9f00ad2ab770fdab5da492500aacd1d916e2263a178a2858"
+          "sha256": "f41e3dbde0e9f964dcd8660900408a1c0dfc48e95718b50fcae936c8a091b3b5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/insert-entities.json",
-          "sha256": "65525be48b3746ae2f70eaf609fd8142966dcf1fdc30e01b95c339ce0055a22d"
+          "sha256": "0e2e85589aee30e5352aa16607f4159a16c4c0333b51f7a2d39af9710d014ab6"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/insert-struct-array.json",
-          "sha256": "9e47edc25c6b3216355ca138081318eb377a23c23e2d4e1f217ca90f787f29ad"
+          "sha256": "6cbb3577884707510d1e5ea35268ac29037457e09b0bd47b1dca7070a2a7b1d0"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/inverted-index-type.json",
-          "sha256": "016ad9a48d2459e6f76eb9c391a16c152ce2b81c4c9765cf8b23c7646b9bcb77"
+          "sha256": "7c8c5e5e204030177fc0dd52e4e1395850798a176194b38210880d3eabca0485"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/jieba-tokenizer.json",
-          "sha256": "8f0dbb19b90b18ef036471d34619574a48a08245f6dcde644e64d876a91ac046"
+          "sha256": "56da5ae463754242c4e9e612f407b30e9d99bb80a79dd78e587c3353518988fd"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-field-overview.json",
-          "sha256": "8dec22190d391f9eb47cb278c2fe0bd22795adbb20ae46cf039a8498ca5942d9"
+          "sha256": "3d40d47100e1ff678e1e031d11b221f512959281e9bed30bd4a8eb9b12f64b09"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json",
-          "sha256": "cce9b57b345a0ac0d21b06ed8a91c5528ea6ad05b0fb9b55be81a26ffb70f288"
+          "sha256": "5c345a4ed1dc4e79e820a3d72d647e0ac642bebed4437f201aa2c4869832da0a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-indexing.json",
-          "sha256": "722677760da31294c1d5418587b5a03124af9a49e161b8731743e4047915abe2"
+          "sha256": "de887636e829d95b7bec081b642fe3fb7d096cfdd76b64053eebd3129a5b9163"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-shredding.json",
-          "sha256": "df5d774a57dea29245625053fbf549fecc3d64d39fc215839c1388f73a389e07"
+          "sha256": "c64cdc822991416c9be58e9d2bebaff6605ada0cdf4634de622701a9d565bc95"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/language-identifier-tokenizer.json",
-          "sha256": "69939f9049665e0bb58269390d78791bdc8be268ba89afa5f9e262113505af00"
+          "sha256": "e8ca48050e00056c3dd6f1df008515dee5217afc82d5837fce2e69c5025aaf13"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/length-filter.json",
-          "sha256": "a6a505096a486848c1ef71fcf152e0fc0b5cbb2ae7e7b4da98bc560bb14e99ac"
+          "sha256": "990a9c3c43164c86354309f9d81e9ac7d2640ff71e1c0673a11a6cec995e3cc7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/lindera-tokenizer.json",
-          "sha256": "a6c6eea7703009236de34256a0abce6c75de4a9a30ee140e1df7a6ddf408245a"
+          "sha256": "15de3ac19f7c1d6f57e5a6f9ee0417412c1f51ce89e3c1c958ddba0136fdeeac"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/linear-decay.json",
-          "sha256": "64a053338326b50f7cdd2427d57b9f617e0c25f98bd961cb5eb5afb8e494998e"
+          "sha256": "dada5d5f9a90424caaf2f35f60ada7f4270360b937587c37d7490d1cb15b4ae1"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/load-release-collections.json",
-          "sha256": "9a27b3ef0fc13dd1783c5c029600206c1fad9e6188f9357c3eae91d94daadacd"
+          "sha256": "5178aa912b3cb4e84e25bfbfd15cdee2c029284060e3571613747e65986d9150"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/lowercase-filter.json",
-          "sha256": "50eb1a0711a50f47d657e444ccb2189d5be887c3e03988187eb0c53ce6376cfc"
+          "sha256": "39cf9906f257cd62b0566c923352761d5a76bbf84284c1cbab1eef2ce111e439"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-aliases.json",
-          "sha256": "a1b2e701fdedd11a42967ad10dea5a5b2d670e7f0363eed650dcf7adbeb76ffa"
+          "sha256": "1bce83d1a750ed83bea163eb353af26e37b46276a8ece7eca0c626d347c964cb"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-collections-sdks.json",
-          "sha256": "7772a460ba360140731d169e0bb2c62e4becea597fa401888e2d792234639941"
+          "sha256": "db0b399a030e90dea246bfc329cf7ec0bf6fe6b1bcd2a1cf9e30689de360bbd9"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-collections.json",
-          "sha256": "5c5cc80a8c1195b701cfec2884d562961c63378e251af0d1399b688e8d9ceeb9"
+          "sha256": "40dc233ce6f0d7bc3e0dc9f356f441623073a02daa5c25c637b3e62a3b60738f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-partitions.json",
-          "sha256": "f3415fa16974b78450b69b65a878f69e70cd40657ad6cf63de352551678b05e5"
+          "sha256": "94f174a51af5b111eb66f8982850b6d1f4cb573973d956c80ddf958bd5514954"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/modify-collections.json",
-          "sha256": "199633ff3c5b533c0089d36307db99fc47d978740367d60290a456750834ec04"
+          "sha256": "b0c26671eb0f2283a83c93ba2d8259f86c629c94ecc89f4506927636c6f1cef8"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/multi-tenancy.json",
-          "sha256": "71ad3ed108926b61ad72384dc24cb15fbf2950e890df9dadcc010127a855c85c"
+          "sha256": "f174a4d75a88ece0527a2965a8113da8dd3039d0484ddacf3db6bd1fa8243cc4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/ngram-index-type.json",
-          "sha256": "b9280c18e9de4f793e69e0e109bf9bb49e82d9b8e78e1459d517184b9b506537"
+          "sha256": "a3b4ef6409b275af870b279e80960b5be89a028e793226cc97a5722ee012afa3"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/nullable-fields.json",
-          "sha256": "227dd55db5f4f2d74d427e321e121859c8d0f4f2cde5ff7acd9e7835d0b02237"
+          "sha256": "c7d9ad6d54f531a795f4f40e01debf528cade4606a77339c5e2758cc69e071d8"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/pattern-match.json",
-          "sha256": "35cb5252645ad6cd1eed36b07f6b7eddcf038c4b30449684c2ff1dde3710702f"
+          "sha256": "70b67251f0a0f72e4270ef65a56f4f5c19b210ec707fd9ec9bf8dc4e1f01b913"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/pinyin-filter.json",
-          "sha256": "ec0b705031fa0cc82b0ee7dd2787c557ee84b21fb667f3ee67b3c4b7f9c7e787"
+          "sha256": "fe8178fb373dc73691b994d40f6088c81ef08941a5effdc4c80554769b5fca1a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/primary-field-auto-id.json",
-          "sha256": "de1d54bc536f603afb6c3488abac431f13987f93f64c3aa66c1df84841c14b1e"
+          "sha256": "d9b275a4b87c7053e6a8acf3c402b074f77a1049fc4c08e5911443d34d342467"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/ramdom-sampling.json",
-          "sha256": "8c8879a8f842ecd1422687029d293db895480813ef7f1d71c385f53d717a85b9"
+          "sha256": "38b4231fff44310a3e3173d7e324b459beda06d82787da1a52430ce8896c2d8c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/range-search-with-struct-arrays.json",
-          "sha256": "3f4fca0a6771796941767c016853df48f4100babeca4847f987c1f028f89160b"
+          "sha256": "d1b840c0b6bcd14fec24c2c0a746522e78664a00160b9da3ffaf54ef006cce9b"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/range-search.json",
-          "sha256": "9dbe6cc8ac34496963a49dcf5583e6c35fe4a24b60ababeefee8434833d6ab66"
+          "sha256": "275fead9b7734e519bfbe45a0f1d99da98ea063cda371e42a85372bceecee6c5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/regex-filter.json",
-          "sha256": "4140945eee6139f76293b24133b0d7707e551805a80e89fdc82ce2c2beb2b911"
+          "sha256": "a0c4c762d8fc1e8e51489f2ebaf3a4b91e5552493ecc648b41d226f7bcc348a7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/remove-punct-filter.json",
-          "sha256": "2ecfef27014086d55bf8d0fda4b068f6b338b2180980e7476ad8d4d45fa620a6"
+          "sha256": "2bbfe99658f13250a44fb78884b1158945f809ebe70872d938ca38eef3abceec"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/reranking-rrf.json",
-          "sha256": "e6cef4012bd4bd5015f8075acd10919adc480871d1d2b2d8f23268bd76cd4003"
+          "sha256": "7f48605c4a052064146d6af75bbfd398aa4330ef9220758bc40815fc87534d11"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/reranking-weighted-reranker.json",
-          "sha256": "0226dcccfbf940a840e2e1b4a2f23427b99109a9afe38b3e546f5c1db0bf6395"
+          "sha256": "59b8d0ae068fd6f652bdc33abc8deb0c21e4f2a6525064d9095747e7f420a48f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/rtree-index-type.json",
-          "sha256": "7dcc426c5b405517c6a46ceee9c8609d6300f0c3b7c038614b2e543b4d82d075"
+          "sha256": "5ecf03d0c52a9465d22a1ab721030b03ea3ded11b3ee2d8e7c682c5e13ec7137"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json",
-          "sha256": "4f0b415394b1c8d70fb8700ebc839f751865bb0f4d1394bf4ced2d2aba4805d5"
+          "sha256": "55a1c7ab22c0bb5a774fc2a86be622773a020b69d755a31e270e4a4bdb2d1460"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/schema-design-with-structs.json",
-          "sha256": "b0ccfa15a456de80ee480f68f65d7552516909452c474dd8b4c208b67c0cd208"
+          "sha256": "8924ee314de4f95b16fc364c850de9fcde23d61ccd8d83b0a3f2731933264b52"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/search-with-struct-array.json",
-          "sha256": "5caf5376aee7d11d4ea624f88d3f0be6477da1987f5f0facac3d286e2fd1163a"
+          "sha256": "9b642b9fb346e6e7009b7ac0b7d47383bb267d8c1ca776d7967b697addca9aa0"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/set-collection-ttl.json",
-          "sha256": "af76fe8ca567468bb0fff2afa1e56d1dd5a1176da7dd422d7d52fc98c91a7190"
+          "sha256": "c2aeb4b3518975fa7cef46163d1e92128c2501ec3760417d635b6a96aea0ff1e"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/single-vector-search.json",
-          "sha256": "c5de26dfe492f1908e7e3bc0e4251d85769e329c192a4cedc0904b17dc2be691"
+          "sha256": "578dc8fde9bce4a6c4b62353c7d53abc777e941ff498de8a481373f3b1ad9fa8"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/slt-sort-index-type.json",
-          "sha256": "04aefabd09f264e842961bbb0ae81239230e22739271c455b229ae3b752882f3"
+          "sha256": "a9a9ced5cd9d171cbf3c6e48a29e2b90422ae943155a1d157f8ac60ca6064e58"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/snapshots.json",
-          "sha256": "ed912b29bfb5e272c9a044e841aad1e4d138079ad90f659c7ae9752886e6f466"
+          "sha256": "43870bb408fbb6c38fb6db3d013b3423f0c0dcbb3b9452fa51aff27cfb12b662"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/standard-analyzer.json",
-          "sha256": "22936b4bc1b29f10435c107b3a44cbb75f5b08ffd3f79c909b548b058f06f54d"
+          "sha256": "af46a6776c3b6145e114c4cb4ff97ca53cceca16ff3daf1a9211b6129a5c59e2"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/standard-tokenizer.json",
-          "sha256": "6c2a552f5f5eb091428a5bf66fd3aa90bfc2ed06be8c84a4bf7254560bc528d2"
+          "sha256": "653a7922cb247913d6d1311e267e89de10c139d435f81dd6e6ea558e61c29e00"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/stemmer-filter.json",
-          "sha256": "a7d214fb57f2aa6955cb9ec7a78d69863b9f669ecc9c308013c3793b3dc492e1"
+          "sha256": "fc8e7e1a151ae3750d527989256af8c8bc2c64f0117817570ac144573d5d33fc"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/stop-filter.json",
-          "sha256": "19e27a260015a3e636445b36aa2965105fc1750970f5fb9e8dad7200ed7be712"
+          "sha256": "fce2368c08b0bcbeebf28f36d81ce460b4e9ba5a8d4d6744a5906ffdb0ad9fd4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/struct-array-filtering.json",
-          "sha256": "adc5404d2026687abde76429f8fa17d87bb1b4f164ad675f9a44e684f713d6d8"
+          "sha256": "6782dae20bf7335e9f070fee50beafcf459fa3a7ec55f2e764f8467a574a1090"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/struct-array-limits.json",
-          "sha256": "31b612dad8b614e84a10d64baea83153da6997abf34a0861bb6f41af732292aa"
+          "sha256": "c4a5191a443a8a527d1df86fa2c7f24a27254166faa14aff3442bc5a2626767a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/text-match.json",
-          "sha256": "550664802540e029ffe4dfc328ccb797a258496f7db2926a998388da5063767b"
+          "sha256": "676e8ca6b85bd491f70ae134fe94ddb86852dc8402b4216fb9672188c862d5f2"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/trie-index-type.json",
-          "sha256": "c4a1a8380976fe20054ea9f33b49a2bd8e0a0e4fd9c1667365a4b1e144de8ea0"
+          "sha256": "e9429ede29c8b0222c8adedc91e88a38b3a98f9c7793d6fd9af502d434005f87"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/tutorial-colbert-colpali.json",
-          "sha256": "9c43ae5455d98b1a3fdeda494207b19aac0b8b41ca8e414ca9aa1a5e48ea2648"
+          "sha256": "b8556456c5b6b5b44fb501535e531202fa5eafc4e70a2fd176a9002c4c372fd7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/upsert-entities.json",
-          "sha256": "c87db8d973349269cbd7be24ec123fc2cd48a9200d9aeb962018a9e1afca7711"
+          "sha256": "e651bff69dd8b9c0d9067e109b2e59b22698c3c3f0cc5f26a2c9edb3d5e21efc"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-array-fields.json",
-          "sha256": "8464260e28200f696fc51f2f2933723e89caa28c58ca724e160d8e97a3874c9f"
+          "sha256": "19014f0da634dabdf4b8e0e0968a926f2ae3abe0f035eba83b0689273093f464"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-array-of-structs.json",
-          "sha256": "2e903a0debcddacedf2bd2401482752a5d452b00164873b92b1e2dc37dd960f7"
+          "sha256": "a7871be16c8a98f6cc1db211a1a848e9e44bd0afebde4c71243bf2680b7da996"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-binary-vector.json",
-          "sha256": "deeedadbe79cde46d78df2df00343603a87b4cfcc41dc2b605c7a875aeba4d6f"
+          "sha256": "6181d7908d4624cf0901b4d9434690e45cca590df8c373efcbfdfbe75806b52a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-dense-vector.json",
-          "sha256": "09084f780741efd0c85fb1496fa15b999a518cdd9d042c0b97387c8e661e180d"
+          "sha256": "ad2d96d73501f6f5621d5f6f5de4691f65ff190fe24612fd69c81b1bbb88e1e5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-number-field.json",
-          "sha256": "fb92ec8ee176989de84bd42e20d834373f75efa3f569301902572811fc35e32d"
+          "sha256": "b78b54671c3ae962075fc2bc0f86ae0f58542b105b7171351d46ff62fa3f935a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-partition-key.json",
-          "sha256": "22cf996b24ef7ae62205c04766f7ce0378eabaf75de73871aeab9cf3910fb9ae"
+          "sha256": "6b9fc26f9fdc195a817f9be7ee6ae8a2d77daff2af74cae8f61c01ed264eab73"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-sparse-vector.json",
-          "sha256": "ad123e022d56c8be59abfe4fd697bbc0e04437c098f6f35440b26a6657848a5c"
+          "sha256": "efcb7c7f5728fc3d5377b9ffdeb10c9e313d33ba75200664067f6ec94f61b123"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-string-field.json",
-          "sha256": "194d76bd0dac0745323a75ba1e910783b010b1c622f6f6797b98dfa1196facc9"
+          "sha256": "b6427614ae2bcc653a4b3b4329c2f18aa718157ed25bef75a3d46547eb9c2f0e"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/view-collections.json",
-          "sha256": "8c8d9d155e32d642706a88b0b7067c8af650ce0baec5c5610a6b22e17f8ce030"
+          "sha256": "38216c4edf92e496fdc5b22272f62c05e550fb53fdb79b2f5007c9b86a92b8b1"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/whitespace-tokenizer.json",
-          "sha256": "340f0cf9fb02728a399b1e373aaf7cbaa919ecac45c3a107339dbe5cab6bae7a"
+          "sha256": "5749892414bc8cc58674fa1ff3a4d1ac42cd555faae5eab253400186dee2d97a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/with-iterators.json",
-          "sha256": "53286a03df3fce56d7171fcb6d2b0275f99bbd0c158b6e55b87765a55fae50ea"
+          "sha256": "e80164ba23c5dc1340f2b8c5a3c1cd9bd617f88148f327bc071a25a646963faf"
         },
         {
           "path": "packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json",
-          "sha256": "a462baca357ebc35e98aefae64a1c9c3c7e69c6f1526e6b74402d10d06687d8d"
+          "sha256": "51418846bb7f1116e6001c0c8b5874d01fa2266854125f3bc6a7db026e4c82dd"
         }
       ]
     },
@@ -9053,6 +9061,24 @@
             "doc_link": "http://C++",
             "ref_target": "/reference/cpp",
             "ref_target_token": "/reference/cpp",
+            "ref_target_anchor": null
+          },
+          {
+            "record_id": "reczz28gd4t3WhbE",
+            "table_id": "tblgHPdSvZP8gUz6",
+            "table_name": "Client Libraries",
+            "placement_type": "link",
+            "parent_record_ids": [],
+            "order": 7,
+            "title": "Rust",
+            "labels": "Rust",
+            "slug": "rust",
+            "targets": [],
+            "progress": "",
+            "doc_token": null,
+            "doc_link": "http://Rust",
+            "ref_target": "/reference/rust",
+            "ref_target_token": "/reference/rust",
             "ref_target_anchor": null
           },
           {
@@ -17745,12 +17771,35 @@
             "ref_target_anchor": null
           },
           {
+            "record_id": "reczz28gZwp6TSM9",
+            "table_id": "tblZMzoITXNsyKmQ",
+            "table_name": "Management",
+            "placement_type": "canonical",
+            "parent_record_ids": [
+              "recvlVQQwASiae"
+            ],
+            "order": 109,
+            "title": "Manage Service Accounts",
+            "labels": "",
+            "slug": "manage-service-accounts",
+            "targets": [
+              "zilliz.paas",
+              "zilliz.saas"
+            ],
+            "progress": "Draft",
+            "doc_token": "UxGmwzyqLiJhkRkSFHNcv0HBnOc",
+            "doc_link": "https://zilliverse.feishu.cn/wiki/UxGmwzyqLiJhkRkSFHNcv0HBnOc",
+            "ref_target": null,
+            "ref_target_token": null,
+            "ref_target_anchor": null
+          },
+          {
             "record_id": "recvlVQX4FDVmn",
             "table_id": "tblZMzoITXNsyKmQ",
             "table_name": "Management",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 109,
+            "order": 110,
             "title": "Authentication",
             "labels": "Authentication",
             "slug": "authentication",
@@ -17770,7 +17819,7 @@
             "parent_record_ids": [
               "recvlVQX4FDVmn"
             ],
-            "order": 110,
+            "order": 111,
             "title": "Email Accounts",
             "labels": "Email Accounts",
             "slug": "email-accounts",
@@ -17793,7 +17842,7 @@
             "parent_record_ids": [
               "recvlVQX4FDVmn"
             ],
-            "order": 111,
+            "order": 112,
             "title": "API Keys",
             "labels": "API Keys",
             "slug": "manage-api-keys",
@@ -17816,7 +17865,7 @@
             "parent_record_ids": [
               "recvlVQX4FDVmn"
             ],
-            "order": 112,
+            "order": 113,
             "title": "Cluster Credentials",
             "labels": "Cluster Credentials",
             "slug": "cluster-credentials",
@@ -17839,7 +17888,7 @@
             "parent_record_ids": [
               "recvlVQX4FDVmn"
             ],
-            "order": 113,
+            "order": 114,
             "title": "MFA",
             "labels": "MFA",
             "slug": "multi-factor-auth",
@@ -17855,12 +17904,35 @@
             "ref_target_anchor": null
           },
           {
+            "record_id": "reczz28gZyyTTGZ8",
+            "table_id": "tblZMzoITXNsyKmQ",
+            "table_name": "Management",
+            "placement_type": "canonical",
+            "parent_record_ids": [
+              "recvlVQX4FDVmn"
+            ],
+            "order": 115,
+            "title": "API Keys",
+            "labels": "API Keys",
+            "slug": "manage-api-keys-next",
+            "targets": [
+              "zilliz.paas",
+              "zilliz.saas"
+            ],
+            "progress": "Draft",
+            "doc_token": "BUzzwfdtgi026ykbQarcLD0CnrY",
+            "doc_link": "https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY",
+            "ref_target": null,
+            "ref_target_token": null,
+            "ref_target_anchor": null
+          },
+          {
             "record_id": "recvlVRabLZ7zu",
             "table_id": "tblZMzoITXNsyKmQ",
             "table_name": "Management",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 114,
+            "order": 116,
             "title": "IP Allowlists",
             "labels": "IP Allowlists",
             "slug": "ip-allowlists",
@@ -17880,7 +17952,7 @@
             "parent_record_ids": [
               "recvlVRabLZ7zu"
             ],
-            "order": 115,
+            "order": 117,
             "title": "Set Up Console IP Allowlist",
             "labels": "Set Up Console IP Allowlist",
             "slug": "setup-console-ip-allowlist",
@@ -17903,7 +17975,7 @@
             "parent_record_ids": [
               "recvlVRabLZ7zu"
             ],
-            "order": 116,
+            "order": 118,
             "title": "Set up Cluster IP Allowlist",
             "labels": "Set up Cluster IP Allowlist",
             "slug": "setup-whitelist",
@@ -17923,7 +17995,7 @@
             "table_name": "Management",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 117,
+            "order": 119,
             "title": "Private Endpoint",
             "labels": "Private Endpoint",
             "slug": "private-endpoint",
@@ -17943,7 +18015,7 @@
             "parent_record_ids": [
               "recvlVRczK2epi"
             ],
-            "order": 118,
+            "order": 120,
             "title": "Set up a PrivateLink (AWS)",
             "labels": "Set up a PrivateLink (AWS)",
             "slug": "setup-a-private-link-aws",
@@ -17965,7 +18037,7 @@
             "parent_record_ids": [
               "recvlVRczK2epi"
             ],
-            "order": 119,
+            "order": 121,
             "title": "Set up a Private Service Connect (GCP)",
             "labels": "Set up a Private Service Connect (GCP)",
             "slug": "setup-a-private-link-gcp",
@@ -17987,7 +18059,7 @@
             "parent_record_ids": [
               "recvlVRczK2epi"
             ],
-            "order": 120,
+            "order": 122,
             "title": "Set up a Private Link (Azure)",
             "labels": "Set up a Private Link (Azure)",
             "slug": "setup-a-private-link-azure",
@@ -18007,7 +18079,7 @@
             "table_name": "Management",
             "placement_type": "canonical",
             "parent_record_ids": [],
-            "order": 121,
+            "order": 123,
             "title": "Customer-Managed Encryption Keys",
             "labels": "CMEK",
             "slug": "cmek",
@@ -18030,7 +18102,7 @@
             "parent_record_ids": [
               "recvlVRhA4KOpE"
             ],
-            "order": 122,
+            "order": 124,
             "title": "AWS KMS",
             "labels": "AWS KMS",
             "slug": "aws-kms",
@@ -18053,7 +18125,7 @@
             "parent_record_ids": [
               "recvlVRhA4KOpE"
             ],
-            "order": 123,
+            "order": 125,
             "title": "Google Cloud KMS",
             "labels": "",
             "slug": "gcp-kms",
@@ -18076,7 +18148,7 @@
             "parent_record_ids": [
               "recvlVRhA4KOpE"
             ],
-            "order": 124,
+            "order": 126,
             "title": "Microsoft Azure KMS",
             "labels": "",
             "slug": "azure-kms",
@@ -18096,7 +18168,7 @@
             "table_name": "Management",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 125,
+            "order": 127,
             "title": "Audit Logs",
             "labels": "Audit Logs",
             "slug": "auditing",
@@ -18116,7 +18188,7 @@
             "parent_record_ids": [
               "recvlVQUsw1Yrs"
             ],
-            "order": 126,
+            "order": 128,
             "title": "VectorDB Audit Logs",
             "labels": "VectorDB Audit Logs",
             "slug": "audit-logs",
@@ -18139,7 +18211,7 @@
             "parent_record_ids": [
               "recvlVQUsw1Yrs"
             ],
-            "order": 127,
+            "order": 129,
             "title": "VectorDB Audit Logs Reference",
             "labels": "VectorDB Audit Logs Reference",
             "slug": "audit-logs-ref",
@@ -18162,7 +18234,7 @@
             "parent_record_ids": [
               "recvlVQUsw1Yrs"
             ],
-            "order": 128,
+            "order": 130,
             "title": "Platform Audit Logs",
             "labels": "Platform Audit Logs",
             "slug": "view-activities",
@@ -18183,7 +18255,7 @@
             "table_name": "Management",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 129,
+            "order": 131,
             "title": "Access Logs",
             "labels": "Access Logs",
             "slug": "access-logs",
@@ -18203,7 +18275,7 @@
             "parent_record_ids": [
               "recvlVQVyUgNTD"
             ],
-            "order": 130,
+            "order": 132,
             "title": "Access Logs Overview",
             "labels": "Access Logs Overview",
             "slug": "access-log-overview",
@@ -18226,7 +18298,7 @@
             "parent_record_ids": [
               "recvlVQVyUgNTD"
             ],
-            "order": 131,
+            "order": 133,
             "title": "Configure Access Logs",
             "labels": "Configure Access Logs",
             "slug": "configure-access-logs",
@@ -18249,7 +18321,7 @@
             "parent_record_ids": [
               "recvlVQVyUgNTD"
             ],
-            "order": 132,
+            "order": 134,
             "title": "Access Log Reference",
             "labels": "Access Log Reference",
             "slug": "access-log-reference",
@@ -18270,7 +18342,7 @@
             "table_name": "Management",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 133,
+            "order": 135,
             "title": "Slow Logs",
             "labels": "",
             "slug": "slow-logs",
@@ -18290,7 +18362,7 @@
             "parent_record_ids": [
               "recvobblSggSgz"
             ],
-            "order": 134,
+            "order": 136,
             "title": "Configure Slow Logs",
             "labels": "",
             "slug": "configure-slow-logs",
@@ -18313,7 +18385,7 @@
             "parent_record_ids": [
               "recvobblSggSgz"
             ],
-            "order": 135,
+            "order": 137,
             "title": "Slow Logs Reference",
             "labels": "",
             "slug": "slow-log-reference",
@@ -18334,7 +18406,7 @@
             "table_name": "Management",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 136,
+            "order": 138,
             "title": "Billing Management",
             "labels": "Billing Management",
             "slug": "billing-management",
@@ -18354,7 +18426,7 @@
             "parent_record_ids": [
               "recvlW1qfBLXxO"
             ],
-            "order": 137,
+            "order": 139,
             "title": "Understand BYOC Billing",
             "labels": "",
             "slug": "understand-byoc-billing",
@@ -18376,7 +18448,7 @@
             "parent_record_ids": [
               "recvlW1qfBLXxO"
             ],
-            "order": 138,
+            "order": 140,
             "title": "Payment and Billing Overview",
             "labels": "Payment and Billing Overview",
             "slug": "payment-billing",
@@ -18399,7 +18471,7 @@
             "parent_record_ids": [
               "recvlW1qfBLXxO"
             ],
-            "order": 139,
+            "order": 141,
             "title": "Set up Payment Method",
             "labels": "Set Up Payment Method",
             "slug": "set-up-payment-method",
@@ -18422,7 +18494,7 @@
             "parent_record_ids": [
               "recvlW1zp9XD1h"
             ],
-            "order": 140,
+            "order": 142,
             "title": "Credits",
             "labels": "Credits",
             "slug": "credits",
@@ -18445,7 +18517,7 @@
             "parent_record_ids": [
               "recvlW1zp9XD1h"
             ],
-            "order": 141,
+            "order": 143,
             "title": "Credit Card",
             "labels": "Credit Card",
             "slug": "subscribe-by-adding-credit-card",
@@ -18468,7 +18540,7 @@
             "parent_record_ids": [
               "recvlW1zp9XD1h"
             ],
-            "order": 142,
+            "order": 144,
             "title": "Advance Pay",
             "labels": "Advance Pay",
             "slug": "advance-pay",
@@ -18491,7 +18563,7 @@
             "parent_record_ids": [
               "recvlW1zp9XD1h"
             ],
-            "order": 143,
+            "order": 145,
             "title": "Marketplace Subscription",
             "labels": "",
             "slug": "marketplace-subscription",
@@ -18511,7 +18583,7 @@
             "parent_record_ids": [
               "recvlW22dFcBHg"
             ],
-            "order": 144,
+            "order": 146,
             "title": "Subscribe to a Free Trial on AWS Marketplace",
             "labels": "AWS Marketplace (Free Trial)",
             "slug": "subscribe-on-aws-marketplace-free-trial",
@@ -18533,7 +18605,7 @@
             "parent_record_ids": [
               "recvlW22dFcBHg"
             ],
-            "order": 145,
+            "order": 147,
             "title": "Subscribe to a Public Offer on AWS Marketplace",
             "labels": "AWS Marketplace (Public Offer)",
             "slug": "subscribe-on-aws-marketplace",
@@ -18556,7 +18628,7 @@
             "parent_record_ids": [
               "recvlW22dFcBHg"
             ],
-            "order": 146,
+            "order": 148,
             "title": "Subscribe to a Private Offer on AWS Marketplace",
             "labels": "AWS Marketplace (Private Offer)",
             "slug": "subscribe-on-aws-marketplace-private-offer",
@@ -18579,7 +18651,7 @@
             "parent_record_ids": [
               "recvlW22dFcBHg"
             ],
-            "order": 147,
+            "order": 149,
             "title": "Subscribe to a Public Offer on Google Cloud Marketplace",
             "labels": "Google Cloud Marketplace (Public Offer)",
             "slug": "subscribe-on-gcp-marketplace",
@@ -18602,7 +18674,7 @@
             "parent_record_ids": [
               "recvlW22dFcBHg"
             ],
-            "order": 148,
+            "order": 150,
             "title": "Subscribe to a Private Offer on Google Cloud Marketplace",
             "labels": "Google Cloud Marketplace (Private Offer)",
             "slug": "subscribe-on-gcp-marketplace-private-offer",
@@ -18625,7 +18697,7 @@
             "parent_record_ids": [
               "recvlW22dFcBHg"
             ],
-            "order": 149,
+            "order": 151,
             "title": "Subscribe to a Public Offer on Microsoft Marketplace",
             "labels": "Microsoft Marketplace (Public Offer)",
             "slug": "subscribe-on-azure-marketplace",
@@ -18648,7 +18720,7 @@
             "parent_record_ids": [
               "recvlW1qfBLXxO"
             ],
-            "order": 150,
+            "order": 152,
             "title": "Update Payment Method",
             "labels": "Update Payment Method",
             "slug": "update-payment-method",
@@ -18671,7 +18743,7 @@
             "parent_record_ids": [
               "recvlW1qfBLXxO"
             ],
-            "order": 151,
+            "order": 153,
             "title": "Update Billing Profile",
             "labels": "Update Billing Profile",
             "slug": "update-billing-profile",
@@ -18694,7 +18766,7 @@
             "parent_record_ids": [
               "recvlW1qfBLXxO"
             ],
-            "order": 152,
+            "order": 154,
             "title": "Understand Invoices",
             "labels": "Understand Invoices",
             "slug": "view-invoice",
@@ -18717,7 +18789,7 @@
             "parent_record_ids": [
               "recvlW1qfBLXxO"
             ],
-            "order": 153,
+            "order": 155,
             "title": "Manage Invoices",
             "labels": "Manage Invoices",
             "slug": "manage-invoice",
@@ -18740,7 +18812,7 @@
             "parent_record_ids": [
               "recvlW1qfBLXxO"
             ],
-            "order": 154,
+            "order": 156,
             "title": "Failed Payments and Organization Recovery",
             "labels": "Failed Payments and Organization Recovery",
             "slug": "failed-payments-organization-recovery",
@@ -18762,7 +18834,7 @@
             "parent_record_ids": [
               "recvlW1qfBLXxO"
             ],
-            "order": 155,
+            "order": 157,
             "title": "Separate Billing by Marketplace Account",
             "labels": "",
             "slug": "separate-billing",
@@ -18782,7 +18854,7 @@
             "parent_record_ids": [
               "recvlW1LGxSWiK"
             ],
-            "order": 156,
+            "order": 158,
             "title": "Separate Zilliz Cloud Billing on AWS Marketplace",
             "labels": "AWS Marketplace",
             "slug": "separate-zilliz-cloud-billing-on-aws-marketplace",
@@ -18804,7 +18876,7 @@
             "parent_record_ids": [
               "recvlW1LGxSWiK"
             ],
-            "order": 157,
+            "order": 159,
             "title": "Separate Zilliz Cloud Billing on Microsoft Marketplace",
             "labels": "Microsoft Marketplace",
             "slug": "separate-zilliz-cloud-billing-on-azure-marketplace",
@@ -18826,7 +18898,7 @@
             "parent_record_ids": [
               "recvlW1qfBLXxO"
             ],
-            "order": 158,
+            "order": 160,
             "title": "Monitor Billing Alerts",
             "labels": "Monitor Billing Alerts",
             "slug": "monitor-billing-alerts",
@@ -18846,7 +18918,7 @@
             "table_name": "Management",
             "placement_type": "section",
             "parent_record_ids": [],
-            "order": 159,
+            "order": 161,
             "title": "Cost Management",
             "labels": "Cost Management",
             "slug": "cost-management",
@@ -18866,7 +18938,7 @@
             "parent_record_ids": [
               "recvlW1ufE3Qec"
             ],
-            "order": 160,
+            "order": 162,
             "title": "Understand Cost",
             "labels": "Understand Cost",
             "slug": "understand-cost",
@@ -18886,7 +18958,7 @@
             "parent_record_ids": [
               "recvlW2jZs1VIn"
             ],
-            "order": 161,
+            "order": 163,
             "title": "Lake-Search Cost",
             "labels": "Lake-Search Cost",
             "slug": "lake-search-cost",
@@ -18908,7 +18980,7 @@
             "parent_record_ids": [
               "recvlW2jZs1VIn"
             ],
-            "order": 162,
+            "order": 164,
             "title": "Dedicated Cluster Cost",
             "labels": "Dedicated Cluster",
             "slug": "dedicated-cluster-cost",
@@ -18930,7 +19002,7 @@
             "parent_record_ids": [
               "recvlW2jZs1VIn"
             ],
-            "order": 163,
+            "order": 165,
             "title": "Serverless Cluster Cost",
             "labels": "Serverless Cluster",
             "slug": "serverless-cluster-cost",
@@ -18952,7 +19024,7 @@
             "parent_record_ids": [
               "recvlW2jZs1VIn"
             ],
-            "order": 164,
+            "order": 166,
             "title": "Storage Cost",
             "labels": "Storage",
             "slug": "storage-cost",
@@ -18974,7 +19046,7 @@
             "parent_record_ids": [
               "recvlW2jZs1VIn"
             ],
-            "order": 165,
+            "order": 167,
             "title": "Storage Request Cost",
             "labels": "Storage Request",
             "slug": "storage-request-cost",
@@ -18996,7 +19068,7 @@
             "parent_record_ids": [
               "recvlW2jZs1VIn"
             ],
-            "order": 166,
+            "order": 168,
             "title": "Data Transfer Cost",
             "labels": "Data Transfer",
             "slug": "data-transfer-cost",
@@ -19018,7 +19090,7 @@
             "parent_record_ids": [
               "recvlW2jZs1VIn"
             ],
-            "order": 167,
+            "order": 169,
             "title": "Audit Logs Cost",
             "labels": "Audit Logs",
             "slug": "audit-log-cost",
@@ -19040,7 +19112,7 @@
             "parent_record_ids": [
               "recvlW1ufE3Qec"
             ],
-            "order": 168,
+            "order": 170,
             "title": "Analyze Cost",
             "labels": "Analyze Cost",
             "slug": "analyze-cost",
@@ -19063,7 +19135,7 @@
             "parent_record_ids": [
               "recvlW1ufE3Qec"
             ],
-            "order": 169,
+            "order": 171,
             "title": "Cost Optimization",
             "labels": "Cost Optimization",
             "slug": "cost-optimization",
@@ -19083,7 +19155,7 @@
             "table_name": "Management",
             "placement_type": "canonical",
             "parent_record_ids": [],
-            "order": 170,
+            "order": 172,
             "title": "Zilliz Cloud Limits",
             "labels": "Zilliz Cloud Limits",
             "slug": "limits",
@@ -19106,7 +19178,7 @@
             "parent_record_ids": [
               "recvlW2LRPor2A"
             ],
-            "order": 171,
+            "order": 173,
             "title": "API Availability",
             "labels": "API Availability",
             "slug": "api-comparison",
@@ -19126,12 +19198,12 @@
           "tbl9BeCMjBmalJVb": "2e818672c4b82465f4e4255af136c86b2bee02e3f787680351b18cbeeb75276b",
           "tblb929onfgAPW90": "fe4ab9929269c9609f1058670285a0a5f485003bae665597ad8d80d9406ec322",
           "tblbIuN0ns3QWcQR": "f2afa8aabef9a603601d353eedfa8eee4f785b1f814087b0314267c46dcc6463",
-          "tblgHPdSvZP8gUz6": "33fc47a02240b6fdf9ba7739a886843bca0b258b8b27d9e85e66f99191896d6d",
+          "tblgHPdSvZP8gUz6": "1778bfe8608cb635f4228a5e560a354d9ecd4335c14cafb068deaa2d336233db",
           "tblh7utKxg0dgdTo": "5f65e7d6deba9d681d60b57811708f19ee24c86bb43b8feb5b95e05c3bdea3e9",
           "tblLMqwkNDtAEK5p": "fb380db4131135ed0e0d92b6f425457c7c420d3988851ba221ca5dad18c14768",
           "tblm1SbEPZaZrGZQ": "c53bfa4a0221ee7a1d5d9d51045a9b856d7780877df4b7929366192030273792",
           "tblWv7PjNDsexddH": "dba8189fb9ef4cbdeb21852af89c590cd48124df92431a7c57575b149142f480",
-          "tblZMzoITXNsyKmQ": "34cef128477c4417d62f1b7f059b1af42f11be413b4367a23311d6393811e0a6"
+          "tblZMzoITXNsyKmQ": "a394822d8499d712521fee0e997ff81146be67220aacd847ba5fbac882c4f493"
         }
       },
       "image_base_url": "https://zdoc-images.s3.us-west-2.amazonaws.com",
@@ -19179,9 +19251,9 @@
       }
     },
     "tools": {
-      "zdoc": "7c86b45402ea26b932a351785dc3d37e84846415",
+      "zdoc": "a28ffc721f8395a86e98de7c4524ad5dfa7fbe65",
       "md2md": "1.3.0",
-      "engine_sha256": "e2cf52cffaca4e9cd338fe9d38a3721fdbae46fc98cd80806a9c9079e6fa2eb0"
+      "engine_sha256": "1784d2351e539863943e77b4075aec8b7bfb88f41f6f57790d1ac0c8b0dd9c29"
     },
     "images": []
   },

@@ -58,7 +58,7 @@ This separation helps teams grant the minimum access needed for each responsibil
 
 <NextChannel action="include">
 
-For programmatic access using an API key, the key authenticates the request as its associated user or service account. The roles assigned to that identity determine the applicable permissions. API keys under the same service account share the service account’s permissions. For more information, see Manage Service Accounts and API Keys.
+For programmatic access using an API key, the key authenticates the request as its associated user or service account. The roles assigned to that identity determine the applicable permissions. API keys under the same service account share the service account’s permissions. For more information, see [Manage Service Accounts](./manage-service-accounts) and [API Keys](./manage-api-keys-next).
 
 </NextChannel>
 
@@ -72,7 +72,7 @@ The following workflow describes how to implement organization-level RBAC in Zil
 
 <Procedures>
 
-1. [Manage Platform Users](./manage-platform-users#invite-organization-members), [View SCIM-Synced Groups](./view-scim-synced-groups), or Manage Service Accounts for an application or automated workload.
+1. [Manage Platform Users](./manage-platform-users#invite-organization-members), [View SCIM-Synced Groups](./view-scim-synced-groups), or [Manage Service Accounts](./manage-service-accounts) for an application or automated workload.
 
 1. [Manage Platform Roles](./manage-platform-roles#manage-organization-roles) to the member, group, or service account. The privileges included in the role determine what the principal can do at the organization level.
 
@@ -132,7 +132,7 @@ The following workflow describes how to implement project-level RBAC in Zilliz C
 
 </Procedures>
 
-An organization service account can be assigned access to selected projects. A project service account is limited to the project where it was created and cannot be assigned to another project. For more information, see Manage Service Accounts.
+An organization service account can be assigned access to selected projects. A project service account is limited to the project where it was created and cannot be assigned to another project. For more information, see [Manage Service Accounts](./manage-service-accounts).
 
 </NextChannel>
 

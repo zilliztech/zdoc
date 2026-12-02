@@ -163,8 +163,22 @@ const client = new MilvusClient({
 <TabItem value='csharp'>
 
 ```csharp
-// Note: connecting to a project-specific Lake-Search endpoint with
-// Lake-Search cluster routing is not yet supported in milvus-sdk-csharp as of v3.0.0.
+using Milvus.Client.V2;
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Requests.Dml;
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Requests.Index;
+using Milvus.Client.V2.Requests.Database;
+using Milvus.Client.V2.Requests.Utility;
+using Milvus.Client.V2.Types;
+using Milvus.Client.V2.Responses.Dql;
+var config = new ConnectConfig
+{
+    Uri = "https://{project-id}.{region}.api.zillizcloud.com",
+    ApiKey = "YOUR_API_KEY"
+};
+using var client = new MilvusClientV2(config);
+await client.ConnectAsync();
 ```
 
 </TabItem>
@@ -249,15 +263,6 @@ await client.createDatabase({ db_name: "my_database" });
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-using Milvus.Client.V2.Requests.Database;
-using Milvus.Client.V2.Requests.Utility;
-
 await client.CreateDatabaseAsync(new CreateDatabaseReq
 {
     DatabaseName = "my_database"
@@ -1516,8 +1521,27 @@ const res = await session.search({
 <TabItem value='csharp'>
 
 ```csharp
-// Note: searching through an Lake-Search cluster session (client.session(clusterId))
-// is not yet supported in milvus-sdk-csharp as of v3.0.0.
+var session = client.Session("inxx-xxxxxxxxxxxxx");
+var queryVector = new ReadOnlyMemory<float>(new[]
+{
+    0.3580376395471989f,
+    -0.6023495712049978f,
+    0.18414012509913835f,
+    -0.26286205330961354f,
+    0.9029438446296592f /* ...remaining dims */
+});
+var searchResp = await session.SearchAsync(new SearchReq
+{
+    DatabaseName = "my_database",
+    CollectionName = "my_collection",
+    VectorFieldName = "vector",
+    Limit = 3,
+    Parameters = new SearchParameters
+    {
+        OutputFields = { "product_id", "title", "main_category", "price", "average_rating", "rating_number" }
+    },
+    Vectors = [queryVector]
+});
 ```
 
 </TabItem>

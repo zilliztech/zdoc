@@ -89,6 +89,6 @@ Applications authenticate as a service account using its API keys. All API keys 
 
 You can create a service account at the organization or project level. An organization service account can be assigned access to selected projects, while a project service account is limited to the project where it was created.
 
-For instructions, see Manage Service Accounts and API Keys.
+For instructions, see [Manage Service Accounts](./manage-service-accounts) and [API Keys](./manage-api-keys-next).
 
 </NextChannel>
