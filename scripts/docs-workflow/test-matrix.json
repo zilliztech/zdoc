@@ -250,6 +250,7 @@
         "packages/docs-tooling/src/reference/rest/meta/fragment-migration.json",
         "packages/docs-tooling/src/reference/rest/meta/titles.json",
         "packages/docs-tooling/src/reference/rest/meta/descriptions.json",
+        "packages/docs-tooling/src/reference/rest/meta/plane-config.json",
         "packages/docs-tooling/src/reference/rest/specLoader.js",
         "packages/docs-tooling/src/reference/rest/specLoader.test.js",
         "packages/docs-tooling/src/reference/rest/integratedSpecBuilder.js",
@@ -291,7 +292,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "REST OpenAPI fragments feed fragment migration, lifecycle evidence, integrated specs, and publication artifacts; the zh title table (titles.json) is written by the refresh land step alongside fragment changes."
+      "reason": "REST OpenAPI fragments feed fragment migration, lifecycle evidence, integrated specs, and publication artifacts; the zh title table (titles.json) is written by the refresh land step alongside fragment changes, and plane-config.json carries the control-plane keyword routing consumed at build time (tag slug) and runtime (endpoint path)."
     },
     {
       "id": "rest-upstream-pipeline",

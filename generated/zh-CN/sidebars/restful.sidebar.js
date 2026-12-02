@@ -105,6 +105,30 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/volume-operations-v2/update-volume-v2",
                 "label": "更新 Volume (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/volume-operations-v2/update-volume-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/volume-operations-v2/list-volume-files-v2",
+                "label": "列出 Volume 文件 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/volume-operations-v2/list-volume-files-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/volume-operations-v2/delete-volume-files-v2",
+                "label": "删除 Volume 文件 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/volume-operations-v2/delete-volume-files-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/volume-operations-v2/apply-for-volume-upload-credentials-v2",
+                "label": "申请 Volume 上传凭证 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/volume-operations-v2/apply-for-volume-upload-credentials-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/volume-operations-v2/presign-a-volume-file-for-download-v2",
+                "label": "获取 Volume 文件下载签名 URL (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/volume-operations-v2/presign-a-volume-file-for-download-v2"
               }
             ]
           },
@@ -227,6 +251,36 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/cluster-operations-v2/suspend-cluster-v2",
                 "label": "挂起集群 (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/cluster-operations-v2/suspend-cluster-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/cluster-operations-v2/get-cluster-labels-v2",
+                "label": "获取集群标签 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/cluster-operations-v2/get-cluster-labels-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/cluster-operations-v2/replace-cluster-labels-v2",
+                "label": "替换集群标签 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/cluster-operations-v2/replace-cluster-labels-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/cluster-operations-v2/modify-cluster-properties-v2",
+                "label": "修改集群属性 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/cluster-operations-v2/modify-cluster-properties-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/cluster-operations-v2/update-on-demand-cluster-info-v2",
+                "label": "更新按需集群信息 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/cluster-operations-v2/update-on-demand-cluster-info-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/cluster-operations-v2/list-cluster-version-options-v2",
+                "label": "查询可选集群版本 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/cluster-operations-v2/list-cluster-version-options-v2"
               }
             ]
           },
@@ -350,6 +404,12 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/metrics-and-alerts-v2/query-cluster-metrics-v2",
                 "label": "查询集群指标 (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/metrics-and-alerts-v2/query-cluster-metrics-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/metrics-and-alerts-v2/export-cluster-metrics-v2",
+                "label": "导出集群指标 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/metrics-and-alerts-v2/export-cluster-metrics-v2"
               }
             ]
           },
@@ -382,6 +442,12 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/invoices-v2/describe-invoice-v2",
                 "label": "查看发票详情 (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/invoices-v2/describe-invoice-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/invoices-v2/download-invoice-pdf-v2",
+                "label": "下载发票 PDF (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/invoices-v2/download-invoice-pdf-v2"
               }
             ]
           },
@@ -578,6 +644,24 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/batch-job-v2/create-backfill-precheck-job-v2",
                 "label": "创建回填预检任务 (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/batch-job-v2/create-backfill-precheck-job-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/batch-job-v2/get-spark-job-logs-v2",
+                "label": "查看 Spark 任务日志 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/batch-job-v2/get-spark-job-logs-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/batch-job-v2/create-exact-search-job-v2",
+                "label": "创建批量精确搜索任务 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/batch-job-v2/create-exact-search-job-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/batch-job-v2/create-pyspark-job-v2",
+                "label": "提交 PySpark 任务 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/batch-job-v2/create-pyspark-job-v2"
               }
             ]
           },
@@ -624,27 +708,27 @@ module.exports = [
               },
               {
                 "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/resolve-member-v2",
+                "label": "解析成员 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/resolve-member-v2"
+              },
+              {
+                "type": "doc",
                 "id": "api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-member-roles-v2",
-                "label": "列出成员角色 (V2)",
+                "label": "查看成员角色 (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-member-roles-v2"
               },
               {
                 "type": "doc",
                 "id": "api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/grant-role-to-member-v2",
-                "label": "为成员授予角色 (V2)",
+                "label": "向成员授予角色 (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/grant-role-to-member-v2"
               },
               {
                 "type": "doc",
                 "id": "api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/revoke-role-from-member-v2",
-                "label": "撤销成员角色 (V2)",
+                "label": "移除成员角色 (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/revoke-role-from-member-v2"
-              },
-              {
-                "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/resolve-member-v2",
-                "label": "解析成员 (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/resolve-member-v2"
               }
             ]
           },
@@ -655,12 +739,6 @@ module.exports = [
             "items": [
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/cloud-api-key-operations-v2/list-api-keys-v2",
-                "label": "列出 API Key (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/cloud-api-key-operations-v2/list-api-keys-v2"
-              },
-              {
-                "type": "doc",
                 "id": "api/restful/restful/v2/control-plane/cloud-api-key-operations-v2/create-api-key-v2",
                 "label": "创建 API Key (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/cloud-api-key-operations-v2/create-api-key-v2"
@@ -668,7 +746,7 @@ module.exports = [
               {
                 "type": "doc",
                 "id": "api/restful/restful/v2/control-plane/cloud-api-key-operations-v2/describe-api-key-v2",
-                "label": "查看 API Key (V2)",
+                "label": "查看 API Key 详情 (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/cloud-api-key-operations-v2/describe-api-key-v2"
               },
               {
@@ -719,6 +797,146 @@ module.exports = [
                 "id": "api/restful/restful/v2/control-plane/private-endpoint-operations-v2/add-private-endpoint-whitelist-entry-v2",
                 "label": "添加 Private Endpoint 白名单条目 (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/private-endpoint-operations-v2/add-private-endpoint-whitelist-entry-v2"
+              }
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Service Accounts (V2)",
+            "key": "category:v2/control-plane-v2/service-accounts-v2",
+            "items": [
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/replace-service-account-access-v2",
+                "label": "完整替换 Service Account 授权 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/replace-service-account-access-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/list-service-accounts-v2",
+                "label": "列出 Service Account (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/list-service-accounts-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/create-service-account-v2",
+                "label": "创建 Service Account (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/create-service-account-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/assign-service-account-to-project-v2",
+                "label": "将 Service Account assign 至项目 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/assign-service-account-to-project-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/unassign-service-account-from-project-v2",
+                "label": "从项目 unassign Service Account (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/unassign-service-account-from-project-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-project-roles-v2",
+                "label": "更新 Service Account 项目角色 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-project-roles-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/list-service-account-api-keys-v2",
+                "label": "列出 Service Account API Key (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/list-service-account-api-keys-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/create-service-account-api-key-v2",
+                "label": "创建 Service Account API Key (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/create-service-account-api-key-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/create-project-service-account-v2",
+                "label": "创建项目 Service Account (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/create-project-service-account-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/get-service-account-v2",
+                "label": "查询 Service Account (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/get-service-account-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/delete-service-account-v2",
+                "label": "删除 Service Account (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/delete-service-account-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-v2",
+                "label": "更新 Service Account (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/get-service-account-api-key-v2",
+                "label": "查询 Service Account API Key (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/get-service-account-api-key-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/delete-service-account-api-key-v2",
+                "label": "删除 Service Account API Key (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/delete-service-account-api-key-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-api-key-v2",
+                "label": "更新 Service Account API Key (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-api-key-v2"
+              }
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Model Integrations (V2)",
+            "key": "category:v2/control-plane-v2/model-integrations-v2",
+            "items": [
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/model-integrations-v2/describe-model-integration-v2",
+                "label": "查看模型集成详情 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/describe-model-integration-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/model-integrations-v2/update-model-integration-v2",
+                "label": "更新模型集成 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/update-model-integration-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/model-integrations-v2/delete-model-integration-v2",
+                "label": "删除模型集成 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/delete-model-integration-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/model-integrations-v2/list-model-integrations-v2",
+                "label": "列出模型集成 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/list-model-integrations-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/model-integrations-v2/create-model-integration-v2",
+                "label": "创建模型集成 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/create-model-integration-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/model-integrations-v2/validate-model-integration-v2",
+                "label": "校验模型集成配置 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/validate-model-integration-v2"
               }
             ]
           }
