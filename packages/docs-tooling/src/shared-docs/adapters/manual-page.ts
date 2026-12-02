@@ -85,18 +85,22 @@ export function deriveHeadingMetadata(markdown: string): { title?: string; descr
 
 function mergedMetadata(manual: ManualConfig, logical: string, consumed: Set<string>): ManualMetadata | undefined {
   const segments = logical.split('/')
-  const moduleKey = `${segments[0]}/`
+  const dirPrefixes = segments.slice(0, -1).map((_, index) => `${segments.slice(0, index + 1).join('/')}/`)
+  const entries: (ManualMetadata | undefined)[] = []
   // A key present in manual.yaml is consumed even when its entry is empty, so
   // unconsumed leftovers can be reported as typos instead of failing open.
-  if (manual.metadata && moduleKey in manual.metadata) consumed.add(moduleKey)
-  if (manual.metadata && logical in manual.metadata) consumed.add(logical)
-  // Module `title` and `sidebar_position` describe the sidebar category, not the page:
+  // Directory `title` and `sidebar_position` describe the sidebar category, not the page:
   // merging them would rename every page title to the category label and give positionless
-  // pages the category order as their own. beta keeps flowing to the module's pages.
-  const moduleEntry = segments.length > 1 ? manual.metadata?.[moduleKey] : undefined
-  const modulePageFields = moduleEntry && Object.fromEntries(Object.entries(moduleEntry)
-    .filter(([field]) => field !== 'title' && field !== 'sidebar_position'))
-  const entries = [Object.keys(modulePageFields ?? {}).length ? modulePageFields as ManualMetadata : undefined, manual.metadata?.[logical]]
+  // pages the category order as their own. beta keeps flowing to the directory's pages.
+  for (const dirKey of dirPrefixes) {
+    if (manual.metadata && dirKey in manual.metadata) consumed.add(dirKey)
+    const dirEntry = manual.metadata?.[dirKey]
+    const dirPageFields = dirEntry && Object.fromEntries(Object.entries(dirEntry)
+      .filter(([field]) => field !== 'title' && field !== 'sidebar_position'))
+    if (dirPageFields && Object.keys(dirPageFields).length) entries.push(dirPageFields as ManualMetadata)
+  }
+  if (manual.metadata && logical in manual.metadata) consumed.add(logical)
+  entries.push(manual.metadata?.[logical])
   const merged: ManualMetadata = {}
   for (const entry of entries) if (entry) Object.assign(merged, entry)
   return Object.keys(merged).length ? merged : undefined
@@ -157,8 +161,10 @@ export function visibleChannels(page: Pick<BuildPageInputFiles, 'channel'>): ('c
 }
 
 /** Expand the union of both locked upstream tree listings into virtual page configs:
- * <module>/<file>.md pages publish as <Module>-<file> under the module directory,
- * root-level files publish flat. A page present in one tree only is a whole-page channel
+ * nested upstream directories keep their hierarchy (`Collections/Function/BoostRerank.md`
+ * publishes as `Collections/Function/Function-BoostRerank`), one-level pages publish as
+ * `<Module>-<file>` under the module directory, root-level files publish flat.
+ * A page present in one tree only is a whole-page channel
  * (next-only when upstream added it after current, retire-in-next when upstream removed
  * it). cloud_pages join the same identity space from the group content/ directory with
  * their configured channel. Identity and collisions are checked over the whole union. */
@@ -181,14 +187,14 @@ export function expandManualPages(files: readonly string[] | { current: readonly
   const identity = (logical: string) => {
     const segments = logical.split('/')
     const stem = segments[segments.length - 1].slice(0, -3)
-    const module = segments.length > 1 ? segments[0] : undefined
+    const dirSegments = segments.slice(0, -1)
     // The page ID names the defining module (the immediate parent, mirroring the node
-    // `<Module>-<Page>` precedent), while the publish directory keeps the top-level
-    // section: `Collections/Function/BoostRerank.md` publishes as
-    // `Collections/Function-BoostRerank`, one directory deep like every other manual.
-    const idModule = segments.length > 2 ? segments[segments.length - 2] : module
+    // `<Module>-<Page>` precedent), and the publish directory preserves the upstream
+    // directory hierarchy: `Collections/Function/BoostRerank.md` publishes as
+    // `Collections/Function/Function-BoostRerank`.
+    const idModule = dirSegments.at(-1)
     const pageId = idModule ? `${idModule}-${stem}` : stem
-    return { pageId, publishPath: module ? `${module}/${pageId}` : pageId,
+    return { pageId, publishPath: dirSegments.length ? `${dirSegments.join('/')}/${pageId}` : pageId,
       basename: logical.slice(logical.lastIndexOf('/') + 1).toLowerCase() }
   }
   // Excluded pages emit nothing but keep reserving their identity: a cloud page may not
@@ -214,7 +220,7 @@ export function expandManualPages(files: readonly string[] | { current: readonly
       // Metadata for excluded pages is inert rather than a typo; consume it so the
       // leftover check below stays about genuine mistakes.
       const segments = logical.split('/')
-      if (segments.length > 1) consumedMetadata.add(`${segments[0]}/`)
+      for (let index = 0; index < segments.length - 1; index++) consumedMetadata.add(`${segments.slice(0, index + 1).join('/')}/`)
       consumedMetadata.add(logical)
     }
   }

@@ -54,16 +54,19 @@ it('rejects upstream pages that collide case-insensitively', () => {
   expect(errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE')).toBe(true)
 })
 
-it('expands snake_case pages and nested module directories into underscore page IDs', () => {
+it('expands snake_case pages and nested module directories preserving upstream hierarchy', () => {
   // The rust upstream names method pages snake_case and nests Collections/Function/;
-  // the page ID names the immediate parent module while the publish directory keeps
-  // the top-level section, one directory deep like every other manual.
-  const manual: ManualConfig = { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'rust' } }
+  // the page ID names the immediate parent module and the publish directory preserves
+  // the nested directory structure.
+  const manual: ManualConfig = { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'rust' },
+    metadata: { 'Collections/Function/': { beta: 'PUBLIC' } } }
   const { pages, errors } = expandManualPages(
     [`${sourceDir}/Database/list_databases.md`, `${sourceDir}/Collections/Function/BoostRerank.md`], manual)
   expect(errors).toEqual([])
   expect([...pages.keys()].sort()).toEqual(['Database-list_databases', 'Function-BoostRerank'])
-  expect(JSON.parse(pages.get('Function-BoostRerank')!.pageYaml).publish[0].path).toBe('Collections/Function-BoostRerank')
+  const rerank = pages.get('Function-BoostRerank')!
+  expect(JSON.parse(rerank.pageYaml).publish[0].path).toBe('Collections/Function/Function-BoostRerank')
+  expect(rerank.config.metadata).toEqual({ beta: 'PUBLIC' })
 })
 
 it('expands excluded pages out of the manual while consuming their metadata', () => {
@@ -91,6 +94,11 @@ it('rejects cloud pages colliding with upstream, excluded, or sibling identities
   const reserved = expandManualPages([`${sourceDir}/Collections/createCollection.md`, `${sourceDir}/Overview.md`],
     { ...base, exclude: ['Overview.md'] }, cloud)
   expect(reserved.errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE' && error.message.includes('excluded upstream page'))).toBe(true)
+  // A nested excluded page reserves its deeper publish address against cloud identity.
+  const nestedReserved = expandManualPages([`${sourceDir}/Collections/Function/BoostRerank.md`],
+    { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'rust' }, exclude: ['Collections/Function/BoostRerank.md'] },
+    new Map([['Collections/Function/BoostRerank.md', { file: 'shared-docs/node/content/x.md', text: '' }]]))
+  expect(nestedReserved.errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE' && error.message.includes('excluded upstream page'))).toBe(true)
   const sibling = expandManualPages([], base, new Map([...cloud, ['overview.md', { file: 'shared-docs/node/content/other.md', text: '' }]]))
   expect(sibling.errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE')).toBe(true)
   const invalid = expandManualPages([], base, new Map([['MilvusCloud/dotted.name.md', { file: 'shared-docs/node/content/x.md', text: '' }]]))
