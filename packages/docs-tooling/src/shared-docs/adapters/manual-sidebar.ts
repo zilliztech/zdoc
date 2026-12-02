@@ -10,12 +10,13 @@ import type { ManualConfig } from '../core/types'
  * - doc id `<documentIdPrefix>/<publishPath>` (original case), label `sidebar_label` (the
  *   built front matter's clean H1; the lark precedence sidebar_label > title > slug ends at
  *   the same value because manual front matter always emits sidebar_label),
- * - doc key `doc:<prefix>/<module>/<slugify(stem)>` — the module directory keeps its
+ * - doc key `doc:<prefix>/<dir…>/<slugify(stem)>` — every directory segment keeps its
  *   original case, only the final segment is slugified,
- * - categories group each top-level module; label from module metadata `title` (R2-d
- *   backfills the Feishu truth) falling back to the directory name; key slugifies the
- *   directory name (`DataImport` -> `dataimport`, never the display label),
- * - ordering is `sidebar_position` (page front matter; module entry orders its category)
+ * - categories group each directory and nest recursively with the publish tree; label
+ *   from directory metadata `title` (R2-d backfills the Feishu truth) falling back to
+ *   the directory name; key slugifies the final directory name (`DataImport` ->
+ *   `dataimport`, never the display label),
+ * - ordering is `sidebar_position` (page front matter; directory entry orders its category)
  *   then id; absent positions sort last. Reproducing the Feishu tree order exactly waits
  *   on the R2-d per-page `sidebar_position` backfill — until then ordering is by id.
  * - whole-page channel pages carry `customProps: {channel}` exactly like the writer's

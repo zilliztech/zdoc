@@ -161,8 +161,10 @@ export function visibleChannels(page: Pick<BuildPageInputFiles, 'channel'>): ('c
 }
 
 /** Expand the union of both locked upstream tree listings into virtual page configs:
- * <module>/<file>.md pages publish as <Module>-<file> under the module directory,
- * root-level files publish flat. A page present in one tree only is a whole-page channel
+ * nested upstream directories keep their hierarchy (`Collections/Function/BoostRerank.md`
+ * publishes as `Collections/Function/Function-BoostRerank`), one-level pages publish as
+ * `<Module>-<file>` under the module directory, root-level files publish flat.
+ * A page present in one tree only is a whole-page channel
  * (next-only when upstream added it after current, retire-in-next when upstream removed
  * it). cloud_pages join the same identity space from the group content/ directory with
  * their configured channel. Identity and collisions are checked over the whole union. */

@@ -94,6 +94,11 @@ it('rejects cloud pages colliding with upstream, excluded, or sibling identities
   const reserved = expandManualPages([`${sourceDir}/Collections/createCollection.md`, `${sourceDir}/Overview.md`],
     { ...base, exclude: ['Overview.md'] }, cloud)
   expect(reserved.errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE' && error.message.includes('excluded upstream page'))).toBe(true)
+  // A nested excluded page reserves its deeper publish address against cloud identity.
+  const nestedReserved = expandManualPages([`${sourceDir}/Collections/Function/BoostRerank.md`],
+    { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'rust' }, exclude: ['Collections/Function/BoostRerank.md'] },
+    new Map([['Collections/Function/BoostRerank.md', { file: 'shared-docs/node/content/x.md', text: '' }]]))
+  expect(nestedReserved.errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE' && error.message.includes('excluded upstream page'))).toBe(true)
   const sibling = expandManualPages([], base, new Map([...cloud, ['overview.md', { file: 'shared-docs/node/content/other.md', text: '' }]]))
   expect(sibling.errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE')).toBe(true)
   const invalid = expandManualPages([], base, new Map([['MilvusCloud/dotted.name.md', { file: 'shared-docs/node/content/x.md', text: '' }]]))
