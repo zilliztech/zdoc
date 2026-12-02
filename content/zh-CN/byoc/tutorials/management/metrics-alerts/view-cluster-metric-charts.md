@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud 提供用于监控集群和 Collection 双层指标的可视化看板。指标图表展示在指定时间范围内的资源使用情况、每秒查询数（QPS）、延迟以及数据操作等性能数据。 | BYOC"
+description: "通过指标图表，您可以查看 Serving 集群的请求量、延迟和资源使用情况，也可以查看单个 Collection 的指标。 | BYOC"
 type: origin
 token: S3BswPJ4NiKl9okZDoycMvbunMb
 sidebar_position: 2
@@ -20,73 +20,56 @@ import Admonition from '@theme/Admonition';
 
 import Supademo from '@site/src/components/Supademo';
 
+import Procedures from '@site/src/components/Procedures';
+
 # 查看集群性能指标
 
-Zilliz Cloud 提供用于监控集群和 Collection 双层指标的可视化看板。指标图表展示在指定时间范围内的资源使用情况、每秒查询数（QPS）、延迟以及数据操作等性能数据。
+通过指标图表，您可以查看 Serving 集群的请求量、延迟和资源使用情况，也可以查看单个 Collection 的指标。
 
 ## 查看集群指标图表\{#view-metric-charts}
 
-要查看集群范围的指标，请在 [Zilliz Cloud 控制台](https://cloud.zilliz.com.cn/login)中进入目标集群，然后切换到**指标**标签页。
-Zilliz Cloud 的指标图表会展示在指定时间范围内的资源使用情况、每秒查询数（QPS）、请求结果以及数据操作等性能数据，帮助您进行细粒度分析。
+以下演示以搜索延迟为例，展示如何从集群列表进入单个集群的指标页。
 
-<Supademo id="cmnqtlki30dzzcr4jy4pwymhz" title=""  />
+<Supademo id="cmx5ihve30d3tqmzixes00lto" title=""  />
 
-Zilliz Cloud 提供了多种指标图表，用于从不同角度监控集群性能。
+<Procedures>
 
-### Pod 资源监控\{#pod-resources}
+1. 登录[Zilliz Cloud 控制台](https://cloud.zilliz.com.cn/login)，进入目标项目，在左侧导航栏中选择**Serving 集群**。
 
-为了更有效地跟踪 Pod 资源消耗情况，请在**指标**选项卡下找到 **Pod 资源**部分。在这里，您可以看到相关图表，展示每个 Pod 的 CPU、存储和网络资源的使用情况。更多指标详情，可以参考[指标与告警快速参考](./metrics-alerts-reference#cluster-and-collection-metrics)。
+1. 找到目标集群。如需先比较多个集群，可在列表上方选择 **QPS**、<strong>延迟（P99）</strong>或**错误率**，比较不同集群在 Search、Query 或 Hybrid Search 列中的值。单击目标集群名称，打开**指标**页签。
 
-### 资源监控\{#resources}
+1. 选择时间范围。查看近期趋势时，可选择「过去 1 小时」等相对时间范围。排查某次故障时，可指定故障发生的起止时间。要比较同一时刻的多个指标，请打开**同时显示 Tooltip**，再将指针悬停在任一图表的数据点上。
 
-要查看资源使用情况的指标图表，请在**指标**选项卡下找到**资源**部分。这些图表展示了集群的资源用量情况，涵盖了计算、容量和存储方面的数据。要快速浏览所有可用指标，请参见[指标与告警快速参考](./metrics-alerts-reference)。
+1. 可用图表取决于集群类型。对于 Dedicated 集群，可以先查看**关键指标**，再按下表选择图表分组，或在**全部指标**中浏览所有可用图表。
 
-### 性能监控\{#performance}
+    | 图表分组 | 指标示例及用途 |
+    | --- | --- |
+    | 性能 | 查看读请求 QPS、延迟和失败率，了解请求量、响应速度和失败情况随时间的变化。 |
+    | 资源 | 查看「Query CU 计算资源」了解 CPU 使用率，查看「Query CU 加载容量」了解内存或存储的剩余容量。 |
+    | 数据 | 查看「Entity 数量」可了解数据量的变化。查看「Collection 数量」可了解集群中 Collection 数量的变化。 |
 
-要查看性能指标图表，请在**指标**选项卡上找到**性能**部分。这些图表提供了集群性能的快照，包括每秒 Query 请求数（QPS）、每秒向量 Search 操作数（VPS）、请求延时（Latency）和请求失败率。要快速浏览所有可用指标，请参见[指标与告警快速参考](./metrics-alerts-reference)。
+    有关各指标的定义、单位和适用集群类型，请参阅《指标快速参考》中的[资源指标](./metrics-alerts-reference#resources)、[性能指标](./metrics-alerts-reference#performance)和[数据指标](./metrics-alerts-reference#data)。
 
-### 数据监控\{#data}
-
-要查看业务数据的度量图表，请在**指标**选项卡上找到**数据**部分。这些图表通过显示集群中的 Collection 数、Entity 总数和已加载 Entity 数，提供了集群数据的快照。要快速浏览所有可用指标，请参见[指标与告警快速参考](./metrics-alerts-reference)。
+</Procedures>
 
 ## 查看 Collection 指标图表\{#view-collection-metrics}
 
-部分集群指标同样提供 Collection 级视图，帮助你更精准地定位性能问题并为单个 Collection 做容量规划。
-要查看 Collection 级指标，在 [Zilliz Cloud 控制台](https://cloud.zilliz.com.cn/login)中进入目标 Collection，然后切换到**指标**标签页。
+这些图表展示 Serving 集群中单个 Collection 的指标。
 
-<Supademo id="cmnqtt1u40e22cr4j2kgqmsb0" title=""  />
+以下演示从 Collection 概览打开一个 Collection，并以读请求 QPS 为例查看指标趋势。
 
-图表布局和时间范围控制与 集群级指标标签页完全一致。每个图表展示的都是相同的指标定义，只是作用范围从整个集群收缩到当前选中的 Collection。
+<Supademo id="cmx5jiyy40dvyqmziwdhv1y93" title=""  />
 
-## 调整统计频率\{#modify-curve-window-size}
+<Procedures>
 
-**指标**选项卡提供两种类型的时间窗口设置。
+1. 在项目的**Serving 集群**列表中，找到应用所使用的集群。
 
-- **相对范围**：您可以从一组预设的时间段中选择，这些时间段是相对于当前时间的。使用相对时间范围，您可以便捷地定期查看指标，无需手动设置具体的开始和结束时间。选项包括：
+1. 根据是否已确定目标 Collection，选择一种方式打开指标图表。
 
-    - 过去 10 分钟
+    - 如果已知 Collection 名称，请打开集群，在左侧资源树中展开对应的 Database，选择 Collection 名称，然后打开**指标**页签。
 
-    - 过去 1 小时
+    - 如需先比较多个 Collection，请单击集群名称右侧的**查看 Collection 概览**图标。在概览中选择目标 Database，再选择 **QPS**、<strong>延迟（P99）</strong>或**错误率**，比较各个 Collection 在 Search、Query 或 Hybrid Search 列中的值。单击目标 Collection 名称，打开其指标图表。
 
-    - 过去 6 小时
+1. 选择时间范围，查看该 Collection 的指标趋势。可从**关键指标**开始，或按需选择图表分组。在**性能**中可查看读请求 QPS、延迟和失败率等指标，在**数据**中可查看 Entity 数量。有关指标定义，请参阅《指标快速参考》中的[性能指标](./metrics-alerts-reference#performance)和[数据指标](./metrics-alerts-reference#data)。
 
-    - 过去 12 小时
-
-    - 过去 1 天
-
-    - 过去 1 周
-
-    - 过去 1 月
-
-- **绝对范围**：您可以精确设置想要查看的起始时间和结束时间。使用绝对时间范围，可以更精准地控制您想查看的指标数据。
-
-    - 选择的起始时间和结束时间之间的差距应超过 10 分钟。
-
-## 文档推荐\{#related-topics}
-
-- [管理组织告警](./manage-organization-alerts)
-
-- [管理项目告警](./manage-project-alerts)
-
-- [指标与告警快速参考](./metrics-alerts-reference)
-
+</Procedures>

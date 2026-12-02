@@ -89,6 +89,16 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
 
 - 没有正在进行的 Query CU 或副本[扩缩容](./scale-global-cluster)操作。
 
+<NextChannel action="exclude">
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- 如果数据导入或恢复任务正在进行，优雅切换将直接执行，相关任务会中断。
+
+</NextChannel>
+
 ### 操作步骤\{#procedures}
 
 - **通过 Web 控制台**
@@ -118,6 +128,10 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
     以下示例展示了如何执行优雅切换。详情请参考[切换全球集群](/reference/restful/switchover-global-cluster-v2)。
 
     ```bash
+    export BASE_URL="https://api.cloud.zilliz.com"
+    export TOKEN="YOUR_API_KEY"
+    export globalClusterId="glo-xxxxxxxxxxxxxxxx"
+    
     curl --request POST \
     --url "${BASE_URL}/v2/globalClusters/${globalClusterId}/switchover" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -149,7 +163,17 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
 
 - 您可以在**全球拓扑图**中验证新的拓扑结构。所有集群应恢复到运行中（RUNNING）状态。
 
+<NextChannel action="exclude">
+
 - 请在新主集群上重新配置备份策略。备份策略不会自动转移到新主集群。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- 备份策略会自动迁移至新的主集群。
+
+</NextChannel>
 
 ## 执行强切\{#perform-a-failover}
 
@@ -197,8 +221,8 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
 
     ```bash
     curl --request POST \
-      --url "https://api.cloud.zilliz.com/v2/globalClusters/glo-xxxxxxxxxxxxxxxx/failover" \
-      --header "Authorization: Bearer ${API_KEY}" \
+      --url "${BASE_URL}/v2/globalClusters/${globalClusterId}/failover" \
+      --header "Authorization: Bearer ${TOKEN}" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       --data-raw '{
@@ -230,7 +254,17 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
 
 - 全球 Endpoint 更新为将写入请求定向到新主集群。
 
+<NextChannel action="exclude">
+
 - 请在新主集群上重新配置备份策略。备份策略不会自动转移到新主集群。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- 备份策略会自动迁移至新的主集群。
+
+</NextChannel>
 
 ## 路由行为\{#routing-behavior}
 
@@ -245,8 +279,24 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
 
 下表总结了优雅切换和强切期间，进行中的任务如何处理。
 
+<NextChannel action="exclude">
+
 | **任务** | **优雅切换期间** | **强切期间** |
 | --- | --- | --- |
 | 备份 | 任务失败。优雅切换完成后在新主集群上自动重试。 | 任务失败。强切完成后在新主集群上自动重试。 |
 | Query CU 扩缩容 | 扩缩容进行中将阻止优雅切换。 | 任务失败。强切完成后自动重试。 |
 | 副本扩缩容 | 扩缩容进行中将阻止优雅切换。 | 任务失败。强切完成后自动重试。 |
+
+</NextChannel>
+
+<NextChannel action="include">
+
+| **任务** | **优雅切换期间** | **强切期间** |
+| --- | --- | --- |
+| 备份 | 任务失败。优雅切换完成后在新主集群上自动重试。 | 任务失败。强切完成后在新主集群上自动重试。 |
+| 数据导入 | 直接执行优雅切换，正在进行的数据导入任务中断。 | 直接执行强切，正在进行的数据导入任务中断。 |
+| 数据恢复 | 直接执行优雅切换，正在进行的数据恢复任务中断。 | 直接执行强切，正在进行的数据恢复任务中断。 |
+| Query CU 扩缩容 | 扩缩容进行中将阻止优雅切换。 | 任务失败。强切完成后自动重试。 |
+| 副本扩缩容 | 扩缩容进行中将阻止优雅切换。 | 任务失败。强切完成后自动重试。 |
+
+</NextChannel>

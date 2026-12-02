@@ -2758,6 +2758,12 @@ module.exports = [
             "id": "tutorials/product-architecture/best-practices/environment-isolation",
             "label": "环境隔离",
             "key": "doc:tutorials/product-architecture/best-practices/environment-isolation"
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/product-architecture/best-practices/multi-stage-reranking",
+            "label": "多级重排",
+            "key": "doc:tutorials/product-architecture/best-practices/multi-stage-reranking"
           }
         ]
       }

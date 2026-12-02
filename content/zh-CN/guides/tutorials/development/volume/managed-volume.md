@@ -839,6 +839,8 @@ export TOKEN="YOUR_API_KEY"
 
 </NextChannel>
 
+<NextChannel action="exclude">
+
 目前您仅可以通过 SDK 上传文件或文件夹。
 
 1. **初始化 Volume File Manager**
@@ -1104,6 +1106,8 @@ export TOKEN="YOUR_API_KEY"
 
         </TabItem>
         </Tabs>
+
+</NextChannel>
 
 ## 从 Managed Volume 中删除数据\{#delete-data-from-a-managed-volume}
 

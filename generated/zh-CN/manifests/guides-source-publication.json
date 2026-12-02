@@ -230,6 +230,7 @@
     "content/zh-CN/byoc/tutorials/management/slow-logs/configure-slow-logs.md",
     "content/zh-CN/byoc/tutorials/management/slow-logs/slow-log-reference.md",
     "content/zh-CN/byoc/tutorials/product-architecture/best-practices/environment-isolation.md",
+    "content/zh-CN/byoc/tutorials/product-architecture/best-practices/multi-stage-reranking.md",
     "content/zh-CN/byoc/tutorials/product-architecture/best-practices/multi-tenancy.md",
     "content/zh-CN/byoc/tutorials/product-architecture/data-resilience.md",
     "content/zh-CN/byoc/tutorials/product-architecture/data-security.md",
@@ -577,6 +578,7 @@
     "content/zh-CN/guides/tutorials/management/slow-logs/configure-slow-logs.md",
     "content/zh-CN/guides/tutorials/management/slow-logs/slow-log-reference.md",
     "content/zh-CN/guides/tutorials/product-architecture/best-practices/environment-isolation.md",
+    "content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-stage-reranking.md",
     "content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-tenancy.md",
     "content/zh-CN/guides/tutorials/product-architecture/data-resilience.md",
     "content/zh-CN/guides/tutorials/product-architecture/data-security.md",
@@ -1773,7 +1775,7 @@
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
       "sha256": "d83fa7f0f599c71a9405d1386e01f75f30ff343041096d078639e330b420863f",
       "docToken": "IRirwe30tilo1qkJlR7ca2MUnvn",
-      "revisionId": "3617"
+      "revisionId": "3622"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
@@ -1891,9 +1893,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
-      "sha256": "33f6e44c72e10936bc56e5a03f6887fc71e0d951adf5a47c1f1dc68be8f703cd",
+      "sha256": "cd9d40675e09a606692ab8352edad6ef7d6680e332624d407f988aa8372feb9f",
       "docToken": "Rca8w6kRRiy7a9kr6adczTcGnoh",
-      "revisionId": "2699"
+      "revisionId": "2716"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
@@ -1903,9 +1905,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
-      "sha256": "a3a873b71d2216f19daba963435dea73e5feac3a6c6506ebc2d9d39c0e3232a1",
+      "sha256": "8eed5c070e1c625eed4a15ea2491f58c824544ce9383a8fddac5b865071cb19c",
       "docToken": "S3BswPJ4NiKl9okZDoycMvbunMb",
-      "revisionId": "840"
+      "revisionId": "880"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
@@ -1972,6 +1974,12 @@
       "sha256": "222d6abc9151bc9188785f50e34357117c936e2198bbe096d5b254966060eb32",
       "docToken": "Mn3vwEyK0iFAQrkEKMFcklRInBg",
       "revisionId": "141"
+    },
+    {
+      "path": "content/zh-CN/byoc/tutorials/product-architecture/best-practices/multi-stage-reranking.md",
+      "sha256": "da81d28b2dea9ba49b6df0afc8aac92fb603b49a2f359596bfad7f7251a351e7",
+      "docToken": "QoZEwZFxairA43kOHvdcYk1kn0d",
+      "revisionId": "12"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/product-architecture/best-practices/multi-tenancy.md",
@@ -3085,9 +3093,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/volume/managed-volume.md",
-      "sha256": "cf03b13327479b81450265d5d7c3cf846f93c14d93f7d0794ddefe319c6d6089",
+      "sha256": "7b1d93826dc693c6aa52230f67070c69899685b36313693c563171ffded91ef5",
       "docToken": "JVtGwoZ0Ni6ZEmkTZvyc58kAnjc",
-      "revisionId": "872"
+      "revisionId": "878"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/volume/storage-integration/integrate-with-alibaba-cloud-oss.md",
@@ -3673,9 +3681,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "6f52136599b87af7b8903fcf61b8ff4ea05b4d8ba6e09e4de2a5e6f88386ae42",
+      "sha256": "b5d2bfd246ed746f97be2c88a312697eff0e2269cdf6489e0af07b425274eedd",
       "docToken": "IRirwe30tilo1qkJlR7ca2MUnvn",
-      "revisionId": "3617"
+      "revisionId": "3622"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
@@ -3715,21 +3723,21 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
-      "sha256": "b28abddbb10e30e968e80ed9f8ed0c70c8b17c53b679d03db6fe14fe0be69475",
+      "sha256": "a19dfe21d9178e9dbf242601238a7ec1d45b8c029da8a609b425b7460775d8c3",
       "docToken": "VfF8wgQEmixhpkkxEFDchYoinBv",
-      "revisionId": "295"
+      "revisionId": "298"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "sha256": "484b6f90fe327076c445912a65dcd5961600bac399f1c822c0266b9162c38aa9",
+      "sha256": "5ec0b05b7a078d71582d2bd14c78f4e029268a1dfddfc1019b07e3112a001e63",
       "docToken": "SgDzwGKoHiV6flk3OJ9cGFaZnuf",
-      "revisionId": "403"
+      "revisionId": "406"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "2ae5650fbc8e605e3af1c15d4e1edda62d48cc6612d650a6f12b977542328a27",
+      "sha256": "0f5bd0c2c916519397bfd2946a3a3ac428e67575615f4a3c5a2a2b196294385e",
       "docToken": "LdpTwpzkFinz6lkW3Jpce7QQnJd",
-      "revisionId": "476"
+      "revisionId": "481"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
@@ -3745,15 +3753,15 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-      "sha256": "2c0f3cae5b3db26e060bc635ad1bc5c5ecadfff193278bbf8dc901e812bda56e",
+      "sha256": "3949c605bf39e98dd2ffe739cdbafe196590878d4aea19d01728b67f0144e989",
       "docToken": "ER5PwvwjIiBcG4kughjcE1GLnjh",
-      "revisionId": "139"
+      "revisionId": "141"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "sha256": "322b9428cbbaa2b5c164bc510f3613ce2f1c274699fc47a77228ed77e4326bea",
+      "sha256": "57220a5b74f824d352952135a7b7828540f1efcb40b344542f5b50421e669b70",
       "docToken": "GopSwoGT3iIQSOkD15tcWQ7Dn5e",
-      "revisionId": "330"
+      "revisionId": "340"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
@@ -3901,9 +3909,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
-      "sha256": "e634fb795feda220bfc154d73e16e15616babd9c8ee768aec7e6b6d707235412",
+      "sha256": "28e5e5574d1718eecd7218fd5d37cfbb5da7701cecf0bbc66a59c0b6f75c902c",
       "docToken": "Rca8w6kRRiy7a9kr6adczTcGnoh",
-      "revisionId": "2699"
+      "revisionId": "2716"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
@@ -3913,9 +3921,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
-      "sha256": "9fb365b1602d3d53bd11e4791b73783c5898e62996ba4d6977bde1bb7d82fc22",
+      "sha256": "b0ef2d7856786364b24beb830f77e11ca3df53623e52857f2bb4acb3f5761ac9",
       "docToken": "S3BswPJ4NiKl9okZDoycMvbunMb",
-      "revisionId": "840"
+      "revisionId": "880"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
@@ -4054,6 +4062,12 @@
       "sha256": "e8e22cecacae0012dfa153870e0a4236d5a4c286b529004bf94470c7be1d08db",
       "docToken": "Mn3vwEyK0iFAQrkEKMFcklRInBg",
       "revisionId": "141"
+    },
+    {
+      "path": "content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-stage-reranking.md",
+      "sha256": "c6a1d8b10e4653d1d4e8fcc33dbc4c798dcae8896b3f544adaefdd57edc36aac",
+      "docToken": "QoZEwZFxairA43kOHvdcYk1kn0d",
+      "revisionId": "12"
     },
     {
       "path": "content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-tenancy.md",
@@ -4231,13 +4245,13 @@
     },
     {
       "path": "generated/zh-CN/sidebars/guides-byoc.sidebar.js",
-      "sha256": "700fc9992162c7b8649d29afc04d8883ad4be4992d286638f08e5813823988bc",
+      "sha256": "8abc00b7791b09c439ba9f0408ed61af2021b3e7b5167b3021a9a12e61f74edc",
       "docToken": null,
       "revisionId": null
     },
     {
       "path": "generated/zh-CN/sidebars/guides.sidebar.js",
-      "sha256": "8423270194c2b6ec49e8d168bf9f84696a59664109d6f4ce16252655df7f89e6",
+      "sha256": "487759023ecc4090262e0ee91e0f03fdbb79e5222ab679604fd31ce6955387fb",
       "docToken": null,
       "revisionId": null
     },

@@ -110,11 +110,23 @@ Zilliz Cloud 全球集群支持优雅切换（switchover）和强切（failover�
 
     - Query CU 数量由主集群控制，从集群自动跟随调整。
 
+    <NextChannel action="exclude">
+
     - 副本数量由各集群独立控制。动态扩缩容和定时扩缩容也各自独立配置。
+
+    </NextChannel>
+
+    <NextChannel action="include">
+
+    - Query CU 的自动和定时扩缩容策略在全球集群维度配置。各集群独立配置副本数量及副本的自动和定时扩缩容策略。
+
+    </NextChannel>
 
 - **集群操作**：
 
     并非所有集群操作在主集群和从集群上都可用。下表汇总了各操作的支持情况。
+
+    <NextChannel action="exclude">
 
     | **操作** | **主集群** | **从集群** | **说明** |
     | --- | --- | --- | --- |
@@ -129,6 +141,26 @@ Zilliz Cloud 全球集群支持优雅切换（switchover）和强切（failover�
     | 挂起/恢复运行（Suspend / Resume） | 否 | 否 | 所有主集群和从集群均不可挂起。 |
     | 优雅切换（Switchover） | 是 | — | 仅在所有主集群和从集群均处于 RUNNING 状态时才能触发。 |
     | 强切（Failover） | 是 | — | 可随时触发。这是一项高风险的紧急操作。 |
+
+    </NextChannel>
+
+    <NextChannel action="include">
+
+    | **操作** | **主集群** | **从集群** | **说明** |
+    | --- | --- | --- | --- |
+    | 读取（search、query） | 是 | 是 | -- |
+    | 写入（insert、upsert、delete） | 是 | 否 | 仅主集群接受写入操作。向从集群写入将会失败。 |
+    | Query CU 扩缩容 | 是 | 否 | Query CU 变更应用于主集群，从集群自动跟随调整。 |
+    | 副本扩缩容 | 是 | 是 | 各集群独立控制副本数量及其动态和定时扩缩容策略。 |
+    | 数据导入（Import） | 是 | 否 | 向主集群导入数据，导入的数据将同步至从集群。操作流程与普通集群相同，详见[导入数据](./import-data)。 |
+    | 数据迁移（Migration） | 是 | 否 | 仅主集群支持迁移。迁移到主集群的所有数据将自动复制到从集群。 |
+    | 备份（Backup） | 是 | 否 | 备份仅在当前主集群上执行。备份策略在切换后自动迁移至新主集群。 |
+    | 恢复（Restore） | 是 | 否 | 仅支持恢复到主集群，操作流程详见[恢复备份](./restore-from-backup-files)。 |
+    | 挂起/恢复运行（Suspend / Resume） | 否 | 否 | 所有主集群和从集群均不可挂起。 |
+    | 优雅切换（Switchover） | 是 | — | 仅在所有主集群和从集群均处于 RUNNING 状态时才能触发。 |
+    | 强切（Failover） | 是 | — | 可随时触发。这是一项高风险的紧急操作。 |
+
+    </NextChannel>
 
 - **不支持的功能**
 
