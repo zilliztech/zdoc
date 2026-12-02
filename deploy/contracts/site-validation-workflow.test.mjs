@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {readFile, readdir} from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import yaml from 'js-yaml';
@@ -76,6 +79,83 @@ test('site validation never triggers pull_request runs for dev sync-bot PRs', as
   assert.deepEqual(parsed.on.pull_request.branches, ['master', 'feat/**', 'rest-upstream-refresh/**']);
   assert.ok(parsed.on.pull_request.branches.every(branch => branch !== 'dev' && !branch.startsWith('dev/')));
   assert.deepEqual(parsed.on.push.branches, ['dev', 'master']);
+});
+
+test('site validation skips dev-owned site builds for master-rooted dispatched and stacked PRs', async () => {
+  const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
+  const parsed = yaml.load(workflow);
+  const steps = parsed.jobs.classify.steps;
+  const fetchIndex = steps.findIndex(step => step.name === 'Fetch comparison base');
+  const scopeIndex = steps.findIndex(step => step.id === 'scope');
+  assert.ok(fetchIndex >= 0 && scopeIndex > fetchIndex, 'scope step must run after Fetch comparison base');
+  const scopeStep = steps[scopeIndex];
+  assert.equal(
+    scopeStep.env.BASE_SHA,
+    '${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}',
+  );
+  assert.equal(scopeStep.env.DISPATCH_SITE, '${{ inputs.site }}');
+
+  const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'site-validation-scope-'));
+  try {
+    const git = (...args) => execFileSync('git', args, {cwd: tmpDir, encoding: 'utf8'}).trim();
+    git('init', '-q');
+    git('config', 'user.email', 'test@example.invalid');
+    git('config', 'user.name', 'Test');
+
+    writeFileSync(path.join(tmpDir, 'README.md'), 'master base\n');
+    git('add', 'README.md');
+    git('commit', '-q', '-m', 'master base');
+    const masterBaseSha = git('rev-parse', 'HEAD');
+
+    // A PR branch that illegally adds the dev-owned manifest must still resolve
+    // skip_content=true from its master-rooted BASE_SHA so ownership_gate catches it.
+    mkdirSync(path.join(tmpDir, 'generated/en/manifests'), {recursive: true});
+    writeFileSync(path.join(tmpDir, 'generated/en/manifests/rest-derivation.json'), '{}\n');
+    git('add', 'generated/en/manifests/rest-derivation.json');
+    git('commit', '-q', '-m', 'dev-like commit with manifest');
+    const devBaseSha = git('rev-parse', 'HEAD');
+
+    const runScope = envOverrides => {
+      const outputFile = path.join(tmpDir, 'github-output');
+      writeFileSync(outputFile, '');
+      execFileSync('bash', ['-e', '-c', scopeStep.run], {
+        cwd: tmpDir,
+        env: {
+          ...process.env,
+          GITHUB_OUTPUT: outputFile,
+          GITHUB_EVENT_NAME: '',
+          GITHUB_REF: '',
+          GITHUB_BASE_REF: '',
+          BASE_SHA: '',
+          DISPATCH_SITE: '',
+          ...envOverrides,
+        },
+      });
+      return readFileSync(outputFile, 'utf8').trim();
+    };
+
+    assert.equal(runScope({GITHUB_EVENT_NAME: 'push', GITHUB_REF: 'refs/heads/master'}), 'skip_content=true');
+    assert.equal(runScope({GITHUB_EVENT_NAME: 'push', GITHUB_REF: 'refs/heads/dev'}), 'skip_content=false');
+    assert.equal(runScope({GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'master', BASE_SHA: masterBaseSha}), 'skip_content=true');
+    assert.equal(
+      runScope({GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'feat/parent', BASE_SHA: masterBaseSha}),
+      'skip_content=true',
+    );
+    assert.equal(
+      runScope({GITHUB_EVENT_NAME: 'workflow_dispatch', DISPATCH_SITE: 'auto', BASE_SHA: masterBaseSha}),
+      'skip_content=true',
+    );
+    assert.equal(
+      runScope({GITHUB_EVENT_NAME: 'workflow_dispatch', DISPATCH_SITE: 'auto', BASE_SHA: devBaseSha}),
+      'skip_content=false',
+    );
+    assert.equal(
+      runScope({GITHUB_EVENT_NAME: 'workflow_dispatch', DISPATCH_SITE: 'all', BASE_SHA: masterBaseSha}),
+      'skip_content=false',
+    );
+  } finally {
+    rmSync(tmpDir, {recursive: true, force: true});
+  }
 });
 
 test('site validation runs isolated named builds and a stable aggregate gate', async () => {

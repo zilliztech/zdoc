@@ -166,6 +166,11 @@ function selectStartupFailures({runs, jobCountByRunId, now = Date.now(), maxAgeM
 // itself and skip every content job); shared-docs-validate additionally
 // pins GITHUB_SHA == source_sha for dispatch runs.
 function coverageDispatchPlan(pull, workflow) {
+  if (typeof pull?.headRefName !== 'string' || pull.headRefName.length === 0
+    || !EXACT_SHA_PATTERN.test(pull?.headSha ?? '')
+    || !EXACT_SHA_PATTERN.test(pull?.baseSha ?? '')) {
+    throw new Error(`Refusing to dispatch ${workflow} for pull #${pull?.number ?? '?'}: missing exact head/base identity`)
+  }
   if (workflow === 'shared-docs-validate.yml') {
     return {workflow, ref: pull.headRefName, inputs: {pr_number: String(pull.number), source_sha: pull.headSha, base_sha: pull.baseSha}}
   }
@@ -175,7 +180,14 @@ function coverageDispatchPlan(pull, workflow) {
 function selectUncoveredPulls({pulls, coverageByWorkflow}) {
   return pulls.flatMap(pull => COVERAGE_WORKFLOWS
     .filter(workflow => !coverageByWorkflow.get(workflow)?.has(pull.headSha))
-    .map(workflow => ({number: pull.number, headRefName: pull.headRefName, headSha: pull.headSha, workflow})))
+    .map(workflow => ({
+      number: pull.number,
+      headRefName: pull.headRefName,
+      headSha: pull.headSha,
+      baseSha: pull.baseSha,
+      baseRefName: pull.baseRefName,
+      workflow,
+    })))
 }
 
 async function runPullCoveragePass({adapter}) {

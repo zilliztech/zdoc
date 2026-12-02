@@ -54,16 +54,6 @@ jobs:
       - name: Resolve exact candidate SHA
         id: source
         run: echo "source_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - name: Determine whether content validation applies
-        id: scope
-        run: |
-          if [[ "$GITHUB_EVENT_NAME" == 'push' && "$GITHUB_REF" == 'refs/heads/master' ]]; then
-            echo 'skip_content=true' >> "$GITHUB_OUTPUT"
-          elif [[ "$GITHUB_EVENT_NAME" == 'pull_request' && "$GITHUB_BASE_REF" == 'master' ]]; then
-            echo 'skip_content=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'skip_content=false' >> "$GITHUB_OUTPUT"
-          fi
       - name: Fetch comparison base
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.site == 'auto' }}
         env:
@@ -74,6 +64,30 @@ jobs:
           if [[ ! "$BASE_SHA" =~ ^0{40}$ ]] && ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
             git fetch --no-tags --filter=blob:none --depth=1 origin -- "$BASE_SHA"
             git cat-file -e "$BASE_SHA^{commit}"
+          fi
+      - name: Determine whether content validation applies
+        id: scope
+        env:
+          BASE_SHA: ${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}
+          DISPATCH_SITE: ${{ inputs.site }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == 'push' && "$GITHUB_REF" == 'refs/heads/master' ]]; then
+            echo 'skip_content=true' >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_EVENT_NAME" == 'pull_request' && "$GITHUB_BASE_REF" == 'master' ]]; then
+            echo 'skip_content=true' >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_EVENT_NAME" == 'pull_request' || ( "$GITHUB_EVENT_NAME" == 'workflow_dispatch' && "$DISPATCH_SITE" == 'auto' ) ]]; then
+            check_sha="$BASE_SHA"
+            if [[ "$check_sha" =~ ^0{40}$ ]]; then
+              check_sha=HEAD
+            fi
+            if [[ -z "$(git ls-tree --name-only "$check_sha" -- generated/en/manifests/rest-derivation.json)" ]]; then
+              echo 'skip_content=true' >> "$GITHUB_OUTPUT"
+            else
+              echo 'skip_content=false' >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo 'skip_content=false' >> "$GITHUB_OUTPUT"
           fi
       - name: Set up Node.js
         uses: actions/setup-node@v5
