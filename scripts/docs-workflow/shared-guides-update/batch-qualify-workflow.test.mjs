@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {test} from 'node:test'
 import yaml from 'js-yaml'
-import {batchQualifyTimeoutMs, collectionCounts, collectionSummary, previewBatchFetch, summarizeCollection} from './batch-qualify-workflow.mjs'
+import {batchQualifyTimeoutMs, collectionCounts, collectionSummary, isProvenNonGuidesFetchJobs, previewBatchFetch, selectPreviewBatchFetch, summarizeCollection} from './batch-qualify-workflow.mjs'
 
 const run = {
   id: 101, repository: {id: 660446555}, head_repository: {id: 660446555}, workflow_id: 83360731,
@@ -28,6 +28,42 @@ test('preview considers the latest normal Fetch on master and holds on unsupport
   for (const workflow_runs of [undefined, [], [run, run]]) {
     assert.equal(previewBatchFetch({workflow_runs}).status, 'held')
   }
+})
+
+test('preview skips proven non-Guides Fetch runs and fails closed on Guides-affecting runs', () => {
+  const nonGuidesFailed = {...run, id: 102, event: 'workflow_dispatch', actor: {id: 100}, triggering_actor: {id: 100}, conclusion: 'failure'}
+  const nonGuidesSucceeded = {...run, id: 103, event: 'workflow_dispatch', actor: {id: 100}, triggering_actor: {id: 100}, conclusion: 'success'}
+  const guidesFailed = {...run, id: 104, event: 'workflow_dispatch', actor: {id: 100}, triggering_actor: {id: 100}, conclusion: 'failure'}
+  const job = (runId, name, conclusion = 'skipped', status = 'completed', attempt = 1) => ({id: Math.floor(Math.random() * 1e6) + 1, run_id: runId, run_attempt: attempt, name, status, conclusion})
+  assert.equal(isProvenNonGuidesFetchJobs([
+    job(102, 'prepare', 'success'),
+    job(102, 'produce_rust / produce', 'failure'),
+    job(102, 'produce_guides_sources', 'skipped'),
+    job(102, 'produce_guides', 'skipped'),
+    job(102, 'render_guides_tables / ${{ matrix.target_name }} / ${{ matrix.table_name }}', 'skipped'),
+  ], nonGuidesFailed), true)
+  // Running or non-skipped Guides jobs fail closed.
+  assert.equal(isProvenNonGuidesFetchJobs([
+    job(104, 'produce_guides_sources / fetch', 'success'),
+    job(104, 'produce_guides / assemble', 'failure'),
+  ], guidesFailed), false)
+  assert.equal(isProvenNonGuidesFetchJobs([
+    job(102, 'produce_guides_sources', 'skipped'),
+    job(102, 'produce_guides', '', 'in_progress'),
+  ], nonGuidesFailed), false)
+  assert.equal(isProvenNonGuidesFetchJobs([
+    job(102, 'produce_guides_sources', 'skipped'),
+    job(102, 'produce_guides', 'skipped'),
+  ], {...nonGuidesFailed, run_attempt: 2}), false)
+
+  assert.deepEqual(
+    selectPreviewBatchFetch({workflow_runs: [nonGuidesFailed, nonGuidesSucceeded, run]}, candidate => candidate.id === 102 || candidate.id === 103),
+    {status: 'check', runId: run.id, head: run.head_sha},
+  )
+  assert.deepEqual(
+    selectPreviewBatchFetch({workflow_runs: [nonGuidesFailed, guidesFailed, run]}, candidate => candidate.id === 102),
+    {status: 'held', reason: 'BATCH_FETCH_UNAVAILABLE'},
+  )
 })
 
 test('Fetch records the successful manual preparation step only for the exact production Guides dispatch', t => {

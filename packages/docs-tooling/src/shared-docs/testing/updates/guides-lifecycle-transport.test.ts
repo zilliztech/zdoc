@@ -54,7 +54,10 @@ it('reads only the exact latest normal Fetch selection over the stock transport 
   ]) await expect(transport(rejected)).rejects.toThrow('ENDPOINT_INVALID')
   const wrongRepository = createRemoteTransport({repositoryFullName: 'example/zdoc', token})
   await expect(wrongRepository({...request, path: path.replace('zilliztech', 'example')})).rejects.toThrow('ENDPOINT_INVALID')
-  expect(calls).toEqual([{origin: 'https://api.github.com', method: 'GET', resource: path, auth: 'Bearer ' + token}])
+  expect(calls).toEqual([
+    {origin: 'https://api.github.com', method: 'GET', resource: path, auth: 'Bearer ' + token},
+    {origin: 'https://api.github.com', method: 'GET', resource: '/' + repository + '/actions/runs/123/attempts/1/jobs?per_page=100&page=1', auth: 'Bearer ' + token},
+  ])
 })
 
 it('rechecks both repositories over the stock transport and holds an unknown or moved Milvus pin', async () => {
