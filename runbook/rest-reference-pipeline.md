@@ -310,6 +310,46 @@ path plus `pnpm test:rest-publication-contract` and
 `pnpm test:workflow-policy`, and check whitespace. Commit any regenerated
 inventory in the same commit as the fragment edit (atomic adoption).
 
+The ceremony adds three steps the workflow does not have. The preflight
+checks the LOCAL base ref against `git ls-remote origin` and fails with the
+fetch-and-merge instruction on either drift flavor — a stale ref
+(master-side tests get dragged into the union, producing failures unrelated
+to the branch) or a branch behind an already-fetched base (master landed
+commits after the branch was cut; the auto-computed delta would include
+master-side files; explicit-path runs skip this check)
+(`--allow-stale-base` is the reviewed escape hatch; a concurrent
+shared-docs grouped-gate run produces a warning, since overlapping runs
+flake). Fragment edits then run the integrated-spec generation smoke
+(`scripts/rest-upstream/smoke-integrated-spec.mjs`) — generation is the only
+check that fails on a missing `titles.json` mapping, and master PRs skip
+site builds — and print the informational fragment audit
+(`scripts/rest-upstream/fragment-audit-report.mjs`) covering misplaced
+example blocks, placeholder/opaque `data` descriptions, success envelopes
+that declare no `data`, and response examples whose payload shape
+contradicts the declared schema. The gating versions of the structural rules
+and the placeholder/opaque ratchet live in
+`packages/docs-tooling/src/reference/rest/conformance/fragment-lint.test.mjs`
+with its allowlist in
+`conformance/fragment-quality-baseline.json`: occurrences already on the
+baseline are tolerated debt on published pages, any new occurrence fails,
+and tightening the baseline inside a reviewed change is how cleanups land.
+
+Hand-authored adjudication work uses the promoted toolkit instead of a
+per-round scratch lib:
+
+```js
+const kit = require('scripts/rest-upstream/adjudication-lib.js')
+  .createAdjudicationKit({upstreamSpecPath: '/tmp/<pin>.json', fragmentsDir: '<worktree>/packages/docs-tooling/src/reference/rest/meta/openapi'})
+```
+
+`kit.placeOp(...)` mirrors an upstream op with the envelope conventions and
+`x-next-channel: include`; `kit.buildResponses(...)` nests response examples
+under the media type — the scratch lib this replaces once wrote them beside
+it across 36 operations of the 12-01 refresh, which is why the lint now
+hard-fails that placement. When master moves under the branch, merge it in
+(the selector union needs the fresh base); the stale-base preflight will
+tell you when.
+
 When master moves under a refresh branch, resolve the two derived-file
 conflicts as a union, never as a side: fragments auto-merge; the lifecycle
 bootstrap must become master's element set plus this branch's own element
