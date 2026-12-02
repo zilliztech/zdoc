@@ -67,7 +67,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. グローバルクラスターまたはターゲットクラスターに移動します。
 
-    - For the **global** **endpoint**: Go to the **Global** **Cluster** page.
+    - **グローバルエンドポイント**の場合: **Global** **Cluster** ページに移動します。
 
     - **パブリックエンドポイント**の場合: 特定のプライマリクラスターまたはセカンダリクラスターの **Cluster** **Details** ページに移動します。
 
@@ -108,12 +108,33 @@ SDK クライアントは、エンドポイント一覧、プライマリおよ�
 
 ### SDK バージョンを確認する\{#check-sdk-version}
 
+<NextChannel action="exclude">
+
 開始する前に、[SDK をインストール](./install-sdks)済みであること、および SDK が最小バージョン要件を満たしていることを確認してください。
 
 | SDK | 最小バージョン |
 | --- | --- |
 | Python | `2.6.9` |
 | Java | `2.6.14` |
+
+</NextChannel>
+
+<NextChannel action="include">
+
+グローバルクラスターに接続する前に、クラスターの Milvus バージョンと互換性のある SDK をインストールしてください。
+
+Milvus 3.0.x と互換性のあるグローバルクラスターでは、次の SDK バージョンが [SDK 互換性表](./install-sdks) に記載されています。
+
+| SDK | 対応バージョン |
+| --- | --- |
+| Python | `3.0.3` |
+| Node.js | `3.0.6` |
+| Java | `3.0.12` |
+| Go | `3.0.0` |
+| C++ | `3.0.4` |
+| Rust | `3.0.3` |
+
+</NextChannel>
 
 ### 接続ガイド\{#connection-guide}
 

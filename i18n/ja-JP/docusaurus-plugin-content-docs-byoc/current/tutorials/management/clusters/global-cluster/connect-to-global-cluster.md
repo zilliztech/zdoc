@@ -108,12 +108,33 @@ SDK クライアントは、エンドポイントの一覧、プライマリと�
 
 ### SDK のバージョンを確認する\{#check-sdk-version}
 
+<NextChannel action="exclude">
+
 作業を開始する前に、[SDK をインストール](./install-sdks)していること、および SDK が最小バージョン要件を満たしていることを確認してください。
 
 | SDK | 最小バージョン |
 | --- | --- |
 | Python | `2.6.9` |
 | Java | `2.6.14` |
+
+</NextChannel>
+
+<NextChannel action="include">
+
+グローバルクラスターに接続する前に、クラスターの Milvus バージョンと互換性のある SDK をインストールしてください。
+
+Milvus 3.0.x と互換性のあるグローバルクラスターでは、[SDK 互換性表](./install-sdks) に次の SDK バージョンが記載されています：
+
+| SDK | 互換バージョン |
+| --- | --- |
+| Python | `3.0.3` |
+| Node.js | `3.0.6` |
+| Java | `3.0.12` |
+| Go | `3.0.0` |
+| C++ | `3.0.4` |
+| Rust | `3.0.3` |
+
+</NextChannel>
 
 ### 接続ガイド\{#connection-guide}
 

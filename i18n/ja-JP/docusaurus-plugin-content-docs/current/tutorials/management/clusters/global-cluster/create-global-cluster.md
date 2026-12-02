@@ -40,11 +40,25 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 事前準備\{#before-you-start}
 
+<NextChannel action="exclude">
+
 - **Project Admin** であること。
 
 - 現在、この機能はすべての AWS リージョンと、Google Cloud の us-central1 および us-east4 リージョンで利用できます。Google Cloud リージョンでグローバルクラスターを作成する場合は、[お問い合わせ](http://support.zilliz.com) ください。
 
 - グローバルクラスターは Milvus 2.6.x とのみ互換性があります。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **Project Admin** であること。
+
+- 現在、この機能はすべての AWS リージョンと、Google Cloud の us-central1 および us-east4 リージョンで利用できます。Google Cloud リージョンでグローバルクラスターを作成する場合は、[お問い合わせ](http://support.zilliz.com) ください。
+
+- グローバルクラスターは Milvus 3.0.x と互換性があります。
+
+</NextChannel>
 
 ## グローバルクラスターの作成\{#create-a-global-cluster}
 
@@ -102,7 +116,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - **RESTful API を使用する場合**
 
-    The following example creates a global cluster with 1 primary cluster deployed in AWS us-west-2 and 1 secondary cluster deployed in AWS eu-west-1. For details about the API, see [Create Global Cluster](/reference/restful/create-global-cluster-v2).
+    次の例では、1 つのプライマリクラスターを AWS us-west-2 に、1 つのセカンダリクラスターを AWS eu-west-1 にデプロイしたグローバルクラスターを作成します。API の詳細については、[グローバルクラスターの作成](/reference/restful/create-global-cluster-v2) を参照してください。
 
     ```bash
     export API_KEY="YOUR_API_KEY"

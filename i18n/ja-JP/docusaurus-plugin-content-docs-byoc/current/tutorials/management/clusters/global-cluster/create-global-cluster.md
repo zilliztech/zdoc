@@ -40,11 +40,25 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 事前準備\{#before-you-start}
 
+<NextChannel action="exclude">
+
 - **Project Admin** であることを確認してください。
 
 - 現在、この機能はすべての AWS リージョンおよび Google Cloud の us-central1、us-east4 リージョンで利用できます。Google Cloud リージョンでグローバルクラスターを作成する場合は、[お問い合わせ](http://support.zilliz.com) ください。
 
 - グローバルクラスターは Milvus 2.6.x にのみ対応しています。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **Project Admin** であることを確認してください。
+
+- 現在、この機能はすべての AWS リージョンおよび Google Cloud の us-central1、us-east4 リージョンで利用できます。Google Cloud リージョンでグローバルクラスターを作成する場合は、[お問い合わせ](http://support.zilliz.com) ください。
+
+- グローバルクラスターは Milvus 3.0.x に対応しています。
+
+</NextChannel>
 
 ## グローバルクラスターの作成\{#create-a-global-cluster}
 
@@ -52,7 +66,7 @@ import Procedures from '@site/src/components/Procedures';
 
     <Procedures>
 
-    1. Turn on the switch next to **Global Cluster** in **Cluster Settings**.
+    1. **Cluster Settings** で **Global Cluster** の横にあるスイッチをオンにします。
 
     1. グローバルクラスターの名前を入力します。
 
@@ -96,7 +110,7 @@ import Procedures from '@site/src/components/Procedures';
 
     1. プライマリクラスターとセカンダリクラスターの両方のプロビジョニングが完了すると、クラスターは **RUNNING** ステータスで表示され、データレプリケーションをサポートします。
 
-    You can monitor the data synchronization status and lag on the **Global Topology** tab of the **Global Cluster** page.
+    データ同期のステータスと遅延は、**Global Cluster** ページの **Global Topology** タブで監視できます。
 
     ![CLpZwH1e3hd3F1bIXisc6u7GnDg](https://zdoc-images.s3.us-west-2.amazonaws.com/CLpZwH1e3hd3F1bIXisc6u7GnDg.png)
 

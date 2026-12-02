@@ -37,7 +37,9 @@ Zilliz Cloud コンソールを使用して Lake-Search クラスターのアク
 
 1. **Lake-Search > クラスター** に移動し、確認するクラスターを選択します。
 
-1. 時間範囲を選択し、クラスターアクティビティのチャートとサマリーを確認します。
+1. **Activity** タブに切り替えます。
+
+1. 時間範囲を選択し、クラスターアクティビティの概要を確認します。
 
 </Procedures>
 
@@ -52,6 +54,14 @@ Zilliz Cloud コンソールを使用して Lake-Search クラスターのアク
 ![N9qmwYpQFhuBhkbAT8Kc2HHDnmc](https://zdoc-images.s3.us-west-2.amazonaws.com/N9qmwYpQFhuBhkbAT8Kc2HHDnmc.png)
 
 <Procedures>
+
+1. Zilliz Cloud コンソールで、Lake-Search を含むプロジェクトを開きます。
+
+1. **Lake-Search > クラスター** に移動し、確認するクラスターを選択します。
+
+1. **Activity** タブに切り替えます。
+
+1. **Requests** リストを開きます。
 
 1. クラスターのリクエスト履歴で、時間範囲を選択します。時間フィルターはリクエストの開始時刻に適用されます。
 
@@ -89,7 +99,13 @@ Zilliz Cloud コンソールを使用して Lake-Search クラスターのアク
 
 <Procedures>
 
-1. クラスターの実行リストを開き、時間範囲を選択します。
+1. Zilliz Cloud コンソールで、Lake-Search を含むプロジェクトを開きます。
+
+1. **Lake-Search > クラスター** に移動し、確認するクラスターを選択します。
+
+1. **Activity** タブに切り替えます。
+
+1. **Runs** リストを開きます。
 
 1. 実行を選択して、その詳細と関連するリクエストを調査します。利用可能な場合は、リクエストに関連する実行を追跡することもできます。
 

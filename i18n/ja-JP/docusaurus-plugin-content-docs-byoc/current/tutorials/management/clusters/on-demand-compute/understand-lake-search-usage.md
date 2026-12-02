@@ -39,15 +39,17 @@ Lake-Search には、2 種類のコンピュート使用量があります。
 
 ## 使用量の詳細をダウンロードする\{#download-usage-details}
 
-![K0AXwjpuNhNvUQbnym4cDCFMnZb](https://zdoc-images.s3.us-west-2.amazonaws.com/K0AXwjpuNhNvUQbnym4cDCFMnZb.png)
-
 <Procedures>
 
 1. Zilliz Cloud コンソールで、使用量を確認する請求書を開きます。
 
-1. Lake-Search の使用量の詳細をダウンロードするオプションを選択します。
+1. Compute Cost セクションで、**Download Usage Details** をクリックします。
 
-1. **Query CU** または **Indexing CU** を選択し、CSV ファイルをダウンロードします。
+    ![JQGVbK7ggoQaDKxraIpcMhyBnph](https://zdoc-images.s3.us-west-2.amazonaws.com/jqgvbk7ggoqadkxraipcmhybnph.png "JQGVbK7ggoQaDKxraIpcMhyBnph")
+
+1. Query CU または Indexing CU を選択します。
+
+    ![Hry1bsQTEoEmkBxPtWAcD04knag](https://zdoc-images.s3.us-west-2.amazonaws.com/hry1bsqteoemkbxptwacd04knag.png "Hry1bsQTEoEmkBxPtWAcD04knag")
 
 </Procedures>
 
