@@ -86,7 +86,7 @@ let request = QueryRequest::builder()
 
 - `order_by_fields: Vec<OrderByField>`
 
-    Scalar fields used to order the query results. See OrderByField.
+    Scalar fields used to order the query results. See [OrderByField](./Vector-OrderByField).
 
 - `extra_params: HashMap<String, String>`
 

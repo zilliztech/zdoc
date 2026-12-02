@@ -269,40 +269,47 @@ module.exports = [
         "key": "doc:api/rust/rust/Collections/collections-truncatecollection"
       },
       {
-        "type": "doc",
-        "id": "api/rust/rust/Collections/Function-BoostRerank",
-        "label": "BoostRerank",
-        "key": "doc:api/rust/rust/Collections/function-boostrerank"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Collections/Function-DecayRerank",
-        "label": "DecayRerank",
-        "key": "doc:api/rust/rust/Collections/function-decayrerank"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Collections/Function-Function",
+        "type": "category",
         "label": "Function",
-        "key": "doc:api/rust/rust/Collections/function-function"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Collections/Function-ModelRerank",
-        "label": "ModelRerank",
-        "key": "doc:api/rust/rust/Collections/function-modelrerank"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Collections/Function-RRFRerank",
-        "label": "RRFRerank",
-        "key": "doc:api/rust/rust/Collections/function-rrfrerank"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Collections/Function-WeightedRerank",
-        "label": "WeightedRerank",
-        "key": "doc:api/rust/rust/Collections/function-weightedrerank"
+        "key": "category:api/rust/rust/Collections/function",
+        "items": [
+          {
+            "type": "doc",
+            "id": "api/rust/rust/Collections/Function/Function-BoostRerank",
+            "label": "BoostRerank",
+            "key": "doc:api/rust/rust/Collections/Function/function-boostrerank"
+          },
+          {
+            "type": "doc",
+            "id": "api/rust/rust/Collections/Function/Function-DecayRerank",
+            "label": "DecayRerank",
+            "key": "doc:api/rust/rust/Collections/Function/function-decayrerank"
+          },
+          {
+            "type": "doc",
+            "id": "api/rust/rust/Collections/Function/Function-Function",
+            "label": "Function",
+            "key": "doc:api/rust/rust/Collections/Function/function-function"
+          },
+          {
+            "type": "doc",
+            "id": "api/rust/rust/Collections/Function/Function-ModelRerank",
+            "label": "ModelRerank",
+            "key": "doc:api/rust/rust/Collections/Function/function-modelrerank"
+          },
+          {
+            "type": "doc",
+            "id": "api/rust/rust/Collections/Function/Function-RRFRerank",
+            "label": "RRFRerank",
+            "key": "doc:api/rust/rust/Collections/Function/function-rrfrerank"
+          },
+          {
+            "type": "doc",
+            "id": "api/rust/rust/Collections/Function/Function-WeightedRerank",
+            "label": "WeightedRerank",
+            "key": "doc:api/rust/rust/Collections/Function/function-weightedrerank"
+          }
+        ]
       }
     ]
   },
@@ -661,6 +668,12 @@ module.exports = [
         "id": "api/rust/rust/Vector/Vector-insert",
         "label": "insert()",
         "key": "doc:api/rust/rust/Vector/vector-insert"
+      },
+      {
+        "type": "doc",
+        "id": "api/rust/rust/Vector/Vector-OrderByField",
+        "label": "OrderByField",
+        "key": "doc:api/rust/rust/Vector/vector-orderbyfield"
       },
       {
         "type": "doc",

@@ -12,7 +12,7 @@
       "next": "34d584f8f9779ec2e1a5eebffe326fb492aa8cb6"
     },
     "tools": {
-      "zdoc": "8dab1c3e295b2a2a92df5b29d31004ed4e4144f9"
+      "zdoc": "a28ffc721f8395a86e98de7c4524ad5dfa7fbe65"
     },
     "config": {
       "files": [
@@ -22,7 +22,7 @@
         },
         {
           "path": "manual.yaml",
-          "sha256": "9eb12eb549d0701333ad5bc842b0a3941d07239f6ca78525672197e1759724cd"
+          "sha256": "22db50bd421602c4e07c18132d4a88b1942567e706cda302c5502e6f76dd89e3"
         },
         {
           "path": "product-names.yaml",
@@ -423,7 +423,7 @@
       },
       "channel": "current",
       "output": {
-        "path": "rust/Collections/Function-BoostRerank.md",
+        "path": "rust/Collections/Function/Function-BoostRerank.md",
         "sha256": "b5c8a3ddd88d08c5187f7c72457c5f73f545d043f122668413f87a4eba167444"
       }
     },
@@ -436,7 +436,7 @@
       },
       "channel": "current",
       "output": {
-        "path": "rust/Collections/Function-DecayRerank.md",
+        "path": "rust/Collections/Function/Function-DecayRerank.md",
         "sha256": "af3b23293c199e06eabbe487f02099416b2886650830c9c99e4322b5bc411238"
       }
     },
@@ -449,7 +449,7 @@
       },
       "channel": "current",
       "output": {
-        "path": "rust/Collections/Function-Function.md",
+        "path": "rust/Collections/Function/Function-Function.md",
         "sha256": "ab5e11a63e2a2aafa87bb909e09ca6184dec61fdecbfbdb79494fc0c6c78b080"
       }
     },
@@ -462,7 +462,7 @@
       },
       "channel": "current",
       "output": {
-        "path": "rust/Collections/Function-ModelRerank.md",
+        "path": "rust/Collections/Function/Function-ModelRerank.md",
         "sha256": "31c7a7edd50981cde7f81fd97793083312ef6a158548b6b00f42ebb85bba98af"
       }
     },
@@ -475,7 +475,7 @@
       },
       "channel": "current",
       "output": {
-        "path": "rust/Collections/Function-RRFRerank.md",
+        "path": "rust/Collections/Function/Function-RRFRerank.md",
         "sha256": "5afa2bff9b829a00b2602031bdd3c33d2e0b229797c527db0793059a5cd26a1e"
       }
     },
@@ -488,7 +488,7 @@
       },
       "channel": "current",
       "output": {
-        "path": "rust/Collections/Function-WeightedRerank.md",
+        "path": "rust/Collections/Function/Function-WeightedRerank.md",
         "sha256": "6021df7c8e37069bc9911d394ad17ff7aff789790623df99ab7a4c90fa2aac25"
       }
     },
@@ -1806,6 +1806,19 @@
       }
     },
     {
+      "logical": "Vector/OrderByField.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-rust/v3.0.x/Vector/OrderByField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "rust/Vector/Vector-OrderByField.md",
+        "sha256": "2b5ca77f4f47742a1e8e6b36ed7dc4666edc950194be2250e3d5c34b8a9198b0"
+      }
+    },
+    {
       "logical": "Vector/ResultRowIter.md",
       "source": {
         "kind": "upstream",
@@ -1893,7 +1906,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-query.md",
-        "sha256": "e931b94f1ddc346a9415e2874d07dc903d6fabce54d3dc51c4a17086d500c055"
+        "sha256": "aeef63520fde49c9c485e783f69a80734d4685af7ecd37ae44c29546a0ea1818"
       }
     },
     {
@@ -1932,7 +1945,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-search.md",
-        "sha256": "307657b3280e4f1d9b68c6336630cd85ce29a19437ff703611d5991ed2d7cbbd"
+        "sha256": "d4fdad08e4e8b02476c9be489db60850aff1f74d38fe5b71208509e72916970e"
       }
     },
     {
@@ -2216,27 +2229,27 @@
       "sha256": "03e1a124bf4767dd927f4cde655c5b18202a3e8487d48750f9a35d22e6d44381"
     },
     {
-      "path": "rust/Collections/Function-BoostRerank.md",
+      "path": "rust/Collections/Function/Function-BoostRerank.md",
       "sha256": "b5c8a3ddd88d08c5187f7c72457c5f73f545d043f122668413f87a4eba167444"
     },
     {
-      "path": "rust/Collections/Function-DecayRerank.md",
+      "path": "rust/Collections/Function/Function-DecayRerank.md",
       "sha256": "af3b23293c199e06eabbe487f02099416b2886650830c9c99e4322b5bc411238"
     },
     {
-      "path": "rust/Collections/Function-Function.md",
+      "path": "rust/Collections/Function/Function-Function.md",
       "sha256": "ab5e11a63e2a2aafa87bb909e09ca6184dec61fdecbfbdb79494fc0c6c78b080"
     },
     {
-      "path": "rust/Collections/Function-ModelRerank.md",
+      "path": "rust/Collections/Function/Function-ModelRerank.md",
       "sha256": "31c7a7edd50981cde7f81fd97793083312ef6a158548b6b00f42ebb85bba98af"
     },
     {
-      "path": "rust/Collections/Function-RRFRerank.md",
+      "path": "rust/Collections/Function/Function-RRFRerank.md",
       "sha256": "5afa2bff9b829a00b2602031bdd3c33d2e0b229797c527db0793059a5cd26a1e"
     },
     {
-      "path": "rust/Collections/Function-WeightedRerank.md",
+      "path": "rust/Collections/Function/Function-WeightedRerank.md",
       "sha256": "6021df7c8e37069bc9911d394ad17ff7aff789790623df99ab7a4c90fa2aac25"
     },
     {
@@ -2512,6 +2525,10 @@
       "sha256": "7508362f87c692bd39c421ed8220f2fcc2fe1289b87cf19e4e15aed90dcd654b"
     },
     {
+      "path": "rust/Vector/Vector-OrderByField.md",
+      "sha256": "2b5ca77f4f47742a1e8e6b36ed7dc4666edc950194be2250e3d5c34b8a9198b0"
+    },
+    {
       "path": "rust/Vector/Vector-ResultRowIter.md",
       "sha256": "f8c40e6b3f8c2f4bd563e688184cc71b2e5099fc02cc43ba70db50709b6961c7"
     },
@@ -2537,7 +2554,7 @@
     },
     {
       "path": "rust/Vector/Vector-query.md",
-      "sha256": "e931b94f1ddc346a9415e2874d07dc903d6fabce54d3dc51c4a17086d500c055"
+      "sha256": "aeef63520fde49c9c485e783f69a80734d4685af7ecd37ae44c29546a0ea1818"
     },
     {
       "path": "rust/Vector/Vector-query_iterator.md",
@@ -2549,7 +2566,7 @@
     },
     {
       "path": "rust/Vector/Vector-search.md",
-      "sha256": "307657b3280e4f1d9b68c6336630cd85ce29a19437ff703611d5991ed2d7cbbd"
+      "sha256": "d4fdad08e4e8b02476c9be489db60850aff1f74d38fe5b71208509e72916970e"
     },
     {
       "path": "rust/Vector/Vector-search_iterator.md",

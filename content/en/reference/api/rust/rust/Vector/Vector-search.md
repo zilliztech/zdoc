@@ -114,7 +114,7 @@ let request = SearchRequest::builder()
 
 - `order_by_fields: Vec<OrderByField>`
 
-    Scalar fields used to order the search results. See OrderByField.
+    Scalar fields used to order the search results. See [OrderByField](./Vector-OrderByField).
 
 - `extra_params: HashMap<String, String>`
 
