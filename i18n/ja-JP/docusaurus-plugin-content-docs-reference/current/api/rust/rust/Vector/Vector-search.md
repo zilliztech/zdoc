@@ -114,7 +114,7 @@ let request = SearchRequest::builder()
 
 - `order_by_fields: Vec<OrderByField>`
 
-    検索結果の順序付けに使用するスカラーフィールドです。詳細は OrderByField を参照してください。
+    検索結果を並べ替えるために使用するスカラーフィールドです。詳細は [OrderByField](./Vector-OrderByField) を参照してください。
 
 - `extra_params: HashMap<String, String>`
 

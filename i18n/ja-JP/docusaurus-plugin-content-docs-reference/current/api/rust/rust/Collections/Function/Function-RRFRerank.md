@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "複数のサブ検索の結果を統合するために hybrid_search で使用される Reciprocal-rank-fusion（RRF）リランキング構成です。Function にデリファレンスされるため、すべての `Function` メンバーを利用できます。 | Rust"
+description: "複数のサブ検索の結果を統合するために hybrid_search で使用される Reciprocal-rank-fusion（RRF）リランキング設定です。Function に deref するため、すべての `Function` メンバーを使用できます。 | Rust"
 type: origin
 token: shared-Function-RRFRerank
 displayed_sidebar: rustSidebar
@@ -16,7 +16,7 @@ displayed_sidebar: rustSidebar
 
 # RRFRerank
 
-複数のサブ検索の結果を統合するために [hybrid_search](./Vector-hybrid_search) で使用される Reciprocal-rank-fusion（RRF）リランキング構成です。[Function](./Function-Function) にデリファレンスされるため、すべての `Function` メンバーを利用できます。
+複数のサブ検索の結果を統合するために [hybrid_search](./Vector-hybrid_search) で使用される Reciprocal-rank-fusion（RRF）リランキング設定です。[Function](./Function-Function) に deref するため、すべての `Function` メンバーを使用できます。
 
 ```rust
 pub struct RRFRerank

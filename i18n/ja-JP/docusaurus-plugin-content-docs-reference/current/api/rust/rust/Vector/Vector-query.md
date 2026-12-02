@@ -86,7 +86,7 @@ let request = QueryRequest::builder()
 
 - `order_by_fields: Vec<OrderByField>`
 
-    クエリ結果の並べ替えに使用するスカラーフィールドです。詳細は、OrderByField を参照してください。
+    クエリ結果を並べ替えるために使用するスカラーフィールドです。詳細は、[OrderByField](./Vector-OrderByField) を参照してください。
 
 - `extra_params: HashMap<String, String>`
 

@@ -10065,35 +10065,35 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-truncate_collection.md",
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
-    "content/en/reference/api/rust/rust/Collections/Function-BoostRerank.md": {
+    "content/en/reference/api/rust/rust/Collections/Function/Function-BoostRerank.md": {
       "sourceHash": "b5c8a3ddd88d08c5187f7c72457c5f73f545d043f122668413f87a4eba167444",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function-BoostRerank.md",
-      "translatedAt": "2026-12-02T10:18:56.623Z"
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function/Function-BoostRerank.md",
+      "translatedAt": "2026-12-02T16:53:01.023Z"
     },
-    "content/en/reference/api/rust/rust/Collections/Function-DecayRerank.md": {
+    "content/en/reference/api/rust/rust/Collections/Function/Function-DecayRerank.md": {
       "sourceHash": "af3b23293c199e06eabbe487f02099416b2886650830c9c99e4322b5bc411238",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function-DecayRerank.md",
-      "translatedAt": "2026-12-02T10:18:56.623Z"
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function/Function-DecayRerank.md",
+      "translatedAt": "2026-12-02T16:53:01.023Z"
     },
-    "content/en/reference/api/rust/rust/Collections/Function-Function.md": {
+    "content/en/reference/api/rust/rust/Collections/Function/Function-Function.md": {
       "sourceHash": "ab5e11a63e2a2aafa87bb909e09ca6184dec61fdecbfbdb79494fc0c6c78b080",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function-Function.md",
-      "translatedAt": "2026-12-02T10:18:56.623Z"
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function/Function-Function.md",
+      "translatedAt": "2026-12-02T16:53:01.023Z"
     },
-    "content/en/reference/api/rust/rust/Collections/Function-ModelRerank.md": {
+    "content/en/reference/api/rust/rust/Collections/Function/Function-ModelRerank.md": {
       "sourceHash": "31c7a7edd50981cde7f81fd97793083312ef6a158548b6b00f42ebb85bba98af",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function-ModelRerank.md",
-      "translatedAt": "2026-12-02T10:18:56.623Z"
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function/Function-ModelRerank.md",
+      "translatedAt": "2026-12-02T16:53:01.023Z"
     },
-    "content/en/reference/api/rust/rust/Collections/Function-RRFRerank.md": {
+    "content/en/reference/api/rust/rust/Collections/Function/Function-RRFRerank.md": {
       "sourceHash": "5afa2bff9b829a00b2602031bdd3c33d2e0b229797c527db0793059a5cd26a1e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function-RRFRerank.md",
-      "translatedAt": "2026-12-02T10:18:56.623Z"
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function/Function-RRFRerank.md",
+      "translatedAt": "2026-12-02T16:53:01.023Z"
     },
-    "content/en/reference/api/rust/rust/Collections/Function-WeightedRerank.md": {
+    "content/en/reference/api/rust/rust/Collections/Function/Function-WeightedRerank.md": {
       "sourceHash": "6021df7c8e37069bc9911d394ad17ff7aff789790623df99ab7a4c90fa2aac25",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function-WeightedRerank.md",
-      "translatedAt": "2026-12-02T10:18:56.623Z"
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function/Function-WeightedRerank.md",
+      "translatedAt": "2026-12-02T16:53:01.023Z"
     },
     "content/en/reference/api/rust/rust/DataImport/DataImport-BulkImport.md": {
       "sourceHash": "d102f28b273f115dba07c0be59899dc665e8a972e8ed41ba18a0c47c50b0cc5c",
@@ -10435,6 +10435,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-Ids.md",
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
+    "content/en/reference/api/rust/rust/Vector/Vector-OrderByField.md": {
+      "sourceHash": "2b5ca77f4f47742a1e8e6b36ed7dc4666edc950194be2250e3d5c34b8a9198b0",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-OrderByField.md",
+      "translatedAt": "2026-12-02T16:53:01.023Z"
+    },
     "content/en/reference/api/rust/rust/Vector/Vector-ResultRowIter.md": {
       "sourceHash": "f8c40e6b3f8c2f4bd563e688184cc71b2e5099fc02cc43ba70db50709b6961c7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-ResultRowIter.md",
@@ -10466,9 +10471,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-query.md": {
-      "sourceHash": "e931b94f1ddc346a9415e2874d07dc903d6fabce54d3dc51c4a17086d500c055",
+      "sourceHash": "aeef63520fde49c9c485e783f69a80734d4685af7ecd37ae44c29546a0ea1818",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-query.md",
-      "translatedAt": "2026-12-02T10:18:56.623Z"
+      "translatedAt": "2026-12-02T16:53:01.023Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-query_iterator.md": {
       "sourceHash": "32beaa1185378c2dbd1fa7ccd40df17ddfdf5c1277106c93560727fce405b851",
@@ -10481,9 +10486,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-search.md": {
-      "sourceHash": "307657b3280e4f1d9b68c6336630cd85ce29a19437ff703611d5991ed2d7cbbd",
+      "sourceHash": "d4fdad08e4e8b02476c9be489db60850aff1f74d38fe5b71208509e72916970e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-search.md",
-      "translatedAt": "2026-12-02T10:18:56.623Z"
+      "translatedAt": "2026-12-02T16:53:01.023Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-search_iterator.md": {
       "sourceHash": "00c39af34c0092ba92b844ee16138ea4f028097c35f3f1dce6751f08c7673c53",

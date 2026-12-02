@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "設定済みのモデルを基盤とするリランカーです。`ModelRerank::new()` で構築し、search の `rerank(...)` に渡す FunctionScore に追加します。Function にデリファレンスされるため、すべての `Function` メンバーを利用できます。 | Rust"
+description: "設定済みのモデルを基盤とするリランカーです。`ModelRerank::new()` で構築し、search の `rerank(...)` に渡す FunctionScore に追加します。Function にデリファレンスされるため、すべての `Function` メンバーを使用できます。 | Rust"
 type: origin
 token: shared-Function-ModelRerank
 displayed_sidebar: rustSidebar
@@ -16,15 +16,15 @@ displayed_sidebar: rustSidebar
 
 # ModelRerank
 
-設定済みのモデルを基盤とするリランカーです。`ModelRerank::new()` で構築し、[search](./Vector-search) の `rerank(...)` に渡す [FunctionScore](./Vector-FunctionScore) に追加します。これは [Function](./Function-Function) にデリファレンスされるため、すべての `Function` メンバーを利用できます。
+設定済みのモデルを基盤とするリランカーです。`ModelRerank::new()` で構築し、[search](./Vector-search) の `rerank(...)` に渡す [FunctionScore](./Vector-FunctionScore) に追加します。[Function](./Function-Function) にデリファレンスされるため、すべての `Function` メンバーを使用できます。
 
 ```rust
 pub struct ModelRerank
 ```
 
-**メソッド：**
+**メソッド:**
 
-- `new()` - SDK のデフォルト値で初期化された値を作成します。
+- `new()` - SDK のデフォルト値で初期化した値を作成します。
 - `name(value)` - 名前を設定し、更新された値を返します。
 - `provider(value)` - モデルプロバイダーを設定し、更新された値を返します。
 - `queries(value)` - クエリを設定し、更新された値を返します。

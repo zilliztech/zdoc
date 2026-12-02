@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "距離に基づくスコア減衰を適用するリランカーです。`DecayRerank::new()` で構築し、search の `rerank(...)` に渡す FunctionScore に追加します。Function にデリファレンスされるため、すべての `Function` メンバーを利用できます。 | Rust"
+description: "距離に基づくスコア減衰を適用するリランカーです。`DecayRerank::new()` で構築し、search の `rerank(...)` に渡す FunctionScore に追加します。Function にデリファレンスされるため、すべての `Function` メンバーを使用できます。 | Rust"
 type: origin
 token: shared-Function-DecayRerank
 displayed_sidebar: rustSidebar
@@ -16,7 +16,7 @@ displayed_sidebar: rustSidebar
 
 # DecayRerank
 
-距離に基づくスコア減衰を適用するリランカーです。`DecayRerank::new()` で構築し、[search](./Vector-search) の `rerank(...)` に渡す [FunctionScore](./Vector-FunctionScore) に追加します。[Function](./Function-Function) にデリファレンスされるため、すべての `Function` メンバーを利用できます。
+距離に基づくスコア減衰を適用するリランカーです。`DecayRerank::new()` で構築し、[search](./Vector-search) の `rerank(...)` に渡す [FunctionScore](./Vector-FunctionScore) に追加します。[Function](./Function-Function) にデリファレンスされるため、すべての `Function` メンバーを使用できます。
 
 ```rust
 pub struct DecayRerank
@@ -24,10 +24,10 @@ pub struct DecayRerank
 
 **メソッド:**
 
-- `new()` - SDK のデフォルト値で初期化された値を作成します。
+- `new()` - SDK のデフォルト値で初期化した値を作成します。
 - `name(value)` - 名前を設定し、更新された値を返します。
 - `decay_function(value)` - 減衰関数を設定し、更新された値を返します。
-- `origin(value)` - 原点を設定し、更新された値を返します。
+- `origin(value)` - 起点を設定し、更新された値を返します。
 - `offset(value)` - オフセットを設定し、更新された値を返します。
 - `scale(value)` - スケールを設定し、更新された値を返します。
 - `decay(value)` - 減衰係数を設定し、更新された値を返します。
