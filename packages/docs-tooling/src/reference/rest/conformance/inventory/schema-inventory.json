@@ -21,28 +21,28 @@
   "17-pipeline-operations.json": "e4786d64b14d",
   "18-cloud-meta-v2.json": "d8020e32b257",
   "19-extract-load-and-transform-v2.json": "22d968006116",
-  "20-volume-operations-v2.json": "aa8abdc4d781",
+  "20-volume-operations-v2.json": "02156c158083",
   "21-project-operations-v2.json": "ac3db53599f7",
-  "22-cluster-operations-v2.json": "3a8551fa2a43",
+  "22-cluster-operations-v2.json": "324b72bf3cc5",
   "23-cloud-migration-v2.json": "3b838a159f91",
   "24-backup-and-restore-v2.json": "23458b364f70",
   "25-metrics-and-alerts-v2.json": "8660bd661237",
   "26-cloud-job-v2.json": "ced1a80f1f94",
-  "27-invoices-v2.json": "72f16e0e01c7",
+  "27-invoices-v2.json": "8dbc21cbfaab",
   "28-usage-v2.json": "846526bc2445",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "9cba0ce6ed90",
   "31-storage-integration-v2.json": "19edbb071c9f",
-  "32-spark-job-v2.json": "2af891fe994f",
+  "32-spark-job-v2.json": "5c2574f4e596",
   "33-on-demand-cluster-operations-v2.json": "78389d95851a",
-  "34-cloud-access-control-operations-v2.json": "00cadb7fcbbe",
-  "35-cloud-api-key-operations-v2.json": "b87bdc9581ee",
+  "34-cloud-access-control-operations-v2.json": "2490c203d829",
+  "35-cloud-api-key-operations-v2.json": "1dbe402f3fb2",
   "36-private-endpoint-operations-v2.json": "3554af9b1a65",
   "37-file-resource-operations-v2.json": "e72da7299dd3",
   "38-snapshot-operations-v2.json": "645d719b4ab2",
-  "39-service-account-operations-v2.json": "593b904f3b02",
-  "40-model-integration-operations-v2.json": "57c17b0ab16d",
-  "41-cluster-version-selection-v2.json": "fc2fde5bdb46"
+  "39-service-account-operations-v2.json": "7b46b747a941",
+  "40-model-integration-operations-v2.json": "a4730487e542",
+  "41-cluster-version-selection-v2.json": "f7463b76fe18"
  },
  "operationCount": 275,
  "operations": [
@@ -29715,7 +29715,37 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "items": [
+         {
+          "name": "example.parquet",
+          "path": "samples/example.parquet",
+          "size": 1024,
+          "etag": "d41d8cd98f00b204e9800998ecf8427e",
+          "dir": false,
+          "lastUpdateMilli": 1800000000000
+         }
+        ],
+        "prefix": "samples/",
+        "truncated": false
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 63240,
+       "message": "The specified volume not exists, please check your request."
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -29819,7 +29849,28 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "volumeName": "my_volume",
+        "prefix": "samples/example.parquet",
+        "dir": false
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 63267,
+       "message": "Delete files is not supported for external volumes."
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -30027,7 +30078,43 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "Upload credentials",
+      "value": {
+       "code": 0,
+       "data": {
+        "endpoint": "https://storage.example.invalid",
+        "cloud": "aws",
+        "region": "us-west-2",
+        "bucketName": "example-bucket",
+        "volumeName": "incoming",
+        "volumePrefix": "volumes/incoming/",
+        "remotePath": "volumes/incoming/samples",
+        "uploadPath": "volumes/incoming/samples",
+        "credentials": {
+         "tmpAK": "example-access",
+         "tmpSK": "example-secret",
+         "sessionToken": "example-session",
+         "expireTime": {}
+        },
+        "condition": {
+         "maxContentLength": 1048576,
+         "maxFileNumber": 10
+        }
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "External volume",
+      "value": {
+       "code": 63273,
+       "message": "Upload is not supported for external volumes. External volumes are read-only."
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -30163,7 +30250,30 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "Download URL",
+      "value": {
+       "code": 0,
+       "data": {
+        "url": "https://storage.example.invalid/object?signed=example",
+        "expiresAt": 1800000600,
+        "contentLength": 1024,
+        "etag": "example-etag",
+        "lastUpdateMilli": 1800000000000
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "Object missing",
+      "value": {
+       "code": 404,
+       "message": "Request object not found"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -39120,7 +39230,24 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": "JVBERi0xLjQK"
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -45906,7 +46033,36 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "jobId": "job-03e1eefbd82dmo2oeb8pe2",
+        "applicationId": "spark-batch-sp-xxxxxxxxxxxxxxxx-0",
+        "entries": [
+         {
+          "timestamp": "1800000000000000000",
+          "pod": "spark-batch-sp-xxxxxxxxxxxxxxxx-driver",
+          "container": "spark-kubernetes-driver",
+          "line": "INFO SparkContext: Running Spark"
+         }
+        ],
+        "truncated": false
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -46211,7 +46367,85 @@
          "in": "body",
          "type": "object",
          "required": [],
-         "fields": []
+         "fields": [
+          {
+           "name": "jobId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projectId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "type",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "PENDING",
+            "PREPARING",
+            "RUNNING",
+            "SUCCEEDED",
+            "FAILED",
+            "TIMEOUT",
+            "CANCELED",
+            "CANCELLING"
+           ]
+          },
+          {
+           "name": "regionId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "clusterId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createdAt",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "startedAt",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "finishedAt",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "durationSeconds",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int64"
+          }
+         ]
         }
        ],
        "required": []
@@ -46550,7 +46784,27 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "jobId": "job-03e1eefbd82dmo2oeb8pe2",
+        "status": "PENDING"
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -50179,7 +50433,27 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "orgRoles": [],
+        "projectRoles": []
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -50263,7 +50537,24 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": true
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -50347,7 +50638,24 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": true
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -50513,7 +50821,28 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
+        "apiKey": "secret-value",
+        "name": "ci-key"
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -50719,7 +51048,28 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
+        "name": "ci-key",
+        "orgRole": "Member"
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -51011,7 +51361,28 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
+        "name": "ci-key-v2",
+        "orgRole": "Member"
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -51217,7 +51588,27 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
+        "name": "ci-key"
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -53202,7 +53593,38 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "serviceAccountId": "sa-xxxx",
+        "orgRoles": [],
+        "projectAssignments": [
+         {
+          "projectId": "proj-a",
+          "projectRoles": [
+           {
+            "roleId": "r-reader",
+            "roleName": "Project Reader"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -53460,7 +53882,47 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "count": 1,
+        "currentPage": 1,
+        "pageSize": 10,
+        "serviceAccounts": [
+         {
+          "serviceAccountId": "sa-xxxx",
+          "name": "ingestion-service",
+          "description": "Production ingestion",
+          "status": "active",
+          "projectScope": null,
+          "createdBy": "key-xxxx",
+          "creatorName": "automation-key",
+          "createTime": {},
+          "orgRoles": [],
+          "projectAssignments": [
+           {
+            "projectId": "proj-a",
+            "projectRoles": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -53706,7 +54168,40 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "serviceAccountId": "sa-xxxx",
+        "name": "ingestion-service",
+        "description": "Production ingestion",
+        "status": "active",
+        "projectScope": null,
+        "createdBy": "key-xxxx",
+        "creatorName": "automation-key",
+        "createTime": {},
+        "orgRoles": [],
+        "projectAssignments": [
+         {
+          "projectId": "proj-a",
+          "projectRoles": []
+         }
+        ]
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -53841,7 +54336,28 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "serviceAccountId": "sa-xxxx",
+        "projectId": "proj-a",
+        "projectRoles": []
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -53919,7 +54435,24 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": true
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -54056,7 +54589,28 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "serviceAccountId": "sa-xxxx",
+        "projectId": "proj-a",
+        "projectRoles": []
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -54237,7 +54791,40 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "count": 1,
+        "currentPage": 1,
+        "pageSize": 10,
+        "apiKeys": [
+         {
+          "apiKeyId": "key-yyyy",
+          "serviceAccountId": "sa-xxxx",
+          "name": "ingestion-key",
+          "description": "Production ingestion",
+          "expireTime": {},
+          "createdBy": "key-xxxx",
+          "creatorName": "automation-key",
+          "createTime": {}
+         }
+        ]
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -54405,7 +54992,36 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "apiKey": {
+         "apiKeyId": "key-yyyy",
+         "serviceAccountId": "sa-xxxx",
+         "name": "ingestion-key",
+         "description": "Production ingestion",
+         "expireTime": {},
+         "createdBy": "key-xxxx",
+         "creatorName": "automation-key",
+         "createTime": {}
+        },
+        "secret": "<SAVE_API_KEY_SECRET>"
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -54631,7 +55247,45 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "serviceAccountId": "sa-xxxx",
+        "name": "ingestion-service",
+        "description": "Production ingestion",
+        "status": "active",
+        "projectScope": "proj-a",
+        "createdBy": "key-xxxx",
+        "creatorName": "automation-key",
+        "createTime": {},
+        "orgRoles": [],
+        "projectAssignments": [
+         {
+          "projectId": "proj-a",
+          "projectRoles": [
+           {
+            "roleId": "r-reader",
+            "roleName": "Project Reader"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -54826,7 +55480,40 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "serviceAccountId": "sa-xxxx",
+        "name": "ingestion-service",
+        "description": "Production ingestion",
+        "status": "active",
+        "projectScope": null,
+        "createdBy": "key-xxxx",
+        "creatorName": "automation-key",
+        "createTime": {},
+        "orgRoles": [],
+        "projectAssignments": [
+         {
+          "projectId": "proj-a",
+          "projectRoles": []
+         }
+        ]
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -54898,7 +55585,24 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": true
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -55123,7 +55827,40 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "serviceAccountId": "sa-xxxx",
+        "name": "ingestion-service",
+        "description": "Updated description",
+        "status": "active",
+        "projectScope": null,
+        "createdBy": "key-xxxx",
+        "creatorName": "automation-key",
+        "createTime": {},
+        "orgRoles": [],
+        "projectAssignments": [
+         {
+          "projectId": "proj-a",
+          "projectRoles": []
+         }
+        ]
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -55253,7 +55990,33 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "apiKeyId": "key-yyyy",
+        "serviceAccountId": "sa-xxxx",
+        "name": "ingestion-key",
+        "description": "Updated description",
+        "expireTime": {},
+        "createdBy": "key-xxxx",
+        "creatorName": "automation-key",
+        "createTime": {}
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -55331,7 +56094,24 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": true
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -55481,7 +56261,33 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "apiKeyId": "key-yyyy",
+        "serviceAccountId": "sa-xxxx",
+        "name": "ingestion-key",
+        "description": "Updated description",
+        "expireTime": {},
+        "createdBy": "key-xxxx",
+        "creatorName": "automation-key",
+        "createTime": {}
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -55635,7 +56441,34 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+        "name": "openai-prod",
+        "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+        "provider": "openai",
+        "status": "ACTIVE",
+        "createTime": {},
+        "config": {
+         "apiKey": "*****"
+        }
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -55829,7 +56662,35 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+        "name": "openai-prod-v2",
+        "description": "Rotated OpenAI key",
+        "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+        "provider": "openai",
+        "status": "ACTIVE",
+        "createTime": {},
+        "config": {
+         "apiKey": "*****"
+        }
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -55915,7 +56776,27 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+        "name": "openai-prod"
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -56120,7 +57001,41 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "modelIntegrations": [
+         {
+          "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+          "name": "openai-prod",
+          "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+          "provider": "openai",
+          "status": "ACTIVE",
+          "createTime": {},
+          "config": {
+           "apiKey": "*****"
+          }
+         }
+        ],
+        "count": 1,
+        "currentPage": 1,
+        "pageSize": 10
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -56339,7 +57254,35 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+        "name": "openai-prod",
+        "description": "OpenAI embedding key",
+        "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+        "provider": "openai",
+        "status": "ACTIVE",
+        "createTime": {},
+        "config": {
+         "apiKey": "*****"
+        }
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -56471,7 +57414,26 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "validated": true
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
@@ -56520,9 +57482,49 @@
         {
          "name": "data",
          "in": "body",
-         "type": "object",
-         "required": [],
-         "fields": []
+         "type": "array",
+         "required": false,
+         "items": {
+          "type": "object",
+          "fields": [
+           {
+            "name": "regionId",
+            "in": "body",
+            "type": "string",
+            "required": false
+           },
+           {
+            "name": "versions",
+            "in": "body",
+            "type": "array",
+            "required": false,
+            "items": {
+             "type": "object",
+             "fields": [
+              {
+               "name": "milvusVersion",
+               "in": "body",
+               "type": "string",
+               "required": false
+              },
+              {
+               "name": "channel",
+               "in": "body",
+               "type": "string",
+               "required": false,
+               "enum": [
+                "GA",
+                "PUBLIC_PREVIEW",
+                "ORIGIN"
+               ]
+              }
+             ],
+             "required": []
+            }
+           }
+          ],
+          "required": []
+         }
         }
        ],
        "required": []
@@ -56550,7 +57552,52 @@
       }
      ]
     },
-    "examples": null
+    "examples": [
+     {
+      "key": "1",
+      "summary": "New cluster in the requested region",
+      "value": {
+       "code": 0,
+       "data": [
+        {
+         "regionId": "gcp-us-west1",
+         "versions": [
+          {
+           "milvusVersion": "2.6.x",
+           "channel": "GA"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "key": "2",
+      "summary": "Restore a backup in its source region",
+      "value": {
+       "code": 0,
+       "data": [
+        {
+         "regionId": "gcp-us-west1",
+         "versions": [
+          {
+           "milvusVersion": "2.6.x",
+           "channel": "GA"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "key": "3",
+      "summary": "Restore region filter differs from the backup source region",
+      "value": {
+       "code": 0,
+       "data": []
+      }
+     }
+    ]
    },
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   }

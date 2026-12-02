@@ -5250,7 +5250,7 @@
                         },
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "The labels of the cluster.",
                           "properties": {
                             "labels": {
                               "type": "object",
@@ -5266,6 +5266,14 @@
                                   "description": "キーと値のペアとしてクラスターに付与されたラベル。"
                                 }
                               }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "集群的标签。"
+                            },
+                            "ja-JP": {
+                              "description": "クラスターのラベル。"
                             }
                           }
                         }
@@ -5422,7 +5430,7 @@
                         },
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "The ID of the affected cluster and the prompt message.",
                           "properties": {
                             "clusterId": {
                               "type": "string",
@@ -5447,6 +5455,14 @@
                                   "description": "この操作に対して返されるプロンプトメッセージ。"
                                 }
                               }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "受影响集群的 ID 和提示消息。"
+                            },
+                            "ja-JP": {
+                              "description": "対象クラスターの ID とプロンプトメッセージ。"
                             }
                           }
                         }
@@ -5632,7 +5648,7 @@
                         },
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "The created cluster and the default database user credentials.",
                           "properties": {
                             "clusterId": {
                               "type": "string",
@@ -5681,6 +5697,14 @@
                                   "description": "新規クラスターのデフォルトデータベースユーザーのパスワード。"
                                 }
                               }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "创建的集群及默认数据库用户的凭据。"
+                            },
+                            "ja-JP": {
+                              "description": "作成されたクラスターとデフォルトデータベースユーザーの認証情報。"
                             }
                           }
                         }
@@ -5987,7 +6011,7 @@
                         },
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "The ID of the affected cluster and the prompt message.",
                           "properties": {
                             "clusterId": {
                               "type": "string",
@@ -6012,6 +6036,14 @@
                                   "description": "この操作に対して返されるプロンプトメッセージ。"
                                 }
                               }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "受影响集群的 ID 和提示消息。"
+                            },
+                            "ja-JP": {
+                              "description": "対象クラスターの ID とプロンプトメッセージ。"
                             }
                           }
                         }
@@ -6256,7 +6288,7 @@
                         },
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "The ID of the affected cluster and the prompt message.",
                           "properties": {
                             "clusterId": {
                               "type": "string",
@@ -6281,6 +6313,14 @@
                                   "description": "この操作に対して返されるプロンプトメッセージ。"
                                 }
                               }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "受影响集群的 ID 和提示消息。"
+                            },
+                            "ja-JP": {
+                              "description": "対象クラスターの ID とプロンプトメッセージ。"
                             }
                           }
                         }

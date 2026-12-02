@@ -1067,10 +1067,13 @@
                         },
                         "data": {
                           "type": "string",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "The Base64-encoded content of the invoice PDF.",
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "发票 PDF 的 Base64 编码内容。"
+                            },
+                            "ja-JP": {
+                              "description": "請求書 PDF の Base64 エンコードコンテンツ。"
                             }
                           }
                         }
@@ -1120,24 +1123,24 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": "JVBERi0xLjQK"
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": "JVBERi0xLjQK"
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }

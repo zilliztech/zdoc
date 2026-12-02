@@ -3608,36 +3608,36 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "jobId": "job-03e1eefbd82dmo2oeb8pe2",
-                      "applicationId": "spark-batch-sp-xxxxxxxxxxxxxxxx-0",
-                      "entries": [
-                        {
-                          "timestamp": "1800000000000000000",
-                          "pod": "spark-batch-sp-xxxxxxxxxxxxxxxx-driver",
-                          "container": "spark-kubernetes-driver",
-                          "line": "INFO SparkContext: Running Spark"
-                        }
-                      ],
-                      "truncated": false
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "jobId": "job-03e1eefbd82dmo2oeb8pe2",
+                        "applicationId": "spark-batch-sp-xxxxxxxxxxxxxxxx-0",
+                        "entries": [
+                          {
+                            "timestamp": "1800000000000000000",
+                            "pod": "spark-batch-sp-xxxxxxxxxxxxxxxx-driver",
+                            "container": "spark-kubernetes-driver",
+                            "line": "INFO SparkContext: Running Spark"
+                          }
+                        ],
+                        "truncated": false
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }
@@ -3763,7 +3763,160 @@
                         },
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint."
+                          "properties": {
+                            "jobId": {
+                              "type": "string",
+                              "description": "The job ID.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "任务 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "ジョブ ID。"
+                                }
+                              }
+                            },
+                            "projectId": {
+                              "type": "string",
+                              "description": "The project ID the job belongs to.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "任务所属的项目 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "ジョブが属するプロジェクトの ID。"
+                                }
+                              }
+                            },
+                            "type": {
+                              "type": "string",
+                              "description": "The job type.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "任务类型。"
+                                },
+                                "ja-JP": {
+                                  "description": "ジョブタイプ。"
+                                }
+                              }
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "The job description.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "任务描述。"
+                                },
+                                "ja-JP": {
+                                  "description": "ジョブの説明。"
+                                }
+                              }
+                            },
+                            "status": {
+                              "type": "string",
+                              "description": "The job status.",
+                              "enum": [
+                                "PENDING",
+                                "PREPARING",
+                                "RUNNING",
+                                "SUCCEEDED",
+                                "FAILED",
+                                "TIMEOUT",
+                                "CANCELED",
+                                "CANCELLING"
+                              ],
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "任务状态。"
+                                },
+                                "ja-JP": {
+                                  "description": "ジョブステータス。"
+                                }
+                              }
+                            },
+                            "regionId": {
+                              "type": "string",
+                              "description": "The cloud region ID.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "云地域 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "クラウドリージョンの ID。"
+                                }
+                              }
+                            },
+                            "clusterId": {
+                              "type": "string",
+                              "description": "The cluster ID.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "集群 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "クラスター ID。"
+                                }
+                              }
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "description": "Creation time (ISO 8601).",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "创建时间（ISO 8601）。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成時刻（ISO 8601）。"
+                                }
+                              }
+                            },
+                            "startedAt": {
+                              "type": "string",
+                              "description": "Start time (ISO 8601).",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "开始时间（ISO 8601）。"
+                                },
+                                "ja-JP": {
+                                  "description": "開始時刻（ISO 8601）。"
+                                }
+                              }
+                            },
+                            "finishedAt": {
+                              "type": "string",
+                              "description": "Finish time (ISO 8601).",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "结束时间（ISO 8601）。"
+                                },
+                                "ja-JP": {
+                                  "description": "終了時刻（ISO 8601）。"
+                                }
+                              }
+                            },
+                            "durationSeconds": {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "The duration in seconds.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "持续时间（秒）。"
+                                },
+                                "ja-JP": {
+                                  "description": "所要時間（秒）。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "Summary information about the created exact search job.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "创建的精确搜索任务的摘要信息。"
+                            },
+                            "ja-JP": {
+                              "description": "作成された Exact Search ジョブの概要情報。"
+                            }
+                          }
                         }
                       }
                     },
@@ -4622,27 +4775,27 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "jobId": "job-03e1eefbd82dmo2oeb8pe2",
-                      "status": "PENDING"
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "jobId": "job-03e1eefbd82dmo2oeb8pe2",
+                        "status": "PENDING"
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }

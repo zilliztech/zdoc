@@ -3091,27 +3091,27 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "orgRoles": [],
-                      "projectRoles": []
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "orgRoles": [],
+                        "projectRoles": []
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }
@@ -3256,10 +3256,13 @@
                         },
                         "data": {
                           "type": "boolean",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Whether the operation succeeded.",
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "操作是否成功。"
+                            },
+                            "ja-JP": {
+                              "description": "操作が成功したかどうか。"
                             }
                           }
                         }
@@ -3309,24 +3312,24 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": true
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": true
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }
@@ -3469,10 +3472,13 @@
                         },
                         "data": {
                           "type": "boolean",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Whether the operation succeeded.",
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "操作是否成功。"
+                            },
+                            "ja-JP": {
+                              "description": "操作が成功したかどうか。"
                             }
                           }
                         }
@@ -3522,24 +3528,24 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": true
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": true
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }

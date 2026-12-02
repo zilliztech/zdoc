@@ -174,28 +174,28 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
-                      "apiKey": "secret-value",
-                      "name": "ci-key"
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
+                        "apiKey": "secret-value",
+                        "name": "ci-key"
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }
@@ -812,28 +812,28 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
-                      "name": "ci-key",
-                      "orgRole": "Member"
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
+                        "name": "ci-key",
+                        "orgRole": "Member"
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }
@@ -1268,28 +1268,28 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
-                      "name": "ci-key-v2",
-                      "orgRole": "Member"
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
+                        "name": "ci-key-v2",
+                        "orgRole": "Member"
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }
@@ -1904,27 +1904,27 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
-                      "name": "ci-key"
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
+                        "name": "ci-key"
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }

@@ -16,8 +16,11 @@ export function buildControlSuite(ctx, call) {
     const j = (p) => JSON.stringify(p).slice(0, 160)
 
   async function sweep() {
-    // residual cleanup: any run- prefixed clusters/api-keys/projects from
-    // crashed prior rounds are removed before cases run.
+    // residual cleanup: run- prefixed clusters from crashed prior rounds are
+    // removed before cases run. Stale run- prefixed API keys are not swept:
+    // the renamed /v2/apiKeys family has no list endpoint, so residue from
+    // crashed rounds between apikeys.create-run and apikeys.delete-run is
+    // undiscoverable via the API and must be removed manually.
     const cl = await call("GET", "/v2/clusters?pageSize=100")
     for (const c of (cl.json && cl.json.data && cl.json.data.clusters) || (cl.json && cl.json.data) || []) {
       const name = c.clusterName || c.name || ""
@@ -25,15 +28,6 @@ export function buildControlSuite(ctx, call) {
       if (String(name).startsWith(P) && id) {
         console.log(`# sweep: dropping stale cluster ${name} (${id})`)
         await call("DELETE", `/v2/clusters/${id}/drop`, {})
-      }
-    }
-    const ak = await call("GET", "/v2/api-keys")
-    for (const k of (ak.json && ak.json.data && ak.json.data.apiKeys) || (ak.json && ak.json.data) || []) {
-      const id = k.apiKeyId || k.id
-      const name = k.name || ""
-      if (String(name).startsWith(P) && id) {
-        console.log(`# sweep: deleting stale api-key ${name} (${id})`)
-        await call("DELETE", `/v2/api-keys/${id}`)
       }
     }
   }
@@ -288,21 +282,20 @@ export function buildControlSuite(ctx, call) {
   push({ id: "backups.policy-set", family: "backups", op: "/v2/clusters", method: "POST", kind: "observe", expect: "record", param: "(policy schema)", intent: "set backup policy on run- cluster", body: {}, url: () => `/v2/clusters/${state.dedicatedClusterId || "none"}/backups/policy` })
   push({ id: "backups.create-run", family: "backups", op: "/v2/clusters", method: "POST", kind: "observe", expect: "record", param: "(create schema)", intent: "create backup of run- cluster (serverless may reject)", body: {}, url: () => `/v2/clusters/${state.dedicatedClusterId || "none"}/backups/create` })
 
-  // ---- api keys ----
-  push({ id: "apikeys.list", family: "api_keys", op: "/v2/api-keys", method: "GET", kind: "positive", expect: "ok", param: "(no body)", intent: "list api keys", body: {} })
+  // ---- api keys (renamed camelCase /v2/apiKeys family; no list endpoint) ----
   push({
-    id: "apikeys.create-run", family: "api_keys", op: "/v2/api-keys", method: "POST", kind: "positive", expect: "ok",
-    param: "name", intent: "api-key lifecycle: create disposable run- key",
-    body: { name: `${P}_key_${Date.now() % 100000}` },
+    id: "apikeys.create-run", family: "api_keys", op: "/v2/apiKeys", method: "POST", kind: "positive", expect: "ok",
+    param: "name,orgRole", intent: "api-key lifecycle: create disposable run- key",
+    body: { name: `${P}_key_${Date.now() % 100000}`, orgRole: "Billing-Admin" },
     effect: (hh, res) => {
       const d = (res.json && res.json.data) || {}
       state.apiKeyId = d.apiKeyId || d.id
       return { ok: !!state.apiKeyId, detail: "apiKeyId=" + (state.apiKeyId || "none") }
     },
   })
-  push({ id: "apikeys.describe-run", family: "api_keys", op: "/v2/api-keys", method: "GET", kind: "positive", expect: "ok", param: "apiKeyId(path)", intent: "describe run- key", body: {}, url: () => `/v2/api-keys/${state.apiKeyId || "none"}` })
-  push({ id: "apikeys.update-run", family: "api_keys", op: "/v2/api-keys", method: "PUT", kind: "observe", expect: "record", param: "(update schema)", intent: "update run- key", body: { name: `${P}_key_renamed` }, url: () => `/v2/api-keys/${state.apiKeyId || "none"}` })
-  push({ id: "apikeys.delete-run", family: "api_keys", op: "/v2/api-keys", method: "DELETE", kind: "positive", expect: "ok", param: "apiKeyId(path)", intent: "api-key lifecycle: delete run- key", body: {}, url: () => `/v2/api-keys/${state.apiKeyId || "none"}` })
+  push({ id: "apikeys.describe-run", family: "api_keys", op: "/v2/apiKeys/{apiKeyId}", method: "GET", kind: "positive", expect: "ok", param: "apiKeyId(path)", intent: "describe run- key", body: {}, url: () => `/v2/apiKeys/${state.apiKeyId || "none"}` })
+  push({ id: "apikeys.update-run", family: "api_keys", op: "/v2/apiKeys/{apiKeyId}", method: "PUT", kind: "observe", expect: "record", param: "(update schema)", intent: "update run- key", body: { name: `${P}_key_renamed`, orgRole: "Billing-Admin" }, url: () => `/v2/apiKeys/${state.apiKeyId || "none"}` })
+  push({ id: "apikeys.delete-run", family: "api_keys", op: "/v2/apiKeys/{apiKeyId}", method: "DELETE", kind: "positive", expect: "ok", param: "apiKeyId(path)", intent: "api-key lifecycle: delete run- key", body: {}, url: () => `/v2/apiKeys/${state.apiKeyId || "none"}` })
 
   // ---- storage integrations (user's existing integration is READ-ONLY) ----
   push({ id: "storageint.list", family: "storage_integrations", op: "/v2/storageIntegrations", method: "GET", kind: "positive", expect: "ok", param: "projectId(query)", intent: "list storage integrations", body: {}, url: (hh) => `/v2/storageIntegrations?projectId=${hh.PROJECT}`, effect: (hh, res) => { const d = (res.json && res.json.data) || []; const first = Array.isArray(d) && d.find((x) => x.integrationId || x.id); if (first) state.integrationId = first.integrationId || first.id; return { ok: true, detail: "n=" + (Array.isArray(d) ? d.length : "?") } } })

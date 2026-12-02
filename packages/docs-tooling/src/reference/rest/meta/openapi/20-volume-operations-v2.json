@@ -2063,37 +2063,37 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "items": [
-                        {
-                          "name": "example.parquet",
-                          "path": "samples/example.parquet",
-                          "size": 1024,
-                          "etag": "d41d8cd98f00b204e9800998ecf8427e",
-                          "dir": false,
-                          "lastUpdateMilli": 1800000000000
-                        }
-                      ],
-                      "prefix": "samples/",
-                      "truncated": false
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 63240,
-                    "message": "The specified volume not exists, please check your request."
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "items": [
+                          {
+                            "name": "example.parquet",
+                            "path": "samples/example.parquet",
+                            "size": 1024,
+                            "etag": "d41d8cd98f00b204e9800998ecf8427e",
+                            "dir": false,
+                            "lastUpdateMilli": 1800000000000
+                          }
+                        ],
+                        "prefix": "samples/",
+                        "truncated": false
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 63240,
+                      "message": "The specified volume not exists, please check your request."
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }
@@ -2334,28 +2334,28 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "volumeName": "my_volume",
-                      "prefix": "samples/example.parquet",
-                      "dir": false
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 63267,
-                    "message": "Delete files is not supported for external volumes."
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "volumeName": "my_volume",
+                        "prefix": "samples/example.parquet",
+                        "dir": false
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 63267,
+                      "message": "Delete files is not supported for external volumes."
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }
@@ -2704,40 +2704,40 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "Upload credentials",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "endpoint": "https://storage.example.invalid",
-                      "cloud": "aws",
-                      "region": "us-west-2",
-                      "bucketName": "example-bucket",
-                      "volumeName": "incoming",
-                      "volumePrefix": "volumes/incoming/",
-                      "remotePath": "volumes/incoming/samples",
-                      "uploadPath": "volumes/incoming/samples",
-                      "credentials": {
-                        "tmpAK": "example-access",
-                        "tmpSK": "example-secret",
-                        "sessionToken": "example-session",
-                        "expireTime": {}
-                      },
-                      "condition": {
-                        "maxContentLength": 1048576,
-                        "maxFileNumber": 10
+                },
+                "examples": {
+                  "1": {
+                    "summary": "Upload credentials",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "endpoint": "https://storage.example.invalid",
+                        "cloud": "aws",
+                        "region": "us-west-2",
+                        "bucketName": "example-bucket",
+                        "volumeName": "incoming",
+                        "volumePrefix": "volumes/incoming/",
+                        "remotePath": "volumes/incoming/samples",
+                        "uploadPath": "volumes/incoming/samples",
+                        "credentials": {
+                          "tmpAK": "example-access",
+                          "tmpSK": "example-secret",
+                          "sessionToken": "example-session",
+                          "expireTime": {}
+                        },
+                        "condition": {
+                          "maxContentLength": 1048576,
+                          "maxFileNumber": 10
+                        }
                       }
                     }
-                  }
-                },
-                "2": {
-                  "summary": "External volume",
-                  "value": {
-                    "code": 63273,
-                    "message": "Upload is not supported for external volumes. External volumes are read-only."
+                  },
+                  "2": {
+                    "summary": "External volume",
+                    "value": {
+                      "code": 63273,
+                      "message": "Upload is not supported for external volumes. External volumes are read-only."
+                    }
                   }
                 }
               }
@@ -3062,27 +3062,27 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "Download URL",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "url": "https://storage.example.invalid/object?signed=example",
-                      "expiresAt": 1800000600,
-                      "contentLength": 1024,
-                      "etag": "example-etag",
-                      "lastUpdateMilli": 1800000000000
-                    }
-                  }
                 },
-                "2": {
-                  "summary": "Object missing",
-                  "value": {
-                    "code": 404,
-                    "message": "Request object not found"
+                "examples": {
+                  "1": {
+                    "summary": "Download URL",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "url": "https://storage.example.invalid/object?signed=example",
+                        "expiresAt": 1800000600,
+                        "contentLength": 1024,
+                        "etag": "example-etag",
+                        "lastUpdateMilli": 1800000000000
+                      }
+                    }
+                  },
+                  "2": {
+                    "summary": "Object missing",
+                    "value": {
+                      "code": 404,
+                      "message": "Request object not found"
+                    }
                   }
                 }
               }

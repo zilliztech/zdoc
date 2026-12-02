@@ -317,34 +317,34 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
-                      "name": "openai-prod",
-                      "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
-                      "provider": "openai",
-                      "status": "ACTIVE",
-                      "createTime": {},
-                      "config": {
-                        "apiKey": "*****"
-                      }
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+                        "name": "openai-prod",
+                        "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                        "provider": "openai",
+                        "status": "ACTIVE",
+                        "createTime": {},
+                        "config": {
+                          "apiKey": "*****"
+                        }
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }
@@ -659,35 +659,35 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
-                      "name": "openai-prod-v2",
-                      "description": "Rotated OpenAI key",
-                      "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
-                      "provider": "openai",
-                      "status": "ACTIVE",
-                      "createTime": {},
-                      "config": {
-                        "apiKey": "*****"
-                      }
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+                        "name": "openai-prod-v2",
+                        "description": "Rotated OpenAI key",
+                        "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                        "provider": "openai",
+                        "status": "ACTIVE",
+                        "createTime": {},
+                        "config": {
+                          "apiKey": "*****"
+                        }
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }
@@ -987,27 +987,27 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
-                      "name": "openai-prod"
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+                        "name": "openai-prod"
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }
@@ -1449,41 +1449,41 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "modelIntegrations": [
-                        {
-                          "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
-                          "name": "openai-prod",
-                          "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
-                          "provider": "openai",
-                          "status": "ACTIVE",
-                          "createTime": {},
-                          "config": {
-                            "apiKey": "*****"
-                          }
-                        }
-                      ],
-                      "count": 1,
-                      "currentPage": 1,
-                      "pageSize": 10
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "modelIntegrations": [
+                          {
+                            "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+                            "name": "openai-prod",
+                            "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                            "provider": "openai",
+                            "status": "ACTIVE",
+                            "createTime": {},
+                            "config": {
+                              "apiKey": "*****"
+                            }
+                          }
+                        ],
+                        "count": 1,
+                        "currentPage": 1,
+                        "pageSize": 10
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }
@@ -1780,35 +1780,35 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
-                      "name": "openai-prod",
-                      "description": "OpenAI embedding key",
-                      "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
-                      "provider": "openai",
-                      "status": "ACTIVE",
-                      "createTime": {},
-                      "config": {
-                        "apiKey": "*****"
-                      }
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+                        "name": "openai-prod",
+                        "description": "OpenAI embedding key",
+                        "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                        "provider": "openai",
+                        "status": "ACTIVE",
+                        "createTime": {},
+                        "config": {
+                          "apiKey": "*****"
+                        }
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }
@@ -2139,26 +2139,26 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "success",
-                  "value": {
-                    "code": 0,
-                    "data": {
-                      "validated": true
-                    }
-                  },
-                  "x-target-response": "OPTION 1"
                 },
-                "2": {
-                  "summary": "failure",
-                  "value": {
-                    "code": 1800,
-                    "message": "User hasn't authenticated"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "validated": true
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
-                  "x-target-response": "OPTION 2"
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
                 }
               }
             }

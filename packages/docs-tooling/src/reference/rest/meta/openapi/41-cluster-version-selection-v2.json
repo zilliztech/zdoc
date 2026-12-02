@@ -127,8 +127,90 @@
                           "example": 0
                         },
                         "data": {
-                          "type": "object",
-                          "description": "Response payload; the type varies by endpoint."
+                          "type": "array",
+                          "description": "The eligible Milvus version options, grouped by region.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "符合条件的 Milvus 版本选项，按地域分组。"
+                            },
+                            "ja-JP": {
+                              "description": "対象の Milvus バージョンオプション（リージョン別）。"
+                            }
+                          },
+                          "items": {
+                            "type": "object",
+                            "description": "A major version and selection channel. Exact patch versions are resolved internally.",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "description": "大版本和选择通道，完整补丁版本由服务端解析。"
+                              },
+                              "ja-JP": {
+                                "description": "メジャーバージョンと選択チャネル。正確なパッチバージョンはサーバー側で解決されます。"
+                              }
+                            },
+                            "properties": {
+                              "regionId": {
+                                "type": "string",
+                                "description": "The ID of the region whose version options are listed.",
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "列出版本选项的地域 ID。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "バージョンオプションを一覧表示したリージョンの ID。"
+                                  }
+                                }
+                              },
+                              "versions": {
+                                "type": "array",
+                                "description": "The eligible Milvus version options in the region.",
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "该地域下可用的 Milvus 版本选项。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "このリージョンで利用可能な Milvus バージョンオプション。"
+                                  }
+                                },
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "milvusVersion": {
+                                      "type": "string",
+                                      "description": "Milvus version family with x as the patch placeholder.",
+                                      "example": "2.6.x",
+                                      "pattern": "^[0-9]+\\.[0-9]+\\.x$",
+                                      "x-i18n": {
+                                        "zh-CN": {
+                                          "description": "Milvus 版本系列，使用 x 作为补丁版本占位符。"
+                                        },
+                                        "ja-JP": {
+                                          "description": "x をパッチのプレースホルダーとする Milvus バージョンファミリー。"
+                                        }
+                                      }
+                                    },
+                                    "channel": {
+                                      "type": "string",
+                                      "description": "GA and PUBLIC_PREVIEW select the latest eligible patch in the major version and channel. ORIGIN restores the exact version recorded in the backup; its major version must match the backup. ORIGIN is available only for restore, subject to backup compatibility and the original-version restore window.",
+                                      "enum": [
+                                        "GA",
+                                        "PUBLIC_PREVIEW",
+                                        "ORIGIN"
+                                      ],
+                                      "x-i18n": {
+                                        "zh-CN": {
+                                          "description": "GA 和 PUBLIC_PREVIEW 选择大版本和通道内最新可用版本；ORIGIN 精确恢复备份记录的原版本，大版本须与备份一致，且受备份兼容性和原版本恢复窗口限制。"
+                                        },
+                                        "ja-JP": {
+                                          "description": "GA と PUBLIC_PREVIEW は、メジャーバージョンとチャネル内で利用可能な最新の適合パッチを選択します。ORIGIN はバックアップに記録された正確なバージョンを復元します。そのメジャーバージョンはバックアップと一致している必要があり、ORIGIN は復元でのみ利用可能で、バックアップの互換性と元バージョン復元ウィンドウの制約を受けます。"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -176,60 +258,60 @@
                       ]
                     }
                   ]
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "New cluster in the requested region",
-                  "value": {
-                    "code": 0,
-                    "data": [
-                      {
-                        "regionId": "gcp-us-west1",
-                        "versions": [
-                          {
-                            "milvusVersion": "2.6.x",
-                            "channel": "GA"
-                          },
-                          {
-                            "milvusVersion": "3.0.x",
-                            "channel": "PUBLIC_PREVIEW"
-                          }
-                        ]
-                      }
-                    ]
-                  }
                 },
-                "2": {
-                  "summary": "Restore a backup in its source region",
-                  "value": {
-                    "code": 0,
-                    "data": [
-                      {
-                        "regionId": "gcp-us-west1",
-                        "versions": [
-                          {
-                            "milvusVersion": "2.6.x",
-                            "channel": "GA"
-                          },
-                          {
-                            "milvusVersion": "2.5.x",
-                            "channel": "ORIGIN"
-                          },
-                          {
-                            "milvusVersion": "3.0.x",
-                            "channel": "PUBLIC_PREVIEW"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                },
-                "3": {
-                  "summary": "Restore region filter differs from the backup source region",
-                  "value": {
-                    "code": 0,
-                    "data": []
+                "examples": {
+                  "1": {
+                    "summary": "New cluster in the requested region",
+                    "value": {
+                      "code": 0,
+                      "data": [
+                        {
+                          "regionId": "gcp-us-west1",
+                          "versions": [
+                            {
+                              "milvusVersion": "2.6.x",
+                              "channel": "GA"
+                            },
+                            {
+                              "milvusVersion": "3.0.x",
+                              "channel": "PUBLIC_PREVIEW"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "2": {
+                    "summary": "Restore a backup in its source region",
+                    "value": {
+                      "code": 0,
+                      "data": [
+                        {
+                          "regionId": "gcp-us-west1",
+                          "versions": [
+                            {
+                              "milvusVersion": "2.6.x",
+                              "channel": "GA"
+                            },
+                            {
+                              "milvusVersion": "2.5.x",
+                              "channel": "ORIGIN"
+                            },
+                            {
+                              "milvusVersion": "3.0.x",
+                              "channel": "PUBLIC_PREVIEW"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "3": {
+                    "summary": "Restore region filter differs from the backup source region",
+                    "value": {
+                      "code": 0,
+                      "data": []
+                    }
                   }
                 }
               }
