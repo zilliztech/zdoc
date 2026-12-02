@@ -516,3 +516,67 @@ it('refuses an up-to-date report when the locked current left the tracking branc
   expect(code).toBe(2)
   expect(output).toContain('is missing from or off the tracking branch')
 })
+
+it('reports changedWithTransforms, changedByPriority, and brokenTransformTargets', async () => {
+  const manualWithTransforms = `schema_version: 1
+source:
+  dir: ${sourceDir}
+publish:
+  manual: node
+transforms:
+  Collections/createCollection.md:
+    - operation: add
+      target:
+        block: create-note
+      position: after
+      content:
+        file: create-note.md
+    - operation: replace
+      target:
+        block: removed-block
+      content:
+        file: removed-block.md
+`
+  const demo = await createManualDemo(await temp('manual-upd-transforms-'), {
+    manual: manualWithTransforms,
+    upstream: {
+      'Collections/createCollection.md': '# createCollection\n\n<!-- doc:block:start id="create-note" -->\nNote.\n<!-- doc:block:end id="create-note" -->\n\n<!-- doc:block:start id="removed-block" -->\nOld.\n<!-- doc:block:end id="removed-block" -->\n',
+      'Client/MilvusClientV2.md': '# MilvusClientV2\n\nInitial.\n',
+      'Extras/helper.md': '# helper\n\nInitial.\n',
+    },
+    cloud: {
+      'create-note.md': 'Cloud note.\n',
+      'removed-block.md': 'Cloud replacement.\n',
+    },
+  })
+  expect(await runLock({ fromFork: false, sharedDocs: demo.sharedDocs, repo: demo.repo }, () => {})).toBe(0)
+  await write(demo.repo, `${sourceDir}/Collections/createCollection.md`,
+    '# createCollection\n\n<!-- doc:block:start id="create-note" -->\nUpdated note.\n<!-- doc:block:end id="create-note" -->\n')
+  await write(demo.repo, `${sourceDir}/Client/MilvusClientV2.md`, '# MilvusClientV2\n\nUpdated.\n')
+  await write(demo.repo, `${sourceDir}/Extras/helper.md`, '# helper\n\nUpdated.\n')
+  await git(demo.repo, 'add', '.')
+  await git(demo.repo, 'commit', '--quiet', '-m', 'Update pages and drop removed-block')
+  const out = join(demo.root, 'report')
+  const code = await runUpdate({ sharedDocs: demo.sharedDocs, repo: demo.repo, dev: join(demo.root, 'dev'), out }, () => {})
+  expect(code).toBe(0)
+  const report = JSON.parse(await readFile(join(out, 'report.json'), 'utf8'))
+  expect(report.changedWithTransforms).toEqual([
+    {
+      page: 'Collections/createCollection.md',
+      blocks: ['create-note', 'removed-block'],
+      contentFiles: ['create-note.md', 'removed-block.md'],
+    },
+  ])
+  expect(report.changedByPriority).toEqual([
+    'Collections/createCollection.md',
+    'Client/MilvusClientV2.md',
+    'Extras/helper.md',
+  ])
+  expect(report.brokenTransformTargets).toEqual([
+    {
+      page: 'Collections/createCollection.md',
+      block: 'removed-block',
+      contentFile: 'removed-block.md',
+    },
+  ])
+})

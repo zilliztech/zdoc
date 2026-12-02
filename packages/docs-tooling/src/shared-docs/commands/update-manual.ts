@@ -3,12 +3,13 @@ import { join, resolve } from 'node:path'
 import { gitMetadataDirectories } from '../adapters/updates/git'
 import { MilvusDocsReaderError } from '../adapters/reader-errors'
 import { createBuildReader } from '../adapters/build-page'
+import { RealMd2md } from '../adapters/md2md'
 import { checkOutput } from './update'
 import { readManualSharedDocs } from './build'
 import { mergeManualLedgerEntries, parseManualLedger, serializeManualLedger } from '../core/ledger'
 import { parseManualConfig } from '../core/manual-config'
 import { DOC_HEADING_TAGS } from '../../../../docs-ui/src/shared/utils/docHeadingTags'
-import type { ManualLedgerEntry, ManualMetadata } from '../core/types'
+import type { ManualLedgerEntry, ManualMetadata, Transform } from '../core/types'
 
 /** Manual-layout upstream update (design 06, WP12 manual-level): compare the tracking
  * head with the locked `next` over the whole manual and produce the candidate lock plus
@@ -21,6 +22,28 @@ import type { ManualLedgerEntry, ManualMetadata } from '../core/types'
  * edits the group; the caller commits the candidate files into the rolling update PR,
  * whose validation runs the normal build. */
 export interface ManualUpdateOptions { sharedDocs: string; repo: string; dev: string; out: string }
+
+export interface ChangedWithTransformEntry {
+  page: string
+  blocks: string[]
+  contentFiles: string[]
+}
+
+export interface BrokenTransformTarget {
+  page: string
+  block: string
+  contentFile?: string
+}
+
+/** Module prefixes whose pages frequently diverge on Zilliz Cloud and are prioritized
+ * ahead of other non-transform changed pages during cloud-content proposal triage. */
+export const CLOUD_DIVERGENT_MODULE_PREFIXES: readonly string[] = [
+  'Client/',
+  'Authentication/',
+  'Collections/',
+  'DataImport/',
+  'Snapshot/',
+]
 
 export interface ManualUpdateReport {
   schema_version: 1
@@ -44,6 +67,14 @@ export interface ManualUpdateReport {
   removedExcluded: string[]
   /** Pages present at both commits whose bytes differ. */
   changed: string[]
+  /** Changed pages that have `transforms` entries in manual.yaml, with their referenced
+   * target.block ids and content.file names. */
+  changedWithTransforms: ChangedWithTransformEntry[]
+  /** Changed pages sorted by priority: transform-bearing pages first, then pages matching
+   * cloud-divergent module prefixes, then the rest (stable within each tier). */
+  changedByPriority: string[]
+  /** Declared transform target.block ids missing from the candidate upstream head. */
+  brokenTransformTargets: BrokenTransformTarget[]
   /** One existing page metadata entry as drafting grounding for the advisory stage. */
   metadataExample?: { file: string; fields: ManualMetadata }
   blocked: boolean
@@ -105,6 +136,7 @@ export async function manualUpdate(options: ManualUpdateOptions, write: (text: s
     const report: ManualUpdateReport = { schema_version: 1, kind: 'shared-manual-update', group,
       manual: shared.manualConfig.publish.manual, tracking: shared.sourceConfig.track, from: shared.lock.next, to: head,
       added: [], addedPending: [], removed: [], removedPublished: [], removedExcluded: [], changed: [],
+      changedWithTransforms: [], changedByPriority: [], brokenTransformTargets: [],
       blocked: false, upToDate: false, noop: false,
       counts: { added: 0, removed: 0, changed: 0, addedPending: 0, removedPublished: 0 } }
     const exampleKey = Object.keys(shared.manualConfig.metadata ?? {}).find(key => key.endsWith('.md'))
@@ -138,10 +170,48 @@ export async function manualUpdate(options: ManualUpdateOptions, write: (text: s
     const nextSet = await logicals(shared.lock.next), headSet = await logicals(head)
     report.added = [...headSet].filter(file => !nextSet.has(file)).sort()
     report.removed = [...nextSet].filter(file => !headSet.has(file)).sort()
+    const headContents = new Map<string, string>()
     for (const logical of [...nextSet].filter(file => headSet.has(file)).sort()) {
       const [before, after] = await Promise.all([reader.readFile(shared.lock.next, prefix + logical), reader.readFile(head, prefix + logical)])
-      if (before !== after) report.changed.push(logical)
+      if (before !== after) {
+        report.changed.push(logical)
+        headContents.set(logical, after)
+      }
     }
+    const transformsByPage: Record<string, Transform[]> = shared.manualConfig.transforms ?? {}
+    const md2md = new RealMd2md()
+    const transformChangedSet = new Set<string>()
+    for (const logical of report.changed) {
+      const rules = transformsByPage[logical]
+      if (!rules?.length) continue
+      transformChangedSet.add(logical)
+      const blocks: string[] = []
+      const contentFiles: string[] = []
+      for (const rule of rules) {
+        if (!blocks.includes(rule.target.block)) blocks.push(rule.target.block)
+        if (rule.content?.file && !contentFiles.includes(rule.content.file)) contentFiles.push(rule.content.file)
+      }
+      report.changedWithTransforms.push({ page: logical, blocks, contentFiles })
+      const after = headContents.get(logical)!
+      const parsed = md2md.parseBlocks(after, { sourceName: prefix + logical })
+      const blockIds = new Set(parsed.ok ? parsed.blocks.map(block => block.id) : [])
+      for (const rule of rules) {
+        if (rule.channel === 'current') continue
+        if (!blockIds.has(rule.target.block)) {
+          report.brokenTransformTargets.push({
+            page: logical,
+            block: rule.target.block,
+            ...(rule.content?.file ? { contentFile: rule.content.file } : {}),
+          })
+        }
+      }
+    }
+    const tier0 = report.changed.filter(page => transformChangedSet.has(page))
+    const tier1 = report.changed.filter(page => !transformChangedSet.has(page)
+      && CLOUD_DIVERGENT_MODULE_PREFIXES.some(modulePrefix => page.startsWith(modulePrefix)))
+    const tier2 = report.changed.filter(page => !transformChangedSet.has(page)
+      && !CLOUD_DIVERGENT_MODULE_PREFIXES.some(modulePrefix => page.startsWith(modulePrefix)))
+    report.changedByPriority = [...tier0, ...tier1, ...tier2]
     // Tiered surface classification (B + tiered blocking): only a removal that retires a
     // live route blocks; excluded removals and everything else annotate.
     const currentSet = await logicals(shared.lock.current)
