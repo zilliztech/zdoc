@@ -267,42 +267,6 @@ module.exports = [
         "id": "api/rust/rust/Collections/Collections-truncate_collection",
         "label": "truncate_collection()",
         "key": "doc:api/rust/rust/Collections/collections-truncatecollection"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Collections/Function-BoostRerank",
-        "label": "BoostRerank",
-        "key": "doc:api/rust/rust/Collections/function-boostrerank"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Collections/Function-DecayRerank",
-        "label": "DecayRerank",
-        "key": "doc:api/rust/rust/Collections/function-decayrerank"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Collections/Function-Function",
-        "label": "Function",
-        "key": "doc:api/rust/rust/Collections/function-function"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Collections/Function-ModelRerank",
-        "label": "ModelRerank",
-        "key": "doc:api/rust/rust/Collections/function-modelrerank"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Collections/Function-RRFRerank",
-        "label": "RRFRerank",
-        "key": "doc:api/rust/rust/Collections/function-rrfrerank"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Collections/Function-WeightedRerank",
-        "label": "WeightedRerank",
-        "key": "doc:api/rust/rust/Collections/function-weightedrerank"
       }
     ]
   },

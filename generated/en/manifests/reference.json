@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
+  "sourceCommit": "a03e8ce001872fb4df67200e72c1669010f835d9",
   "records": [
     {
       "manual": "cli",
@@ -4159,13 +4159,28 @@
     },
     {
       "manual": "node",
+      "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-FunctionChain.md",
+      "sourceHash": "0fb4537b9d56b882b4f78e6ba7dd2a13324d1ab928c2f2887234c5e93b3c8eb4"
+    },
+    {
+      "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-FunctionScore.md",
       "sourceHash": "3a80eb856900a8782208c0d63d612f60cf1abc7fa79524586badca138b1848b3"
     },
     {
       "manual": "node",
+      "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-Highlighter.md",
+      "sourceHash": "4ea437d668c960bb39a9804ba9b443b2b166c6721d58eaa470f18b93e8d15671"
+    },
+    {
+      "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-NumberArrayId.md",
       "sourceHash": "a560a2b31435f2c4c0856340bfb27dba2aa5e4ee7e7190b6752026ea46e65ffa"
+    },
+    {
+      "manual": "node",
+      "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-OrderByFields.md",
+      "sourceHash": "b1f44c6690970cffd2f75df30768002cce1229ea50f1c824067ebc2de7e23639"
     },
     {
       "manual": "node",
@@ -4220,7 +4235,7 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-hybridSearch.md",
-      "sourceHash": "3b21681b92b4acf03b046da563e612dd515ad6415217a830cd1c1dbedb8c6eb1"
+      "sourceHash": "c99d422e0aa5318ff4dc28a977fbb8c5946333f7f5a0608bba525d831e8bc1fa"
     },
     {
       "manual": "node",
@@ -4230,22 +4245,22 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-query.md",
-      "sourceHash": "196c370058343461c4dee42eae208c25de826eedb416dba1ad77bc8d59c1e75e"
+      "sourceHash": "dd05e6569f84eecf80e911643a03c073478cf329bdbf7bebe669738ead911727"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-queryIterator.md",
-      "sourceHash": "52873288f15a5145eba9869057341abe2733f6f49ea066b60c43821f4a7bf49c"
+      "sourceHash": "d7c36d99fb6ba1881640f203d18c1df650645f0fceb14a6c0ea84094af7771a7"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-search.md",
-      "sourceHash": "5cfd866207b689e104aa0e1ce9a7049e2de084a71696aff261ce37f7e34fcae3"
+      "sourceHash": "44a5d496c5f263990f99cee2f5f53d32d0788d5b97b795221e47a428fa44be05"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-searchIterator.md",
-      "sourceHash": "9a4b0029d6f0f8a8125b9d67a35bb138de6547d5e0c9c5533311b2658233b45e"
+      "sourceHash": "fc72eb583a689f08818586a19bb877abab83d9a7adc7aa8bb8140c8b2c6c4809"
     },
     {
       "manual": "node",
@@ -7894,32 +7909,32 @@
     },
     {
       "manual": "rust",
-      "sourcePath": "content/en/reference/api/rust/rust/Collections/Function-BoostRerank.md",
+      "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-BoostRerank.md",
       "sourceHash": "b5c8a3ddd88d08c5187f7c72457c5f73f545d043f122668413f87a4eba167444"
     },
     {
       "manual": "rust",
-      "sourcePath": "content/en/reference/api/rust/rust/Collections/Function-DecayRerank.md",
+      "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-DecayRerank.md",
       "sourceHash": "af3b23293c199e06eabbe487f02099416b2886650830c9c99e4322b5bc411238"
     },
     {
       "manual": "rust",
-      "sourcePath": "content/en/reference/api/rust/rust/Collections/Function-Function.md",
+      "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-Function.md",
       "sourceHash": "ab5e11a63e2a2aafa87bb909e09ca6184dec61fdecbfbdb79494fc0c6c78b080"
     },
     {
       "manual": "rust",
-      "sourcePath": "content/en/reference/api/rust/rust/Collections/Function-ModelRerank.md",
+      "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-ModelRerank.md",
       "sourceHash": "31c7a7edd50981cde7f81fd97793083312ef6a158548b6b00f42ebb85bba98af"
     },
     {
       "manual": "rust",
-      "sourcePath": "content/en/reference/api/rust/rust/Collections/Function-RRFRerank.md",
+      "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-RRFRerank.md",
       "sourceHash": "5afa2bff9b829a00b2602031bdd3c33d2e0b229797c527db0793059a5cd26a1e"
     },
     {
       "manual": "rust",
-      "sourcePath": "content/en/reference/api/rust/rust/Collections/Function-WeightedRerank.md",
+      "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-WeightedRerank.md",
       "sourceHash": "6021df7c8e37069bc9911d394ad17ff7aff789790623df99ab7a4c90fa2aac25"
     },
     {
@@ -8264,6 +8279,11 @@
     },
     {
       "manual": "rust",
+      "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-OrderByField.md",
+      "sourceHash": "2b5ca77f4f47742a1e8e6b36ed7dc4666edc950194be2250e3d5c34b8a9198b0"
+    },
+    {
+      "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-ResultRowIter.md",
       "sourceHash": "f8c40e6b3f8c2f4bd563e688184cc71b2e5099fc02cc43ba70db50709b6961c7"
     },
@@ -8295,7 +8315,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-query.md",
-      "sourceHash": "e931b94f1ddc346a9415e2874d07dc903d6fabce54d3dc51c4a17086d500c055"
+      "sourceHash": "aeef63520fde49c9c485e783f69a80734d4685af7ecd37ae44c29546a0ea1818"
     },
     {
       "manual": "rust",
@@ -8310,7 +8330,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-search.md",
-      "sourceHash": "307657b3280e4f1d9b68c6336630cd85ce29a19437ff703611d5991ed2d7cbbd"
+      "sourceHash": "d4fdad08e4e8b02476c9be489db60850aff1f74d38fe5b71208509e72916970e"
     },
     {
       "manual": "rust",
