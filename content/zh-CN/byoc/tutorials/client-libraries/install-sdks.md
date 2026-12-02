@@ -16,13 +16,14 @@ displayed_sidebar: default
 ---
 
 import Admonition from '@theme/Admonition';
-
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # 安装 SDK
 
 本文介绍如何安装 Milvus SDK，以连接到 Zilliz Cloud 集群。
 
-Zilliz Cloud 提供托管式 Milvus 向量数据库服务。您可以按需安装以下语言的 SDK 以连接到集群：[Python](./install-sdks#install-pymilvus-python-sdk)、[Java](./install-sdks#install-java-sdk)、[Go](./install-sdks#install-go-sdk) 或 [Node.js](./install-sdks#install-nodejs-sdk)。
+Zilliz Cloud 提供托管式 Milvus 向量数据库服务。您可以按需安装以下语言的 SDK 以连接到集群：[Python](./install-sdks#install-pymilvus-python-sdk)、[Java](./install-sdks#install-java-sdk)、[Go](./install-sdks#install-go-sdk)、[Node.js](./install-sdks#install-nodejs-sdk)、[C++](./install-sdks#install-cpp-sdk) 或 [Rust](./install-sdks#install-rust-sdk)。
 
 <Admonition type="info" title="说明">
 
@@ -38,11 +39,12 @@ Zilliz Cloud 提供托管式 Milvus 向量数据库服务。您可以按需安�
 
 | **SDK** | **Milvus 3.0.x** | **Milvus 2.6.x** | **Milvus 2.5.x** |
 | --- | --- | --- | --- |
-| **Python SDK** | `3.0.1` | `2.6.17` | `2.5.18` |
-| **Node.js SDK** | `3.0.5` | `2.6.17` | `2.5.13` |
-| **Java SDK** | `3.0.8` | `2.6.24` | `2.5.15` |
-| **Go SDK** | `3.0.0-beta` | `2.6.5` | `2.5.6` |
-| **C++ SDK** | `3.0.2` | `2.6.6` | -- |
+| **Python SDK** | `3.0.3` | `2.6.17` | `2.5.18` |
+| **Node.js SDK** | `3.0.6` | `2.6.17` | `2.5.13` |
+| **Java SDK** | `3.0.12` | `2.6.24` | `2.5.15` |
+| **Go SDK** | `3.0.0` | `2.6.5` | `2.5.6` |
+| **C++ SDK** | `3.0.4` | `2.6.6` | -- |
+| **Rust SDK** | `3.0.3` | `2.6.1` | -- |
 
 ## 安装 PyMilvus：Python SDK\{#install-pymilvus-python-sdk}
 
@@ -155,8 +157,10 @@ go get -u github.com/milvus-io/milvus/client/v3
 您可以参考如下命令安装 C++ SDK。您可以在 [GitHub](https://github.com/milvus-io/milvus-sdk-cpp) 找到相关源代码。
 
 ```shell
+# Install the C++ SDK (Milvus 3.0.x, release v3.0.4) from source
 git clone https://github.com/milvus-io/milvus-sdk-cpp.git
 cd milvus-sdk-cpp
+git checkout v3.0.4
 bash scripts/install_deps.sh
 make
 
@@ -164,5 +168,31 @@ make
 make install       # install to /usr/local
 ```
 
-如果您的集群兼容 **Milvus v3.0.x** 的公测版本，请将上述版本号由 `v3.0.2` 版本。
+```shell
+# Install the C++ SDK (Milvus 3.0.x, release v3.0.4) with Conan
+conan install . --build=missing -s build_type=Release
+cmake --preset conan-release
+cmake --build build/Release
+```
+
+```shell
+# Alternative: consume the published C++ SDK package via Conan
+# Add the Milvus Conan remote first (one-time)
+conan remote add milvus-artifactor \
+  https://milvus01.jfrog.io/artifactory/api/conan/default-conan-local2 \
+  --force --allowed-packages "milvus-sdk-cpp/*"
+conan install --requires="milvus-sdk-cpp/3.0.4@milvus/dev" --build=never
+```
+
+您也可以在 [GitHub Releases 页面](https://github.com/milvus-io/milvus-sdk-cpp/releases/tag/v3.0.4)下载对应平台的预编译二进制包（文件名格式为 `libmilvus-3.0.4-<arch>-<OS>.deb`、`.rpm` 或 `.tar.gz`）。
+
+## 安装 Rust SDK\{#install-rust-sdk}
+
+要使用 Milvus 的 Rust SDK，请通过 [Cargo](https://crates.io/crates/milvus-sdk-rust) 安装。您可以在 [GitHub](https://github.com/milvus-io/milvus-sdk-rust) 找到相关源代码。
+
+```shell
+# Add the Rust SDK to your Cargo.toml
+[dependencies]
+milvus-sdk-rust = "3.0.3"
+```
 

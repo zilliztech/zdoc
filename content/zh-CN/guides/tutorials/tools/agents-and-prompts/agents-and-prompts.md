@@ -129,7 +129,7 @@ Model Context Protocol 服务器，使任何 AI 智能体都能通过标准化�
 
 - **Zilliz CLI**：用于脚本和自动化的命令行接口。详情请参阅 [Zilliz CLI Reference](/reference/cli/cli/overview)。
 
-- **SDKs**：用于程序化访问的 Python、Java、Node.js、Go。详情请参阅
+- **SDKs**：用于程序化访问的 Python、Java、Node.js、Go 和 Rust。详情请参阅
 
     - [Python](/reference/python)
 
@@ -138,6 +138,8 @@ Model Context Protocol 服务器，使任何 AI 智能体都能通过标准化�
     - [Golang](/reference/go)
 
     - [Node.js](/reference/nodejs)
+
+    - [Rust](/reference/rust)
 
     - [RESTful API](/reference/restful)
 

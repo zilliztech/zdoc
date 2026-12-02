@@ -58,7 +58,7 @@ Zilliz Cloud 将访问控制分为**平台访问**（控制平面）和**数据�
 
 <NextChannel action="include">
 
-当程序使用 API 密钥访问时，密钥用于以其关联的用户或服务账号身份认证请求。该身份被分配的角色决定适用的权限。同一服务账号下的 API 密钥共享该服务账号的权限。有关详情，请参阅管理服务账号和 API 密钥。
+当程序使用 API 密钥访问时，密钥用于以其关联的用户或服务账号身份认证请求。该身份被分配的角色决定适用的权限。同一服务账号下的 API 密钥共享该服务账号的权限。有关详情，请参阅[管理服务账号](./manage-service-accounts)和 [API 密钥](./manage-api-keys-next)。
 
 </NextChannel>
 
@@ -88,7 +88,7 @@ Zilliz Cloud 将访问控制分为**平台访问**（控制平面）和**数据�
 
 <Procedures>
 
-1. [管理平台用户](./manage-platform-users#invite-organization-users)，或为应用程序或自动化工作负载管理服务账号。
+1. [管理平台用户](./manage-platform-users#invite-organization-users)，或为应用程序或自动化工作负载[管理服务账号](./manage-service-accounts)。
 
 1. 为成员、组或服务账号[管理平台角色](./manage-platform-roles#predefined-organization-roles)。角色包含的权限决定该主体可以在组织级执行哪些操作。
 
@@ -128,7 +128,7 @@ Zilliz Cloud 将访问控制分为**平台访问**（控制平面）和**数据�
 
 </Procedures>
 
-组织级服务账号可以被授予对指定项目的访问权限。项目级服务账号仅限于创建它的项目，无法分配给其他项目。有关详情，请参阅管理服务账号。
+组织级服务账号可以被授予对指定项目的访问权限。项目级服务账号仅限于创建它的项目，无法分配给其他项目。有关详情，请参阅[管理服务账号](./manage-service-accounts)。
 
 </NextChannel>
 

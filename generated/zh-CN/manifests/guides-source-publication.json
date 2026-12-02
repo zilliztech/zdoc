@@ -179,6 +179,7 @@
     "content/zh-CN/byoc/tutorials/management/auditing/view-activities.md",
     "content/zh-CN/byoc/tutorials/management/authentication/cluster-credentials.md",
     "content/zh-CN/byoc/tutorials/management/authentication/email-accounts.md",
+    "content/zh-CN/byoc/tutorials/management/authentication/manage-api-keys-next.md",
     "content/zh-CN/byoc/tutorials/management/authentication/manage-api-keys.md",
     "content/zh-CN/byoc/tutorials/management/authentication/multi-factor-auth.md",
     "content/zh-CN/byoc/tutorials/management/backup-and-restore/create-backup.md",
@@ -208,6 +209,7 @@
     "content/zh-CN/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
     "content/zh-CN/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
     "content/zh-CN/byoc/tutorials/management/identity-management/manage-platform-users.md",
+    "content/zh-CN/byoc/tutorials/management/identity-management/manage-service-accounts.md",
     "content/zh-CN/byoc/tutorials/management/identity-management/single-sign-on-with-okta.md",
     "content/zh-CN/byoc/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
     "content/zh-CN/byoc/tutorials/management/limits/api-comparison.md",
@@ -489,6 +491,7 @@
     "content/zh-CN/guides/tutorials/management/auditing/view-activities.md",
     "content/zh-CN/guides/tutorials/management/authentication/cluster-credentials.md",
     "content/zh-CN/guides/tutorials/management/authentication/email-accounts.md",
+    "content/zh-CN/guides/tutorials/management/authentication/manage-api-keys-next.md",
     "content/zh-CN/guides/tutorials/management/authentication/manage-api-keys.md",
     "content/zh-CN/guides/tutorials/management/authentication/multi-factor-auth.md",
     "content/zh-CN/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md",
@@ -543,6 +546,7 @@
     "content/zh-CN/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
     "content/zh-CN/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
     "content/zh-CN/guides/tutorials/management/identity-management/manage-platform-users.md",
+    "content/zh-CN/guides/tutorials/management/identity-management/manage-service-accounts.md",
     "content/zh-CN/guides/tutorials/management/identity-management/single-sign-on-with-okta.md",
     "content/zh-CN/guides/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
     "content/zh-CN/guides/tutorials/management/ip-allowlists/setup-whitelist.md",
@@ -615,9 +619,9 @@
   "records": [
     {
       "path": "content/zh-CN/byoc/tutorials/client-libraries/install-sdks.md",
-      "sha256": "3556e878349622b42b131139513b5e93b750f4784a972b0eb6d4a23e8f0b53bc",
+      "sha256": "64758167ea669d0e09661345b7fc866d72962c49fee65fa31849ada8e8845945",
       "docToken": "Jo4bwNi6zi4zlHkN2bWcewFYnDc",
-      "revisionId": "724"
+      "revisionId": "727"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/analyzer/analyzer-filters/alphanumonly-filter.md",
@@ -1587,7 +1591,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/access-control/access-control-overview.md",
-      "sha256": "fa01107d3a0291d3541f8204c14bdb1a13a3a40eab65968e9221bcb1d95d804d",
+      "sha256": "b55a8f22374359f171cdd273f98f8ba565c237b761bd45bd982faeb8c76331aa",
       "docToken": "HA7nwc7s2i1mmDkdT62cAyZxnwb",
       "revisionId": "205"
     },
@@ -1659,7 +1663,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/authentication/cluster-credentials.md",
-      "sha256": "b73c8381016b1b959b587025375b2e015f347261b37ac6b05d81feb2911a77b5",
+      "sha256": "2011e3689a906ad1aab281bba5b381c1a5096876333d52a3754ac68a99601870",
       "docToken": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
       "revisionId": "448"
     },
@@ -1670,14 +1674,20 @@
       "revisionId": "537"
     },
     {
+      "path": "content/zh-CN/byoc/tutorials/management/authentication/manage-api-keys-next.md",
+      "sha256": "0b87c4fbd2046b9451406d66ed5a3ec83de0ddf9ed6808444e55ee60b7bb8c98",
+      "docToken": "Fjz9wIldqis3VPkrBJncZGmKnRc",
+      "revisionId": "60"
+    },
+    {
       "path": "content/zh-CN/byoc/tutorials/management/authentication/manage-api-keys.md",
-      "sha256": "364f3044b133cb85aa2133b7a83ae74a612f3877faf297b76a35bb213766e7dd",
+      "sha256": "c6e708837546db44fdd12656b8ae41307e27823e26b51cff2d0ec2402713c58b",
       "docToken": "UGzNwB4TmiqTozkJvarceRdenif",
       "revisionId": "1620"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/authentication/multi-factor-auth.md",
-      "sha256": "02fb86bcfb5829061d6e9312d1dde6fd392f60046a2b00bae94c1c371c95de93",
+      "sha256": "99dec1ae40644597d654831ec1d38437bb1ee904580b0df70f7215b8d8782dee",
       "docToken": "EWAWwESijisVHFkoAEbcfhvPnZb",
       "revisionId": "405"
     },
@@ -1755,7 +1765,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-      "sha256": "12d0bb24360954f15f90f0f8c8082cd954cc9ccd0f9bb891451f64adf7464c86",
+      "sha256": "26636dbf4af07af5b8edd419737d18f01c23d38e715c31bf4821c1612f95b87f",
       "docToken": "HU31wDHCCiN9qIknZ2fcLmconNh",
       "revisionId": "419"
     },
@@ -1821,7 +1831,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/identity-management-overview.md",
-      "sha256": "504b0c7f0318e033adc50e070871fe66321fc730492e845c689ad4c9a2bd0749",
+      "sha256": "a210eb3d9316f1f99e7be17e96589e21ff844cff5cb2b9330ec9fbad845f24cb",
       "docToken": "S5oBwPIf6iNkSrkEyHYcvpJonSb",
       "revisionId": "124"
     },
@@ -1839,13 +1849,19 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/manage-platform-users.md",
-      "sha256": "dddfd3acae506fa443f899de08cbde52e027e096d8b53c200b4217df9f952baa",
+      "sha256": "441cfaec2496bc023780b9871ca6e6b4df29b30aaf20b566a91952add949cd50",
       "docToken": "MFCMwKsYVi5VLUkag4HcC0yGnZd",
       "revisionId": "175"
     },
     {
+      "path": "content/zh-CN/byoc/tutorials/management/identity-management/manage-service-accounts.md",
+      "sha256": "103e7f7dcc634c7aa8ad5c6c782c35136f888f8a2d0c046c3b31392b5da75827",
+      "docToken": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
+      "revisionId": "27"
+    },
+    {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/single-sign-on-with-okta.md",
-      "sha256": "b18469f7520280d1e6fce5260567cd096fea90df52bb7903ac1313998557f649",
+      "sha256": "44b3492568ed9a3825f05fd932c1d7d5dba50301f265b2fb62641564f3913854",
       "docToken": "BRygwmdMOiyW0Ckd439cJwR6nHf",
       "revisionId": "442"
     },
@@ -2001,9 +2017,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
-      "sha256": "453e985c74454f1032b542259a446b6f5d0abf616e9877ce7bdca27b84beae81",
+      "sha256": "a88559cc69027cd7830e817a7c30c7cc90823b2c85e88b654da9da7e80eab035",
       "docToken": "YtUYwMN6diDi9mkOK18cdrTUn1e",
-      "revisionId": "30"
+      "revisionId": "32"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md",
@@ -2109,7 +2125,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/tools/terraform-provider.md",
-      "sha256": "c26a765946cfdb10a30d39ee271b6e5bcab07cf471b2154c47c43cf800b6657d",
+      "sha256": "5add6edc32f32e8bde13f390274ee4de1dc9ad5ee24b8218f093241a45a9fa22",
       "docToken": "GMnbw5a3kigAudkf5TqcaBJFnkd",
       "revisionId": "24"
     },
@@ -2121,9 +2137,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/client-libraries/install-sdks.md",
-      "sha256": "2ff0cc6ebddf20d73735d175c1088efcf99ec5c8b83919257d24520f138d87a7",
+      "sha256": "63789972fb3f7bddb023638a9d5b5843317d35a4a1323bec36410c1bd81a2bc4",
       "docToken": "Jo4bwNi6zi4zlHkN2bWcewFYnDc",
-      "revisionId": "724"
+      "revisionId": "727"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/alphanumonly-filter.md",
@@ -3447,7 +3463,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/access-control/access-control-overview.md",
-      "sha256": "03253abbb89b76c5d1b33a95627736bfb04779bb18708df1ed847197b8ec0076",
+      "sha256": "16e6bed287ec43dc011f36e02f08711d24cc89a07bda4e850831053c21d65e4c",
       "docToken": "HA7nwc7s2i1mmDkdT62cAyZxnwb",
       "revisionId": "205"
     },
@@ -3519,7 +3535,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/authentication/cluster-credentials.md",
-      "sha256": "2eb212230194924d0dbf46552b51b11f3cca3704d2e3733d37d5e4373e829fb7",
+      "sha256": "1b3c09a58ad91e35cabefc990219a4fba8c292ede9f719dc933f4f3f1bf0df6d",
       "docToken": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
       "revisionId": "448"
     },
@@ -3530,14 +3546,20 @@
       "revisionId": "537"
     },
     {
+      "path": "content/zh-CN/guides/tutorials/management/authentication/manage-api-keys-next.md",
+      "sha256": "05813da4999d6ed2eccd79a8b29568cb77de4b0e894e9d6766de0640bf3712f5",
+      "docToken": "Fjz9wIldqis3VPkrBJncZGmKnRc",
+      "revisionId": "60"
+    },
+    {
       "path": "content/zh-CN/guides/tutorials/management/authentication/manage-api-keys.md",
-      "sha256": "c01067d203ab41dc30005369dbaec5ad37082046bba1a79523e7b14d7ddd717f",
+      "sha256": "47c0736dc507657657bebf5e91e1d6da0e88c0409a4de20957d41787cd9be369",
       "docToken": "UGzNwB4TmiqTozkJvarceRdenif",
       "revisionId": "1620"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/authentication/multi-factor-auth.md",
-      "sha256": "8b5fb1c5a8921e55dcb67deb475a8e4d7ac24bf2b0f9574473d4163ffb0bd7df",
+      "sha256": "cc5e2289fd81079a174803bda929efa965a2b2c48ffa57372b00bbeed3299676",
       "docToken": "EWAWwESijisVHFkoAEbcfhvPnZb",
       "revisionId": "405"
     },
@@ -3657,7 +3679,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-      "sha256": "da34235f8b89287c419e92f33184e26ab5fb61c269183ae44cb0c8e0c8f747a4",
+      "sha256": "759f867da470a61f3ed3b610bb25ebb3025f2ff5289601e19fa24dcacdfabe25",
       "docToken": "HU31wDHCCiN9qIknZ2fcLmconNh",
       "revisionId": "419"
     },
@@ -3831,7 +3853,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/identity-management-overview.md",
-      "sha256": "2230d14f76beb9a8aa10e6dc5c6a59067167458767c35800ccb69f380b3bc875",
+      "sha256": "fdd5acf4327c6aec1ad2c2e31187c16bfca6918e7807f90fcb4f930d2cc97669",
       "docToken": "S5oBwPIf6iNkSrkEyHYcvpJonSb",
       "revisionId": "124"
     },
@@ -3849,13 +3871,19 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-platform-users.md",
-      "sha256": "ce2eb95ffac091f131781bc3d483ca84416d563b5c78ba51bf88ff6c3c0d134c",
+      "sha256": "b854c7ea19d6460b2b2554409fa80d315698a32fb000defd3513b329ab0755b2",
       "docToken": "MFCMwKsYVi5VLUkag4HcC0yGnZd",
       "revisionId": "175"
     },
     {
+      "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-service-accounts.md",
+      "sha256": "e112128b26733ba8d133b3c042a8f664de632fc8cf9a7a080c8d88b84a9aae12",
+      "docToken": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
+      "revisionId": "27"
+    },
+    {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/single-sign-on-with-okta.md",
-      "sha256": "133f53ec609bccd3f4db9b721750e4040edf3eae0ca1e8091b62a024ad241657",
+      "sha256": "247bb7c79f976b4dffe405ca2cd2a6370615babfdf4381a2c6888a8c1120b90a",
       "docToken": "BRygwmdMOiyW0Ckd439cJwR6nHf",
       "revisionId": "442"
     },
@@ -4101,9 +4129,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
-      "sha256": "34e8f34ae61b80f950f52af398bd6800fbafbe9af7efcf0c08aa80740e1c5ad8",
+      "sha256": "b3eca95534948a42f76b16a828edddc76bc5a7be262066e349837ca92441f094",
       "docToken": "YtUYwMN6diDi9mkOK18cdrTUn1e",
-      "revisionId": "30"
+      "revisionId": "32"
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md",
@@ -4239,19 +4267,19 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/terraform-provider.md",
-      "sha256": "5ffd52f339a97e23c792fcdccea84b1a82da35f8c20245c4100e75aff1e76d85",
+      "sha256": "755306ef8bba33e923551852116d8adf81ee5d04c6e3e1a528e5bb904f5d666f",
       "docToken": "GMnbw5a3kigAudkf5TqcaBJFnkd",
       "revisionId": "24"
     },
     {
       "path": "generated/zh-CN/sidebars/guides-byoc.sidebar.js",
-      "sha256": "8abc00b7791b09c439ba9f0408ed61af2021b3e7b5167b3021a9a12e61f74edc",
+      "sha256": "e431840b42decf912070e73224cb2d22129ef07143185c5f1e124e507a8ac130",
       "docToken": null,
       "revisionId": null
     },
     {
       "path": "generated/zh-CN/sidebars/guides.sidebar.js",
-      "sha256": "487759023ecc4090262e0ee91e0f03fdbb79e5222ab679604fd31ce6955387fb",
+      "sha256": "724b39a5d4a4f947f306a3928ce8931d75b69b6de2cb74fd28c7c517e539ae83",
       "docToken": null,
       "revisionId": null
     },

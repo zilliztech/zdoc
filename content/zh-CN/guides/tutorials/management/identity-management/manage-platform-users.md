@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本指南介绍 Zilliz Cloud 中的两类平台用户：组织用户和项目用户，并说明如何管理它们。 | Cloud"
 type: origin
 token: MFCMwKsYVi5VLUkag4HcC0yGnZd
-sidebar_position: 2
+sidebar_position: 3
 displayed_sidebar: default
 
 ---
@@ -142,7 +142,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Admonition type="info" title="说明">
 
-移除成员后，该成员的个人 API 密钥将失效，使用该密钥的应用程序将无法通过身份验证。移除成员前，请将受影响的应用程序切换到其他有效凭证。对于生产应用程序和自动化工作负载，请使用服务账号及其 API 密钥。移除成员的操作无法撤销。
+移除成员后，该成员的个人 API 密钥将失效，使用该密钥的应用程序将无法通过身份验证。移除成员前，请将受影响的应用程序切换到其他有效凭证。对于生产应用程序和自动化工作负载，请使用[服务账号](./manage-service-accounts)及其 API 密钥。移除成员的操作无法撤销。
 
 </Admonition>
 

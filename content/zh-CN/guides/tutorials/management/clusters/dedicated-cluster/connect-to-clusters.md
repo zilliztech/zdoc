@@ -53,7 +53,7 @@ import TabItem from '@theme/TabItem';
 
 <NextChannel action="include">
 
-对于生产应用程序，请使用具有目标集群所需访问权限的服务账号及其 API 密钥。有关创建和保存密钥的步骤，请参阅 API 密钥。在 BYOC 项目中，请使用 `username:password` 格式的集群凭证执行集群数据操作。
+对于生产应用程序，请使用具有目标集群所需访问权限的[服务账号](./manage-service-accounts)及其 API 密钥。有关创建和保存密钥的步骤，请参阅 [API 密钥](./manage-api-keys-next)。在 BYOC 项目中，请使用 `username:password` 格式的集群凭证执行集群数据操作。
 
 </NextChannel>
 

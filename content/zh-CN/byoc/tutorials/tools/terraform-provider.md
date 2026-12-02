@@ -52,15 +52,15 @@ Zilliz 提供全托管 Milvus 服务，在安全设计的基础上简化向量�
 
 <Procedures>
 
-1. 创建服务账号，并仅为其分配 Terraform 操作所需的角色。
+1. [创建服务账号](./manage-service-accounts)，并仅为其分配 Terraform 操作所需的角色。
 
-1. 为服务账号创建 API 密钥。密钥显示时请复制或下载，并安全保存。
+1. 为服务账号[创建 API 密钥](./manage-api-keys-next)。密钥显示时请复制或下载，并安全保存。
 
 1. 配置 Provider 使用该 API 密钥。
 
 </Procedures>
 
-有关 API 密钥管理和轮换的详情，请参阅 API 密钥。
+有关 API 密钥管理和轮换的详情，请参阅 [API 密钥](./manage-api-keys-next)。
 
 </NextChannel>
 

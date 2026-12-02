@@ -2056,6 +2056,15 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "tutorials/management/identity-management/manage-service-accounts",
+        "label": "管理服务账号",
+        "key": "doc:tutorials/management/identity-management/manage-service-accounts",
+        "customProps": {
+          "channel": "next"
+        }
+      },
+      {
+        "type": "doc",
         "id": "tutorials/management/identity-management/manage-platform-users",
         "label": "管理平台用户",
         "key": "doc:tutorials/management/identity-management/manage-platform-users"
@@ -2228,7 +2237,19 @@ module.exports = [
         "type": "doc",
         "id": "tutorials/management/authentication/manage-api-keys",
         "label": "API 密钥",
-        "key": "doc:tutorials/management/authentication/manage-api-keys"
+        "key": "doc:tutorials/management/authentication/manage-api-keys",
+        "customProps": {
+          "channel": "retire-in-next"
+        }
+      },
+      {
+        "type": "doc",
+        "id": "tutorials/management/authentication/manage-api-keys-next",
+        "label": "API 密钥",
+        "key": "doc:tutorials/management/authentication/manage-api-keys-next",
+        "customProps": {
+          "channel": "next"
+        }
       },
       {
         "type": "doc",
@@ -2511,6 +2532,12 @@ module.exports = [
         "href": "/reference/cpp",
         "label": "C++",
         "key": "link:tutorials/client-libraries/cpp"
+      },
+      {
+        "type": "link",
+        "href": "/reference/rust",
+        "label": "Rust",
+        "key": "link:tutorials/client-libraries/rust"
       }
     ]
   },
