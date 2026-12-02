@@ -234,8 +234,8 @@ function assessLegacyBootstrap({target, group, state, sourceManifest, repository
     }
     if (record.sourceHash !== source.sourceHash && !(entry.kind === 'translated' && record.sourceCommit !== parsedSourceManifest.sourceCommit)) {
       // Pending and language-excluded records are checkpoint-scoped bookkeeping
-      // and must be anchored to the current source manifest, and a record that
-      // claims the current sourceCommit must carry the current bytes. A
+      // and must carry the current source manifest's sourceHash, and a record
+      // that claims the current sourceCommit must carry the current bytes. A
       // translated record anchored at an earlier checkpoint may legitimately
       // lag the current source (the English landing changed since the last
       // translation run); its on-disk target hash is verified below to prove
