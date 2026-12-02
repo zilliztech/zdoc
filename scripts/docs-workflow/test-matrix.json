@@ -250,6 +250,7 @@
         "packages/docs-tooling/src/reference/rest/meta/fragment-migration.json",
         "packages/docs-tooling/src/reference/rest/meta/titles.json",
         "packages/docs-tooling/src/reference/rest/meta/descriptions.json",
+        "packages/docs-tooling/src/reference/rest/meta/plane-config.json",
         "packages/docs-tooling/src/reference/rest/specLoader.js",
         "packages/docs-tooling/src/reference/rest/specLoader.test.js",
         "packages/docs-tooling/src/reference/rest/integratedSpecBuilder.js",
@@ -298,7 +299,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "REST OpenAPI fragments feed fragment migration, lifecycle evidence, integrated specs, and publication artifacts; the zh title table (titles.json) is written by the refresh land step alongside fragment changes."
+      "reason": "REST OpenAPI fragments feed fragment migration, lifecycle evidence, integrated specs, and publication artifacts; the zh title table (titles.json) is written by the refresh land step alongside fragment changes, and plane-config.json carries the control-plane keyword routing consumed at build time (tag slug) and runtime (endpoint path)."
     },
     {
       "id": "rest-upstream-pipeline",
@@ -764,7 +765,7 @@
       ],
       "focusedTests": [
         "pnpm vitest run packages/docs-tooling/src/manuals",
-        "node --test scripts/docs-workflow/prepare-shared-upstream.test.js"
+        "node --test scripts/docs-workflow/content-groups.test.js scripts/docs-workflow/group-paths.test.js scripts/docs-workflow/prepare-shared-upstream.test.js"
       ],
       "harnesses": [
         "pnpm test:replay:all"
@@ -773,7 +774,7 @@
         "pnpm test:workflow-policy",
         "node --test deploy/contracts/fetch-translation-workflow.test.mjs"
       ],
-      "reason": "Manual registry changes alter unit order, matrix jobs, artifact names, sidebars, and replay cardinality; the shared-docs upstream prep derives from the same group contract."
+      "reason": "Manual registry changes alter unit order, matrix jobs, artifact names, sidebars, and replay cardinality; the shared-docs upstream prep derives from the same group contract. The pinned content-group list (including the fetch readiness gate's own suite) must enumerate every registered group — the rust wiring (#1515) updated the registry but not the pinned lists, which failed the fetch readiness gate on the first group=rust dispatch."
     },
     {
       "id": "shared-mdx-normalization",

@@ -63,7 +63,7 @@
             "name": "projectId",
             "in": "query",
             "description": "The ID of the project to which the alert rules belong.",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             },
@@ -782,7 +782,8 @@
                       "ja-JP": {
                         "description": "アラートルールの名前。"
                       }
-                    }
+                    },
+                    "required": false
                   },
                   "level": {
                     "type": "string",
@@ -3130,6 +3131,12 @@
                             "ON_DEMAND_QUERY_READY_COUNT",
                             "ON_DEMAND_QUERY_READY_DURATION_P50",
                             "ON_DEMAND_QUERY_READY_DURATION_P95",
+                            "ON_DEMAND_ENSURE_QN_START_DURATION_P50",
+                            "ON_DEMAND_ENSURE_QN_START_DURATION_P95",
+                            "ON_DEMAND_ENSURE_LOAD_COLLECTION_DURATION_P50",
+                            "ON_DEMAND_ENSURE_LOAD_COLLECTION_DURATION_P95",
+                            "ON_DEMAND_ENSURE_CHANNELS_READY_DURATION_P50",
+                            "ON_DEMAND_ENSURE_CHANNELS_READY_DURATION_P95",
                             "ON_DEMAND_CONFIGURED_CU_SIZE",
                             "ON_DEMAND_REQUEST_QPS",
                             "ON_DEMAND_REQUEST_QPM",
@@ -3526,6 +3533,80 @@
           }
         },
         "security": []
+      }
+    },
+    "/v2/clusters/{CLUSTER_ID}/metrics/export": {
+      "get": {
+        "summary": "Export Cluster Metrics",
+        "description": "Export raw Prometheus-formatted metrics for a specific cluster.",
+        "tags": [
+          "Metrics & Alerts (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "CLUSTER_ID",
+            "in": "path",
+            "description": "ID of the target cluster.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "inxx-xxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "目标集群 ID。"
+              },
+              "ja-JP": {
+                "description": "ターゲットクラスターの ID。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "成功。"
+              },
+              "ja-JP": {
+                "description": "成功しました。"
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "导出集群指标",
+            "description": "以 Prometheus 文本格式导出指定集群的监控指标。"
+          },
+          "ja-JP": {
+            "summary": "クラスターメトリクスのエクスポート",
+            "description": "指定したクラスターの Prometheus 形式の生メトリクスをエクスポートします。"
+          }
+        },
+        "x-next-channel": "include"
       }
     }
   },
