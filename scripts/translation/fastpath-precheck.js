@@ -341,6 +341,7 @@ function runFastpath(argv, dependencies = createDependencies()) {
     finalChanged.add('generated/zh-CN/sidebars/go.sidebar.js')
     finalChanged.add('generated/zh-CN/sidebars/cli.sidebar.js')
     finalChanged.add('generated/zh-CN/sidebars/cpp.sidebar.js')
+    finalChanged.add('generated/zh-CN/sidebars/rust.sidebar.js')
     finalChanged.add('generated/zh-CN/sidebars/restful.sidebar.js')
   }
   for (const line of finalNameStatus.stdout.split('\n')) {
