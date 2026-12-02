@@ -198,7 +198,7 @@ export async function acquireBatchRunLease(evidence: EvidenceStore, replay?: Bat
       return bytes
     },
   } : coordinatorReads(token, lifetime?.signal)
-  const selected = await selectBatchFetchRun(api)
+  const selected = await selectBatchFetchRun(api, {replay: Boolean(fixture)})
   const facts = await retainedMetadata(api, selected.id)
   if (!sameBatchFetchRun(selected, facts.run)) throw Error('BATCH_RUN_BINDING_INVALID')
   const publication = boundArtifact(facts.artifacts, facts.run, `publication-results-fetch-${selected.id}-1`)

@@ -6,7 +6,7 @@ import { retainedMetadata, type ReadonlyGitHub } from './github'
 import { coordinatorBodyReader, LifecycleHttpError, metadataLimit } from './guides-lifecycle-transport'
 import { latestGuidesRun, stepWindow, successfulJob } from './guides-run-metadata'
 
-const maximumRequests = 63 // repo, run, jobs/artifacts (20 pages each), two histories (10 each), dev
+const maximumRequests = 100 // repo, run, jobs/artifacts, two histories, non-Guides run checks, dev
 const requestBytes = 33
 const replyHeaderBytes = 5
 

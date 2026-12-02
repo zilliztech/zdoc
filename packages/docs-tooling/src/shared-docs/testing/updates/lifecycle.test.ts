@@ -229,3 +229,56 @@ it('checks both workflow histories and holds on newer activity, other attempts a
   expect(await check([response(prior, 101), response([row], 100)])).toBe(false)
   expect(await check([response([row], 1000)])).toBe(false)
 })
+
+it('skips proven non-Guides Fetch runs in selectBatchFetchRun and latestGuidesRun while failing closed on Guides runs', async () => {
+  const {latestGuidesRun, selectBatchFetchRun} = await import('../../adapters/updates/guides-run-metadata')
+  const baseRun = {
+    repository: {id: 660446555}, head_repository: {id: 660446555}, workflow_id: 83360731,
+    path: '.github/workflows/fetch-docs.yml', head_branch: 'master', run_attempt: 1, head_sha: 'a'.repeat(40),
+  }
+  const guidesRun = {...baseRun, id: 10, event: 'schedule', status: 'completed', conclusion: 'success', updated_at: new Date(now + 60_000).toISOString()}
+  const rustFailed = {...baseRun, id: 11, event: 'workflow_dispatch', actor: {id: 7}, triggering_actor: {id: 7}, status: 'completed', conclusion: 'failure', updated_at: new Date(now + 120_000).toISOString()}
+  const rustSucceeded = {...baseRun, id: 12, event: 'workflow_dispatch', actor: {id: 7}, triggering_actor: {id: 7}, status: 'completed', conclusion: 'success', updated_at: new Date(now + 180_000).toISOString()}
+  const guidesFailed = {...baseRun, id: 13, event: 'workflow_dispatch', actor: {id: 7}, triggering_actor: {id: 7}, status: 'completed', conclusion: 'failure', updated_at: new Date(now + 240_000).toISOString()}
+  const jobsByRun = new Map<number, any[]>([
+    [11, [
+      {id: 1, run_id: 11, run_attempt: 1, name: 'prepare', status: 'completed', conclusion: 'success'},
+      {id: 2, run_id: 11, run_attempt: 1, name: 'produce_rust / produce', status: 'completed', conclusion: 'failure'},
+      {id: 3, run_id: 11, run_attempt: 1, name: 'produce_guides_sources', status: 'completed', conclusion: 'skipped'},
+      {id: 4, run_id: 11, run_attempt: 1, name: 'produce_guides', status: 'completed', conclusion: 'skipped'},
+    ]],
+    [12, [
+      {id: 5, run_id: 12, run_attempt: 1, name: 'prepare', status: 'completed', conclusion: 'success'},
+      {id: 6, run_id: 12, run_attempt: 1, name: 'produce_rust / produce', status: 'completed', conclusion: 'success'},
+      {id: 7, run_id: 12, run_attempt: 1, name: 'produce_guides_sources', status: 'completed', conclusion: 'skipped'},
+      {id: 8, run_id: 12, run_attempt: 1, name: 'produce_guides', status: 'completed', conclusion: 'skipped'},
+    ]],
+    [13, [
+      {id: 9, run_id: 13, run_attempt: 1, name: 'prepare', status: 'completed', conclusion: 'success'},
+      {id: 10, run_id: 13, run_attempt: 1, name: 'produce_guides_sources / fetch', status: 'completed', conclusion: 'success'},
+      {id: 11, run_id: 13, run_attempt: 1, name: 'produce_guides / assemble', status: 'completed', conclusion: 'failure'},
+    ]],
+  ])
+  const mkApi = (runs: any[]) => ({
+    zip: async () => new Uint8Array(),
+    get: async (path: string) => {
+      if (path.endsWith('fetch-docs.yml/runs?branch=master&per_page=1')) return {workflow_runs: runs.slice(0, 1)}
+      if (path.endsWith('fetch-docs.yml/runs?branch=master&per_page=20')) return {workflow_runs: runs}
+      if (path.includes('fetch-guides-requested.yml/runs')) return {total_count: 0, workflow_runs: []}
+      if (path.includes('fetch-docs.yml/runs?created=')) return {total_count: runs.length, workflow_runs: runs}
+      const match = path.match(/actions\/runs\/(\d+)\/attempts\/1\/jobs/)
+      if (match) {
+        const jobs = jobsByRun.get(Number(match[1])) ?? []
+        return {total_count: jobs.length, jobs}
+      }
+      throw new Error('Unexpected path: ' + path)
+    },
+  })
+  // Both failed and succeeded non-Guides runs are skipped to select the latest Guides Fetch.
+  expect((await selectBatchFetchRun(mkApi([rustFailed, rustSucceeded, guidesRun]))).id).toBe(10)
+  expect((await selectBatchFetchRun(mkApi([rustSucceeded, guidesRun]))).id).toBe(10)
+  expect(await latestGuidesRun(mkApi([rustFailed, rustSucceeded, guidesRun]), guidesRun, now)).toBe(true)
+  // A newer Guides-affecting failure still fails closed.
+  await expect(selectBatchFetchRun(mkApi([rustFailed, guidesFailed, guidesRun]))).rejects.toThrow('BATCH_FETCH_UNAVAILABLE')
+  expect(await latestGuidesRun(mkApi([rustFailed, guidesFailed, guidesRun]), guidesRun, now)).toBe(false)
+})

@@ -400,13 +400,13 @@ export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; 
   let count = 0, total = 0
   const api: ReadonlyGitHub = {async get(path) {
     signal?.throwIfAborted()
-    if (++count > 63) throw Error('BATCH_FINAL_METADATA_LIMIT')
+    if (++count > 100) throw Error('BATCH_FINAL_METADATA_LIMIT')
     const bytes = raw ? await raw.read(path) : await read(path, 16 * 1024 * 1024, 30_000)
     total += bytes.length
     if (total > 64 * 1024 * 1024) throw Error('BATCH_FINAL_METADATA_LIMIT')
     signal?.throwIfAborted(); return parseStrictJson(bytes)
   }, async zip() {throw Error('BATCH_FINAL_ARCHIVE_REQUEST_INVALID')}}
-  const selected = await selectBatchFetchRun(api)
+  const selected = await selectBatchFetchRun(api, {replay: replay !== undefined})
   if (selected.id !== expected.run.id || selected.head_sha !== expected.run.head) throw Error('BATCH_FINAL_RUN_CHANGED')
   const facts = await retainedMetadata(api, expected.run.id), {run} = facts
   if (!sameBatchFetchRun(selected, run)) throw Error('BATCH_FINAL_RUN_CHANGED')
