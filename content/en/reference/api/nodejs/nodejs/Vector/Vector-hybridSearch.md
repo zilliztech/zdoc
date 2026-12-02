@@ -259,7 +259,7 @@ await milvusClient.hybridSearch({
 
     A function-based reranker. Also accepted through **rerank**. See [FunctionScore](./Vector-FunctionScore).
 
-- **function_chains** (*FunctionChain* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
 
     Optional server-side chains applied after the sub-search results are merged. A hybrid search can also set chains on individual ANN requests.
 
@@ -309,7 +309,7 @@ await milvusClient.hybridSearch({
 
 - **highlighter** (*Highlighter*) -
 
-    A highlighter for the search results. See Highlighter.
+    A highlighter for the search results. See [Highlighter](./Vector-Highlighter).
 
 - **db_name** (*string*) -
 
@@ -417,7 +417,7 @@ Each element in the `data` array is a **HybridSearchSingleReq** object that defi
 
     Custom transformers for special vector types such as BFloat16Vector and Float16Vector.
 
-- **function_chains** (*FunctionChain* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
 
     Optional server-side chains for this ANN request.
 

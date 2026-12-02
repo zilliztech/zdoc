@@ -247,7 +247,7 @@ await milvusClient.search({
 
     A reranking strategy with its custom parameters. You can either use a **RerankerObj**, a **FunctionObject**, or a **FunctionScore**. See [RerankerObj](./Vector-RerankerObj) and [FunctionObject](./Collections-FunctionObject).
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     The fields to order the search results by. Optional.
 
@@ -469,11 +469,11 @@ await milvusClient.search({
 
     A function-based reranker. Also accepted through **rerank**. See [FunctionScore](./Vector-FunctionScore).
 
-- **function_chains** (*FunctionChain* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
 
     Server-side processing chains applied to the search candidates. Optional.
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     The fields to order the search results by. Optional.
 
@@ -551,7 +551,7 @@ await milvusClient.search({
 
 - **highlighter** (*Highlighter*) -
 
-    A highlighter for the search results. See Highlighter.
+    A highlighter for the search results. See [Highlighter](./Vector-Highlighter).
 
 - **timeout** (*number*) -
 

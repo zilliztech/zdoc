@@ -700,6 +700,15 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "api/nodejs/nodejs/Vector/Vector-FunctionChain",
+        "label": "FunctionChain",
+        "key": "doc:api/nodejs/nodejs/Vector/vector-functionchain",
+        "customProps": {
+          "channel": "next"
+        }
+      },
+      {
+        "type": "doc",
         "id": "api/nodejs/nodejs/Vector/Vector-delete",
         "label": "delete()",
         "key": "doc:api/nodejs/nodejs/Vector/vector-delete"
@@ -748,6 +757,15 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "api/nodejs/nodejs/Vector/Vector-Highlighter",
+        "label": "Highlighter",
+        "key": "doc:api/nodejs/nodejs/Vector/vector-highlighter",
+        "customProps": {
+          "channel": "next"
+        }
+      },
+      {
+        "type": "doc",
         "id": "api/nodejs/nodejs/Vector/Vector-queryIterator",
         "label": "queryIterator()",
         "key": "doc:api/nodejs/nodejs/Vector/vector-queryiterator"
@@ -775,6 +793,12 @@ module.exports = [
         "id": "api/nodejs/nodejs/Vector/Vector-NumberArrayId",
         "label": "NumberArrayId",
         "key": "doc:api/nodejs/nodejs/Vector/vector-numberarrayid"
+      },
+      {
+        "type": "doc",
+        "id": "api/nodejs/nodejs/Vector/Vector-OrderByFields",
+        "label": "OrderByFields",
+        "key": "doc:api/nodejs/nodejs/Vector/vector-orderbyfields"
       },
       {
         "type": "doc",

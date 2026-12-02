@@ -162,11 +162,11 @@ await milvusClient.query(data)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     The fields to order the query results by. Optional.
 
-- **order_by** (*OrderByFields*) -
+- **order_by** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     Alias for order_by_fields. Optional.
 
@@ -260,11 +260,11 @@ await milvusClient.query(data)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     The fields to order the query results by. Optional.
 
-- **order_by** (*OrderByFields*) -
+- **order_by** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     Alias for order_by_fields. Optional.
 
@@ -280,7 +280,7 @@ await milvusClient.query(data)
 
     Additional query parameters in key-value pairs. Optional.
 
-- **function_chains** (*FunctionChain* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
 
     An optional server-side **QUERY_SCAN** chain applied to the query results. Only one chain is supported, and it must contain at least one operation.
 

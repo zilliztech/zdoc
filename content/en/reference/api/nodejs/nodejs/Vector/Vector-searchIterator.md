@@ -145,7 +145,7 @@ await milvusClient.searchIterator({
 
     Whether **group_size** is strictly enforced in a grouping search.
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     The fields to order the search results by.
 
@@ -269,7 +269,7 @@ await milvusClient.searchIterator({
 
     Whether **group_size** is strictly enforced in a grouping search.
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     The fields to order the search results by.
 
@@ -295,7 +295,7 @@ await milvusClient.searchIterator({
 
 - **highlighter** (*Highlighter*) -
 
-    A highlighter for the search results. See Highlighter.
+    A highlighter for the search results. See [Highlighter](./Vector-Highlighter).
 
 - **rerank** (*[RerankerObj](./Vector-RerankerObj)* | *[FunctionObject](./Collections-FunctionObject)* | *[FunctionScore](./Vector-FunctionScore)*) -
 

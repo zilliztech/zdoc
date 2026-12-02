@@ -90,11 +90,11 @@ await milvusClient.queryIterator({
 
     The scalar fields used to group the aggregation results.
 
-- **order_by_fields** (*OrderByFields*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     The fields to order the query results by.
 
-- **order_by** (*OrderByFields*) -
+- **order_by** (*[OrderByFields](./Vector-OrderByFields)*) -
 
     An alias of **order_by_fields**.
 
