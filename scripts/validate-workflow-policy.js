@@ -1170,6 +1170,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       const zhBuildIndex = zhBuildRuns.indexOf('pnpm build:zh-CN')
       if (referenceIndex < 0 || zhBuildIndex < 0 || referenceIndex > zhBuildIndex ||
           !referenceNeeds.includes('build_zh_cn') ||
+          !/always\(\)/.test(String(referenceJob?.if || '')) ||
           referenceJob?.env?.ZH_CN_RESULT !== '${{ needs.build_zh_cn.result }}' ||
           !/test "\$ZH_CN_RESULT" = success/.test(referenceRuns)) {
         errors.push(`${file}: Chinese Reference validation must run before the Chinese build and in focused coverage`)

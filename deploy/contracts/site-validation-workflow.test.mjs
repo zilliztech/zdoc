@@ -319,6 +319,7 @@ test('site validation runs isolated named builds and a stable aggregate gate', a
   assert.doesNotMatch(jobBlock(workflow, 'tooling_checks'), /test:shared-docs|run-vitest-groups/);
   assert.match(workflow, /^  ownership_gate:$/m);
   assert.match(jobBlock(workflow, 'ownership_gate'), /if: needs\.classify\.outputs\.skip_content == 'true'/);
+  assert.match(jobBlock(workflow, 'ownership_gate'), /BASE_SHA: \$\{\{ needs\.classify\.outputs\.comparison_base_sha \|\| inputs\.base_sha \|\| github\.event\.pull_request\.base\.sha \|\| github\.event\.before \|\| github\.sha \}\}/);
   assert.match(jobBlock(workflow, 'ownership_gate'), /scripts\/docs-workflow\/ownership-gate\.js/);
   assert.match(workflow, /^  preserved_files_consistency:$/m);
   assert.match(jobBlock(workflow, 'preserved_files_consistency'), /if: needs\.classify\.outputs\.skip_content == 'true'/);
@@ -344,9 +345,32 @@ test('the grouped shared-docs gate is path-gated and split into two parallel job
   assert.match(manual, /shared_docs_tests="\$\{FILTER_SHARED_DOCS_TESTS:-true\}"/);
 
   const manualStep = parsed.jobs.classify.steps.find(step => step.id === 'manual');
-  const runManual = (site, filterSharedDocs) => {
-    const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'site-validation-manual-'));
-    try {
+  const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'site-validation-manual-'));
+  try {
+    const git = (...args) => execFileSync('git', args, {cwd: tmpDir, encoding: 'utf8'}).trim();
+    git('init', '-q');
+    git('config', 'user.email', 'test@example.invalid');
+    git('config', 'user.name', 'Test');
+    writeFileSync(path.join(tmpDir, 'README.md'), 'base\n');
+    git('add', 'README.md');
+    git('commit', '-q', '-m', 'base');
+    const baseSha = git('rev-parse', 'HEAD');
+
+    const commitFile = (relPath, content) => {
+      git('checkout', '-q', '--detach', baseSha);
+      mkdirSync(path.join(tmpDir, path.dirname(relPath)), {recursive: true});
+      writeFileSync(path.join(tmpDir, relPath), content);
+      git('add', relPath);
+      git('commit', '-q', '-m', `touch ${relPath}`);
+      return git('rev-parse', 'HEAD');
+    };
+
+    const unrelatedHead = commitFile('apps/docs/src/noop.ts', 'export const ok = true;\n');
+    const lockfileHead = commitFile('pnpm-lock.yaml', 'lockfileVersion: 9\n');
+    const vitestConfigHead = commitFile('vitest.config.ts', 'export default {};\n');
+    const sharedFetchHead = commitFile('packages/docs-tooling/src/lark/sharedPageRouting.test.js', '// test\n');
+
+    const runManual = (site, filterSharedDocs, {base = '', head = unrelatedHead} = {}) => {
       const outputFile = path.join(tmpDir, 'github-output');
       writeFileSync(outputFile, '');
       execFileSync('bash', ['-e', '-c', manualStep.run], {
@@ -356,6 +380,8 @@ test('the grouped shared-docs gate is path-gated and split into two parallel job
           GITHUB_OUTPUT: outputFile,
           SITE: site,
           FILTER_SHARED_DOCS_TESTS: filterSharedDocs,
+          BASE_SHA: base,
+          HEAD_SHA: head,
         },
       });
       return Object.fromEntries(
@@ -364,31 +390,54 @@ test('the grouped shared-docs gate is path-gated and split into two parallel job
           .split('\n')
           .map(line => line.split('=')),
       );
-    } finally {
-      rmSync(tmpDir, {recursive: true, force: true});
+    };
+
+    // Missing base_sha / empty filter fails closed to true.
+    assert.deepEqual(runManual('all', ''), {
+      build_en: 'true',
+      build_zh_cn: 'true',
+      reference_coverage: 'true',
+      tools_coverage: 'true',
+      shared_docs_tests: 'true',
+    });
+    // Explicit false without valid base_sha still fails closed to true.
+    assert.deepEqual(runManual('all', 'false', {base: '', head: unrelatedHead}), {
+      build_en: 'true',
+      build_zh_cn: 'true',
+      reference_coverage: 'true',
+      tools_coverage: 'true',
+      shared_docs_tests: 'true',
+    });
+    // Explicit false with valid base_sha and unrelated diff skips shared-docs gate.
+    assert.deepEqual(runManual('all', 'false', {base: baseSha, head: unrelatedHead}), {
+      build_en: 'true',
+      build_zh_cn: 'true',
+      reference_coverage: 'true',
+      tools_coverage: 'true',
+      shared_docs_tests: 'false',
+    });
+    // Indirect dependency / test-runner / shared-Fetch changes force shared_docs_tests=true.
+    for (const guardedHead of [lockfileHead, vitestConfigHead, sharedFetchHead]) {
+      assert.deepEqual(runManual('all', 'false', {base: baseSha, head: guardedHead}), {
+        build_en: 'true',
+        build_zh_cn: 'true',
+        reference_coverage: 'true',
+        tools_coverage: 'true',
+        shared_docs_tests: 'true',
+      });
     }
-  };
-  assert.deepEqual(runManual('all', ''), {
-    build_en: 'true',
-    build_zh_cn: 'true',
-    reference_coverage: 'true',
-    tools_coverage: 'true',
-    shared_docs_tests: 'true',
-  });
-  assert.deepEqual(runManual('all', 'false'), {
-    build_en: 'true',
-    build_zh_cn: 'true',
-    reference_coverage: 'true',
-    tools_coverage: 'true',
-    shared_docs_tests: 'false',
-  });
-  assert.deepEqual(runManual('all', 'true'), {
-    build_en: 'true',
-    build_zh_cn: 'true',
-    reference_coverage: 'true',
-    tools_coverage: 'true',
-    shared_docs_tests: 'true',
-  });
+    assert.deepEqual(runManual('all', 'true', {base: baseSha, head: unrelatedHead}), {
+      build_en: 'true',
+      build_zh_cn: 'true',
+      reference_coverage: 'true',
+      tools_coverage: 'true',
+      shared_docs_tests: 'true',
+    });
+    // Unexpected non-boolean FILTER_SHARED_DOCS_TESTS fails closed with non-zero exit.
+    assert.throws(() => runManual('all', 'maybe', {base: baseSha, head: unrelatedHead}));
+  } finally {
+    rmSync(tmpDir, {recursive: true, force: true});
+  }
   for (const [job, phases, evidence] of [
     ['shared_docs_light', '--phases light', 'light'],
     ['shared_docs_isolated', '--phases transactions,local-runner,update-prepare', 'isolated'],

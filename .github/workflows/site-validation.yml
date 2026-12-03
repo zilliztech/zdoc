@@ -129,13 +129,25 @@ jobs:
         env:
           SITE: '${{ inputs.site }}'
           FILTER_SHARED_DOCS_TESTS: '${{ steps.filters.outputs.shared_docs_tests }}'
+          BASE_SHA: '${{ steps.comparison.outputs.base_sha }}'
+          HEAD_SHA: '${{ steps.source.outputs.source_sha }}'
         run: |
           set -euo pipefail
           case "$SITE" in
             en) printf 'build_en=true\nbuild_zh_cn=false\nreference_coverage=false\ntools_coverage=false\nshared_docs_tests=false\n' ;;
             zh-CN) printf 'build_en=false\nbuild_zh_cn=true\nreference_coverage=true\ntools_coverage=true\nshared_docs_tests=false\n' ;;
             all)
-              shared_docs_tests="${FILTER_SHARED_DOCS_TESTS:-true}"
+              case "${FILTER_SHARED_DOCS_TESTS:-true}" in
+                true|false) shared_docs_tests="${FILTER_SHARED_DOCS_TESTS:-true}" ;;
+                *) echo "Unexpected FILTER_SHARED_DOCS_TESTS value: $FILTER_SHARED_DOCS_TESTS" >&2; exit 1 ;;
+              esac
+              if [[ "$shared_docs_tests" == 'false' ]]; then
+                if [[ -z "$BASE_SHA" || ! "$BASE_SHA" =~ ^[0-9a-f]{40}$ || "$BASE_SHA" =~ ^0{40}$ ]]; then
+                  shared_docs_tests=true
+                elif git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- | grep -Eq '^(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|packages/docs-tooling/package\.json|vitest\.config\.ts|packages/docs-tooling/src/mdx/|scripts/docs-workflow/guides-shared-(regeneration|publication)|packages/docs-tooling/src/lark/(sharedPage|sharedImageUploader|canonicalLinkAuditor|incrementalSharedReceipts))'; then
+                  shared_docs_tests=true
+                fi
+              fi
               printf 'build_en=true\nbuild_zh_cn=true\nreference_coverage=true\ntools_coverage=true\nshared_docs_tests=%s\n' "$shared_docs_tests"
               ;;
             *) exit 2 ;;
@@ -143,7 +155,9 @@ jobs:
           # Single-site dispatches validate one site's content and skip the
           # grouped shared-docs gate (shared_docs_tests=false above). site=all
           # keeps both full site builds and scopes shared_docs_tests from the
-          # exact base_sha diff when provided, failing closed to true otherwise.
+          # exact base_sha diff when provided, failing closed to true when
+          # base_sha is absent or when dependency/test-runner/MDX/shared-Fetch
+          # surfaces change.
 
   tooling_checks:
     name: Validate tooling consistency

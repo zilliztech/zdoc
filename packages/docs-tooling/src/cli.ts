@@ -261,7 +261,7 @@ function gitCommitSnapshot(repositoryRoot: string, commit: string, sourceRoot: s
     if (result.error || result.signal || result.status !== 0) {
       throw gitCommandFailure(result as ReferenceGitCommandResult, `Could not read declared source blob batch at ${commit}`);
     }
-    for (const [objectId, hash] of parseBlobBatch(result.stdout, batch)) {
+    for (const [objectId, hash] of parseBlobBatch(result.stdout, batch, 'Declared source blob batch')) {
       hashes.set(objectId, hash);
     }
   }
@@ -359,26 +359,34 @@ function parseHistoricalTree(listing: Buffer, commit: string): ReadonlyMap<strin
   return entries;
 }
 
-function parseBlobBatch(output: Buffer, objectIds: readonly string[]): ReadonlyMap<string, string> {
+function parseBlobBatch(
+  output: Buffer,
+  objectIds: readonly string[],
+  label = 'Historical source blob batch',
+): ReadonlyMap<string, string> {
   const hashes = new Map<string, string>();
   let offset = 0;
   for (const expectedObjectId of objectIds) {
     const headerEnd = output.indexOf(0x0a, offset);
-    if (headerEnd < 0) throw new Error(`Historical source blob batch response is truncated at ${expectedObjectId}`);
-    const [objectId, type, sizeText] = output.subarray(offset, headerEnd).toString('utf8').split(' ');
-    const size = Number(sizeText);
+    if (headerEnd < 0) throw new Error(`${label} response is truncated at ${expectedObjectId}`);
+    const parts = output.subarray(offset, headerEnd).toString('utf8').split(' ');
+    if (parts.length !== 3) {
+      throw new Error(`${label} returned an invalid header for ${expectedObjectId}`);
+    }
+    const [objectId, type, sizeText] = parts;
+    const size = /^\d+$/u.test(sizeText) ? Number(sizeText) : Number.NaN;
     if (objectId !== expectedObjectId || type !== 'blob' || !Number.isSafeInteger(size) || size < 0) {
-      throw new Error(`Historical source blob batch returned an invalid header for ${expectedObjectId}`);
+      throw new Error(`${label} returned an invalid header for ${expectedObjectId}`);
     }
     const contentsStart = headerEnd + 1;
     const contentsEnd = contentsStart + size;
     if (contentsEnd >= output.length || output[contentsEnd] !== 0x0a) {
-      throw new Error(`Historical source blob batch response is truncated at ${expectedObjectId}`);
+      throw new Error(`${label} response is truncated at ${expectedObjectId}`);
     }
     hashes.set(objectId, createHash('sha256').update(output.subarray(contentsStart, contentsEnd)).digest('hex'));
     offset = contentsEnd + 1;
   }
-  if (offset !== output.length) throw new Error('Historical source blob batch returned unexpected trailing data');
+  if (offset !== output.length) throw new Error(`${label} returned unexpected trailing data`);
   return hashes;
 }
 
