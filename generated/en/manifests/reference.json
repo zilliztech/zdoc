@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "0c9b107018cf51a2b5b77311cc977688d62d67a3",
+  "sourceCommit": "ebe3fc1151d970fcd269833b06615fc0566d545f",
   "records": [
     {
       "manual": "cli",
@@ -7700,7 +7700,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Client/Client-ConnectConfig.md",
-      "sourceHash": "b8371628751c601a24b3463a957b8d27d997a6b01c9fc0779169dd279ac899ef"
+      "sourceHash": "1b05fc39c2265e8d79717ffbec537242a42cb4ce04e0f52d66c15540495d13af"
     },
     {
       "manual": "rust",
@@ -7755,7 +7755,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-StructFieldSchema.md",
-      "sourceHash": "53f720318206edf6cccb71f4a492ace6c06b3206c569210667150d303ac6c1fd"
+      "sourceHash": "8d978b4832c1fd5f6403528af0dec9aa19cb26fc7381f3548efc10226c939d5f"
     },
     {
       "manual": "rust",
@@ -8300,12 +8300,12 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-get.md",
-      "sourceHash": "276c1af01bdd3db8b47e193c90915e81734958d671ed76748617a1f5ee8002a5"
+      "sourceHash": "dce349613b783f57b63848faa503867672a1038adfce77bb2dbb2e19bb279607"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-hybrid_search.md",
-      "sourceHash": "6ddda4db3c49990b55107801b41df41c07b0404ccd41fbb8839dcd52db19addc"
+      "sourceHash": "bdc02ddb8be5ae8d3b90aa5e55509a90f84c8b825423319a700faff21e787780"
     },
     {
       "manual": "rust",
@@ -8315,7 +8315,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-query.md",
-      "sourceHash": "aeef63520fde49c9c485e783f69a80734d4685af7ecd37ae44c29546a0ea1818"
+      "sourceHash": "5994d5fd280adf7beba91f7e32bb092f89b3b07fdc53d120b0e889612455fe3f"
     },
     {
       "manual": "rust",
@@ -8330,7 +8330,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-search.md",
-      "sourceHash": "d4fdad08e4e8b02476c9be489db60850aff1f74d38fe5b71208509e72916970e"
+      "sourceHash": "c6cb305fffcfc3d24dddcdeb37af6e84230356b35f6d9c614ac585b846b871d4"
     },
     {
       "manual": "rust",
@@ -8340,7 +8340,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-upsert.md",
-      "sourceHash": "af3f34b08faf2c4b753588c86b19d34263da4b63fa09bbb3bd05d5a55b8d84d8"
+      "sourceHash": "9310765ae67490388c65f93a7e6ccc24d0df5a7b081f393ba523521c2df7cd54"
     },
     {
       "manual": "rust",
