@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
-import { BatchGitStore, batchBudget, batchPageBudget, batchRenderCommitSet, exportBatchTree, measureBatchRenderFragments } from '../../adapters/updates/batch-source'
+import { BatchGitStore, batchBudget, batchDiscoveryBudget, batchPageBudget, batchRenderCommitSet, exportBatchTree, measureBatchRenderFragments } from '../../adapters/updates/batch-source'
 
 import { collectBatchDiscovery, observeBatchDiscovery, readBatchDiscoveryCapture, replayBatchDiscovery } from '../../adapters/updates/batch-discovery'
 import * as batchGitHub from '../../adapters/updates/batch-github'
@@ -48,6 +48,20 @@ it('bounds each page phase without restarting the page deadline or clearing its 
     clock.mockReturnValue(10_000 + 540_000)
     expect(() => page.remaining()).toThrow('OBSERVATION_DEADLINE')
     expect(() => page.remainingImageTime()).toThrow('OBSERVATION_DEADLINE')
+  } finally { clock.mockRestore() }
+})
+
+it('gives whole-batch discovery a bounded 6-minute deadline while keeping per-request limits', () => {
+  const clock = vi.spyOn(performance, 'now').mockReturnValue(10_000)
+  try {
+    const budget = batchDiscoveryBudget()
+    expect(budget.remaining()).toBe(30_000)
+    clock.mockReturnValue(10_000 + 180_000)
+    expect(budget.remaining()).toBe(30_000)
+    clock.mockReturnValue(10_000 + 359_000)
+    expect(budget.remaining()).toBe(1_000)
+    clock.mockReturnValue(10_000 + 360_000)
+    expect(() => budget.remaining()).toThrow('OBSERVATION_DEADLINE')
   } finally { clock.mockRestore() }
 })
 
