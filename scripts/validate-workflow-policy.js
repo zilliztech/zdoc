@@ -1594,6 +1594,14 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       }
       const finalizeStep = steps[finalizeIndex]
       if (!/saas=generated\/\$\{\{ inputs\.site \}\}\/sidebars\/guides\.sidebar\.js[\s\S]*byoc=generated\/\$\{\{ inputs\.site \}\}\/sidebars\/guides-byoc\.sidebar\.js[\s\S]*cmp -s[^\n]*\$saas[\s\S]*cmp -s[^\n]*\$byoc[\s\S]*write-descriptor[\s\S]*--expected-decision-sha256 "\$\{\{ inputs\.assembly_decision_sha256 \}\}"[\s\S]*verify-descriptor[\s\S]*write-result[\s\S]*guides-assembly-result\.json/.test(finalizeStep?.run || '')) errors.push(`${file}: finalize must compare reuse bytes and write verified descriptor plus a separate result`)
+      if (/packages\/docs-tooling\/src\/lark\/meta\/assembly\/guides\.json/.test(source) || !/\$assembly_descriptor_path/.test(decisionStep?.run || '') || !/\$assembly_descriptor_path/.test(finalizeStep?.run || '')) {
+        errors.push(`${file}: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path instead of hardcoding guides.json`)
+      }
+      const bootstrapStep = steps.find(step => step.name === 'Prepare Chinese Guides first bootstrap output')
+      if (!bootstrapStep || bootstrapStep.if !== "${{ inputs.site == 'zh-CN' && inputs.requested_mode != true }}" ||
+          !/--baseline-root "\$RUNNER_TEMP\/baseline"[\s\S]*--baseline-snapshot "\$snapshot_path"/.test(bootstrapStep.run || '')) {
+        errors.push(`${file}: Chinese Guides bootstrap cleanup must skip requested mode and guard against wiping an already-bootstrapped baseline snapshot`)
+      }
       if (/npx docusaurus fetch-lark-docs[\s\S]*-sidebar/.test(source) || /cp[^\n]*baseline[^\n]*config\/generated\/guides(?:-byoc)?\.sidebar\.js/.test(source)) errors.push(`${file}: observe-only assembly must not restore sidebars or use the legacy split generators`)
       if (/--output packages\/docs-tooling\/src\/lark\/meta\/reports\/guides-assembly-decision\.json/.test(finalizeStep?.run || '')) errors.push(`${file}: finalize must never mutate the immutable assembly decision`)
       const selection = stepById.get('promoted_snapshot')
@@ -2555,6 +2563,16 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     if (!/^      assembly_decision_sha256: \{ value: '\$\{\{ jobs\.fetch\.outputs\.assembly_decision_sha256 \}\}' \}$/m.test(guidesSource) || !/^      assembly_decision_sha256: \$\{\{ steps\.assembly_decision\.outputs\.assembly_decision_sha256 \}\}$/m.test(guidesSource)) {
       errors.push('_fetch-guides-sources.yml: must expose the canonical assembly decision hash')
     }
+    if (/packages\/docs-tooling\/src\/lark\/meta\/assembly\/guides\.json/.test(guidesSource) ||
+        !/--baseline-descriptor "\$assembly_descriptor_path"/.test(stepById.get('baseline_recovery')?.run || '') ||
+        !/--baseline-descriptor "\$assembly_descriptor_path"/.test(decisionStep?.run || '')) {
+      errors.push('_fetch-guides-sources.yml: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path instead of hardcoding guides.json')
+    }
+  }
+  const requestedGuidesSource = readWorkflow('_fetch-guides-requested-sources.yml')
+  if (requestedGuidesSource && (/packages\/docs-tooling\/src\/lark\/meta\/assembly\/guides\.json/.test(requestedGuidesSource) ||
+      !/--baseline-descriptor "\$assembly_descriptor_path"/.test(requestedGuidesSource))) {
+    errors.push('_fetch-guides-requested-sources.yml: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path instead of hardcoding guides.json')
   }
 
   for (const file of ['_assemble-guides.yml', '_translate-content-group.yml', '_verify-docs.yml']) {

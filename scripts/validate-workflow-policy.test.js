@@ -3844,3 +3844,35 @@ test('fetch dispatch group allowlist stays aligned with the registry', () => {
     'fetch-docs.yml input description must list the registry-derived publication groups plus all',
   )
 })
+
+test('workflow policy enforces site-resolved assembly descriptor paths and safe Chinese bootstrap cleanup', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'guides-assembly-descriptor-policy-'))
+  try {
+    fs.cpSync('.github/workflows', directory, {recursive: true})
+    assert.deepEqual(validateWorkflowPolicies(directory), [])
+
+    for (const file of ['_fetch-guides-sources.yml', '_fetch-guides-requested-sources.yml', '_assemble-guides.yml']) {
+      const target = path.join(directory, file)
+      const original = fs.readFileSync(target, 'utf8')
+      fs.writeFileSync(target, original.replace('"$assembly_descriptor_path"', 'packages/docs-tooling/src/lark/meta/assembly/guides.json'))
+      assert.ok(
+        validateWorkflowPolicies(directory).some(error => error.includes(`${file}: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path`)),
+        `${file} hardcoded descriptor should be rejected`,
+      )
+      fs.writeFileSync(target, original)
+    }
+
+    const assemblePath = path.join(directory, '_assemble-guides.yml')
+    const assembleOriginal = fs.readFileSync(assemblePath, 'utf8')
+    fs.writeFileSync(
+      assemblePath,
+      assembleOriginal.replace("if: ${{ inputs.site == 'zh-CN' && inputs.requested_mode != true }}", "if: ${{ inputs.site == 'zh-CN' }}"),
+    )
+    assert.ok(
+      validateWorkflowPolicies(directory).some(error => error.includes('Chinese Guides bootstrap cleanup must skip requested mode')),
+    )
+    fs.writeFileSync(assemblePath, assembleOriginal)
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})

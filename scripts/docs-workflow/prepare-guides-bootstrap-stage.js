@@ -24,10 +24,18 @@ function replaceDirectory(root, preserved = []) {
   }
 }
 
-function prepareGuidesBootstrapStage({ site, workspace, decisionFile, matrixFile }) {
+const DEFAULT_CHINESE_SNAPSHOT_PATH = 'packages/docs-tooling/src/lark/meta/snapshots/guides-zh-CN-uat-last-success.json'
+
+function prepareGuidesBootstrapStage({ site, workspace, decisionFile, matrixFile, baselineRoot = null, baselineSnapshot = DEFAULT_CHINESE_SNAPSHOT_PATH }) {
   if (site !== 'zh-CN') return { cleaned: false, reason: 'site-not-chinese' }
   const decision = readJson(decisionFile, 'Guides assembly decision')
   if (decision.baselineDescriptorPresent !== false) return { cleaned: false, reason: 'baseline-descriptor-present' }
+  // A missing assembly descriptor on an already-bootstrapped baseline (for example,
+  // the first rollout of a site-specific descriptor path) must not wipe untouched
+  // tables seeded from dev.
+  if (baselineRoot && baselineSnapshot && fs.existsSync(path.join(path.resolve(baselineRoot), baselineSnapshot))) {
+    return { cleaned: false, reason: 'baseline-snapshot-present' }
+  }
   if (decision.mode !== 'regenerate') throw new Error('Chinese Guides bootstrap cleanup requires regenerate mode')
   const matrix = readJson(matrixFile, 'Guides table matrix')
   if (!Array.isArray(matrix.include) || matrix.include.length !== decision.tableCount) {
@@ -64,6 +72,8 @@ if (require.main === module) {
       workspace: args.workspace,
       decisionFile: args.decision,
       matrixFile: args['matrix-file'],
+      baselineRoot: args['baseline-root'] || null,
+      baselineSnapshot: args['baseline-snapshot'] || DEFAULT_CHINESE_SNAPSHOT_PATH,
     })
     console.log(`[guides-bootstrap] ${result.cleaned ? 'cleaned seeded Chinese output' : `skipped: ${result.reason}`}`)
   } catch (error) {

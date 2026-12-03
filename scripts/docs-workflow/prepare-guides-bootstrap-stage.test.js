@@ -63,3 +63,43 @@ test('Chinese bootstrap never clears seeded output when no table renders are pla
   assert.equal(fs.existsSync(path.join(f.workspace, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/legacy.md')), true)
   assert.equal(fs.existsSync(path.join(f.workspace, 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials/legacy.md')), true)
 })
+
+test('Chinese bootstrap skips clearing seeded output when baseline already has a Chinese Guides snapshot', () => {
+  const f = fixture()
+  const baselineRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'guides-bootstrap-baseline-'))
+  write(baselineRoot, 'packages/docs-tooling/src/lark/meta/snapshots/guides-zh-CN-uat-last-success.json', '{"schema_version":3}\n')
+
+  const result = prepareGuidesBootstrapStage({
+    site: 'zh-CN',
+    workspace: f.workspace,
+    decisionFile: f.decision,
+    matrixFile: f.matrix,
+    baselineRoot,
+    baselineSnapshot: 'packages/docs-tooling/src/lark/meta/snapshots/guides-zh-CN-uat-last-success.json',
+  })
+
+  assert.equal(result.cleaned, false)
+  assert.equal(result.reason, 'baseline-snapshot-present')
+  assert.equal(fs.existsSync(path.join(f.workspace, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/legacy.md')), true)
+  assert.equal(fs.existsSync(path.join(f.workspace, 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials/legacy.md')), true)
+})
+
+test('Chinese bootstrap still clears seeded output when baselineRoot has no Chinese Guides snapshot yet', () => {
+  const f = fixture()
+  const baselineRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'guides-bootstrap-empty-baseline-'))
+
+  const result = prepareGuidesBootstrapStage({
+    site: 'zh-CN',
+    workspace: f.workspace,
+    decisionFile: f.decision,
+    matrixFile: f.matrix,
+    baselineRoot,
+    baselineSnapshot: 'packages/docs-tooling/src/lark/meta/snapshots/guides-zh-CN-uat-last-success.json',
+  })
+
+  assert.equal(result.cleaned, true)
+  assert.equal(result.reason, 'first-bootstrap')
+  assert.equal(fs.readFileSync(path.join(f.workspace, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/home.md'), 'utf8'), 'home')
+  assert.equal(fs.existsSync(path.join(f.workspace, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/legacy.md')), false)
+  assert.equal(fs.existsSync(path.join(f.workspace, 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials/legacy.md')), false)
+})
