@@ -624,3 +624,35 @@ test('planIncrementalFetch reports shared-page reasons under record keys', () =>
   assert.match(markdown, /- rec-live \(shared:rec-live\): shared inputs changed/)
   assert.match(markdown, /- rec-gone \(shared:rec-gone\)/)
 })
+
+test('planIncrementalFetch propagates affected_tables across same-slug pairs and cross-table refs', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'planner-pairing-'))
+  writeSource(dir, 'tok-old')
+  writeSource(dir, 'tok-new')
+  const prevOld = {
+    record_id: 'rec-old', base_table_id: 'tbl-dev', base_table_name: 'Development', base_record_index: 0,
+    fields: { Docs: { text: 'Old', link: 'https://zilliverse.feishu.cn/wiki/tok-old' }, Slug: 'manage-clusters', Progress: 'Published', 'Placement Type': 'canonical', 'Release Channel': 'RETIRE-IN-NEXT' },
+  }
+  const prevNew = {
+    record_id: 'rec-new', base_table_id: 'tbl-vdb', base_table_name: 'Vector Database', base_record_index: 0,
+    fields: { Docs: { text: 'New', link: 'https://zilliverse.feishu.cn/wiki/tok-new' }, Slug: 'manage-clusters', Progress: 'Published', 'Placement Type': 'canonical', 'Release Channel': 'NEXT', Chapter: 'Management' },
+  }
+  const { createSourceSnapshot } = require('./sourceSnapshot')
+  const previousSnapshot = createSourceSnapshot({
+    manualName: 'guides',
+    buildEnv: 'uat',
+    docSourceDir: dir,
+    records: [prevOld, prevNew],
+  })
+  // Edit ONLY tok-new in Vector Database: Development (which hosts the merged .md) must also be in affected_tables.
+  writeSource(dir, 'tok-new', ['extra-ref'])
+  const plan = planIncrementalFetch({
+    manualName: 'guides',
+    docSourceDir: dir,
+    records: [prevOld, prevNew],
+    previousSnapshot,
+    maxReferenceDepth: 1,
+  })
+  assert.equal(plan.mode, 'incremental')
+  assert.deepEqual(plan.affected_tables, ['tbl-dev', 'tbl-vdb'])
+})
