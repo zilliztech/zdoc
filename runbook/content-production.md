@@ -80,7 +80,7 @@ Create an isolated worktree under `.claude/worktrees/<task>` from fresh `origin/
 | Ownership allowlist | `deploy/contracts/master-tooling-sync.json` | Add the landing page path to `masterAuthoritativePaths` | `ownership-gate` + `preserved-files-gate` |
 | Path filters | `deploy/contracts/path-filters.json` | Add `generated/en/sidebars/<sidebar>.sidebar.js` to `canonicalEnglishReference.include` and `siteOwned.en.exclude` | `check:reference-presentation` |
 | zh-CN sidebar override | `sidebar-overrides/zh-CN/<sidebar>.json` | Create an empty array seed **`[]`** (**never** commit `sidebar-overrides/en/<sidebar>.json`) | Generated zh-CN `reference.ts` calls `require.resolve` unconditionally |
-| UI icon, subnav entry, home link | `packages/docs-ui/src/shared/icons/brands.tsx`<br>`packages/docs-ui/src/en/navigation/navIcons.tsx`<br>`packages/docs-ui/src/shared/theme/DocSidebarItem/Link/index.tsx`<br>`content/en/guides/tutorials/home.md` (optional) | Add brand icon and `kind -> icon` mapping; add `presentation.href` to `SUBNAV_ENTRY_HREFS` in `DocSidebarItem/Link/index.tsx` (note: `href` can differ from `/reference/<manual>`, e.g. `node` uses `/reference/nodejs`; not yet derived from `referenceTargets.generated.ts`); optionally add Guides home link and `CodeBlock/Layout/index.tsx` display label | `navIcons.test.tsx` guards `navIcons.tsx` only; audit the other UI files manually |
+| UI icon, subnav entry, home link | `packages/docs-ui/src/shared/icons/brands.tsx`<br>`packages/docs-ui/src/en/navigation/navIcons.tsx`<br>`packages/docs-ui/src/shared/theme/DocSidebarItem/Link/index.tsx`<br>`packages/docs-ui/src/shared/theme/CodeBlock/Layout/index.tsx` (optional)<br>`content/en/guides/tutorials/home.md` (optional) | Add brand icon and `kind -> icon` mapping; add `presentation.href` to `SUBNAV_ENTRY_HREFS` in `DocSidebarItem/Link/index.tsx` (note: `href` can differ from `/reference/<manual>`, e.g. `node` uses `/reference/nodejs`; not yet derived from `referenceTargets.generated.ts`); optionally add Guides home link and `packages/docs-ui/src/shared/theme/CodeBlock/Layout/index.tsx` display label | `navIcons.test.tsx` guards `navIcons.tsx` only; audit the other UI files manually |
 | Fetch dispatch guard | `.github/workflows/fetch-docs.yml` | Add `<manual>` to the `group` input `Valid groups:` description and the `prepare` job's `case "$SELECTED_GROUP"` allowlist | `scripts/validate-workflow-policy.test.js` (#1625) |
 | Restore script list | `scripts/restore-generated-state.sh` | Insert `"generated/en/sidebars/<sidebar>.sidebar.js"` into `paths=(...)` at its exact `groupOrder` position among the `generated/en/sidebars/*` entries (do not append after `restful.sidebar.js` or non-sidebar paths) | `packages/docs-tooling/src/manuals/derive/restoreListParity.test.ts` (#1617, asserts exact order) |
 | `shared-docs` group lists (**`shared-docs` only**) | `packages/docs-tooling/src/shared-docs/core/groups.ts`<br>`packages/docs-tooling/src/shared-docs/adapters/detect-groups.cjs`<br>`.github/workflows/shared-docs-lock.yml`<br>`packages/docs-tooling/src/shared-docs/adapters/group-context.ts` | Add `<manual>` to all three `SHARED_DOC_GROUPS` copies and update the supported-groups error text in `group-context.ts` | `testing/workflows.test.ts` + `testing/group-layout.test.ts` |
@@ -98,8 +98,9 @@ Adding a manual changes global group ordering, sidebar sets, and FIFO cardinalit
   - `scripts/docs-workflow/replay-fetch-publication-fifo.test.js`
   - `scripts/docs-workflow/source-publication-barrier.test.js`
   - `scripts/docs-workflow/evidence-groups-contract.test.js` (Lark Drive manuals)
-- **Navigation, sync, and sidebar contracts**:
+- **Registry, navigation, sync, and sidebar contracts**:
   - `deploy/contracts/master-tooling-sync-workflow.test.mjs`
+  - `packages/docs-tooling/src/manuals/registry.test.ts` — update the `sdkSnapshotGroupIds()` / `snapshotManuals` assertion when onboarding a new Lark Drive reference manual (otherwise Phase 1.4's `pnpm vitest run packages/docs-tooling/src/manuals/` fails)
   - `packages/docs-tooling/src/manuals/derive/referencePresentation.test.ts`
   - `packages/docs-ui/src/shared/navigation/manualReferenceNavigation.test.ts`
   - `packages/docs-ui/src/en/navigation/navIcons.test.tsx` — iterates dynamically over `referenceTargetKinds` from `referenceTargets.generated.ts`; edit only if `presentation.icon` differs from `presentation.referenceKind` (`KIND_ICON_ALIASES`) or to add an explicit SVG render check for the new icon
@@ -114,6 +115,11 @@ Adding a manual changes global group ordering, sidebar sets, and FIFO cardinalit
   - `packages/docs-tooling/src/shared-docs/testing/group-layout.test.ts`
   - `packages/docs-tooling/src/shared-docs/testing/workflows.test.ts`
   - `packages/docs-tooling/src/shared-docs/testing/manual/build.test.ts`
+- **Additional pinned group-list tests** (currently lag behind `rust` on `master`; update them when touched or during fixture cleanup):
+  - `packages/docs-tooling/src/workflows/groups.test.ts`
+  - `packages/docs-tooling/src/lark/revisionInventory.test.ts`
+  - `scripts/translation/selection.test.js`
+  - `scripts/docs-workflow/translation-publication-selection.test.js`
 
 #### 1.4 Local verification before opening the PR
 
@@ -136,7 +142,7 @@ Adding a manual changes global group ordering, sidebar sets, and FIFO cardinalit
    pnpm docs-tooling publish-group --site en --group <manual> --stage validate
    ```
 
-   `--stage fetch` and `--stage validate` write only into the gitignored stage tree `tmp/docs-tooling/en/<manual>/` (they do not touch `content/` or `generated/`). Inspect staged pages and `tmp/docs-tooling/en/<manual>/generated/en/sidebars/<sidebar>.sidebar.js` against your Phase 0 page count, nested directory structure, stripped `frontmatter.description` links, rewritten body relative links, and zero `link.traversal` / `product-names` findings. **Do not run `--stage publish` on a `master` worktree** (and never commit generated `content/` or `generated/` files); clean up with `rm -rf tmp/docs-tooling/en/<manual> "$SANDBOX"`.
+   `--stage fetch` and `--stage validate` write only inside the gitignored `tmp/docs-tooling/` tree (they do not touch `content/` or `generated/`): primary staged output under `tmp/docs-tooling/en/<manual>/`, group validation attestation under `tmp/docs-tooling/en/groups/<manual>/`, and trusted publication anchor metadata under `tmp/docs-tooling/.publication-anchors/`. Inspect staged pages and `tmp/docs-tooling/en/<manual>/generated/en/sidebars/<sidebar>.sidebar.js` against your Phase 0 page count, nested directory structure, stripped `frontmatter.description` links, rewritten body relative links, and zero `link.traversal` / `product-names` findings. **Do not run `--stage publish` on a `master` worktree** (and never commit generated `content/` or `generated/` files); clean up with `rm -rf tmp/docs-tooling/en/<manual> tmp/docs-tooling/en/groups/<manual> "$SANDBOX"` (`tmp/docs-tooling/.publication-anchors/` is gitignored and shared across groups under `tmp/docs-tooling/`).
 
    If a verified upstream edge case genuinely requires a scoped integrity exception, register a hash-pinned entry in `config/publication-integrity-allowlist.json` (#1627, scoped per publication and kept separate from `migration/integrity-allowlist.json`).
 
@@ -153,7 +159,7 @@ Adding a manual changes global group ordering, sidebar sets, and FIFO cardinalit
    Fix any unmapped path in `scripts/docs-workflow/test-matrix.json` and `.claude/specs/2026-08-31-docs-workflow-code-test-matrix.md` in the same PR.
 
 3. **Run the selector command union plus required guards**:
-   - Execute every command returned by `pnpm test:for-change` using native `node --test` (avoid `npx --no-install`, which can fail silently and mask failures).
+   - Execute every command returned by `pnpm test:for-change` as printed, and for `node --test` entries invoke native `node --test` directly (avoid `npx --no-install`, which can fail silently and mask failures).
    - Also run:
      ```bash
      pnpm test:workflow-policy
