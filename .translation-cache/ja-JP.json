@@ -106,9 +106,9 @@
       "translatedAt": "2026-09-19T13:44:37.664Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-aws/deploy-byoc-i-aws.md": {
-      "sourceHash": "1e0133f5ccb522954ea02f45643ee0591eed88fb525438476f6838042509e3d6",
+      "sourceHash": "9201c341da326c7aedef22ab8feb03b4a24ce7ee79ea4f4beb3dc1c96e580e12",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-aws/deploy-byoc-i-aws.md",
-      "translatedAt": "2026-09-19T13:44:37.664Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-aws/remove-aws-byoc-i-project.md": {
       "sourceHash": "fd96cda43417ac4cc2e9ed347e6678e8095bfacf253e507d615395f3deb08442",
@@ -116,14 +116,14 @@
       "translatedAt": "2026-11-30T07:12:09.305Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-azure.md": {
-      "sourceHash": "b8468e61fa0eaf8f7d82fff4751d2e4831e37243a93dded33a4f303f7d461e67",
+      "sourceHash": "ef9889799e778f3ce25e42cdc5f1011cf3725deb667b818a486ff34ecda7e61b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-azure.md",
-      "translatedAt": "2026-11-08T07:48:30.349Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-gcp.md": {
-      "sourceHash": "3fd4fd2ab1b2d1007e3240ed8e5fe8cc9b41d10e5d3770e8d2bb56b9c3c49502",
+      "sourceHash": "501775c298fbab8861cf2771084f7b3629075135c8df8f7dbb6094ef07ca029c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-gcp.md",
-      "translatedAt": "2026-09-19T13:45:51.402Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/deployment/license-usage.md": {
       "sourceHash": "8c24c73ebd2f31d1fa65ed276ad0a38099da7dc7b9b5eded7a3f8e845013c91b",
@@ -281,9 +281,9 @@
       "translatedAt": "2026-11-23T03:50:36.587Z"
     },
     "content/en/byoc/tutorials/development/collection/collection-on-console/manage-collections-console.md": {
-      "sourceHash": "5030c7b43f4d39654398a8fe47e04c629dc99f6f69afdb3dbe4e85aa4090035e",
+      "sourceHash": "cbaeb5e55ca60adcb05779e02575560d4190849f64bc8da626414ce7da9a75af",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/collection-on-console/manage-collections-console.md",
-      "translatedAt": "2026-11-30T07:12:09.305Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/development/collection/collection-on-console/manage-external-collections-console.md": {
       "sourceHash": "6d077c69ac7561cf88e8d45e32195803ee7a6015e64e000ea6427ba91e949d17",
@@ -396,9 +396,9 @@
       "translatedAt": "2026-11-27T11:41:09.691Z"
     },
     "content/en/byoc/tutorials/development/data-import/import-data/import-data-on-web-ui.md": {
-      "sourceHash": "d82ade8840b02ee802954e91d662a48304522c5cd733245e8404515b0ab61130",
+      "sourceHash": "09f67eac9885b716bed73221b4f8c4b2fa1b4c16d25e447c848305882897881f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/import-data/import-data-on-web-ui.md",
-      "translatedAt": "2026-11-10T12:54:37.831Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/development/data-import/import-data/import-data-via-restful-api.md": {
       "sourceHash": "981606160523a1180022f54246216420a92d386954174d1690648cef91de5665",
@@ -536,9 +536,9 @@
       "translatedAt": "2026-11-30T15:01:58.359Z"
     },
     "content/en/byoc/tutorials/development/index/vector-index/tune-index-build-level.md": {
-      "sourceHash": "5c11cb22bab9b39acfb20642fc49f44833f8e6aefa5d0f609ecf4121eb6a26cf",
+      "sourceHash": "11dafdcdca883d106cc10f5c74f32d6d194aba1fcc19a11cf02e4af5cd45d4ca",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "translatedAt": "2026-11-30T07:12:09.305Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/development/insert-and-delete/count-entities.md": {
       "sourceHash": "f384dbe21ff1ff43be4b4eb57fd59b805312f9316396b1e4e1c72d7f4e10d1dc",
@@ -1051,9 +1051,9 @@
       "translatedAt": "2026-12-02T16:59:50.942Z"
     },
     "content/en/byoc/tutorials/management/authentication/multi-factor-auth.md": {
-      "sourceHash": "5a5d2bdf6a466f4fdef934e284d70429177dcaf111ebf1568938a2bac1f31492",
+      "sourceHash": "7fc51e5f1d01725f77bcc6d85d43c1edc3a661b9a59317c1ddb1b2b891e9e0a2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/authentication/multi-factor-auth.md",
-      "translatedAt": "2026-11-09T12:54:24.094Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/create-backup.md": {
       "sourceHash": "d564bb44825f37f3e9cca29700be9a07b9b601bfddacc86d3d4648a7f3be639f",
@@ -1071,9 +1071,9 @@
       "translatedAt": "2026-11-23T03:50:36.587Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
-      "sourceHash": "ca337425c45a708287c90971b99ef90da0e6021896f0ed134d704ffde630f34e",
+      "sourceHash": "0480a0141cb47cab6a074914718e352eaaec855b2d7140268a5f4ba0ce37ea89",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "translatedAt": "2026-11-10T13:08:08.036Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/management/billing-management/manage-invoice.md": {
       "sourceHash": "7db5faf818efc16b012c95fecbd90209ff5317b4fb31f3a21ab70979fc1e9beb",
@@ -1166,9 +1166,9 @@
       "translatedAt": "2026-12-02T12:03:50.613Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
-      "sourceHash": "7509124fcbd77abf76c4eda31dae871bdb15b0a308b83376e4bbd5fe4f0a479a",
+      "sourceHash": "9f92b63cad91deaf07b04c458fc73acd59451ded77d735e19f24d5d733af5c16",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-      "translatedAt": "2026-11-30T15:22:54.453Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md": {
       "sourceHash": "76a3909e5cefd7c0b73c4470ed80aa1170bd303d5a88fff97fb88f45235ce827",
@@ -1181,9 +1181,9 @@
       "translatedAt": "2026-09-19T13:59:24.026Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md": {
-      "sourceHash": "61df7603881ffcbc62df99803cdcb157b62c0453b60abece0b2c361aea897df6",
+      "sourceHash": "9dccdb694b23ce9962439e73bf520afc4e48d9ed29523f74c89286b996d903b5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
-      "translatedAt": "2026-11-30T15:22:54.453Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md": {
       "sourceHash": "e473206ad080daa2f45eca2e001233e37712dbbd03ee48397d5f417fd07c6781",
@@ -1361,9 +1361,9 @@
       "translatedAt": "2026-09-19T14:01:58.853Z"
     },
     "content/en/byoc/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md": {
-      "sourceHash": "d60574c7bcacc6921c8547451f7f63394665182e63fc224fcac10847c3d267ea",
+      "sourceHash": "cf0dc12d8768548a57dd7a651cc482330cf588d93bf74b6d5d187240b780e0cc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
-      "translatedAt": "2026-11-09T12:57:16.914Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/management/limits/limits.md": {
       "sourceHash": "13bd3045ae6ea153532de6ec8e2e898ddf6a125ac36c8e0960d8c0f2e9a01ee3",
@@ -1441,9 +1441,9 @@
       "translatedAt": "2026-11-10T13:08:08.036Z"
     },
     "content/en/byoc/tutorials/management/projects/manage-projects.md": {
-      "sourceHash": "3218f7d883652c42509f813ee75dd30d636f5a9d1f216fa2393ed53db854afd0",
+      "sourceHash": "db000e770ff3a5298dd210842aae7b8d14b71adb1bca8892bf1ecc0bc480eb82",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/projects/manage-projects.md",
-      "translatedAt": "2026-11-10T13:19:53.736Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/management/slow-logs/configure-slow-logs.md": {
       "sourceHash": "7aa06eaa7a879eccb14517dcde3295f236a00f3565004403adf1e7a7a8b895e5",
@@ -1711,9 +1711,9 @@
       "translatedAt": "2026-11-13T12:00:34.881Z"
     },
     "content/en/guides/tutorials/development/collection/collection-on-console/manage-collections-console.md": {
-      "sourceHash": "59385683c9a07912e9b59bb9b2280cab91e8cd4b147a481bd62a32d1b1dae009",
+      "sourceHash": "29d22ff1fc904a5ffb8faca87112fdfca3043dc002939d901a066c86b46f5d6b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/collection-on-console/manage-collections-console.md",
-      "translatedAt": "2026-11-30T07:31:45.589Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/guides/tutorials/development/collection/collection-on-console/manage-external-collections-console.md": {
       "sourceHash": "2ccbd87017fd187bfca8254fbe3df10ff96605c45f3889599d6cd0c537267da6",
@@ -1836,9 +1836,9 @@
       "translatedAt": "2026-11-27T11:41:09.691Z"
     },
     "content/en/guides/tutorials/development/data-import/import-data/import-data-on-web-ui.md": {
-      "sourceHash": "c009aa73339ef62496a3dc70fa2ba0a7c59c073a682fc126895fa2afcdf68a90",
+      "sourceHash": "38eb502c531c53709c65a4245c4e5be0e024fa75ce46f489192c5c3673e5368e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/import-data/import-data-on-web-ui.md",
-      "translatedAt": "2026-11-10T13:19:53.736Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/guides/tutorials/development/data-import/import-data/import-data-via-restful-api.md": {
       "sourceHash": "0ff5478f99ab939578a08dcfff603332df0d65844a464082fa7feb55454518ce",
@@ -2011,9 +2011,9 @@
       "translatedAt": "2026-11-30T15:52:48.484Z"
     },
     "content/en/guides/tutorials/development/index/vector-index/tune-index-build-level.md": {
-      "sourceHash": "213d9ee7f8bfba400abb1fc0f7672d48dbfc6bfffdd12e7678e26e622565abb6",
+      "sourceHash": "95c2371141805c6e6c0554aa13b5e6b89e4d6aa0b340fb101d75783c7436fd62",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "translatedAt": "2026-11-30T07:40:39.074Z"
+      "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/guides/tutorials/development/insert-and-delete/count-entities.md": {
       "sourceHash": "e41d7313f69ad3d8f7952e19309a11d76b3f6bd742d72554e390ffe6b988b008",

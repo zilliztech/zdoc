@@ -142,7 +142,7 @@ BYOC-I 組織内で **Create Project** ボタンをクリックしてデプロ�
 
     これにより、使用する Zilliz BYOC イメージのアーキテクチャタイプが決まります。利用可能なオプションは **X86** と **ARM** です。
 
-1. **Resource Settings** では、以下を行う必要があります。
+1.  **Resource Settings** では、以下を行う必要があります。
 
     1. **Auto-scaling** を有効または無効にして、定義した範囲内でプロジェクトのワークロードに基づき EC2 インスタンス数を Zilliz Cloud が自動調整できるようにし、効率的なリソース利用を実現します。
 
@@ -229,7 +229,7 @@ BYOC-I 組織内で **Create Project** ボタンをクリックしてデプロ�
 
 ダイアログに表示される手順に従って、現在作成したプロジェクトのデータプレーンをデプロイします。
 
-![GHGqbw4UroKPu7xoEWmcDQaDnEd](https://zdoc-images.s3.us-west-2.amazonaws.com/ghgqbw4urokpu7xoewmcdqadned.png "GHGqbw4UroKPu7xoEWmcDQaDnEd")
+![X4iGbVUtDo8icIxmZtfcL067nZc](https://zdoc-images.s3.us-west-2.amazonaws.com/x4igbvutdo8icixmztfcl067nzc.png "X4iGbVUtDo8icIxmZtfcL067nZc")
 
 上記 Terraform スクリプトの実行方法の詳細については、[Zilliz Cloud BYOC-I Project Setup Guide](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/create-a-byoc-i-project) を参照してください。
 

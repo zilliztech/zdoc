@@ -202,7 +202,7 @@ BYOC-I 組織内で **Create Project** ボタンをクリックしてデプロ�
 
 ダイアログに表示される手順に従って、現在作成したプロジェクトのデータプレーンをデプロイします。
 
-![B6RbbG77do1gq7xqK1xc2BzAnYc](https://zdoc-images.s3.us-west-2.amazonaws.com/b6rbbg77do1gq7xqk1xc2bzanyc.png "B6RbbG77do1gq7xqK1xc2BzAnYc")
+![PDSsbv3UNoePbmxUNggcMzSqnMf](https://zdoc-images.s3.us-west-2.amazonaws.com/pdssbv3unoepbmxunggcmzsqnmf.png "PDSsbv3UNoePbmxUNggcMzSqnMf")
 
 `terraform apply` を実行する際は、以下のようにコマンドの末尾に `-var="gcp_project_id=xxx"` を追加する必要がある点に注意してください。
 

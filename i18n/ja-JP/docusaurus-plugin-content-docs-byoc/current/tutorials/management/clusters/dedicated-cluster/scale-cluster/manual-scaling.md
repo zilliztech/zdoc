@@ -48,7 +48,7 @@ replicas の手動スケーリングは、Enterprise プラン以上でサポー
 
 ### Query CU を手動でスケーリングする\{#scale-query-cu-manually}
 
-<Supademo id="cmd2r0jc634jlc4kju69onxyh?utm_source=link" title=""  />
+<Supademo id="cmd2r0jc634jlc4kju69onxyh" title=""  />
 
 <Procedures>
 
@@ -153,3 +153,4 @@ curl --request POST \
 **手動スケーリング、スケジュールスケーリング、または動的スケーリングのどれを使うべきですか？**
 
 いつ、どの程度スケーリングするかが正確に分かっている場合は、手動スケーリングを使用してください。定期的に繰り返すトラフィックパターンには、スケジュールスケーリングを使用してください。予測不可能なワークロードで、Zilliz Cloud が設定済みの範囲内で自動的にリソースを調整すべき場合は、動的スケーリングを使用してください。
+

@@ -158,7 +158,7 @@ BYOC デプロイメントでは、各プロジェクトが 1 つのリージョ
 
 プロジェクトは Web コンソールから削除できます。
 
-<Supademo id="cmhiwf80b5zoufatic4p14w7m?utm_source=link" title=""  />
+<Supademo id="cmhiwf80b5zoufatic4p14w7m" title=""  />
 
 <Procedures>
 
@@ -179,3 +179,4 @@ BYOC デプロイメントでは、各プロジェクトが 1 つのリージョ
 **プロジェクトのプランをダウングレードできますか？**
 
 プランの直接ダウングレードはサポートされていません。下位のプランに切り替えるには、希望するプランで新しいプロジェクトを作成し、そのプロジェクトにデータを [移行](./offline-migration) してください。    
+

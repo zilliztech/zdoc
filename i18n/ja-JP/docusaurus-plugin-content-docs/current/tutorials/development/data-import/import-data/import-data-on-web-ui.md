@@ -44,7 +44,7 @@ Zilliz Cloud は、ローカルの JSON または Parquet ファイルからの�
 
 ローカルファイルからデータをインポートするには、以下のデモに従ってください。
 
-<Supademo id="cme7x3fgv388ch3pyymi6ek0q?utm_source=link" title=""  />
+<Supademo id="cme7x3fgv388ch3pyymi6ek0q" title=""  />
 
 <Procedures>
 
@@ -94,7 +94,7 @@ Zilliz Cloud では、クラスターをホストしているクラウドプロ�
 
 </Admonition>
 
-<Supademo id="cme7xfbw40096xf0irz21196r?utm_source=link" title=""  />
+<Supademo id="cme7xfbw40096xf0irz21196r" title=""  />
 
 <Procedures>
 
@@ -126,7 +126,7 @@ Zilliz Cloud では、クラスターをホストしているクラウドプロ�
 
 次のデモは、managed volume からデータをインポートする方法を示しています。
 
-<Supademo id="cmidzr662adilb7b4d7l45rnf?utm_source=link" title=""  />
+<Supademo id="cmidzr662adilb7b4d7l45rnf" title=""  />
 
 <Procedures>
 
@@ -183,3 +183,4 @@ Zilliz Cloud では、クラスターをホストしているクラウドプロ�
 - [SDK 経由でデータをインポート](./import-data-via-sdks)
 
 - [データインポート ハンズオン](./data-import-zero-to-hero)
+

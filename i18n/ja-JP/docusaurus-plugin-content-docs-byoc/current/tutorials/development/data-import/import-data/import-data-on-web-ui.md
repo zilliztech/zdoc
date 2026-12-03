@@ -64,7 +64,7 @@ Zilliz Cloud では現在、クラスターをホストしているクラウド�
 
 </Admonition>
 
-<Supademo id="cme7xfbw40096xf0irz21196r?utm_source=link" title=""  />
+<Supademo id="cme7xfbw40096xf0irz21196r" title=""  />
 
 <Procedures>
 
@@ -107,3 +107,4 @@ Zilliz Cloud では現在、クラスターをホストしているクラウド�
 - [SDK によるデータのインポート](./import-data-via-sdks)
 
 - [データインポート ハンズオン](./data-import-zero-to-hero)
+

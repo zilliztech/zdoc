@@ -56,7 +56,7 @@ import Procedures from '@site/src/components/Procedures';
 
 次のデモでは、許可リストに IP アドレスを追加する方法を示します。 
 
-<Supademo id="cmi79l9ih4slqb7b4yi1x32r1?utm_source=link" title=""  />
+<Supademo id="cmi79l9ih4slqb7b4yi1x32r1" title=""  />
 
 <Procedures>
 
@@ -80,7 +80,7 @@ import Procedures from '@site/src/components/Procedures';
 
 次のデモでは、許可リスト内の IP アドレスを表示する方法を示します。
 
-<Supademo id="cmi79trxa4tbsb7b44fnxlgik?utm_source=link" title=""  />
+<Supademo id="cmi79trxa4tbsb7b44fnxlgik" title=""  />
 
 <Procedures>
 
@@ -104,7 +104,7 @@ IP または CIDR エントリを削除して、その送信元からのコン�
 
 次のデモでは、許可リストから IP アドレスを削除する方法を示します。
 
-<Supademo id="cmi79zr2500s6z20jewbtd5xb?utm_source=link" title=""  />
+<Supademo id="cmi79zr2500s6z20jewbtd5xb" title=""  />
 
 <Procedures>
 
@@ -151,3 +151,4 @@ IP または CIDR エントリを削除して、その送信元からのコン�
 1. **動的 IP を使用している場合はどうなりますか？**
 
     インターネット サービス プロバイダー（ISP）がアドレスをローテーションする場合は、対象範囲をカバーする小さな CIDR（例: `/29` または `/28`）を許可することを検討してください。
+

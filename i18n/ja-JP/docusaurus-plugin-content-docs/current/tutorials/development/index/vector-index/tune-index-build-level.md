@@ -409,14 +409,15 @@ curl --request POST \
 
 `build_level` をプログラムで設定する代わりに、コレクションの作成時に Zilliz Cloud コンソールで設定することもできます。
 
-<Supademo id="cmfkua8whed1839ozdau9fzqp?utm_source=link" title=""  />
+<Supademo id="cmfkua8whed1839ozdau9fzqp" title=""  />
 
-1. 対象クラスターの コレクション タブで **+ Create Collection** をクリックします。
+1. Click **+ Create コレクション** on the Collection tab in the target cluster.
 
-1. **Create Collection** ページでスキーマを設定します。
+1. On the **Create Collection** page, set up the スキーマ.
 
     ベクトルフィールドのデータ型が、有効なオプションである **FLOAT_VECTOR**、**FLOAT16_VECTOR**、**BFLOAT16_VECTOR** のいずれかであることを確認してください。
 
-1. **Create インデックス** セクションで **Edit Index** をクリックします。
+1. In the **Create インデックス** section, click **Edit Index**.
 
-1. 表示された Edit ベクトル Index フィールドで、**Metric Type** と **Index Build Level** を設定できます。
+1. In the prompted Edit ベクトル Index field, you can set **Metric Type** and **Index Build Level**.
+
