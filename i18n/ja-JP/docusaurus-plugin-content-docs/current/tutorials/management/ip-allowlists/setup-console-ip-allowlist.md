@@ -60,7 +60,7 @@ console IP allowlist への更新は 30 秒以内に反映されます。
 
 以下のデモは、allowlist に IP アドレスを追加する方法を示しています。 
 
-<Supademo id="cmi79l9ih4slqb7b4yi1x32r1?utm_source=link" title=""  />
+<Supademo id="cmi79l9ih4slqb7b4yi1x32r1" title=""  />
 
 <Procedures>
 
@@ -84,7 +84,7 @@ allowlist を設定した後は、いつでも IP を確認できます。
 
 以下のデモは、allowlist 内の IP アドレスを表示する方法を示しています。
 
-<Supademo id="cmi79trxa4tbsb7b44fnxlgik?utm_source=link" title=""  />
+<Supademo id="cmi79trxa4tbsb7b44fnxlgik" title=""  />
 
 <Procedures>
 
@@ -108,7 +108,7 @@ console IP allowlist への更新は 30 秒以内に反映されます。
 
 以下のデモは、allowlist から IP アドレスを削除する方法を示しています。
 
-<Supademo id="cmi79zr2500s6z20jewbtd5xb?utm_source=link" title=""  />
+<Supademo id="cmi79zr2500s6z20jewbtd5xb" title=""  />
 
 <Procedures>
 
@@ -155,3 +155,4 @@ console IP allowlist への更新は 30 秒以内に反映されます。
 1. **動的 IP を使用している場合はどうなりますか？**
 
     インターネットサービスプロバイダー（ISP）がアドレスをローテーションする場合は、その範囲をカバーする小さな CIDR（例: `/29` または `/28`）の許可を検討してください。
+

@@ -126,7 +126,7 @@ Zilliz Cloud は、同一のスケーリングアクションで Query CU とレ
 
 - **Query CU のオートスケーリングを構成する**
 
-    <Supademo id="cmd2r7eqb34nbc4kj3wly357s?utm_source=link" title=""  />
+    <Supademo id="cmd2r7eqb34nbc4kj3wly357s" title=""  />
 
     <Procedures>
 
@@ -230,3 +230,4 @@ curl --request POST \
 - スケールダウンが成功するのは、現在のデータ量と、現在のコレクション数およびパーティション数がターゲット仕様に収まる場合だけです。
 
 - スケジュールスケーリングには、30 分より長いスケジュール間隔が必要です。
+

@@ -162,7 +162,7 @@ curl --request POST \
 
 以下のデモでは、Zilliz Cloud Web コンソールで自動バックアップのスケジュールを確認する方法を説明します。
 
-<Supademo id="cmcsr43kx02umxk0ih3i31jaq?utm_source=link" title=""  />
+<Supademo id="cmcsr43kx02umxk0ih3i31jaq" title=""  />
 
 <Procedures>
 
@@ -220,7 +220,7 @@ curl --request GET \
 
 以下のデモでは、Zilliz Cloud Web コンソールで自動バックアップのスケジュールを確認する方法を説明します。
 
-<Supademo id="cmcsr7chx0gu29st8s0obm37l?utm_source=link" title=""  />
+<Supademo id="cmcsr7chx0gu29st8s0obm37l" title=""  />
 
 <Procedures>
 
@@ -275,3 +275,4 @@ curl --request POST \
 **元のクラスターを削除した場合、バックアップファイルも削除されますか？**
 
 これはバックアップファイルの作成方法によって異なります。自動バックアップはすべて元のクラスターとともに削除されます。ただし、[手動によるクラスターバックアップ](./create-backup)は永続的に保持され、クラスターを削除しても削除されません。不要になった場合は、手動で削除する必要があります。
+

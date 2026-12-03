@@ -48,7 +48,7 @@ Before you start, read [Plan クラスター Scaling](./plan-cluster-scaling) to
 
 ### Query CU を手動でスケーリングする\{#scale-query-cu-manually}
 
-<Supademo id="cmd2r0jc634jlc4kju69onxyh?utm_source=link" title=""  />
+<Supademo id="cmd2r0jc634jlc4kju69onxyh" title=""  />
 
 <Procedures>
 
@@ -129,3 +129,4 @@ A scale-down request may fail if the target Query CU size cannot support the cur
 **手動スケーリング、スケジュールスケーリング、動的スケーリングのどれを使うべきですか？**
 
 いつ、どの程度スケーリングするかが正確に分かっている場合は手動スケーリングを使用してください。繰り返し発生するトラフィックパターンにはスケジュールスケーリングを使用してください。予測不能なワークロードで、設定した範囲内で Zilliz Cloud に自動的にリソース調整を行わせたい場合は動的スケーリングを使用してください。
+

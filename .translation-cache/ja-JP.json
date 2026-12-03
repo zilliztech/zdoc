@@ -2551,14 +2551,14 @@
       "translatedAt": "2026-11-30T16:02:06.738Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2170.md": {
-      "sourceHash": "b078c8be48ee1348bc2b6bc9bede0eced7a971052f4dfb499d207adc64e60504",
+      "sourceHash": "8f479531ec7a5af6f92d7d0eec6db7946a447908217be76d11355699410f16b7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2170.md",
-      "translatedAt": "2026-11-30T16:02:06.738Z"
+      "translatedAt": "2026-12-03T04:52:48.226Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2180.md": {
-      "sourceHash": "c28d575cc50481753a25d0869e17b396a99e78531d82053d8098625ae7f40115",
+      "sourceHash": "6466a21f50941dc5ec029d64fbd7f64600396459d1f26cbf363cf1bdad3fa96d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2180.md",
-      "translatedAt": "2026-11-30T16:02:06.738Z"
+      "translatedAt": "2026-12-03T04:52:48.226Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-220.md": {
       "sourceHash": "53d27c65d37345c57a151bb692a50fd79fb16d53e6001f311e6beea0ede2b4b0",
@@ -2771,14 +2771,14 @@
       "translatedAt": "2026-12-02T16:59:50.942Z"
     },
     "content/en/guides/tutorials/management/authentication/multi-factor-auth.md": {
-      "sourceHash": "da3e479caa3709b438b4d35d44d58c66d2ddc0576fe50e7a0988ef0fc8d5fb28",
+      "sourceHash": "3629c8a167fabfd88361baf8bd7e7af8ffe22c30fb14695682a71693fadb0cdf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/authentication/multi-factor-auth.md",
-      "translatedAt": "2026-11-09T13:53:59.156Z"
+      "translatedAt": "2026-12-03T04:52:48.226Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md": {
-      "sourceHash": "96e65868c6ce66badbbbd5d98205635298b00579f3b57abad3d78514dc004095",
+      "sourceHash": "aaff6006cf6f2d6fc38595567da3d63ad495a51070d3beba118b10ffd4eab2e2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/backup-to-other-regions.md",
-      "translatedAt": "2026-11-10T13:30:20.760Z"
+      "translatedAt": "2026-12-03T04:52:48.226Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/create-backup.md": {
       "sourceHash": "6c3b00ebcfc84f4f1e19ed04dcf5eda00836fe3c4b28f92a1a98392bacf166b9",
@@ -2801,9 +2801,9 @@
       "translatedAt": "2026-11-23T03:50:36.587Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
-      "sourceHash": "b84c4623d336f6375045cbb4382754e44536adac6212ef2708fb4a22ae52a608",
+      "sourceHash": "7ba4ce9c7a6214add749d8cbe0748fb7acd3c9c353f523ed2778761e42ab94e7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "translatedAt": "2026-11-10T13:30:20.760Z"
+      "translatedAt": "2026-12-03T04:52:48.226Z"
     },
     "content/en/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md": {
       "sourceHash": "875eb71210c933359f93b4765fe4520c7d8e78c9e9e2474f7dc7e2691dbafec8",
@@ -2916,9 +2916,9 @@
       "translatedAt": "2026-12-02T12:03:50.613Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
-      "sourceHash": "5160f4fc347738bdd6918214c8315747ae357c13802655d3ce2ecca6ce19e02f",
+      "sourceHash": "bdd887c66c089be52cf01a444b51e710f36fd446cf22526b95e23a681ded52e1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-      "translatedAt": "2026-11-30T16:28:01.715Z"
+      "translatedAt": "2026-12-03T04:52:48.226Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md": {
       "sourceHash": "7222ef3c778662286ed69b65d7df4c06eac68567e6abbee1e640e73bc5686a6f",
@@ -2931,9 +2931,9 @@
       "translatedAt": "2026-09-19T14:22:01.285Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md": {
-      "sourceHash": "d4f0371461d6fbcd7acc4a583983953cf9c08475ee501fd72e26960364fc3925",
+      "sourceHash": "5ec832afefd0fd1cd616def5c8658d766af34d58c48a14d073ff37124beb648e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
-      "translatedAt": "2026-11-30T16:28:01.715Z"
+      "translatedAt": "2026-12-03T04:52:48.226Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md": {
       "sourceHash": "cb5a47a11ece5b12c751c6b2cefda8e25fdd4fd9a71d4c943f391e5a46b27daa",
@@ -3151,9 +3151,9 @@
       "translatedAt": "2026-09-19T14:24:19.670Z"
     },
     "content/en/guides/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md": {
-      "sourceHash": "fb28604705e30869b9677a8e1b2e91e2cac1afe88b3e2cd022ce24eb6d72c4a5",
+      "sourceHash": "56d8ed1cbb945a8eef053d2b149e9533ab3d3428e2c22da45505093632c106d1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
-      "translatedAt": "2026-11-09T13:57:51.180Z"
+      "translatedAt": "2026-12-03T04:52:48.226Z"
     },
     "content/en/guides/tutorials/management/ip-allowlists/setup-whitelist.md": {
       "sourceHash": "2bc75f3f88e74cd45d95637b7fe36c734c377b892edac6236db42787c3c83720",
@@ -3316,9 +3316,9 @@
       "translatedAt": "2026-11-10T13:46:21.178Z"
     },
     "content/en/guides/tutorials/management/projects/manage-projects.md": {
-      "sourceHash": "273e0a9c05283d4afd57c64ef9dbe89016ea6955b689e09f0a8d108a4f675134",
+      "sourceHash": "3f0b93efe8907862dc5771928508f9d74729e4b668fc8dc3c0c593db049d7815",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/projects/manage-projects.md",
-      "translatedAt": "2026-11-10T13:46:21.178Z"
+      "translatedAt": "2026-12-03T04:52:48.226Z"
     },
     "content/en/guides/tutorials/management/slow-logs/configure-slow-logs.md": {
       "sourceHash": "84cf97aeac9878befc7e03fdfbf9a31b4369d98843c9776b8686ad527f2337e6",

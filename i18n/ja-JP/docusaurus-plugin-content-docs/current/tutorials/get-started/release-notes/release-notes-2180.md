@@ -112,8 +112,6 @@ JSON path インデックスの詳細については、[JSON フィールド内�
 
 - クラスターレベルのバックアップリストアを実行する際に、RBAC 構成をリストアするかどうかを選択できます。
 
-    ![KNJ8bzQaroYqzWxsgUhcjduAn7c](https://zdoc-images.s3.us-west-2.amazonaws.com/knj8bzqaroyqzwxsguhcjduan7c.png "KNJ8bzQaroYqzWxsgUhcjduAn7c")
-
     <Admonition type="info" title="Notes">
 
     この設定は、新しく作成されたバックアップにのみ適用されます。
@@ -121,8 +119,6 @@ JSON path インデックスの詳細については、[JSON フィールド内�
     </Admonition>
 
 - **Private Preview** および **Public Preview** の機能について、使用する前に確認できるようになりました。これらの機能を使用するには、[Zilliz Cloud サポート](https://support.zilliz.com/hc/en-us) にお問い合わせください。
-
-    ![JFjPbrK00oEVsvx4kntc101Snfb](https://zdoc-images.s3.us-west-2.amazonaws.com/jfjpbrk00oevsvx4kntc101snfb.png "JFjPbrK00oEVsvx4kntc101Snfb")
 
 - インポートリクエストごとの合計ファイルサイズが、100 GB から 1 TB に引き上げられました。
 

@@ -52,7 +52,7 @@ Zilliz Cloud は、アカウントセキュリティを強化するために MFA
 
 次のデモでは、自分のアカウントに対して MFA を有効にする方法を示します。このデモでは Microsoft Authenticator を例として使用していますが、TOTP 互換の認証アプリであればどれでも使用できます。
 
-<Supademo id="cmi72ns5s4jwob7b4ul2t1zz5?utm_source=link" title=""  />
+<Supademo id="cmi72ns5s4jwob7b4ul2t1zz5" title=""  />
 
 <Procedures>
 
@@ -84,7 +84,7 @@ Zilliz Cloud は、アカウントセキュリティを強化するために MFA
 
 次のデモでは、自分のアカウントに対して MFA を無効にする方法を示します。
 
-<Supademo id="cmi7297fo4jq8b7b448ydxlhk?utm_source=link" title=""  />
+<Supademo id="cmi7297fo4jq8b7b448ydxlhk" title=""  />
 
 <Procedures>
 
@@ -122,7 +122,7 @@ Zilliz Cloud は、アカウントセキュリティを強化するために MFA
 
 次のデモでは、組織に対して MFA を強制する方法を示します。
 
-<Supademo id="cmi71danb4is0b7b4eogo3s07?utm_source=link" title=""  />
+<Supademo id="cmi71danb4is0b7b4eogo3s07" title=""  />
 
 <Procedures>
 
@@ -152,7 +152,7 @@ Zilliz Cloud は、アカウントセキュリティを強化するために MFA
 
 次のデモでは、組織に対する MFA の強制を無効にする方法を示します。
 
-<Supademo id="cmi71q0gk4j6hb7b4xiywity3?utm_source=link" title=""  />
+<Supademo id="cmi71q0gk4j6hb7b4xiywity3" title=""  />
 
 <Procedures>
 
@@ -183,3 +183,4 @@ Zilliz Cloud は、アカウントセキュリティを強化するために MFA
 1.  **私は Organization Owner ですが、MFA の強制の後に一部のユーザーがロックアウトされています。どうすればよいですか？**
 
     それらのユーザーに、ログイン時に表示される案内に従って MFA の設定を完了するよう依頼してください。それでも組織にアクセスできない場合は、[Zilliz Cloud サポートにお問い合わせください](http://support.zilliz.com)。
+

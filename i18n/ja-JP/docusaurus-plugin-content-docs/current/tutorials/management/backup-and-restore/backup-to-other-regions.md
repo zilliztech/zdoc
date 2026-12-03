@@ -72,7 +72,7 @@ Zilliz Cloud のクロスリージョンバックアップは、バックアッ�
 
 次のデモでは、手動でバックアップを作成する際にクロスリージョンバックアップを使用する方法を示します。自動バックアップのスケジュール設定中にクロスリージョンバックアップを使用する方法の詳細については、[自動バックアップのスケジュール](./schedule-automatic-backups) を参照してください。
 
-<Supademo id="cmgkg6um62deokrn973s89qfx?utm_source=link" title=""  />
+<Supademo id="cmgkg6um62deokrn973s89qfx" title=""  />
 
 <Procedures>
 

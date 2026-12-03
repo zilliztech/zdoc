@@ -30,8 +30,6 @@ import Admonition from '@theme/Admonition';
 
 - **新しいコンソールユーザーインターフェース:** クリーンで直感的な GUI により、データソースをすばやく特定し、適切な移行方法を選択できます。
 
-    ![M3K4bSnIeoqBKExPdaPcd6j7nVb](https://zdoc-images.s3.us-west-2.amazonaws.com/m3k4bsnieoqbkexpdapcd6j7nvb.png "M3K4bSnIeoqBKExPdaPcd6j7nVb")
-
     Zilliz Cloud は、Zilliz Cloud クラスター間、Milvus インスタンスから、および複数の外部ソースからの移行をサポートしています。利用可能なデータソースの詳細については、[Zilliz 間の移行](./migrate-between-clusters) を参照してください。
 
 - <strong>高度なコレクションおよび構成ツール:</strong> 改善されたデータ型のサポート、動的フィールドから固定フィールドへの変換、フィールド設定とシャード設定のための直感的な操作により、複雑なコレクションとフィールドのマッピングを自信を持って処理できます。これらはすべて、応答性が高く使いやすいインターフェース内で利用できます。

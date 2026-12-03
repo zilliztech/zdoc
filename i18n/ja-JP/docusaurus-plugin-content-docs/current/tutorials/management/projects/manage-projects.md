@@ -371,7 +371,7 @@ Zilliz Cloud Web コンソールまたは RESTful API を使用して、プロ�
 
 プロジェクトは、Web コンソールで削除できます。
 
-<Supademo id="cmhiwf80b5zoufatic4p14w7m?utm_source=link" title=""  />
+<Supademo id="cmhiwf80b5zoufatic4p14w7m" title=""  />
 
 <Procedures>
 
@@ -392,3 +392,4 @@ Zilliz Cloud Web コンソールまたは RESTful API を使用して、プロ�
 **プロジェクトのプランをダウングレードできますか？**
 
 プランの直接ダウングレードはサポートされていません。下位プランに切り替えるには、希望するプランで新しいプロジェクトを作成し、データをそのプロジェクトに[移行](./offline-migration)してください。    
+
