@@ -12,6 +12,8 @@ const sharedFetchTests = [
   'scripts/docs-workflow/guides-shared-sources.test.js',
   'scripts/docs-workflow/guides-shared-regeneration.test.js',
   'scripts/docs-workflow/replay-shared-pages.test.js',
+  'scripts/docs-workflow/replay-shared-pages-fallback.test.js',
+  'scripts/docs-workflow/replay-shared-pages-channels.test.js',
   'scripts/docs-workflow/fetch-publication-selection.test.js',
   'packages/docs-tooling/src/lark/sharedPageRouting.test.js',
   'packages/docs-tooling/src/lark/sharedImageUploader.test.js',
@@ -40,9 +42,9 @@ describe('requirement coverage infrastructure', () => {
       put('packages/docs-tooling/src/shared-docs/nested/local.test.tsx', "it('[LOCAL_TSX] included', () => {})")
       put('packages/docs-tooling/src/shared-docs/local.test.js', "test('[UNRELATED] excluded', () => {})")
       const sources = readTestSources(root, repository)
-      expect(sources).toHaveLength(10)
+      expect(sources).toHaveLength(12)
       expect(sources.flatMap(testReferences).map(ref => ref.id).sort()).toEqual([
-        '9-1', '9-2', '9-3', '9-4', '9-5', '9-6', '9-7', '9-8', 'LOCAL_TS', 'LOCAL_TSX',
+        '9-1', '9-10', '9-2', '9-3', '9-4', '9-5', '9-6', '9-7', '9-8', '9-9', 'LOCAL_TS', 'LOCAL_TSX',
       ])
       rmSync(join(repository, sharedFetchTests[1]))
       expect(() => readTestSources(root, repository)).toThrow(/guides-shared-regeneration.test.js/)
