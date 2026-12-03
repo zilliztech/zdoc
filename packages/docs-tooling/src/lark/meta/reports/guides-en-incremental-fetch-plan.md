@@ -1,233 +1,25 @@
 # guides Incremental Fetch Plan
 
-Generated: 2026-12-03T02:55:31.820Z
+Generated: 2026-12-03T11:25:43.650Z
 Mode: incremental
 Build env: uat
 Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
-Previous snapshot: 2026-12-03T02:55:31.820Z
+Previous snapshot: 2026-12-03T11:25:43.650Z
 
 ## Summary
 
-- Changed docs: 110 (15 with Feishu tokens)
-- Expanded docs: 100
+- Changed docs: 0 (0 with Feishu tokens)
+- Expanded docs: 0
 - Removed docs: 0
 - Warnings: 0
 
 ## Changed Docs
 
-- Basic Vector Search (shared:recvlPoTGW03Cp): shared inputs changed
-- Filtered Search (shared:recvlPp3B7L5Gj): shared inputs changed
-- Range Search (shared:recvlPp5huUFoy): shared inputs changed
-- Grouping Search (shared:recvlPp6ZPf0yY): shared inputs changed
-- Multi-Vector Hybrid Search (WTsmwWdgOiKnwpkdZdScp093njh): wiki node revision changed
-- Query (shared:recvlPpiienCU8): shared inputs changed
-- Basic Operators (shared:recvlPpnGdYFm8): shared inputs changed
-- Pattern Matching (shared:recvlPpp7XvPZS): shared inputs changed
-- Filter Templating (shared:recvlPpqLltfoK): shared inputs changed
-- JSON Operators (shared:recvlPpsbFNmVH): shared inputs changed
-- ARRAY Operators (shared:recvlPptQJZwue): shared inputs changed
-- StructArray Operators (shared:recvlPpvCPSjHn): shared inputs changed
-- Random Sampling (shared:recvlPpxxbPaVv): shared inputs changed
-- Full Text Search (shared:recvlPqEajVvUb): shared inputs changed
-- Text Match (shared:recvlPqGLmC059): shared inputs changed
-- Lexical Highlighter (BJCjwpj8JizP0nkI11uci1pPndh): wiki node revision changed
-- Basic Vector Search with StructArray (shared:recvmiYaf8cCsm): shared inputs changed
-- Filtered Search with StructArray (shared:recvmiYazRHkb7): shared inputs changed
-- Range Search with StructArray (shared:recvmiYaHQq90e): shared inputs changed
-- Grouping Search with StructArray (shared:recvmiYaOEEiuv): shared inputs changed
-- Hybrid Search with StructArray (shared:recvmiYaUTQk9R): shared inputs changed
-- Search with EmbeddingLists: ColBERT and ColPali (shared:recvmiYb14LJdy): shared inputs changed
-- Search Iterator (shared:recvlPqTR752sW): shared inputs changed
-- Use Partition Key (shared:recvlPrgAAOJzT): shared inputs changed
-- Database in Serving Clusters (shared:recvlPqj7tDVew): shared inputs changed
-- Collection Explained (shared:recvlPrrKKZqxc): shared inputs changed
-- Create a Collection (shared:recvlPs1hp3qSc): shared inputs changed
-- View Collections (shared:recvlPs8qTFnJf): shared inputs changed
-- Modify Collection (shared:recvlPs9FBazpP): shared inputs changed
-- Set Collection TTL (shared:recvlPsbs7JQy4): shared inputs changed
-- Load & Release (shared:recvlPsgF6xRb2): shared inputs changed
-- Manage Partitions (shared:recvlPsisxHlZC): shared inputs changed
-- Manage Aliases (shared:recvlPsksPcET1): shared inputs changed
-- Drop Collection (shared:recvlPso50Hw2Q): shared inputs changed
-- Primary Field & AutoID (shared:recvlPsYLHP3xd): shared inputs changed
-- Dense Vector (shared:recvlPt0fX4m9U): shared inputs changed
-- Binary Vector (shared:recvlPt1KuBotc): shared inputs changed
-- Sparse Vector (shared:recvlPt3BHiutO): shared inputs changed
-- VarChar Field (shared:recvlPt5P3vHmN): shared inputs changed
-- Text Field (GBynwwkyBihIHukvJXfc76dMnth): wiki node revision changed
-- Boolean & Number (shared:recvlPtalAvq5J): shared inputs changed
-- JSON Field Overview (shared:recvlPtdaxUufo): shared inputs changed
-- JSON Indexing (shared:recvlPtf0BFNBS): shared inputs changed
-- JSON Shredding (shared:recvlPtgwWsj2G): shared inputs changed
-- Array Field (shared:recvlPtinkuviw): shared inputs changed
-- StructArray Overview (shared:recvmiX4gMiGuY): shared inputs changed
-- Create a StructArray Field (shared:recvmiXcFCqTXW): shared inputs changed
-- Insert Data into StructArray Fields (shared:recvmiXeibUjFw): shared inputs changed
-- Index StructArray Fields (shared:recvmiXfJKVEi6): shared inputs changed
-- StructArray Limits (shared:recvmiXheOIXXi): shared inputs changed
-- Dynamic Field (shared:recvlPtyb6yLAl): shared inputs changed
-- Nullable Fields (shared:recvlPtyEujTZ1): shared inputs changed
-- Default Values (shared:recvlPtz1y4ReX): shared inputs changed
-- Alter Collection Field (shared:recvlPtzpXFjxH): shared inputs changed
-- Alter Collection Schema (shared:recvlPtzPnygUH): shared inputs changed
-- Alter External Collection Schema (shared:recvob1UVb2vLT): shared inputs changed
-- Data Model Design for Search (PV2bwNENViEjXWkOgzZcXoKHnce): wiki node revision changed
-- Data Model Design with an Array of Structs (shared:recvlPtLE9aMJa): shared inputs changed
-- Scalar Index (shared:reczz28azvR66R4a): shared inputs changed
-- BITMAP (shared:recvlPuupw8MTT): shared inputs changed
-- INVERTED (shared:recvlPuxIa4nK7): shared inputs changed
-- NGRAM (shared:recvlPuAMvtXHT): shared inputs changed
-- RTREE (shared:recvlPuEqbVGK6): shared inputs changed
-- STL_SORT (shared:recvlPuHlCSNKs): shared inputs changed
-- TRIE (shared:reczz28azxg3CJMK): shared inputs changed
-- Insert Entities (shared:recvlPtOn6UqbP): shared inputs changed
-- Upsert Entities (shared:recvlPtRh7nvjU): shared inputs changed
-- Delete Entities (shared:recvlPtUuUu4el): shared inputs changed
-- BM25 Function (shared:recvlUId1kLImN): shared inputs changed
-- Voyage AI (P4KNwDdqaivEZFk7RpOcYeyhn2N): wiki node revision changed
-- Cohere (WVaVw8J7UiYZ52kaqVUcktqAnAf): wiki node revision changed
-- MinHash Function (EAwdw2ZbtiBKttk66FTctUebn7f): wiki node revision changed
-- Weighted Ranker (shared:recvlUWs3Xt0EG): shared inputs changed
-- RRF Ranker (shared:recvlUWzUlvYoV): shared inputs changed
-- Boost Ranker (shared:recvlUWBvd2QTv): shared inputs changed
-- Decay Ranker Overview (shared:recvlUWMyUPaS4): shared inputs changed
-- Gaussian Decay (shared:recvlUWQKXwuqf): shared inputs changed
-- Exponential Decay (shared:recvlUWT2D8Gjx): shared inputs changed
-- Linear Decay (shared:recvlUWUQGODld): shared inputs changed
-- Tutorial: Implement Time-based Ranking (Dj2NwrlqTiYlmDkwfAbcJNWSntd): wiki node revision changed
-- Standard Analyzer (shared:recvlPvbnOXxlM): shared inputs changed
-- English (shared:recvlPvdszHqaO): shared inputs changed
-- Chinese (shared:recvlPvgjcQdII): shared inputs changed
-- Standard Tokenizer (shared:recvlPvhgnFFDA): shared inputs changed
-- Whitespace (shared:recvlPvjOudf2Z): shared inputs changed
-- Jieba (shared:recvlPvlBPwyMm): shared inputs changed
-- Lindera (shared:recvlPvni6z12G): shared inputs changed
-- ICU (shared:recvlPvps6Vpde): shared inputs changed
-- Language Identifier (shared:recvlPvrt6KTif): shared inputs changed
-- Lowercase (shared:recvlPvtPoZNRE): shared inputs changed
-- ASCII folding (shared:recvlPvwdnURsZ): shared inputs changed
-- Alphanumonly (shared:recvlPvxLc6exY): shared inputs changed
-- Cnalphanumonly (shared:recvlPvzooBaHs): shared inputs changed
-- Cncharonly (shared:recvlPvBahthMV): shared inputs changed
-- Pinyin (shared:recvoRzF7kb5hZ): shared inputs changed
-- Length (shared:recvlPvCRBemua): shared inputs changed
-- Stop (shared:recvlPvEwuN1gf): shared inputs changed
-- Decompounder (shared:recvlPvGmAYglw): shared inputs changed
-- Stemmer (shared:recvlPvI4UujsG): shared inputs changed
-- Remove Punct (shared:recvlPvJP0pbh9): shared inputs changed
-- Regex (shared:recvlPvLU6eZIJ): shared inputs changed
-- Multi-language Analyzers (BnYLwepruiGNpwkJfBHcdrrOnOh): wiki node revision changed
-- Snapshots (shared:recvlPnHgnRg7i): shared inputs changed
-- Create Cluster (KrbjwFhy3iojF3k97XmcvvXMnW7): wiki node revision changed
-- Restore from Backup Files (Dd6jwYIGiiz6HWkEPJqcpMA3n6g): wiki node revision changed
-- Manage Service Accounts (UxGmwzyqLiJhkRkSFHNcv0HBnOc): wiki node revision changed
-- API Keys (BUzzwfdtgi026ykbQarcLD0CnrY): wiki node revision changed
-- Zilliz Cloud Limits (PuxkwMWvbiHxvTkHsVkcMZP9n5f): wiki node revision changed
-- Install SDKs (J274wT61xiEM4fkYeL8cMb4Pnbd): wiki node revision changed
-- Implement Multi-tenancy (shared:recvm2lliV1DA6): shared inputs changed
+- None
 
 ## Expanded Tokens
 
-- A4jhweVMMigHOpkwDlLcKo0SnFe: incoming reference to EAwdw2ZbtiBKttk66FTctUebn7f
-- AAqUwQW3qia3akkjfDNc0kwanlh: outgoing reference from J274wT61xiEM4fkYeL8cMb4Pnbd
-- AICcwQ55yiNqEPkjdV6cb2i8nqe: incoming reference to Dd6jwYIGiiz6HWkEPJqcpMA3n6g
-- AIb1wNAE3iiKVSk8MHAcVA4QnJb: outgoing reference from WTsmwWdgOiKnwpkdZdScp093njh
-- B1cSwfWcri4VJLkCR20cHIs6nCf: outgoing reference from P4KNwDdqaivEZFk7RpOcYeyhn2N
-- B7SFwbn76iUM06kkYzBcffE8nYf: incoming reference to DtLVw8EUyi6MqMkXh3Cc3rfZnic
-- BClgwKlHaiushBkPPssclTkYnef: incoming reference to P4KNwDdqaivEZFk7RpOcYeyhn2N
-- BJCjwpj8JizP0nkI11uci1pPndh: wiki node revision changed
-- BTrNwoEfYii1e9kf0BScWDpcnA2: incoming reference to J274wT61xiEM4fkYeL8cMb4Pnbd
-- BUzzwfdtgi026ykbQarcLD0CnrY: wiki node revision changed
-- BX6iwjUzLi7udfksJoxc7jK1nsW: incoming reference to BUzzwfdtgi026ykbQarcLD0CnrY
-- BYtDwHuOXiG7imkyIjHcWa6fnlb: outgoing reference from EAwdw2ZbtiBKttk66FTctUebn7f
-- BcXMwUYQ3iD7mEkWKFhcU5PUnB5: incoming reference to Neq4wR0EdiXokRkhXwbcMPfanCd
-- BjHZwBkk0iFScik49QMc1Wwjndb: incoming reference to KrbjwFhy3iojF3k97XmcvvXMnW7
-- BnYLwepruiGNpwkJfBHcdrrOnOh: wiki node revision changed
-- CK0ewQWC2iz6lakP0kscqogbnGh: incoming reference to WMh8w3tbKiBhukk3ICMc4ctznEg
-- CUuywySLVil4MKkmYZecUl9snLg: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
-- CmR5wFcybi3iMokOJBxcXDQcntg: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
-- D1E4wLr5xiuHoFkJgblcHZ1FnLb: outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7
-- DAk8w3GCJiuUTTkms6IcMtnAnMf: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
-- Dd6jwYIGiiz6HWkEPJqcpMA3n6g: wiki node revision changed
-- Dj2NwrlqTiYlmDkwfAbcJNWSntd: wiki node revision changed
-- DknbwaLS3iAAiUk9ifPc1Vmvnze: incoming reference to J274wT61xiEM4fkYeL8cMb4Pnbd
-- DsqzwjegpiYSdtk1k75c1zXsnZc: outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7
-- EA2twSf5oiERMDkriKScU9GInc4: incoming reference to ARalwpaVDiCwDZkoSHtcPNgXnRg
-- EAwdw2ZbtiBKttk66FTctUebn7f: wiki node revision changed
-- EO58wVRLpiTBXQkceRjccN28nrh: outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7
-- EOxmwUDxMiy2cpkOfIsc1dYzn4c: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
-- ESVGwTkn8iLfUakSSrkc5dWJnye: incoming reference to Dd6jwYIGiiz6HWkEPJqcpMA3n6g
-- EV41wG08BiOWW8kbo9xcTGoPnKd: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
-- Eez3wXKnPii2DekIQ76c9jbtnWd: incoming reference to BUzzwfdtgi026ykbQarcLD0CnrY
-- Fighwx5zFiwaoIkV4q5cAJ1enDg: incoming reference to JWZGw89MBiUDBNkhtGfcyyUcnsd
-- G6xpwyghRitwbqkwl86cpb3Gn2g: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
-- GBynwwkyBihIHukvJXfc76dMnth: wiki node revision changed
-- GLxhwO5vWiWkTBkoNCPcg4ahnbe: outgoing reference from Dd6jwYIGiiz6HWkEPJqcpMA3n6g
-- GOCJwJktXizGTXkRfCEc9GGLnsb: outgoing reference from PuxkwMWvbiHxvTkHsVkcMZP9n5f
-- GanXwLnJkiymKVkNPhecdi9MnGf: incoming reference to WTsmwWdgOiKnwpkdZdScp093njh
-- H2GHwE8umiuP6WkwjxPcQOfGn0e: incoming reference to DjROwgK6ziCf7Rkoji6ccyEUnsg
-- H8MVwnjdgihp0hkRHHKcjBe9n5e: outgoing reference from BnYLwepruiGNpwkJfBHcdrrOnOh
-- HDmKwGeGLi2P67kGdNXcigXDn3e: incoming reference to Dd6jwYIGiiz6HWkEPJqcpMA3n6g
-- HHXewT7wTiM1zqkySjHcMNX5n9b: incoming reference to Dd6jwYIGiiz6HWkEPJqcpMA3n6g
-- I5qmw4fxDiBxBQksrNwcLHQpnTc: outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7
-- IO4fwm5fJiroaoktKeIcbdkDnRb: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
-- IrQ2wm2oaiAWl4kqQhkc303Rnlg: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
-- IxO5wZ1meiYrTckUPkQca9JOnbS: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
-- J274wT61xiEM4fkYeL8cMb4Pnbd: wiki node revision changed
-- JPNiwF6rPiNe0pkx460cr321nTc: incoming reference to MBVVww2Zii8k6Bk77GJcXbZJnpf
-- JaTxw9EtHivMv9kMSAnckG0vn1b: incoming reference to OVxRwZWxNi4pYrkdKxCcOuY2nf1
-- KTWtw4V6SiTpDMkeGMQc8lChn8b: incoming reference to DtLVw8EUyi6MqMkXh3Cc3rfZnic
-- KkdswLx2bi4bgCkY6bEc7Do9neh: incoming reference to KrbjwFhy3iojF3k97XmcvvXMnW7
-- KmYgwHNOFiPQ9sk4bSDcMuIHnjC: outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7
-- KnnBwce9JifxvXkd070cvgUPnag: incoming reference to PuxkwMWvbiHxvTkHsVkcMZP9n5f
-- KrbjwFhy3iojF3k97XmcvvXMnW7: wiki node revision changed
-- LRRVwYzxKioMiMk7cf6czQuhn7d: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
-- LqMIw1DXyiHUjAk9TEAcqHp6nDd: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
-- MTqjwwUKhiyns4kGV7Lc7PRlnwb: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
-- MUL3wkn7Yi3YoFkYk59csf8bnNc: incoming reference to BJCjwpj8JizP0nkI11uci1pPndh
-- MYHwwhKtri4MMJku6BbcMjF4n1d: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
-- MocQwCCItiHYEbkkJtOcROPTnod: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
-- MtGywZwmXiHg0AkJMavcWAtxnCg: outgoing reference from PuxkwMWvbiHxvTkHsVkcMZP9n5f
-- Mtxfwvu2fiOLwXkcURCcJxDPnLd: incoming reference to WTsmwWdgOiKnwpkdZdScp093njh
-- N6fZwCUXqiqoJEkFiVNcvDJEnnc: incoming reference to QVTnwVz2aifvSAkgomAc9KWRnHb
-- NRF1wGr3AiWWC1kVfWucZD6Xneb: incoming reference to EAwdw2ZbtiBKttk66FTctUebn7f
-- NmFBwTRj9iFuC8kXno6cqRbmnfh: incoming reference to BUzzwfdtgi026ykbQarcLD0CnrY
-- O1kHwD3jsioeD1km983cCRx7ndh: incoming reference to KrbjwFhy3iojF3k97XmcvvXMnW7
-- O1qjwpv0Ri9afmkSUwWcU2aTn5f: incoming reference to EmcowmwYpiFbWgkmnqfcMf3knVc
-- O2YiwLai5iSjT1k1WEsc06E8nEe: outgoing reference from GBynwwkyBihIHukvJXfc76dMnth
-- OFl9wHXpriM8aEkoONScpU1lnIf: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
-- OJVrwOiE4i3fFjk2J3NcneLznfh: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
-- OZtawoDUci0CKokf9RlchvInnMf: incoming reference to Dd6jwYIGiiz6HWkEPJqcpMA3n6g
-- P4KNwDdqaivEZFk7RpOcYeyhn2N: wiki node revision changed
-- P4UywHFH2iDFJWk2kwwcs22SnRc: incoming reference to WTsmwWdgOiKnwpkdZdScp093njh
-- PNj2w5fY9ifr82kbX8ucKgXAn0r: incoming reference to DtLVw8EUyi6MqMkXh3Cc3rfZnic
-- PV2bwNENViEjXWkOgzZcXoKHnce: wiki node revision changed
-- PlX3wo82Di6oWVkg2ercRWCUnvV: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
-- PmaowiSUaiTa8ckPMYJcqdRYnQg: incoming reference to BnYLwepruiGNpwkJfBHcdrrOnOh
-- PpGlwYU6PiSsfVkZ7doco50vnKg: incoming reference to WTsmwWdgOiKnwpkdZdScp093njh
-- Pulhw06e5iXJTFkidFXcGbylnod: incoming reference to BnYLwepruiGNpwkJfBHcdrrOnOh
-- PuxkwMWvbiHxvTkHsVkcMZP9n5f: wiki node revision changed
-- QuBiwrIJdiDw3ckVDKBcPofinfe: outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7
-- R33EwQchxiO3HKk4vPnce6vkntc: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
-- RY8ww0NDQi8yU9kNpjicHP7Gn4b: outgoing reference from Dd6jwYIGiiz6HWkEPJqcpMA3n6g
-- RxUiwJ77WiFKZGkC8rEcLeopnTf: outgoing reference from WTsmwWdgOiKnwpkdZdScp093njh
-- SwgXwdHG6iqpbUknXrHcOPd7nRe: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
-- TjxAw7lx6iNluBkR4a6czoHpn0f: outgoing reference from PuxkwMWvbiHxvTkHsVkcMZP9n5f
-- UgqvwKh2QiKE1kkYNLJcaHt0nkg: outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7
-- Uk0Nw1ZdbiOEBtkAOKacLTf8nGe: incoming reference to WTsmwWdgOiKnwpkdZdScp093njh
-- UxGmwzyqLiJhkRkSFHNcv0HBnOc: wiki node revision changed
-- V7xfwDariioU5GkcmfXctzSEnyc: outgoing reference from Dj2NwrlqTiYlmDkwfAbcJNWSntd
-- Vs4YwNnvzitoQ8kunlGcWMJInbf: incoming reference to GBynwwkyBihIHukvJXfc76dMnth
-- WBONwyqFAi02DTkCG41c93wCn6e: incoming reference to Dd6jwYIGiiz6HWkEPJqcpMA3n6g
-- WTsmwWdgOiKnwpkdZdScp093njh: wiki node revision changed
-- WVaVw8J7UiYZ52kaqVUcktqAnAf: wiki node revision changed
-- WZe4w7lNji6RVHkR5alcrTw8nQ2: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
-- XDoSwZodyigAEVkjkWfc9nsfnCg: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
-- XvTLwH1TEiEHdJksnyIcMCixnic: incoming reference to UxGmwzyqLiJhkRkSFHNcv0HBnOc
-- Xx9EwWtekinLZfkWKqic37dDnFb: outgoing reference from PuxkwMWvbiHxvTkHsVkcMZP9n5f
-- ZBEiwpvlbijhYDkmnNScc7zyn5d: incoming reference to BJCjwpj8JizP0nkI11uci1pPndh
-- ZWwJwKjeDi7SJGkzUQ0c7XfBnqh: incoming reference to BUzzwfdtgi026ykbQarcLD0CnrY
-- ZvSOwB7zkir7PjkzrOPciC5WnTe: incoming reference to Dd6jwYIGiiz6HWkEPJqcpMA3n6g
+- None
 
 ## Removed Docs
 
