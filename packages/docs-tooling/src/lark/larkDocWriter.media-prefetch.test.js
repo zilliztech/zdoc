@@ -86,4 +86,20 @@ test('online board writer fails closed before upload when Feishu returns a blank
     },
   )
   assert.deepEqual(calls, ['download-board', 'probe-nodes'])
+
+  const fs = require('node:fs')
+  const os = require('node:os')
+  const path = require('node:path')
+  const targetDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-writer-blank-board-'))
+  try {
+    writer.upload_to_s3 = false
+    writer.downloader.target_path = targetDir
+    await assert.rejects(
+      () => writer.__board({ token: 'blank-board-local' }, 0),
+      { code: 'FEISHU_BOARD_BLANK_PREVIEW' },
+    )
+    assert.equal(fs.existsSync(path.join(targetDir, 'blank-board-local.png')), false)
+  } finally {
+    fs.rmSync(targetDir, { recursive: true, force: true })
+  }
 })

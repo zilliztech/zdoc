@@ -283,11 +283,11 @@ function writeMediaPrefetchReport(output, { mode, cacheState, metrics, generated
 }
 
 async function trimBoard(buffer, options = {}) {
-  const { trimBoardPreview } = require('../../packages/docs-tooling/src/lark/larkImageDownloader')
+  const { trimBoardPreview } = require('../../packages/docs-tooling/src/lark/boardPreview')
   return trimBoardPreview(buffer, options)
 }
 
-async function resolveReference(reference, downloader, trim, upload) {
+async function resolveReference(reference, downloader, trim, upload, { onBlankDetected = null } = {}) {
     if (reference.type === 'feishu-image') {
       const buffer = await downloader.__downloadImage(reference.token)
       if (upload) await downloader.__uploadToS3(buffer, reference.objectKey)
@@ -297,6 +297,7 @@ async function resolveReference(reference, downloader, trim, upload) {
       const objectKey = `${reference.token}.png`
       const buffer = await trim(await downloader.__downloadBoardPreview(reference.token), {
         boardToken: reference.token,
+        onBlankDetected,
         getBoardNodeCount: typeof downloader.__getBoardNodeCount === 'function'
           ? token => downloader.__getBoardNodeCount(token)
           : null,
@@ -368,7 +369,9 @@ async function prefetchGuidesMedia({
       const index = cursor
       cursor += 1
       try {
-        resolved[index] = await resolveReference(referencesToResolve[index], downloader, trim, upload)
+        resolved[index] = await resolveReference(referencesToResolve[index], downloader, trim, upload, {
+          onBlankDetected: () => { stopped = true },
+        })
       } catch (error) {
         // Stop pulling new work so a failing upstream does not keep consuming
         // the whole queue after the run is already doomed to fail.

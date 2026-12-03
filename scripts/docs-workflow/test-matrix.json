@@ -690,12 +690,17 @@
       "paths": [
         "packages/docs-tooling/src/lark/feishuFetch.js",
         "packages/docs-tooling/src/lark/feishuFetch.test.js",
+        "packages/docs-tooling/src/lark/boardPreview.js",
+        "packages/docs-tooling/src/lark/boardPreview.test.js",
         "packages/docs-tooling/src/lark/larkImageDownloader.js",
         "packages/docs-tooling/src/lark/larkImageDownloader.test.js"
       ],
       "focusedTests": [
         "node packages/docs-tooling/src/lark/feishuFetch.test.js",
-        "node packages/docs-tooling/src/lark/larkImageDownloader.test.js"
+        "node --test packages/docs-tooling/src/lark/boardPreview.test.js",
+        "node packages/docs-tooling/src/lark/larkImageDownloader.test.js",
+        "node --test packages/docs-tooling/src/lark/larkDocWriter.media-prefetch.test.js",
+        "pnpm test:guides-workflow"
       ],
       "harnesses": [
         "pnpm test:replay:fetch"

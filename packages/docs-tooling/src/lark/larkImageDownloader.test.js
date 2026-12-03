@@ -131,6 +131,11 @@ async function withMockedFetch(mockedFetch, run) {
     'AWS_REGION',
     'AWS_ACCESS_KEY_ID',
     'AWS_SECRET_ACCESS_KEY',
+    'OSS_ACCESS_KEY_ID',
+    'OSS_ACCESS_KEY_SECRET',
+    'OSS_REGION',
+    'OSS_BUCKET',
+    'OSS_ENDPOINT',
   ]
   const previous = Object.fromEntries(envKeys.map(key => [key, process.env[key]]))
   process.env.FEISHU_RETRY_ATTEMPTS = '3'
@@ -143,6 +148,11 @@ async function withMockedFetch(mockedFetch, run) {
   process.env.AWS_REGION = 'us-west-2'
   process.env.AWS_ACCESS_KEY_ID = 'id'
   process.env.AWS_SECRET_ACCESS_KEY = 'secret'
+  delete process.env.OSS_ACCESS_KEY_ID
+  delete process.env.OSS_ACCESS_KEY_SECRET
+  delete process.env.OSS_REGION
+  delete process.env.OSS_BUCKET
+  delete process.env.OSS_ENDPOINT
   Module._load = function patchedLoad(request, parent, isMain) {
     if (request === 'node-fetch') {
       return mockedFetch
@@ -152,15 +162,18 @@ async function withMockedFetch(mockedFetch, run) {
   delete require.cache[require.resolve('./feishuFetch')]
   delete require.cache[require.resolve('./larkTokenFetcher')]
   delete require.cache[require.resolve('./larkImageDownloader')]
+  let downloader = null
   try {
     const Downloader = require('./larkImageDownloader')
-    await run(new Downloader({}, os.tmpdir(), {
+    downloader = new Downloader({}, os.tmpdir(), {
       maxConcurrent: 1,
       minTime: 0,
       figmaMaxConcurrent: 1,
       figmaMinTime: 0,
-    }))
+    })
+    await run(downloader)
   } finally {
+    downloader?.destroy()
     Module._load = originalLoad
     for (const [key, value] of Object.entries(previous)) {
       if (value === undefined) delete process.env[key]
@@ -284,15 +297,16 @@ test('trimBoardPreview rejects fully transparent previews and accepts solid-ink 
   assert.ok(meta.width > 0 && meta.height > 0)
 })
 
-test('__getBoardNodeCount queries Feishu whiteboard nodes and returns node count or null', async () => {
+test('__getBoardNodeCount runs a single bounded diagnostic probe and preserves Feishu error details', async () => {
   const urls = []
+  let timeoutAttempts = 0
   const tokenResponse = {
     status: 200,
     headers: { get: () => null },
     text: async () => JSON.stringify({ code: 0, tenant_access_token: 'token', expire: 7200000 }),
   }
 
-  await withMockedFetch(async (url) => {
+  await withMockedFetch(async (url, options) => {
     if (String(url).includes('/auth/v3/')) return tokenResponse
     urls.push(String(url))
     if (String(url).includes('/board-ok/nodes')) {
@@ -302,6 +316,16 @@ test('__getBoardNodeCount queries Feishu whiteboard nodes and returns node count
         text: async () => JSON.stringify({ code: 0, data: { nodes: [{ id: '1' }, { id: '2' }] } }),
       }
     }
+    if (String(url).includes('/board-timeout/nodes')) {
+      timeoutAttempts += 1
+      return await new Promise((resolve, reject) => {
+        options.signal.addEventListener('abort', () => {
+          const err = new Error('The user aborted a request.')
+          err.name = 'AbortError'
+          reject(err)
+        })
+      })
+    }
     return {
       status: 200,
       headers: { get: () => null },
@@ -309,10 +333,19 @@ test('__getBoardNodeCount queries Feishu whiteboard nodes and returns node count
     }
   }, async (downloader) => {
     assert.equal(await downloader.__getBoardNodeCount('board-ok'), 2)
-    assert.equal(await downloader.__getBoardNodeCount('board-denied'), null)
+    await assert.rejects(
+      () => downloader.__getBoardNodeCount('board-denied'),
+      /code=2890005.*msg=forbidden/,
+    )
+    await assert.rejects(
+      () => downloader.__getBoardNodeCount('board-timeout'),
+      /aborted/i,
+    )
+    assert.equal(timeoutAttempts, 1, 'diagnostic node probe must not run multi-attempt retries')
     assert.deepEqual(urls, [
       'https://open.feishu.cn/open-apis/board/v1/whiteboards/board-ok/nodes',
       'https://open.feishu.cn/open-apis/board/v1/whiteboards/board-denied/nodes',
+      'https://open.feishu.cn/open-apis/board/v1/whiteboards/board-timeout/nodes',
     ])
   })
 })

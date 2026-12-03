@@ -20,6 +20,7 @@ const { repairAccidentalMathSpans } = require('../markdown/accidentalMathSpans')
 const { filterCodeVariants } = require('./codeVariantFilter')
 const { matchFilterTags, resolveIncludeSpans } = require('../reference/rest/includeSpans')
 const Downloader = require('./larkImageDownloader.js')
+const { trimBoardPreview } = require('./boardPreview.js')
 const slugify = require('slugify')
 const fs = require('node:fs')
 const { URL } = require('node:url')
@@ -2545,7 +2546,7 @@ class larkDocWriter {
 
     async __trim_white_borders(image, options = {}) {
         try {
-            return await Downloader.trimBoardPreview(image, options);
+            return await trimBoardPreview(image, options);
         } catch (error) {
             if (error?.code === 'FEISHU_BOARD_BLANK_PREVIEW') {
                 throw error;
