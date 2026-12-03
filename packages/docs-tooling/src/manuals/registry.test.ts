@@ -82,6 +82,7 @@ describe('manual registry contract', () => {
       snapshotPath: 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json',
       sourceManifestPath: 'packages/docs-tooling/src/lark/meta/source-cache/guides-manifest.json',
       mediaManifestPath: 'packages/docs-tooling/src/lark/meta/media-cache/guides.json',
+      assemblyDescriptorPath: 'packages/docs-tooling/src/lark/meta/assembly/guides.json',
     });
     expect(resolveGuidesSourceConfig('zh-CN')).toEqual({
       site: 'zh-CN',
@@ -90,6 +91,7 @@ describe('manual registry contract', () => {
       snapshotPath: 'packages/docs-tooling/src/lark/meta/snapshots/guides-zh-CN-uat-last-success.json',
       sourceManifestPath: 'packages/docs-tooling/src/lark/meta/source-cache/guides-zh-CN-manifest.json',
       mediaManifestPath: 'packages/docs-tooling/src/lark/meta/media-cache/guides-zh-CN.json',
+      assemblyDescriptorPath: 'packages/docs-tooling/src/lark/meta/assembly/guides-zh-CN.json',
     });
   });
 

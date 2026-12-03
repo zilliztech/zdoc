@@ -419,7 +419,7 @@ jobs:
             --baseline-root "$RUNNER_TEMP/baseline" \
             --candidate-snapshot packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json \
             --incremental-plan packages/docs-tooling/src/lark/meta/reports/guides-${{ inputs.site }}-incremental-fetch-plan.json \
-            --baseline-descriptor packages/docs-tooling/src/lark/meta/assembly/guides.json \
+            --baseline-descriptor "$assembly_descriptor_path" \
             --baseline-saas-sidebar generated/${{ inputs.site }}/sidebars/guides.sidebar.js \
             --baseline-byoc-sidebar generated/${{ inputs.site }}/sidebars/guides-byoc.sidebar.js \
             --master-sha "${{ inputs.master_sha }}" \
@@ -461,7 +461,7 @@ jobs:
             --baseline-root "$RUNNER_TEMP/baseline" \
             --candidate-snapshot packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json \
             --incremental-plan packages/docs-tooling/src/lark/meta/reports/guides-${{ inputs.site }}-incremental-fetch-plan.json \
-            --baseline-descriptor packages/docs-tooling/src/lark/meta/assembly/guides.json \
+            --baseline-descriptor "$assembly_descriptor_path" \
             --baseline-saas-sidebar generated/${{ inputs.site }}/sidebars/guides.sidebar.js \
             --baseline-byoc-sidebar generated/${{ inputs.site }}/sidebars/guides-byoc.sidebar.js \
             --master-sha "${{ inputs.master_sha }}" \
