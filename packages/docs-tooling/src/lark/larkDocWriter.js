@@ -20,6 +20,7 @@ const { repairAccidentalMathSpans } = require('../markdown/accidentalMathSpans')
 const { filterCodeVariants } = require('./codeVariantFilter')
 const { matchFilterTags, resolveIncludeSpans } = require('../reference/rest/includeSpans')
 const Downloader = require('./larkImageDownloader.js')
+const { trimBoardPreview } = require('./boardPreview.js')
 const slugify = require('slugify')
 const fs = require('node:fs')
 const { URL } = require('node:url')
@@ -2525,7 +2526,12 @@ class larkDocWriter {
         console.log(`[board] downloading preview for ${board.token}`)
         const buffer = await this.downloader.__downloadBoardPreview(board.token)
         console.log(`[board] buffer ready (${buffer.length} bytes) for ${board.token}`)
-        const trimmedBuffer = await this.__trim_white_borders(buffer);
+        const trimmedBuffer = await this.__trim_white_borders(buffer, {
+            boardToken: board.token,
+            getBoardNodeCount: typeof this.downloader?.__getBoardNodeCount === 'function'
+                ? token => this.downloader.__getBoardNodeCount(token)
+                : null,
+        });
         if (this.upload_to_s3) {
             console.log(`[board] uploading ${board.token}.png to S3`)
             await this.downloader.__uploadToS3(trimmedBuffer, `${board["token"]}.png`);
@@ -2538,30 +2544,13 @@ class larkDocWriter {
         return ' '.repeat(indent) + `![${board.token}](${boardUrl})`;
     }
 
-    async __trim_white_borders(image) {
-        const sharp = require('sharp');
-
+    async __trim_white_borders(image, options = {}) {
         try {
-            // Let Sharp auto-detect background from top-left pixel (likely white)
-            const trimmedImage = await sharp(image)
-                .trim({
-                  background: { r: 255, g: 255, b: 255 },
-                  threshold: 10                    
-                }).png()
-
-            // Add a 10-pixel white border around the trimmed image
-            const borderedImage = trimmedImage.extend({
-                top: 20,
-                bottom: 20,
-                left: 20,
-                right: 20,
-                background: { r: 255, g: 255, b: 255 }
-            });
-
-            const buffer = await borderedImage.toBuffer();
-            return buffer;
-
+            return await trimBoardPreview(image, options);
         } catch (error) {
+            if (error?.code === 'FEISHU_BOARD_BLANK_PREVIEW') {
+                throw error;
+            }
             throw new Error(`Failed to trim image borders: ${error.message}`);
         }
     }

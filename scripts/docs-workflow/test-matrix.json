@@ -646,6 +646,7 @@
         "packages/docs-tooling/src/lark/larkDocWriter.js",
         "packages/docs-tooling/src/lark/larkDocWriter.test.js",
         "packages/docs-tooling/src/lark/larkDocWriter.beta.test.js",
+        "packages/docs-tooling/src/lark/larkDocWriter.media-prefetch.test.js",
         "packages/docs-tooling/src/lark/larkDriveWriter.js",
         "packages/docs-tooling/src/lark/regression.test.js",
         "scripts/docs-workflow/generate-guides-sidebars*",
@@ -673,6 +674,7 @@
         "pnpm test:guides-workflow",
         "node --test packages/docs-tooling/src/lark/guidesBaseRecordSemantics.test.js packages/docs-tooling/src/lark/guidesBasePreflight.test.js packages/docs-tooling/src/lark/sourceSnapshot.test.js packages/docs-tooling/src/lark/incrementalFetchPlanner.test.js packages/docs-tooling/src/lark/incrementalSharedReceipts.test.js packages/docs-tooling/src/lark/canonicalLinkAuditor.test.js",
         "node packages/docs-tooling/src/lark/larkDocWriter.beta.test.js",
+        "node --test packages/docs-tooling/src/lark/larkDocWriter.media-prefetch.test.js",
         "node packages/docs-tooling/src/lark/regression.test.js"
       ],
       "harnesses": [
@@ -688,12 +690,17 @@
       "paths": [
         "packages/docs-tooling/src/lark/feishuFetch.js",
         "packages/docs-tooling/src/lark/feishuFetch.test.js",
+        "packages/docs-tooling/src/lark/boardPreview.js",
+        "packages/docs-tooling/src/lark/boardPreview.test.js",
         "packages/docs-tooling/src/lark/larkImageDownloader.js",
         "packages/docs-tooling/src/lark/larkImageDownloader.test.js"
       ],
       "focusedTests": [
         "node packages/docs-tooling/src/lark/feishuFetch.test.js",
-        "node packages/docs-tooling/src/lark/larkImageDownloader.test.js"
+        "node --test packages/docs-tooling/src/lark/boardPreview.test.js",
+        "node packages/docs-tooling/src/lark/larkImageDownloader.test.js",
+        "node --test packages/docs-tooling/src/lark/larkDocWriter.media-prefetch.test.js",
+        "pnpm test:guides-workflow"
       ],
       "harnesses": [
         "pnpm test:replay:fetch"
