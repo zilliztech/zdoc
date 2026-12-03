@@ -6,9 +6,10 @@ import type { ImageContent } from '../core/links'
 import type { Channel, LockHistory, ManualConfig, ManualMetadata, PageConfigContext, PageLock, SharedDocsError, SourceConfig, Variables } from '../core/types'
 import { validateLockHistory } from '../core/lock'
 import { diagnostic } from '../core/yaml'
-import type { ProductNameRules } from '../core/product-names'
+import type { ProductNameRules, ProductNameSource } from '../core/product-names'
 import type { TabsRules } from '../core/site'
 import { inspectPage } from './inspect-page'
+import type { InspectedChannel } from './inspect-page'
 import { MilvusDocsReaderError } from './reader-errors'
 import type { Md2md } from './types'
 import { toMdx } from './mdx'
@@ -354,6 +355,16 @@ async function acceptedImageContents(runtime: BuildRuntime, fetchImages: boolean
   return contents
 }
 
+/** Product provenance for an upstream manual channel: surviving transform sources when
+ * transforms ran, otherwise the pinned upstream file. */
+async function manualProductSources(version: InspectedChannel, sourceFile: string, reader: BuildReader): Promise<ProductNameSource[]> {
+  const sources: ProductNameSource[] = version.transformSources
+    ? [...version.transformSources]
+    : [{ kind: 'source', file: sourceFile, text: await reader.readFile(version.commit, sourceFile) }]
+  if (!sources.some(entry => entry.kind === 'source')) sources.unshift({ kind: 'source', file: sourceFile, text: '' })
+  return sources
+}
+
 /** Generate one manual page: pinned group lock, upstream source, registry presentation, manual link set.
  * Cloud pages substitute the group content/ file for the upstream source. One-sided pages
  * (whole-page `next`/`retire-in-next`) build their only visible channel; the two-version
@@ -407,6 +418,7 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
   }
   // Manual-local pages answer link targets upstream preparation cannot see; cloud builds
   // answer the rest from the pinned upstream tree, since their content has no commit.
+  const manualChannel = (channel: Channel) => inspected!.manualChannels?.get(target.manual)?.[channel] ?? inspected!.channels[channel]
   const manualCloudPages = new Map<string, string>()
   for (const [logical, content] of shared.cloudFiles) manualCloudPages.set(logical.slice(logical.lastIndexOf('/') + 1), content.text)
   const versions = new Map<'current' | 'next', ManualChannelVersion>()
@@ -420,7 +432,7 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
     // block-level gate would double-gate (and the Fetch lint rejects its literal text).
     if (page.channel) {
       if (page.cloud) content = page.cloud.text
-      else content = applyMilvusValues(inspected!.channels[channel].content, replacements)
+      else content = applyMilvusValues(manualChannel(channel).content, replacements)
       if (/<\/?NextChannel\b/.test(content)) {
         errors.push({ ...location, code: 'MERGE_NESTED_CHANNEL',
           message: `A whole-page ${page.channel} page must not contain block-level NextChannel markers; the front matter already gates the page.` })
@@ -439,7 +451,7 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
         targets.set(basename(entry.config.source.file), await reader.readFile(commit, entry.config.source.file))
       }
     } else {
-      const version = inspected!.channels[channel]
+      const version = manualChannel(channel)
       content = applyMilvusValues(version.content, replacements)
       commit = version.commit
       const prepared = await runtime.prepare(content, sourceFile, commit, location)
@@ -471,9 +483,9 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
       provenance: { inputLines: [...version.adapted.provenance.inputLines], outputLines: [...version.adapted.provenance.outputLines] } }, location, {})
     if ('errors' in mdx) return { errors: mdx.errors }
     // Product provenance keeps the original upstream bytes; cloud pages attest their own content file.
-    const sources = page.cloud
+    const sources: ProductNameSource[] = page.cloud
       ? [{ kind: 'content-file' as const, file: sourceFile, text: page.cloud.text }]
-      : [{ kind: 'source' as const, file: sourceFile, text: await reader.readFile(shared.lock[visible], sourceFile) }]
+      : await manualProductSources(manualChannel(visible), sourceFile, reader)
     const checked = checkProductNames({ mdx: mdx.mdx, rules: shared.productNames, manual: target.manual, sources,
       rulesFile: groupFile(shared.sharedDocsPath, 'product-names.yaml'), context: location })
     if (checked.errors.length) return { errors: checked.errors }
@@ -516,10 +528,9 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
   const mdx = await toMdx({ markdown: merged.markdown, components: merged.components, provenance: { inputLines, outputLines } }, location, {})
   if ('errors' in mdx) return { errors: mdx.errors }
   // Product provenance keeps the original upstream bytes; cloud pages attest their own content file.
-  const sources = page.cloud
+  const sources: ProductNameSource[] = page.cloud
     ? [{ kind: 'content-file' as const, file: sourceFile, text: page.cloud.text }]
-    : await Promise.all(['current', 'next'].map(async channel => ({ kind: 'source' as const, file: sourceFile,
-      text: await reader.readFile(inspected!.channels[channel].commit, sourceFile) })))
+    : (await Promise.all((['current', 'next'] as const).map(channel => manualProductSources(manualChannel(channel), sourceFile, reader)))).flat()
   const checked = checkProductNames({ mdx: mdx.mdx, rules: shared.productNames, manual: target.manual, sources,
     rulesFile: groupFile(shared.sharedDocsPath, 'product-names.yaml'), context: location })
   if (checked.errors.length) return { errors: checked.errors }
