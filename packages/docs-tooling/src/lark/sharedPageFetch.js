@@ -191,15 +191,22 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
   assertInventory(repositoryRoot, engineFiles)
   const engine = {inventory_sha256: renderIdentity.engineDigest(engineFiles), md2md: renderIdentity.resolveMd2mdVersion()}
   const devPagePaths = renderIdentity.devMdPaths(devFiles)
+  const files = selected.length ? gitInventory(repositoryRoot, masterCommit, [groupConfig.overlayRoot]) : []
+  if (selected.length) assertInventory(repositoryRoot, files)
+  const filePathSet = new Set(files.map(entry => entry.path))
+  let sharedSourceIndex = null
+  if (selected.length && sourceDir) {
+    try { sharedSourceIndex = SourceIndex.load(sourceDir) } catch { sharedSourceIndex = null }
+  }
+  const previousRecordById = new Map((previousSnapshot?.records || []).map(row => [row.record_id, row]))
+  const activeByKey = new Map(active.pages.map(entry => [`${entry.record}\0${entry.page}`, entry]))
   for (const record of selected) {
     const route = context.routesByRecordId.get(record.record_id)
-    const files = gitInventory(repositoryRoot, masterCommit, [groupConfig.overlayRoot])
-    assertInventory(repositoryRoot, files)
     const evidence = {master_commit: masterCommit, dev_commit: devCommit, files, dev_files: devFiles, navigation}
     // Lock pins are committed content addresses for the upstream inventories.
     const lockRelative = `${groupConfig.overlayRoot}/pages/${route.page}/lock.yaml`
     let pins = null
-    if (files.some(entry => entry.path === lockRelative)) {
+    if (filePathSet.has(lockRelative)) {
       const parsed = parseLock(gitBlobs(repositoryRoot, masterCommit, [lockRelative])[0].toString(), {page: route.page, channel: 'both'})
       if (!('errors' in parsed)) pins = {current: parsed.lock.current, next: parsed.lock.next}
     }
@@ -208,16 +215,18 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
     // over-approximates re-rendering. The build path re-derives and reports the
     // real error when one exists.
     let renderTargets = null
-    try { renderTargets = planFetchTargets({record, sourceDir, baselineRoot, rootToken, page: route.page, navigation, previousSnapshot}) } catch { renderTargets = null }
+    if (sharedSourceIndex) {
+      try { renderTargets = planFetchTargets({record, sourceDir, baselineRoot, rootToken, page: route.page, navigation, previousSnapshot, group, sourceIndex: sharedSourceIndex}) } catch { renderTargets = null }
+    }
     let images = null
-    const previousRecord = previousSnapshot?.records?.find(row => row.record_id === record.record_id && row.shared_page?.page === route.page)
-    if (previousRecord?.shared_page?.record) {
+    const previousRecord = previousRecordById.get(record.record_id)
+    if (previousRecord?.shared_page?.page === route.page && previousRecord.shared_page.record) {
       try { images = renderIdentity.receiptImages(JSON.parse(regularBytes(baselineRoot, previousRecord.shared_page.record)).inputs.images) } catch { images = null }
     }
     const identity = renderIdentity.renderIdentity({
       group, page: route.page, pins, overlay: renderIdentity.overlayInventory(files, route.page, group), engine, devPagePaths,
       renderTargets, images,
-      active: active.pages.find(entry => entry.record === record.record_id && entry.page === route.page) || null,
+      active: activeByKey.get(`${record.record_id}\0${route.page}`) || null,
     })
     context.sharedInputsByRecordId.set(record.record_id, identity)
     inputs[record.record_id] = {identity, evidence}
@@ -265,11 +274,11 @@ async function initializeSharedScraper(scraper, options) {
   }
   return prepared
 }
-function writerAdapter(sourceDir, rootToken, manual) {
+function writerAdapter(sourceDir, rootToken, manual, sourceIndex = null) {
   // These read-only methods do not need downloader clients, tokens or filesystem writes.
   const writer = Object.create(Writer.prototype)
   Object.assign(writer, {docSourceDir: sourceDir, root_token: rootToken, sidebarOutputDir: resolveManualPublication(manual, 'en').publication.outputDir,
-    targets: [resolveManualPublication(manual, 'en').publication.generatorTarget], sourceIndex: SourceIndex.load(sourceDir),
+    targets: [resolveManualPublication(manual, 'en').publication.generatorTarget], sourceIndex: sourceIndex || SourceIndex.load(sourceDir),
     block_types: Writer.prototype.__block_types(), linkReplacementShim: null, page_blocks: [], blocks: []})
   return writer
 }
@@ -279,8 +288,8 @@ function selectedFetchManuals(record, group = 'guides') {
   if (!manuals.length || manuals.length !== selectedTargets.length) throw new Error('CONFIG_PATH_UNKNOWN: current Base requires a nonempty supported target set')
   return manuals
 }
-function planFetchTargets({record, sourceDir, baselineRoot, rootToken, page, navigation, previousSnapshot, group = 'guides'}) {
-  const index = SourceIndex.load(sourceDir)
+function planFetchTargets({record, sourceDir, baselineRoot, rootToken, page, navigation, previousSnapshot, group = 'guides', sourceIndex = null}) {
+  const index = sourceIndex || SourceIndex.load(sourceDir)
   // During first activation the record's legacy docx source stays cached beside
   // the new shared source while the old Feishu document must remain readable;
   // the record-id lookup resolves to the shared projection of the record.
@@ -291,7 +300,7 @@ function planFetchTargets({record, sourceDir, baselineRoot, rootToken, page, nav
   if (!position) throw new Error('CONFIG_PATH_UNKNOWN: current Base sibling position is absent')
   const nav = navigation.navigationRecords.find(row => row.record_id === record.record_id)
   return selectedFetchManuals(record, group).map(manual => {
-    const writer = writerAdapter(sourceDir, rootToken, manual)
+    const writer = writerAdapter(sourceDir, rootToken, manual, index)
     const relative = writer.__doc_id_for_token(source.node_token, resolveManualPublication(manual, 'en').publication.contentRoot)
     if (!routing.safeHandoffPath(relative)) throw new Error('CONFIG_PATH_UNKNOWN: unsafe writer output')
     const root = sharedGroupConfig(group).byManual.get(manual).treeRoot

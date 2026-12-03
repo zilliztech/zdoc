@@ -104,34 +104,88 @@ function collect({baselineRoot, devCommit, active, previousSnapshot, sourceDir, 
   } catch (error) {
     gap(recordIds, 'Retained alias evidence has unavailable or unknown provenance')
   }
+  const ancestorCache = new Map()
+  const logCommitsCache = new Map()
+  const commitScanCache = new Map()
+  const failedAddSnapshots = new Map()
   function addSnapshot(commit) {
     if (snapshots.has(commit)) return snapshots.get(commit)
-    check(evidence.snapshots.length < 257, 'snapshot evidence count limit')
-    const content = git(baselineRoot, ['show', `${commit}:${snapshotPath}`], {stdio: ['ignore', 'pipe', 'pipe']}).toString('utf8')
-    check(Buffer.byteLength(content) <= EVIDENCE_LIMIT, 'snapshot evidence item size limit')
-    const snapshot = JSON.parse(content)
-    const item = {commit, path: snapshotPath, sha256: hash(content), content, proof: gitProof(baselineRoot, devCommit, commit, git, snapshotPath)}
-    const size = snapshotSize(item)
-    check(size <= EVIDENCE_LIMIT && total + size <= EVIDENCE_LIMIT, 'snapshot evidence combined size limit')
-    total += size; snapshots.set(commit, snapshot); evidence.snapshots.push(item)
-    return snapshot
+    if (failedAddSnapshots.has(commit)) throw failedAddSnapshots.get(commit)
+    try {
+      check(evidence.snapshots.length < 257, 'snapshot evidence count limit')
+      const content = git(baselineRoot, ['show', `${commit}:${snapshotPath}`], {stdio: ['ignore', 'pipe', 'pipe']}).toString('utf8')
+      const contentBytes = Buffer.byteLength(content)
+      check(contentBytes <= EVIDENCE_LIMIT, 'snapshot evidence item size limit')
+      // snapshotSize(item) strictly exceeds raw contentBytes once commit/path/proof
+      // metadata is serialized, so reject before spawning gitProof's commit walk.
+      check(total + contentBytes <= EVIDENCE_LIMIT, 'snapshot evidence combined size limit')
+      const snapshot = JSON.parse(content)
+      const item = {commit, path: snapshotPath, sha256: hash(content), content, proof: gitProof(baselineRoot, devCommit, commit, git, snapshotPath)}
+      const size = snapshotSize(item)
+      check(size <= EVIDENCE_LIMIT && total + size <= EVIDENCE_LIMIT, 'snapshot evidence combined size limit')
+      total += size; snapshots.set(commit, snapshot); evidence.snapshots.push(item)
+      return snapshot
+    } catch (error) {
+      failedAddSnapshots.set(commit, error)
+      throw error
+    }
+  }
+  function checkAncestor(pinned) {
+    if (!ancestorCache.has(pinned)) {
+      try {
+        git(baselineRoot, ['merge-base', '--is-ancestor', pinned, devCommit], {stdio: ['ignore', 'pipe', 'pipe']})
+        ancestorCache.set(pinned, null)
+      } catch (error) {
+        ancestorCache.set(pinned, error)
+      }
+    }
+    const err = ancestorCache.get(pinned)
+    if (err) throw err
+  }
+  function commitsForPinned(pinned) {
+    if (!logCommitsCache.has(pinned)) {
+      const logged = git(baselineRoot, ['log', '--format=%H', '--max-count=256', pinned, '--', snapshotPath], {stdio: ['ignore', 'pipe', 'pipe']}).toString().trim().split('\n').filter(Boolean)
+      logCommitsCache.set(pinned, [...new Set([pinned, ...logged])])
+    }
+    return logCommitsCache.get(pinned)
+  }
+  function commitHasLegacyRecord(commit, id) {
+    if (snapshots.has(commit)) return Boolean(recordAt(snapshots.get(commit), id))
+    if (!commitScanCache.has(commit)) {
+      try {
+        const candidate = JSON.parse(git(baselineRoot, ['show', `${commit}:${snapshotPath}`], {stdio: ['ignore', 'pipe', 'pipe']}))
+        const seen = new Set(), duplicates = new Set(), legacyIds = new Set()
+        for (const row of candidate.records || []) {
+          if (seen.has(row.record_id)) duplicates.add(row.record_id)
+          else seen.add(row.record_id)
+          if (legacy(row)) legacyIds.add(row.record_id)
+        }
+        commitScanCache.set(commit, {legacyIds, duplicates, error: null})
+      } catch (error) {
+        commitScanCache.set(commit, {legacyIds: null, duplicates: null, error})
+      }
+    }
+    const scanned = commitScanCache.get(commit)
+    if (scanned.error) throw scanned.error
+    check(!scanned.duplicates.has(id), `conflicting snapshot owner ${id}`)
+    return scanned.legacyIds.has(id)
   }
   if (previousSnapshot) try {addSnapshot(devCommit)} catch (error) {
     gap(recordIds, 'Current pinned snapshot proof is unavailable or exceeds bounded evidence limits')
   }
+  const activeByRecord = new Map(active.pages.map(row => [row.record, row]))
   for (const id of recordIds) {
-    const entry = active.pages.find(row => row.record === id)
+    const entry = activeByRecord.get(id)
     if (!entry || recordAt(previousSnapshot || {}, id)) continue
     try {
       const receipt = JSON.parse(git(baselineRoot, ['show', `${devCommit}:${manifestDir}/${entry.page}.json`], {stdio: ['ignore', 'pipe', 'pipe']}))
       const pinned = receipt.inputs.dev.commit
       check(/^[a-f0-9]{40}$/.test(pinned), 'invalid receipt dev commit')
-      git(baselineRoot, ['merge-base', '--is-ancestor', pinned, devCommit], {stdio: ['ignore', 'pipe', 'pipe']})
-      const commits = [pinned, ...git(baselineRoot, ['log', '--format=%H', '--max-count=256', pinned, '--', snapshotPath], {stdio: ['ignore', 'pipe', 'pipe']}).toString().trim().split('\n').filter(Boolean)]
+      checkAncestor(pinned)
+      const commits = commitsForPinned(pinned)
       let found = false
-      for (const commit of new Set(commits)) {
-        const candidate = snapshots.get(commit) || JSON.parse(git(baselineRoot, ['show', `${commit}:${snapshotPath}`], {stdio: ['ignore', 'pipe', 'pipe']}))
-        if (recordAt(candidate, id)) {addSnapshot(commit); found = true; break}
+      for (const commit of commits) {
+        if (commitHasLegacyRecord(commit, id)) {addSnapshot(commit); found = true; break}
       }
       if (!found) gap([id], 'Historical Feishu snapshot is unavailable in the bounded pinned dev history')
     } catch (error) {
