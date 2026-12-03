@@ -1,16 +1,19 @@
 name: shared docs manual update
-run-name: shared-docs-manual-update ${{ inputs.mode || 'update' }} ${{ inputs.group || 'node' }}
+run-name: shared-docs-manual-update ${{ inputs.mode || 'update' }} ${{ github.event_name == 'workflow_dispatch' && inputs.group || 'all' }}
 
-# Manual-layout update/promote lane (design 10 WP12/WP13): compares the group's
+# Manual-layout update/promote lane (design 10 WP12/WP13): compares each group's
 # locked pins against the upstream tracking head and opens one PR per candidate.
 # `update` stages the whole-manual `next` candidate (next-lock.yaml applied as the
 # group lock); `promote` moves `current` to `next` with the carried one-sided
-# configuration. The scheduled dispatch runs `update` only; `promote` is a
-# deliberate human dispatch. Publish-surface safety (B + tiered blocking): a removed
-# page still published at the current pin blocks the run before anything is staged,
-# and every unadjudicated addition rides behind a new `exclude` entry plus a deferred
-# `ledger.json` entry — the advisory model stage only drafts proposals into those
-# entries and never decides, so adoption always needs a human-authored edit.
+# configuration. The scheduled dispatch runs `update` across every registered
+# manual-layout group discovered from `shared-docs/*/manual.yaml` via
+# `scripts/docs-workflow/discover-manual-groups.js`; `promote` is a deliberate
+# human dispatch targeting a single explicit `group`.
+# Publish-surface safety (B + tiered blocking): a removed page still published at
+# the current pin blocks the run before anything is staged, and every unadjudicated
+# addition rides behind a new `exclude` entry plus a deferred `ledger.json` entry —
+# the advisory model stage only drafts proposals into those entries and never
+# decides, so adoption always needs a human-authored edit.
 # A tracking-head advance with a zero tracked-page diff stages and delivers nothing
 # (no pin-bump-only PR): the pin stays behind and the next real change is computed
 # from it.
@@ -52,29 +55,101 @@ on:
 permissions:
   contents: read
 
+# Concurrency design (multi-group schedule + single-group dispatch):
+# - Workflow-level concurrency serializes overlapping schedule ticks against each
+#   other (`...-schedule`) and duplicate dispatches targeting the same group
+#   (`...-dispatch-<group>`), while letting a scheduled multi-group run and
+#   single-group dispatches (or dispatches for distinct groups) coexist without
+#   cancelling each other's pending slot.
+# - Job-level concurrency on `lane` (`shared-docs-manual-lane-<group>`) is keyed
+#   strictly by `matrix.group` (distinct from the workflow group prefix to prevent
+#   self-deadlock) with `cancel-in-progress: false`. It encloses both the
+#   single-flight open-PR check and candidate PR delivery in one per-group
+#   critical section across schedule, update, and promote — so distinct groups run
+#   in parallel while overlapping schedule/dispatch or update/promote runs for the
+#   same group queue cleanly and observe any PR opened by the predecessor.
 concurrency:
-  group: shared-docs-manual-update-${{ inputs.mode || 'update' }}-${{ inputs.group || 'node' }}
+  group: shared-docs-manual-update-${{ github.event_name == 'workflow_dispatch' && format('dispatch-{0}', inputs.group) || 'schedule' }}
   cancel-in-progress: false
 
 jobs:
-  gate:
+  discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
-      pull-requests: read
     outputs:
-      proceed: ${{ steps.single_flight.outputs.proceed }}
+      groups: ${{ steps.groups.outputs.groups }}
     env:
-      GH_TOKEN: ${{ github.token }}
+      EVENT_NAME: ${{ github.event_name }}
       MODE: ${{ inputs.mode || 'update' }}
-      GROUP: ${{ inputs.group || 'node' }}
+      GROUP: ${{ inputs.group || '' }}
       BASE_REF: ${{ inputs.base_ref || 'master' }}
     steps:
-      - name: Check out pinned master for the layout gate
+      - name: Check out pinned master for group discovery
         uses: actions/checkout@v5
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Validate the dispatch inputs before discovery
+        run: |
+          set -euo pipefail
+          [[ "$MODE" == update || "$MODE" == promote ]] || { echo '::error::mode must be update or promote'; exit 1; }
+          [[ "$BASE_REF" == master ]] || { echo '::error::the candidate PR must target master'; exit 1; }
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            [[ "$GROUP" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo '::error::group must be a lowercase slug'; exit 1; }
+            test -f "shared-docs/$GROUP/manual.yaml" || { echo "::error::shared-docs/$GROUP must be a manual-layout group with manual.yaml"; exit 1; }
+          fi
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Install tooling
+        run: pnpm install --frozen-lockfile
+
+      - name: Discover manual-layout groups
+        id: groups
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            groups=$(node scripts/docs-workflow/discover-manual-groups.js --group "$GROUP")
+          else
+            groups=$(node scripts/docs-workflow/discover-manual-groups.js)
+          fi
+          groups=$(jq -ce 'select(type == "array" and length > 0 and all(.[]; type == "string" and test("^[a-z0-9]+(-[a-z0-9]+)*$")))' <<< "$groups")
+          printf 'groups=%s\n' "$groups" >> "$GITHUB_OUTPUT"
+
+  lane:
+    needs: discover
+    name: lane (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.discover.outputs.groups) }}
+    concurrency:
+      group: shared-docs-manual-lane-${{ matrix.group }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      MODE: ${{ inputs.mode || 'update' }}
+      GROUP: ${{ matrix.group }}
+      BASE_REF: ${{ inputs.base_ref || 'master' }}
+    steps:
+      - name: Check out the lane base
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.base_ref || 'master' }}
           fetch-depth: 1
           persist-credentials: false
 
@@ -88,11 +163,15 @@ jobs:
 
       # Single flight: one open candidate PR per group across both modes (update and
       # promote rewrite the same group lock, so they must never run concurrently).
+      # Running inside the per-group concurrency lock guarantees a queued dispatch
+      # or schedule observes any PR just opened for this group before staging.
       # The hex tail keeps per-candidate branches apart; a closed PR leaves its
       # branch to the operator (the next identical candidate dies as a
       # non-fast-forward instead of resurrecting a reviewed branch).
       - name: Gate the single-flight lane per group
         id: single_flight
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json headRefName --jq '.[].headRefName')
@@ -104,38 +183,23 @@ jobs:
             echo 'proceed=true' >> "$GITHUB_OUTPUT"
           fi
 
-  lane:
-    needs: gate
-    if: needs.gate.outputs.proceed == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    env:
-      MODE: ${{ inputs.mode || 'update' }}
-      GROUP: ${{ inputs.group || 'node' }}
-      BASE_REF: ${{ inputs.base_ref || 'master' }}
-    steps:
-      - name: Check out the lane base
-        uses: actions/checkout@v5
-        with:
-          ref: ${{ inputs.base_ref || 'master' }}
-          fetch-depth: 1
-          persist-credentials: false
-
       - name: Install pnpm
+        if: steps.single_flight.outputs.proceed == 'true'
         uses: pnpm/action-setup@v5
 
       - name: Set up Node.js
+        if: steps.single_flight.outputs.proceed == 'true'
         uses: actions/setup-node@v5
         with:
           node-version: '22'
 
       - name: Install tooling
+        if: steps.single_flight.outputs.proceed == 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Read public source configuration
         id: source
+        if: steps.single_flight.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           node <<'NODE'
@@ -154,6 +218,7 @@ jobs:
           NODE
 
       - name: Clone complete tracking history
+        if: steps.single_flight.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           git clone --quiet --single-branch --branch "$TRACK" --no-tags "$REPOSITORY" "$RUNNER_TEMP/upstream/$GROUP"
@@ -166,6 +231,7 @@ jobs:
       # The update/promote commands accept --dev but do not read it yet; the sparse
       # snapshot keeps the CLI contract satisfiable without a full dev checkout.
       - name: Check out read-only upstream dev snapshot
+        if: steps.single_flight.outputs.proceed == 'true'
         uses: actions/checkout@v5
         with:
           repository: zilliztech/zdoc
@@ -178,6 +244,7 @@ jobs:
 
       - name: Prepare the lane candidate
         id: candidate
+        if: steps.single_flight.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/shared-docs-lane-out"
@@ -197,6 +264,7 @@ jobs:
 
       - name: Classify the lane result
         id: classify
+        if: steps.single_flight.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           out="$CANDIDATE_OUT"
@@ -226,7 +294,7 @@ jobs:
       # lane before anything is staged. The redirect decision has no default, so the
       # run fails red and the summary carries the adjudication recipe instead of a PR.
       - name: Report the blocked surface
-        if: steps.classify.outputs.result == 'blocked'
+        if: steps.single_flight.outputs.proceed == 'true' && steps.classify.outputs.result == 'blocked'
         env:
           CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
         run: |
@@ -250,7 +318,7 @@ jobs:
       # decision surface. Model/base-url vars are wiring: missing ones fail hard here,
       # like the REST refresh preflight. Zero pending additions skip the call entirely.
       - name: Draft the advisory proposals
-        if: steps.classify.outputs.result == 'candidate' && env.MODE == 'update'
+        if: steps.single_flight.outputs.proceed == 'true' && steps.classify.outputs.result == 'candidate' && env.MODE == 'update'
         env:
           AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
           REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
@@ -280,7 +348,7 @@ jobs:
       # entries only; classification, existing proposals, and adopted/excluded entries are
       # never touched, and every metadata draft is re-validated through the real parser.
       - name: Merge the advisory proposals
-        if: steps.classify.outputs.result == 'candidate'
+        if: steps.single_flight.outputs.proceed == 'true' && steps.classify.outputs.result == 'candidate'
         env:
           CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
         run: |
@@ -296,7 +364,7 @@ jobs:
 
       - name: Apply the candidate to the group
         id: apply
-        if: steps.classify.outputs.result == 'candidate'
+        if: steps.single_flight.outputs.proceed == 'true' && steps.classify.outputs.result == 'candidate'
         run: |
           set -euo pipefail
           out="$CANDIDATE_OUT"
@@ -334,10 +402,10 @@ jobs:
           CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
 
       - name: Retain the lane evidence
-        if: always()
+        if: always() && steps.single_flight.outputs.proceed == 'true'
         uses: actions/upload-artifact@v6
         with:
-          name: shared-docs-manual-lane-${{ github.run_id }}-${{ github.run_attempt }}
+          name: shared-docs-manual-lane-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ steps.candidate.outputs.candidate_out }}
             ${{ runner.temp }}/shared-docs-lane.log
@@ -346,7 +414,7 @@ jobs:
 
       - name: Deliver the candidate as a PR
         id: deliver
-        if: steps.apply.outputs.result == 'staged'
+        if: steps.single_flight.outputs.proceed == 'true' && steps.apply.outputs.result == 'staged'
         env:
           SHARED_DOCS_UPDATE_PAT: ${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}
           DRAFT: ${{ inputs.draft_pr || 'true' }}
@@ -413,12 +481,15 @@ jobs:
       - name: Summarize the lane outcome
         if: always()
         env:
+          SINGLE_FLIGHT_PROCEED: ${{ steps.single_flight.outputs.proceed }}
           CLASSIFY_RESULT: ${{ steps.classify.outputs.result }}
           APPLY_RESULT: ${{ steps.apply.outputs.result }}
           DELIVERED: ${{ steps.deliver.conclusion }}
         run: |
           set -euo pipefail
-          if [ "$CLASSIFY_RESULT" = blocked ]; then
+          if [ "$SINGLE_FLIGHT_PROCEED" = false ]; then
+            echo "Single-flight gate skipped $GROUP: an open shared-docs lane PR already exists." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$CLASSIFY_RESULT" = blocked ]; then
             echo 'Update blocked: removed page(s) are still published at the current pin, so no candidate was staged and nothing was delivered. See the blocked-surface section above for the adjudication recipe.' >> "$GITHUB_STEP_SUMMARY"
           elif [ "$APPLY_RESULT" = no-change ]; then
             echo "The $MODE candidate produced no diff against $BASE_REF; nothing was delivered." >> "$GITHUB_STEP_SUMMARY"
