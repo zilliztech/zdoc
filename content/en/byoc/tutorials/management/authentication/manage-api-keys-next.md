@@ -49,7 +49,7 @@ Each API key belongs to a service account. Save the key secret when it is displa
 
 1. Click **Access Control** and switch to the **Service Account** tab.
 
-1. Find the service account and click the number in the **API Keys** column.
+1. Find the service account and click **...** in **Actions**. Then select **Manage API Keys**.
 
     ![YdetwTqS9hX51Jblueicub4Nntb](https://zdoc-images.s3.us-west-2.amazonaws.com/YdetwTqS9hX51Jblueicub4Nntb.png)
 

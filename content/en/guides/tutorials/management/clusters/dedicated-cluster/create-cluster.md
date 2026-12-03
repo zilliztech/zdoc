@@ -166,7 +166,7 @@ The following is an example output.
 
     By default, Zilliz Cloud creates a Dedicated cluster with the stable (GA) Milvus version. You do not need to specify a Milvus version in your request.
 
-    Your request should resemble the following example, where `{API_KEY}` is your API key used for authentication. For further details, see [Create Dedicated Cluster](/reference/restful/create-dedicated-cluster-v2).
+    Your request should resemble the following example. Replace `YOUR_API_KEY` with your API key. For further details, see [Create Dedicated Cluster](/reference/restful/create-dedicated-cluster-v2).
 
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
@@ -191,7 +191,7 @@ The following is an example output.
 
     In the command above,
 
-    - `{API_KEY}`: The credential used to authenticate API requests. Replace the value with your own.
+    - `TOKEN`: The API key used to authenticate requests.
 
     - `clusterName`: The name of the cluster to create.
 
@@ -225,12 +225,14 @@ The following is an example output.
 
     <Procedures>
 
-    1. Retrieve the available Milvus versions using **List Milvus Version**.
+    1. Retrieve the available Milvus versions using **List Cluster Version Options**.
 
         ```bash
+        export TOKEN="YOUR_API_KEY"
+        
         curl --request GET \
              --url "https://api.cloud.zilliz.com/v2/clusters/versions?regionId=gcp-us-west1" \
-             --header "Authorization: Bearer ${API_KEY}" \
+             --header "Authorization: Bearer ${TOKEN}" \
              --header "Accept: application/json"
         ```
 
@@ -243,20 +245,20 @@ The following is an example output.
             {
               "regionId": "gcp-us-west1",
               "versions": [
-                {"majorVersion": "2.6", "channel": "GA"},
-                {"majorVersion": "3.0", "channel": "PUBLIC_PREVIEW"}
+                {"milvusVersion": "2.6.x", "channel": "GA"},
+                {"milvusVersion": "3.0.x", "channel": "PUBLIC_PREVIEW"}
               ]
             }
           ]
         }
         ```
 
-    1. Select a version from the response, then specify it in your cluster creation request.
+    1. Select a version object returned for the target region, then specify it in your cluster creation request. Replace the example with an available option.
 
         ```bash
         curl --request POST \
-             --url "https://api.cloud.zilliz.com/v2/clusters" \
-             --header "Authorization: Bearer ${API_KEY}" \
+             --url "https://api.cloud.zilliz.com/v2/clusters/createDedicated" \
+             --header "Authorization: Bearer ${TOKEN}" \
              --header "Accept: application/json" \
              --header "Content-Type: application/json" \
              --data-raw '{
@@ -267,13 +269,13 @@ The following is an example output.
                "cuType": "Performance-optimized",
                "cuSize": 1,
                "version": {
-                 "majorVersion": "3.0",
+                 "milvusVersion": "3.0.x",
                  "channel": "PUBLIC_PREVIEW"
                }
              }'
         ```
 
-        - `version.majorVersion`: The Milvus version line returned by the query, without a leading `v` or patch number.
+        - `version.milvusVersion`: The Milvus version family returned by the query, with `x` as the patch placeholder, for example `3.0.x`.
 
         - `version.channel`: The release channel returned by the query: `GA` or `PUBLIC_PREVIEW`.
 

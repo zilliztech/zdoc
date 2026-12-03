@@ -517,11 +517,28 @@ const functions = [
 <TabItem value='csharp'>
 
 ```csharp
-// Create BM25 function for keyword search
-schema.Functions.Add(FunctionSchema.CreateBm25("bm25", "content", "sparse_vector"));
+// Create embedding function for semantic search
+var textEmbeddingFunction = new Function(
+    "siliconflow_embedding",
+    FunctionType.TextEmbedding,
+    inputFieldNames: new[] { "content" },
+    outputFieldNames: new[] { "dense" })
+{
+    Params = new Dictionary<string, string>
+    {
+        ["provider"] = "siliconflow",
+        ["model_name"] = "BAAI/bge-large-en-v1.5",
+        ["credential"] = "your-api-key"
+    }
+};
+schema.Functions.Add(textEmbeddingFunction);
 
-// Note: TEXTEMBEDDING function params (provider/model_name/credential) are not yet
-// publicly settable in milvus-sdk-csharp as of v3.0.0.
+// Create BM25 function for keyword search
+schema.Functions.Add(new Function(
+    "bm25",
+    FunctionType.Bm25,
+    inputFieldNames: new[] { "content" },
+    outputFieldNames: new[] { "sparse_vector" }));
 ```
 
 </TabItem>

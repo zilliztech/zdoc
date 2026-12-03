@@ -604,7 +604,11 @@ const functions = [
 <TabItem value='csharp'>
 
 ```csharp
-FunctionSchema bm25Function = FunctionSchema.CreateBm25("text_bm25", "text", "text_sparse_vector", "bm25 function");
+var bm25Function = new Function(
+    "text_bm25",
+    FunctionType.Bm25,
+    inputFieldNames: new[] { "text" },
+    outputFieldNames: new[] { "text_sparse_vector" });
 schema.Functions.Add(bm25Function);
 ```
 

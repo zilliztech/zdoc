@@ -47,7 +47,7 @@ The following table lists the limits on the maximum number of users and roles al
 
 | Item | Max Number | Remarks |
 | --- | --- | --- |
-| Service accounts | 100 | Each organization can contain up to 100 service accounts. |
+| Service accounts | 1000 | Each organization can contain up to 1000 service accounts. |
 
 </NextChannel>
 

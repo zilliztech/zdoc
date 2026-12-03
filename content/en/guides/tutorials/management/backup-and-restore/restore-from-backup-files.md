@@ -168,7 +168,7 @@ Select an option from the returned `versions` list, then include it as the `vers
 
 ```json
 {
-  "majorVersion": "2.6",
+  "milvusVersion": "2.6.x",
   "channel": "ORIGIN"
 }
 ```
@@ -177,7 +177,7 @@ Replace `restoreVersionPolicy` in the preceding restore request with:
 
 ```bash
 "version": {
-  "majorVersion": "2.6",
+  "milvusVersion": "2.6.x",
   "channel": "ORIGIN"
 }
 ```

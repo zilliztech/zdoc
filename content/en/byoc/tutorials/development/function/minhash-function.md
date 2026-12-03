@@ -395,14 +395,18 @@ const functions = [
 <TabItem value='csharp'>
 
 ```csharp
-// Note: milvus-sdk-csharp as of v3.0.0 cannot set MinHash function params
-// (num_hashes / shingle_size) — FunctionSchema.Params is not publicly settable;
-// the server defaults are used.
-FunctionSchema minhashFunction = new(
+var minhashFunction = new Function(
     "minhash_function",
     FunctionType.MinHash,
-    ["document_content"], // Name of the VARCHAR field containing raw text
-    ["binary_vector"]);   // Name of the BINARY_VECTOR field for generated signatures
+    inputFieldNames: new[] { "document_content" }, // Name of the VARCHAR field containing raw text
+    outputFieldNames: new[] { "binary_vector" })   // Name of the BINARY_VECTOR field for generated signatures
+{
+    Params = new Dictionary<string, string>
+    {
+        ["num_hashes"] = "256", // Number of hash functions; produces dim = 32 * 256 = 8192
+        ["shingle_size"] = "3"  // N-gram size for shingling
+    }
+};
 
 schema.Functions.Add(minhashFunction);
 ```
