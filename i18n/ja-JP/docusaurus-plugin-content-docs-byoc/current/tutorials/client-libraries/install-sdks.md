@@ -56,7 +56,7 @@ PyMilvus は Milvus の Python SDK です。[GitHub のソースコード](https
 
 ```bash
 # Install or update PyMilvus to the latest v3.0.x
-pip install --upgrade pymilvus==3.0.3
+pip install --upgrade pymilvus==3.0.4
 
 # Install the Model library for embedding operations (optional)
 pip install pymilvus[model]
@@ -112,13 +112,13 @@ SDK を取得するには、Apache Maven または Gradle/Grails を使用しま
     <dependency>
         <groupId>io.milvus</groupId>
         <artifactId>milvus-sdk-java</artifactId>
-        <version>3.0.12</version>
+        <version>3.0.14</version>
     </dependency>
     <!-- Optional: to use BulkWriter, also add -->
     <dependency>
         <groupId>io.milvus</groupId>
         <artifactId>milvus-sdk-java-bulkwriter</artifactId>
-        <version>3.0.12</version>
+        <version>3.0.14</version>
     </dependency>
     ```
 
@@ -126,9 +126,9 @@ SDK を取得するには、Apache Maven または Gradle/Grails を使用しま
 
     ```bash
     # Install the Java SDK compatible with Milvus v3.0.x
-    implementation 'io.milvus:milvus-sdk-java:3.0.12'
+    implementation 'io.milvus:milvus-sdk-java:3.0.14'
     # Optional: to use BulkWriter, also add
-    implementation 'io.milvus:milvus-sdk-java-bulkwriter:3.0.12' 
+    implementation 'io.milvus:milvus-sdk-java-bulkwriter:3.0.14' 
     ```
 
 ## Go SDK のインストール\{#install-go-sdk}
@@ -145,10 +145,10 @@ go get -u github.com/milvus-io/milvus/client/v3
 C++ SDK は次の方法で入手できます。[GitHub のソースコード](https://github.com/milvus-io/milvus-sdk-cpp) を参照してください。
 
 ```shell
-# Install the C++ SDK (Milvus 3.0.x, release v3.0.4) from source
+# Install the C++ SDK (Milvus 3.0.x, release v3.0.6) from source
 git clone https://github.com/milvus-io/milvus-sdk-cpp.git
 cd milvus-sdk-cpp
-git checkout v3.0.4
+git checkout v3.0.6
 bash scripts/install_deps.sh
 make
 
@@ -157,7 +157,7 @@ make install       # install to /usr/local
 ```
 
 ```shell
-# Install the C++ SDK (Milvus 3.0.x, release v3.0.4) with Conan
+# Install the C++ SDK (Milvus 3.0.x, release v3.0.6) with Conan
 conan install . --build=missing -s build_type=Release
 cmake --preset conan-release
 cmake --build build/Release
@@ -169,7 +169,7 @@ cmake --build build/Release
 conan remote add milvus-artifactor \
   https://milvus01.jfrog.io/artifactory/api/conan/default-conan-local2 \
   --force --allowed-packages "milvus-sdk-cpp/*"
-conan install --requires="milvus-sdk-cpp/3.0.4@milvus/dev" --build=never
+conan install --requires="milvus-sdk-cpp/3.0.6@milvus/dev" --build=never
 ```
 
 または、[GitHub Releases ページ](https://github.com/milvus-io/milvus-sdk-cpp/releases/tag/v3.0.4) から、お使いのプラットフォーム用のビルド済みバイナリパッケージをダウンロードできます（アセット名は `libmilvus-3.0.4-<arch>-<OS>.deb`、`.rpm`、`.tar.gz` です）。
@@ -181,12 +181,12 @@ Milvus の Rust SDK では、[Cargo](https://crates.io/crates/milvus-sdk-rust) �
 ```shell
 # Add the Rust SDK to your Cargo.toml
 [dependencies]
-milvus-sdk-rust = "3.0.3"
+milvus-sdk-rust = "3.0.5"
 ```
 
 ## C# SDK のインストール\{#install-c-sdk}
 
 ```bash
 # Install the C# SDK compatible with Milvus v3.0.x
-dotnet add package Milvus.Client.V2
+dotnet add package Milvus.Client.V2 --version 3.0.2
 ```

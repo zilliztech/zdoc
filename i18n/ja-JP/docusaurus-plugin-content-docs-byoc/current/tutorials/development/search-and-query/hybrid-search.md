@@ -400,7 +400,7 @@ CollectionSchema schema = new()
         new FieldSchema("image_dense", DataType.FloatVector) { Dimension = 512 }
     }
 };
-schema.Functions.Add(FunctionSchema.CreateBm25("text_bm25_emb", "text", "text_sparse", "text bm25 embedding"));
+schema.Functions.Add(new Function("text_bm25_emb", FunctionType.Bm25, inputFieldNames: new[] { "text" }, outputFieldNames: new[] { "text_sparse" }));
 ```
 
 </TabItem>
@@ -1744,3 +1744,4 @@ zilliz vector hybrid-search --collection my_collection --body file://hybrid.json
 ```
 
 ハイブリッド検索に `limit=2` パラメーターを指定すると、Zilliz Cloud は 3 つの検索から取得した 6 つの結果をリランクします。最終的に、最も類似した上位 2 つの結果のみが返されます。
+

@@ -162,7 +162,7 @@ curl --request GET \
 
 ```json
 {
-  "majorVersion": "2.6",
+  "milvusVersion": "2.6.x",
   "channel": "ORIGIN"
 }
 ```
@@ -171,7 +171,7 @@ curl --request GET \
 
 ```bash
 "version": {
-  "majorVersion": "2.6",
+  "milvusVersion": "2.6.x",
   "channel": "ORIGIN"
 }
 ```
@@ -277,3 +277,4 @@ curl --request POST \
 - 2.6.x のバックアップファイルから復元する場合、Zilliz Cloud は新しいクラスターを 2.6.x に復元し、対象の Milvus バージョンは変更できません。
 
 </NextChannel>
+

@@ -509,7 +509,7 @@ schema.Fields.Add(new FieldSchema("id", DataType.Int64, isPrimaryKey: true));
 // DataType.Text is an alias of VarChar with analyzer support for full-text search
 schema.Fields.Add(FieldSchema.CreateVarchar("content", maxLength: 65535, enableAnalyzer: true, enableMatch: true));
 schema.Fields.Add(new FieldSchema("sparse", DataType.SparseFloatVector));
-schema.Functions.Add(FunctionSchema.CreateBm25("content_bm25", "content", "sparse"));
+schema.Functions.Add(new Function("content_bm25", FunctionType.Bm25, inputFieldNames: new[] { "content" }, outputFieldNames: new[] { "sparse" }));
 ```
 
 </TabItem>

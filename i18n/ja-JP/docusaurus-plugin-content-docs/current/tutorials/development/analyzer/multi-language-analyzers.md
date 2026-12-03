@@ -688,7 +688,7 @@ const functions = [
 
 ```csharp
 // Create the BM25 function and add it to the schema
-schema.Functions.Add(FunctionSchema.CreateBm25("text_to_vector", "text", "sparse"));
+schema.Functions.Add(new Function("text_to_vector", FunctionType.Bm25, inputFieldNames: new[] { "text" }, outputFieldNames: new[] { "sparse" }));
 ```
 
 </TabItem>
