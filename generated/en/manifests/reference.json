@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "578789c656e0765c25bb63fc4504f37834856769",
+  "sourceCommit": "c841801105931382cc6bf3f4ccd23e29fc771240",
   "records": [
     {
       "manual": "cli",
@@ -6560,7 +6560,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cluster-operations-v2/list-cluster-version-options-v2.mdx",
-      "sourceHash": "d012003fe6822ec7a54a94429a7927bfe639bfd17a8d2d323418b14a5410824f"
+      "sourceHash": "d036039e9a37052972d9828b6383d1d01451c17f8fee97f47ecc5deef4da442d"
     },
     {
       "manual": "rest",
