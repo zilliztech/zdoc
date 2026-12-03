@@ -198,6 +198,7 @@ jobs:
         if: steps.inspect.outputs.needs_sync == 'true'
         env:
           CANDIDATE_SHA: ${{ steps.candidate.outputs.candidate_sha }}
+          DEV_SHA: ${{ steps.refs.outputs.dev_sha }}
           SYNC_BRANCH: ${{ steps.candidate.outputs.sync_branch }}
           VALIDATION_WORKFLOW: ${{ steps.bootstrap.outputs.validation_workflow }}
         run: |
@@ -206,6 +207,7 @@ jobs:
             --ref "$SYNC_BRANCH" \
             -f site=all \
             -f source_ref="$CANDIDATE_SHA" \
+            -f base_sha="$DEV_SHA" \
             -f publish=false
           validation_run_id=''
           for _attempt in $(seq 1 30); do

@@ -266,6 +266,76 @@ describe('docs-tooling executable composition root', () => {
     expect(result.stderr).toBe('');
   });
 
+  it('batches gitCommitSnapshot across >64 unique blobs, duplicate OIDs, and empty files', () => {
+    const repositoryRoot = temporaryRoot();
+    initGitRepository(repositoryRoot);
+    const refEntries: Array<readonly [string, string]> = [
+      ['content/en/reference/api/python/empty.md', ''],
+      ['content/en/reference/api/python/dup-a.md', '# Shared identical body\n'],
+      ['content/en/reference/api/python/dup-b.md', '# Shared identical body\n'],
+    ];
+    for (let index = 0; index < 70; index += 1) {
+      refEntries.push([`content/en/reference/api/python/page-${String(index).padStart(3, '0')}.md`, `# Page ${index}\n`]);
+    }
+    const homeEntries: Array<readonly [string, string]> = [
+      ['content/en/byoc/tutorials/home.md', '# English byoc home\n'],
+      ['content/en/guides/tutorials/home.md', '# English guides home\n'],
+    ];
+    for (const [relativePath, contents] of [...homeEntries, ...refEntries]) {
+      mkdirSync(path.dirname(path.join(repositoryRoot, relativePath)), {recursive: true});
+      writeFileSync(path.join(repositoryRoot, relativePath), contents);
+    }
+    commitGitRepository(repositoryRoot, 'seed multi-batch reference sources');
+    const sourceCommit = spawnSync('git', ['rev-parse', 'HEAD'], {cwd: repositoryRoot, encoding: 'utf8'}).stdout.trim();
+    writeJson(repositoryRoot, 'generated/en/manifests/reference.json', {
+      schemaVersion: 1,
+      sourceCommit,
+      records: refEntries.map(([sourcePath, contents]) => ({
+        manual: 'python',
+        sourcePath,
+        sourceHash: createHash('sha256').update(contents).digest('hex'),
+      })),
+    });
+    const translationEntries: Array<readonly [string, string, string, string]> = [
+      ['content/en/byoc/tutorials/home.md', 'i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/home.md', '# JA byoc home\n', 'guides'],
+      ['content/en/guides/tutorials/home.md', 'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/home.md', '# JA guides home\n', 'guides'],
+      ...refEntries.map(([sourcePath, contents]): readonly [string, string, string, string] => [
+        sourcePath,
+        sourcePath.replace('content/en/reference/', 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/'),
+        contents,
+        'python',
+      ]),
+    ];
+    for (const [, targetPath, contents] of translationEntries) {
+      mkdirSync(path.dirname(path.join(repositoryRoot, targetPath)), {recursive: true});
+      writeFileSync(path.join(repositoryRoot, targetPath), contents);
+    }
+    writeJson(repositoryRoot, 'generated/ja-JP/manifests/reference-translations.json', {
+      schemaVersion: 1,
+      records: translationEntries.map(([sourcePath, targetPath, contents, manual]) => ({
+        manual,
+        sourcePath,
+        targetPath,
+        sourceCommit,
+        sourceHash: createHash('sha256').update(readFileSync(path.join(repositoryRoot, sourcePath))).digest('hex'),
+        targetHash: createHash('sha256').update(contents).digest('hex'),
+        status: 'translated',
+      })),
+    });
+
+    const result = spawnSync(process.execPath, [
+      '--experimental-strip-types', cliMain,
+      'validate-reference', '--site', 'ja-JP',
+    ], {
+      cwd: repositoryRoot,
+      encoding: 'utf8',
+      env: process.env,
+    });
+
+    expect(result.status, result.stderr || result.stdout).toBe(0);
+    expect(result.stderr).toBe('');
+  });
+
   it('fails Chinese publication preflight before fetch when OSS storage is incomplete', () => {
     const repositoryRoot = temporaryRoot();
     mkdirSync(path.join(repositoryRoot, 'providers'), {recursive: true});
