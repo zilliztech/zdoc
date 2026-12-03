@@ -128,9 +128,12 @@ export function partitionFiles(discovery,root,scope) {
   if(heavy.some(f=>!files.includes(f)))throw new Error('Missing heavy test file')
   const lightFiles=files.filter(f=>!heavy.includes(f))
   if(!lightFiles.length)throw new Error('Empty light selection')
-  // Deterministic round-robin over the sorted manifest: a newly discovered file
-  // lands in exactly one light sub-phase without renumbering the others, and
-  // the parallel CI jobs stay disjoint and exhaustive over this partition.
+  // Deterministic round-robin over the sorted manifest: each file lands in
+  // exactly one light sub-phase, and the parallel CI jobs stay disjoint and
+  // exhaustive over this partition. Appending a new file after the sorted tail
+  // keeps every existing file in its current phase; inserting earlier in sort
+  // order re-buckets later files, which is safe because the partition is
+  // re-derived from discovery on every run.
   const lightPhases=LIGHT_PHASE_NAMES.map((name,slot)=>({name,files:lightFiles.filter((_,index)=>index%LIGHT_PHASE_COUNT===slot),heavy:false}))
     .filter(phase=>phase.files.length)
   const phases=[...lightPhases,...isolated.map(p=>({name:p.name,files:[join(root,p.file)],heavy:true}))]

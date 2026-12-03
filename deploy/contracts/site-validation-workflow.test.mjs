@@ -345,7 +345,7 @@ test('site validation runs isolated named builds and a stable aggregate gate', a
   assert.doesNotMatch(workflow, /secrets\.|contents: write|git push/);
 });
 
-test('the grouped shared-docs gate is path-gated and split into two parallel jobs', async () => {
+test('the grouped shared-docs gate is path-gated and split into six parallel jobs', async () => {
   const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
   const parsed = yaml.load(workflow);
   // Manual dispatch: single-site dispatches stay content-scoped; site=all

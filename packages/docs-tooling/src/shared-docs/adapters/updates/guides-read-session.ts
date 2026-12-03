@@ -138,10 +138,11 @@ export function createGuidesReadSession(retain: (bytes: Uint8Array) => BlobRef) 
   // operations per commit; cache loss never changes results because every
   // parent/blob still comes from Git itself.
   function peek<T>(s: Store, k: string | null): T | undefined {
+    if (closed) return undefined
     const found = k ? s.entries.get(k) : undefined
     return found ? (Buffer.isBuffer(found.value) ? Buffer.from(found.value) : structuredClone(found.value)) as T : undefined
   }
-  function keep(s: Store, k: string | null, value: unknown) {if (k) admit(s, k, value)}
+  function keep(s: Store, k: string | null, value: unknown) {if (k && !closed) admit(s, k, value)}
   async function parents(repository: string, r: Realm | null, oid: string): Promise<string[]> {
     const k = r && fullOid(oid) ? key(r, oid) : null, cached = peek<string[]>(commits, k)
     if (cached) return cached
@@ -184,11 +185,14 @@ export function createGuidesReadSession(retain: (bytes: Uint8Array) => BlobRef) 
     const pending = [head], seen = new Map<string, CommitParents>()
     while (pending.length) {
       const oid = pending.pop()!
-      // Yield to pending timers every 16 nodes: a per-node yield would add a
-      // full event-loop turn to each of 50k steps, while a 128-node yield can
-      // let an entire warm walk finish inside one timers phase.
+      // Yield to pending timers and re-validate identity on the same 16-node
+      // boundary: a per-node yield adds a full event-loop turn to each of 50k
+      // steps, while a mid-walk retarget must be detected after at most 15
+      // further cached reads instead of trusting the entry fingerprint for the
+      // whole traversal. Cache loss never changes results because every parent
+      // still comes from Git itself.
       if (++visits % 16 === 0) await yieldImmediate()
-      if (r && visits % 128 === 0 && !await valid(r)) r = null
+      if (r && visits % 16 === 0 && !await valid(r)) r = null
       if (seen.has(oid)) continue
       if (seen.size >= 50000) throw new Error('Source ancestry exceeds local bound')
       const value = await parents(repository, r, oid); seen.set(oid, {oid, parents: [...value]})
@@ -206,10 +210,11 @@ export function createGuidesReadSession(retain: (bytes: Uint8Array) => BlobRef) 
     const discovered: {path: string; metadata: {id: string; title: string} | null}[] = []
     for (const entry of entries.filter(entry => isMilvusPagePath(entry.path))) {
       await tick()
-      // Same periodic re-check contract as history(): the realm was validated
-      // on entry and at the inventory boundary; per-page probes would triple
-      // the fingerprint cost of a full discovery walk.
-      if (r && visits % 128 === 0 && !await valid(r)) r = null
+      // Same 16-node re-validation contract as history(): the realm was
+      // validated on entry and at the inventory boundary; a mid-walk retarget
+      // is caught after at most 15 further cached pages, and per-page probes
+      // would triple the fingerprint cost of a full discovery walk.
+      if (r && visits % 16 === 0 && !await valid(r)) r = null
       const bytes = (await readCommittedFast(repository, r, entries, entry.path))!
       retain(bytes) // Preserve retained prefix even when decoding the following text fails.
       discovered.push({path: entry.path, metadata: milvusPageMetadata(entry.path, new TextDecoder('utf8', {fatal: true}).decode(bytes)) ?? null})
