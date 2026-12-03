@@ -681,7 +681,7 @@ const ExampleResponses = ({ examples, schema, lang, target, selectedResponse }) 
     )
 }
 
-const ExampleRequests = ({ endpoint, method, headersExample, pathExample, queryExample, requestBody, lang, target, selectedRequest, baseUrl, selectedBaseUrl }) => {
+const ExampleRequests = ({ endpoint, method, headersExample, pathExample, queryExample, requestBody, requestExamples, lang, target, selectedRequest, baseUrl, selectedBaseUrl }) => {
     const { siteConfig } = useDocusaurusContext()
     const planeConfig = siteConfig.customFields?.planeConfig
     const condition = isControlPlane(endpoint, target, planeConfig)
@@ -695,6 +695,53 @@ const ExampleRequests = ({ endpoint, method, headersExample, pathExample, queryE
         req += ` \\\n-d '${JSON.stringify(requestBody.content['application/json'].example, null, 4)}'`
         return (
             <CodeBlock className="language-bash" children={req} />
+        )
+    }
+
+    // Op-level request samples for body-less operations (GET): the multi-tab
+    // branch below keys on requestBody examples, which a GET never has, so
+    // without this channel an operation whose query parameters are optional
+    // and mutually exclusive would render a single curl with no query string
+    // and neither usage mode demonstrated.
+    if (Array.isArray(requestExamples) && requestExamples.length > 0) {
+        const validEntries = requestExamples.filter(entry => {
+            if (!entry || typeof entry !== 'object') return false
+            const langMatch = !entry['x-target-lang'] || entry['x-target-lang'] === lang
+            const targetMatch = !entry['x-include-target'] || entry['x-include-target'].includes(target)
+            return langMatch && targetMatch
+        })
+        const entryReq = (entry) => {
+            const envLines = Object.entries(entry.exports || {}).map(([name, value]) => `export ${name}="${value}"`).join('\n')
+            let entryCurl = `export TOKEN="${token}"${envLines ? '\n' + envLines : ''}${pathExample ? '\n' + pathExample : ''}\n\ncurl --request ${method.toUpperCase()} \\\n--url "${effectiveBaseUrl}${endpoint}${entry.query ? `?${entry.query}` : ''}"`
+            return headersExample ? `${entryCurl}" \\\n${headersExample + ` \\\n--header "Request-Timeout: 5"`  + ` \\\n--header "Content-Type: application/json"`}` : `${entryCurl}"`
+        }
+        if (validEntries.length === 1) {
+            return (
+                <CodeBlock title={getExampleLabel(validEntries[0], 0)} className="language-bash rest-spec-example-code" children={entryReq(validEntries[0])} />
+            )
+        }
+        const r = getRandomString(5)
+        const defaultValue = getExampleLabel(validEntries[0], 0).toUpperCase()
+        const [ selected, setSelected ] = useState(defaultValue)
+        const availableLabels = validEntries.map((entry, index) => getExampleLabel(entry, index).toUpperCase())
+        if (availableLabels.length > 0 && !availableLabels.includes(selected)) {
+            setSelected(availableLabels[0])
+        }
+        return (
+            <div className={styles.tabs} style={{ marginTop: '1rem' }}>
+                {validEntries.map((entry, index) => {
+                    return (
+                        <Tab key={index}
+                            name={"reqExamples" + '-' + r}
+                            id={index}
+                            content={{ type: 'reqs', label: getExampleLabel(entry, index), value: entryReq(entry) }}
+                            lang={lang}
+                            target={target}
+                            selected={selected}
+                            setSelected={setSelected} />
+                    )
+                })}
+            </div>
         )
     }
 
@@ -816,17 +863,125 @@ export default function RestSpecs(props) {
 
     // The description may carry the after-endpoint marker: the intro stays in
     // the slot above the method/endpoint header, the tail moves into the
-    // collapsible panel directly below it (.afterEndpoint is a slot hook — the
-    // design comes from the site-wide .markdown details system).
+    // collapsible drawer attached below it (.afterEndpoint is a slot hook —
+    // the design is the endpoint-header drawer in index.module.css, not the
+    // alert banner).
     const { intro, afterEndpoint } = splitAfterEndpoint(getLocalizedDescription(props.specs, lang))
     const short = textFilter(intro, target, lang)
-    // The tail's <details> gets the same alert classes the guides-side Details
-    // blocks carry, so the global system styles it as the lavender banner card
-    // (box padding + 16px radius live on the Infima alert chrome, not on bare
-    // details).
-    const afterEndpointHtml = afterEndpoint
-        ? textFilter(afterEndpoint, target, lang).replace('<details>', '<details class="alert alert--info">')
-        : ''
+    // The tail's <details> is tagged .restTail so the scoped drawer styles
+    // (same card family as the endpoint bar: subtle stroke, off-white tint,
+    // neutral ink) win the site-wide .markdown details rules on specificity
+    // alone — the global system keeps owning the chevron mask and open-state
+    // rotation. The post-summary content is wrapped in .restTailBody (a
+    // size-contained scroll surface) so the wide policy table never inflates
+    // the joined unit's intrinsic width — the summary sentence is the width
+    // driver. If the authored tail ever lacks a summary, the raw details is
+    // left unwrapped and the bare-table CSS fallback still applies.
+    let afterEndpointHtml = ''
+    if (afterEndpoint) {
+        let html = textFilter(afterEndpoint, target, lang).replace('<details>', '<details class="restTail">')
+        const open = html.indexOf('</summary>')
+        const close = html.lastIndexOf('</details>')
+        if (open !== -1 && close > open) {
+            html = html.slice(0, open)
+                + '</summary><div class="restTailBody">'
+                + html.slice(open + '</summary>'.length, close)
+                + '</div>'
+                + html.slice(close)
+        }
+        afterEndpointHtml = html
+    }
+    // Drawer motion: expanding the policy reference grows the joined unit from
+    // its hugging width to the full column while the body unfolds by height;
+    // closing reverses both before the native open state is released. The
+    // native <details> toggle is intercepted so the two dimensions animate
+    // together — without WAAPI, or under prefers-reduced-motion, the native
+    // instant toggle runs and the CSS :has(details[open]) width state applies
+    // unchanged (see index.module.css).
+    const afterEndpointRef = React.useRef(null)
+    React.useEffect(() => {
+        const container = afterEndpointRef.current
+        const wrapper = container?.parentElement
+        if (!container || !afterEndpointHtml || !wrapper || typeof wrapper.animate !== 'function') return undefined
+        if (typeof window.matchMedia === 'function'
+            && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+        const easing = 'cubic-bezier(0.2, 0.8, 0.2, 1)'
+        let animating = false
+        const onSummaryClick = (event) => {
+            const summary = event.target && typeof event.target.closest === 'function'
+                ? event.target.closest('summary')
+                : null
+            if (!summary || !container.contains(summary)) return
+            const details = summary.closest('details')
+            if (!details) return
+            // One transition at a time; a click mid-flight never toggles.
+            event.preventDefault()
+            if (animating) return
+            const body = details.querySelector('.restTailBody') || details.querySelector('summary + div')
+            const settle = (animations) => {
+                Promise.all(animations.map(a => a.finished.catch(() => {}))).then(() => { animating = false })
+            }
+            if (details.hasAttribute('open')) {
+                // Close: collapse the body, shrink the unit back to its hugging
+                // width (the size-contained body keeps that width stable), and
+                // release the native open state only once both have landed.
+                animating = true
+                const startWidth = wrapper.offsetWidth
+                wrapper.style.width = 'fit-content'
+                const endWidth = wrapper.offsetWidth
+                wrapper.style.width = `${startWidth}px`
+                const widthAnim = wrapper.animate(
+                    [{ width: `${startWidth}px` }, { width: `${endWidth}px` }],
+                    { duration: 220, easing },
+                )
+                widthAnim.onfinish = () => { wrapper.style.width = '' }
+                const animations = [widthAnim]
+                if (body) {
+                    body.style.overflow = 'hidden'
+                    const bodyAnim = body.animate(
+                        [{ height: `${body.offsetHeight}px` }, { height: '0px' }],
+                        { duration: 200, easing },
+                    )
+                    bodyAnim.onfinish = () => {
+                        body.style.overflow = ''
+                        details.removeAttribute('open')
+                    }
+                    animations.push(bodyAnim)
+                } else {
+                    details.removeAttribute('open')
+                }
+                settle(animations)
+            } else {
+                // Open: pin the current width, reveal the body by height while
+                // the unit grows to the full column, then clear the pins so the
+                // CSS states (100% under :has) take over.
+                animating = true
+                const startWidth = wrapper.offsetWidth
+                const fullWidth = wrapper.parentElement ? wrapper.parentElement.clientWidth : startWidth
+                wrapper.style.width = `${startWidth}px`
+                details.setAttribute('open', '')
+                const animations = []
+                if (body) {
+                    body.style.overflow = 'hidden'
+                    const bodyAnim = body.animate(
+                        [{ height: '0px' }, { height: `${body.scrollHeight}px` }],
+                        { duration: 240, easing },
+                    )
+                    bodyAnim.onfinish = () => { body.style.overflow = '' }
+                    animations.push(bodyAnim)
+                }
+                const widthAnim = wrapper.animate(
+                    [{ width: `${startWidth}px` }, { width: `${fullWidth}px` }],
+                    { duration: 260, easing },
+                )
+                widthAnim.onfinish = () => { wrapper.style.width = '' }
+                animations.push(widthAnim)
+                settle(animations)
+            }
+        }
+        container.addEventListener('click', onSummaryClick, true)
+        return () => container.removeEventListener('click', onSummaryClick, true)
+    }, [afterEndpointHtml])
     const headerParams = validParams ? validParams.filter(param => param.in === 'header') : []
     const headersExample = headerParams.map(param => `--header "${param.name}: ${param.example}"`).join(' \\\n').replace(/{{/g, '${').replace(/}}/g, '}')
     const pathParams = validParams ? validParams.filter(param => param.in === 'path') : []
@@ -877,13 +1032,13 @@ export default function RestSpecs(props) {
                             <div dangerouslySetInnerHTML={{ __html: i18n[lang]["admonition.deprecated"] }} />
                         </Admonition> }
                         <div style={{ marginBottom: '1rem' }} dangerouslySetInnerHTML={{__html: short}} />
-                        <div className={styles.introEndpoint}>
+                        <div className={afterEndpointHtml ? `${styles.introEndpoint} ${styles.introEndpointJoined}` : styles.introEndpoint}>
                             <RestHeader
                                 method={props.method}
                                 endpoint={props.endpoint}
                             />
+                            { afterEndpointHtml && <div className={styles.afterEndpoint} ref={afterEndpointRef} dangerouslySetInnerHTML={{__html: afterEndpointHtml}} /> }
                         </div>
-                        { afterEndpointHtml && <div className={styles.afterEndpoint} dangerouslySetInnerHTML={{__html: afterEndpointHtml}} /> }
                     </div>
                 </div>
                 <div className={styles.specLayout}>
@@ -996,6 +1151,7 @@ export default function RestSpecs(props) {
                                 pathExample={pathExample}
                                 queryExample={queryExample}
                                 requestBody={requestBody}
+                                requestExamples={props.specs['x-request-examples']}
                                 lang={lang}
                                 target={target}
                                 selectedRequest={selectedRequest}

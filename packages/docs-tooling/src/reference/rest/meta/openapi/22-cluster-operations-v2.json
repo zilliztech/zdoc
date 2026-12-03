@@ -2964,6 +2964,7 @@
                         "cuType": "Performance-optimized",
                         "plan": "Enterprise",
                         "status": "RUNNING",
+                        "milvusVersion": "3.0.x",
                         "connectAddress": "https://in01-108240180a4faf8.aws-us-west-2.vectordb.zillizcloud.com:19539",
                         "privateLinkAddress": "",
                         "createTime": "2024-06-30T16:34:09Z",
@@ -3082,6 +3083,7 @@
                         "cuType": "Performance-optimized",
                         "plan": "Standard",
                         "status": "RUNNING",
+                        "milvusVersion": "3.0.x",
                         "connectAddress": "https://in01-108240180a4faf8.ali-cn-hangzhou.vectordb.zilliz.com.cn:19539",
                         "privateLinkAddress": "",
                         "createTime": "2024-06-30T16:34:09Z",
@@ -6153,7 +6155,7 @@
     "/v2/clusters/versions": {
       "get": {
         "summary": "List Cluster Version Options",
-        "description": "Lists eligible Milvus major versions and channels for the authenticated organization. For new dedicated clusters, supply regionId and omit backupId. For restore, supply backupId to resolve the source cluster and region. An optional regionId filters the result and returns an empty list if it differs from the source region. Each request queries a single region and returns at most one region group, with at most one option per channel. For regular backups, each version series has at most one compatible option, in priority order: GA, Public Preview, then Origin. For cold backups, only Origin can be returned. No projectId is required. An unavailable or inaccessible backup returns an error, never creation options. Options are revalidated on submission; this query does not reserve a patch version. A successful empty list means there are no eligible versions, and list order implies no default.",
+        "description": "Lists eligible Milvus major versions and channels for the authenticated organization.\n\n**Query modes.** For new dedicated clusters, supply `regionId` and omit `backupId`. For restore, supply `backupId` to resolve the source cluster and region. An optional `regionId` filters the result and returns an empty list if it differs from the source region.\n\n**Result shape.** Each request queries a single region and returns at most one region group, with at most one option per channel. For regular backups, each version series has at most one compatible option, in priority order: GA, Public Preview, then Origin. For cold backups, only Origin can be returned.\n\n**Notes.** No `projectId` is required. An unavailable or inaccessible backup returns an error, never creation options. Options are revalidated on submission; this query does not reserve a patch version. A successful empty list means there are no eligible versions, and list order implies no default.",
         "tags": [
           "Cluster Operations (V2)"
         ],
@@ -6392,7 +6394,7 @@
                 },
                 "examples": {
                   "1": {
-                    "summary": "New cluster in the requested region",
+                    "summary": "New cluster (regionId)",
                     "value": {
                       "code": 0,
                       "data": [
@@ -6413,7 +6415,7 @@
                     }
                   },
                   "2": {
-                    "summary": "Restore a backup in its source region",
+                    "summary": "Restore (backupId)",
                     "value": {
                       "code": 0,
                       "data": [
@@ -6438,7 +6440,7 @@
                     }
                   },
                   "3": {
-                    "summary": "Restore region filter differs from the backup source region",
+                    "summary": "Restore region mismatch (empty)",
                     "value": {
                       "code": 0,
                       "data": []
@@ -6447,52 +6449,35 @@
                 }
               }
             }
-          },
-          "400": {
-            "description": "Invalid parameters or unavailable version selection.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "参数无效或版本选择不可用。"
-              },
-              "ja-JP": {
-                "description": "パラメータが無効か、バージョン選択が利用できません。"
-              }
-            }
-          },
-          "403": {
-            "description": "Access to the backup or target project was denied.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "无权访问该备份或目标项目。"
-              },
-              "ja-JP": {
-                "description": "バックアップまたは対象プロジェクトへのアクセスが拒否されました。"
-              }
-            }
-          },
-          "404": {
-            "description": "The specified backup was not found.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "指定的备份不存在。"
-              },
-              "ja-JP": {
-                "description": "指定されたバックアップが見つかりません。"
-              }
-            }
           }
         },
         "x-i18n": {
           "zh-CN": {
             "summary": "查询可选集群版本",
-            "description": "按当前认证组织查询版本。新建时必传 regionId 并省略 backupId。恢复时传入 backupId，由服务端定位源集群与源地域。可用 regionId 筛选，与源地域不同时返回空列表。每次请求仅查询一个地域，结果最多返回一组。恢复候选受备份和特性兼容性约束。普通备份每个版本系列最多返回一项，优先选择 GA、Public Preview，再选择 Origin。冷备只提供 Origin。不要求 projectId。备份不存在或无权限时返回错误，不回退为新建候选。提交时重新校验可用性；空列表表示无可用版本，排序不代表默认选择。"
+            "description": "按当前认证组织查询可选的 Milvus 大版本与通道。\n\n**查询方式。** 新建集群时必传 `regionId` 并省略 `backupId`；恢复时传入 `backupId`，由服务端定位源集群与源地域。可用 `regionId` 筛选，与源地域不同时返回空列表。\n\n**结果形态。** 每次请求仅查询一个地域，结果最多返回一组，每个通道最多一个候选。普通备份每个版本系列最多返回一项，优先选择 GA、Public Preview，再选择 Origin；冷备只提供 Origin。\n\n**备注。** 不要求 `projectId`。备份不存在或无权限时返回错误，不回退为新建候选。提交时重新校验可用性；空列表表示无可用版本，排序不代表默认选择。"
           },
           "ja-JP": {
             "summary": "選択可能なクラスターバージョンの取得",
-            "description": "認証された組織に対して選択可能な Milvus メジャーバージョンとチャネルを一覧表示します。新規専用クラスターの場合は regionId を指定し backupId は省略します。リストアの場合は backupId を指定してソースクラスターとリージョンを解決します。オプションの regionId で結果をフィルタリングでき、ソースリージョンと異なる場合は空のリストを返します。リクエストごとに 1 つのリージョンのみを照会し、最大 1 つのリージョングループ、チャネルごとに最大 1 つのオプションを返します。通常のバックアップでは各バージョンシリーズに最大 1 つの互換オプションがあり、優先順位は GA、Public Preview、Origin の順です。コールドバックアップでは Origin のみ返されます。projectId は不要です。利用不可能またはアクセス不可のバックアップはエラーを返し、作成用オプションは返しません。オプションは送信時に再検証されます。この照会ではパッチバージョンは予約されません。成功した空のリストは選択可能なバージョンがないことを意味し、並び順はデフォルトを示しません。"
+            "description": "認証された組織に対して選択可能な Milvus メジャーバージョンとチャネルを一覧表示します。\n\n**クエリ方法。** 新規専用クラスターの場合は `regionId` を指定し `backupId` は省略します。リストアの場合は `backupId` を指定してソースクラスターとリージョンを解決します。オプションの `regionId` で結果をフィルタリングでき、ソースリージョンと異なる場合は空のリストを返します。\n\n**結果の形式。** リクエストごとに 1 つのリージョンのみを照会し、最大 1 つのリージョングループ、チャネルごとに最大 1 つのオプションを返します。通常のバックアップでは各バージョンシリーズに最大 1 つの互換オプションがあり、優先順位は GA、Public Preview、Origin の順です。コールドバックアップでは Origin のみ返されます。\n\n**備考。** `projectId` は不要です。利用不可能またはアクセス不可のバックアップはエラーを返し、作成用オプションは返しません。オプションは送信時に再検証されます。空のリストは選択可能なバージョンがないことを意味し、並び順はデフォルトを示しません。"
           }
         },
-        "x-next-channel": "include"
+        "x-next-channel": "include",
+        "x-request-examples": [
+          {
+            "summary": "New cluster (regionId)",
+            "query": "regionId=${REGION_ID}",
+            "exports": {
+              "REGION_ID": "gcp-us-west1"
+            }
+          },
+          {
+            "summary": "Restore (backupId)",
+            "query": "backupId=${BACKUP_ID}",
+            "exports": {
+              "BACKUP_ID": "backup0_xxxxxxxxxxxxxxx"
+            }
+          }
+        ]
       }
     }
   },

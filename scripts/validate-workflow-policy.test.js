@@ -717,12 +717,18 @@ test('workflow policy rejects Chinese Tools gates that bypass provenance or requ
       to: 'toolsSidebarUnchecked',
     },
     {
-      from: '- name: Require the provenance-enforced Chinese Tools build\n        run: test "$ZH_CN_RESULT" = success',
-      to: '- name: Require the provenance-enforced Chinese Tools build\n        run: true',
+      // The success gate line exists in BOTH the reference_coverage and
+      // tools_coverage jobs (the reference job's gate landed with #1673);
+      // a first-occurrence String.replace would patch the wrong job, so
+      // these two fixtures mutate only the tools_coverage section.
+      from: 'run: test "$ZH_CN_RESULT" = success',
+      to: 'run: true',
+      section: '\n  tools_coverage:',
     },
     {
-      from: '- name: Require the provenance-enforced Chinese Tools build\n        run: test "$ZH_CN_RESULT" = success',
-      to: '- name: Require the provenance-enforced Chinese Tools build\n        run: |\n          test "$ZH_CN_RESULT" = success\n          node scripts/validate-guides-source-contract.js --site zh-CN',
+      from: 'run: test "$ZH_CN_RESULT" = success',
+      to: 'run: |\n          test "$ZH_CN_RESULT" = success\n          node scripts/validate-guides-source-contract.js --site zh-CN',
+      section: '\n  tools_coverage:',
     },
   ]
   for (const fixture of cases) {
@@ -732,7 +738,14 @@ test('workflow policy rejects Chinese Tools gates that bypass provenance or requ
       const file = path.join(directory, 'site-validation.yml')
       const source = fs.readFileSync(file, 'utf8')
       assert.ok(source.includes(fixture.from), `site-validation.yml must contain ${fixture.from}`)
-      fs.writeFileSync(file, source.replace(fixture.from, fixture.to))
+      const patched = fixture.section
+        ? (() => {
+            const start = source.indexOf(fixture.section)
+            assert.ok(start !== -1, `site-validation.yml must contain ${fixture.section}`)
+            return source.slice(0, start) + source.slice(start).replace(fixture.from, fixture.to)
+          })()
+        : source.replace(fixture.from, fixture.to)
+      fs.writeFileSync(file, patched)
       assert.ok(validateWorkflowPolicies(directory).includes('site-validation.yml: Chinese Tools validation must rely on the provenance-enforced Chinese build without unavailable source-state checks'))
     } finally {
       fs.rmSync(directory, {recursive: true, force: true})
