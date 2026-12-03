@@ -13,6 +13,8 @@ import { currentBatchLifetime } from './evidence'
 const zdoc = 'zilliztech/zdoc', milvus = 'milvus-io/milvus-docs'
 const githubOrigin = 'https://api.github.com'
 export const BATCH_ASSOCIATION_WINDOW = 8
+const retryableDiscoveryStatuses = new Set([429, 502, 503, 504])
+const discoveryRetryDelaysMs = [500, 1500]
 const repoIds = { [zdoc]: 660446555, [milvus]: 267273319 }
 const positive = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
 const repository = z.object({ id: positive, full_name: z.string() })
@@ -74,7 +76,7 @@ export function createBatchGitHub(budget: BatchBudget, seam: BatchGitHubTestSeam
   let admissionClosed = false
   // Dispatch shares the same limits as pins and pagination. Near a limit a concurrent
   // read can spend the last allowance, leaving another edge unresolved.
-  async function get(repo: keyof typeof clients, suffix = '') {
+  async function getOnce(repo: keyof typeof clients, suffix: string, allowTransientRetry: boolean) {
     let available: number
     for (;;) {
       budget.remaining()
@@ -118,7 +120,10 @@ export function createBatchGitHub(budget: BatchBudget, seam: BatchGitHubTestSeam
       }
       if (response.body.byteLength > maximum) stop('METADATA_BYTE_LIMIT')
       charge = response.body.byteLength
-      if (response.status !== 200) stop('METADATA_READ_FAILED')
+      if (response.status !== 200) {
+        if (allowTransientRetry && retryableDiscoveryStatuses.has(response.status)) return { retryable: true as const }
+        stop('METADATA_READ_FAILED')
+      }
       const value = parseStrictJson(response.body)
       budget.remaining()
       const requestHash = createHash('sha256').update('GET /repos/' + repo + suffix + '\n200\n' + (response.headers.link ?? '')).digest('hex')
@@ -132,6 +137,20 @@ export function createBatchGitHub(budget: BatchBudget, seam: BatchGitHubTestSeam
       clearTimeout(timer); signal.removeEventListener('abort', onAbort)
       budget.apiBytes += charge; reserved -= maximum
       inFlight.delete(done); settle()
+    }
+  }
+  async function get(repo: keyof typeof clients, suffix = '') {
+    for (let attempt = 0; ; attempt++) {
+      const outcome = await getOnce(repo, suffix, mode === 'discovery' && attempt < discoveryRetryDelaysMs.length)
+      if (!('retryable' in outcome)) return outcome
+      const waitMs = Math.min(discoveryRetryDelaysMs[attempt], Math.max(1, budget.remaining() - 1))
+      await new Promise<void>((resolve, reject) => {
+        const lifetimeSignal = currentBatchLifetime()?.signal
+        if (admissionClosed || lifetimeSignal?.aborted) { reject(new BatchReadError('METADATA_READ_FAILED')); return }
+        const onAbort = () => { clearTimeout(timer); reject(new BatchReadError('METADATA_READ_FAILED')) }
+        const timer = setTimeout(() => { lifetimeSignal?.removeEventListener('abort', onAbort); resolve() }, waitMs)
+        lifetimeSignal?.addEventListener('abort', onAbort, {once: true})
+      })
     }
   }
   async function pages<T>(suffix: string, schema: z.ZodType<T>, key: (entry: T) => string | number, count?: number) {

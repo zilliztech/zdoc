@@ -321,3 +321,50 @@ it('settles an uncooperative timed-out transport and refuses to reuse its slot',
     } finally { release() }
   } finally { vi.useRealTimers() }
 })
+
+it('retries transient discovery HTTP failures up to two times while keeping non-transient errors fail-closed', async () => {
+  vi.useFakeTimers()
+  try {
+    const budget = batchBudget()
+    let calls = 0
+    const api = createBatchGitHub(budget, {transport: async () => {
+      calls++
+      if (calls === 1) return {status: 503, headers: {}, body: Buffer.from('unavailable')}
+      if (calls === 2) return {status: 429, headers: {}, body: Buffer.from('slow down')}
+      return response([])
+    }}, 'discovery')
+    const okPromise = api.association(oid)
+    await vi.advanceTimersByTimeAsync(2_100)
+    expect(await okPromise).toMatchObject({pull: null})
+    expect(calls).toBe(3)
+    expect(budget.calls).toBe(3)
+
+    let exhaustedCalls = 0
+    const exhaustedBudget = batchBudget()
+    const exhaustedApi = createBatchGitHub(exhaustedBudget, {transport: async () => {
+      exhaustedCalls++
+      return {status: 502, headers: {}, body: Buffer.from('bad gateway')}
+    }}, 'discovery')
+    const exhaustedPromise = expect(exhaustedApi.association(oid)).rejects.toThrow('METADATA_READ_FAILED')
+    await vi.advanceTimersByTimeAsync(2_100)
+    await exhaustedPromise
+    expect(exhaustedCalls).toBe(3)
+    expect(exhaustedBudget.calls).toBe(3)
+
+    let forbiddenCalls = 0
+    const forbiddenApi = createBatchGitHub(batchBudget(), {transport: async () => {
+      forbiddenCalls++
+      return {status: 403, headers: {}, body: Buffer.from('forbidden')}
+    }}, 'discovery')
+    await expect(forbiddenApi.association(oid)).rejects.toThrow('METADATA_READ_FAILED')
+    expect(forbiddenCalls).toBe(1)
+
+    let nonDiscoveryCalls = 0
+    const nonDiscoveryApi = createBatchGitHub(batchBudget(), {transport: async () => {
+      nonDiscoveryCalls++
+      return {status: 503, headers: {}, body: Buffer.from('unavailable')}
+    }})
+    await expect(nonDiscoveryApi.association(oid)).rejects.toThrow('METADATA_READ_FAILED')
+    expect(nonDiscoveryCalls).toBe(1)
+  } finally { vi.useRealTimers() }
+})

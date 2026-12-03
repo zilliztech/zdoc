@@ -26,6 +26,12 @@ export function batchBudget() {
   return budgetUntil(() => deadline)
 }
 
+/** Whole-batch discovery inspects all configured pages and upstream PR history under a bounded 6-minute deadline. */
+export function batchDiscoveryBudget() {
+  const deadline = performance.now() + 360_000
+  return budgetUntil(() => deadline)
+}
+
 /** A page keeps one set of byte counters and a deadline below the worker watchdog. */
 export function batchPageBudget() {
   const started = performance.now(), pageDeadline = started + 540_000

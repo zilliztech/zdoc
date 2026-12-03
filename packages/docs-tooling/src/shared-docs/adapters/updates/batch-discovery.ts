@@ -10,7 +10,7 @@ import { GitShaSchema, RepoPathSchema } from '../../core/updates/envelope'
 import { guidesSnapshotPath } from '../guides-snapshot'
 import { BATCH_ASSOCIATION_WINDOW, createBatchGitHub, type BatchGitHubReply, type BatchGitHubTestSeam, type BatchPullFile } from './batch-github'
 import { guidesNextOutputPaths, guidesVariantNames, validateGuidesPage, validateGuidesSource, type AuthenticatedRegistryPage } from './guides-batch-registry'
-import { BatchGitStore, batchBudget, safeReason, stop, type BatchBudget, type BatchHistory, type RawChange } from './batch-source'
+import { BatchGitStore, batchDiscoveryBudget, safeReason, stop, type BatchBudget, type BatchHistory, type RawChange } from './batch-source'
 import {BatchAtLockProofSchema, BatchCopyProofSchema, BatchRestoreProofSchema, batchRef, batchSha256, parseBatchCanonical, type BatchEdge, type BatchOrigin, type BatchBlobRef, type BatchRestoreProof} from './batch-collection-contract'
 import { makeRestoreProof, mergedRestoreFacts, restoreEdgeMatches } from './batch-restore-proof'
 import { importedCopyFacts } from './batch-import-proof'
@@ -572,7 +572,7 @@ next: ${page.oldNext}
 
 /** Observe three independent fixed refs. No caller pin, network address, repository identity or mode can select an observed result. */
 export async function collectBatchDiscovery(options: BatchDiscoveryOptions, testSeam?: BatchGitHubTestSeam) {
-  const budget = batchBudget(), api = createBatchGitHub(budget, testSeam, 'discovery')
+  const budget = batchDiscoveryBudget(), api = createBatchGitHub(budget, testSeam, 'discovery')
   try {
     if (Object.keys(options).sort().join(',') !== 'sourceRepository,tools,zdocRepository') stop('BATCH_OPTIONS_INVALID')
     if (!GitShaSchema.safeParse(options.tools).success) stop('TOOLS_IDENTITY_INVALID')
@@ -619,7 +619,7 @@ export function readBatchDiscoveryCapture(capture: BatchDiscoveryCapture): Reado
 async function captureDiscovery(options: BatchDiscoveryOptions, origin: BatchOrigin, seam?: BatchGitHubTestSeam): Promise<BatchDiscoveryCapture> {
   if (Object.keys(options).sort().join(',') !== 'sourceRepository,tools,zdocRepository') stop('BATCH_OPTIONS_INVALID')
   GitShaSchema.parse(options.tools)
-  const budget = batchBudget(), api = createBatchGitHub(budget, seam, 'discovery')
+  const budget = batchDiscoveryBudget(), api = createBatchGitHub(budget, seam, 'discovery')
   try {
     const pins = await api.pins()
     if (origin.kind === 'observed' && pins.master !== options.tools) stop('OBSERVED_REF_MOVED')
