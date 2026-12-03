@@ -240,6 +240,44 @@ test('coverageDispatchPlan dispatches both workflows on the pull head branch wit
   })
 })
 
+test('coverageDispatchPlan fails closed on missing/invalid identity or unknown workflow', () => {
+  assert.throws(
+    () => coverageDispatchPlan({number: 1654, headRefName: 'feat/x', headSha: HEAD_A}, SHARED),
+    /missing exact head\/base identity/,
+  )
+  assert.throws(
+    () => coverageDispatchPlan({number: 1654, headRefName: 'feat/x', baseSha: BASE_A}, SITE),
+    /missing exact head\/base identity/,
+  )
+  assert.throws(
+    () => coverageDispatchPlan({number: 1654, headRefName: '', headSha: HEAD_A, baseSha: BASE_A}, SITE),
+    /missing exact head\/base identity/,
+  )
+  assert.throws(
+    () => coverageDispatchPlan({number: 1654, headRefName: 'feat/x', headSha: 'not-a-sha', baseSha: BASE_A}, SITE),
+    /missing exact head\/base identity/,
+  )
+  assert.throws(
+    () => coverageDispatchPlan({number: 0, headRefName: 'feat/x', headSha: HEAD_A, baseSha: BASE_A}, SHARED),
+    /missing exact head\/base identity/,
+  )
+  assert.throws(
+    () => coverageDispatchPlan({headRefName: 'feat/x', headSha: HEAD_A, baseSha: BASE_A}, SHARED),
+    /missing exact head\/base identity/,
+  )
+  assert.throws(
+    () => coverageDispatchPlan(PULLS[0], 'unknown-workflow.yml'),
+    /unknown workflow/,
+  )
+})
+
+test('runPullCoveragePass validates every dispatch plan before dispatching any workflow', async () => {
+  const malformed = {number: 1654, headRefName: 'feat/bad', headSha: HEAD_C, baseSha: undefined, baseRefName: 'master'}
+  const adapter = coverageAdapter({pulls: [PULLS[0], malformed]})
+  await assert.rejects(() => runPullCoveragePass({adapter}), /missing exact head\/base identity/)
+  assert.deepEqual(adapter.calls.dispatches, [])
+})
+
 test('a second tick recognizes its own dispatched runs and dispatches nothing', async () => {
   const first = await runPullCoveragePass({adapter: coverageAdapter({pulls: PULLS})})
   assert.equal(first.dispatched.length, 4)
@@ -254,25 +292,29 @@ test('a second tick recognizes its own dispatched runs and dispatches nothing', 
   assert.equal(second.uncoveredCount, 0)
 })
 
-test('selectUncoveredPulls lists only workflow/pull pairs without runs', () => {
+test('selectUncoveredPulls lists only workflow/pull pairs without runs and preserves base identity', () => {
   const coverage = new Map([
     [SITE, new Set([HEAD_A])],
     [SHARED, new Set()],
   ])
   const uncovered = selectUncoveredPulls({pulls: PULLS, coverageByWorkflow: coverage})
-  assert.deepEqual(uncovered.map(entry => [entry.number, entry.workflow]), [
-    [1414, SHARED],
-    [1426, SITE],
-    [1426, SHARED],
+  assert.deepEqual(uncovered, [
+    {number: 1414, headRefName: PULLS[0].headRefName, headSha: HEAD_A, baseSha: BASE_A, baseRefName: 'master', workflow: SHARED},
+    {number: 1426, headRefName: PULLS[1].headRefName, headSha: HEAD_C, baseSha: HEAD_A, baseRefName: PULLS[0].headRefName, workflow: SITE},
+    {number: 1426, headRefName: PULLS[1].headRefName, headSha: HEAD_C, baseSha: HEAD_A, baseRefName: PULLS[0].headRefName, workflow: SHARED},
   ])
 })
 
-test('runPullCoveragePass dispatches exactly the uncovered pairs', async () => {
+test('runPullCoveragePass dispatches exactly the uncovered pairs with exact base_sha inputs', async () => {
   const adapter = coverageAdapter({pulls: PULLS, covered: new Map([[SITE, new Set([HEAD_A])]])})
   const result = await runPullCoveragePass({adapter})
   assert.equal(result.openPulls, 2)
   assert.equal(result.uncoveredCount, 3)
-  assert.deepEqual(adapter.calls.dispatches.map(entry => entry.workflow), [SHARED, SITE, SHARED])
+  assert.deepEqual(adapter.calls.dispatches, [
+    {workflow: SHARED, ref: PULLS[0].headRefName, inputs: {pr_number: '1414', source_sha: HEAD_A, base_sha: BASE_A}},
+    {workflow: SITE, ref: PULLS[1].headRefName, inputs: {site: 'auto', source_ref: HEAD_C, base_sha: HEAD_A, publish: 'false'}},
+    {workflow: SHARED, ref: PULLS[1].headRefName, inputs: {pr_number: '1426', source_sha: HEAD_C, base_sha: HEAD_A}},
+  ])
   assert.equal(result.dispatched.length, 3)
   assert.deepEqual(result.notDispatched, [])
 })
@@ -303,6 +345,7 @@ test('main merges the coverage pass into a success result and its outputs', asyn
   const realFetch = globalThis.fetch
   const realGitHubOutput = process.env.GITHUB_OUTPUT
   const fetchCalls = []
+  const dispatchBodies = []
   globalThis.fetch = async (url, options = {}) => {
     fetchCalls.push(`${options.method || 'GET'} ${url}`)
     if (url.includes('/runs?status=completed')) {
@@ -319,6 +362,7 @@ test('main merges the coverage pass into a success result and its outputs', asyn
       return {status: 200, ok: true, json: async () => ({total_count: 0})}
     }
     if (url.endsWith('/dispatches')) {
+      dispatchBodies.push({url, body: JSON.parse(options.body)})
       return {status: 204, ok: true, json: async () => null}
     }
     throw new Error(`unexpected fetch: ${url}`)
@@ -335,6 +379,16 @@ test('main merges the coverage pass into a success result and its outputs', asyn
     const dispatchCalls = fetchCalls.filter(call => call.startsWith('POST'))
     assert.equal(dispatchCalls.length, 2)
     assert.equal(dispatchCalls.some(call => call.includes(`${SHARED}/dispatches`)), true)
+    const siteDispatch = dispatchBodies.find(entry => entry.url.includes(`${SITE}/dispatches`))
+    const sharedDispatch = dispatchBodies.find(entry => entry.url.includes(`${SHARED}/dispatches`))
+    assert.deepEqual(siteDispatch?.body, {
+      ref: 'rest-upstream-refresh/milvus-data-plane-db1ba1974',
+      inputs: {site: 'auto', source_ref: HEAD_A, base_sha: BASE_A, publish: 'false'},
+    })
+    assert.deepEqual(sharedDispatch?.body, {
+      ref: 'rest-upstream-refresh/milvus-data-plane-db1ba1974',
+      inputs: {pr_number: '1414', source_sha: HEAD_A, base_sha: BASE_A},
+    })
     const written = JSON.parse(fs.readFileSync(path.join(outputDirectory, 'watchdog.json'), 'utf8'))
     assert.equal(written.coverage.uncoveredCount, 2)
     assert.match(
