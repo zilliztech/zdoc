@@ -178,7 +178,7 @@
                         },
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "The page of matching private endpoint services.",
                           "properties": {
                             "endpointServices": {
                               "type": "array",
@@ -296,10 +296,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "匹配的 Private Endpoint 服务分页结果。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。型はエンドポイントによって異なります。"
+                              "description": "一致した Private Endpoint サービスのページング結果。"
                             }
                           }
                         }
@@ -561,7 +561,7 @@
                         },
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "The page of matching private endpoints.",
                           "properties": {
                             "endpoints": {
                               "type": "array",
@@ -715,10 +715,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "匹配的 Private Endpoint 分页结果。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。タイプはエンドポイントによって異なります。"
+                              "description": "一致した Private Endpoint のページング結果。"
                             }
                           }
                         }

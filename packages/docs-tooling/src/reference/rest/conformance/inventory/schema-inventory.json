@@ -23,7 +23,7 @@
   "19-extract-load-and-transform-v2.json": "22d968006116",
   "20-volume-operations-v2.json": "02156c158083",
   "21-project-operations-v2.json": "ac3db53599f7",
-  "22-cluster-operations-v2.json": "83c336ee4c1b",
+  "22-cluster-operations-v2.json": "309a0a8ebad9",
   "23-cloud-migration-v2.json": "3b838a159f91",
   "24-backup-and-restore-v2.json": "23458b364f70",
   "25-metrics-and-alerts-v2.json": "8660bd661237",
@@ -33,11 +33,11 @@
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "9cba0ce6ed90",
   "31-storage-integration-v2.json": "19edbb071c9f",
-  "32-spark-job-v2.json": "5c2574f4e596",
+  "32-spark-job-v2.json": "68cffbb13ae7",
   "33-on-demand-cluster-operations-v2.json": "78389d95851a",
   "34-cloud-access-control-operations-v2.json": "2490c203d829",
   "35-cloud-api-key-operations-v2.json": "1dbe402f3fb2",
-  "36-private-endpoint-operations-v2.json": "3554af9b1a65",
+  "36-private-endpoint-operations-v2.json": "049729f6e45d",
   "37-file-resource-operations-v2.json": "e72da7299dd3",
   "38-snapshot-operations-v2.json": "645d719b4ab2",
   "39-service-account-operations-v2.json": "7b46b747a941",
@@ -32776,6 +32776,7 @@
         "cuType": "Performance-optimized",
         "plan": "Enterprise",
         "status": "RUNNING",
+        "milvusVersion": "3.0.x",
         "connectAddress": "https://in01-108240180a4faf8.aws-us-west-2.vectordb.zillizcloud.com:19539",
         "privateLinkAddress": "",
         "createTime": "2024-06-30T16:34:09Z",
@@ -32890,6 +32891,7 @@
         "cuType": "Performance-optimized",
         "plan": "Standard",
         "status": "RUNNING",
+        "milvusVersion": "3.0.x",
         "connectAddress": "https://in01-108240180a4faf8.ali-cn-hangzhou.vectordb.zilliz.com.cn:19539",
         "privateLinkAddress": "",
         "createTime": "2024-06-30T16:34:09Z",
@@ -34422,7 +34424,7 @@
     "examples": [
      {
       "key": "1",
-      "summary": "New cluster in the requested region",
+      "summary": "New cluster (regionId)",
       "value": {
        "code": 0,
        "data": [
@@ -34440,7 +34442,7 @@
      },
      {
       "key": "2",
-      "summary": "Restore a backup in its source region",
+      "summary": "Restore (backupId)",
       "value": {
        "code": 0,
        "data": [
@@ -34458,7 +34460,7 @@
      },
      {
       "key": "3",
-      "summary": "Restore region filter differs from the backup source region",
+      "summary": "Restore region mismatch (empty)",
       "value": {
        "code": 0,
        "data": []
