@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "file": "Client/CacheConfig.md",
+      "first_seen_pin": "54dc60b63c3c490552653e2dd775e727dddf7c9a",
+      "first_seen_at": "2026-12-03",
+      "classification": "deferred",
+      "reason": "Upstream addition staged behind an exclude entry; adoption, exclusion, or deferral is a human ledger edit.",
+      "owner": "shared-docs-manual-lane",
+      "decided_at": "2026-12-03",
+      "proposal": {
+        "action": "adopt",
+        "reason": "Public reference for the CacheConfig static API that users call to tune process-wide cache capacity.",
+        "metadata_draft": {
+          "description": "Documents the CacheConfig static API for tuning the capacity of the process-wide schema and last-DML-timestamp caches, including DEFAULT_CAPACITY, set_capacity, and get_capacity.",
+          "keywords": [
+            "CacheConfig",
+            "cache capacity",
+            "schema cache",
+            "timestamp cache",
+            "set_capacity",
+            "Rust SDK"
+          ],
+          "sidebar_position": 10
+        }
+      }
+    }
+  ]
+}
