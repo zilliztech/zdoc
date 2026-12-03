@@ -23,6 +23,8 @@ const sharedFetchTests = [
   'scripts/docs-workflow/guides-shared-sources.test.js',
   'scripts/docs-workflow/guides-shared-regeneration.test.js',
   'scripts/docs-workflow/replay-shared-pages.test.js',
+  'scripts/docs-workflow/replay-shared-pages-fallback.test.js',
+  'scripts/docs-workflow/replay-shared-pages-channels.test.js',
   'scripts/docs-workflow/fetch-publication-selection.test.js',
   'packages/docs-tooling/src/lark/sharedPageRouting.test.js',
   'packages/docs-tooling/src/lark/sharedImageUploader.test.js',

@@ -38,6 +38,7 @@ jobs:
     timeout-minutes: 10
     outputs:
       source_sha: ${{ steps.source.outputs.source_sha }}
+      comparison_base_sha: ${{ steps.comparison.outputs.base_sha }}
       skip_content: ${{ steps.scope.outputs.skip_content }}
       build_en: ${{ steps.manual.outputs.build_en || steps.filters.outputs.build_en }}
       build_zh_cn: ${{ steps.manual.outputs.build_zh_cn || steps.filters.outputs.build_zh_cn }}
@@ -55,20 +56,30 @@ jobs:
         id: source
         run: echo "source_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Fetch comparison base
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.site == 'auto' }}
+        id: comparison
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.site == 'auto' || (inputs.site == 'all' && inputs.base_sha != '') }}
         env:
           BASE_SHA: ${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "Comparison base must be an exact lowercase Git SHA" >&2; exit 1; }
-          if [[ ! "$BASE_SHA" =~ ^0{40}$ ]] && ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
-            git fetch --no-tags --filter=blob:none --depth=1 origin -- "$BASE_SHA"
-            git cat-file -e "$BASE_SHA^{commit}"
+          base_sha="$BASE_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == 'pull_request' && -n "$PR_HEAD_SHA" ]]; then
+            second_parent="$(git rev-parse --verify 'HEAD^2' 2>/dev/null || true)"
+            if [[ "$second_parent" == "$PR_HEAD_SHA" ]]; then
+              base_sha="$(git rev-parse --verify 'HEAD^1')"
+            fi
           fi
+          [[ "$base_sha" =~ ^[0-9a-f]{40}$ ]] || { echo "Comparison base must be an exact lowercase Git SHA" >&2; exit 1; }
+          if [[ ! "$base_sha" =~ ^0{40}$ ]] && ! git cat-file -e "$base_sha^{commit}" 2>/dev/null; then
+            git fetch --no-tags --filter=blob:none --depth=1 origin -- "$base_sha"
+            git cat-file -e "$base_sha^{commit}"
+          fi
+          echo "base_sha=$base_sha" >> "$GITHUB_OUTPUT"
       - name: Determine whether content validation applies
         id: scope
         env:
-          BASE_SHA: ${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}
+          BASE_SHA: ${{ steps.comparison.outputs.base_sha || inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}
           INPUT_BASE_SHA: ${{ inputs.base_sha }}
           DISPATCH_SITE: ${{ inputs.site }}
         run: |
@@ -102,9 +113,9 @@ jobs:
           package-manager-cache: false
       - name: Evaluate versioned path filters
         id: filters
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.site == 'auto' }}
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.site == 'auto' || (inputs.site == 'all' && inputs.base_sha != '') }}
         env:
-          BASE_SHA: ${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}
+          BASE_SHA: ${{ steps.comparison.outputs.base_sha }}
           HEAD_SHA: ${{ steps.source.outputs.source_sha }}
         run: >-
           node deploy/contracts/evaluate-path-filters.mjs
@@ -115,17 +126,42 @@ jobs:
       - name: Select requested manual site
         id: manual
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.site != 'auto' }}
-        env: { SITE: '${{ inputs.site }}' }
+        env:
+          SITE: '${{ inputs.site }}'
+          FILTER_SHARED_DOCS_TESTS: '${{ steps.filters.outputs.shared_docs_tests }}'
+          BASE_SHA: '${{ steps.comparison.outputs.base_sha }}'
+          HEAD_SHA: '${{ steps.source.outputs.source_sha }}'
         run: |
+          set -euo pipefail
           case "$SITE" in
             en) printf 'build_en=true\nbuild_zh_cn=false\nreference_coverage=false\ntools_coverage=false\nshared_docs_tests=false\n' ;;
             zh-CN) printf 'build_en=false\nbuild_zh_cn=true\nreference_coverage=true\ntools_coverage=true\nshared_docs_tests=false\n' ;;
-            all) printf 'build_en=true\nbuild_zh_cn=true\nreference_coverage=true\ntools_coverage=true\nshared_docs_tests=true\n' ;;
+            all)
+              case "${FILTER_SHARED_DOCS_TESTS:-true}" in
+                true|false) shared_docs_tests="${FILTER_SHARED_DOCS_TESTS:-true}" ;;
+                *) echo "Unexpected FILTER_SHARED_DOCS_TESTS value: $FILTER_SHARED_DOCS_TESTS" >&2; exit 1 ;;
+              esac
+              if [[ "$shared_docs_tests" == 'false' ]]; then
+                if [[ -z "$BASE_SHA" || ! "$BASE_SHA" =~ ^[0-9a-f]{40}$ || "$BASE_SHA" =~ ^0{40}$ ]]; then
+                  shared_docs_tests=true
+                else
+                  [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "HEAD_SHA must be an exact lowercase Git SHA" >&2; exit 1; }
+                  changed_files="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" --)"
+                  if [[ -z "$changed_files" ]] || grep -Eq '^(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|packages/docs-tooling/package\.json|vitest\.config\.ts|packages/docs-tooling/src/mdx/|scripts/docs-workflow/(guides-shared-(regeneration|publication)|fetch-publication-selection)|packages/docs-tooling/src/lark/(sharedPage|sharedImageUploader|canonicalLinkAuditor|incrementalSharedReceipts))' <<< "$changed_files"; then
+                    shared_docs_tests=true
+                  fi
+                fi
+              fi
+              printf 'build_en=true\nbuild_zh_cn=true\nreference_coverage=true\ntools_coverage=true\nshared_docs_tests=%s\n' "$shared_docs_tests"
+              ;;
             *) exit 2 ;;
           esac >> "$GITHUB_OUTPUT"
           # Single-site dispatches validate one site's content and skip the
-          # grouped shared-docs gate (shared_docs_tests=false above); only
-          # site=all, the master-tooling sync promotion shape, runs it.
+          # grouped shared-docs gate (shared_docs_tests=false above). site=all
+          # keeps both full site builds and scopes shared_docs_tests from the
+          # exact base_sha diff when provided, failing closed to true when
+          # base_sha is absent or when dependency/test-runner/MDX/shared-Fetch
+          # surfaces change.
 
   tooling_checks:
     name: Validate tooling consistency
@@ -198,7 +234,7 @@ jobs:
           fetch-depth: 2
       - name: Fetch comparison base
         env:
-          BASE_SHA: ${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}
+          BASE_SHA: ${{ needs.classify.outputs.comparison_base_sha || inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}
         run: |
           set -euo pipefail
           [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "Comparison base must be an exact lowercase Git SHA" >&2; exit 1; }
@@ -208,7 +244,7 @@ jobs:
           fi
       - name: Require no dev-owned path changes
         env:
-          BASE_SHA: ${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}
+          BASE_SHA: ${{ needs.classify.outputs.comparison_base_sha || inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}
         run: node scripts/docs-workflow/ownership-gate.js --base "$BASE_SHA" --head "${{ needs.classify.outputs.source_sha }}"
 
   preserved_files_consistency:
@@ -285,22 +321,17 @@ jobs:
 
   reference_coverage:
     name: Validate Chinese Reference coverage
-    needs: classify
-    if: needs.classify.outputs.reference_coverage == 'true' && needs.classify.outputs.skip_content != 'true'
+    needs:
+      - classify
+      - build_zh_cn
+    if: ${{ always() && needs.classify.outputs.reference_coverage == 'true' && needs.classify.outputs.skip_content != 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
+    env:
+      ZH_CN_RESULT: ${{ needs.build_zh_cn.result }}
     steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: ${{ needs.classify.outputs.source_sha }}
-          fetch-depth: 0
-      - uses: pnpm/action-setup@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '22'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm docs-tooling validate-reference --site zh-CN
+      - name: Require the Reference-validated Chinese build
+        run: test "$ZH_CN_RESULT" = success
 
   tools_coverage:
     name: Validate Chinese Tools coverage
