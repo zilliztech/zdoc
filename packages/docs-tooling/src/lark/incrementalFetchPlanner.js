@@ -417,6 +417,38 @@ function planIncrementalFetch({
     const tableId = currentTableByToken.get(token) || previousTableByToken.get(token)
     if (tableId) affectedTables.add(tableId)
   }
+  // Same-slug (RETIRE-IN-NEXT, NEXT) pairs merge into the retired table's .md
+  // file, and NEXT refs targeting a RETIRE-IN-NEXT canonical suppress its
+  // frontmatter channel gate. Propagate table dirtiness across both links so
+  // per-table workers re-render the owning table whenever the partner changes.
+  if (guidesNavigation) {
+    const allNav = guidesNavigation.navigationRecords || []
+    const prevNav = previousSnapshot.navigation_records || []
+    const tablesBySlug = new Map()
+    for (const row of [...allNav, ...prevNav]) {
+      if (row.placement_type !== 'canonical' || !row.slug || !row.table_id) continue
+      const slug = String(row.slug).trim().replace(/^\/+/, '')
+      if (!tablesBySlug.has(slug)) tablesBySlug.set(slug, new Set())
+      tablesBySlug.get(slug).add(row.table_id)
+    }
+    for (const tables of tablesBySlug.values()) {
+      if (tables.size > 1 && [...tables].some(tableId => affectedTables.has(tableId))) {
+        for (const tableId of tables) affectedTables.add(tableId)
+      }
+    }
+    const tableByCanonicalToken = new Map()
+    for (const row of [...allNav, ...prevNav]) {
+      if (row.placement_type === 'canonical' && row.doc_token && row.table_id) {
+        tableByCanonicalToken.set(row.doc_token, row.table_id)
+      }
+    }
+    for (const row of [...allNav, ...prevNav]) {
+      if (row.placement_type !== 'ref' || !row.ref_target_token || !row.table_id) continue
+      if (!affectedTables.has(row.table_id)) continue
+      const targetTable = tableByCanonicalToken.get(row.ref_target_token)
+      if (targetTable) affectedTables.add(targetTable)
+    }
+  }
 
   return {
     generated_at: planStamp(previousSnapshot),
