@@ -35,7 +35,7 @@
   "31-storage-integration-v2.json": "19edbb071c9f",
   "32-spark-job-v2.json": "68cffbb13ae7",
   "33-on-demand-cluster-operations-v2.json": "78389d95851a",
-  "34-cloud-access-control-operations-v2.json": "2490c203d829",
+  "34-cloud-access-control-operations-v2.json": "c3ae29f954e4",
   "35-cloud-api-key-operations-v2.json": "1dbe402f3fb2",
   "36-private-endpoint-operations-v2.json": "049729f6e45d",
   "37-file-resource-operations-v2.json": "e72da7299dd3",

@@ -176,7 +176,7 @@ describe('RestSpecs after-endpoint description split', () => {
   const renderSpecs = (description: string) =>
     render(<RestSpecs specs={baseSpecs(description)} endpoint="/v2/roles" method="post" target="zilliz" lang="en-US" />).container;
 
-  it('renders the tail in a panel directly below the method/endpoint header', () => {
+  it('renders the tail in a drawer attached below the method/endpoint header', () => {
     const container = renderSpecs(`Creates a custom Cloud ACL role.\n\n${AFTER_ENDPOINT_MARKER}\n\n${markerTail}`);
     const html = container.innerHTML;
 
@@ -184,18 +184,23 @@ describe('RestSpecs after-endpoint description split', () => {
     expect(html).toContain('<summary>Policy reference</summary>');
     expect(html).toContain('<table>');
     expect(html).toContain('class="afterEndpoint"');
-    // The tail's details carries the alert classes so the site-wide .markdown
-    // details system gives it the guides-side banner card chrome.
-    expect(html).toContain('<details class="alert alert--info">');
+    // The tail's details is tagged .restTail so the scoped drawer styles (endpoint-bar
+    // card family) win the site-wide .markdown details rules on specificity alone,
+    // and its content is wrapped in the size-contained .restTailBody scroll surface
+    // (the wide table must not inflate the joined unit's fit-content width).
+    expect(html).toContain('<details class="restTail">');
+    expect(html).toContain('<div class="restTailBody">');
+    // The drawer lives INSIDE the endpoint wrapper and the wrapper carries the
+    // joined class: the unit hugs its content, the bar's bottom corners square
+    // off, and the two read as one frame.
+    const endpointWrapper = container.querySelector('[class*="introEndpoint"]') as HTMLElement;
+    expect(endpointWrapper.className).toContain('introEndpointJoined');
+    expect(endpointWrapper.querySelector('[class*="afterEndpoint"]')).not.toBeNull();
     expect(html).not.toContain('zdoc:after-endpoint');
 
-    // Intro block children: description, method/endpoint header, then the tail panel.
+    // Intro block children: description, then the joined endpoint+drawer unit.
     const introBlock = container.querySelector('.introBlock') as HTMLElement;
-    const blocks = Array.from(introBlock.children) as HTMLElement[];
-    const headerIndex = blocks.findIndex(block => block.className.includes('introEndpoint'));
-    const tailIndex = blocks.findIndex(block => block.className.includes('afterEndpoint'));
-    expect(headerIndex).toBeGreaterThan(-1);
-    expect(tailIndex).toBe(headerIndex + 1);
+    expect(Array.from(introBlock.children).some(block => block.className.includes('introEndpoint'))).toBe(true);
     expect(introBlock.innerHTML).toContain('Creates a custom Cloud ACL role.');
 
     // The second specLayout keeps its original grid flow (the tail must NOT
@@ -204,6 +209,17 @@ describe('RestSpecs after-endpoint description split', () => {
     const gridBlocks = Array.from(container.querySelectorAll('.specLayout')[1].children) as HTMLElement[];
     expect(gridBlocks.some(block => block.innerHTML.includes('<details>'))).toBe(false);
     expect(gridBlocks.findIndex(block => block.innerHTML.includes(paramName('roleName')))).toBe(2);
+  });
+
+  it('keeps the drawer toggleable natively when WAAPI is unavailable', () => {
+    // jsdom has no Element.animate, so the motion effect must stand down and
+    // leave the native details/summary toggle untouched.
+    const container = renderSpecs(`Creates a custom Cloud ACL role.\n\n${AFTER_ENDPOINT_MARKER}\n\n${markerTail}`);
+    const details = container.querySelector('details') as HTMLDetailsElement;
+    const summary = container.querySelector('summary') as HTMLElement;
+    expect(details.open).toBe(false);
+    summary.click();
+    expect(details.open).toBe(true);
   });
 
   it('keeps descriptions without the marker rendering exactly as before', () => {
