@@ -241,14 +241,19 @@ export async function readManualSharedDocs(directory: string, repositoryRoot = p
       errors.push({ code: 'TRANSFORM_CONTENT_NOT_FOUND', message: 'cloud_pages and transforms require a content directory in the group',
         file: file('manual.yaml'), line: 1, channel: 'both' })
     }
+    const readCache = new Map<string, ContentFile>()
     const readContent = async (name: string, pathSpec: (string | number)[]): Promise<ContentFile | undefined> => {
       try {
         if (isAbsolute(name) || /[\\/\x00]/.test(name) || name === '.' || name === '..') throw new Error('Expected a file in the content directory')
+        const cached = readCache.get(name)
+        if (cached) return cached
         const path = join(contentRoot!, name)
         if ((await lstat(path)).isSymbolicLink()) throw new Error('Content must not be a symbolic link')
         const resolved = await realpath(path)
         if (dirname(resolved) !== contentRoot || !(await lstat(resolved)).isFile()) throw new Error('Content must resolve to a regular file in the content directory')
-        return { file: file(`content/${name}`), text: await readFile(resolved, 'utf8') }
+        const loaded = { file: file(`content/${name}`), text: await readFile(resolved, 'utf8') }
+        readCache.set(name, loaded)
+        return loaded
       } catch (error) {
         errors.push({ code: 'TRANSFORM_CONTENT_NOT_FOUND', message: `Cannot read Cloud content ${name}: ${error instanceof Error ? error.message : String(error)}`,
           file: file('manual.yaml'), line: yamlLine(manualYaml, pathSpec), page: String(pathSpec[1] ?? pathSpec[0]), channel: 'both' })
@@ -276,6 +281,33 @@ export async function readManualSharedDocs(directory: string, repositoryRoot = p
     manualYaml: manualYaml!, manualConfig: manual.config, lockYaml: lockYaml!, lock: lock.lock,
     variablesJson: variablesText ?? '{}', variables: variables.variables, productNames: product.rules, productNamesYaml, cloudFiles,
     transformContentFiles, context }
+}
+
+/** Assemble the group-relative config files attested in the manual build record.
+ * Both `cloud_pages` and `transforms` read from `<group>/content/<name>`, so a shared
+ * filename may appear in both maps; identical bytes collapse to one entry, while any
+ * non-identical content under the same key fails closed instead of making the digest
+ * depend on insertion order. Canonical ordering is enforced by `buildManualRecord`. */
+export function collectManualConfigFiles(shared: Pick<ManualGroupInputs,
+  'manualYaml' | 'sourceYaml' | 'variablesJson' | 'productNamesYaml' | 'manualConfig' | 'cloudFiles' | 'transformContentFiles'>): Map<string, string> {
+  const configFiles = new Map<string, string>([
+    ['manual.yaml', shared.manualYaml], ['source.yaml', shared.sourceYaml],
+    ['Variables.json', shared.variablesJson], ['product-names.yaml', shared.productNamesYaml],
+  ])
+  const add = (path: string, text: string) => {
+    const existing = configFiles.get(path)
+    if (existing !== undefined && existing !== text) {
+      throw new Error(`Conflicting config file content for ${path}`)
+    }
+    configFiles.set(path, text)
+  }
+  for (const [logical, entry] of Object.entries(shared.manualConfig.cloud_pages ?? {})) {
+    add(`content/${entry.file}`, shared.cloudFiles.get(logical)?.text ?? '')
+  }
+  for (const [name, content] of shared.transformContentFiles) {
+    add(`content/${name}`, content.text)
+  }
+  return configFiles
 }
 
 export function buildImageManifest(pages: readonly BuiltPage[]): ImageRecord[] {
@@ -408,13 +440,7 @@ export async function runBuild(options: BuildOptions, write: (text: string) => v
         // Record identities stay group-relative so equal builds in different checkouts
         // (sandbox vs production) produce byte-identical records; record.group carries
         // the group directory itself.
-        const configFiles = new Map<string, string>([
-          ['manual.yaml', shared.manualYaml], ['source.yaml', shared.sourceYaml],
-          ['Variables.json', shared.variablesJson], ['product-names.yaml', shared.productNamesYaml],
-        ])
-        for (const [logical, entry] of Object.entries(shared.manualConfig.cloud_pages ?? {})) {
-          configFiles.set(`content/${entry.file}`, shared.cloudFiles.get(logical)?.text ?? '')
-        }
+        const configFiles = collectManualConfigFiles(shared)
         const cloudRecordFiles = new Map([...Object.entries(shared.manualConfig.cloud_pages ?? {})]
           .map(([logical, entry]) => [logical, `content/${entry.file}`]))
         const recordPages = [...builtByPage].map(([page, pageId]) => {
