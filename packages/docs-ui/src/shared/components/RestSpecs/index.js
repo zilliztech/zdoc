@@ -681,7 +681,7 @@ const ExampleResponses = ({ examples, schema, lang, target, selectedResponse }) 
     )
 }
 
-const ExampleRequests = ({ endpoint, method, headersExample, pathExample, queryExample, requestBody, lang, target, selectedRequest, baseUrl, selectedBaseUrl }) => {
+const ExampleRequests = ({ endpoint, method, headersExample, pathExample, queryExample, requestBody, requestExamples, lang, target, selectedRequest, baseUrl, selectedBaseUrl }) => {
     const { siteConfig } = useDocusaurusContext()
     const planeConfig = siteConfig.customFields?.planeConfig
     const condition = isControlPlane(endpoint, target, planeConfig)
@@ -695,6 +695,53 @@ const ExampleRequests = ({ endpoint, method, headersExample, pathExample, queryE
         req += ` \\\n-d '${JSON.stringify(requestBody.content['application/json'].example, null, 4)}'`
         return (
             <CodeBlock className="language-bash" children={req} />
+        )
+    }
+
+    // Op-level request samples for body-less operations (GET): the multi-tab
+    // branch below keys on requestBody examples, which a GET never has, so
+    // without this channel an operation whose query parameters are optional
+    // and mutually exclusive would render a single curl with no query string
+    // and neither usage mode demonstrated.
+    if (Array.isArray(requestExamples) && requestExamples.length > 0) {
+        const validEntries = requestExamples.filter(entry => {
+            if (!entry || typeof entry !== 'object') return false
+            const langMatch = !entry['x-target-lang'] || entry['x-target-lang'] === lang
+            const targetMatch = !entry['x-include-target'] || entry['x-include-target'].includes(target)
+            return langMatch && targetMatch
+        })
+        const entryReq = (entry) => {
+            const envLines = Object.entries(entry.exports || {}).map(([name, value]) => `export ${name}="${value}"`).join('\n')
+            let entryCurl = `export TOKEN="${token}"${envLines ? '\n' + envLines : ''}${pathExample ? '\n' + pathExample : ''}\n\ncurl --request ${method.toUpperCase()} \\\n--url "${effectiveBaseUrl}${endpoint}${entry.query ? `?${entry.query}` : ''}"`
+            return headersExample ? `${entryCurl}" \\\n${headersExample + ` \\\n--header "Request-Timeout: 5"`  + ` \\\n--header "Content-Type: application/json"`}` : `${entryCurl}"`
+        }
+        if (validEntries.length === 1) {
+            return (
+                <CodeBlock title={getExampleLabel(validEntries[0], 0)} className="language-bash rest-spec-example-code" children={entryReq(validEntries[0])} />
+            )
+        }
+        const r = getRandomString(5)
+        const defaultValue = getExampleLabel(validEntries[0], 0).toUpperCase()
+        const [ selected, setSelected ] = useState(defaultValue)
+        const availableLabels = validEntries.map((entry, index) => getExampleLabel(entry, index).toUpperCase())
+        if (availableLabels.length > 0 && !availableLabels.includes(selected)) {
+            setSelected(availableLabels[0])
+        }
+        return (
+            <div className={styles.tabs} style={{ marginTop: '1rem' }}>
+                {validEntries.map((entry, index) => {
+                    return (
+                        <Tab key={index}
+                            name={"reqExamples" + '-' + r}
+                            id={index}
+                            content={{ type: 'reqs', label: getExampleLabel(entry, index), value: entryReq(entry) }}
+                            lang={lang}
+                            target={target}
+                            selected={selected}
+                            setSelected={setSelected} />
+                    )
+                })}
+            </div>
         )
     }
 
@@ -996,6 +1043,7 @@ export default function RestSpecs(props) {
                                 pathExample={pathExample}
                                 queryExample={queryExample}
                                 requestBody={requestBody}
+                                requestExamples={props.specs['x-request-examples']}
                                 lang={lang}
                                 target={target}
                                 selectedRequest={selectedRequest}
