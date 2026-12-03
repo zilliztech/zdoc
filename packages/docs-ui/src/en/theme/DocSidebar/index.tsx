@@ -54,6 +54,7 @@ import {
 import IconButton from '../../../shared/components/IconButton';
 import SidebarIconVisibilityContext from '../../../shared/theme/DocSidebarItem/iconVisibility';
 import {filterNextChannelSidebarItems, filterRetiredChannelSidebarItems, useRuntimeReleaseChannel} from '../../../shared/utils/releaseChannel';
+import {buildGuidesRailSections, type RailSection} from './manualReferenceSidebar';
 import {
   parseDocsRoute,
   withLocalePrefix,
@@ -260,27 +261,11 @@ const RAW_GUIDES: any[] = Array.isArray(guidesSidebarRaw)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ? guidesSidebarRaw : (((guidesSidebarRaw as any)?.default) ?? []);
 
-type RailSection = {label: string; href: string | undefined};
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function resolveFirstHref(item: any, docPath: Record<string, string>): string | undefined {
-  if (!item) return undefined;
-  if (item.type === 'link' && item.href) return item.href;
-  if (item.type === 'doc' && item.id) return docPath[item.id];
-  if (item.type === 'category') {
-    if (item.href) return item.href;
-    for (const child of item.items ?? []) {
-      const h = resolveFirstHref(child, docPath);
-      if (h) return h;
-    }
-  }
-  return undefined;
-}
-
-function buildGuidesRail(docPath: Record<string, string>): RailSection[] {
-  return RAW_GUIDES
-    .filter(it => it && (it.type === 'category' || it.type === 'link') && typeof it.label === 'string')
-    .map(it => ({label: it.label as string, href: resolveFirstHref(it, docPath)}));
+function buildGuidesRail(
+  docPath: Record<string, string>,
+  runtimeChannel: string,
+): RailSection[] {
+  return buildGuidesRailSections(RAW_GUIDES, docPath, runtimeChannel);
 }
 
 function itemContainsPath(item: PropSidebarItem, pathname: string): boolean {
@@ -381,17 +366,18 @@ function TwoLevelSidebar(props: Props): ReactNode {
   // section's landing URL from the guides plugin's doc list (id → path). Plain,
   // non-throwing hooks so the sidebar never crashes if the data is absent.
   const allDocsData = useAllDocsData();
+  const runtimeChannel = useRuntimeReleaseChannel();
   const guidesRail = useMemo<RailSection[]>(() => {
     const guides = allDocsData?.default;
     if (!guides) return [];
     const latest = guides.versions.find(v => v.isLast) ?? guides.versions[0];
     const docPath: Record<string, string> = {};
     for (const d of latest?.docs ?? []) docPath[d.id] = d.path;
-    return buildGuidesRail(docPath).map(section => ({
+    return buildGuidesRail(docPath, runtimeChannel).map(section => ({
       ...section,
       href: section.href ? withLocalePrefix(section.href, route) : undefined,
     }));
-  }, [allDocsData, route.localePrefix]);
+  }, [allDocsData, route.localePrefix, runtimeChannel]);
   const clientLibsIndex = guidesRail.findIndex(s => s.label === referenceNavigation.clientLibrariesLabel);
   const toolsIndex = guidesRail.findIndex(s => s.label === referenceNavigation.toolsLabel);
   const referenceRailIndex = referenceTarget?.kind === 'cli' ? toolsIndex : clientLibsIndex;

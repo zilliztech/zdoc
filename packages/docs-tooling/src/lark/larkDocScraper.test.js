@@ -812,6 +812,72 @@ async function testBaseNavigationUsesBaseRecordsWithoutFetchingEveryLinkedDoc() 
   assert.equal(source.node_token, 'source-token');
   assert.equal(source.base_nav_virtual, true);
   assert.equal(source.base_placement_type, 'canonical');
+  assert.equal(source.base_chapter, null);
+}
+
+async function testBaseNavigationStampsRecordChapterWithoutSyntheticHatNodes() {
+  const larkDocScraper = require('./larkDocScraper');
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-doc-scraper-chapter-'));
+  try {
+    const scraper = new larkDocScraper('root-token', 'base-token:*', 'wiki', tempDir);
+    scraper.use_all_base_tables = true;
+    scraper.records = [
+      {
+        record_id: 'rec-dev',
+        base_table_id: 'tbl-vdb',
+        base_table_name: 'Vector Database',
+        base_record_index: 0,
+        fields: {
+          Docs: { text: 'Search & Query', link: 'https://zilliverse.feishu.cn/wiki/dev-token' },
+          Slug: 'search-and-query',
+          Chapter: 'Development',
+          Status: 'Published',
+          'Publish Targets': ['zilliz.saas'],
+        },
+      },
+      {
+        record_id: 'rec-mgmt',
+        base_table_id: 'tbl-vdb',
+        base_table_name: 'Vector Database',
+        base_record_index: 1,
+        fields: {
+          Docs: { text: 'Clusters', link: 'https://zilliverse.feishu.cn/wiki/mgmt-token' },
+          Slug: 'clusters',
+          Chapter: { text: 'Management' },
+          Status: 'Published',
+          'Publish Targets': ['zilliz.saas'],
+        },
+      },
+      {
+        record_id: 'rec-plain',
+        base_table_id: 'tbl-vdb',
+        base_table_name: 'Vector Database',
+        base_record_index: 2,
+        fields: {
+          Docs: { text: 'Overview', link: 'https://zilliverse.feishu.cn/wiki/plain-token' },
+          Slug: 'overview',
+          Status: 'Published',
+          'Publish Targets': ['zilliz.saas'],
+        },
+      },
+    ];
+    scraper.base_tables = [{ table_id: 'tbl-vdb', name: 'Vector Database', index: 0 }];
+    scraper.__fetch_base_doc_sources = async () => {};
+
+    await scraper.__apply_base_navigation({ partialTables: true });
+
+    const table = JSON.parse(fs.readFileSync(path.join(tempDir, 'base_tbl-vdb.json'), 'utf8'));
+    assert.deepEqual(table.children.map(child => [child.node_token, child.base_chapter]), [
+      ['dev-token', 'Development'],
+      ['mgmt-token', 'Management'],
+      ['plain-token', null],
+    ]);
+    const devSource = JSON.parse(fs.readFileSync(path.join(tempDir, 'dev-token.json'), 'utf8'));
+    assert.equal(devSource.parent_node_token, 'base:tbl-vdb');
+    assert.equal(devSource.base_chapter, 'Development');
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
 }
 
 async function testBaseDocHydrationRefetchesVirtualCanonicalSources() {
@@ -1923,6 +1989,7 @@ async function run() {
   await testBaseNavigationCreatesRootWhenSourceCacheIsEmpty();
   await testChineseBaseNavigationUsesEnglishTableSlug();
   await testBaseNavigationUsesBaseRecordsWithoutFetchingEveryLinkedDoc();
+  await testBaseNavigationStampsRecordChapterWithoutSyntheticHatNodes();
   await testBaseDocHydrationRefetchesVirtualCanonicalSources();
   await testBaseDocHydrationSkipsCanonicalWithEmptyProgress();
   await testFetchWikiNodeMetadataResolvesShortcutRevisionFields();

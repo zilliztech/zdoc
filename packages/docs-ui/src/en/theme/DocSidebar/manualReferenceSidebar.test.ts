@@ -1,6 +1,7 @@
 import {describe, expect, it, beforeEach} from 'vitest';
 import {parseDocsRoute} from '../../../shared/navigation/docsRoute';
 import {
+  buildGuidesRailSections,
   clearManualReferenceOrigin,
   getDefaultManualReferenceOrigin,
   getManualReferenceTarget,
@@ -172,5 +173,65 @@ describe('manual reference sidebar helpers', () => {
     clearManualReferenceOrigin();
 
     expect(readManualReferenceOrigin()).toBeUndefined();
+  });
+
+  it('filters channel-gated chaptered product tables out of the guides primary rail', () => {
+    const hat = (label: string) => ({
+      type: 'html',
+      value: `<span class="sidebar-chapter-hat">${label}</span>`,
+      defaultStyle: false,
+      className: 'sidebar-chapter-hat',
+    });
+    const rawGuides = [
+      {
+        type: 'category',
+        label: 'Get Started',
+        items: [{type: 'doc', id: 'tutorials/get-started/register'}],
+      },
+      {
+        type: 'category',
+        label: 'Vector Database',
+        items: [
+          hat('Development'),
+          {type: 'doc', id: 'tutorials/vector-database/search', customProps: {channel: 'next'}},
+          hat('Management'),
+          {type: 'doc', id: 'tutorials/vector-database/clusters', customProps: {channel: 'next'}},
+        ],
+      },
+      {
+        type: 'category',
+        label: 'Legacy',
+        items: [{type: 'doc', id: 'tutorials/legacy/doc', customProps: {channel: 'retire-in-next'}}],
+      },
+      {
+        type: 'category',
+        label: 'Landing Only',
+        items: [
+          {
+            type: 'category',
+            label: 'Parent',
+            link: {type: 'doc', id: 'tutorials/landing-only/parent/parent'},
+            items: [{type: 'doc', id: 'tutorials/landing-only/parent/next-child', customProps: {channel: 'next'}}],
+          },
+        ],
+      },
+    ];
+    const docPath = {
+      'tutorials/get-started/register': '/docs/register-with-zilliz-cloud',
+      'tutorials/vector-database/search': '/docs/vdb-search',
+      'tutorials/legacy/doc': '/docs/legacy-doc',
+      'tutorials/landing-only/parent/parent': '/docs/parent',
+    };
+
+    expect(buildGuidesRailSections(rawGuides, docPath, 'current')).toEqual([
+      {label: 'Get Started', href: '/docs/register-with-zilliz-cloud'},
+      {label: 'Legacy', href: '/docs/legacy-doc'},
+      {label: 'Landing Only', href: '/docs/parent'},
+    ]);
+    expect(buildGuidesRailSections(rawGuides, docPath, 'next')).toEqual([
+      {label: 'Get Started', href: '/docs/register-with-zilliz-cloud'},
+      {label: 'Vector Database', href: '/docs/vdb-search'},
+      {label: 'Landing Only', href: '/docs/parent'},
+    ]);
   });
 });

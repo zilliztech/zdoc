@@ -297,12 +297,20 @@ test('Guides navigation snapshot changes table digest for section, link, and ref
     records => { records[1].fields.Parent = []; },
     records => { records[2].fields.Docs.link = 'https://example.com/b'; },
     records => { records[3].fields['Ref Target Doc'] = 'other-doc'; },
+    records => { records[0].fields.Chapter = 'Development'; },
   ]
   for (const mutate of mutations) {
     const records = structuredClone(baseRecords)
     mutate(records)
     assert.notEqual(create(records).table_digests.tbl, initial.table_digests.tbl)
   }
+
+  // Unchaptered rows omit `chapter` so existing table digests stay unchanged.
+  assert.equal('chapter' in initial.navigation_records[0], false)
+  const chaptered = structuredClone(baseRecords)
+  chaptered[0].fields.Chapter = 'Development'
+  const chapteredSnapshot = create(chaptered)
+  assert.equal(chapteredSnapshot.navigation_records.find(record => record.record_id === 'section').chapter, 'Development')
 })
 
 test('SDK snapshots remain schema v2 without Guides navigation records', () => {

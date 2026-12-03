@@ -85,6 +85,47 @@ export function isRetiredChannelSidebarItem(item: PropSidebarItem): boolean {
  * three levels down), and the ancestors of that leaf keep the same direct child
  * count. Returning the rebuilt children only when the subtree actually changed
  * keeps unfiltered categories reference-identical for React. */
+function isChapterHatSidebarItem(item: PropSidebarItem): boolean {
+  return item.type === 'html' && (item as {className?: unknown}).className === 'sidebar-chapter-hat';
+}
+
+/** Chapter hats are non-interactive HTML leaves preceding a group of siblings.
+ * When channel filtering removes every sibling under a hat, drop the orphaned
+ * hat too so an all-NEXT product table collapses to zero items on CURRENT
+ * (and mirror for RETIRE-IN-NEXT on NEXT). */
+function stripEmptyChapterHats(items: PropSidebarItem[]): {items: PropSidebarItem[]; changed: boolean} {
+  let hasHat = false;
+  for (const item of items) {
+    if (isChapterHatSidebarItem(item)) {
+      hasHat = true;
+      break;
+    }
+  }
+  if (!hasHat) return {items, changed: false};
+
+  const kept: PropSidebarItem[] = [];
+  let changed = false;
+  for (let i = 0; i < items.length; i += 1) {
+    const item = items[i];
+    if (!isChapterHatSidebarItem(item)) {
+      kept.push(item);
+      continue;
+    }
+    let hasContent = false;
+    for (let j = i + 1; j < items.length; j += 1) {
+      if (isChapterHatSidebarItem(items[j])) break;
+      hasContent = true;
+      break;
+    }
+    if (hasContent) {
+      kept.push(item);
+    } else {
+      changed = true;
+    }
+  }
+  return {items: changed ? kept : items, changed};
+}
+
 function filterChannelBlockedItems(
   items: readonly PropSidebarItem[],
   isBlocked: (item: PropSidebarItem) => boolean,
@@ -116,7 +157,8 @@ function filterChannelBlockedItems(
     }
     filtered.push(item);
   }
-  return {items: filtered, changed};
+  const stripped = stripEmptyChapterHats(filtered);
+  return {items: stripped.items, changed: changed || stripped.changed};
 }
 
 export function filterNextChannelSidebarItems(items: readonly PropSidebarItem[]): PropSidebarItem[] {

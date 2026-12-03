@@ -83,6 +83,16 @@ function guidesRecordRefTarget(record) {
   return plain(value)
 }
 
+function guidesRecordChapter(record) {
+  const value = plain(
+    record?.base_chapter
+      ?? record?.chapter
+      ?? fields(record).Chapter
+      ?? fields(record).chapter,
+  )?.trim()
+  return value || null
+}
+
 module.exports = {
   guidesPlacementType,
   guidesRecordCreatesNavigation,
@@ -91,5 +101,6 @@ module.exports = {
   guidesRecordPublishTargets,
   guidesRecordChannel,
   guidesRecordRefTarget,
+  guidesRecordChapter,
   isFeishuDocumentLink,
 }
