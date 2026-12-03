@@ -1574,7 +1574,7 @@ async function testPlainWriterSidebarSkipsSharedManualResolution() {
 }
 
 function writeChapterHatSidebarFixture(dir) {
-  const leafSource = (title, slug, token) => ({
+  const leafSource = (title, slug, token, extra = {}) => ({
     title,
     name: title,
     slug,
@@ -1590,36 +1590,68 @@ function writeChapterHatSidebarFixture(dir) {
         { block_id: `text-${token}`, block_type: 2, text: { elements: [{ text_run: { content: 'body' } }] } },
       ],
     },
+    ...extra,
   });
-  // table-level sources shaped like the scraper's virtual table nodes
-  const tableSource = (title, token, childTitle, childSlug, childToken) => ({
+  const tableSource = (title, slug, token, children) => ({
     title,
     name: title,
-    slug: title.toLowerCase(),
+    slug,
     node_token: token,
     origin_node_token: token,
     base_table_id: token.replace(/^base:/, ''),
     base_nav_virtual: true,
-    has_child: true,
-    children: [{ title: childTitle, slug: childSlug, node_token: childToken, has_child: false }],
+    base_placement_type: 'section',
+    has_child: children.length > 0,
+    children,
   });
   fs.writeFileSync(path.join(dir, 'root.json'), JSON.stringify({
     title: 'Root', slug: 'root', node_token: 'root', has_child: true,
     children: [
+      { title: 'Get Started', slug: 'get-started', node_token: 'base:tblstart', has_child: true },
       { title: 'Development', slug: 'development', node_token: 'base:tbldev', has_child: true },
       { title: 'Management', slug: 'management', node_token: 'base:tblmgmt', has_child: true },
-      { title: 'Get Started', slug: 'get-started', node_token: 'base:tblstart', has_child: true },
+      { title: 'Vector Database', slug: 'vector-database', node_token: 'base:tblvdb', has_child: true },
     ],
   }, null, 2));
-  fs.writeFileSync(path.join(dir, 'base_tbldev.json'), JSON.stringify(tableSource('Development', 'base:tbldev', 'Search & Query', 'search-and-query', 'dev-doc'), null, 2));
-  fs.writeFileSync(path.join(dir, 'base_tblmgmt.json'), JSON.stringify(tableSource('Management', 'base:tblmgmt', 'Organizations', 'organizations', 'mgmt-doc'), null, 2));
-  fs.writeFileSync(path.join(dir, 'base_tblstart.json'), JSON.stringify(tableSource('Get Started', 'base:tblstart', 'Quickstart', 'quickstart', 'start-doc'), null, 2));
+  fs.writeFileSync(path.join(dir, 'base_tblstart.json'), JSON.stringify(tableSource('Get Started', 'get-started', 'base:tblstart', [
+    { title: 'Quickstart', slug: 'quickstart', node_token: 'start-doc', has_child: false },
+  ]), null, 2));
+  fs.writeFileSync(path.join(dir, 'base_tbldev.json'), JSON.stringify(tableSource('Development', 'development', 'base:tbldev', [
+    { title: 'Search & Query', slug: 'search-and-query', node_token: 'dev-doc', has_child: false },
+  ]), null, 2));
+  fs.writeFileSync(path.join(dir, 'base_tblmgmt.json'), JSON.stringify(tableSource('Management', 'management', 'base:tblmgmt', [
+    { title: 'Organizations', slug: 'organizations', node_token: 'mgmt-doc', has_child: false },
+  ]), null, 2));
+  fs.writeFileSync(path.join(dir, 'base_tblvdb.json'), JSON.stringify(tableSource('Vector Database', 'vector-database', 'base:tblvdb', [
+    { title: 'Overview', slug: 'overview', node_token: 'vdb-overview', has_child: false },
+    { title: 'Search & Query', slug: 'search-and-query', node_token: 'vdb-search', has_child: false },
+    { title: 'Clusters', slug: 'clusters', node_token: 'vdb-clusters', has_child: true },
+    { title: 'Index', slug: 'index', node_token: 'vdb-index', has_child: false },
+  ]), null, 2));
+  fs.writeFileSync(path.join(dir, 'start-doc.json'), JSON.stringify(leafSource('Quickstart', 'quickstart', 'start-doc'), null, 2));
   fs.writeFileSync(path.join(dir, 'dev-doc.json'), JSON.stringify(leafSource('Search & Query', 'search-and-query', 'dev-doc'), null, 2));
   fs.writeFileSync(path.join(dir, 'mgmt-doc.json'), JSON.stringify(leafSource('Organizations', 'organizations', 'mgmt-doc'), null, 2));
-  fs.writeFileSync(path.join(dir, 'start-doc.json'), JSON.stringify(leafSource('Quickstart', 'quickstart', 'start-doc'), null, 2));
+  fs.writeFileSync(path.join(dir, 'vdb-overview.json'), JSON.stringify(leafSource('Overview', 'overview', 'vdb-overview'), null, 2));
+  fs.writeFileSync(path.join(dir, 'vdb-search.json'), JSON.stringify(leafSource('Search & Query', 'search-and-query', 'vdb-search', { base_chapter: 'Development' }), null, 2));
+  fs.writeFileSync(path.join(dir, 'vdb-clusters.json'), JSON.stringify({
+    title: 'Clusters',
+    name: 'Clusters',
+    slug: 'clusters',
+    node_token: 'vdb-clusters',
+    origin_node_token: 'vdb-clusters',
+    base_record_id: 'rec-vdb-clusters',
+    base_placement_type: 'section',
+    base_targets: ['Zilliz.SaaS'],
+    base_chapter: 'Management & Ops',
+    has_child: true,
+    children: [{ title: 'Dedicated', slug: 'dedicated', node_token: 'vdb-dedicated', has_child: false }],
+  }, null, 2));
+  // Non-root rows carrying Chapter must NOT emit chapter hats inside subcategories.
+  fs.writeFileSync(path.join(dir, 'vdb-dedicated.json'), JSON.stringify(leafSource('Dedicated', 'dedicated', 'vdb-dedicated', { base_chapter: 'Ignored Nested' }), null, 2));
+  fs.writeFileSync(path.join(dir, 'vdb-index.json'), JSON.stringify(leafSource('Index', 'index', 'vdb-index', { base_chapter: 'Development' }), null, 2));
 }
 
-async function testSidebarHtmlTablesRenderHeadingsWhileOthersStayCategories() {
+async function testChapterHatsRenderInsideTableSecondarySidebarOnlyWhenChapterIsSet() {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-doc-writer-chapter-hat-'));
   const writer = new LarkDocWriter('root', 'base:*', 'default', tempDir, path.join(tempDir, 'images'), 'zilliz.saas', true, false);
   try {
@@ -1627,31 +1659,61 @@ async function testSidebarHtmlTablesRenderHeadingsWhileOthersStayCategories() {
     const items = await writer.generate_sidebar('docs/tutorials', 'docs');
     assert.deepEqual(items, [
       {
-        type: 'html',
-        value: '<span class="sidebar-chapter-hat">Development</span>',
-        defaultStyle: false,
-        className: 'sidebar-chapter-hat',
-      },
-      // doc ids KEEP the table-slug path segment — only the render shape changes
-      { type: 'doc', id: 'tutorials/development/search-and-query', label: 'Search & Query', key: 'doc:tutorials/development/search-and-query' },
-      {
-        type: 'html',
-        value: '<span class="sidebar-chapter-hat">Management</span>',
-        defaultStyle: false,
-        className: 'sidebar-chapter-hat',
-      },
-      { type: 'doc', id: 'tutorials/management/organizations', label: 'Organizations', key: 'doc:tutorials/management/organizations' },
-      // non-chapter tables keep the collapsible-category rendering
-      {
         type: 'category',
         label: 'Get Started',
         key: 'category:tutorials/get-started',
-        link: {
-          type: 'doc',
-          id: 'tutorials/get-started/get-started',
-        },
         items: [
           { type: 'doc', id: 'tutorials/get-started/quickstart', label: 'Quickstart', key: 'doc:tutorials/get-started/quickstart' },
+        ],
+      },
+      // Legacy Development and Management tables stay Level-1 categories with zero hats when Chapter is empty
+      {
+        type: 'category',
+        label: 'Development',
+        key: 'category:tutorials/development',
+        items: [
+          { type: 'doc', id: 'tutorials/development/search-and-query', label: 'Search & Query', key: 'doc:tutorials/development/search-and-query' },
+        ],
+      },
+      {
+        type: 'category',
+        label: 'Management',
+        key: 'category:tutorials/management',
+        items: [
+          { type: 'doc', id: 'tutorials/management/organizations', label: 'Organizations', key: 'doc:tutorials/management/organizations' },
+        ],
+      },
+      // Product table with Bitable Chapter values renders Level-2 HTML hats inside its secondary sidebar
+      {
+        type: 'category',
+        label: 'Vector Database',
+        key: 'category:tutorials/vector-database',
+        items: [
+          // Unchaptered root rows stay unhatted at the top
+          { type: 'doc', id: 'tutorials/vector-database/overview', label: 'Overview', key: 'doc:tutorials/vector-database/overview' },
+          {
+            type: 'html',
+            value: '<span class="sidebar-chapter-hat">Development</span>',
+            defaultStyle: false,
+            className: 'sidebar-chapter-hat',
+          },
+          // Doc ids keep the table-slug path segment without any chapter prefix
+          { type: 'doc', id: 'tutorials/vector-database/search-and-query', label: 'Search & Query', key: 'doc:tutorials/vector-database/search-and-query' },
+          { type: 'doc', id: 'tutorials/vector-database/index', label: 'Index', key: 'doc:tutorials/vector-database/index' },
+          {
+            type: 'html',
+            value: '<span class="sidebar-chapter-hat">Management &amp; Ops</span>',
+            defaultStyle: false,
+            className: 'sidebar-chapter-hat',
+          },
+          {
+            type: 'category',
+            label: 'Clusters',
+            key: 'category:tutorials/vector-database/clusters',
+            items: [
+              { type: 'doc', id: 'tutorials/vector-database/clusters/dedicated', label: 'Dedicated', key: 'doc:tutorials/vector-database/clusters/dedicated' },
+            ],
+          },
         ],
       },
     ]);
@@ -1661,22 +1723,24 @@ async function testSidebarHtmlTablesRenderHeadingsWhileOthersStayCategories() {
   }
 }
 
-async function testSidebarHtmlTableSkippedWhenEveryChildIsGatedOut() {
+async function testChapterHatSkippedWhenEveryRowInChapterIsGatedOut() {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-doc-writer-chapter-hat-'));
   const writer = new LarkDocWriter('root', 'base:*', 'default', tempDir, path.join(tempDir, 'images'), 'zilliz.saas', true, false);
   try {
     writeChapterHatSidebarFixture(tempDir);
-    // gate the only Development child out: the heading must not render either
-    const dev = JSON.parse(fs.readFileSync(path.join(tempDir, 'dev-doc.json'), 'utf8'));
-    dev.base_status = 'Deprecated';
-    fs.writeFileSync(path.join(tempDir, 'dev-doc.json'), JSON.stringify(dev, null, 2));
+    // Gate out every Development row in Vector Database; Management & Ops still emits its single hat.
+    for (const file of ['vdb-search.json', 'vdb-index.json']) {
+      const doc = JSON.parse(fs.readFileSync(path.join(tempDir, file), 'utf8'));
+      doc.base_status = 'Deprecated';
+      fs.writeFileSync(path.join(tempDir, file), JSON.stringify(doc, null, 2));
+    }
     const items = await writer.generate_sidebar('docs/tutorials', 'docs');
-    assert.deepEqual(items.map(item => item.type === 'html' ? item.value : item.label), [
-      '<span class="sidebar-chapter-hat">Management</span>',
-      'Organizations',
-      'Get Started',
+    const vdb = items.find(item => item.key === 'category:tutorials/vector-database');
+    assert.deepEqual(vdb.items.map(item => item.type === 'html' ? item.value : item.label), [
+      'Overview',
+      '<span class="sidebar-chapter-hat">Management &amp; Ops</span>',
+      'Clusters',
     ]);
-    assert.equal(items.filter(item => item.type === 'html').length, 1);
   } finally {
     writer.destroy();
     fs.rmSync(tempDir, { recursive: true, force: true });
@@ -1685,8 +1749,8 @@ async function testSidebarHtmlTableSkippedWhenEveryChildIsGatedOut() {
 
 async function run() {
   await testPlainWriterSidebarSkipsSharedManualResolution();
-  await testSidebarHtmlTablesRenderHeadingsWhileOthersStayCategories();
-  await testSidebarHtmlTableSkippedWhenEveryChildIsGatedOut();
+  await testChapterHatsRenderInsideTableSecondarySidebarOnlyWhenChapterIsSet();
+  await testChapterHatSkippedWhenEveryRowInChapterIsGatedOut();
   testExampleHttpUrlsPreservesRawExampleUrls();
   testExampleHttpUrlsSkipsInlineCodeSpans();
   testExampleHttpUrlsSkipsFencedCodeBlocks();

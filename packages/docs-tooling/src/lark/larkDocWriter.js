@@ -39,13 +39,9 @@ const {
     guidesRecordPublishTargets,
     guidesRecordChannel,
     guidesCanonicalIsPublishable,
+    guidesRecordChapter,
 } = require('./guidesBaseRecordSemantics')
 const { guidesTableSlug } = require('./guidesTableSlugs')
-
-// Guides tables rendered as plain HTML chapter headings in the sidebar
-// (Development / Management and their zh twins) instead of collapsible
-// categories. Every other guides table keeps the category rendering.
-const SIDEBAR_HTML_TABLES = new Set(['Development', 'Management', '开发指南', '运维指南'])
 
 // Sidebar entries and front matter carry the Base Release Channel verbatim
 // whenever it deviates from CURRENT; NEXT hides the entry on CURRENT
@@ -221,7 +217,15 @@ class larkDocWriter {
         if (!node.has_child) return []
 
         const children = (node.children || []).filter(c => c.obj_type !== 'bitable' && c != null)
+        const isTableNode = /^base:tbl[^:]+$/.test(token || '')
         const items = []
+        const tableEntries = []
+        const pushItem = (item, chapterSource = null) => {
+            items.push(item)
+            if (isTableNode) {
+                tableEntries.push({ item, chapter: guidesRecordChapter(chapterSource) })
+            }
+        }
         const seenChildTokens = new Map()
 
         for (let i = 0; i < children.length; i++) {
@@ -240,26 +244,6 @@ class larkDocWriter {
             if (/^base:tbl[^:]+$/.test(tableToken || '')) {
                 const site = node_path.basename(this.docSourceDir) === 'guides-zh-CN' ? 'zh-CN' : 'en'
                 child = { ...child, slug: guidesTableSlug(site, childSource?.title || child.title) }
-                // The Development / Management tables render as plain HTML chapter
-                // headings (NOT Docusaurus categories): html items are leaves, so
-                // their entries render flattened beneath the heading while doc ids
-                // keep the table-slug path segment unchanged. Other tables keep the
-                // regular collapsible-category rendering.
-                const tableTitle = childSource?.title || child.title || ''
-                if (SIDEBAR_HTML_TABLES.has(tableTitle)) {
-                    const childItems = child.has_child
-                        ? await this.__sidebar_items(`${currentPath}/${child.slug}`, contentRoot, child.node_token)
-                        : []
-                    if (childItems.length === 0) continue
-                    items.push({
-                        type: 'html',
-                        value: `<span class="sidebar-chapter-hat">${this.__escapeJsxAttribute(tableTitle)}</span>`,
-                        defaultStyle: false,
-                        className: 'sidebar-chapter-hat',
-                    })
-                    items.push(...childItems)
-                    continue
-                }
             }
 
             if (childSource?.base_placement_type === 'section') {
@@ -283,7 +267,7 @@ class larkDocWriter {
                             .replace(new RegExp(`^${contentRoot}/`), ''),
                     }
                 }
-                items.push(item)
+                pushItem(item, childSource)
                 continue
             }
 
@@ -291,12 +275,12 @@ class larkDocWriter {
                 const meta = await this.__is_to_publish(child.title, child.slug, child.node_token)
                 if (!meta.publish) continue
                 const faqPath = node_path.join(currentPath, child.slug)
-                items.push({
+                pushItem({
                     type: 'category',
                     label: meta.labels || child.title,
                     key: this.__sidebar_key('category', currentPath, contentRoot, child.slug, child.title),
                     items: this.__faq_sidebar_items(faqPath, contentRoot),
-                })
+                }, childSource || child)
                 continue
             }
 
@@ -308,12 +292,12 @@ class larkDocWriter {
                     console.warn(`[sidebar] Cannot resolve link target for "${child.title}" (${childSource.node_token})`)
                     continue
                 }
-                items.push({
+                pushItem({
                     type: 'link',
                     href,
                     label: meta.labels || child.title,
                     key: this.__sidebar_key('link', currentPath, contentRoot, child.slug, child.title),
-                })
+                }, childSource)
                 continue
             }
 
@@ -339,7 +323,7 @@ class larkDocWriter {
                     console.warn(`[sidebar] Cannot resolve ref target for "${child.title}" (${childSource.node_token})`)
                     continue
                 }
-                items.push({
+                pushItem({
                     type: 'link',
                     href,
                     label: meta.labels || child.title,
@@ -352,7 +336,7 @@ class larkDocWriter {
                     ...channel_sidebar_props(!fallback && ['next', 'retire-in-next'].includes(meta.channel)
                         ? meta.channel
                         : targetMeta.channel),
-                })
+                }, childSource)
                 continue
             }
 
@@ -373,39 +357,73 @@ class larkDocWriter {
                     const docId = node_path.join(currentPath, slug, slug)
                         .replace(/\\/g, '/')
                         .replace(new RegExp(`^${contentRoot}/`), '')
-                    items.push({
+                    pushItem({
                         type: 'category',
                         label,
                         key: this.__sidebar_key('category', currentPath, contentRoot, slug, label),
                         link: { type: 'doc', id: docId },
                         items: childItems,
                         ...channel_sidebar_props(meta.channel),
-                    })
+                    }, childSource || child)
                 } else if (childItems.length > 0) {
-                    items.push({
+                    pushItem({
                         type: 'category',
                         label,
                         key: this.__sidebar_key('category', currentPath, contentRoot, slug, label),
                         items: childItems,
-                    })
+                    }, childSource || child)
                 }
             } else if (child.slug !== 'faqs' && meta.publish) {
-                let childSource = null
-                try { childSource = this.__fetch_doc_source('node_token', child.node_token, child.slug) } catch (e) {
+                let leafSource = null
+                try { leafSource = this.__fetch_doc_source('node_token', child.node_token, child.slug) } catch (e) {
                     if (this.sourceIndex) throw e
                 }
-                if (childSource && !this.__has_renderable_page(childSource)) continue
+                if (leafSource && !this.__has_renderable_page(leafSource)) continue
                 const docId = node_path.join(currentPath, slug)
                     .replace(/\\/g, '/')
                     .replace(new RegExp(`^${contentRoot}/`), '')
-                items.push({
+                pushItem({
                     type: 'doc',
                     id: docId,
                     label,
                     key: this.__sidebar_key('doc', currentPath, contentRoot, slug, label),
                     ...channel_sidebar_props(meta.channel),
-                })
+                }, leafSource || childSource || child)
             }
+        }
+
+        // Inside a Base table's secondary sidebar, root rows carrying a Bitable
+        // Chapter value are grouped under plain HTML chapter headings in
+        // first-appearance order while doc ids keep their table-slug paths.
+        // Because flat HTML hats have no closing delimiter, unchaptered root
+        // rows precede the first hat so they never visually fall under a
+        // chapter. Tables whose rows have no Chapter value stay flat with zero hats.
+        if (isTableNode && tableEntries.some(entry => entry.chapter)) {
+            const unchaptered = []
+            const chapterOrder = []
+            const byChapter = new Map()
+            for (const { item, chapter } of tableEntries) {
+                if (!chapter) {
+                    unchaptered.push(item)
+                    continue
+                }
+                if (!byChapter.has(chapter)) {
+                    chapterOrder.push(chapter)
+                    byChapter.set(chapter, [])
+                }
+                byChapter.get(chapter).push(item)
+            }
+            const grouped = [...unchaptered]
+            for (const chapter of chapterOrder) {
+                grouped.push({
+                    type: 'html',
+                    value: `<span class="sidebar-chapter-hat">${this.__escapeJsxAttribute(chapter)}</span>`,
+                    defaultStyle: false,
+                    className: 'sidebar-chapter-hat',
+                })
+                grouped.push(...byChapter.get(chapter))
+            }
+            return grouped
         }
 
         return items

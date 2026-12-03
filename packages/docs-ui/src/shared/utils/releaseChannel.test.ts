@@ -626,3 +626,74 @@ describe('filterRetiredChannelSidebarItems at nesting depth', () => {
     expect(filtered[1]).not.toBe(items[1]);
   });
 });
+
+describe('chapter hat pruning during channel filtering', () => {
+  const hat = (label: string): PropSidebarItem => ({
+    type: 'html',
+    value: `<span class="sidebar-chapter-hat">${label}</span>`,
+    defaultStyle: false,
+    className: 'sidebar-chapter-hat',
+  }) as unknown as PropSidebarItem;
+  const category = (label: string, items: PropSidebarItem[]): PropSidebarItem =>
+    ({type: 'category', label, items}) as unknown as PropSidebarItem;
+
+  it('drops orphaned chapter hats and collapses an all-NEXT product table on CURRENT', () => {
+    const items: PropSidebarItem[] = [
+      category('Get Started', [docItem('get-started/register')]),
+      category('Vector Database', [
+        hat('Development'),
+        category('Search & Query', [docItem('vdb/search', {customProps: {channel: 'next'}})]),
+        hat('Management'),
+        docItem('vdb/clusters', {customProps: {channel: 'next'}}),
+      ]),
+    ];
+
+    expect(filterNextChannelSidebarItems(items)).toEqual([
+      category('Get Started', [docItem('get-started/register')]),
+    ]);
+  });
+
+  it('prunes only the emptied chapter hat when another chapter survives on CURRENT', () => {
+    const devHat = hat('Development');
+    const items: PropSidebarItem[] = [
+      category('Vector Database', [
+        devHat,
+        docItem('vdb/search'),
+        hat('Management'),
+        docItem('vdb/clusters', {customProps: {channel: 'next'}}),
+      ]),
+    ];
+
+    expect(filterNextChannelSidebarItems(items)).toEqual([
+      category('Vector Database', [devHat, docItem('vdb/search')]),
+    ]);
+  });
+
+  it('mirrors chapter hat pruning for RETIRE-IN-NEXT on NEXT deployments', () => {
+    const items: PropSidebarItem[] = [
+      category('Live', [docItem('live/doc')]),
+      category('Legacy Table', [
+        hat('Development'),
+        docItem('legacy/dev', {customProps: {channel: 'retire-in-next'}}),
+        hat('Management'),
+        docItem('legacy/mgmt', {customProps: {channel: 'retire-in-next'}}),
+      ]),
+    ];
+
+    expect(filterRetiredChannelSidebarItems(items)).toEqual([
+      category('Live', [docItem('live/doc')]),
+    ]);
+  });
+
+  it('keeps an untouched chaptered table reference-identical for React', () => {
+    const vdb = category('Vector Database', [
+      hat('Development'),
+      docItem('vdb/search'),
+      hat('Management'),
+      docItem('vdb/clusters'),
+    ]);
+
+    const filtered = filterNextChannelSidebarItems([vdb]);
+    expect(filtered[0]).toBe(vdb);
+  });
+});

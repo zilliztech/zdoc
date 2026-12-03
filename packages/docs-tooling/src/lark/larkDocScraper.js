@@ -1,7 +1,7 @@
 const tokenFetcher = require('./larkTokenFetcher.js')
 const { fetchFeishuJsonWithRetry } = require('./feishuFetch.js')
 const { auditCanonicalLinks, canonicalRecordsFrom, contentLinkTarget, sourceOwnedRecordsFrom } = require('./canonicalLinkAuditor')
-const { guidesPlacementType, guidesCanonicalIsPublishable } = require('./guidesBaseRecordSemantics')
+const { guidesPlacementType, guidesCanonicalIsPublishable, guidesRecordChapter } = require('./guidesBaseRecordSemantics')
 const { guidesTableSlug } = require('./guidesTableSlugs')
 const {routeForRecord, sourceFieldsForRecord} = require('./sharedPageRouting')
 const { isRenderableCanonicalSource } = require('./sourceCompleteness')
@@ -988,6 +988,7 @@ class larkDocScraper {
         source.base_beta = record.fields.Beta || record.fields.beta || null
         source.base_channel = record.fields['Release Channel'] || record.fields['release channel'] || null
         source.base_ref_target_doc = record.fields['Ref Target Doc'] || null
+        source.base_chapter = guidesRecordChapter(record)
         return source
     }
 

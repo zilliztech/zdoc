@@ -9,6 +9,10 @@ import {
   type DocsSite,
   type ReferenceNavigationTarget,
 } from '../../../shared/navigation/manualReferenceNavigation';
+import {
+  filterNextChannelSidebarItems,
+  filterRetiredChannelSidebarItems,
+} from '../../../shared/utils/releaseChannel';
 
 export type ManualReferenceOrigin = {
   backHref: string;
@@ -142,4 +146,37 @@ export function writeManualReferenceOrigin(origin: ManualReferenceOrigin): void 
 export function clearManualReferenceOrigin(): void {
   if (typeof window === 'undefined') return;
   window.sessionStorage.removeItem(STORAGE_KEY);
+}
+
+export type RailSection = {label: string; href: string | undefined};
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function resolveFirstRailHref(item: any, docPath: Record<string, string>): string | undefined {
+  if (!item) return undefined;
+  if (item.type === 'link' && item.href) return item.href;
+  if (item.type === 'doc' && item.id) return docPath[item.id];
+  if (item.type === 'category') {
+    if (item.href) return item.href;
+    if (item.link?.type === 'doc' && item.link.id) return docPath[item.link.id];
+    for (const child of item.items ?? []) {
+      const h = resolveFirstRailHref(child, docPath);
+      if (h) return h;
+    }
+  }
+  return undefined;
+}
+
+export function buildGuidesRailSections(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  rawGuides: readonly any[],
+  docPath: Record<string, string>,
+  runtimeChannel: string,
+): RailSection[] {
+  const visible = runtimeChannel === 'next'
+    ? filterRetiredChannelSidebarItems(rawGuides as PropSidebarItem[])
+    : filterNextChannelSidebarItems(rawGuides as PropSidebarItem[]);
+  return visible
+    .filter((it): it is Extract<PropSidebarItem, {type: 'category' | 'link'}> =>
+      Boolean(it && (it.type === 'category' || it.type === 'link') && typeof it.label === 'string'))
+    .map(it => ({label: it.label, href: resolveFirstRailHref(it, docPath)}));
 }

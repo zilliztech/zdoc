@@ -19,6 +19,7 @@ const {
   guidesRecordPublishTargets,
   guidesRecordChannel,
   guidesRecordRefTarget,
+  guidesRecordChapter,
 } = require('./guidesBaseRecordSemantics')
 
 function hashText(text) {
@@ -231,6 +232,7 @@ function createGuidesNavigationState(records, {routingContext = null} = {}) {
     const sectionOwnsDocs = placementType !== 'section' || !!contentLinkTarget(link)
     const refTarget = guidesRecordRefTarget(record)
     const refLink = typeof refTarget === 'string' ? refTarget : null
+    const chapter = guidesRecordChapter(record)
     return {
       record_id: record.record_id,
       table_id: record.base_table_id,
@@ -248,6 +250,7 @@ function createGuidesNavigationState(records, {routingContext = null} = {}) {
       ref_target: refTarget || null,
       ref_target_token: refTargetToken(refLink),
       ref_target_anchor: refTargetAnchor(refLink),
+      ...(chapter ? { chapter } : {}),
       ...(placementType === 'canonical' ? sourceFieldsForRecord(record, routingContext) : {}),
     }
   }).filter(record => record.record_id && record.table_id && record.placement_type)
