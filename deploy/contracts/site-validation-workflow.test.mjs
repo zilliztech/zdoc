@@ -81,6 +81,98 @@ test('site validation never triggers pull_request runs for dev sync-bot PRs', as
   assert.deepEqual(parsed.on.push.branches, ['dev', 'master']);
 });
 
+test('site validation resolves HEAD^1 as comparison base for pull_request synthetic merges', async () => {
+  const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
+  const parsed = yaml.load(workflow);
+  const comparisonStep = parsed.jobs.classify.steps.find(step => step.id === 'comparison');
+  assert.ok(comparisonStep, 'classify job must define comparison step');
+
+  const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'site-validation-comparison-'));
+  try {
+    const git = (...args) => execFileSync('git', args, {cwd: tmpDir, encoding: 'utf8'}).trim();
+    git('init', '-q');
+    git('config', 'user.email', 'test@example.invalid');
+    git('config', 'user.name', 'Test');
+
+    writeFileSync(path.join(tmpDir, 'README.md'), 'initial\n');
+    git('add', 'README.md');
+    git('commit', '-q', '-m', 'old master');
+    const oldMasterSha = git('rev-parse', 'HEAD');
+
+    // PR branch branched from oldMasterSha and only touches README.md.
+    git('checkout', '-q', '-b', 'pr-branch');
+    writeFileSync(path.join(tmpDir, 'README.md'), 'pr docs change\n');
+    git('add', 'README.md');
+    git('commit', '-q', '-m', 'pr docs change');
+    const prHeadSha = git('rev-parse', 'HEAD');
+
+    // Meanwhile master advanced with a shared-docs change.
+    git('checkout', '-q', '-');
+    mkdirSync(path.join(tmpDir, 'packages/docs-tooling/src/shared-docs'), {recursive: true});
+    writeFileSync(path.join(tmpDir, 'packages/docs-tooling/src/shared-docs/marker.ts'), 'export const x = 1;\n');
+    git('add', 'packages/docs-tooling/src/shared-docs/marker.ts');
+    git('commit', '-q', '-m', 'master shared-docs change');
+    const newMasterSha = git('rev-parse', 'HEAD');
+
+    // Synthetic GitHub PR merge commit: HEAD^1 = newMasterSha, HEAD^2 = prHeadSha.
+    git('merge', '--no-ff', '-q', '-m', 'Merge pr-branch into master', 'pr-branch');
+    const mergeSha = git('rev-parse', 'HEAD');
+
+    const runComparison = envOverrides => {
+      const outputFile = path.join(tmpDir, 'github-output');
+      writeFileSync(outputFile, '');
+      execFileSync('bash', ['-e', '-c', comparisonStep.run], {
+        cwd: tmpDir,
+        env: {
+          ...process.env,
+          GITHUB_OUTPUT: outputFile,
+          GITHUB_EVENT_NAME: '',
+          BASE_SHA: '',
+          PR_HEAD_SHA: '',
+          ...envOverrides,
+        },
+      });
+      return readFileSync(outputFile, 'utf8').trim();
+    };
+
+    // Synthetic merge commit resolves HEAD^1 (newMasterSha), not stale oldMasterSha.
+    assert.equal(
+      runComparison({
+        GITHUB_EVENT_NAME: 'pull_request',
+        BASE_SHA: oldMasterSha,
+        PR_HEAD_SHA: prHeadSha,
+      }),
+      `base_sha=${newMasterSha}`,
+    );
+
+    // Diffing newMasterSha..mergeSha yields only README.md (not master's shared-docs change).
+    const changed = git('diff', '--name-only', newMasterSha, mergeSha).split('\n').filter(Boolean);
+    assert.deepEqual(changed, ['README.md']);
+
+    // Fail-closed: if HEAD^2 does not match PR_HEAD_SHA, keep the declared BASE_SHA.
+    assert.equal(
+      runComparison({
+        GITHUB_EVENT_NAME: 'pull_request',
+        BASE_SHA: oldMasterSha,
+        PR_HEAD_SHA: '1'.repeat(40),
+      }),
+      `base_sha=${oldMasterSha}`,
+    );
+
+    // Non-PR events keep the declared BASE_SHA unchanged.
+    assert.equal(
+      runComparison({
+        GITHUB_EVENT_NAME: 'workflow_dispatch',
+        BASE_SHA: oldMasterSha,
+        PR_HEAD_SHA: '',
+      }),
+      `base_sha=${oldMasterSha}`,
+    );
+  } finally {
+    rmSync(tmpDir, {recursive: true, force: true});
+  }
+});
+
 test('site validation skips dev-owned site builds for master-rooted dispatched and stacked PRs', async () => {
   const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
   const parsed = yaml.load(workflow);
@@ -91,7 +183,7 @@ test('site validation skips dev-owned site builds for master-rooted dispatched a
   const scopeStep = steps[scopeIndex];
   assert.equal(
     scopeStep.env.BASE_SHA,
-    '${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}',
+    '${{ steps.comparison.outputs.base_sha || inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}',
   );
   assert.equal(scopeStep.env.INPUT_BASE_SHA, '${{ inputs.base_sha }}');
   assert.equal(scopeStep.env.DISPATCH_SITE, '${{ inputs.site }}');
@@ -191,7 +283,7 @@ test('site validation runs isolated named builds and a stable aggregate gate', a
   assert.match(workflow, /test -s build\/en\/ja-JP\/docs\/home\.html/);
   assert.match(workflow, /^  build_zh_cn:$/m);
   assert.match(workflow, /if: needs\.classify\.outputs\.build_zh_cn == 'true' && needs\.classify\.outputs\.skip_content != 'true'/);
-  for (const job of ['build_zh_cn', 'reference_coverage']) {
+  for (const job of ['build_zh_cn']) {
     const block = jobBlock(workflow, job);
     assert.match(block, /uses: actions\/checkout@v5\n\s+with:\n(?:\s+ref:.*\n)?\s+fetch-depth: 0/);
     assert.doesNotMatch(block, /Fetch immutable Reference source commit|git fetch --no-tags --depth=1/);
@@ -203,8 +295,16 @@ test('site validation runs isolated named builds and a stable aggregate gate', a
   assert.match(workflow, /toolsSidebarReachable/);
   assert.match(workflow, /docs-agents/);
   assert.match(workflow, /^  reference_coverage:$/m);
-  assert.match(jobBlock(workflow, 'reference_coverage'), /pnpm docs-tooling validate-reference --site zh-CN/);
-  assert.match(workflow, /if: needs\.classify\.outputs\.reference_coverage == 'true' && needs\.classify\.outputs\.skip_content != 'true'/);
+  assert.match(workflow, /if: \$\{\{ always\(\) && needs\.classify\.outputs\.reference_coverage == 'true' && needs\.classify\.outputs\.skip_content != 'true' \}\}/);
+  assert.match(jobBlock(workflow, 'reference_coverage'), /ZH_CN_RESULT: \$\{\{ needs\.build_zh_cn\.result \}\}/);
+  assert.match(jobBlock(workflow, 'reference_coverage'), /test "\$ZH_CN_RESULT" = success/);
+  assert.doesNotMatch(jobBlock(workflow, 'reference_coverage'), /actions\/checkout|pnpm install|pnpm docs-tooling validate-reference/);
+  const pathFilters = JSON.parse(await readFile(path.join(repositoryRoot, 'deploy/contracts/path-filters.json'), 'utf8'));
+  for (const [ruleId, rule] of Object.entries(pathFilters.rules)) {
+    if (rule.checks.includes('zh-reference-translation-coverage')) {
+      assert.ok(rule.checks.includes('build:zh-CN'), `rule ${ruleId} selects reference coverage without build:zh-CN`);
+    }
+  }
   assert.match(workflow, /^  tools_coverage:$/m);
   assert.match(workflow, /if: \$\{\{ always\(\) && needs\.classify\.outputs\.tools_coverage == 'true' && needs\.classify\.outputs\.skip_content != 'true' \}\}/);
   assert.match(jobBlock(workflow, 'tools_coverage'), /ZH_CN_RESULT: \$\{\{ needs\.build_zh_cn\.result \}\}/);
@@ -234,12 +334,61 @@ test('site validation runs isolated named builds and a stable aggregate gate', a
 
 test('the grouped shared-docs gate is path-gated and split into two parallel jobs', async () => {
   const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
-  // Manual dispatch: only site=all (the master-tooling sync promotion shape)
-  // runs the heavy gate; single-site dispatches stay content-scoped.
+  const parsed = yaml.load(workflow);
+  // Manual dispatch: single-site dispatches stay content-scoped; site=all
+  // derives shared_docs_tests from the exact base_sha diff when supplied and
+  // fails closed to true otherwise.
   const manual = jobBlock(workflow, 'classify');
   assert.match(manual, /en\) printf 'build_en=true\\nbuild_zh_cn=false\\nreference_coverage=false\\ntools_coverage=false\\nshared_docs_tests=false\\n'/);
   assert.match(manual, /zh-CN\) printf 'build_en=false\\nbuild_zh_cn=true\\nreference_coverage=true\\ntools_coverage=true\\nshared_docs_tests=false\\n'/);
-  assert.match(manual, /all\) printf 'build_en=true\\nbuild_zh_cn=true\\nreference_coverage=true\\ntools_coverage=true\\nshared_docs_tests=true\\n'/);
+  assert.match(manual, /shared_docs_tests="\$\{FILTER_SHARED_DOCS_TESTS:-true\}"/);
+
+  const manualStep = parsed.jobs.classify.steps.find(step => step.id === 'manual');
+  const runManual = (site, filterSharedDocs) => {
+    const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'site-validation-manual-'));
+    try {
+      const outputFile = path.join(tmpDir, 'github-output');
+      writeFileSync(outputFile, '');
+      execFileSync('bash', ['-e', '-c', manualStep.run], {
+        cwd: tmpDir,
+        env: {
+          ...process.env,
+          GITHUB_OUTPUT: outputFile,
+          SITE: site,
+          FILTER_SHARED_DOCS_TESTS: filterSharedDocs,
+        },
+      });
+      return Object.fromEntries(
+        readFileSync(outputFile, 'utf8')
+          .trim()
+          .split('\n')
+          .map(line => line.split('=')),
+      );
+    } finally {
+      rmSync(tmpDir, {recursive: true, force: true});
+    }
+  };
+  assert.deepEqual(runManual('all', ''), {
+    build_en: 'true',
+    build_zh_cn: 'true',
+    reference_coverage: 'true',
+    tools_coverage: 'true',
+    shared_docs_tests: 'true',
+  });
+  assert.deepEqual(runManual('all', 'false'), {
+    build_en: 'true',
+    build_zh_cn: 'true',
+    reference_coverage: 'true',
+    tools_coverage: 'true',
+    shared_docs_tests: 'false',
+  });
+  assert.deepEqual(runManual('all', 'true'), {
+    build_en: 'true',
+    build_zh_cn: 'true',
+    reference_coverage: 'true',
+    tools_coverage: 'true',
+    shared_docs_tests: 'true',
+  });
   for (const [job, phases, evidence] of [
     ['shared_docs_light', '--phases light', 'light'],
     ['shared_docs_isolated', '--phases transactions,local-runner,update-prepare', 'isolated'],
@@ -301,10 +450,12 @@ test('manual site publication selects locale builds and deploys only validated a
   assert.match(validation, /source_ref:[\s\S]*default: dev/);
   assert.match(validation, /group: site-validation-\$\{\{ github\.event\.pull_request\.number \|\| format\('\{0\}-\{1\}', github\.ref, inputs\.site \|\| 'auto'\) \}\}/);
   assert.match(validation, /source_sha: \$\{\{ steps\.source\.outputs\.source_sha \}\}/);
-  for (const job of ['build_en', 'build_zh_cn', 'reference_coverage', 'retirement', 'shared_docs_light', 'shared_docs_isolated']) {
+  for (const job of ['build_en', 'build_zh_cn', 'retirement', 'shared_docs_light', 'shared_docs_isolated']) {
     assert.match(jobBlock(validation, job), /ref: \$\{\{ needs\.classify\.outputs\.source_sha \}\}/);
   }
-  assert.doesNotMatch(jobBlock(validation, 'tools_coverage'), /actions\/checkout|ref: \$\{\{ needs\.classify\.outputs\.source_sha \}\}/);
+  for (const job of ['reference_coverage', 'tools_coverage']) {
+    assert.doesNotMatch(jobBlock(validation, job), /actions\/checkout|ref: \$\{\{ needs\.classify\.outputs\.source_sha \}\}/);
+  }
   assert.match(entry, /needs\.build_en\.result == 'success'[\s\S]*needs\.build_zh_cn\.result == 'success'/);
 });
 

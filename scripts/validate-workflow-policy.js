@@ -1126,14 +1126,15 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       if (classifierCheckout?.uses !== 'actions/checkout@v5' ||
           classifierCheckout?.with?.['fetch-depth'] !== 2 ||
           classifierCheckout?.with?.['sparse-checkout'] !== 'deploy/contracts' ||
-          String(comparisonFetch?.if || '').trim() !== "${{ github.event_name != 'workflow_dispatch' || inputs.site == 'auto' }}" ||
+          String(comparisonFetch?.if || '').trim() !== "${{ github.event_name != 'workflow_dispatch' || inputs.site == 'auto' || (inputs.site == 'all' && inputs.base_sha != '') }}" ||
           comparisonFetch?.env?.BASE_SHA !== '${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}' ||
-          !/\[\[ "\$BASE_SHA" =~ \^\[0-9a-f\]\{40\}\$ \]\]/.test(comparisonRun) ||
-          !/\[\[ ! "\$BASE_SHA" =~ \^0\{40\}\$ \]\][\s\S]*git cat-file -e "\$BASE_SHA\^\{commit\}"/.test(comparisonRun) ||
-          !/git fetch --no-tags --filter=blob:none --depth=1 origin -- "\$BASE_SHA"/.test(comparisonRun)) {
+          comparisonFetch?.env?.PR_HEAD_SHA !== '${{ github.event.pull_request.head.sha }}' ||
+          !/\[\[ "\$base_sha" =~ \^\[0-9a-f\]\{40\}\$ \]\]/.test(comparisonRun) ||
+          !/\[\[ ! "\$base_sha" =~ \^0\{40\}\$ \]\][\s\S]*git cat-file -e "\$base_sha\^\{commit\}"/.test(comparisonRun) ||
+          !/git fetch --no-tags --filter=blob:none --depth=1 origin -- "\$base_sha"/.test(comparisonRun)) {
         errors.push(`${file}: classifier must use a shallow sparse checkout and exact comparison-base fetch`)
       }
-      for (const jobName of ['build_en', 'build_zh_cn', 'reference_coverage']) {
+      for (const jobName of ['build_en', 'build_zh_cn']) {
         const steps = workflow.jobs?.[jobName]?.steps || []
         const checkout = steps.find(step => step?.uses === 'actions/checkout@v5')
         const sourceFetch = steps.find(step => step?.name === 'Fetch immutable Reference source commit')
@@ -1162,10 +1163,15 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       }
       const referenceCommand = 'pnpm docs-tooling validate-reference --site zh-CN'
       const zhBuildRuns = (workflow.jobs?.build_zh_cn?.steps || []).map(step => String(step?.run || '').trim())
-      const referenceRuns = (workflow.jobs?.reference_coverage?.steps || []).map(step => String(step?.run || '').trim())
+      const referenceJob = workflow.jobs?.reference_coverage
+      const referenceNeeds = Array.isArray(referenceJob?.needs) ? referenceJob.needs : []
+      const referenceRuns = (referenceJob?.steps || []).map(step => String(step?.run || '').trim()).join('\n')
       const referenceIndex = zhBuildRuns.indexOf(referenceCommand)
       const zhBuildIndex = zhBuildRuns.indexOf('pnpm build:zh-CN')
-      if (referenceIndex < 0 || zhBuildIndex < 0 || referenceIndex > zhBuildIndex || !referenceRuns.includes(referenceCommand)) {
+      if (referenceIndex < 0 || zhBuildIndex < 0 || referenceIndex > zhBuildIndex ||
+          !referenceNeeds.includes('build_zh_cn') ||
+          referenceJob?.env?.ZH_CN_RESULT !== '${{ needs.build_zh_cn.result }}' ||
+          !/test "\$ZH_CN_RESULT" = success/.test(referenceRuns)) {
         errors.push(`${file}: Chinese Reference validation must run before the Chinese build and in focused coverage`)
       }
       const englishReferenceCommand = 'pnpm docs-tooling validate-reference --site en'

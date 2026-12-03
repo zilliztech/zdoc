@@ -282,11 +282,13 @@ report bounded evidence gaps without freezing otherwise publishable active pages
 ### Shared Fetch publication
 
 `shared-fetch-publication` maps `lark/sharedPagePublication*`, `lark/sharedGroups*`, `scripts/docs-workflow/guides-shared-publication*`, and `scripts/collect-build-card-notes*` to the shared source and build-card-note focused tests, Fetch and shared-pages replay, typecheck, workflow policy/matrix, and diff checks. `scripts/docs-workflow/guides-shared-regeneration*` additionally selects
-`node --test scripts/docs-workflow/guides-shared-regeneration.test.js`. The existing
-`replay-shared-pages.test.js` entrypoint requires that suite, so the PR replay gate
-executes independent clean-generation mismatches, frozen target/image validation,
-page-local fallback and checkpoint proof/output tamper rejection without a new
-package script or workflow. Assembly fingerprints include both this helper and
+`node --test scripts/docs-workflow/guides-shared-regeneration.test.js`. Both
+`test:replay:shared-pages` and `test:replay` run `guides-shared-regeneration.test.js`
+alongside the split `replay-shared-pages*.test.js` suites in parallel child processes
+(`node --test --test-concurrency=4`), so the PR replay gate executes independent
+clean-generation mismatches, frozen target/image validation, page-local fallback and
+checkpoint proof/output tamper rejection without adding a new workflow. Assembly
+fingerprints include both this helper and
 `lark/sharedPageAliases.js`. The shared-pages replay exercises unrelated requested continuation through the actual CLI, authenticated artifacts and checkpoint publication, and retained fallback channels/order. Final receipts retain navigation content; effective fallback paths and append-only activation publish atomically with Guides output. Partial runs suppress cache generation.
 
 ### Shared-page publication replay
