@@ -205,7 +205,7 @@ test('sharedDocsGate preserves both site builds for publish-sites auto selection
   // classification did, or production deployment selection silently changes.
   const gate = filters.rules.sharedDocsGate;
   const representatives = {
-    'packages/docs-tooling/src/shared-docs/**': 'packages/docs-tooling/src/shared-docs/testing/updates/local-runner.test.ts',
+    'packages/docs-tooling/src/shared-docs/**': 'packages/docs-tooling/src/shared-docs/testing/updates/local-runner-plan-prepare.test.ts',
     'shared-docs/**': 'shared-docs/guides/example.md',
     'scripts/testing/**': 'scripts/testing/vitest-stop-reporter.mjs',
     '.github/workflows/shared-guides-update.yml': '.github/workflows/shared-guides-update.yml',

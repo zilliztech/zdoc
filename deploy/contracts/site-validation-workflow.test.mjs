@@ -7,9 +7,21 @@ import path from 'node:path';
 import test from 'node:test';
 import yaml from 'js-yaml';
 
-import {ISOLATED_SHARED_PHASE_NAMES} from '../../scripts/testing/run-vitest-groups.mjs';
+import {ISOLATED_SHARED_PHASE_NAMES, LIGHT_PHASE_NAMES} from '../../scripts/testing/run-vitest-groups.mjs';
 
 const repositoryRoot = path.resolve(import.meta.dirname, '../..');
+
+// Every parallel grouped-gate job with its hardcoded --phases selection and its
+// evidence-directory/artifact suffix. The completeness contract below pins the
+// union of these selections to the full supervisor partition.
+const GROUPED_GATE_JOBS = [
+  ['shared_docs_light_1', 'light-1'],
+  ['shared_docs_light_2', 'light-2'],
+  ['shared_docs_light_3', 'light-3'],
+  ['shared_docs_isolated_a', 'transactions,local-runner-plan-prepare'],
+  ['shared_docs_isolated_b', 'local-runner-recovery-history'],
+  ['shared_docs_isolated_c', 'local-runner-guides,local-runner-remote-bridge,update-prepare'],
+];
 
 function jobBlock(workflow, jobName) {
   const headers = [...workflow.matchAll(/^  ([a-zA-Z0-9_-]+):$/gm)];
@@ -333,7 +345,7 @@ test('site validation runs isolated named builds and a stable aggregate gate', a
   assert.doesNotMatch(workflow, /secrets\.|contents: write|git push/);
 });
 
-test('the grouped shared-docs gate is path-gated and split into two parallel jobs', async () => {
+test('the grouped shared-docs gate is path-gated and split into six parallel jobs', async () => {
   const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
   const parsed = yaml.load(workflow);
   // Manual dispatch: single-site dispatches stay content-scoped; site=all
@@ -461,49 +473,49 @@ test('the grouped shared-docs gate is path-gated and split into two parallel job
   } finally {
     rmSync(tmpDir, {recursive: true, force: true});
   }
-  for (const [job, phases, evidence] of [
-    ['shared_docs_light', '--phases light', 'light'],
-    ['shared_docs_isolated', '--phases transactions,local-runner,update-prepare', 'isolated'],
-  ]) {
+  for (const [job, phases] of GROUPED_GATE_JOBS) {
     const block = jobBlock(workflow, job);
     assert.match(workflow, new RegExp(`^  ${job}:$`, 'm'));
     assert.match(block, /if: needs\.classify\.outputs\.shared_docs_tests == 'true'/);
     assert.match(block, /node scripts\/testing\/run-vitest-groups\.mjs --scope shared-docs --phases .+/);
-    assert.match(block, new RegExp(`--phases ${phases.replace('--phases ', '').replace(/,/g, ',')}`));
+    assert.match(block, new RegExp(`--phases ${phases.replace(/,/g, ',')}`));
     assert.match(block, /node-version: '22'/);
     // The policy validator forbids job-level runner.temp env; the evidence parent
     // must stay a step-level env and the failure artifact name must be per-job.
-    assert.match(block, new RegExp(`ZDOC_TEST_TMP_PARENT: \\$\\{\\{ runner\\.temp \\}\}/zdoc-vitest-${evidence}`));
-    assert.match(block, new RegExp(`name: shared-docs-gate-evidence-${evidence}-`));
+    const evidenceKey = job.replace('shared_docs_', '').replace(/_/g, '-');
+    assert.match(block, new RegExp(`ZDOC_TEST_TMP_PARENT: \\$\\{\\{ runner\\.temp \\}\}/zdoc-vitest-${evidenceKey}`));
+    assert.match(block, new RegExp(`name: shared-docs-gate-evidence-${evidenceKey}-`));
     assert.match(block, /if: failure\(\)/);
     assert.doesNotMatch(block, /pnpm test:shared-docs/);
   }
-  // Both jobs feed the aggregate gate, and skipped (path-not-selected) is accepted.
+  // Every grouped-gate job feeds the aggregate gate, and skipped
+  // (path-not-selected) is accepted.
   const aggregate = jobBlock(workflow, 'site_validation');
-  assert.match(aggregate, /^      - shared_docs_light$/m);
-  assert.match(aggregate, /^      - shared_docs_isolated$/m);
-  assert.match(aggregate, /SHARED_DOCS_LIGHT_RESULT: \$\{\{ needs\.shared_docs_light\.result \}\}/);
-  assert.match(aggregate, /SHARED_DOCS_ISOLATED_RESULT: \$\{\{ needs\.shared_docs_isolated\.result \}\}/);
-  assert.match(aggregate, /for result in "\$OWNERSHIP_RESULT" "\$PRESERVED_RESULT" "\$EN_RESULT" "\$ZH_CN_RESULT" "\$REFERENCE_RESULT" "\$TOOLS_RESULT" "\$SHARED_DOCS_LIGHT_RESULT" "\$SHARED_DOCS_ISOLATED_RESULT"; do/);
-  // Retirement stays a hard success-only dependency; the new jobs must not
-  // appear in the strict success list.
-  assert.doesNotMatch(aggregate, /test "\$SHARED_DOCS_LIGHT_RESULT" = success/);
+  for (const [job] of GROUPED_GATE_JOBS) {
+    const resultEnv = `${job.toUpperCase()}_RESULT`;
+    assert.match(aggregate, new RegExp(`^      - ${job}$`, 'm'));
+    assert.match(aggregate, new RegExp(`${resultEnv}: \\$\\{\\{ needs\\.${job}\\.result \\}\\}`));
+    assert.match(aggregate, new RegExp(`"\\$${resultEnv}"`));
+    // Grouped-gate jobs stay in the success-or-skipped list, never the strict
+    // success-only list.
+    assert.doesNotMatch(aggregate, new RegExp(`test "\\$${resultEnv}" = success`));
+  }
 });
 
 test('the split shared-docs jobs cover the complete supervisor partition', async () => {
   const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
-  // The CI coverage surface is the union of the two jobs' hardcoded --phases
-  // lists. When the supervisor gains an isolated phase, that phase silently
-  // leaves the light partition and neither job would run it — both verdicts
-  // stay valid because unaccountedFiles is computed over the selection. This
-  // contract pins the union to the complete shared-docs partition so adding a
-  // phase forces the workflow (or an explicit contract update) in one change.
+  // The CI coverage surface is the union of the jobs' hardcoded --phases
+  // selections. When the supervisor gains a phase, that phase silently leaves
+  // the jobs' union and no job would run it — verdicts stay valid because
+  // unaccountedFiles is computed over the selection. This contract pins the
+  // union to the complete shared-docs partition so adding a phase forces the
+  // workflow (or an explicit contract update) in one change.
   const requested = [...workflow.matchAll(/--phases ([\w,-]+)/g)]
     .flatMap(match => match[1].split(','))
     .sort();
-  const complete = ['light', ...ISOLATED_SHARED_PHASE_NAMES].sort();
+  const complete = [...LIGHT_PHASE_NAMES, ...ISOLATED_SHARED_PHASE_NAMES].sort();
   assert.deepEqual(requested, complete,
-    'shared_docs_light + shared_docs_isolated must cover every shared-docs phase');
+    'grouped-gate jobs must cover every shared-docs phase');
 });
 
 test('manual site publication selects locale builds and deploys only validated artifacts', async () => {
@@ -522,7 +534,7 @@ test('manual site publication selects locale builds and deploys only validated a
   assert.match(validation, /source_ref:[\s\S]*default: dev/);
   assert.match(validation, /group: site-validation-\$\{\{ github\.event\.pull_request\.number \|\| format\('\{0\}-\{1\}', github\.ref, inputs\.site \|\| 'auto'\) \}\}/);
   assert.match(validation, /source_sha: \$\{\{ steps\.source\.outputs\.source_sha \}\}/);
-  for (const job of ['build_en', 'build_zh_cn', 'retirement', 'shared_docs_light', 'shared_docs_isolated']) {
+  for (const job of ['build_en', 'build_zh_cn', 'retirement', ...GROUPED_GATE_JOBS.map(([job]) => job)]) {
     assert.match(jobBlock(validation, job), /ref: \$\{\{ needs\.classify\.outputs\.source_sha \}\}/);
   }
   for (const job of ['reference_coverage', 'tools_coverage']) {
