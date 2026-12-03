@@ -282,16 +282,12 @@ function writeMediaPrefetchReport(output, { mode, cacheState, metrics, generated
   return report
 }
 
-async function trimBoard(buffer) {
-  const sharp = require('sharp')
-  return sharp(buffer)
-    .trim({ background: { r: 255, g: 255, b: 255 }, threshold: 10 })
-    .png()
-    .extend({ top: 20, bottom: 20, left: 20, right: 20, background: { r: 255, g: 255, b: 255 } })
-    .toBuffer()
+async function trimBoard(buffer, options = {}) {
+  const { trimBoardPreview } = require('../../packages/docs-tooling/src/lark/boardPreview')
+  return trimBoardPreview(buffer, options)
 }
 
-async function resolveReference(reference, downloader, trim, upload) {
+async function resolveReference(reference, downloader, trim, upload, { onBlankDetected = null } = {}) {
     if (reference.type === 'feishu-image') {
       const buffer = await downloader.__downloadImage(reference.token)
       if (upload) await downloader.__uploadToS3(buffer, reference.objectKey)
@@ -299,7 +295,13 @@ async function resolveReference(reference, downloader, trim, upload) {
     }
     if (reference.type === 'feishu-board') {
       const objectKey = `${reference.token}.png`
-      const buffer = await trim(await downloader.__downloadBoardPreview(reference.token))
+      const buffer = await trim(await downloader.__downloadBoardPreview(reference.token), {
+        boardToken: reference.token,
+        onBlankDetected,
+        getBoardNodeCount: typeof downloader.__getBoardNodeCount === 'function'
+          ? token => downloader.__getBoardNodeCount(token)
+          : null,
+      })
       if (upload) await downloader.__uploadToS3(buffer, objectKey)
       return { ...reference, objectKey }
     }
@@ -367,7 +369,9 @@ async function prefetchGuidesMedia({
       const index = cursor
       cursor += 1
       try {
-        resolved[index] = await resolveReference(referencesToResolve[index], downloader, trim, upload)
+        resolved[index] = await resolveReference(referencesToResolve[index], downloader, trim, upload, {
+          onBlankDetected: () => { stopped = true },
+        })
       } catch (error) {
         // Stop pulling new work so a failing upstream does not keep consuming
         // the whole queue after the run is already doomed to fail.
