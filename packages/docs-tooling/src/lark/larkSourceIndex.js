@@ -226,6 +226,16 @@ class LarkSourceIndex {
     return this.#selectUnique(slug, matches)
   }
 
+  allSources() {
+    const unique = new Set()
+    for (const map of this.#byType.values()) {
+      for (const entries of map.values()) {
+        for (const entry of entries) unique.add(entry.source)
+      }
+    }
+    return [...unique]
+  }
+
   #findCandidates(types, value) {
     if (types.length === 1) return this.#candidatesFor(types[0], value)
 

@@ -492,6 +492,173 @@ async function testFilterContentLiftsNextChannelTagsFromInlineCode() {
     })
 }
 
+async function testRetiredCanonicalReferencedByNextRefStaysLiveAndNavOnlyInSidebar() {
+    await withTempDir(async rootDir => {
+        const dir = path.join(rootDir, 'sources')
+        const docsDir = path.join(rootDir, 'content/en/guides')
+        fs.mkdirSync(dir, { recursive: true })
+        fs.mkdirSync(path.join(docsDir, 'tutorials'), { recursive: true })
+        const blocks = (title, body) => ({
+            items: [
+                { block_id: 'p1', block_type: 1, page: { elements: [{ text_run: { content: title, text_element_style: {} } }] }, children: ['t1'] },
+                { block_id: 't1', block_type: 2, parent_id: 'p1', text: { elements: [{ text_run: { content: body, text_element_style: {} } }], style: {} } },
+            ],
+        })
+        fs.writeFileSync(path.join(dir, 'root.json'), JSON.stringify({
+            title: 'Root', slug: 'root', node_token: 'root', has_child: true,
+            children: [
+                { title: 'Development', slug: 'development', node_token: 'base:tbldev', has_child: true },
+                { title: 'Vector Database', slug: 'vector-database', node_token: 'base:tblvdb', has_child: true },
+            ],
+        }, null, 2))
+        fs.writeFileSync(path.join(dir, 'base_tbldev.json'), JSON.stringify({
+            title: 'Development', name: 'Development', slug: 'development', node_token: 'base:tbldev',
+            base_table_id: 'tbldev', base_nav_virtual: true, base_placement_type: 'section', has_child: true,
+            children: [
+                { title: 'Legacy Kept Via Ref', slug: 'kept-via-ref', node_token: 'tok-kept', has_child: false },
+                { title: 'Truly Deleted', slug: 'truly-deleted', node_token: 'tok-deleted', has_child: false },
+            ],
+        }, null, 2))
+        fs.writeFileSync(path.join(dir, 'base_tblvdb.json'), JSON.stringify({
+            title: 'Vector Database', name: 'Vector Database', slug: 'vector-database', node_token: 'base:tblvdb',
+            base_table_id: 'tblvdb', base_nav_virtual: true, base_placement_type: 'section', has_child: true,
+            children: [
+                { title: 'Legacy Kept Via Ref', slug: 'vdb-ref-kept', node_token: 'base:tblvdb:rec-ref', base_nav_ref: true, has_child: false },
+            ],
+        }, null, 2))
+        fs.writeFileSync(path.join(dir, 'tok-kept.json'), JSON.stringify({
+            title: 'Legacy Kept Via Ref', name: 'Legacy Kept Via Ref', slug: 'kept-via-ref', node_token: 'tok-kept',
+            origin_node_token: 'tok-kept', base_record_id: 'rec-kept', base_placement_type: 'canonical',
+            base_targets: ['Zilliz.SaaS'], base_status: 'Published', base_channel: 'RETIRE-IN-NEXT',
+            blocks: blocks('Legacy Kept Via Ref', 'Body stays live on UAT.'),
+        }, null, 2))
+        fs.writeFileSync(path.join(dir, 'tok-deleted.json'), JSON.stringify({
+            title: 'Truly Deleted', name: 'Truly Deleted', slug: 'truly-deleted', node_token: 'tok-deleted',
+            origin_node_token: 'tok-deleted', base_record_id: 'rec-deleted', base_placement_type: 'canonical',
+            base_targets: ['Zilliz.SaaS'], base_status: 'Published', base_channel: 'RETIRE-IN-NEXT',
+            blocks: blocks('Truly Deleted', 'Body 404s on UAT.'),
+        }, null, 2))
+        fs.writeFileSync(path.join(dir, 'base_tblvdb_rec-ref.json'), JSON.stringify({
+            title: 'Legacy Kept Via Ref', name: 'Legacy Kept Via Ref', slug: 'vdb-ref-kept', node_token: 'base:tblvdb:rec-ref',
+            base_record_id: 'rec-ref', base_placement_type: 'ref', base_nav_ref: true, base_nav_ref_target_token: 'tok-kept',
+            base_targets: ['Zilliz.SaaS'], base_channel: 'NEXT', base_chapter: 'Development',
+        }, null, 2))
+
+        await withRefWriter(dir, async writer => {
+            const sidebar = await writer.generate_sidebar(path.join(docsDir, 'tutorials'), docsDir)
+            await writer.write_docs(path.join(docsDir, 'tutorials'), 'root')
+
+            const dev = sidebar.find(item => item.key === 'category:tutorials/development')
+            const keptEntry = dev.items.find(item => item.id === 'tutorials/development/kept-via-ref')
+            const deletedEntry = dev.items.find(item => item.id === 'tutorials/development/truly-deleted')
+            assert.deepEqual(keptEntry.customProps, { channel: 'retire-in-next', navOnly: true })
+            assert.deepEqual(deletedEntry.customProps, { channel: 'retire-in-next' })
+
+            const keptMd = fs.readFileSync(path.join(docsDir, 'tutorials/development/kept-via-ref.md'), 'utf8')
+            const deletedMd = fs.readFileSync(path.join(docsDir, 'tutorials/development/truly-deleted.md'), 'utf8')
+            assert.equal(/^channel:/m.test(keptMd), false, 'ref-referenced RETIRE-IN-NEXT doc must not emit channel: retire-in-next')
+            assert.match(deletedMd, /^channel: retire-in-next$/m, 'unreferenced RETIRE-IN-NEXT doc keeps channel: retire-in-next')
+        })
+    })
+}
+
+async function testSameSlugRetiredAndNextPairMergesIntoSingleNextChannelDoc() {
+    await withTempDir(async rootDir => {
+        const dir = path.join(rootDir, 'sources')
+        const docsDir = path.join(rootDir, 'content/en/guides')
+        fs.mkdirSync(dir, { recursive: true })
+        fs.mkdirSync(path.join(docsDir, 'tutorials'), { recursive: true })
+        const blocks = (title, body) => ({
+            items: [
+                { block_id: 'p1', block_type: 1, page: { elements: [{ text_run: { content: title, text_element_style: {} } }] }, children: ['t1'] },
+                { block_id: 't1', block_type: 2, parent_id: 'p1', text: { elements: [{ text_run: { content: body, text_element_style: {} } }], style: {} } },
+            ],
+        })
+        fs.writeFileSync(path.join(dir, 'root.json'), JSON.stringify({
+            title: 'Root', slug: 'root', node_token: 'root', has_child: true,
+            children: [
+                { title: 'Management', slug: 'management', node_token: 'base:tblmgmt', has_child: true },
+                { title: 'Vector Database', slug: 'vector-database', node_token: 'base:tblvdb', has_child: true },
+            ],
+        }, null, 2))
+        fs.writeFileSync(path.join(dir, 'base_tblmgmt.json'), JSON.stringify({
+            title: 'Management', name: 'Management', slug: 'management', node_token: 'base:tblmgmt',
+            base_table_id: 'tblmgmt', base_nav_virtual: true, base_placement_type: 'section', has_child: true,
+            children: [
+                { title: 'Manage Clusters (Legacy)', slug: 'manage-clusters', node_token: 'tok-old', has_child: false },
+            ],
+        }, null, 2))
+        fs.writeFileSync(path.join(dir, 'base_tblvdb.json'), JSON.stringify({
+            title: 'Vector Database', name: 'Vector Database', slug: 'vector-database', node_token: 'base:tblvdb',
+            base_table_id: 'tblvdb', base_nav_virtual: true, base_placement_type: 'section', has_child: true,
+            children: [
+                { title: 'Manage Clusters (Rewritten)', slug: 'manage-clusters', node_token: 'tok-new', has_child: false },
+            ],
+        }, null, 2))
+        fs.writeFileSync(path.join(dir, 'tok-old.json'), JSON.stringify({
+            title: 'Manage Clusters (Legacy)', name: 'Manage Clusters (Legacy)', slug: 'manage-clusters', node_token: 'tok-old',
+            origin_node_token: 'tok-old', base_record_id: 'rec-old', base_placement_type: 'canonical',
+            base_targets: ['Zilliz.SaaS'], base_status: 'Published', base_channel: 'RETIRE-IN-NEXT',
+            blocks: blocks('Manage Clusters (Legacy)', 'Old production instructions.'),
+        }, null, 2))
+        fs.writeFileSync(path.join(dir, 'tok-new.json'), JSON.stringify({
+            title: 'Manage Clusters (Rewritten)', name: 'Manage Clusters (Rewritten)', slug: 'manage-clusters', node_token: 'tok-new',
+            origin_node_token: 'tok-new', base_record_id: 'rec-new', base_placement_type: 'canonical',
+            base_targets: ['Zilliz.SaaS'], base_status: 'Published', base_channel: 'NEXT', base_chapter: 'Management',
+            blocks: blocks('Manage Clusters (Rewritten)', 'Brand new UAT instructions.'),
+        }, null, 2))
+
+        await withRefWriter(dir, async writer => {
+            const sidebar = await writer.generate_sidebar(path.join(docsDir, 'tutorials'), docsDir)
+            await writer.write_docs(path.join(docsDir, 'tutorials'), 'root')
+
+            // Single .md emitted under retired table; NO duplicate .md under Vector Database.
+            const mergedPath = path.join(docsDir, 'tutorials/management/manage-clusters.md')
+            const duplicatePath = path.join(docsDir, 'tutorials/vector-database/manage-clusters.md')
+            assert.equal(fs.existsSync(mergedPath), true)
+            assert.equal(fs.existsSync(duplicatePath), false)
+
+            const md = fs.readFileSync(mergedPath, 'utf8')
+            assert.equal(/^channel:/m.test(md), false)
+            assert.match(md, /^token: tok-old$/m)
+            assert.match(md, /^next_token: tok-new$/m)
+            assert.match(md, /^hide_title: true$/m)
+            assert.match(md, /<NextChannel action="exclude">[\s\S]*Old production instructions\.[\s\S]*<\/NextChannel>/)
+            assert.match(md, /<NextChannel action="include">[\s\S]*Brand new UAT instructions\.[\s\S]*<\/NextChannel>/)
+
+            // Legacy sidebar entry is navOnly retired; new table sidebar entry is a NEXT link to /docs/manage-clusters.
+            const mgmt = sidebar.find(item => item.key === 'category:tutorials/management')
+            const vdb = sidebar.find(item => item.key === 'category:tutorials/vector-database')
+            assert.deepEqual(mgmt.items[0].customProps, { channel: 'retire-in-next', navOnly: true })
+            assert.deepEqual(vdb.items[1], {
+                type: 'link',
+                href: '/docs/manage-clusters',
+                label: 'Manage Clusters (Rewritten)',
+                key: 'doc:tutorials/vector-database/manage-clusters',
+                customProps: { channel: 'next' },
+            })
+
+            // Both coverage and source contract validators pass on the paired output.
+            const { validateGuidesCoverage } = require('../../../../scripts/validate-guides-coverage')
+            const { validateGuidesSourceContract } = require('../../../../scripts/validate-guides-source-contract')
+            validateGuidesCoverage({ outputDir: path.join(docsDir, 'tutorials'), sidebar })
+            const snapshot = {
+                schema_version: 3,
+                manual: 'guides',
+                navigation_records: [
+                    { record_id: 'rec-old', table_id: 'tblmgmt', table_name: 'Management', placement_type: 'canonical', parent_record_ids: [], order: 0, title: 'Manage Clusters (Legacy)', slug: 'manage-clusters', targets: ['zilliz.saas'], progress: 'Published', doc_token: 'tok-old' },
+                    { record_id: 'rec-new', table_id: 'tblvdb', table_name: 'Vector Database', placement_type: 'canonical', parent_record_ids: [], order: 0, title: 'Manage Clusters (Rewritten)', slug: 'manage-clusters', targets: ['zilliz.saas'], progress: 'Published', doc_token: 'tok-new', chapter: 'Management' },
+                ],
+                records: [
+                    { record_id: 'rec-old', doc_token: 'tok-old' },
+                    { record_id: 'rec-new', doc_token: 'tok-new' },
+                ],
+            }
+            validateGuidesSourceContract({ snapshot, site: 'en', target: 'zilliz.saas', outputDir: path.join(docsDir, 'tutorials'), sidebar })
+        })
+    })
+}
+
 async function run() {
     await testFilterContentPassesNextChannelTagsThrough()
     await testFilterContentLiftsNextChannelTagsFromInlineCode()
@@ -509,6 +676,8 @@ async function run() {
     await testExtractDescriptionResolvesCurrentView()
     await testValidateChannelCodeDirectivesAcceptsWellFormedFences()
     await testValidateChannelCodeDirectivesRejectsStructuralErrors()
+    await testRetiredCanonicalReferencedByNextRefStaysLiveAndNavOnlyInSidebar()
+    await testSameSlugRetiredAndNextPairMergesIntoSingleNextChannelDoc()
     console.log('larkDocWriter next-channel tests passed')
 }
 
