@@ -222,11 +222,17 @@ applier binds lifecycle change-set values to those suggestions and requires an
 explicit override to deviate. The refresh workflow handles source-tree sources
 end to end (checkout-free GitHub contents fetch, `setup-go` 1.27, vendored
 extractor).
-The PR body embeds the diff report, the applier log (overrides, ledger
-drafts, inherited lifecycle attributions, unaddressed entries), the
-retirement/translation/description review lists, and the decision divergences
-(explicit model skips with reasons plus every model output line the
-citation/contract gates rejected) for human review. Pre-existing prose in all
+The PR body opens with a TL;DR summary (**At a glance** counts of open decisions
+and automatically applied fragment/ledger targets, plus a dynamic review
+checklist tailored to what actually changed in the run), followed by **Decisions
+required** and collapsed **Automatic stage reports** (`<details>` blocks for
+cross-track items, lifecycle evidence & inherited attributions, description and
+translation totals, applier log and decision divergences, aligned prior
+adjudications, actionable diff details rendered from `diff/diff.json`, and
+compact raw diagnostics JSON; the complete `diff/diff.md` and `diff/diff.json`
+remain in the run artifact). Every endpoint path prints on its own line with
+its operation title in parentheses, with per-parameter bullets beneath it (and
+per-endpoint tables for substantive description drift). Pre-existing prose in all
 three languages is preserved by the mirror; newly introduced prose lands with
 zh-CN and ja-JP, and model-drafted English descriptions are grounded on
 upstream evidence and fragment references. Retired-field reports include
@@ -247,13 +253,16 @@ before it starts.
 
 ### Adjudicating and landing a refresh PR by hand
 
-The refresh PR body groups its sections: **Decisions required** (description
-drift to harvest, retirements to confirm, pending confirmations, unresolvable
-subtrees, unplaced additions, reorganization proposals) come first, and the
-automatic stage reports follow as reference. Record the adjudication in a PR
-comment — the comment is the decision anchor on this lane — and land each
-agreed batch as a follow-up commit on the refresh branch. Keep decisions that
-only reclassify ledger entries in their own master PR (the
+The refresh PR body groups its sections: **Decisions required** (new upstream
+operations landed as `deferred`, degraded translation/description entries,
+stale prior adjudications and stance deviations, pending confirmations,
+retirements to confirm, unresolvable subtrees, unplaced additions,
+reorganization proposals, and description drift with template copy collapsed)
+come first — with empty categories summarized in one compact footer line — and
+the automatic stage reports follow collapsed as reference. Record the
+adjudication in a PR comment — the comment is the decision anchor on this lane
+— and land each agreed batch as a follow-up commit on the refresh branch. Keep
+decisions that only reclassify ledger entries in their own master PR (the
 `rest-upstream-ledger-bootstrap` merge above); they have no fragment effect
 and do not belong inside the refresh commit.
 
