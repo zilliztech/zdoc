@@ -1545,6 +1545,113 @@ test('fallback shared parent keeps Feishu children through sidebar projection an
   require('../validate-guides-source-contract').validateGuidesSourceContract({snapshot, target: 'zilliz.saas', outputDir, sidebar: projected})
   require('../validate-guides-coverage').validateGuidesCoverage({outputDir, sidebar: projected})
 })
+test('projectFallbackSidebar handles HTML chapter hats for flattened tables, all-fallback tables, and legacy-to-hat historical transitions', async t => {
+  const api = require('../../packages/docs-tooling/src/lark/sharedPagePublication')
+  const hat = label => ({type: 'html', value: `<span class="sidebar-chapter-hat">${label}</span>`, defaultStyle: false, className: 'sidebar-chapter-hat'})
+  const nav = [
+    {record_id: 'rec-start', table_id: 'tbl-start', table_name: 'Get Started', placement_type: 'canonical', slug: 'quick-start', title: 'Quick Start', labels: 'Quick Start', parent_record_ids: [], order: 0},
+    {record_id: 'rec-parent', table_id: 'tbl-dev', table_name: 'Development', placement_type: 'canonical', slug: 'snapshots', title: 'Snapshots', labels: 'Snapshots', parent_record_ids: [], order: 0},
+    {record_id: 'rec-sdk', table_id: 'tbl-dev', table_name: 'Development', placement_type: 'canonical', slug: 'manage-snapshots', title: 'Manage Snapshots (SDK)', labels: 'Manage Snapshots (SDK)', parent_record_ids: ['rec-parent'], order: 1},
+    {record_id: 'rec-mgmt', table_id: 'tbl-mgmt', table_name: 'Management', placement_type: 'canonical', slug: 'clusters', title: 'Clusters', labels: 'Clusters', parent_record_ids: [], order: 0},
+  ]
+  const records = nav.map(row => ({record_id: row.record_id, release_channel: 'current'}))
+  const handoff = {bundle: {preparation: {previous_snapshot: {navigation_records: nav, records}},
+    outcomes: [{status: 'fallback', record_id: 'rec-parent', baseline: {outputs: [{path: 'content/en/guides/tutorials/development/snapshots/snapshots.md'}]}}]}}
+
+  const startCat = {type: 'category', label: 'Get Started', key: 'category:tutorials/get-started', items: [{type: 'doc', id: 'tutorials/get-started/quick-start', label: 'Quick Start', key: 'doc:tutorials/get-started/quick-start'}]}
+  const sdkItem = {type: 'doc', id: 'tutorials/development/snapshots/manage-snapshots', label: 'Manage Snapshots (SDK)', key: 'doc:tutorials/development/snapshots/manage-snapshots'}
+  const shell = {type: 'category', label: 'Snapshots', key: 'category:tutorials/development/snapshots', items: [sdkItem]}
+  const mgmtDoc = {type: 'doc', id: 'tutorials/management/clusters', label: 'Clusters', key: 'doc:tutorials/management/clusters'}
+
+  // 1. Containers rebuild path: mounts landing link on flattened category shell under chapter hat without synthesizing category:tutorials/development.
+  const flattened = api.projectFallbackSidebar([startCat, hat('Development'), shell, hat('Management'), mgmtDoc], handoff, 'guides')
+  assert.deepEqual(flattened, [
+    startCat,
+    hat('Development'),
+    {...shell, link: {type: 'doc', id: 'tutorials/development/snapshots/snapshots'}},
+    hat('Management'),
+    mgmtDoc,
+  ])
+
+  // 2. Containers rebuild path: all-fallback HTML-hat table synthesizes its chapter hat in table order.
+  const allFallback = api.projectFallbackSidebar([startCat, hat('Management'), mgmtDoc], handoff, 'guides')
+  assert.deepEqual(allFallback, [
+    startCat,
+    hat('Development'),
+    {type: 'doc', id: 'tutorials/development/snapshots/snapshots', label: 'Snapshots', key: 'doc:tutorials/development/snapshots/snapshots'},
+    hat('Management'),
+    mgmtDoc,
+  ])
+
+  // 3. restoreHistorical path: legacy category:tutorials/development in pinned dev_commit transitions cleanly onto flattened chapter hat output.
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wp9-hat-historical-'))
+  t.after(() => fs.rmSync(root, {recursive: true, force: true}))
+  const legacyDevTable = {
+    type: 'category',
+    label: 'Development',
+    key: 'category:tutorials/development',
+    items: [{...shell, link: {type: 'doc', id: 'tutorials/development/snapshots/snapshots'}}],
+  }
+  await write(root, 'generated/en/sidebars/guides.sidebar.js', `module.exports = ${JSON.stringify([startCat, legacyDevTable, hat('Management'), mgmtDoc])}\n`)
+  await git(root, 'init', '--quiet', '--initial-branch=dev', '--template='); await git(root, 'add', '.'); await git(root, 'commit', '--quiet', '-m', 'Legacy dev category sidebar')
+  const legacyCommit = await git(root, 'rev-parse', 'HEAD')
+  const legacyHandoff = {bundle: {...handoff.bundle, dev_commit: legacyCommit}}
+  const transitioned = api.projectFallbackSidebar([startCat, hat('Development'), shell, hat('Management'), mgmtDoc], legacyHandoff, 'guides', root)
+  assert.deepEqual(transitioned, [
+    startCat,
+    hat('Development'),
+    {...shell, link: {type: 'doc', id: 'tutorials/development/snapshots/snapshots'}},
+    hat('Management'),
+    mgmtDoc,
+  ])
+
+  // 4. restoreHistorical path: flattened historical sidebar restores missing chapter hat when entire table falls back.
+  const snapshotDoc = {type: 'doc', id: 'tutorials/development/snapshots/snapshots', label: 'Snapshots', key: 'doc:tutorials/development/snapshots/snapshots'}
+  await write(root, 'generated/en/sidebars/guides.sidebar.js', `module.exports = ${JSON.stringify([startCat, hat('Development'), snapshotDoc, hat('Management'), mgmtDoc])}\n`)
+  await git(root, 'add', '.'); await git(root, 'commit', '--quiet', '-m', 'Flattened chapter hat sidebar')
+  const hatCommit = await git(root, 'rev-parse', 'HEAD')
+  const hatHandoff = {bundle: {...handoff.bundle, dev_commit: hatCommit}}
+  const restoredAllFallback = api.projectFallbackSidebar([startCat, hat('Management'), mgmtDoc], hatHandoff, 'guides', root)
+  assert.deepEqual(restoredAllFallback, [
+    startCat,
+    hat('Development'),
+    snapshotDoc,
+    hat('Management'),
+    mgmtDoc,
+  ])
+
+  // 5. Containers rebuild path: non-hat all-fallback table (order 0) does not splice into a flattened chapter-hat section (order 5).
+  const multiNav = [
+    {record_id: 'rec-dev-alpha', table_id: 'tbl-dev', table_name: 'Development', placement_type: 'canonical', slug: 'alpha', title: 'Alpha', labels: 'Alpha', parent_record_ids: [], order: 5},
+    {record_id: 'rec-parent', table_id: 'tbl-dev', table_name: 'Development', placement_type: 'canonical', slug: 'snapshots', title: 'Snapshots', labels: 'Snapshots', parent_record_ids: [], order: 6},
+    {record_id: 'rec-tool', table_id: 'tbl-tools', table_name: 'Tools', placement_type: 'canonical', slug: 'cli', title: 'CLI', labels: 'CLI', parent_record_ids: [], order: 0},
+  ]
+  const multiHandoff = {bundle: {preparation: {previous_snapshot: {navigation_records: multiNav, records: multiNav.map(row => ({record_id: row.record_id, release_channel: 'current'}))}},
+    outcomes: [
+      {status: 'fallback', record_id: 'rec-tool', baseline: {outputs: [{path: 'content/en/guides/tutorials/tools/cli.md'}]}},
+      {status: 'fallback', record_id: 'rec-parent', baseline: {outputs: [{path: 'content/en/guides/tutorials/development/snapshots/snapshots.md'}]}},
+    ]}}
+  const alphaDoc = {type: 'doc', id: 'tutorials/development/alpha', label: 'Alpha', key: 'doc:tutorials/development/alpha'}
+  const multiProjected = api.projectFallbackSidebar([hat('Development'), alphaDoc, shell], multiHandoff, 'guides')
+  assert.deepEqual(multiProjected, [
+    hat('Development'),
+    alphaDoc,
+    {...shell, link: {type: 'doc', id: 'tutorials/development/snapshots/snapshots'}},
+    {type: 'category', label: 'Tools', key: 'category:tutorials/tools', items: [{type: 'doc', id: 'tutorials/tools/cli', label: 'CLI', key: 'doc:tutorials/tools/cli'}]},
+  ])
+
+  // 6. restoreHistorical path: legacy-to-hat transition keeps a fallen-back non-hat table (Get Started) before flattened Development/Management hats.
+  const startHandoff = {bundle: {dev_commit: legacyCommit, preparation: {previous_snapshot: {navigation_records: nav, records}},
+    outcomes: [{status: 'fallback', record_id: 'rec-start', baseline: {outputs: [{path: 'content/en/guides/tutorials/get-started/quick-start.md'}]}}]}}
+  const restoredStart = api.projectFallbackSidebar([hat('Development'), shell, hat('Management'), mgmtDoc], startHandoff, 'guides', root)
+  assert.deepEqual(restoredStart, [
+    startCat,
+    hat('Development'),
+    shell,
+    hat('Management'),
+    mgmtDoc,
+  ])
+})
 test('[9-3][OWNERSHIP_REVERTED] an activated record removed from Base or demoted from publishable canonical fails the run by name', {timeout: 120000}, async t => {
   const options = await fixture(t, {active: true})
   const demote = [

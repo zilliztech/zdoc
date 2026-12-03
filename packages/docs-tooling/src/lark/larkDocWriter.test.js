@@ -1419,20 +1419,19 @@ async function testFallbackSharedParentStillRendersFeishuChildren() {
       const items = await writer.generate_sidebar('content/en/guides/tutorials', 'content/en/guides');
       assert.deepEqual(items, [
         {
+          type: 'html',
+          value: '<span class="sidebar-chapter-hat">Development</span>',
+          defaultStyle: false,
+          className: 'sidebar-chapter-hat',
+        },
+        {
           type: 'category',
-          label: 'Development',
-          key: 'category:tutorials/development',
+          label: 'Snapshots',
+          key: 'category:tutorials/development/snapshots',
+          link: { type: 'doc', id: 'tutorials/development/snapshots/snapshots' },
           items: [
-            {
-              type: 'category',
-              label: 'Snapshots',
-              key: 'category:tutorials/development/snapshots',
-              link: { type: 'doc', id: 'tutorials/development/snapshots/snapshots' },
-              items: [
-                { type: 'doc', id: 'tutorials/development/snapshots/manage-snapshots', label: 'Manage Snapshots (SDK)', key: 'doc:tutorials/development/snapshots/manage-snapshots' },
-                { type: 'doc', id: 'tutorials/development/snapshots/manage-snapshots-console', label: 'Manage Snapshots (Console)', key: 'doc:tutorials/development/snapshots/manage-snapshots-console', customProps: { channel: 'next' } },
-              ],
-            },
+            { type: 'doc', id: 'tutorials/development/snapshots/manage-snapshots', label: 'Manage Snapshots (SDK)', key: 'doc:tutorials/development/snapshots/manage-snapshots' },
+            { type: 'doc', id: 'tutorials/development/snapshots/manage-snapshots-console', label: 'Manage Snapshots (Console)', key: 'doc:tutorials/development/snapshots/manage-snapshots-console', customProps: { channel: 'next' } },
           ],
         },
       ]);
