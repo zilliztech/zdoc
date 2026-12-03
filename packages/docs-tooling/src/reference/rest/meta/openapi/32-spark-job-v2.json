@@ -3134,15 +3134,6 @@
                 }
               }
             }
-          },
-          "400": {
-            "description": "Invalid Backfill request."
-          },
-          "401": {
-            "description": "Unauthorized."
-          },
-          "404": {
-            "description": "Project or referenced resource not found."
           }
         }
       }
@@ -3238,15 +3229,6 @@
                 }
               }
             }
-          },
-          "400": {
-            "description": "Invalid Backfill precheck request."
-          },
-          "401": {
-            "description": "Unauthorized."
-          },
-          "404": {
-            "description": "Project or referenced resource not found."
           }
         }
       }

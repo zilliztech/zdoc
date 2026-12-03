@@ -2964,6 +2964,7 @@
                         "cuType": "Performance-optimized",
                         "plan": "Enterprise",
                         "status": "RUNNING",
+                        "milvusVersion": "2.6.x",
                         "connectAddress": "https://in01-108240180a4faf8.aws-us-west-2.vectordb.zillizcloud.com:19539",
                         "privateLinkAddress": "",
                         "createTime": "2024-06-30T16:34:09Z",
@@ -3082,6 +3083,7 @@
                         "cuType": "Performance-optimized",
                         "plan": "Standard",
                         "status": "RUNNING",
+                        "milvusVersion": "2.6.x",
                         "connectAddress": "https://in01-108240180a4faf8.ali-cn-hangzhou.vectordb.zilliz.com.cn:19539",
                         "privateLinkAddress": "",
                         "createTime": "2024-06-30T16:34:09Z",
@@ -6392,7 +6394,7 @@
                 },
                 "examples": {
                   "1": {
-                    "summary": "New cluster in the requested region",
+                    "summary": "New cluster (regionId)",
                     "value": {
                       "code": 0,
                       "data": [
@@ -6413,7 +6415,7 @@
                     }
                   },
                   "2": {
-                    "summary": "Restore a backup in its source region",
+                    "summary": "Restore (backupId)",
                     "value": {
                       "code": 0,
                       "data": [
@@ -6438,46 +6440,13 @@
                     }
                   },
                   "3": {
-                    "summary": "Restore region filter differs from the backup source region",
+                    "summary": "Restore region mismatch (empty)",
                     "value": {
                       "code": 0,
                       "data": []
                     }
                   }
                 }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid parameters or unavailable version selection.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "参数无效或版本选择不可用。"
-              },
-              "ja-JP": {
-                "description": "パラメータが無効か、バージョン選択が利用できません。"
-              }
-            }
-          },
-          "403": {
-            "description": "Access to the backup or target project was denied.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "无权访问该备份或目标项目。"
-              },
-              "ja-JP": {
-                "description": "バックアップまたは対象プロジェクトへのアクセスが拒否されました。"
-              }
-            }
-          },
-          "404": {
-            "description": "The specified backup was not found.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "指定的备份不存在。"
-              },
-              "ja-JP": {
-                "description": "指定されたバックアップが見つかりません。"
               }
             }
           }
