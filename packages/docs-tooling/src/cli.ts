@@ -229,14 +229,15 @@ function gitCommitSidebarSet(repositoryRoot: string, commit: string): ReadonlySe
 }
 
 function gitCommitSnapshot(repositoryRoot: string, commit: string, sourceRoot: string): ReferenceTreeSnapshot {
-  const listing = nodeSpawnSync('git', ['ls-tree', '-rz', '--full-tree', commit, '--', sourceRoot], {cwd: repositoryRoot, encoding: 'buffer', maxBuffer: 64 * 1024 * 1024});
+  const listing = nodeSpawnSync('git', ['ls-tree', '-rz', '--full-tree', commit, '--', sourceRoot], {cwd: repositoryRoot, encoding: 'buffer', maxBuffer: GIT_MAX_BUFFER});
   if (listing.error || listing.status !== 0) throw new Error(`Could not enumerate declared commit tree ${commit}: ${listing.stderr?.toString() || listing.error?.message || 'git failed'}`);
   const commitSidebars = gitCommitSidebarSet(repositoryRoot, commit);
   const excludedSourcePaths = unseededReferencePreservedSourcePaths(
     repositoryRoot,
     sidebarPath => commitSidebars.has(sidebarPath),
   );
-  const files = new Map<string, string>();
+  const entries: Array<Readonly<{filePath: string; objectId: string}>> = [];
+  const uniqueObjectIds = new Set<string>();
   for (const entry of listing.stdout.toString('utf8').split('\0')) {
     if (!entry) continue;
     const match = /^\d+ blob ([a-f0-9]+)\t(.+)$/u.exec(entry);
@@ -245,9 +246,30 @@ function gitCommitSnapshot(repositoryRoot: string, commit: string, sourceRoot: s
     if (!referenceContentPath(filePath, sourceRoot)) continue;
     if (excludedSourcePaths.has(filePath)) continue;
     assertSafeRepositoryRelativePath(filePath, 'Declared Reference source path');
-    const blob = nodeSpawnSync('git', ['cat-file', 'blob', objectId], {cwd: repositoryRoot, encoding: 'buffer', maxBuffer: 64 * 1024 * 1024});
-    if (blob.error || blob.status !== 0) throw new Error(`Could not read declared source blob ${objectId}: ${blob.stderr?.toString() || blob.error?.message || 'git failed'}`);
-    files.set(filePath, createHash('sha256').update(blob.stdout).digest('hex'));
+    entries.push({filePath, objectId});
+    uniqueObjectIds.add(objectId);
+  }
+  const hashes = new Map<string, string>();
+  const objectIds = [...uniqueObjectIds];
+  for (let index = 0; index < objectIds.length; index += GIT_BATCH_BLOB_LIMIT) {
+    const batch = objectIds.slice(index, index + GIT_BATCH_BLOB_LIMIT);
+    const result = nodeSpawnSync(
+      'git',
+      ['cat-file', '--batch'],
+      {cwd: repositoryRoot, encoding: 'buffer', maxBuffer: GIT_MAX_BUFFER, input: Buffer.from(`${batch.join('\n')}\n`)},
+    );
+    if (result.error || result.signal || result.status !== 0) {
+      throw gitCommandFailure(result as ReferenceGitCommandResult, `Could not read declared source blob batch at ${commit}`);
+    }
+    for (const [objectId, hash] of parseBlobBatch(result.stdout, batch, 'Declared source blob batch')) {
+      hashes.set(objectId, hash);
+    }
+  }
+  const files = new Map<string, string>();
+  for (const {filePath, objectId} of entries) {
+    const hash = hashes.get(objectId);
+    if (!hash) throw new Error(`Declared source blob hash missing for ${objectId}`);
+    files.set(filePath, hash);
   }
   return files;
 }
@@ -337,26 +359,34 @@ function parseHistoricalTree(listing: Buffer, commit: string): ReadonlyMap<strin
   return entries;
 }
 
-function parseBlobBatch(output: Buffer, objectIds: readonly string[]): ReadonlyMap<string, string> {
+function parseBlobBatch(
+  output: Buffer,
+  objectIds: readonly string[],
+  label = 'Historical source blob batch',
+): ReadonlyMap<string, string> {
   const hashes = new Map<string, string>();
   let offset = 0;
   for (const expectedObjectId of objectIds) {
     const headerEnd = output.indexOf(0x0a, offset);
-    if (headerEnd < 0) throw new Error(`Historical source blob batch response is truncated at ${expectedObjectId}`);
-    const [objectId, type, sizeText] = output.subarray(offset, headerEnd).toString('utf8').split(' ');
-    const size = Number(sizeText);
+    if (headerEnd < 0) throw new Error(`${label} response is truncated at ${expectedObjectId}`);
+    const parts = output.subarray(offset, headerEnd).toString('utf8').split(' ');
+    if (parts.length !== 3) {
+      throw new Error(`${label} returned an invalid header for ${expectedObjectId}`);
+    }
+    const [objectId, type, sizeText] = parts;
+    const size = /^\d+$/u.test(sizeText) ? Number(sizeText) : Number.NaN;
     if (objectId !== expectedObjectId || type !== 'blob' || !Number.isSafeInteger(size) || size < 0) {
-      throw new Error(`Historical source blob batch returned an invalid header for ${expectedObjectId}`);
+      throw new Error(`${label} returned an invalid header for ${expectedObjectId}`);
     }
     const contentsStart = headerEnd + 1;
     const contentsEnd = contentsStart + size;
     if (contentsEnd >= output.length || output[contentsEnd] !== 0x0a) {
-      throw new Error(`Historical source blob batch response is truncated at ${expectedObjectId}`);
+      throw new Error(`${label} response is truncated at ${expectedObjectId}`);
     }
     hashes.set(objectId, createHash('sha256').update(output.subarray(contentsStart, contentsEnd)).digest('hex'));
     offset = contentsEnd + 1;
   }
-  if (offset !== output.length) throw new Error('Historical source blob batch returned unexpected trailing data');
+  if (offset !== output.length) throw new Error(`${label} returned unexpected trailing data`);
   return hashes;
 }
 
