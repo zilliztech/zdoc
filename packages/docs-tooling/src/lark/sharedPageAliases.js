@@ -154,6 +154,7 @@ function collect({baselineRoot, devCommit, active, previousSnapshot, sourceDir, 
     if (!commitScanCache.has(commit)) {
       try {
         const candidate = JSON.parse(git(baselineRoot, ['show', `${commit}:${snapshotPath}`], {stdio: ['ignore', 'pipe', 'pipe']}))
+        check(candidate.records == null || Array.isArray(candidate.records), 'invalid snapshot records')
         const seen = new Set(), duplicates = new Set(), legacyIds = new Set()
         for (const row of candidate.records || []) {
           if (seen.has(row.record_id)) duplicates.add(row.record_id)

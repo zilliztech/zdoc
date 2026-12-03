@@ -198,7 +198,13 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
   if (selected.length && sourceDir) {
     try { sharedSourceIndex = SourceIndex.load(sourceDir) } catch { sharedSourceIndex = null }
   }
-  const previousRecordById = new Map((previousSnapshot?.records || []).map(row => [row.record_id, row]))
+  const previousSharedRecordByKey = new Map()
+  for (const row of previousSnapshot?.records || []) {
+    const prevPage = row?.shared_page?.page
+    if (!prevPage) continue
+    const key = `${row.record_id}\0${prevPage}`
+    if (!previousSharedRecordByKey.has(key)) previousSharedRecordByKey.set(key, row)
+  }
   const activeByKey = new Map(active.pages.map(entry => [`${entry.record}\0${entry.page}`, entry]))
   for (const record of selected) {
     const route = context.routesByRecordId.get(record.record_id)
@@ -219,8 +225,8 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
       try { renderTargets = planFetchTargets({record, sourceDir, baselineRoot, rootToken, page: route.page, navigation, previousSnapshot, group, sourceIndex: sharedSourceIndex}) } catch { renderTargets = null }
     }
     let images = null
-    const previousRecord = previousRecordById.get(record.record_id)
-    if (previousRecord?.shared_page?.page === route.page && previousRecord.shared_page.record) {
+    const previousRecord = previousSharedRecordByKey.get(`${record.record_id}\0${route.page}`)
+    if (previousRecord?.shared_page?.record) {
       try { images = renderIdentity.receiptImages(JSON.parse(regularBytes(baselineRoot, previousRecord.shared_page.record)).inputs.images) } catch { images = null }
     }
     const identity = renderIdentity.renderIdentity({

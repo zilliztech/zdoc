@@ -235,13 +235,16 @@ async function generateSharedSources(options, dependencies = {}) {
   // fallback isolation if any record carries distinct evidence or invalid state.
   const verifiedInventories = new Set()
   const assertInventoryOnce = (root, inventory) => {
+    if (!Array.isArray(inventory)) return fetch.assertInventory(root, inventory)
     const key = `${root}\0${fetch.digest(JSON.stringify(inventory))}`
     if (verifiedInventories.has(key)) return
     fetch.assertInventory(root, inventory)
     verifiedInventories.add(key)
   }
   let sharedSourceIndex = null
-  try { sharedSourceIndex = SourceIndex.load(sourceDir) } catch { sharedSourceIndex = null }
+  if (selected.length && sourceDir) {
+    try { sharedSourceIndex = SourceIndex.load(sourceDir) } catch { sharedSourceIndex = null }
+  }
   let baselineActiveCache = {loaded: false, value: null}
   const getBaselineActiveState = () => {
     if (!baselineActiveCache.loaded) baselineActiveCache = {loaded: true, value: readActiveState(baselineRoot, group)}
