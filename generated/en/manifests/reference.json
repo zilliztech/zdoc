@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "c841801105931382cc6bf3f4ccd23e29fc771240",
+  "sourceCommit": "0c9b107018cf51a2b5b77311cc977688d62d67a3",
   "records": [
     {
       "manual": "cli",
@@ -6380,7 +6380,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/create-cloud-role-v2.mdx",
-      "sourceHash": "90c5ab216a84e8ab5d008a0d8c597b5ce65ddba4e392046d008520fb08e2fe40"
+      "sourceHash": "7ad95faa0a75bd4e0579d2fafb8b8077f9f88c6e1f241b60cbc2362b0dee8399"
     },
     {
       "manual": "rest",
