@@ -12,7 +12,7 @@
       "next": "787f9f64ce2a6ed275cc235cbde3f9f45435a072"
     },
     "tools": {
-      "zdoc": "a28ffc721f8395a86e98de7c4524ad5dfa7fbe65"
+      "zdoc": "27c98072fe9686c61a44e3214f3e3ed01cf0c136"
     },
     "config": {
       "files": [
@@ -57,8 +57,32 @@
           "sha256": "41a0c1f3bd846962c6bc3ad5628ed93a7ef75c62b3e393679dc2845ebf06dafa"
         },
         {
+          "path": "content/create-collection-external-source.md",
+          "sha256": "53fd62805eb9faaa954b52f5e75a77ead0e14f9f6291b9bd0a60782f8c60e534"
+        },
+        {
+          "path": "content/create-collection-external-spec.md",
+          "sha256": "466a5be4c04efed3d3330698615301b1e9643cf2a6080bd15b7673a57b3f0a2e"
+        },
+        {
           "path": "content/getTelemetry.md",
           "sha256": "8024af4c65a65651983ddb862de93c1c2a17b94bdd1990a652fae62c45f78738"
+        },
+        {
+          "path": "content/milvus-client-console.md",
+          "sha256": "95d443d5610d02a80586d7c8add45cae7a747eeba1f27e39fe452afcdd375a28"
+        },
+        {
+          "path": "content/milvus-client-ssl.md",
+          "sha256": "d22d422650094380186f5e6f4d42cccee0428cb2d84ee7cea52fe37ad840b933"
+        },
+        {
+          "path": "content/refresh-external-source.md",
+          "sha256": "fb7d8320338feb978b476991fdca602c6caeb8dc2c16fc9d1d6428f62d998e19"
+        },
+        {
+          "path": "content/refresh-external-spec.md",
+          "sha256": "419dfe2d0c459a97bf16193f7edc9a3c6282d7a33729e84a0285fadcfe3b7efd"
         },
         {
           "path": "manual.yaml",
