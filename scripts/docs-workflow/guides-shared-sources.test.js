@@ -1545,6 +1545,147 @@ test('fallback shared parent keeps Feishu children through sidebar projection an
   require('../validate-guides-source-contract').validateGuidesSourceContract({snapshot, target: 'zilliz.saas', outputDir, sidebar: projected})
   require('../validate-guides-coverage').validateGuidesCoverage({outputDir, sidebar: projected})
 })
+
+test('projectFallbackSidebar handles PR #1511 flattened baseline transition and Level-2 chapter hats', async t => {
+  const api = require('../../packages/docs-tooling/src/lark/sharedPagePublication')
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wp9-chapter-hat-fallback-'))
+  t.after(() => fs.rmSync(root, {recursive: true, force: true}))
+
+  // 1) Rollback transition: historical dev commit has PR #1511 top-level flattened Development/Management hats,
+  // while current result has categorized Development/Management tables.
+  const devNav = [
+    {record_id: 'rec-connect', table_id: 'tbldev', table_name: 'Development', placement_type: 'canonical', slug: 'connect', title: 'Connect', labels: 'Connect', doc_token: 'connect', parent_record_ids: [], order: 0, targets: ['zilliz.saas'], progress: 'Published'},
+    {record_id: 'rec-search', table_id: 'tbldev', table_name: 'Development', placement_type: 'canonical', slug: 'search', title: 'Search', labels: 'Search', doc_token: 'search', parent_record_ids: [], order: 1, targets: ['zilliz.saas'], progress: 'Published'},
+    {record_id: 'rec-db', table_id: 'tbldev', table_name: 'Development', placement_type: 'canonical', slug: 'database', title: 'Database', labels: 'Database', doc_token: 'db', parent_record_ids: [], order: 2, targets: ['zilliz.saas'], progress: 'Published'},
+  ]
+  const hat = label => ({type: 'html', value: `<span class="sidebar-chapter-hat">${label}</span>`, defaultStyle: false, className: 'sidebar-chapter-hat'})
+  const getStartedDoc = {type: 'doc', id: 'tutorials/get-started/start', label: 'Start', key: 'doc:tutorials/get-started/start'}
+  const getStarted = {type: 'category', label: 'Get Started', key: 'category:tutorials/get-started', items: [getStartedDoc]}
+  const connectDoc = {type: 'doc', id: 'tutorials/development/connect', label: 'Connect', key: 'doc:tutorials/development/connect'}
+  const searchDoc = {type: 'doc', id: 'tutorials/development/search', label: 'Search', key: 'doc:tutorials/development/search'}
+  const dbDoc = {type: 'doc', id: 'tutorials/development/database', label: 'Database', key: 'doc:tutorials/development/database'}
+  const mgmtOrg = {type: 'doc', id: 'tutorials/management/org', label: 'Organizations', key: 'doc:tutorials/management/org'}
+  const toolsDoc = {type: 'doc', id: 'tutorials/tools/cli', label: 'CLI', key: 'doc:tutorials/tools/cli'}
+  const toolsCategory = {type: 'category', label: 'Tools', key: 'category:tutorials/tools', items: [toolsDoc]}
+  const archDoc = {type: 'doc', id: 'tutorials/architecture/overview', label: 'Overview', key: 'doc:tutorials/architecture/overview'}
+  const archCategory = {type: 'category', label: 'Architecture', key: 'category:tutorials/architecture', items: [archDoc]}
+  const flattenedHistorical = [getStarted, hat('Development'), connectDoc, searchDoc, dbDoc, hat('Management'), mgmtOrg, toolsCategory, archCategory]
+  await write(root, 'generated/en/sidebars/guides.sidebar.js', `module.exports = ${JSON.stringify(flattenedHistorical)}\n`)
+  await git(root, 'init', '--quiet', '--initial-branch=dev', '--template='); await git(root, 'add', '.'); await git(root, 'commit', '--quiet', '-m', 'Flattened baseline')
+  const flattenedCommit = await git(root, 'rev-parse', 'HEAD')
+
+  const handoffRollback = {
+    bundle: {
+      dev_commit: flattenedCommit,
+      preparation: {previous_snapshot: {schema_version: 3, manual: 'guides', navigation_records: devNav, records: devNav}},
+      outcomes: [{status: 'fallback', record_id: 'rec-search', baseline: {outputs: [{path: 'content/en/guides/tutorials/development/search.md'}]}}],
+    },
+  }
+  const mgmtCategory = {type: 'category', label: 'Management', key: 'category:tutorials/management', items: [mgmtOrg]}
+  const devCategoryPartial = {type: 'category', label: 'Development', key: 'category:tutorials/development', items: [connectDoc, dbDoc]}
+  const restoredIntoExisting = api.projectFallbackSidebar([getStarted, devCategoryPartial, mgmtCategory, toolsCategory, archCategory], handoffRollback, 'guides', root)
+  assert.deepEqual(restoredIntoExisting, [
+    getStarted,
+    {type: 'category', label: 'Development', key: 'category:tutorials/development', items: [connectDoc, searchDoc, dbDoc]},
+    mgmtCategory,
+    toolsCategory,
+    archCategory,
+  ])
+
+  // Even if Development had zero surviving items, it restores as a Level-1 category BEFORE Management (never leaking to Level 1).
+  const restoredNewTable = api.projectFallbackSidebar([getStarted, mgmtCategory, toolsCategory, archCategory], handoffRollback, 'guides', root)
+  assert.deepEqual(restoredNewTable, [
+    getStarted,
+    {type: 'category', label: 'Development', key: 'category:tutorials/development', items: [searchDoc]},
+    mgmtCategory,
+    toolsCategory,
+    archCategory,
+  ])
+
+  // Regression guard (P0): restoring a regular table AFTER flattened Management (e.g. Tools) must NEVER leak Management's HTML hat onto Level 1.
+  const toolsNav = [{record_id: 'rec-cli', table_id: 'tbltools', table_name: 'Tools', placement_type: 'canonical', slug: 'cli', title: 'CLI', labels: 'CLI', doc_token: 'cli', parent_record_ids: [], order: 0, targets: ['zilliz.saas'], progress: 'Published'}]
+  const handoffTools = {
+    bundle: {
+      dev_commit: flattenedCommit,
+      preparation: {previous_snapshot: {schema_version: 3, manual: 'guides', navigation_records: toolsNav, records: toolsNav}},
+      outcomes: [{status: 'fallback', record_id: 'rec-cli', baseline: {outputs: [{path: 'content/en/guides/tutorials/tools/cli.md'}]}}],
+    },
+  }
+  const devCategoryFull = {type: 'category', label: 'Development', key: 'category:tutorials/development', items: [connectDoc, searchDoc, dbDoc]}
+  assert.deepEqual(
+    api.projectFallbackSidebar([getStarted, devCategoryFull, mgmtCategory, archCategory], handoffTools, 'guides', root),
+    [getStarted, devCategoryFull, mgmtCategory, toolsCategory, archCategory],
+  )
+
+  // Regression guard (P1): restoring a table BEFORE flattened Development/Management (Get Started) preserves its leading Level-1 position.
+  const startNav = [{record_id: 'rec-start', table_id: 'tblstart', table_name: 'Get Started', placement_type: 'canonical', slug: 'start', title: 'Start', labels: 'Start', doc_token: 'start', parent_record_ids: [], order: 0, targets: ['zilliz.saas'], progress: 'Published'}]
+  const handoffStart = {
+    bundle: {
+      dev_commit: flattenedCommit,
+      preparation: {previous_snapshot: {schema_version: 3, manual: 'guides', navigation_records: startNav, records: startNav}},
+      outcomes: [{status: 'fallback', record_id: 'rec-start', baseline: {outputs: [{path: 'content/en/guides/tutorials/get-started/start.md'}]}}],
+    },
+  }
+  assert.deepEqual(
+    api.projectFallbackSidebar([devCategoryFull, mgmtCategory, toolsCategory, archCategory], handoffStart, 'guides', root),
+    [getStarted, devCategoryFull, mgmtCategory, toolsCategory, archCategory],
+  )
+
+  // 2) Level-2 chapter hats inside a product table: historical restore keeps distinct hat keys, restores missing hats,
+  // and bounds insertion to the item's chapter slice even when a brand-new chapter hat was inserted in current.
+  const vdbNav = [
+    {record_id: 'rec-vdb-dev1', table_id: 'tblvdb', table_name: 'Vector Database', placement_type: 'canonical', slug: 'search', title: 'Search', labels: 'Search', doc_token: 'vdb-dev1', parent_record_ids: [], order: 0, chapter: 'Development', targets: ['zilliz.saas'], progress: 'Published'},
+    {record_id: 'rec-vdb-dev2', table_id: 'tblvdb', table_name: 'Vector Database', placement_type: 'canonical', slug: 'index', title: 'Index', labels: 'Index', doc_token: 'vdb-dev2', parent_record_ids: [], order: 1, chapter: 'Development', targets: ['zilliz.saas'], progress: 'Published'},
+    {record_id: 'rec-vdb-mgmt', table_id: 'tblvdb', table_name: 'Vector Database', placement_type: 'canonical', slug: 'clusters', title: 'Clusters', labels: 'Clusters', doc_token: 'vdb-mgmt', parent_record_ids: [], order: 2, chapter: 'Management', targets: ['zilliz.saas'], progress: 'Published'},
+  ]
+  const vdbDev1Doc = {type: 'doc', id: 'tutorials/vector-database/search', label: 'Search', key: 'doc:tutorials/vector-database/search'}
+  const vdbDev2Doc = {type: 'doc', id: 'tutorials/vector-database/index', label: 'Index', key: 'doc:tutorials/vector-database/index'}
+  const vdbMgmtDoc = {type: 'doc', id: 'tutorials/vector-database/clusters', label: 'Clusters', key: 'doc:tutorials/vector-database/clusters'}
+  const vdbNewAgentDoc = {type: 'doc', id: 'tutorials/vector-database/agents', label: 'Agents', key: 'doc:tutorials/vector-database/agents'}
+  const vdbFull = {type: 'category', label: 'Vector Database', key: 'category:tutorials/vector-database', items: [hat('Development'), vdbDev1Doc, vdbDev2Doc, hat('Management'), vdbMgmtDoc]}
+  await write(root, 'generated/en/sidebars/guides.sidebar.js', `module.exports = ${JSON.stringify([vdbFull])}\n`)
+  await git(root, 'add', '.'); await git(root, 'commit', '--quiet', '-m', 'Level-2 chapter hats baseline')
+  const chapterCommit = await git(root, 'rev-parse', 'HEAD')
+
+  const handoffChapterMgmt = {
+    bundle: {
+      dev_commit: chapterCommit,
+      preparation: {previous_snapshot: {schema_version: 3, manual: 'guides', navigation_records: vdbNav, records: vdbNav}},
+      outcomes: [{status: 'fallback', record_id: 'rec-vdb-mgmt', baseline: {outputs: [{path: 'content/en/guides/tutorials/vector-database/clusters.md'}]}}],
+    },
+  }
+  const vdbOnlyDev = {type: 'category', label: 'Vector Database', key: 'category:tutorials/vector-database', items: [hat('Development'), vdbDev1Doc, vdbDev2Doc]}
+  assert.deepEqual(api.projectFallbackSidebar([vdbOnlyDev], handoffChapterMgmt, 'guides', root), [vdbFull])
+
+  // New chapter hat inserted between Development and Management in current: Development fallback stays inside Development, not Agentbase.
+  const handoffChapterDev2 = {
+    bundle: {
+      dev_commit: chapterCommit,
+      preparation: {previous_snapshot: {schema_version: 3, manual: 'guides', navigation_records: vdbNav, records: vdbNav}},
+      outcomes: [{status: 'fallback', record_id: 'rec-vdb-dev2', baseline: {outputs: [{path: 'content/en/guides/tutorials/vector-database/index.md'}]}}],
+    },
+  }
+  const vdbWithNewHat = {type: 'category', label: 'Vector Database', key: 'category:tutorials/vector-database', items: [hat('Development'), vdbDev1Doc, hat('Agentbase'), vdbNewAgentDoc, hat('Management'), vdbMgmtDoc]}
+  assert.deepEqual(
+    api.projectFallbackSidebar([vdbWithNewHat], handoffChapterDev2, 'guides', root),
+    [{type: 'category', label: 'Vector Database', key: 'category:tutorials/vector-database', items: [hat('Development'), vdbDev1Doc, vdbDev2Doc, hat('Agentbase'), vdbNewAgentDoc, hat('Management'), vdbMgmtDoc]}],
+  )
+
+  // 3) Containers rebuild path (no historical workspace) restores Level-2 chapter hats in Bitable first-appearance order
+  // even when an earlier chapter (Development) fell back while a later chapter (Management) survived.
+  assert.deepEqual(api.projectFallbackSidebar([vdbOnlyDev], handoffChapterMgmt, 'guides'), [vdbFull])
+  const handoffChapterDev1 = {
+    bundle: {
+      preparation: {previous_snapshot: {schema_version: 3, manual: 'guides', navigation_records: vdbNav, records: vdbNav}},
+      outcomes: [{status: 'fallback', record_id: 'rec-vdb-dev1', baseline: {outputs: [{path: 'content/en/guides/tutorials/vector-database/search.md'}]}}],
+    },
+  }
+  const vdbOnlyMgmt = {type: 'category', label: 'Vector Database', key: 'category:tutorials/vector-database', items: [hat('Management'), vdbMgmtDoc]}
+  assert.deepEqual(
+    api.projectFallbackSidebar([vdbOnlyMgmt], handoffChapterDev1, 'guides'),
+    [{type: 'category', label: 'Vector Database', key: 'category:tutorials/vector-database', items: [hat('Development'), vdbDev1Doc, hat('Management'), vdbMgmtDoc]}],
+  )
+})
 test('[9-3][OWNERSHIP_REVERTED] an activated record removed from Base or demoted from publishable canonical fails the run by name', {timeout: 120000}, async t => {
   const options = await fixture(t, {active: true})
   const demote = [
