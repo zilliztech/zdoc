@@ -59,7 +59,7 @@ API 密钥用于验证向 Zilliz Cloud 发送请求的用户和应用程序的�
 
 1. 复制或下载 密钥，并将其安全保存。
 
-    ![VuYvbfJRHo5GK5xJoH5c7FzcndY](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/vuyvbfjrho5gk5xjoh5c7fzcndy.png "VuYvbfJRHo5GK5xJoH5c7FzcndY")
+    ![QGYVbcd18oLIaHx7w8CcESPMnjb](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/qgyvbcd18oliahx7w8ccespmnjb.png "QGYVbcd18oLIaHx7w8CcESPMnjb")
 
 </Procedures>
 
@@ -75,7 +75,7 @@ API 密钥用于验证向 Zilliz Cloud 发送请求的用户和应用程序的�
 
 1. 查看 密钥 的可用详情和状态。
 
-    ![MIpRbNwEioipZ0xx8wLcw2v9n9g](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/miprbnweioipz0xx8wlcw2v9n9g.png "MIpRbNwEioipZ0xx8wLcw2v9n9g")
+    ![P8nZbnaBdoHjcxxCKHGcB0XTnGU](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/p8nzbnabdohjcxxckhgcb0xtngu.png "P8nZbnaBdoHjcxxCKHGcB0XTnGU")
 
 </Procedures>
 
@@ -111,11 +111,11 @@ API 密钥用于验证向 Zilliz Cloud 发送请求的用户和应用程序的�
 
 1. 打开服务账号的 API 密钥 列表。
 
-    ![PJwcwo970hJAVTbmcFgcGxnqn2b](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/PJwcwo970hJAVTbmcFgcGxnqn2b.png)
+    ![JWcQwROLDhs87MbtlKecnI4Enbd](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/JWcQwROLDhs87MbtlKecnI4Enbd.png)
 
-1. 找到目标 密钥，选择删除操作。
+1. 找到目标 密钥，选择**删除**操作。
 
-    ![HnQqbIzRaoUiCoxdqoPcH9CvnOh](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/hnqqbizraouicoxdqopch9cvnoh.png "HnQqbIzRaoUiCoxdqoPcH9CvnOh")
+    ![KtGNbonr3oaA6ZxAjl7cLkUdn7f](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/ktgnbonr3oaa6zxajl7clkudn7f.png "KtGNbonr3oaA6ZxAjl7cLkUdn7f")
 
 1. 查看警告信息并确认删除。
 
@@ -155,7 +155,7 @@ API 密钥用于验证向 Zilliz Cloud 发送请求的用户和应用程序的�
 
 打开个人密钥设置，查看可用的元数据。
 
-![AP45bPosLoXKQGxoAducj1IhnAf](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/ap45bposloxkqgxoaducj1ihnaf.png "AP45bPosLoXKQGxoAducj1IhnAf")
+![XCQGb9tEDo69B7xO8MActMnQnab](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/xcqgb9tedo69b7xo8mactmnqnab.png "XCQGb9tEDo69B7xO8MActMnQnab")
 
 <Procedures>
 
@@ -183,11 +183,11 @@ API 密钥用于验证向 Zilliz Cloud 发送请求的用户和应用程序的�
 
 1. 单击**重置**。
 
-    ![MCYFbxAHloUkc5x5UVAcLJ7Unge](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/mcyfbxahloukc5x5uvaclj7unge.png "MCYFbxAHloUkc5x5UVAcLJ7Unge")
+    ![AhDdb56yCoBm8AxOTU0cuuMHnCg](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/ahddb56ycobm8axotu0cuumhncg.png "AhDdb56yCoBm8AxOTU0cuuMHnCg")
 
 1. 在对话框中输入“reset”，然后单击**重置**。
 
-    ![Pk4tbbdreoJO4WxLGEGcNRMSnCc](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/pk4tbbdreojo4wxlgegcnrmsncc.png "Pk4tbbdreoJO4WxLGEGcNRMSnCc")
+    ![QiDEbowgEoZWX9xGdDFcrQSqnLn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/qidebowgeozwx9xgddfcrqsqnln.png "QiDEbowgEoZWX9xGdDFcrQSqnLn")
 
 </Procedures>
 

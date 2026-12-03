@@ -619,7 +619,7 @@
   "records": [
     {
       "path": "content/zh-CN/byoc/tutorials/client-libraries/install-sdks.md",
-      "sha256": "64758167ea669d0e09661345b7fc866d72962c49fee65fa31849ada8e8845945",
+      "sha256": "4d2963b5ababb195683c8e0f75deb455849023d9113a07124ba95ccc35b67bec",
       "docToken": "Jo4bwNi6zi4zlHkN2bWcewFYnDc",
       "revisionId": "727"
     },
@@ -1093,7 +1093,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-      "sha256": "4fa520fe0798fc8076cebbf99de4bc2685f09cde2fbfa8e3868cf54ea7c35c90",
+      "sha256": "ccb38b08bd31f6e1fd53b0b1d2a09c61a1dc5bdb6afc5c25b08b0320e67c679a",
       "docToken": "JU6ZwfYLpilJ6vkncdzcLtFLnjf",
       "revisionId": "2004"
     },
@@ -1351,7 +1351,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/hybrid-search.md",
-      "sha256": "4a0abaeed460ab3a6cb261c6692794604f7ea702cad6f89baca1cae25c713da2",
+      "sha256": "a10ee6d02131e0a45cdefb5951dc309c20e1db6c698a79544ac44dad6f4a0b65",
       "docToken": "SU1DwjEeii0p2ik3odJcQ55Unbf",
       "revisionId": "3112"
     },
@@ -1675,9 +1675,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/authentication/manage-api-keys-next.md",
-      "sha256": "0b87c4fbd2046b9451406d66ed5a3ec83de0ddf9ed6808444e55ee60b7bb8c98",
+      "sha256": "117b16be8454142b76335b67db9b7fa7bb9dd918b4c0a9cf26e3333aed1a85cb",
       "docToken": "Fjz9wIldqis3VPkrBJncZGmKnRc",
-      "revisionId": "60"
+      "revisionId": "88"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/authentication/manage-api-keys.md",
@@ -1777,9 +1777,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster.md",
-      "sha256": "b5496bd5d73e0e81ef24436bce3e14fe7fcc42542358518790a83db4f56858cd",
+      "sha256": "4e370b6a5e12094af955420a8c120d4a6ba14c320ea7013a4d8d43d875b89768",
       "docToken": "MAFcwBTqqiR5YZkdkd4cADg0nub",
-      "revisionId": "2067"
+      "revisionId": "2070"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
@@ -1855,9 +1855,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/manage-service-accounts.md",
-      "sha256": "103e7f7dcc634c7aa8ad5c6c782c35136f888f8a2d0c046c3b31392b5da75827",
+      "sha256": "18860d1b39e457a93a6f8c377d622a57a074148ce52d3423c66d4315519de620",
       "docToken": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-      "revisionId": "27"
+      "revisionId": "41"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/single-sign-on-with-okta.md",
@@ -1879,9 +1879,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/limits/limits.md",
-      "sha256": "62030ebf3c112565db925a92224209de60c48e65f53ba7035dc75decaeee9a7f",
+      "sha256": "549184a8d9e23bbf013c53fa0e4fed014bbf09cca2a6ed4112a8789776d21ce9",
       "docToken": "A8UFwSbMniMl6IkpJkNc4HsHnLc",
-      "revisionId": "3911"
+      "revisionId": "3914"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/metrics-alerts/integrate-with-https-endpoint.md",
@@ -2137,7 +2137,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/client-libraries/install-sdks.md",
-      "sha256": "63789972fb3f7bddb023638a9d5b5843317d35a4a1323bec36410c1bd81a2bc4",
+      "sha256": "b282f2cd51d6ed6cb61effe54fd014b6979a2fa0417a87e8c6a418e80acad0f2",
       "docToken": "Jo4bwNi6zi4zlHkN2bWcewFYnDc",
       "revisionId": "727"
     },
@@ -2707,7 +2707,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-      "sha256": "fc96e49e37744b5bdf71bff127c0c8f7c861ac7409899064e9fdfe3edf7caab2",
+      "sha256": "94851f38805dc72514b486217c2cdca56178dcc6d3b70eb03c41c10a74b51e8e",
       "docToken": "JU6ZwfYLpilJ6vkncdzcLtFLnjf",
       "revisionId": "2004"
     },
@@ -2971,7 +2971,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/hybrid-search.md",
-      "sha256": "4716e0e59f31795c89c0b583cb433342498330c5e9088efedcf1889d8e6abf7c",
+      "sha256": "a49adcd6b8e2a8485ce902f7876b623d83ce9f10072726c0e6a99b80731db80b",
       "docToken": "SU1DwjEeii0p2ik3odJcQ55Unbf",
       "revisionId": "3112"
     },
@@ -3547,9 +3547,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/authentication/manage-api-keys-next.md",
-      "sha256": "05813da4999d6ed2eccd79a8b29568cb77de4b0e894e9d6766de0640bf3712f5",
+      "sha256": "d57d971ae3841e53bf3167c5a262cd97afda1e57d906ad911b6ec0823824e37b",
       "docToken": "Fjz9wIldqis3VPkrBJncZGmKnRc",
-      "revisionId": "60"
+      "revisionId": "88"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/authentication/manage-api-keys.md",
@@ -3697,9 +3697,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster.md",
-      "sha256": "ee5045da77a6a3bd3daca852e1e2c8cfaeac1dcdbb65ee36eb0d292204585a95",
+      "sha256": "8011e02e9b62d9172b7a77fe9f5ad203d15fbd37701dfff30db2ba3a90926728",
       "docToken": "MAFcwBTqqiR5YZkdkd4cADg0nub",
-      "revisionId": "2067"
+      "revisionId": "2070"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
@@ -3877,9 +3877,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-service-accounts.md",
-      "sha256": "e112128b26733ba8d133b3c042a8f664de632fc8cf9a7a080c8d88b84a9aae12",
+      "sha256": "a15fdbbcb06d01c08df21a0daed2223a5e37ca5a130c1a6471620f5e6d03c7f4",
       "docToken": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-      "revisionId": "27"
+      "revisionId": "41"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/single-sign-on-with-okta.md",
@@ -3907,9 +3907,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/limits/limits.md",
-      "sha256": "956a613239b059fd93cbf55f0110d028e07f86b7932802772bbd987a7ca1f390",
+      "sha256": "c3c3fb9858908bdc669bcd70dcb14371e4510cd1e869a1f5f8169761362baf5f",
       "docToken": "A8UFwSbMniMl6IkpJkNc4HsHnLc",
-      "revisionId": "3911"
+      "revisionId": "3914"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/integrate-with-https-endpoint.md",
@@ -4273,13 +4273,13 @@
     },
     {
       "path": "generated/zh-CN/sidebars/guides-byoc.sidebar.js",
-      "sha256": "e431840b42decf912070e73224cb2d22129ef07143185c5f1e124e507a8ac130",
+      "sha256": "8179ff376b30facda5c9bce13e7955161cd6b0692dd2ff58c6484e021a383763",
       "docToken": null,
       "revisionId": null
     },
     {
       "path": "generated/zh-CN/sidebars/guides.sidebar.js",
-      "sha256": "724b39a5d4a4f947f306a3928ce8931d75b69b6de2cb74fd28c7c517e539ae83",
+      "sha256": "ff0360c36bcbb122d016b9d216ed369f26289223a7e0e3a61ccf35b68c8c1774",
       "docToken": null,
       "revisionId": null
     },

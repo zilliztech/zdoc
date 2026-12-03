@@ -29,7 +29,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 概览\{#overview}
 
-服务账号是供应用程序或自动化工作负载使用的非人类身份。分配给服务账号的角色决定其对 Zilliz Cloud 资源的访问权限。API Key 用于验证服务账号的身份，并共享该服务账号的访问权限。有关创建和轮换 API Key 的详细信息，请参阅 API Keys。
+服务账号是供应用程序或自动化工作负载使用的非人类身份。分配给服务账号的角色决定其对 Zilliz Cloud 资源的访问权限。API Key 用于验证服务账号的身份，并共享该服务账号的访问权限。有关创建和轮换 API Key 的详细信息，请参阅 [API 密钥](./manage-api-keys-next)。
 
 <Admonition type="info" title="说明">
 

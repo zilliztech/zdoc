@@ -1348,7 +1348,7 @@ await client.AddFunctionFieldAsync(new AddFunctionFieldReq
 {
     CollectionName = "product_catalog",
     Field = FieldSchema.CreateSparseFloatVector("text_sparse", description: "BM25-generated sparse vector field"),
-    Function = FunctionSchema.CreateBm25("text_bm25", "text", "text_sparse"),
+    Function = new Function("text_bm25", FunctionType.Bm25, inputFieldNames: new[] { "text" }, outputFieldNames: new[] { "text_sparse" }),
     IndexParam = new IndexParam("text_sparse", "text_sparse", IndexType.SparseInvertedIndex, MetricType.Bm25)
     {
         ExtraParams = { ["inverted_index_algo"] = "DAAT_MAXSCORE", ["bm25_k1"] = "1.2", ["bm25_b"] = "0.75" }

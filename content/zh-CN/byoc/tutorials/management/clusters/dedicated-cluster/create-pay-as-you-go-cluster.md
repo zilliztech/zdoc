@@ -139,7 +139,7 @@ curl --request POST \
 
     默认情况下，Zilliz Cloud 使用稳定版（GA）Milvus 创建 Dedicated 集群，您无需在请求中指定 Milvus 版本。
 
-    以下为示例代码，请将示例中的 `{API_KEY}` 替换为您自己的Zilliz Cloud API 密钥。更多详情，请参考[创建 Dedicated 集群](/reference/restful/create-dedicated-cluster-v2)。
+    以下为示例代码，请将 `YOUR_API_KEY` 替换为您自己的 Zilliz Cloud API 密钥。更多详情，请参考[创建 Dedicated 集群](/reference/restful/create-dedicated-cluster-v2)。
 
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
@@ -164,7 +164,7 @@ curl --request POST \
 
     以下为参数说明：
 
-    - `{API_KEY}`：用于验证 API 请求的鉴权信息。请使用您自己的 Zilliz Cloud API 密钥。
+    - `TOKEN`：用于验证 API 请求的 Zilliz Cloud API 密钥。
 
     - `clusterName`：需要创建的集群名称。
 
@@ -184,12 +184,14 @@ curl --request POST \
 
     <Procedures>
 
-    1. 调用 **List Milvus Version** 接口，获取可用的 Milvus 版本。
+    1. 调用 **List Cluster Version Options** 接口，获取可用的 Milvus 版本。
 
         ```bash
+        export TOKEN="YOUR_API_KEY"
+        
         curl --request GET \
              --url "https://api.cloud.zilliz.com/v2/clusters/versions?regionId=gcp-us-west1" \
-             --header "Authorization: Bearer ${API_KEY}" \
+             --header "Authorization: Bearer ${TOKEN}" \
              --header "Accept: application/json"
         ```
 
@@ -197,8 +199,8 @@ curl --request POST \
 
         ```bash
         curl --request POST \
-             --url "https://api.cloud.zilliz.com/v2/clusters" \
-             --header "Authorization: Bearer ${API_KEY}" \
+             --url "https://api.cloud.zilliz.com/v2/clusters/createDedicated" \
+             --header "Authorization: Bearer ${TOKEN}" \
              --header "Accept: application/json" \
              --header "Content-Type: application/json" \
              --data-raw '{
@@ -209,7 +211,7 @@ curl --request POST \
                "cuType": "Performance-optimized",
                "cuSize": 1,
                "version": {
-                 "majorVersion": "3.0",
+                 "milvusVersion": "3.0.x",
                  "channel": "PUBLIC_PREVIEW"
                }
              }'

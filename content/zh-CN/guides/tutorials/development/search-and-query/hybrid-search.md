@@ -400,7 +400,7 @@ CollectionSchema schema = new()
         new FieldSchema("image_dense", DataType.FloatVector) { Dimension = 512 }
     }
 };
-schema.Functions.Add(FunctionSchema.CreateBm25("text_bm25_emb", "text", "text_sparse", "text bm25 embedding"));
+schema.Functions.Add(new Function("text_bm25_emb", FunctionType.Bm25, inputFieldNames: new[] { "text" }, outputFieldNames: new[] { "text_sparse" }));
 ```
 
 </TabItem>
