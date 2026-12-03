@@ -478,9 +478,22 @@ const functions = [{
 <TabItem value='csharp'>
 
 ```csharp
-// Note: milvus-sdk-csharp as of v3.0.0 cannot set text-embedding function
-// params (provider / model_name / integration_id) — FunctionSchema.Params is
-// not publicly settable. Use another SDK for the text embedding function.
+// Define embedding function specifically for embedding model provider
+var textEmbeddingFunction = new Function(
+    "voya",
+    FunctionType.TextEmbedding,
+    inputFieldNames: new[] { "document" },
+    outputFieldNames: new[] { "dense" })
+{
+    Params = new Dictionary<string, string>
+    {
+        ["provider"] = "voyageai",
+        ["model_name"] = "voyage-3-large"
+    }
+};
+
+// Add the configured embedding function to your existing collection schema
+schema.Functions.Add(textEmbeddingFunction);
 ```
 
 </TabItem>

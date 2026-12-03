@@ -386,9 +386,22 @@ const functions = [{
 <TabItem value='csharp'>
 
 ```csharp
-// Note: milvus-sdk-csharp as of v3.0.0 cannot set text-embedding function
-// params (provider / model_name / integration_id) — FunctionSchema.Params is
-// not publicly settable. Use another SDK for the Cohere embedding function.
+// Define embedding function specifically for embedding model provider
+var textEmbeddingFunction = new Function(
+    "cohere_func",
+    FunctionType.TextEmbedding,
+    inputFieldNames: new[] { "document" },
+    outputFieldNames: new[] { "dense" })
+{
+    Params = new Dictionary<string, string>
+    {
+        ["provider"] = "cohere",
+        ["model_name"] = "embed-english-v3.0"
+    }
+};
+
+// Add the configured embedding function to your existing collection schema
+schema.Functions.Add(textEmbeddingFunction);
 ```
 
 </TabItem>

@@ -49,7 +49,7 @@ API キーは、Zilliz Cloud にリクエストを送信するユーザーとア
 
 1. **Access Control** をクリックし、**Service Account** タブに切り替えます。
 
-1. サービスアカウントを見つけ、**API Keys** 列の数値をクリックします。
+1. サービスアカウントを見つけ、**Actions** の **...** をクリックします。次に、**Manage API Keys** を選択します。
 
     ![YdetwTqS9hX51Jblueicub4Nntb](https://zdoc-images.s3.us-west-2.amazonaws.com/YdetwTqS9hX51Jblueicub4Nntb.png)
 

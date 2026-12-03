@@ -1372,7 +1372,7 @@ var schema = new CollectionSchema { Name = "highlighter_demo" };
 schema.Fields.Add(new FieldSchema("id", DataType.Int64, isPrimaryKey: true, autoId: true));
 schema.Fields.Add(FieldSchema.CreateVarchar("text", maxLength: 2000, enableAnalyzer: true, enableMatch: true));
 schema.Fields.Add(new FieldSchema("sparse_vector", DataType.SparseFloatVector));
-schema.Functions.Add(FunctionSchema.CreateBm25("text_bm25", "text", "sparse_vector"));
+schema.Functions.Add(new Function("text_bm25", FunctionType.Bm25, inputFieldNames: new[] { "text" }, outputFieldNames: new[] { "sparse_vector" }));
 
 // Create collection and index
 await client.CreateCollectionAsync(new CreateCollectionReq

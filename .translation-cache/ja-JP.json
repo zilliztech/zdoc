@@ -1946,9 +1946,9 @@
       "translatedAt": "2026-11-30T16:56:56.817Z"
     },
     "content/en/guides/tutorials/development/function/text-embedding-funcs/cohere.md": {
-      "sourceHash": "d8d679f71794534640e6030162107897e19e28a09d61a9bb5116f3af58dfe155",
+      "sourceHash": "b6f43b1a7eb725762e9fac20c6269546d4668fa79a6602161824c9d50dbbce7a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/text-embedding-funcs/cohere.md",
-      "translatedAt": "2026-11-09T13:43:52.937Z"
+      "translatedAt": "2026-12-03T13:01:31.344Z"
     },
     "content/en/guides/tutorials/development/function/text-embedding-funcs/hugging-face.md": {
       "sourceHash": "dde4a774db1f8ca19567d8914dffb95b0b4fe138a5a9b8701fba74ba5fb81b14",
@@ -1956,14 +1956,14 @@
       "translatedAt": "2026-11-09T13:43:52.937Z"
     },
     "content/en/guides/tutorials/development/function/text-embedding-funcs/openai.md": {
-      "sourceHash": "3cabe6199fc76c462bd3f772f99378f40a95c097b4f70388718ea075d2f6ed35",
+      "sourceHash": "06e2af21afd871a6f3b9f1a3f31e7d739e27935659bc7425b95684e886dd57e0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/text-embedding-funcs/openai.md",
-      "translatedAt": "2026-11-09T13:43:52.937Z"
+      "translatedAt": "2026-12-03T13:01:31.344Z"
     },
     "content/en/guides/tutorials/development/function/text-embedding-funcs/voyage-ai.md": {
-      "sourceHash": "47c8770e5877b7f0bae89caa6f016ad4b5bd188df370494a623be5c5936f7396",
+      "sourceHash": "37b913644f35280502bd5b359106b5d510ee834c9938d4c491e3e777b1ef28be",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/text-embedding-funcs/voyage-ai.md",
-      "translatedAt": "2026-11-09T13:43:52.937Z"
+      "translatedAt": "2026-12-03T13:01:31.344Z"
     },
     "content/en/guides/tutorials/development/index/autoindex-explained.md": {
       "sourceHash": "5a1d144755d3bbb234b8274cefc257aecb6878d70946498c0f30a7e2985f6a5e",
@@ -2091,9 +2091,9 @@
       "translatedAt": "2026-08-04T05:07:59.067Z"
     },
     "content/en/guides/tutorials/development/schema/schema-best-practices/schema-design-hands-on.md": {
-      "sourceHash": "4326e6d6b6cc3dba39027a6b3146d4a816db1ab98fbfeae7fc4991da6b9845c4",
+      "sourceHash": "3a8d430dc3dd46f99f05fdc808e064b1d8956b66be47a06f28b6002f501dafce",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/schema-best-practices/schema-design-hands-on.md",
-      "translatedAt": "2026-11-05T13:58:33.841Z"
+      "translatedAt": "2026-12-03T13:01:31.344Z"
     },
     "content/en/guides/tutorials/development/schema/schema-best-practices/schema-design-with-structs.md": {
       "sourceHash": "2925fbc7466783bc30edae4c013ca70e74957fb982751c64cb76241b792621bc",
@@ -2166,9 +2166,9 @@
       "translatedAt": "2026-11-09T13:47:51.369Z"
     },
     "content/en/guides/tutorials/development/schema/use-text-field.md": {
-      "sourceHash": "30e29742d3b251d6217db96c9a80a4be7bbf5cdfebe54c6b7d71f7a9bffc507a",
+      "sourceHash": "e77649a153fb122102ff0dcbbf5067e8e19f4dbd2d55e0a251a8ce6fac6c428d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/use-text-field.md",
-      "translatedAt": "2026-11-27T08:46:21.875Z"
+      "translatedAt": "2026-12-03T13:01:31.344Z"
     },
     "content/en/guides/tutorials/development/schema/use-timestamptz-field.md": {
       "sourceHash": "a3aef1f7ae73e7916213786b29bd687f52f04d535ecb860d3bde8e51f0fc7b45",
@@ -2261,9 +2261,9 @@
       "translatedAt": "2026-12-01T02:26:47.777Z"
     },
     "content/en/guides/tutorials/development/search-and-query/hybrid-search.md": {
-      "sourceHash": "5ffb33e99749a38fbe784db72477442529d4a5f7cfceff4124379b78738465cd",
+      "sourceHash": "f910b8ffd3069de24ad95f689dfaaa9baa8979a4a3a828f6e9b99f49b42037e5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/hybrid-search.md",
-      "translatedAt": "2026-11-30T16:56:56.817Z"
+      "translatedAt": "2026-12-03T13:01:31.344Z"
     },
     "content/en/guides/tutorials/development/search-and-query/phrase-match.md": {
       "sourceHash": "2dc61380aeb2c1fa96d07a19188bc9607200adbd3aedce58d13d0cec13d81842",
@@ -2326,9 +2326,9 @@
       "translatedAt": "2026-10-30T19:47:43.830Z"
     },
     "content/en/guides/tutorials/development/search-and-query/text-highlighter.md": {
-      "sourceHash": "b7ff0f1e168cd76f1fef4a764990b06fb76c10dcd9294ff8ef038726fa63e6b2",
+      "sourceHash": "4c1af5b0aecce71c7a0b52142026841937829fe9716286a71dee8f9fb4e25a19",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/text-highlighter.md",
-      "translatedAt": "2026-11-26T19:43:14.748Z"
+      "translatedAt": "2026-12-03T13:01:31.344Z"
     },
     "content/en/guides/tutorials/development/search-and-query/text-match.md": {
       "sourceHash": "796fd4e894db3bf25abc52d1842dd58f237084850359bff95590539f611053ee",
@@ -2761,9 +2761,9 @@
       "translatedAt": "2026-11-10T13:30:20.760Z"
     },
     "content/en/guides/tutorials/management/authentication/manage-api-keys-next.md": {
-      "sourceHash": "1c33cece6698a6cf95bae34df9114cb63e0e0d8898a17a856ffc4f45ea9bd2b9",
+      "sourceHash": "781a8622ee1392951c23d396ba4a9f800a0d5950a7d989de3694dec34d99f814",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/authentication/manage-api-keys-next.md",
-      "translatedAt": "2026-12-02T16:59:50.942Z"
+      "translatedAt": "2026-12-03T13:01:31.344Z"
     },
     "content/en/guides/tutorials/management/authentication/manage-api-keys.md": {
       "sourceHash": "f2617f9ca370c179f13931356bb6e6c910f135eda45e3a69ef0dddbc9b81ec91",
@@ -2796,9 +2796,9 @@
       "translatedAt": "2026-11-10T13:30:20.760Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md": {
-      "sourceHash": "46732ee7023c5896ad0acda72964316462de3013eb7578c0660806a45494a5f1",
+      "sourceHash": "df7aab2a11aad8b2f06f6f9aac8d19ee099fd62b8b9c77c4e8e8ea84b3f39db4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "translatedAt": "2026-11-23T03:50:36.587Z"
+      "translatedAt": "2026-12-03T13:01:31.344Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
       "sourceHash": "7ba4ce9c7a6214add749d8cbe0748fb7acd3c9c353f523ed2778761e42ab94e7",
@@ -2906,9 +2906,9 @@
       "translatedAt": "2026-12-02T17:03:34.779Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
-      "sourceHash": "7d470451b3f4a48a7e647e0a009d7716eb9f91fb07cd8334274adec47bfe8fe4",
+      "sourceHash": "de43deece5edb8bb09184c3804bacddc68519dd35aed47e0c1a832c6472b286f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "translatedAt": "2026-11-23T03:50:36.587Z"
+      "translatedAt": "2026-12-03T13:01:31.344Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
       "sourceHash": "fafb439d22bac1bee1c35cfb591f234c002f1c9d22549370e89c2d541afdde92",
@@ -3161,9 +3161,9 @@
       "translatedAt": "2026-10-28T03:00:26.017Z"
     },
     "content/en/guides/tutorials/management/limits/limits.md": {
-      "sourceHash": "9ffee8ec30b5263acecaccd350c72a1ffb5ee086110891b1eca1436e22b6305f",
+      "sourceHash": "c65aa5f417db15103d0f2304316dfcd0b2289e32b957aae857952363392740eb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/limits/limits.md",
-      "translatedAt": "2026-12-01T14:07:40.666Z"
+      "translatedAt": "2026-12-03T13:01:31.344Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/manage-notification-channels.md": {
       "sourceHash": "d2c31aecd0a69746128078f0a98ab1b6056d4364c7613456bbc58be3d0385efa",

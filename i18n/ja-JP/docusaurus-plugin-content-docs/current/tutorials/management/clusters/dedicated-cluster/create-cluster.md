@@ -87,7 +87,7 @@ Dedicated クラスターは、一貫して予測可能なパフォーマンス�
 
     </NextChannel>
 
-1. **Create Cluster** をクリックします。
+1. **Create クラスター** をクリックします。
 
 </Procedures>
 
@@ -166,7 +166,7 @@ curl --request POST \
 
     デフォルトでは、Zilliz Cloud は安定版（GA）の Milvus バージョンで Dedicated クラスターを作成します。リクエストで Milvus バージョンを指定する必要はありません。
 
-    リクエストは次の例のようになります。ここで、`{API_KEY}` は認証に使用する API キーです。詳細については、[Create Dedicated クラスター](/reference/restful/create-dedicated-cluster-v2) を参照してください。
+    リクエストは次の例のようになります。`YOUR_API_KEY` をご自身の API キーに置き換えてください。詳細については、[Create Dedicated クラスター](/reference/restful/create-dedicated-cluster-v2) を参照してください。
 
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
@@ -191,7 +191,7 @@ curl --request POST \
 
     上記のコマンドでは、次のとおりです。
 
-    - `{API_KEY}`: API リクエストの認証に使用する資格情報です。値をご自身の値に置き換えてください。
+    - `TOKEN`: リクエストの認証に使用する API キーです。
 
     - `clusterName`: 作成するクラスターの名前です。
 
@@ -225,12 +225,14 @@ curl --request POST \
 
     <Procedures>
 
-    1. **List Milvus Version** を使用して、利用可能な Milvus バージョンを取得します。
+    1. **List Cluster Version Options** を使用して、利用可能な Milvus バージョンを取得します。
 
         ```bash
+        export TOKEN="YOUR_API_KEY"
+        
         curl --request GET \
              --url "https://api.cloud.zilliz.com/v2/clusters/versions?regionId=gcp-us-west1" \
-             --header "Authorization: Bearer ${API_KEY}" \
+             --header "Authorization: Bearer ${TOKEN}" \
              --header "Accept: application/json"
         ```
 
@@ -243,20 +245,20 @@ curl --request POST \
             {
               "regionId": "gcp-us-west1",
               "versions": [
-                {"majorVersion": "2.6", "channel": "GA"},
-                {"majorVersion": "3.0", "channel": "PUBLIC_PREVIEW"}
+                {"milvusVersion": "2.6.x", "channel": "GA"},
+                {"milvusVersion": "3.0.x", "channel": "PUBLIC_PREVIEW"}
               ]
             }
           ]
         }
         ```
 
-    1. レスポンスからバージョンを選択し、クラスター作成リクエストで指定します。
+    1. 対象リージョンで返されたバージョンオブジェクトを選択し、クラスター作成リクエストで指定します。例を利用可能なオプションに置き換えてください。
 
         ```bash
         curl --request POST \
-             --url "https://api.cloud.zilliz.com/v2/clusters" \
-             --header "Authorization: Bearer ${API_KEY}" \
+             --url "https://api.cloud.zilliz.com/v2/clusters/createDedicated" \
+             --header "Authorization: Bearer ${TOKEN}" \
              --header "Accept: application/json" \
              --header "Content-Type: application/json" \
              --data-raw '{
@@ -267,13 +269,13 @@ curl --request POST \
                "cuType": "Performance-optimized",
                "cuSize": 1,
                "version": {
-                 "majorVersion": "3.0",
+                 "milvusVersion": "3.0.x",
                  "channel": "PUBLIC_PREVIEW"
                }
              }'
         ```
 
-        - `version.majorVersion`: クエリによって返される Milvus のバージョン系列で、先頭の `v` やパッチ番号は含みません。
+        - `version.milvusVersion`: クエリによって返される Milvus バージョンファミリーです。`x` はパッチのプレースホルダーです（例：`3.0.x`）。
 
         - `version.channel`: クエリによって返されるリリースチャネルです。値は `GA` または `PUBLIC_PREVIEW` のいずれかです。
 

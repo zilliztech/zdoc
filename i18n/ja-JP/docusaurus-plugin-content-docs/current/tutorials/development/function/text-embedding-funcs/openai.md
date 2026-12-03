@@ -394,8 +394,22 @@ const openaiFunc = {
 <TabItem value='csharp'>
 
 ```csharp
-// Note: text embedding functions are not yet supported in milvus-sdk-csharp as of v3.0.0
-// (FunctionSchema.Params cannot be populated externally).
+// Define embedding function (example: OpenAI provider)
+var textEmbeddingFunction = new Function(
+    "openai_embedding",
+    FunctionType.TextEmbedding,
+    inputFieldNames: new[] { "document" },
+    outputFieldNames: new[] { "dense" })
+{
+    Params = new Dictionary<string, string>
+    {
+        ["provider"] = "openai",
+        ["model_name"] = "text-embedding-3-small"
+    }
+};
+
+// Add the configured embedding function to your existing collection schema
+schema.Functions.Add(textEmbeddingFunction);
 ```
 
 </TabItem>
