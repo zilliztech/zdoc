@@ -52,7 +52,7 @@ Zilliz Cloud has upgraded MFA for enhanced account security. Starting **November
 
 The following demo shows how to enable MFA for your own account. The demo uses Microsoft Authenticator as an example, but you can use any TOTP-compatible authenticator app.
 
-<Supademo id="cmi72ns5s4jwob7b4ul2t1zz5?utm_source=link" title=""  />
+<Supademo id="cmi72ns5s4jwob7b4ul2t1zz5" title=""  />
 
 <Procedures>
 
@@ -84,7 +84,7 @@ If your organization has [MFA enforcement](./multi-factor-auth#enforce-mfa-for-a
 
 The following demo shows how to disable MFA for your own account.
 
-<Supademo id="cmi7297fo4jq8b7b448ydxlhk?utm_source=link" title=""  />
+<Supademo id="cmi7297fo4jq8b7b448ydxlhk" title=""  />
 
 <Procedures>
 
@@ -122,7 +122,7 @@ When organization-level MFA enforcement is enabled:
 
 The following demo shows how to enforce MFA for an organization.
 
-<Supademo id="cmi71danb4is0b7b4eogo3s07?utm_source=link" title=""  />
+<Supademo id="cmi71danb4is0b7b4eogo3s07" title=""  />
 
 <Procedures>
 
@@ -152,7 +152,7 @@ When organization-level MFA enforcement is disabled:
 
 The following demo shows how to disable MFA enforcement for an organization.
 
-<Supademo id="cmi71q0gk4j6hb7b4xiywity3?utm_source=link" title=""  />
+<Supademo id="cmi71q0gk4j6hb7b4xiywity3" title=""  />
 
 <Procedures>
 

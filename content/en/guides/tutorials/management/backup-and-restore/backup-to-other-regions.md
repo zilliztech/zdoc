@@ -72,7 +72,7 @@ You can enable cross-region backup either when [creating a backup manually](./cr
 
 The following demo shows how to use cross-region backup when manually creating a backup. For details about how to use cross-region backup while scheduling automatic backups, refer to [Schedule Automatic Backups](./schedule-automatic-backups).
 
-<Supademo id="cmgkg6um62deokrn973s89qfx?utm_source=link" title=""  />
+<Supademo id="cmgkg6um62deokrn973s89qfx" title=""  />
 
 <Procedures>
 

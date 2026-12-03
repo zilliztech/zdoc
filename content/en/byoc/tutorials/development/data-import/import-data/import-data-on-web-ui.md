@@ -64,7 +64,7 @@ You are advised to use a bucket or a blob container from the same provider and i
 
 </Admonition>
 
-<Supademo id="cme7xfbw40096xf0irz21196r?utm_source=link" title=""  />
+<Supademo id="cme7xfbw40096xf0irz21196r" title=""  />
 
 <Procedures>
 

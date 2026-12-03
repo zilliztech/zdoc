@@ -262,7 +262,7 @@ The project is created at the end of this step, and you will be redirected to th
 
 Follow the steps displayed in the dialog to deploy the data plane for the currently created project.
 
-![X3s2bYas0o5ICVxZ18rcta5TnLd](https://zdoc-images.s3.us-west-2.amazonaws.com/x3s2byas0o5icvxz18rcta5tnld.png "X3s2bYas0o5ICVxZ18rcta5TnLd")
+![Y4d8bXQCPozQomxI0YAcPpfwnZe](https://zdoc-images.s3.us-west-2.amazonaws.com/y4d8bxqcpozqomxi0yacppfwnze.png "Y4d8bXQCPozQomxI0YAcPpfwnZe")
 
 For details on running the above Terraform scripts, refer to the [Zilliz Cloud BYOC-I Project Setup Guide](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/create-a-byoc-i-project).
 

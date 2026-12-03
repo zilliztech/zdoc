@@ -202,7 +202,7 @@ The project is created at the end of this step, and you will be redirected to th
 
 Follow the steps displayed in the dialog to deploy the data plane for the currently created project.
 
-![B6RbbG77do1gq7xqK1xc2BzAnYc](https://zdoc-images.s3.us-west-2.amazonaws.com/b6rbbg77do1gq7xqk1xc2bzanyc.png "B6RbbG77do1gq7xqK1xc2BzAnYc")
+![PDSsbv3UNoePbmxUNggcMzSqnMf](https://zdoc-images.s3.us-west-2.amazonaws.com/pdssbv3unoepbmxunggcmzsqnmf.png "PDSsbv3UNoePbmxUNggcMzSqnMf")
 
 When you run `terraform apply`, note that you need to append `-var="gcp_project_id=xxx"` to the end of the command as follows:
 

@@ -126,7 +126,7 @@ After auto-scaling is enabled, Zilliz Cloud continuously evaluates the relevant 
 
 - **Configure query CU auto-scaling**
 
-    <Supademo id="cmd2r7eqb34nbc4kj3wly357s?utm_source=link" title=""  />
+    <Supademo id="cmd2r7eqb34nbc4kj3wly357s" title=""  />
 
     <Procedures>
 

@@ -409,7 +409,7 @@ curl --request POST \
 
 Instead of setting `build_level` programmatically, you can also set it on the Zilliz Cloud console when you create a collection.
 
-<Supademo id="cmfkua8whed1839ozdau9fzqp?utm_source=link" title=""  />
+<Supademo id="cmfkua8whed1839ozdau9fzqp" title=""  />
 
 1. Click **+ Create Collection** on the Collection tab in the target cluster.
 

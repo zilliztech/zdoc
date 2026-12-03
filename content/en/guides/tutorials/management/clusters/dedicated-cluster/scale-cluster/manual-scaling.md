@@ -48,7 +48,7 @@ Before you start, read [Plan Cluster Scaling](./plan-cluster-scaling) to underst
 
 ### Scale Query CU manually\{#scale-query-cu-manually}
 
-<Supademo id="cmd2r0jc634jlc4kju69onxyh?utm_source=link" title=""  />
+<Supademo id="cmd2r0jc634jlc4kju69onxyh" title=""  />
 
 <Procedures>
 

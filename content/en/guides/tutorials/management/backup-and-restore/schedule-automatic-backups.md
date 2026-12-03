@@ -162,7 +162,7 @@ When automatic backup is enabled, you can check its schedule.
 
 The following demo shows how to check automatic backup schedule on the Zilliz Cloud web console.
 
-<Supademo id="cmcsr43kx02umxk0ih3i31jaq?utm_source=link" title=""  />
+<Supademo id="cmcsr43kx02umxk0ih3i31jaq" title=""  />
 
 <Procedures>
 
@@ -220,7 +220,7 @@ You can also disable automatic backup for a cluster.
 
 The following demo shows how to check automatic backup schedule on the Zilliz Cloud web console.
 
-<Supademo id="cmcsr7chx0gu29st8s0obm37l?utm_source=link" title=""  />
+<Supademo id="cmcsr7chx0gu29st8s0obm37l" title=""  />
 
 <Procedures>
 

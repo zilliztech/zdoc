@@ -2682,7 +2682,7 @@
     },
     "zdoc": {
       "repository": "zilliztech/zdoc",
-      "commit": "a28ffc721f8395a86e98de7c4524ad5dfa7fbe65",
+      "commit": "27c98072fe9686c61a44e3214f3e3ed01cf0c136",
       "files": [
         {
           "path": "shared-docs/guides/Variables.json",
@@ -4235,7 +4235,7 @@
       ]
     },
     "dev": {
-      "commit": "b73e194dbebe5ced29e9e208346e7f326bd52e14",
+      "commit": "743fac6937c4807b8b4e87872422b28e1b4976b2",
       "files": [
         {
           "path": "content/en/byoc/.gitkeep",
@@ -7143,7 +7143,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/_publication.json",
-          "sha256": "c89fb0aa70f3f77b6dbc948f7ab098e94cd79896dfa97167f661c0340690cc2a"
+          "sha256": "c8ad53204f3fb4fabd8bfe7dff9c0c740de2ea8c3b4b7dbf7f7cc623ad7c90e8"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/active.json",
@@ -7151,387 +7151,387 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/add-fields-to-an-existing-collection.json",
-          "sha256": "df9a372be3f1eafe5501fcf788a030f45fd7f0741d03947e55c40ea71e66a7b0"
+          "sha256": "d05ddc063d7bfd81664a0c0193228e4476a82fe659d84337b8aa0c63bb6b9073"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/alphanumonly-filter.json",
-          "sha256": "fe51247e5e605d8d196ffc798f35fe805750814725bc9e9d3ec8b4ec4194a0f9"
+          "sha256": "0967ff889c24070276e06c6d04a1c91f86e5ae88d5519a7fe5877c04ff772541"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/alter-collection-field.json",
-          "sha256": "1cd5694c0706c9e6d1841b9fad96c3024e25b630f6d2d110e4a09a4e1103a5d1"
+          "sha256": "7fedebd5038e9ce730ae7d3fc3ea545e0cd0a917c531e85f88ac84b4c8036aa1"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/alter-external-collection-schema.json",
-          "sha256": "a524b86ed20ae4b91d775517c2e0fe77a36500cb55709632c6bf75bef70d9e6c"
+          "sha256": "0680d7c2ef54072ade0800a1c24cef80f5e9c12f2a26803e436834ccc6323a71"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/array-filtering-operators.json",
-          "sha256": "07ef6e0842483721a9aef9a8e042fee9e5ead435655eab44f7d02aa8b1d24f28"
+          "sha256": "9d8fa13ef0206c4f9171df7a4e6932c4c684e7e7e31668aec4ddd7dd77f631e5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/ascii-folding-filter.json",
-          "sha256": "8943364ed2322463b4e2b985ed8a86aad6243d7000ed15fbbba262c11fc82535"
+          "sha256": "873ee4292a029788e82da037443e4fc6c03fbe7a2c5063325434a22f17461530"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/basic-filtering-operators.json",
-          "sha256": "4b23d23050e5cfd222f06ea7d940e0164bec47cd14d2070a1afed6ae9d38ad4c"
+          "sha256": "3a1184aac096e8f854d80d4ce9f7a0a04dbd03574dde40360a741c0298a67d09"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/bitmap-index-type.json",
-          "sha256": "eaf1742998adfa0fb0fa1632ef4da33b9cba8af53d553293ba87702cf2d762e7"
+          "sha256": "aa0f30c9e527c2ee4bb860b7d3fbc539783494c01004afdb140a7a2294ba791e"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/bm25-function.json",
-          "sha256": "2d9801047d78287a5ba4238405470ef8535772e19f091b64ed289a37ed6e961c"
+          "sha256": "4171b6b3a2e1f9690d2cfc95a013711ff496c41f80d57515771d7919e6846f5d"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/boost-ranker.json",
-          "sha256": "464db79c86ce53f6c6767b0f9b6f7d2dd8e03bb712c46f6296240d434240dc50"
+          "sha256": "a745f6f5df2684124013b800c4e08e5614b1486875f65e29f97d0d88aa9353d2"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/chinese-analyzer.json",
-          "sha256": "9a401d2d1b9b529ed69c4849fb65811dbdebc3647a5d245d1bd85697d631fee1"
+          "sha256": "c6bed7ae20b2f79b485639e5b9fae72a32ceda843ba8d5e3f2569e7d17cacd88"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/cnalphanumonly-filter.json",
-          "sha256": "e825bb957071bed2c156cb6a66f595d2707e4477b6a81651b7b90f78647981b7"
+          "sha256": "e104bb5025a294354f666611c6194ca4a6ef2a87bcafde4f31468cd1232f7e41"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/cncharonly-filter.json",
-          "sha256": "ee9dc0111bde045806d66d72c763280b3aa1290342de4f6bc297a7b0fb5e0ed3"
+          "sha256": "d7b7cc7e78e822db6064d6aa15862fccaebbfef0ee304f7fe1b61cfd3d0d2778"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/create-struct-array.json",
-          "sha256": "74084103e561715bf3e9a2841b90f9743c9812a8362c774969b4e132df5a2917"
+          "sha256": "689aacbbea550da5594db4e4bef6a20d41d5c453b5ff5a7b27b49549a4e564a2"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/database.json",
-          "sha256": "2faea6046c97fdeee355197f6d236fe5bb9c85029d027b9b1a4582c4745fe8a6"
+          "sha256": "41ca21cf2823ebbf534694d882b560273daf48026bd8591719035a25ee94f6b8"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/decay-ranker-oveview.json",
-          "sha256": "6d05b53811da0d3c315159bad67956eca4076831879ded57325fee9ee808577f"
+          "sha256": "c6b97d8d8b5dc735e3d7f5282ddacd136462cf0df000525d0fa4fcd1190272b4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/decompounder-filter.json",
-          "sha256": "61364e4b56e2a51ea6f7563159dd2e585e459c141801f080476ea7fa33040c33"
+          "sha256": "ea2f14581c728e7e1a20bc46fc10d20ee0de220d26c428d8d3b6b5e59c582c3f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/default-fields.json",
-          "sha256": "a062a7b33d7ea36e2f07774945e2a582533bd3e52415c005ed26d06c681005a2"
+          "sha256": "2ffef71bd576e95514b2cb430ab1f3957feaecacbc054cb5395be3fe01c71b5f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/delete-entities.json",
-          "sha256": "84b43ac2dd91a84fe67b874a2df05018de90b77af150c3c43d247ea2c1705d39"
+          "sha256": "13b003d3eb3b0185ee8cf865b25387b592e4d20740ed74460877f4aea20eb831"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/drop-collection.json",
-          "sha256": "e7e4e755f2da2808c0fdb9b2f79f131f8fc5658de12ec84252bbfae2b8e2b141"
+          "sha256": "79d3def59e066b234ce7db18b03f5162c5da6c4c5398ac724302450fcbced216"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/enable-dynamic-field.json",
-          "sha256": "46c3d20e187ae2f534a679feafb710e94b04f0d74e7eed2393073857b4b07a06"
+          "sha256": "8d2c72c85fbdde643b84bf4cce574c62ea275ef7d742c37a86121274311466aa"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/english-analyzer.json",
-          "sha256": "38327e604e1afc797d6a9bbe892b5857e810a9a4a90da80603c7ed1bd35f42ea"
+          "sha256": "6e7d6f5a7acb25c5c31096ccf46acf1a1a63865a4adc4ffb735818231f6cc1cc"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/exponential-decay.json",
-          "sha256": "c981867a3c66322ba9057aa38ada7b93ddb087ee24882439725d930d9fffd35d"
+          "sha256": "fd201557ed648eed751123cc97f3594d2aa404b2f579c6e935e560f3debd2b14"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/filtered-search-with-struct-arrays.json",
-          "sha256": "fda2393ecdc78bbee76efd80612179de850deecf1a0a3f52e101d04f1012108b"
+          "sha256": "6430524bbef0d9a127fe24412cb04f9c67e1a10f2d18849a834b228cb721e0d8"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/filtered-search.json",
-          "sha256": "6ba4ae6e0b17f3ed7a4c3e66af134bfcb6def4df0f31dbee4e412400af1eee7a"
+          "sha256": "d05201c54ba519824127a565061bf7952bd9edfbcbaf56e5cef8a467abba0a2c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/filtering-templating.json",
-          "sha256": "854940beee8bf64a9d4386e249e8c823e05463f23c3615868d39f78f9a19d277"
+          "sha256": "e5074ca58bdfea5b48bfbc5eac1de4589c5ce42d8b86e2523d85422872a6eecc"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/full-text-search.json",
-          "sha256": "f9ea7a9ef8e72a732be43788b40f9f14e5444ca6e22a118ffa2731c57e3de0c6"
+          "sha256": "39aebb0c2325b9ff190a12f541a0003f9b470c9689bae32ca7b7f533ce91d723"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/gaussian-decay.json",
-          "sha256": "2efe7e8d0fa8122d4b3cbecc186c7566683f38c157f6d76ac2e4e121c2d38a40"
+          "sha256": "62287b9ee33a8029b1d17e6816515b18bf35ca65ad0b378f639a94debb4d8df6"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/get-and-scalar-query.json",
-          "sha256": "4979758cb7a46f317864c8736c506e16e88f9ea664fbcd4f6fe17861a80d1acb"
+          "sha256": "a93bf1a839214fbf758d7365dc6514a1fd99cb6811557a81104668163eac82e7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/grouping-search-with-struct-array.json",
-          "sha256": "f828ff00d3b9a41d8b4201ff95eaf9be875684e7c8af7ef9b5c534c031d80537"
+          "sha256": "74dd9089ca2bcbf025c8043b6dec8a26e829d920451231f925d018fbfa49d9ae"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/grouping-search.json",
-          "sha256": "ece534382c961f65c87050d50db21e912beab69023bd38797a801a08e4430489"
+          "sha256": "8a096a659970e8c777084a11bc40395a627121621e3b5cdcf8a152ed4633fbcf"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/hybrid-search-with-struct-array.json",
-          "sha256": "b392d8e41cc2c3a2124db6e4f7af4ec52ba723683314106d13a8f4e83ec2b5ac"
+          "sha256": "79b51c5bbf879927b131540c277147629ec0400573d92cf1f41826c255f77e9c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/icu-tokenizer.json",
-          "sha256": "f337debc112c93b4d0d2af702df836d12d276b9b40a071214028b782ae6a2cb5"
+          "sha256": "890bd9ea77342b41fabe676aef0cd71f5c041fdabeea36bc6ab7dac94734cbb0"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/index-struct-array.json",
-          "sha256": "b436cc5c759cb037e35e7b983c41beeb2927558079c5dbee09dc91be7a01c984"
+          "sha256": "d55c79bcfb27a21102397a04bab6a77958dbee6f04bb0527d882bdeb01cecb28"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/insert-entities.json",
-          "sha256": "2316c3bf0405d72193d914886fc2802b0cc9e5416777cd2f87021fb6f8c5ce58"
+          "sha256": "f9fecff5d5117f673287d0d02792cf967ae818b2ede530e072300fa611b087ae"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/insert-struct-array.json",
-          "sha256": "aaecadd9798687144f38479e6d9e62e806be39f879b6aff5af3fef391eba74a7"
+          "sha256": "94785b4c8119e10620cfcd57097ed8a1a596e39f8b317168374f72dc0494d80a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/inverted-index-type.json",
-          "sha256": "a8556f39f6f91c022a3cc8b7393aab6d5156e259e68f3f331fbafefc4666fd2b"
+          "sha256": "b9e2d64301dfd0e6f3c057423ca2500fa1621e541ede9a1c7e36b3bbe1ac5a9f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/jieba-tokenizer.json",
-          "sha256": "0b0a0849854512e7f986a1b22c43eccfc31e49905a3ad15f6efdbb0e9e3c371d"
+          "sha256": "c77a76f135b76063515cb8df822703efad99a36bf375eba5e1e1f2c9acd9e016"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-field-overview.json",
-          "sha256": "c20d32a0beaee87b7cf6e297476a31b239d4beeab00285fd29707232119fb70a"
+          "sha256": "7d1914f42986c74dea48db9084f056b42e8d5477a930bc1bd551beca1eae9a52"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json",
-          "sha256": "3cbbea88e19e6736c64e32a3072514f0ffd75b83798565f2db80be7002ba8e8c"
+          "sha256": "8aba9f0350a366db11b490fe3cce8e07924acad02c422dba9e44c1c5ce2cd6fe"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-indexing.json",
-          "sha256": "b84b2236c2854488fab0a8e2d7e6c4f85e5ca75f55eb3ed7c3bed25bafbfc72c"
+          "sha256": "3c07b1ce5283acfa7e23f425ed3fc33c8972357abea80fc6cf3aca58d4c6c022"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-shredding.json",
-          "sha256": "a8184f736615543dd542f7383de391a5d922951b1d6d58e5c484142b15c9e473"
+          "sha256": "fa0615bf48021a135972a9e5f15fb6f30010990082f83a60bca49b17e493000b"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/language-identifier-tokenizer.json",
-          "sha256": "1a70382a32f8ad4a5e42e8a39fddbdbcd1be7bf3bdc01e156e1d1211a057f660"
+          "sha256": "ff3e2bac3731c92ea75f887e08d5e1b9bc6a30a3fe2ef9e0c7b7cc5a2f2d99f4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/length-filter.json",
-          "sha256": "139172fe9d64b486591915508ad8aed9d2fdb7bad2279323cdb83d5deb5b8152"
+          "sha256": "f787b324d45789cae6154bc74d066d44a9b1defba270eb11e7a4f1df9b7e5708"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/lindera-tokenizer.json",
-          "sha256": "f64dde9b209f1ed1f158480533c3b19266a682afcb2ea4f9ca199b60e6b5e30f"
+          "sha256": "c3100c1d001b631c80170cdb1be21fa98732dfa3656f050c82f46d544de9cb37"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/linear-decay.json",
-          "sha256": "305b63df2eff14b74f7bbce620098b3b48ec614366e9865f7b70319356d1a601"
+          "sha256": "20ad4d26a60cd962f287241881cbbf957adb9f008b28c4a8a151d9b6e82c39f7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/load-release-collections.json",
-          "sha256": "79d2f4e89213cdc83ba06a33d3fa8172cbd6a0fae6fa4e679bb0c1f12d2fae67"
+          "sha256": "bbc588545b03e213cecda34afb98329ad4f87cf1adb53060e0f4dd46b6a39ca9"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/lowercase-filter.json",
-          "sha256": "ff5622cabf75363a4aafd4fb564717edc36d75f5fe5ff3fcd310184479d50d18"
+          "sha256": "461a252694f8dcf0c15bda23e1050f73deee3c51697646eef6a8957b0fce52ce"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-aliases.json",
-          "sha256": "e616620b9cf8ef85c86520076c9c3601a0cd8abb46ce643a2361aa5c60ca723b"
+          "sha256": "784788789f2f035ea701291315413bda3ff03d7943355300286189124c4159be"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-collections-sdks.json",
-          "sha256": "646cb6e40e22ba3dd7935d8a98fc5372130a62f63f35b5cf911911dabb14e290"
+          "sha256": "04a24cdfad2dae5b6c847a1cb8e6fc581d4ed89ebc52a6ca0b85b1523f76f28c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-collections.json",
-          "sha256": "bf6c0ab4f25b4c692f2d3eec3d76d8c16b8cb300d0ba1e50b394f68a8d28f091"
+          "sha256": "3d685ac8d03fa85b6b71b9be2bd193f46a10dda5c63089624f1cd3f05f23672c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-partitions.json",
-          "sha256": "cb4f89e865fdef01fd82854803b2f104208e2ce55f1063b22ccf8c184d47ab93"
+          "sha256": "03a04ab5cb84672254449fe86086f3712ee3d66387aeaf8cad25553cdb6a10ac"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/modify-collections.json",
-          "sha256": "3afe09387e509036154070e128e666ac82103dc1fa75ac15b04d0e5b1de33a43"
+          "sha256": "0165a0119b754750113cfbe3b7db01cd193f3c0e302c71e48d3317de774c7472"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/multi-tenancy.json",
-          "sha256": "b9876858b1d501954e3569eb56a68e1f1c4706d8245f404cbc10f37d0d237794"
+          "sha256": "e99ea267b071b8246ebaea0cc1fa9c08081a1de0b8d1dfcd9bb89b6aeac29f9b"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/ngram-index-type.json",
-          "sha256": "34bb8e9cb47336f580d6a1baa591f5d2bda356c1df14bc9a0bd4369ca4da0fc0"
+          "sha256": "5f1ad976f31c40bdd902668dd726cdbcd7c43038d4cf11e353d7195bbdeb34a4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/nullable-fields.json",
-          "sha256": "007d6be5bef80a5faffd345c9e6cad2a685a2e25b27d0c69bf4776a3447c5208"
+          "sha256": "5c9e15c43293841b48f83b467db536d6a21fb61f0a937ad61eebea773b45ae38"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/pattern-match.json",
-          "sha256": "ece21e52615668acd60db59886fcd55fa035adc2fba23dc9a2fc736e5200669f"
+          "sha256": "2d47fc7622392b09987cae1b94c4bcb2e4a5cc8304acb081c4e9c46bd8b9d0a4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/pinyin-filter.json",
-          "sha256": "191aa2666273849783a56c7d3ddf6b0657cfdddef08543e34e662b07bad6af77"
+          "sha256": "5a837153b6e7e0f1131b785f6ea16fe35e8623503ea8d96264fb8ece18924f9c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/primary-field-auto-id.json",
-          "sha256": "5379c56921a3070dfbe2b5fc50de1e100a219ba53cd97b28ffa37d50621cb23d"
+          "sha256": "f49e757dfbcb39a1083a6ed9cf2d95209b8b6d711f0b456a0cd6780c0822f2ff"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/ramdom-sampling.json",
-          "sha256": "97cb13997072f240054ff66a211eee765dd77f796bba2ea3f1d9567a41ac199f"
+          "sha256": "dabb4e24d286dbd1a8bcedbc14031ce5091dd2f4b80a2226c2cdf2d144da7de3"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/range-search-with-struct-arrays.json",
-          "sha256": "170e54b29d9fac982e5c2fbb7af1de48567c453986a0ad06a224832766c495ea"
+          "sha256": "dc6ccbada397f376c87d364e99d90a4da10a52d3faad207c833f4174ecebf9e2"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/range-search.json",
-          "sha256": "e1b33f59058913814322a9a6a634ec914e51ae12e5486c98f9a3bcae83bb45b3"
+          "sha256": "c6ac0067eb361ee04a3babab09fc3276cd58035ea36b9e21424731a92ba1f282"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/regex-filter.json",
-          "sha256": "8ffd0e13fa54d7b09938c21f25d1944ece78141692638f4052d9e40bbc49367e"
+          "sha256": "01c3b3b51cdbea74c0fd0b1a4d552e038bc91792f53761518cf8ffb7133726a2"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/remove-punct-filter.json",
-          "sha256": "925c4a84b9b52353b2c37247f335e2d9595c81e30cd04afa005424158d95bc89"
+          "sha256": "4fed26ddbbd295ed08cc4533181fdd7a8d73d72bb844ee06bfab67922aeb239d"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/reranking-rrf.json",
-          "sha256": "749e3bec04819254e27b29a8520983e907acd3417f445772d317ea8f3dfc0a0c"
+          "sha256": "9ea6bf478497259d54a3b992a0663910c2859859fb005d8fe2eed5efa57f46d5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/reranking-weighted-reranker.json",
-          "sha256": "228e85ffba7c491614039b48e79fb0781a52b46f20409b2d607e762e0edf5979"
+          "sha256": "ab5c913f473ab2dc5157f8aa6546c08a1834d283b178efcd8115c3b0157fcc6b"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/rtree-index-type.json",
-          "sha256": "d8d68171c0e410ab42592cb5bcda3a8aaec4c9ea672109d8c3306b366a24f189"
+          "sha256": "2fa9386a8efc040acb3aaddbd25e79f5fe37adeb5ed6428fe5ef8b10fc0c80bd"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json",
-          "sha256": "568cd36e1467f06bc0b663c326d837490167795c00b76f39b7855f78c76d0007"
+          "sha256": "28f5db4a731537cc0193120727c754dc4b04ab7d1f0bbd39a1bee6e540e682ca"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/schema-design-with-structs.json",
-          "sha256": "1ce0349d6633e6f6f665c4009347bf38eb96f5d2271d66934c01f131e8d94858"
+          "sha256": "0044fe2e260aaafaf8f59b8b809b8c63535e76ff555a18b164e84bff4460959b"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/search-with-struct-array.json",
-          "sha256": "fb38e1e63a56c354f5f1cb40680cee6da3222ebeb1a3afe141e91d46a51558c7"
+          "sha256": "8b9c22d0df15f98a09b1effff46b4d57bad64eaa59c54cbe71e4ef78276278ee"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/set-collection-ttl.json",
-          "sha256": "db9f3cadbcefb28ddb5559688e411735e6717211648e26dc168ff90551a9c274"
+          "sha256": "c8b59d08696a6fb8a14cdcb6f33b50bf4b8528130a6dd5123cf938f830cb9d9f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/single-vector-search.json",
-          "sha256": "df7b73ad7a13e1da841f431924e3d80c1d2c706e07200f42308e64b8e30e969b"
+          "sha256": "2f62b38e24d25c610010f762e5691ea88dad56a592719a69888e5c37524e91b5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/slt-sort-index-type.json",
-          "sha256": "48e6c7f160cee94f4bdc3ccdbde75f94eb14a1036f6e6a9a842caa2b06fbd25f"
+          "sha256": "237a2357db8c58a3b469b568d9325db99c6d151c07ed20eac0443dbe0c5967e2"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/snapshots.json",
-          "sha256": "9fddb11cc10ad4f1e097f77f18c15e0c91c28ccdaac1c7825c15623e529e62d0"
+          "sha256": "cc5555112537eec4c69954333b3ffc206bfa76ad28876ad009e759bb4bd514ff"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/standard-analyzer.json",
-          "sha256": "f1c6719ea7f25d356efb5ec5170cae62f1c668ab7c2df0293acc10f8bada8e2b"
+          "sha256": "b1ffd69ad5bf21f9799f1310bfb47460c489b84e71d670802be2b3dd35bb03ad"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/standard-tokenizer.json",
-          "sha256": "35a895a9b70c3f289d59c33f18a650a400b9dce96172dfbecdd038a410292eaf"
+          "sha256": "e7f4ffce7f06cb2004e6a283f49a62c84b218ec00a41da631a39a03f078ffa6a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/stemmer-filter.json",
-          "sha256": "7c2caf96effa63aa8da886b801f730d7b54bc5f97669f5e32d1735c12c7b30a8"
+          "sha256": "ba8d26ae4fdc658f468d093c4a0fe3d3be49437cdd087941483828c5032ab521"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/stop-filter.json",
-          "sha256": "d9a1db8a9cd0dc755f072c46b4c77879d3704c825b70cc7fcf0f4e7829130cf9"
+          "sha256": "26c1d8688756b57d4dc54240b6fe786190172fb30f26a75cb57d19a18f567524"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/struct-array-filtering.json",
-          "sha256": "bf756c98dea7669ff4f94d6bfa095ea4dd18cabca128e6a2c8e5807ddcc83ac5"
+          "sha256": "e16d237241493d814fbad2923f1b2327fa887fdf28252989c79c9e1eecc1c825"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/struct-array-limits.json",
-          "sha256": "ade9239e284990d757d57bb7be7a7857e65b7783690f8655072b3e4671e6f395"
+          "sha256": "7aa8ae66816e93b5f10dc9ce0d2b41e5ffc6391e7ae01cffeec067d8ac7ca652"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/text-match.json",
-          "sha256": "f1336b81a1e3bb90f771f1c1e178a15a63d78d44796de8d92b9608b2badf9399"
+          "sha256": "5d211bf7ba2649c0265b09a23dd4809fda1645b98f5391230bf179ce59e19e34"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/trie-index-type.json",
-          "sha256": "4645c99c9c9b33d5a375c72e7fc41ef9ea9f5d7267036e1a038e112b4493d952"
+          "sha256": "5eda6080777cd35e8f7f116a7085c4491a9862f0c81fdb4bc98cb98e8eb96286"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/tutorial-colbert-colpali.json",
-          "sha256": "1b77d54b77fe6aea10731bd5d3e645d24d616ab99428aa8defc212b5dc38d2e5"
+          "sha256": "bb116e135344387fd9ed6a3fc10763e64611f83b023ccb6ef3de5b714d31e1fb"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/upsert-entities.json",
-          "sha256": "40e022f79024b9e5b62553a4a5048adc86a2bdf1b0fb749181dade2ac4ab7687"
+          "sha256": "5ccceb61b25ab70753457d525cac64f885cf1eff30a699194886524dd22afb41"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-array-fields.json",
-          "sha256": "f32df47d994b9267075947f4231d786bbe2115844284daff842c58a4f61b3365"
+          "sha256": "b2bfaeb8c9db21246d95fa5d938718b0501717aff3db1e8310de86d6a8205fba"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-array-of-structs.json",
-          "sha256": "208255afc35dd230318d05e049441ba3e4be67c168df967996e607edba2a0ceb"
+          "sha256": "360728399fcd48239b515cf5a96a039b365007fed42e718b6d6626b1afe6cd07"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-binary-vector.json",
-          "sha256": "00a765587b47d8702d0d15d802812f0f2cdee31389d2c862c238e4e95755a8bb"
+          "sha256": "e1144fc373fcf59fa4dfeb0b8040b0f1cec249e1214f7ace78f47f294dac37b2"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-dense-vector.json",
-          "sha256": "6cc91825be1d844041e6844ed42f5cd7aaccf16375cbb96207ad289beda958e5"
+          "sha256": "bc4ce2f0f2d65d4e5e99bf05ac315888327ad4cf347f6512ad789e0eec10fcc0"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-number-field.json",
-          "sha256": "8a6042c8abfb55dcb9708b88c7449c95fe443e8148bb253373af8f3dc3cea005"
+          "sha256": "82f799363bfe4be2e108226c2cd2db4e162e48eadd2d12b76d6c9ac00c07e84b"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-partition-key.json",
-          "sha256": "392836660d84064a644ff0a65b280a3fb0d41c897d9901bb6222e410ceeccc6b"
+          "sha256": "ce33e4c0d2a1cc8107a9c18707d2d38be46584434ac6bc9756c6d6c2f127c28a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-sparse-vector.json",
-          "sha256": "ee9905fa67bb95e3f6a14814815ba2e33d6655dfc3288738d557bbc817814a40"
+          "sha256": "c4476e8edece43938cd11c0b87bfecb506cb49d940ec501e56769729beba954d"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-string-field.json",
-          "sha256": "d123a8846d1720f6844aa90a3f35ad403f6e8ebe72fd87b224f19933736ea9c8"
+          "sha256": "5fe2d1c19d036ae92a179d577c34685a1b059d902f9a0199b5088aec363fb68f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/view-collections.json",
-          "sha256": "ff8308502018ed4bd93fdf0f43ca5161b6df5f8271680713db366976a9fa6a7a"
+          "sha256": "e29c3c5fa299a9c298fee10814298622dd703dd37b4178eda0bf641d4414a7b7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/whitespace-tokenizer.json",
-          "sha256": "56a8dfbbdfed89bd92867a8d8f1c223c3b2fdce7b63b1c88263a1f1f6ca70f85"
+          "sha256": "4088fb1d97eb71ffa1d7180007a4704186fe92594af8f7fe674199193a49cb50"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/with-iterators.json",
-          "sha256": "f945ed5b156f55700c2704faace8ace14de28913986cdbd9d6631213962c4e84"
+          "sha256": "fcabb07fecb52e19a64c7d750d46e53336a87435e489112ed1aed7de7ef056a9"
         },
         {
           "path": "packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json",
-          "sha256": "60a695d77a8171a433e668356102bd49648b297445f4143cc70a556675b7d500"
+          "sha256": "87789215543745026524356e1c5101435af3cf6e626556022bd22a506d5f2c3a"
         }
       ]
     },
@@ -19261,9 +19261,9 @@
       }
     },
     "tools": {
-      "zdoc": "a28ffc721f8395a86e98de7c4524ad5dfa7fbe65",
+      "zdoc": "27c98072fe9686c61a44e3214f3e3ed01cf0c136",
       "md2md": "1.3.0",
-      "engine_sha256": "1784d2351e539863943e77b4075aec8b7bfb88f41f6f57790d1ac0c8b0dd9c29"
+      "engine_sha256": "611be76269b4298f895d94d771a0ac24f377514a76ab9d41df351f18da939aa7"
     },
     "images": [
       {

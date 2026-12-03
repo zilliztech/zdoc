@@ -44,7 +44,7 @@ Zilliz Cloud supports importing data from a local JSON or Parquet file. If your 
 
 To import data from a local file, you can follow the demo below.
 
-<Supademo id="cme7x3fgv388ch3pyymi6ek0q?utm_source=link" title=""  />
+<Supademo id="cme7x3fgv388ch3pyymi6ek0q" title=""  />
 
 <Procedures>
 
@@ -94,7 +94,7 @@ You are advised to use a bucket or a blob container from the same provider and i
 
 </Admonition>
 
-<Supademo id="cme7xfbw40096xf0irz21196r?utm_source=link" title=""  />
+<Supademo id="cme7xfbw40096xf0irz21196r" title=""  />
 
 <Procedures>
 
@@ -126,7 +126,7 @@ You are advised to use a bucket or a blob container from the same provider and i
 
 The following demo shows how to import data from a managed volume.
 
-<Supademo id="cmidzr662adilb7b4d7l45rnf?utm_source=link" title=""  />
+<Supademo id="cmidzr662adilb7b4d7l45rnf" title=""  />
 
 <Procedures>
 

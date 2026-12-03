@@ -30,8 +30,6 @@ All Zilliz Cloud clusters created after this release are compatible with **Milvu
 
 - **New console user interface:** Quickly locate data sources and select the proper migration method with a clean, intuitive GUI.
 
-    ![M3K4bSnIeoqBKExPdaPcd6j7nVb](https://zdoc-images.s3.us-west-2.amazonaws.com/m3k4bsnieoqbkexpdapcd6j7nvb.png "M3K4bSnIeoqBKExPdaPcd6j7nVb")
-
     Zilliz Cloud supports migrations between Zilliz Cloud clusters, from Milvus instances, and from several external sources. For details on the possible data sources, refer to [Zilliz to Zilliz Migrations](./migrate-between-clusters).
 
 - <strong>Advanced collection & configuration tools:</strong> Confidently handle complex collection and field mappings with improved data type support, dynamic-to-fixed field conversion, and intuitive controls for configuring field and shard settings — all within a responsive, user-friendly interface.

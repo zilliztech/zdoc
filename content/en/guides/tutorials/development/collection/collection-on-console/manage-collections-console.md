@@ -90,7 +90,7 @@ An index is a data structure that organizes data to accelerate searches and quer
 
 - **Vector index**: Automatically created using [AUTOINDEX](./autoindex-explained) to accelerate vector searches. If you have multiple vector fields in the schema, you can create a separate index for each vector field. In addition, you can also edit the [metric type](./search-metrics-explained) used to calculate the distance between vectors and the index build level that controls the underlying quantization strategy for tradeoffs between index cost, performance and capacity. 
 
-    <Supademo id="cmgk9ynaq290okrn90l496fq7?utm_source=link" title=""  />
+    <Supademo id="cmgk9ynaq290okrn90l496fq7" title=""  />
 
 - **Scalar index**: By default, Zilliz Cloud does not automatically create indexes for scalar fields. However, you can manually create indexes on scalar fields that are commonly used for filtering to accelerate searches and queries.
 

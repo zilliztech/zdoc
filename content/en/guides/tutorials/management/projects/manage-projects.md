@@ -371,7 +371,7 @@ Once a project is deleted, all its associated data and resources will be irrever
 
 You can delete a project via the web console.
 
-<Supademo id="cmhiwf80b5zoufatic4p14w7m?utm_source=link" title=""  />
+<Supademo id="cmhiwf80b5zoufatic4p14w7m" title=""  />
 
 <Procedures>
 

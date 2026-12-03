@@ -60,7 +60,7 @@ Updates to the console IP allowlist take effect within 30 seconds.
 
 The following demo shows how to add an IP address to the allowlist. 
 
-<Supademo id="cmi79l9ih4slqb7b4yi1x32r1?utm_source=link" title=""  />
+<Supademo id="cmi79l9ih4slqb7b4yi1x32r1" title=""  />
 
 <Procedures>
 
@@ -84,7 +84,7 @@ After you configure the allowlist, you can review the IPs at any time.
 
 The following demo shows how to view IP addresses in the allowlist.
 
-<Supademo id="cmi79trxa4tbsb7b44fnxlgik?utm_source=link" title=""  />
+<Supademo id="cmi79trxa4tbsb7b44fnxlgik" title=""  />
 
 <Procedures>
 
@@ -108,7 +108,7 @@ Updates to the console IP allowlist take effect within 30 seconds.
 
 The following demo shows how to delete an IP address from the allowlist.
 
-<Supademo id="cmi79zr2500s6z20jewbtd5xb?utm_source=link" title=""  />
+<Supademo id="cmi79zr2500s6z20jewbtd5xb" title=""  />
 
 <Procedures>
 

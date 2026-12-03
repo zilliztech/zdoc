@@ -112,8 +112,6 @@ For details, refer to [Deploy BYOC on AWS](/docs/byoc/deploy-byoc-aws), [Deploy 
 
 - You can select whether to restore RBAC configurations when performing cluster-level backup restores.
 
-    ![KNJ8bzQaroYqzWxsgUhcjduAn7c](https://zdoc-images.s3.us-west-2.amazonaws.com/knj8bzqaroyqzwxsguhcjduan7c.png "KNJ8bzQaroYqzWxsgUhcjduAn7c")
-
     <Admonition type="info" title="Notes">
 
     This setting only applies to newly created backups.
@@ -121,8 +119,6 @@ For details, refer to [Deploy BYOC on AWS](/docs/byoc/deploy-byoc-aws), [Deploy 
     </Admonition>
 
 - You can learn about the features in **Private Preview** and **Public Preview** before you use them. To use these features, contact [Zilliz Cloud support](https://support.zilliz.com/hc/en-us).
-
-    ![JFjPbrK00oEVsvx4kntc101Snfb](https://zdoc-images.s3.us-west-2.amazonaws.com/jfjpbrk00oevsvx4kntc101snfb.png "JFjPbrK00oEVsvx4kntc101Snfb")
 
 - The total file size per import request has been increased from 100 GB to 1 TB.
 
