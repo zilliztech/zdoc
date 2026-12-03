@@ -1638,7 +1638,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The grouped supervisor must retain the full discovered selection, ordinary parallel light coverage and isolated complete real-Git suites; protocol, owned process failure stop and aggregate accounting are part of the gate. CI runs this gate as two path-gated parallel site-validation jobs (--phases light and --phases transactions,local-runner,update-prepare), so phase-subset selection and verdict v3 selectedPhases accounting are contract surfaces too."
+      "reason": "The grouped supervisor must retain the full discovered selection, ordinary parallel light coverage and isolated complete real-Git suites; protocol, owned process failure stop and aggregate accounting are part of the gate. CI runs this gate as parallel path-gated site-validation jobs (three --phases light-N round-robin light jobs plus the isolated real-Git phase jobs), so phase-subset selection and verdict v3 selectedPhases accounting are contract surfaces too."
     },
     {
       "id": "frontend-test-harness",
