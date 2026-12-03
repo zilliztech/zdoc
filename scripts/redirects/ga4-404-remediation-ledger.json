@@ -627,6 +627,13 @@
       "status": "declined",
       "note": "No matching release route or historical source (precedent: release-notes-57/239/21 declined)",
       "decided_at": "2026-11-29T23:25:04.634Z"
+    },
+    {
+      "from": "/reference/restful/describe-alias",
+      "status": "fixed",
+      "to": "/reference/restful/describe-alias-v2",
+      "note": "GA4 window 7d: restful-v2 ladder (1 events / 1 users)",
+      "decided_at": "2026-12-03T03:34:06.047Z"
     }
   ]
 }
