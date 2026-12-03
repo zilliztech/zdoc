@@ -36,6 +36,8 @@ let request = QueryRequest::builder()
 
 **请求字段：**
 
+<NextChannel action="exclude">
+
 - `database_name: Option<String>`
 
     目标 Database 的名称；为空时使用默认 Database。
@@ -103,6 +105,80 @@ let request = QueryRequest::builder()
 - `skip_rls: bool`
 
     请求是否显式绕过行级安全。默认为 `false`。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `database_name: Option<String>`
+
+    目标 Database 的名称；为空时使用默认 Database。
+
+- `collection_name: String`
+
+    要查询的 Collection 名称。必填。
+
+- `partition_names: Vec<String>`
+
+    用于限制查询范围的 Partition 名称；为空时查询整个 Collection。
+
+- `ids: Ids`
+
+    要检索的 Entity 的主键值。与 `filter` 互斥。请参见 [Ids](./Vector-Ids)。
+
+- `filter: String`
+
+    用于选择 Entity 的标量过滤表达式。与 `ids` 互斥。
+
+- `filter_templates: HashMap<String, FilterTemplateValue>`
+
+    过滤表达式引用的占位符值。使用 `add_filter_template()` 添加一个占位符值。请参见 [FilterTemplateValue](./Vector-FilterTemplateValue)。
+
+- `output_fields: Vec<String>`
+
+    每行返回的字段名称。
+
+- `limit: Option<i64>`
+
+    要返回的最大行数。`None` 返回所有匹配行。
+
+- `offset: Option<i64>`
+
+    要跳过的开头行数。对于 `element_filter` 查询，offset 统计的是匹配元素的数量（服务器和查询迭代器的 seek 操作都会跳过匹配元素，与 pymilvus 的行为一致）；否则统计的是行数。
+
+- `ignore_growing: bool`
+
+    查询期间是否忽略 growing Segment。默认为 `false`。
+
+- `timezone: String`
+
+    查询或过滤 Timestamptz 字段时应用的时区。
+
+- `consistency_level: Option<ConsistencyLevel>`
+
+    查询的一致性保证；未设置时使用 Collection 的默认值。请参见 [ConsistencyLevel](./Collections-ConsistencyLevel)。
+
+- `order_by_fields: Vec<OrderByField>`
+
+    用于对查询结果排序的标量字段。请参见 [OrderByField](./Vector-OrderByField)。
+
+- `extra_params: HashMap<String, String>`
+
+    附加查询参数，会作为 `query_params` 转发到底层查询 RPC，且不进行验证。对于同一个键，通过类型化 setter（`limit`、`offset`、`ignore_growing`、`timezone`、`order_by_fields`、`group_by_fields`）配置的值优先。使用 `add_extra_param()` 添加一个附加查询参数。
+
+- `group_by_fields: Vec<String>`
+
+    用于对聚合结果进行分组的标量字段。将其与 `output_fields` 中的 `count(*)` 或 `sum(field)` 等聚合表达式结合使用；服务器会为每个组返回一行。使用 `add_group_by_field()` 添加一个字段。
+
+- `rls_principal: Option<String>`
+
+    用于强制执行行级安全的主体名称。对于针对启用了 RLS 的 Collection 的请求，除非设置了 `skip_rls`，否则为必填项。
+
+- `skip_rls: bool`
+
+    请求是否显式绕过行级安全。默认为 `false`。
+
+</NextChannel>
 
 **返回类型：**
 
