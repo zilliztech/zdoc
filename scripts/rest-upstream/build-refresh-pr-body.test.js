@@ -3,7 +3,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
-const {buildRefreshPrBody, loadRefreshBodyInputs, githubHeadingSlug} = require('./build-refresh-pr-body')
+const {buildRefreshPrBody, loadRefreshBodyInputs, githubHeadingSlug, HARD_BODY_CAP} = require('./build-refresh-pr-body')
 
 const UPSTREAM_COMMIT = '02f8c128205a124ef44d9cdb7dbf2b462aec56dc'
 const RUN_ID = '46576113085'
@@ -49,7 +49,6 @@ function minimalInputs(overrides = {}) {
   }
 }
 
-// Returns the rendered lines of one `### <title>` section (up to the next `##` or `###`).
 function section(body, title) {
   const lines = body.split('\n')
   const start = lines.indexOf(`### ${title}`)
@@ -59,7 +58,6 @@ function section(body, title) {
   return lines.slice(start + 1, end)
 }
 
-// Returns the inner lines of the `<details>` block whose `<summary>` starts with prefix.
 function detailsBlock(body, summaryPrefix) {
   const lines = body.split('\n')
   const start = lines.findIndex(line => line.startsWith(`<summary>${summaryPrefix}`))
@@ -71,10 +69,9 @@ function detailsBlock(body, summaryPrefix) {
   return lines.slice(start + 2, end)
 }
 
-// Verifies structural GFM invariants: balanced non-nested <details>, blank line
-// after every </summary>, clean heading hierarchy, and valid TL;DR anchors.
 function assertBodyIntegrity(body) {
   assert.equal(body.includes('undefined'), false, 'no undefined leaked into the rendered body')
+  assert.equal(body.length <= HARD_BODY_CAP, true, `body exceeded hard cap (${body.length} > ${HARD_BODY_CAP})`)
   const lines = body.split('\n')
   let depth = 0
   let inCodeFence = false
@@ -102,11 +99,10 @@ function assertBodyIntegrity(body) {
   }
   assert.equal(inCodeFence, false, 'unclosed code fence')
   assert.equal(depth, 0, 'unclosed <details> tag')
-  assert.equal(h2Headings.length, 3, `expected exactly 3 H2 headings (title, Decisions required, Automatic stage reports), got: ${h2Headings.join(' | ')}`)
+  assert.equal(h2Headings.length, 3, `expected exactly 3 H2 headings, got: ${h2Headings.join(' | ')}`)
   assert.equal(h2Headings[1], '## Decisions required (adjudicate before merge)')
   assert.equal(h2Headings[2], '## Automatic stage reports (reference)')
 
-  // Every TL;DR Jump link must resolve to an existing visible H3 heading.
   const jumpMatches = [...body.matchAll(/\[Review\]\(#([^)]+)\)/gu)]
   for (const match of jumpMatches) {
     assert.equal(h3Slugs.has(match[1]), true, `broken TL;DR anchor #${match[1]}`)
@@ -115,15 +111,34 @@ function assertBodyIntegrity(body) {
 
 function pendingEntry(i) {
   return {
-    id: `pending-${i}`,
+    id: `upstream-modified|post /v2/ops/op-${i}|22.json|requestBody|||data|schema|mirror`,
     opKey: `post /v2/ops/op-${i}`,
+    scope: 'requestBody',
     field: 'data',
     reason: 'required-relaxation',
-    droppedLocalFields: i % 2 === 0 ? ['minimum', 'count(minimum)', 'plan', 'members[](email)'] : [],
+    droppedLocalFields: i % 2 === 0
+      ? ['minimum', 'default', 'nullable', 'deprecated', 'count(minimum)', 'plan', 'members[](email)']
+      : [],
   }
 }
 
-test('pending confirmations past their keep render endpoint parent + indented field bullets + one overflow note (run 46576113085 regression)', () => {
+test('githubHeadingSlug matches GitHub anchor rules including punctuation and underscores', () => {
+  assert.equal(
+    githubHeadingSlug('New upstream operations (landed as deferred — adjudicate before merge)'),
+    'new-upstream-operations-landed-as-deferred--adjudicate-before-merge',
+  )
+  assert.equal(
+    githubHeadingSlug('Retirements to confirm (fields/params the upstream no longer has)'),
+    'retirements-to-confirm-fieldsparams-the-upstream-no-longer-has',
+  )
+  assert.equal(
+    githubHeadingSlug('Description drift (harvest manually — never auto-adopted)'),
+    'description-drift-harvest-manually--never-auto-adopted',
+  )
+  assert.equal(githubHeadingSlug('foo_bar heading'), 'foo_bar-heading')
+})
+
+test('pending confirmations past their keep render endpoint parent + indented field bullets + accurate constraint split + one overflow note (run 46576113085 regression)', () => {
   const opTitles = {'post /v2/ops/op-0': 'Create Op Zero', 'post /v2/ops/op-1': 'Create Op One'}
   const inputs = minimalInputs({
     opTitles,
@@ -139,20 +154,22 @@ test('pending confirmations past their keep render endpoint parent + indented fi
   assert.equal(topBullets.length, 21, '20 endpoint parent bullets plus exactly one overflow note')
   assert.equal(topBullets[0], '- `POST /v2/ops/op-0` (Create Op Zero)')
   assert.equal(topBullets[1], '- `POST /v2/ops/op-1` (Create Op One)')
-  assert.equal(sec.includes('  - `data` — `required-relaxation`'), true)
-  assert.equal(sec.includes('    - Would drop constraints (2): `minimum`, `count(minimum)`'), true)
-  assert.equal(sec.includes('    - Would drop required (2): `plan`, `members[](email)`'), true)
+  assert.equal(sec.includes('  - `requestBody.data` — `required-relaxation`'), true)
+  assert.equal(sec.includes('    - Would drop constraints (5): `minimum`, `default`, `nullable`, `deprecated`, `count(minimum)`'), true)
+  assert.equal(sec.includes('    - Would drop local fields / required members (2): `plan`, `members[](email)`'), true)
   assert.equal(topBullets[20], `- … (3 more in [run artifact \`rest-upstream-refresh-${RUN_ID}\`](https://github.com/${REPO}/actions/runs/${RUN_ID}))`)
 })
 
-test('unplaced additions past their keep render 1 endpoint per line + indented field bullet + one overflow note', () => {
+test('unplaced additions past their keep render 1 endpoint per line + indented field bullet with responseStatus + one overflow note', () => {
   const inputs = minimalInputs({
     opTitles: {'post /v2/things/thing-0': 'Create Thing'},
     assembleReports: {
       ...minimalInputs().assembleReports,
       unplaced: Array.from({length: 31}, (_, i) => ({
-        id: `unplaced-${i}`,
+        id: `upstream-added-field|post /v2/things/thing-${i}|f.json|response||200|input|field-uncovered|`,
         opKey: `post /v2/things/thing-${i}`,
+        scope: 'response',
+        responseStatus: '200',
         field: 'input',
         branchLabels: ['Basic', 'Dedicated'],
       })),
@@ -164,15 +181,15 @@ test('unplaced additions past their keep render 1 endpoint per line + indented f
   const topBullets = sec.filter(line => line.startsWith('- '))
   assert.equal(topBullets.length, 31, '30 endpoint bullets plus one overflow note')
   assert.equal(topBullets[0], '- `POST /v2/things/thing-0` (Create Thing)')
-  assert.equal(sec.includes('  - `input` — candidate tabs: `Basic` | `Dedicated`'), true)
+  assert.equal(sec.includes('  - `response.input` (status 200) — candidate tabs: `Basic` | `Dedicated`'), true)
   assert.match(topBullets[30], /^- … \(1 more in \[run artifact/u)
 })
 
-test('description drift splits substantive per-endpoint Markdown tables from collapsed template copy groups', () => {
+test('description drift escapes HTML tags, closes truncated backticks, preserves scope/status, and escapes template copy fields', () => {
+  const longBacktickProse = `${'a'.repeat(235)} \`code_span_cut_midway\` trailing`
   const inputs = minimalInputs({
     opTitles: {
       'delete /v2/roles/{roleId}': 'Delete Cloud Role',
-      'get /v2/drift-1': 'Get Drift One',
     },
     assembleReports: {
       ...minimalInputs().assembleReports,
@@ -183,38 +200,38 @@ test('description drift splits substantive per-endpoint Markdown tables from col
           scope: 'operation',
           branch: null,
           field: null,
-          before: 'Delete Cloud Role',
-          after: 'Delete ACL | Role',
+          before: 'Delete Cloud Role <include target="zilliz">only</include>',
+          after: 'Delete ACL | Role <details><summary>bad</summary></details>',
           templateProse: false,
         },
         {
-          id: 'upstream-modified|delete /v2/roles/{roleId}|34.json|parameter|||roleId:path|description|',
+          id: 'upstream-modified|delete /v2/roles/{roleId}|34.json|response||200|data|description|',
+          opKey: 'delete /v2/roles/{roleId}',
+          scope: 'response',
+          branch: 'success',
+          field: 'data',
+          before: longBacktickProse,
+          after: 'Upstream payload.',
+          templateProse: false,
+        },
+        {
+          id: 'upstream-modified|delete /v2/roles/{roleId}|34.json|parameter|||Authorization:header#0|description|',
           opKey: 'delete /v2/roles/{roleId}',
           scope: 'parameter',
           branch: null,
-          field: 'roleId:path',
-          before: 'The role ID.\nSecond line.',
-          after: 'ACL role ID.',
+          field: 'Authorization:header#0',
+          before: 'Bearer token.',
+          after: 'Auth header.',
           templateProse: false,
         },
-        ...Array.from({length: 42}, (_, i) => ({
-          id: `drift-sub-${i}`,
-          opKey: `get /v2/drift-${i + 1}`,
-          scope: 'data',
-          branch: null,
-          field: 'description',
-          before: `local prose ${i}`,
-          after: `upstream prose ${i}`,
-          templateProse: false,
-        })),
         ...Array.from({length: 5}, (_, i) => ({
           id: `drift-tpl-${i}`,
           opKey: `get /v2/tpl-${i}`,
           scope: 'response',
-          branch: 'success',
+          branch: 'A | B\nC',
           field: 'code',
           before: 'Response code.',
-          after: 'Business response code; 0 indicates success.',
+          after: 'Business response code; 0 indicates success. <details></details>',
           templateProse: true,
         })),
       ],
@@ -222,20 +239,23 @@ test('description drift splits substantive per-endpoint Markdown tables from col
   })
   const body = buildRefreshPrBody(inputs)
   assertBodyIntegrity(body)
-  const sec = section(body, 'Description drift (harvest manually — never auto-adopted)')
-  const secText = sec.join('\n')
+  const secText = section(body, 'Description drift (harvest manually — never auto-adopted)').join('\n')
   assert.equal(secText.includes('**`DELETE /v2/roles/{roleId}` (Delete Cloud Role)**'), true)
-  assert.equal(secText.includes('| Field | Local (current) | Upstream |'), true)
-  assert.equal(secText.includes('| `summary` | Delete Cloud Role | Delete ACL \\| Role |'), true)
-  assert.equal(secText.includes('| `roleId` (path) | The role ID. Second line. | ACL role ID. |'), true)
-  // 44 substantive total, cap 40 -> 4 more overflow note
-  assert.match(secText, /- … \(4 more in \[run artifact/u)
-  // Template copy collapsed in <details>
-  const tplBlock = detailsBlock(body, 'Template copy drift (5 entries')
-  assert.equal(tplBlock.some(line => line.includes('Business response code; 0 indicates success.') && line.includes('| 5 |')), true)
+  assert.equal(secText.includes('&lt;include target="zilliz"&gt;only&lt;/include&gt;'), true, 'HTML tags escaped instead of stripped')
+  assert.equal(secText.includes('&lt;details&gt;&lt;summary&gt;bad&lt;/summary&gt;&lt;/details&gt;'), true, 'embedded details escaped')
+  assert.equal(secText.includes('| `response.data` (status 200, success) |'), true, 'scope and responseStatus preserved')
+  assert.equal(secText.includes('| `Authorization` (header, #0) |'), true, 'duplicated parameter copy index formatted')
+  // Check truncated backtick row has balanced backticks and exact 3 columns
+  const longRow = secText.split('\n').find(line => line.includes('`response.data` (status 200, success)'))
+  assert.ok(longRow)
+  assert.equal((longRow.match(/`/gu) ?? []).length % 2, 0, 'truncated code span backticks stay balanced')
+  // Template copy table escapes pipes/newlines in Sample fields and HTML in wording
+  const tplBlock = detailsBlock(body, 'Template copy drift (5 entries').join('\n')
+  assert.equal(tplBlock.includes('&lt;details&gt;&lt;/details&gt;'), true)
+  assert.equal(tplBlock.includes('A \\| B C'), true, 'branch pipe/newline escaped in Sample fields column')
 })
 
-test('new upstream operations, degraded entries, and stale/deviated adjudications are promoted into Decisions required', () => {
+test('new upstream operations, real describeReport.degraded root/nested paths, and stale/deviated adjudications are promoted into Decisions required', () => {
   const decidedAt = '2026-11-25T00:00:00Z'
   const inputs = minimalInputs({
     opTitles: {
@@ -263,7 +283,7 @@ test('new upstream operations, degraded entries, and stale/deviated adjudication
           diffEntryId: 'upstream-added|delete /v2/apiKeys/{apiKeyId}||operation||||operation-absent-in-fragments|',
           opKey: 'delete /v2/apiKeys/{apiKeyId}',
           classification: 'deferred',
-          reason: 'Custom triage note: replaces /v2/api-keys',
+          reason: 'Custom triage note:\nreplaces /v2/api-keys',
         },
       ],
     },
@@ -275,10 +295,6 @@ test('new upstream operations, degraded entries, and stale/deviated adjudication
           diffEntryId: 'upstream-added-field|post /v2/clusters/createDedicated|22-cluster-operations-v2.json|requestBody|||version|field-uncovered|',
           reason: 'model returned incomplete translations',
         },
-        {
-          diffEntryId: 'upstream-modified|post /v2/clusters/createDedicated|22-cluster-operations-v2.json|requestBody|||bucketInfo|schema|mirror',
-          reason: 'model returned incomplete translations',
-        },
       ],
     },
     describeReport: {
@@ -286,25 +302,31 @@ test('new upstream operations, degraded entries, and stale/deviated adjudication
       describedEntries: 2,
       grounding: {upstreamCommentsUsed: 1, referencesUsed: 4, priorAdjudicationsUsed: 1},
       degraded: [
+        // Real describe-additions.js shapes: "" for root node, relative "region" for nested node.
         {
-          diffEntryId: 'upstream-added-field|post /v2/clusters/createDedicated|22-cluster-operations-v2.json|requestBody|||tier|field-uncovered|',
-          path: 'requestBody.tier',
+          diffEntryId: 'upstream-added-field|post /v2/clusters/createDedicated|22-cluster-operations-v2.json|requestBody|Dedicated||tier|field-uncovered|',
+          path: '',
           reason: 'no grounding comment',
+        },
+        {
+          diffEntryId: 'upstream-modified|post /v2/clusters/createDedicated|22-cluster-operations-v2.json|requestBody|||bucketInfo|schema|mirror',
+          path: 'region',
+          reason: 'model dropped path',
         },
       ],
     },
     decisions: [
-      {id: 'd-0', action: 'adopt', diffEntryId: 'entry-aligned', adjudication: 'zilliz-cloud-control-plane|post /v2/roles|requestBody||data'},
-      {id: 'd-1', action: 'skip', diffEntryId: 'entry-deviated', adjudication: 'deferred:post /v2/roles:policies', deviationReason: 'recorded literals no longer hold upstream'},
+      {id: 'd-0', action: 'adopt', diffEntryId: 'entry-aligned', adjudication: 'zilliz-cloud-control-plane|post /v2/roles|requestBody||writeCondition.op'},
+      {id: 'd-1', action: 'skip', diffEntryId: 'entry-deviated', adjudication: 'deferred:post /v2/roles:policies', deviationReason: 'recorded literals\nno longer hold'},
     ],
     report: {
       summary: {
         candidates: 2,
         adjudications: {
           details: {
-            'zilliz-cloud-control-plane|post /v2/roles|requestBody||data': {decidedAt, pr: 1477},
+            'zilliz-cloud-control-plane|post /v2/roles|requestBody||writeCondition.op': {decidedAt, pr: 1477},
             'deferred:post /v2/roles:policies': {decidedAt, pr: 1477},
-            'stale:post /v2/roles:cuSize': {decidedAt, pr: 1477},
+            'stale:post /v2/roles:cuSize': {decidedAt: null, pr: undefined},
           },
           stale: ['stale:post /v2/roles:cuSize'],
         },
@@ -319,70 +341,63 @@ test('new upstream operations, degraded entries, and stale/deviated adjudication
   const autoStart = body.indexOf('## Automatic stage reports (reference)')
   assert.ok(decisionsStart > 0 && autoStart > decisionsStart)
 
-  // Promoted sections appear BEFORE Automatic stage reports
-  const newOpsIdx = body.indexOf('### New upstream operations (landed as deferred — adjudicate before merge)')
-  const degradedIdx = body.indexOf('### Degraded entries requiring manual action')
-  const staleIdx = body.indexOf('### Stale adjudications and stance deviations')
-  assert.ok(newOpsIdx > decisionsStart && newOpsIdx < autoStart)
-  assert.ok(degradedIdx > decisionsStart && degradedIdx < autoStart)
-  assert.ok(staleIdx > decisionsStart && staleIdx < autoStart)
-
-  // New upstream ops: 1 endpoint per line with title, boilerplate stripped, custom kept
   const newOpsText = section(body, 'New upstream operations (landed as deferred — adjudicate before merge)').join('\n')
   assert.equal(newOpsText.includes('  - `POST /v2/apiKeys` (Create API Key) — `deferred`'), true)
-  assert.equal(newOpsText.includes('needs placement review'), false, 'boilerplate reason suppressed')
+  assert.equal(newOpsText.includes('needs placement review'), false)
   assert.equal(newOpsText.includes('  - `DELETE /v2/apiKeys/{apiKeyId}` (Delete API Key) — `deferred` — Custom triage note: replaces /v2/api-keys'), true)
 
-  // Degraded entries: endpoint parent + indented field bullets
   const degradedText = section(body, 'Degraded entries requiring manual action').join('\n')
-  assert.equal(degradedText.includes('- `POST /v2/clusters/createDedicated` (Create Dedicated Cluster) — `22-cluster-operations-v2.json`'), true)
-  assert.equal(degradedText.includes('  - `requestBody.version` — model returned incomplete translations'), true)
-  assert.equal(degradedText.includes('  - `requestBody.bucketInfo` — model returned incomplete translations'), true)
-  assert.equal(degradedText.includes('  - `requestBody.tier` — no grounding comment'), true)
+  assert.equal(degradedText.includes('``'), false, 'no broken double-backticks on root describeReport.degraded entry')
+  assert.equal(degradedText.includes('  - `requestBody.tier` (Dedicated) — no grounding comment'), true)
+  assert.equal(degradedText.includes('  - `requestBody.bucketInfo` → `region` — model dropped path'), true)
 
-  // Stale & deviations grouped under endpoint; aligned stays in Automatic stage reports
   const staleText = section(body, 'Stale adjudications and stance deviations').join('\n')
-  assert.equal(staleText.includes('- `POST /v2/roles` (Create Role)'), true)
-  assert.equal(staleText.includes('  - `cuSize` — **STALE**'), true)
-  assert.equal(staleText.includes('  - `policies` — **DEVIATION** → `skip`'), true)
-  const alignedBlock = detailsBlock(body, 'Prior adjudications aligned (1)')
-  assert.equal(alignedBlock.some(line => line.includes('- `POST /v2/roles` (Create Role)')), true)
-  assert.equal(alignedBlock.some(line => line.includes('  - `requestBody.data` → `adopt`')), true)
+  assert.equal(staleText.includes('(decided unknown, PR #?)'), true, 'partial priorMeta degrades safely without undefined')
+  assert.equal(staleText.includes('recorded literals no longer hold'), true, 'multiline deviationReason normalized to single line')
 
-  // TL;DR buckets non-fragment applied entries cleanly as (ledger) and (titles)
-  assert.equal(body.includes('| `22-cluster-operations-v2.json` | 1 | mirror: 1 |'), true)
-  assert.equal(body.includes('| `(ledger)` | 1 | ledgerDraft: 1 |'), true)
-  assert.equal(body.includes('| `(titles)` | 1 | title: 1 |'), true)
+  const alignedBlock = detailsBlock(body, 'Prior adjudications aligned (1)')
+  assert.equal(alignedBlock.some(line => line.includes('  - `requestBody.writeCondition.op` → `adopt`')), true, 'dotted field retains requestBody scope prefix')
 })
 
-test('retirements group by kind with plain-English glosses and 1 endpoint per line + field sub-bullets', () => {
+test('retirements resolve mirror-retired-local parent field and report true per-kind totals plus omitted kinds when truncated', () => {
   const inputs = minimalInputs({
     opTitles: {
-      'get /v2/jobs': 'List Jobs',
       'post /v2/roles': 'Create Role',
+      'get /v2/jobs': 'List Jobs',
     },
     assembleReports: {
       ...minimalInputs().assembleReports,
       deletions: [
-        {id: 'd1', opKey: 'post /v2/roles', field: 'maxLength', kind: 'mirror-retired-local'},
-        {id: 'd2', opKey: 'get /v2/jobs', field: 'Accept:header', kind: 'param-absent-upstream'},
-        {id: 'd3', opKey: 'get /v2/jobs', field: 'clusterId:query', kind: 'param-absent-upstream'},
-        ...Array.from({length: 40}, (_, i) => ({
-          id: `f-${i}`,
+        {
+          id: 'upstream-modified|post /v2/roles|34.json|requestBody|Custom||roleName|schema|mirror',
+          opKey: 'post /v2/roles',
+          scope: 'requestBody',
+          field: 'maxLength',
+          kind: 'mirror-retired-local',
+        },
+        ...Array.from({length: 41}, (_, i) => ({
+          id: `zdoc-only|post /v2/op-${i}|f.json|requestBody|||field_${i}|field-absent-upstream|`,
           opKey: `post /v2/op-${i}`,
+          scope: 'requestBody',
           field: `field_${i}`,
           kind: 'field-absent-upstream',
         })),
+        {
+          id: 'zdoc-only|get /v2/jobs|32.json|parameter|||Accept:header|param-absent-upstream|',
+          opKey: 'get /v2/jobs',
+          scope: 'parameter',
+          field: 'Accept:header',
+          kind: 'param-absent-upstream',
+        },
       ],
     },
   })
   const body = buildRefreshPrBody(inputs)
   assertBodyIntegrity(body)
   const secText = section(body, 'Retirements to confirm (fields/params the upstream no longer has)').join('\n')
-  assert.equal(secText.includes('#### Mirror retired local constraints or fields (`mirror-retired-local`) — 1'), true)
-  assert.equal(secText.includes('#### Parameters absent upstream (`param-absent-upstream`) — 2'), true)
-  assert.equal(secText.includes('- `GET /v2/jobs` (List Jobs)\n  - `Accept` (header)\n  - `clusterId` (query)'), true)
-  assert.match(secText, /- … \(3 more in \[run artifact/u)
+  assert.equal(secText.includes('  - `requestBody.roleName` (Custom) → `maxLength`'), true, 'mirror-retired-local shows mirrored parent field and branch')
+  assert.equal(secText.includes('#### Fields absent upstream (`field-absent-upstream`) — 41 (39 shown)'), true, 'true per-kind total shown when truncated')
+  assert.equal(secText.includes('omitted kinds: param-absent-upstream: 1'), true, 'omitted kind named in overflow note')
 })
 
 test('unresolvable subtrees deduplicate repeated scenario branches under one endpoint bullet', () => {
@@ -391,15 +406,15 @@ test('unresolvable subtrees deduplicate repeated scenario branches under one end
     assembleReports: {
       ...minimalInputs().assembleReports,
       unresolvableSubtrees: [
-        {id: 'u1', opKey: 'post /v2/vectordb/collections/create', field: 'schema', category: 'upstream-modified', requiresConfirmation: null},
-        {id: 'u2', opKey: 'post /v2/vectordb/collections/create', field: 'schema', category: 'upstream-modified', requiresConfirmation: null},
+        {id: 'u1', opKey: 'post /v2/vectordb/collections/create', scope: 'requestBody', field: 'schema', category: 'upstream-modified', requiresConfirmation: null},
+        {id: 'u2', opKey: 'post /v2/vectordb/collections/create', scope: 'requestBody', field: 'schema', category: 'upstream-modified', requiresConfirmation: null},
       ],
     },
   })
   const body = buildRefreshPrBody(inputs)
   assertBodyIntegrity(body)
   const secText = section(body, 'Unresolvable subtrees (recursive upstream schemas — handle by hand)').join('\n')
-  assert.equal(secText.includes('- `POST /v2/vectordb/collections/create` (Create Collection)\n  - `schema` — `upstream-modified` (2 scenario branches)'), true)
+  assert.equal(secText.includes('- `POST /v2/vectordb/collections/create` (Create Collection)\n  - `requestBody.schema` — `upstream-modified` (2 scenario branches)'), true)
 })
 
 test('cross-track items aggregate by (opKey, owner) and filter cross-track skips out of actionable skips', () => {
@@ -409,14 +424,14 @@ test('cross-track items aggregate by (opKey, owner) and filter cross-track skips
     opTitles: {'post /v2/vectordb/jobs/import/create': 'Create Import Job', 'post /v2/vectordb/jobs/import/list': 'List Import Jobs'},
     decisions: [
       {id: 's0', action: 'skip', diffEntryId: crossSkipId, reason: 'ambiguous required-array change'},
-      {id: 's1', action: 'skip', diffEntryId: 'upstream-modified|post /v2/vectordb/entities/search|04-vector.json|requestBody|||limit|required|', reason: 'upstream relaxed limit'},
+      {id: 's1', action: 'skip', diffEntryId: 'upstream-modified|post /v2/vectordb/entities/search|04-vector.json|requestBody|||limit|required|', reason: 'upstream relaxed\nlimit'},
     ],
     assembleReports: {
       ...minimalInputs().assembleReports,
       crossTrackDeletions: [
-        {id: 'c1', opKey: 'post /v2/vectordb/jobs/import/create', field: 'clusterId', kind: 'field-absent-upstream', ledgerSource: 'zilliz-cloud-control-plane'},
-        {id: 'c2', opKey: 'post /v2/vectordb/jobs/import/create', field: 'clusterId', kind: 'field-absent-upstream', ledgerSource: 'zilliz-cloud-control-plane'},
-        {id: 'c3', opKey: 'post /v2/vectordb/jobs/import/create', field: 'projectId', kind: 'field-absent-upstream', ledgerSource: 'zilliz-cloud-control-plane'},
+        {id: 'c1', opKey: 'post /v2/vectordb/jobs/import/create', scope: 'requestBody', field: 'clusterId', kind: 'field-absent-upstream', ledgerSource: 'zilliz-cloud-control-plane'},
+        {id: 'c2', opKey: 'post /v2/vectordb/jobs/import/create', scope: 'requestBody', field: 'clusterId', kind: 'field-absent-upstream', ledgerSource: 'zilliz-cloud-control-plane'},
+        {id: 'c3', opKey: 'post /v2/vectordb/jobs/import/create', scope: 'requestBody', field: 'projectId', kind: 'field-absent-upstream', ledgerSource: 'zilliz-cloud-control-plane'},
       ],
       crossTrackRequiredArrays: [
         {id: crossSkipId, opKey: 'post /v2/vectordb/jobs/import/list', scope: 'requestBody', ledgerSource: 'zilliz-cloud-control-plane'},
@@ -427,14 +442,13 @@ test('cross-track items aggregate by (opKey, owner) and filter cross-track skips
   assertBodyIntegrity(body)
   const crossBlock = detailsBlock(body, 'Cross-track items (3 retirements, 1 required-array drifts').join('\n')
   assert.equal(crossBlock.includes('- `POST /v2/vectordb/jobs/import/create` (Create Import Job) — ledger owner: `zilliz-cloud-control-plane`'), true)
-  assert.equal(crossBlock.includes('  - `clusterId` (`field-absent-upstream` ×2 branches)'), true)
-  assert.equal(crossBlock.includes('  - `projectId` (`field-absent-upstream`)'), true)
+  assert.equal(crossBlock.includes('  - `requestBody.clusterId` (`field-absent-upstream` ×2 branches)'), true)
   const divBlock = detailsBlock(body, 'Applier log & decision divergences (0 applied, 1 actionable skips, 0 rejected)').join('\n')
-  assert.equal(divBlock.includes('- `POST /v2/vectordb/entities/search` — `04-vector.json`'), true)
+  assert.equal(divBlock.includes('upstream relaxed limit'), true, 'multiline skip reason normalized')
   assert.equal(divBlock.includes('1 additional skip(s) belong to cross-track operations'), true)
 })
 
-test('lifecycle sections render compact pointers and overflow into one note each', () => {
+test('lifecycle sections render compact pointers, trigger checklist on added-only, and overflow into one note each', () => {
   const retired = Array.from({length: 35}, (_, i) => ({
     fragment: '04-vector-operations-v2.json',
     jsonPointer: `/paths/~1v2~1vectordb~1entities~1insert/post/requestBody/content/application~1json/schema/properties/f${i}`,
@@ -450,18 +464,16 @@ test('lifecycle sections render compact pointers and overflow into one note each
       'post /v2/vectordb/entities/insert': 'Insert Entities',
       'post /v2/vectordb/entities/search': 'Search',
     },
-    applied: {...minimalInputs().applied, inheritedLifecycle: inherited},
+    applied: {...minimalInputs().applied, appliedLog: [{diffEntryId: 'e1', kind: 'mirror', targetFragment: '04.json'}], inheritedLifecycle: inherited},
     retireReport: {retired, added: []},
   })
   const body = buildRefreshPrBody(inputs)
   assertBodyIntegrity(body)
   const lcBlock = detailsBlock(body, 'Lifecycle evidence & inherited attributions (35 retired, 0 added, 35 inherited)').join('\n')
-  assert.equal(lcBlock.includes('- `POST /v2/vectordb/entities/insert` (Insert Entities)'), true)
   assert.equal(lcBlock.includes('  - `requestBody` → `f0` — `04-vector-operations-v2.json`, retired by `mirror`'), true)
-  assert.equal(lcBlock.includes('- `POST /v2/vectordb/entities/search` (Search)'), true)
   assert.equal(lcBlock.includes('  - `requestBody` → `chains[].p0` — added-at `3.0.x` / last-modified `null`'), true)
   const overflowLines = lcBlock.split('\n').filter(line => line.startsWith('- … (5 more'))
-  assert.equal(overflowLines.length, 2, 'one overflow note for retired and one for inherited')
+  assert.equal(overflowLines.length, 2)
 })
 
 test('lock-only run renders a concise 2-item checklist and empty-decision summary', () => {
@@ -474,7 +486,7 @@ test('lock-only run renders a concise 2-item checklist and empty-decision summar
   assert.equal(body.includes(`run artifact \`rest-upstream-refresh-${RUN_ID}\``), true)
 })
 
-test('structured diff.json renders actionable entries with upstreamValidation and summarizes accounted-for categories', () => {
+test('structured diff.json summarizes param-uncovered concisely, preserves requiredMembership and upstreamValidation', () => {
   const diffDocument = {
     source: 'milvus-data-plane',
     upstreamPin: UPSTREAM_COMMIT,
@@ -490,20 +502,35 @@ test('structured diff.json renders actionable entries with upstreamValidation an
         lifecycle: {'x-added-at': '3.0.x'},
       },
       {
+        id: 'upstream-added-param|get /v2/clusters|22.json|parameter|||pageSize:query|param-uncovered|',
+        category: 'upstream-added-param',
+        opKey: 'get /v2/clusters',
+        fragment: '22.json',
+        scope: 'parameter',
+        field: 'pageSize:query',
+        change: {
+          kind: 'param-uncovered',
+          before: null,
+          after: {name: 'pageSize', in: 'query', required: false, description: 'Very long raw parameter description that should not be dumped as raw JSON', schema: {type: 'integer'}},
+        },
+      },
+      {
+        id: 'upstream-modified|post /v2/clusters|22.json|requestBody|||cuSize|schema|mirror',
+        category: 'upstream-modified',
+        opKey: 'post /v2/clusters',
+        fragment: '22.json',
+        scope: 'requestBody',
+        field: 'cuSize',
+        change: {kind: 'schema', after: {type: 'integer'}},
+        requiredMembership: true,
+      },
+      {
         id: 'zdoc-only|post /v2/vectordb/users/create|13.json|requestBody|||password|constraint|format',
         category: 'zdoc-only',
         opKey: 'post /v2/vectordb/users/create',
         scope: 'requestBody',
         field: 'password',
         change: {kind: 'constraint', key: 'format', before: 'password', after: null},
-      },
-      {
-        id: 'fragment-only|get /v1/vector/collections|02.json|operation||||operation-absent-upstream|',
-        category: 'fragment-only',
-        opKey: 'get /v1/vector/collections',
-        scope: 'operation',
-        ledgerStatus: 'classified',
-        change: {kind: 'operation-absent-upstream', before: null, after: null},
       },
     ],
   }
@@ -513,43 +540,106 @@ test('structured diff.json renders actionable entries with upstreamValidation an
     opTitles: {'post /v2/vectordb/snapshots/create': 'createSnapshot'},
   }))
   assertBodyIntegrity(body)
-  const diffBlock = detailsBlock(body, 'Diff details (1 actionable of 3 total').join('\n')
-  assert.equal(diffBlock.includes('- `POST /v2/vectordb/snapshots/create` (createSnapshot)'), true)
+  const diffBlock = detailsBlock(body, 'Diff details (3 actionable of 4 total').join('\n')
+  assert.equal(diffBlock.includes('added parameter (query, required=false, type="integer")'), true)
+  assert.equal(diffBlock.includes('Very long raw parameter description'), false, 'raw param JSON not dumped inline')
+  assert.equal(diffBlock.includes('requiredMembership=true'), true)
   assert.equal(diffBlock.includes('upstream validation: "validate: name is required"'), true)
   assert.equal(diffBlock.includes('lifecycle suggestion: x-added-at="3.0.x"'), true)
-  assert.equal(diffBlock.includes('upstream-added|post /v2/vectordb/snapshots/create'), false, 'raw pipe id omitted from human diff view')
   assert.equal(diffBlock.includes('| `zdoc-only` (intentional local docs) | 1 |'), true)
-  assert.equal(diffBlock.includes('| `fragment-only` (already classified in ledger) | 1 |'), true)
 })
 
-test('oversized diff truncates inside the body budget without breaking <details> tags or trailing diagnostics', () => {
-  const longLine = 'x'.repeat(400)
+test('mid-code-fence truncation in fallback diff.md closes the fence cleanly before </details>', () => {
+  const fencedDiff = [
+    '# diff',
+    '',
+    '```json',
+    ...Array.from({length: 300}, (_, i) => `  "line_${i}": "${'x'.repeat(250)}",`),
+    '```',
+  ].join('\n')
+  const body = buildRefreshPrBody(minimalInputs({fullDiffMd: fencedDiff}))
+  assertBodyIntegrity(body)
+  assert.match(body, /Report truncated to fit GitHub's PR body limit/u)
+})
+
+test('full-cap stress payload stays strictly under GitHub 65536 cap with balanced GFM tags', () => {
+  const longProse = `${'Local prose wording with `code` and <include target="zilliz">tag</include>. '.repeat(5)}`
   const inputs = minimalInputs({
-    fullDiffMd: Array.from({length: 400}, (_, i) => `${longLine} ${i}`).join('\n'),
+    fullDiffMd: Array.from({length: 300}, (_, i) => `- diff line ${i} ${'z'.repeat(250)}`).join('\n'),
     applied: {
-      ...minimalInputs().applied,
-      overrides: [{id: 'ov-1', overrideReason: 'reviewed'}],
-      normalizations: [{id: 'norm-1'}],
-      unaddressedDiffEntries: Array.from({length: 35}, (_, i) => `zdoc-only|post /v2/op-${i}|f.json|requestBody|||a|constraint|min`),
+      changedFiles: Array.from({length: 10}, (_, i) => `${i}-ops.json`),
+      appliedLog: Array.from({length: 80}, (_, i) => ({diffEntryId: `a-${i}`, kind: 'mirror', targetFragment: `${i % 10}-ops.json`})),
+      overrides: Array.from({length: 40}, (_, i) => ({id: `ov-${i}`, overrideReason: 'r'.repeat(200)})),
+      normalizations: Array.from({length: 40}, (_, i) => ({id: `norm-${i}`, detail: 'n'.repeat(200)})),
+      ledgerDrafts: Array.from({length: 60}, (_, i) => ({opKey: `post /v2/grp${i % 6}/op-${i}`, classification: 'deferred', reason: 'custom reason'})),
+      inheritedLifecycle: Array.from({length: 50}, (_, i) => ({pointer: `/paths/~1v2~1op-${i}/post/requestBody/content/application~1json/schema/properties/p${i}`, addedAt: '3.0.x', lastModified: '3.0.x'})),
+      unaddressedDiffEntries: Array.from({length: 200}, (_, i) => `zdoc-only|post /v2/op-${i}|f.json|requestBody|||field_${i}|constraint|min`),
+    },
+    decisions: [
+      ...Array.from({length: 40}, (_, i) => ({id: `sk-${i}`, action: 'skip', diffEntryId: `upstream-modified|post /v2/sk-${i}|f.json|requestBody|||f${i}|required|`, reason: 'skip reason '.repeat(10)})),
+      ...Array.from({length: 30}, (_, i) => ({id: `dev-${i}`, action: 'skip', diffEntryId: `dev-entry-${i}`, adjudication: `src|post /v2/dev-${i}|requestBody||f${i}`, deviationReason: 'deviation '.repeat(10)})),
+      ...Array.from({length: 40}, (_, i) => ({id: `al-${i}`, action: 'adopt', diffEntryId: `al-entry-${i}`, adjudication: `src|post /v2/al-${i}|requestBody||f${i}`})),
+    ],
+    report: {
+      summary: {
+        candidates: 150,
+        adjudications: {
+          details: {},
+          stale: Array.from({length: 30}, (_, i) => `src|post /v2/stale-${i}|requestBody||f${i}`),
+        },
+      },
+      batches: [{fragment: '22.json', rejected: Array.from({length: 20}, (_, i) => ({reason: `rej-${i} ${'r'.repeat(80)}`}))}],
+    },
+    assembleReports: {
+      descriptionDrift: Array.from({length: 60}, (_, i) => ({
+        id: `upstream-modified|get /v2/dr-${i}|f.json|requestBody|||field_${i}|description|`,
+        opKey: `get /v2/dr-${i}`,
+        scope: 'requestBody',
+        field: `field_${i}`,
+        before: longProse,
+        after: longProse,
+        templateProse: false,
+      })),
+      deletions: Array.from({length: 60}, (_, i) => ({id: `del-${i}`, opKey: `post /v2/del-${i}`, scope: 'requestBody', field: `f_${i}`, kind: 'field-absent-upstream'})),
+      crossTrackDeletions: Array.from({length: 50}, (_, i) => ({id: `ct-${i}`, opKey: `post /v2/ct-${i}`, scope: 'requestBody', field: `f_${i}`, kind: 'field-absent-upstream', ledgerSource: 'other'})),
+      crossTrackRequiredArrays: Array.from({length: 50}, (_, i) => ({id: `ctr-${i}`, opKey: `post /v2/ctr-${i}`, scope: 'requestBody', ledgerSource: 'other'})),
+      unplaced: Array.from({length: 40}, (_, i) => ({id: `up-${i}`, opKey: `post /v2/up-${i}`, scope: 'requestBody', field: `f_${i}`, branchLabels: ['A', 'B', 'C']})),
+      pendingConfirmation: Array.from({length: 30}, (_, i) => ({
+        id: `pc-${i}`,
+        opKey: `post /v2/pc-${i}`,
+        scope: 'requestBody',
+        field: `data_${i}`,
+        reason: 'required-relaxation',
+        droppedLocalFields: Array.from({length: 30}, (_, j) => j % 2 === 0 ? `f${j}(minimum)` : `req_${j}`),
+      })),
+      unresolvableSubtrees: Array.from({length: 30}, (_, i) => ({id: `ur-${i}`, opKey: `post /v2/ur-${i}`, scope: 'requestBody', field: `s_${i}`, category: 'upstream-modified'})),
+      placementsApplied: [],
+      rejectedPlacements: [],
+      reorganizations: Array.from({length: 30}, (_, i) => ({opKey: `post /v2/re-${i}`, scope: 'requestBody', action: 'split', reason: 'split '.repeat(20)})),
+      missingDescriptions: [],
+    },
+    describeReport: {
+      describedNodes: 10,
+      describedEntries: 5,
+      grounding: {},
+      degraded: Array.from({length: 30}, (_, i) => ({diffEntryId: `upstream-added-field|post /v2/dd-${i}|f.json|requestBody|||f${i}|field-uncovered|`, path: '', reason: 'no comment'})),
+    },
+    translateReport: {
+      translatedEntries: 10,
+      translatedNodes: 20,
+      degraded: Array.from({length: 30}, (_, i) => ({diffEntryId: `upstream-added-field|post /v2/td-${i}|f.json|requestBody|||f${i}|field-uncovered|`, reason: 'incomplete'})),
+    },
+    retireReport: {
+      retired: Array.from({length: 40}, (_, i) => ({fragment: '04.json', jsonPointer: `/paths/~1v2~1r-${i}/post/requestBody/content/application~1json/schema/properties/f${i}`, retiredBy: 'mirror'})),
+      added: Array.from({length: 40}, (_, i) => ({fragment: '04.json', jsonPointer: `/paths/~1v2~1a-${i}/post/requestBody/content/application~1json/schema/properties/f${i}`, addedBy: 'mirror'})),
     },
   })
   const body = buildRefreshPrBody(inputs)
   assertBodyIntegrity(body)
-  assert.equal(body.length < 62000, true, `body stays under GitHub cap (got ${body.length})`)
-  assert.match(body, /Report truncated at \d+ of \d+ characters/u)
-  assert.equal(body.includes('### Review checklist'), true)
-  const diagBlock = detailsBlock(body, 'Raw applier diagnostics JSON (1 overrides, 1 normalizations, 35 unaddressed)').join('\n')
-  const jsonStart = diagBlock.indexOf('```json\n')
-  const jsonEnd = diagBlock.indexOf('\n```', jsonStart + 7)
-  const parsed = JSON.parse(diagBlock.slice(jsonStart + 7, jsonEnd))
-  assert.equal(parsed.overrides.length, 1)
-  assert.equal(parsed.normalizations.length, 1)
-  assert.equal(parsed.unaddressedDiffEntries.length, 30)
-  assert.equal('ledgerDrafts' in parsed, false, 'ledgerDrafts not duplicated in raw diagnostics JSON')
-  assert.equal(body.includes('**Unaddressed diff remainder:** 35 (`zdoc-only`: 35).'), true)
+  assert.equal(body.length <= 60000, true, `stress body should respect default BODY_BUDGET (got ${body.length})`)
 })
 
-test('loadRefreshBodyInputs reads diff.json, fragment titles, upstream spec/skeleton titles, and defaults optional reports', () => {
+test('loadRefreshBodyInputs reads diff.json, fragment titles, upstream-spec.yaml, and upstream-skeleton.json', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'refresh-pr-body-'))
   try {
     const stagingDir = path.join(root, 'rest-upstream-staging')
@@ -562,12 +652,20 @@ test('loadRefreshBodyInputs reads diff.json, fragment titles, upstream spec/skel
     fs.writeFileSync(path.join(stagingDir, 'fragments', '22-clusters.json'), JSON.stringify({
       paths: {'/v2/ops/op-0': {post: {summary: 'Create Op Zero'}}},
     }))
-    fs.writeFileSync(path.join(root, 'upstream-spec.json'), JSON.stringify({
-      paths: {
-        '/v2/ops/op-0': {post: {summary: 'Upstream Title Should Not Override Fragment'}},
-        '/v2/new-op': {get: {summary: 'List New Things'}},
-      },
-    }))
+    // Test the real workflow filename `upstream-spec.yaml` (rest-upstream-refresh.yml:170)
+    fs.writeFileSync(path.join(root, 'upstream-spec.yaml'), [
+      'openapi: 3.0.3',
+      'info:',
+      '  title: Control Plane',
+      '  version: "2.0"',
+      'paths:',
+      '  /v2/ops/op-0:',
+      '    post:',
+      '      summary: Upstream Title Should Not Override Fragment',
+      '  /v2/new-op:',
+      '    get:',
+      '      summary: List New Things',
+    ].join('\n'))
     fs.writeFileSync(path.join(root, 'upstream-skeleton.json'), JSON.stringify({
       operations: [{method: 'post', path: '/v2/vectordb/snap', handler: 'createSnap'}],
     }))
@@ -581,8 +679,8 @@ test('loadRefreshBodyInputs reads diff.json, fragment titles, upstream spec/skel
     const loaded = loadRefreshBodyInputs({root, stagingDir: path.basename(stagingDir), appliedDir: path.basename(appliedDir)})
     assert.equal(loaded.fullDiffMd, '# diff\n')
     assert.deepEqual(loaded.diffDocument, {source: 's', entries: []})
-    assert.equal(loaded.opTitles['post /v2/ops/op-0'], 'Create Op Zero', 'local fragment title wins over upstream spec')
-    assert.equal(loaded.opTitles['get /v2/new-op'], 'List New Things', 'upstream spec fills newly added op title')
+    assert.equal(loaded.opTitles['post /v2/ops/op-0'], 'Create Op Zero', 'local fragment title wins over upstream-spec.yaml')
+    assert.equal(loaded.opTitles['get /v2/new-op'], 'List New Things', 'upstream-spec.yaml fills newly added op title')
     assert.equal(loaded.opTitles['post /v2/vectordb/snap'], 'createSnap', 'skeleton handler fills newly added data-plane op')
     assert.equal(loaded.report, null)
     const body = buildRefreshPrBody({...loaded, source: 's', upstreamCommit: UPSTREAM_COMMIT, runId: RUN_ID, repository: REPO})

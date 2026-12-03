@@ -16,24 +16,30 @@
 // mapping/grouping, and render the overflow note as its own line AFTER the
 // mapped entries — never inject a sentinel string into a data list.
 //
-// Budget & GFM discipline: GitHub caps a PR body at 65536 characters. The
-// elastic diff section is truncated inside `BODY_BUDGET` strictly on its inner
-// Markdown text; `<details>`/`</details>` wrappers sit OUTSIDE `truncateLines`
-// so truncation can never leave an unclosed HTML tag.
+// Budget & GFM discipline: GitHub caps a PR body at 65536 characters. We
+// enforce a hard ceiling (`HARD_BODY_CAP = 65000`, default `BODY_BUDGET =
+// 60000`). The elastic diff section truncates strictly inside its `<details>`
+// wrapper (closing any open code fence before appending the truncation notice),
+// and if the remaining sections alone exceed the cap, lower-priority blocks
+// are shed progressively to artifact pointers so `gh pr create` never fails.
 
 const fs = require('node:fs')
 const path = require('node:path')
 
 const BODY_BUDGET = 60000
-const DIFF_FLOOR = 2000
+const HARD_BODY_CAP = 65000
 
 const LIMITS = {
   ledgerDrafts: 40,
   degraded: 20,
+  staleAdjudications: 20,
+  deviatedDecisions: 20,
   pendingConfirmation: 20,
+  droppedFieldsPerEntry: 12,
   deletions: 40,
   unresolvableSubtrees: 20,
   unplaced: 30,
+  reorganizations: 20,
   descriptionDrift: 40,
   templateGroups: 15,
   crossTrackDeletions: 40,
@@ -43,17 +49,23 @@ const LIMITS = {
   inheritedLifecycle: 30,
   skips: 30,
   rejected: 10,
+  alignedDecisions: 30,
+  overrides: 15,
+  normalizations: 15,
   unaddressed: 30,
 }
 
 const HTTP_METHODS = new Set(['get', 'post', 'put', 'patch', 'delete', 'head', 'options', 'trace'])
 const PROSE_CHANGE_KINDS = new Set(['description', 'summary'])
 const BOILERPLATE_LEDGER_REASON = /^New upstream operation .+; operation field absent from fragments — needs placement review$/u
+// Matches mirror.js SCALAR_CONSTRAINT_KEYS plus standard OpenAPI schema
+// constraint keywords emitted into `droppedLocalFields`.
 const SCHEMA_CONSTRAINT_KEYWORDS = new Set([
   'minimum', 'maximum', 'exclusiveMinimum', 'exclusiveMaximum',
   'minLength', 'maxLength', 'pattern', 'format', 'enum',
   'minItems', 'maxItems', 'uniqueItems', 'multipleOf',
   'minProperties', 'maxProperties',
+  'default', 'nullable', 'deprecated',
 ])
 
 const RETIREMENT_KIND_META = [
@@ -212,10 +224,16 @@ function head(list, keep) {
   return list.slice(0, keep)
 }
 
+function sanitizeInline(value, fallback = '') {
+  if (value === null || value === undefined) return fallback
+  const text = String(value).replace(/\r?\n/gu, ' ').replace(/\s+/gu, ' ').trim()
+  return text || fallback
+}
+
 function githubHeadingSlug(heading) {
   return String(heading)
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .replace(/[^\p{L}\p{N}\s_-]/gu, '')
     .trim()
     .replace(/ /g, '-')
 }
@@ -228,9 +246,9 @@ function formatArtifactRef(runId, repository) {
   return 'the run artifact'
 }
 
-function overflowNote(total, shown, runId, repository, noun = 'more') {
+function overflowNote(total, shown, runId, repository, noun = 'more', extra = '') {
   if (total <= shown) return []
-  return [`- … (${total - shown} ${noun} in ${formatArtifactRef(runId, repository)})`]
+  return [`- … (${total - shown} ${noun} in ${formatArtifactRef(runId, repository)}${extra})`]
 }
 
 function normalizeOpKey(opKey) {
@@ -251,7 +269,7 @@ function lookupOpTitle(opKey, opTitles) {
   if (!opKey || !opTitles) return null
   const normalized = normalizeOpKey(opKey)
   const raw = opTitles[opKey] ?? opTitles[normalized] ?? opTitles[formatOpKey(opKey)]
-  return typeof raw === 'string' && raw.trim() ? raw.trim() : null
+  return typeof raw === 'string' && raw.trim() ? sanitizeInline(raw) : null
 }
 
 function formatEndpoint(opKey, opTitles, suffix = '') {
@@ -303,13 +321,16 @@ function parseAdjudicationKey(key) {
 }
 
 function formatFieldDescriptor(field, scope = '', branch = '', responseStatus = '') {
-  if (field && /^(?:[^:]+):(path|query|header|cookie)$/u.test(field)) {
-    const [name, location] = field.split(':')
-    return `\`${name}\` (${location})`
+  if (field) {
+    const paramMatch = /^([^:]+):(path|query|header|cookie)(?:#(\d+))?$/u.exec(field)
+    if (paramMatch) {
+      const [, name, location, copyIdx] = paramMatch
+      return copyIdx !== undefined ? `\`${name}\` (${location}, #${copyIdx})` : `\`${name}\` (${location})`
+    }
   }
   const parts = []
   if (field) {
-    const qualified = scope && scope !== 'parameter' && scope !== 'operation' && !field.includes('.') && scope !== 'data'
+    const qualified = scope && scope !== 'parameter' && scope !== 'operation' && !field.startsWith(`${scope}.`)
       ? `${scope}.${field}`
       : field
     parts.push(`\`${qualified}\``)
@@ -320,16 +341,18 @@ function formatFieldDescriptor(field, scope = '', branch = '', responseStatus = 
   }
   const quals = []
   if (responseStatus) quals.push(`status ${responseStatus}`)
-  if (branch) quals.push(branch)
+  if (branch) quals.push(sanitizeInline(branch))
   if (quals.length) parts.push(`(${quals.join(', ')})`)
   return parts.join(' ')
 }
 
-function escapeTableCell(value, maxLength = 240) {
+function escapeTableCell(value, maxLength = 240, {escapeHtml = true} = {}) {
   if (value === null || value === undefined) return '*(none)*'
   let text = typeof value === 'string' ? value : JSON.stringify(value)
   text = text.replace(/\r?\n/gu, ' ').replace(/\s+/gu, ' ').trim()
   if (text.length > maxLength) text = `${text.slice(0, maxLength - 1)}…`
+  if ((text.match(/`/gu) ?? []).length % 2 === 1) text += '`'
+  if (escapeHtml) text = text.replace(/</gu, '&lt;').replace(/>/gu, '&gt;')
   return text.replace(/\|/gu, '\\|')
 }
 
@@ -407,7 +430,6 @@ function compactSchemaTail(tokens) {
 function parseOpenApiPointer(pointer) {
   if (typeof pointer !== 'string' || !pointer.startsWith('/paths/')) return null
   const rawTokens = pointer.slice(1).split('/').map(decodePointerToken)
-  // /paths/<endpoint>/<method>/...
   if (rawTokens.length < 3 || rawTokens[0] !== 'paths') return null
   const endpoint = rawTokens[1]
   const method = rawTokens[2].toLowerCase()
@@ -434,7 +456,7 @@ function parseOpenApiPointer(pointer) {
 
 function splitDroppedFields(droppedLocalFields) {
   const constraints = []
-  const required = []
+  const fieldsOrRequired = []
   for (const item of droppedLocalFields ?? []) {
     if (SCHEMA_CONSTRAINT_KEYWORDS.has(item)) {
       constraints.push(item)
@@ -442,9 +464,15 @@ function splitDroppedFields(droppedLocalFields) {
     }
     const parenMatch = /\(([^()]+)\)$/u.exec(item)
     if (parenMatch && SCHEMA_CONSTRAINT_KEYWORDS.has(parenMatch[1])) constraints.push(item)
-    else required.push(item)
+    else fieldsOrRequired.push(item)
   }
-  return {constraints, required}
+  return {constraints, fieldsOrRequired}
+}
+
+function formatCappedCodeList(items, limit) {
+  const shown = head(items, limit).map(item => `\`${item}\``)
+  if (items.length > limit) shown.push(`… (+${items.length - limit} more)`)
+  return shown.join(', ')
 }
 
 function summarizeSubtree(subtree) {
@@ -462,6 +490,27 @@ function demoteHeadings(markdown) {
     if (!match) return line
     return `**${match[2]}**`
   }).join('\n')
+}
+
+function truncateMarkdownSafely(text, budget, notice) {
+  if (text.length <= budget) return text
+  const fenceCloseReserve = 6 // "\n```\n\n"
+  const innerBudget = budget - notice.length - fenceCloseReserve
+  if (innerBudget <= 0) return notice
+  const kept = []
+  let used = 0
+  let inCodeFence = false
+  for (const line of text.split('\n')) {
+    if (used + line.length + 1 > innerBudget) break
+    kept.push(line)
+    used += line.length + 1
+    if (/^```/u.test(line.trimStart())) inCodeFence = !inCodeFence
+  }
+  const parts = []
+  if (kept.length > 0) parts.push(kept.join('\n'))
+  if (inCodeFence) parts.push('```')
+  parts.push('', notice)
+  return parts.join('\n').trimStart()
 }
 
 function renderDiffFromStructured(diffDocument, {crossTrackIds, opTitles}) {
@@ -506,12 +555,16 @@ function renderDiffFromStructured(diffDocument, {crossTrackIds, opTitles}) {
         let detail
         if (change.kind === 'schema') {
           detail = `schema mirror (${summarizeSubtree(change.after)})`
-            + (entry.droppedLocalFields?.length ? `; drops: ${entry.droppedLocalFields.join(', ')}` : '')
+            + (entry.droppedLocalFields?.length ? `; drops: ${formatCappedCodeList(entry.droppedLocalFields, LIMITS.droppedFieldsPerEntry)}` : '')
+            + (entry.requiredMembership !== undefined && entry.requiredMembership !== null ? `; requiredMembership=${JSON.stringify(entry.requiredMembership)}` : '')
         } else if (change.kind === 'field-uncovered' && change.after && typeof change.after === 'object') {
           detail = `added field (${summarizeSubtree(change.after)})`
+        } else if (change.kind === 'param-uncovered' && change.after && typeof change.after === 'object') {
+          const schemaSummary = change.after.schema ? `, ${summarizeSubtree(change.after.schema)}` : ''
+          detail = `added parameter (${change.after.in ?? 'unknown'}, required=${Boolean(change.after.required)}${schemaSummary})`
         } else if (change.key) {
           detail = `${change.kind} \`${change.key}\`: ${JSON.stringify(change.before)} → ${JSON.stringify(change.after)}`
-        } else if (change.before !== null && change.before !== undefined || change.after !== null && change.after !== undefined) {
+        } else if ((change.before !== null && change.before !== undefined) || (change.after !== null && change.after !== undefined)) {
           detail = `${change.kind}: ${JSON.stringify(change.before)} → ${JSON.stringify(change.after)}`
         } else {
           detail = change.kind || 'changed'
@@ -593,7 +646,10 @@ function buildDynamicChecklist({
   const ledgerDrafts = applied.ledgerDrafts ?? []
   const overrides = applied.overrides ?? []
   const inheritedLifecycle = applied.inheritedLifecycle ?? []
-  const isLockOnly = appliedLog.length === 0 && changedFiles.length === 0
+  const touchedFragments = changedFiles.length > 0
+    ? changedFiles.length
+    : new Set(appliedLog.map(entry => entry.targetFragment).filter(Boolean)).size
+  const isLockOnly = appliedLog.length === 0 && touchedFragments === 0
 
   if (isLockOnly) {
     return [
@@ -604,7 +660,7 @@ function buildDynamicChecklist({
 
   const items = []
   items.push(`- [ ] Lock pin is bumped to \`${upstreamCommit}\` in the same commit (atomic adoption).`)
-  if (changedFiles.length > 0 || appliedLog.some(entry => entry.targetFragment)) {
+  if (touchedFragments > 0) {
     items.push('- [ ] Mirrored/added field subtrees match the upstream API change and preserve local prose, links, and `x-*` attributes (no denylist terms).')
   }
   if (ledgerDrafts.length > 0 || appliedLog.some(entry => entry.kind === 'title')) {
@@ -631,8 +687,8 @@ function buildDynamicChecklist({
   if ((assembleReports.placementsApplied?.length ?? 0) > 0 || (assembleReports.unplaced?.length ?? 0) > 0) {
     items.push('- [ ] Scenario-tab placements (`oneOf` / `anyOf`) place each new field under the semantically right tab(s).')
   }
-  if ((retireReport?.retired?.length ?? 0) > 0) {
-    items.push('- [ ] Retired lifecycle-evidence elements all sit inside mirrored/added subtrees.')
+  if ((retireReport?.retired?.length ?? 0) > 0 || (retireReport?.added?.length ?? 0) > 0) {
+    items.push('- [ ] Retired/relocated lifecycle-evidence elements all sit inside mirrored/added subtrees.')
   }
   if (inheritedLifecycle.length > 0) {
     items.push('- [ ] Inherited lifecycle attributions attribute the right release track to each newly added node.')
@@ -660,6 +716,8 @@ function buildRefreshPrBody({
   repository = null,
   bodyBudget = BODY_BUDGET,
 }) {
+  const effectiveCap = Math.min(bodyBudget, HARD_BODY_CAP)
+  const artifactRef = formatArtifactRef(runId, repository)
   const assembleReports = {...emptyAssembleReports(), ...(rawAssembleReports ?? {})}
   const appliedLog = applied.appliedLog ?? []
   const changedFiles = applied.changedFiles ?? []
@@ -673,8 +731,11 @@ function buildRefreshPrBody({
   const priorMeta = key => {
     const info = priorDetails[key]
     if (!info) return ''
-    const date = typeof info.decidedAt === 'string' ? info.decidedAt.slice(0, 10) : info.decidedAt
-    return ` (decided ${date}, PR #${info.pr})`
+    const date = typeof info.decidedAt === 'string' && info.decidedAt.trim()
+      ? info.decidedAt.slice(0, 10)
+      : 'unknown'
+    const pr = info.pr ?? '?'
+    return ` (decided ${date}, PR #${pr})`
   }
 
   const crossTrackDeletions = assembleReports.crossTrackDeletions ?? []
@@ -709,18 +770,6 @@ function buildRefreshPrBody({
   const unplaced = assembleReports.unplaced ?? []
   const reorganizations = assembleReports.reorganizations ?? []
 
-  const truncateLines = (text, budget) => {
-    if (text.length <= budget) return text
-    const kept = []
-    let used = 0
-    for (const line of text.split('\n')) {
-      if (used + line.length + 1 > budget) break
-      kept.push(line)
-      used += line.length + 1
-    }
-    return `${kept.join('\n')}\n\n> Report truncated at ${used} of ${text.length} characters — the complete per-entry report is in ${formatArtifactRef(runId, repository)} (\`diff/diff.md\`).`
-  }
-
   // ---- Build Decisions required subsections ----
   const decisionHeadings = {
     newOps: 'New upstream operations (landed as deferred — adjudicate before merge)',
@@ -735,7 +784,7 @@ function buildRefreshPrBody({
   }
 
   const decisionSummaryRows = []
-  const decisionSections = []
+  const decisionSections = [] // { key, text, compactFallback? }
   const emptyDecisionLabels = []
 
   // 1. New upstream operations (ledgerDrafts)
@@ -759,14 +808,15 @@ function buildRefreshPrBody({
       for (const item of items) {
         const opKey = item.opKey || item.id || '(unknown)'
         const classification = item.classification || 'deferred'
-        const customReason = item.reason && !BOILERPLATE_LEDGER_REASON.test(item.reason)
-          ? ` — ${item.reason}`
+        const rawReason = sanitizeInline(item.reason)
+        const customReason = rawReason && !BOILERPLATE_LEDGER_REASON.test(rawReason)
+          ? ` — ${rawReason}`
           : ''
         secLines.push(`  - ${formatEndpoint(opKey, opTitles)} — \`${classification}\`${customReason}`)
       }
     }
     secLines.push(...overflowNote(ledgerDrafts.length, shown.length, runId, repository))
-    decisionSections.push(secLines.join('\n'))
+    decisionSections.push({key: 'newOps', text: secLines.join('\n')})
   } else {
     emptyDecisionLabels.push('New upstream operations (0)')
   }
@@ -795,7 +845,7 @@ function buildRefreshPrBody({
         const [opKey, fragment] = groupKey.split('||')
         if (opKey === '(unparsed)') {
           for (const item of items) {
-            secLines.push(`- \`${item.diffEntryId}\` — ${item.reason}`)
+            secLines.push(`- \`${item.diffEntryId}\` — ${sanitizeInline(item.reason, '(no reason recorded)')}`)
           }
         } else {
           const suffix = fragment ? ` — \`${fragment}\`` : ''
@@ -803,7 +853,7 @@ function buildRefreshPrBody({
           for (const item of items) {
             const parsed = parseDiffEntryId(item.diffEntryId)
             const fieldDesc = formatFieldDescriptor(parsed.field, parsed.scope, parsed.branch, parsed.responseStatus)
-            secLines.push(`  - ${fieldDesc} — ${item.reason}`)
+            secLines.push(`  - ${fieldDesc} — ${sanitizeInline(item.reason, '(no reason recorded)')}`)
           }
         }
       }
@@ -820,7 +870,7 @@ function buildRefreshPrBody({
         if (groupKey === '(unparsed)') {
           for (const item of items) {
             secLines.push(`- \`${item.diffEntryId}\``)
-            secLines.push(`  - \`${item.path || '(root)'}\` — ${item.reason}`)
+            secLines.push(`  - \`${item.path || '(root)'}\` — ${sanitizeInline(item.reason, '(no reason recorded)')}`)
           }
         } else {
           const [opKey, fragment] = groupKey.split('||')
@@ -828,14 +878,15 @@ function buildRefreshPrBody({
           secLines.push(`- ${formatEndpoint(opKey, opTitles, suffix)}`)
           for (const item of items) {
             const parsed = parseDiffEntryId(item.diffEntryId)
-            const target = item.path || formatFieldDescriptor(parsed.field, parsed.scope, parsed.branch, parsed.responseStatus)
-            secLines.push(`  - \`${target}\` — ${item.reason}`)
+            const fieldDesc = formatFieldDescriptor(parsed.field, parsed.scope, parsed.branch, parsed.responseStatus)
+            const target = item.path ? `${fieldDesc} → \`${item.path}\`` : fieldDesc
+            secLines.push(`  - ${target} — ${sanitizeInline(item.reason, '(no reason recorded)')}`)
           }
         }
       }
       secLines.push(...overflowNote(describedDegraded.length, shown.length, runId, repository))
     }
-    decisionSections.push(secLines.join('\n').trimEnd())
+    decisionSections.push({key: 'degraded', text: secLines.join('\n').trimEnd()})
   } else {
     emptyDecisionLabels.push('Degraded entries (0)')
   }
@@ -847,6 +898,8 @@ function buildRefreshPrBody({
       count: staleAndDeviationCount,
       heading: decisionHeadings.stale,
     })
+    const shownStale = head(staleAdjudications, LIMITS.staleAdjudications)
+    const shownDeviations = head(deviatedDecisions, LIMITS.deviatedDecisions)
     const secLines = [
       `### ${decisionHeadings.stale}`,
       '',
@@ -854,7 +907,7 @@ function buildRefreshPrBody({
       '',
     ]
     const groupedItems = []
-    for (const key of staleAdjudications) {
+    for (const key of shownStale) {
       const parsed = parseAdjudicationKey(key)
       groupedItems.push({
         opKey: parsed?.opKey || null,
@@ -862,7 +915,7 @@ function buildRefreshPrBody({
         detail: `**STALE** (\`${key}\`${priorMeta(key)}): recorded literals no longer hold in the upstream payload; re-adjudicate and update \`adjudications.json\``,
       })
     }
-    for (const decision of deviatedDecisions) {
+    for (const decision of shownDeviations) {
       const parsedAdj = parseAdjudicationKey(decision.adjudication)
       const parsedDiff = parseDiffEntryId(decision.diffEntryId)
       const opKey = parsedAdj?.opKey || parsedDiff?.opKey || null
@@ -872,7 +925,7 @@ function buildRefreshPrBody({
       groupedItems.push({
         opKey,
         fieldLabel,
-        detail: `**DEVIATION** → \`${decision.action}\` (from \`${decision.adjudication}\`${priorMeta(decision.adjudication)}): ${decision.deviationReason}`,
+        detail: `**DEVIATION** → \`${decision.action}\` (from \`${decision.adjudication}\`${priorMeta(decision.adjudication)}): ${sanitizeInline(decision.deviationReason)}`,
       })
     }
     const byOp = groupByInOrder(groupedItems, item => item.opKey || '(other)')
@@ -884,7 +937,9 @@ function buildRefreshPrBody({
         for (const item of items) secLines.push(`  - ${item.fieldLabel} — ${item.detail}`)
       }
     }
-    decisionSections.push(secLines.join('\n'))
+    secLines.push(...overflowNote(staleAdjudications.length, shownStale.length, runId, repository, 'more stale adjudication(s)'))
+    secLines.push(...overflowNote(deviatedDecisions.length, shownDeviations.length, runId, repository, 'more deviation(s)'))
+    decisionSections.push({key: 'stale', text: secLines.join('\n')})
   } else {
     emptyDecisionLabels.push('Stale adjudications & deviations (0)')
   }
@@ -907,19 +962,20 @@ function buildRefreshPrBody({
     for (const [opKey, entries] of byOp) {
       secLines.push(`- ${formatEndpoint(opKey, opTitles)}`)
       for (const entry of entries) {
-        const fieldDesc = formatFieldDescriptor(entry.field, entry.scope, entry.branch)
+        const parsedId = parseDiffEntryId(entry.id)
+        const fieldDesc = formatFieldDescriptor(entry.field, entry.scope, entry.branch || parsedId?.branch || '', entry.responseStatus || parsedId?.responseStatus || '')
         secLines.push(`  - ${fieldDesc} — \`${entry.reason}\``)
-        const {constraints, required} = splitDroppedFields(entry.droppedLocalFields)
+        const {constraints, fieldsOrRequired} = splitDroppedFields(entry.droppedLocalFields)
         if (constraints.length > 0) {
-          secLines.push(`    - Would drop constraints (${constraints.length}): ${constraints.map(c => `\`${c}\``).join(', ')}`)
+          secLines.push(`    - Would drop constraints (${constraints.length}): ${formatCappedCodeList(constraints, LIMITS.droppedFieldsPerEntry)}`)
         }
-        if (required.length > 0) {
-          secLines.push(`    - Would drop required (${required.length}): ${required.map(r => `\`${r}\``).join(', ')}`)
+        if (fieldsOrRequired.length > 0) {
+          secLines.push(`    - Would drop local fields / required members (${fieldsOrRequired.length}): ${formatCappedCodeList(fieldsOrRequired, LIMITS.droppedFieldsPerEntry)}`)
         }
       }
     }
     secLines.push(...overflowNote(pendingConfirmation.length, shown.length, runId, repository))
-    decisionSections.push(secLines.join('\n'))
+    decisionSections.push({key: 'pending', text: secLines.join('\n')})
   } else {
     emptyDecisionLabels.push('Pending confirmations (0)')
   }
@@ -931,36 +987,51 @@ function buildRefreshPrBody({
       count: deletions.length,
       heading: decisionHeadings.retirements,
     })
+    const totalByKind = groupByInOrder(deletions, entry => entry.kind || 'other')
     const shown = head(deletions, LIMITS.deletions)
+    const shownByKind = groupByInOrder(shown, entry => entry.kind || 'other')
     const secLines = [
       `### ${decisionHeadings.retirements}`,
       '',
       `**${deletions.length}** local field(s)/parameter(s) are absent upstream. Verify each is genuinely removed in production before deleting (a container rename reports inner fields as absent; \`mirror-retired-local\` can be a constraint-only loss).`,
       '',
     ]
-    const byKind = groupByInOrder(shown, entry => entry.kind || 'other')
     const orderedKinds = [
-      ...RETIREMENT_KIND_META.filter(meta => byKind.has(meta.kind)),
-      ...[...byKind.keys()]
+      ...RETIREMENT_KIND_META.filter(meta => shownByKind.has(meta.kind)),
+      ...[...shownByKind.keys()]
         .filter(kind => !RETIREMENT_KIND_META.some(meta => meta.kind === kind))
         .map(kind => ({kind, heading: `Other retirements (\`${kind}\`)`, gloss: null})),
     ]
     for (const meta of orderedKinds) {
-      const entries = byKind.get(meta.kind)
-      secLines.push(`#### ${meta.heading} — ${entries.length}`, '')
+      const entries = shownByKind.get(meta.kind)
+      const totalForKind = totalByKind.get(meta.kind)?.length ?? entries.length
+      const countNote = entries.length < totalForKind ? `${totalForKind} (${entries.length} shown)` : `${totalForKind}`
+      secLines.push(`#### ${meta.heading} — ${countNote}`, '')
       if (meta.gloss) secLines.push(meta.gloss, '')
       const byOp = groupByInOrder(entries, entry => entry.opKey)
       for (const [opKey, opEntries] of byOp) {
         secLines.push(`- ${formatEndpoint(opKey, opTitles)}`)
         for (const entry of opEntries) {
-          secLines.push(`  - ${formatFieldDescriptor(entry.field, entry.scope, entry.branch)}`)
+          const parsedId = parseDiffEntryId(entry.id)
+          const branch = entry.branch || parsedId?.branch || ''
+          const status = entry.responseStatus || parsedId?.responseStatus || ''
+          if (entry.kind === 'mirror-retired-local' && parsedId?.field && parsedId.field !== entry.field) {
+            const parentDesc = formatFieldDescriptor(parsedId.field, entry.scope, branch, status)
+            secLines.push(`  - ${parentDesc} → \`${entry.field}\``)
+          } else {
+            secLines.push(`  - ${formatFieldDescriptor(entry.field, entry.scope, branch, status)}`)
+          }
         }
       }
       secLines.push('')
     }
-    const overflow = overflowNote(deletions.length, shown.length, runId, repository)
+    const omittedKinds = [...totalByKind.keys()]
+      .filter(kind => !shownByKind.has(kind))
+      .map(kind => `${kind}: ${totalByKind.get(kind).length}`)
+    const extraOmitted = omittedKinds.length ? `; omitted kinds: ${omittedKinds.join(', ')}` : ''
+    const overflow = overflowNote(deletions.length, shown.length, runId, repository, 'more', extraOmitted)
     if (overflow.length) secLines.push(...overflow)
-    decisionSections.push(secLines.join('\n').trimEnd())
+    decisionSections.push({key: 'retirements', text: secLines.join('\n').trimEnd()})
   } else {
     emptyDecisionLabels.push('Retirements to confirm (0)')
   }
@@ -982,9 +1053,7 @@ function buildRefreshPrBody({
     const byOp = groupByInOrder(shown, entry => entry.opKey)
     for (const [opKey, entries] of byOp) {
       secLines.push(`- ${formatEndpoint(opKey, opTitles)}`)
-      // Deduplicate identical (field, category, requiresConfirmation) across
-      // multiple scenario branches while preserving branch names/counts.
-      const byFieldSig = groupByInOrder(entries, entry => `${entry.field || ''}|${entry.category || ''}|${entry.requiresConfirmation || ''}`)
+      const byFieldSig = groupByInOrder(entries, entry => `${entry.field || ''}|${entry.scope || ''}|${entry.category || ''}|${entry.requiresConfirmation || ''}`)
       for (const groupEntries of byFieldSig.values()) {
         const sample = groupEntries[0]
         const fieldDesc = formatFieldDescriptor(sample.field, sample.scope)
@@ -997,7 +1066,7 @@ function buildRefreshPrBody({
       }
     }
     secLines.push(...overflowNote(unresolvableSubtrees.length, shown.length, runId, repository))
-    decisionSections.push(secLines.join('\n'))
+    decisionSections.push({key: 'unresolvable', text: secLines.join('\n')})
   } else {
     emptyDecisionLabels.push('Unresolvable subtrees (0)')
   }
@@ -1020,12 +1089,14 @@ function buildRefreshPrBody({
     for (const [opKey, entries] of byOp) {
       secLines.push(`- ${formatEndpoint(opKey, opTitles)}`)
       for (const entry of entries) {
-        const tabs = (entry.branchLabels ?? []).map(label => `\`${label}\``).join(' | ')
-        secLines.push(`  - ${formatFieldDescriptor(entry.field, entry.scope)} — candidate tabs: ${tabs || '(none)'}`)
+        const parsedId = parseDiffEntryId(entry.id)
+        const status = entry.responseStatus || parsedId?.responseStatus || ''
+        const tabs = (entry.branchLabels ?? []).map(label => `\`${sanitizeInline(label)}\``).join(' | ')
+        secLines.push(`  - ${formatFieldDescriptor(entry.field, entry.scope, '', status)} — candidate tabs: ${tabs || '(none)'}`)
       }
     }
     secLines.push(...overflowNote(unplaced.length, shown.length, runId, repository))
-    decisionSections.push(secLines.join('\n'))
+    decisionSections.push({key: 'unplaced', text: secLines.join('\n')})
   } else {
     emptyDecisionLabels.push('Unplaced additions (0)')
   }
@@ -1037,18 +1108,20 @@ function buildRefreshPrBody({
       count: reorganizations.length,
       heading: decisionHeadings.reorg,
     })
+    const shown = head(reorganizations, LIMITS.reorganizations)
     const secLines = [
       `### ${decisionHeadings.reorg}`,
       '',
     ]
-    const byOp = groupByInOrder(reorganizations, entry => entry.opKey)
+    const byOp = groupByInOrder(shown, entry => entry.opKey)
     for (const [opKey, entries] of byOp) {
       secLines.push(`- ${formatEndpoint(opKey, opTitles)}`)
       for (const entry of entries) {
-        secLines.push(`  - \`${entry.scope}\` — **${entry.action}**: ${entry.reason}`)
+        secLines.push(`  - \`${entry.scope}\` — **${entry.action}**: ${sanitizeInline(entry.reason)}`)
       }
     }
-    decisionSections.push(secLines.join('\n'))
+    secLines.push(...overflowNote(reorganizations.length, shown.length, runId, repository))
+    decisionSections.push({key: 'reorg', text: secLines.join('\n')})
   } else {
     emptyDecisionLabels.push('Branch reorganization proposals (0)')
   }
@@ -1062,12 +1135,13 @@ function buildRefreshPrBody({
       count: allDescriptionDrift.length,
       heading: decisionHeadings.descriptionDrift,
     })
-    const secLines = [
+    const headerLines = [
       `### ${decisionHeadings.descriptionDrift}`,
       '',
       `**${allDescriptionDrift.length}** upstream description/summary drift(s) total (**${substantiveDrift.length}** substantive, **${templateDrift.length}** repeated template copy). Descriptions stay local and are never auto-adopted.`,
       '',
     ]
+    const secLines = [...headerLines]
     if (substantiveDrift.length > 0) {
       const shown = head(substantiveDrift, LIMITS.descriptionDrift)
       secLines.push(`#### Substantive prose drift (${substantiveDrift.length}${substantiveDrift.length > shown.length ? `, first ${shown.length} shown` : ''})`, '')
@@ -1078,9 +1152,10 @@ function buildRefreshPrBody({
         for (const entry of entries) {
           const parsedId = parseDiffEntryId(entry.id)
           const proseKind = parsedId?.changeKind || entry.scope || 'operation'
+          const status = entry.responseStatus || parsedId?.responseStatus || ''
           const fieldLabel = entry.field
-            ? `${formatFieldDescriptor(entry.field, '', entry.branch)}`
-            : `\`${proseKind}\`${entry.branch ? ` (${entry.branch})` : ''}`
+            ? formatFieldDescriptor(entry.field, entry.scope, entry.branch, status)
+            : `\`${proseKind}\`${entry.branch ? ` (${sanitizeInline(entry.branch)})` : ''}`
           secLines.push(`| ${escapeTableCell(fieldLabel, 120)} | ${escapeTableCell(entry.before)} | ${escapeTableCell(entry.after)} |`)
         }
         secLines.push('')
@@ -1096,18 +1171,26 @@ function buildRefreshPrBody({
         '| Repeated upstream wording | Count | Sample fields |',
         '|---|---:|---|',
         ...shownGroups.map(([wording, items]) => {
-          const fields = [...new Set(items.map(item => item.field ? `\`${item.field}\`${item.branch ? ` (${item.branch})` : ''}` : '`operation`'))].slice(0, 4).join(', ')
-          return `| ${escapeTableCell(wording, 160)} | ${items.length} | ${fields} |`
+          const fields = [...new Set(items.map(item =>
+            item.field ? formatFieldDescriptor(item.field, '', item.branch) : '`operation`'))].slice(0, 4).join(', ')
+          return `| ${escapeTableCell(wording, 160)} | ${items.length} | ${escapeTableCell(fields, 200)} |`
         }),
       ]
       if (sortedGroups.length > shownGroups.length) {
         const remainingCount = sortedGroups.slice(shownGroups.length).reduce((sum, [, items]) => sum + items.length, 0)
-        tableLines.push('', `- … (${sortedGroups.length - shownGroups.length} more repeated wording group(s), ${remainingCount} entr(ies), in ${formatArtifactRef(runId, repository)})`)
+        tableLines.push('', `- … (${sortedGroups.length - shownGroups.length} more repeated wording group(s), ${remainingCount} entr(ies), in ${artifactRef})`)
       }
       const entryWord = templateDrift.length === 1 ? 'entry' : 'entries'
       secLines.push(...wrapDetails(`Template copy drift (${templateDrift.length} ${entryWord} — shared upstream boilerplate, usually noise)`, tableLines))
     }
-    decisionSections.push(secLines.join('\n').trimEnd())
+    decisionSections.push({
+      key: 'descriptionDrift',
+      text: secLines.join('\n').trimEnd(),
+      compactFallback: [
+        ...headerLines,
+        `> Detailed description-drift tables omitted to stay within GitHub's PR body limit — see ${artifactRef} (\`assemble-reports.json\`).`,
+      ].join('\n').trimEnd(),
+    })
   } else {
     emptyDecisionLabels.push('Description drift (0)')
   }
@@ -1127,11 +1210,18 @@ function buildRefreshPrBody({
       for (const [key, items] of byOpOwner) {
         const [opKey, owner] = key.split('||')
         inner.push(`- ${formatEndpoint(opKey, opTitles)} — ledger owner: \`${owner}\``)
-        const byField = groupByInOrder(items, item => `${item.field || ''}|${item.kind || ''}`)
+        const byField = groupByInOrder(items, item => {
+          const parsedId = parseDiffEntryId(item.id)
+          return `${item.field || ''}|${item.kind || ''}|${parsedId?.field || ''}`
+        })
         for (const fieldItems of byField.values()) {
           const sample = fieldItems[0]
+          const parsedId = parseDiffEntryId(sample.id)
           const repeat = fieldItems.length > 1 ? ` ×${fieldItems.length} branches` : ''
-          inner.push(`  - ${formatFieldDescriptor(sample.field, sample.scope)} (\`${sample.kind}\`${repeat})`)
+          const fieldText = sample.kind === 'mirror-retired-local' && parsedId?.field && parsedId.field !== sample.field
+            ? `${formatFieldDescriptor(parsedId.field, sample.scope, '', parsedId.responseStatus)} → \`${sample.field}\``
+            : formatFieldDescriptor(sample.field, sample.scope, '', parsedId?.responseStatus || '')
+          inner.push(`  - ${fieldText} (\`${sample.kind}\`${repeat})`)
         }
       }
       inner.push(...overflowNote(crossTrackDeletions.length, shown.length, runId, repository), '')
@@ -1257,7 +1347,7 @@ function buildRefreshPrBody({
       for (const [groupKey, items] of byOp) {
         if (groupKey === '(raw)') {
           for (const skip of items) {
-            const skipReason = skip.reason ?? skip.deviationReason ?? '(no reason recorded)'
+            const skipReason = sanitizeInline(skip.reason ?? skip.deviationReason, '(no reason recorded)')
             inner.push(`- \`${skip.diffEntryId ?? skip.id ?? '(unknown)'}\` — ${skipReason}`)
           }
         } else {
@@ -1267,7 +1357,7 @@ function buildRefreshPrBody({
           for (const skip of items) {
             const parsed = parseDiffEntryId(skip.diffEntryId)
             const fieldDesc = formatFieldDescriptor(parsed.field, parsed.scope, parsed.branch, parsed.responseStatus)
-            const skipReason = skip.reason ?? skip.deviationReason ?? '(no reason recorded)'
+            const skipReason = sanitizeInline(skip.reason ?? skip.deviationReason, '(no reason recorded)')
             inner.push(`  - ${fieldDesc} (\`${parsed.changeKind}\`) — ${skipReason}`)
           }
         }
@@ -1281,7 +1371,7 @@ function buildRefreshPrBody({
       const shown = head(rejectedLines, LIMITS.rejected)
       inner.push('', `**Rejected model output lines (${rejectedLines.length}):**`, '')
       for (const rejected of shown) {
-        inner.push(`- \`${rejected.fragment}\` — ${rejected.reason}`)
+        inner.push(`- \`${rejected.fragment}\` — ${sanitizeInline(rejected.reason, '(no reason recorded)')}`)
       }
       inner.push(...overflowNote(rejectedLines.length, shown.length, runId, repository, 'more rejected line(s)'))
     }
@@ -1293,8 +1383,9 @@ function buildRefreshPrBody({
 
   // Ref 5: Prior adjudications aligned
   if (alignedDecisions.length > 0) {
+    const shown = head(alignedDecisions, LIMITS.alignedDecisions)
     const inner = []
-    const byOp = groupByInOrder(alignedDecisions, decision => {
+    const byOp = groupByInOrder(shown, decision => {
       const parsedAdj = parseAdjudicationKey(decision.adjudication)
       const parsedDiff = parseDiffEntryId(decision.diffEntryId)
       return parsedAdj?.opKey || parsedDiff?.opKey || '(raw)'
@@ -1315,6 +1406,7 @@ function buildRefreshPrBody({
         }
       }
     }
+    inner.push(...overflowNote(alignedDecisions.length, shown.length, runId, repository))
     referenceBlocks.push(wrapDetails(
       `Prior adjudications aligned (${alignedDecisions.length})`,
       inner,
@@ -1331,15 +1423,17 @@ function buildRefreshPrBody({
     ? `Diff details (${diffView.actionableCount} actionable of ${diffView.totalCount} total; full report in run artifact)`
     : 'Diff details (full report in run artifact)'
 
-  // Ref 7: Compact raw applier diagnostics JSON (omits ledgerDrafts since they are promoted above)
+  // Ref 7: Compact raw applier diagnostics JSON (all lists capped; omits ledgerDrafts since promoted above)
+  const overridesShown = head(overrides, LIMITS.overrides)
+  const normalizationsShown = head(normalizations, LIMITS.normalizations)
   const unaddressedShown = head(unaddressedDiffEntries, LIMITS.unaddressed)
-  const hasDiagnosticsJson = overrides.length > 0 || normalizations.length > 0 || unaddressedShown.length > 0
+  const hasDiagnosticsJson = overridesShown.length > 0 || normalizationsShown.length > 0 || unaddressedShown.length > 0
   const diagnosticsBlock = hasDiagnosticsJson
     ? wrapDetails(
         `Raw applier diagnostics JSON (${overrides.length} overrides, ${normalizations.length} normalizations, ${unaddressedDiffEntries.length} unaddressed)`,
         [
           '```json',
-          JSON.stringify({overrides, normalizations, unaddressedDiffEntries: unaddressedShown}, null, 2),
+          JSON.stringify({overrides: overridesShown, normalizations: normalizationsShown, unaddressedDiffEntries: unaddressedShown}, null, 2),
           '```',
         ],
       ).join('\n')
@@ -1402,7 +1496,7 @@ function buildRefreshPrBody({
     atAGlanceLines.push(`**Unaddressed diff remainder:** ${unaddressedDiffEntries.length} (${breakdown}).`, '')
   }
 
-  atAGlanceLines.push(`*Full upstream commit: \`${upstreamCommit}\` · Artifact: ${formatArtifactRef(runId, repository)}*`)
+  atAGlanceLines.push(`*Full upstream commit: \`${upstreamCommit}\` · Artifact: ${artifactRef}*`)
 
   const checklistLines = buildDynamicChecklist({
     upstreamCommit,
@@ -1415,50 +1509,97 @@ function buildRefreshPrBody({
     deviationCount: deviatedDecisions.length,
   })
 
-  const lines = [
-    `## REST upstream refresh — ${source} @ ${shortCommit}`,
-    '',
-    verdictLine,
-    '',
-    ...atAGlanceLines,
-    '',
-    '### Review checklist',
-    '',
-    ...checklistLines,
-    '',
-    '## Decisions required (adjudicate before merge)',
-    '',
-    ...(decisionSections.length > 0
-      ? [decisionSections.join('\n\n')]
-      : ['> No decisions required this round — all categories are empty.']),
-    ...(decisionSections.length > 0 && emptyDecisionLabels.length > 0
-      ? ['', `> No items this round: ${emptyDecisionLabels.join(', ')}.`]
-      : []),
-    '',
-    '## Automatic stage reports (reference)',
-    '',
-    ...referenceBlocks.flatMap(block => [block, '']),
-    '<details>',
-    `<summary>${diffSummaryLabel}</summary>`,
-    '',
-    '@@DIFF_REPORT@@',
-    '',
-    '</details>',
-    ...(diagnosticsBlock ? ['', diagnosticsBlock] : []),
-    ...(emptyReferenceLabels.length > 0 ? ['', `> Empty reference reports: ${emptyReferenceLabels.join(', ')}.`] : []),
-    '',
-  ]
+  const buildDocument = ({activeDecisionSections, activeRefBlocks, activeDiagnostics, diffBody}) => {
+    const docLines = [
+      `## REST upstream refresh — ${source} @ ${shortCommit}`,
+      '',
+      verdictLine,
+      '',
+      ...atAGlanceLines,
+      '',
+      '### Review checklist',
+      '',
+      ...checklistLines,
+      '',
+      '## Decisions required (adjudicate before merge)',
+      '',
+      ...(activeDecisionSections.length > 0
+        ? [activeDecisionSections.map(sec => sec.text).join('\n\n')]
+        : ['> No decisions required this round — all categories are empty.']),
+      ...(activeDecisionSections.length > 0 && emptyDecisionLabels.length > 0
+        ? ['', `> No items this round: ${emptyDecisionLabels.join(', ')}.`]
+        : []),
+      '',
+      '## Automatic stage reports (reference)',
+      '',
+      ...activeRefBlocks.flatMap(block => [block, '']),
+      '<details>',
+      `<summary>${diffSummaryLabel}</summary>`,
+      '',
+      diffBody,
+      '',
+      '</details>',
+      ...(activeDiagnostics ? ['', activeDiagnostics] : []),
+      ...(emptyReferenceLabels.length > 0 ? ['', `> Empty reference reports: ${emptyReferenceLabels.join(', ')}.`] : []),
+      '',
+    ]
+    return docLines.join('\n')
+  }
 
-  // The diff report is the only elastic part: split on the placeholder INSIDE
-  // the `<details>` wrapper so truncation can never chop off `</details>`.
-  const reportAt = lines.indexOf('@@DIFF_REPORT@@')
-  if (reportAt < 0) throw new Error('diff report placeholder missing from the body outline')
-  const headText = lines.slice(0, reportAt).join('\n')
-  const tail = lines.slice(reportAt + 1).join('\n')
-  const reserved = headText.length + tail.length + 2
-  const diffBudget = Math.max(bodyBudget - reserved, DIFF_FLOOR)
-  const diffContent = truncateLines(diffView.markdown, diffBudget)
-  return `${headText}\n${diffContent}\n${tail}`
+  // Progressive budget fitting: start with full sections and shrink the
+  // elastic diff first; if the non-diff sections alone exceed `effectiveCap`,
+  // progressively shed lower-priority blocks to artifact pointers so the body
+  // never breaches GitHub's 65536-character cap.
+  let activeDecisionSections = decisionSections
+  let activeRefBlocks = referenceBlocks
+  let activeDiagnostics = diagnosticsBlock
+
+  const fitDiffIntoBudget = () => {
+    const placeholder = '@@DIFF_REPORT@@'
+    const shell = buildDocument({activeDecisionSections, activeRefBlocks, activeDiagnostics, diffBody: placeholder})
+    const reserved = shell.length - placeholder.length
+    const remaining = effectiveCap - reserved
+    if (remaining <= 0) return {fits: false, body: null, remaining}
+    const truncNotice = `> Report truncated to fit GitHub's PR body limit — the complete per-entry report is in ${artifactRef} (\`diff/diff.md\`).`
+    const diffBody = diffView.markdown.length <= remaining
+      ? diffView.markdown
+      : truncateMarkdownSafely(diffView.markdown, remaining, truncNotice)
+    const body = buildDocument({activeDecisionSections, activeRefBlocks, activeDiagnostics, diffBody})
+    return {fits: body.length <= effectiveCap, body, remaining}
+  }
+
+  let attempt = fitDiffIntoBudget()
+  if (!attempt.fits && activeDiagnostics) {
+    activeDiagnostics = `> Raw applier diagnostics JSON omitted to stay within GitHub's PR body limit — see ${artifactRef} (\`applied.json\`).`
+    attempt = fitDiffIntoBudget()
+  }
+  if (!attempt.fits && activeRefBlocks.length > 0) {
+    activeRefBlocks = [`> Detailed automatic stage reports omitted to stay within GitHub's PR body limit — see ${artifactRef}.`]
+    attempt = fitDiffIntoBudget()
+  }
+  if (!attempt.fits && activeDecisionSections.some(sec => sec.compactFallback)) {
+    activeDecisionSections = activeDecisionSections.map(sec => (
+      sec.compactFallback ? {...sec, text: sec.compactFallback} : sec
+    ))
+    attempt = fitDiffIntoBudget()
+  }
+  if (attempt.fits) return attempt.body
+
+  // Ultimate fallback: compact diff notice + safe trim of decision sections if
+  // even shed reference blocks still exceed a very tight caller budget.
+  const minimalDiff = `> Diff details omitted to stay within GitHub's PR body limit — see ${artifactRef} (\`diff/diff.md\`).`
+  let body = buildDocument({activeDecisionSections, activeRefBlocks, activeDiagnostics, diffBody: minimalDiff})
+  if (body.length > effectiveCap) {
+    const trimmedSections = activeDecisionSections.map(sec => {
+      const headingLine = sec.text.split('\n')[0]
+      return {
+        ...sec,
+        text: `${headingLine}\n\n> Section condensed to stay within GitHub's PR body limit — see ${artifactRef}.`,
+      }
+    })
+    body = buildDocument({activeDecisionSections: trimmedSections, activeRefBlocks, activeDiagnostics, diffBody: minimalDiff})
+  }
+  return body
 }
 
 function main() {
@@ -1487,4 +1628,8 @@ module.exports = {
   parseDiffEntryId,
   parseAdjudicationKey,
   parseOpenApiPointer,
+  escapeTableCell,
+  splitDroppedFields,
+  LIMITS,
+  HARD_BODY_CAP,
 }
