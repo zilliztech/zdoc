@@ -696,4 +696,37 @@ describe('chapter hat pruning during channel filtering', () => {
     const filtered = filterNextChannelSidebarItems([vdb]);
     expect(filtered[0]).toBe(vdb);
   });
+
+  it('hides navOnly RETIRE-IN-NEXT entries from the NEXT sidebar without 404ing their route', () => {
+    const items: PropSidebarItem[] = [
+      category('Development', [
+        docItem('dev/kept', {
+          href: '/docs/manage-clusters',
+          customProps: {channel: 'retire-in-next', navOnly: true},
+        }),
+        docItem('dev/deleted', {
+          href: '/docs/truly-deleted',
+          customProps: {channel: 'retire-in-next'},
+        }),
+      ]),
+      category('Vector Database', [
+        hat('Management'),
+        {
+          type: 'link',
+          label: 'Manage Clusters',
+          href: '/docs/manage-clusters',
+          customProps: {channel: 'next'},
+        } as unknown as PropSidebarItem,
+      ]),
+    ];
+
+    // On NEXT: legacy Development disappears completely, Vector Database survives.
+    expect(filterRetiredChannelSidebarItems(items)).toEqual([items[1]]);
+    // Route gating: navOnly retired doc stays 200 OK on NEXT, while truly deleted doc still 404s.
+    expect(sidebarPathIsRetiredChannel(items, '/docs/manage-clusters')).toBe(false);
+    expect(sidebarPathIsRetiredChannel(items, '/docs/truly-deleted')).toBe(true);
+    // On CURRENT: Vector Database collapses and /docs/manage-clusters stays 200 OK.
+    expect(filterNextChannelSidebarItems(items)).toEqual([items[0]]);
+    expect(sidebarPathIsNextChannel(items, '/docs/manage-clusters')).toBe(false);
+  });
 });

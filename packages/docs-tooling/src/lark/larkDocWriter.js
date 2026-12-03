@@ -46,8 +46,12 @@ const { guidesTableSlug } = require('./guidesTableSlugs')
 // Sidebar entries and front matter carry the Base Release Channel verbatim
 // whenever it deviates from CURRENT; NEXT hides the entry on CURRENT
 // deployments and RETIRE-IN-NEXT hides it on NEXT deployments (the mirror).
-function channel_sidebar_props (channel) {
-    return ['next', 'retire-in-next'].includes(channel) ? { customProps: { channel } } : {}
+// Passing `navOnly: true` hides only the sidebar placement while leaving the
+// page route 200 OK (used when a RETIRE-IN-NEXT canonical doc stays live on
+// NEXT via a NEXT ref or a same-slug NEXT rewrite).
+function channel_sidebar_props (channel, { navOnly = false } = {}) {
+    if (!['next', 'retire-in-next'].includes(channel)) return {}
+    return { customProps: navOnly ? { channel, navOnly: true } : { channel } }
 }
 
 // Leading emoji cluster (pictographic plus skin tones, VS16, and ZWJ joins) that
@@ -354,17 +358,36 @@ class larkDocWriter {
                 const childItems = await this.__sidebar_items(`${currentPath}/${slug}`, contentRoot, child.node_token)
 
                 if (categoryHasLandingPage) {
-                    const docId = node_path.join(currentPath, slug, slug)
-                        .replace(/\\/g, '/')
-                        .replace(new RegExp(`^${contentRoot}/`), '')
-                    pushItem({
-                        type: 'category',
-                        label,
-                        key: this.__sidebar_key('category', currentPath, contentRoot, slug, label),
-                        link: { type: 'doc', id: docId },
-                        items: childItems,
-                        ...channel_sidebar_props(meta.channel),
-                    }, childSource || child)
+                    const pairing = this.__channel_pairing_index()
+                    const pairedNext = pairing.byNextToken.get(child.node_token)
+                    const isNavOnlyRetired = meta.channel === 'retire-in-next' && (
+                        pairing.nextRefTargetTokens.has(child.node_token) ||
+                        pairing.byRetiredToken.has(child.node_token)
+                    )
+                    if (pairedNext) {
+                        const retiredDocId = this.__doc_id_for_token(pairedNext.retiredToken, contentRoot)
+                        const linkTarget = retiredDocId ? { link: { type: 'doc', id: retiredDocId } } : {}
+                        pushItem({
+                            type: 'category',
+                            label,
+                            key: this.__sidebar_key('category', currentPath, contentRoot, slug, label),
+                            ...linkTarget,
+                            items: childItems,
+                            ...channel_sidebar_props('next', { navOnly: true }),
+                        }, childSource || child)
+                    } else {
+                        const docId = node_path.join(currentPath, slug, slug)
+                            .replace(/\\/g, '/')
+                            .replace(new RegExp(`^${contentRoot}/`), '')
+                        pushItem({
+                            type: 'category',
+                            label,
+                            key: this.__sidebar_key('category', currentPath, contentRoot, slug, label),
+                            link: { type: 'doc', id: docId },
+                            items: childItems,
+                            ...channel_sidebar_props(meta.channel, { navOnly: isNavOnlyRetired }),
+                        }, childSource || child)
+                    }
                 } else if (childItems.length > 0) {
                     pushItem({
                         type: 'category',
@@ -379,16 +402,34 @@ class larkDocWriter {
                     if (this.sourceIndex) throw e
                 }
                 if (leafSource && !this.__has_renderable_page(leafSource)) continue
-                const docId = node_path.join(currentPath, slug)
-                    .replace(/\\/g, '/')
-                    .replace(new RegExp(`^${contentRoot}/`), '')
-                pushItem({
-                    type: 'doc',
-                    id: docId,
-                    label,
-                    key: this.__sidebar_key('doc', currentPath, contentRoot, slug, label),
-                    ...channel_sidebar_props(meta.channel),
-                }, leafSource || childSource || child)
+                const pairing = this.__channel_pairing_index()
+                const pairedNext = pairing.byNextToken.get(child.node_token)
+                if (pairedNext) {
+                    const routeBase = this.targets.toLowerCase() === 'zilliz.paas' ? '/docs/byoc' : '/docs'
+                    const href = `${routeBase}/${String(slug).replace(/^\/+/, '')}`
+                    pushItem({
+                        type: 'link',
+                        href,
+                        label,
+                        key: this.__sidebar_key('doc', currentPath, contentRoot, slug, label),
+                        ...channel_sidebar_props('next'),
+                    }, leafSource || childSource || child)
+                } else {
+                    const isNavOnlyRetired = meta.channel === 'retire-in-next' && (
+                        pairing.nextRefTargetTokens.has(child.node_token) ||
+                        pairing.byRetiredToken.has(child.node_token)
+                    )
+                    const docId = node_path.join(currentPath, slug)
+                        .replace(/\\/g, '/')
+                        .replace(new RegExp(`^${contentRoot}/`), '')
+                    pushItem({
+                        type: 'doc',
+                        id: docId,
+                        label,
+                        key: this.__sidebar_key('doc', currentPath, contentRoot, slug, label),
+                        ...channel_sidebar_props(meta.channel, { navOnly: isNavOnlyRetired }),
+                    }, leafSource || childSource || child)
+                }
             }
         }
 
@@ -427,6 +468,78 @@ class larkDocWriter {
         }
 
         return items
+    }
+
+    __channel_pairing_index() {
+        if (this.sourceIndex && this._channelPairingIndex?.targets === this.targets) {
+            return this._channelPairingIndex.value
+        }
+        const nextRefTargetTokens = new Set()
+        const byRetiredToken = new Map()
+        const byNextToken = new Map()
+        const result = { nextRefTargetTokens, byRetiredToken, byNextToken }
+
+        let allSources = []
+        if (this.sourceIndex && typeof this.sourceIndex.allSources === 'function') {
+            allSources = this.sourceIndex.allSources()
+        } else if (this.docSourceDir && fs.existsSync(this.docSourceDir)) {
+            for (const file of fs.readdirSync(this.docSourceDir)) {
+                if (!file.endsWith('.json')) continue
+                try {
+                    allSources.push(JSON.parse(fs.readFileSync(node_path.join(this.docSourceDir, file), 'utf8')))
+                } catch (_) {
+                    // ignore non-source JSON files
+                }
+            }
+        }
+
+        const canonicalBySlug = new Map()
+        const addAliases = (targetMapOrSet, source, value) => {
+            const tokens = [source?.node_token, source?.origin_node_token, source?.token, source?.obj_token].filter(Boolean)
+            for (const tok of tokens) {
+                if (targetMapOrSet instanceof Set) targetMapOrSet.add(tok)
+                else targetMapOrSet.set(tok, value)
+            }
+        }
+
+        for (const source of allSources) {
+            if (!source || typeof source !== 'object') continue
+            if (source.base_nav_ref && source.base_nav_ref_target_token) {
+                if (!this.__base_source_is_publishable(source)) continue
+                if (guidesRecordChannel(source) !== 'next') continue
+                nextRefTargetTokens.add(source.base_nav_ref_target_token)
+                const targetSource = this.__fetch_doc_source_by_any_token(source.base_nav_ref_target_token)
+                if (targetSource) addAliases(nextRefTargetTokens, targetSource)
+                continue
+            }
+            if (source.base_placement_type !== 'canonical' || source.base_nav_virtual) continue
+            if (!this.__base_source_is_publishable(source)) continue
+            if (!this.__has_renderable_page(source)) continue
+            const slug = String(source.slug || '').trim().replace(/^\/+/, '')
+            if (!slug) continue
+            if (!canonicalBySlug.has(slug)) canonicalBySlug.set(slug, [])
+            canonicalBySlug.get(slug).push(source)
+        }
+
+        for (const [slug, group] of canonicalBySlug.entries()) {
+            if (group.length !== 2) continue
+            const retired = group.filter(source => guidesRecordChannel(source) === 'retire-in-next')
+            const next = group.filter(source => guidesRecordChannel(source) === 'next')
+            if (retired.length !== 1 || next.length !== 1) continue
+            const retiredSource = retired[0]
+            const nextSource = next[0]
+            const retiredToken = retiredSource.node_token || retiredSource.origin_node_token || retiredSource.token
+            const nextToken = nextSource.node_token || nextSource.origin_node_token || nextSource.token
+            if (!retiredToken || !nextToken || retiredToken === nextToken) continue
+            const pair = { slug, retiredToken, retiredSource, nextToken, nextSource }
+            addAliases(byRetiredToken, retiredSource, pair)
+            addAliases(byNextToken, nextSource, pair)
+        }
+
+        if (this.sourceIndex) {
+            this._channelPairingIndex = { targets: this.targets, value: result }
+        }
+        return result
     }
 
     __base_source_is_publishable(source) {
@@ -929,10 +1042,10 @@ class larkDocWriter {
 
     __remove_stale_token_files(token, nextFilePath) {
         if (!token) return
-        const scanRoot = this.outputRoot || node_path.dirname(nextFilePath)
+        const scanRoot = this.outputRoot || (nextFilePath ? node_path.dirname(nextFilePath) : null)
         if (!scanRoot || !fs.existsSync(scanRoot)) return
 
-        const resolvedNext = node_path.resolve(nextFilePath)
+        const resolvedNext = nextFilePath ? node_path.resolve(nextFilePath) : null
         const stack = [scanRoot]
 
         while (stack.length) {
@@ -977,7 +1090,22 @@ class larkDocWriter {
     }) {
         this.currentPageSlug = page_slug
         this.currentPageToken = page_token
-        if (this.sharedBundle && require('./sharedPageBundle').emitPrebuilt(this, {path, page_title, page_slug, page_token, sidebar_position, sidebar_label, page_channel})) return
+        const pairing = page_token ? this.__channel_pairing_index() : null
+        const pairedNext = pairing?.byNextToken.get(page_token)
+        if (pairedNext) {
+            // A same-slug NEXT rewrite merges into its paired RETIRE-IN-NEXT
+            // page as a <NextChannel action="include"> block so both channels
+            // share the exact public URL without a Docusaurus duplicate route.
+            this.__remove_stale_token_files(page_token, null)
+            console.log(`[write_doc] Merged NEXT rewrite ${page_slug} (${page_token}) into paired RETIRE-IN-NEXT page (${pairedNext.retiredToken})`)
+            return
+        }
+        const pairedRetired = pairing?.byRetiredToken.get(page_token) || null
+        const effectiveChannel = page_channel === 'retire-in-next' && (
+            pairedRetired || pairing?.nextRefTargetTokens.has(page_token)
+        ) ? null : page_channel
+
+        if (this.sharedBundle && require('./sharedPageBundle').emitPrebuilt(this, {path, page_title, page_slug, page_token, sidebar_position, sidebar_label, page_channel: effectiveChannel})) return
         let obj;
         let blocks;
         if (page_token) {
@@ -1012,7 +1140,8 @@ class larkDocWriter {
                 suffix: this.__title_suffix(path),
                 slug: page_slug,
                 beta: page_beta,
-                channel: page_channel,
+                channel: effectiveChannel,
+                pairedNext: pairedRetired,
                 notebook: notebook,
                 addedSince: addedSince,
                 lastModified: lastModified,
@@ -1614,12 +1743,12 @@ class larkDocWriter {
         return "(placeholder)"
     }
 
-    async __write_page({title, suffix, slug, beta, channel, notebook, addedSince, lastModified, deprecateSince, path, type, token, sidebar_position, sidebar_label, keywords, doc_card_list}) {
+    async __render_page_markdown(title, token, slug, validationChannel) {
         this.code_tab_doc = { title, token }
         let markdown = await this.__markdown()
         this.code_tab_doc = null
         markdown = this.__filter_content(markdown, this.targets)
-        this.__validate_next_channel_tags(markdown, channel)
+        this.__validate_next_channel_tags(markdown, validationChannel)
         this.__validate_channel_code_directives(markdown)
         markdown = markdown.replace(/(\s*\n){3,}/g, '\n\n').replace(/(<br\/>){2,}/, "<br/>").replace(/<br>/g, '<br/>');
         markdown = markdown.replace(/^[\||\s][\s|\||<br\/>]*\|\n/gm, '')
@@ -1627,20 +1756,68 @@ class larkDocWriter {
         markdown = this.__example_http_urls(markdown)
         markdown = await this.__mdx_patches(markdown)
         markdown = await this.__repair_accidental_math_spans(markdown, slug)
+        return markdown
+    }
 
+    async __write_page({title, suffix, slug, beta, channel, pairedNext=null, notebook, addedSince, lastModified, deprecateSince, path, type, token, sidebar_position, sidebar_label, keywords, doc_card_list}) {
+        let markdown = await this.__render_page_markdown(title, token, slug, pairedNext ? 'retire-in-next' : channel)
         const description = this.__extract_description(markdown)
+        const combinedBlocks = [...(this.blocks || [])]
+
+        if (pairedNext?.nextSource?.blocks?.items) {
+            const savedPageBlocks = this.page_blocks
+            const savedBlocks = this.blocks
+            const savedPageToken = this.currentPageToken
+            try {
+                this.page_blocks = pairedNext.nextSource.blocks.items
+                this.currentPageToken = pairedNext.nextToken
+                const nextPage = this.page_blocks.find(block => block.block_type == 1)
+                if (nextPage?.children) {
+                    this.blocks = nextPage.children.map(child => this.__retrieve_block_by_id(child))
+                    combinedBlocks.push(...this.blocks)
+                    const nextTitle = pairedNext.nextSource.title || pairedNext.nextSource.name || title
+                    const nextMarkdown = await this.__render_page_markdown(nextTitle, pairedNext.nextToken, slug, 'next')
+                    markdown = `<NextChannel action="exclude">\n\n${markdown.trim()}\n\n</NextChannel>\n\n<NextChannel action="include">\n\n${nextMarkdown.trim()}\n\n</NextChannel>`
+                }
+            } finally {
+                this.page_blocks = savedPageBlocks
+                this.blocks = savedBlocks
+                this.currentPageToken = savedPageToken
+            }
+        }
 
         // Auto-detect release notes and assign them to the releases sidebar
         const isReleaseNote = String(path || '').includes('release-notes') || String(slug || '').includes('release-notes')
         const displayedSidebar = isReleaseNote ? 'releasesSidebar' : this.displayedSidebar
 
-        let front_matter = this.__front_matters(title, suffix, slug, beta, notebook, type, token, sidebar_position, sidebar_label, keywords, displayedSidebar, description, channel)
+        let front_matter = this.__front_matters(
+            title,
+            suffix,
+            slug,
+            beta,
+            notebook,
+            type,
+            token,
+            sidebar_position,
+            sidebar_label,
+            keywords,
+            displayedSidebar,
+            description,
+            channel,
+            {
+                hideTitle: Boolean(pairedNext),
+                nextToken: pairedNext?.nextToken || null,
+            },
+        )
 
         let tabs = markdown.split('\n').filter(line => {
             return line.trim().startsWith("<Tab")
         }).length
 
+        const savedBlocksForImports = this.blocks
+        this.blocks = combinedBlocks.filter(Boolean)
         let imports = this.__imports(tabs > 0)
+        this.blocks = savedBlocksForImports
 
         if (doc_card_list) {
             markdown += "\n\nimport DocCardList from '@theme/DocCardList';\n\n<DocCardList />"
@@ -1714,8 +1891,8 @@ class larkDocWriter {
         }
     }
 
-    __front_matters (title, suffix, slug, beta, notebook, type, token, sidebar_position=undefined, sidebar_label="", keywords="", displayed_sidebar=this.displayedSidebar, description="", channel=null) {
-        let hide_title = '';
+    __front_matters (title, suffix, slug, beta, notebook, type, token, sidebar_position=undefined, sidebar_label="", keywords="", displayed_sidebar=this.displayedSidebar, description="", channel=null, { hideTitle = false, nextToken = null } = {}) {
+        let hide_title = hideTitle ? "hide_title: true" : '';
         let hide_toc = '';
 
         if (keywords) {
@@ -1758,6 +1935,7 @@ class larkDocWriter {
         `description: ${this.__yaml_string(`${description} | ${suffix}`)}` + '\n' +
         `type: ${type}` + '\n' +
         `token: ${token}` + '\n' +
+        `${nextToken ? `next_token: ${nextToken}\n` : ''}` +
         `sidebar_position: ${sidebar_position}` + '\n' +
         keywords +
         displayed_sidebar + '\n' +

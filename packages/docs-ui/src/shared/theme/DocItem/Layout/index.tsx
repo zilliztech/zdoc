@@ -19,7 +19,12 @@ import {contactSalesUrl} from '../../Heading/tagLinks';
 import NextChannelToast from '../../../components/NextChannelToast';
 import MachineTranslationToast from '../../../components/MachineTranslationToast';
 import {useDocsUiText, type DocsUiText} from '../../../i18n/uiText';
-import {frontMatterReleaseChannel, useRuntimeReleaseChannel} from '../../../utils/releaseChannel';
+import {
+  filterNextChannelSidebarItems,
+  filterRetiredChannelSidebarItems,
+  frontMatterReleaseChannel,
+  useRuntimeReleaseChannel,
+} from '../../../utils/releaseChannel';
 import ContentVisibility from '@theme/ContentVisibility';
 import type {Props} from '@theme/DocItem/Layout';
 import styles from './styles.module.css';
@@ -126,10 +131,16 @@ function findBreadcrumbTrail(
 function PageBreadcrumbs({text}: {text: DocsUiText}): ReactNode {
   const sidebar = useDocsSidebar();
   const {pathname} = useLocation();
+  const runtimeChannel = useRuntimeReleaseChannel();
   // The home page is the root of the trail, so its only crumb would be a link
   // back to itself.
   const isHomePage = pathname.replace(/\/$/, '').endsWith('/docs/home');
-  const trail = sidebar ? findBreadcrumbTrail(sidebar.items, pathname) ?? [] : [];
+  const visibleSidebarItems = sidebar
+    ? (runtimeChannel === 'next'
+      ? filterRetiredChannelSidebarItems(sidebar.items)
+      : filterNextChannelSidebarItems(sidebar.items))
+    : [];
+  const trail = visibleSidebarItems.length > 0 ? findBreadcrumbTrail(visibleSidebarItems, pathname) ?? [] : [];
   const section = getSectionBreadcrumb(pathname, text);
   const topNavSection = getTopNavBreadcrumb(pathname, text);
   // findBreadcrumbTrail returns the whole chain, ending with the current page.

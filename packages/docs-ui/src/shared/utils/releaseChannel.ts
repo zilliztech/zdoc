@@ -189,12 +189,21 @@ function isNavigationOnlyLinkItem(item: PropSidebarItem): boolean {
   return item.type === 'link' && !('docId' in (item as {docId?: unknown}));
 }
 
+/** Sidebar entries marked `customProps.navOnly = true` hide only their sidebar
+ * placement on the hidden channel (for example a legacy RETIRE-IN-NEXT entry
+ * whose page stays live on NEXT via a NEXT ref or a same-slug NEXT rewrite).
+ * The route itself remains 200 OK, so client 404 and pagination gates exempt
+ * them while sidebar visibility filters still remove them. */
+function isNavigationOnlyChannelItem(item: PropSidebarItem): boolean {
+  return (item as {customProps?: {navOnly?: unknown}}).customProps?.navOnly === true;
+}
+
 /** Whether the sidebar entry resolving to `pathname` is on the hidden channel
  * for this predicate — used by the docs shell to swap in the shared 404 page
  * before any doc chrome mounts. Page-exact by design: a CURRENT page below a
- * NEXT category still renders. Navigation-only link rows are exempt: their
- * channel describes the sidebar entry, and blocking their href would 404 a
- * live page the entry merely points at. */
+ * NEXT category still renders. Navigation-only entries (link rows without docId
+ * or entries carrying `customProps.navOnly: true`) are exempt: their channel
+ * describes the sidebar entry, and blocking their href would 404 a live page. */
 function sidebarPathIsChannelBlocked(
   items: readonly PropSidebarItem[],
   pathname: string,
@@ -202,7 +211,7 @@ function sidebarPathIsChannelBlocked(
 ): boolean {
   const target = normalizeSidebarPath(pathname);
   for (const item of items) {
-    if (!isNavigationOnlyLinkItem(item) && isBlocked(item)) {
+    if (!isNavigationOnlyLinkItem(item) && !isNavigationOnlyChannelItem(item) && isBlocked(item)) {
       const href = sidebarItemHref(item);
       if (href && normalizeSidebarPath(href) === target) return true;
     }
