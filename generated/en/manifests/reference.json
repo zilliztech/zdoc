@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "39feaac65de60d367d98b2922eed3a2cc788b2d0",
+  "sourceCommit": "578789c656e0765c25bb63fc4504f37834856769",
   "records": [
     {
       "manual": "cli",
@@ -6325,12 +6325,12 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-backfill-job-v2.mdx",
-      "sourceHash": "fd25436356eed06b55399733d45a1f93fae31e79712407be54adc5d047013ec7"
+      "sourceHash": "6d2a68ef0be8a6346e0f47ed59fdb8f965b265d7b2b8b481c5276fd8ba28f82a"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-backfill-precheck-job-v2.mdx",
-      "sourceHash": "c828b1b5317a4d0cc5d768126e7ac38e96702d888b0205ce72783e834023c101"
+      "sourceHash": "81cedfc89e6b325ae20a438af237cdb9cc0caa78a82926c185b96196fb5ad769"
     },
     {
       "manual": "rest",
@@ -6545,7 +6545,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cluster-operations-v2/describe-cluster-v2.mdx",
-      "sourceHash": "3b79afeaaa72a3999e87432066143140316061343bb2c19c80a3aead2984042e"
+      "sourceHash": "9ecef227e2489c7430ee2eb3aa3524fd40fab04bcfb28a32e63f1f189ecab669"
     },
     {
       "manual": "rest",
@@ -6560,7 +6560,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cluster-operations-v2/list-cluster-version-options-v2.mdx",
-      "sourceHash": "e2c94fdad1a378d42aaecb17d304eb23a911f2f3b5e1856cacc093ebf3996ddc"
+      "sourceHash": "d012003fe6822ec7a54a94429a7927bfe639bfd17a8d2d323418b14a5410824f"
     },
     {
       "manual": "rest",
@@ -6815,12 +6815,12 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/private-endpoint-operations-v2/list-private-endpoint-services-v2.mdx",
-      "sourceHash": "d5cbaec6851b9d0a3d016781fd85497be66ee5c994a8ae3752b905da76999a5b"
+      "sourceHash": "e5e6eb661b043af435d232ecc527f9e1b98c1eb0fe44888c70e354ca041cf500"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/private-endpoint-operations-v2/list-private-endpoints-v2.mdx",
-      "sourceHash": "a484d0acd63b39c201b9d6a9c40a5bf45b22676be4b4e05c2b134bc9608c7b9c"
+      "sourceHash": "a989b0574a45759d3d75d06d680e06513e5fc98c50bde42f47d1426c416913af"
     },
     {
       "manual": "rest",
