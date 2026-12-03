@@ -761,18 +761,7 @@ function finalizeLocalizedPublication({ workspace, bundleRoot, candidate = null,
 
   let effectiveSnapshot = null
   if (candidate) {
-    effectiveSnapshot = structuredClone(candidate)
-    if (Array.isArray(effectiveSnapshot.records)) {
-      const fallbackUrls = new Set(
-        bundle.outcomes.filter(item => item.status === 'fallback').map(item => item.page_url),
-      )
-      effectiveSnapshot.records = effectiveSnapshot.records.filter(row => {
-        const rowUrl = row.localized_page?.page_url || row.page_url || localized.recordPageUrl(row)
-        if (!fallbackUrls.has(rowUrl)) return true
-        // Keep active fallback pages (preserving their baseline active entry); drop failed brand-new pages
-        return bundle.effective_active.pages.some(entry => entry.page_url === rowUrl)
-      })
-    }
+    effectiveSnapshot = effectiveLocalizedSnapshot(candidate, loaded)
     safeWriteAtomic(
       resolvedWorkspace,
       LOCALIZED_EFFECTIVE_SNAPSHOT,
@@ -1048,6 +1037,23 @@ if (require.main === module) {
   })
 }
 
+function effectiveLocalizedSnapshot(candidate, loaded) {
+  const { bundle } = loaded
+  const effectiveSnapshot = structuredClone(candidate)
+  if (Array.isArray(effectiveSnapshot.records)) {
+    const fallbackUrls = new Set(
+      bundle.outcomes.filter(item => item.status === 'fallback').map(item => item.page_url),
+    )
+    effectiveSnapshot.records = effectiveSnapshot.records.filter(row => {
+      const rowUrl = row.localized_page?.page_url || row.page_url || localized.recordPageUrl(row)
+      if (!fallbackUrls.has(rowUrl)) return true
+      // Keep active fallback pages (preserving their baseline active entry); drop failed brand-new pages
+      return bundle.effective_active.pages.some(entry => entry.page_url === rowUrl)
+    })
+  }
+  return effectiveSnapshot
+}
+
 module.exports = {
   LOCALIZED_BUNDLE_ROOT,
   LOCALIZED_MANIFEST_DIR,
@@ -1057,6 +1063,7 @@ module.exports = {
   generateLocalizedSources,
   loadLocalizedBundle,
   validateLocalizedPayload,
+  effectiveLocalizedSnapshot,
   finalizeLocalizedPublication,
   validateLocalizedPublication,
   promoteLocalizedSnapshot,

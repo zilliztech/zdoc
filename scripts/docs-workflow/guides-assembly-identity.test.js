@@ -879,3 +879,69 @@ test('validateRequestedAssemblyInputs authenticates requested plans, receipts, a
     /receipt plan hash does not match the plan/,
   )
 })
+
+test('decideAssembly applies localized-pages effective snapshot when a Chinese localized bundle records a brand-new fallback', () => {
+  const f = fixture()
+  try {
+    const failedUrl = 'https://github.com/zilliztech/zdoc/blob/master/localized-docs/zh-CN/guides/pages/new-failed.md'
+    const baseSnap = snapshot()
+    const withFailedNew = snapshot({
+      records: [
+        ...baseSnap.records,
+        {
+          record_id: 'rec-new-failed',
+          placement_type: 'canonical',
+          source_kind: 'localized-page',
+          page_url: failedUrl,
+          localized_page: {
+            locale: 'zh-CN',
+            group: 'guides',
+            page: 'new-failed',
+            page_url: failedUrl,
+            inputs_sha256: 'c'.repeat(64),
+            record: 'generated/zh-CN/manifests/localized-pages/guides/new-failed.json',
+          },
+          source_file: null,
+          source_hash: null,
+          doc_token: null,
+          node_token: null,
+          origin_node_token: null,
+          obj_token: null,
+          obj_type: null,
+          outgoing_tokens: [],
+          doc_link: failedUrl,
+          revision_id: null,
+          obj_edit_time: null,
+        },
+      ],
+    })
+    const bundleDir = path.join(f.root, 'tmp/docs-tooling/zh-CN/localized-pages/guides')
+    fs.mkdirSync(bundleDir, { recursive: true })
+    fs.writeFileSync(path.join(bundleDir, 'bundle.json'), JSON.stringify({
+      schema_version: 1,
+      locale: 'zh-CN',
+      group: 'guides',
+      master_commit: SHA_A,
+      dev_commit: SHA_B,
+      run_id: '1',
+      cache_eligible: false,
+      baseline_active: { schema_version: 1, locale: 'zh-CN', group: 'guides', pages: [] },
+      effective_active: { schema_version: 1, locale: 'zh-CN', group: 'guides', pages: [] },
+      outcomes: [{
+        record_id: 'rec-new-failed',
+        page: 'new-failed',
+        page_url: failedUrl,
+        status: 'fallback',
+        code: 'LOCALIZED_BUILD_FAILED',
+        message: 'failed',
+        detail: null,
+        baseline: null,
+      }],
+      errors: [],
+    }, null, 2))
+
+    const decision = decide(f, { candidateSnapshot: withFailedNew })
+    const expectedSemantic = hash(JSON.stringify(semanticSourceProjection(baseSnap)))
+    assert.equal(decision.semanticSourceGraphSha256, expectedSemantic)
+  } finally { cleanup(f) }
+})
