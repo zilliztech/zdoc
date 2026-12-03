@@ -240,7 +240,7 @@ test('coverageDispatchPlan dispatches both workflows on the pull head branch wit
   })
 })
 
-test('coverageDispatchPlan fails closed when baseSha or headSha is missing', () => {
+test('coverageDispatchPlan fails closed on missing/invalid identity or unknown workflow', () => {
   assert.throws(
     () => coverageDispatchPlan({number: 1654, headRefName: 'feat/x', headSha: HEAD_A}, SHARED),
     /missing exact head\/base identity/,
@@ -249,6 +249,33 @@ test('coverageDispatchPlan fails closed when baseSha or headSha is missing', () 
     () => coverageDispatchPlan({number: 1654, headRefName: 'feat/x', baseSha: BASE_A}, SITE),
     /missing exact head\/base identity/,
   )
+  assert.throws(
+    () => coverageDispatchPlan({number: 1654, headRefName: '', headSha: HEAD_A, baseSha: BASE_A}, SITE),
+    /missing exact head\/base identity/,
+  )
+  assert.throws(
+    () => coverageDispatchPlan({number: 1654, headRefName: 'feat/x', headSha: 'not-a-sha', baseSha: BASE_A}, SITE),
+    /missing exact head\/base identity/,
+  )
+  assert.throws(
+    () => coverageDispatchPlan({number: 0, headRefName: 'feat/x', headSha: HEAD_A, baseSha: BASE_A}, SHARED),
+    /missing exact head\/base identity/,
+  )
+  assert.throws(
+    () => coverageDispatchPlan({headRefName: 'feat/x', headSha: HEAD_A, baseSha: BASE_A}, SHARED),
+    /missing exact head\/base identity/,
+  )
+  assert.throws(
+    () => coverageDispatchPlan(PULLS[0], 'unknown-workflow.yml'),
+    /unknown workflow/,
+  )
+})
+
+test('runPullCoveragePass validates every dispatch plan before dispatching any workflow', async () => {
+  const malformed = {number: 1654, headRefName: 'feat/bad', headSha: HEAD_C, baseSha: undefined, baseRefName: 'master'}
+  const adapter = coverageAdapter({pulls: [PULLS[0], malformed]})
+  await assert.rejects(() => runPullCoveragePass({adapter}), /missing exact head\/base identity/)
+  assert.deepEqual(adapter.calls.dispatches, [])
 })
 
 test('a second tick recognizes its own dispatched runs and dispatches nothing', async () => {

@@ -93,6 +93,7 @@ test('site validation skips dev-owned site builds for master-rooted dispatched a
     scopeStep.env.BASE_SHA,
     '${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}',
   );
+  assert.equal(scopeStep.env.INPUT_BASE_SHA, '${{ inputs.base_sha }}');
   assert.equal(scopeStep.env.DISPATCH_SITE, '${{ inputs.site }}');
 
   const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'site-validation-scope-'));
@@ -127,6 +128,7 @@ test('site validation skips dev-owned site builds for master-rooted dispatched a
           GITHUB_REF: '',
           GITHUB_BASE_REF: '',
           BASE_SHA: '',
+          INPUT_BASE_SHA: '',
           DISPATCH_SITE: '',
           ...envOverrides,
         },
@@ -142,16 +144,37 @@ test('site validation skips dev-owned site builds for master-rooted dispatched a
       'skip_content=true',
     );
     assert.equal(
-      runScope({GITHUB_EVENT_NAME: 'workflow_dispatch', DISPATCH_SITE: 'auto', BASE_SHA: masterBaseSha}),
+      runScope({GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'feat/dev-stacked', BASE_SHA: devBaseSha}),
+      'skip_content=false',
+    );
+    assert.equal(
+      runScope({GITHUB_EVENT_NAME: 'workflow_dispatch', DISPATCH_SITE: 'auto', INPUT_BASE_SHA: masterBaseSha, BASE_SHA: masterBaseSha}),
       'skip_content=true',
     );
     assert.equal(
-      runScope({GITHUB_EVENT_NAME: 'workflow_dispatch', DISPATCH_SITE: 'auto', BASE_SHA: devBaseSha}),
+      runScope({GITHUB_EVENT_NAME: 'workflow_dispatch', DISPATCH_SITE: 'auto', INPUT_BASE_SHA: devBaseSha, BASE_SHA: devBaseSha}),
       'skip_content=false',
     );
+    // Default UI workflow_dispatch on master targeting source_ref=dev leaves inputs.base_sha empty;
+    // BASE_SHA falls back to master (github.sha), but HEAD is dev so site builds must run.
     assert.equal(
-      runScope({GITHUB_EVENT_NAME: 'workflow_dispatch', DISPATCH_SITE: 'all', BASE_SHA: masterBaseSha}),
+      runScope({GITHUB_EVENT_NAME: 'workflow_dispatch', DISPATCH_SITE: 'auto', INPUT_BASE_SHA: '', BASE_SHA: masterBaseSha}),
       'skip_content=false',
+    );
+    // Zero BASE_SHA falls back to HEAD (here devBaseSha).
+    assert.equal(
+      runScope({GITHUB_EVENT_NAME: 'workflow_dispatch', DISPATCH_SITE: 'auto', INPUT_BASE_SHA: '0'.repeat(40), BASE_SHA: '0'.repeat(40)}),
+      'skip_content=false',
+    );
+    for (const explicitSite of ['en', 'zh-CN', 'all']) {
+      assert.equal(
+        runScope({GITHUB_EVENT_NAME: 'workflow_dispatch', DISPATCH_SITE: explicitSite, BASE_SHA: masterBaseSha}),
+        'skip_content=false',
+      );
+    }
+    // Fail-closed: an unreadable/nonexistent check_sha must exit non-zero rather than silently skipping content.
+    assert.throws(
+      () => runScope({GITHUB_EVENT_NAME: 'workflow_dispatch', DISPATCH_SITE: 'auto', INPUT_BASE_SHA: 'f'.repeat(40), BASE_SHA: 'f'.repeat(40)}),
     );
   } finally {
     rmSync(tmpDir, {recursive: true, force: true});

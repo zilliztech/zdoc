@@ -69,6 +69,7 @@ jobs:
         id: scope
         env:
           BASE_SHA: ${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}
+          INPUT_BASE_SHA: ${{ inputs.base_sha }}
           DISPATCH_SITE: ${{ inputs.site }}
         run: |
           set -euo pipefail
@@ -77,11 +78,16 @@ jobs:
           elif [[ "$GITHUB_EVENT_NAME" == 'pull_request' && "$GITHUB_BASE_REF" == 'master' ]]; then
             echo 'skip_content=true' >> "$GITHUB_OUTPUT"
           elif [[ "$GITHUB_EVENT_NAME" == 'pull_request' || ( "$GITHUB_EVENT_NAME" == 'workflow_dispatch' && "$DISPATCH_SITE" == 'auto' ) ]]; then
-            check_sha="$BASE_SHA"
-            if [[ "$check_sha" =~ ^0{40}$ ]]; then
+            if [[ "$GITHUB_EVENT_NAME" == 'workflow_dispatch' && -z "$INPUT_BASE_SHA" ]]; then
               check_sha=HEAD
+            else
+              check_sha="$BASE_SHA"
+              if [[ "$check_sha" =~ ^0{40}$ ]]; then
+                check_sha=HEAD
+              fi
             fi
-            if [[ -z "$(git ls-tree --name-only "$check_sha" -- generated/en/manifests/rest-derivation.json)" ]]; then
+            manifest_entry="$(git ls-tree --name-only "$check_sha" -- generated/en/manifests/rest-derivation.json)"
+            if [[ -z "$manifest_entry" ]]; then
               echo 'skip_content=true' >> "$GITHUB_OUTPUT"
             else
               echo 'skip_content=false' >> "$GITHUB_OUTPUT"

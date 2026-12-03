@@ -111,7 +111,8 @@ function createGitHubAdapter({repository, token, fetch = globalThis.fetch}) {
         if (!response.ok) throw new Error(`Failed to list open pulls: HTTP ${response.status}`)
         if (!Array.isArray(response.body)) throw new Error('Open pulls listing is not a list')
         for (const pull of response.body) {
-          if (typeof pull?.head?.ref !== 'string' || pull.head.ref.length === 0
+          if (!Number.isSafeInteger(pull?.number) || pull.number <= 0
+            || typeof pull?.head?.ref !== 'string' || pull.head.ref.length === 0
             || typeof pull?.head?.sha !== 'string' || !EXACT_SHA_PATTERN.test(pull.head.sha)
             || typeof pull?.base?.sha !== 'string' || !EXACT_SHA_PATTERN.test(pull.base.sha)
             || typeof pull?.base?.ref !== 'string' || pull.base.ref.length === 0) {
@@ -166,7 +167,11 @@ function selectStartupFailures({runs, jobCountByRunId, now = Date.now(), maxAgeM
 // itself and skip every content job); shared-docs-validate additionally
 // pins GITHUB_SHA == source_sha for dispatch runs.
 function coverageDispatchPlan(pull, workflow) {
-  if (typeof pull?.headRefName !== 'string' || pull.headRefName.length === 0
+  if (!COVERAGE_WORKFLOWS.includes(workflow)) {
+    throw new Error(`Refusing to dispatch unknown workflow ${workflow || '<missing>'}`)
+  }
+  if (!/^[1-9][0-9]*$/.test(String(pull?.number ?? ''))
+    || typeof pull?.headRefName !== 'string' || pull.headRefName.length === 0
     || !EXACT_SHA_PATTERN.test(pull?.headSha ?? '')
     || !EXACT_SHA_PATTERN.test(pull?.baseSha ?? '')) {
     throw new Error(`Refusing to dispatch ${workflow} for pull #${pull?.number ?? '?'}: missing exact head/base identity`)
@@ -209,10 +214,10 @@ async function runPullCoveragePass({adapter}) {
     coverageByWorkflow.set(workflow, covered)
   }
   const uncovered = selectUncoveredPulls({pulls, coverageByWorkflow})
+  const planned = uncovered.map(entry => ({entry, plan: coverageDispatchPlan(entry, entry.workflow)}))
   const dispatched = []
   const notDispatched = []
-  for (const entry of uncovered) {
-    const plan = coverageDispatchPlan(entry, entry.workflow)
+  for (const {entry, plan} of planned) {
     try {
       await adapter.dispatchValidation(plan.workflow, {ref: plan.ref, inputs: plan.inputs})
       dispatched.push({pull: entry.number, workflow: entry.workflow, head: entry.headSha.slice(0, 7)})
