@@ -121,10 +121,19 @@ test('configures durable translation batches for Guides only', () => {
 });
 
 test('Guides exclusively owns the committed assembly descriptor', () => {
-  const descriptor = 'packages/docs-tooling/src/lark/meta/assembly/guides.json';
-  assert.equal(getContentGroup('guides').ownedPaths.filter((owned) => owned === descriptor).length, 1);
+  const enDescriptor = 'packages/docs-tooling/src/lark/meta/assembly/guides.json';
+  const zhDescriptor = 'packages/docs-tooling/src/lark/meta/assembly/guides-zh-CN.json';
+  assert.equal(getContentGroup('guides').ownedPaths.filter((owned) => owned === enDescriptor).length, 1);
+  assert.equal(getContentGroup('guides').ownedPaths.includes(zhDescriptor), false);
   for (const group of listContentGroups().filter((name) => name !== 'guides')) {
-    assert.equal(getContentGroup(group).ownedPaths.includes(descriptor), false, group);
+    assert.equal(getContentGroup(group).ownedPaths.includes(enDescriptor), false, group);
+    assert.equal(getContentGroup(group).ownedPaths.includes(zhDescriptor), false, group);
+  }
+  assert.equal(getContentGroup('guides', 'zh-CN').ownedPaths.filter((owned) => owned === zhDescriptor).length, 1);
+  assert.equal(getContentGroup('guides', 'zh-CN').ownedPaths.includes(enDescriptor), false);
+  for (const group of listContentGroups('zh-CN').filter((name) => name !== 'guides')) {
+    assert.equal(getContentGroup(group, 'zh-CN').ownedPaths.includes(zhDescriptor), false, `zh-CN:${group}`);
+    assert.equal(getContentGroup(group, 'zh-CN').ownedPaths.includes(enDescriptor), false, `zh-CN:${group}`);
   }
 });
 

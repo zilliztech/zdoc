@@ -103,3 +103,47 @@ test('Chinese bootstrap still clears seeded output when baselineRoot has no Chin
   assert.equal(fs.existsSync(path.join(f.workspace, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/legacy.md')), false)
   assert.equal(fs.existsSync(path.join(f.workspace, 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials/legacy.md')), false)
 })
+
+test('Chinese bootstrap fails closed on missing baselineRoot, symlinks, path traversal, or non-regular snapshot target', () => {
+  const f = fixture()
+  const missingRoot = path.join(os.tmpdir(), `guides-bootstrap-missing-${Date.now()}`)
+  assert.throws(
+    () => prepareGuidesBootstrapStage({ site: 'zh-CN', workspace: f.workspace, decisionFile: f.decision, matrixFile: f.matrix, baselineRoot: missingRoot }),
+    /baseline root is unavailable/,
+  )
+
+  const realRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'guides-bootstrap-real-'))
+  const symlinkRoot = path.join(os.tmpdir(), `guides-bootstrap-sym-${Date.now()}`)
+  fs.symlinkSync(realRoot, symlinkRoot)
+  try {
+    assert.throws(
+      () => prepareGuidesBootstrapStage({ site: 'zh-CN', workspace: f.workspace, decisionFile: f.decision, matrixFile: f.matrix, baselineRoot: symlinkRoot }),
+      /must be a real directory/,
+    )
+    assert.throws(
+      () => prepareGuidesBootstrapStage({ site: 'zh-CN', workspace: f.workspace, decisionFile: f.decision, matrixFile: f.matrix, baselineRoot: realRoot, baselineSnapshot: '../escape.json' }),
+      /safe relative path/,
+    )
+    // Directory at snapshot path must fail closed
+    const dirTarget = path.join(realRoot, 'packages/docs-tooling/src/lark/meta/snapshots/guides-zh-CN-uat-last-success.json')
+    fs.mkdirSync(dirTarget, { recursive: true })
+    assert.throws(
+      () => prepareGuidesBootstrapStage({ site: 'zh-CN', workspace: f.workspace, decisionFile: f.decision, matrixFile: f.matrix, baselineRoot: realRoot }),
+      /must be a regular file/,
+    )
+    fs.rmSync(dirTarget, { recursive: true, force: true })
+    // Symlink at snapshot path must fail closed
+    const externalFile = path.join(realRoot, 'outside.json')
+    fs.writeFileSync(externalFile, '{}')
+    fs.symlinkSync(externalFile, dirTarget)
+    assert.throws(
+      () => prepareGuidesBootstrapStage({ site: 'zh-CN', workspace: f.workspace, decisionFile: f.decision, matrixFile: f.matrix, baselineRoot: realRoot }),
+      /must not traverse symlinks/,
+    )
+    // Seeded output remains untouched after all fail-closed rejections
+    assert.equal(fs.existsSync(path.join(f.workspace, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/legacy.md')), true)
+  } finally {
+    fs.rmSync(symlinkRoot, { force: true })
+    fs.rmSync(realRoot, { recursive: true, force: true })
+  }
+})

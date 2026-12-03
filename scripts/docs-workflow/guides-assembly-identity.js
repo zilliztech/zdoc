@@ -388,6 +388,12 @@ function decideAssembly(options) {
     const handoff = require('../../packages/docs-tooling/src/lark/sharedPageBundle').loadBundle(bundlePath, {masterSha, devBaselineSha})
     effective = require('../../packages/docs-tooling/src/lark/sharedPagePublication').effectiveSnapshot(candidateSnapshot, handoff)
   }
+  const localizedBundlePath = path.join(repositoryRoot, 'tmp/docs-tooling/zh-CN/localized-pages/guides')
+  if (fsImpl.existsSync(localizedBundlePath)) {
+    const localizedSources = require('./guides-localized-sources')
+    const handoff = localizedSources.loadLocalizedBundle(localizedBundlePath, {masterSha, devBaselineSha})
+    effective = localizedSources.effectiveLocalizedSnapshot(effective, handoff)
+  }
   const unsupportedSnapshotSchema = effective.schema_version === 2
   let semanticSourceGraphSha256
   let navigationOwnershipSha256

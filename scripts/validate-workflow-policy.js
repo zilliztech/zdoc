@@ -1594,12 +1594,21 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       }
       const finalizeStep = steps[finalizeIndex]
       if (!/saas=generated\/\$\{\{ inputs\.site \}\}\/sidebars\/guides\.sidebar\.js[\s\S]*byoc=generated\/\$\{\{ inputs\.site \}\}\/sidebars\/guides-byoc\.sidebar\.js[\s\S]*cmp -s[^\n]*\$saas[\s\S]*cmp -s[^\n]*\$byoc[\s\S]*write-descriptor[\s\S]*--expected-decision-sha256 "\$\{\{ inputs\.assembly_decision_sha256 \}\}"[\s\S]*verify-descriptor[\s\S]*write-result[\s\S]*guides-assembly-result\.json/.test(finalizeStep?.run || '')) errors.push(`${file}: finalize must compare reuse bytes and write verified descriptor plus a separate result`)
-      if (/packages\/docs-tooling\/src\/lark\/meta\/assembly\/guides\.json/.test(source) || !/\$assembly_descriptor_path/.test(decisionStep?.run || '') || !/\$assembly_descriptor_path/.test(finalizeStep?.run || '')) {
+      const sourceConfigStepIndex = steps.findIndex(step => step.name === 'Resolve site-owned Guides source')
+      if (sourceConfigStepIndex < 0 || sourceConfigStepIndex >= decisionIndex ||
+          steps[sourceConfigStepIndex]?.run !== 'pnpm docs-tooling guides-source-config --site "${{ inputs.site }}" --github-output "$GITHUB_ENV"') {
+        errors.push(`${file}: site-owned Guides source config must be resolved before assembly decision verification`)
+      }
+      if (/packages\/docs-tooling\/src\/lark\/meta\/assembly\/guides(?:-zh-CN)?\.json/.test(source) ||
+          !/--descriptor "\$assembly_descriptor_path"/.test(decisionStep?.run || '') ||
+          !/node - "\$decision" "\$RUNNER_TEMP\/baseline" "\$assembly_descriptor_path"/.test(decisionStep?.run || '') ||
+          !/descriptor="\$assembly_descriptor_path"/.test(finalizeStep?.run || '')) {
         errors.push(`${file}: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path instead of hardcoding guides.json`)
       }
       const bootstrapStep = steps.find(step => step.name === 'Prepare Chinese Guides first bootstrap output')
       if (!bootstrapStep || bootstrapStep.if !== "${{ inputs.site == 'zh-CN' && inputs.requested_mode != true }}" ||
-          !/--baseline-root "\$RUNNER_TEMP\/baseline"[\s\S]*--baseline-snapshot "\$snapshot_path"/.test(bootstrapStep.run || '')) {
+          !/--baseline-root "\$RUNNER_TEMP\/baseline"/.test(bootstrapStep.run || '') ||
+          !/--baseline-snapshot "\$snapshot_path"/.test(bootstrapStep.run || '')) {
         errors.push(`${file}: Chinese Guides bootstrap cleanup must skip requested mode and guard against wiping an already-bootstrapped baseline snapshot`)
       }
       if (/npx docusaurus fetch-lark-docs[\s\S]*-sidebar/.test(source) || /cp[^\n]*baseline[^\n]*config\/generated\/guides(?:-byoc)?\.sidebar\.js/.test(source)) errors.push(`${file}: observe-only assembly must not restore sidebars or use the legacy split generators`)
@@ -2563,16 +2572,27 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     if (!/^      assembly_decision_sha256: \{ value: '\$\{\{ jobs\.fetch\.outputs\.assembly_decision_sha256 \}\}' \}$/m.test(guidesSource) || !/^      assembly_decision_sha256: \$\{\{ steps\.assembly_decision\.outputs\.assembly_decision_sha256 \}\}$/m.test(guidesSource)) {
       errors.push('_fetch-guides-sources.yml: must expose the canonical assembly decision hash')
     }
-    if (/packages\/docs-tooling\/src\/lark\/meta\/assembly\/guides\.json/.test(guidesSource) ||
+    if (/packages\/docs-tooling\/src\/lark\/meta\/assembly\/guides(?:-zh-CN)?\.json/.test(guidesSource) ||
         !/--baseline-descriptor "\$assembly_descriptor_path"/.test(stepById.get('baseline_recovery')?.run || '') ||
         !/--baseline-descriptor "\$assembly_descriptor_path"/.test(decisionStep?.run || '')) {
       errors.push('_fetch-guides-sources.yml: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path instead of hardcoding guides.json')
     }
   }
   const requestedGuidesSource = readWorkflow('_fetch-guides-requested-sources.yml')
-  if (requestedGuidesSource && (/packages\/docs-tooling\/src\/lark\/meta\/assembly\/guides\.json/.test(requestedGuidesSource) ||
-      !/--baseline-descriptor "\$assembly_descriptor_path"/.test(requestedGuidesSource))) {
-    errors.push('_fetch-guides-requested-sources.yml: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path instead of hardcoding guides.json')
+  if (requestedGuidesSource) {
+    let requestedWorkflow = {}
+    try { requestedWorkflow = yaml.load(requestedGuidesSource) } catch {}
+    const requestedSteps = requestedWorkflow.jobs?.fetch?.steps || []
+    const requestedConfigIndex = requestedSteps.findIndex(step => step.name === 'Resolve site-owned Guides source')
+    const requestedDecisionIndex = requestedSteps.findIndex(step => step.name === 'Evaluate Guides assembly reuse')
+    if (requestedConfigIndex < 0 || requestedConfigIndex >= requestedDecisionIndex ||
+        requestedSteps[requestedConfigIndex]?.run !== 'pnpm docs-tooling guides-source-config --site "${{ inputs.site }}" --github-output "$GITHUB_ENV"') {
+      errors.push('_fetch-guides-requested-sources.yml: site-owned Guides source config must be resolved before assembly decision')
+    }
+    if (/packages\/docs-tooling\/src\/lark\/meta\/assembly\/guides(?:-zh-CN)?\.json/.test(requestedGuidesSource) ||
+        !/--baseline-descriptor "\$assembly_descriptor_path"/.test(requestedGuidesSource)) {
+      errors.push('_fetch-guides-requested-sources.yml: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path instead of hardcoding guides.json')
+    }
   }
 
   for (const file of ['_assemble-guides.yml', '_translate-content-group.yml', '_verify-docs.yml']) {
