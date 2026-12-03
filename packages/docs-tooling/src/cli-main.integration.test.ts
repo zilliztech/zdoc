@@ -506,6 +506,7 @@ describe('docs-tooling executable composition root', () => {
       'snapshot_path=packages/docs-tooling/src/lark/meta/snapshots/guides-zh-CN-uat-last-success.json',
       'source_manifest_path=packages/docs-tooling/src/lark/meta/source-cache/guides-zh-CN-manifest.json',
       'media_manifest_path=packages/docs-tooling/src/lark/meta/media-cache/guides-zh-CN.json',
+      'assembly_descriptor_path=packages/docs-tooling/src/lark/meta/assembly/guides-zh-CN.json',
       '',
     ].join('\n'));
   });

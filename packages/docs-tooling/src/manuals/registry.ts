@@ -612,6 +612,7 @@ export type GuidesSourceConfig = Readonly<{
   snapshotPath: string;
   sourceManifestPath: string;
   mediaManifestPath: string;
+  assemblyDescriptorPath: string;
 }>;
 
 export function resolveGuidesSourceConfig(site: SiteId): GuidesSourceConfig {
@@ -625,5 +626,6 @@ export function resolveGuidesSourceConfig(site: SiteId): GuidesSourceConfig {
     snapshotPath: source.snapshotPath,
     sourceManifestPath: `packages/docs-tooling/src/lark/meta/source-cache/${identity}-manifest.json`,
     mediaManifestPath: `packages/docs-tooling/src/lark/meta/media-cache/${identity}.json`,
+    assemblyDescriptorPath: `packages/docs-tooling/src/lark/meta/assembly/${identity}.json`,
   });
 }
