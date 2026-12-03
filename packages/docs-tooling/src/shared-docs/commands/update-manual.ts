@@ -35,6 +35,11 @@ export interface BrokenTransformTarget {
   contentFile?: string
 }
 
+export interface BlockParseErrorEntry {
+  page: string
+  errors: string[]
+}
+
 /** Module prefixes whose pages frequently diverge on Zilliz Cloud and are prioritized
  * ahead of other non-transform changed pages during cloud-content proposal triage. */
 export const CLOUD_DIVERGENT_MODULE_PREFIXES: readonly string[] = [
@@ -43,6 +48,7 @@ export const CLOUD_DIVERGENT_MODULE_PREFIXES: readonly string[] = [
   'Collections/',
   'DataImport/',
   'Snapshot/',
+  'Snapshots/',
 ]
 
 export interface ManualUpdateReport {
@@ -67,14 +73,18 @@ export interface ManualUpdateReport {
   removedExcluded: string[]
   /** Pages present at both commits whose bytes differ. */
   changed: string[]
-  /** Changed pages that have `transforms` entries in manual.yaml, with their referenced
-   * target.block ids and content.file names. */
+  /** Non-excluded changed pages that have active (`channel !== 'current'`) `transforms`
+   * entries in manual.yaml, with their referenced target.block ids and content.file names. */
   changedWithTransforms: ChangedWithTransformEntry[]
-  /** Changed pages sorted by priority: transform-bearing pages first, then pages matching
-   * cloud-divergent module prefixes, then the rest (stable within each tier). */
+  /** Non-excluded changed pages sorted by priority: transform-bearing pages first, then pages
+   * matching cloud-divergent module prefixes, then the rest (stable within each tier). */
   changedByPriority: string[]
-  /** Declared transform target.block ids missing from the candidate upstream head. */
+  /** Declared active (`channel !== 'current'`) transform target.block ids missing from the
+   * candidate upstream head on non-excluded pages whose block markers parsed cleanly. */
   brokenTransformTargets: BrokenTransformTarget[]
+  /** Non-excluded transform-bearing changed pages whose upstream block markers failed to parse
+   * at the candidate head (recorded separately instead of emitting false missing-block targets). */
+  blockParseErrors: BlockParseErrorEntry[]
   /** One existing page metadata entry as drafting grounding for the advisory stage. */
   metadataExample?: { file: string; fields: ManualMetadata }
   blocked: boolean
@@ -136,7 +146,7 @@ export async function manualUpdate(options: ManualUpdateOptions, write: (text: s
     const report: ManualUpdateReport = { schema_version: 1, kind: 'shared-manual-update', group,
       manual: shared.manualConfig.publish.manual, tracking: shared.sourceConfig.track, from: shared.lock.next, to: head,
       added: [], addedPending: [], removed: [], removedPublished: [], removedExcluded: [], changed: [],
-      changedWithTransforms: [], changedByPriority: [], brokenTransformTargets: [],
+      changedWithTransforms: [], changedByPriority: [], brokenTransformTargets: [], blockParseErrors: [],
       blocked: false, upToDate: false, noop: false,
       counts: { added: 0, removed: 0, changed: 0, addedPending: 0, removedPublished: 0 } }
     const exampleKey = Object.keys(shared.manualConfig.metadata ?? {}).find(key => key.endsWith('.md'))
@@ -170,34 +180,53 @@ export async function manualUpdate(options: ManualUpdateOptions, write: (text: s
     const nextSet = await logicals(shared.lock.next), headSet = await logicals(head)
     report.added = [...headSet].filter(file => !nextSet.has(file)).sort()
     report.removed = [...nextSet].filter(file => !headSet.has(file)).sort()
+    const excluded = (logical: string) => isExcludedLogical(shared.manualConfig.exclude, logical)
+    const transformsByPage: Record<string, Transform[]> = shared.manualConfig.transforms ?? {}
+    const activeRulesByPage = new Map<string, Transform[]>()
     const headContents = new Map<string, string>()
     for (const logical of [...nextSet].filter(file => headSet.has(file)).sort()) {
       const [before, after] = await Promise.all([reader.readFile(shared.lock.next, prefix + logical), reader.readFile(head, prefix + logical)])
       if (before !== after) {
         report.changed.push(logical)
-        headContents.set(logical, after)
+        if (!excluded(logical)) {
+          const activeRules = (transformsByPage[logical] ?? []).filter(rule => rule.channel !== 'current')
+          if (activeRules.length > 0) {
+            activeRulesByPage.set(logical, activeRules)
+            headContents.set(logical, after)
+          }
+        }
       }
     }
-    const transformsByPage: Record<string, Transform[]> = shared.manualConfig.transforms ?? {}
     const md2md = new RealMd2md()
     const transformChangedSet = new Set<string>()
     for (const logical of report.changed) {
-      const rules = transformsByPage[logical]
-      if (!rules?.length) continue
+      if (excluded(logical)) continue
+      const activeRules = activeRulesByPage.get(logical)
+      if (!activeRules?.length) continue
       transformChangedSet.add(logical)
       const blocks: string[] = []
       const contentFiles: string[] = []
-      for (const rule of rules) {
+      for (const rule of activeRules) {
         if (!blocks.includes(rule.target.block)) blocks.push(rule.target.block)
         if (rule.content?.file && !contentFiles.includes(rule.content.file)) contentFiles.push(rule.content.file)
       }
       report.changedWithTransforms.push({ page: logical, blocks, contentFiles })
       const after = headContents.get(logical)!
       const parsed = md2md.parseBlocks(after, { sourceName: prefix + logical })
-      const blockIds = new Set(parsed.ok ? parsed.blocks.map(block => block.id) : [])
-      for (const rule of rules) {
-        if (rule.channel === 'current') continue
+      if (!parsed.ok) {
+        report.blockParseErrors.push({
+          page: logical,
+          errors: parsed.errors.map(err => `${err.code}: ${err.message}`),
+        })
+        continue
+      }
+      const blockIds = new Set(parsed.blocks.map(block => block.id))
+      const seenBroken = new Set<string>()
+      for (const rule of activeRules) {
         if (!blockIds.has(rule.target.block)) {
+          const key = `${logical}\0${rule.target.block}\0${rule.content?.file ?? ''}`
+          if (seenBroken.has(key)) continue
+          seenBroken.add(key)
           report.brokenTransformTargets.push({
             page: logical,
             block: rule.target.block,
@@ -206,16 +235,16 @@ export async function manualUpdate(options: ManualUpdateOptions, write: (text: s
         }
       }
     }
-    const tier0 = report.changed.filter(page => transformChangedSet.has(page))
-    const tier1 = report.changed.filter(page => !transformChangedSet.has(page)
+    const activeChanged = report.changed.filter(page => !excluded(page))
+    const tier0 = activeChanged.filter(page => transformChangedSet.has(page))
+    const tier1 = activeChanged.filter(page => !transformChangedSet.has(page)
       && CLOUD_DIVERGENT_MODULE_PREFIXES.some(modulePrefix => page.startsWith(modulePrefix)))
-    const tier2 = report.changed.filter(page => !transformChangedSet.has(page)
+    const tier2 = activeChanged.filter(page => !transformChangedSet.has(page)
       && !CLOUD_DIVERGENT_MODULE_PREFIXES.some(modulePrefix => page.startsWith(modulePrefix)))
     report.changedByPriority = [...tier0, ...tier1, ...tier2]
     // Tiered surface classification (B + tiered blocking): only a removal that retires a
     // live route blocks; excluded removals and everything else annotate.
     const currentSet = await logicals(shared.lock.current)
-    const excluded = (logical: string) => isExcludedLogical(shared.manualConfig.exclude, logical)
     report.removedPublished = report.removed.filter(file => currentSet.has(file) && !excluded(file)).sort()
     report.removedExcluded = report.removed.filter(file => excluded(file)).sort()
     report.addedPending = report.added.filter(file => !excluded(file)).sort()
