@@ -144,8 +144,12 @@ jobs:
               if [[ "$shared_docs_tests" == 'false' ]]; then
                 if [[ -z "$BASE_SHA" || ! "$BASE_SHA" =~ ^[0-9a-f]{40}$ || "$BASE_SHA" =~ ^0{40}$ ]]; then
                   shared_docs_tests=true
-                elif git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- | grep -Eq '^(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|packages/docs-tooling/package\.json|vitest\.config\.ts|packages/docs-tooling/src/mdx/|scripts/docs-workflow/guides-shared-(regeneration|publication)|packages/docs-tooling/src/lark/(sharedPage|sharedImageUploader|canonicalLinkAuditor|incrementalSharedReceipts))'; then
-                  shared_docs_tests=true
+                else
+                  [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "HEAD_SHA must be an exact lowercase Git SHA" >&2; exit 1; }
+                  changed_files="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" --)"
+                  if [[ -z "$changed_files" ]] || grep -Eq '^(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|packages/docs-tooling/package\.json|vitest\.config\.ts|packages/docs-tooling/src/mdx/|scripts/docs-workflow/(guides-shared-(regeneration|publication)|fetch-publication-selection)|packages/docs-tooling/src/lark/(sharedPage|sharedImageUploader|canonicalLinkAuditor|incrementalSharedReceipts))' <<< "$changed_files"; then
+                    shared_docs_tests=true
+                  fi
                 fi
               fi
               printf 'build_en=true\nbuild_zh_cn=true\nreference_coverage=true\ntools_coverage=true\nshared_docs_tests=%s\n' "$shared_docs_tests"

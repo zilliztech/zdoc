@@ -369,6 +369,19 @@ test('the grouped shared-docs gate is path-gated and split into two parallel job
     const lockfileHead = commitFile('pnpm-lock.yaml', 'lockfileVersion: 9\n');
     const vitestConfigHead = commitFile('vitest.config.ts', 'export default {};\n');
     const sharedFetchHead = commitFile('packages/docs-tooling/src/lark/sharedPageRouting.test.js', '// test\n');
+    const fetchSelectionHead = commitFile('scripts/docs-workflow/fetch-publication-selection.test.js', '// test\n');
+
+    // Large diff (>64 KiB of paths) containing package.json to guard against SIGPIPE under pipefail.
+    git('checkout', '-q', '--detach', baseSha);
+    writeFileSync(path.join(tmpDir, 'package.json'), '{"name":"zdoc"}\n');
+    const fillerDir = path.join(tmpDir, 'content/en/reference/api/restful/v2/very-long-generated-directory-name-for-sigpipe-guard');
+    mkdirSync(fillerDir, {recursive: true});
+    for (let i = 0; i < 1200; i += 1) {
+      writeFileSync(path.join(fillerDir, `generated-operation-entry-${String(i).padStart(4, '0')}.mdx`), 'x\n');
+    }
+    git('add', 'package.json', 'content');
+    git('commit', '-q', '-m', 'large diff with package.json');
+    const largeDiffWithPkgHead = git('rev-parse', 'HEAD');
 
     const runManual = (site, filterSharedDocs, {base = '', head = unrelatedHead} = {}) => {
       const outputFile = path.join(tmpDir, 'github-output');
@@ -416,8 +429,8 @@ test('the grouped shared-docs gate is path-gated and split into two parallel job
       tools_coverage: 'true',
       shared_docs_tests: 'false',
     });
-    // Indirect dependency / test-runner / shared-Fetch changes force shared_docs_tests=true.
-    for (const guardedHead of [lockfileHead, vitestConfigHead, sharedFetchHead]) {
+    // Indirect dependency / test-runner / shared-Fetch changes (including >64 KiB diffs) force shared_docs_tests=true.
+    for (const guardedHead of [lockfileHead, vitestConfigHead, sharedFetchHead, fetchSelectionHead, largeDiffWithPkgHead]) {
       assert.deepEqual(runManual('all', 'false', {base: baseSha, head: guardedHead}), {
         build_en: 'true',
         build_zh_cn: 'true',
@@ -426,6 +439,14 @@ test('the grouped shared-docs gate is path-gated and split into two parallel job
         shared_docs_tests: 'true',
       });
     }
+    // Empty diff (base === head) fails closed to shared_docs_tests=true.
+    assert.deepEqual(runManual('all', 'false', {base: baseSha, head: baseSha}), {
+      build_en: 'true',
+      build_zh_cn: 'true',
+      reference_coverage: 'true',
+      tools_coverage: 'true',
+      shared_docs_tests: 'true',
+    });
     assert.deepEqual(runManual('all', 'true', {base: baseSha, head: unrelatedHead}), {
       build_en: 'true',
       build_zh_cn: 'true',
@@ -433,6 +454,8 @@ test('the grouped shared-docs gate is path-gated and split into two parallel job
       tools_coverage: 'true',
       shared_docs_tests: 'true',
     });
+    // Missing/unknown base commit must fail closed with non-zero exit (not silently skip).
+    assert.throws(() => runManual('all', 'false', {base: 'f'.repeat(40), head: unrelatedHead}));
     // Unexpected non-boolean FILTER_SHARED_DOCS_TESTS fails closed with non-zero exit.
     assert.throws(() => runManual('all', 'maybe', {base: baseSha, head: unrelatedHead}));
   } finally {
