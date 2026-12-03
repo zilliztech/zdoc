@@ -571,10 +571,11 @@ test('site classifier checks out only the shallow contract tree and fetches a mi
   assert.equal(checkout.uses, 'actions/checkout@v5')
   assert.equal(checkout.with['fetch-depth'], 2)
   assert.equal(checkout.with['sparse-checkout'], 'deploy/contracts')
-  assert.equal(comparison.if, "${{ github.event_name != 'workflow_dispatch' || inputs.site == 'auto' }}")
+  assert.equal(comparison.if, "${{ github.event_name != 'workflow_dispatch' || inputs.site == 'auto' || (inputs.site == 'all' && inputs.base_sha != '') }}")
   assert.equal(comparison.env.BASE_SHA, '${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}')
-  assert.match(comparison.run, /git cat-file -e "\$BASE_SHA\^\{commit\}"/)
-  assert.match(comparison.run, /git fetch --no-tags --filter=blob:none --depth=1 origin -- "\$BASE_SHA"/)
+  assert.equal(comparison.env.PR_HEAD_SHA, '${{ github.event.pull_request.head.sha }}')
+  assert.match(comparison.run, /git cat-file -e "\$base_sha\^\{commit\}"/)
+  assert.match(comparison.run, /git fetch --no-tags --filter=blob:none --depth=1 origin -- "\$base_sha"/)
 })
 
 test('site classifier disables package-manager caching when pnpm is not installed', () => {
@@ -590,7 +591,7 @@ test('workflow policy rejects classifier checkout regressions that restore whole
   const cases = [
     ['fetch-depth: 2', 'fetch-depth: 0'],
     ['sparse-checkout: deploy/contracts', 'sparse-checkout: .'],
-    ['git fetch --no-tags --filter=blob:none --depth=1 origin -- "$BASE_SHA"', 'git fetch origin "$BASE_SHA"'],
+    ['git fetch --no-tags --filter=blob:none --depth=1 origin -- "$base_sha"', 'git fetch origin "$base_sha"'],
   ]
   for (const [from, to] of cases) {
     const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'site-classifier-fetch-policy-'))
@@ -617,17 +618,17 @@ test('master tooling sync keeps the full commit graph without downloading histor
   assert.equal(checkout.with.filter, 'blob:none')
 })
 
-test('Chinese Reference validation jobs retain full history for per-record source checkpoints', () => {
+test('Chinese Reference validation retains full history on build_zh_cn and reuses it in focused coverage', () => {
   const workflow = yaml.load(fs.readFileSync('.github/workflows/site-validation.yml', 'utf8'))
-  for (const jobName of ['build_zh_cn', 'reference_coverage']) {
-    const steps = workflow.jobs[jobName].steps
-    const checkout = steps.find(step => step.uses === 'actions/checkout@v5')
-    const sourceFetch = steps.find(step => step.name === 'Fetch immutable Reference source commit')
+  const buildSteps = workflow.jobs.build_zh_cn.steps
+  const checkout = buildSteps.find(step => step.uses === 'actions/checkout@v5')
+  const sourceFetch = buildSteps.find(step => step.name === 'Fetch immutable Reference source commit')
 
-    assert.equal(checkout.with.ref, '${{ needs.classify.outputs.source_sha }}')
-    assert.equal(checkout.with['fetch-depth'], 0)
-    assert.equal(sourceFetch, undefined)
-  }
+  assert.equal(checkout.with.ref, '${{ needs.classify.outputs.source_sha }}')
+  assert.equal(checkout.with['fetch-depth'], 0)
+  assert.equal(sourceFetch, undefined)
+  assert.deepEqual(workflow.jobs.reference_coverage.needs, ['classify', 'build_zh_cn'])
+  assert.equal(workflow.jobs.reference_coverage.env.ZH_CN_RESULT, '${{ needs.build_zh_cn.result }}')
 })
 
 test('English site build retains full history and validates Reference before building', () => {
@@ -783,8 +784,8 @@ test('workflow policy requires Chinese Reference validation before the build and
       '      - run: pnpm build:zh-CN',
     ),
     validSource.replace(
-      '      - run: pnpm docs-tooling validate-reference --site zh-CN\n\n  tools_coverage:',
-      '      - run: echo missing focused Reference validation\n\n  tools_coverage:',
+      '      - name: Require the Reference-validated Chinese build\n        run: test "$ZH_CN_RESULT" = success',
+      '      - name: Require the Reference-validated Chinese build\n        run: echo missing focused Reference validation',
     ),
   ]
   for (const mutated of cases) {
