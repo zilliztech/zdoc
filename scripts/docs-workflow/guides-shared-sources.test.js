@@ -2135,3 +2135,179 @@ test('pinned Git inventories memoize per immutable (root, commit, paths) and rec
   assert.deepEqual(next.map(row => row.path).sort(), ['a.txt', 'b.txt'])
   assert.equal(next.find(row => row.path === 'a.txt').sha256, adapter.digest(Buffer.from('two\n')))
 })
+
+test('aliases.collect caches git history scans per call while preserving gaps, conflict checks, and evidence limits', {timeout: 60000}, async () => {
+  const aliases = require('../../packages/docs-tooling/src/lark/sharedPageAliases')
+  const crypto = require('node:crypto')
+  const devCommit = 'a'.repeat(40)
+  const pinned = 'b'.repeat(40)
+  const c1 = '1'.repeat(40)
+  const c2 = '2'.repeat(40)
+  const c3 = '3'.repeat(40)
+  const cBig = '4'.repeat(40)
+  const cDup = '5'.repeat(40)
+  const snapshotPath = adapter.snapshotPath
+  const manifestDir = 'generated/en/manifests/shared-pages/guides'
+
+  const pages = ['p1', 'p2', 'p3', 'p4', 'p4b', 'p5']
+  const recordIds = ['rec1', 'rec2', 'rec3', 'rec4', 'rec4b', 'rec5']
+  const active = {schema_version: 1, pages: pages.map((page, i) => ({page, record: recordIds[i], feishu_token: `tok${i + 1}`, feishu_aliases: [`tok${i + 1}`], anchors: {}, activated_in: '1'}))}
+  const previousSnapshot = {schema_version: 3, manual: 'guides', build_env: 'uat', records: recordIds.map((record_id, i) => ({record_id, source_kind: 'shared-page', shared_page: {group: 'guides', page: pages[i], inputs_sha256: 'c'.repeat(64), record: `${manifestDir}/${pages[i]}.json`}})), navigation_records: [], table_digests: {}}
+
+  // Build a valid ~9 MiB retained snapshot so total > 8 MiB before the loop starts,
+  // then test cBig (~8 MiB, under single-item limit but over combined limit) with TWO records
+  // to exercise both the pre-gitProof combined-size check and failedAddSnapshots memoization.
+  const gitObjHash = (type, bytes) => crypto.createHash('sha1').update(Buffer.from(`${type} ${bytes.length}\0`)).update(bytes).digest('hex')
+  const makeTree = (mode, name, oid) => Buffer.concat([Buffer.from(`${mode} ${name}\0`), Buffer.from(oid, 'hex')])
+  const retainedContent = JSON.stringify({records: [], padding: 'r'.repeat(9 * 1024 * 1024)})
+  const parts = snapshotPath.split('/')
+  let curOid = gitObjHash('blob', Buffer.from(retainedContent))
+  const trees = []
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const mode = i === parts.length - 1 ? '100644' : '40000'
+    const treeBytes = makeTree(mode, parts[i], curOid)
+    curOid = gitObjHash('tree', treeBytes)
+    trees.unshift({oid: curOid, content: treeBytes.toString('base64')})
+  }
+  const commitContent = `tree ${curOid}\nauthor Test <t@e> 0 +0000\ncommitter Test <t@e> 0 +0000\n\nseed\n`
+  const realDevCommit = gitObjHash('commit', Buffer.from(commitContent))
+  const retainedEvidence = {
+    dev_commit: realDevCommit,
+    snapshots: [{
+      commit: realDevCommit,
+      path: snapshotPath,
+      sha256: adapter.digest(retainedContent),
+      content: retainedContent,
+      proof: {commits: [{oid: realDevCommit, content: commitContent}], trees},
+    }],
+    caches: [],
+    gaps: [],
+  }
+
+  // Single-item legal (~8 MiB <= 16 MiB), but combined with retained (~9 MiB) > 16 MiB.
+  const combinedOverLimitSnapshot = JSON.stringify({
+    records: [
+      {record_id: 'rec4', doc_token: 'legacy4'},
+      {record_id: 'rec4b', doc_token: 'legacy4b'},
+    ],
+    padding: 'x'.repeat(8 * 1024 * 1024),
+  })
+  const snapshotsByCommit = new Map([
+    [pinned, JSON.stringify({records: []})],
+    [c1, JSON.stringify({records: []})],
+    [c2, JSON.stringify({records: []})],
+    [cDup, JSON.stringify({records: [{record_id: 'rec5', doc_token: 'dupA'}, {record_id: 'rec5', doc_token: 'dupB'}]})],
+    [cBig, combinedOverLimitSnapshot],
+    [c3, JSON.stringify({records: []})],
+  ])
+
+  const counts = {mergeBase: 0, log: 0, snapshotShows: new Map(), catFile: 0}
+  const fakeGit = (_root, args) => {
+    if (args[0] === 'merge-base') { counts.mergeBase++; return Buffer.from('') }
+    if (args[0] === 'log') { counts.log++; return Buffer.from([c1, c2, cDup, cBig, c3].join('\n') + '\n') }
+    if (args[0] === 'cat-file') { counts.catFile++; throw new Error('cat-file should not run for combined-over-limit snapshot or unmatched commits') }
+    if (args[0] === 'show') {
+      const spec = args[1]
+      if (spec.startsWith(`${realDevCommit}:${manifestDir}/`)) {
+        return Buffer.from(JSON.stringify({inputs: {dev: {commit: pinned}}}))
+      }
+      if (spec.endsWith(`:${snapshotPath}`)) {
+        const commit = spec.slice(0, 40)
+        counts.snapshotShows.set(commit, (counts.snapshotShows.get(commit) || 0) + 1)
+        if (!snapshotsByCommit.has(commit)) throw new Error(`missing snapshot ${commit}`)
+        return Buffer.from(snapshotsByCommit.get(commit))
+      }
+    }
+    throw new Error(`unexpected git call: ${args.join(' ')}`)
+  }
+
+  const evidence = aliases.collect({
+    baselineRoot: '/unused', devCommit: realDevCommit, active, previousSnapshot,
+    sourceDir: null, retainedEvidence, recordIds, git: fakeGit, regularBytes: adapter.regularBytes,
+  })
+  // merge-base and log run once across all 6 pages sharing the same pinned commit
+  assert.equal(counts.mergeBase, 1)
+  assert.equal(counts.log, 1)
+  // Unmatched commits parsed once; cBig parsed once in scan + once in first addSnapshot,
+  // and rec4b hits failedAddSnapshots cache without a 3rd git show.
+  assert.equal(counts.snapshotShows.get(pinned), 1)
+  assert.equal(counts.snapshotShows.get(c1), 1)
+  assert.equal(counts.snapshotShows.get(c2), 1)
+  assert.equal(counts.snapshotShows.get(cDup), 1)
+  assert.equal(counts.snapshotShows.get(c3), 1)
+  assert.equal(counts.snapshotShows.get(cBig), 2)
+  // Combined-size precheck rejected cBig before invoking gitProof's cat-file walk
+  assert.equal(counts.catFile, 0)
+  // Gaps preserved accurately for all records
+  assert.ok(evidence.gaps.some(g => g.record_id === 'rec1' && g.message.includes('Historical Feishu snapshot is unavailable')))
+  assert.ok(evidence.gaps.some(g => g.record_id === 'rec2' && g.message.includes('Historical Feishu snapshot is unavailable')))
+  assert.ok(evidence.gaps.some(g => g.record_id === 'rec3' && g.message.includes('Historical Feishu snapshot is unavailable')))
+  assert.ok(evidence.gaps.some(g => g.record_id === 'rec4' && g.message.includes('exceeds bounded evidence limits')))
+  assert.ok(evidence.gaps.some(g => g.record_id === 'rec4b' && g.message.includes('exceeds bounded evidence limits')))
+  assert.ok(evidence.gaps.some(g => g.record_id === 'rec5' && g.message.includes('exceeds bounded evidence limits')))
+})
+
+test('planFetchTargets reuses a preloaded SourceIndex with identical output', {timeout: 60000}, async t => {
+  const options = await fixture(t, {pages: ['sample']})
+  const SourceIndex = require('../../packages/docs-tooling/src/lark/larkSourceIndex')
+  const params = {
+    record: options.preparation.records[0],
+    sourceDir: options.sourceDir,
+    baselineRoot: options.baselineRoot,
+    rootToken,
+    page: 'sample',
+    navigation: options.preparation.navigation,
+    previousSnapshot: options.preparation.previous_snapshot,
+  }
+  const uncached = adapter.planFetchTargets(params)
+  const sharedIndex = SourceIndex.load(options.sourceDir)
+  let loadCalls = 0
+  t.mock.method(SourceIndex, 'load', (...args) => { loadCalls++; return sharedIndex })
+  const cached = adapter.planFetchTargets({...params, sourceIndex: sharedIndex})
+  assert.deepEqual(cached, uncached)
+  assert.equal(loadCalls, 0)
+})
+
+test('standalone --auditCanonicalLinks reuses generated shared bundle without calling Feishu and fails closed on SHA mismatch', {timeout: 120000}, async t => {
+  const {execFileSync} = require('node:child_process')
+  const options = await fixture(t, {pages: ['sample']})
+  const bundle = await generateSharedSources(options, {fetchOld: async () => ({blocks: {items: []}})})
+  assert.equal(bundle.outcomes[0].status, 'success')
+  // Stage generated bundle and source cache under the expected repo layout in a temp cwd
+  const work = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'audit-reuse-bundle-')))
+  t.after(() => fs.rmSync(work, {recursive: true, force: true}))
+  const repoRoot = path.resolve(__dirname, '../..')
+  const bundleDir = path.join(work, 'tmp/docs-tooling/en/shared-pages/guides')
+  fs.cpSync(options.out, bundleDir, {recursive: true})
+  const sourceDest = path.join(work, 'packages/docs-tooling/src/lark/meta/sources/guides')
+  fs.cpSync(options.sourceDir, sourceDest, {recursive: true})
+  const prefix = path.join(work, 'audit-report')
+  // Deliberately withhold Feishu credentials and stale preparation env so any Base scan fails immediately.
+  const env = {...process.env,
+    DOCS_TOOLING_SHARED_MASTER_SHA: options.masterCommit,
+    DOCS_TOOLING_SHARED_DEV_SHA: options.devCommit,
+    DOCS_TOOLING_SHARED_BASELINE: options.baselineRoot,
+    ZDOC_SITE: 'en',
+  }
+  delete env.APP_ID; delete env.APP_SECRET; delete env.SPACE_ID; delete env.DOCS_TOOLING_SHARED_PREPARATION
+  const cliArgs = [
+    path.join(repoRoot, 'packages/docs-tooling/src/lark/standalone-cli.js'),
+    'fetch-lark-docs', '--manual', 'guides', '--auditCanonicalLinks',
+    '--canonicalLinkReportPrefix', prefix,
+  ]
+  const stdout = execFileSync(process.execPath, cliArgs, {cwd: work, env, encoding: 'utf8'})
+  assert.match(stdout, /\[canonical-links\] Report written to/)
+  assert.ok(fs.existsSync(`${prefix}.json`))
+  assert.ok(fs.existsSync(`${prefix}.md`))
+  const report = JSON.parse(fs.readFileSync(`${prefix}.json`, 'utf8'))
+  assert.equal(report.manual, 'guides')
+  assert.equal(report.summary.canonical_records, options.preparation.records.length)
+  assert.equal(report.summary.broken_references, 0)
+  // Stale or mismatched bundle SHA must fail closed rather than silently accepting the bundle.
+  assert.throws(() => execFileSync(process.execPath, cliArgs, {
+    cwd: work,
+    env: {...env, DOCS_TOOLING_SHARED_MASTER_SHA: 'f'.repeat(40)},
+    encoding: 'utf8',
+    stdio: 'pipe',
+  }))
+})
