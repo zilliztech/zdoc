@@ -555,6 +555,30 @@
     border-bottom-color: var(--zd-surface-border-strong) !important;
 }
 
+/* Table footnote (authored as a blockquote after the table): auxiliary fine
+   print. Left alone it inherits the 15px markdown body size AND the note
+   palette's purple ink — bigger than the 14px table above it, which reads
+   backwards for fine print. Drop it to the 12px small-print size in muted
+   ink; the 12px inline-code chips keep their size, so the line stays
+   coherent. */
+.afterEndpoint :global(.restTail) blockquote {
+    margin: 10px 0 0 !important;
+    padding: 0 0 0 10px !important;
+    border-left: 2px solid var(--zd-surface-border) !important;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.afterEndpoint :global(.restTail) blockquote :where(p, li, td, th, strong, b, a) {
+    color: var(--zd-muted-text) !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+
+.afterEndpoint :global(.restTail) blockquote p {
+    margin: 0 !important;
+}
+
 .specLayout {
     display: grid;
     /* row-gap 0 (NOT 2rem): the section divider already carries its own symmetric
