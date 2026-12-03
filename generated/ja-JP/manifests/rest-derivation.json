@@ -21,7 +21,7 @@
     "19-extract-load-and-transform-v2.json": "22d96800611648c74255c5d6f8a0d614545983570d03a94ba1b31fd690f98284",
     "20-volume-operations-v2.json": "02156c15808333af9709094863ed40dfa03bfe6d701d68353173d4ae6b56a9f2",
     "21-project-operations-v2.json": "ac3db53599f7731947ced1d3d92617fd476e2306fbad5b82a4ab4fc5def4ae84",
-    "22-cluster-operations-v2.json": "309a0a8ebad9a4c4b2619215e902eb0a97e2b912964f9f50022f9c4f218819c1",
+    "22-cluster-operations-v2.json": "8adb9def42374ab88fe629449c3fa0a0f7123f5d45519e5e0e4acd7efb8ad254",
     "23-cloud-migration-v2.json": "3b838a159f91e11e206186b78fe6e0cec655fe623a4efb2a85995053f8514231",
     "24-backup-and-restore-v2.json": "23458b364f700555923eb33fdc5cd0bafde63e9345e5884b49f74fc879c3f611",
     "25-metrics-and-alerts-v2.json": "8660bd66123787d5bf204121354706dbacf3a6ce40a04985f9eb86ebb34ad1aa",
@@ -41,8 +41,8 @@
     "39-service-account-operations-v2.json": "7b46b747a94143755f5a41c45a03a55e8ef0eb98802469c40b4fecda00677cc8",
     "40-model-integration-operations-v2.json": "a4730487e542aff25f2351f052115f88c3ef4f901773246faf0643b151abcece"
   },
-  "generatedAt": "2026-12-03T09:53:21.069Z",
+  "generatedAt": "2026-12-03T10:11:23.713Z",
   "locale": "ja-JP",
   "schemaVersion": 1,
-  "toolingSha": "5ff450a747a7cd12d7accc9517c31ddd209bada6"
+  "toolingSha": "3035fd85065b2001272c5ce8c8680b98b88d6b17"
 }

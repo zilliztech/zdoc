@@ -6461,7 +6461,23 @@
             "description": "認証された組織に対して選択可能な Milvus メジャーバージョンとチャネルを一覧表示します。\n\n**クエリ方法。** 新規専用クラスターの場合は `regionId` を指定し `backupId` は省略します。リストアの場合は `backupId` を指定してソースクラスターとリージョンを解決します。オプションの `regionId` で結果をフィルタリングでき、ソースリージョンと異なる場合は空のリストを返します。\n\n**結果の形式。** リクエストごとに 1 つのリージョンのみを照会し、最大 1 つのリージョングループ、チャネルごとに最大 1 つのオプションを返します。通常のバックアップでは各バージョンシリーズに最大 1 つの互換オプションがあり、優先順位は GA、Public Preview、Origin の順です。コールドバックアップでは Origin のみ返されます。\n\n**備考。** `projectId` は不要です。利用不可能またはアクセス不可のバックアップはエラーを返し、作成用オプションは返しません。オプションは送信時に再検証されます。空のリストは選択可能なバージョンがないことを意味し、並び順はデフォルトを示しません。"
           }
         },
-        "x-next-channel": "include"
+        "x-next-channel": "include",
+        "x-request-examples": [
+          {
+            "summary": "New cluster (regionId)",
+            "query": "regionId=${REGION_ID}",
+            "exports": {
+              "REGION_ID": "gcp-us-west1"
+            }
+          },
+          {
+            "summary": "Restore (backupId)",
+            "query": "backupId=${BACKUP_ID}",
+            "exports": {
+              "BACKUP_ID": "backup0_xxxxxxxxxxxxxxx"
+            }
+          }
+        ]
       }
     }
   },
