@@ -44,6 +44,8 @@ let request = HybridSearchRequest::builder()
 
 **リクエストフィールド：**
 
+<NextChannel action="exclude">
+
 - `database_name: Option<String>`
 
     対象データベースの名前です。空の場合はデフォルトデータベースを使用します。
@@ -116,11 +118,91 @@ let request = HybridSearchRequest::builder()
 
     リクエストがすべてのサブ検索で行レベルセキュリティを明示的にバイパスするかどうかです。デフォルトは `false` です。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- `database_name: Option<String>`
+
+    対象データベースの名前です。空の場合はデフォルトデータベースを使用します。
+
+- `collection_name: String`
+
+    検索するコレクションの名前です。必須です。
+
+- `partition_names: Vec<String>`
+
+    検索対象を制限するパーティション名です。
+
+- `sub_requests: Vec<SubSearchRequest>`
+
+    子ベクトル検索です。各検索には、独自のベクトルフィールド、クエリベクトル、フィルター、メトリックがあります。少なくとも1つのサブ検索が必要です。
+
+- `rerank: Option<Function>`
+
+    結合された結果に適用する再ランキング戦略です。`RRFRerank::new()` または `WeightedRerank::new()` を使用します。詳細は、[RRFRerank](./Function-RRFRerank)、[WeightedRerank](./Function-WeightedRerank)、[Function](./Function-Function) を参照してください。
+
+- `limit: i64`
+
+    再ランキング後に返される最終ヒット数です。デフォルトは `10` です。
+
+- `offset: i64`
+
+    スキップする先頭ヒット数です。デフォルトは `0` です。
+
+- `round_decimal: i64`
+
+    返されるスコアの小数点以下桁数です。`-1` は丸めを無効にします。デフォルトは `-1` です。
+
+- `ignore_growing: bool`
+
+    検索中に Growing セグメントを無視するかどうかです。デフォルトは `false` です。
+
+- `extra_params: HashMap<String, String>`
+
+    追加の再ランキングパラメーターです。基盤となるハイブリッド検索 RPC に `rank_params` として転送されます。予約済みキー（`params`、`topk`、`anns_field`、`metric_type`、`round_decimal`、`order_by_fields`）は、リクエストの構築時に拒否されます。型付きセッターで管理されるキーは、変換時に上書きされます。パラメーターを 1 つ追加するには `add_extra_param()` を使用します。
+
+- `group_by_field: String`
+
+    結合された結果をグループ化するために使用するスカラーフィールドです。
+
+- `group_size: i64`
+
+    グループごとに返す結果数です。デフォルトは `1` です。
+
+- `strict_group_size: bool`
+
+    各グループが正確に `group_size` 件の結果を返す必要があるかどうかです。デフォルトは `false` です。
+
+- `output_fields: Vec<String>`
+
+    各ヒットに対して返されるスカラーフィールドの名前です。
+
+- `consistency_level: Option<ConsistencyLevel>`
+
+    検索の整合性保証です。未設定の場合はコレクションのデフォルトが使用されます。詳細は、[ConsistencyLevel](./Collections-ConsistencyLevel) を参照してください。
+
+- `function_chains: Vec<FunctionChain>`
+
+    結合された結果を後処理するために使用する関数チェーンです。`rerank` とは排他的です。関数チェーンを追加するには `add_function_chain()` を使用します。詳細は、[FunctionChain](./Vector-FunctionChain) を参照してください。
+
+- `rls_principal: Option<String>`
+
+    すべてのサブ検索に行レベルセキュリティを適用するために使用するプリンシパル名です。RLS が有効なコレクションに対するリクエストでは、`skip_rls` が設定されていない限り必須です。
+
+- `skip_rls: bool`
+
+    リクエストがすべてのサブ検索で行レベルセキュリティを明示的にバイパスするかどうかです。デフォルトは `false` です。
+
+</NextChannel>
+
 ### SubSearchRequest\{#subsearchrequest}
 
 `sub_requests` の各エントリは、単一のベクトルフィールドに対する1つのベクトル検索を記述します。`SubSearchRequest::builder()` で構築し、そのリストを `HybridSearchRequest::builder().sub_requests(...)` に渡します。
 
 **リクエストフィールド：**
+
+<NextChannel action="exclude">
 
 - `vector_field: String`
 
@@ -161,6 +243,52 @@ let request = HybridSearchRequest::builder()
 - `timezone: String`
 
     Timestamptz フィールドをフィルタリングするときに適用されるタイムゾーンです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `vector_field: String`
+
+    検索するベクトルフィールドの名前です。必須です。
+
+- `vectors: SearchVectors`
+
+    フィールドのデータ型に一致する `SearchVectors` enum でラップされたクエリベクトルです（例：`SearchVectors::Float`、`SearchVectors::Sparse`）。必須です。詳細は、[SearchVectors](./Vector-SearchVectors) を参照してください。
+
+- `filter: String`
+
+    検索前にエンティティに適用するスカラーフィルター式です。
+
+- `filter_templates: HashMap<String, FilterTemplateValue>`
+
+    フィルター式から参照されるプレースホルダー値です。プレースホルダー値を追加するには `add_filter_template()` を使用します。詳細は、[FilterTemplateValue](./Vector-FilterTemplateValue) を参照してください。
+
+- `limit: i64`
+
+    このサブ検索で返される最大ヒット数です。デフォルトは `10` です。
+
+- `metric_type: Option<MetricType>`
+
+    ベクトル類似度を測定するためのメトリックタイプです。未設定の場合はインデックスのメトリックにフォールバックします。詳細は、[MetricType](./Management-MetricType) を参照してください。
+
+- `extra_params: HashMap<String, String>`
+
+    IVF インデックスの `nprobe` など、インデックス固有の検索パラメーターです。基盤となるサブ検索 RPC に `search_params` として転送されます。予約済みキー（`params`、`topk`、`anns_field`、`metric_type`、`round_decimal`、`order_by_fields`）は、リクエストの構築時に拒否されます。型付きセッターで管理されるキーは、変換時に上書きされます。パラメーターを 1 つ追加するには `add_extra_param()` を使用します。
+
+- `radius: Option<f64>`
+
+    範囲検索で `range_filter` と組み合わせて使用する類似度半径です。距離が範囲内にある結果に一致します。
+
+- `range_filter: Option<f64>`
+
+    範囲検索で `radius` と連携して機能する Lower/upper 類似度境界です。
+
+- `timezone: String`
+
+    Timestamptz フィールドをフィルタリングするときに適用されるタイムゾーンです。
+
+</NextChannel>
 
 **戻り値の型：**
 
