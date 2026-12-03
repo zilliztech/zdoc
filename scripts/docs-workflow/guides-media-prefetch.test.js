@@ -638,3 +638,55 @@ test('requested plans must run incremental media prefetch with no full recovery 
     fs.rmSync(directory, { recursive: true, force: true })
   }
 })
+
+test('prefetchGuidesMedia blocks uploading a blank Feishu board preview, cancels sibling workers immediately, and fails closed with upload=false', async () => {
+  const sharp = require('sharp')
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'guides-media-blank-board-'))
+  try {
+    const sourceDir = path.join(root, 'sources')
+    const output = path.join(root, 'guides.json')
+    writeSource(sourceDir, 'a.json', [
+      { board: { token: 'XIDpwFc1VhUCQFbOtszclkFZn1g' } },
+      ...['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].map(token => ({ image: { token, caption: { content: token } } })),
+    ])
+    const blankJpeg = await sharp({
+      create: { width: 2560, height: 2560, channels: 3, background: { r: 255, g: 255, b: 255 } },
+    }).jpeg().toBuffer()
+    const uploads = []
+    const pulledImages = []
+    const downloader = {
+      async __downloadBoardPreview() { return blankJpeg },
+      async __getBoardNodeCount() {
+        await new Promise(resolve => setTimeout(resolve, 40))
+        return 77
+      },
+      async __downloadImage(token) {
+        pulledImages.push(token)
+        await new Promise(resolve => setTimeout(resolve, 15))
+        return Buffer.from(token)
+      },
+      async __uploadToS3(_buffer, key) { uploads.push(key) },
+    }
+
+    await assert.rejects(
+      () => prefetchGuidesMedia({ sourceDir, output, downloader, concurrency: 2, canonicalSourceFiles: ['a.json'] }),
+      error => {
+        assert.equal(error.code, 'FEISHU_BOARD_BLANK_PREVIEW')
+        assert.match(error.message, /XIDpwFc1VhUCQFbOtszclkFZn1g/)
+        assert.match(error.message, /77 nodes/)
+        return true
+      },
+    )
+    assert.equal(uploads.includes('XIDpwFc1VhUCQFbOtszclkFZn1g.png'), false)
+    assert.ok(pulledImages.length < 6, `expected sibling worker to stop pulling images while probing blank board, pulled ${pulledImages.length}/6`)
+    assert.equal(fs.existsSync(output), false)
+
+    await assert.rejects(
+      () => prefetchGuidesMedia({ sourceDir, output, downloader, upload: false, concurrency: 1, canonicalSourceFiles: ['a.json'] }),
+      { code: 'FEISHU_BOARD_BLANK_PREVIEW' },
+    )
+    assert.equal(fs.existsSync(output), false)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})

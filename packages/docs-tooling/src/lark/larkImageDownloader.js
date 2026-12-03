@@ -9,6 +9,7 @@ const { XMLParser } = require('fast-xml-parser')
 const { S3Client, PutObjectCommand, HeadObjectCommand, PutObjectAclCommand } = require('@aws-sdk/client-s3');
 const { NodeHttpHandler } = require('@smithy/node-http-handler');
 const { fetchBufferWithRetry, fetchFeishuBufferWithRetry, fetchJsonWithRetry } = require('./feishuFetch.js')
+const { isBlankBoardPreviewStats, trimBoardPreview } = require('./boardPreview.js')
 
 require('dotenv/config')
 
@@ -23,6 +24,7 @@ if (!Number.isFinite(parsedFetchTimeoutMs) || parsedFetchTimeoutMs <= 0) {
     throw new Error(`GUIDES_MEDIA_FETCH_TIMEOUT_MS must be a positive integer, got: ${process.env.GUIDES_MEDIA_FETCH_TIMEOUT_MS}`)
 }
 const FETCH_TIMEOUT_MS = parsedFetchTimeoutMs
+const BOARD_NODE_PROBE_TIMEOUT_MS = Math.min(FETCH_TIMEOUT_MS, 5000)
 
 class larkImageDownloader {
     constructor(docs, target_path, limiterOptions = {}) {
@@ -186,6 +188,60 @@ class larkImageDownloader {
         })
     }
 
+    // Best-effort single-attempt diagnostic probe called only on the
+    // blank-preview error path; intentionally bypasses this.limiter and
+    // multi-minute retry/backoff so failing closed is never delayed.
+    async __getBoardNodeCount(board_token) {
+        const fetch = require('node-fetch')
+        const host = process.env.FEISHU_HOST
+        const controller = new AbortController()
+        const timer = setTimeout(() => controller.abort(), BOARD_NODE_PROBE_TIMEOUT_MS)
+        try {
+            const tokenRes = await fetch(`${host}/open-apis/auth/v3/tenant_access_token/internal/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json; charset=utf-8',
+                    'Accept-Encoding': 'identity',
+                },
+                body: JSON.stringify({
+                    app_id: process.env.APP_ID,
+                    app_secret: process.env.APP_SECRET,
+                }),
+                compress: false,
+                signal: controller.signal,
+            })
+            const tokenText = await tokenRes.text()
+            const tokenJson = tokenText ? JSON.parse(tokenText) : {}
+            if (tokenRes.status >= 400 || tokenJson?.code !== 0 || !tokenJson?.tenant_access_token) {
+                throw new Error(`Feishu token API failed (status=${tokenRes.status} code=${tokenJson?.code ?? 'unknown'})`)
+            }
+
+            const res = await fetch(`${host}/open-apis/board/v1/whiteboards/${board_token}/nodes`, {
+                method: 'GET',
+                headers: {
+                    Authorization: `Bearer ${tokenJson.tenant_access_token}`,
+                    'Content-Type': 'application/json; charset=utf-8',
+                    'Accept-Encoding': 'identity',
+                },
+                compress: false,
+                signal: controller.signal,
+            })
+            const text = await res.text()
+            const json = text ? JSON.parse(text) : {}
+            if (res.status >= 400 || json?.code !== 0) {
+                const detail = [
+                    `status=${res.status}`,
+                    json?.code !== undefined ? `code=${json.code}` : null,
+                    json?.msg ? `msg=${json.msg}` : null,
+                ].filter(Boolean).join(' ')
+                throw new Error(`Feishu nodes API failed (${detail})`)
+            }
+            return Array.isArray(json?.data?.nodes) ? json.data.nodes.length : null
+        } finally {
+            clearTimeout(timer)
+        }
+    }
+
     async __fetchCaption(key, node) {
         console.log(`CaptionReq: ${key} ${node}`)
         const req = {
@@ -248,5 +304,8 @@ class larkImageDownloader {
     }
 
 }
+
+larkImageDownloader.isBlankBoardPreviewStats = isBlankBoardPreviewStats
+larkImageDownloader.trimBoardPreview = trimBoardPreview
 
 module.exports = larkImageDownloader;
