@@ -597,3 +597,52 @@ describe('RestSpecs default-value row', () => {
     expect(html).not.toContain('[object Object]');
   });
 });
+
+describe('RestSpecs op-level request examples', () => {
+  const baseSpecs = {
+    summary: 'List Cluster Version Options',
+    description: 'Lists eligible Milvus major versions and channels.',
+    parameters: [
+      {name: 'Authorization', in: 'header', required: true, schema: {type: 'string'}, example: 'Bearer {{TOKEN}}'},
+      {name: 'regionId', in: 'query', required: false, schema: {type: 'string'}, example: 'gcp-us-west1'},
+      {name: 'backupId', in: 'query', required: false, schema: {type: 'string'}, example: 'backup-example'},
+    ],
+    responses: {
+      '200': {
+        description: 'OK',
+        content: {
+          'application/json': {
+            schema: {type: 'object', properties: {code: {type: 'integer'}}},
+            examples: {'1': {summary: 'success', value: {code: 0}}},
+          },
+        },
+      },
+    },
+  };
+
+  it('renders tabbed curl samples from x-request-examples on a body-less GET', () => {
+    const specs = {
+      ...baseSpecs,
+      'x-request-examples': [
+        {summary: 'New cluster (regionId)', query: 'regionId=${REGION_ID}', exports: {REGION_ID: 'gcp-us-west1'}},
+        {summary: 'Restore (backupId)', query: 'backupId=${BACKUP_ID}', exports: {BACKUP_ID: 'backup0_xxxxxxxxxxxxxxx'}},
+      ],
+    };
+    const html = render(<RestSpecs specs={specs} endpoint="/v2/clusters/versions" method="get" target="zilliz" lang="en-US" />).container.innerHTML;
+    expect(html).toContain('NEW CLUSTER (REGIONID)');
+    expect(html).toContain('RESTORE (BACKUPID)');
+    expect(html).toContain('export REGION_ID="gcp-us-west1"');
+    expect(html).toContain('export BACKUP_ID="backup0_xxxxxxxxxxxxxxx"');
+    expect(html).toContain('/v2/clusters/versions?regionId=${REGION_ID}');
+    expect(html).toContain('/v2/clusters/versions?backupId=${BACKUP_ID}');
+    // the Authorization header example rides every sample
+    expect(html).toContain('Authorization: Bearer ${TOKEN}');
+  });
+
+  it('falls back to a single curl without a query string when no x-request-examples exist', () => {
+    const html = render(<RestSpecs specs={baseSpecs} endpoint="/v2/clusters/versions" method="get" target="zilliz" lang="en-US" />).container.innerHTML;
+    expect(html).toContain('curl --request GET');
+    expect(html).not.toContain('regionId=');
+    expect(html).not.toContain('NEW CLUSTER (REGIONID)');
+  });
+});
