@@ -717,12 +717,12 @@ test('workflow policy rejects Chinese Tools gates that bypass provenance or requ
       to: 'toolsSidebarUnchecked',
     },
     {
-      from: 'run: test "$ZH_CN_RESULT" = success',
-      to: 'run: true',
+      from: '- name: Require the provenance-enforced Chinese Tools build\n        run: test "$ZH_CN_RESULT" = success',
+      to: '- name: Require the provenance-enforced Chinese Tools build\n        run: true',
     },
     {
-      from: 'run: test "$ZH_CN_RESULT" = success',
-      to: 'run: |\n          test "$ZH_CN_RESULT" = success\n          node scripts/validate-guides-source-contract.js --site zh-CN',
+      from: '- name: Require the provenance-enforced Chinese Tools build\n        run: test "$ZH_CN_RESULT" = success',
+      to: '- name: Require the provenance-enforced Chinese Tools build\n        run: |\n          test "$ZH_CN_RESULT" = success\n          node scripts/validate-guides-source-contract.js --site zh-CN',
     },
   ]
   for (const fixture of cases) {

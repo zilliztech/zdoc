@@ -12,13 +12,21 @@ const require=createRequire(import.meta.url)
 const reporter=fileURLToPath(new URL('./vitest-stop-reporter.mjs',import.meta.url))
 const ISOLATED_SHARED_PHASES=[
   {name:'transactions',file:'packages/docs-tooling/src/shared-docs/testing/updates/transactions.test.ts'},
-  {name:'local-runner',file:'packages/docs-tooling/src/shared-docs/testing/updates/local-runner.test.ts'},
+  {name:'local-runner-plan-prepare',file:'packages/docs-tooling/src/shared-docs/testing/updates/local-runner-plan-prepare.test.ts'},
+  {name:'local-runner-recovery-history',file:'packages/docs-tooling/src/shared-docs/testing/updates/local-runner-recovery-history.test.ts'},
+  {name:'local-runner-guides',file:'packages/docs-tooling/src/shared-docs/testing/updates/local-runner-guides.test.ts'},
+  {name:'local-runner-remote-bridge',file:'packages/docs-tooling/src/shared-docs/testing/updates/local-runner-remote-bridge.test.ts'},
   {name:'update-prepare',file:'packages/docs-tooling/src/shared-docs/testing/updates/update-prepare.test.ts'},
 ]
 export const HEAVY_FILES=ISOLATED_SHARED_PHASES.map(phase=>phase.file)
 /** Names of the isolated shared-docs phases, for consumers that must cover the
  * complete partition (e.g. the CI phase-completeness contract). */
 export const ISOLATED_SHARED_PHASE_NAMES=ISOLATED_SHARED_PHASES.map(phase=>phase.name)
+/** The light selection is deterministically split into parallel CI jobs by
+ * round-robin over the sorted discovered manifest, so these names must cover
+ * the complete partition too. */
+const LIGHT_PHASE_COUNT=3
+export const LIGHT_PHASE_NAMES=Array.from({length:LIGHT_PHASE_COUNT},(_,slot)=>`light-${slot+1}`)
 export const REFERENCE_FILE='packages/docs-tooling/src/reference/translationManifest.integration.test.ts'
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 const within=(root,path)=>{const r=relative(root,path);return r===''||r!=='..'&&!r.startsWith(`..${sep}`)&&!isAbsolute(r)}
@@ -74,7 +82,7 @@ export async function withGateDeadline(work,{milliseconds=15*60*1000,evidenceRoo
   } finally {clearTimeout(timer)}
 }
 
-const PHASE_NAMES=['light','reference-integration','transactions','local-runner','update-prepare']
+const PHASE_NAMES=[...LIGHT_PHASE_NAMES,'reference-integration',...ISOLATED_SHARED_PHASE_NAMES]
 export function parseOptions(args) {
   const options={scope:null,output:null,reporters:[],phases:null}
   for(let i=0;i<args.length;i++) {
@@ -118,9 +126,14 @@ export function partitionFiles(discovery,root,scope) {
     ...ISOLATED_SHARED_PHASES]
   const heavy=isolated.map(p=>join(root,p.file))
   if(heavy.some(f=>!files.includes(f)))throw new Error('Missing heavy test file')
-  const phases=[{name:'light',files:files.filter(f=>!heavy.includes(f)),heavy:false},
-    ...isolated.map(p=>({name:p.name,files:[join(root,p.file)],heavy:true}))]
-  if(!phases[0].files.length)throw new Error('Empty light selection')
+  const lightFiles=files.filter(f=>!heavy.includes(f))
+  if(!lightFiles.length)throw new Error('Empty light selection')
+  // Deterministic round-robin over the sorted manifest: a newly discovered file
+  // lands in exactly one light sub-phase without renumbering the others, and
+  // the parallel CI jobs stay disjoint and exhaustive over this partition.
+  const lightPhases=LIGHT_PHASE_NAMES.map((name,slot)=>({name,files:lightFiles.filter((_,index)=>index%LIGHT_PHASE_COUNT===slot),heavy:false}))
+    .filter(phase=>phase.files.length)
+  const phases=[...lightPhases,...isolated.map(p=>({name:p.name,files:[join(root,p.file)],heavy:true}))]
   equalFiles(phases.flatMap(p=>p.files),files,root)
   return {files,phases}
 }
