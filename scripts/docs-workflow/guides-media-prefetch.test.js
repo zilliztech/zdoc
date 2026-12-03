@@ -638,3 +638,36 @@ test('requested plans must run incremental media prefetch with no full recovery 
     fs.rmSync(directory, { recursive: true, force: true })
   }
 })
+
+test('prefetchGuidesMedia blocks uploading a blank Feishu board preview and fails closed', async () => {
+  const sharp = require('sharp')
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'guides-media-blank-board-'))
+  try {
+    const sourceDir = path.join(root, 'sources')
+    const output = path.join(root, 'guides.json')
+    writeSource(sourceDir, 'a.json', [{ board: { token: 'XIDpwFc1VhUCQFbOtszclkFZn1g' } }])
+    const blankJpeg = await sharp({
+      create: { width: 2560, height: 2560, channels: 3, background: { r: 255, g: 255, b: 255 } },
+    }).jpeg().toBuffer()
+    const uploads = []
+    const downloader = {
+      async __downloadBoardPreview() { return blankJpeg },
+      async __getBoardNodeCount() { return 77 },
+      async __uploadToS3(_buffer, key) { uploads.push(key) },
+    }
+
+    await assert.rejects(
+      () => prefetchGuidesMedia({ sourceDir, output, downloader, canonicalSourceFiles: ['a.json'] }),
+      error => {
+        assert.equal(error.code, 'FEISHU_BOARD_BLANK_PREVIEW')
+        assert.match(error.message, /XIDpwFc1VhUCQFbOtszclkFZn1g/)
+        assert.match(error.message, /77 nodes/)
+        return true
+      },
+    )
+    assert.deepEqual(uploads, [])
+    assert.equal(fs.existsSync(output), false)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})

@@ -8,7 +8,7 @@ const OSS = require('ali-oss')
 const { XMLParser } = require('fast-xml-parser')
 const { S3Client, PutObjectCommand, HeadObjectCommand, PutObjectAclCommand } = require('@aws-sdk/client-s3');
 const { NodeHttpHandler } = require('@smithy/node-http-handler');
-const { fetchBufferWithRetry, fetchFeishuBufferWithRetry, fetchJsonWithRetry } = require('./feishuFetch.js')
+const { fetchBufferWithRetry, fetchFeishuBufferWithRetry, fetchFeishuJsonWithRetry, fetchJsonWithRetry } = require('./feishuFetch.js')
 
 require('dotenv/config')
 
@@ -23,6 +23,62 @@ if (!Number.isFinite(parsedFetchTimeoutMs) || parsedFetchTimeoutMs <= 0) {
     throw new Error(`GUIDES_MEDIA_FETCH_TIMEOUT_MS must be a positive integer, got: ${process.env.GUIDES_MEDIA_FETCH_TIMEOUT_MS}`)
 }
 const FETCH_TIMEOUT_MS = parsedFetchTimeoutMs
+const BOARD_TRIM_THRESHOLD = 10
+const BOARD_BLANK_MAX_CHANNEL_SPREAD = BOARD_TRIM_THRESHOLD
+const BOARD_BLANK_MAX_STDEV = 1
+
+function isBlankBoardPreviewStats(stats) {
+    const channels = Array.isArray(stats?.channels) ? stats.channels : []
+    if (channels.length === 0) return true
+    const hasAlpha = channels.length === 2 || channels.length === 4
+    if (hasAlpha && channels.at(-1).max <= BOARD_BLANK_MAX_CHANNEL_SPREAD) return true
+    return channels.every(channel => (
+        (channel.max - channel.min) <= BOARD_BLANK_MAX_CHANNEL_SPREAD
+        && channel.stdev < BOARD_BLANK_MAX_STDEV
+    ))
+}
+
+async function trimBoardPreview(buffer, { boardToken = null, getBoardNodeCount = null } = {}) {
+    const sharp = require('sharp')
+    const image = sharp(buffer)
+    const [metadata, stats] = await Promise.all([image.metadata(), image.stats()])
+    if (isBlankBoardPreviewStats(stats)) {
+        let nodeDetail = ''
+        if (boardToken && typeof getBoardNodeCount === 'function') {
+            try {
+                const nodeCount = await getBoardNodeCount(boardToken)
+                if (Number.isInteger(nodeCount)) {
+                    nodeDetail = ` (whiteboard has ${nodeCount} node${nodeCount === 1 ? '' : 's'})`
+                }
+            } catch (probeError) {
+                nodeDetail = ` (node probe failed: ${probeError?.message || probeError})`
+            }
+        }
+        const label = boardToken ? `board ${boardToken}` : 'board preview'
+        const dims = metadata?.width && metadata?.height ? `${metadata.width}x${metadata.height}` : 'unknown dimensions'
+        const error = new Error(
+            `FEISHU_BOARD_BLANK_PREVIEW: Feishu download_as_image returned a uniform blank image (${dims}) for ${label}${nodeDetail}. Open the whiteboard in Feishu and save a minor edit so Feishu regenerates its thumbnail before re-running Fetch.`
+        )
+        error.code = 'FEISHU_BOARD_BLANK_PREVIEW'
+        if (boardToken) error.boardToken = boardToken
+        throw error
+    }
+
+    return sharp(buffer)
+        .trim({
+            background: { r: 255, g: 255, b: 255 },
+            threshold: BOARD_TRIM_THRESHOLD,
+        })
+        .png()
+        .extend({
+            top: 20,
+            bottom: 20,
+            left: 20,
+            right: 20,
+            background: { r: 255, g: 255, b: 255 },
+        })
+        .toBuffer()
+}
 
 class larkImageDownloader {
     constructor(docs, target_path, limiterOptions = {}) {
@@ -186,6 +242,24 @@ class larkImageDownloader {
         })
     }
 
+    async __getBoardNodeCount(board_token) {
+        return this.limiter.schedule(async () => {
+            const fetcher = new tokenFetcher()
+            await fetcher.fetchToken()
+            const token = await fetcher.token()
+
+            const json = await fetchFeishuJsonWithRetry(
+                `${process.env.FEISHU_HOST}/open-apis/board/v1/whiteboards/${board_token}/nodes`,
+                { method: 'GET', headers: { Authorization: `Bearer ${token}` }, timeoutMs: FETCH_TIMEOUT_MS },
+                `fetch board nodes ${board_token}`
+            )
+            if (json?.code !== 0 || !Array.isArray(json?.data?.nodes)) {
+                return null
+            }
+            return json.data.nodes.length
+        })
+    }
+
     async __fetchCaption(key, node) {
         console.log(`CaptionReq: ${key} ${node}`)
         const req = {
@@ -248,5 +322,8 @@ class larkImageDownloader {
     }
 
 }
+
+larkImageDownloader.isBlankBoardPreviewStats = isBlankBoardPreviewStats
+larkImageDownloader.trimBoardPreview = trimBoardPreview
 
 module.exports = larkImageDownloader;

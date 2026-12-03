@@ -150,6 +150,7 @@ async function withMockedFetch(mockedFetch, run) {
     return originalLoad.apply(this, arguments)
   }
   delete require.cache[require.resolve('./feishuFetch')]
+  delete require.cache[require.resolve('./larkTokenFetcher')]
   delete require.cache[require.resolve('./larkImageDownloader')]
   try {
     const Downloader = require('./larkImageDownloader')
@@ -166,6 +167,7 @@ async function withMockedFetch(mockedFetch, run) {
       else process.env[key] = value
     }
     delete require.cache[require.resolve('./feishuFetch')]
+    delete require.cache[require.resolve('./larkTokenFetcher')]
     delete require.cache[require.resolve('./larkImageDownloader')]
   }
 }
@@ -227,4 +229,90 @@ test('a malformed GUIDES_MEDIA_FETCH_TIMEOUT_MS fails fast at load', () => {
     delete require.cache[require.resolve('./feishuFetch')]
     delete require.cache[require.resolve('./larkImageDownloader')]
   }
+})
+
+test('trimBoardPreview rejects a uniform blank 2560x2560 JPEG and reports whiteboard node count', async () => {
+  const sharp = require('sharp')
+  const blankJpeg = await sharp({
+    create: { width: 2560, height: 2560, channels: 3, background: { r: 255, g: 255, b: 255 } },
+  }).jpeg().toBuffer()
+
+  await assert.rejects(
+    () => LarkImageDownloader.trimBoardPreview(blankJpeg, {
+      boardToken: 'XIDpwFc1VhUCQFbOtszclkFZn1g',
+      getBoardNodeCount: async () => 77,
+    }),
+    error => {
+      assert.equal(error.code, 'FEISHU_BOARD_BLANK_PREVIEW')
+      assert.equal(error.boardToken, 'XIDpwFc1VhUCQFbOtszclkFZn1g')
+      assert.match(error.message, /2560x2560/)
+      assert.match(error.message, /77 nodes/)
+      return true
+    },
+  )
+
+  await assert.rejects(
+    () => LarkImageDownloader.trimBoardPreview(blankJpeg, {
+      boardToken: 'XIDpwFc1VhUCQFbOtszclkFZn1g',
+      getBoardNodeCount: async () => { throw new Error('nodes 403') },
+    }),
+    error => {
+      assert.equal(error.code, 'FEISHU_BOARD_BLANK_PREVIEW')
+      assert.match(error.message, /node probe failed: nodes 403/)
+      return true
+    },
+  )
+})
+
+test('trimBoardPreview rejects fully transparent previews and accepts solid-ink transparent diagrams', async () => {
+  const sharp = require('sharp')
+  const transparentPng = await sharp({
+    create: { width: 64, height: 64, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
+  }).png().toBuffer()
+
+  await assert.rejects(
+    () => LarkImageDownloader.trimBoardPreview(transparentPng, { boardToken: 'empty-alpha' }),
+    { code: 'FEISHU_BOARD_BLANK_PREVIEW' },
+  )
+
+  const blackOnTransparent = Buffer.from(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect x="10" y="10" width="20" height="20" fill="#000000"/></svg>'
+  )
+  const trimmed = await LarkImageDownloader.trimBoardPreview(blackOnTransparent, { boardToken: 'alpha-ink' })
+  const meta = await sharp(trimmed).metadata()
+  assert.equal(meta.format, 'png')
+  assert.ok(meta.width > 0 && meta.height > 0)
+})
+
+test('__getBoardNodeCount queries Feishu whiteboard nodes and returns node count or null', async () => {
+  const urls = []
+  const tokenResponse = {
+    status: 200,
+    headers: { get: () => null },
+    text: async () => JSON.stringify({ code: 0, tenant_access_token: 'token', expire: 7200000 }),
+  }
+
+  await withMockedFetch(async (url) => {
+    if (String(url).includes('/auth/v3/')) return tokenResponse
+    urls.push(String(url))
+    if (String(url).includes('/board-ok/nodes')) {
+      return {
+        status: 200,
+        headers: { get: () => null },
+        text: async () => JSON.stringify({ code: 0, data: { nodes: [{ id: '1' }, { id: '2' }] } }),
+      }
+    }
+    return {
+      status: 200,
+      headers: { get: () => null },
+      text: async () => JSON.stringify({ code: 2890005, msg: 'forbidden' }),
+    }
+  }, async (downloader) => {
+    assert.equal(await downloader.__getBoardNodeCount('board-ok'), 2)
+    assert.equal(await downloader.__getBoardNodeCount('board-denied'), null)
+    assert.deepEqual(urls, [
+      'https://open.feishu.cn/open-apis/board/v1/whiteboards/board-ok/nodes',
+      'https://open.feishu.cn/open-apis/board/v1/whiteboards/board-denied/nodes',
+    ])
+  })
 })

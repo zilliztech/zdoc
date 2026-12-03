@@ -282,13 +282,9 @@ function writeMediaPrefetchReport(output, { mode, cacheState, metrics, generated
   return report
 }
 
-async function trimBoard(buffer) {
-  const sharp = require('sharp')
-  return sharp(buffer)
-    .trim({ background: { r: 255, g: 255, b: 255 }, threshold: 10 })
-    .png()
-    .extend({ top: 20, bottom: 20, left: 20, right: 20, background: { r: 255, g: 255, b: 255 } })
-    .toBuffer()
+async function trimBoard(buffer, options = {}) {
+  const { trimBoardPreview } = require('../../packages/docs-tooling/src/lark/larkImageDownloader')
+  return trimBoardPreview(buffer, options)
 }
 
 async function resolveReference(reference, downloader, trim, upload) {
@@ -299,7 +295,12 @@ async function resolveReference(reference, downloader, trim, upload) {
     }
     if (reference.type === 'feishu-board') {
       const objectKey = `${reference.token}.png`
-      const buffer = await trim(await downloader.__downloadBoardPreview(reference.token))
+      const buffer = await trim(await downloader.__downloadBoardPreview(reference.token), {
+        boardToken: reference.token,
+        getBoardNodeCount: typeof downloader.__getBoardNodeCount === 'function'
+          ? token => downloader.__getBoardNodeCount(token)
+          : null,
+      })
       if (upload) await downloader.__uploadToS3(buffer, objectKey)
       return { ...reference, objectKey }
     }

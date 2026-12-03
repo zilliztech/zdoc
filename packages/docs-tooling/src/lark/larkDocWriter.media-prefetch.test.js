@@ -56,3 +56,34 @@ test('explicit offline resolver renders media without downloader or S3 calls', a
   assert.match(await writer.__iframe({ block_id: 'iframe', iframe: { component: { iframe_type: 8, url: encodeURIComponent('https://www.figma.com/design/file-key/Name?node-id=1-2') } } }), /images\.test\/diagram\.png/)
   assert.deepEqual(calls, [])
 })
+
+test('online board writer fails closed before upload when Feishu returns a blank preview', async () => {
+  const sharp = require('sharp')
+  const blankJpeg = await sharp({
+    create: { width: 128, height: 128, channels: 3, background: { r: 255, g: 255, b: 255 } },
+  }).jpeg().toBuffer()
+  const calls = []
+  const writer = Object.create(LarkDocWriter.prototype)
+  writer.upload_to_s3 = true
+  writer.skip_image_download = false
+  writer.imageDir = 'static/img'
+  writer.iframes = []
+  writer.mediaResolver = null
+  writer.downloader = {
+    target_path: 'static/img',
+    async __downloadBoardPreview() { calls.push('download-board'); return blankJpeg },
+    async __getBoardNodeCount() { calls.push('probe-nodes'); return 42 },
+    async __uploadToS3(_buffer, key) { calls.push(`upload:${key}`) },
+  }
+
+  await assert.rejects(
+    () => writer.__board({ token: 'blank-board-token' }, 0),
+    error => {
+      assert.equal(error.code, 'FEISHU_BOARD_BLANK_PREVIEW')
+      assert.match(error.message, /blank-board-token/)
+      assert.match(error.message, /42 nodes/)
+      return true
+    },
+  )
+  assert.deepEqual(calls, ['download-board', 'probe-nodes'])
+})
