@@ -36,6 +36,8 @@ let request = QueryRequest::builder()
 
 **REQUEST FIELDS:**
 
+<NextChannel action="exclude">
+
 - `database_name: Option<String>`
 
     Name of the target database; uses the default database when empty.
@@ -103,6 +105,80 @@ let request = QueryRequest::builder()
 - `skip_rls: bool`
 
     Whether the request explicitly bypasses row-level security. Defaults to `false`.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `database_name: Option<String>`
+
+    Name of the target database; uses the default database when empty.
+
+- `collection_name: String`
+
+    Name of the collection to query. Required.
+
+- `partition_names: Vec<String>`
+
+    Partition names to restrict the query to; queries the whole collection when empty.
+
+- `ids: Ids`
+
+    Primary keys of the entities to retrieve. Mutually exclusive with `filter`. See [Ids](./Vector-Ids).
+
+- `filter: String`
+
+    Scalar filter expression that selects the entities. Mutually exclusive with `ids`.
+
+- `filter_templates: HashMap<String, FilterTemplateValue>`
+
+    Placeholder values referenced by the filter expression. Use `add_filter_template()` to add one. See [FilterTemplateValue](./Vector-FilterTemplateValue).
+
+- `output_fields: Vec<String>`
+
+    Names of the fields returned for each row.
+
+- `limit: Option<i64>`
+
+    Maximum number of rows to return. `None` returns all matching rows.
+
+- `offset: Option<i64>`
+
+    Number of leading rows to skip. For `element_filter` queries the offset counts matched elements (the server and the query iterator seek both skip matched elements, mirroring pymilvus); otherwise it counts rows.
+
+- `ignore_growing: bool`
+
+    Whether to ignore growing segments during the query. Defaults to `false`.
+
+- `timezone: String`
+
+    Timezone applied when querying or filtering Timestamptz fields.
+
+- `consistency_level: Option<ConsistencyLevel>`
+
+    Consistency guarantee for the query; the collection default is used when unset. See [ConsistencyLevel](./Collections-ConsistencyLevel).
+
+- `order_by_fields: Vec<OrderByField>`
+
+    Scalar fields used to order the query results. See [OrderByField](./Vector-OrderByField).
+
+- `extra_params: HashMap<String, String>`
+
+    Additional query parameters, forwarded as `query_params` on the underlying query RPC without validation. Values configured through the typed setters (`limit`, `offset`, `ignore_growing`, `timezone`, `order_by_fields`, `group_by_fields`) take precedence for the same key. Use `add_extra_param()` to add one.
+
+- `group_by_fields: Vec<String>`
+
+    Scalar fields used to group aggregation results. Combine them with aggregate expressions such as `count(*)` or `sum(field)` in `output_fields`; the server returns one row per group. Use `add_group_by_field()` to add one.
+
+- `rls_principal: Option<String>`
+
+    Principal name used to enforce row-level security. Required for requests against an RLS-enabled collection unless `skip_rls` is set.
+
+- `skip_rls: bool`
+
+    Whether the request explicitly bypasses row-level security. Defaults to `false`.
+
+</NextChannel>
 
 **RETURN TYPE:**
 

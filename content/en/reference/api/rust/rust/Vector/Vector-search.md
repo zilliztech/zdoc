@@ -36,6 +36,8 @@ let request = SearchRequest::builder()
 
 **REQUEST FIELDS:**
 
+<NextChannel action="exclude">
+
 - `database_name: Option<String>`
 
     Name of the target database; uses the default database when empty.
@@ -306,6 +308,283 @@ let request = SearchRequest::builder()
 - `skip_rls: bool`
 
     Whether the request explicitly bypasses row-level security. Defaults to `false`.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `database_name: Option<String>`
+
+    Name of the target database; uses the default database when empty.
+
+- `collection_name: String`
+
+    Name of the collection to search. Required.
+
+- `ids: Ids`
+
+    Primary keys whose stored vectors are used as search targets. Mutually exclusive with `vectors`; when set, no query vectors or vector field are needed. See [Ids](./Vector-Ids).
+
+- `vector_field: String`
+
+    Name of the vector field to search (the ANN field). Not required when the request targets primary-key IDs via `ids`.
+
+- `vectors: SearchVectors`
+
+    Query vectors, one per query. Supports dense float, binary, float16, bfloat16, sparse, int8, embedded-text, and struct embedding-list inputs. See [SearchVectors](./Vector-SearchVectors).
+
+- `partition_names: Vec<String>`
+
+    Partition names to restrict the search to; searches the whole collection when empty.
+
+- `filter: String`
+
+    Scalar filter expression applied before the vector search.
+
+- `filter_templates: HashMap<String, FilterTemplateValue>`
+
+    Placeholder values referenced by the filter expression. Use `add_filter_template()` to add one. See [FilterTemplateValue](./Vector-FilterTemplateValue).
+
+- `output_fields: Vec<String>`
+
+    Names of the scalar fields returned for each hit.
+
+- `limit: i64`
+
+    Number of hits returned per query vector. Defaults to `10`.
+
+- `offset: i64`
+
+    Number of leading hits to skip per query vector. Defaults to `0`.
+
+- `round_decimal: i64`
+
+    Number of decimal places for the returned scores; `-1` disables rounding. Defaults to `-1`.
+
+- `ignore_growing: bool`
+
+    Whether to ignore growing segments during the search. Defaults to `false`.
+
+- `group_by_field: String`
+
+    Scalar field used to group the search results.
+
+- `group_size: i64`
+
+    Number of results to return per group. Defaults to `1`.
+
+- `strict_group_size: bool`
+
+    Whether each group must return exactly `group_size` results. Defaults to `false`.
+
+- `radius: Option<f64>`
+
+    Range-search radius that filters the returned distances.
+
+- `range_filter: Option<f64>`
+
+    Lower or upper distance bound used together with `radius`.
+
+- `metric_type: Option<MetricType>`
+
+    Distance or similarity metric for the search; the server default is used when unset. See [MetricType](./Management-MetricType).
+
+- `order_by_fields: Vec<OrderByField>`
+
+    Scalar fields used to order the search results. See [OrderByField](./Vector-OrderByField).
+
+- `extra_params: HashMap<String, String>`
+
+    Additional search parameters, such as `nprobe` or `ef`, forwarded as `search_params` on the underlying search RPC. Reserved keys (`params`, `topk`, `anns_field`, `metric_type`, `round_decimal`, `order_by_fields`) are rejected when the request is built; keys managed by the typed setters are overwritten during conversion. Use `add_extra_param()` to add one.
+
+- `rerank: Option<FunctionScore>`
+
+    Reranking configuration for single-vector search, built with `FunctionScore::new()` and one or more function-based rankers such as [BoostRerank](./Function-BoostRerank), [DecayRerank](./Function-DecayRerank), or [ModelRerank](./Function-ModelRerank). Mutually exclusive with `function_chains`. See [FunctionScore](./Vector-FunctionScore).
+
+- `timezone: String`
+
+    Timezone applied when searching or filtering Timestamptz fields.
+
+- `highlighter: Option<Highlighter>`
+
+    Text-highlighting configuration for full-text search.
+
+    This struct configures text highlighting for search results.
+
+    ```rust
+    pub struct Highlighter
+    ```
+
+    **PARAMETERS:**
+
+    - `highlight_type: HighlightType`
+
+        Highlighting strategy, `Lexical` or `Semantic`. Defaults to `Lexical`.
+
+    - `params: HashMap<String, String>`
+
+        Highlighting parameters, such as pre-tags, post-tags, and fragment settings.
+
+    **METHODS:**
+
+    - `new()` - Creates a value initialized with its SDK defaults.
+    - `highlight_type(value)` / `set_highlight_type(value)` / `get_highlight_type()` - Sets or returns the highlight type.
+    - `params(value)` / `set_params(value)` / `get_params()` - Sets or returns the highlighting parameters.
+
+    `Highlighter` also implements `From<LexicalHighlighter>` and `From<SemanticHighlighter>` to convert a typed highlighter into its parameterized form.
+
+- `consistency_level: Option<ConsistencyLevel>`
+
+    Consistency guarantee for the search; the collection default is used when unset. See [ConsistencyLevel](./Collections-ConsistencyLevel).
+
+- `function_chains: Vec<FunctionChain>`
+
+    Function chains used to post-process the search results. Mutually exclusive with `rerank`. Use `add_function_chain()` to add one. See [FunctionChain](./Vector-FunctionChain).
+
+- `search_aggregation: Option<SearchAggregation>`
+
+    Hierarchical bucket aggregation settings for the search.
+
+    This struct describes one level of hierarchical bucket aggregation for a search request, recursively nestable. Attach it to a search request with `SearchRequestBuilder::search_aggregation`. It is mutually exclusive with `group_by_field`; when set, the search `limit` is ignored and `size` controls the top-level bucket count.
+
+    ```rust
+    pub struct SearchAggregation
+    ```
+
+    **PARAMETERS:**
+
+    - `fields: Vec<String>`
+
+        Group-by fields. Must contain at least one field.
+
+    - `size: i64`
+
+        Maximum number of buckets returned at this level. Must be positive.
+
+    - `metrics: HashMap<String, MetricSpec>`
+
+        Metric aggregations keyed by alias.
+
+    - `order: Vec<OrderSpec>`
+
+        Ordering rules applied to the buckets at this level. Each key is a metric alias or one of the special keys `_count`/`_key`.
+
+    - `top_hits: Option<TopHitsSpec>`
+
+        Document snapshot returned for each bucket at this level.
+
+    - `sub_aggregation: Option<Box<SearchAggregation>>`
+
+        Nested recursive aggregation level.
+
+    **METHODS:**
+
+    - `new()` - Creates a value initialized with its SDK defaults.
+    - `fields(value)` / `set_fields(value)` / `get_fields()` - Sets or returns the group-by fields.
+    - `add_field(value)` - Appends a group-by field.
+    - `size(value)` / `set_size(value)` / `get_size()` - Sets or returns the maximum bucket count.
+    - `metrics(value)` / `set_metrics(value)` / `get_metrics()` - Sets or returns the metric aggregations.
+    - `add_metric(alias, value)` - Adds a metric aggregation by alias.
+    - `order(value)` / `set_order(value)` / `get_order()` - Sets or returns the ordering rules.
+    - `add_order(value)` - Appends an ordering rule.
+    - `top_hits(value)` / `set_top_hits(value)` / `get_top_hits()` - Sets or returns the top-hits snapshot.
+    - `sub_aggregation(value)` / `set_sub_aggregation(value)` / `get_sub_aggregation()` - Sets or returns the nested level.
+    - `validate()` - Validates that the aggregation can be attached to a search request.
+
+    **MetricOp**
+
+    - `Avg` - Average of the grouped values. Default operator for `MetricSpec::new()`.
+
+    - `Sum` - Sum of the grouped values.
+
+    - `Count` - Number of retained candidates in each group; `NULL` values are skipped when a field is specified.
+
+    - `Min` - Minimum of the grouped values.
+
+    - `Max` - Maximum of the grouped values.
+
+    **AggDirection**
+
+    - `Asc` - Sort aggregation buckets in ascending order.
+
+    - `Desc` - Sort aggregation buckets in descending order. This is the default direction.
+
+    > `SortDirection` is a deprecated alias for `AggDirection`, retained for compatibility with Rust SDK 3.0.0.
+
+    **MetricSpec**
+
+    A metric aggregation over a field, keyed by alias in `SearchAggregation`.
+
+    ```rust
+    MetricSpec::new()
+        .op(MetricOp::Avg)
+        .field_name("price")
+    ```
+
+    **METHODS:**
+
+    - `op(value)` / `set_op(value)` / `get_op()` - Sets or returns `MetricOp`.
+    - `field_name(value)` / `set_field_name(value)` / `get_field_name()` - Sets or returns the target field.
+
+    **OrderSpec**
+
+    An ordering rule applied to buckets at an aggregation level.
+
+    ```rust
+    OrderSpec::new()
+        .key("avg_price")
+        .direction(AggDirection::Desc)
+        .null_first(false)
+    ```
+
+    **METHODS:**
+
+    - `key(value)` / `set_key(value)` / `get_key()` - Sets or returns the metric alias, `"_count"`, or `"_key"`.
+    - `direction(value)` / `set_direction(value)` / `get_direction()` - Sets or returns `AggDirection`.
+    - `null_first(value)` / `set_null_first(value)` / `is_null_first()` - Sets or returns whether null values sort first.
+
+    **TopHitsSpec**
+
+    A document snapshot returned for each bucket at an aggregation level.
+
+    ```rust
+    TopHitsSpec::new()
+        .size(3)
+        .sort([SortSpec::new().field_name("price").direction(AggDirection::Desc)])
+    ```
+
+    **METHODS:**
+
+    - `size(value)` / `set_size(value)` / `get_size()` - Sets or returns the number of top hits per bucket.
+    - `sort(values)` / `set_sort(values)` / `get_sort()` - Sets or returns `SortSpec` rules.
+    - `add_sort(value)` - Appends a `SortSpec` rule.
+
+    **SortSpec**
+
+    A top-hits sort criterion.
+
+    ```rust
+    SortSpec::new()
+        .field_name("price")
+        .direction(AggDirection::Desc)
+        .null_first(false)
+    ```
+
+    **METHODS:**
+
+    - `field_name(value)` / `set_field_name(value)` / `get_field_name()` - Sets or returns the field to sort by.
+    - `direction(value)` / `set_direction(value)` / `get_direction()` - Sets or returns `AggDirection`.
+    - `null_first(value)` / `set_null_first(value)` / `is_null_first()` - Sets or returns whether null values sort first.
+
+- `rls_principal: Option<String>`
+
+    Principal name used to enforce row-level security. Required for requests against an RLS-enabled collection unless `skip_rls` is set.
+
+- `skip_rls: bool`
+
+    Whether the request explicitly bypasses row-level security. Defaults to `false`.
+
+</NextChannel>
 
 **RETURN TYPE:**
 

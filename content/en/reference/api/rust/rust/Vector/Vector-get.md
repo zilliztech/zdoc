@@ -34,6 +34,8 @@ let request = GetRequest::builder()
 
 **REQUEST FIELDS:**
 
+<NextChannel action="exclude">
+
 - `database_name: Option<String>`
 
     Name of the target database; uses the default database when empty.
@@ -65,6 +67,48 @@ let request = GetRequest::builder()
 - `skip_rls: bool`
 
     Whether the request explicitly bypasses row-level security. Defaults to `false`.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `database_name: Option<String>`
+
+    Name of the target database; uses the default database when empty.
+
+- `collection_name: String`
+
+    Name of the collection to read from. Required.
+
+- `partition_names: Vec<String>`
+
+    Partition names to restrict the retrieval to; reads the whole collection when empty.
+
+- `ids: Ids`
+
+    Primary-key values of the entities to retrieve. Required. See [Ids](./Vector-Ids).
+
+- `output_fields: Vec<String>`
+
+    Names of the fields returned for each entity.
+
+- `consistency_level: Option<ConsistencyLevel>`
+
+    Consistency guarantee for the read; the collection default is used when unset. See [ConsistencyLevel](./Collections-ConsistencyLevel).
+
+- `extra_params: HashMap<String, String>`
+
+    Additional query parameters, forwarded verbatim as `query_params` on the underlying query RPC with no validation and no override by this SDK; the server interprets unrecognized keys. Use `add_extra_param()` to add one.
+
+- `rls_principal: Option<String>`
+
+    Principal name used to enforce row-level security. Required for requests against an RLS-enabled collection unless `skip_rls` is set.
+
+- `skip_rls: bool`
+
+    Whether the request explicitly bypasses row-level security. Defaults to `false`.
+
+</NextChannel>
 
 **RETURN TYPE:**
 

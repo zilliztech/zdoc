@@ -9,10 +9,10 @@
       "repository": "https://github.com/milvus-io/web-content",
       "dir": "API_Reference/milvus-sdk-rust/v3.0.x",
       "current": "34d584f8f9779ec2e1a5eebffe326fb492aa8cb6",
-      "next": "34d584f8f9779ec2e1a5eebffe326fb492aa8cb6"
+      "next": "983c51fe247091f076cc0fa9c35bba260f453937"
     },
     "tools": {
-      "zdoc": "27c98072fe9686c61a44e3214f3e3ed01cf0c136"
+      "zdoc": "d9627e91fcf697db3e49cdfe977c0f656ceec7bd"
     },
     "config": {
       "files": [
@@ -22,7 +22,7 @@
         },
         {
           "path": "manual.yaml",
-          "sha256": "22db50bd421602c4e07c18132d4a88b1942567e706cda302c5502e6f76dd89e3"
+          "sha256": "bcb58abc7c2e46869fd296f9c57c83be135c71b7bfaddaed9cc4c7d254de6953"
         },
         {
           "path": "product-names.yaml",
@@ -307,7 +307,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Client/Client-ConnectConfig.md",
-        "sha256": "b8371628751c601a24b3463a957b8d27d997a6b01c9fc0779169dd279ac899ef"
+        "sha256": "1b05fc39c2265e8d79717ffbec537242a42cb4ce04e0f52d66c15540495d13af"
       }
     },
     {
@@ -528,7 +528,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-StructFieldSchema.md",
-        "sha256": "53f720318206edf6cccb71f4a492ace6c06b3206c569210667150d303ac6c1fd"
+        "sha256": "8d978b4832c1fd5f6403528af0dec9aa19cb26fc7381f3548efc10226c939d5f"
       }
     },
     {
@@ -1867,7 +1867,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-get.md",
-        "sha256": "276c1af01bdd3db8b47e193c90915e81734958d671ed76748617a1f5ee8002a5"
+        "sha256": "dce349613b783f57b63848faa503867672a1038adfce77bb2dbb2e19bb279607"
       }
     },
     {
@@ -1880,7 +1880,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-hybrid_search.md",
-        "sha256": "6ddda4db3c49990b55107801b41df41c07b0404ccd41fbb8839dcd52db19addc"
+        "sha256": "bdc02ddb8be5ae8d3b90aa5e55509a90f84c8b825423319a700faff21e787780"
       }
     },
     {
@@ -1906,7 +1906,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-query.md",
-        "sha256": "aeef63520fde49c9c485e783f69a80734d4685af7ecd37ae44c29546a0ea1818"
+        "sha256": "5994d5fd280adf7beba91f7e32bb092f89b3b07fdc53d120b0e889612455fe3f"
       }
     },
     {
@@ -1945,7 +1945,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-search.md",
-        "sha256": "d4fdad08e4e8b02476c9be489db60850aff1f74d38fe5b71208509e72916970e"
+        "sha256": "c6cb305fffcfc3d24dddcdeb37af6e84230356b35f6d9c614ac585b846b871d4"
       }
     },
     {
@@ -1971,7 +1971,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-upsert.md",
-        "sha256": "af3f34b08faf2c4b753588c86b19d34263da4b63fa09bbb3bd05d5a55b8d84d8"
+        "sha256": "9310765ae67490388c65f93a7e6ccc24d0df5a7b081f393ba523521c2df7cd54"
       }
     }
   ],
@@ -2062,7 +2062,7 @@
     },
     {
       "path": "rust/Client/Client-ConnectConfig.md",
-      "sha256": "b8371628751c601a24b3463a957b8d27d997a6b01c9fc0779169dd279ac899ef"
+      "sha256": "1b05fc39c2265e8d79717ffbec537242a42cb4ce04e0f52d66c15540495d13af"
     },
     {
       "path": "rust/Client/Client-MilvusClientV2.md",
@@ -2106,7 +2106,7 @@
     },
     {
       "path": "rust/Collections/Collections-StructFieldSchema.md",
-      "sha256": "53f720318206edf6cccb71f4a492ace6c06b3206c569210667150d303ac6c1fd"
+      "sha256": "8d978b4832c1fd5f6403528af0dec9aa19cb26fc7381f3548efc10226c939d5f"
     },
     {
       "path": "rust/Collections/Collections-add_collection_field.md",
@@ -2542,11 +2542,11 @@
     },
     {
       "path": "rust/Vector/Vector-get.md",
-      "sha256": "276c1af01bdd3db8b47e193c90915e81734958d671ed76748617a1f5ee8002a5"
+      "sha256": "dce349613b783f57b63848faa503867672a1038adfce77bb2dbb2e19bb279607"
     },
     {
       "path": "rust/Vector/Vector-hybrid_search.md",
-      "sha256": "6ddda4db3c49990b55107801b41df41c07b0404ccd41fbb8839dcd52db19addc"
+      "sha256": "bdc02ddb8be5ae8d3b90aa5e55509a90f84c8b825423319a700faff21e787780"
     },
     {
       "path": "rust/Vector/Vector-insert.md",
@@ -2554,7 +2554,7 @@
     },
     {
       "path": "rust/Vector/Vector-query.md",
-      "sha256": "aeef63520fde49c9c485e783f69a80734d4685af7ecd37ae44c29546a0ea1818"
+      "sha256": "5994d5fd280adf7beba91f7e32bb092f89b3b07fdc53d120b0e889612455fe3f"
     },
     {
       "path": "rust/Vector/Vector-query_iterator.md",
@@ -2566,7 +2566,7 @@
     },
     {
       "path": "rust/Vector/Vector-search.md",
-      "sha256": "d4fdad08e4e8b02476c9be489db60850aff1f74d38fe5b71208509e72916970e"
+      "sha256": "c6cb305fffcfc3d24dddcdeb37af6e84230356b35f6d9c614ac585b846b871d4"
     },
     {
       "path": "rust/Vector/Vector-search_iterator.md",
@@ -2574,7 +2574,7 @@
     },
     {
       "path": "rust/Vector/Vector-upsert.md",
-      "sha256": "af3f34b08faf2c4b753588c86b19d34263da4b63fa09bbb3bd05d5a55b8d84d8"
+      "sha256": "9310765ae67490388c65f93a7e6ccc24d0df5a7b081f393ba523521c2df7cd54"
     }
   ]
 }

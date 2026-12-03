@@ -44,6 +44,8 @@ let request = HybridSearchRequest::builder()
 
 **REQUEST FIELDS:**
 
+<NextChannel action="exclude">
+
 - `database_name: Option<String>`
 
     Name of the target database; uses the default database when empty.
@@ -116,11 +118,91 @@ let request = HybridSearchRequest::builder()
 
     Whether the request explicitly bypasses row-level security for every sub-search. Defaults to `false`.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- `database_name: Option<String>`
+
+    Name of the target database; uses the default database when empty.
+
+- `collection_name: String`
+
+    Name of the collection to search. Required.
+
+- `partition_names: Vec<String>`
+
+    Partition names to restrict the search to.
+
+- `sub_requests: Vec<SubSearchRequest>`
+
+    Child vector searches, each with its own vector field, query vectors, filter, and metric. At least one sub-search is required.
+
+- `rerank: Option<Function>`
+
+    Reranking strategy applied to the combined results. Use `RRFRerank::new()` or `WeightedRerank::new()`. See [RRFRerank](./Function-RRFRerank), [WeightedRerank](./Function-WeightedRerank), and [Function](./Function-Function).
+
+- `limit: i64`
+
+    Number of final hits returned after reranking. Defaults to `10`.
+
+- `offset: i64`
+
+    Number of leading hits to skip. Defaults to `0`.
+
+- `round_decimal: i64`
+
+    Number of decimal places for the returned scores; `-1` disables rounding. Defaults to `-1`.
+
+- `ignore_growing: bool`
+
+    Whether to ignore growing segments during the search. Defaults to `false`.
+
+- `extra_params: HashMap<String, String>`
+
+    Additional reranking parameters, forwarded as `rank_params` on the underlying hybrid-search RPC. Reserved keys (`params`, `topk`, `anns_field`, `metric_type`, `round_decimal`, `order_by_fields`) are rejected when the request is built; keys managed by the typed setters are overwritten during conversion. Use `add_extra_param()` to add one.
+
+- `group_by_field: String`
+
+    Scalar field used to group the combined results.
+
+- `group_size: i64`
+
+    Number of results to return per group. Defaults to `1`.
+
+- `strict_group_size: bool`
+
+    Whether each group must return exactly `group_size` results. Defaults to `false`.
+
+- `output_fields: Vec<String>`
+
+    Names of the scalar fields returned for each hit.
+
+- `consistency_level: Option<ConsistencyLevel>`
+
+    Consistency guarantee for the search; the collection default is used when unset. See [ConsistencyLevel](./Collections-ConsistencyLevel).
+
+- `function_chains: Vec<FunctionChain>`
+
+    Function chains used to post-process the combined results. Mutually exclusive with `rerank`. Use `add_function_chain()` to add one. See [FunctionChain](./Vector-FunctionChain).
+
+- `rls_principal: Option<String>`
+
+    Principal name used to enforce row-level security for every sub-search. Required for requests against an RLS-enabled collection unless `skip_rls` is set.
+
+- `skip_rls: bool`
+
+    Whether the request explicitly bypasses row-level security for every sub-search. Defaults to `false`.
+
+</NextChannel>
+
 ### SubSearchRequest\{#subsearchrequest}
 
 Each entry in `sub_requests` describes one vector search against a single vector field. Build it with `SubSearchRequest::builder()` and pass the list to `HybridSearchRequest::builder().sub_requests(...)`.
 
 **REQUEST FIELDS:**
+
+<NextChannel action="exclude">
 
 - `vector_field: String`
 
@@ -161,6 +243,52 @@ Each entry in `sub_requests` describes one vector search against a single vector
 - `timezone: String`
 
     Timezone applied when filtering on Timestamptz fields.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `vector_field: String`
+
+    Name of the vector field to search. Required.
+
+- `vectors: SearchVectors`
+
+    Query vectors, wrapped in the `SearchVectors` enum matching the field's data type (e.g. `SearchVectors::Float`, `SearchVectors::Sparse`). Required. See [SearchVectors](./Vector-SearchVectors).
+
+- `filter: String`
+
+    Scalar filter expression applied to the entities before search.
+
+- `filter_templates: HashMap<String, FilterTemplateValue>`
+
+    Placeholder values referenced by the filter expression. Use `add_filter_template()` to add one. See [FilterTemplateValue](./Vector-FilterTemplateValue).
+
+- `limit: i64`
+
+    Maximum number of hits returned for this sub-search. Defaults to `10`.
+
+- `metric_type: Option<MetricType>`
+
+    Metric type for measuring vector similarity; falls back to the index metric when unset. See [MetricType](./Management-MetricType).
+
+- `extra_params: HashMap<String, String>`
+
+    Index-specific search parameters, such as `nprobe` for IVF indexes, forwarded as `search_params` on the underlying sub-search RPC. Reserved keys (`params`, `topk`, `anns_field`, `metric_type`, `round_decimal`, `order_by_fields`) are rejected when the request is built; keys managed by the typed setters are overwritten during conversion. Use `add_extra_param()` to add one.
+
+- `radius: Option<f64>`
+
+    Similarity radius used with `range_filter` for range search; matches results whose distance is within the range.
+
+- `range_filter: Option<f64>`
+
+    Lower/upper similarity bound that works with `radius` for range search.
+
+- `timezone: String`
+
+    Timezone applied when filtering on Timestamptz fields.
+
+</NextChannel>
 
 **RETURN TYPE:**
 
