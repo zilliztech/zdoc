@@ -741,7 +741,7 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   if (JSON.stringify(Object.keys(dispatch).sort()) !== JSON.stringify(['base_ref', 'draft_pr', 'group', 'mode']) ||
       dispatch.mode?.default !== 'update' || dispatch.group?.default !== 'node' || dispatch.base_ref?.default !== 'master' ||
       dispatch.draft_pr?.default !== 'true') fail('must keep the default update/node/master/draft dispatch inputs')
-  const expectedWorkflowConcurrency = "shared-docs-manual-update-${{ github.event_name == 'workflow_dispatch' && inputs.group || 'schedule' }}"
+  const expectedWorkflowConcurrency = "shared-docs-manual-update-${{ github.event_name == 'workflow_dispatch' && format('dispatch-{0}', inputs.group) || 'schedule' }}"
   if (workflow.concurrency?.group !== expectedWorkflowConcurrency ||
       workflow.concurrency?.['cancel-in-progress'] !== false || workflow.concurrency?.queue !== undefined) {
     fail('must serialize schedule runs and per-group dispatches without the production queue')
@@ -780,7 +780,8 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   const discoverGroupsRun = run('discover', 'Discover manual-layout groups')
   if (discoverGroupsStep?.id !== 'groups' ||
       !discoverGroupsRun.includes('node scripts/docs-workflow/discover-manual-groups.js --group "$GROUP"') ||
-      !discoverGroupsRun.includes('node scripts/docs-workflow/discover-manual-groups.js') ||
+      !/node scripts\/docs-workflow\/discover-manual-groups\.js(?:\s*\)|\s*$)/m.test(discoverGroupsRun) ||
+      !discoverGroupsRun.includes('jq -ce ') ||
       !discoverGroupsRun.includes('groups=%s')) {
     fail('discover must invoke discover-manual-groups.js in passthrough mode on dispatch and full discovery mode on schedule')
   }

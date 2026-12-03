@@ -38,7 +38,7 @@ function sharedManualSources(registry = manualRegistry) {
     for (const publication of Object.values(manual.publications || {})) {
       if (!publication?.enabled) continue
       const source = manual.sources?.[publication.source]
-      if (source?.sourceType === 'shared') {
+      if (source?.sourceType === 'shared' && source?.lifecycle === 'active') {
         shared.set(manual.id, source)
         break
       }
@@ -163,6 +163,28 @@ function discoverManualGroups({
         throw error
       }
       discovered.push(validateManualGroup(entry.name, sharedDocsRoot, sharedManuals))
+    }
+
+    const discoveredSet = new Set(discovered)
+    const missingRegistered = []
+    for (const [manualId, source] of sharedManuals.entries()) {
+      const match = /^shared-docs\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(source?.sourceDir || '')
+      if (!match) {
+        fail(
+          `Registered active shared manual "${manualId}" has invalid sourceDir ${JSON.stringify(source?.sourceDir ?? null)} `
+          + '(expected "shared-docs/<group>")',
+        )
+      }
+      const expectedGroup = match[1]
+      if (!discoveredSet.has(expectedGroup)) {
+        missingRegistered.push(`${expectedGroup} (manual "${manualId}", missing shared-docs/${expectedGroup}/manual.yaml)`)
+      }
+    }
+    if (missingRegistered.length > 0) {
+      missingRegistered.sort(compareAscii)
+      fail(
+        `Registered active shared manual(s) not discovered under ${sharedDocsRoot}: ${missingRegistered.join(', ')}`,
+      )
     }
 
     discovered.sort(compareAscii)
