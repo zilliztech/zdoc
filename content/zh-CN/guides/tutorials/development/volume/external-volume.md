@@ -591,7 +591,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
 
 - **通过 Web 控制台**
 
-    <Supademo id="cmimilchegik5b7b47tza70vz?utm_source=link" title=""  />
+    <Supademo id="cmimilchegik5b7b47tza70vz" title=""  />
 
     <Procedures>
 

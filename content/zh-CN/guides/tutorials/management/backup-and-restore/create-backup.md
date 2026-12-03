@@ -70,7 +70,7 @@ import Procedures from '@site/src/components/Procedures';
 
 以下 Demo 展示如何通过 Zilliz Cloud 控制台创建集群备份。
 
-<Supademo id="cmcsuck620is09st88znq9ysd?utm_source=link" title=""  />
+<Supademo id="cmcsuck620is09st88znq9ysd" title=""  />
 
 <Procedures>  
 
@@ -123,7 +123,7 @@ curl --request POST \
 
 以下 Demo 展示如何通过控制台创建 Collection 备份。
 
-<Supademo id="cmcsuwoo20jn49st8cbnydkj0?utm_source=link" title=""  />
+<Supademo id="cmcsuwoo20jn49st8cbnydkj0" title=""  />
 
 <Procedures>  
 

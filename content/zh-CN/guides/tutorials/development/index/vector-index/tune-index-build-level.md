@@ -401,7 +401,7 @@ curl --request POST \
 
 除了以编程方式设置 `build_level` 之外，您还可以在创建 Collection 时在 Zilliz Cloud 控制台中设置它。
 
-<Supademo id="cmfkua8whed1839ozdau9fzqp?utm_source=link" title=""  />
+<Supademo id="cmfkua8whed1839ozdau9fzqp" title=""  />
 
 1. 点击 **+ Collection** 在目标集群的集合选项卡上。
 

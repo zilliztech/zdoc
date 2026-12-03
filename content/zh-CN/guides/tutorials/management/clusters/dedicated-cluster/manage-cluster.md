@@ -229,7 +229,7 @@ curl --request POST \
 
 以下 Demo 以 Free 至 Dedicated 升级为例展示了如何升级集群部署方式。
 
-<Supademo id="cmfnfy1340ixx1d3n1nf50j8f?utm_source=link" title=""  />
+<Supademo id="cmfnfy1340ixx1d3n1nf50j8f" title=""  />
 
 <Procedures>
 

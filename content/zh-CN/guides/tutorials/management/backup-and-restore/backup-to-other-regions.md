@@ -72,7 +72,7 @@ Zilliz Cloud 的跨区域备份通过将备份复制到多个云地域来增强�
 
 以下示例介绍如何手动创建跨地域备份。如需了解如何在设置定时自动备份时设置跨地域备份策略，请参考[设置定时自动备份](./schedule-automatic-backups)。
 
-<Supademo id="cmgkgzjgk2e2ukrn9fmfc0zjb?utm_source=link" title=""  />
+<Supademo id="cmgkgzjgk2e2ukrn9fmfc0zjb" title=""  />
 
 <Procedures>  
 

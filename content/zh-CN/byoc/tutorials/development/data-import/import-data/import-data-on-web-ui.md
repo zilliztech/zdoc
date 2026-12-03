@@ -54,7 +54,7 @@ Zilliz Cloud 支持上传本地 JSON 或 Parquet 文件。如果您的数据格�
 
 要导入数据，您可以将本地文件拖放到上传区域中，或单击**上传文件**并选择文件。
 
-<Supademo id="cme9uc5b54igsh3pyto6qzsep?utm_source=link" title=""  />
+<Supademo id="cme9uc5b54igsh3pyto6qzsep" title=""  />
 
 <Procedures>  
 
@@ -96,7 +96,7 @@ Zilliz Cloud 允许您将数据从任意对象存储导入到任意 Zilliz Cloud
 
 </Admonition>
 
-<Supademo id="cme9ujdvy023mz40hswufsrd8?utm_source=link" title=""  />
+<Supademo id="cme9ujdvy023mz40hswufsrd8" title=""  />
 
 <Procedures>  
 

@@ -793,9 +793,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/collection/collection-on-console/manage-collections-console.md",
-      "sha256": "82474c2a59415c13d532e4a18e46e32142a28b5be1cab871fb653cd10aa7413b",
+      "sha256": "be30ec1fc4aceabeb6eb5e6049998a50ea3eedae391912a546adffcc84701236",
       "docToken": "Cy4swPPaeiZgbmkN4wUc9wAdnwd",
-      "revisionId": "1891"
+      "revisionId": "1893"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/collection/drop-collection.md",
@@ -907,9 +907,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/data-import/import-data/import-data-on-web-ui.md",
-      "sha256": "a3dbd42d64dd150c9504bf6157130adced24051c12ebced3e7b9f75725b9098f",
+      "sha256": "d59205f7bbfcd801b914c052e6b244e68e9bba377e7514345de7be72ac798a9e",
       "docToken": "BXBvwZh9Yiis0Vk8LcdcjZSPnQd",
-      "revisionId": "799"
+      "revisionId": "805"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
@@ -1063,9 +1063,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "97c3b97635bfc101e0de221769b9b82c8deb205b776c300d98c17efc5950cef0",
+      "sha256": "08a4e3e604f6e29abd68fc919c21ea4c4c33126ca80af037f44e352a5f55cd57",
       "docToken": "KCIawSSnKiuwBWk0PJ9ci5TYnBS",
-      "revisionId": "312"
+      "revisionId": "314"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/insert-and-delete/count-entities.md",
@@ -1165,7 +1165,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/schema-explained.md",
-      "sha256": "aa8a15184a212177921ae782519cd0ae21afca4cb1ffb81ef6a80c40b5dc4c33",
+      "sha256": "bfe0d3b8b24f7880a31acdc60cf218114373f05ef3679e9caa2bd3eb1dd2b392",
       "docToken": "L2M6wPhQOic817knYpacZuhJnX2",
       "revisionId": "4361"
     },
@@ -1693,9 +1693,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/create-backup.md",
-      "sha256": "2ca9307655e4de774dea4718abca06abd8572d5e3f406f71d81f2553739f6d4d",
+      "sha256": "ae36e4db582616b22fbf916401c708356811392452b26be2ed0e781322925d60",
       "docToken": "GFFswc3z1iQtjQkpmyScL00dnSx",
-      "revisionId": "849"
+      "revisionId": "853"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/manage-backup-files.md",
@@ -1711,9 +1711,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "sha256": "f67c51e71673f5e50674e8d4bd4d1eec198e54aeccd1fd8469c4bd21d92f55ae",
+      "sha256": "76699600f34245f1cf2ee3b50af6e5e66eee6d6d9dfdb356fe8a49a3e3ec107c",
       "docToken": "TXyTwrfxCiStfek4hc7c2nKwnJc",
-      "revisionId": "601"
+      "revisionId": "605"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/payment-billing.md",
@@ -1785,7 +1785,7 @@
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
       "sha256": "d83fa7f0f599c71a9405d1386e01f75f30ff343041096d078639e330b420863f",
       "docToken": "IRirwe30tilo1qkJlR7ca2MUnvn",
-      "revisionId": "3622"
+      "revisionId": "3624"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
@@ -1867,9 +1867,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
-      "sha256": "c507909f01bc763a91ba2fe4a01b4a92d17304bca281f0c2eb7940a17c7cfd91",
+      "sha256": "e8e5b150bc2248c33caf4bd962f2260c9b7f19eb05ada13238d34debd31ee1a3",
       "docToken": "LgvSwz0qxiSMbik6BlbcSiTpn6g",
-      "revisionId": "425"
+      "revisionId": "429"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/limits/api-comparison.md",
@@ -1969,9 +1969,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/projects/manage-projects.md",
-      "sha256": "1bedfdd2fde6387319d1b79ab8196a51e7582ddc5c3c1cfddbdd41e104395d25",
+      "sha256": "4b7c3d28063af38da57998d73f5025fb7b65e789eb9c8e44402d176ca4fe1805",
       "docToken": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
-      "revisionId": "1073"
+      "revisionId": "1075"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/slow-logs/configure-slow-logs.md",
@@ -2353,9 +2353,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/collection/collection-on-console/manage-collections-console.md",
-      "sha256": "de9959647e22f56c62b26674af730b808029e3481600b54eb7d7a4f787c4663e",
+      "sha256": "c4bd100640ea61edff61b82f78a10d11a3b4fce20494730c0bbbdeeade2ac527",
       "docToken": "Cy4swPPaeiZgbmkN4wUc9wAdnwd",
-      "revisionId": "1891"
+      "revisionId": "1893"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/collection/collection-on-console/manage-external-collections-console.md",
@@ -2503,9 +2503,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/data-import/import-data/import-data-on-web-ui.md",
-      "sha256": "0900a0223ba6dac9630baa23fda04ba38cb782f66bfdf126d2d0acf13dcadfce",
+      "sha256": "40863c83ba76b75e5763d07268817fa032c185311d7779ca2f85f2385320241d",
       "docToken": "BXBvwZh9Yiis0Vk8LcdcjZSPnQd",
-      "revisionId": "799"
+      "revisionId": "805"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
@@ -2677,9 +2677,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "51eb30b8c6135fa1416f88269689f92cefaeb734d04661904b19bc5c24d6e875",
+      "sha256": "28e23466c39109a6bb6093346a205b310f4f1d9114fd83335bef7b698c4e96eb",
       "docToken": "KCIawSSnKiuwBWk0PJ9ci5TYnBS",
-      "revisionId": "312"
+      "revisionId": "314"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/insert-and-delete/count-entities.md",
@@ -2779,7 +2779,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/schema-explained.md",
-      "sha256": "b274855d4e7323862177ded731bca38bc13459df1491579b804b134980a3ac66",
+      "sha256": "037720497e2dcd7b3ae5ffb3e64880857f34b8da22b218ad10d966928d6a23fe",
       "docToken": "L2M6wPhQOic817knYpacZuhJnX2",
       "revisionId": "4361"
     },
@@ -3103,15 +3103,15 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/volume/external-volume.md",
-      "sha256": "fa3e2485b95c1c23de90b2f475887e10132558876d760d9debd92941abd1f8b4",
+      "sha256": "b91a564eaf254a7cc6df277e61235c6757190ab36fd23b4635c7d69c26158272",
       "docToken": "E9QNwMMUbiVDvtkJQKUcuHR0nxc",
-      "revisionId": "585"
+      "revisionId": "587"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/volume/managed-volume.md",
-      "sha256": "7b1d93826dc693c6aa52230f67070c69899685b36313693c563171ffded91ef5",
+      "sha256": "eabcf72605cf3eed9695aa0d47149930e661df399e56c16283e8ab19e5bf182c",
       "docToken": "JVtGwoZ0Ni6ZEmkTZvyc58kAnjc",
-      "revisionId": "878"
+      "revisionId": "882"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/volume/storage-integration/integrate-with-alibaba-cloud-oss.md",
@@ -3565,15 +3565,15 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md",
-      "sha256": "b48648c6435541cafc5f235688eb21693c1df0dfa7c71d93200ca6b34300eb58",
+      "sha256": "e2aaab29ca61fff7ea6330ff2b525ffa432bfbd6057c006bad436c874517dc5e",
       "docToken": "DwklwhvhBi1xiQkdaxVcbIK0ned",
-      "revisionId": "521"
+      "revisionId": "523"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/create-backup.md",
-      "sha256": "0a266ceeca7e35dbbfa527683d0e4d9cdbaca7627fe71ef18a2b3a582bfffae8",
+      "sha256": "ae024072e8bb6e2761b15cbd2036ae9033349bb82953386a114ec9cd9c87c875",
       "docToken": "GFFswc3z1iQtjQkpmyScL00dnSx",
-      "revisionId": "849"
+      "revisionId": "853"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/export-backup-files.md",
@@ -3595,9 +3595,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "sha256": "e3aa11522676db6477536ccc66e111d25f8382aedc2a88a14fe6a046eb1161ff",
+      "sha256": "8eb0a3c692f55d1eb42d888fff129384028278cb19a84e59ab2b66a5192661d1",
       "docToken": "TXyTwrfxCiStfek4hc7c2nKwnJc",
-      "revisionId": "601"
+      "revisionId": "605"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
@@ -3703,9 +3703,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "b5d2bfd246ed746f97be2c88a312697eff0e2269cdf6489e0af07b425274eedd",
+      "sha256": "d21faeae1a3be26886a9cf179e991ef857d50a5896570116181266df8b97a237",
       "docToken": "IRirwe30tilo1qkJlR7ca2MUnvn",
-      "revisionId": "3622"
+      "revisionId": "3624"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
@@ -3889,9 +3889,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
-      "sha256": "ce4c9a0393c78151764d58f7375965d48f8f06e25f60bc742edf305e99fdc716",
+      "sha256": "62678b399e32c807e5744c7041858209628c2d40cec700e1fad3383736e68254",
       "docToken": "LgvSwz0qxiSMbik6BlbcSiTpn6g",
-      "revisionId": "425"
+      "revisionId": "429"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/ip-allowlists/setup-whitelist.md",
@@ -4069,9 +4069,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/projects/manage-projects.md",
-      "sha256": "a12516eebc947547f7cde522051ad828ab728994a22cb0114f4f83889030e0de",
+      "sha256": "b50ac6f0f667a59b270a63dabced8df92db0343d69b9d5246e542e7c208019b4",
       "docToken": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
-      "revisionId": "1073"
+      "revisionId": "1075"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/slow-logs/configure-slow-logs.md",

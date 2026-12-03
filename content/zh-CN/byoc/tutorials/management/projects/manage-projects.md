@@ -236,7 +236,7 @@ import Procedures from '@site/src/components/Procedures';
 
 您可以通过 Web 控制台删除项目。
 
-<Supademo id="cmhiwxmer60exfati32g2fbdi?utm_source=link" title=""  />
+<Supademo id="cmhiwxmer60exfati32g2fbdi" title=""  />
 
 <Procedures>  
 

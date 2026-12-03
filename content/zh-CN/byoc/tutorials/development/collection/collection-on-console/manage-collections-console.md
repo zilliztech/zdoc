@@ -89,7 +89,7 @@ Index 是一种用于加速搜索与查询的数据结构。Zilliz Cloud 支持�
 
 - **Vector Index**：系统会自动为向量字段创建 AUTOINDEX，以加速向量搜索。如果 Schema 中包含多个向量字段，您可以为每个向量字段分别创建独立的 Index。此外，您还可以修改用于计算向量间距离的相似度类型和决定底层量化策略的 Index Build Level 以平衡索引成本、性能和可容纳数据量。
 
-    <Supademo id="cmgkapsvz29uykrn9jtbs6nk4?utm_source=link" title=""  />
+    <Supademo id="cmgkapsvz29uykrn9jtbs6nk4" title=""  />
 
     <Procedures>  
 

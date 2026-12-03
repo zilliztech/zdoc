@@ -58,7 +58,7 @@ import Procedures from '@site/src/components/Procedures';
 
 以下 Demo 展示如何将 IP 地址添加到控制台 IP 白名单中。
 
-<Supademo id="cmin14al802xyx20i2xtxddqf?utm_source=link" title=""  />
+<Supademo id="cmin14al802xyx20i2xtxddqf" title=""  />
 
 <Procedures>  
 
@@ -94,7 +94,7 @@ import Procedures from '@site/src/components/Procedures';
 
 以下 Demo 展示如何从控制台 IP 白名单中删除 IP 地址。
 
-<Supademo id="cmin1k7zi00011n0i5c3bc7qj?utm_source=link" title=""  />
+<Supademo id="cmin1k7zi00011n0i5c3bc7qj" title=""  />
 
 <Procedures>  
 

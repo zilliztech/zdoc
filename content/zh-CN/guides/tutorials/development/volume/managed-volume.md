@@ -1121,7 +1121,7 @@ export TOKEN="YOUR_API_KEY"
 
 目前，您只能通过 Web 控制台 从 Managed Volume 删除数据。
 
-<Supademo id="cmimk40f8gjlub7b43mcvp2x3?utm_source=link" title=""  />
+<Supademo id="cmimk40f8gjlub7b43mcvp2x3" title=""  />
 
 <Procedures>
 
@@ -1226,7 +1226,7 @@ export TOKEN="YOUR_API_KEY"
 
 - **通过 Web 控制台**
 
-    <Supademo id="cmimilchegik5b7b47tza70vz?utm_source=link" title=""  />
+    <Supademo id="cmimilchegik5b7b47tza70vz" title=""  />
 
     <Procedures>
 

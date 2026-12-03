@@ -521,7 +521,11 @@ schema.WithField(entity.NewField().WithName("my_text").
 <TabItem value='rust'>
 
 ```rust
-// Note: Not yet supported in milvus-sdk-rust as of v3.0.2.
+schema = schema.add_field(
+    FieldSchema::new()
+        .name("my_text")
+        .data_type(DataType::Text),
+);
 ```
 
 </TabItem>

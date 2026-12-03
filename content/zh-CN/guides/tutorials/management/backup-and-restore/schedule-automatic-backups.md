@@ -161,7 +161,7 @@ curl --request POST \
 
 以下 Demo 展示如何在 Zilliz Cloud 控制台中查看定时自动备份设置：
 
-<Supademo id="cmcsvlqk403trxk0ielj7k9g6?utm_source=link" title=""  />
+<Supademo id="cmcsvlqk403trxk0ielj7k9g6" title=""  />
 
 <Procedures>  
 
@@ -219,7 +219,7 @@ curl --request GET \
 
 以下演示展示如何通过控制台关闭自动备份：
 
-<Supademo id="cmcsvo3k30kkz9st89plxmshd?utm_source=link" title=""  />
+<Supademo id="cmcsvo3k30kkz9st89plxmshd" title=""  />
 
 <Procedures>  
 
