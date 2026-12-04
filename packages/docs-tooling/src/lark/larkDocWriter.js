@@ -3082,8 +3082,12 @@ class larkDocWriter {
 
     async __supademo(addons, indent) {
         const record = JSON.parse(addons['record']);
+        // Ids copied from shared Supademo links can carry tracking query strings
+        // (e.g. ?utm_source=link) or arrive as whole share URLs; the embed
+        // component expects the bare id.
+        const id = String(record['id']).split(/[?&]/)[0].split('/').pop().trim();
 
-        return ' '.repeat(indent) + `<Supademo id="${record['id']}" title="" ${record['isShowcase'] ? 'isShowcase' : ''} />`;
+        return ' '.repeat(indent) + `<Supademo id="${id}" title="" ${record['isShowcase'] ? 'isShowcase' : ''} />`;
     }
 
     __feature_card_icon_names() {
