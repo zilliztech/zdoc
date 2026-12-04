@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud AI プロンプトライブラリは、AI 搭載 IDE 向けに厳選されたプロンプトを提供し、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できるよう支援します。 | Cloud"
 type: origin
 token: Li1gwPA8HiBgsokLgO4cKA7nnDg
-sidebar_position: 5
+sidebar_position: 6
 displayed_sidebar: default
 
 ---

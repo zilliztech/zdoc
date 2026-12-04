@@ -986,9 +986,9 @@
       "translatedAt": "2026-11-10T12:54:37.831Z"
     },
     "content/en/byoc/tutorials/management/access-control/manage-platform-roles.md": {
-      "sourceHash": "6d5ddc2695acd349697862126d68d63435794e1bd4ac64cbc83a4aa0b9fa3b47",
+      "sourceHash": "dfbf26310b4d4ef06a324017ba3f3a6bd93eecbf0c414d13be958bfad47ef743",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-control/manage-platform-roles.md",
-      "translatedAt": "2026-12-04T06:51:37.609Z"
+      "translatedAt": "2026-12-04T11:53:46.959Z"
     },
     "content/en/byoc/tutorials/management/access-control/manage-service-accounts.md": {
       "sourceHash": "732af468cd0c1911194d16e6a40b92f8e891effc30fad03bed1375b39f65f09f",
@@ -1296,9 +1296,9 @@
       "translatedAt": "2026-11-05T11:27:22.390Z"
     },
     "content/en/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users.md": {
-      "sourceHash": "9246b28fef0e3b62b367bee51129610fddac08dd2afcc532dcc0c194973bf63c",
+      "sourceHash": "9a427b22116820054eefdd746c784aefe44b10acaee955bf0d5a1f23b9478577",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
-      "translatedAt": "2026-12-04T06:51:37.609Z"
+      "translatedAt": "2026-12-04T11:53:46.959Z"
     },
     "content/en/byoc/tutorials/management/identity-management/manage-platform-users.md": {
       "sourceHash": "359f219e3d9e4e492ce964c6daa2b3c2d8bebb0396713d914ccbbaa00f267ef0",
@@ -1465,6 +1465,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
       "translatedAt": "2026-12-02T16:59:50.942Z"
     },
+    "content/en/byoc/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md": {
+      "sourceHash": "14a02c733a72a1972fb7aab24a743eb76b5fa17dcb7746a84fee9b44e0ca2299",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
+      "translatedAt": "2026-12-04T11:53:46.959Z"
+    },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md": {
       "sourceHash": "400884dd149b96214c822932c5b6dd3bbeb952f1d67ea84a3d19f906af760792",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
@@ -1476,9 +1481,9 @@
       "translatedAt": "2026-12-01T13:59:44.770Z"
     },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md": {
-      "sourceHash": "518f417364096be9cc6a16e3359cdc08855d8fb229b26038cc5f68e3c18a2805",
+      "sourceHash": "86301508504c27132f45082d67b3e13d9b1072cd06dbd2f709f6c5d580e943a3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md",
-      "translatedAt": "2026-09-19T14:01:58.853Z"
+      "translatedAt": "2026-12-04T11:53:46.959Z"
     },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts.md": {
       "sourceHash": "7a2e9af8dcf1e6eaac53c973759ac96f2b133db2576e38fd4a93dee7776b9290",
@@ -2706,9 +2711,9 @@
       "translatedAt": "2026-11-10T13:19:53.736Z"
     },
     "content/en/guides/tutorials/management/access-control/manage-platform-roles.md": {
-      "sourceHash": "94597e748d94d8be306fdf1527603431b5afae5e6b2ac3bd4f403948499b40b1",
+      "sourceHash": "17c19f382a782f73b3172e3143a1f64e079fa83d72772e2c78f539b1cad437d5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-control/manage-platform-roles.md",
-      "translatedAt": "2026-12-04T06:51:37.609Z"
+      "translatedAt": "2026-12-04T11:53:46.959Z"
     },
     "content/en/guides/tutorials/management/access-control/manage-service-accounts.md": {
       "sourceHash": "aa8d3ee7240be7e1d6796b8efff24a662e11f08fa8c3954ea4a71a14470ca2f6",
@@ -3086,9 +3091,9 @@
       "translatedAt": "2026-11-05T15:06:20.053Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users.md": {
-      "sourceHash": "a151937c7ac303a567741aea2de5fbaa76a8d61defa409655431df8feae23ad9",
+      "sourceHash": "1b1e44ca4777f1e65d0d91266818db279a448de7e857fe4d4c6aec1d2316956a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
-      "translatedAt": "2026-12-04T06:51:37.609Z"
+      "translatedAt": "2026-12-04T11:53:46.959Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-platform-users.md": {
       "sourceHash": "b1cea9788ce727c379dce17e0da3b2a03aaa1b13f21b57850007c46af41760ed",
@@ -3161,9 +3166,9 @@
       "translatedAt": "2026-12-03T04:52:48.226Z"
     },
     "content/en/guides/tutorials/management/ip-allowlists/setup-whitelist.md": {
-      "sourceHash": "2bc75f3f88e74cd45d95637b7fe36c734c377b892edac6236db42787c3c83720",
+      "sourceHash": "90aaafbeb95019ee8d6774404689882bf9cd4cf0536d034124a50c41051e81f5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/ip-allowlists/setup-whitelist.md",
-      "translatedAt": "2026-10-28T03:00:26.017Z"
+      "translatedAt": "2026-12-04T11:53:46.959Z"
     },
     "content/en/guides/tutorials/management/limits/limits.md": {
       "sourceHash": "c65aa5f417db15103d0f2304316dfcd0b2289e32b957aae857952363392740eb",
@@ -3350,6 +3355,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
       "translatedAt": "2026-12-02T17:03:34.779Z"
     },
+    "content/en/guides/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md": {
+      "sourceHash": "8da619cba7fcb6370dc93d45b71f3b79478a6805b65063256325d26533134966",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
+      "translatedAt": "2026-12-04T11:53:46.959Z"
+    },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md": {
       "sourceHash": "0f35e52fc226c996b4f2ca72386a53e8e23044969f91850e9d6e7f384c11e680",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
@@ -3366,9 +3376,9 @@
       "translatedAt": "2026-12-01T14:07:40.666Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md": {
-      "sourceHash": "797094e6648bcc29714757763f61ef81f710fc492b047be84fd3771aa2144428",
+      "sourceHash": "03b0616bf88679797d46b5bb483d82361f08137f9009ab26f1fbeca029b763ec",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md",
-      "translatedAt": "2026-09-19T14:25:42.714Z"
+      "translatedAt": "2026-12-04T11:53:46.959Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts.md": {
       "sourceHash": "b983d0dbd953c2d1c5a0fd58e18f46d9d1474dc2dc71adbddd52e7c27006527c",

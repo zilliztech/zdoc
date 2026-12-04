@@ -30,7 +30,7 @@ Zilliz Cloud では、クラスターユーザーを作成し、クラスター�
 
 ## クラスターユーザーの作成\{#create-a-cluster-user}
 
-![Vr7yb8VkeoYCvsxlqGncLKOYnTe](https://zdoc-images.s3.us-west-2.amazonaws.com/vr7yb8vkeoycvsxlqgnclkoynte.png "Vr7yb8VkeoYCvsxlqGncLKOYnTe")
+![ユーザー、ロール、パスワードのフィールドがある Create クラスター User ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/create-cluster-user-dialog-with-user-role-and-password-fields.png "ユーザー、ロール、パスワードのフィールドがある Create クラスター User ダイアログ")
 
 <Procedures>
 
@@ -62,7 +62,7 @@ Zilliz Cloud では、クラスターユーザーを作成し、クラスター�
 
 ## クラスターユーザーのロールまたは説明の編集\{#edit-the-role-or-desrciption-of-a-cluster-user}
 
-![YT0qbE4eGoaSvyxsscmc7NOonQc](https://zdoc-images.s3.us-west-2.amazonaws.com/yt0qbe4egoasvyxsscmc7noonqc.png "YT0qbE4eGoaSvyxsscmc7NOonQc")
+![ドロップダウンに組み込みロールと role_01 がある Edit User Role ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-user-role-dialog-with-built-in-roles-and-role01-in-the-dropdown.png "ドロップダウンに組み込みロールと role_01 がある Edit User Role ダイアログ")
 
 <Procedures>
 
@@ -90,7 +90,7 @@ Zilliz Cloud では、クラスターユーザーを作成し、クラスター�
 
 </Admonition>
 
-![drop-クラスター-user](https://zdoc-images.s3.us-west-2.amazonaws.com/drop-cluster-user.png "drop-クラスター-user")
+![Reset Password と Drop のオプションがある user_01 行の Actions メニュー](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-the-user01-row-with-reset-password-and-drop-options.png "Reset Password と Drop のオプションがある user_01 行の Actions メニュー")
 
 <Procedures>
 
@@ -103,5 +103,7 @@ Zilliz Cloud では、クラスターユーザーを作成し、クラスター�
 1. **Drop** をクリックします。
 
 1. 確認のためにクラスターユーザー名を入力し、**Drop** をクリックします。
+
+    ![user_01 を入力して確認する Remove クラスター User 確認ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/remove-cluster-user-confirmation-dialog-type-user01-to-confirm.png "user_01 を入力して確認する Remove クラスター User 確認ダイアログ")
 
 </Procedures>

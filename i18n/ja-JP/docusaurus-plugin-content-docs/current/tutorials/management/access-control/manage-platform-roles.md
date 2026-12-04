@@ -107,19 +107,19 @@ import Procedures from '@site/src/components/Procedures';
 
 1. **+ Project Role** をクリックします。
 
-    ![Dws7bcSgvoOV41xAua6ctoeWnne](https://zdoc-images.s3.us-west-2.amazonaws.com/dws7bcsgvoov41xaua6ctoewnne.png "Dws7bcSgvoOV41xAua6ctoeWnne")
-
-1. ロールテンプレートを選択し、**Next** をクリックします。
-
-    ![DLN2bP14so0i6ixwm7ZcJSQunWh](https://zdoc-images.s3.us-west-2.amazonaws.com/dln2bp14so0i6ixwm7zcjsqunwh.png "DLN2bP14so0i6ixwm7ZcJSQunWh")
+    ![事前定義されたロールとカスタムロールを含む Project Roles タブ](https://zdoc-images.s3.us-west-2.amazonaws.com/project-roles-tab-with-predefined-and-custom-roles.png "事前定義されたロールとカスタムロールを含む Project Roles タブ")
 
 1. カスタムロールの名前と説明を入力します。
 
-    ![V1l2bLSG4ohDmPx0tcLc4sNfnOh](https://zdoc-images.s3.us-west-2.amazonaws.com/v1l2blsg4ohdmpx0tclc4snfnoh.png "V1l2bLSG4ohDmPx0tcLc4sNfnOh")
+    ![プロジェクトロールウィザードの Basic Information セクション](https://zdoc-images.s3.us-west-2.amazonaws.com/basic-information-section-of-the-project-role-wizard.png "プロジェクトロールウィザードの Basic Information セクション")
+
+1. ロールテンプレートを選択し、**Next** をクリックします。
+
+    ![Menu Access で Role Template ドロップダウンを開いた状態](https://zdoc-images.s3.us-west-2.amazonaws.com/role-template-dropdown-open-in-menu-access.png "Menu Access で Role Template ドロップダウンを開いた状態")
 
 1. ロールのアクセス権を設定し、**Create** をクリックします。カスタムプロジェクトロールに追加できる権限の完全な一覧については、[リソース権限リファレンス](./platform-privileges) を参照してください。
 
-    ![WYcObHvfeoxf1NxoAPAcUsDqnfe](https://zdoc-images.s3.us-west-2.amazonaws.com/wycobhvfeoxf1nxoapacusdqnfe.png "WYcObHvfeoxf1NxoAPAcUsDqnfe")
+    ![プロジェクトロールウィザードの Data Access および External Integration セクション](https://zdoc-images.s3.us-west-2.amazonaws.com/data-access-and-external-integration-sections-of-the-project-role-wizard.png "プロジェクトロールウィザードの Data Access および External Integration セクション")
 
 </Procedures>
 
@@ -147,11 +147,11 @@ import Procedures from '@site/src/components/Procedures';
 
 1. 対象のカスタムロールを探し、**Actions** メニューから **Edit** を選択します。
 
-    ![Aa8abycndoS4PhxLz2Icycrtnxh](https://zdoc-images.s3.us-west-2.amazonaws.com/aa8abycndos4phxlz2icycrtnxh.png "Aa8abycndoS4PhxLz2Icycrtnxh")
+    ![編集と削除のオプションを含むカスタムロール行の Actions メニュー](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-a-custom-role-row-with-edit-and-delete-options.png "編集と削除のオプションを含むカスタムロール行の Actions メニュー")
 
 1. ロールの詳細または権限を更新し、**Save** をクリックします。
 
-    ![JZf2b6Ft8ock1oxWaiOctKnKnVc](https://zdoc-images.s3.us-west-2.amazonaws.com/jzf2b6ft8ock1oxwaioctknknvc.png "JZf2b6Ft8ock1oxWaiOctKnKnVc")
+    ![Save ボタンがあるカスタムプロジェクトロールの編集画面](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-screen-of-a-custom-project-role-with-a-save-button.png "Save ボタンがあるカスタムプロジェクトロールの編集画面")
 
 </Procedures>
 
@@ -177,7 +177,7 @@ import Procedures from '@site/src/components/Procedures';
 
 </NextChannel>
 
-![OPS4bxKb5o20eZxM8yFciLiWnNK](https://zdoc-images.s3.us-west-2.amazonaws.com/ops4bxkb5o20ezxm8yfciliwnnk.png "OPS4bxKb5o20eZxM8yFciLiWnNK")
+![プロジェクトロールの削除確認ダイアログ（確認のため role-01 を入力）](https://zdoc-images.s3.us-west-2.amazonaws.com/delete-project-role-confirmation-dialog-type-role-01-to-confirm.png "プロジェクトロールの削除確認ダイアログ（確認のため role-01 を入力）")
 
 <Procedures>
 

@@ -34,6 +34,8 @@ Zilliz Cloud のクラスター IP 許可リストは、プロジェクトレベ
 
 ## 手順\{#procedure}
 
+![「+ IP Address」ボタンがある空のクラスター IP 許可リストページ](https://zdoc-images.s3.us-west-2.amazonaws.com/empty-cluster-ip-allowlist-page-with-the-ip-address-button.png "「+ IP Address」ボタンがある空のクラスター IP 許可リストページ")
+
 <Procedures>
 
 1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインします。
@@ -44,13 +46,15 @@ Zilliz Cloud のクラスター IP 許可リストは、プロジェクトレベ
 
 1. **Add IP Address** をクリックします。
 
-1. 表示されるダイアログボックスで、**IP Address (CIDR)** と **Description** を指定します。
+1. 表示されるダイアログボックスで、**IP Address/CIDR Notation** と **Description** を指定します。
+
+    ![IP/CIDR と説明のフィールドがある Add IP Address ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/add-ip-address-dialog-with-ipcidr-and-description-fields.png "IP/CIDR と説明のフィールドがある Add IP Address ダイアログ")
 
     各フィールドの説明は次のとおりです。
 
     | **フィールド** | **説明** |
     | --- | --- |
-    | IP Address (CIDR) | 許可リストに追加する IP アドレスまたは CIDR ブロックです。追加できる CIDR ブロックは最大 100 個です。値の例：192.168.1.1/20. |
+    | IP Address/CIDR Notation | 許可リストに追加する IP アドレスまたは CIDR ブロックです。追加できる CIDR ブロックは最大 100 個です。値の例：192.168.1.1/20. |
     | Description | 許可リストに追加する IP アドレスまたは CIDR ブロックの説明です。 |
 
 1. **Add** をクリックします。
@@ -66,8 +70,6 @@ Zilliz Cloud のクラスター IP 許可リストは、プロジェクトレベ
 - 0.0.0.0/0 を追加することは、許可リストを空にしておくことと同じです。
 
 </Admonition>
-
-![whitelist-ip-access](https://zdoc-images.s3.us-west-2.amazonaws.com/whitelist-ip-access.png "whitelist-ip-access")
 
 ## 関連トピック\{#related-topics}
 
