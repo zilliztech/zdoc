@@ -342,7 +342,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The shared agent sandbox enforces the D12 rules (allowlisted inputs, writes only under out/, exactly one declared output, batched context); its manifest/preflight/collector and the CLI prose-patch adapter are fail-closed contracts. It now serves two output channels — the CLI's JSON patch and the docs lanes' Markdown draft — so a change there must run the dedicated suite, including the draft channel's no-JSON-parse and fail-closed cases."
+      "reason": "The shared agent sandbox enforces the D12 rules (allowlisted inputs, writes only under out/, declared outputs only, batched context); its manifest/preflight/collector and the CLI prose-patch adapter are fail-closed contracts. It now serves the CLI's JSON patch and the docs lanes' Markdown draft plus advisory flags.json: the manifest may declare one or more output channels, out/ must be a subset of them, and each present output is validated by its own hook. A change there must run the dedicated suite, including the draft channel's no-JSON-parse case and the flags contract."
     },
     {
       "id": "agent-writing-lanes",
@@ -363,7 +363,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The CA-WP8 writing lane: a generic codex thread runner (no product vocabulary, injectable SDK loader) and the per-unit sandbox lifecycle both docs lanes drive (prepare/preflight/collect a single draft.md, bounded repair with sanitized diagnostics, and a unit_too_large quarantine instead of truncation). The unit tests pin the draft-only collector, the write-boundary caveat and the bounded repair; the lane suites exercise the same helper end to end."
+      "reason": "The CA-WP8 writing lane: a generic codex thread runner (no product vocabulary, injectable SDK loader) and the per-unit sandbox lifecycle both docs lanes drive (prepare/preflight/collect a body draft.md and an advisory flags.json with one validator per output, bounded repair with sanitized diagnostics, and a unit_too_large quarantine instead of truncation). The unit tests pin the cwd-relative prompt paths, the two-channel collector, the flags contract (allowed kinds, exact keys, no body fields) and the bounded repair; the lane suites exercise the same helper end to end, including every restored advisory kind."
     },
     {
       "id": "rest-upstream-pipeline",
