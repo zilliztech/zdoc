@@ -1096,9 +1096,9 @@
       "translatedAt": "2026-09-19T13:58:15.656Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/credits.md": {
-      "sourceHash": "ade6aa72bfcdee5a18d607d3098a72d23b757aaf3b6bc49bafb70afd04c23c3e",
+      "sourceHash": "df34afa864e55f107faee440e77bd1615530c656bb2fd2e9550db3293df5f92d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/credits.md",
-      "translatedAt": "2026-09-19T13:58:15.656Z"
+      "translatedAt": "2026-12-04T14:49:47.743Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md": {
       "sourceHash": "84f72124d6d1661c21ea6c10ab0dc20536d95681f60d031a2fa1ea0531429e3e",
@@ -1141,9 +1141,9 @@
       "translatedAt": "2026-11-30T16:48:46.984Z"
     },
     "content/en/byoc/tutorials/management/billing-management/update-billing-profile.md": {
-      "sourceHash": "c57e6f3fe34b2bea231b1cdefa0d69e26d18a75f00105801645150f52b024f30",
+      "sourceHash": "acc16c11dee7c7813ee9da3677c4942cac31f36bfce926cc0a9e3d22ebbba0af",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/update-billing-profile.md",
-      "translatedAt": "2026-09-19T13:58:15.656Z"
+      "translatedAt": "2026-12-04T14:49:47.743Z"
     },
     "content/en/byoc/tutorials/management/billing-management/update-payment-method.md": {
       "sourceHash": "15173510e0abea2e56563fcfff5bb3520928d7626046eb9b677af0e26fdf9fdc",
@@ -1446,9 +1446,9 @@
       "translatedAt": "2026-11-10T13:08:08.036Z"
     },
     "content/en/byoc/tutorials/management/projects/manage-projects.md": {
-      "sourceHash": "db000e770ff3a5298dd210842aae7b8d14b71adb1bca8892bf1ecc0bc480eb82",
+      "sourceHash": "bb79b33ae0677cc4ce6fa7542e96e732cd221eae72507b5b46d8c85756d236e3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/projects/manage-projects.md",
-      "translatedAt": "2026-12-03T04:51:25.068Z"
+      "translatedAt": "2026-12-04T14:49:47.743Z"
     },
     "content/en/byoc/tutorials/management/slow-logs/configure-slow-logs.md": {
       "sourceHash": "7aa06eaa7a879eccb14517dcde3295f236a00f3565004403adf1e7a7a8b895e5",
@@ -2851,9 +2851,9 @@
       "translatedAt": "2026-09-19T14:19:41.492Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/credits.md": {
-      "sourceHash": "6c42af81dd18ec4931612ab7962f5f953370c725ef2c245b8d0219b192252c28",
+      "sourceHash": "adc27ac3feadf24f928e9445d619dc0368e1ab6b6dcbb86ea2044cc641998653",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/credits.md",
-      "translatedAt": "2026-09-19T14:19:41.492Z"
+      "translatedAt": "2026-12-04T14:49:47.743Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md": {
       "sourceHash": "58cde2905a234fc0be6fdb5ec6815bfad565983aba8f9f0fac1c3314043d6905",
@@ -2896,9 +2896,9 @@
       "translatedAt": "2026-09-19T14:20:52.976Z"
     },
     "content/en/guides/tutorials/management/billing-management/update-billing-profile.md": {
-      "sourceHash": "949dac3b6623d4b9062b20e2659e59666a8c092111196ffaf28441572c712fc3",
+      "sourceHash": "0eba3926e67a7225a1b6f8f69a3d74d3a6ec8a135fe23a800dbfd3415db506d4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/update-billing-profile.md",
-      "translatedAt": "2026-09-19T14:20:52.976Z"
+      "translatedAt": "2026-12-04T14:49:47.743Z"
     },
     "content/en/guides/tutorials/management/billing-management/update-payment-method.md": {
       "sourceHash": "334223364dce8c76759b9bdc485b69a422f285af8274290555bb950a1e8142f4",
@@ -3296,9 +3296,9 @@
       "translatedAt": "2026-09-19T14:25:42.714Z"
     },
     "content/en/guides/tutorials/management/organizations/organization-settings.md": {
-      "sourceHash": "4bd357fd282fed5808ad8b692ed4fad360d0155c3f7230fc90dcc8ed1404cc36",
+      "sourceHash": "685222e21de0deb0b47139d6d2c55d6343abd609337349258ec0a43b933989f6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/organizations/organization-settings.md",
-      "translatedAt": "2026-11-09T13:57:51.180Z"
+      "translatedAt": "2026-12-04T14:49:47.743Z"
     },
     "content/en/guides/tutorials/management/organizations/use-recycle-bin.md": {
       "sourceHash": "f6f0884151582cba176f520e1df05ab5222afd35fc9b7d5a1337d1434f3bdad2",
@@ -3326,9 +3326,9 @@
       "translatedAt": "2026-11-10T13:46:21.178Z"
     },
     "content/en/guides/tutorials/management/projects/manage-projects.md": {
-      "sourceHash": "3f0b93efe8907862dc5771928508f9d74729e4b668fc8dc3c0c593db049d7815",
+      "sourceHash": "c6f82c9d0cb932bb8ba39acfe424e83eb63d5728781a4fafe03ef91fd94fc904",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/projects/manage-projects.md",
-      "translatedAt": "2026-12-03T04:52:48.226Z"
+      "translatedAt": "2026-12-04T14:49:47.743Z"
     },
     "content/en/guides/tutorials/management/slow-logs/configure-slow-logs.md": {
       "sourceHash": "84cf97aeac9878befc7e03fdfbf9a31b4369d98843c9776b8686ad527f2337e6",

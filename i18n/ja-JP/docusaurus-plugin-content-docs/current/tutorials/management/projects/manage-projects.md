@@ -135,7 +135,7 @@ Zilliz Cloud Web コンソールまたは RESTful API を使用して、プロ�
 
 - **Web コンソールを使用する**
 
-    ![Cw14w6V8Ih4QqWbuYstcKqjVnUx](https://zdoc-images.s3.us-west-2.amazonaws.com/Cw14w6V8Ih4QqWbuYstcKqjVnUx.png)
+    ![Add Region、Remove Region、Edit Details、Delete を含むプロジェクトカードのアクションメニュー](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-a-project-card-with-add-region-remove-region-edit-details-and-delete.png "Add Region、Remove Region、Edit Details、Delete を含むプロジェクトカードのアクションメニュー")
 
     <Procedures>
 
@@ -146,6 +146,8 @@ Zilliz Cloud Web コンソールまたは RESTful API を使用して、プロ�
     1. **Add region** をクリックします。
 
     1. 追加するリージョンを選択します。
+
+        ![現在のリージョンと追加可能なリージョンを一覧表示する Add Region ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/add-region-dialog-listing-current-regions-and-the-available-regions-to-add.png "現在のリージョンと追加可能なリージョンを一覧表示する Add Region ダイアログ")
 
     1. **Save** をクリックします。
 
@@ -175,7 +177,7 @@ Zilliz Cloud Web コンソールまたは RESTful API を使用して、プロ�
 
 - **Web コンソールを使用する**
 
-    ![DpQXwPmA9hnquubow8UcnFnQn9c](https://zdoc-images.s3.us-west-2.amazonaws.com/DpQXwPmA9hnquubow8UcnFnQn9c.png)
+    ![Remove Region が強調表示されたプロジェクトカードのアクションメニュー](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-a-project-card-with-remove-region-highlighted.png "Remove Region が強調表示されたプロジェクトカードのアクションメニュー")
 
     <Procedures>
 
@@ -186,6 +188,8 @@ Zilliz Cloud Web コンソールまたは RESTful API を使用して、プロ�
     1. **Remove region** をクリックします。
 
     1. 削除するリージョンを選択します。
+
+        ![リージョンセレクターと Remove ボタンを備えた Remove Region ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/remove-region-dialog-with-the-region-selector-and-the-remove-button.png "リージョンセレクターと Remove ボタンを備えた Remove Region ダイアログ")
 
     1. **Remove** をクリックします。
 
@@ -287,7 +291,7 @@ Zilliz Cloud Web コンソールまたは RESTful API を使用して、プロ�
 
 - **Web コンソールを使用する**
 
-    ![VnLHwjlDbhA62GbPXsYcIl6CnKb](https://zdoc-images.s3.us-west-2.amazonaws.com/VnLHwjlDbhA62GbPXsYcIl6CnKb.png)
+    ![各プロジェクトのプラン、リージョン、クラスター数が表示された "Projects" ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/projects-page-with-each-projects-plan-regions-and-cluster-count.png "各プロジェクトのプラン、リージョン、クラスター数が表示された \"Projects\" ページ")
 
     <Procedures>
 
@@ -339,7 +343,7 @@ Zilliz Cloud Web コンソールまたは RESTful API を使用して、プロ�
 
     **Projects** ページで、プロジェクト名、プラン、作成時刻、およびプロジェクト内のクラスター数を確認できます。さらに、特定のプロジェクトをクリックすると、そのクラスターを表示できます。
 
-    ![HhfsbgOXco1fdGxoEYxc6QXBnpc](https://zdoc-images.s3.us-west-2.amazonaws.com/hhfsbgoxco1fdgxoeyxc6qxbnpc.png "HhfsbgOXco1fdGxoEYxc6QXBnpc")
+    ![プロジェクトのクラスター一覧が表示された Serving クラスター ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/serving-clusters-page-of-a-project-with-its-cluster-list.png "プロジェクトのクラスター一覧が表示された Serving クラスター ページ")
 
 ## プロジェクトの詳細を編集する\{#edit-project-details}
 
@@ -392,4 +396,3 @@ Zilliz Cloud Web コンソールまたは RESTful API を使用して、プロ�
 **プロジェクトのプランをダウングレードできますか？**
 
 プランの直接ダウングレードはサポートされていません。下位プランに切り替えるには、希望するプランで新しいプロジェクトを作成し、データをそのプロジェクトに[移行](./offline-migration)してください。    
-

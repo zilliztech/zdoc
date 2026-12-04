@@ -76,13 +76,15 @@ Zilliz Cloud にサインアップすると、デフォルトの組織が作成�
 
 - 組織に入り、**System Settings** ページで名前を変更する:
 
-    ![edit-organization-name](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-organization-name.png "edit-organization-name")
+    ![Settings ページの Organization Information カード](https://zdoc-images.s3.us-west-2.amazonaws.com/organization-information-card-on-the-settings-page.png "Settings ページの Organization Information カード")
 
     <Procedures>
 
     1. **Organization Settings** ページに移動します。
 
     1. **Organization Information** 領域で **Edit** をクリックします。
+
+        ![組織名が表示された Rename Organization ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/rename-organization-dialog-with-the-organization-name.png "組織名が表示された Rename Organization ダイアログ")
 
     1. 組織名を変更し、**Confirm** をクリックします。
 
@@ -94,13 +96,15 @@ Zilliz Cloud にサインアップすると、デフォルトの組織が作成�
 
 現在のタイムゾーンを確認するには、Organization Owner または Organization Member である必要があります。組織内のロールの詳細については、[プラットフォームロールの管理](./manage-platform-roles) を参照してください。
 
-![timezone-settings](https://zdoc-images.s3.us-west-2.amazonaws.com/timezone-settings.png "timezone-settings")
+![現在のタイムゾーンが表示された System Time Zone カード](https://zdoc-images.s3.us-west-2.amazonaws.com/system-time-zone-card-with-the-current-time-zone.png "現在のタイムゾーンが表示された System Time Zone カード")
 
 <Procedures>
 
 1. **Organizations Settings** ページに移動します。
 
 1. **Time Zone** 領域で **Edit** をクリックします。
+
+    ![タイムゾーンセレクター付きの Edit System Time Zone ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-system-time-zone-dialog-with-the-time-zone-selector.png "タイムゾーンセレクター付きの Edit System Time Zone ダイアログ")
 
 1. 希望するシステムのタイムゾーンを選択し、**Save** をクリックします。
 

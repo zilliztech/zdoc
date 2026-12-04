@@ -32,13 +32,15 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 請求プロファイルを更新\{#update-billing-profile}
 
-![OyU3wocxShpyvAb18M6c7ymHnkF](https://zdoc-images.s3.us-west-2.amazonaws.com/OyU3wocxShpyvAb18M6c7ymHnkF.png)
+![連絡先情報と Edit ボタンがある Billing Profile カード](https://zdoc-images.s3.us-west-2.amazonaws.com/billing-profile-card-with-contact-details-and-the-edit-button.png "連絡先情報と Edit ボタンがある Billing Profile カード")
 
 <Procedures>
 
 1. Zilliz Cloud コンソールで、**Billing** に移動します。
 
-1. **Billing Profile** セクションで **Edit** をクリックします。
+1.  **Billing Profile** セクションで **Edit** をクリックします。
+
+    ![連絡先、会社、住所のフィールドがある Edit Billing Profile ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-billing-profile-dialog-with-contact-company-and-address-fields.png "連絡先、会社、住所のフィールドがある Edit Billing Profile ダイアログ")
 
 1. 必要な請求情報を更新します。**Confirm** をクリックします。
 

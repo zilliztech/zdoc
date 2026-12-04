@@ -74,7 +74,7 @@ BYOC デプロイメントでは、各プロジェクトが 1 つのリージョ
 
 - **Web コンソールを使用**
 
-    ![VnLHwjlDbhA62GbPXsYcIl6CnKb](https://zdoc-images.s3.us-west-2.amazonaws.com/VnLHwjlDbhA62GbPXsYcIl6CnKb.png)
+    ![各プロジェクトのプラン、リージョン、クラスター数を表示する 'Projects' ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/projects-page-with-each-projects-plan-regions-and-cluster-count.png "各プロジェクトのプラン、リージョン、クラスター数を表示する 'Projects' ページ")
 
     <Procedures>
 
@@ -126,7 +126,7 @@ BYOC デプロイメントでは、各プロジェクトが 1 つのリージョ
 
     **Projects** ページでは、プロジェクト名、プラン、作成日時、およびプロジェクト内のクラスター数を確認できます。特定のプロジェクトをクリックすると、そのクラスターを表示できます。
 
-    ![HhfsbgOXco1fdGxoEYxc6QXBnpc](https://zdoc-images.s3.us-west-2.amazonaws.com/hhfsbgoxco1fdgxoeyxc6qxbnpc.png "HhfsbgOXco1fdGxoEYxc6QXBnpc")
+    ![プロジェクトのクラスター一覧を表示する Serving クラスター ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/serving-clusters-page-of-a-project-with-its-cluster-list.png "プロジェクトのクラスター一覧を表示する Serving クラスター ページ")
 
 ## プロジェクトの詳細を編集する\{#edit-project-details}
 
@@ -179,4 +179,3 @@ BYOC デプロイメントでは、各プロジェクトが 1 つのリージョ
 **プロジェクトのプランをダウングレードできますか？**
 
 プランの直接ダウングレードはサポートされていません。下位のプランに切り替えるには、希望するプランで新しいプロジェクトを作成し、そのプロジェクトにデータを [移行](./offline-migration) してください。    
-
