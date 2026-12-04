@@ -63,6 +63,22 @@ Five rules:
 5. When one step needs "full + partial", both come from the same settled page state in the
    same pass.
 
+## Document structure conventions
+
+One image shows exactly one UI state. Multi-state figures are split across the document
+structure instead of stacked into a single composite PNG (2026-12-04 ruling; existing
+composites are split when they are next touched):
+
+1. **Section image** — the primary state (list, empty state, entry point) sits between the
+   section heading (or its notes) and the procedure steps. Expand the sidebar group that
+   contains the target page so the navigation path the prose describes is visible in frame
+   (e.g. `Security` expanded with `Cluster IP Allowlist` active on the allowlist page).
+2. **Step image** — a secondary state (dialog, wizard page) that a specific step produces is
+   a child image block indented under that ordered-list step, after the step text and before
+   any following child sentence/table (e.g. before a "The following table describes the
+   fields." paragraph). Feishu ordered-list items accept child blocks via the children API;
+   insert at an explicit index to land the image before a given child.
+
 ## Uniform canvas post-processing
 
 - Canvas width = capture viewport width × device scale (2560 for a 1280 viewport at 2x);
@@ -72,6 +88,25 @@ Five rules:
 - The docs pipeline uploads from the Feishu source via the image bed
   (`IMAGE_BED_URL`, see `packages/docs-tooling/src/lark/larkDocWriter.js`) — replace images
   in the Feishu source document; never hand-edit bucket URLs in the repo.
+
+## Feishu source swap rules
+
+Images are replaced in the Feishu source document through the docx block API (never by
+hand-editing bucket URLs in the repo). Rules verified in the 2026-12-04 EN P1 pilot:
+
+- **Final image first, caption last.** Swapping a block's image invalidates any caption
+  written for the previous version; captions are written only after the image reaches its
+  final capture.
+- **Every `replace_image` payload carries explicit `width` and `height`.** On an existing
+  block the API keeps the previously stored dimensions and caption when the payload changes
+  only the token — a token-only swap left the old 2560×2052 dimensions on a 2560×1440
+  replacement. `caption: {content: ""}` clears a caption (the writer falls back to the
+  token for an empty caption).
+- **New image blocks use the two-pass placeholder flow.** Create an empty-token image block
+  at the target position, then upload media against it only after Feishu's media index has
+  synced (minutes; the window grows with document size — earlier uploads fail with
+  "parent node not exist"), then `replace_image`. Run create and finish as separate passes
+  with long retry, not one process.
 
 ## Content hygiene
 
@@ -120,6 +155,16 @@ Five rules:
 
 - `alt` is mandatory: describe function in context, under 155 characters, no leading
   "Screenshot of"; purely decorative shots get `alt=""`. Alt language matches the page.
+- On Feishu-sourced docs the image-block caption **is** the published `alt` and `title`, and
+  its slugified content becomes the published object key (file name) on the image bed
+  (`larkDocWriter.__image` reads `image.caption.content` for all three). Consequences:
+  - Caption slugs must be unique across the site; the image bed is one flat namespace and a
+    colliding slug overwrites the existing object (safe only when the removed block was the
+    only referencer, e.g. a deleted Figma embed).
+  - Captions are written after the final image lands (see Feishu source swap rules), in the
+    page language, with the same ≤155-character functional phrasing as alt.
+  - A caption write bumps the document revision, so images and their alt text land in the
+    same Fetch run — there is no "new image, stale alt" intermediate state.
 
 ## QA guards
 
@@ -173,3 +218,13 @@ Five rules:
 | Element wider than viewport | code block 1123px wide at 1088 viewport | `locator.screenshot()` (handles any element), not viewport clip |
 | Rect reuse across passes | 4px shift, 61% pixel diff between crop and clip | atomic bounds+capture in one pass |
 | Mixed scale factors | full shot fonts 0.85× while partials 1.8× | uniform viewport + uniform canvas for the set |
+
+## Pilot-verified pitfalls (2026-12-04, EN P1 console re-shoot on UAT3)
+
+| Pitfall | Symptom | Rule that prevents it |
+| --- | --- | --- |
+| Hydration-swallowed clicks | `+ User` / `+ IP Address` ignore every click for seconds after load, with no error (real users included) | full pointer sequence (move → down → up) with retries before diagnosing anything; never call a product bug from one failed click |
+| Stale image metadata after swap | token-only `replace_image` keeps the previous block's dimensions/caption | explicit `width`/`height` (and `caption`) on every swap |
+| Placeholder media-index lag | `upload_all` against a fresh placeholder fails "parent node not exist" for minutes on large documents | two-pass placeholder flow; the finish pass carries the long retry budget |
+| Session ownership | console auth lives in localStorage — clearing site storage or an ephemeral context kills the login | one persistent-context browser owns the session; headed→headless on the same profile preserves it |
+| Positional argv in shared scripts | a literal flag was parsed as the cluster id and landed in the capture URL | pattern-match arguments (`argv.find(...)`) instead of fixed indices |
