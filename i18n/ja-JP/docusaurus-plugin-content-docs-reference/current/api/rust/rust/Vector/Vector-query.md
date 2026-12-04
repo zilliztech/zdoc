@@ -36,80 +36,6 @@ let request = QueryRequest::builder()
 
 **リクエストフィールド：**
 
-<NextChannel action="exclude">
-
-- `database_name: Option<String>`
-
-    対象データベースの名前です。空の場合はデフォルトデータベースを使用します。
-
-- `collection_name: String`
-
-    クエリするコレクションの名前です。必須です。
-
-- `partition_names: Vec<String>`
-
-    クエリ対象を限定するパーティション名です。空の場合はコレクション全体をクエリします。
-
-- `ids: Ids`
-
-    取得するエンティティの主キーです。`filter` と同時に指定できません。詳細は、[Ids](./Vector-Ids) を参照してください。
-
-- `filter: String`
-
-    エンティティを選択するスカラーフィルター式です。`ids` と同時に指定できません。
-
-- `filter_templates: HashMap<String, FilterTemplateValue>`
-
-    フィルター式から参照されるプレースホルダー値です。プレースホルダー値を追加するには `add_filter_template()` を使用します。詳細は、[FilterTemplateValue](./Vector-FilterTemplateValue) を参照してください。
-
-- `output_fields: Vec<String>`
-
-    各行に対して返されるフィールドの名前です。
-
-- `limit: Option<i64>`
-
-    返す行の最大数です。`None` の場合は一致するすべての行を返します。
-
-- `offset: Option<i64>`
-
-    先頭からスキップする行数です。`element_filter` クエリでは、オフセットは一致した要素数をカウントします（サーバーとクエリイテレーターのシークはどちらも一致した要素をスキップし、pymilvus と同様に動作します）。それ以外の場合は行数をカウントします。
-
-- `ignore_growing: bool`
-
-    クエリ中に Growing セグメントを無視するかどうかです。デフォルトは `false` です。
-
-- `timezone: String`
-
-    Timestamptz フィールドをクエリまたはフィルタリングするときに適用されるタイムゾーンです。
-
-- `consistency_level: Option<ConsistencyLevel>`
-
-    クエリの整合性保証です。未設定の場合はコレクションのデフォルト値が使用されます。詳細は、[ConsistencyLevel](./Collections-ConsistencyLevel) を参照してください。
-
-- `order_by_fields: Vec<OrderByField>`
-
-    クエリ結果を並べ替えるために使用するスカラーフィールドです。詳細は、[OrderByField](./Vector-OrderByField) を参照してください。
-
-- `extra_params: HashMap<String, String>`
-
-    追加のクエリパラメーターです。
-
-- `group_by_fields: Vec<String>`
-
-    集計結果をグループ化するために使用するスカラーフィールドです。`output_fields` 内の `count(*)` や `sum(field)` などの集計式と組み合わせて使用します。サーバーはグループごとに 1 行を返します。フィールドを追加するには `add_group_by_field()` を使用します。
-
-- `rls_principal: Option<String>`
-
-    行レベルのセキュリティを適用するために使用するプリンシパル名です。`skip_rls` が設定されていない限り、RLS が有効なコレクションに対するリクエストでは必須です。
-
-- `skip_rls: bool`
-
-    リクエストが行レベルのセキュリティを明示的にバイパスするかどうかです。デフォルトは `false` です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `database_name: Option<String>`
 
     対象データベースの名前です。空の場合はデフォルトデータベースを使用します。
@@ -177,8 +103,6 @@ let request = QueryRequest::builder()
 - `skip_rls: bool`
 
     リクエストが行レベルのセキュリティを明示的にバイパスするかどうかです。デフォルトは `false` です。
-
-</NextChannel>
 
 **戻り値の型：**
 

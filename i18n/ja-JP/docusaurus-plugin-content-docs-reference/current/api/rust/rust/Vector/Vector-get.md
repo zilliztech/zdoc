@@ -34,44 +34,6 @@ let request = GetRequest::builder()
 
 **リクエストフィールド：**
 
-<NextChannel action="exclude">
-
-- `database_name: Option<String>`
-
-    対象データベースの名前です。空の場合はデフォルトデータベースを使用します。
-
-- `collection_name: String`
-
-    読み取り元のコレクション名です。必須です。
-
-- `partition_names: Vec<String>`
-
-    取得範囲を限定するパーティション名です。空の場合はコレクション全体を読み取ります。
-
-- `ids: Ids`
-
-    取得するエンティティの主キー値です。必須です。詳細は [Ids](./Vector-Ids) を参照してください。
-
-- `output_fields: Vec<String>`
-
-    各エンティティに対して返されるフィールドの名前です。
-
-- `consistency_level: Option<ConsistencyLevel>`
-
-    読み取りの整合性保証です。未設定の場合はコレクションのデフォルト値が使用されます。詳細は [ConsistencyLevel](./Collections-ConsistencyLevel) を参照してください。
-
-- `rls_principal: Option<String>`
-
-    行レベルのセキュリティを適用するために使用するプリンシパル名です。`skip_rls` が設定されていない限り、RLS が有効なコレクションに対するリクエストでは必須です。
-
-- `skip_rls: bool`
-
-    リクエストが行レベルのセキュリティを明示的にバイパスするかどうかです。デフォルトは `false` です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `database_name: Option<String>`
 
     対象データベースの名前です。空の場合はデフォルトデータベースを使用します。
@@ -107,8 +69,6 @@ let request = GetRequest::builder()
 - `skip_rls: bool`
 
     リクエストが行レベルのセキュリティを明示的にバイパスするかどうかです。デフォルトは `false` です。
-
-</NextChannel>
 
 **戻り値の型：**
 

@@ -24,36 +24,6 @@ pub struct StructFieldSchema
 
 **パラメーター：**
 
-<NextChannel action="exclude">
-
-- `name: String`
-
-    構造体フィールドの名前です。
-
-- `description: String`
-
-    構造体フィールドの説明です。
-
-- `max_capacity: u32`
-
-    構造体フィールドが保持できるサブフィールドの最大数です。
-
-- `fields: Vec<FieldSchema>`
-
-    構造体のサブフィールドです。詳細は、[FieldSchema](./Collections-FieldSchema) を参照してください。サブフィールド自体を `Array` フィールドにすることもでき、その場合は `element_nullable(true)` を設定して内部の null 値を許可できます。
-
-- `nullable: bool`
-
-    構造体フィールドが null 値を受け入れるかどうかです。
-
-- `type_params: HashMap<String, String>`
-
-    `mmap.enabled` や `warmup` などの構造体レベルの型パラメーターです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `name: String`
 
     構造体フィールドの名前です。
@@ -82,25 +52,7 @@ pub struct StructFieldSchema
 
     外部フィールドのマッピング名です。外部コレクションでは、構造体フィールドを外部データソース内の名前付きソース Struct 列にマッピングし、サーバーはその列内で各サブフィールドの名前を照合します。未設定の場合は空です。
 
-</NextChannel>
-
 **メソッド：**
-
-<NextChannel action="exclude">
-
-- `new()` - SDK のデフォルト値で初期化された値を作成します。
-- `name(value)` / `set_name(value)` / `get_name()` - 構造体フィールド名を設定または返します。
-- `description(value)` / `set_description(value)` / `get_description()` - 説明を設定または返します。
-- `max_capacity(value)` / `set_max_capacity(value)` / `get_max_capacity()` - 最大容量を設定または返します。
-- `fields(value)` / `set_fields(value)` / `get_fields()` - サブフィールドを設定または返します。
-- `add_field(field)` - 既存の値にサブフィールドを1つ追加します。
-- `nullable(value)` / `set_nullable(value)` / `is_nullable()` - 構造体フィールドが null 値を受け入れるかどうかを設定または返します。
-- `type_params(value)` / `set_type_params(value)` / `get_type_params()` - 型パラメーターを設定または返します。
-- `type_param(key, value)` - 型パラメーターを1つ設定します。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - `new()` - SDK のデフォルト値で初期化された値を作成します。
 - `name(value)` / `set_name(value)` / `get_name()` - 構造体フィールド名を設定または返します。
@@ -112,8 +64,6 @@ pub struct StructFieldSchema
 - `type_params(value)` / `set_type_params(value)` / `get_type_params()` - 型パラメーターを設定または返します。
 - `type_param(key, value)` - 型パラメーターを1つ設定します。
 - `external_field(value)` / `set_external_field(value)` / `get_external_field()` - 外部フィールドのマッピング名を設定または返します。
-
-</NextChannel>
 
 ## 例\{#example}
 
