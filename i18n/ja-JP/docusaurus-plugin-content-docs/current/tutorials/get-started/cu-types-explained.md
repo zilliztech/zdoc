@@ -34,6 +34,8 @@ Zilliz Cloud では、**Performance-optimized、Capacity-optimized、Tiered-stor
 | **Capacity-optimized** | 100-300 | 50-100 ms | 768 次元ベクトル 800 万件 | from &#36;16/mo. |
 | **Tiered-storage** | 10-50 | 100-1000 ms | 768 次元ベクトル 4,000 万件 | from &#36;5/mo. |
 
+*&ast;上記の容量見積もりは、768 次元ベクトルとデフォルトの Balanced `build_level` に基づいています。スカラーフィールドを追加すると、CU が収容できるベクトル数が減少する可能性があります。必要な容量を判断するには、実際のデータ構造とワークロードでテストしてください。`build_level` が容量に与える影響の詳細については、[インデックス構築レベル: 容量と再現率](/docs/cost-optimization#index-build-level-capacity-vs-recall) を参照してください。*
+
 ### Performance-optimized クラスター\{#performance-optimized-cluster}
 
 - 低レイテンシーと高スループットを重視するシナリオ向けに設計されています。
@@ -42,7 +44,7 @@ Zilliz Cloud では、**Performance-optimized、Capacity-optimized、Tiered-stor
 
 ### Capacity-optimized クラスター\{#capacity-optimized-cluster}
 
-- 大規模データセットの処理向けに設計されており、検索性能は控えめである一方、Performance-optimized に比べて 5 倍のデータ容量を備えています。
+- 大規模なデータセットの処理向けに設計されており、Performance-optimized の同等タイプと比べて 4 倍のデータ容量を備えていますが、検索パフォーマンスは抑えめです。
 
 - 大規模な非構造化データ検索、著作権検出、本人確認に最適です。
 
@@ -50,7 +52,7 @@ Zilliz Cloud では、**Performance-optimized、Capacity-optimized、Tiered-stor
 
 - 超大規模でコスト重視のワークロードに最適です。
 
-- Ideal for applications that need to store massive volumes of data at a low cost. The capacity of a Tiered-storage クラスター is 4 times that of a Capacity-optimized クラスター.
+- 大量のデータを低コストで保存する必要があるアプリケーションに最適です。Tiered-storage クラスターの容量は、Capacity-optimized クラスターの 5 倍です。
 
 ## 最適なクラスタータイプを選択する\{#select-an-optimal-cluster-type}
 
@@ -99,4 +101,3 @@ The following table shows the test result of how performance-optimized クラス
 1. **Check Throughput**: With a `top-k` setting of 100, the Performance-optimized クラスター can achieve a QPS of 440. To sustain a consistent 1,000 QPS, you would need to triple the number of replicas.
 
 In conclusion, for this scenario, the Performance-optimized クラスター is your best bet. A configuration of 3 replicas, with each replica consisting of 4 query CUs, should serve you perfectly.
-

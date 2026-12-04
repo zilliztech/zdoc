@@ -31,6 +31,12 @@ Dedicated クラスターは、一貫性があり予測可能なパフォーマ�
 
 </Admonition>
 
+<Admonition type="info" title="Note">
+
+デフォルトでは、BYOC データプレーン内のすべての Dedicated クラスターは、デプロイ時にプロビジョニングされる同じストレージバケットを共有します。作成時に事前に作成したストレージコンテナーを各クラスターにバインドするには、[カスタムバケットの使用](./use-custom-bucket-azure) を参照してください。
+
+</Admonition>
+
 ## 事前準備\{#prerequisites}
 
 以下を確認してください。

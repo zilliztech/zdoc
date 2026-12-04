@@ -115,10 +115,15 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-aws/remove-aws-byoc-i-project.md",
       "translatedAt": "2026-11-30T07:12:09.305Z"
     },
-    "content/en/byoc/tutorials/deployment/deploy-byoc-i-azure.md": {
-      "sourceHash": "ef9889799e778f3ce25e42cdc5f1011cf3725deb667b818a486ff34ecda7e61b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-azure.md",
-      "translatedAt": "2026-12-03T04:51:25.068Z"
+    "content/en/byoc/tutorials/deployment/deploy-byoc-i-azure/deploy-byoc-i-azure.md": {
+      "sourceHash": "ee2d66addcdae488b978ec0e1b1d806bc76ad5b378c1c2fffba537e12d8ef58b",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-azure/deploy-byoc-i-azure.md",
+      "translatedAt": "2026-12-04T03:47:21.003Z"
+    },
+    "content/en/byoc/tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure.md": {
+      "sourceHash": "eb0be3d284d9b130208723438d9109599c20fdd8117a44b8c4da55eb8aa2834b",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure.md",
+      "translatedAt": "2026-12-04T03:47:21.003Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-gcp.md": {
       "sourceHash": "501775c298fbab8861cf2771084f7b3629075135c8df8f7dbb6094ef07ca029c",
@@ -901,9 +906,9 @@
       "translatedAt": "2026-09-19T13:55:44.409Z"
     },
     "content/en/byoc/tutorials/get-started/cu-types-explained.md": {
-      "sourceHash": "8d34bb0c4235931dcbf395131fc12a2194e466b3cb3182c1eeb68dbd771d34b4",
+      "sourceHash": "817b7afdb86e00e99818580c4b3d1a6f029f3cf9b8dfea814e03a0206d9ffbca",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/cu-types-explained.md",
-      "translatedAt": "2026-10-27T03:55:25.719Z"
+      "translatedAt": "2026-12-04T03:47:21.003Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-authentication.md": {
       "sourceHash": "b619cce3579dfe3a3694d199e71a100a06021c6235b4184f65614520c114f180",
@@ -1156,9 +1161,9 @@
       "translatedAt": "2026-12-02T16:59:50.942Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
-      "sourceHash": "d826bfc9e994053d37e922c8934fffc72b448de564a162bd8360a6d6616646b0",
+      "sourceHash": "49ef06020b3a91c1c912d5e0a0ab07b8584ca09e1828aaceb846d20d1e2d97bb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "translatedAt": "2026-11-23T03:50:36.587Z"
+      "translatedAt": "2026-12-04T03:47:21.003Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
       "sourceHash": "50aef47d38c347d5d8f0c150a6ebf1692ce6d318363aafddbc62fd5e9766a235",
@@ -1491,9 +1496,9 @@
       "translatedAt": "2026-09-19T14:03:19.679Z"
     },
     "content/en/byoc/tutorials/tools/terraform-provider.md": {
-      "sourceHash": "e63130ea844884e12cf90f48ec535e5ada2ea1bdb9d2bbc50f2e9e799c11e39d",
+      "sourceHash": "484526e734fad396112fe147bedf9d764523895be4903316938879d91e35bce6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/terraform-provider.md",
-      "translatedAt": "2026-12-02T16:59:50.942Z"
+      "translatedAt": "2026-12-04T03:47:21.003Z"
     },
     "content/en/guides/tutorials/ai-models/integrate-with-model-providers.md": {
       "sourceHash": "f78109287303e1ae1a4d2dbaf8811c18b8afa0b2447bfccd90669a8ffec7a5a8",
@@ -2401,9 +2406,9 @@
       "translatedAt": "2026-11-30T15:52:48.484Z"
     },
     "content/en/guides/tutorials/get-started/cu-types-explained.md": {
-      "sourceHash": "9ddcb032abdda161b207cd576c5327e72920adeb74d7d1e85bd6dabc80a74d68",
+      "sourceHash": "22db1fc566cd68511e5007ee53334fbefcfde5a469df904d8c9e7ee1c4af5493",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/cu-types-explained.md",
-      "translatedAt": "2026-10-27T03:55:25.719Z"
+      "translatedAt": "2026-12-04T03:47:21.003Z"
     },
     "content/en/guides/tutorials/get-started/faqs/faq-authentication.md": {
       "sourceHash": "3ae91e19944e6c14e61fd0b3ad71e99c1e34afdbdc517cf9b6ecccf352b2a0f7",
@@ -3036,9 +3041,9 @@
       "translatedAt": "2026-11-09T13:57:51.180Z"
     },
     "content/en/guides/tutorials/management/cost-management/cost-optimization.md": {
-      "sourceHash": "8190abd55b56a83fa06134caa5065d4f82cde92ff67a744af649999ebc3c0c91",
+      "sourceHash": "6fa9dac432631511a7420f8814cf56442103d2f489e62bd1acac650be6a13d63",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/cost-optimization.md",
-      "translatedAt": "2026-11-27T08:46:21.875Z"
+      "translatedAt": "2026-12-04T03:47:21.003Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/data-transfer-cost.md": {
       "sourceHash": "30f26524e99ee48815d5043c870e2e9c79261f25656bf0a1af68f48d2c6e65e7",
@@ -3441,9 +3446,9 @@
       "translatedAt": "2026-08-04T05:12:18.789Z"
     },
     "content/en/guides/tutorials/tools/terraform-provider.md": {
-      "sourceHash": "919fb72f2337bd2d5923a38c1eb45c910d7e44cf106302ee603be24227000274",
+      "sourceHash": "ca624420e1a031a48c8a05968d8ab3ba26295654b219602261555b6cc06b1f4b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/terraform-provider.md",
-      "translatedAt": "2026-12-02T17:03:34.779Z"
+      "translatedAt": "2026-12-04T03:47:21.003Z"
     },
     "content/en/reference/api/cpp/cpp/Authentication/Authentication-AlterRole.md": {
       "sourceHash": "4e751a55b10c35a31c9a22e394dd12fab6e24089481be9abb4612d01b14abcf3",
@@ -11324,11 +11329,6 @@
       "sourceHash": "5f755d83e07c79e3728f6926892ce49e9a4f286f707d851d326c84b48d2001ba",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-aws/deploy-byoc-i-aws.md",
       "translatedAt": "2026-07-13T19:16:08.826Z"
-    },
-    "docs-byoc/tutorials/deployment/deploy-byoc-i-azure.md": {
-      "sourceHash": "dbce1df1cbc22e5466e3d7d6ff6ec8bb7d0417d001e705ae1960d8820c2f4fe0",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-azure.md",
-      "translatedAt": "2026-07-13T19:15:51.767Z"
     },
     "docs-byoc/tutorials/deployment/deploy-byoc-i-gcp.md": {
       "sourceHash": "302da59ff24c161aac4e3355facec9912c43408845cbb492ae541a88453853ad",
