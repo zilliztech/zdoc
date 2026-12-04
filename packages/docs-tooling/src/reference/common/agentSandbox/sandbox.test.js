@@ -9,7 +9,7 @@ const test = require('node:test')
 const {buildAgentManifest} = require('./manifest')
 const {cleanupSandbox, collectSandboxOutputs, prepareSandbox, preflightSandbox} = require('./sandbox')
 
-function stagingAndManifest() {
+function stagingAndManifest({outputs} = {}) {
   const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-staging-'))
   fs.writeFileSync(path.join(staging, 'fragment.json'), '{"schemaVersion":"1.0","commands":[]}\n')
   fs.writeFileSync(path.join(staging, 'diff.json'), '{"entries":[]}\n')
@@ -26,13 +26,43 @@ function stagingAndManifest() {
     ],
     allowedCommands: ['zilliz backup create'],
     limits: {targetChars: 16000, maxChars: 20000},
+    ...(outputs ? {outputs} : {}),
   })
   const sandboxRoot = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'agent-sandbox-')), 'batch')
   return {staging, manifest, sandboxRoot}
 }
 
+/** The writing lane's shape: Markdown materials, no commands, one draft. */
+function stagingAndDraftManifest() {
+  const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-staging-'))
+  fs.writeFileSync(path.join(staging, 'current.md'), '# Page\n\nCurrent body.\n')
+  fs.writeFileSync(path.join(staging, 'diff.patch'), 'diff --git a/x b/x\n')
+  fs.writeFileSync(path.join(staging, 'index.md'), 'Storage.md  (upstream page Storage.md)\n')
+  const manifest = buildAgentManifest({
+    product: 'zilliz-docs',
+    batchId: 'doc-unit-1',
+    groupId: 'node',
+    stagingRoot: staging,
+    inputs: [
+      {role: 'fragment', sourcePath: path.join(staging, 'current.md')},
+      {role: 'diff', sourcePath: path.join(staging, 'diff.patch')},
+      {role: 'skeleton', sourcePath: path.join(staging, 'index.md')},
+    ],
+    outputs: {draft: 'out/draft.md'},
+    limits: {targetChars: 16000, maxChars: 20000},
+  })
+  const sandboxRoot = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'agent-sandbox-')), 'unit')
+  return {staging, manifest, sandboxRoot}
+}
+
 function prepareFixture() {
   const fixture = stagingAndManifest()
+  prepareSandbox({sandboxRoot: fixture.sandboxRoot, stagingRoot: fixture.staging, manifest: fixture.manifest})
+  return fixture
+}
+
+function prepareDraftFixture() {
+  const fixture = stagingAndDraftManifest()
   prepareSandbox({sandboxRoot: fixture.sandboxRoot, stagingRoot: fixture.staging, manifest: fixture.manifest})
   return fixture
 }
@@ -242,6 +272,95 @@ test('collectSandboxOutputs rejects a mutated input and a mutated manifest', () 
     /AGENT_SANDBOX_MANIFEST_MUTATED/,
   )
   teardown(mutatedManifest)
+})
+
+test('collectSandboxOutputs accepts exactly the declared draft as text', () => {
+  const fixture = prepareDraftFixture()
+  // Deliberately valid JSON text: a draft must come back verbatim, never parsed.
+  const body = '{"looks":"like json"}\n\n# Real body\n'
+  fs.writeFileSync(path.join(fixture.sandboxRoot, 'out/draft.md'), body)
+  let seen = null
+  const collected = collectSandboxOutputs({
+    sandboxRoot: fixture.sandboxRoot,
+    manifest: fixture.manifest,
+    validateDraft: (text, manifest) => {
+      seen = {text, batchId: manifest.batchId}
+    },
+  })
+  assert.equal(collected.draft, body)
+  assert.deepEqual(collected.files, ['out/draft.md'])
+  assert.equal(collected.patch, undefined)
+  assert.deepEqual(seen, {text: body, batchId: 'doc-unit-1'})
+  // The hook is optional; the collector alone still returns the text.
+  assert.equal(collectSandboxOutputs({sandboxRoot: fixture.sandboxRoot, manifest: fixture.manifest}).draft, body)
+  teardown(fixture)
+})
+
+test('collectSandboxOutputs fails a draft closed on a stray file, a symlink, and a mutated input', () => {
+  const stray = prepareDraftFixture()
+  fs.writeFileSync(path.join(stray.sandboxRoot, 'out/draft.md'), '# Draft\n')
+  fs.writeFileSync(path.join(stray.sandboxRoot, 'out/notes.json'), '{"notes":[]}\n')
+  assert.throws(
+    () => collectSandboxOutputs({sandboxRoot: stray.sandboxRoot, manifest: stray.manifest}),
+    /AGENT_SANDBOX_OUTPUT_INVENTORY/,
+  )
+  teardown(stray)
+
+  const symlinked = prepareDraftFixture()
+  const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-outside-'))
+  fs.writeFileSync(path.join(outside, 'draft.md'), '# Escaped\n')
+  fs.symlinkSync(path.join(outside, 'draft.md'), path.join(symlinked.sandboxRoot, 'out', 'draft.md'))
+  assert.throws(
+    () => collectSandboxOutputs({sandboxRoot: symlinked.sandboxRoot, manifest: symlinked.manifest}),
+    /AGENT_SANDBOX_OUTPUT_ENTRY_INVALID/,
+  )
+  cleanupSandbox(symlinked.sandboxRoot)
+  fs.rmSync(path.dirname(symlinked.sandboxRoot), {recursive: true, force: true})
+  fs.rmSync(symlinked.staging, {recursive: true, force: true})
+  fs.rmSync(outside, {recursive: true, force: true})
+
+  const mutatedInput = prepareDraftFixture()
+  fs.writeFileSync(path.join(mutatedInput.sandboxRoot, 'out/draft.md'), '# Draft\n')
+  const inputPath = path.join(mutatedInput.sandboxRoot, 'in/current.md')
+  fs.chmodSync(path.dirname(inputPath), 0o755)
+  fs.chmodSync(inputPath, 0o644)
+  fs.writeFileSync(inputPath, '# Tampered\n')
+  assert.throws(
+    () => collectSandboxOutputs({sandboxRoot: mutatedInput.sandboxRoot, manifest: mutatedInput.manifest}),
+    /AGENT_SANDBOX_INPUT_MUTATED/,
+  )
+  teardown(mutatedInput)
+
+  const mutatedManifest = prepareDraftFixture()
+  fs.writeFileSync(path.join(mutatedManifest.sandboxRoot, 'out/draft.md'), '# Draft\n')
+  const manifestPath = path.join(mutatedManifest.sandboxRoot, 'agent-manifest.json')
+  fs.chmodSync(manifestPath, 0o644)
+  const changed = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+  changed.outputs = {draft: 'out/other.md'}
+  fs.writeFileSync(manifestPath, `${JSON.stringify(changed, null, 2)}\n`)
+  assert.throws(
+    () => collectSandboxOutputs({sandboxRoot: mutatedManifest.sandboxRoot, manifest: mutatedManifest.manifest}),
+    /AGENT_SANDBOX_MANIFEST_MUTATED/,
+  )
+  teardown(mutatedManifest)
+})
+
+test('collectSandboxOutputs caps a draft and rejects an invalid draft validator', () => {
+  const oversized = prepareDraftFixture()
+  fs.writeFileSync(path.join(oversized.sandboxRoot, 'out/draft.md'), `# Draft\n${'x'.repeat(600 * 1024)}`)
+  assert.throws(
+    () => collectSandboxOutputs({sandboxRoot: oversized.sandboxRoot, manifest: oversized.manifest}),
+    /AGENT_SANDBOX_OUTPUT_TOO_LARGE/,
+  )
+  teardown(oversized)
+
+  const badHook = prepareDraftFixture()
+  fs.writeFileSync(path.join(badHook.sandboxRoot, 'out/draft.md'), '# Draft\n')
+  assert.throws(
+    () => collectSandboxOutputs({sandboxRoot: badHook.sandboxRoot, manifest: badHook.manifest, validateDraft: 'nope'}),
+    /AGENT_SANDBOX_VALIDATOR_INVALID/,
+  )
+  teardown(badHook)
 })
 
 test('cleanupSandbox is idempotent and refuses an unmarked directory', () => {

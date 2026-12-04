@@ -3,13 +3,20 @@
 // Sandbox lifecycle for the refresh agents (design/13 §2.4, D12):
 //   prepare   → build in/ (read-only allowlist) + out/ (only writable area)
 //   preflight → prove out/ is writable and the root + in/ are not, before any paid call
-//   collect   → accept exactly the declared outputs, no symlinks, inputs unchanged
+//   collect   → accept exactly the declared output, no symlinks, inputs unchanged
 //
-// The model runs with cwd=out/ and workspace-write, so writes can only land
-// under out/. As defense in depth the sandbox root is chmod-ed read-only too
-// (only out/ stays writable), and the collector re-verifies the whole layout
-// with lstat/O_NOFOLLOW — a replaced out/ symlink or a stray root file is a
-// hard failure, not something the runner configuration is trusted to prevent.
+// The declared output is either one JSON patch (`out/*.json`, the CLI lane) or
+// one Markdown draft (`out/*.md`, the writing lanes) — never both, never more.
+//
+// The model runs with cwd=out/, so its cwd contains only the writable area. As
+// defense in depth the sandbox root is chmod-ed read-only too (only out/ stays
+// writable), and the collector re-verifies the whole layout with lstat/O_NOFOLLOW
+// — a replaced out/ symlink or a stray root file is a hard failure, not something
+// the runner configuration is trusted to prevent. Note what this is and is not:
+// on hosted runners `workspace-write` needs bubblewrap, so production agents run
+// with `danger-full-access` and these permissions are context isolation, not a
+// write barrier (CA-WP8 D8). Safety rests on the collector and the downstream
+// gates, not on the model obeying the sandbox.
 
 const fs = require('node:fs')
 const path = require('node:path')
@@ -198,14 +205,24 @@ function readRegularFileNoFollow(file, sandboxPath, maxBytes) {
   }
 }
 
-/** Collect exactly the declared patch. The root layout must be the manifest
+/** Collect exactly the declared output. The root layout must be the manifest
  * plus in/ plus out/; in/ must still hold exactly the declared inputs; out/
- * must hold exactly the declared patch. A replaced out/ symlink, a stray file,
- * a mutated input/manifest, or an oversized/non-JSON patch fails closed. */
-function collectSandboxOutputs({sandboxRoot, manifest, validatePatch, maxOutputBytes = DEFAULT_MAX_OUTPUT_BYTES}) {
+ * must hold exactly the declared output. A replaced out/ symlink, a stray file,
+ * a mutated input/manifest, or an oversized output fails closed.
+ *
+ * A `patch` output is JSON and requires `validatePatch`; a `draft` output is
+ * the model-authored Markdown body and is returned as text — never parsed as
+ * JSON — with an optional `validateDraft(text, manifest)` hook. */
+function collectSandboxOutputs({
+  sandboxRoot, manifest, validatePatch, validateDraft, maxOutputBytes = DEFAULT_MAX_OUTPUT_BYTES,
+}) {
   validateAgentManifest(manifest)
-  if (typeof validatePatch !== 'function') {
-    fail('AGENT_SANDBOX_VALIDATOR_REQUIRED', 'collectSandboxOutputs requires validatePatch')
+  const channel = manifest.outputs.patch !== undefined ? 'patch' : 'draft'
+  if (channel === 'patch' && typeof validatePatch !== 'function') {
+    fail('AGENT_SANDBOX_VALIDATOR_REQUIRED', 'collectSandboxOutputs requires validatePatch for a patch output')
+  }
+  if (validateDraft !== undefined && typeof validateDraft !== 'function') {
+    fail('AGENT_SANDBOX_VALIDATOR_INVALID', 'validateDraft must be a function when provided')
   }
   assertDirectoryNoFollow(sandboxRoot, 'sandbox root')
   assertDirectoryNoFollow(path.join(sandboxRoot, 'in'), 'in/')
@@ -228,21 +245,26 @@ function collectSandboxOutputs({sandboxRoot, manifest, validatePatch, maxOutputB
     if (sha256File(path.join(sandboxRoot, input.path)) !== input.sha256) fail('AGENT_SANDBOX_INPUT_MUTATED', input.path)
   }
 
-  const expectedOutput = manifest.outputs.patch.slice('out/'.length)
+  const declared = manifest.outputs[channel]
+  const expectedOutput = declared.slice('out/'.length)
   const present = listOutputFiles(sandboxRoot)
   if (JSON.stringify(present) !== JSON.stringify([expectedOutput])) {
     fail('AGENT_SANDBOX_OUTPUT_INVENTORY', `expected only ${expectedOutput}, found [${present.join(', ')}]`)
   }
 
-  const text = readRegularFileNoFollow(path.join(sandboxRoot, manifest.outputs.patch), manifest.outputs.patch, maxOutputBytes)
+  const text = readRegularFileNoFollow(path.join(sandboxRoot, declared), declared, maxOutputBytes)
+  if (channel === 'draft') {
+    if (validateDraft) validateDraft(text, manifest)
+    return {draft: text, files: [declared]}
+  }
   let patch
   try {
     patch = JSON.parse(text)
   } catch (error) {
-    fail('AGENT_SANDBOX_OUTPUT_JSON', `${manifest.outputs.patch}: ${error.message}`)
+    fail('AGENT_SANDBOX_OUTPUT_JSON', `${declared}: ${error.message}`)
   }
   validatePatch(patch, manifest)
-  return {patch, files: [manifest.outputs.patch]}
+  return {patch, files: [declared]}
 }
 
 /** Remove a prepared sandbox. The agent-manifest.json marker must exist, so a
