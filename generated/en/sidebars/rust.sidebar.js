@@ -11,6 +11,12 @@ module.exports = [
     "items": [
       {
         "type": "doc",
+        "id": "api/rust/rust/Client/Client-CacheConfig",
+        "label": "CacheConfig",
+        "key": "doc:api/rust/rust/Client/client-cacheconfig"
+      },
+      {
+        "type": "doc",
         "id": "api/rust/rust/Client/Client-ConnectConfig",
         "label": "ConnectConfig",
         "key": "doc:api/rust/rust/Client/client-connectconfig"
