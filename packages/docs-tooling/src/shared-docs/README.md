@@ -217,6 +217,77 @@ audits both layouts: page groups page by page, manual groups as one manual
 (group lock pins, upstream `source.dir`, `cloud_pages` content references), and
 asserts declared transform target blocks still exist at the upstream head.
 
+## Onboarding a new SDK (cloud-content agent)
+
+The cloud-content agent has two independent layers, and a new SDK enters them separately.
+
+**Layer 1 — required: a manual group.** Create `shared-docs/<sdk>/manual.yaml` as
+described in [Manual layout](#manual-layout-whole-manual-groups) and register the
+manual as an active shared source in
+`packages/docs-tooling/src/manuals/registry.ts`. That is the whole onboarding:
+`shared-docs-manual-update.yml` discovers every registered manual group
+automatically (multi-group schedule, single-group `workflow_dispatch`) and the
+shared-page cloud-content proposal stage runs for its changed pages. No lane
+file, script, or workflow change is needed.
+
+**Layer 2 — optional, only when the SDK publishes `cloud_pages`.** A cloud-only
+page has no upstream prose to diff, so its truth lives in the SDK source
+repository. Add two files next to `manual.yaml`:
+
+- `shared-docs/<sdk>/cloud-source.yaml` (author-owned): one or more watchers,
+  each declaring a `repository` (`owner/repo`), a `track` (branch name),
+  `source_globs` (repository-relative Git pathspecs), and the `cloud_pages`
+  logical paths it feeds. Optionally declare `rest_openapi_refs` — JSON
+  fragments under `packages/docs-tooling/src/reference/rest/meta/openapi/` that
+  document the same Cloud capability.
+- `shared-docs/<sdk>/cloud-source.lock.yaml` (tool-owned): every watcher pinned
+  at the commit it was last reviewed at. Generate it with
+  `serializeCloudSourceLock` (or copy `shared-docs/node/cloud-source.lock.yaml`);
+  the pin advances only when a refresh PR with staged content merges.
+
+`shared-docs-cloud-pages-refresh.yml` discovers every group that owns **both**
+files (no registry change), drafts from the SDK diff, stages only
+build-proven high-confidence drafts, proves the integrated tree builds, and
+opens one refresh PR. The schema reference is
+`packages/docs-tooling/src/shared-docs/core/cloud-source.ts`.
+
+**`track` semantics.** `track` names a branch: the adapter resolves
+`refs/heads/<track>` first and falls back to `refs/tags/<track>` only when no
+branch of that name exists in the checkout. The scheduled lane materializes each
+watcher's track the same way — a local branch, or the tag when the remote has no
+such branch — so what the agent diffs is exactly what the lane fetched. The
+current schema has no `track_kind`: a watcher cannot force tag resolution while a
+same-named branch exists, and a deleted branch whose name still exists as a tag is
+followed rather than reported as deleted. Adding `track_kind` (and the
+fail-closed `CLOUD_SOURCE_TRACK_DELETED` signal the design calls for) is a schema
+change in `core/cloud-source.ts`, not an onboarding choice.
+
+**New pages (decision D4).** A watcher may name a `cloud_pages` entry the manual
+does not publish yet. The agent still drafts it, marks the proposal
+`new_page: true`, and proves it in a sandbox whose `manual.yaml` temporarily
+registers it — the real `manual.yaml` and `content/` stay byte-unchanged. The
+refresh PR lists it under "New pages needing manual registration" with its
+proposed content filename and `channel: next`. A human adds the `cloud_pages`
+entry (`file:` becomes the published slug) before it can land. A typo'd logical
+path therefore surfaces as a new page, never as an update to an existing one.
+
+**Pin advance on merge (the trade-off).** A refresh PR stages the content files
+and the advanced `cloud-source.lock.yaml` in one commit. Merging advances
+**every** watcher's pin to its head, so a draft the PR lists as "not staged"
+will not be re-proposed until that source changes again. To retry it, close the
+PR without merging: the pin stays behind and the next run re-diffs the same
+range. A run that stages nothing opens no PR, pushes nothing, and advances no
+pin.
+
+**Private source repositories (decision D9).** Today's sources
+(`milvus-io/web-content`, `milvus-io/milvus-sdk-node`) are public and every
+clone is anonymous. Every analysis step of the lane runs with `contents: read`
+and `persist-credentials: false`, and the delivery PAT appears only in the final
+PR step. A private SDK repository needs its **own read-only credential** on the
+clone step; never reuse the delivery PAT for it. One secret that could both read
+private source and push branches would collapse the "analysis cannot write"
+boundary the lane is built on.
+
 ## Fetch production for shared-source manuals (design 10 R2)
 
 A manual registered with a `shared` source publishes through the same fetch
