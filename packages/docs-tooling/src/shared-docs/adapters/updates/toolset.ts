@@ -1223,7 +1223,7 @@ export async function prepareTrustedLauncher(value: TrustedToolsetCapture, evide
     if (input.length > workerLimit || request.scope.base.pins.master !== state.options.commit || request.scope.base.pins.trustedTools !== state.options.commit || request.scope.base.pins.toolsetSha256 !== state.sha256) throw Error('BATCH_LAUNCH_BINDING_INVALID')
     await owned.verify(); await verifyTrustedToolset(value); await verifyLauncher(); signal?.throwIfAborted()
     const child = await invokeGuidesWorker(targets.get('runtime/node')!, [...guardedFlags, join(owned.root, 'guides-worker.cjs'), state.options.root, `batch-qualify-${kind}`],
-      state.options.root, environment, input, signal, launch.broker, request)
+      state.options.root, environment, input, signal, {...launch.broker, dev: request.scope.base.pins.dev}, request)
     immutable(child.value)
     measuredQualification.set(child, {ticket, capture: value, store: evidence, request: childContentMeasures.get(child)!})
     return child as BatchQualifiedChild
@@ -1250,7 +1250,7 @@ export async function prepareTrustedLauncher(value: TrustedToolsetCapture, evide
       // Bind the credential to this parent's verified, selected worker launch. The
       // ordinary worker schema and operator input cannot select a metadata callback.
       const args = [...guardedFlags, join(owned.root, 'guides-worker.cjs'), state.options.root]
-      let broker: {runId: number; token: string} | undefined
+      let broker: {runId: number; token: string; dev?: string} | undefined
       const wire = parseStrictJson(input)
       if (wire && typeof wire === 'object' && Object.hasOwn(wire, 'request')) {
         const {selectedWorkerInput} = await import('./guides-provider')
@@ -1258,7 +1258,7 @@ export async function prepareTrustedLauncher(value: TrustedToolsetCapture, evide
         if (request.trustedTools !== state.options.commit || request.toolsetSha256 !== state.sha256)
           throw new Error('Selected Guides worker tool identity mismatch')
         if (secrets.GH_TOKEN) {
-          broker = {runId: Number(request.evidenceRun), token: secrets.GH_TOKEN}
+          broker = {runId: Number(request.evidenceRun), token: secrets.GH_TOKEN, dev: request.dev}
           args.push('metadata-pipes')
         }
       }
@@ -1429,7 +1429,7 @@ export function takeMeasuredBatchQualification(child: BatchQualifiedChild, ticke
 /** Own only the group born from this actual handle; a parent cannot clean up after
  * its own fatal death, or certify descendants that deliberately leave the group. */
 async function invokeGuidesWorker(binary: string, args: string[], cwd: string, environment: NodeJS.ProcessEnv,
-  input: Uint8Array, signal?: AbortSignal, broker?: {runId: number; token: string} | {runId: number; replay: readonly ReplayMetadataRow[]}, contentRequest?: BatchRenderRequest | BatchQualifierRequest | BatchVerifyControl, replayInput?: Uint8Array, descriptors?: {root: number; blobs: number; parent?: number; finalize?: (signal: AbortSignal) => Promise<number>},
+  input: Uint8Array, signal?: AbortSignal, broker?: {runId: number; token: string; dev?: string} | {runId: number; replay: readonly ReplayMetadataRow[]; dev?: string}, contentRequest?: BatchRenderRequest | BatchQualifierRequest | BatchVerifyControl, replayInput?: Uint8Array, descriptors?: {root: number; blobs: number; parent?: number; finalize?: (signal: AbortSignal) => Promise<number>},
   onWorkerStarted?: () => Promise<void>): Promise<{value: unknown; stdout: string; stderr: string; settlement: GuidesWorkerSettlement}> {
   signal?.throwIfAborted()
   const child = spawn(binary, args, {cwd, env: environment,
@@ -1448,7 +1448,7 @@ async function invokeGuidesWorker(binary: string, args: string[], cwd: string, e
     replies.on('error', closeBroker)
     // A failed GET/invalid frame closes the private reader. The worker retains
     // its normal unknown-authority outcome. No error body or credential crosses.
-    serving = ('replay' in broker ? serveReplayGuidesMetadata(requests, replies, broker.runId, broker.replay, readerLifetime.signal) : serveGuidesMetadata(requests, replies, broker.runId, broker.token, readerLifetime.signal))
+    serving = ('replay' in broker ? serveReplayGuidesMetadata(requests, replies, broker.runId, broker.replay, readerLifetime.signal, broker.dev) : serveGuidesMetadata(requests, replies, broker.runId, broker.token, readerLifetime.signal, broker.dev))
       .then(() => { replies.end() }, () => {brokerFailed = true; closeBroker!()})
   }
   const receipt: GuidesWorkerSettlement = {pid: child.pid ?? null, born: false, close: null, group: 'unknown', signals: [], cleanupErrors: []}

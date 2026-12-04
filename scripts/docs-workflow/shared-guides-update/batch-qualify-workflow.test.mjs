@@ -106,9 +106,10 @@ test('Fetch records the successful manual preparation step only for the exact pr
     return readFileSync(output, 'utf8').trim()
   }
   assert.equal(record({}), 'batch_qualification=true')
+  assert.equal(record({SELECTED_GROUP: 'all'}), 'batch_qualification=true')
   for (const patch of [{GITHUB_EVENT_NAME: 'schedule'}, {GITHUB_REF: 'refs/heads/dev'}, {GITHUB_REPOSITORY_ID: '99'},
     {GITHUB_REPOSITORY: 'wrong/zdoc'}, {GITHUB_RUN_ATTEMPT: '2'}, {tooling_sha: 'b'.repeat(40)}, {REF_PROTECTED: 'false'},
-    {SELECTED_GROUP: 'all'}, {SELECTED_GROUP: 'guides,python'}, {TARGET_BRANCH: 'branch'}, {TOOLING_REF: 'MASTER'},
+    {SELECTED_GROUP: 'python'}, {SELECTED_GROUP: 'guides,python'}, {TARGET_BRANCH: 'branch'}, {TOOLING_REF: 'MASTER'},
     {SOURCE_REF: 'refs/heads/dev'}, {PUBLISH: 'false'}, {RUN_TRANSLATIONS: 'true'}, {MEDIA_UPLOAD_MODE: 'skip'},
     {FORCE_FULL_FETCH: 'true'}]) assert.equal(record(patch), 'batch_qualification=false', JSON.stringify(patch))
 })
