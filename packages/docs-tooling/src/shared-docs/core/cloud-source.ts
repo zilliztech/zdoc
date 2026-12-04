@@ -1,4 +1,4 @@
-import type { DiagnosticContext, ManualConfig, SharedDocsError } from './types'
+import type { ConfigResult, DiagnosticContext, SharedDocsError } from './types'
 import { ConfigValidation, diagnostic, isBranchName, isCommit, isRepositoryPath, parseYaml } from './yaml'
 
 /**
@@ -33,7 +33,6 @@ import { ConfigValidation, diagnostic, isBranchName, isCommit, isRepositoryPath,
 //         - src/**/*.ts
 //       cloud_pages:
 //         - Volume/VolumeManager.md
-//       allow_new_pages: false
 //
 // `track` names a branch unless the watcher says `track_kind: tag`, in which case it names a
 // tag. The distinction is explicit because a branch and a tag may share a name: if the
@@ -72,10 +71,10 @@ export interface CloudSourceWatcher {
   track_kind?: CloudSourceTrackKind
   /** Repository-relative Git pathspecs (`:(glob)` semantics) selecting the watched files. */
   source_globs: string[]
-  /** Logical page paths relative to `manual.yaml` `source.dir`; must already be cloud_pages. */
+  /** Logical page paths relative to `manual.yaml` `source.dir`. A page the manual does not
+   * publish yet is still watched: the drafting stage proposes it and marks it for a human to
+   * register, exactly like an existing page but with `new_page: true`. */
   cloud_pages: string[]
-  /** Permit a cloud page this group does not publish yet (a page still being drafted). */
-  allow_new_pages?: boolean
 }
 
 export type CloudSourceTrackKind = 'branch' | 'tag'
@@ -99,21 +98,7 @@ export interface CloudSourceLock {
   watchers: Record<string, CloudSourceLockEntry>
 }
 
-/**
- * A line lookup for one already-parsed YAML document.
- *
- * Both cloud-source files are parsed exactly once per run: the parsers hand back this index
- * and the cross-document validators take it instead of the raw text, so a diagnostic never
- * re-reads (and re-parses) the whole file just to name a line.
- */
-export interface CloudSourceLineIndex {
-  line(path: (string | number)[]): number
-}
-
-/** The parsed configuration plus the line index its later validation steps reuse. */
-export type CloudSourceConfigResult =
-  | { config: CloudSourceConfig; lines: CloudSourceLineIndex }
-  | { errors: SharedDocsError[] }
+export type CloudSourceConfigResult = ConfigResult<CloudSourceConfig>
 /** Mirrors `LockResult`: the parsed lock lives under `lock`, matching `parseLock`. */
 export type CloudSourceLockResult = { lock: CloudSourceLock } | { errors: SharedDocsError[] }
 
@@ -166,44 +151,6 @@ function checkOpenApiRef(ref: string): boolean {
   return ref.endsWith('.json')
 }
 
-/**
- * Cross-validate the watcher declarations against the group's `manual.yaml`.
- *
- * This is the only place that knows both documents, and it runs as a separate step rather
- * than inside `parseCloudSourceConfig`: the manual config is parsed by `parseManualConfig`,
- * and folding the two together would make either parser depend on the other's diagnostics.
- * A cloud page named by a watcher must already be published by the manual (decision D4),
- * unless the watcher explicitly opts into drafting a new page.
- *
- * Pass the `lines` index from `parseCloudSourceConfig` so the configuration is parsed once
- * per run. Passing the raw text still works, but parses the document exactly once for this
- * call — never once per watcher and never once per diagnostic.
- */
-export function validateCloudSourcePages(config: CloudSourceConfig, manual: Pick<ManualConfig, 'cloud_pages'>,
-  context: DiagnosticContext = {}, source?: CloudSourceLineIndex | string): SharedDocsError[] {
-  const location = { file: CLOUD_SOURCE_CONFIG_FILE, channel: 'both' as const, ...context }
-  const lines = typeof source === 'string' ? parseCloudSourceLines(source) : source
-  const known = new Set(Object.keys(manual.cloud_pages ?? {}))
-  const errors: SharedDocsError[] = []
-  config.watchers.forEach((watcher, index) => {
-    const line = lines?.line(['watchers', index, 'cloud_pages']) ?? 1
-    if (watcher.allow_new_pages === true) return
-    for (const page of watcher.cloud_pages) {
-      if (known.has(page)) continue
-      errors.push(fail('CLOUD_SOURCE_PAGE_UNREGISTERED',
-        `Watcher ${watcher.name} names cloud page ${page}, which manual.yaml cloud_pages does not publish; add the page or set allow_new_pages`,
-        location, line))
-    }
-  })
-  return errors
-}
-
-/** One parse for callers that only kept the text; a syntax error leaves the line unknown. */
-function parseCloudSourceLines(text: string): CloudSourceLineIndex | undefined {
-  const parsed = parseYaml(text, 'CLOUD_SOURCE_SYNTAX', {})
-  return 'document' in parsed ? parsed.document : undefined
-}
-
 export function parseCloudSourceConfig(text: string | undefined, context: DiagnosticContext = {}): CloudSourceConfigResult {
   const location = { file: CLOUD_SOURCE_CONFIG_FILE, channel: 'both' as const, ...context }
   if (text === undefined) return { errors: [fail('CLOUD_SOURCE_CONFIG_MISSING', `Missing ${CLOUD_SOURCE_CONFIG_FILE}`, location)] }
@@ -242,7 +189,7 @@ export function parseCloudSourceConfig(text: string | undefined, context: Diagno
         const names = new Set<string>()
         watchers.forEach((entry, index) => {
           const path = ['watchers', index]
-          if (!check.object(entry, path, ['name', 'repository', 'track', 'track_kind', 'source_globs', 'cloud_pages', 'allow_new_pages'],
+          if (!check.object(entry, path, ['name', 'repository', 'track', 'track_kind', 'source_globs', 'cloud_pages'],
             ['name', 'repository', 'track', 'source_globs', 'cloud_pages'])) return
           if ('name' in entry && check.string(entry.name, [...path, 'name'])) {
             if (!isWatcherName(entry.name)) {
@@ -287,14 +234,11 @@ export function parseCloudSourceConfig(text: string | undefined, context: Diagno
               })
             }
           }
-          if ('allow_new_pages' in entry && typeof entry.allow_new_pages !== 'boolean') {
-            check.error([...path, 'allow_new_pages'], 'allow_new_pages must be a boolean', 'CLOUD_SOURCE_WATCHER_INVALID')
-          }
         })
       }
     }
   }
-  return check.errors.length ? { errors: check.errors } : { config: value as unknown as CloudSourceConfig, lines: parsed.document }
+  return check.errors.length ? { errors: check.errors } : { config: value as unknown as CloudSourceConfig }
 }
 
 export function parseCloudSourceLock(text: string | undefined, context: DiagnosticContext = {}): CloudSourceLockResult {

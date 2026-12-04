@@ -1677,11 +1677,13 @@
         "scripts/docs-workflow/shared-docs-manual-decide.test.js",
         "scripts/docs-workflow/shared-docs-manual-cloud-propose.js",
         "scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js",
-        "scripts/docs-workflow/shared-docs-manual-merge-proposals.js"
+        "scripts/docs-workflow/shared-docs-manual-merge-proposals.js",
+        "scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js",
+        "scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js"
       ],
       "focusedTests": [
         "pnpm test:shared-docs",
-        "node --test scripts/docs-workflow/discover-manual-groups.test.js scripts/docs-workflow/shared-docs-manual-decide.test.js scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js"
+        "node --test scripts/docs-workflow/discover-manual-groups.test.js scripts/docs-workflow/shared-docs-manual-decide.test.js scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js"
       ],
       "harnesses": [],
       "gates": [
@@ -1689,7 +1691,27 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "Shared docs types, test helpers, fixtures, adapter contracts and grouped onboarding source/page inputs (including malformed layouts under shared-docs/**) must keep complete requirement coverage and whole-group candidate validation without external test dependencies. The shared-docs CI workflow shells and the pin-drift watchdog core ride the same gate: their multi-group contract tests are part of the grouped suite and their trigger surfaces stay sharedDocsGate-classified. The manual update lane's dynamic group discovery, decision ledger, surface blocking, exclude pairing and advisory decide/merge/cloud-propose stages ride it too: the grouped suite covers the deterministic core and the node --test suite covers group discovery and the advisory gates, including the all-SDK cloud-content proposal contract."
+      "reason": "Shared docs types, test helpers, fixtures, adapter contracts and grouped onboarding source/page inputs (including malformed layouts under shared-docs/**) must keep complete requirement coverage and whole-group candidate validation without external test dependencies. The shared-docs CI workflow shells and the pin-drift watchdog core ride the same gate: their multi-group contract tests are part of the grouped suite and their trigger surfaces stay sharedDocsGate-classified. The manual update lane's dynamic group discovery, decision ledger, surface blocking, exclude pairing and advisory decide/merge/cloud-propose stages ride it too: the grouped suite covers the deterministic core and the node --test suite covers group discovery and the advisory gates, including the all-SDK cloud-content proposal contract and the deterministic cloud-patch staging gate (manual.yaml re-derivation, sandboxed real-build acceptance, and rollback)."
+    },
+    {
+      "id": "shared-docs-cloud-pages",
+      "paths": [
+        "scripts/docs-workflow/shared-docs-cloud-pages-propose.js",
+        "scripts/docs-workflow/shared-docs-cloud-pages-propose.test.js"
+      ],
+      "focusedTests": [
+        "pnpm test:shared-docs",
+        "node --test scripts/docs-workflow/shared-docs-cloud-pages-propose.test.js"
+      ],
+      "harnesses": [
+        "pnpm test:replay"
+      ],
+      "gates": [
+        "pnpm typecheck",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The layer-2 cloud-pages drafting agent reads the cloud-source contract and source diff (CA-WP4), drafts cloud-only page bodies, and proves every draft with the real whole-group `shared-docs build` in a throwaway sandbox. Its node --test suite spawns that real build, so the grouped shared-docs suite must stay green alongside it and the replay gate covers the shared publication contracts it reads. Every changed path stays sharedDocsGate-classified so the CI gate cannot silently skip the workflow that will call it."
     },
     {
       "id": "shared-guides-upstream-update",
