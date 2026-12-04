@@ -44,7 +44,7 @@ Regarding dedicated clusters, Zilliz Cloud offers the following cluster types: *
 
 ### Capacity-optimized cluster\{#capacity-optimized-cluster}
 
-- Crafted for handling vast datasets, boasting five times the data capacity of its Performance-optimized counterpart, albeit with subdued search performance.
+- Crafted for handling vast datasets, boasting 4 times the data capacity of its Performance-optimized counterpart, albeit with subdued search performance.
 
 - Ideal for large-scale unstructured data search, copyright detection, and identity verification.
 
@@ -52,7 +52,7 @@ Regarding dedicated clusters, Zilliz Cloud offers the following cluster types: *
 
 - Best for ultra-large-scale, cost-sensitive workloads.
 
-- Ideal for applications that need to store massive volumes of data at a low cost. The capacity of a Tiered-storage cluster is 4 times that of a Capacity-optimized cluster.
+- Ideal for applications that need to store massive volumes of data at a low cost. The capacity of a Tiered-storage cluster is 5 times that of a Capacity-optimized cluster.
 
 Running this command without any options triggers a set of interactive prompts.
 

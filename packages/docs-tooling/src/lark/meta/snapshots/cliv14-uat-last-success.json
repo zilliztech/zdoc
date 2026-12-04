@@ -8,7 +8,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-03T18:27:47.550Z",
+  "generated_at": "2026-12-04T02:31:20.728Z",
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/cli/v1.4.x",
   "base_app_token": "Lx1bbCdpMaSmJXs8wz5cjsDengf",
   "records": [
@@ -246,7 +246,7 @@
       "doc_token": "GZ2jdLkKAojfofxm9BTcvwVCn4b",
       "doc_link": "https://zilliverse.feishu.cn/docx/GZ2jdLkKAojfofxm9BTcvwVCn4b",
       "source_file": "GZ2jdLkKAojfofxm9BTcvwVCn4b.json",
-      "source_hash": "bab394fb9a8b22d81e400d0a9be5532403699beb44737beb6521915313149adc",
+      "source_hash": "9a8e77d45ff480e6380aedda2be1f0a325b2ad015a9b59819a868e496b33ea56",
       "node_metadata": null,
       "node_token": null,
       "origin_node_token": null,
