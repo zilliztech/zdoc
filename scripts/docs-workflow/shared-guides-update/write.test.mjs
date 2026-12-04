@@ -145,6 +145,13 @@ test('batch writer verifies provenance of the handoff upload and rereads metadat
   const fixture = batchPrepareEvidence()
   const accepted = await fixture.authenticate()
   assert.deepEqual(accepted.bytes,fixture.payload)
+  // Allow up to 2s of whole-second clock skew after uploadEnd while staying inside jobEnd.
+  for (const skewed of ['2026-11-20T13:03:07Z', '2026-11-20T13:03:08Z']) {
+    const validSkew = batchPrepareEvidence()
+    validSkew.artifact.created_at = skewed
+    validSkew.after.created_at = skewed
+    assert.deepEqual((await validSkew.authenticate()).bytes, validSkew.payload)
+  }
   fixture.latest.run_attempt = 2
   await assert.rejects(accepted.recheckAcceptance, /acceptance run identity/)
   assert.ok(fixture.calls.indexOf('/actions/artifacts/31/zip') < fixture.calls.indexOf('/actions/artifacts/31'))
@@ -163,6 +170,8 @@ test('batch writer verifies provenance of the handoff upload and rereads metadat
     [f => { f.latest.triggering_actor.id++ }, /acceptance run identity/],
     [f => { f.current.actor.id++ }, /writer run identity/],
     [f => { f.artifact.created_at = '2026-11-20T13:01:00Z' }, /artifact binding/],
+    [f => { f.artifact.created_at = '2026-11-20T13:03:09Z'; f.after.created_at = '2026-11-20T13:03:09Z' }, /artifact binding/],
+    [f => { f.job.completed_at = '2026-11-20T13:03:07Z'; f.artifact.created_at = '2026-11-20T13:03:08Z'; f.after.created_at = '2026-11-20T13:03:08Z' }, /artifact binding/],
     [f => { f.artifact.workflow_run.head_repository_id = 1 }, /artifact binding/],
     [f => { f.artifacts.artifacts.push({...f.artifact,id:32}); f.artifacts.total_count++ }, /ambiguous/],
     [f => { f.after.expired = true }, /artifact binding/],

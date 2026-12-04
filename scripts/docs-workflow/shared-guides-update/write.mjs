@@ -198,9 +198,13 @@ export async function authenticateBatchPrepare(contract, transport, ctx) {
   function bindArtifact(artifact) {
     const created = Date.parse(artifact.created_at)
     const origin = artifact.workflow_run
+    // GitHub Actions truncates step timestamps and artifact created_at to whole seconds on
+    // separate backend clocks, so created_at can legitimately land up to 2s after uploadEnd
+    // while still completing inside the prepare_batch job window.
+    const uploadUpperBound = Math.min(jobEnd, uploadEnd + 2000)
     need(artifact.id === artifactId && artifact.name === name && artifact.expired === false &&
       Number.isSafeInteger(artifact.size_in_bytes) && artifact.size_in_bytes > 0 && artifact.size_in_bytes <= limit &&
-      artifact.digest === 'sha256:' + digest && created >= uploadStart && created <= uploadEnd &&
+      artifact.digest === 'sha256:' + digest && created >= uploadStart && created <= uploadUpperBound &&
       origin?.id === accepted && origin.head_sha === acceptedMaster && origin.head_branch === 'master' &&
       origin.repository_id === repoId && origin.head_repository_id === repoId, 'Batch handoff artifact binding changed')
     return artifact
