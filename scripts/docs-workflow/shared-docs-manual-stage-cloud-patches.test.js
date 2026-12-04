@@ -12,7 +12,7 @@ const test = require('node:test')
 const assert = require('node:assert')
 const { execFileSync, spawnSync } = require('node:child_process')
 const { mkdtemp, mkdir, readFile, realpath, rm, writeFile } = require('node:fs/promises')
-const { existsSync } = require('node:fs')
+const { existsSync, readFileSync } = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 
@@ -275,6 +275,44 @@ test('an injected failing build rolls the fragment back with its diagnostic', { 
         assert.equal(await readFile(path.join(fixture.group, 'content', FRAGMENT_A), 'utf8'), GOOD_A)
         assert.equal(git(root, ['status', '--porcelain']), '')
         assert.match(await readFile(path.join(fixture.outDir, 'cloud-patch-staging.md'), 'utf8'), /### Rolled back/)
+    } finally { await cleanup() }
+})
+
+test('a combined failure that every candidate survives alone rolls back the whole set', { timeout: 60_000 }, async () => {
+    // The dangerous asymmetric case: each fragment builds green on its own, but the union
+    // does not. No subset is then proven, so accepting either one would ship a fragment no
+    // green build ever covered. The gate must accept nothing.
+    const { root, cleanup } = await temp('stage-cloud-union-')
+    try {
+        const fixture = await writeFixture(root)
+        await writeProposals(fixture, [
+            proposal(),
+            proposal({ id: 'cp-002', target_file: FRAGMENT_B, proposed_content: 'On Zilliz Cloud, the limit is 1000 per request.\n' }),
+        ])
+        const unionOnlyFailure = ({ sandboxGroup }) => {
+            const touched = [
+                readFileSync(path.join(sandboxGroup, 'content', FRAGMENT_A), 'utf8') !== GOOD_A,
+                readFileSync(path.join(sandboxGroup, 'content', FRAGMENT_B), 'utf8') !== GOOD_B,
+            ].filter(Boolean).length
+            return touched > 1
+                ? { ok: false, status: 1, diagnostic: 'COMBINED_ONLY: the two fragments interact' }
+                : { ok: true, status: 0, diagnostic: '' }
+        }
+        const result = await run(fixture, { buildRunner: unionOnlyFailure })
+        assert.equal(result.report.counts.candidates, 2)
+        assert.equal(result.report.counts.accepted, 0)
+        assert.equal(result.report.counts.rolledBack, 2)
+        // combined build + one solo attribution build per candidate
+        assert.equal(result.report.builds, 3)
+        for (const entry of result.report.rolledBack) {
+            assert.match(entry.reason, /no validated subset includes this fragment/)
+            assert.match(entry.diagnostic, /COMBINED_ONLY/)
+        }
+        assert.deepEqual(result.report.accepted, [])
+        assert.deepEqual(result.report.staged_paths, [])
+        assert.equal(await readFile(path.join(fixture.group, 'content', FRAGMENT_A), 'utf8'), GOOD_A)
+        assert.equal(await readFile(path.join(fixture.group, 'content', FRAGMENT_B), 'utf8'), GOOD_B)
+        assert.equal(git(root, ['status', '--porcelain']), '')
     } finally { await cleanup() }
 })
 
