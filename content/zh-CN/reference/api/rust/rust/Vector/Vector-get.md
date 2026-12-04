@@ -34,44 +34,6 @@ let request = GetRequest::builder()
 
 **请求字段：**
 
-<NextChannel action="exclude">
-
-- `database_name: Option<String>`
-
-    目标 Database 的名称；为空时使用默认 Database。
-
-- `collection_name: String`
-
-    要从中读取的 Collection 名称。必填。
-
-- `partition_names: Vec<String>`
-
-    用于限制检索范围的 Partition 名称；为空时读取整个 Collection。
-
-- `ids: Ids`
-
-    要检索的 Entity 的主键值。必填。请参见 [Ids](./Vector-Ids)。
-
-- `output_fields: Vec<String>`
-
-    为每个 Entity 返回的字段名称。
-
-- `consistency_level: Option<ConsistencyLevel>`
-
-    读取的一致性保证；未设置时使用 Collection 的默认值。请参见 [ConsistencyLevel](./Collections-ConsistencyLevel)。
-
-- `rls_principal: Option<String>`
-
-    用于强制执行行级安全的主体名称。对于针对启用了 RLS 的 Collection 的请求，除非设置了 `skip_rls`，否则为必填。
-
-- `skip_rls: bool`
-
-    请求是否显式绕过行级安全。该值默认为 `false`。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `database_name: Option<String>`
 
     目标 Database 的名称；为空时使用默认 Database。
@@ -107,8 +69,6 @@ let request = GetRequest::builder()
 - `skip_rls: bool`
 
     请求是否显式绕过行级安全。该值默认为 `false`。
-
-</NextChannel>
 
 **返回类型：**
 

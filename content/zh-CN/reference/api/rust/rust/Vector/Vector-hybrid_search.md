@@ -44,84 +44,6 @@ let request = HybridSearchRequest::builder()
 
 **请求字段：**
 
-<NextChannel action="exclude">
-
-- `database_name: Option<String>`
-
-    目标 Database 的名称；为空时使用默认 Database。
-
-- `collection_name: String`
-
-    要搜索的 Collection 名称。必需。
-
-- `partition_names: Vec<String>`
-
-    用于限制搜索范围的 Partition 名称。
-
-- `sub_requests: Vec<SubSearchRequest>`
-
-    子向量搜索，每个子搜索都有各自的向量字段、查询向量、过滤条件和度量。至少需要一个子搜索。
-
-- `rerank: Option<Function>`
-
-    应用于合并结果的重排序策略。使用 `RRFRerank::new()` 或 `WeightedRerank::new()`。请参见 [RRFRerank](./Function-RRFRerank)、[WeightedRerank](./Function-WeightedRerank) 和 [Function](./Function-Function)。
-
-- `limit: i64`
-
-    重排序后返回的最终命中数。该值默认为 `10`。
-
-- `offset: i64`
-
-    要跳过的前导命中数。该值默认为 `0`。
-
-- `round_decimal: i64`
-
-    返回分数的小数位数；`-1` 表示禁用舍入。该值默认为 `-1`。
-
-- `ignore_growing: bool`
-
-    搜索期间是否忽略正在增长的 Segment。该值默认为 `false`。
-
-- `extra_params: HashMap<String, String>`
-
-    其他重排序参数。
-
-- `group_by_field: String`
-
-    用于对合并结果分组的标量字段。
-
-- `group_size: i64`
-
-    每组返回的结果数。该值默认为 `1`。
-
-- `strict_group_size: bool`
-
-    每个组是否必须正好返回 `group_size` 个结果。该值默认为 `false`。
-
-- `output_fields: Vec<String>`
-
-    为每个命中返回的标量字段名称。
-
-- `consistency_level: Option<ConsistencyLevel>`
-
-    搜索的一致性保证；未设置时使用 Collection 的默认值。请参见 [ConsistencyLevel](./Collections-ConsistencyLevel)。
-
-- `function_chains: Vec<FunctionChain>`
-
-    用于对合并结果进行后处理的函数链。此参数与 `rerank` 互斥。使用 `add_function_chain()` 添加一个函数链。请参见 [FunctionChain](./Vector-FunctionChain)。
-
-- `rls_principal: Option<String>`
-
-    用于对每个子搜索强制执行行级安全的主体名称。除非设置了 `skip_rls`，否则对启用了 RLS 的 Collection 发起请求时必须提供此参数。
-
-- `skip_rls: bool`
-
-    请求是否显式绕过每个子搜索的行级安全。该值默认为 `false`。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `database_name: Option<String>`
 
     目标 Database 的名称；为空时使用默认 Database。
@@ -194,59 +116,11 @@ let request = HybridSearchRequest::builder()
 
     请求是否显式绕过每个子搜索的行级安全。该值默认为 `false`。
 
-</NextChannel>
-
 ### SubSearchRequest\{#subsearchrequest}
 
 `sub_requests` 中的每一项描述针对单个向量字段的一次向量搜索。使用 `SubSearchRequest::builder()` 构建它，并将该列表传递给 `HybridSearchRequest::builder().sub_requests(...)`。
 
 **请求字段：**
-
-<NextChannel action="exclude">
-
-- `vector_field: String`
-
-    要搜索的向量字段名称。必需。
-
-- `vectors: SearchVectors`
-
-    查询向量，封装在与字段数据类型匹配的 `SearchVectors` 枚举中（例如 `SearchVectors::Float`、`SearchVectors::Sparse`）。必需。请参见 [SearchVectors](./Vector-SearchVectors)。
-
-- `filter: String`
-
-    搜索前应用于 Entity 的标量过滤表达式。
-
-- `filter_templates: HashMap<String, FilterTemplateValue>`
-
-    过滤表达式引用的占位符值。使用 `add_filter_template()` 添加一个占位符。请参见 [FilterTemplateValue](./Vector-FilterTemplateValue)。
-
-- `limit: i64`
-
-    此子搜索返回的最大命中数。该值默认为 `10`。
-
-- `metric_type: Option<MetricType>`
-
-    用于度量向量相似度的度量类型；未设置时回退到索引的度量类型。请参见 [MetricType](./Management-MetricType)。
-
-- `extra_params: HashMap<String, String>`
-
-    特定于索引的搜索参数，例如 IVF 索引的 `nprobe`。
-
-- `radius: Option<f64>`
-
-    与 `range_filter` 一起用于范围搜索的相似度半径；匹配距离在该范围内的结果。
-
-- `range_filter: Option<f64>`
-
-    用于范围搜索的相似度下限/upper 上限，与 `radius` 一起使用。
-
-- `timezone: String`
-
-    在 Timestamptz 字段上进行过滤时应用的时区。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - `vector_field: String`
 
@@ -287,8 +161,6 @@ let request = HybridSearchRequest::builder()
 - `timezone: String`
 
     在 Timestamptz 字段上进行过滤时应用的时区。
-
-</NextChannel>
 
 **返回类型：**
 
