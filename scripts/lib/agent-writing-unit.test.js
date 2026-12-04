@@ -161,6 +161,23 @@ test('collect fails closed on a stray output file and on a mutated input', async
     }
 })
 
+test('collect fails closed on a dangling symlink instead of calling it a declined proposal', async() => {
+    const root = scratch()
+    const unit = unitFor(root, {
+        runThread: async({workingDirectory}) => {
+            fs.symlinkSync(path.join(root, 'missing-target.md'), path.join(workingDirectory, 'draft.md'))
+            return {text: 'DONE'}
+        },
+    })
+    try {
+        await unit.run()
+        assert.throws(() => unit.collect(), /AGENT_SANDBOX_OUTPUT_ENTRY_INVALID/)
+    } finally {
+        unit.cleanup()
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
 test('repair is bounded, sanitizes sandbox paths, and stops at the limit', async() => {
     const root = scratch()
     const runner = fakeRunner(root, ({turn}) => (turn === 1 ? '# Draft\n' : '# Repaired\n'))

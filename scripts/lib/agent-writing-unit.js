@@ -232,10 +232,19 @@ function prepareWritingUnit({
       return runThread({ prompt: turnPrompt, workingDirectory: outDir, unit: { unitId, ...unit } })
     },
     /** Collect exactly `out/draft.md`. An absent file is a declined proposal,
-     * not an error; anything else that is not the declared draft throws. */
+     * not an error; anything else that is not the declared draft throws. A
+     * dangling symlink still exists as an entry, so it reaches the collector and
+     * fails closed instead of being mistaken for a declined proposal. */
     collect() {
       const draftPath = path.join(outDir, 'draft.md')
-      if (!fs.existsSync(draftPath)) return { absent: true }
+      let present = true
+      try {
+        fs.lstatSync(draftPath)
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error
+        present = false
+      }
+      if (!present) return { absent: true }
       const collected = collectSandboxOutputs({ sandboxRoot, manifest })
       return { text: collected.draft, files: collected.files }
     },
