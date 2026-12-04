@@ -45,6 +45,9 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // The manual update/promote lane pushes one candidate branch per dispatch with a
   // PAT and opens a master PR; it never pushes master or dev.
   ['shared-docs-manual-update.yml', new Set(['lane'])],
+  // The cloud-pages refresh lane pushes one refresh branch per candidate with a PAT
+  // and opens a master PR; it never pushes master or dev.
+  ['shared-docs-cloud-pages-refresh.yml', new Set(['lane'])],
   ['sync-master-tooling-to-dev.yml', new Set(['sync'])],
 ]))
 const publishingWorkflows = new Set([
