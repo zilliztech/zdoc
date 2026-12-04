@@ -826,3 +826,39 @@ it('authenticates the complete per-commit source inventory from raw hashed trees
   expect(entries).toEqual([{path: 'site/en/fragments/nested/item.md', oid: r.git('rev-parse', tip + ':site/en/fragments/nested/item.md'), mode: '100644'}])
   await expect(store.inventory(tip, 'site/absent')).resolves.toEqual([])
 })
+
+it('resolves multi-level inventories via BFS tree prefetch and verifies in-memory ancestry across branches and merges', async () => {
+  const r = await repository()
+  const base = await r.change('site/en/a/b/c/leaf1.md', 'v1')
+  await r.change('site/en/a/d/leaf2.md', 'v2')
+  const mainTip = await r.change('site/en/x/y/z/leaf3.md', 'v3')
+  r.git('checkout', '-qb', 'side', base)
+  const sideTip = await r.change('site/en/side/only.md', 'side')
+  r.git('checkout', '-q', 'main')
+  r.git('merge', '--no-ff', '-qm', 'merge side', sideTip)
+  const merged = r.git('rev-parse', 'HEAD')
+
+  const store = await BatchGitStore.open(r.root, batchBudget())
+  const history = await store.history(merged)
+  expect(history.has(base)).toBe(true)
+  expect(history.has(sideTip)).toBe(true)
+  expect(history.has('0'.repeat(40))).toBe(false)
+  expect(history.isAncestor(base, base)).toBe(true)
+  expect(history.isAncestor(base, merged)).toBe(true)
+  expect(history.isAncestor(sideTip, merged)).toBe(true)
+  expect(history.isAncestor(sideTip, mainTip)).toBe(false)
+  expect(history.isAncestor(mainTip, sideTip)).toBe(false)
+  expect(history.isAncestor(merged, base)).toBe(false)
+  expect(history.isAncestor('0'.repeat(40), merged)).toBe(false)
+
+  const entries = await store.inventory(merged, 'site/en')
+  expect(entries.map(e => e.path)).toEqual([
+    'site/en/a/b/c/leaf1.md',
+    'site/en/a/d/leaf2.md',
+    'site/en/side/only.md',
+    'site/en/x/y/z/leaf3.md',
+  ])
+  for (const entry of entries) {
+    expect(entry.oid).toBe(r.git('rev-parse', `${merged}:${entry.path}`))
+  }
+})
