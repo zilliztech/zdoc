@@ -17,7 +17,7 @@ const test = require('node:test')
 const assert = require('node:assert')
 const { execFileSync, spawnSync } = require('node:child_process')
 const { mkdtemp, mkdir, readFile, rm, writeFile } = require('node:fs/promises')
-const { existsSync, readdirSync, writeFileSync } = require('node:fs')
+const { chmodSync, existsSync, readFileSync, readdirSync, symlinkSync, writeFileSync } = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 
@@ -510,6 +510,58 @@ test('the collector accepts only draft.md: a stray output file fails the unit cl
         assert.match(report.units[0].reason, /AGENT_SANDBOX_OUTPUT_INVENTORY/)
         const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-proposals.json'), 'utf8'))
         assert.deepEqual(document.items, [])
+    } finally { await cleanup() }
+})
+
+test('a symlinked draft, a mutated input or a rewritten manifest fails the unit closed', async() => {
+    const { root, cleanup } = await temp('cloud-propose-tamper-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        const page = 'Collections/createCollection.md'
+
+        const outside = path.join(root, 'outside.md')
+        writeFileSync(outside, GOOD_DRAFT)
+        const symlinkRun = await run(fixture, {
+            retries: 1,
+            runThread: fakeThread((unit, turn, { workingDirectory }) => {
+                symlinkSync(outside, path.join(workingDirectory, 'draft.md'))
+                return undefined
+            }),
+        })
+        assert.match(JSON.parse(await readFile(symlinkRun.reportPath, 'utf8')).units[0].reason, /AGENT_SANDBOX_OUTPUT_ENTRY_INVALID/)
+
+        const inputRun = await run(fixture, {
+            retries: 1,
+            runThread: fakeThread((unit, turn, { workingDirectory }) => {
+                const input = path.join(path.dirname(workingDirectory), 'in', 'fragment.md')
+                chmodSync(path.dirname(input), 0o755)
+                chmodSync(input, 0o644)
+                writeFileSync(input, 'tampered\n')
+                return GOOD_DRAFT
+            }),
+        })
+        assert.match(JSON.parse(await readFile(inputRun.reportPath, 'utf8')).units[0].reason, /AGENT_SANDBOX_INPUT_MUTATED/)
+
+        const manifestRun = await run(fixture, {
+            retries: 1,
+            runThread: fakeThread((unit, turn, { workingDirectory }) => {
+                const manifestPath = path.join(path.dirname(workingDirectory), 'agent-manifest.json')
+                chmodSync(manifestPath, 0o644)
+                const parsed = JSON.parse(readFileSync(manifestPath, 'utf8'))
+                parsed.outputs = { draft: 'out/other.md' }
+                writeFileSync(manifestPath, `${JSON.stringify(parsed, null, 2)}\n`)
+                return GOOD_DRAFT
+            }),
+        })
+        const manifestReport = JSON.parse(await readFile(manifestRun.reportPath, 'utf8'))
+        assert.match(manifestReport.units[0].reason, /AGENT_SANDBOX_MANIFEST_MUTATED|AGENT_SANDBOX_OUTPUT_INVENTORY/)
+        assert.equal(manifestReport.summary.degraded, true)
+        // None of the tampered runs produced a proposal.
+        for (const result of [symlinkRun, inputRun, manifestRun]) {
+            const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-proposals.json'), 'utf8'))
+            assert.deepEqual(document.items, [], JSON.stringify(result.summary))
+        }
     } finally { await cleanup() }
 })
 

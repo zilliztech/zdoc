@@ -20,7 +20,7 @@ const assert = require('node:assert')
 const crypto = require('node:crypto')
 const { execFileSync, spawnSync } = require('node:child_process')
 const { mkdtemp, mkdir, readFile, readdir, rm, writeFile } = require('node:fs/promises')
-const { existsSync, mkdirSync, readdirSync, writeFileSync, symlinkSync, rmSync } = require('node:fs')
+const { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, symlinkSync, rmSync } = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 
@@ -1013,6 +1013,43 @@ test('a symlinked draft in out/ fails the page closed', SLOW, async() => {
         const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
         assert.match(report.pages.find(page => page.page === TS.page).rejected_reason, /AGENT_SANDBOX_OUTPUT_ENTRY_INVALID/)
         assert.equal(report.summary.actionable, 1)
+    } finally { await cleanup() }
+})
+
+test('a mutated input or manifest inside the unit fails the page closed', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-tamper-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+
+        const mutatedInput = fakeThread((unit, turn, { workingDirectory }) => {
+            if (unit.page !== TS.page) return draftedBody(TS)
+            const input = path.join(path.dirname(workingDirectory), 'in', 'current.md')
+            chmodSync(path.dirname(input), 0o755)
+            chmodSync(input, 0o644)
+            writeFileSync(input, '# Tampered\n')
+            return draftedBody(TS)
+        })
+        const inputRun = await run(fixture, { runThread: mutatedInput, retries: 1 })
+        assert.equal(mutatedInput.turns.filter(turn => turn.unit.page === TS.page).length, 1)
+        const inputReport = JSON.parse(await readFile(inputRun.reportPath, 'utf8'))
+        assert.match(inputReport.pages.find(page => page.page === TS.page).rejected_reason, /AGENT_SANDBOX_INPUT_MUTATED/)
+        assert.equal(inputReport.summary.actionable, 1)
+
+        // A rewritten manifest that declares a different output is a mutation, not a request.
+        const mutatedManifest = fakeThread((unit, turn, { workingDirectory }) => {
+            if (unit.page !== TS.page) return draftedBody(TS)
+            const manifestPath = path.join(path.dirname(workingDirectory), 'agent-manifest.json')
+            chmodSync(manifestPath, 0o644)
+            const parsed = JSON.parse(readFileSync(manifestPath, 'utf8'))
+            parsed.outputs = { draft: 'out/other.md' }
+            writeFileSync(manifestPath, `${JSON.stringify(parsed, null, 2)}\n`)
+            return draftedBody(TS)
+        })
+        const manifestRun = await run(fixture, { runThread: mutatedManifest, retries: 1 })
+        const manifestReport = JSON.parse(await readFile(manifestRun.reportPath, 'utf8'))
+        assert.match(manifestReport.pages.find(page => page.page === TS.page).rejected_reason, /AGENT_SANDBOX_MANIFEST_MUTATED|AGENT_SANDBOX_OUTPUT_INVENTORY/)
+        assert.equal(manifestReport.summary.actionable, 1)
     } finally { await cleanup() }
 })
 
