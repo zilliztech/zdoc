@@ -1599,10 +1599,13 @@ function acceptItem(raw, {
         }
     }
 
+    // The marker is set before the contract runs, so the emitted item is exactly the item the
+    // real validator approved — including its `new_page` boolean.
+    if (!entry.registered) candidate.new_page = true
     const validationContext = {
         // The contract accepts any logical page; membership in this run's watcher list is
-        // enforced above, and D4 above that. The content-file context carries this page's own
-        // content file, which is what the contract's target_file rule checks against.
+        // enforced above. The content-file context carries this page's own content file, which
+        // is what the contract's target_file rule checks against.
         pages: new Set([...batchPages, candidate.page]),
         transformContentFiles: new Set([contentFile]),
         transformContentFilesByPage: new Map([[candidate.page, new Set([contentFile])]]),
@@ -1620,11 +1623,7 @@ function acceptItem(raw, {
     })
     if (evidenceFailure) return { rejected: `evidence: ${evidenceFailure}`, contract: { passed: false, errors: [evidenceFailure] } }
 
-    return {
-        item: entry.registered ? { ...candidate } : { ...candidate, new_page: true },
-        contract,
-        rejected: undefined,
-    }
+    return { item: { ...candidate }, contract, rejected: undefined }
 }
 
 /**
