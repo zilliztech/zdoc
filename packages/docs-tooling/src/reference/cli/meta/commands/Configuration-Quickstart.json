@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "category": "Configuration",
+  "group": "Quickstart",
+  "commands": [
+    {
+      "command": "zilliz quickstart",
+      "h1": "quickstart",
+      "dir": "Configuration/Configuration-Quickstart",
+      "baseName": "Quickstart-quickstart",
+      "slug": "/cli/cli/Quickstart-quickstart",
+      "sidebarLabel": "quickstart",
+      "title": "quickstart | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v1.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation walks first-time users through sign-in, organization selection, cluster context, and a short menu of common operations (list clusters, set context, list collections, view billing). When stdout is not a TTY or `--non-interactive` is set, only the cheatsheet is printed.",
+      "synopsis": "zilliz quickstart\n[--non-interactive]\n[--skip-login]",
+      "examples": "# Interactive guided onboarding\nzilliz quickstart\n\n# Print the cheatsheet only\nzilliz quickstart --non-interactive",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会引导首次使用的用户完成登录、组织选择、集群上下文设置，以及一个简短的常用操作菜单（列出集群、设置上下文、列出 Collection、查看计费）。当 stdout 不是 TTY，或设置了 `--non-interactive` 时，仅会打印速查表。",
+          "options": {
+            "--non-interactive": "    跳过所有提示，仅打印速查表。适用于 CI，或用于编写环境初始化步骤的脚本。",
+            "--skip-login": "    跳过身份验证初始化步骤。当凭证已配置时使用此选项（例如，通过 `zilliz login` 或环境提供的 API 密钥）。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation walks first-time users through sign-in, organization selection, クラスター context, and a short menu of common operations (list クラスター, set context, list コレクション, view billing). When stdout is not a TTY or `--non-interactive` is set, only the cheatsheet is printed.",
+          "options": {
+            "--non-interactive": "    すべてのプロンプトをスキップし、チートシートのみを表示します。CI や、環境のブートストラップ手順をスクリプト化する場合に便利です。",
+            "--skip-login": "    認証のブートストラップ手順をスキップします。認証情報がすでに設定されている場合（たとえば、`zilliz login` または環境から提供される API key によって設定済みの場合）に使用します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--non-interactive",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Skips all prompts and prints only the cheatsheet. Useful for CI or for scripting an environment-bootstrap step."
+        },
+        {
+          "kind": "option",
+          "flag": "--skip-login",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Skips the auth bootstrap step. Use when credentials are already configured (for example, via `zilliz login` or an environment-provided API key)."
+        }
+      ]
+    }
+  ]
+}

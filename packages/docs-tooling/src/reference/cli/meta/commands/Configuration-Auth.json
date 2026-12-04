@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0",
+  "category": "Configuration",
+  "group": "Auth",
+  "commands": [
+    {
+      "command": "zilliz login",
+      "h1": "login",
+      "dir": "Configuration/Configuration-Auth",
+      "baseName": "Auth-login",
+      "slug": "/cli/cli/Auth-login",
+      "sidebarLabel": "login",
+      "title": "login | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": "v1.4.x",
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation authenticates the CLI with Zilliz Cloud and saves the login state for later commands. Use browser login for interactive local use, API-key login for scripts or headless environments, and `--cn` with `--api-key` when logging in to the Zilliz Cloud China site.",
+      "synopsis": "zilliz login\n[--api-key <value>]\n[--no-browser]\n[--cn]",
+      "examples": "# Browser OAuth login\nzilliz login\n\n# Login with API key\nzilliz login --api-key sk-xxxxxxxxxxxx\n\n# Login to the Zilliz Cloud China site\nzilliz login --cn --api-key sk-xxxxxxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会使用 Zilliz Cloud 对 CLI 进行身份验证，并保存登录状态以供后续命令使用。对于本地交互式使用，请使用浏览器登录；对于脚本或无头环境，请使用 API 密钥登录；登录 Zilliz Cloud 中国站点时，请将 `--cn` 与 `--api-key` 结合使用。",
+          "title": "登录 | Cloud",
+          "sidebarLabel": "登录",
+          "h1": "登录",
+          "description": "使用 Zilliz Cloud 对 CLI 进行身份验证，并保存登录状态以供后续命令使用。对于本地交互式使用，请使用浏览器登录；对于脚本或无头环境，请使用 API 密钥登录。",
+          "options": {
+            "--api-key": "    使用 API 密钥而不是浏览器 OAuth 进行身份验证。如果提供该选项但未指定值，则会进行交互式提示。",
+            "--no-browser": "    使用设备代码流程，而不打开浏览器。",
+            "--cn": "    向 Zilliz Cloud 中国站点进行身份验证。中国站点使用 API 密钥登录，因此请将 `--cn` 与 `--api-key` 结合使用。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は CLI を Zilliz Cloud で認証し、後続のコマンドのためにログイン状態を保存します。対話的なローカル利用にはブラウザログインを、スクリプトまたはヘッドレス環境には API-key ログインを使用し、Zilliz Cloud China サイトにログインする際は `--cn` と `--api-key` を併用してください。",
+          "description": "CLI を Zilliz Cloud で認証し、後続のコマンドのためにログイン状態を保存します。対話的なローカル利用にはブラウザログインを、スクリプトまたはヘッドレス環境には API-key ログインを使用します。",
+          "options": {
+            "--api-key": "    ブラウザ OAuth の代わりに API key で認証します。値を指定せずに指定した場合は、対話的に入力を求めます。",
+            "--no-browser": "    ブラウザを開かずに device-code フローを使用します。",
+            "--cn": "    Zilliz Cloud China サイトに対して認証します。China サイトでは API-key ログインを使用するため、`--cn` と `--api-key` を併用してください。"
+          }
+        }
+      },
+      "description": "Authenticates the CLI with Zilliz Cloud and saves the login state for later commands. Use browser login for interactive local use and API-key login for scripts or headless environments.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Authenticates with an API key instead of browser OAuth. If provided without a value, prompts interactively."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-browser",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Uses the device-code flow without opening a browser."
+        },
+        {
+          "kind": "option",
+          "flag": "--cn",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Authenticates to the Zilliz Cloud China site. The China site uses API-key login, so combine `--cn` with `--api-key`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz logout",
+      "h1": "logout",
+      "dir": "Configuration/Configuration-Auth",
+      "baseName": "Auth-logout",
+      "slug": "/cli/cli/Auth-logout",
+      "sidebarLabel": "logout",
+      "title": "logout | Go",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation logs you out of Zilliz Cloud and clears stored credentials.",
+      "synopsis": "zilliz logout",
+      "examples": "zilliz logout",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会将您退出 Zilliz Cloud，并清除已存储的凭据。"
+        },
+        "ja-JP": {
+          "summary": "この操作は Zilliz Cloud からログアウトし、保存されている認証情報をクリアします。"
+        }
+      }
+    },
+    {
+      "command": "zilliz auth status",
+      "h1": "status",
+      "dir": "Configuration/Configuration-Auth",
+      "baseName": "Auth-status",
+      "slug": "/cli/cli/Auth-status",
+      "sidebarLabel": "status",
+      "title": "status | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation shows the current authentication status.\n\n<strong>Note:</strong> `zilliz auth status` is a deprecated alias kept for backwards compatibility. Use `zilliz whoami` (alias `zilliz info`) in new scripts.",
+      "synopsis": "zilliz auth status",
+      "examples": "zilliz auth status",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作显示当前身份验证状态。\n\n<strong>注意：</strong> `zilliz auth status` 是出于向后兼容性而保留的已弃用别名。在新脚本中，请使用 `zilliz whoami`（别名 `zilliz info`）。"
+        },
+        "ja-JP": {
+          "summary": "この操作は現在の認証ステータスを表示します。\n\n<strong>Note:</strong> `zilliz auth status` is a deprecated alias kept for backwards compatibility. Use `zilliz whoami` (alias `zilliz info`) in new scripts."
+        }
+      }
+    },
+    {
+      "command": "zilliz auth switch",
+      "h1": "switch",
+      "dir": "Configuration/Configuration-Auth",
+      "baseName": "Auth-switch",
+      "slug": "/cli/cli/Auth-switch",
+      "sidebarLabel": "switch",
+      "title": "switch | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation switches to a different organization.\n\n<strong>Note:</strong> `zilliz auth switch` is a deprecated alias kept for backwards compatibility. Use the top-level `zilliz switch` command in new scripts.",
+      "synopsis": "zilliz auth switch <ORG_ID>",
+      "examples": "zilliz auth switch",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会切换到其他组织。\n\n<strong>注意：</strong> `zilliz auth switch` 是为向后兼容而保留的已弃用别名。在新脚本中，请使用顶层 `zilliz switch` 命令。",
+          "options": {
+            "ORG_ID": "    表示此操作后在 `zilliz status` 结果中显示的组织 ID。如果未指定此项，将显示可选项。\n\n    如果未指定此选项，将显示交互式选择列表供您选择。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は別の organization に切り替えます。\n\n<strong>Note:</strong> `zilliz auth switch` is a deprecated alias kept for backwards compatibility. Use the top-level `zilliz switch` command in new scripts.",
+          "options": {
+            "ORG_ID": "    この操作の後に `zilliz status` の結果に表示される organization の ID を示します。これが指定されていない場合は、選択肢が表示されます。\n\n    このオプションを指定しない場合は、対話形式の選択リストが表示され、その中から選択できます。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "ORG_ID",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the organization displayed in the `zilliz status` result after this operation. A choice will be displayed if this is not specified.\n\n    If this option is left unspecified, an interactive selection list is displayed for you to choose from."
+        }
+      ]
+    },
+    {
+      "command": "zilliz whoami",
+      "h1": "whoami",
+      "dir": "Configuration/Configuration-Auth",
+      "baseName": "Auth-whoami",
+      "slug": "/cli/cli/Auth-whoami",
+      "sidebarLabel": "whoami",
+      "title": "whoami | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v1.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation shows the currently signed-in identity, the resolved control-plane endpoint, and the list of organizations available to switch into. Alias: `zilliz info`.",
+      "synopsis": "zilliz whoami",
+      "examples": "zilliz whoami",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会显示当前已登录的身份、解析后的控制平面 Endpoint，以及可切换到的组织列表。别名：`zilliz info`。"
+        },
+        "ja-JP": {
+          "summary": "この操作は、現在サインインしている ID、解決されたコントロールプレーンエンドポイント、および切り替え可能な組織の一覧を表示します。エイリアス: `zilliz info`。"
+        }
+      }
+    }
+  ]
+}

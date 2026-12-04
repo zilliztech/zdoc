@@ -1,0 +1,396 @@
+{
+  "schemaVersion": "1.0",
+  "category": "CloudManagement",
+  "group": "Volume",
+  "commands": [
+    {
+      "command": "zilliz volume create",
+      "h1": "create",
+      "dir": "CloudManagement/CloudManagement-Volume",
+      "baseName": "Volume-create",
+      "slug": "/cli/cli/Volume-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a new volume.",
+      "synopsis": "zilliz volume create\n--project-id <value>\n--region <value>\n--name <value>\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz volume create --project-id proj-xxxx \\\n--region aws-us-west-2 \\\n--name my-volume",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于创建新 volume。",
+          "description": "volume 是一种对象存储，用于保存结构化数据或非结构化数据文件 Collection。它提供了一个统一的位置，用于访问、存储、治理和组织这些数据资产。来自本地文件系统或云对象存储的结构化和非结构化数据会先上传到 Zilliz Cloud 中的 volume。之后，您可以将结构化数据直接导入或迁移到 Collection 中，或运行 ETL 管道，将非结构化数据转换为嵌入，然后再将这些嵌入加载到 Collection 中。\n\n运行此命令时如果不带任何选项，将触发一组交互式提示，帮助您设置该命令。",
+          "options": {
+            "--project-id": "    表示项目 ID。\n\n    如果使用 `zilliz context set` 配置了项目，则在未配置此选项时会自动应用。",
+            "--region": "    表示云区域。例如，`aws-us-west-2`。\n\n    可能的值：\n\n    - `aws-us-east-1`\n\n    - `aws-us-east-2`\n\n    - `aws-us-west-2`\n\n    - `aws-ca-central-1`\n\n    - `aws-eu-central-1`\n\n    - `aws-eu-west-1`\n\n    - `aws-ap-northeast-1`\n\n    - `aws-ap-southeast-1`\n\n    - `aws-ap-southeast-2`\n\n    - `gcp-us-west1`\n\n    - `gcp-us-east4`\n\n    - `gcp-us-central1`\n\n    - `gcp-asia-southeast1`\n\n    - `az-eastus`\n\n    - `az-eastus2`\n\n    - `az-centralus`\n\n    - `az-germanywestcentral`\n\n    - `az-northeurope`\n\n    - `az-centralindia`",
+            "--name": "    表示 volume 名称。\n\n    该值是一个以字母开头、长度最多为 **255** 个字符的字母数字字符串。",
+            "--output": "    表示输出格式。可能的值：\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は新しい volume を作成します。",
+          "description": "A volume is an object store that holds either structured data or コレクション of unstructured data files. It provides a unified place to access, store, govern, and organize these data assets. Structured and unstructured data from local file systems or cloud object storage are first uploaded into a volume in Zilliz Cloud. From there, you can import or migrate structured data directly into コレクション, or run ETL pipelines to transform unstructured data into embeddings and then load those embeddings into コレクション.\n\nオプションを指定せずにこのコマンドを実行すると、コマンドを設定するための一連の対話型プロンプトが開始されます。",
+          "options": {
+            "--project-id": "    project ID を示します。\n\n    `zilliz context set` を使用して project が設定されている場合、このオプションが未設定であれば自動的に適用されます。",
+            "--region": "    クラウドリージョンを示します。たとえば、`aws-us-west-2` です。\n\n    指定可能な値:\n\n    - `aws-us-east-1`\n\n    - `aws-us-east-2`\n\n    - `aws-us-west-2`\n\n    - `aws-ca-central-1`\n\n    - `aws-eu-central-1`\n\n    - `aws-eu-west-1`\n\n    - `aws-ap-northeast-1`\n\n    - `aws-ap-southeast-1`\n\n    - `aws-ap-southeast-2`\n\n    - `gcp-us-west1`\n\n    - `gcp-us-east4`\n\n    - `gcp-us-central1`\n\n    - `gcp-asia-southeast1`\n\n    - `az-eastus`\n\n    - `az-eastus2`\n\n    - `az-centralus`\n\n    - `az-germanywestcentral`\n\n    - `az-northeurope`\n\n    - `az-centralindia`",
+            "--name": "    volume 名を示します。 \n\n    値は英字で始まる、最大 **255** 文字の英数字文字列です。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "description": "A volume is an object store that holds either structured data or collections of unstructured data files. It provides a unified place to access, store, govern, and organize these data assets. Structured and unstructured data from local file systems or cloud object storage are first uploaded into a volume in Zilliz Cloud. From there, you can import or migrate structured data directly into collections, or run ETL pipelines to transform unstructured data into embeddings and then load those embeddings into collections.\n\nRunning this command without any options triggers a set of interactive prompots for you to set up the command.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a project ID.\n\n    If a project is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--region",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a cloud region. For example, `aws-us-west-2`.\n\n    Possible values:\n\n    - `aws-us-east-1`\n\n    - `aws-us-east-2`\n\n    - `aws-us-west-2`\n\n    - `aws-ca-central-1`\n\n    - `aws-eu-central-1`\n\n    - `aws-eu-west-1`\n\n    - `aws-ap-northeast-1`\n\n    - `aws-ap-southeast-1`\n\n    - `aws-ap-southeast-2`\n\n    - `gcp-us-west1`\n\n    - `gcp-us-east4`\n\n    - `gcp-us-central1`\n\n    - `gcp-asia-southeast1`\n\n    - `az-eastus`\n\n    - `az-eastus2`\n\n    - `az-centralus`\n\n    - `az-germanywestcentral`\n\n    - `az-northeurope`\n\n    - `az-centralindia`"
+        },
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a volume name. \n\n    The value is an alphanumeric string of up to **255** characters that starts with a letter."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz volume delete",
+      "h1": "delete",
+      "dir": "CloudManagement/CloudManagement-Volume",
+      "baseName": "Volume-delete",
+      "slug": "/cli/cli/Volume-delete",
+      "sidebarLabel": "delete",
+      "title": "delete | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation deletes a volume.",
+      "synopsis": "zilliz volume delete\n--name <value>\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz volume delete --name my-volume",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除一个卷。",
+          "options": {
+            "--name": "    指定要删除的卷名称。",
+            "--output": "    指定输出格式。可能的值包括：\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    指定用于过滤输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は volume を削除します。",
+          "options": {
+            "--name": "    削除する volume の名前を指定します。",
+            "--output": "    出力形式を指定します。使用可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    output が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the name of the volume to delete."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz volume list",
+      "h1": "list",
+      "dir": "CloudManagement/CloudManagement-Volume",
+      "baseName": "Volume-list",
+      "slug": "/cli/cli/Volume-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists all volumes in a project.",
+      "synopsis": "zilliz volume list\n--project-id <value>\n[--page-size <value>]\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz volume list --project-id proj-xxxxxxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出项目中的所有卷。",
+          "options": {
+            "--project-id": "    表示项目 ID。\n\n    如果使用 `zilliz context set` 配置了项目，则在未配置此选项时会自动应用该项目。",
+            "--page-size": "    表示每页的条目数。默认值为 **10**。",
+            "--page": "    表示当前页码。默认值为 **1**。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、プロジェクト内のすべての volume を一覧表示します。",
+          "options": {
+            "--project-id": "    プロジェクト ID を示します。\n\n    `zilliz context set` を使用してプロジェクトが設定されている場合、このオプションが未設定でも自動的に適用されます。",
+            "--page-size": "    1 ページあたりの項目数を示します。デフォルト値は **10** です。",
+            "--page": "    現在のページ番号を示します。デフォルト値は **1** です。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a project ID.\n\n    If a project is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--page-size",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of items per page. The value defaults to **10**."
+        },
+        {
+          "kind": "option",
+          "flag": "--page",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the current page number. The value defaults to **1**."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz volume apply",
+      "h1": "apply",
+      "dir": "CloudManagement/CloudManagement-Volume",
+      "baseName": "Volume-apply",
+      "slug": "/cli/cli/Volume-apply",
+      "sidebarLabel": "apply",
+      "title": "apply | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation applys (attach) a volume to a project.",
+      "synopsis": "zilliz volume apply [OPTIONS]",
+      "examples": "zilliz volume apply --name my-volume --project-id proj-xxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会将卷附加到项目。",
+          "options": {
+            "--name": "    卷名称。",
+            "--project-id": "    要将该卷附加到的项目 ID。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はボリュームをプロジェクトに適用（アタッチ）します。",
+          "options": {
+            "--name": "    ボリューム名。",
+            "--project-id": "    ボリュームをアタッチするプロジェクト ID。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Volume name."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Project ID to attach the volume to."
+        }
+      ]
+    },
+    {
+      "command": "zilliz volume describe",
+      "h1": "describe",
+      "dir": "CloudManagement/CloudManagement-Volume",
+      "baseName": "Volume-describe",
+      "slug": "/cli/cli/Volume-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets details of a volume.",
+      "synopsis": "zilliz volume describe [OPTIONS]",
+      "examples": "zilliz volume describe --name my-volume",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作可获取卷的详细信息。",
+          "options": {
+            "--name": "    **[必填]**\n\n    卷名称。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はボリュームの詳細を取得します。",
+          "options": {
+            "--name": "    ボリューム名。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Volume name."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,634 @@
+{
+  "schemaVersion": "1.0",
+  "category": "DataOperations",
+  "group": "User",
+  "commands": [
+    {
+      "command": "zilliz user create",
+      "h1": "create",
+      "dir": "DataOperations/DataOperations-User",
+      "baseName": "User-create",
+      "slug": "/cli/cli/User-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a new database user.",
+      "synopsis": "zilliz user create\n--user <value>\n--password <value>\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz user create --user my_user --password my_password",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会创建新的 Database 用户。",
+          "description": "在 Zilliz Cloud 中，您可以创建集群用户并为其分配集群角色来定义权限，从而实现数据安全。\n\n创建集群时，系统会自动创建一个名为 `db_admin` 的默认用户。该用户无法被删除。除该默认用户外，您还可以创建更多集群用户，以实现细粒度的访问控制。\n\n要管理集群用户，您必须是 **Organization Owner** 或 **Project Admin**，或者拥有具有 **Cluster_Admin** 权限的角色。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令仅适用于 Dedicated 集群。您可以运行 `zilliz context set` 在集群之间切换。\n\n</Admonition>",
+          "options": {
+            "--user": "    指示用户名。\n\n    该值应为不超过 **32** 个字符的字符串，并以**下划线（_）或字母**开头。",
+            "--password": "    指示密码。\n\n    密码应为至少包含 **8** 个字符的字符串，并且包含以下选项中的 **2** 种类型：\n\n    - 大写字母（A-Z）\n\n    - 小写字母（a-z）\n\n    - 数字（0-9）\n\n    - 特殊字符（`!`、`@`、`#` 等）",
+            "--output": "    指示输出格式。可选值如下：\n\n    - `json`\n\n    - `table`\n\n    - `text`\n\n    - `yaml`\n\n    - `csv`",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は新しいデータベースユーザーを作成します。",
+          "description": "Zilliz Cloud では、クラスター ユーザーを作成し、それらにクラスター ロールを割り当てて権限を定義することで、データセキュリティを実現できます。\n\nクラスターの作成時には、`db_admin` という名前のデフォルトユーザーが自動的に作成されます。このユーザーは削除できません。このデフォルトユーザーに加えて、よりきめ細かなアクセス制御のために、さらにクラスター ユーザーを作成できます。\n\nクラスター ユーザーを管理するには、**Organization Owner** または **Project Admin** であるか、**Cluster_Admin** 権限を持つロールが必要です。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこのコマンドは Dedicated クラスターでのみ使用できます。`zilliz context set` を実行してクラスター間を切り替えることができます。\n\n</Admonition>",
+          "options": {
+            "--user": "    ユーザー名を指定します。\n\n    値は **32** 文字以内の文字列で、**アンダースコア (_) または英字で始まる**必要があります。",
+            "--password": "    パスワードを指定します。 \n\n    パスワードは少なくとも **8** 文字の文字列で、次の種類のうち **2** 種類を含む必要があります。\n\n    - 大文字 (A-Z)\n\n    - 小文字 (a-z)\n\n    - 数字 (0-9)\n\n    - 特殊文字 (`!`, `@`, `#` など)",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "description": "In Zilliz Cloud, you can create cluster users and assign them cluster roles to define the privileges, achieving data security.\n\nUpon creating a cluster, a default user named `db_admin` is automatically created. This user cannot be dropped. In addition to this default user, you can create more cluster users for fine-grained access control.\n\nTo manage cluster users, you must be an **Organization Owner** or a **Project Admin** or have a role with **Cluster_Admin** privileges.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated clusters only. You can run `zilliz context set` to switch among clusters.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--user",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the username.\n\n    The value should be a string no more than **32** characters and starting **with an underscore (_) or a letter**."
+        },
+        {
+          "kind": "option",
+          "flag": "--password",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the password. \n\n    The password should be a string of at least **eight** characters that contains **two** types of the following options:\n\n    - Uppercase letters (A-Z)\n\n    - Lowercase letters (a-z)\n\n    - Digits (0-9)\n\n    - Special characters (`!`, `@`, `#`, etc.)"
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz user describe",
+      "h1": "describe",
+      "dir": "DataOperations/DataOperations-User",
+      "baseName": "User-describe",
+      "slug": "/cli/cli/User-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets details of a user.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated clusters only. You can run `zilliz context set` to switch among clusters.\n\n</Admonition>",
+      "synopsis": "zilliz user describe\n--user <value>\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz user describe --user my_user",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作获取用户的详细信息。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令仅适用于 Dedicated 集群。您可以运行 `zilliz context set` 在集群之间切换。\n\n</Admonition>",
+          "options": {
+            "--user": "    表示用户名。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はユーザーの詳細を取得します。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated クラスター only. You can run `zilliz context set` to switch among クラスター.\n\n</Admonition>",
+          "options": {
+            "--user": "    ユーザー名を示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--user",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the username."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz user drop",
+      "h1": "drop",
+      "dir": "DataOperations/DataOperations-User",
+      "baseName": "User-drop",
+      "slug": "/cli/cli/User-drop",
+      "sidebarLabel": "drop",
+      "title": "drop | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation drops a database user.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated clusters only. You can run `zilliz context set` to switch among clusters.\n\n</Admonition>",
+      "synopsis": "zilliz user drop\n--user <value>\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]\n[--yes]",
+      "examples": "zilliz user drop --user my_user",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除一个 Database 用户。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令仅适用于 Dedicated 集群。您可以运行 `zilliz context set` 在集群之间切换。\n\n</Admonition>",
+          "options": {
+            "--user": "    指示要删除的用户名。",
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--yes": "    指示是否跳过确认提示。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はデータベースユーザーを削除します。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこのコマンドは Dedicated クラスターでのみ使用できます。`zilliz context set` を実行してクラスターを切り替えることができます。\n\n</Admonition>",
+          "options": {
+            "--user": "    削除するユーザー名を指定します。",
+            "--output": "    出力形式を指定します。使用可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。",
+            "--yes": "    確認プロンプトをスキップするかどうかを指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--user",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the username to drop."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to skip the confirmation prompt."
+        }
+      ]
+    },
+    {
+      "command": "zilliz user grant-role",
+      "h1": "grant-role",
+      "dir": "DataOperations/DataOperations-User",
+      "baseName": "User-grantrole",
+      "slug": "/cli/cli/User-grantrole",
+      "sidebarLabel": "grant-role",
+      "title": "grant-role | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation grants a role to a user.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated clusters only. You can run `zilliz context set` to switch among clusters.\n\n</Admonition>",
+      "synopsis": "zilliz user grant-role\n--user <value>\n--role <value>\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz user grant-role --user my_user --role admin",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会为用户授予角色。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令仅适用于 Dedicated 集群。您可以运行 `zilliz context set` 在集群之间切换。\n\n</Admonition>",
+          "options": {
+            "--user": "    指示用户名。",
+            "--role": "    指示要授予的角色名称。",
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はユーザーにロールを付与します。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated クラスター only. You can run `zilliz context set` to switch among クラスター.\n\n</Admonition>",
+          "options": {
+            "--user": "    ユーザー名を示します。",
+            "--role": "    付与するロール名を示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--user",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the username."
+        },
+        {
+          "kind": "option",
+          "flag": "--role",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the role name to grant."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz user list",
+      "h1": "list",
+      "dir": "DataOperations/DataOperations-User",
+      "baseName": "User-list",
+      "slug": "/cli/cli/User-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists all database users.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated clusters only. You can run `zilliz context set` to switch among clusters.\n\n</Admonition>",
+      "synopsis": "zilliz user list\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz user list",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出所有 Database 用户。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令仅适用于 Dedicated 集群。您可以运行 `zilliz context set` 在集群之间切换。\n\n</Admonition>",
+          "options": {
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作では、すべてのデータベースユーザーを一覧表示します。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこのコマンドは Dedicated クラスターでのみ使用できます。`zilliz context set` を実行してクラスターを切り替えることができます。\n\n</Admonition>",
+          "options": {
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz user revoke-role",
+      "h1": "revoke-role",
+      "dir": "DataOperations/DataOperations-User",
+      "baseName": "User-revokerole",
+      "slug": "/cli/cli/User-revokerole",
+      "sidebarLabel": "revoke-role",
+      "title": "revoke-role | Cloud",
+      "order": 6,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation revokes a role from a user.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated clusters only. You can run `zilliz context set` to switch among clusters.\n\n</Admonition>",
+      "synopsis": "zilliz user revoke-role\n--user <value>\n--role <value>\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz user revoke-role --user my_user --role admin",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会撤销用户的角色。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令仅适用于 Dedicated 集群。您可以运行 `zilliz context set` 在集群之间切换。\n\n</Admonition>",
+          "options": {
+            "--user": "    指示用户名。",
+            "--role": "    指示要撤销的角色名称。",
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はユーザーからロールを取り消します。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated クラスター only. You can run `zilliz context set` to switch among クラスター.\n\n</Admonition>",
+          "options": {
+            "--user": "    ユーザー名を指定します。",
+            "--role": "    取り消すロール名を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は次のとおりです。\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--user",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the username."
+        },
+        {
+          "kind": "option",
+          "flag": "--role",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the role name to revoke."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz user update-password",
+      "h1": "update-password",
+      "dir": "DataOperations/DataOperations-User",
+      "baseName": "User-updatepassword",
+      "slug": "/cli/cli/User-updatepassword",
+      "sidebarLabel": "update-password",
+      "title": "update-password | Cloud",
+      "order": 7,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation updates the user password.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated clusters only. You can run `zilliz context set` to switch among clusters.\n\n</Admonition>",
+      "synopsis": "zilliz user update-password\n--user <value>\n--password <value>\n--new-password <value>\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz user update-password --user my_user --password old_pass --new-password new_pass",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会更新用户密码。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令仅适用于 Dedicated 集群。您可以运行 `zilliz context set` 在集群之间切换。\n\n</Admonition>",
+          "options": {
+            "--user": "    指示用户名。",
+            "--password": "    指示当前密码。",
+            "--new-password": "    指示新密码。\n\n    密码应为至少包含 **8** 个字符的字符串，并且包含以下选项中的 **2** 种类型：\n\n    - 大写字母（A-Z）\n\n    - 小写字母（a-z）\n\n    - 数字（0-9）\n\n    - 特殊字符（`!`、`@`、`#` 等）",
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示在输出设置为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はユーザーパスワードを更新します。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこのコマンドは Dedicated クラスターでのみ使用できます。`zilliz context set` を実行してクラスターを切り替えることができます。\n\n</Admonition>",
+          "options": {
+            "--user": "    ユーザー名を示します。",
+            "--password": "    現在のパスワードを示します。",
+            "--new-password": "    新しいパスワードを示します。\n\n    パスワードは少なくとも **8** 文字の文字列で、次のオプションのうち **2** 種類を含んでいる必要があります。\n\n    - 大文字 (A-Z)\n\n    - 小文字 (a-z)\n\n    - 数字 (0-9)\n\n    - 特殊文字 (`!`, `@`, `#` など)",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--user",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the username."
+        },
+        {
+          "kind": "option",
+          "flag": "--password",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the current password."
+        },
+        {
+          "kind": "option",
+          "flag": "--new-password",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the new password.\n\n    The password should be a string of at least **eight** characters that contains **two** types of the following options:\n\n    - Uppercase letters (A-Z)\n\n    - Lowercase letters (a-z)\n\n    - Digits (0-9)\n\n    - Special characters (`!`, `@`, `#`, etc.)"
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    }
+  ]
+}

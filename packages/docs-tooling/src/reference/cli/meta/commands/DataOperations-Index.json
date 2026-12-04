@@ -1,0 +1,424 @@
+{
+  "schemaVersion": "1.0",
+  "category": "DataOperations",
+  "group": "Index",
+  "commands": [
+    {
+      "command": "zilliz index create",
+      "h1": "create",
+      "dir": "DataOperations/DataOperations-Index",
+      "baseName": "Index-create",
+      "slug": "/cli/cli/Index-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates an index on a collection field.",
+      "synopsis": "zilliz index create\n--collection <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]\n[--body <value>]",
+      "examples": "zilliz index create --collection my_col --body '{\"indexParams\": [{\"fieldName\": \"vector\", \"indexType\": \"AUTOINDEX\"}]}'",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会在 Collection 的字段上创建索引。",
+          "description": "为省去您调整索引设置的工作，Zilliz Cloud 使用名为 AUTOINDEX 的自适应索引类型来处理索引调优。通过调整[索引构建级别](/docs/tune-index-build-level)和[召回率](/docs/tune-recall-rate)，您可以轻松优化搜索性能和精度。\n\n对于标量字段，您可以根据字段类型设置索引类型。有关字段类型与适用索引类型的映射关系，请参见 [BITMAP](/docs/bitmap-index-type) 及其同级页面。",
+          "options": {
+            "--collection": "    指示 Collection 名称。",
+            "--database": "    指示 Database 名称。",
+            "--output": "    指示输出格式。可选值为：\n\n    - `json`\n\n    - `table`\n\n    - `text`\n\n    - `yaml`\n\n    - `csv`",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--body": "    指示原始 JSON 请求体（或 `file://path`）。\n\n    该 JSON 应符合以下 Schema。具体示例请参见 [创建 Collection](/reference/restful/create-collection-v2)。\n\n    ```json\n    {\n        \"type\": \"object\",\n        \"properties\": {\n            \"indexParams\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"description\": \"Index parameters for a specific field.\",\n                    \"properties\": {\n                        \"metricType\": {\n                            \"type\": \"string\",\n                            \"description\": \"The similarity metric type used to build the index. For more information, refer to [Similarity Metrics Explained](/docs/search-metrics-explained).\",\n                            \"enum\": [\n                                \"L2\",\n                                \"IP\",\n                                \"COSINE\"\n                            ],\n                            \"default\": \"COSINE\"\n                        },\n                        \"fieldName\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the target field on which an index is to be created. The value should be a string of no more than 255 characters, starting with an underscore (_) or a letter.\"\n                        },\n                        \"indexName\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the index to create. The value defaults to the target field name. The value should be a string of no more than 255 characters, starting with an underscore (_) or a letter.\"\n                        },\n                        \"params\": {\n                            \"description\": \"The index type and related settings. In Zilliz Cloud, the value should always be `AUTOINDEX`.\",\n                            \"type\": \"object\",\n                            \"properties\": {\n                                \"index_type\": {\n                                    \"type\": \"string\",\n                                    \"description\": \"The type of the index to create\"\n                                }\n                            },\n                            \"required\": [\n                                \"index_type\"\n                            ]\n                        }\n                    },\n                    \"required\": [\n                        \"metricType\",\n                        \"fieldName\",\n                        \"indexName\"\n                    ]\n                },\n                \"description\": \"The parameters that apply to the index-building process.\"\n            }\n        },\n        \"required\": [\n            \"indexParams\",\n            \"collectionName\"\n        ]\n    }\n    ```"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はコレクションフィールドにインデックスを作成します。",
+          "description": "インデックス設定を調整する手間を省くために、Zilliz Cloud は AUTOINDEX と呼ばれる自動適応型のインデックスタイプによってインデックスのチューニングを処理します。[インデックス構築レベル](/docs/tune-index-build-level)と[リコール率](/docs/tune-recall-rate)を調整することで、検索パフォーマンスと精度を簡単に最適化できます。\n\nFor スカラー fields, you can set インデックス types according to the field types. For the mapping of field types to applicable インデックス types, refer to [BITMAP](/docs/bitmap-index-type) and its sibling pages.",
+          "options": {
+            "--collection": "    コレクション名を示します。",
+            "--database": "    データベース名を示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--body": "    生の JSON ボディ（または `file://path`）を示します。\n\n    JSON は以下のスキーマに一致している必要があります。具体例については、[コレクションの作成](/reference/restful/create-collection-v2)を参照してください。\n\n    ```json\n    {\n        \"type\": \"object\",\n        \"properties\": {\n            \"indexParams\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"description\": \"Index parameters for a specific field.\",\n                    \"properties\": {\n                        \"metricType\": {\n                            \"type\": \"string\",\n                            \"description\": \"The similarity metric type used to build the index. For more information, refer to [Similarity Metrics Explained](/docs/search-metrics-explained).\",\n                            \"enum\": [\n                                \"L2\",\n                                \"IP\",\n                                \"COSINE\"\n                            ],\n                            \"default\": \"COSINE\"\n                        },\n                        \"fieldName\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the target field on which an index is to be created. The value should be a string of no more than 255 characters, starting with an underscore (_) or a letter.\"\n                        },\n                        \"indexName\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the index to create. The value defaults to the target field name. The value should be a string of no more than 255 characters, starting with an underscore (_) or a letter.\"\n                        },\n                        \"params\": {\n                            \"description\": \"The index type and related settings. In Zilliz Cloud, the value should always be `AUTOINDEX`.\",\n                            \"type\": \"object\",\n                            \"properties\": {\n                                \"index_type\": {\n                                    \"type\": \"string\",\n                                    \"description\": \"The type of the index to create\"\n                                }\n                            },\n                            \"required\": [\n                                \"index_type\"\n                            ]\n                        }\n                    },\n                    \"required\": [\n                        \"metricType\",\n                        \"fieldName\",\n                        \"indexName\"\n                    ]\n                },\n                \"description\": \"The parameters that apply to the index-building process.\"\n            }\n        },\n        \"required\": [\n            \"indexParams\",\n            \"collectionName\"\n        ]\n    }\n    ```"
+          }
+        }
+      },
+      "description": "To save you the effort of tuning index settings, Zilliz Cloud handles index tuning with an auto-adaptive index type called AUTOINDEX. By tuning the [index build levels](/docs/tune-index-build-level) and [recall rate](/docs/tune-recall-rate), you can easily optimize search performance and precision.\n\nFor scalar fields, you can set index types according to the field types. For the mapping of field types to applicable index types, refer to [BITMAP](/docs/bitmap-index-type) and its sibling pages.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "json",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a raw JSON body (or `file://path`).\n\n    The JSON should match the following schema. For concrete examples, refer to [Create Collection](/reference/restful/create-collection-v2).\n\n    ```json\n    {\n        \"type\": \"object\",\n        \"properties\": {\n            \"indexParams\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"description\": \"Index parameters for a specific field.\",\n                    \"properties\": {\n                        \"metricType\": {\n                            \"type\": \"string\",\n                            \"description\": \"The similarity metric type used to build the index. For more information, refer to [Similarity Metrics Explained](/docs/search-metrics-explained).\",\n                            \"enum\": [\n                                \"L2\",\n                                \"IP\",\n                                \"COSINE\"\n                            ],\n                            \"default\": \"COSINE\"\n                        },\n                        \"fieldName\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the target field on which an index is to be created. The value should be a string of no more than 255 characters, starting with an underscore (_) or a letter.\"\n                        },\n                        \"indexName\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the index to create. The value defaults to the target field name. The value should be a string of no more than 255 characters, starting with an underscore (_) or a letter.\"\n                        },\n                        \"params\": {\n                            \"description\": \"The index type and related settings. In Zilliz Cloud, the value should always be `AUTOINDEX`.\",\n                            \"type\": \"object\",\n                            \"properties\": {\n                                \"index_type\": {\n                                    \"type\": \"string\",\n                                    \"description\": \"The type of the index to create\"\n                                }\n                            },\n                            \"required\": [\n                                \"index_type\"\n                            ]\n                        }\n                    },\n                    \"required\": [\n                        \"metricType\",\n                        \"fieldName\",\n                        \"indexName\"\n                    ]\n                },\n                \"description\": \"The parameters that apply to the index-building process.\"\n            }\n        },\n        \"required\": [\n            \"indexParams\",\n            \"collectionName\"\n        ]\n    }\n    ```"
+        }
+      ]
+    },
+    {
+      "command": "zilliz index describe",
+      "h1": "describe",
+      "dir": "DataOperations/DataOperations-Index",
+      "baseName": "Index-describe",
+      "slug": "/cli/cli/Index-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets details of an index.",
+      "synopsis": "zilliz index describe\n--collection <value>\n--index-name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz index describe --collection my_collection --index-name my_index",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作获取索引的详细信息。",
+          "options": {
+            "--collection": "    **[必填]**\n\n    表示 Collection 名称。",
+            "--index-name": "    **[必填]**\n\n    表示索引名称。",
+            "--database": "    表示 Database 名称。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はインデックスの詳細を取得します。",
+          "options": {
+            "--collection": "    コレクション名を示します。",
+            "--index-name": "    インデックス名を示します。",
+            "--database": "    データベース名を示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--index-name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the index name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz index drop",
+      "h1": "drop",
+      "dir": "DataOperations/DataOperations-Index",
+      "baseName": "Index-drop",
+      "slug": "/cli/cli/Index-drop",
+      "sidebarLabel": "drop",
+      "title": "drop | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation drops an index.",
+      "synopsis": "zilliz index drop\n--collection <value>\n--index-name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]\n[--yes]",
+      "examples": "zilliz index drop --collection my_collection --index-name my_index",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除索引。",
+          "options": {
+            "--collection": "    指示 Collection 名称。",
+            "--index-name": "    指示要删除的索引名称。",
+            "--database": "    指示 Database 名称。",
+            "--output": "    指示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    指示用于过滤输出的 JMESPath 表达式。",
+            "--yes": "    指示是否跳过确认提示。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はインデックスを削除します。",
+          "options": {
+            "--collection": "    コレクション名を示します。",
+            "--index-name": "    削除するインデックス名を示します。",
+            "--database": "    データベース名を示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--yes": "    確認プロンプトをスキップするかどうかを示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--index-name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the index name to drop."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to skip the confirmation prompt."
+        }
+      ]
+    },
+    {
+      "command": "zilliz index list",
+      "h1": "list",
+      "dir": "DataOperations/DataOperations-Index",
+      "baseName": "Index-list",
+      "slug": "/cli/cli/Index-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists indexes on a collection.",
+      "synopsis": "zilliz index list\n--collection <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz index list --collection my_collection",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作列出一个 Collection 上的索引。",
+          "options": {
+            "--collection": "    表示 Collection 名称。",
+            "--database": "    表示 Database 名称。",
+            "--output": "    表示输出格式。可选值：`json`、`table`、`text`、`yaml`、`csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はコレクションのインデックスを一覧表示します。",
+          "options": {
+            "--collection": "    コレクション名を示します。",
+            "--database": "    データベース名を示します。",
+            "--output": "    出力形式を示します。選択肢: `json`, `table`, `text`, `yaml`, `csv`。",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Choices: `json`, `table`, `text`, `yaml`, `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    }
+  ]
+}

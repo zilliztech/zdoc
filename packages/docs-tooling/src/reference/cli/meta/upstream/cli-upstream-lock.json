@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "sources": [
+    {
+      "id": "zilliz-cli",
+      "repository": "zilliztech/zilliz-cloud",
+      "artifact": {
+        "kind": "source-tree",
+        "paths": [
+          "vdc/zilliz-cli"
+        ]
+      },
+      "release": {
+        "version": "2.0.5",
+        "tag": "zilliz-v2.0.5",
+        "tagRepository": "zilliztech/zilliz-cli"
+      },
+      "pin": {
+        "commit": "47bf1fe181930de0a160636dc1c98c63e31e5216"
+      },
+      "trackedRef": "vdc/zilliz-cli",
+      "lastVerifiedAt": "2026-12-04T10:15:06Z",
+      "provenance": {
+        "kind": "version-bump-commit",
+        "ref": "zilliztech/zilliz-cloud#11550"
+      }
+    }
+  ]
+}

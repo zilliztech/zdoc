@@ -1,0 +1,508 @@
+{
+  "schemaVersion": "1.0",
+  "category": "DataOperations",
+  "group": "Alias",
+  "commands": [
+    {
+      "command": "zilliz alias alter",
+      "h1": "alter",
+      "dir": "DataOperations/DataOperations-Alias",
+      "baseName": "Alias-alter",
+      "slug": "/cli/cli/Alias-alter",
+      "sidebarLabel": "alter",
+      "title": "alter | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation reassigns an alias to another collection.",
+      "synopsis": "zilliz alias alter\n--collection <value>\n--alias <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz alias alter --collection new_collection --alias my_alias",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会将别名重新分配给另一个 Collection。",
+          "description": "您可以为一个 Collection 分配别名，并通过该别名执行搜索/queries，以便由关联的 Collection 响应。使用此命令可更改与指定别名关联的 Collection。\n\n运行此命令时，如果未提供任何提示参数，则会触发一组交互式提示，帮助您完成设置。",
+          "options": {
+            "--collection": "    **[必填]**\n\n    指定新的目标 Collection。",
+            "--alias": "    **[必填]**\n\n    指定要重新分配的别名名称。",
+            "--database": "    指定 Database 名称。\n\n    如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用该集群所属的 Database。",
+            "--output": "    指定输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation reassigns an alias to another コレクション.",
+          "description": "You can assign an alias to a コレクション and conduct searches/queries against the alias so that the associated コレクション responds. Use this command to change the コレクション associated with the specified alias.\n\nプロンプトなしでこのコマンドを実行すると、セットアップを支援する一連の対話型プロンプトが起動します。",
+          "options": {
+            "--collection": "    Indicates the new target コレクション.",
+            "--alias": "    再割り当てする alias 名を示します。",
+            "--database": "    Indicates the データベース name.\n\n    If a クラスター is configured using `zilliz context set`, the データベース it belongs automatically applies if this option is left unconfigured.",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "description": "You can assign an alias to a collection and conduct searches/queries against the alias so that the associated collection responds. Use this command to change the collection associated with the specified alias.\n\nRunning this command without any prompts triggers a set of interactive prompts to help set it up.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the new target collection."
+        },
+        {
+          "kind": "option",
+          "flag": "--alias",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the alias name to reassign."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz alias create",
+      "h1": "create",
+      "dir": "DataOperations/DataOperations-Alias",
+      "baseName": "Alias-create",
+      "slug": "/cli/cli/Alias-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates an alias pointing to a collection.",
+      "synopsis": "zilliz alias create\n--collection <value>\n--alias <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz alias create --collection my_collection --alias my_alias",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会创建一个指向 Collection 的别名。",
+          "description": "您可以为 Collection 分配一个别名，并通过该别名执行搜索/queries，从而由关联的 Collection 响应。使用此命令可更改与指定别名关联的 Collection。\n\n运行此命令时，如果未提供任何提示信息，将触发一组交互式提示来帮助您完成设置。",
+          "options": {
+            "--collection": "    表示目标 Collection 名称。",
+            "--alias": "    表示别名名称。\n\n    该值应为最多 **255** 个字符的字母数字字符串，并以下划线 (_) 或字母开头。",
+            "--database": "    表示 Database 名称。\n\n    如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用该集群所属的 Database。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation creates an alias pointing to a コレクション.",
+          "description": "You can assign an alias to a コレクション and conduct searches/queries against the alias so that the associated コレクション responds. Use this command to change the コレクション associated with the specified alias.\n\nプロンプトを指定せずにこのコマンドを実行すると、セットアップを支援する一連の対話型プロンプトが開始されます。",
+          "options": {
+            "--collection": "    Indicates the target コレクション name.",
+            "--alias": "    alias 名を示します。\n\n    値は、先頭がアンダースコア (_) または英字で始まる、最大 **255** 文字の英数字文字列である必要があります。",
+            "--database": "    Indicates the データベース name.\n\n    If a クラスター is configured using `zilliz context set`, the データベース it belongs automatically applies if this option is left unconfigured.",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "description": "You can assign an alias to a collection and conduct searches/queries against the alias so that the associated collection responds. Use this command to change the collection associated with the specified alias.\n\nRunning this command without any prompts triggers a set of interactive prompts to help set it up.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the target collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--alias",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the alias name.\n\n    The value should be an alphanumeric string of up to **255** characters, starting with an underscore (_) or a letter."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz alias describe",
+      "h1": "describe",
+      "dir": "DataOperations/DataOperations-Alias",
+      "baseName": "Alias-describe",
+      "slug": "/cli/cli/Alias-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets details of an alias.",
+      "synopsis": "zilliz alias describe\n--alias <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz alias describe --alias my_alias",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于获取别名的详细信息。",
+          "options": {
+            "--alias": "    表示别名名称。",
+            "--database": "    表示 Database 名称。\n\n    如果集群是使用 `zilliz context set` 配置的，则当此选项未配置时，会自动应用其所属的 Database。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はエイリアスの詳細を取得します。",
+          "options": {
+            "--alias": "    エイリアス名を示します。",
+            "--database": "    データベース名を示します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを設定しなければ、そのクラスターが属するデータベースが自動的に適用されます。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--alias",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the alias name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz alias drop",
+      "h1": "drop",
+      "dir": "DataOperations/DataOperations-Alias",
+      "baseName": "Alias-drop",
+      "slug": "/cli/cli/Alias-drop",
+      "sidebarLabel": "drop",
+      "title": "drop | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation drops an alias.",
+      "synopsis": "zilliz alias drop\n--alias <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]\n[--yes]",
+      "examples": "zilliz alias drop --alias my_alias",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除一个别名。",
+          "options": {
+            "--alias": "    表示要删除的别名名称。",
+            "--database": "    表示 Database 名称。\n\n    如果使用 `zilliz context set` 配置集群，且未配置此选项，则会自动应用该集群所属的 Database。",
+            "--output": "    表示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    表示用于过滤输出的 JMESPath 表达式。",
+            "--yes": "    表示是否跳过确认提示。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は alias を削除します。",
+          "options": {
+            "--alias": "    削除する alias 名を指定します。",
+            "--database": "    Indicates the データベース name.\n\n    If a クラスター is configured using `zilliz context set`, the データベース it belongs automatically applies if this option is left unconfigured.",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。",
+            "--yes": "    確認プロンプトをスキップするかどうかを指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--alias",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the alias name to drop."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to skip the confirmation prompt."
+        }
+      ]
+    },
+    {
+      "command": "zilliz alias list",
+      "h1": "list",
+      "dir": "DataOperations/DataOperations-Alias",
+      "baseName": "Alias-list",
+      "slug": "/cli/cli/Alias-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists all aliases.",
+      "synopsis": "zilliz alias list [OPTIONS]",
+      "examples": "zilliz alias list --database default",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出所有别名。",
+          "options": {
+            "--database": "    **[必填]**\n\n    指定 Database 名称。\n\n    如果集群使用 `zilliz context set` 进行配置，而此选项未配置，则会自动应用其所属的 Database。",
+            "--collection": "    指定按 Collection 名称进行筛选。",
+            "--output": "    指定输出格式。指定输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はすべての alias を一覧表示します。",
+          "options": {
+            "--database": "    データベース名を指定します。\n\n    If a クラスター is configured using `zilliz context set`, the データベース it belongs automatically applies if this option is left unconfigured.",
+            "--collection": "    Indicates the filter by コレクション name.",
+            "--output": "    出力形式を指定します。指定可能な値は次のとおりです。\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the filter by collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    }
+  ]
+}
