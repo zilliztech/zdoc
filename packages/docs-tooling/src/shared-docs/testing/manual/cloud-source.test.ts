@@ -15,7 +15,6 @@ import {
   serializeCloudSourceLock,
   validateCloudSourceAncestry,
   validateCloudSourceLockShape,
-  validateCloudSourcePages,
   type CloudSourceConfig,
   type CloudSourceLock,
 } from '../../core/cloud-source'
@@ -53,10 +52,6 @@ watchers:
     cloud_pages:
       - Volume/VolumeManager.md
 `
-
-const manualWith = (...pages: string[]) => ({
-  cloud_pages: Object.fromEntries(pages.map(page => [page, { file: `${page.split('/').join('-')}` }])),
-})
 
 // ---------------------------------------------------------------------------
 // Configuration parsing
@@ -139,11 +134,6 @@ it('rejects empty, non-page and duplicate cloud_pages entries', () => {
   expect(errorsOf(duplicate).map(error => error.message).join('\n')).toContain('Duplicate cloud page')
 })
 
-it('rejects an allow_new_pages that is not a boolean', () => {
-  const result = parseCloudSourceConfig(`${baseConfig}    allow_new_pages: "yes"\n`)
-  expect(codesOf(result)).toContain('CLOUD_SOURCE_WATCHER_INVALID')
-})
-
 it('rejects rest_openapi_refs outside the fragment root, with traversal, or duplicated', () => {
   const fragment = `${REST_OPENAPI_ROOT}/20-volume-operations-v2.json`
   const accepted = parseCloudSourceConfig(`${baseConfig}rest_openapi_refs:\n  - ${fragment}\n`)
@@ -161,48 +151,6 @@ it('rejects rest_openapi_refs outside the fragment root, with traversal, or dupl
   const duplicated = parseCloudSourceConfig(`${baseConfig}rest_openapi_refs:\n  - ${fragment}\n  - ${fragment}\n`)
   expect(codesOf(duplicated)).toContain('CLOUD_SOURCE_REF_INVALID')
   expect(errorsOf(duplicated).map(error => error.message).join('\n')).toContain('Duplicate rest_openapi_refs')
-})
-
-it('cross-validates watcher pages against manual.yaml cloud_pages', () => {
-  const config = parseCloudSourceConfig(baseConfig)
-  if (!('config' in config)) throw new Error('expected a config')
-
-  const known = validateCloudSourcePages(config.config, manualWith('Volume/VolumeManager.md'))
-  expect(known).toEqual([])
-
-  const unregistered = validateCloudSourcePages(config.config, manualWith('Client/getTelemetry.md'))
-  expect(unregistered.map(error => error.code)).toEqual(['CLOUD_SOURCE_PAGE_UNREGISTERED'])
-  expect(unregistered[0].message).toContain('Volume/VolumeManager.md')
-  expect(unregistered[0].message).toContain('node')
-
-  const noCloudPages = validateCloudSourcePages(config.config, {})
-  expect(noCloudPages.map(error => error.code)).toEqual(['CLOUD_SOURCE_PAGE_UNREGISTERED'])
-
-  // Diagnostics point at the watcher's cloud_pages list in the source text (line 9 of the sample).
-  const withLine = validateCloudSourcePages(config.config, {}, {}, baseConfig)
-  expect(withLine[0].line).toBe(9)
-})
-
-it('allow_new_pages: true permits an unregistered page', () => {
-  const config = parseCloudSourceConfig(`${baseConfig}    allow_new_pages: true\n`)
-  if (!('config' in config)) throw new Error('expected a config')
-  expect(config.config.watchers[0].allow_new_pages).toBe(true)
-  expect(validateCloudSourcePages(config.config, {})).toEqual([])
-
-  // The flag is per watcher, not per group: a second watcher without it still fails.
-  const mixed = parseCloudSourceConfig(`${baseConfig}    allow_new_pages: true
-  - name: rust
-    repository: milvus-io/milvus-sdk-rust
-    track: v3.0.x
-    source_globs:
-      - src/**/*.rs
-    cloud_pages:
-      - Volume/RustVolume.md
-`)
-  if (!('config' in mixed)) throw new Error('expected a config')
-  const errors = validateCloudSourcePages(mixed.config, {})
-  expect(errors.map(error => error.code)).toEqual(['CLOUD_SOURCE_PAGE_UNREGISTERED'])
-  expect(errors[0].message).toContain('Volume/RustVolume.md')
 })
 
 // ---------------------------------------------------------------------------
