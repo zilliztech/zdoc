@@ -34,6 +34,8 @@ Ensure the following prerequisites are met before proceeding:
 
 ## Procedure\{#procedure}
 
+![Empty Cluster IP Allowlist page with the + IP Address button](https://zdoc-images.s3.us-west-2.amazonaws.com/empty-cluster-ip-allowlist-page-with-the-ip-address-button.png "Empty Cluster IP Allowlist page with the + IP Address button")
+
 <Procedures>
 
 1. Log in to the [Zilliz Cloud console](https://cloud.zilliz.com/login).
@@ -44,13 +46,15 @@ Ensure the following prerequisites are met before proceeding:
 
 1. Click **Add IP Address**.
 
-1. In the dialog box that appears, specify **IP Address (CIDR)** and **Description**.
+1. In the dialog box that appears, specify **IP Address/CIDR Notation** and **Description**.
+
+    ![Add IP Address dialog with IP/CIDR and description fields](https://zdoc-images.s3.us-west-2.amazonaws.com/add-ip-address-dialog-with-ipcidr-and-description-fields.png "Add IP Address dialog with IP/CIDR and description fields")
 
     The following table describes the fields.
 
     | **Field** | **Description** |
     | --- | --- |
-    | IP Address (CIDR) | The IP addresses or CIDR block that you want to add to the allowlist. Up to 100 CIDR blocks are allowed. Example value: 192.168.1.1/20. |
+    | IP Address/CIDR Notation | The IP addresses or CIDR block that you want to add to the allowlist. Up to 100 CIDR blocks are allowed. Example value: 192.168.1.1/20. |
     | Description | The description of the IP addresses or CIDR block to add to the allowlist. |
 
 1. Click **Add**.
@@ -66,8 +70,6 @@ Ensure the following prerequisites are met before proceeding:
 - Adding 0.0.0.0/0 equates to having an empty allowlist.
 
 </Admonition>
-
-![whitelist-ip-access](https://zdoc-images.s3.us-west-2.amazonaws.com/whitelist-ip-access.png "whitelist-ip-access")
 
 ## Related topics\{#related-topics}
 

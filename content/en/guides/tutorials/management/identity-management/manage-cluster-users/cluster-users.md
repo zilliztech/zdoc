@@ -36,7 +36,7 @@ This feature is available only to **Dedicated** clusters.
 
 ## Create a cluster user\{#create-a-cluster-user}
 
-![Vr7yb8VkeoYCvsxlqGncLKOYnTe](https://zdoc-images.s3.us-west-2.amazonaws.com/vr7yb8vkeoycvsxlqgnclkoynte.png "Vr7yb8VkeoYCvsxlqGncLKOYnTe")
+![Create Cluster User dialog with user, role, and password fields](https://zdoc-images.s3.us-west-2.amazonaws.com/create-cluster-user-dialog-with-user-role-and-password-fields.png "Create Cluster User dialog with user, role, and password fields")
 
 <Procedures>
 
@@ -68,7 +68,7 @@ Each cluster can have up to 500 cluster users.
 
 ## Edit the role or desrciption of a cluster user\{#edit-the-role-or-desrciption-of-a-cluster-user}
 
-![YT0qbE4eGoaSvyxsscmc7NOonQc](https://zdoc-images.s3.us-west-2.amazonaws.com/yt0qbe4egoasvyxsscmc7noonqc.png "YT0qbE4eGoaSvyxsscmc7NOonQc")
+![Edit User Role dialog with built-in roles and role_01 in the dropdown](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-user-role-dialog-with-built-in-roles-and-role01-in-the-dropdown.png "Edit User Role dialog with built-in roles and role_01 in the dropdown")
 
 <Procedures>
 
@@ -96,7 +96,7 @@ The default user **db_admin** cannot be dropped.
 
 </Admonition>
 
-![drop-cluster-user](https://zdoc-images.s3.us-west-2.amazonaws.com/drop-cluster-user.png "drop-cluster-user")
+![Actions menu of the user_01 row with Reset Password and Drop options](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-the-user01-row-with-reset-password-and-drop-options.png "Actions menu of the user_01 row with Reset Password and Drop options")
 
 <Procedures>
 
@@ -109,5 +109,7 @@ The default user **db_admin** cannot be dropped.
 1. Click on **Drop**.
 
 1. Enter the cluster user name to confirm and click on **Drop**.
+
+    ![Remove Cluster User confirmation dialog, type user_01 to confirm](https://zdoc-images.s3.us-west-2.amazonaws.com/remove-cluster-user-confirmation-dialog-type-user01-to-confirm.png "Remove Cluster User confirmation dialog, type user_01 to confirm")
 
 </Procedures>

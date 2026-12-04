@@ -1,13 +1,13 @@
 # guides Canonical Link Audit
 
-Generated: 2026-12-04T05:33:19.530Z
+Generated: 2026-12-04T10:35:06.893Z
 Target: (not specified)
 Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 
 ## Summary
 
-- Canonical records: 421
-- Scanned canonical sources: 335
+- Canonical records: 422
+- Scanned canonical sources: 336
 - Skipped non-canonical sources: 89
 - Internal Feishu references: 1944
 - Valid references: 1919

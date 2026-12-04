@@ -107,19 +107,19 @@ Create a custom project role when predefined roles do not match your team's resp
 
 1. Click **+ Project Role**.
 
-    ![Dws7bcSgvoOV41xAua6ctoeWnne](https://zdoc-images.s3.us-west-2.amazonaws.com/dws7bcsgvoov41xaua6ctoewnne.png "Dws7bcSgvoOV41xAua6ctoeWnne")
-
-1. Select a role template and click **Next**.
-
-    ![DLN2bP14so0i6ixwm7ZcJSQunWh](https://zdoc-images.s3.us-west-2.amazonaws.com/dln2bp14so0i6ixwm7zcjsqunwh.png "DLN2bP14so0i6ixwm7ZcJSQunWh")
+    ![Project Roles tab with predefined and custom roles](https://zdoc-images.s3.us-west-2.amazonaws.com/project-roles-tab-with-predefined-and-custom-roles.png "Project Roles tab with predefined and custom roles")
 
 1. Enter the custom role name and description.
 
-    ![V1l2bLSG4ohDmPx0tcLc4sNfnOh](https://zdoc-images.s3.us-west-2.amazonaws.com/v1l2blsg4ohdmpx0tclc4snfnoh.png "V1l2bLSG4ohDmPx0tcLc4sNfnOh")
+    ![Basic Information section of the Project Role wizard](https://zdoc-images.s3.us-west-2.amazonaws.com/basic-information-section-of-the-project-role-wizard.png "Basic Information section of the Project Role wizard")
+
+1. Select a role template and click **Next**.
+
+    ![Role Template dropdown open in Menu Access](https://zdoc-images.s3.us-west-2.amazonaws.com/role-template-dropdown-open-in-menu-access.png "Role Template dropdown open in Menu Access")
 
 1. Configure role access and click **Create**. For a full list of the privileges you can add to a custom project role, see [Resource Privilege Reference](./platform-privileges).
 
-    ![WYcObHvfeoxf1NxoAPAcUsDqnfe](https://zdoc-images.s3.us-west-2.amazonaws.com/wycobhvfeoxf1nxoapacusdqnfe.png "WYcObHvfeoxf1NxoAPAcUsDqnfe")
+    ![Data Access and External Integration sections of the Project Role wizard](https://zdoc-images.s3.us-west-2.amazonaws.com/data-access-and-external-integration-sections-of-the-project-role-wizard.png "Data Access and External Integration sections of the Project Role wizard")
 
 </Procedures>
 
@@ -147,11 +147,11 @@ Edit a custom project role when its permissions need to change. Changes apply to
 
 1. Find the target custom role, and select **Edit** from the **Actions** menu.
 
-    ![Aa8abycndoS4PhxLz2Icycrtnxh](https://zdoc-images.s3.us-west-2.amazonaws.com/aa8abycndos4phxlz2icycrtnxh.png "Aa8abycndoS4PhxLz2Icycrtnxh")
+    ![Actions menu of a custom role row with Edit and Delete options](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-a-custom-role-row-with-edit-and-delete-options.png "Actions menu of a custom role row with Edit and Delete options")
 
 1. Update the role details or permissions and click **Save**.
 
-    ![JZf2b6Ft8ock1oxWaiOctKnKnVc](https://zdoc-images.s3.us-west-2.amazonaws.com/jzf2b6ft8ock1oxwaioctknknvc.png "JZf2b6Ft8ock1oxWaiOctKnKnVc")
+    ![Edit screen of a custom project role with a Save button](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-screen-of-a-custom-project-role-with-a-save-button.png "Edit screen of a custom project role with a Save button")
 
 </Procedures>
 
@@ -177,7 +177,7 @@ You cannot delete a project role that is still assigned to users, groups, or ser
 
 </NextChannel>
 
-![OPS4bxKb5o20eZxM8yFciLiWnNK](https://zdoc-images.s3.us-west-2.amazonaws.com/ops4bxkb5o20ezxm8yfciliwnnk.png "OPS4bxKb5o20eZxM8yFciLiWnNK")
+![Delete Project Role confirmation dialog, type role-01 to confirm](https://zdoc-images.s3.us-west-2.amazonaws.com/delete-project-role-confirmation-dialog-type-role-01-to-confirm.png "Delete Project Role confirmation dialog, type role-01 to confirm")
 
 <Procedures>
 
