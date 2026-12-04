@@ -1741,6 +1741,7 @@
     "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Authentication/Authentication-revoke_role.md",
     "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Authentication/Authentication-update_password.md",
     "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Authentication/Authentication-update_user.md",
+    "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Client/Client-CacheConfig.md",
     "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Client/Client-ConnectConfig.md",
     "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Client/Client-MilvusClientV2.md",
     "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Client/Client-RetryConfig.md",
