@@ -124,7 +124,7 @@ it('rechecks both repositories over the stock transport and holds an unknown or 
   responses.set(sourceCompare, {status: 'ahead', ahead_by: 2, behind_by: 0, base_commit: {sha: pins.source}, merge_base_commit: {sha: pins.source}})
   responses.set(zdoc + '/git/ref/heads/master', ref('master', nextMaster))
   responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
-    files: [{filename: 'deploy/en/nginx.conf', status: 'modified'}, {filename: 'packages/docs-tooling/src/reference/rest/meta/titles.json', status: 'modified'}]})
+    files: [{filename: 'deploy/en/nginx.conf', status: 'modified'}, {filename: 'package.json', status: 'modified'}, {filename: 'packages/docs-tooling/src/reference/rest/meta/titles.json', status: 'modified'}]})
   responses.set(zdoc + '/git/ref/heads/dev', ref('dev', nextDev))
   responses.set(devCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.dev}, merge_base_commit: {sha: pins.dev},
     files: [{filename: 'content/zh-CN/guides/tutorials/home.md', status: 'modified'}, {filename: 'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/home.md', status: 'modified'}]})
@@ -137,7 +137,11 @@ it('rechecks both repositories over the stock transport and holds an unknown or 
   await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
   responses.set(sourceCompare, {status: 'ahead', ahead_by: 2, behind_by: 0, base_commit: {sha: pins.source}, merge_base_commit: {sha: pins.source}})
 
-  // Protected master path or truncated diff fails closed.
+  // Protected master path or truncated diff fails closed (including pnpm-lock.yaml).
+  responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
+    files: [{filename: 'pnpm-lock.yaml', status: 'modified'}]})
+  await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+  await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
   responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
     files: [{filename: 'shared-docs/guides/pages/database/page.yaml', status: 'modified'}]})
   await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
@@ -175,9 +179,12 @@ it('observes only fixed lifecycle endpoints directly over public TLS without cre
     credentials: 'omit', redirect: 'error', method: 'GET', signal: expect.any(AbortSignal),
     headers: {Accept: 'application/vnd.github+json', 'User-Agent': 'zdoc-guides-lifecycle', 'X-GitHub-Api-Version': '2022-11-28'},
   }))
-  for (const other of [repository + '/branches/dev?token=x', repository + '/../../other', path + '&token=x', path.replace('page=2','page=11')])
+  const comparePath = `${repository}/compare/${'a'.repeat(40)}...${'b'.repeat(40)}?per_page=100`
+  await expect(reader.get(comparePath)).resolves.toEqual({ok: true})
+  for (const other of [repository + '/branches/dev?token=x', repository + '/../../other', path + '&token=x', path.replace('page=2','page=11'),
+    comparePath.replace('per_page=100', 'per_page=1')])
     await expect(reader.get(other)).rejects.toThrow('Unsupported')
-  expect(get).toHaveBeenCalledTimes(1)
+  expect(get).toHaveBeenCalledTimes(2)
   await expect(reader.zip(123)).rejects.toThrow('unavailable')
 })
 
