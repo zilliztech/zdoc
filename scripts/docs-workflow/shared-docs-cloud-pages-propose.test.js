@@ -13,6 +13,7 @@
 
 const test = require('node:test')
 const assert = require('node:assert')
+const crypto = require('node:crypto')
 const { execFileSync, spawnSync } = require('node:child_process')
 const { mkdtemp, mkdir, readFile, readdir, rm, writeFile } = require('node:fs/promises')
 const { existsSync } = require('node:fs')
@@ -802,7 +803,6 @@ const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
  * nothing, byte for byte, without assuming which files exist.
  */
 async function hashTree(directory) {
-    const crypto = require('node:crypto')
     const result = {}
     const walk = async relative => {
         const entries = await readdir(path.join(directory, relative), { withFileTypes: true })
