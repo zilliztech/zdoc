@@ -559,7 +559,9 @@ jobs:
               cat "$file" >> "$body"
             else
               omitted=$((size - allowed))
-              LC_ALL=C head -c "$allowed" "$file" >> "$body"
+              # Cut back to the last whole line, then drop bytes that still do not decode: a raw
+              # `head -c` can end mid-character and `gh` would post U+FFFD into the PR body.
+              python3 -c 'import sys;n=int(sys.argv[1]);d=open(sys.argv[2],"rb").read(n);c=d.rfind(b"\n");sys.stdout.write((d[:c+1] if c>=0 else d).decode("utf-8","ignore"))' "$allowed" "$file" >> "$body"
               printf '\n\n> **Truncated**: %s exceeded the PR-body budget; %s byte(s) were cut. The full text is in the %s run artifact.\n' "$file" "$omitted" "$artifact" >> "$body"
             fi
           }
