@@ -1,0 +1,230 @@
+'use strict'
+
+// Unit tests for the shared writing-unit lifecycle: declared materials only,
+// one draft output, no truncation, bounded repair, and fail-closed collection.
+// The lane suites cover the same contract end to end; these pin the helper so a
+// regression names the helper instead of an entire lane.
+
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const test = require('node:test')
+
+const {defaultScratchRoot, prepareWritingUnit, sanitizePaths} = require('./agent-writing-unit')
+
+const MATERIALS = [
+    {name: 'current.md', role: 'fragment', text: '# Page\n\nCurrent body.\n', purpose: 'the page as it is today'},
+    {name: 'diff.patch', role: 'diff', text: 'diff --git a/x b/x\n+apiKey\n', purpose: 'the source change'},
+    {name: 'index.md', role: 'skeleton', text: 'Storage.md  (upstream page Storage.md)\n', purpose: 'pages you may link to'},
+]
+
+const promptBuilder = ({files}) => `Files:\n${files.map(file => `${file.path} ${file.bytes} bytes ${file.purpose}`).join('\n')}\nWrite out/draft.md.`
+const repairPromptBuilder = ({diagnostics}) => `Fix out/draft.md:\n${diagnostics.join('\n')}`
+
+function scratch() {
+    return defaultScratchRoot('agent-unit-test-')
+}
+
+/** A fake runner that writes whatever `draftFor` answers, recording every turn. */
+function fakeRunner(scratchRoot, draftFor) {
+    const turns = []
+    const runThread = async({prompt, workingDirectory, unit}) => {
+        turns.push({prompt, workingDirectory, unit})
+        const text = draftFor({prompt, workingDirectory, unit, turn: turns.length})
+        if (text !== undefined) fs.writeFileSync(path.join(workingDirectory, 'draft.md'), text)
+        return {text: 'DONE', usage: {input_tokens: 1, output_tokens: 1}}
+    }
+    return {turns, runThread}
+}
+
+function unitFor(scratchRoot, overrides = {}) {
+    return prepareWritingUnit({
+        scratchRoot,
+        unitId: 'page-unit-1',
+        product: 'zilliz-docs',
+        groupId: 'node',
+        materials: MATERIALS,
+        promptBuilder,
+        repairPromptBuilder,
+        runThread: async() => ({text: 'DONE'}),
+        unit: {page: 'Volume/VolumeManager.md'},
+        ...overrides,
+    })
+}
+
+test('prepareWritingUnit stages exactly the declared materials and lists them in the prompt', () => {
+    const root = scratch()
+    const unit = unitFor(root)
+    try {
+        assert.equal(unit.overBudget, null)
+        assert.deepEqual(unit.files.map(file => file.path), ['in/current.md', 'in/diff.patch', 'in/index.md'])
+        // in/ holds exactly the declared materials, byte for byte, read-only.
+        const staged = fs.readdirSync(path.join(unit.sandboxRoot, 'in')).sort()
+        assert.deepEqual(staged, ['current.md', 'diff.patch', 'index.md'])
+        assert.equal(fs.statSync(path.join(unit.sandboxRoot, 'in', 'current.md')).mode & 0o777, 0o444)
+        assert.equal(unit.manifest.outputs.draft, 'out/draft.md')
+        assert.deepEqual(unit.manifest.allowedCommands, [])
+        assert.deepEqual(unit.manifest.inputs.map(input => input.path).sort(), ['in/current.md', 'in/diff.patch', 'in/index.md'])
+        // The prompt carries relative names, sizes and purposes — never contents.
+        assert.ok(unit.prompt.includes('in/current.md'))
+        assert.ok(unit.prompt.includes(`${Buffer.byteLength(MATERIALS[0].text)} bytes`))
+        assert.ok(!unit.prompt.includes('Current body.'))
+        assert.ok(!unit.prompt.includes(unit.sandboxRoot))
+        assert.ok(!unit.prompt.includes(root))
+        // The unit is collectable and its layout is the manifest plus in/ plus out/.
+        assert.deepEqual(fs.readdirSync(unit.sandboxRoot).sort(), ['agent-manifest.json', 'in', 'out'])
+    } finally {
+        unit.cleanup()
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('a unit over its byte budget is reported, never truncated and never staged', async() => {
+    const root = scratch()
+    let ran = 0
+    const unit = unitFor(root, {
+        budgetBytes: 80,
+        runThread: async() => {
+            ran += 1
+            return {text: ''}
+        },
+    })
+    try {
+        assert.equal(unit.overBudget.reason, 'unit_too_large')
+        assert.equal(unit.overBudget.budget_bytes, 80)
+        assert.ok(unit.overBudget.bytes > 80)
+        assert.equal(unit.overBudget.material_bytes, unit.files.reduce((total, file) => total + file.bytes, 0))
+        assert.equal(fs.readdirSync(root).length, 0, 'an over-budget unit must not create a sandbox')
+        await assert.rejects(unit.run(), /AGENT_UNIT_OVER_BUDGET/)
+        assert.equal(ran, 0)
+    } finally {
+        unit.cleanup()
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('collect returns the draft text and treats a missing draft as a declined proposal', async() => {
+    const root = scratch()
+    const runner = fakeRunner(root, ({turn}) => (turn === 1 ? '# Draft\n\nBody.\n' : undefined))
+    const unit = unitFor(root, {runThread: runner.runThread})
+    try {
+        await unit.run()
+        assert.equal(runner.turns[0].workingDirectory, unit.outDir)
+        assert.deepEqual(runner.turns[0].unit, {unitId: 'page-unit-1', page: 'Volume/VolumeManager.md'})
+        assert.deepEqual(unit.collect(), {text: '# Draft\n\nBody.\n', files: ['out/draft.md']})
+        unit.cleanup()
+        // The same unit id, a model that writes nothing: absent, not an error.
+        const second = unitFor(root, {runThread: fakeRunner(root, () => undefined).runThread})
+        try {
+            await second.run()
+            assert.deepEqual(second.collect(), {absent: true})
+        } finally {
+            second.cleanup()
+        }
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('collect fails closed on a stray output file and on a mutated input', async() => {
+    const root = scratch()
+    const stray = unitFor(root, {
+        runThread: fakeRunner(root, ({workingDirectory}) => {
+            fs.writeFileSync(path.join(workingDirectory, 'notes.json'), '{}')
+            return '# Draft\n'
+        }).runThread,
+    })
+    try {
+        await stray.run()
+        assert.throws(() => stray.collect(), /AGENT_SANDBOX_OUTPUT_INVENTORY/)
+    } finally {
+        stray.cleanup()
+    }
+
+    const mutant = unitFor(root, {
+        runThread: fakeRunner(root, ({workingDirectory}) => {
+            // The model rewrites an input it was told is read-only.
+            const input = path.join(path.dirname(workingDirectory), 'in', 'current.md')
+            fs.chmodSync(path.dirname(input), 0o755)
+            fs.chmodSync(input, 0o644)
+            fs.writeFileSync(input, '# Tampered\n')
+            return '# Draft\n'
+        }).runThread,
+    })
+    try {
+        await mutant.run()
+        assert.throws(() => mutant.collect(), /AGENT_SANDBOX_INPUT_MUTATED/)
+    } finally {
+        mutant.cleanup()
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('repair is bounded, sanitizes sandbox paths, and stops at the limit', async() => {
+    const root = scratch()
+    const runner = fakeRunner(root, ({turn}) => (turn === 1 ? '# Draft\n' : '# Repaired\n'))
+    const unit = unitFor(root, {runThread: runner.runThread, maxRepairTurns: 1})
+    try {
+        await unit.run()
+        assert.equal(unit.canRepair(), true)
+        const repaired = await unit.repair({diagnostics: [`${unit.sandboxRoot}: error`, 'plain diagnostic']})
+        assert.equal(repaired.text, '# Repaired\n')
+        assert.equal(repaired.turn, 1)
+        // The diagnostic that named the sandbox is fed back with a placeholder,
+        // so the model never learns the runner's absolute layout.
+        assert.ok(runner.turns[1].prompt.includes('<sandbox>: error'))
+        assert.ok(!runner.turns[1].prompt.includes(unit.sandboxRoot))
+        assert.equal(unit.canRepair(), false)
+        const exhausted = await unit.repair({diagnostics: ['again']})
+        assert.deepEqual(exhausted, {exhausted: true, turn: 1, text: undefined})
+        assert.equal(runner.turns.length, 2, 'an exhausted budget must not pay for another turn')
+    } finally {
+        unit.cleanup()
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('cleanup removes the unit and nothing else', () => {
+    const root = scratch()
+    const unit = unitFor(root)
+    unit.cleanup()
+    assert.equal(fs.existsSync(unit.unitRoot), false)
+    assert.equal(fs.existsSync(root), true, 'the caller-owned scratch root survives')
+    fs.rmSync(root, {recursive: true, force: true})
+})
+
+test('prepareWritingUnit refuses an unsafe material name and an invalid wiring shape', () => {
+    const root = scratch()
+    try {
+        const base = {
+            scratchRoot: root,
+            unitId: 'u-1',
+            product: 'zilliz-docs',
+            groupId: 'node',
+            promptBuilder,
+            repairPromptBuilder,
+            runThread: async() => ({text: ''}),
+        }
+        for (const name of ['../escape.md', '/abs.md', 'sub/../../x.md', '']) {
+            assert.throws(() => prepareWritingUnit({...base, materials: [{name, role: 'fragment', text: 'x', purpose: 'p'}]}),
+                /AGENT_UNIT_MATERIAL_NAME/)
+        }
+        assert.throws(() => prepareWritingUnit({...base, materials: []}), /AGENT_UNIT_MATERIALS_EMPTY/)
+        assert.throws(() => prepareWritingUnit({...base, materials: MATERIALS, unitId: '../u'}), /AGENT_UNIT_ID/)
+        assert.throws(() => prepareWritingUnit({...base, materials: MATERIALS, budgetBytes: 0}), /AGENT_UNIT_BUDGET/)
+        assert.throws(() => prepareWritingUnit({...base, materials: MATERIALS, maxRepairTurns: -1}), /AGENT_UNIT_REPAIR_TURNS/)
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('sanitizePaths replaces a root and its realpath', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-sanitize-'))
+    try {
+        assert.equal(sanitizePaths(`x ${root}/a y`, [[root, '<root>']]), 'x <root>/a y')
+        assert.equal(sanitizePaths('clean', [[root, '<root>']]), 'clean')
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
