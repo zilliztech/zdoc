@@ -556,7 +556,6 @@ function parseBuildDiagnostics(output, sandboxRoot, ok = false) {
     return diagnostics
 }
 
-/** Page ids named by these diagnostics, keyed by the logical cloud page they belong to. */
 /** Page ids named by these diagnostics, keyed by the logical cloud page they belong to.
  * `pageIdToPage` carries both the derived page id and the logical path, because the build
  * prints the id for content diagnostics and the logical path for manual-expansion ones. */
@@ -577,10 +576,6 @@ function attributeDiagnostics(diagnostics, pageIdToPage) {
     return { byPage, unattributed }
 }
 
-/**
- * Copy the group into `<sandboxRoot>/<groupName>` (the basename is part of the contract:
- * `groupContext` validates the group name) and reset the build output directory.
- */
 /** True when `child` is `parent` itself or sits below it (lexical, resolved paths). */
 function within(parent, child) {
     const relative = path.relative(parent, child)
@@ -606,6 +601,10 @@ function assertSandboxIsolation({ groupDir, sandboxRoot, repositoryRoot }) {
     }
 }
 
+/**
+ * Copy the group into `<sandboxRoot>/<groupName>` (the basename is part of the contract:
+ * `groupContext` validates the group name) and reset the build output directory.
+ */
 function prepareSandbox({ groupDir, groupName, sandboxRoot, outputDir }) {
     const sandboxGroup = path.join(sandboxRoot, groupName)
     fs.rmSync(sandboxGroup, { recursive: true, force: true })
