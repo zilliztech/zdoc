@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cli-upstream-lock.schema.json",
+  "title": "CLI Upstream Lock",
+  "description": "Pins the upstream release the CLI reference derives from. The anchor is the release-mapped source commit in the private monorepo (D2: never pin master, so unreleased commands cannot reach public docs). The release tag lives on the public mirror; the source commit is the version-bump commit for that release.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sources"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}}
+  },
+  "$defs": {
+    "sha1": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "isoTimestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?Z$"},
+    "sourceId": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "repository": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+    "relativePath": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(^|/)\\.\\.\\.?(/|$)).+$"},
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "tag", "tagRepository"],
+      "properties": {
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "tag": {"type": "string", "minLength": 1},
+        "tagRepository": {"$ref": "#/$defs/repository"}
+      }
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit"],
+      "properties": {
+        "commit": {"$ref": "#/$defs/sha1"},
+        "contentSha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["version-bump-commit", "release-tag", "run-api-lookup"]},
+        "ref": {"type": "string", "minLength": 1, "description": "Evidence pointer, e.g. the upstream PR that bumped the version."}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "repository", "artifact", "release", "pin", "trackedRef", "lastVerifiedAt"],
+      "properties": {
+        "id": {"$ref": "#/$defs/sourceId"},
+        "repository": {"$ref": "#/$defs/repository"},
+        "artifact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "paths"],
+          "properties": {
+            "kind": {"const": "source-tree"},
+            "paths": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/relativePath"}}
+          }
+        },
+        "release": {"$ref": "#/$defs/release"},
+        "pin": {"$ref": "#/$defs/pin"},
+        "trackedRef": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+        "lastVerifiedAt": {"$ref": "#/$defs/isoTimestamp"},
+        "provenance": {"$ref": "#/$defs/provenance"}
+      }
+    }
+  }
+}

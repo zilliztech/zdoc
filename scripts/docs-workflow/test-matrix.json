@@ -304,6 +304,25 @@
       "reason": "REST OpenAPI fragments feed fragment migration, lifecycle evidence, integrated specs, and publication artifacts; the zh title table (titles.json) is written by the refresh land step alongside fragment changes, and plane-config.json carries the control-plane keyword routing consumed at build time (tag slug) and runtime (endpoint path)."
     },
     {
+      "id": "cli-reference-fragments",
+      "paths": [
+        "packages/docs-tooling/src/reference/cli/**"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/reference/cli/cliFragments.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/cliGen.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/cliDerivationManifest.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:cli-publication-contract",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "CLI reference fragments are the source truth for the generated trilingual CLI pages; the contract gate validates the five schemas, inventory, generator, and derivation manifest so a fragment change cannot silently drift from the generator."
+    },
+    {
       "id": "rest-upstream-pipeline",
       "paths": [
         "packages/docs-tooling/src/reference/rest/upstreamDiff/**",

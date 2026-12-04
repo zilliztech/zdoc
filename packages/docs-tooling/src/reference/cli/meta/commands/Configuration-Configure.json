@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0",
+  "category": "Configuration",
+  "group": "Configure",
+  "commands": [
+    {
+      "command": "zilliz configure clear",
+      "h1": "clear",
+      "dir": "Configuration/Configuration-Configure",
+      "baseName": "Configure-clear",
+      "slug": "/cli/cli/Configure-clear",
+      "sidebarLabel": "clear",
+      "title": "clear | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation clears all stored credentials.",
+      "synopsis": "zilliz configure clear",
+      "examples": "zilliz configure clear",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会清除所有已存储的凭据。"
+        },
+        "ja-JP": {
+          "summary": "この操作は保存されているすべての認証情報をクリアします。"
+        }
+      }
+    },
+    {
+      "command": "zilliz configure get",
+      "h1": "get",
+      "dir": "Configuration/Configuration-Configure",
+      "baseName": "Configure-get",
+      "slug": "/cli/cli/Configure-get",
+      "sidebarLabel": "get",
+      "title": "get | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets a configuration value.",
+      "synopsis": "zilliz configure get <KEY>",
+      "examples": "zilliz configure get output",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作获取一个配置值。",
+          "options": {
+            "KEY": "    表示目标配置项的名称。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は設定値を取得します。",
+          "options": {
+            "KEY": "    対象の設定項目の名前を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "KEY",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the name of the target configuration item."
+        }
+      ]
+    },
+    {
+      "command": "zilliz configure list",
+      "h1": "list",
+      "dir": "Configuration/Configuration-Configure",
+      "baseName": "Configure-list",
+      "slug": "/cli/cli/Configure-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists all configuration values.",
+      "synopsis": "zilliz configure list",
+      "examples": "zilliz configure list",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出所有配置值。"
+        },
+        "ja-JP": {
+          "summary": "この操作はすべての設定値を一覧表示します。"
+        }
+      }
+    },
+    {
+      "command": "zilliz configure set",
+      "h1": "set",
+      "dir": "Configuration/Configuration-Configure",
+      "baseName": "Configure-set",
+      "slug": "/cli/cli/Configure-set",
+      "sidebarLabel": "set",
+      "title": "set | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation sets a configuration value.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nYou can also run `zilliz configure` instead, and follow the interactive guidance. Setting `api_key` can be used as an alternative to `zilliz login`.\n\n</Admonition>",
+      "synopsis": "zilliz configure set <KEY> <VALUE>",
+      "examples": "# set api key\nzilliz configure set api_key <YOUR_API_KEY>",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于设置配置值。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n您也可以改为运行 `zilliz configure`，并按照交互式指引进行操作。设置 `api_key` 可作为 `zilliz login` 的替代方案。\n\n</Admonition>",
+          "options": {
+            "KEY": "    指示配置项的名称。目前，只有 `api_key` 适用。",
+            "VALUE": "    指示配置项的值。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は構成値を設定します。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n`zilliz configure` を代わりに実行し、対話型ガイダンスに従うこともできます。`api_key` の設定は、`zilliz login` の代替として使用できます。\n\n</Admonition>",
+          "options": {
+            "KEY": "    構成項目の名前を示します。現在は、`api_key` のみが適用可能です。",
+            "VALUE": "    構成項目の値を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "KEY",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the name of a configuration item. Currently, only `api_key` is applicable."
+        },
+        {
+          "kind": "argument",
+          "flag": "VALUE",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the value of the configuration item."
+        }
+      ]
+    }
+  ]
+}

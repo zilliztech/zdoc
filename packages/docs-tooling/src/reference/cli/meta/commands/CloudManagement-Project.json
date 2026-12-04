@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "1.0",
+  "category": "CloudManagement",
+  "group": "Project",
+  "commands": [
+    {
+      "command": "zilliz project create",
+      "h1": "create",
+      "dir": "CloudManagement/CloudManagement-Project",
+      "baseName": "Project-create",
+      "slug": "/cli/cli/Project-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": "v1.4.x",
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a new project.",
+      "synopsis": "zilliz project create\n--name <value>\n--plan <value>\n[--region <value>]\n[--api-key <value>]",
+      "examples": "# Create a project without regions\nzilliz project create --name my-project --plan Standard\n\n# Create a project with multiple regions\nzilliz project create --name my-project --plan Standard --region aws-us-east-1 --region gcp-us-west1",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作将创建一个新项目。",
+          "description": "创建一个新的 Zilliz Cloud 项目。当您希望在创建项目时绑定区域时，可使用 `--region` 一次或多次。",
+          "options": {
+            "--name": "    指定项目名称。",
+            "--plan": "    指定订阅计划。可选值：`Standard`、`Enterprise`、`BusinessCritical`。",
+            "--region": "    指定要绑定的区域 ID（可重复，例如 `--region aws-us-east-1 --region gcp-us-west1`）。",
+            "--api-key": "    为此命令指定 API 密钥。此值将覆盖环境变量中的 API 密钥或已配置的 API 密钥。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は新しいプロジェクトを作成します。",
+          "description": "新しい Zilliz Cloud プロジェクトを作成します。プロジェクト作成時にリージョンをバインドしたい場合は、`--region` を1回以上使用します。",
+          "options": {
+            "--name": "    プロジェクト名を指定します。",
+            "--plan": "    サブスクリプションプランを指定します。選択肢: `Standard`、`Enterprise`、`BusinessCritical`。",
+            "--region": "    バインドするリージョン ID を指定します（繰り返し指定可能。例: `--region aws-us-east-1 --region gcp-us-west1`）。",
+            "--api-key": "    このコマンドの API key を指定します。この値は、環境変数または設定済みの API key を上書きします。"
+          }
+        }
+      },
+      "description": "Creates a new Zilliz Cloud project. Use `--region` one or more times when you want to bind regions during project creation.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the project name."
+        },
+        {
+          "kind": "option",
+          "flag": "--plan",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the subscription plan. Choices: `Standard`, `Enterprise`, `BusinessCritical`."
+        },
+        {
+          "kind": "option",
+          "flag": "--region",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the region IDs to bind (repeatable, e.g. `--region aws-us-east-1 --region gcp-us-west1`)."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies an API key for this command. This value overrides the environment or configured API key."
+        }
+      ]
+    },
+    {
+      "command": "zilliz project describe",
+      "h1": "describe",
+      "dir": "CloudManagement/CloudManagement-Project",
+      "baseName": "Project-describe",
+      "slug": "/cli/cli/Project-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets the details of a project.",
+      "synopsis": "zilliz project describe\n--project-id <value>\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz project describe --project-id proj-xxxxxxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作获取项目的详细信息。",
+          "options": {
+            "--project-id": "    **[必填]**\n\n    表示项目 ID，类似于 `proj-xxxxx`。",
+            "--output": "    表示输出格式。可能的值有：\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はプロジェクトの詳細を取得します。",
+          "options": {
+            "--project-id": "    `proj-xxxxx` のようなプロジェクト ID を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a project ID, which is similar to `proj-xxxxx`."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz project list",
+      "h1": "list",
+      "dir": "CloudManagement/CloudManagement-Project",
+      "baseName": "Project-list",
+      "slug": "/cli/cli/Project-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists all projects.",
+      "synopsis": "zilliz project list\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz project list",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作列出所有项目。",
+          "options": {
+            "--output": "    指示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はすべてのプロジェクトを一覧表示します。",
+          "options": {
+            "--output": "    出力形式を指定します。使用可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz project upgrade",
+      "h1": "upgrade",
+      "dir": "CloudManagement/CloudManagement-Project",
+      "baseName": "Project-upgrade",
+      "slug": "/cli/cli/Project-upgrade",
+      "sidebarLabel": "upgrade",
+      "title": "upgrade | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation upgrades a project's subscription plan.",
+      "synopsis": "zilliz project upgrade [OPTIONS]",
+      "examples": "zilliz project upgrade --project-id proj-xxxxxxxxxxxx --plan Enterprise",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会升级项目的订阅计划。",
+          "options": {
+            "--project-id": "    **[必填]**\n\n    表示项目 ID，类似于 `proj-xxxxx`。",
+            "--plan": "    表示目标订阅计划。可能的值包括：<include lang=\"en-US\">`Serverless`、`Standard`、</include>`Enterprise`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、プロジェクトのサブスクリプションプランをアップグレードします。",
+          "options": {
+            "--project-id": "    `proj-xxxxx` に似たプロジェクト ID を示します。",
+            "--plan": "    対象のサブスクリプションプランを示します。指定可能な値: <include lang=\"en-US\">`Serverless`, `Standard`, </include>`Enterprise`."
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a project ID, which is similar to `proj-xxxxx`."
+        },
+        {
+          "kind": "option",
+          "flag": "--plan",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a target subscription plan. Possible values: <include lang=\"en-US\">`Serverless`, `Standard`, </include>`Enterprise`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz project add-regions",
+      "h1": "add-regions",
+      "dir": "CloudManagement/CloudManagement-Project",
+      "baseName": "Project-addregions",
+      "slug": "/cli/cli/Project-addregions",
+      "sidebarLabel": "add-regions",
+      "title": "add-regions | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation binds additional regions to an existing project.",
+      "synopsis": "zilliz project add-regions\n--project-id <value>\n--region <value>\n[--api-key <value>]",
+      "examples": "zilliz project add-regions --project-id proj-xxxx --region aws-us-east-1\nzilliz project add-regions --project-id proj-xxxx --region aws-us-east-1 --region gcp-us-west1",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作将附加区域绑定到现有项目。",
+          "description": "将附加区域绑定到现有的 Zilliz Cloud 项目。重复 `--region` 可在一条命令中添加多个区域。",
+          "options": {
+            "--project-id": "    指定要绑定附加区域的项目 ID。",
+            "--region": "    要添加的区域 ID（可重复，例如 **--region aws-us-east-1 --region gcp-us-west1**）。",
+            "--api-key": "    为此命令指定 API 密钥。此值会覆盖环境变量中的 API 密钥或已配置的 API 密钥。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、既存のプロジェクトに追加のリージョンを関連付けます。",
+          "description": "既存の Zilliz Cloud プロジェクトに追加のリージョンを関連付けます。`--region` を繰り返すことで、1 つのコマンドで複数のリージョンを追加できます。",
+          "options": {
+            "--project-id": "    追加のリージョンを関連付けるプロジェクト ID を指定します。",
+            "--region": "    追加するリージョン ID（繰り返し指定可能。例: **--region aws-us-east-1 --region gcp-us-west1**）。",
+            "--api-key": "    このコマンド用の API キーを指定します。この値は、環境変数または設定済みの API キーを上書きします。"
+          }
+        }
+      },
+      "description": "Binds additional regions to an existing Zilliz Cloud project. Repeat `--region` to add multiple regions in one command.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the project ID to bind additional regions to."
+        },
+        {
+          "kind": "option",
+          "flag": "--region",
+          "aliases": [],
+          "type": "array",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Region IDs to add (repeatable, e.g. **--region aws-us-east-1 --region gcp-us-west1**)."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies an API key for this command. This value overrides the environment or configured API key."
+        }
+      ]
+    }
+  ]
+}

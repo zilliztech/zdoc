@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "1.0",
+  "category": "DataOperations",
+  "group": "Database",
+  "commands": [
+    {
+      "command": "zilliz database create",
+      "h1": "create",
+      "dir": "DataOperations/DataOperations-Database",
+      "baseName": "Database-create",
+      "slug": "/cli/cli/Database-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a new database. (Dedicated only)",
+      "synopsis": "zilliz database create\n--name <value>\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]\n[--body <value>]",
+      "examples": "zilliz database create --name my_database",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会创建一个新的 Database。（仅 Dedicated）",
+          "description": "在 Zilliz Cloud 中，Database 是用于组织和管理数据的逻辑单元。为了增强数据安全性并支持多租户，您可以创建多个 Database，以逻辑方式隔离不同应用程序或租户的数据。例如，您创建一个 Database 来存储用户 A 的数据，并为用户 B 创建另一个 Database。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令适用于 Dedicated 集群。\n\n</Admonition>",
+          "options": {
+            "--name": "    指示 Database 名称。\n\n    该值应为不超过 255 个字符的字母数字字符串，且以**下划线（_）或字母**开头。",
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略标题行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--body": "    指示原始 JSON 请求体（或 `file://path`）。\n\n    JSON 应匹配以下 Schema。具体示例请参见 [创建 Database](/reference/restful/create-database-v2)。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"create database\",\n        \"dbName\": {\n            \"type\": \"string\",\n            \"description\": \"The name of the database which the collection belongs to. Setting this to a non-existing database results in an error.\"\n        },\n        \"properties\": {\n            \"type\": \"object\",\n            \"description\": \"The properties of the new database in key-value pairs.\",\n            \"properties\": {\n                \"database.replica.number\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The number of replicas for the new database.\"\n                },\n                \"database.resource_groups\": {\n                    \"type\": \"string\",\n                    \"description\": \"The names of the resource groups associated with the new database in a common-separated list.\"\n                },\n                \"database.diskQuota.mb\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The maximum size of the disk space for the new database, in megabytes (MB).\"\n                },\n                \"database.max.collections\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The maximum number of collections allowed in the new database.\"\n                },\n                \"database.force.deny.writing\": {\n                    \"type\": \"boolean\",\n                    \"description\": \"Whether to force the new database to deny writing operations.\"\n                },\n                \"database.force.deny.reading\": {\n                    \"type\": \"boolean\",\n                    \"description\": \"Whether to force the new database to deny reading operations.\"\n                }\n            }\n        }\n    }\n    ```"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は新しいデータベースを作成します。（Dedicated のみ）",
+          "description": "Zilliz Cloud では、データベースはデータを整理および管理するための論理単位として機能します。データセキュリティを強化し、マルチテナンシーをサポートするために、複数のデータベースを作成して、異なるアプリケーションやテナントのデータを論理的に分離できます。たとえば、ユーザー A のデータを保存するためのデータベースを 1 つ作成し、ユーザー B のために別のデータベースを作成できます。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこのコマンドは Dedicated クラスターに適用されます。\n\n</Admonition>",
+          "options": {
+            "--name": "    データベース名を指定します。 \n\n    値は 255 文字以内の英数字の文字列で、**アンダースコア (_) または英字で始まる**必要があります。",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。",
+            "--body": "    生の JSON ボディ（または `file://path`）を指定します。\n\n    The JSON should match the following スキーマ. For concrete examples, refer to [Create データベース](/reference/restful/create-database-v2).\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"create database\",\n        \"dbName\": {\n            \"type\": \"string\",\n            \"description\": \"The name of the database which the collection belongs to. Setting this to a non-existing database results in an error.\"\n        },\n        \"properties\": {\n            \"type\": \"object\",\n            \"description\": \"The properties of the new database in key-value pairs.\",\n            \"properties\": {\n                \"database.replica.number\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The number of replicas for the new database.\"\n                },\n                \"database.resource_groups\": {\n                    \"type\": \"string\",\n                    \"description\": \"The names of the resource groups associated with the new database in a common-separated list.\"\n                },\n                \"database.diskQuota.mb\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The maximum size of the disk space for the new database, in megabytes (MB).\"\n                },\n                \"database.max.collections\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The maximum number of collections allowed in the new database.\"\n                },\n                \"database.force.deny.writing\": {\n                    \"type\": \"boolean\",\n                    \"description\": \"Whether to force the new database to deny writing operations.\"\n                },\n                \"database.force.deny.reading\": {\n                    \"type\": \"boolean\",\n                    \"description\": \"Whether to force the new database to deny reading operations.\"\n                }\n            }\n        }\n    }\n    ```"
+          }
+        }
+      },
+      "description": "In Zilliz Cloud, a database serves as a logical unit for organizing and managing data. To enhance data security and support multi-tenancy, you can create multiple databases to isolate data for different applications or tenants logically. For example, you create a database to store user A's data and another database for user B.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command applies to Dedicated clusters.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the database name. \n\n    The value should be an alphanumeric string of no more than 255 characters , starting **with an underscore (_) or a letter**."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "json",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the raw JSON body (or `file://path`).\n\n    The JSON should match the following schema. For concrete examples, refer to [Create Database](/reference/restful/create-database-v2).\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"create database\",\n        \"dbName\": {\n            \"type\": \"string\",\n            \"description\": \"The name of the database which the collection belongs to. Setting this to a non-existing database results in an error.\"\n        },\n        \"properties\": {\n            \"type\": \"object\",\n            \"description\": \"The properties of the new database in key-value pairs.\",\n            \"properties\": {\n                \"database.replica.number\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The number of replicas for the new database.\"\n                },\n                \"database.resource_groups\": {\n                    \"type\": \"string\",\n                    \"description\": \"The names of the resource groups associated with the new database in a common-separated list.\"\n                },\n                \"database.diskQuota.mb\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The maximum size of the disk space for the new database, in megabytes (MB).\"\n                },\n                \"database.max.collections\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The maximum number of collections allowed in the new database.\"\n                },\n                \"database.force.deny.writing\": {\n                    \"type\": \"boolean\",\n                    \"description\": \"Whether to force the new database to deny writing operations.\"\n                },\n                \"database.force.deny.reading\": {\n                    \"type\": \"boolean\",\n                    \"description\": \"Whether to force the new database to deny reading operations.\"\n                }\n            }\n        }\n    }\n    ```"
+        }
+      ]
+    },
+    {
+      "command": "zilliz database describe",
+      "h1": "describe",
+      "dir": "DataOperations/DataOperations-Database",
+      "baseName": "Database-describe",
+      "slug": "/cli/cli/Database-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets details of a database. (Dedicated only)\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command applies to Dedicated clusters.\n\n</Admonition>",
+      "synopsis": "zilliz database describe\n--name <value>\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz database describe --name my_database",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作可获取 Database 的详细信息。（仅 Dedicated）\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令适用于 Dedicated 集群。\n\n</Admonition>",
+          "options": {
+            "--name": "    指示 Database 名称。",
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略标题行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はデータベースの詳細を取得します。（Dedicated のみ）\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこのコマンドは Dedicated クラスターに適用されます。\n\n</Admonition>",
+          "options": {
+            "--name": "    データベース名を示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    ndicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz database drop",
+      "h1": "drop",
+      "dir": "DataOperations/DataOperations-Database",
+      "baseName": "Database-drop",
+      "slug": "/cli/cli/Database-drop",
+      "sidebarLabel": "drop",
+      "title": "drop | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation drops a database. (Dedicated only)\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command applies to Dedicated clusters.\n\n</Admonition>",
+      "synopsis": "zilliz database drop\n--name <value>\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz database drop --name my_database",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除 Database。（仅 Dedicated）\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令适用于 Dedicated 集群。\n\n</Admonition>",
+          "options": {
+            "--name": "    指示要删除的 Database 名称。",
+            "--output": "    指示输出格式。可选值：\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--yes": "    指示是否跳过确认提示。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はデータベースを削除します。（Dedicated のみ）\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこのコマンドは Dedicated クラスターに適用されます。\n\n</Admonition>",
+          "options": {
+            "--name": "    削除するデータベース名を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。",
+            "--yes": "    確認プロンプトをスキップするかどうかを指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the database name to drop."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to skip the confirmation prompt."
+        }
+      ]
+    },
+    {
+      "command": "zilliz database list",
+      "h1": "list",
+      "dir": "DataOperations/DataOperations-Database",
+      "baseName": "Database-list",
+      "slug": "/cli/cli/Database-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists all databases.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command applies to Dedicated clusters.\n\n</Admonition>",
+      "synopsis": "zilliz database list\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz database list",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出所有 Database。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令适用于 Dedicated 集群。\n\n</Admonition>",
+          "title": "列出 | Cloud",
+          "options": {
+            "--output": "    指示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はすべてのデータベースを一覧表示します。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command applies to Dedicated クラスター.\n\n</Admonition>",
+          "options": {
+            "--output": "    出力形式を指定します。使用可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    }
+  ]
+}
