@@ -3,7 +3,8 @@
 // Contract tests for the shared-docs cloud-pages drafting stage: the layer-2 agent that turns
 // a pinned SDK source diff into cloud-only page drafts and proves each draft with a real
 // `shared-docs build`. Covers the language-agnostic path (two synthetic SDKs with completely
-// different shapes), the no-op and truncated-diff paths, every `CLOUD_SOURCE_*` wiring stop,
+// different shapes), the one-repository and two-repository checkout topologies (including the
+// swapped pair), the no-op and truncated-diff paths, every `CLOUD_SOURCE_*` wiring stop,
 // prompt-injection neutralization, the fabricated-link proof, decision D4 (allow_new_pages),
 // per-page quarantine when one draft breaks the build, every degrade-safe exit (missing key,
 // HTTP 500, nonce echo), and the CLI contract. The model is always a stub; the build gate is
@@ -125,12 +126,16 @@ async function temp(prefix) {
 }
 
 /**
- * One synthetic shared-docs group plus the single upstream checkout that plays both roles the
- * CLI contract gives `--repo`: the SDK source repository the watcher diffs, and the pinned
- * web-content tree the build links against.
+ * One synthetic shared-docs group plus its checkouts.
+ *
+ * By default a single checkout plays both roles the CLI can give `--repo` and `--source-repo`
+ * (a single-repository SDK). `splitRepos: true` builds the real topology: `docsRepo` holds the
+ * pinned `source.dir` tree the build reads, and `sourceRepo` holds the watched SDK files and the
+ * commit `cloud-source.lock.yaml` pins.
  */
 async function writeFixture(root, {
     shape = TS,
+    splitRepos = false,
     withWebPages = true,
     cloudPages = [
         { logical: shape.page, file: shape.file, body: shape.body },
@@ -146,37 +151,50 @@ async function writeFixture(root, {
     withLock = true,
 } = {}) {
     const repo = path.join(root, 'upstream')
-    await mkdir(repo, { recursive: true })
-    git(repo, ['init', '--quiet', '--initial-branch=master', '--object-format=sha1', '--template='])
-    const write = async (relative, text) => {
-        const file = path.join(repo, relative)
-        await mkdir(path.dirname(file), { recursive: true })
-        await writeFile(file, text)
+    const sourceRepo = splitRepos ? path.join(root, 'sdk-source') : repo
+    for (const directory of new Set([repo, sourceRepo])) {
+        await mkdir(directory, { recursive: true })
+        git(directory, ['init', '--quiet', '--initial-branch=master', '--object-format=sha1', '--template='])
     }
+    const writeIn = (directory, relative, text) => {
+        const file = path.join(directory, relative)
+        return mkdir(path.dirname(file), { recursive: true }).then(() => writeFile(file, text))
+    }
+    const commitAll = (directory, message) => {
+        git(directory, ['add', '.'])
+        git(directory, ['-c', 'commit.gpgsign=false', 'commit', '--quiet', '--allow-empty', '-m', message])
+        return git(directory, ['rev-parse', 'HEAD'])
+    }
+    const write = async (relative, text) => writeIn(sourceRepo, relative, text)
+    // The docs checkout's own pins. In the single-repository fixture they are the same commits
+    // that carry the SDK source; in the split fixture they are a separate, SDK-free history.
+    let docsFrom
+    let docsTo
     if (withWebPages) {
-        await write(`${shape.sourceDir}/Storage.md`, '# Storage\n\n## S3\n\nS3 options.\n')
-        await write(`${shape.sourceDir}/Client/Client.md`, '# Client()\n\nCreates a client.\n')
+        await writeIn(repo, `${shape.sourceDir}/Storage.md`, '# Storage\n\n## S3\n\nS3 options.\n')
+        await writeIn(repo, `${shape.sourceDir}/Client/Client.md`, '# Client()\n\nCreates a client.\n')
+    }
+    if (splitRepos) {
+        docsFrom = commitAll(repo, 'docs-before')
+        docsTo = commitAll(repo, 'docs-after')
     }
     await write(shape.sourcePath, sourceBefore)
     for (const extra of extraSourceFiles) await write(extra.path, extra.before)
-    git(repo, ['add', '.'])
-    git(repo, ['-c', 'commit.gpgsign=false', 'commit', '--quiet', '-m', 'before'])
-    const from = git(repo, ['rev-parse', 'HEAD'])
+    const from = commitAll(sourceRepo, 'before')
+    if (!splitRepos) docsFrom = from
     await write(shape.sourcePath, sourceAfter)
     for (const extra of extraSourceFiles) await write(extra.path, extra.after ?? extra.before)
-    git(repo, ['add', '.'])
-    git(repo, ['-c', 'commit.gpgsign=false', 'commit', '--quiet', '-m', 'after'])
-    const to = git(repo, ['rev-parse', 'HEAD'])
+    const to = commitAll(sourceRepo, 'after')
+    if (!splitRepos) docsTo = to
     // A commit reachable only from its own root: pinning it makes the lock and the tracked
     // branch diverge, which is the case the adapter must fail closed on.
     let orphan = null
     if (pin === 'orphan') {
-        git(repo, ['checkout', '--quiet', '--orphan', 'orphaned'])
+        git(sourceRepo, ['checkout', '--quiet', '--orphan', 'orphaned'])
         await write('orphan.txt', 'orphan\n')
-        git(repo, ['add', 'orphan.txt'])
-        git(repo, ['-c', 'commit.gpgsign=false', 'commit', '--quiet', '-m', 'orphan'])
-        orphan = git(repo, ['rev-parse', 'HEAD'])
-        git(repo, ['checkout', '--quiet', 'master'])
+        const orphanCommit = commitAll(sourceRepo, 'orphan')
+        orphan = orphanCommit
+        git(sourceRepo, ['checkout', '--quiet', 'master'])
     }
 
     const sharedDocs = path.join(root, 'shared-docs')
@@ -184,7 +202,7 @@ async function writeFixture(root, {
     await mkdir(path.join(groupDir, 'content'), { recursive: true })
     await writeFile(path.join(groupDir, 'source.yaml'),
         'schema_version: 1\nrepository: https://github.com/milvus-io/web-content\ntrack: master\n')
-    await writeFile(path.join(groupDir, 'lock.yaml'), `schema_version: 1\ncurrent: ${from}\nnext: ${to}\n`)
+    await writeFile(path.join(groupDir, 'lock.yaml'), `schema_version: 1\ncurrent: ${docsFrom}\nnext: ${docsTo}\n`)
     const metadata = withWebPages
         ? ['metadata:', '  Storage.md:', '    description: Configures remote storage.', '  Client/Client.md:', '    description: Creates a client.']
         : []
@@ -222,13 +240,17 @@ async function writeFixture(root, {
         await writeFile(path.join(groupDir, 'cloud-source.lock.yaml'),
             `schema_version: 1\nwatchers:\n  volume-manager:\n    commit: ${pinCommit}\n`)
     }
-    return { sharedDocs, groupDir, repo, from, to, outDir: path.join(root, 'out'), shape }
+    return { sharedDocs, groupDir, repo, sourceRepo, splitRepos, from, to,
+        docsFrom, docsTo, outDir: path.join(root, 'out'), shape }
 }
 
 const run = (fixture, overrides = {}) => proposeCloudPages({
     sharedDocsPath: fixture.sharedDocs,
     group: fixture.shape.group,
     repoPath: fixture.repo,
+    // Pass the SDK checkout explicitly whenever the fixture has one; omitting the option (the
+    // single-repository fallback) has its own test.
+    ...(fixture.splitRepos ? { sourceRepoPath: fixture.sourceRepo } : {}),
     outDir: fixture.outDir,
     baseUrl: 'https://gateway.example/v1',
     apiKeyEnv: API_KEY_ENV,
@@ -368,6 +390,75 @@ test('is a clean no-op when no watched source changed', SLOW, async() => {
         assert.equal(document.degraded, false)
         assert.match(await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.md'), 'utf8'), /No cloud-content proposals\./)
         assert.equal(result.report.pages.every(page => page.gate.status === 'up_to_date'), true)
+    } finally { await cleanup() }
+})
+
+test('drafts and build-proves a page across two separate checkouts', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-two-repos-')
+    try {
+        const fixture = await writeFixture(root, { splitRepos: true })
+        // The fixture really is two repositories: the SDK commit is ours, the docs pins are not
+        // reachable from the SDK checkout and vice versa.
+        assert.notEqual(fixture.repo, fixture.sourceRepo)
+        assert.equal(existsSync(path.join(fixture.repo, TS.sourcePath)), false)
+        assert.equal(existsSync(path.join(fixture.sourceRepo, TS.sourceDir)), false)
+        assert.throws(() => git(fixture.repo, ['cat-file', '-e', fixture.from]))
+        assert.throws(() => git(fixture.sourceRepo, ['cat-file', '-e', fixture.docsFrom]))
+
+        process.env[API_KEY_ENV] = 'k'
+        const messages = []
+        const result = await run(fixture, {
+            fetchImpl: recordingGateway(JSON.stringify({ items: [draftItem(fixture)] }), messages),
+        })
+        assert.equal(result.report.summary.actionable, 1, JSON.stringify({ summary: result.report.summary, rejected: result.report.rejected }))
+        assert.equal(result.report.gate.status, 'passed')
+        // The report names both checkouts, and says the fallback was not used.
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        assert.equal(report.repos.docs, fixture.repo)
+        assert.equal(report.repos.source, fixture.sourceRepo)
+        assert.equal(report.repos.source_fallback, false)
+        assert.equal(report.diff.watchers[0].from, fixture.from)
+        assert.equal(report.diff.watchers[0].to, fixture.to)
+        // The prompt carries the SDK diff and the docs-derived page index, each from its own
+        // checkout.
+        const prompt = messages[0].map(message => message.content).join('\n')
+        assert.ok(prompt.includes(TS.sourcePath))
+        assert.ok(prompt.includes('Storage.md  (upstream page Storage.md)'))
+    } finally { await cleanup() }
+})
+
+test('fails closed when the two checkouts are swapped instead of drafting from the wrong tree', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-two-repos-swap-')
+    try {
+        const fixture = await writeFixture(root, { splitRepos: true })
+        process.env[API_KEY_ENV] = 'k'
+        let calls = 0
+        // `--repo` gets the SDK tree and `--source-repo` the docs tree: exactly the mistake this
+        // flag exists to prevent. Observed stop: CLOUD_SOURCE_PIN_MISSING, because the SDK pin
+        // is not a commit of the docs checkout.
+        await assert.rejects(run(fixture, {
+            repoPath: fixture.sourceRepo,
+            sourceRepoPath: fixture.repo,
+            fetchImpl: () => { calls += 1 },
+        }), /CLOUD_SOURCE_(?:PIN_MISSING|TRACK_MISSING|LOCK_ANCESTRY)/)
+        assert.equal(calls, 0, 'a swapped pair must not reach the model')
+        assert.equal(existsSync(path.join(fixture.outDir, 'cloud-pages-proposals.json')), false)
+    } finally { await cleanup() }
+})
+
+test('records when --source-repo was omitted and fell back to --repo', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-single-repo-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        const result = await run(fixture, {
+            fetchImpl: gateway(JSON.stringify({ items: [draftItem(fixture)] })),
+        })
+        assert.equal(result.report.summary.actionable, 1, JSON.stringify(result.report.summary))
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        assert.equal(report.repos.docs, fixture.repo)
+        assert.equal(report.repos.source, fixture.repo)
+        assert.equal(report.repos.source_fallback, true)
     } finally { await cleanup() }
 })
 
@@ -695,15 +786,22 @@ test('degrades with exit 0 on a nonce echo and never leaks the nonce into the ar
 test('--help documents the CLI and a bad argument is a wiring error', SLOW, () => {
     const help = spawnSync('node', [SCRIPT, '--help'], { encoding: 'utf8', timeout: CHILD_TIMEOUT_MS })
     assert.equal(help.status, 0, help.stderr)
-    for (const flag of ['--shared-docs', '--repo', '--out', '--base-url', '--model', '--group',
+    for (const flag of ['--shared-docs', '--repo', '--source-repo', '--out', '--base-url', '--model', '--group',
         '--api-key-env', '--report-out', '--timeout-ms', '--retries', '--max-prompt-bytes', '--max-diff-bytes']) {
         assert.ok(help.stdout.includes(flag), flag)
     }
+    // The fallback is documented, not implied.
+    assert.match(help.stdout, /Defaults to --repo/)
     const missing = spawnSync('node', [SCRIPT, '--shared-docs', 'x'], { encoding: 'utf8', timeout: CHILD_TIMEOUT_MS })
     assert.equal(missing.status, 1)
     assert.match(missing.stderr, /Usage: node scripts\/docs-workflow\/shared-docs-cloud-pages-propose\.js/)
     const bare = spawnSync('node', [SCRIPT, 'not-a-flag'], { encoding: 'utf8', timeout: CHILD_TIMEOUT_MS })
     assert.equal(bare.status, 1)
+    // A misspelt option must not silently fall back to the docs checkout.
+    const typo = spawnSync('node', [SCRIPT, '--shared-docs', 'x', '--repo', 'y', '--source_repo', 'z'],
+        { encoding: 'utf8', timeout: CHILD_TIMEOUT_MS })
+    assert.equal(typo.status, 1)
+    assert.match(typo.stderr, /Unknown option: --source_repo/)
 })
 
 test('acceptItem drops a self-declared validation verdict and re-validates for real', () => {

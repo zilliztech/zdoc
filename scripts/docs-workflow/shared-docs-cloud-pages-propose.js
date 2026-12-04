@@ -12,6 +12,15 @@
 // into a language-agnostic Git diff plus a compact OpenAPI summary, so node, rust and every
 // future SDK share this file unchanged — no parser, no AST, no per-language branch.
 //
+// Two checkouts are involved and they are not interchangeable. `--repo` is the docs checkout:
+// the one `shared-docs build --repo` reads, holding `manual.yaml`'s `source.dir` tree at the
+// `lock.yaml` pins, and the one the sandbox gate builds against. `--source-repo` is the SDK
+// checkout: the one holding the watched `source_globs` files and the commit
+// `cloud-source.lock.yaml` pins. For node those are `milvus-io/web-content` and
+// `milvus-io/milvus-sdk-node`. `--source-repo` defaults to `--repo`, which is only correct for
+// an SDK whose source lives in the docs repository; the report records `repos.source_fallback`
+// so the two cases never look alike.
+//
 // Page identity is the `manual.yaml` contract, not a filename convention. `manual.cloud_pages`
 // is a map from the upstream page path (for example `Volume/VolumeManager.md`) to
 // `{file: VolumeManager.md}`, where `file` is the bare content filename under
@@ -119,8 +128,17 @@ const EVIDENCE_SOURCES = ['sdk-source', 'rest-openapi', 'content-page', 'manual-
 const SAFE_CONTENT_FILENAME = /^[A-Za-z0-9][A-Za-z0-9._-]*\.md$/
 
 function usage() {
-    return 'Usage: node scripts/docs-workflow/shared-docs-cloud-pages-propose.js --shared-docs <groupDir> --repo <upstream-checkout> --out <dir> --base-url <url> --model <id> [--group <name>] [--api-key-env AGENTIC_PROVIDER_API_KEY] [--report-out <path>] [--timeout-ms 300000] [--retries 3] [--max-prompt-bytes 120000] [--max-diff-bytes 65536] [--max-gate-builds 12] [--sandbox <dir>]'
+    return 'Usage: node scripts/docs-workflow/shared-docs-cloud-pages-propose.js --shared-docs <groupDir> --repo <docs-checkout> [--source-repo <sdk-checkout>] --out <dir> --base-url <url> --model <id> [--group <name>] [--api-key-env AGENTIC_PROVIDER_API_KEY] [--report-out <path>] [--timeout-ms 300000] [--retries 3] [--max-prompt-bytes 120000] [--max-diff-bytes 65536] [--max-gate-builds 12] [--sandbox <dir>]\n' +
+        '  --repo         the docs checkout the manual builds from (`shared-docs build --repo`).\n' +
+        '  --source-repo  the SDK checkout holding the watched source files and the commit cloud-source.lock.yaml pins.\n' +
+        '                 Defaults to --repo, which is only correct when the SDK source lives in the docs repository.'
 }
+
+const CLI_FLAGS = new Set([
+    'shared-docs', 'repo', 'source-repo', 'out', 'base-url', 'model', 'group', 'api-key-env',
+    'report-out', 'timeout-ms', 'retries', 'max-prompt-bytes', 'max-diff-bytes', 'max-gate-builds',
+    'sandbox', 'help',
+])
 
 function fail(message) {
     throw new Error(message)
@@ -447,6 +465,10 @@ function parseSourceEvidenceRef(ref, changedPaths) {
  * Ground every evidence ref on something this run actually read: a changed source path with a
  * real symbol, a declared OpenAPI operation or schema, the page's own content file, or the
  * logical page path. The contract itself only requires a nonempty string.
+ *
+ * The symbol check is a substring test against the changed file and its diff, not an identifier
+ * scan: a short symbol such as `search` also matches inside `research`. It is a cheap
+ * hallucination filter in front of the build gate, not proof that a declaration exists.
  */
 function evidenceProblem(item, { changedPaths, symbolText, openApiRefs, openApiSummary, page, contentFile }) {
     // The lane's raison d'être is grounding a Cloud page in the SDK source, so every item must
@@ -756,6 +778,7 @@ function readChangedFileText({ repoPath, headCommit, change }) {
 async function proposeCloudPages({
     sharedDocsPath = 'shared-docs',
     repoPath,
+    sourceRepoPath = null,
     group,
     outDir,
     reportOutPath,
@@ -785,6 +808,19 @@ async function proposeCloudPages({
     }
     const groupRelative = path.relative(path.resolve(repositoryRoot), groupDir).split(path.sep).join('/')
 
+    // Two different repositories feed this stage and they are not interchangeable:
+    //   - the SDK source checkout holds the watched `src/**` files, the commit
+    //     `cloud-source.lock.yaml` pins, and the tracked branch;
+    //   - the docs checkout holds `manual.yaml`'s `source.dir` tree at the `lock.yaml` pins and
+    //     is what `shared-docs build --repo` reads.
+    // `--repo` is the docs checkout because that is what it means to the build. `--source-repo`
+    // is the SDK checkout. Omitting `--source-repo` falls back to `--repo`, which is only correct
+    // for an SDK whose source lives in the docs repository itself; the report records the
+    // fallback so a reviewer can tell the two cases apart.
+    const docsRepo = path.resolve(repoPath)
+    const sourceRepo = path.resolve(sourceRepoPath ?? repoPath)
+    const sourceRepoFallback = sourceRepoPath === null || sourceRepoPath === undefined
+
     const configFile = path.join(groupDir, 'cloud-source.yaml')
     const lockFile = path.join(groupDir, 'cloud-source.lock.yaml')
     const configText = readText(configFile, { optional: true })
@@ -807,7 +843,9 @@ async function proposeCloudPages({
     let diff
     try {
         diff = await extractCloudSourceDiff({
-            config, lock, upstream: repoPath, maxDiffBytes, repositoryRoot: path.resolve(repositoryRoot),
+            // The watcher pin and the tracked branch live in the SDK checkout, never in the
+            // docs checkout: `cloud-source.lock.yaml` pins an SDK commit.
+            config, lock, upstream: sourceRepo, maxDiffBytes, repositoryRoot: path.resolve(repositoryRoot),
         })
     } catch (error) {
         if (error instanceof CloudSourceDiffError) fail(`${error.code}: ${error.message}`)
@@ -815,13 +853,13 @@ async function proposeCloudPages({
     }
 
     // The web-content pins are the build's link universe: both locked trees publish pages, so
-    // the union is what a link can legitimately reach.
+    // the union is what a link can legitimately reach. They are commits of the docs checkout.
     const webContentLockText = readText(path.join(groupDir, 'lock.yaml'), { optional: true })
     if (webContentLockText === undefined) fail(`Missing ${groupRelative}/lock.yaml; the manual group's pinned upstream trees are required`)
     const webContentLock = parseLock(webContentLockText, { file: `${groupRelative}/lock.yaml` })
     if ('errors' in webContentLock) fail(errorsToMessage(webContentLock.errors))
     const pinnedCommits = [webContentLock.lock.next, webContentLock.lock.current]
-    const upstreamPages = readUpstreamPageSets({ repoPath, sourceDir: manual.source.dir, commits: pinnedCommits })
+    const upstreamPages = readUpstreamPageSets({ repoPath: docsRepo, sourceDir: manual.source.dir, commits: pinnedCommits })
 
     const contentDir = path.join(groupDir, 'content')
     const cloudPageFiles = new Map()
@@ -896,6 +934,10 @@ async function proposeCloudPages({
         group: groupName,
         mode: 'cloud-pages',
         model,
+        // Which checkout produced the diff and which one the build read. `source_fallback` is
+        // set only by omission of --source-repo, so a single-repository SDK stays distinguishable
+        // from the normal two-repository case.
+        repos: { docs: docsRepo, source: sourceRepo, source_fallback: sourceRepoFallback },
         base_pin: document.base_pin,
         head_pin: document.head_pin,
         heads: diff.heads,
@@ -1096,7 +1138,7 @@ async function proposeCloudPages({
         const watcher = diff.watchers.find(candidate => candidate.name === watcherName)
         const change = watcher?.changed.find(candidate => candidate.path === sourcePath)
         let text = watcher?.diffText
-        const headText = change ? readChangedFileText({ repoPath, headCommit: headCommitByWatcher.get(watcherName), change }) : undefined
+        const headText = change ? readChangedFileText({ repoPath: sourceRepo, headCommit: headCommitByWatcher.get(watcherName), change }) : undefined
         if (headText !== undefined) text = `${headText}\n${text ?? ''}`
         symbolCache.set(key, text)
         return text
@@ -1205,7 +1247,7 @@ async function proposeCloudPages({
         items: accepted,
         index,
         cloudPageText,
-        upstreamText: logical => readUpstreamPageText({ repoPath, sourceDir: manual.source.dir, commits: pinnedCommits, logical }),
+        upstreamText: logical => readUpstreamPageText({ repoPath: docsRepo, sourceDir: manual.source.dir, commits: pinnedCommits, logical }),
         pageOutcomes,
         rejected,
     })
@@ -1250,7 +1292,9 @@ async function proposeCloudPages({
                 maxGateBuilds,
                 build: pages => {
                     stageDrafts(sandboxGroup, drafts, pages)
-                    return runSandboxBuild({ sandboxGroup, repoPath, outputDir })
+                    // `shared-docs build --repo` reads the docs tree; the SDK checkout plays no
+                    // part in the build.
+                    return runSandboxBuild({ sandboxGroup, repoPath: docsRepo, outputDir })
                 },
             })
             validated = outcome.validated
@@ -1441,12 +1485,6 @@ function acceptItem(raw, {
 /**
  * The link proof runs after every accepted draft is known, so a link to a heading another
  * draft in this run introduces resolves against that draft — exactly what the staged sandbox
- * build will see. A rejected link removes the item from the accepted set and is reported; the
- * link is never silently stripped from the body.
- */
-/**
- * The link proof runs after every accepted draft is known, so a link to a heading another
- * draft in this run introduces resolves against that draft — exactly what the staged sandbox
  * build will see. A rejected draft keeps its place in the document with `validation.passed:
  * false` (so the rendered PR body shows the rejection and its reasons) but is excluded from the
  * hard gate; the link itself is never silently stripped from the body.
@@ -1491,9 +1529,14 @@ async function main() {
         process.stdout.write(`${usage()}\n`)
         return
     }
+    // An unknown flag is a wiring error, and here it is also a safety one: a misspelt
+    // `--source_repo` silently falling back to `--repo` would diff the docs tree as if it were
+    // the SDK. Fail closed instead of guessing.
+    for (const key of args.keys()) if (!CLI_FLAGS.has(key)) fail(`Unknown option: --${key}\n${usage()}`)
     await proposeCloudPages({
         sharedDocsPath: args.get('shared-docs') ?? 'shared-docs',
         repoPath: args.get('repo'),
+        sourceRepoPath: args.get('source-repo') ?? null,
         group: args.get('group'),
         outDir: args.get('out'),
         reportOutPath: args.get('report-out'),
