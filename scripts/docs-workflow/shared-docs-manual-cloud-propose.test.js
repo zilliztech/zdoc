@@ -128,7 +128,7 @@ async function writeFixture(root, {
 }
 
 const run = (fixture, overrides = {}) => proposeCloudContent({
-    reportPath: fixture.reportPath, sharedDocsPath: fixture.sharedDocs, repoPath: fixture.repo,
+    laneReportPath: fixture.reportPath, sharedDocsPath: fixture.sharedDocs, repoPath: fixture.repo,
     outDir: fixture.outDir, baseUrl: 'https://gateway.example/v1', apiKeyEnv: API_KEY_ENV, model: 'test-model',
     ...overrides,
 })
@@ -610,7 +610,7 @@ test('exits 0 with a degraded document from the CLI when the API key is missing'
         const env = { ...process.env }
         delete env.CLOUD_PROPOSE_CLI_ABSENT_KEY
         const result = spawnSync('node', [SCRIPT,
-            '--report', fixture.reportPath, '--shared-docs', fixture.sharedDocs, '--repo', fixture.repo,
+            '--lane-report', fixture.reportPath, '--shared-docs', fixture.sharedDocs, '--repo', fixture.repo,
             '--group', 'node', '--out', fixture.outDir, '--base-url', 'https://gateway.example/v1',
             '--api-key-env', 'CLOUD_PROPOSE_CLI_ABSENT_KEY', '--model', 'test-model'], { env, encoding: 'utf8' })
         assert.equal(result.status, 0, result.stderr)
@@ -624,10 +624,10 @@ test('exits 0 with a degraded document from the CLI when the API key is missing'
 test('--help documents the CLI, and a missing required flag is a wiring error', () => {
     const result = spawnSync('node', [SCRIPT, '--help'], { encoding: 'utf8' })
     assert.equal(result.status, 0, result.stderr)
-    for (const flag of ['--report', '--shared-docs', '--repo', '--group', '--out', '--base-url', '--api-key-env', '--model', '--matrix-snapshot', '--max-prompt-bytes']) {
+    for (const flag of ['--lane-report', '--shared-docs', '--repo', '--group', '--out', '--base-url', '--api-key-env', '--model', '--matrix-snapshot', '--max-prompt-bytes']) {
         assert.ok(result.stdout.includes(flag), flag)
     }
-    const missing = spawnSync('node', [SCRIPT, '--report', 'x.json'], { encoding: 'utf8' })
+    const missing = spawnSync('node', [SCRIPT, '--lane-report', 'x.json'], { encoding: 'utf8' })
     assert.equal(missing.status, 1)
     assert.match(missing.stderr, /Usage: node scripts\/docs-workflow\/shared-docs-manual-cloud-propose\.js/)
 })
