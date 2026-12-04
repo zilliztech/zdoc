@@ -1,16 +1,16 @@
 # guides Canonical Link Audit
 
-Generated: 2026-12-03T18:28:03.528Z
+Generated: 2026-12-04T02:37:12.299Z
 Target: (not specified)
 Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 
 ## Summary
 
-- Canonical records: 420
-- Scanned canonical sources: 334
+- Canonical records: 421
+- Scanned canonical sources: 335
 - Skipped non-canonical sources: 89
-- Internal Feishu references: 1941
-- Valid references: 1916
+- Internal Feishu references: 1944
+- Valid references: 1919
 - Broken references: 25
 
 ## Release Notes (Dec 11, 2023)
@@ -217,7 +217,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Type: `mention_doc`
 - Block: `doxcnv8bUkE3Ep8NHHJbTK3a0wb`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/KrbjwFhy3iojF3k97XmcvvXMnW7#doxcnv8bUkE3Ep8NHHJbTK3a0wb)
-- JSON path: `$.blocks.items[8].bullet.elements[1].mention_doc`
+- JSON path: `$.blocks.items[12].bullet.elements[1].mention_doc`
 - Current token: `HriHwEU3qiQrgskz3a0cdkcpnyf`
 - Current URL: https://zilliverse.feishu.cn/wiki/HriHwEU3qiQrgskz3a0cdkcpnyf
 - Recommended action: Replace the mention_doc with a new Feishu document mention for "Create Your Account" (https://zilliverse.feishu.cn/wiki/B3JxwyvmHiI8CZkUFp4cvRp9nrh?from=from_copylink).
@@ -230,7 +230,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Type: `mention_doc`
 - Block: `doxcnl7hYvJs5AqmRDbaZ4uF2je`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/KrbjwFhy3iojF3k97XmcvvXMnW7#doxcnl7hYvJs5AqmRDbaZ4uF2je)
-- JSON path: `$.blocks.items[17].bullet.elements[2].mention_doc`
+- JSON path: `$.blocks.items[21].bullet.elements[2].mention_doc`
 - Current token: `UDjcwWISuixYjqkQy3GcmBpsnmV`
 - Current URL: https://zilliverse.feishu.cn/wiki/UDjcwWISuixYjqkQy3GcmBpsnmV
 - Recommended action: Replace the mention_doc with a new Feishu document mention for "Access Control Explained" (https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh).

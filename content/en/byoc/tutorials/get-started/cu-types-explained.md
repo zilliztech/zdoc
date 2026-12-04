@@ -34,6 +34,8 @@ The following table offers a quick comparison of the three cluster types in diff
 | **Capacity-optimized** | 100-300 | 50-100 ms | 8 million 768-dim vectors |
 | **Tiered-storage** | 10-50 | 100-1000 ms | 40 million 768-dim vectors |
 
+*&ast;The capacity estimates above are based on 768-dimensional vectors and the default Balanced `build_level`. Additional scalar fields may reduce the number of vectors a CU can accommodate. Test with your actual data structure and workload to determine the capacity you need. For details on how `build_level` affects capacity, see [Index build level: capacity vs. recall](/docs/cost-optimization#index-build-level-capacity-vs-recall).*
+
 ### Performance-optimized cluster\{#performance-optimized-cluster}
 
 - Tailored for scenarios emphasizing low latency and high throughput.
@@ -42,7 +44,7 @@ The following table offers a quick comparison of the three cluster types in diff
 
 ### Capacity-optimized cluster\{#capacity-optimized-cluster}
 
-- Crafted for handling vast datasets, boasting five times the data capacity of its Performance-optimized counterpart, albeit with subdued search performance.
+- Crafted for handling vast datasets, boasting 4 times the data capacity of its Performance-optimized counterpart, albeit with subdued search performance.
 
 - Ideal for large-scale unstructured data search, copyright detection, and identity verification.
 
@@ -50,7 +52,7 @@ The following table offers a quick comparison of the three cluster types in diff
 
 - Best for ultra-large-scale, cost-sensitive workloads.
 
-- Ideal for applications that need to store massive volumes of data at a low cost. The capacity of a Tiered-storage cluster is 4 times that of a Capacity-optimized cluster.
+- Ideal for applications that need to store massive volumes of data at a low cost. The capacity of a Tiered-storage cluster is 5 times that of a Capacity-optimized cluster.
 
 ## Select an optimal cluster type\{#select-an-optimal-cluster-type}
 

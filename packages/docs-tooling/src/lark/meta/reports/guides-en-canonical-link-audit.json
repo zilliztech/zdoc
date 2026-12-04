@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-03T18:28:03.528Z",
+  "generated_at": "2026-12-04T02:37:12.299Z",
   "manual": "guides",
   "target": null,
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/guides",
   "summary": {
-    "canonical_records": 420,
-    "scanned_sources": 334,
+    "canonical_records": 421,
+    "scanned_sources": 335,
     "skipped_noncanonical_sources": 89,
-    "internal_references": 1941,
-    "valid_references": 1916,
+    "internal_references": 1944,
+    "valid_references": 1919,
     "broken_references": 25
   },
   "files": [
@@ -528,7 +528,7 @@
           "source_title": "Create Cluster",
           "source_slug": "create-cluster",
           "block_id": "doxcnv8bUkE3Ep8NHHJbTK3a0wb",
-          "json_path": "$.blocks.items[8].bullet.elements[1].mention_doc",
+          "json_path": "$.blocks.items[12].bullet.elements[1].mention_doc",
           "link_text": "Register with Zilliz Cloud",
           "raw_url": "https://zilliverse.feishu.cn/wiki/HriHwEU3qiQrgskz3a0cdkcpnyf",
           "url": "https://zilliverse.feishu.cn/wiki/HriHwEU3qiQrgskz3a0cdkcpnyf",
@@ -563,7 +563,7 @@
           "source_title": "Create Cluster",
           "source_slug": "create-cluster",
           "block_id": "doxcnl7hYvJs5AqmRDbaZ4uF2je",
-          "json_path": "$.blocks.items[17].bullet.elements[2].mention_doc",
+          "json_path": "$.blocks.items[21].bullet.elements[2].mention_doc",
           "link_text": "Access Control Explained",
           "raw_url": "https://zilliverse.feishu.cn/wiki/UDjcwWISuixYjqkQy3GcmBpsnmV",
           "url": "https://zilliverse.feishu.cn/wiki/UDjcwWISuixYjqkQy3GcmBpsnmV",

@@ -120,19 +120,19 @@ The [`build_level`](./tune-index-build-level)[ parameter ](./tune-index-build-le
 
     | Build Level | Capacity | Increase | Recall | QPS |
     | --- | --- | --- | --- | --- |
-    | Capacity-first (0) | 2.1M | 0.4 | 90–95% | &#126;2,850 |
-    | Balanced (1) Default | 1.5M | Baseline | 91–97% | &#126;3,500 |
-    | Precision-first (2) | 1.0M | -0.33 | 92–98% | &#126;3,000 |
+    | Capacity-first (0) | 2.8M | 0.4 | 90–95% | &#126;2,850 |
+    | Balanced (1) Default | 2M | Baseline | 91–97% | &#126;3,500 |
+    | Precision-first (2) | &#126;1.33M | -0.33 | 92–98% | &#126;3,000 |
 
 - **Capacity-optimized cluster (768-dim, per CU):**
 
     | Build Level | Capacity | Increase | Recall | QPS |
     | --- | --- | --- | --- | --- |
-    | Capacity-first (0) | 7M | 0.4 | 89–97% | &#126;300 |
-    | Balanced (1) Default | 5M | Baseline | 93–98% | &#126;350 |
-    | Precision-first (2) | 3M | -0.4 | 94–98% | &#126;345 |
+    | Capacity-first (0) | 11.2M | 0.4 | 89–97% | &#126;300 |
+    | Balanced (1) Default | 8M | Baseline | 93–98% | &#126;350 |
+    | Precision-first (2) | 4.8M | -0.4 | 94–98% | &#126;345 |
 
-**Case Study:** A 16 CU capacity-optimized cluster holds 80M vectors by default. Switching to `Capacity-first` increases this to 112M, or allows the same 80M vectors to fit in 12 CUs—**saving 25% in CU costs**.
+**Case Study:** A 16 CU capacity-optimized cluster holds approximately 128M vectors at the Balanced build level. At the Capacity-first build level, it can hold approximately 179.2M vectors. Alternatively, the same 128M vectors can fit in 12 CUs, saving 25% in CU costs.
 
 <Admonition type="info" title="Note">
 

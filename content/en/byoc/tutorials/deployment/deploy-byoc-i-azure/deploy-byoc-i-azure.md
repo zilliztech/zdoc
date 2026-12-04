@@ -32,6 +32,12 @@ This page explains how to deploy a Bring-Your-Own-Cloud (BYOC) data plane with a
 
 </Admonition>
 
+<Admonition type="info" title="Note">
+
+To isolate storage for each cluster, you can bind a pre-created Azure storage container to the cluster at creation time through the Terraform provider. For details, see [Use Custom Buckets](./use-custom-bucket-azure).
+
+</Admonition>
+
 ## Prerequisites\{#prerequisites}
 
 Ensure that 
@@ -312,3 +318,8 @@ The following procedure demonstrates how to enable technical support access agai
 
 </Procedures>
 
+
+
+import DocCardList from '@theme/DocCardList';
+
+<DocCardList />

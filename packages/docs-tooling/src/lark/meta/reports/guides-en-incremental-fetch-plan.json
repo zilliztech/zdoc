@@ -4,16 +4,315 @@
   "build_env": "uat",
   "mode": "incremental",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
-  "changed_records": [],
-  "changed_tokens": [],
-  "expanded_tokens": [],
+  "changed_records": [
+    {
+      "record_id": "recvlPlZDprhGU",
+      "table_id": "tblLMqwkNDtAEK5p",
+      "table_name": "Deployment",
+      "title": "Deploy BYOC-I on Microsoft Azure",
+      "labels": "",
+      "slug": "deploy-byoc-i-azure",
+      "release_channel": "current",
+      "doc_token": "QuBiwrIJdiDw3ckVDKBcPofinfe",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/QuBiwrIJdiDw3ckVDKBcPofinfe",
+      "reasons": [
+        "wiki node revision changed"
+      ]
+    },
+    {
+      "record_id": "reczz28hIxX0ZHnT",
+      "table_id": "tblLMqwkNDtAEK5p",
+      "table_name": "Deployment",
+      "title": "Use Custom Buckets",
+      "labels": "",
+      "slug": "use-custom-bucket-azure",
+      "release_channel": "next",
+      "doc_token": "DK1WwcuOxipGqBktTPCca8rvnQL",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/DK1WwcuOxipGqBktTPCca8rvnQL",
+      "reasons": [
+        "new canonical record"
+      ]
+    },
+    {
+      "record_id": "recvlPmOb5GXqE",
+      "table_id": "tbl9BeCMjBmalJVb",
+      "table_name": "Get Started",
+      "title": "Select the Right Cluster Type",
+      "labels": "Cluster Types",
+      "slug": "cu-types-explained",
+      "release_channel": "current",
+      "doc_token": "UgqvwKh2QiKE1kkYNLJcaHt0nkg",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/UgqvwKh2QiKE1kkYNLJcaHt0nkg",
+      "reasons": [
+        "wiki node revision changed"
+      ]
+    },
+    {
+      "record_id": "recvlVUzSLcB1y",
+      "table_id": "tblZMzoITXNsyKmQ",
+      "table_name": "Management",
+      "title": "Create Cluster",
+      "labels": "Create Cluster",
+      "slug": "create-cluster",
+      "release_channel": "current",
+      "doc_token": "KrbjwFhy3iojF3k97XmcvvXMnW7",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/KrbjwFhy3iojF3k97XmcvvXMnW7",
+      "reasons": [
+        "wiki node revision changed"
+      ]
+    },
+    {
+      "record_id": "recvlW2F306pmm",
+      "table_id": "tblZMzoITXNsyKmQ",
+      "table_name": "Management",
+      "title": "Cost Optimization",
+      "labels": "Cost Optimization",
+      "slug": "cost-optimization",
+      "release_channel": "current",
+      "doc_token": "MYHwwhKtri4MMJku6BbcMjF4n1d",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/MYHwwhKtri4MMJku6BbcMjF4n1d",
+      "reasons": [
+        "wiki node revision changed"
+      ]
+    },
+    {
+      "record_id": "recvm21VNxG0wN",
+      "table_id": "tblm1SbEPZaZrGZQ",
+      "table_name": "Tools",
+      "title": "Terraform Provider",
+      "labels": "",
+      "slug": "terraform-provider",
+      "release_channel": "current",
+      "doc_token": "BX6iwjUzLi7udfksJoxc7jK1nsW",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/BX6iwjUzLi7udfksJoxc7jK1nsW",
+      "reasons": [
+        "wiki node revision changed"
+      ]
+    }
+  ],
+  "changed_tokens": [
+    "BX6iwjUzLi7udfksJoxc7jK1nsW",
+    "DK1WwcuOxipGqBktTPCca8rvnQL",
+    "KrbjwFhy3iojF3k97XmcvvXMnW7",
+    "MYHwwhKtri4MMJku6BbcMjF4n1d",
+    "QuBiwrIJdiDw3ckVDKBcPofinfe",
+    "UgqvwKh2QiKE1kkYNLJcaHt0nkg"
+  ],
+  "expanded_tokens": [
+    "AICcwQ55yiNqEPkjdV6cb2i8nqe",
+    "Ah0DwMIWsilLa4kVbYocJGCMnlh",
+    "B1XTwQgNRizAMTkZQvrclGSonyc",
+    "BUzzwfdtgi026ykbQarcLD0CnrY",
+    "BX6iwjUzLi7udfksJoxc7jK1nsW",
+    "BjHZwBkk0iFScik49QMc1Wwjndb",
+    "ByBTwOfgIie7e2k090Mc1EPknSf",
+    "C94rw7r38ij0eCkvQKBcEFJ1n0e",
+    "D1E4wLr5xiuHoFkJgblcHZ1FnLb",
+    "DK1WwcuOxipGqBktTPCca8rvnQL",
+    "DsqzwjegpiYSdtk1k75c1zXsnZc",
+    "EO58wVRLpiTBXQkceRjccN28nrh",
+    "EV41wG08BiOWW8kbo9xcTGoPnKd",
+    "Fz9swr5WwixkH8kKHircWCejnye",
+    "GLxhwO5vWiWkTBkoNCPcg4ahnbe",
+    "GeaswUCLVi04xQkLl4vc7cbdnVh",
+    "Ghq9wEiOOivgeIkmj2HcHC9onXe",
+    "HDmKwGeGLi2P67kGdNXcigXDn3e",
+    "I5qmw4fxDiBxBQksrNwcLHQpnTc",
+    "IJBcwPCeGirLRGkVt1Vc580ynff",
+    "J274wT61xiEM4fkYeL8cMb4Pnbd",
+    "JIZEwUFZJilFtVkhlS8cD8GRnyg",
+    "JkXDwmB2QijMfvkLoWEclz9Nnbe",
+    "K8hFwmeBQiCSO4ktT9ScD9zMnua",
+    "KkdswLx2bi4bgCkY6bEc7Do9neh",
+    "KmYgwHNOFiPQ9sk4bSDcMuIHnjC",
+    "KnnBwce9JifxvXkd070cvgUPnag",
+    "KrbjwFhy3iojF3k97XmcvvXMnW7",
+    "LDlOweEzmiLkdQkvPFec5lrcnbf",
+    "LJplw7Q9Gi09GMkiy8PcbYp6nrg",
+    "LbFXwpruviFWWokwtkhcVmnhnFh",
+    "Lv1Pw8lORiaX44kjGL0cNnpPnub",
+    "MIqTw7iJ4iQAtVkYKiEc98a7nsh",
+    "MUL3wkn7Yi3YoFkYk59csf8bnNc",
+    "MYHwwhKtri4MMJku6BbcMjF4n1d",
+    "O1kHwD3jsioeD1km983cCRx7ndh",
+    "P3wrwSMNNihy8Vkf9p6cTsWYnTb",
+    "QuBiwrIJdiDw3ckVDKBcPofinfe",
+    "RymGwWsFMi3VV1kXGmHckc2WnKc",
+    "TQpDw2mkViTQ98k9RbfcxUarneb",
+    "U3mEwtr42i7GJsk25nzcc4KonUc",
+    "UgqvwKh2QiKE1kkYNLJcaHt0nkg",
+    "UxGmwzyqLiJhkRkSFHNcv0HBnOc",
+    "WQvUw9c9lifskGkgz0fcmUWvnFb",
+    "XCZaw6aKbixxWIkMssEchOtOnlg",
+    "ZACVwXqTbiCqR3kS9YAccuaQnId",
+    "ZWwJwKjeDi7SJGkzUQ0c7XfBnqh"
+  ],
   "removed_records": [],
   "removed_tokens": [],
-  "reasons_by_token": {},
+  "reasons_by_token": {
+    "QuBiwrIJdiDw3ckVDKBcPofinfe": [
+      "wiki node revision changed"
+    ],
+    "DK1WwcuOxipGqBktTPCca8rvnQL": [
+      "new canonical record"
+    ],
+    "UgqvwKh2QiKE1kkYNLJcaHt0nkg": [
+      "wiki node revision changed"
+    ],
+    "KrbjwFhy3iojF3k97XmcvvXMnW7": [
+      "wiki node revision changed"
+    ],
+    "MYHwwhKtri4MMJku6BbcMjF4n1d": [
+      "wiki node revision changed"
+    ],
+    "BX6iwjUzLi7udfksJoxc7jK1nsW": [
+      "wiki node revision changed"
+    ],
+    "UxGmwzyqLiJhkRkSFHNcv0HBnOc": [
+      "outgoing reference from BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "BUzzwfdtgi026ykbQarcLD0CnrY": [
+      "outgoing reference from BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "C94rw7r38ij0eCkvQKBcEFJ1n0e": [
+      "incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "D1E4wLr5xiuHoFkJgblcHZ1FnLb": [
+      "incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "DsqzwjegpiYSdtk1k75c1zXsnZc": [
+      "incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "GeaswUCLVi04xQkLl4vc7cbdnVh": [
+      "incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "IJBcwPCeGirLRGkVt1Vc580ynff": [
+      "incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "JIZEwUFZJilFtVkhlS8cD8GRnyg": [
+      "incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "JkXDwmB2QijMfvkLoWEclz9Nnbe": [
+      "incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "KmYgwHNOFiPQ9sk4bSDcMuIHnjC": [
+      "incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "Lv1Pw8lORiaX44kjGL0cNnpPnub": [
+      "incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "RymGwWsFMi3VV1kXGmHckc2WnKc": [
+      "incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "TQpDw2mkViTQ98k9RbfcxUarneb": [
+      "incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "U3mEwtr42i7GJsk25nzcc4KonUc": [
+      "incoming reference to BX6iwjUzLi7udfksJoxc7jK1nsW"
+    ],
+    "EO58wVRLpiTBXQkceRjccN28nrh": [
+      "outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7"
+    ],
+    "I5qmw4fxDiBxBQksrNwcLHQpnTc": [
+      "outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7"
+    ],
+    "HDmKwGeGLi2P67kGdNXcigXDn3e": [
+      "outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7"
+    ],
+    "J274wT61xiEM4fkYeL8cMb4Pnbd": [
+      "outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7"
+    ],
+    "AICcwQ55yiNqEPkjdV6cb2i8nqe": [
+      "outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7"
+    ],
+    "ZWwJwKjeDi7SJGkzUQ0c7XfBnqh": [
+      "outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7"
+    ],
+    "GLxhwO5vWiWkTBkoNCPcg4ahnbe": [
+      "outgoing reference from KrbjwFhy3iojF3k97XmcvvXMnW7"
+    ],
+    "BjHZwBkk0iFScik49QMc1Wwjndb": [
+      "incoming reference to KrbjwFhy3iojF3k97XmcvvXMnW7"
+    ],
+    "KkdswLx2bi4bgCkY6bEc7Do9neh": [
+      "incoming reference to KrbjwFhy3iojF3k97XmcvvXMnW7"
+    ],
+    "MUL3wkn7Yi3YoFkYk59csf8bnNc": [
+      "incoming reference to KrbjwFhy3iojF3k97XmcvvXMnW7"
+    ],
+    "O1kHwD3jsioeD1km983cCRx7ndh": [
+      "incoming reference to KrbjwFhy3iojF3k97XmcvvXMnW7"
+    ],
+    "Ghq9wEiOOivgeIkmj2HcHC9onXe": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "WQvUw9c9lifskGkgz0fcmUWvnFb": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "Fz9swr5WwixkH8kKHircWCejnye": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "P3wrwSMNNihy8Vkf9p6cTsWYnTb": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "SkJtwgkCDiGYeOkakIgcLT46nee": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "BaGlwzDmyiyVvVk6NurcFclInCd": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "QVTnwVz2aifvSAkgomAc9KWRnHb": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "QWqiwrgJViA5AJkv64VcgQX2nKd": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "ZACVwXqTbiCqR3kS9YAccuaQnId": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "ByBTwOfgIie7e2k090Mc1EPknSf": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "LDlOweEzmiLkdQkvPFec5lrcnbf": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "MIqTw7iJ4iQAtVkYKiEc98a7nsh": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "LbFXwpruviFWWokwtkhcVmnhnFh": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "K8hFwmeBQiCSO4ktT9ScD9zMnua": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "LJplw7Q9Gi09GMkiy8PcbYp6nrg": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "KnnBwce9JifxvXkd070cvgUPnag": [
+      "outgoing reference from MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "XCZaw6aKbixxWIkMssEchOtOnlg": [
+      "incoming reference to MYHwwhKtri4MMJku6BbcMjF4n1d"
+    ],
+    "Ah0DwMIWsilLa4kVbYocJGCMnlh": [
+      "outgoing reference from QuBiwrIJdiDw3ckVDKBcPofinfe"
+    ],
+    "B1XTwQgNRizAMTkZQvrclGSonyc": [
+      "incoming reference to QuBiwrIJdiDw3ckVDKBcPofinfe"
+    ],
+    "EV41wG08BiOWW8kbo9xcTGoPnKd": [
+      "incoming reference to UgqvwKh2QiKE1kkYNLJcaHt0nkg"
+    ]
+  },
   "warnings": [],
   "affected_tables": [
+    "tbl9BeCMjBmalJVb",
+    "tblLMqwkNDtAEK5p",
     "tblWv7PjNDsexddH",
-    "tblh7utKxg0dgdTo"
+    "tblZMzoITXNsyKmQ",
+    "tblgHPdSvZP8gUz6",
+    "tblh7utKxg0dgdTo",
+    "tblm1SbEPZaZrGZQ"
   ],
   "current_table_targets": {
     "tbl9BeCMjBmalJVb": [

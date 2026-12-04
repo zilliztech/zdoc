@@ -128,10 +128,24 @@ module.exports = [
         "key": "doc:tutorials/deployment/deploy-byoc-i-gcp"
       },
       {
-        "type": "doc",
-        "id": "tutorials/deployment/deploy-byoc-i-azure",
+        "type": "category",
         "label": "Deploy BYOC-I on Microsoft Azure",
-        "key": "doc:tutorials/deployment/deploy-byoc-i-azure"
+        "key": "category:tutorials/deployment/deploy-byoc-i-azure",
+        "link": {
+          "type": "doc",
+          "id": "tutorials/deployment/deploy-byoc-i-azure/deploy-byoc-i-azure"
+        },
+        "items": [
+          {
+            "type": "doc",
+            "id": "tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure",
+            "label": "Use Custom Buckets",
+            "key": "doc:tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure",
+            "customProps": {
+              "channel": "next"
+            }
+          }
+        ]
       },
       {
         "type": "doc",

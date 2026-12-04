@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 Zilliz offers a fully managed Milvus service, streamlining the deployment and scaling of vector search applications with security in mind, and eliminating the need to build and maintain complex infrastructure, including both the cloud infrastructure Zilliz provides and your own.
 
-The [Zilliz Cloud Terraform Provider](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest) is an open-source Infrastructure as Code (IaC) solution that enables you to dynamically build, change, and version your Zilliz Cloud resources. Before using it, you must configure the provider with proper credentials, such as a Zilliz Cloud API key with appropriate permissions. 
+The [Zilliz Cloud Terraform Provider](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest) is an open-source Infrastructure as Code (IaC) solution that enables you to dynamically build, change, and version your Zilliz Cloud resources. Before using it, you must configure the provider with proper credentials, such as a Zilliz Cloud API key with appropriate permissions. To get up and running quickly, start with the [Getting Started guide](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/get-start).
 
 ## Authentication\{#authentication}
 
@@ -68,6 +68,16 @@ For API key management and rotation, see [API Keys](./manage-api-keys-next).
 
 </NextChannel>
 
+The provider accepts the following arguments:
+
+- `api_key`: The Zilliz Cloud API key used for authentication. It can also be provided through the `ZILLIZCLOUD_API_KEY` environment variable.
+
+- `host_address`: The address of the Zilliz Cloud control plane.
+
+- `region_id`: The default cloud region used by certain resources.
+
+- `qps` / `burst`: Rate-limit controls for API calls, defaulting to 10.0 and 10 respectively.
+
 To perform data-plane operations, such as collection manipulation, search, and query, you need to use a colon-separated username and password of the target cluster, in the format `username:password`, as the cluster access token.
 
 Among the resources listed below, use Zilliz Cloud APIs for clusters, users & roles, and BYOC projects resources. And use the cluster access token for database, collection & aliases, partition, and index resources.
@@ -78,15 +88,37 @@ Currently, you can use this provider to manage the following types of resources:
 
 ### Clusters\{#clusters}
 
-A [Zilliz Cloud cluster](/docs/manage-cluster) is a Milvus instance that operates on Zilliz Cloud. Zilliz Cloud categorizes its clusters into various offerings, including **Free**, **Serverless**, **Dedicated (Standard)**, **Dedicated (Enterprise)**, and **Bring Your Own Cloud (BYOC)**. For details on these offerings, refer to the [Detailed Plan Comparison](/docs/select-zilliz-cloud-service-plans).
+A [Zilliz Cloud cluster](/docs/manage-cluster) is a Milvus instance that operates on Zilliz Cloud. Zilliz Cloud categorizes its clusters into various offerings, including **Free**, **Serverless**, **Dedicated (Standard)**, **Dedicated (Enterprise)**, **On-Demand**, **Global**, and **Bring Your Own Cloud (BYOC)**. For details on these offerings, refer to the [Detailed Plan Comparison](/docs/select-zilliz-cloud-service-plans).
 
-You can use the Zilliz Cloud Terraform Provider to create and manage clusters of any specific offering. For details, refer to the following tutorials:
+You can use the Zilliz Cloud Terraform Provider to create and manage clusters of any specific offering. For details, refer to the resources, data sources, and tutorials below:
 
 <Admonition type="info" title="Notes">
 
 When using the Terraform Provider with BYOC, only dedicated and BYOC cluster types are supported. Free and Serverless cluster creation is not available in BYOC projects.
 
 </Admonition>
+
+**Resources**
+
+- [Cluster (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/cluster)
+
+- [On-Demand Cluster (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/on_demand_cluster)
+
+- [Global Cluster (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/global_cluster)
+
+**Data Sources**
+
+- [Cluster (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/cluster)
+
+- [Clusters (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/clusters)
+
+- [Cluster Versions (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/cluster_versions)
+
+- [Regions (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/regions)
+
+- [Cloud Providers (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/cloud_providers)
+
+**Tutorials**
 
 - [Create a Free Cluster](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/create-a-free-cluster)
 
@@ -96,7 +128,15 @@ When using the Terraform Provider with BYOC, only dedicated and BYOC cluster typ
 
 - [Scale Cluster](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/scale-cluster)
 
+- [Migrating from Fixed CU Size to CU Autoscaling](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/enable-cluster-autoscaling)
+
+- [Migrating from Fixed Replica to Replica Autoscaling](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/enable-replica-autoscaling)
+
+- [Configuring a Custom Bucket for BYOC Clusters](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/configure-custom-bucket-for-byoc-cluster)
+
 - [Import Existing Clusters into Terraform Management](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/import-cluster)
+
+For a step-by-step walkthrough of binding a pre-created storage container to each cluster in Azure BYOC projects, see [Use Custom Buckets](./use-custom-bucket-azure).
 
 ### Database\{#database}
 
@@ -146,17 +186,91 @@ In Zilliz Cloud, you can create cluster users and assign them cluster roles to d
 
 - [Roles (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/roles)
 
+### Backup and Restore\{#backup-and-restore}
+
+You can use the provider to configure automated backups for a cluster, including backup frequency, retention period, and cross-region copies. For details, refer to the resource below:
+
+- [Backup Policy (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/backup_policy)
+
+### Projects\{#projects}
+
+A project is a unit that organizes clusters and their associated resources in Zilliz Cloud. You can use the provider to create and manage projects, and to retrieve the project IDs required by other resources. For details, refer to the following:
+
+- [Project (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/project)
+
+- [Project (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/project)
+
+- [Retrieving Project IDs in Your Zilliz Cloud Account](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/list-project)
+
+### API Keys\{#api-keys}
+
+You can use the provider to create and manage shared API keys with scoped permissions. For details, refer to the resource below:
+
+- [API Key (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/api_key)
+
+### Private Connectivity\{#private-connectivity}
+
+You can use the provider to manage private link endpoints for a project and their whitelists, enabling private connectivity between your VPC and Zilliz Cloud. For details, refer to the following:
+
+**Resources**
+
+- [Private Endpoint (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/private_endpoint)
+
+- [Private Endpoint Whitelist (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/private_endpoint_whitelist)
+
+**Data Sources**
+
+- [Private Endpoints (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/private_endpoints)
+
+- [Private Endpoint Services (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/private_endpoint_services)
+
+- [BYOC VPC Endpoint Service (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/byoc_vpc_endpoint_service)
+
+**Tutorials**
+
+- [Connecting Privately to Zilliz Cloud with AWS PrivateLink](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/aws-privatelink)
+
+### Volumes\{#volumes}
+
+You can use the provider to manage volumes in a Zilliz Cloud project. For details, refer to the resource below:
+
+- [Volume (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/volume)
+
 ### BYOC projects\{#byoc-projects}
 
 Zilliz Cloud also offers a BYOC solution that enables organizations to host applications and data in their own cloud accounts rather than relying on Zilliz Cloud's infrastructure. The BYOC solution can be deployed in either BYOC or BYOC-I mode, depending on whether you permit Zilliz Cloud to manage your infrastructure resources on your behalf through cross-account permissions. For details, refer to [BYOC Overview](/docs/byoc/byoc-intro).
 
-You can use the Zilliz Cloud Terraform Provider to create a BYOC or BYOC-I project and deploy related data plane resources within your VPC. For details, refer to the following tutorials:
+You can use the Zilliz Cloud Terraform Provider to create a BYOC or BYOC-I project and deploy related data plane resources within your VPC. For details, refer to the resources, data sources, and tutorials below:
 
-- [Create a BYOC Project on Zilliz Cloud Console](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/create-a-byoc-project-on-console)
+**Resources**
+
+- [BYOC Project (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/byoc_project)
+
+- [BYOC-I Project (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/byoc_i_project)
+
+- [BYOC-I Project Agent (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/byoc_i_project_agent)
+
+- [BYOC-I Project Settings (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/byoc_i_project_settings)
+
+**Data Sources**
+
+- [BYOC-I Project Settings (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/byoc_i_project_settings)
+
+- [External ID (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/external_id)
+
+- [GCP Service Account (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/gcp_service_account)
+
+**Tutorials**
 
 - [Create a BYOC Project using Terraform](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/create-a-byoc-project)
 
 - [Create a BYOC-I Project using Terraform](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/create-a-byoc-i-project)
+
+- [Prepare Resources for AWS BYOC Project Setup](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/prepare-resources-for-aws-byoc)
+
+- [Prepare Resources for GCP BYOC Project Setup](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/prepare-resources-for-gcp-byoc)
+
+- [Configuring Client-Side Encryption (CSE) for BYOC Clusters](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/configure-aws-cse-for-byoc-cluster)
 
 - [Manage Milvus Cluster in BYOC Environments](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/managing-milvus-in-byoc)
 

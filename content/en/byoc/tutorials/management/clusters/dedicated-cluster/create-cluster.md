@@ -31,6 +31,12 @@ This topic describes how to create a Dedicated cluster. To create a Free or Serv
 
 </Admonition>
 
+<Admonition type="info" title="Note">
+
+By default, all Dedicated clusters in a BYOC data plane share the same storage bucket provisioned at deployment. To bind a pre-created storage container to each cluster at creation time, see [Use Custom Buckets](./use-custom-bucket-azure).
+
+</Admonition>
+
 ## Prerequisites\{#prerequisites}
 
 Ensure:
