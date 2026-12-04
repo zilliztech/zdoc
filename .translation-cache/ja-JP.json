@@ -1096,9 +1096,9 @@
       "translatedAt": "2026-09-19T13:58:15.656Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/credits.md": {
-      "sourceHash": "df34afa864e55f107faee440e77bd1615530c656bb2fd2e9550db3293df5f92d",
+      "sourceHash": "8bc1e765eb25ddebb343e4230be1e8ad8af4b8a150ca6afcd9d22786fa967bd7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/credits.md",
-      "translatedAt": "2026-12-04T14:49:47.743Z"
+      "translatedAt": "2026-12-04T19:42:43.326Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md": {
       "sourceHash": "84f72124d6d1661c21ea6c10ab0dc20536d95681f60d031a2fa1ea0531429e3e",
@@ -2851,9 +2851,9 @@
       "translatedAt": "2026-09-19T14:19:41.492Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/credits.md": {
-      "sourceHash": "adc27ac3feadf24f928e9445d619dc0368e1ab6b6dcbb86ea2044cc641998653",
+      "sourceHash": "ca66f64f40d553bd0eb3478edc55fd26863761ebac552fcb1c522c80d3539d10",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/credits.md",
-      "translatedAt": "2026-12-04T14:49:47.743Z"
+      "translatedAt": "2026-12-04T19:42:43.326Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md": {
       "sourceHash": "58cde2905a234fc0be6fdb5ec6815bfad565983aba8f9f0fac1c3314043d6905",
