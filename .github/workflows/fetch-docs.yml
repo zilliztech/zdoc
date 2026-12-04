@@ -145,7 +145,7 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF" == refs/heads/master &&
                 "$GITHUB_REPOSITORY" == zilliztech/zdoc && "$GITHUB_REPOSITORY_ID" == 660446555 &&
                 "$GITHUB_RUN_ATTEMPT" == 1 && "$REF_PROTECTED" == true && "$tooling_sha" == "$GITHUB_SHA" &&
-                "$SELECTED_GROUP" == guides && "$TARGET_BRANCH" == dev && "$TOOLING_REF" == master &&
+                ( "$SELECTED_GROUP" == guides || "$SELECTED_GROUP" == all ) && "$TARGET_BRANCH" == dev && "$TOOLING_REF" == master &&
                 "$SOURCE_REF" == dev && "$PUBLISH" == true && "$RUN_TRANSLATIONS" == false &&
                 "$MEDIA_UPLOAD_MODE" == write && "$FORCE_FULL_FETCH" == false ]]; then
             batch_qualification=true

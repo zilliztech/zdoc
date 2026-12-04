@@ -207,7 +207,7 @@ test('checks the whole batch against open PRs and verifies precisely the changed
     [`${repo}:/compare/${master}...${nextMaster}?per_page=100`]: {
       status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1,
       base_commit: { sha: master }, merge_base_commit: { sha: master },
-      files: [{ filename: 'deploy/en/nginx.conf', status: 'modified' }],
+      files: [{ filename: 'deploy/en/nginx.conf', status: 'modified' }, { filename: 'package.json', status: 'modified' }],
     },
     [`${repo}:/compare/${dev}...${nextDev}?per_page=100`]: {
       status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1,

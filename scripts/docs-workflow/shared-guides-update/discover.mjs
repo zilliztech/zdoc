@@ -281,7 +281,6 @@ function livePins(read) {
 
 const batchMasterProtectedExact = new Set([
   '.github/workflows/shared-guides-update.yml',
-  'package.json',
   'pnpm-lock.yaml',
   'pnpm-workspace.yaml',
 ])

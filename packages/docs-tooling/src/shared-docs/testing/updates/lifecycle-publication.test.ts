@@ -117,15 +117,26 @@ sys.stdout.buffer.write(out.getvalue())`, member], {input: JSON.stringify(docume
   const {buildFetchPublicationSelection} = createRequire(import.meta.url)('../../../../../../scripts/docs-workflow/fetch-publication-selection.js')
   const base = {repository: 'zilliztech/zdoc', runId: 123, runAttempt: 1, toolingSha: f.master, targetBranch: 'dev',
     initialTargetSha: f.baseline, sourceBaselineSha: f.baseline, selectedGroup: 'guides', publish: true, runTranslations: false}
-  for (const patch of [{runTranslations: true}, {selectedGroup: 'all'}, {selectedGroup: 'guides,python'}, {publish: false},
+  for (const patch of [{runTranslations: true}, {selectedGroup: 'python'}, {selectedGroup: 'guides,python'}, {publish: false},
     {targetBranch: 'review'}, {sourceBaselineSha: f.master}, {initialTargetSha: f.master}, {toolingSha: f.baseline},
     {runId: 124}, {runAttempt: 2}]) {
     replaceArchive(selectionArtifact, 'publication-selection.json', buildFetchPublicationSelection({...base, ...patch}))
     await expect(prove()).rejects.toThrow('BATCH_MANUAL_FETCH_UNPROVEN')
   }
+  const published = facts.artifacts.find(artifact => artifact.id === f.fixture.archives.publication.id)!
+  // Manual group=all with publish=true and runTranslations=false qualifies when all selected units have terminal results.
+  const allSelection = buildFetchPublicationSelection({...base, selectedGroup: 'all'})
+  replaceArchive(selectionArtifact, 'publication-selection.json', allSelection)
+  const existingUnits = new Map<string, any>(f.result.units.map((u: any) => [u.unitKey, u]))
+  const templateUnit = f.result.units[0]
+  const allResultUnits = allSelection.units.map((unit: any, index: number) => ({
+    ...(existingUnits.get(unit.unitKey) ?? {...templateUnit, unitKey: unit.unitKey}),
+    sequence: index + 1,
+  }))
+  replaceArchive(published, 'publication-results.json', {...f.result, selectionSha256: allSelection.selectionSha256, units: allResultUnits})
+  await expect(prove()).resolves.toMatchObject({selectionArtifact: {id: selection.id}})
   buffers.set(selection.id, originalSelection)
   Object.assign(selectionArtifact, originalArtifact)
-  const published = facts.artifacts.find(artifact => artifact.id === f.fixture.archives.publication.id)!
   replaceArchive(published, 'publication-results.json', {...f.result, units: f.result.units.slice(0, 1)})
   await expect(prove()).rejects.toThrow('units must exactly cover selection')
   replaceArchive(published, 'publication-results.json', {...f.result, selectionSha256: 'b'.repeat(64)})
@@ -339,11 +350,13 @@ b=io.BytesIO()
 with zipfile.ZipFile(b,'w') as z:z.writestr('publication-results.json',sys.stdin.buffer.read())
 sys.stdout.buffer.write(b.getvalue())`], {input: JSON.stringify(value)})
   let archive = zip(results), dev = published, tip = published, latest = run
+  let devCompare: unknown = {status: 'behind', ahead_by: 0, behind_by: 1, base_commit: {sha: published}, merge_base_commit: {sha: baseline}}
   const publication = {id: 5, name: 'publication-results-fetch-1-1', created_at: at, expired: false, size_in_bytes: archive.length,
     digest: 'sha256:' + hash(archive), workflow_run: {id: 1, repository_id: 660446555, head_repository_id: 660446555, head_sha: master, head_branch: 'master'}}
   const facts = {run, jobs, artifact: {created_at: at}, artifacts: [publication]}
   const api = {zip: async () => archive, get: async (path: string) => {
     if (path.endsWith('/branches/dev')) return {name: 'dev', commit: {sha: tip}}
+    if (path.includes('/compare/')) return devCompare
     if (path.includes('fetch-guides-requested.yml')) return {total_count: 0, workflow_runs: []}
     if (path.includes('fetch-docs.yml')) return {total_count: 1, workflow_runs: [latest]}
     throw new Error('Unexpected fixture read')
@@ -456,6 +469,14 @@ sys.stdout.buffer.write(b.getvalue())`], {input: JSON.stringify(value)})
   latest = {...run, run_attempt: 2}
   expect(await observe()).toEqual({reason: 'LATEST_OBSERVATION_UNPROVEN'})
   latest = run; tip = baseline
+  expect(await observe()).toEqual({reason: 'DEV_TIP_CHANGED'})
+  // Scoped forward non-Guides dev commit (e.g. translations/tooling sync) passes; protected English Guides dev commit fails closed.
+  tip = '9'.repeat(40)
+  devCompare = {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: dev}, merge_base_commit: {sha: dev},
+    files: [{filename: 'content/zh-CN/guides/tutorials/home.md', status: 'modified'}, {filename: 'packages/docs-tooling/src/index.ts', status: 'modified'}]}
+  expect(await observe()).toHaveProperty('identity')
+  devCompare = {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: dev}, merge_base_commit: {sha: dev},
+    files: [{filename: 'content/en/guides/tutorials/home.md', status: 'modified'}]}
   expect(await observe()).toEqual({reason: 'DEV_TIP_CHANGED'})
   tip = dev
   for (const patch of [{runId: 2}, {runAttempt: 2}, {initialTargetSha: 'a'.repeat(40)}]) {
