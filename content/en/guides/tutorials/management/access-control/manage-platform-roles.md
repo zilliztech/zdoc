@@ -107,19 +107,19 @@ Create a custom project role when predefined roles do not match your team's resp
 
 1. Click **+ Project Role**.
 
-    ![IlOjwjvJwhqzu4bUqodcngrtnCg](https://zdoc-images.s3.us-west-2.amazonaws.com/IlOjwjvJwhqzu4bUqodcngrtnCg.png)
+    ![Dws7bcSgvoOV41xAua6ctoeWnne](https://zdoc-images.s3.us-west-2.amazonaws.com/dws7bcsgvoov41xaua6ctoewnne.png "Dws7bcSgvoOV41xAua6ctoeWnne")
 
 1. Select a role template and click **Next**.
 
-    ![ReCmbb1xmoBkZJxbzFScSkewnLb](https://zdoc-images.s3.us-west-2.amazonaws.com/recmbb1xmobkzjxbzfscskewnlb.png "ReCmbb1xmoBkZJxbzFScSkewnLb")
+    ![DLN2bP14so0i6ixwm7ZcJSQunWh](https://zdoc-images.s3.us-west-2.amazonaws.com/dln2bp14so0i6ixwm7zcjsqunwh.png "DLN2bP14so0i6ixwm7ZcJSQunWh")
 
 1. Enter the custom role name and description.
 
-    ![MQf2wvFB2hzZ36bqtqlc8gLqnWg](https://zdoc-images.s3.us-west-2.amazonaws.com/MQf2wvFB2hzZ36bqtqlc8gLqnWg.png)
+    ![V1l2bLSG4ohDmPx0tcLc4sNfnOh](https://zdoc-images.s3.us-west-2.amazonaws.com/v1l2blsg4ohdmpx0tclc4snfnoh.png "V1l2bLSG4ohDmPx0tcLc4sNfnOh")
 
 1. Configure role access and click **Create**. For a full list of the privileges you can add to a custom project role, see [Resource Privilege Reference](./platform-privileges).
 
-    ![Q7qSb7glyojMIfxjpLrcBrX5naf](https://zdoc-images.s3.us-west-2.amazonaws.com/q7qsb7glyojmifxjplrcbrx5naf.png "Q7qSb7glyojMIfxjpLrcBrX5naf")
+    ![WYcObHvfeoxf1NxoAPAcUsDqnfe](https://zdoc-images.s3.us-west-2.amazonaws.com/wycobhvfeoxf1nxoapacusdqnfe.png "WYcObHvfeoxf1NxoAPAcUsDqnfe")
 
 </Procedures>
 
@@ -147,11 +147,11 @@ Edit a custom project role when its permissions need to change. Changes apply to
 
 1. Find the target custom role, and select **Edit** from the **Actions** menu.
 
-    ![HMbXwwXMvhE92KbOheUcaxIGnud](https://zdoc-images.s3.us-west-2.amazonaws.com/HMbXwwXMvhE92KbOheUcaxIGnud.png)
+    ![Aa8abycndoS4PhxLz2Icycrtnxh](https://zdoc-images.s3.us-west-2.amazonaws.com/aa8abycndos4phxlz2icycrtnxh.png "Aa8abycndoS4PhxLz2Icycrtnxh")
 
 1. Update the role details or permissions and click **Save**.
 
-    ![JoE9bvCe8ofqBPxIqo9cP1lPnZf](https://zdoc-images.s3.us-west-2.amazonaws.com/joe9bvce8ofqbpxiqo9cp1lpnzf.png "JoE9bvCe8ofqBPxIqo9cP1lPnZf")
+    ![JZf2b6Ft8ock1oxWaiOctKnKnVc](https://zdoc-images.s3.us-west-2.amazonaws.com/jzf2b6ft8ock1oxwaioctknknvc.png "JZf2b6Ft8ock1oxWaiOctKnKnVc")
 
 </Procedures>
 
@@ -177,7 +177,7 @@ You cannot delete a project role that is still assigned to users, groups, or ser
 
 </NextChannel>
 
-![L4qGwxOVch3VRRbDLdRczHiZnBc](https://zdoc-images.s3.us-west-2.amazonaws.com/L4qGwxOVch3VRRbDLdRczHiZnBc.png)
+![OPS4bxKb5o20eZxM8yFciLiWnNK](https://zdoc-images.s3.us-west-2.amazonaws.com/ops4bxkb5o20ezxm8yfciliwnnk.png "OPS4bxKb5o20eZxM8yFciLiWnNK")
 
 <Procedures>
 

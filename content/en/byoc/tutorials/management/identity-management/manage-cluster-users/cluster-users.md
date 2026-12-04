@@ -30,7 +30,7 @@ To manage cluster users, you must be an **Organization Owner** or a **Project Ad
 
 ## Create a cluster user\{#create-a-cluster-user}
 
-![X8A2bdNuTopfLWxt53Ich1FHntf](https://zdoc-images.s3.us-west-2.amazonaws.com/x8a2bdnutopflwxt53ich1fhntf.png "X8A2bdNuTopfLWxt53Ich1FHntf")
+![Vr7yb8VkeoYCvsxlqGncLKOYnTe](https://zdoc-images.s3.us-west-2.amazonaws.com/vr7yb8vkeoycvsxlqgnclkoynte.png "Vr7yb8VkeoYCvsxlqGncLKOYnTe")
 
 <Procedures>
 
@@ -62,7 +62,7 @@ Each cluster can have up to 500 cluster users.
 
 ## Edit the role or desrciption of a cluster user\{#edit-the-role-or-desrciption-of-a-cluster-user}
 
-![V1PkbqpnZoGkmQxu2kbcNIH2neb](https://zdoc-images.s3.us-west-2.amazonaws.com/v1pkbqpnzogkmqxu2kbcnih2neb.png "V1PkbqpnZoGkmQxu2kbcNIH2neb")
+![YT0qbE4eGoaSvyxsscmc7NOonQc](https://zdoc-images.s3.us-west-2.amazonaws.com/yt0qbe4egoasvyxsscmc7noonqc.png "YT0qbE4eGoaSvyxsscmc7NOonQc")
 
 <Procedures>
 

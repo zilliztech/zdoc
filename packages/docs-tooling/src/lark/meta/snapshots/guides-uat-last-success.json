@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-04T02:36:54.853Z",
+  "generated_at": "2026-12-04T05:27:39.426Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "base_app_token": "Ac7xbs2k1ad7bjsCXr0ccHe9nMh",
   "records": [
@@ -685,7 +685,7 @@
       "doc_token": "QuBiwrIJdiDw3ckVDKBcPofinfe",
       "doc_link": "https://zilliverse.feishu.cn/wiki/QuBiwrIJdiDw3ckVDKBcPofinfe",
       "source_file": "QuBiwrIJdiDw3ckVDKBcPofinfe.json",
-      "source_hash": "f273636ca19d2fe127b57a91fc5ea77d2cece3b916a5eb5d0a00c3e435f5ff1b",
+      "source_hash": "e7084274bcefe73672dc9c9ed01931dc9f5c36ff2cc7ff1cc12eafcad1ce2135",
       "node_metadata": {
         "requested_token": "QuBiwrIJdiDw3ckVDKBcPofinfe",
         "requested_node_token": "QuBiwrIJdiDw3ckVDKBcPofinfe",
@@ -1211,7 +1211,7 @@
       "shared_page": {
         "group": "guides",
         "page": "snapshots",
-        "inputs_sha256": "dd455d74529c7e03f7eda8f7ff2ddfb32e0ee72c960038275f82b55ee438070c",
+        "inputs_sha256": "8089e0b2e5c946697c8eced007e6900200920750c33ecb127cae01551ed495f3",
         "record": "generated/en/manifests/shared-pages/guides/snapshots.json"
       },
       "source_file": null,
@@ -1285,7 +1285,7 @@
       "shared_page": {
         "group": "guides",
         "page": "single-vector-search",
-        "inputs_sha256": "0bc515a0743979e82f0a39b858795c40acc2dd87507ac06977f65c52eaa129c9",
+        "inputs_sha256": "3a7fdd0ca112e01c796d2375d98c363c7716facfd119d360713a36e93c92f9c5",
         "record": "generated/en/manifests/shared-pages/guides/single-vector-search.json"
       },
       "source_file": null,
@@ -1363,7 +1363,7 @@
       "shared_page": {
         "group": "guides",
         "page": "filtered-search",
-        "inputs_sha256": "02ce1305fb200ff9a46809287217bb3df75cac42315de2d20410dfdfddd0eaed",
+        "inputs_sha256": "7dee82fddd61a204146ee6352a7aeb34b5b1f810b13ad1da718bfb2a47e08cac",
         "record": "generated/en/manifests/shared-pages/guides/filtered-search.json"
       },
       "source_file": null,
@@ -1399,7 +1399,7 @@
       "shared_page": {
         "group": "guides",
         "page": "range-search",
-        "inputs_sha256": "5d541c4f5fb85a566489a4d8ac08a83f5cc9f2898de44cb5ed7ef119f4166624",
+        "inputs_sha256": "d4dd38bc986eff061a3264d54d5fa48736c7b3e43b756b2d04c688cd1bddd50e",
         "record": "generated/en/manifests/shared-pages/guides/range-search.json"
       },
       "source_file": null,
@@ -1435,7 +1435,7 @@
       "shared_page": {
         "group": "guides",
         "page": "grouping-search",
-        "inputs_sha256": "99f1d6887d6979c68036ff14003258fcbf03229e5cf0b02b0a758cc625ffc4e9",
+        "inputs_sha256": "b1bb574896cc9a720fabf5d0d8fbe512e7553da0cd7582ca85719a52be98f6ce",
         "record": "generated/en/manifests/shared-pages/guides/grouping-search.json"
       },
       "source_file": null,
@@ -1610,7 +1610,7 @@
       "shared_page": {
         "group": "guides",
         "page": "get-and-scalar-query",
-        "inputs_sha256": "b5c08ac5cf7b5be1e19ab8f6ab0040d2cc159007483dafa6820bc7ceb8000a8f",
+        "inputs_sha256": "c8b1b314ba88456a8d1d26092395fe9cf0d0d35229a9ca8f2117a6d20ba38483",
         "record": "generated/en/manifests/shared-pages/guides/get-and-scalar-query.json"
       },
       "source_file": null,
@@ -1695,7 +1695,7 @@
       "shared_page": {
         "group": "guides",
         "page": "basic-filtering-operators",
-        "inputs_sha256": "f590fc2d1afa56938c1946548717ff4c6fde7ba1537b81adcf6bfc75e08852b1",
+        "inputs_sha256": "321783dffc68f226ad3279b9342dea0728167f97af92aaea0aab39bc38168807",
         "record": "generated/en/manifests/shared-pages/guides/basic-filtering-operators.json"
       },
       "source_file": null,
@@ -1731,7 +1731,7 @@
       "shared_page": {
         "group": "guides",
         "page": "pattern-match",
-        "inputs_sha256": "89719a10213cde2cb5d74ca0ffec5c1ba228ab03b4873293f5efe0c62d9851a2",
+        "inputs_sha256": "c86da3cefc4b54054b83c6a61a6c70396fac5209e36d9586687b99df150141be",
         "record": "generated/en/manifests/shared-pages/guides/pattern-match.json"
       },
       "source_file": null,
@@ -1767,7 +1767,7 @@
       "shared_page": {
         "group": "guides",
         "page": "filtering-templating",
-        "inputs_sha256": "45aa3c84b66ec26c0d200a63a5abaec6e09d51dabbfa24c09d57fa3c4460449e",
+        "inputs_sha256": "bf41a7644c8eb2dec7255a76c0ddf04f43b45c3a5624c32b07362bda302e6894",
         "record": "generated/en/manifests/shared-pages/guides/filtering-templating.json"
       },
       "source_file": null,
@@ -1803,7 +1803,7 @@
       "shared_page": {
         "group": "guides",
         "page": "json-filtering-operators",
-        "inputs_sha256": "10a2a2163715e9bb33122b2dab9e0a07e2faa13612d0ea7a442f20cb2b8c902e",
+        "inputs_sha256": "bafe3523f18a36044e335a1d0de463ad332ec90d232fdec4dff1117d0e2f7684",
         "record": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json"
       },
       "source_file": null,
@@ -1839,7 +1839,7 @@
       "shared_page": {
         "group": "guides",
         "page": "array-filtering-operators",
-        "inputs_sha256": "6c8b6d7af683c14f1ec3e256fbdf39583bbc2d3c85c69b0e44232d84c99f49d9",
+        "inputs_sha256": "d087d2cd7f07d1d889ff0e902750925ea51797ced1d01bcf453a95619605f085",
         "record": "generated/en/manifests/shared-pages/guides/array-filtering-operators.json"
       },
       "source_file": null,
@@ -1875,7 +1875,7 @@
       "shared_page": {
         "group": "guides",
         "page": "struct-array-filtering",
-        "inputs_sha256": "031fe91af33a117958723505b3aba0ce7028593972708c8f8e982f90f9d7c215",
+        "inputs_sha256": "f1587876f10eebf67a7b4cf6762e5fa083a5ecd4a72f303a2728f96e6e46621f",
         "record": "generated/en/manifests/shared-pages/guides/struct-array-filtering.json"
       },
       "source_file": null,
@@ -1911,7 +1911,7 @@
       "shared_page": {
         "group": "guides",
         "page": "ramdom-sampling",
-        "inputs_sha256": "65fb5560a354bf4861c613b20da7b54cb41ad7746c9c1c04a8bc3e3816641073",
+        "inputs_sha256": "c68fc4c94dde5f52d4dba301e9d53841cbeba0dc8f1e51ab52df080fe1d002fc",
         "record": "generated/en/manifests/shared-pages/guides/ramdom-sampling.json"
       },
       "source_file": null,
@@ -1992,7 +1992,7 @@
       "shared_page": {
         "group": "guides",
         "page": "full-text-search",
-        "inputs_sha256": "f71571d91db2996d10c78f8fb94b2b05285fa0f6e6d1b8f8ba9d05bed84d2d29",
+        "inputs_sha256": "88ddc726926d52536cdf47eb86e507ea3ab14544c96e69b0aa71f50686ca20b0",
         "record": "generated/en/manifests/shared-pages/guides/full-text-search.json"
       },
       "source_file": null,
@@ -2028,7 +2028,7 @@
       "shared_page": {
         "group": "guides",
         "page": "text-match",
-        "inputs_sha256": "40c7af3d16b35144673f9b9f5e7c65df83a2b48b7540ebd8950edfa927035ffb",
+        "inputs_sha256": "fbd65cf709c022d1f9b6b9b9288e0033d76a789db4d04fcf14edc85122762315",
         "record": "generated/en/manifests/shared-pages/guides/text-match.json"
       },
       "source_file": null,
@@ -2110,7 +2110,7 @@
       "shared_page": {
         "group": "guides",
         "page": "database",
-        "inputs_sha256": "2531a00905a67303e45937c2ab405c12c9923e50a8aa49fd7919d7885d589b63",
+        "inputs_sha256": "9be38473f0570d24d94c61777ae6e609d60e48625e2fd6dd82584513d1f87c8a",
         "record": "generated/en/manifests/shared-pages/guides/database.json"
       },
       "source_file": null,
@@ -2290,7 +2290,7 @@
       "shared_page": {
         "group": "guides",
         "page": "with-iterators",
-        "inputs_sha256": "4dfe6118bc51becdc14f6f69c6e1c7f581cd867efec6e47fe01f7644b7506242",
+        "inputs_sha256": "be7a3fb1e3b53d2ddcf849ef717be39038ae607fb069fee641b8b793250befbd",
         "record": "generated/en/manifests/shared-pages/guides/with-iterators.json"
       },
       "source_file": null,
@@ -2370,7 +2370,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-partition-key",
-        "inputs_sha256": "a1fd7cbe0a5eed2030f268f022d68a1c23e63023bc8a7e9d95fdb6b0df1d79e1",
+        "inputs_sha256": "033801ca82bb2803cf6d1a69b1b30b16673ade56fd07f32045180dd998580bcf",
         "record": "generated/en/manifests/shared-pages/guides/use-partition-key.json"
       },
       "source_file": null,
@@ -2537,7 +2537,7 @@
       "shared_page": {
         "group": "guides",
         "page": "manage-collections",
-        "inputs_sha256": "e25e64a8db2d0f8c029440636ec818bf8f9f24c54a4fe199d4cb383e1779cc4f",
+        "inputs_sha256": "91e4ca900256c98ac74811338daa4568d479f446a04550419f39ceabb73c4052",
         "record": "generated/en/manifests/shared-pages/guides/manage-collections.json"
       },
       "source_file": null,
@@ -2573,7 +2573,7 @@
       "shared_page": {
         "group": "guides",
         "page": "manage-collections-sdks",
-        "inputs_sha256": "3d2a98bec19b0f233650ef5774cfc84d49179ac7665e887d87e37c0cc921a51a",
+        "inputs_sha256": "e3e73fe07e9bf5c4b861123c2fcda60c5c46963e02996b16174f73f2c40c8042",
         "record": "generated/en/manifests/shared-pages/guides/manage-collections-sdks.json"
       },
       "source_file": null,
@@ -2661,7 +2661,7 @@
       "shared_page": {
         "group": "guides",
         "page": "view-collections",
-        "inputs_sha256": "92c59aa53edebeea65b71708881324d8528d4ae5d670fa514a59322f24baf46c",
+        "inputs_sha256": "40bf9636a248de8660798db237c25f6002c89981cd7d8beaaa2b92e3cc9ff10b",
         "record": "generated/en/manifests/shared-pages/guides/view-collections.json"
       },
       "source_file": null,
@@ -2697,7 +2697,7 @@
       "shared_page": {
         "group": "guides",
         "page": "modify-collections",
-        "inputs_sha256": "b7a3196f5c719593819522b67fc3a6b68e763e817bf4ac19a0f7c67a1d0e9685",
+        "inputs_sha256": "6b00ec33dee168be34a557373860a4401706a39099934fd3e733e391f1ef7057",
         "record": "generated/en/manifests/shared-pages/guides/modify-collections.json"
       },
       "source_file": null,
@@ -2777,7 +2777,7 @@
       "shared_page": {
         "group": "guides",
         "page": "set-collection-ttl",
-        "inputs_sha256": "7d2caa80e5594a1574087da8ed93032da75d58bf433c7ef9b5f5b16155d5848a",
+        "inputs_sha256": "0a2ecf245e727e3b93432f8acacb4c9c69f0d70de3e4efee44f6e8f0fafcad23",
         "record": "generated/en/manifests/shared-pages/guides/set-collection-ttl.json"
       },
       "source_file": null,
@@ -2854,7 +2854,7 @@
       "shared_page": {
         "group": "guides",
         "page": "load-release-collections",
-        "inputs_sha256": "e22449f2d80bf8bb7320c133de33ea8c2b028b9226fb19f58138fac35bc91957",
+        "inputs_sha256": "0163df599ff6d97951f8350cbfec28284bf582feb967897c0b874ba5746bdf54",
         "record": "generated/en/manifests/shared-pages/guides/load-release-collections.json"
       },
       "source_file": null,
@@ -2890,7 +2890,7 @@
       "shared_page": {
         "group": "guides",
         "page": "manage-partitions",
-        "inputs_sha256": "e856522a8d6efd2f98e148704235f8aa964ee3c54a9fcaa223927896a0573301",
+        "inputs_sha256": "ce1e8148f4fb184d6a9042a0f3fcc15f71205b25412fdb6a5e659f579a366de9",
         "record": "generated/en/manifests/shared-pages/guides/manage-partitions.json"
       },
       "source_file": null,
@@ -2926,7 +2926,7 @@
       "shared_page": {
         "group": "guides",
         "page": "manage-aliases",
-        "inputs_sha256": "41a20f42519288dea3b513239242cc71c03c7ec4c41be9a2a079e6bf09c31ca1",
+        "inputs_sha256": "6a0bdb5b83da66de86d09293f0a068bff5768810d902c9ffa5a83f29142d62ec",
         "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
       },
       "source_file": null,
@@ -3004,7 +3004,7 @@
       "shared_page": {
         "group": "guides",
         "page": "drop-collection",
-        "inputs_sha256": "96ea1203660f777dde5c83e3fc59c99aba4466ba6508fe9afd2da540370dd3d8",
+        "inputs_sha256": "8aefb89a07625934acd20964d4850b7394966c5e827cba9ea7a48a0a1c20549a",
         "record": "generated/en/manifests/shared-pages/guides/drop-collection.json"
       },
       "source_file": null,
@@ -3245,7 +3245,7 @@
       "shared_page": {
         "group": "guides",
         "page": "primary-field-auto-id",
-        "inputs_sha256": "005973f0b62ac7319de5fb32d951902ab695898cdac6dd7a027260c45f21b914",
+        "inputs_sha256": "dba5795d71cbff88bc2f036e1789ae8be9b290ce3d76dae46cd0205323e85fc4",
         "record": "generated/en/manifests/shared-pages/guides/primary-field-auto-id.json"
       },
       "source_file": null,
@@ -3281,7 +3281,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-dense-vector",
-        "inputs_sha256": "225b71029b80142657b2ff8b3a6e852936f697287ed69860231ee74151d0a51a",
+        "inputs_sha256": "271827ddf84c1e622e5e0b852eba7eaafffbb58caff19eed5f861debe5b98066",
         "record": "generated/en/manifests/shared-pages/guides/use-dense-vector.json"
       },
       "source_file": null,
@@ -3317,7 +3317,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-binary-vector",
-        "inputs_sha256": "5c40cd78bb08148bff6aa61c705e5578c2be216c4cb1121a6f8087d1136eefea",
+        "inputs_sha256": "80241f064a6851690cbba3b15c2ae6343f2449f6ed3320b2b04e28771f9e1a81",
         "record": "generated/en/manifests/shared-pages/guides/use-binary-vector.json"
       },
       "source_file": null,
@@ -3353,7 +3353,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-sparse-vector",
-        "inputs_sha256": "398d7adc372a036862fa8c065bf00f92b319e66e6ecc3f18e0600d150a987943",
+        "inputs_sha256": "41a46e64a2ffedb37f9212597d8b3e58eea1fa304bad08a9c01ff5e24cd92322",
         "record": "generated/en/manifests/shared-pages/guides/use-sparse-vector.json"
       },
       "source_file": null,
@@ -3389,7 +3389,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-string-field",
-        "inputs_sha256": "622c95a36cd2b75dc7e636937f81fa447e134ee4f2832c4849384a3f54e3e3bd",
+        "inputs_sha256": "5de6d29df5eeffd09ecc3e97d791bea6bd6752d61a42fdc42b93c575ea672851",
         "record": "generated/en/manifests/shared-pages/guides/use-string-field.json"
       },
       "source_file": null,
@@ -3468,7 +3468,7 @@
       "doc_token": "Gi6KwjOlKiBhdOkxlL3cdobBnLe",
       "doc_link": "https://zilliverse.feishu.cn/wiki/Gi6KwjOlKiBhdOkxlL3cdobBnLe",
       "source_file": "Gi6KwjOlKiBhdOkxlL3cdobBnLe.json",
-      "source_hash": "4981701ba453e6bbddd1c157f1e37dc307229c6ef310e0f5d15d930c2bdf9f49",
+      "source_hash": "17f4b5c2c04eef99c6fa3aa702eb71048a091d83f1a83ac5ef9dc370448e6f33",
       "node_metadata": {
         "requested_token": "Gi6KwjOlKiBhdOkxlL3cdobBnLe",
         "requested_node_token": "Gi6KwjOlKiBhdOkxlL3cdobBnLe",
@@ -3514,7 +3514,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-number-field",
-        "inputs_sha256": "a0b8b4bc5f7ebea3fffbc59690c0be034916b772a2bd1a56ed205c4f66248a12",
+        "inputs_sha256": "5c506ecb57bd390ac715522613c50416221f90fe523e27364926637968e251e4",
         "record": "generated/en/manifests/shared-pages/guides/use-number-field.json"
       },
       "source_file": null,
@@ -3550,7 +3550,7 @@
       "shared_page": {
         "group": "guides",
         "page": "json-field-overview",
-        "inputs_sha256": "49953b016b4bb11397e159b74057f1638f7a32b61b730d5245982cb96648d10e",
+        "inputs_sha256": "c4f1d665f93c2c6fc7dc4525e04fd8d810cb4bbc9210afed92801ed576d0897c",
         "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
       },
       "source_file": null,
@@ -3586,7 +3586,7 @@
       "shared_page": {
         "group": "guides",
         "page": "json-indexing",
-        "inputs_sha256": "277834fdeb12e34082d22de970c233de140306e004ddbcf9efa33de406fee578",
+        "inputs_sha256": "cb7f137851a40db7ea6ad647b460cd0b4457820e4ed240c94e35e0bcca0eddef",
         "record": "generated/en/manifests/shared-pages/guides/json-indexing.json"
       },
       "source_file": null,
@@ -3622,7 +3622,7 @@
       "shared_page": {
         "group": "guides",
         "page": "json-shredding",
-        "inputs_sha256": "455223330745d3d16badfb7b8d860416483ae1f81a7a9eb6510a9d1a2cbe7eb9",
+        "inputs_sha256": "e85eb1d8a4888ed60fa6a7e1c19dfd6fc86913c7148c80dbfc3103f20854f2ac",
         "record": "generated/en/manifests/shared-pages/guides/json-shredding.json"
       },
       "source_file": null,
@@ -3658,7 +3658,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-array-fields",
-        "inputs_sha256": "9ca0af3e9894365e446545fa829d1aae4655db3f08cadaeab0a0ae8a40d0310e",
+        "inputs_sha256": "5def6f271adbabecdaaf19035cf4a0c97f302de1e660c2b2e83132ae90616b64",
         "record": "generated/en/manifests/shared-pages/guides/use-array-fields.json"
       },
       "source_file": null,
@@ -3752,7 +3752,7 @@
       "shared_page": {
         "group": "guides",
         "page": "schema-design-with-structs",
-        "inputs_sha256": "403f059213a744ac4660189e4d6aab815c5b37bae88845190c91409e0532b2fb",
+        "inputs_sha256": "c3fe06b563a43fd097f49339c1a97c899758710f079a9828e4df2d4074602f44",
         "record": "generated/en/manifests/shared-pages/guides/schema-design-with-structs.json"
       },
       "source_file": null,
@@ -3835,7 +3835,7 @@
       "shared_page": {
         "group": "guides",
         "page": "insert-entities",
-        "inputs_sha256": "ec648e0baa6c74c8511b98518e775097c6be588150de17cda1f26dd0aad853ad",
+        "inputs_sha256": "9da3f1c63829162b2d3f8c579cd79a2eabb34e74662eb5e9a7ac1fc8f8011007",
         "record": "generated/en/manifests/shared-pages/guides/insert-entities.json"
       },
       "source_file": null,
@@ -3871,7 +3871,7 @@
       "shared_page": {
         "group": "guides",
         "page": "upsert-entities",
-        "inputs_sha256": "c74b7b5696077c6bd2e0ff6a114b2d3de978c3442a612fb3c59a472f4e855304",
+        "inputs_sha256": "27c858153252b5889564f25d68f280ddca61f88c775c0fe66631708f2a3f7d54",
         "record": "generated/en/manifests/shared-pages/guides/upsert-entities.json"
       },
       "source_file": null,
@@ -3947,7 +3947,7 @@
       "doc_token": "RxUiwJ77WiFKZGkC8rEcLeopnTf",
       "doc_link": "https://zilliverse.feishu.cn/wiki/RxUiwJ77WiFKZGkC8rEcLeopnTf",
       "source_file": "RxUiwJ77WiFKZGkC8rEcLeopnTf.json",
-      "source_hash": "648df2a9af257a34f3f2115640d056333ae655ed666d6b045732de703e68e20d",
+      "source_hash": "d97b6263f6b84852e722029d34a1a8f1f0e72b54071ab7624b0503eeed561ac7",
       "node_metadata": {
         "requested_token": "RxUiwJ77WiFKZGkC8rEcLeopnTf",
         "requested_node_token": "RxUiwJ77WiFKZGkC8rEcLeopnTf",
@@ -3961,15 +3961,15 @@
         "parent_node_token": "NuWQwL1AhiDzokkx5UPckhthnsf",
         "node_create_time": "1758857701",
         "obj_create_time": "1758857701",
-        "obj_edit_time": "1793936486",
-        "revision_id": "2161"
+        "obj_edit_time": "1796356004",
+        "revision_id": "2162"
       },
       "node_token": "RxUiwJ77WiFKZGkC8rEcLeopnTf",
       "origin_node_token": "RxUiwJ77WiFKZGkC8rEcLeopnTf",
       "obj_token": "Kh2YdHyZJoNjA0xJa1ocrrMDncd",
       "obj_type": "docx",
-      "obj_edit_time": "1793936486",
-      "revision_id": "2161",
+      "obj_edit_time": "1796356004",
+      "revision_id": "2162",
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
@@ -4002,7 +4002,7 @@
       "shared_page": {
         "group": "guides",
         "page": "delete-entities",
-        "inputs_sha256": "f19ff8875d7fae50f2b114dc3526d421f06a85e286c0f8f1044e41e278ee85ae",
+        "inputs_sha256": "f3a576e44dd7f0199b9b7fe2f45fdfcc56fa30d56a077180b48147b8b73d1fab",
         "record": "generated/en/manifests/shared-pages/guides/delete-entities.json"
       },
       "source_file": null,
@@ -4080,7 +4080,7 @@
       "shared_page": {
         "group": "guides",
         "page": "enable-dynamic-field",
-        "inputs_sha256": "5e1e02cc9a55d1163f5edb75bbaf34ff663417ed44100ed3ae6b2f9b57aefbaa",
+        "inputs_sha256": "e4ff5f325337863b2a6208c16aa52f60fc0b11eb534d7902f616920d999aab84",
         "record": "generated/en/manifests/shared-pages/guides/enable-dynamic-field.json"
       },
       "source_file": null,
@@ -4116,7 +4116,7 @@
       "shared_page": {
         "group": "guides",
         "page": "nullable-fields",
-        "inputs_sha256": "e1ea1b482893e890f6ee36035c5e89ada2f5e57c70c8f2cc3b1ec199a517a35d",
+        "inputs_sha256": "20b5f42bb03d7b4bc38e7f171947a215e5b0be723450eb8880263b0c8b80ee79",
         "record": "generated/en/manifests/shared-pages/guides/nullable-fields.json"
       },
       "source_file": null,
@@ -4152,7 +4152,7 @@
       "shared_page": {
         "group": "guides",
         "page": "default-fields",
-        "inputs_sha256": "6149e6f3cf2dcc6ef4263bd2872fb1f374ad13bc9c229ceb387d04e145e887b9",
+        "inputs_sha256": "58f1b0bb44f1523d5996de30604a48bcc75809730b09722c50a5f8f732885f8d",
         "record": "generated/en/manifests/shared-pages/guides/default-fields.json"
       },
       "source_file": null,
@@ -4188,7 +4188,7 @@
       "shared_page": {
         "group": "guides",
         "page": "add-fields-to-an-existing-collection",
-        "inputs_sha256": "c8acb82e4c16fcb172c872abf955a15d07a6ddaa2ec4dc88fb1833bf2f04947d",
+        "inputs_sha256": "a9e504f8fd4de87eaccda2593dfacc4c6b5be79c1ed3cebef6a144442847c2cd",
         "record": "generated/en/manifests/shared-pages/guides/add-fields-to-an-existing-collection.json"
       },
       "source_file": null,
@@ -4224,7 +4224,7 @@
       "shared_page": {
         "group": "guides",
         "page": "alter-collection-field",
-        "inputs_sha256": "bd7dc5de53f7d4f14e7041d1877f0815e97c2121b811ec3cf47f23639f4bfd43",
+        "inputs_sha256": "d3ff9f4b78c260e13b432b8b68d501388eb6551e300b158359e8327ed42154f1",
         "record": "generated/en/manifests/shared-pages/guides/alter-collection-field.json"
       },
       "source_file": null,
@@ -4528,7 +4528,7 @@
       "shared_page": {
         "group": "guides",
         "page": "ngram-index-type",
-        "inputs_sha256": "91183b5afc9e12d4401ac09d2975421260e3056920471b0211f8e9a578a55c51",
+        "inputs_sha256": "72fedab0cc0942181ee0ce443c6e521bd39595df29885d5ff80bb5182da87491",
         "record": "generated/en/manifests/shared-pages/guides/ngram-index-type.json"
       },
       "source_file": null,
@@ -4658,7 +4658,7 @@
       "shared_page": {
         "group": "guides",
         "page": "rtree-index-type",
-        "inputs_sha256": "af3e2fd5772c60ce1010eb955d52caf4740a709701c77f59388c443acdc26b9f",
+        "inputs_sha256": "8bb4df237f3e46188793c0a2962089418539da89c0738236789c81dd852d8554",
         "record": "generated/en/manifests/shared-pages/guides/rtree-index-type.json"
       },
       "source_file": null,
@@ -4808,7 +4808,7 @@
       "shared_page": {
         "group": "guides",
         "page": "slt-sort-index-type",
-        "inputs_sha256": "874bd996735a996d60d0c50ff40a2dca0c62823313e694eaa9a71bd9ab43674d",
+        "inputs_sha256": "e22fe3a4c389c78394780e367f574e489d9f4c555ce535d5480067e293fd9f60",
         "record": "generated/en/manifests/shared-pages/guides/slt-sort-index-type.json"
       },
       "source_file": null,
@@ -5037,7 +5037,7 @@
       "shared_page": {
         "group": "guides",
         "page": "bitmap-index-type",
-        "inputs_sha256": "2ed415666427850b705b3e583cfa31c6651a36e8b4a0db5ce5e7a27c4645ec34",
+        "inputs_sha256": "a0f6a84ccc2c47cae77fa7484dc57228cfa3ea8d68504de0c47e69da53e3defd",
         "record": "generated/en/manifests/shared-pages/guides/bitmap-index-type.json"
       },
       "source_file": null,
@@ -5073,7 +5073,7 @@
       "shared_page": {
         "group": "guides",
         "page": "inverted-index-type",
-        "inputs_sha256": "02d734a2ff71b87f37ded192bbb9fef5caef5485aba77f9ebdea6af9ae203a14",
+        "inputs_sha256": "a7feef7e2b93e5e9a2b5d672083083ea3ded2e50bee48a54e405e6f7155d74b5",
         "record": "generated/en/manifests/shared-pages/guides/inverted-index-type.json"
       },
       "source_file": null,
@@ -5287,7 +5287,7 @@
       "shared_page": {
         "group": "guides",
         "page": "cncharonly-filter",
-        "inputs_sha256": "2cba1a20263d07003989d4adbbfaaf4c951667e079e7ed1707853525220450df",
+        "inputs_sha256": "b33ab06c7609c541ea363caa6d95eb8a824ccb083e0ae0ffc646567163934474",
         "record": "generated/en/manifests/shared-pages/guides/cncharonly-filter.json"
       },
       "source_file": null,
@@ -5323,7 +5323,7 @@
       "shared_page": {
         "group": "guides",
         "page": "standard-analyzer",
-        "inputs_sha256": "c11e82929c349840945b20f7a8a4e5532023338e6200771d91532b35a8b8fd01",
+        "inputs_sha256": "2db15ac5e9c86dc44c82869e50b39e953f4b5406b11c01f4ec615acba16d44b4",
         "record": "generated/en/manifests/shared-pages/guides/standard-analyzer.json"
       },
       "source_file": null,
@@ -5359,7 +5359,7 @@
       "shared_page": {
         "group": "guides",
         "page": "length-filter",
-        "inputs_sha256": "3d0f26ffe2e0372c154370e6ceedb467dfdca39a020bac1e25dacf7c3e82c847",
+        "inputs_sha256": "56154b1ca3e5a3866a7eb34f7f13aa02de7475cd6426645f5180bd2bb7bc0769",
         "record": "generated/en/manifests/shared-pages/guides/length-filter.json"
       },
       "source_file": null,
@@ -5395,7 +5395,7 @@
       "shared_page": {
         "group": "guides",
         "page": "english-analyzer",
-        "inputs_sha256": "68af2c2045ee534a68ae130554f53ebc0cd903454e88e0e18b9e95721e70da79",
+        "inputs_sha256": "41fb509e0d146d3529bb46027e8695e0110cdb9b2c12c57640f049c89250d50b",
         "record": "generated/en/manifests/shared-pages/guides/english-analyzer.json"
       },
       "source_file": null,
@@ -5431,7 +5431,7 @@
       "shared_page": {
         "group": "guides",
         "page": "stop-filter",
-        "inputs_sha256": "2c89a0cbf0932a6f3362e08283347a95358d57f675d6a5b952220e072eca2e65",
+        "inputs_sha256": "1de6b47be2d40eeaa59281d72ca672e6d0e82e0ca08d086450dc4365bac87271",
         "record": "generated/en/manifests/shared-pages/guides/stop-filter.json"
       },
       "source_file": null,
@@ -5467,7 +5467,7 @@
       "shared_page": {
         "group": "guides",
         "page": "chinese-analyzer",
-        "inputs_sha256": "1d29a90e3c2e36475eba6ae285d2cdeaf2ef93427595fb4f5d5e4df9b16629b4",
+        "inputs_sha256": "04c1646588c6954197718323632e758f4dac66ab20bbc2d5b38c344998042ce2",
         "record": "generated/en/manifests/shared-pages/guides/chinese-analyzer.json"
       },
       "source_file": null,
@@ -5503,7 +5503,7 @@
       "shared_page": {
         "group": "guides",
         "page": "decompounder-filter",
-        "inputs_sha256": "5d3e27e91ff29746d78b95f39992d6b841e69a8d1f297dfa6946395a6185d708",
+        "inputs_sha256": "20d0a4373283096618dc322459c57664db2f00a4ad59d18fdf2c4f0a2d003020",
         "record": "generated/en/manifests/shared-pages/guides/decompounder-filter.json"
       },
       "source_file": null,
@@ -5539,7 +5539,7 @@
       "shared_page": {
         "group": "guides",
         "page": "standard-tokenizer",
-        "inputs_sha256": "27175c00a5dbcfb2a3797289f8d3b41fdb67ca01b1286c96ab38efc6340af13d",
+        "inputs_sha256": "b16bc1ae8051618d3581ce7bd08caab5c910d09955fe123ff0e4b713ed52cf6d",
         "record": "generated/en/manifests/shared-pages/guides/standard-tokenizer.json"
       },
       "source_file": null,
@@ -5575,7 +5575,7 @@
       "shared_page": {
         "group": "guides",
         "page": "stemmer-filter",
-        "inputs_sha256": "58e5088157eac4d59ab7f3d2b04fc972dbf5fe546b30b365de01518099978b12",
+        "inputs_sha256": "47452cdf8c32775139a86d29f2dcbab5ec139aca8ab24bc7036707d1c2c449d7",
         "record": "generated/en/manifests/shared-pages/guides/stemmer-filter.json"
       },
       "source_file": null,
@@ -5611,7 +5611,7 @@
       "shared_page": {
         "group": "guides",
         "page": "whitespace-tokenizer",
-        "inputs_sha256": "cd84874273c418ac76546b690b64f17fd61146f04ed5b1ccb82e8ad5f63a1299",
+        "inputs_sha256": "f28e2458aa4342117f47a02c77e4fac8d2062ba4bef7dde9861fedae3d884013",
         "record": "generated/en/manifests/shared-pages/guides/whitespace-tokenizer.json"
       },
       "source_file": null,
@@ -5647,7 +5647,7 @@
       "shared_page": {
         "group": "guides",
         "page": "remove-punct-filter",
-        "inputs_sha256": "ca2221f1cd63ce267304b1d36d6ab4eb35a344a113b23875449e85b3c60a3085",
+        "inputs_sha256": "f1f336cd79537b9e5899a6e044778dcf05258b99116a6ad062b09db63f58025a",
         "record": "generated/en/manifests/shared-pages/guides/remove-punct-filter.json"
       },
       "source_file": null,
@@ -5683,7 +5683,7 @@
       "shared_page": {
         "group": "guides",
         "page": "jieba-tokenizer",
-        "inputs_sha256": "cfe013e93e502e4df6c83f99d847a348ed53faddcabc0fabc20ce2af753bbbd8",
+        "inputs_sha256": "11f9c05d3411539b89a7fbd0e7f0acbd8915a8c0ad2d1bd0f8dc76bb15167d78",
         "record": "generated/en/manifests/shared-pages/guides/jieba-tokenizer.json"
       },
       "source_file": null,
@@ -5719,7 +5719,7 @@
       "shared_page": {
         "group": "guides",
         "page": "regex-filter",
-        "inputs_sha256": "430c35f522a08faf4fc7bc85affbf03e5773258d66ed463dc60bb10312224f98",
+        "inputs_sha256": "0e0ba3a07ff441de9c4ff4cd5555c51d40a2c47fd7d2e1eea05fbbee8d5cc053",
         "record": "generated/en/manifests/shared-pages/guides/regex-filter.json"
       },
       "source_file": null,
@@ -5755,7 +5755,7 @@
       "shared_page": {
         "group": "guides",
         "page": "lindera-tokenizer",
-        "inputs_sha256": "435b59238c1e59c8113db1bd3927d51dd17b26e1c1185c6a4a78ae7dd469fd56",
+        "inputs_sha256": "4b4c96d90dc986208f729d8b050ce34dd6768761c190758938dd62c049cb72bc",
         "record": "generated/en/manifests/shared-pages/guides/lindera-tokenizer.json"
       },
       "source_file": null,
@@ -5791,7 +5791,7 @@
       "shared_page": {
         "group": "guides",
         "page": "icu-tokenizer",
-        "inputs_sha256": "d17214a01297cfea49448326bff43153706f97b992743c6faef9e1d2c0494ed5",
+        "inputs_sha256": "4c16a9b6f4fe70f463fb22c4255806b12bc89cec8ddd5331a0b34a360c6ffc95",
         "record": "generated/en/manifests/shared-pages/guides/icu-tokenizer.json"
       },
       "source_file": null,
@@ -5827,7 +5827,7 @@
       "shared_page": {
         "group": "guides",
         "page": "language-identifier-tokenizer",
-        "inputs_sha256": "76f538a11e0b26d844d8df8e4ee5eaad96062262b51dc7c9afe0993e2859be24",
+        "inputs_sha256": "ee4d3cb9e1bff9e6ea6d635d30ab16c8933976d06bc1145c6062a9990e10e382",
         "record": "generated/en/manifests/shared-pages/guides/language-identifier-tokenizer.json"
       },
       "source_file": null,
@@ -5863,7 +5863,7 @@
       "shared_page": {
         "group": "guides",
         "page": "lowercase-filter",
-        "inputs_sha256": "44863fe771bd153d6c1608bff5b78489f434cb3d314d9a89f604fb9f9d6a3b5c",
+        "inputs_sha256": "2c6d461270f3335f71bad6707431c562b4a8d159ae5d072ec3c50408492d5146",
         "record": "generated/en/manifests/shared-pages/guides/lowercase-filter.json"
       },
       "source_file": null,
@@ -5899,7 +5899,7 @@
       "shared_page": {
         "group": "guides",
         "page": "ascii-folding-filter",
-        "inputs_sha256": "14dfb27f9dfecbfea585064f58096d28d0d80b8716b4475bd3880df4bb67c901",
+        "inputs_sha256": "a69f27c3da6f4b43eea63ba9412e1134d3d5ed25e4cf51fc3e24590057e4f539",
         "record": "generated/en/manifests/shared-pages/guides/ascii-folding-filter.json"
       },
       "source_file": null,
@@ -5935,7 +5935,7 @@
       "shared_page": {
         "group": "guides",
         "page": "alphanumonly-filter",
-        "inputs_sha256": "e66b3a3694f976b487fe495201b6415cca1f96f0d214680bebd90907ff027d07",
+        "inputs_sha256": "ff3d156f898c758dfee965b15e80800eb5c0846b99a28043f92bd18cdcfb2498",
         "record": "generated/en/manifests/shared-pages/guides/alphanumonly-filter.json"
       },
       "source_file": null,
@@ -5971,7 +5971,7 @@
       "shared_page": {
         "group": "guides",
         "page": "cnalphanumonly-filter",
-        "inputs_sha256": "57cbd6b7c1b732a8a0a9011598ee068af6771846cd2bf6497dac18ce5caba0f4",
+        "inputs_sha256": "02e45baf729aa713084f1cef2185aeb41ec9d609f3446866dc0320dd6f1b601f",
         "record": "generated/en/manifests/shared-pages/guides/cnalphanumonly-filter.json"
       },
       "source_file": null,
@@ -6007,7 +6007,7 @@
       "shared_page": {
         "group": "guides",
         "page": "bm25-function",
-        "inputs_sha256": "740e5668399ae39f6fd9950379b2a07280618cdd217f5102824abe66e21f6f1d",
+        "inputs_sha256": "7381065440036d863679d162566e3ab7f45ad31e8e02c96a65a54fe74b47e6a3",
         "record": "generated/en/manifests/shared-pages/guides/bm25-function.json"
       },
       "source_file": null,
@@ -6269,7 +6269,7 @@
       "shared_page": {
         "group": "guides",
         "page": "boost-ranker",
-        "inputs_sha256": "8b575f5cc5679cd13f3af0fc1f6b1a64e3ba3879c33b154cbf5191eebce90e3a",
+        "inputs_sha256": "003102e392123dff39fe5aa864875cb06ac7725719436b28225219b2fdced4b0",
         "record": "generated/en/manifests/shared-pages/guides/boost-ranker.json"
       },
       "source_file": null,
@@ -6305,7 +6305,7 @@
       "shared_page": {
         "group": "guides",
         "page": "decay-ranker-oveview",
-        "inputs_sha256": "983d78df1891d7fe597093568b1e3b8ae2dcd4a5d4a8ee7b0f57a4e81cc591be",
+        "inputs_sha256": "59cf545f071eb85ab576d484e30d1782b8236251aad9cbc5dba790d34e3f9242",
         "record": "generated/en/manifests/shared-pages/guides/decay-ranker-oveview.json"
       },
       "source_file": null,
@@ -6341,7 +6341,7 @@
       "shared_page": {
         "group": "guides",
         "page": "gaussian-decay",
-        "inputs_sha256": "5957ca7523dd9d06aecd4c43514764bae4f1c7826e4f15a05aeaf1e53f78a70d",
+        "inputs_sha256": "f1ef30ea1ffe7a10ec776dbb9c34a760882971055b78e4891bead043c50ed73a",
         "record": "generated/en/manifests/shared-pages/guides/gaussian-decay.json"
       },
       "source_file": null,
@@ -6377,7 +6377,7 @@
       "shared_page": {
         "group": "guides",
         "page": "reranking-weighted-reranker",
-        "inputs_sha256": "33a77ee473db78f0e83177d6f7cc603dccd39497e8a9327252baecfb8985f057",
+        "inputs_sha256": "9b80f56484354d64fdd87e65a4c0c909864849f6fd0006df620412a624181e86",
         "record": "generated/en/manifests/shared-pages/guides/reranking-weighted-reranker.json"
       },
       "source_file": null,
@@ -6413,7 +6413,7 @@
       "shared_page": {
         "group": "guides",
         "page": "exponential-decay",
-        "inputs_sha256": "4feaf356b715b91bf50218e5b25a42113d38da0ad52d0cbb2cca06da0a793d4d",
+        "inputs_sha256": "e20de44f1c9a7a152b89e441888bdbe938bc0cbefcc847381510d2f1e668d0a7",
         "record": "generated/en/manifests/shared-pages/guides/exponential-decay.json"
       },
       "source_file": null,
@@ -6449,7 +6449,7 @@
       "shared_page": {
         "group": "guides",
         "page": "linear-decay",
-        "inputs_sha256": "8178d552020acbe3c9ce5f460d088855ae713421c64db1b2ce6ed1c2a146c49d",
+        "inputs_sha256": "2b296d3a6f5f20643606a878bab7344ad718b99a2291fb4d35b3d5219f78a2ee",
         "record": "generated/en/manifests/shared-pages/guides/linear-decay.json"
       },
       "source_file": null,
@@ -6530,7 +6530,7 @@
       "shared_page": {
         "group": "guides",
         "page": "reranking-rrf",
-        "inputs_sha256": "11c8c21016c9b12f9d45c4f3c08f0414764c4a713f08bd1a13d478bf515fd6af",
+        "inputs_sha256": "bb3313100f446cdaba90f425a0683ed0fa3f6d73e559b923a4ceb2dde0f84fd7",
         "record": "generated/en/manifests/shared-pages/guides/reranking-rrf.json"
       },
       "source_file": null,
@@ -12969,7 +12969,7 @@
       "shared_page": {
         "group": "guides",
         "page": "multi-tenancy",
-        "inputs_sha256": "c20a962f6ec3ac4e89d9c8b4023c8cac0932acf318792491f05a455fd8ec39fa",
+        "inputs_sha256": "01bb36613e99d1e6b854660ebda7bb6710a5c6a242e303e00bdd9c902a76fba6",
         "record": "generated/en/manifests/shared-pages/guides/multi-tenancy.json"
       },
       "source_file": null,
@@ -13098,7 +13098,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-array-of-structs",
-        "inputs_sha256": "c16cd031453627e7ccb1fcf7e4cf3794fdf7de1dbc776b5cb029bca670bd5a4c",
+        "inputs_sha256": "6158661e80bd9003a621be0703ef9449872015a4d01ddb00f9f1b23ec45e1648",
         "record": "generated/en/manifests/shared-pages/guides/use-array-of-structs.json"
       },
       "source_file": null,
@@ -13134,7 +13134,7 @@
       "shared_page": {
         "group": "guides",
         "page": "create-struct-array",
-        "inputs_sha256": "f4d27436421f9d390b1be89b753a0ff7c1897e623f26c0fef66b9f02f8ffe2fb",
+        "inputs_sha256": "1ecc8265e1bde6590ea379ffc184803f5451249cc47d54af686f938bcf1b7bbe",
         "record": "generated/en/manifests/shared-pages/guides/create-struct-array.json"
       },
       "source_file": null,
@@ -13170,7 +13170,7 @@
       "shared_page": {
         "group": "guides",
         "page": "insert-struct-array",
-        "inputs_sha256": "c8364377580645930e5ecc273a9a96971139d3b555c3143eb5fb4aa10a0ac9ad",
+        "inputs_sha256": "0937177a907293efc9a1032378f2ce3283e693fdd507d0d6364418401f28c754",
         "record": "generated/en/manifests/shared-pages/guides/insert-struct-array.json"
       },
       "source_file": null,
@@ -13206,7 +13206,7 @@
       "shared_page": {
         "group": "guides",
         "page": "index-struct-array",
-        "inputs_sha256": "901e9c2a8ce4897aedaaac98cdf09b71b155257511c7dd8d891569acd80a139e",
+        "inputs_sha256": "0697c37dbc736220045eb4fa1f39bfc670a63f163265d35920bb01f36a1abfd5",
         "record": "generated/en/manifests/shared-pages/guides/index-struct-array.json"
       },
       "source_file": null,
@@ -13242,7 +13242,7 @@
       "shared_page": {
         "group": "guides",
         "page": "struct-array-limits",
-        "inputs_sha256": "8c08068138b09a0dc4bccae0d2ead4d5f3c6facf977921edd2c87b9548eddf8e",
+        "inputs_sha256": "7cea91b446b3999c4bfe99241b2647a95d8dd2355c5e9815633ae1d8f72dbaa0",
         "record": "generated/en/manifests/shared-pages/guides/struct-array-limits.json"
       },
       "source_file": null,
@@ -13278,7 +13278,7 @@
       "shared_page": {
         "group": "guides",
         "page": "search-with-struct-array",
-        "inputs_sha256": "ce8b36b49da1c63472951c08cccf0f17ae91888afb55cd72daf876fefe0c6fcf",
+        "inputs_sha256": "7a3176b4636624c683c8e2000fbab968b4228239b3b4e64f5d0cd7a8e72c2e8f",
         "record": "generated/en/manifests/shared-pages/guides/search-with-struct-array.json"
       },
       "source_file": null,
@@ -13314,7 +13314,7 @@
       "shared_page": {
         "group": "guides",
         "page": "range-search-with-struct-arrays",
-        "inputs_sha256": "a0fd77c175bbd01b3623bf47cd681d0c4b54ff6f39f6d078895baf9ff23651ff",
+        "inputs_sha256": "54d60bf53df86b5f71eb26c2fc99dad54c76ac53cefd14d83600b94e4fbeec51",
         "record": "generated/en/manifests/shared-pages/guides/range-search-with-struct-arrays.json"
       },
       "source_file": null,
@@ -13350,7 +13350,7 @@
       "shared_page": {
         "group": "guides",
         "page": "grouping-search-with-struct-array",
-        "inputs_sha256": "280dd723236e7857241f21c262147eda46270db64fe6cfbdac20311eb14a9fbf",
+        "inputs_sha256": "496ab466d4c7bd2bf11dad75e38607b4f1ad5dc3ef262f3b11e1852cf72ec28e",
         "record": "generated/en/manifests/shared-pages/guides/grouping-search-with-struct-array.json"
       },
       "source_file": null,
@@ -13386,7 +13386,7 @@
       "shared_page": {
         "group": "guides",
         "page": "hybrid-search-with-struct-array",
-        "inputs_sha256": "28df888ecdbf5061f0b29d52c779f5f3a95c6c300b848aa52f48434702eba3ba",
+        "inputs_sha256": "67c8dd346cbb98bd95b501205847fdc3753d4f6f8c76c5de28c202ff66114a08",
         "record": "generated/en/manifests/shared-pages/guides/hybrid-search-with-struct-array.json"
       },
       "source_file": null,
@@ -13422,7 +13422,7 @@
       "shared_page": {
         "group": "guides",
         "page": "filtered-search-with-struct-arrays",
-        "inputs_sha256": "5428598132a9402737c46a3482b02769ac9d51ad681e719c40df9b28e326fc7e",
+        "inputs_sha256": "b5a0b8c08f565f491ca5ca0e00f3522a0474b489cdf7b9d44b0df5d123574937",
         "record": "generated/en/manifests/shared-pages/guides/filtered-search-with-struct-arrays.json"
       },
       "source_file": null,
@@ -13458,7 +13458,7 @@
       "shared_page": {
         "group": "guides",
         "page": "tutorial-colbert-colpali",
-        "inputs_sha256": "1665f6435d964b0932c00d642baeafb1b3840dcbb3d1eaa38218646da2ff3ac3",
+        "inputs_sha256": "849923189ade5a1d2477173501de76488bdd00d6f7775d34c669388289115f18",
         "record": "generated/en/manifests/shared-pages/guides/tutorial-colbert-colpali.json"
       },
       "source_file": null,
@@ -13803,7 +13803,7 @@
       "shared_page": {
         "group": "guides",
         "page": "alter-external-collection-schema",
-        "inputs_sha256": "4df8c3b318c85dab0640b7a1711691c0c119c5343731becb1a3f798a74ff6fd4",
+        "inputs_sha256": "7a76fd23ca9511e92b31446709ec524fe68a54531c17e22b56570ac2c4741398",
         "record": "generated/en/manifests/shared-pages/guides/alter-external-collection-schema.json"
       },
       "source_file": null,
@@ -15942,7 +15942,7 @@
       "shared_page": {
         "group": "guides",
         "page": "pinyin-filter",
-        "inputs_sha256": "558ffd975deeccd6b9167a067bf0dc2d8571f8cb35f0955558ca8f2d62352272",
+        "inputs_sha256": "6d56a220fd9447c2a3e81ccd01d77785303d55c3703f57ece1acb6e8a9fd4849",
         "record": "generated/en/manifests/shared-pages/guides/pinyin-filter.json"
       },
       "source_file": null,
@@ -16285,7 +16285,7 @@
       "doc_token": "MyKpwdBxUizDsukJm5Kc8orenbT",
       "doc_link": "https://zilliverse.feishu.cn/wiki/MyKpwdBxUizDsukJm5Kc8orenbT",
       "source_file": "MyKpwdBxUizDsukJm5Kc8orenbT.json",
-      "source_hash": "c7032a875b221841319ab9f4b8a7f36c31bd94bfe3e1d8ed9177607c9bbf7473",
+      "source_hash": "d7492ff7a0ecbe8086a63a47eee7d67913c5f60118cc6d1342dd0a858753c0e6",
       "node_metadata": {
         "requested_token": "MyKpwdBxUizDsukJm5Kc8orenbT",
         "requested_node_token": "MyKpwdBxUizDsukJm5Kc8orenbT",
@@ -16299,15 +16299,15 @@
         "parent_node_token": "NmFBwTRj9iFuC8kXno6cqRbmnfh",
         "node_create_time": "1782356494",
         "obj_create_time": "1782356494",
-        "obj_edit_time": "1796114171",
-        "revision_id": "402"
+        "obj_edit_time": "1796361359",
+        "revision_id": "431"
       },
       "node_token": "MyKpwdBxUizDsukJm5Kc8orenbT",
       "origin_node_token": "MyKpwdBxUizDsukJm5Kc8orenbT",
       "obj_token": "E48LdsLNbopVsJxz98UckftZn6e",
       "obj_type": "docx",
-      "obj_edit_time": "1796114171",
-      "revision_id": "402",
+      "obj_edit_time": "1796361359",
+      "revision_id": "431",
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
@@ -16420,7 +16420,7 @@
       "doc_token": "CWT2wh5YriZfPZkGlgCcWxVnnAf",
       "doc_link": "https://zilliverse.feishu.cn/wiki/CWT2wh5YriZfPZkGlgCcWxVnnAf",
       "source_file": "CWT2wh5YriZfPZkGlgCcWxVnnAf.json",
-      "source_hash": "6207430ff57b45c496bb3e7ba85cc4ae06025539d40a5ada8a7b8e3c25b21b48",
+      "source_hash": "fa4436ec56c30d7a5de14fd75ced6af760d245b1f1829e80b1995c71b7794617",
       "node_metadata": {
         "requested_token": "CWT2wh5YriZfPZkGlgCcWxVnnAf",
         "requested_node_token": "CWT2wh5YriZfPZkGlgCcWxVnnAf",
@@ -16434,15 +16434,15 @@
         "parent_node_token": "UEFXwAUL4icMjMkUej9cqncJncd",
         "node_create_time": "1733998265",
         "obj_create_time": "1733998265",
-        "obj_edit_time": "1794291238",
-        "revision_id": "578"
+        "obj_edit_time": "1796361364",
+        "revision_id": "588"
       },
       "node_token": "CWT2wh5YriZfPZkGlgCcWxVnnAf",
       "origin_node_token": "CWT2wh5YriZfPZkGlgCcWxVnnAf",
       "obj_token": "Oip4diTSTojb5vxLMSocJj8qngg",
       "obj_type": "docx",
-      "obj_edit_time": "1794291238",
-      "revision_id": "578",
+      "obj_edit_time": "1796361364",
+      "revision_id": "588",
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
@@ -17690,7 +17690,7 @@
       "shared_page": {
         "group": "guides",
         "page": "scalar-index-overview",
-        "inputs_sha256": "c15bed199117821901df35db87f01cada00e73eac64062d7668c4bea14ef2791",
+        "inputs_sha256": "41aff5bcf88a0018d35f489559612c24a3544df6819df4174953f663def782f0",
         "record": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json"
       },
       "source_file": null,
@@ -17726,7 +17726,7 @@
       "shared_page": {
         "group": "guides",
         "page": "trie-index-type",
-        "inputs_sha256": "14ee187e306d4ed0de244c2930c8baf9509c4de98496fbc868299edd4cf377c3",
+        "inputs_sha256": "c2e6de40c8f75050eb0e2d443c6c3d28cb3c0746c55bd2aae88e555fa042af68",
         "record": "generated/en/manifests/shared-pages/guides/trie-index-type.json"
       },
       "source_file": null,
@@ -18109,7 +18109,7 @@
       "doc_token": "DK1WwcuOxipGqBktTPCca8rvnQL",
       "doc_link": "https://zilliverse.feishu.cn/wiki/DK1WwcuOxipGqBktTPCca8rvnQL",
       "source_file": "DK1WwcuOxipGqBktTPCca8rvnQL.json",
-      "source_hash": "8ad37ac5eb1e824b3c05568cec27906eb6fb597cbb973cb7562fa03fc11eacb3",
+      "source_hash": "f2592040c9c053c77ef2bd976eaae8a83236858741a6d02cf2e19552a8442194",
       "node_metadata": {
         "requested_token": "DK1WwcuOxipGqBktTPCca8rvnQL",
         "requested_node_token": "DK1WwcuOxipGqBktTPCca8rvnQL",
@@ -18123,15 +18123,15 @@
         "parent_node_token": "QuBiwrIJdiDw3ckVDKBcPofinfe",
         "node_create_time": "1796350765",
         "obj_create_time": "1796350765",
-        "obj_edit_time": "1796350808",
-        "revision_id": "8"
+        "obj_edit_time": "1796351764",
+        "revision_id": "18"
       },
       "node_token": "DK1WwcuOxipGqBktTPCca8rvnQL",
       "origin_node_token": "DK1WwcuOxipGqBktTPCca8rvnQL",
       "obj_token": "FYQvdqY6todwpAx8oNVcCWWHnqb",
       "obj_type": "docx",
-      "obj_edit_time": "1796350808",
-      "revision_id": "8",
+      "obj_edit_time": "1796351764",
+      "revision_id": "18",
       "publish_targets": [
         "Zilliz.PaaS"
       ],
@@ -20024,7 +20024,7 @@
       "shared_page": {
         "group": "guides",
         "page": "multi-tenancy",
-        "inputs_sha256": "c20a962f6ec3ac4e89d9c8b4023c8cac0932acf318792491f05a455fd8ec39fa",
+        "inputs_sha256": "01bb36613e99d1e6b854660ebda7bb6710a5c6a242e303e00bdd9c902a76fba6",
         "record": "generated/en/manifests/shared-pages/guides/multi-tenancy.json"
       }
     },
@@ -21232,7 +21232,7 @@
       "shared_page": {
         "group": "guides",
         "page": "single-vector-search",
-        "inputs_sha256": "0bc515a0743979e82f0a39b858795c40acc2dd87507ac06977f65c52eaa129c9",
+        "inputs_sha256": "3a7fdd0ca112e01c796d2375d98c363c7716facfd119d360713a36e93c92f9c5",
         "record": "generated/en/manifests/shared-pages/guides/single-vector-search.json"
       }
     },
@@ -21308,7 +21308,7 @@
       "shared_page": {
         "group": "guides",
         "page": "filtered-search",
-        "inputs_sha256": "02ce1305fb200ff9a46809287217bb3df75cac42315de2d20410dfdfddd0eaed",
+        "inputs_sha256": "7dee82fddd61a204146ee6352a7aeb34b5b1f810b13ad1da718bfb2a47e08cac",
         "record": "generated/en/manifests/shared-pages/guides/filtered-search.json"
       }
     },
@@ -21338,7 +21338,7 @@
       "shared_page": {
         "group": "guides",
         "page": "range-search",
-        "inputs_sha256": "5d541c4f5fb85a566489a4d8ac08a83f5cc9f2898de44cb5ed7ef119f4166624",
+        "inputs_sha256": "d4dd38bc986eff061a3264d54d5fa48736c7b3e43b756b2d04c688cd1bddd50e",
         "record": "generated/en/manifests/shared-pages/guides/range-search.json"
       }
     },
@@ -21368,7 +21368,7 @@
       "shared_page": {
         "group": "guides",
         "page": "grouping-search",
-        "inputs_sha256": "99f1d6887d6979c68036ff14003258fcbf03229e5cf0b02b0a758cc625ffc4e9",
+        "inputs_sha256": "b1bb574896cc9a720fabf5d0d8fbe512e7553da0cd7582ca85719a52be98f6ce",
         "record": "generated/en/manifests/shared-pages/guides/grouping-search.json"
       }
     },
@@ -21467,7 +21467,7 @@
       "shared_page": {
         "group": "guides",
         "page": "get-and-scalar-query",
-        "inputs_sha256": "b5c08ac5cf7b5be1e19ab8f6ab0040d2cc159007483dafa6820bc7ceb8000a8f",
+        "inputs_sha256": "c8b1b314ba88456a8d1d26092395fe9cf0d0d35229a9ca8f2117a6d20ba38483",
         "record": "generated/en/manifests/shared-pages/guides/get-and-scalar-query.json"
       }
     },
@@ -21540,7 +21540,7 @@
       "shared_page": {
         "group": "guides",
         "page": "basic-filtering-operators",
-        "inputs_sha256": "f590fc2d1afa56938c1946548717ff4c6fde7ba1537b81adcf6bfc75e08852b1",
+        "inputs_sha256": "321783dffc68f226ad3279b9342dea0728167f97af92aaea0aab39bc38168807",
         "record": "generated/en/manifests/shared-pages/guides/basic-filtering-operators.json"
       }
     },
@@ -21570,7 +21570,7 @@
       "shared_page": {
         "group": "guides",
         "page": "pattern-match",
-        "inputs_sha256": "89719a10213cde2cb5d74ca0ffec5c1ba228ab03b4873293f5efe0c62d9851a2",
+        "inputs_sha256": "c86da3cefc4b54054b83c6a61a6c70396fac5209e36d9586687b99df150141be",
         "record": "generated/en/manifests/shared-pages/guides/pattern-match.json"
       }
     },
@@ -21600,7 +21600,7 @@
       "shared_page": {
         "group": "guides",
         "page": "filtering-templating",
-        "inputs_sha256": "45aa3c84b66ec26c0d200a63a5abaec6e09d51dabbfa24c09d57fa3c4460449e",
+        "inputs_sha256": "bf41a7644c8eb2dec7255a76c0ddf04f43b45c3a5624c32b07362bda302e6894",
         "record": "generated/en/manifests/shared-pages/guides/filtering-templating.json"
       }
     },
@@ -21630,7 +21630,7 @@
       "shared_page": {
         "group": "guides",
         "page": "json-filtering-operators",
-        "inputs_sha256": "10a2a2163715e9bb33122b2dab9e0a07e2faa13612d0ea7a442f20cb2b8c902e",
+        "inputs_sha256": "bafe3523f18a36044e335a1d0de463ad332ec90d232fdec4dff1117d0e2f7684",
         "record": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json"
       }
     },
@@ -21660,7 +21660,7 @@
       "shared_page": {
         "group": "guides",
         "page": "array-filtering-operators",
-        "inputs_sha256": "6c8b6d7af683c14f1ec3e256fbdf39583bbc2d3c85c69b0e44232d84c99f49d9",
+        "inputs_sha256": "d087d2cd7f07d1d889ff0e902750925ea51797ced1d01bcf453a95619605f085",
         "record": "generated/en/manifests/shared-pages/guides/array-filtering-operators.json"
       }
     },
@@ -21690,7 +21690,7 @@
       "shared_page": {
         "group": "guides",
         "page": "struct-array-filtering",
-        "inputs_sha256": "031fe91af33a117958723505b3aba0ce7028593972708c8f8e982f90f9d7c215",
+        "inputs_sha256": "f1587876f10eebf67a7b4cf6762e5fa083a5ecd4a72f303a2728f96e6e46621f",
         "record": "generated/en/manifests/shared-pages/guides/struct-array-filtering.json"
       }
     },
@@ -21720,7 +21720,7 @@
       "shared_page": {
         "group": "guides",
         "page": "ramdom-sampling",
-        "inputs_sha256": "65fb5560a354bf4861c613b20da7b54cb41ad7746c9c1c04a8bc3e3816641073",
+        "inputs_sha256": "c68fc4c94dde5f52d4dba301e9d53841cbeba0dc8f1e51ab52df080fe1d002fc",
         "record": "generated/en/manifests/shared-pages/guides/ramdom-sampling.json"
       }
     },
@@ -21796,7 +21796,7 @@
       "shared_page": {
         "group": "guides",
         "page": "full-text-search",
-        "inputs_sha256": "f71571d91db2996d10c78f8fb94b2b05285fa0f6e6d1b8f8ba9d05bed84d2d29",
+        "inputs_sha256": "88ddc726926d52536cdf47eb86e507ea3ab14544c96e69b0aa71f50686ca20b0",
         "record": "generated/en/manifests/shared-pages/guides/full-text-search.json"
       }
     },
@@ -21826,7 +21826,7 @@
       "shared_page": {
         "group": "guides",
         "page": "text-match",
-        "inputs_sha256": "40c7af3d16b35144673f9b9f5e7c65df83a2b48b7540ebd8950edfa927035ffb",
+        "inputs_sha256": "fbd65cf709c022d1f9b6b9b9288e0033d76a789db4d04fcf14edc85122762315",
         "record": "generated/en/manifests/shared-pages/guides/text-match.json"
       }
     },
@@ -21922,7 +21922,7 @@
       "shared_page": {
         "group": "guides",
         "page": "search-with-struct-array",
-        "inputs_sha256": "ce8b36b49da1c63472951c08cccf0f17ae91888afb55cd72daf876fefe0c6fcf",
+        "inputs_sha256": "7a3176b4636624c683c8e2000fbab968b4228239b3b4e64f5d0cd7a8e72c2e8f",
         "record": "generated/en/manifests/shared-pages/guides/search-with-struct-array.json"
       }
     },
@@ -21952,7 +21952,7 @@
       "shared_page": {
         "group": "guides",
         "page": "filtered-search-with-struct-arrays",
-        "inputs_sha256": "5428598132a9402737c46a3482b02769ac9d51ad681e719c40df9b28e326fc7e",
+        "inputs_sha256": "b5a0b8c08f565f491ca5ca0e00f3522a0474b489cdf7b9d44b0df5d123574937",
         "record": "generated/en/manifests/shared-pages/guides/filtered-search-with-struct-arrays.json"
       }
     },
@@ -21982,7 +21982,7 @@
       "shared_page": {
         "group": "guides",
         "page": "range-search-with-struct-arrays",
-        "inputs_sha256": "a0fd77c175bbd01b3623bf47cd681d0c4b54ff6f39f6d078895baf9ff23651ff",
+        "inputs_sha256": "54d60bf53df86b5f71eb26c2fc99dad54c76ac53cefd14d83600b94e4fbeec51",
         "record": "generated/en/manifests/shared-pages/guides/range-search-with-struct-arrays.json"
       }
     },
@@ -22012,7 +22012,7 @@
       "shared_page": {
         "group": "guides",
         "page": "grouping-search-with-struct-array",
-        "inputs_sha256": "280dd723236e7857241f21c262147eda46270db64fe6cfbdac20311eb14a9fbf",
+        "inputs_sha256": "496ab466d4c7bd2bf11dad75e38607b4f1ad5dc3ef262f3b11e1852cf72ec28e",
         "record": "generated/en/manifests/shared-pages/guides/grouping-search-with-struct-array.json"
       }
     },
@@ -22042,7 +22042,7 @@
       "shared_page": {
         "group": "guides",
         "page": "hybrid-search-with-struct-array",
-        "inputs_sha256": "28df888ecdbf5061f0b29d52c779f5f3a95c6c300b848aa52f48434702eba3ba",
+        "inputs_sha256": "67c8dd346cbb98bd95b501205847fdc3753d4f6f8c76c5de28c202ff66114a08",
         "record": "generated/en/manifests/shared-pages/guides/hybrid-search-with-struct-array.json"
       }
     },
@@ -22072,7 +22072,7 @@
       "shared_page": {
         "group": "guides",
         "page": "tutorial-colbert-colpali",
-        "inputs_sha256": "1665f6435d964b0932c00d642baeafb1b3840dcbb3d1eaa38218646da2ff3ac3",
+        "inputs_sha256": "849923189ade5a1d2477173501de76488bdd00d6f7775d34c669388289115f18",
         "record": "generated/en/manifests/shared-pages/guides/tutorial-colbert-colpali.json"
       }
     },
@@ -22125,7 +22125,7 @@
       "shared_page": {
         "group": "guides",
         "page": "with-iterators",
-        "inputs_sha256": "4dfe6118bc51becdc14f6f69c6e1c7f581cd867efec6e47fe01f7644b7506242",
+        "inputs_sha256": "be7a3fb1e3b53d2ddcf849ef717be39038ae607fb069fee641b8b793250befbd",
         "record": "generated/en/manifests/shared-pages/guides/with-iterators.json"
       }
     },
@@ -22155,7 +22155,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-partition-key",
-        "inputs_sha256": "a1fd7cbe0a5eed2030f268f022d68a1c23e63023bc8a7e9d95fdb6b0df1d79e1",
+        "inputs_sha256": "033801ca82bb2803cf6d1a69b1b30b16673ade56fd07f32045180dd998580bcf",
         "record": "generated/en/manifests/shared-pages/guides/use-partition-key.json"
       }
     },
@@ -22295,7 +22295,7 @@
       "shared_page": {
         "group": "guides",
         "page": "database",
-        "inputs_sha256": "2531a00905a67303e45937c2ab405c12c9923e50a8aa49fd7919d7885d589b63",
+        "inputs_sha256": "9be38473f0570d24d94c61777ae6e609d60e48625e2fd6dd82584513d1f87c8a",
         "record": "generated/en/manifests/shared-pages/guides/database.json"
       }
     },
@@ -22366,7 +22366,7 @@
       "shared_page": {
         "group": "guides",
         "page": "manage-collections",
-        "inputs_sha256": "e25e64a8db2d0f8c029440636ec818bf8f9f24c54a4fe199d4cb383e1779cc4f",
+        "inputs_sha256": "91e4ca900256c98ac74811338daa4568d479f446a04550419f39ceabb73c4052",
         "record": "generated/en/manifests/shared-pages/guides/manage-collections.json"
       }
     },
@@ -22396,7 +22396,7 @@
       "shared_page": {
         "group": "guides",
         "page": "manage-collections-sdks",
-        "inputs_sha256": "3d2a98bec19b0f233650ef5774cfc84d49179ac7665e887d87e37c0cc921a51a",
+        "inputs_sha256": "e3e73fe07e9bf5c4b861123c2fcda60c5c46963e02996b16174f73f2c40c8042",
         "record": "generated/en/manifests/shared-pages/guides/manage-collections-sdks.json"
       }
     },
@@ -22514,7 +22514,7 @@
       "shared_page": {
         "group": "guides",
         "page": "view-collections",
-        "inputs_sha256": "92c59aa53edebeea65b71708881324d8528d4ae5d670fa514a59322f24baf46c",
+        "inputs_sha256": "40bf9636a248de8660798db237c25f6002c89981cd7d8beaaa2b92e3cc9ff10b",
         "record": "generated/en/manifests/shared-pages/guides/view-collections.json"
       }
     },
@@ -22544,7 +22544,7 @@
       "shared_page": {
         "group": "guides",
         "page": "modify-collections",
-        "inputs_sha256": "b7a3196f5c719593819522b67fc3a6b68e763e817bf4ac19a0f7c67a1d0e9685",
+        "inputs_sha256": "6b00ec33dee168be34a557373860a4401706a39099934fd3e733e391f1ef7057",
         "record": "generated/en/manifests/shared-pages/guides/modify-collections.json"
       }
     },
@@ -22574,7 +22574,7 @@
       "shared_page": {
         "group": "guides",
         "page": "set-collection-ttl",
-        "inputs_sha256": "7d2caa80e5594a1574087da8ed93032da75d58bf433c7ef9b5f5b16155d5848a",
+        "inputs_sha256": "0a2ecf245e727e3b93432f8acacb4c9c69f0d70de3e4efee44f6e8f0fafcad23",
         "record": "generated/en/manifests/shared-pages/guides/set-collection-ttl.json"
       }
     },
@@ -22626,7 +22626,7 @@
       "shared_page": {
         "group": "guides",
         "page": "load-release-collections",
-        "inputs_sha256": "e22449f2d80bf8bb7320c133de33ea8c2b028b9226fb19f58138fac35bc91957",
+        "inputs_sha256": "0163df599ff6d97951f8350cbfec28284bf582feb967897c0b874ba5746bdf54",
         "record": "generated/en/manifests/shared-pages/guides/load-release-collections.json"
       }
     },
@@ -22656,7 +22656,7 @@
       "shared_page": {
         "group": "guides",
         "page": "manage-partitions",
-        "inputs_sha256": "e856522a8d6efd2f98e148704235f8aa964ee3c54a9fcaa223927896a0573301",
+        "inputs_sha256": "ce1e8148f4fb184d6a9042a0f3fcc15f71205b25412fdb6a5e659f579a366de9",
         "record": "generated/en/manifests/shared-pages/guides/manage-partitions.json"
       }
     },
@@ -22686,7 +22686,7 @@
       "shared_page": {
         "group": "guides",
         "page": "manage-aliases",
-        "inputs_sha256": "41a20f42519288dea3b513239242cc71c03c7ec4c41be9a2a079e6bf09c31ca1",
+        "inputs_sha256": "6a0bdb5b83da66de86d09293f0a068bff5768810d902c9ffa5a83f29142d62ec",
         "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
       }
     },
@@ -22739,7 +22739,7 @@
       "shared_page": {
         "group": "guides",
         "page": "drop-collection",
-        "inputs_sha256": "96ea1203660f777dde5c83e3fc59c99aba4466ba6508fe9afd2da540370dd3d8",
+        "inputs_sha256": "8aefb89a07625934acd20964d4850b7394966c5e827cba9ea7a48a0a1c20549a",
         "record": "generated/en/manifests/shared-pages/guides/drop-collection.json"
       }
     },
@@ -23091,7 +23091,7 @@
       "shared_page": {
         "group": "guides",
         "page": "primary-field-auto-id",
-        "inputs_sha256": "005973f0b62ac7319de5fb32d951902ab695898cdac6dd7a027260c45f21b914",
+        "inputs_sha256": "dba5795d71cbff88bc2f036e1789ae8be9b290ce3d76dae46cd0205323e85fc4",
         "record": "generated/en/manifests/shared-pages/guides/primary-field-auto-id.json"
       }
     },
@@ -23121,7 +23121,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-dense-vector",
-        "inputs_sha256": "225b71029b80142657b2ff8b3a6e852936f697287ed69860231ee74151d0a51a",
+        "inputs_sha256": "271827ddf84c1e622e5e0b852eba7eaafffbb58caff19eed5f861debe5b98066",
         "record": "generated/en/manifests/shared-pages/guides/use-dense-vector.json"
       }
     },
@@ -23151,7 +23151,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-binary-vector",
-        "inputs_sha256": "5c40cd78bb08148bff6aa61c705e5578c2be216c4cb1121a6f8087d1136eefea",
+        "inputs_sha256": "80241f064a6851690cbba3b15c2ae6343f2449f6ed3320b2b04e28771f9e1a81",
         "record": "generated/en/manifests/shared-pages/guides/use-binary-vector.json"
       }
     },
@@ -23181,7 +23181,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-sparse-vector",
-        "inputs_sha256": "398d7adc372a036862fa8c065bf00f92b319e66e6ecc3f18e0600d150a987943",
+        "inputs_sha256": "41a46e64a2ffedb37f9212597d8b3e58eea1fa304bad08a9c01ff5e24cd92322",
         "record": "generated/en/manifests/shared-pages/guides/use-sparse-vector.json"
       }
     },
@@ -23211,7 +23211,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-string-field",
-        "inputs_sha256": "622c95a36cd2b75dc7e636937f81fa447e134ee4f2832c4849384a3f54e3e3bd",
+        "inputs_sha256": "5de6d29df5eeffd09ecc3e97d791bea6bd6752d61a42fdc42b93c575ea672851",
         "record": "generated/en/manifests/shared-pages/guides/use-string-field.json"
       }
     },
@@ -23264,7 +23264,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-number-field",
-        "inputs_sha256": "a0b8b4bc5f7ebea3fffbc59690c0be034916b772a2bd1a56ed205c4f66248a12",
+        "inputs_sha256": "5c506ecb57bd390ac715522613c50416221f90fe523e27364926637968e251e4",
         "record": "generated/en/manifests/shared-pages/guides/use-number-field.json"
       }
     },
@@ -23314,7 +23314,7 @@
       "shared_page": {
         "group": "guides",
         "page": "json-field-overview",
-        "inputs_sha256": "49953b016b4bb11397e159b74057f1638f7a32b61b730d5245982cb96648d10e",
+        "inputs_sha256": "c4f1d665f93c2c6fc7dc4525e04fd8d810cb4bbc9210afed92801ed576d0897c",
         "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
       }
     },
@@ -23344,7 +23344,7 @@
       "shared_page": {
         "group": "guides",
         "page": "json-indexing",
-        "inputs_sha256": "277834fdeb12e34082d22de970c233de140306e004ddbcf9efa33de406fee578",
+        "inputs_sha256": "cb7f137851a40db7ea6ad647b460cd0b4457820e4ed240c94e35e0bcca0eddef",
         "record": "generated/en/manifests/shared-pages/guides/json-indexing.json"
       }
     },
@@ -23374,7 +23374,7 @@
       "shared_page": {
         "group": "guides",
         "page": "json-shredding",
-        "inputs_sha256": "455223330745d3d16badfb7b8d860416483ae1f81a7a9eb6510a9d1a2cbe7eb9",
+        "inputs_sha256": "e85eb1d8a4888ed60fa6a7e1c19dfd6fc86913c7148c80dbfc3103f20854f2ac",
         "record": "generated/en/manifests/shared-pages/guides/json-shredding.json"
       }
     },
@@ -23404,7 +23404,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-array-fields",
-        "inputs_sha256": "9ca0af3e9894365e446545fa829d1aae4655db3f08cadaeab0a0ae8a40d0310e",
+        "inputs_sha256": "5def6f271adbabecdaaf19035cf4a0c97f302de1e660c2b2e83132ae90616b64",
         "record": "generated/en/manifests/shared-pages/guides/use-array-fields.json"
       }
     },
@@ -23454,7 +23454,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-array-of-structs",
-        "inputs_sha256": "c16cd031453627e7ccb1fcf7e4cf3794fdf7de1dbc776b5cb029bca670bd5a4c",
+        "inputs_sha256": "6158661e80bd9003a621be0703ef9449872015a4d01ddb00f9f1b23ec45e1648",
         "record": "generated/en/manifests/shared-pages/guides/use-array-of-structs.json"
       }
     },
@@ -23484,7 +23484,7 @@
       "shared_page": {
         "group": "guides",
         "page": "create-struct-array",
-        "inputs_sha256": "f4d27436421f9d390b1be89b753a0ff7c1897e623f26c0fef66b9f02f8ffe2fb",
+        "inputs_sha256": "1ecc8265e1bde6590ea379ffc184803f5451249cc47d54af686f938bcf1b7bbe",
         "record": "generated/en/manifests/shared-pages/guides/create-struct-array.json"
       }
     },
@@ -23514,7 +23514,7 @@
       "shared_page": {
         "group": "guides",
         "page": "insert-struct-array",
-        "inputs_sha256": "c8364377580645930e5ecc273a9a96971139d3b555c3143eb5fb4aa10a0ac9ad",
+        "inputs_sha256": "0937177a907293efc9a1032378f2ce3283e693fdd507d0d6364418401f28c754",
         "record": "generated/en/manifests/shared-pages/guides/insert-struct-array.json"
       }
     },
@@ -23544,7 +23544,7 @@
       "shared_page": {
         "group": "guides",
         "page": "index-struct-array",
-        "inputs_sha256": "901e9c2a8ce4897aedaaac98cdf09b71b155257511c7dd8d891569acd80a139e",
+        "inputs_sha256": "0697c37dbc736220045eb4fa1f39bfc670a63f163265d35920bb01f36a1abfd5",
         "record": "generated/en/manifests/shared-pages/guides/index-struct-array.json"
       }
     },
@@ -23574,7 +23574,7 @@
       "shared_page": {
         "group": "guides",
         "page": "struct-array-limits",
-        "inputs_sha256": "8c08068138b09a0dc4bccae0d2ead4d5f3c6facf977921edd2c87b9548eddf8e",
+        "inputs_sha256": "7cea91b446b3999c4bfe99241b2647a95d8dd2355c5e9815633ae1d8f72dbaa0",
         "record": "generated/en/manifests/shared-pages/guides/struct-array-limits.json"
       }
     },
@@ -23650,7 +23650,7 @@
       "shared_page": {
         "group": "guides",
         "page": "enable-dynamic-field",
-        "inputs_sha256": "5e1e02cc9a55d1163f5edb75bbaf34ff663417ed44100ed3ae6b2f9b57aefbaa",
+        "inputs_sha256": "e4ff5f325337863b2a6208c16aa52f60fc0b11eb534d7902f616920d999aab84",
         "record": "generated/en/manifests/shared-pages/guides/enable-dynamic-field.json"
       }
     },
@@ -23680,7 +23680,7 @@
       "shared_page": {
         "group": "guides",
         "page": "nullable-fields",
-        "inputs_sha256": "e1ea1b482893e890f6ee36035c5e89ada2f5e57c70c8f2cc3b1ec199a517a35d",
+        "inputs_sha256": "20b5f42bb03d7b4bc38e7f171947a215e5b0be723450eb8880263b0c8b80ee79",
         "record": "generated/en/manifests/shared-pages/guides/nullable-fields.json"
       }
     },
@@ -23710,7 +23710,7 @@
       "shared_page": {
         "group": "guides",
         "page": "default-fields",
-        "inputs_sha256": "6149e6f3cf2dcc6ef4263bd2872fb1f374ad13bc9c229ceb387d04e145e887b9",
+        "inputs_sha256": "58f1b0bb44f1523d5996de30604a48bcc75809730b09722c50a5f8f732885f8d",
         "record": "generated/en/manifests/shared-pages/guides/default-fields.json"
       }
     },
@@ -23740,7 +23740,7 @@
       "shared_page": {
         "group": "guides",
         "page": "alter-collection-field",
-        "inputs_sha256": "bd7dc5de53f7d4f14e7041d1877f0815e97c2121b811ec3cf47f23639f4bfd43",
+        "inputs_sha256": "d3ff9f4b78c260e13b432b8b68d501388eb6551e300b158359e8327ed42154f1",
         "record": "generated/en/manifests/shared-pages/guides/alter-collection-field.json"
       }
     },
@@ -23770,7 +23770,7 @@
       "shared_page": {
         "group": "guides",
         "page": "add-fields-to-an-existing-collection",
-        "inputs_sha256": "c8acb82e4c16fcb172c872abf955a15d07a6ddaa2ec4dc88fb1833bf2f04947d",
+        "inputs_sha256": "a9e504f8fd4de87eaccda2593dfacc4c6b5be79c1ed3cebef6a144442847c2cd",
         "record": "generated/en/manifests/shared-pages/guides/add-fields-to-an-existing-collection.json"
       }
     },
@@ -23800,7 +23800,7 @@
       "shared_page": {
         "group": "guides",
         "page": "alter-external-collection-schema",
-        "inputs_sha256": "4df8c3b318c85dab0640b7a1711691c0c119c5343731becb1a3f798a74ff6fd4",
+        "inputs_sha256": "7a76fd23ca9511e92b31446709ec524fe68a54531c17e22b56570ac2c4741398",
         "record": "generated/en/manifests/shared-pages/guides/alter-external-collection-schema.json"
       }
     },
@@ -23876,7 +23876,7 @@
       "shared_page": {
         "group": "guides",
         "page": "schema-design-with-structs",
-        "inputs_sha256": "403f059213a744ac4660189e4d6aab815c5b37bae88845190c91409e0532b2fb",
+        "inputs_sha256": "c3fe06b563a43fd097f49339c1a97c899758710f079a9828e4df2d4074602f44",
         "record": "generated/en/manifests/shared-pages/guides/schema-design-with-structs.json"
       }
     },
@@ -24033,7 +24033,7 @@
       "shared_page": {
         "group": "guides",
         "page": "scalar-index-overview",
-        "inputs_sha256": "c15bed199117821901df35db87f01cada00e73eac64062d7668c4bea14ef2791",
+        "inputs_sha256": "41aff5bcf88a0018d35f489559612c24a3544df6819df4174953f663def782f0",
         "record": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json"
       }
     },
@@ -24063,7 +24063,7 @@
       "shared_page": {
         "group": "guides",
         "page": "bitmap-index-type",
-        "inputs_sha256": "2ed415666427850b705b3e583cfa31c6651a36e8b4a0db5ce5e7a27c4645ec34",
+        "inputs_sha256": "a0f6a84ccc2c47cae77fa7484dc57228cfa3ea8d68504de0c47e69da53e3defd",
         "record": "generated/en/manifests/shared-pages/guides/bitmap-index-type.json"
       }
     },
@@ -24093,7 +24093,7 @@
       "shared_page": {
         "group": "guides",
         "page": "inverted-index-type",
-        "inputs_sha256": "02d734a2ff71b87f37ded192bbb9fef5caef5485aba77f9ebdea6af9ae203a14",
+        "inputs_sha256": "a7feef7e2b93e5e9a2b5d672083083ea3ded2e50bee48a54e405e6f7155d74b5",
         "record": "generated/en/manifests/shared-pages/guides/inverted-index-type.json"
       }
     },
@@ -24123,7 +24123,7 @@
       "shared_page": {
         "group": "guides",
         "page": "ngram-index-type",
-        "inputs_sha256": "91183b5afc9e12d4401ac09d2975421260e3056920471b0211f8e9a578a55c51",
+        "inputs_sha256": "72fedab0cc0942181ee0ce443c6e521bd39595df29885d5ff80bb5182da87491",
         "record": "generated/en/manifests/shared-pages/guides/ngram-index-type.json"
       }
     },
@@ -24153,7 +24153,7 @@
       "shared_page": {
         "group": "guides",
         "page": "rtree-index-type",
-        "inputs_sha256": "af3e2fd5772c60ce1010eb955d52caf4740a709701c77f59388c443acdc26b9f",
+        "inputs_sha256": "8bb4df237f3e46188793c0a2962089418539da89c0738236789c81dd852d8554",
         "record": "generated/en/manifests/shared-pages/guides/rtree-index-type.json"
       }
     },
@@ -24183,7 +24183,7 @@
       "shared_page": {
         "group": "guides",
         "page": "slt-sort-index-type",
-        "inputs_sha256": "874bd996735a996d60d0c50ff40a2dca0c62823313e694eaa9a71bd9ab43674d",
+        "inputs_sha256": "e22fe3a4c389c78394780e367f574e489d9f4c555ce535d5480067e293fd9f60",
         "record": "generated/en/manifests/shared-pages/guides/slt-sort-index-type.json"
       }
     },
@@ -24213,7 +24213,7 @@
       "shared_page": {
         "group": "guides",
         "page": "trie-index-type",
-        "inputs_sha256": "14ee187e306d4ed0de244c2930c8baf9509c4de98496fbc868299edd4cf377c3",
+        "inputs_sha256": "c2e6de40c8f75050eb0e2d443c6c3d28cb3c0746c55bd2aae88e555fa042af68",
         "record": "generated/en/manifests/shared-pages/guides/trie-index-type.json"
       }
     },
@@ -24261,7 +24261,7 @@
       "shared_page": {
         "group": "guides",
         "page": "insert-entities",
-        "inputs_sha256": "ec648e0baa6c74c8511b98518e775097c6be588150de17cda1f26dd0aad853ad",
+        "inputs_sha256": "9da3f1c63829162b2d3f8c579cd79a2eabb34e74662eb5e9a7ac1fc8f8011007",
         "record": "generated/en/manifests/shared-pages/guides/insert-entities.json"
       }
     },
@@ -24291,7 +24291,7 @@
       "shared_page": {
         "group": "guides",
         "page": "upsert-entities",
-        "inputs_sha256": "c74b7b5696077c6bd2e0ff6a114b2d3de978c3442a612fb3c59a472f4e855304",
+        "inputs_sha256": "27c858153252b5889564f25d68f280ddca61f88c775c0fe66631708f2a3f7d54",
         "record": "generated/en/manifests/shared-pages/guides/upsert-entities.json"
       }
     },
@@ -24344,7 +24344,7 @@
       "shared_page": {
         "group": "guides",
         "page": "delete-entities",
-        "inputs_sha256": "f19ff8875d7fae50f2b114dc3526d421f06a85e286c0f8f1044e41e278ee85ae",
+        "inputs_sha256": "f3a576e44dd7f0199b9b7fe2f45fdfcc56fa30d56a077180b48147b8b73d1fab",
         "record": "generated/en/manifests/shared-pages/guides/delete-entities.json"
       }
     },
@@ -24946,7 +24946,7 @@
       "shared_page": {
         "group": "guides",
         "page": "bm25-function",
-        "inputs_sha256": "740e5668399ae39f6fd9950379b2a07280618cdd217f5102824abe66e21f6f1d",
+        "inputs_sha256": "7381065440036d863679d162566e3ab7f45ad31e8e02c96a65a54fe74b47e6a3",
         "record": "generated/en/manifests/shared-pages/guides/bm25-function.json"
       }
     },
@@ -25147,7 +25147,7 @@
       "shared_page": {
         "group": "guides",
         "page": "reranking-weighted-reranker",
-        "inputs_sha256": "33a77ee473db78f0e83177d6f7cc603dccd39497e8a9327252baecfb8985f057",
+        "inputs_sha256": "9b80f56484354d64fdd87e65a4c0c909864849f6fd0006df620412a624181e86",
         "record": "generated/en/manifests/shared-pages/guides/reranking-weighted-reranker.json"
       }
     },
@@ -25177,7 +25177,7 @@
       "shared_page": {
         "group": "guides",
         "page": "reranking-rrf",
-        "inputs_sha256": "11c8c21016c9b12f9d45c4f3c08f0414764c4a713f08bd1a13d478bf515fd6af",
+        "inputs_sha256": "bb3313100f446cdaba90f425a0683ed0fa3f6d73e559b923a4ceb2dde0f84fd7",
         "record": "generated/en/manifests/shared-pages/guides/reranking-rrf.json"
       }
     },
@@ -25207,7 +25207,7 @@
       "shared_page": {
         "group": "guides",
         "page": "boost-ranker",
-        "inputs_sha256": "8b575f5cc5679cd13f3af0fc1f6b1a64e3ba3879c33b154cbf5191eebce90e3a",
+        "inputs_sha256": "003102e392123dff39fe5aa864875cb06ac7725719436b28225219b2fdced4b0",
         "record": "generated/en/manifests/shared-pages/guides/boost-ranker.json"
       }
     },
@@ -25257,7 +25257,7 @@
       "shared_page": {
         "group": "guides",
         "page": "decay-ranker-oveview",
-        "inputs_sha256": "983d78df1891d7fe597093568b1e3b8ae2dcd4a5d4a8ee7b0f57a4e81cc591be",
+        "inputs_sha256": "59cf545f071eb85ab576d484e30d1782b8236251aad9cbc5dba790d34e3f9242",
         "record": "generated/en/manifests/shared-pages/guides/decay-ranker-oveview.json"
       }
     },
@@ -25287,7 +25287,7 @@
       "shared_page": {
         "group": "guides",
         "page": "gaussian-decay",
-        "inputs_sha256": "5957ca7523dd9d06aecd4c43514764bae4f1c7826e4f15a05aeaf1e53f78a70d",
+        "inputs_sha256": "f1ef30ea1ffe7a10ec776dbb9c34a760882971055b78e4891bead043c50ed73a",
         "record": "generated/en/manifests/shared-pages/guides/gaussian-decay.json"
       }
     },
@@ -25317,7 +25317,7 @@
       "shared_page": {
         "group": "guides",
         "page": "exponential-decay",
-        "inputs_sha256": "4feaf356b715b91bf50218e5b25a42113d38da0ad52d0cbb2cca06da0a793d4d",
+        "inputs_sha256": "e20de44f1c9a7a152b89e441888bdbe938bc0cbefcc847381510d2f1e668d0a7",
         "record": "generated/en/manifests/shared-pages/guides/exponential-decay.json"
       }
     },
@@ -25347,7 +25347,7 @@
       "shared_page": {
         "group": "guides",
         "page": "linear-decay",
-        "inputs_sha256": "8178d552020acbe3c9ce5f460d088855ae713421c64db1b2ce6ed1c2a146c49d",
+        "inputs_sha256": "2b296d3a6f5f20643606a878bab7344ad718b99a2291fb4d35b3d5219f78a2ee",
         "record": "generated/en/manifests/shared-pages/guides/linear-decay.json"
       }
     },
@@ -25547,7 +25547,7 @@
       "shared_page": {
         "group": "guides",
         "page": "standard-analyzer",
-        "inputs_sha256": "c11e82929c349840945b20f7a8a4e5532023338e6200771d91532b35a8b8fd01",
+        "inputs_sha256": "2db15ac5e9c86dc44c82869e50b39e953f4b5406b11c01f4ec615acba16d44b4",
         "record": "generated/en/manifests/shared-pages/guides/standard-analyzer.json"
       }
     },
@@ -25577,7 +25577,7 @@
       "shared_page": {
         "group": "guides",
         "page": "english-analyzer",
-        "inputs_sha256": "68af2c2045ee534a68ae130554f53ebc0cd903454e88e0e18b9e95721e70da79",
+        "inputs_sha256": "41fb509e0d146d3529bb46027e8695e0110cdb9b2c12c57640f049c89250d50b",
         "record": "generated/en/manifests/shared-pages/guides/english-analyzer.json"
       }
     },
@@ -25607,7 +25607,7 @@
       "shared_page": {
         "group": "guides",
         "page": "chinese-analyzer",
-        "inputs_sha256": "1d29a90e3c2e36475eba6ae285d2cdeaf2ef93427595fb4f5d5e4df9b16629b4",
+        "inputs_sha256": "04c1646588c6954197718323632e758f4dac66ab20bbc2d5b38c344998042ce2",
         "record": "generated/en/manifests/shared-pages/guides/chinese-analyzer.json"
       }
     },
@@ -25703,7 +25703,7 @@
       "shared_page": {
         "group": "guides",
         "page": "standard-tokenizer",
-        "inputs_sha256": "27175c00a5dbcfb2a3797289f8d3b41fdb67ca01b1286c96ab38efc6340af13d",
+        "inputs_sha256": "b16bc1ae8051618d3581ce7bd08caab5c910d09955fe123ff0e4b713ed52cf6d",
         "record": "generated/en/manifests/shared-pages/guides/standard-tokenizer.json"
       }
     },
@@ -25733,7 +25733,7 @@
       "shared_page": {
         "group": "guides",
         "page": "whitespace-tokenizer",
-        "inputs_sha256": "cd84874273c418ac76546b690b64f17fd61146f04ed5b1ccb82e8ad5f63a1299",
+        "inputs_sha256": "f28e2458aa4342117f47a02c77e4fac8d2062ba4bef7dde9861fedae3d884013",
         "record": "generated/en/manifests/shared-pages/guides/whitespace-tokenizer.json"
       }
     },
@@ -25763,7 +25763,7 @@
       "shared_page": {
         "group": "guides",
         "page": "jieba-tokenizer",
-        "inputs_sha256": "cfe013e93e502e4df6c83f99d847a348ed53faddcabc0fabc20ce2af753bbbd8",
+        "inputs_sha256": "11f9c05d3411539b89a7fbd0e7f0acbd8915a8c0ad2d1bd0f8dc76bb15167d78",
         "record": "generated/en/manifests/shared-pages/guides/jieba-tokenizer.json"
       }
     },
@@ -25793,7 +25793,7 @@
       "shared_page": {
         "group": "guides",
         "page": "lindera-tokenizer",
-        "inputs_sha256": "435b59238c1e59c8113db1bd3927d51dd17b26e1c1185c6a4a78ae7dd469fd56",
+        "inputs_sha256": "4b4c96d90dc986208f729d8b050ce34dd6768761c190758938dd62c049cb72bc",
         "record": "generated/en/manifests/shared-pages/guides/lindera-tokenizer.json"
       }
     },
@@ -25823,7 +25823,7 @@
       "shared_page": {
         "group": "guides",
         "page": "icu-tokenizer",
-        "inputs_sha256": "d17214a01297cfea49448326bff43153706f97b992743c6faef9e1d2c0494ed5",
+        "inputs_sha256": "4c16a9b6f4fe70f463fb22c4255806b12bc89cec8ddd5331a0b34a360c6ffc95",
         "record": "generated/en/manifests/shared-pages/guides/icu-tokenizer.json"
       }
     },
@@ -25853,7 +25853,7 @@
       "shared_page": {
         "group": "guides",
         "page": "language-identifier-tokenizer",
-        "inputs_sha256": "76f538a11e0b26d844d8df8e4ee5eaad96062262b51dc7c9afe0993e2859be24",
+        "inputs_sha256": "ee4d3cb9e1bff9e6ea6d635d30ab16c8933976d06bc1145c6062a9990e10e382",
         "record": "generated/en/manifests/shared-pages/guides/language-identifier-tokenizer.json"
       }
     },
@@ -25926,7 +25926,7 @@
       "shared_page": {
         "group": "guides",
         "page": "lowercase-filter",
-        "inputs_sha256": "44863fe771bd153d6c1608bff5b78489f434cb3d314d9a89f604fb9f9d6a3b5c",
+        "inputs_sha256": "2c6d461270f3335f71bad6707431c562b4a8d159ae5d072ec3c50408492d5146",
         "record": "generated/en/manifests/shared-pages/guides/lowercase-filter.json"
       }
     },
@@ -25956,7 +25956,7 @@
       "shared_page": {
         "group": "guides",
         "page": "ascii-folding-filter",
-        "inputs_sha256": "14dfb27f9dfecbfea585064f58096d28d0d80b8716b4475bd3880df4bb67c901",
+        "inputs_sha256": "a69f27c3da6f4b43eea63ba9412e1134d3d5ed25e4cf51fc3e24590057e4f539",
         "record": "generated/en/manifests/shared-pages/guides/ascii-folding-filter.json"
       }
     },
@@ -25986,7 +25986,7 @@
       "shared_page": {
         "group": "guides",
         "page": "alphanumonly-filter",
-        "inputs_sha256": "e66b3a3694f976b487fe495201b6415cca1f96f0d214680bebd90907ff027d07",
+        "inputs_sha256": "ff3d156f898c758dfee965b15e80800eb5c0846b99a28043f92bd18cdcfb2498",
         "record": "generated/en/manifests/shared-pages/guides/alphanumonly-filter.json"
       }
     },
@@ -26016,7 +26016,7 @@
       "shared_page": {
         "group": "guides",
         "page": "cnalphanumonly-filter",
-        "inputs_sha256": "57cbd6b7c1b732a8a0a9011598ee068af6771846cd2bf6497dac18ce5caba0f4",
+        "inputs_sha256": "02e45baf729aa713084f1cef2185aeb41ec9d609f3446866dc0320dd6f1b601f",
         "record": "generated/en/manifests/shared-pages/guides/cnalphanumonly-filter.json"
       }
     },
@@ -26046,7 +26046,7 @@
       "shared_page": {
         "group": "guides",
         "page": "cncharonly-filter",
-        "inputs_sha256": "2cba1a20263d07003989d4adbbfaaf4c951667e079e7ed1707853525220450df",
+        "inputs_sha256": "b33ab06c7609c541ea363caa6d95eb8a824ccb083e0ae0ffc646567163934474",
         "record": "generated/en/manifests/shared-pages/guides/cncharonly-filter.json"
       }
     },
@@ -26076,7 +26076,7 @@
       "shared_page": {
         "group": "guides",
         "page": "pinyin-filter",
-        "inputs_sha256": "558ffd975deeccd6b9167a067bf0dc2d8571f8cb35f0955558ca8f2d62352272",
+        "inputs_sha256": "6d56a220fd9447c2a3e81ccd01d77785303d55c3703f57ece1acb6e8a9fd4849",
         "record": "generated/en/manifests/shared-pages/guides/pinyin-filter.json"
       }
     },
@@ -26106,7 +26106,7 @@
       "shared_page": {
         "group": "guides",
         "page": "length-filter",
-        "inputs_sha256": "3d0f26ffe2e0372c154370e6ceedb467dfdca39a020bac1e25dacf7c3e82c847",
+        "inputs_sha256": "56154b1ca3e5a3866a7eb34f7f13aa02de7475cd6426645f5180bd2bb7bc0769",
         "record": "generated/en/manifests/shared-pages/guides/length-filter.json"
       }
     },
@@ -26136,7 +26136,7 @@
       "shared_page": {
         "group": "guides",
         "page": "stop-filter",
-        "inputs_sha256": "2c89a0cbf0932a6f3362e08283347a95358d57f675d6a5b952220e072eca2e65",
+        "inputs_sha256": "1de6b47be2d40eeaa59281d72ca672e6d0e82e0ca08d086450dc4365bac87271",
         "record": "generated/en/manifests/shared-pages/guides/stop-filter.json"
       }
     },
@@ -26166,7 +26166,7 @@
       "shared_page": {
         "group": "guides",
         "page": "decompounder-filter",
-        "inputs_sha256": "5d3e27e91ff29746d78b95f39992d6b841e69a8d1f297dfa6946395a6185d708",
+        "inputs_sha256": "20d0a4373283096618dc322459c57664db2f00a4ad59d18fdf2c4f0a2d003020",
         "record": "generated/en/manifests/shared-pages/guides/decompounder-filter.json"
       }
     },
@@ -26196,7 +26196,7 @@
       "shared_page": {
         "group": "guides",
         "page": "stemmer-filter",
-        "inputs_sha256": "58e5088157eac4d59ab7f3d2b04fc972dbf5fe546b30b365de01518099978b12",
+        "inputs_sha256": "47452cdf8c32775139a86d29f2dcbab5ec139aca8ab24bc7036707d1c2c449d7",
         "record": "generated/en/manifests/shared-pages/guides/stemmer-filter.json"
       }
     },
@@ -26226,7 +26226,7 @@
       "shared_page": {
         "group": "guides",
         "page": "remove-punct-filter",
-        "inputs_sha256": "ca2221f1cd63ce267304b1d36d6ab4eb35a344a113b23875449e85b3c60a3085",
+        "inputs_sha256": "f1f336cd79537b9e5899a6e044778dcf05258b99116a6ad062b09db63f58025a",
         "record": "generated/en/manifests/shared-pages/guides/remove-punct-filter.json"
       }
     },
@@ -26256,7 +26256,7 @@
       "shared_page": {
         "group": "guides",
         "page": "regex-filter",
-        "inputs_sha256": "430c35f522a08faf4fc7bc85affbf03e5773258d66ed463dc60bb10312224f98",
+        "inputs_sha256": "0e0ba3a07ff441de9c4ff4cd5555c51d40a2c47fd7d2e1eea05fbbee8d5cc053",
         "record": "generated/en/manifests/shared-pages/guides/regex-filter.json"
       }
     },
@@ -26398,7 +26398,7 @@
       "shared_page": {
         "group": "guides",
         "page": "snapshots",
-        "inputs_sha256": "dd455d74529c7e03f7eda8f7ff2ddfb32e0ee72c960038275f82b55ee438070c",
+        "inputs_sha256": "8089e0b2e5c946697c8eced007e6900200920750c33ecb127cae01551ed495f3",
         "record": "generated/en/manifests/shared-pages/guides/snapshots.json"
       }
     },
@@ -30266,12 +30266,12 @@
   "table_digests": {
     "tbl9BeCMjBmalJVb": "2e818672c4b82465f4e4255af136c86b2bee02e3f787680351b18cbeeb75276b",
     "tblLMqwkNDtAEK5p": "81ee37403d511333e16720c64038b0e2ec4f30dfa1ed54268ecef23718979a47",
-    "tblWv7PjNDsexddH": "fa93bfdeb3de3af111ad052c9a4cf41f1998e2b9cef342c6f437340997e061c3",
+    "tblWv7PjNDsexddH": "844b86a593d0e467240a3e5a3f9612764f909305b7789c9a7f647401d1bd86d6",
     "tblZMzoITXNsyKmQ": "a394822d8499d712521fee0e997ff81146be67220aacd847ba5fbac882c4f493",
     "tblb929onfgAPW90": "fe4ab9929269c9609f1058670285a0a5f485003bae665597ad8d80d9406ec322",
     "tblbIuN0ns3QWcQR": "f2afa8aabef9a603601d353eedfa8eee4f785b1f814087b0314267c46dcc6463",
     "tblgHPdSvZP8gUz6": "1778bfe8608cb635f4228a5e560a354d9ecd4335c14cafb068deaa2d336233db",
-    "tblh7utKxg0dgdTo": "a4a0eb2cf98668d1139de8a192781b9542afd45b1f977419be2d872bfd5d1a1a",
+    "tblh7utKxg0dgdTo": "27b19deeb814c22cb3eec3f7b8355a11db53dfc304c4b5726326322e5205c4b7",
     "tblm1SbEPZaZrGZQ": "c53bfa4a0221ee7a1d5d9d51045a9b856d7780877df4b7929366192030273792"
   }
 }

@@ -29,7 +29,7 @@ In a BYOC project, all Dedicated clusters within the same data plane share the s
 
 - Storage containers are created and owned by you. Zilliz Cloud does not create buckets on your behalf, and the container must exist before you create the cluster.
 
-- `bucket_info` is set **at cluster creation only** and cannot be changed afterwards. Plan your bucket-per-cluster layout before creating any cluster.
+- `bucket_info` is set **at cluster creation only** and cannot be changed afterward. Plan your bucket-per-cluster layout before creating any cluster.
 
 </Admonition>
 
@@ -136,11 +136,13 @@ resource "zillizcloud_cluster" "per_usecase" {
 }
 ```
 
-Notes:
+<Admonition type="info" title="Notes">
 
 - Create all containers before running `terraform apply`. A cluster cannot be re-bound after creation.
 
 - Do not bind multiple clusters to the same container; one container per cluster keeps data isolation intact.
+
+</Admonition>
 
 ## Verify\{#verify}
 
