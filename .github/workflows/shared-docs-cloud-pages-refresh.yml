@@ -178,8 +178,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # `multi-` covers the deterministic suffix used when the watchers resolve to different heads.
           open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json headRefName --jq '.[].headRefName')
-          matching=$(printf '%s\n' "$open_prs" | grep -E "^shared-docs-cloud-pages/${GROUP}-[0-9a-f]{7,40}$" || true)
+          matching=$(printf '%s\n' "$open_prs" | grep -E "^shared-docs-cloud-pages/${GROUP}-(multi-)?[0-9a-f]{7,40}$" || true)
           if [ -n "$matching" ]; then
             echo "::notice::An open cloud-pages refresh PR already exists for $GROUP; the next refresh opens after it merges or closes."
             echo 'proceed=false' >> "$GITHUB_OUTPUT"
@@ -272,9 +273,10 @@ jobs:
       # The SDK checkout is cloned full: no `--depth` and no `--single-branch`, because the
       # adapter must be able to resolve every watcher's track and prove that the pinned commit
       # is an ancestor of it. A shallow clone cannot answer the ancestry question, so the
-      # repository is asserted complete. Each watcher track is then materialized as a local
-      # branch (or a tag, when the remote has no branch of that name — the adapter resolves the
-      # branch first and the tag only as a fallback). The clone is anonymous: see D9 above.
+      # repository is asserted complete. Each watcher's track is then materialized as a local
+      # branch when the clone has one, otherwise as the tag; a full clone carries both ref
+      # kinds, and which one the adapter follows is decided by the watcher's `track_kind`
+      # (`branch` by default). The clone is anonymous: see D9 above.
       - name: Clone the SDK source and materialize every watcher ref
         if: steps.single_flight.outputs.proceed == 'true'
         run: |
@@ -291,8 +293,7 @@ jobs:
           git -C "$sdk_dir" checkout --quiet --detach
           while IFS= read -r track; do
             [ -n "$track" ] || continue
-            # Resolve from the full clone's own ref snapshot (no extra network round-trip), in
-            # the adapter's order: branch first, tag only when the branch does not exist.
+            # Resolve from the full clone's own ref snapshot (no extra network round-trip).
             if git -C "$sdk_dir" show-ref --verify --quiet "refs/remotes/origin/$track"; then
               git -C "$sdk_dir" fetch --quiet --no-tags origin "refs/heads/$track:refs/heads/$track"
             elif git -C "$sdk_dir" show-ref --verify --quiet "refs/tags/$track"; then
@@ -333,6 +334,28 @@ jobs:
             --sandbox "$RUNNER_TEMP/cloud-pages-sandbox" 2>&1 | tee "$RUNNER_TEMP/cloud-pages-propose.log"
           jq -e '.schema_version == 1 and .mode == "cloud-pages" and (.items | type == "array")' "$out/cloud-pages-proposals.json" > /dev/null
           jq -e '.kind == "shared-docs-cloud-pages-propose" and (.heads | type == "array")' "$out/cloud-pages-propose-report.json" > /dev/null
+
+      # A degraded draft (no key at request time, a gateway failure, an unusable response) is a
+      # legitimate advisory outcome and must not fail the lane — but staging it yields "staged 0"
+      # and the run would look clean, leaving the only signal inside the artifact. Surface it in
+      # the run list and the step summary instead of silently reporting green forever.
+      - name: Report a degraded drafting run
+        if: steps.single_flight.outputs.proceed == 'true'
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/cloud-pages-out/cloud-pages-propose-report.json"
+          if [ ! -f "$report" ]; then
+            echo "::warning::cloud pages for $GROUP produced no propose report; see the lane log"
+            echo "Cloud pages for \`$GROUP\` produced no propose report; see the lane log." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$(jq -r '.degraded // false' "$report")" = true ]; then
+            reason=$(jq -r '.degraded_reason // "unavailable"' "$report" | tr '\n' ' ')
+            echo "::warning::cloud pages for $GROUP degraded: $reason"
+            printf "Cloud pages for \`%s\` **degraded**: %s (no page was drafted; see the run artifact).\n" "$GROUP" "$reason" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Cloud pages for $GROUP were drafted without degradation."
+          fi
 
       # Deterministic landing: only registered pages whose draft is high-confidence, contract-
       # validated and build-validated are written, byte for byte. New pages are reported for a

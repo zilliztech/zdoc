@@ -251,16 +251,16 @@ build-proven high-confidence drafts, proves the integrated tree builds, and
 opens one refresh PR. The schema reference is
 `packages/docs-tooling/src/shared-docs/core/cloud-source.ts`.
 
-**`track` semantics.** `track` names a branch: the adapter resolves
-`refs/heads/<track>` first and falls back to `refs/tags/<track>` only when no
-branch of that name exists in the checkout. The scheduled lane materializes each
-watcher's track the same way — a local branch, or the tag when the remote has no
-such branch — so what the agent diffs is exactly what the lane fetched. The
-current schema has no `track_kind`: a watcher cannot force tag resolution while a
-same-named branch exists, and a deleted branch whose name still exists as a tag is
-followed rather than reported as deleted. Adding `track_kind` (and the
-fail-closed `CLOUD_SOURCE_TRACK_DELETED` signal the design calls for) is a schema
-change in `core/cloud-source.ts`, not an onboarding choice.
+**`track` semantics.** `track` names a branch by default, and the adapter resolves
+`refs/heads/<track>`. A watcher that is meant to follow a tag declares
+`track_kind: tag`, and then only `refs/tags/<track>` is resolved. A `branch`
+watcher whose branch is deleted while a same-named tag survives is a hard
+failure (`CLOUD_SOURCE_TRACK_DELETED`) carrying the configuration remedy — a
+release tag is frozen, so silently following it would report "up to date"
+forever instead of watching the upstream. The scheduled lane materializes each
+watcher's ref before the run — a local branch when the clone has one, otherwise
+the tag — so what the agent diffs is what the lane fetched, and the adapter
+applies the watcher's declared kind to those refs.
 
 **New pages (decision D4).** A watcher may name a `cloud_pages` entry the manual
 does not publish yet. The agent still drafts it, marks the proposal
