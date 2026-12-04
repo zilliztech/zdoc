@@ -2605,6 +2605,15 @@ module.exports = [
             "key": "doc:tutorials/tools/agents-and-prompts/zilliz-gemini-extension"
           },
           {
+            "type": "doc",
+            "id": "tutorials/tools/agents-and-prompts/google-antigravity-plugin",
+            "label": "Antigravity 插件",
+            "key": "doc:tutorials/tools/agents-and-prompts/google-antigravity-plugin",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
             "type": "category",
             "label": "AI 提示词",
             "key": "category:tutorials/tools/agents-and-prompts/zilliz-ai-prompts",

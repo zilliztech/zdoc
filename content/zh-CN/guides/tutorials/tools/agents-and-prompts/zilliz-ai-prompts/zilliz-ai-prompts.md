@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud AI 提示词库为 AI 驱动的 IDE 提供精选提示词，帮助 AI 助手正确且高效地实现 Zilliz Cloud 功能。 | Cloud"
 type: origin
 token: PINDwgtlliTeaqkEQTXcZD7EnGg
-sidebar_position: 5
+sidebar_position: 6
 displayed_sidebar: default
 
 ---

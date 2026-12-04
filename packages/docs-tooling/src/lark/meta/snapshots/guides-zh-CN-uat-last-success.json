@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-04T02:45:35.949Z",
+  "generated_at": "2026-12-04T10:25:56.516Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
@@ -14733,7 +14733,7 @@
       "doc_token": "YtUYwMN6diDi9mkOK18cdrTUn1e",
       "doc_link": "https://zilliverse.feishu.cn/wiki/YtUYwMN6diDi9mkOK18cdrTUn1e",
       "source_file": "YtUYwMN6diDi9mkOK18cdrTUn1e.json",
-      "source_hash": "8b1ee5adff6887ffc3b0ae1fa59da2b4f0e2c43d45fd6b2a918cb381ce057612",
+      "source_hash": "37550de6d063ad2dbab1e82693887466be25673861cdaf7fc8a07c91d97ac0a2",
       "node_metadata": {
         "requested_token": "YtUYwMN6diDi9mkOK18cdrTUn1e",
         "requested_node_token": "YtUYwMN6diDi9mkOK18cdrTUn1e",
@@ -15071,6 +15071,48 @@
       "output_paths": []
     },
     {
+      "record_id": "reczz28hPz50gUmI",
+      "table_id": "tblRaa3JnIhllHb9",
+      "table_name": "工具",
+      "placement_type": "canonical",
+      "title": "Antigravity 插件",
+      "slug": "google-antigravity-plugin",
+      "doc_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
+      "source_file": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9.json",
+      "source_hash": "66795185063f5d0062c3f3b3bb04e2a8de38b8345f489deeeaa0814b93977216",
+      "node_metadata": {
+        "requested_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
+        "requested_node_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
+        "node_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
+        "origin_node_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
+        "obj_token": "TUOWdyXFcoqyiKxd51JcSuhgnTg",
+        "obj_type": "docx",
+        "node_type": "origin",
+        "title": "Antigravity 插件",
+        "space_id": "7167193056431783939",
+        "parent_node_token": "YtUYwMN6diDi9mkOK18cdrTUn1e",
+        "node_create_time": "1796375535",
+        "obj_create_time": "1796375535",
+        "obj_edit_time": "1796378218",
+        "revision_id": "71"
+      },
+      "node_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
+      "origin_node_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
+      "obj_token": "TUOWdyXFcoqyiKxd51JcSuhgnTg",
+      "obj_type": "docx",
+      "obj_edit_time": "1796378218",
+      "revision_id": "71",
+      "publish_targets": [
+        "Zilliz.PaaS",
+        "Zilliz.SaaS"
+      ],
+      "publish_status": "Draft",
+      "release_channel": "next",
+      "outgoing_tokens": [],
+      "output_paths": []
+    },
+    {
       "record_id": "recvmTiouqJ4BM",
       "table_id": "tblRaa3JnIhllHb9",
       "table_name": "工具",
@@ -15080,7 +15122,7 @@
       "doc_token": "PINDwgtlliTeaqkEQTXcZD7EnGg",
       "doc_link": "https://zilliverse.feishu.cn/wiki/PINDwgtlliTeaqkEQTXcZD7EnGg",
       "source_file": "PINDwgtlliTeaqkEQTXcZD7EnGg.json",
-      "source_hash": "e2e0ac2929849128a749f27dcfbc7af4898bdd7b21315b4baf605fae7ef50a41",
+      "source_hash": "e41cfca4b68a843eb1196f40745a04de372b754780ea0599deece684599a579b",
       "node_metadata": {
         "requested_token": "PINDwgtlliTeaqkEQTXcZD7EnGg",
         "requested_node_token": "PINDwgtlliTeaqkEQTXcZD7EnGg",
@@ -15122,7 +15164,7 @@
       "doc_token": "TNVNwyO0iimROGkqr9NcyHotncf",
       "doc_link": "https://zilliverse.feishu.cn/wiki/TNVNwyO0iimROGkqr9NcyHotncf",
       "source_file": "TNVNwyO0iimROGkqr9NcyHotncf.json",
-      "source_hash": "795beeffe6ab88a5554e0011fe382fe9373f01d3b1996867563acb0f88a0b6f1",
+      "source_hash": "e76e1eec06de0e335992f284bf7614118aed505a6bcb412dedcd2af69ab40455",
       "node_metadata": {
         "requested_token": "TNVNwyO0iimROGkqr9NcyHotncf",
         "requested_node_token": "TNVNwyO0iimROGkqr9NcyHotncf",
@@ -15164,7 +15206,7 @@
       "doc_token": "OXP7wJcC1iq4JykSPUIc9xLgnud",
       "doc_link": "https://zilliverse.feishu.cn/wiki/OXP7wJcC1iq4JykSPUIc9xLgnud",
       "source_file": "OXP7wJcC1iq4JykSPUIc9xLgnud.json",
-      "source_hash": "a644a8244c0c2454921c2c78734ece8472a41198f718f0e9206cf4ec70a778bd",
+      "source_hash": "e0e7a16e3afbb8d2d0c0a0b705b31904e72752de1415f99f81c657718b5ff49d",
       "node_metadata": {
         "requested_token": "OXP7wJcC1iq4JykSPUIc9xLgnud",
         "requested_node_token": "OXP7wJcC1iq4JykSPUIc9xLgnud",
@@ -15205,7 +15247,7 @@
       "doc_token": "PPXWw0tOBisgwbkUqoBchn54npf",
       "doc_link": "https://zilliverse.feishu.cn/wiki/PPXWw0tOBisgwbkUqoBchn54npf",
       "source_file": "PPXWw0tOBisgwbkUqoBchn54npf.json",
-      "source_hash": "9df2c0a1d926d40f52b2dad59b7fec1a02905859fd8a9115bbbe4665bc8e9096",
+      "source_hash": "1ad1f8b473d3cd4b08647164c9fdc62427d9ba195553188381c160349327109c",
       "node_metadata": {
         "requested_token": "PPXWw0tOBisgwbkUqoBchn54npf",
         "requested_node_token": "PPXWw0tOBisgwbkUqoBchn54npf",
@@ -15246,7 +15288,7 @@
       "doc_token": "VvVZwWPV7iwwRbkbiALc0woXnTc",
       "doc_link": "https://zilliverse.feishu.cn/wiki/VvVZwWPV7iwwRbkbiALc0woXnTc",
       "source_file": "VvVZwWPV7iwwRbkbiALc0woXnTc.json",
-      "source_hash": "32fb65c74a92c752a2419ac8172523d760aa2ca6b87f3c1d7f666d951086cb3c",
+      "source_hash": "00d86036d1ea93bd0f8541e489cec8ef3046b2bab030ddc580684cb37a941680",
       "node_metadata": {
         "requested_token": "VvVZwWPV7iwwRbkbiALc0woXnTc",
         "requested_node_token": "VvVZwWPV7iwwRbkbiALc0woXnTc",
@@ -15287,7 +15329,7 @@
       "doc_token": "OfpFwEolFimNyWk3p9ichGDXnOb",
       "doc_link": "https://zilliverse.feishu.cn/wiki/OfpFwEolFimNyWk3p9ichGDXnOb",
       "source_file": "OfpFwEolFimNyWk3p9ichGDXnOb.json",
-      "source_hash": "c4dfec73e4618efbd92ace5e41869c39e8efcec298d3a1dcdf9cfbe35dc34d9e",
+      "source_hash": "5c58b677a2cf00183b24dfe82aca1e319e314b57644ecd56374850ecdbdb454e",
       "node_metadata": {
         "requested_token": "OfpFwEolFimNyWk3p9ichGDXnOb",
         "requested_node_token": "OfpFwEolFimNyWk3p9ichGDXnOb",
@@ -15329,7 +15371,7 @@
       "doc_token": "HDsXwl4KcijEsWkU3C3cBrxSnVb",
       "doc_link": "https://zilliverse.feishu.cn/wiki/HDsXwl4KcijEsWkU3C3cBrxSnVb",
       "source_file": "HDsXwl4KcijEsWkU3C3cBrxSnVb.json",
-      "source_hash": "7ae079e0cef0348e6ad90e05420a176b1488616e1125692edd2d3e56f8080e79",
+      "source_hash": "9a613923d822b7fbdbd2c20ee3548a612e64f110fb541c85045ddf379a1fba37",
       "node_metadata": {
         "requested_token": "HDsXwl4KcijEsWkU3C3cBrxSnVb",
         "requested_node_token": "HDsXwl4KcijEsWkU3C3cBrxSnVb",
@@ -15371,7 +15413,7 @@
       "doc_token": "SXbAwOHAui4oIdkCmFycbvoQn4e",
       "doc_link": "https://zilliverse.feishu.cn/wiki/SXbAwOHAui4oIdkCmFycbvoQn4e",
       "source_file": "SXbAwOHAui4oIdkCmFycbvoQn4e.json",
-      "source_hash": "438a9b56d0b666403eedfaac82fcb0d95ad5eb24a34b45608ad518425b55b9c8",
+      "source_hash": "7d60a7e1b2b8f9c41c87e44f7220284d7bdab6498b9ce5031c7fc34d1042fa90",
       "node_metadata": {
         "requested_token": "SXbAwOHAui4oIdkCmFycbvoQn4e",
         "requested_node_token": "SXbAwOHAui4oIdkCmFycbvoQn4e",
@@ -15413,7 +15455,7 @@
       "doc_token": "LyeJwGXy5iRZaxk1R8rcmjS4n1g",
       "doc_link": "https://zilliverse.feishu.cn/wiki/LyeJwGXy5iRZaxk1R8rcmjS4n1g",
       "source_file": "LyeJwGXy5iRZaxk1R8rcmjS4n1g.json",
-      "source_hash": "025e5747a8a545fccfdbd1b9201ff0578478ada959c953f23e024cf227b23134",
+      "source_hash": "68a821afe1c4b7d2bef0d912b3f9521b0a0227bdc5436c7b2c8f35ed7360e133",
       "node_metadata": {
         "requested_token": "LyeJwGXy5iRZaxk1R8rcmjS4n1g",
         "requested_node_token": "LyeJwGXy5iRZaxk1R8rcmjS4n1g",
@@ -15455,7 +15497,7 @@
       "doc_token": "VpxzwVC1Di8AdDkONiAcr1OQnlb",
       "doc_link": "https://zilliverse.feishu.cn/wiki/VpxzwVC1Di8AdDkONiAcr1OQnlb",
       "source_file": "VpxzwVC1Di8AdDkONiAcr1OQnlb.json",
-      "source_hash": "101443f9082abbc447cd5848388bcc54391ca9d8d14b60d90169c2beae055f0d",
+      "source_hash": "b5527f1a68bece09e472dfe8f0c9ca414ef75055b1230082a8c4fc93b654cb6e",
       "node_metadata": {
         "requested_token": "VpxzwVC1Di8AdDkONiAcr1OQnlb",
         "requested_node_token": "VpxzwVC1Di8AdDkONiAcr1OQnlb",
@@ -15497,7 +15539,7 @@
       "doc_token": "NSJBwstfAiU6y0kD4a8cv1r1nDg",
       "doc_link": "https://zilliverse.feishu.cn/wiki/NSJBwstfAiU6y0kD4a8cv1r1nDg",
       "source_file": "NSJBwstfAiU6y0kD4a8cv1r1nDg.json",
-      "source_hash": "280ce84dd40fa92bcd6798a24463cf265a43ca759e87be6fc813976a9a361fb0",
+      "source_hash": "f540860dc7fe7c927c80d6bbedd36d7af284ae8e2174479135717a155b0d52fd",
       "node_metadata": {
         "requested_token": "NSJBwstfAiU6y0kD4a8cv1r1nDg",
         "requested_node_token": "NSJBwstfAiU6y0kD4a8cv1r1nDg",
@@ -15539,7 +15581,7 @@
       "doc_token": "UbZFweDSZiA799k4KxbcCamrnFh",
       "doc_link": "https://zilliverse.feishu.cn/wiki/UbZFweDSZiA799k4KxbcCamrnFh",
       "source_file": "UbZFweDSZiA799k4KxbcCamrnFh.json",
-      "source_hash": "530a18affb3c60d90200dc3f2089a73c65fb5eaf73ceebf7f365f7f220a6c9ce",
+      "source_hash": "fe0ebd6f14644c36096825c3f11fc9b092066d5597098fbd733735363e7ddff8",
       "node_metadata": {
         "requested_token": "UbZFweDSZiA799k4KxbcCamrnFh",
         "requested_node_token": "UbZFweDSZiA799k4KxbcCamrnFh",
@@ -15580,7 +15622,7 @@
       "doc_token": "FmaCw3npzioYGgk5GUvcCql1n3d",
       "doc_link": "https://zilliverse.feishu.cn/wiki/FmaCw3npzioYGgk5GUvcCql1n3d",
       "source_file": "FmaCw3npzioYGgk5GUvcCql1n3d.json",
-      "source_hash": "bc92d56e33be5ce8fd5f96444d44b8e3794a36628d5747676cfcd41855db0214",
+      "source_hash": "f74b8128035198bfbcd4379fa5b6dd39ef7a549887d7e0bf4331f4076575e89a",
       "node_metadata": {
         "requested_token": "FmaCw3npzioYGgk5GUvcCql1n3d",
         "requested_node_token": "FmaCw3npzioYGgk5GUvcCql1n3d",
@@ -15621,7 +15663,7 @@
       "doc_token": "EeB3wk0tNilfc9kISjycpAgWncd",
       "doc_link": "https://zilliverse.feishu.cn/wiki/EeB3wk0tNilfc9kISjycpAgWncd",
       "source_file": "EeB3wk0tNilfc9kISjycpAgWncd.json",
-      "source_hash": "e1d039ef92385e2dfa9afa3885d043a611a38f9e25fe735e7b79b34d0b03e1e0",
+      "source_hash": "d458d368f554c2e161bd7d00db9dcd243657dc9e3e8300f96bf076eb432ee28c",
       "node_metadata": {
         "requested_token": "EeB3wk0tNilfc9kISjycpAgWncd",
         "requested_node_token": "EeB3wk0tNilfc9kISjycpAgWncd",
@@ -15663,7 +15705,7 @@
       "doc_token": "J48bwVrQMiXLuXkupexcXPndnbf",
       "doc_link": "https://zilliverse.feishu.cn/wiki/J48bwVrQMiXLuXkupexcXPndnbf",
       "source_file": "J48bwVrQMiXLuXkupexcXPndnbf.json",
-      "source_hash": "734213dd9aa391da615b437927fafae0dddaa5e9c25bd00592b4f60f2590130f",
+      "source_hash": "7f1e22bc6b9eeb5fb3119fffd7e27422c6c52d75bf11c3f8f9cc89af1ef3c55d",
       "node_metadata": {
         "requested_token": "J48bwVrQMiXLuXkupexcXPndnbf",
         "requested_node_token": "J48bwVrQMiXLuXkupexcXPndnbf",
@@ -15705,7 +15747,7 @@
       "doc_token": "GMnbw5a3kigAudkf5TqcaBJFnkd",
       "doc_link": "https://zilliverse.feishu.cn/wiki/GMnbw5a3kigAudkf5TqcaBJFnkd",
       "source_file": "GMnbw5a3kigAudkf5TqcaBJFnkd.json",
-      "source_hash": "727d91b9efa859eeff457946951a3ead4503b3a35f73b5235306b1ac12a07031",
+      "source_hash": "c8f7aa16cee0ef7f1d68e230d6d338af8cbd689df649d793cda41029ffbab917",
       "node_metadata": {
         "requested_token": "GMnbw5a3kigAudkf5TqcaBJFnkd",
         "requested_node_token": "GMnbw5a3kigAudkf5TqcaBJFnkd",
@@ -19713,7 +19755,7 @@
       "ref_target_anchor": null
     },
     {
-      "record_id": "recvmTiouqJ4BM",
+      "record_id": "reczz28hPz50gUmI",
       "table_id": "tblRaa3JnIhllHb9",
       "table_name": "工具",
       "placement_type": "canonical",
@@ -19721,6 +19763,29 @@
         "recvmTijqFYMG3"
       ],
       "order": 8,
+      "title": "Antigravity 插件",
+      "labels": "",
+      "slug": "google-antigravity-plugin",
+      "targets": [
+        "zilliz.paas",
+        "zilliz.saas"
+      ],
+      "progress": "Draft",
+      "doc_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
+      "ref_target": null,
+      "ref_target_token": null,
+      "ref_target_anchor": null
+    },
+    {
+      "record_id": "recvmTiouqJ4BM",
+      "table_id": "tblRaa3JnIhllHb9",
+      "table_name": "工具",
+      "placement_type": "canonical",
+      "parent_record_ids": [
+        "recvmTijqFYMG3"
+      ],
+      "order": 9,
       "title": "AI 提示词",
       "labels": "AI 提示词",
       "slug": "zilliz-ai-prompts",
@@ -19743,7 +19808,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 9,
+      "order": 10,
       "title": "基础提示词",
       "labels": "基础提示词",
       "slug": "zilliz-base-prompts",
@@ -19766,7 +19831,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 10,
+      "order": 11,
       "title": "资源规划",
       "labels": "资源规划",
       "slug": "zilliz-resource-planning-prompts",
@@ -19788,7 +19853,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 11,
+      "order": 12,
       "title": "定价",
       "labels": "定价",
       "slug": "zilliz-pricing-prompts",
@@ -19810,7 +19875,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 12,
+      "order": 13,
       "title": "集群连接",
       "labels": "集群连接",
       "slug": "zilliz-cluster-connection-prompts",
@@ -19832,7 +19897,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 13,
+      "order": 14,
       "title": "Schema 设计",
       "labels": "Schema 设计",
       "slug": "zilliz-schema-design-prompts",
@@ -19855,7 +19920,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 14,
+      "order": 15,
       "title": "搜索",
       "labels": "搜索",
       "slug": "zilliz-search-prompts",
@@ -19878,7 +19943,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 15,
+      "order": 16,
       "title": "导入",
       "labels": "导入",
       "slug": "zilliz-import-prompts",
@@ -19901,7 +19966,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 16,
+      "order": 17,
       "title": "迁移",
       "labels": "迁移",
       "slug": "zilliz-migration-prompts",
@@ -19924,7 +19989,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 17,
+      "order": 18,
       "title": "访问控制",
       "labels": "访问控制",
       "slug": "zilliz-access-control-prompts",
@@ -19947,7 +20012,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 18,
+      "order": 19,
       "title": "集成",
       "labels": "集成",
       "slug": "zilliz-integrations-prompts",
@@ -19970,7 +20035,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 19,
+      "order": 20,
       "title": "湖检索",
       "labels": "湖检索",
       "slug": "search-in-lake-search",
@@ -19992,7 +20057,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 20,
+      "order": 21,
       "title": "回填与 Schema 迭代",
       "labels": "回填与 Schema 迭代",
       "slug": "backfill-and-schema-iteration",
@@ -20014,7 +20079,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 21,
+      "order": 22,
       "title": "索引",
       "labels": "索引",
       "slug": "indexes",
@@ -20037,7 +20102,7 @@
       "parent_record_ids": [
         "recvmTiouqJ4BM"
       ],
-      "order": 22,
+      "order": 23,
       "title": "智能体插件与扩展",
       "labels": "智能体插件与扩展",
       "slug": "agent-plugins-and-extensions",
@@ -20058,7 +20123,7 @@
       "table_name": "工具",
       "placement_type": "canonical",
       "parent_record_ids": [],
-      "order": 23,
+      "order": 24,
       "title": "Terraform Provider",
       "labels": "Terraform Provider",
       "slug": "terraform-provider",
@@ -20079,7 +20144,7 @@
       "table_name": "工具",
       "placement_type": "link",
       "parent_record_ids": [],
-      "order": 24,
+      "order": 25,
       "title": "Zilliz CLI",
       "labels": "Zilliz CLI",
       "slug": "",
@@ -25630,7 +25695,7 @@
     "tblMuHkoG4qMugeX": "ecd0c164f75e851b15e77940422f698ab377e2f31d938fff1f957f31ca749ecd",
     "tbloC4PVprwYo0P0": "e3e2203ffccb340201aebf0a0d0a3e274b4f0492feecdca888cc44d5230b871d",
     "tblr7Zec2ReTfRmw": "12f28bf5a8d3d26dfa5c696b65e1dd8ddac6747a321225cf3ed13464122f1939",
-    "tblRaa3JnIhllHb9": "87df6f1248762ca47d0c93c0858b3ac2d80fcd845ebe77221dd7ae4fc62a5817",
+    "tblRaa3JnIhllHb9": "39e4ff2388f265b0445a2dc41871b7ffb386e86013148e447dc0adecfe1b80c7",
     "tblsw6S3J0ekcgNB": "a115c76bac63febdd493711fbf28260fc5dd823e70341e8e33e327886a5512ba",
     "tblYpqCgevikMomb": "9619b537993eb53948d855a30f4ccf5b500ffd30cd9e773fc20ecc142a2f9803",
     "tblzcM4ERJ00Wjjx": "30108a608ef31893e2fb70dc9f0be1f2df244d272029235cec4e209f7ec11911"
