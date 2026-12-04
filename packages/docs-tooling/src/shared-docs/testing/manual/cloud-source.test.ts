@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { execFile } from 'node:child_process'
-import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
+import { chmod, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { promisify } from 'node:util'
@@ -24,9 +24,24 @@ import {
   extractCloudSourceDiff,
   summarizeCloudSourceOpenApi,
 } from '../../adapters/cloud-source-diff'
+import { yamlLine } from '../../core/yaml'
 import type { SharedDocsError } from '../../core/types'
 
 vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 })
+
+/** Counts YAML loads so a test can prove a document is parsed once, not once per diagnostic.
+ * The wrapper delegates to the real parser, so `YAMLException` identity is preserved. */
+const yamlParses = vi.hoisted(() => ({ count: 0 }))
+vi.mock('js-yaml', async importOriginal => {
+  const actual = await importOriginal<typeof import('js-yaml')>()
+  return {
+    ...actual,
+    load: (...args: Parameters<typeof actual.load>) => {
+      yamlParses.count++
+      return actual.load(...args)
+    },
+  }
+})
 
 const exec = promisify(execFile)
 const COMMIT = 'a'.repeat(40)
@@ -106,6 +121,16 @@ it('rejects malformed watcher identity, track and repository', () => {
   // A revision expression is never a branch name.
   const track = parseCloudSourceConfig(baseConfig.replace('track: v3.0.x', 'track: main..dev'))
   expect(codesOf(track)).toContain('CLOUD_SOURCE_WATCHER_INVALID')
+})
+
+it('accepts track_kind only as branch or tag', () => {
+  const tag = parseCloudSourceConfig(`${baseConfig}    track_kind: tag\n`)
+  if (!('config' in tag)) throw new Error('expected a config')
+  expect(tag.config.watchers[0].track_kind).toBe('tag')
+  expect('config' in parseCloudSourceConfig(`${baseConfig}    track_kind: branch\n`)).toBe(true)
+  const invalid = parseCloudSourceConfig(`${baseConfig}    track_kind: release\n`)
+  expect(codesOf(invalid)).toContain('CLOUD_SOURCE_WATCHER_INVALID')
+  expect(errorsOf(invalid).map(error => error.message).join('\n')).toContain('branch or tag')
 })
 
 it('rejects source globs that are not repository-relative pathspecs', () => {
@@ -205,6 +230,51 @@ it('allow_new_pages: true permits an unregistered page', () => {
   expect(errors[0].message).toContain('Volume/RustVolume.md')
 })
 
+it('parses the document once and reuses its line index for every diagnostic', () => {
+  const text = `schema_version: 1
+watchers:
+  - name: node
+    repository: milvus-io/milvus-sdk-node
+    track: v3.0.x
+    source_globs:
+      - src/**/*.ts
+    cloud_pages:
+      - Volume/A.md
+  - name: rust
+    repository: milvus-io/milvus-sdk-rust
+    track: v3.0.x
+    source_globs:
+      - src/**/*.rs
+    cloud_pages:
+      - Volume/B.md
+  - name: go
+    repository: milvus-io/milvus-sdk-go
+    track: v3.0.x
+    source_globs:
+      - src/**/*.go
+    cloud_pages:
+      - Volume/C.md
+`
+  // Absolute golden lines: one diagnostic per watcher, all three pointed at its cloud_pages.
+  const golden = [9, 16, 23]
+
+  yamlParses.count = 0
+  const parsed = parseCloudSourceConfig(text)
+  if (!('config' in parsed)) throw new Error('expected a config')
+  expect(yamlParses.count).toBe(1)
+
+  // The parser's own index costs nothing: no re-parse per watcher, none per diagnostic.
+  expect(validateCloudSourcePages(parsed.config, {}, {}, parsed.lines).map(error => error.line)).toEqual(golden)
+  expect(yamlParses.count).toBe(1)
+
+  // A caller that only kept the text still parses exactly once for the whole call.
+  expect(validateCloudSourcePages(parsed.config, {}, {}, text).map(error => error.line)).toEqual(golden)
+  expect(yamlParses.count).toBe(2)
+
+  // Byte-identical to the helper the old code called per diagnostic.
+  expect(golden).toEqual([0, 1, 2].map(index => yamlLine(text, ['watchers', index, 'cloud_pages'])))
+})
+
 // ---------------------------------------------------------------------------
 // Lock parsing, shape and pin planning
 // ---------------------------------------------------------------------------
@@ -274,6 +344,37 @@ it('rejects a head that is not a complete commit and an invalid verified date', 
     .toContain('CLOUD_SOURCE_LOCK_INVALID')
 })
 
+it('rejects heads that cannot be planned into the lock', () => {
+  const lock: CloudSourceLock = { schema_version: 1, watchers: { node: { commit: COMMIT } } }
+  // A malformed name would persist a lock key the parser rejects, so the plan fails instead.
+  const malformed = planCloudSourceLock({ lock: { schema_version: 1, watchers: { Node_1: { commit: COMMIT } } },
+    heads: [{ name: 'Node_1', from: COMMIT, head: OTHER_COMMIT }] })
+  expect(codesOf(malformed)).toEqual(['CLOUD_SOURCE_LOCK_INVALID'])
+  expect(errorsOf(malformed)[0].message).toContain('watcher name')
+
+  // A head for an unpinned watcher would silently add an entry.
+  const gained = planCloudSourceLock({ lock, heads: [
+    { name: 'node', from: COMMIT, head: OTHER_COMMIT },
+    { name: 'rust', from: COMMIT, head: OTHER_COMMIT },
+  ] })
+  expect(codesOf(gained)).toEqual(['CLOUD_SOURCE_LOCK_UNKNOWN'])
+  expect(errorsOf(gained)[0].message).toContain('rust')
+
+  // A pinned watcher with no head would silently keep its old pin.
+  const lost = planCloudSourceLock({ lock: { schema_version: 1, watchers: { node: { commit: COMMIT }, rust: { commit: COMMIT } } },
+    heads: [{ name: 'node', from: COMMIT, head: OTHER_COMMIT }] })
+  expect(codesOf(lost)).toEqual(['CLOUD_SOURCE_LOCK_INCOMPLETE'])
+  expect(errorsOf(lost)[0].message).toContain('rust')
+
+  // Two heads for one watcher make the result depend on array order.
+  const duplicate = planCloudSourceLock({ lock, heads: [
+    { name: 'node', from: COMMIT, head: COMMIT },
+    { name: 'node', from: COMMIT, head: OTHER_COMMIT },
+  ] })
+  expect(codesOf(duplicate)).toEqual(['CLOUD_SOURCE_LOCK_INVALID'])
+  expect(errorsOf(duplicate)[0].message).toContain('Duplicate head')
+})
+
 it('serializes watchers in stable order', () => {
   const text = serializeCloudSourceLock({
     schema_version: 1,
@@ -306,15 +407,56 @@ interface Fixture {
 }
 
 /** Isolated Git configuration keeps the fixture independent of the operator's setup. */
-async function git(repository: string, ...args: string[]): Promise<string> {
+function fixtureGitEnvironment(): NodeJS.ProcessEnv {
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
   Object.assign(env, {
     GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_AUTHOR_NAME: 'Cloud Source Fixture',
     GIT_AUTHOR_EMAIL: 'cloud-source@example.test', GIT_COMMITTER_NAME: 'Cloud Source Fixture',
     GIT_COMMITTER_EMAIL: 'cloud-source@example.test',
   })
+  return env
+}
+
+async function git(repository: string, ...args: string[]): Promise<string> {
   return (await exec('git', ['-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', '-c', 'core.autocrlf=false',
-    '-C', repository, ...args], { env, maxBuffer: 8 * 1024 * 1024 })).stdout.trim()
+    '-C', repository, ...args], { env: fixtureGitEnvironment(), maxBuffer: 8 * 1024 * 1024 })).stdout.trim()
+}
+
+/** The real Git binary, resolved before any shim can shadow it on `PATH`. */
+async function realGit(): Promise<string> {
+  return (await exec('/bin/sh', ['-c', 'command -v git'])).stdout.trim()
+}
+
+interface GitShim {
+  /** Every invocation the adapter made, one command line per line. */
+  log: string
+  restore: () => void
+}
+
+/**
+ * Put a `git` shim first on `PATH` for one call, recording each invocation.
+ *
+ * `forward` proves how often the adapter runs a probe; `hang` blocks instead of running Git,
+ * which is how the timeout branch is forced without depending on host load. The shim is
+ * installed only around the call under test: fixture setup must use the real binary.
+ */
+async function installGitShim(root: string, behavior: 'forward' | 'hang'): Promise<GitShim> {
+  const bin = join(root, 'shim-bin')
+  const log = join(root, 'git-invocations.log')
+  await mkdir(bin, { recursive: true })
+  await writeFile(log, '')
+  const forward = behavior === 'forward' ? `exec '${await realGit()}' "$@"\n` : 'exec sleep 30\n'
+  await writeFile(join(bin, 'git'), `#!/bin/sh\nprintf '%s\\n' "$*" >> '${log}'\n${forward}`)
+  await chmod(join(bin, 'git'), 0o755)
+  const saved = process.env.PATH
+  process.env.PATH = `${bin}:${saved ?? ''}`
+  return {
+    log,
+    restore: () => {
+      if (saved === undefined) delete process.env.PATH
+      else process.env.PATH = saved
+    },
+  }
 }
 
 async function write(root: string, path: string, text: string): Promise<void> {
@@ -597,6 +739,91 @@ it('rejects an unknown track and a missing checkout', async () => {
     .rejects.toMatchObject({ code: 'CLOUD_SOURCE_CHECKOUT_MISSING' })
 })
 
+it('fails closed when the tracked branch was deleted but its tag survives', async () => {
+  const fixture = await temp('cloud-source-deleted-track-')
+  for (const [path, text] of Object.entries(TS_FILES)) await write(fixture.upstream, path, text)
+  const pin = await commit(fixture.upstream, 'Pinned source')
+  // A release tag freezes at the pin while the branch the watcher tracks disappears. Following
+  // the tag would keep reporting "up to date" forever, so this must be its own failure.
+  await git(fixture.upstream, 'tag', 'v3.0.x')
+  await git(fixture.upstream, 'checkout', '--quiet', '--detach')
+  await git(fixture.upstream, 'branch', '--quiet', '-D', 'v3.0.x')
+
+  const error = await extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin), upstream: fixture.upstream,
+    repositoryRoot: fixture.repositoryRoot }).catch(caught => caught)
+  expect(error).toBeInstanceOf(CloudSourceDiffError)
+  expect(error.code).toBe('CLOUD_SOURCE_TRACK_DELETED')
+  expect(error.code).not.toBe('CLOUD_SOURCE_TRACK_MISSING')
+  expect(error.message).toContain('v3.0.x')
+  expect(error.message).toContain('tag')
+  expect(error.message).toContain('configuration')
+})
+
+it('follows a tag only when the watcher declares track_kind: tag', async () => {
+  const fixture = await temp('cloud-source-tag-track-')
+  for (const [path, text] of Object.entries(TS_FILES)) await write(fixture.upstream, path, text)
+  const pin = await commit(fixture.upstream, 'Pinned source')
+  await git(fixture.upstream, 'tag', 'v3.0.x')
+  await write(fixture.upstream, 'src/volume.ts', 'export class VolumeManager { async createVolume() {} }\n')
+  const head = await commit(fixture.upstream, 'Untagged branch change')
+
+  const byTag = await extractCloudSourceDiff({ config: { ...nodeConfig,
+    watchers: [{ ...nodeConfig.watchers[0], track_kind: 'tag' as const }] }, lock: lockFor('node', pin),
+    upstream: fixture.upstream, repositoryRoot: fixture.repositoryRoot })
+  expect(byTag.watchers[0].to).toBe(pin)
+  expect(byTag.upToDate).toBe(true)
+
+  // The same name without the declaration is a branch, so the new commit is the head.
+  const byBranch = await extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin),
+    upstream: fixture.upstream, repositoryRoot: fixture.repositoryRoot })
+  expect(byBranch.watchers[0].to).toBe(head)
+  expect(byBranch.upToDate).toBe(false)
+})
+
+it('pins rename detection and hunk boundaries against hostile repository config', async () => {
+  const fixture = await temp('cloud-source-hostile-config-')
+  const module = (name: string) => Array.from({ length: 40 }, (_, index) => `export const ${name}${index} = ${index}`).join('\n') + '\n'
+  const style = 'def f():\n    a = 1\n    b = 2\n\ndef g():\n    c = 3\n'
+  await write(fixture.upstream, 'src/alpha.ts', module('alpha'))
+  await write(fixture.upstream, 'src/beta.ts', module('beta'))
+  await write(fixture.upstream, 'src/style.ts', style)
+  const pin = await commit(fixture.upstream, 'Pinned source')
+  await git(fixture.upstream, 'mv', 'src/alpha.ts', 'src/alpha-renamed.ts')
+  await write(fixture.upstream, 'src/alpha-renamed.ts', module('alpha').replace('alpha0 = 0', 'alpha0 = 100'))
+  await git(fixture.upstream, 'mv', 'src/beta.ts', 'src/beta-renamed.ts')
+  await write(fixture.upstream, 'src/beta-renamed.ts', module('beta').replace('beta0 = 0', 'beta0 = 100'))
+  // Duplicating the first line of an indented block is where Git's indent heuristic shifts the
+  // hunk, so the emitted header distinguishes the two settings.
+  await write(fixture.upstream, 'src/style.ts', `def f():\n${style}`)
+  const head = await commit(fixture.upstream, 'Renames and an indented insertion')
+
+  // What an operator's clone can carry: a rename limit too small for two renames, and the
+  // readability heuristic enabled. Both would change the classifier's answer.
+  await git(fixture.upstream, 'config', 'diff.renameLimit', '1')
+  await git(fixture.upstream, 'config', 'diff.indentHeuristic', 'true')
+
+  // Raw Git in the same checkout shows the behaviour the adapter's pins must override.
+  const rawStatus = await git(fixture.upstream, 'diff', '--name-status', pin, head)
+  expect(rawStatus).toContain('D\tsrc/alpha.ts')
+  expect(rawStatus).toContain('A\tsrc/alpha-renamed.ts')
+  expect(rawStatus).not.toContain('R')
+  const rawPatch = await git(fixture.upstream, 'diff', '--no-color', '-U3', '--inter-hunk-context=0',
+    pin, head, '--', 'src/style.ts')
+  expect(rawPatch).toContain('@@ -1,3 +1,4 @@\n+def f():\n def f():')
+
+  const diff = await extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin), upstream: fixture.upstream,
+    repositoryRoot: fixture.repositoryRoot })
+  const watcher = diff.watchers[0]
+  expect(watcher.changed).toHaveLength(3)
+  expect(watcher.changed).toContainEqual({ path: 'src/alpha-renamed.ts', status: 'renamed', previousPath: 'src/alpha.ts' })
+  expect(watcher.changed).toContainEqual({ path: 'src/beta-renamed.ts', status: 'renamed', previousPath: 'src/beta.ts' })
+  expect(watcher.changed).toContainEqual({ path: 'src/style.ts', status: 'modified' })
+  // The pinned heuristic starts the hunk at the enclosing line, not one line lower.
+  expect(watcher.diffText).toContain('@@ -1,4 +1,5 @@\n def f():\n+def f():')
+  expect(watcher.diffText).not.toContain('@@ -1,3 +1,4 @@\n+def f():\n def f():')
+  expect(watcher.droppedFiles).toEqual([])
+})
+
 it('fails closed when the pin is on a diverged branch', async () => {
   const fixture = await temp('cloud-source-diverge-')
   for (const [path, text] of Object.entries(TS_FILES)) await write(fixture.upstream, path, text)
@@ -614,6 +841,35 @@ it('fails closed when the pin is on a diverged branch', async () => {
   expect(error.message).toContain(pin)
 })
 
+it('probes the shallow state once per extraction and still refuses a shallow clone', async () => {
+  const fixture = await temp('cloud-source-shallow-')
+  for (const [path, text] of Object.entries({ ...TS_FILES, ...RS_FILES })) await write(fixture.upstream, path, text)
+  const pin = await commit(fixture.upstream, 'Pinned source')
+  const config: CloudSourceConfig = {
+    schema_version: 1,
+    watchers: [{ ...nodeConfig.watchers[0], name: 'node' }, { ...rustConfig.watchers[0], name: 'rust' }],
+  }
+  const lock: CloudSourceLock = { schema_version: 1, watchers: { node: { commit: pin }, rust: { commit: pin } } }
+
+  const shim = await installGitShim(fixture.root, 'forward')
+  try {
+    const diff = await extractCloudSourceDiff({ config, lock, upstream: fixture.upstream, repositoryRoot: fixture.repositoryRoot })
+    expect(diff.upToDate).toBe(true)
+  } finally {
+    shim.restore()
+  }
+  const probes = (await readFile(shim.log, 'utf8')).split('\n').filter(line => line.includes('--is-shallow-repository'))
+  // Two watchers, one history-shape probe: the checkout's shallow state is not per watcher.
+  expect(probes).toHaveLength(1)
+
+  const shallow = join(fixture.root, 'shallow')
+  await exec('git', ['clone', '--quiet', '--depth', '1', '--no-local', `file://${fixture.upstream}`, shallow],
+    { env: fixtureGitEnvironment(), maxBuffer: 8 * 1024 * 1024 })
+  await expect(extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin),
+    upstream: shallow, repositoryRoot: fixture.repositoryRoot }))
+    .rejects.toMatchObject({ code: 'CLOUD_SOURCE_GIT_ERROR', message: expect.stringContaining('Shallow') })
+})
+
 it('rejects a missing lock entry and invalid budgets', async () => {
   const fixture = await temp('cloud-source-inputs-')
   for (const [path, text] of Object.entries(TS_FILES)) await write(fixture.upstream, path, text)
@@ -625,6 +881,44 @@ it('rejects a missing lock entry and invalid budgets', async () => {
     await expect(extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin),
       upstream: fixture.upstream, repositoryRoot: fixture.repositoryRoot, maxDiffBytes }))
       .rejects.toBeInstanceOf(CloudSourceDiffError)
+  }
+  for (const gitLimits of [{ maxBufferBytes: 0 }, { timeoutMs: -5 }]) {
+    await expect(extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin),
+      upstream: fixture.upstream, repositoryRoot: fixture.repositoryRoot, gitLimits }))
+      .rejects.toMatchObject({ code: 'CLOUD_SOURCE_GIT_ERROR' })
+  }
+})
+
+it('classifies a Git output bound separately from an exit status', async () => {
+  const fixture = await temp('cloud-source-buffer-')
+  const { pin } = await prepare(fixture, { 'src/volume.ts': 'export const volume = 1\n' }, async repository => {
+    await write(repository, 'src/volume.ts',
+      `${Array.from({ length: 80 }, (_, index) => `export const volume${index} = ${index}`).join('\n')}\n`)
+  })
+  const error = await extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin), upstream: fixture.upstream,
+    repositoryRoot: fixture.repositoryRoot, gitLimits: { maxBufferBytes: 512 } }).catch(caught => caught)
+  expect(error).toBeInstanceOf(CloudSourceDiffError)
+  expect(error.code).toBe('CLOUD_SOURCE_GIT_OUTPUT_TOO_LARGE')
+  expect(error.message).toContain('512')
+
+  // The same checkout succeeds with the normal bound: the code names the bound, not the repo.
+  const diff = await extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin), upstream: fixture.upstream,
+    repositoryRoot: fixture.repositoryRoot })
+  expect(diff.watchers[0].changed).toEqual([{ path: 'src/volume.ts', status: 'modified' }])
+})
+
+it('classifies a Git timeout separately from an exit status', async () => {
+  const fixture = await temp('cloud-source-timeout-')
+  const pin = await seed(fixture)
+  const shim = await installGitShim(fixture.root, 'hang')
+  try {
+    const error = await extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin), upstream: fixture.upstream,
+      repositoryRoot: fixture.repositoryRoot, gitLimits: { timeoutMs: 250 } }).catch(caught => caught)
+    expect(error).toBeInstanceOf(CloudSourceDiffError)
+    expect(error.code).toBe('CLOUD_SOURCE_GIT_TIMEOUT')
+    expect(error.message).toContain('250')
+  } finally {
+    shim.restore()
   }
 })
 
