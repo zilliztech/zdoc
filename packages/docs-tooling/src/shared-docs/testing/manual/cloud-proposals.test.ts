@@ -276,6 +276,29 @@ describe('validateCloudProposalItem', () => {
     ]))
   })
 
+  it('validates the new_page marker shape when present', () => {
+    expect(validateCloudProposalItem({
+      ...validUpdateTransformItem(),
+      new_page: true,
+    }, CONTEXT)).toEqual({ passed: true, errors: [] })
+    expect(validateCloudProposalItem({
+      ...validUpdateTransformItem(),
+      new_page: 'yes',
+    }, CONTEXT).errors).toContain('new_page must be a boolean')
+    // The shared renderer is deliberately unchanged: the cloud-pages lane appends its own
+    // "new pages needing manual registration" section instead.
+    expect(renderCloudProposalsMarkdown({
+      schema_version: 1,
+      group: 'node',
+      mode: 'cloud-pages',
+      base_pin: 'a'.repeat(40),
+      head_pin: 'b'.repeat(40),
+      model: 'test-model',
+      degraded: false,
+      items: [{ ...validUpdateTransformItem(), new_page: true }],
+    })).not.toContain('new_page')
+  })
+
   it('rejects target_file on non-update_transform_fragment items and enforces bare filename and per-page binding', () => {
     const onWrongKind = validateCloudProposalItem({
       id: 'cp-011',

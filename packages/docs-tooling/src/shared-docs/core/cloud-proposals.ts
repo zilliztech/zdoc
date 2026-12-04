@@ -50,6 +50,10 @@ export interface CloudProposalItem {
   summary: string
   proposed_content?: string
   upstream_marker_request?: UpstreamMarkerRequest
+  /** True when the draft targets a cloud page the manual does not publish yet. Such a wrapper
+   * is proposed freely and must be registered by a human before it can merge; the renderer
+   * lists them in a separate section so they cannot be adopted by accident. */
+  new_page?: boolean
   validation?: CloudProposalValidation
 }
 
@@ -89,6 +93,7 @@ const ITEM_ALLOWED_KEYS = new Set([
   'summary',
   'proposed_content',
   'upstream_marker_request',
+  'new_page',
   'validation',
 ])
 const EVIDENCE_ALLOWED_KEYS = new Set(['source', 'ref'])
@@ -316,6 +321,10 @@ export function validateCloudProposalItem(
     }
   } else if (kind === 'propose_upstream_marker') {
     errors.push('upstream_marker_request is required for propose_upstream_marker')
+  }
+
+  if (item.new_page !== undefined && typeof item.new_page !== 'boolean') {
+    errors.push('new_page must be a boolean')
   }
 
   if (item.validation !== undefined) {

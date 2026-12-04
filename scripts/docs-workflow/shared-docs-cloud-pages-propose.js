@@ -28,12 +28,16 @@
 // paths. Reading the current prose and writing a draft both go through
 // `manual.cloud_pages[page].file`.
 //
-// Decision D4: unless a watcher sets `allow_new_pages: true`, a proposal may only target a
-// page that is already a key of `manual.cloud_pages`. A draft for an unregistered page is
-// rejected with a diagnostic and never written; `allow_new_pages: true` is the only way a
-// page still being designed can be drafted, and such a page is validated in a throwaway
-// sandbox whose `manual.yaml` gains a synthetic `cloud_pages` entry (the real manual is never
-// touched).
+// Proposing is unconditional; only adoption is gated. A page the manual does not publish yet
+// is drafted exactly like an existing one, marked `new_page: true`, build-proven in a sandbox
+// whose `manual.yaml` gains a synthetic `cloud_pages` entry, and listed in a dedicated
+// "New pages needing manual registration" section of the rendered PR body. A human registers
+// the page in `manual.yaml` before anything can merge. That follows the lane's rule everywhere
+// else — propose freely, never auto-adopt (new upstream pages ride behind `exclude` plus a
+// deferred ledger entry; transform injection points only emit cross-repo marker requests) — and
+// keeps a draft for an internal utility class in front of a reviewer instead of suppressing the
+// signal. Suppressing proposals to buy signal-to-noise is the wrong trade for a human-reviewed
+// draft PR.
 //
 // Every draft must survive three gates before it is reported as actionable:
 //   1. the real `validateCloudProposalItem` contract (model-declared `validation` is dropped),
@@ -85,7 +89,6 @@ const {
     parseCloudSourceConfig,
     parseCloudSourceLock,
     validateCloudSourceLockShape,
-    validateCloudSourcePages,
 } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-source.ts'))
 const { extractCloudSourceDiff, CloudSourceDiffError } =
     loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'adapters', 'cloud-source-diff.ts'))
@@ -193,7 +196,7 @@ function cloudPagesSystemPrompt(nonce) {
         'Output strict JSON only: {"items":[...]} where every element is a proposal object with exactly these keys:',
         '{"id":"<short stable id>","kind":"<kind>","page":"<page path copied verbatim>","confidence":"high|medium|low","summary":"<one sentence>","evidence":[{"source":"<source>","ref":"<ref>"}], "target_file":"<content file>","proposed_content":"<complete Markdown body>"}',
         `kind must be exactly one of: ${CLOUD_PAGES_KINDS.join(', ')}.`,
-        '1. update_transform_fragment: the Cloud page itself needs a new body. target_file must be the content filename named for that page in this prompt, and proposed_content must be the COMPLETE replacement Markdown body of that file, starting with the level-1 heading. Never return a patch, a diff, a fragment, or an elided body.',
+        '1. update_transform_fragment: the Cloud page itself needs a new body. For a registered page target_file must be the content filename named for that page in this prompt; for a page the manual does not publish yet, propose a short descriptive lowercase bare filename (`.md`, no directory) that becomes the published content filename when a human registers the page. proposed_content must be the COMPLETE Markdown body, starting with the level-1 heading. Never return a patch, a diff, a fragment, or an elided body.',
         '2. flag_cloud_incompatibility: the diff documents behaviour Zilliz Cloud does not support. Omit target_file and proposed_content.',
         `evidence must be a nonempty array. evidence.source must be exactly one of: ${EVIDENCE_SOURCES.join(', ')}. Every item needs at least one sdk-source entry.`,
         'evidence.ref rules:',
@@ -290,16 +293,49 @@ function buildUserPromptPrefix({ group, watcher, from, to, truncated, droppedFil
 }
 
 function formatPageBlock(entry, nonce) {
-    const parts = [`### ${safePathHeading(entry.page)} (content file: ${safePathHeading(entry.targetFile)})`]
-    if (entry.registered) parts.push('This page is registered in manual.yaml cloud_pages.')
-    else parts.push('This page is not registered in manual.yaml cloud_pages yet: it exists only because this watcher sets allow_new_pages. There is no current body and no current heading list, so write the complete page from scratch with target_file exactly as named above.')
+    const target = entry.newPage ? 'to be proposed' : entry.targetFile
+    const parts = [`### ${safePathHeading(entry.page)} (content file: ${safePathHeading(target)})`]
+    if (entry.registered) {
+        parts.push(`This page is registered in manual.yaml cloud_pages; its content file is ${safePathHeading(entry.targetFile)}.`)
+    } else {
+        parts.push([
+            'This page is not registered in manual.yaml cloud_pages yet.',
+            'A human will register it before anything merges, using the target_file you propose as the published content filename, so choose a short, descriptive, lowercase bare filename (hyphens, `.md`) that names the page rather than echoing the logical path.',
+            'There is no current body and no current heading list: write the complete page from scratch.',
+            'If the page turns out to duplicate an existing page, say so in the summary instead of drafting it.',
+        ].join(' '))
+    }
     if (!entry.newPage && entry.anchors.length > 0) {
         parts.push(`Lowercased heading slugs this page already has (usable as #fragment self-links): ${entry.anchors.join(', ')}`)
     }
-    parts.push(`Current body of content/${safePathHeading(entry.targetFile)}:`,
+    parts.push(`Current body of content/${safePathHeading(target)}:`,
         wrapUntrustedBlock(entry.newPage ? '(this page does not exist yet)' : entry.body, nonce))
     if (entry.bodyTruncated) parts.push('(that body was truncated to the prompt budget)')
     return parts.join('\n')
+}
+
+/**
+ * The "new pages" appendix for the PR body.
+ *
+ * `renderCloudProposalsMarkdown` is the shared contract for shared-page items and renders a new
+ * cloud page exactly like an existing one. Rather than change it, the lane appends its own
+ * section: a page that still needs a `manual.yaml` entry must be impossible to miss, and it must
+ * be impossible to adopt by accident.
+ *
+ * Only actionable drafts are listed — registration instructions only make sense for a draft the
+ * build already proved; a quarantined new page is visible in the rendered document with its
+ * failure.
+ */
+function renderNewPagesSection(document, group) {
+    const newPages = [...document.items]
+        .filter(item => item.new_page === true && item.validation?.passed === true)
+        .sort((left, right) => (left.page < right.page ? -1 : left.page > right.page ? 1 : left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
+    if (newPages.length === 0) return ''
+    const lines = ['', `## New pages needing manual registration (${newPages.length})`, '']
+    for (const item of newPages) {
+        lines.push(`- \`${item.target_file}\` for page \`${item.page}\` (proposal \`${item.id}\`) — register in \`${group}/manual.yaml\` under \`cloud_pages\` and confirm the published slug before merging.`)
+    }
+    return `${lines.join('\n')}\n`
 }
 
 // Deterministic packing under the byte budget: a page that cannot fit even alone is dropped
@@ -618,7 +654,7 @@ function prepareSandbox({ groupDir, groupName, sandboxRoot, outputDir }) {
  * Write the sandbox `manual.yaml` for one gate build: the group's own `cloud_pages` plus the
  * new pages that this build actually staged.
  *
- * Registration is per build, not once per run: a quarantined `allow_new_pages` page has its
+ * Registration is per build, not once per run: a quarantined new page has its
  * content file removed by `stageDrafts`, and a `cloud_pages` entry left behind would make every
  * later build fail with `TRANSFORM_CONTENT_NOT_FOUND` — a failure this gate would have invented
  * and could not attribute to any draft. With no additions the original bytes are restored
@@ -852,6 +888,10 @@ async function proposeCloudPages({
         fail(`group directory ${groupDir} is named ${groupName}; the shared-docs build accepts only ${SHARED_DOC_GROUPS.join(', ')}`)
     }
     const groupRelative = path.relative(path.resolve(repositoryRoot), groupDir).split(path.sep).join('/')
+    // Where a human registers a new page. An out-of-tree group (a sandbox, a test fixture) has no
+    // useful repository-relative path, so the human-facing text names the canonical location
+    // instead of leaking `../../..`.
+    const registrationDir = groupRelative.startsWith('..') ? `shared-docs/${groupName}` : groupRelative
 
     // Two different repositories feed this stage and they are not interchangeable:
     //   - the SDK source checkout holds the watched `src/**` files, the commit
@@ -889,8 +929,11 @@ async function proposeCloudPages({
 
     const manualText = readText(path.join(groupDir, 'manual.yaml'))
     const manual = parseGroupManual(manualText, groupDir, [groupName])
-    const pageErrors = validateCloudSourcePages(config, manual, { file: `${groupRelative}/cloud-source.yaml` }, configText)
-    if (pageErrors.length > 0) fail(errorsToMessage(pageErrors))
+    // No watcher-vs-manual cross-check any more: naming an unregistered page in
+    // `cloud-source.yaml` now *means* "propose this page for registration". The single source of
+    // truth for "is this page published?" is `cloudPageFiles.has(page)`, derived below; it feeds
+    // `new_page: true` and the human-visible `new_pages` section, which also surfaces a typo'd
+    // logical path as a new page instead of swallowing it.
 
     const lockText = readText(lockFile, { optional: true })
     const parsedLock = parseCloudSourceLock(lockText, { file: `${groupRelative}/cloud-source.lock.yaml` })
@@ -960,8 +1003,9 @@ async function proposeCloudPages({
         pageOutcomes.set(page, {
             page,
             watcher: watcher.name,
+            // Derived locally: this is the single source of truth for "is the page published?".
             registered,
-            allow_new_pages: watcher.allow_new_pages === true,
+            new_page: !registered,
             content_file: cloudPageFiles.get(page),
             source_changes: (diffByWatcher.get(watcher.name)?.changed ?? []).map(change => change.path),
             draft: false,
@@ -1012,7 +1056,6 @@ async function proposeCloudPages({
                 repository: watcher.repository,
                 track: watcher.track,
                 cloud_pages: [...watcher.cloud_pages],
-                allow_new_pages: watcher.allow_new_pages === true,
             })),
         },
         diff: {
@@ -1034,6 +1077,7 @@ async function proposeCloudPages({
         gate: { status: 'skipped', builds: [], sandbox: 'temporary', max_builds: maxGateBuilds },
         degraded: false,
         pages: [],
+        new_pages: [],
         batches: [],
         rejected: [],
         summary: {},
@@ -1046,8 +1090,14 @@ async function proposeCloudPages({
         const markdownPath = path.join(resolvedOut, 'cloud-pages-proposals.md')
         document.items = [...document.items]
         fs.writeFileSync(jsonPath, `${JSON.stringify(document, null, 2)}\n`)
-        fs.writeFileSync(markdownPath, renderCloudProposalsMarkdown(document))
+        fs.writeFileSync(markdownPath,
+            `${renderCloudProposalsMarkdown(document)}${renderNewPagesSection(document, registrationDir)}`)
         report.pages = [...pageOutcomes.values()].sort((left, right) => (left.page < right.page ? -1 : left.page > right.page ? 1 : 0))
+        // Mirrors the Markdown appendix so a consumer never has to parse Markdown.
+        report.new_pages = [...document.items]
+            .filter(item => item.new_page === true && item.validation?.passed === true)
+            .sort((left, right) => (left.page < right.page ? -1 : left.page > right.page ? 1 : left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
+            .map(item => ({ page: item.page, content_file: item.target_file, id: item.id }))
         report.summary = {
             watchers: config.watchers.length,
             changed_watchers: diff.watchers.filter(watcher => watcher.changed.length > 0).length,
@@ -1061,6 +1111,7 @@ async function proposeCloudPages({
             quarantined: report.pages.filter(page => page.gate.status === 'quarantined').length,
             validated: report.pages.filter(page => page.gate.status === 'validated').length,
             gate_builds: report.gate.builds.length,
+            new_pages: report.new_pages.length,
             degraded: document.degraded,
         }
         const resolvedReport = path.resolve(reportOutPath ?? path.join(resolvedOut, 'cloud-pages-propose-report.json'))
@@ -1093,13 +1144,13 @@ async function proposeCloudPages({
             const contentFile = cloudPageFiles.get(page) ?? null
             const body = contentFile === null ? '' : (cloudPageText.get(page) ?? '')
             if (contentFile === null) {
-                // An unregistered page has no declared content filename anywhere. D4 lets a
-                // watcher opt into drafting one, and the only deterministic, collision-checked
-                // name is the page id the build derives for it; the gate registers exactly this
-                // name in the throwaway sandbox manual so the real build can prove the draft.
+                // An unregistered page has no declared content filename anywhere, so the model
+                // proposes one; `acceptItem` requires a safe bare `.md` name that no content file
+                // in the group already uses, and the gate registers exactly that name in the
+                // throwaway sandbox manual so the real build can prove the draft.
                 entries.push({
                     page,
-                    targetFile: `${derivePageId(page)}.md`,
+                    targetFile: null,
                     registered: false,
                     newPage: true,
                     body: '',
@@ -1152,11 +1203,7 @@ async function proposeCloudPages({
             outcome.rejected_reason = `page exceeded --max-prompt-bytes together with its source diff`
             report.rejected.push({ page: entry.page, reason: outcome.rejected_reason })
         }
-        for (const batch of packed.batches) {
-            // Carry the D4 opt-in from the author-owned config onto the diff watcher, which is
-            // what travels with the request.
-            requests.push({ watcher: { ...watcher, allow_new_pages: watched.allow_new_pages === true }, entries: batch })
-        }
+        for (const batch of packed.batches) requests.push({ watcher, entries: batch })
         if (packed.batches.length === 0) {
             report.budget.dropped_batches.push({ watcher: watcher.name, reason: 'the source diff alone exceeded --max-prompt-bytes' })
         }
@@ -1503,6 +1550,8 @@ function acceptItem(raw, {
     // contract runs, and the real outcome replaces it.
     const candidate = { ...raw }
     delete candidate.validation
+    // `new_page` is a fact about the manual, not a claim the model gets to make.
+    delete candidate.new_page
     if (typeof candidate.id !== 'string' || candidate.id.trim() === '') {
         return { rejected: 'id must be a nonempty string', contract: { passed: false, errors: ['id must be a nonempty string'] } }
     }
@@ -1519,15 +1568,11 @@ function acceptItem(raw, {
     if (!batchPages.has(candidate.page) || !entry) {
         return { rejected: `page ${JSON.stringify(candidate.page)} was not in this batch`, contract: { passed: false, errors: ['page was not in this batch'] } }
     }
-    // D4: an unregistered page is only reachable when the watcher opts in.
-    if (!entry.registered && request.watcher.allow_new_pages !== true) {
-        return {
-            rejected: `page ${candidate.page} is not registered in manual.yaml cloud_pages and watcher ${request.watcher.name} does not set allow_new_pages`,
-            contract: { passed: false, errors: ['page is not registered'] },
-        }
-    }
+    // Whether the page is registered never gates a proposal: an unregistered page is drafted and
+    // marked `new_page`, and a human registers it before merge. `registered` only decides where
+    // the content filename comes from (the manual, or the model's proposal).
     if (candidate.kind === DRAFT_KIND) {
-        if (candidate.target_file !== entry.targetFile) {
+        if (entry.registered && candidate.target_file !== entry.targetFile) {
             return {
                 rejected: `target_file must be the page's content file ${entry.targetFile}; got ${JSON.stringify(candidate.target_file)}`,
                 contract: { passed: false, errors: ['target_file does not match the page content file'] },
@@ -1575,7 +1620,11 @@ function acceptItem(raw, {
     })
     if (evidenceFailure) return { rejected: `evidence: ${evidenceFailure}`, contract: { passed: false, errors: [evidenceFailure] } }
 
-    return { item: { ...candidate }, contract, rejected: undefined }
+    return {
+        item: entry.registered ? { ...candidate } : { ...candidate, new_page: true },
+        contract,
+        rejected: undefined,
+    }
 }
 
 /**
@@ -1660,6 +1709,7 @@ module.exports = {
     cloudPagesSystemPrompt,
     buildUserPromptPrefix,
     formatPageBlock,
+    renderNewPagesSection,
     packPageBatches,
     sliceToByteBudget,
     derivePageId,

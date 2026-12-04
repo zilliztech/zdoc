@@ -5,7 +5,8 @@
 // `shared-docs build`. Covers the language-agnostic path (two synthetic SDKs with completely
 // different shapes), the one-repository and two-repository checkout topologies (including the
 // swapped pair), the no-op and truncated-diff paths, every `CLOUD_SOURCE_*` wiring stop,
-// prompt-injection neutralization, the fabricated-link proof, decision D4 (allow_new_pages),
+// prompt-injection neutralization, the fabricated-link proof, unconditional new-page drafts
+// with their manual-registration appendix,
 // per-page quarantine when one draft breaks the build, every degrade-safe exit (missing key,
 // HTTP 500, nonce echo), and the CLI contract. The model is always a stub; the build gate is
 // the real subprocess.
@@ -13,7 +14,7 @@
 const test = require('node:test')
 const assert = require('node:assert')
 const { execFileSync, spawnSync } = require('node:child_process')
-const { mkdtemp, mkdir, readFile, rm, writeFile } = require('node:fs/promises')
+const { mkdtemp, mkdir, readFile, readdir, rm, writeFile } = require('node:fs/promises')
 const { existsSync } = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
@@ -144,7 +145,6 @@ async function writeFixture(root, {
         { logical: shape.otherPage, file: `other-${shape.file}`, body: shape.otherBody },
     ],
     watcherPages = [shape.page, shape.otherPage],
-    allowNewPages = false,
     globs = null,
     extraWatchers = [],
     sourceBefore = shape.sourceBefore,
@@ -229,7 +229,7 @@ async function writeFixture(root, {
     // One watcher by default so a fixture has one changed-file set; extra watchers let a page be
     // declared twice and each watcher own its own globs.
     const watcherBlocks = [
-        { name: 'volume-manager', globs: globs ?? [shape.sourcePath], pages: watcherPages, allowNewPages },
+        { name: 'volume-manager', globs: globs ?? [shape.sourcePath], pages: watcherPages },
         ...extraWatchers,
     ].map(watcher => [
         `  - name: ${watcher.name}`,
@@ -239,7 +239,6 @@ async function writeFixture(root, {
         ...watcher.globs.map(glob => `      - '${glob}'`),
         '    cloud_pages:',
         ...watcher.pages.map(page => `      - ${page}`),
-        ...(watcher.allowNewPages ? ['    allow_new_pages: true'] : []),
     ])
     await writeFile(path.join(groupDir, 'cloud-source.yaml'), [
         'schema_version: 1',
@@ -495,7 +494,6 @@ test('quarantining a new page does not poison the rebuild of the pages that ship
         const fixture = await writeFixture(root, {
             cloudPages: [{ logical: TS.page, file: TS.file, body: TS.body }],
             watcherPages: [TS.page, newPage],
-            allowNewPages: true,
         })
         process.env[API_KEY_ENV] = 'k'
         // The new page leaks a product-connection value, so the build rejects it; the registered
@@ -799,71 +797,144 @@ const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
     } finally { await cleanup() }
 })
 
-test('enforces decision D4: an unregistered cloud page is rejected unless the watcher opts in', SLOW, async() => {
-    const { root, cleanup } = await temp('cloud-pages-d4-')
+/**
+ * Hash every file under a directory (relative path → sha256) so a test can prove a run touched
+ * nothing, byte for byte, without assuming which files exist.
+ */
+async function hashTree(directory) {
+    const crypto = require('node:crypto')
+    const result = {}
+    const walk = async relative => {
+        const entries = await readdir(path.join(directory, relative), { withFileTypes: true })
+        for (const entry of entries.sort((left, right) => (left.name < right.name ? -1 : 1))) {
+            const childRelative = relative ? path.join(relative, entry.name) : entry.name
+            if (entry.isDirectory()) await walk(childRelative)
+            else result[childRelative.split(path.sep).join('/')] = crypto.createHash('sha256')
+                .update(await readFile(path.join(directory, childRelative))).digest('hex')
+        }
+    }
+    await walk('')
+    return result
+}
+
+test('drafts and build-proves an unregistered page, marked for manual registration', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-newpage-')
     try {
         const newPage = 'Volume/VolumeDraft.md'
-        const registered = [{ logical: TS.page, file: TS.file, body: TS.body }]
-        // Config-level default: declaring an unregistered page without `allow_new_pages` is a
-        // configuration error, not a silently ignored watcher.
-        const strict = await writeFixture(root, { cloudPages: registered, watcherPages: [TS.page, newPage] })
-        await assert.rejects(run(strict, { fetchImpl: () => { throw new Error('must not be called') } }),
-            /CLOUD_SOURCE_PAGE_UNREGISTERED/)
-
-        // Proposal-level default: even with the page in front of the model, a proposal for a
-        // page manual.yaml does not publish is rejected by the D4 guard.
-        const proposalForNewPage = {
+        const fixture = await writeFixture(root, {
+            cloudPages: [{ logical: TS.page, file: TS.file, body: TS.body }],
+            watcherPages: [TS.page, newPage],
+        })
+        process.env[API_KEY_ENV] = 'k'
+        const manualBefore = await readFile(path.join(fixture.groupDir, 'manual.yaml'), 'utf8')
+        const contentBefore = await hashTree(path.join(fixture.groupDir, 'content'))
+        // No opt-in exists any more: naming an unregistered page in `cloud_pages` is enough, and
+        // the model proposes the content filename a human will register.
+        const newPageItem = {
             id: 'cp-new',
             kind: 'update_transform_fragment',
             page: newPage,
-            // An unregistered page has no declared filename anywhere; the agent derives it from
-            // the page id the build itself derives, and the sandbox registers exactly that.
-            target_file: 'Volume-VolumeDraft.md',
+            target_file: 'volume-draft.md',
             confidence: 'medium',
             evidence: [{ source: 'sdk-source', ref: `${TS.sourcePath}:VolumeManagerConfig:1-4` }],
-            summary: 'A new page is being designed.',
+            summary: 'A cloud page the manual does not publish yet.',
             proposed_content: '# VolumeDraft\n\nA draft cloud page.\n',
         }
-        const verdict = acceptItem(proposalForNewPage, {
-            request: { watcher: [...(await readWatcher(strict))][0] },
-            batchPages: new Set([newPage]),
-            entryByPage: new Map([[newPage, { page: newPage, targetFile: 'Volume-VolumeDraft.md', registered: false, anchors: [] }]]),
-            contentNames: new Set([TS.file]),
-            openApiRefs: [],
-            openApiSummary: [],
-            changedPaths: new Set([TS.sourcePath]),
-            symbolText: () => TS.sourceAfter,
-            seenIds: new Set(),
-            draftOwner: new Map(),
-        })
-        assert.match(verdict.rejected, /not registered in manual\.yaml cloud_pages and watcher volume-manager does not set allow_new_pages/)
+        const result = await run(fixture, { fetchImpl: gateway(JSON.stringify({ items: [newPageItem] })) })
 
-        // With the opt-in, the page is drafted, registered in a throwaway sandbox, and the
-        // real build proves it — the real manual.yaml is never edited.
-        const permissive = await writeFixture(root, {
-            cloudPages: registered,
-            watcherPages: [newPage],
-            allowNewPages: true,
-        })
-        process.env[API_KEY_ENV] = 'k'
-        const manualBefore = await readFile(path.join(permissive.groupDir, 'manual.yaml'), 'utf8')
-        const result = await run(permissive, {
-            fetchImpl: gateway(JSON.stringify({ items: [proposalForNewPage] })),
-        })
+        // It is a normal proposal: build-proven, actionable, and flagged.
         assert.equal(result.report.summary.actionable, 1, JSON.stringify({ summary: result.report.summary, rejected: result.report.rejected }))
         assert.equal(result.report.gate.status, 'passed')
-        assert.equal(result.report.pages[0].registered, false)
-        assert.equal(await readFile(path.join(permissive.groupDir, 'manual.yaml'), 'utf8'), manualBefore)
-        assert.equal(existsSync(path.join(permissive.groupDir, 'content', 'Volume-VolumeDraft.md')), false)
-        assert.equal(existsSync(path.join(permissive.outDir, 'cloud-pages-proposals.json')), true)
+        const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.json'), 'utf8'))
+        assert.equal(document.items.length, 1)
+        assert.equal(document.items[0].new_page, true)
+        assert.equal(document.items[0].validation.passed, true)
+        const outcome = result.report.pages.find(page => page.page === newPage)
+        assert.equal(outcome.registered, false)
+        assert.equal(outcome.new_page, true)
+        assert.equal(outcome.gate.status, 'validated')
+        assert.equal(result.report.summary.new_pages, 1)
+        assert.deepEqual(result.report.new_pages, [{ page: newPage, content_file: 'volume-draft.md', id: 'cp-new' }])
+
+        // The human-facing artifact makes it impossible to miss, after the shared renderer's own
+        // output rather than by changing that contract.
+        const markdown = await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.md'), 'utf8')
+        assert.match(markdown, /^## New pages needing manual registration \(1\)$/m)
+        assert.match(markdown, /- `volume-draft\.md` for page `Volume\/VolumeDraft\.md` \(proposal `cp-new`\) — register in `shared-docs\/node\/manual\.yaml` under `cloud_pages`/)
+        assert.ok(markdown.indexOf('## Cloud-Content Proposals') < markdown.indexOf('## New pages needing manual registration'))
+
+        // Adoption stays closed: the real manual and every real content file are untouched.
+        assert.equal(await readFile(path.join(fixture.groupDir, 'manual.yaml'), 'utf8'), manualBefore)
+        assert.deepEqual(await hashTree(path.join(fixture.groupDir, 'content')), contentBefore)
+        assert.equal(existsSync(path.join(fixture.groupDir, 'content', 'volume-draft.md')), false)
     } finally { await cleanup() }
 })
 
-async function readWatcher(fixture) {
-    const source = await readFile(path.join(fixture.groupDir, 'cloud-source.yaml'), 'utf8')
-    const yaml = require('js-yaml')
-    return yaml.load(source).watchers
-}
+test('rejects a proposed new-page filename that collides with an existing content file', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-newpage-collision-')
+    try {
+        const newPage = 'Volume/VolumeDraft.md'
+        const fixture = await writeFixture(root, {
+            cloudPages: [{ logical: TS.page, file: TS.file, body: TS.body }],
+            watcherPages: [newPage],
+        })
+        process.env[API_KEY_ENV] = 'k'
+        const contentBefore = await hashTree(path.join(fixture.groupDir, 'content'))
+        const result = await run(fixture, {
+            fetchImpl: gateway(JSON.stringify({
+                items: [{
+                    id: 'cp-collide',
+                    kind: 'update_transform_fragment',
+                    page: newPage,
+                    // Already the registered page's content file.
+                    target_file: TS.file,
+                    confidence: 'medium',
+                    evidence: [{ source: 'sdk-source', ref: `${TS.sourcePath}:VolumeManagerConfig:1-4` }],
+                    summary: 'Tries to reuse a content filename.',
+                    proposed_content: '# VolumeDraft\n\nA draft cloud page.\n',
+                }],
+            })),
+        })
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        assert.match(report.rejected.map(entry => entry.reason).join('\n'), /is already used by another content file/)
+        assert.equal(report.summary.actionable, 0)
+        assert.deepEqual(report.new_pages, [])
+        assert.deepEqual(await hashTree(path.join(fixture.groupDir, 'content')), contentBefore)
+    } finally { await cleanup() }
+})
+
+test('rejects an unsafe proposed new-page filename', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-newpage-unsafe-')
+    try {
+        const newPage = 'Volume/VolumeDraft.md'
+        const fixture = await writeFixture(root, {
+            cloudPages: [{ logical: TS.page, file: TS.file, body: TS.body }],
+            watcherPages: [newPage],
+        })
+        process.env[API_KEY_ENV] = 'k'
+        const unsafe = ['a/b.md', '..md', '../escape.md', '']
+        const result = await run(fixture, {
+            fetchImpl: gateway(JSON.stringify({
+                items: unsafe.map((target, index) => ({
+                    id: `cp-unsafe-${index}`,
+                    kind: 'update_transform_fragment',
+                    page: newPage,
+                    target_file: target,
+                    confidence: 'low',
+                    evidence: [{ source: 'sdk-source', ref: `${TS.sourcePath}:VolumeManagerConfig:1-4` }],
+                    summary: `Unsafe filename ${JSON.stringify(target)}.`,
+                    proposed_content: '# VolumeDraft\n\nA draft cloud page.\n',
+                })),
+            })),
+        })
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        assert.equal(report.rejected.length, unsafe.length, JSON.stringify(report.rejected))
+        const reasons = report.rejected.map(entry => entry.reason).join('\n')
+        assert.match(reasons, /must be a bare \.md filename under content\//)
+        assert.equal(report.summary.actionable, 0)
+        assert.equal(existsSync(path.join(fixture.groupDir, 'content', 'a')), false)
+    } finally { await cleanup() }
+})
 
 test('quarantines one failing draft and still ships the page that builds', SLOW, async() => {
     const { root, cleanup } = await temp('cloud-pages-quarantine-')
