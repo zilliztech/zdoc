@@ -16,7 +16,7 @@ const { existsSync, readFileSync } = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 
-const { stageCloudPatches, resolveContentTarget, buildDiagnostic } = require('./shared-docs-manual-stage-cloud-patches')
+const { stageCloudPatches, resolveContentTarget, buildDiagnostic, loadGroupTruth } = require('./shared-docs-manual-stage-cloud-patches')
 
 const SOURCE_DIR = 'API_Reference/milvus-sdk-node/v3.0.x'
 const PAGE = 'Collections/createCollection.md'
@@ -313,6 +313,47 @@ test('a combined failure that every candidate survives alone rolls back the whol
         assert.equal(await readFile(path.join(fixture.group, 'content', FRAGMENT_A), 'utf8'), GOOD_A)
         assert.equal(await readFile(path.join(fixture.group, 'content', FRAGMENT_B), 'utf8'), GOOD_B)
         assert.equal(git(root, ['status', '--porcelain']), '')
+    } finally { await cleanup() }
+})
+
+test('a spent gate budget rolls the candidate back without starting a build', { timeout: 60_000 }, async () => {
+    // The lane job is capped at 30 minutes while the attempt cap alone allows 100 minutes of
+    // builds, so the gate must stop on its own clock instead of being killed mid-job.
+    const { root, cleanup } = await temp('stage-cloud-budget-')
+    try {
+        const fixture = await writeFixture(root)
+        await writeProposals(fixture, [proposal()])
+        const calls = []
+        const result = await run(fixture, { buildRunner: acceptingBuild(calls), deadlineMs: Date.now() - 1 })
+        assert.deepEqual(calls, [], 'no build may start once the budget is spent')
+        assert.equal(result.report.builds, 0)
+        assert.equal(result.report.counts.accepted, 0)
+        assert.equal(result.report.counts.rolledBack, 1)
+        assert.match(result.report.rolledBack[0].reason, /wall-clock budget was exhausted/)
+        assert.equal(git(root, ['status', '--porcelain']), '')
+    } finally { await cleanup() }
+})
+
+test('a document head_pin the group lock does not name cannot widen the page set', { timeout: 60_000 }, async () => {
+    // The proposal document is untrusted input. Only a pin the group's own lock.yaml already
+    // names may add upstream pages to the set the contract validates against. The forged pin
+    // has to name a commit that really exists, otherwise no expansion is possible anyway and
+    // the cross-check would be untested.
+    const { root, cleanup } = await temp('stage-cloud-pin-')
+    try {
+        const fixture = await writeFixture(root)
+        await mkdir(path.join(fixture.repo, SOURCE_DIR, 'Extra'), { recursive: true })
+        await writeFile(path.join(fixture.repo, SOURCE_DIR, 'Extra/Extra.md'), '# Extra\n\nNot in the manual.\n')
+        git(fixture.repo, ['add', '.'])
+        git(fixture.repo, ['-c', 'commit.gpgsign=false', 'commit', '--quiet', '-m', 'unlocked page'])
+        const unlockedPin = git(fixture.repo, ['rev-parse', 'HEAD'])
+        assert.notEqual(unlockedPin, fixture.pin)
+
+        const trusted = loadGroupTruth({ groupDir: fixture.group, groupName: 'node', repoPath: fixture.repo, headPin: fixture.pin })
+        assert.equal(trusted.pages.has(OTHER_PAGE), true, 'the lock pin exposes the pinned upstream pages')
+        const forged = loadGroupTruth({ groupDir: fixture.group, groupName: 'node', repoPath: fixture.repo, headPin: unlockedPin })
+        assert.equal(forged.pages.has('Extra/Extra.md'), false, 'a reachable but unlocked head_pin must not add pages')
+        assert.equal(forged.pages.has(OTHER_PAGE), false, 'and it must not fall back to the unlocked tree')
     } finally { await cleanup() }
 })
 

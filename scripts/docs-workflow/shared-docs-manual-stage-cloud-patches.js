@@ -35,6 +35,7 @@ const {
     validateCloudProposalItem,
 } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-proposals.ts'))
 const { parseProductNames, checkProductNames } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'product-names', 'index.ts'))
+const { parseLock } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'lock.ts'))
 
 // One candidate per declared fragment is expected in practice; the cap only bounds a
 // pathological proposal document so a runaway draft cannot schedule unbounded builds.
@@ -44,6 +45,12 @@ const MAX_CANDIDATES = 8
 // instead of a stuck lane.
 const MAX_BUILD_ATTEMPTS = 2 + MAX_CANDIDATES
 const BUILD_TIMEOUT_MS = 10 * 60 * 1000
+// Wall-clock ceiling for the whole gate, not per build. The lane job is capped at 30 minutes
+// and the attempt cap alone permits 100 minutes of builds, so a hung or merely slow build
+// would kill the job before `Deliver the candidate as a PR` and the lane would repeat the
+// same timeout on the next tick. Twenty minutes leaves room for install, the upstream clone
+// and the two model stages inside the job.
+const GATE_BUDGET_MS = 20 * 60 * 1000
 const MAX_DIAGNOSTIC_CHARS = 2000
 
 function usage() {
@@ -107,7 +114,9 @@ function listUpstreamPages(repoPath, sourceDir, commit) {
 /**
  * Re-derive everything the gate needs from the group's own configuration. The proposal
  * document contributes only the drafts; pages, declared fragments, and the manual's
- * publish target all come from `manual.yaml` plus the pinned upstream tree.
+ * publish target all come from `manual.yaml` plus the pinned upstream tree. The document's
+ * `head_pin` is only consulted after it matches one of the group's own `lock.yaml` pins, so
+ * an untrusted document cannot widen the page set the contract validates against.
  */
 function loadGroupTruth({ groupDir, groupName, repoPath, headPin }) {
     const manualText = fs.readFileSync(path.join(groupDir, 'manual.yaml'), 'utf8')
@@ -117,8 +126,9 @@ function loadGroupTruth({ groupDir, groupName, repoPath, headPin }) {
         ...Object.keys(manual.metadata ?? {}).filter(page => page.endsWith('.md')),
         ...Object.keys(manual.cloud_pages ?? {}),
     ])
-    if (repoPath && typeof headPin === 'string' && /^[0-9a-f]{40}$/u.test(headPin)) {
-        const upstream = listUpstreamPages(repoPath, manual.source.dir, headPin)
+    const trustedPin = trustedHeadPin(groupDir, headPin)
+    if (repoPath && trustedPin) {
+        const upstream = listUpstreamPages(repoPath, manual.source.dir, trustedPin)
         if (upstream) for (const page of upstream) pages.add(page)
     }
     return {
@@ -127,6 +137,22 @@ function loadGroupTruth({ groupDir, groupName, repoPath, headPin }) {
         transformContentFiles: collectTransformContentFiles(manual),
         transformContentFilesByPage: collectTransformContentFilesByPage(manual),
     }
+}
+
+/** The document's `head_pin`, but only when the group's own lock already names that commit. */
+function trustedHeadPin(groupDir, headPin) {
+    if (typeof headPin !== 'string' || !/^[0-9a-f]{40}$/u.test(headPin)) return undefined
+    let text
+    try {
+        text = fs.readFileSync(path.join(groupDir, 'lock.yaml'), 'utf8')
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error
+        return undefined
+    }
+    const parsed = parseLock(text, { file: `${path.basename(groupDir)}/lock.yaml` })
+    if ('errors' in parsed) return undefined
+    const pins = new Set([parsed.lock.current, parsed.lock.next].filter(pin => typeof pin === 'string'))
+    return pins.has(headPin) ? headPin : undefined
 }
 
 /**
@@ -254,20 +280,28 @@ function runRealBuild({ sandboxGroup, repoPath, devPath, outDir, timeoutMs = BUI
  * every candidate passes alone but the union still fails, no subset is proven, so the whole
  * set rolls back instead of shipping an unvalidated combination.
  */
-function evaluateCandidates({ candidates, groupDir, groupName, workRoot, repoPath, devPath, buildRunner, attempts }) {
+function evaluateCandidates({ candidates, groupDir, groupName, workRoot, repoPath, devPath, buildRunner, attempts,
+    deadlineMs = Date.now() + GATE_BUDGET_MS }) {
     const accepted = []
     const rolledBack = []
     const rollback = (candidate, reason, diagnostic) => rolledBack.push({
         id: candidate.id, page: candidate.page, target_file: candidate.target_file, file: candidate.file, reason,
         ...(diagnostic ? { diagnostic } : {}),
     })
+    // The lane job is capped at 30 minutes, so the gate cannot be allowed to spend the
+    // attempt cap's full 100 minutes on builds: a hung build would kill the job before the
+    // candidate PR is delivered, and the lane would repeat the same timeout every run. Each
+    // build is clamped to whatever is left of the budget, and running out is a reported
+    // rollback rather than a killed job.
+    const budgetLeft = () => deadlineMs - Date.now()
     const buildOnce = subset => {
         const attempt = attempts.length + 1
         const sandboxRoot = path.join(workRoot, `build-${attempt}`)
         fs.mkdirSync(sandboxRoot, { recursive: true })
         const sandboxGroup = createSandbox(sandboxRoot, groupDir, groupName, subset)
         const outDir = path.join(sandboxRoot, 'out')
-        const result = buildRunner({ sandboxGroup, repoPath, devPath, outDir })
+        const result = buildRunner({ sandboxGroup, repoPath, devPath, outDir,
+            timeoutMs: Math.max(1, Math.min(BUILD_TIMEOUT_MS, budgetLeft())) })
         attempts.push({ build: attempt, candidates: subset.map(candidate => candidate.id), ok: result.ok, status: result.status })
         return result
     }
@@ -276,6 +310,10 @@ function evaluateCandidates({ candidates, groupDir, groupName, workRoot, repoPat
     if (active.length === 0) return { accepted, rolledBack, attempts }
     if (attempts.length >= MAX_BUILD_ATTEMPTS) {
         for (const candidate of active) rollback(candidate, 'build attempt cap reached before this candidate was validated')
+        return { accepted, rolledBack, attempts }
+    }
+    if (budgetLeft() <= 0) {
+        for (const candidate of active) rollback(candidate, 'the gate wall-clock budget was exhausted before this candidate was validated')
         return { accepted, rolledBack, attempts }
     }
     const combined = buildOnce(active)
@@ -287,6 +325,10 @@ function evaluateCandidates({ candidates, groupDir, groupName, workRoot, repoPat
     for (const candidate of active) {
         if (attempts.length >= MAX_BUILD_ATTEMPTS) {
             rollback(candidate, 'build attempt cap reached before this candidate was validated')
+            continue
+        }
+        if (budgetLeft() <= 0) {
+            rollback(candidate, 'the gate wall-clock budget was exhausted before this candidate was validated')
             continue
         }
         const solo = buildOnce([candidate])
@@ -305,6 +347,10 @@ function evaluateCandidates({ candidates, groupDir, groupName, workRoot, repoPat
     }
     if (attempts.length >= MAX_BUILD_ATTEMPTS) {
         for (const candidate of survivors) rollback(candidate, 'build attempt cap reached before the remaining set was rebuilt')
+        return { accepted, rolledBack, attempts }
+    }
+    if (budgetLeft() <= 0) {
+        for (const candidate of survivors) rollback(candidate, 'the gate wall-clock budget was exhausted before the remaining set was rebuilt')
         return { accepted, rolledBack, attempts }
     }
     const confirmation = buildOnce(survivors)
@@ -336,6 +382,9 @@ function applyToGroup({ groupDir, gitRoot, accepted }) {
             fs.renameSync(temp, target)
         }
     } catch (error) {
+        // A temp file survives when `renameSync` throws after `writeFileSync`, and the restore
+        // loop below only rewrites the recorded originals, so remove the staging temps too.
+        for (const target of originals.keys()) fs.rmSync(`${target}.staging-${process.pid}`, { force: true })
         for (const [target, original] of originals) {
             try {
                 if (original === null) fs.rmSync(target, { force: true })
@@ -421,6 +470,7 @@ async function stageCloudPatches({
     stage = false,
     workRoot = undefined,
     buildRunner = runRealBuild,
+    deadlineMs = Date.now() + GATE_BUDGET_MS,
 } = {}) {
     if (!proposalsPath || !sharedDocsPath || !repoPath || !devPath || !outDir) fail(usage())
     const resolvedGroupDir = path.resolve(process.cwd(), sharedDocsPath)
@@ -465,7 +515,7 @@ async function stageCloudPatches({
         }
         const evaluated = evaluateCandidates({
             candidates: preflighted, groupDir: resolvedGroupDir, groupName, workRoot: sandboxRoot,
-            repoPath: path.resolve(repoPath), devPath, buildRunner, attempts,
+            repoPath: path.resolve(repoPath), devPath, buildRunner, attempts, deadlineMs,
         })
         accepted.push(...evaluated.accepted)
         rolledBack.push(...evaluated.rolledBack)
