@@ -752,8 +752,8 @@ it('handles a quoted path end to end', async () => {
 
 it('emits each file section once when a file is replaced by a directory', async () => {
   // A `:(literal)` pathspec matches the directory a deleted path now names, so that change's
-  // patch carries the directory's children — which are also their own changes. The children
-  // must not appear twice, or the downstream agent reads a duplicated edit.
+  // patch carries the directory's children. The children are their own changes and must not
+  // appear twice, or the downstream agent reads a duplicated edit.
   const fixture = await temp('cloud-source-typechange-')
   await write(fixture.upstream, 'src/thing.ts', 'export const thing = 1\n')
   await write(fixture.upstream, 'src/other.ts', 'export const other = 1\n')
@@ -772,6 +772,101 @@ it('emits each file section once when a file is replaced by a directory', async 
   expect([...text.matchAll(/^diff --git a\/src\/thing\.ts\/inner\.ts /gm)]).toHaveLength(1)
   expect([...text.matchAll(/^\+export const other = 2$/gm)]).toHaveLength(1)
   expect(diff.watchers[0].droppedFiles).toEqual([])
+})
+
+it('never diffs a file outside the watch scope through a directory prefix', async () => {
+  // `:(literal)src/util.ts` also matches the directory `src/util.ts/`, so without pruning the
+  // patch would carry a sibling the glob never selected — an unexplained section that also
+  // spends the byte budget.
+  const fixture = await temp('cloud-source-scope-')
+  await write(fixture.upstream, 'src/util.ts', 'export const util = 1\n')
+  const pin = await commit(fixture.upstream, 'Pinned source')
+  await git(fixture.upstream, 'rm', '--quiet', 'src/util.ts')
+  await write(fixture.upstream, 'src/util.ts/data.json', '{"SECRET":"outside the watch scope"}\n')
+  await commit(fixture.upstream, 'File became a directory')
+
+  const diff = await extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin), upstream: fixture.upstream,
+    repositoryRoot: fixture.repositoryRoot })
+  const watcher = diff.watchers[0]
+  // The .ts glob selects only the deleted file; the .json sibling is not a change at all.
+  expect(watcher.changed).toEqual([{ path: 'src/util.ts', status: 'deleted' }])
+  expect(watcher.diffText).toContain('-export const util = 1')
+  expect(watcher.diffText).not.toContain('SECRET')
+  expect(watcher.diffText).not.toContain('data.json')
+})
+
+it('reports a rename whose hunks straddle the budget', async () => {
+  // A rename is one record whose patch carries several hunks. When the budget admits some
+  // hunks and not the rest, the change is `partial` — in both `droppedFiles` and
+  // `partialFiles`. Before review the old code pushed every non-full change into both lists,
+  // which hid the distinction; after descendant pruning, "some hunks" and "no hunks" are the
+  // only two outcomes, so the pair must always agree.
+  const fixture = await temp('cloud-source-rename-budget-')
+  const filler = Array.from({ length: 40 }, (_, index) => `export const filler${index} = ${index}`).join('\n')
+  await write(fixture.upstream, 'src/original.ts', `export const head = 'before'\n${filler}\nexport const tail = 'before'\n`)
+  const pin = await commit(fixture.upstream, 'Pinned source')
+  await git(fixture.upstream, 'mv', 'src/original.ts', 'src/renamed.ts')
+  await write(fixture.upstream, 'src/renamed.ts', `export const head = 'after'\n${filler}\nexport const tail = 'after'\n`)
+  await commit(fixture.upstream, 'Renamed with two edits')
+
+  const full = await extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin), upstream: fixture.upstream,
+    repositoryRoot: fixture.repositoryRoot, maxDiffBytes: 10 * 1024 * 1024 })
+  expect(full.watchers[0].changed).toHaveLength(1)
+  expect(full.watchers[0].changed[0].status).toBe('renamed')
+  expect(full.watchers[0].droppedFiles).toEqual([])
+  const fullSize = Buffer.byteLength(full.watchers[0].diffText, 'utf8')
+  expect([...full.watchers[0].diffText.matchAll(/^@@ /gm)]).toHaveLength(2)
+
+  let sawPartial = false
+  let sawWholeDrop = false
+  for (let budget = 100; budget <= fullSize + 100; budget += 25) {
+    const diff = await extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin), upstream: fixture.upstream,
+      repositoryRoot: fixture.repositoryRoot, maxDiffBytes: budget })
+    const watcher = diff.watchers[0]
+    const bytes = Buffer.byteLength(watcher.diffText, 'utf8')
+    expect(bytes, `budget ${budget}`).toBeLessThanOrEqual(budget)
+    // A change is named in droppedFiles exactly when its text is incomplete or absent.
+    expect(watcher.droppedFiles.length > 0, `budget ${budget}`).toBe(bytes < fullSize)
+    // partialFiles is the strict subset that still shows at least one hunk.
+    expect(watcher.partialFiles.length > 0, `budget ${budget}`).toBe(bytes > 0 && bytes < fullSize)
+    if (bytes > 0 && bytes < fullSize) sawPartial = true
+    if (bytes === 0) sawWholeDrop = true
+  }
+  // Both outcomes are reachable, so the pair is a real signal rather than dead state.
+  expect(sawPartial).toBe(true)
+  expect(sawWholeDrop).toBe(true)
+})
+
+it('names every changed record in diffText or droppedFiles, at every budget', async () => {
+  // The contract CA-WP5 relies on: a change with no diff text must be named. A directory
+  // replacement makes one change's patch carry two sections, which is where this can break.
+  const fixture = await temp('cloud-source-invariant-')
+  const alpha = Array.from({ length: 40 }, (_, index) => `export const alpha${index} = ${index}`).join('\n')
+  const omega = Array.from({ length: 40 }, (_, index) => `export const omega${index} = ${index}`).join('\n')
+  await write(fixture.upstream, 'src/other.ts', 'export const other = 1\n')
+  await write(fixture.upstream, 'src/thing.ts', `${alpha}\n`)
+  const pin = await commit(fixture.upstream, 'Pinned source')
+  await git(fixture.upstream, 'rm', '--quiet', 'src/thing.ts')
+  await write(fixture.upstream, 'src/thing.ts/inner.ts', `${omega}\n`)
+  await write(fixture.upstream, 'src/other.ts', 'export const other = 2\n')
+  await commit(fixture.upstream, 'File became a directory')
+
+  // Distinct content on both sides keeps Git from reporting this as a rename.
+  const full = await extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin), upstream: fixture.upstream,
+    repositoryRoot: fixture.repositoryRoot, maxDiffBytes: 10 * 1024 * 1024 })
+  expect(full.watchers[0].changed.map(change => `${change.status}:${change.path}`)).toEqual(
+    ['modified:src/other.ts', 'deleted:src/thing.ts', 'added:src/thing.ts/inner.ts'])
+
+  for (let budget = 200; budget <= 6000; budget += 100) {
+    const diff = await extractCloudSourceDiff({ config: nodeConfig, lock: lockFor('node', pin), upstream: fixture.upstream,
+      repositoryRoot: fixture.repositoryRoot, maxDiffBytes: budget })
+    const watcher = diff.watchers[0]
+    const headers = (watcher.diffText.match(/^diff --git .*/gm) ?? []).join('\n')
+    for (const change of watcher.changed) {
+      expect(headers.includes(change.path) || watcher.droppedFiles.includes(change.path), `budget ${budget} ${change.path}`).toBe(true)
+    }
+    expect(Buffer.byteLength(watcher.diffText, 'utf8'), `budget ${budget}`).toBeLessThanOrEqual(budget)
+  }
 })
 
 it('is unaffected by ambient GIT_* overrides in the environment', async () => {

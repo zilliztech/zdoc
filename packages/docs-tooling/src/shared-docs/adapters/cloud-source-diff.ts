@@ -1,13 +1,11 @@
 import { execFile } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
-import { promisify } from 'node:util'
 import type { CloudSourceAncestry, CloudSourceConfig, CloudSourceHead, CloudSourceLock } from '../core/cloud-source'
 import { validateCloudSourceAncestry } from '../core/cloud-source'
 import { compareUtf8 } from '../core/updates/canonical'
 import { isCommit, isRepositoryPath } from '../core/yaml'
 
-const exec = promisify(execFile)
 /** Per-call Git output bound; a patch larger than this is a repository-shape problem, not a
  * budget decision — the byte budget governs what a downstream agent is shown. */
 const GIT_OUTPUT_LIMIT = 32 * 1024 * 1024
@@ -228,35 +226,46 @@ function splitFilePatch(patch: string): PatchFile[] {
   return files
 }
 
-/** Two sections with the same preamble are the same file at the same commit pair: the header,
- * mode and index lines are a content identity, not a guess. Used to emit a section once. */
-const patchIdentity = (file: PatchFile) => file.preamble
+/** A declared path is matched literally, never as a glob (`*` and `?` are ordinary characters). */
+const LITERAL = 'literal'
+/** Children are pruned so a change describes exactly its own path, never a directory's contents. */
+const EXCLUDE_DESCENDANTS = 'exclude,glob'
 
 const byteLength = (text: string) => Buffer.byteLength(text, 'utf8')
 
+/** Per-section budget outcome, aligned with the caller's section list. */
+type SectionState = 'full' | 'partial' | 'none'
+
 /**
- * Render one change within the remaining budget.
+ * Render one change within the remaining budget, reporting state per section.
  *
  * Whole hunks only: a partial hunk would show a downstream agent a line-level edit that does
- * not exist in the upstream, which is worse than an honest omission. When even one hunk does
- * not fit, nothing is emitted for the change and the caller names it in `droppedFiles`.
+ * not exist in the upstream, which is worse than an honest omission. A section that cannot
+ * take even one hunk is reported `none` so the caller can name it.
+ *
+ * Per-section state rather than one flag because the caller needs to tell "some hunks shown"
+ * from "nothing shown": after descendant pruning a change normally carries exactly one
+ * section, but a rename legitimately carries two, and they can straddle the budget.
  */
-function budgetChange(files: readonly PatchFile[], remaining: number): { text: string; complete: boolean } {
+function budgetChange(files: readonly PatchFile[], remaining: number): { text: string; states: SectionState[] } {
   const size = files.reduce((total, file) => total + byteLength(file.preamble) + file.hunks.reduce((sum, hunk) => sum + byteLength(hunk), 0), 0)
-  if (size <= remaining) return { text: files.flatMap(file => [file.preamble, ...file.hunks]).join(''), complete: true }
+  if (size <= remaining) return { text: files.flatMap(file => [file.preamble, ...file.hunks]).join(''), states: files.map(() => 'full') }
   const parts: string[] = []
+  const states: SectionState[] = []
   let used = 0
   for (const file of files) {
-    let emittedPreamble = false
+    let emitted = 0
     for (const hunk of file.hunks) {
-      const cost = (emittedPreamble ? 0 : byteLength(file.preamble)) + byteLength(hunk)
+      const cost = (emitted > 0 ? 0 : byteLength(file.preamble)) + byteLength(hunk)
       if (used + cost > remaining) break
-      if (!emittedPreamble) { parts.push(file.preamble); used += byteLength(file.preamble); emittedPreamble = true }
+      if (emitted === 0) { parts.push(file.preamble); used += byteLength(file.preamble) }
       parts.push(hunk)
       used += byteLength(hunk)
+      emitted++
     }
+    states.push(emitted === 0 ? 'none' : emitted === file.hunks.length ? 'full' : 'partial')
   }
-  return { text: parts.join(''), complete: false }
+  return { text: parts.join(''), states }
 }
 
 interface OpenApiDocument {
@@ -265,7 +274,6 @@ interface OpenApiDocument {
 }
 
 const HTTP_METHODS = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace']
-
 function collectSchemaRefs(node: unknown, into: Set<string>, declared: ReadonlySet<string>): void {
   if (!node || typeof node !== 'object') return
   if (Array.isArray(node)) { for (const item of node) collectSchemaRefs(item, into, declared); return }
@@ -415,25 +423,27 @@ export async function extractCloudSourceDiff(input: ExtractCloudSourceDiffInput)
     const parts: string[] = []
     const droppedFiles: string[] = []
     const partialFiles: string[] = []
-    const emitted = new Set<string>()
     let remaining = maxDiffBytes
     for (const change of changed) {
       const selection = [...new Set([change.previousPath, change.path].filter((path): path is string => path !== undefined))]
+      // A `:(literal)` pathspec also matches the directory a path names, so a file replaced by a
+      // directory drags that directory's children into this change's patch — including files
+      // outside the watch scope. Each child is its own change if the glob selects it, so they
+      // are excluded here; the change then describes exactly its own path.
+      const pathspecs = selection.flatMap(path => [`:(${LITERAL})${path}`, `:(${EXCLUDE_DESCENDANTS})${path}/**`])
       const patch = (await git(repository, ['diff', '--no-ext-diff', '--no-textconv', '--no-color', '--no-relative',
         '--src-prefix=a/', '--dst-prefix=b/', '--full-index', '--diff-algorithm=myers', '--inter-hunk-context=0',
-        '--find-renames', `-U${context}`, from, to, '--', ...selection.map(path => `:(literal)${path}`)])).toString('utf8')
-      if (!patch.trim()) continue
-      // A `:(literal)` pathspec still matches the directory a path names, so a file replaced by
-      // a directory yields the directory's children inside this change's patch. Those children
-      // are their own changes and appear again below; emit each file section exactly once.
-      const fresh = splitFilePatch(patch).filter(file => !emitted.has(patchIdentity(file)))
-      if (!fresh.length) continue
-      const budgetFile = budgetChange(fresh, Math.max(0, remaining))
-      if (!budgetFile.text) { droppedFiles.push(change.path); continue }
-      for (const file of fresh) emitted.add(patchIdentity(file))
+        '--find-renames', `-U${context}`, from, to, '--', ...pathspecs])).toString('utf8')
+      if (!patch.trim()) throw new CloudSourceDiffError('CLOUD_SOURCE_GIT_ERROR',
+        `Diff for ${change.path} came back empty; the name-status record and the diff disagree`)
+      const budgetFile = budgetChange(splitFilePatch(patch), Math.max(0, remaining))
+      if (budgetFile.states.every(state => state === 'none')) { droppedFiles.push(change.path); continue }
       parts.push(budgetFile.text)
       remaining -= byteLength(budgetFile.text)
-      if (!budgetFile.complete) { droppedFiles.push(change.path); partialFiles.push(change.path) }
+      if (budgetFile.states.some(state => state !== 'full')) {
+        droppedFiles.push(change.path)
+        if (budgetFile.states.some(state => state === 'partial')) partialFiles.push(change.path)
+      }
     }
     watchers.push({ name: watcher.name, repository: watcher.repository, track: watcher.track,
       from, to, changed, diffText: parts.join(''), droppedFiles, partialFiles,
