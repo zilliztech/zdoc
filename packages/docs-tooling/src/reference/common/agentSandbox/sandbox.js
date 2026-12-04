@@ -205,21 +205,24 @@ function readRegularFileNoFollow(file, sandboxPath, maxBytes) {
   }
 }
 
-/** Collect exactly the declared output. The root layout must be the manifest
- * plus in/ plus out/; in/ must still hold exactly the declared inputs; out/
- * must hold exactly the declared output. A replaced out/ symlink, a stray file,
- * a mutated input/manifest, or an oversized output fails closed.
- *
- * A `patch` output is JSON and requires `validatePatch`; a `draft` output is
- * the model-authored Markdown body and is returned as text — never parsed as
- * JSON — with an optional `validateDraft(text, manifest)` hook. */
+/** Collect the declared outputs. The root layout must be the manifest plus in/
+ * plus out/; in/ must still hold exactly the declared inputs; out/ must hold a
+ * subset of the declared outputs with no strays and no symlinks. A declared
+ * `patch` is required (the CLI contract); a declared `draft` and `flags` are
+ * optional, because a writing unit may decline to propose anything, propose a
+ * body, an advisory finding, or both. Every present output is validated by its
+ * own hook: `validatePatch` for patch, `validateFlags` for flags, and the
+ * optional `validateDraft(text, manifest)` for a draft (never JSON-parsed). */
 function collectSandboxOutputs({
-  sandboxRoot, manifest, validatePatch, validateDraft, maxOutputBytes = DEFAULT_MAX_OUTPUT_BYTES,
+  sandboxRoot, manifest, validatePatch, validateDraft, validateFlags, maxOutputBytes = DEFAULT_MAX_OUTPUT_BYTES,
 }) {
   validateAgentManifest(manifest)
-  const channel = manifest.outputs.patch !== undefined ? 'patch' : 'draft'
-  if (channel === 'patch' && typeof validatePatch !== 'function') {
+  const declared = manifest.outputs
+  if (declared.patch !== undefined && typeof validatePatch !== 'function') {
     fail('AGENT_SANDBOX_VALIDATOR_REQUIRED', 'collectSandboxOutputs requires validatePatch for a patch output')
+  }
+  if (declared.flags !== undefined && typeof validateFlags !== 'function') {
+    fail('AGENT_SANDBOX_VALIDATOR_REQUIRED', 'collectSandboxOutputs requires validateFlags for a flags output')
   }
   if (validateDraft !== undefined && typeof validateDraft !== 'function') {
     fail('AGENT_SANDBOX_VALIDATOR_INVALID', 'validateDraft must be a function when provided')
@@ -245,26 +248,42 @@ function collectSandboxOutputs({
     if (sha256File(path.join(sandboxRoot, input.path)) !== input.sha256) fail('AGENT_SANDBOX_INPUT_MUTATED', input.path)
   }
 
-  const declared = manifest.outputs[channel]
-  const expectedOutput = declared.slice('out/'.length)
+  const allowed = Object.keys(declared).map(channel => declared[channel].slice('out/'.length)).sort()
   const present = listOutputFiles(sandboxRoot)
-  if (JSON.stringify(present) !== JSON.stringify([expectedOutput])) {
-    fail('AGENT_SANDBOX_OUTPUT_INVENTORY', `expected only ${expectedOutput}, found [${present.join(', ')}]`)
+  const stray = present.filter(name => !allowed.includes(name))
+  if (stray.length > 0) {
+    fail('AGENT_SANDBOX_OUTPUT_INVENTORY', `expected a subset of [${allowed.join(', ')}], found [${present.join(', ')}]`)
+  }
+  if (declared.patch !== undefined) {
+    const patchName = declared.patch.slice('out/'.length)
+    if (!present.includes(patchName)) {
+      fail('AGENT_SANDBOX_OUTPUT_INVENTORY', `the declared patch ${patchName} is missing; found [${present.join(', ')}]`)
+    }
   }
 
-  const text = readRegularFileNoFollow(path.join(sandboxRoot, declared), declared, maxOutputBytes)
-  if (channel === 'draft') {
-    if (validateDraft) validateDraft(text, manifest)
-    return {draft: text, files: [declared]}
+  const collected = {files: present.map(name => `out/${name}`)}
+  if (declared.patch !== undefined && present.includes(declared.patch.slice('out/'.length))) {
+    collected.patch = parseCollectedJson(sandboxRoot, declared.patch, maxOutputBytes)
+    validatePatch(collected.patch, manifest)
   }
-  let patch
+  if (declared.draft !== undefined && present.includes(declared.draft.slice('out/'.length))) {
+    collected.draft = readRegularFileNoFollow(path.join(sandboxRoot, declared.draft), declared.draft, maxOutputBytes)
+    if (validateDraft) validateDraft(collected.draft, manifest)
+  }
+  if (declared.flags !== undefined && present.includes(declared.flags.slice('out/'.length))) {
+    collected.flags = parseCollectedJson(sandboxRoot, declared.flags, maxOutputBytes)
+    validateFlags(collected.flags, manifest)
+  }
+  return collected
+}
+
+function parseCollectedJson(sandboxRoot, declaredPath, maxOutputBytes) {
+  const text = readRegularFileNoFollow(path.join(sandboxRoot, declaredPath), declaredPath, maxOutputBytes)
   try {
-    patch = JSON.parse(text)
+    return JSON.parse(text)
   } catch (error) {
-    fail('AGENT_SANDBOX_OUTPUT_JSON', `${declared}: ${error.message}`)
+    fail('AGENT_SANDBOX_OUTPUT_JSON', `${declaredPath}: ${error.message}`)
   }
-  validatePatch(patch, manifest)
-  return {patch, files: [declared]}
 }
 
 /** Remove a prepared sandbox. The agent-manifest.json marker must exist, so a

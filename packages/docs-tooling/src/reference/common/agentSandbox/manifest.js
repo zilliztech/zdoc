@@ -10,12 +10,19 @@
 // generic (fragment / diff / skeleton / evidence / seeds) and the required set
 // is injected by the instance adapter.
 //
-// Exactly one output channel is declared:
+// A manifest declares one or more output channels:
 //   patch (`out/*.json`) — the CLI/Terraform shape: one JSON document the host
-//                          parses and validates structurally;
+//                          parses and validates structurally. Required when
+//                          declared, so the CLI lane is unchanged;
 //   draft (`out/*.md`)   — the writing shape: the model authors the finished
 //                          Markdown body in the sandbox and the host collects
-//                          it as text, never as JSON.
+//                          it as text, never as JSON;
+//   flags (`out/*.json`) — the writing lane's advisory half: a strict JSON
+//                          document of findings that carry no body (an
+//                          incompatibility, a marker request, …).
+// `draft` and `flags` are optional individually — the model may produce either,
+// both, or neither — but a manifest must declare at least one channel, and the
+// sandbox's out/ inventory must be a subset of the declared ones.
 // `patch` stays the default so the CLI lane and its adapters are unchanged.
 
 const crypto = require('node:crypto')
@@ -28,9 +35,10 @@ const SAFE_RELATIVE_PATH = /^(?![\\/])(?!.*(?:^|\/)\.\.(?:\/|$))[A-Za-z0-9._/-]+
 const ROLES = new Set(['fragment', 'diff', 'skeleton', 'evidence', 'seeds'])
 const MANIFEST_KEYS = ['allowedCommands', 'batchId', 'createdAt', 'groupId', 'inputs', 'limits', 'outputs', 'product', 'schemaVersion']
 const INPUT_KEYS = ['bytes', 'path', 'role', 'sha256']
-/** The two allowed output channels and the file shape each one must declare. */
-const OUTPUT_SUFFIX = Object.freeze({patch: '.json', draft: '.md'})
+/** The allowed output channels and the file shape each one must declare. */
+const OUTPUT_SUFFIX = Object.freeze({patch: '.json', draft: '.md', flags: '.json'})
 const OUTPUT_KEYS = Object.keys(OUTPUT_SUFFIX)
+const DOC_OUTPUT_KEYS = ['draft', 'flags']
 const LIMIT_KEYS = ['maxChars', 'targetChars']
 
 function fail(code, message) {
@@ -97,8 +105,9 @@ function assertAllowedCommandList(commands) {
   return [...commands]
 }
 
-/** Exactly one declared output, under `out/`, with the extension that channel
- * requires. Returns the declared channel name (`patch` or `draft`). */
+/** Every declared output lives under `out/` with the extension its channel
+ * requires, and a manifest declares at least one channel. Returns the declared
+ * channel names in a stable order. */
 function assertOutputs(outputs) {
   if (!outputs || typeof outputs !== 'object' || Array.isArray(outputs)) fail('AGENT_SANDBOX_SHAPE', 'outputs must be an object')
   for (const key of Object.keys(outputs)) {
@@ -107,18 +116,19 @@ function assertOutputs(outputs) {
     }
   }
   const declared = OUTPUT_KEYS.filter(key => outputs[key] !== undefined)
-  if (declared.length !== 1) {
-    fail('AGENT_SANDBOX_OUTPUTS', `outputs must declare exactly one of patch or draft, found [${Object.keys(outputs).sort().join(', ')}]`)
+  if (declared.length === 0) {
+    fail('AGENT_SANDBOX_OUTPUTS', `outputs must declare at least one of ${OUTPUT_KEYS.join(', ')}`)
   }
-  const [channel] = declared
-  assertSafeRelativePath(outputs[channel], `outputs.${channel}`)
-  if (!outputs[channel].startsWith('out/')) {
-    fail('AGENT_SANDBOX_OUTPUT_OUTSIDE_OUT', 'declared outputs must live under out/')
+  for (const channel of declared) {
+    assertSafeRelativePath(outputs[channel], `outputs.${channel}`)
+    if (!outputs[channel].startsWith('out/')) {
+      fail('AGENT_SANDBOX_OUTPUT_OUTSIDE_OUT', 'declared outputs must live under out/')
+    }
+    if (!outputs[channel].endsWith(OUTPUT_SUFFIX[channel])) {
+      fail('AGENT_SANDBOX_OUTPUT_EXTENSION', `outputs.${channel} must end with ${OUTPUT_SUFFIX[channel]}`)
+    }
   }
-  if (!outputs[channel].endsWith(OUTPUT_SUFFIX[channel])) {
-    fail('AGENT_SANDBOX_OUTPUT_EXTENSION', `outputs.${channel} must end with ${OUTPUT_SUFFIX[channel]}`)
-  }
-  return channel
+  return declared
 }
 
 function sha256Bytes(bytes) {
@@ -236,6 +246,9 @@ function parseAgentManifest(text) {
 }
 
 module.exports = {
+  DOC_OUTPUT_KEYS,
+  OUTPUT_KEYS,
+  OUTPUT_SUFFIX,
   SHA256,
   canonicalText,
   assertExactKeys,

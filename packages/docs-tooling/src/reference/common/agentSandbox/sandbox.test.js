@@ -7,6 +7,7 @@ const path = require('node:path')
 const test = require('node:test')
 
 const {buildAgentManifest} = require('./manifest')
+const {createFlagsValidator} = require('./flags')
 const {cleanupSandbox, collectSandboxOutputs, prepareSandbox, preflightSandbox} = require('./sandbox')
 
 function stagingAndManifest({outputs} = {}) {
@@ -61,8 +62,40 @@ function prepareFixture() {
   return fixture
 }
 
+/** The writing lanes' shape: a body and an advisory document, no commands. */
+function stagingAndDocManifest() {
+  const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-staging-'))
+  fs.writeFileSync(path.join(staging, 'current.md'), '# Page\n\nCurrent body.\n')
+  fs.writeFileSync(path.join(staging, 'diff.patch'), 'diff --git a/x b/x\n')
+  fs.writeFileSync(path.join(staging, 'index.md'), 'Storage.md  (upstream page Storage.md)\n')
+  const manifest = buildAgentManifest({
+    product: 'zilliz-docs',
+    batchId: 'doc-unit-2',
+    groupId: 'node',
+    stagingRoot: staging,
+    inputs: [
+      {role: 'fragment', sourcePath: path.join(staging, 'current.md')},
+      {role: 'diff', sourcePath: path.join(staging, 'diff.patch')},
+      {role: 'skeleton', sourcePath: path.join(staging, 'index.md')},
+    ],
+    outputs: {draft: 'out/draft.md', flags: 'out/flags.json'},
+    limits: {targetChars: 16000, maxChars: 20000},
+  })
+  const sandboxRoot = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'agent-sandbox-')), 'unit')
+  return {staging, manifest, sandboxRoot}
+}
+
+const flagsValidator = createFlagsValidator({allowedKinds: ['flag_cloud_incompatibility']})
+const flagsDocument = {items: [{kind: 'flag_cloud_incompatibility', summary: 'Cloud does not support this.', evidence: [{source: 'sdk-source', ref: 'src/a.ts:Thing'}]}]}
+
 function prepareDraftFixture() {
   const fixture = stagingAndDraftManifest()
+  prepareSandbox({sandboxRoot: fixture.sandboxRoot, stagingRoot: fixture.staging, manifest: fixture.manifest})
+  return fixture
+}
+
+function prepareDocFixture() {
+  const fixture = stagingAndDocManifest()
   prepareSandbox({sandboxRoot: fixture.sandboxRoot, stagingRoot: fixture.staging, manifest: fixture.manifest})
   return fixture
 }
@@ -361,6 +394,108 @@ test('collectSandboxOutputs caps a draft and rejects an invalid draft validator'
     /AGENT_SANDBOX_VALIDATOR_INVALID/,
   )
   teardown(badHook)
+})
+
+test('collectSandboxOutputs validates both a draft and a flags document when both are present', () => {
+  const fixture = prepareDocFixture()
+  fs.writeFileSync(path.join(fixture.sandboxRoot, 'out/draft.md'), '# Draft\n')
+  fs.writeFileSync(path.join(fixture.sandboxRoot, 'out/flags.json'), `${JSON.stringify(flagsDocument)}\n`)
+  let drafts = 0
+  let flags = 0
+  const collected = collectSandboxOutputs({
+    sandboxRoot: fixture.sandboxRoot,
+    manifest: fixture.manifest,
+    validateDraft: () => {
+      drafts += 1
+    },
+    validateFlags: (parsed, manifest) => {
+      flags += 1
+      assert.equal(manifest.batchId, 'doc-unit-2')
+      return flagsValidator(parsed, manifest)
+    },
+  })
+  assert.equal(drafts, 1)
+  assert.equal(flags, 1)
+  assert.equal(collected.draft, '# Draft\n')
+  assert.deepEqual(collected.flags, flagsDocument)
+  assert.deepEqual(collected.files, ['out/draft.md', 'out/flags.json'])
+  assert.equal(collected.patch, undefined)
+  teardown(fixture)
+})
+
+test('collectSandboxOutputs accepts flags only and draft only for a two-channel manifest', () => {
+  const flagsOnly = prepareDocFixture()
+  fs.writeFileSync(path.join(flagsOnly.sandboxRoot, 'out/flags.json'), JSON.stringify(flagsDocument))
+  const collectedFlags = collectSandboxOutputs({
+    sandboxRoot: flagsOnly.sandboxRoot,
+    manifest: flagsOnly.manifest,
+    validateFlags: flagsValidator,
+  })
+  assert.deepEqual(collectedFlags.flags, flagsDocument)
+  assert.equal(collectedFlags.draft, undefined)
+  assert.deepEqual(collectedFlags.files, ['out/flags.json'])
+  teardown(flagsOnly)
+
+  const draftOnly = prepareDocFixture()
+  fs.writeFileSync(path.join(draftOnly.sandboxRoot, 'out/draft.md'), '# Draft\n')
+  const collectedDraft = collectSandboxOutputs({
+    sandboxRoot: draftOnly.sandboxRoot,
+    manifest: draftOnly.manifest,
+    validateFlags: flagsValidator,
+  })
+  assert.equal(collectedDraft.draft, '# Draft\n')
+  assert.equal(collectedDraft.flags, undefined)
+  assert.deepEqual(collectedDraft.files, ['out/draft.md'])
+  teardown(draftOnly)
+
+  // Neither file is the "declined proposal" case: collecting succeeds with no outputs.
+  const neither = prepareDocFixture()
+  const collectedNone = collectSandboxOutputs({
+    sandboxRoot: neither.sandboxRoot,
+    manifest: neither.manifest,
+    validateFlags: flagsValidator,
+  })
+  assert.deepEqual(collectedNone.files, [])
+  assert.equal(collectedNone.draft, undefined)
+  assert.equal(collectedNone.flags, undefined)
+  teardown(neither)
+})
+
+test('collectSandboxOutputs fails closed on a stray file in a two-channel unit', () => {
+  const fixture = prepareDocFixture()
+  fs.writeFileSync(path.join(fixture.sandboxRoot, 'out/draft.md'), '# Draft\n')
+  fs.writeFileSync(path.join(fixture.sandboxRoot, 'out/notes.json'), '{}')
+  assert.throws(
+    () => collectSandboxOutputs({sandboxRoot: fixture.sandboxRoot, manifest: fixture.manifest, validateFlags: flagsValidator}),
+    /AGENT_SANDBOX_OUTPUT_INVENTORY/,
+  )
+  teardown(fixture)
+})
+
+test('collectSandboxOutputs requires the flags validator and propagates its rejection', () => {
+  const missingHook = prepareDocFixture()
+  fs.writeFileSync(path.join(missingHook.sandboxRoot, 'out/flags.json'), JSON.stringify(flagsDocument))
+  assert.throws(
+    () => collectSandboxOutputs({sandboxRoot: missingHook.sandboxRoot, manifest: missingHook.manifest}),
+    /AGENT_SANDBOX_VALIDATOR_REQUIRED/,
+  )
+  teardown(missingHook)
+
+  const rejected = prepareDocFixture()
+  fs.writeFileSync(path.join(rejected.sandboxRoot, 'out/flags.json'), JSON.stringify({items: [{kind: 'update_metadata', summary: 'x', evidence: [{source: 'a', ref: 'b'}]}]}))
+  assert.throws(
+    () => collectSandboxOutputs({sandboxRoot: rejected.sandboxRoot, manifest: rejected.manifest, validateFlags: flagsValidator}),
+    /AGENT_SANDBOX_FLAGS_KIND/,
+  )
+  teardown(rejected)
+
+  const notJson = prepareDocFixture()
+  fs.writeFileSync(path.join(notJson.sandboxRoot, 'out/flags.json'), 'not json\n')
+  assert.throws(
+    () => collectSandboxOutputs({sandboxRoot: notJson.sandboxRoot, manifest: notJson.manifest, validateFlags: flagsValidator}),
+    /AGENT_SANDBOX_OUTPUT_JSON/,
+  )
+  teardown(notJson)
 })
 
 test('cleanupSandbox is idempotent and refuses an unmarked directory', () => {
