@@ -121,9 +121,9 @@
       "translatedAt": "2026-12-04T03:47:21.003Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure.md": {
-      "sourceHash": "eb0be3d284d9b130208723438d9109599c20fdd8117a44b8c4da55eb8aa2834b",
+      "sourceHash": "e03f44acc0a694184e839ae06fc5ca383f36a807a88b7141d437a16d1eefe8e5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure.md",
-      "translatedAt": "2026-12-04T03:47:21.003Z"
+      "translatedAt": "2026-12-04T06:51:37.609Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-gcp.md": {
       "sourceHash": "501775c298fbab8861cf2771084f7b3629075135c8df8f7dbb6094ef07ca029c",
@@ -606,9 +606,9 @@
       "translatedAt": "2026-11-05T11:10:44.843Z"
     },
     "content/en/byoc/tutorials/development/schema/nullable-fields.md": {
-      "sourceHash": "1cd996f4840ee67cb8be1e42ecc261b4a014878854f50eff240b335c4fba1702",
+      "sourceHash": "225c43c00c895503d06e296b43e40b5e0ca01e6808e8310714d18bd56a1ea255",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/nullable-fields.md",
-      "translatedAt": "2026-11-11T16:50:08.974Z"
+      "translatedAt": "2026-12-04T06:51:37.609Z"
     },
     "content/en/byoc/tutorials/development/schema/primary-field-auto-id.md": {
       "sourceHash": "aa4e9f379c582cea7658228a2d96eafc43097e85b7373cacdc104e8d793bdf35",
@@ -986,9 +986,9 @@
       "translatedAt": "2026-11-10T12:54:37.831Z"
     },
     "content/en/byoc/tutorials/management/access-control/manage-platform-roles.md": {
-      "sourceHash": "85f8924cbabf51be419aa259d9f5b5c943f6d898dc1a936e835da08c79308d92",
+      "sourceHash": "6d5ddc2695acd349697862126d68d63435794e1bd4ac64cbc83a4aa0b9fa3b47",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-control/manage-platform-roles.md",
-      "translatedAt": "2026-12-01T13:59:44.770Z"
+      "translatedAt": "2026-12-04T06:51:37.609Z"
     },
     "content/en/byoc/tutorials/management/access-control/manage-service-accounts.md": {
       "sourceHash": "732af468cd0c1911194d16e6a40b92f8e891effc30fad03bed1375b39f65f09f",
@@ -1296,9 +1296,9 @@
       "translatedAt": "2026-11-05T11:27:22.390Z"
     },
     "content/en/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users.md": {
-      "sourceHash": "d068e2a215f76dd78b0bd9ddf43db3aa1669f88f679f41dcd545164f8ee6dec2",
+      "sourceHash": "9246b28fef0e3b62b367bee51129610fddac08dd2afcc532dcc0c194973bf63c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
-      "translatedAt": "2026-11-10T13:08:08.036Z"
+      "translatedAt": "2026-12-04T06:51:37.609Z"
     },
     "content/en/byoc/tutorials/management/identity-management/manage-platform-users.md": {
       "sourceHash": "359f219e3d9e4e492ce964c6daa2b3c2d8bebb0396713d914ccbbaa00f267ef0",
@@ -2081,9 +2081,9 @@
       "translatedAt": "2026-11-05T13:58:33.841Z"
     },
     "content/en/guides/tutorials/development/schema/nullable-fields.md": {
-      "sourceHash": "59b451a42d8ade3a9c462ccf68abf4b2220a9610c52eef572db162fb0c85a2da",
+      "sourceHash": "9fc8929f19cb6d2b22e5f2dd322138f959506d2e4d33dbabc88e465ebc2b366f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/nullable-fields.md",
-      "translatedAt": "2026-11-11T16:50:08.974Z"
+      "translatedAt": "2026-12-04T06:51:37.609Z"
     },
     "content/en/guides/tutorials/development/schema/primary-field-auto-id.md": {
       "sourceHash": "d7b4dd886feab1d4af4e560dc9d69c62ae7dcab130da1f746edbc7c0cde4c233",
@@ -2706,9 +2706,9 @@
       "translatedAt": "2026-11-10T13:19:53.736Z"
     },
     "content/en/guides/tutorials/management/access-control/manage-platform-roles.md": {
-      "sourceHash": "626bff862931322e20ae7628ac0ba76cd23c3ee98c493c532a08a6c09a5b7cb0",
+      "sourceHash": "94597e748d94d8be306fdf1527603431b5afae5e6b2ac3bd4f403948499b40b1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-control/manage-platform-roles.md",
-      "translatedAt": "2026-12-01T13:59:44.770Z"
+      "translatedAt": "2026-12-04T06:51:37.609Z"
     },
     "content/en/guides/tutorials/management/access-control/manage-service-accounts.md": {
       "sourceHash": "aa8d3ee7240be7e1d6796b8efff24a662e11f08fa8c3954ea4a71a14470ca2f6",
@@ -3086,9 +3086,9 @@
       "translatedAt": "2026-11-05T15:06:20.053Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users.md": {
-      "sourceHash": "a8b89c80b4e541da97e6a791635c821004ecc2c04f72f022cda836db5e8520c9",
+      "sourceHash": "a151937c7ac303a567741aea2de5fbaa76a8d61defa409655431df8feae23ad9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
-      "translatedAt": "2026-11-10T13:30:20.760Z"
+      "translatedAt": "2026-12-04T06:51:37.609Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-platform-users.md": {
       "sourceHash": "b1cea9788ce727c379dce17e0da3b2a03aaa1b13f21b57850007c46af41760ed",

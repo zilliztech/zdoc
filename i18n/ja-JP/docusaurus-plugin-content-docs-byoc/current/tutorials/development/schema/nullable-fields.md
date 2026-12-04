@@ -32,8 +32,6 @@ NULL 許容フィールドは、次の場合に使用します。
 
 ## 制限\{#limits}
 
-- NULL 値を許可するベクトルフィールドでは、`IS NULL` または `IS NOT NULL` のフィルター式はサポートされません。ベクトルフィールドの値が NULL かどうかに基づいてエンティティを明示的にフィルターすることはできません。
-
 - Zilliz Cloud では、NULL 許容の StructArray フィールドは Dedicated クラスターおよび On-Demand クラスターでサポートされています。`nullable=True` は個々のサブフィールドではなく、親の StructArray フィールドに設定します。NULL は個々の Struct 要素ではなく、StructArray フィールド全体に適用され、親の設定は内部的にサブフィールドへ伝播されます。既存のコレクションに追加する StructArray フィールドは NULL 許容である必要があり、これにより既存のエンティティは新しいフィールドに対して NULL を返すことができます。要素レベルの null 値は、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされていますが、On-Demand クラスターではまだ利用できません。詳細は、[StructArray Limits](./struct-array-limits#nullable-and-dynamic-schema-limits) を参照してください。
 
 - `nullable` 属性はフィールドの作成時に定義され、後から変更できません。既存のフィールドに対して NULL 許容性を有効または無効にすることはできません。
@@ -1075,9 +1073,18 @@ curl --request POST \
 
 ## クエリとフィルタリングへの影響\{#query-and-filtering-implications}
 
-これまでの例では、ベクトルフィールドに焦点を当ててきました。このセクションでは、**スカラーフィルター式**で NULL 値がどのように動作するかについて説明します。
+<Admonition type="info" icon="📘" title="Notes">
 
-スカラーフィールドは `nullable=True` で定義でき、ベクトルフィールドと同じ取り込みルールに従います。ただし、**NULL のスカラー値はフィルター式で常に false と評価されます**。スカラーフィールドが NULL かどうかでエンティティを選択するには、`IS NULL` または `IS NOT NULL` を使用します。
+Milvus 3.0.3 以降では、通常のベクトルフィールドに対するクエリフィルターおよび検索フィルターで `IS NULL` と `IS NOT NULL` を使用し、ベクトルフィールドが NULL または非 NULL のエンティティをそれぞれ選択できます。
+
+`embedding` フィールドが NULL のエンティティを検索するには、`query()` でフィルター `embedding IS NULL` を使用します。このフィルターは `search()` でも有効です。ただし、このフィルターを使用して `embedding` を検索してもヒットは返されません。`embedding` 値を持たないエンティティには、クエリベクトルと比較するベクトルがないためです。
+
+サポートされている型、構文、および例については、[IS NULL オペレーターと IS NOT NULL オペレーター](./basic-filtering-operators#is-null-and-is-not-null-operators) を参照してください。
+
+</Admonition>
+
+
+`nullable=True` で定義されたスカラーフィールドでは、`age > 18` や `status == "active"` などの比較条件は、比較対象のフィールドが NULL であるエンティティに一致しません。
 
 たとえば、NULL 許容のスカラーフィールド `age` がある場合、次のフィルターは age が 18 より大きいエンティティを選択します。
 
