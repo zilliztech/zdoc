@@ -1,14 +1,33 @@
 import type { ManualConfig } from './types'
 import { isRepositoryPath } from './yaml'
 
-/** Closed set of cloud-content proposal kinds (design 12 §2). */
+/**
+ * Closed set of cloud-content proposal kinds (design 12 §2).
+ *
+ * Two kinds carry a body and share one validation path:
+ * - `update_transform_fragment` targets a `transforms` content file that the build injects into
+ *   an upstream page (the shared-page lane).
+ * - `update_cloud_page` replaces the whole body of a `cloud_pages` page, whether it already
+ *   exists or is being created — `new_page` distinguishes those two cases.
+ * They are separate kinds because the target is different: a transform fragment never becomes a
+ * published page, while a cloud page's content file *is* the page. Order is the renderer's
+ * deterministic kind rank; new kinds go last so existing PR bodies keep their order.
+ */
 export const CLOUD_PROPOSAL_KINDS = [
   'update_transform_fragment',
   'propose_upstream_marker',
   'add_milvus_value',
   'update_metadata',
   'flag_cloud_incompatibility',
+  'update_cloud_page',
 ] as const
+
+/** Kinds whose item carries `target_file` + `proposed_content`. */
+const BODY_PROPOSAL_KINDS: readonly CloudProposalKind[] = ['update_transform_fragment', 'update_cloud_page']
+const BODY_KIND_LIST = BODY_PROPOSAL_KINDS.join(' or ')
+/** Manual `cloud_pages[logical].channel`; absent in the manual means both channels. */
+export const CLOUD_PAGE_CHANNELS = ['both', 'current', 'next', 'retire-in-next'] as const
+export type CloudPageChannel = (typeof CLOUD_PAGE_CHANNELS)[number]
 
 export type CloudProposalKind = (typeof CLOUD_PROPOSAL_KINDS)[number]
 
@@ -50,6 +69,13 @@ export interface CloudProposalItem {
   summary: string
   proposed_content?: string
   upstream_marker_request?: UpstreamMarkerRequest
+  /** True when the draft targets a cloud page the manual does not publish yet. Such a wrapper
+   * is proposed freely and must be registered by a human before it can merge; the renderer
+   * lists them in a separate section so they cannot be adopted by accident. */
+  new_page?: boolean
+  /** Publication channel of the target cloud page. A new page is always `next`; an existing
+   * page reports the channel `manual.yaml` declares, with `both` for an absent declaration. */
+  channel?: CloudPageChannel
   validation?: CloudProposalValidation
 }
 
@@ -89,6 +115,8 @@ const ITEM_ALLOWED_KEYS = new Set([
   'summary',
   'proposed_content',
   'upstream_marker_request',
+  'new_page',
+  'channel',
   'validation',
 ])
 const EVIDENCE_ALLOWED_KEYS = new Set(['source', 'ref'])
@@ -216,14 +244,15 @@ export function validateCloudProposalItem(
     errors.push(`page "${item.page}" is not in the manual's logical page set`)
   }
 
+  const bodyKind = typeof kind === 'string' && BODY_PROPOSAL_KINDS.includes(kind as CloudProposalKind)
   const allowedTransformFiles = new Set([...toSet(context.transformContentFiles)].map(normalizeContentFile))
   const perPageTransformFiles = normalizeTransformFilesByPage(context.transformContentFilesByPage)
-  if (kind === 'update_transform_fragment' && item.target_file === undefined) {
-    errors.push('target_file is required for update_transform_fragment')
+  if (bodyKind && item.target_file === undefined) {
+    errors.push(`target_file is required for ${String(kind)}`)
   }
   if (item.target_file !== undefined) {
-    if (kind !== 'update_transform_fragment') {
-      errors.push('target_file is only allowed on update_transform_fragment items')
+    if (!bodyKind) {
+      errors.push(`target_file is only allowed on ${BODY_KIND_LIST} items`)
     } else if (!isNonEmptyString(item.target_file)) {
       errors.push('target_file must be a nonempty .md path')
     } else if (item.target_file !== item.target_file.trim() || !isRepositoryPath(item.target_file)) {
@@ -260,8 +289,8 @@ export function validateCloudProposalItem(
   }
 
   if (item.proposed_content !== undefined) {
-    if (kind !== 'update_transform_fragment') {
-      errors.push('proposed_content is only allowed on update_transform_fragment items')
+    if (!bodyKind) {
+      errors.push(`proposed_content is only allowed on ${BODY_KIND_LIST} items`)
     } else if (!isNonEmptyString(item.proposed_content)) {
       errors.push('proposed_content must be a nonempty string when provided')
     }
@@ -316,6 +345,15 @@ export function validateCloudProposalItem(
     }
   } else if (kind === 'propose_upstream_marker') {
     errors.push('upstream_marker_request is required for propose_upstream_marker')
+  }
+
+  if (item.new_page !== undefined && typeof item.new_page !== 'boolean') {
+    errors.push('new_page must be a boolean')
+  }
+
+  if (item.channel !== undefined
+    && (typeof item.channel !== 'string' || !CLOUD_PAGE_CHANNELS.includes(item.channel as CloudPageChannel))) {
+    errors.push(`channel must be one of ${CLOUD_PAGE_CHANNELS.join(', ')}`)
   }
 
   if (item.validation !== undefined) {

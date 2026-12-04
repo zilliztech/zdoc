@@ -1,5 +1,5 @@
-import type { ConfigResult, DiagnosticContext, ManualConfig, SharedDocsError } from './types'
-import { ConfigValidation, diagnostic, isBranchName, isCommit, isRepositoryPath, parseYaml, yamlLine } from './yaml'
+import type { ConfigResult, DiagnosticContext, SharedDocsError } from './types'
+import { ConfigValidation, diagnostic, isBranchName, isCommit, isRepositoryPath, parseYaml } from './yaml'
 
 /**
  * Cloud-source watch configuration (design 12 / CA-WP4).
@@ -33,7 +33,6 @@ import { ConfigValidation, diagnostic, isBranchName, isCommit, isRepositoryPath,
 //         - src/**/*.ts
 //       cloud_pages:
 //         - Volume/VolumeManager.md
-//       allow_new_pages: false
 //
 // Tool-owned lock, `shared-docs/<group>/cloud-source.lock.yaml`, pinning the commit each
 // watcher was last reviewed at. Only the pin-advance step writes it; a stale pin means
@@ -61,10 +60,10 @@ export interface CloudSourceWatcher {
   track: string
   /** Repository-relative Git pathspecs (`:(glob)` semantics) selecting the watched files. */
   source_globs: string[]
-  /** Logical page paths relative to `manual.yaml` `source.dir`; must already be cloud_pages. */
+  /** Logical page paths relative to `manual.yaml` `source.dir`. A page the manual does not
+   * publish yet is still watched: the drafting stage proposes it and marks it for a human to
+   * register, exactly like an existing page but with `new_page: true`. */
   cloud_pages: string[]
-  /** Permit a cloud page this group does not publish yet (a page still being drafted). */
-  allow_new_pages?: boolean
 }
 
 export interface CloudSourceConfig {
@@ -132,33 +131,6 @@ function checkOpenApiRef(ref: string): boolean {
   return ref.endsWith('.json')
 }
 
-/**
- * Cross-validate the watcher declarations against the group's `manual.yaml`.
- *
- * This is the only place that knows both documents, and it runs as a separate step rather
- * than inside `parseCloudSourceConfig`: the manual config is parsed by `parseManualConfig`,
- * and folding the two together would make either parser depend on the other's diagnostics.
- * A cloud page named by a watcher must already be published by the manual (decision D4),
- * unless the watcher explicitly opts into drafting a new page.
- */
-export function validateCloudSourcePages(config: CloudSourceConfig, manual: Pick<ManualConfig, 'cloud_pages'>,
-  context: DiagnosticContext = {}, text?: string): SharedDocsError[] {
-  const location = { file: CLOUD_SOURCE_CONFIG_FILE, channel: 'both' as const, ...context }
-  const known = new Set(Object.keys(manual.cloud_pages ?? {}))
-  const errors: SharedDocsError[] = []
-  config.watchers.forEach((watcher, index) => {
-    const line = text === undefined ? 1 : yamlLine(text, ['watchers', index, 'cloud_pages'])
-    if (watcher.allow_new_pages === true) return
-    for (const page of watcher.cloud_pages) {
-      if (known.has(page)) continue
-      errors.push(fail('CLOUD_SOURCE_PAGE_UNREGISTERED',
-        `Watcher ${watcher.name} names cloud page ${page}, which manual.yaml cloud_pages does not publish; add the page or set allow_new_pages`,
-        location, line))
-    }
-  })
-  return errors
-}
-
 export function parseCloudSourceConfig(text: string | undefined, context: DiagnosticContext = {}): CloudSourceConfigResult {
   const location = { file: CLOUD_SOURCE_CONFIG_FILE, channel: 'both' as const, ...context }
   if (text === undefined) return { errors: [fail('CLOUD_SOURCE_CONFIG_MISSING', `Missing ${CLOUD_SOURCE_CONFIG_FILE}`, location)] }
@@ -197,7 +169,7 @@ export function parseCloudSourceConfig(text: string | undefined, context: Diagno
         const names = new Set<string>()
         watchers.forEach((entry, index) => {
           const path = ['watchers', index]
-          if (!check.object(entry, path, ['name', 'repository', 'track', 'source_globs', 'cloud_pages', 'allow_new_pages'],
+          if (!check.object(entry, path, ['name', 'repository', 'track', 'source_globs', 'cloud_pages'],
             ['name', 'repository', 'track', 'source_globs', 'cloud_pages'])) return
           if ('name' in entry && check.string(entry.name, [...path, 'name'])) {
             if (!/^[a-z0-9][a-z0-9-]*$/.test(entry.name)) {
@@ -238,9 +210,6 @@ export function parseCloudSourceConfig(text: string | undefined, context: Diagno
                 declared.add(page)
               })
             }
-          }
-          if ('allow_new_pages' in entry && typeof entry.allow_new_pages !== 'boolean') {
-            check.error([...path, 'allow_new_pages'], 'allow_new_pages must be a boolean', 'CLOUD_SOURCE_WATCHER_INVALID')
           }
         })
       }
