@@ -14,6 +14,10 @@ run-name: shared-docs-manual-update ${{ inputs.mode || 'update' }} ${{ github.ev
 # addition rides behind a new `exclude` entry plus a deferred `ledger.json` entry —
 # the advisory model stage only drafts proposals into those entries and never
 # decides, so adoption always needs a human-authored edit.
+# Cloud-content proposals reuse that advisory contract for *changed* pages: they are
+# rendered into the PR body, and a deterministic staging gate (input
+# `stage_cloud_patches`, default false per decision D1) may commit a fragment only when a
+# full sandbox `shared-docs build` proves it.
 # A tracking-head advance with a zero tracked-page diff stages and delivers nothing
 # (no pin-bump-only PR): the pin stays behind and the next real change is computed
 # from it.
@@ -51,6 +55,14 @@ on:
         options:
           - 'true'
           - 'false'
+      stage_cloud_patches:
+        description: 'Stage high-confidence cloud-content fragment proposals that pass a full build (default off, decision D1)'
+        required: true
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
 
 permissions:
   contents: read
@@ -85,6 +97,7 @@ jobs:
       MODE: ${{ inputs.mode || 'update' }}
       GROUP: ${{ inputs.group || '' }}
       BASE_REF: ${{ inputs.base_ref || 'master' }}
+      STAGE_CLOUD_PATCHES: ${{ inputs.stage_cloud_patches || 'false' }}
     steps:
       - name: Check out pinned master for group discovery
         uses: actions/checkout@v5
@@ -98,6 +111,7 @@ jobs:
           set -euo pipefail
           [[ "$MODE" == update || "$MODE" == promote ]] || { echo '::error::mode must be update or promote'; exit 1; }
           [[ "$BASE_REF" == master ]] || { echo '::error::the candidate PR must target master'; exit 1; }
+          [[ "$STAGE_CLOUD_PATCHES" == true || "$STAGE_CLOUD_PATCHES" == false ]] || { echo '::error::stage_cloud_patches must be true or false'; exit 1; }
           if [ "$EVENT_NAME" = workflow_dispatch ]; then
             [[ "$GROUP" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo '::error::group must be a lowercase slug'; exit 1; }
             test -f "shared-docs/$GROUP/manual.yaml" || { echo "::error::shared-docs/$GROUP must be a manual-layout group with manual.yaml"; exit 1; }
@@ -145,6 +159,7 @@ jobs:
       MODE: ${{ inputs.mode || 'update' }}
       GROUP: ${{ matrix.group }}
       BASE_REF: ${{ inputs.base_ref || 'master' }}
+      STAGE_CLOUD_PATCHES: ${{ inputs.stage_cloud_patches || 'false' }}
     steps:
       - name: Check out the lane base
         uses: actions/checkout@v5
@@ -159,6 +174,7 @@ jobs:
           [[ "$MODE" == update || "$MODE" == promote ]] || { echo '::error::mode must be update or promote'; exit 1; }
           [[ "$GROUP" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo '::error::group must be a lowercase slug'; exit 1; }
           [[ "$BASE_REF" == master ]] || { echo '::error::the candidate PR must target master'; exit 1; }
+          [[ "$STAGE_CLOUD_PATCHES" == true || "$STAGE_CLOUD_PATCHES" == false ]] || { echo '::error::stage_cloud_patches must be true or false'; exit 1; }
           test -f "shared-docs/$GROUP/manual.yaml" || { echo "::error::shared-docs/$GROUP must be a manual-layout group with manual.yaml"; exit 1; }
 
       # Single flight: one open candidate PR per group across both modes (update and
@@ -344,6 +360,34 @@ jobs:
             --api-key-env AGENTIC_PROVIDER_API_KEY \
             --model "$REST_UPSTREAM_AGENT_MODEL"
 
+      # Cloud-content proposal stage (CA-WP2/CA-WP3, advisory, degrade-safe). It reviews the
+      # *changed* pages of the candidate, so the advisory step's "zero pending additions"
+      # short-circuit does not apply: a candidate with no new pages can still carry stale
+      # Cloud-only fragments. The script itself degrades and exits 0 on a missing key, a
+      # gateway failure, or unusable output, so the lane is never blocked; a missing
+      # model/base-url is wiring and fails hard here, exactly like the advisory preflight.
+      - name: Draft cloud-content proposals
+        if: steps.single_flight.outputs.proceed == 'true' && steps.classify.outputs.result == 'candidate' && env.MODE == 'update'
+        env:
+          AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
+          REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
+          REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
+          CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
+        run: |
+          set -euo pipefail
+          out="$CANDIDATE_OUT"
+          test -n "$REST_UPSTREAM_AGENT_MODEL" || { echo 'REST_UPSTREAM_AGENT_MODEL (or AGENTIC_TRANSLATION_MODEL) var is not configured' >&2; exit 1; }
+          test -n "$REST_UPSTREAM_AGENT_BASE_URL" || { echo 'REST_UPSTREAM_AGENT_BASE_URL (or AGENTIC_BASE_URL or DEEPSEEK_BASE_URL) var is not configured' >&2; exit 1; }
+          node scripts/docs-workflow/shared-docs-manual-cloud-propose.js \
+            --lane-report "$out/report.json" \
+            --shared-docs "shared-docs/$GROUP" \
+            --repo "$RUNNER_TEMP/upstream/$GROUP" \
+            --out "$out" \
+            --report-out "$out/cloud-propose-report.json" \
+            --base-url "$REST_UPSTREAM_AGENT_BASE_URL" \
+            --api-key-env AGENTIC_PROVIDER_API_KEY \
+            --model "$REST_UPSTREAM_AGENT_MODEL"
+
       # Deterministic proposal landing: fills the `proposal` field of the deferred ledger
       # entries only; classification, existing proposals, and adopted/excluded entries are
       # never touched, and every metadata draft is re-validated through the real parser.
@@ -400,6 +444,30 @@ jobs:
           fi
         env:
           CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
+
+      # Deterministic staging gate (CA-WP3, decision D1: OFF by default). It re-derives the
+      # declared fragments from the group's manual.yaml, applies each high-confidence
+      # proposal in a sandbox group, and accepts a fragment only when a full
+      # `shared-docs build` over the whole manual (product-name check included) is green;
+      # everything else rolls back with its diagnostic in the PR body. This is why it can
+      # ride the candidate commit without a human write: a bad draft cannot land. The
+      # artifact is optional by contract, so an absent proposal document is a clean skip.
+      - name: Stage the validated cloud fragments
+        if: steps.single_flight.outputs.proceed == 'true' && steps.apply.outputs.result == 'staged' && env.MODE == 'update'
+        env:
+          CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
+        run: |
+          set -euo pipefail
+          out="$CANDIDATE_OUT"
+          [ -f "$out/cloud-proposals.json" ] || { echo 'No cloud-proposal artifact; nothing to stage.'; exit 0; }
+          args=(--proposals "$out/cloud-proposals.json" --shared-docs "shared-docs/$GROUP" --repo "$RUNNER_TEMP/upstream/$GROUP" \
+            --dev .shared-docs-dev --out "$out")
+          if [ "$STAGE_CLOUD_PATCHES" = true ]; then
+            args+=(--stage)
+          else
+            echo 'stage_cloud_patches=false: the staging gate runs as a dry run (decision D1).'
+          fi
+          node scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js "${args[@]}"
 
       - name: Retain the lane evidence
         if: always() && steps.single_flight.outputs.proceed == 'true'
@@ -468,6 +536,35 @@ jobs:
             fi
             cat "$CANDIDATE_OUT/report.md"
           } > "$RUNNER_TEMP/shared-docs-pr-body.md"
+          # GitHub caps a PR body at 65536 characters. The lane report is written first and is
+          # never cut; the cloud-content sections are appended under a 60000-byte line (bytes
+          # are never fewer than characters, so the limit holds for UTF-8) and carry a
+          # truncation notice naming what was cut when they do not fit.
+          body="$RUNNER_TEMP/shared-docs-pr-body.md"
+          artifact="shared-docs-manual-lane-$GROUP-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          pr_body_budget=60000
+          append_pr_section() {
+            local file="$1" used remaining allowed size omitted
+            [ -f "$file" ] || return 0
+            used=$(LC_ALL=C wc -c < "$body")
+            remaining=$((pr_body_budget - used))
+            if [ "$remaining" -le 400 ]; then
+              printf '\n> **PR body truncated**: %s was omitted because the lane report already fills the PR-body budget. The full text is in the %s run artifact.\n' "$file" "$artifact" >> "$body"
+              return 0
+            fi
+            allowed=$((remaining - 400))
+            size=$(LC_ALL=C wc -c < "$file")
+            printf '\n' >> "$body"
+            if [ "$size" -le "$allowed" ]; then
+              cat "$file" >> "$body"
+            else
+              omitted=$((size - allowed))
+              LC_ALL=C head -c "$allowed" "$file" >> "$body"
+              printf '\n\n> **Truncated**: %s exceeded the PR-body budget; %s byte(s) were cut. The full text is in the %s run artifact.\n' "$file" "$omitted" "$artifact" >> "$body"
+            fi
+          }
+          append_pr_section "$CANDIDATE_OUT/cloud-proposals.md"
+          append_pr_section "$CANDIDATE_OUT/cloud-patch-staging.md"
           GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh label create shared-docs-lane --color D4C5F9 --description 'Automated shared-docs manual lane' --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || true
           draft_args=()
           [[ "$DRAFT" == true ]] && draft_args=(--draft)

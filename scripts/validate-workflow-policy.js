@@ -738,9 +738,11 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
     fail('must keep the scheduled update and dispatch-only lane triggers')
   }
   const dispatch = workflow.on?.workflow_dispatch?.inputs || {}
-  if (JSON.stringify(Object.keys(dispatch).sort()) !== JSON.stringify(['base_ref', 'draft_pr', 'group', 'mode']) ||
+  if (JSON.stringify(Object.keys(dispatch).sort()) !== JSON.stringify(['base_ref', 'draft_pr', 'group', 'mode', 'stage_cloud_patches']) ||
       dispatch.mode?.default !== 'update' || dispatch.group?.default !== 'node' || dispatch.base_ref?.default !== 'master' ||
-      dispatch.draft_pr?.default !== 'true') fail('must keep the default update/node/master/draft dispatch inputs')
+      dispatch.draft_pr?.default !== 'true' || dispatch.stage_cloud_patches?.default !== 'false') {
+    fail('must keep the default update/node/master/draft dispatch inputs with cloud-patch staging off')
+  }
   const expectedWorkflowConcurrency = "shared-docs-manual-update-${{ github.event_name == 'workflow_dispatch' && format('dispatch-{0}', inputs.group) || 'schedule' }}"
   if (workflow.concurrency?.group !== expectedWorkflowConcurrency ||
       workflow.concurrency?.['cancel-in-progress'] !== false || workflow.concurrency?.queue !== undefined) {
@@ -869,12 +871,47 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
       !merge.includes('shared-docs-manual-merge-proposals.js') || !merge.includes('[ -f "$out/proposals.jsonl" ]')) {
     fail('proposal landing must be deterministic and absent when the advisory stage drafted nothing')
   }
+  const cloudStep = step('lane', 'Draft cloud-content proposals')
+  const cloud = run('lane', 'Draft cloud-content proposals')
+  if (cloudStep?.if !== `${proceedGuard} && steps.classify.outputs.result == 'candidate' && env.MODE == 'update'`) {
+    fail('the cloud-content stage must run only for update-mode candidates')
+  }
+  const cloudEnv = cloudStep?.env || {}
+  if (cloudEnv.AGENTIC_PROVIDER_API_KEY !== decideEnv.AGENTIC_PROVIDER_API_KEY ||
+      cloudEnv.REST_UPSTREAM_AGENT_MODEL !== decideEnv.REST_UPSTREAM_AGENT_MODEL ||
+      cloudEnv.REST_UPSTREAM_AGENT_BASE_URL !== decideEnv.REST_UPSTREAM_AGENT_BASE_URL) {
+    fail('the cloud-content stage must use the same provisioned gateway chain as the advisory stage')
+  }
+  if (!cloud.includes('shared-docs-manual-cloud-propose.js') || !cloud.includes('--lane-report "$out/report.json"') ||
+      !cloud.includes('--report-out "$out/cloud-propose-report.json"') ||
+      !cloud.includes('--api-key-env AGENTIC_PROVIDER_API_KEY') ||
+      !cloud.includes('test -n "$REST_UPSTREAM_AGENT_MODEL"') || !cloud.includes('test -n "$REST_UPSTREAM_AGENT_BASE_URL"')) {
+    fail('the cloud-content stage must preflight its wiring vars and run the degrade-safe propose script')
+  }
+  if (cloud.includes('addedPending')) {
+    fail('the cloud-content stage must not inherit the advisory pending-additions gate: it reviews changed pages')
+  }
+  const stageCloudStep = step('lane', 'Stage the validated cloud fragments')
+  const stageCloud = run('lane', 'Stage the validated cloud fragments')
+  if (stageCloudStep?.if !== `${proceedGuard} && steps.apply.outputs.result == 'staged' && env.MODE == 'update'`) {
+    fail('the cloud fragment staging gate must run only after a staged update candidate')
+  }
+  if (!stageCloud.includes('shared-docs-manual-stage-cloud-patches.js') ||
+      !stageCloud.includes('[ -f "$out/cloud-proposals.json" ]') ||
+      !stageCloud.includes('--shared-docs "shared-docs/$GROUP"') ||
+      !stageCloud.includes('--dev .shared-docs-dev') || !stageCloud.includes('args+=(--stage)') ||
+      !stageCloud.includes('[ "$STAGE_CLOUD_PATCHES" = true ]')) {
+    fail('the staging gate must stay off by default and treat an absent proposal artifact as a clean skip')
+  }
   const laneStepNames = stepsOf('lane').map(item => item.name)
   const position = name => laneStepNames.indexOf(name)
   if (position('Gate the single-flight lane per group') > position('Install pnpm') ||
-      position('Draft the advisory proposals') > position('Merge the advisory proposals') ||
-      position('Merge the advisory proposals') > position('Apply the candidate to the group')) {
-    fail('single-flight gating must precede install and proposals must be drafted and merged before the candidate is applied')
+      position('Draft the advisory proposals') > position('Draft cloud-content proposals') ||
+      position('Draft cloud-content proposals') > position('Merge the advisory proposals') ||
+      position('Merge the advisory proposals') > position('Apply the candidate to the group') ||
+      position('Apply the candidate to the group') > position('Stage the validated cloud fragments') ||
+      position('Stage the validated cloud fragments') > position('Deliver the candidate as a PR')) {
+    fail('single-flight gating must precede install, proposals must be drafted and merged before the candidate is applied, and cloud fragments must stage before delivery')
   }
   const applyStep = step('lane', 'Apply the candidate to the group')
   const apply = run('lane', 'Apply the candidate to the group')
@@ -908,6 +945,10 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   if (!deliver.includes('Zero-auto-adoption pairing') || !deliver.includes('Advisory stage degraded') ||
       !deliver.includes("jq -r '.summary.degraded'")) {
     fail('the candidate PR body must surface the pairing and any advisory degradation loudly')
+  }
+  if (!deliver.includes('pr_body_budget=60000') || !deliver.includes('append_pr_section "$CANDIDATE_OUT/cloud-proposals.md"') ||
+      !deliver.includes('append_pr_section "$CANDIDATE_OUT/cloud-patch-staging.md"') || !deliver.includes('PR body truncated')) {
+    fail('the candidate PR body must append the cloud-content sections under the PR-body budget with a truncation notice')
   }
   const summary = run('lane', 'Summarize the lane outcome')
   if (!summary.includes('[ "$CLASSIFY_RESULT" = blocked ]') || !summary.includes('[ "$CLASSIFY_RESULT" = no-op ]')) {
