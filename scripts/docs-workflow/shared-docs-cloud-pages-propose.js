@@ -28,9 +28,10 @@
 //
 // Every draft must survive three gates before it is reported as actionable:
 //   1. the real `validateCloudProposalItem` contract (model-declared `validation` is dropped),
-//   2. grounded evidence plus a station-internal link proof: every relative link and anchor is
+//   2. grounded evidence plus a link proof: every relative link and anchor in the draft is
 //      resolved against the group's published page index (basenames of every upstream page in
-//      the pinned trees and of every cloud page) using the build's own anchor resolver,
+//      the pinned trees and of every cloud page) using the build's own anchor resolver and
+//      reference scanner,
 //   3. a real `pnpm docs-tooling shared-docs build` over an isolated sandbox copy of the group.
 //
 // The hard gate is whole-group, not per page: `build.ts` rejects `--page` for manual layouts
