@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0",
+  "landing": {
+    "documentId": "cli/cli/Overview",
+    "labels": {
+      "en": "Overview",
+      "zh-CN": "概述"
+    }
+  },
+  "categories": [
+    {
+      "label": "Cloud Management",
+      "dir": "CloudManagement",
+      "groups": [
+        {
+          "label": "Backup",
+          "dir": "CloudManagement-Backup"
+        },
+        {
+          "label": "Billing",
+          "dir": "CloudManagement-Billing"
+        },
+        {
+          "label": "Cluster",
+          "dir": "CloudManagement-Cluster"
+        },
+        {
+          "label": "Import",
+          "dir": "CloudManagement-Import"
+        },
+        {
+          "label": "Job",
+          "dir": "CloudManagement-Job"
+        },
+        {
+          "label": "Project",
+          "dir": "CloudManagement-Project"
+        },
+        {
+          "label": "Volume",
+          "dir": "CloudManagement-Volume"
+        },
+        {
+          "label": "OnDemandCluster",
+          "dir": "CloudManagement-OnDemandCluster"
+        },
+        {
+          "label": "PrivateLink",
+          "dir": "CloudManagement-PrivateLink"
+        },
+        {
+          "label": "StorageIntegration",
+          "dir": "CloudManagement-StorageIntegration"
+        }
+      ]
+    },
+    {
+      "label": "Configuration",
+      "dir": "Configuration",
+      "groups": [
+        {
+          "label": "Alert",
+          "dir": "Configuration-Alert"
+        },
+        {
+          "label": "Auth",
+          "dir": "Configuration-Auth"
+        },
+        {
+          "label": "Configure",
+          "dir": "Configuration-Configure"
+        },
+        {
+          "label": "Context",
+          "dir": "Configuration-Context"
+        },
+        {
+          "label": "Global",
+          "dir": "Configuration-Global"
+        },
+        {
+          "label": "History",
+          "dir": "Configuration-History"
+        },
+        {
+          "label": "Quickstart",
+          "dir": "Configuration-Quickstart"
+        }
+      ]
+    },
+    {
+      "label": "Data Operations",
+      "dir": "DataOperations",
+      "groups": [
+        {
+          "label": "Alias",
+          "dir": "DataOperations-Alias"
+        },
+        {
+          "label": "Collection",
+          "dir": "DataOperations-Collection"
+        },
+        {
+          "label": "Database",
+          "dir": "DataOperations-Database"
+        },
+        {
+          "label": "Index",
+          "dir": "DataOperations-Index"
+        },
+        {
+          "label": "Partition",
+          "dir": "DataOperations-Partition"
+        },
+        {
+          "label": "Role",
+          "dir": "DataOperations-Role"
+        },
+        {
+          "label": "User",
+          "dir": "DataOperations-User"
+        },
+        {
+          "label": "Vector",
+          "dir": "DataOperations-Vector"
+        },
+        {
+          "label": "ExternalCollectionRefresh",
+          "dir": "DataOperations-ExternalCollectionRefresh"
+        }
+      ]
+    }
+  ]
+}
