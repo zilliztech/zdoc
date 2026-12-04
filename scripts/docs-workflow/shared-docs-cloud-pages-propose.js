@@ -1954,6 +1954,12 @@ async function proposeCloudPages({
         }
         for (const outcome of pageOutcomes.values()) {
             if (outcome.draft) continue
+            // A page whose only proposal is advisory has nothing to gate; saying "no proposal"
+            // would contradict the actionable flag it does carry.
+            if (outcome.actionable) {
+                outcome.gate = { status: 'advisory', diagnostics: [] }
+                continue
+            }
             if (outcome.gate.status !== 'not_applicable') continue
             if (outcome.rejected) outcome.gate = { status: 'rejected', diagnostics: outcome.rejected_reason ? [outcome.rejected_reason] : [] }
             else outcome.gate = { status: 'no_proposal', diagnostics: [] }
