@@ -1,0 +1,209 @@
+'use strict'
+
+// Agent sandbox manifest: the allowlist contract shared by the CLI, Terraform,
+// and cloud-sdk refresh agents (design/13 §2.4, D12).
+//
+// The manifest is the ONLY thing the model may treat as input, and the ONLY
+// declaration of what may leave the sandbox. It is built on the host from a
+// staging directory, copied read-only into the sandbox, and re-validated when
+// the outputs are collected. Nothing here is product-specific: roles are
+// generic (fragment / diff / skeleton / evidence / seeds) and the required set
+// is injected by the instance adapter.
+
+const crypto = require('node:crypto')
+const fs = require('node:fs')
+const path = require('node:path')
+
+const SHA256 = /^[a-f0-9]{64}$/
+const PRODUCT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const SAFE_RELATIVE_PATH = /^(?![\\/])(?!.*(?:^|\/)\.\.(?:\/|$))[A-Za-z0-9._/-]+$/
+const ROLES = new Set(['fragment', 'diff', 'skeleton', 'evidence', 'seeds'])
+const MANIFEST_KEYS = ['allowedCommands', 'batchId', 'createdAt', 'groupId', 'inputs', 'limits', 'outputs', 'product', 'schemaVersion']
+const INPUT_KEYS = ['bytes', 'path', 'role', 'sha256']
+const OUTPUT_KEYS = ['patch']
+const LIMIT_KEYS = ['maxChars', 'targetChars']
+
+function fail(code, message) {
+  throw new Error(`${code}: ${message}`)
+}
+
+function assertSafeRelativePath(value, label) {
+  if (typeof value !== 'string' || !SAFE_RELATIVE_PATH.test(value)) {
+    fail('AGENT_SANDBOX_PATH_INVALID', `${label}: ${value}`)
+  }
+  if (path.isAbsolute(value) || value.split('/').includes('..')) {
+    fail('AGENT_SANDBOX_PATH_INVALID', `${label}: ${value}`)
+  }
+  return value
+}
+
+function assertExactKeys(value, expected, label) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) fail('AGENT_SANDBOX_SHAPE', `${label} must be an object`)
+  const actual = Object.keys(value).sort()
+  const wanted = [...expected].sort()
+  if (JSON.stringify(actual) !== JSON.stringify(wanted)) {
+    fail('AGENT_SANDBOX_KEYS', `${label} must have exactly [${wanted.join(', ')}], found [${actual.join(', ')}]`)
+  }
+}
+
+function assertInsideStaging(sourcePath, stagingRoot, label) {
+  const resolved = fs.realpathSync(sourcePath)
+  const root = fs.realpathSync(stagingRoot)
+  const relative = path.relative(root, resolved)
+  if (relative.startsWith('..') || path.isAbsolute(relative)) {
+    fail('AGENT_SANDBOX_SOURCE_OUTSIDE_STAGING', `${label}: ${resolved}`)
+  }
+  return {resolved, relative: relative.split(path.sep).join('/')}
+}
+
+function canonicalJson(value) {
+  if (Array.isArray(value)) return value.map(canonicalJson)
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonicalJson(value[key])]))
+  }
+  return value
+}
+
+function canonicalText(value) {
+  return JSON.stringify(canonicalJson(value))
+}
+
+function assertAllowedCommandList(commands) {
+  if (!Array.isArray(commands) || commands.length === 0) {
+    fail('AGENT_SANDBOX_COMMANDS_EMPTY', 'allowedCommands must be non-empty')
+  }
+  if (new Set(commands).size !== commands.length) {
+    fail('AGENT_SANDBOX_COMMANDS_DUPLICATE', 'allowedCommands must be unique')
+  }
+  for (const command of commands) {
+    if (typeof command !== 'string' || command.length === 0 || command.length > 200) {
+      fail('AGENT_SANDBOX_COMMAND_INVALID', String(command))
+    }
+    if (/[\u0000-\u001f\u007f]/.test(command)) fail('AGENT_SANDBOX_COMMAND_INVALID', JSON.stringify(command))
+  }
+}
+
+function sha256Bytes(bytes) {
+  return crypto.createHash('sha256').update(bytes).digest('hex')
+}
+
+function sha256File(file) {
+  return sha256Bytes(fs.readFileSync(file))
+}
+
+/** Build the allowlist manifest for one batch. `inputs` are host-side source
+ * files under `stagingRoot`; each is copied into the sandbox under
+ * `in/<relative source path>` and bound by SHA-256. */
+function buildAgentManifest({
+  product,
+  batchId,
+  groupId,
+  stagingRoot,
+  inputs,
+  allowedCommands,
+  limits,
+  requiredRoles = ['fragment', 'diff', 'skeleton'],
+  createdAt = new Date().toISOString(),
+}) {
+  if (!PRODUCT.test(product || '')) fail('AGENT_SANDBOX_PRODUCT_INVALID', String(product))
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(batchId || '')) fail('AGENT_SANDBOX_BATCH_INVALID', String(batchId))
+  if (!/^[A-Za-z][A-Za-z0-9._-]{0,127}$/.test(groupId || '')) fail('AGENT_SANDBOX_GROUP_INVALID', String(groupId))
+  if (!Array.isArray(inputs) || inputs.length === 0) fail('AGENT_SANDBOX_INPUTS_EMPTY', 'inputs must be non-empty')
+  assertAllowedCommandList(allowedCommands)
+  assertLimits(limits)
+
+  const records = []
+  const seenPaths = new Set()
+  for (const input of inputs) {
+    if (!ROLES.has(input.role)) fail('AGENT_SANDBOX_ROLE_INVALID', String(input.role))
+    const {relative} = assertInsideStaging(input.sourcePath, stagingRoot, input.role)
+    const sandboxPath = `in/${relative}`
+    assertSafeRelativePath(sandboxPath, 'sandbox input path')
+    if (seenPaths.has(sandboxPath)) fail('AGENT_SANDBOX_INPUT_DUPLICATE', sandboxPath)
+    seenPaths.add(sandboxPath)
+    const bytes = fs.statSync(input.sourcePath).size
+    records.push({
+      role: input.role,
+      path: sandboxPath,
+      sha256: sha256File(input.sourcePath),
+      bytes,
+    })
+  }
+  for (const role of requiredRoles) {
+    if (!records.some(record => record.role === role)) {
+      fail('AGENT_SANDBOX_REQUIRED_ROLE', `missing required role ${role}`)
+    }
+  }
+
+  const manifest = {
+    schemaVersion: '1.0',
+    product,
+    batchId,
+    groupId,
+    inputs: records,
+    allowedCommands: [...allowedCommands],
+    outputs: {patch: 'out/patch.json'},
+    limits,
+    createdAt,
+  }
+  validateAgentManifest(manifest)
+  return manifest
+}
+
+function assertLimits(limits) {
+  if (!limits || typeof limits !== 'object' || Array.isArray(limits)) fail('AGENT_SANDBOX_LIMITS', 'limits required')
+  const target = limits.targetChars
+  const max = limits.maxChars
+  if (!Number.isInteger(target) || target <= 0) fail('AGENT_SANDBOX_LIMITS', 'targetChars must be a positive integer')
+  if (!Number.isInteger(max) || max < target) fail('AGENT_SANDBOX_LIMITS', 'maxChars must be >= targetChars')
+}
+
+function validateAgentManifest(manifest) {
+  assertExactKeys(manifest, MANIFEST_KEYS, 'manifest')
+  if (manifest.schemaVersion !== '1.0') fail('AGENT_SANDBOX_VERSION', String(manifest.schemaVersion))
+  if (!PRODUCT.test(manifest.product || '')) fail('AGENT_SANDBOX_PRODUCT_INVALID', String(manifest.product))
+  if (typeof manifest.createdAt !== 'string' || Number.isNaN(new Date(manifest.createdAt).getTime())) {
+    fail('AGENT_SANDBOX_CREATED_AT', String(manifest.createdAt))
+  }
+  assertLimits(manifest.limits)
+  assertAllowedCommandList(manifest.allowedCommands)
+  assertExactKeys(manifest.outputs, OUTPUT_KEYS, 'outputs')
+  assertSafeRelativePath(manifest.outputs.patch, 'outputs.patch')
+  if (!manifest.outputs.patch.startsWith('out/')) {
+    fail('AGENT_SANDBOX_OUTPUT_OUTSIDE_OUT', 'declared outputs must live under out/')
+  }
+  if (!Array.isArray(manifest.inputs) || manifest.inputs.length === 0) fail('AGENT_SANDBOX_INPUTS_EMPTY', 'inputs')
+  const seenPaths = new Set()
+  for (const input of manifest.inputs) {
+    assertExactKeys(input, INPUT_KEYS, 'input')
+    if (!ROLES.has(input.role)) fail('AGENT_SANDBOX_ROLE_INVALID', String(input.role))
+    assertSafeRelativePath(input.path, 'input.path')
+    if (!input.path.startsWith('in/')) fail('AGENT_SANDBOX_INPUT_OUTSIDE_IN', input.path)
+    if (!SHA256.test(input.sha256 || '')) fail('AGENT_SANDBOX_INPUT_SHA', input.path)
+    if (!Number.isInteger(input.bytes) || input.bytes < 0) fail('AGENT_SANDBOX_INPUT_BYTES', input.path)
+    if (seenPaths.has(input.path)) fail('AGENT_SANDBOX_INPUT_DUPLICATE', input.path)
+    seenPaths.add(input.path)
+  }
+  return manifest
+}
+
+function parseAgentManifest(text) {
+  let manifest
+  try {
+    manifest = JSON.parse(text)
+  } catch (error) {
+    fail('AGENT_SANDBOX_MANIFEST_JSON', error.message)
+  }
+  return validateAgentManifest(manifest)
+}
+
+module.exports = {
+  SHA256,
+  canonicalText,
+  assertExactKeys,
+  assertSafeRelativePath,
+  buildAgentManifest,
+  parseAgentManifest,
+  sha256File,
+  validateAgentManifest,
+}
