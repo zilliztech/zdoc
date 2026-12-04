@@ -44,7 +44,7 @@ Dedicated クラスターについて、Zilliz Cloud は次のクラスタータ
 
 ### Capacity-optimized クラスター\{#capacity-optimized-cluster}
 
-- 大規模データセットの処理向けに設計されており、Performance-optimized に比べて検索性能は抑えられる一方で、5 倍のデータ容量を備えています。
+- 大規模なデータセットの処理向けに設計されており、Performance-optimized クラスターの 4 倍のデータ容量を誇りますが、検索パフォーマンスは控えめです。
 
 - 大規模な非構造化データ検索、著作権検出、本人確認に最適です。
 
@@ -52,7 +52,7 @@ Dedicated クラスターについて、Zilliz Cloud は次のクラスタータ
 
 - 超大規模でコスト重視のワークロードに最適です。
 
-- 低コストで大量のデータを保存する必要があるアプリケーションに最適です。Tiered-storage クラスターの容量は Capacity-optimized クラスターの 4 倍です。
+- 大量のデータを低コストで保存する必要があるアプリケーションに最適です。Tiered-storage クラスターの容量は、Capacity-optimized クラスターの 5 倍です。
 
 このコマンドをオプションなしで実行すると、一連の対話型プロンプトが開始されます。
 

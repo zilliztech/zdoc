@@ -10611,9 +10611,9 @@
       "translatedAt": "2026-10-25T16:57:07.481Z"
     },
     "content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-create.md": {
-      "sourceHash": "2201f07cc06c7ad87b62259c7049a423e0677f1420f8b10494f10f48d38030e4",
+      "sourceHash": "494d992f8baf6f295c6936e1739a30eae5ff5fcf7bde00b08fba8d44fb55ae09",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-create.md",
-      "translatedAt": "2026-10-25T16:57:07.481Z"
+      "translatedAt": "2026-12-04T03:42:13.614Z"
     },
     "content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-delete.md": {
       "sourceHash": "6f684fdf9b4ba31842e6bc7be50ec7584cff2e137da9e370a37efa17388285cd",
