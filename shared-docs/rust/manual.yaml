@@ -9,7 +9,9 @@ metadata:
   Client/:
     sidebar_position: 1
   Client/CacheConfig.md:
-    description: Static entry points to tune the process-wide schema and last-DML-timestamp caches.
+    description: >-
+      Static entry points to tune the process-wide schema and last-DML-timestamp
+      caches.
     keywords:
       - CacheConfig
       - cache
