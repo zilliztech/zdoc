@@ -1755,6 +1755,7 @@ async function testSupademoStripsTrackingParamsFromEmbedIds() {
       ['cmwxafqzn3p0kbnwwpbg?utm_source=link', 'cmwxafqzn3p0kbnwwpbg'],
       ['cmwxafqzn3p0kbnwwpbg?utm_source=link&foo=bar', 'cmwxafqzn3p0kbnwwpbg'],
       ['cmwxafqzn3p0kbnwwpbg&utm_source=link', 'cmwxafqzn3p0kbnwwpbg'],
+      ['https://app.supademo.com/embed/cmwxafqzn3p0kbnwwpbg?utm_source=link', 'cmwxafqzn3p0kbnwwpbg'],
       [' cmwxafqzn3p0kbnwwpbg ', 'cmwxafqzn3p0kbnwwpbg'],
     ];
     for (const [raw, expected] of cases) {

@@ -149,11 +149,18 @@ Five rules:
 - Embed ids published to MDX must be bare Supademo ids: no `?utm_source=...` or any other
   query string. The Supademo add-on record in Feishu sometimes carries tracking params when
   the id was copied from a shared (personalized) link instead of the dashboard.
-- `larkDocWriter.__supademo` now strips everything from the first `?`/`&` when rendering,
-  so a dirty id in Feishu can no longer leak tracking params into published pages (the
-  2026-12-03 audit found 36 such embeds across 21 docs; all were cleaned at the Feishu
-  source). When adding or re-recording demos, copy the id from the Supademo dashboard,
-  never from a shared link — share links append `?utm_source=link`.
+- `larkDocWriter.__supademo` strips everything from the first `?`/`&` (and any whole-share
+  URL prefix), so a dirty id in Feishu renders as the bare id from the next regeneration on.
+  Two layers to keep apart when auditing (2026-12-03):
+  - **Feishu source**: 36 dirty add-on blocks across 21 docs — all cleaned at the source, so
+    Fetch no longer regurgitates dirty ids.
+  - **Checked-in MDX**: 93 dirty tags across 54 pages (en 32 / zh-CN 29 / ja-JP 32) were
+    baked in by earlier Fetch runs; they remain until each page regenerates — en on the next
+    Fetch, zh-CN on its Fetch, ja-JP following en in the build. Do not hand-edit these
+    `content/`/`i18n/` files on master; the writer-side strip makes every regeneration emit
+    bare ids.
+- When adding or re-recording demos, copy the id from the Supademo dashboard, never from a
+  shared link — share links append `?utm_source=link`.
 
 ## Pilot-verified pitfalls (2026-11-30, G4 quick-start on UAT)
 
