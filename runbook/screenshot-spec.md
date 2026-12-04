@@ -144,6 +144,17 @@ Five rules:
   opportunistically when the vendor changes their UI; never block on them.
 - Diagrams: refresh only when the architecture they describe changes.
 
+## Supademo embed hygiene
+
+- Embed ids published to MDX must be bare Supademo ids: no `?utm_source=...` or any other
+  query string. The Supademo add-on record in Feishu sometimes carries tracking params when
+  the id was copied from a shared (personalized) link instead of the dashboard.
+- `larkDocWriter.__supademo` now strips everything from the first `?`/`&` when rendering,
+  so a dirty id in Feishu can no longer leak tracking params into published pages (the
+  2026-12-03 audit found 36 such embeds across 21 docs; all were cleaned at the Feishu
+  source). When adding or re-recording demos, copy the id from the Supademo dashboard,
+  never from a shared link — share links append `?utm_source=link`.
+
 ## Pilot-verified pitfalls (2026-11-30, G4 quick-start on UAT)
 
 | Pitfall | Symptom | Rule that prevents it |

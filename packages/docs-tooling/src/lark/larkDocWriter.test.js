@@ -1747,6 +1747,27 @@ async function testChapterHatSkippedWhenEveryRowInChapterIsGatedOut() {
   }
 }
 
+async function testSupademoStripsTrackingParamsFromEmbedIds() {
+  const writer = new LarkDocWriter('', '', 'default');
+  try {
+    const cases = [
+      ['cmwxafqzn3p0kbnwwpbg', 'cmwxafqzn3p0kbnwwpbg'],
+      ['cmwxafqzn3p0kbnwwpbg?utm_source=link', 'cmwxafqzn3p0kbnwwpbg'],
+      ['cmwxafqzn3p0kbnwwpbg?utm_source=link&foo=bar', 'cmwxafqzn3p0kbnwwpbg'],
+      ['cmwxafqzn3p0kbnwwpbg&utm_source=link', 'cmwxafqzn3p0kbnwwpbg'],
+      [' cmwxafqzn3p0kbnwwpbg ', 'cmwxafqzn3p0kbnwwpbg'],
+    ];
+    for (const [raw, expected] of cases) {
+      const out = await writer.__supademo({ record: JSON.stringify({ id: raw, isShowcase: false }) }, 0);
+      assert.equal(out, `<Supademo id="${expected}" title=""  />`);
+    }
+    const showcase = await writer.__supademo({ record: JSON.stringify({ id: 'recabc123?utm_source=link', isShowcase: true }) }, 4);
+    assert.equal(showcase, '    <Supademo id="recabc123" title="" isShowcase />');
+  } finally {
+    writer.destroy();
+  }
+}
+
 async function run() {
   await testPlainWriterSidebarSkipsSharedManualResolution();
   await testChapterHatsRenderInsideTableSecondarySidebarOnlyWhenChapterIsSet();
@@ -1770,6 +1791,7 @@ async function run() {
   testHeadingCleanupStillRemovesActualHtmlTags();
   await testConvertedHeadingLinkDropsVisibilitySuffixes();
   await testConvertedAnchorLinkToleratesTargetWithoutBlocks();
+  await testSupademoStripsTrackingParamsFromEmbedIds();
   testFeatureCardMarkerParserAcceptsReadableSpacing();
   await testCalloutPreservesMarkdownBody();
   await testCalloutStripsStyledTitleMarkers();
