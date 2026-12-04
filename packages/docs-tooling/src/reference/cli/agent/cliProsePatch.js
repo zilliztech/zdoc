@@ -14,6 +14,7 @@ const PATCH_KEYS = ['batchId', 'items', 'notes', 'schemaVersion']
 const ITEM_KEYS = ['command', 'description', 'options', 'shellCompletion', 'summary', 'x-i18n']
 const PROSE_FIELDS = ['summary', 'description', 'shellCompletion']
 const LOCALES = ['zh-CN', 'ja-JP']
+const FLAG_OR_ARGUMENT = /^(?:--[a-z0-9][a-z0-9-]*|[A-Z][A-Z0-9_]*)$/
 const NOTE_KEYS = ['command', 'field', 'reason']
 
 function fail(code, message) {
@@ -37,8 +38,11 @@ function validateProsePatch(patch, manifest) {
   }
   if (patch.schemaVersion !== '1.0') fail('CLI_PATCH_VERSION', String(patch.schemaVersion))
   if (patch.batchId !== manifest.batchId) fail('CLI_PATCH_BATCH_MISMATCH', `${patch.batchId} != ${manifest.batchId}`)
-  if (!Array.isArray(patch.items) || patch.items.length === 0) fail('CLI_PATCH_ITEMS_EMPTY', 'items must be non-empty')
+  if (!Array.isArray(patch.items)) fail('CLI_PATCH_ITEMS_EMPTY', 'items must be an array')
   if (patch.notes !== undefined && !Array.isArray(patch.notes)) fail('CLI_PATCH_NOTES', 'notes must be an array')
+  if (patch.items.length === 0 && (!patch.notes || patch.notes.length === 0)) {
+    fail('CLI_PATCH_ITEMS_EMPTY', 'a batch must carry at least one edit or one note')
+  }
 
   const allowed = new Set(manifest.allowedCommands)
   const seen = new Set()
@@ -60,7 +64,7 @@ function validateProsePatch(patch, manifest) {
     if (item.options !== undefined) {
       assertObject(item.options, `${item.command}.options`)
       for (const [flag, text] of Object.entries(item.options)) {
-        if (!/^--[a-z0-9][a-z0-9-]*$/.test(flag)) fail('CLI_PATCH_FLAG_INVALID', flag)
+        if (!FLAG_OR_ARGUMENT.test(flag)) fail('CLI_PATCH_FLAG_INVALID', flag)
         assertNonEmptyString(text, `${item.command}.options.${flag}`)
         edits += 1
       }
@@ -81,7 +85,7 @@ function validateProsePatch(patch, manifest) {
         if (localized.options !== undefined) {
           assertObject(localized.options, `${item.command}.${locale}.options`)
           for (const [flag, text] of Object.entries(localized.options)) {
-            if (!/^--[a-z0-9][a-z0-9-]*$/.test(flag)) fail('CLI_PATCH_FLAG_INVALID', `${locale}.${flag}`)
+            if (!FLAG_OR_ARGUMENT.test(flag)) fail('CLI_PATCH_FLAG_INVALID', `${locale}.${flag}`)
             assertNonEmptyString(text, `${item.command}.${locale}.options.${flag}`)
             edits += 1
           }
@@ -101,8 +105,9 @@ function validateProsePatch(patch, manifest) {
   return patch
 }
 
-/** Everything the patch may NOT change. Compared before/after apply so a
- * mis-shaped patch cannot smuggle structural edits in through a prose key. */
+/** Everything the patch may NOT change. Compared before/after apply as
+ * defense in depth: the real boundary is the fixed assignment list above, and
+ * this projection catches any future edit that widens it by accident. */
 function structuralProjection(command) {
   const {summary, description, shellCompletion, options, 'x-i18n': i18n, ...rest} = command
   const projection = {...rest}
@@ -130,12 +135,20 @@ function clone(value) {
   return JSON.parse(JSON.stringify(value))
 }
 
-/** Apply a validated patch to one fragment group. Only existing prose nodes
- * are writable: a field the fragment does not carry is a structural addition
- * and must go through host seeding, not the model. */
-function applyProsePatch(fragment, patch) {
+/** Apply a patch that the manifest authorises. The manifest is required so
+ * validation and application cannot diverge; duplicate commands in the
+ * fragment fail closed instead of resolving last-wins. Only existing prose
+ * nodes are writable: a field the fragment does not carry is a structural
+ * addition and must go through host seeding, not the model. */
+function applyProsePatch(fragment, patch, manifest) {
+  if (!manifest) fail('CLI_PATCH_MANIFEST_REQUIRED', 'applyProsePatch requires the batch manifest')
+  validateProsePatch(patch, manifest)
   const updated = clone(fragment)
-  const byCommand = new Map(updated.commands.map(command => [command.command, command]))
+  const byCommand = new Map()
+  for (const command of updated.commands) {
+    if (byCommand.has(command.command)) fail('CLI_PATCH_DUPLICATE_COMMAND', command.command)
+    byCommand.set(command.command, command)
+  }
   const applied = []
   for (const item of patch.items) {
     const command = byCommand.get(item.command)
@@ -161,7 +174,7 @@ function applyProsePatch(fragment, patch) {
         if (!target) fail('CLI_PATCH_UNKNOWN_LOCALE', `${item.command} ${locale}`)
         for (const field of PROSE_FIELDS) {
           if (localized[field] === undefined) continue
-          if (command[field] === undefined) fail('CLI_PATCH_FIELD_NOT_WRITABLE', `${item.command}.${locale}.${field}`)
+          if (target[field] === undefined) fail('CLI_PATCH_FIELD_NOT_WRITABLE', `${item.command}.${locale}.${field}`)
           target[field] = localized[field]
           applied.push({command: item.command, path: `${locale}.${field}`})
         }

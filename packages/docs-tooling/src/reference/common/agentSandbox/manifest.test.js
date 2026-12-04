@@ -9,8 +9,15 @@ const test = require('node:test')
 
 const {buildAgentManifest, parseAgentManifest, sha256File, validateAgentManifest} = require('./manifest')
 
+const TEMP_DIRS = []
+
+test.after(() => {
+  for (const directory of TEMP_DIRS) fs.rmSync(directory, {recursive: true, force: true})
+})
+
 function tempStaging() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-staging-'))
+  TEMP_DIRS.push(root)
   fs.writeFileSync(path.join(root, 'fragment.json'), '{"schemaVersion":"1.0","commands":[]}\n')
   fs.mkdirSync(path.join(root, 'diff'))
   fs.writeFileSync(path.join(root, 'diff', 'fragment.json'), '{"entries":[]}\n')
@@ -47,7 +54,7 @@ test('buildAgentManifest binds every input by SHA-256 with sandbox paths', () =>
   const manifest = build(staging)
   assert.equal(manifest.schemaVersion, '1.0')
   assert.equal(manifest.product, 'zilliz-cli')
-  assert.deepEqual(manifest.outputs, {patch: 'out/patch.json', notes: 'out/notes.json'})
+  assert.deepEqual(manifest.outputs, {patch: 'out/patch.json'})
   assert.equal(manifest.inputs.length, 4)
   const fragment = manifest.inputs.find(input => input.role === 'fragment')
   assert.equal(fragment.path, 'in/fragment.json')
@@ -72,7 +79,7 @@ test('buildAgentManifest fails closed on duplicate inputs and missing roles', ()
   const staging = tempStaging()
   assert.throws(
     () => build(staging, {inputs: [...inputs(staging), {role: 'seeds', sourcePath: path.join(staging, 'seeds', 'zh.json')}]}),
-    /AGENT_SANDBOX_INPUT_DUPLICATE|AGENT_SANDBOX_SOURCE_OUTSIDE_STAGING/,
+    /AGENT_SANDBOX_INPUT_DUPLICATE/,
   )
   assert.throws(
     () => build(staging, {inputs: inputs(staging).filter(input => input.role !== 'skeleton')}),
@@ -103,6 +110,13 @@ test('parseAgentManifest rejects extra keys, non-in paths, and bad digests', () 
   const badOutput = JSON.parse(JSON.stringify(manifest))
   badOutput.outputs.patch = 'in/patch.json'
   assert.throws(() => parseAgentManifest(JSON.stringify(badOutput)), /AGENT_SANDBOX_OUTPUT_OUTSIDE_OUT/)
+  const notesChannel = JSON.parse(JSON.stringify(manifest))
+  notesChannel.outputs.notes = 'out/notes.json'
+  assert.throws(() => parseAgentManifest(JSON.stringify(notesChannel)), /AGENT_SANDBOX_KEYS/)
+  assert.throws(
+    () => build(staging, {allowedCommands: ['zilliz backup create\nrm -rf /']}),
+    /AGENT_SANDBOX_COMMAND_INVALID/,
+  )
   assert.throws(() => parseAgentManifest('{'), /AGENT_SANDBOX_MANIFEST_JSON/)
 })
 

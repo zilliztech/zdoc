@@ -20,7 +20,7 @@ const SAFE_RELATIVE_PATH = /^(?![\\/])(?!.*(?:^|\/)\.\.(?:\/|$))[A-Za-z0-9._/-]+
 const ROLES = new Set(['fragment', 'diff', 'skeleton', 'evidence', 'seeds'])
 const MANIFEST_KEYS = ['allowedCommands', 'batchId', 'createdAt', 'groupId', 'inputs', 'limits', 'outputs', 'product', 'schemaVersion']
 const INPUT_KEYS = ['bytes', 'path', 'role', 'sha256']
-const OUTPUT_KEYS = ['notes', 'patch']
+const OUTPUT_KEYS = ['patch']
 const LIMIT_KEYS = ['maxChars', 'targetChars']
 
 function fail(code, message) {
@@ -56,6 +56,33 @@ function assertInsideStaging(sourcePath, stagingRoot, label) {
   return {resolved, relative: relative.split(path.sep).join('/')}
 }
 
+function canonicalJson(value) {
+  if (Array.isArray(value)) return value.map(canonicalJson)
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonicalJson(value[key])]))
+  }
+  return value
+}
+
+function canonicalText(value) {
+  return JSON.stringify(canonicalJson(value))
+}
+
+function assertAllowedCommandList(commands) {
+  if (!Array.isArray(commands) || commands.length === 0) {
+    fail('AGENT_SANDBOX_COMMANDS_EMPTY', 'allowedCommands must be non-empty')
+  }
+  if (new Set(commands).size !== commands.length) {
+    fail('AGENT_SANDBOX_COMMANDS_DUPLICATE', 'allowedCommands must be unique')
+  }
+  for (const command of commands) {
+    if (typeof command !== 'string' || command.length === 0 || command.length > 200) {
+      fail('AGENT_SANDBOX_COMMAND_INVALID', String(command))
+    }
+    if (/[\u0000-\u001f\u007f]/.test(command)) fail('AGENT_SANDBOX_COMMAND_INVALID', JSON.stringify(command))
+  }
+}
+
 function sha256Bytes(bytes) {
   return crypto.createHash('sha256').update(bytes).digest('hex')
 }
@@ -82,12 +109,7 @@ function buildAgentManifest({
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(batchId || '')) fail('AGENT_SANDBOX_BATCH_INVALID', String(batchId))
   if (!/^[A-Za-z][A-Za-z0-9._-]{0,127}$/.test(groupId || '')) fail('AGENT_SANDBOX_GROUP_INVALID', String(groupId))
   if (!Array.isArray(inputs) || inputs.length === 0) fail('AGENT_SANDBOX_INPUTS_EMPTY', 'inputs must be non-empty')
-  if (!Array.isArray(allowedCommands) || allowedCommands.length === 0) {
-    fail('AGENT_SANDBOX_COMMANDS_EMPTY', 'allowedCommands must be non-empty')
-  }
-  if (new Set(allowedCommands).size !== allowedCommands.length) {
-    fail('AGENT_SANDBOX_COMMANDS_DUPLICATE', 'allowedCommands must be unique')
-  }
+  assertAllowedCommandList(allowedCommands)
   assertLimits(limits)
 
   const records = []
@@ -120,7 +142,7 @@ function buildAgentManifest({
     groupId,
     inputs: records,
     allowedCommands: [...allowedCommands],
-    outputs: {patch: 'out/patch.json', notes: 'out/notes.json'},
+    outputs: {patch: 'out/patch.json'},
     limits,
     createdAt,
   }
@@ -144,16 +166,10 @@ function validateAgentManifest(manifest) {
     fail('AGENT_SANDBOX_CREATED_AT', String(manifest.createdAt))
   }
   assertLimits(manifest.limits)
-  if (!Array.isArray(manifest.allowedCommands) || manifest.allowedCommands.length === 0) {
-    fail('AGENT_SANDBOX_COMMANDS_EMPTY', 'allowedCommands must be non-empty')
-  }
-  if (new Set(manifest.allowedCommands).size !== manifest.allowedCommands.length) {
-    fail('AGENT_SANDBOX_COMMANDS_DUPLICATE', 'allowedCommands must be unique')
-  }
+  assertAllowedCommandList(manifest.allowedCommands)
   assertExactKeys(manifest.outputs, OUTPUT_KEYS, 'outputs')
   assertSafeRelativePath(manifest.outputs.patch, 'outputs.patch')
-  assertSafeRelativePath(manifest.outputs.notes, 'outputs.notes')
-  if (!manifest.outputs.patch.startsWith('out/') || !manifest.outputs.notes.startsWith('out/')) {
+  if (!manifest.outputs.patch.startsWith('out/')) {
     fail('AGENT_SANDBOX_OUTPUT_OUTSIDE_OUT', 'declared outputs must live under out/')
   }
   if (!Array.isArray(manifest.inputs) || manifest.inputs.length === 0) fail('AGENT_SANDBOX_INPUTS_EMPTY', 'inputs')
@@ -183,6 +199,7 @@ function parseAgentManifest(text) {
 
 module.exports = {
   SHA256,
+  canonicalText,
   assertExactKeys,
   assertSafeRelativePath,
   buildAgentManifest,

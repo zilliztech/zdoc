@@ -26,11 +26,12 @@ function fragment() {
         synopsis: 'zilliz backup create',
         options: [
           {kind: 'option', flag: '--cluster-id', aliases: [], type: 'string', required: true, requiredUnless: null, description: '    Old cluster id.'},
+          {kind: 'argument', flag: 'ORG_ID', aliases: [], type: 'string', required: false, requiredUnless: null, description: '    Old org.'},
         ],
         examples: 'zilliz backup create --cluster-id in01-x',
         'x-i18n': {
-          'zh-CN': {summary: '创建备份。', description: '旧描述。', options: {'--cluster-id': '    旧集群 ID。'}},
-          'ja-JP': {summary: 'バックアップを作成します。', description: '古い説明。', options: {'--cluster-id': '    古いクラスター ID。'}},
+          'zh-CN': {summary: '创建备份。', description: '旧描述。', options: {'--cluster-id': '    旧集群 ID。', ORG_ID: '    旧组织。'}},
+          'ja-JP': {summary: 'バックアップを作成します。', description: '古い説明。', options: {'--cluster-id': '    古いクラスター ID。', ORG_ID: '    古い組織。'}},
         },
       },
     ],
@@ -59,7 +60,7 @@ test('a node-level prose patch updates only the touched prose fields', () => {
     },
   ])
   validateProsePatch(prosePatch, MANIFEST)
-  const {fragment: updated, applied} = applyProsePatch(original, prosePatch)
+  const {fragment: updated, applied} = applyProsePatch(original, prosePatch, MANIFEST)
 
   const command = updated.commands[0]
   assert.equal(command.summary, 'Creates a cluster backup.')
@@ -72,6 +73,21 @@ test('a node-level prose patch updates only the touched prose fields', () => {
   assert.equal(original.commands[0].summary, 'Creates a backup.', 'input fragment must not be mutated')
   assert.ok(applied.some(entry => entry.path === 'options.--cluster-id'))
   assert.ok(applied.some(entry => entry.path === 'zh-CN.options.--cluster-id'))
+})
+
+test('positional arguments from the fragment option table are patchable', () => {
+  const original = fragment()
+  const prosePatch = patch([
+    {
+      command: 'zilliz backup create',
+      options: {ORG_ID: '    Indicates the organization.'},
+      'x-i18n': {'zh-CN': {options: {ORG_ID: '    指示组织。'}}},
+    },
+  ])
+  validateProsePatch(prosePatch, MANIFEST)
+  const {fragment: updated} = applyProsePatch(original, prosePatch, MANIFEST)
+  assert.equal(updated.commands[0].options[1].description, '    Indicates the organization.')
+  assert.equal(updated.commands[0]['x-i18n']['zh-CN'].options.ORG_ID, '    指示组织。')
 })
 
 test('the patch contract rejects structural keys outright', () => {
@@ -99,6 +115,10 @@ test('the patch contract enforces manifest commands, batch identity, and non-emp
     /CLI_PATCH_ITEM_EMPTY/,
   )
   assert.throws(
+    () => validateProsePatch(patch([], {}), MANIFEST),
+    /CLI_PATCH_ITEMS_EMPTY/,
+  )
+  assert.throws(
     () => validateProsePatch(patch([{command: 'zilliz backup create', summary: '  '}]), MANIFEST),
     /CLI_PATCH_VALUE_INVALID/,
   )
@@ -108,31 +128,56 @@ test('the patch contract enforces manifest commands, batch identity, and non-emp
   )
 })
 
-test('the patch contract rejects unknown options, unknown commands, and unknown locales at apply time', () => {
+test('apply requires the manifest and rejects unknown options/commands', () => {
   const original = fragment()
+  assert.throws(() => applyProsePatch(original, patch([{command: 'zilliz backup create', summary: 'x'}])), /CLI_PATCH_MANIFEST_REQUIRED/)
   assert.throws(
-    () => applyProsePatch(original, patch([{command: 'zilliz backup delete', summary: 'x'}])),
-    /CLI_PATCH_UNKNOWN_COMMAND/,
+    () => applyProsePatch(original, patch([{command: 'zilliz backup delete', summary: 'x'}]), MANIFEST),
+    /CLI_PATCH_COMMAND_NOT_ALLOWED/,
   )
   assert.throws(
-    () => applyProsePatch(original, patch([{command: 'zilliz backup create', options: {'--nope': 'x'}}])),
+    () => applyProsePatch(original, patch([{command: 'zilliz backup create', options: {'--nope': 'x'}}]), MANIFEST),
     /CLI_PATCH_UNKNOWN_OPTION/,
   )
   assert.throws(
-    () => applyProsePatch(original, patch([{command: 'zilliz backup create', 'x-i18n': {'zh-CN': {options: {'--nope': 'x'}}}}])),
+    () => applyProsePatch(original, patch([{command: 'zilliz backup create', 'x-i18n': {'zh-CN': {options: {'--nope': 'x'}}}}]), MANIFEST),
     /CLI_PATCH_UNKNOWN_OPTION/,
   )
 })
 
-test('fields the fragment does not carry are not writable', () => {
+test('fields the fragment does not carry are not writable, per locale too', () => {
   const original = fragment()
   assert.throws(
-    () => applyProsePatch(original, patch([{command: 'zilliz backup create', shellCompletion: 'new section'}])),
+    () => applyProsePatch(original, patch([{command: 'zilliz backup create', shellCompletion: 'new section'}]), MANIFEST),
+    /CLI_PATCH_FIELD_NOT_WRITABLE/,
+  )
+  const withoutLocaleSummary = fragment()
+  delete withoutLocaleSummary.commands[0]['x-i18n']['ja-JP'].summary
+  assert.throws(
+    () => applyProsePatch(withoutLocaleSummary, patch([{command: 'zilliz backup create', 'x-i18n': {'ja-JP': {summary: '新しい'}}}]), MANIFEST),
     /CLI_PATCH_FIELD_NOT_WRITABLE/,
   )
 })
 
-test('notes are validated but optional', () => {
+test('duplicate commands in a fragment fail closed instead of resolving last-wins', () => {
+  const original = fragment()
+  const duplicate = original.commands[0]
+  original.commands.push({...duplicate})
+  assert.throws(
+    () => applyProsePatch(original, patch([{command: 'zilliz backup create', summary: 'x'}]), MANIFEST),
+    /CLI_PATCH_DUPLICATE_COMMAND/,
+  )
+})
+
+test('notes-only batches express "nothing to change" without fake edits', () => {
+  const prosePatch = patch([], {notes: [{command: 'zilliz backup create', field: 'description', reason: 'no new evidence'}]})
+  validateProsePatch(prosePatch, MANIFEST)
+  const {fragment: updated, applied} = applyProsePatch(fragment(), prosePatch, MANIFEST)
+  assert.deepEqual(applied, [])
+  assert.equal(updated.commands[0].summary, 'Creates a backup.')
+})
+
+test('notes are validated when present', () => {
   validateProsePatch(patch([{command: 'zilliz backup create', summary: 'x'}], {notes: [
     {command: 'zilliz backup create', field: 'description', reason: 'no evidence in upstream help'},
   ]}), MANIFEST)
