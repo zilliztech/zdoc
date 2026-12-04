@@ -8,6 +8,17 @@ metadata:
     sidebar_position: 7
   Client/:
     sidebar_position: 1
+  Client/CacheConfig.md:
+    description: Static entry points to tune the process-wide schema and last-DML-timestamp caches.
+    keywords:
+      - CacheConfig
+      - cache
+      - capacity
+      - set_capacity
+      - get_capacity
+      - schema cache
+      - timestamp cache
+    sidebar_position: 10
   Collections/:
     sidebar_position: 2
   DataImport/:
@@ -49,7 +60,6 @@ exclude:
   - Management/RunningRequestNodeResult.md
   - Management/list_compaction_tasks.md
   - Management/optimize.md
-  - Client/CacheConfig.md
 milvus_values:
   endpoint: http://localhost:19530
   token: root:Milvus
