@@ -443,6 +443,18 @@ test('fails closed when the two checkouts are swapped instead of drafting from t
         }), /CLOUD_SOURCE_(?:PIN_MISSING|TRACK_MISSING|LOCK_ANCESTRY)/)
         assert.equal(calls, 0, 'a swapped pair must not reach the model')
         assert.equal(existsSync(path.join(fixture.outDir, 'cloud-pages-proposals.json')), false)
+
+        // A checkout that is not a Git repository at all is wiring, and is caught before the
+        // model is called rather than after the diff.
+        await assert.rejects(run(fixture, {
+            repoPath: path.join(root, 'not-a-checkout'),
+            fetchImpl: () => { calls += 1 },
+        }), /CLOUD_SOURCE_CHECKOUT_MISSING: --repo is not a Git checkout/)
+        await assert.rejects(run(fixture, {
+            sourceRepoPath: path.join(root, 'not-a-checkout-either'),
+            fetchImpl: () => { calls += 1 },
+        }), /CLOUD_SOURCE_CHECKOUT_MISSING: --source-repo is not a Git checkout/)
+        assert.equal(calls, 0)
     } finally { await cleanup() }
 })
 

@@ -820,6 +820,16 @@ async function proposeCloudPages({
     const docsRepo = path.resolve(repoPath)
     const sourceRepo = path.resolve(sourceRepoPath ?? repoPath)
     const sourceRepoFallback = sourceRepoPath === null || sourceRepoPath === undefined
+    // Both checkouts are wiring, and a wrong one is worth stopping for *before* the paid model
+    // call: the diff already fails on a bad SDK checkout, and the docs checkout only surfaces
+    // inside the sandbox build, which runs after every prompt.
+    for (const [label, directory] of new Map([['--repo', docsRepo], ['--source-repo', sourceRepo]])) {
+        try {
+            execFileSync('git', ['-C', directory, 'rev-parse', '--git-dir'], { stdio: 'ignore', timeout: 30_000 })
+        } catch {
+            fail(`CLOUD_SOURCE_CHECKOUT_MISSING: ${label} is not a Git checkout: ${directory}`)
+        }
+    }
 
     const configFile = path.join(groupDir, 'cloud-source.yaml')
     const lockFile = path.join(groupDir, 'cloud-source.lock.yaml')
