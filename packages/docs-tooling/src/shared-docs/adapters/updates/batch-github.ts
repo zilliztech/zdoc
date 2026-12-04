@@ -290,7 +290,6 @@ import {replayMetadataReader, type ReplayMetadataRow} from './guides-metadata-br
 const batchPinSha = (value: unknown): value is string => typeof value === 'string' && /^[0-9a-f]{40}$/.test(value) && !/^0+$/.test(value)
 const batchMasterProtectedExact = new Set([
   '.github/workflows/shared-guides-update.yml',
-  'package.json',
   'pnpm-lock.yaml',
   'pnpm-workspace.yaml',
 ])
