@@ -235,9 +235,10 @@ class PreparationTest(unittest.TestCase):
                         edge('assets/image.png', 'one', 'two', 'early')]:
             with self.subTest(suspect=suspect), self.assertRaisesRegex(p.Hold, 'BATCH_COLLATERAL_EDGE_UNPROVEN'):
                 verify([*history, suspect])
-        # Non-consumable repo metadata and upstream Variables.json (ignored by shared-docs)
-        # on a stopped commit must not spuriously block an independent batch.
-        for benign in ('scripts/config.json', 'site/en/menuStructure/en.json', 'site/en/Variables.json', 'site/zh-CN/doc.md', '.github/workflows/ci.yml'):
+        # Non-consumable repo metadata, upstream root scripts/agent configs, and upstream Variables.json
+        # (ignored by shared-docs) on a stopped commit must not spuriously block an independent batch.
+        for benign in ('scripts/config.json', 'site/en/menuStructure/en.json', 'site/en/Variables.json',
+                       'site/zh-CN/doc.md', '.github/workflows/ci.yml', 'check-link.js', '.agents/config.json'):
             with self.subTest(benign=benign):
                 self.assertEqual(len(verify([*history, edge(benign, 'one', 'two', 'early')])), 9)
 
