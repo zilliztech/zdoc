@@ -285,6 +285,10 @@ jobs:
           # redirect or a mistyped URL would otherwise diff unrelated history.
           test "$(git -C "$sdk_dir" config --get remote.origin.url)" = "$SDK_URL"
           test "$(git -C "$sdk_dir" rev-parse --is-shallow-repository)" = false
+          # Detach the default branch before materializing tracks: Git refuses to fetch into a
+          # branch that is currently checked out, and a watcher's track is often the default
+          # branch itself. The adapter reads objects through Git plumbing, never the worktree.
+          git -C "$sdk_dir" checkout --quiet --detach
           while IFS= read -r track; do
             [ -n "$track" ] || continue
             # Resolve from the full clone's own ref snapshot (no extra network round-trip), in
