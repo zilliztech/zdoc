@@ -1661,6 +1661,9 @@
       "id": "shared-docs",
       "paths": [
         "packages/docs-tooling/src/shared-docs/**",
+        "packages/docs-tooling/src/shared-docs/core/cloud-source.ts",
+        "packages/docs-tooling/src/shared-docs/adapters/cloud-source-diff.ts",
+        "packages/docs-tooling/src/shared-docs/testing/manual/cloud-source.test.ts",
         "shared-docs/**",
         ".github/workflows/shared-docs-lock.yml",
         ".github/workflows/shared-docs-validate.yml",
