@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "ec7a03ff04280b7b12821ad636069a3935056896",
+  "sourceCommit": "18b679e838d236517b3b1300351fe4f2df0f6625",
   "records": [
     {
       "manual": "cli",
@@ -70,7 +70,7 @@
     {
       "manual": "cli",
       "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-create.md",
-      "sourceHash": "2201f07cc06c7ad87b62259c7049a423e0677f1420f8b10494f10f48d38030e4"
+      "sourceHash": "494d992f8baf6f295c6936e1739a30eae5ff5fcf7bde00b08fba8d44fb55ae09"
     },
     {
       "manual": "cli",
