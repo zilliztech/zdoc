@@ -161,7 +161,9 @@
         "packages/docs-tooling/src/lark/sharedPageRenderIdentity*",
         "packages/docs-tooling/src/lark/sharedGroups*",
         "scripts/docs-workflow/guides-shared-sources*",
-        "scripts/docs-workflow/replay-shared-pages*"
+        "scripts/docs-workflow/replay-shared-pages*",
+        ".github/workflows/shared-docs-cloud-pages-refresh.yml",
+        "scripts/docs-workflow/shared-docs-cloud-pages-stage*"
       ],
       "checks": [
         "build:en",
@@ -207,6 +209,7 @@
         ".github/workflows/shared-docs-adopt-variant.yml",
         ".github/workflows/shared-docs-pin-drift-watchdog.yml",
         ".github/workflows/shared-docs-manual-update.yml",
+        ".github/workflows/shared-docs-cloud-pages-refresh.yml",
         "scripts/translation/**"
       ],
       "checks": [
