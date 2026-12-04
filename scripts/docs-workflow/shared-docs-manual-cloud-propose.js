@@ -67,7 +67,7 @@ const OPENAPI_DIR = path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src'
 const md2md = new RealMd2md()
 
 function usage() {
-    return 'Usage: node scripts/docs-workflow/shared-docs-manual-cloud-propose.js --report <out/report.json> --shared-docs <dir> --repo <upstream-clone> --out <dir> --base-url <url> --model <id> [--group <name>] [--api-key-env AGENTIC_PROVIDER_API_KEY] [--report-out <path>] [--matrix-snapshot <json>] [--timeout-ms 300000] [--retries 3] [--max-prompt-bytes 120000]'
+    return 'Usage: node scripts/docs-workflow/shared-docs-manual-cloud-propose.js --lane-report <out/report.json> --shared-docs <dir> --repo <upstream-clone> --out <dir> --base-url <url> --model <id> [--group <name>] [--api-key-env AGENTIC_PROVIDER_API_KEY] [--report-out <path>] [--matrix-snapshot <json>] [--timeout-ms 300000] [--retries 3] [--max-prompt-bytes 120000]'
 }
 
 function fail(message) {
@@ -492,7 +492,7 @@ function resolveGroupDirectory(sharedDocsPath, group) {
 }
 
 async function proposeCloudContent({
-    reportPath,
+    laneReportPath,
     sharedDocsPath = 'shared-docs',
     repoPath,
     group,
@@ -507,12 +507,12 @@ async function proposeCloudContent({
     maxPromptBytes = DEFAULT_MAX_PROMPT_BYTES,
     fetchImpl = globalThis.fetch,
 } = {}) {
-    if (!reportPath || !repoPath || !outDir || !baseUrl || !model) fail(usage())
+    if (!laneReportPath || !repoPath || !outDir || !baseUrl || !model) fail(usage())
     if (!Number.isFinite(maxPromptBytes) || maxPromptBytes <= 0) fail(`${usage()}\n--max-prompt-bytes must be a positive number`)
     if (!Number.isInteger(retries) || retries < 1) fail(`${usage()}\n--retries must be a positive integer`)
     if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) fail(`${usage()}\n--timeout-ms must be a positive number`)
 
-    const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'))
+    const report = JSON.parse(fs.readFileSync(laneReportPath, 'utf8'))
     if (report.kind !== 'shared-manual-update') fail(`lane report kind mismatch: ${report.kind}`)
     if (typeof report.from !== 'string' || typeof report.to !== 'string') fail('lane report must carry from/to commit pins')
     if (group && report.group && group !== report.group) fail(`--group ${group} does not match the lane report group ${report.group}`)
@@ -834,7 +834,7 @@ async function main() {
         return
     }
     await proposeCloudContent({
-        reportPath: args.get('report'),
+        laneReportPath: args.get('lane-report'),
         sharedDocsPath: args.get('shared-docs') ?? 'shared-docs',
         repoPath: args.get('repo'),
         group: args.get('group'),
