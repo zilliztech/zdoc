@@ -5,6 +5,7 @@ const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
+const Ajv2020 = require('ajv/dist/2020')
 
 const {
   LOCALES,
@@ -176,4 +177,68 @@ test('inventory contract rejects a mismatched order', () => {
   const inventory = buildInventory(groups)
   inventory.pages[0] = {...inventory.pages[0], order: inventory.pages[0].order + 1}
   assert.throws(() => assertInventoryMatches(inventory, groups), /CLI_INVENTORY_MISMATCH/)
+})
+test('the upstream lock and ledger are validated by their committed schemas', () => {
+  const ajv = new Ajv2020({allErrors: true, strict: false})
+  const lockSchema = JSON.parse(fs.readFileSync(path.join(__dirname, 'contracts', 'cli-upstream-lock.schema.json'), 'utf8'))
+  const ledgerSchema = JSON.parse(fs.readFileSync(path.join(__dirname, 'contracts', 'cli-upstream-ledger.schema.json'), 'utf8'))
+  const lock = JSON.parse(fs.readFileSync(LOCK_PATH, 'utf8'))
+  const ledger = JSON.parse(fs.readFileSync(LEDGER_PATH, 'utf8'))
+  assert.equal(ajv.compile(lockSchema)(lock), true, JSON.stringify(ajv.errors))
+  assert.equal(ajv.compile(ledgerSchema)(ledger), true, JSON.stringify(ajv.errors))
+
+  const secondSource = JSON.parse(JSON.stringify(lock))
+  secondSource.sources.push(JSON.parse(JSON.stringify(secondSource.sources[0])))
+  secondSource.sources[1].id = 'other'
+  assert.equal(ajv.compile(lockSchema)(secondSource), false, 'the CLI lock must pin exactly one source')
+  const badLedger = {schemaVersion: '1.0', entries: [{id: 'x', command: 'zilliz x', decision: 'maybe', reason: 'r', date: '2026-12-04'}]}
+  assert.equal(ajv.compile(ledgerSchema)(badLedger), false)
+})
+
+test('the skeleton schema validates a minimal extractor output', () => {
+  const ajv = new Ajv2020({allErrors: true, strict: false})
+  const schema = JSON.parse(fs.readFileSync(path.join(__dirname, 'contracts', 'cli-upstream-skeleton.schema.json'), 'utf8'))
+  const validate = ajv.compile(schema)
+  const skeleton = {
+    schemaVersion: '1.0',
+    source: {repository: 'zilliztech/zilliz-cloud', commit: 'a'.repeat(40), paths: ['vdc/zilliz-cli'], release: '2.0.5'},
+    cli: {
+      name: 'zilliz',
+      entrypoint: 'zilliz_cli.cli:main',
+      commands: [{
+        name: 'backup',
+        path: ['backup'],
+        hidden: false,
+        help: null,
+        params: [],
+        subcommands: [{
+          name: 'create',
+          path: ['backup', 'create'],
+          hidden: false,
+          params: [{name: 'cluster_id', opts: ['--cluster-id'], kind: 'option', type: 'STRING', required: true, hidden: false, requiredUnless: null}],
+          subcommands: [],
+        }],
+      }],
+    },
+  }
+  assert.equal(validate(skeleton), true, JSON.stringify(validate.errors))
+  skeleton.cli.commands[0].subcommands[0].params[0].required = 'yes'
+  assert.equal(validate(skeleton), false)
+  delete skeleton.cli.commands[0].path
+  assert.equal(validate(skeleton), false)
+})
+
+test('fragment loader rejects slugs that differ only by case', () => {
+  const root = tempDir('cli-fragments-case-')
+  writeGroup(root, 'CloudManagement-Backup.json', validGroup([validCommand()]))
+  writeGroup(root, 'CloudManagement-Cluster.json', validGroup([
+    validCommand({
+      command: 'zilliz cluster create',
+      dir: 'CloudManagement/CloudManagement-Cluster',
+      baseName: 'backup-create',
+      slug: '/cli/cli/backup-create',
+      order: 1,
+    }),
+  ], {group: 'Cluster'}))
+  assert.throws(() => loadFragmentGroups(root), /CLI_FRAGMENT_SLUG_CASE_DUPLICATE/)
 })

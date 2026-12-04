@@ -129,6 +129,37 @@ function parseBody(body) {
   return {h1, summary, sections}
 }
 
+/** Required-ness as data: parse the options table and record which rows carry
+ * a **[REQUIRED]**-family marker. The text comparison strips those markers, so
+ * this map is what actually proves the generator did not lose or invent a
+ * required flag (a flipped fragment `required` is invisible otherwise). */
+function parseRequiredFlags(body) {
+  let sections
+  try {
+    sections = parseBody(body).sections
+  } catch {
+    return new Map()
+  }
+  const text = sections.options
+  if (!text) return new Map()
+  const flags = new Map()
+  let current = null
+  for (const line of text.split('\n')) {
+    const bullet = line.match(/^- \*\*(.+?)\*\*/)
+    if (bullet) {
+      current = bullet[1].split(',')[0].trim()
+      if (!flags.has(current)) flags.set(current, false)
+      continue
+    }
+    if (current && REQUIRED_MARKER_LINE.test(line)) flags.set(current, true)
+  }
+  return flags
+}
+
+function sameFlagMap(left, right) {
+  return JSON.stringify([...left.entries()].sort()) === JSON.stringify([...right.entries()].sort())
+}
+
 function canonicalBody(body) {
   const {h1, summary, sections} = parseBody(body)
   const order = ['description', 'synopsis', 'options', 'example', 'shellCompletion']
@@ -151,7 +182,7 @@ function frontmatterFields(fields) {
   return Object.fromEntries(kept.map(key => [key, fields[key]]))
 }
 
-function compareLocale({tree, out, locale, result}) {
+function compareLocale({tree, out, locale, result, enRequired}) {
   const devRoot = path.join(tree, LOCALE_ROOTS[locale])
   const genRoot = path.join(out, LOCALE_ROOTS[locale])
   const devPages = walkPages(devRoot).filter(page => page !== 'Overview.md')
@@ -208,6 +239,20 @@ function compareLocale({tree, out, locale, result}) {
     const added = [...genLinks].filter(link => !devLinks.has(link))
     if (missing.length > 0 || added.length > 0) {
       result.linkDrift.push({label, missing, added})
+    }
+
+    const devRequired = parseRequiredFlags(dev.body)
+    const genRequired = parseRequiredFlags(gen.body)
+    const expectedRequired = locale === 'en' ? devRequired : (enRequired.get(page) || new Map())
+    if (!sameFlagMap(genRequired, expectedRequired)) {
+      result.unexpected.push({label, kind: 'required', dev: [...devRequired.entries()], gen: [...genRequired.entries()], expected: [...expectedRequired.entries()]})
+      continue
+    }
+    if (locale !== 'en' && !sameFlagMap(devRequired, genRequired)) {
+      result.requiredMarkerNormalized.push({label, restored: [...genRequired.entries()].filter(([flag, value]) => value && devRequired.get(flag) !== true).map(([flag]) => flag)})
+    }
+    if (locale === 'en' && ['type', 'token', 'keywords', 'notebook'].some(key => dev.fields[key] !== undefined)) {
+      result.feishuFrontmatterDropped += 1
     }
     result.contentIdentical += 1
   }
@@ -268,7 +313,9 @@ function compareSidebars({tree, out, result}) {
     const genSidebar = require(genFile)
     const dropped = []
     const devJson = JSON.stringify(withoutEmptyCategories(devSidebar, dropped))
-    const genJson = JSON.stringify(withoutEmptyCategories(genSidebar, []))
+    // Do NOT normalize the generated side: a group that renders empty by
+    // mistake must show up as a mismatch, not disappear into the comparison.
+    const genJson = JSON.stringify(genSidebar)
     if (dropped.length > 0) result.droppedEmptyGroups.push({locale, groups: [...new Set(dropped)]})
     if (devJson !== genJson) {
       let diffAt = 0
@@ -286,10 +333,21 @@ function compareSidebars({tree, out, result}) {
 function run({tree, out, report}) {
   if (!tree || !out) throw new Error('usage: shadow-audit.js --tree <dev-export> --out <temp-root> [--report <file>]')
   generateReference({outputRoot: out, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT})
+  const enRequired = new Map()
+  for (const page of walkPages(path.join(tree, LOCALE_ROOTS.en)).filter(candidate => candidate !== 'Overview.md')) {
+    const {body} = splitDocument(fs.readFileSync(path.join(tree, LOCALE_ROOTS.en, page), 'utf8'))
+    enRequired.set(page, parseRequiredFlags(body))
+  }
   const result = {
     locales: AUDIT_LOCALES,
     contentIdentical: 0,
     missingFiles: [],
+    overviewPresent: Object.fromEntries(AUDIT_LOCALES.map(locale => [
+      locale,
+      fs.existsSync(path.join(tree, LOCALE_ROOTS[locale], 'Overview.md')),
+    ])),
+    requiredMarkerNormalized: [],
+    feishuFrontmatterDropped: 0,
     extraFiles: [],
     unexpected: [],
     metaDescriptionDrift: [],
@@ -301,7 +359,10 @@ function run({tree, out, report}) {
     unresolvedCliLinks: [],
     externalLinkTargets: 0,
   }
-  for (const locale of AUDIT_LOCALES) compareLocale({tree, out, locale, result})
+  for (const locale of AUDIT_LOCALES) compareLocale({tree, out, locale, result, enRequired})
+  for (const [locale, present] of Object.entries(result.overviewPresent)) {
+    if (!present) result.missingFiles.push(`${locale}:Overview.md`)
+  }
   // Collect link sets for CLI-internal resolution over all generated pages.
   for (const locale of AUDIT_LOCALES) {
     const genRoot = path.join(out, LOCALE_ROOTS[locale])
@@ -322,6 +383,9 @@ function run({tree, out, report}) {
     extraFiles: result.extraFiles.length,
     unexpectedDiffs: result.unexpected.length,
     metaDescriptionDrift: result.metaDescriptionDrift.length,
+    requiredMarkerNormalized: result.requiredMarkerNormalized.length,
+    feishuFrontmatterDropped: result.feishuFrontmatterDropped,
+    overviewPresent: result.overviewPresent,
     droppedEmptyGroups: result.droppedEmptyGroups,
     linkDrift: result.linkDrift.length,
     unresolvedCliLinks: result.unresolvedCliLinks.length,
@@ -335,6 +399,8 @@ function run({tree, out, report}) {
     extraFiles: result.extraFiles,
     unexpected: result.unexpected,
     metaDescriptionDrift: result.metaDescriptionDrift,
+    requiredMarkerNormalized: result.requiredMarkerNormalized,
+    overviewPresent: result.overviewPresent,
     linkDrift: result.linkDrift,
     unresolvedCliLinks: result.unresolvedCliLinks,
     sidebarMismatch: result.sidebarMismatch,
@@ -369,4 +435,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = {canonicalBody, extractLinks, parseBody, run}
+module.exports = {canonicalBody, extractLinks, parseBody, parseRequiredFlags, run}

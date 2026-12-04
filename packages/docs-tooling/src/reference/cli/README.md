@@ -23,11 +23,21 @@ P1 extractor must also check out `vdc/zilliz-cloud-sdk` at the same commit so
 the Click tree can be imported. That is a runtime dependency of the documented
 CLI, not a merge of the two documentation products.
 
+## Landing page ownership
+
+`Overview.md` (slug `/cli/cli/overview`) is **hand-authored and master-owned**:
+it stays in `masterAuthoritativePaths` and is not part of the generated page
+set. `categories.json` declares it as the sidebar landing item
+(`cli/cli/Overview`) and the generator reproduces that navigation entry, but
+`generateReference` never writes the page. The shadow audit asserts that
+`Overview.md` exists in the target tree for every locale, so a cutover that
+drops it fails before publication.
+
 ## Layout
 
 ```
-contracts/   five JSON Schemas: command fragment, inventory, upstream lock,
-             upstream skeleton, upstream ledger
+contracts/   six JSON Schemas: command fragment, fragment inventory, sidebar
+             categories, upstream lock, upstream skeleton, upstream ledger
 meta/commands/   one fragment file per command group (inline x-i18n)
 meta/categories.json        sidebar order (three top categories today)
 meta/fragment-inventory.json  generated page contract, regenerated from fragments
@@ -63,7 +73,8 @@ node packages/docs-tooling/src/reference/cli/scripts/shadow-audit.js \
 The dev export contains `content/en/reference/cli/cli`,
 `content/zh-CN/reference/cli/cli`,
 `i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli`, and
-`generated/en/sidebars/cli.sidebar.js`.
+`generated/en/sidebars/cli.sidebar.js` and
+`generated/zh-CN/sidebars/cli.sidebar.js`.
 
 ## Expected normalizations (shadow audit classifies these)
 
@@ -77,7 +88,18 @@ normalizes the following; the audit reports them as expected diffs:
   had dropped;
 - pages that fold the options list into a `Usage` section are re-emitted as a
   normal `Synopsis` + `Options` pair;
-- Feishu frontmatter (`type`, `token`, `keywords`, `notebook`) is dropped.
+- Feishu frontmatter (`type`, `token`, `keywords`, `notebook`) is dropped
+  (the audit counts the affected pages);
+- required `**[REQUIRED]**` markers dropped by the zh/ja translations are
+  restored from the structural `required` flag (the audit compares
+  required-ness as data, so a flipped fragment flag fails even though the
+  text comparison strips marker lines);
+- the meta description is derived from the summary's first paragraph (dev
+  kept a stale frontmatter description on some pages; the audit reports that
+  drift separately);
+- the dead empty `Completion` navigation node (en only) is not carried into
+  the generated sidebar. The audit only normalizes the dev side, so a
+  generated group that mistakenly renders empty still fails the comparison.
 
 Slugs, file paths, page bodies (after those normalizations), internal links,
 and the sidebar tree are required to match the dev tree exactly.

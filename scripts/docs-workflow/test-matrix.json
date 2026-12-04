@@ -311,7 +311,8 @@
       "focusedTests": [
         "node --test packages/docs-tooling/src/reference/cli/cliFragments.test.js",
         "node --test packages/docs-tooling/src/reference/cli/cliGen.test.js",
-        "node --test packages/docs-tooling/src/reference/cli/cliDerivationManifest.test.js"
+        "node --test packages/docs-tooling/src/reference/cli/cliDerivationManifest.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/scripts/shadow-audit.test.js"
       ],
       "harnesses": [],
       "gates": [

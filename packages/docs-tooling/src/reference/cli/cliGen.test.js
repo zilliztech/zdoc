@@ -217,5 +217,32 @@ test('generateReference fails closed on a fragment group missing from categories
     categoriesPath: path.join(root, 'categories.json'),
     toolingSha: TOOLING_SHA,
     generatedAt: GENERATED_AT,
-  }), /CLI_GEN_FRAGMENT_GROUP_ORPHANED/)
+  }), /CLI_GEN_CATEGORIES_INVALID|CLI_GEN_FRAGMENT_GROUP_ORPHANED/)
+})
+test('the meta description uses only the summary first paragraph', () => {
+  const command = baseCommand()
+  command.summary = 'First paragraph.\n\nSecond paragraph with more detail.'
+  const page = renderPage(command, 'en')
+  assert.ok(page.includes('description: "First paragraph. | Cloud"'), page.split('\n').slice(1, 12).join('\n'))
+})
+
+test('loadCategories fails closed on a categories file missing groups', () => {
+  const root = tempDir('cli-gen-categories-')
+  const fragmentRoot = path.join(root, 'fragments')
+  fs.mkdirSync(fragmentRoot, {recursive: true})
+  fs.writeFileSync(path.join(fragmentRoot, 'CloudManagement-Backup.json'), `${JSON.stringify({
+    schemaVersion: '1.0', category: 'CloudManagement', group: 'Backup', commands: [baseCommand()],
+  }, null, 2)}\n`)
+  fs.writeFileSync(path.join(root, 'categories.json'), `${JSON.stringify({
+    schemaVersion: '1.0',
+    landing: {documentId: 'cli/cli/Overview', labels: {en: 'Overview', 'zh-CN': '概述'}},
+    categories: [{label: 'Cloud Management', dir: 'CloudManagement'}],
+  }, null, 2)}\n`)
+  assert.throws(() => generateReference({
+    outputRoot: path.join(root, 'out'),
+    fragmentRoot,
+    categoriesPath: path.join(root, 'categories.json'),
+    toolingSha: TOOLING_SHA,
+    generatedAt: GENERATED_AT,
+  }), /CLI_GEN_CATEGORIES_INVALID/)
 })

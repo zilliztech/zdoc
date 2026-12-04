@@ -21,6 +21,7 @@ const {writeCliDerivationManifest} = require('./cliDerivationManifest')
 
 const META_DIR = path.join(__dirname, 'meta')
 const TEMPLATES_DIR = path.join(__dirname, 'templates')
+const CATEGORIES_SCHEMA = JSON.parse(fs.readFileSync(path.join(__dirname, 'contracts', 'cli-categories.schema.json'), 'utf8'))
 
 // Section heading dictionary per locale. The published dev pages drifted across
 // many label variants (说明/概要/语法/概述/简介/摘要, Usage, Synposis typos); the
@@ -144,7 +145,7 @@ function renderPage(command, locale) {
     addedSince: command.lifecycle.addedSince,
     lastModified: command.lifecycle.lastModified,
     deprecatedSince: command.lifecycle.deprecatedSince,
-    description: yamlString(`${summary} | Cloud`),
+    description: yamlString(`${summary.split(/\n{2,}/)[0].trim()} | Cloud`),
     order: command.order,
     h1: localized(command, locale, 'h1'),
     summary,
@@ -229,9 +230,19 @@ function renderSidebar(categories, groups, locale) {
   return `module.exports = ${JSON.stringify(items, null, 2)}\n`
 }
 
+const validateCategories = new (require('ajv/dist/2020'))({allErrors: true, strict: false}).compile(CATEGORIES_SCHEMA)
+
 function loadCategories(categoriesPath = path.join(META_DIR, 'categories.json')) {
-  const categories = JSON.parse(fs.readFileSync(categoriesPath, 'utf8'))
-  if (categories.schemaVersion !== '1.0') throw new Error(`CLI_GEN_CATEGORIES_VERSION: ${categories.schemaVersion}`)
+  let categories
+  try {
+    categories = JSON.parse(fs.readFileSync(categoriesPath, 'utf8'))
+  } catch (error) {
+    throw new Error(`CLI_GEN_CATEGORIES_INVALID: ${error.message}`)
+  }
+  if (!validateCategories(categories)) {
+    const details = validateCategories.errors.map(error => `${error.instancePath || '/'} ${error.message}`).join('; ')
+    throw new Error(`CLI_GEN_CATEGORIES_INVALID: ${details}`)
+  }
   return categories
 }
 

@@ -141,6 +141,10 @@ function loadFragmentGroups(fragmentRoot) {
   const commandsByPath = new Map()
   const commandsBySlug = new Map()
   const commandsByFile = new Map()
+  // Sidebar doc keys and slug routing are case-insensitive downstream, so two
+  // fragments differing only by case must fail here rather than collide later.
+  const commandsBySlugCase = new Map()
+  const commandsByFileCase = new Map()
   for (const file of files) {
     const label = path.join(fragmentRoot, file)
     const group = JSON.parse(fs.readFileSync(label, 'utf8'))
@@ -151,6 +155,8 @@ function loadFragmentGroups(fragmentRoot) {
         [commandsByPath, command.command, 'CLI_FRAGMENT_COMMAND_DUPLICATE'],
         [commandsBySlug, command.slug, 'CLI_FRAGMENT_SLUG_DUPLICATE'],
         [commandsByFile, filePathFor(command), 'CLI_FRAGMENT_FILE_DUPLICATE'],
+        [commandsBySlugCase, command.slug.toLowerCase(), 'CLI_FRAGMENT_SLUG_CASE_DUPLICATE'],
+        [commandsByFileCase, filePathFor(command).toLowerCase(), 'CLI_FRAGMENT_FILE_CASE_DUPLICATE'],
       ]
       for (const [registry, key, code] of duplicateChecks) {
         if (registry.has(key)) fail(code, `${key} (${registry.get(key)} and ${file})`)
