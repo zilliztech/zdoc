@@ -74,7 +74,7 @@ You can view the list of all projects in your permission scope in the organizati
 
 - **Via web console**
 
-    ![VnLHwjlDbhA62GbPXsYcIl6CnKb](https://zdoc-images.s3.us-west-2.amazonaws.com/VnLHwjlDbhA62GbPXsYcIl6CnKb.png)
+    ![Projects page with each project's plan, regions, and cluster count](https://zdoc-images.s3.us-west-2.amazonaws.com/projects-page-with-each-projects-plan-regions-and-cluster-count.png "Projects page with each project's plan, regions, and cluster count")
 
     <Procedures>
 
@@ -126,7 +126,7 @@ You can also check the details of a certain project.
 
     You can check the project name, plan, creation time, and the number of clusters within the project on the **Projects** page. You can further click on a certain project to view its clusters.
 
-    ![HhfsbgOXco1fdGxoEYxc6QXBnpc](https://zdoc-images.s3.us-west-2.amazonaws.com/hhfsbgoxco1fdgxoeyxc6qxbnpc.png "HhfsbgOXco1fdGxoEYxc6QXBnpc")
+    ![Serving Clusters page of a project with its cluster list](https://zdoc-images.s3.us-west-2.amazonaws.com/serving-clusters-page-of-a-project-with-its-cluster-list.png "Serving Clusters page of a project with its cluster list")
 
 ## Edit project details\{#edit-project-details}
 

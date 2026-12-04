@@ -76,13 +76,15 @@ You can rename an organization in either of the following ways:
 
 - Enter an organization and rename it on the **System Settings** page:
 
-    ![edit-organization-name](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-organization-name.png "edit-organization-name")
+    ![Organization Information card on the Settings page](https://zdoc-images.s3.us-west-2.amazonaws.com/organization-information-card-on-the-settings-page.png "Organization Information card on the Settings page")
 
     <Procedures>
 
     1. Navigate to the **Organization Settings** page.
 
     1. In the **Organization Information** area, click **Edit**.
+
+        ![Rename Organization dialog with the organization name](https://zdoc-images.s3.us-west-2.amazonaws.com/rename-organization-dialog-with-the-organization-name.png "Rename Organization dialog with the organization name")
 
     1. Rename the organization and click **Confirm**.
 
@@ -94,13 +96,15 @@ The system time zone is set to where your first login occurs and applies to all 
 
 To view the current time zone, you can either be an Organization Owner or an Organization Member. For details on roles in an organization, refer to [Manage Platform Roles](./manage-platform-roles).
 
-![timezone-settings](https://zdoc-images.s3.us-west-2.amazonaws.com/timezone-settings.png "timezone-settings")
+![System Time Zone card with the current time zone](https://zdoc-images.s3.us-west-2.amazonaws.com/system-time-zone-card-with-the-current-time-zone.png "System Time Zone card with the current time zone")
 
 <Procedures>
 
 1. Navigate to the **Organizations Settings** page.
 
 1. In the **Time Zone** area, click **Edit**.
+
+    ![Edit System Time Zone dialog with the time zone selector](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-system-time-zone-dialog-with-the-time-zone-selector.png "Edit System Time Zone dialog with the time zone selector")
 
 1. Select your preferred system time zone and click **Save**.
 

@@ -135,7 +135,7 @@ If your applications serve users across different geographic locations, you can 
 
 - **Via web console**
 
-    ![Cw14w6V8Ih4QqWbuYstcKqjVnUx](https://zdoc-images.s3.us-west-2.amazonaws.com/Cw14w6V8Ih4QqWbuYstcKqjVnUx.png)
+    ![Actions menu of a project card with Add Region, Remove Region, Edit Details, and Delete](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-a-project-card-with-add-region-remove-region-edit-details-and-delete.png "Actions menu of a project card with Add Region, Remove Region, Edit Details, and Delete")
 
     <Procedures>
 
@@ -146,6 +146,8 @@ If your applications serve users across different geographic locations, you can 
     1. Click on **Add region**.
 
     1. Select the region to add.
+
+        ![Add Region dialog listing current regions and the available regions to add](https://zdoc-images.s3.us-west-2.amazonaws.com/add-region-dialog-listing-current-regions-and-the-available-regions-to-add.png "Add Region dialog listing current regions and the available regions to add")
 
     1. Click on **Save**.
 
@@ -175,7 +177,7 @@ You can remove regions from a multi-region project.
 
 - **Via Web console**
 
-    ![DpQXwPmA9hnquubow8UcnFnQn9c](https://zdoc-images.s3.us-west-2.amazonaws.com/DpQXwPmA9hnquubow8UcnFnQn9c.png)
+    ![Actions menu of a project card with Remove Region highlighted](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-a-project-card-with-remove-region-highlighted.png "Actions menu of a project card with Remove Region highlighted")
 
     <Procedures>
 
@@ -186,6 +188,8 @@ You can remove regions from a multi-region project.
     1. Click on **Remove region**.
 
     1. Select the region to remove.
+
+        ![Remove Region dialog with the region selector and the Remove button](https://zdoc-images.s3.us-west-2.amazonaws.com/remove-region-dialog-with-the-region-selector-and-the-remove-button.png "Remove Region dialog with the region selector and the Remove button")
 
     1. Click on **Remove**.
 
@@ -287,7 +291,7 @@ You can view the list of all projects in your permission scope in the organizati
 
 - **Via web console**
 
-    ![VnLHwjlDbhA62GbPXsYcIl6CnKb](https://zdoc-images.s3.us-west-2.amazonaws.com/VnLHwjlDbhA62GbPXsYcIl6CnKb.png)
+    ![Projects page with each project's plan, regions, and cluster count](https://zdoc-images.s3.us-west-2.amazonaws.com/projects-page-with-each-projects-plan-regions-and-cluster-count.png "Projects page with each project's plan, regions, and cluster count")
 
     <Procedures>
 
@@ -339,7 +343,7 @@ You can also check the details of a certain project.
 
     You can check the project name, plan, creation time, and the number of clusters within the project on the **Projects** page. You can further click on a certain project to view its clusters.
 
-    ![HhfsbgOXco1fdGxoEYxc6QXBnpc](https://zdoc-images.s3.us-west-2.amazonaws.com/hhfsbgoxco1fdgxoeyxc6qxbnpc.png "HhfsbgOXco1fdGxoEYxc6QXBnpc")
+    ![Serving Clusters page of a project with its cluster list](https://zdoc-images.s3.us-west-2.amazonaws.com/serving-clusters-page-of-a-project-with-its-cluster-list.png "Serving Clusters page of a project with its cluster list")
 
 ## Edit project details\{#edit-project-details}
 

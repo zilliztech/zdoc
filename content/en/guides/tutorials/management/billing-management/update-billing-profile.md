@@ -32,13 +32,15 @@ To manage billing profile, you must be an **Organization Owner** or **Organizati
 
 ## Update billing profile\{#update-billing-profile}
 
-![OyU3wocxShpyvAb18M6c7ymHnkF](https://zdoc-images.s3.us-west-2.amazonaws.com/OyU3wocxShpyvAb18M6c7ymHnkF.png)
+![Billing Profile card with contact details and the Edit button](https://zdoc-images.s3.us-west-2.amazonaws.com/billing-profile-card-with-contact-details-and-the-edit-button.png "Billing Profile card with contact details and the Edit button")
 
 <Procedures>
 
 1. In the Zilliz Cloud console, go to **Billing**.
 
 1.  Click **Edit** in the **Billing Profile section.**
+
+    ![Edit Billing Profile dialog with contact, company, and address fields](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-billing-profile-dialog-with-contact-company-and-address-fields.png "Edit Billing Profile dialog with contact, company, and address fields")
 
 1. Update the required billing information. Click **Confirm**.
 

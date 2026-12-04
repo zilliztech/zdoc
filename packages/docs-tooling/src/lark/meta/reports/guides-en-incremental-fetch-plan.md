@@ -1,15 +1,15 @@
 # guides Incremental Fetch Plan
 
-Generated: 2026-12-04T05:27:39.426Z
+Generated: 2026-12-04T10:29:14.826Z
 Mode: incremental
 Build env: uat
 Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
-Previous snapshot: 2026-12-04T05:27:39.426Z
+Previous snapshot: 2026-12-04T10:29:14.826Z
 
 ## Summary
 
-- Changed docs: 99 (4 with Feishu tokens)
-- Expanded docs: 82
+- Changed docs: 102 (7 with Feishu tokens)
+- Expanded docs: 105
 - Removed docs: 0
 - Warnings: 0
 
@@ -109,17 +109,22 @@ Previous snapshot: 2026-12-04T05:27:39.426Z
 - Remove Punct (shared:recvlPvJP0pbh9): shared inputs changed
 - Regex (shared:recvlPvLU6eZIJ): shared inputs changed
 - Snapshots (shared:recvlPnHgnRg7i): shared inputs changed
+- Manage Organization Settings (AAqUwQW3qia3akkjfDNc0kwanlh): wiki node revision changed
+- Manage Projects (NXypwJ2ySiv7RAkyKb5cZ9SKnvf): wiki node revision changed
 - Manage Cluster Users (Console) (CWT2wh5YriZfPZkGlgCcWxVnnAf): wiki node revision changed
 - Manage Platform Roles (MyKpwdBxUizDsukJm5Kc8orenbT): wiki node revision changed
 - Set up Cluster IP Allowlist (FnS1wY0iuia4qgkMycVclZyHnOf): wiki node revision changed
-- Zilliz Antigravity Plugin (KC0pwk70zibIcKkKQdMcysHnn3f): new canonical record
+- Credits (YWhwwvlxOiGk9gkTm0Pc2w00npe): wiki node revision changed
+- Update Billing Profile (M6PLwhVqAipx7wkQNFscmuNPnWc): wiki node revision changed
 - Implement Multi-tenancy (shared:recvm2lliV1DA6): shared inputs changed
 
 ## Expanded Tokens
 
+- A33MwQX84iXyQNkzopece3oenye: outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh
 - A3YdwRQwoiDLfkkPbwOcEOr3nLe: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
 - A4jhweVMMigHOpkwDlLcKo0SnFe: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
-- AAqUwQW3qia3akkjfDNc0kwanlh: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
+- AAqUwQW3qia3akkjfDNc0kwanlh: wiki node revision changed
+- AICcwQ55yiNqEPkjdV6cb2i8nqe: outgoing reference from NXypwJ2ySiv7RAkyKb5cZ9SKnvf
 - AIb1wNAE3iiKVSk8MHAcVA4QnJb: incoming reference to LBbUwOGcwi1UMak3eE2cM1gvnUe
 - ARpTwYXlIi7ZLtkEHx5ciUK6nuc: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
 - B7SFwbn76iUM06kkYzBcffE8nYf: incoming reference to DtLVw8EUyi6MqMkXh3Cc3rfZnic
@@ -130,6 +135,7 @@ Previous snapshot: 2026-12-04T05:27:39.426Z
 - BcXMwUYQ3iD7mEkWKFhcU5PUnB5: incoming reference to Neq4wR0EdiXokRkhXwbcMPfanCd
 - BnYLwepruiGNpwkJfBHcdrrOnOh: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
 - CK0ewQWC2iz6lakP0kscqogbnGh: incoming reference to WMh8w3tbKiBhukk3ICMc4ctznEg
+- CPLrwghdWiSvGBkdeEecGjgLnSb: outgoing reference from NXypwJ2ySiv7RAkyKb5cZ9SKnvf
 - CUuywySLVil4MKkmYZecUl9snLg: incoming reference to CWT2wh5YriZfPZkGlgCcWxVnnAf
 - CWT2wh5YriZfPZkGlgCcWxVnnAf: wiki node revision changed
 - CmR5wFcybi3iMokOJBxcXDQcntg: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
@@ -138,12 +144,15 @@ Previous snapshot: 2026-12-04T05:27:39.426Z
 - EA2twSf5oiERMDkriKScU9GInc4: incoming reference to ARalwpaVDiCwDZkoSHtcPNgXnRg
 - EAwdw2ZbtiBKttk66FTctUebn7f: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
 - EOxmwUDxMiy2cpkOfIsc1dYzn4c: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
-- EV41wG08BiOWW8kbo9xcTGoPnKd: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
+- EV41wG08BiOWW8kbo9xcTGoPnKd: incoming reference to NXypwJ2ySiv7RAkyKb5cZ9SKnvf
+- FSUqwEEIii9k2sklkcLcIFJJnbf: incoming reference to YWhwwvlxOiGk9gkTm0Pc2w00npe
+- Fd8EwsD0JiIt98kmps4c5wGlnrh: incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh
 - Fighwx5zFiwaoIkV4q5cAJ1enDg: incoming reference to JWZGw89MBiUDBNkhtGfcyyUcnsd
 - FnS1wY0iuia4qgkMycVclZyHnOf: wiki node revision changed
 - GBY6wbUmwi9lLjkXSuKccODgnne: outgoing reference from FnS1wY0iuia4qgkMycVclZyHnOf
 - GBynwwkyBihIHukvJXfc76dMnth: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
 - GanXwLnJkiymKVkNPhecdi9MnGf: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
+- Ghq9wEiOOivgeIkmj2HcHC9onXe: outgoing reference from NXypwJ2ySiv7RAkyKb5cZ9SKnvf
 - GsofwhPKqi0Bfkkk7YqcRzndnah: outgoing reference from MyKpwdBxUizDsukJm5Kc8orenbT
 - H2GHwE8umiuP6WkwjxPcQOfGn0e: incoming reference to DjROwgK6ziCf7Rkoji6ccyEUnsg
 - H8MVwnjdgihp0hkRHHKcjBe9n5e: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
@@ -152,22 +161,28 @@ Previous snapshot: 2026-12-04T05:27:39.426Z
 - IojuwADAwiRK0hkl4pgcvC2QnQd: outgoing reference from FnS1wY0iuia4qgkMycVclZyHnOf
 - IrQ2wm2oaiAWl4kqQhkc303Rnlg: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
 - IxO5wZ1meiYrTckUPkQca9JOnbS: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
+- J274wT61xiEM4fkYeL8cMb4Pnbd: outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh
 - JPNiwF6rPiNe0pkx460cr321nTc: incoming reference to MBVVww2Zii8k6Bk77GJcXbZJnpf
 - JaTxw9EtHivMv9kMSAnckG0vn1b: incoming reference to OVxRwZWxNi4pYrkdKxCcOuY2nf1
-- KC0pwk70zibIcKkKQdMcysHnn3f: new canonical record
+- K8hFwmeBQiCSO4ktT9ScD9zMnua: outgoing reference from YWhwwvlxOiGk9gkTm0Pc2w00npe
 - KTWtw4V6SiTpDMkeGMQc8lChn8b: incoming reference to DtLVw8EUyi6MqMkXh3Cc3rfZnic
-- LQwnwNY73iCd8Hkj55ZczQTOn6g: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
+- LDlOweEzmiLkdQkvPFec5lrcnbf: outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh
+- LQwnwNY73iCd8Hkj55ZczQTOn6g: incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh
 - LRRVwYzxKioMiMk7cf6czQuhn7d: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
+- LbFXwpruviFWWokwtkhcVmnhnFh: outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh
 - LqMIw1DXyiHUjAk9TEAcqHp6nDd: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
-- MTqjwwUKhiyns4kGV7Lc7PRlnwb: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
-- MUL3wkn7Yi3YoFkYk59csf8bnNc: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
+- M6PLwhVqAipx7wkQNFscmuNPnWc: wiki node revision changed
+- MIqTw7iJ4iQAtVkYKiEc98a7nsh: outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh
+- MTqjwwUKhiyns4kGV7Lc7PRlnwb: outgoing reference from NXypwJ2ySiv7RAkyKb5cZ9SKnvf
+- MUL3wkn7Yi3YoFkYk59csf8bnNc: incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh
 - MYHwwhKtri4MMJku6BbcMjF4n1d: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
-- MocQwCCItiHYEbkkJtOcROPTnod: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
+- MZ2WwklE5ifX4hkO4ZOcXz0indc: incoming reference to NXypwJ2ySiv7RAkyKb5cZ9SKnvf
+- MocQwCCItiHYEbkkJtOcROPTnod: incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh
 - MyKpwdBxUizDsukJm5Kc8orenbT: wiki node revision changed
-- N2XtwwchPi79M7kW1UjcnjC4nzc: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
+- N2XtwwchPi79M7kW1UjcnjC4nzc: incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh
 - N6fZwCUXqiqoJEkFiVNcvDJEnnc: incoming reference to QVTnwVz2aifvSAkgomAc9KWRnHb
 - NRF1wGr3AiWWC1kVfWucZD6Xneb: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
-- NXypwJ2ySiv7RAkyKb5cZ9SKnvf: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
+- NXypwJ2ySiv7RAkyKb5cZ9SKnvf: wiki node revision changed
 - NmFBwTRj9iFuC8kXno6cqRbmnfh: incoming reference to CWT2wh5YriZfPZkGlgCcWxVnnAf
 - O1kHwD3jsioeD1km983cCRx7ndh: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
 - O1qjwpv0Ri9afmkSUwWcU2aTn5f: incoming reference to EmcowmwYpiFbWgkmnqfcMf3knVc
@@ -175,30 +190,41 @@ Previous snapshot: 2026-12-04T05:27:39.426Z
 - OFl9wHXpriM8aEkoONScpU1lnIf: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
 - OJVrwOiE4i3fFjk2J3NcneLznfh: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
 - OZtawoDUci0CKokf9RlchvInnMf: incoming reference to DjROwgK6ziCf7Rkoji6ccyEUnsg
+- PBEbwjRu9iyyaFkZnuzcINHCnke: incoming reference to M6PLwhVqAipx7wkQNFscmuNPnWc
 - PJ4hwwD1DiVnv0kWPZBceLrdnSf: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
 - PNj2w5fY9ifr82kbX8ucKgXAn0r: incoming reference to DtLVw8EUyi6MqMkXh3Cc3rfZnic
 - PV2bwNENViEjXWkOgzZcXoKHnce: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
+- PharwAysCiBzvgkuqqecmNzunQf: outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh
 - PlX3wo82Di6oWVkg2ercRWCUnvV: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
 - PmaowiSUaiTa8ckPMYJcqdRYnQg: incoming reference to ARalwpaVDiCwDZkoSHtcPNgXnRg
 - Pulhw06e5iXJTFkidFXcGbylnod: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
 - PuxkwMWvbiHxvTkHsVkcMZP9n5f: outgoing reference from UR9SwucAIiQ2TYkc9EucsgvSnng
+- QGVxwmnGTidbjtk1LcYcEfqbnOe: incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh
 - R33EwQchxiO3HKk4vPnce6vkntc: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
+- RLu1wO0FpiisJxkkViQcq039nff: incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh
 - RoxawNJhki1vXXkFsEEc7laMnxe: incoming reference to MyKpwdBxUizDsukJm5Kc8orenbT
 - RxUiwJ77WiFKZGkC8rEcLeopnTf: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
 - SIhBwKFJri4u2CkyD3ucnO7an3g: incoming reference to FnS1wY0iuia4qgkMycVclZyHnOf
 - SwgXwdHG6iqpbUknXrHcOPd7nRe: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
+- TVnkwXupUiX3zDkzYPWcxKP3nvg: outgoing reference from YWhwwvlxOiGk9gkTm0Pc2w00npe
 - Uk0Nw1ZdbiOEBtkAOKacLTf8nGe: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
+- V7nZwzmpFiOokGksfTqcAcjcnXh: incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh
 - V7xfwDariioU5GkcmfXctzSEnyc: incoming reference to Oyy6w5DYJiVCMYkdduEc6eD9nZg
 - Vs4YwNnvzitoQ8kunlGcWMJInbf: incoming reference to D2ctwKZhNilLY0ke1vpcHL62n5G
 - W2fZwrrhVibvpGkd0MbcQGJQnib: outgoing reference from FnS1wY0iuia4qgkMycVclZyHnOf
 - WBONwyqFAi02DTkCG41c93wCn6e: incoming reference to MBVVww2Zii8k6Bk77GJcXbZJnpf
 - WTsmwWdgOiKnwpkdZdScp093njh: incoming reference to CpBbwcJ87irHp0k9oCSc2RNIn3d
 - WZe4w7lNji6RVHkR5alcrTw8nQ2: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
+- X6nAwrgYAiJ3Lzku8mBczdbXnuo: incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh
+- XCZaw6aKbixxWIkMssEchOtOnlg: incoming reference to YWhwwvlxOiGk9gkTm0Pc2w00npe
 - XDoSwZodyigAEVkjkWfc9nsfnCg: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
 - XvTLwH1TEiEHdJksnyIcMCixnic: outgoing reference from FnS1wY0iuia4qgkMycVclZyHnOf
+- Y6Qqw4a3XiWPlCkQYMqcLEORnAU: outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh
 - YHG0wCYxfiZILvkZ2VLclmvsn7g: outgoing reference from CWT2wh5YriZfPZkGlgCcWxVnnAf
+- YWhwwvlxOiGk9gkTm0Pc2w00npe: wiki node revision changed
 - YmsVwIzOBinv4OklCfmc2nyznAe: outgoing reference from CWT2wh5YriZfPZkGlgCcWxVnnAf
 - ZBEiwpvlbijhYDkmnNScc7zyn5d: incoming reference to WMh8w3tbKiBhukk3ICMc4ctznEg
+- ZvSOwB7zkir7PjkzrOPciC5WnTe: incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh
 
 ## Removed Docs
 
