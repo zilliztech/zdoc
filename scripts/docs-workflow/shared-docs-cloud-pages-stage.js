@@ -336,10 +336,20 @@ async function stageCloudPages({
     const shapeBefore = validateCloudSourceLockShape(config, parsedLock.lock, { file: `${groupName}/cloud-source.lock.yaml` })
     if (shapeBefore.length > 0) fail(shapeBefore.map(error => `${error.code}: ${error.message}`).join('; '))
 
-    // Plan the bump for every watcher the report names. `planCloudSourceLock` merges into the
-    // existing lock, so a watcher the report does not name keeps its pin, and a head naming a
-    // watcher the config does not declare is refused by the post-plan shape check below.
-    const planned = planCloudSourceLock({ lock: parsedLock.lock, heads })
+    // `planCloudSourceLock` plans a complete lock: every pinned watcher needs a head, and a
+    // partial list is refused as CLOUD_SOURCE_LOCK_INCOMPLETE rather than silently keeping the
+    // rest. The report names only the watchers the adapter diffed, so synthesize a head at the
+    // current pin for each watcher it does not name. Synthesizing is required because the
+    // planner cannot distinguish "not diffed, keep the pin" from "forgotten"; it also keeps a
+    // head naming an undeclared watcher visible to the planner and to the shape check below.
+    const headed = new Set(heads.map(head => head.name))
+    const plannedHeads = [
+        ...heads,
+        ...Object.keys(parsedLock.lock.watchers).sort()
+            .filter(name => !headed.has(name))
+            .map(name => ({ name, head: parsedLock.lock.watchers[name].commit, from: parsedLock.lock.watchers[name].commit })),
+    ]
+    const planned = planCloudSourceLock({ lock: parsedLock.lock, heads: plannedHeads })
     if ('errors' in planned) fail(planned.errors.map(error => `${error.code}: ${error.message}`).join('; '))
     const shapeAfter = validateCloudSourceLockShape(config, planned.lock, { file: `${groupName}/cloud-source.lock.yaml` })
     if (shapeAfter.length > 0) fail(shapeAfter.map(error => `${error.code}: ${error.message}`).join('; '))
@@ -373,7 +383,9 @@ async function stageCloudPages({
         lockReason = 'advanced'
     }
 
-    const headsByName = new Map(heads.map(head => [head.name, head]))
+    // Report the planned heads (including the synthesized current-pin heads) so `changed` is a
+    // statement about the plan the run actually made.
+    const headsByName = new Map(plannedHeads.map(head => [head.name, head]))
     const report = {
         schema_version: 1,
         kind: 'shared-docs-cloud-pages-staging',
