@@ -16,7 +16,8 @@ run-name: shared-docs-manual-update ${{ inputs.mode || 'update' }} ${{ github.ev
 # decides, so adoption always needs a human-authored edit.
 # Cloud-content proposals reuse that advisory contract for *changed* pages: they are
 # rendered into the PR body, and a deterministic staging gate (input
-# `stage_cloud_patches`, default false per decision D1) may commit a fragment only when a
+# `stage_cloud_patches`, default true per decision D1: a pull request must carry the diff
+# it proposes, so the reviewed change is the change that lands) may commit a fragment only when a
 # full sandbox `shared-docs build` proves it.
 # A tracking-head advance with a zero tracked-page diff stages and delivers nothing
 # (no pin-bump-only PR): the pin stays behind and the next real change is computed
@@ -56,13 +57,13 @@ on:
           - 'true'
           - 'false'
       stage_cloud_patches:
-        description: 'Stage high-confidence cloud-content fragment proposals that pass a full build (default off, decision D1)'
+        description: 'Stage high-confidence cloud-content fragment proposals that pass a full build (default on, decision D1); set false for a report-only run'
         required: true
-        default: 'false'
+        default: 'true'
         type: choice
         options:
-          - 'false'
           - 'true'
+          - 'false'
 
 permissions:
   contents: read
@@ -97,7 +98,7 @@ jobs:
       MODE: ${{ inputs.mode || 'update' }}
       GROUP: ${{ inputs.group || '' }}
       BASE_REF: ${{ inputs.base_ref || 'master' }}
-      STAGE_CLOUD_PATCHES: ${{ inputs.stage_cloud_patches || 'false' }}
+      STAGE_CLOUD_PATCHES: ${{ inputs.stage_cloud_patches || 'true' }}
     steps:
       - name: Check out pinned master for group discovery
         uses: actions/checkout@v5
@@ -159,7 +160,7 @@ jobs:
       MODE: ${{ inputs.mode || 'update' }}
       GROUP: ${{ matrix.group }}
       BASE_REF: ${{ inputs.base_ref || 'master' }}
-      STAGE_CLOUD_PATCHES: ${{ inputs.stage_cloud_patches || 'false' }}
+      STAGE_CLOUD_PATCHES: ${{ inputs.stage_cloud_patches || 'true' }}
     steps:
       - name: Check out the lane base
         uses: actions/checkout@v5
@@ -445,13 +446,15 @@ jobs:
         env:
           CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
 
-      # Deterministic staging gate (CA-WP3, decision D1: OFF by default). It re-derives the
+      # Deterministic staging gate (CA-WP3, decision D1: ON by default). It re-derives the
       # declared fragments from the group's manual.yaml, applies each high-confidence
       # proposal in a sandbox group, and accepts a fragment only when a full
       # `shared-docs build` over the whole manual (product-name check included) is green;
       # everything else rolls back with its diagnostic in the PR body. This is why it can
-      # ride the candidate commit without a human write: a bad draft cannot land. The
-      # artifact is optional by contract, so an absent proposal document is a clean skip.
+      # ride the candidate commit without a human write: a bad draft cannot land. D1 is on
+      # because a pull request must carry the change it proposes — a candidate that only
+      # reported what it would have written is an issue, not a review surface. The artifact
+      # is optional by contract, so an absent proposal document is a clean skip.
       - name: Stage the validated cloud fragments
         if: steps.single_flight.outputs.proceed == 'true' && steps.apply.outputs.result == 'staged' && env.MODE == 'update'
         env:
@@ -465,7 +468,7 @@ jobs:
           if [ "$STAGE_CLOUD_PATCHES" = true ]; then
             args+=(--stage)
           else
-            echo 'stage_cloud_patches=false: the staging gate runs as a dry run (decision D1).'
+            echo 'stage_cloud_patches=false: report-only run; the staged set is described but not written (decision D1 escape hatch).'
           fi
           node scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js "${args[@]}"
 

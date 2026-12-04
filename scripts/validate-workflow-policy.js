@@ -740,8 +740,8 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   const dispatch = workflow.on?.workflow_dispatch?.inputs || {}
   if (JSON.stringify(Object.keys(dispatch).sort()) !== JSON.stringify(['base_ref', 'draft_pr', 'group', 'mode', 'stage_cloud_patches']) ||
       dispatch.mode?.default !== 'update' || dispatch.group?.default !== 'node' || dispatch.base_ref?.default !== 'master' ||
-      dispatch.draft_pr?.default !== 'true' || dispatch.stage_cloud_patches?.default !== 'false') {
-    fail('must keep the default update/node/master/draft dispatch inputs with cloud-patch staging off')
+      dispatch.draft_pr?.default !== 'true' || dispatch.stage_cloud_patches?.default !== 'true') {
+    fail('must keep the default update/node/master/draft dispatch inputs with cloud-patch staging on')
   }
   const expectedWorkflowConcurrency = "shared-docs-manual-update-${{ github.event_name == 'workflow_dispatch' && format('dispatch-{0}', inputs.group) || 'schedule' }}"
   if (workflow.concurrency?.group !== expectedWorkflowConcurrency ||
