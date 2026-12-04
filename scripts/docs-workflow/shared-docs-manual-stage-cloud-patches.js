@@ -1,0 +1,558 @@
+#!/usr/bin/env node
+'use strict'
+
+// Deterministic staging gate for cloud-content fragment proposals (CA-WP3). The advisory
+// cloud-content stage drafts `cloud-proposals.json`, but a model draft is never trusted on
+// its own: this gate re-derives every fact from the group's `manual.yaml`, applies the
+// proposed fragment in an isolated sandbox group, and runs the real `shared-docs build`
+// over the whole manual. Only a fragment that survives that build (which includes the
+// product-name check over the merged page) may ride the candidate PR.
+//
+// Staging is OFF by default (decision D1). Without `--stage` this is a pure dry run: it
+// reports exactly what it would stage and never touches the group. With `--stage` the
+// accepted fragments are written atomically into `<shared-docs>/content/` and staged with
+// an exact-path `git add`; a page is never partially applied, and a failure after a write
+// restores the original bytes before the run exits.
+//
+// The sandbox keeps the group name as its directory basename: `groupContext()` validates
+// `basename(root)` against the supported group list, so `<tmp>/stage/node` is a valid
+// group while `<tmp>/stage-group` is not. `runBuild` resolves `dev` only for `pages`
+// layouts, so a manual group (node, rust) never reads the `--dev` checkout; the value is
+// still passed through to satisfy the CLI contract.
+
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const { execFileSync, spawnSync } = require('node:child_process')
+const { parseArgs } = require('../rest-upstream/decide-batches')
+const { parseGroupManual } = require('./shared-docs-manual-decide')
+
+const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')
+const { loadTypeScript } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'load-typescript'))
+const {
+    collectTransformContentFiles,
+    collectTransformContentFilesByPage,
+    validateCloudProposalItem,
+} = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-proposals.ts'))
+const { parseProductNames, checkProductNames } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'product-names', 'index.ts'))
+
+// One candidate per declared fragment is expected in practice; the cap only bounds a
+// pathological proposal document so a runaway draft cannot schedule unbounded builds.
+const MAX_CANDIDATES = 8
+// One combined build, one solo build per candidate for attribution, one confirmation
+// build: 2 + MAX_CANDIDATES. The explicit cap makes an overrun a reported rollback
+// instead of a stuck lane.
+const MAX_BUILD_ATTEMPTS = 2 + MAX_CANDIDATES
+const BUILD_TIMEOUT_MS = 10 * 60 * 1000
+const MAX_DIAGNOSTIC_CHARS = 2000
+
+function usage() {
+    return 'Usage: node scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js --proposals <cloud-proposals.json> --shared-docs <groupDir> --repo <upstream-clone> --dev <repo-root> --out <dir> [--stage]'
+}
+
+function fail(message) {
+    throw new Error(message)
+}
+
+const normalizeContentFile = value => (value.startsWith('content/') ? value.slice('content/'.length) : value)
+
+/** Flatten a build log into a bounded diagnostic: the diagnostic lines first, then the tail. */
+function buildDiagnostic(stdout, stderr) {
+    const lines = `${stdout ?? ''}\n${stderr ?? ''}`.split('\n').map(line => line.replace(/\s+$/u, '')).filter(Boolean)
+    const diagnosticLines = lines.filter(line => /\[(?:both|current|next)[^\]]*\]\s+[A-Z][A-Z0-9_]+:/u.test(line) || /^(?:Build failed|CONFIG_|TRANSFORM_|PRODUCT_)/u.test(line))
+    const chosen = [...new Set([...diagnosticLines, ...lines.slice(-8)])].slice(0, 16)
+    const text = chosen.join('\n')
+    return text.length > MAX_DIAGNOSTIC_CHARS ? `${text.slice(0, MAX_DIAGNOSTIC_CHARS)}\n…[truncated]` : text
+}
+
+/**
+ * Resolve a proposal's `target_file` to a real fragment in `<groupDir>/content/`.
+ * Rejects absolute paths, traversal, nested paths, and symlinks; the resolved file must sit
+ * directly inside the content directory. Returns `{file}` or `{error}`.
+ */
+function resolveContentTarget(groupDir, targetFile) {
+    if (typeof targetFile !== 'string' || targetFile.trim() === '') return { error: 'target_file is absent' }
+    if (targetFile !== targetFile.trim()) return { error: 'target_file has leading or trailing whitespace' }
+    if (path.isAbsolute(targetFile)) return { error: `target_file must be group-relative, not absolute: ${targetFile}` }
+    if (targetFile.includes('\\') || targetFile.includes('\0')) return { error: `target_file must use forward slashes and no NUL byte: ${targetFile}` }
+    const file = normalizeContentFile(targetFile)
+    if (file === '' || file === '.' || file === '..' || file.includes('/')) {
+        return { error: `target_file must be a bare filename under content/: ${targetFile}` }
+    }
+    const contentRoot = path.resolve(groupDir, 'content')
+    const resolved = path.resolve(contentRoot, file)
+    if (path.dirname(resolved) !== contentRoot) return { error: `target_file escapes content/: ${targetFile}` }
+    try {
+        if (fs.lstatSync(resolved).isSymbolicLink()) return { error: `target_file is a symbolic link: ${targetFile}` }
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error
+        // A declared-but-absent fragment is legitimate: manual.yaml declares it, and the
+        // proposal is the content that creates it. Only an unsafe path is rejected.
+    }
+    return { file }
+}
+
+/** List the logical pages of the upstream tree at one commit; undefined when unreadable. */
+function listUpstreamPages(repoPath, sourceDir, commit) {
+    try {
+        const output = execFileSync('git', ['-C', repoPath, 'ls-tree', '-r', '--name-only', '-z', commit, '--', sourceDir], { maxBuffer: 32 * 1024 * 1024 })
+        const prefix = `${sourceDir}/`
+        const pages = output.toString('utf8').split('\0').filter(file => file.startsWith(prefix) && file.endsWith('.md')).map(file => file.slice(prefix.length))
+        return pages.length > 0 ? new Set(pages) : undefined
+    } catch {
+        return undefined
+    }
+}
+
+/**
+ * Re-derive everything the gate needs from the group's own configuration. The proposal
+ * document contributes only the drafts; pages, declared fragments, and the manual's
+ * publish target all come from `manual.yaml` plus the pinned upstream tree.
+ */
+function loadGroupTruth({ groupDir, groupName, repoPath, headPin }) {
+    const manualText = fs.readFileSync(path.join(groupDir, 'manual.yaml'), 'utf8')
+    const manual = parseGroupManual(manualText, groupDir, [groupName])
+    const pages = new Set([
+        ...Object.keys(manual.transforms ?? {}),
+        ...Object.keys(manual.metadata ?? {}).filter(page => page.endsWith('.md')),
+        ...Object.keys(manual.cloud_pages ?? {}),
+    ])
+    if (repoPath && typeof headPin === 'string' && /^[0-9a-f]{40}$/u.test(headPin)) {
+        const upstream = listUpstreamPages(repoPath, manual.source.dir, headPin)
+        if (upstream) for (const page of upstream) pages.add(page)
+    }
+    return {
+        manual,
+        pages,
+        transformContentFiles: collectTransformContentFiles(manual),
+        transformContentFilesByPage: collectTransformContentFilesByPage(manual),
+    }
+}
+
+/**
+ * Select stageable candidates. Every rejection is reported with its reason; nothing is
+ * dropped silently. Items keep their document order so the report is deterministic.
+ */
+function selectCandidates(items, truth, { groupDir } = {}) {
+    const candidates = []
+    const skipped = []
+    const seen = new Set()
+    const seenIds = new Set()
+    const skip = (item, reason, category) => skipped.push({
+        id: typeof item?.id === 'string' ? item.id : undefined,
+        page: typeof item?.page === 'string' ? item.page : undefined,
+        kind: typeof item?.kind === 'string' ? item.kind : undefined,
+        target_file: typeof item?.target_file === 'string' ? item.target_file : undefined,
+        category,
+        reason,
+    })
+    for (const item of items) {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) { skip(item, 'item is not a JSON object', 'invalid'); continue }
+        if (item.kind !== 'update_transform_fragment') {
+            skip(item, `kind ${String(item.kind)} is not stageable; only update_transform_fragment fragments are staged`, 'not-selected')
+            continue
+        }
+        if (item.confidence !== 'high') { skip(item, `confidence ${String(item.confidence)} is not high`, 'not-selected'); continue }
+        if (item.validation?.passed !== true) { skip(item, 'validation.passed is not true', 'not-selected'); continue }
+        const target = resolveContentTarget(groupDir, item.target_file)
+        if (target.error) { skip(item, target.error, 'unsafe-target'); continue }
+        const declaredForPage = truth.transformContentFilesByPage.get(String(item.page)) ?? new Set()
+        if (!declaredForPage.has(target.file)) {
+            skip(item, `target_file ${item.target_file} is not declared in manual.yaml transforms for page ${String(item.page)}`, 'undeclared-target')
+            continue
+        }
+        if (typeof item.proposed_content !== 'string' || item.proposed_content.trim() === '') {
+            skip(item, 'proposed_content is absent or empty', 'invalid')
+            continue
+        }
+        // Re-run the real contract against the freshly derived page set and declarations;
+        // the document's own `validation.passed` is never the last word.
+        const contract = validateCloudProposalItem(item, {
+            pages: truth.pages,
+            transformContentFiles: truth.transformContentFiles,
+            transformContentFilesByPage: truth.transformContentFilesByPage,
+        })
+        if (!contract.passed) { skip(item, `contract: ${contract.errors.join('; ')}`, 'invalid'); continue }
+        const key = `${item.page}\0${target.file}`
+        if (seenIds.has(item.id)) { skip(item, `duplicate proposal id ${item.id}`, 'duplicate'); continue }
+        if (seen.has(key)) { skip(item, `duplicate proposal for ${item.page} ${target.file}`, 'duplicate'); continue }
+        seenIds.add(item.id)
+        seen.add(key)
+        candidates.push({
+            id: item.id,
+            page: item.page,
+            target_file: item.target_file,
+            file: target.file,
+            content: item.proposed_content,
+            summary: item.summary,
+        })
+    }
+    const overflow = candidates.slice(MAX_CANDIDATES)
+    for (const candidate of overflow) skipped.push({ id: candidate.id, page: candidate.page, kind: 'update_transform_fragment', target_file: candidate.target_file, category: 'over-cap', reason: `more than ${MAX_CANDIDATES} stageable candidates in one run` })
+    return { candidates: candidates.slice(0, MAX_CANDIDATES), skipped }
+}
+
+/** Product-name preflight for one fragment, independent of the build's merged-page check. */
+function productNamePreflight({ groupDir, groupName, manual, candidate }) {
+    const rulesFile = path.join(groupDir, 'product-names.yaml')
+    let text
+    try {
+        text = fs.readFileSync(rulesFile, 'utf8')
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error
+        return { ok: false, reason: `shared-docs/${groupName}/product-names.yaml is absent, so product names cannot be verified` }
+    }
+    const parsed = parseProductNames(text, { file: `shared-docs/${groupName}/product-names.yaml` })
+    if ('errors' in parsed) return { ok: false, reason: `product-names.yaml does not parse: ${parsed.errors.map(error => error.message).join('; ')}` }
+    const file = `shared-docs/${groupName}/content/${candidate.file}`
+    const checked = checkProductNames({
+        mdx: candidate.content,
+        rules: parsed.rules,
+        manual: manual.publish?.manual ?? groupName,
+        sources: [{ kind: 'content-file', file, text: candidate.content }],
+        rulesFile: `shared-docs/${groupName}/product-names.yaml`,
+        context: { file },
+    })
+    if (checked.errors.length > 0) {
+        return { ok: false, reason: `product-name check failed: ${checked.errors.map(error => `${error.code}: ${error.message}`).join('; ')}` }
+    }
+    return { ok: true }
+}
+
+function createSandbox(sandboxRoot, groupDir, groupName, candidates) {
+    const sandboxGroup = path.join(sandboxRoot, groupName)
+    fs.rmSync(sandboxGroup, { recursive: true, force: true })
+    fs.cpSync(groupDir, sandboxGroup, { recursive: true })
+    for (const candidate of candidates) {
+        const target = path.join(sandboxGroup, 'content', candidate.file)
+        fs.mkdirSync(path.dirname(target), { recursive: true })
+        fs.writeFileSync(target, candidate.content)
+    }
+    return sandboxGroup
+}
+
+/** The real CLI, exactly as `pnpm docs-tooling shared-docs build` runs it from the repo root. */
+function runRealBuild({ sandboxGroup, repoPath, devPath, outDir, timeoutMs = BUILD_TIMEOUT_MS, env = process.env }) {
+    const result = spawnSync('pnpm', ['docs-tooling', 'shared-docs', 'build',
+        '--shared-docs', sandboxGroup, '--repo', repoPath, '--dev', devPath, '--out', outDir], {
+        cwd: REPOSITORY_ROOT, encoding: 'utf8', timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024, env,
+    })
+    if (result.error) {
+        if (result.error.code === 'ENOENT') fail('cannot run the shared-docs build: pnpm is not on PATH')
+        fail(`cannot run the shared-docs build: ${result.error.message}`)
+    }
+    const status = result.status ?? 1
+    return { ok: status === 0, status, diagnostic: buildDiagnostic(result.stdout, result.stderr) }
+}
+
+/**
+ * Build a candidate set. A page is accepted only when a real build that included it exited
+ * 0. Manual groups reject `--page` (`--page is not supported for manual groups`), so there
+ * is no per-page incremental build to lean on: the whole candidate set is built together,
+ * and only when that fails is each candidate attributed with a solo build. The survivors
+ * are then rebuilt together, so the accepted set is exactly what a green build covered. If
+ * every candidate passes alone but the union still fails, no subset is proven, so the whole
+ * set rolls back instead of shipping an unvalidated combination.
+ */
+function evaluateCandidates({ candidates, groupDir, groupName, workRoot, repoPath, devPath, buildRunner, attempts }) {
+    const accepted = []
+    const rolledBack = []
+    const rollback = (candidate, reason, diagnostic) => rolledBack.push({
+        id: candidate.id, page: candidate.page, target_file: candidate.target_file, file: candidate.file, reason,
+        ...(diagnostic ? { diagnostic } : {}),
+    })
+    const buildOnce = subset => {
+        const attempt = attempts.length + 1
+        const sandboxRoot = path.join(workRoot, `build-${attempt}`)
+        fs.mkdirSync(sandboxRoot, { recursive: true })
+        const sandboxGroup = createSandbox(sandboxRoot, groupDir, groupName, subset)
+        const outDir = path.join(sandboxRoot, 'out')
+        const result = buildRunner({ sandboxGroup, repoPath, devPath, outDir })
+        attempts.push({ build: attempt, candidates: subset.map(candidate => candidate.id), ok: result.ok, status: result.status })
+        return result
+    }
+
+    let active = candidates
+    if (active.length === 0) return { accepted, rolledBack, attempts }
+    if (attempts.length >= MAX_BUILD_ATTEMPTS) {
+        for (const candidate of active) rollback(candidate, 'build attempt cap reached before this candidate was validated')
+        return { accepted, rolledBack, attempts }
+    }
+    const combined = buildOnce(active)
+    if (combined.ok) {
+        const acceptedWithoutAttribution = active.map(candidate => ({ ...candidate, build: 'passed', attribution: 'combined' }))
+        return { accepted: acceptedWithoutAttribution, rolledBack, attempts }
+    }
+    const failing = new Set()
+    for (const candidate of active) {
+        if (attempts.length >= MAX_BUILD_ATTEMPTS) {
+            rollback(candidate, 'build attempt cap reached before this candidate was validated')
+            continue
+        }
+        const solo = buildOnce([candidate])
+        if (!solo.ok) {
+            failing.add(candidate.id)
+            rollback(candidate, 'the shared-docs build failed for this fragment', solo.diagnostic)
+        }
+    }
+    const survivors = active.filter(candidate => !failing.has(candidate.id) && !rolledBack.some(entry => entry.id === candidate.id))
+    if (survivors.length === 0) return { accepted, rolledBack, attempts }
+    if (survivors.length === active.length) {
+        for (const candidate of survivors) {
+            rollback(candidate, 'the combined build failed while every candidate passed a solo build, so no validated subset includes this fragment', combined.diagnostic)
+        }
+        return { accepted, rolledBack, attempts }
+    }
+    if (attempts.length >= MAX_BUILD_ATTEMPTS) {
+        for (const candidate of survivors) rollback(candidate, 'build attempt cap reached before the remaining set was rebuilt')
+        return { accepted, rolledBack, attempts }
+    }
+    const confirmation = buildOnce(survivors)
+    if (confirmation.ok) {
+        for (const candidate of survivors) accepted.push({ ...candidate, build: 'passed', attribution: 'combined-after-attribution' })
+    } else {
+        for (const candidate of survivors) {
+            rollback(candidate, 'the combined build failed after the failing candidates were removed', confirmation.diagnostic)
+        }
+    }
+    return { accepted, rolledBack, attempts }
+}
+
+/** Write accepted fragments into the real group, then stage exactly those paths. */
+function applyToGroup({ groupDir, gitRoot, accepted }) {
+    if (accepted.length === 0) return { staged: [], alreadyMatching: [] }
+    const originals = new Map()
+    const alreadyMatching = []
+    try {
+        for (const candidate of accepted) {
+            const target = path.join(groupDir, 'content', candidate.file)
+            const original = fs.existsSync(target) ? fs.readFileSync(target) : null
+            originals.set(target, original)
+            const next = Buffer.from(candidate.content)
+            if (original !== null && original.equals(next)) { alreadyMatching.push(candidate.file); continue }
+            fs.mkdirSync(path.dirname(target), { recursive: true })
+            const temp = `${target}.staging-${process.pid}`
+            fs.writeFileSync(temp, next)
+            fs.renameSync(temp, target)
+        }
+    } catch (error) {
+        for (const [target, original] of originals) {
+            try {
+                if (original === null) fs.rmSync(target, { force: true })
+                else fs.writeFileSync(target, original)
+            } catch { /* best effort: the original error is the reported one */ }
+        }
+        fail(`staging aborted and the written fragments were restored: ${error.message}`)
+    }
+    const paths = accepted.map(candidate => path.relative(gitRoot, path.join(groupDir, 'content', candidate.file)).split(path.sep).join('/'))
+    const staged = spawnSync('git', ['-C', gitRoot, 'add', '--', ...paths], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+    if (staged.error || staged.status !== 0) {
+        for (const [target, original] of originals) {
+            try {
+                if (original === null) fs.rmSync(target, { force: true })
+                else fs.writeFileSync(target, original)
+            } catch { /* best effort */ }
+        }
+        fail(`staging aborted: git add failed: ${staged.error?.message ?? staged.stderr}`)
+    }
+    return { staged: paths, alreadyMatching }
+}
+
+function resolveGitRoot(groupDir) {
+    const result = spawnSync('git', ['-C', groupDir, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' })
+    if (result.error || result.status !== 0) fail(`--stage requires the group directory to live in a Git worktree: ${result.error?.message ?? result.stderr.trim()}`)
+    return result.stdout.trim()
+}
+
+/** Deterministic, PR-body-ready rendering: no timestamps, stable section and item order. */
+function renderStagingMarkdown(report) {
+    const mode = report.stage ? 'staged' : 'dry run (staging disabled)'
+    const lines = [
+        `## Cloud patch staging (${report.group})`,
+        '',
+        `- Mode: ${mode}`,
+        `- Proposals: \`${path.basename(report.proposals)}\``,
+        `- Candidates: ${report.counts.candidates}; accepted: ${report.counts.accepted}; skipped: ${report.counts.skipped}; rolled back: ${report.counts.rolledBack}`,
+        `- Builds run: ${report.builds}`,
+        '',
+    ]
+    if (report.accepted.length === 0 && report.rolledBack.length === 0 && report.skipped.length === 0) {
+        lines.push('No cloud-content fragment proposals were present; nothing to stage.', '')
+        return lines.join('\n')
+    }
+    if (report.accepted.length > 0) {
+        lines.push(report.stage ? '### Staged fragments' : '### Fragments that would be staged', '')
+        for (const entry of report.accepted) {
+            const already = entry.already_matching ? ' (already matches the group content)' : ''
+            lines.push(`- \`${entry.file}\` for page \`${entry.page}\` (proposal \`${entry.id}\`)${already}`)
+        }
+        lines.push('')
+    }
+    if (report.rolledBack.length > 0) {
+        lines.push('### Rolled back', '')
+        for (const entry of report.rolledBack) {
+            lines.push(`- \`${entry.file}\` for page \`${entry.page}\` (proposal \`${entry.id}\`): ${entry.reason}`)
+            if (entry.diagnostic) {
+                lines.push('', '  ```', ...entry.diagnostic.split('\n').map(line => `  ${line}`), '  ```', '')
+            }
+        }
+        lines.push('')
+    }
+    if (report.skipped.length > 0) {
+        lines.push('### Skipped proposals', '')
+        for (const entry of report.skipped) {
+            const identity = entry.id ?? entry.page ?? '(unknown item)'
+            const target = entry.target_file ? ` → \`${entry.target_file}\`` : ''
+            lines.push(`- \`${identity}\`${target}: ${entry.reason}`)
+        }
+        lines.push('')
+    }
+    if (report.stage) lines.push('The staged fragments are committed on this candidate branch.', '')
+    else lines.push('No file was written. Re-run with `stage_cloud_patches=true` after the proposals have been reviewed.', '')
+    return lines.join('\n')
+}
+
+async function stageCloudPatches({
+    proposalsPath,
+    sharedDocsPath = 'shared-docs',
+    repoPath,
+    devPath,
+    outDir,
+    stage = false,
+    workRoot = undefined,
+    buildRunner = runRealBuild,
+} = {}) {
+    if (!proposalsPath || !sharedDocsPath || !repoPath || !devPath || !outDir) fail(usage())
+    const resolvedGroupDir = path.resolve(process.cwd(), sharedDocsPath)
+    if (!fs.existsSync(path.join(resolvedGroupDir, 'manual.yaml'))) fail(`${sharedDocsPath} is not a manual-layout group: manual.yaml is missing`)
+    if (!fs.existsSync(repoPath)) fail(`--repo ${repoPath} does not exist`)
+    const groupName = path.basename(resolvedGroupDir)
+
+    let document
+    try {
+        document = JSON.parse(fs.readFileSync(proposalsPath, 'utf8'))
+    } catch (error) {
+        fail(`cannot read --proposals: ${error.message}`)
+    }
+    if (!document || typeof document !== 'object' || Array.isArray(document) || !Array.isArray(document.items)) {
+        fail('--proposals must be a cloud-proposals document with an items array')
+    }
+    const truth = loadGroupTruth({ groupDir: resolvedGroupDir, groupName, repoPath: path.resolve(repoPath), headPin: document.head_pin })
+    const selection = selectCandidates(document.items, truth, { groupDir: resolvedGroupDir })
+    const gitRoot = stage ? resolveGitRoot(resolvedGroupDir) : undefined
+
+    const createdWorkRoot = workRoot === undefined
+    // The build refuses an output path with a symlink component (`/tmp` is one on macOS),
+    // so every sandbox path is derived from a fully resolved root.
+    let sandboxRoot
+    if (createdWorkRoot) {
+        sandboxRoot = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'shared-docs-stage-')))
+    } else {
+        fs.mkdirSync(path.resolve(workRoot), { recursive: true })
+        sandboxRoot = fs.realpathSync(path.resolve(workRoot))
+    }
+    const attempts = []
+    const accepted = []
+    const rolledBack = []
+    try {
+        // The product-name preflight is cheap and diagnostic: a fragment that cannot pass
+        // the group's own rules never reaches a build.
+        const preflighted = []
+        for (const candidate of selection.candidates) {
+            const checked = productNamePreflight({ groupDir: resolvedGroupDir, groupName, manual: truth.manual, candidate })
+            if (checked.ok) preflighted.push(candidate)
+            else rolledBack.push({ id: candidate.id, page: candidate.page, target_file: candidate.target_file, file: candidate.file, reason: checked.reason })
+        }
+        const evaluated = evaluateCandidates({
+            candidates: preflighted, groupDir: resolvedGroupDir, groupName, workRoot: sandboxRoot,
+            repoPath: path.resolve(repoPath), devPath, buildRunner, attempts,
+        })
+        accepted.push(...evaluated.accepted)
+        rolledBack.push(...evaluated.rolledBack)
+    } finally {
+        if (createdWorkRoot) fs.rmSync(sandboxRoot, { recursive: true, force: true })
+    }
+
+    const applied = stage ? applyToGroup({ groupDir: resolvedGroupDir, gitRoot, accepted }) : { staged: [], alreadyMatching: [] }
+    const report = {
+        schema_version: 1,
+        kind: 'shared-docs-cloud-patch-staging',
+        stage,
+        group: groupName,
+        proposals: proposalsPath,
+        pins: { base_pin: document.base_pin, head_pin: document.head_pin },
+        builds: attempts.length,
+        counts: {
+            items: document.items.length,
+            candidates: selection.candidates.length,
+            accepted: accepted.length,
+            skipped: selection.skipped.length,
+            rolledBack: rolledBack.length,
+            staged: applied.staged.length,
+        },
+        accepted: accepted.map(entry => ({
+            id: entry.id,
+            page: entry.page,
+            target_file: entry.target_file,
+            file: entry.file,
+            build: entry.build,
+            attribution: entry.attribution,
+            product_names: 'passed',
+            already_matching: applied.alreadyMatching.includes(entry.file),
+        })),
+        skipped: selection.skipped,
+        rolledBack,
+        staged_paths: applied.staged,
+        attempts,
+    }
+    const resolvedOutDir = path.resolve(outDir)
+    fs.mkdirSync(resolvedOutDir, { recursive: true })
+    const jsonPath = path.join(resolvedOutDir, 'cloud-patch-staging.json')
+    const markdownPath = path.join(resolvedOutDir, 'cloud-patch-staging.md')
+    fs.writeFileSync(jsonPath, `${JSON.stringify(report, null, 2)}\n`)
+    fs.writeFileSync(markdownPath, `${renderStagingMarkdown(report)}\n`)
+    console.log(`cloud patch staging (${stage ? 'staged' : 'dry run'}): ${report.counts.accepted} accepted / ${report.counts.skipped} skipped / ${report.counts.rolledBack} rolled back from ${report.counts.items} item(s); ${report.builds} build(s) -> ${jsonPath}`)
+    return { report, jsonPath, markdownPath }
+}
+
+async function main() {
+    const args = parseArgs(process.argv.slice(2))
+    if (args.has('help')) {
+        process.stdout.write(`${usage()}\n`)
+        return
+    }
+    const known = new Set(['proposals', 'shared-docs', 'repo', 'dev', 'out', 'stage', 'group', 'help'])
+    for (const key of args.keys()) if (!known.has(key)) fail(`${usage()}\nunknown option: --${key}`)
+    await stageCloudPatches({
+        proposalsPath: args.get('proposals'),
+        sharedDocsPath: args.get('shared-docs') ?? 'shared-docs',
+        repoPath: args.get('repo'),
+        devPath: args.get('dev'),
+        outDir: args.get('out'),
+        stage: args.get('stage') === 'true',
+        group: args.get('group'),
+    })
+}
+
+if (require.main === module) {
+    main().catch(error => {
+        console.error(error.message)
+        process.exit(1)
+    })
+}
+
+module.exports = {
+    stageCloudPatches,
+    selectCandidates,
+    resolveContentTarget,
+    loadGroupTruth,
+    productNamePreflight,
+    evaluateCandidates,
+    applyToGroup,
+    renderStagingMarkdown,
+    runRealBuild,
+    buildDiagnostic,
+    listUpstreamPages,
+    MAX_CANDIDATES,
+    MAX_BUILD_ATTEMPTS,
+}
