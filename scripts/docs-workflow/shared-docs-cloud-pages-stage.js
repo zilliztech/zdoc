@@ -1,0 +1,459 @@
+#!/usr/bin/env node
+'use strict'
+
+// Deterministic landing step of the cloud-pages lane (design 12 / CA-WP6). The drafting agent
+// (`shared-docs-cloud-pages-propose.js`) is advisory: it produces `cloud-pages-proposals.json`
+// plus a report, and never writes the group. This step is the only thing that turns a draft
+// into a real byte change, and it re-derives every fact from the group's own configuration
+// instead of trusting the document:
+//
+//   - `manual.yaml`'s `cloud_pages` map decides which content file backs a logical page. An
+//     item whose `target_file` is not exactly that filename is rejected, never written.
+//   - only `update_cloud_page` drafts are stageable. A cloud page's content file *is* the page,
+//     so `target_file` + `proposed_content` are the body-carrying fields; every other kind is
+//     the shared-page lane's shape and is reported untouched.
+//   - a draft is written only when it is `confidence: high` and `validation.passed: true`, i.e.
+//     a passing whole-group `shared-docs build` in the drafting stage actually included it. The
+//     workflow runs the integrated build again after staging, so a staged byte change has two
+//     independent green builds behind it.
+//   - a new page (`new_page: true`) is never written and never registered. Decision D4: the
+//     draft is listed with its proposed content filename and channel for a human to add to
+//     `manual.yaml`; the filename decides the published slug, which is a human decision.
+//
+// The lock is the pin each watcher was last reviewed at, so it may only advance together with a
+// round of proposed-and-staged content. `--stage` plus at least one staged page writes
+// `cloud-source.lock.yaml`; without `--stage` (a report-only run) or with nothing staged the
+// pin stays behind, which is what makes the next run retry the same source range. The plan is
+// `planCloudSourceLock({lock, heads})` with no `verifiedAt`: a mechanical bump must not record
+// a human review that did not happen.
+//
+// Wiring errors exit non-zero: a missing or unparseable proposals document / report / manual /
+// cloud-source pair / lock, an unsafe `target_file`, a lock plan the core refuses, or a planned
+// lock whose watcher set no longer matches the configuration. A run that stages nothing is a
+// clean outcome (`staged: 0`, exit 0): the reports still land so the reviewer can see why.
+
+const fs = require('node:fs')
+const path = require('node:path')
+const { parseArgs } = require('../rest-upstream/decide-batches')
+const { parseGroupManual } = require('./shared-docs-manual-decide')
+
+const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')
+const { loadTypeScript } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'load-typescript'))
+const {
+    parseCloudSourceConfig,
+    parseCloudSourceLock,
+    planCloudSourceLock,
+    serializeCloudSourceLock,
+    validateCloudSourceLockShape,
+} = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-source.ts'))
+
+const REPORT_JSON = 'cloud-pages-staging.json'
+const REPORT_MARKDOWN = 'cloud-pages-staging.md'
+// The only kind whose body replaces a cloud page. `update_transform_fragment` belongs to the
+// shared-page lane; a cloud page has no transform fragment to inject into.
+const STAGEABLE_KIND = 'update_cloud_page'
+// A content filename is a bare name under the group's `content/` directory. It becomes the
+// published slug, so anything with a path separator or a leading dot is refused outright.
+const SAFE_CONTENT_FILENAME = /^[A-Za-z0-9][A-Za-z0-9._-]*\.md$/
+
+function usage() {
+    return 'Usage: node scripts/docs-workflow/shared-docs-cloud-pages-stage.js --proposals <cloud-pages-proposals.json> --report <cloud-pages-propose-report.json> --shared-docs <groupDir> --out <dir> [--stage]'
+}
+
+function fail(message) {
+    throw new Error(message)
+}
+
+const isPlainObject = value => Boolean(value) && typeof value === 'object' && !Array.isArray(value)
+
+function readJson(file, label) {
+    let text
+    try {
+        text = fs.readFileSync(file, 'utf8')
+    } catch (error) {
+        fail(`cannot read ${label}: ${error.message}`)
+    }
+    try {
+        return JSON.parse(text)
+    } catch (error) {
+        fail(`${label} is not valid JSON: ${error.message}`)
+    }
+}
+
+/**
+ * Resolve a content filename to a real file under `<groupDir>/content/`. Absolute paths,
+ * traversal, nested paths, and symlinks are rejected: `manual.yaml` already validated the
+ * declared name, but the document's value is only trusted after this check.
+ */
+function resolveContentTarget(groupDir, file) {
+    if (typeof file !== 'string' || file.trim() === '') return { error: 'content file is absent' }
+    if (file !== file.trim()) return { error: 'content file has leading or trailing whitespace' }
+    if (path.isAbsolute(file)) return { error: `content file must be group-relative, not absolute: ${file}` }
+    if (file.includes('\\') || file.includes('\0')) return { error: `content file must use forward slashes and no NUL byte: ${file}` }
+    if (file.includes('/')) return { error: `content file must be a bare filename under content/: ${file}` }
+    if (!SAFE_CONTENT_FILENAME.test(file)) return { error: `content file must be a safe .md filename: ${file}` }
+    const contentRoot = path.resolve(groupDir, 'content')
+    const resolved = path.resolve(contentRoot, file)
+    if (path.dirname(resolved) !== contentRoot) return { error: `content file escapes content/: ${file}` }
+    try {
+        if (fs.lstatSync(resolved).isSymbolicLink()) return { error: `content file is a symbolic link: ${file}` }
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error
+        // A declared-but-absent content file is legitimate: manual.yaml declares it, and the
+        // staged draft is the content that first creates it.
+    }
+    return { file, path: resolved }
+}
+
+/** Repository-relative when the output can name one, absolute otherwise (a test fixture). */
+function displayPath(target) {
+    const relative = path.relative(process.cwd(), target)
+    return relative === '' || relative.startsWith('..') ? target : relative.split(path.sep).join('/')
+}
+
+/**
+ * Classify every proposal item exactly once. Nothing is dropped silently: a staged item lands
+ * in `staged`, a new page lands in `new_pages` *and* in `not_staged` with its D4 reason, and
+ * every other item lands in `not_staged` with the rule that refused it. Document order is kept
+ * so the report is deterministic.
+ */
+function selectItems({ document, manual, groupDir }) {
+    const staged = []
+    const newPages = []
+    const notStaged = []
+    const seenPages = new Set()
+    const seenFiles = new Set()
+    const cloudPages = manual.cloud_pages ?? {}
+    const reject = (item, category, reason) => notStaged.push({
+        id: typeof item?.id === 'string' ? item.id : undefined,
+        page: typeof item?.page === 'string' ? item.page : undefined,
+        kind: typeof item?.kind === 'string' ? item.kind : undefined,
+        target_file: typeof item?.target_file === 'string' ? item.target_file : undefined,
+        category,
+        reason,
+    })
+    for (const item of document.items) {
+        if (!isPlainObject(item)) { reject(item, 'invalid', 'item is not a JSON object'); continue }
+        if (item.new_page === true) {
+            // Decision D4: a new page is proposed, never adopted. Listing it here is the whole
+            // hand-off; a human registers it in `manual.yaml` with a channel of their choice.
+            newPages.push({
+                id: typeof item.id === 'string' ? item.id : undefined,
+                page: typeof item.page === 'string' ? item.page : undefined,
+                content_file: typeof item.target_file === 'string' ? item.target_file : undefined,
+                channel: typeof item.channel === 'string' ? item.channel : 'next',
+                confidence: typeof item.confidence === 'string' ? item.confidence : undefined,
+                validation_passed: item.validation?.passed === true,
+            })
+            reject(item, 'new-page', 'a new page is never written or registered by this lane; a human must add it to manual.yaml (decision D4)')
+            continue
+        }
+        if (item.kind !== STAGEABLE_KIND) {
+            reject(item, 'kind', `kind ${String(item.kind)} is not stageable; only ${STAGEABLE_KIND} drafts replace a cloud page`)
+            continue
+        }
+        const declared = typeof item.page === 'string' ? cloudPages[item.page] : undefined
+        if (!declared) {
+            // The propose stage derives `new_page` locally, so this only happens for a document
+            // from a different run or a hand-edited one. Never invent a registration here.
+            reject(item, 'unregistered-page', `page ${JSON.stringify(item.page)} is not registered in manual.yaml cloud_pages; a human must register it first`)
+            continue
+        }
+        const expected = declared.file
+        if (item.target_file !== expected) {
+            reject(item, 'target-mismatch', `target_file ${JSON.stringify(item.target_file)} is not the content file manual.yaml declares for ${item.page} (${JSON.stringify(expected)})`)
+            continue
+        }
+        if (item.confidence !== 'high') { reject(item, 'low-confidence', `confidence ${String(item.confidence)} is not high`); continue }
+        if (item.validation?.passed !== true) { reject(item, 'validation-failed', 'validation.passed is not true'); continue }
+        if (typeof item.proposed_content !== 'string' || item.proposed_content.trim() === '') {
+            reject(item, 'empty-content', 'proposed_content is absent or empty')
+            continue
+        }
+        const target = resolveContentTarget(groupDir, expected)
+        if (target.error) { reject(item, 'unsafe-target', target.error); continue }
+        if (seenPages.has(item.page)) { reject(item, 'duplicate', `duplicate staged page ${item.page}`); continue }
+        if (seenFiles.has(target.file)) { reject(item, 'duplicate', `duplicate staged content file ${target.file}`); continue }
+        seenPages.add(item.page)
+        seenFiles.add(target.file)
+        staged.push({
+            id: item.id,
+            page: item.page,
+            file: target.file,
+            path: displayPath(target.path),
+            absolute_path: target.path,
+            summary: typeof item.summary === 'string' ? item.summary : undefined,
+            content: item.proposed_content,
+        })
+    }
+    return { staged, newPages, notStaged }
+}
+
+/**
+ * Write the staged bytes, byte-exact: `proposed_content` is written as UTF-8 with no appended
+ * newline and no normalization, because the drafting gate proved exactly those bytes. A file
+ * whose bytes already match is left untouched (a second run is a no-op). Any failure restores
+ * every original before the run exits, so a page is never partially applied.
+ */
+function applyStaged({ staged }) {
+    const originals = new Map()
+    const written = new Set()
+    const restore = () => {
+        for (const [target, original] of originals) {
+            try {
+                if (original === null) fs.rmSync(target, { force: true })
+                else fs.writeFileSync(target, original)
+            } catch { /* best effort: the original error is the reported one */ }
+        }
+    }
+    try {
+        for (const entry of staged) {
+            const target = entry.absolute_path
+            const original = fs.existsSync(target) ? fs.readFileSync(target) : null
+            originals.set(target, original)
+            const next = Buffer.from(entry.content, 'utf8')
+            if (original !== null && original.equals(next)) continue
+            fs.mkdirSync(path.dirname(target), { recursive: true })
+            const temp = `${target}.staging-${process.pid}`
+            fs.writeFileSync(temp, next)
+            fs.renameSync(temp, target)
+            written.add(target)
+        }
+    } catch (error) {
+        // A temp file survives when `renameSync` throws after `writeFileSync`, and the restore
+        // loop below only rewrites the recorded originals, so remove the staging temps too.
+        for (const target of originals.keys()) fs.rmSync(`${target}.staging-${process.pid}`, { force: true })
+        restore()
+        fail(`staging aborted and the written content files were restored: ${error.message}`)
+    }
+    return { written, restore }
+}
+
+function validateHeads(heads, label) {
+    if (!Array.isArray(heads)) fail(`${label} has no heads[] array; it is not a cloud-pages propose report`)
+    return heads.map((head, index) => {
+        if (!isPlainObject(head)) fail(`${label} heads[${index}] is not an object`)
+        if (typeof head.name !== 'string' || head.name === '') fail(`${label} heads[${index}].name is absent`)
+        if (typeof head.head !== 'string' || head.head === '') fail(`${label} heads[${index}].head is absent`)
+        return { name: head.name, head: head.head, from: typeof head.from === 'string' ? head.from : undefined }
+    })
+}
+
+/** Deterministic, PR-body-ready rendering: no timestamps, stable section and item order. */
+function renderStagingMarkdown(report) {
+    const lines = [
+        `## Cloud page staging (${report.group})`,
+        '',
+        `- Mode: ${report.stage ? 'staged' : 'report only (no file written)'}`,
+        `- Proposals: \`${path.basename(report.proposals)}\``,
+        `- Items: ${report.counts.items}; staged: ${report.counts.staged}; not staged: ${report.counts.not_staged}; new pages: ${report.counts.new_pages}`,
+        `- Source pin: ${report.lock.advanced ? `advanced to ${report.lock.watchers.map(entry => `${entry.name} ${String(entry.head).slice(0, 12)}`).join(', ')}` : report.lock.reason}`,
+        '',
+    ]
+    if (report.staged.length > 0) {
+        lines.push(report.stage ? '### Staged pages' : '### Pages that would be staged', '')
+        for (const entry of report.staged) {
+            const already = entry.already_matching ? ' (already matches the staged content)' : ''
+            lines.push(`- \`${entry.file}\` for page \`${entry.page}\` (proposal \`${entry.id}\`)${already}`)
+        }
+        lines.push('')
+    }
+    if (report.not_staged.length > 0) {
+        lines.push('### Not staged', '')
+        for (const entry of report.not_staged) {
+            const identity = entry.id ?? entry.page ?? '(unknown item)'
+            const target = entry.target_file ? ` → \`${entry.target_file}\`` : ''
+            lines.push(`- \`${identity}\`${target}: ${entry.reason}`)
+        }
+        lines.push('')
+    }
+    if (report.new_pages.length > 0) {
+        lines.push('### New pages needing manual registration', '')
+        lines.push('These drafts were build-proven in a sandbox only. This lane never writes `manual.yaml` and never creates their content files; a human registers each page (the filename decides its published URL).', '')
+        for (const entry of report.new_pages) {
+            const proof = entry.validation_passed ? 'build-validated' : 'not build-validated'
+            lines.push(`- \`${entry.page}\` → propose \`content/${entry.content_file}\`, \`channel: ${entry.channel}\` (${proof}; proposal \`${entry.id}\`)`)
+        }
+        lines.push('')
+    }
+    if (!report.stage) {
+        lines.push('No file was written. Re-run with `--stage` once the proposals have been reviewed.', '')
+    } else if (report.counts.staged === 0) {
+        lines.push('Nothing was staged, so the source pin stays behind and the next run retries the same range.', '')
+    } else if (!report.lock.advanced) {
+        lines.push('The source pin was already at the reported head; no lock change was needed.', '')
+    }
+    return lines.join('\n')
+}
+
+async function stageCloudPages({
+    proposalsPath,
+    reportPath,
+    sharedDocsPath = 'shared-docs',
+    outDir,
+    stage = false,
+} = {}) {
+    if (!proposalsPath || !reportPath || !sharedDocsPath || !outDir) fail(usage())
+    const groupDir = path.resolve(process.cwd(), sharedDocsPath)
+    if (!fs.existsSync(path.join(groupDir, 'manual.yaml'))) fail(`${sharedDocsPath} is not a manual-layout group: manual.yaml is missing`)
+    if (!fs.existsSync(path.join(groupDir, 'cloud-source.yaml'))) fail(`${sharedDocsPath} has no cloud-source.yaml; it is not a layer-2 cloud-pages group`)
+    const groupName = path.basename(groupDir)
+
+    const document = readJson(proposalsPath, '--proposals')
+    if (!isPlainObject(document) || !Array.isArray(document.items)) fail('--proposals must be a cloud-proposals document with an items array')
+    if (document.group !== undefined && document.group !== groupName) {
+        fail(`--proposals was produced for group ${JSON.stringify(document.group)}, not ${JSON.stringify(groupName)}`)
+    }
+    const proposeReport = readJson(reportPath, '--report')
+    if (!isPlainObject(proposeReport)) fail('--report must be a cloud-pages propose report object')
+    const heads = validateHeads(proposeReport.heads, '--report')
+
+    let manual
+    try {
+        manual = parseGroupManual(fs.readFileSync(path.join(groupDir, 'manual.yaml'), 'utf8'), groupDir, [groupName])
+    } catch (error) {
+        fail(`manual.yaml does not parse: ${error.message}`)
+    }
+
+    let config
+    try {
+        const parsed = parseCloudSourceConfig(fs.readFileSync(path.join(groupDir, 'cloud-source.yaml'), 'utf8'), { file: `${groupName}/cloud-source.yaml` })
+        if ('errors' in parsed) fail(parsed.errors.map(error => `${error.code}: ${error.message}`).join('; '))
+        config = parsed.config
+    } catch (error) {
+        fail(`cloud-source.yaml does not parse: ${error.message}`)
+    }
+
+    const lockPath = path.join(groupDir, 'cloud-source.lock.yaml')
+    let lockText
+    try {
+        lockText = fs.readFileSync(lockPath, 'utf8')
+    } catch (error) {
+        fail(`cloud-source.lock.yaml is missing: ${error.message}`)
+    }
+    const parsedLock = parseCloudSourceLock(lockText, { file: `${groupName}/cloud-source.lock.yaml` })
+    if ('errors' in parsedLock) fail(parsedLock.errors.map(error => `${error.code}: ${error.message}`).join('; '))
+    const shapeBefore = validateCloudSourceLockShape(config, parsedLock.lock, { file: `${groupName}/cloud-source.lock.yaml` })
+    if (shapeBefore.length > 0) fail(shapeBefore.map(error => `${error.code}: ${error.message}`).join('; '))
+
+    // Plan the bump for every watcher the report names. `planCloudSourceLock` merges into the
+    // existing lock, so a watcher the report does not name keeps its pin, and a head naming a
+    // watcher the config does not declare is refused by the post-plan shape check below.
+    const planned = planCloudSourceLock({ lock: parsedLock.lock, heads })
+    if ('errors' in planned) fail(planned.errors.map(error => `${error.code}: ${error.message}`).join('; '))
+    const shapeAfter = validateCloudSourceLockShape(config, planned.lock, { file: `${groupName}/cloud-source.lock.yaml` })
+    if (shapeAfter.length > 0) fail(shapeAfter.map(error => `${error.code}: ${error.message}`).join('; '))
+    const nextLockText = serializeCloudSourceLock(planned.lock)
+    const wouldAdvance = nextLockText !== lockText
+
+    const selection = selectItems({ document, manual, groupDir })
+    const applied = stage ? applyStaged({ staged: selection.staged }) : { written: new Set() }
+
+    // A pin may only advance together with content a human will review in this PR. Without a
+    // staged page the pin stays behind, so the identical source range is re-proposed next run.
+    let lockAdvanced = false
+    let lockReason
+    if (!stage) {
+        lockReason = wouldAdvance ? 'report only; the pin stays behind' : 'already at the reported head'
+    } else if (selection.staged.length === 0) {
+        lockReason = 'no cloud page was staged, so the pin stays behind'
+    } else if (!wouldAdvance) {
+        lockReason = 'already at the reported head'
+    } else {
+        const temp = `${lockPath}.staging-${process.pid}`
+        try {
+            fs.writeFileSync(temp, nextLockText)
+            fs.renameSync(temp, lockPath)
+        } catch (error) {
+            fs.rmSync(temp, { force: true })
+            applied.restore()
+            fail(`the lock could not be written and the staged content files were restored: ${error.message}`)
+        }
+        lockAdvanced = true
+        lockReason = 'advanced'
+    }
+
+    const headsByName = new Map(heads.map(head => [head.name, head]))
+    const report = {
+        schema_version: 1,
+        kind: 'shared-docs-cloud-pages-staging',
+        stage,
+        group: groupName,
+        proposals: proposalsPath,
+        report: reportPath,
+        head_pin: typeof proposeReport.head_pin === 'string' ? proposeReport.head_pin : undefined,
+        heads,
+        counts: {
+            items: document.items.length,
+            staged: selection.staged.length,
+            not_staged: selection.notStaged.length,
+            new_pages: selection.newPages.length,
+        },
+        staged: selection.staged.map(entry => ({
+            id: entry.id,
+            page: entry.page,
+            file: entry.file,
+            path: entry.path,
+            summary: entry.summary,
+            already_matching: stage && !applied.written.has(entry.absolute_path),
+        })),
+        not_staged: selection.notStaged,
+        new_pages: selection.newPages,
+        lock: {
+            advanced: lockAdvanced,
+            would_advance: wouldAdvance,
+            reason: lockReason,
+            path: displayPath(lockPath),
+            watchers: Object.keys(planned.lock.watchers).sort().map(name => ({
+                name,
+                pin: planned.lock.watchers[name].commit,
+                from: headsByName.get(name)?.from,
+                head: headsByName.get(name)?.head,
+                changed: headsByName.get(name) !== undefined && headsByName.get(name).from !== planned.lock.watchers[name].commit,
+            })),
+        },
+        written: [...applied.written].map(displayPath).sort(),
+    }
+    const resolvedOut = path.resolve(outDir)
+    fs.mkdirSync(resolvedOut, { recursive: true })
+    const jsonPath = path.join(resolvedOut, REPORT_JSON)
+    const markdownPath = path.join(resolvedOut, REPORT_MARKDOWN)
+    fs.writeFileSync(jsonPath, `${JSON.stringify(report, null, 2)}\n`)
+    fs.writeFileSync(markdownPath, `${renderStagingMarkdown(report)}\n`)
+    console.log(`cloud page staging (${stage ? 'staged' : 'report only'}): ${report.counts.staged} staged / ${report.counts.not_staged} not staged / ${report.counts.new_pages} new page(s) from ${report.counts.items} item(s); lock ${lockAdvanced ? 'advanced' : 'unchanged'} -> ${jsonPath}`)
+    return { report, jsonPath, markdownPath }
+}
+
+async function main() {
+    const args = parseArgs(process.argv.slice(2))
+    if (args.has('help')) {
+        process.stdout.write(`${usage()}\n`)
+        return
+    }
+    const known = new Set(['proposals', 'report', 'shared-docs', 'out', 'stage', 'help'])
+    for (const key of args.keys()) if (!known.has(key)) fail(`${usage()}\nunknown option: --${key}`)
+    await stageCloudPages({
+        proposalsPath: args.get('proposals'),
+        reportPath: args.get('report'),
+        sharedDocsPath: args.get('shared-docs') ?? 'shared-docs',
+        outDir: args.get('out'),
+        stage: args.get('stage') === 'true',
+    })
+}
+
+if (require.main === module) {
+    main().catch(error => {
+        console.error(error.message)
+        process.exit(1)
+    })
+}
+
+module.exports = {
+    stageCloudPages,
+    selectItems,
+    resolveContentTarget,
+    applyStaged,
+    renderStagingMarkdown,
+    validateHeads,
+    STAGEABLE_KIND,
+}
