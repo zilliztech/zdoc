@@ -34,6 +34,11 @@ import { ConfigValidation, diagnostic, isBranchName, isCommit, isRepositoryPath,
 //       cloud_pages:
 //         - Volume/VolumeManager.md
 //
+// `track` names a branch unless the watcher says `track_kind: tag`, in which case it names a
+// tag. The distinction is explicit because a branch and a tag may share a name: if the
+// adapter silently fell back to a same-named tag after a branch was deleted, the watcher
+// would be pinned to a frozen tree and report "up to date" forever.
+//
 // Tool-owned lock, `shared-docs/<group>/cloud-source.lock.yaml`, pinning the commit each
 // watcher was last reviewed at. Only the pin-advance step writes it; a stale pin means
 // "changes are pending", never "retry":
@@ -58,6 +63,12 @@ export interface CloudSourceWatcher {
   repository: string
   /** Branch name the watcher follows; the adapter resolves it to a commit inside the checkout. */
   track: string
+  /**
+   * What `track` names. Defaults to `branch`, so a config written before tags were supported
+   * keeps its meaning. A `tag` watcher follows a release tag on purpose; it is never inferred
+   * from a missing branch, because that would hide a deleted branch behind a frozen tree.
+   */
+  track_kind?: CloudSourceTrackKind
   /** Repository-relative Git pathspecs (`:(glob)` semantics) selecting the watched files. */
   source_globs: string[]
   /** Logical page paths relative to `manual.yaml` `source.dir`. A page the manual does not
@@ -65,6 +76,8 @@ export interface CloudSourceWatcher {
    * register, exactly like an existing page but with `new_page: true`. */
   cloud_pages: string[]
 }
+
+export type CloudSourceTrackKind = 'branch' | 'tag'
 
 export interface CloudSourceConfig {
   schema_version: typeof CLOUD_SOURCE_SCHEMA_VERSION
@@ -90,6 +103,13 @@ export type CloudSourceConfigResult = ConfigResult<CloudSourceConfig>
 export type CloudSourceLockResult = { lock: CloudSourceLock } | { errors: SharedDocsError[] }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
+
+/** The one watcher-name rule: the parser, the lock-shape check and head planning all use it,
+ * so a name that reaches a lock is always one the parser would accept back. */
+const WATCHER_NAME = /^[a-z0-9][a-z0-9-]*$/
+function isWatcherName(value: unknown): value is string {
+  return typeof value === 'string' && WATCHER_NAME.test(value)
+}
 
 /** A shape check alone accepts `2026-13-40`; the lock's `verified_at` must be a real date. */
 function isCalendarDate(value: unknown): value is string {
@@ -169,10 +189,10 @@ export function parseCloudSourceConfig(text: string | undefined, context: Diagno
         const names = new Set<string>()
         watchers.forEach((entry, index) => {
           const path = ['watchers', index]
-          if (!check.object(entry, path, ['name', 'repository', 'track', 'source_globs', 'cloud_pages'],
+          if (!check.object(entry, path, ['name', 'repository', 'track', 'track_kind', 'source_globs', 'cloud_pages'],
             ['name', 'repository', 'track', 'source_globs', 'cloud_pages'])) return
           if ('name' in entry && check.string(entry.name, [...path, 'name'])) {
-            if (!/^[a-z0-9][a-z0-9-]*$/.test(entry.name)) {
+            if (!isWatcherName(entry.name)) {
               check.error([...path, 'name'], 'watcher name must be lowercase letters, digits, and hyphens', 'CLOUD_SOURCE_WATCHER_INVALID')
             } else if (names.has(entry.name)) {
               check.error([...path, 'name'], `Duplicate watcher name: ${entry.name}`, 'CLOUD_SOURCE_WATCHER_DUPLICATE')
@@ -182,7 +202,10 @@ export function parseCloudSourceConfig(text: string | undefined, context: Diagno
             check.error([...path, 'repository'], 'repository must be an owner/repo slug', 'CLOUD_SOURCE_WATCHER_INVALID')
           }
           if ('track' in entry && check.string(entry.track, [...path, 'track']) && !isBranchName(entry.track)) {
-            check.error([...path, 'track'], 'track must name a Git branch', 'CLOUD_SOURCE_WATCHER_INVALID')
+            check.error([...path, 'track'], 'track must name a Git branch or tag without revision syntax', 'CLOUD_SOURCE_WATCHER_INVALID')
+          }
+          if ('track_kind' in entry && entry.track_kind !== 'branch' && entry.track_kind !== 'tag') {
+            check.error([...path, 'track_kind'], 'track_kind must be branch or tag', 'CLOUD_SOURCE_WATCHER_INVALID')
           }
           if ('source_globs' in entry) {
             const globs = entry.source_globs
@@ -281,6 +304,11 @@ export interface CloudSourceHead {
  *
  * `verifiedAt` is only recorded when the caller supplies it; a purely mechanical bump leaves
  * the previous `verified_at` out of the new entry rather than pretending a human reviewed it.
+ *
+ * `heads` must name exactly the watchers the lock pins. A plan is a complete statement about
+ * the reviewed pins: an extra head would add an entry the config never declared, and a
+ * missing head would leave a declared watcher silently stale. Both are caller bugs, so they
+ * are reported rather than papered over.
  */
 export function planCloudSourceLock(input: { lock: CloudSourceLock; heads: readonly CloudSourceHead[]; verifiedAt?: string },
   context: DiagnosticContext = {}): CloudSourceLockResult {
@@ -290,7 +318,26 @@ export function planCloudSourceLock(input: { lock: CloudSourceLock; heads: reado
     errors.push(fail('CLOUD_SOURCE_LOCK_INVALID', 'verifiedAt must be a YYYY-MM-DD date', location))
   }
   const watchers: Record<string, CloudSourceLockEntry> = { ...input.lock.watchers }
+  const pinned = new Set(Object.keys(input.lock.watchers))
+  const headed = new Set<string>()
   for (const head of input.heads) {
+    // Marked headed before the shape check: one malformed head is one diagnostic, not that
+    // plus an "incomplete" report for the lock key it was meant to advance.
+    if (headed.has(head.name)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_INVALID', `Duplicate head for watcher ${head.name}`, location))
+      continue
+    }
+    headed.add(head.name)
+    if (!isWatcherName(head.name)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_INVALID',
+        `Head name ${JSON.stringify(head.name)} is not a watcher name (lowercase letters, digits, and hyphens)`, location))
+      continue
+    }
+    if (!pinned.has(head.name)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_UNKNOWN',
+        `Watchers.${head.name} has a head but no lock entry; planning must not add one`, location))
+      continue
+    }
     if (!isCommit(head.head)) {
       errors.push(fail('CLOUD_SOURCE_LOCK_INVALID', `Watchers.${head.name} head must be a complete lowercase commit SHA`, location))
       continue
@@ -298,6 +345,12 @@ export function planCloudSourceLock(input: { lock: CloudSourceLock; heads: reado
     const entry: CloudSourceLockEntry = { commit: head.head }
     if (input.verifiedAt !== undefined) entry.verified_at = input.verifiedAt
     watchers[head.name] = entry
+  }
+  for (const name of [...pinned].sort()) {
+    if (!headed.has(name)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_INCOMPLETE',
+        `Watchers.${name} is pinned but no head was supplied; planning must not skip it`, location))
+    }
   }
   for (const name of Object.keys(watchers).sort()) {
     if (!isCommit(watchers[name].commit)) {
