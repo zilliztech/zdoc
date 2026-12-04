@@ -397,32 +397,51 @@ function checkFragmentContent({ item, pageHead, sourceDir, transforms, contentFi
 }
 
 // Evidence gate: the real contract accepts any nonempty source string, so this stage adds
-// the closed allowlist and the grounding rule that keeps refs on pages it actually showed
-// the model. Invented evidence is rejected instead of reaching the PR body.
-function evidenceProblem(item, allowedPages, snapshot) {
+// the closed allowlist and grounds every source on something this run actually knows — a
+// page it showed the model, a fragment on disk, a block the group declares, or an operation
+// indexed by the snapshot. A source that is only allowlisted can be pointed at an invented
+// ref and would render into the PR body looking authoritative to the adjudicator.
+function evidenceProblem(item, { allowedPages, snapshot, declaredBlocks, declaredContentNames }) {
     for (const [index, entry] of item.evidence.entries()) {
         if (!EVIDENCE_SOURCES.includes(entry.source)) {
             return `evidence[${index}].source must be one of ${EVIDENCE_SOURCES.join(', ')}`
         }
+        const ref = String(entry.ref).split(':')[0].trim()
         if (entry.source === 'upstream-diff') {
-            const target = String(entry.ref).split(':')[0].trim()
-            if (!allowedPages.has(target)) return `evidence[${index}].ref must start with a changed page path from this run: ${entry.ref}`
+            if (!allowedPages.has(ref)) return `evidence[${index}].ref must start with a changed page path from this run: ${entry.ref}`
         }
-        if (entry.source === 'cloud-snapshot' && !snapshot.available) {
-            return `evidence[${index}].source "cloud-snapshot" is not allowed: no --matrix-snapshot was provided for this run`
+        if (entry.source === 'cloud-snapshot') {
+            if (!snapshot.available) {
+                return `evidence[${index}].source "cloud-snapshot" is not allowed: no --matrix-snapshot was provided for this run`
+            }
+            if (!snapshot.operations.has(ref)) return `evidence[${index}].ref names no operation indexed by --matrix-snapshot: ${entry.ref}`
         }
         if (entry.source === 'rest-openapi') {
-            const name = String(entry.ref).split(':')[0].trim().slice(String(entry.ref).split(':')[0].trim().lastIndexOf('/') + 1)
-            if (!name || !fs.existsSync(path.join(OPENAPI_DIR, name))) {
+            // Taking the basename neutralizes traversal, but '.' and '..' survive it and
+            // existsSync accepts both, so require a real .json file rather than any hit.
+            const name = ref.slice(ref.lastIndexOf('/') + 1)
+            let stat
+            try {
+                stat = fs.statSync(path.join(OPENAPI_DIR, name))
+            } catch {
+                stat = undefined
+            }
+            if (!name || !name.endsWith('.json') || stat?.isFile() !== true) {
                 return `evidence[${index}].ref names no existing REST OpenAPI fragment: ${entry.ref}`
             }
+        }
+        if (entry.source === 'manual-transforms' && !declaredBlocks.has(ref)) {
+            return `evidence[${index}].ref names no declared transform target block: ${entry.ref}`
+        }
+        if (entry.source === 'content-fragment' && !declaredContentNames.has(normalizeContentFile(ref))) {
+            return `evidence[${index}].ref names no declared content/ fragment: ${entry.ref}`
         }
     }
     return undefined
 }
 
 /** Validate one model item end to end. Returns {item, emitted, contract, extended}. */
-function acceptItem(raw, { validationContext, allowedPages, snapshot, pages, contentFiles, productNameRules, productNameReason, manualConfig, sourceDir }) {
+function acceptItem(raw, { validationContext, allowedPages, snapshot, declaredBlocks, declaredContentNames, pages, contentFiles, productNameRules, productNameReason, manualConfig, sourceDir }) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { rejected: 'item is not a JSON object', contract: { passed: false, errors: ['item is not a JSON object'] } }
     // The model never grades itself: a self-declared validation field is dropped before the
     // contract runs, and the real outcome replaces it.
@@ -432,21 +451,27 @@ function acceptItem(raw, { validationContext, allowedPages, snapshot, pages, con
     if (candidate.id.length > MAX_ID_CHARS) return { rejected: `id is longer than ${MAX_ID_CHARS} characters`, contract: { passed: false, errors: [`id is longer than ${MAX_ID_CHARS} characters`] } }
     const contract = validateCloudProposalItem(candidate, validationContext)
     if (!contract.passed) return { rejected: `contract: ${contract.errors.join('; ')}`, contract }
-    const evidenceFailure = evidenceProblem(candidate, allowedPages, snapshot)
+    const evidenceFailure = evidenceProblem(candidate, { allowedPages, snapshot, declaredBlocks, declaredContentNames })
     if (evidenceFailure) return { rejected: `evidence: ${evidenceFailure}`, contract: { passed: false, errors: [evidenceFailure] } }
     const page = pages.get(candidate.page)
     let extended = null
     if (candidate.kind === 'update_transform_fragment') {
-        extended = checkFragmentContent({
-            item: candidate,
-            pageHead: page?.fullHead,
-            sourceDir,
-            transforms: page?.transforms ?? [],
-            contentFiles,
-            productNameRules,
-            productNameReason,
-            manualConfig,
-        })
+        // Planning parses upstream heads and scans model-authored text. A throw there is a
+        // model or upstream problem, not a wiring error, so it must not escape as exit 1.
+        try {
+            extended = checkFragmentContent({
+                item: candidate,
+                pageHead: page?.fullHead,
+                sourceDir,
+                transforms: page?.transforms ?? [],
+                contentFiles,
+                productNameRules,
+                productNameReason,
+                manualConfig,
+            })
+        } catch (error) {
+            extended = { status: 'not_verified', errors: [`the fragment check threw: ${error.message}`] }
+        }
     }
     const item = { ...candidate }
     if (extended && extended.status !== 'passed') {
@@ -504,8 +529,12 @@ async function proposeCloudContent({
     }
     const declaredByPage = new Map(Object.entries(manual.transforms ?? {}))
     const declaredContentNames = new Set()
+    const declaredBlocks = new Set()
     for (const rules of declaredByPage.values()) {
-        for (const rule of rules) if (rule.content?.file) declaredContentNames.add(rule.content.file)
+        for (const rule of rules) {
+            if (rule.content?.file) declaredContentNames.add(rule.content.file)
+            if (rule.target?.block) declaredBlocks.add(rule.target.block)
+        }
     }
     const loadedContent = loadDeclaredContentFiles(groupDir, declaredContentNames)
     const productNames = loadProductNameRules(groupDir, groupName)
@@ -726,6 +755,8 @@ async function proposeCloudContent({
                     validationContext,
                     allowedPages,
                     snapshot,
+                    declaredBlocks,
+                    declaredContentNames,
                     pages: pagesByPage,
                     contentFiles: loadedContent.files,
                     productNameRules: productNames.rules,

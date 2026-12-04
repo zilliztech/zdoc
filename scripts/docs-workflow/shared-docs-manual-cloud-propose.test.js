@@ -278,6 +278,14 @@ test('rejects illegal page paths, traversal, unknown kinds, and invented transfo
             transformItem({ id: 'cp-nested-file', target_file: `content/nested/${FRAGMENT_NAME}` }),
             markerItem({ id: 'cp-bad-evidence-source', evidence: [{ source: 'made-up-source', ref: 'x' }] }),
             markerItem({ id: 'cp-ungrounded-evidence', evidence: [{ source: 'upstream-diff', ref: 'Management/NotShown.md:1' }] }),
+            // Every remaining source must be grounded too, not just allowlisted: an invented
+            // block id, fragment name, or snapshot operation must not reach the PR body.
+            markerItem({ id: 'cp-ungrounded-block', evidence: [{ source: 'manual-transforms', ref: 'totally-invented-block-id' }] }),
+            markerItem({ id: 'cp-ungrounded-fragment', evidence: [{ source: 'content-fragment', ref: 'not-a-real-file.md' }] }),
+            markerItem({ id: 'cp-openapi-dot', evidence: [{ source: 'rest-openapi', ref: '.' }] }),
+            markerItem({ id: 'cp-openapi-dotdot', evidence: [{ source: 'rest-openapi', ref: '..' }] }),
+            markerItem({ id: 'cp-openapi-missing', evidence: [{ source: 'rest-openapi', ref: 'no-such-fragment.json' }] }),
+            markerItem({ id: 'cp-snapshot-without-snapshot', evidence: [{ source: 'cloud-snapshot', ref: 'collection.describe' }] }),
             markerItem({ id: 'cp-bad-block-id', upstream_marker_request: { ...markerItem().upstream_marker_request, proposed_block_id: 'Not-Kebab' } }),
             markerItem({ id: 'cp-bad-position', upstream_marker_request: { ...markerItem().upstream_marker_request, transform_draft: { operation: 'add' } } }),
         ]
@@ -297,6 +305,10 @@ test('rejects illegal page paths, traversal, unknown kinds, and invented transfo
         assert.match(reasons, /target_file must be a bare \.md filename under content\//)
         assert.match(reasons, /evidence\[0\]\.source must be one of/)
         assert.match(reasons, /evidence\[0\]\.ref must start with a changed page path/)
+        assert.match(reasons, /names no declared transform target block/)
+        assert.match(reasons, /names no declared content\/ fragment/)
+        assert.match(reasons, /names no existing REST OpenAPI fragment/)
+        assert.match(reasons, /no --matrix-snapshot was provided/)
         assert.match(reasons, /proposed_block_id must match/)
         assert.match(reasons, /position is required when operation is add/)
     } finally { await cleanup() }
