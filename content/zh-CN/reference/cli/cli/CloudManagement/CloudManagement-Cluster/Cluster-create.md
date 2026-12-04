@@ -44,7 +44,7 @@ import Admonition from '@theme/Admonition';
 
 ### Capacity-optimized 集群\{#capacity-optimized-cluster}
 
-- 专为处理海量数据集而设计，数据容量是 Performance-optimized 类型的 5 倍，但搜索性能相对较弱。
+- 专为处理海量数据集而设计，数据容量是其 Performance-optimized 对应类型的 4 倍，但搜索性能相对较弱。
 
 - 非常适合大规模非结构化数据搜索、版权检测和身份验证。
 
@@ -52,7 +52,7 @@ import Admonition from '@theme/Admonition';
 
 - 最适合超大规模且对成本敏感的工作负载。
 
-- 非常适合需要以低成本存储海量数据的应用。Tiered-storage 集群的容量是 Capacity-optimized 集群的 4 倍。
+- 非常适合需要以低成本存储海量数据的应用。Tiered-storage 集群的容量是 Capacity-optimized 集群的 5 倍。
 
 运行此命令时如果不带任何选项，将触发一组交互式提示。
 
