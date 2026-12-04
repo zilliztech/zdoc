@@ -652,10 +652,6 @@ async function proposeCloudContent({
     const rulesText = `${renderProductRules({ productNames: productNames.rules, milvusValues: manual.milvus_values })}\n`
 
     const apiKey = process.env[apiKeyEnv]
-    const scratchRoot = scratchRootOverride
-        ? path.resolve(scratchRootOverride)
-        : defaultScratchRoot('shared-page-write-')
-    const ownsScratchRoot = scratchRootOverride === null || scratchRootOverride === undefined
     const runThread = injectedRunThread ?? (async input => runAgentThread({
         ...input,
         model,
@@ -755,6 +751,13 @@ async function proposeCloudContent({
         })
     }
 
+    // Created only once there is a paid turn to make, so the no-op and missing-key exits
+    // leave no scratch directory behind.
+    const scratchRoot = scratchRootOverride
+        ? path.resolve(scratchRootOverride)
+        : defaultScratchRoot('shared-page-write-')
+    const ownsScratchRoot = scratchRootOverride === null || scratchRootOverride === undefined
+
     try {
         // -------------------------------------------------------------------------------
         // Units: one transform target, one sandbox, one fragment
@@ -793,19 +796,35 @@ async function proposeCloudContent({
                     purpose: 'cloud-truth snapshot slice for this page',
                 })
             }
-            const unit = prepareWritingUnit({
-                scratchRoot,
-                unitId,
-                product: 'zilliz-docs',
-                groupId: groupName,
-                materials,
-                budgetBytes: maxPromptBytes,
-                maxRepairTurns,
-                promptBuilder: fragmentWritingPrompt,
-                repairPromptBuilder: fragmentRepairPrompt,
-                runThread,
-                unit: { page: target.page, targetFile: target.file },
-            })
+            let unit
+            try {
+                unit = prepareWritingUnit({
+                    scratchRoot,
+                    unitId,
+                    product: 'zilliz-docs',
+                    groupId: groupName,
+                    materials,
+                    budgetBytes: maxPromptBytes,
+                    maxRepairTurns,
+                    promptBuilder: fragmentWritingPrompt,
+                    repairPromptBuilder: fragmentRepairPrompt,
+                    runThread,
+                    unit: { page: target.page, targetFile: target.file },
+                })
+            } catch (error) {
+                // A sandbox that cannot be prepared is an internal failure, not wiring: the
+                // advisory run degrades this unit and keeps going.
+                unitRecords.set(key, {
+                    page: target.page,
+                    file: target.file,
+                    content_file: target.file,
+                    status: 'failed',
+                    reason: `the writing sandbox could not be prepared: ${error instanceof Error ? error.message : String(error)}`,
+                    attempts: 0,
+                    repair_turns: 0,
+                })
+                continue
+            }
             const recordBase = {
                 page: target.page,
                 file: target.file,

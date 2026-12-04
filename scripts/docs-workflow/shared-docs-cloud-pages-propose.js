@@ -1422,19 +1422,32 @@ async function proposeCloudPages({
                 if (openApi) materials.push({ name: 'openapi.md', role: 'evidence', text: openApi, purpose: 'REST OpenAPI truth for this cloud capability' })
                 materials.push({ name: 'rules.md', role: 'evidence', text: rulesText, purpose: 'product-connection values you must never write' })
 
-                const unit = prepareWritingUnit({
-                    scratchRoot,
-                    unitId: deriveUnitId('page', page),
-                    product: 'zilliz-docs',
-                    groupId: groupName,
-                    materials,
-                    budgetBytes: maxPromptBytes,
-                    maxRepairTurns,
-                    promptBuilder: cloudPagesWritingPrompt,
-                    repairPromptBuilder: cloudPagesRepairPrompt,
-                    runThread,
-                    unit: { page, targetFile },
-                })
+                let unit
+                try {
+                    unit = prepareWritingUnit({
+                        scratchRoot,
+                        unitId: deriveUnitId('page', page),
+                        product: 'zilliz-docs',
+                        groupId: groupName,
+                        materials,
+                        budgetBytes: maxPromptBytes,
+                        maxRepairTurns,
+                        promptBuilder: cloudPagesWritingPrompt,
+                        repairPromptBuilder: cloudPagesRepairPrompt,
+                        runThread,
+                        unit: { page, targetFile },
+                    })
+                } catch (error) {
+                    // A sandbox that cannot be prepared is an internal failure, not wiring:
+                    // the advisory run degrades this page and keeps going.
+                    const reason = `the writing sandbox could not be prepared: ${error instanceof Error ? error.message : String(error)}`
+                    outcome.rejected = true
+                    outcome.rejected_reason = reason
+                    outcome.gate = { status: 'degraded', diagnostics: [reason] }
+                    report.rejected.push({ page, reason })
+                    unitRecords.set(page, { page, status: 'failed', reason })
+                    continue
+                }
                 if (unit.overBudget) {
                     budgetQuarantine(page, unit.overBudget)
                     unit.cleanup()
