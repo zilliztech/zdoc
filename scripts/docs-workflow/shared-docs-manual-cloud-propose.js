@@ -848,7 +848,9 @@ async function proposeCloudContent({
         if (unitStates.size === 0) {
             return emit({
                 degraded: true,
-                degradedReason: `every transform target exceeded --max-prompt-bytes; see budget.overBudgetUnits`,
+                degradedReason: overBudgetUnits.length > 0
+                    ? 'every transform target exceeded --max-prompt-bytes; see budget.overBudgetUnits'
+                    : 'no transform target could be prepared',
                 items: [],
                 units: [...unitRecords.values()],
                 rejected: [],
