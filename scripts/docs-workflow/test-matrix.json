@@ -324,6 +324,27 @@
       "reason": "CLI reference fragments are the source truth for the generated trilingual CLI pages; the contract gate validates the five schemas, inventory, generator, and derivation manifest so a fragment change cannot silently drift from the generator."
     },
     {
+      "id": "agent-sandbox",
+      "paths": [
+        "packages/docs-tooling/src/reference/common/**",
+        "packages/docs-tooling/src/reference/cli/agent/**"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/reference/common/agentSandbox/manifest.test.js",
+        "node --test packages/docs-tooling/src/reference/common/agentSandbox/sandbox.test.js",
+        "node --test packages/docs-tooling/src/reference/common/agentSandbox/batch.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/agent/cliProsePatch.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:agent-sandbox",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The shared agent sandbox enforces the D12 rules (allowlisted inputs, writes only under out/, declared outputs only, batched context); its manifest/preflight/collector and the CLI prose-patch adapter are fail-closed contracts, so a change there must run the dedicated suite."
+    },
+    {
       "id": "rest-upstream-pipeline",
       "paths": [
         "packages/docs-tooling/src/reference/rest/upstreamDiff/**",
