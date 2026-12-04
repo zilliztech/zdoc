@@ -11,7 +11,11 @@ const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
 
+const {createFlagsValidator} = require('../../packages/docs-tooling/src/reference/common/agentSandbox/flags')
 const {defaultScratchRoot, prepareWritingUnit, sanitizePaths} = require('./agent-writing-unit')
+
+const validateFlags = createFlagsValidator({allowedKinds: ['flag_cloud_incompatibility', 'update_metadata']})
+const FLAGS = {items: [{kind: 'flag_cloud_incompatibility', summary: 'Cloud cannot do this.', evidence: [{source: 'sdk-source', ref: 'src/a.ts:Thing'}]}]}
 
 const MATERIALS = [
     {name: 'current.md', role: 'fragment', text: '# Page\n\nCurrent body.\n', purpose: 'the page as it is today'},
@@ -19,8 +23,8 @@ const MATERIALS = [
     {name: 'index.md', role: 'skeleton', text: 'Storage.md  (upstream page Storage.md)\n', purpose: 'pages you may link to'},
 ]
 
-const promptBuilder = ({files}) => `Files:\n${files.map(file => `${file.path} ${file.bytes} bytes ${file.purpose}`).join('\n')}\nWrite out/draft.md.`
-const repairPromptBuilder = ({diagnostics}) => `Fix out/draft.md:\n${diagnostics.join('\n')}`
+const promptBuilder = ({files}) => `Files:\n${files.map(file => `${file.promptPath} ${file.bytes} bytes ${file.purpose}`).join('\n')}\nWrite draft.md.`
+const repairPromptBuilder = ({diagnostics}) => `Fix draft.md:\n${diagnostics.join('\n')}`
 
 function scratch() {
     return defaultScratchRoot('agent-unit-test-')
@@ -48,6 +52,7 @@ function unitFor(scratchRoot, overrides = {}) {
         promptBuilder,
         repairPromptBuilder,
         runThread: async() => ({text: 'DONE'}),
+        validateFlags,
         unit: {page: 'Volume/VolumeManager.md'},
         ...overrides,
     })
@@ -63,11 +68,14 @@ test('prepareWritingUnit stages exactly the declared materials and lists them in
         const staged = fs.readdirSync(path.join(unit.sandboxRoot, 'in')).sort()
         assert.deepEqual(staged, ['current.md', 'diff.patch', 'index.md'])
         assert.equal(fs.statSync(path.join(unit.sandboxRoot, 'in', 'current.md')).mode & 0o777, 0o444)
-        assert.equal(unit.manifest.outputs.draft, 'out/draft.md')
+        assert.deepEqual(unit.manifest.outputs, {draft: 'out/draft.md', flags: 'out/flags.json'})
         assert.deepEqual(unit.manifest.allowedCommands, [])
         assert.deepEqual(unit.manifest.inputs.map(input => input.path).sort(), ['in/current.md', 'in/diff.patch', 'in/index.md'])
-        // The prompt carries relative names, sizes and purposes — never contents.
-        assert.ok(unit.prompt.includes('in/current.md'))
+        // The prompt carries cwd-relative names, sizes and purposes — never
+        // contents, and never the host-side `in/` spelling the thread cannot see.
+        assert.ok(unit.prompt.includes('../in/current.md'))
+        assert.ok(!unit.prompt.includes(' in/current.md'))
+        assert.ok(unit.prompt.includes('Write draft.md.'))
         assert.ok(unit.prompt.includes(`${Buffer.byteLength(MATERIALS[0].text)} bytes`))
         assert.ok(!unit.prompt.includes('Current body.'))
         assert.ok(!unit.prompt.includes(unit.sandboxRoot))
@@ -202,6 +210,109 @@ test('repair is bounded, sanitizes sandbox paths, and stops at the limit', async
     }
 })
 
+test('a path-resolving runner reads ../in/ and writes draft.md at the cwd', async() => {
+    const root = scratch()
+    const reads = []
+    const unit = unitFor(root, {
+        runThread: async({workingDirectory}) => {
+            // Exactly what an agent that honours the prompt does: materials are a
+            // sibling, the output is in the current directory.
+            for (const name of ['current.md', 'diff.patch', 'index.md']) {
+                reads.push(fs.readFileSync(path.join(workingDirectory, '..', 'in', name), 'utf8'))
+            }
+            fs.writeFileSync(path.join(workingDirectory, 'draft.md'), '# Resolved\n')
+            fs.writeFileSync(path.join(workingDirectory, 'flags.json'), JSON.stringify(FLAGS))
+            return {text: 'DONE'}
+        },
+    })
+    try {
+        await unit.run()
+        assert.deepEqual(reads, MATERIALS.map(material => material.text))
+        assert.deepEqual(unit.collect(), {
+            text: '# Resolved\n',
+            flags: FLAGS,
+            files: ['out/draft.md', 'out/flags.json'],
+        })
+    } finally {
+        unit.cleanup()
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('a runner that writes the host-side out/ path inside the cwd fails collection', async() => {
+    const root = scratch()
+    const unit = unitFor(root, {
+        runThread: async({workingDirectory}) => {
+            // The old, wrong contract: cwd=out/ plus the host path `out/draft.md`.
+            fs.mkdirSync(path.join(workingDirectory, 'out'), {recursive: true})
+            fs.writeFileSync(path.join(workingDirectory, 'out', 'draft.md'), '# Wrong place\n')
+            return {text: 'DONE'}
+        },
+    })
+    try {
+        await unit.run()
+        assert.throws(() => unit.collect(), /AGENT_SANDBOX_OUTPUT_ENTRY_INVALID/)
+    } finally {
+        unit.cleanup()
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('the unit collects flags only, and returns a malformed document as a repair diagnostic', async() => {
+    const root = scratch()
+    const flagsOnly = unitFor(root, {
+        runThread: async({workingDirectory}) => {
+            fs.writeFileSync(path.join(workingDirectory, 'flags.json'), JSON.stringify(FLAGS))
+            return {text: 'DONE'}
+        },
+    })
+    try {
+        await flagsOnly.run()
+        const collectedFlags = flagsOnly.collect()
+        assert.deepEqual(collectedFlags, {flags: FLAGS, files: ['out/flags.json']})
+        assert.equal(collectedFlags.text, undefined)
+    } finally {
+        flagsOnly.cleanup()
+    }
+
+    const malformed = unitFor(root, {
+        runThread: async({workingDirectory}) => {
+            fs.writeFileSync(path.join(workingDirectory, 'flags.json'), JSON.stringify({items: [{kind: 'update_cloud_page', summary: 'x', evidence: [{source: 'a', ref: 'b'}]}]}))
+            return {text: 'DONE'}
+        },
+    })
+    try {
+        await malformed.run()
+        const collected = malformed.collect()
+        assert.match(collected.invalid, /AGENT_SANDBOX_FLAGS_KIND/)
+        // It is repairable: the next turn writes a valid document.
+        await malformed.run('repair')
+        fs.writeFileSync(path.join(malformed.outDir, 'flags.json'), JSON.stringify(FLAGS))
+        assert.deepEqual(malformed.collect().flags, FLAGS)
+    } finally {
+        malformed.cleanup()
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('prepareWritingUnit requires the flags validator', () => {
+    const root = scratch()
+    try {
+        assert.throws(() => prepareWritingUnit({
+            scratchRoot: root,
+            unitId: 'u-1',
+            product: 'zilliz-docs',
+            groupId: 'node',
+            materials: MATERIALS,
+            promptBuilder,
+            repairPromptBuilder,
+            runThread: async() => ({text: ''}),
+        }), /AGENT_UNIT_FLAGS_VALIDATOR/)
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
 test('cleanup removes the unit and nothing else', () => {
     const root = scratch()
     const unit = unitFor(root)
@@ -222,6 +333,7 @@ test('prepareWritingUnit refuses an unsafe material name and an invalid wiring s
             promptBuilder,
             repairPromptBuilder,
             runThread: async() => ({text: ''}),
+            validateFlags,
         }
         for (const name of ['../escape.md', '/abs.md', 'sub/../../x.md', '']) {
             assert.throws(() => prepareWritingUnit({...base, materials: [{name, role: 'fragment', text: 'x', purpose: 'p'}]}),

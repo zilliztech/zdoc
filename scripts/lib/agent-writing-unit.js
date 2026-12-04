@@ -6,13 +6,17 @@
 // (CA-WP5) or one transform fragment (CA-WP2). For each unit the host stages
 // only the declared materials as read-only files under `in/`, hands the model a
 // prompt that lists those files by relative name, byte size and purpose, runs
-// one thread with cwd = `out/`, and collects exactly `out/draft.md`.
+// one thread with cwd = `out/`, and collects the declared outputs: `draft.md`
+// (the finished body) and/or `flags.json` (advisory findings that carry no
+// body, so they never need a second writing architecture).
 //
-// The unit never grows a second output channel: the model's whole product is
-// the draft file, so metadata (ids, summaries, evidence) is derived by the host
-// from facts it already holds. Validation stays outside the sandbox — the lane's
-// prompt-time checks, its link proof, and its build gate all run on the
-// collected text with the model out of the loop.
+// Paths are cwd-relative because the thread starts IN `out/`: materials are
+// `../in/<name>` and the outputs are `draft.md` / `flags.json`, while the host
+// keeps addressing them as `out/draft.md` / `out/flags.json`. Metadata (ids,
+// pages, confidence) is derived by the host from facts it already holds, so the
+// model never names a file, page or id. Validation stays outside the sandbox —
+// the lane's prompt-time checks, its link proof, and its build gate all run on
+// the collected text with the model out of the loop.
 //
 // Budgeting never truncates: if a unit's materials plus prompt exceed the byte
 // budget, the caller gets `overBudget` and must quarantine the unit with that
@@ -37,6 +41,11 @@ const {
 ))
 
 const DRAFT_OUTPUT = 'out/draft.md'
+const FLAGS_OUTPUT = 'out/flags.json'
+const OUTPUTS = Object.freeze({draft: DRAFT_OUTPUT, flags: FLAGS_OUTPUT})
+// A malformed advisory document or malformed JSON is the model's own output, so
+// it is a repair diagnostic; a tampered layout is not.
+const REPAIRABLE_OUTPUT = /^AGENT_SANDBOX_(?:FLAGS_|OUTPUT_JSON)/
 const DEFAULT_MAX_REPAIR_TURNS = 3
 const DEFAULT_UNIT_BUDGET_BYTES = 120 * 1024
 const DEFAULT_UNIT_TARGET_CHARS = 16000
@@ -69,10 +78,13 @@ function sanitizePaths(text, roots) {
 }
 
 /** The file list the prompt is allowed to carry: relative sandbox paths, roles,
- * byte sizes and purposes. Never contents, never absolute paths. */
+ * byte sizes and purposes. Never contents, never absolute paths. `path` is the
+ * host-side view the report records; `promptPath` is what resolves from the
+ * thread's cwd (`out/`), which is the sibling of `in/`. */
 function describeMaterials(materials) {
   return materials.map(material => ({
     path: `in/${material.name}`,
+    promptPath: `../in/${material.name}`,
     name: material.name,
     role: material.role,
     bytes: Buffer.byteLength(material.text, 'utf8'),
@@ -122,6 +134,7 @@ function prepareWritingUnit({
   promptBuilder,
   repairPromptBuilder,
   runThread,
+  validateFlags,
   limits = { targetChars: DEFAULT_UNIT_TARGET_CHARS, maxChars: DEFAULT_UNIT_MAX_CHARS },
   unit = {},
 }) {
@@ -130,6 +143,9 @@ function prepareWritingUnit({
   if (typeof promptBuilder !== 'function') fail('AGENT_UNIT_PROMPT_BUILDER', 'promptBuilder is required')
   if (typeof repairPromptBuilder !== 'function') fail('AGENT_UNIT_PROMPT_BUILDER', 'repairPromptBuilder is required')
   if (typeof runThread !== 'function') fail('AGENT_UNIT_RUN_THREAD', 'runThread is required')
+  // The advisory channel is declared by every unit, so its validator is part of
+  // the wiring: without it a flags document would be collected unvalidated.
+  if (typeof validateFlags !== 'function') fail('AGENT_UNIT_FLAGS_VALIDATOR', 'validateFlags is required')
   if (!Number.isInteger(budgetBytes) || budgetBytes <= 0) fail('AGENT_UNIT_BUDGET', String(budgetBytes))
   if (!Number.isInteger(maxRepairTurns) || maxRepairTurns < 0) fail('AGENT_UNIT_REPAIR_TURNS', String(maxRepairTurns))
   assertMaterials(materials)
@@ -187,7 +203,7 @@ function prepareWritingUnit({
       groupId,
       stagingRoot,
       inputs: materials.map(material => ({ role: material.role, sourcePath: path.join(stagingRoot, material.name) })),
-      outputs: { draft: DRAFT_OUTPUT },
+      outputs: { ...OUTPUTS },
       limits,
     })
     prepareSandbox({ sandboxRoot, stagingRoot, manifest })
@@ -231,22 +247,36 @@ function prepareWritingUnit({
     async run(turnPrompt = prompt) {
       return runThread({ prompt: turnPrompt, workingDirectory: outDir, unit: { unitId, ...unit } })
     },
-    /** Collect exactly `out/draft.md`. An absent file is a declined proposal,
-     * not an error; anything else that is not the declared draft throws. A
-     * dangling symlink still exists as an entry, so it reaches the collector and
-     * fails closed instead of being mistaken for a declined proposal. */
+    /**
+     * Collect the declared outputs (`draft.md` and/or `flags.json`). An empty
+     * `out/` is a declined proposal (the model wrote neither file); any other
+     * entry reaches the collector, so a stray file, a directory, a symlink (even
+     * a dangling one), a mutated input or a rewritten manifest fails closed. A
+     * malformed `flags.json` or malformed JSON is returned as `invalid` instead:
+     * it is the model's own output, so the lane can hand it back as a repair
+     * diagnostic.
+     */
     collect() {
-      const draftPath = path.join(outDir, 'draft.md')
-      let present = true
+      let entries
       try {
-        fs.lstatSync(draftPath)
+        entries = fs.readdirSync(outDir)
       } catch (error) {
         if (error.code !== 'ENOENT') throw error
-        present = false
+        return { absent: true }
       }
-      if (!present) return { absent: true }
-      const collected = collectSandboxOutputs({ sandboxRoot, manifest })
-      return { text: collected.draft, files: collected.files }
+      if (entries.length === 0) return { absent: true }
+      try {
+        const collected = collectSandboxOutputs({ sandboxRoot, manifest, validateFlags })
+        const result = { files: collected.files }
+        if (collected.draft !== undefined) result.text = collected.draft
+        if (collected.flags !== undefined) result.flags = collected.flags
+        return result
+      } catch (error) {
+        if (REPAIRABLE_OUTPUT.test(String(error && error.message))) {
+          return { invalid: String(error.message), files: [] }
+        }
+        throw error
+      }
     },
     /**
      * Run one bounded repair turn with sanitized diagnostics. Returns the same
@@ -289,6 +319,8 @@ module.exports = {
   DEFAULT_MAX_REPAIR_TURNS,
   DEFAULT_UNIT_BUDGET_BYTES,
   DRAFT_OUTPUT,
+  FLAGS_OUTPUT,
+  OUTPUTS,
   defaultScratchRoot,
   describeMaterials,
   prepareWritingUnit,
