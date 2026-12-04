@@ -1102,8 +1102,12 @@ it('orders interleaved independent multi-PR components without COMPONENT_ORDER_U
   const firstStopped = pages.find(p => p.header.pageId === 'shared-target')!.deferredHistory[0]?.commit
   if (firstStopped) {
     const edge = discovery.ledger.find(e => e.commit === firstStopped)!
-    const nonConsumable = {...edge, oldPath: 'scripts/config.json', newPath: 'scripts/config.json'}
-    const rechecked = batch.analyzeBatchClosure({report: discovery.report, ledger: [...discovery.ledger, nonConsumable], history: discovery.introductionOrder, pages})
+    const nonConsumable = [
+      {...edge, oldPath: 'scripts/config.json', newPath: 'scripts/config.json'},
+      {...edge, oldPath: 'check-link.js', newPath: 'check-link.js'},
+      {...edge, oldPath: '.agents/config.json', newPath: '.agents/config.json'},
+    ]
+    const rechecked = batch.analyzeBatchClosure({report: discovery.report, ledger: [...discovery.ledger, ...nonConsumable], history: discovery.introductionOrder, pages})
     expect(rechecked.reasons).toEqual([])
     expect(rechecked.selected?.memberIds).toEqual(['build-pipeline'])
   }

@@ -198,11 +198,15 @@ const POST_PREPROCESS_RENDER_ERRORS = new Set([
 const COLLATERAL_RENDER_ERRORS = new Set([...POST_PREPROCESS_RENDER_ERRORS, 'TRANSFORM_TARGET_NOT_FOUND'])
 // Shared-docs reads Variables.json exclusively from zdoc (shared-docs/guides/Variables.json),
 // never from upstream milvus-docs (site/en/Variables.json, which is also ignored by Milvus discovery).
+// Upstream root scripts, manifests, and editor/agent config directories are never consumed by page builds.
 const nonConsumableRepoPath = (path: string) =>
-  path.startsWith('.github/') || path.startsWith('.skills/') || path.startsWith('scripts/') ||
+  path.startsWith('.github/') || path.startsWith('.skills/') || path.startsWith('.agents/') ||
+  path.startsWith('.claude/') || path.startsWith('.codex/') || path.startsWith('.opencode/') ||
+  path.startsWith('scripts/') ||
   path.startsWith('site/zh-CN/') || path.startsWith('site/en/menuStructure/') ||
   path === 'site/en/Variables.json' ||
-  ['AGENTS.md', 'CONTRIBUTING.md', 'README.md'].includes(path)
+  ['.gitignore', 'AGENTS.md', 'CONTRIBUTING.md', 'LICENSE', 'README.md',
+    'check-link.js', 'package.json', 'package-lock.json', 'replace-image-paths.js', 'replace-paths.sh', 'version.json'].includes(path)
 
 export interface BatchCompactPage {
   header: BatchPageMaterialHeader; materialDigest: string; sourceFile: string; consumedPaths: string[];
