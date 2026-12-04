@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 Zilliz 提供全托管 Milvus 服务，在安全设计的基础上简化向量搜索应用的部署和扩展，并避免你构建和维护复杂基础设施，包括 Zilliz 提供的云基础设施以及你自己的基础设施。
 
-[Zilliz Cloud Terraform Provider](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest) 是一个开源 Infrastructure as Code (IaC) 方案，使你能够动态构建、更改和版本化 Zilliz Cloud 资源。使用前，你必须使用适当凭据配置 provider，例如具有相应权限的 Zilliz Cloud API key。
+[Zilliz Cloud Terraform Provider](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest) 是一个开源 Infrastructure as Code (IaC) 方案，使你能够动态构建、更改和版本化 Zilliz Cloud 资源。使用前，你必须使用适当凭据配置 provider，例如具有相应权限的 Zilliz Cloud API key。如需快速上手，请参阅 [Getting Started 指南](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/get-start)。
 
 ## 身份验证\{#authentication}
 
@@ -64,6 +64,16 @@ Zilliz 提供全托管 Milvus 服务，在安全设计的基础上简化向量�
 
 </NextChannel>
 
+provider 支持以下参数：
+
+- `api_key`：用于身份验证的 Zilliz Cloud API key，也可通过 `ZILLIZCLOUD_API_KEY` 环境变量提供。
+
+- `host_address`：Zilliz Cloud 控制面地址。
+
+- `region_id`：部分资源使用的默认云区域。
+
+- `qps` / `burst`：API 调用的限流控制，默认分别为 10.0 和 10。
+
 要执行 collection 操作、search 和 query 等 data-plane operations，需要使用目标 cluster 的冒号分隔用户名和密码，格式为 `username:password`，作为 cluster access token。
 
 在下列资源中，clusters、users & roles 和 BYOC projects 资源使用 Zilliz Cloud APIs。database、collection & aliases、partition 和 index 资源使用 cluster access token。
@@ -74,15 +84,37 @@ Zilliz 提供全托管 Milvus 服务，在安全设计的基础上简化向量�
 
 ### Clusters\{#clusters}
 
-[Zilliz Cloud cluster](/docs/manage-cluster) 是运行在 Zilliz Cloud 上的 Milvus 实例。Zilliz Cloud 将其 clusters 分类为多种产品形态，包括 **Free**、**Serverless**、**Dedicated (Standard)、Dedicated (Enterprise)** 和 **Bring Your Own Cloud (BYOC)**。有关这些产品形态的详细信息，请参阅 [Detailed Plan Comparison](/docs/select-zilliz-cloud-service-plans)。
+[Zilliz Cloud cluster](/docs/manage-cluster) 是运行在 Zilliz Cloud 上的 Milvus 实例。Zilliz Cloud 将其 clusters 分类为多种产品形态，包括 **Free**、**Serverless**、**Dedicated (Standard)**、**Dedicated (Enterprise)**、**On-Demand**、**Global** 和 **Bring Your Own Cloud (BYOC)**。有关这些产品形态的详细信息，请参阅 [Detailed Plan Comparison](/docs/select-zilliz-cloud-service-plans)。
 
-你可以使用 Zilliz Cloud Terraform Provider 创建和管理任何特定产品形态的 clusters。详情请参阅以下教程：
+你可以使用 Zilliz Cloud Terraform Provider 创建和管理任何特定产品形态的 clusters。详情请参阅以下资源、数据源和教程：
 
 <Admonition type="info" title="注意">
 
 在 BYOC 中使用 Terraform Provider 时，仅支持 dedicated 和 BYOC cluster 类型。BYOC projects 中不支持创建 Free 和 Serverless clusters。
 
 </Admonition>
+
+**资源**
+
+- [Cluster (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/cluster)
+
+- [On-Demand Cluster (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/on_demand_cluster)
+
+- [Global Cluster (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/global_cluster)
+
+**数据源**
+
+- [Cluster (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/cluster)
+
+- [Clusters (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/clusters)
+
+- [Cluster Versions (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/cluster_versions)
+
+- [Regions (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/regions)
+
+- [Cloud Providers (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/cloud_providers)
+
+**教程**
 
 - [Create a Free Cluster](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/create-a-free-cluster)
 
@@ -91,6 +123,12 @@ Zilliz 提供全托管 Milvus 服务，在安全设计的基础上简化向量�
 - [Create a Dedicated Cluster](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/create-a-standard-cluster)
 
 - [Scale Cluster](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/scale-cluster)
+
+- [Migrating from Fixed CU Size to CU Autoscaling](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/enable-cluster-autoscaling)
+
+- [Migrating from Fixed Replica to Replica Autoscaling](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/enable-replica-autoscaling)
+
+- [Configuring a Custom Bucket for BYOC Clusters](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/configure-custom-bucket-for-byoc-cluster)
 
 - [Import Existing Clusters into Terraform Management](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/import-cluster)
 
@@ -142,17 +180,91 @@ Zilliz Cloud 使用 [AUTOINDEX](/docs/autoindex-explained) 实现高效相似性
 
 - [Roles (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/roles)
 
+### 备份与恢复\{#backup-and-restore}
+
+你可以使用 provider 为 cluster 配置自动化备份，包括备份频率、保留期和跨区域副本。详情请参阅以下资源：
+
+- [Backup Policy (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/backup_policy)
+
+### 项目\{#projects}
+
+project 是在 Zilliz Cloud 中组织 cluster 及其关联资源的单元。你可以使用 provider 创建和管理 project，并获取其他资源所需的 project ID。详情请参阅以下内容：
+
+- [Project (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/project)
+
+- [Project (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/project)
+
+- [Retrieving Project IDs in Your Zilliz Cloud Account](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/list-project)
+
+### API 密钥\{#api-keys}
+
+你可以使用 provider 创建和管理具有范围权限的共享 API 密钥。详情请参阅以下资源：
+
+- [API Key (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/api_key)
+
+### 私有连接\{#private-connectivity}
+
+你可以使用 provider 管理 project 的 private link endpoint 及其白名单，实现你的 VPC 与 Zilliz Cloud 之间的私有连接。详情请参阅以下内容：
+
+**资源**
+
+- [Private Endpoint (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/private_endpoint)
+
+- [Private Endpoint Whitelist (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/private_endpoint_whitelist)
+
+**数据源**
+
+- [Private Endpoints (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/private_endpoints)
+
+- [Private Endpoint Services (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/private_endpoint_services)
+
+- [BYOC VPC Endpoint Service (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/byoc_vpc_endpoint_service)
+
+**教程**
+
+- [Connecting Privately to Zilliz Cloud with AWS PrivateLink](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/aws-privatelink)
+
+### 卷\{#volumes}
+
+你可以使用 provider 管理 Zilliz Cloud project 中的卷。详情请参阅以下资源：
+
+- [Volume (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/volume)
+
 ### BYOC projects\{#byoc-projects}
 
 Zilliz Cloud 还提供 BYOC 方案，使组织能够将应用和数据托管在自己的云账号中，而不是依赖 Zilliz Cloud 的基础设施。BYOC 方案可部署为 BYOC 或 BYOC-I 模式，具体取决于你是否允许 Zilliz Cloud 通过跨账号权限代表你管理基础设施资源。详情请参阅 [BYOC Overview](/docs/byoc/byoc-intro)。
 
-你可以使用 Zilliz Cloud Terraform Provider 创建 BYOC 或 BYOC-I project，并在你的 VPC 中部署相关 data plane resources。详情请参阅以下教程：
+你可以使用 Zilliz Cloud Terraform Provider 创建 BYOC 或 BYOC-I project，并在你的 VPC 中部署相关 data plane resources。详情请参阅以下资源、数据源和教程：
 
-- [Create a BYOC Project on Zilliz Cloud Console](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/create-a-byoc-project-on-console)
+**资源**
+
+- [BYOC Project (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/byoc_project)
+
+- [BYOC-I Project (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/byoc_i_project)
+
+- [BYOC-I Project Agent (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/byoc_i_project_agent)
+
+- [BYOC-I Project Settings (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/byoc_i_project_settings)
+
+**数据源**
+
+- [BYOC-I Project Settings (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/byoc_i_project_settings)
+
+- [External ID (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/external_id)
+
+- [GCP Service Account (Data Source)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/data-sources/gcp_service_account)
+
+**教程**
 
 - [Create a BYOC Project using Terraform](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/create-a-byoc-project)
 
 - [Create a BYOC-I Project using Terraform](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/create-a-byoc-i-project)
+
+- [Prepare Resources for AWS BYOC Project Setup](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/prepare-resources-for-aws-byoc)
+
+- [Prepare Resources for GCP BYOC Project Setup](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/prepare-resources-for-gcp-byoc)
+
+- [Configuring Client-Side Encryption (CSE) for BYOC Clusters](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/configure-aws-cse-for-byoc-cluster)
 
 - [Manage Milvus Cluster in BYOC Environments](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/managing-milvus-in-byoc)
 

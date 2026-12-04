@@ -1483,9 +1483,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/cu-types-explained.md",
-      "sha256": "682dd58833a02fe55c81b9f9cf7b850cc95cf8f3651758f4cb2f952eb14ae6ae",
+      "sha256": "91cb02c2cb1e5a3737f1d17ce4bdb79f23a6ab5e36fafec8640a91a1ba6cf8e4",
       "docToken": "DP6Fw8vkzi7pD7kAMB3cjunYn6g",
-      "revisionId": "735"
+      "revisionId": "750"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-authentication.md",
@@ -2125,9 +2125,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/tools/terraform-provider.md",
-      "sha256": "5add6edc32f32e8bde13f390274ee4de1dc9ad5ee24b8218f093241a45a9fa22",
+      "sha256": "897adfff0620b8f1cb89173c98df15a512aaa8b8d9d564b2e5c9c53bd665ea7e",
       "docToken": "GMnbw5a3kigAudkf5TqcaBJFnkd",
-      "revisionId": "24"
+      "revisionId": "35"
     },
     {
       "path": "content/zh-CN/guides/tutorials/ai-models/integrate-with-model-providers.md",
@@ -3133,9 +3133,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/cu-types-explained.md",
-      "sha256": "d6a84b279133414363cf8d41d252e29041d9f030b9dd579b7a9add79556f6d6f",
+      "sha256": "b8fb73ce6d05eea9916b39459bce684e5ab9c96b93f566b8a7b0cb9a849189a7",
       "docToken": "DP6Fw8vkzi7pD7kAMB3cjunYn6g",
-      "revisionId": "735"
+      "revisionId": "750"
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-account.md",
@@ -3805,9 +3805,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/cost-optimization.md",
-      "sha256": "3fd0fafbd478cc01c010c80cb8c36cc3d6ce388906a3941eb42af96b2a2af1da",
+      "sha256": "26547602e83ab0dd111700a6ee145482674a8f0a537d1d2871e7fb0c45005b51",
       "docToken": "ObcZwiYelidyeTk8HGaclpWTnFe",
-      "revisionId": "826"
+      "revisionId": "827"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/audit-log-cost.md",
@@ -4267,9 +4267,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/terraform-provider.md",
-      "sha256": "755306ef8bba33e923551852116d8adf81ee5d04c6e3e1a528e5bb904f5d666f",
+      "sha256": "14a17a6d666edde369cc605f9f158688bc30f0b42bb6ebd4182b516e8f2e91b7",
       "docToken": "GMnbw5a3kigAudkf5TqcaBJFnkd",
-      "revisionId": "24"
+      "revisionId": "35"
     },
     {
       "path": "generated/zh-CN/sidebars/guides-byoc.sidebar.js",
