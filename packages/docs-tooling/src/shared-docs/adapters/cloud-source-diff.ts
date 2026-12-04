@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
-import type { CloudSourceAncestry, CloudSourceConfig, CloudSourceHead, CloudSourceLock } from '../core/cloud-source'
+import type { CloudSourceAncestry, CloudSourceConfig, CloudSourceHead, CloudSourceLock, CloudSourceTrackKind } from '../core/cloud-source'
 import { validateCloudSourceAncestry } from '../core/cloud-source'
 import { compareUtf8 } from '../core/updates/canonical'
 import { isCommit, isRepositoryPath } from '../core/yaml'
@@ -12,15 +12,29 @@ const GIT_OUTPUT_LIMIT = 32 * 1024 * 1024
 const GIT_TIMEOUT_MS = 30_000
 const DEFAULT_MAX_DIFF_BYTES = 256 * 1024
 
+/** Process bounds a caller may override; the defaults suit an SDK checkout, and tests use
+ * them to force each bound deterministically instead of generating gigabytes of diff. */
+export interface CloudSourceGitLimits {
+  maxBufferBytes?: number
+  timeoutMs?: number
+}
+
+interface ResolvedGitLimits { maxBufferBytes: number; timeoutMs: number }
+
 /** Failure modes a caller must distinguish from "no changes": a missing checkout, an
- * unresolvable track, a broken pin, and Git itself failing all end the run. */
+ * unresolvable track, a deleted track, a broken pin, Git itself failing, and the two
+ * operational bounds. "The patch was too large" and "the repository is slow" are different
+ * facts about a run, so they must never collapse into one code. */
 export type CloudSourceDiffFailure =
   | 'CLOUD_SOURCE_CHECKOUT_MISSING'
   | 'CLOUD_SOURCE_TRACK_MISSING'
+  | 'CLOUD_SOURCE_TRACK_DELETED'
   | 'CLOUD_SOURCE_PIN_MISSING'
   | 'CLOUD_SOURCE_LOCK_ANCESTRY'
   | 'CLOUD_SOURCE_REF_MISSING'
   | 'CLOUD_SOURCE_GIT_ERROR'
+  | 'CLOUD_SOURCE_GIT_OUTPUT_TOO_LARGE'
+  | 'CLOUD_SOURCE_GIT_TIMEOUT'
 
 export class CloudSourceDiffError extends Error {
   constructor(readonly code: CloudSourceDiffFailure, message: string) {
@@ -101,60 +115,145 @@ function gitEnvironment(): NodeJS.ProcessEnv {
 }
 
 /** Fixed flags: no external diff, no textconv, no relative prefixes, explicit `a/`/`b/`
- * prefixes, and a stable algorithm, so a user's own Git config cannot reshape the patch. */
+ * prefixes, and a stable algorithm, so a user's own Git config cannot reshape the patch.
+ *
+ * Both rename-detection settings are pinned on purpose:
+ *
+ * - `diff.renameLimit` is Git's own documented default (1000). A repository-local value such
+ *   as 1 makes Git skip the exhaustive portion and emit a delete plus an add where a reviewer
+ *   sees one rename, so the agent would read two unrelated changes instead of one move.
+ *   Pinning the default keeps that classification stable without asking for an unbounded scan
+ *   (`-l0` is "unlimited", which can be quadratic on a huge tree).
+ * - `diff.indentHeuristic` is disabled. Git documents it as a presentation heuristic that
+ *   shifts hunk boundaries "to make patches easier to read"; shifted boundaries make the
+ *   emitted hunks depend on ambient config and Git version, and the extractor's contract is
+ *   that a patch corresponds to a stable line range.
+ */
 const CONFIG_ARGUMENTS = [
   '-c', 'core.quotePath=true', '-c', 'diff.noprefix=false', '-c', 'diff.mnemonicPrefix=false',
   '-c', 'diff.relative=false', '-c', 'diff.renames=true', '-c', 'diff.external=',
+  '-c', 'diff.renameLimit=1000', '-c', 'diff.indentHeuristic=false',
 ]
 
-interface GitOutcome { status: number; stdout: Buffer; stderr: string }
+interface GitOutcome {
+  status: number
+  stdout: Buffer
+  stderr: string
+  /** `error.code` from `execFile`; a number means Git's exit status, a string a Node errno. */
+  errorCode?: string | number
+  signal?: NodeJS.Signals | null
+  killed: boolean
+}
+
+/** Node reports a maxBuffer overrun as `ENOBUFS` on old versions and as
+ * `ERR_CHILD_PROCESS_STDIO_MAXBUFFER` on current ones; both mean the output did not fit. */
+const OUTPUT_TOO_LARGE_CODES = new Set(['ENOBUFS', 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER'])
+
+/** Map a process-level failure to its own code, or `undefined` for an ordinary exit.
+ * `execFile`'s timeout kills the child and leaves `code` null, so the kill flag and signal
+ * are the only evidence; a child we killed before it exited did not finish in time. */
+function transportFailure(result: GitOutcome): CloudSourceDiffFailure | undefined {
+  if (typeof result.errorCode === 'string' && OUTPUT_TOO_LARGE_CODES.has(result.errorCode)) {
+    return 'CLOUD_SOURCE_GIT_OUTPUT_TOO_LARGE'
+  }
+  if (result.errorCode === 'ETIMEDOUT' || (result.killed && result.signal !== null && result.signal !== undefined)) {
+    return 'CLOUD_SOURCE_GIT_TIMEOUT'
+  }
+  return undefined
+}
+
 /** Run Git without throwing; a nonzero status carries its stderr so callers can classify. */
-async function gitResult(repository: string, args: string[]): Promise<GitOutcome> {
+async function gitResult(repository: string, args: string[], limits: ResolvedGitLimits): Promise<GitOutcome> {
   return new Promise(resolvePromise => {
     execFile('git', ['--no-replace-objects', ...CONFIG_ARGUMENTS, '-C', repository, ...args],
-      { encoding: 'buffer', env: gitEnvironment(), maxBuffer: GIT_OUTPUT_LIMIT, timeout: GIT_TIMEOUT_MS },
+      { encoding: 'buffer', env: gitEnvironment(), maxBuffer: limits.maxBufferBytes, timeout: limits.timeoutMs },
       (error, stdout, stderr) => {
-        const status = error ? (typeof (error as { code?: unknown }).code === 'number' ? (error as { code: number }).code : 128) : 0
-        resolvePromise({ status, stdout: Buffer.isBuffer(stdout) ? stdout : Buffer.from(stdout ?? ''),
-          stderr: Buffer.isBuffer(stderr) ? stderr.toString('utf8').trim() : String(stderr ?? error?.message ?? '').trim() })
+        const failure = error as { code?: string | number; signal?: NodeJS.Signals | null; killed?: boolean } | null
+        const status = error ? (typeof failure?.code === 'number' ? failure.code : 128) : 0
+        resolvePromise({
+          status,
+          stdout: Buffer.isBuffer(stdout) ? stdout : Buffer.from(stdout ?? ''),
+          stderr: Buffer.isBuffer(stderr) ? stderr.toString('utf8').trim() : String(stderr ?? error?.message ?? '').trim(),
+          errorCode: failure?.code,
+          signal: failure?.signal,
+          killed: failure?.killed === true,
+        })
       })
   })
 }
 
-async function git(repository: string, args: string[]): Promise<Buffer> {
-  const result = await gitResult(repository, args)
+/** Run Git and throw a classified failure: a bound that was hit is not an exit status. */
+async function git(repository: string, args: string[], limits: ResolvedGitLimits): Promise<Buffer> {
+  const result = await gitResult(repository, args, limits)
   if (result.status !== 0) {
+    const failure = transportFailure(result)
+    if (failure) throw new CloudSourceDiffError(failure, gitFailureMessage(failure, result, limits))
     throw new CloudSourceDiffError('CLOUD_SOURCE_GIT_ERROR', result.stderr || `Git exited ${result.status}`)
   }
   return result.stdout
 }
 
-/** Resolving a ref is a query, not a failure: a missing ref answers `undefined`. */
-async function tryResolve(repository: string, revision: string): Promise<string | undefined> {
-  const result = await gitResult(repository, ['rev-parse', '--verify', '--quiet', '--end-of-options', `${revision}^{commit}`])
-  if (result.status !== 0) return undefined
+function gitFailureMessage(failure: CloudSourceDiffFailure, result: GitOutcome, limits: ResolvedGitLimits): string {
+  if (failure === 'CLOUD_SOURCE_GIT_OUTPUT_TOO_LARGE') {
+    return `Git output exceeded the ${limits.maxBufferBytes}-byte buffer; raise maxBufferBytes or narrow the watch`
+  }
+  const detail = result.stderr ? `: ${result.stderr}` : ''
+  return `Git did not finish within ${limits.timeoutMs} ms${detail}`
+}
+
+/** Resolving a ref is a query, not a failure: a missing ref answers `undefined`. A bound that
+ * was hit is operational, though, and must not read as "this ref does not exist". */
+async function tryResolve(repository: string, revision: string, limits: ResolvedGitLimits): Promise<string | undefined> {
+  const result = await gitResult(repository, ['rev-parse', '--verify', '--quiet', '--end-of-options', `${revision}^{commit}`], limits)
+  if (result.status !== 0) {
+    const failure = transportFailure(result)
+    if (failure) throw new CloudSourceDiffError(failure, gitFailureMessage(failure, result, limits))
+    return undefined
+  }
   const commit = result.stdout.toString('utf8').trim()
   return isCommit(commit) ? commit : undefined
 }
 
-/** A branch and a tag may share a name; the branch wins, matching how the tracked SDK
- * branches are published. Neither resolving is a configuration error, not "no changes". */
-async function resolveTrack(repository: string, track: string): Promise<string> {
-  for (const revision of [`refs/heads/${track}`, `refs/tags/${track}`]) {
-    const commit = await tryResolve(repository, revision)
-    if (commit) return commit
+/**
+ * Resolve `track` according to its declared kind.
+ *
+ * A bare `track` names a branch. When that branch is gone but a tag of the same name remains,
+ * the watcher is failed instead of following the tag: a release tag is frozen, so tracking it
+ * would report "up to date" forever and silently stop watching the upstream. A watcher that
+ * really follows a tag declares `track_kind: tag`; that declaration is the only way to tell
+ * the two apart, because Git ref names alone cannot express intent.
+ */
+async function resolveTrack(repository: string, track: string, kind: CloudSourceTrackKind, limits: ResolvedGitLimits): Promise<string> {
+  if (kind === 'tag') {
+    const tag = await tryResolve(repository, `refs/tags/${track}`, limits)
+    if (tag) return tag
+    throw new CloudSourceDiffError('CLOUD_SOURCE_TRACK_MISSING', `Cannot resolve tag ${track} in the upstream checkout`)
+  }
+  const branch = await tryResolve(repository, `refs/heads/${track}`, limits)
+  if (branch) return branch
+  const tag = await tryResolve(repository, `refs/tags/${track}`, limits)
+  if (tag) {
+    throw new CloudSourceDiffError('CLOUD_SOURCE_TRACK_DELETED',
+      `Tracked branch ${track} no longer exists in the upstream checkout; only a tag of that name remains. `
+      + 'Restore the branch, or update the watcher configuration (and set track_kind: tag only if this watcher should follow the tag).')
   }
   throw new CloudSourceDiffError('CLOUD_SOURCE_TRACK_MISSING', `Cannot resolve track ${track} in the upstream checkout`)
 }
 
-/** `merge-base --is-ancestor` exits 1 for "no"; anything else is operational. A shallow
- * clone answers "no" for real ancestors, so it is rejected rather than trusted. */
-async function isAncestor(repository: string, ancestor: string, descendant: string): Promise<boolean> {
-  const shallow = (await git(repository, ['rev-parse', '--is-shallow-repository'])).toString('utf8').trim()
+/** A shallow clone answers "no" for real ancestors, so ancestry is never trusted from one.
+ * Checked once per extraction: the history shape belongs to the checkout, not the watcher. */
+async function assertCompleteHistory(repository: string, limits: ResolvedGitLimits): Promise<void> {
+  const shallow = (await git(repository, ['rev-parse', '--is-shallow-repository'], limits)).toString('utf8').trim()
   if (shallow === 'true') throw new CloudSourceDiffError('CLOUD_SOURCE_GIT_ERROR', 'Shallow Git history cannot establish pin ancestry')
-  const result = await gitResult(repository, ['merge-base', '--is-ancestor', ancestor, descendant])
+}
+
+/** `merge-base --is-ancestor` exits 1 for "no"; anything else is operational. */
+async function isAncestor(repository: string, ancestor: string, descendant: string, limits: ResolvedGitLimits): Promise<boolean> {
+  const result = await gitResult(repository, ['merge-base', '--is-ancestor', ancestor, descendant], limits)
   if (result.status === 0) return true
   if (result.status === 1) return false
+  const failure = transportFailure(result)
+  if (failure) throw new CloudSourceDiffError(failure, gitFailureMessage(failure, result, limits))
   throw new CloudSourceDiffError('CLOUD_SOURCE_GIT_ERROR', result.stderr || 'Git ancestry check failed')
 }
 
@@ -354,11 +453,28 @@ export interface ExtractCloudSourceDiffInput {
   context?: number
   /** Anchor for `rest_openapi_refs`; defaults to the process working directory. */
   repositoryRoot?: string
+  /** Process bounds for each Git invocation; the defaults cover a normal SDK checkout. */
+  gitLimits?: CloudSourceGitLimits
 }
 
-async function assertCheckout(repository: string): Promise<void> {
-  const result = await gitResult(repository, ['rev-parse', '--git-dir'])
+/** A positive-integer bound, or a caller bug: zero would make every read fail. */
+function resolveGitLimits(limits: CloudSourceGitLimits | undefined): ResolvedGitLimits {
+  const maxBufferBytes = limits?.maxBufferBytes ?? GIT_OUTPUT_LIMIT
+  const timeoutMs = limits?.timeoutMs ?? GIT_TIMEOUT_MS
+  if (!Number.isInteger(maxBufferBytes) || maxBufferBytes <= 0) {
+    throw new CloudSourceDiffError('CLOUD_SOURCE_GIT_ERROR', 'gitLimits.maxBufferBytes must be a positive integer')
+  }
+  if (!Number.isInteger(timeoutMs) || timeoutMs <= 0) {
+    throw new CloudSourceDiffError('CLOUD_SOURCE_GIT_ERROR', 'gitLimits.timeoutMs must be a positive integer')
+  }
+  return { maxBufferBytes, timeoutMs }
+}
+
+async function assertCheckout(repository: string, limits: ResolvedGitLimits): Promise<void> {
+  const result = await gitResult(repository, ['rev-parse', '--git-dir'], limits)
   if (result.status !== 0) {
+    const failure = transportFailure(result)
+    if (failure) throw new CloudSourceDiffError(failure, gitFailureMessage(failure, result, limits))
     throw new CloudSourceDiffError('CLOUD_SOURCE_CHECKOUT_MISSING', `Not a Git checkout: ${repository}`)
   }
 }
@@ -384,8 +500,12 @@ export async function extractCloudSourceDiff(input: ExtractCloudSourceDiffInput)
   if (!Number.isInteger(context) || context < 0) {
     throw new CloudSourceDiffError('CLOUD_SOURCE_GIT_ERROR', 'context must be a non-negative integer')
   }
+  const limits = resolveGitLimits(input.gitLimits)
   const repository = resolve(input.upstream)
-  await assertCheckout(repository)
+  await assertCheckout(repository, limits)
+  // One probe for the whole extraction: a shallow checkout cannot answer ancestry for any
+  // watcher, so it fails before a single diff can be mistaken for "no changes".
+  await assertCompleteHistory(repository, limits)
 
   const heads: CloudSourceHead[] = []
   const ancestry: CloudSourceAncestry[] = []
@@ -393,13 +513,13 @@ export async function extractCloudSourceDiff(input: ExtractCloudSourceDiffInput)
   for (const watcher of config.watchers) {
     const pin = lock.watchers[watcher.name]
     if (!pin) throw new CloudSourceDiffError('CLOUD_SOURCE_PIN_MISSING', `Watcher ${watcher.name} has no lock entry`)
-    const to = await resolveTrack(repository, watcher.track)
-    const from = await tryResolve(repository, pin.commit)
+    const to = await resolveTrack(repository, watcher.track, watcher.track_kind ?? 'branch', limits)
+    const from = await tryResolve(repository, pin.commit, limits)
     if (!from) {
       throw new CloudSourceDiffError('CLOUD_SOURCE_PIN_MISSING',
         `Watcher ${watcher.name} pin ${pin.commit} is not in the upstream checkout`)
     }
-    const ancestor = await isAncestor(repository, from, to)
+    const ancestor = await isAncestor(repository, from, to, limits)
     ancestry.push({ name: watcher.name, from, to, ancestor })
     heads.push({ name: watcher.name, head: to, from: pin.commit })
     if (!ancestor) {
@@ -410,7 +530,7 @@ export async function extractCloudSourceDiff(input: ExtractCloudSourceDiffInput)
       continue
     }
     const pathspecs = watcher.source_globs.map(glob => `:(glob)${glob}`)
-    const changed = parseNameStatus(await git(repository, ['diff', '--find-renames', '-z', '--name-status', from, to, '--', ...pathspecs]))
+    const changed = parseNameStatus(await git(repository, ['diff', '--find-renames', '-z', '--name-status', from, to, '--', ...pathspecs], limits))
     if (!changed.length) {
       watchers.push({ name: watcher.name, repository: watcher.repository, track: watcher.track,
         from, to, changed, diffText: '', droppedFiles: [], partialFiles: [], truncated: false })
@@ -433,7 +553,7 @@ export async function extractCloudSourceDiff(input: ExtractCloudSourceDiffInput)
       const pathspecs = selection.flatMap(path => [`:(${LITERAL})${path}`, `:(${EXCLUDE_DESCENDANTS})${path}/**`])
       const patch = (await git(repository, ['diff', '--no-ext-diff', '--no-textconv', '--no-color', '--no-relative',
         '--src-prefix=a/', '--dst-prefix=b/', '--full-index', '--diff-algorithm=myers', '--inter-hunk-context=0',
-        '--find-renames', `-U${context}`, from, to, '--', ...pathspecs])).toString('utf8')
+        '--find-renames', `-U${context}`, from, to, '--', ...pathspecs], limits)).toString('utf8')
       if (!patch.trim()) throw new CloudSourceDiffError('CLOUD_SOURCE_GIT_ERROR',
         `Diff for ${change.path} came back empty; the name-status record and the diff disagree`)
       const budgetFile = budgetChange(splitFilePatch(patch), Math.max(0, remaining))
