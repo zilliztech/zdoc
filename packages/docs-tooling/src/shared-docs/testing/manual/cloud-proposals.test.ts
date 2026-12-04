@@ -23,6 +23,16 @@ const CONTEXT: CloudProposalValidationContext = {
   ]),
 }
 
+/** The cloud-pages lane's body-carrying kind: same shape, different target semantics. */
+function validUpdateCloudPageItem(overrides: Partial<CloudProposalItem> = {}): CloudProposalItem {
+  return {
+    ...validUpdateTransformItem(overrides),
+    kind: 'update_cloud_page',
+    new_page: false,
+    channel: 'next',
+  }
+}
+
 function validUpdateTransformItem(overrides: Partial<CloudProposalItem> = {}): CloudProposalItem {
   return {
     id: 'cp-001',
@@ -98,10 +108,11 @@ describe('collectTransformContentFilesByPage', () => {
 })
 
 describe('validateCloudProposalItem', () => {
-  it('accepts valid items for all five closed kinds', () => {
-    expect(CLOUD_PROPOSAL_KINDS).toHaveLength(5)
+  it('accepts valid items for all six closed kinds', () => {
+    expect(CLOUD_PROPOSAL_KINDS).toHaveLength(6)
     const items: CloudProposalItem[] = [
       validUpdateTransformItem(),
+      validUpdateCloudPageItem(),
       validUpstreamMarkerItem(),
       {
         id: 'cp-003',
@@ -176,7 +187,32 @@ describe('validateCloudProposalItem', () => {
       proposed_content: 'should not be allowed here',
     }, CONTEXT)
     expect(res.passed).toBe(false)
-    expect(res.errors).toContain('proposed_content is only allowed on update_transform_fragment items')
+    expect(res.errors).toContain('proposed_content is only allowed on update_transform_fragment or update_cloud_page items')
+  })
+
+  it('treats update_cloud_page as body-carrying with the same target_file and content rules', () => {
+    // Accepted exactly like the transform kind: declared content file plus a non-empty body.
+    expect(validateCloudProposalItem(validUpdateCloudPageItem(), CONTEXT)).toEqual({ passed: true, errors: [] })
+    // Same requirements, and the message names the kind that is missing them.
+    expect(validateCloudProposalItem({ ...validUpdateCloudPageItem(), target_file: undefined }, CONTEXT).errors)
+      .toContain('target_file is required for update_cloud_page')
+    expect(validateCloudProposalItem({ ...validUpdateCloudPageItem(), proposed_content: '' }, CONTEXT).errors)
+      .toContain('proposed_content must be a nonempty string when provided')
+    // Same declared-file rule as the transform kind, so the two cannot drift apart.
+    expect(validateCloudProposalItem({ ...validUpdateCloudPageItem(), target_file: 'not-declared.md' }, CONTEXT).errors)
+      .toContain('target_file \"not-declared.md\" is not declared in manual.yaml transforms')
+    // The transform kind keeps its own cases untouched.
+    expect(validateCloudProposalItem(validUpdateTransformItem(), CONTEXT)).toEqual({ passed: true, errors: [] })
+    expect(validateCloudProposalItem({ ...validUpdateTransformItem(), target_file: undefined }, CONTEXT).errors)
+      .toContain('target_file is required for update_transform_fragment')
+  })
+
+  it('validates the channel marker shape when present', () => {
+    for (const channel of ['both', 'current', 'next', 'retire-in-next'] as const) {
+      expect(validateCloudProposalItem({ ...validUpdateCloudPageItem(), channel }, CONTEXT), channel).toEqual({ passed: true, errors: [] })
+    }
+    expect(validateCloudProposalItem({ ...validUpdateCloudPageItem(), channel: 'preview' }, CONTEXT).errors)
+      .toContain('channel must be one of both, current, next, retire-in-next')
   })
 
   it('enforces upstream_marker_request presence and required fields only on propose_upstream_marker', () => {
@@ -310,7 +346,7 @@ describe('validateCloudProposalItem', () => {
       summary: 'Update metadata.',
     }, CONTEXT)
     expect(onWrongKind.passed).toBe(false)
-    expect(onWrongKind.errors).toContain('target_file is only allowed on update_transform_fragment items')
+    expect(onWrongKind.errors).toContain('target_file is only allowed on update_transform_fragment or update_cloud_page items')
 
     for (const nestedOrBad of [
       'content/nested/create-collection-external-source.md',

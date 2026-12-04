@@ -121,12 +121,14 @@ const OPENAPI_SUMMARY_MAX_BYTES = 8 * 1024
 // Two consecutive nonce echoes mean the response channel is leaking the fence, so a third
 // paid attempt would only burn tokens; the batch degrades instead.
 const MAX_NONCE_ECHO_ATTEMPTS = 2
-// Only these kinds make sense in the cloud-pages lane. `update_transform_fragment` carries the
-// complete replacement body of the content file backing the cloud page: a cloud page has no
-// upstream prose, so its content file *is* the page, and `target_file` + `proposed_content`
-// are the contract's only body-carrying fields.
-const CLOUD_PAGES_KINDS = ['update_transform_fragment', 'flag_cloud_incompatibility']
-const DRAFT_KIND = 'update_transform_fragment'
+// Only these kinds make sense in the cloud-pages lane. `update_cloud_page` carries the complete
+// replacement body of the content file backing the cloud page: a cloud page has no upstream
+// prose, so its content file *is* the page (created or edited — `new_page` says which), and
+// `target_file` + `proposed_content` are the contract's body-carrying fields for it.
+// `update_transform_fragment` is the shared-page lane's shape: it targets a `transforms`
+// fragment that gets injected into an upstream page, which does not exist here.
+const CLOUD_PAGES_KINDS = ['update_cloud_page', 'flag_cloud_incompatibility']
+const DRAFT_KIND = 'update_cloud_page'
 const EVIDENCE_SOURCES = ['sdk-source', 'rest-openapi', 'content-page', 'manual-cloud-pages']
 const SAFE_CONTENT_FILENAME = /^[A-Za-z0-9][A-Za-z0-9._-]*\.md$/
 
@@ -196,7 +198,7 @@ function cloudPagesSystemPrompt(nonce) {
         'Output strict JSON only: {"items":[...]} where every element is a proposal object with exactly these keys:',
         '{"id":"<short stable id>","kind":"<kind>","page":"<page path copied verbatim>","confidence":"high|medium|low","summary":"<one sentence>","evidence":[{"source":"<source>","ref":"<ref>"}], "target_file":"<content file>","proposed_content":"<complete Markdown body>"}',
         `kind must be exactly one of: ${CLOUD_PAGES_KINDS.join(', ')}.`,
-        '1. update_transform_fragment: the Cloud page itself needs a new body. For a registered page target_file must be the content filename named for that page in this prompt; for a page the manual does not publish yet, propose a short descriptive lowercase bare filename (`.md`, no directory) that becomes the published content filename when a human registers the page. proposed_content must be the COMPLETE Markdown body, starting with the level-1 heading. Never return a patch, a diff, a fragment, or an elided body.',
+        '1. update_cloud_page: the whole Cloud page needs a new body — it is created or edited, `new_page` tells you which. This is not a transform fragment: there is no `transforms` entry and nothing is injected into an upstream page. For a registered page target_file must be the content filename named for that page in this prompt; for a page the manual does not publish yet, propose a short descriptive lowercase bare filename (`.md`, no directory) that becomes the published content filename when a human registers the page. proposed_content must be the COMPLETE Markdown body, starting with the level-1 heading. Never return a patch, a diff, a fragment, or an elided body. `update_transform_fragment` is the other lane\'s kind: never emit it here.',
         '2. flag_cloud_incompatibility: the diff documents behaviour Zilliz Cloud does not support. Omit target_file and proposed_content.',
         `evidence must be a nonempty array. evidence.source must be exactly one of: ${EVIDENCE_SOURCES.join(', ')}. Every item needs at least one sdk-source entry.`,
         'evidence.ref rules:',
@@ -333,7 +335,7 @@ function renderNewPagesSection(document, group) {
     if (newPages.length === 0) return ''
     const lines = ['', `## New pages needing manual registration (${newPages.length})`, '']
     for (const item of newPages) {
-        lines.push(`- \`${item.target_file}\` for page \`${item.page}\` (proposal \`${item.id}\`) — register in \`${group}/manual.yaml\` under \`cloud_pages\` and confirm the published slug before merging.`)
+        lines.push(`- \`${item.target_file}\` for page \`${item.page}\` (proposal \`${item.id}\`) — register in \`${group}/manual.yaml\` under \`cloud_pages\` with \`channel: ${item.channel}\` and confirm the published slug before merging.`)
     }
     return `${lines.join('\n')}\n`
 }
@@ -985,7 +987,14 @@ async function proposeCloudPages({
     const watcherPages = []   // every page this run may draft, per watcher
     for (const watcher of config.watchers) {
         for (const page of watcher.cloud_pages) {
-            watcherPages.push({ watcher, page, registered: cloudPageFiles.has(page) })
+            // Publication channel: `manual.yaml` omits it for a page visible on both channels
+            // (`manual-config.ts:12`, `manual-page.ts:273`). A page the manual does not publish
+            // yet is a *new* page, and a new page must not appear on the current channel as if it
+            // had existed before the release — `channel: next` is the correct declaration, and
+            // `promote` already flips `next` cloud pages to two-sided visibility.
+            const registered = cloudPageFiles.has(page)
+            const channel = registered ? (manual.cloud_pages?.[page]?.channel ?? 'both') : 'next'
+            watcherPages.push({ watcher, page, registered, channel })
         }
     }
     const pageIdToPage = new Map()
@@ -996,7 +1005,7 @@ async function proposeCloudPages({
     }
 
     const pageOutcomes = new Map()
-    for (const { watcher, page, registered } of watcherPages) {
+    for (const { watcher, page, registered, channel } of watcherPages) {
         // Two watchers naming one page is a configuration smell; the first declaration owns the
         // outcome so the later one cannot silently overwrite its status.
         if (pageOutcomes.has(page)) continue
@@ -1006,6 +1015,8 @@ async function proposeCloudPages({
             // Derived locally: this is the single source of truth for "is the page published?".
             registered,
             new_page: !registered,
+            // `next` for a new page (the lane's policy), the declared channel otherwise.
+            channel,
             content_file: cloudPageFiles.get(page),
             source_changes: (diffByWatcher.get(watcher.name)?.changed ?? []).map(change => change.path),
             draft: false,
@@ -1097,7 +1108,7 @@ async function proposeCloudPages({
         report.new_pages = [...document.items]
             .filter(item => item.new_page === true && item.validation?.passed === true)
             .sort((left, right) => (left.page < right.page ? -1 : left.page > right.page ? 1 : left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
-            .map(item => ({ page: item.page, content_file: item.target_file, id: item.id }))
+            .map(item => ({ page: item.page, content_file: item.target_file, id: item.id, channel: item.channel }))
         report.summary = {
             watchers: config.watchers.length,
             changed_watchers: diff.watchers.filter(watcher => watcher.changed.length > 0).length,
@@ -1153,6 +1164,7 @@ async function proposeCloudPages({
                     targetFile: null,
                     registered: false,
                     newPage: true,
+                    channel: outcome.channel,
                     body: '',
                     bodyTruncated: false,
                     anchors: [],
@@ -1177,6 +1189,7 @@ async function proposeCloudPages({
                 targetFile: contentFile,
                 registered: outcome.registered,
                 newPage: false,
+                channel: outcome.channel,
                 body: bodySlice.text,
                 bodyTruncated: bodySlice.truncated,
                 anchors: anchors.slice(0, 40),
@@ -1550,8 +1563,10 @@ function acceptItem(raw, {
     // contract runs, and the real outcome replaces it.
     const candidate = { ...raw }
     delete candidate.validation
-    // `new_page` is a fact about the manual, not a claim the model gets to make.
+    // `new_page` and `channel` are facts about the manual and the lane's policy, not claims the
+    // model gets to make.
     delete candidate.new_page
+    delete candidate.channel
     if (typeof candidate.id !== 'string' || candidate.id.trim() === '') {
         return { rejected: 'id must be a nonempty string', contract: { passed: false, errors: ['id must be a nonempty string'] } }
     }
@@ -1560,6 +1575,9 @@ function acceptItem(raw, {
     }
     if (seenIds.has(candidate.id)) {
         return { rejected: 'duplicate id in one run', contract: { passed: false, errors: ['duplicate id in one run'] } }
+    }
+    if (candidate.kind === 'update_transform_fragment') {
+        return { rejected: 'update_transform_fragment is the shared-page lane shape; a cloud page has no transform fragment', contract: { passed: false, errors: ['wrong lane kind'] } }
     }
     if (!CLOUD_PAGES_KINDS.includes(candidate.kind)) {
         return { rejected: `kind must be one of ${CLOUD_PAGES_KINDS.join(', ')} in the cloud-pages lane`, contract: { passed: false, errors: ['unsupported kind'] } }
@@ -1599,9 +1617,10 @@ function acceptItem(raw, {
         }
     }
 
-    // The marker is set before the contract runs, so the emitted item is exactly the item the
-    // real validator approved — including its `new_page` boolean.
+    // Both markers are set before the contract runs, so the emitted item is exactly the item the
+    // real validator approved — including `new_page` and `channel`.
     if (!entry.registered) candidate.new_page = true
+    candidate.channel = entry.channel
     const validationContext = {
         // The contract accepts any logical page; membership in this run's watcher list is
         // enforced above. The content-file context carries this page's own content file, which

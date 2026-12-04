@@ -219,7 +219,11 @@ async function writeFixture(root, {
         `  manual: ${shape.group}`,
         ...metadata,
         'cloud_pages:',
-        ...cloudPages.flatMap(cloudPage => [`  ${cloudPage.logical}:`, `    file: ${cloudPage.file}`]),
+        ...cloudPages.flatMap(cloudPage => [
+            `  ${cloudPage.logical}:`,
+            `    file: ${cloudPage.file}`,
+            ...(cloudPage.channel ? [`    channel: ${cloudPage.channel}`] : []),
+        ]),
         '',
     ].join('\n'))
     for (const cloudPage of cloudPages) {
@@ -285,7 +289,7 @@ const recordingGateway = (content, sink) => async (_url, init) => {
 
 const draftItem = (fixture, overrides = {}) => ({
     id: 'cp-001',
-    kind: 'update_transform_fragment',
+    kind: 'update_cloud_page',
     page: fixture.shape.page,
     target_file: fixture.shape.file,
     confidence: 'high',
@@ -503,7 +507,7 @@ test('quarantining a new page does not poison the rebuild of the pages that ship
         // TRANSFORM_CONTENT_NOT_FOUND the gate itself created.
         const leakingNewPage = {
             id: 'cp-new-leak',
-            kind: 'update_transform_fragment',
+            kind: 'update_cloud_page',
             page: newPage,
             target_file: 'Volume-VolumeDraft.md',
             confidence: 'medium',
@@ -832,13 +836,15 @@ test('drafts and build-proves an unregistered page, marked for manual registrati
         // the model proposes the content filename a human will register.
         const newPageItem = {
             id: 'cp-new',
-            kind: 'update_transform_fragment',
+            kind: 'update_cloud_page',
             page: newPage,
             target_file: 'volume-draft.md',
             confidence: 'medium',
             evidence: [{ source: 'sdk-source', ref: `${TS.sourcePath}:VolumeManagerConfig:1-4` }],
             summary: 'A cloud page the manual does not publish yet.',
             proposed_content: '# VolumeDraft\n\nA draft cloud page.\n',
+            // Never the model's call: the tool overwrites it below.
+            channel: 'current',
         }
         const result = await run(fixture, { fetchImpl: gateway(JSON.stringify({ items: [newPageItem] })) })
 
@@ -848,25 +854,74 @@ test('drafts and build-proves an unregistered page, marked for manual registrati
         const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.json'), 'utf8'))
         assert.equal(document.items.length, 1)
         assert.equal(document.items[0].new_page, true)
+        // A new page must not claim the current channel: policy sets `next`, the model's
+        // suggestion is dropped.
+        assert.equal(document.items[0].channel, 'next')
         assert.equal(document.items[0].validation.passed, true)
         const outcome = result.report.pages.find(page => page.page === newPage)
         assert.equal(outcome.registered, false)
         assert.equal(outcome.new_page, true)
+        assert.equal(outcome.channel, 'next')
         assert.equal(outcome.gate.status, 'validated')
         assert.equal(result.report.summary.new_pages, 1)
-        assert.deepEqual(result.report.new_pages, [{ page: newPage, content_file: 'volume-draft.md', id: 'cp-new' }])
+        assert.deepEqual(result.report.new_pages,
+            [{ page: newPage, content_file: 'volume-draft.md', id: 'cp-new', channel: 'next' }])
 
         // The human-facing artifact makes it impossible to miss, after the shared renderer's own
         // output rather than by changing that contract.
         const markdown = await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.md'), 'utf8')
         assert.match(markdown, /^## New pages needing manual registration \(1\)$/m)
-        assert.match(markdown, /- `volume-draft\.md` for page `Volume\/VolumeDraft\.md` \(proposal `cp-new`\) — register in `shared-docs\/node\/manual\.yaml` under `cloud_pages`/)
+        assert.match(markdown, /- `volume-draft\.md` for page `Volume\/VolumeDraft\.md` \(proposal `cp-new`\) — register in `shared-docs\/node\/manual\.yaml` under `cloud_pages` with `channel: next`/)
         assert.ok(markdown.indexOf('## Cloud-Content Proposals') < markdown.indexOf('## New pages needing manual registration'))
 
         // Adoption stays closed: the real manual and every real content file are untouched.
         assert.equal(await readFile(path.join(fixture.groupDir, 'manual.yaml'), 'utf8'), manualBefore)
         assert.deepEqual(await hashTree(path.join(fixture.groupDir, 'content')), contentBefore)
         assert.equal(existsSync(path.join(fixture.groupDir, 'content', 'volume-draft.md')), false)
+    } finally { await cleanup() }
+})
+
+test('reports the declared publication channel and never lets the model choose one', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-channel-')
+    try {
+        const fixture = await writeFixture(root, {
+            cloudPages: [
+                // Declared one-sided; absent for the other page, which the manual means as both.
+                { logical: TS.page, file: TS.file, body: TS.body, channel: 'next' },
+                { logical: TS.otherPage, file: `other-${TS.file}`, body: TS.otherBody },
+            ],
+        })
+        process.env[API_KEY_ENV] = 'k'
+        const otherDraft = TS.otherBody.replace('## Constructor', '`config.apiKey` authenticates.\n\n## Constructor')
+        const result = await run(fixture, {
+            fetchImpl: gateway(JSON.stringify({
+                items: [
+                    // A model-supplied channel is a claim about the manual; both are dropped.
+                    draftItem(fixture, { channel: 'current' }),
+                    draftItem(fixture, {
+                        id: 'cp-other',
+                        page: TS.otherPage,
+                        target_file: `other-${TS.file}`,
+                        proposed_content: otherDraft,
+                        channel: 'retire-in-next',
+                    }),
+                ],
+            })),
+        })
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.json'), 'utf8'))
+        const declaredNext = report.pages.find(page => page.page === TS.page)
+        const declaredAbsent = report.pages.find(page => page.page === TS.otherPage)
+        assert.equal(declaredNext.channel, 'next')
+        assert.equal(declaredNext.new_page, false)
+        assert.equal(declaredAbsent.channel, 'both')
+        assert.equal(declaredAbsent.new_page, false)
+        assert.equal(document.items.find(item => item.page === TS.page).channel, 'next')
+        assert.equal(document.items.find(item => item.page === TS.otherPage).channel, 'both')
+        // Neither is a new page, so the registration appendix stays out of the PR body.
+        assert.deepEqual(report.new_pages, [])
+        assert.doesNotMatch(await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.md'), 'utf8'),
+            /New pages needing manual registration/)
     } finally { await cleanup() }
 })
 
@@ -884,7 +939,7 @@ test('rejects a proposed new-page filename that collides with an existing conten
             fetchImpl: gateway(JSON.stringify({
                 items: [{
                     id: 'cp-collide',
-                    kind: 'update_transform_fragment',
+                    kind: 'update_cloud_page',
                     page: newPage,
                     // Already the registered page's content file.
                     target_file: TS.file,
@@ -917,7 +972,7 @@ test('rejects an unsafe proposed new-page filename', SLOW, async() => {
             fetchImpl: gateway(JSON.stringify({
                 items: unsafe.map((target, index) => ({
                     id: `cp-unsafe-${index}`,
-                    kind: 'update_transform_fragment',
+                    kind: 'update_cloud_page',
                     page: newPage,
                     target_file: target,
                     confidence: 'low',
@@ -1099,6 +1154,26 @@ test('acceptItem drops a self-declared validation verdict and re-validates for r
         evidence: [{ source: 'content-page', ref: TS.file }],
     }, options)
     assert.match(ungrounded.rejected, /at least one sdk-source entry/)
+})
+
+test('rejects the shared-page lane kind with a diagnostic that names the other lane', () => {
+    const options = {
+        request: { watcher: { name: 'volume-manager' } },
+        batchPages: new Set([TS.page]),
+        entryByPage: new Map([[TS.page, { page: TS.page, targetFile: TS.file, registered: true, anchors: [] }]]),
+        contentNames: new Set([TS.file]),
+        openApiRefs: [],
+        openApiSummary: [],
+        changedPaths: new Set([TS.sourcePath]),
+        symbolText: () => TS.sourceAfter,
+        seenIds: new Set(),
+        draftOwner: new Map(),
+    }
+    const verdict = acceptItem({ ...draftItem({ shape: TS }), kind: 'update_transform_fragment' }, options)
+    assert.match(verdict.rejected, /update_transform_fragment is the shared-page lane shape/)
+    // The generic closed-set message still covers every other stray kind.
+    assert.match(acceptItem({ ...draftItem({ shape: TS }), kind: 'rewrite_manual' }, options).rejected,
+        /kind must be one of update_cloud_page, flag_cloud_incompatibility/)
 })
 
 test('evidence and link helpers refuse ungrounded references', () => {
