@@ -327,8 +327,9 @@ test('the lock stays behind when nothing is staged', async() => {
 test('a head that names one watcher leaves the others pinned', async() => {
     const { root, cleanup } = await temp('cloud-pages-stage-partial-')
     try {
-        // A partial heads list is what a future per-repository run would produce; the plan is a
-        // merge, so an unnamed watcher must keep the pin it already had.
+        // A partial heads list is what a per-repository run produces; the staging step
+        // synthesizes the unnamed watcher's current pin so the strict planner sees a complete
+        // set, and the unnamed watcher must keep the pin it already had.
         const fixture = await writeFixture(root, {
             heads: [{ name: 'bulkwriter-volume', head: HEAD, from: VOLUME_PIN }],
         })
@@ -340,6 +341,53 @@ test('a head that names one watcher leaves the others pinned', async() => {
         const changed = new Map(report.lock.watchers.map(entry => [entry.name, entry.changed]))
         assert.equal(changed.get('bulkwriter-volume'), true)
         assert.equal(changed.get('data-import'), false)
+    } finally {
+        await cleanup()
+    }
+})
+
+test('keeps verified_at on watchers whose pin did not move', async() => {
+    const { root, cleanup } = await temp('cloud-pages-stage-verified-')
+    try {
+        // Both watchers carry a human review timestamp. Planning every locked watcher on every
+        // run must not strip a timestamp from one whose pin did not move; only a real advance
+        // replaces the whole entry (and therefore drops the timestamp).
+        const lockText = [
+            'schema_version: 1',
+            'watchers:',
+            '  bulkwriter-volume:',
+            `    commit: ${VOLUME_PIN}`,
+            '    verified_at: 2026-11-01',
+            '  data-import:',
+            `    commit: ${IMPORT_PIN}`,
+            '    verified_at: 2026-11-02',
+            '',
+        ].join('\n')
+
+        // Advance only data-import.
+        const otherAdvanced = await writeFixture(path.join(root, 'other'), {
+            lockText,
+            heads: [{ name: 'data-import', head: HEAD, from: IMPORT_PIN }],
+        })
+        const first = await run(otherAdvanced)
+        assert.equal(first.report.lock.advanced, true)
+        const afterOther = await readFile(lockPath(otherAdvanced), 'utf8')
+        assert.match(afterOther, new RegExp(`bulkwriter-volume:\\n    commit: ${VOLUME_PIN}\\n    verified_at: 2026-11-01`),
+            'an unchanged pin must keep its verified_at byte-for-byte')
+        assert.match(afterOther, new RegExp(`data-import:\\n    commit: ${HEAD}(?!\\n    verified_at)`),
+            'an advanced pin is a mechanical bump and carries no verified_at')
+
+        // Advance only bulkwriter-volume: the same rule in the other direction.
+        const firstAdvanced = await writeFixture(path.join(root, 'first'), {
+            lockText,
+            heads: [{ name: 'bulkwriter-volume', head: HEAD, from: VOLUME_PIN }],
+        })
+        await run(firstAdvanced)
+        const afterFirst = await readFile(lockPath(firstAdvanced), 'utf8')
+        assert.match(afterFirst, new RegExp(`bulkwriter-volume:\\n    commit: ${HEAD}(?!\\n    verified_at)`),
+            'an advanced pin is a mechanical bump and carries no verified_at')
+        assert.match(afterFirst, new RegExp(`data-import:\\n    commit: ${IMPORT_PIN}\\n    verified_at: 2026-11-02`),
+            'an unchanged pin must keep its verified_at byte-for-byte')
     } finally {
         await cleanup()
     }

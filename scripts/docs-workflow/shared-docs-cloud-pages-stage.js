@@ -351,6 +351,15 @@ async function stageCloudPages({
     ]
     const planned = planCloudSourceLock({ lock: parsedLock.lock, heads: plannedHeads })
     if ('errors' in planned) fail(planned.errors.map(error => `${error.code}: ${error.message}`).join('; '))
+    // `planCloudSourceLock` rebuilds every planned entry as `{ commit }` and, with no
+    // `verifiedAt`, omits `verified_at`. Now that every locked watcher is planned on every run,
+    // an unchanged watcher would lose its human review timestamp on a no-op. Keep the original
+    // entry whenever the commit did not move; only a watcher that actually advances gets the
+    // planner's new entry.
+    for (const [name, entry] of Object.entries(planned.lock.watchers)) {
+        const current = parsedLock.lock.watchers[name]
+        if (current !== undefined && entry.commit === current.commit) planned.lock.watchers[name] = current
+    }
     const shapeAfter = validateCloudSourceLockShape(config, planned.lock, { file: `${groupName}/cloud-source.lock.yaml` })
     if (shapeAfter.length > 0) fail(shapeAfter.map(error => `${error.code}: ${error.message}`).join('; '))
     const nextLockText = serializeCloudSourceLock(planned.lock)
