@@ -60,11 +60,12 @@ function createCandidateDevInputs(dev: string) {
 
 async function withCandidateServices<T>(input: CandidateSource, use: (services: CandidateServices) => Promise<T>,
   historical?: {buildPage: typeof buildPage; devInputs: ReturnType<typeof createCandidateDevInputs>; finalizeMdx: typeof toMdx;
-    fragments?: Pick<InspectionReader, 'withFragments'>; links?: LinkInputReader}) {
+    fragments?: Pick<InspectionReader, 'withFragments'>; links?: LinkInputReader; onPrepareLinks?: (wanted: ReadonlyMap<string, boolean>) => void}) {
   const git = new GitMilvusDocsReader(input.repo)
   const reader = createBuildReader(input.repo, {
-    readFile: (commit, path) => git.readFile(commit, path),
-    trackedHead: async () => input.target, isOnBranch: commit => git.isAncestor(commit, input.target),
+    readFile: (commit, path) => (historical?.links ? historical.links.readFile(commit, path) : git.readFile(commit, path)),
+    trackedHead: async () => input.target,
+    isOnBranch: commit => (historical?.links ? historical.links.isAncestor(commit, input.target) : git.isAncestor(commit, input.target)),
     isAncestor: (a, b) => (historical?.links ?? git).isAncestor(a, b),
     withFragments: (commit, use) => (historical?.fragments ?? git).withFragments(commit, use),
   }, historical?.links)
@@ -78,6 +79,19 @@ async function withCandidateServices<T>(input: CandidateSource, use: (services: 
           fetcher: input.fetcher ?? new HttpImageFetcher(120_000) })
         const prepare = runtime.prepare.bind(runtime)
         runtime.prepare = async (content, source, commit, context) => {
+          if (historical?.onPrepareLinks) {
+            const refs = collectReferences(content)
+            const wanted = new Map<string, boolean>()
+            for (const ref of refs.links) {
+              const kind = classifyLink(ref.url)
+              if (kind !== 'page' && kind !== 'page-path') continue
+              const hasAnchor = ref.url.includes('#')
+              const head = ref.url.split('#')[0]
+              const id = kind === 'page-path' ? head.slice(head.lastIndexOf('/') + 1) : head
+              wanted.set(id, (wanted.get(id) ?? false) || hasAnchor)
+            }
+            historical.onPrepareLinks(wanted)
+          }
           const prepared = await prepare(content, source, commit, context)
           // A malformed page can hide or collide with any shared public ID. Never let its omission
           // silently fall through to Cloud/link-map resolution. Independent link-free pages still build.
@@ -102,7 +116,7 @@ export async function collectCandidate(input: CandidateSource & {current: string
 /** One batch page owns one bounded, private Dev export. Share its validated
  * namespace and front matter; each commit still gets fresh source/build state. */
 export function createHistoricalCandidateCollector(input: Omit<CandidateSource, 'invalidPageIds' | 'target'>, finalizeMdx: typeof toMdx,
-  fragments?: Pick<InspectionReader, 'withFragments'>, links?: LinkInputReader) {
+  fragments?: Pick<InspectionReader, 'withFragments'>, links?: LinkInputReader, onPrepareLinks?: (wanted: ReadonlyMap<string, boolean>) => void) {
   const buildHistoricalPage = createHistoricalPageBuilder()
   let devInputs: ReturnType<typeof createCandidateDevInputs> | undefined
   return (target: string) => {
@@ -115,6 +129,6 @@ export function createHistoricalCandidateCollector(input: Omit<CandidateSource, 
     }
     return withCandidateServices({ ...input, target }, services => collectHistoricalUpdateObservation({ ...services,
       pageId: input.pageId, request: { commit: target, configuration: input.configuration },
-    }), {buildPage: buildHistoricalPage, devInputs, finalizeMdx, fragments, links})
+    }), {buildPage: buildHistoricalPage, devInputs, finalizeMdx, fragments, links, onPrepareLinks})
   }
 }

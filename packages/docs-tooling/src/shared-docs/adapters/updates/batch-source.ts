@@ -68,6 +68,21 @@ export class BatchHistory {
     return result
   }
   parents(oid: string) { return (this.commits.get(oid) ?? stop('SOURCE_NOT_ANCESTOR')).parents }
+  has(oid: string) { return this.commits.has(oid) }
+  isAncestor(ancestor: string, descendant: string) {
+    if (!this.commits.has(ancestor) || !this.commits.has(descendant)) return false
+    if (ancestor === descendant) { this.budget.remaining(); return true }
+    const visited = new Set<string>(), pending = [descendant]
+    while (pending.length) {
+      this.budget.remaining()
+      const oid = pending.pop()!
+      if (oid === ancestor) return true
+      if (visited.has(oid)) continue
+      visited.add(oid)
+      for (const parent of this.parents(oid)) pending.push(parent)
+    }
+    return false
+  }
   range(from: string, to: string) {
     if (from === to) { this.parents(to); return [] }
     if (!this.ancestors(to).has(from)) stop('SOURCE_NOT_ANCESTOR')
@@ -256,7 +271,7 @@ export class BatchGitStore {
     const raw = await this.run(['rev-list', '--max-count=' + (traversalLimit + 1), target])
     const ids = raw.toString('ascii').split('\n')
     if (ids.pop() !== '' || ids[0] !== target || ids.length > traversalLimit) stop('SOURCE_HISTORY_LIMIT')
-    for (let at = 0; at < ids.length; at += 256) await this.loadCommits(ids.slice(at, at + 256))
+    for (let at = 0; at < ids.length; at += 2048) await this.loadCommits(ids.slice(at, at + 2048))
     const graph = new Map(ids.map(id => [id, this.commits.get(id)!]))
     const reachable = new Set<string>(), pending = [target]
     while (pending.length) {
@@ -289,8 +304,8 @@ export class BatchGitStore {
       if (existing && existing.kind !== kind) stop('GIT_OBJECT_INVALID')
       return !existing
     })
-    for (let at = 0; at < missing.length; at += 256) {
-      const chunk = missing.slice(at, at + 256)
+    for (let at = 0; at < missing.length; at += 1024) {
+      const chunk = missing.slice(at, at + 1024)
       if (chunk.length === 1) {
         await this.objects(kind, chunk)
         continue
@@ -401,6 +416,20 @@ export class BatchGitStore {
     return entry?.mode === '100644' || entry?.mode === '100755'
   }
   private async inventoryTree(root: string, oid: string, recordTree?: (oid: string, bytes: Buffer) => void) {
+    // Prefetch all nested tree objects level by level so directory walks amortize git cat-file startup.
+    let frontier = new Set<string>([oid])
+    const prefetched = new Set<string>()
+    while (frontier.size) {
+      this.budget.remaining()
+      if (frontier.size + prefetched.size > traversalLimit) stop('SOURCE_TREE_LIMIT')
+      await this.loadTrees(frontier)
+      const next = new Set<string>()
+      for (const treeOid of frontier) prefetched.add(treeOid)
+      for (const treeOid of frontier) for (const child of this.trees.get(treeOid)!.values()) {
+        if (child.mode === '40000' && !prefetched.has(child.oid)) next.add(child.oid)
+      }
+      frontier = next
+    }
     const entries: {path: string; oid: string; mode: '100644' | '100755'}[] = []
     let visits = 0
     const walk = async (path: string, oid: string) => {
@@ -420,7 +449,11 @@ export class BatchGitStore {
   }
   private async blob(entry: TreeEntry) {
     if (!['100644', '100755'].includes(entry.mode)) stop('GIT_PATH_TYPE_INVALID')
-    if (!this.blobs.has(entry.oid)) this.blobs.set(entry.oid, (await this.objects('blob', [entry.oid]))[0])
+    if (!this.blobs.has(entry.oid)) {
+      const cached = this.proofObjects.get(entry.oid)
+      if (cached && cached.kind !== 'blob') stop('GIT_OBJECT_INVALID')
+      this.blobs.set(entry.oid, cached ? Buffer.from(cached.bytes) : (await this.objects('blob', [entry.oid]))[0])
+    }
     return { oid: entry.oid, bytes: this.blobs.get(entry.oid)! }
   }
   async regularOid(commit: string, path: string) {
@@ -647,7 +680,7 @@ export async function exportBatchTree(repository: string, commit: string, roots:
   for (let offset = 0; offset < measured.entries.length;) {
     const frames = []
     let batchBytes = 0
-    while (offset < measured.entries.length && frames.length < 256) {
+    while (offset < measured.entries.length && frames.length < 1024) {
       const entry = measured.entries[offset]
       const header = Buffer.from(`${entry.oid} blob ${entry.bytes}\n`, 'ascii')
       const frameBytes = header.length + entry.bytes + 1
