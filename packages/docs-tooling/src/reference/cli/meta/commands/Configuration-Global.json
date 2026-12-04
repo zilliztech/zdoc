@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.0",
+  "category": "Configuration",
+  "group": "Global",
+  "commands": [
+    {
+      "command": "zilliz version",
+      "h1": "version",
+      "dir": "Configuration/Configuration-Global",
+      "baseName": "Global-version",
+      "slug": "/cli/cli/Global-version",
+      "sidebarLabel": "version",
+      "title": "version | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": "v1.4.x",
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation shows the version of the installed Zilliz CLI.",
+      "synopsis": "zilliz version",
+      "examples": "zilliz version\n\n# Example output\n# zilliz 1.4.2\n\n# The output format is a global CLI option. To get JSON output:\nzilliz version -o json\n\n# Example output\n# {\n#   \"version\": \"1.4.2\"\n# }\n\n# If a newer CLI is available, upgrade guidance is written to stderr:\n# Tips: A new version of zilliz (1.4.2) is available. Run `zilliz upgrade` to update.",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作显示已安装的 Zilliz CLI 的版本。",
+          "description": "显示已安装的 Zilliz CLI 版本。该示例还展示了如何使用全局输出选项请求 JSON 输出。",
+          "options": {},
+          "shellCompletion": "Shell 补全会在首次运行时自动配置，并在每次升级后再次配置。CLI 会检测已安装的 shell（如 Bash、Zsh、Fish、Elvish 和 PowerShell），为 `zilliz` 和 `zz` 注册补全，并迁移由已移除的 `completion install` 命令创建的设置。"
+        },
+        "ja-JP": {
+          "summary": "この操作は、インストールされている Zilliz CLI のバージョンを表示します。",
+          "description": "インストールされている Zilliz CLI のバージョンを表示します。この例では、グローバル出力オプションを使用して JSON 出力を要求する方法も示しています。",
+          "options": {},
+          "shellCompletion": "シェル補完は初回実行時に自動的に設定され、各アップグレード後にも再度設定されます。CLI は Bash、Zsh、Fish、Elvish、PowerShell などのインストール済みシェルを検出し、`zilliz` と `zz` の両方に対して補完を登録し、削除された `completion install` コマンドによって作成された設定を移行します。"
+        }
+      },
+      "description": "Shows the installed Zilliz CLI version. The example also shows how to request JSON output with the global output option.",
+      "options": [],
+      "shellCompletion": "Shell completion is configured automatically on first run and again after each upgrade. The CLI detects installed shells such as Bash, Zsh, Fish, Elvish, and PowerShell, registers completion for both `zilliz` and `zz`, and migrates setups created by the removed `completion install` command."
+    },
+    {
+      "command": "zilliz uninstall",
+      "h1": "uninstall",
+      "dir": "Configuration/Configuration-Global",
+      "baseName": "Global-uninstall",
+      "slug": "/cli/cli/Global-uninstall",
+      "sidebarLabel": "uninstall",
+      "title": "uninstall | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation removes the CLI binary and the `zz` alias.",
+      "synopsis": "zilliz uninstall\n[--purge]\n[--yes]",
+      "examples": "# Uninstall with confirmation\nzilliz uninstall\n\n# You can also use the zz alias\nzz uninstall\n\n# Uninstall without confirmation\nzilliz uninstall --yes\n\n# Uninstall and remove all config\nzilliz uninstall --purge --yes",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会移除 CLI 二进制文件和 `zz` 别名。",
+          "description": "移除已安装的 Zilliz CLI 二进制文件和 `zz` 别名。如果您还想删除本地 Zilliz CLI 配置目录，请使用 `--purge`。",
+          "options": {
+            "--purge": "    同时移除 `~/.zilliz/`（凭据、配置）。",
+            "--yes": "    跳过确认提示。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は CLI バイナリと `zz` エイリアスを削除します。",
+          "description": "インストールされた Zilliz CLI バイナリと `zz` エイリアスを削除します。ローカルの Zilliz CLI 設定ディレクトリも削除したい場合は、`--purge` を使用します。",
+          "options": {
+            "--purge": "    `~/.zilliz/`（認証情報、設定）も削除します。",
+            "--yes": "    確認プロンプトをスキップします。"
+          }
+        }
+      },
+      "description": "Removes the installed Zilliz CLI binary and the `zz` alias. Use `--purge` when you also want to delete the local Zilliz CLI configuration directory.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--purge",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Also remove `~/.zilliz/` (credentials, config)."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Skip the confirmation prompt."
+        }
+      ]
+    },
+    {
+      "command": "zilliz upgrade",
+      "h1": "upgrade",
+      "dir": "Configuration/Configuration-Global",
+      "baseName": "Global-upgrade",
+      "slug": "/cli/cli/Global-upgrade",
+      "sidebarLabel": "upgrade",
+      "title": "upgrade | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation self-updates the CLI by checking the latest GitHub release and delegating to the official installer script for the host platform.",
+      "synopsis": "zilliz upgrade\n[--check]\n[--yes]\n[--force]",
+      "examples": "# Check for updates without installing\nzilliz upgrade --check\n\n# Upgrade with confirmation prompt\nzilliz upgrade\n\n# Upgrade without prompt\nzilliz upgrade --yes\n\n# Force re-install\nzilliz upgrade --force --yes",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会通过检查 GitHub 上的最新版本，并调用适用于主机平台的官方安装脚本，来自我更新 CLI。",
+          "description": "检查最新的 Zilliz CLI 版本，并在有可用升级时运行官方安装程序。使用 `--check` 可在不安装的情况下查看是否有可用更新。",
+          "options": {
+            "--check": "    仅报告是否有较新版本可用。不会运行安装程序。",
+            "--yes": "    跳过确认提示。",
+            "--force": "    即使当前已是最新版本，也会重新运行安装程序。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、最新の GitHub リリースを確認し、ホストプラットフォーム向けの公式インストーラスクリプトに処理を委譲することで、CLI を自己更新します。",
+          "description": "最新の Zilliz CLI リリースを確認し、アップグレードが利用可能な場合は公式インストーラを実行します。インストールせずに利用可否を確認するには `--check` を使用します。",
+          "options": {
+            "--check": "    新しいバージョンが利用可能かどうかのみを報告します。インストーラは実行しません。",
+            "--yes": "    確認プロンプトをスキップします。",
+            "--force": "    すでに最新バージョンであっても、インストーラを再実行します。"
+          }
+        }
+      },
+      "description": "Checks for the latest Zilliz CLI release and runs the official installer when an upgrade is available. Use `--check` to inspect availability without installing.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--check",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Report only whether a newer version is available. Does not run the installer."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Skip the confirmation prompt."
+        },
+        {
+          "kind": "option",
+          "flag": "--force",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Re-run the installer even when already on the latest version."
+        }
+      ]
+    }
+  ]
+}

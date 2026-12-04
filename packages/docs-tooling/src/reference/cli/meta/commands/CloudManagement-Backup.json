@@ -1,0 +1,1092 @@
+{
+  "schemaVersion": "1.0",
+  "category": "CloudManagement",
+  "group": "Backup",
+  "commands": [
+    {
+      "command": "zilliz backup create",
+      "h1": "create",
+      "dir": "CloudManagement/CloudManagement-Backup",
+      "baseName": "Backup-create",
+      "slug": "/cli/cli/Backup-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a backup for a cluster.",
+      "synopsis": "zilliz backup create\n--cluster-id <value>\n[--database <value>]\n[--collection <value>]\n[--output <value>]\n[--query <value>]\n[--no-header]\n[--body <value>]",
+      "examples": "# Full cluster backup (default)\nzilliz backup create --cluster-id in01-xxxxxxxxxxxx\n\n# Collection-level backup\nzilliz backup create --cluster-id in01-xxxxxxxxxxxx \\\n--database default \\\n--collection my_col",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会为集群创建备份。",
+          "description": "在 Zilliz Cloud 中，备份是您的数据副本，可让您在发生数据丢失或系统故障时恢复整个集群或特定 Collection。\n\n在不使用任何选项的情况下运行此命令，将引导您完成一系列交互式提示。\n\n创建备份会产生额外费用，费用取决于存储备份的云区域。所有备份文件都存储在与源集群相同的云区域中。例如，位于 `AWS us-west-2` 的集群，其备份将存储在 `AWS us-west-2`。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此功能仅适用于 **Dedicated** 集群。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    指示集群 ID，其格式类似于 `inxx-xxxxx`。\n\n    如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用该集群。",
+            "--database": "    指示用于 Collection 级备份的 Database 名称。",
+            "--collection": "    指示 Collection 名称。如果执行整个集群备份，可以省略此参数。",
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`、\n\n    - `table`、\n\n    - `text`、\n\n    - `yaml`、\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--body": "    与以下 Schema 匹配的原始 JSON 字符串。具体示例请参见 [创建备份](/reference/restful/create-backup-v2)。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"create backup\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"backupType\": {\n                \"type\": \"string\",\n                \"enum\": [\n                    \"CLUSTER\",\n                    \"COLLECTION\"\n                ]\n            },\n            \"dbCollections\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"dbName\": {\n                            \"type\": \"string\"\n                        },\n                        \"collectionNames\": {\n                            \"type\": \"array\",\n                            \"items\": {\n                                \"type\": \"string\"\n                            }\n                        }\n                    }\n                }\n            },\n            \"crossRegionCopies\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"regionId\": {\n                            \"type\": \"string\"\n                        }\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"backupType\"\n        ]\n    }\n    ```"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はクラスターのバックアップを作成します。",
+          "description": "Zilliz Cloud では、バックアップはデータのコピーであり、データ損失やシステム障害が発生した場合に、クラスター全体または特定のコレクションを復元できます。\n\nオプションを指定せずにこのコマンドを実行すると、一連の対話型プロンプトに従って操作できます。\n\nバックアップの作成には追加料金が発生し、料金はバックアップが保存されるクラウドリージョンに基づいて決まります。すべてのバックアップファイルは、ソースクラスターと同じクラウドリージョンに保存されます。たとえば、`AWS us-west-2` 内のクラスターのバックアップは `AWS us-west-2` に保存されます。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこの機能は **Dedicated** クラスターでのみ使用できます。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    `inxx-xxxxx` のようなクラスター ID を指定します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを未設定のままにすると自動的に適用されます。",
+            "--database": "    コレクションレベルのバックアップ用のデータベース名を指定します。",
+            "--collection": "    コレクション名を指定します。クラスター全体のバックアップでは省略できます。",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。",
+            "--body": "    以下のスキーマに一致する生の JSON 文字列です。具体的な例については、[Create Backup](/reference/restful/create-backup-v2) を参照してください。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"create backup\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"backupType\": {\n                \"type\": \"string\",\n                \"enum\": [\n                    \"CLUSTER\",\n                    \"COLLECTION\"\n                ]\n            },\n            \"dbCollections\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"dbName\": {\n                            \"type\": \"string\"\n                        },\n                        \"collectionNames\": {\n                            \"type\": \"array\",\n                            \"items\": {\n                                \"type\": \"string\"\n                            }\n                        }\n                    }\n                }\n            },\n            \"crossRegionCopies\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"regionId\": {\n                            \"type\": \"string\"\n                        }\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"backupType\"\n        ]\n    }\n    ```"
+          }
+        }
+      },
+      "description": "In Zilliz Cloud, a backup is a copy of your data that enables you to restore the entire cluster or specific collections in the event of data loss or system failure.\n\nRunning this command without any options guides you through a set of interactive prompts.\n\nBackup creation incurs additional charges, with pricing based on the cloud region where the backup is stored. All backup files are stored in the same cloud region as the source cluster. For example, a cluster in `AWS us-west-2` will have its backups stored in `AWS us-west-2`.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis feature is available only to **Dedicated** clusters.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the cluster ID, which is similar to `inxx-xxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name for collection-level backup."
+        },
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a collection name. You can omit it for a full cluster backup."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    A raw JSON string that matches the following schema. For concrete examples, refer to [Create Backup](/reference/restful/create-backup-v2).\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"create backup\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"backupType\": {\n                \"type\": \"string\",\n                \"enum\": [\n                    \"CLUSTER\",\n                    \"COLLECTION\"\n                ]\n            },\n            \"dbCollections\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"dbName\": {\n                            \"type\": \"string\"\n                        },\n                        \"collectionNames\": {\n                            \"type\": \"array\",\n                            \"items\": {\n                                \"type\": \"string\"\n                            }\n                        }\n                    }\n                }\n            },\n            \"crossRegionCopies\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"regionId\": {\n                            \"type\": \"string\"\n                        }\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"backupType\"\n        ]\n    }\n    ```"
+        }
+      ]
+    },
+    {
+      "command": "zilliz backup delete",
+      "h1": "delete",
+      "dir": "CloudManagement/CloudManagement-Backup",
+      "baseName": "Backup-delete",
+      "slug": "/cli/cli/Backup-delete",
+      "sidebarLabel": "delete",
+      "title": "delete | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation deletes a backup.",
+      "synopsis": "zilliz backup delete \n--cluster-id <value>\n--backup-id <value>\n[--output <value>]\n[--query <value>]\n[--no-header]\n[--yes]",
+      "examples": "zilliz backup delete \\\n--cluster-id in01-xxxx \\\n--backup-id backup-xxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除一个备份。",
+          "description": "在 Zilliz Cloud 中，备份是您数据的副本，使您能够在发生数据丢失或系统故障时恢复整个集群或特定 Collection。\n\n如果不再需要某个备份，您可以将其删除。删除后的备份将立即不可用。请谨慎操作。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此功能仅适用于 **Dedicated** 集群。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    指示集群 ID，其格式类似于 `inxx-xxxx`。\n\n    如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用该集群。",
+            "--backup-id": "    指示要删除的备份 ID，其格式类似于 `backupx-xxxxx`。",
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--yes": "    指示是否跳过交互式提示。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はバックアップを削除します。",
+          "description": "Zilliz Cloud では、バックアップはデータのコピーであり、データ損失やシステム障害が発生した場合に、クラスター全体または特定のコレクションを復元できます。\n\nバックアップが不要になった場合は削除できます。削除されたバックアップは即座に利用できなくなります。十分に注意して操作してください。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこの機能は **Dedicated** クラスターでのみ利用できます。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    `inxx-xxxx` のようなクラスター ID を示します。\n\n    クラスターが `zilliz context set` を使用して設定されている場合、このオプションが未設定であれば自動的に適用されます。",
+            "--backup-id": "    削除するバックアップの ID を示します。`backupx-xxxxx` のような形式です。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を示します。",
+            "--yes": "    対話型プロンプトをスキップするかどうかを示します。"
+          }
+        }
+      },
+      "description": "In Zilliz Cloud, a backup is a copy of your data that enables you to restore the entire cluster or specific collections in the event of data loss or system failure.\n\nYou can delete a backup if it is no longer needed. The deleted backup will immediately become unavailable. Please exercise with caution.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis feature is available only to **Dedicated** clusters.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a cluster ID, which is similar to `inxx-xxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--backup-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the backup to delete, which is similar to `backupx-xxxxx`."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to skip the interactive prompts."
+        }
+      ]
+    },
+    {
+      "command": "zilliz backup describe",
+      "h1": "describe",
+      "dir": "CloudManagement/CloudManagement-Backup",
+      "baseName": "Backup-describe",
+      "slug": "/cli/cli/Backup-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets details of a backup.",
+      "synopsis": "zilliz backup describe\n--cluster-id <value>\n--backup-id <value>\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz backup describe \\\n--cluster-id in01-xxxx \\\n--backup-id backup-xxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作获取备份的详细信息。",
+          "description": "在 Zilliz Cloud 中，备份是您的数据副本，可用于在发生数据丢失或系统故障时恢复整个集群或特定 Collection。\n\n您可以运行此命令获取备份的详细信息。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此功能仅适用于 **Dedicated** 集群。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    指示集群 ID，其格式类似于 `inxx-xxxxx`。\n\n    如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用该集群。",
+            "--backup-id": "    指示备份 ID，其格式类似于 `backupx-xxxxx`。",
+            "--output": "    指示输出格式。可选值：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略标题行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はバックアップの詳細を取得します。",
+          "description": "Zilliz Cloud では、バックアップはデータのコピーであり、データ損失やシステム障害が発生した場合に、クラスター全体または特定のコレクションを復元できます。\n\nこのコマンドを実行して、バックアップの詳細を取得できます。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこの機能は **Dedicated** クラスターでのみ利用できます。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    `inxx-xxxxx` のようなクラスター ID を示します。\n\n    クラスターが `zilliz context set` を使用して設定されている場合、このオプションを設定しなくても自動的に適用されます。",
+            "--backup-id": "    `backupx-xxxxx` のようなバックアップ ID を示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "description": "In Zilliz Cloud, a backup is a copy of your data that enables you to restore the entire cluster or specific collections in the event of data loss or system failure.\n\nYou can run this command to get the details of a backup.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis feature is available only to **Dedicated** clusters.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a cluster ID, which is similar to `inxx-xxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--backup-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a backup ID, which is similar to `backupx-xxxxx`."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz backup describe-policy",
+      "h1": "describe-policy",
+      "dir": "CloudManagement/CloudManagement-Backup",
+      "baseName": "Backup-describepolicy",
+      "slug": "/cli/cli/Backup-describepolicy",
+      "sidebarLabel": "describe-policy",
+      "title": "describe-policy | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation describes the backup policy for a cluster.",
+      "synopsis": "zilliz backup describe-policy\n--cluster-id <value>\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz backup describe-policy --cluster-id in01-xxxxxxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于描述集群的备份策略。",
+          "description": "Zilliz Cloud 允许您为集群启用**自动备份**，帮助确保在发生意外问题时能够恢复数据。自动备份适用于**整个集群**，不支持自动备份单个 Collection。\n\n您可以运行此命令，了解适用于指定集群的当前自动备份策略的设置。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此功能仅适用于 **Dedicated** 集群。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    指示集群 ID，类似于 `inxx-xxxxx`。\n\n    如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用该集群。",
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、クラスターのバックアップポリシーを説明します。",
+          "description": "Zilliz Cloud では、クラスターに対して **自動バックアップ** を有効にでき、予期しない問題が発生した場合のデータ復旧に役立ちます。自動バックアップは **クラスター全体** に適用され、個々のコレクションを自動的にバックアップすることはサポートされていません。\n\nこのコマンドを実行すると、指定したクラスターに適用される現在の自動バックアップポリシーの設定を確認できます。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこの機能は **Dedicated** クラスターでのみ利用できます。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    `inxx-xxxxx` に似たクラスター ID を指定します。\n\n    クラスターが `zilliz context set` を使用して設定されている場合、このオプションを指定しなくても自動的に適用されます。",
+            "--output": "    出力形式を指定します。指定可能な値は次のとおりです。\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "description": "Zilliz Cloud allows you to enable **automatic backups** for your clusters, helping ensure data recovery in case of unexpected issues. Automatic backups apply to the **entire cluster**—backing up individual collections automatically is not supported.\n\nYou can run this command to learn about the settings of the current automatic backup policies that apply to the specified cluster.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis feature is available only to **Dedicated** clusters.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a cluster ID, which is similar to `inxx-xxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz backup export",
+      "h1": "export",
+      "dir": "CloudManagement/CloudManagement-Backup",
+      "baseName": "Backup-export",
+      "slug": "/cli/cli/Backup-export",
+      "sidebarLabel": "export",
+      "title": "export | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation exports a backup to external storage.",
+      "synopsis": "zilliz backup export\n--cluster-id <value>\n--backup-id <value>\n--integration-id <value>\n[--directory <value>]\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz backup export --cluster-id in01-xxxx \\\n--backup-id backup-xxxx \\\n--integration-id integ-xxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作将备份导出到外部存储。",
+          "description": "在 Zilliz Cloud 中，备份是您数据的副本，可用于在发生数据丢失或系统故障时恢复整个集群或特定 Collection。\n\n您可以将备份文件导出到由集成 ID 标识的集成存储服务。此操作为异步操作，并会创建一个作业。您可以运行 [`zilliz job describe`](./Job-describe) 以获取作业进度。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此功能仅适用于 **Dedicated** 集群。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    指示集群 ID，其格式类似于 `inxx-xxxxx`。\n\n    如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用该集群。",
+            "--backup-id": "    指示备份 ID，其格式类似于 `backupx-xxxxx`。",
+            "--integration-id": "    指示存储集成 ID，其格式类似于 `integ-xxxxx`。",
+            "--directory": "    指示外部存储中的目标目录。",
+            "--output": "    指示输出格式。可选值：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略标题行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はバックアップを外部ストレージにエクスポートします。",
+          "description": "Zilliz Cloud では、バックアップはデータのコピーであり、データ損失やシステム障害が発生した場合に、クラスター全体または特定のコレクションを復元できます。\n\nバックアップファイルは、インテグレーション ID で識別される統合ストレージサービスにエクスポートできます。この操作は非同期であり、ジョブが作成されます。ジョブの進行状況を取得するには、[`zilliz job describe`](./Job-describe) を実行できます。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこの機能は **Dedicated** クラスターでのみ利用できます。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    `inxx-xxxxx` のようなクラスター ID を示します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを設定しなくても自動的に適用されます。",
+            "--backup-id": "    `backupx-xxxxx` のようなバックアップ ID を示します。",
+            "--integration-id": "    `integ-xxxxx` のようなストレージインテグレーション ID を示します。",
+            "--directory": "    外部ストレージ内の対象ディレクトリを示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "description": "In Zilliz Cloud, a backup is a copy of your data that enables you to restore the entire cluster or specific collections in the event of data loss or system failure.\n\nYou can export backup files to an integrated storage service identified by its integration ID. This operation is asynchronous and will create a job. You can run [`zilliz job describe`](./Job-describe) to obtain the progress of the job.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis feature is available only to **Dedicated** clusters.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a cluster ID, which is similar to `inxx-xxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--backup-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a backup ID, which is similar to `backupx-xxxxx`."
+        },
+        {
+          "kind": "option",
+          "flag": "--integration-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a storage integration ID, which is similar to `integ-xxxxx`."
+        },
+        {
+          "kind": "option",
+          "flag": "--directory",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the target directory in external storage."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz backup list",
+      "h1": "list",
+      "dir": "CloudManagement/CloudManagement-Backup",
+      "baseName": "Backup-list",
+      "slug": "/cli/cli/Backup-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 6,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists all backups.",
+      "synopsis": "zilliz backup list\n[--project-id <value>]\n[--cluster-id <value>]\n[--creation-method <manual | auto>]\n[--backup-type <CLUSTER | COLLECTION>]\n[--page-size <value>]\n[--page <value>]\n[--output <value>]\n[--query <value>]\n[--no-header]\n[--all]",
+      "examples": "# List all backups\nzilliz backup list\n\n# List backups for a specific cluster\nzilliz backup list --cluster-id in01-xxxxxxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出所有备份。",
+          "description": "在 Zilliz Cloud 中，备份是您数据的副本，可在发生数据丢失或系统故障时用于恢复整个集群或特定 Collection。\n\n如果您在不带任何选项的情况下运行此命令，系统会询问您是否要设置其他选项。该提示默认为 yes，并会引导您完成选项设置。如果您在该提示中输入 N，此命令会检索所有备份。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此功能仅适用于 **Dedicated** 集群。\n\n</Admonition>",
+          "options": {
+            "--project-id": "    指示项目 ID 作为筛选条件，该值类似于 `proj-xxxxx`。",
+            "--cluster-id": "    指示集群 ID 作为筛选条件，该值类似于 `inxx-xxxxx`。\n\n    如果使用 `zilliz context set` 配置了集群，则在此选项未配置时会自动应用该集群。",
+            "--creation-method": "    指示创建方式作为筛选条件。\n\n    可能的值包括：`manual` 和 `auto`。",
+            "--backup-type": "    指示备份类型作为筛选条件。\n\n    可能的值为 `CLUSTER` 和 `COLLECTION`。",
+            "--page-size": "    指示每页条目数。该值默认为 **10**。",
+            "--page": "    指示页码。该值默认为 **1**。",
+            "--output": "    指示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--all": "    指示是否获取所有页面。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はすべてのバックアップを一覧表示します。",
+          "description": "Zilliz Cloud では、バックアップはデータのコピーであり、データ損失やシステム障害が発生した場合に、クラスター全体または特定のコレクションを復元できます。\n\nこのコマンドをオプションなしで実行すると、追加オプションを設定するかどうかを尋ねられます。プロンプトのデフォルトは yes で、オプション設定をガイドします。プロンプトに対して N を入力すると、このコマンドはすべてのバックアップを取得します。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこの機能は **Dedicated** クラスターでのみ利用できます。\n\n</Admonition>",
+          "options": {
+            "--project-id": "    フィルタリング条件としてプロジェクト ID を指定します。`proj-xxxxx` のような形式です。",
+            "--cluster-id": "    フィルタリング条件としてクラスター ID を指定します。`inxx-xxxxx` のような形式です。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを設定しなくても自動的に適用されます。",
+            "--creation-method": "    フィルタリング条件として作成方法を指定します。 \n\n    指定可能な値は `manual` と `auto` です。",
+            "--backup-type": "    フィルタリング条件としてバックアップの種類を指定します。\n\n    指定可能な値は `CLUSTER` と `COLLECTION` です。",
+            "--page-size": "    1 ページあたりの項目数を指定します。デフォルト値は **10** です。",
+            "--page": "    ページ番号を指定します。デフォルト値は **1** です。",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。",
+            "--all": "    すべてのページを取得するかどうかを指定します。"
+          }
+        }
+      },
+      "description": "In Zilliz Cloud, a backup is a copy of your data that enables you to restore the entire cluster or specific collections in the event of data loss or system failure.\n\nWhen you run this command without any options, you will be asked whether to set additional options. The prompt defaults to yes and will guide you through option settings. If you enter N for the prompt, the command retrieves all backups.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis feature is available only to **Dedicated** clusters.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a project ID as a filtering condition, which is similar to `proj-xxxxx`."
+        },
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a cluster ID as a filtering condition, which is similar to `inxx-xxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--creation-method",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the creation method as a filtering condition. \n\n    Possible values are: `manual` and `auto`."
+        },
+        {
+          "kind": "option",
+          "flag": "--backup-type",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a backup type as a filtering condition.\n\n    Possible values are `CLUSTER` and `COLLECTION`."
+        },
+        {
+          "kind": "option",
+          "flag": "--page-size",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the items per page. The value defaults to **10**."
+        },
+        {
+          "kind": "option",
+          "flag": "--page",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the page number. The value defaults to **1**."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--all",
+          "aliases": [
+            "-a"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to fetch all pages."
+        }
+      ]
+    },
+    {
+      "command": "zilliz backup restore-cluster",
+      "h1": "restore-cluster",
+      "dir": "CloudManagement/CloudManagement-Backup",
+      "baseName": "Backup-restorecluster",
+      "slug": "/cli/cli/Backup-restorecluster",
+      "sidebarLabel": "restore-cluster",
+      "title": "restore-cluster | Cloud",
+      "order": 7,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": "v1.4.x",
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation restores a backup to a new cluster.",
+      "synopsis": "zilliz backup restore-cluster\n--cluster-id <value>\n--backup-id <value>\n--project-id <value>\n--name <value>\n--cu-size <value>\n--collection-status <KEEP | RELEASE>\n--restore-version-policy <LATEST | ORIGINAL>\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "# Restore with collections loaded\nzilliz backup restore-cluster --cluster-id in01-xxxx \\\n--backup-id backup-xxxx \\\n--project-id proj-xxxx \\\n--name restored \\\n--cu-size 1 \\\n--collection-status KEEP \\\n--restore-version-policy LATEST",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会将备份恢复到一个新集群。",
+          "description": "在 Zilliz Cloud 中，备份是您数据的一份副本，使您能够在数据丢失或系统故障时恢复整个集群或特定 Collection。\n\n恢复集群会创建一个新集群，并将所有已备份的 Collection 复制到其中。运行此命令时如果不带任何选项，将触发一组交互式提示。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此功能仅适用于 **Dedicated** 集群。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    指示源集群 ID，类似于 `inxx-xxxxx`。\n\n    如果已使用 `zilliz context set` 配置了集群，则未配置此选项时会自动使用该集群。",
+            "--backup-id": "    指示要恢复的备份 ID，类似于 `backupx-xxxxx`。",
+            "--project-id": "    指示目标项目 ID，类似于 `proj-xxxxx`。",
+            "--name": "    指示新集群名称。",
+            "--cu-size": "    指示新集群的计算单元（CU）。\n\n    CU 是用于并行处理数据的基本计算资源单位，不同类型的 CU 由 CPU、内存和存储的不同组合构成。CU 的概念仅适用于 **Dedicated** 集群。\n\n    - 对于 **Standard** 项目中的 **Dedicated** 集群，其 CU 规格与副本数的乘积必须小于或等于 32。\n\n    - 对于 **Enterprise** 项目中的 **Dedicated** 集群，其 CU 规格与副本数的乘积必须小于或等于 1,024。",
+            "--collection-status": "    指示恢复后的 Collection 状态。\n\n    可选值为 `KEEP` 和 `RELEASE`。",
+            "--output": "    指示输出格式。可选值为：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--restore-version-policy": "    指定 DB 版本恢复策略。可选值为 `LATEST` 和 `ORIGINAL`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、バックアップを新しいクラスターに復元します。",
+          "title": "restore-クラスター | Cloud",
+          "sidebarLabel": "restore-クラスター",
+          "h1": "restore-クラスター",
+          "description": "Zilliz Cloud では、バックアップはデータのコピーであり、データ損失やシステム障害が発生した際に、クラスター全体または特定のコレクションを復元できます。\n\nクラスターを復元すると、新しいクラスターが作成され、バックアップされたすべてのコレクションがそこにコピーされます。オプションを指定せずにこのコマンドを実行すると、一連の対話型プロンプトが開始されます。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこの機能は **Dedicated** クラスターでのみ使用できます。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    `inxx-xxxxx` に似た形式の、ソースクラスター ID を示します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを指定しなくても自動的に適用されます。",
+            "--backup-id": "    `backupx-xxxxx` に似た形式の、復元するバックアップの ID を示します。",
+            "--project-id": "    `proj-xxxxx` に似た形式の、ターゲットプロジェクト ID を示します。",
+            "--name": "    新しいクラスター名を示します。",
+            "--cu-size": "    新しいクラスターのコンピュートユニット (CU) を示します。\n\n    CU は、データの並列処理に使用される計算リソースの基本単位であり、CU のタイプごとに CPU、メモリ、ストレージの組み合わせが異なります。CU の概念は **Dedicated** クラスターにのみ適用されます。\n\n    - **Standard** プロジェクト内の **Dedicated** クラスターでは、CU サイズとレプリカ数の積は 32 以下である必要があります。\n\n    - **Enterprise** プロジェクト内の **Dedicated** クラスターでは、CU サイズとレプリカ数の積は 1,024 以下である必要があります。",
+            "--collection-status": "    復元後のコレクションの状態を示します。\n\n    使用可能な値: `KEEP` および `RELEASE`。",
+            "--output": "    出力形式を示します。使用可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を示します。",
+            "--restore-version-policy": "    DB バージョンの復元ポリシーを指定します。使用可能な値: `LATEST` および `ORIGINAL`。"
+          }
+        }
+      },
+      "description": "In Zilliz Cloud, a backup is a copy of your data that enables you to restore the entire cluster or specific collections in the event of data loss or system failure.\n\nRestoring a cluster creates a new cluster and copies all backed-up collections to it. Running this command without options will trigger a set of interactive prompts.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis feature is available only to **Dedicated** clusters.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the source cluster ID, which is similar to `inxx-xxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--backup-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the backup to restore, which is similar to `backupx-xxxxx`."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the target project ID, which is similar to `proj-xxxxx`"
+        },
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the new cluster name."
+        },
+        {
+          "kind": "option",
+          "flag": "--cu-size",
+          "aliases": [],
+          "type": "integer",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the compute units (CUs) for the new cluster.\n\n    A CU is the basic unit of compute resources used for parallel processing of data, and different CU types comprise varying combinations of CPU, memory, and storage. The concept of CU only applies to **Dedicated** clusters.\n\n    - For a **Dedicated** cluster in a **Standard** project, the product of its CU size and the number of replicas must be less than or equal to 32.\n\n    - For a **Dedicated** cluster in an **Enterprise** project, the product of its CU size and the number of replicas must be less than or equal to 1,024."
+        },
+        {
+          "kind": "option",
+          "flag": "--collection-status",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection state after restoration.\n\n    Possible values: `KEEP` and `RELEASE`."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--restore-version-policy",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the DB version restore policy. Possible values: `LATEST` and `ORIGINAL`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz backup restore-collection",
+      "h1": "restore-collection",
+      "dir": "CloudManagement/CloudManagement-Backup",
+      "baseName": "Backup-restorecollection",
+      "slug": "/cli/cli/Backup-restorecollection",
+      "sidebarLabel": "restore-collection",
+      "title": "restore-collection | Cloud",
+      "order": 8,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation restores specific collections from a backup.",
+      "synopsis": "zilliz backup restore-collection\n--cluster-id <value>\n--backup-id <value>\n--dest-cluster-id <value>\n[--output <value>]\n[--query <value>]\n[--no-header]\n[--body <value>]",
+      "examples": "zilliz backup restore-collection /\n--cluster-id in01-xxxx /\n--backup-id backup-xxxx /\n--dest-cluster-id in01-yyyy",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作可从备份中恢复特定 Collection。",
+          "description": "在 Zilliz Cloud 中，备份是您数据的副本，可用于在发生数据丢失或系统故障时恢复整个集群或特定 Collection。\n\n恢复集群会创建一个新集群，并将所有已备份的 Collection 复制到其中。在不带选项的情况下运行此命令将触发一组交互式提示。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此功能仅适用于 **Dedicated** 集群。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    指示源集群 ID，其格式类似于 `inxx-xxxxx`。\n\n    如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用该集群。",
+            "--backup-id": "    指示备份 ID，其格式类似于 `backupx-xxxxx`。",
+            "--dest-cluster-id": "    指示目标集群 ID，其格式类似于 `inxx-xxxxx`。",
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--body": "    与以下 Schema 匹配的原始 JSON 字符串。具体示例请参见 [恢复 Collection 备份](/reference/restful/restore-collection-backup-v2)。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"Restore Collection\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"destClusterId\": {\n                \"type\": \"string\"\n            },\n            \"dbCollections\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"dbName\": {\n                            \"type\": \"string\"\n                        },\n                        \"destDbName\": {\n                            \"type\": \"string\"\n                        },\n                        \"collections\": {\n                            \"type\": \"array\",\n                            \"items\": {\n                                \"type\": \"object\",\n                                \"properties\": {\n                                    \"collectionName\": {\n                                        \"type\": \"string\"\n                                    },\n                                    \"destCollectionName\": {\n                                        \"type\": \"string\"\n                                    },\n                                    \"destCollectionStatus\": {\n                                        \"type\": \"string\",\n                                        \"enum\": [\n                                            \"LOADED\",\n                                            \"UNLOADED\"\n                                        ]\n                                    }\n                                }\n                            }\n                        }\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"destClusterId\"\n        ]\n    }\n    ```"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation restores specific コレクション from a backup.",
+          "title": "restore-コレクション | Cloud",
+          "sidebarLabel": "restore-コレクション",
+          "h1": "restore-コレクション",
+          "description": "In Zilliz Cloud, a backup is a copy of your data that enables you to restore the entire クラスター or specific コレクション in the event of data loss or system failure.\n\nRestoring a クラスター creates a new クラスター and copies all backed-up コレクション to it. Running this command without options will trigger a set of interactive prompts.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこの機能は **Dedicated** クラスターでのみ利用できます。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    `inxx-xxxxx` に似た、ソースクラスター ID を示します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを設定しなくても自動的に適用されます。",
+            "--backup-id": "    `backupx-xxxxx` に似た、バックアップ ID を示します。",
+            "--dest-cluster-id": "    `inxx-xxxxx` に似た、宛先クラスター ID を示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--body": "    A raw JSON string that matches the following スキーマ. For concrete examples, refer to [Restore コレクション Backup](/reference/restful/restore-collection-backup-v2).\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"Restore Collection\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"destClusterId\": {\n                \"type\": \"string\"\n            },\n            \"dbCollections\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"dbName\": {\n                            \"type\": \"string\"\n                        },\n                        \"destDbName\": {\n                            \"type\": \"string\"\n                        },\n                        \"collections\": {\n                            \"type\": \"array\",\n                            \"items\": {\n                                \"type\": \"object\",\n                                \"properties\": {\n                                    \"collectionName\": {\n                                        \"type\": \"string\"\n                                    },\n                                    \"destCollectionName\": {\n                                        \"type\": \"string\"\n                                    },\n                                    \"destCollectionStatus\": {\n                                        \"type\": \"string\",\n                                        \"enum\": [\n                                            \"LOADED\",\n                                            \"UNLOADED\"\n                                        ]\n                                    }\n                                }\n                            }\n                        }\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"destClusterId\"\n        ]\n    }\n    ```"
+          }
+        }
+      },
+      "description": "In Zilliz Cloud, a backup is a copy of your data that enables you to restore the entire cluster or specific collections in the event of data loss or system failure.\n\nRestoring a cluster creates a new cluster and copies all backed-up collections to it. Running this command without options will trigger a set of interactive prompts.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis feature is available only to **Dedicated** clusters.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the source cluster ID, which is similar to `inxx-xxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--backup-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the backup ID, which is similar to `backupx-xxxxx`."
+        },
+        {
+          "kind": "option",
+          "flag": "--dest-cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the destination cluster ID, which is similar to `inxx-xxxxx`."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    A raw JSON string that matches the following schema. For concrete examples, refer to [Restore Collection Backup](/reference/restful/restore-collection-backup-v2).\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"Restore Collection\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"destClusterId\": {\n                \"type\": \"string\"\n            },\n            \"dbCollections\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"dbName\": {\n                            \"type\": \"string\"\n                        },\n                        \"destDbName\": {\n                            \"type\": \"string\"\n                        },\n                        \"collections\": {\n                            \"type\": \"array\",\n                            \"items\": {\n                                \"type\": \"object\",\n                                \"properties\": {\n                                    \"collectionName\": {\n                                        \"type\": \"string\"\n                                    },\n                                    \"destCollectionName\": {\n                                        \"type\": \"string\"\n                                    },\n                                    \"destCollectionStatus\": {\n                                        \"type\": \"string\",\n                                        \"enum\": [\n                                            \"LOADED\",\n                                            \"UNLOADED\"\n                                        ]\n                                    }\n                                }\n                            }\n                        }\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"destClusterId\"\n        ]\n    }\n    ```"
+        }
+      ]
+    },
+    {
+      "command": "zilliz backup update-policy",
+      "h1": "update-policy",
+      "dir": "CloudManagement/CloudManagement-Backup",
+      "baseName": "Backup-updatepolicy",
+      "slug": "/cli/cli/Backup-updatepolicy",
+      "sidebarLabel": "update-policy",
+      "title": "update-policy | Cloud",
+      "order": 9,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation updates the backup policy of a cluster.",
+      "synopsis": "zilliz backup update-policy\n--cluster-id <value>\n--auto-backup\n--frequency <value>\n--start-time <value>\n--rentention-days <value>\n[--output <value>]\n[--query <value>]\n[--no-header]\n[--body <value>]",
+      "examples": "# Enable daily backup at 2am UTC with 7-day retention\nzilliz backup update-policy --cluster-id in01-xxxx \\\n--auto-backup true \\\n--frequency daily \\\n--start-time 02:00 \\\n--retention-days 7\n\n# Enable backup on Mon/Wed/Fri at 3am UTC\nzilliz backup update-policy \\\n--cluster-id in01-xxxx \\\n--auto-backup true \\\n--frequency 1,3,5 \\\n--start-time 03:00-05:00 \\\n--retention-days 14\n\n# Disable auto-backup\nzilliz backup update-policy --cluster-id in01-xxxx --auto-backup false",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会更新集群的备份策略。",
+          "description": "Zilliz Cloud 允许您为集群启用**自动备份**，帮助确保在出现意外问题时能够恢复数据。自动备份作用于**整个集群**，不支持自动备份单个 Collection。\n\n您可以运行此命令来更新自动备份策略。如果未使用任何选项运行此命令，将触发一组交互式提示。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此功能仅适用于 **Dedicated** 集群。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    指示集群 ID，其格式类似于 `inxx-xxxxx`。\n\n    如果已使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用该集群。",
+            "--auto-backup": "    指示启用还是禁用自动备份。",
+            "--frequency": "    指示自动备份任务的运行频率。当 `--auto-backup` 为 `true` 时，此选项为必需项。可选值如下：\n\n    - `daily`\n\n    - `weekdays`\n\n    - `weekends`，或\n\n    - `1-7`（1=周一，7=周日），例如 `1,3,5`。",
+            "--start-time": "    指示以 UTC 表示的开始时间（小时），例如 `02:00`。当 `--auto-backup` 为 `true` 时，此选项为必需项。",
+            "--retention-days": "    备份保留天数（1 到 30）。当 `--auto-backup` 为 `true` 时为必需项。",
+            "--output": "    指示输出格式。可选值如下：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出格式设置为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--body": "    与以下 Schema 匹配的原始 JSON 字符串。具体示例请参见[设置备份策略](/reference/restful/set-backup-policy-v2)。\n\n    ```json\n    {\n        \"type\": \"object\",\n        \"properties\": {\n            \"frequency\": {\n                \"type\": \"string\",\n                \"example\": \"1,2,5\"\n            },\n            \"startTime\": {\n                \"type\": \"string\",\n                \"example\": \"02:00-04:00\"\n            },\n            \"retentionDays\": {\n                \"type\": \"integer\",\n                \"minimum\": 1,\n                \"maximum\": 30,\n                \"example\": 7\n            },\n            \"enabled\": {\n                \"type\": \"boolean\",\n                \"example\": true\n            },\n            \"crossRegionCopies\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"regionId\": {\n                            \"type\": \"string\",\n                            \"example\": \"aws-us-west-2\"\n                        },\n                        \"retentionDays\": {\n                            \"type\": \"integer\",\n                            \"minimum\": 1,\n                            \"maximum\": 30,\n                            \"example\": 7\n                        }\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"enabled\"\n        ]\n    }\n    ```"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はクラスターのバックアップポリシーを更新します。",
+          "description": "Zilliz Cloud では、クラスターに対して **自動バックアップ** を有効にでき、予期しない問題が発生した場合のデータ復旧を支援します。自動バックアップは **クラスター全体** に適用され、個別のコレクションを自動的にバックアップすることはサポートされていません。\n\nこのコマンドを実行して自動バックアップポリシーを更新できます。オプションを指定せずにこのコマンドを実行すると、一連の対話型プロンプトが開始されます。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこの機能は **Dedicated** クラスターでのみ利用できます。\n\n</Admonition>",
+          "options": {
+            "--cluster-id": "    `inxx-xxxxx` のようなクラスター ID を示します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを設定しなくても自動的に適用されます。",
+            "--auto-backup": "    自動バックアップを有効にするか無効にするかを示します。",
+            "--frequency": "    自動バックアップジョブを実行する頻度を示します。このオプションは `--auto-backup` が `true` の場合に必須です。指定可能な値は次のとおりです。\n\n    - `daily`\n\n    - `weekdays`\n\n    - `weekends`, または\n\n    - `1-7` (1=月曜、7=日曜) 例: `1,3,5`。",
+            "--start-time": "    UTC での開始時刻を示します。たとえば `02:00` です。このオプションは `--auto-backup` が `true` の場合に必須です。",
+            "--retention-days": "    バックアップを保持する日数 (1～30) を示します。`--auto-backup` が `true` の場合に必須です。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を示します。",
+            "--body": "    次のスキーマに一致する生の JSON 文字列です。具体例については、[バックアップポリシーの設定](/reference/restful/set-backup-policy-v2) を参照してください。\n\n    ```json\n    {\n        \"type\": \"object\",\n        \"properties\": {\n            \"frequency\": {\n                \"type\": \"string\",\n                \"example\": \"1,2,5\"\n            },\n            \"startTime\": {\n                \"type\": \"string\",\n                \"example\": \"02:00-04:00\"\n            },\n            \"retentionDays\": {\n                \"type\": \"integer\",\n                \"minimum\": 1,\n                \"maximum\": 30,\n                \"example\": 7\n            },\n            \"enabled\": {\n                \"type\": \"boolean\",\n                \"example\": true\n            },\n            \"crossRegionCopies\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"regionId\": {\n                            \"type\": \"string\",\n                            \"example\": \"aws-us-west-2\"\n                        },\n                        \"retentionDays\": {\n                            \"type\": \"integer\",\n                            \"minimum\": 1,\n                            \"maximum\": 30,\n                            \"example\": 7\n                        }\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"enabled\"\n        ]\n    }\n    ```"
+          }
+        }
+      },
+      "description": "Zilliz Cloud allows you to enable **automatic backups** for your clusters, helping ensure data recovery in case of unexpected issues. Automatic backups apply to the **entire cluster**—backing up individual collections automatically is not supported.\n\nYou can run this command to update the automatic backup policy. Running this command without options will trigger a set of interactive prompts.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis feature is available only to **Dedicated** clusters.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the cluster ID, which is similar to `inxx-xxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--auto-backup",
+          "aliases": [],
+          "type": "boolean",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates whether to enable or disable auto-backup."
+        },
+        {
+          "kind": "option",
+          "flag": "--frequency",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates how frequently to run an auto-backup job. This option is required when `--auto-backup` is `true`. Possible values are:\n\n    - `daily`\n\n    - `weekdays`\n\n    - `weekends`, or\n\n    - `1-7` (1=Mon, 7=Sun) For example, `1,3,5`."
+        },
+        {
+          "kind": "option",
+          "flag": "--start-time",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the start hour in UTC, for example, `02:00`. This option is required when `--auto-backup` is `true`."
+        },
+        {
+          "kind": "option",
+          "flag": "--retention-days",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    days to retain backups (1-30) Required when `--auto-backup` is `true`."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    A raw JSON string that matches the following schema. For concrete examples, refer to [Set Backup Policy](/reference/restful/set-backup-policy-v2).\n\n    ```json\n    {\n        \"type\": \"object\",\n        \"properties\": {\n            \"frequency\": {\n                \"type\": \"string\",\n                \"example\": \"1,2,5\"\n            },\n            \"startTime\": {\n                \"type\": \"string\",\n                \"example\": \"02:00-04:00\"\n            },\n            \"retentionDays\": {\n                \"type\": \"integer\",\n                \"minimum\": 1,\n                \"maximum\": 30,\n                \"example\": 7\n            },\n            \"enabled\": {\n                \"type\": \"boolean\",\n                \"example\": true\n            },\n            \"crossRegionCopies\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"regionId\": {\n                            \"type\": \"string\",\n                            \"example\": \"aws-us-west-2\"\n                        },\n                        \"retentionDays\": {\n                            \"type\": \"integer\",\n                            \"minimum\": 1,\n                            \"maximum\": 30,\n                            \"example\": 7\n                        }\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"enabled\"\n        ]\n    }\n    ```"
+        }
+      ]
+    }
+  ]
+}

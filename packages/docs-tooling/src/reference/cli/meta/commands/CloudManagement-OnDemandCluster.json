@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "1.0",
+  "category": "CloudManagement",
+  "group": "OnDemandCluster",
+  "commands": [
+    {
+      "command": "zilliz on-demand-cluster create",
+      "h1": "create",
+      "dir": "CloudManagement/CloudManagement-OnDemandCluster",
+      "baseName": "OnDemandCluster-create",
+      "slug": "/cli/cli/OnDemandCluster-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates an on-demand cluster in Zilliz Cloud.",
+      "synopsis": "zilliz on-demand-cluster create\n--project-id <value>\n--region-id <value>\n--cu-size <value>\n--cluster-name <value>\n[--session-ttl <value>]\n[--max-query-node-cu <value>]\n[--max-query-node-replicas <value>]",
+      "examples": "# Create with minimum requirements\nzilliz on-demand-cluster create --project-id proj-xxxx --region-id aws-us-east-1 --cu-size 8 --cluster-name my-on-demand\n\n# Create with custom TTL and query node limits\nzilliz on-demand-cluster create --project-id proj-xxxx --region-id aws-us-east-1 --cu-size 16 --cluster-name my-cluster --session-ttl 30m --max-query-node-cu 4 --max-query-node-replicas 2",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于在 Zilliz Cloud 中创建按需集群。",
+          "title": "创建 | Cloud",
+          "sidebarLabel": "创建",
+          "h1": "创建",
+          "description": "在 Zilliz Cloud 中创建按需集群。按需集群在空闲时可以挂起，并在查询工作负载到来时恢复。",
+          "options": {
+            "--project-id": "    指定项目 ID。",
+            "--region-id": "    指定云区域（例如 `aws-us-east-1`）。",
+            "--cu-size": "    指定计算单元数量。最小值：`8`。",
+            "--cluster-name": "    指定集群显示名称。最多 64 个字符。允许的字符包括：字母、数字、空格、`_`、`-` 和中文字符。",
+            "--session-ttl": "    指定自动挂起 TTL。格式：`<number><s|m|h>`（例如 `30m`、`1h`、`90s`）。最小值：`60s`。默认值：`60s`。",
+            "--max-query-node-cu": "    指定最大查询节点 CU。",
+            "--max-query-node-replicas": "    指定最大查询节点副本数。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、Zilliz Cloud でオンデマンドクラスターを作成します。",
+          "description": "Zilliz Cloud でオンデマンドクラスターを作成します。オンデマンドクラスターは、アイドル時に一時停止し、クエリワークロードに応じて再開できます。",
+          "options": {
+            "--project-id": "    プロジェクト ID を指定します。",
+            "--region-id": "    クラウドリージョンを指定します（例: `aws-us-east-1`）。",
+            "--cu-size": "    コンピュートユニットの数を指定します。最小値: `8`。",
+            "--cluster-name": "    クラスターの表示名を指定します。最大 64 文字。使用可能な文字: 英字、数字、スペース、`_`、`-`、および中国語文字。",
+            "--session-ttl": "    自動一時停止 TTL を指定します。形式: `<number><s|m|h>`（例: `30m`、`1h`、`90s`）。最小値: `60s`。デフォルト: `60s`。",
+            "--max-query-node-cu": "    クエリノードの最大 CU を指定します。",
+            "--max-query-node-replicas": "    クエリノードの最大レプリカ数を指定します。"
+          }
+        }
+      },
+      "description": "Creates an on-demand cluster in Zilliz Cloud. On-demand clusters can suspend when idle and resume for query workloads.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the project ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the cloud region (e.g. `aws-us-east-1`)."
+        },
+        {
+          "kind": "option",
+          "flag": "--cu-size",
+          "aliases": [],
+          "type": "integer",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the number of compute units. Minimum: `8`."
+        },
+        {
+          "kind": "option",
+          "flag": "--cluster-name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the cluster display name. Max 64 characters. Allowed characters: letters, digits, space, `_`, `-`, and Chinese characters."
+        },
+        {
+          "kind": "option",
+          "flag": "--session-ttl",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the auto-suspend TTL. Format: `<number><s|m|h>` (e.g. `30m`, `1h`, `90s`). Minimum: `60s`. Default: `60s`."
+        },
+        {
+          "kind": "option",
+          "flag": "--max-query-node-cu",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the maximum query node CU."
+        },
+        {
+          "kind": "option",
+          "flag": "--max-query-node-replicas",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the maximum query node replicas."
+        }
+      ]
+    },
+    {
+      "command": "zilliz on-demand-cluster delete",
+      "h1": "delete",
+      "dir": "CloudManagement/CloudManagement-OnDemandCluster",
+      "baseName": "OnDemandCluster-delete",
+      "slug": "/cli/cli/OnDemandCluster-delete",
+      "sidebarLabel": "delete",
+      "title": "delete | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation deletes an on-demand cluster.",
+      "synopsis": "zilliz on-demand-cluster delete [OPTIONS]",
+      "examples": "zilliz on-demand-cluster delete --cluster-id in-xxxxxxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除按需集群。",
+          "options": {
+            "--cluster-id": "    **[必填]**\n\n    要删除的按需集群 ID。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はオンデマンドクラスターを削除します。",
+          "options": {
+            "--cluster-id": "    削除するオンデマンドクラスター ID。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    On-demand cluster ID to delete."
+        }
+      ]
+    },
+    {
+      "command": "zilliz on-demand-cluster describe",
+      "h1": "describe",
+      "dir": "CloudManagement/CloudManagement-OnDemandCluster",
+      "baseName": "OnDemandCluster-describe",
+      "slug": "/cli/cli/OnDemandCluster-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets details of an on-demand cluster.",
+      "synopsis": "zilliz on-demand-cluster describe\n--cluster-id <value>",
+      "examples": "zilliz -o json on-demand-cluster describe --cluster-id in-xxxxxxxxxxxx\n\n# Example output\n# {\n#   \"autoSuspend\": 60,\n#   \"clusterId\": \"in-xxxxxxxxxxxx\",\n#   \"clusterName\": \"c8_60\",\n#   \"status\": \"RUNNING\",\n#   \"cuSize\": 8,\n#   \"projectId\": \"proj-xxxx\",\n#   \"regionId\": \"aws-us-west-2\"\n# }",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作获取按需集群的详细信息。",
+          "description": "获取单个按需集群的详细信息，包括状态、项目、区域和 CU 规格信息。",
+          "options": {
+            "--cluster-id": "    按需集群 ID。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はオンデマンドクラスターの詳細を取得します。",
+          "description": "ステータス、プロジェクト、リージョン、CU サイズ情報を含む、単一のオンデマンドクラスターの詳細を取得します。",
+          "options": {
+            "--cluster-id": "    オンデマンドクラスター ID。"
+          }
+        }
+      },
+      "description": "Gets details for a single on-demand cluster, including status, project, region, and CU size information.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    On-demand cluster ID."
+        }
+      ]
+    },
+    {
+      "command": "zilliz on-demand-cluster list",
+      "h1": "list",
+      "dir": "CloudManagement/CloudManagement-OnDemandCluster",
+      "baseName": "OnDemandCluster-list",
+      "slug": "/cli/cli/OnDemandCluster-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists on-demand clusters in a project/region.",
+      "synopsis": "zilliz on-demand-cluster list\n--project-id <value>\n--region-id <value>",
+      "examples": "zilliz -o json on-demand-cluster list --project-id proj-xxxx --region-id aws-us-west-2\n\n# Example output\n# {\n#   \"count\": 2,\n#   \"onDemandClusters\": [\n#     {\n#       \"clusterId\": \"in07-xxxxxxxxxxxxxxx\",\n#       \"clusterName\": \"c8_60\",\n#       \"status\": \"RUNNING\",\n#       \"cuSize\": 8,\n#       \"projectId\": \"proj-xxxx\",\n#       \"regionId\": \"aws-us-west-2\"\n#     },\n#     {\n#       \"clusterId\": \"in07-yyyyyyyyyyyyyyy\",\n#       \"clusterName\": \"e2e\",\n#       \"status\": \"SUSPENDED\",\n#       \"cuSize\": 8,\n#       \"projectId\": \"proj-xxxx\",\n#       \"regionId\": \"aws-us-west-2\"\n#     }\n#   ]\n# }\n\n# A cluster can also temporarily report SUSPENDING while it is being suspended.",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出项目中的按需集群/region.",
+          "description": "列出项目和区域中的按需集群，包括集群状态和 CU 大小。",
+          "options": {
+            "--project-id": "    **[必填]**\n\n    项目 ID。",
+            "--region-id": "    **[必填]**\n\n    云区域（例如 aws-us-west-2）。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation lists on-demand クラスター in a project/region.",
+          "description": "プロジェクトおよびリージョン内のオンデマンドクラスターを、クラスターのステータスと CU サイズを含めて一覧表示します。",
+          "options": {
+            "--project-id": "    プロジェクト ID。",
+            "--region-id": "    クラウドリージョン（例: aws-us-west-2）。"
+          }
+        }
+      },
+      "description": "Lists on-demand clusters in a project and region, including the cluster status and CU size.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Project ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Cloud region (e.g. aws-us-west-2)."
+        }
+      ]
+    }
+  ]
+}

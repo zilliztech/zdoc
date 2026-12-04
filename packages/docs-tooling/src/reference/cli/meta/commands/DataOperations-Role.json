@@ -1,0 +1,634 @@
+{
+  "schemaVersion": "1.0",
+  "category": "DataOperations",
+  "group": "Role",
+  "commands": [
+    {
+      "command": "zilliz role create",
+      "h1": "create",
+      "dir": "DataOperations/DataOperations-Role",
+      "baseName": "Role-create",
+      "slug": "/cli/cli/Role-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a new role.",
+      "synopsis": "zilliz role create\n--role <value>\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]\n[--database <value>]",
+      "examples": "zilliz role create --role my_role",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会创建一个新角色。",
+          "description": "Zilliz Cloud 提供集群角色，供您在集群级别实现访问控制。详情请参阅 [访问控制概览](/docs/access-control-overview)。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令仅适用于 Dedicated 集群。您可以运行 `zilliz context set` 在集群之间切换。\n\n</Admonition>",
+          "options": {
+            "--role": "    指示角色名称。\n\n    该值应为一个长度不超过 **255** 个字符的字符串，且**以下划线（_）或字母开头**。",
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--database": "    指示 Database 名称。该值默认为 `default`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は新しいロールを作成します。",
+          "description": "Zilliz Cloud は、クラスター レベルでアクセス制御を実装するためのクラスター ロールを提供します。詳細については、[アクセス制御の説明](/docs/access-control-overview) を参照してください。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこのコマンドは Dedicated クラスターでのみ使用できます。`zilliz context set` を実行してクラスターを切り替えることができます。\n\n</Admonition>",
+          "options": {
+            "--role": "    ロール名を示します。\n\n    値は **255** 文字以内の文字列で、**アンダースコア (_) または英字で始まる**必要があります。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--database": "    データベース名を示します。デフォルト値は `default` です。"
+          }
+        }
+      },
+      "description": "Zilliz Cloud offers cluster roles for you to implement access control at the cluster level. For details, read [Access Control Explained](/docs/access-control-overview).\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated clusters only. You can run `zilliz context set` to switch among clusters.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--role",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the role name.\n\n    The value should be a string of no more than **255** characters, starting **with an underscore (_) or a letter**."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a database name. The value defaults to `default`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz role describe",
+      "h1": "describe",
+      "dir": "DataOperations/DataOperations-Role",
+      "baseName": "Role-describe",
+      "slug": "/cli/cli/Role-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets details and privileges of a role.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated clusters only. You can run `zilliz context set` to switch among clusters.\n\n</Admonition>",
+      "synopsis": "zilliz role describe\n--role <value>\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]\n[--database <value>]",
+      "examples": "zilliz role describe --role my_role",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会获取角色的详情和权限。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令仅适用于 Dedicated 集群。您可以运行 `zilliz context set` 在集群之间切换。\n\n</Admonition>",
+          "options": {
+            "--role": "    指示角色名称。",
+            "--output": "    指示输出格式。可选值为：\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--database": "    指示 Database 名称。该值默认为 `default`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、ロールの詳細と権限を取得します。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこのコマンドは Dedicated クラスターでのみ使用できます。`zilliz context set` を実行してクラスター間を切り替えることができます。\n\n</Admonition>",
+          "options": {
+            "--role": "    ロール名を示します。",
+            "--output": "    出力形式を示します。使用可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--database": "    データベース名を示します。デフォルト値は `default` です。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--role",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the role name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a database name. The value defaults to `default`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz role drop",
+      "h1": "drop",
+      "dir": "DataOperations/DataOperations-Role",
+      "baseName": "Role-drop",
+      "slug": "/cli/cli/Role-drop",
+      "sidebarLabel": "drop",
+      "title": "drop | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation drops a role.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated clusters only. You can run `zilliz context set` to switch among clusters.\n\n</Admonition>",
+      "synopsis": "zilliz role drop\n--role <value>\n[--output <json | table | text | yaml | csv]\n[--no-header]\n[--query <value>]\n[--database <value>]\n[--yes]",
+      "examples": "zilliz role drop --role my_role",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除角色。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令仅适用于 Dedicated 集群。您可以运行 `zilliz context set` 在集群之间切换。\n\n</Admonition>",
+          "options": {
+            "--role": "    指示要删除的角色名称。",
+            "--output": "    指示输出格式。可选值为：\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--yes": "    指示是否跳过确认提示。",
+            "--database": "    指示 Database 名称。该值默认为 `default`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はロールを削除します。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこのコマンドは Dedicated クラスターでのみ使用できます。`zilliz context set` を実行してクラスター間を切り替えることができます。\n\n</Admonition>",
+          "options": {
+            "--role": "    削除するロール名を示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を示します。",
+            "--yes": "    確認プロンプトをスキップするかどうかを示します。",
+            "--database": "    データベース名を示します。デフォルト値は `default` です。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--role",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the role name to drop."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to skip the confirmation prompt."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a database name. The value defaults to `default`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz role grant-privilege",
+      "h1": "grant-privilege",
+      "dir": "DataOperations/DataOperations-Role",
+      "baseName": "Role-grantprivilege",
+      "slug": "/cli/cli/Role-grantprivilege",
+      "sidebarLabel": "grant-privilege",
+      "title": "grant-privilege | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation grants a privilege to a role.",
+      "synopsis": "zilliz role grant-privilege\n--role <value>\n--object-type <Global | Collection | Database>\n--object-name <value>\n--privilege <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "# Grant search on a specific collection\nzilliz role grant-privilege --role my_role --object-type Collection --object-name my_col --privilege Search\n\n# Grant all privileges on all collections\nzilliz role grant-privilege --role my_role --object-type Collection --object-name '*' --privilege '*'",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作为角色授予权限。",
+          "description": "**权限**是指对特定 Zilliz Cloud 资源（如集群、Database 和 Collection）执行特定操作的许可。权限会分配给角色，再将角色授予用户，从而定义用户可以对资源执行的操作。权限的一个示例是向名为 `collection_01` 的 Collection 插入数据的许可。\n\n**权限组**是多个单项权限的组合。您可以创建由常用权限组成的权限组，以简化角色授予过程。为便于使用，Zilliz Cloud 在 Collection、Database 和集群级别提供了 9 个内置权限组。\n\n可用权限列在 [权限与权限组](/docs/cluster-privileges) 中。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令仅适用于 Dedicated 集群。您可以运行 `zilliz context set` 在不同集群之间切换。\n\n</Admonition>",
+          "options": {
+            "--role": "    指示角色名称。",
+            "--object-type": "    指示对象类型。可选值包括：\n\n    - `Global`，\n\n    - `Collection`，\n\n    - `Database`。",
+            "--object-name": "    指示对象名称。您可以使用 `'*'` 来包含指定类型的所有对象。",
+            "--privilege": "    指示权限名称。您可以使用 `'*'` 来包含所有权限。可用权限列在 [权限与权限组](/docs/cluster-privileges) 中。",
+            "--database": "    指示 Database 名称。",
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はロールに権限を付与します。",
+          "description": "A **privilege** refers to the permission of specific operations on certain Zilliz Cloud resources such as クラスター, データベース, and コレクション. Privileges are assigned to roles, which are then granted to users, defining the operations users can perform on the resources. An example of a privilege could be the permission to insert data into a コレクション named `collection_01`.\n\nA **privilege group** is a combination of individual privileges. You can create a privilege group of commonly used privileges to simplify the role-granting process. For ease of use, Zilliz Cloud provides 9 built-in privilege groups at the コレクション, データベース, and クラスター levels.\n\n利用可能な権限は [Privileges and Privilege Groups](/docs/cluster-privileges) に記載されています。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated クラスター only. You can run `zilliz context set` to switch among クラスター.\n\n</Admonition>",
+          "options": {
+            "--role": "    ロール名を指定します。",
+            "--object-type": "    オブジェクトタイプを指定します。指定可能な値:\n\n    - `Global`,\n\n    - `Collection`,\n\n    - `Database`.",
+            "--object-name": "    オブジェクト名を指定します。`'*'` を使用して、指定したタイプのすべてのオブジェクトを含めることができます。",
+            "--privilege": "    権限名を指定します。`'*'` を使用してすべての権限を含めることができます。利用可能な権限は [Privileges and Privilege Groups](/docs/cluster-privileges) に記載されています。",
+            "--database": "    Indicates the データベース name.",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。"
+          }
+        }
+      },
+      "description": "A **privilege** refers to the permission of specific operations on certain Zilliz Cloud resources such as clusters, databases, and collections. Privileges are assigned to roles, which are then granted to users, defining the operations users can perform on the resources. An example of a privilege could be the permission to insert data into a collection named `collection_01`.\n\nA **privilege group** is a combination of individual privileges. You can create a privilege group of commonly used privileges to simplify the role-granting process. For ease of use, Zilliz Cloud provides 9 built-in privilege groups at the collection, database, and cluster levels.\n\nPossible privileges are listed on [Privileges and Privilege Groups](/docs/cluster-privileges).\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated clusters only. You can run `zilliz context set` to switch among clusters.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--role",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the role name."
+        },
+        {
+          "kind": "option",
+          "flag": "--object-type",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the object type. Possible values:\n\n    - `Global`,\n\n    - `Collection`,\n\n    - `Database`."
+        },
+        {
+          "kind": "option",
+          "flag": "--object-name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the object name. You can use a `'*'` to include all objects of the specified type."
+        },
+        {
+          "kind": "option",
+          "flag": "--privilege",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the privilege name. You can use `'*'` to include all privileges. Possible privileges are listed on [Privileges and Privilege Groups](/docs/cluster-privileges)."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz role list",
+      "h1": "list",
+      "dir": "DataOperations/DataOperations-Role",
+      "baseName": "Role-list",
+      "slug": "/cli/cli/Role-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists all roles.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated clusters only. You can run `zilliz context set` to switch among clusters.\n\n</Admonition>",
+      "synopsis": "zilliz role list\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz role list",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出所有角色。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令仅适用于 Dedicated 集群。您可以运行 `zilliz context set` 在集群之间切换。\n\n</Admonition>",
+          "title": "列出 | Cloud",
+          "options": {
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。",
+            "--database": "    指示 Database 名称。该值默认为 `default`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はすべてのロールを一覧表示します。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこのコマンドは Dedicated クラスターでのみ使用できます。`zilliz context set` を実行してクラスターを切り替えることができます。\n\n</Admonition>",
+          "options": {
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--database": "    データベース名を示します。デフォルト値は `default` です。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a database name. The value defaults to `default`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz role revoke-privilege",
+      "h1": "revoke-privilege",
+      "dir": "DataOperations/DataOperations-Role",
+      "baseName": "Role-revokeprivilege",
+      "slug": "/cli/cli/Role-revokeprivilege",
+      "sidebarLabel": "revoke-privilege",
+      "title": "revoke-privilege | Cloud",
+      "order": 6,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation revokes a privilege from a role.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nThis command is available for Dedicated clusters only.\n\n</Admonition>",
+      "synopsis": "zilliz role revoke-privilege\n--role <value>\n--object-type <Global | Collection | Database>\n--object-name <value>\n--privilege <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz role revoke-privilege --role my_role --object-type Collection --object-name my_col --privilege Search",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会撤销角色的权限。\n\n<Admonition type=\"info\" title=\"Notes\">\n\n此命令仅适用于 Dedicated 集群。\n\n</Admonition>",
+          "options": {
+            "--role": "    指示角色名称。",
+            "--object-type": "    指示对象类型。可选值：\n\n    - `Global`，\n\n    - `Collection`，\n\n    - `Database`。",
+            "--object-name": "    指示对象名称（或使用 &ast; 表示全部）。",
+            "--privilege": "    指示权限名称。",
+            "--database": "    指示 Database 名称。",
+            "--output": "    指示输出格式。可选值：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略标题行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、ロールから権限を取り消します。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nこのコマンドは Dedicated クラスターでのみ使用できます。\n\n</Admonition>",
+          "options": {
+            "--role": "    ロール名を示します。",
+            "--object-type": "    オブジェクトタイプを示します。指定可能な値:\n\n    - `Global`,\n\n    - `Collection`,\n\n    - `Database`.",
+            "--object-name": "    オブジェクト名（またはすべてを表す *）を示します。",
+            "--privilege": "    権限名を示します。",
+            "--database": "    データベース名を示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--role",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the role name."
+        },
+        {
+          "kind": "option",
+          "flag": "--object-type",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the object type. Possible values:\n\n    - `Global`,\n\n    - `Collection`,\n\n    - `Database`."
+        },
+        {
+          "kind": "option",
+          "flag": "--object-name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the object name (or &ast; for all)."
+        },
+        {
+          "kind": "option",
+          "flag": "--privilege",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the privilege name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    }
+  ]
+}
