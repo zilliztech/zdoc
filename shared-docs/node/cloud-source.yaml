@@ -1,0 +1,49 @@
+schema_version: 1
+# OpenAPI fragments that document the same Cloud capability as the watched code. They are
+# read from this repository (never the network), and a proposal may cite an operation or
+# schema declared in them.
+rest_openapi_refs:
+  - packages/docs-tooling/src/reference/rest/meta/openapi/11-import-operations-v2.json
+  - packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json
+watchers:
+  # Volume management exists only on Zilliz Cloud; the node SDK implements it in
+  # `VolumeManager` while the wire types live under `milvus/types`.
+  - name: bulkwriter-volume
+    repository: milvus-io/milvus-sdk-node
+    track: main
+    source_globs:
+      - milvus/bulkwriter/VolumeManager.ts
+      - milvus/types/Volume.ts
+    cloud_pages:
+      - Volume/VolumeManager.md
+  # The bulk-writer surface (import from remote storage/volume, formatters, flush events) and
+  # the HTTP import job API that backs `bulkImport`.
+  - name: data-import
+    repository: milvus-io/milvus-sdk-node
+    track: main
+    source_globs:
+      - milvus/bulkwriter/BulkWriter.ts
+      - milvus/bulkwriter/ColumnBuffer.ts
+      - milvus/bulkwriter/JsonFormatter.ts
+      - milvus/bulkwriter/ParquetFormatter.ts
+      - milvus/bulkwriter/Types.ts
+      - milvus/bulkwriter/LocalStorage.ts
+      - milvus/bulkwriter/index.ts
+      - milvus/http/Import.ts
+    cloud_pages:
+      - DataImport/BulkWriterOptions.md
+      - DataImport/FlushEvent.md
+      - DataImport/Formatter.md
+      - DataImport/HttpImportCreateReq.md
+      - DataImport/HttpImportCreateResponse.md
+      - DataImport/HttpImportListResponse.md
+      - DataImport/HttpImportProgressReq.md
+      - DataImport/HttpImportProgressResponse.md
+  # Client telemetry is a Cloud-only client option.
+  - name: client-telemetry
+    repository: milvus-io/milvus-sdk-node
+    track: main
+    source_globs:
+      - milvus/telemetry/**
+    cloud_pages:
+      - Client/getTelemetry.md
