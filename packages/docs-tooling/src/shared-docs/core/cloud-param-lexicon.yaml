@@ -1,0 +1,323 @@
+# Cloud-only parameter lexicon (design 12 / CA-WP9).
+#
+# THIS FILE IS THE SINGLE SOURCE OF TRUTH. Semantic classes, aliases, negative contexts and
+# their samples, evidence globs and notes are data: adding a class or a guard is an edit here,
+# never a code change. `cloud-param-lexicon.ts` only loads, validates, normalizes, matches and
+# scores this file, and it contains no entries of its own.
+#
+# The lexicon is shared by every SDK group. A group references `semantic:<key>` from its
+# `shared-docs/<group>/cloud-source.yaml`; it never copies the entries and never forks them.
+# When a class is genuinely missing, add it here (with `notes` naming the source SDK and the
+# trigger sample) and let the heuristic proposer's findings justify it:
+#
+#   - T1 discoveries are written to `cloud-param-lexicon-proposals.json` in the run artifact;
+#   - nothing ever edits this file automatically — a human reviews the proposal, edits the YAML,
+#     and lands it through a reviewed PR after the lexicon tests and the negative-sample
+#     regressions pass.
+#
+# Fail-closed loading rules (enforced by `cloud-param-lexicon.ts`): unknown fields, duplicate
+# keys, invalid regexes, and an alias that collides with another class's key are all errors.
+# Every `negative_contexts[].negative_samples` entry must match its own `pattern`, so a stale
+# guard cannot silently stop guarding.
+schema_version: 1
+
+# Tokens that only qualify a semantic key. They are stripped before matching, so a bare `id`
+# maps to nothing and `projectId` is the `project` class rather than a class of its own.
+modifiers:
+  - id
+  - name
+  - get
+  - set
+  - is
+
+# Generic parameter vocabulary every API in an SDK shares. An identifier containing one of
+# these tokens is never proposed as a new semantic class: `timeout`, `pageSize` or
+# `collectionName` says nothing about Zilliz Cloud, and without this list T1 would flood the
+# proposal queue with every field of every cloud module (the audit found ~200 in one group).
+# This is data for a human to extend, not a heuristic: add a token here when review keeps
+# rejecting proposals made of it.
+stopwords:
+  - timeout
+  - retries
+  - retry
+  - fetch
+  - impl
+  - signal
+  - page
+  - size
+  - limit
+  - offset
+  - path
+  - type
+  - value
+  - values
+  - data
+  - options
+  - option
+  - config
+  - params
+  - param
+  - progress
+  - state
+  - count
+  - rows
+  - row
+  - index
+  - key
+  - keys
+  - code
+  - message
+  - error
+  - result
+  - response
+  - request
+  - body
+  - current
+  - total
+  - max
+  - min
+  # Core Milvus data-model vocabulary: a collection, a partition, a field or a segment exists
+  # in the open-source server too, so naming one says nothing about Zilliz Cloud.
+  - collection
+  - collections
+  - partition
+  - partitions
+  - database
+  - db
+  - field
+  - fields
+  - segment
+  - segments
+  - auto
+  - nlist
+  # Generic I/O and storage vocabulary.
+  - dir
+  - file
+  - files
+  - filename
+  - buffer
+  - flush
+  - format
+  - extension
+
+# Signals shared by every class. A class adds its own `evidence` globs on top of these.
+discovery:
+  # A trailing member of this list makes an identifier look like a cloud-family id
+  # (`clusterId`, `volume_id`). It contributes a signal, never a class: only the lexicon and
+  # the page's declared anchors decide what a hit *means*.
+  cloud_family_suffixes:
+    - id
+  # Modules that exist only to talk to the Zilliz Cloud control plane. A hunk or identifier in
+  # one of these is strong evidence, because the open-source Milvus server has no such module.
+  cloud_module_globs:
+    - milvus/bulkwriter/**
+    - milvus/telemetry/**
+    - milvus/http/Import.ts
+    - milvus/MilvusClient.ts
+  # Docstring vocabulary that names a cloud control-plane concept.
+  docstring_terms:
+    - cluster
+    - cloud
+    - project
+    - instance
+  # Generated protocol bindings and tests repeat cloud vocabulary without being the capability
+  # itself; a hit there is penalized rather than trusted.
+  generated_path_globs:
+    - milvus/proto-json/**
+    - '**/*.pb.ts'
+  test_path_globs:
+    - '**/*.test.ts'
+    - '**/*.spec.ts'
+    - '**/__tests__/**'
+    - '**/test/**'
+  # Minimum score for T1 to report an identifier as a discovery candidate.
+  threshold: 3
+
+# Starting classes (design 12, CA-WP9). `key` is a token sequence: underscore-joined in YAML,
+# matched against the normalized token sequence of an identifier. `match` lists extra token
+# sequences that are the same concept in another shape (for example `import_jobs` for
+# `import_job`, so `listImportJobs` hits).
+classes:
+  - key: cluster
+    match: []
+    cloud_only: true
+    evidence:
+      - milvus/MilvusClient.ts
+      - milvus/grpc/Data.ts
+      - milvus/const/defaults.ts
+    negative_contexts:
+      # An open-source Milvus deployment is also called "a Milvus cluster"; the cloud-only
+      # parameter is the routing `cluster_id` injected into DQL requests, not the deployment.
+      - pattern: '\bMilvus cluster\b'
+        negative_samples:
+          - 'Connect to your Milvus cluster with a single endpoint.'
+        note: OSS deployment prose, not the Cloud routing parameter
+    notes: >-
+      Source SDK: node. Trigger sample: `milvus/MilvusClient.ts:92`
+      `session(clusterId: string)` — "pinned to a target cluster" and injecting `cluster_id`;
+      `milvus/const/defaults.ts:15` `CLUSTER_ID = 'cluster_id'`. Also present as `clusterId`,
+      `cluster_id`, `CLUSTER_ID` and (page prose) `clusterid`.
+
+  - key: instance
+    match: []
+    cloud_only: true
+    evidence:
+      - milvus/types/Instance.ts
+    negative_contexts:
+      # "a new instance of MilvusClient" is JavaScript object construction, not a Cloud instance.
+      - pattern: '\b(?:new\s+)?instance\s+of\b'
+        negative_samples:
+          - 'Creates a new instance of MilvusClient.'
+        note: object construction, not a Zilliz Cloud instance
+      - pattern: '\binstanceof\b'
+        negative_samples:
+          - 'if (value instanceof MilvusClient)'
+        note: the JavaScript operator
+      # "A MilvusClient instance represents a client" — the object, not a Cloud instance.
+      - pattern: '(?:^|\s)(?:\*\*|__|`)?[A-Z][A-Za-z0-9_]*(?:\*\*|__|`)? instance\b'
+        negative_samples:
+          - 'A MilvusClient instance represents a Node.js client that connects to a specific Zilliz Cloud cluster.'
+          - 'This operation closes a `MilvusClientSession` instance and prevents further session requests.'
+          - 'Constructs a **VolumeManager** instance from a **VolumeManagerConfig** object.'
+        note: an object of a class, not a Zilliz Cloud instance
+    notes: >-
+      Source SDK: Java/Python (a Cloud instance is the cluster a client is bound to). The node
+      SDK at pin 075cc300 has no instance parameter and uses the word only in "a new instance
+      of MilvusClient", which is why both negative guards exist.
+
+  - key: project
+    match: []
+    cloud_only: true
+    evidence:
+      - milvus/types/Volume.ts
+      - milvus/types/Http.ts
+    negative_contexts: []
+    notes: >-
+      Source SDK: node. Trigger sample: `milvus/types/Volume.ts:13` `projectId: string`
+      (VolumeCreateReq/VolumeListReq) and `milvus/types/Http.ts:758` `projectId?: string`.
+      `projectId` normalizes to project + id, so the class hits without a separate alias. A
+      bare `projection` is a single token and cannot hit; that is asserted in the lexicon tests.
+
+  - key: integration
+    match:
+      - external_source
+    cloud_only: true
+    evidence:
+      - milvus/types/Volume.ts
+      - milvus/grpc/Collection.ts
+    negative_contexts: []
+    notes: >-
+      Source SDK: node. Trigger sample: `milvus/types/Volume.ts:18` `storageIntegrationId?:
+      string` — a Cloud storage integration used by an EXTERNAL volume. The `external_source`
+      alias covers an external collection's source, which is the same Cloud-only capability in
+      `milvus/grpc/Collection.ts:323`.
+
+  - key: session
+    match:
+      - sessions
+    cloud_only: true
+    evidence:
+      - milvus/MilvusClient.ts
+    negative_contexts:
+      # `ConsistencyLevel.Session` is an open-source consistency level, not a Cloud session.
+      - pattern: '\bSession\s*=\s*\d'
+        negative_samples:
+          - 'Session = 1, // default in PyMilvus'
+        note: consistency-level enum member (milvus/const/milvus.ts), not a Cloud session
+      - pattern: '\bsession_ts\b'
+        negative_samples:
+          - 'session_ts: number;'
+        note: open-source search timestamp (milvus/types/Search.ts), not a Cloud session
+      - pattern: '\b[Ss]ession_?[Ii]d\b'
+        negative_samples:
+          - 'sessionId: string;'
+        note: a transport/connection identifier, not the Cloud DQL session
+    notes: >-
+      Source SDK: node. Positive forms: the `session(` method at `milvus/MilvusClient.ts:92`,
+      the `MilvusClientSession` class it returns (line 263), the "pinned to a target cluster"
+      docstring, and the injected `cluster_id` (line 283). Negatives: the consistency-level
+      `Session = 1` in `milvus/const/milvus.ts:17` and `session_ts` in
+      `milvus/types/Search.ts:249` must never trigger the session page.
+
+  - key: volume
+    match:
+      - volumes
+    cloud_only: true
+    evidence:
+      - milvus/bulkwriter/VolumeManager.ts
+      - milvus/types/Volume.ts
+    negative_contexts: []
+    notes: >-
+      Source SDK: node. Trigger sample: `milvus/bulkwriter/VolumeManager.ts:11` `VolumeManager`
+      and the `/v2/volumes` control-plane endpoints; the wire types live in
+      `milvus/types/Volume.ts` (`VolumeCreateReq.volumeName`, `VolumeType.EXTERNAL`). The
+      `volumes` alias covers prose plural ("manages volumes").
+
+  - key: region
+    match: []
+    cloud_only: true
+    evidence:
+      - milvus/types/Volume.ts
+      - milvus/types/Http.ts
+    negative_contexts: []
+    notes: >-
+      Source SDK: node. Trigger sample: `milvus/types/Volume.ts:14` `regionId: string` and
+      `milvus/types/Http.ts:759` `regionId?: string` — the Cloud region a volume or import job
+      is created in.
+
+  - key: organization
+    match:
+      - org
+      - orgs
+    cloud_only: true
+    evidence:
+      - milvus/types/Organization.ts
+    negative_contexts: []
+    notes: >-
+      Source SDK: none yet. Trigger sample: the Zilliz Cloud console `orgId` parameter; `org`
+      is the same concept in its abbreviated form. No node SDK page declares this anchor, so the
+      class is carried for SDKs that expose an organization parameter.
+
+  - key: import_job
+    match:
+      - import_jobs
+      - bulk_import
+    cloud_only: true
+    evidence:
+      - milvus/http/Import.ts
+      - milvus/types/Http.ts
+      - milvus/bulkwriter/BulkWriter.ts
+    negative_contexts:
+      # A module import (`import x from 'y'`) is not an import job; the key already needs the
+      # `job` token, and this guard documents the intent for the alias-free prose path.
+      - pattern: '^\s*(?:import|export)\b'
+        negative_samples:
+          - "import { HttpBaseClient } from '../HttpClient';"
+        note: an ES module import statement, not a Cloud import job
+    notes: >-
+      Source SDK: node. Trigger sample: `milvus/http/Import.ts:20` `listImportJobs`,
+      `createImportJobs`, `getImportJobProgress` over `/vectordb/jobs/import`, with the wire
+      types in `milvus/types/Http.ts` (`HttpImportCreateReq`, `HttpImportJobReq.jobId`). The
+      `import_jobs` alias makes `listImportJobs` hit even though its last token is plural, and
+      `bulk_import` covers the `BulkWriter` import path.
+
+  - key: telemetry
+    match: []
+    cloud_only: true
+    evidence:
+      - milvus/telemetry/**
+    negative_contexts: []
+    notes: >-
+      Source SDK: node. Trigger sample: `milvus/telemetry/ClientTelemetry.ts` — client telemetry
+      is a Zilliz Cloud-only client option, enabled through `getTelemetry()`.
+
+  - key: cu
+    match:
+      - cu_size
+    cloud_only: true
+    evidence:
+      - milvus/types/Cu.ts
+    negative_contexts: []
+    notes: >-
+      Source SDK: none yet. Trigger sample: the Zilliz Cloud capacity-unit parameter
+      (`cuSize`); carried for SDKs that expose it. No node SDK page declares this anchor.
