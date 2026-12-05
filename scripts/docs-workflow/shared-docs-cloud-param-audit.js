@@ -414,13 +414,27 @@ async function runAudit(options) {
     }
 
     // Read-only proof: if any input changed while the audit ran, that is a bug worth failing.
-    const after = {
+    // Read-only proof: the audit may read content/ (it is a page body) but must never write
+    // it, and T1 must never "fix" the lexicon. Anything that changed is a bug worth failing.
+    const contentHash = () => {
+        const directory = path.join(groupDir, 'content')
+        let names = []
+        try { names = fs.readdirSync(directory).filter(name => name.endsWith('.md')).sort() }
+        catch (error) { if (error.code !== 'ENOENT') throw error }
+        return sha256(names.map(name => `${name}\u0000${sha256(fs.readFileSync(path.join(directory, name)))}`).join('\n'))
+    }
+    const inputs = () => ({
         config: sha256(readText(path.join(groupDir, 'cloud-source.yaml'))),
         lock: sha256(readText(path.join(groupDir, 'cloud-source.lock.yaml'))),
         manual: sha256(readText(path.join(groupDir, 'manual.yaml'))),
         lexicon: sha256(readText(path.join(REPOSITORY_ROOT, LEXICON_FILE))),
+        content: contentHash(),
+    })
+    const before = {
+        config: sha256(configText), lock: sha256(lockText), manual: sha256(manualText),
+        lexicon: sha256(lexiconText), content: contentHash(),
     }
-    const before = { config: sha256(configText), lock: sha256(lockText), manual: sha256(manualText), lexicon: sha256(lexiconText) }
+    const after = inputs()
     for (const key of Object.keys(before)) {
         if (before[key] !== after[key]) fail(`the audit modified ${key} while running; it must be read-only`)
     }
