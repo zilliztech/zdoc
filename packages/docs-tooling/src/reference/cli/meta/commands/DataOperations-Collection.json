@@ -178,7 +178,7 @@
           "aliases": [],
           "type": "integer",
           "required": false,
-          "requiredUnless": null,
+          "requiredUnless": "--body",
           "description": "    Specifies the vector dimension. Required unless `--body` is provided."
         },
         {

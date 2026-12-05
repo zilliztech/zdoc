@@ -1,4 +1,50 @@
 {
   "schemaVersion": "1.0",
-  "entries": []
+  "entries": [
+    {
+      "id": "acl-role-get-hidden-alias",
+      "command": "zilliz acl role get",
+      "decision": "rejected",
+      "reason": "Hidden alias for `zilliz acl role describe`; the public reference documents the canonical verb only.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: help \"Alias for describe.\""
+    },
+    {
+      "id": "info-hidden-alias",
+      "command": "zilliz info",
+      "decision": "rejected",
+      "reason": "Hidden duplicate of `zilliz whoami` / `zilliz auth status`; authentication status is documented through those commands.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: help \"Show current authentication status.\", hidden"
+    },
+    {
+      "id": "milvus-standalone-update-hidden-alias",
+      "command": "zilliz milvus standalone update",
+      "decision": "rejected",
+      "reason": "Hidden alias for `zilliz milvus standalone upgrade`; the public reference documents the canonical verb only.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: help \"Alias for upgrade.\""
+    },
+    {
+      "id": "update-hidden-alias",
+      "command": "zilliz update",
+      "decision": "rejected",
+      "reason": "Hidden alias for `zilliz upgrade`; the public reference documents the canonical verb only.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: help \"Alias for upgrade.\""
+    },
+    {
+      "id": "billing-bind-card-removed",
+      "command": "zilliz billing bind-card",
+      "decision": "rejected",
+      "reason": "Removed upstream in 2.0.x; the page is retired with the v2.0 content batch instead of being carried as dead surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream gap report 2.0.5 @ 47bf1fe181: documented command gone upstream"
+    }
+  ]
 }

@@ -486,7 +486,7 @@
           "aliases": [],
           "type": "array",
           "required": true,
-          "requiredUnless": null,
+          "requiredUnless": "--body",
           "description": "    Indicates the entities as JSON array or `file://path.json`. Required unless `--body` is provided.\n\n    The JSON array should match the following schema:\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"insert data\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"object\",\n            \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n        }\n    }\n    ```"
         },
         {
@@ -955,7 +955,7 @@
           "aliases": [],
           "type": "array",
           "required": true,
-          "requiredUnless": null,
+          "requiredUnless": "--body",
           "description": "    Indicates the entities as JSON array or file://path.json. Required unless `--body` is provided.\n\n    The JSON array should match the following schema:\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"insert data\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"object\",\n            \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n        }\n    }\n    ```"
         },
         {
