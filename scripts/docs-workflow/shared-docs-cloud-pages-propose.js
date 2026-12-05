@@ -109,8 +109,11 @@ const { createFlagsValidator } =
 const {
     parseCloudSourceConfig,
     parseCloudSourceLock,
+    validateCloudSourceAnchorKeys,
     validateCloudSourceLockShape,
 } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-source.ts'))
+const { loadCloudParamLexicon } =
+    loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-param-lexicon.ts'))
 const { extractCloudSourceDiff, CloudSourceDiffError } =
     loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'adapters', 'cloud-source-diff.ts'))
 const { validateCloudProposalItem, renderCloudProposalsMarkdown } =
@@ -1093,6 +1096,19 @@ async function proposeCloudPages({
     if ('errors' in parsedConfig) fail(errorsToMessage(parsedConfig.errors))
     const config = parsedConfig.config
 
+    // The cloud-parameter lexicon is repository-owned data, shared by every group (CA-WP9).
+    // Reading it here, rather than inside the adapter, keeps the adapter pure and lets the
+    // audit tool use the same file. An anchor that names no class in it can never match, so
+    // it is refused before the extraction and long before any paid model turn.
+    const lexiconFile = path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-param-lexicon.yaml')
+    const parsedLexicon = loadCloudParamLexicon(readText(lexiconFile, { optional: true }),
+        { file: 'packages/docs-tooling/src/shared-docs/core/cloud-param-lexicon.yaml' })
+    if ('errors' in parsedLexicon) fail(errorsToMessage(parsedLexicon.errors))
+    const lexicon = parsedLexicon.lexicon
+    const anchorKeyErrors = validateCloudSourceAnchorKeys(config, new Set(lexicon.classByKey.keys()),
+        { file: `${groupRelative}/cloud-source.yaml` })
+    if (anchorKeyErrors.length > 0) fail(errorsToMessage(anchorKeyErrors))
+
     const manualText = readText(path.join(groupDir, 'manual.yaml'))
     const manual = parseGroupManual(manualText, groupDir, [groupName])
     // No watcher-vs-manual cross-check any more: naming an unregistered page in
@@ -1113,7 +1129,7 @@ async function proposeCloudPages({
         diff = await extractCloudSourceDiff({
             // The watcher pin and the tracked branch live in the SDK checkout, never in the
             // docs checkout: `cloud-source.lock.yaml` pins an SDK commit.
-            config, lock, upstream: sourceRepo, maxDiffBytes, repositoryRoot: path.resolve(repositoryRoot),
+            config, lock, upstream: sourceRepo, lexicon, maxDiffBytes, repositoryRoot: path.resolve(repositoryRoot),
         })
     } catch (error) {
         if (error instanceof CloudSourceDiffError) fail(`${error.code}: ${error.message}`)
@@ -1149,6 +1165,14 @@ async function proposeCloudPages({
     const productNames = loadProductNameRules(groupDir, groupName)
 
     const diffByWatcher = new Map(diff.watchers.map(watcher => [watcher.name, watcher]))
+    // The unit of attribution is the page (CA-WP9). `attributionByPage` is what this run may
+    // honestly say about each page: the hunks that hit it, and the evidence for why.
+    const attributionByPage = new Map()
+    for (const watcher of diff.watchers) {
+        for (const attribution of watcher.attributions) {
+            if (!attributionByPage.has(attribution.page)) attributionByPage.set(attribution.page, attribution)
+        }
+    }
     const watcherPages = []   // every page this run may draft, per watcher
     for (const watcher of config.watchers) {
         for (const page of watcher.cloud_pages) {
@@ -1183,7 +1207,19 @@ async function proposeCloudPages({
             // `next` for a new page (the lane's policy), the declared channel otherwise.
             channel,
             content_file: cloudPageFiles.get(page),
-            source_changes: (diffByWatcher.get(watcher.name)?.changed ?? []).map(change => change.path),
+            // Only the files whose hunks actually hit this page: a sibling page's change is
+            // no longer reported as this page's source change.
+            source_changes: [...(attributionByPage.get(page)?.paths ?? [])],
+            attribution: attributionByPage.get(page) === undefined ? undefined : {
+                matched_by: [...attributionByPage.get(page).matched_by],
+                discovered: [...attributionByPage.get(page).discovered],
+                path_only: [...attributionByPage.get(page).path_only],
+                paths: [...attributionByPage.get(page).paths],
+                hunks: attributionByPage.get(page).hunks.length,
+                truncated: attributionByPage.get(page).truncated,
+                dropped_hunks: attributionByPage.get(page).dropped_hunks,
+                empty: attributionByPage.get(page).empty,
+            },
             draft: false,
             rejected: false,
             rejected_reason: undefined,
@@ -1233,11 +1269,23 @@ async function proposeCloudPages({
         heads: diff.heads,
         config: {
             group_file: `${groupRelative}/cloud-source.yaml`,
+            lexicon_file: 'packages/docs-tooling/src/shared-docs/core/cloud-param-lexicon.yaml',
             rest_openapi_refs: [...(config.rest_openapi_refs ?? [])],
+            sources: (config.sources ?? []).map(source => ({
+                id: source.id,
+                repository: source.repository,
+                track: source.track,
+                paths: [...source.paths],
+            })),
             watchers: config.watchers.map(watcher => ({
                 name: watcher.name,
+                // v2 watchers name a source; v1 watchers carry their own repository/track.
+                source: watcher.source,
                 repository: watcher.repository,
                 track: watcher.track,
+                paths: [...(watcher.paths ?? [])],
+                symbols: [...(watcher.symbols ?? [])],
+                discovery: watcher.discovery,
                 cloud_pages: [...watcher.cloud_pages],
             })),
         },
@@ -1248,11 +1296,33 @@ async function proposeCloudPages({
                 name: watcher.name,
                 from: watcher.from,
                 to: watcher.to,
+                scopes: [...(watcher.scopes ?? [])],
                 changed: watcher.changed,
                 diff_bytes: Buffer.byteLength(watcher.diffText, 'utf8'),
                 truncated: watcher.truncated,
                 dropped_files: watcher.droppedFiles,
                 partial_files: watcher.partialFiles,
+                // Per page: which hunks hit it, and by which tier. A page with zero hunks is
+                // why this run did not draft it, which the old watcher-level report could not say.
+                attributions: (watcher.attributions ?? []).map(attribution => ({
+                    page: attribution.page,
+                    paths: [...attribution.paths],
+                    hunks: attribution.hunks.length,
+                    matched_by: [...attribution.matched_by],
+                    discovered: [...attribution.discovered],
+                    path_only: [...attribution.path_only],
+                    truncated: attribution.truncated,
+                    dropped_hunks: attribution.dropped_hunks,
+                    empty: attribution.empty,
+                })),
+            })),
+            // The anchor existence gate's verdict per declared anchor (CA-WP9 gate 1).
+            anchors: (diff.anchors ?? []).map(anchor => ({
+                anchor: anchor.anchor,
+                watcher: anchor.watcher,
+                page: anchor.page,
+                via: anchor.via,
+                evidence: anchor.evidence,
             })),
         },
         openapi: diff.openApiSummary.map(summary => ({ ref: summary.ref, operations: summary.operations.length, schemas: summary.schemas.length })),
@@ -1304,6 +1374,8 @@ async function proposeCloudPages({
             watchers: config.watchers.length,
             changed_watchers: diff.watchers.filter(watcher => watcher.changed.length > 0).length,
             candidate_pages: watcherPages.length,
+            attributed_pages: watcherPages.filter(({ page }) => attributionByPage.get(page)?.empty === false).length,
+            not_candidate_pages: watcherPages.filter(({ page }) => attributionByPage.get(page)?.empty !== false).length,
             files_changed: diff.watchers.reduce((total, watcher) => total + watcher.changed.length, 0),
             diff_truncated: diff.truncated,
             proposals: document.items.length,
@@ -1348,7 +1420,9 @@ async function proposeCloudPages({
         : defaultScratchRoot('cloud-pages-write-')
     const ownsScratchRoot = scratchRootOverride === null || scratchRootOverride === undefined
 
-    const changedPathsByWatcher = new Map(diff.watchers.map(watcher => [watcher.name, new Set(watcher.changed.map(change => change.path))]))
+    // Evidence must be grounded on a file that actually reached the page, so the per-page
+    // attribution — not the watcher's whole change set — is what the evidence check sees.
+    const changedPathsByPage = new Map([...attributionByPage].map(([page, attribution]) => [page, new Set(attribution.paths)]))
     const headCommitByWatcher = new Map(diff.watchers.map(watcher => [watcher.name, watcher.to]))
     const symbolCache = new Map()
     /**
@@ -1414,12 +1488,23 @@ async function proposeCloudPages({
     try {
         for (const watcher of diff.watchers) {
             if (watcher.changed.length === 0) continue
-            const watched = config.watchers.find(candidate => candidate.name === watcher.name)
-            for (const page of watched.cloud_pages) {
+            for (const attribution of watcher.attributions) {
+                const page = attribution.page
                 const outcome = pageOutcomes.get(page)
                 // A duplicate declaration is owned by the first watcher that reaches it.
                 if (!outcome || states.has(page) || overBudgetPages.includes(page)) continue
                 if (outcome.rejected) continue
+                // CA-WP9: a page is a candidate because a hunk hit it, not because a file in
+                // its watcher changed. An empty attribution is reported, never drafted against
+                // a diff the page has nothing to do with.
+                if (attribution.empty) {
+                    outcome.gate = {
+                        status: 'no_hunks',
+                        diagnostics: [`no changed hunk hit ${page}: ${attribution.matched_by.length} semantic match(es), ${attribution.discovered.length} discovery(ies), ${attribution.path_only.length} path-only match(es)`],
+                    }
+                    unitRecords.set(page, { page, status: 'no_hunks', reason: 'attribution_empty' })
+                    continue
+                }
                 const registered = cloudPageFiles.has(page)
                 const body = registered ? (cloudPageText.get(page) ?? '') : ''
                 const targetFile = registered ? cloudPageFiles.get(page) : deriveNewPageFile(page)
@@ -1460,9 +1545,9 @@ async function proposeCloudPages({
                     {
                         name: 'diff.patch',
                         role: 'diff',
-                        text: watcher.diffText,
-                        purpose: `the SDK source change (watcher ${watcher.name}) this page must reflect${watcher.truncated
-                            ? `; the adapter cut this diff at the byte budget, so ${(watcher.droppedFiles ?? []).length} changed file(s) are absent and ${(watcher.partialFiles ?? []).length} are partial — never claim a change you cannot see`
+                        text: attribution.diff_text,
+                        purpose: `the SDK source change (watcher ${watcher.name}) this page must reflect${attribution.truncated
+                            ? `; the adapter cut this diff at the byte budget, so ${attribution.dropped_hunks} hunk(s) that also hit the page are absent — never claim a change you cannot see`
                             : ''}`,
                     },
                     { name: 'index.md', role: 'skeleton', text: indexText, purpose: 'published pages you may link to' },
@@ -1503,7 +1588,7 @@ async function proposeCloudPages({
                     unit.cleanup()
                     continue
                 }
-                const state = { unit, entry, watcher, attempts: 0, repairs: 0 }
+                const state = { unit, entry, watcher, attribution, attempts: 0, repairs: 0 }
                 states.set(page, state)
                 // The unit record exists from now on, so a degrade path can update it and the
                 // report always names every unit that reached a sandbox.
@@ -1594,7 +1679,7 @@ async function proposeCloudPages({
             contentNames,
             openApiRefs,
             openApiSummary: diff.openApiSummary,
-            changedPaths: changedPathsByWatcher.get(watcher.name) ?? new Set(),
+            changedPaths: changedPathsByPage.get(page) ?? new Set(),
             symbolText: sourcePath => symbolText(watcher.name, sourcePath),
             seenIds,
             draftOwner,
