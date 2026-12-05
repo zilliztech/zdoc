@@ -17,87 +17,19 @@ const path = require('node:path')
 
 const DEFAULT_ROOT = path.join(__dirname, '..', '..')
 const {loadCliUpstreamLock} = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'cli', 'upstream', 'cliUpstream'))
+const {
+    GITHUB_API,
+    compareVersions,
+    githubJson,
+    latestPublishedRelease,
+    listReleaseTags,
+    parseVersion,
+} = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'cli', 'upstream', 'cliUpstreamRelease'))
 
 const DEFAULT_LOCK = path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'cli', 'meta', 'upstream', 'cli-upstream-lock.json')
-const GITHUB_API = 'https://api.github.com'
-const RELEASE_TAG = /^zilliz-v(\d+)\.(\d+)\.(\d+)$/
 
 function fail(code, message) {
     throw new Error(`${code}: ${message}`)
-}
-
-async function githubJson(fetchImpl, url, token) {
-    const headers = {Accept: 'application/vnd.github+json'}
-    if (token) headers.Authorization = `Bearer ${token}`
-    const response = await fetchImpl(url, {headers})
-    if (!response.ok) fail('CLI_UPSTREAM_GITHUB_API_FAILED', `${url} -> ${response.status}`)
-    return response.json()
-}
-
-function nextLinkOf(response) {
-    const header = typeof response.headers?.get === 'function' ? response.headers.get('link') : ''
-    if (!header) return null
-    for (const part of header.split(',')) {
-        if (!/rel="next"/.test(part)) continue
-        const match = /<([^>]+)>/.exec(part.trim())
-        if (match) return match[1]
-    }
-    return null
-}
-
-// Paginated list read. Tag order is not a documented semver order, so the
-// watchdog must not assume the newest release is on page 1; it follows the
-// Link header for a bounded number of pages instead.
-async function githubList(fetchImpl, url, token, {maxPages = 5} = {}) {
-    const items = []
-    let next = url
-    for (let page = 0; next && page < maxPages; page += 1) {
-        const headers = {Accept: 'application/vnd.github+json'}
-        if (token) headers.Authorization = `Bearer ${token}`
-        const response = await fetchImpl(next, {headers})
-        if (!response.ok) fail('CLI_UPSTREAM_GITHUB_API_FAILED', `${next} -> ${response.status}`)
-        const body = await response.json()
-        if (!Array.isArray(body)) fail('CLI_UPSTREAM_GITHUB_API_FAILED', `${next} is not a list`)
-        items.push(...body)
-        next = nextLinkOf(response)
-    }
-    return items
-}
-
-function compareVersions(left, right) {
-    for (let index = 0; index < 3; index += 1) {
-        if (left[index] !== right[index]) return left[index] - right[index]
-    }
-    return 0
-}
-
-function parseVersion(version) {
-    const parts = String(version).split('.').map(Number)
-    if (parts.length !== 3 || parts.some(part => !Number.isInteger(part) || part < 0)) {
-        fail('CLI_UPSTREAM_VERSION_INVALID', `not a semantic version: ${version}`)
-    }
-    return parts
-}
-
-// Newest published release on the public mirror. Tags are ordered newest-first
-// by creation time, but the semantic maximum is what the pin compares against,
-// so parse instead of trusting order.
-function latestPublishedRelease(tags) {
-    let best = null
-    for (const tag of tags) {
-        const match = RELEASE_TAG.exec(tag.name)
-        if (!match) continue
-        const version = [Number(match[1]), Number(match[2]), Number(match[3])]
-        if (!best || compareVersions(version, best.version) > 0) {
-            best = {version, versionText: `${match[1]}.${match[2]}.${match[3]}`, tag: tag.name, commit: tag.commit?.sha || null}
-        }
-    }
-    if (!best) fail('CLI_UPSTREAM_NO_RELEASES', 'the mirror has no zilliz-v<semver> tags')
-    return best
-}
-
-async function listReleaseTags(fetchImpl, {repository, token}) {
-    return githubList(fetchImpl, `${GITHUB_API}/repos/${repository}/tags?per_page=100`, token)
 }
 
 async function pinExists(fetchImpl, {repository, commit, token}) {

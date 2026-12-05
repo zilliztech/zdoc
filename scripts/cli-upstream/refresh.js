@@ -1,0 +1,102 @@
+#!/usr/bin/env node
+'use strict'
+
+// CLI entrypoint for the upstream refresh lane (design/13 §6 P3).
+//
+//   # report whether a newer published release needs a pin bump (read-only)
+//   node scripts/cli-upstream/refresh.js --out tmp/cli-upstream-refresh
+//
+//   # write the lock + skeleton baseline for the newest release (refresh PR)
+//   node scripts/cli-upstream/refresh.js --apply --out tmp/cli-upstream-refresh
+//
+//   # pin an exact published release (e.g. replaying a dispatch input)
+//   node scripts/cli-upstream/refresh.js --release 2.0.6 --apply
+//
+// Exit codes: 0 current or applied; 1 a refresh is available but was not
+// applied; 2 resolution/extraction/contract failure.
+
+const fs = require('node:fs')
+const path = require('node:path')
+
+const {
+    renderRefreshReportMarkdown,
+    runRefresh,
+} = require('../../packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh')
+const {extractUpstreamSkeleton} = require('../../packages/docs-tooling/src/reference/cli/upstream/cliUpstream')
+
+const DEFAULT_ROOT = path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'cli')
+const DEFAULT_LOCK = path.join(DEFAULT_ROOT, 'meta', 'upstream', 'cli-upstream-lock.json')
+const DEFAULT_SKELETON = path.join(DEFAULT_ROOT, 'meta', 'upstream', 'cli-upstream-skeleton.json')
+const DEFAULT_FRAGMENTS = path.join(DEFAULT_ROOT, 'meta', 'commands')
+
+function parseArgs(argv) {
+    const args = {
+        lock: DEFAULT_LOCK,
+        skeleton: DEFAULT_SKELETON,
+        fragments: DEFAULT_FRAGMENTS,
+        out: null,
+        release: null,
+        apply: false,
+        python: process.env.CLI_UPSTREAM_PYTHON || 'python3',
+        git: 'git',
+        tokenEnv: 'CLI_UPSTREAM_GITHUB_TOKEN',
+        help: false,
+    }
+    for (let index = 0; index < argv.length; index += 1) {
+        const arg = argv[index]
+        const next = () => {
+            index += 1
+            if (index >= argv.length) throw new Error(`missing value for ${arg}`)
+            return argv[index]
+        }
+        switch (arg) {
+            case '--lock': args.lock = next(); break
+            case '--skeleton': args.skeleton = next(); break
+            case '--fragments': args.fragments = next(); break
+            case '--out': args.out = next(); break
+            case '--release': args.release = next(); break
+            case '--python': args.python = next(); break
+            case '--git': args.git = next(); break
+            case '--token-env': args.tokenEnv = next(); break
+            case '--apply': args.apply = true; break
+            case '--help': args.help = true; break
+            default: throw new Error(`unknown argument: ${arg}`)
+        }
+    }
+    return args
+}
+
+async function main(argv) {
+    const args = parseArgs(argv)
+    if (args.help) {
+        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--apply] [--out DIR] [--lock PATH] [--skeleton PATH] [--fragments DIR] [--python BIN] [--git BIN] [--token-env NAME]\n')
+        return 0
+    }
+    const privateToken = process.env[args.tokenEnv] || process.env.REST_UPSTREAM_GITHUB_TOKEN || process.env.PRODUCT_DOC_LINKS_GITHUB_TOKEN || null
+    const report = await runRefresh({
+        lockPath: args.lock,
+        skeletonPath: args.skeleton,
+        fragmentsRoot: args.fragments,
+        tokens: {private: privateToken, public: process.env.GITHUB_TOKEN || null},
+        targetVersion: args.release,
+        apply: args.apply,
+        extract: ({source}) => extractUpstreamSkeleton({source, pythonBin: args.python, gitBin: args.git, token: privateToken}),
+        outDir: args.out,
+    })
+    process.stdout.write(`${renderRefreshReportMarkdown(report)}\n`)
+    if (report.status === 'refresh-available') return 1
+    return 0
+}
+
+if (require.main === module) {
+    main(process.argv.slice(2))
+        .then(code => {
+            process.exitCode = code
+        })
+        .catch(error => {
+            process.stderr.write(`${error.message}\n`)
+            process.exitCode = 2
+        })
+}
+
+module.exports = {main, parseArgs}

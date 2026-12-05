@@ -145,6 +145,43 @@ red instead of hiding a shipped release in a green summary; informational
 unreleased commits never fail it. The tag listing follows GitHub's `Link`
 pagination, so a release cannot fall off the first page unnoticed.
 
+### Refresh lane
+
+The watchdog reports; the refresh lane turns that report into a reviewed draft
+PR (`.github/workflows/cli-upstream-refresh.yml`, dispatch-only):
+
+```bash
+# report whether a newer release needs a bump (read-only; exit 1 if so)
+node scripts/cli-upstream/refresh.js --out tmp/cli-upstream-refresh
+
+# write the lock + skeleton baseline for the newest release (what CI runs)
+node scripts/cli-upstream/refresh.js --apply --out tmp/cli-upstream-refresh
+
+# pin one exact published release instead of the newest
+node scripts/cli-upstream/refresh.js --release 2.0.6 --apply
+```
+
+Resolution maps the target tag to the private monorepo commit that **bumps** the
+version: the oldest commit after the current pin whose
+`vdc/zilliz-cli/pyproject.toml` declares the target version. A later commit that
+touches pyproject for packaging reasons carries the same version but is not the
+bump, so it is skipped. Provenance comes from the commit's associated PR, with
+the squash subject's `(#NNNNN)` as fallback.
+
+`--apply` re-extracts the Click tree at that commit and validates the skeleton
+against the new lock *before* writing either file, so a failed checkout,
+reflection, or contract check leaves the committed lock and skeleton untouched.
+The skeleton is written before the lock it was verified against, which makes a
+partial write fail `--verify-skeleton` loudly instead of advertising content
+that was never extracted. Exit codes: `0` current or applied, `1` a refresh is
+available but was not applied, `2` resolution/extraction failure.
+
+The workflow opens one draft PR against `master` whose body is the refresh plan
+plus the gap report (single-flight: an open
+`cli-upstream-refresh/zilliz-cli-*` PR blocks the next dispatch). The content
+impact in that body is the input to the next content batch: new commands and
+parameter drift are triaged there rather than silently landing with the pin.
+
 Credentials never ride argv or the remote URL: a token, when needed, is passed
 to git as an `http.extraHeader` through the environment (the child also refuses
 `GIT_DIR`/`GIT_ASKPASS`/`GIT_SSH_COMMAND`/`GIT_CONFIG_*` inherited from the

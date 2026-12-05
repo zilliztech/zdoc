@@ -1,0 +1,336 @@
+'use strict'
+
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const test = require('node:test')
+
+const {loadCliUpstreamLock, readSkeletonFile} = require('./cliUpstream')
+const {
+    cliVersionOf,
+    provenanceForCommit,
+    renderRefreshReportMarkdown,
+    resolveVersionBumpCommit,
+    runRefresh,
+} = require('./cliUpstreamRefresh')
+
+const PIN = '47bf1fe181930de0a160636dc1c98c63e31e5216'
+const BUMP = 'aaaa1111bbbb2222cccc3333dddd4444eeee5555'
+const LATER = 'ffff6666aaaa7777bbbb8888cccc9999dddd0000'
+const PREVIOUS = '1111222233334444555566667777888899990000'
+
+function json(body, status = 200, headers = {}) {
+    return {ok: status >= 200 && status < 300, status, headers: new Map(Object.entries(headers)), json: async () => body}
+}
+
+function file(text) {
+    return json({encoding: 'base64', content: Buffer.from(text, 'utf8').toString('base64')})
+}
+
+function pyproject(version) {
+    return `[project]\nname = "zilliz-cli"\nversion = "${version}"\n`
+}
+
+const BASE_SOURCE = {
+    id: 'zilliz-cli',
+    repository: 'zilliztech/zilliz-cloud',
+    artifact: {kind: 'source-tree', paths: ['vdc/zilliz-cli']},
+    release: {version: '2.0.5', tag: 'zilliz-v2.0.5', tagRepository: 'zilliztech/zilliz-cli'},
+    pin: {commit: PIN},
+    trackedRef: 'vdc/zilliz-cli',
+    lastVerifiedAt: '2026-12-04T10:15:06Z',
+    provenance: {kind: 'version-bump-commit', ref: 'zilliztech/zilliz-cloud#11550'},
+}
+
+const TAGS = [
+    {name: 'zilliz-v2.0.6', commit: {sha: 'b'.repeat(40)}},
+    {name: 'zilliz-v2.0.5', commit: {sha: 'a'.repeat(40)}},
+]
+
+const COMMITS = [
+    {sha: LATER, commit: {message: 'chore(zilliz-cli): sdist allowlist (#12001)'}},
+    {sha: BUMP, commit: {message: 'fix(zilliz-cli): release 2.0.6 (#12000)'}},
+    {sha: PREVIOUS, commit: {message: 'chore(zilliz-cli): docs touch (#11999)'}},
+    {sha: PIN, commit: {message: 'fix(zilliz-cli): release 2.0.5 (#11550)'}},
+]
+
+// Every commit that touches pyproject.toml after the pin; PREVIOUS keeps the
+// old version (a touch that is not a bump), LATER carries the new version but
+// is newer than the bump. Only BUMP is the version-bump commit.
+function fakeFetch({tags = TAGS, commits = COMMITS, versions = {}, pulls = {}} = {}) {
+    return async url => {
+        const parsed = new URL(url)
+        if (parsed.pathname.includes('/tags')) return json(tags)
+        if (parsed.pathname.includes('/commits')) {
+            if (parsed.pathname.endsWith('/pulls')) {
+                const sha = parsed.pathname.split('/').at(-2)
+                const value = pulls[sha]
+                if (Array.isArray(value)) return json(value)
+                return json({message: 'Resource not accessible'}, 403)
+            }
+            if (!parsed.pathname.endsWith('/commits')) {
+                const sha = parsed.pathname.split('/').at(-1)
+                return json({sha}, 200)
+            }
+            return json(commits)
+        }
+        if (parsed.pathname.includes('/contents/')) {
+            const sha = parsed.searchParams.get('ref')
+            const version = versions[sha]
+            if (!version) return json({message: 'Not Found'}, 404)
+            return file(pyproject(version))
+        }
+        throw new Error(`unexpected fetch: ${url}`)
+    }
+}
+
+function versionsFixture(overrides = {}) {
+    return {[PREVIOUS]: '2.0.5', [BUMP]: '2.0.6', [LATER]: '2.0.6', [PIN]: '2.0.5', ...overrides}
+}
+
+function makeLockDir(source = BASE_SOURCE) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cli-refresh-'))
+    const lockPath = path.join(root, 'cli-upstream-lock.json')
+    fs.writeFileSync(lockPath, `${JSON.stringify({schemaVersion: '1.0', sources: [source]}, null, 2)}\n`)
+    return {root, lockPath, skeletonPath: path.join(root, 'cli-upstream-skeleton.json'), outDir: path.join(root, 'out')}
+}
+
+function skeletonFor(source, subcommands = []) {
+    return {
+        schemaVersion: '1.0',
+        source: {
+            repository: source.repository,
+            commit: source.pin.commit,
+            paths: source.artifact.paths,
+            release: source.release.version,
+        },
+        cli: {
+            name: 'zilliz',
+            entrypoint: 'zilliz_cli.cli:main',
+            commands: [{name: 'zilliz', path: ['zilliz'], hidden: false, help: null, params: [], subcommands}],
+        },
+    }
+}
+
+function commandNode(name, parentPath) {
+    return {name, path: [...parentPath, name], hidden: false, help: null, params: [], subcommands: []}
+}
+
+test('version parsing reads the pyproject declaration and fails closed without one', () => {
+    assert.equal(cliVersionOf(pyproject('2.0.6'), 'x'), '2.0.6')
+    assert.throws(() => cliVersionOf('[project]\nname = "x"\n', 'x'), /CLI_UPSTREAM_VERSION_MISSING/)
+})
+
+test('the bump commit is the oldest post-pin commit that declares the target version', async () => {
+    const bump = await resolveVersionBumpCommit(fakeFetch({versions: versionsFixture()}), {
+        source: BASE_SOURCE,
+        version: '2.0.6',
+        token: 't',
+    })
+    assert.equal(bump.commit, BUMP)
+})
+
+test('a pin that is not in the scanned history fails closed instead of guessing', async () => {
+    await assert.rejects(
+        resolveVersionBumpCommit(fakeFetch({commits: COMMITS.slice(0, 2), versions: versionsFixture()}), {
+            source: BASE_SOURCE,
+            version: '2.0.6',
+            token: 't',
+        }),
+        /CLI_UPSTREAM_PIN_NOT_IN_HISTORY/,
+    )
+})
+
+test('a target the history already passed is rejected, not silently mapped', async () => {
+    await assert.rejects(
+        resolveVersionBumpCommit(fakeFetch({versions: versionsFixture({[PREVIOUS]: '2.0.7'})}), {
+            source: BASE_SOURCE,
+            version: '2.0.6',
+            token: 't',
+        }),
+        /CLI_UPSTREAM_RELEASE_NOT_REACHED/,
+    )
+})
+
+test('a target with no version-bump commit fails closed', async () => {
+    await assert.rejects(
+        resolveVersionBumpCommit(fakeFetch({versions: versionsFixture({[BUMP]: '2.0.5', [LATER]: '2.0.5'})}), {
+            source: BASE_SOURCE,
+            version: '2.0.6',
+            token: 't',
+        }),
+        /CLI_UPSTREAM_RELEASE_COMMIT_NOT_FOUND/,
+    )
+})
+
+test('provenance prefers the associated PR and falls back to the squash subject', async () => {
+    const withPulls = await provenanceForCommit(fakeFetch({pulls: {[BUMP]: [{number: 12000}]}}), {
+        repository: BASE_SOURCE.repository,
+        commit: BUMP,
+        message: 'fix(cli): release 2.0.6 (#99999)',
+        token: 't',
+    })
+    assert.deepEqual(withPulls, {kind: 'version-bump-commit', ref: 'zilliztech/zilliz-cloud#12000'})
+
+    const fromSubject = await provenanceForCommit(fakeFetch({}), {
+        repository: BASE_SOURCE.repository,
+        commit: BUMP,
+        message: 'fix(cli): release 2.0.6 (#12000)',
+        token: 't',
+    })
+    assert.deepEqual(fromSubject, {kind: 'version-bump-commit', ref: 'zilliztech/zilliz-cloud#12000'})
+
+    const missing = await provenanceForCommit(fakeFetch({}), {repository: BASE_SOURCE.repository, commit: BUMP, message: 'no key', token: 't'})
+    assert.deepEqual(missing, {kind: 'version-bump-commit'})
+})
+
+test('a current pin is a no-op that needs no private token and no extraction', async () => {
+    const {lockPath, skeletonPath, outDir} = makeLockDir()
+    let extracted = 0
+    const report = await runRefresh({
+        lockPath,
+        skeletonPath,
+        fragments: [],
+        fetchImpl: fakeFetch({tags: [{name: 'zilliz-v2.0.5', commit: {sha: 'a'.repeat(40)}}]}),
+        tokens: {},
+        extract: () => {
+            extracted += 1
+        },
+        outDir,
+    })
+    assert.equal(report.status, 'current')
+    assert.equal(extracted, 0)
+    assert.equal(report.gap, null)
+    assert.match(fs.readFileSync(path.join(outDir, 'refresh-plan.md'), 'utf8'), /Nothing to refresh/)
+})
+
+test('an older explicit release is rejected as a downgrade', async () => {
+    const {lockPath, skeletonPath} = makeLockDir()
+    await assert.rejects(
+        runRefresh({
+            lockPath,
+            skeletonPath,
+            fragments: [],
+            fetchImpl: fakeFetch({}),
+            tokens: {},
+            targetVersion: '2.0.4',
+        }),
+        /CLI_UPSTREAM_RELEASE_TAG_NOT_FOUND/,
+    )
+    await assert.rejects(
+        runRefresh({
+            lockPath,
+            skeletonPath,
+            fragments: [],
+            fetchImpl: fakeFetch({tags: [...TAGS, {name: 'zilliz-v2.0.4', commit: {sha: 'c'.repeat(40)}}]}),
+            tokens: {},
+            targetVersion: '2.0.4',
+        }),
+        /CLI_UPSTREAM_RELEASE_DOWNGRADE/,
+    )
+})
+
+test('a refresh without a private token fails closed before any extraction', async () => {
+    const {lockPath, skeletonPath} = makeLockDir()
+    await assert.rejects(
+        runRefresh({lockPath, skeletonPath, fragments: [], fetchImpl: fakeFetch({}), tokens: {}}),
+        /CLI_UPSTREAM_REFRESH_TOKEN_MISSING/,
+    )
+})
+
+test('a dry run reports the available bump without writing the lock or skeleton', async () => {
+    const {lockPath, skeletonPath, outDir} = makeLockDir()
+    const before = fs.readFileSync(lockPath, 'utf8')
+    const seen = []
+    const report = await runRefresh({
+        lockPath,
+        skeletonPath,
+        fragments: [],
+        fetchImpl: fakeFetch({versions: versionsFixture(), pulls: {[BUMP]: [{number: 12000}]}}),
+        tokens: {private: 't'},
+        extract: ({source}) => {
+            seen.push(source)
+            return skeletonFor(source, [commandNode('demo', ['zilliz'])])
+        },
+        outDir,
+    })
+    assert.equal(report.status, 'refresh-available')
+    assert.equal(seen.length, 1)
+    assert.equal(seen[0].pin.commit, BUMP)
+    assert.equal(seen[0].release.version, '2.0.6')
+    assert.equal(report.to.provenance.ref, 'zilliztech/zilliz-cloud#12000')
+    assert.equal(fs.readFileSync(lockPath, 'utf8'), before)
+    assert.equal(fs.existsSync(skeletonPath), false)
+    assert.equal(report.gap.summary.newVisibleCommands, 1)
+})
+
+test('apply writes the lock and skeleton together and the written pair re-validates', async () => {
+    const {lockPath, skeletonPath, outDir} = makeLockDir()
+    const report = await runRefresh({
+        lockPath,
+        skeletonPath,
+        fragments: [],
+        fetchImpl: fakeFetch({versions: versionsFixture(), pulls: {[BUMP]: [{number: 12000}]}}),
+        tokens: {private: 't'},
+        extract: ({source}) => skeletonFor(source, [commandNode('demo', ['zilliz'])]),
+        apply: true,
+        now: () => '2026-12-05T01:02:03Z',
+        outDir,
+    })
+    assert.equal(report.status, 'applied')
+    assert.equal(report.applied.commit, BUMP)
+
+    const {source} = loadCliUpstreamLock(lockPath)
+    assert.equal(source.release.version, '2.0.6')
+    assert.equal(source.release.tag, 'zilliz-v2.0.6')
+    assert.equal(source.pin.commit, BUMP)
+    assert.equal(source.lastVerifiedAt, '2026-12-05T01:02:03Z')
+    assert.deepEqual(source.provenance, {kind: 'version-bump-commit', ref: 'zilliztech/zilliz-cloud#12000'})
+
+    const skeleton = readSkeletonFile(skeletonPath, {source})
+    assert.equal(skeleton.source.commit, BUMP)
+    assert.equal(skeleton.source.release, '2.0.6')
+})
+
+test('a failed extraction leaves the committed lock untouched even with apply', async () => {
+    const {lockPath, skeletonPath} = makeLockDir()
+    const before = fs.readFileSync(lockPath, 'utf8')
+    await assert.rejects(
+        runRefresh({
+            lockPath,
+            skeletonPath,
+            fragments: [],
+            fetchImpl: fakeFetch({versions: versionsFixture()}),
+            tokens: {private: 't'},
+            extract: () => {
+                throw new Error('CLI_UPSTREAM_EXTRACT_FAILED: click tree changed')
+            },
+            apply: true,
+        }),
+        /CLI_UPSTREAM_EXTRACT_FAILED/,
+    )
+    assert.equal(fs.readFileSync(lockPath, 'utf8'), before)
+    assert.equal(fs.existsSync(skeletonPath), false)
+})
+
+test('the report markdown carries the counts and the review checklist', async () => {
+    const {lockPath, skeletonPath} = makeLockDir()
+    const report = await runRefresh({
+        lockPath,
+        skeletonPath,
+        fragments: [],
+        fetchImpl: fakeFetch({versions: versionsFixture(), pulls: {[BUMP]: [{number: 12000}]}}),
+        tokens: {private: 't'},
+        extract: ({source}) => skeletonFor(source, [commandNode('demo', ['zilliz'])]),
+        apply: true,
+        now: () => '2026-12-05T01:02:03Z',
+    })
+    const markdown = renderRefreshReportMarkdown(report)
+    assert.match(markdown, /status: \*\*applied\*\*/)
+    assert.match(markdown, /2\.0\.5 .*->|pinned release: 2\.0\.5/)
+    assert.match(markdown, /target release: 2\.0\.6/)
+    assert.match(markdown, /zilliztech\/zilliz-cloud#12000/)
+    assert.match(markdown, /new upstream commands: 1 visible/)
+    assert.match(markdown, /Review checklist/)
+})

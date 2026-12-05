@@ -29,6 +29,9 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // The REST refresh pushes one new refresh branch per dispatch with a PAT and
   // opens a draft PR; it never pushes master or dev.
   ['rest-upstream-refresh.yml', new Set(['refresh'])],
+  // The CLI upstream refresh follows the same contract: one pin-bump branch per
+  // published release, opened as a master PR, never master or dev directly.
+  ['cli-upstream-refresh.yml', new Set(['refresh'])],
   // The GA4 404 remediation pushes one remediation branch per classified
   // batch with the same PAT (remediation job) and applies triage replies to
   // that branch (apply_reply job); it never pushes master or dev.
