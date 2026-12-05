@@ -375,6 +375,33 @@ test('prepareWritingUnit refuses an unsafe material name and an invalid wiring s
     }
 })
 
+test('a turn option is forwarded without overriding prompt, workspace or unit (CA-WP10)', async() => {
+    const root = scratch()
+    const seen = []
+    const unit = unitFor(root, {
+        runThread: async input => {
+            seen.push(input)
+            fs.writeFileSync(path.join(input.workingDirectory, 'draft.md'), '# Page\n\nDraft.\n')
+            return {text: 'DONE', usage: {input_tokens: 1, output_tokens: 1}}
+        },
+    })
+    try {
+        // `timeoutMs` is the budget knob; the rest is the caller trying to hijack the turn.
+        await unit.run(undefined, {timeoutMs: 1234, prompt: 'hijack', workingDirectory: '/', unit: {unitId: 'other'}})
+        await unit.repair({diagnostics: ['fix it'], timeoutMs: 4321})
+        assert.deepEqual(seen.map(input => input.timeoutMs), [1234, 4321])
+        assert.ok(seen[0].prompt.includes('Write draft.md'))
+        assert.ok(seen[1].prompt.includes('Fix draft.md:'))
+        for (const input of seen) {
+            assert.equal(path.basename(input.workingDirectory), 'out')
+            assert.equal(input.unit.unitId, 'page-unit-1')
+        }
+    } finally {
+        unit.cleanup()
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
 test('sanitizePaths replaces a root and its realpath', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-sanitize-'))
     try {

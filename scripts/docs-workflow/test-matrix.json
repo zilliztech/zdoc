@@ -350,11 +350,14 @@
         "scripts/lib/agent-thread.js",
         "scripts/lib/agent-thread.test.js",
         "scripts/lib/agent-writing-unit.js",
-        "scripts/lib/agent-writing-unit.test.js"
+        "scripts/lib/agent-writing-unit.test.js",
+        "scripts/lib/bounded-turns.js",
+        "scripts/lib/bounded-turns.test.js"
       ],
       "focusedTests": [
         "node --test scripts/lib/agent-thread.test.js",
-        "node --test scripts/lib/agent-writing-unit.test.js"
+        "node --test scripts/lib/agent-writing-unit.test.js",
+        "node --test scripts/lib/bounded-turns.test.js"
       ],
       "harnesses": [],
       "gates": [
@@ -1736,6 +1739,8 @@
         "scripts/docs-workflow/discover-manual-groups.js",
         "scripts/docs-workflow/discover-manual-groups.test.js",
         "scripts/docs-workflow/shared-docs-pin-drift.js",
+        "scripts/docs-workflow/shared-docs-proposal-reminders.js",
+        "scripts/docs-workflow/shared-docs-proposal-reminders.test.js",
         "scripts/docs-workflow/shared-docs-manual-decide.js",
         "scripts/docs-workflow/shared-docs-manual-decide.test.js",
         "scripts/docs-workflow/shared-docs-manual-cloud-propose.js",
@@ -1746,7 +1751,7 @@
       ],
       "focusedTests": [
         "pnpm test:shared-docs",
-        "node --test scripts/docs-workflow/discover-manual-groups.test.js scripts/docs-workflow/shared-docs-manual-decide.test.js scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js"
+        "node --test scripts/docs-workflow/discover-manual-groups.test.js scripts/docs-workflow/shared-docs-manual-decide.test.js scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js scripts/docs-workflow/shared-docs-proposal-reminders.test.js"
       ],
       "harnesses": [],
       "gates": [

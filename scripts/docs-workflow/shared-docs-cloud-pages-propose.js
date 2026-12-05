@@ -96,6 +96,8 @@ const crypto = require('node:crypto')
 const yaml = require('js-yaml')
 const { parseArgs } = require('../rest-upstream/decide-batches')
 const { parseGroupManual, DEFAULT_MAX_PROMPT_BYTES } = require('./shared-docs-manual-decide')
+const { createTurnBudget, MAX_CONCURRENCY: MAX_TURN_CONCURRENCY, runBounded } =
+    require('../lib/bounded-turns')
 const {
     CloudAdjudicationError,
     adjudication,
@@ -144,6 +146,12 @@ const GATE_BUILD_TIMEOUT_MS = 5 * 60 * 1000
 const DEFAULT_MAX_GATE_BUILDS = 12
 // One bounded repair per failed check round; three is the translation lane's empirical bound.
 const DEFAULT_MAX_REPAIR_TURNS = 3
+// CA-WP10: the job cap is 45 minutes and the artifacts are written once at the end, so the
+// drafting stage gets 30 minutes of wall clock and three first turns in flight. The gate,
+// staging and delivery then run on what is left, and a run that hits the budget still delivers
+// the drafts that completed instead of being killed with nothing.
+const DEFAULT_MAX_CONCURRENCY = 3
+const DEFAULT_DEADLINE_MS = 30 * 60 * 1000
 const MAX_ID_CHARS = 120
 // The lane's restored vocabulary (identical to master): one body kind plus the advisory kind
 // that needs no body. Advisory findings travel in `flags.json` and are composed host-side, so
@@ -160,12 +168,17 @@ const SAFE_CONTENT_FILENAME = /^[A-Za-z0-9][A-Za-z0-9._-]*\.md$/
 const MAX_REPAIR_DIAGNOSTICS = 40
 
 function usage() {
-    return 'Usage: node scripts/docs-workflow/shared-docs-cloud-pages-propose.js --shared-docs <groupDir> --repo <docs-checkout> [--source-repo <sdk-checkout>] --out <dir> --base-url <url> --model <id> [--group <name>] [--api-key-env AGENTIC_PROVIDER_API_KEY] [--report-out <path>] [--timeout-ms 300000] [--retries 3] [--max-prompt-bytes 120000] [--max-diff-bytes 65536] [--max-gate-builds 12] [--max-repair-turns 3] [--sandbox-mode danger-full-access] [--agent-scratch-root <dir>] [--sandbox <dir>]\n' +
+    return 'Usage: node scripts/docs-workflow/shared-docs-cloud-pages-propose.js --shared-docs <groupDir> --repo <docs-checkout> [--source-repo <sdk-checkout>] --out <dir> --base-url <url> --model <id> [--group <name>] [--api-key-env AGENTIC_PROVIDER_API_KEY] [--report-out <path>] [--timeout-ms 300000] [--retries 3] [--max-prompt-bytes 120000] [--max-diff-bytes 65536] [--max-gate-builds 12] [--max-repair-turns 3] [--max-concurrency 3] [--deadline-ms 1800000] [--sandbox-mode danger-full-access] [--agent-scratch-root <dir>] [--sandbox <dir>]\n' +
         '  --repo         the docs checkout the manual builds from (`shared-docs build --repo`).\n' +
         '  --source-repo  the SDK checkout holding the watched source files and the commit cloud-source.lock.yaml pins.\n' +
         '                 Defaults to --repo, which is only correct when the SDK source lives in the docs repository.\n' +
         '  --max-prompt-bytes  per-unit writing budget: materials plus prompt. A page over it is quarantined as\n' +
         '                 unit_too_large; nothing is truncated.\n' +
+        '  --max-concurrency   first turns in flight at once (1-8). Each unit owns an isolated sandbox; results are\n' +
+        '                 accepted in page order, so the artifacts stay deterministic.\n' +
+        '  --deadline-ms  soft wall clock for the whole run (0 disables it). A turn is not started once less than\n' +
+        '                 a minute remains, and each turn timeout is capped to the remaining budget; skipped pages\n' +
+        '                 are reported rather than silently dropped.\n' +
         '  --sandbox-mode codex sandbox mode for the writing thread. `workspace-write` needs bubblewrap, which hosted\n' +
         '                 runners reject, so the default is `danger-full-access`: context isolation, not a write barrier.'
 }
@@ -173,7 +186,7 @@ function usage() {
 const CLI_FLAGS = new Set([
     'shared-docs', 'repo', 'source-repo', 'out', 'base-url', 'model', 'group', 'api-key-env',
     'report-out', 'timeout-ms', 'retries', 'max-prompt-bytes', 'max-diff-bytes', 'max-gate-builds',
-    'max-repair-turns', 'sandbox-mode', 'agent-scratch-root', 'sandbox', 'help',
+    'max-repair-turns', 'max-concurrency', 'deadline-ms', 'sandbox-mode', 'agent-scratch-root', 'sandbox', 'help',
 ])
 
 function fail(message) {
@@ -1041,6 +1054,11 @@ async function proposeCloudPages({
     maxDiffBytes = DEFAULT_MAX_DIFF_BYTES,
     maxGateBuilds = DEFAULT_MAX_GATE_BUILDS,
     maxRepairTurns = DEFAULT_MAX_REPAIR_TURNS,
+    maxConcurrency = DEFAULT_MAX_CONCURRENCY,
+    deadlineMs = DEFAULT_DEADLINE_MS,
+    // The wall clock behind --deadline-ms. Tests inject a controllable one; production uses
+    // Date.now.
+    now = Date.now,
     sandboxMode = 'danger-full-access',
     scratchRoot: scratchRootOverride = null,
     sandboxRoot: sandboxOverride = null,
@@ -1054,7 +1072,15 @@ async function proposeCloudPages({
     if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) fail(`${usage()}\n--timeout-ms must be a positive number`)
     if (!Number.isInteger(maxGateBuilds) || maxGateBuilds < 1) fail(`${usage()}\n--max-gate-builds must be a positive integer`)
     if (!Number.isInteger(maxRepairTurns) || maxRepairTurns < 0) fail(`${usage()}\n--max-repair-turns must be a non-negative integer`)
+    if (!Number.isInteger(maxConcurrency) || maxConcurrency < 1 || maxConcurrency > MAX_TURN_CONCURRENCY) {
+        fail(`${usage()}\n--max-concurrency must be an integer from 1 to ${MAX_TURN_CONCURRENCY}`)
+    }
+    if (!Number.isFinite(deadlineMs) || deadlineMs < 0) fail(`${usage()}\n--deadline-ms must be a non-negative number`)
+    if (typeof now !== 'function') fail(`${usage()}\n--deadline-ms needs a clock function`)
     if (!AGENT_SANDBOX_MODES.includes(sandboxMode)) fail(`${usage()}\n--sandbox-mode must be one of ${AGENT_SANDBOX_MODES.join(', ')}`)
+    // The wall clock starts here, not at the first turn: checkout and diff time is part of the
+    // job budget too, and a lane that spent it before drafting should stop rather than be killed.
+    const budget = createTurnBudget({ deadlineMs, now })
 
     const groupDir = resolveGroupDirectory(sharedDocsPath, group)
     const groupName = path.basename(groupDir)
@@ -1347,6 +1373,10 @@ async function proposeCloudPages({
     const overBudgetPages = []
     // Pages whose repair turn failed its transport retries: degraded, never fatal.
     const degradedPages = new Map()
+    // CA-WP10 deadlines: a page whose first turn was never started, and a page whose repair was
+    // not started because the run had less than a minute left. Both are reported, not silent.
+    const deadlineSkippedPages = []
+    const deadlineRepairPages = []
 
     const report = {
         schema_version: 1,
@@ -1431,6 +1461,8 @@ async function proposeCloudPages({
             sandbox_mode: sandboxMode,
             max_repair_turns: maxRepairTurns,
             retries,
+            max_concurrency: maxConcurrency,
+            deadline_ms: deadlineMs,
         },
         product_names: { available: productNames.rules !== undefined, reason: productNames.reason },
         gate: { status: 'skipped', builds: [], sandbox: 'temporary', max_builds: maxGateBuilds },
@@ -1483,6 +1515,13 @@ async function proposeCloudPages({
             .sort((left, right) => (left.page < right.page ? -1 : left.page > right.page ? 1 : left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
             .map(item => ({ page: item.page, content_file: item.target_file, id: item.id, channel: item.channel }))
         report.budget.over_budget_pages = [...overBudgetPages].sort()
+        report.deadline = {
+            requested_ms: deadlineMs,
+            enabled: budget.enabled,
+            exceeded: budget.exceeded(),
+            skipped_pages: [...new Set(deadlineSkippedPages)].sort(),
+            repair_skipped_pages: [...new Set(deadlineRepairPages)].sort(),
+        }
         report.summary = {
             watchers: config.watchers.length,
             changed_watchers: diff.watchers.filter(watcher => watcher.changed.length > 0).length,
@@ -1502,6 +1541,7 @@ async function proposeCloudPages({
             degraded_pages: degradedPages.size,
             validated: report.pages.filter(page => page.gate.status === 'validated').length,
             over_budget: overBudgetPages.length,
+            deadline_skipped: report.deadline.skipped_pages.length,
             repair_turns: report.units.reduce((total, unit) => total + (unit.repair_turns ?? 0), 0),
             gate_builds: report.gate.builds.length,
             new_pages: report.new_pages.length,
@@ -1577,7 +1617,8 @@ async function proposeCloudPages({
             apiKey,
             sandboxMode,
             reasoningEffort: DEFAULT_REASONING_EFFORT,
-            timeoutMs,
+            // A per-turn timeout from the budget (CA-WP10) wins over the run-wide default.
+            timeoutMs: input.timeoutMs ?? timeoutMs,
         })
         return result
     })
@@ -1839,14 +1880,26 @@ async function proposeCloudPages({
             return { body, flags, problems }
         }
 
-        for (const [page, state] of states) {
-            const { unit, entry, watcher } = state
+        // -------------------------------------------------------------------------------
+        // First turns: bounded concurrency, capped by the wall-clock budget (CA-WP10).
+        // Every unit owns its own sandbox, so the turns share no file state. Results come back
+        // in page order, and all acceptance/repair work below stays serial, so the proposal
+        // order, `seenIds` and `draftOwner` checks are exactly what they were when this loop
+        // ran one page at a time.
+        // -------------------------------------------------------------------------------
+        const orderedStates = [...states.entries()]
+        const firstTurns = await runBounded(orderedStates, { concurrency: maxConcurrency, budget }, async ([, state]) => {
+            const { unit } = state
             let collected = null
             let lastError = null
             for (let attempt = 0; attempt < retriesPerUnit; attempt += 1) {
+                // The pool gates the first dispatch; this also stops a retry whose previous
+                // attempt consumed the rest of the budget. `attempts` lets the serial phase tell
+                // "never started" from "a real attempt failed, and the retry was not started".
+                if (!budget.canStart()) return { deadline: true, attempts: state.attempts, lastError }
                 state.attempts += 1
                 try {
-                    await unit.run()
+                    await unit.run(undefined, { timeoutMs: budget.turnTimeout(timeoutMs) })
                     collected = unit.collect()
                     lastError = null
                     break
@@ -1858,6 +1911,55 @@ async function proposeCloudPages({
                     if (/^AGENT_SANDBOX_/.test(lastError)) break
                 }
             }
+            return { collected, lastError }
+        })
+
+        for (const [index, [page, state]] of orderedStates.entries()) {
+            const { unit, entry, watcher } = state
+            const firstTurn = firstTurns[index]
+            if (firstTurn.skipped === 'deadline'
+                || (firstTurn.value?.deadline === true && firstTurn.value.attempts === 0)) {
+                // The budget ran out before this page's first turn. Report it as a degraded page
+                // with the reason, so the run delivers the drafts it did finish and the summary
+                // says exactly which pages were skipped (instead of the job dying with nothing).
+                const reason = `deadline_exceeded: the run's wall-clock budget (--deadline-ms=${deadlineMs}) ran out before this page's first turn`
+                deadlineSkippedPages.push(page)
+                // Not `markDegraded`: that map feeds the "a repair turn failed" reason, and this
+                // page never had a turn at all.
+                const outcome = pageOutcomes.get(page)
+                if (outcome) {
+                    outcome.rejected = false
+                    outcome.rejected_reason = undefined
+                    outcome.gate = { status: 'degraded', diagnostics: [reason] }
+                }
+                const record = unitRecords.get(page)
+                if (record) {
+                    record.status = 'degraded'
+                    record.reason = reason
+                }
+                continue
+            }
+            if (firstTurn.error !== undefined) {
+                // A bug outside the unit's own retry handling: keep it in the page's record and
+                // let the other pages finish, exactly like a transport failure.
+                const reason = firstTurn.error.message
+                const outcome = pageOutcomes.get(page)
+                if (outcome) {
+                    outcome.rejected = true
+                    outcome.rejected_reason = reason
+                    outcome.gate = { status: 'degraded', diagnostics: [reason] }
+                }
+                report.rejected.push({ page, reason })
+                unitRecords.set(page, { ...unitRecordBase(page, state), status: 'failed', reason, attempts: state.attempts })
+                continue
+            }
+            // A deadline after a real attempt keeps that attempt's error: the page failed, and the
+            // budget only stopped the retry. `undefined` becomes `null` so the failure path below
+            // is the one that reports it, exactly as it does for an exhausted retry budget.
+            const firstCollected = firstTurn.value.collected ?? null
+            const lastError = firstTurn.value.lastError ?? null
+            // A repair turn replaces the collected draft, so this binding stays mutable.
+            let collected = firstCollected
             const outcome = pageOutcomes.get(page)
             if (collected === null) {
                 const reason = lastError ?? 'the writing turn produced no usable output'
@@ -1876,10 +1978,17 @@ async function proposeCloudPages({
             // rejected item; a tampered layout already threw above.
             let repairFailed = false
             while ((evaluation === null || evaluation.problems.length > 0) && unit.canRepair()) {
+                // A repair is a paid turn too. With less than a minute of the run left, stop
+                // rather than start one that will be aborted mid-flight; the page keeps the
+                // outcome its current draft earned.
+                if (!budget.canStart()) {
+                    deadlineRepairPages.push(page)
+                    break
+                }
                 const diagnostics = evaluation === null ? [collected.invalid] : evaluation.problems
                 let repaired
                 try {
-                    repaired = await unit.repair({ diagnostics })
+                    repaired = await unit.repair({ diagnostics, timeoutMs: budget.turnTimeout(timeoutMs) })
                 } catch (error) {
                     // The unit already retried the transport: degrade this page with the reason
                     // and let the other pages finish.
@@ -1986,11 +2095,18 @@ async function proposeCloudPages({
         while (linkProblems.size > 0) {
             const repairable = [...linkProblems.keys()].filter(page => states.get(page)?.unit.canRepair())
             if (repairable.length === 0) break
+            // Link repairs are paid turns as well; once the budget is spent they are reported
+            // and the pages keep the refusal they already earned.
+            if (!budget.canStart()) {
+                for (const page of repairable) deadlineRepairPages.push(page)
+                break
+            }
             for (const page of repairable) {
+                if (!budget.canStart()) { deadlineRepairPages.push(page); continue }
                 const state = states.get(page)
                 let repaired
                 try {
-                    repaired = await state.unit.repair({ diagnostics: linkProblems.get(page) })
+                    repaired = await state.unit.repair({ diagnostics: linkProblems.get(page), timeoutMs: budget.turnTimeout(timeoutMs) })
                 } catch (error) {
                     state.repairs = state.unit.repairTurns
                     markDegraded(page, repairFailure(error))
@@ -2121,6 +2237,20 @@ async function proposeCloudPages({
                     for (const [page, info] of outcome.quarantined) {
                         const state = states.get(page)
                         const repairable = !outcome.unavailable && !outcome.exhausted && state !== undefined && state.unit.canRepair()
+                        if (repairable && !budget.canStart()) {
+                            // The build gate ran past the wall-clock budget. Keep the quarantine
+                            // record: dropping it would report `gate: passed` for a run whose build
+                            // actually refused this draft, and the page's diagnostics would be lost.
+                            // Starting a turn now would only be aborted mid-flight.
+                            deadlineRepairPages.push(page)
+                            quarantined.set(page, info)
+                            const record = unitRecords.get(page)
+                            if (record) {
+                                record.status = 'quarantined'
+                                record.reason = info.diagnostics.slice(0, 3).join('; ')
+                            }
+                            continue
+                        }
                         if (repairable) {
                             // Diagnostics are sanitized by the unit against its own sandbox and
                             // by this lane against the two checkouts, so a repair prompt carries
@@ -2133,7 +2263,7 @@ async function proposeCloudPages({
                             }))
                             let repaired
                             try {
-                                repaired = await state.unit.repair({ diagnostics: sanitized })
+                                repaired = await state.unit.repair({ diagnostics: sanitized, timeoutMs: budget.turnTimeout(timeoutMs) })
                             } catch (error) {
                                 state.repairs = state.unit.repairTurns
                                 const reason = repairFailure(error)
@@ -2275,10 +2405,17 @@ async function proposeCloudPages({
         }
 
         // A repair-transport failure is a degraded run even when other pages landed: the report
-        // names the page, and the document says the lane did not complete normally.
-        if (degradedPages.size > 0) {
+        // names the page, and the document says the lane did not complete normally. A page whose
+        // first turn never started because the wall clock ran out is a different, also honest,
+        // reason: the run delivered its finished drafts and the summary names what it skipped.
+        if (degradedPages.size > 0 || deadlineSkippedPages.length > 0) {
+            const reasons = []
+            if (degradedPages.size > 0) reasons.push(`a repair turn failed and its page was degraded: ${[...new Set(degradedPages.values())].join('; ')}`)
+            if (deadlineSkippedPages.length > 0) {
+                reasons.push(`the wall-clock budget (--deadline-ms=${deadlineMs}) ran out before these pages' first turn: ${[...new Set(deadlineSkippedPages)].sort().join(', ')}`)
+            }
             document.degraded = true
-            document.degraded_reason = `a repair turn failed and its page was degraded: ${[...new Set(degradedPages.values())].join('; ')}`
+            document.degraded_reason = reasons.join('; ')
         }
         // Deterministic document order: by page, then id.
         document.items = [...accepted].sort((left, right) => {
@@ -2405,6 +2542,8 @@ async function main() {
         maxDiffBytes: args.has('max-diff-bytes') ? Number(args.get('max-diff-bytes')) : DEFAULT_MAX_DIFF_BYTES,
         maxGateBuilds: args.has('max-gate-builds') ? Number(args.get('max-gate-builds')) : DEFAULT_MAX_GATE_BUILDS,
         maxRepairTurns: args.has('max-repair-turns') ? Number(args.get('max-repair-turns')) : DEFAULT_MAX_REPAIR_TURNS,
+        maxConcurrency: args.has('max-concurrency') ? Number(args.get('max-concurrency')) : DEFAULT_MAX_CONCURRENCY,
+        deadlineMs: args.has('deadline-ms') ? Number(args.get('deadline-ms')) : DEFAULT_DEADLINE_MS,
         sandboxMode: args.get('sandbox-mode') ?? 'danger-full-access',
         scratchRoot: args.get('agent-scratch-root') ?? null,
         sandboxRoot: args.get('sandbox') ?? null,

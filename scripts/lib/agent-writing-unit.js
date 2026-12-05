@@ -248,8 +248,13 @@ function prepareWritingUnit({
     canRepair() {
       return repairTurns < maxRepairTurns
     },
-    async run(turnPrompt = prompt) {
-      return runThread({ prompt: turnPrompt, workingDirectory: outDir, unit: { unitId, ...unit } })
+    /**
+     * Run one turn. `options` are forwarded to the caller's `runThread` (CA-WP10 uses
+     * `timeoutMs` to cap a turn by what is left of the run's wall-clock budget); the pool
+     * cannot let them override the prompt, the workspace or the unit identity.
+     */
+    async run(turnPrompt = prompt, options = {}) {
+      return runThread({ ...options, prompt: turnPrompt, workingDirectory: outDir, unit: { unitId, ...unit } })
     },
     /**
      * Collect the declared outputs (`draft.md` and/or `flags.json`). An empty
@@ -290,7 +295,7 @@ function prepareWritingUnit({
      * turn; a transport failure is retried `transportAttempts` times and then
      * thrown, so the caller degrades the unit instead of losing the run.
      */
-    async repair({ diagnostics, validate } = {}) {
+    async repair({ diagnostics, validate, ...options } = {}) {
       if (!handle.canRepair()) return { exhausted: true, turn: repairTurns, text: undefined }
       repairTurns += 1
       const sanitized = (Array.isArray(diagnostics) ? diagnostics : [diagnostics])
@@ -303,7 +308,7 @@ function prepareWritingUnit({
       let lastError = null
       for (let attempt = 0; attempt < transportAttempts; attempt += 1) {
         try {
-          await handle.run(repairPrompt)
+          await handle.run(repairPrompt, options)
           lastError = null
           break
         } catch (error) {

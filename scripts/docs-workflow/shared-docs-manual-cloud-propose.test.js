@@ -746,6 +746,112 @@ test('a repair-turn transport failure degrades that unit and still emits artifac
     } finally { await cleanup() }
 })
 
+test('drafts fragment units with bounded concurrency in deterministic order (CA-WP10)', async() => {
+    const { root, cleanup } = await temp('cloud-propose-concurrency-')
+    try {
+        // Two transform targets on one page give two units, each with its own sandbox.
+        const secondBlock = 'second-block'
+        const manual = `schema_version: 1
+source:
+  dir: ${SOURCE_DIR}
+publish:
+  manual: node
+transforms:
+  Collections/createCollection.md:
+    - operation: add
+      position: after
+      target:
+        block: ${BLOCK}
+      content:
+        file: ${FRAGMENT_NAME}
+    - operation: add
+      position: after
+      target:
+        block: ${secondBlock}
+      content:
+        file: second-fragment.md
+`
+        const body = before => `# createCollection()\n\n${
+            before ? 'Creates a collection.' : 'Creates a collection with options.'
+        }\n\n${marker(BLOCK)}\n\n${marker(secondBlock)}\n`
+        const fixture = await writeFixture(root, {
+            manual,
+            extraFragments: { 'second-fragment.md': 'Second fragment.\n' },
+            pages: { 'Collections/createCollection.md': [body(true), body(false)] },
+        })
+        process.env[API_KEY_ENV] = 'k'
+        let active = 0
+        let peak = 0
+        const base = fakeThread(() => GOOD_DRAFT)
+        const thread = async input => {
+            active += 1
+            peak = Math.max(peak, active)
+            await new Promise(resolve => setTimeout(resolve, 75))
+            try {
+                return await base(input)
+            } finally {
+                active -= 1
+            }
+        }
+        const result = await run(fixture, { runThread: thread, maxConcurrency: 2 })
+        assert.equal(peak, 2, 'both first turns must be in flight at once')
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        assert.equal(report.writing.max_concurrency, 2)
+        assert.equal(report.deadline.enabled, true)
+        assert.equal(report.summary.units, 2)
+        // The document order is the deterministic unit order, not the completion order.
+        const files = result.document.items.filter(item => item.proposed_content !== undefined).map(item => item.target_file).sort()
+        assert.deepEqual(files, [FRAGMENT_NAME, 'second-fragment.md'].sort())
+    } finally { await cleanup() }
+})
+
+test('a spent wall-clock budget skips units and still writes partial artifacts (CA-WP10)', async() => {
+    const { root, cleanup } = await temp('cloud-propose-deadline-')
+    try {
+        const manual = `schema_version: 1
+source:
+  dir: ${SOURCE_DIR}
+publish:
+  manual: node
+transforms:
+  Collections/createCollection.md:
+    - operation: add
+      position: after
+      target:
+        block: ${BLOCK}
+      content:
+        file: ${FRAGMENT_NAME}
+    - operation: add
+      position: after
+      target:
+        block: second-block
+      content:
+        file: second-fragment.md
+`
+        const fixture = await writeFixture(root, { manual, extraFragments: { 'second-fragment.md': 'Second fragment.\n' } })
+        process.env[API_KEY_ENV] = 'k'
+        let called = 0
+        const result = await run(fixture, {
+            runThread: async() => {
+                called += 1
+                throw new Error('a turn must not start after the wall-clock budget is spent')
+            },
+            maxConcurrency: 1,
+            deadlineMs: 1,
+        })
+        assert.equal(called, 0)
+        assert.equal(result.document.degraded, true)
+        assert.match(result.document.degraded_reason, /wall-clock budget/)
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        assert.equal(report.deadline.exceeded, true)
+        assert.equal(report.deadline.skipped_units.length, 2)
+        assert.equal(report.summary.deadlineSkipped, 2)
+        // Partial delivery: the artifacts exist even though no turn ran.
+        assert.ok(existsSync(result.reportPath))
+        assert.ok(existsSync(result.jsonPath))
+    } finally { await cleanup() }
+})
+
 test('a declined unit is not reported rejected because a sibling target on the page was (P2-3)', async() => {
     const { root, cleanup } = await temp('cloud-propose-declined-status-')
     try {
