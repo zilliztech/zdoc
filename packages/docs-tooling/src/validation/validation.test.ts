@@ -1190,11 +1190,31 @@ describe('docs-tooling CLI boundary', () => {
     writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/content/en/reference/cli/cli/fresh.md'), '# fresh\n');
     mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/generated/en/sidebars'), {recursive: true});
     writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/generated/en/sidebars/cli.sidebar.js'), 'module.exports = ["fresh"]\n');
+    // The en lane also stages the ja-JP localization of the generated CLI pages.
+    mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli'), {recursive: true});
+    writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli/fresh.md'), '# fresh\n');
     mkdirSync(path.join(repositoryRoot, 'content/en/reference/cli/cli'), {recursive: true});
     writeFileSync(path.join(repositoryRoot, 'content/en/reference/cli/cli/stale.md'), '# stale\n');
     for (const retired of ['content/en/reference/cli/v0.1', 'content/en/reference/cli/v1.3']) {
       mkdirSync(path.join(repositoryRoot, retired), {recursive: true});
       writeFileSync(path.join(repositoryRoot, retired, 'retired.md'), '# retired\n');
+    }
+    // CLI publishes from the in-repo command fragments; the en lane validates
+    // the en and ja-JP derivation manifests against that fragment set.
+    const fragmentRoot = path.join(repositoryRoot, 'packages/docs-tooling/src/reference/cli/meta/commands');
+    mkdirSync(fragmentRoot, {recursive: true});
+    writeFileSync(path.join(fragmentRoot, 'Fixture.json'), '{}\n');
+    const fragmentHash = createHash('sha256').update('{}\n').digest('hex');
+    for (const locale of ['en', 'ja-JP']) {
+      // Derivation manifests travel inside the stage; publish validates them there.
+      mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/generated', locale, 'manifests'), {recursive: true});
+      writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/generated', locale, 'manifests', 'cli-derivation.json'), `${JSON.stringify({
+        schemaVersion: 1,
+        locale,
+        fragmentHashes: {'Fixture.json': fragmentHash},
+        toolingSha: 'a'.repeat(40),
+        generatedAt: '2026-01-01T00:00:00.000Z',
+      })}\n`);
     }
     writeDiagnosticsFixture(repositoryRoot, 'cli', 'en', 'tmp/docs-tooling/en/cli');
 
