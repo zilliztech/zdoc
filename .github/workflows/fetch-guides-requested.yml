@@ -272,6 +272,12 @@ jobs:
   assemble_guides_en:
     needs: [prepare, produce_guides_sources_en, render_guides_tables_en]
     if: ${{ needs.produce_guides_sources_en.outputs.status == 'artifact_ready' && needs.render_guides_tables_en.result == 'success' }}
+    # `_assemble-guides.yml` saves the pnpm cache, so its token needs `actions: write`. A
+    # reusable workflow can only reduce its caller's permissions, and a caller that grants less
+    # makes GitHub reject the whole run at startup before any job starts.
+    permissions:
+      contents: read
+      actions: write
     uses: ./.github/workflows/_assemble-guides.yml
     with:
       site: en
@@ -293,6 +299,10 @@ jobs:
   assemble_guides_zh:
     needs: [prepare, produce_guides_sources_zh, render_guides_tables_zh]
     if: ${{ needs.produce_guides_sources_zh.outputs.status == 'artifact_ready' && needs.render_guides_tables_zh.result == 'success' }}
+    # Same ceiling as the English assemble call above; see the note there.
+    permissions:
+      contents: read
+      actions: write
     uses: ./.github/workflows/_assemble-guides.yml
     with:
       site: zh-CN
