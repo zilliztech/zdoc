@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "shared-docs-cloud-proposals-snapshot",
+  "group": "node",
+  "mode": "cloud-pages",
+  "staged": true,
+  "pr_head": "f73233573c9d4a430cd52afba14f5196a376ebb0",
+  "proposals_sha256": "2afd1288db763eb12c16773d8a22a6f7d3d61575becb14be84ec14f0be243936",
+  "decisions": [],
+  "items": [
+    {
+      "id": "verify2-cloud-telemetry-note",
+      "page": "Client/getTelemetry.md",
+      "kind": "update_cloud_page",
+      "target_file": "getTelemetry.md",
+      "channel": "both",
+      "new_page": false,
+      "content_sha256": "162eb5af6bdb2157f7d065b42ed7edc96769fd1e7f0abca7c0cd6f7bce61b1bb",
+      "summary": "Note that telemetry is Cloud-only (verification fixture).",
+      "evidence": [],
+      "gate": "build-proven (0 build(s))",
+      "preservation": {
+        "page": "Client/getTelemetry.md",
+        "file": "getTelemetry.md",
+        "headings_before": 2,
+        "headings_after": 2,
+        "headings_added": [],
+        "headings_removed": [],
+        "heading_shrinkage": false,
+        "bytes_before": 1985,
+        "bytes_after": 2065,
+        "bytes_delta": 80
+      }
+    },
+    {
+      "id": "verify2-new-cloud-session",
+      "page": "Client/CloudSession.md",
+      "kind": "update_cloud_page",
+      "target_file": "cloud-session.md",
+      "channel": "next",
+      "new_page": true,
+      "content_sha256": "e113c3798efb8fc8dde1ea067ed24e2005b742b71fbfd9eed0e7ccd3bfceeaa3",
+      "summary": "Register a Cloud-only page absent upstream (verification fixture).",
+      "evidence": [
+        {
+          "source": "milvus-io/milvus-sdk-node",
+          "ref": "milvus/MilvusClient.ts:92"
+        }
+      ],
+      "gate": "build-proven in the sandbox; not written to this branch"
+    }
+  ],
+  "advisory": [],
+  "proposed_content": {
+    "verify2-new-cloud-session": "# CloudSession()\n\nThis page covers the Zilliz Cloud-only `session()` operation. It binds the client to a cluster by sending the cluster identifier as the `cluster_id` routing parameter on every request.\n\n```typescript\nmilvusClient.session(clusterId)\n```\n\n**PARAMETERS:**\n\n- **clusterId** (*string*) -\n\n    The identifier of the Zilliz Cloud cluster that serves this client.\n\n**RETURNS:**\n\n*void*\n\n**EXAMPLE:**\n\n```typescript\nconst milvusClient = new MilvusClient({\n    address: \"https://in01-xxxxxxxx.aws-us-west-2.vectordb.zillizcloud.com:19530\",\n    token: \"YOUR_API_KEY\",\n})\n\nmilvusClient.session(\"in01-xxxxxxxxxxxxxxxx\")\n```\n"
+  },
+  "not_proposed": []
+}
