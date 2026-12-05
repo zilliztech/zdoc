@@ -61,6 +61,9 @@ jobs:
       # master work is informational and never fails the job.
       - name: Scan release drift
         id: scan
+        # Every secret in this fallback chain is a contents:read token on the
+        # same private monorepo (design/13 D9 reuses the REST credentials); the
+        # dedicated CLI_UPSTREAM_GITHUB_TOKEN wins when it is provisioned.
         env:
           CLI_UPSTREAM_GITHUB_TOKEN: ${{ secrets.CLI_UPSTREAM_GITHUB_TOKEN || secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
