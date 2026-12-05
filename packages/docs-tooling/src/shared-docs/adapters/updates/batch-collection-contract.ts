@@ -67,6 +67,18 @@ export const RetainedPageSchema = z.strictObject({pageId: BatchPageIdSchema, req
   requestBytes: BatchCountSchema.max(32 * 1024 * 1024), responseSha256: DigestSchema, responseBytes: BatchCountSchema.max(BATCH_WIRE_LIMIT),
   materialRef: BatchBlobRefSchema, materialDigest: DigestSchema})
 export type RetainedPage = z.infer<typeof RetainedPageSchema>
+export const BatchShardMeasurementSchema = z.strictObject({pageId: BatchPageIdSchema, elapsedMs: BatchCountSchema,
+  responseBytes: BatchCountSchema.max(BATCH_WIRE_LIMIT), materialBytes: BatchCountSchema.max(BATCH_BLOB_LIMIT),
+  authenticationMs: BatchCountSchema.optional()})
+export const BatchShardManifestSchema = z.strictObject({kind: z.literal('guides-batch-shard-v1'),
+  shardIndex: z.number().int().nonnegative(), shardCount: z.number().int().positive().max(32),
+  base: BatchBaseSchema, pages: z.array(RetainedPageSchema).refine(v => ordered(v, p => p.pageId)),
+  measurements: z.array(BatchShardMeasurementSchema).refine(v => ordered(v, m => m.pageId)),
+  blobs: z.array(BatchBlobRefSchema).refine(v => ordered(v, b => b.sha256))})
+  .refine(m => m.shardIndex < m.shardCount, 'Invalid shard index')
+  .refine(m => m.pages.length === m.measurements.length && m.pages.every((p, i) => p.pageId === m.measurements[i].pageId),
+    'Shard pages and measurements must match')
+export type BatchShardManifest = z.infer<typeof BatchShardManifestSchema>
 export const BatchDiscoveryCommitmentSchema = z.strictObject({base: BatchBaseSchema, reportRef: BatchBlobRefSchema,
   edgeLedgerRef: BatchBlobRefSchema, introductionOrderRef: BatchBlobRefSchema})
 export const BatchMaterialsSchema = z.strictObject({base: BatchBaseSchema, pages: z.array(RetainedPageSchema).refine(v => ordered(v, p => p.pageId))})
@@ -415,7 +427,22 @@ export function batchGitInventoryReader(
 }
 
 export function validateBatchWire(value: unknown, expected: BatchRenderRequest) {
-  const wire = BatchMaterialWireSchema.parse(value), header = wire.material
+  const wire = BatchMaterialWireSchema.parse(value)
+  const blobs = new Map(wire.blobs.map(b => [b.ref.sha256, b]))
+  return validateBatchMaterial(wire.material, expected, ref => {
+    const entry = blobs.get(ref.sha256)
+    if (!entry || entry.ref.bytes !== ref.bytes || entry.ref.path !== ref.path) throw Error('BATCH_MATERIAL_GRAPH_INCOMPLETE')
+    return decodeBatchBlob(ref, entry.base64)
+  }, blobs.size)
+}
+
+export function validateBatchMaterial(
+  rawHeader: unknown,
+  expected: BatchRenderRequest,
+  readBlob: (ref: BatchBlobRef) => Buffer,
+  expectedBlobCount?: number,
+) {
+  const header = BatchPageMaterialHeaderSchema.parse(rawHeader)
   const base = {origin: expected.origin, session: expected.session, pins: expected.pins}
   if (!Buffer.from(canonicalBytes(header.base)).equals(Buffer.from(canonicalBytes(base))) || header.pageId !== expected.pageId ||
       header.rawMaterialRefs.some((r, i) => r.commit !== [header.current, header.oldNext, base.pins.source][i]) ||
@@ -423,11 +450,13 @@ export function validateBatchWire(value: unknown, expected: BatchRenderRequest) 
   if (header.renderedManualRefs.length !== 3 * header.targets.length || header.targets.some(target => batchRoles.some(role =>
       header.renderedManualRefs.filter(m => m.role === role && m.manual === target.manual && m.path === target.path).length !== 1))) throw Error('BATCH_MANUAL_COVERAGE_INVALID')
   // Validate the complete typed graph. Raw bytes are never accepted by walking arbitrary object keys.
-  const blobs = new Map(wire.blobs.map(b => [b.ref.sha256, b])), reached = new Set<string>()
+  const reached = new Set<string>()
   function bytes(ref: BatchBlobRef) {
-    const entry = blobs.get(ref.sha256)
-    if (!entry || entry.ref.bytes !== ref.bytes || entry.ref.path !== ref.path) throw Error('BATCH_MATERIAL_GRAPH_INCOMPLETE')
-    reached.add(ref.sha256); return decodeBatchBlob(ref, entry.base64)
+    BatchBlobRefSchema.parse(ref)
+    const raw = readBlob(ref)
+    if (raw.length !== ref.bytes || batchSha256(raw) !== ref.sha256) throw Error('BATCH_BLOB_BINDING_INVALID')
+    reached.add(ref.sha256)
+    return raw
   }
   function object<T>(ref: BatchBlobRef, schema: z.ZodType<T>): T {
     // Each typed edge is validated, even where identical bytes are shared by distinct roles.
@@ -625,8 +654,8 @@ export function validateBatchWire(value: unknown, expected: BatchRenderRequest) 
     validateBatchMaterialDetail(detail, header, config, projection)
     for (const observation of detail.observations) object(observation.diagnosticsRef, BatchDiagnosticsSchema)
   }
-  if (reached.size !== blobs.size) throw Error('BATCH_MATERIAL_ORPHAN_BLOB')
-  return {header, projection, trees, inventories, inventoriesByRef, history, config, namespace, images, detail}
+  if (expectedBlobCount !== undefined && reached.size !== expectedBlobCount) throw Error('BATCH_MATERIAL_ORPHAN_BLOB')
+  return {header, projection, trees, inventories, inventoriesByRef, history, config, namespace, images, detail, reached}
 }
 
 export function validateBatchMaterialDetail(detail: BatchMaterialDetail, header: BatchPageMaterialHeader,
