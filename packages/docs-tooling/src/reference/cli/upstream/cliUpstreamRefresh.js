@@ -218,7 +218,9 @@ async function runRefresh({
     targetVersion = null,
     apply = false,
     extract = extractUpstreamSkeleton,
-    now = () => new Date().toISOString(),
+    // The lock's lastVerifiedAt is a whole-second ISO timestamp (the contract
+    // test pins that shape); Date#toISOString carries milliseconds.
+    now = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
     outDir = null,
 }) {
     const {lock, source} = loadCliUpstreamLock(lockPath)

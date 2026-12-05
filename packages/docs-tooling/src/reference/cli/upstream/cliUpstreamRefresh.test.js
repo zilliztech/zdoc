@@ -293,6 +293,21 @@ test('apply writes the lock and skeleton together and the written pair re-valida
     assert.equal(skeleton.source.release, '2.0.6')
 })
 
+test('the default timestamp is whole-second ISO so the lock contract accepts it', async () => {
+    const {lockPath, skeletonPath} = makeLockDir()
+    await runRefresh({
+        lockPath,
+        skeletonPath,
+        fragments: [],
+        fetchImpl: fakeFetch({versions: versionsFixture()}),
+        tokens: {private: 't'},
+        extract: ({source}) => skeletonFor(source),
+        apply: true,
+    })
+    const {source} = loadCliUpstreamLock(lockPath)
+    assert.match(source.lastVerifiedAt, /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$/)
+})
+
 test('a failed extraction leaves the committed lock untouched even with apply', async () => {
     const {lockPath, skeletonPath} = makeLockDir()
     const before = fs.readFileSync(lockPath, 'utf8')
