@@ -312,6 +312,50 @@ it('validates probe facts independently of Git', () => {
   expect(found[0].message).toContain('b')
 })
 
+it('finds a short-key anchor after many substring-only matches in one file', async () => {
+  // `cu` is a two-letter key; `constructor` and `custom` contain it on dozens of lines. A
+  // per-file cap on the concatenated-form probe would stop before `cuSize` and call a live
+  // anchor dead, failing the run closed for no reason.
+  // Every noise line contains a substring match for both probe tokens (`cu` in `custom`, and
+  // `size`, the alias token), without ever normalizing to the `cu` class itself.
+  const noise = Array.from({ length: 40 }, (_, index) => `  constructor${index}() { return custom${index} + size${index} }`).join('\n')
+  const file = [
+    // The class name must not itself normalize to a `cu` token: otherwise the first matching
+    // line satisfies the key and the cap starvation this test guards against never happens.
+    'export class NoiseBox {',
+    noise,
+    '}',
+    'export interface ComputeUnits {',
+    '  cuSize?: string;',
+    '}',
+    '',
+  ].join('\n')
+  const fixture = await tempFixture({
+    'milvus/bulkwriter/ComputeUnits.ts': { before: file, after: `${file}// touched\n` },
+  })
+  const config = `schema_version: 1
+sources:
+  - id: sdk
+    repository: milvus-io/milvus-sdk-node
+    track: master
+    paths:
+      - milvus/**
+watchers:
+  - name: compute-units
+    source: sdk
+    paths:
+      - milvus/bulkwriter/ComputeUnits.ts
+    symbols:
+      - semantic:cu
+    cloud_pages:
+      - Volume/ComputeUnits.md
+`
+  const diff = await extract(config, fixture)
+  const probe = diff.anchors.find(anchor => anchor.anchor === 'semantic:cu')
+  expect(probe?.via).toBe('normalized')
+  expect(probe?.evidence).toContain('milvus/bulkwriter/ComputeUnits.ts')
+})
+
 // ---------------------------------------------------------------------------
 // T0 / T1 / T2 attribution
 // ---------------------------------------------------------------------------

@@ -20,8 +20,12 @@ import { isCommit, isRepositoryPath } from '../core/yaml'
 const GIT_OUTPUT_LIMIT = 32 * 1024 * 1024
 const GIT_TIMEOUT_MS = 30_000
 const DEFAULT_MAX_DIFF_BYTES = 256 * 1024
-/** Anchors are semantic, so a single grep is enough to prove one exists; the cap keeps a
- * one-word key from streaming a whole generated file through the parser. */
+/** Per-file cap for the word-exact probe, where every hit is already a candidate spelling.
+ *
+ * The concatenated-form probe deliberately has no cap: a short key such as `cu` appears inside
+ * `constructor`/`custom` on dozens of lines, and a cap would stop before the one line that
+ * really carries the class (`cuSize`) and report a live anchor as dead. It scans every
+ * matching line and relies on `maxBufferBytes` for the hard bound. */
 const ANCHOR_GREP_MATCH_LIMIT = 25
 
 /** Process bounds a caller may override; the defaults suit an SDK checkout, and tests use
@@ -865,12 +869,14 @@ export async function probeCloudSourceAnchor(input: CloudSourceAnchorProbeInput)
       if (failure) throw new CloudSourceDiffError(failure, gitFailureMessage(failure, word, limits))
     }
   }
-  // Longest token first: `organization` before `org`, so the probe does not drown in noise.
+  // The concatenated form probe: every key token plus the longest alias token, scanned in full
+  // (no `-m`). A short token matches words that merely contain it, but each matched line's
+  // identifiers are normalized, so only a real `cuSize`-style occurrence can satisfy the key.
   const probeTokens = [...cloudClass.keyTokens, ...cloudClass.aliases.flat()].sort((left, right) => right.length - left.length)
   const candidates = new Set([...cloudClass.keyTokens, ...probeTokens.slice(0, 1)])
   for (const token of candidates) {
     const loose = await gitResult(input.repository,
-      ['grep', '-n', '-i', '-F', '-I', '-m', String(ANCHOR_GREP_MATCH_LIMIT), '-e', token, input.pin, '--', ...pathspecs],
+      ['grep', '-n', '-i', '-F', '-I', '-e', token, input.pin, '--', ...pathspecs],
       limits)
     if (loose.status !== 0) {
       const failure = transportFailure(loose)
