@@ -1164,7 +1164,6 @@ async function proposeCloudPages({
     const index = buildPageIndex({ manual, upstreamPages })
     const productNames = loadProductNameRules(groupDir, groupName)
 
-    const diffByWatcher = new Map(diff.watchers.map(watcher => [watcher.name, watcher]))
     // The unit of attribution is the page (CA-WP9). `attributionByPage` is what this run may
     // honestly say about each page: the hunks that hit it, and the evidence for why.
     const attributionByPage = new Map()
