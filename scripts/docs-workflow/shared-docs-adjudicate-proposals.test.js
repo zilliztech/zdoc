@@ -585,3 +585,65 @@ test('the gate CLI prints a machine-readable verdict', async () => {
         assert.equal(allowed.concurrency_group, 'shared-docs-cloud-pages-lane-node')
     } finally { await cleanup() }
 })
+test('staging-mode defer of a new page records only the ledger', async () => {
+    const { root, cleanup } = await temp('adjudicate-newpage-defer-')
+    try {
+        const newPage = item({ id: 'cp-new', page: 'Volume/VolumeSnapshot.md', new_page: true, target_file: 'VolumeSnapshot.md', channel: 'next' })
+        const fixture = await makeFixture(root, {
+            items: [newPage],
+            bodies: { 'cp-new': '# VolumeSnapshot\n\nSnapshot API.\n' },
+            tipFiles: {},
+        })
+        const manualBefore = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        const result = await run(fixture, reply(fixture, [{ id: 'cp-new', action: 'defer' }]))
+        assert.equal(resultReport(result).counts.deferred, 1)
+        assert.equal(resultReport(result).counts.removed, 0)
+        assert.equal(fs.existsSync(path.join(fixture.group, 'content', 'volume-snapshot.md')), false)
+        assert.equal(await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8'), manualBefore)
+        const deferred = adjudication.deferredEntries(readAdjudication({ groupDir: fixture.group, group: 'node', mode: 'cloud-pages' }).state)
+        assert.equal(deferred.length, 1)
+        assert.equal(deferred[0].page, 'Volume/VolumeSnapshot.md')
+        assert.equal(deferred[0].base_pin, SHA('c'))
+    } finally { await cleanup() }
+})
+
+test('the committed command is pushed to the candidate branch non-forcefully', async () => {
+    const { root, cleanup } = await temp('adjudicate-push-')
+    try {
+        const fixture = await makeFixture(root)
+        const remote = path.join(root, 'remote.git')
+        git(root, ['init', '--quiet', '--bare', remote])
+        const result = await run(fixture, reply(fixture, [{ id: 'cp-001', action: 'reject', reason: 'no' }]), { push: true, remote })
+        assert.equal(resultReport(result).pushed, true)
+        assert.equal(resultReport(result).committed, true)
+        const head = git(fixture.repo, ['rev-parse', 'HEAD'])
+        assert.equal(git(remote, ['rev-parse', `refs/heads/${fixture.branch}`]), head)
+        assert.equal(await readFile(path.join(fixture.group, 'content', 'VolumeManager.md'), 'utf8'), OLD_BODY)
+    } finally { await cleanup() }
+})
+
+test('both lanes place the adjudication template before any truncatable appendix', () => {
+    // A truncated reply block would be a malformed command, so the structural contract is that
+    // the template append precedes the budgeted `append_pr_section` helper in both lanes.
+    for (const file of ['../../.github/workflows/shared-docs-cloud-pages-refresh.yml', '../../.github/workflows/shared-docs-manual-update.yml']) {
+        const source = fs.readFileSync(path.join(__dirname, file), 'utf8')
+        const templateAt = Math.max(source.indexOf('cat "$template" >> "$body"'), source.indexOf('cat "$template" >> "$body"'))
+        const appendAt = source.indexOf('append_pr_section() {')
+        assert.ok(templateAt > 0, `${file}: template append`)
+        assert.ok(appendAt > 0, `${file}: append_pr_section`)
+        assert.ok(templateAt < appendAt, `${file}: the template must be written before the truncatable appendices`)
+        assert.ok(source.includes('adjudication-template.md'), `${file}: template source`)
+        assert.ok(source.includes('--pr-head'), `${file}: snapshot head binding`)
+        assert.ok(source.includes('cloud-pages-adjudication.json') || source.includes('cloud-proposals-adjudication.json'), `${file}: snapshot git add`)
+        assert.ok(source.includes('--delete'), `${file}: stale branch cleanup`)
+        assert.ok(source.includes('Stale closed'), `${file}: single-flight stale notice`)
+    }
+    const adjudicate = fs.readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-proposals-adjudicate.yml'), 'utf8')
+    assert.ok(!/AGENTIC|DEEPSEEK|OPENAI/.test(adjudicate), 'the adjudicate workflow must carry no model credential')
+    assert.match(adjudicate, /permissions:\n  contents: read\n/)
+    assert.match(adjudicate, /issue_comment:\n    types: \[created\]/)
+    assert.match(adjudicate, /--comment-file/)
+    const apply = fs.readFileSync(path.join(__dirname, '../../.github/workflows/_shared-docs-adjudicate-apply.yml'), 'utf8')
+    assert.match(apply, /concurrency:\n  group: \$\{\{ inputs\.concurrency_group \}\}/)
+    assert.ok(!/AGENTIC|DEEPSEEK|OPENAI/.test(apply), 'the writer must carry no model credential')
+})
