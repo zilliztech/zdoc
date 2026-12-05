@@ -1,0 +1,99 @@
+name: cli upstream drift watchdog
+
+on:
+  schedule:
+    - cron: '43 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cli-upstream-drift-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out immutable tooling revision
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      # The extractor imports the pinned click tree; Click and the CLI's light
+      # runtime dependencies are installed here and nowhere else in the build
+      # chain (design/13 §3.1). The CLI package itself is never installed.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: packages/docs-tooling/src/reference/cli/upstream/python/requirements.txt
+
+      - name: Install extractor dependencies
+        run: pip install -r packages/docs-tooling/src/reference/cli/upstream/python/requirements.txt
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # With Python + Click installed this suite runs its reflection tests
+      # against a throwaway Click package; the plain PR job reports them as
+      # skips because the Node toolchain does not own a Python runtime.
+      - name: Run the CLI upstream suite
+        run: pnpm test:cli-upstream
+
+      # Read-only: the lock pins a released version and is never written here.
+      # Pins move only through reviewed refresh PRs, so this workflow reports
+      # a new published release and never opens one. A newer release exits
+      # nonzero on purpose: it is the action signal, and a green scheduled run
+      # would let the docs stay pinned while the product ships. Unreleased
+      # master work is informational and never fails the job.
+      - name: Scan release drift
+        id: scan
+        # Every secret in this fallback chain is a contents:read token on the
+        # same private monorepo (design/13 D9 reuses the REST credentials); the
+        # dedicated CLI_UPSTREAM_GITHUB_TOKEN wins when it is provisioned.
+        env:
+          CLI_UPSTREAM_GITHUB_TOKEN: ${{ secrets.CLI_UPSTREAM_GITHUB_TOKEN || secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/cli-upstream/drift-watchdog.js --out tmp/cli-upstream-watchdog
+
+      # Reproducibility gate: re-extract the pinned commit and require the
+      # committed skeleton to match it exactly. A mismatch means the gap list
+      # was derived from a stale or hand-edited baseline. Runs after a drift
+      # failure too, so the evidence covers the whole lane.
+      - name: Verify skeleton and refresh the gap list
+        if: ${{ always() }}
+        env:
+          CLI_UPSTREAM_GITHUB_TOKEN: ${{ secrets.CLI_UPSTREAM_GITHUB_TOKEN || secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}
+        run: |
+          node packages/docs-tooling/src/reference/cli/upstream/cliUpstreamGap.js \
+            --verify-skeleton \
+            --out tmp/cli-upstream-watchdog/gap
+
+      - name: Upload drift report
+        if: ${{ always() && hashFiles('tmp/cli-upstream-watchdog/watchdog-report.json') != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: cli-upstream-drift-${{ github.run_id }}
+          path: tmp/cli-upstream-watchdog
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Append report to step summary
+        if: ${{ always() }}
+        run: |
+          test -f tmp/cli-upstream-watchdog/watchdog-report.md || { echo '::notice::No watchdog report was produced; see the scan step for the failure.'; exit 0; }
+          cat tmp/cli-upstream-watchdog/watchdog-report.md >> "$GITHUB_STEP_SUMMARY"
+          test ! -f tmp/cli-upstream-watchdog/gap/gap-report.md || cat tmp/cli-upstream-watchdog/gap/gap-report.md >> "$GITHUB_STEP_SUMMARY"
