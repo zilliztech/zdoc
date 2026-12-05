@@ -50,6 +50,11 @@ const { parseGroupManual, DEFAULT_MAX_PROMPT_BYTES } = require('./shared-docs-ma
 
 const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')
 const { loadTypeScript } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'load-typescript'))
+const {
+    CloudAdjudicationError,
+    adjudication,
+    readAdjudication,
+} = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'cloud-adjudication-state'))
 const { AGENT_SANDBOX_MODES, DEFAULT_REASONING_EFFORT, runAgentThread } =
     require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'agent-thread'))
 const { defaultScratchRoot, prepareWritingUnit } =
@@ -680,6 +685,7 @@ async function proposeCloudContent({
     // the upstream page facts every check and repair needs.
     const targets = []
     const pageOutcomes = []
+    const pagesByPageSeed = new Set(candidatePages)
     for (const page of candidatePages) {
         const diff = readUpstreamDiff(repoPath, sourceDir, report.from, report.to, page)
         const activeRules = (declaredByPage.get(page) ?? []).filter(rule => rule.channel !== 'current')
@@ -724,6 +730,64 @@ async function proposeCloudContent({
         timeoutMs,
     }))
 
+    // The adjudication ledger is the durable record of human decisions (CA-WP7). It is read
+    // before any paid turn so a rejected fragment never consumes budget again, and a deferred
+    // one is revived below.
+    let adjudicationState
+    try {
+        adjudicationState = readAdjudication({ groupDir, group: groupName, mode: 'shared-page' }).state
+    } catch (error) {
+        if (error instanceof CloudAdjudicationError) fail(error.message)
+        throw error
+    }
+
+    // Defer revival (global review gap 1). A `defer` in the candidate PR removed the fragment's
+    // bytes, and merging that PR advanced the lock past the source range — without reviving from
+    // the recorded range the next run would diff nothing and `defer` would equal `reject`. Each
+    // pending defer candidate is re-drafted from its recorded `base_pin`, which is a superset of
+    // the original range when the tracking head moved further. The entry disappears as soon as a
+    // later accept/reject supersedes it.
+    const revivedTargets = []
+    const revivalSkipped = []
+    for (const entry of adjudication.deferredEntries(adjudicationState)) {
+        if (entry.target_file === undefined) continue
+        if (targets.some(target => target.page === entry.page && target.file === entry.target_file)) continue
+        if (revivedTargets.length >= MAX_CHANGED_PAGES) {
+            revivalSkipped.push({ page: entry.page, target_file: entry.target_file, reason: `more than ${MAX_CHANGED_PAGES} pending deferrals in one run` })
+            continue
+        }
+        const rules = (declaredByPage.get(entry.page) ?? [])
+            .filter(rule => rule.channel !== 'current' && rule.content?.file && normalizeContentFile(rule.content.file) === entry.target_file)
+        if (rules.length === 0) {
+            revivalSkipped.push({ page: entry.page, target_file: entry.target_file, reason: 'the deferred target is no longer declared in manual.yaml transforms' })
+            continue
+        }
+        if (typeof entry.base_pin !== 'string' || typeof entry.head_pin !== 'string') {
+            revivalSkipped.push({ page: entry.page, target_file: entry.target_file, reason: 'the defer entry records no source range' })
+            continue
+        }
+        // Start at the recorded base, end at this run's tracking head: a superset of the deferred
+        // range that also covers anything that moved since, so the revived draft cannot be based
+        // on a source state that has already been published.
+        const diff = readUpstreamDiff(repoPath, sourceDir, entry.base_pin, report.to, entry.page)
+        const fullHead = readUpstreamFile(repoPath, sourceDir, report.to, entry.page)
+        targets.push({ page: entry.page, file: entry.target_file, rules, diff, fullHead, revived: true })
+        revivedTargets.push({ page: entry.page, target_file: entry.target_file, from: entry.base_pin, to: report.to, comment_id: entry.comment_id })
+        validationContext.pages.add(entry.page)
+        allowedPages.add(entry.page)
+        pageOutcomes.push({
+            page: entry.page,
+            diffAvailable: diff.available,
+            diffBytes: Buffer.byteLength(diff.text, 'utf8'),
+            transformRules: rules.length,
+            transformBlocks: rules.map(rule => rule.target.block),
+            contentFiles: [...new Set(rules.map(rule => normalizeContentFile(rule.content?.file)).filter(Boolean))],
+            headAvailable: fullHead !== undefined,
+            revived: true,
+        })
+        if (!pagesByPageSeed.has(entry.page)) pagesByPageSeed.add(entry.page)
+    }
+
     const pageKey = target => `${target.page}\u0000${target.file}`
     const unitRecords = new Map()
     const overBudgetUnits = []
@@ -735,9 +799,17 @@ async function proposeCloudContent({
         fullHead: targets.find(target => target.page === page)?.fullHead,
         transforms: (declaredByPage.get(page) ?? []).filter(rule => rule.channel !== 'current'),
     })
-    const pagesByPage = new Map([...new Set(candidatePages)].map(page => [page, pageState(page)]))
+    const pagesByPage = new Map([...pagesByPageSeed].map(page => [page, pageState(page)]))
 
     const emit = ({ degraded, degradedReason, items, units, rejected, pageResults }) => {
+        // Both propose lanes read the ledger after producing items and drop what a previous
+        // `reject` suppressed (design rev 3). Body and advisory items have different suppression
+        // keys, so they are filtered separately.
+        const bodyItems = items.filter(item => adjudication.isBodyItem({ kind: item.kind, target_file: item.target_file }))
+        const advisoryItems = items.filter(item => !adjudication.isBodyItem({ kind: item.kind, target_file: item.target_file }))
+        const kept = adjudication.filterSuppressed(adjudicationState, { items: bodyItems, advisory: advisoryItems })
+        const keptItems = [...kept.items, ...kept.advisory]
+        const suppressed = { items: kept.suppressed_items, advisory: kept.suppressed_advisory }
         const document = {
             schema_version: 1,
             group: groupName,
@@ -747,7 +819,7 @@ async function proposeCloudContent({
             model,
             degraded,
             ...(degradedReason ? { degraded_reason: degradedReason } : {}),
-            items,
+            items: keptItems,
         }
         const resolvedOutDir = path.resolve(outDir)
         fs.mkdirSync(resolvedOutDir, { recursive: true })
@@ -762,9 +834,12 @@ async function proposeCloudContent({
             candidatePages: candidatePages.length,
             overflowPages: overflowPages.length,
             units: units.length,
-            proposals: items.filter(item => item.validation?.passed === true).length,
-            advisory: items.filter(item => item.proposed_content === undefined).length,
-            nonActionable: items.filter(item => item.validation?.passed !== true).length,
+            proposals: keptItems.filter(item => item.validation?.passed === true).length,
+            advisory: keptItems.filter(item => item.proposed_content === undefined).length,
+            nonActionable: keptItems.filter(item => item.validation?.passed !== true).length,
+            suppressed: suppressed.items + suppressed.advisory,
+            suppressed_items: suppressed.items,
+            revived: revivedTargets.length,
             rejectedLines: rejected.length,
             overBudget: overBudgetUnits.length,
             degradedUnits: degradedUnits.size,
@@ -787,8 +862,16 @@ async function proposeCloudContent({
             units,
             rejected,
             items: pageResults,
+            adjudication: {
+                mode: 'shared-page',
+                suppressed_items: suppressed.items,
+                suppressed_advisory: suppressed.advisory,
+                deferred_candidates: adjudication.deferredEntries(adjudicationState).length,
+                revived: revivedTargets,
+                revival_skipped: revivalSkipped,
+            },
         }, null, 2)}\n`)
-        console.log(`proposed ${summary.proposals} actionable / ${summary.nonActionable} non-actionable item(s) from ${summary.units} fragment unit(s) over ${summary.candidatePages} changed page(s); ${summary.rejectedLines} rejected line(s); overBudget=${summary.overBudget}; repairs=${summary.repairTurns}; degraded=${degraded} -> ${jsonPath}`)
+        console.log(`proposed ${summary.proposals} actionable / ${summary.nonActionable} non-actionable item(s) from ${summary.units} fragment unit(s) over ${summary.candidatePages} changed page(s), ${summary.revived} revived deferral(s), ${summary.suppressed} suppressed; ${summary.rejectedLines} rejected line(s); overBudget=${summary.overBudget}; repairs=${summary.repairTurns}; degraded=${degraded} -> ${jsonPath}`)
         return { summary, document, jsonPath, markdownPath, reportPath: resolvedReportPath }
     }
 

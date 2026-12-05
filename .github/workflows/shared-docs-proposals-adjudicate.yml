@@ -1,0 +1,132 @@
+name: shared docs proposals adjudicate
+run-name: shared-docs-proposals-adjudicate
+
+# PR-comment executor for cloud-content proposals (design 12 / CA-WP7).
+#
+# A human reviews a shared-docs candidate PR and posts the proposal reply block as a **comment**.
+# This workflow authenticates that comment and applies it deterministically on the candidate
+# branch: `accept` keeps the bytes (staging mode) or lands the body (report mode), `reject` /
+# `defer` remove the bytes and must still pass a full `shared-docs build`, new-page accepts
+# register the page in `manual.yaml`, and the decision ledger records who decided what on which
+# revision. The actual work lives in `scripts/docs-workflow/shared-docs-adjudicate-proposals.js`.
+#
+# Security shape (decision D5 + global review gap 3):
+#   - the identity gate is fail-closed: an unset `SHARED_DOCS_ADJUDICATION_ALLOWLIST` variable
+#     disables the executor entirely, bot identities are rejected, and the pull request head
+#     repository must be this repository (a fork can forge a lane-shaped branch and snapshot).
+#   - `pull_request` comments only, on a lane branch (`shared-docs-update|promote/<group>-<sha>`
+#     or `shared-docs-cloud-pages/<group>[-multi]-<sha>`).
+#   - only comments are read. The PR body carries the same block as inert template text.
+#   - no model credentials exist anywhere in this workflow; the PAT appears only in the step that
+#     applies, commits, pushes, and posts the confirmation.
+#
+# The per-lane concurrency lock (`shared-docs-manual-lane-<group>` /
+# `shared-docs-cloud-pages-lane-<group>`) is chosen from the branch prefix, which the
+# `issue_comment` event does not expose at workflow-parse time. The gate therefore resolves the
+# pull request first and hands the exact lock to the internal reusable workflow, so an
+# adjudication can never race the scheduled lane on the same group's files (design rev 6).
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shared-docs-proposals-adjudicate-gate
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    # `issue_comment` fires for issues too; only pull request comments are adjudicable.
+    if: github.event.issue.pull_request != null
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      proceed: ${{ steps.gate.outputs.proceed }}
+      mode: ${{ steps.gate.outputs.mode }}
+      group: ${{ steps.gate.outputs.group }}
+      concurrency_group: ${{ steps.gate.outputs.concurrency_group }}
+      branch: ${{ steps.gate.outputs.branch }}
+      head_sha: ${{ steps.gate.outputs.head_sha }}
+      base_sha: ${{ steps.gate.outputs.base_sha }}
+      pr_number: ${{ steps.gate.outputs.pr_number }}
+    steps:
+      - name: Check out the pinned tooling
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      # Pull request facts and the comment body are fetched before any gate decision, so the
+      # whole decision is a pure function over data (and testable outside GitHub). The body is a
+      # file: a comment is untrusted text and must never reach a shell command line.
+      - name: Gate the comment
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+          COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
+          COMMENT_TYPE: ${{ github.event.comment.user.type }}
+          ALLOWLIST: ${{ vars.SHARED_DOCS_ADJUDICATION_ALLOWLIST }}
+        run: |
+          set -euo pipefail
+          comment_file="$RUNNER_TEMP/comment.md"
+          gh api "repos/$REPOSITORY/issues/comments/$COMMENT_ID" --jq '.body' > "$comment_file"
+          gh pr view "$PR_NUMBER" --repo "$REPOSITORY" \
+            --json headRefName,headRefOid,baseRefOid,headRepository \
+            > "$RUNNER_TEMP/pr.json"
+          branch=$(jq -r '.headRefName // empty' "$RUNNER_TEMP/pr.json")
+          head_sha=$(jq -r '.headRefOid // empty' "$RUNNER_TEMP/pr.json")
+          base_sha=$(jq -r '.baseRefOid // empty' "$RUNNER_TEMP/pr.json")
+          head_repository=$(jq -r '.headRepository.nameWithOwner // .headRepository.owner.login // empty' "$RUNNER_TEMP/pr.json")
+          verdict=$(node scripts/docs-workflow/shared-docs-adjudicate-proposals.js gate \
+            --branch "$branch" \
+            --comment-author "$COMMENT_AUTHOR" \
+            --comment-type "$COMMENT_TYPE" \
+            --head-repository "$head_repository" \
+            --repository "$REPOSITORY" \
+            --allowlist "$ALLOWLIST" \
+            --comment-file "$comment_file")
+          printf '%s\n' "$verdict"
+          proceed=$(jq -r '.proceed // false' <<< "$verdict")
+          echo "proceed=$proceed" >> "$GITHUB_OUTPUT"
+          if [ "$proceed" != true ]; then
+            reason=$(jq -r '.reason // "not allowed"' <<< "$verdict")
+            echo "::notice::Adjudication command ignored: $reason"
+            exit 0
+          fi
+          for key in mode group concurrency_group; do
+            printf '%s=%s\n' "$key" "$(jq -r ".${key}" <<< "$verdict")" >> "$GITHUB_OUTPUT"
+          done
+          printf 'branch=%s\nhead_sha=%s\nbase_sha=%s\npr_number=%s\n' "$branch" "$head_sha" "$base_sha" "$PR_NUMBER" >> "$GITHUB_OUTPUT"
+
+  adjudicate:
+    needs: gate
+    if: needs.gate.outputs.proceed == 'true'
+    uses: ./.github/workflows/_shared-docs-adjudicate-apply.yml
+    with:
+      mode: ${{ needs.gate.outputs.mode }}
+      group: ${{ needs.gate.outputs.group }}
+      concurrency_group: ${{ needs.gate.outputs.concurrency_group }}
+      branch: ${{ needs.gate.outputs.branch }}
+      head_sha: ${{ needs.gate.outputs.head_sha }}
+      base_sha: ${{ needs.gate.outputs.base_sha }}
+      pr_number: ${{ needs.gate.outputs.pr_number }}
+      comment_id: ${{ github.event.comment.id }}
+    # The only write credential in the pipeline. It is passed to exactly one reusable workflow
+    # and used in exactly one step there.
+    secrets:
+      write_pat: ${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}

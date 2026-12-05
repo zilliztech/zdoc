@@ -144,6 +144,9 @@ const run = (fixture, overrides = {}) => stageCloudPages({
     sharedDocsPath: fixture.groupDir,
     outDir: fixture.outDir,
     stage: true,
+    // The adjudication snapshot records the commit it is written on top of; the fixture group
+    // is not a Git checkout, so the caller supplies it (the lane passes `git rev-parse HEAD`).
+    prHead: HEAD,
     ...overrides,
 })
 
@@ -489,6 +492,111 @@ test('content-file resolution stays inside content/ and keeps the declared name'
         })
         assert.equal(selected.staged.length, 1)
         assert.equal(selected.notStaged[0].category, 'duplicate')
+    } finally {
+        await cleanup()
+    }
+})
+// ---------------------------------------------------------------------------------------
+// CA-WP7: the snapshot the reviewer replies against
+// ---------------------------------------------------------------------------------------
+
+test('--stage writes the adjudication snapshot with channels, bodies and preservation', async () => {
+    const { root, cleanup } = await temp('cloud-pages-stage-snapshot-')
+    try {
+        const newPage = baseItem({
+            id: 'cp-new',
+            page: 'Volume/VolumeSnapshot.md',
+            target_file: 'VolumeSnapshot.md',
+            proposed_content: '# VolumeSnapshot\n\nSnapshot API.\n',
+            new_page: true,
+            channel: 'next',
+        })
+        const advisoryItem = {
+            id: 'cf-001',
+            kind: 'flag_cloud_incompatibility',
+            page: 'Volume/VolumeManager.md',
+            confidence: 'medium',
+            evidence: [{ source: 'sdk-source', ref: 'milvus/bulkwriter/VolumeManager.ts:VolumeManager:1-4' }],
+            summary: 'VolumeManager is deprecated on Cloud.',
+            validation: { passed: true, errors: [] },
+        }
+        const fixture = await writeFixture(root, {
+            items: [baseItem(), newPage, advisoryItem],
+            report: {
+                pages: [
+                    {
+                        page: 'Volume/VolumeManager.md', watcher: 'bulkwriter-volume', gate: { status: 'validated', diagnostics: [] },
+                        attribution: { matched_by: ['semantic:volume @ milvus/bulkwriter/VolumeManager.ts:12'], discovered: [], path_only: [] },
+                    },
+                    {
+                        page: 'Volume/VolumeSnapshot.md', watcher: 'bulkwriter-volume', gate: { status: 'validated', diagnostics: [] },
+                        attribution: { matched_by: [], discovered: ['VolumeSnapshotManager'], path_only: [] },
+                    },
+                    {
+                        page: 'DataImport/BulkWriterOptions.md', watcher: 'data-import', gate: { status: 'quarantined', diagnostics: ['no body'], reason: 'unit_too_large' },
+                    },
+                ],
+                units: [{ page: 'DataImport/BulkWriterOptions.md', status: 'unit_too_large', reason: 'materials exceed --max-prompt-bytes' }],
+            },
+        })
+        const { report } = await run(fixture)
+        assert.equal(report.adjudication.items, 2)
+        assert.equal(report.adjudication.advisory, 1)
+        assert.equal(report.adjudication.not_proposed, 1)
+        const snapshot = JSON.parse(await readFile(path.join(fixture.groupDir, 'cloud-pages-adjudication.json'), 'utf8'))
+        assert.equal(snapshot.staged, true)
+        assert.equal(snapshot.pr_head, HEAD)
+        assert.equal(snapshot.base_pin, VOLUME_PIN)
+        assert.equal(snapshot.head_pin, HEAD)
+        const staged = snapshot.items.find(item => item.id === 'cp-001')
+        assert.equal(staged.new_page, false)
+        assert.equal(staged.channel, 'both')
+        assert.equal(staged.matched_by, 'semantic:volume @ milvus/bulkwriter/VolumeManager.ts:12')
+        assert.equal(staged.base_pin, VOLUME_PIN)
+        assert.equal(staged.head_pin, HEAD)
+        assert.equal(staged.content_sha256.length, 64)
+        assert.equal(staged.preservation.bytes_delta > 0 || staged.preservation.bytes_delta < 0, true)
+        // A new page carries its body in staging mode: the lane never writes those bytes, so the
+        // snapshot is the only durable copy.
+        const fresh = snapshot.items.find(item => item.id === 'cp-new')
+        assert.equal(fresh.new_page, true)
+        assert.equal(snapshot.proposed_content['cp-new'], '# VolumeSnapshot\n\nSnapshot API.\n')
+        assert.equal(fresh.channel, 'next')
+        assert.equal(fresh.matched_by, 'discovered: VolumeSnapshotManager')
+        // A body already in the PR diff is not duplicated into the snapshot.
+        assert.equal(snapshot.proposed_content['cp-001'], undefined)
+        assert.deepEqual(snapshot.advisory.map(entry => entry.id), ['cf-001'])
+        assert.equal(snapshot.not_proposed[0].page, 'DataImport/BulkWriterOptions.md')
+        assert.equal(snapshot.not_proposed[0].status, 'unit_too_large')
+        const template = await readFile(path.join(fixture.outDir, 'adjudication-template.md'), 'utf8')
+        assert.match(template, /cloud-proposals-adjudication begin/)
+        assert.match(template, /"action": "accept"/)
+        assert.match(template, /## Advisory findings — no bytes to remove/)
+        assert.match(template, /## Pages not proposed/)
+    } finally {
+        await cleanup()
+    }
+})
+
+test('a re-run preserves the human decision ledger', async () => {
+    const { root, cleanup } = await temp('cloud-pages-stage-ledger-')
+    try {
+        const fixture = await writeFixture(root)
+        await run(fixture)
+        const snapshotPath = path.join(fixture.groupDir, 'cloud-pages-adjudication.json')
+        const first = JSON.parse(await readFile(snapshotPath, 'utf8'))
+        const decision = {
+            comment_id: '7', decided_at: '2026-12-05T00:00:00.000Z',
+            proposals_sha256: first.proposals_sha256, pr_head: HEAD,
+            id: 'cp-001', page: 'Volume/VolumeManager.md', kind: 'update_cloud_page',
+            action: 'reject', reason: 'internal utility', target_file: 'VolumeManager.md',
+        }
+        await writeFile(snapshotPath, JSON.stringify({ ...first, decisions: [decision] }, null, 2))
+        const { report } = await run(fixture)
+        assert.equal(report.adjudication.written, true)
+        const second = JSON.parse(await readFile(snapshotPath, 'utf8'))
+        assert.deepEqual(second.decisions, [decision])
+        assert.equal(second.proposals_sha256, first.proposals_sha256)
     } finally {
         await cleanup()
     }

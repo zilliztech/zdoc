@@ -185,6 +185,13 @@ jobs:
             echo "::notice::An open cloud-pages refresh PR already exists for $GROUP; the next refresh opens after it merges or closes."
             echo 'proceed=false' >> "$GITHUB_OUTPUT"
           else
+            # A branch left behind by a closed PR reuses the same deterministic name; the deliver
+            # step deletes it before pushing (global review gap 6). Say so here, so the notice is
+            # actionable instead of a red push failure on every run.
+            stale=$(git ls-remote --heads origin "refs/heads/shared-docs-cloud-pages/${GROUP}-*" | sed 's#^[0-9a-f]*[[:space:]]*refs/heads/##' || true)
+            if [ -n "$stale" ]; then
+              echo "::notice::Stale closed cloud-pages branch(es) for $GROUP: $(printf '%s' "$stale" | tr '\n' ' '); the deliver step replaces them."
+            fi
             echo 'proceed=true' >> "$GITHUB_OUTPUT"
           fi
 
@@ -369,10 +376,14 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/cloud-pages-out"
+          # `--pr-head` is the commit the snapshot is written on top of (the candidate branch's
+          # future parent). The executor requires it to be the pull request tip's parent, so any
+          # later push invalidates older replies wholesale (CA-WP7 design rev 9).
           node scripts/docs-workflow/shared-docs-cloud-pages-stage.js \
             --proposals "$out/cloud-pages-proposals.json" \
             --report "$out/cloud-pages-propose-report.json" \
             --shared-docs "shared-docs/$GROUP" \
+            --pr-head "$(git rev-parse HEAD)" \
             --out "$out" \
             --stage 2>&1 | tee "$RUNNER_TEMP/cloud-pages-stage.log"
           jq -e '.kind == "shared-docs-cloud-pages-staging"' "$out/cloud-pages-staging.json" > /dev/null
@@ -439,9 +450,12 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -b "$branch"
-          # Content files and the pin advance are one commit: merging them together is what makes
-          # "this source range was reviewed" true.
-          git add -- "${staged_paths[@]}" "shared-docs/$GROUP/cloud-source.lock.yaml"
+          # Content files, the pin advance, and the adjudication snapshot are one commit: merging
+          # them together is what makes "this source range was reviewed" true, and it is what lets
+          # a later reply bind to exactly these proposals (CA-WP7).
+          adjudication_path="shared-docs/$GROUP/cloud-pages-adjudication.json"
+          [ -f "$adjudication_path" ] || { echo "::error::the staging step staged content without writing $adjudication_path"; exit 1; }
+          git add -- "${staged_paths[@]}" "$adjudication_path" "shared-docs/$GROUP/cloud-source.lock.yaml"
           if git diff --cached --quiet; then
             echo 'The staged content and lock already match the base; nothing to deliver.'
             echo 'result=no-change' >> "$GITHUB_OUTPUT"
@@ -451,8 +465,16 @@ jobs:
           git commit -m "chore(shared-docs): refresh $GROUP cloud pages to $suffix"
           [[ "$(git rev-parse HEAD)" =~ ^[0-9a-f]{40}$ ]] || exit 1
           authorization=$(printf 'x-access-token:%s' "$SHARED_DOCS_UPDATE_PAT" | base64 | tr -d '\n')
-          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization" \
-            git push "https://github.com/$REPOSITORY.git" "HEAD:refs/heads/$branch"
+          push_env=(GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization")
+          # Global review gap 6: a deterministic branch name is reused after its PR closes, and the
+          # next push would be a non-fast-forward forever. With no open PR for this branch, delete
+          # the stale remote branch once and push fresh.
+          open_for_branch=$(GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr list --repo "$REPOSITORY" --head "$branch" --state open --json number --jq 'length')
+          if [ "$open_for_branch" = 0 ] && env "${push_env[@]}" git ls-remote --exit-code --heads "https://github.com/$REPOSITORY.git" "$branch" > /dev/null 2>&1; then
+            echo "::notice::Deleting the stale branch $branch (its pull request is closed) before pushing the new candidate."
+            env "${push_env[@]}" git push --delete "https://github.com/$REPOSITORY.git" "$branch"
+          fi
+          env "${push_env[@]}" git push "https://github.com/$REPOSITORY.git" "HEAD:refs/heads/$branch"
           {
             echo '## Shared-docs cloud page refresh'
             echo ''
@@ -463,12 +485,26 @@ jobs:
             echo '> **Merging advances every watcher pin** in `shared-docs/'"$GROUP"'/cloud-source.lock.yaml` to its head. A draft reported as "not staged" will therefore **not** be re-proposed unless its source changes again. To retry it, close this PR without merging: the pin then stays behind and the next run re-diffs the same range.'
             echo ''
           } > "$RUNNER_TEMP/cloud-pages-pr-body.md"
-          # GitHub caps a PR body at 65536 characters. The header above is fixed and small; the
-          # two generated reports are appended under a 60000-byte line (bytes are never fewer
-          # than characters, so the limit holds for UTF-8), each with newline-safe truncation.
+          # The adjudication reply block and its human template go into the body *before* any
+          # truncatable appendix: a truncated block would be a malformed command (CA-WP7).
           body="$RUNNER_TEMP/cloud-pages-pr-body.md"
-          artifact="shared-docs-cloud-pages-$GROUP-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          template="$out/adjudication-template.md"
+          if [ -f "$template" ]; then
+            template_size=$(LC_ALL=C wc -c < "$template")
+            if [ "$template_size" -gt 52000 ]; then
+              echo "::error::the adjudication template is ${template_size} bytes, too large for a pull request body; review the proposals from the run artifact and reply with a hand-written block"
+              exit 1
+            fi
+            printf '\n' >> "$body"
+            cat "$template" >> "$body"
+          else
+            printf '\n> The adjudication template is unavailable; see the run artifact.\n' >> "$body"
+          fi
+          # GitHub caps a PR body at 65536 characters. The header and the adjudication template
+          # above are never truncated; the two generated reports are appended under a 60000-byte
+          # line (bytes are never fewer than characters) with newline-safe truncation.
           pr_body_budget=60000
+          artifact="shared-docs-cloud-pages-$GROUP-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           append_pr_section() {
             local file="$1" used remaining allowed size omitted
             [ -f "$file" ] || return 0
