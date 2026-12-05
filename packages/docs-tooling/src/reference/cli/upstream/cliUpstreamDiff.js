@@ -1,0 +1,386 @@
+'use strict'
+
+// Deterministic gap analysis between the pinned upstream skeleton and the
+// in-repo CLI fragments (design/13 §3.3 step 2): which documented commands
+// disappeared upstream, which upstream commands have no page yet, and where a
+// documented command's parameter surface drifted.
+//
+// Noise policy — the diff exists to produce a *reviewable* gap list, so options
+// that every command inherits or that the command factory synthesizes are not
+// reported per command:
+//
+//  - globalOptions: options declared on the root command and inherited by every
+//    subcommand (output / no-header / query / api-key).
+//  - systematicOptions: options the model command factory appends to every
+//    applicable command (wait / all / body / yes). They are counted once in
+//    `systematic` so a missing documentation convention is visible without
+//    repeating it on a hundred commands.
+//
+// Type differences are recorded as informational notes, not drift: Click's
+// runtime type for JSON-valued flags is `string` while the fragment records the
+// logical type (`array`, `object`), so a mismatch there is expected.
+
+const GAP_REPORT_SCHEMA_VERSION = '1.0'
+
+const DEFAULT_POLICY = Object.freeze({
+    globalOptions: Object.freeze(['--output', '--no-header', '--query', '--api-key']),
+    systematicOptions: Object.freeze(['--wait', '--all', '--body', '--yes']),
+})
+
+function fail(code, message) {
+    throw new Error(`${code}: ${message}`)
+}
+
+function longFlag(flags) {
+    const longs = flags.filter(flag => flag.startsWith('--'))
+    return longs.length > 0 ? longs[0] : flags[0]
+}
+
+// Fragment option rows carry `flag` plus optional `aliases`; the skeleton
+// carries the Click opts list. Both collapse onto one canonical long flag.
+// Global and systematic options are dropped on both sides so the per-command
+// comparison only sees command-specific parameters.
+function fragmentOptionIndex(command, policy) {
+    const excluded = new Set([...policy.globalOptions, ...policy.systematicOptions])
+    const index = new Map()
+    for (const option of command.options || []) {
+        if (option.kind === 'argument') {
+            index.set(`ARG:${option.flag.toUpperCase()}`, option)
+            continue
+        }
+        const canonical = longFlag([option.flag, ...(option.aliases || [])])
+        if (excluded.has(canonical) || excluded.has(option.flag)) continue
+        index.set(canonical, option)
+    }
+    return index
+}
+
+function skeletonOptionIndex(node, policy) {
+    const global = new Set(policy.globalOptions)
+    const systematic = new Set(policy.systematicOptions)
+    const index = new Map()
+    for (const param of node.params) {
+        if (param.kind === 'argument') {
+            index.set(`ARG:${param.name.toUpperCase()}`, param)
+            continue
+        }
+        const opts = param.opts || []
+        if (opts.some(flag => global.has(flag))) continue
+        if (opts.some(flag => systematic.has(flag))) continue
+        index.set(longFlag(opts), param)
+    }
+    return index
+}
+
+function skeletonSystematicIndex(node, policy) {
+    const systematic = new Set(policy.systematicOptions)
+    const index = new Map()
+    for (const param of node.params) {
+        if (param.kind !== 'option') continue
+        const opts = param.opts || []
+        const hit = opts.find(flag => systematic.has(flag))
+        if (hit) index.set(longFlag(opts), param)
+    }
+    return index
+}
+
+function documentedSystematicIndex(command, policy) {
+    const systematic = new Set(policy.systematicOptions)
+    const index = new Map()
+    for (const option of command.options || []) {
+        if (option.kind !== 'option') continue
+        const canonical = longFlag([option.flag, ...(option.aliases || [])])
+        if (systematic.has(canonical)) index.set(canonical, option)
+    }
+    return index
+}
+
+function commandGroup(commandPath) {
+    const tokens = commandPath.split(' ')
+    if (tokens.length <= 2) return '(top-level)'
+    return tokens[1]
+}
+
+function leafNodes(root) {
+    const leaves = []
+    const groups = []
+    const visit = node => {
+        if (node.subcommands.length === 0) {
+            leaves.push(node)
+            return
+        }
+        groups.push(node)
+        for (const child of node.subcommands) visit(child)
+    }
+    visit(root)
+    return {leaves, groups}
+}
+
+function compareCommand(fragment, node, policy) {
+    const documented = fragmentOptionIndex(fragment, policy)
+    const upstream = skeletonOptionIndex(node, policy)
+    const documentedSystematic = documentedSystematicIndex(fragment, policy)
+    const upstreamSystematic = skeletonSystematicIndex(node, policy)
+
+    const missingInDocs = []
+    const missingInUpstream = []
+    const requiredMismatches = []
+    const typeNotes = []
+
+    for (const [key, param] of upstream) {
+        if (key.startsWith('ARG:')) {
+            if (!documented.has(key)) missingInDocs.push({name: param.name, kind: 'argument'})
+            continue
+        }
+        const doc = documented.get(key)
+        if (!doc) {
+            missingInDocs.push({flag: key, kind: 'option'})
+            continue
+        }
+        if (Boolean(doc.required) !== Boolean(param.required)) {
+            requiredMismatches.push({flag: key, documented: Boolean(doc.required), upstream: Boolean(param.required)})
+        }
+        if (doc.type && param.type && doc.type !== param.type) {
+            typeNotes.push({flag: key, documented: doc.type, upstream: param.type})
+        }
+    }
+
+    for (const [key, option] of documented) {
+        if (key.startsWith('ARG:')) {
+            if (!upstream.has(key)) missingInUpstream.push({name: option.flag, kind: 'argument'})
+            continue
+        }
+        if (!upstream.has(key)) missingInUpstream.push({flag: key, kind: 'option'})
+    }
+
+    const systematic = []
+    for (const key of new Set([...documentedSystematic.keys(), ...upstreamSystematic.keys()])) {
+        systematic.push({flag: key, documented: documentedSystematic.has(key), upstream: upstreamSystematic.has(key)})
+    }
+
+    const drift = missingInDocs.length > 0 || missingInUpstream.length > 0 || requiredMismatches.length > 0
+    return {drift, missingInDocs, missingInUpstream, requiredMismatches, typeNotes, systematic}
+}
+
+function sortByCommand(entries) {
+    return entries.sort((left, right) => left.command.localeCompare(right.command, 'en'))
+}
+
+// `fragments` may be the object returned by cliFragments.loadFragmentGroups()
+// ({groups: [{category, group, commands: [...]}]}), a bare command array, or a
+// {commands: [...]} wrapper. Only the flattened command list is needed here.
+function fragmentCommands(fragments) {
+    if (Array.isArray(fragments)) return fragments
+    if (Array.isArray(fragments?.commands)) return fragments.commands
+    if (Array.isArray(fragments?.groups)) return fragments.groups.flatMap(group => group.commands)
+    fail('CLI_UPSTREAM_GAP_INPUT_INVALID', 'fragments must expose a command list (array, {commands}, or {groups})')
+}
+
+function buildUpstreamGapReport({skeleton, fragments, policy = DEFAULT_POLICY}) {
+    if (!skeleton || !skeleton.cli || !Array.isArray(skeleton.cli.commands) || skeleton.cli.commands.length !== 1) {
+        fail('CLI_UPSTREAM_GAP_INPUT_INVALID', 'skeleton must expose exactly one root command')
+    }
+    const commands = fragmentCommands(fragments)
+
+    const root = skeleton.cli.commands[0]
+    const {leaves, groups} = leafNodes(root)
+    const leafByPath = new Map(leaves.map(node => [node.path.join(' '), node]))
+    const groupByPath = new Map(groups.map(node => [node.path.join(' '), node]))
+    const fragmentByPath = new Map(commands.map(command => [command.command, command]))
+
+    const newCommands = []
+    for (const node of leaves) {
+        const key = node.path.join(' ')
+        if (fragmentByPath.has(key)) continue
+        newCommands.push({command: key, group: commandGroup(key), hidden: Boolean(node.hidden)})
+    }
+    sortByCommand(newCommands)
+
+    const removedCommands = []
+    const shapeChanges = []
+    const drift = []
+    const typeNotes = []
+    const systematicUsage = new Map()
+    const hiddenDocumented = []
+    let matched = 0
+
+    for (const command of commands) {
+        const key = command.command
+        const node = leafByPath.get(key)
+        if (!node) {
+            if (groupByPath.has(key)) {
+                shapeChanges.push({command: key, shape: 'group', subcommands: groupByPath.get(key).subcommands.map(child => child.path.join(' '))})
+            } else {
+                removedCommands.push({command: key})
+            }
+            continue
+        }
+        matched += 1
+        if (node.hidden) hiddenDocumented.push({command: key})
+        const comparison = compareCommand(command, node, policy)
+        for (const entry of comparison.systematic) {
+            const current = systematicUsage.get(entry.flag) || {option: entry.flag, upstreamCommands: 0, documentedCommands: 0}
+            if (entry.upstream) current.upstreamCommands += 1
+            if (entry.documented) current.documentedCommands += 1
+            systematicUsage.set(entry.flag, current)
+        }
+        for (const note of comparison.typeNotes) typeNotes.push({command: key, ...note})
+        if (!comparison.drift) continue
+        drift.push({
+            command: key,
+            group: commandGroup(key),
+            missingInDocs: comparison.missingInDocs,
+            missingInUpstream: comparison.missingInUpstream,
+            requiredMismatches: comparison.requiredMismatches,
+        })
+    }
+
+    sortByCommand(removedCommands)
+    sortByCommand(shapeChanges)
+    sortByCommand(drift)
+    typeNotes.sort((left, right) => left.command.localeCompare(right.command, 'en') || left.flag.localeCompare(right.flag, 'en'))
+
+    const systematic = [...systematicUsage.values()].sort((left, right) => left.option.localeCompare(right.option, 'en'))
+
+    return {
+        schemaVersion: GAP_REPORT_SCHEMA_VERSION,
+        source: {
+            repository: skeleton.source.repository,
+            commit: skeleton.source.commit,
+            release: skeleton.source.release,
+            paths: [...skeleton.source.paths],
+        },
+        policy: {
+            globalOptions: [...policy.globalOptions],
+            systematicOptions: [...policy.systematicOptions],
+        },
+        summary: {
+            documentedCommands: commands.length,
+            upstreamLeafCommands: leaves.length,
+            matchedCommands: matched,
+            newVisibleCommands: newCommands.filter(entry => !entry.hidden).length,
+            newHiddenCommands: newCommands.filter(entry => entry.hidden).length,
+            removedCommands: removedCommands.length,
+            shapeChanges: shapeChanges.length,
+            driftedCommands: drift.length,
+            hiddenDocumentedCommands: hiddenDocumented.length,
+            typeNotes: typeNotes.length,
+        },
+        newCommands,
+        removedCommands,
+        shapeChanges,
+        hiddenDocumented,
+        drift,
+        systematic,
+        typeNotes,
+    }
+}
+
+function hasDrift(report) {
+    const {summary} = report
+    return summary.newVisibleCommands > 0 || summary.removedCommands > 0 || summary.shapeChanges > 0 || summary.driftedCommands > 0
+}
+
+function formatFlagList(entries) {
+    return entries.map(entry => (entry.kind === 'argument' ? entry.name : entry.flag)).join(', ')
+}
+
+function renderGapReportMarkdown(report) {
+    const lines = []
+    const {summary, source} = report
+    lines.push(`## CLI upstream gap — zilliz-cli ${source.release} (${source.commit.slice(0, 7)})`)
+    lines.push('')
+    lines.push(`Pinned source: \`${source.repository}\` @ \`${source.commit}\` — paths ${source.paths.map(item => `\`${item}\``).join(', ')}.`)
+    lines.push('')
+    lines.push(`- documented commands: ${summary.documentedCommands}`)
+    lines.push(`- upstream leaf commands: ${summary.upstreamLeafCommands} (matched: ${summary.matchedCommands})`)
+    lines.push(`- new upstream commands: ${summary.newVisibleCommands} visible, ${summary.newHiddenCommands} hidden`)
+    lines.push(`- documented commands gone upstream: ${summary.removedCommands}`)
+    lines.push(`- shape changes: ${summary.shapeChanges}`)
+    lines.push(`- commands with parameter drift: ${summary.driftedCommands}`)
+    lines.push(`- documented-but-hidden commands: ${summary.hiddenDocumentedCommands}`)
+    if (summary.typeNotes > 0) lines.push(`- informational type notes: ${summary.typeNotes}`)
+    lines.push('')
+
+    if (report.newCommands.some(entry => !entry.hidden)) {
+        lines.push('### New upstream commands (no page yet)')
+        lines.push('')
+        const byGroup = new Map()
+        for (const entry of report.newCommands.filter(item => !item.hidden)) {
+            const list = byGroup.get(entry.group) || []
+            list.push(entry.command)
+            byGroup.set(entry.group, list)
+        }
+        for (const group of [...byGroup.keys()].sort((left, right) => left.localeCompare(right, 'en'))) {
+            lines.push(`- **${group}**: ${byGroup.get(group).map(command => `\`${command}\``).join(', ')}`)
+        }
+        lines.push('')
+    }
+
+    const hiddenNew = report.newCommands.filter(entry => entry.hidden)
+    if (hiddenNew.length > 0) {
+        lines.push('### New hidden commands (ledger decision needed, default: not documented)')
+        lines.push('')
+        for (const entry of hiddenNew) lines.push(`- \`${entry.command}\``)
+        lines.push('')
+    }
+
+    if (report.removedCommands.length > 0) {
+        lines.push('### Documented commands gone upstream')
+        lines.push('')
+        for (const entry of report.removedCommands) lines.push(`- \`${entry.command}\``)
+        lines.push('')
+    }
+
+    if (report.shapeChanges.length > 0) {
+        lines.push('### Commands that changed shape upstream')
+        lines.push('')
+        for (const entry of report.shapeChanges) {
+            lines.push(`- \`${entry.command}\` is now a command group: ${entry.subcommands.map(command => `\`${command}\``).join(', ')}`)
+        }
+        lines.push('')
+    }
+
+    if (report.drift.length > 0) {
+        lines.push('### Parameter drift on documented commands')
+        lines.push('')
+        for (const entry of report.drift) {
+            const parts = []
+            if (entry.missingInDocs.length > 0) parts.push(`upstream-only: ${formatFlagList(entry.missingInDocs)}`)
+            if (entry.missingInUpstream.length > 0) parts.push(`doc-only: ${formatFlagList(entry.missingInUpstream)}`)
+            if (entry.requiredMismatches.length > 0) {
+                parts.push(`required: ${entry.requiredMismatches.map(item => `${item.flag} (doc ${item.documented ? 'yes' : 'no'} / upstream ${item.upstream ? 'yes' : 'no'})`).join(', ')}`)
+            }
+            lines.push(`- \`${entry.command}\` — ${parts.join('; ')}`)
+        }
+        lines.push('')
+    }
+
+    if (report.systematic.length > 0) {
+        lines.push('### Systematic factory options')
+        lines.push('')
+        lines.push('| option | upstream commands | documented |')
+        lines.push('| --- | --- | --- |')
+        for (const entry of report.systematic) {
+            lines.push(`| \`${entry.option}\` | ${entry.upstreamCommands} | ${entry.documentedCommands} |`)
+        }
+        lines.push('')
+    }
+
+    if (report.hiddenDocumented.length > 0) {
+        lines.push('### Documented commands that are hidden upstream')
+        lines.push('')
+        for (const entry of report.hiddenDocumented) lines.push(`- \`${entry.command}\``)
+        lines.push('')
+    }
+
+    return lines.join('\n')
+}
+
+module.exports = {
+    DEFAULT_POLICY,
+    GAP_REPORT_SCHEMA_VERSION,
+    buildUpstreamGapReport,
+    hasDrift,
+    renderGapReportMarkdown,
+}

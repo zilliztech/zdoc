@@ -1,0 +1,10 @@
+# Runtime dependencies of the pinned zilliz-cli, installed only in the
+# extractor environment (design/13 §3.1): the CLI package itself is never
+# installed, the extractor imports it from the pinned source tree.
+# The watchdog workflow installs this file with actions/setup-python.
+click>=8.1,<9
+httpx>=0.25
+rich>=13.0
+questionary>=2.0
+pyyaml>=6.0
+jmespath>=1.0

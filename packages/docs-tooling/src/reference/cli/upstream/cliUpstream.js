@@ -1,0 +1,237 @@
+'use strict'
+
+// Upstream side of the CLI reference pipeline (design/13 §3.1): resolve the
+// signed-off release pin, materialize exactly that commit with a sparse
+// checkout, run the vendored Click reflection extractor, and validate the
+// resulting skeleton against the contract.
+//
+// Nothing here writes to the repository: callers decide where the skeleton
+// lands. The extractor is the only process that imports upstream code, and it
+// runs with `-I` so it cannot pick up modules from the working directory.
+
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const {spawnSync} = require('node:child_process')
+const Ajv2020 = require('ajv/dist/2020')
+
+const CONTRACTS_DIR = path.join(__dirname, '..', 'contracts')
+const PYTHON_DIR = path.join(__dirname, 'python')
+const EXTRACTOR = path.join(PYTHON_DIR, 'extract_cli_skeleton.py')
+
+const lockSchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'cli-upstream-lock.schema.json'), 'utf8'))
+const skeletonSchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'cli-upstream-skeleton.schema.json'), 'utf8'))
+const validateLock = new Ajv2020({allErrors: true, strict: false}).compile(lockSchema)
+function isFile(filePath) {
+    try {
+        return fs.statSync(filePath).isFile()
+    } catch {
+        return false
+    }
+}
+
+const validateSkeletonSchema = new Ajv2020({allErrors: true, strict: false}).compile(skeletonSchema)
+
+function fail(code, message) {
+    throw new Error(`${code}: ${message}`)
+}
+
+function formatAjvErrors(validate) {
+    return validate.errors.map(error => `${error.instancePath || '/'} ${error.message}`).join('; ')
+}
+
+function loadCliUpstreamLock(lockPath) {
+    const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'))
+    if (!validateLock(lock)) fail('CLI_UPSTREAM_LOCK_SCHEMA_INVALID', `${lockPath}: ${formatAjvErrors(validateLock)}`)
+    // The schema already pins sources to one item; this keeps the invariant
+    // explicit at the call site that reads `sources[0]`.
+    if (lock.sources.length !== 1) fail('CLI_UPSTREAM_LOCK_SCHEMA_INVALID', `${lockPath}: expected exactly one source`)
+    return {lock, source: lock.sources[0]}
+}
+
+// The CLI package root is the single pinned path; the importable package lives
+// under <root>/src, which is the layout the release build (hatchling) and the
+// console entrypoint both use.
+function cliSourceDir(source) {
+    if (source.artifact.paths.length !== 1) {
+        fail('CLI_UPSTREAM_LAYOUT_UNSUPPORTED', `source ${source.id}: expected exactly one artifact path, got ${source.artifact.paths.join(', ')}`)
+    }
+    return `${source.artifact.paths[0].replace(/\/+$/, '')}/src`
+}
+
+function checkoutUrl(repository, token) {
+    if (token) return `https://x-access-token:${token}@github.com/${repository}.git`
+    return `https://github.com/${repository}.git`
+}
+
+function git(gitBin, args, {cwd, env, label}) {
+    const result = spawnSync(gitBin, args, {cwd, env, encoding: 'utf8'})
+    if (result.error) fail('CLI_UPSTREAM_CHECKOUT_FAILED', `${label}: ${result.error.message}`)
+    if (result.status !== 0) {
+        const detail = (result.stderr || result.stdout || 'no output').trim().slice(0, 600)
+        fail('CLI_UPSTREAM_CHECKOUT_FAILED', `${label}: git ${args[0]} exited ${result.status}: ${detail}`)
+    }
+    return result.stdout.trim()
+}
+
+function assertEmptyRoot(root) {
+    if (!path.isAbsolute(root)) fail('CLI_UPSTREAM_ROOT_INVALID', `checkout root must be absolute: ${root}`)
+    if (!fs.existsSync(root)) {
+        fs.mkdirSync(root, {recursive: true})
+        return
+    }
+    if (!fs.statSync(root).isDirectory()) fail('CLI_UPSTREAM_ROOT_INVALID', `checkout root is not a directory: ${root}`)
+    if (fs.readdirSync(root).length > 0) fail('CLI_UPSTREAM_ROOT_NOT_EMPTY', `checkout root must be empty: ${root}`)
+}
+
+function removeTree(root) {
+    try {
+        fs.rmSync(root, {recursive: true, force: true})
+    } catch {
+        // Best-effort cleanup: the checkout is a temp directory by contract.
+    }
+}
+
+// Sparse checkout of exactly the pinned commit. The result is a detached
+// worktree containing only the source paths the lock declares, so the
+// extractor never sees (or accidentally imports) unrelated monorepo code.
+function materializeUpstreamSource({source, root, gitBin = 'git', token = null, env = process.env}) {
+    assertEmptyRoot(root)
+    const url = checkoutUrl(source.repository, token)
+    const gitEnv = {...env, GIT_TERMINAL_PROMPT: '0'}
+    try {
+        git(gitBin, ['init', '--quiet'], {cwd: root, env: gitEnv, label: 'git init'})
+        git(gitBin, ['remote', 'add', 'origin', url], {cwd: root, env: gitEnv, label: 'git remote add'})
+        git(gitBin, ['sparse-checkout', 'init', '--cone'], {cwd: root, env: gitEnv, label: 'git sparse-checkout init'})
+        git(gitBin, ['sparse-checkout', 'set', ...source.artifact.paths], {cwd: root, env: gitEnv, label: 'git sparse-checkout set'})
+        git(gitBin, ['fetch', '--quiet', '--depth', '1', 'origin', source.pin.commit], {cwd: root, env: gitEnv, label: 'git fetch pin'})
+        git(gitBin, ['checkout', '--quiet', '--detach', 'FETCH_HEAD'], {cwd: root, env: gitEnv, label: 'git checkout pin'})
+        const head = git(gitBin, ['rev-parse', 'HEAD'], {cwd: root, env: gitEnv, label: 'git rev-parse'})
+        if (head !== source.pin.commit) {
+            fail('CLI_UPSTREAM_PIN_MISMATCH', `checked out ${head} but the lock pins ${source.pin.commit}`)
+        }
+        const cliSrc = path.join(root, cliSourceDir(source))
+        if (!fs.existsSync(cliSrc) || !fs.statSync(cliSrc).isDirectory()) {
+            fail('CLI_UPSTREAM_LAYOUT_UNSUPPORTED', `pinned commit ${source.pin.commit} has no ${path.relative(root, cliSrc)} directory`)
+        }
+        return {root, cliSrc, commit: head}
+    } catch (error) {
+        removeTree(root)
+        throw error
+    }
+}
+
+function runExtractor({pythonBin = 'python3', cliSrc, source, outFile, entryName = null}) {
+    if (!isFile(EXTRACTOR)) fail('CLI_UPSTREAM_EXTRACT_FAILED', `vendored extractor is missing: ${EXTRACTOR}`)
+    const args = [
+        '-I',
+        EXTRACTOR,
+        '--cli-src', cliSrc,
+        '--release', source.release.version,
+        '--repository', source.repository,
+        '--commit', source.pin.commit,
+        '--paths', ...source.artifact.paths,
+        '--out', outFile,
+    ]
+    if (entryName) args.push('--name', entryName)
+    const result = spawnSync(pythonBin, args, {encoding: 'utf8', env: {...process.env, PYTHONDONTWRITEBYTECODE: '1'}})
+    if (result.error) {
+        fail('CLI_UPSTREAM_EXTRACT_FAILED', `cannot run ${pythonBin}: ${result.error.message}; install upstream/python/requirements.txt`)
+    }
+    if (result.status !== 0) {
+        const detail = (result.stderr || result.stdout || 'no output').trim().slice(0, 900)
+        fail('CLI_UPSTREAM_EXTRACT_FAILED', `extractor exited ${result.status}: ${detail}`)
+    }
+    if (!isFile(outFile)) fail('CLI_UPSTREAM_EXTRACT_FAILED', `extractor exited 0 but wrote no skeleton at ${outFile}`)
+    return outFile
+}
+
+function walkSkeleton(skeleton) {
+    const nodes = []
+    const visit = node => {
+        nodes.push(node)
+        for (const child of node.subcommands) visit(child)
+    }
+    for (const root of skeleton.cli.commands) visit(root)
+    return nodes
+}
+
+function assertSkeletonSemantics(skeleton, source, label) {
+    if (skeleton.source.repository !== source.repository) fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: source.repository does not match the lock`)
+    if (skeleton.source.commit !== source.pin.commit) fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: source.commit does not match the lock pin`)
+    if (skeleton.source.release !== source.release.version) fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: source.release does not match the lock release`)
+    if (skeleton.source.paths.join(',') !== source.artifact.paths.join(',')) fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: source.paths do not match the lock artifact`)
+    if (skeleton.cli.commands.length !== 1) fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: expected exactly one root command`)
+    const root = skeleton.cli.commands[0]
+    if (root.name !== skeleton.cli.name) fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: root command name ${root.name} != cli.name ${skeleton.cli.name}`)
+    if (root.path.length !== 1 || root.path[0] !== skeleton.cli.name) fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: root path must be [${skeleton.cli.name}]`)
+
+    const seen = new Set()
+    for (const node of walkSkeleton(skeleton)) {
+        const key = node.path.join(' ')
+        if (seen.has(key)) fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: duplicate command path ${key}`)
+        seen.add(key)
+        if (node.path[node.path.length - 1] !== node.name) fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: node ${key} has a path that does not end in its name`)
+        const paramNames = new Set()
+        for (const param of node.params) {
+            const paramKey = param.kind === 'option' ? (param.opts || []).join('/') : param.name
+            if (paramNames.has(paramKey)) fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: ${key} declares ${paramKey} twice`)
+            paramNames.add(paramKey)
+            if (param.kind === 'option' && (!Array.isArray(param.opts) || param.opts.length === 0)) {
+                fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: ${key} option ${param.name} has no opts`)
+            }
+        }
+    }
+}
+
+function validateSkeleton(skeleton, {source, label = 'cli-upstream-skeleton.json'} = {}) {
+    if (!validateSkeletonSchema(skeleton)) fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: ${formatAjvErrors(validateSkeletonSchema)}`)
+    if (source) assertSkeletonSemantics(skeleton, source, label)
+    return skeleton
+}
+
+function readSkeletonFile(filePath, options = {}) {
+    return validateSkeleton(JSON.parse(fs.readFileSync(filePath, 'utf8')), {...options, label: filePath})
+}
+
+function writeSkeletonFile(skeleton, filePath) {
+    fs.writeFileSync(filePath, `${JSON.stringify(skeleton, null, 2)}\n`)
+}
+
+// One call = one release pin: materialize, extract, validate, and optionally
+// keep the checkout for inspection. Both the checkout and the staging file are
+// temp-only: the checkout is removed on success unless `keepCheckout` is set,
+// and everything is removed on failure.
+function extractUpstreamSkeleton({lockPath, source, workRoot = null, pythonBin = 'python3', gitBin = 'git', token = null, keepCheckout = false}) {
+    const resolved = source || loadCliUpstreamLock(lockPath).source
+    const root = workRoot || fs.mkdtempSync(path.join(os.tmpdir(), 'cli-upstream-'))
+    const stagingRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'cli-upstream-skeleton-'))
+    const skeletonPath = path.join(stagingRoot, 'skeleton.json')
+    try {
+        const checkout = materializeUpstreamSource({source: resolved, root, gitBin, token})
+        runExtractor({pythonBin, cliSrc: checkout.cliSrc, source: resolved, outFile: skeletonPath})
+        const skeleton = readSkeletonFile(skeletonPath, {source: resolved})
+        if (!keepCheckout) removeTree(root)
+        removeTree(stagingRoot)
+        return skeleton
+    } catch (error) {
+        removeTree(root)
+        removeTree(stagingRoot)
+        throw error
+    }
+}
+
+module.exports = {
+    EXTRACTOR,
+    PYTHON_DIR,
+    cliSourceDir,
+    checkoutUrl,
+    extractUpstreamSkeleton,
+    loadCliUpstreamLock,
+    materializeUpstreamSource,
+    readSkeletonFile,
+    runExtractor,
+    validateSkeleton,
+    walkSkeleton,
+    writeSkeletonFile,
+}

@@ -345,6 +345,30 @@
       "reason": "The shared agent sandbox enforces the D12 rules (allowlisted inputs, writes only under out/, declared outputs only, batched context); its manifest/preflight/collector and the CLI prose-patch adapter are fail-closed contracts. It now serves the CLI's JSON patch and the docs lanes' Markdown draft plus advisory flags.json: the manifest may declare one or more output channels, out/ must be a subset of them, and each present output is validated by its own hook. A change there must run the dedicated suite, including the draft channel's no-JSON-parse case and the flags contract."
     },
     {
+      "id": "cli-upstream-pipeline",
+      "paths": [
+        "packages/docs-tooling/src/reference/cli/upstream/**",
+        "packages/docs-tooling/src/reference/cli/contracts/cli-upstream-lock.schema.json",
+        "packages/docs-tooling/src/reference/cli/contracts/cli-upstream-skeleton.schema.json",
+        "scripts/cli-upstream/**",
+        ".github/workflows/cli-upstream-drift-watchdog.yml"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstream.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamDiff.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/upstream/extractCliSkeleton.test.js",
+        "node --test scripts/cli-upstream/drift-watchdog.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:cli-upstream",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The CLI upstream lane is the only path that imports pinned upstream code: the vendored Click extractor, the sparse checkout driver, the committed skeleton baseline, the gap diff, and the read-only release watchdog must move together so the skeleton the fragments are diffed against stays reproducible from the pin."
+    },
+    {
       "id": "agent-writing-lanes",
       "paths": [
         "scripts/lib/agent-thread.js",
