@@ -2949,11 +2949,13 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
   try {
     delete require.cache[require.resolve(selectionPath)]
     const {buildTranslationSelection} = require(selectionPath)
-    for (const locale of ['ja-JP', 'all', 'zh-CN']) {
-      try {
-        buildTranslationSelection({locale, group: 'rest'})
-        errors.push(`translation selection: canonical REST selection must reject ${locale}/rest`)
-      } catch {}
+    for (const group of ['rest', 'cli']) {
+      for (const locale of ['ja-JP', 'all', 'zh-CN']) {
+        try {
+          buildTranslationSelection({locale, group})
+          errors.push(`translation selection: canonical spec-generated selection must reject ${locale}/${group}`)
+        } catch {}
+      }
     }
   } catch {
     errors.push('translation selection: canonical REST selection policy could not be evaluated')

@@ -17,6 +17,17 @@ const COMMIT_SHA = /^[0-9a-f]{40}$/;
 // Phase 1 regenerates the REST reference publication from the candidate's
 // OpenAPI fragments with the exact master tooling, through the same
 // `publish-group` lanes Fetch uses, and amends it into the merge commit.
+const CLI_DERIVED_PATHS = Object.freeze([
+  'content/en/reference/cli/cli',
+  'content/zh-CN/reference/cli/cli',
+  'generated/en/manifests/cli-derivation.json',
+  'generated/en/sidebars/cli.sidebar.js',
+  'generated/ja-JP/manifests/cli-derivation.json',
+  'generated/zh-CN/manifests/cli-derivation.json',
+  'generated/zh-CN/sidebars/cli.sidebar.js',
+  'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli',
+]);
+
 const REST_DERIVED_PATHS = Object.freeze([
   'content/en/reference/api/restful/restful',
   'content/zh-CN/reference/api/restful/restful',
@@ -43,11 +54,19 @@ const REST_PUBLICATION_STAGES = Object.freeze(['fetch', 'validate', 'publish']);
 const ZH_CN_PUBLICATION_ENVIRONMENT = Object.freeze(['DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER', 'IMAGE_BED_URL']);
 const RECONCILE_COMMIT_SUBJECT = 'chore(dev): reconcile sync candidate derived state';
 
-function restPublicationCommands() {
+function publicationCommands(group) {
   return REST_PUBLICATION_SITES.flatMap(site => REST_PUBLICATION_STAGES.map(stage => Object.freeze({
     command: 'pnpm',
-    args: Object.freeze(['docs-tooling', 'publish-group', '--site', site, '--group', 'rest', '--stage', stage]),
+    args: Object.freeze(['docs-tooling', 'publish-group', '--site', site, '--group', group, '--stage', stage]),
   })));
+}
+
+function restPublicationCommands() {
+  return publicationCommands('rest');
+}
+
+function cliPublicationCommands() {
+  return publicationCommands('cli');
 }
 
 function referenceManifestCommand(sourceCommit) {
@@ -141,7 +160,7 @@ function changedPathsBetween(cwd, left, right) {
 }
 
 function assertPhasesMatchContract(contract) {
-  const phases = [...REST_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
+  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
   const declared = [...contract.candidateDerivedPaths].sort();
   const supported = [...SUPPORTED_CANDIDATE_DERIVED_PATHS].sort();
   if (JSON.stringify(phases) !== JSON.stringify(supported)) {
@@ -173,13 +192,14 @@ function regenerateSyncCandidate({
   assertAncestor(cwd, toolingSha, mergeSha, 'The master tooling SHA');
   requireCleanTree(cwd, 'before regeneration');
 
-  const restEnvironment = {...environment, ZDOC_REST_TOOLING_SHA: toolingSha};
-  for (const step of restPublicationCommands()) {
+  const generatedEnvironment = {...environment, ZDOC_REST_TOOLING_SHA: toolingSha};
+  for (const step of [...restPublicationCommands(), ...cliPublicationCommands()]) {
     log(`[sync-candidate] ${step.command} ${step.args.join(' ')}`);
-    run(step, {cwd, env: restEnvironment});
+    run(step, {cwd, env: generatedEnvironment});
   }
-  const restChanges = assertChangesWithin(cwd, REST_DERIVED_PATHS, 'REST publication');
-  if (stagePaths(cwd, REST_DERIVED_PATHS)) runGit(cwd, ['commit', '--amend', '--no-edit']);
+  const generatedPaths = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS];
+  const generatedChanges = assertChangesWithin(cwd, generatedPaths, 'Generated publication');
+  if (stagePaths(cwd, generatedPaths)) runGit(cwd, ['commit', '--amend', '--no-edit']);
   const restCandidateSha = gitOutput(cwd, ['rev-parse', 'HEAD']);
   requireCleanTree(cwd, 'after the REST candidate commit');
 
@@ -211,7 +231,7 @@ function regenerateSyncCandidate({
     mergeSha,
     restCandidateSha,
     candidateSha,
-    restChanges,
+    restChanges: generatedChanges,
     referenceChanged,
     reconcileChanges,
   });
@@ -272,6 +292,7 @@ module.exports = {
   INVENTORY_COMMANDS,
   RECONCILE_COMMIT_SUBJECT,
   RECONCILE_DERIVED_PATHS,
+  CLI_DERIVED_PATHS,
   REST_DERIVED_PATHS,
   ZH_CN_PUBLICATION_ENVIRONMENT,
   referenceManifestCommand,

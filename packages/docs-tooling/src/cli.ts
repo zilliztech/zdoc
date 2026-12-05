@@ -20,6 +20,7 @@ import type {ManualDefinition, ManualPublication, ManualSource, SiteId} from './
 import {atomicReplace, withAtomicPublicationGroupFence, type AtomicReplaceOptions, type AtomicValidationSnapshot} from './publication/atomicReplace.ts';
 import {
   capturePublicationDiagnostics,
+  cliDerivationManifestTargets,
   localizedRestTargets,
   publicationDiagnosticsOwnedTargets,
   publicationOwnedTargets,
@@ -80,6 +81,15 @@ import {canonicalPublicationGroupForManual} from './workflows/groups.ts';
 const requireFromCli = createRequire(import.meta.url);
 const {validateRestDerivationManifest} = requireFromCli('./reference/rest/restDerivationManifest.js') as {
   validateRestDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
+};
+const {generateReference: generateCliReference} = requireFromCli('./reference/cli/cliGen.js') as {
+  generateReference: (options: {
+    outputRoot: string; fragmentRoot: string; categoriesPath: string; locales: string[]; sidebarLocales: string[];
+    toolingSha: string; generatedAt: string; writeManifests: boolean;
+  }) => unknown;
+};
+const {validateCliDerivationManifest} = requireFromCli('./reference/cli/cliDerivationManifest.js') as {
+  validateCliDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
 };
 
 export type DocsToolingCommand = 'fetch' | 'validate' | 'publish';
@@ -1355,6 +1365,13 @@ async function validatePublicationFilesystem(
       validateRestDerivationManifest({fragmentRoot, manifestPath, locale: target.locale});
     }
   }
+  if (context.source.sourceType === 'cli') {
+    const fragmentRoot = assertExistingSource(context.repositoryRoot, context.source as ManualSource);
+    for (const target of cliDerivationManifestTargets(context.request.site, publication)) {
+      const manifestPath = resolveSecureRepositoryPath(root, target.manifestPath, 'CLI derivation manifest', {finalKind: 'file'});
+      validateCliDerivationManifest({fragmentRoot, manifestPath, locale: target.locale});
+    }
+  }
   const inventory = validateStageFilesystem(root);
   const allExceptions = loadPublicationIntegrityAllowlist(context.repositoryRoot, integrityAllowlist);
   const scopedAllowlist = publicationIntegrityAllowlistForScope(context, allExceptions);
@@ -1588,6 +1605,29 @@ async function defaultFetch(context: CommandContext, runner: GeneratorRunner, en
     stageGeneratedRestSidebar(context);
     return;
   }
+  if (source.sourceType === 'cli') {
+    const fragmentRoot = assertExistingSource(context.repositoryRoot, source);
+    const categoriesPath = resolveOwnedRepositoryPath(
+      context.repositoryRoot,
+      'packages/docs-tooling/src/reference/cli/meta/categories.json',
+      'CLI sidebar categories',
+    );
+    const toolingSha = restToolingSha(context.repositoryRoot, environment);
+    const generatedAt = new Date().toISOString();
+    const localized = localizedRestTargets(context.request.site, context.publication as ManualPublication);
+    const locales = context.request.site === 'en' ? ['en', ...localized.map(target => target.lang)] : [context.request.site];
+    generateCliReference({
+      outputRoot: context.stagePath,
+      fragmentRoot,
+      categoriesPath,
+      locales,
+      sidebarLocales: [context.request.site],
+      toolingSha,
+      generatedAt,
+      writeManifests: true,
+    });
+    return;
+  }
   if (source.sourceType === 'shared') {
     // Whole-manual producer (design 10 R2): the fetch workflow prepares the upstream
     // checkout and the image scratch; both arrive through the environment, so a missing
@@ -1628,13 +1668,15 @@ async function defaultPublish(
   if (!context.publicationDiagnostics) throw new Error('Validated publication diagnostics are missing');
   const localizedTargets = localizedRestTargets(context.request.site, context.publication as ManualPublication);
   const derivationTargets = restDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
+  const cliDerivationTargets = cliDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
+  const allDerivationTargets = [...derivationTargets, ...cliDerivationTargets];
   const localizedOutputDirs = localizedTargets.map(target => target.outputDir);
   const preservedPaths = context.publication.preservedPaths ?? [];
   const ownedTargets = publicationOwnedTargets(context.request.site, context.publication as ManualPublication);
   const removalTargets = ownedTargets.filter(target => target !== context.publication.outputDir
     && target !== context.publication.sidebarPath
     && !localizedOutputDirs.includes(target)
-    && !derivationTargets.some(derivation => derivation.manifestPath === target)
+    && !allDerivationTargets.some(derivation => derivation.manifestPath === target)
     && !preservedPaths.includes(target));
   await replace({
     publicationRoot: context.repositoryRoot,
@@ -1650,8 +1692,8 @@ async function defaultPublish(
         source: resolveSecureRepositoryPath(context.stagePath, localized.outputDir, 'Staged localized REST outputDir'),
         target: localized.outputDir,
       })),
-      ...derivationTargets.map(target => ({
-        source: resolveSecureRepositoryPath(context.stagePath, target.manifestPath, 'Staged REST derivation manifest', {finalKind: 'file'}),
+      ...allDerivationTargets.map(target => ({
+        source: resolveSecureRepositoryPath(context.stagePath, target.manifestPath, 'Staged derivation manifest', {finalKind: 'file'}),
         target: target.manifestPath,
       })),
       ...(sharedManualRecordTarget(context) ? [{

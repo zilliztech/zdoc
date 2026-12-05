@@ -117,7 +117,7 @@ export function validateManualRegistry(input: unknown): ManualDefinition[] {
           throw new Error(`Manual ${manual.id} ${site} disabled publication must not use a fallback source`);
         }
       }
-      if (manual.kind === 'reference' && site === 'zh-CN' && publication.enabled && manual.presentation?.referenceKind !== 'restful') {
+      if (manual.kind === 'reference' && site === 'zh-CN' && publication.enabled && manual.presentation?.specGenerated !== true) {
         if (source.sourceType !== 'local' || !source.sourceDir.startsWith('content/zh-CN/reference/')) {
           throw new Error(`Manual ${manual.id} Chinese Reference publication must use committed local content`);
         }
@@ -228,6 +228,10 @@ function rest(sourceDir: string): ManualSource {
   return {sourceType: 'rest', lifecycle: 'active', sourceDir};
 }
 
+function cliReference(sourceDir: string): ManualSource {
+  return {sourceType: 'cli', lifecycle: 'active', sourceDir};
+}
+
 /** Shared-docs group source (design 10): the English producer is the whole-manual
  * generation pipeline; the upstream repository and tracking branch live in the
  * group's source.yaml, not in the registry. */
@@ -282,16 +286,13 @@ const definitions = [
     id: 'cli',
     kind: 'reference',
     sources: {
-      'chinese-v0.1': remote('drive', 'PPuBfnEIWltim9dw8hxcC3EDnwb', 'OAK4bJaNuac501sX6Y1cS3OGnzf', 'cli/v0.1.x', undefined, '0.1.x', 'retired'),
-      'english-v1.3': remote('drive', 'QBLKf6CCPloK0cddw6gcXUZqnob', 'Rr4lbWr8baQj5psICV9cEFa2nYe', 'cli/v1.3.x', 'cliv13', 'v1.3.x', 'fallback'),
-      'chinese-v1.3': remote('drive', 'QBLKf6CCPloK0cddw6gcXUZqnob', 'Rr4lbWr8baQj5psICV9cEFa2nYe', 'cli/v1.3.x', undefined, '1.3.x', 'retired'),
-      'english-v1.4': remote('drive', 'LF1Kf54jFllUBydVk7hcha30nUh', 'Lx1bbCdpMaSmJXs8wz5cjsDengf', 'cli/v1.4.x', 'cliv14', '1.4.x', 'active', 'english-v1.3'),
-      chineseTranslation: local('content/zh-CN/reference/cli/cli'),
+      canonical: cliReference('packages/docs-tooling/src/reference/cli/meta/commands'),
+      chineseTranslation: cliReference('packages/docs-tooling/src/reference/cli/meta/commands'),
     },
-    sourceOrder: ['chinese-v0.1', 'english-v1.3', 'chinese-v1.3', 'english-v1.4', 'chineseTranslation'],
+    sourceOrder: ['canonical', 'chineseTranslation'],
     publications: {
-      en: publication('en', 'english-v1.4', 'reference/cli/cli', 'reference', 'cli', 'zilliz', ['reference/cli/v0.1', 'reference/cli/v1.3'], ['Overview.md']),
-      'zh-CN': publication('zh-CN', 'chineseTranslation', 'reference/cli/cli', 'reference', 'cli', 'zilliz', ['reference/cli/v0.1', 'reference/cli/v1.3']),
+      en: publication('en', 'canonical', 'reference/cli/cli', 'reference', 'cli', 'zilliz', ['reference/cli/v0.1', 'reference/cli/v1.3'], ['Overview.md']),
+      'zh-CN': publication('zh-CN', 'chineseTranslation', 'reference/cli/cli', 'reference', 'cli', 'zilliz', ['reference/cli/v0.1', 'reference/cli/v1.3'], ['Overview.md']),
     },
     presentation: {
       referenceKind: 'cli',
@@ -310,6 +311,7 @@ const definitions = [
       minimumProseCharacters: 400,
       minimumHeadingCount: 3,
       requireSourceDifference: true,
+      specGenerated: true,
     },
   },
   {
@@ -548,6 +550,7 @@ const definitions = [
       minimumProseCharacters: 500,
       minimumHeadingCount: 3,
       requireSourceDifference: true,
+      specGenerated: true,
     },
   },
   {

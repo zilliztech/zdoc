@@ -100,7 +100,7 @@ describe('manual registry contract', () => {
       python: ['english-v2.4', 'english-v2.5', 'english-v2.6', 'english-v3.0'],
       java: ['english-v2-2.4', 'english-v2.5', 'english-v2.6', 'english-v3.0'],
       go: ['english-v2.6', 'english-v3.0'],
-      cli: ['english-v1.3', 'english-v1.4'],
+      cli: ['canonical'],
     } as const;
 
     for (const [manualId, expected] of Object.entries(expectations)) {
@@ -123,7 +123,6 @@ describe('manual registry contract', () => {
       python: ['pymilvus30', 'packages/docs-tooling/src/lark/meta/snapshots/pymilvus30-uat-last-success.json'],
       java: ['javaV230', 'packages/docs-tooling/src/lark/meta/snapshots/javaV230-uat-last-success.json'],
       go: ['gov230', 'packages/docs-tooling/src/lark/meta/snapshots/gov230-uat-last-success.json'],
-      cli: ['cliv14', 'packages/docs-tooling/src/lark/meta/snapshots/cliv14-uat-last-success.json'],
     } as const;
 
     for (const [manualId, [generatorManual, snapshotPath]] of Object.entries(expected)) {
@@ -131,12 +130,13 @@ describe('manual registry contract', () => {
       expect(source.generatorManual).toBe(generatorManual);
       expect(source.snapshotPath).toBe(snapshotPath);
     }
-    // Node left the Lark snapshot family with its shared-docs cutover: the SDK
-    // snapshot updater derives its groups from this same registry, so Node's
-    // Lark snapshot state stops being refreshed by design.
+    // Node left the Lark snapshot family with its shared-docs cutover and CLI
+    // left it with the fragment cutover: the SDK snapshot updater derives its
+    // groups from this same registry, so neither keeps a Lark snapshot identity.
     const snapshotManuals = sdkSnapshotGroupIds();
     expect(snapshotManuals).not.toContain('node');
-    expect(snapshotManuals).toEqual(['python', 'java', 'go', 'cli', 'cpp']);
+    expect(snapshotManuals).not.toContain('cli');
+    expect(snapshotManuals).toEqual(['python', 'java', 'go', 'cpp']);
   });
 
   it('keeps filesystem destinations separate from generator publication targets', () => {
@@ -157,34 +157,20 @@ describe('manual registry contract', () => {
     expect(resolveManualPublication('go', 'en').sourceChain.map(entry => entry.key)).not.toContain('english-v2.4');
   });
 
-  it('retains the exact exported zdoc_cn CLI identities without adding them to an active fallback chain', () => {
+  it('publishes the CLI from the in-repo fragments and drops the retired Lark identities', () => {
     const cli = manualRegistry.find(candidate => candidate.id === 'cli');
-
-    expect(cli?.sources['chinese-v0.1']).toMatchObject({
-      sourceType: 'drive',
-      lifecycle: 'retired',
-      root: 'PPuBfnEIWltim9dw8hxcC3EDnwb',
-      base: 'OAK4bJaNuac501sX6Y1cS3OGnzf',
-      version: '0.1.x',
-      sourceDir: 'packages/docs-tooling/src/lark/meta/sources/cli/v0.1.x',
-    });
-    expect(cli?.sources['chinese-v1.3']).toMatchObject({
-      sourceType: 'drive',
-      lifecycle: 'retired',
-      root: 'QBLKf6CCPloK0cddw6gcXUZqnob',
-      base: 'Rr4lbWr8baQj5psICV9cEFa2nYe',
-      version: '1.3.x',
-      sourceDir: 'packages/docs-tooling/src/lark/meta/sources/cli/v1.3.x',
-    });
-    expect(cli?.sources['english-v1.3'].version).toBe('v1.3.x');
-    expect(cli?.sourceOrder).toEqual([
-      'chinese-v0.1',
-      'english-v1.3',
-      'chinese-v1.3',
-      'english-v1.4',
-      'chineseTranslation',
-    ]);
-    expect(resolveManualPublication('cli', 'en').sourceChain.map(entry => entry.key)).toEqual(['english-v1.3', 'english-v1.4']);
+    expect(cli?.sourceOrder).toEqual(['canonical', 'chineseTranslation']);
+    for (const key of ['canonical', 'chineseTranslation']) {
+      expect(cli?.sources[key]).toMatchObject({
+        sourceType: 'cli',
+        lifecycle: 'active',
+        sourceDir: 'packages/docs-tooling/src/reference/cli/meta/commands',
+      });
+    }
+    for (const retired of ['chinese-v0.1', 'english-v1.3', 'chinese-v1.3', 'english-v1.4']) {
+      expect(cli?.sources[retired]).toBeUndefined();
+    }
+    expect(resolveManualPublication('cli', 'en').sourceChain.map(entry => entry.key)).toEqual(['canonical']);
     expect(resolveManualPublication('cli', 'zh-CN').sourceChain.map(entry => entry.key)).toEqual(['chineseTranslation']);
   });
 
@@ -275,11 +261,12 @@ describe('manual registry contract', () => {
     for (const {manual: definition, site, publication} of publicationEntries(manualRegistry)) {
       if (definition.kind !== 'reference' || site !== 'zh-CN' || !publication.enabled) continue;
       const source = definition.sources[publication.source];
-      if (definition.presentation?.referenceKind === 'restful') {
-        // REST is spec-generated rather than translated: the zh-CN source comes
-        // from the OpenAPI x-i18n.zh-CN export, not committed local content.
-        expect(source.sourceType).toBe('rest');
-        expect(source.sourceDir).toBe('packages/docs-tooling/src/reference/rest/meta/openapi');
+      if (definition.presentation?.specGenerated === true) {
+        // REST and CLI are spec-generated rather than translated: their zh-CN
+        // source comes from the in-repo fragments (OpenAPI x-i18n / command
+        // fragments), not committed local content.
+        expect(['rest', 'cli']).toContain(source.sourceType);
+        expect(source.sourceDir).toMatch(/^packages\/docs-tooling\/src\/reference\/(?:rest\/meta\/openapi|cli\/meta\/commands)$/u);
       } else {
         expect(source.sourceType).toBe('local');
         expect(source.sourceDir).toMatch(/^content\/zh-CN\/reference(?:\/|$)/);

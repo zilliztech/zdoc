@@ -21,7 +21,7 @@ const RepositoryRelativePathSchema = z.string().min(1).superRefine((value, conte
 });
 
 export const ManualSourceSchema = z.object({
-  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'local', 'shared']),
+  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'cli', 'local', 'shared']),
   lifecycle: z.enum(['active', 'fallback', 'retired', 'translation']).default('active'),
   root: z.string().min(1).optional(),
   base: z.string().min(1).optional(),
@@ -32,6 +32,7 @@ export const ManualSourceSchema = z.object({
   fallbackSource: z.string().min(1).optional(),
 }).strict().superRefine((source, context) => {
   const isLocal = source.sourceType === 'local';
+  const isGenerated = source.sourceType === 'rest' || source.sourceType === 'cli' || source.sourceType === 'shared';
   const isLark = source.sourceType === 'wiki' || source.sourceType === 'drive' || source.sourceType === 'onePager';
   if (isLark && (!source.root || !source.base)) {
     context.addIssue({
@@ -45,13 +46,13 @@ export const ManualSourceSchema = z.object({
       message: `Active remote source type ${source.sourceType} requires generatorManual and snapshotPath`,
     });
   }
-  if ((isLocal || source.sourceType === 'rest' || source.sourceType === 'shared') && (source.root !== undefined || source.base !== undefined)) {
+  if ((isLocal || isGenerated) && (source.root !== undefined || source.base !== undefined)) {
     context.addIssue({
       code: z.ZodIssueCode.custom,
       message: `${source.sourceType} sources must not declare Lark root or base identifiers`,
     });
   }
-  if ((isLocal || source.sourceType === 'rest' || source.sourceType === 'shared') && (source.generatorManual !== undefined || source.snapshotPath !== undefined)) {
+  if ((isLocal || isGenerated) && (source.generatorManual !== undefined || source.snapshotPath !== undefined)) {
     context.addIssue({
       code: z.ZodIssueCode.custom,
       message: `${source.sourceType} sources must not declare generator or snapshot identities`,
@@ -115,6 +116,9 @@ export const ReferencePresentationSchema = z.object({
   minimumProseCharacters: z.number().int().positive(),
   minimumHeadingCount: z.number().int().positive(),
   requireSourceDifference: z.boolean(),
+  // The publication is produced deterministically from in-repo fragments, so the
+  // Chinese publication is generated rather than fetched or translated.
+  specGenerated: z.boolean().optional(),
 }).strict();
 
 export const ManualDefinitionSchema = z.object({

@@ -291,7 +291,7 @@ function assessLegacyBootstrap({target, group, state, sourceManifest, repository
 function resolveBootstrapDecision({requestedMode = 'auto', target, group, state, sourceManifest, repositoryRoot = canonicalRoot()}) {
   if (!['auto', 'full', 'incremental'].includes(requestedMode)) throw new Error(`Unsupported translation mode: ${requestedMode}`);
   if (typeof group !== 'string' || group === '') throw new Error('Translation group is required');
-  if (target === 'zh-CN-reference' && group === 'rest') throw new Error('Chinese REST is OpenAPI-owned and excluded from generic Translation bootstrap resolution');
+  if (target === 'zh-CN-reference' && ['rest', 'cli'].includes(group)) throw new Error('Chinese REST/CLI is generated and excluded from generic Translation bootstrap resolution');
   if (requestedMode === 'full') return {mode: 'full', status: 'explicit_full', summary: `${target}/${group}: explicit full mode requested`};
   if (state?.bootstrapCompletedGroups?.includes(group)) return {mode: 'incremental', status: 'marked', summary: `${target}/${group}: bootstrap marker present; incremental mode`};
   if (requestedMode === 'incremental') throw new Error(`Translation bootstrap is not complete for group ${group}`);
@@ -538,7 +538,7 @@ function main() {
     const requestedMode = args.get('--mode') || 'auto';
     const root = canonicalRoot();
     if (target === 'ja-JP') {
-      if (group === 'rest') throw new Error('Japanese REST is OpenAPI-owned and excluded from generic Translation bootstrap resolution');
+      if (['rest', 'cli'].includes(group)) throw new Error('Japanese REST/CLI is generated and excluded from generic Translation bootstrap resolution');
       if (!['auto', 'full', 'incremental'].includes(requestedMode)) throw new Error(`Unsupported translation mode: ${requestedMode}`);
       const mode = requestedMode === 'auto' ? 'incremental' : requestedMode;
       const summaryFile = args.get('--summary-file');
