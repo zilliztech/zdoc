@@ -300,7 +300,7 @@ function collectNotProposed(proposeReport, adjudicatedPages) {
  * for a registered page and `next` for a new page (D6). Existing decisions are preserved by the
  * writer, so a rejection survives every later run.
  */
-function writeAdjudication({ groupDir, gitRoot, groupName, document, selection, manual, proposeReport, originals, prHead, buildCount }) {
+function writeAdjudication({ groupDir, gitRoot, groupName, document, selection, manual, proposeReport, originals, prHead, buildCount, staged }) {
     const cloudPages = manual?.cloud_pages ?? {}
     // Per-page source range: the owning watcher's pin and head. A deferral records these so the
     // next run can re-read exactly the range it deferred (global review gap 1). A watcher that
@@ -378,7 +378,10 @@ function writeAdjudication({ groupDir, gitRoot, groupName, document, selection, 
         build: decisions => adjudication.buildAdjudicationSnapshot({
             group: groupName,
             mode: 'cloud-pages',
-            staged: true,
+            // Derived from the real `--stage` flag at the single call site (which is itself
+            // guarded by it), never asserted: this lane has no report mode, so a snapshot can
+            // only describe bytes that were actually written.
+            staged,
             prHead,
             ...(typeof document.base_pin === 'string' ? { basePin: document.base_pin } : {}),
             ...(typeof document.head_pin === 'string' ? { headPin: document.head_pin } : {}),
@@ -550,6 +553,7 @@ async function stageCloudPages({
                 originals,
                 prHead: prHead ?? resolvePrHead(groupDir),
                 buildCount: Array.isArray(proposeReport.gate?.builds) ? proposeReport.gate.builds.length : 0,
+                staged: stage,
             })
         } catch (error) {
             applied.restore?.()

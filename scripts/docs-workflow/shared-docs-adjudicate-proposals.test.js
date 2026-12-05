@@ -31,6 +31,7 @@ const {
     isExecutorOutput,
 } = require('./shared-docs-adjudicate-proposals')
 const { adjudication, readAdjudication } = require('../../scripts/lib/cloud-adjudication-state')
+const { stageCloudPatches } = require('./shared-docs-manual-stage-cloud-patches')
 
 const SHA = character => character.repeat(40)
 const DECIDED_AT = '2026-12-05T00:00:00.000Z'
@@ -341,22 +342,135 @@ test('a staging-mode accept writes no bytes but records the review', async () =>
     } finally { await cleanup() }
 })
 
-test('report mode accept lands the body, and the template default is defer', async () => {
+/**
+ * A report-mode candidate produced by the real manual staging step: the fragment is build-proven
+ * but never written, and the snapshot is the only carrier of the proposed body. The executor is
+ * then run against that snapshot, so the two halves are proven to agree rather than each being
+ * tested against a hand-built fixture.
+ */
+async function makeReportCandidate(root) {
+    const repo = path.join(root, 'repo')
+    const group = path.join(repo, 'shared-docs', 'node')
+    const sourceDir = 'API_Reference/sdk/v3'
+    const page = 'Collections/createCollection.md'
+    const fragment = 'fragment.md'
+    const oldBody = '# Fragment\n\nOld body.\n'
+    const newBody = '# Fragment\n\nLanded by the report-mode accept.\n'
+    const pin = SHA('a')
+    await mkdir(path.join(group, 'content'), { recursive: true })
+    await writeFile(path.join(group, 'manual.yaml'), [
+        'schema_version: 1',
+        'source:',
+        `  dir: ${sourceDir}`,
+        'publish:',
+        '  manual: node',
+        'transforms:',
+        `  ${page}:`,
+        '    - operation: add',
+        '      position: after',
+        '      target:',
+        '        block: demo-anchor',
+        '      content:',
+        `        file: ${fragment}`,
+        '',
+    ].join('\n'))
+    await writeFile(path.join(group, 'content', fragment), oldBody)
+    await writeFile(path.join(group, 'Variables.json'), '{}\n')
+    await writeFile(path.join(group, 'product-names.yaml'), 'check:\n  - localhost\nallow: []\n')
+    await writeFile(path.join(group, 'lock.yaml'), `schema_version: 1\ncurrent: ${pin}\nnext: ${pin}\n`)
+    const upstream = path.join(root, 'upstream')
+    await mkdir(path.join(upstream, sourceDir, 'Collections'), { recursive: true })
+    await writeFile(path.join(upstream, sourceDir, page), '# createCollection\n')
+    git(repo, ['init', '--quiet', '--initial-branch=master'])
+    await writeFile(path.join(repo, '.gitignore'), '/out/\n')
+    git(repo, ['add', '.'])
+    git(repo, ['commit', '--quiet', '-m', 'base'])
+    const base = git(repo, ['rev-parse', 'HEAD'])
+    const proposalsPath = path.join(root, 'cloud-proposals.json')
+    await writeFile(proposalsPath, `${JSON.stringify({
+        schema_version: 1, group: 'node', mode: 'shared-page', base_pin: pin, head_pin: pin,
+        model: 'fixture-model', degraded: false,
+        items: [{
+            id: 'cp-001', kind: 'update_transform_fragment', page, target_file: fragment,
+            confidence: 'high', evidence: [{ source: 'upstream-diff', ref: page }],
+            summary: 'Refresh the fragment.', proposed_content: newBody,
+            validation: { passed: true, errors: [] },
+        }],
+    }, null, 2)}\n`)
+    const staged = await stageCloudPatches({
+        proposalsPath, sharedDocsPath: group, repoPath: upstream, devPath: root,
+        outDir: path.join(root, 'stage-out'), stage: false, candidate: true,
+        buildRunner: () => ({ ok: true, status: 0, diagnostic: '' }),
+    })
+    assert.equal(staged.report.stage, false)
+    assert.equal(staged.report.adjudication.items, 1)
+    // The staging step git-added the snapshot; committing it makes it the candidate tip whose
+    // parent is the base the snapshot was written against.
+    git(repo, ['add', '.'])
+    git(repo, ['commit', '--quiet', '-m', 'proposals'])
+    const tip = git(repo, ['rev-parse', 'HEAD'])
+    const snapshotPath = path.join(group, 'cloud-proposals-adjudication.json')
+    const snapshot = JSON.parse(await readFile(snapshotPath, 'utf8'))
+    assert.equal(snapshot.staged, false)
+    assert.equal(snapshot.proposed_content['cp-001'], newBody)
+    assert.equal(snapshot.items[0].content_sha256, adjudication.sha256Hex(newBody))
+    return { repo, group, base, tip, snapshotPath, snapshot, oldBody, newBody, fragment }
+}
+
+test('report mode accept lands the body the stage step proposed', async () => {
     const { root, cleanup } = await temp('adjudicate-report-')
     try {
-        const fixture = await makeFixture(root, {
-            mode: 'shared-page', staged: false,
-            items: [item({ kind: 'update_transform_fragment', target_file: 'fragment.md' })],
-            bodies: { 'cp-001': '# Fragment\n\nLanded by the executor.\n' },
-            baseFiles: { 'fragment.md': '# Fragment\n\nOld.\n' },
-            tipFiles: {},
+        const candidate = await makeReportCandidate(root)
+        // The template the reviewer copies defaults to `defer`: silence must publish nothing.
+        const template = adjudication.renderAdjudicationTemplate(candidate.snapshot)
+        assert.match(template, /report only/)
+        assert.match(template, /"action": "defer"/)
+        assert.doesNotMatch(template, /"action": "accept"/)
+        const result = await adjudicateProposals({
+            workdir: candidate.repo, group: 'node', mode: 'shared-page',
+            branch: MANUAL_BRANCH, headSha: candidate.tip, baseSha: candidate.base, commentId: '301',
+            commentBody: reply({ snapshot: candidate.snapshot }, [{ id: 'cp-001', action: 'accept' }]),
+            upstreamRepo: '.', devPath: '.', outDir: path.join(root, 'adj-out'),
+            commit: true, decidedAt: DECIDED_AT, buildProver: okBuild,
         })
-        const result = await run(fixture, reply(fixture, [{ id: 'cp-001', action: 'accept' }]), { mode: 'shared-page' })
-        assert.equal(resultReport(result).counts.accepted, 1)
-        assert.equal(await readFile(path.join(fixture.group, 'content', 'fragment.md'), 'utf8'), '# Fragment\n\nLanded by the executor.\n')
-        assert.equal(resultReport(result).committed, true)
-        const template = adjudication.renderAdjudicationTemplate(JSON.parse(await readFile(fixture.snapshotPath, 'utf8')))
-        assert.match(template, /defer/)
+        assert.equal(result.status, 'applied')
+        assert.equal(result.report.counts.accepted, 1)
+        assert.equal(await readFile(path.join(candidate.group, 'content', candidate.fragment), 'utf8'), candidate.newBody)
+        assert.equal(result.report.committed, true)
+        const decisions = readAdjudication({ groupDir: candidate.group, group: 'node', mode: 'shared-page' }).state.decisions
+        assert.deepEqual(decisions.map(entry => entry.action), ['accept'])
+
+        // A later reject restores the pre-proposal body the accept had replaced.
+        const head = git(candidate.repo, ['rev-parse', 'HEAD'])
+        const current = JSON.parse(await readFile(candidate.snapshotPath, 'utf8'))
+        const reverted = await adjudicateProposals({
+            workdir: candidate.repo, group: 'node', mode: 'shared-page',
+            branch: MANUAL_BRANCH, headSha: head, baseSha: candidate.base, commentId: '302',
+            commentBody: reply({ snapshot: current }, [{ id: 'cp-001', action: 'reject', reason: 'not this release' }]),
+            upstreamRepo: '.', devPath: '.', outDir: path.join(root, 'adj-out-2'),
+            commit: true, decidedAt: DECIDED_AT, buildProver: okBuild,
+        })
+        assert.equal(reverted.report.counts.removed, 1)
+        assert.equal(await readFile(path.join(candidate.group, 'content', candidate.fragment), 'utf8'), candidate.oldBody)
+    } finally { await cleanup() }
+})
+
+test('a report-mode reject with no landed body records only the ledger', async () => {
+    const { root, cleanup } = await temp('adjudicate-report-reject-')
+    try {
+        const candidate = await makeReportCandidate(root)
+        const result = await adjudicateProposals({
+            workdir: candidate.repo, group: 'node', mode: 'shared-page',
+            branch: MANUAL_BRANCH, headSha: candidate.tip, baseSha: candidate.base, commentId: '303',
+            commentBody: reply({ snapshot: candidate.snapshot }, [{ id: 'cp-001', action: 'reject', reason: 'no' }]),
+            upstreamRepo: '.', devPath: '.', outDir: path.join(root, 'adj-out'),
+            commit: true, decidedAt: DECIDED_AT, buildProver: okBuild,
+        })
+        assert.equal(result.report.counts.removed, 0)
+        assert.equal(result.report.counts.unchanged, 1)
+        assert.match(result.report.outcomes[0].detail, /report mode had not landed/)
+        assert.equal(await readFile(path.join(candidate.group, 'content', candidate.fragment), 'utf8'), candidate.oldBody)
+        assert.equal(readAdjudication({ groupDir: candidate.group, group: 'node', mode: 'shared-page' }).state.decisions.length, 1)
     } finally { await cleanup() }
 })
 
@@ -622,22 +736,39 @@ test('the committed command is pushed to the candidate branch non-forcefully', a
     } finally { await cleanup() }
 })
 
-test('both lanes place the adjudication template before any truncatable appendix', () => {
+test('both lanes place the adjudication template before any truncatable appendix, in both modes', () => {
     // A truncated reply block would be a malformed command, so the structural contract is that
-    // the template append precedes the budgeted `append_pr_section` helper in both lanes.
-    for (const file of ['../../.github/workflows/shared-docs-cloud-pages-refresh.yml', '../../.github/workflows/shared-docs-manual-update.yml']) {
-        const source = fs.readFileSync(path.join(__dirname, file), 'utf8')
-        const templateAt = Math.max(source.indexOf('cat "$template" >> "$body"'), source.indexOf('cat "$template" >> "$body"'))
-        const appendAt = source.indexOf('append_pr_section() {')
+    // the template append precedes the budgeted `append_pr_section` helper, and that it is not
+    // gated on staging: report mode must render it too.
+    const yaml = require('js-yaml')
+    for (const file of ['shared-docs-cloud-pages-refresh.yml', 'shared-docs-manual-update.yml']) {
+        const source = fs.readFileSync(path.join(__dirname, '../../.github/workflows', file), 'utf8')
+        const workflow = yaml.load(source)
+        const deliver = workflow.jobs.lane.steps.find(step => /^Deliver the .* as a PR$/.test(String(step.name)))
+        assert.ok(deliver, `${file}: delivery step`)
+        const deliverRun = deliver.run
+        const templateAt = Math.max(deliverRun.indexOf('cat "$template" >> "$body"'), deliverRun.indexOf('cat "$template" >> "$body"'))
+        const appendAt = deliverRun.indexOf('append_pr_section() {')
         assert.ok(templateAt > 0, `${file}: template append`)
         assert.ok(appendAt > 0, `${file}: append_pr_section`)
         assert.ok(templateAt < appendAt, `${file}: the template must be written before the truncatable appendices`)
-        assert.ok(source.includes('adjudication-template.md'), `${file}: template source`)
-        assert.ok(source.includes('--pr-head'), `${file}: snapshot head binding`)
-        assert.ok(source.includes('cloud-pages-adjudication.json') || source.includes('cloud-proposals-adjudication.json'), `${file}: snapshot git add`)
-        assert.ok(source.includes('--delete'), `${file}: stale branch cleanup`)
-        assert.ok(source.includes('Stale closed'), `${file}: single-flight stale notice`)
+        assert.equal(/STAGE_CLOUD_PATCHES/.test(deliverRun), false, `${file}: the template must not be gated on staging`)
+        assert.ok(deliverRun.includes('adjudication-template.md'), `${file}: template source`)
+        assert.ok(deliverRun.includes('--delete'), `${file}: stale branch cleanup`)
     }
+    const manual = fs.readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-manual-update.yml'), 'utf8')
+    assert.ok(/-candidate|--candidate/.test(manual), 'the manual stage step must mark the delivered candidate')
+    assert.ok(manual.includes('git add -- "shared-docs/$GROUP/cloud-proposals-adjudication.json"'), 'the snapshot must be added in both modes')
+    const cloud = fs.readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-cloud-pages-refresh.yml'), 'utf8')
+    assert.ok(cloud.includes('--pr-head'), 'the cloud-pages snapshot must bind to the head it is written on top of')
+    // The snapshot's `staged` flag is derived from the real flag at the only call site, and the
+    // cloud-pages lane has no report mode: the call site is inside `if (stage && ...)`.
+    const cloudStage = fs.readFileSync(path.join(__dirname, 'shared-docs-cloud-pages-stage.js'), 'utf8')
+    assert.ok(cloudStage.includes('if (stage && selection.staged.length > 0)'))
+    assert.ok(cloudStage.includes('staged: stage'))
+    const manualStage = fs.readFileSync(path.join(__dirname, 'shared-docs-manual-stage-cloud-patches.js'), 'utf8')
+    assert.ok(manualStage.includes('if ((stage || candidate) && accepted.length > 0)'))
+    assert.ok(manualStage.includes('staged,'))
     const adjudicate = fs.readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-proposals-adjudicate.yml'), 'utf8')
     assert.ok(!/AGENTIC|DEEPSEEK|OPENAI/.test(adjudicate), 'the adjudicate workflow must carry no model credential')
     assert.match(adjudicate, /permissions:\n  contents: read\n/)

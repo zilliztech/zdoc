@@ -545,10 +545,13 @@ async function adjudicateProposals({
             }
             throw error
         }
-        if (newPage) createdNewPages.add(contentFile)
         touched.add(targetRelative)
-        if (newPage) touched.add(manualRelative)
-        return { outcome: 'accepted', content_file: contentFile, channel: decision.channel ?? 'next' }
+        if (newPage) {
+            createdNewPages.add(contentFile)
+            touched.add(manualRelative)
+            return { outcome: 'accepted', content_file: contentFile, channel: decision.channel ?? 'next' }
+        }
+        return { outcome: 'accepted' }
     }
 
     /**
@@ -581,11 +584,9 @@ async function adjudicateProposals({
             || createdNewPages.has(revertFile)
             || snapshot.decisions.some(entry => entry.action === 'accept' && entry.content_file === revertFile)
         let registrationRemoved = false
-        // Also drop a registration this executor created earlier: the item may still be marked
-        // `new_page` in the snapshot while `manual.yaml` already lists it.
-        const previouslyRegistered = snapshot.decisions.some(entry => entry.id === item.id
-            && entry.action === 'accept' && typeof entry.content_file === 'string')
-        if (newPage || previouslyRegistered) {
+        // A registration exists only for a new page (body items never touch `manual.yaml`),
+        // including one this executor created earlier: the item stays `new_page` in the snapshot.
+        if (newPage) {
             const removed = adjudication.removeCloudPageRegistration(manualText, item.page)
             if ('error' in removed) return { outcome: 'failed', detail: removed.error }
             if (removed.removed) {
@@ -690,9 +691,12 @@ async function adjudicateProposals({
         }
 
         // reject / defer
-        const previouslyAccepted = snapshot.decisions.some(entry => entry.id === item.id
-            && entry.action === 'accept' && typeof entry.content_file === 'string')
-        if (newPage && snapshot.staged === true && !previouslyAccepted) {
+        const acceptedEntries = snapshot.decisions.filter(entry => entry.id === item.id && entry.action === 'accept')
+        // A new page is registered only when an accept recorded a content_file; any accept of a
+        // body item (report mode) means the body itself was landed.
+        const previouslyRegistered = acceptedEntries.some(entry => typeof entry.content_file === 'string')
+        const previouslyAccepted = acceptedEntries.length > 0
+        if (newPage && snapshot.staged === true && !previouslyRegistered) {
             // Staging mode never wrote a new page's bytes (D4), so there is nothing to revert;
             // the decision is recorded so the page is not proposed again / is revisited.
             ledgerEntries.push(entryFor(decision, {
@@ -703,6 +707,22 @@ async function adjudicateProposals({
                 id: item.id, page: item.page, kind: item.kind, action: decision.action,
                 target_file: item.target_file, outcome: decision.action === 'defer' ? 'deferred' : 'unchanged',
                 detail: 'staging mode never writes a new page, so there are no bytes to remove',
+                ...(item.matched_by ? { matched_by: item.matched_by } : {}),
+            })
+            continue
+        }
+        // Report mode never wrote the proposal, so there is nothing to remove unless an earlier
+        // accept in this pull request landed this item's body. Restoring the old bytes would
+        // otherwise fail the content-sha precondition for a file the proposal never touched.
+        if (snapshot.staged === false && !previouslyAccepted) {
+            ledgerEntries.push(entryFor(decision, {
+                ...(item.base_pin !== undefined ? { base_pin: item.base_pin } : {}),
+                ...(item.head_pin !== undefined ? { head_pin: item.head_pin } : {}),
+            }))
+            outcomes.push({
+                id: item.id, page: item.page, kind: item.kind, action: decision.action,
+                target_file: item.target_file, outcome: decision.action === 'defer' ? 'deferred' : 'unchanged',
+                detail: 'report mode had not landed this body, so there are no bytes to remove',
                 ...(item.matched_by ? { matched_by: item.matched_by } : {}),
             })
             continue

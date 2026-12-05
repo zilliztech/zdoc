@@ -493,7 +493,9 @@ test('--stage writes the adjudication snapshot and the reply template', { timeou
     const { root, cleanup } = await temp('stage-cloud-snapshot-')
     try {
         const fixture = await writeFixture(root)
-        const reportPath = path.join(root, 'cloud-propose-report.json')
+        // Under out/, which the fixture's .gitignore covers, so the status assertion stays exact.
+        await mkdir(path.join(root, 'out'), { recursive: true })
+        const reportPath = path.join(root, 'out', 'cloud-propose-report.json')
         await writeFile(reportPath, JSON.stringify({
             schema_version: 1, kind: 'shared-docs-cloud-propose', group: 'node',
             units: [
@@ -543,5 +545,56 @@ test('a re-run preserves the human decision ledger', { timeout: 60_000 }, async 
         const second = JSON.parse(await readFile(snapshotPath, 'utf8'))
         assert.deepEqual(second.decisions, [decision])
         assert.equal(second.proposals_sha256, first.proposals_sha256)
+    } finally { await cleanup() }
+})
+
+test('report mode writes a snapshot with bodies and a defer default, without writing the fragment', { timeout: 60_000 }, async () => {
+    const { root, cleanup } = await temp('stage-cloud-report-')
+    try {
+        const fixture = await writeFixture(root)
+        // Under out/, which the fixture's .gitignore covers, so the status assertion stays exact.
+        await mkdir(path.join(root, 'out'), { recursive: true })
+        const reportPath = path.join(root, 'out', 'cloud-propose-report.json')
+        await writeFile(reportPath, JSON.stringify({
+            schema_version: 1, kind: 'shared-docs-cloud-propose', group: 'node',
+            units: [{ page: PAGE, file: FRAGMENT_A, content_file: FRAGMENT_A, status: 'passed' }],
+        }, null, 2))
+        await writeProposals(fixture, [proposal()])
+        const head = git(root, ['rev-parse', 'HEAD'])
+        const result = await run(fixture, { stage: false, candidate: true, reportPath, buildRunner: acceptingBuild([]) })
+        assert.equal(result.report.stage, false)
+        assert.equal(result.report.candidate, true)
+        // Report mode never writes the fragment; the snapshot is the only carrier of the body.
+        assert.equal(await readFile(path.join(fixture.group, 'content', FRAGMENT_A), 'utf8'), GOOD_A)
+        const snapshotPath = path.join(fixture.group, 'cloud-proposals-adjudication.json')
+        const snapshot = JSON.parse(await readFile(snapshotPath, 'utf8'))
+        assert.equal(snapshot.staged, false)
+        assert.equal(snapshot.pr_head, head)
+        assert.equal(snapshot.proposed_content['cp-001'], UPDATED_A)
+        assert.equal(snapshot.items[0].content_sha256, adjudication.sha256Hex(UPDATED_A))
+        assert.equal(snapshot.items[0].target_file, FRAGMENT_A)
+        assert.equal(snapshot.decisions.length, 0)
+        assert.equal(result.report.adjudication.items, 1)
+        // The template must default to `defer`: silence in report mode publishes nothing.
+        const template = await readFile(path.join(fixture.outDir, 'adjudication-template.md'), 'utf8')
+        assert.match(template, /report only/)
+        assert.match(template, /"action": "defer"/)
+        assert.doesNotMatch(template, /"action": "accept"/)
+        // The snapshot is in the candidate commit set even though no content byte changed.
+        assert.deepEqual(git(root, ['status', '--porcelain']).split('\n'), ['A  shared-docs/node/cloud-proposals-adjudication.json'])
+    } finally { await cleanup() }
+})
+
+test('a dry run without --stage or --candidate still writes nothing', { timeout: 60_000 }, async () => {
+    const { root, cleanup } = await temp('stage-cloud-pure-dry-')
+    try {
+        const fixture = await writeFixture(root)
+        await writeProposals(fixture, [proposal()])
+        const result = await run(fixture, { buildRunner: acceptingBuild([]) })
+        assert.equal(result.report.stage, false)
+        assert.equal(result.report.candidate, false)
+        assert.equal(existsSync(path.join(fixture.group, 'cloud-proposals-adjudication.json')), false)
+        assert.equal(existsSync(path.join(fixture.outDir, 'adjudication-template.md')), false)
+        assert.equal(git(root, ['status', '--porcelain']), '')
     } finally { await cleanup() }
 })

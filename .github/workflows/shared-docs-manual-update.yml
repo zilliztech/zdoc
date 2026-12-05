@@ -473,20 +473,29 @@ jobs:
           # `--pr-head` is the commit the adjudication snapshot is written on top of (the future
           # candidate's parent); `--report` supplies the per-unit statuses for the "pages not
           # proposed" section (CA-WP7 global review gaps 7 and 8).
+          # `--candidate` tells the stage step this run is the candidate that will be delivered, so
+          # it writes the adjudication snapshot even in report mode (`staged: false`, bodies
+          # included). `--pr-head` binds the snapshot to the commit it is written on top of.
           args=(--proposals "$out/cloud-proposals.json" --shared-docs "shared-docs/$GROUP" --repo "$RUNNER_TEMP/upstream/$GROUP" \
-            --dev .shared-docs-dev --out "$out" --pr-head "$(git rev-parse HEAD)")
+            --dev .shared-docs-dev --out "$out" --pr-head "$(git rev-parse HEAD)" --candidate)
           if [ -f "$out/cloud-propose-report.json" ]; then
             args+=(--report "$out/cloud-propose-report.json")
           fi
           if [ "$STAGE_CLOUD_PATCHES" = true ]; then
             args+=(--stage)
           else
-            echo 'stage_cloud_patches=false: report-only run; the staged set is described but not written (decision D1 escape hatch).'
+            echo 'stage_cloud_patches=false: report-only run; the staged set is described but not written (decision D1 escape hatch). The adjudication snapshot and its reply template are still written so an accept comment can land a body.'
           fi
           node scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js "${args[@]}"
-          # The snapshot is written into the same commit set as the staged fragments (CA-WP7).
+          # The snapshot is written into the candidate commit set in **both** modes: with
+          # stage_cloud_patches=true it rides the staged fragments, and in report mode it is the
+          # only durable copy of the proposed bodies, which is what makes an `accept` reply
+          # possible (CA-WP7). It is added here explicitly, not left to the stage script.
           if [ -f "shared-docs/$GROUP/cloud-proposals-adjudication.json" ]; then
             git add -- "shared-docs/$GROUP/cloud-proposals-adjudication.json"
+          elif [ "$STAGE_CLOUD_PATCHES" = true ]; then
+            echo '::error::the stage step staged fragments without writing shared-docs/'"$GROUP"'/cloud-proposals-adjudication.json'
+            exit 1
           fi
 
       - name: Retain the lane evidence

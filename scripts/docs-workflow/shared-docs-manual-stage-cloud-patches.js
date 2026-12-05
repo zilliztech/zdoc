@@ -14,6 +14,13 @@
 // an exact-path `git add`; a page is never partially applied, and a failure after a write
 // restores the original bytes before the run exits.
 //
+// `--candidate` marks a run whose output will actually be delivered as the candidate PR (the
+// lane passes it in both modes). It makes the run write the CA-WP7 adjudication snapshot even in
+// report mode (`stage_cloud_patches=false`): the report-mode executor has no other durable copy
+// of the proposed bodies, so without it `accept` could only be exercised in tests. The snapshot
+// records `staged: false` and carries every body, and the local dry-run contract is unchanged —
+// a run with neither `--stage` nor `--candidate` still writes nothing.
+//
 // The sandbox keeps the group name as its directory basename: `groupContext()` validates
 // `basename(root)` against the supported group list, so `<tmp>/stage/node` is a valid
 // group while `<tmp>/stage-group` is not. `runBuild` resolves `dev` only for `pages`
@@ -61,7 +68,10 @@ const GATE_BUDGET_MS = 20 * 60 * 1000
 const MAX_DIAGNOSTIC_CHARS = 2000
 
 function usage() {
-    return 'Usage: node scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js --proposals <cloud-proposals.json> --shared-docs <groupDir> --repo <upstream-clone> --dev <repo-root> --out <dir> [--report <cloud-propose-report.json>] [--pr-head <commit>] [--stage]'
+    return 'Usage: node scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js --proposals <cloud-proposals.json> --shared-docs <groupDir> --repo <upstream-clone> --dev <repo-root> --out <dir> [--report <cloud-propose-report.json>] [--pr-head <commit>] [--candidate] [--stage]\n' +
+        '  --candidate  this run is the delivered candidate: write the adjudication snapshot even in\n' +
+        '               report mode (staged: false, with every proposed body). The lane always passes it.\n' +
+        '  --stage      additionally write the accepted fragments (decision D1; default off).'
 }
 
 function fail(message) {
@@ -462,7 +472,7 @@ function collectNotProposed(report) {
  * match. The existing decision ledger is preserved — a lane re-run replaces the proposal
  * snapshot, never the human decisions — and `git add`s exactly this one path.
  */
-function writeAdjudication({ groupDir, gitRoot, groupName, document, accepted, originals, proposeReport, buildCount, prHead }) {
+function writeAdjudication({ groupDir, gitRoot, groupName, document, accepted, originals, proposeReport, buildCount, prHead, staged }) {
     const items = accepted.map(candidate => ({
         id: candidate.id,
         page: candidate.page,
@@ -494,7 +504,7 @@ function writeAdjudication({ groupDir, gitRoot, groupName, document, accepted, o
         build: decisions => adjudication.buildAdjudicationSnapshot({
             group: groupName,
             mode: 'shared-page',
-            staged: true,
+            staged,
             prHead,
             ...(typeof document.base_pin === 'string' ? { basePin: document.base_pin } : {}),
             ...(typeof document.head_pin === 'string' ? { headPin: document.head_pin } : {}),
@@ -505,10 +515,14 @@ function writeAdjudication({ groupDir, gitRoot, groupName, document, accepted, o
             notProposed: collectNotProposed(proposeReport),
         }),
     })
-    const relative = path.relative(gitRoot, written.path).split(path.sep).join('/')
-    const staged = spawnSync('git', ['-C', gitRoot, 'add', '--', relative], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
-    if (staged.error || staged.status !== 0) {
-        fail(`the adjudication snapshot could not be staged: ${staged.error?.message ?? staged.stderr}`)
+    // Resolve both sides before taking the relative path: `git rev-parse --show-toplevel`
+    // returns the canonical path, so a checkout reached through a symlink (macOS `/var`) would
+    // otherwise produce a `../..` path outside the repository.
+    const realRoot = fs.realpathSync(gitRoot)
+    const relative = path.relative(realRoot, fs.realpathSync(written.path)).split(path.sep).join('/')
+    const added = spawnSync('git', ['-C', realRoot, 'add', '--', relative], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+    if (added.error || added.status !== 0) {
+        fail(`the adjudication snapshot could not be staged: ${added.error?.message ?? added.stderr}`)
     }
     return { ...written, path: relative }
 }
@@ -557,9 +571,12 @@ function renderStagingMarkdown(report) {
         lines.push('')
     }
     if (report.stage) lines.push('The staged fragments are committed on this candidate branch.', '')
-    else lines.push('No file was written. Re-run with `stage_cloud_patches=true` after the proposals have been reviewed.', '')
+    else if (report.adjudication) {
+        lines.push('No fragment byte was written. The build-proven proposals are in the adjudication snapshot; the pull request body lists them and an `accept` reply comment lands the chosen bodies (the reply block is pre-filled `defer`).', '')
+    } else lines.push('No file was written. Re-run with `stage_cloud_patches=true` after the proposals have been reviewed.', '')
     if (report.adjudication) {
-        lines.push('', `Adjudication snapshot: \`${report.adjudication.path}\` (${report.adjudication.items} item(s), ${report.adjudication.advisory} advisory, ${report.adjudication.not_proposed} page(s) not proposed). Reply in a PR comment with the block in the "Cloud-content proposals" section to drop an item.`, '')
+        const action = report.stage ? 'to drop an item' : 'to land, defer or reject an item'
+        lines.push('', `Adjudication snapshot: \`${report.adjudication.path}\` (${report.adjudication.items} item(s), ${report.adjudication.advisory} advisory, ${report.adjudication.not_proposed} page(s) not proposed). Reply in a PR comment with the block in the "Cloud-content proposals" section ${action}.`, '')
     }
     return lines.join('\n')
 }
@@ -572,6 +589,7 @@ async function stageCloudPatches({
     devPath,
     outDir,
     stage = false,
+    candidate = false,
     prHead = undefined,
     workRoot = undefined,
     buildRunner = runRealBuild,
@@ -603,7 +621,8 @@ async function stageCloudPatches({
     }
     const truth = loadGroupTruth({ groupDir: resolvedGroupDir, groupName, repoPath: path.resolve(repoPath), headPin: document.head_pin })
     const selection = selectCandidates(document.items, truth, { groupDir: resolvedGroupDir })
-    const gitRoot = stage ? resolveGitRoot(resolvedGroupDir) : undefined
+    // A delivered candidate always needs the head binding; a pure dry run does not.
+    const gitRoot = stage || candidate ? resolveGitRoot(resolvedGroupDir) : undefined
 
     const createdWorkRoot = workRoot === undefined
     // The build refuses an output path with a symlink component (`/tmp` is one on macOS),
@@ -649,11 +668,14 @@ async function stageCloudPatches({
         }
     }
     const applied = stage ? applyToGroup({ groupDir: resolvedGroupDir, gitRoot, accepted }) : { staged: [], alreadyMatching: [] }
-    // The adjudication snapshot ships with the staged fragments: one commit set, so merging the
-    // PR carries the proposals and their decision ledger together. A run that staged nothing
-    // writes nothing (there would be no commit to carry it).
+    // The adjudication snapshot ships with the candidate: one commit set, so merging the PR
+    // carries the proposals and their decision ledger together. It is written whenever this run
+    // is the delivered candidate (`--candidate`) or is staging bytes, and there is at least one
+    // build-proven proposal. Report mode carries every proposed body because nothing else in the
+    // pipeline is a durable copy of them (global review gap 2); the local dry run still writes
+    // nothing because it passes neither flag.
     let adjudicationResult
-    if (stage && accepted.length > 0) {
+    if ((stage || candidate) && accepted.length > 0) {
         try {
             adjudicationResult = writeAdjudication({
                 groupDir: resolvedGroupDir,
@@ -665,6 +687,7 @@ async function stageCloudPatches({
                 proposeReport,
                 buildCount: attempts.length,
                 prHead: prHead ?? resolvePrHead(gitRoot),
+                staged: stage,
             })
         } catch (error) {
             if (error instanceof CloudAdjudicationError) fail(error.message)
@@ -675,6 +698,7 @@ async function stageCloudPatches({
         schema_version: 1,
         kind: 'shared-docs-cloud-patch-staging',
         stage,
+        candidate,
         group: groupName,
         proposals: proposalsPath,
         pins: { base_pin: document.base_pin, head_pin: document.head_pin },
@@ -733,7 +757,7 @@ async function main() {
         process.stdout.write(`${usage()}\n`)
         return
     }
-    const known = new Set(['proposals', 'report', 'shared-docs', 'repo', 'dev', 'out', 'stage', 'group', 'pr-head', 'help'])
+    const known = new Set(['proposals', 'report', 'shared-docs', 'repo', 'dev', 'out', 'stage', 'candidate', 'group', 'pr-head', 'help'])
     for (const key of args.keys()) if (!known.has(key)) fail(`${usage()}\nunknown option: --${key}`)
     await stageCloudPatches({
         proposalsPath: args.get('proposals'),
@@ -743,6 +767,7 @@ async function main() {
         devPath: args.get('dev'),
         outDir: args.get('out'),
         stage: args.get('stage') === 'true',
+        candidate: args.get('candidate') === 'true',
         prHead: args.get('pr-head') ?? undefined,
         group: args.get('group'),
     })
