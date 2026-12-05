@@ -4,9 +4,34 @@
   "group": "node",
   "mode": "cloud-pages",
   "staged": true,
-  "pr_head": "f73233573c9d4a430cd52afba14f5196a376ebb0",
+  "pr_head": "2ce21edc40a8377009a0d989f46aa9bdeee6cb6d",
   "proposals_sha256": "2afd1288db763eb12c16773d8a22a6f7d3d61575becb14be84ec14f0be243936",
-  "decisions": [],
+  "decisions": [
+    {
+      "comment_id": "7436622689",
+      "decided_at": "2026-12-05T10:42:18Z",
+      "proposals_sha256": "2afd1288db763eb12c16773d8a22a6f7d3d61575becb14be84ec14f0be243936",
+      "pr_head": "2ce21edc40a8377009a0d989f46aa9bdeee6cb6d",
+      "id": "verify2-cloud-telemetry-note",
+      "page": "Client/getTelemetry.md",
+      "kind": "update_cloud_page",
+      "action": "accept",
+      "target_file": "getTelemetry.md"
+    },
+    {
+      "comment_id": "7436622689",
+      "decided_at": "2026-12-05T10:42:18Z",
+      "proposals_sha256": "2afd1288db763eb12c16773d8a22a6f7d3d61575becb14be84ec14f0be243936",
+      "pr_head": "2ce21edc40a8377009a0d989f46aa9bdeee6cb6d",
+      "id": "verify2-new-cloud-session",
+      "page": "Client/CloudSession.md",
+      "kind": "update_cloud_page",
+      "action": "accept",
+      "target_file": "cloud-session.md",
+      "content_file": "cloud-session.md",
+      "channel": "next"
+    }
+  ],
   "items": [
     {
       "id": "verify2-cloud-telemetry-note",
@@ -17,7 +42,6 @@
       "new_page": false,
       "content_sha256": "162eb5af6bdb2157f7d065b42ed7edc96769fd1e7f0abca7c0cd6f7bce61b1bb",
       "summary": "Note that telemetry is Cloud-only (verification fixture).",
-      "evidence": [],
       "gate": "build-proven (0 build(s))",
       "preservation": {
         "page": "Client/getTelemetry.md",

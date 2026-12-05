@@ -3521,6 +3521,9 @@ cloud_pages:
     file: DataImport-HttpImportProgressReq.md
   DataImport/HttpImportProgressResponse.md:
     file: DataImport-HttpImportProgressResponse.md
+  Client/CloudSession.md:
+    file: cloud-session.md
+    channel: next
 transforms:
   Client/MilvusClient.md:
     - operation: add
