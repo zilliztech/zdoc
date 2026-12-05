@@ -1470,6 +1470,11 @@ async function proposeCloudPages({
     })
 
     const states = new Map()   // page → {unit, entry, watcher, attempts, repairs}
+    // First declaration owns the page, whatever tier it produced. `attributionByPage` is also
+    // first-watcher-wins, so ownership and the evidence paths a page is grounded on can never
+    // come from different watchers — a second watcher with a hunk must not draft a page whose
+    // changed-path set belongs to the first.
+    const claimedPages = new Set()
     const budgetQuarantine = (page, details) => {
         const outcome = pageOutcomes.get(page)
         const reason = `unit_too_large: ${details.bytes} bytes of materials plus prompt exceed --max-prompt-bytes ${details.budget_bytes}; the page was quarantined instead of truncated`
@@ -1498,8 +1503,10 @@ async function proposeCloudPages({
             for (const attribution of watcher.attributions) {
                 const page = attribution.page
                 const outcome = pageOutcomes.get(page)
-                // A duplicate declaration is owned by the first watcher that reaches it.
-                if (!outcome || states.has(page) || overBudgetPages.includes(page)) continue
+                // A duplicate declaration is owned by the first watcher that reaches it, and
+                // the claim is taken before any early exit below.
+                if (!outcome || claimedPages.has(page) || states.has(page) || overBudgetPages.includes(page)) continue
+                claimedPages.add(page)
                 if (outcome.rejected) continue
                 // CA-WP9: a page is a candidate because a hunk hit it, not because a file in
                 // its watcher changed. An empty attribution is reported, never drafted against
