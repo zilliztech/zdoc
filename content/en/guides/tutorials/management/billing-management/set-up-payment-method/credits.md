@@ -84,7 +84,7 @@ If you need more credits for PoC, please [contact sales](http://zilliz.com/conta
 
 ## View credit balance\{#view-credit-balance}
 
-![NaOAbYZEAo9xLqxSkAGcWeGBnAe](https://zdoc-images.s3.us-west-2.amazonaws.com/naoabyzeao9xlqxskagcwegbnae.png "NaOAbYZEAo9xLqxSkAGcWeGBnAe")
+![Billing Overview page with the Credits card showing the remaining balance](https://zdoc-images.s3.us-west-2.amazonaws.com/billing-overview-page-with-the-credits-card-showing-the-remaining-balance.png "Billing Overview page with the Credits card showing the remaining balance")
 
 To view your credit balance:
 
