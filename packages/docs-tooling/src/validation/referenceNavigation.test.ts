@@ -1,22 +1,33 @@
 import {mkdtempSync, mkdirSync, readFileSync, symlinkSync, unlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 
 import {describe, expect, it} from 'vitest';
 
 import {validateReferenceNavigation} from './referenceNavigation';
 
-const targets = [
-  {manual: 'python', sidebarKey: 'pythonSidebar', sidebar: 'python', documentIdPrefix: 'api/python/python', landingPage: 'api/python/python/python.md', minimumProseCharacters: 300, minimumHeadingCount: 2, requireSourceDifference: true},
-  {manual: 'java', sidebarKey: 'javaSidebar', sidebar: 'java', documentIdPrefix: 'api/java/java', landingPage: 'api/java/java/java.md', minimumProseCharacters: 300, minimumHeadingCount: 2, requireSourceDifference: true},
-  {manual: 'node', sidebarKey: 'nodeSidebar', sidebar: 'node', documentIdPrefix: 'api/nodejs/nodejs', landingPage: 'api/nodejs/nodejs/nodejs.md', minimumProseCharacters: 300, minimumHeadingCount: 2, requireSourceDifference: true},
-  {manual: 'go', sidebarKey: 'goSidebar', sidebar: 'go', documentIdPrefix: 'api/go/go', landingPage: 'api/go/go/go.md', minimumProseCharacters: 250, minimumHeadingCount: 2, requireSourceDifference: true},
-  {manual: 'cpp', sidebarKey: 'cppSidebar', sidebar: 'cpp', documentIdPrefix: 'api/cpp/cpp', landingPage: 'api/cpp/cpp/cpp.md', minimumProseCharacters: 300, minimumHeadingCount: 2, requireSourceDifference: true},
-  {manual: 'rest', sidebarKey: 'restfulSidebar', sidebar: 'restful', documentIdPrefix: 'api/restful/restful', landingPage: 'api/restful/restful/restful.md', minimumProseCharacters: 500, minimumHeadingCount: 3, requireSourceDifference: true},
-  {manual: 'cli', sidebarKey: 'cliSidebar', sidebar: 'cli', documentIdPrefix: 'cli/cli', landingPage: 'cli/cli/Overview.md', minimumProseCharacters: 400, minimumHeadingCount: 3, requireSourceDifference: true},
-] as const;
+type Target = Readonly<{
+  manual: string;
+  sidebarKey: string;
+  sidebar: string;
+  documentIdPrefix: string;
+  landingPage: string;
+  minimumProseCharacters: number;
+  minimumHeadingCount: number;
+  requireSourceDifference: boolean;
+}>;
 
-type Target = typeof targets[number];
+// The validator's schema requires exactly the reference manuals registered in
+// the manual registry. A hand-maintained copy of the target list silently rots
+// whenever a manual is registered (cpp, then rust in #1515), so mirror the
+// production navigation contract instead: the fixture then always carries the
+// manuals, sidebars, and thresholds the schema requires.
+const navigationConfigPath = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../../../config/reference-navigation.json',
+);
+const targets = (JSON.parse(readFileSync(navigationConfigPath, 'utf8')) as {targets: Target[]}).targets;
 
 function write(root: string, relativePath: string, contents: string): void {
   const absolutePath = path.join(root, relativePath);
@@ -101,7 +112,7 @@ function targetError(target: Target, invariant: RegExp, document = /documentId=/
 }
 
 describe('validateReferenceNavigation', () => {
-  it('accepts all seven isolated sidebars and translated landing pages with meaningful prose and headings', () => {
+  it('accepts every configured reference sidebar and translated landing page with meaningful prose and headings', () => {
     const root = fixture();
     expect(() => validateReferenceNavigation({repositoryRoot: root, site: 'zh-CN'})).not.toThrow();
   });
