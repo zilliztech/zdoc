@@ -1309,6 +1309,9 @@ async function proposeCloudPages({
                     hunks: attribution.hunks.length,
                     matched_by: [...attribution.matched_by],
                     discovered: [...attribution.discovered],
+                    discoveries: (attribution.discoveries ?? []).map(discovery => ({
+                        identifier: discovery.identifier, path: discovery.path, line: discovery.line, score: discovery.score,
+                    })),
                     path_only: [...attribution.path_only],
                     truncated: attribution.truncated,
                     dropped_hunks: attribution.dropped_hunks,
@@ -1353,6 +1356,7 @@ async function proposeCloudPages({
         fs.writeFileSync(jsonPath, `${JSON.stringify(document, null, 2)}\n`)
         fs.writeFileSync(markdownPath,
             `${renderCloudProposalsMarkdown(document)}${renderNewPagesSection(document, registrationDir)}`)
+
         report.pages = [...pageOutcomes.values()].sort((left, right) => (left.page < right.page ? -1 : left.page > right.page ? 1 : 0))
         // The link and build repair rounds happen after a unit's first record is written, so the
         // counters are synced from the live handles here rather than captured once.
@@ -1389,6 +1393,10 @@ async function proposeCloudPages({
             repair_turns: report.units.reduce((total, unit) => total + (unit.repair_turns ?? 0), 0),
             gate_builds: report.gate.builds.length,
             new_pages: report.new_pages.length,
+            // T1 discoveries this run would want in the lexicon; the dedicated proposal queue
+            // is the read-only audit's artifact, so a run never writes a second shape of it.
+            discoveries: diff.watchers.reduce((total, watcher) => total
+                + (watcher.attributions ?? []).reduce((sum, attribution) => sum + (attribution.discoveries ?? []).length, 0), 0),
             degraded: document.degraded,
         }
         const resolvedReport = path.resolve(reportOutPath ?? path.join(resolvedOut, 'cloud-pages-propose-report.json'))

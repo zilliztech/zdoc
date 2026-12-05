@@ -82,6 +82,15 @@ export interface CloudSourceHunk {
 /** Why a hunk reached a page. Exactly the three tiers of the design (CA-WP9, D10). */
 export type CloudSourceAttributionTier = 'semantic' | 'discovered' | 'path-only'
 
+/** A T1 discovery: an identifier the lexicon does not classify, with the score that made it
+ * a candidate. It is a proposal for the lexicon, never a configuration or anchor change. */
+export interface CloudSourceDiscovery {
+  identifier: string
+  path: string
+  line: number
+  score: number
+}
+
 /** One attribution edge, with the evidence a reviewer needs to re-derive it. */
 export interface CloudSourceAttributionMatch {
   tier: CloudSourceAttributionTier
@@ -116,6 +125,8 @@ export interface CloudSourcePageAttribution {
   matched_by: string[]
   /** T1 evidence, e.g. `projectId @ milvus/types/Volume.ts:13`. */
   discovered: string[]
+  /** The same discoveries as data, for the run artifact's lexicon-proposal queue. */
+  discoveries: CloudSourceDiscovery[]
   /** T2 evidence: the paths that hit without a semantic or discovery match. */
   path_only: string[]
   /** The page's hunks rendered as one unified diff, with one file preamble per file. This is
@@ -703,7 +714,7 @@ export function attributeCloudSourceHunks(input: {
   const byPage = new Map<string, CloudSourcePageAttribution>()
   for (const page of input.pages) {
     byPage.set(page, {
-      page, watcher: '', hunks: [], paths: [], matched_by: [], discovered: [], path_only: [],
+      page, watcher: '', hunks: [], paths: [], matched_by: [], discovered: [], discoveries: [], path_only: [],
       diff_text: '', truncated: false, dropped_hunks: 0, empty: true,
     })
   }
@@ -732,7 +743,10 @@ export function attributeCloudSourceHunks(input: {
         for (const discovery of analyzed.discovered) {
           matches.push({ tier: 'discovered', value: discovery.identifier, at: `${hunk.path}:${discovery.line}` })
           const evidence = `discovered: ${discovery.identifier} @ ${hunk.path}:${discovery.line}`
-          if (!attribution.discovered.includes(evidence)) attribution.discovered.push(evidence)
+          if (!attribution.discovered.includes(evidence)) {
+            attribution.discovered.push(evidence)
+            attribution.discoveries.push({ identifier: discovery.identifier, path: hunk.path, line: discovery.line, score: discovery.score })
+          }
         }
         if (matches.length > 0) tier = 'discovered'
       }
