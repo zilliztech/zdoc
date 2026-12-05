@@ -3,10 +3,15 @@
 // Sandbox lifecycle for the refresh agents (design/13 §2.4, D12):
 //   prepare   → build in/ (read-only allowlist) + out/ (only writable area)
 //   preflight → prove out/ is writable and the root + in/ are not, before any paid call
-//   collect   → accept exactly the declared output, no symlinks, inputs unchanged
+//   collect   → accept the declared outputs only, no symlinks, inputs unchanged
 //
-// The declared output is either one JSON patch (`out/*.json`, the CLI lane) or
-// one Markdown draft (`out/*.md`, the writing lanes) — never both, never more.
+// A manifest declares at least one output channel — `patch` (`out/*.json`, the
+// CLI lane, required when declared), `draft` (`out/*.md`), `flags`
+// (`out/*.json`) — and the collector accepts exactly a SUBSET of them: any
+// declared draft/flags file may be absent (the model declined that channel), a
+// declared patch may not, no undeclared entry may appear, and every present
+// output is validated by its own handler (`validatePatch`, `validateDraft`,
+// `validateFlags`).
 //
 // The model runs with cwd=out/, so its cwd contains only the writable area. As
 // defense in depth the sandbox root is chmod-ed read-only too (only out/ stays
