@@ -135,6 +135,9 @@ function prepareWritingUnit({
   repairPromptBuilder,
   runThread,
   validateFlags,
+  // Repair turns get the same transport retries as the first turn (`--retries`). A failed
+  // attempt does not consume a repair turn: only a completed turn does.
+  transportAttempts = 1,
   limits = { targetChars: DEFAULT_UNIT_TARGET_CHARS, maxChars: DEFAULT_UNIT_MAX_CHARS },
   unit = {},
 }) {
@@ -146,6 +149,7 @@ function prepareWritingUnit({
   // The advisory channel is declared by every unit, so its validator is part of
   // the wiring: without it a flags document would be collected unvalidated.
   if (typeof validateFlags !== 'function') fail('AGENT_UNIT_FLAGS_VALIDATOR', 'validateFlags is required')
+  if (!Number.isInteger(transportAttempts) || transportAttempts < 1) fail('AGENT_UNIT_TRANSPORT_ATTEMPTS', String(transportAttempts))
   if (!Number.isInteger(budgetBytes) || budgetBytes <= 0) fail('AGENT_UNIT_BUDGET', String(budgetBytes))
   if (!Number.isInteger(maxRepairTurns) || maxRepairTurns < 0) fail('AGENT_UNIT_REPAIR_TURNS', String(maxRepairTurns))
   assertMaterials(materials)
@@ -280,8 +284,11 @@ function prepareWritingUnit({
     },
     /**
      * Run one bounded repair turn with sanitized diagnostics. Returns the same
-     * shape as `collect()` plus `turn`; when the budget is spent it returns
-     * `{exhausted: true}` without paying for another turn.
+     * shape as `collect()` plus `turn` — both channels, so a caller can replace
+     * a revised `flags.json` or honour a deletion as a withdrawal. When the
+     * budget is spent it returns `{exhausted: true}` without paying for another
+     * turn; a transport failure is retried `transportAttempts` times and then
+     * thrown, so the caller degrades the unit instead of losing the run.
      */
     async repair({ diagnostics, validate } = {}) {
       if (!handle.canRepair()) return { exhausted: true, turn: repairTurns, text: undefined }
@@ -290,7 +297,20 @@ function prepareWritingUnit({
         .filter(value => value !== undefined && value !== null)
         .map(value => sanitizePaths(value, sandboxPaths))
       const repairPrompt = String(repairPromptBuilder({ files: handle.files, diagnostics: sanitized, turn: repairTurns }) ?? '')
-      await handle.run(repairPrompt)
+      // A transient gateway failure on a repair turn must not abort the lane: retry it the same
+      // way the first turn is retried, and only then let the error reach the caller (which
+      // degrades that unit and keeps going).
+      let lastError = null
+      for (let attempt = 0; attempt < transportAttempts; attempt += 1) {
+        try {
+          await handle.run(repairPrompt)
+          lastError = null
+          break
+        } catch (error) {
+          lastError = error
+        }
+      }
+      if (lastError) throw lastError
       const collected = handle.collect()
       if (validate && collected.text !== undefined) {
         const verdict = await validate(collected.text)

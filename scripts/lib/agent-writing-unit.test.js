@@ -210,6 +210,33 @@ test('repair is bounded, sanitizes sandbox paths, and stops at the limit', async
     }
 })
 
+test('repair retries its transport without spending repair turns, then throws', async() => {
+    const root = scratch()
+    let attempts = 0
+    const unit = unitFor(root, {
+        maxRepairTurns: 2,
+        transportAttempts: 3,
+        runThread: async({prompt}) => {
+            if (prompt.startsWith('Fix draft.md')) {
+                attempts += 1
+                throw new Error('502 bad gateway')
+            }
+            return {text: 'DONE'}
+        },
+    })
+    try {
+        await unit.run()
+        fs.writeFileSync(path.join(unit.outDir, 'draft.md'), '# Draft\n')
+        await assert.rejects(unit.repair({diagnostics: ['PRODUCT_NAME_FOUND']}), /502 bad gateway/)
+        assert.equal(attempts, 3, 'the repair transport is retried transportAttempts times')
+        assert.equal(unit.repairTurns, 1, 'a failed transport consumes one repair turn, not three')
+        assert.equal(unit.canRepair(), true, 'the remaining repair budget is still available')
+    } finally {
+        unit.cleanup()
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
 test('a path-resolving runner reads ../in/ and writes draft.md at the cwd', async() => {
     const root = scratch()
     const reads = []
