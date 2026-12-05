@@ -366,6 +366,27 @@ jobs:
             echo "Cloud pages for $GROUP were drafted without degradation."
           fi
 
+      # CA-WP9 step 9a, wired into the lane by CA-WP10: the four coverage tables (should-bind-
+      # not-bound, dead anchors, anchorless pages, cloud-page candidates) were only available to
+      # whoever ran the audit by hand. Both checkouts it needs are already here. It is read-only
+      # and advisory: a failure is a warning plus the log in the artifact, never a blocked
+      # refresh, and the PR body appends the Markdown only when it was produced.
+      - name: Audit the cloud-parameter coverage (read-only)
+        if: steps.single_flight.outputs.proceed == 'true'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cloud-pages-out"
+          mkdir -p "$out/audit"
+          if ! node scripts/docs-workflow/shared-docs-cloud-param-audit.js \
+            --group "$GROUP" \
+            --shared-docs shared-docs \
+            --source-repo "$RUNNER_TEMP/sdk/$GROUP" \
+            --upstream-repo "$RUNNER_TEMP/upstream/$GROUP" \
+            --out "$out/audit" > "$out/audit.log" 2>&1; then
+            echo "::warning::the cloud-parameter audit for $GROUP failed; the refresh continues without its tables (log in the run artifact)"
+            echo "Cloud-parameter audit for \`$GROUP\` failed; see \`audit.log\` in the run artifact." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       # Deterministic landing: only registered pages whose draft is high-confidence, contract-
       # validated and build-validated are written, byte for byte. New pages are reported for a
       # human to register (D4); `manual.yaml` is never written. The lock advances only when at
@@ -527,6 +548,9 @@ jobs:
           }
           append_pr_section "$out/cloud-pages-proposals.md"
           append_pr_section "$out/cloud-pages-staging.md"
+          # The read-only coverage audit (CA-WP9/CA-WP10). Missing when the audit failed; the
+          # staging and proposals sections above are the reviewable change either way.
+          append_pr_section "$out/audit/cloud-param-audit.md"
           GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh label create shared-docs-cloud-pages --color 0E8A16 --description 'Automated shared-docs cloud-page refresh' --repo "$REPOSITORY" > /dev/null 2>&1 || true
           draft_args=()
           [[ "$DRAFT_PR" == true ]] && draft_args=(--draft)

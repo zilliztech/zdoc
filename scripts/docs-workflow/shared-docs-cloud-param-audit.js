@@ -21,6 +21,17 @@
 //   - 云页候选 (cloud-page candidates): a manual page that is *not* a cloud page but whose
 //     prose uses cloud semantics.
 //
+// The candidate table is split by what a human can actually do (D4 review, CA-WP10):
+//
+//   - upstream_page: the page exists in a pinned upstream tree, so registering it in
+//     `manual.yaml`'s `cloud_pages` is refused by the build (`CONFIG_SLUG_DUPLICATE`: upstream
+//     pages claim the page ID, publish path and basename first, excluded pages included). The
+//     actionable paths are a `manual.yaml` transform or an upstream edit;
+//   - cloud_only_page: the page is absent from *both* pinned upstream trees, so a `cloud_pages`
+//     registration with a content file is the correct next step;
+//   - unknown: `--upstream-repo` was not given (or a pin is unreadable), so the audit refuses to
+//     recommend either path. Absence is only reported when it is proven at both pins.
+//
 // It also writes `cloud-param-lexicon-proposals.json`: identifiers found in the pinned source
 // that the lexicon does not classify but that score as cloud-tending. That file is a proposal
 // queue for a human; nothing here writes YAML, `manual.yaml`, or content (the run re-hashes
@@ -28,11 +39,14 @@
 //
 // Usage:
 //   node scripts/docs-workflow/shared-docs-cloud-param-audit.js \
-//     --group node --source-repo <sdk-checkout> [--shared-docs shared-docs] [--out <dir>] [--json]
+//     --group node --source-repo <sdk-checkout> [--upstream-repo <docs-checkout>] \
+//     [--shared-docs shared-docs] [--out <dir>] [--json]
 //
 // `--source-repo` is required and has no fallback. The whole point is a pinned SDK tree: with
 // no checkout there is no anchor evidence, and a "no findings" report from a missing checkout
-// would be a false all-clear.
+// would be a false all-clear. `--upstream-repo` is optional: it is the docs checkout that holds
+// `manual.yaml`'s `source.dir` tree at the `lock.yaml` pins, and it is what turns the candidate
+// table from "possible registration" into a proven upstream/cloud-only split.
 
 const fs = require('node:fs')
 const os = require('node:os')
@@ -59,6 +73,8 @@ const { probeCloudSourceAnchor, summarizeCloudSourceOpenApi } =
 const { globMatches } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'path-glob.ts'))
 const { codeOnlyLines, isCodeShapedIdentifier } =
     loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'code-tokens.ts'))
+const { parseLock } =
+    loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'lock.ts'))
 
 const LEXICON_FILE = 'packages/docs-tooling/src/shared-docs/core/cloud-param-lexicon.yaml'
 // A whole-tree T1 scan is bounded: the audit must finish on a laptop, and a truncated scan is
@@ -71,16 +87,19 @@ const MAX_LOCATIONS_PER_IDENTIFIER = 3
 const COOCCURRENCE_WINDOW = 3
 const MAX_PROPOSALS = 200
 
-const CLI_FLAGS = new Set(['group', 'source-repo', 'shared-docs', 'out', 'json', 'help'])
+const CLI_FLAGS = new Set(['group', 'source-repo', 'upstream-repo', 'shared-docs', 'out', 'json', 'help'])
 
 function usage() {
-    return 'Usage: node scripts/docs-workflow/shared-docs-cloud-param-audit.js --group <name> --source-repo <sdk-checkout> [--shared-docs <dir>] [--out <dir>] [--json]\n' +
-        '  --group        shared-docs group to audit (shared-docs/<group>/manual.yaml).\n' +
-        '  --source-repo  the SDK checkout that contains the commits cloud-source.lock.yaml pins.\n' +
-        '                 Required: without a pinned tree the anchor evidence is unknowable.\n' +
-        '  --shared-docs  shared-docs root; defaults to <repository>/shared-docs.\n' +
-        '  --out          artifact directory; defaults to a fresh directory under the OS temp root.\n' +
-        '  --json         print the machine-readable report on stdout instead of the tables.\n' +
+    return 'Usage: node scripts/docs-workflow/shared-docs-cloud-param-audit.js --group <name> --source-repo <sdk-checkout> [--upstream-repo <docs-checkout>] [--shared-docs <dir>] [--out <dir>] [--json]\n' +
+        '  --group          shared-docs group to audit (shared-docs/<group>/manual.yaml).\n' +
+        '  --source-repo    the SDK checkout that contains the commits cloud-source.lock.yaml pins.\n' +
+        '                   Required: without a pinned tree the anchor evidence is unknowable.\n' +
+        '  --upstream-repo  the docs checkout that holds manual.yaml\'s source.dir at the lock.yaml\n' +
+        '                   pins. Required to classify a cloud-page candidate as an upstream page\n' +
+        '                   (transform/upstream edit) or a cloud-only page (registration).\n' +
+        '  --shared-docs    shared-docs root; defaults to <repository>/shared-docs.\n' +
+        '  --out            artifact directory; defaults to a fresh directory under the OS temp root.\n' +
+        '  --json           print the machine-readable report on stdout instead of the tables.\n' +
         '\n' +
         'The audit is read-only: it writes only into --out and never edits cloud-source.yaml,\n' +
         'cloud-source.lock.yaml, manual.yaml, content/ or the lexicon.\n'
@@ -181,6 +200,86 @@ function renderTable(title, columns, rows) {
     return lines
 }
 
+/**
+ * Prove, per page, whether it exists in the upstream docs tree at both `lock.yaml` pins.
+ *
+ * The candidate table used to end every row with "register it in cloud_pages". That is a
+ * claim the build refuses for any page the upstream tree already publishes: `expandManualPages`
+ * claims upstream identities (page ID, publish path, basename) before cloud pages, and keeps
+ * excluded pages' addresses reserved, so a registration of an upstream page fails
+ * `CONFIG_SLUG_DUPLICATE`. Absence has to be proven, never inferred: an unreadable pin leaves
+ * the page `unknown` instead of recommending a registration that will be rejected.
+ */
+function probeUpstreamPresence({ upstreamRepo, groupDir, manual, pages }) {
+    const sourceDir = manual.source?.dir
+    const result = { probed: false, repo: upstreamRepo ?? null, source_dir: sourceDir ?? null, pins: {}, status: {}, error: null }
+    const markAll = status => {
+        for (const page of pages) result.status[page] = status
+        return result
+    }
+    if (upstreamRepo === undefined || upstreamRepo === null) return markAll('unknown')
+    result.probed = true
+    if (typeof sourceDir !== 'string' || !sourceDir) {
+        result.error = 'manual.yaml declares no source.dir, so there is no upstream path to prove'
+        return markAll('unknown')
+    }
+    const lockText = readText(path.join(groupDir, 'lock.yaml'), { optional: true })
+    const parsed = parseLock(lockText, { file: `${path.basename(groupDir)}/lock.yaml` })
+    if ('errors' in parsed) {
+        result.error = errorsToMessage(parsed.errors)
+        return markAll('unknown')
+    }
+    result.pins = { current: parsed.lock.current, next: parsed.lock.next }
+    const present = new Set()
+    const readable = { current: false, next: false }
+    for (const channel of ['current', 'next']) {
+        let listing
+        try {
+            listing = git(upstreamRepo, ['ls-tree', '-r', '--name-only', '-z', parsed.lock[channel], '--', sourceDir])
+            readable[channel] = true
+        } catch (error) {
+            result.error = result.error ?? `PIN_UNREADABLE: ${channel} ${parsed.lock[channel]}: ${String(error.message).split('\n')[0]}`
+            continue
+        }
+        const prefix = `${sourceDir}/`
+        for (const file of listing.split('\0')) {
+            if (file.startsWith(prefix) && file.endsWith('.md')) present.add(file.slice(prefix.length))
+        }
+    }
+    for (const page of pages) {
+        if (present.has(page)) result.status[page] = 'present'
+        else if (readable.current && readable.next) result.status[page] = 'absent'
+        else result.status[page] = 'unknown'
+    }
+    return result
+}
+
+/** `manual.exclude` entries are file paths or `directory/` prefixes of the source dir. */
+function excludedLogicals(manual, pages) {
+    const excluded = new Set()
+    for (const entry of manual.exclude ?? []) {
+        for (const page of pages) {
+            if (entry.endsWith('/') ? page.startsWith(entry) : page === entry) excluded.add(page)
+        }
+    }
+    return excluded
+}
+
+const CANDIDATE_ACTIONS = {
+    upstream_page: 'transform-or-upstream-edit',
+    cloud_only_page: 'register-in-cloud-pages',
+    unknown: 'classify-first',
+}
+
+const CANDIDATE_SUGGESTIONS = {
+    upstream_page: 'exists upstream at the lock pins; the build claims upstream identities first, so a cloud_pages'
+        + ' registration fails CONFIG_SLUG_DUPLICATE — use a manual.yaml transform or change the upstream page',
+    cloud_only_page: 'absent from both pinned upstream trees; under D4 a human can register it in manual.yaml'
+        + ' cloud_pages with a content file and a channel',
+    unknown: '--upstream-repo was not given (or a lock pin is unreadable), so the registration path is unproven;'
+        + ' the audit does not recommend either action',
+}
+
 async function runAudit(options) {
     const sharedDocs = path.resolve(options['shared-docs'] ?? path.join(REPOSITORY_ROOT, 'shared-docs'))
     const group = options.group
@@ -222,6 +321,17 @@ async function runAudit(options) {
     const anchorKeyErrors = validateCloudSourceAnchorKeys(config, new Set(lexicon.classByKey.keys()), { file: `${groupName}/cloud-source.yaml` })
     if (anchorKeyErrors.length) fail(errorsToMessage(anchorKeyErrors))
     const manual = parseGroupManual(manualText, groupDir, [groupName])
+
+    // The docs checkout is optional, but a given one must be a real Git checkout: silently
+    // treating a bad path as "unknown" would hide a wiring mistake behind a consent-free table.
+    const upstreamRepo = options['upstream-repo'] === undefined ? null : path.resolve(options['upstream-repo'])
+    if (upstreamRepo !== null) {
+        try {
+            git(upstreamRepo, ['rev-parse', '--git-dir'])
+        } catch {
+            fail(`UPSTREAM_CHECKOUT_MISSING: --upstream-repo is not a Git checkout: ${upstreamRepo}`)
+        }
+    }
 
     const watches = resolveCloudSourceWatches(config)
     const cloudPages = manual.cloud_pages ?? {}
@@ -311,6 +421,9 @@ async function runAudit(options) {
     // -----------------------------------------------------------------------------------
     // The four tables.
     // -----------------------------------------------------------------------------------
+    // D4 review: which candidates can be registered at all. Proven per page at both pins.
+    const upstream = probeUpstreamPresence({ upstreamRepo, groupDir, manual, pages: manualPages })
+    const excludedPages = excludedLogicals(manual, manualPages)
     const shouldBindNotBound = []
     for (const finding of pageFindings) {
         if (!finding.registered_cloud_page) continue
@@ -350,12 +463,30 @@ async function runAudit(options) {
 
     const candidates = pageFindings
         .filter(finding => !finding.registered_cloud_page && finding.classes.length > 0)
-        .map(finding => ({
-            page: finding.page,
-            classes: finding.classes,
-            evidence: finding.hits.slice(0, 5).map(hit => `${hit.class}:${hit.identifier} (line ${hit.line}) ${hit.context}`),
-            suggestion: 'human decision under D4: register it in manual.yaml cloud_pages and add a page-centric binding before the lane can draft it',
-        }))
+        .map(finding => {
+            const upstreamStatus = upstream.status[finding.page] ?? 'unknown'
+            const kind = upstreamStatus === 'present'
+                ? 'upstream_page'
+                : upstreamStatus === 'absent' ? 'cloud_only_page' : 'unknown'
+            const excluded = excludedPages.has(finding.page)
+            return {
+                page: finding.page,
+                kind,
+                action: excluded ? 'unexclude-first' : CANDIDATE_ACTIONS[kind],
+                upstream: {
+                    status: upstreamStatus,
+                    present: upstreamStatus === 'present',
+                    pins: upstream.probed ? upstream.pins : null,
+                },
+                excluded,
+                classes: finding.classes,
+                evidence: finding.hits.slice(0, 5).map(hit => `${hit.class}:${hit.identifier} (line ${hit.line}) ${hit.context}`),
+                suggestion: excluded
+                    ? `${CANDIDATE_SUGGESTIONS[kind]}; it is also in manual.yaml's exclude list today, so it publishes`
+                        + ' nothing until the exclude entry is removed'
+                    : CANDIDATE_SUGGESTIONS[kind],
+            }
+        })
         .sort((left, right) => (left.page < right.page ? -1 : left.page > right.page ? 1 : 0))
 
     const report = {
@@ -364,6 +495,13 @@ async function runAudit(options) {
         group: groupName,
         read_only: true,
         source_repo: sourceRepo,
+        upstream: {
+            repo: upstream.repo,
+            source_dir: upstream.source_dir,
+            probed: upstream.probed,
+            pins: upstream.probed ? upstream.pins : null,
+            error: upstream.error,
+        },
         pins: Object.fromEntries([...new Set(watches.map(watch => watch.watcher.name))]
             .sort()
             .map(name => [name, lock.watchers[name].commit])),
@@ -380,6 +518,10 @@ async function runAudit(options) {
             declared_anchors: anchors.length,
             prose_hits: pageFindings.reduce((total, finding) => total + finding.hits.length, 0),
             suppressed_hits: pageFindings.reduce((total, finding) => total + finding.suppressed.length, 0),
+            cloud_page_candidates: candidates.length,
+            cloud_page_candidates_upstream: candidates.filter(candidate => candidate.kind === 'upstream_page').length,
+            cloud_page_candidates_cloud_only: candidates.filter(candidate => candidate.kind === 'cloud_only_page').length,
+            cloud_page_candidates_unknown: candidates.filter(candidate => candidate.kind === 'unknown').length,
         },
         tables: {
             should_bind_not_bound: shouldBindNotBound,
@@ -626,6 +768,12 @@ function renderReport({ report, proposals }, outDir) {
     lines.push(`- Manual pages scanned: ${report.counts.manual_pages} (${report.counts.registered_cloud_pages} registered cloud pages, ${report.counts.bound_pages} bound)`)
     lines.push(`- Prose hits: ${report.counts.prose_hits} (${report.counts.suppressed_hits} suppressed by a negative context)`)
     lines.push(`- Source scan: ${report.scan.summary.scanned_files} file(s), ${report.scan.summary.skipped_files} skipped, truncated=${report.scan.summary.truncated}`)
+    if (report.upstream.probed) {
+        lines.push(`- Upstream checkout: \`${report.upstream.repo}\` at \`${report.upstream.source_dir}\`; pins current=\`${report.upstream.pins.current}\`, next=\`${report.upstream.pins.next}\``)
+    } else {
+        lines.push('- Upstream checkout: not given (`--upstream-repo`); candidate actions are unclassified')
+    }
+    if (report.upstream.error) lines.push(`- Upstream probe error: ${report.upstream.error}`)
     lines.push('')
     lines.push(...renderTable('该绑未绑 (registered cloud page, insufficient binding)',
         ['page', 'reason', 'evidence'], report.tables.should_bind_not_bound.map(row =>
@@ -635,9 +783,25 @@ function renderReport({ report, proposals }, outDir) {
             [row.anchor, row.watcher, row.pages.join(', '), row.reason])))
     lines.push(...renderTable('无锚页 (registered cloud page, no semantic anchor)',
         ['page', 'watcher', 'reason'], report.tables.anchorless_pages.map(row => [row.page, row.watcher, row.reason])))
-    lines.push(...renderTable('云页候选 (manual page with cloud semantics, not registered)',
-        ['page', 'classes', 'evidence'], report.tables.cloud_page_candidates.map(row =>
-            [row.page, row.classes.map(className => `semantic:${className}`).join(', '), row.evidence.slice(0, 2).join('; ')])))
+    // The candidate table is two tables on purpose: registration is only a legal action for a
+    // page the upstream tree does not publish, and mixing the two in one list led a reviewer to
+    // a change the build rejects (CA-WP10 / D4 review).
+    const candidateRows = rows => rows.map(row => [
+        row.page,
+        row.classes.map(className => `semantic:${className}`).join(', '),
+        row.upstream.status,
+        row.excluded ? 'excluded' : '',
+        row.evidence.slice(0, 2).join('; '),
+    ])
+    const byKind = kind => report.tables.cloud_page_candidates.filter(row => row.kind === kind)
+    lines.push(...renderTable('云页候选 — 上游已存在页 (用 transform / 上游改，不能登记 cloud_pages)',
+        ['page', 'classes', 'upstream (both pins)', 'excluded', 'evidence'], candidateRows(byKind('upstream_page'))))
+    lines.push(...renderTable('云页候选 — 云专页 (可登记 cloud_pages)',
+        ['page', 'classes', 'upstream (both pins)', 'excluded', 'evidence'], candidateRows(byKind('cloud_only_page'))))
+    if (byKind('unknown').length > 0) {
+        lines.push(...renderTable('云页候选 — 未判定 (缺 --upstream-repo 或 pin 不可读)',
+            ['page', 'classes', 'upstream (both pins)', 'excluded', 'evidence'], candidateRows(byKind('unknown'))))
+    }
     lines.push('## T1 词表提案 (cloud-param-lexicon-proposals.json)', '')
     if (proposals.proposals.length === 0) lines.push('(none)', '')
     else {

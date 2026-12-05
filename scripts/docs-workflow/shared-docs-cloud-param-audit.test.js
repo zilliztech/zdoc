@@ -82,12 +82,18 @@ async function writeFixture(root, {
     boundPages = ['Volume/VolumeManager.md'],
     extraCloudPages = [],
     plainSources = {},
+    cloudOnlyPages = [],
     watcherPaths = ['milvus/bulkwriter/VolumeManager.ts'],
 } = {}) {
     const sourceRepo = path.join(root, 'sdk')
     await mkdir(sourceRepo, { recursive: true })
     git(sourceRepo, ['init', '--quiet', '--initial-branch=main', '--object-format=sha1', '--template='])
     for (const [file, text] of Object.entries({ ...SOURCE_FILES, ...plainSources })) await write(sourceRepo, file, text)
+    // The upstream docs tree the manual's `source.dir` points at. The session and close pages
+    // really are upstream pages (that is the structural fact the D4 split reports); an entry in
+    // `cloudOnlyPages` is deliberately absent here so the cloud-only branch is provable too.
+    await write(sourceRepo, 'API_Reference/sdk/v3/Client/session.md', '# session()\n')
+    await write(sourceRepo, 'API_Reference/sdk/v3/Client/close.md', '# close()\n')
     git(sourceRepo, ['add', '.'])
     git(sourceRepo, ['commit', '--quiet', '--allow-empty', '-m', 'pin'])
     const pin = git(sourceRepo, ['rev-parse', 'HEAD'])
@@ -111,6 +117,10 @@ async function writeFixture(root, {
         '    description: This operation creates a lightweight DQL session bound to a target cluster ID. The session injects `clusterid` into search/query/get requests.',
         '  Client/close.md:',
         '    description: This operation closes a `MilvusClientSession` instance and prevents further session requests.',
+        ...cloudOnlyPages.flatMap(page => [
+            `  ${page}:`,
+            '    description: This operation reads a `clusterId` from the control plane and streams `importJobId` progress.',
+        ]),
         '  Volume/VolumeManager.md:',
         '    description: A VolumeManager manages the volumes of a Zilliz Cloud project over the control plane.',
         '  Volumes/Plain.md:',
@@ -153,6 +163,9 @@ const audit = (fixture, overrides = {}) => runAudit({
     group: 'node',
     'shared-docs': fixture.sharedDocs,
     'source-repo': fixture.sourceRepo,
+    // The split needs the docs tree at the lock.yaml pins; the fixture keeps both trees in one
+    // Git repository, so the SDK checkout is also the upstream checkout.
+    'upstream-repo': fixture.sourceRepo,
     ...overrides,
 })
 
@@ -166,7 +179,17 @@ test('lists the unregistered session page as a cloud-page candidate and writes t
         assert.deepEqual([...candidate.classes].sort(), ['cluster', 'session'])
         // The evidence is the manual description, which is where `clusterid` is written.
         assert.ok(candidate.evidence.some(evidence => evidence.includes('clusterid')), candidate.evidence.join('; '))
-        assert.equal(candidate.suggestion.includes('human decision'), true)
+        // D4 split: an upstream page cannot be registered as a cloud page, so the audit says so
+        // instead of recommending a change the build rejects with CONFIG_SLUG_DUPLICATE.
+        assert.equal(candidate.kind, 'upstream_page')
+        assert.equal(candidate.action, 'transform-or-upstream-edit')
+        assert.equal(candidate.upstream.present, true)
+        assert.match(candidate.suggestion, /CONFIG_SLUG_DUPLICATE/)
+        // `Client/close.md` names the session class too, so it is a second upstream candidate.
+        assert.ok(report.counts.cloud_page_candidates_upstream >= 1)
+        assert.equal(report.counts.cloud_page_candidates_cloud_only, 0)
+        assert.equal(report.tables.cloud_page_candidates.every(entry => entry.kind === 'upstream_page'), true)
+        assert.equal(report.upstream.probed, true)
 
         // A registered page is not a candidate, and an unrelated page is not either.
         assert.equal(report.tables.cloud_page_candidates.some(entry => entry.page === 'Volume/VolumeManager.md'), false)
@@ -178,6 +201,45 @@ test('lists the unregistered session page as a cloud-page candidate and writes t
         assert.ok(proposals.scan.scanned_files > 0)
         assert.ok(Array.isArray(proposals.proposals))
         assert.equal(proposals.note.includes('Advisory only'), true)
+    } finally { await cleanup() }
+})
+
+test('splits a page absent from both pins into the cloud-only registration path (D4)', async () => {
+    const { root, cleanup } = await temp('cloud-audit-cloud-only-')
+    try {
+        // A metadata key that exists at neither pin is the one case registration is legal for.
+        // (A well-formed manual cannot be built this way; the audit still has to classify what
+        // it reads instead of assuming every candidate is upstream.)
+        const fixture = await writeFixture(root, { cloudOnlyPages: ['Client/CloudOnly.md'] })
+        const { report } = await audit(fixture)
+        const candidate = report.tables.cloud_page_candidates.find(entry => entry.page === 'Client/CloudOnly.md')
+        assert.ok(candidate, 'the absent page must be a candidate')
+        assert.equal(candidate.kind, 'cloud_only_page')
+        assert.equal(candidate.action, 'register-in-cloud-pages')
+        assert.equal(candidate.upstream.status, 'absent')
+        assert.match(candidate.suggestion, /register it in manual.yaml/)
+        assert.equal(report.counts.cloud_page_candidates_cloud_only, 1)
+        // The upstream session page in the same run keeps the other action: the split is per page.
+        const session = report.tables.cloud_page_candidates.find(entry => entry.page === 'Client/session.md')
+        assert.equal(session.kind, 'upstream_page')
+    } finally { await cleanup() }
+})
+
+test('refuses to recommend registration when --upstream-repo is absent', async () => {
+    const { root, cleanup } = await temp('cloud-audit-unclassified-')
+    try {
+        const fixture = await writeFixture(root)
+        const { report } = await audit(fixture, { 'upstream-repo': undefined })
+        const candidate = report.tables.cloud_page_candidates.find(entry => entry.page === 'Client/session.md')
+        assert.ok(candidate)
+        assert.equal(candidate.kind, 'unknown')
+        assert.equal(candidate.action, 'classify-first')
+        assert.equal(candidate.upstream.status, 'unknown')
+        // The audit must not tell a reviewer to register a page it could not classify.
+        assert.doesNotMatch(candidate.suggestion, /register it in manual\.yaml/)
+        assert.match(candidate.suggestion, /--upstream-repo/)
+        assert.equal(report.upstream.probed, false)
+        assert.equal(report.counts.cloud_page_candidates_unknown, report.tables.cloud_page_candidates.length)
     } finally { await cleanup() }
 })
 
@@ -389,11 +451,12 @@ test('writes the lexicon proposal artifact and all three files into --out', asyn
         const fixture = await writeFixture(root)
         const outDir = path.join(root, 'artifacts')
         const cli = spawnSync(process.execPath, [SCRIPT, '--group', 'node', '--shared-docs', fixture.sharedDocs,
-            '--source-repo', fixture.sourceRepo, '--out', outDir], { encoding: 'utf8', timeout: 120_000 })
+            '--source-repo', fixture.sourceRepo, '--upstream-repo', fixture.sourceRepo, '--out', outDir],
+        { encoding: 'utf8', timeout: 120_000 })
         assert.equal(cli.status, 0, cli.stderr)
         // The tables are printed with their Chinese headings, so the operator sees the same
-        // four names the design uses.
-        for (const heading of ['该绑未绑', '死锚点', '无锚页', '云页候选']) assert.match(cli.stdout, new RegExp(heading))
+        // names the design uses; the candidate table is split by the D4 action.
+        for (const heading of ['该绑未绑', '死锚点', '无锚页', '云页候选', '上游已存在页', '云专页']) assert.match(cli.stdout, new RegExp(heading))
         assert.match(cli.stdout, /Client\/session\.md/)
         const proposals = JSON.parse(await readFile(path.join(outDir, 'cloud-param-lexicon-proposals.json'), 'utf8'))
         assert.equal(proposals.schema_version, 1)
@@ -412,6 +475,8 @@ test('renders every table even when it is empty', () => {
     const rendered = renderReport({
         report: {
             group: 'node', source_repo: '/sdk', pins: { a: 'b'.repeat(40) },
+            upstream: { repo: '/docs', source_dir: 'API_Reference/sdk/v3', probed: true,
+                pins: { current: 'b'.repeat(40), next: 'b'.repeat(40) }, error: null },
             lexicon: { file: 'lex.yaml', classes: [], threshold: 3 },
             counts: { manual_pages: 0, registered_cloud_pages: 0, bound_pages: 0, prose_hits: 0, suppressed_hits: 0 },
             scan: { summary: { scanned_files: 0, skipped_files: 0, truncated: false } },
@@ -419,8 +484,8 @@ test('renders every table even when it is empty', () => {
         },
         proposals: { proposals: [], proposals_file: 'cloud-param-lexicon-proposals.json' },
     }, '/out')
-    for (const heading of ['该绑未绑', '死锚点', '无锚页', '云页候选']) assert.match(rendered, new RegExp(heading))
-    assert.equal((rendered.match(/\(none\)/g) ?? []).length >= 4, true)
+    for (const heading of ['该绑未绑', '死锚点', '无锚页', '云页候选', '上游已存在页', '云专页']) assert.match(rendered, new RegExp(heading))
+    assert.equal((rendered.match(/\(none\)/g) ?? []).length >= 5, true)
 })
 
 test('parses only the declared flags', () => {

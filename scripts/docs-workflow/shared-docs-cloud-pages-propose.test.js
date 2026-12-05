@@ -567,6 +567,63 @@ test('records when --source-repo was omitted and fell back to --repo', SLOW, asy
     } finally { await cleanup() }
 })
 
+test('drafts pages with bounded concurrency and keeps the artifact order deterministic', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-concurrency-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        let active = 0
+        let peak = 0
+        const base = fakeThread({ [TS.page]: draftedBody(TS), [TS.otherPage]: draftedBody(TS) })
+        const thread = async input => {
+            active += 1
+            peak = Math.max(peak, active)
+            // Hold the turn long enough for the second unit to enter the pool.
+            await new Promise(resolve => setTimeout(resolve, 75))
+            try {
+                return await base(input)
+            } finally {
+                active -= 1
+            }
+        }
+        const result = await run(fixture, { runThread: thread, maxConcurrency: 2 })
+        assert.equal(peak, 2, 'both first turns must be in flight at once')
+        assert.equal(result.report.writing.max_concurrency, 2)
+        assert.equal(result.report.summary.actionable, 2, JSON.stringify(result.report.summary))
+        // Completion order is irrelevant: the document is sorted by page.
+        const pages = result.document.items.map(item => item.page)
+        assert.deepEqual(pages, [...pages].sort())
+    } finally { await cleanup() }
+})
+
+test('a spent wall-clock budget skips first turns and still writes partial artifacts', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-deadline-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        let called = 0
+        const result = await run(fixture, {
+            runThread: async() => {
+                called += 1
+                throw new Error('a turn must not start after the wall-clock budget is spent')
+            },
+            maxConcurrency: 1,
+            // One millisecond: the remaining budget is far below the one-minute minimum.
+            deadlineMs: 1,
+        })
+        assert.equal(called, 0)
+        assert.equal(result.document.degraded, true)
+        assert.match(result.document.degraded_reason, /wall-clock budget/)
+        assert.deepEqual(result.report.deadline.skipped_pages.sort(), [TS.otherPage, TS.page].sort())
+        assert.equal(result.report.summary.deadline_skipped, 2)
+        assert.equal(result.report.deadline.enabled, true)
+        assert.equal(result.report.deadline.exceeded, true)
+        // The artifacts exist and are readable: partial delivery, not a killed job.
+        const written = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        assert.equal(written.deadline.skipped_pages.length, 2)
+    } finally { await cleanup() }
+})
+
 test('a page declared by two watchers is drafted once by the first declaration', SLOW, async() => {
     const { root, cleanup } = await temp('cloud-pages-two-watchers-')
     try {
@@ -967,6 +1024,79 @@ test('quarantines a draft the build rejects and still ships the page that builds
         const lastBuild = report.gate.builds[report.gate.builds.length - 1]
         assert.equal(lastBuild.ok, true)
         assert.deepEqual(lastBuild.pages, [TS.otherPage])
+    } finally { await cleanup() }
+})
+
+test('a deadline after a real failed attempt reports the failure, not a first-turn skip', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-deadline-retry-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        let clock = Date.parse('2026-12-05T00:00:00.000Z')
+        const thread = async() => {
+            // The first attempt really failed; the budget then expires before the retry.
+            clock += 11 * 60 * 1000
+            throw new Error('gateway exploded')
+        }
+        const result = await run(fixture, {
+            runThread: thread,
+            retries: 3,
+            deadlineMs: 10 * 60 * 1000,
+            now: () => clock,
+        })
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        // The page had a turn, so it belongs in the failure accounting, not in skipped_pages. The
+        // sibling whose turn never started may legitimately be skipped once the clock moved.
+        assert.equal(report.deadline.skipped_pages.includes(TS.page), false)
+        assert.equal(report.deadline.exceeded, true)
+        assert.ok(report.rejected.some(entry => entry.page === TS.page && /gateway exploded/.test(entry.reason)), JSON.stringify(report.rejected))
+        const outcome = report.pages.find(page => page.page === TS.page)
+        assert.equal(outcome.gate.status, 'degraded')
+        assert.match(outcome.gate.diagnostics.join('\n'), /gateway exploded/)
+    } finally { await cleanup() }
+})
+
+test('a spent budget keeps a build-gate quarantine instead of reporting a passing gate', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-gate-deadline-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        // `localhost:19530` passes every prompt-time check and is refused by the real build's
+        // product-name rule, so the page reaches the gate and is quarantined there.
+        const leaking = fixture.shape.body.replace('## Constructor', 'Run against `localhost:19530` first.\n\n## Constructor')
+        let clock = Date.parse('2026-12-05T00:00:00.000Z')
+        let turns = 0
+        const base = fakeThread(unit => (unit.page === TS.page ? leaking : draftedBody(TS)))
+        const thread = async input => {
+            const result = await base(input)
+            turns += 1
+            // Both first turns are dispatched before the gate runs; once they are done, put the
+            // clock past the budget so the build-repair turn may not start.
+            if (turns === 2) clock += 11 * 60 * 1000
+            return result
+        }
+        const result = await run(fixture, {
+            runThread: thread,
+            maxRepairTurns: 3,
+            deadlineMs: 10 * 60 * 1000,
+            now: () => clock,
+        })
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        // The build really refused this draft: the artifact must say so, not "gate passed".
+        assert.equal(report.gate.status, 'partial')
+        assert.deepEqual(report.gate.quarantined_pages, [TS.page])
+        assert.deepEqual(report.gate.validated_pages, [TS.otherPage])
+        assert.deepEqual(report.deadline.repair_skipped_pages, [TS.page])
+        const leakingOutcome = report.pages.find(page => page.page === TS.page)
+        assert.equal(leakingOutcome.gate.status, 'quarantined')
+        assert.match(leakingOutcome.gate.diagnostics.join('\n'), /PRODUCT_NAME_FOUND/)
+        assert.equal(report.units.find(unit => unit.page === TS.page).status, 'quarantined')
+        assert.equal(report.summary.actionable, 1)
+        // The item keeps the build's own diagnostics instead of the generic "not staged" text.
+        const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.json'), 'utf8'))
+        const item = document.items.find(candidate => candidate.page === TS.page)
+        assert.equal(item.validation.passed, false)
+        assert.match(item.validation.errors.join('\n'), /PRODUCT_NAME_FOUND/)
     } finally { await cleanup() }
 })
 

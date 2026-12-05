@@ -396,6 +396,31 @@ jobs:
             --api-key-env AGENTIC_PROVIDER_API_KEY \
             --model "$REST_UPSTREAM_AGENT_MODEL"
 
+      # The report already distinguishes "degraded" (no usable proposal, a failed repair turn,
+      # or the wall-clock budget) from a normal run. Surface it in the run summary the way the
+      # cloud-pages lane does: a daily lane that degrades forever must not look green.
+      - name: Summarize the cloud-content proposal stage
+        if: steps.single_flight.outputs.proceed == 'true' && steps.classify.outputs.result == 'candidate' && env.MODE == 'update'
+        env:
+          CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
+        run: |
+          set -euo pipefail
+          report="$CANDIDATE_OUT/cloud-propose-report.json"
+          if [ ! -f "$report" ]; then
+            echo '::notice::the cloud-content proposal stage produced no report; see the lane log'
+            echo 'Cloud-content proposals produced no report; see the lane log.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$(jq -r '.summary.degraded // false' "$report")" = true ]; then
+            reason=$(jq -r '.summary.reason // "unavailable"' "$report" | tr '\n' ' ')
+            printf 'Cloud-content proposals **degraded**: %s (items may be missing; see the run artifact).\n' "$reason" >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf 'Cloud-content proposals: %s actionable item(s); %s draft unit(s); %s deadline-skipped unit(s).\n' \
+              "$(jq -r '.summary.proposals // 0' "$report")" \
+              "$(jq -r '.summary.units // 0' "$report")" \
+              "$(jq -r '.summary.deadlineSkipped // 0' "$report")" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       # Deterministic proposal landing: fills the `proposal` field of the deferred ledger
       # entries only; classification, existing proposals, and adopted/excluded entries are
       # never touched, and every metadata draft is re-validated through the real parser.
