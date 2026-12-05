@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "pageCount": 133,
+  "pageCount": 138,
   "locales": {
     "en": {
       "root": "content/en/reference/cli/cli"
@@ -480,6 +480,42 @@
       "group": "Collection",
       "fragment": "DataOperations-Collection.json",
       "order": 13
+    },
+    {
+      "filePath": "Configuration/Configuration-Completion/Completion-install.md",
+      "command": "zilliz completion install",
+      "slug": "/cli/cli/Completion-install",
+      "category": "Configuration",
+      "group": "Completion",
+      "fragment": "Configuration-Completion.json",
+      "order": 1
+    },
+    {
+      "filePath": "Configuration/Configuration-Completion/Completion-show.md",
+      "command": "zilliz completion show",
+      "slug": "/cli/cli/Completion-show",
+      "category": "Configuration",
+      "group": "Completion",
+      "fragment": "Configuration-Completion.json",
+      "order": 2
+    },
+    {
+      "filePath": "Configuration/Configuration-Completion/Completion-status.md",
+      "command": "zilliz completion status",
+      "slug": "/cli/cli/Completion-status",
+      "category": "Configuration",
+      "group": "Completion",
+      "fragment": "Configuration-Completion.json",
+      "order": 3
+    },
+    {
+      "filePath": "Configuration/Configuration-Completion/Completion-uninstall.md",
+      "command": "zilliz completion uninstall",
+      "slug": "/cli/cli/Completion-uninstall",
+      "category": "Configuration",
+      "group": "Completion",
+      "fragment": "Configuration-Completion.json",
+      "order": 4
     },
     {
       "filePath": "Configuration/Configuration-Configure/Configure-clear.md",
@@ -1037,6 +1073,15 @@
       "category": "CloudManagement",
       "group": "StorageIntegration",
       "fragment": "CloudManagement-StorageIntegration.json",
+      "order": 6
+    },
+    {
+      "filePath": "Configuration/Configuration-Auth/Switch.md",
+      "command": "zilliz switch",
+      "slug": "/cli/cli/Switch",
+      "category": "Configuration",
+      "group": "Auth",
+      "fragment": "Configuration-Auth.json",
       "order": 6
     },
     {

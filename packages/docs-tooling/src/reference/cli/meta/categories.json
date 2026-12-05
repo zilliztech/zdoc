@@ -67,6 +67,10 @@
           "dir": "Configuration-Auth"
         },
         {
+          "label": "Completion",
+          "dir": "Configuration-Completion"
+        },
+        {
           "label": "Configure",
           "dir": "Configuration-Configure"
         },

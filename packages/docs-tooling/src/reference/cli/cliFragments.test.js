@@ -61,11 +61,11 @@ function validGroup(commands, overrides = {}) {
 
 test('committed fragments satisfy the publication contract', () => {
   const {groups, commandsBySlug} = loadFragmentGroups(COMMAND_ROOT)
-  assert.equal(groups.length, 26)
-  assert.equal(commandsBySlug.size, 133)
+  assert.equal(groups.length, 27)
+  assert.equal(commandsBySlug.size, 138)
   const inventory = JSON.parse(fs.readFileSync(INVENTORY_PATH, 'utf8'))
   assertInventoryMatches(inventory, groups)
-  assert.equal(inventory.pageCount, 133)
+  assert.equal(inventory.pageCount, 138)
   for (const locale of LOCALES) assert.ok(inventory.locales[locale].root)
   const slugs = inventory.pages.map(page => page.slug)
   assert.equal(new Set(slugs).size, slugs.length)
