@@ -155,6 +155,10 @@ async function writeFixture(root, {
     watcherPages = [shape.page, shape.otherPage],
     globs = null,
     extraWatchers = [],
+    // A v2 configuration (CA-WP9): `sources[]` owns repository/track/paths and each watcher
+    // names its source plus optional page-level narrowing and semantic anchors. When set, it
+    // replaces the v1 watcher block and the lock keys come from it.
+    v2 = null,
     sourceBefore = shape.sourceBefore,
     sourceAfter = shape.sourceAfter,
     pin = 'from',
@@ -252,7 +256,27 @@ async function writeFixture(root, {
         '    cloud_pages:',
         ...watcher.pages.map(page => `      - ${page}`),
     ])
-    await writeFile(path.join(groupDir, 'cloud-source.yaml'), [
+    const v2Text = v2 === null ? null : [
+        'schema_version: 1',
+        'sources:',
+        '  - id: sdk',
+        '    repository: milvus-io/milvus-sdk-node',
+        '    track: master',
+        '    paths:',
+        ...(v2.scopes ?? ['src/**']).map(scope => `      - '${scope}'`),
+        'watchers:',
+        ...v2.watchers.flatMap(watcher => [
+            `  - name: ${watcher.name}`,
+            '    source: sdk',
+            ...(watcher.paths ? ['    paths:', ...watcher.paths.map(pagePath => `      - '${pagePath}'`)] : []),
+            ...(watcher.symbols ? ['    symbols:', ...watcher.symbols.map(symbol => `      - ${symbol}`)] : []),
+            ...(watcher.discovery === undefined ? [] : [`    discovery: ${watcher.discovery}`]),
+            '    cloud_pages:',
+            ...watcher.pages.map(page => `      - ${page}`),
+        ]),
+        '',
+    ].join('\n')
+    await writeFile(path.join(groupDir, 'cloud-source.yaml'), v2Text ?? [
         'schema_version: 1',
         'watchers:',
         ...watcherBlocks.flat(),
@@ -261,7 +285,9 @@ async function writeFixture(root, {
     if (withLock) {
         const pinCommit = pin === 'orphan' ? orphan : pin === 'to' ? to : from
         // Every declared watcher needs a pin, so extra watchers get the same commit.
-        const names = ['volume-manager', ...extraWatchers.map(watcher => watcher.name)]
+        const names = v2 === null
+            ? ['volume-manager', ...extraWatchers.map(watcher => watcher.name)]
+            : v2.watchers.map(watcher => watcher.name)
         await writeFile(path.join(groupDir, 'cloud-source.lock.yaml'),
             `schema_version: 1\nwatchers:\n${names.map(name => `  ${name}:\n    commit: ${pinCommit}\n`).join('')}`)
     }
@@ -1639,4 +1665,115 @@ test('gateDrafts degrades every draft when the build cannot run at all', () => {
     assert.equal(outcome.unavailable, true)
     assert.equal(outcome.validated.size, 0)
     assert.match(outcome.quarantined.get('A/a.md').diagnostics.join('\n'), /could not run/)
+})
+// ---------------------------------------------------------------------------
+// v2 wiring (CA-WP9): per-page attribution is what the lane actually drafts from
+// ---------------------------------------------------------------------------
+
+/**
+ * A v2 group with three pages over one changed scope:
+ *
+ *   - `Volume/VolumeManager.md` hits `src/Volume.ts` through its `semantic:volume` anchor (T0);
+ *   - `Volume/Other.md` declares no anchor and hits `src/Other.ts` through its own path (T2);
+ *   - `Volume/Unhit.md` declares `semantic:telemetry` (which exists at the pin in the unchanged
+ *     `src/Telemetry.ts`) and narrows to a file that did not change, so nothing can hit it.
+ *
+ * `src/Telemetry.ts` exists only to keep the third anchor alive: the existence gate is proven
+ * against the pin, not against the diff.
+ */
+const V2_GROUP = {
+    pages: [
+        { logical: TS.page, file: TS.file, body: TS.body },
+        { logical: 'Volume/Other.md', file: 'other.md', body: '# Other\n\nA volume page.\n' },
+        { logical: 'Volume/Unhit.md', file: 'unhit.md', body: '# Unhit\n\nNothing here.\n' },
+    ],
+    v2: {
+        watchers: [
+            { name: 'volume-manager', paths: ['src/Volume.ts'], symbols: ['semantic:volume'], pages: [TS.page] },
+            { name: 'other-page', paths: ['src/Other.ts'], pages: ['Volume/Other.md'] },
+            { name: 'unhit-page', paths: ['src/Missing.ts'], symbols: ['semantic:telemetry'], pages: ['Volume/Unhit.md'] },
+        ],
+    },
+    extraSourceFiles: [
+        { path: 'src/Other.ts', before: 'export interface Other {}\n', after: 'export interface Other { value?: string }\n' },
+        { path: 'src/Telemetry.ts', before: 'export interface TelemetryConfig { enabled?: boolean }\n' },
+    ],
+}
+
+const v2Fixture = (root, overrides = {}) => writeFixture(root, {
+    cloudPages: V2_GROUP.pages,
+    v2: V2_GROUP.v2,
+    extraSourceFiles: V2_GROUP.extraSourceFiles,
+    ...overrides,
+})
+
+test('v2: a page with no hitting hunk is reported as no_hunks and never reaches a thread', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-v2-nohunks-')
+    try {
+        const fixture = await v2Fixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        const thread = fakeThread({ [TS.page]: draftedBody(TS), 'Volume/Other.md': '# Other\n\nA volume page.\n' })
+        const result = await run(fixture, { runThread: thread })
+        const page = result.report.pages.find(entry => entry.page === 'Volume/Unhit.md')
+        assert.ok(page, 'the unhit page must be reported')
+        assert.equal(page.gate.status, 'no_hunks')
+        assert.equal(page.source_changes.length, 0)
+        // The lane never spends a model turn on a page nothing hit.
+        assert.equal(thread.turns.some(turn => turn.unit.page === 'Volume/Unhit.md'), false)
+        // The other two pages are candidates, and the summary says so.
+        assert.equal(result.report.summary.attributed_pages, 2)
+        assert.equal(result.report.summary.not_candidate_pages, 1)
+    } finally { await cleanup() }
+})
+
+test('v2: each page receives only its own hunks in diff.patch and its own evidence paths', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-v2-material-')
+    try {
+        const fixture = await v2Fixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        const thread = fakeThread({ [TS.page]: draftedBody(TS), 'Volume/Other.md': '# Other\n\nA volume page.\n' })
+        const result = await run(fixture, { runThread: thread })
+        const volumeTurn = thread.turns.find(turn => turn.unit.page === TS.page)
+        const otherTurn = thread.turns.find(turn => turn.unit.page === 'Volume/Other.md')
+        assert.ok(volumeTurn && otherTurn)
+        // The scope changed in two files; neither page is handed the other's diff.
+        assert.match(volumeTurn.materials['diff.patch'], /src\/Volume\.ts/)
+        assert.doesNotMatch(volumeTurn.materials['diff.patch'], /src\/Other\.ts/)
+        assert.match(otherTurn.materials['diff.patch'], /src\/Other\.ts/)
+        assert.doesNotMatch(otherTurn.materials['diff.patch'], /src\/Volume\.ts/)
+
+        // Evidence is grounded on the page's own changed paths, not the watcher's whole set.
+        const volumeItem = result.document.items.find(item => item.page === TS.page)
+        assert.ok(volumeItem, 'the volume page must produce an item')
+        const refs = volumeItem.evidence.filter(entry => entry.source === 'sdk-source').map(entry => entry.ref)
+        assert.ok(refs.length > 0)
+        assert.equal(refs.every(ref => ref.startsWith('src/Volume.ts:')), true, refs.join(', '))
+        assert.equal(result.report.pages.find(entry => entry.page === TS.page).source_changes[0], 'src/Volume.ts')
+    } finally { await cleanup() }
+})
+
+test('v2: the first watcher to declare a page owns it, even when it has no hunks', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-v2-owner-')
+    try {
+        // Both watchers name the same page. The first narrows to an unchanged file (no hunks);
+        // the second would have a real Volume hunk. The page must stay with the first, so its
+        // evidence paths and its gate can never come from different watchers.
+        const fixture = await writeFixture(root, {
+            cloudPages: [{ logical: TS.page, file: TS.file, body: TS.body }],
+            v2: {
+                watchers: [
+                    { name: 'first-empty', paths: ['src/Missing.ts'], symbols: ['semantic:telemetry'], pages: [TS.page] },
+                    { name: 'second-hit', paths: ['src/Volume.ts'], symbols: ['semantic:volume'], pages: [TS.page] },
+                ],
+            },
+            extraSourceFiles: [{ path: 'src/Telemetry.ts', before: 'export interface TelemetryConfig { enabled?: boolean }\n' }],
+        })
+        process.env[API_KEY_ENV] = 'k'
+        const thread = fakeThread({ [TS.page]: draftedBody(TS) })
+        const result = await run(fixture, { runThread: thread })
+        const page = result.report.pages.find(entry => entry.page === TS.page)
+        assert.equal(page.gate.status, 'no_hunks')
+        assert.equal(page.source_changes.length, 0)
+        assert.equal(thread.turns.length, 0, 'a page owned by an empty first declaration is not drafted')
+    } finally { await cleanup() }
 })
