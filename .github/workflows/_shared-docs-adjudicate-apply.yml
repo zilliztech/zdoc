@@ -64,6 +64,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      issues: read
     steps:
       # Full history: the revert restores a file from the pull request's merge base, and a
       # shallow checkout cannot name that commit. The checkout is anonymous; the PAT is not
@@ -126,6 +127,11 @@ jobs:
       - name: Apply the adjudication command
         id: apply
         env:
+          # The step re-reads the comment it is about to apply, and that read uses the job's
+          # read-only `github.token`. Without this the CLI refuses to run in Actions ("set the
+          # GH_TOKEN environment variable") before any decision is parsed. The PAT below is used
+          # only for the commit/push and the confirmation comment.
+          GH_TOKEN: ${{ github.token }}
           GROUP: ${{ inputs.group }}
           MODE: ${{ inputs.mode }}
           BRANCH: ${{ inputs.branch }}

@@ -43,9 +43,13 @@ jobs:
     if: github.event.issue.pull_request != null
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # `issues: read` is what the conversation-comment endpoint needs; `pull-requests: read`
+    # covers the pull request facts. Both are read-only and are also granted to the reusable
+    # call below, because a called workflow can only ever *reduce* its caller's token.
     permissions:
       contents: read
       pull-requests: read
+      issues: read
     outputs:
       proceed: ${{ steps.gate.outputs.proceed }}
       mode: ${{ steps.gate.outputs.mode }}
@@ -63,10 +67,20 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Install pnpm
+        uses: pnpm/action-setup@v5
+
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
           node-version: '22'
+          cache: pnpm
+
+      # The gate script loads the shared TypeScript core through jiti, and its argument helper
+      # pulls the REST adjudication modules (ajv), so it needs the installed workspace even
+      # though the decision itself is pure. Without this the step dies at require time.
+      - name: Install tooling
+        run: pnpm install --frozen-lockfile
 
       # Pull request facts and the comment body are fetched before any gate decision, so the
       # whole decision is a pure function over data (and testable outside GitHub). The body is a
@@ -116,6 +130,14 @@ jobs:
   adjudicate:
     needs: gate
     if: needs.gate.outputs.proceed == 'true'
+    # A reusable workflow cannot request more than its caller grants: without these grants
+    # GitHub rejects the run at startup ("requesting 'pull-requests: read', but is only allowed
+    # 'pull-requests: none'") and no job ever starts. The called workflow's own `permissions`
+    # block must stay a subset of this one.
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
     uses: ./.github/workflows/_shared-docs-adjudicate-apply.yml
     with:
       mode: ${{ needs.gate.outputs.mode }}
