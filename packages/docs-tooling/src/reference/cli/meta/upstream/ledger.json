@@ -140,7 +140,7 @@
       "id": "billing-bind-card-removed",
       "command": "zilliz billing bind-card",
       "decision": "rejected",
-      "reason": "Removed upstream in 2.0.x; the page is retired with the IA/301 pass so the published URL can redirect instead of 404.",
+      "reason": "Removed upstream in 2.0.x; retired from the fragment set. The live URL gets a 301 in the P2 production switch so it never 404s.",
       "date": "2026-12-05",
       "since": "2.0.5",
       "evidence": "cli-upstream gap report 2.0.5 @ 47bf1fe181: documented command gone upstream"

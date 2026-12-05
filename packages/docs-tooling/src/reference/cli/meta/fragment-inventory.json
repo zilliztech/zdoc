@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "pageCount": 156,
+  "pageCount": 155,
   "locales": {
     "en": {
       "root": "content/en/reference/cli/cli"
@@ -363,15 +363,6 @@
       "group": "Backup",
       "fragment": "CloudManagement-Backup.json",
       "order": 9
-    },
-    {
-      "filePath": "CloudManagement/CloudManagement-Billing/Billing-bindcard.md",
-      "command": "zilliz billing bind-card",
-      "slug": "/cli/cli/Billing-bindcard",
-      "category": "CloudManagement",
-      "group": "Billing",
-      "fragment": "CloudManagement-Billing.json",
-      "order": 1
     },
     {
       "filePath": "CloudManagement/CloudManagement-Billing/Billing-downloadinvoice.md",
