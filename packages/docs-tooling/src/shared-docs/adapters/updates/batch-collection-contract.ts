@@ -72,6 +72,7 @@ export const BatchShardMeasurementSchema = z.strictObject({pageId: BatchPageIdSc
   authenticationMs: BatchCountSchema.optional()})
 export const BatchShardManifestSchema = z.strictObject({kind: z.literal('guides-batch-shard-v1'),
   shardIndex: z.number().int().nonnegative(), shardCount: z.number().int().positive().max(32),
+  portableToolsetSha256: DigestSchema,
   base: BatchBaseSchema, pages: z.array(RetainedPageSchema).refine(v => ordered(v, p => p.pageId)),
   measurements: z.array(BatchShardMeasurementSchema).refine(v => ordered(v, m => m.pageId)),
   blobs: z.array(BatchBlobRefSchema).refine(v => ordered(v, b => b.sha256))})
