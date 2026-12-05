@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets コレクション load state. | Cloud"
-type: docx
-token: ROPbdTU6doxFGRxxcfYcgyBPnqg
 sidebar_position: 6
-keywords: 
-  - what is ベクトル db
-  - what are ベクトル データベース
-  - ベクトル データベース comparison
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get-load-state
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -41,10 +27,9 @@ zilliz collection get-load-state
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
-[--partition-names <value>]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--name** (*string*) -
 
@@ -80,11 +65,7 @@ zilliz collection get-load-state
 
     出力をフィルタリングするための JMESPath 式を示します。
 
-- **--partition-names** (*array*) -
-
-    ロード状態を確認する partition 名を示します。異なる partition 名でこのオプションを連続して指定できます。
-
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz collection get-load-state --name my_collection

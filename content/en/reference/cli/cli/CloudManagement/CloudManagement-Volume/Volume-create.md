@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation creates a new volume. | Cloud"
-type: docx
-token: H86odvFbDomzPjxjOtCc75jDnGf
 sidebar_position: 1
-keywords: 
-  - Hierarchical Navigable Small Worlds
-  - Dense embedding
-  - Faiss vector database
-  - Chroma vector database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

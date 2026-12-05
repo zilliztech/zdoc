@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作为角色授予权限。 | Cloud"
-type: docx
-token: U83ddOym4o7WgAx1ekac4nFHnzf
 sidebar_position: 4
-keywords: 
-  - 向量化
-  - k 最近邻算法
-  - ANNS
-  - 向量搜索
-  - zilliz
-  - zilliz cloud
-  - 云
-  - grant-privilege
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -51,10 +37,9 @@ import Admonition from '@theme/Admonition';
 ```bash
 zilliz role grant-privilege
 --role <value>
---object-type <Global | Collection | Database>
---object-name <value>
 --privilege <value>
 [--database <value>]
+--collection <value>
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -68,24 +53,6 @@ zilliz role grant-privilege
 
     指示角色名称。
 
-- **--object-type** (*string*) -
-
-    **[必需]**
-
-    指示对象类型。可选值包括：
-
-    - `Global`，
-
-    - `Collection`，
-
-    - `Database`。
-
-- **--object-name** (*string*) -
-
-    **[必需]**
-
-    指示对象名称。您可以使用 `'*'` 来包含指定类型的所有对象。
-
 - **--privilege** (*string*) -
 
     **[必需]**
@@ -95,6 +62,12 @@ zilliz role grant-privilege
 - **--database** (*string*) -
 
     指示 Database 名称。
+
+- **--collection** (*string*) -
+
+    **[必需]**
+
+    指定 Collection 名称，或使用 `*` 表示所有 Collection。此项为必填。
 
 - **--output, -o** (*string*) -
 
@@ -122,8 +95,8 @@ zilliz role grant-privilege
 
 ```bash
 # Grant search on a specific collection
-zilliz role grant-privilege --role my_role --object-type Collection --object-name my_col --privilege Search
+zilliz role grant-privilege --role my_role --collection my_col --privilege Search
 
 # Grant all privileges on all collections
-zilliz role grant-privilege --role my_role --object-type Collection --object-name '*' --privilege '*'
+zilliz role grant-privilege --role my_role --collection '*' --privilege '*'
 ```

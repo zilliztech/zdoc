@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はクラスターを削除します。このアクションは元に戻せません。 | Cloud"
-type: docx
-token: S4Omd93kpoyuqtx4E7scLCoXnyB
 sidebar_position: 2
-keywords: 
-  - knn
-  - 画像検索
-  - LLMs
-  - 機械学習
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 この操作はクラスターを削除します。このアクションは元に戻せません。
 
-## 説明\{#description}
+## Description\{#description}
 
 クラスターを削除すると、保存されているデータも消去されます。十分に注意して実行してください。オプションを指定せずにこのコマンドを実行すると、一連の対話型プロンプトが表示されます。
 
@@ -46,11 +32,11 @@ zilliz cluster delete
 [--no-header]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     削除するクラスターの ID を示します。これは `inxx-xxxxx` に似た形式です。
 
@@ -82,7 +68,7 @@ zilliz cluster delete
 
     確認プロンプトをスキップするかどうかを示します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz cluster delete --cluster-id in01-xxxxxxxxxxxx

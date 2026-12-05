@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists all projects. | Cloud"
-type: docx
-token: KZ5gdkIy0ojiWixSU0dc6C5KnEd
 sidebar_position: 3
-keywords: 
-  - Video deduplication
-  - Video similarity search
-  - Vector retrieval
-  - Audio similarity search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

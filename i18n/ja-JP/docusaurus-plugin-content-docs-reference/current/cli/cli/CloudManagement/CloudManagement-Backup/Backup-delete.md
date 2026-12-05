@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はバックアップを削除します。 | Cloud"
-type: docx
-token: F01Gdx5b8onjxOxbhficUecWndf
 sidebar_position: 2
-keywords: 
-  - レコメンダーシステム
-  - 情報検索
-  - 次元削減
-  - hnsw algorithm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -60,7 +46,7 @@ zilliz backup delete
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `inxx-xxxx` のようなクラスター ID を示します。
 
@@ -68,7 +54,7 @@ zilliz backup delete
 
 - **--backup-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     削除するバックアップの ID を示します。`backupx-xxxxx` のような形式です。
 

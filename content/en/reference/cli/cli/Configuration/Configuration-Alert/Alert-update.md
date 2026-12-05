@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation updates an existing alert rule. | Cloud"
-type: docx
-token: FxUedhePWogwX4xRxFucLvaqnGg
 sidebar_position: 6
-keywords: 
-  - vector database
-  - IVF
-  - knn
-  - Image Search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - update
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

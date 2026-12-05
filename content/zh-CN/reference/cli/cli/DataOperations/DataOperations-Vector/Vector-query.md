@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作通过标量过滤表达式查询 Entity。 | Cloud"
-type: docx
-token: VSRhdmsCvodJ7pxwGgqcuvZ3n7g
 sidebar_position: 5
-keywords: 
-  - 上下文窗口
-  - 自然语言搜索
-  - 相似性搜索
-  - 多模态 RAG
-  - zilliz
-  - zilliz cloud
-  - 云
-  - query
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,8 +30,6 @@ zilliz vector query
 --filter <value>
 [--limit <value>]
 [--database <value>]
-[--partition <value>]
-[--offset <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -55,11 +39,15 @@ zilliz vector query
 
 - **--collection** (*string*) -
 
+    **[必需]**
+
     **[必填]**
 
     指定 Collection 名称。
 
 - **--filter** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 
@@ -100,16 +88,6 @@ zilliz vector query
 - **--query, -q** (*string*) -
 
     指定用于过滤输出的 JMESPath 表达式。
-
-- **--offset** (*integer*) -
-
-    指定在返回匹配结果前要跳过的结果数。与 `--limit` 配合用于分页。
-
-    它与 `limit` 的乘积应小于 **16,384**。
-
-- **--partition, -p** (*array*) -
-
-    指定要查询的 Partition 名称列表。若未指定，则查询所有 Partition。
 
 ## 示例\{#example}
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
 description: "此操作会使用 Zilliz Cloud 对 CLI 进行身份验证，并保存登录状态以供后续命令使用。对于本地交互式使用，请使用浏览器登录；对于脚本或无头环境，请使用 API 密钥登录；登录 Zilliz Cloud 中国站点时，请将 `--cn` 与 `--api-key` 结合使用。 | Cloud"
-type: docx
-token: GaWqdekPvokCUtxBjRTcpNxInXg
 sidebar_position: 1
-keywords: 
-  - 什么是向量嵌入
-  - 向量 Database 教程
-  - 向量 Database 如何工作
-  - 向量数据库对比
-  - Zilliz
-  - Zilliz Cloud
-  - cloud
-  - 登录
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

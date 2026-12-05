@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation revokes a privilege from a role. | Cloud"
-type: docx
-token: YXtHdG865oGg7IxwoZRcIJkQn8e
 sidebar_position: 6
-keywords: 
-  - sentence transformers
-  - Recommender systems
-  - information retrieval
-  - dimension reduction
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - revoke-privilege
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -43,10 +29,9 @@ This command is available for Dedicated clusters only.
 ```bash
 zilliz role revoke-privilege
 --role <value>
---object-type <Global | Collection | Database>
---object-name <value>
 --privilege <value>
 [--database <value>]
+--collection <value>
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -60,24 +45,6 @@ zilliz role revoke-privilege
 
     Indicates the role name.
 
-- **--object-type** (*string*) -
-
-    **[REQUIRED]**
-
-    Indicates the object type. Possible values:
-
-    - `Global`,
-
-    - `Collection`,
-
-    - `Database`.
-
-- **--object-name** (*string*) -
-
-    **[REQUIRED]**
-
-    Indicates the object name (or &ast; for all).
-
 - **--privilege** (*string*) -
 
     **[REQUIRED]**
@@ -87,6 +54,12 @@ zilliz role revoke-privilege
 - **--database** (*string*) -
 
     Indicates the database name.
+
+- **--collection** (*string*) -
+
+    **[REQUIRED]**
+
+    Indicates the collection name, or `*` for all collections. This option is required.
 
 - **--output, -o** (*string*) -
 
@@ -113,5 +86,5 @@ zilliz role revoke-privilege
 ## Example\{#example}
 
 ```bash
-zilliz role revoke-privilege --role my_role --object-type Collection --object-name my_col --privilege Search
+zilliz role revoke-privilege --role my_role --collection my_col --privilege Search
 ```

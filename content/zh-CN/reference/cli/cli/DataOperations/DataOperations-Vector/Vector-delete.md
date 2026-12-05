@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作按过滤表达式删除 Entity。 | Cloud"
-type: docx
-token: NtaUdIxZBoupfkxG52lco4oZnzf
 sidebar_position: 1
-keywords: 
-  - 相似性搜索
-  - 多模态 RAG
-  - llm 幻觉
-  - 混合搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

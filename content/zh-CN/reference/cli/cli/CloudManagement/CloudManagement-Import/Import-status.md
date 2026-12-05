@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作获取导入作业的状态。 | Cloud"
-type: docx
-token: Lu5EdzR9So5gUCxL71YcX30Enkh
 sidebar_position: 3
-keywords: 
-  - 托管向量 Database
-  - Pinecone 向量 Database
-  - 音频搜索
-  - 什么是语义搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - status
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -37,13 +23,15 @@ import Admonition from '@theme/Admonition';
 ```bash
 zilliz import status
 --job-id <value>
---cluster-id <value>
+[--cluster-id <value>]
+[--project-id <value>]
+[--region-id <value>]
 [--output <value>]
 [--query <value>]
 [--no-header]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--job-id** (*string*) -
 
@@ -53,11 +41,17 @@ zilliz import status
 
 - **--cluster-id** (*string*) -
 
-    **[必需]**
-
     表示指定导入作业中相关集群的 ID，类似于 `inxx-xxxxx`。
 
     如果使用 `zilliz context set` 配置了集群，则在未配置此选项时会自动应用该集群。
+
+- **--project-id** (*string*) -
+
+    指定项目 ID。与 `--region-id` 一起使用时，可作为 `--cluster-id` 的替代。
+
+- **--region-id** (*string*) -
+
+    指定区域 ID。与 `--project-id` 一起使用时，可作为 `--cluster-id` 的替代。
 
 - **--output, -o** (*string*) -
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作用于查询集群性能指标（QPS、延迟、存储等）。 | Cloud"
-type: docx
-token: BVHRdq4miotjdVxI72fcI7XznKc
 sidebar_position: 5
-keywords: 
-  - 开源向量 Database
-  - 开源向量数据库 db
-  - 向量 Database 示例
-  - rag 向量 Database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - metrics
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

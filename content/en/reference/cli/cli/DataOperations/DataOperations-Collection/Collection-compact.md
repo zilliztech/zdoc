@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation compacts collection segments to optimize storage. | Cloud"
-type: docx
-token: PgZ0dL39ho6wLbxJKANcm0jyn9b
 sidebar_position: 1
-keywords: 
-  - Vector embeddings
-  - Vector store
-  - open source vector database
-  - Vector index
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - compact
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -49,7 +35,6 @@ zilliz collection compact
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
-[--clustering]
 ```
 
 ## Options\{#options}
@@ -77,10 +62,6 @@ zilliz collection compact
 - **--query, -q** (*string*) -
 
     Indicates a JMESPath expression to filter output.
-
-- **--clustering** (*boolean*) -
-
-    Indicates whether to perform clustering compaction.
 
 ## Example\{#example}
 

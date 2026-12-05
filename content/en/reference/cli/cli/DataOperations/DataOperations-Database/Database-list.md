@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists all databases. | Cloud"
-type: docx
-token: KiwWdLJ8houEeRxGECEcc3glnoh
 sidebar_position: 4
-keywords: 
-  - semantic search
-  - Anomaly Detection
-  - sentence transformers
-  - Recommender systems
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

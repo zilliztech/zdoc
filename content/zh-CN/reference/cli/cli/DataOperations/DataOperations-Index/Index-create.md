@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会在 Collection 的字段上创建索引。 | Cloud"
-type: docx
-token: BUnSd1445oFLBxxHWfYc8UpmnXe
 sidebar_position: 1
-keywords: 
-  - 神经网络
-  - 深度学习
-  - 知识库
-  - 自然语言处理
-  - zilliz
-  - zilliz cloud
-  - 云
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ import Admonition from '@theme/Admonition';
 
 对于标量字段，您可以根据字段类型设置索引类型。有关字段类型与适用索引类型的映射关系，请参见 [BITMAP](/docs/bitmap-index-type) 及其同级页面。
 
-## 概要\{#synposis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz index create

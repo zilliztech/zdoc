@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はすべてのバックアップを一覧表示します。 | Cloud"
-type: docx
-token: VHhWdygYaoyAmQxRpP6cvmIYndc
 sidebar_position: 6
-keywords: 
-  - 最近傍探索
-  - Agentic RAG
-  - rag llm architecture
-  - private llms
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

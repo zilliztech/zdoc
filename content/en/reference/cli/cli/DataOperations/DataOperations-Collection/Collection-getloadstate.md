@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets collection load state. | Cloud"
-type: docx
-token: ROPbdTU6doxFGRxxcfYcgyBPnqg
 sidebar_position: 6
-keywords: 
-  - what is vector db
-  - what are vector databases
-  - vector databases comparison
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get-load-state
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -41,7 +27,6 @@ zilliz collection get-load-state
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
-[--partition-names <value>]
 ```
 
 ## Options\{#options}
@@ -79,10 +64,6 @@ zilliz collection get-load-state
 - **--query, -q** (*string*) -
 
     Indicates a JMESPath expression to filter output.
-
-- **--partition-names** (*array*) -
-
-    Indicates the partition names to check their load state. You can chain up this option with different partition names.
 
 ## Example\{#example}
 

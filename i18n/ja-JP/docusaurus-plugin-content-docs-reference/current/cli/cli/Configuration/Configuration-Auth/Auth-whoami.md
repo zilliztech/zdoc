@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "この操作は、現在サインインしている ID、解決されたコントロールプレーンエンドポイント、および切り替え可能な組織の一覧を表示します。エイリアスは `zilliz info` です。 | Cloud"
-type: docx
-token: LrKvdmIVCoeSGfxmyf6cdJ5TnFe
+description: "この操作は、現在サインインしている ID、解決されたコントロールプレーンエンドポイント、および切り替え可能な組織の一覧を表示します。エイリアス: `zilliz info`。 | Cloud"
 sidebar_position: 5
-keywords: 
-  - Pinecone vs Milvus
-  - Chroma vs Milvus
-  - Annoy ベクトル search
-  - milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - whoami
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,13 +18,13 @@ import Admonition from '@theme/Admonition';
 
 この操作は、現在サインインしている ID、解決されたコントロールプレーンエンドポイント、および切り替え可能な組織の一覧を表示します。エイリアス: `zilliz info`。
 
-## 概要\{#synopsis}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz whoami
 ```
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz whoami

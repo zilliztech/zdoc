@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets details of an alias. | Cloud"
-type: docx
-token: QsPodYWJfoSCmAxbWatc6dw0nCp
 sidebar_position: 3
-keywords: 
-  - what is semantic search
-  - Embedding model
-  - image similarity search
-  - Context Window
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets the status of a single external-collection refresh job. | Cloud"
-type: docx
-token: NV6mdzUocoqBpjxpf6Lc649mnjh
 sidebar_position: 1
-keywords: 
-  - RAG
-  - NLP
-  - Neural Network
-  - Deep Learning
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会通过检查 GitHub 上的最新版本，并调用适用于主机平台的官方安装脚本，来自我更新 CLI。 | Cloud"
-type: docx
-token: ZCnedaDvloSUhwxvycSc4gwhnbf
 sidebar_position: 3
-keywords: 
-  - 向量检索
-  - 音频相似性搜索
-  - 弹性向量 Database
-  - Pinecone 与 Milvus 对比
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - upgrade
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -36,7 +22,7 @@ import Admonition from '@theme/Admonition';
 
 检查最新的 Zilliz CLI 版本，并在有可用升级时运行官方安装程序。使用 `--check` 可在不安装的情况下查看是否有可用更新。
 
-## 概述\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz upgrade

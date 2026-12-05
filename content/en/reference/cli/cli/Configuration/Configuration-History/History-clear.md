@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation truncates the local command history file. The script holds an exclusive lock during the truncate-then-remove sequence so concurrent CLI invocations cannot lose appended records. | Cloud"
-type: docx
-token: I7fKd8mPNoKYEAxmKpxcgaH8nsb
 sidebar_position: 1
-keywords: 
-  - Vector Dimension
-  - ANN Search
-  - What are vector embeddings
-  - vector database tutorial
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - clear
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

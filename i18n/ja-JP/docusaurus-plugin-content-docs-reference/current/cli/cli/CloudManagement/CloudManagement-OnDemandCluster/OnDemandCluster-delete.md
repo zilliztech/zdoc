@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はオンデマンドクラスターを削除します。 | Cloud"
-type: docx
-token: HPKQd2dsfoBpcBx84yXc5IhenrM
 sidebar_position: 2
-keywords: 
-  - 安価なベクトルデータベース
-  - マネージドベクトルデータベース
-  - Pinecone ベクトルデータベース
-  - 音声検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,21 +18,21 @@ import Admonition from '@theme/Admonition';
 
 この操作はオンデマンドクラスターを削除します。
 
-## 使用方法\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz on-demand-cluster delete [OPTIONS]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     削除するオンデマンドクラスター ID。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz on-demand-cluster delete --cluster-id in-xxxxxxxxxxxx

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation reassigns an alias to another コレクション. | Cloud"
-type: docx
-token: PLvbdUqI6onWmWxFPYKcgcFpnwb
 sidebar_position: 1
-keywords: 
-  - レコメンダーシステム
-  - 情報検索
-  - 次元削減
-  - hnsw algorithm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - alter
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -54,13 +40,13 @@ zilliz alias alter
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the new target コレクション.
 
 - **--alias** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     再割り当てする alias 名を示します。
 

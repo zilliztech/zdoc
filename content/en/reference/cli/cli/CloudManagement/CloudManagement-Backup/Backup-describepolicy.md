@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation describes the backup policy for a cluster. | Cloud"
-type: docx
-token: WcQadTMuCo9voCxPT86cxFzFnkf
 sidebar_position: 4
-keywords: 
-  - milvus vector database
-  - milvus db
-  - milvus vector db
-  - Zilliz Cloud
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe-policy
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

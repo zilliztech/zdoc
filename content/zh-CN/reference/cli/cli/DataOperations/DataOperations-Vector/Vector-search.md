@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "此操作用于搜索相似向量。| Cloud"
-type: docx
-token: QcWcdXbgxooJO4xuwADc9YqAn8c
+description: "此操作用于搜索相似向量。 | Cloud"
 sidebar_position: 6
-keywords: 
-  - 开源向量数据库
-  - 向量 Database 示例
-  - RAG 向量 Database
-  - 什么是向量数据库
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - search
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,13 +34,10 @@ ANN 搜索依赖预先构建的索引，搜索吞吐量、内存使用量和搜�
 zilliz vector search
 --collection <value>
 --data <value>
---anns-field <value>
+[--anns-field <value>]
 [--limit <value>]
 [--filter <value>]
 [--database <value>]
-[--partition <value>]
-[--offset <value>]
-[--search-params <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -135,20 +118,6 @@ zilliz vector search
 - **--query, -q** (*string*) -
 
     表示用于过滤输出的 JMESPath 表达式。
-
-- **--partition, -p** (*array*) -
-
-    表示要搜索的 Partition 名称列表。如果未指定，则搜索所有 Partition。
-
-- **--offset** (*integer*) -
-
-    表示在返回匹配结果前要跳过的结果数。与 `--limit` 一起用于分页。
-
-    其与 `limit` 的乘积应小于 **16,384**。
-
-- **--search-params** (*json*) -
-
-    表示搜索参数的 JSON 字符串。例如，`{"metricType":"COSINE","params":{"level": 5}}`）。
 
 ## 示例\{#example}
 

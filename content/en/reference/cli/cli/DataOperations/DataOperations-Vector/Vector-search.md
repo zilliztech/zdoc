@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation searches for similar vectors. | Cloud"
-type: docx
-token: QcWcdXbgxooJO4xuwADc9YqAn8c
 sidebar_position: 6
-keywords: 
-  - open source vector db
-  - vector database example
-  - rag vector database
-  - what is vector db
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - search
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,13 +34,10 @@ For details on AUTOINDEX and applicable metric types, refer to [AUTOINDEX Explai
 zilliz vector search
 --collection <value>
 --data <value>
---anns-field <value>
+[--anns-field <value>]
 [--limit <value>]
 [--filter <value>]
 [--database <value>]
-[--partition <value>]
-[--offset <value>]
-[--search-params <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -135,20 +118,6 @@ zilliz vector search
 - **--query, -q** (*string*) -
 
     Indicates a JMESPath expression to filter output.
-
-- **--partition, -p** (*array*) -
-
-    Indicates a list of partition names to search in. Searches all partitions if not specified.
-
-- **--offset** (*integer*) -
-
-    Indicates the number of results to skip before returning matches. Used for pagination with `--limit`.
-
-    Its product with `limit` should be less than **16,384**.
-
-- **--search-params** (*json*) -
-
-    Indicates a JSON string of search parameters. For example, `{"metricType":"COSINE","params":{"level": 5}}`).
 
 ## Example\{#example}
 

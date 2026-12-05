@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作获取用户的详细信息。 | Cloud"
-type: docx
-token: ES6CdyFsgoXMEtxpLRAcrnZ3n9f
 sidebar_position: 2
-keywords: 
-  - Faiss
-  - 视频搜索
-  - AI 幻觉
-  - AI Agent
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

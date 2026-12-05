@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation suspends a running cluster. Suspending stops compute charges. | Cloud"
-type: docx
-token: RjlQdGJyzolWm0xZVyUc6yAdnyc
 sidebar_position: 10
-keywords: 
-  - Audio similarity search
-  - Elastic vector database
-  - Pinecone vs Milvus
-  - Chroma vs Milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - suspend
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

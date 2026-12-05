@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作用于在 Collection 中创建一个 Partition。 | Cloud"
-type: docx
-token: JBRhd3cb5owndqxODOxcd08InRe
 sidebar_position: 1
-keywords: 
-  - 向量 Database 对比
-  - Faiss
-  - 视频搜索
-  - AI 幻觉
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作用于在 Collection 中创建一个 Partition。
 
-## 描述\{#description}
+## 说明\{#description}
 
 Partition 是 Collection 的一个子集。每个 Partition 与其父 Collection 共享相同的数据结构，但仅包含 Collection 中的部分数据。
 
@@ -58,11 +44,15 @@ zilliz partition create
 
 - **--collection** (*string*) -
 
+    **[必需]**
+
     **[必填]**
 
     表示 Collection 名称。
 
 - **--partition** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation renames a コレクション. | Cloud"
-type: docx
-token: N1uadJS98ojQhixbOQacLOwknke
 sidebar_position: 13
-keywords: 
-  - ベクトル検索
-  - knn algorithm
-  - HNSW
-  - 非構造化データとは
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - rename
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -45,17 +31,17 @@ zilliz collection rename
 [--query <value>]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the current コレクション name.
 
 - **--new-name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the new コレクション name.
 

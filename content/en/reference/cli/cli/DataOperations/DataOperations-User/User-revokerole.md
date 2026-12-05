@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation revokes a role from a user. | Cloud"
-type: docx
-token: W7NedO3aXoF3UdxWp51cPe0kn2b
 sidebar_position: 6
-keywords: 
-  - Vector Dimension
-  - ANN Search
-  - What are vector embeddings
-  - vector database tutorial
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - revoke-role
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作では、割り当てられた CU 数や作成するレプリカ数のスケーリングなど、クラスターの設定を変更します。 | Cloud"
-type: docx
-token: AYlXdnqMKoQOzRxSbWScn0A5nqf
 sidebar_position: 6
-keywords: 
-  - DiskANN
-  - Sparse ベクトル
-  - ベクトル Dimension
-  - ANN Search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - modify
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -55,7 +41,7 @@ zilliz cluster modify
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     変更するクラスターの ID を示します。
 

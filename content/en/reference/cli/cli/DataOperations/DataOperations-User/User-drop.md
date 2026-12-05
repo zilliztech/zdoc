@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation drops a database user. | Cloud"
-type: docx
-token: Isx7dzFS9obGxyxEwgncxs67nXe
 sidebar_position: 3
-keywords: 
-  - ANNS
-  - Vector search
-  - knn algorithm
-  - HNSW
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

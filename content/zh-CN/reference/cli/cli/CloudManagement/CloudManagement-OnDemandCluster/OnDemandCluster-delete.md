@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会删除按需集群。 | Cloud"
-type: docx
-token: HPKQd2dsfoBpcBx84yXc5IhenrM
 sidebar_position: 2
-keywords: 
-  - 廉价向量 Database
-  - 托管向量 Database
-  - Pinecone 向量 Database
-  - 音频搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,15 +18,17 @@ import Admonition from '@theme/Admonition';
 
 此操作会删除按需集群。
 
-## 用法\{#usage}
+## 概要\{#synopsis}
 
 ```bash
 zilliz on-demand-cluster delete [OPTIONS]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--cluster-id** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 

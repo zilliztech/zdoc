@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation queries usage costs within a time range. | Cloud"
-type: docx
-token: FpDzdA1nSo6sOHxYxAhcTPCLn5d
 sidebar_position: 4
-keywords: 
-  - Context Window
-  - Natural language search
-  - Similarity Search
-  - multimodal RAG
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - usage
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はコレクションのインデックスを一覧表示します。 | Cloud"
-type: docx
-token: Kw0KdCb7yom9alxtZRTcV3m7nCb
 sidebar_position: 4
-keywords: 
-  - knn
-  - Image Search
-  - LLMs
-  - Machine Learning
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 この操作はコレクションのインデックスを一覧表示します。
 
-## 使用法\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz index list
@@ -43,11 +29,11 @@ zilliz index list
 [--query <value>]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を示します。
 
@@ -67,7 +53,7 @@ zilliz index list
 
     出力をフィルタリングするための JMESPath 式を示します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz index list --collection my_collection

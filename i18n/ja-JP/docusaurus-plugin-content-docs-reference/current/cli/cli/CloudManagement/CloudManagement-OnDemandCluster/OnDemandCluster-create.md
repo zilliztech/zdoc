@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、Zilliz Cloud でオンデマンドクラスターを作成します。 | Cloud"
-type: docx
-token: IqkTduvaBo7477xaW1Hc1wBTn9c
 sidebar_position: 1
-keywords: 
-  - rag llm architecture
-  - private llms
-  - nn search
-  - llm eval
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -53,25 +39,25 @@ zilliz on-demand-cluster create
 
 - **--project-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     プロジェクト ID を指定します。
 
 - **--region-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     クラウドリージョンを指定します（例: `aws-us-east-1`）。
 
 - **--cu-size** (*integer*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コンピュートユニットの数を指定します。最小値: `8`。
 
 - **--cluster-name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     クラスターの表示名を指定します。最大 64 文字。使用可能な文字: 英字、数字、スペース、`_`、`-`、および中国語文字。
 

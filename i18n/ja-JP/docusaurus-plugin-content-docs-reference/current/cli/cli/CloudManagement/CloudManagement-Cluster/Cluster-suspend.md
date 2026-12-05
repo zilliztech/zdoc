@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は実行中のクラスターを一時停止します。一時停止するとコンピュート料金の請求が停止されます。 | Cloud"
-type: docx
-token: RjlQdGJyzolWm0xZVyUc6yAdnyc
 sidebar_position: 10
-keywords: 
-  - 音声類似検索
-  - Elastic ベクトル データベース
-  - Pinecone vs Milvus
-  - Chroma vs Milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - suspend
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -42,11 +28,11 @@ zilliz cluster suspend
 [--no-header]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     一時停止するクラスターの ID を指定します。
 
@@ -74,7 +60,7 @@ zilliz cluster suspend
 
     出力をフィルタリングするための JMESPath 式を指定します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz cluster suspend --cluster-id in01-xxxxxxxxxxxx

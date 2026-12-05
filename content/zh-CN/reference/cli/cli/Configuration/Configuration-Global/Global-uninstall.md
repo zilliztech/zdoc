@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会移除 CLI 二进制文件和 `zz` 别名。 | Cloud"
-type: docx
-token: LeH5d568MolZfhxAwoZcmjWTnGc
 sidebar_position: 2
-keywords: 
-  - 向量化
-  - k 最近邻算法
-  - ANNS
-  - 向量搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - uninstall
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -36,7 +22,7 @@ import Admonition from '@theme/Admonition';
 
 移除已安装的 Zilliz CLI 二进制文件和 `zz` 别名。如果您还想删除本地 Zilliz CLI 配置目录，请使用 `--purge`。
 
-## 概述\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz uninstall

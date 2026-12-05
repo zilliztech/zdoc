@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation walks first-time users through sign-in, organization selection, クラスター context, and a short menu of common operations (list クラスター, set context, list コレクション, view billing). When stdout is not a TTY or `--non-interactive` is set, only the cheatsheet is printed. | Cloud"
-type: docx
-token: Aio6dbDToo45XdxkSX1cp9tKnkl
 sidebar_position: 1
-keywords: 
-  - private llms
-  - nn search
-  - llm eval
-  - Sparse vs Dense
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - quickstart
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

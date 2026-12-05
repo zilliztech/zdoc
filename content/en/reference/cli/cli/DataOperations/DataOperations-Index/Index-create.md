@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation creates an index on a collection field. | Cloud"
-type: docx
-token: BUnSd1445oFLBxxHWfYc8UpmnXe
 sidebar_position: 1
-keywords: 
-  - Neural Network
-  - Deep Learning
-  - Knowledge base
-  - natural language processing
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ To save you the effort of tuning index settings, Zilliz Cloud handles index tuni
 
 For scalar fields, you can set index types according to the field types. For the mapping of field types to applicable index types, refer to [BITMAP](/docs/bitmap-index-type) and its sibling pages.
 
-## Synposis\{#synposis}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz index create

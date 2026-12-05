@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会删除一条告警规则。 | Cloud"
-type: docx
-token: L6dIdJaeGoNfmcxAXC2cW82znke
 sidebar_position: 2
-keywords: 
-  - Milvus Database
-  - milvus lite
-  - milvus benchmark
-  - managed milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - 删除
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ import Admonition from '@theme/Admonition';
 
 运行此命令时如果不带任何选项，将触发一组交互式提示来帮助您完成设置。
 
-## 语法\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz alert delete

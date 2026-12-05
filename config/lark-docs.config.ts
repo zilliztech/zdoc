@@ -240,45 +240,6 @@ const gov230: Manual = {
     },
 }
 
-// sdk: cli ================================
-
-const cliv13: Manual = {
-    root: 'QBLKf6CCPloK0cddw6gcXUZqnob',
-    base: 'Rr4lbWr8baQj5psICV9cEFa2nYe',
-    sourceType: 'drive',
-    version: 'v1.3.x',
-    displayedSidebar: 'cliSidebar',
-    docSourceDir: './packages/docs-tooling/src/lark/meta/sources/cli/v1.3.x',
-    sidebarPath: `generated/${site}/sidebars/cli.sidebar.js`,
-    overridePath: `sidebar-overrides/${site}/cli.json`,
-    contentRoot: `content/${site}/reference`,
-    targets: {
-        zilliz: {
-            outputDir: `content/${site}/reference/cli/cli`,
-            imageDir: 'static/img',
-        },
-    },
-}
-
-const cliv14: Manual = {
-    root: 'LF1Kf54jFllUBydVk7hcha30nUh',
-    base: 'Lx1bbCdpMaSmJXs8wz5cjsDengf',
-    sourceType: 'drive',
-    version: '1.4.x',
-    displayedSidebar: 'cliSidebar',
-    docSourceDir: './packages/docs-tooling/src/lark/meta/sources/cli/v1.4.x',
-    fallbackSourceDir: './packages/docs-tooling/src/lark/meta/sources/cli/v1.3.x',
-    sidebarPath: `generated/${site}/sidebars/cli.sidebar.js`,
-    overridePath: `sidebar-overrides/${site}/cli.json`,
-    contentRoot: `content/${site}/reference`,
-    targets: {
-        zilliz: {
-            outputDir: `content/${site}/reference/cli/cli`,
-            imageDir: 'static/img',
-        },
-    },
-}
-
 // sdk: cpp ================================
 
 const cppv26: Manual = {
@@ -330,8 +291,6 @@ export default {
     javaV230,
     gov226,
     gov230,
-    cliv13,
-    cliv14,
     cppv26,
     cppv30,
 }

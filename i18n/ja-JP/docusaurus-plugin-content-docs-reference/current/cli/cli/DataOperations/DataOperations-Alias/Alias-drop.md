@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は alias を削除します。 | Cloud"
-type: docx
-token: CucPdYRmsofWt8xkVj3cK7Vynjg
 sidebar_position: 4
-keywords: 
-  - Faiss ベクトルデータベース
-  - Chroma ベクトルデータベース
-  - nlp 検索
-  - hallucinations llm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,7 +34,7 @@ zilliz alias drop
 
 - **--alias** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     削除する alias 名を指定します。
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作将创建一个外部存储集成。您可以使用它为 AWS、Azure 或 GCP 注册存储桶凭证，以便 Zilliz Cloud 访问外部数据源。 | Cloud"
-type: docx
-token: YCXuddx10oBOujxOcLscTAg0nKc
 sidebar_position: 1
-keywords: 
-  - 相似性搜索
-  - 多模态 RAG
-  - llm 幻觉
-  - 混合搜索
-  - zilliz
-  - zilliz cloud
-  - 云
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ import Admonition from '@theme/Admonition';
 zilliz storage-integration create --name <string> --bucket-name <string> [OPTIONS]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--name** (*string*) -
 

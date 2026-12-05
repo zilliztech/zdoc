@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作用于获取异步作业（备份、恢复、迁移、导入等）的状态。 | Cloud"
-type: docx
-token: HrwTdhnBeoZwoBxokBJcQZWznKh
 sidebar_position: 1
-keywords: 
-  - 稠密嵌入
-  - Faiss 向量 Database
-  - Chroma 向量 Database
-  - NLP 搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

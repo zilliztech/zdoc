@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はコレクションをメモリから解放します。 | Cloud"
-type: docx
-token: G0s2d1DVconhc5xeX02cJWbUnLf
 sidebar_position: 12
-keywords: 
-  - LLMs
-  - Machine Learning
-  - RAG
-  - NLP
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - release
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 この操作はコレクションをメモリから解放します。
 
-## 使用方法\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz collection release
@@ -43,11 +29,11 @@ zilliz collection release
 [--query <value>]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を指定します。
 
@@ -79,7 +65,7 @@ zilliz collection release
 
     出力をフィルタリングするための JMESPath 式を指定します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz collection release --name my_collection

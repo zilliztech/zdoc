@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation validates an external storage integration configuration before or after creating the integration. | Cloud"
-type: docx
-token: UCq8dJomCoUqZixRiXsczdtqnfg
 sidebar_position: 6
-keywords: 
-  - cosine distance
-  - what is a vector database
-  - vectordb
-  - multimodal vector database retrieval
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - validate
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ This operation validates an external storage integration configuration before or
 zilliz storage-integration validate --bucket-name <string> [OPTIONS]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--bucket-name** (*string*) -
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はアラートルールを有効にします。 | Cloud"
-type: docx
-token: MLrJdT9TdojvcJxhauic8s9anBf
 sidebar_position: 4
-keywords: 
-  - オープンソースベクトルデータベース
-  - ベクトル インデックス
-  - ベクトルデータベース オープンソース
-  - open source ベクトル db
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - enable
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -49,7 +35,7 @@ zilliz alert enable
 
 - **--id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     有効にするアラートルールの ID（`alert-xxxxx` など）を指定します。既存のアラートルールの一覧を完全に取得するには、`zilliz alert list` を実行します。
 

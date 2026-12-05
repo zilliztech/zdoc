@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作将备份导出到外部存储。 | Cloud"
-type: docx
-token: MqCqdE8mqotzaXxk8nfcOvHinX0
 sidebar_position: 5
-keywords: 
-  - 降维
-  - hnsw 算法
-  - 向量相似性搜索
-  - 近似最近邻搜索
-  - zilliz
-  - zilliz cloud
-  - 云
-  - export
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,7 +30,7 @@ import Admonition from '@theme/Admonition';
 
 </Admonition>
 
-## 用法\{#usage}
+## 概要\{#synopsis}
 
 ```bash
 zilliz backup export
@@ -57,9 +43,9 @@ zilliz backup export
 [--no-header]
 ```
 
-**选项：**
+## 选项\{#options}
 
-- **--cluster-id** （*string*） -
+- **--cluster-id** (*string*) -
 
     **[必需]**
 
@@ -67,23 +53,23 @@ zilliz backup export
 
     如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用该集群。
 
-- **--backup-id** （*string*） -
+- **--backup-id** (*string*) -
 
     **[必需]**
 
     指示备份 ID，其格式类似于 `backupx-xxxxx`。
 
-- **--integration-id** （*string*） -
+- **--integration-id** (*string*) -
 
     **[必需]**
 
     指示存储集成 ID，其格式类似于 `integ-xxxxx`。
 
-- **--directory** （*string*） -
+- **--directory** (*string*) -
 
     指示外部存储中的目标目录。
 
-- **--output, -o** （*string*） -
+- **--output, -o** (*string*) -
 
     指示输出格式。可选值：
 
@@ -97,11 +83,11 @@ zilliz backup export
 
     - `csv`。
 
-- **--no-header** （*boolean*） -
+- **--no-header** (*boolean*) -
 
     指示当输出设置为 `table` 或 `csv` 时是否省略标题行。
 
-- **--query, -q** （*string*） -
+- **--query, -q** (*string*) -
 
     指示用于筛选输出的 JMESPath 表达式。
 

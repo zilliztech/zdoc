@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets details of a database. (Dedicated only) | Cloud"
-type: docx
-token: A8XSdcz0UoXHnyxHPcOcaLExn3o
 sidebar_position: 2
-keywords: 
-  - what is milvus
-  - milvus database
-  - milvus lite
-  - milvus benchmark
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

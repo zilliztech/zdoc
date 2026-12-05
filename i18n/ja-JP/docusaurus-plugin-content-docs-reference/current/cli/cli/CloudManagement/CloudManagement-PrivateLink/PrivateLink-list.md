@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、プロジェクトの PrivateLink エンドポイントを一覧表示します。 | Cloud"
-type: docx
-token: JQ1JdRsfBo1LdpxdTSpcgrx4n3b
 sidebar_position: 4
-keywords: 
-  - milvus オープンソース
-  - milvus はどのように動作するか
-  - Zilliz ベクトル データベース
-  - Zilliz データベース
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -47,6 +33,8 @@ zilliz privatelink list
 ## Options\{#options}
 
 - **--project-id** (*string*) -
+
+    **[必須]**
 
     一覧表示したい PrivateLink エンドポイントが属するプロジェクト ID を指定します。
 

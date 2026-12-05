@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会列出所有备份。 | Cloud"
-type: docx
-token: VHhWdygYaoyAmQxRpP6cvmIYndc
 sidebar_position: 6
-keywords: 
-  - 最近邻搜索
-  - Agentic RAG
-  - RAG LLM 架构
-  - 私有 LLM
-  - zilliz
-  - zilliz cloud
-  - 云
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

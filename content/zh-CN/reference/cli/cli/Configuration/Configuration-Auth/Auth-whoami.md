@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "此操作会显示当前已登录的身份、解析后的控制平面 Endpoint，以及可切换到的组织列表。别名 `zilliz info`。 | Cloud"
-type: docx
-token: LrKvdmIVCoeSGfxmyf6cdJ5TnFe
+description: "此操作会显示当前已登录的身份、解析后的控制平面 Endpoint，以及可切换到的组织列表。别名：`zilliz info`。 | Cloud"
 sidebar_position: 5
-keywords: 
-  - Pinecone vs Milvus
-  - Chroma vs Milvus
-  - Annoy vector search
-  - milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - whoami
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作会显示当前已登录的身份、解析后的控制平面 Endpoint，以及可切换到的组织列表。别名：`zilliz info`。
 
-## 简介\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz whoami

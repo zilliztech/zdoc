@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作获取按需集群的详细信息。 | Cloud"
-type: docx
-token: L2WsdkbDVoD5sGxAkkkcK4UEnHb
 sidebar_position: 3
-keywords: 
-  - 视频搜索
-  - AI 幻觉
-  - AI Agent
-  - 语义搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

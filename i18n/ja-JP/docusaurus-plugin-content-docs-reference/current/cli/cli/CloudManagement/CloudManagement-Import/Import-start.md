@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はデータインポートジョブを開始します。 | Cloud"
-type: docx
-token: KXgLdSiiZoMou6xEvnQcdVe3n25
 sidebar_position: 2
-keywords: 
-  - milvus lite
-  - milvus benchmark
-  - managed milvus
-  - Serverless ベクトル データベース
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - start
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,27 +18,27 @@ import Admonition from '@theme/Admonition';
 
 この操作はデータインポートジョブを開始します。
 
-## 説明\{#description}
+## Description\{#description}
 
 データをインポートするには、受け入れ可能な形式に変換されていることを確認してください。詳細については、[BulkWriter を使用する](/docs/use-bulkwriter)を参照してください。
 
-## 構文\{#synopsis}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz import start
---cluster-id <value>
+[--cluster-id <value>]
 --collection <value>
+[--project-id <value>]
+[--region-id <value>]
 [--output <value>]
 [--query <value>]
 [--no-header]
 --body <value>
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--cluster-id** (*string*) -
-
-    **[REQUIRED]**
 
     Indicates the target クラスター ID, which is similar to `inxx-xxxxx`.
 
@@ -60,9 +46,17 @@ zilliz import start
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the target コレクション name.
+
+- **--project-id** (*string*) -
+
+    プロジェクト ID を指定します。`--region-id` と併用すると `--cluster-id` の代替になります。
+
+- **--region-id** (*string*) -
+
+    リージョン ID を指定します。`--project-id` と併用すると `--cluster-id` の代替になります。
 
 - **--output, -o** (*string*) -
 
@@ -88,7 +82,7 @@ zilliz import start
 
 - **--body** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     リクエストボディを示します。これは複数のファイルパスを含む文字列化された JSON オブジェクト、または単一のファイルやフォルダへのパスである必要があります。アプリケーションのストレージオプションおよび形式オプションについては、[Storage Options](/docs/data-import-storage-options) と [Format Options](/docs/data-import-format-options) を参照してください。
 
@@ -106,7 +100,7 @@ zilliz import start
     }
     ```
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 # Import from S3

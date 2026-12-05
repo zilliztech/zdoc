@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はロールを削除します。 | Cloud"
-type: docx
-token: YzVadE24uorV0gx5Se3ceumqnDh
 sidebar_position: 3
-keywords: 
-  - 画像類似検索
-  - コンテキストウィンドウ
-  - 自然言語検索
-  - 類似検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -46,11 +32,10 @@ zilliz role drop
 [--output <json | table | text | yaml | csv]
 [--no-header]
 [--query <value>]
-[--database <value>]
 [--yes]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--role** (*string*) -
 
@@ -84,11 +69,7 @@ zilliz role drop
 
     確認プロンプトをスキップするかどうかを示します。
 
-- **--database** (*string*) -
-
-    データベース名を示します。デフォルト値は `default` です。
-
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz role drop --role my_role

@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "此操作列出项目的 PrivateLink Endpoint。| Cloud"
-type: docx
-token: JQ1JdRsfBo1LdpxdTSpcgrx4n3b
+description: "此操作列出项目的 PrivateLink Endpoint。 | Cloud"
 sidebar_position: 4
-keywords: 
-  - milvus 开源
-  - milvus 的工作原理
-  - Zilliz 向量 Database
-  - Zilliz Database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - 列出
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -47,6 +33,8 @@ zilliz privatelink list
 ## 选项\{#options}
 
 - **--project-id** (*string*) -
+
+    **[必需]**
 
     指定您要列出其 PrivateLink Endpoint 的项目 ID。
 

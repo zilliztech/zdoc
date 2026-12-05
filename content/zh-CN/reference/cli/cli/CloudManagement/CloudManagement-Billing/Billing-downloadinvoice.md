@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "此操作会将发票下载为 PDF。请先使用 `zilliz billing invoices` 列出可用的发票 ID。如果既未提供 `--output-file`，也未提供 `--dir`，则 PDF 将保存为 `./.pdf`。 | Cloud"
-type: docx
-token: RnGZdWUpmojfvHxReFicTHYEnwd
+description: "此操作会将发票下载为 PDF。请先使用 `zilliz billing invoices` 列出可用的发票 ID。如果既未提供 `--output-file`，也未提供 `--dir`，则 PDF 将保存为 `./<invoiceId>.pdf`。 | Cloud"
 sidebar_position: 2
-keywords: 
-  - 图像相似度搜索
-  - 上下文窗口
-  - 自然语言搜索
-  - 相似度搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - download-invoice
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作会将发票下载为 PDF。请先使用 `zilliz billing invoices` 列出可用的发票 ID。如果既未提供 `--output-file`，也未提供 `--dir`，则 PDF 将保存为 `./<invoiceId>.pdf`。
 
-## 概述\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz billing download-invoice

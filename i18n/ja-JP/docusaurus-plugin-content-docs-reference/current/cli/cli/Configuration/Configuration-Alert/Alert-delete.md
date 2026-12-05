@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はアラートルールを削除します。 | Cloud"
-type: docx
-token: L6dIdJaeGoNfmcxAXC2cW82znke
 sidebar_position: 2
-keywords: 
-  - milvus データベース
-  - milvus lite
-  - milvus benchmark
-  - managed milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

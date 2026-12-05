@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はバックアップの詳細を取得します。 | Cloud"
-type: docx
-token: OQIRdZ8iOoZxd1xNPHtcWPTBnye
 sidebar_position: 3
-keywords: 
-  - レコメンダーシステム
-  - 情報検索
-  - 次元削減
-  - hnsw algorithm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,7 +30,7 @@ Zilliz Cloud では、バックアップはデータのコピーであり、デ�
 
 </Admonition>
 
-## Synposis\{#synposis}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz backup describe
@@ -59,7 +45,7 @@ zilliz backup describe
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `inxx-xxxxx` のようなクラスター ID を示します。
 
@@ -67,7 +53,7 @@ zilliz backup describe
 
 - **--backup-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `backupx-xxxxx` のようなバックアップ ID を示します。
 

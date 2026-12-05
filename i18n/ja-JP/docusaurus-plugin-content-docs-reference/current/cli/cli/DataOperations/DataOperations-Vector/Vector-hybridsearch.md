@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation performs hybrid search with multiple ベクトル and reranking. | Cloud"
-type: docx
-token: EiCXdUuf2oTB3HxiL20clnSPn8g
 sidebar_position: 3
-keywords: 
-  - nlp search
-  - llm のハルシネーション
-  - マルチモーダル検索
-  - ベクトル search algorithms
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - hybrid-search
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -49,13 +35,11 @@ For details, refer to [Multi-ベクトル Hybrid Search](/docs/hybrid-search).
 ```bash
 zilliz vector hybrid-search
 --collection <value>
---search <value>
---rerank <value>
+[--search <value>]
+[--rerank <value>]
 [--limit <value>]
 [--output-fields <value>]
 [--database <value>]
-[--partition <value>]
-[--offset <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -65,13 +49,11 @@ zilliz vector hybrid-search
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the コレクション name.
 
 - **--search** (*array*) -
-
-    **[REQUIRED]**
 
     Indicates the search requests as JSON array (unless --body). Required unless `--body` is provided.
 
@@ -161,8 +143,6 @@ zilliz vector hybrid-search
     ```
 
 - **--rerank** (*object*) -
-
-    **[REQUIRED]**
 
     Indicates the reranking strategy as JSON (unless --body). Required unless `--body` is provided.
 
@@ -455,16 +435,6 @@ zilliz vector hybrid-search
         ]
     }
     ```
-
-- **--partition, -p** (*array*) -
-
-    検索対象とする partition 名のリストを指定します。
-
-- **--offset** (*integer*) -
-
-    一致結果を返す前にスキップする結果数を指定します。
-
-    この値と `limit` の積は **16,384** 未満である必要があります。
 
 ## Example\{#example}
 

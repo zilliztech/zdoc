@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、指定されたメトリック名について、要求された時間範囲にわたるコレクションごとのメトリクス（QPS、レイテンシ、VPS、失敗率、エンティティ数）を取得します。デフォルトでは、結果はインラインの点字チャートとして表示されます。ピボットテーブルを表示するには `-o table` を、未加工データを表示するには `-o json` / `-o yaml` / `-o csv` / `--query` を指定してください。 | Cloud"
-type: docx
-token: X1rVdVsuHogCohx1CX3cZFaQn1e
 sidebar_position: 11
-keywords: 
-  - ベクトル類似検索
-  - 近似最近傍探索
-  - DiskANN
-  - Sparse ベクトル
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - metrics
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -45,7 +31,7 @@ zilliz collection metrics
 [--granularity <string>]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--cluster-id** (*string*) -
 
@@ -53,13 +39,13 @@ zilliz collection metrics
 
 - **--collection-name, -c** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     メトリクスを取得するコレクション名を指定します。
 
 - **--metric, -m** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     メトリック名を指定します。繰り返し指定可能です。有効なコレクションスコープのメトリクスは次のとおりです: `SEARCH_QPS`, `QUERY_QPS`, `INSERT_QPS`, `UPSERT_QPS`, `DELETE_QPS`, `BULK_INSERT_QPS`, `HYBRID_SEARCH_QPS`, `SEARCH_LATENCY_AVG`, `SEARCH_LATENCY_P99`, `QUERY_LATENCY_AVG`, `QUERY_LATENCY_P99`, `INSERT_LATENCY_AVG`, `INSERT_LATENCY_P99`, `UPSERT_LATENCY_AVG`, `UPSERT_LATENCY_P99`, `DELETE_LATENCY_AVG`, `DELETE_LATENCY_P99`, `HYBRID_SEARCH_LATENCY_AVG`, `HYBRID_SEARCH_LATENCY_P99`, `SEARCH_VPS`, `INSERT_VPS`, `UPSERT_VPS`, `DELETE_VPS`, `BULK_INSERT_VPS`, `SEARCH_FAIL_RATE`, `QUERY_FAIL_RATE`, `INSERT_FAIL_RATE`, `UPSERT_FAIL_RATE`, `DELETE_FAIL_RATE`, `HYBRID_SEARCH_FAIL_RATE`, `BULK_INSERT_FAIL_RATE`, `ENTITIES`, `ENTITIES_LOADED`, `ENTITIES_INDEXED`.
 
@@ -79,7 +65,7 @@ zilliz collection metrics
 
     データポイントの間隔を示します。使用可能な値: `1m`, `5m`, `1h`, `1d`。デフォルトでは、`--period` に基づいて適切な値が設定されます。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 # Inline chart of insert + search QPS over the last hour

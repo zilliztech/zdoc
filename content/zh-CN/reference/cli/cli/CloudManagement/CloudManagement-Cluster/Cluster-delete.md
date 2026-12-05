@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会删除集群。此操作不可逆。 | Cloud"
-type: docx
-token: S4Omd93kpoyuqtx4E7scLCoXnyB
 sidebar_position: 2
-keywords: 
-  - knn
-  - 图像搜索
-  - LLMs
-  - 机器学习
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -36,7 +22,7 @@ import Admonition from '@theme/Admonition';
 
 删除集群也会清除其中存储的数据。请谨慎操作。在不带任何选项的情况下运行此命令，会触发一组交互式提示。
 
-## 语法\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz cluster delete

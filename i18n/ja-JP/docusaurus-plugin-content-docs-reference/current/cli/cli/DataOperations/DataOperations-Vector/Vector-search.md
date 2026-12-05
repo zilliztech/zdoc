@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は類似ベクトルを検索します。 | Cloud"
-type: docx
-token: QcWcdXbgxooJO4xuwADc9YqAn8c
 sidebar_position: 6
-keywords: 
-  - open source ベクトル db
-  - ベクトル データベース example
-  - rag ベクトル データベース
-  - what is ベクトル db
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - search
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,13 +34,10 @@ AUTOINDEX および適用可能な metric type の詳細については、[AUTOI
 zilliz vector search
 --collection <value>
 --data <value>
---anns-field <value>
+[--anns-field <value>]
 [--limit <value>]
 [--filter <value>]
 [--database <value>]
-[--partition <value>]
-[--offset <value>]
-[--search-params <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -64,13 +47,13 @@ zilliz vector search
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the コレクション name.
 
 - **--data** (*array*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     クエリベクトルを JSON 配列として示します。
 
@@ -135,20 +118,6 @@ zilliz vector search
 - **--query, -q** (*string*) -
 
     出力をフィルタリングするための JMESPath 式を示します。
-
-- **--partition, -p** (*array*) -
-
-    検索対象の partition 名のリストを示します。指定しない場合はすべての partition を検索します。
-
-- **--offset** (*integer*) -
-
-    一致結果を返す前にスキップする結果数を示します。`--limit` とともにページネーションに使用されます。
-
-    `limit` との積は **16,384** 未満である必要があります。
-
-- **--search-params** (*json*) -
-
-    検索パラメータの JSON 文字列を示します。例: `{"metricType":"COSINE","params":{"level": 5}}`)。
 
 ## Example\{#example}
 

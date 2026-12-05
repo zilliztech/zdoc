@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は新しい volume を作成します。 | Cloud"
-type: docx
-token: H86odvFbDomzPjxjOtCc75jDnGf
 sidebar_position: 1
-keywords: 
-  - Hierarchical Navigable Small Worlds
-  - Dense embedding
-  - Faiss ベクトル データベース
-  - Chroma ベクトル データベース
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -54,7 +40,7 @@ zilliz volume create
 
 - **--project-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     project ID を示します。
 
@@ -62,7 +48,7 @@ zilliz volume create
 
 - **--region** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     クラウドリージョンを示します。たとえば、`aws-us-west-2` です。
 
@@ -108,7 +94,7 @@ zilliz volume create
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     volume 名を示します。 
 

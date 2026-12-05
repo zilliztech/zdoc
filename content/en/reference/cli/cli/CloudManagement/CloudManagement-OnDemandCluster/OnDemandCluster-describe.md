@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets details of an on-demand cluster. | Cloud"
-type: docx
-token: L2WsdkbDVoD5sGxAkkkcK4UEnHb
 sidebar_position: 3
-keywords: 
-  - Video search
-  - AI Hallucination
-  - AI Agent
-  - semantic search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

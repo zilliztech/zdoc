@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation clears all stored credentials. | Cloud"
-type: docx
-token: KYQYdyaoToUGCjxVUVTc16fqn1e
 sidebar_position: 1
-keywords: 
-  - Faiss vector database
-  - Chroma vector database
-  - nlp search
-  - hallucinations llm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - clear
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

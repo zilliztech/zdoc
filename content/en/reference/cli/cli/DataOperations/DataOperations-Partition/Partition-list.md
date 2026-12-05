@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists partitions in a collection. | Cloud"
-type: docx
-token: QVxadXWKIo8YcHxZgD1c0F0VnXf
 sidebar_position: 5
-keywords: 
-  - what is semantic search
-  - Embedding model
-  - image similarity search
-  - Context Window
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

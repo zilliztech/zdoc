@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、統合の作成前または作成後に外部ストレージ統合設定を検証します。 | Cloud"
-type: docx
-token: UCq8dJomCoUqZixRiXsczdtqnfg
 sidebar_position: 6
-keywords: 
-  - コサイン距離
-  - ベクトルデータベースとは
-  - vectordb
-  - マルチモーダルベクトルデータベース検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - validate
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,11 +24,11 @@ import Admonition from '@theme/Admonition';
 zilliz storage-integration validate --bucket-name <string> [OPTIONS]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--bucket-name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     検証する外部 bucket またはコンテナ名を指定します。
 

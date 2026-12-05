@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation queries entities by scalar filter expression. | Cloud"
-type: docx
-token: VSRhdmsCvodJ7pxwGgqcuvZ3n7g
 sidebar_position: 5
-keywords: 
-  - Context Window
-  - Natural language search
-  - Similarity Search
-  - multimodal RAG
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - query
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,8 +30,6 @@ zilliz vector query
 --filter <value>
 [--limit <value>]
 [--database <value>]
-[--partition <value>]
-[--offset <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -100,16 +84,6 @@ zilliz vector query
 - **--query, -q** (*string*) -
 
     Indicates a JMESPath expression to filter output.
-
-- **--offset** (*integer*) -
-
-    Indicates the number of results to skip before returning matches. Used for pagination with `--limit`.
-
-    Its product with `limit` should be less than **16,384**.
-
-- **--partition, -p** (*array*) -
-
-    Indicates a list of partition names to query from. Queries all partitions if not specified.
 
 ## Example\{#example}
 

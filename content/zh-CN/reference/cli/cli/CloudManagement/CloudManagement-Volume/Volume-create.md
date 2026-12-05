@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作用于创建新 volume。 | Cloud"
-type: docx
-token: H86odvFbDomzPjxjOtCc75jDnGf
 sidebar_position: 1
-keywords: 
-  - 分层导航小世界
-  - 稠密嵌入
-  - Faiss 向量 Database
-  - Chroma 向量 Database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

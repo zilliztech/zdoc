@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation updates the user password. | Cloud"
-type: docx
-token: AB6Hd6NHUoNLXIxgXywc3hmtnjc
 sidebar_position: 7
-keywords: 
-  - nearest neighbor search
-  - Agentic RAG
-  - rag llm architecture
-  - private llms
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - update-password
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

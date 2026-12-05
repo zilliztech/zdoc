@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作获取 Collection 的详细信息。 | Cloud"
-type: docx
-token: A2rOdHew3oMHWNx6ngFc4nAbnyg
 sidebar_position: 3
-keywords: 
-  - 图像相似性搜索
-  - 上下文窗口
-  - 自然语言搜索
-  - 相似性搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

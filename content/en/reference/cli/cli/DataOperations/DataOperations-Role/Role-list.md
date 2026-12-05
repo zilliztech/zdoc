@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists all roles. | Cloud"
-type: docx
-token: BNH0dujcioUq4Px0EmncEqlOnVe
 sidebar_position: 5
-keywords: 
-  - what is vector db
-  - what are vector databases
-  - vector databases comparison
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -42,7 +28,6 @@ This command is available for Dedicated clusters only. You can run `zilliz conte
 
 ```bash
 zilliz role list
-[--database <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -71,10 +56,6 @@ zilliz role list
 - **--query, -q** (*string*) -
 
     Indicates a JMESPath expression to filter output.
-
-- **--database** (*string*) -
-
-    Indicates a database name. The value defaults to `default`.
 
 ## Example\{#example}
 

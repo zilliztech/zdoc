@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作检查 Partition 是否存在。 | Cloud"
-type: docx
-token: IQy0d491iojaTEx3teycfP3snCe
 sidebar_position: 4
-keywords: 
-  - Zilliz
-  - Milvus 向量 Database
-  - Milvus 数据库
-  - Milvus 向量数据库
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - has
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

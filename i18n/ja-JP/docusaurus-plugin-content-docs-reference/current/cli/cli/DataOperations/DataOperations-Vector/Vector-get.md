@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、主キー ID によってエンティティを取得します。 | Cloud"
-type: docx
-token: Nez2dlNZloLWEPxBHOWcad2anLf
 sidebar_position: 2
-keywords: 
-  - コンテキストウィンドウ
-  - 自然言語検索
-  - 類似性検索
-  - マルチモーダル RAG
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,17 +30,17 @@ zilliz vector get
 [--query <value>]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を示します。
 
 - **--id** (*array*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     主キー ID を JSON 配列で指定します。例: `'[1, 2, 3]'`。
 
@@ -88,7 +74,7 @@ zilliz vector get
 
     出力をフィルタリングするための JMESPath 式を示します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz vector get --collection my_col --id '[1, 2, 3]'

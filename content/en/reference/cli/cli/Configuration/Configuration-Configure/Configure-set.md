@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation sets a configuration value. | Cloud"
-type: docx
-token: Jp9VdKpVoooz9ix1vYMcAun4nwe
 sidebar_position: 4
-keywords: 
-  - Audio similarity search
-  - Elastic vector database
-  - Pinecone vs Milvus
-  - Chroma vs Milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - set
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,13 +24,13 @@ You can also run `zilliz configure` instead, and follow the interactive guidance
 
 </Admonition>
 
-## Usage\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz configure set <KEY> <VALUE>
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **KEY** (*string*) -
 

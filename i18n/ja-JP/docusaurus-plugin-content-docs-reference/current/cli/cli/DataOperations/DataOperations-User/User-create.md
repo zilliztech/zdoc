@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は新しいデータベースユーザーを作成します。 | Cloud"
-type: docx
-token: UJuOdGGu3okE0Sx1jARc45lMnGb
 sidebar_position: 1
-keywords: 
-  - 類似性検索
-  - マルチモーダルRAG
-  - llm hallucinations
-  - ハイブリッド検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -61,7 +47,7 @@ zilliz user create
 
 - **--user** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     ユーザー名を指定します。
 
@@ -69,7 +55,7 @@ zilliz user create
 
 - **--password** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     パスワードを指定します。 
 

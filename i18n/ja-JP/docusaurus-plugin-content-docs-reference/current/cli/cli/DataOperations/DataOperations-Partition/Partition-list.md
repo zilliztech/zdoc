@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists partitions in a コレクション. | Cloud"
-type: docx
-token: QVxadXWKIo8YcHxZgD1c0F0VnXf
 sidebar_position: 5
-keywords: 
-  - semantic search とは
-  - Embedding model
-  - 画像類似検索
-  - Context Window
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -43,11 +29,11 @@ zilliz partition list
 [--query <value>]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the コレクション name.
 
@@ -67,7 +53,7 @@ zilliz partition list
 
     出力をフィルタリングするための JMESPath 式を示します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz partition list --collection my_collection

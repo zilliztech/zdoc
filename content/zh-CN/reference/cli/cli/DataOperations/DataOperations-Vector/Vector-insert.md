@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "此操作将 Entity 插入到 Collection 中。| Cloud"
-type: docx
-token: IyKzdBU2zoXcNUxvmhvcJCISnJe
+description: "此操作将 Entity 插入到 Collection 中。 | Cloud"
 sidebar_position: 4
-keywords: 
-  - AI 幻觉
-  - AI Agent
-  - 语义搜索
-  - 异常检测
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - insert
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -41,9 +27,8 @@ import Admonition from '@theme/Admonition';
 ```bash
 zilliz vector insert
 --collection <value>
---data <value>
+[--data <value>]
 [--database <value>]
-[--partition <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -59,8 +44,6 @@ zilliz vector insert
     表示 Collection 名称。
 
 - **--data** (*array*) -
-
-    **[必需]**
 
     以 JSON 数组或 `file://path.json` 形式指定 Entity。除非提供了 `--body`，否则此项为必需。
 
@@ -138,10 +121,6 @@ zilliz vector insert
         ]
     }
     ```
-
-- **--partition, -p** (*string*) -
-
-    表示要插入数据的 Partition 名称。
 
 ## 示例\{#example}
 

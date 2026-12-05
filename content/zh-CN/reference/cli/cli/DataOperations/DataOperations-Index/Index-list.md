@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作列出一个 Collection 上的索引。 | Cloud"
-type: docx
-token: Kw0KdCb7yom9alxtZRTcV3m7nCb
 sidebar_position: 4
-keywords: 
-  - knn
-  - 图像搜索
-  - LLMs
-  - 机器学习
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作列出一个 Collection 上的索引。
 
-## 用法\{#usage}
+## 概要\{#synopsis}
 
 ```bash
 zilliz index list
@@ -43,7 +29,7 @@ zilliz index list
 [--query <value>]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--collection** (*string*) -
 

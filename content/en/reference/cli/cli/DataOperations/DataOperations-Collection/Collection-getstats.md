@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets collection statistics (row count, etc.). | Cloud"
-type: docx
-token: XTHTd7x3soBmeTx9ftwc369PnCe
 sidebar_position: 7
-keywords: 
-  - Vector index
-  - vector database open source
-  - open source vector db
-  - vector database example
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get-stats
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

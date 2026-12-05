@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会更新用户密码。 | Cloud"
-type: docx
-token: AB6Hd6NHUoNLXIxgXywc3hmtnjc
 sidebar_position: 7
-keywords: 
-  - 最近邻搜索
-  - Agentic RAG
-  - RAG LLM 架构
-  - 私有 LLM
-  - zilliz
-  - zilliz cloud
-  - 云
-  - update-password
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

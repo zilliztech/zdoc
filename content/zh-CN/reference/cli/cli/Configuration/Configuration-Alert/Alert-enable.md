@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "此操作用于启用告警规则。| Cloud"
-type: docx
-token: MLrJdT9TdojvcJxhauic8s9anBf
+description: "此操作用于启用告警规则。 | Cloud"
 sidebar_position: 4
-keywords: 
-  - 开源向量 Database
-  - 向量索引
-  - 开源向量 Database
-  - 开源向量数据库
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - 启用
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -36,7 +22,7 @@ import Admonition from '@theme/Admonition';
 
 只有已启用的告警规则才会生效。您可以根据需要运行此命令以启用指定的告警规则。
 
-## 语法\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz alert enable

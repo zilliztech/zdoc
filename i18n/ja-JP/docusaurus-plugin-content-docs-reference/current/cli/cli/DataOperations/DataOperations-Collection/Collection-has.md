@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はコレクションが存在するかどうかを確認します。 | Cloud"
-type: docx
-token: CidCduwW8oIywtxiHMQc8v2XnBe
 sidebar_position: 8
-keywords: 
-  - Zilliz データベース
-  - 非構造化データ
-  - ベクトル データベース
-  - IVF
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - has
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -43,7 +29,7 @@ zilliz collection has
 [--query <value>]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--name** (*string*) -
 

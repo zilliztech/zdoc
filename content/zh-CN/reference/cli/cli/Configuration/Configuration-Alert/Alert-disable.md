@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会禁用一条告警规则。 | Cloud"
-type: docx
-token: AVX3dxX68oYAc1x06uVc7bgcnx1
 sidebar_position: 3
-keywords: 
-  - 开源向量 Database
-  - 开源向量数据库
-  - 向量 Database 示例
-  - RAG 向量 Database
-  - Zilliz
-  - Zilliz Cloud
-  - cloud
-  - disable
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,6 +34,8 @@ zilliz alert disable
 ## 选项\{#options}
 
 - **--id** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 

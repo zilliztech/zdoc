@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は外部ストレージ統合を作成します。これを使用して AWS、Azure、または GCP のバケット認証情報を登録し、Zilliz Cloud が外部データソースにアクセスできるようにします。 | Cloud"
-type: docx
-token: YCXuddx10oBOujxOcLscTAg0nKc
 sidebar_position: 1
-keywords: 
-  - 類似性検索
-  - マルチモーダル RAG
-  - llm hallucinations
-  - ハイブリッド検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,17 +24,17 @@ import Admonition from '@theme/Admonition';
 zilliz storage-integration create --name <string> --bucket-name <string> [OPTIONS]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     ストレージ統合名を指定します。
 
 - **--bucket-name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     外部バケットまたはコンテナ名を指定します。
 

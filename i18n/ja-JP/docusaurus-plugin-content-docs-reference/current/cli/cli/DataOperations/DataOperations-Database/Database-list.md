@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はすべてのデータベースを一覧表示します。 | Cloud"
-type: docx
-token: KiwWdLJ8houEeRxGECEcc3glnoh
 sidebar_position: 4
-keywords: 
-  - セマンティック検索
-  - 異常検知
-  - sentence transformers
-  - レコメンダーシステム
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ This command applies to Dedicated クラスター.
 
 </Admonition>
 
-## 概要\{#synopsis}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz database list
@@ -47,7 +33,7 @@ zilliz database list
 [--query <value>]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--output, -o** (*string*) -
 
@@ -71,7 +57,7 @@ zilliz database list
 
     出力をフィルタリングするための JMESPath 式を指定します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz database list

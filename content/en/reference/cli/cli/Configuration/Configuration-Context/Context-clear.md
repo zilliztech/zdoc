@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation removes the active cluster context. Cluster ID, endpoint, database, and plan are all cleared. Use this before switching organizations or when troubleshooting stale context state. | Cloud"
-type: docx
-token: TjRGdbrZsol6MHxRLWLcy8Rinbi
 sidebar_position: 1
-keywords: 
-  - Retrieval Augmented Generation
-  - Large language model
-  - Vectorization
-  - k nearest neighbor algorithm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - clear
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はユーザーの詳細を取得します。 | Cloud"
-type: docx
-token: ES6CdyFsgoXMEtxpLRAcrnZ3n9f
 sidebar_position: 2
-keywords: 
-  - Faiss
-  - Video search
-  - AI Hallucination
-  - AI Agent
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,11 +34,11 @@ zilliz user describe
 [--query <value>]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--user** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     ユーザー名を示します。
 
@@ -78,7 +64,7 @@ zilliz user describe
 
     出力をフィルタリングするための JMESPath 式を示します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz user describe --user my_user

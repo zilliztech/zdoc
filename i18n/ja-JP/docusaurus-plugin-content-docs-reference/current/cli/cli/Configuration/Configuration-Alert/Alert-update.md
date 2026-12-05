@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は既存のアラートルールを更新します。 | Cloud"
-type: docx
-token: FxUedhePWogwX4xRxFucLvaqnGg
 sidebar_position: 6
-keywords: 
-  - ベクトル データベース
-  - IVF
-  - knn
-  - 画像検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - update
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

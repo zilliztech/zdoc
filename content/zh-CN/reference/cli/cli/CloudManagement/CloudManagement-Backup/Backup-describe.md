@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作获取备份的详细信息。 | Cloud"
-type: docx
-token: OQIRdZ8iOoZxd1xNPHtcWPTBnye
 sidebar_position: 3
-keywords: 
-  - 推荐系统
-  - 信息检索
-  - 降维
-  - hnsw 算法
-  - Zilliz
-  - Zilliz Cloud
-  - 云
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,7 +30,7 @@ import Admonition from '@theme/Admonition';
 
 </Admonition>
 
-## 概要\{#synposis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz backup describe
@@ -59,7 +45,7 @@ zilliz backup describe
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必需]**
 
     指示集群 ID，其格式类似于 `inxx-xxxxx`。
 
@@ -67,7 +53,7 @@ zilliz backup describe
 
 - **--backup-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必需]**
 
     指示备份 ID，其格式类似于 `backupx-xxxxx`。
 

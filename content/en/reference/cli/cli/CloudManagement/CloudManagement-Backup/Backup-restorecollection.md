@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation restores specific collections from a backup. | Cloud"
-type: docx
-token: XvDzdZsb3ojqgXxhEjfcZBxbnNb
 sidebar_position: 8
-keywords: 
-  - vector db comparison
-  - openai vector db
-  - natural language processing database
-  - cheap vector database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - restore-collection
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,7 +30,7 @@ This feature is available only to **Dedicated** clusters.
 
 </Admonition>
 
-## Synopisis\{#synopisis}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz backup restore-collection
@@ -57,7 +43,7 @@ zilliz backup restore-collection
 [--body <value>]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--cluster-id** (*string*) -
 

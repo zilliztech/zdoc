@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作通过主键 ID 获取 Entity。 | Cloud"
-type: docx
-token: Nez2dlNZloLWEPxBHOWcad2anLf
 sidebar_position: 2
-keywords: 
-  - 上下文窗口
-  - 自然语言搜索
-  - 相似性搜索
-  - 多模态 RAG
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作通过主键 ID 获取 Entity。
 
-## 概述\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz vector get

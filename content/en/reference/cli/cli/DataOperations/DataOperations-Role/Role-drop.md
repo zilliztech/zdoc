@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation drops a role. | Cloud"
-type: docx
-token: YzVadE24uorV0gx5Se3ceumqnDh
 sidebar_position: 3
-keywords: 
-  - image similarity search
-  - Context Window
-  - Natural language search
-  - Similarity Search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -46,7 +32,6 @@ zilliz role drop
 [--output <json | table | text | yaml | csv]
 [--no-header]
 [--query <value>]
-[--database <value>]
 [--yes]
 ```
 
@@ -83,10 +68,6 @@ zilliz role drop
 - **--yes, -y** (*boolean*) -
 
     Indicates whether to skip the confirmation prompt.
-
-- **--database** (*string*) -
-
-    Indicates a database name. The value defaults to `default`.
 
 ## Example\{#example}
 

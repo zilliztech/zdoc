@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会将别名重新分配给另一个 Collection。 | Cloud"
-type: docx
-token: PLvbdUqI6onWmWxFPYKcgcFpnwb
 sidebar_position: 1
-keywords: 
-  - 推荐系统
-  - 信息检索
-  - 降维
-  - hnsw 算法
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - alter
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ import Admonition from '@theme/Admonition';
 
 运行此命令时，如果未提供任何提示参数，则会触发一组交互式提示，帮助您完成设置。
 
-## 语法\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz alias alter
@@ -54,11 +40,15 @@ zilliz alias alter
 
 - **--collection** (*string*) -
 
+    **[必需]**
+
     **[必填]**
 
     指定新的目标 Collection。
 
 - **--alias** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 

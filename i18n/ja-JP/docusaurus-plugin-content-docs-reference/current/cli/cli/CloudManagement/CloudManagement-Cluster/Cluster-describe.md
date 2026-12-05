@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はクラスターの詳細を取得します。 | Cloud"
-type: docx
-token: OgJTdgaTIoMPGGx0EmachVPKnHc
 sidebar_position: 3
-keywords: 
-  - AI チャットボット
-  - コサイン距離
-  - ベクトルデータベースとは
-  - vectordb
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -74,7 +60,7 @@ zilliz cluster describe
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     クラスター ID を指定します。例: `in01-xxxxxxxxxxxx`。
 

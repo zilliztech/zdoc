@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
 description: "This operation creates a new project. | Cloud"
-type: docx
-token: GXhEdTZt9or6nix81GtcENu9n0f
 sidebar_position: 1
-keywords: 
-  - milvus
-  - Zilliz
-  - milvus vector database
-  - milvus db
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -64,7 +50,7 @@ zilliz project create
 
     Specifies the region IDs to bind (repeatable, e.g. `--region aws-us-east-1 --region gcp-us-west1`).
 
-- **--api-key** (string) -
+- **--api-key** (*string*) -
 
     Specifies an API key for this command. This value overrides the environment or configured API key.
 

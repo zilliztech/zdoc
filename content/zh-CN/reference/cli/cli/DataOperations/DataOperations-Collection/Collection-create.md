@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
-description: "此操作会在当前 Zilliz Cloud 集群上下文中创建一个 Collection。| Cloud"
-type: docx
-token: Oq1Pd3N3popZ2ExT184cksHfnxh
+description: "此操作会在当前 Zilliz Cloud 集群上下文中创建一个 Collection。 | Cloud"
 sidebar_position: 2
-keywords: 
-  - 知识库
-  - 自然语言处理
-  - AI 聊天机器人
-  - 余弦距离
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -55,6 +41,8 @@ zilliz collection create
 ## 选项\{#options}
 
 - **--name** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 

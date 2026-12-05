@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はプロジェクトの詳細を取得します。 | Cloud"
-type: docx
-token: OBDNd4bW2oCJqhxEPDSccggSnif
 sidebar_position: 2
-keywords: 
-  - Chroma ベクトル データベース
-  - nlp search
-  - hallucinations llm
-  - Multimodal search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -42,11 +28,11 @@ zilliz project describe
 [--no-header]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--project-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `proj-xxxxx` のようなプロジェクト ID を指定します。
 
@@ -72,7 +58,7 @@ zilliz project describe
 
     出力をフィルタリングするための JMESPath 式を指定します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz project describe --project-id proj-xxxxxxxxxxxx

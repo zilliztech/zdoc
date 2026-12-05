@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は volume を削除します。 | Cloud"
-type: docx
-token: CgVKdrm2YoAiM8xBvFacmxpWnrb
 sidebar_position: 2
-keywords: 
-  - 画像類似検索
-  - コンテキストウィンドウ
-  - 自然言語検索
-  - 類似検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -42,11 +28,11 @@ zilliz volume delete
 [--no-header]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     削除する volume の名前を指定します。
 
@@ -72,7 +58,7 @@ zilliz volume delete
 
     出力をフィルタリングするための JMESPath 式を指定します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz volume delete --name my-volume

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists invoices or gets details of a specific invoice. | Cloud"
-type: docx
-token: Pw8Xd2yoGolKYZxsg1ZcJ0Odnmb
 sidebar_position: 3
-keywords: 
-  - private llms
-  - nn search
-  - llm eval
-  - Sparse vs Dense
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - invoices
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

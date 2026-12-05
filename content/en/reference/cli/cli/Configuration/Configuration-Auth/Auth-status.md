@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation shows the current authentication status. | Cloud"
-type: docx
-token: CGY6dYpcfoZr3cxbXT5cis6UnZf
 sidebar_position: 3
-keywords: 
-  - cheap vector database
-  - Managed vector database
-  - Pinecone vector database
-  - Audio search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - status
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

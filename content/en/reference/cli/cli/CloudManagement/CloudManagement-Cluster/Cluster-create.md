@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation creates a new cluster. | Cloud"
-type: docx
-token: GZ2jdLkKAojfofxm9BTcvwVCn4b
 sidebar_position: 1
-keywords: 
-  - Vector embeddings
-  - Vector store
-  - open source vector database
-  - Vector index
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -68,11 +54,16 @@ Tiered-storage clusters are unavailable in BYOC projects.
 zilliz cluster create
 --name <value>
 --type <serverless | free | dedicated>
-[--project-id <value>]
-[--region <value>]
+--project-id <value>
+--region <value>
 [--cu-type <Performance-optimized | Capacity-optimized | Tiered-storage>]
 [--cu-size <value>]
 [--plan <Free | Serverless | Standard | Enterprise>]
+[--replica <value>]
+[--autoscaling-cu-min <value>]
+[--autoscaling-cu-max <value>]
+[--version <value>]
+[--channel <value>]
 [--output <value>]
 ```
 
@@ -102,9 +93,13 @@ zilliz cluster create
 
 - **--project-id** (*string*) -
 
+    **[REQUIRED]**
+
     Indicates the project to create the cluster in.
 
 - **--region** (*string*) -
+
+    **[REQUIRED]**
 
     Indicates a cloud region.
 
@@ -189,6 +184,26 @@ zilliz cluster create
     - `Standard`,
 
     - `Enterprise`.
+
+- **--replica** (*integer*) -
+
+    Indicates the number of replicas (dedicated clusters only).
+
+- **--autoscaling-cu-min** (*integer*) -
+
+    Indicates the minimum Dynamic Query CU (dedicated clusters only; mutually exclusive with `--cu-size`).
+
+- **--autoscaling-cu-max** (*integer*) -
+
+    Indicates the maximum Dynamic Query CU (dedicated clusters only; mutually exclusive with `--cu-size`).
+
+- **--version** (*string*) -
+
+    Indicates the Milvus version family from `zilliz cluster versions` (dedicated clusters only; use it with `--channel`).
+
+- **--channel** (*string*) -
+
+    Indicates the version channel: `GA` or `PUBLIC_PREVIEW` (dedicated clusters only; use it with `--version`).
 
 - **--output, -o** (*string*) -
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会删除一个备份。 | Cloud"
-type: docx
-token: F01Gdx5b8onjxOxbhficUecWndf
 sidebar_position: 2
-keywords: 
-  - 推荐系统
-  - 信息检索
-  - 降维
-  - hnsw 算法
-  - zilliz
-  - zilliz cloud
-  - 云
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

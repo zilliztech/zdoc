@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "この操作は請求書を PDF としてダウンロードします。まず `zilliz billing invoices` を使用して利用可能な請求書 ID を一覧表示してください。`--output-file` も `--dir` も指定されていない場合、PDF は `./.pdf` として保存されます。 | Cloud"
-type: docx
-token: RnGZdWUpmojfvHxReFicTHYEnwd
+description: "この操作は請求書を PDF としてダウンロードします。まず `zilliz billing invoices` を使用して利用可能な請求書 ID を一覧表示してください。`--output-file` も `--dir` も指定されていない場合、PDF は `./<invoiceId>.pdf` として保存されます。 | Cloud"
 sidebar_position: 2
-keywords: 
-  - 画像類似検索
-  - コンテキストウィンドウ
-  - 自然言語検索
-  - 類似検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - download-invoice
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,7 +30,7 @@ zilliz billing download-invoice
 
 - **--invoice-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     ダウンロードする請求書 ID を指定します。ID の一覧表示には `zilliz billing invoices` を使用します。
 

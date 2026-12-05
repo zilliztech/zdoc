@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets partition statistics. | Cloud"
-type: docx
-token: VEEzdJ5tyoaFVbxG6JvcDpULnMg
 sidebar_position: 3
-keywords: 
-  - natural language processing
-  - AI chatbots
-  - cosine distance
-  - what is a vector database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get-stats
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、storage integration の認可マテリアルを生成します。外部ストレージアクセスを最終的に確定する前に必要な、クラウド側の認証情報マテリアルを取得するために使用します。 | Cloud"
-type: docx
-token: Wa4Bd7HvNont3WxgFNxcteFqn6g
 sidebar_position: 4
-keywords: 
-  - 非構造化データとは
-  - ベクトル埋め込み
-  - ベクトルストア
-  - オープンソースのベクトルデータベース
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - generate-auth-materials
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,11 +24,11 @@ import Admonition from '@theme/Admonition';
 zilliz storage-integration generate-auth-materials --bucket-name <string> [OPTIONS]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--bucket-name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     外部バケットまたはコンテナ名を指定します。
 

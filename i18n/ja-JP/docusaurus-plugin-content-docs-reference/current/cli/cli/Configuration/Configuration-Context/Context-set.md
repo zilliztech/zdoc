@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
 description: "This operation selects the default クラスター endpoint and データベース that later data-plane commands use. Set a context before running コレクション, ベクトル, インデックス, partition, user, role, or alias commands. | Cloud"
-type: docx
-token: WF1JdhGAgodzpExXO1hcPjADn8b
 sidebar_position: 3
-keywords: 
-  - 音声検索
-  - セマンティック検索とは
-  - Embedding model
-  - 画像類似検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - set
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

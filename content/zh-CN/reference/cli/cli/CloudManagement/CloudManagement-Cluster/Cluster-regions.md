@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会列出云服务提供商的所有可用区域。 | Cloud"
-type: docx
-token: YHtudYo81oBKruxujL5cw0yZnxd
 sidebar_position: 8
-keywords: 
-  - DiskANN
-  - 稀疏向量
-  - 向量维度
-  - ANN 搜索
-  - zilliz
-  - zilliz cloud
-  - 云
-  - regions
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -42,7 +28,7 @@ zilliz cluster regions
 [--no-header]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--cloud-id** (*string*) -
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会删除索引。 | Cloud"
-type: docx
-token: EJO8dhKSYoWk3AxksTrcGCzdnxf
 sidebar_position: 3
-keywords: 
-  - 什么是向量数据库
-  - 什么是向量 Database
-  - 向量 Database 对比
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作会删除索引。
 
-## 概述\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz index drop

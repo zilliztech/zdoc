@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation drops a コレクション. This action is irreversible. | Cloud"
-type: docx
-token: IM2CdOqn5oKCTUxFVImcbDCRnFc
 sidebar_position: 4
-keywords: 
-  - ベクトルデータベースの例
-  - rag ベクトルデータベース
-  - ベクトル db とは
-  - ベクトルデータベースとは
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,7 +34,7 @@ zilliz collection drop
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the コレクション name to drop.
 

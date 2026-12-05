@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はコレクションの詳細を取得します。 | Cloud"
-type: docx
-token: A2rOdHew3oMHWNx6ngFc4nAbnyg
 sidebar_position: 3
-keywords: 
-  - 画像類似検索
-  - コンテキストウィンドウ
-  - 自然言語検索
-  - 類似検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -47,7 +33,7 @@ zilliz collection describe
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を示します。
 

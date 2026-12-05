@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation binds additional regions to an existing project. | Cloud"
-type: docx
-token: JP80dUdphoM5N9xsTFTccZeRnhp
 sidebar_position: 5
-keywords: 
-  - AI chatbots
-  - cosine distance
-  - what is a vector database
-  - vectordb
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - add-regions
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,6 +34,8 @@ zilliz project add-regions
 ## Options\{#options}
 
 - **--project-id** (*string*) -
+
+    **[REQUIRED]**
 
     Specifies the project ID to bind additional regions to.
 

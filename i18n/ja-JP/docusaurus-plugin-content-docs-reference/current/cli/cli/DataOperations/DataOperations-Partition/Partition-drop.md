@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は partition を削除します。 | Cloud"
-type: docx
-token: DT7Jduvj2osqF0xVhwMcU2t7nmd
 sidebar_position: 2
-keywords: 
-  - milvus db
-  - milvus ベクトル db
-  - Zilliz Cloud
-  - Milvus とは
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -49,13 +35,13 @@ zilliz partition drop
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the コレクション name.
 
 - **--partition** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     削除する partition 名を示します。
 

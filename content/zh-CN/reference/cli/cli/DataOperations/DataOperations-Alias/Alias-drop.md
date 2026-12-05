@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会删除一个别名。 | Cloud"
-type: docx
-token: CucPdYRmsofWt8xkVj3cK7Vynjg
 sidebar_position: 4
-keywords: 
-  - Faiss 向量 Database
-  - Chroma 向量 Database
-  - NLP 搜索
-  - 幻觉 LLM
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

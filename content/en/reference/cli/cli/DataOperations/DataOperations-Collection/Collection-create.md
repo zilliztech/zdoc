@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
 description: "This operation creates a collection in the current Zilliz Cloud cluster context. | Cloud"
-type: docx
-token: Oq1Pd3N3popZ2ExT184cksHfnxh
 sidebar_position: 2
-keywords: 
-  - Knowledge base
-  - natural language processing
-  - AI chatbots
-  - cosine distance
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

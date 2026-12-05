@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists all volumes in a project. | Cloud"
-type: docx
-token: OShTd6lMhoaxK2xDlExcmzXTnLd
 sidebar_position: 3
-keywords: 
-  - Annoy vector search
-  - milvus
-  - Zilliz
-  - milvus vector database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

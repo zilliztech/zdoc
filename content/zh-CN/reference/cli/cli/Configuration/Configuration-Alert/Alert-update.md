@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会更新现有告警规则。 | Cloud"
-type: docx
-token: FxUedhePWogwX4xRxFucLvaqnGg
 sidebar_position: 6
-keywords: 
-  - 向量 Database
-  - IVF
-  - knn
-  - 图像搜索
-  - Zilliz
-  - Zilliz Cloud
-  - 云
-  - update
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -56,7 +42,7 @@ zilliz alert update
 
 - **--id** (*string*) -
 
-    **[REQUIRED]**
+    **[必需]**
 
     指示要启用的告警规则的 ID，例如 `alert-xxxxx`。要获取现有告警规则的完整列表，请运行 `zilliz alert list`。
 

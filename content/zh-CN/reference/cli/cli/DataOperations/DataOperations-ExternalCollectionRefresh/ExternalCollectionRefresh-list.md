@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作列出外部 Collection 刷新作业（可按 Collection 进行筛选）。 | Cloud"
-type: docx
-token: YRQbd0bSOoMIDixpInlcg05jn4g
 sidebar_position: 2
-keywords: 
-  - knn
-  - 图像搜索
-  - LLMs
-  - 机器学习
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作列出外部 Collection 刷新作业（可按 Collection 进行筛选）。
 
-## 描述\{#description}
+## 说明\{#description}
 
 列出当前集群上下文中的外部 Collection 刷新作业。使用 `--name` 和 `--database` 缩小结果范围。
 

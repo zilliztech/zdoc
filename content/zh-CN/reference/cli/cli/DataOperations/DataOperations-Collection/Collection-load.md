@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会将 Collection 加载到内存中以供搜索。 | Cloud"
-type: docx
-token: SOaOdH3o6o7dsyx1VjPc4LPynqc
 sidebar_position: 10
-keywords: 
-  - 推荐系统
-  - 信息检索
-  - 降维
-  - hnsw 算法
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - load
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

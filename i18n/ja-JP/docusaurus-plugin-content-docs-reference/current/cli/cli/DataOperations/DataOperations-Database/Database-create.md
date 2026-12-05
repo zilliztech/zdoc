@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は新しいデータベースを作成します。（Dedicated のみ） | Cloud"
-type: docx
-token: DaK3dvUJpoKOLTxy1iRc4YZAnjf
 sidebar_position: 1
-keywords: 
-  - コンテキストウィンドウ
-  - 自然言語検索
-  - 類似性検索
-  - マルチモーダル RAG
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

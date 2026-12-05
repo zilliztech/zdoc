@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作将附加区域绑定到现有项目。 | Cloud"
-type: docx
-token: JP80dUdphoM5N9xsTFTccZeRnhp
 sidebar_position: 5
-keywords: 
-  - AI 聊天机器人
-  - 余弦距离
-  - 什么是向量 Database
-  - vectordb
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - add-regions
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -36,7 +22,7 @@ import Admonition from '@theme/Admonition';
 
 将附加区域绑定到现有的 Zilliz Cloud 项目。重复 `--region` 可在一条命令中添加多个区域。
 
-## 摘要\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz project add-regions
@@ -48,6 +34,8 @@ zilliz project add-regions
 ## 选项\{#options}
 
 - **--project-id** (*string*) -
+
+    **[必需]**
 
     指定要绑定附加区域的项目 ID。
 

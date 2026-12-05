@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation grants a privilege to a role. | Cloud"
-type: docx
-token: U83ddOym4o7WgAx1ekac4nFHnzf
 sidebar_position: 4
-keywords: 
-  - Vectorization
-  - k nearest neighbor algorithm
-  - ANNS
-  - Vector search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - grant-privilege
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -51,10 +37,9 @@ This command is available for Dedicated clusters only. You can run `zilliz conte
 ```bash
 zilliz role grant-privilege
 --role <value>
---object-type <Global | Collection | Database>
---object-name <value>
 --privilege <value>
 [--database <value>]
+--collection <value>
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -68,24 +53,6 @@ zilliz role grant-privilege
 
     Indicates the role name.
 
-- **--object-type** (*string*) -
-
-    **[REQUIRED]**
-
-    Indicates the object type. Possible values:
-
-    - `Global`,
-
-    - `Collection`,
-
-    - `Database`.
-
-- **--object-name** (*string*) -
-
-    **[REQUIRED]**
-
-    Indicates the object name. You can use a `'*'` to include all objects of the specified type.
-
 - **--privilege** (*string*) -
 
     **[REQUIRED]**
@@ -95,6 +62,12 @@ zilliz role grant-privilege
 - **--database** (*string*) -
 
     Indicates the database name.
+
+- **--collection** (*string*) -
+
+    **[REQUIRED]**
+
+    Indicates the collection name, or `*` for all collections. This option is required.
 
 - **--output, -o** (*string*) -
 
@@ -122,8 +95,8 @@ zilliz role grant-privilege
 
 ```bash
 # Grant search on a specific collection
-zilliz role grant-privilege --role my_role --object-type Collection --object-name my_col --privilege Search
+zilliz role grant-privilege --role my_role --collection my_col --privilege Search
 
 # Grant all privileges on all collections
-zilliz role grant-privilege --role my_role --object-type Collection --object-name '*' --privilege '*'
+zilliz role grant-privilege --role my_role --collection '*' --privilege '*'
 ```

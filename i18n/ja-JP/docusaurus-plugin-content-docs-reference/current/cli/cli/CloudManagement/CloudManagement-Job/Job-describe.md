@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、非同期ジョブ（backup、restore、migration、import など）のステータスを取得します。 | Cloud"
-type: docx
-token: HrwTdhnBeoZwoBxokBJcQZWznKh
 sidebar_position: 1
-keywords: 
-  - Dense embedding
-  - Faiss ベクトル データベース
-  - Chroma ベクトル データベース
-  - nlp search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -47,7 +33,7 @@ zilliz job describe
 
 - **--job-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Job ID を指定します。たとえば、`job-xxxxxxxxxxxxxxxxxxxx` です。
 

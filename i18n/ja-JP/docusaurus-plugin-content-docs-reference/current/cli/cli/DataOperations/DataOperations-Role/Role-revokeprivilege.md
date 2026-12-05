@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、ロールから権限を取り消します。 | Cloud"
-type: docx
-token: YXtHdG865oGg7IxwoZRcIJkQn8e
 sidebar_position: 6
-keywords: 
-  - sentence transformers
-  - Recommender systems
-  - information retrieval
-  - dimension reduction
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - revoke-privilege
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -43,50 +29,37 @@ import Admonition from '@theme/Admonition';
 ```bash
 zilliz role revoke-privilege
 --role <value>
---object-type <Global | Collection | Database>
---object-name <value>
 --privilege <value>
 [--database <value>]
+--collection <value>
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--role** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     ロール名を示します。
 
-- **--object-type** (*string*) -
-
-    **[REQUIRED]**
-
-    オブジェクトタイプを示します。指定可能な値:
-
-    - `Global`,
-
-    - `Collection`,
-
-    - `Database`.
-
-- **--object-name** (*string*) -
-
-    **[REQUIRED]**
-
-    オブジェクト名（またはすべてを表す *）を示します。
-
 - **--privilege** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     権限名を示します。
 
 - **--database** (*string*) -
 
     データベース名を示します。
+
+- **--collection** (*string*) -
+
+    **[必須]**
+
+    コレクション名、またはすべてのコレクションを表す `*` を指定します。このオプションは必須です。
 
 - **--output, -o** (*string*) -
 
@@ -110,8 +83,8 @@ zilliz role revoke-privilege
 
     出力をフィルタリングするための JMESPath 式を示します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
-zilliz role revoke-privilege --role my_role --object-type Collection --object-name my_col --privilege Search
+zilliz role revoke-privilege --role my_role --collection my_col --privilege Search
 ```

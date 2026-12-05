@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はパーティションの統計情報を取得します。 | Cloud"
-type: docx
-token: VEEzdJ5tyoaFVbxG6JvcDpULnMg
 sidebar_position: 3
-keywords: 
-  - 自然言語処理
-  - AIチャットボット
-  - コサイン距離
-  - what is a ベクトル データベース
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get-stats
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -52,13 +38,13 @@ zilliz partition get-stats
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を示します。
 
 - **--partition** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     パーティション名を示します。
 

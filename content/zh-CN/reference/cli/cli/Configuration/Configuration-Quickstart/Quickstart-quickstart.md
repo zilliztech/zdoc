@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会引导首次使用的用户完成登录、组织选择、集群上下文设置，以及一个简短的常用操作菜单（列出集群、设置上下文、列出 Collection、查看计费）。当 stdout 不是 TTY，或设置了 `--non-interactive` 时，仅会打印速查表。 | Cloud"
-type: docx
-token: Aio6dbDToo45XdxkSX1cp9tKnkl
 sidebar_position: 1
-keywords: 
-  - 私有 llms
-  - nn 搜索
-  - llm 评测
-  - 稀疏与稠密
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - quickstart
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作会引导首次使用的用户完成登录、组织选择、集群上下文设置，以及一个简短的常用操作菜单（列出集群、设置上下文、列出 Collection、查看计费）。当 stdout 不是 TTY，或设置了 `--non-interactive` 时，仅会打印速查表。
 
-## 概述\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz quickstart

@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation deletes a storage integration by ID. Use it when an external bucket credential should no longer be available to Zilliz Cloud. | Cloud"
-type: docx
-token: Is4sdUuC2odTHKxq9NKcl8dynfh
 sidebar_position: 2
-keywords: 
-  - information retrieval
-  - dimension reduction
-  - hnsw algorithm
-  - vector similarity search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ This operation deletes a storage integration by ID. Use it when an external buck
 zilliz storage-integration delete --integration-id <string>
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--integration-id** (*string*) -
 

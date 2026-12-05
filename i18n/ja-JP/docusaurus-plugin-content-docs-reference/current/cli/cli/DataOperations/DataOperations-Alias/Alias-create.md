@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation creates an alias pointing to a コレクション. | Cloud"
-type: docx
-token: WxTjdBaBqoNhRex5kR0cfekqnOc
 sidebar_position: 2
-keywords: 
-  - DiskANN
-  - Sparse ベクトル
-  - ベクトル Dimension
-  - ANN Search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -54,13 +40,13 @@ zilliz alias create
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the target コレクション name.
 
 - **--alias** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     alias 名を示します。
 

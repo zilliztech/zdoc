@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation deletes a volume. | Cloud"
-type: docx
-token: CgVKdrm2YoAiM8xBvFacmxpWnrb
 sidebar_position: 2
-keywords: 
-  - image similarity search
-  - Context Window
-  - Natural language search
-  - Similarity Search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation inserts entities into a コレクション. | Cloud"
-type: docx
-token: IyKzdBU2zoXcNUxvmhvcJCISnJe
 sidebar_position: 4
-keywords: 
-  - AI Hallucination
-  - AI Agent
-  - semantic search
-  - Anomaly Detection
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - insert
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -41,9 +27,8 @@ When inserting or upserting data, ensure the data structure matches the スキ�
 ```bash
 zilliz vector insert
 --collection <value>
---data <value>
+[--data <value>]
 [--database <value>]
-[--partition <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -54,13 +39,11 @@ zilliz vector insert
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the コレクション name.
 
 - **--data** (*array*) -
-
-    **[REQUIRED]**
 
     JSON 配列または `file://path.json` としてエンティティを示します。`--body` が指定されていない限り必須です。
 
@@ -138,10 +121,6 @@ zilliz vector insert
         ]
     }
     ```
-
-- **--partition, -p** (*string*) -
-
-    データを挿入する partition の名前を示します。
 
 ## Example\{#example}
 

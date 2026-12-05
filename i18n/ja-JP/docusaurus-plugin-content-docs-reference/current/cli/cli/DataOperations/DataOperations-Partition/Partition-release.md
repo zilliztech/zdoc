@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はパーティションをメモリから解放します。 | Cloud"
-type: docx
-token: XpaudNsR2o3MRoxTbAMcj4tEn1w
 sidebar_position: 7
-keywords: 
-  - マルチモーダル検索
-  - ベクトル検索アルゴリズム
-  - 質問応答システム
-  - llm-as-a-judge
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - release
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -42,13 +28,13 @@ zilliz partition release [OPTIONS]
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を示します。
 
 - **--names** (*array*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     パーティション名を JSON 配列として示します。
 

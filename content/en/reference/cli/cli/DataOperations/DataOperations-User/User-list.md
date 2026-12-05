@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists all database users. | Cloud"
-type: docx
-token: RhYcd912ioVJNOxjy9kc3rnbnzK
 sidebar_position: 5
-keywords: 
-  - what is milvus
-  - milvus database
-  - milvus lite
-  - milvus benchmark
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

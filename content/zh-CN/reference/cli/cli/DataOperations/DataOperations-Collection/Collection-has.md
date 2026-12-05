@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作用于检查 Collection 是否存在。 | Cloud"
-type: docx
-token: CidCduwW8oIywtxiHMQc8v2XnBe
 sidebar_position: 8
-keywords: 
-  - Zilliz Database
-  - 非结构化数据
-  - 向量 Database
-  - IVF
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - has
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -43,7 +29,7 @@ zilliz collection has
 [--query <value>]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--name** (*string*) -
 

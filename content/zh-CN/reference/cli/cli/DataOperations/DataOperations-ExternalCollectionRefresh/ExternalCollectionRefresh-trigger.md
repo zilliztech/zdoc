@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会为外部 Collection 触发一个刷新作业。返回作业 ID。 | Cloud"
-type: docx
-token: ApSLdblNKo7ru0xGTqbconxBnSh
 sidebar_position: 3
-keywords: 
-  - OpenAI 向量数据库
-  - 自然语言处理 Database
-  - 低成本向量 Database
-  - 托管式向量 Database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - trigger
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作会为外部 Collection 触发一个刷新作业。返回作业 ID。
 
-## 描述\{#description}
+## 说明\{#description}
 
 在当前集群上下文中为外部 Collection 启动一个刷新作业。使用返回的 `jobId`，通过 `zilliz external-collection refresh describe` 检查该作业。
 
@@ -49,6 +35,8 @@ zilliz external-collection refresh trigger
 ## 选项\{#options}
 
 - **--name** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 
