@@ -288,12 +288,14 @@ classes:
       - milvus/types/Http.ts
       - milvus/bulkwriter/BulkWriter.ts
     negative_contexts:
-      # A module import (`import x from 'y'`) is not an import job; the key already needs the
-      # `job` token, and this guard documents the intent for the alias-free prose path.
-      - pattern: '^\s*(?:import|export)\b'
+      # A module import (`import x from 'y'`) is not an import job. The pattern requires the
+      # `from` clause on purpose: a bare `^import|^export` also matches `export interface`,
+      # which is every declaration in a cloud module and would penalize each one by -4.
+      - pattern: '^\s*(?:import|export)\b[^\n]*\bfrom\b'
         negative_samples:
           - "import { HttpBaseClient } from '../HttpClient';"
-        note: an ES module import statement, not a Cloud import job
+          - "export * from './types/Volume';"
+        note: an ES module import/export statement, not a Cloud import job
     notes: >-
       Source SDK: node. Trigger sample: `milvus/http/Import.ts:20` `listImportJobs`,
       `createImportJobs`, `getImportJobProgress` over `/vectordb/jobs/import`, with the wire

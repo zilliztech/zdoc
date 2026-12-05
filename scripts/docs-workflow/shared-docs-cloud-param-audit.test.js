@@ -22,6 +22,10 @@ const os = require('node:os')
 const path = require('node:path')
 
 const { runAudit, parseArguments, renderReport } = require('./shared-docs-cloud-param-audit')
+const path_ = require('node:path')
+const { loadTypeScript } = require(path_.join(__dirname, '..', '..', 'scripts', 'lib', 'load-typescript'))
+const { codeOnlyLines, isCodeShapedIdentifier } =
+    loadTypeScript(path_.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'code-tokens.ts'))
 
 const SCRIPT = path.join(__dirname, 'shared-docs-cloud-param-audit.js')
 const LEXICON = path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-param-lexicon.yaml')
@@ -77,11 +81,13 @@ async function writeFixture(root, {
     volumeSymbols = ['semantic:volume'],
     boundPages = ['Volume/VolumeManager.md'],
     extraCloudPages = [],
+    plainSources = {},
+    watcherPaths = ['milvus/bulkwriter/VolumeManager.ts'],
 } = {}) {
     const sourceRepo = path.join(root, 'sdk')
     await mkdir(sourceRepo, { recursive: true })
     git(sourceRepo, ['init', '--quiet', '--initial-branch=main', '--object-format=sha1', '--template='])
-    for (const [file, text] of Object.entries(SOURCE_FILES)) await write(sourceRepo, file, text)
+    for (const [file, text] of Object.entries({ ...SOURCE_FILES, ...plainSources })) await write(sourceRepo, file, text)
     git(sourceRepo, ['add', '.'])
     git(sourceRepo, ['commit', '--quiet', '--allow-empty', '-m', 'pin'])
     const pin = git(sourceRepo, ['rev-parse', 'HEAD'])
@@ -121,7 +127,7 @@ async function writeFixture(root, {
     if (sessionRegistered) {
         await write(groupDir, 'content/session.md', '# session()\n\nCreates a session pinned to a target cluster;\nit injects `cluster_id` into requests.\n')
     }
-    const watchers = ['  - name: volume-manager', '    source: sdk', '    paths:', '      - milvus/bulkwriter/VolumeManager.ts']
+    const watchers = ['  - name: volume-manager', '    source: sdk', '    paths:', ...watcherPaths.map(pagePath => `      - ${pagePath}`)]
     // An empty `symbols:` list is invalid on purpose: "no anchor" is the absence of the field.
     if (volumeSymbols.length > 0) watchers.push('    symbols:', ...volumeSymbols.map(symbol => `      - ${symbol}`))
     watchers.push('    discovery: true', '    cloud_pages:', ...boundPages.map(page => `      - ${page}`))
@@ -223,6 +229,80 @@ test('reports an anchor that does not exist at the pin as a dead anchor', async 
         // than a word-exact hit; both are legitimate, only `missing` is not.
         assert.notEqual(alive.via, 'missing')
     } finally { await cleanup() }
+})
+
+test('T1 scans code, not comment prose, and requires an identifier shape', async () => {
+    const { root, cleanup } = await temp('cloud-audit-t1-')
+    try {
+        // `milvus/types/Http.ts` carries the real shape of the bug: a trailing comment that
+        // reads like English next to a field, and object-literal keys like `Accept`.
+        const fixture = await writeFixture(root, {
+            plainSources: {
+                'milvus/types/Http.ts': [
+                    'export interface ImportParams {',
+                    '  nlist?: number; // The number of cluster units. This applies to IVF-related index types.',
+                    '  headers: { Accept: string; Authorization: string };',
+                    '  regionId?: string;',
+                    '  storageAlias?: string;',
+                    '}',
+                    '',
+                ].join('\n'),
+            },
+        })
+        const { proposals } = await audit(fixture)
+        const identifiers = proposals.proposals.map(proposal => proposal.identifier)
+        for (const prose of ['The', 'This', 'applies', 'IVF', 'Accept', 'Authorization', 'number']) {
+            assert.equal(identifiers.includes(prose), false, `${prose} must not be proposed`)
+        }
+        // The real field on a comment-free line still qualifies.
+        assert.ok(identifiers.includes('storageAlias'), identifiers.join(', '))
+    } finally { await cleanup() }
+})
+
+test('splits proposals into page-binding and whole-scope findings', async () => {
+    const { root, cleanup } = await temp('cloud-audit-binding-')
+    try {
+        const fixture = await writeFixture(root, {
+            // The page binding covers the bulk-writer module family but not milvus/grpc/**.
+            watcherPaths: ['milvus/bulkwriter/**'],
+            plainSources: {
+                'milvus/bulkwriter/Extra.ts': 'export interface Extra { volumeName?: string; storageAlias?: string }\n',
+                // In the source scope only: no watcher path selects milvus/grpc/**.
+                'milvus/grpc/Data.ts': 'export interface Routing { lastPKId?: string }\n',
+            },
+        })
+        const { proposals } = await audit(fixture)
+        const byName = new Map(proposals.proposals.map(proposal => [proposal.identifier, proposal]))
+        assert.equal(byName.get('storageAlias')?.binding, 'in')
+        assert.equal(byName.get('lastPKId')?.binding, 'out')
+        assert.equal(proposals.scan.in_binding, proposals.proposals.filter(proposal => proposal.binding === 'in').length)
+        assert.equal(proposals.scan.out_of_binding, proposals.proposals.filter(proposal => proposal.binding === 'out').length)
+    } finally { await cleanup() }
+})
+
+test('classifies code shape and strips comments and strings', () => {
+    for (const shaped of ['clientId', 'lastPKId', 'command_id', 'CLUSTER_ID', 's3Bucket', 'allowInsertAutoId']) {
+        assert.equal(isCodeShapedIdentifier(shaped), true, shaped)
+    }
+    for (const prose of ['The', 'This', 'applies', 'number', 'IVF', 'Accept', 'Authorization', 'cluster']) {
+        assert.equal(isCodeShapedIdentifier(prose), false, prose)
+    }
+    const lines = codeOnlyLines([
+        'const a = 1; // The number of cluster units',
+        'const b = "This applies to IVF";',
+        '/* The maximum',
+        '   number of cluster units */',
+        'const storageAlias = 2;',
+    ].join('\n'), 'x.ts')
+    assert.equal(lines[0].code.trim(), 'const a = 1;')
+    // The string contents are gone; the statement around them survives.
+    assert.equal(lines[1].code, 'const b = ;')
+    assert.equal(lines[2].code.trim(), '')
+    assert.equal(lines[3].code.trim(), '')
+    assert.equal(lines[4].code.trim(), 'const storageAlias = 2;')
+    // `#` is code in TypeScript (a private field) and a comment in Python.
+    assert.equal(codeOnlyLines('const x = this.#state;', 'x.ts')[0].code, 'const x = this.#state;')
+    assert.equal(codeOnlyLines('x = 1  # cluster note', 'x.py')[0].code.trim(), 'x = 1')
 })
 
 test('audits a group that still uses the v1 watcher shape', async () => {

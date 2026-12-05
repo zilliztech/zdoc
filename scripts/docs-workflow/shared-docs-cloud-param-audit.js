@@ -57,6 +57,8 @@ const {
 const { probeCloudSourceAnchor, summarizeCloudSourceOpenApi } =
     loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'adapters', 'cloud-source-diff.ts'))
 const { globMatches } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'path-glob.ts'))
+const { codeOnlyLines, isCodeShapedIdentifier } =
+    loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'code-tokens.ts'))
 
 const LEXICON_FILE = 'packages/docs-tooling/src/shared-docs/core/cloud-param-lexicon.yaml'
 // A whole-tree T1 scan is bounded: the audit must finish on a laptop, and a truncated scan is
@@ -451,6 +453,8 @@ async function runAudit(options) {
  * the tree".
  */
 function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames }) {
+    // The union of page-level paths: which files a page boundary actually covers.
+    const watcherPaths = [...new Set(watches.flatMap(watch => watch.paths))]
     const byWatcher = []
     const seenFiles = new Set()
     let totalBytes = 0
@@ -491,19 +495,21 @@ function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
             if (totalBytes + bytes > MAX_SCAN_TOTAL_BYTES) { skippedFiles++; continue }
             totalBytes += bytes
             scannedFiles++
-            const lines = text.split(/\r?\n/)
-            // Which class each *line* carries. Co-occurrence is then a bounded window, not the
-            // whole file: "everything in `milvus/bulkwriter/**` next to a volume field" would
-            // make every identifier of the module a proposal, which is a queue nobody reads.
+            // Code only: a comment or a string literal next to the code is prose, and its words
+            // are not parameters (`The`, `This`, `applies`, `IVF` were the first review
+            // complaint). The raw line stays available as scoring context, so a docstring that
+            // names the concept still contributes the docstring signal.
+            const lines = codeOnlyLines(text, file)
             const lineClasses = lines.map(() => [])
             const known = new Set()
-            for (const [index, line] of lines.entries()) {
-                for (const match of line.matchAll(IDENTIFIER)) {
+            for (const [index, { code, raw }] of lines.entries()) {
+                if (!code) continue
+                for (const match of code.matchAll(IDENTIFIER)) {
                     const identifier = match[0]
                     if (identifier.length < 3) continue
                     if (known.has(identifier)) continue
                     known.add(identifier)
-                    const classified = classifyIdentifier(lexicon, identifier, line)
+                    const classified = classifyIdentifier(lexicon, identifier, raw)
                     if (classified.suppressed) continue
                     if (classified.matched && !lineClasses[index].includes(classified.matched.classKey)) {
                         lineClasses[index].push(classified.matched.classKey)
@@ -511,21 +517,22 @@ function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
                 }
             }
             const windowClasses = index => [...new Set(lineClasses.slice(Math.max(0, index - COOCCURRENCE_WINDOW), index + COOCCURRENCE_WINDOW + 1).flat())]
-            for (const [index, line] of lines.entries()) {
-                // Proposals come from code, not prose: a comment word ("The", "offline") is not
-                // a parameter, and comment vocabulary is already the docstring signal's job.
-                if (COMMENT_LINE.test(line)) continue
-                for (const match of line.matchAll(IDENTIFIER)) {
+            for (const [index, { code, raw }] of lines.entries()) {
+                if (!code) continue
+                for (const match of code.matchAll(IDENTIFIER)) {
                     const identifier = match[0]
                     if (identifier.length < 3) continue
+                    // A code name, not an English word: snake/camel/SCREAMING_SNAKE shape is
+                    // required before the score is even computed.
+                    if (!isCodeShapedIdentifier(identifier)) continue
                     // A name whose every semantic token is already lexicon vocabulary adds no
                     // class (`jobId` next to `import_job`): the concept is covered.
                     const semanticTokens = normalizeIdentifier(lexicon, identifier).semanticTokens
                     if (semanticTokens.length === 0 || semanticTokens.every(token => lexicon.knownTokens.has(token))) continue
-                    const classified = classifyIdentifier(lexicon, identifier, line)
+                    const classified = classifyIdentifier(lexicon, identifier, raw)
                     if (classified.matched || classified.suppressed) continue
                     const score = scoreCloudTendency(lexicon, {
-                        identifier, context: line, filePath: file, cooccurringCloudKeys: windowClasses(index), openApiNames,
+                        identifier, context: raw, filePath: file, cooccurringCloudKeys: windowClasses(index), openApiNames,
                     })
                     if (!score.candidate) continue
                     const entry = occurrences.get(identifier) ?? {
@@ -535,15 +542,22 @@ function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
                         signals: [],
                         occurrences: 0,
                         locations: [],
+                        in_binding: false,
+                        out_of_binding: false,
                     }
                     entry.occurrences++
+                    // T1 in the drafting lane is page-scoped; this whole-scope audit also scans
+                    // files no binding lists. That is useful for lexicon review, but such a
+                    // finding must not look like something a page would have received.
+                    if (!entry.in_binding && watcherPaths.some(glob => globMatches(glob, file))) entry.in_binding = true
+                    else if (!entry.in_binding) entry.out_of_binding = true
                     if (score.score > entry.score) {
                         entry.score = score.score
                         entry.signals = score.signals.map(signal => ({ signal: signal.signal, delta: signal.delta, detail: signal.detail }))
                     }
                     if (entry.locations.length < MAX_LOCATIONS_PER_IDENTIFIER
                         && !entry.locations.some(location => location.path === file && location.line === index + 1)) {
-                        entry.locations.push({ path: file, line: index + 1, context: line.trim().slice(0, 200) })
+                        entry.locations.push({ path: file, line: index + 1, context: raw.trim().slice(0, 200) })
                     }
                     occurrences.set(identifier, entry)
                 }
@@ -552,12 +566,17 @@ function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
     }
 
     const proposals = [...occurrences.values()]
-        .sort((left, right) => right.score - left.score || right.occurrences - left.occurrences
+        .sort((left, right) => Number(right.in_binding) - Number(left.in_binding)
+            || right.score - left.score || right.occurrences - left.occurrences
             || (left.identifier < right.identifier ? -1 : 1))
         .slice(0, MAX_PROPOSALS)
         .map(entry => ({
             identifier: entry.identifier,
             suggested_class: entry.suggested_class,
+            // `in_binding`: a page binding lists the file, so the drafting lane could have
+            // attributed this hunk to a page. `out_of_binding`: only the source scope reached
+            // it — still worth a lexicon decision, never presented as page evidence.
+            binding: entry.in_binding ? 'in' : 'out',
             score: entry.score,
             signals: entry.signals,
             occurrences: entry.occurrences,
@@ -571,6 +590,8 @@ function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
             scanned_bytes: totalBytes,
             limits: { max_files: MAX_SCAN_FILES, max_file_bytes: MAX_SCAN_FILE_BYTES, max_total_bytes: MAX_SCAN_TOTAL_BYTES },
             truncated: skippedFiles > 0,
+            in_binding: proposals.filter(proposal => proposal.binding === 'in').length,
+            out_of_binding: proposals.filter(proposal => proposal.binding === 'out').length,
             scopes: byWatcher,
         },
     }
@@ -618,13 +639,19 @@ function renderReport({ report, proposals }, outDir) {
     lines.push('## T1 词表提案 (cloud-param-lexicon-proposals.json)', '')
     if (proposals.proposals.length === 0) lines.push('(none)', '')
     else {
-        lines.push(`| identifier | suggested class | score | occurrences | first location |`,
-            '| --- | --- | --- | --- | --- |')
+        lines.push(`| identifier | binding | suggested class | score | occurrences | first location |`,
+            '| --- | --- | --- | --- | --- | --- |')
         for (const proposal of proposals.proposals.slice(0, 25)) {
             const first = proposal.locations[0]
-            lines.push(`| \`${proposal.identifier}\` | ${proposal.suggested_class ?? '—'} | ${proposal.score} | ${proposal.occurrences} | ${first ? `${first.path}:${first.line}` : '—'} |`)
+            lines.push(`| \`${proposal.identifier}\` | ${proposal.binding} | ${proposal.suggested_class ?? '—'} | ${proposal.score} | ${proposal.occurrences} | ${first ? `${first.path}:${first.line}` : '—'} |`)
         }
         lines.push('')
+        const outOfBinding = proposals.proposals.filter(proposal => proposal.binding === 'out').length
+        if (outOfBinding > 0) {
+            lines.push(`${outOfBinding} proposal(s) are marked \`out\`: their file is in the source scope but in no page's`,
+                '`paths`, so the drafting lane would not have attributed them to a page. They are kept for lexicon',
+                'review only.', '')
+        }
         if (proposals.proposals.length > 25) lines.push(`(${proposals.proposals.length - 25} more in the JSON artifact)`, '')
     }
     lines.push('These are proposals only: nothing edits the lexicon, `manual.yaml` or `content/`.', '')

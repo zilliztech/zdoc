@@ -10,6 +10,7 @@ import {
 } from '../core/cloud-source'
 import type { CloudParamLexicon } from '../core/cloud-param-lexicon'
 import { classifyIdentifier, normalizeIdentifier, scoreCloudTendency, semanticAnchorKey } from '../core/cloud-param-lexicon'
+import { codeOnlyLines, isCodeShapedIdentifier } from '../core/code-tokens'
 import { anyGlobMatches } from '../core/path-glob'
 import { compareUtf8 } from '../core/updates/canonical'
 import { isCommit, isRepositoryPath } from '../core/yaml'
@@ -615,6 +616,15 @@ function analyzeHunk(hunk: CloudSourceHunk, lexicon: CloudParamLexicon | undefin
   const analyzed: AnalyzedHunk = { hunk, identifiers: [], cloudKeys: [], classEvidence: new Map(), discovered: [] }
   const parsed = hunkLines(hunk.text)
   if (!parsed) return analyzed
+  // T1 reads code only: a comment or a string literal is prose, and its words are not
+  // parameters. T0 keeps reading the raw line below, because a docstring that names the
+  // parameter is part of the hunk and a negative sample lives in a comment.
+  const code = new Map<number, string>()
+  for (const row of parsed.lines) {
+    if (row.line === undefined) continue
+    const [codeLine] = codeOnlyLines(row.text, hunk.path)
+    code.set(row.line, codeLine.code)
+  }
   const identifiers: HunkIdentifier[] = []
   const seen = new Set<string>()
   for (const row of parsed.lines) {
@@ -646,6 +656,10 @@ function analyzeHunk(hunk: CloudSourceHunk, lexicon: CloudParamLexicon | undefin
       known.push(entry)
       continue
     }
+    // Discovery is limited to identifiers that appear in the hunk's *code* and look like a
+    // code name; a comment word or an object-literal key is neither a parameter nor a class.
+    if (!isCodeShapedIdentifier(entry.identifier)) continue
+    if (!(code.get(entry.line) ?? '').includes(entry.identifier)) continue
     unknown.push(entry)
   }
   for (const entry of unknown) {
