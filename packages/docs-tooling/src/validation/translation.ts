@@ -42,6 +42,10 @@ export type ValidateReferenceTranslationOptions = Readonly<{
   // contract rather than by the declared fetch snapshot; file verification
   // skips their working-tree source bytes.
   excludedSourcePaths?: ReadonlySet<string>;
+  // Spec-generated manuals (REST, CLI) have no translated targets: their
+  // locale trees are produced from fragments, so historical translation
+  // records for them are stale and must not be hash- or existence-checked.
+  excludedManuals?: ReadonlySet<string>;
 }>;
 
 export type ValidateReferenceSourceOptions = Readonly<{
@@ -232,6 +236,7 @@ export function validateReferenceTranslation(options: ValidateReferenceTranslati
   const sourceFiles = readMappedTrees(options.repositoryRoot, mappings, 'source');
   const targetFiles = readMappedTrees(options.repositoryRoot, mappings, 'target');
   for (const record of translationManifest.pendingRecords ?? []) {
+    if (options.excludedManuals?.has(record.manual)) continue;
     if (fileHash(options.repositoryRoot, record.targetPath) !== undefined) {
       throw new Error(`Pending target must be missing: ${record.targetPath}`);
     }
@@ -242,6 +247,7 @@ export function validateReferenceTranslation(options: ValidateReferenceTranslati
     }
   }
   for (const record of translationManifest.records) {
+    if (options.excludedManuals?.has(record.manual)) continue;
     const sourceHash = fileHash(options.repositoryRoot, record.sourcePath);
     const targetHash = fileHash(options.repositoryRoot, record.targetPath);
     const sourceMissing = sourceHash === undefined;

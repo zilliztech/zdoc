@@ -891,6 +891,7 @@ export async function executeReferenceDocsToolingCommand(
       });
       assertRetirementsMatchManifest(retirementRegistry, manifestState.translationManifest, sourceSnapshot, targetSnapshot, repositoryRoot, {
         prevalidatedExternalSnapshot: externalSnapshot !== undefined,
+        excludedManuals: specGeneratedReferenceManuals(),
       });
       validateReferenceTranslation({
         repositoryRoot,
@@ -901,6 +902,7 @@ export async function executeReferenceDocsToolingCommand(
         supplementalMappings: REFERENCE_SUPPLEMENTAL_TRANSLATION_MAPPINGS,
         manualForPath,
         excludedSourcePaths: masterAuthoritative,
+        excludedManuals: specGeneratedReferenceManuals(),
         verifySourceProvenance: dependencies.verifyTranslationSourceProvenance
           ?? (externalSnapshot
             ? createPrevalidatedExternalSnapshotProvenanceVerifier(externalSnapshot)
@@ -1032,6 +1034,7 @@ export async function executeReferenceDocsToolingCommand(
         translationManifest: parseReferenceTranslationManifest(readJson(repositoryRoot, JAPANESE_REFERENCE_TRANSLATION_MANIFEST)),
         manualForPath: japaneseReferenceManualForPath,
         excludedSourcePaths: masterAuthoritative,
+        excludedManuals: specGeneratedReferenceManuals(),
         verifySourceProvenance: dependencies.verifyTranslationSourceProvenance
           ?? createGitTranslationSourceProvenanceVerifier(repositoryRoot, REFERENCE_SOURCE_ROOT),
       });
@@ -1057,6 +1060,7 @@ export async function executeReferenceDocsToolingCommand(
         supplementalMappings: REFERENCE_SUPPLEMENTAL_TRANSLATION_MAPPINGS,
         manualForPath,
         excludedSourcePaths: masterAuthoritative,
+        excludedManuals: specGeneratedReferenceManuals(),
         verifySourceProvenance: dependencies.verifyTranslationSourceProvenance
           ?? (externalSnapshot
             ? createPrevalidatedExternalSnapshotProvenanceVerifier(externalSnapshot)
