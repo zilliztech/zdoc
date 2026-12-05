@@ -6,19 +6,28 @@ const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
 
-const {compareVersions, latestPublishedRelease, parseVersion, renderWatchdogMarkdown, runWatchdog} = require('./drift-watchdog')
+const {compareVersions, exitCodeFor, latestPublishedRelease, parseVersion, renderWatchdogMarkdown, runWatchdog} = require('./drift-watchdog')
 
 const LOCK = path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'cli', 'meta', 'upstream', 'cli-upstream-lock.json')
 
-function json(body, status = 200) {
-    return {ok: status >= 200 && status < 300, status, json: async () => body}
+function json(body, status = 200, headers = {}) {
+    return {ok: status >= 200 && status < 300, status, headers: new Map(Object.entries(headers)), json: async () => body}
+}
+
+function jsonWithNext(body, next) {
+    return json(body, 200, {link: `<${next}>; rel="next"`})
 }
 
 // Minimal GitHub API double: the watchdog only reads tags, one commit and one
 // path-scoped commit listing.
-function fakeFetch({tags, pinExists = true, headCommit}) {
+function fakeFetch({tags, tagPages = null, pinExists = true, headCommit}) {
     return async url => {
-        if (url.includes('/tags?')) return json(tags)
+        if (url.includes('/tags?')) {
+            if (!tagPages) return json(tags)
+            const page = Number(new URL(url).searchParams.get('page') || '1')
+            const body = tagPages[page - 1] || []
+            return page < tagPages.length ? jsonWithNext(body, `${new URL(url).origin}${new URL(url).pathname}?per_page=100&page=${page + 1}`) : json(body)
+        }
         if (url.includes('/commits?')) return json([{sha: headCommit}])
         if (/\/commits\/[a-f0-9]{40}$/.test(new URL(url).pathname)) return pinExists ? json({sha: 'x'}) : json({message: 'Not Found'}, 404)
         throw new Error(`unexpected fetch: ${url}`)
@@ -102,4 +111,17 @@ test('the watchdog writes a JSON and a Markdown report', async () => {
     const report = JSON.parse(fs.readFileSync(path.join(outDir, 'watchdog-report.json'), 'utf8'))
     assert.equal(report.status, 'drift')
     assert.match(fs.readFileSync(path.join(outDir, 'watchdog-report.md'), 'utf8'), /status: \*\*drift\*\*/)
+})
+test('the tag listing follows pagination instead of trusting page one', async () => {
+    const pages = [[{name: 'zilliz-v2.0.4', commit: {sha: 'b'.repeat(40)}}, {name: 'zilliz-v2.0.3', commit: {sha: 'c'.repeat(40)}}], TAGS_NEWER]
+    const report = await runWatchdog({lockPath: LOCK, fetchImpl: fakeFetch({tagPages: pages, headCommit: PIN}), tokens: {private: 't'}})
+    assert.equal(report.status, 'drift')
+    assert.equal(report.latestRelease.version, '2.0.10')
+})
+
+test('a published release makes the watchdog exit nonzero; info never does', async () => {
+    const drift = await runWatchdog({lockPath: LOCK, fetchImpl: fakeFetch({tags: TAGS_NEWER, headCommit: PIN}), tokens: {private: 't'}})
+    const calm = await runWatchdog({lockPath: LOCK, fetchImpl: fakeFetch({tags: TAGS_CURRENT, headCommit: '9'.repeat(40)}), tokens: {private: 't'}})
+    assert.equal(exitCodeFor(drift), 1)
+    assert.equal(exitCodeFor(calm), 0)
 })

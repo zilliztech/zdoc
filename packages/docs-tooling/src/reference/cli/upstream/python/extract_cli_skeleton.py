@@ -214,7 +214,10 @@ def load_root_command(cli_src, module_name, attribute):
         import click  # noqa: F401  (imported here so failures name the missing dependency)
     except ImportError as error:  # pragma: no cover - environment failure
         raise ExtractionError(f"the Click runtime dependency is missing: {error}") from error
-    module = importlib.import_module(module_name)
+    try:
+        module = importlib.import_module(module_name)
+    except Exception as error:  # noqa: BLE001 - any import-time failure is a failed extraction
+        raise ExtractionError(f"cannot import {module_name} from {cli_src}: {error}") from error
     command = getattr(module, attribute, None)
     if command is None:
         raise ExtractionError(f"{module_name}.{attribute} does not exist at the pinned commit")

@@ -55,7 +55,10 @@ jobs:
 
       # Read-only: the lock pins a released version and is never written here.
       # Pins move only through reviewed refresh PRs, so this workflow reports
-      # a new published release and never opens one.
+      # a new published release and never opens one. A newer release exits
+      # nonzero on purpose: it is the action signal, and a green scheduled run
+      # would let the docs stay pinned while the product ships. Unreleased
+      # master work is informational and never fails the job.
       - name: Scan release drift
         id: scan
         env:
@@ -65,8 +68,10 @@ jobs:
 
       # Reproducibility gate: re-extract the pinned commit and require the
       # committed skeleton to match it exactly. A mismatch means the gap list
-      # was derived from a stale or hand-edited baseline.
+      # was derived from a stale or hand-edited baseline. Runs after a drift
+      # failure too, so the evidence covers the whole lane.
       - name: Verify skeleton and refresh the gap list
+        if: ${{ always() }}
         env:
           CLI_UPSTREAM_GITHUB_TOKEN: ${{ secrets.CLI_UPSTREAM_GITHUB_TOKEN || secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}
         run: |
@@ -75,7 +80,7 @@ jobs:
             --out tmp/cli-upstream-watchdog/gap
 
       - name: Upload drift report
-        if: ${{ always() && steps.scan.conclusion == 'success' }}
+        if: ${{ always() && hashFiles('tmp/cli-upstream-watchdog/watchdog-report.json') != '' }}
         uses: actions/upload-artifact@v6
         with:
           name: cli-upstream-drift-${{ github.run_id }}

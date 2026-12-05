@@ -19,6 +19,12 @@
 // Type differences are recorded as informational notes, not drift: Click's
 // runtime type for JSON-valued flags is `string` while the fragment records the
 // logical type (`array`, `object`), so a mismatch there is expected.
+//
+// Known blind spot: a command that declares one of the excluded names by hand
+// (rather than inheriting or synthesizing it) is invisible to the per-command
+// comparison. Today every occurrence of those eight flags is root-inherited or
+// factory-synthesized, so revisiting this policy is a prerequisite for any
+// hand-written command that reuses one of them.
 
 const GAP_REPORT_SCHEMA_VERSION = '1.0'
 
@@ -276,6 +282,9 @@ function buildUpstreamGapReport({skeleton, fragments, policy = DEFAULT_POLICY}) 
     }
 }
 
+// `hiddenDocumentedCommands` is deliberately excluded: a documented command
+// that upstream marks hidden is a ledger decision (D3), not drift the pin must
+// resolve. It is still surfaced in the report body.
 function hasDrift(report) {
     const {summary} = report
     return summary.newVisibleCommands > 0 || summary.removedCommands > 0 || summary.shapeChanges > 0 || summary.driftedCommands > 0

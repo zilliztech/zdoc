@@ -51,7 +51,10 @@ function loadCliUpstreamLock(lockPath) {
 
 // The CLI package root is the single pinned path; the importable package lives
 // under <root>/src, which is the layout the release build (hatchling) and the
-// console entrypoint both use.
+// console entrypoint both use. 2.0.5 imports `zilliz-sdk` from PyPI, so one path
+// is the whole truth; if a future pin moves to a release that vendors the SDK
+// directory in the monorepo, the extractor must check out both paths at the
+// same commit instead of silently importing an installed SDK.
 function cliSourceDir(source) {
     if (source.artifact.paths.length !== 1) {
         fail('CLI_UPSTREAM_LAYOUT_UNSUPPORTED', `source ${source.id}: expected exactly one artifact path, got ${source.artifact.paths.join(', ')}`)
@@ -59,19 +62,24 @@ function cliSourceDir(source) {
     return `${source.artifact.paths[0].replace(/\/+$/, '')}/src`
 }
 
-function checkoutUrl(repository, token) {
-    if (token) return `https://x-access-token:${token}@github.com/${repository}.git`
+// The remote URL never carries the token: authentication rides an
+// http.extraHeader injected through the environment, so the token is absent
+// from argv (`ps`), from .git/config, and from git's own URL-echoing errors.
+function checkoutUrl(repository) {
     return `https://github.com/${repository}.git`
 }
 
-// Git echoes the remote URL in transport errors, and that URL carries the
-// token. Every captured git output is scrubbed before it can reach an error
-// message, a log line, or a PR/artifact.
+function basicAuthHeader(token) {
+    return `Authorization: Basic ${Buffer.from(`x-access-token:${token}`, 'utf8').toString('base64')}`
+}
+
 function redactSecrets(text, token) {
     if (!token || !text) return text
     const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const header = basicAuthHeader(token)
     return text
         .replace(new RegExp(`x-access-token:${escaped}@`, 'g'), 'x-access-token:***@')
+        .split(header).join('Authorization: Basic ***')
         .replace(new RegExp(escaped, 'g'), '***')
 }
 
@@ -83,6 +91,25 @@ function git(gitBin, args, {cwd, env, label, token = null}) {
         fail('CLI_UPSTREAM_CHECKOUT_FAILED', `${label}: git ${args[0]} exited ${result.status}: ${detail}`)
     }
     return result.stdout.trim()
+}
+
+// A checkout must not inherit git redirection from the caller's environment:
+// GIT_DIR / GIT_WORK_TREE would point git at another repository, GIT_CONFIG_*
+// could inject config, and GIT_ASKPASS/GIT_SSH_COMMAND could run arbitrary
+// programs. Only the plumbing git needs is forwarded.
+const GIT_ENV_KEYS = Object.freeze(['PATH', 'HOME', 'TMPDIR', 'TEMP', 'TMP', 'LANG', 'LC_ALL', 'SYSTEMROOT'])
+
+function gitEnv(token = null, env = process.env) {
+    const out = {GIT_TERMINAL_PROMPT: '0'}
+    for (const key of GIT_ENV_KEYS) {
+        if (env[key] !== undefined) out[key] = env[key]
+    }
+    if (token) {
+        out.GIT_CONFIG_COUNT = '1'
+        out.GIT_CONFIG_KEY_0 = 'http.extraHeader'
+        out.GIT_CONFIG_VALUE_0 = basicAuthHeader(token)
+    }
+    return out
 }
 
 function assertEmptyRoot(root) {
@@ -108,20 +135,16 @@ function removeTree(root) {
 // extractor never sees (or accidentally imports) unrelated monorepo code.
 function materializeUpstreamSource({source, root, gitBin = 'git', token = null, env = process.env}) {
     assertEmptyRoot(root)
-    const url = checkoutUrl(source.repository, token)
-    const cleanUrl = checkoutUrl(source.repository, null)
-    const gitEnv = {...env, GIT_TERMINAL_PROMPT: '0'}
+    const url = checkoutUrl(source.repository)
+    const checkoutProcessEnv = gitEnv(token, env)
     try {
-        git(gitBin, ['init', '--quiet'], {cwd: root, env: gitEnv, label: 'git init'})
-        git(gitBin, ['remote', 'add', 'origin', url], {cwd: root, env: gitEnv, label: 'git remote add'})
-        git(gitBin, ['sparse-checkout', 'init', '--cone'], {cwd: root, env: gitEnv, label: 'git sparse-checkout init'})
-        git(gitBin, ['sparse-checkout', 'set', ...source.artifact.paths], {cwd: root, env: gitEnv, label: 'git sparse-checkout set'})
-        git(gitBin, ['fetch', '--quiet', '--depth', '1', 'origin', source.pin.commit], {cwd: root, env: gitEnv, label: 'git fetch pin', token})
-        // The token-bearing URL must not survive in .git/config (a kept
-        // checkout is inspectable and could be archived).
-        git(gitBin, ['remote', 'set-url', 'origin', cleanUrl], {cwd: root, env: gitEnv, label: 'git remote set-url'})
-        git(gitBin, ['checkout', '--quiet', '--detach', 'FETCH_HEAD'], {cwd: root, env: gitEnv, label: 'git checkout pin'})
-        const head = git(gitBin, ['rev-parse', 'HEAD'], {cwd: root, env: gitEnv, label: 'git rev-parse'})
+        git(gitBin, ['init', '--quiet'], {cwd: root, env: checkoutProcessEnv, label: 'git init'})
+        git(gitBin, ['remote', 'add', 'origin', url], {cwd: root, env: checkoutProcessEnv, label: 'git remote add'})
+        git(gitBin, ['sparse-checkout', 'init', '--cone'], {cwd: root, env: checkoutProcessEnv, label: 'git sparse-checkout init'})
+        git(gitBin, ['sparse-checkout', 'set', ...source.artifact.paths], {cwd: root, env: checkoutProcessEnv, label: 'git sparse-checkout set'})
+        git(gitBin, ['fetch', '--quiet', '--depth', '1', 'origin', source.pin.commit], {cwd: root, env: checkoutProcessEnv, label: 'git fetch pin', token})
+        git(gitBin, ['checkout', '--quiet', '--detach', 'FETCH_HEAD'], {cwd: root, env: checkoutProcessEnv, label: 'git checkout pin'})
+        const head = git(gitBin, ['rev-parse', 'HEAD'], {cwd: root, env: checkoutProcessEnv, label: 'git rev-parse'})
         if (head !== source.pin.commit) {
             fail('CLI_UPSTREAM_PIN_MISMATCH', `checked out ${head} but the lock pins ${source.pin.commit}`)
         }
@@ -252,9 +275,11 @@ function extractUpstreamSkeleton({lockPath, source, workRoot = null, pythonBin =
 module.exports = {
     EXTRACTOR,
     PYTHON_DIR,
+    basicAuthHeader,
     cliSourceDir,
     checkoutUrl,
     extractorEnv,
+    gitEnv,
     redactSecrets,
     extractUpstreamSkeleton,
     loadCliUpstreamLock,

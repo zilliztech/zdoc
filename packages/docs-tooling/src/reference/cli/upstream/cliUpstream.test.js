@@ -7,9 +7,11 @@ const path = require('node:path')
 const test = require('node:test')
 
 const {
+  basicAuthHeader,
   cliSourceDir,
   checkoutUrl,
   extractorEnv,
+  gitEnv,
   loadCliUpstreamLock,
   redactSecrets,
   materializeUpstreamSource,
@@ -84,9 +86,9 @@ test('multi-path artifacts fail closed instead of extracting a subset', () => {
     assert.throws(() => cliSourceDir(lockSource({artifact: {kind: 'source-tree', paths: ['a', 'b']}})), /CLI_UPSTREAM_LAYOUT_UNSUPPORTED/)
 })
 
-test('checkout URL uses the token form without leaking it into the repository path', () => {
-    assert.equal(checkoutUrl('zilliztech/zilliz-cloud', null), 'https://github.com/zilliztech/zilliz-cloud.git')
-    assert.equal(checkoutUrl('zilliztech/zilliz-cloud', 's3cret'), 'https://x-access-token:s3cret@github.com/zilliztech/zilliz-cloud.git')
+test('the remote URL never carries the token', () => {
+    assert.equal(checkoutUrl('zilliztech/zilliz-cloud'), 'https://github.com/zilliztech/zilliz-cloud.git')
+    assert.equal(checkoutUrl('zilliztech/zilliz-cloud').includes('@'), false)
 })
 
 test('materialize runs sparse checkout of exactly the pinned commit and verifies HEAD', () => {
@@ -103,9 +105,8 @@ test('materialize runs sparse checkout of exactly the pinned commit and verifies
     assert.equal(argv[2], 'sparse-checkout init --cone')
     assert.equal(argv[3], 'sparse-checkout set vdc/zilliz-cli')
     assert.equal(argv[4], `fetch --quiet --depth 1 origin ${PIN}`)
-    assert.equal(argv[5], 'remote set-url origin https://github.com/zilliztech/zilliz-cloud.git')
-    assert.equal(argv[6], 'checkout --quiet --detach FETCH_HEAD')
-    assert.equal(argv[7], 'rev-parse HEAD')
+    assert.equal(argv[5], 'checkout --quiet --detach FETCH_HEAD')
+    assert.equal(argv[6], 'rev-parse HEAD')
 })
 
 test('materialize refuses a non-absolute or non-empty root', () => {
@@ -185,16 +186,45 @@ test('the extractor is vendored next to its requirements', () => {
     assert.equal(fs.existsSync(path.join(upstreamDir, 'python', 'requirements.txt')), true)
     assert.equal(fs.existsSync(REPO_ROOT), true)
 })
+test('authentication rides the environment, never argv or the remote URL', () => {
+    const dir = tempDir('cli-upstream-auth-')
+    const root = path.join(dir, 'tree')
+    const envFile = path.join(dir, 'git-env.log')
+    const script = path.join(dir, 'env-git.sh')
+    fs.writeFileSync(
+        script,
+        `#!/bin/sh
+echo "$@" >> "${dir}/git-args.log"
+echo "header=\${GIT_CONFIG_VALUE_0:-} dir=\${GIT_DIR:-} askpass=\${GIT_ASKPASS:-}" >> "${envFile}"
+if [ "$1" = "checkout" ]; then mkdir -p vdc/zilliz-cli/src; fi
+if [ "$1" = "rev-parse" ]; then echo "${PIN}"; fi
+exit 0
+`,
+        {mode: 0o755},
+    )
+    materializeUpstreamSource({
+        source: lockSource(),
+        root,
+        gitBin: script,
+        token: 's3cret-token-value',
+        env: {PATH: process.env.PATH, HOME: process.env.HOME, GIT_DIR: '/evil', GIT_ASKPASS: '/evil'},
+    })
+    const argv = fs.readFileSync(path.join(dir, 'git-args.log'), 'utf8')
+    assert.equal(argv.includes('s3cret-token-value'), false, 'argv must not carry the token')
+    assert.equal(argv.includes('@github.com'), false, 'the remote URL must stay credential-free')
+    const env = fs.readFileSync(envFile, 'utf8')
+    assert.ok(env.includes(basicAuthHeader('s3cret-token-value')), 'the auth header must reach git through the environment')
+    assert.ok(env.includes('dir= askpass='), 'caller git redirection must not be inherited')
+})
+
 test('checkout failures never leak the token into the error message', () => {
     const dir = tempDir('cli-upstream-token-')
     const root = path.join(dir, 'tree')
-    const remoteFile = path.join(dir, 'remote-url')
     const script = path.join(dir, 'leaky-git.sh')
     fs.writeFileSync(
         script,
         `#!/bin/sh
-if [ "$1" = "remote" ] && [ "$2" = "add" ]; then printf '%s' "$4" > "${remoteFile}"; fi
-if [ "$1" = "fetch" ]; then echo "fatal: unable to access '$(cat "${remoteFile}")'" >&2; exit 128; fi
+if [ "$1" = "fetch" ]; then echo "fatal: auth failed for ${'${GIT_CONFIG_VALUE_0}'}" >&2; exit 128; fi
 exit 0
 `,
         {mode: 0o755},
@@ -204,12 +234,37 @@ exit 0
         () => materializeUpstreamSource({source: lockSource(), root, gitBin: script, token}),
         error => {
             assert.match(error.message, /CLI_UPSTREAM_CHECKOUT_FAILED/)
-            assert.match(error.message, /x-access-token:\*\*\*@/)
+            assert.match(error.message, /Authorization: Basic \*\*\*/)
             assert.equal(error.message.includes(token), false)
+            assert.equal(error.message.includes(Buffer.from(`x-access-token:${token}`).toString('base64')), false)
             return true
         },
     )
     assert.equal(fs.existsSync(root), false)
+})
+
+test('the git child refuses caller git redirection and unrelated credentials', () => {
+    const env = {
+        PATH: '/usr/bin',
+        HOME: '/home/user',
+        GIT_DIR: '/somewhere/else',
+        GIT_WORK_TREE: '/tmp',
+        GIT_ASKPASS: '/tmp/askpass',
+        GIT_SSH_COMMAND: 'ssh -o ProxyCommand=evil',
+        GIT_CONFIG_COUNT: '1',
+        GIT_CONFIG_KEY_0: 'http.proxy',
+        GIT_CONFIG_VALUE_0: 'http://evil',
+        AWS_SECRET_ACCESS_KEY: 'aws_secret',
+        CLI_UPSTREAM_GITHUB_TOKEN: 'ghp_secret',
+    }
+    const plain = gitEnv(null, env)
+    for (const key of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_ASKPASS', 'GIT_SSH_COMMAND', 'GIT_CONFIG_COUNT', 'AWS_SECRET_ACCESS_KEY', 'CLI_UPSTREAM_GITHUB_TOKEN']) {
+        assert.equal(Object.hasOwn(plain, key), false, `${key} must not reach git`)
+    }
+    const authed = gitEnv('tok', env)
+    assert.equal(authed.GIT_CONFIG_COUNT, '1')
+    assert.equal(authed.GIT_CONFIG_KEY_0, 'http.extraHeader')
+    assert.equal(authed.GIT_CONFIG_VALUE_0, basicAuthHeader('tok'))
 })
 
 test('redaction removes both the raw token and the token-bearing URL form', () => {

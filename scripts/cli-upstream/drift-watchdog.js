@@ -34,6 +34,36 @@ async function githubJson(fetchImpl, url, token) {
     return response.json()
 }
 
+function nextLinkOf(response) {
+    const header = typeof response.headers?.get === 'function' ? response.headers.get('link') : ''
+    if (!header) return null
+    for (const part of header.split(',')) {
+        if (!/rel="next"/.test(part)) continue
+        const match = /<([^>]+)>/.exec(part.trim())
+        if (match) return match[1]
+    }
+    return null
+}
+
+// Paginated list read. Tag order is not a documented semver order, so the
+// watchdog must not assume the newest release is on page 1; it follows the
+// Link header for a bounded number of pages instead.
+async function githubList(fetchImpl, url, token, {maxPages = 5} = {}) {
+    const items = []
+    let next = url
+    for (let page = 0; next && page < maxPages; page += 1) {
+        const headers = {Accept: 'application/vnd.github+json'}
+        if (token) headers.Authorization = `Bearer ${token}`
+        const response = await fetchImpl(next, {headers})
+        if (!response.ok) fail('CLI_UPSTREAM_GITHUB_API_FAILED', `${next} -> ${response.status}`)
+        const body = await response.json()
+        if (!Array.isArray(body)) fail('CLI_UPSTREAM_GITHUB_API_FAILED', `${next} is not a list`)
+        items.push(...body)
+        next = nextLinkOf(response)
+    }
+    return items
+}
+
 function compareVersions(left, right) {
     for (let index = 0; index < 3; index += 1) {
         if (left[index] !== right[index]) return left[index] - right[index]
@@ -67,9 +97,7 @@ function latestPublishedRelease(tags) {
 }
 
 async function listReleaseTags(fetchImpl, {repository, token}) {
-    const tags = await githubJson(fetchImpl, `${GITHUB_API}/repos/${repository}/tags?per_page=100`, token)
-    if (!Array.isArray(tags)) fail('CLI_UPSTREAM_GITHUB_API_FAILED', `tag listing for ${repository} is not a list`)
-    return tags
+    return githubList(fetchImpl, `${GITHUB_API}/repos/${repository}/tags?per_page=100`, token)
 }
 
 async function pinExists(fetchImpl, {repository, commit, token}) {
@@ -161,10 +189,18 @@ function renderWatchdogMarkdown(report) {
     return lines.join('\n')
 }
 
+// A published release the pin does not cover is the action signal from
+// design/13 §10; a green scheduled run would hide it. Unreleased master work
+// stays informational and must never fail the job.
+function exitCodeFor(report) {
+    return report.status === 'drift' ? 1 : 0
+}
+
 module.exports = {
     DEFAULT_LOCK,
     GITHUB_API,
     compareVersions,
+    exitCodeFor,
     latestPublishedRelease,
     parseVersion,
     renderWatchdogMarkdown,
@@ -198,6 +234,7 @@ if (require.main === module) {
     runWatchdog({lockPath: args.lock, tokens, outDir: args.out})
         .then(report => {
             process.stdout.write(`${renderWatchdogMarkdown(report)}\n`)
+            process.exitCode = exitCodeFor(report)
         })
         .catch(error => {
             process.stderr.write(`${error.message}\n`)

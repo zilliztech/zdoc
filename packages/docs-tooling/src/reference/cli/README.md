@@ -134,7 +134,16 @@ while a fragment records the logical `array`/`object`.
 The watchdog compares the newest published `zilliz-v<semver>` tag on the public
 mirror with the pin (a new release is drift) and reports commits past the pin on
 `vdc/zilliz-cli` as info, never as documentation drift — unreleased work must not
-reach public docs (D2).
+reach public docs (D2). It **exits nonzero on drift** so the scheduled run goes
+red instead of hiding a shipped release in a green summary; informational
+unreleased commits never fail it. The tag listing follows GitHub's `Link`
+pagination, so a release cannot fall off the first page unnoticed.
+
+Credentials never ride argv or the remote URL: a token, when needed, is passed
+to git as an `http.extraHeader` through the environment (the child also refuses
+`GIT_DIR`/`GIT_ASKPASS`/`GIT_SSH_COMMAND`/`GIT_CONFIG_*` inherited from the
+caller), and every captured git output is scrubbed before it can reach an error
+message or an artifact.
 
 ## Expected normalizations (shadow audit classifies these)
 

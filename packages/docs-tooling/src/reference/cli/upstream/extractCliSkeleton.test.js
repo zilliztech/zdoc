@@ -185,3 +185,20 @@ test('a missing root command fails closed without writing a skeleton', {skip: py
     assert.match(result.stderr, /EXTRACTION_FAILED/)
     assert.equal(fs.existsSync(path.join(root, 'none.json')), false)
 })
+test('an import failure inside the CLI module is a clean extraction failure', {skip: pythonSkip}, () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cli-extractor-import-'))
+    const pkg = path.join(root, 'broken_cli')
+    fs.mkdirSync(pkg)
+    fs.writeFileSync(path.join(pkg, '__init__.py'), '')
+    fs.writeFileSync(path.join(pkg, 'cli.py'), 'import does_not_exist_anywhere\n')
+    const out = path.join(root, 'skeleton.json')
+    const result = spawnSync(
+        PYTHON,
+        ['-I', EXTRACTOR, '--cli-src', root, '--module', 'broken_cli.cli', '--attribute', 'main', '--release', '2.0.5', '--repository', 'a/b', '--commit', 'a'.repeat(40), '--paths', 'x', '--out', out],
+        {encoding: 'utf8'},
+    )
+    assert.equal(result.status, 2)
+    assert.match(result.stderr, /EXTRACTION_FAILED: cannot import broken_cli\.cli/)
+    assert.doesNotMatch(result.stderr, /Traceback/)
+    assert.equal(fs.existsSync(out), false)
+})
