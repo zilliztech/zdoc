@@ -4,10 +4,12 @@ import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathS
   symlinkSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {once} from 'node:events'
+import {PassThrough} from 'node:stream'
 import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {batchDecisionSummary, collectorEnvironment, prepareContext, preparePaths, readBatchMeasurements, settleBatchPrepare} from './batch-prepare.mjs'
+import {batchDecisionSummary, collectorEnvironment, forwardBatchProgressStream, prepareContext, preparePaths, readBatchMeasurements, settleBatchPrepare} from './batch-prepare.mjs'
 
 const master = '1'.repeat(40)
 const producer = '2'.repeat(40)
@@ -260,4 +262,32 @@ test('rejects replay, mismatched measured data, CAS aliases, and tampering befor
   symlinkSync(join(paths.evidence, result.index.path), path)
   fail(ready, /ELOOP/)
   assert.equal(existsSync(paths.upload), false)
+})
+
+test('forwards only bounded sanitized batch-progress lines from collector stderr', async () => {
+  const stream = new PassThrough()
+  const lines = []
+  forwardBatchProgressStream(stream, line => lines.push(line))
+  const done = once(stream, 'end')
+  stream.write('[batch-progress] phase=discovery elapsed=1.2s done=0 total=95\n')
+  stream.write('Error: /Users/secret/token=ghp_12345\n')
+  stream.write('[batch-progress] leaked /path/with/slash\n')
+  stream.write('[batch-progress] ghp_1234567890abcdef\n')
+  stream.write('[batch-progress] ' + 'a'.repeat(300) + '\n')
+  stream.write('[batch-progress] page=1 total=95 ')
+  stream.write('id=manage-collections elapsed=42.5s wall=0.7m\r\n')
+  stream.write('[batch-progress] ' + 'a'.repeat(5000) + '\n')
+  stream.end('[batch-progress] phase=closure elapsed=600.0s done=95 total=95')
+  await done
+  assert.deepEqual(lines, [
+    '[batch-progress] phase=discovery elapsed=1.2s done=0 total=95\n',
+    '[batch-progress] page=1 total=95 id=manage-collections elapsed=42.5s wall=0.7m\n',
+    '[batch-progress] phase=closure elapsed=600.0s done=95 total=95\n',
+  ])
+
+  const faulty = new PassThrough()
+  forwardBatchProgressStream(faulty, () => { throw new Error('EPIPE') })
+  faulty.write('[batch-progress] phase=capture elapsed=0.1s done=0 total=pending\n')
+  faulty.emit('error', new Error('stream broken'))
+  faulty.end()
 })
