@@ -52,6 +52,92 @@ export function fetchProducerProfile(entries: readonly FetchTreeEntry[], lockByt
 export const parseFetchTree = (bytes: Uint8Array) => parseTree(bytes, true)
 export const parseFetchTreeV2 = (bytes: Uint8Array, check = () => {}) => parseTree(bytes, false, check)
 
+const GUIDES_FETCH_WORKFLOWS = new Set([
+  'fetch-docs.yml',
+  '_fetch-guides-sources.yml',
+  '_render-guides-table.yml',
+  '_assemble-guides.yml',
+  '_verify-docs.yml',
+  '_monitor-docs-progress.yml',
+])
+
+const NON_GUIDES_SHARED_GROUPS = new Set([
+  'node',
+  'rust',
+  'python',
+  'java',
+  'go',
+  'cpp',
+  'cli',
+])
+
+const NON_GUIDES_FETCH_EXACT = new Set([
+  'README.md',
+  'AGENTS.md',
+  'CLAUDE.md',
+  'deploy/contracts/path-filters.json',
+  'scripts/lib/cloud-adjudication-state.js',
+  'scripts/docs-workflow/test-matrix.json',
+  'packages/docs-tooling/src/shared-docs/README.md',
+  'packages/docs-tooling/src/shared-docs/AGENTS.md',
+  'packages/docs-tooling/src/shared-docs/core/code-tokens.ts',
+  'packages/docs-tooling/src/shared-docs/core/path-glob.ts',
+  'packages/docs-tooling/src/shared-docs/adapters/manual-sidebar.ts',
+  'packages/docs-tooling/src/shared-docs/commands/fetch-manual.ts',
+])
+
+const NON_GUIDES_FETCH_TREES = [
+  '.claude',
+  'runbook',
+  'packages/docs-tooling/src/reference/cli',
+  'packages/docs-tooling/src/reference/common',
+  'packages/docs-tooling/src/shared-docs/adapters/updates',
+  'packages/docs-tooling/src/shared-docs/core/updates',
+  'packages/docs-tooling/src/shared-docs/testing',
+  'packages/docs-tooling/src/shared-docs/fixtures',
+  'packages/docs-tooling/src/shared-docs/spec',
+  'packages/docs-tooling/src/shared-docs/adapters/contract',
+  'scripts/reference',
+  'scripts/docs-workflow/shared-guides-update',
+]
+
+const NON_GUIDES_FETCH_PREFIXES = [
+  'packages/docs-tooling/src/shared-docs/core/cloud-',
+  'packages/docs-tooling/src/shared-docs/adapters/cloud-',
+  'scripts/docs-workflow/shared-docs-manual-',
+  'scripts/docs-workflow/shared-docs-cloud-',
+  'scripts/docs-workflow/shared-docs-adjudicate-',
+  'scripts/docs-workflow/shared-docs-pin-drift',
+  'scripts/docs-workflow/discover-manual-groups',
+  'scripts/docs-workflow/select-tests-for-changes',
+]
+
+/**
+ * Explicit fail-closed exclusion list for fetchProducerProfileV2.
+ * Binds the Guides Fetch producer path (fetch-docs.yml -> produce_guides* ->
+ * _verify-docs.yml / build:en) and excludes ONLY proven non-Guides paths
+ * (manual/cloud-pages lanes, CLI reference agent sandbox, shared-guides-update
+ * consumer code, docs/runbooks, and non-Guides shared-docs test/fixture trees).
+ * Unknown/new runtime paths, shared-docs/guides/**, reference/rest, translation,
+ * and Fetch readiness tests remain cryptographically bound by default.
+ */
+export function isNonGuidesFetchProfilePath(path: string, type: FetchTreeEntry['type']): boolean {
+  if (type === 'blob' && NON_GUIDES_FETCH_EXACT.has(path)) return true
+  if (NON_GUIDES_FETCH_TREES.some(root => path === root || path.startsWith(`${root}/`))) return true
+  if (NON_GUIDES_FETCH_PREFIXES.some(prefix => path.startsWith(prefix))) return true
+  if (path.startsWith('shared-docs/')) {
+    const rest = path.slice('shared-docs/'.length)
+    const slash = rest.indexOf('/')
+    const group = slash === -1 ? rest : rest.slice(0, slash)
+    if (NON_GUIDES_SHARED_GROUPS.has(group)) return true
+  }
+  if (type === 'blob' && path.startsWith('.github/workflows/')) {
+    const name = path.slice('.github/workflows/'.length)
+    if (!name.includes('/') && !GUIDES_FETCH_WORKFLOWS.has(name)) return true
+  }
+  return false
+}
+
 /** Only validated M registry paths may receive the v2 lock marker. */
 export function fetchProducerProfileV2(entries: readonly FetchTreeEntry[], locks: ReadonlyMap<string, Buffer>, check = () => {}) {
   const normalized = new Set<string>(), byPath = new Map(entries.map(entry => [entry.path, entry]))
@@ -63,9 +149,34 @@ export function fetchProducerProfileV2(entries: readonly FetchTreeEntry[], locks
     if ('errors' in parsed || !validFetchOid(parsed.lock.current) || !validFetchOid(parsed.lock.next)) throw new Error('Invalid Guides lock')
     if (bytes.equals(Buffer.from(`schema_version: 1\ncurrent: ${parsed.lock.current}\nnext: ${parsed.lock.next}\n`))) normalized.add(path)
   }
+  const hasChild = new Set<string>(), hasKeptDescendant = new Set<string>()
+  const markAncestors = (path: string) => {
+    for (let pos = path.lastIndexOf('/'); pos !== -1; pos = path.lastIndexOf('/', pos - 1)) {
+      check()
+      const parent = path.slice(0, pos)
+      if (hasKeptDescendant.has(parent)) break
+      hasKeptDescendant.add(parent)
+    }
+  }
+  for (const entry of entries) {
+    check()
+    const slash = entry.path.lastIndexOf('/')
+    if (slash !== -1) hasChild.add(entry.path.slice(0, slash))
+    if (entry.type === 'blob' && !isNonGuidesFetchProfilePath(entry.path, 'blob')) {
+      markAncestors(entry.path)
+    }
+  }
+  for (const entry of entries) {
+    check()
+    if (entry.type === 'tree' && !hasChild.has(entry.path) && !isNonGuidesFetchProfilePath(entry.path, 'tree')) {
+      markAncestors(entry.path)
+    }
+  }
   const digest = createHash('sha256').update('zdoc/fetch-producer-profile-v2\0')
   for (const entry of entries) {
     check()
+    if (isNonGuidesFetchProfilePath(entry.path, entry.type)) continue
+    if (entry.type === 'tree' && hasChild.has(entry.path) && !hasKeptDescendant.has(entry.path)) continue
     digest.update(`${entry.mode} ${entry.type} ${entry.type === 'tree' ? '<directory>' : normalized.has(entry.path) ? '<guides-lock-data>' : entry.oid}\t${entry.path}\0`)
   }
   return digest.digest('hex')

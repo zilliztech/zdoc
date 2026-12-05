@@ -353,11 +353,51 @@ export function collectorEnvironment(env) {
 }
 
 export const batchCollectorTimeoutMs = 245 * 60000
+const safeProgressLine = /^\[batch-progress\] (?:phase=[a-z-]+ elapsed=\d+\.\ds done=\d+ total=(?:\d+|pending)|page=\d+ total=\d+ id=[a-z0-9-]+ elapsed=\d+\.\ds wall=\d+\.\dm)$/
+const maxForwardedProgressLines = 10_000
+
+export function forwardBatchProgressStream(stream, write = line => process.stderr.write(line)) {
+  if (!stream) return
+  let pending = '', overflow = false, forwarded = 0
+  const emit = line => {
+    if (forwarded >= maxForwardedProgressLines) return
+    const clean = line.endsWith('\r') ? line.slice(0, -1) : line
+    if (!safeProgressLine.test(clean)) return
+    forwarded++
+    try { write(`${clean}\n`) } catch { /* best-effort operator telemetry */ }
+  }
+  stream.on('error', () => {})
+  stream.setEncoding('utf8')
+  stream.on('data', chunk => {
+    const parts = String(chunk).split('\n')
+    for (let i = 0; i < parts.length; i++) {
+      const isComplete = i < parts.length - 1
+      if (!overflow) {
+        pending += parts[i]
+        if (pending.length > 4096) {
+          pending = ''
+          overflow = true
+        }
+      }
+      if (isComplete) {
+        if (!overflow) emit(pending)
+        pending = ''
+        overflow = false
+      }
+    }
+  })
+  stream.on('end', () => {
+    if (!overflow && pending) emit(pending)
+    pending = ''
+    overflow = false
+  })
+}
 
 function collect(env, workspace) {
   return new Promise((resolveResult, reject) => {
     const worker = fork(script, [], {cwd: workspace, env: collectorEnvironment(env), execArgv: [],
-      stdio: ['ignore', 'ignore', 'ignore', 'ipc'], timeout: batchCollectorTimeoutMs, killSignal: 'SIGKILL'})
+      stdio: ['ignore', 'ignore', 'pipe', 'ipc'], timeout: batchCollectorTimeoutMs, killSignal: 'SIGKILL'})
+    forwardBatchProgressStream(worker.stderr)
     let result, messages = 0
     worker.on('message', message => {
       messages++
