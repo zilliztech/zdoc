@@ -12,1212 +12,6 @@
   ],
   "records": [
     {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "5a63c461ea38139a0877d4cce1f66693310990dc713a0aace381dbda29ddc303",
-      "targetHash": "e3a44b613bd30a37d7d452edd2cd3fb2e6456f09e3c3e22830597193a629dbcd",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-delete.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-delete.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "fcde092b8e732e3f8ab4fcbdc4f05259e5f0b00b06b724ead02a1963edc87db0",
-      "targetHash": "dbb319b4285ae54fb7814f764167424d406682488a81a7fc3efd66385a977a88",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-describe.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "5b6d1b4a352dad7f80b32a1f3f90e7b08340c9f29b74b21fd13c6622fc4d80dc",
-      "targetHash": "71fc2d366d1ce6a597cb7ac1a9ace89c9108391d7fc6c4b8746197de35b5532b",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-describepolicy.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-describepolicy.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "d4a5adeb2c0088f414048c12fb6225e97e76485d3f8f33dbc5ec4cea9fe236a8",
-      "targetHash": "6d26de71f431652dac2365aa1d028086da7734cd936c43cef5d7ddd5866332ad",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-export.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-export.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "5209c9a1bf437c710c4a39b7f52bb7ed5191a38a63bb11e12a5c2b20d5daffc0",
-      "targetHash": "4c5b303836ba5fa4541630159e3ed444a0c223ac2f6786c773d5914708e6ad78",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "23f62fbb9866247bcfbc76fc9946b2bdc98347db696c22675d88982dc0b91cf8",
-      "targetHash": "6a782f7dcd195ea068a0a874cef55653f139723e5fcc4e87a2d0821944e38dac",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-restorecluster.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-restorecluster.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "533b0cdc2b418a8e032925409a6f272d8577854d5fbcbcb20e1d3e8365666791",
-      "targetHash": "5717b434e50047f3fb04308776f3adeca065ca07c81baa0046530b7f141cf0fc",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-restorecollection.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-restorecollection.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "16fa991e6d1a7051cd5396592e1d3f1a25a654a33892473b8107f8e967287fb4",
-      "targetHash": "01251b6544577658a7e524c36dca7336328e61217129eb60cd862c609b67aae0",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-updatepolicy.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Backup/Backup-updatepolicy.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "3bcc4fb1bdfc339462e97e39fc2b18616d1cebf3cc4012fbf7f9718753804d0f",
-      "targetHash": "0abc2725fc6866ded26cfbcb9484a6ee8dd2e02db434be396ce8f407defab1b6",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Billing/Billing-bindcard.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Billing/Billing-bindcard.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "d51f98a86b679ec7ebb4a5ccd84fcaa9b9604553cc45c1adb92ca1a86ddffc98",
-      "targetHash": "d1517cab91b047977e333c932560d7a59bb48485317e7d9f45570ad5a2ea951b",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Billing/Billing-downloadinvoice.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Billing/Billing-downloadinvoice.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "df7ce7285f745458749efc1c9bf69b670bdda6283783139fb1a5ca7aa5a8d472",
-      "targetHash": "e53ad5913a8b30c733ec6c1e1aa866a79c69869acab440f0be4149eefb25ff3a",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Billing/Billing-invoices.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Billing/Billing-invoices.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "a44376571c5550249b915fc88fd8eb35b5423131c2539dbec886e161eecaf910",
-      "targetHash": "3c2c144c0d25100990fd3cc730d7fcd65dba91bbe5720f103ed0697483512943",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Billing/Billing-usage.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Billing/Billing-usage.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "78f4c93f4a4169a8123784b2c2fd2ae95269f7653595892694b629be35322aad",
-      "targetHash": "ef65216c4c28c6b43909c219cc72fc4c1a735f397964fe9d8973e264be5c2201",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-create.md",
-      "sourceCommit": "18b679e838d236517b3b1300351fe4f2df0f6625",
-      "sourceHash": "494d992f8baf6f295c6936e1739a30eae5ff5fcf7bde00b08fba8d44fb55ae09",
-      "targetHash": "eb5095624291b4e8431bfaee9d114c4ed9fc800f9d66730f0f7657ed2b7f989f",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-delete.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-delete.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "6f684fdf9b4ba31842e6bc7be50ec7584cff2e137da9e370a37efa17388285cd",
-      "targetHash": "c8efe82166af59131c24747d6bad6e79e86654cba9ad7cb2390b9f76db1c6fd3",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-describe.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "e88483b39c2b30864e976a34f89a16cad2038fa3a5dc08043871896730005cee",
-      "targetHash": "83cf56508b09e0c93cad4d8d69ff96ee403a2bacfe701743a9d1541292074e5c",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "be19d34cf535165c8eb7290b4ba9824040c813d8bd5a79819ca5a0bc17114947",
-      "targetHash": "69a86cf78b529d6916e4fd5a3c6ef8e85dc550d4604472a5d0cbd826631b0465",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-metrics.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-metrics.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "facae742b9d02d487abeba9bfd34d8e3f021c08c1ec1efd2cf024b09ba00ec2c",
-      "targetHash": "d8273cbe211fec8a2fe0450e5df17bbb60785cc52db78ac105560a0cdfd135e5",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-modify.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-modify.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "5588ad4d200676693ed0efad02bfc825f7ba7e1aef1cba5c1f24c2360c0700a8",
-      "targetHash": "54d659b28bd54a902fa3748db7be8278127df1eed2a34fcd5a32318729469ad7",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-providers.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-providers.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "499cea97bb6f71af463b51ec13783bdd175da78d6b0738d839eaec8a70c4e314",
-      "targetHash": "095d1477c098a391688f503cf5004b95cd3340f25f3155e00f7b2ee143c5913d",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-regions.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-regions.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "4ab9b3fb96ff65c6915dae1e23afa9ff82f756748bd38f41c1ab9617e4492926",
-      "targetHash": "8ea52c6f5c3355873a967d8061a41bebce8483f4c159fae4fd8ce293a9523f5b",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-resume.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-resume.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "cc3c3f6127b7a52a251244a2e546a49a2b3469ce5ee3566f50181914ecc67bed",
-      "targetHash": "6e1fd51fe9c54ee906014e64c9eea89cef0dcfcf33000d8e93b03298c0fdc976",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-suspend.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-suspend.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "15c939aaffa351ad928c33c777f2b3d3d5b72f2f98e5bb26532c1f58b45537df",
-      "targetHash": "c49f441f0fcdb62b9343da4c44d4784af2ac35b3ac1c81a94398231f165015fb",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Import/Import-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Import/Import-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "0a9b093bbb634e2f6ab43005399abee3d0881a376fce726922efa429d98334a0",
-      "targetHash": "433c60fdfd1cb623722d720ed729d66ae0144d4b815c9fdd4a35233b25667a69",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Import/Import-start.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Import/Import-start.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "b7e23567541865b172987dc79284ed12b2269557ac9b946c38e26d18d3fb0a32",
-      "targetHash": "c3e04f85435a8208f20174da605f97fc02975c66123dc357864603ca03d07124",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Import/Import-status.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Import/Import-status.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "f913a10f0795810a28f8030130fadca6e37aa460e226b017512a23719d6022e3",
-      "targetHash": "8cc8c628d2a540bfab985d0f1cc66830b37a63c2868e6df0a0a41fb12394e81f",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Job/Job-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Job/Job-describe.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "c6c9aaf08939dd2f80259f32b0f8faf14b7271f7d1f5213456d7425478a007b5",
-      "targetHash": "0456b59f6cc8b53563fb119b351ef66a6b432b1428b19f2804a727c19ebcc1f8",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-OnDemandCluster/OnDemandCluster-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-OnDemandCluster/OnDemandCluster-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "b606790a538ea0442d337f2fffa5d03a8241e92165bdf09d8fcd3cc030436380",
-      "targetHash": "383dbe86deacbdddd22c88bb23c983f019f23cb2826f3ea8618bd51fae825299",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-OnDemandCluster/OnDemandCluster-delete.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-OnDemandCluster/OnDemandCluster-delete.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "12de86a45caf44d53810d748fe17024d8211b489d21308ae3534e3d02a1c90d1",
-      "targetHash": "bb0002132d980b27654e299b13851f85ad8fdedae77f9fe0d15c201462b6b4cf",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-OnDemandCluster/OnDemandCluster-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-OnDemandCluster/OnDemandCluster-describe.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "3e672451e04b70b1930c1d20f9c46a45aa1dd2d7679d98b122f53dc2eaa44031",
-      "targetHash": "ee4b8b40615990e5a15244bc7984d2997dd096c0a29cf3855b87443c2954e869",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-OnDemandCluster/OnDemandCluster-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-OnDemandCluster/OnDemandCluster-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "8c43c840c14c372cc611b9467819ae2de134ca2d55f3f0f553570a94b97522f1",
-      "targetHash": "1097726e1d438bedb5b4a54b9b9695bdd865867606c801dda68648aab868b282",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-PrivateLink/PrivateLink-addwhitelist.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-PrivateLink/PrivateLink-addwhitelist.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "8123016ec0125a246c569c307ecd58fb6955cf3d5567319e552985f7d83f9dce",
-      "targetHash": "1b69d741fcbdba7579aff5aa8d6fbb380c1572f56127de052569c6a2649f2e46",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-PrivateLink/PrivateLink-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-PrivateLink/PrivateLink-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "8061b05b0a7566a2ea4c7c3ae2ca3a45d611e99723d70b44246dc5573f411675",
-      "targetHash": "32bae04895624105c66ad88406a1a094b442e55c646998301b7bc9e111231e0c",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-PrivateLink/PrivateLink-delete.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-PrivateLink/PrivateLink-delete.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "b552212a831fa3273bb7a19c26c4623e02651b7d2f511c3d2d231ad828b5973a",
-      "targetHash": "d684c795f555fa75af27e8fee029ed3b6fba855fe0348b3e8d2af12d64c26f23",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-PrivateLink/PrivateLink-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-PrivateLink/PrivateLink-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "7400c5e60ea0ab7b6e28d74e0bc8f66e81281bc9f80b1c77665058a8a2a0e383",
-      "targetHash": "3912f26ea1bfddc1eca07864782b51aaee8a3136d6bf6f1092a3fc455d2399f1",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-PrivateLink/PrivateLink-listservices.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-PrivateLink/PrivateLink-listservices.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "44b1d87713a9b80d2d51303a5b7faa79a7ba2d811ed77f033d892479486c4dd2",
-      "targetHash": "a31c48512c8e0bab5f68d6e404eb49562a7903f603b181916cd71ec0076f0670",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Project/Project-addregions.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Project/Project-addregions.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "78aaa7ecca54823c5ad0248faba77661cec9b6ee2c2445b0a1fa6410d696fa60",
-      "targetHash": "d23d72fc6d399d340e19c204cb0101175f93a43d377ecefe24d36e479f764bc9",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Project/Project-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Project/Project-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "aa1a06ef6456ccbf47549dffabebc036a64813cfa07b366a1f3a3e4657c5b55b",
-      "targetHash": "a4478129059a4056d55bc3109f0f8e182ee7dbc9559251894b3c5a12f9be71ac",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Project/Project-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Project/Project-describe.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "ed61717de47ad649d6b17a9502c006c2ddbc17450d0318dafe11e163e1481aab",
-      "targetHash": "d932879e30798b877d8132599a821067533e7a013de75dbe8516ea6ce23021a5",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Project/Project-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Project/Project-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "20f33ca43ae63542a90a283ec9c2c92d37f23df9c9061d8fb65df833d2b97a74",
-      "targetHash": "d3e7588e100c1636973eee96199a58d29f175d95ddb46ebf8e5cc6570b699310",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Project/Project-upgrade.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Project/Project-upgrade.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "9ae68f172e5878268ab28b81678697e9a00f4a80c676705dca8e7af71c416d14",
-      "targetHash": "9ac3a0fd64ef6e88532dc4881da64b6f9c9715fa778543d90ce5827f85fc5219",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-StorageIntegration/StorageIntegration-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-StorageIntegration/StorageIntegration-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "e35929aaeaeb5c6b15892d86dfb1d9e8d6e1dc323282b03650e089bbfdc94a21",
-      "targetHash": "6114808b427c769ae45bac37579770bb9df3c5d9e8f0aa48513b8948169e7629",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-StorageIntegration/StorageIntegration-delete.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-StorageIntegration/StorageIntegration-delete.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "6475bfaaf08c6669a51a4979da07b06b21e67beb3231dc95798b37c9820e2acc",
-      "targetHash": "2fabd0053a5fae17d1ad8b2469aafa75a43b849e26127adca808721f52222db2",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-StorageIntegration/StorageIntegration-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-StorageIntegration/StorageIntegration-describe.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "d7ac97b3da0954e568ef1aef2e2775b5274ed05011449620069da727b9592993",
-      "targetHash": "29073720a0618e39eca98980d3fa13a33a6d245f71f6af2d267f6fa105483e40",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-StorageIntegration/StorageIntegration-generateauthmaterials.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-StorageIntegration/StorageIntegration-generateauthmaterials.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "1ebbfc44356d7882925e8b6c1bf90b86090e938c1af93aa6e7616a98aec3e000",
-      "targetHash": "075cd35a05d8196844349c0b94737549acf83f8aacd54720900321ecb95786c2",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-StorageIntegration/StorageIntegration-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-StorageIntegration/StorageIntegration-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "a167964818cea6a5f1c9504fe6a1930530c6c320136f7402ffa92092772d46bb",
-      "targetHash": "166bfe36035c19170e493b1e9bd08d25fef4615cd6a5aa163c934fbeabd7a916",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-StorageIntegration/StorageIntegration-validate.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-StorageIntegration/StorageIntegration-validate.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "6622342a08ff0e5a9d44611fbed18dcb85836b0756f81bd4995eb2f677ac5873",
-      "targetHash": "001a60e1764706686adf707c6e50283d300b02942409301da1aa1fc854460709",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Volume/Volume-apply.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Volume/Volume-apply.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "18d63763f42530af4375a04dfc81b267b7bd748a46a7f42595dd20c46ee84034",
-      "targetHash": "bba980db5b00c647371d293c337f53c17b2787b07eb43e6b817feab0341fe140",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Volume/Volume-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Volume/Volume-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "c6c06b4cb914281acc1da08a9833a5618a33778d2b2a85a8ea40e340809fd183",
-      "targetHash": "951c3726e1466fb01de41dabcce98cc4d21b0a078fe58f296e666e935c104562",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Volume/Volume-delete.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Volume/Volume-delete.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "a34cf8136801f92c2bde83f41af5f6bef117247672da8cc122374cb8ed97735b",
-      "targetHash": "6ce1b7760ad6a36954b28465b3f3ed4819dabe47bee37e709b767f5bf221e000",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Volume/Volume-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Volume/Volume-describe.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "1786517673ecc3b73a96296fa1ebc36d303ceea9d68387cce673fd03fa7d4ec4",
-      "targetHash": "aa3cd2f3b07f601a99c0399db7da9314e3d4b773adea7094a652b81fe9bc3f01",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/CloudManagement/CloudManagement-Volume/Volume-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Volume/Volume-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "91006702e93d0d86e602b73fe08ed760c01da1bae68bdf670c372d391fde41d0",
-      "targetHash": "9a8dc2329218e5ee11df168fb818957682b73796a28c5792851a075d2aaa73f8",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Alert/Alert-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Alert/Alert-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "23faa1e579e049529ab8a5885472366ebe675a6e302afdbeb08583ed2c7c0fed",
-      "targetHash": "b73840198de77db66c253f80aead8ade22131a7fd758d3526b3418dbf672e26d",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Alert/Alert-delete.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Alert/Alert-delete.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "fa7eedadc02363746056291e433504c3fbf49a2b7f5c44521ff90b7edf8c74ce",
-      "targetHash": "d538353946f617093a73105a066f984508ce9364c9641d9093017ee502301a77",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Alert/Alert-disable.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Alert/Alert-disable.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "821e4d7a6743b66f10ce56008d4920495ce9d6ff4a0d4dbe3795912057635e65",
-      "targetHash": "67627f0b339eb85ba3e60f7b3734e9452b8d75ffb79a31dd7b83cbd0da891a57",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Alert/Alert-enable.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Alert/Alert-enable.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "59c8420834e045a9b8d4c3507ad211f0952dcf78f4111bfbe834902b4eb5b5a3",
-      "targetHash": "d624f676e4d6e4cb45f69d3cc1ff2d729bad0466b4e21fed31d744c75d3bf0a6",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Alert/Alert-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Alert/Alert-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "7003943fd0fbc891682e20728f30814ef4aa6cd415c36bcf7027560c289f98bd",
-      "targetHash": "af177c8d5302a111d2b7db78e3e4fff3462f8c3c7abb23bcd6d4e1a0d9fba5a4",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Alert/Alert-update.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Alert/Alert-update.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "b474f806acd8bd374b02ccb1cb5df39a937858cab43df5538101d4d321a114c6",
-      "targetHash": "df9fa5a0197413caf27855ebf39d4b2fbb14290cf75dc4e71609ec606fe332c2",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Auth/Auth-login.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Auth/Auth-login.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "b7c12a98de24e7f16526b8672d4d7fd0ba25bc519e9a0200fe40b4f9be50fcdb",
-      "targetHash": "718f5c07f249c1820c508c7561a7848d450356a0a15946e64d3e1758cd5977b3",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Auth/Auth-logout.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Auth/Auth-logout.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "364e35194b39944eb261926da7d3da69605a281c86e3f82ca63542001ce62277",
-      "targetHash": "5c0c7d4193022336ca8fdbd4620467bd09ec93430a90a38ce0d7fcdce43c5f5d",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Auth/Auth-status.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Auth/Auth-status.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "1dec887c8cc478234c207f322b2c5794ba671ddb1855fc9bec48d7f7653ab74b",
-      "targetHash": "ae62c4dae882327816dd6df7ac77244a249da05ba5f36042e3907b53a52d7105",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Auth/Auth-switch.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Auth/Auth-switch.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "748eaf320296daaa646778ab1263f272f94443b22a8acea2f3fa8633ef63c662",
-      "targetHash": "38a2700d563facad40cbfd3d0f3babcca3876d8b7c9b64e51b0fb4bd20c6ae45",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Auth/Auth-whoami.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Auth/Auth-whoami.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "42b8fe94f4263b64a068ed23d74926497fb80b6b4e7526f7890d5cd57b7c7f54",
-      "targetHash": "5db92e96dc3010d251751c4c31b7f7e20a5ae58752944a397f305a19fd7b74e7",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Configure/Configure-clear.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Configure/Configure-clear.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "e025b192ae1de0cb78ff18a5470e410b060bca92588be6f61741ac00b7cd5998",
-      "targetHash": "1074da01c6ddcc77034707c31e81ce5fcf40dd68eb4a62425f8170ff5380e2ea",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Configure/Configure-get.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Configure/Configure-get.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "40c271aa7bd157b4497de5bae60e105d4a23f38edf207d3366e0e73a9af1524a",
-      "targetHash": "2c0da85cd74e3d2638289157654cb65548831814fda1a0692b3366af4de3478d",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Configure/Configure-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Configure/Configure-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "353f36f729cf98aa64c745603de0e736a26995b6f68f68b3b58c95daf6c2911d",
-      "targetHash": "9c8935bada11e413ed5bfc763b623ddc59fa1f4c04096096234c79abf90f2e1e",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Configure/Configure-set.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Configure/Configure-set.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "153e0129fa17c2bde532b3d2442d5fb556aef1140d53b6d9048cabeb532c18e8",
-      "targetHash": "cbf35ca63d077c7679351109d654135a866eaa3f1b35a341544ca8d3948b0195",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Context/Context-clear.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Context/Context-clear.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "4969a3a79bd731e6882b497797d78dfaf8436fd28d148272801559f5c7bb1f48",
-      "targetHash": "2d437b75830743bfd57f673bcc6ef4d7e5da26c612c241eb557d4339dbee2cb5",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Context/Context-current.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Context/Context-current.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "22f3ebd8c6fbed6826bda5e2576f49ed76b7015c61e1705d84cad36d9485611a",
-      "targetHash": "d9967f0c182a58a363dfd39cc5758a68e43a821b6ab8953ddd9a566a88ad8a4f",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Context/Context-set.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Context/Context-set.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "987abe353dbc31ee673672f021893fbe7c091af6644740c9c8afedbcd0657202",
-      "targetHash": "bb004a92501b7d01e3a51fe2383d1179384d11533bbf9a79c12296c8030bcc50",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Global/Global-uninstall.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Global/Global-uninstall.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "4080d615482089d8917c1ed53ae6bb79730a55e1594630991673d7a8b83fb49f",
-      "targetHash": "caa178ddc82e161ac8f7b6bd014a04fc841e92e6aaf8ab0cbf3ad975e2b224a1",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Global/Global-upgrade.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Global/Global-upgrade.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "e03147c56f7124a474ee55f656cd036f7d3a9e49e366dee7a881f203706a74e7",
-      "targetHash": "cad380f9e91ac0fcb1a688890beb749536ba6ab6bca680283804b9991c2126f9",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Global/Global-version.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Global/Global-version.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "b70e43032ffbac81d24f55172698732fea3640ab23503345cb6247539b446e87",
-      "targetHash": "81c456e437ad7f80ef98e8092aaf48a334d735fbdb63674e8919f3a5fa921952",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-History/History-clear.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-History/History-clear.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "ca24b135d18cd2183abbee970afa3a748a09913f55ec4bb0a895ddd945325fc0",
-      "targetHash": "b3e8551188aa071cf1622b8e9871b428d47db5bc1e88a6f4aef2bd13f060bb1d",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-History/History-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-History/History-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "9923d8155610fb0622205a73d649c4926827919a993fb930e6a8774f7421836f",
-      "targetHash": "8cb2d5569adc05c4c812136a6ff3b4dd553eafd7d007580a3b421aaec6f189f9",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-History/History-search.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-History/History-search.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "fb7e19cb8bafc257ac8da40d41cd54fe052976088ea72dbe0f348c938c5329ac",
-      "targetHash": "d8ec92d40213016bd9a4f95de3350a4c4ee98ebedcf8e737594cda88b02224e7",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Configuration/Configuration-Quickstart/Quickstart-quickstart.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Configuration/Configuration-Quickstart/Quickstart-quickstart.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "21420e3aa7cc668370e95c219c2c9cd556d8249c2f30901bf795e1a99f1ed87d",
-      "targetHash": "50feabe05aa44e60e11e8b7fb67dd6f433dececbb499ff69607d0940851518e6",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Alias/Alias-alter.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Alias/Alias-alter.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "d66c292e4cd2d9d636fd839440e37e4262295fec411175ee5fa5df8646dcb682",
-      "targetHash": "32b55053dc885551e2bd65af359dcf11f8583fee1d7793d1596a712ca2175cdf",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Alias/Alias-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Alias/Alias-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "fd4f49146b0db308e4c64dc5ce9fedd777aac93a40c7553cdebb7d74e86e0599",
-      "targetHash": "e019a8743774e2aacec37f13c67017d3f56b30077fc31917b3e57418ca388f13",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Alias/Alias-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Alias/Alias-describe.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "23d1e3923714bf9600e312a984163573673b1c192837c76a9b3ec7407d982627",
-      "targetHash": "58028d4292517b1693426714adb6f62d6b0bc54e70fa38a0cf71547543034329",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Alias/Alias-drop.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Alias/Alias-drop.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "44462e8de90ce97accef7ea8ade1a219809048fdf93d932fe5a11072549d20b1",
-      "targetHash": "c1ed5858aaa030109d0f857188516d908ae7f07596b4dbc79ae3bc027224098b",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Alias/Alias-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Alias/Alias-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "70d1e03b83c958005ab0fc53350c891927b6584c9732836b2f9aceca442d6d50",
-      "targetHash": "ebf7dc29531f9279774b4d28d576f54517e0f112459daf3ca48de92881822f7c",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-compact.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-compact.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "cae105a0600e765bbd31cb0d0a3941a2f14749d9792eb0f5e534a6c1c2fe7ec5",
-      "targetHash": "5f84340f55876c82c0118572a7f07dbadca91ed334f23f2c92e530a0b7136cfe",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "eb7bc0be2389389b981537eed389b9c91680b1b681ecd730ea20ab7eded4aa07",
-      "targetHash": "1e0bbfb4c612c5013b4e8509cfbc9c3cf3923359b912c285d17436d9f5d538c3",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-describe.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "d21c358f4552e09052d2bdb820b197e64ca44f01cb985d26b8569e981d05d30a",
-      "targetHash": "cafc47c184539ad3f0ae50ad56d375131c9c9473d9a8f10d51453f4a701d2910",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-drop.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-drop.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "77013cef4021d3e611b43cc6d1e974bed229e28d418c992087bd1f811d2ff746",
-      "targetHash": "504d29ab6f270ef9239ce38832ee788e60f8c7e6344859f05dbca273dc613196",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-flush.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-flush.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "42ee2be8b4d39d1e23458619923266225ec52ad4868f6eae0db2f10f92777ae2",
-      "targetHash": "6091edea9153268a974bfd45527b1d4d41c6b897f26988e2695210b09b45871a",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-getloadstate.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-getloadstate.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "91893d27c56ba61fe25caed84f48f7e99d626781e753f7b749ad0598e19eacb5",
-      "targetHash": "9758c219991b82f6c0785ff3134fea93955a881035296670e9f85acd138d526b",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-getstats.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-getstats.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "d42bdc2db696a83a088471f13603b0c55d8a7815a42b6722a4b1ba61b93d110e",
-      "targetHash": "260c046b4102ff23e79cbb20164edd4f2f4b89ee84f8863261bdc41ec7281498",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-has.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-has.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "301f1dda64b489a06e777b447493988ae26aae793cbfc61e8748bd80cbf9c368",
-      "targetHash": "77c6d4108767f51ccfb2e125e16f31f27833c987fd8c9578682bfa58fd3fe576",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "1b223029b120804e1eba0f312f34f377029c37ab5f84e15887ad10c266a80f48",
-      "targetHash": "f41ca81499308379d3f42a4ab8fa02d871874a68eed51678a2ab2dec46c1fc8f",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-load.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-load.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "940cffe93ad8c014d81dcda59b9283147d6da78b7a4d6dd789b02a2f30c9f304",
-      "targetHash": "629b05c2d5ff78f74ce62dd48832d956b4069ba4361cb0fe0960eba278aa55f9",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-metrics.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-metrics.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "5aacdc0bc2a0b14733667472cfc47a695984969dd8e2b5004addff07fd3bbbde",
-      "targetHash": "662f88025b4d0e1323afb7dc20614e73fee64cf16e395b6148c1feef3600556e",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-release.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-release.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "be322391c2a1c5672e1bf7b57255d7db478755890d38d5c7f430fb81ce02592f",
-      "targetHash": "d5c0f922019c04a056d0eb5ab1f6ac369cc73e8525b2d5f89cdc732c1d603a55",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-rename.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Collection/Collection-rename.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "1f672d7e0418beee2cb6347fdd3a4aa283b4d49d5c2a7d4299f2b770da0531e6",
-      "targetHash": "3ec699e45c32bbb780df0ec6a2fa899d439584b8cf716e07996a3e2a613753db",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Database/Database-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Database/Database-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "12aa27d63150818cee617b41d33058e863cf28a7252ebea5852a7307e61bafbd",
-      "targetHash": "83e8de129f54e31cef0cc6f6856fa2cdde9c4c1a67f2c2eba38437b3822059ab",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Database/Database-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Database/Database-describe.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "6db72ee7c454bfdf865970479c73885d7c730a005b071bfc4645a545bb1662f7",
-      "targetHash": "cae245638bc55465bbc28770d643995d4c924dbedfa96f7b16ba1f29113543a4",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Database/Database-drop.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Database/Database-drop.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "30ddaeec2a755bbf1bb8a9e664b43cfb3d85c6c02144203f2239118ab66184b8",
-      "targetHash": "a4fb178c96566ad9858c1c7d517b3e3cb0cc5b229a38df3fe8fbc0ec80f2f9a7",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Database/Database-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Database/Database-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "116fe5f632b29ba1954dbf356ed6e1df415fc504ef4ad727363ae7f2ce499b9e",
-      "targetHash": "1955a6dcf8c6c62214e03f6ea24c4467d00e7609cff36c9fa10be9b397d31a7f",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-ExternalCollectionRefresh/ExternalCollectionRefresh-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-ExternalCollectionRefresh/ExternalCollectionRefresh-describe.md",
-      "sourceCommit": "c76cc8c6604049703a02d79a0e5c1f5ffcd56352",
-      "sourceHash": "cdad45ac4ff8de4816b774a2e1fe1a2cd1594e207857f81b575d6b87d380f98b",
-      "targetHash": "6ae963f987174649725b6a90804595263d21356a6728a0978a2519e4d1f58d10",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-ExternalCollectionRefresh/ExternalCollectionRefresh-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-ExternalCollectionRefresh/ExternalCollectionRefresh-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "0331fa1d833b585202bdabdb22ad31ec99417db53e1873c292e55c29a945c189",
-      "targetHash": "9c49fdebbcc7f9f9c1b8364a58ec2b29002038fb598959fc9b016766c4d4aba0",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-ExternalCollectionRefresh/ExternalCollectionRefresh-trigger.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-ExternalCollectionRefresh/ExternalCollectionRefresh-trigger.md",
-      "sourceCommit": "fc5c164e41eedc5c684a4b6a81e99e7e63dcfb89",
-      "sourceHash": "deaf941330b1eab50033051e653c8b47556dd98fed9502f48ce9f42438d7a5bb",
-      "targetHash": "a4f9ca22f399b5d9dc7eb446464ccae102bd924690d6b41a6db6d33eca27387a",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Index/Index-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Index/Index-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "5b6aee443127851e469f631c219d34c269f35fd0016b95e2c943364b8d26b83e",
-      "targetHash": "60e1fb30648dc1daa97123435bd15dcb944bf35cc3a2a6b693eab3d56fd414c4",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Index/Index-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Index/Index-describe.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "d2c611e70e3a53b5b258ce4880881a4d2306072ecbb25eaded9f8f1a2bce5651",
-      "targetHash": "ce2910daee9ec0cfdd4c4c93308ecd0495910b07bf10a6206dd370a5044a44ea",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Index/Index-drop.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Index/Index-drop.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "2ca7c8b5c55ee8f89e492318af3696037c7db59dc60f25b85036f7328d76934c",
-      "targetHash": "aabd1fcb0056a5c2032721b7908c160183c61ca9f44750d86c4a1dfa7952cdd5",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Index/Index-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Index/Index-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "5f6e6b1e8258d17fe39289d997ed5b507282cbc86d68809c3d5f19eb49c68e1b",
-      "targetHash": "ffcf080aad0ee45799e08107c3a6197c4d535ac764c8f8d01c6e40290c0a2b25",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "978ee2b8e1b3bcc66c5b33791f76c44ac37e8409fd5f6541ebdd8c93c2ed5189",
-      "targetHash": "88092ff48454a55b037ef0741666e365ea77d842e364b7649c730bb3f22ae865",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-drop.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-drop.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "9fca7f313b94b90bb24ad008b50c9234e780eef1d524d403c9643bb35987e2cd",
-      "targetHash": "07f29a8c7ceb6c2d8b21603075fae34c747961ffab7de5a20f5c0e697fe2ccbd",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-getstats.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-getstats.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "eb911d40f3868397c67913b09ff1977a85da38beb297ead4cf5c86bc84559745",
-      "targetHash": "479eca46f3b250f1127322ad1101777b1dcf691ac55cade62285839328f124ff",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-has.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-has.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "f9b6c8c7638838b2899e63a001da7f7f3ea876f1f8193f6e5241055232f30a1d",
-      "targetHash": "bfeafad8d5e80a31d3d1cd633d1d57909a2ae4a29faf4a1ba228de16cd989ba0",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "98e3a0a12aee8b7669f5225d4a3125c10b1715d23a05ee313d935ebc8c4bfbe0",
-      "targetHash": "ae0c847aebf1ec779adc2d4bb33b983c5239b94e840dff1efcc26079e16c19e3",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-load.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-load.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "93007b13f49dbb6bea1727aa7cb64d0f7f7f7f2082544c5d751397a8ea0a7b25",
-      "targetHash": "fab9a89a94769d50ac5cf63b39972bfccd9d2b13a8e25ddd02fbb81be290da17",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-release.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Partition/Partition-release.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "dd628623a929eb7023a220cee5db5441b0a9593f91e49b0503e6787b80977340",
-      "targetHash": "bcb05a58cf66bf37fd1723d82ea04d1f8850aaade9625b58c8137c28e0de8cfe",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Role/Role-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Role/Role-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "4563741f7a83ff237e6c14a18cc706577beddab2b1b653bc14a4fb78c107588a",
-      "targetHash": "369d635ea67becf297e0dfd29a5a694539f201f9003f62d4defa746738d00c9e",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Role/Role-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Role/Role-describe.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "37225a0336114cdf97cb369e2dea2b2af22aab95b6d7d38b222edb9961bf3d97",
-      "targetHash": "5507494eb1b031bf967ba5be231cb9b5ce1e4686682a0369a617bbe9b5b7dd7d",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Role/Role-drop.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Role/Role-drop.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "e7c4be3f042372d80a757ef455570cd7d51abf6f4c5f6af27f0a6d9992eb110c",
-      "targetHash": "766988588352d1b7db8075e8f437f8097cc2ff8ec4cd285e7c0e9aac79297b22",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Role/Role-grantprivilege.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Role/Role-grantprivilege.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "8ed70744e926f0f03a64431c91c2550ef96440c21f2bf5413336a88dafd84004",
-      "targetHash": "551cd0db427cad1cb4f0a57f103b4169b1dda6bb6cad06e974a560826995c262",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Role/Role-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Role/Role-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "b2fde467d509d50f4841da910e4563d77c8e6e0e0b56b89caa33d49812b173d4",
-      "targetHash": "039901626d20414bd409f21b85858548f73ef3d062222d0b1ac09f073b5e5a1b",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Role/Role-revokeprivilege.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Role/Role-revokeprivilege.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "a938e0cf10433d9703401b4029453cc5e764f8f6917508c2ec753033dfe9ed3e",
-      "targetHash": "2863d8a34a29eb05488886a70a5dcff9468b0b480307392c58ec3409bf8b4528",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-User/User-create.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-User/User-create.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "fae6051e5acd0fad8eb71797a8a46df5200e6c911adab45bd2892fcf96f62a7b",
-      "targetHash": "f7beff4e3cb4def6d86b0ec3f5cab970635a795e923fa8f1fc77be7ccd6ab8f5",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-User/User-describe.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-User/User-describe.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "bf982853cacfea9295ed9b7a664901210d8af7445cf25bd6193eeece0d806bbc",
-      "targetHash": "7c0bec281433197080eb3f2f730b9a83a2f611559bb6aab11f8578d6b45c5953",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-User/User-drop.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-User/User-drop.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "911e84fa3fdc68c6289771d8df058ac771af67247bf6403a952600603a6a4588",
-      "targetHash": "ce50c7cd7a8351a47644f2bfefe8c06f80f06978b2ff34bfea9875cce2e2b490",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-User/User-grantrole.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-User/User-grantrole.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "b50961716fafa8208e1a52c32f3d0a01f54159d240b97e1a511b1fe8e97b8042",
-      "targetHash": "0c980b764817b2f8cb7a15d3d57d03dd5c8aff890089b7637000a23a36dcfde6",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-User/User-list.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-User/User-list.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "21e9c95249b9a52e7d49787e729cb297e5d1d5133e67fdfbdad513f8405724cf",
-      "targetHash": "a6a2a1b037922b1f23f8e12ad4cddbe82e6279b34f551b0fb9db3e0a410f6968",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-User/User-revokerole.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-User/User-revokerole.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "d0197bfb95c0eb20484444aca24534a30df7dfa0c644a55e142f276a624f716e",
-      "targetHash": "a07c5e3601a0529888d837dd716b0243e28f2502adf7eb14cc87fbfb51ffba65",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-User/User-updatepassword.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-User/User-updatepassword.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "90e6715e361964e9774c22f36f7537379d1a54e54b96f1122cc7cabc655fcd80",
-      "targetHash": "0d09add648b5aca839aad6b692b4a346c8e4e24fbdb2cf58094da0eb00c973e1",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-delete.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-delete.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "f4d1097e55169c8b5d5a4125205577e5da77c4c8df6eb899dd98f52ccb4e5876",
-      "targetHash": "0d5fcdafebab1f74310725bc388e6c90270547c362c43180daf498f12404d323",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-get.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-get.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "1605098e1717f5295a7af2399c90199f1f31e9885ffe0888d08dee6d5db10f51",
-      "targetHash": "0719b5d0f5040f068b469488077382766a4d9333fc45cd9e016223b95c40896c",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-hybridsearch.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-hybridsearch.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "64a5bd24df5705fce2cb6b526d7be28fe0b2cba8a748b318df7e7959f482e2ea",
-      "targetHash": "a7eff43ea15d5c1eef07b05d9713eef9f58be517b2726e2063cd9018ecc308a5",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-insert.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-insert.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "1c9e2c72168b38b9f0e35c7acdba00f6942b7477e0ed01d350f3de7dad7e599c",
-      "targetHash": "033c7d2a102d2635fe28d510df2f198a21a2c26523d09e50e5b021805c31c37f",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-query.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-query.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "0218acb1d0515a97f56dfc1abe63bfe7bcccd05aee3e2e290bd75eac483417c5",
-      "targetHash": "251457edcff718047f0a7636d67424503ef85595467bae51daa3236d604f9524",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-search.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-search.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "90610137e268c78a39b57d2c0d987be59d17019d518023159e6953e6f5ad89cb",
-      "targetHash": "dc096c208ffa2e7821be4b5aab4ba291ebe6ad323fc22a859b102f908ee0df08",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-upsert.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/DataOperations/DataOperations-Vector/Vector-upsert.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "394bc09160de41d13cf92dfc0cc4ad266357dddb1365e24f3aa454539004b8a2",
-      "targetHash": "b20cdac333548f350b84480cd6a82a933b133dbcd1ccc5b44e00fc28f52cf270",
-      "status": "translated"
-    },
-    {
-      "manual": "cli",
-      "sourcePath": "content/en/reference/cli/cli/Overview.md",
-      "targetPath": "content/zh-CN/reference/cli/cli/Overview.md",
-      "sourceCommit": "cf43040fe88481c116f85a8df9193ed889085c34",
-      "sourceHash": "a180c5ee20fb863ca6647094f68f5afe52a5f5186e68f3d57304bd2e5c873d3d",
-      "targetHash": "10d8ee139276712027717a4f5df2eafa459b0293f883d60f711dec34bd4436e4",
-      "status": "translated"
-    },
-    {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-AlterRole.md",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Authentication/Authentication-AlterRole.md",
@@ -4614,7 +3408,7 @@
       "manual": "java",
       "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-EmbeddingList/v2-EmbeddingList-getData.md",
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-Collections/v2-Collections-EmbeddingList/v2-EmbeddingList-getData.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "aa714c3e89363aae570eb64eb179bbfde1cd050334a87562a7210c7fff9a58dc",
       "status": "retired",
@@ -4627,7 +3421,7 @@
       "manual": "java",
       "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-EmbeddingList/v2-EmbeddingList-getPlaceholderType.md",
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-Collections/v2-Collections-EmbeddingList/v2-EmbeddingList-getPlaceholderType.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "3b3e4fbe7dbad0e90b6f462c737f7e791a7bdc798c29a03a66a44a963b24ba62",
       "status": "retired",
@@ -4685,7 +3479,7 @@
       "manual": "java",
       "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-StructFieldSchema/v2-StructFieldSchema-addField.md",
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-Collections/v2-Collections-StructFieldSchema/v2-StructFieldSchema-addField.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "d456fd7a296b818c7e71aac0d4ee2e219b37e38235a0d1d6f0909c1412e6ef23",
       "status": "retired",
@@ -7785,7 +6579,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-BulkImport/DataImport-BulkImport.md",
       "targetPath": "content/zh-CN/reference/api/python/python/DataImport/DataImport-BulkImport/DataImport-BulkImport.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "130aa76e6d245c9bb67c2e55d4ec3b14a4f3e007aed0538175456db99401a474",
       "status": "retired"
@@ -7893,7 +6687,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport.md",
       "targetPath": "content/zh-CN/reference/api/python/python/DataImport/DataImport.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "6aea95ed0213b4d8988da272af761a2d2d2bdc720f8c6b0dbe417ecd40846075",
       "status": "retired"
@@ -8406,7 +7200,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels.md",
       "targetPath": "content/zh-CN/reference/api/python/python/EmbeddingModels/EmbeddingModels.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "c1e2aa0a7e6dc757e7bf5aefaf8544ea115e357bce49f58906a94d06149a8bb3",
       "status": "retired"
@@ -8604,7 +7398,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/MilvusClient-Authentication.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Authentication/MilvusClient-Authentication.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "ad9c6a33da5debea78d02130fb18e5f0323d9c22ea50479015dd4a4947331611",
       "status": "retired"
@@ -8649,7 +7443,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Client/MilvusClient-Client.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Client/MilvusClient-Client.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "509d738c9b7358c4d1d3ccb79d189ae038e3e34ad7c97c1e33f85fdd82d4449a",
       "status": "retired"
@@ -8667,7 +7461,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-add_field_1.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-add_field_1.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "c137362f06c611dbac57cc770845051954b831632507485b12b49a5f5df7e3d0",
       "status": "retired"
@@ -8685,7 +7479,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-construct_from_dict_1.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-construct_from_dict_1.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "dbab9622841a54d7ebb08f7741ff9fe47242afd8a7eed25faf84e7fa35699d23",
       "status": "retired"
@@ -8712,7 +7506,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-to_dict_1.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-to_dict_1.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "80d992ed00e1327b7fc4512e1b4adfb37f72421ed2c193464ec8c5867dd97b0b",
       "status": "retired"
@@ -8730,7 +7524,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-verify_1.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-verify_1.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "058d0eb78cedeb6433c464296334a202f195df750026a924ad05fc8391fe5ea8",
       "status": "retired"
@@ -9009,7 +7803,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/MilvusClient-Collections.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/MilvusClient-Collections.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "04358cd5c786aa8be68870b6c062cfb79416ea6aec7ab5a5c26f3444ea6f286f",
       "status": "retired"
@@ -9090,7 +7884,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Database/MilvusClient-Database.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Database/MilvusClient-Database.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "c5b09d448dc19ac9909c618728a2b7f39a1d853b5d6a6bf36ce242a20a561564",
       "status": "retired"
@@ -9243,7 +8037,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Highlighter/Highlighter-LexicalHighlighter.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Highlighter/Highlighter-LexicalHighlighter.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "9b46710302d5faeb297258b11ce0fbf7f2ebcc5599f07bb708899b9488ab8d89",
       "status": "retired",
@@ -9256,7 +8050,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Highlighter/Highlighter-SemanticHighlighter.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Highlighter/Highlighter-SemanticHighlighter.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "1180983687c30d19f0190d54cc59d92682af20b6f5812923e6b32c3997279650",
       "status": "retired",
@@ -9269,7 +8063,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Highlighter/Highlighter-with_query.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Highlighter/Highlighter-with_query.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "956efd4a5b9d6b2bafd1ed33a2d856b7ddd90877d725aa58d100010ea9ee0414",
       "status": "retired",
@@ -9516,7 +8310,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/MilvusClient-Management.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/MilvusClient-Management.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "494b67239a5baf614e6e669da47b300374d1ad95bc4ed5d229129cc252ef100b",
       "status": "retired"
@@ -9525,7 +8319,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Partitions/MilvusClient-Partitions.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Partitions/MilvusClient-Partitions.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "2d9d03b4dd1f866ce8203994502eee2c8897e5763f3a326673afa7804c7fadee",
       "status": "retired"
@@ -9786,7 +8580,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/MilvusClient-Vector.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Vector/MilvusClient-Vector.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "7bd630007fbacf6f0f09d7c1679279e01abef39946363e81155429aab7bcf9cf",
       "status": "retired"
@@ -9858,7 +8652,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-GroupBy.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-GroupBy.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "88a1ad091fb0804b012ff3e964ea89da5319f19d8831d4401e1a9488b8791bdd",
       "status": "retired"
@@ -9966,7 +8760,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "1f7dc2489b42721642ad815841f57923539298699f183692e81fa340028224da",
       "status": "retired"
@@ -10236,7 +9030,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-add_field.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-add_field.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "3e7016262651c276c588f4c9488a009d2a3856fbdd0562456e5ab94d8f881888",
       "status": "retired"
@@ -10245,7 +9039,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-construct_from_dict.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-construct_from_dict.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "478e9a5c0944325a869aca38a48310b9b046e66d94937f48876d65ce0f2d754f",
       "status": "retired"
@@ -10263,7 +9057,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-to_dict.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-to_dict.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "17e27962c7d6553dfa3ae1056bf53a06b3620b6ef3451187afe380bd30bf2d69",
       "status": "retired"
@@ -10281,7 +9075,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-verify.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-verify.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "67bc3f1cf8bfd229fe0ea106691f673f0fb08c21e7d5ba685c50b0742c3adeae",
       "status": "retired"
@@ -10380,7 +9174,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-FieldSchema/FieldSchema-construct_from_dict.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-FieldSchema/FieldSchema-construct_from_dict.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "8a97b08fbe66d89defadfa18d5742733904564086b324608dbfbd77e158922e3",
       "status": "retired"
@@ -10389,7 +9183,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-FieldSchema/FieldSchema-to_dict.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-FieldSchema/FieldSchema-to_dict.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "ce5900e93f9aae81b21667a5d57f391f2981d0db4e101ab8d5e2ae63ad6d67dd",
       "status": "retired"
@@ -10398,7 +9192,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-FieldSchema/ORM-FieldSchema.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-FieldSchema/ORM-FieldSchema.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "95fabbacaf6cf16315e8e516382a925c803308542193bd7b23f9a065e5fc7a8c",
       "status": "retired"
@@ -10605,7 +9399,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-db/ORM-db.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-db/ORM-db.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "fb44ba6b1e6a73202ea1f3bc75daba6555859e7aae4d3b7b6c916189b51e44bb",
       "status": "retired"
@@ -10650,7 +9444,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/ORM-utility.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-utility/ORM-utility.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "17387a8286f74d0a918f5806ca325025d64f138f82750ce3d520dc92caaf9215",
       "status": "retired"
@@ -11046,7 +9840,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "a2f006f70b0f17f7415f6220e807d0966e533935dba85928adb8c787077cf746",
       "status": "retired"
@@ -11145,7 +9939,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/Rerankers/Rerankers.md",
       "targetPath": "content/zh-CN/reference/api/python/python/Rerankers/Rerankers.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "b6aff6cfcfd8a162c9ef6e0c15e11116c56f1e96351db54e77052c0338e3e06b",
       "status": "retired"
@@ -11217,7 +10011,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/Volume/Volume.md",
       "targetPath": "content/zh-CN/reference/api/python/python/Volume/Volume.md",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "ddced0133fe734e05b9baf6b723a2818c57888830bd16976eb999dde9103e7c4",
       "status": "retired"
@@ -12597,7 +11391,7 @@
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/grant-role-to-group-v2.mdx",
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/grant-role-to-group-v2.mdx",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "9761d07e89f0b1cb13c798162cc0144cdc259d6bdb4f23fae094e3c0f218b30c",
       "locale": "zh-CN",
       "reason": "x-include-langs"
@@ -12606,7 +11400,7 @@
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-group-members-v2.mdx",
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-group-members-v2.mdx",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e49efd2a5a5e2775aabc3e38399556f3cea34e58ad8916ff47c31014dba18ded",
       "locale": "zh-CN",
       "reason": "x-include-langs"
@@ -12615,7 +11409,7 @@
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-group-roles-v2.mdx",
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-group-roles-v2.mdx",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "645cba1fc3b90affb5aa3c8fb2694c8ca744d3c1ec33eaedad9ef7edd2533a42",
       "locale": "zh-CN",
       "reason": "x-include-langs"
@@ -12624,7 +11418,7 @@
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-groups-v2.mdx",
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-groups-v2.mdx",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "38130206a68e64ca67fd40dcc76ac6f18d391e335ec114c22ca7d20653faee46",
       "locale": "zh-CN",
       "reason": "x-include-langs"
@@ -12633,7 +11427,7 @@
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/revoke-role-from-group-v2.mdx",
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/revoke-role-from-group-v2.mdx",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "e3718a17f6fc48473bad5b1dcffe09e0512bc2b32da5b9269c738bf023068d3e",
       "locale": "zh-CN",
       "reason": "x-include-langs"
@@ -12642,7 +11436,7 @@
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/project-operations-v2/upgrade-project-v2.mdx",
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/project-operations-v2/upgrade-project-v2.mdx",
-      "sourceCommit": "4f59c9639f1bdf36cb30092530b4689c29dea31b",
+      "sourceCommit": "a388e6c27596857b7c86c329ebf8d86649bddf57",
       "sourceHash": "fa1bc51dd1e7eb0fcaef8f13d26959ffad80e7fc55213cde2994fdae53053c99",
       "locale": "zh-CN",
       "reason": "x-include-langs"
