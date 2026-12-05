@@ -259,6 +259,7 @@ function buildDiagnostic(stdout, stderr) {
  * sandbox is `<sandboxRoot>/<group>`.
  */
 function runSandboxBuild({ groupDir, groupName, sandboxRoot, upstreamRepo, devPath, outDir, env = process.env }) {
+    fs.mkdirSync(sandboxRoot, { recursive: true })
     const sandboxGroup = path.join(sandboxRoot, groupName)
     fs.rmSync(sandboxGroup, { recursive: true, force: true })
     fs.cpSync(groupDir, sandboxGroup, { recursive: true })
