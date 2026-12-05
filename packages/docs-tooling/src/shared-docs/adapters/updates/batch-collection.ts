@@ -35,15 +35,25 @@ interface OperationMeasurement {
 }
 const operationMeasurements = new WeakMap<EvidenceStore, OperationMeasurement>()
 const progressWrites = new WeakMap<EvidenceStore, Promise<void>>()
+const PROGRESS_ECHO_PHASES = new Set<ProgressPhase>(['capture', 'discovery', 'launcher', 'closure', 'qualification', 'candidate'])
+function emitBatchProgressLine(observation: 'observed' | 'replay', line: string) {
+  if (observation !== 'observed') return
+  try { process.stderr.write(`[batch-progress] ${line}\n`) } catch { /* best-effort operator telemetry */ }
+}
 // An interrupted sampler cannot produce terminal measurements. Keep a small
 // last-known snapshot in a separate owned journal that never grants authority.
 async function checkpointBatchProgress(store: EvidenceStore, phase: ProgressPhase, pageId: string | null = null, authenticationMs?: number) {
   const measurement = operationMeasurements.get(store)
   if (!measurement) return
   const {observation, started, pages, totalPages} = measurement
+  const elapsedMs = Math.ceil(performance.now() - started)
+  if (PROGRESS_ECHO_PHASES.has(phase)) {
+    emitBatchProgressLine(observation,
+      `phase=${phase} elapsed=${(elapsedMs / 1000).toFixed(1)}s done=${pages.length} total=${totalPages ?? 'pending'}`)
+  }
   try {
     const bytes = canonicalBytes({kind: 'guides-batch-progress-v1', observation, phase, pageId, totalPages,
-      elapsedMs: Math.ceil(performance.now() - started), pages, ...(authenticationMs === undefined ? {} : {authenticationMs})})
+      elapsedMs, pages, ...(authenticationMs === undefined ? {} : {authenticationMs})})
     if (bytes.length > 65536) return
     // Freeze the snapshot at the notification. Different children may report
     // concurrently, but the owned journal has exactly one writer at a time.
@@ -861,9 +871,15 @@ async function collectOperation(operation: Operation, dependencyExport?: Depende
           const projected = compactMaterial(child.value, checked, compactPages[0]?.existing)
           verifiedNamespace ??= checked.config.namespaceRef
           compactPages.push(projected)
-          measurement?.pages.push({pageId: page.pageId, elapsedMs: Math.ceil(performance.now() - started),
+          const pageElapsedMs = Math.ceil(performance.now() - started)
+          measurement?.pages.push({pageId: page.pageId, elapsedMs: pageElapsedMs,
             responseBytes: retained.responseBytes, materialBytes: retained.materialRef.bytes,
             ...(authenticationMs === undefined ? {} : {authenticationMs})})
+          if (measurement) {
+            const wallMin = ((performance.now() - measurement.started) / 60_000).toFixed(1)
+            emitBatchProgressLine(measurement.observation,
+              `page=${measurement.pages.length} total=${measurement.totalPages ?? registry.length} id=${page.pageId} elapsed=${(pageElapsedMs / 1000).toFixed(1)}s wall=${wallMin}m`)
+          }
           if (dependencyExport) {
             try {
               const namespaceRef = checked.config.namespaceRef

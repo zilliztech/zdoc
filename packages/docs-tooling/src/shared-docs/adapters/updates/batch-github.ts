@@ -298,6 +298,26 @@ const batchMasterProtectedPrefixes = [
   'packages/docs-tooling/src/shared-docs/',
   'scripts/docs-workflow/shared-guides-update/',
 ]
+// Non-Guides / non-runtime files under packages/docs-tooling/src/shared-docs/
+// (manual/cloud-pages lane, tests, fixtures, specs, docs) never affect Guides
+// batch runtime. Any other path under shared-docs/ stays protected by default.
+// Must stay in lockstep with scripts/docs-workflow/shared-guides-update/discover.mjs.
+const batchMasterExcludedExact = new Set([
+  'packages/docs-tooling/src/shared-docs/README.md',
+  'packages/docs-tooling/src/shared-docs/AGENTS.md',
+  'packages/docs-tooling/src/shared-docs/core/code-tokens.ts',
+  'packages/docs-tooling/src/shared-docs/core/path-glob.ts',
+  'packages/docs-tooling/src/shared-docs/adapters/manual-sidebar.ts',
+  'packages/docs-tooling/src/shared-docs/commands/fetch-manual.ts',
+])
+const batchMasterExcludedPrefixes = [
+  'packages/docs-tooling/src/shared-docs/testing/',
+  'packages/docs-tooling/src/shared-docs/fixtures/',
+  'packages/docs-tooling/src/shared-docs/spec/',
+  'packages/docs-tooling/src/shared-docs/adapters/contract/',
+  'packages/docs-tooling/src/shared-docs/core/cloud-',
+  'packages/docs-tooling/src/shared-docs/adapters/cloud-',
+]
 const batchDevProtectedExact = new Set([
   'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json',
 ])
@@ -308,6 +328,9 @@ const batchDevProtectedPrefixes = [
 ]
 
 export function isBatchMasterProtectedPath(path: string): boolean {
+  if (batchMasterExcludedExact.has(path) || batchMasterExcludedPrefixes.some(prefix => path.startsWith(prefix))) {
+    return false
+  }
   return batchMasterProtectedExact.has(path) || batchMasterProtectedPrefixes.some(prefix => path.startsWith(prefix))
 }
 export function isBatchDevProtectedPath(path: string): boolean {
