@@ -4,9 +4,21 @@
   "group": "node",
   "mode": "cloud-pages",
   "staged": true,
-  "pr_head": "3f43cadad6fbe1cc839ec68227060a9080aaba61",
+  "pr_head": "44367dd81016d7ce1dc8f2c55043a7d7184d5ef6",
   "proposals_sha256": "d1910fedda36145b92815def48095d955d67903c700ce630338567975d0edd3c",
-  "decisions": [],
+  "decisions": [
+    {
+      "comment_id": "7436573736",
+      "decided_at": "2026-12-05T10:38:17Z",
+      "proposals_sha256": "d1910fedda36145b92815def48095d955d67903c700ce630338567975d0edd3c",
+      "pr_head": "44367dd81016d7ce1dc8f2c55043a7d7184d5ef6",
+      "id": "verify-cloud-telemetry-note",
+      "page": "Client/getTelemetry.md",
+      "kind": "update_cloud_page",
+      "action": "accept",
+      "target_file": "getTelemetry.md"
+    }
+  ],
   "items": [
     {
       "id": "verify-cloud-telemetry-note",
@@ -17,7 +29,6 @@
       "new_page": false,
       "content_sha256": "162eb5af6bdb2157f7d065b42ed7edc96769fd1e7f0abca7c0cd6f7bce61b1bb",
       "summary": "Note that telemetry is Cloud-only (verification fixture).",
-      "evidence": [],
       "gate": "build-proven (0 build(s))",
       "preservation": {
         "page": "Client/getTelemetry.md",
