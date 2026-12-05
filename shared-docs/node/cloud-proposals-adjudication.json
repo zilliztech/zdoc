@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "shared-docs-cloud-proposals-snapshot",
+  "group": "node",
+  "mode": "shared-page",
+  "staged": true,
+  "pr_head": "3f43cadad6fbe1cc839ec68227060a9080aaba61",
+  "proposals_sha256": "2a5757a37575917155bbc8889c2afc9b43f75e51251dba1f10b075c59b0b3c6a",
+  "decisions": [],
+  "items": [
+    {
+      "id": "verify-client-console-note",
+      "page": "Client/MilvusClient.md",
+      "kind": "update_transform_fragment",
+      "target_file": "milvus-client-console.md",
+      "new_page": false,
+      "content_sha256": "64235abe329a14d5c7e4ef06e99dd887afca7b9565a3950988a3ae54f4c1bbed",
+      "summary": "Point the reader at the Cluster details page by name (verification fixture).",
+      "evidence": [],
+      "gate": "build-proven (1 build(s))",
+      "preservation": {
+        "page": "Client/MilvusClient.md",
+        "file": "milvus-client-console.md",
+        "headings_before": 0,
+        "headings_after": 0,
+        "headings_added": [],
+        "headings_removed": [],
+        "heading_shrinkage": false,
+        "bytes_before": 193,
+        "bytes_after": 194,
+        "bytes_delta": 1
+      }
+    },
+    {
+      "id": "verify-refresh-external-source",
+      "page": "Collections/refreshExternalCollection.md",
+      "kind": "update_transform_fragment",
+      "target_file": "refresh-external-source.md",
+      "new_page": false,
+      "content_sha256": "06c4ff3ebab55d620e6017d2b683369fe4018c995ff9b197ac21607673414464",
+      "summary": "Note that the refresh runs asynchronously (verification fixture).",
+      "evidence": [],
+      "gate": "build-proven (1 build(s))",
+      "preservation": {
+        "page": "Collections/refreshExternalCollection.md",
+        "file": "refresh-external-source.md",
+        "headings_before": 0,
+        "headings_after": 0,
+        "headings_added": [],
+        "headings_removed": [],
+        "heading_shrinkage": false,
+        "bytes_before": 527,
+        "bytes_after": 612,
+        "bytes_delta": 85
+      }
+    },
+    {
+      "id": "verify-external-spec-queryable",
+      "page": "Collections/createCollection.md",
+      "kind": "update_transform_fragment",
+      "target_file": "create-collection-external-spec.md",
+      "new_page": false,
+      "content_sha256": "15f8e12a960880238f8fbe1795bd9678af9637c0a6c09f88ce1ac0182b83105f",
+      "summary": "Note when an external collection becomes queryable (verification fixture).",
+      "evidence": [],
+      "gate": "build-proven (1 build(s))",
+      "preservation": {
+        "page": "Collections/createCollection.md",
+        "file": "create-collection-external-spec.md",
+        "headings_before": 0,
+        "headings_after": 0,
+        "headings_added": [],
+        "headings_removed": [],
+        "heading_shrinkage": false,
+        "bytes_before": 276,
+        "bytes_after": 351,
+        "bytes_delta": 75
+      }
+    }
+  ],
+  "advisory": [
+    {
+      "id": "verify-advisory-incompatibility",
+      "page": "Client/MilvusClient.md",
+      "kind": "flag_cloud_incompatibility",
+      "summary": "Fixture advisory: the console-only configuration note may not apply to self-hosted Milvus (verification fixture)."
+    }
+  ],
+  "not_proposed": []
+}
