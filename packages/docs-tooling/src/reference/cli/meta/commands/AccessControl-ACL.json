@@ -1,0 +1,1786 @@
+{
+  "schemaVersion": "1.0",
+  "category": "AccessControl",
+  "group": "ACL",
+  "commands": [
+    {
+      "command": "zilliz acl role list",
+      "h1": "role list",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-role-list",
+      "slug": "/cli/cli/Acl-role-list",
+      "sidebarLabel": "role list",
+      "title": "role list | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists the roles available in a scope.",
+      "synopsis": "zilliz acl role list\n[--type <value>]\n[--project-id <value>]\n[--page <value>]\n[--page-size <value>]\n[--all]\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "# Roles in a project\nzilliz acl role list --project-id proj-xxxxxxxx\n\n# Roles in the organization\nzilliz acl role list --type org",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出作用域内可用的角色。",
+          "description": "使用 `--project-id` 列出项目角色（在终端中省略时会提示输入），或使用 `--type org` 列出组织角色。此 CLI 中的组织角色为只读：无法创建、更新或删除。",
+          "options": {
+            "--type": "    指定角色作用域：`project` 或 `org`。",
+            "--project-id": "    指定要列出角色的项目。",
+            "--page": "    指定页码。",
+            "--page-size": "    指定每页的条目数（最多 100）。",
+            "--all": "    获取所有分页结果。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はスコープ内で利用可能なロールを一覧表示します。",
+          "description": "プロジェクトロールには `--project-id` を使用し（ターミナルでは省略時にプロンプトが表示されます）、組織ロールには `--type org` を使用します。この CLI では組織ロールは読み取り専用で、作成・更新・削除はできません。",
+          "options": {
+            "--type": "    ロールのスコープを指定します: `project` または `org`。",
+            "--project-id": "    ロールを一覧表示するプロジェクトを指定します。",
+            "--page": "    ページ番号を指定します。",
+            "--page-size": "    1 ページあたりの項目数を指定します（最大 100）。",
+            "--all": "    すべてのページの結果を取得します。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "Use `--project-id` for project roles (prompted on a terminal when omitted) or `--type org` for organization roles. Organization roles are read-only in this CLI: they cannot be created, updated, or deleted.",
+      "options": [
+        {
+          "flag": "--type",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the role scope: `project` or `org`.",
+          "kind": "option"
+        },
+        {
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the project to list roles for.",
+          "kind": "option"
+        },
+        {
+          "flag": "--page",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the page number.",
+          "kind": "option"
+        },
+        {
+          "flag": "--page-size",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of items per page (maximum 100).",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--all",
+          "aliases": [
+            "-a"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Fetches all pages of results."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz acl role describe",
+      "h1": "role describe",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-role-describe",
+      "slug": "/cli/cli/Acl-role-describe",
+      "sidebarLabel": "role describe",
+      "title": "role describe | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation shows a role and its policy.",
+      "synopsis": "zilliz acl role describe <ROLE_ID>\n[--project-id <value>]\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "zilliz acl role describe r-xxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会显示角色及其策略。",
+          "description": "角色通过其 ID 标识。当角色为预定义项目角色时，请提供 `--project-id`。",
+          "options": {
+            "ROLE_ID": "    指定角色 ID。",
+            "--project-id": "    指定预定义项目角色的项目边界。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はロールとそのポリシーを表示します。",
+          "description": "ロールは ID で識別されます。定義済みのプロジェクトロールの場合は `--project-id` を指定してください。",
+          "options": {
+            "ROLE_ID": "    ロール ID を指定します。",
+            "--project-id": "    定義済みプロジェクトロールのプロジェクト境界を指定します。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "The role is identified by its ID. Pass `--project-id` when the role is a pre-defined project role.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "ROLE_ID",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the role ID."
+        },
+        {
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the project boundary for a pre-defined project role.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz acl role create",
+      "h1": "role create",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-role-create",
+      "slug": "/cli/cli/Acl-role-create",
+      "sidebarLabel": "role create",
+      "title": "role create | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a custom project role.",
+      "synopsis": "zilliz acl role create\n[--name <value>]\n[--description <value>]\n[--project-id <value>]\n[--policy <value>]\n[--policies-file <value>]\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "# Grant read access to a project and selected serving clusters\nzilliz acl role create --project-id proj-xxxxxxxx --name \"Data Reader\" \\\n  --policy project_member:view \\\n  --policy serving_cluster:view=in01-a,in01-b \\\n  --policy 'serving_cluster_data:read=mydb/*@cluster=in01-abc'\n\n# Load the policy array from JSON\nzilliz acl role create --project-id proj-xxxxxxxx --name \"Data Reader\" --policies-file policy.json",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会创建自定义项目角色。",
+          "description": "策略可以通过可重复的 `--policy` 简写或 `--policies-file` JSON 数组提供，二者互斥。简写格式为 `RESOURCE:ACTIONS[=SELECTION][@cluster=CLUSTER_ID]`；`create` 等操作不接受选择范围，而实例级操作需要选择范围。\n\n只能创建项目角色：API 固定为项目作用域，组织角色为只读。",
+          "options": {
+            "--name": "    指定角色名称。此项为必填。",
+            "--description": "    指定角色描述。",
+            "--project-id": "    指定所属项目。省略时会在终端中提示输入。",
+            "--policy": "    以 `RESOURCE:ACTIONS[=SELECTION][@cluster=CLUSTER_ID]` 形式指定策略语句。可重复使用以提供多条语句。与 `--policies-file` 互斥。",
+            "--policies-file": "    指定包含策略数组的 JSON 文件。使用 `-` 从标准输入读取。与 `--policy` 互斥。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はカスタムプロジェクトロールを作成します。",
+          "description": "ポリシーは繰り返し指定できる `--policy` の省略形式、または `--policies-file` の JSON 配列で指定します（併用不可）。省略形式は `RESOURCE:ACTIONS[=SELECTION][@cluster=CLUSTER_ID]` です。`create` などの操作は選択範囲を取らず、インスタンススコープの操作は取ります。\n\n作成できるのはプロジェクトロールのみです。API はプロジェクトスコープに固定されており、組織ロールは読み取り専用です。",
+          "options": {
+            "--name": "    ロール名を指定します。このオプションは必須です。",
+            "--description": "    ロールの説明を指定します。",
+            "--project-id": "    所有プロジェクトを指定します。省略時はターミナルでプロンプトが表示されます。",
+            "--policy": "    `RESOURCE:ACTIONS[=SELECTION][@cluster=CLUSTER_ID]` 形式のポリシーステートメントを指定します。複数指定する場合は繰り返します。`--policies-file` とは併用できません。",
+            "--policies-file": "    ポリシー配列を含む JSON ファイルを指定します。`-` で標準入力から読み取ります。`--policy` とは併用できません。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "Supply the policy as repeatable `--policy` shorthand or as a JSON array with `--policies-file`, but not both. The shorthand format is `RESOURCE:ACTIONS[=SELECTION][@cluster=CLUSTER_ID]`; actions such as `create` do not take a selection, while instance-scoped actions do.\n\nOnly project roles can be created: the API hardcodes project scope, and organization roles are read-only.",
+      "options": [
+        {
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the role name. This option is required.",
+          "kind": "option"
+        },
+        {
+          "flag": "--description",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the role description.",
+          "kind": "option"
+        },
+        {
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the owning project. Prompts on a terminal when omitted.",
+          "kind": "option"
+        },
+        {
+          "flag": "--policy",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a policy statement in `RESOURCE:ACTIONS[=SELECTION][@cluster=CLUSTER_ID]` form. Repeat the option for multiple statements. Mutually exclusive with `--policies-file`.",
+          "kind": "option"
+        },
+        {
+          "flag": "--policies-file",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JSON file containing the policy array. Use `-` to read from standard input. Mutually exclusive with `--policy`.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz acl role update",
+      "h1": "role update",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-role-update",
+      "slug": "/cli/cli/Acl-role-update",
+      "sidebarLabel": "role update",
+      "title": "role update | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation updates a custom role.",
+      "synopsis": "zilliz acl role update <ROLE_ID>\n[--name <value>]\n[--description <value>]\n[--project-id <value>]\n[--policy <value>]\n[--policies-file <value>]\n[--yes]\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "# Rename a role and replace its policy\nzilliz acl role update r-xxxxxxxx --name \"Project Reader\" --policy project_member:view",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会更新自定义角色。",
+          "description": "至少提供 `--name`、`--description`、`--policy` 或 `--policies-file` 中的一项。策略参数会替换现有语句。\n\n组织角色为只读；当目标为组织角色时，命令会给出警告。",
+          "options": {
+            "ROLE_ID": "    指定角色 ID。",
+            "--name": "    指定新的角色名称。",
+            "--description": "    指定新的角色描述。",
+            "--project-id": "    指定项目边界断言。",
+            "--policy": "    以 `RESOURCE:ACTIONS[=SELECTION][@cluster=CLUSTER_ID]` 形式指定替换策略语句。可重复使用以提供多条语句。",
+            "--policies-file": "    指定包含替换策略数组的 JSON 文件。使用 `-` 从标准输入读取。",
+            "--yes": "    跳过确认提示。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はカスタムロールを更新します。",
+          "description": "`--name`、`--description`、`--policy`、`--policies-file` のいずれかを 1 つ以上指定します。ポリシーのフラグは既存のステートメントを置き換えます。\n\n組織ロールは読み取り専用です。対象が組織ロールの場合は警告が表示されます。",
+          "options": {
+            "ROLE_ID": "    ロール ID を指定します。",
+            "--name": "    新しいロール名を指定します。",
+            "--description": "    新しいロールの説明を指定します。",
+            "--project-id": "    プロジェクト境界のアサーションを指定します。",
+            "--policy": "    `RESOURCE:ACTIONS[=SELECTION][@cluster=CLUSTER_ID]` 形式の置き換えポリシーステートメントを指定します。複数指定する場合は繰り返します。",
+            "--policies-file": "    置き換えポリシー配列を含む JSON ファイルを指定します。`-` で標準入力から読み取ります。",
+            "--yes": "    確認プロンプトをスキップします。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "Pass at least one of `--name`, `--description`, `--policy`, or `--policies-file`. Policy flags replace the existing statements.\n\nOrganization roles are read-only; the command warns when the target is an organization role.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "ROLE_ID",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the role ID."
+        },
+        {
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the new role name.",
+          "kind": "option"
+        },
+        {
+          "flag": "--description",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the new role description.",
+          "kind": "option"
+        },
+        {
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the project boundary assertion.",
+          "kind": "option"
+        },
+        {
+          "flag": "--policy",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a replacement policy statement in `RESOURCE:ACTIONS[=SELECTION][@cluster=CLUSTER_ID]` form. Repeat for multiple statements.",
+          "kind": "option"
+        },
+        {
+          "flag": "--policies-file",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JSON file containing the replacement policy array. Use `-` to read from standard input.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Skips the confirmation prompt."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz acl role delete",
+      "h1": "role delete",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-role-delete",
+      "slug": "/cli/cli/Acl-role-delete",
+      "sidebarLabel": "role delete",
+      "title": "role delete | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation deletes a custom role.",
+      "synopsis": "zilliz acl role delete <ROLE_ID>\n[--project-id <value>]\n[--yes]\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "# Delete a role after confirmation\nzilliz acl role delete r-xxxxxxxx\n\n# Skip the confirmation prompt\nzilliz acl role delete r-xxxxxxxx --yes",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除自定义角色。",
+          "description": "除非提供 `--yes`，否则命令会请求确认。组织角色无法删除。",
+          "options": {
+            "ROLE_ID": "    指定角色 ID。",
+            "--project-id": "    指定预定义项目角色的项目边界。",
+            "--yes": "    跳过确认提示。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はカスタムロールを削除します。",
+          "description": "`--yes` を指定しない限り、確認プロンプトが表示されます。組織ロールは削除できません。",
+          "options": {
+            "ROLE_ID": "    ロール ID を指定します。",
+            "--project-id": "    定義済みプロジェクトロールのプロジェクト境界を指定します。",
+            "--yes": "    確認プロンプトをスキップします。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "The command asks for confirmation unless `--yes` is given. Organization roles cannot be deleted.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "ROLE_ID",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the role ID."
+        },
+        {
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the project boundary for a pre-defined project role.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Skips the confirmation prompt."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz acl role principals",
+      "h1": "role principals",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-role-principals",
+      "slug": "/cli/cli/Acl-role-principals",
+      "sidebarLabel": "role principals",
+      "title": "role principals | Cloud",
+      "order": 6,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists the principals bound to a role.",
+      "synopsis": "zilliz acl role principals <ROLE_ID>\n[--project-id <value>]\n[--page <value>]\n[--page-size <value>]\n[--all]\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "zilliz acl role principals r-xxxxxxxx --all",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出绑定到角色的主体。",
+          "description": "响应中的每个主体以单个 `principalId` 值表示。",
+          "options": {
+            "ROLE_ID": "    指定角色 ID。",
+            "--project-id": "    指定预定义项目角色的项目边界。",
+            "--page": "    指定页码。",
+            "--page-size": "    指定每页的条目数（最多 100）。",
+            "--all": "    获取所有分页结果。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はロールにバインドされたプリンシパルを一覧表示します。",
+          "description": "レスポンスでは各プリンシパルが単一の `principalId` 値として返されます。",
+          "options": {
+            "ROLE_ID": "    ロール ID を指定します。",
+            "--project-id": "    定義済みプロジェクトロールのプロジェクト境界を指定します。",
+            "--page": "    ページ番号を指定します。",
+            "--page-size": "    1 ページあたりの項目数を指定します（最大 100）。",
+            "--all": "    すべてのページの結果を取得します。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "The response carries each principal as a single `principalId` value.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "ROLE_ID",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the role ID."
+        },
+        {
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the project boundary for a pre-defined project role.",
+          "kind": "option"
+        },
+        {
+          "flag": "--page",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the page number.",
+          "kind": "option"
+        },
+        {
+          "flag": "--page-size",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of items per page (maximum 100).",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--all",
+          "aliases": [
+            "-a"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Fetches all pages of results."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz acl member roles",
+      "h1": "member roles",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-member-roles",
+      "slug": "/cli/cli/Acl-member-roles",
+      "sidebarLabel": "member roles",
+      "title": "member roles | Cloud",
+      "order": 7,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists the roles assigned to a member.",
+      "synopsis": "zilliz acl member roles <MEMBER>\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "zilliz acl member roles user@example.com",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出分配给成员的角色。",
+          "description": "成员可以是邮箱地址或用户 ID（`usr-...`）。",
+          "options": {
+            "MEMBER": "    指定成员，可以是邮箱地址或用户 ID（`usr-...`）。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はメンバーに割り当てられたロールを一覧表示します。",
+          "description": "メンバーはメールアドレスまたはユーザー ID（`usr-...`）で指定できます。",
+          "options": {
+            "MEMBER": "    メンバーをメールアドレスまたはユーザー ID（`usr-...`）で指定します。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "The member can be an email address or a user ID (`usr-...`).",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "MEMBER",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the member, as an email address or a user ID (`usr-...`)."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz acl member grant",
+      "h1": "member grant",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-member-grant",
+      "slug": "/cli/cli/Acl-member-grant",
+      "sidebarLabel": "member grant",
+      "title": "member grant | Cloud",
+      "order": 8,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation grants a role to a member.",
+      "synopsis": "zilliz acl member grant <MEMBER>\n[--role <value>]\n[--project-id <value>]\n[--yes]\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "zilliz acl member grant user@example.com --role \"Data Reader\"\nzilliz acl member grant usr-xxxxxxxx --role r-xxxxxxxx --project-id proj-xxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会向成员授予角色。",
+          "description": "`--role` 接受角色 ID（`r-...`）或精确的角色名称。按名称授予项目角色时需要 `--project-id`（在终端中会提示输入）；按名称授予组织角色则不需要。\n\n授予操作不是幂等的：重复授予已存在的绑定会被拒绝。",
+          "options": {
+            "MEMBER": "    指定成员，可以是邮箱地址或用户 ID（`usr-...`）。",
+            "--role": "    指定角色 ID 或精确的角色名称。此项为必填。",
+            "--project-id": "    指定目标项目。",
+            "--yes": "    跳过确认提示。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はメンバーにロールを付与します。",
+          "description": "`--role` はロール ID（`r-...`）または正確なロール名を受け付けます。プロジェクトロールを名前で付与する場合は `--project-id` が必要です（ターミナルではプロンプトが表示されます）。組織ロールを名前で付与する場合は不要です。\n\n付与は冪等ではありません。既存のバインディングを再付与すると拒否されます。",
+          "options": {
+            "MEMBER": "    メンバーをメールアドレスまたはユーザー ID（`usr-...`）で指定します。",
+            "--role": "    ロール ID または正確なロール名を指定します。このオプションは必須です。",
+            "--project-id": "    対象プロジェクトを指定します。",
+            "--yes": "    確認プロンプトをスキップします。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "`--role` accepts a role ID (`r-...`) or an exact role name. Granting a project role by name needs `--project-id` (prompted on a terminal); an organization role by name does not.\n\nGrant is not idempotent: granting an existing binding is rejected.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "MEMBER",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the member, as an email address or a user ID (`usr-...`)."
+        },
+        {
+          "flag": "--role",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the role ID or exact role name. This option is required.",
+          "kind": "option"
+        },
+        {
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the target project.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Skips the confirmation prompt."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz acl member revoke",
+      "h1": "member revoke",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-member-revoke",
+      "slug": "/cli/cli/Acl-member-revoke",
+      "sidebarLabel": "member revoke",
+      "title": "member revoke | Cloud",
+      "order": 9,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation revokes a role from a member.",
+      "synopsis": "zilliz acl member revoke <MEMBER>\n[--role <value>]\n[--project-id <value>]\n[--yes]\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "zilliz acl member revoke usr-xxxxxxxx --role r-xxxxxxxx --yes",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会撤销成员的角色。",
+          "description": "`--role` 接受角色 ID（`r-...`）或精确的角色名称。撤销操作不是幂等的：撤销不存在的绑定会被拒绝。",
+          "options": {
+            "MEMBER": "    指定成员，可以是邮箱地址或用户 ID（`usr-...`）。",
+            "--role": "    指定角色 ID 或精确的角色名称。此项为必填。",
+            "--project-id": "    指定目标项目。",
+            "--yes": "    跳过确认提示。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はメンバーからロールを剥奪します。",
+          "description": "`--role` はロール ID（`r-...`）または正確なロール名を受け付けます。剥奪は冪等ではありません。存在しないバインディングを剥奪すると拒否されます。",
+          "options": {
+            "MEMBER": "    メンバーをメールアドレスまたはユーザー ID（`usr-...`）で指定します。",
+            "--role": "    ロール ID または正確なロール名を指定します。このオプションは必須です。",
+            "--project-id": "    対象プロジェクトを指定します。",
+            "--yes": "    確認プロンプトをスキップします。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "`--role` accepts a role ID (`r-...`) or an exact role name. Revoke is not idempotent: revoking an absent binding is rejected.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "MEMBER",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the member, as an email address or a user ID (`usr-...`)."
+        },
+        {
+          "flag": "--role",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the role ID or exact role name. This option is required.",
+          "kind": "option"
+        },
+        {
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the target project.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Skips the confirmation prompt."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz acl group list",
+      "h1": "group list",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-group-list",
+      "slug": "/cli/cli/Acl-group-list",
+      "sidebarLabel": "group list",
+      "title": "group list | Cloud",
+      "order": 10,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists the organization's SCIM groups.",
+      "synopsis": "zilliz acl group list\n[--name <value>]\n[--page <value>]\n[--page-size <value>]\n[--all]\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "zilliz acl group list\nzilliz acl group list --name platform",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出组织的 SCIM 组。",
+          "description": "使用 `--name` 按组名称筛选。",
+          "options": {
+            "--name": "    按组名称筛选。",
+            "--page": "    指定页码。",
+            "--page-size": "    指定每页的条目数（最多 100）。",
+            "--all": "    获取所有分页结果。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は組織の SCIM グループを一覧表示します。",
+          "description": "`--name` でグループ名を絞り込めます。",
+          "options": {
+            "--name": "    グループ名でフィルタリングします。",
+            "--page": "    ページ番号を指定します。",
+            "--page-size": "    1 ページあたりの項目数を指定します（最大 100）。",
+            "--all": "    すべてのページの結果を取得します。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "Use `--name` to filter by group name.",
+      "options": [
+        {
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Filters by group name.",
+          "kind": "option"
+        },
+        {
+          "flag": "--page",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the page number.",
+          "kind": "option"
+        },
+        {
+          "flag": "--page-size",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of items per page (maximum 100).",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--all",
+          "aliases": [
+            "-a"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Fetches all pages of results."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz acl group members",
+      "h1": "group members",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-group-members",
+      "slug": "/cli/cli/Acl-group-members",
+      "sidebarLabel": "group members",
+      "title": "group members | Cloud",
+      "order": 11,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists the members of a group.",
+      "synopsis": "zilliz acl group members <GROUP_ID>\n[--page <value>]\n[--page-size <value>]\n[--all]\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "zilliz acl group members g-xxxxxxxx --all",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出组的成员。",
+          "description": "提供组 ID 以列出其成员。",
+          "options": {
+            "GROUP_ID": "    指定组 ID。",
+            "--page": "    指定页码。",
+            "--page-size": "    指定每页的条目数（最多 100）。",
+            "--all": "    获取所有分页结果。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はグループのメンバーを一覧表示します。",
+          "description": "グループ ID を指定してメンバーを一覧表示します。",
+          "options": {
+            "GROUP_ID": "    グループ ID を指定します。",
+            "--page": "    ページ番号を指定します。",
+            "--page-size": "    1 ページあたりの項目数を指定します（最大 100）。",
+            "--all": "    すべてのページの結果を取得します。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "Pass the group ID to list its members.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "GROUP_ID",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the group ID."
+        },
+        {
+          "flag": "--page",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the page number.",
+          "kind": "option"
+        },
+        {
+          "flag": "--page-size",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of items per page (maximum 100).",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--all",
+          "aliases": [
+            "-a"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Fetches all pages of results."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz acl group roles",
+      "h1": "group roles",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-group-roles",
+      "slug": "/cli/cli/Acl-group-roles",
+      "sidebarLabel": "group roles",
+      "title": "group roles | Cloud",
+      "order": 12,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists the roles assigned to a group.",
+      "synopsis": "zilliz acl group roles <GROUP_ID>\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "zilliz acl group roles g-xxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出分配给组的角色。",
+          "description": "提供组 ID 以列出其角色。",
+          "options": {
+            "GROUP_ID": "    指定组 ID。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はグループに割り当てられたロールを一覧表示します。",
+          "description": "グループ ID を指定してロールを一覧表示します。",
+          "options": {
+            "GROUP_ID": "    グループ ID を指定します。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "Pass the group ID to list its roles.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "GROUP_ID",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the group ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz acl group grant",
+      "h1": "group grant",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-group-grant",
+      "slug": "/cli/cli/Acl-group-grant",
+      "sidebarLabel": "group grant",
+      "title": "group grant | Cloud",
+      "order": 13,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation grants a role to a group.",
+      "synopsis": "zilliz acl group grant <GROUP_ID>\n[--role <value>]\n[--project-id <value>]\n[--yes]\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "zilliz acl group grant g-xxxxxxxx --role \"Data Reader\"",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会向组授予角色。",
+          "description": "`--role` 接受角色 ID（`r-...`）或精确的角色名称。授予操作不是幂等的：重复授予已存在的绑定会被拒绝。",
+          "options": {
+            "GROUP_ID": "    指定组 ID。",
+            "--role": "    指定角色 ID 或精确的角色名称。此项为必填。",
+            "--project-id": "    指定目标项目。",
+            "--yes": "    跳过确认提示。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はグループにロールを付与します。",
+          "description": "`--role` はロール ID（`r-...`）または正確なロール名を受け付けます。付与は冪等ではありません。既存のバインディングを再付与すると拒否されます。",
+          "options": {
+            "GROUP_ID": "    グループ ID を指定します。",
+            "--role": "    ロール ID または正確なロール名を指定します。このオプションは必須です。",
+            "--project-id": "    対象プロジェクトを指定します。",
+            "--yes": "    確認プロンプトをスキップします。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "`--role` accepts a role ID (`r-...`) or an exact role name. Grant is not idempotent: granting an existing binding is rejected.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "GROUP_ID",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the group ID."
+        },
+        {
+          "flag": "--role",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the role ID or exact role name. This option is required.",
+          "kind": "option"
+        },
+        {
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the target project.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Skips the confirmation prompt."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz acl group revoke",
+      "h1": "group revoke",
+      "dir": "AccessControl/AccessControl-ACL",
+      "baseName": "Acl-group-revoke",
+      "slug": "/cli/cli/Acl-group-revoke",
+      "sidebarLabel": "group revoke",
+      "title": "group revoke | Cloud",
+      "order": 14,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation revokes a role from a group.",
+      "synopsis": "zilliz acl group revoke <GROUP_ID>\n[--role <value>]\n[--project-id <value>]\n[--yes]\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "zilliz acl group revoke g-xxxxxxxx --role r-xxxxxxxx --yes",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会撤销组的角色。",
+          "description": "`--role` 接受角色 ID（`r-...`）或精确的角色名称。撤销操作不是幂等的：撤销不存在的绑定会被拒绝。",
+          "options": {
+            "GROUP_ID": "    指定组 ID。",
+            "--role": "    指定角色 ID 或精确的角色名称。此项为必填。",
+            "--project-id": "    指定目标项目。",
+            "--yes": "    跳过确认提示。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はグループからロールを剥奪します。",
+          "description": "`--role` はロール ID（`r-...`）または正確なロール名を受け付けます。剥奪は冪等ではありません。存在しないバインディングを剥奪すると拒否されます。",
+          "options": {
+            "GROUP_ID": "    グループ ID を指定します。",
+            "--role": "    ロール ID または正確なロール名を指定します。このオプションは必須です。",
+            "--project-id": "    対象プロジェクトを指定します。",
+            "--yes": "    確認プロンプトをスキップします。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "`--role` accepts a role ID (`r-...`) or an exact role name. Revoke is not idempotent: revoking an absent binding is rejected.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "GROUP_ID",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the group ID."
+        },
+        {
+          "flag": "--role",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the role ID or exact role name. This option is required.",
+          "kind": "option"
+        },
+        {
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the target project.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Skips the confirmation prompt."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    }
+  ]
+}

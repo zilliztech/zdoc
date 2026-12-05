@@ -199,6 +199,53 @@
           "summary": "この操作は、現在サインインしている ID、解決されたコントロールプレーンエンドポイント、および切り替え可能な組織の一覧を表示します。エイリアス: `zilliz info`。"
         }
       }
+    },
+    {
+      "command": "zilliz switch",
+      "h1": "switch",
+      "dir": "Configuration/Configuration-Auth",
+      "baseName": "Switch",
+      "slug": "/cli/cli/Switch",
+      "sidebarLabel": "switch",
+      "title": "switch | Cloud",
+      "order": 6,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation switches to a different organization.\n\n<strong>Note:</strong> `zilliz auth switch` is a deprecated alias kept for backwards compatibility. Use this command in new scripts.",
+      "synopsis": "zilliz switch [<ORG_ID>]",
+      "examples": "# Select an organization interactively\nzilliz switch\n\n# Switch to a specific organization\nzilliz switch org-xxxxxxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会切换到其他组织。\n\n<strong>注意：</strong> `zilliz auth switch` 是为向后兼容而保留的已弃用别名。在新脚本中，请使用此命令。",
+          "description": "切换组织会清除当前的集群上下文，因此在运行集群命令前，请使用 `zilliz context set` 重新配置。\n\n如果省略组织 ID，将显示交互式选择列表。在非交互式 Shell 中，请显式传入组织 ID。\n\n组织数据在浏览器登录后可用。如果未找到组织数据，请先运行 `zilliz login`。",
+          "options": {
+            "ORG_ID": "    指定要切换到的组织 ID 或名称。如果省略，将显示交互式选择列表。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は別の organization に切り替えます。\n\n<strong>Note:</strong> `zilliz auth switch` は後方互換性のために残された非推奨のエイリアスです。新しいスクリプトではこのコマンドを使用してください。",
+          "description": "organization を切り替えると現在のクラスターコンテキストがクリアされるため、クラスターコマンドを実行する前に `zilliz context set` で再設定してください。\n\norganization ID を省略すると、対話形式の選択リストが表示されます。非対話型シェルでは、organization ID を明示的に指定してください。\n\norganization データはブラウザログイン後に利用できます。organization データが見つからない場合は、先に `zilliz login` を実行してください。",
+          "options": {
+            "ORG_ID": "    切り替え先の organization ID または名前を指定します。省略した場合、対話形式の選択リストが表示されます。"
+          }
+        }
+      },
+      "description": "Switching organizations clears the current cluster context, so configure it again with `zilliz context set` before running cluster commands.\n\nIf you omit the organization ID, an interactive selection list is displayed. In a non-interactive shell, pass the ID explicitly.\n\nOrganization data is available after browser login. If no organization data is found, run `zilliz login` first.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "ORG_ID",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the organization ID or name to switch to. If omitted, an interactive selection list is displayed."
+        }
+      ]
     }
   ]
 }

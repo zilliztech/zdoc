@@ -18,6 +18,7 @@
     "category": {
       "enum": [
         "CloudManagement",
+        "AccessControl",
         "DataOperations",
         "Configuration"
       ]

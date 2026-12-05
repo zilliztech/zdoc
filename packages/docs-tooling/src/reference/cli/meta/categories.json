@@ -55,6 +55,16 @@
       ]
     },
     {
+      "label": "Access Control",
+      "dir": "AccessControl",
+      "groups": [
+        {
+          "label": "ACL",
+          "dir": "AccessControl-ACL"
+        }
+      ]
+    },
+    {
       "label": "Configuration",
       "dir": "Configuration",
       "groups": [
@@ -65,6 +75,10 @@
         {
           "label": "Auth",
           "dir": "Configuration-Auth"
+        },
+        {
+          "label": "Completion",
+          "dir": "Configuration-Completion"
         },
         {
           "label": "Configure",

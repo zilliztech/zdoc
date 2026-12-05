@@ -1,0 +1,196 @@
+name: cli upstream refresh
+
+# Reviewed pin bumps for the CLI reference (design/13 §6 P3). The watchdog only
+# reports a new published release; this lane turns that signal into one draft PR
+# that moves the lock and the skeleton baseline together. It is dispatch-only:
+# nothing opens a PR on its own, and the PR never targets dev.
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release version to pin (x.y.z; empty = newest published release)'
+        required: false
+        default: ''
+        type: string
+      draft_pr:
+        description: 'Open the refresh PR as a draft for human review'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+# One refresh at a time for the single CLI source; a second dispatch would only
+# fail as a non-fast-forward on the same branch shape.
+concurrency:
+  group: cli-upstream-refresh-zilliz-cli
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      proceed: ${{ steps.single_flight.outputs.proceed }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Gate the single-flight refresh
+        id: single_flight
+        run: |
+          open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json headRefName --jq '.[].headRefName')
+          matching=$(printf '%s\n' "$open_prs" | grep -E '^cli-upstream-refresh/zilliz-cli-[0-9a-f]{7,40}$' || true)
+          if [ -n "$matching" ]; then
+            echo "::notice::An open cli-upstream-refresh PR already exists; the next bump opens after it merges."
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  refresh:
+    needs: gate
+    if: ${{ needs.gate.outputs.proceed == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out the refresh base
+        uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 0
+          # The PAT is only used by the final push/PR step; the workspace git
+          # config must not retain the default checkout token.
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      # The extractor imports the pinned Click tree; Click and the CLI's light
+      # runtime dependencies are installed here and never enter the build chain
+      # (design/13 §3.1). The CLI package itself is never installed.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: packages/docs-tooling/src/reference/cli/upstream/python/requirements.txt
+
+      - name: Install extractor dependencies
+        run: pip install -r packages/docs-tooling/src/reference/cli/upstream/python/requirements.txt
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Resolves the release tag to its monorepo version-bump commit, checks out
+      # exactly that commit, re-extracts the Click skeleton, and only then
+      # rewrites the lock and the skeleton baseline. A current pin is a no-op.
+      - name: Resolve and apply the pin bump
+        id: refresh
+        env:
+          CLI_UPSTREAM_GITHUB_TOKEN: ${{ secrets.CLI_UPSTREAM_GITHUB_TOKEN || secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_INPUT: ${{ inputs.release }}
+        run: |
+          args=()
+          if [ -n "$RELEASE_INPUT" ]; then args+=(--release "$RELEASE_INPUT"); fi
+          node scripts/cli-upstream/refresh.js --apply --out tmp/cli-upstream-refresh "${args[@]}"
+          lock=packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-lock.json
+          skeleton=packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-skeleton.json
+          changed=false
+          pin=''
+          version=''
+          if ! git diff --quiet -- "$lock" "$skeleton"; then
+            changed=true
+            pin=$(node -p "require('./tmp/cli-upstream-refresh/refresh-plan.json').to.commit")
+            version=$(node -p "require('./tmp/cli-upstream-refresh/refresh-plan.json').to.version")
+          fi
+          {
+            echo "changed=$changed"
+            if [ "$changed" = 'true' ]; then
+              echo "pin=$pin"
+              echo "version=$version"
+            fi
+          } >> "$GITHUB_OUTPUT"
+
+      # The refreshed tree must satisfy the lane's own contract before the PR is
+      # opened: the committed skeleton parses, the lock pins exactly one source,
+      # and the skeleton is consistent with that lock.
+      - name: Run the CLI upstream suite
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        run: pnpm test:cli-upstream
+
+      - name: Check whitespace
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        run: git diff --check
+
+      - name: Commit the pin bump
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        env:
+          VERSION: ${{ steps.refresh.outputs.version }}
+          PIN: ${{ steps.refresh.outputs.pin }}
+        run: |
+          test -n "$PIN" && test -n "$VERSION"
+          git config user.name 'zdoc cli-upstream bot'
+          git config user.email 'bot@zilliz.com'
+          git add packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-lock.json \
+            packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-skeleton.json
+          git commit -m "chore(cli-upstream): pin zilliz-cli ${VERSION} @ $(echo "$PIN" | cut -c1-7)"
+
+      # Delivery only: the token rides git's http.extraHeader through the
+      # environment, so it never appears in argv, in the remote URL, or in
+      # .git/config. The PR itself is opened with the PAT so pull_request
+      # checks run instead of the bot-PR phantom CI.
+      - name: Open the refresh pull request
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        env:
+          CLI_UPSTREAM_REFRESH_PAT: ${{ secrets.REST_UPSTREAM_REFRESH_PAT }}
+          VERSION: ${{ steps.refresh.outputs.version }}
+          PIN: ${{ steps.refresh.outputs.pin }}
+          DRAFT: ${{ inputs.draft_pr }}
+        run: |
+          test -n "$CLI_UPSTREAM_REFRESH_PAT" || {
+            echo 'REST_UPSTREAM_REFRESH_PAT is not configured; the verified bump is committed on this run but was not delivered. Provision the PAT and re-dispatch.' >&2
+            exit 1
+          }
+          pin_short=$(echo "$PIN" | cut -c1-7)
+          branch="cli-upstream-refresh/zilliz-cli-${pin_short}"
+          auth=$(printf 'x-access-token:%s' "$CLI_UPSTREAM_REFRESH_PAT" | base64 | tr -d '\n')
+          GIT_CONFIG_VALUE_0="Authorization: Basic ${auth}"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.extraHeader
+          export GIT_CONFIG_VALUE_0
+          git push "https://github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${branch}"
+          GH_TOKEN="$CLI_UPSTREAM_REFRESH_PAT" gh label create cli-upstream-refresh --color D4C5F9 --description 'Automated CLI upstream pin bump' 2>/dev/null || true
+          draft_args=()
+          test "$DRAFT" = 'true' && draft_args+=(--draft)
+          GH_TOKEN="$CLI_UPSTREAM_REFRESH_PAT" gh pr create \
+            --base master \
+            --head "$branch" \
+            --title "chore(cli-upstream): pin zilliz-cli ${VERSION} @ ${pin_short}" \
+            --body-file tmp/cli-upstream-refresh/refresh-plan.md \
+            --label 'cli-upstream-refresh' \
+            "${draft_args[@]}"
+
+      - name: Upload refresh evidence
+        if: ${{ always() && hashFiles('tmp/cli-upstream-refresh/refresh-plan.json') != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: cli-upstream-refresh-${{ github.run_id }}
+          path: tmp/cli-upstream-refresh
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Append the plan to the step summary
+        if: ${{ always() }}
+        run: |
+          test -f tmp/cli-upstream-refresh/refresh-plan.md || {
+            echo '::notice::No refresh plan was produced; see the resolve step for the failure.'
+            exit 0
+          }
+          cat tmp/cli-upstream-refresh/refresh-plan.md >> "$GITHUB_STEP_SUMMARY"
