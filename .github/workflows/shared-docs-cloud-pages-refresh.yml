@@ -217,7 +217,7 @@ jobs:
           const path = require('node:path')
           const { loadTypeScript } = require('./scripts/lib/load-typescript')
           const { parseSourceConfig } = loadTypeScript(path.resolve('packages/docs-tooling/src/shared-docs/core/config.ts'))
-          const { parseCloudSourceConfig, parseCloudSourceLock, validateCloudSourceLockShape } =
+          const { parseCloudSourceConfig, parseCloudSourceLock, resolveCloudSourceWatches, validateCloudSourceLockShape } =
             loadTypeScript(path.resolve('packages/docs-tooling/src/shared-docs/core/cloud-source.ts'))
           const group = process.env.GROUP
           const file = name => `shared-docs/${group}/${name}`
@@ -233,21 +233,23 @@ jobs:
 
           const cloud = parseCloudSourceConfig(read('cloud-source.yaml'), { file: file('cloud-source.yaml') })
           if ('errors' in cloud) throw new Error(cloud.errors.map(error => `${error.code}: ${error.message}`).join('; '))
-          const repositories = [...new Set(cloud.config.watchers.map(watcher => String(watcher.repository).replace(/\.git$/, '')))].sort()
+          // Read the repository and the tracks through the resolver: a v1 watcher carries its
+          // own `repository`/`track`, a v2 watcher names a `sources[]` entry instead, and the
+          // workflow must see exactly what the adapter will resolve. Reading `watcher.repository`
+          // directly yields `undefined` for every migrated group and kills the run before the
+          // clone (CA-WP9 migrated node to v2).
+          const watches = resolveCloudSourceWatches(cloud.config)
+          const repositories = [...new Set(watches.map(watch => String(watch.repository).replace(/\.git$/, '')))].sort()
           if (repositories.length !== 1) {
-            throw new Error(`shared-docs/${group}/cloud-source.yaml declares ${repositories.length} SDK repositories (${repositories.join(', ')}); the cloud-pages adapter takes one checkout per group`)
+            const detail = watches.map(watch => `${watch.watcher.name}->${watch.repository}`).join(', ')
+            throw new Error(`shared-docs/${group}/cloud-source.yaml resolves ${repositories.length} SDK repositories (${detail}); the cloud-pages adapter takes one checkout per group`)
           }
           const sdkRepository = repositories[0]
           if (!/^[A-Za-z0-9][A-Za-z0-9._-]*\/[A-Za-z0-9][A-Za-z0-9._-]*$/.test(sdkRepository) || sdkRepository.split('/').some(part => part === '.' || part === '..')) {
             throw new Error(`shared-docs/${group}/cloud-source.yaml declares an unusable SDK repository ${JSON.stringify(sdkRepository)}; expected an owner/repo slug`)
           }
-          for (const watcher of cloud.config.watchers) {
-            if (String(watcher.repository).replace(/\.git$/, '') !== sdkRepository) {
-              throw new Error(`watcher ${watcher.name} declares ${watcher.repository}, which is not the group's single SDK repository ${sdkRepository}`)
-            }
-          }
-          const tracks = [...new Set(cloud.config.watchers.map(watcher => watcher.track))].sort()
-          if (tracks.length === 0) throw new Error(`shared-docs/${group}/cloud-source.yaml declares no watcher track`)
+          const tracks = [...new Set(watches.map(watch => watch.track))].sort()
+          if (tracks.length === 0) throw new Error(`shared-docs/${group}/cloud-source.yaml resolves no watcher track`)
 
           const lock = parseCloudSourceLock(read('cloud-source.lock.yaml'), { file: file('cloud-source.lock.yaml') })
           if ('errors' in lock) throw new Error(lock.errors.map(error => `${error.code}: ${error.message}`).join('; '))
