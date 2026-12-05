@@ -231,9 +231,10 @@ test('joins hosted artifact provenance, independent Git inspection and live Fetc
     base_commit: { sha: master }, merge_base_commit: { sha: master },
     files: [{ filename: 'deploy/en/nginx.conf', status: 'modified' }],
   }
+  let compareHeaders = {}
   const forwardTransport = async request => {
     if (request.path === `/repos/zilliztech/zdoc/compare/${master}...${nextMaster}?per_page=100`) {
-      return { status: 200, headers: {}, body: Buffer.from(JSON.stringify(comparePayload)) }
+      return { status: 200, headers: compareHeaders, body: Buffer.from(JSON.stringify(comparePayload)) }
     }
     return forwardBaseTransport(request)
   }
@@ -249,6 +250,12 @@ test('joins hosted artifact provenance, independent Git inspection and live Fetc
   }
   const forwardAdmitted = await inspectPreparedBatch(forwardContract, forwardTransport, forwardFixture.ctx, { head: nextMaster, baseline })
   assert.equal(forwardAdmitted.acceptedMaster, master)
+  compareHeaders = { link: `<https://api.github.com/repositories/660446555/compare/${master}...${nextMaster}?per_page=100&page=1>; rel="first"` }
+  const firstLinkAdmitted = await inspectPreparedBatch(forwardContract, forwardTransport, forwardFixture.ctx, { head: nextMaster, baseline })
+  assert.equal(firstLinkAdmitted.acceptedMaster, master)
+  compareHeaders = { link: `<https://api.github.com/repositories/660446555/compare/${master}...${nextMaster}?per_page=100&page=2>; rel="next"` }
+  await assert.rejects(inspectPreparedBatch(forwardContract, forwardTransport, forwardFixture.ctx, { head: nextMaster, baseline }), /Batch tool revision changed/)
+  compareHeaders = {}
   comparePayload = { ...comparePayload, files: [{ filename: 'shared-docs/guides/pages/database/page.yaml', status: 'modified' }] }
   await assert.rejects(inspectPreparedBatch(forwardContract, forwardTransport, forwardFixture.ctx, { head: nextMaster, baseline }), /Batch tool revision changed/)
 })
