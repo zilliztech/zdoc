@@ -248,6 +248,12 @@ it('suppresses the consistency-level Session and session_ts exactly where they o
   expect(consistency.matched).toBeUndefined()
   expect(consistency.suppressed).toMatchObject({ classKey: 'session' })
 
+  // The all-caps `ID` spelling reaches the same class through normalization, so the guard has
+  // to cover it too; `git grep -i sessionid` is empty at the pin, which is why it is latent.
+  const allCaps = classifyIdentifier(lexicon, 'sessionID', '  sessionID: string;')
+  expect(allCaps.matched).toBeUndefined()
+  expect(allCaps.suppressed?.classKey).toBe('session')
+
   const timestamp = classifyIdentifier(lexicon, 'session_ts', '  session_ts: number;')
   expect(timestamp.matched).toBeUndefined()
   expect(timestamp.suppressed?.pattern).toBe('\\bsession_ts\\b')

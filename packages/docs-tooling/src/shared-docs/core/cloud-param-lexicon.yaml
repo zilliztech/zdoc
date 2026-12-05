@@ -228,9 +228,10 @@ classes:
         negative_samples:
           - 'session_ts: number;'
         note: open-source search timestamp (milvus/types/Search.ts), not a Cloud session
-      - pattern: '\b[Ss]ession_?[Ii]d\b'
+      - pattern: '\b[Ss]ession_?[Ii][Dd]\b'
         negative_samples:
           - 'sessionId: string;'
+          - 'sessionID: string;'
         note: a transport/connection identifier, not the Cloud DQL session
     notes: >-
       Source SDK: node. Positive forms: the `session(` method at `milvus/MilvusClient.ts:92`,
