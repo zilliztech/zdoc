@@ -233,7 +233,17 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
   const effective = validateCandidateSnapshot(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(effectiveBytes)), { manual: 'guides', buildEnv: 'uat', baseAppToken: snapshot.base_app_token })
   const published = exactlyOne(effective.records, row => row.record_id === record.record_id || row.slug === selected.page || row.shared_page?.page === selected.page)
   const outputPaths = outcome.outputs.map((o: Row) => o.path).sort()
-  if (effective.generated_at !== snapshot.generated_at || !equal(published, { ...record, output_paths: outputPaths }) ||
+  // On a zero-drift replay round, sharedPagePublication.effectiveSnapshot intentionally
+  // keeps previous_snapshot.generated_at so the published snapshot stays byte-identical
+  // to devBaselineSha. Accept that exact replayed stamp only when the published snapshot
+  // at unit.resultSha is byte-for-byte identical to manifest.devBaselineSha.
+  const timestampMatches = effective.generated_at === snapshot.generated_at || (
+    reused &&
+    typeof bundle.preparation.previous_snapshot?.generated_at === 'string' &&
+    effective.generated_at === bundle.preparation.previous_snapshot.generated_at &&
+    equal(effectiveBytes, await reader.readBytes(manifest.devBaselineSha, publishedSnapshot))
+  )
+  if (!timestampMatches || !equal(published, { ...record, output_paths: outputPaths }) ||
     !equal(effectiveBytes, await reader.readBytes(selected.dev, publishedSnapshot))) return unknown('PUBLISHED_RECORD_MISMATCH')
 
   const receiptPath = record.shared_page.record
