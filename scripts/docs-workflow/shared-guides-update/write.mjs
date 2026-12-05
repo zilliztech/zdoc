@@ -232,6 +232,23 @@ export async function authenticateBatchPrepare(contract, transport, ctx) {
   return {bytes:handoff, artifact:artifactId, digest, handoffDigest:hash(handoff), acceptedMaster, recheckAcceptance}
 }
 
+function singlePageCompareLink(link, acceptedMaster, currentMaster) {
+  if (!link) return true
+  if (typeof link !== 'string' || link.length > 2048) return false
+  // GitHub Compare API emits a single rel="first" Link header even on non-paginated page 1 responses.
+  const match = /^\s*<([^<>\s]+)>;\s*rel="first"\s*$/.exec(link)
+  if (!match) return false
+  try {
+    const url = new URL(match[1])
+    const suffix = '/compare/' + acceptedMaster + '...' + currentMaster
+    return url.origin === 'https://api.github.com' &&
+      (url.pathname === '/repositories/' + repoId + suffix || url.pathname === '/repos/' + repo + suffix) &&
+      url.searchParams.get('page') === '1'
+  } catch {
+    return false
+  }
+}
+
 export async function inspectPreparedBatch(contract, transport, ctx, git) {
   need(git.head === ctx.master, 'Batch writer checkout identity invalid')
   const {bytes,artifact,digest,handoffDigest:sha256,acceptedMaster,recheckAcceptance} = await authenticateBatchPrepare(contract, transport, ctx)
@@ -245,7 +262,7 @@ export async function inspectPreparedBatch(contract, transport, ctx, git) {
       maximum: 16 * 1024 * 1024,
       signal: AbortSignal.timeout(30000),
     })
-    need(compare.status === 200 && compare.body.length <= 16 * 1024 * 1024 && !compare.headers?.link, 'Batch tool revision changed')
+    need(compare.status === 200 && compare.body.length <= 16 * 1024 * 1024 && singlePageCompareLink(compare.headers?.link, acceptedMaster, ctx.master), 'Batch tool revision changed')
     contract.assertScopedForwardCompare(
       contract.parseStrictJson(compare.body),
       acceptedMaster,
