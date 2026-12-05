@@ -453,8 +453,10 @@ async function runAudit(options) {
  * the tree".
  */
 function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames }) {
-    // The union of page-level paths: which files a page boundary actually covers.
-    const watcherPaths = [...new Set(watches.flatMap(watch => watch.paths))]
+    // Which files a page boundary actually covers. A v2 watcher narrows with `paths`; a v1
+    // watcher declares no narrowing, so its whole scope is the page's scope (the legacy
+    // whole-diff behaviour the extraction still honours).
+    const watcherPaths = [...new Set(watches.flatMap(watch => (watch.paths.length > 0 ? watch.paths : watch.scopes)))]
     const byWatcher = []
     const seenFiles = new Set()
     let totalBytes = 0
@@ -549,8 +551,8 @@ function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
                     // T1 in the drafting lane is page-scoped; this whole-scope audit also scans
                     // files no binding lists. That is useful for lexicon review, but such a
                     // finding must not look like something a page would have received.
-                    if (!entry.in_binding && watcherPaths.some(glob => globMatches(glob, file))) entry.in_binding = true
-                    else if (!entry.in_binding) entry.out_of_binding = true
+                    if (watcherPaths.some(glob => globMatches(glob, file))) entry.in_binding = true
+                    else entry.out_of_binding = true
                     if (score.score > entry.score) {
                         entry.score = score.score
                         entry.signals = score.signals.map(signal => ({ signal: signal.signal, delta: signal.delta, detail: signal.detail }))
