@@ -236,7 +236,7 @@
           "flag": "--project-id",
           "aliases": [],
           "type": "string",
-          "required": false,
+          "required": true,
           "requiredUnless": null,
           "description": "    Specifies the project ID whose PrivateLink endpoints you want to list.\n\n    Project ID."
         },

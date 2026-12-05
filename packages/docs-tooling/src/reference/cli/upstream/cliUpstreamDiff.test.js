@@ -86,6 +86,7 @@ test('the gap report classifies new, hidden, removed, reshaped and drifted comma
         matchedCommands: 3,
         newVisibleCommands: 2,
         newHiddenCommands: 1,
+        rejectedCommands: 0,
         removedCommands: 1,
         shapeChanges: 1,
         driftedCommands: 1,
@@ -181,4 +182,43 @@ test('fragments may be the loadFragmentGroups shape or a bare array', () => {
 test('invalid inputs fail with a named contract error', () => {
     assert.throws(() => buildUpstreamGapReport({skeleton: {cli: {commands: []}}, fragments: []}), /CLI_UPSTREAM_GAP_INPUT_INVALID/)
     assert.throws(() => buildUpstreamGapReport({skeleton: FIXTURE_SKELETON, fragments: {}}), /CLI_UPSTREAM_GAP_INPUT_INVALID/)
+})
+test('a hidden group hides its leaves until the ledger adopts them', () => {
+    const hiddenGroup = {...node('acl', ['zilliz'], {subcommands: [node('role list', ['zilliz', 'acl'])]}), hidden: true}
+    const withoutLedger = buildUpstreamGapReport({skeleton: skeleton([hiddenGroup]), fragments: []})
+    assert.equal(withoutLedger.summary.newVisibleCommands, 0)
+    assert.equal(withoutLedger.summary.newHiddenCommands, 1)
+    assert.equal(withoutLedger.newCommands[0].hiddenByGroup, true)
+
+    const adopted = buildUpstreamGapReport({
+        skeleton: skeleton([hiddenGroup]),
+        fragments: [],
+        ledger: {entries: [{command: 'zilliz acl role list', decision: 'adopted'}]},
+    })
+    assert.equal(adopted.summary.newVisibleCommands, 1)
+    assert.equal(adopted.summary.newHiddenCommands, 0)
+    assert.equal(adopted.newCommands[0].adopted, true)
+})
+
+test('rejected and external ledger decisions leave the backlog; deferred keeps it', () => {
+    const shaded = skeleton([node('demo', ['zilliz'])])
+    for (const decision of ['rejected', 'external']) {
+        const report = buildUpstreamGapReport({
+            skeleton: shaded,
+            fragments: [],
+            ledger: {entries: [{command: 'zilliz demo', decision, reason: 'not published'}]},
+        })
+        assert.equal(report.summary.newVisibleCommands, 0)
+        assert.equal(report.summary.newHiddenCommands, 0)
+        assert.equal(report.summary.rejectedCommands, 1)
+        assert.equal(report.rejectedCommands[0].decision, decision)
+        assert.equal(hasDrift(report), false)
+    }
+    const deferred = buildUpstreamGapReport({
+        skeleton: shaded,
+        fragments: [],
+        ledger: {entries: [{command: 'zilliz demo', decision: 'deferred'}]},
+    })
+    assert.equal(deferred.summary.newVisibleCommands, 1)
+    assert.equal(deferred.summary.rejectedCommands, 0)
 })

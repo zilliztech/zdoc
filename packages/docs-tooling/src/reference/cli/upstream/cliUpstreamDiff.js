@@ -128,15 +128,19 @@ function commandGroup(commandPath) {
 function leafNodes(root) {
     const leaves = []
     const groups = []
-    const visit = node => {
+    const visit = (node, hiddenByAncestor) => {
         if (node.subcommands.length === 0) {
-            leaves.push(node)
+            // A group can be hidden while its leaves are not (acl, completion,
+            // stage today). Help and completion hide the whole subtree, so the
+            // leaf must inherit that visibility; the raw leaf flag is kept for
+            // the documented-but-hidden ledger signal.
+            leaves.push({...node, hiddenByAncestor})
             return
         }
         groups.push(node)
-        for (const child of node.subcommands) visit(child)
+        for (const child of node.subcommands) visit(child, Boolean(node.hidden) || hiddenByAncestor)
     }
-    visit(root)
+    visit(root, false)
     return {leaves, groups}
 }
 
@@ -210,11 +214,26 @@ function fragmentCommands(fragments) {
     fail('CLI_UPSTREAM_GAP_INPUT_INVALID', 'fragments must expose a command list (array, {commands}, or {groups})')
 }
 
-function buildUpstreamGapReport({skeleton, fragments, policy = DEFAULT_POLICY}) {
+// The ledger is the inclusion boundary for hidden surface (D3). A rejected or
+// externally documented command is not documentation drift: the decision was
+// made and recorded, so it must not keep the gap list red. An adopted command
+// is promoted to the visible backlog even when upstream hides its group.
+function ledgerDecisions(ledger) {
+    const entries = Array.isArray(ledger) ? ledger : Array.isArray(ledger?.entries) ? ledger.entries : []
+    const decisions = new Map()
+    for (const entry of entries) {
+        if (!entry || typeof entry.command !== 'string' || typeof entry.decision !== 'string') continue
+        decisions.set(entry.command, entry)
+    }
+    return decisions
+}
+
+function buildUpstreamGapReport({skeleton, fragments, ledger = null, policy = DEFAULT_POLICY}) {
     if (!skeleton || !skeleton.cli || !Array.isArray(skeleton.cli.commands) || skeleton.cli.commands.length !== 1) {
         fail('CLI_UPSTREAM_GAP_INPUT_INVALID', 'skeleton must expose exactly one root command')
     }
     const commands = fragmentCommands(fragments)
+    const decisions = ledgerDecisions(ledger)
 
     const root = skeleton.cli.commands[0]
     const {leaves, groups} = leafNodes(root)
@@ -223,12 +242,24 @@ function buildUpstreamGapReport({skeleton, fragments, policy = DEFAULT_POLICY}) 
     const fragmentByPath = new Map(commands.map(command => [command.command, command]))
 
     const newCommands = []
+    const rejectedCommands = []
     for (const node of leaves) {
         const key = node.path.join(' ')
         if (fragmentByPath.has(key)) continue
-        newCommands.push({command: key, group: commandGroup(key), hidden: Boolean(node.hidden)})
+        const group = commandGroup(key)
+        const decision = decisions.get(key)
+        if (decision && (decision.decision === 'rejected' || decision.decision === 'external')) {
+            rejectedCommands.push({command: key, group, decision: decision.decision, reason: decision.reason || ''})
+            continue
+        }
+        const hidden = Boolean(node.hidden) || Boolean(node.hiddenByAncestor)
+        const entry = {command: key, group, hidden: decision?.decision === 'adopted' ? false : hidden}
+        if (node.hiddenByAncestor && !node.hidden) entry.hiddenByGroup = true
+        if (decision?.decision === 'adopted') entry.adopted = true
+        newCommands.push(entry)
     }
     sortByCommand(newCommands)
+    sortByCommand(rejectedCommands)
 
     const removedCommands = []
     const shapeChanges = []
@@ -295,6 +326,7 @@ function buildUpstreamGapReport({skeleton, fragments, policy = DEFAULT_POLICY}) 
             matchedCommands: matched,
             newVisibleCommands: newCommands.filter(entry => !entry.hidden).length,
             newHiddenCommands: newCommands.filter(entry => entry.hidden).length,
+            rejectedCommands: rejectedCommands.length,
             removedCommands: removedCommands.length,
             shapeChanges: shapeChanges.length,
             driftedCommands: drift.length,
@@ -302,6 +334,7 @@ function buildUpstreamGapReport({skeleton, fragments, policy = DEFAULT_POLICY}) 
             typeNotes: typeNotes.length,
         },
         newCommands,
+        rejectedCommands,
         removedCommands,
         shapeChanges,
         hiddenDocumented,
@@ -333,6 +366,7 @@ function renderGapReportMarkdown(report) {
     lines.push(`- documented commands: ${summary.documentedCommands}`)
     lines.push(`- upstream leaf commands: ${summary.upstreamLeafCommands} (matched: ${summary.matchedCommands})`)
     lines.push(`- new upstream commands: ${summary.newVisibleCommands} visible, ${summary.newHiddenCommands} hidden`)
+    if (summary.rejectedCommands > 0) lines.push(`- rejected by the ledger: ${summary.rejectedCommands}`)
     lines.push(`- documented commands gone upstream: ${summary.removedCommands}`)
     lines.push(`- shape changes: ${summary.shapeChanges}`)
     lines.push(`- commands with parameter drift: ${summary.driftedCommands}`)
@@ -360,6 +394,15 @@ function renderGapReportMarkdown(report) {
         lines.push('### New hidden commands (ledger decision needed, default: not documented)')
         lines.push('')
         for (const entry of hiddenNew) lines.push(`- \`${entry.command}\``)
+        lines.push('')
+    }
+
+    if (report.rejectedCommands.length > 0) {
+        lines.push('### Upstream commands rejected by the ledger')
+        lines.push('')
+        for (const entry of report.rejectedCommands) {
+            lines.push(`- \`${entry.command}\` (${entry.decision})${entry.reason ? `: ${entry.reason}` : ''}`)
+        }
         lines.push('')
     }
 

@@ -19,7 +19,7 @@
         "beta": false
       },
       "summary": "This operation compacts collection segments to optimize storage.",
-      "synopsis": "zilliz collection compact\n--name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]\n[--clustering]",
+      "synopsis": "zilliz collection compact\n--name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
       "examples": "zilliz collection compact --name my_collection",
       "x-i18n": {
         "zh-CN": {
@@ -30,8 +30,7 @@
             "--database": "    指定 Database 名称。\n\n    如果集群是使用 `zilliz context set` 配置的，则在未配置此选项时，会自动应用其所属的 Database。",
             "--output": "    指定输出格式。可选值：`json`、`table`、`text`、`yaml`、`csv`。",
             "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
-            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
-            "--clustering": "    指定是否执行聚类 Compaction。"
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。"
           }
         },
         "ja-JP": {
@@ -42,8 +41,7 @@
             "--database": "    Indicates the データベース name.\n\n    If a クラスター is configured using `zilliz context set`, the データベース it belongs automatically applies if this option is left unconfigured.",
             "--output": "    出力形式を示します。選択肢: `json`、`table`、`text`、`yaml`、`csv`。",
             "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
-            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
-            "--clustering": "    Indicates whether to perform clustering Compaction."
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
           }
         }
       },
@@ -97,15 +95,6 @@
           "required": false,
           "requiredUnless": null,
           "description": "    Indicates a JMESPath expression to filter output."
-        },
-        {
-          "kind": "option",
-          "flag": "--clustering",
-          "aliases": [],
-          "type": "boolean",
-          "required": false,
-          "requiredUnless": null,
-          "description": "    Indicates whether to perform clustering compaction."
         }
       ]
     },
@@ -178,7 +167,7 @@
           "aliases": [],
           "type": "integer",
           "required": false,
-          "requiredUnless": null,
+          "requiredUnless": "--body",
           "description": "    Specifies the vector dimension. Required unless `--body` is provided."
         },
         {
@@ -563,7 +552,7 @@
         "beta": false
       },
       "summary": "This operation gets collection load state.",
-      "synopsis": "zilliz collection get-load-state\n--name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]\n[--partition-names <value>]",
+      "synopsis": "zilliz collection get-load-state\n--name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
       "examples": "zilliz collection get-load-state --name my_collection",
       "x-i18n": {
         "zh-CN": {
@@ -573,8 +562,7 @@
             "--database": "    指定 Database 名称。\n\n    如果使用 `zilliz context set` 配置了集群，则在未配置此选项时，会自动应用其所属的 Database。",
             "--output": "    指定输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
             "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
-            "--query": "    指定用于过滤输出的 JMESPath 表达式。",
-            "--partition-names": "    指定要检查其加载状态的 Partition 名称。您可以使用不同的 Partition 名称多次链式使用此选项。"
+            "--query": "    指定用于过滤输出的 JMESPath 表达式。"
           }
         },
         "ja-JP": {
@@ -584,8 +572,7 @@
             "--database": "    Indicates the データベース name.\n\n    If a クラスター is configured using `zilliz context set`, the データベース it belongs automatically applies if this option is left unconfigured.",
             "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
             "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
-            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
-            "--partition-names": "    ロード状態を確認する partition 名を示します。異なる partition 名でこのオプションを連続して指定できます。"
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
           }
         }
       },
@@ -638,15 +625,6 @@
           "required": false,
           "requiredUnless": null,
           "description": "    Indicates a JMESPath expression to filter output."
-        },
-        {
-          "kind": "option",
-          "flag": "--partition-names",
-          "aliases": [],
-          "type": "array",
-          "required": false,
-          "requiredUnless": null,
-          "description": "    Indicates the partition names to check their load state. You can chain up this option with different partition names."
         }
       ]
     },

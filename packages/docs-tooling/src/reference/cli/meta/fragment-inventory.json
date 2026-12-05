@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "pageCount": 133,
+  "pageCount": 155,
   "locales": {
     "en": {
       "root": "content/en/reference/cli/cli"
@@ -13,6 +13,132 @@
     }
   },
   "pages": [
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-group-grant.md",
+      "command": "zilliz acl group grant",
+      "slug": "/cli/cli/Acl-group-grant",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 13
+    },
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-group-list.md",
+      "command": "zilliz acl group list",
+      "slug": "/cli/cli/Acl-group-list",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 10
+    },
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-group-members.md",
+      "command": "zilliz acl group members",
+      "slug": "/cli/cli/Acl-group-members",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 11
+    },
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-group-revoke.md",
+      "command": "zilliz acl group revoke",
+      "slug": "/cli/cli/Acl-group-revoke",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 14
+    },
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-group-roles.md",
+      "command": "zilliz acl group roles",
+      "slug": "/cli/cli/Acl-group-roles",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 12
+    },
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-member-grant.md",
+      "command": "zilliz acl member grant",
+      "slug": "/cli/cli/Acl-member-grant",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 8
+    },
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-member-revoke.md",
+      "command": "zilliz acl member revoke",
+      "slug": "/cli/cli/Acl-member-revoke",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 9
+    },
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-member-roles.md",
+      "command": "zilliz acl member roles",
+      "slug": "/cli/cli/Acl-member-roles",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 7
+    },
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-role-create.md",
+      "command": "zilliz acl role create",
+      "slug": "/cli/cli/Acl-role-create",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 3
+    },
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-role-delete.md",
+      "command": "zilliz acl role delete",
+      "slug": "/cli/cli/Acl-role-delete",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 5
+    },
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-role-describe.md",
+      "command": "zilliz acl role describe",
+      "slug": "/cli/cli/Acl-role-describe",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 2
+    },
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-role-list.md",
+      "command": "zilliz acl role list",
+      "slug": "/cli/cli/Acl-role-list",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 1
+    },
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-role-principals.md",
+      "command": "zilliz acl role principals",
+      "slug": "/cli/cli/Acl-role-principals",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 6
+    },
+    {
+      "filePath": "AccessControl/AccessControl-ACL/Acl-role-update.md",
+      "command": "zilliz acl role update",
+      "slug": "/cli/cli/Acl-role-update",
+      "category": "AccessControl",
+      "group": "ACL",
+      "fragment": "AccessControl-ACL.json",
+      "order": 4
+    },
     {
       "filePath": "Configuration/Configuration-Alert/Alert-create.md",
       "command": "zilliz alert create",
@@ -239,15 +365,6 @@
       "order": 9
     },
     {
-      "filePath": "CloudManagement/CloudManagement-Billing/Billing-bindcard.md",
-      "command": "zilliz billing bind-card",
-      "slug": "/cli/cli/Billing-bindcard",
-      "category": "CloudManagement",
-      "group": "Billing",
-      "fragment": "CloudManagement-Billing.json",
-      "order": 1
-    },
-    {
       "filePath": "CloudManagement/CloudManagement-Billing/Billing-downloadinvoice.md",
       "command": "zilliz billing download-invoice",
       "slug": "/cli/cli/Billing-downloadinvoice",
@@ -282,6 +399,15 @@
       "group": "Cluster",
       "fragment": "CloudManagement-Cluster.json",
       "order": 1
+    },
+    {
+      "filePath": "CloudManagement/CloudManagement-Cluster/Cluster-create-vectorlake.md",
+      "command": "zilliz cluster create-vectorlake",
+      "slug": "/cli/cli/Cluster-create-vectorlake",
+      "category": "CloudManagement",
+      "group": "Cluster",
+      "fragment": "CloudManagement-Cluster.json",
+      "order": 11
     },
     {
       "filePath": "CloudManagement/CloudManagement-Cluster/Cluster-delete.md",
@@ -363,6 +489,15 @@
       "group": "Cluster",
       "fragment": "CloudManagement-Cluster.json",
       "order": 10
+    },
+    {
+      "filePath": "CloudManagement/CloudManagement-Cluster/Cluster-versions.md",
+      "command": "zilliz cluster versions",
+      "slug": "/cli/cli/Cluster-versions",
+      "category": "CloudManagement",
+      "group": "Cluster",
+      "fragment": "CloudManagement-Cluster.json",
+      "order": 12
     },
     {
       "filePath": "DataOperations/DataOperations-Collection/Collection-compact.md",
@@ -480,6 +615,42 @@
       "group": "Collection",
       "fragment": "DataOperations-Collection.json",
       "order": 13
+    },
+    {
+      "filePath": "Configuration/Configuration-Completion/Completion-install.md",
+      "command": "zilliz completion install",
+      "slug": "/cli/cli/Completion-install",
+      "category": "Configuration",
+      "group": "Completion",
+      "fragment": "Configuration-Completion.json",
+      "order": 1
+    },
+    {
+      "filePath": "Configuration/Configuration-Completion/Completion-show.md",
+      "command": "zilliz completion show",
+      "slug": "/cli/cli/Completion-show",
+      "category": "Configuration",
+      "group": "Completion",
+      "fragment": "Configuration-Completion.json",
+      "order": 2
+    },
+    {
+      "filePath": "Configuration/Configuration-Completion/Completion-status.md",
+      "command": "zilliz completion status",
+      "slug": "/cli/cli/Completion-status",
+      "category": "Configuration",
+      "group": "Completion",
+      "fragment": "Configuration-Completion.json",
+      "order": 3
+    },
+    {
+      "filePath": "Configuration/Configuration-Completion/Completion-uninstall.md",
+      "command": "zilliz completion uninstall",
+      "slug": "/cli/cli/Completion-uninstall",
+      "category": "Configuration",
+      "group": "Completion",
+      "fragment": "Configuration-Completion.json",
+      "order": 4
     },
     {
       "filePath": "Configuration/Configuration-Configure/Configure-clear.md",
@@ -896,6 +1067,15 @@
       "order": 1
     },
     {
+      "filePath": "CloudManagement/CloudManagement-Project/Project-delete.md",
+      "command": "zilliz project delete",
+      "slug": "/cli/cli/Project-delete",
+      "category": "CloudManagement",
+      "group": "Project",
+      "fragment": "CloudManagement-Project.json",
+      "order": 6
+    },
+    {
       "filePath": "CloudManagement/CloudManagement-Project/Project-describe.md",
       "command": "zilliz project describe",
       "slug": "/cli/cli/Project-describe",
@@ -1037,6 +1217,15 @@
       "category": "CloudManagement",
       "group": "StorageIntegration",
       "fragment": "CloudManagement-StorageIntegration.json",
+      "order": 6
+    },
+    {
+      "filePath": "Configuration/Configuration-Auth/Switch.md",
+      "command": "zilliz switch",
+      "slug": "/cli/cli/Switch",
+      "category": "Configuration",
+      "group": "Auth",
+      "fragment": "Configuration-Auth.json",
       "order": 6
     },
     {
@@ -1209,6 +1398,15 @@
       "group": "Volume",
       "fragment": "CloudManagement-Volume.json",
       "order": 3
+    },
+    {
+      "filePath": "CloudManagement/CloudManagement-Volume/Volume-upload.md",
+      "command": "zilliz volume upload",
+      "slug": "/cli/cli/Volume-upload",
+      "category": "CloudManagement",
+      "group": "Volume",
+      "fragment": "CloudManagement-Volume.json",
+      "order": 6
     }
   ]
 }

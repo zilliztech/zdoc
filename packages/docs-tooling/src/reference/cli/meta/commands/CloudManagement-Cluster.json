@@ -19,7 +19,7 @@
         "beta": false
       },
       "summary": "This operation creates a new cluster.",
-      "synopsis": "zilliz cluster create\n--name <value>\n--type <serverless | free | dedicated>\n[--project-id <value>]\n[--region <value>]\n[--cu-type <Performance-optimized | Capacity-optimized | Tiered-storage>]\n[--cu-size <value>]\n[--plan <Free | Serverless | Standard | Enterprise>]\n[--output <value>]",
+      "synopsis": "zilliz cluster create\n--name <value>\n--type <serverless | free | dedicated>\n--project-id <value>\n--region <value>\n[--cu-type <Performance-optimized | Capacity-optimized | Tiered-storage>]\n[--cu-size <value>]\n[--plan <Free | Serverless | Standard | Enterprise>]\n[--replica <value>]\n[--autoscaling-cu-min <value>]\n[--autoscaling-cu-max <value>]\n[--version <value>]\n[--channel <value>]\n[--output <value>]",
       "examples": "zilliz cluster create --name my-cluster \\\n--type serverless \\\n--region aws-us-west-2",
       "x-i18n": {
         "zh-CN": {
@@ -33,7 +33,12 @@
             "--cu-type": "    指示计算单元类型（仅 Dedicated）。\n\n    可能的值：\n\n    - `Performance-optimized`，\n\n    - `Capacity-optimized`，\n\n    - `Tiered-storage`。",
             "--cu-size": "    指示计算单元数量（仅 Dedicated）。\n\n    CU 是用于并行处理数据的计算资源的基本单位，不同的 CU 类型由 CPU、内存和存储的不同组合构成。CU 的概念仅适用于 **Dedicated** 集群。\n\n    - 对于 **Standard** 项目中的 **Dedicated** 集群，其 CU 大小与副本数的乘积必须小于或等于 32。\n\n    - 对于 **Enterprise** 项目中的 **Dedicated** 集群，其 CU 大小与副本数的乘积必须小于或等于 1,024。",
             "--plan": "    指示订阅计划（仅 Dedicated）。\n\n    可能的值：\n\n    - `Free`，\n\n    - `Serverless`，\n\n    - `Standard`，\n\n    - `Enterprise`。",
-            "--output": "    输出格式。\n\n    可能的值：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`。"
+            "--output": "    输出格式。\n\n    可能的值：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`。",
+            "--replica": "    指定副本数（仅限 Dedicated 集群）。",
+            "--autoscaling-cu-min": "    指定动态查询 CU 的最小值（仅限 Dedicated 集群；与 `--cu-size` 互斥）。",
+            "--autoscaling-cu-max": "    指定动态查询 CU 的最大值（仅限 Dedicated 集群；与 `--cu-size` 互斥）。",
+            "--version": "    指定来自 `zilliz cluster versions` 的 Milvus 版本系列（仅限 Dedicated 集群；请与 `--channel` 一起使用）。",
+            "--channel": "    指定版本通道：`GA` 或 `PUBLIC_PREVIEW`（仅限 Dedicated 集群；请与 `--version` 一起使用）。"
           }
         },
         "ja-JP": {
@@ -47,7 +52,12 @@
             "--cu-type": "    コンピュートユニットのタイプを指定します（dedicated のみ）。 \n\n    使用可能な値: \n\n    - `Performance-optimized`,\n\n    - `Capacity-optimized`,\n\n    - `Tiered-storage`.",
             "--cu-size": "    コンピュートユニットの数を指定します（dedicated のみ）。\n\n    CU は、データの並列処理に使用されるコンピュートリソースの基本単位であり、CU タイプごとに CPU、メモリ、ストレージの組み合わせが異なります。CU の概念は **Dedicated** クラスターにのみ適用されます。\n\n    - **Standard** プロジェクト内の **Dedicated** クラスターでは、CU サイズとレプリカ数の積は 32 以下である必要があります。\n\n    - **Enterprise** プロジェクト内の **Dedicated** クラスターでは、CU サイズとレプリカ数の積は 1,024 以下である必要があります。",
             "--plan": "    サブスクリプションプランを指定します（dedicated のみ）。 \n\n    使用可能な値: \n\n    - `Free`,\n\n    - `Serverless`,\n\n    - `Standard`,\n\n    - `Enterprise`.",
-            "--output": "    出力形式。 \n\n    使用可能な値: \n\n    - `json`,\n\n    - `table`,\n\n    - `text`."
+            "--output": "    出力形式。 \n\n    使用可能な値: \n\n    - `json`,\n\n    - `table`,\n\n    - `text`.",
+            "--replica": "    レプリカ数を指定します（Dedicated クラスターのみ）。",
+            "--autoscaling-cu-min": "    動的クエリ CU の最小値を指定します（Dedicated クラスターのみ。`--cu-size` とは併用できません）。",
+            "--autoscaling-cu-max": "    動的クエリ CU の最大値を指定します（Dedicated クラスターのみ。`--cu-size` とは併用できません）。",
+            "--version": "    `zilliz cluster versions` で取得した Milvus バージョン系統を指定します（Dedicated クラスターのみ。`--channel` と併用します）。",
+            "--channel": "    バージョンチャネルを指定します: `GA` または `PUBLIC_PREVIEW`（Dedicated クラスターのみ。`--version` と併用します）。"
           }
         }
       },
@@ -76,7 +86,7 @@
           "flag": "--project-id",
           "aliases": [],
           "type": "string",
-          "required": false,
+          "required": true,
           "requiredUnless": null,
           "description": "    Indicates the project to create the cluster in."
         },
@@ -85,7 +95,7 @@
           "flag": "--region",
           "aliases": [],
           "type": "string",
-          "required": false,
+          "required": true,
           "requiredUnless": null,
           "description": "    Indicates a cloud region.\n\n    Possible values:\n\n    - `aws-us-east-1`\n\n    - `aws-us-east-2`\n\n    - `aws-us-west-2`\n\n    - `aws-ca-central-1`\n\n    - `aws-eu-central-1`\n\n    - `aws-eu-west-1`\n\n    - `aws-ap-northeast-1`\n\n    - `aws-ap-southeast-1`\n\n    - `aws-ap-southeast-2`\n\n    - `gcp-us-west1`\n\n    - `gcp-us-east4`\n\n    - `gcp-us-central1`\n\n    - `gcp-asia-southeast1`\n\n    - `az-eastus`\n\n    - `az-eastus2`\n\n    - `az-centralus`\n\n    - `az-germanywestcentral`\n\n    - `az-northeurope`\n\n    - `az-centralindia`\n\n    <Admonition type=\"info\" title=\"Notes\">\n\n    For available regions in your BYOC project, consult with your organization owner.\n\n    </Admonition>"
         },
@@ -115,6 +125,51 @@
           "required": false,
           "requiredUnless": null,
           "description": "    Indicates the subscription plan (dedicated only). \n\n    Possible values: \n\n    - `Free`,\n\n    - `Serverless`,\n\n    - `Standard`,\n\n    - `Enterprise`."
+        },
+        {
+          "kind": "option",
+          "flag": "--replica",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of replicas (dedicated clusters only)."
+        },
+        {
+          "kind": "option",
+          "flag": "--autoscaling-cu-min",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the minimum Dynamic Query CU (dedicated clusters only; mutually exclusive with `--cu-size`)."
+        },
+        {
+          "kind": "option",
+          "flag": "--autoscaling-cu-max",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the maximum Dynamic Query CU (dedicated clusters only; mutually exclusive with `--cu-size`)."
+        },
+        {
+          "kind": "option",
+          "flag": "--version",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the Milvus version family from `zilliz cluster versions` (dedicated clusters only; use it with `--channel`)."
+        },
+        {
+          "kind": "option",
+          "flag": "--channel",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the version channel: `GA` or `PUBLIC_PREVIEW` (dedicated clusters only; use it with `--version`)."
         },
         {
           "kind": "option",
@@ -326,7 +381,7 @@
         "beta": false
       },
       "summary": "This operation lists all clusters.",
-      "synopsis": "zilliz cluster list\n[--page-size <value>]\n[--page <value>]\n[--output <value>]\n[--query <value>]\n[--no-header]\n[--all]",
+      "synopsis": "zilliz cluster list\n[--page-size <value>]\n[--page <value>]\n[--region-id <value>]\n[--project-id <value>]\n[--output <value>]\n[--query <value>]\n[--no-header]\n[--all]",
       "examples": "# List all clusters\nzilliz cluster list\n\n# Fetch all pages\nzilliz cluster list --all",
       "x-i18n": {
         "zh-CN": {
@@ -338,7 +393,9 @@
             "--output": "    表示输出格式。可能的值包括：\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
             "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
             "--query": "    表示用于筛选输出的 JMESPath 表达式。",
-            "--all": "    表示是否获取所有页面。"
+            "--all": "    表示是否获取所有页面。",
+            "--region-id": "    按区域 ID 筛选集群，例如 `aws-us-east-1`。",
+            "--project-id": "    按项目 ID 筛选集群。"
           }
         },
         "ja-JP": {
@@ -350,7 +407,9 @@
             "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
             "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
             "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
-            "--all": "    すべてのページを取得するかどうかを示します。"
+            "--all": "    すべてのページを取得するかどうかを示します。",
+            "--region-id": "    リージョン ID でクラスターを絞り込みます（例: `aws-us-east-1`）。",
+            "--project-id": "    プロジェクト ID でクラスターを絞り込みます。"
           }
         }
       },
@@ -373,6 +432,24 @@
           "required": false,
           "requiredUnless": null,
           "description": "    Indicates the page number. The value defaults to **1**."
+        },
+        {
+          "kind": "option",
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Filters clusters by region ID, for example `aws-us-east-1`."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Filters clusters by project ID."
         },
         {
           "kind": "option",
@@ -964,6 +1041,284 @@
           "required": false,
           "requiredUnless": null,
           "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz cluster create-vectorlake",
+      "h1": "create-vectorlake",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-create-vectorlake",
+      "slug": "/cli/cli/Cluster-create-vectorlake",
+      "sidebarLabel": "create-vectorlake",
+      "title": "create-vectorlake | Cloud",
+      "order": 11,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a standalone VectorLake instance.",
+      "synopsis": "zilliz cluster create-vectorlake\n--project-id <value>\n--region-id <value>\n[--session-ttl <value>]\n[--max-query-node-cu <value>]\n[--max-query-node-replicas <value>]\n[--api-key <value>]\n[--wait]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "# Create a VectorLake instance in a project and region\nzilliz cluster create-vectorlake --project-id proj-xxxxxxxx --region-id aws-us-east-1\n\n# Cap the query nodes and suspend after 30 minutes of inactivity\nzilliz cluster create-vectorlake --project-id proj-xxxxxxxx --region-id aws-us-east-1 \\\n  --session-ttl 30m --max-query-node-cu 4 --max-query-node-replicas 2",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会创建独立的 VectorLake 实例。",
+          "description": "实例将创建在指定的项目和区域中。可使用 `--session-ttl` 在空闲时自动挂起实例，并通过查询节点上限限制其容量。\n\n使用 `--wait` 等待异步创建任务完成。",
+          "options": {
+            "--project-id": "    指定拥有该实例的项目 ID。",
+            "--region-id": "    指定云区域，例如 `aws-us-east-1`。",
+            "--session-ttl": "    指定自动挂起的 TTL，例如 `30m`、`1h` 或 `90s`。最小值为 60 秒。",
+            "--max-query-node-cu": "    指定查询节点的最大 CU。",
+            "--max-query-node-replicas": "    指定查询节点的最大副本数。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--wait": "    等待异步任务完成。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はスタンドアロンの VectorLake インスタンスを作成します。",
+          "description": "インスタンスは指定したプロジェクトとリージョンに作成されます。`--session-ttl` でアイドル時に自動サスペンドし、クエリノードの上限で容量を制限できます。\n\n非同期の作成ジョブを待機するには `--wait` を指定します。",
+          "options": {
+            "--project-id": "    インスタンスを所有するプロジェクトの ID を指定します。",
+            "--region-id": "    クラウドリージョンを指定します（例: `aws-us-east-1`）。",
+            "--session-ttl": "    自動サスペンドの TTL を指定します（例: `30m`、`1h`、`90s`）。最小値は 60 秒です。",
+            "--max-query-node-cu": "    クエリノードの最大 CU を指定します。",
+            "--max-query-node-replicas": "    クエリノードの最大レプリカ数を指定します。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--wait": "    非同期ジョブの完了を待機します。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "The instance is created in the specified project and region. Use `--session-ttl` to suspend an idle instance and the query-node limits to cap its capacity.\n\nUse `--wait` to wait for the asynchronous creation job.",
+      "options": [
+        {
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the project that owns the instance.",
+          "kind": "option"
+        },
+        {
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the cloud region, for example `aws-us-east-1`.",
+          "kind": "option"
+        },
+        {
+          "flag": "--session-ttl",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the auto-suspend TTL, for example `30m`, `1h`, or `90s`. The minimum is 60 seconds.",
+          "kind": "option"
+        },
+        {
+          "flag": "--max-query-node-cu",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the maximum query node CU.",
+          "kind": "option"
+        },
+        {
+          "flag": "--max-query-node-replicas",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the maximum number of query node replicas.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--wait",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Waits for the asynchronous job to complete."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz cluster versions",
+      "h1": "versions",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-versions",
+      "slug": "/cli/cli/Cluster-versions",
+      "sidebarLabel": "versions",
+      "title": "versions | Cloud",
+      "order": 12,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists the Milvus versions available for a region or a backup.",
+      "synopsis": "zilliz cluster versions\n[--region-id <value>]\n[--backup-id <value>]\n[--output <value>]\n[--no-header]\n[--query <value>]\n[--api-key <value>]\n[--wait]\n[--body <value>]",
+      "examples": "# Versions available in a region\nzilliz cluster versions --region-id aws-us-east-1\n\n# Versions a backup can be restored to\nzilliz cluster versions --backup-id backup-xxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出区域或备份可用的 Milvus 版本。",
+          "description": "使用 `--region-id` 列出该区域中新集群可用的版本，或使用 `--backup-id` 列出备份在其源区域中可恢复到的版本。两者必须且只能提供一个。",
+          "options": {
+            "--region-id": "    指定目标区域 ID，例如 `aws-us-west-2`。除非提供 `--backup-id`，否则此项为必填。",
+            "--backup-id": "    指定备份 ID。列出该备份在其源区域中可恢复到的版本。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--wait": "    等待异步任务完成。",
+            "--body": "    指定原始 JSON 请求体，或指向该请求体的 `file://` 路径。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はリージョンまたはバックアップで利用可能な Milvus バージョンを一覧表示します。",
+          "description": "`--region-id` を指定するとそのリージョンで新しいクラスターに利用可能なバージョンを、`--backup-id` を指定するとバックアップをソースリージョンで復元できるバージョンを一覧表示します。どちらか一方のみを指定してください。",
+          "options": {
+            "--region-id": "    対象リージョン ID を指定します（例: `aws-us-west-2`）。`--backup-id` を指定しない場合は必須です。",
+            "--backup-id": "    バックアップ ID を指定します。このバックアップをソースリージョンで復元できるバージョンを一覧表示します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--wait": "    非同期ジョブの完了を待機します。",
+            "--body": "    生の JSON リクエストボディ、またはその `file://` パスを指定します。"
+          }
+        }
+      },
+      "description": "Pass `--region-id` to list the versions available for new clusters in that region, or `--backup-id` to list the versions a backup can be restored to in its source region. Exactly one of the two is required.",
+      "options": [
+        {
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the target region ID, for example `aws-us-west-2`. Required unless `--backup-id` is given.",
+          "kind": "option"
+        },
+        {
+          "flag": "--backup-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the backup ID. Lists the versions available for restoring this backup in its source region.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--wait",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Waits for the asynchronous job to complete."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the raw JSON request body, or a `file://` path to one."
         }
       ]
     }

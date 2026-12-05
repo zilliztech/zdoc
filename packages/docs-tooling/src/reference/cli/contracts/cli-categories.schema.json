@@ -38,7 +38,7 @@
       "required": ["label", "dir", "groups"],
       "properties": {
         "label": {"type": "string", "minLength": 1},
-        "dir": {"enum": ["CloudManagement", "DataOperations", "Configuration"]},
+        "dir": {"enum": ["CloudManagement", "AccessControl", "DataOperations", "Configuration"]},
         "groups": {"type": "array", "items": {"$ref": "#/$defs/group"}}
       }
     },
@@ -48,7 +48,7 @@
       "required": ["label", "dir"],
       "properties": {
         "label": {"type": "string", "minLength": 1},
-        "dir": {"type": "string", "pattern": "^(CloudManagement|DataOperations|Configuration)-[A-Za-z][A-Za-z0-9-]*$"}
+        "dir": {"type": "string", "pattern": "^(CloudManagement|AccessControl|DataOperations|Configuration)-[A-Za-z][A-Za-z0-9-]*$"}
       }
     }
   }

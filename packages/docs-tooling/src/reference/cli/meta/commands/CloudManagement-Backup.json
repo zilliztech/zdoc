@@ -19,7 +19,7 @@
         "beta": false
       },
       "summary": "This operation creates a backup for a cluster.",
-      "synopsis": "zilliz backup create\n--cluster-id <value>\n[--database <value>]\n[--collection <value>]\n[--output <value>]\n[--query <value>]\n[--no-header]\n[--body <value>]",
+      "synopsis": "zilliz backup create\n--cluster-id <value>\n[--database <value>]\n[--collection <value>]\n[--type <value>]\n[--output <value>]\n[--query <value>]\n[--no-header]\n[--body <value>]",
       "examples": "# Full cluster backup (default)\nzilliz backup create --cluster-id in01-xxxxxxxxxxxx\n\n# Collection-level backup\nzilliz backup create --cluster-id in01-xxxxxxxxxxxx \\\n--database default \\\n--collection my_col",
       "x-i18n": {
         "zh-CN": {
@@ -32,7 +32,8 @@
             "--output": "    指示输出格式。可选值包括：\n\n    - `json`、\n\n    - `table`、\n\n    - `text`、\n\n    - `yaml`、\n\n    - `csv`。",
             "--no-header": "    指示当输出设置为 `table` 或 `csv` 时是否省略表头行。",
             "--query": "    指示用于筛选输出的 JMESPath 表达式。",
-            "--body": "    与以下 Schema 匹配的原始 JSON 字符串。具体示例请参见 [创建备份](/reference/restful/create-backup-v2)。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"create backup\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"backupType\": {\n                \"type\": \"string\",\n                \"enum\": [\n                    \"CLUSTER\",\n                    \"COLLECTION\"\n                ]\n            },\n            \"dbCollections\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"dbName\": {\n                            \"type\": \"string\"\n                        },\n                        \"collectionNames\": {\n                            \"type\": \"array\",\n                            \"items\": {\n                                \"type\": \"string\"\n                            }\n                        }\n                    }\n                }\n            },\n            \"crossRegionCopies\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"regionId\": {\n                            \"type\": \"string\"\n                        }\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"backupType\"\n        ]\n    }\n    ```"
+            "--body": "    与以下 Schema 匹配的原始 JSON 字符串。具体示例请参见 [创建备份](/reference/restful/create-backup-v2)。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"create backup\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"backupType\": {\n                \"type\": \"string\",\n                \"enum\": [\n                    \"CLUSTER\",\n                    \"COLLECTION\"\n                ]\n            },\n            \"dbCollections\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"dbName\": {\n                            \"type\": \"string\"\n                        },\n                        \"collectionNames\": {\n                            \"type\": \"array\",\n                            \"items\": {\n                                \"type\": \"string\"\n                            }\n                        }\n                    }\n                }\n            },\n            \"crossRegionCopies\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"regionId\": {\n                            \"type\": \"string\"\n                        }\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"backupType\"\n        ]\n    }\n    ```",
+            "--type": "    指定备份类型：`CLUSTER` 或 `COLLECTION`。默认为 `CLUSTER`。"
           }
         },
         "ja-JP": {
@@ -45,7 +46,8 @@
             "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
             "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
             "--query": "    出力をフィルタリングするための JMESPath 式を指定します。",
-            "--body": "    以下のスキーマに一致する生の JSON 文字列です。具体的な例については、[Create Backup](/reference/restful/create-backup-v2) を参照してください。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"create backup\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"backupType\": {\n                \"type\": \"string\",\n                \"enum\": [\n                    \"CLUSTER\",\n                    \"COLLECTION\"\n                ]\n            },\n            \"dbCollections\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"dbName\": {\n                            \"type\": \"string\"\n                        },\n                        \"collectionNames\": {\n                            \"type\": \"array\",\n                            \"items\": {\n                                \"type\": \"string\"\n                            }\n                        }\n                    }\n                }\n            },\n            \"crossRegionCopies\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"regionId\": {\n                            \"type\": \"string\"\n                        }\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"backupType\"\n        ]\n    }\n    ```"
+            "--body": "    以下のスキーマに一致する生の JSON 文字列です。具体的な例については、[Create Backup](/reference/restful/create-backup-v2) を参照してください。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"create backup\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"backupType\": {\n                \"type\": \"string\",\n                \"enum\": [\n                    \"CLUSTER\",\n                    \"COLLECTION\"\n                ]\n            },\n            \"dbCollections\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"dbName\": {\n                            \"type\": \"string\"\n                        },\n                        \"collectionNames\": {\n                            \"type\": \"array\",\n                            \"items\": {\n                                \"type\": \"string\"\n                            }\n                        }\n                    }\n                }\n            },\n            \"crossRegionCopies\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"regionId\": {\n                            \"type\": \"string\"\n                        }\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"backupType\"\n        ]\n    }\n    ```",
+            "--type": "    バックアップタイプを指定します: `CLUSTER` または `COLLECTION`。デフォルトは `CLUSTER` です。"
           }
         }
       },
@@ -77,6 +79,15 @@
           "required": false,
           "requiredUnless": null,
           "description": "    Indicates a collection name. You can omit it for a full cluster backup."
+        },
+        {
+          "kind": "option",
+          "flag": "--type",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the backup type: `CLUSTER` or `COLLECTION`. Defaults to `CLUSTER`."
         },
         {
           "kind": "option",
@@ -692,7 +703,7 @@
         "beta": false
       },
       "summary": "This operation restores a backup to a new cluster.",
-      "synopsis": "zilliz backup restore-cluster\n--cluster-id <value>\n--backup-id <value>\n--project-id <value>\n--name <value>\n--cu-size <value>\n--collection-status <KEEP | RELEASE>\n--restore-version-policy <LATEST | ORIGINAL>\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "synopsis": "zilliz backup restore-cluster\n--cluster-id <value>\n--backup-id <value>\n--project-id <value>\n--name <value>\n--cu-size <value>\n--collection-status <KEEP | RELEASE>\n[--version <value>]\n[--channel <value>]\n[--restore-version-policy <LATEST | ORIGINAL>]\n[--output <value>]\n[--query <value>]\n[--no-header]",
       "examples": "# Restore with collections loaded\nzilliz backup restore-cluster --cluster-id in01-xxxx \\\n--backup-id backup-xxxx \\\n--project-id proj-xxxx \\\n--name restored \\\n--cu-size 1 \\\n--collection-status KEEP \\\n--restore-version-policy LATEST",
       "x-i18n": {
         "zh-CN": {
@@ -708,7 +719,9 @@
             "--output": "    指示输出格式。可选值为：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
             "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
             "--query": "    指示用于筛选输出的 JMESPath 表达式。",
-            "--restore-version-policy": "    指定 DB 版本恢复策略。可选值为 `LATEST` 和 `ORIGINAL`。"
+            "--restore-version-policy": "    指定 DB 版本恢复策略。可选值为 `LATEST` 和 `ORIGINAL`。",
+            "--version": "    指定恢复时使用的 Milvus 版本系列，例如 `2.6.x`。请与 `--channel` 一起使用。",
+            "--channel": "    指定版本通道。请与 `--version` 一起使用。"
           }
         },
         "ja-JP": {
@@ -727,7 +740,9 @@
             "--output": "    出力形式を示します。使用可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
             "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
             "--query": "    出力をフィルタリングする JMESPath 式を示します。",
-            "--restore-version-policy": "    DB バージョンの復元ポリシーを指定します。使用可能な値: `LATEST` および `ORIGINAL`。"
+            "--restore-version-policy": "    DB バージョンの復元ポリシーを指定します。使用可能な値: `LATEST` および `ORIGINAL`。",
+            "--version": "    復元に使用する Milvus バージョン系統を指定します（例: `2.6.x`）。`--channel` と併用します。",
+            "--channel": "    バージョンチャネルを指定します。`--version` と併用します。"
           }
         }
       },
@@ -786,6 +801,24 @@
           "required": true,
           "requiredUnless": null,
           "description": "    Indicates the collection state after restoration.\n\n    Possible values: `KEEP` and `RELEASE`."
+        },
+        {
+          "kind": "option",
+          "flag": "--version",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the Milvus version family to restore with, for example `2.6.x`. Use it together with `--channel`."
+        },
+        {
+          "kind": "option",
+          "flag": "--channel",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the version channel. Use it together with `--version`."
         },
         {
           "kind": "option",

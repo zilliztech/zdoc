@@ -41,7 +41,7 @@
         },
         "command": {"type": "string", "pattern": "^zilliz [a-z0-9][a-z0-9-]*( [a-z0-9][a-z0-9-]*)*$"},
         "slug": {"type": "string", "pattern": "^/cli/cli/[A-Za-z][A-Za-z0-9-]*$"},
-        "category": {"enum": ["CloudManagement", "DataOperations", "Configuration"]},
+        "category": {"enum": ["CloudManagement", "AccessControl", "DataOperations", "Configuration"]},
         "group": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9-]*$"},
         "fragment": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9-]*\\.json$"},
         "order": {"type": "integer", "minimum": 1}
