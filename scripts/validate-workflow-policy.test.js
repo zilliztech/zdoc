@@ -3959,3 +3959,48 @@ test('a reusable workflow call may not request permissions the caller does not g
     fs.rmSync(directory, {recursive: true, force: true})
   }
 })
+
+test('setup-node jobs install pnpm before the package-manager cache probe', () => {
+  const directory = fs.mkdtempSync(path.join(__dirname, '.setup-node-pnpm-policy-'))
+  try {
+    const workflow = (steps) => [
+      'name: probe',
+      'on: workflow_dispatch',
+      'permissions:',
+      '  contents: read',
+      'jobs:',
+      '  run:',
+      '    runs-on: ubuntu-latest',
+      '    timeout-minutes: 1',
+      '    steps:',
+      ...steps,
+      '',
+    ].join('\n')
+    fs.writeFileSync(path.join(directory, 'probe.yml'), workflow([
+      '      - uses: actions/setup-node@v5',
+      '        with:',
+      "          node-version: '22'",
+    ]))
+    assert.ok(
+      validateWorkflowPolicies(directory).some(error => error.includes('fails with "Unable to locate executable file: pnpm"')),
+      'setup-node with the default cache probe must require pnpm/action-setup',
+    )
+    fs.writeFileSync(path.join(directory, 'probe.yml'), workflow([
+      '      - uses: pnpm/action-setup@v5',
+      '      - uses: actions/setup-node@v5',
+      '        with:',
+      "          node-version: '22'",
+      '          cache: pnpm',
+    ]))
+    assert.deepEqual(validateWorkflowPolicies(directory), [], 'pnpm before setup-node is valid')
+    fs.writeFileSync(path.join(directory, 'probe.yml'), workflow([
+      '      - uses: actions/setup-node@v5',
+      '        with:',
+      "          node-version: '22'",
+      '          package-manager-cache: false',
+    ]))
+    assert.deepEqual(validateWorkflowPolicies(directory), [], 'opting out of the cache probe is valid')
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})

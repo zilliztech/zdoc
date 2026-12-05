@@ -1017,6 +1017,37 @@ function reusableCallPermissionErrors(directory, files) {
   return errors
 }
 
+/**
+ * `actions/setup-node@v5` enables package-manager caching by default and probes the package
+ * manager before any step runs. This repository declares pnpm in `package.json`, so a job that
+ * sets up Node without `pnpm/action-setup` before it dies with "Unable to locate executable
+ * file: pnpm" (CA-WP7 live-fire, 2026-12-05). A job either installs pnpm first or opts out of
+ * the cache explicitly.
+ */
+function setupNodePackageManagerErrors(directory, files) {
+  const errors = []
+  for (const file of files) {
+    let workflow
+    try {
+      workflow = yaml.load(fs.readFileSync(path.join(directory, file), 'utf8'))
+    } catch {
+      continue
+    }
+    for (const [jobName, job] of Object.entries(workflow?.jobs ?? {})) {
+      const steps = Array.isArray(job?.steps) ? job.steps : []
+      const index = steps.findIndex(step => typeof step?.uses === 'string' && /^actions\/setup-node@/.test(step.uses))
+      if (index < 0) continue
+      const options = steps[index].with ?? {}
+      if (options['package-manager-cache'] === false || options.cache === false || options.cache === '') continue
+      const installed = steps.slice(0, index).some(step => typeof step?.uses === 'string' && /^pnpm\/action-setup@/.test(step.uses))
+      if (!installed) {
+        errors.push(`${file}: job ${jobName} runs actions/setup-node with package-manager caching but no pnpm/action-setup before it; setup-node v5 probes pnpm and fails with "Unable to locate executable file: pnpm"`)
+      }
+    }
+  }
+  return errors
+}
+
 function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
   const errors = []
   const files = fs.readdirSync(directory).filter(file => /\.ya?ml$/.test(file)).sort()
@@ -1024,6 +1055,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
   const scriptsRoot = options.scriptsRoot || path.join(process.cwd(), 'scripts', 'docs-workflow')
 
   errors.push(...reusableCallPermissionErrors(directory, files))
+  errors.push(...setupNodePackageManagerErrors(directory, files))
 
   if (files.includes('fetch-docs.yml')) {
     const transactionSource = fs.readFileSync(path.join(scriptsRoot, 'fetch-reference-reconciliation.js'), 'utf8')

@@ -67,10 +67,20 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Install pnpm
+        uses: pnpm/action-setup@v5
+
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
           node-version: '22'
+          cache: pnpm
+
+      # The gate script loads the shared TypeScript core through jiti, and its argument helper
+      # pulls the REST adjudication modules (ajv), so it needs the installed workspace even
+      # though the decision itself is pure. Without this the step dies at require time.
+      - name: Install tooling
+        run: pnpm install --frozen-lockfile
 
       # Pull request facts and the comment body are fetched before any gate decision, so the
       # whole decision is a pure function over data (and testable outside GitHub). The body is a
