@@ -4,9 +4,55 @@
   "group": "node",
   "mode": "shared-page",
   "staged": true,
-  "pr_head": "3f43cadad6fbe1cc839ec68227060a9080aaba61",
+  "pr_head": "3718f93fda45d28b5e6189ccb01fc62a00caac55",
   "proposals_sha256": "2a5757a37575917155bbc8889c2afc9b43f75e51251dba1f10b075c59b0b3c6a",
-  "decisions": [],
+  "decisions": [
+    {
+      "comment_id": "7436503583",
+      "decided_at": "2026-12-05T10:32:43Z",
+      "proposals_sha256": "2a5757a37575917155bbc8889c2afc9b43f75e51251dba1f10b075c59b0b3c6a",
+      "pr_head": "3718f93fda45d28b5e6189ccb01fc62a00caac55",
+      "id": "verify-client-console-note",
+      "page": "Client/MilvusClient.md",
+      "kind": "update_transform_fragment",
+      "action": "accept",
+      "target_file": "milvus-client-console.md"
+    },
+    {
+      "comment_id": "7436503583",
+      "decided_at": "2026-12-05T10:32:43Z",
+      "proposals_sha256": "2a5757a37575917155bbc8889c2afc9b43f75e51251dba1f10b075c59b0b3c6a",
+      "pr_head": "3718f93fda45d28b5e6189ccb01fc62a00caac55",
+      "id": "verify-refresh-external-source",
+      "page": "Collections/refreshExternalCollection.md",
+      "kind": "update_transform_fragment",
+      "action": "reject",
+      "reason": "Verification fixture: rejecting to prove the revert path.",
+      "target_file": "refresh-external-source.md"
+    },
+    {
+      "comment_id": "7436503583",
+      "decided_at": "2026-12-05T10:32:43Z",
+      "proposals_sha256": "2a5757a37575917155bbc8889c2afc9b43f75e51251dba1f10b075c59b0b3c6a",
+      "pr_head": "3718f93fda45d28b5e6189ccb01fc62a00caac55",
+      "id": "verify-external-spec-queryable",
+      "page": "Collections/createCollection.md",
+      "kind": "update_transform_fragment",
+      "action": "defer",
+      "target_file": "create-collection-external-spec.md"
+    },
+    {
+      "comment_id": "7436503583",
+      "decided_at": "2026-12-05T10:32:43Z",
+      "proposals_sha256": "2a5757a37575917155bbc8889c2afc9b43f75e51251dba1f10b075c59b0b3c6a",
+      "pr_head": "3718f93fda45d28b5e6189ccb01fc62a00caac55",
+      "id": "verify-advisory-incompatibility",
+      "page": "Client/MilvusClient.md",
+      "kind": "flag_cloud_incompatibility",
+      "action": "reject",
+      "reason": "Verification fixture: prove advisory suppression."
+    }
+  ],
   "items": [
     {
       "id": "verify-client-console-note",
@@ -16,7 +62,6 @@
       "new_page": false,
       "content_sha256": "64235abe329a14d5c7e4ef06e99dd887afca7b9565a3950988a3ae54f4c1bbed",
       "summary": "Point the reader at the Cluster details page by name (verification fixture).",
-      "evidence": [],
       "gate": "build-proven (1 build(s))",
       "preservation": {
         "page": "Client/MilvusClient.md",
@@ -39,7 +84,6 @@
       "new_page": false,
       "content_sha256": "06c4ff3ebab55d620e6017d2b683369fe4018c995ff9b197ac21607673414464",
       "summary": "Note that the refresh runs asynchronously (verification fixture).",
-      "evidence": [],
       "gate": "build-proven (1 build(s))",
       "preservation": {
         "page": "Collections/refreshExternalCollection.md",
@@ -62,7 +106,6 @@
       "new_page": false,
       "content_sha256": "15f8e12a960880238f8fbe1795bd9678af9637c0a6c09f88ce1ac0182b83105f",
       "summary": "Note when an external collection becomes queryable (verification fixture).",
-      "evidence": [],
       "gate": "build-proven (1 build(s))",
       "preservation": {
         "page": "Collections/createCollection.md",
