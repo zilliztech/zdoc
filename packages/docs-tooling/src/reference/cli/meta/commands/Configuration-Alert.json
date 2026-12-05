@@ -432,7 +432,7 @@
         "beta": false
       },
       "summary": "This operation lists alert rules for a project.",
-      "synopsis": "zilliz alert list\n[--project-id <value>]\n[--page-size <value>]\n[--page <value>]\n[--output <json | table | text>]",
+      "synopsis": "zilliz alert list\n--project-id <value>\n[--page-size <value>]\n[--page <value>]\n[--output <json | table | text>]",
       "examples": "zilliz alert list",
       "x-i18n": {
         "zh-CN": {
@@ -460,7 +460,7 @@
           "flag": "--project-id",
           "aliases": [],
           "type": "string",
-          "required": false,
+          "required": true,
           "requiredUnless": null,
           "description": "    Indicates the project ID, such as `proj-xxxxx`.\n\n    If a project is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
         },

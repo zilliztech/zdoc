@@ -351,11 +351,13 @@
         "packages/docs-tooling/src/reference/cli/contracts/cli-upstream-lock.schema.json",
         "packages/docs-tooling/src/reference/cli/contracts/cli-upstream-skeleton.schema.json",
         "scripts/cli-upstream/**",
-        ".github/workflows/cli-upstream-drift-watchdog.yml"
+        ".github/workflows/cli-upstream-drift-watchdog.yml",
+        ".github/workflows/cli-upstream-refresh.yml"
       ],
       "focusedTests": [
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstream.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamDiff.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/extractCliSkeleton.test.js",
         "node --test scripts/cli-upstream/drift-watchdog.test.js"
       ],
@@ -366,7 +368,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The CLI upstream lane is the only path that imports pinned upstream code: the vendored Click extractor, the sparse checkout driver, the committed skeleton baseline, the gap diff, and the read-only release watchdog must move together so the skeleton the fragments are diffed against stays reproducible from the pin."
+      "reason": "The CLI upstream lane is the only path that imports pinned upstream code: the vendored Click extractor, the sparse checkout driver, the committed skeleton baseline, the gap diff, the read-only release watchdog, and the reviewed refresh PR must move together so the skeleton the fragments are diffed against stays reproducible from the pin and a new release cannot move either side alone."
     },
     {
       "id": "agent-writing-lanes",

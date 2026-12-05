@@ -1,4 +1,302 @@
 {
   "schemaVersion": "1.0",
-  "entries": []
+  "entries": [
+    {
+      "id": "acl-group-grant-adopted",
+      "command": "zilliz acl group grant",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "acl-group-list-adopted",
+      "command": "zilliz acl group list",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "acl-group-members-adopted",
+      "command": "zilliz acl group members",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "acl-group-revoke-adopted",
+      "command": "zilliz acl group revoke",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "acl-group-roles-adopted",
+      "command": "zilliz acl group roles",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "acl-member-grant-adopted",
+      "command": "zilliz acl member grant",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "acl-member-revoke-adopted",
+      "command": "zilliz acl member revoke",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "acl-member-roles-adopted",
+      "command": "zilliz acl member roles",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "acl-role-create-adopted",
+      "command": "zilliz acl role create",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "acl-role-delete-adopted",
+      "command": "zilliz acl role delete",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "acl-role-describe-adopted",
+      "command": "zilliz acl role describe",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "acl-role-get-hidden-alias",
+      "command": "zilliz acl role get",
+      "decision": "rejected",
+      "reason": "Hidden alias for `zilliz acl role describe`; the public reference documents the canonical verb only.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: help \"Alias for describe.\""
+    },
+    {
+      "id": "acl-role-list-adopted",
+      "command": "zilliz acl role list",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "acl-role-principals-adopted",
+      "command": "zilliz acl role principals",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "acl-role-update-adopted",
+      "command": "zilliz acl role update",
+      "decision": "adopted",
+      "reason": "Adopted into a top-level Access Control category (user ruling 2026-12-05); the acl group is hidden in help pending rollout, but the command tree is the documented control-plane RBAC surface.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: acl group hidden, leaves visible"
+    },
+    {
+      "id": "billing-bind-card-removed",
+      "command": "zilliz billing bind-card",
+      "decision": "rejected",
+      "reason": "Removed upstream in 2.0.x; retired from the fragment set. The live URL gets a 301 in the P2 production switch so it never 404s.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream gap report 2.0.5 @ 47bf1fe181: documented command gone upstream"
+    },
+    {
+      "id": "completion-install-adopted",
+      "command": "zilliz completion install",
+      "decision": "adopted",
+      "reason": "Adopted into the Configuration manual (user ruling 2026-12-05); the completion group is hidden in help, but shell setup is user-facing documentation.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: completion group hidden, leaves visible"
+    },
+    {
+      "id": "completion-show-adopted",
+      "command": "zilliz completion show",
+      "decision": "adopted",
+      "reason": "Adopted into the Configuration manual (user ruling 2026-12-05); the completion group is hidden in help, but shell setup is user-facing documentation.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: completion group hidden, leaves visible"
+    },
+    {
+      "id": "completion-status-adopted",
+      "command": "zilliz completion status",
+      "decision": "adopted",
+      "reason": "Adopted into the Configuration manual (user ruling 2026-12-05); the completion group is hidden in help, but shell setup is user-facing documentation.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: completion group hidden, leaves visible"
+    },
+    {
+      "id": "completion-uninstall-adopted",
+      "command": "zilliz completion uninstall",
+      "decision": "adopted",
+      "reason": "Adopted into the Configuration manual (user ruling 2026-12-05); the completion group is hidden in help, but shell setup is user-facing documentation.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: completion group hidden, leaves visible"
+    },
+    {
+      "id": "info-hidden-alias",
+      "command": "zilliz info",
+      "decision": "rejected",
+      "reason": "Hidden duplicate of `zilliz whoami` / `zilliz auth status`; authentication status is documented through those commands.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: help \"Show current authentication status.\", hidden"
+    },
+    {
+      "id": "milvus-standalone-delete-rejected",
+      "command": "zilliz milvus standalone delete",
+      "decision": "rejected",
+      "reason": "Not exposed in the reference (user ruling 2026-12-05): the local standalone development surface stays out of the published CLI manual.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: milvus standalone group"
+    },
+    {
+      "id": "milvus-standalone-install-rejected",
+      "command": "zilliz milvus standalone install",
+      "decision": "rejected",
+      "reason": "Not exposed in the reference (user ruling 2026-12-05): the local standalone development surface stays out of the published CLI manual.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: milvus standalone group"
+    },
+    {
+      "id": "milvus-standalone-restart-rejected",
+      "command": "zilliz milvus standalone restart",
+      "decision": "rejected",
+      "reason": "Not exposed in the reference (user ruling 2026-12-05): the local standalone development surface stays out of the published CLI manual.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: milvus standalone group"
+    },
+    {
+      "id": "milvus-standalone-start-rejected",
+      "command": "zilliz milvus standalone start",
+      "decision": "rejected",
+      "reason": "Not exposed in the reference (user ruling 2026-12-05): the local standalone development surface stays out of the published CLI manual.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: milvus standalone group"
+    },
+    {
+      "id": "milvus-standalone-stop-rejected",
+      "command": "zilliz milvus standalone stop",
+      "decision": "rejected",
+      "reason": "Not exposed in the reference (user ruling 2026-12-05): the local standalone development surface stays out of the published CLI manual.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: milvus standalone group"
+    },
+    {
+      "id": "milvus-standalone-update-hidden-alias",
+      "command": "zilliz milvus standalone update",
+      "decision": "rejected",
+      "reason": "Hidden alias for `zilliz milvus standalone upgrade`; the public reference documents the canonical verb only.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: help \"Alias for upgrade.\""
+    },
+    {
+      "id": "milvus-standalone-upgrade-rejected",
+      "command": "zilliz milvus standalone upgrade",
+      "decision": "rejected",
+      "reason": "Not exposed in the reference (user ruling 2026-12-05): the local standalone development surface stays out of the published CLI manual.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: milvus standalone group"
+    },
+    {
+      "id": "stage-apply-adopted",
+      "command": "zilliz stage apply",
+      "decision": "rejected",
+      "reason": "Stage is the predecessor of Volume and is not exposed in the reference (user ruling 2026-12-05).",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: stage group hidden, leaves visible"
+    },
+    {
+      "id": "stage-create-adopted",
+      "command": "zilliz stage create",
+      "decision": "rejected",
+      "reason": "Stage is the predecessor of Volume and is not exposed in the reference (user ruling 2026-12-05).",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: stage group hidden, leaves visible"
+    },
+    {
+      "id": "stage-delete-adopted",
+      "command": "zilliz stage delete",
+      "decision": "rejected",
+      "reason": "Stage is the predecessor of Volume and is not exposed in the reference (user ruling 2026-12-05).",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: stage group hidden, leaves visible"
+    },
+    {
+      "id": "stage-list-adopted",
+      "command": "zilliz stage list",
+      "decision": "rejected",
+      "reason": "Stage is the predecessor of Volume and is not exposed in the reference (user ruling 2026-12-05).",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: stage group hidden, leaves visible"
+    },
+    {
+      "id": "update-hidden-alias",
+      "command": "zilliz update",
+      "decision": "rejected",
+      "reason": "Hidden alias for `zilliz upgrade`; the public reference documents the canonical verb only.",
+      "date": "2026-12-05",
+      "since": "2.0.5",
+      "evidence": "cli-upstream-skeleton 2.0.5 @ 47bf1fe181: help \"Alias for upgrade.\""
+    }
+  ]
 }
