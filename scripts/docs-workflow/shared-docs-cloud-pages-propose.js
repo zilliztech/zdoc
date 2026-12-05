@@ -1889,6 +1889,9 @@ async function proposeCloudPages({
             let collected = null
             let lastError = null
             for (let attempt = 0; attempt < retriesPerUnit; attempt += 1) {
+                // The pool gates the first dispatch; this also stops a retry whose previous
+                // attempt consumed the rest of the budget.
+                if (!budget.canStart()) return { deadline: true }
                 state.attempts += 1
                 try {
                     await unit.run(undefined, { timeoutMs: budget.turnTimeout(timeoutMs) })
@@ -1909,7 +1912,7 @@ async function proposeCloudPages({
         for (const [index, [page, state]] of orderedStates.entries()) {
             const { unit, entry, watcher } = state
             const firstTurn = firstTurns[index]
-            if (firstTurn.skipped === 'deadline') {
+            if (firstTurn.skipped === 'deadline' || firstTurn.value?.deadline === true) {
                 // The budget ran out before this page's first turn. Report it as a degraded page
                 // with the reason, so the run delivers the drafts it did finish and the summary
                 // says exactly which pages were skipped (instead of the job dying with nothing).

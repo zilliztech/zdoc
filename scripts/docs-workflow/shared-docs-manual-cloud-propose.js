@@ -1108,6 +1108,9 @@ async function proposeCloudContent({
             let collected = null
             let lastError = null
             for (let attempt = 0; attempt < retries; attempt += 1) {
+                // The pool gates the first dispatch; this also stops a retry whose previous
+                // attempt consumed the rest of the budget.
+                if (!budget.canStart()) return { deadline: true }
                 state.attempts += 1
                 try {
                     await unit.run(undefined, { timeoutMs: budget.turnTimeout(timeoutMs) })
@@ -1127,7 +1130,7 @@ async function proposeCloudContent({
             const { target, unit } = state
             const record = unitRecords.get(key)
             const firstTurn = firstTurns[index]
-            if (firstTurn.skipped === 'deadline') {
+            if (firstTurn.skipped === 'deadline' || firstTurn.value?.deadline === true) {
                 const reason = `deadline_exceeded: the run's wall-clock budget (--deadline-ms=${deadlineMs}) ran out before this unit's first turn`
                 deadlineSkippedUnits.push(`${target.page}#${target.file}`)
                 record.status = 'degraded'
