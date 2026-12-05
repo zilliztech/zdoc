@@ -195,7 +195,10 @@
                       "ja-JP": {
                         "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
                       }
-                    }
+                    },
+                    "required": [
+                      "collectionName"
+                    ]
                   },
                   {
                     "x-tab-label": "Volume (Lake-Search)",
@@ -358,7 +361,10 @@
                       "ja-JP": {
                         "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
                       }
-                    }
+                    },
+                    "required": [
+                      "collectionName"
+                    ]
                   },
                   {
                     "x-tab-label": "External storage (Serving)",
@@ -559,7 +565,10 @@
                       "ja-JP": {
                         "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
                       }
-                    }
+                    },
+                    "required": [
+                      "collectionName"
+                    ]
                   },
                   {
                     "x-tab-label": "External storage (Lake-Search)",
@@ -791,7 +800,10 @@
                       "ja-JP": {
                         "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
                       }
-                    }
+                    },
+                    "required": [
+                      "collectionName"
+                    ]
                   },
                   {
                     "x-tab-label": "Object storage files",
@@ -929,7 +941,11 @@
                       "ja-JP": {
                         "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
                       }
-                    }
+                    },
+                    "required": [
+                      "collectionName",
+                      "files"
+                    ]
                   }
                 ],
                 "x-added-at": "2.6.x",
