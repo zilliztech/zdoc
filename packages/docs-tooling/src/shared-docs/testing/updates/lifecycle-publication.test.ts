@@ -365,6 +365,44 @@ sys.stdout.buffer.write(b.getvalue())`], {input: JSON.stringify(value)})
     {page: 'sample', producerRepo: options.repositoryRoot, devRepo: options.baselineRoot, dev})
   expect(await observe()).toMatchObject({identity: {observedPage: 'sample', publicationResultSha: published}})
 
+  // Zero-drift replay rounds keep previous_snapshot.generated_at on dev verbatim
+  // instead of rewriting guides-uat-last-success.json with the new scan timestamp.
+  const zeroDriftBaselineBytes = gitBytes(options.baselineRoot, 'show', `${baseline}:${publishedSnapshot}`)
+  const zeroDriftBaseline = JSON.parse(zeroDriftBaselineBytes.toString())
+  const laterAt = '2026-10-26T01:00:00.000Z'
+  expect(zeroDriftBaseline.generated_at).not.toBe(laterAt)
+  expect(original.preparation.previous_snapshot.generated_at).toBe(zeroDriftBaseline.generated_at)
+  const laterSnapshot = {...snapshot, generated_at: laterAt}
+  jobs[0].steps[0].completed_at = laterAt
+  const zeroDriftResults = {...results, finalTargetSha: baseline,
+    units: [{...results.units[0], resultSha: baseline, commitShas: [baseline]}]}
+  archive = zip(zeroDriftResults)
+  Object.assign(publication, {size_in_bytes: archive.length, digest: 'sha256:' + hash(archive)})
+  dev = tip = baseline
+  expect(await observe(originalManifest, laterSnapshot)).toMatchObject({identity: {observedPage: 'sample', publicationResultSha: baseline}})
+  // A stale previous timestamp on a modified (non-baseline) snapshot must still fail closed.
+  const staleEffective = {...effective, generated_at: zeroDriftBaseline.generated_at}
+  await writeFile(join(options.baselineRoot, publishedSnapshot), JSON.stringify(staleEffective, null, 4))
+  git('add', publishedSnapshot); git('commit', '--quiet', '-m', 'Modified snapshot with stale baseline stamp')
+  const stalePublished = git('rev-parse', 'HEAD')
+  archive = zip({...results, finalTargetSha: stalePublished,
+    units: [{...results.units[0], resultSha: stalePublished, commitShas: [stalePublished]}]})
+  Object.assign(publication, {size_in_bytes: archive.length, digest: 'sha256:' + hash(archive)})
+  dev = tip = stalePublished
+  expect(await observe(originalManifest, laterSnapshot)).toEqual({reason: 'PUBLISHED_RECORD_MISMATCH'})
+  // Restore the published observation tip for the remaining assertions.
+  jobs[0].steps[0].completed_at = at
+  await writeFile(join(options.baselineRoot, publishedSnapshot), JSON.stringify(effective))
+  git('add', publishedSnapshot); git('commit', '--quiet', '-m', 'Restore published observation after zero-drift check')
+  const restoredPublished = git('rev-parse', 'HEAD')
+  results.finalTargetSha = restoredPublished
+  results.units[0].resultSha = restoredPublished
+  results.units[0].commitShas = [restoredPublished]
+  archive = zip(results)
+  Object.assign(publication, {size_in_bytes: archive.length, digest: 'sha256:' + hash(archive)})
+  dev = tip = restoredPublished
+  expect(await observe()).toMatchObject({identity: {observedPage: 'sample', publicationResultSha: restoredPublished}})
+
   // Every semantic negative enters the full source bundle validator.
   const mutateBundle = async (change: (bundle: any) => void, files: Record<string, Buffer> = {}) => {
     const bundle = structuredClone(original); change(bundle)
