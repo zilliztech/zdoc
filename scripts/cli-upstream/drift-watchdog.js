@@ -110,7 +110,11 @@ async function runWatchdog({lockPath = DEFAULT_LOCK, fetchImpl = globalThis.fetc
     if (!(await pinExists(fetchImpl, {repository: source.repository, commit: source.pin.commit, token: privateToken}))) {
         fail('CLI_UPSTREAM_PIN_MISSING', `the pinned commit ${source.pin.commit} no longer exists in ${source.repository}`)
     }
-    const headCommit = await latestPathCommit(fetchImpl, {repository: source.repository, path: source.trackedRef, token: privateToken})
+    // The commit listing is scoped to the pinned artifact path (the CLI
+    // directory), not to `trackedRef`: the lock's trackedRef is a human label
+    // for what is tracked, and using it as a path would silently query the
+    // wrong tree if it is ever set to a real ref name like `master`.
+    const headCommit = await latestPathCommit(fetchImpl, {repository: source.repository, path: source.artifact.paths[0], token: privateToken})
 
     const report = {
         schemaVersion: '1.0',
