@@ -225,6 +225,34 @@ test('reports an anchor that does not exist at the pin as a dead anchor', async 
     } finally { await cleanup() }
 })
 
+test('audits a group that still uses the v1 watcher shape', async () => {
+    const { root, cleanup } = await temp('cloud-audit-v1-')
+    try {
+        const fixture = await writeFixture(root)
+        // The pre-CA-WP9 shape: repository/track/source_globs on the watcher, no anchors.
+        await write(fixture.groupDir, 'cloud-source.yaml', [
+            'schema_version: 1',
+            'watchers:',
+            '  - name: volume-manager',
+            '    repository: milvus-io/milvus-sdk-node',
+            '    track: main',
+            '    source_globs:',
+            '      - milvus/**',
+            '    cloud_pages:',
+            '      - Volume/VolumeManager.md',
+            '',
+        ].join('\n'))
+        const { report } = await audit(fixture)
+        // Still readable, and the two tables that describe an anchorless binding say so.
+        assert.deepEqual(report.tables.anchorless_pages.map(entry => entry.page), ['Volume/VolumeManager.md'])
+        assert.ok(report.tables.should_bind_not_bound.some(entry => entry.page === 'Volume/VolumeManager.md'))
+        assert.deepEqual(report.tables.dead_anchors, [])
+        // The unregistered session page is still a candidate: registration never depends on
+        // the configuration generation.
+        assert.ok(report.tables.cloud_page_candidates.some(entry => entry.page === 'Client/session.md'))
+    } finally { await cleanup() }
+})
+
 test('requires --source-repo and fails closed without it', async () => {
     const { root, cleanup } = await temp('cloud-audit-nosource-')
     try {
