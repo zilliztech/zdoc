@@ -21,27 +21,27 @@
   "17-pipeline-operations.json": "e4786d64b14d",
   "18-cloud-meta-v2.json": "d8020e32b257",
   "19-extract-load-and-transform-v2.json": "22d968006116",
-  "20-volume-operations-v2.json": "02156c158083",
-  "21-project-operations-v2.json": "ac3db53599f7",
-  "22-cluster-operations-v2.json": "8adb9def4237",
+  "20-volume-operations-v2.json": "467142949b11",
+  "21-project-operations-v2.json": "5fa186b3519b",
+  "22-cluster-operations-v2.json": "e39162195d58",
   "23-cloud-migration-v2.json": "3b838a159f91",
   "24-backup-and-restore-v2.json": "23458b364f70",
   "25-metrics-and-alerts-v2.json": "8660bd661237",
   "26-cloud-job-v2.json": "ced1a80f1f94",
-  "27-invoices-v2.json": "8dbc21cbfaab",
+  "27-invoices-v2.json": "d970a9473da2",
   "28-usage-v2.json": "846526bc2445",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "9cba0ce6ed90",
   "31-storage-integration-v2.json": "19edbb071c9f",
-  "32-spark-job-v2.json": "68cffbb13ae7",
+  "32-spark-job-v2.json": "6328ca045f23",
   "33-on-demand-cluster-operations-v2.json": "78389d95851a",
-  "34-cloud-access-control-operations-v2.json": "c3ae29f954e4",
-  "35-cloud-api-key-operations-v2.json": "1dbe402f3fb2",
+  "34-cloud-access-control-operations-v2.json": "fb6f03eed646",
+  "35-cloud-api-key-operations-v2.json": "d8ff43ad7675",
   "36-private-endpoint-operations-v2.json": "049729f6e45d",
   "37-file-resource-operations-v2.json": "e72da7299dd3",
   "38-snapshot-operations-v2.json": "645d719b4ab2",
-  "39-service-account-operations-v2.json": "7b46b747a941",
-  "40-model-integration-operations-v2.json": "a4730487e542"
+  "39-service-account-operations-v2.json": "9a0d263cc74a",
+  "40-model-integration-operations-v2.json": "c58a9350db94"
  },
  "operationCount": 274,
  "operations": [
@@ -29610,7 +29610,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -29794,7 +29795,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -29816,6 +29818,19 @@
           },
           {
            "name": "dir",
+           "in": "body",
+           "type": "boolean",
+           "required": false
+          },
+          {
+           "name": "deletedCount",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int64"
+          },
+          {
+           "name": "truncated",
            "in": "body",
            "type": "boolean",
            "required": false
@@ -29939,7 +29954,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -30176,7 +30192,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -30392,6 +30409,14 @@
             "items": {
              "type": "string"
             }
+           },
+           {
+            "name": "regionEndpoints",
+            "in": "body",
+            "type": "object",
+            "required": [],
+            "fields": [],
+            "dynamic": true
            },
            {
             "name": "orgType",
@@ -30839,6 +30864,14 @@
            "items": {
             "type": "string"
            }
+          },
+          {
+           "name": "regionEndpoints",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [],
+           "dynamic": true
           },
           {
            "name": "orgType",
@@ -33920,7 +33953,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -34018,7 +34052,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -34136,7 +34171,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -34254,7 +34290,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -34405,7 +34442,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "message",
@@ -39226,7 +39264,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -45973,7 +46012,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -46487,7 +46527,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "message",
@@ -46701,7 +46742,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -50337,7 +50379,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -50533,7 +50576,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -50634,7 +50678,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -50803,7 +50848,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -50910,7 +50956,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -51223,7 +51270,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -51450,7 +51498,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -53513,7 +53562,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -53722,7 +53772,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -54041,7 +54092,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -54292,7 +54344,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -54431,7 +54484,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -54545,7 +54599,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -54702,7 +54757,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -54922,7 +54978,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -55120,7 +55177,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -55353,7 +55411,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -55581,7 +55640,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -55700,7 +55760,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -55934,7 +55995,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -56090,7 +56152,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -56205,7 +56268,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -56355,7 +56419,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -56576,7 +56641,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -56758,7 +56824,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -56882,7 +56949,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -57168,7 +57236,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -57402,7 +57471,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",

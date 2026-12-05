@@ -79,6 +79,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -390,7 +391,8 @@
               "description": "API Key の作成パラメータ。"
             }
           }
-        }
+        },
+        "deprecated": true
       }
     },
     "/v2/apiKeys/{apiKeyId}": {
@@ -471,6 +473,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -848,7 +851,8 @@
             "summary": "API Key の詳細取得",
             "description": "指定した API Key のメタデータとロールバインディングを取得します。"
           }
-        }
+        },
+        "deprecated": true
       },
       "put": {
         "summary": "Update API Key",
@@ -927,6 +931,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -1484,7 +1489,8 @@
               "description": "API Key の更新プロパティとロール割り当て。"
             }
           }
-        }
+        },
+        "deprecated": true
       },
       "delete": {
         "summary": "Delete API Key",
@@ -1563,6 +1569,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -1939,7 +1946,8 @@
             "summary": "API Key の削除",
             "description": "指定した API Key を永久に取り消して削除します。"
           }
-        }
+        },
+        "deprecated": true
       }
     }
   },
