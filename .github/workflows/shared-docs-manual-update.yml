@@ -197,6 +197,13 @@ jobs:
             echo "::notice::An open shared-docs lane PR already exists for $GROUP; the next candidate opens after it merges."
             echo 'proceed=false' >> "$GITHUB_OUTPUT"
           else
+            # A closed PR leaves its deterministic branch behind, and the next push would be a
+            # non-fast-forward forever. The deliver step deletes such a branch before pushing;
+            # name it here so the notice is actionable (global review gap 6).
+            stale=$(git ls-remote --heads origin "refs/heads/shared-docs-update/${GROUP}-*" "refs/heads/shared-docs-promote/${GROUP}-*" | sed 's#^[0-9a-f]*[[:space:]]*refs/heads/##' || true)
+            if [ -n "$stale" ]; then
+              echo "::notice::Stale closed shared-docs branch(es) for $GROUP: $(printf '%s' "$stale" | tr '\n' ' '); the deliver step replaces them."
+            fi
             echo 'proceed=true' >> "$GITHUB_OUTPUT"
           fi
 
@@ -463,14 +470,33 @@ jobs:
           set -euo pipefail
           out="$CANDIDATE_OUT"
           [ -f "$out/cloud-proposals.json" ] || { echo 'No cloud-proposal artifact; nothing to stage.'; exit 0; }
+          # `--pr-head` is the commit the adjudication snapshot is written on top of (the future
+          # candidate's parent); `--report` supplies the per-unit statuses for the "pages not
+          # proposed" section (CA-WP7 global review gaps 7 and 8).
+          # `--candidate` tells the stage step this run is the candidate that will be delivered, so
+          # it writes the adjudication snapshot even in report mode (`staged: false`, bodies
+          # included). `--pr-head` binds the snapshot to the commit it is written on top of.
           args=(--proposals "$out/cloud-proposals.json" --shared-docs "shared-docs/$GROUP" --repo "$RUNNER_TEMP/upstream/$GROUP" \
-            --dev .shared-docs-dev --out "$out")
+            --dev .shared-docs-dev --out "$out" --pr-head "$(git rev-parse HEAD)" --candidate)
+          if [ -f "$out/cloud-propose-report.json" ]; then
+            args+=(--report "$out/cloud-propose-report.json")
+          fi
           if [ "$STAGE_CLOUD_PATCHES" = true ]; then
             args+=(--stage)
           else
-            echo 'stage_cloud_patches=false: report-only run; the staged set is described but not written (decision D1 escape hatch).'
+            echo 'stage_cloud_patches=false: report-only run; the staged set is described but not written (decision D1 escape hatch). The adjudication snapshot and its reply template are still written so an accept comment can land a body.'
           fi
           node scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js "${args[@]}"
+          # The snapshot is written into the candidate commit set in **both** modes: with
+          # stage_cloud_patches=true it rides the staged fragments, and in report mode it is the
+          # only durable copy of the proposed bodies, which is what makes an `accept` reply
+          # possible (CA-WP7). It is added here explicitly, not left to the stage script.
+          if [ -f "shared-docs/$GROUP/cloud-proposals-adjudication.json" ]; then
+            git add -- "shared-docs/$GROUP/cloud-proposals-adjudication.json"
+          elif [ "$STAGE_CLOUD_PATCHES" = true ]; then
+            echo '::error::the stage step staged fragments without writing shared-docs/'"$GROUP"'/cloud-proposals-adjudication.json'
+            exit 1
+          fi
 
       - name: Retain the lane evidence
         if: always() && steps.single_flight.outputs.proceed == 'true'
@@ -508,8 +534,16 @@ jobs:
           git commit -m "chore(shared-docs): $MODE $GROUP to $TRACK ${candidate:0:12}"
           [[ "$(git rev-parse HEAD)" =~ ^[0-9a-f]{40}$ ]] || exit 1
           authorization=$(printf 'x-access-token:%s' "$SHARED_DOCS_UPDATE_PAT" | base64 | tr -d '\n')
-          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization" \
-            git push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$branch"
+          push_env=(GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization")
+          # Global review gap 6: with no open PR for this deterministic branch, a remote branch of
+          # the same name is left over from a closed PR; delete it once and push fresh instead of
+          # failing as a non-fast-forward on every run.
+          open_for_branch=$(GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq 'length')
+          if [ "$open_for_branch" = 0 ] && env "${push_env[@]}" git ls-remote --exit-code --heads "https://github.com/$GITHUB_REPOSITORY.git" "$branch" > /dev/null 2>&1; then
+            echo "::notice::Deleting the stale branch $branch (its pull request is closed) before pushing the new candidate."
+            env "${push_env[@]}" git push --delete "https://github.com/$GITHUB_REPOSITORY.git" "$branch"
+          fi
+          env "${push_env[@]}" git push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$branch"
           {
             echo '## Shared-docs manual candidate'
             echo ''
@@ -539,13 +573,27 @@ jobs:
             fi
             cat "$CANDIDATE_OUT/report.md"
           } > "$RUNNER_TEMP/shared-docs-pr-body.md"
-          # GitHub caps a PR body at 65536 characters. The lane report is written first and is
-          # never cut; the cloud-content sections are appended under a 60000-byte line (bytes
-          # are never fewer than characters, so the limit holds for UTF-8) and carry a
-          # truncation notice naming what was cut when they do not fit.
           body="$RUNNER_TEMP/shared-docs-pr-body.md"
-          artifact="shared-docs-manual-lane-$GROUP-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          # The adjudication reply block and its human template go in before any truncatable
+          # appendix: a truncated block would be a malformed command (CA-WP7).
+          template="$CANDIDATE_OUT/adjudication-template.md"
+          if [ -f "$template" ]; then
+            template_size=$(LC_ALL=C wc -c < "$template")
+            if [ "$template_size" -gt 52000 ]; then
+              echo "::error::the adjudication template is ${template_size} bytes, too large for a pull request body; review the proposals from the run artifact and reply with a hand-written block"
+              exit 1
+            fi
+            printf '\n' >> "$body"
+            cat "$template" >> "$body"
+          else
+            printf '\n> No adjudication template: this candidate staged no cloud-content fragments.\n' >> "$body"
+          fi
+          # GitHub caps a PR body at 65536 characters. The lane report and the adjudication
+          # template above are never cut; the cloud-content sections are appended under a
+          # 60000-byte line (bytes are never fewer than characters) and carry a truncation notice
+          # naming what was cut when they do not fit.
           pr_body_budget=60000
+          artifact="shared-docs-manual-lane-$GROUP-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           append_pr_section() {
             local file="$1" used remaining allowed size omitted
             [ -f "$file" ] || return 0

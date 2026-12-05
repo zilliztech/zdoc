@@ -1,0 +1,780 @@
+'use strict'
+
+// Contract tests for CA-WP7, the PR-comment adjudication executor.
+//
+// The executor is the only path that turns a human's comment into a byte change on a candidate
+// branch, so every rule that makes that safe is pinned here:
+//   - the identity/branch predicates (allowlist fail-closed, bot refusal, fork refusal);
+//   - revision binding (`proposals_sha256`, `pr_head` = the tip's parent);
+//   - file-level revert with the `content_sha256` precondition and a build proof;
+//   - new-page accept/reject, including byte-exact `manual.yaml` surgery;
+//   - advisory semantics (no bytes), the append-only ledger, and idempotency;
+//   - the confirmation comment and the commit message.
+// The build proof is injected (a real `shared-docs build` is exercised by the staging suites);
+// everything else is a real Git repository, so the revert/push paths are the production ones.
+
+const test = require('node:test')
+const assert = require('node:assert')
+const { execFileSync } = require('node:child_process')
+const { mkdtemp, mkdir, readFile, rm, writeFile } = require('node:fs/promises')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+
+const {
+    adjudicateProposals,
+    gateComment,
+    describeBranch,
+    concurrencyGroupFor,
+    parseAllowlist,
+    isBotIdentity,
+    isExecutorOutput,
+} = require('./shared-docs-adjudicate-proposals')
+const { adjudication, readAdjudication } = require('../../scripts/lib/cloud-adjudication-state')
+const { stageCloudPatches } = require('./shared-docs-manual-stage-cloud-patches')
+
+const SHA = character => character.repeat(40)
+const DECIDED_AT = '2026-12-05T00:00:00.000Z'
+const BRANCH = `shared-docs-cloud-pages/node-${'a'.repeat(12)}`
+const MANUAL_BRANCH = `shared-docs-update/node-${'b'.repeat(12)}`
+
+const GIT_ENV = {
+    ...process.env,
+    GIT_CONFIG_GLOBAL: '/dev/null',
+    GIT_CONFIG_NOSYSTEM: '1',
+    GIT_AUTHOR_NAME: 'Fixture',
+    GIT_AUTHOR_EMAIL: 'fixture@example.test',
+    GIT_COMMITTER_NAME: 'Fixture',
+    GIT_COMMITTER_EMAIL: 'fixture@example.test',
+}
+const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { env: GIT_ENV, encoding: 'utf8' }).trim()
+
+// Deliberately not in the shape a YAML serializer emits: a comment, a quoted scalar, and a
+// blank line. A parse-and-reserialize registration would lose all three, which is exactly why
+// the executor edits the section as text (design rev 7) and why this fixture pins it.
+const BASE_MANUAL = [
+    '# Hand-maintained: the comments and blank lines in this file are load-bearing for review.',
+    'schema_version: 1',
+    'source:',
+    '  dir: "API_Reference/milvus-sdk-node/v3.0.x"',
+    '',
+    'publish:',
+    '  manual: node',
+    '',
+    'cloud_pages:',
+    '  Client/getTelemetry.md:',
+    '    file: getTelemetry.md',
+    '  Volume/VolumeManager.md:',
+    '    file: VolumeManager.md',
+    '',
+    'transforms:',
+    '  Client/MilvusClient.md:',
+    '    - operation: add',
+    '      target:',
+    '        block: node-milvus-client-ssl',
+    '      content:',
+    '        file: milvus-client-ssl.md',
+    '',
+].join('\n')
+
+const OLD_BODY = '# VolumeManager\n\nOld body.\n'
+const NEW_BODY = '# VolumeManager\n\nNew body with a field.\n'
+
+async function temp(prefix) {
+    const root = await mkdtemp(path.join(path.resolve(os.tmpdir()), prefix))
+    return { root, cleanup: () => rm(root, { recursive: true, force: true }) }
+}
+
+const item = overrides => ({
+    id: 'cp-001',
+    page: 'Volume/VolumeManager.md',
+    kind: 'update_cloud_page',
+    target_file: 'VolumeManager.md',
+    channel: 'both',
+    new_page: false,
+    matched_by: 'semantic:volume @ src/Volume.ts:12',
+    summary: 'The config gained a field the page does not document.',
+    evidence: [{ source: 'sdk-source', ref: 'src/Volume.ts:VolumeManagerConfig:1-4' }],
+    gate: 'build-proven (1 build)',
+    base_pin: SHA('c'),
+    head_pin: SHA('d'),
+    ...overrides,
+})
+
+const advisory = overrides => ({
+    id: 'cf-001',
+    page: 'Volume/VolumeManager.md',
+    kind: 'flag_cloud_incompatibility',
+    summary: 'VolumeManager is deprecated on Cloud.',
+    matched_by: 'path-only',
+    ...overrides,
+})
+
+/**
+ * Build one candidate branch: `base` is the commit the PR compares against and, in staging
+ * mode, the bytes a revert restores. The tip commit carries the snapshot, so its parent is the
+ * snapshot's `pr_head` — exactly the shape the executor requires.
+ */
+async function makeFixture(root, {
+    mode = 'cloud-pages',
+    staged = true,
+    items = [item()],
+    advisoryEntries = [],
+    bodies = { 'cp-001': NEW_BODY },
+    baseFiles = { 'VolumeManager.md': OLD_BODY, 'getTelemetry.md': '# getTelemetry\n' },
+    tipFiles = staged ? { 'VolumeManager.md': NEW_BODY } : {},
+    baseManual = BASE_MANUAL,
+    tipManual = undefined,
+    decisions = [],
+    extraProjects = {},
+    notProposed = [],
+} = {}) {
+    const repo = path.join(root, 'repo')
+    const group = path.join(repo, 'shared-docs', 'node')
+    await mkdir(path.join(group, 'content'), { recursive: true })
+    // `extraProjects` lets a test add an unrelated file whose bytes must stay untouched.
+    for (const [relative, text] of Object.entries(extraProjects)) {
+        await mkdir(path.dirname(path.join(repo, relative)), { recursive: true })
+        await writeFile(path.join(repo, relative), text)
+    }
+    await writeFile(path.join(group, 'manual.yaml'), baseManual)
+    for (const [file, text] of Object.entries(baseFiles)) await writeFile(path.join(group, 'content', file), text)
+    git(repo, ['init', '--quiet', '--initial-branch=master'])
+    git(repo, ['add', '.'])
+    git(repo, ['commit', '--quiet', '-m', 'base'])
+    const base = git(repo, ['rev-parse', 'HEAD'])
+    for (const [file, text] of Object.entries(tipFiles)) await writeFile(path.join(group, 'content', file), text)
+    if (tipManual !== undefined) await writeFile(path.join(group, 'manual.yaml'), tipManual)
+    const built = adjudication.buildAdjudicationSnapshot({
+        group: 'node',
+        mode,
+        staged,
+        prHead: base,
+        items,
+        advisory: advisoryEntries,
+        bodies,
+        decisions,
+        notProposed,
+    })
+    if (!('snapshot' in built)) throw new Error(`fixture snapshot failed: ${built.errors.join('; ')}`)
+    const snapshotPath = path.join(group, adjudication.adjudicationFileName(mode))
+    await writeFile(snapshotPath, adjudication.serializeAdjudicationSnapshot(built.snapshot))
+    git(repo, ['add', '.'])
+    git(repo, ['commit', '--quiet', '-m', 'proposals'])
+    const head = git(repo, ['rev-parse', 'HEAD'])
+    return {
+        repo, group, base, head, snapshotPath,
+        snapshot: built.snapshot,
+        branch: mode === 'cloud-pages' ? BRANCH : MANUAL_BRANCH,
+    }
+}
+
+const reply = (fixture, decisions, overrides = {}) => {
+    const payload = {
+        schema_version: 1,
+        group: 'node',
+        proposals_sha256: fixture.snapshot.proposals_sha256,
+        decisions,
+        ...overrides,
+    }
+    return `${adjudication.REPLY_BLOCK_BEGIN}\n${JSON.stringify(payload, null, 2)}\n${adjudication.REPLY_BLOCK_END}\n`
+}
+
+const okBuild = () => ({ ok: true, status: 0, diagnostic: '' })
+const failBuild = () => ({ ok: false, status: 1, diagnostic: 'CONFIG_CHANNEL_UNSUPPORTED: fixture failure' })
+
+const run = (fixture, commentBody, overrides = {}) => adjudicateProposals({
+    workdir: fixture.repo,
+    group: 'node',
+    mode: overrides.mode ?? 'cloud-pages',
+    branch: fixture.branch,
+    headSha: fixture.head,
+    baseSha: fixture.base,
+    commentId: overrides.commentId ?? '101',
+    commentBody,
+    upstreamRepo: '.',
+    devPath: '.',
+    outDir: overrides.outDir ?? path.join(path.dirname(fixture.repo), 'out'),
+    commit: true,
+    decidedAt: DECIDED_AT,
+    buildProver: overrides.buildProver ?? okBuild,
+    ...overrides,
+})
+
+const resultReport = result => result.report
+
+test('the gate is fail-closed, case-insensitive, bot-refusing and same-repository only', () => {
+    const base = {
+        branch: BRANCH, commentAuthor: 'Alice', commentType: 'User',
+        headRepository: 'zilliztech/zdoc', repository: 'zilliztech/zdoc',
+        allowlist: 'bob, alice carol',
+    }
+    assert.equal(parseAllowlist(' Bob , ALICE  carol ').join(','), 'bob,alice,carol')
+    assert.equal(parseAllowlist(undefined).length, 0)
+    assert.equal(isBotIdentity({ login: 'github-actions[bot]' }), true)
+    assert.equal(isBotIdentity({ login: 'renovate', type: 'Bot' }), true)
+    assert.equal(isBotIdentity({ login: 'alice', type: 'User' }), false)
+
+    const allowed = gateComment(base)
+    assert.equal(allowed.proceed, true)
+    assert.equal(allowed.mode, 'cloud-pages')
+    assert.equal(allowed.group, 'node')
+    assert.equal(allowed.concurrency_group, 'shared-docs-cloud-pages-lane-node')
+
+    assert.match(gateComment({ ...base, allowlist: '' }).reason, /ALLOWLIST is not configured/)
+    assert.match(gateComment({ ...base, allowlist: undefined }).reason, /ALLOWLIST is not configured/)
+    assert.match(gateComment({ ...base, commentAuthor: 'github-actions[bot]', commentType: 'Bot' }).reason, /bot identity/)
+    assert.match(gateComment({ ...base, commentAuthor: 'mallory' }).reason, /not on the adjudication allowlist/)
+    assert.match(gateComment({ ...base, headRepository: 'attacker/zdoc' }).reason, /only same-repository candidates/)
+    assert.match(gateComment({ ...base, branch: 'feature/whatever' }).reason, /not a shared-docs candidate branch/)
+    assert.equal(gateComment({ ...base, branch: MANUAL_BRANCH }).mode, 'shared-page')
+    assert.equal(gateComment({ ...base, branch: MANUAL_BRANCH }).concurrency_group, 'shared-docs-manual-lane-node')
+    assert.equal(gateComment({ ...base, branch: `shared-docs-promote/node-${'c'.repeat(12)}` }).mode, 'shared-page')
+
+    const multi = describeBranch(`shared-docs-cloud-pages/node-multi-${'d'.repeat(12)}`)
+    assert.deepEqual(multi, { mode: 'cloud-pages', group: 'node', lane: 'cloud-pages' })
+    assert.equal(concurrencyGroupFor({ mode: 'shared-page', group: 'node' }), 'shared-docs-manual-lane-node')
+    assert.equal(describeBranch('shared-docs-cloud-pages/node').error !== undefined, true)
+    assert.equal(describeBranch('shared-docs-cloud-pages/node-nothex!').error !== undefined, true)
+    assert.equal(isExecutorOutput('Proposal adjudication applied (comment 1).'), true)
+    assert.equal(isExecutorOutput('The proposal reply could not be applied. Nothing was changed.'), true)
+    assert.equal(isExecutorOutput('Looks good, accept cp-001'), false)
+
+    const block = `${adjudication.REPLY_BLOCK_BEGIN}\n{}\n${adjudication.REPLY_BLOCK_END}`
+    assert.match(gateComment({ ...base, commentBody: 'please accept' }).reason, /no adjudication block/)
+    assert.match(gateComment({ ...base, commentBody: 'Proposal adjudication applied (comment 1).' }).reason, /executor output/)
+    assert.equal(gateComment({ ...base, commentBody: block }).proceed, true)
+    assert.equal(gateComment({ ...base, commentBody: undefined }).proceed, true)
+})
+
+test('a staging-mode reject restores the merge-base bytes and records the decision', async () => {
+    const { root, cleanup } = await temp('adjudicate-reject-')
+    try {
+        const fixture = await makeFixture(root)
+        const result = await run(fixture, reply(fixture, [{ id: 'cp-001', action: 'reject', reason: 'internal utility class' }]))
+        assert.equal(result.status, 'applied')
+        assert.equal(resultReport(result).counts.reviewed, 1)
+        assert.equal(resultReport(result).counts.removed, 1)
+        assert.equal(await readFile(path.join(fixture.group, 'content', 'VolumeManager.md'), 'utf8'), OLD_BODY)
+        assert.equal(resultReport(result).committed, true)
+        assert.equal(resultReport(result).head, git(fixture.repo, ['rev-parse', 'HEAD']))
+        // The ledger is append-only and lives in the same file as the snapshot.
+        const ledger = readAdjudication({ groupDir: fixture.group, group: 'node', mode: 'cloud-pages' })
+        assert.equal(ledger.state.decisions.length, 1)
+        assert.deepEqual(ledger.state.decisions[0], {
+            comment_id: '101', decided_at: DECIDED_AT, proposals_sha256: fixture.snapshot.proposals_sha256,
+            pr_head: fixture.head, id: 'cp-001', page: 'Volume/VolumeManager.md',
+            kind: 'update_cloud_page', action: 'reject', reason: 'internal utility class',
+            target_file: 'VolumeManager.md', base_pin: SHA('c'), head_pin: SHA('d'),
+        })
+        // The new tip's parent is the head we adjudicated, so the next reply binds correctly.
+        assert.equal(git(fixture.repo, ['rev-parse', 'HEAD^']), fixture.head)
+        const snapshot = JSON.parse(await readFile(fixture.snapshotPath, 'utf8'))
+        assert.equal(snapshot.pr_head, fixture.head)
+        const message = git(fixture.repo, ['log', '-1', '--format=%B'])
+        assert.match(message, /comment_id 101/)
+        assert.match(message, new RegExp(`proposals_sha256 ${fixture.snapshot.proposals_sha256}`))
+        assert.match(message, new RegExp(`pr_head ${fixture.head}`))
+        assert.match(message, /reviewed 1 \/ removed 1 \/ deferred 0 \/ unchanged 0/)
+        assert.match(result.confirmation, /bytes removed/)
+        assert.match(result.confirmation, /semantic:volume/)
+    } finally { await cleanup() }
+})
+
+test('a revert refuses to overwrite a file edited after the proposal', async () => {
+    const { root, cleanup } = await temp('adjudicate-sha-')
+    try {
+        const fixture = await makeFixture(root)
+        const contentPath = path.join(fixture.group, 'content', 'VolumeManager.md')
+        await writeFile(contentPath, '# VolumeManager\n\nA human edit happened after the proposal.\n')
+        const result = await run(fixture, reply(fixture, [{ id: 'cp-001', action: 'reject', reason: 'no' }]))
+        assert.equal(result.status, 'applied')
+        assert.equal(resultReport(result).counts.failed, 1)
+        assert.equal(resultReport(result).counts.removed, 0)
+        assert.match(resultReport(result).outcomes[0].detail, /sha256 mismatch/)
+        assert.equal(await readFile(contentPath, 'utf8'), '# VolumeManager\n\nA human edit happened after the proposal.\n')
+        assert.equal(resultReport(result).committed, false)
+        assert.equal(fs.existsSync(fixture.snapshotPath), true)
+        assert.equal(readAdjudication({ groupDir: fixture.group, group: 'node', mode: 'cloud-pages' }).state.decisions.length, 0)
+    } finally { await cleanup() }
+})
+
+test('a failing build proof restores the item bytes and leaves other decisions applied', async () => {
+    const { root, cleanup } = await temp('adjudicate-proof-')
+    try {
+        const fixture = await makeFixture(root, {
+            items: [item(), item({ id: 'cp-002', page: 'Client/getTelemetry.md', target_file: 'getTelemetry.md', channel: 'current' })],
+            bodies: { 'cp-001': NEW_BODY, 'cp-002': '# getTelemetry\n\nNew telemetry body.\n' },
+            tipFiles: { 'VolumeManager.md': NEW_BODY, 'getTelemetry.md': '# getTelemetry\n\nNew telemetry body.\n' },
+        })
+        let calls = 0
+        const result = await run(fixture, reply(fixture, [
+            { id: 'cp-001', action: 'reject', reason: 'no' },
+            { id: 'cp-002', action: 'reject', reason: 'no' },
+        ]), {
+            buildProver: () => {
+                calls += 1
+                return calls === 1 ? okBuild() : failBuild()
+            },
+        })
+        assert.equal(resultReport(result).counts.removed, 1)
+        assert.equal(resultReport(result).counts.failed, 1)
+        assert.equal(await readFile(path.join(fixture.group, 'content', 'VolumeManager.md'), 'utf8'), OLD_BODY)
+        // The second item's revert was rolled back, so its proposed bytes are still there.
+        assert.equal(await readFile(path.join(fixture.group, 'content', 'getTelemetry.md'), 'utf8'), '# getTelemetry\n\nNew telemetry body.\n')
+        const decisions = readAdjudication({ groupDir: fixture.group, group: 'node', mode: 'cloud-pages' }).state.decisions
+        assert.deepEqual(decisions.map(entry => entry.id), ['cp-001'])
+        assert.equal(resultReport(result).committed, true)
+    } finally { await cleanup() }
+})
+
+test('a staging-mode accept writes no bytes but records the review', async () => {
+    const { root, cleanup } = await temp('adjudicate-accept-')
+    try {
+        const fixture = await makeFixture(root)
+        const result = await run(fixture, reply(fixture, [{ id: 'cp-001', action: 'accept' }]))
+        assert.equal(resultReport(result).counts.unchanged, 1)
+        assert.equal(resultReport(result).counts.removed, 0)
+        assert.equal(await readFile(path.join(fixture.group, 'content', 'VolumeManager.md'), 'utf8'), NEW_BODY)
+        assert.equal(readAdjudication({ groupDir: fixture.group, group: 'node', mode: 'cloud-pages' }).state.decisions[0].action, 'accept')
+        assert.match(result.confirmation, /already in this pull request/)
+        assert.equal(resultReport(result).committed, true)
+    } finally { await cleanup() }
+})
+
+/**
+ * A report-mode candidate produced by the real manual staging step: the fragment is build-proven
+ * but never written, and the snapshot is the only carrier of the proposed body. The executor is
+ * then run against that snapshot, so the two halves are proven to agree rather than each being
+ * tested against a hand-built fixture.
+ */
+async function makeReportCandidate(root) {
+    const repo = path.join(root, 'repo')
+    const group = path.join(repo, 'shared-docs', 'node')
+    const sourceDir = 'API_Reference/sdk/v3'
+    const page = 'Collections/createCollection.md'
+    const fragment = 'fragment.md'
+    const oldBody = '# Fragment\n\nOld body.\n'
+    const newBody = '# Fragment\n\nLanded by the report-mode accept.\n'
+    const pin = SHA('a')
+    await mkdir(path.join(group, 'content'), { recursive: true })
+    await writeFile(path.join(group, 'manual.yaml'), [
+        'schema_version: 1',
+        'source:',
+        `  dir: ${sourceDir}`,
+        'publish:',
+        '  manual: node',
+        'transforms:',
+        `  ${page}:`,
+        '    - operation: add',
+        '      position: after',
+        '      target:',
+        '        block: demo-anchor',
+        '      content:',
+        `        file: ${fragment}`,
+        '',
+    ].join('\n'))
+    await writeFile(path.join(group, 'content', fragment), oldBody)
+    await writeFile(path.join(group, 'Variables.json'), '{}\n')
+    await writeFile(path.join(group, 'product-names.yaml'), 'check:\n  - localhost\nallow: []\n')
+    await writeFile(path.join(group, 'lock.yaml'), `schema_version: 1\ncurrent: ${pin}\nnext: ${pin}\n`)
+    const upstream = path.join(root, 'upstream')
+    await mkdir(path.join(upstream, sourceDir, 'Collections'), { recursive: true })
+    await writeFile(path.join(upstream, sourceDir, page), '# createCollection\n')
+    git(repo, ['init', '--quiet', '--initial-branch=master'])
+    await writeFile(path.join(repo, '.gitignore'), '/out/\n')
+    git(repo, ['add', '.'])
+    git(repo, ['commit', '--quiet', '-m', 'base'])
+    const base = git(repo, ['rev-parse', 'HEAD'])
+    const proposalsPath = path.join(root, 'cloud-proposals.json')
+    await writeFile(proposalsPath, `${JSON.stringify({
+        schema_version: 1, group: 'node', mode: 'shared-page', base_pin: pin, head_pin: pin,
+        model: 'fixture-model', degraded: false,
+        items: [{
+            id: 'cp-001', kind: 'update_transform_fragment', page, target_file: fragment,
+            confidence: 'high', evidence: [{ source: 'upstream-diff', ref: page }],
+            summary: 'Refresh the fragment.', proposed_content: newBody,
+            validation: { passed: true, errors: [] },
+        }],
+    }, null, 2)}\n`)
+    const staged = await stageCloudPatches({
+        proposalsPath, sharedDocsPath: group, repoPath: upstream, devPath: root,
+        outDir: path.join(root, 'stage-out'), stage: false, candidate: true,
+        buildRunner: () => ({ ok: true, status: 0, diagnostic: '' }),
+    })
+    assert.equal(staged.report.stage, false)
+    assert.equal(staged.report.adjudication.items, 1)
+    // The staging step git-added the snapshot; committing it makes it the candidate tip whose
+    // parent is the base the snapshot was written against.
+    git(repo, ['add', '.'])
+    git(repo, ['commit', '--quiet', '-m', 'proposals'])
+    const tip = git(repo, ['rev-parse', 'HEAD'])
+    const snapshotPath = path.join(group, 'cloud-proposals-adjudication.json')
+    const snapshot = JSON.parse(await readFile(snapshotPath, 'utf8'))
+    assert.equal(snapshot.staged, false)
+    assert.equal(snapshot.proposed_content['cp-001'], newBody)
+    assert.equal(snapshot.items[0].content_sha256, adjudication.sha256Hex(newBody))
+    return { repo, group, base, tip, snapshotPath, snapshot, oldBody, newBody, fragment }
+}
+
+test('report mode accept lands the body the stage step proposed', async () => {
+    const { root, cleanup } = await temp('adjudicate-report-')
+    try {
+        const candidate = await makeReportCandidate(root)
+        // The template the reviewer copies defaults to `defer`: silence must publish nothing.
+        const template = adjudication.renderAdjudicationTemplate(candidate.snapshot)
+        assert.match(template, /report only/)
+        assert.match(template, /"action": "defer"/)
+        assert.doesNotMatch(template, /"action": "accept"/)
+        const result = await adjudicateProposals({
+            workdir: candidate.repo, group: 'node', mode: 'shared-page',
+            branch: MANUAL_BRANCH, headSha: candidate.tip, baseSha: candidate.base, commentId: '301',
+            commentBody: reply({ snapshot: candidate.snapshot }, [{ id: 'cp-001', action: 'accept' }]),
+            upstreamRepo: '.', devPath: '.', outDir: path.join(root, 'adj-out'),
+            commit: true, decidedAt: DECIDED_AT, buildProver: okBuild,
+        })
+        assert.equal(result.status, 'applied')
+        assert.equal(result.report.counts.accepted, 1)
+        assert.equal(await readFile(path.join(candidate.group, 'content', candidate.fragment), 'utf8'), candidate.newBody)
+        assert.equal(result.report.committed, true)
+        const decisions = readAdjudication({ groupDir: candidate.group, group: 'node', mode: 'shared-page' }).state.decisions
+        assert.deepEqual(decisions.map(entry => entry.action), ['accept'])
+
+        // A later reject restores the pre-proposal body the accept had replaced.
+        const head = git(candidate.repo, ['rev-parse', 'HEAD'])
+        const current = JSON.parse(await readFile(candidate.snapshotPath, 'utf8'))
+        const reverted = await adjudicateProposals({
+            workdir: candidate.repo, group: 'node', mode: 'shared-page',
+            branch: MANUAL_BRANCH, headSha: head, baseSha: candidate.base, commentId: '302',
+            commentBody: reply({ snapshot: current }, [{ id: 'cp-001', action: 'reject', reason: 'not this release' }]),
+            upstreamRepo: '.', devPath: '.', outDir: path.join(root, 'adj-out-2'),
+            commit: true, decidedAt: DECIDED_AT, buildProver: okBuild,
+        })
+        assert.equal(reverted.report.counts.removed, 1)
+        assert.equal(await readFile(path.join(candidate.group, 'content', candidate.fragment), 'utf8'), candidate.oldBody)
+    } finally { await cleanup() }
+})
+
+test('a report-mode reject with no landed body records only the ledger', async () => {
+    const { root, cleanup } = await temp('adjudicate-report-reject-')
+    try {
+        const candidate = await makeReportCandidate(root)
+        const result = await adjudicateProposals({
+            workdir: candidate.repo, group: 'node', mode: 'shared-page',
+            branch: MANUAL_BRANCH, headSha: candidate.tip, baseSha: candidate.base, commentId: '303',
+            commentBody: reply({ snapshot: candidate.snapshot }, [{ id: 'cp-001', action: 'reject', reason: 'no' }]),
+            upstreamRepo: '.', devPath: '.', outDir: path.join(root, 'adj-out'),
+            commit: true, decidedAt: DECIDED_AT, buildProver: okBuild,
+        })
+        assert.equal(result.report.counts.removed, 0)
+        assert.equal(result.report.counts.unchanged, 1)
+        assert.match(result.report.outcomes[0].detail, /report mode had not landed/)
+        assert.equal(await readFile(path.join(candidate.group, 'content', candidate.fragment), 'utf8'), candidate.oldBody)
+        assert.equal(readAdjudication({ groupDir: candidate.group, group: 'node', mode: 'shared-page' }).state.decisions.length, 1)
+    } finally { await cleanup() }
+})
+
+test('a new page accept creates the file and inserts exactly the registration lines', async () => {
+    const { root, cleanup } = await temp('adjudicate-newpage-')
+    try {
+        const newPage = item({
+            id: 'cp-new', page: 'Volume/VolumeSnapshot.md', new_page: true,
+            target_file: 'VolumeSnapshot.md', channel: 'next', matched_by: 'discovered: VolumeSnapshotManager @ src/Volume.ts:30',
+        })
+        const fixture = await makeFixture(root, {
+            items: [item(), newPage],
+            bodies: { 'cp-001': NEW_BODY, 'cp-new': '# VolumeSnapshot\n\nSnapshot API.\n' },
+            tipFiles: { 'VolumeManager.md': NEW_BODY },
+            extraProjects: { 'shared-docs/node/ledger.json': '{"entries":[]}\n' },
+        })
+        const manualBefore = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        const result = await run(fixture, reply(fixture, [
+            { id: 'cp-001', action: 'accept' },
+            { id: 'cp-new', action: 'accept', content_file: 'volume-snapshot.md', channel: 'current' },
+        ]))
+        assert.equal(resultReport(result).counts.accepted, 1)
+        assert.equal(await readFile(path.join(fixture.group, 'content', 'volume-snapshot.md'), 'utf8'), '# VolumeSnapshot\n\nSnapshot API.\n')
+        const manualAfter = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        assert.equal(manualAfter, manualBefore.replace(
+            '  Volume/VolumeManager.md:\n    file: VolumeManager.md\n\ntransforms:',
+            '  Volume/VolumeManager.md:\n    file: VolumeManager.md\n  Volume/VolumeSnapshot.md:\n    file: volume-snapshot.md\n    channel: current\n\ntransforms:',
+        ))
+        assert.equal(await readFile(path.join(fixture.repo, 'shared-docs', 'node', 'ledger.json'), 'utf8'), '{"entries":[]}\n')
+        const decisions = readAdjudication({ groupDir: fixture.group, group: 'node', mode: 'cloud-pages' }).state.decisions
+        const accepted = decisions.find(entry => entry.id === 'cp-new')
+        assert.equal(accepted.content_file, 'volume-snapshot.md')
+        assert.equal(accepted.channel, 'current')
+        assert.match(result.confirmation, /Effective channel: `current`/)
+    } finally { await cleanup() }
+})
+
+test('a later reject removes a new page registered by an earlier accept', async () => {
+    const { root, cleanup } = await temp('adjudicate-newpage-revert-')
+    try {
+        const newPage = item({ id: 'cp-new', page: 'Volume/VolumeSnapshot.md', new_page: true, target_file: 'VolumeSnapshot.md', channel: 'next' })
+        const fixture = await makeFixture(root, {
+            items: [newPage],
+            bodies: { 'cp-new': '# VolumeSnapshot\n\nSnapshot API.\n' },
+            tipFiles: {},
+        })
+        const manualBefore = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        const accepted = await run(fixture, reply(fixture, [{ id: 'cp-new', action: 'accept', content_file: 'volume-snapshot.md' }]))
+        assert.equal(accepted.report.counts.accepted, 1)
+        assert.ok(fs.existsSync(path.join(fixture.group, 'content', 'volume-snapshot.md')))
+        // The PR head moved to the executor's commit; the snapshot's pr_head is its parent.
+        const head = git(fixture.repo, ['rev-parse', 'HEAD'])
+        const second = await adjudicateProposals({
+            workdir: fixture.repo, group: 'node', mode: 'cloud-pages', branch: fixture.branch,
+            headSha: head, baseSha: fixture.base, commentId: '102',
+            commentBody: reply({ ...fixture }, [{ id: 'cp-new', action: 'reject', reason: 'not a public API' }]),
+            upstreamRepo: '.', devPath: '.', outDir: path.join(root, 'out2'),
+            commit: true, decidedAt: DECIDED_AT, buildProver: okBuild,
+        })
+        assert.equal(second.report.counts.removed, 1)
+        assert.equal(fs.existsSync(path.join(fixture.group, 'content', 'volume-snapshot.md')), false)
+        assert.equal(await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8'), manualBefore)
+    } finally { await cleanup() }
+})
+
+test('advisory decisions never touch bytes and record only what the design says', async () => {
+    const { root, cleanup } = await temp('adjudicate-advisory-')
+    try {
+        const fixture = await makeFixture(root, { advisoryEntries: [advisory(), advisory({ id: 'cf-002', kind: 'update_metadata' })] })
+        const result = await run(fixture, reply(fixture, [
+            { id: 'cf-001', action: 'reject', reason: 'not an incompatibility' },
+            { id: 'cf-002', action: 'defer' },
+        ]))
+        assert.equal(resultReport(result).counts.reviewed, 2)
+        assert.equal(resultReport(result).counts.deferred, 1)
+        assert.equal(resultReport(result).counts.removed, 0)
+        assert.equal(result.status, 'applied')
+        const decisions = readAdjudication({ groupDir: fixture.group, group: 'node', mode: 'cloud-pages' }).state.decisions
+        assert.deepEqual(decisions.map(entry => entry.id), ['cf-001'])
+        assert.equal(decisions[0].action, 'reject')
+        // The advisory reject is a suppression key for the lane, not a file revert.
+        assert.equal(adjudication.isSuppressed({ group: 'node', mode: 'cloud-pages', decisions }, {
+            page: 'Volume/VolumeManager.md', kind: 'flag_cloud_incompatibility',
+        }), true)
+        assert.equal(await readFile(path.join(fixture.group, 'content', 'VolumeManager.md'), 'utf8'), NEW_BODY)
+        assert.match(result.confirmation, /suppressed/)
+    } finally { await cleanup() }
+})
+
+test('a duplicate delivery of the same comment is a no-op', async () => {
+    const { root, cleanup } = await temp('adjudicate-idem-')
+    try {
+        const fixture = await makeFixture(root)
+        const body = reply(fixture, [{ id: 'cp-001', action: 'reject', reason: 'no' }])
+        const first = await run(fixture, body)
+        assert.equal(first.status, 'applied')
+        const head = git(fixture.repo, ['rev-parse', 'HEAD'])
+        assert.equal(await readFile(path.join(fixture.group, 'content', 'VolumeManager.md'), 'utf8'), OLD_BODY)
+        const second = await adjudicateProposals({
+            workdir: fixture.repo, group: 'node', mode: 'cloud-pages', branch: fixture.branch,
+            headSha: head, baseSha: fixture.base, commentId: '101', commentBody: body,
+            upstreamRepo: '.', devPath: '.', outDir: path.join(root, 'out2'),
+            commit: true, decidedAt: DECIDED_AT, buildProver: okBuild,
+        })
+        assert.equal(second.status, 'duplicate')
+        assert.equal(second.report.committed, false)
+        assert.equal(git(fixture.repo, ['rev-parse', 'HEAD']), head)
+        assert.match(second.confirmation, /already applied/)
+        assert.equal(readAdjudication({ groupDir: fixture.group, group: 'node', mode: 'cloud-pages' }).state.decisions.length, 1)
+    } finally { await cleanup() }
+})
+
+test('a reply rendered for an older head is refused after the branch moved', async () => {
+    const { root, cleanup } = await temp('adjudicate-stale-head-')
+    try {
+        const fixture = await makeFixture(root)
+        const body = reply(fixture, [{ id: 'cp-001', action: 'reject', reason: 'no' }])
+        // A human pushes a commit after the proposal: the snapshot is no longer in the tip.
+        await writeFile(path.join(fixture.repo, 'README.md'), 'a human commit\n')
+        git(fixture.repo, ['add', '.'])
+        git(fixture.repo, ['commit', '--quiet', '-m', 'human'])
+        const head = git(fixture.repo, ['rev-parse', 'HEAD'])
+        const result = await adjudicateProposals({
+            workdir: fixture.repo, group: 'node', mode: 'cloud-pages', branch: fixture.branch,
+            headSha: head, baseSha: fixture.base, commentId: '101', commentBody: body,
+            upstreamRepo: '.', devPath: '.', outDir: path.join(root, 'out2'),
+            commit: true, decidedAt: DECIDED_AT, buildProver: okBuild,
+        })
+        assert.equal(result.status, 'rejected')
+        assert.match(result.report.problems.join(' '), /is not that commit's child/)
+        assert.equal(await readFile(path.join(fixture.group, 'content', 'VolumeManager.md'), 'utf8'), NEW_BODY)
+        assert.equal(result.report.committed, false)
+        // The rejection carries the current template so the reviewer can repost it in one step.
+        assert.match(result.confirmation, /cloud-proposals-adjudication begin/)
+        assert.match(result.confirmation, /^The proposal reply could not be applied/)
+    } finally { await cleanup() }
+})
+
+test('a stale proposals hash, an unknown id and a bad channel reject the whole command', async () => {
+    const { root, cleanup } = await temp('adjudicate-invalid-')
+    try {
+        const fixture = await makeFixture(root)
+        const stale = await run(fixture, reply(fixture, [{ id: 'cp-001', action: 'accept' }], { proposals_sha256: 'f'.repeat(64) }))
+        assert.equal(stale.status, 'rejected')
+        assert.match(stale.report.problems.join(' '), /does not match this pull request's proposals/)
+
+        const unknown = await run(fixture, reply(fixture, [
+            { id: 'cp-001', action: 'accept' },
+            { id: 'cp-999', action: 'accept' },
+        ]))
+        assert.equal(unknown.status, 'rejected')
+        assert.match(unknown.report.problems.join(' '), /cp-999/)
+
+        const noReason = await run(fixture, reply(fixture, [{ id: 'cp-001', action: 'reject' }]))
+        assert.equal(noReason.status, 'rejected')
+        assert.match(noReason.report.problems.join(' '), /reason is required/)
+
+        const status = await run(fixture, reply(fixture, [{ id: 'cp-001', action: 'approve' }]))
+        assert.equal(status.status, 'rejected')
+        assert.match(status.report.problems.join(' '), /action must be one of/)
+
+        const newPage = await makeFixture(path.join(root, 'new'), {
+            items: [item({ id: 'cp-new', page: 'A/New.md', new_page: true, target_file: 'New.md', channel: 'next' })],
+            bodies: { 'cp-new': '# New\n' },
+            tipFiles: {},
+        })
+        const missingFile = await adjudicateProposals({
+            workdir: newPage.repo, group: 'node', mode: 'cloud-pages', branch: newPage.branch,
+            headSha: newPage.head, baseSha: newPage.base, commentId: '201',
+            commentBody: reply(newPage, [{ id: 'cp-new', action: 'accept' }]),
+            upstreamRepo: '.', devPath: '.', outDir: path.join(root, 'out3'),
+            commit: true, decidedAt: DECIDED_AT, buildProver: okBuild,
+        })
+        assert.equal(missingFile.status, 'rejected')
+        assert.match(missingFile.report.problems.join(' '), /content_file is required/)
+
+        const both = await adjudicateProposals({
+            workdir: newPage.repo, group: 'node', mode: 'cloud-pages', branch: newPage.branch,
+            headSha: newPage.head, baseSha: newPage.base, commentId: '202',
+            commentBody: reply(newPage, [{ id: 'cp-new', action: 'accept', content_file: 'new.md', channel: 'both' }]),
+            upstreamRepo: '.', devPath: '.', outDir: path.join(root, 'out4'),
+            commit: true, decidedAt: DECIDED_AT, buildProver: okBuild,
+        })
+        assert.equal(both.status, 'rejected')
+        assert.match(both.report.problems.join(' '), /both.*absent declaration/)
+        assert.equal(git(newPage.repo, ['rev-parse', 'HEAD']), newPage.head)
+    } finally { await cleanup() }
+})
+
+test('a command with no snapshot, and a comment by the executor itself, are refused', async () => {
+    const { root, cleanup } = await temp('adjudicate-nosnapshot-')
+    try {
+        const repo = path.join(root, 'repo')
+        await mkdir(path.join(repo, 'shared-docs', 'node', 'content'), { recursive: true })
+        await writeFile(path.join(repo, 'shared-docs', 'node', 'manual.yaml'), BASE_MANUAL)
+        git(repo, ['init', '--quiet', '--initial-branch=master'])
+        git(repo, ['add', '.'])
+        git(repo, ['commit', '--quiet', '-m', 'base'])
+        const head = git(repo, ['rev-parse', 'HEAD'])
+        const result = await adjudicateProposals({
+            workdir: repo, group: 'node', mode: 'cloud-pages', branch: BRANCH,
+            headSha: head, baseSha: head, commentId: '1',
+            commentBody: `${adjudication.REPLY_BLOCK_BEGIN}\n{}\n${adjudication.REPLY_BLOCK_END}\n`,
+            upstreamRepo: '.', devPath: '.', outDir: path.join(root, 'out'),
+            commit: true, decidedAt: DECIDED_AT, buildProver: okBuild,
+        })
+        assert.equal(result.status, 'rejected')
+        assert.match(result.report.problems.join(' '), /no adjudication snapshot/)
+    } finally { await cleanup() }
+})
+
+test('the gate CLI prints a machine-readable verdict', async () => {
+    const { root, cleanup } = await temp('adjudicate-cli-')
+    try {
+        const script = path.join(__dirname, 'shared-docs-adjudicate-proposals.js')
+        const invoke = extra => execFileSync(process.execPath, [script, 'gate',
+            '--branch', BRANCH, '--comment-author', 'alice', '--comment-type', 'User',
+            '--head-repository', 'zilliztech/zdoc', '--repository', 'zilliztech/zdoc',
+            ...extra], { encoding: 'utf8', env: { ...process.env, SHARED_DOCS_ADJUDICATION_ALLOWLIST: '' } })
+        const disabled = JSON.parse(invoke([]))
+        assert.equal(disabled.proceed, false)
+        assert.match(disabled.reason, /not configured/)
+        const allowed = JSON.parse(invoke(['--allowlist', 'alice']))
+        assert.equal(allowed.mode, 'cloud-pages')
+        assert.equal(allowed.group, 'node')
+        assert.equal(allowed.concurrency_group, 'shared-docs-cloud-pages-lane-node')
+    } finally { await cleanup() }
+})
+test('staging-mode defer of a new page records only the ledger', async () => {
+    const { root, cleanup } = await temp('adjudicate-newpage-defer-')
+    try {
+        const newPage = item({ id: 'cp-new', page: 'Volume/VolumeSnapshot.md', new_page: true, target_file: 'VolumeSnapshot.md', channel: 'next' })
+        const fixture = await makeFixture(root, {
+            items: [newPage],
+            bodies: { 'cp-new': '# VolumeSnapshot\n\nSnapshot API.\n' },
+            tipFiles: {},
+        })
+        const manualBefore = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        const result = await run(fixture, reply(fixture, [{ id: 'cp-new', action: 'defer' }]))
+        assert.equal(resultReport(result).counts.deferred, 1)
+        assert.equal(resultReport(result).counts.removed, 0)
+        assert.equal(fs.existsSync(path.join(fixture.group, 'content', 'volume-snapshot.md')), false)
+        assert.equal(await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8'), manualBefore)
+        const deferred = adjudication.deferredEntries(readAdjudication({ groupDir: fixture.group, group: 'node', mode: 'cloud-pages' }).state)
+        assert.equal(deferred.length, 1)
+        assert.equal(deferred[0].page, 'Volume/VolumeSnapshot.md')
+        assert.equal(deferred[0].base_pin, SHA('c'))
+    } finally { await cleanup() }
+})
+
+test('the committed command is pushed to the candidate branch non-forcefully', async () => {
+    const { root, cleanup } = await temp('adjudicate-push-')
+    try {
+        const fixture = await makeFixture(root)
+        const remote = path.join(root, 'remote.git')
+        git(root, ['init', '--quiet', '--bare', remote])
+        const result = await run(fixture, reply(fixture, [{ id: 'cp-001', action: 'reject', reason: 'no' }]), { push: true, remote })
+        assert.equal(resultReport(result).pushed, true)
+        assert.equal(resultReport(result).committed, true)
+        const head = git(fixture.repo, ['rev-parse', 'HEAD'])
+        assert.equal(git(remote, ['rev-parse', `refs/heads/${fixture.branch}`]), head)
+        assert.equal(await readFile(path.join(fixture.group, 'content', 'VolumeManager.md'), 'utf8'), OLD_BODY)
+    } finally { await cleanup() }
+})
+
+test('both lanes place the adjudication template before any truncatable appendix, in both modes', () => {
+    // A truncated reply block would be a malformed command, so the structural contract is that
+    // the template append precedes the budgeted `append_pr_section` helper, and that it is not
+    // gated on staging: report mode must render it too.
+    const yaml = require('js-yaml')
+    for (const file of ['shared-docs-cloud-pages-refresh.yml', 'shared-docs-manual-update.yml']) {
+        const source = fs.readFileSync(path.join(__dirname, '../../.github/workflows', file), 'utf8')
+        const workflow = yaml.load(source)
+        const deliver = workflow.jobs.lane.steps.find(step => /^Deliver the .* as a PR$/.test(String(step.name)))
+        assert.ok(deliver, `${file}: delivery step`)
+        const deliverRun = deliver.run
+        const templateAt = Math.max(deliverRun.indexOf('cat "$template" >> "$body"'), deliverRun.indexOf('cat "$template" >> "$body"'))
+        const appendAt = deliverRun.indexOf('append_pr_section() {')
+        assert.ok(templateAt > 0, `${file}: template append`)
+        assert.ok(appendAt > 0, `${file}: append_pr_section`)
+        assert.ok(templateAt < appendAt, `${file}: the template must be written before the truncatable appendices`)
+        assert.equal(/STAGE_CLOUD_PATCHES/.test(deliverRun), false, `${file}: the template must not be gated on staging`)
+        assert.ok(deliverRun.includes('adjudication-template.md'), `${file}: template source`)
+        assert.ok(deliverRun.includes('--delete'), `${file}: stale branch cleanup`)
+    }
+    const manual = fs.readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-manual-update.yml'), 'utf8')
+    assert.ok(/-candidate|--candidate/.test(manual), 'the manual stage step must mark the delivered candidate')
+    assert.ok(manual.includes('git add -- "shared-docs/$GROUP/cloud-proposals-adjudication.json"'), 'the snapshot must be added in both modes')
+    const cloud = fs.readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-cloud-pages-refresh.yml'), 'utf8')
+    assert.ok(cloud.includes('--pr-head'), 'the cloud-pages snapshot must bind to the head it is written on top of')
+    // The snapshot's `staged` flag is derived from the real flag at the only call site, and the
+    // cloud-pages lane has no report mode: the call site is inside `if (stage && ...)`.
+    const cloudStage = fs.readFileSync(path.join(__dirname, 'shared-docs-cloud-pages-stage.js'), 'utf8')
+    assert.ok(cloudStage.includes('if (stage && selection.staged.length > 0)'))
+    assert.ok(cloudStage.includes('staged: stage'))
+    const manualStage = fs.readFileSync(path.join(__dirname, 'shared-docs-manual-stage-cloud-patches.js'), 'utf8')
+    assert.ok(manualStage.includes('if ((stage || candidate) && accepted.length > 0)'))
+    assert.ok(manualStage.includes('staged,'))
+    const adjudicate = fs.readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-proposals-adjudicate.yml'), 'utf8')
+    assert.ok(!/AGENTIC|DEEPSEEK|OPENAI/.test(adjudicate), 'the adjudicate workflow must carry no model credential')
+    assert.match(adjudicate, /permissions:\n  contents: read\n/)
+    assert.match(adjudicate, /issue_comment:\n    types: \[created\]/)
+    assert.match(adjudicate, /--comment-file/)
+    const apply = fs.readFileSync(path.join(__dirname, '../../.github/workflows/_shared-docs-adjudicate-apply.yml'), 'utf8')
+    assert.match(apply, /concurrency:\n  group: \$\{\{ inputs\.concurrency_group \}\}/)
+    assert.ok(!/AGENTIC|DEEPSEEK|OPENAI/.test(apply), 'the writer must carry no model credential')
+})

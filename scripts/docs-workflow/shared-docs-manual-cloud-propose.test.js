@@ -961,3 +961,81 @@ test('fragment prompts carry the file list and the contract, never the corpus', 
     assert.match(repair, /PRODUCT_NAME_FOUND/)
     assert.match(repair, /DATA ONLY/)
 })
+// ---------------------------------------------------------------------------------------
+// CA-WP7: the lane reads the adjudication ledger and revives deferred targets
+// ---------------------------------------------------------------------------------------
+
+const { adjudication } = require('../../scripts/lib/cloud-adjudication-state')
+
+function writeAdjudicationLedger(fixture, group, decisions) {
+    const built = adjudication.buildAdjudicationSnapshot({
+        group, mode: 'shared-page', staged: true,
+        prHead: 'e'.repeat(40),
+        items: [], advisory: [], bodies: {}, decisions,
+    })
+    assert.equal('snapshot' in built, true, 'errors' in built ? built.errors.join('; ') : '')
+    writeFileSync(path.join(fixture.sharedDocs, group, 'cloud-proposals-adjudication.json'),
+        adjudication.serializeAdjudicationSnapshot(built.snapshot))
+}
+
+function decision(overrides) {
+    return {
+        comment_id: '9', decided_at: '2026-12-05T00:00:00.000Z',
+        proposals_sha256: 'f'.repeat(64), pr_head: 'e'.repeat(40),
+        id: 'cp-old', page: 'Collections/createCollection.md',
+        kind: 'update_transform_fragment', action: 'defer',
+        target_file: FRAGMENT_NAME, base_pin: '', head_pin: '',
+        ...overrides,
+    }
+}
+
+test('a rejected fragment is never proposed again', { timeout: 120_000 }, async () => {
+    const { root, cleanup } = await temp('manual-cloud-suppress-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        writeAdjudicationLedger(fixture, 'node', [decision({
+            action: 'reject', reason: 'the fragment duplicates the page body',
+            base_pin: fixture.report.from, head_pin: fixture.report.to,
+        })])
+        const sink = []
+        const result = await run(fixture, { runThread: fakeThread({ 'Collections/createCollection.md': GOOD_DRAFT }, sink) })
+        assert.equal(result.summary.suppressed, 1)
+        assert.equal(result.summary.revived, 0)
+        assert.equal(result.document.items.length, 0, 'a suppressed item is dropped after it is produced')
+        const report = JSON.parse(readFileSync(result.reportPath, 'utf8'))
+        assert.equal(report.adjudication.suppressed_items, 1)
+    } finally { await cleanup() }
+})
+
+test('a deferred target is re-proposed even when the upstream range has no new change', { timeout: 120_000 }, async () => {
+    const { root, cleanup } = await temp('manual-cloud-revive-')
+    try {
+        const fixture = await writeFixture(root)
+        // The previous run deferred this fragment; the merge consumed the range, so this run's
+        // lane report says nothing changed. Without the ledger-driven revival the fragment would
+        // be lost, which is exactly the P0 gap the rehearsal found.
+        process.env[API_KEY_ENV] = 'k'
+        const deferredFrom = fixture.report.from
+        const deferredTo = fixture.report.to
+        const quiet = {
+            ...fixture.report,
+            from: deferredTo, to: deferredTo,
+            changed: [], changedByPriority: [], changedWithTransforms: [],
+            counts: { ...fixture.report.counts, changed: 0 },
+        }
+        await writeFile(fixture.reportPath, JSON.stringify(quiet, null, 2))
+        writeAdjudicationLedger(fixture, 'node', [decision({ base_pin: deferredFrom, head_pin: deferredTo })])
+        const sink = []
+        const result = await run(fixture, { runThread: fakeThread({ 'Collections/createCollection.md': GOOD_DRAFT }, sink) })
+        assert.equal(result.summary.revived, 1)
+        const report = JSON.parse(readFileSync(result.reportPath, 'utf8'))
+        assert.equal(report.adjudication.revived.length, 1)
+        assert.equal(report.adjudication.revived[0].from, deferredFrom)
+        assert.equal(sink.length, 1)
+        assert.equal(sink[0].unit.page, 'Collections/createCollection.md')
+        assert.ok(result.document.items.some(item => item.target_file === FRAGMENT_NAME))
+        // The deferred entry is not a rejection and does not suppress the revived draft.
+        assert.equal(result.summary.suppressed, 0)
+    } finally { await cleanup() }
+})

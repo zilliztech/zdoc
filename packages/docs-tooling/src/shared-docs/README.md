@@ -1024,3 +1024,44 @@ must not become a new-PR fallback. Replanning an unchanged completed content sta
 produces no new candidate. Production activation, real runner/capture qualification,
 trusted validation producer, external CAS/dispatch evidence and rollout policy
 remain B4 work; local synthetic tests do not close those gaps.
+
+## Adjudicating a proposal PR
+
+The two cloud lanes (`shared-docs-manual-update.yml` and
+`shared-docs-cloud-pages-refresh.yml`) draft advisory proposals and stage the ones that pass a
+full `shared-docs build` into a candidate PR. A human decides what ships by posting a reply
+block as a **PR comment**; the executor
+(`scripts/docs-workflow/shared-docs-adjudicate-proposals.js`, workflow
+`shared-docs-proposals-adjudicate.yml`) turns that comment into a deterministic commit on the
+candidate branch. The block and its template are rendered from the snapshot, pre-filled
+`accept`, so posting it unchanged is a no-op in staging mode.
+
+- **Comment only.** The PR body carries the same block as inert template text; editing the body
+  does nothing. The commenter must be on the repository variable
+  `SHARED_DOCS_ADJUDICATION_ALLOWLIST` (comma or space separated, case-insensitive). The
+  variable being unset disables the executor entirely; bot identities and fork PRs are refused.
+- **Silence ships in staging mode, and must not in report mode.** With the proposed bytes
+  already in the PR diff (`staged: true`), `accept` writes nothing and `reject`/`defer` remove
+  the item's file (restored from the PR merge base) after a fresh build proof. In report mode
+  (`stage_cloud_patches=false`, nothing written yet) `accept` lands the body and the template
+  defaults to `defer`, because silence must never mean "publish".
+- **`defer` is not `reject`.** A `defer` removes the bytes now and records the source range in
+  the ledger; the next lane run re-reads that range and proposes the item again, even when no
+  new upstream change exists. A `reject` records a suppression key — the page, kind and target
+  file for a body item, the page and kind for an advisory finding — and the lanes never propose
+  it again. Both decisions are append-only in the adjudication file.
+- **New pages need an explicit `content_file`.** The filename decides the published URL, so an
+  `accept` of a `new_page` item must name it (the template pre-fills the host-derived name) and
+  may set `channel` to `current`, `next` (the default) or `retire-in-next`. `both` is rejected:
+  it is the description of an absent `manual.yaml` declaration, not a value that can be written.
+  The executor creates `content/<content_file>` and inserts exactly three lines into the
+  existing `cloud_pages:` block; it never parses and reserializes `manual.yaml`.
+- **The reply binds to one revision.** `proposals_sha256` covers the proposal identities, and
+  `pr_head` in the snapshot is the commit the proposals were written on top of (the tip's
+  parent). A reply whose hash differs, or that arrives after a later push, is refused wholesale
+  and the confirmation says why; nothing is ever applied to different bytes. Duplicate
+  deliveries of the same comment are a no-op.
+- **Files.** `shared-docs/<group>/cloud-proposals-adjudication.json` (shared-page lane) and
+  `shared-docs/<group>/cloud-pages-adjudication.json` (cloud-pages lane) hold both the current
+  snapshot and the append-only decision ledger, so the two lanes can hold PRs for one group
+  without conflicting. The lane re-run replaces the snapshot fields and preserves `decisions`.

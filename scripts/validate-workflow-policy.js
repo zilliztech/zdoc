@@ -48,6 +48,11 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // The cloud-pages refresh lane pushes one refresh branch per candidate with a PAT
   // and opens a master PR; it never pushes master or dev.
   ['shared-docs-cloud-pages-refresh.yml', new Set(['lane'])],
+  // The proposal adjudication executor (CA-WP7) applies a human's PR-comment decision and
+  // pushes it to that candidate branch only. The push lives in the internal reusable
+  // workflow because the per-lane concurrency lock is computed from the PR branch, which
+  // the issue_comment event exposes only after the gate resolves the pull request.
+  ['_shared-docs-adjudicate-apply.yml', new Set(['apply'])],
   ['sync-master-tooling-to-dev.yml', new Set(['sync'])],
 ]))
 const publishingWorkflows = new Set([
@@ -1140,7 +1145,10 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       errors.push(`${file}: validation workflow must be read-only`)
     }
 
-    if (!file.startsWith('_')) {
+    // Reusable (`_`-prefixed) workflows are checked too: a writer must never be able to hide
+    // behind the filename. Every reusable workflow that pushes declares its writer job in the
+    // same inventory as the public ones.
+    {
       const allowed = TOP_LEVEL_DIRECT_PUSH_JOBS.get(file) || new Set()
       const directPushJobs = []
       for (const [jobName, job] of Object.entries(workflow.jobs || {})) {
