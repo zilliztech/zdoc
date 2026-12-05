@@ -42,11 +42,14 @@ meta/commands/   one fragment file per command group (inline x-i18n)
 meta/categories.json        sidebar order (three top categories today)
 meta/fragment-inventory.json  generated page contract, regenerated from fragments
 meta/upstream/cli-upstream-lock.json  release → source commit pin
+meta/upstream/cli-upstream-skeleton.json  machine-reflected Click tree at the pin
 meta/upstream/ledger.json   hidden/new command inclusion decisions (D3)
 templates/page.md           page shell (frontmatter + preamble)
 cliFragments.js             load + validate fragments and inventory
 cliGen.js                   deterministic generator (pages + sidebars)
 cliDerivationManifest.js    fragment-hash manifest (cli-derivation.json)
+upstream/                   pin → sparse checkout → Click reflection → skeleton,
+                            plus the deterministic skeleton-vs-fragments gap list
 scripts/bootstrap-from-dev.js  one-off: dev trilingual pages → fragments
 scripts/shadow-audit.js     shadow generation vs origin/dev comparison
 ```
@@ -75,6 +78,78 @@ The dev export contains `content/en/reference/cli/cli`,
 `i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli`, and
 `generated/en/sidebars/cli.sidebar.js` and
 `generated/zh-CN/sidebars/cli.sidebar.js`.
+
+## Upstream skeleton and gap list
+
+The fragments describe the CLI; the skeleton is what the pinned release actually
+reflects to. The lane is read-only: it never writes the lock, and a pin moves
+only through a reviewed refresh PR.
+
+```bash
+# Contract gate for the extractor, diff, and watchdog
+pnpm test:cli-upstream
+
+# Diff the committed skeleton against the fragments (no Python, no network)
+node packages/docs-tooling/src/reference/cli/upstream/cliUpstreamGap.js \
+  --out tmp/cli-upstream-gap
+
+# Re-extract the pinned commit first (python3 + upstream/python/requirements.txt),
+# and require the committed skeleton to be exactly reproducible
+node packages/docs-tooling/src/reference/cli/upstream/cliUpstreamGap.js \
+  --verify-skeleton --out tmp/cli-upstream-gap
+
+# After a reviewed pin bump: rewrite the skeleton baseline from the new pin
+node packages/docs-tooling/src/reference/cli/upstream/cliUpstreamGap.js \
+  --refresh-skeleton --write-skeleton
+
+# Release watchdog (read-only; runs daily in CI)
+node scripts/cli-upstream/drift-watchdog.js --out tmp/cli-upstream-watchdog
+```
+
+The extractor imports `zilliz_cli.cli` from a sparse checkout of the pinned
+commit and walks the whole Click tree, including groups that only exist after
+the model registry loads. It writes `cli-upstream-skeleton.json` atomically and
+fails closed: no partial file, no guessed types, no silently skipped
+subcommands. `CLI_UPSTREAM_PYTHON` selects the interpreter (default `python3`);
+the watchdog workflow installs `upstream/python/requirements.txt` and therefore
+runs the reflection tests that the plain Node job reports as skips.
+
+The gap report answers three questions:
+
+- **new upstream commands** — leaves with no page, split visible vs hidden
+  (hidden commands need a `ledger.json` decision; the default is not to
+  document them);
+- **removed / reshaped commands** — documented commands that disappeared or
+  became a group;
+- **parameter drift** — command-specific options and arguments that exist on one
+  side only, plus required flips and `requiredUnless` flips (a
+  required↔conditionally-required change is invisible to a plain required
+  comparison).
+
+Noise policy: the root command's inherited options (`--output`, `--no-header`,
+`--query`, `--api-key`) and the options the model command factory synthesizes on
+every applicable command (`--wait`, `--all`, `--body`, `--yes`) are excluded from
+per-command findings and counted once in the `systematic` table. Upstream
+parameters marked `hidden` are excluded too — hidden surface is a ledger
+decision (D3), not drift; a *documented* option that upstream hides still shows
+up as doc-only. Two parameters that collapse onto one canonical flag fail the
+report instead of letting the last one win. Type
+differences are informational only: Click types JSON-valued flags as `string`
+while a fragment records the logical `array`/`object`.
+
+The watchdog compares the newest published `zilliz-v<semver>` tag on the public
+mirror with the pin (a new release is drift) and reports commits past the pin on
+`vdc/zilliz-cli` as info, never as documentation drift — unreleased work must not
+reach public docs (D2). It **exits nonzero on drift** so the scheduled run goes
+red instead of hiding a shipped release in a green summary; informational
+unreleased commits never fail it. The tag listing follows GitHub's `Link`
+pagination, so a release cannot fall off the first page unnoticed.
+
+Credentials never ride argv or the remote URL: a token, when needed, is passed
+to git as an `http.extraHeader` through the environment (the child also refuses
+`GIT_DIR`/`GIT_ASKPASS`/`GIT_SSH_COMMAND`/`GIT_CONFIG_*` inherited from the
+caller), and every captured git output is scrubbed before it can reach an error
+message or an artifact.
 
 ## Expected normalizations (shadow audit classifies these)
 
