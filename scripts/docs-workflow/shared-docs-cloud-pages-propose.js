@@ -1056,6 +1056,9 @@ async function proposeCloudPages({
     maxRepairTurns = DEFAULT_MAX_REPAIR_TURNS,
     maxConcurrency = DEFAULT_MAX_CONCURRENCY,
     deadlineMs = DEFAULT_DEADLINE_MS,
+    // The wall clock behind --deadline-ms. Tests inject a controllable one; production uses
+    // Date.now.
+    now = Date.now,
     sandboxMode = 'danger-full-access',
     scratchRoot: scratchRootOverride = null,
     sandboxRoot: sandboxOverride = null,
@@ -1073,10 +1076,11 @@ async function proposeCloudPages({
         fail(`${usage()}\n--max-concurrency must be an integer from 1 to ${MAX_TURN_CONCURRENCY}`)
     }
     if (!Number.isFinite(deadlineMs) || deadlineMs < 0) fail(`${usage()}\n--deadline-ms must be a non-negative number`)
+    if (typeof now !== 'function') fail(`${usage()}\n--deadline-ms needs a clock function`)
     if (!AGENT_SANDBOX_MODES.includes(sandboxMode)) fail(`${usage()}\n--sandbox-mode must be one of ${AGENT_SANDBOX_MODES.join(', ')}`)
     // The wall clock starts here, not at the first turn: checkout and diff time is part of the
     // job budget too, and a lane that spent it before drafting should stop rather than be killed.
-    const budget = createTurnBudget({ deadlineMs })
+    const budget = createTurnBudget({ deadlineMs, now })
 
     const groupDir = resolveGroupDirectory(sharedDocsPath, group)
     const groupName = path.basename(groupDir)
@@ -1890,8 +1894,9 @@ async function proposeCloudPages({
             let lastError = null
             for (let attempt = 0; attempt < retriesPerUnit; attempt += 1) {
                 // The pool gates the first dispatch; this also stops a retry whose previous
-                // attempt consumed the rest of the budget.
-                if (!budget.canStart()) return { deadline: true }
+                // attempt consumed the rest of the budget. `attempts` lets the serial phase tell
+                // "never started" from "a real attempt failed, and the retry was not started".
+                if (!budget.canStart()) return { deadline: true, attempts: state.attempts, lastError }
                 state.attempts += 1
                 try {
                     await unit.run(undefined, { timeoutMs: budget.turnTimeout(timeoutMs) })
@@ -1912,7 +1917,8 @@ async function proposeCloudPages({
         for (const [index, [page, state]] of orderedStates.entries()) {
             const { unit, entry, watcher } = state
             const firstTurn = firstTurns[index]
-            if (firstTurn.skipped === 'deadline' || firstTurn.value?.deadline === true) {
+            if (firstTurn.skipped === 'deadline'
+                || (firstTurn.value?.deadline === true && firstTurn.value.attempts === 0)) {
                 // The budget ran out before this page's first turn. Report it as a degraded page
                 // with the reason, so the run delivers the drafts it did finish and the summary
                 // says exactly which pages were skipped (instead of the job dying with nothing).
@@ -1947,7 +1953,11 @@ async function proposeCloudPages({
                 unitRecords.set(page, { ...unitRecordBase(page, state), status: 'failed', reason, attempts: state.attempts })
                 continue
             }
-            const { collected: firstCollected, lastError } = firstTurn.value
+            // A deadline after a real attempt keeps that attempt's error: the page failed, and the
+            // budget only stopped the retry. `undefined` becomes `null` so the failure path below
+            // is the one that reports it, exactly as it does for an exhausted retry budget.
+            const firstCollected = firstTurn.value.collected ?? null
+            const lastError = firstTurn.value.lastError ?? null
             // A repair turn replaces the collected draft, so this binding stays mutable.
             let collected = firstCollected
             const outcome = pageOutcomes.get(page)
@@ -2229,8 +2239,16 @@ async function proposeCloudPages({
                         const repairable = !outcome.unavailable && !outcome.exhausted && state !== undefined && state.unit.canRepair()
                         if (repairable && !budget.canStart()) {
                             // The build gate ran past the wall-clock budget. Keep the quarantine
-                            // and say so; starting a turn now would only be aborted mid-flight.
+                            // record: dropping it would report `gate: passed` for a run whose build
+                            // actually refused this draft, and the page's diagnostics would be lost.
+                            // Starting a turn now would only be aborted mid-flight.
                             deadlineRepairPages.push(page)
+                            quarantined.set(page, info)
+                            const record = unitRecords.get(page)
+                            if (record) {
+                                record.status = 'quarantined'
+                                record.reason = info.diagnostics.slice(0, 3).join('; ')
+                            }
                             continue
                         }
                         if (repairable) {

@@ -632,6 +632,9 @@ async function proposeCloudContent({
     maxRepairTurns = DEFAULT_MAX_REPAIR_TURNS,
     maxConcurrency = DEFAULT_MAX_CONCURRENCY,
     deadlineMs = DEFAULT_DEADLINE_MS,
+    // The wall clock behind --deadline-ms. Tests inject a controllable one; production uses
+    // Date.now.
+    now = Date.now,
     sandboxMode = 'danger-full-access',
     scratchRoot: scratchRootOverride = null,
     repositoryRoot = REPOSITORY_ROOT,
@@ -646,10 +649,11 @@ async function proposeCloudContent({
         fail(`${usage()}\n--max-concurrency must be an integer from 1 to ${MAX_TURN_CONCURRENCY}`)
     }
     if (!Number.isFinite(deadlineMs) || deadlineMs < 0) fail(`${usage()}\n--deadline-ms must be a non-negative number`)
+    if (typeof now !== 'function') fail(`${usage()}\n--deadline-ms needs a clock function`)
     if (!AGENT_SANDBOX_MODES.includes(sandboxMode)) fail(`${usage()}\n--sandbox-mode must be one of ${AGENT_SANDBOX_MODES.join(', ')}`)
     // The wall clock starts here, not at the first turn: reading the lane report and the
     // upstream trees is part of the job budget too.
-    const budget = createTurnBudget({ deadlineMs })
+    const budget = createTurnBudget({ deadlineMs, now })
 
     const report = JSON.parse(fs.readFileSync(laneReportPath, 'utf8'))
     if (report.kind !== 'shared-manual-update') fail(`lane report kind mismatch: ${report.kind}`)
@@ -1109,8 +1113,9 @@ async function proposeCloudContent({
             let lastError = null
             for (let attempt = 0; attempt < retries; attempt += 1) {
                 // The pool gates the first dispatch; this also stops a retry whose previous
-                // attempt consumed the rest of the budget.
-                if (!budget.canStart()) return { deadline: true }
+                // attempt consumed the rest of the budget. `attempts` lets the serial phase tell
+                // "never started" from "a real attempt failed, and the retry was not started".
+                if (!budget.canStart()) return { deadline: true, attempts: state.attempts, lastError }
                 state.attempts += 1
                 try {
                     await unit.run(undefined, { timeoutMs: budget.turnTimeout(timeoutMs) })
@@ -1130,7 +1135,8 @@ async function proposeCloudContent({
             const { target, unit } = state
             const record = unitRecords.get(key)
             const firstTurn = firstTurns[index]
-            if (firstTurn.skipped === 'deadline' || firstTurn.value?.deadline === true) {
+            if (firstTurn.skipped === 'deadline'
+                || (firstTurn.value?.deadline === true && firstTurn.value.attempts === 0)) {
                 const reason = `deadline_exceeded: the run's wall-clock budget (--deadline-ms=${deadlineMs}) ran out before this unit's first turn`
                 deadlineSkippedUnits.push(`${target.page}#${target.file}`)
                 record.status = 'degraded'
@@ -1145,8 +1151,11 @@ async function proposeCloudContent({
                 rejectedLines.push({ page: target.page, target_file: target.file, reason: record.reason })
                 continue
             }
-            let collected = firstTurn.value.collected
-            const lastError = firstTurn.value.lastError
+            // A deadline after a real attempt keeps that attempt's error: the unit failed, and
+            // the budget only stopped the retry. A repair turn replaces the draft, so this stays
+            // mutable.
+            let collected = firstTurn.value.collected ?? null
+            const lastError = firstTurn.value.lastError ?? null
             record.attempts = state.attempts
             if (collected === null) {
                 record.status = 'failed'

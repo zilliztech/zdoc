@@ -153,8 +153,9 @@ jobs:
             --json number,title,url,headRefName,createdAt,updatedAt > "$directory/open-proposal-prs.json"
           node scripts/docs-workflow/shared-docs-proposal-reminders.js \
             --repo "$REPOSITORY" --prs "$directory/open-proposal-prs.json" \
-            --threshold-days 3 --out "$directory/proposal-reminders.md" >> "$GITHUB_STEP_SUMMARY"
-          # The report card attaches watchdog-report.md, so the reminder belongs in that file.
+            --threshold-days 3 --out "$directory/proposal-reminders.md" > /dev/null
+          # The report-attach step publishes watchdog-report.md to the run summary (and the
+          # report card), so the reminder goes there once, not twice.
           printf '\n' >> "$directory/watchdog-report.md"
           cat "$directory/proposal-reminders.md" >> "$directory/watchdog-report.md"
 
