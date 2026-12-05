@@ -207,7 +207,15 @@ test('checks the whole batch against open PRs and verifies precisely the changed
     [`${repo}:/compare/${master}...${nextMaster}?per_page=100`]: {
       status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1,
       base_commit: { sha: master }, merge_base_commit: { sha: master },
-      files: [{ filename: 'deploy/en/nginx.conf', status: 'modified' }, { filename: 'package.json', status: 'modified' }],
+      files: [
+        { filename: 'deploy/en/nginx.conf', status: 'modified' },
+        { filename: 'package.json', status: 'modified' },
+        { filename: 'packages/docs-tooling/src/shared-docs/README.md', status: 'modified' },
+        { filename: 'packages/docs-tooling/src/shared-docs/core/cloud-source.ts', status: 'modified' },
+        { filename: 'packages/docs-tooling/src/shared-docs/core/cloud-adjudication.ts', status: 'modified' },
+        { filename: 'packages/docs-tooling/src/shared-docs/adapters/cloud-source-diff.ts', status: 'modified' },
+        { filename: 'packages/docs-tooling/src/shared-docs/testing/manual/cloud-source.test.ts', status: 'modified' },
+      ],
     },
     [`${repo}:/compare/${dev}...${nextDev}?per_page=100`]: {
       status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1,
@@ -230,10 +238,15 @@ test('checks the whole batch against open PRs and verifies precisely the changed
     {status:'clear',historyVerified:true,reasons:[]})
   assert.deepEqual(observedLive,{master:nextMaster,dev:nextDev,source:nextSource})
 
-  f.compares[`${repo}:/compare/${master}...${nextMaster}?per_page=100`].files = [
-    { filename: 'packages/docs-tooling/src/shared-docs/adapters/updates/batch-github.ts', status: 'modified' },
-  ]
-  await assert.rejects(inspectBatchWriterScope({...f,...args,writerMaster:nextMaster}),/BATCH_WRITER_PINS_CHANGED/)
+  for (const protectedFile of [
+    'packages/docs-tooling/src/shared-docs/adapters/updates/batch-github.ts',
+    'packages/docs-tooling/src/shared-docs/adapters/fake/milvus-docs-reader.ts',
+  ]) {
+    f.compares[`${repo}:/compare/${master}...${nextMaster}?per_page=100`].files = [
+      { filename: protectedFile, status: 'modified' },
+    ]
+    await assert.rejects(inspectBatchWriterScope({...f,...args,writerMaster:nextMaster}),/BATCH_WRITER_PINS_CHANGED/)
+  }
   f.compares[`${repo}:/compare/${master}...${nextMaster}?per_page=100`].files = [
     { filename: 'deploy/en/nginx.conf', status: 'modified' },
   ]

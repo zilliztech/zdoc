@@ -255,12 +255,47 @@ it.each(['source', 'page', 'missing-page', 'orphan', 'reserved', 'duplicate-targ
   await expect(reader.profilesV2(master, f.producer)).rejects.toThrow()
   expect(read).toHaveBeenCalledTimes(calls)
 })
-it.each(['README.md', 'unrelated/lock.yaml', 'tool.ts', 'shared-docs/guides/pages/page-0/variant-next.md', 'shared-docs/guides/pages/page-0/page.yaml', 'shared-docs/guides/source.yaml', 'new/file'])('v2 binds every raw identity at %s', async path => {
+it.each([
+  'unrelated/lock.yaml',
+  'tool.ts',
+  'shared-docs/common.yaml',
+  'shared-docs/guides/pages/page-0/variant-next.md',
+  'shared-docs/guides/pages/page-0/evil.test.md',
+  'shared-docs/guides/pages/page-0/page.yaml',
+  'shared-docs/guides/source.yaml',
+  'new/file',
+  'scripts/validate-workflow-policy.js',
+  'scripts/translation/run.js',
+  'packages/docs-tooling/src/reference/rest/gen.js',
+  'packages/docs-tooling/src/translation/run.ts',
+  'packages/docs-tooling/src/shared-docs/adapters/fake/milvus-docs-reader.ts',
+])('v2 binds every raw identity at %s', async path => {
   const f = await batchFixture(2)
   const existing = await readFile(join(f.root, path), 'utf8').catch(() => '')
   await f.put(path, path.endsWith('.yaml') && !path.includes('unrelated') ? existing + '# changed raw bytes\n' : 'Changed protected bytes\n')
   const master = f.commit(), result = await new FetchGitReader(f.root).profilesV2(master, f.producer)
   expect(result.masterProfile).not.toBe(result.producerProfile)
+})
+it.each([
+  'README.md',
+  'shared-docs/node/cloud-source.yaml',
+  'packages/docs-tooling/src/reference/cli/cliGen.js',
+  'packages/docs-tooling/src/shared-docs/core/cloud-source.ts',
+  'packages/docs-tooling/src/shared-docs/core/cloud-adjudication.ts',
+  'packages/docs-tooling/src/shared-docs/adapters/cloud-source-diff.ts',
+  'packages/docs-tooling/src/shared-docs/adapters/updates/batch-collection.ts',
+  'scripts/docs-workflow/shared-guides-update/prepare.py',
+  'scripts/docs-workflow/shared-docs-cloud-pages-propose.js',
+  'scripts/docs-workflow/test-matrix.json',
+  'deploy/contracts/path-filters.json',
+  '.github/workflows/shared-guides-update.yml',
+  '.github/workflows/shared-docs-cloud-pages-refresh.yml',
+  'packages/docs-tooling/src/shared-docs/testing/manual/cloud-source.test.ts',
+])('v2 ignores proven non-Guides-Fetch path %s', async path => {
+  const f = await batchFixture(2)
+  await f.put(path, 'non-guides change\n')
+  const master = f.commit(), result = await new FetchGitReader(f.root).profilesV2(master, f.producer)
+  expect(result.masterProfile).toBe(result.producerProfile)
 })
 it.each(['quoted', 'reordered'])('v2 retains %s valid noncanonical lock spelling identically and differently', async spelling => {
   const f = await batchFixture(2), path = 'shared-docs/guides/pages/page-0/lock.yaml'

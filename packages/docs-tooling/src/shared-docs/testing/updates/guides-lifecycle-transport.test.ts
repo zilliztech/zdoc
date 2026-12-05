@@ -124,7 +124,16 @@ it('rechecks both repositories over the stock transport and holds an unknown or 
   responses.set(sourceCompare, {status: 'ahead', ahead_by: 2, behind_by: 0, base_commit: {sha: pins.source}, merge_base_commit: {sha: pins.source}})
   responses.set(zdoc + '/git/ref/heads/master', ref('master', nextMaster))
   responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
-    files: [{filename: 'deploy/en/nginx.conf', status: 'modified'}, {filename: 'package.json', status: 'modified'}, {filename: 'packages/docs-tooling/src/reference/rest/meta/titles.json', status: 'modified'}]})
+    files: [
+      {filename: 'deploy/en/nginx.conf', status: 'modified'},
+      {filename: 'package.json', status: 'modified'},
+      {filename: 'packages/docs-tooling/src/reference/rest/meta/titles.json', status: 'modified'},
+      {filename: 'packages/docs-tooling/src/shared-docs/README.md', status: 'modified'},
+      {filename: 'packages/docs-tooling/src/shared-docs/core/cloud-source.ts', status: 'modified'},
+      {filename: 'packages/docs-tooling/src/shared-docs/core/cloud-adjudication.ts', status: 'modified'},
+      {filename: 'packages/docs-tooling/src/shared-docs/adapters/cloud-source-diff.ts', status: 'modified'},
+      {filename: 'packages/docs-tooling/src/shared-docs/testing/manual/cloud-source.test.ts', status: 'modified'},
+    ]})
   responses.set(zdoc + '/git/ref/heads/dev', ref('dev', nextDev))
   responses.set(devCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.dev}, merge_base_commit: {sha: pins.dev},
     files: [{filename: 'content/zh-CN/guides/tutorials/home.md', status: 'modified'}, {filename: 'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/home.md', status: 'modified'}]})
@@ -137,15 +146,18 @@ it('rechecks both repositories over the stock transport and holds an unknown or 
   await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
   responses.set(sourceCompare, {status: 'ahead', ahead_by: 2, behind_by: 0, base_commit: {sha: pins.source}, merge_base_commit: {sha: pins.source}})
 
-  // Protected master path or truncated diff fails closed (including pnpm-lock.yaml).
-  responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
-    files: [{filename: 'pnpm-lock.yaml', status: 'modified'}]})
-  await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
-  await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
-  responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
-    files: [{filename: 'shared-docs/guides/pages/database/page.yaml', status: 'modified'}]})
-  await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
-  await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
+  // Protected master path or truncated diff fails closed (including pnpm-lock.yaml and Guides runtime under shared-docs/).
+  for (const protectedFile of [
+    'pnpm-lock.yaml',
+    'shared-docs/guides/pages/database/page.yaml',
+    'packages/docs-tooling/src/shared-docs/adapters/updates/batch-github.ts',
+    'packages/docs-tooling/src/shared-docs/adapters/fake/milvus-docs-reader.ts',
+  ]) {
+    responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
+      files: [{filename: protectedFile, status: 'modified'}]})
+    await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+    await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
+  }
   responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
     files: Array.from({length: 300}, (_, index) => ({filename: `deploy/file-${index}.conf`, status: 'modified'}))})
   await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
