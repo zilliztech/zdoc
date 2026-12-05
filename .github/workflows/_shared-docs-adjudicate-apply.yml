@@ -1,0 +1,195 @@
+name: shared docs adjudicate proposals apply
+
+# Internal writer for CA-WP7. Not a trigger of its own: `shared-docs-proposals-adjudicate.yml`
+# gates a human's PR comment and calls this workflow with the lane and its exact lock, because
+# the `issue_comment` event does not expose the pull request's head branch at workflow-parse time.
+#
+# Separated from the gate for one reason only: `concurrency` is evaluated before any step runs,
+# and the group must be the scheduled lane's own per-group lock
+# (`shared-docs-manual-lane-<group>` / `shared-docs-cloud-pages-lane-<group>`) so an adjudication
+# never races a staging run on the same files (design rev 6). A reusable workflow can take that
+# group from its inputs; a single workflow cannot compute it.
+
+on:
+  workflow_call:
+    inputs:
+      mode:
+        description: 'Lane mode: shared-page or cloud-pages'
+        required: true
+        type: string
+      group:
+        description: 'shared-docs group'
+        required: true
+        type: string
+      concurrency_group:
+        description: 'The scheduled lane lock this command must join'
+        required: true
+        type: string
+      branch:
+        description: 'The candidate branch the command applies to'
+        required: true
+        type: string
+      head_sha:
+        description: 'The pull request head commit the comment was written against'
+        required: true
+        type: string
+      base_sha:
+        description: 'The pull request base commit used as the restore source'
+        required: true
+        type: string
+      pr_number:
+        description: 'Pull request number'
+        required: true
+        type: string
+      comment_id:
+        description: 'The adjudication comment id'
+        required: true
+        type: string
+    secrets:
+      write_pat:
+        description: 'PAT used to commit, push the candidate branch, and post the confirmation'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ inputs.concurrency_group }}
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      # Full history: the revert restores a file from the pull request's merge base, and a
+      # shallow checkout cannot name that commit. The checkout is anonymous; the PAT is not
+      # present in this step.
+      - name: Check out the pull request head
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Install tooling
+        run: pnpm install --frozen-lockfile
+
+      # The build proof reads the pinned upstream tree at the group's `lock.yaml` pins, so the
+      # docs upstream must be cloned before applying anything. Anonymous, like every analysis
+      # step in the lane (decision D9).
+      - name: Read the group source configuration
+        id: source
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs')
+          const path = require('node:path')
+          const { loadTypeScript } = require('./scripts/lib/load-typescript')
+          const { parseSourceConfig } = loadTypeScript(path.resolve('packages/docs-tooling/src/shared-docs/core/config.ts'))
+          const group = process.env.GROUP
+          const parsed = parseSourceConfig(fs.readFileSync(`shared-docs/${group}/source.yaml`, 'utf8'), { file: `shared-docs/${group}/source.yaml` })
+          if ('errors' in parsed) throw new Error(parsed.errors.map(error => `${error.code}: ${error.message}`).join('; '))
+          const { repository, track } = parsed.config
+          if (!/^https:\/\/github\.com\/[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+(?:\.git)?$/.test(repository)) {
+            throw new Error(`source.yaml for ${group} must name a credential-free GitHub HTTPS repository`)
+          }
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `repository=${repository}\ntrack=${track}\n`)
+          NODE
+        env:
+          GROUP: ${{ inputs.group }}
+
+      - name: Clone the docs upstream
+        run: |
+          set -euo pipefail
+          git clone --quiet --single-branch --branch "$TRACK" --no-tags "$REPOSITORY" "$RUNNER_TEMP/upstream/$GROUP"
+          test "$(git -C "$RUNNER_TEMP/upstream/$GROUP" rev-parse --is-shallow-repository)" = false
+        env:
+          REPOSITORY: ${{ steps.source.outputs.repository }}
+          TRACK: ${{ steps.source.outputs.track }}
+          GROUP: ${{ inputs.group }}
+
+      # The only write step (decision D5/D9): it holds the PAT, applies the decisions, proves the
+      # resulting tree with the real `shared-docs build`, commits, pushes the candidate branch,
+      # and posts the confirmation. No model credential exists here.
+      - name: Apply the adjudication command
+        id: apply
+        env:
+          GROUP: ${{ inputs.group }}
+          MODE: ${{ inputs.mode }}
+          BRANCH: ${{ inputs.branch }}
+          HEAD_SHA: ${{ inputs.head_sha }}
+          BASE_SHA: ${{ inputs.base_sha }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          COMMENT_ID: ${{ inputs.comment_id }}
+          SHARED_DOCS_UPDATE_PAT: ${{ secrets.write_pat }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SHARED_DOCS_UPDATE_PAT" ]; then
+            echo '::error::no shared-docs write PAT is configured; the adjudication cannot be delivered'
+            exit 1
+          fi
+          out="$RUNNER_TEMP/adjudicate-out"
+          rm -rf "$out" "$RUNNER_TEMP/adjudicate-sandbox"
+          mkdir -p "$out"
+          gh api "repos/$GITHUB_REPOSITORY/issues/comments/$COMMENT_ID" --jq '.body' > "$RUNNER_TEMP/comment.md"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          authorization=$(printf 'x-access-token:%s' "$SHARED_DOCS_UPDATE_PAT" | base64 | tr -d '\n')
+          status=0
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization" \
+          node scripts/docs-workflow/shared-docs-adjudicate-proposals.js apply \
+            --group "$GROUP" \
+            --mode "$MODE" \
+            --branch "$BRANCH" \
+            --head-sha "$HEAD_SHA" \
+            --base-sha "$BASE_SHA" \
+            --comment-id "$COMMENT_ID" \
+            --comment-file "$RUNNER_TEMP/comment.md" \
+            --workdir . \
+            --upstream "$RUNNER_TEMP/upstream/$GROUP" \
+            --dev . \
+            --sandbox "$RUNNER_TEMP/adjudicate-sandbox" \
+            --out "$out" \
+            --remote "https://github.com/$GITHUB_REPOSITORY.git" \
+            --decided-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --commit --push 2>&1 | tee "$RUNNER_TEMP/adjudicate.log" || status=$?
+          if [ -f "$out/confirmation.md" ]; then
+            GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$out/confirmation.md"
+            {
+              echo '## Proposal adjudication'
+              echo ''
+              cat "$out/confirmation.md"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$status" != 0 ]; then
+            echo "::error::the adjudication command failed (exit $status); see the lane log and artifact"
+            exit "$status"
+          fi
+          printf 'result=%s\n' "$(jq -r '.status // "unknown"' "$out/adjudication-result.json")" >> "$GITHUB_OUTPUT"
+          printf 'committed=%s\n' "$(jq -r '.committed // false' "$out/adjudication-result.json")" >> "$GITHUB_OUTPUT"
+
+      - name: Retain the adjudication evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: shared-docs-adjudication-${{ inputs.group }}-${{ inputs.comment_id }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/adjudicate-out
+            ${{ runner.temp }}/adjudicate.log
+            ${{ runner.temp }}/comment.md
+          if-no-files-found: warn
+          retention-days: 30
