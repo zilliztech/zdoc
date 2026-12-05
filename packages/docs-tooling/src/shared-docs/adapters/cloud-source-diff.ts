@@ -771,7 +771,9 @@ export function attributeCloudSourceHunks(input: {
       text: hunk.text,
       matched_by: matchesByHunk.get(hunk) ?? [],
     }))
-    attribution.paths = [...new Set(attribution.hunks.map(hunk => hunk.path))]
+    // Paths are the files that *matched*, not the hunks that fitted the budget: evidence
+    // grounding and the report need the real change even when the material was cut.
+    attribution.paths = [...new Set(selected.map(hunk => hunk.path))]
     attribution.diff_text = rendered.text
     attribution.truncated = rendered.truncated
     attribution.dropped_hunks = rendered.dropped
