@@ -1,0 +1,666 @@
+#!/usr/bin/env node
+'use strict'
+
+// Read-only coverage audit for the cloud-parameter lexicon (design 12 / CA-WP9, step 9a).
+//
+// The layer-2 lane only knows a page is cloud-only when `manual.yaml` lists it in
+// `cloud_pages`, and it only knows which source a page describes when `cloud-source.yaml`
+// binds it. Both are human decisions (D4), so the lane can be structurally blind without
+// anyone noticing: `Client/session.md` is published, describes the cloud-only
+// `MilvusClient.session(clusterId)` method, and is not a cloud page at all.
+//
+// This script is the inventory that makes that visible, and nothing more. It runs the shared
+// lexicon over every manual page's local prose (including pages that are not cloud pages),
+// checks every declared semantic anchor against the pinned SDK tree, and prints four tables:
+//
+//   - 该绑未绑 (should-bind-not-bound): a registered cloud page no watcher binds, or a page
+//     whose prose uses a semantic class its binding does not declare;
+//   - 死锚点 (dead anchors): a declared anchor that is not in the pinned tree, or that appears
+//     in no page of its own binding group;
+//   - 无锚页 (anchorless pages): a registered cloud page whose binding declares no `symbols`;
+//   - 云页候选 (cloud-page candidates): a manual page that is *not* a cloud page but whose
+//     prose uses cloud semantics.
+//
+// It also writes `cloud-param-lexicon-proposals.json`: identifiers found in the pinned source
+// that the lexicon does not classify but that score as cloud-tending. That file is a proposal
+// queue for a human; nothing here writes YAML, `manual.yaml`, or content (the run re-hashes
+// what it read and fails if anything changed under it).
+//
+// Usage:
+//   node scripts/docs-workflow/shared-docs-cloud-param-audit.js \
+//     --group node --source-repo <sdk-checkout> [--shared-docs shared-docs] [--out <dir>] [--json]
+//
+// `--source-repo` is required and has no fallback. The whole point is a pinned SDK tree: with
+// no checkout there is no anchor evidence, and a "no findings" report from a missing checkout
+// would be a false all-clear.
+
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const crypto = require('node:crypto')
+const { execFileSync } = require('node:child_process')
+const { parseGroupManual } = require('./shared-docs-manual-decide')
+
+const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')
+const { loadTypeScript } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'load-typescript'))
+const {
+    parseCloudSourceConfig,
+    parseCloudSourceLock,
+    planCloudSourceAnchorProbes,
+    resolveCloudSourceWatches,
+    validateCloudSourceAnchorKeys,
+    validateCloudSourceLockShape,
+} = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-source.ts'))
+const {
+    loadCloudParamLexicon, scanCloudParamText, classifyIdentifier, normalizeIdentifier, scoreCloudTendency, semanticAnchorKey,
+} = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-param-lexicon.ts'))
+const { probeCloudSourceAnchor, summarizeCloudSourceOpenApi } =
+    loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'adapters', 'cloud-source-diff.ts'))
+const { globMatches } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'path-glob.ts'))
+
+const LEXICON_FILE = 'packages/docs-tooling/src/shared-docs/core/cloud-param-lexicon.yaml'
+// A whole-tree T1 scan is bounded: the audit must finish on a laptop, and a truncated scan is
+// reported (`scan.truncated`) rather than silently narrowing what "no proposals" means.
+const MAX_SCAN_FILES = 400
+const MAX_SCAN_FILE_BYTES = 512 * 1024
+const MAX_SCAN_TOTAL_BYTES = 8 * 1024 * 1024
+const MAX_LOCATIONS_PER_IDENTIFIER = 3
+/** Lines either side that count as "same hunk" for T1 co-occurrence. */
+const COOCCURRENCE_WINDOW = 3
+const MAX_PROPOSALS = 200
+
+const CLI_FLAGS = new Set(['group', 'source-repo', 'shared-docs', 'out', 'json', 'help'])
+
+function usage() {
+    return 'Usage: node scripts/docs-workflow/shared-docs-cloud-param-audit.js --group <name> --source-repo <sdk-checkout> [--shared-docs <dir>] [--out <dir>] [--json]\n' +
+        '  --group        shared-docs group to audit (shared-docs/<group>/manual.yaml).\n' +
+        '  --source-repo  the SDK checkout that contains the commits cloud-source.lock.yaml pins.\n' +
+        '                 Required: without a pinned tree the anchor evidence is unknowable.\n' +
+        '  --shared-docs  shared-docs root; defaults to <repository>/shared-docs.\n' +
+        '  --out          artifact directory; defaults to a fresh directory under the OS temp root.\n' +
+        '  --json         print the machine-readable report on stdout instead of the tables.\n' +
+        '\n' +
+        'The audit is read-only: it writes only into --out and never edits cloud-source.yaml,\n' +
+        'cloud-source.lock.yaml, manual.yaml, content/ or the lexicon.\n'
+}
+
+function fail(message) {
+    const error = new Error(message)
+    error.userFacing = true
+    throw error
+}
+
+/** A minimal `--flag value` / `--flag` parser: the lane scripts share this shape. */
+function parseArguments(argv) {
+    const options = {}
+    for (let index = 0; index < argv.length; index++) {
+        const argument = argv[index]
+        if (!argument.startsWith('--')) fail(`${usage()}\nUnexpected argument: ${argument}`)
+        const name = argument.slice(2)
+        if (!CLI_FLAGS.has(name)) fail(`${usage()}\nUnknown option: --${name}`)
+        if (name === 'json' || name === 'help') {
+            options[name] = true
+            continue
+        }
+        const value = argv[index + 1]
+        if (value === undefined || value.startsWith('--')) fail(`${usage()}\n--${name} needs a value`)
+        options[name] = value
+        index++
+    }
+    return options
+}
+
+const readText = (file, { optional = false } = {}) => {
+    try {
+        return fs.readFileSync(file, 'utf8')
+    } catch (error) {
+        if (optional && error.code === 'ENOENT') return undefined
+        throw error
+    }
+}
+
+const errorsToMessage = errors => errors.map(error => `${error.code}: ${error.message}`).join('\n')
+
+const sha256 = text => crypto.createHash('sha256').update(text).digest('hex')
+
+function git(repository, args) {
+    return execFileSync('git', ['-C', repository, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 120_000 })
+}
+
+/** The files a scope selects at the pin, as repository-relative paths. */
+function filesAtPin(repository, pin, scopes) {
+    const listing = git(repository, ['ls-tree', '-r', '--name-only', '-z', pin, '--'])
+    return listing.split('\0').filter(Boolean).filter(file => scopes.some(scope => globMatches(scope, file)))
+}
+
+function fileAtPin(repository, pin, file) {
+    return execFileSync('git', ['-C', repository, 'show', `${pin}:${file}`], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
+}
+
+const IDENTIFIER = /[A-Za-z_][A-Za-z0-9_]*/g
+const COMMENT_LINE = /^\s*(?:\/\/|\*|\/\*|#|--)/
+
+/**
+ * One page's local prose. A cloud page has a content file; an upstream page's body lives in
+ * another repository, so its `manual.yaml` description is the only local prose it has — and
+ * for `Client/session.md` that description is exactly where `clusterid` is written. The
+ * source of each corpus is reported so a finding is reproducible.
+ */
+function pageProse({ groupDir, logical, entry, cloudFile }) {
+    const parts = []
+    const sources = []
+    if (entry && typeof entry.description === 'string' && entry.description.trim()) {
+        parts.push(entry.description)
+        sources.push('manual-description')
+    }
+    if (entry && typeof entry.title === 'string' && entry.title.trim()) {
+        parts.push(entry.title)
+        sources.push('manual-title')
+    }
+    if (cloudFile) {
+        const text = readText(path.join(groupDir, 'content', cloudFile), { optional: true })
+        if (text !== undefined && text.trim()) {
+            parts.push(text)
+            sources.push('content')
+        }
+    }
+    return { text: parts.join('\n'), sources, logical }
+}
+
+function renderTable(title, columns, rows) {
+    const lines = [`## ${title}`, '']
+    if (rows.length === 0) {
+        lines.push('(none)', '')
+        return lines
+    }
+    lines.push(`| ${columns.join(' | ')} |`, `| ${columns.map(() => '---').join(' | ')} |`)
+    for (const row of rows) lines.push(`| ${row.map(cell => String(cell).replace(/\|/g, '\\|')).join(' | ')} |`)
+    lines.push('')
+    return lines
+}
+
+async function runAudit(options) {
+    const sharedDocs = path.resolve(options['shared-docs'] ?? path.join(REPOSITORY_ROOT, 'shared-docs'))
+    const group = options.group
+    if (!group) fail(`${usage()}\n--group is required`)
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(group)) fail(`${usage()}\n--group must be a lowercase slug: ${group}`)
+    // No fallback on purpose: `--repo`/cwd would silently audit the docs checkout, where the
+    // SDK commits do not exist, and every anchor would read as dead.
+    if (!options['source-repo']) fail(`${usage()}\n--source-repo is required; the audit needs the pinned SDK checkout`)
+    const sourceRepo = path.resolve(options['source-repo'])
+    const groupDir = path.join(sharedDocs, group)
+    for (const required of ['manual.yaml', 'cloud-source.yaml', 'cloud-source.lock.yaml']) {
+        if (!fs.existsSync(path.join(groupDir, required))) {
+            fail(`${path.join(sharedDocs, group, required)} does not exist; ${group} is not a layer-2 cloud-pages group`)
+        }
+    }
+    try {
+        git(sourceRepo, ['rev-parse', '--git-dir'])
+    } catch {
+        fail(`CLOUD_SOURCE_CHECKOUT_MISSING: --source-repo is not a Git checkout: ${sourceRepo}`)
+    }
+
+    const groupName = path.basename(groupDir)
+    const configText = readText(path.join(groupDir, 'cloud-source.yaml'))
+    const lockText = readText(path.join(groupDir, 'cloud-source.lock.yaml'))
+    const manualText = readText(path.join(groupDir, 'manual.yaml'))
+    const lexiconText = readText(path.join(REPOSITORY_ROOT, LEXICON_FILE))
+
+    const parsedConfig = parseCloudSourceConfig(configText, { file: `${groupName}/cloud-source.yaml` })
+    if ('errors' in parsedConfig) fail(errorsToMessage(parsedConfig.errors))
+    const config = parsedConfig.config
+    const parsedLock = parseCloudSourceLock(lockText, { file: `${groupName}/cloud-source.lock.yaml` })
+    if ('errors' in parsedLock) fail(errorsToMessage(parsedLock.errors))
+    const lock = parsedLock.lock
+    const shapeErrors = validateCloudSourceLockShape(config, lock, { file: `${groupName}/cloud-source.lock.yaml` })
+    if (shapeErrors.length) fail(errorsToMessage(shapeErrors))
+    const parsedLexicon = loadCloudParamLexicon(lexiconText, { file: LEXICON_FILE })
+    if ('errors' in parsedLexicon) fail(errorsToMessage(parsedLexicon.errors))
+    const lexicon = parsedLexicon.lexicon
+    const anchorKeyErrors = validateCloudSourceAnchorKeys(config, new Set(lexicon.classByKey.keys()), { file: `${groupName}/cloud-source.yaml` })
+    if (anchorKeyErrors.length) fail(errorsToMessage(anchorKeyErrors))
+    const manual = parseGroupManual(manualText, groupDir, [groupName])
+
+    const watches = resolveCloudSourceWatches(config)
+    const cloudPages = manual.cloud_pages ?? {}
+    const manualPages = [...new Set([
+        ...Object.keys(manual.metadata ?? {}).filter(key => key.endsWith('.md')),
+        ...Object.keys(cloudPages),
+    ])].sort()
+
+    // Which watchers bind which page, and with which anchors.
+    const bindingsByPage = new Map()
+    for (const watch of watches) {
+        for (const page of watch.watcher.cloud_pages) {
+            const entry = bindingsByPage.get(page) ?? { watcher: watch.watcher.name, symbols: new Set(), paths: [...watch.paths] }
+            for (const anchor of watch.symbols) entry.symbols.add(anchor)
+            bindingsByPage.set(page, entry)
+        }
+    }
+
+    // -----------------------------------------------------------------------------------
+    // Page inventory: run the lexicon over every manual page, cloud page or not.
+    // -----------------------------------------------------------------------------------
+    const pageFindings = []
+    for (const logical of manualPages) {
+        const entry = manual.metadata?.[logical]
+        const cloudFile = cloudPages[logical]?.file === undefined ? undefined : cloudPages[logical].file
+        const prose = pageProse({ groupDir, logical, entry, cloudFile })
+        const scan = scanCloudParamText(lexicon, prose.text)
+        const classes = [...new Set(scan.hits.map(hit => hit.classKey))]
+        pageFindings.push({
+            page: logical,
+            registered_cloud_page: cloudPages[logical] !== undefined,
+            prose_sources: prose.sources,
+            classes,
+            hits: scan.hits.slice(0, 20).map(hit => ({ line: hit.line, class: hit.classKey, identifier: hit.identifier, context: hit.context })),
+            suppressed: scan.suppressed.map(hit => ({ line: hit.line, class: hit.classKey, pattern: hit.pattern })),
+            bound: bindingsByPage.get(logical) ?? null,
+        })
+    }
+
+    // -----------------------------------------------------------------------------------
+    // Anchor gate: every declared anchor must exist at the pin (the lane's own gate).
+    // -----------------------------------------------------------------------------------
+    const anchorPlans = planCloudSourceAnchorProbes(config)
+    const anchors = []
+    for (const plan of anchorPlans) {
+        const key = semanticAnchorKey(plan.anchor)
+        const declaring = [...new Set(plan.watchers.map(entry => entry.watcher))]
+        for (const watcherName of declaring) {
+            const watch = watches.find(candidate => candidate.watcher.name === watcherName)
+            const pin = lock.watchers[watcherName].commit
+            const probe = await probeCloudSourceAnchor({
+                repository: sourceRepo, pin, scopes: watch.scopes, lexicon, anchor: plan.anchor,
+            })
+            anchors.push({
+                anchor: plan.anchor,
+                class: key,
+                watcher: watcherName,
+                pages: plan.watchers.filter(entry => entry.watcher === watcherName).map(entry => entry.page),
+                via: probe.via,
+                evidence: probe.evidence,
+            })
+        }
+    }
+
+    // -----------------------------------------------------------------------------------
+    // T1 discovery over the pinned scope: proposals only, never a configuration edit.
+    // -----------------------------------------------------------------------------------
+    // The OpenAPI names are only a T1 bonus signal; a missing fragment must not abort an
+    // audit whose real job is the coverage inventory.
+    let openApiNames = []
+    try {
+        const summary = await summarizeCloudSourceOpenApi(path.resolve(REPOSITORY_ROOT), config.rest_openapi_refs ?? [])
+        const names = new Set()
+        for (const fragment of summary) {
+            for (const schema of fragment.schemas) names.add(schema)
+            for (const operation of fragment.operations) {
+                if (operation.operationId) names.add(operation.operationId)
+                for (const parameter of operation.parameters) names.add(parameter)
+            }
+        }
+        openApiNames = [...names]
+    } catch {
+        openApiNames = []
+    }
+    const scan = scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
+
+    // -----------------------------------------------------------------------------------
+    // The four tables.
+    // -----------------------------------------------------------------------------------
+    const shouldBindNotBound = []
+    for (const finding of pageFindings) {
+        if (!finding.registered_cloud_page) continue
+        if (finding.bound === null) {
+            shouldBindNotBound.push({
+                page: finding.page,
+                reason: 'registered in cloud_pages but no watcher binds it',
+                missing: finding.classes,
+                evidence: finding.hits.slice(0, 3).map(hit => `${hit.class}:${hit.identifier}`),
+            })
+            continue
+        }
+        const declaredClasses = new Set([...finding.bound.symbols].map(anchor => semanticAnchorKey(anchor)))
+        const missing = finding.classes.filter(className => !declaredClasses.has(className))
+        if (missing.length > 0) {
+            shouldBindNotBound.push({
+                page: finding.page,
+                reason: `prose uses ${missing.map(className => `semantic:${className}`).join(', ')} but the binding does not declare it`,
+                missing,
+                evidence: finding.hits.filter(hit => missing.includes(hit.class)).slice(0, 3)
+                    .map(hit => `${hit.class}:${hit.identifier}`),
+            })
+        }
+    }
+
+    // "Dead" is exactly what the lane's anchor gate rejects: no identifier of the class exists
+    // at the pin, so T0 would silently never match again. Whether the page's own prose repeats
+    // the class is a different question (a page can document a source concept without naming
+    // the lexicon class), so it is reported per page instead of being called a dead anchor.
+    const deadAnchors = anchors
+        .filter(anchor => anchor.via === 'missing')
+        .map(anchor => ({ anchor: anchor.anchor, watcher: anchor.watcher, pages: anchor.pages, reason: 'not found at the pin' }))
+
+    const anchorlessPages = pageFindings
+        .filter(finding => finding.registered_cloud_page && finding.bound !== null && finding.bound.symbols.size === 0)
+        .map(finding => ({ page: finding.page, watcher: finding.bound.watcher, reason: 'binding declares no symbols' }))
+
+    const candidates = pageFindings
+        .filter(finding => !finding.registered_cloud_page && finding.classes.length > 0)
+        .map(finding => ({
+            page: finding.page,
+            classes: finding.classes,
+            evidence: finding.hits.slice(0, 5).map(hit => `${hit.class}:${hit.identifier} (line ${hit.line}) ${hit.context}`),
+            suggestion: 'human decision under D4: register it in manual.yaml cloud_pages and add a page-centric binding before the lane can draft it',
+        }))
+        .sort((left, right) => (left.page < right.page ? -1 : left.page > right.page ? 1 : 0))
+
+    const report = {
+        schema_version: 1,
+        kind: 'shared-docs-cloud-param-audit',
+        group: groupName,
+        read_only: true,
+        source_repo: sourceRepo,
+        pins: Object.fromEntries([...new Set(watches.map(watch => watch.watcher.name))]
+            .sort()
+            .map(name => [name, lock.watchers[name].commit])),
+        lexicon: {
+            file: LEXICON_FILE,
+            schema_version: lexicon.schemaVersion,
+            classes: lexicon.classes.map(cloudClass => cloudClass.key),
+            threshold: lexicon.discovery.threshold,
+        },
+        counts: {
+            manual_pages: manualPages.length,
+            registered_cloud_pages: Object.keys(cloudPages).length,
+            bound_pages: bindingsByPage.size,
+            declared_anchors: anchors.length,
+            prose_hits: pageFindings.reduce((total, finding) => total + finding.hits.length, 0),
+            suppressed_hits: pageFindings.reduce((total, finding) => total + finding.suppressed.length, 0),
+        },
+        tables: {
+            should_bind_not_bound: shouldBindNotBound,
+            dead_anchors: deadAnchors,
+            anchorless_pages: anchorlessPages,
+            cloud_page_candidates: candidates,
+        },
+        anchors,
+        scan,
+        pages: pageFindings.map(finding => ({
+            page: finding.page,
+            registered_cloud_page: finding.registered_cloud_page,
+            prose_sources: finding.prose_sources,
+            classes: finding.classes,
+            bound_symbols: finding.bound === null ? [] : [...finding.bound.symbols],
+            suppressed: finding.suppressed,
+        })),
+        proposals_file: 'cloud-param-lexicon-proposals.json',
+    }
+
+    // The one artifact T1 writes. It is a proposal queue for a human: the audit never edits
+    // the lexicon, the configuration or the manual.
+    const proposals = {
+        schema_version: 1,
+        kind: 'shared-docs-cloud-param-lexicon-proposals',
+        group: groupName,
+        generated_by: 'scripts/docs-workflow/shared-docs-cloud-param-audit.js',
+        lexicon_file: LEXICON_FILE,
+        note: 'Advisory only. Nothing edits the lexicon automatically: review an entry, add the class'
+            + ' (or its negative context) to the YAML with its trigger sample, and land it in a reviewed PR.',
+        threshold: lexicon.discovery.threshold,
+        scan: scan.summary,
+        proposals: scan.proposals,
+    }
+
+    // Read-only proof: if any input changed while the audit ran, that is a bug worth failing.
+    const after = {
+        config: sha256(readText(path.join(groupDir, 'cloud-source.yaml'))),
+        lock: sha256(readText(path.join(groupDir, 'cloud-source.lock.yaml'))),
+        manual: sha256(readText(path.join(groupDir, 'manual.yaml'))),
+        lexicon: sha256(readText(path.join(REPOSITORY_ROOT, LEXICON_FILE))),
+    }
+    const before = { config: sha256(configText), lock: sha256(lockText), manual: sha256(manualText), lexicon: sha256(lexiconText) }
+    for (const key of Object.keys(before)) {
+        if (before[key] !== after[key]) fail(`the audit modified ${key} while running; it must be read-only`)
+    }
+
+    return { report, proposals }
+}
+
+/**
+ * Scan the pinned source scope for identifiers the lexicon does not classify but that score
+ * as cloud-tending.
+ *
+ * Bounded on purpose: `MAX_SCAN_FILES`, a per-file and a total byte cap. A bounded scan is
+ * reported as such (`scan.truncated`), so "no proposals" is never mistaken for "nothing in
+ * the tree".
+ */
+function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames }) {
+    const byWatcher = []
+    const seenFiles = new Set()
+    let totalBytes = 0
+    let scannedFiles = 0
+    let skippedFiles = 0
+    const occurrences = new Map()   // identifier → { score, signals, locations[] }
+
+    const uniqueWatches = []
+    for (const watch of watches) {
+        const pin = lock.watchers[watch.watcher.name].commit
+        const key = `${pin}\u0000${watch.scopes.join('\n')}`
+        if (uniqueWatches.some(candidate => candidate.key === key)) continue
+        uniqueWatches.push({ key, watch, pin })
+    }
+
+    for (const { watch, pin } of uniqueWatches) {
+        let files
+        try {
+            files = filesAtPin(sourceRepo, pin, watch.scopes)
+        } catch (error) {
+            byWatcher.push({ watcher: watch.watcher.name, pin, error: String(error.message).split('\n')[0] })
+            continue
+        }
+        byWatcher.push({ watcher: watch.watcher.name, pin, files: files.length })
+        for (const file of files) {
+            if (scannedFiles >= MAX_SCAN_FILES || totalBytes >= MAX_SCAN_TOTAL_BYTES) { skippedFiles++; continue }
+            if (seenFiles.has(`${pin}\u0000${file}`)) continue
+            seenFiles.add(`${pin}\u0000${file}`)
+            let text
+            try {
+                text = fileAtPin(sourceRepo, pin, file)
+            } catch {
+                skippedFiles++
+                continue
+            }
+            const bytes = Buffer.byteLength(text, 'utf8')
+            if (bytes > MAX_SCAN_FILE_BYTES) { skippedFiles++; continue }
+            if (totalBytes + bytes > MAX_SCAN_TOTAL_BYTES) { skippedFiles++; continue }
+            totalBytes += bytes
+            scannedFiles++
+            const lines = text.split(/\r?\n/)
+            // Which class each *line* carries. Co-occurrence is then a bounded window, not the
+            // whole file: "everything in `milvus/bulkwriter/**` next to a volume field" would
+            // make every identifier of the module a proposal, which is a queue nobody reads.
+            const lineClasses = lines.map(() => [])
+            const known = new Set()
+            for (const [index, line] of lines.entries()) {
+                for (const match of line.matchAll(IDENTIFIER)) {
+                    const identifier = match[0]
+                    if (identifier.length < 3) continue
+                    if (known.has(identifier)) continue
+                    known.add(identifier)
+                    const classified = classifyIdentifier(lexicon, identifier, line)
+                    if (classified.suppressed) continue
+                    if (classified.matched && !lineClasses[index].includes(classified.matched.classKey)) {
+                        lineClasses[index].push(classified.matched.classKey)
+                    }
+                }
+            }
+            const windowClasses = index => [...new Set(lineClasses.slice(Math.max(0, index - COOCCURRENCE_WINDOW), index + COOCCURRENCE_WINDOW + 1).flat())]
+            for (const [index, line] of lines.entries()) {
+                // Proposals come from code, not prose: a comment word ("The", "offline") is not
+                // a parameter, and comment vocabulary is already the docstring signal's job.
+                if (COMMENT_LINE.test(line)) continue
+                for (const match of line.matchAll(IDENTIFIER)) {
+                    const identifier = match[0]
+                    if (identifier.length < 3) continue
+                    // A name whose every semantic token is already lexicon vocabulary adds no
+                    // class (`jobId` next to `import_job`): the concept is covered.
+                    const semanticTokens = normalizeIdentifier(lexicon, identifier).semanticTokens
+                    if (semanticTokens.length === 0 || semanticTokens.every(token => lexicon.knownTokens.has(token))) continue
+                    const classified = classifyIdentifier(lexicon, identifier, line)
+                    if (classified.matched || classified.suppressed) continue
+                    const score = scoreCloudTendency(lexicon, {
+                        identifier, context: line, filePath: file, cooccurringCloudKeys: windowClasses(index), openApiNames,
+                    })
+                    if (!score.candidate) continue
+                    const entry = occurrences.get(identifier) ?? {
+                        identifier,
+                        suggested_class: suggestClass(lexicon, identifier),
+                        score: 0,
+                        signals: [],
+                        occurrences: 0,
+                        locations: [],
+                    }
+                    entry.occurrences++
+                    if (score.score > entry.score) {
+                        entry.score = score.score
+                        entry.signals = score.signals.map(signal => ({ signal: signal.signal, delta: signal.delta, detail: signal.detail }))
+                    }
+                    if (entry.locations.length < MAX_LOCATIONS_PER_IDENTIFIER
+                        && !entry.locations.some(location => location.path === file && location.line === index + 1)) {
+                        entry.locations.push({ path: file, line: index + 1, context: line.trim().slice(0, 200) })
+                    }
+                    occurrences.set(identifier, entry)
+                }
+            }
+        }
+    }
+
+    const proposals = [...occurrences.values()]
+        .sort((left, right) => right.score - left.score || right.occurrences - left.occurrences
+            || (left.identifier < right.identifier ? -1 : 1))
+        .slice(0, MAX_PROPOSALS)
+        .map(entry => ({
+            identifier: entry.identifier,
+            suggested_class: entry.suggested_class,
+            score: entry.score,
+            signals: entry.signals,
+            occurrences: entry.occurrences,
+            locations: entry.locations,
+        }))
+    return {
+        proposals,
+        summary: {
+            scanned_files: scannedFiles,
+            skipped_files: skippedFiles,
+            scanned_bytes: totalBytes,
+            limits: { max_files: MAX_SCAN_FILES, max_file_bytes: MAX_SCAN_FILE_BYTES, max_total_bytes: MAX_SCAN_TOTAL_BYTES },
+            truncated: skippedFiles > 0,
+            scopes: byWatcher,
+        },
+    }
+}
+
+/**
+ * What a reviewer should look at first for an unclassified identifier: the longest known
+ * token it spells, or its own first token when it shares none. It is a reading aid, not a
+ * decision — the proposal says "consider a class", never "this is class X".
+ */
+function suggestClass(lexicon, identifier) {
+    const tokens = identifier
+        .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+        .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+        .split(/[^A-Za-z0-9]+/)
+        .filter(Boolean)
+        .map(token => token.toLowerCase())
+    const known = tokens.filter(token => lexicon.knownTokens.has(token) && !lexicon.modifiers.includes(token))
+    if (known.length > 0) return known[0]
+    const first = tokens.find(token => !lexicon.modifiers.includes(token))
+    return first ?? null
+}
+
+function renderReport({ report, proposals }, outDir) {
+    const lines = []
+    lines.push(`# Cloud-parameter audit: ${report.group}`, '')
+    lines.push(`- Source checkout: \`${report.source_repo}\``)
+    for (const [watcher, pin] of Object.entries(report.pins)) lines.push(`- Pin \`${watcher}\`: \`${pin}\``)
+    lines.push(`- Lexicon: \`${report.lexicon.file}\` (${report.lexicon.classes.length} classes, threshold ${report.lexicon.threshold})`)
+    lines.push(`- Manual pages scanned: ${report.counts.manual_pages} (${report.counts.registered_cloud_pages} registered cloud pages, ${report.counts.bound_pages} bound)`)
+    lines.push(`- Prose hits: ${report.counts.prose_hits} (${report.counts.suppressed_hits} suppressed by a negative context)`)
+    lines.push(`- Source scan: ${report.scan.summary.scanned_files} file(s), ${report.scan.summary.skipped_files} skipped, truncated=${report.scan.summary.truncated}`)
+    lines.push('')
+    lines.push(...renderTable('该绑未绑 (registered cloud page, insufficient binding)',
+        ['page', 'reason', 'evidence'], report.tables.should_bind_not_bound.map(row =>
+            [row.page, row.reason, row.evidence.join('; ')])))
+    lines.push(...renderTable('死锚点 (declared anchor with no evidence)',
+        ['anchor', 'watcher', 'pages', 'reason'], report.tables.dead_anchors.map(row =>
+            [row.anchor, row.watcher, row.pages.join(', '), row.reason])))
+    lines.push(...renderTable('无锚页 (registered cloud page, no semantic anchor)',
+        ['page', 'watcher', 'reason'], report.tables.anchorless_pages.map(row => [row.page, row.watcher, row.reason])))
+    lines.push(...renderTable('云页候选 (manual page with cloud semantics, not registered)',
+        ['page', 'classes', 'evidence'], report.tables.cloud_page_candidates.map(row =>
+            [row.page, row.classes.map(className => `semantic:${className}`).join(', '), row.evidence.slice(0, 2).join('; ')])))
+    lines.push('## T1 词表提案 (cloud-param-lexicon-proposals.json)', '')
+    if (proposals.proposals.length === 0) lines.push('(none)', '')
+    else {
+        lines.push(`| identifier | suggested class | score | occurrences | first location |`,
+            '| --- | --- | --- | --- | --- |')
+        for (const proposal of proposals.proposals.slice(0, 25)) {
+            const first = proposal.locations[0]
+            lines.push(`| \`${proposal.identifier}\` | ${proposal.suggested_class ?? '—'} | ${proposal.score} | ${proposal.occurrences} | ${first ? `${first.path}:${first.line}` : '—'} |`)
+        }
+        lines.push('')
+        if (proposals.proposals.length > 25) lines.push(`(${proposals.proposals.length - 25} more in the JSON artifact)`, '')
+    }
+    lines.push('These are proposals only: nothing edits the lexicon, `manual.yaml` or `content/`.', '')
+    lines.push(`Artifacts: \`${path.join(outDir, 'cloud-param-audit.json')}\`, \`${path.join(outDir, proposals.proposals_file ?? 'cloud-param-lexicon-proposals.json')}\``)
+    return `${lines.join('\n')}\n`
+}
+
+function defaultOutDir(group) {
+    const root = path.join(path.resolve(os.tmpdir()), 'zdoc-cloud-param-audit')
+    fs.mkdirSync(root, { recursive: true })
+    return fs.mkdtempSync(path.join(root, `${group}-`))
+}
+
+async function main(argv) {
+    const options = parseArguments(argv)
+    if (options.help) {
+        process.stdout.write(usage())
+        return 0
+    }
+    const { report, proposals } = await runAudit(options)
+    const outDir = path.resolve(options.out ?? defaultOutDir(report.group))
+    fs.mkdirSync(outDir, { recursive: true })
+    const auditFile = path.join(outDir, 'cloud-param-audit.json')
+    const proposalsFile = path.join(outDir, 'cloud-param-lexicon-proposals.json')
+    fs.writeFileSync(auditFile, `${JSON.stringify(report, null, 2)}\n`)
+    fs.writeFileSync(proposalsFile, `${JSON.stringify(proposals, null, 2)}\n`)
+    const rendered = renderReport({ report, proposals }, outDir)
+    fs.writeFileSync(path.join(outDir, 'cloud-param-audit.md'), rendered)
+    if (options.json) process.stdout.write(`${JSON.stringify({ report, proposals }, null, 2)}\n`)
+    else process.stdout.write(rendered)
+    return 0
+}
+
+if (require.main === module) {
+    main(process.argv.slice(2)).then(code => {
+        process.exitCode = code
+    }, error => {
+        // A wiring error is a message a person can act on; anything else keeps its stack.
+        process.stderr.write(error.userFacing ? `${error.message}\n` : `${error.stack ?? error.message}\n`)
+        process.exitCode = 1
+    })
+}
+
+module.exports = {
+    parseArguments,
+    pageProse,
+    renderReport,
+    renderTable,
+    runAudit,
+    scanPinnedSources,
+    suggestClass,
+    usage,
+}

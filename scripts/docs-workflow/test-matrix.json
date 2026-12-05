@@ -1763,6 +1763,8 @@
         "scripts/docs-workflow/shared-docs-cloud-pages-propose.test.js",
         "scripts/docs-workflow/shared-docs-cloud-pages-stage.js",
         "scripts/docs-workflow/shared-docs-cloud-pages-stage.test.js",
+        "scripts/docs-workflow/shared-docs-cloud-param-audit.js",
+        "scripts/docs-workflow/shared-docs-cloud-param-audit.test.js",
         ".github/workflows/shared-docs-cloud-pages-refresh.yml",
         "shared-docs/node/cloud-source.yaml",
         "shared-docs/node/cloud-source.lock.yaml"
@@ -1770,6 +1772,7 @@
       "focusedTests": [
         "pnpm test:shared-docs",
         "node --test scripts/docs-workflow/shared-docs-cloud-pages-propose.test.js",
+        "node --test scripts/docs-workflow/shared-docs-cloud-param-audit.test.js",
         "node --test scripts/lib/agent-writing-unit.test.js",
         "node --test scripts/docs-workflow/shared-docs-cloud-pages-stage.test.js"
       ],
