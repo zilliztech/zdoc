@@ -616,13 +616,27 @@ export function readBatchDiscoveryCapture(capture: BatchDiscoveryCapture): Reado
   if (!found) stop('BATCH_DISCOVERY_CAPTURE_INVALID')
   return found
 }
-async function captureDiscovery(options: BatchDiscoveryOptions, origin: BatchOrigin, seam?: BatchGitHubTestSeam): Promise<BatchDiscoveryCapture> {
+async function captureDiscovery(options: BatchDiscoveryOptions, origin: BatchOrigin, seam?: BatchGitHubTestSeam, pinnedPins?: Pins): Promise<BatchDiscoveryCapture> {
   if (Object.keys(options).sort().join(',') !== 'sourceRepository,tools,zdocRepository') stop('BATCH_OPTIONS_INVALID')
   GitShaSchema.parse(options.tools)
   const budget = batchDiscoveryBudget(), api = createBatchGitHub(budget, seam, 'discovery')
   try {
-    const pins = await api.pins()
-    if (origin.kind === 'observed' && pins.master !== options.tools) stop('OBSERVED_REF_MOVED')
+    let pins: Pins
+    if (pinnedPins) {
+      if (origin.kind !== 'observed') stop('BATCH_OPTIONS_INVALID')
+      GitShaSchema.parse(pinnedPins.master); GitShaSchema.parse(pinnedPins.dev); GitShaSchema.parse(pinnedPins.source)
+      if (pinnedPins.master !== options.tools) stop('OBSERVED_REF_MOVED')
+      const exactPins: Pins = {master: pinnedPins.master, dev: pinnedPins.dev, source: pinnedPins.source}
+      const [{verifyBatchPinsFreshness}, {currentBatchLifetime}] = await Promise.all([
+        import('./batch-github'),
+        import('./evidence'),
+      ])
+      await verifyBatchPinsFreshness(exactPins, undefined, currentBatchLifetime()?.signal)
+      pins = exactPins
+    } else {
+      pins = await api.pins()
+      if (origin.kind === 'observed' && pins.master !== options.tools) stop('OBSERVED_REF_MOVED')
+    }
     const zdoc = await BatchGitStore.open(options.zdocRepository, budget), pages = await registry(zdoc, pins, budget)
     const input: BatchDiscoveryInput = {observation: origin.kind, tools: options.tools, pins, pages, seeds: [], changes: [], dependencies: [], reasons: []}
     const ledger: BatchEdge[] = [], evidence: CapturedDiscovery['evidence'] = []
@@ -636,8 +650,16 @@ async function captureDiscovery(options: BatchDiscoveryOptions, origin: BatchOri
     }
     const introductionOrder = await observeSource(source, input, api, budget, ledger, retain, zdoc)
     await source.verify(); await zdoc.verify()
-    const final = await api.pins()
-    if (Object.keys(pins).some(k => pins[k as keyof Pins] !== final[k as keyof Pins])) stop('OBSERVED_REF_MOVED')
+    if (pinnedPins) {
+      const [{verifyBatchPinsFreshness}, {currentBatchLifetime}] = await Promise.all([
+        import('./batch-github'),
+        import('./evidence'),
+      ])
+      await verifyBatchPinsFreshness(pins, undefined, currentBatchLifetime()?.signal)
+    } else {
+      const final = await api.pins()
+      if (Object.keys(pins).some(k => pins[k as keyof Pins] !== final[k as keyof Pins])) stop('OBSERVED_REF_MOVED')
+    }
     const objects = [...source.evidenceObjects(), ...zdoc.evidenceObjects()].map(object => {
       const ref = batchRef(object.bytes); evidence.push({ref, bytes: object.bytes}); return {oid: object.oid, kind: object.kind, ref}
     }).sort((a, b) => compareUtf8(a.oid, b.oid))
@@ -655,6 +677,18 @@ async function captureDiscovery(options: BatchDiscoveryOptions, origin: BatchOri
 }
 /** Internal observed acquisition, with no caller pins or fixture transport. */
 export function observeBatchDiscovery(options: BatchDiscoveryOptions) {return captureDiscovery(options, {kind: 'observed'})}
+/** Internal observed acquisition pinned to shard-plan commits, gated by scoped forward freshness. */
+export function observeBatchDiscoveryAtPins(options: BatchDiscoveryOptions, pins: Pins) {
+  return captureDiscovery(options, {kind: 'observed'}, undefined, pins)
+}
+/** Enumerate UTF-8 sorted Guides page IDs from the local zdoc master commit (zero network calls). */
+export async function listBatchRegistryPages(zdocRepository: string, pins: Pins): Promise<readonly {pageId: string; current: string; oldNext: string}[]> {
+  const budget = batchDiscoveryBudget()
+  const zdoc = await BatchGitStore.open(zdocRepository, budget)
+  const pages = await registry(zdoc, pins, budget)
+  await zdoc.verify()
+  return pages.map(p => ({pageId: p.pageId, current: p.current, oldNext: p.oldNext}))
+}
 /** Fixture acquisition remains nominally and digest-bound replay evidence. */
 export function replayBatchDiscovery(options: BatchDiscoveryOptions, replay: {fixtureBytes: Uint8Array; replayClockMs: number}, seam: BatchGitHubTestSeam) {
   return captureDiscovery(options, {kind: 'replay', fixtureSha256: batchSha256(replay.fixtureBytes), replayClockMs: replay.replayClockMs}, seam)
