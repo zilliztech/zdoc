@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto'
-import {spawnSync} from 'node:child_process'
+import {execFileSync, spawnSync} from 'node:child_process'
 import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, unlinkSync,
   symlinkSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -9,7 +9,7 @@ import {PassThrough} from 'node:stream'
 import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {batchDecisionSummary, collectorEnvironment, forwardBatchProgressStream, prepareContext, preparePaths, readBatchMeasurements, settleBatchPrepare} from './batch-prepare.mjs'
+import {authenticateBatchShardInventory, batchDecisionSummary, collectorEnvironment, extractShardZipToTar, forwardBatchProgressStream, parseShardPlan, prepareContext, preparePaths, readBatchMeasurements, settleBatchPrepare} from './batch-prepare.mjs'
 
 const master = '1'.repeat(40)
 const producer = '2'.repeat(40)
@@ -276,12 +276,16 @@ test('forwards only bounded sanitized batch-progress lines from collector stderr
   stream.write('[batch-progress] ' + 'a'.repeat(300) + '\n')
   stream.write('[batch-progress] page=1 total=95 ')
   stream.write('id=manage-collections elapsed=42.5s wall=0.7m\r\n')
+  stream.write('[batch-progress] shard=2 of=5 page=4 total=19 id=single-vector-search elapsed=12.3s wall=1.4m\n')
+  stream.write('[batch-progress] shard=5 of=5 done=95 total=95 wall=0.4m\n')
   stream.write('[batch-progress] ' + 'a'.repeat(5000) + '\n')
   stream.end('[batch-progress] phase=closure elapsed=600.0s done=95 total=95')
   await done
   assert.deepEqual(lines, [
     '[batch-progress] phase=discovery elapsed=1.2s done=0 total=95\n',
     '[batch-progress] page=1 total=95 id=manage-collections elapsed=42.5s wall=0.7m\n',
+    '[batch-progress] shard=2 of=5 page=4 total=19 id=single-vector-search elapsed=12.3s wall=1.4m\n',
+    '[batch-progress] shard=5 of=5 done=95 total=95 wall=0.4m\n',
     '[batch-progress] phase=closure elapsed=600.0s done=95 total=95\n',
   ])
 
@@ -290,4 +294,111 @@ test('forwards only bounded sanitized batch-progress lines from collector stderr
   faulty.write('[batch-progress] phase=capture elapsed=0.1s done=0 total=pending\n')
   faulty.emit('error', new Error('stream broken'))
   faulty.end()
+})
+
+test('parses sharded batch plan and forwards shard pins only when configured', () => {
+  assert.equal(parseShardPlan(validEnv), null)
+  const shardEnv = {
+    ...validEnv, GH_TOKEN: 'read-token',
+    BATCH_SHARD_COUNT: '5', BATCH_SESSION: 'a'.repeat(64),
+    BATCH_DEV_SHA: '4'.repeat(40), BATCH_SOURCE_SHA: '5'.repeat(40),
+  }
+  assert.deepEqual(parseShardPlan(shardEnv), {
+    shardCount: 5, session: 'a'.repeat(64), devSha: '4'.repeat(40), sourceSha: '5'.repeat(40),
+  })
+  const child = collectorEnvironment(shardEnv)
+  assert.equal(child.BATCH_SHARD_COUNT, '5')
+  assert.equal(child.BATCH_SESSION, 'a'.repeat(64))
+  assert.equal(child.BATCH_DEV_SHA, '4'.repeat(40))
+  assert.equal(child.BATCH_SOURCE_SHA, '5'.repeat(40))
+  assert.throws(() => parseShardPlan({...validEnv, BATCH_SHARD_COUNT: '5'}), /BATCH_PREPARE_SHARD_PLAN/)
+  assert.throws(() => parseShardPlan({...shardEnv, BATCH_SHARD_COUNT: '0'}), /BATCH_PREPARE_SHARD_PLAN/)
+  assert.throws(() => parseShardPlan({...shardEnv, BATCH_SESSION: 'bad'}), /BATCH_PREPARE_SHARD_PLAN/)
+})
+
+test('authenticates exact shard jobs and artifact upload windows before download', () => {
+  const mkShard = (i, overrides = {}) => ({
+    job: {
+      name: `prepare_batch_shard (${i})`, run_id: run, run_attempt: 1, head_sha: master,
+      status: 'completed', conclusion: 'success',
+      started_at: '2026-12-05T10:00:00Z', completed_at: '2026-12-05T10:20:10Z',
+      steps: [{name: 'Upload batch shard artifact', status: 'completed', conclusion: 'success',
+        started_at: '2026-12-05T10:20:00Z', completed_at: '2026-12-05T10:20:05Z'}],
+      ...overrides.job,
+    },
+    artifact: {
+      id: 9000 + i, name: `shared-guides-batch-shard-${run}-1-${i}`, expired: false,
+      size_in_bytes: 1024 + i, digest: 'sha256:' + String(i).repeat(64),
+      created_at: '2026-12-05T10:20:07Z', // +2s clock skew boundary allowed inside jobEnd
+      workflow_run: {id: run, head_sha: master, head_branch: 'master', repository_id: 660446555, head_repository_id: 660446555},
+      ...overrides.artifact,
+    },
+  })
+  const rows = [0, 1, 2, 3, 4].map(i => mkShard(i))
+  const jobList = {total_count: 5, jobs: rows.map(r => r.job)}
+  const artifactList = {total_count: 5, artifacts: rows.map(r => r.artifact)}
+  const authenticated = authenticateBatchShardInventory(jobList, artifactList, ctx, 5)
+  assert.equal(authenticated.length, 5)
+  assert.equal(authenticated[0].id, 9000)
+
+  // Reject >2s skew past uploadEnd
+  const late = structuredClone(artifactList)
+  late.artifacts[2].created_at = '2026-12-05T10:20:08Z'
+  assert.throws(() => authenticateBatchShardInventory(jobList, late, ctx, 5), /BATCH_PREPARE_SHARD_ARTIFACT/)
+
+  // Reject missing shard
+  const missing = {total_count: 4, jobs: jobList.jobs.slice(0, 4)}
+  assert.throws(() => authenticateBatchShardInventory(missing, artifactList, ctx, 5), /BATCH_PREPARE_SHARD_JOB/)
+
+  // Reject wrong head_sha on artifact workflow_run
+  const wrongHead = structuredClone(artifactList)
+  wrongHead.artifacts[1].workflow_run.head_sha = producer
+  assert.throws(() => authenticateBatchShardInventory(jobList, wrongHead, ctx, 5), /BATCH_PREPARE_SHARD_ARTIFACT/)
+
+  // Reject truncated inventory (>= 100)
+  assert.throws(() => authenticateBatchShardInventory({...jobList, total_count: 100}, artifactList, ctx, 5), /BATCH_PREPARE_SHARD_INVENTORY/)
+
+  // Reject duplicate artifact ID across shards
+  const dupId = structuredClone(artifactList)
+  dupId.artifacts[1].id = dupId.artifacts[0].id
+  assert.throws(() => authenticateBatchShardInventory(jobList, dupId, ctx, 5), /BATCH_PREPARE_SHARD_ARTIFACT/)
+})
+
+test('accepts shard-import non-page progress and enforces shard plan pins in settleBatchPrepare', t => {
+  const {paths, result, frame, retain} = fixture(t)
+  const decision = settleBatchPrepare(held('held', ['BATCH_OPERATION_DEADLINE']), paths, ctx)
+  const lastProgress = {phase: 'shard-import', pageId: null, elapsedMs: 320, totalPages: 2, pages: []}
+  writeFileSync(join(paths.evidence, 'progress.json'), JSON.stringify({
+    kind: 'guides-batch-progress-v1', observation: 'observed', ...lastProgress,
+  }), {mode: 0o600})
+  assert.deepEqual(batchDecisionSummary(decision, paths), {...decision, lastProgress})
+
+  const {reference} = retain(frame)
+  const goodPlan = {shardCount: 5, session: '3'.repeat(64), devSha: '4'.repeat(40), sourceSha: '5'.repeat(40)}
+  assert.throws(() => settleBatchPrepare({...result, handoff: reference}, paths, ctx, {...goodPlan, session: '9'.repeat(64)}), /BATCH_PREPARE_INDEX/)
+  assert.throws(() => settleBatchPrepare({...result, handoff: reference}, paths, ctx, {...goodPlan, devSha: '9'.repeat(40)}), /BATCH_PREPARE_INDEX/)
+  assert.equal(settleBatchPrepare({...result, handoff: reference}, paths, ctx, goodPlan).status, 'prepared')
+})
+
+test('extracts strictly one regular shard.tar from a shard zip and rejects malformed zips', t => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'wp12-zip-test-'))
+  t.after(() => rmSync(root, {recursive: true, force: true}))
+  const okZip = join(root, 'ok.zip'), okTar = join(root, 'ok.tar')
+  execFileSync('/usr/bin/python3', ['-B', '-c',
+    'import sys, zipfile\nwith zipfile.ZipFile(sys.argv[1], "w") as z:\n z.writestr("shard.tar", b"tar-bytes")',
+    okZip])
+  extractShardZipToTar(okZip, okTar)
+  assert.equal(readFileSync(okTar, 'utf8'), 'tar-bytes')
+
+  const extraZip = join(root, 'extra.zip')
+  execFileSync('/usr/bin/python3', ['-B', '-c',
+    'import sys, zipfile\nwith zipfile.ZipFile(sys.argv[1], "w") as z:\n z.writestr("shard.tar", b"a")\n z.writestr("evil.txt", b"b")',
+    extraZip])
+  assert.throws(() => extractShardZipToTar(extraZip, join(root, 'extra.tar')), /BATCH_PREPARE_SHARD_ZIP/)
+
+  const symZip = join(root, 'sym.zip')
+  execFileSync('/usr/bin/python3', ['-B', '-c',
+    'import sys, zipfile\nwith zipfile.ZipFile(sys.argv[1], "w") as z:\n zi = zipfile.ZipInfo("shard.tar")\n zi.external_attr = (0o120777 << 16)\n z.writestr(zi, b"/etc/passwd")',
+    symZip])
+  assert.throws(() => extractShardZipToTar(symZip, join(root, 'sym.tar')), /BATCH_PREPARE_SHARD_ZIP/)
 })

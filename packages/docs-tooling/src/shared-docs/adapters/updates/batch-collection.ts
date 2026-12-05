@@ -1,14 +1,16 @@
 import {randomBytes} from 'node:crypto'
+import {execFileSync} from 'node:child_process'
+import {mkdtempSync, readdirSync, rmSync, writeFileSync} from 'node:fs'
 import {runBatchPagePipeline} from './batch-page-pipeline'
 import {fileURLToPath} from 'node:url'
 import {canonicalBytes} from '../../core/updates/canonical'
 import {immutable} from '../../core/updates/types'
 import {createPageBlobRetainer, writeOwnedBlob, initializeEvidence, type EvidenceStore} from './evidence'
-import {BatchRenderRequestSchema, batchDigest, batchRef, batchSha256, batchSorted, decodeBatchBlob, isIsolatedBatchCandidateOrigin, validateBatchWire,
-  type BatchRenderRequest, type BatchBase, type BatchOrigin, type RetainedPage, type BatchBlobRef} from './batch-collection-contract'
+import {BatchRenderRequestSchema, BatchShardManifestSchema, batchDigest, batchRef, batchSha256, batchSorted, decodeBatchBlob, isIsolatedBatchCandidateOrigin, validateBatchMaterial, validateBatchWire,
+  type BatchRenderRequest, type BatchBase, type BatchOrigin, type RetainedPage, type BatchBlobRef, type BatchShardManifest} from './batch-collection-contract'
 import {captureTrustedToolset, describeTrustedToolset, prepareTrustedLauncher, takeMeasuredBatchContent, batchContentLauncher, type BatchMeasuredChild,
   type TrustedToolsetCapture} from './toolset'
-import {observeBatchDiscovery, replayBatchDiscovery, readBatchDiscoveryCapture, type BatchDiscoveryCapture} from './batch-discovery'
+import {observeBatchDiscovery, observeBatchDiscoveryAtPins, listBatchRegistryPages, replayBatchDiscovery, readBatchDiscoveryCapture, type BatchDiscoveryCapture} from './batch-discovery'
 import {BATCH_DEPENDENCY_PAGE_BYTES, buildBatchDependencyIndex} from './batch-dependency-index'
 import {restoreEdgeMatches} from './batch-restore-proof'
 import {copyEdgeMatches} from './batch-import-proof'
@@ -20,11 +22,12 @@ declare const contentTicketBrand: unique symbol
 export type BatchContentTicket = {readonly [contentTicketBrand]: true}
 interface Operation {
   active: boolean; capture: TrustedToolsetCapture; store: EvidenceStore; base: BatchBase;
-  sourceRepository: string; devRepository: string; discovery: BatchDiscoveryCapture;
+  sourceRepository: string; devRepository: string; discovery: BatchDiscoveryCapture | null;
+  shardAllowedPages?: ReadonlySet<string>;
   replayFixtureBytes?: Uint8Array;
   pages: Map<string, RetainedPage>; issued: Set<string>; outstanding: Set<BatchContentTicket>
 }
-type MaterialPhase = 'discovery-retention' | 'launcher' | 'allocation' | 'worker' | 'page-retention' | 'projection' | 'closure'
+type MaterialPhase = 'discovery-retention' | 'launcher' | 'allocation' | 'worker' | 'page-retention' | 'shard-import' | 'projection' | 'closure'
 type ProgressPhase = MaterialPhase | 'launch-authentication' | 'render-worker' | 'capture' | 'discovery' | 'qualification' | 'candidate'
 interface OperationMeasurement {
   observation: 'observed' | 'replay'
@@ -35,7 +38,7 @@ interface OperationMeasurement {
 }
 const operationMeasurements = new WeakMap<EvidenceStore, OperationMeasurement>()
 const progressWrites = new WeakMap<EvidenceStore, Promise<void>>()
-const PROGRESS_ECHO_PHASES = new Set<ProgressPhase>(['capture', 'discovery', 'launcher', 'closure', 'qualification', 'candidate'])
+const PROGRESS_ECHO_PHASES = new Set<ProgressPhase>(['capture', 'discovery', 'launcher', 'shard-import', 'closure', 'qualification', 'candidate'])
 function emitBatchProgressLine(observation: 'observed' | 'replay', line: string) {
   if (observation !== 'observed') return
   try { process.stderr.write(`[batch-progress] ${line}\n`) } catch { /* best-effort operator telemetry */ }
@@ -83,7 +86,10 @@ const observedPairs = new WeakMap<BatchContentPair, Operation>()
 const pairOnly = new WeakSet<BatchContentTicket>()
 const observedLaunches = new WeakMap<object, Launch>(), replayLaunches = new WeakMap<object, Launch>()
 function issueContent(operation: Operation, pageId: string) {
-  if (!operation.active || operation.issued.has(pageId) || !readBatchDiscoveryCapture(operation.discovery).report.pages.some(p => p.pageId === pageId)) invalid()
+  const allowed = operation.discovery
+    ? readBatchDiscoveryCapture(operation.discovery).report.pages.some(p => p.pageId === pageId)
+    : Boolean(operation.shardAllowedPages?.has(pageId))
+  if (!operation.active || operation.issued.has(pageId) || !allowed) invalid()
   const request = immutable(BatchRenderRequestSchema.parse({kind: 'guides-batch-render-v1', origin: operation.base.origin, session: operation.base.session,
     pageId, pins: operation.base.pins, sourceRepository: operation.sourceRepository, devRepository: operation.devRepository}))
   const ticket = Object.freeze({}) as BatchContentTicket
@@ -154,25 +160,27 @@ async function retainPage(operation: Operation, ticket: BatchContentTicket, chil
   const retained: RetainedPage = immutable({pageId: launch.request.pageId, ...receipt, materialRef, materialDigest: batchDigest('material', checked.header)})
   if (operation.pages.has(retained.pageId)) invalid()
   operation.pages.set(retained.pageId, retained); launch.state = 'settled'; operation.outstanding.delete(ticket)
-  return {retained, checked, authenticationMs: launch.authenticationMs}
+  return {retained, checked, authenticationMs: launch.authenticationMs, blobRefs: [...wire.blobs.map(b => b.ref), materialRef]}
 }
 
 /** Unexported constructors keep replay captures in a separate nominal family. */
-function observedOperation(input: Omit<Operation, 'base' | 'active' | 'pages' | 'issued' | 'outstanding'>, candidateRequested = false): Operation {
+function observedOperation(input: Omit<Operation, 'base' | 'active' | 'pages' | 'issued' | 'outstanding' | 'discovery'> & {discovery: BatchDiscoveryCapture}, candidateRequested = false, fixedSession?: string): Operation {
   const discovery = readBatchDiscoveryCapture(input.discovery)
   if (discovery.origin.kind !== 'observed') invalid()
   // Candidate intent comes from the coordinator entry, not discovery or public input.
-  return operation(input, candidateRequested ? {kind: 'observed', purpose: 'isolated-candidate'} : {kind: 'observed'})
+  return operation(input, candidateRequested ? {kind: 'observed', purpose: 'isolated-candidate'} : {kind: 'observed'}, fixedSession)
 }
-function replayOperation(input: Omit<Operation, 'base' | 'active' | 'pages' | 'issued' | 'outstanding'>): Operation {
+function replayOperation(input: Omit<Operation, 'base' | 'active' | 'pages' | 'issued' | 'outstanding' | 'discovery'> & {discovery: BatchDiscoveryCapture}): Operation {
   const discovery = readBatchDiscoveryCapture(input.discovery)
   if (discovery.origin.kind !== 'replay') invalid()
   return operation(input, discovery.origin)
 }
-function operation(input: Omit<Operation, 'base' | 'active' | 'pages' | 'issued' | 'outstanding'>, origin: BatchOrigin): Operation {
+function operation(input: Omit<Operation, 'base' | 'active' | 'pages' | 'issued' | 'outstanding' | 'discovery'> & {discovery: BatchDiscoveryCapture}, origin: BatchOrigin, fixedSession?: string): Operation {
   const discovery = readBatchDiscoveryCapture(input.discovery), provenance = describeTrustedToolset(input.capture)
+  const session = fixedSession ?? randomBytes(32).toString('hex')
+  if (!/^[a-f0-9]{64}$/.test(session)) invalid()
   return {...input, active: true, pages: new Map(), issued: new Set(), outstanding: new Set(),
-    base: immutable({origin: structuredClone(origin), session: randomBytes(32).toString('hex'),
+    base: immutable({origin: structuredClone(origin), session,
       pins: {...discovery.report.pins, trustedTools: provenance.commit, toolsetSha256: input.capture.toolsetSha256}})}
 }
 
@@ -240,10 +248,8 @@ function existingOutput(bytes: Uint8Array, manual: string, path: string, ref: Ba
   return {manual, path, route, ref, headings, references: collectReferences(text).links}
 }
 /** Shared projection is data only. Production calls it only after actual child settlement and CAS re-read. */
-function compactMaterial(wire: BatchMaterialWire, checked: ReturnType<typeof validateBatchWire>, verifiedOutputs?: BatchCompactPage['existing']): BatchCompactPage {
+function compactMaterial(read: (ref: BatchBlobRef) => Buffer, checked: ReturnType<typeof validateBatchMaterial>, verifiedOutputs?: BatchCompactPage['existing']): BatchCompactPage {
   const {header, config, projection, namespace, trees, inventories, inventoriesByRef, history: historyBody} = checked
-  const bySha = new Map(wire.blobs.map(b => [b.ref.sha256, b]))
-  const read = (ref: BatchBlobRef) => {const b = bySha.get(ref.sha256); if (!b) invalid(); return decodeBatchBlob(ref, b.base64)}
   const body = <T>(ref: BatchBlobRef, schema: import('zod').z.ZodType<T>) => parseBatchCanonical(read(ref), schema)
   const reasons = new Set<string>(), collateralReasons = new Set<string>(), ownershipReasons = new Set<string>(), add = (v: string) => reasons.add(v)
   const configBytes = new Map(config.files.map(file => {
@@ -446,7 +452,9 @@ function compactMaterial(wire: BatchMaterialWire, checked: ReturnType<typeof val
 /** Explicitly non-authoritative projection for pure semantic fixture tests. */
 export function projectBatchMaterialFixture(wire: BatchMaterialWire, request: BatchRenderRequest) {
   if (request.origin.kind !== 'replay') throw Error('BATCH_REPLAY_ORIGIN_REQUIRED')
-  return compactMaterial(wire, validateBatchWire(wire, request))
+  const bySha = new Map(wire.blobs.map(b => [b.ref.sha256, b]))
+  const readWireBlob = (ref: BatchBlobRef) => {const b = bySha.get(ref.sha256); if (!b) invalid(); return decodeBatchBlob(ref, b.base64)}
+  return compactMaterial(readWireBlob, validateBatchWire(wire, request))
 }
 
 export interface BatchObligation {pageId: string; range: {from: string; to: string}; edge: string; seedKey: string | null;
@@ -767,7 +775,218 @@ async function retainStructured(operation: Operation, value: unknown) {
   if (!operation.active || !Buffer.from(observed).equals(Buffer.from(bytes))) invalid()
   return ref
 }
-async function collectOperation(operation: Operation, dependencyExport?: DependencyExport): Promise<BatchMaterialCollection> {
+export interface ShardedBatchImport {
+  readonly session: string
+  readonly devSha: string
+  readonly sourceSha: string
+  readonly shardCount: number
+  readonly shardTars: readonly string[]
+}
+
+const PYTHON_TAR_ENV = {PATH: '/usr/bin:/bin', LC_ALL: 'C', PYTHONNOUSERSITE: '1'}
+const EXTRACT_SHARD_TAR_PY = `
+import os, re, sys, tarfile
+
+tar_path, dest_dir = sys.argv[1], sys.argv[2]
+blob_re = re.compile(r'\\Ablobs/[a-f0-9]{64}\\Z')
+max_manifest = 16 * 1024 * 1024
+max_member = 64 * 1024 * 1024
+max_total = 512 * 1024 * 1024
+max_members = 50000
+seen = set()
+blobs = []
+saw_manifest = False
+total = 0
+count = 0
+
+with tarfile.open(tar_path, 'r:') as tf:
+    for m in tf.getmembers():
+        count += 1
+        if count > max_members:
+            sys.exit(2)
+        name = m.name
+        if name in seen or name.startswith('/') or name.startswith('./') or '..' in name.split('/'):
+            sys.exit(2)
+        seen.add(name)
+        if name in ('blobs', 'blobs/'):
+            if not m.isdir():
+                sys.exit(2)
+            continue
+        if not m.isfile() or m.issym() or m.islnk():
+            sys.exit(2)
+        if name == 'shard-manifest.json':
+            saw_manifest = True
+            if m.size <= 0 or m.size > max_manifest:
+                sys.exit(2)
+        elif blob_re.fullmatch(name):
+            blobs.append(name)
+            if m.size < 0 or m.size > max_member:
+                sys.exit(2)
+        else:
+            sys.exit(2)
+        total += m.size
+        if total > max_total:
+            sys.exit(2)
+        target = os.path.join(dest_dir, name)
+        parent = os.path.dirname(target)
+        if parent != dest_dir:
+            os.makedirs(parent, mode=0o700, exist_ok=True)
+        src = tf.extractfile(m)
+        if src is None:
+            sys.exit(2)
+        fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        written = 0
+        with os.fdopen(fd, 'wb') as dst:
+            while True:
+                chunk = src.read(1024 * 1024)
+                if not chunk:
+                    break
+                written += len(chunk)
+                if written > m.size:
+                    sys.exit(2)
+                dst.write(chunk)
+        if written != m.size:
+            sys.exit(2)
+
+if not saw_manifest:
+    sys.exit(2)
+sys.stdout.write('\\n'.join(sorted(blobs)))
+`.trim()
+
+export function extractValidatedShardTar(tarPath: string, tempParent: string) {
+  const extractDir = mkdtempSync(join(tempParent, 'shard-extract-'))
+  try {
+    let stdout: string
+    try {
+      stdout = execFileSync('/usr/bin/python3', ['-B', '-c', EXTRACT_SHARD_TAR_PY, tarPath, extractDir], {
+        encoding: 'utf8', env: PYTHON_TAR_ENV, timeout: 120_000, maxBuffer: 16 * 1024 * 1024,
+      })
+    } catch {
+      throw Error('BATCH_SHARD_ARCHIVE_INVALID')
+    }
+    const blobPaths = stdout ? stdout.split('\n').filter(Boolean) : []
+    const topEntries = readdirSync(extractDir).sort()
+    const allowedTop = blobPaths.length ? ['blobs', 'shard-manifest.json'] : ['shard-manifest.json']
+    if (topEntries.length !== allowedTop.length || topEntries.some((entry, idx) => entry !== allowedTop[idx])) {
+      throw Error('BATCH_SHARD_ARCHIVE_INVALID')
+    }
+    if (blobPaths.length) {
+      const blobsDir = join(extractDir, 'blobs')
+      const dirStat = lstatSync(blobsDir)
+      if (!dirStat.isDirectory() || dirStat.isSymbolicLink()) throw Error('BATCH_SHARD_ARCHIVE_INVALID')
+      const actualBlobs = readdirSync(blobsDir).map(name => `blobs/${name}`).sort()
+      const expectedBlobs = [...blobPaths].sort()
+      if (actualBlobs.length !== expectedBlobs.length || actualBlobs.some((p, idx) => p !== expectedBlobs[idx])) {
+        throw Error('BATCH_SHARD_ARCHIVE_INVALID')
+      }
+    }
+    return {extractDir, blobPaths}
+  } catch (error) {
+    rmSync(extractDir, {recursive: true, force: true})
+    throw error
+  }
+}
+
+async function importValidatedBatchShards(
+  operation: Operation,
+  registry: readonly {pageId: string}[],
+  sharded: ShardedBatchImport,
+  retainBlob: ReturnType<typeof createPageBlobRetainer>,
+  compactPages: BatchCompactPage[],
+  measurement: OperationMeasurement | undefined,
+  onNamespace: (ref: BatchBlobRef) => void,
+) {
+  if (!Number.isSafeInteger(sharded.shardCount) || sharded.shardCount < 1 || sharded.shardCount > 32 ||
+      sharded.shardTars.length !== sharded.shardCount) throw Error('BATCH_SHARD_PLAN_INVALID')
+  const tempParent = dirname(sharded.shardTars[0])
+  batchCasCategory(operation.store, 'page')
+  for (let shardIndex = 0; shardIndex < sharded.shardCount; shardIndex++) {
+    currentBatchLifetime()?.check()
+    const {extractDir, blobPaths} = extractValidatedShardTar(sharded.shardTars[shardIndex], tempParent)
+    try {
+      const manifestBytes = await readRegularBytes(join(extractDir, 'shard-manifest.json'), 16 * 1024 * 1024)
+      const manifest = parseBatchCanonical(manifestBytes, BatchShardManifestSchema)
+      if (manifest.shardIndex !== shardIndex || manifest.shardCount !== sharded.shardCount) throw Error('BATCH_SHARD_INDEX_INVALID')
+      if (manifest.base.pins.toolsetSha256 !== operation.base.pins.toolsetSha256) throw Error('BATCH_SHARD_TOOLSET_MISMATCH')
+      if (!same(manifest.base, operation.base)) throw Error('BATCH_SHARD_BASE_MISMATCH')
+      const expectedSlice = registry.filter((_, idx) => idx % sharded.shardCount === shardIndex).map(p => p.pageId)
+      const actualSlice = manifest.pages.map(p => p.pageId)
+      if (actualSlice.length !== expectedSlice.length || actualSlice.some((id, idx) => id !== expectedSlice[idx])) {
+        throw Error('BATCH_SHARD_SLICE_MISMATCH')
+      }
+      if (manifest.measurements.length !== manifest.pages.length) throw Error('BATCH_SHARD_MEASUREMENTS_INVALID')
+      const measurementsById = new Map<string, BatchShardManifest['measurements'][number]>()
+      for (const m of manifest.measurements) {
+        if (measurementsById.has(m.pageId)) throw Error('BATCH_SHARD_MEASUREMENTS_INVALID')
+        measurementsById.set(m.pageId, m)
+      }
+      if (manifest.pages.some(p => !measurementsById.has(p.pageId))) throw Error('BATCH_SHARD_MEASUREMENTS_INVALID')
+      const expectedBlobPaths = manifest.blobs.map(ref => ref.path).sort()
+      const sortedTarBlobs = [...blobPaths].sort()
+      if (expectedBlobPaths.length !== sortedTarBlobs.length || expectedBlobPaths.some((p, idx) => p !== sortedTarBlobs[idx])) {
+        throw Error('BATCH_SHARD_ARCHIVE_INVALID')
+      }
+      const shardBytes = new Map<string, Buffer>()
+      for (const ref of manifest.blobs) {
+        const raw = Buffer.from(await readRegularBytes(join(extractDir, ref.path), 64 * 1024 * 1024))
+        if (raw.length !== ref.bytes || batchSha256(raw) !== ref.sha256) throw Error('BATCH_BLOB_BINDING_INVALID')
+        shardBytes.set(ref.sha256, raw)
+      }
+      const readShardBlob = (ref: BatchBlobRef) => {
+        const raw = shardBytes.get(ref.sha256)
+        if (!raw || raw.length !== ref.bytes) throw Error('BATCH_MATERIAL_GRAPH_INCOMPLETE')
+        return raw
+      }
+      const shardReached = new Set<string>()
+      const validatedPages: {retained: RetainedPage; projected: BatchCompactPage; measurement: BatchShardManifest['measurements'][number]; namespaceRef: BatchBlobRef}[] = []
+      let baseExisting = compactPages[0]?.existing
+      for (const retained of manifest.pages) {
+        if (!operation.active || operation.pages.has(retained.pageId)) invalid()
+        if (retained.requestBytes < 1 || retained.responseBytes < 1) throw Error('BATCH_SHARD_MEASUREMENTS_INVALID')
+        const m = measurementsById.get(retained.pageId)!
+        if (m.responseBytes !== retained.responseBytes || m.materialBytes !== retained.materialRef.bytes ||
+            m.responseBytes < 1 || m.materialBytes < 1 ||
+            (m.authenticationMs !== undefined && m.authenticationMs > m.elapsedMs)) {
+          throw Error('BATCH_SHARD_MEASUREMENTS_INVALID')
+        }
+        const materialBytes = readShardBlob(retained.materialRef)
+        shardReached.add(retained.materialRef.sha256)
+        const header = parseBatchCanonical(materialBytes, BatchPageMaterialHeaderSchema)
+        if (batchDigest('material', header) !== retained.materialDigest) throw Error('BATCH_SHARD_MATERIAL_DIGEST_INVALID')
+        const expectedRequest = BatchRenderRequestSchema.parse({
+          kind: 'guides-batch-render-v1', origin: operation.base.origin, session: operation.base.session,
+          pageId: retained.pageId, pins: operation.base.pins,
+          sourceRepository: operation.sourceRepository, devRepository: operation.devRepository,
+        })
+        const checked = validateBatchMaterial(header, expectedRequest, readShardBlob)
+        for (const sha of checked.reached) shardReached.add(sha)
+        const projected = compactMaterial(readShardBlob, checked, baseExisting)
+        baseExisting ??= projected.existing
+        validatedPages.push({retained, projected, measurement: m, namespaceRef: checked.config.namespaceRef})
+      }
+      if (shardReached.size !== manifest.blobs.length) throw Error('BATCH_SHARD_ORPHAN_BLOB')
+      for (const item of validatedPages) onNamespace(item.namespaceRef)
+      // Retain into EvidenceStore only after the entire shard graph passes validation with zero orphans.
+      await retainBlob.retainPage(manifest.blobs.map(ref => ({ref})), item => shardBytes.get(item.ref.sha256)!,
+        () => { if (!operation.active) invalid() })
+      for (const item of validatedPages) {
+        compactPages.push(item.projected)
+        operation.pages.set(item.retained.pageId, immutable(item.retained))
+        measurement?.pages.push({...item.measurement})
+      }
+      if (measurement) {
+        const wallMin = ((performance.now() - measurement.started) / 60_000).toFixed(1)
+        emitBatchProgressLine(measurement.observation,
+          `shard=${shardIndex + 1} of=${sharded.shardCount} done=${operation.pages.size} total=${registry.length} wall=${wallMin}m`)
+      }
+    } finally {
+      rmSync(extractDir, {recursive: true, force: true})
+    }
+  }
+}
+
+async function collectOperation(operation: Operation, dependencyExport?: DependencyExport, sharded?: ShardedBatchImport): Promise<BatchMaterialCollection> {
+  if (!operation.discovery) invalid()
   const compactPages: BatchCompactPage[] = []
   let verifiedNamespace: BatchBlobRef | undefined
   const measurement = operationMeasurements.get(operation.store)
@@ -803,14 +1022,21 @@ async function collectOperation(operation: Operation, dependencyExport?: Depende
     const introductionOrderRef = await retainStructured(operation, discovery.introductionOrder)
     const discoveryObject = BatchDiscoveryCommitmentSchema.parse({base: operation.base, reportRef, edgeLedgerRef, introductionOrderRef})
     const discoveryDigest = batchDigest('discovery', discoveryObject), discoveryRef = await retainStructured(operation, discoveryObject)
-    await begin('launcher')
-    const launcher = batchContentLauncher(await prepareTrustedLauncher(operation.capture, operation.store))
     // Until a checked dependency index exists, every M registry page is a potentially joining probe.
     const registry = batchSorted(discovery.report.pages, p => p.pageId)
     const retainBlob = createPageBlobRetainer(operation.store)
     let workerFailure: {pageId: string; started: number} | undefined
-    try {
-      await runBatchPagePipeline(registry, {
+    if (sharded) {
+      await begin('shard-import')
+      await importValidatedBatchShards(operation, registry, sharded, retainBlob, compactPages, measurement, namespaceRef => {
+        if (verifiedNamespace && !same(verifiedNamespace, namespaceRef)) invalid()
+        verifiedNamespace ??= namespaceRef
+      })
+    } else {
+      await begin('launcher')
+      const launcher = batchContentLauncher(await prepareTrustedLauncher(operation.capture, operation.store))
+      try {
+        await runBatchPagePipeline(registry, {
         signal: currentBatchLifetime()?.signal,
         async preflight(window) {
           pageId = window[0].pageId
@@ -868,7 +1094,9 @@ async function collectOperation(operation: Operation, dependencyExport?: Depende
           if (!operation.active) invalid()
           await begin('projection')
           if (verifiedNamespace && !same(verifiedNamespace, checked.config.namespaceRef)) invalid()
-          const projected = compactMaterial(child.value, checked, compactPages[0]?.existing)
+          const bySha = new Map(child.value.blobs.map(b => [b.ref.sha256, b]))
+          const readWireBlob = (ref: BatchBlobRef) => {const b = bySha.get(ref.sha256); if (!b) invalid(); return decodeBatchBlob(ref, b.base64)}
+          const projected = compactMaterial(readWireBlob, checked, compactPages[0]?.existing)
           verifiedNamespace ??= checked.config.namespaceRef
           compactPages.push(projected)
           const pageElapsedMs = Math.ceil(performance.now() - started)
@@ -897,15 +1125,16 @@ async function collectOperation(operation: Operation, dependencyExport?: Depende
           }
         },
       })
-    } catch (error) {
-      if (workerFailure) {
-        phase = 'worker'
-        pageId = workerFailure.pageId
-        phaseStart = workerFailure.started
-      } else if (measurement?.pages.some(page => page.pageId === pageId)) {
-        pageId = null
+      } catch (error) {
+        if (workerFailure) {
+          phase = 'worker'
+          pageId = workerFailure.pageId
+          phaseStart = workerFailure.started
+        } else if (measurement?.pages.some(page => page.pageId === pageId)) {
+          pageId = null
+        }
+        throw error
       }
-      throw error
     }
     pageId = null
     await begin('closure')
@@ -1458,7 +1687,7 @@ export async function settleBatchMeasurement(store: EvidenceStore, stopSampling:
 }
 async function collectCompleteBatch(options: Readonly<{sourceRepository: string; out: string}>, replay?: {
   zdocRepository: string; capture: TrustedToolsetCapture; fixtureBytes: Uint8Array; replayClockMs: number
-}, preparation?: CandidatePreparation, dependencyExport?: DependencyExport): Promise<BatchHandoffResult> {
+}, preparation?: CandidatePreparation, dependencyExport?: DependencyExport, sharded?: ShardedBatchImport): Promise<BatchHandoffResult> {
   const observation = replay ? 'replay' : 'observed'
   const result = (status: BatchCollectionResult['status'], reasons: readonly string[], index: BatchBlobRef | null = null): BatchCollectionResult =>
     immutable({kind: 'guides-batch-collection-v1', observation, status, writeEligible: false, operations: [], reasons, index})
@@ -1498,14 +1727,22 @@ async function collectCompleteBatch(options: Readonly<{sourceRepository: string;
         }}
       }
       await checkpointBatchProgress(store, 'discovery')
-      const discovery = replay ? await replayBatchDiscovery(input, {fixtureBytes: replay.fixtureBytes, replayClockMs: replay.replayClockMs}, immutableTransport!) : await observeBatchDiscovery(input)
+      const discovery = replay
+        ? await replayBatchDiscovery(input, {fixtureBytes: replay.fixtureBytes, replayClockMs: replay.replayClockMs}, immutableTransport!)
+        : sharded
+          ? await observeBatchDiscoveryAtPins(input, {master: commit, dev: sharded.devSha, source: sharded.sourceSha})
+          : await observeBatchDiscovery(input)
       currentBatchLifetime()!.check()
       const pages = readBatchDiscoveryCapture(discovery).report.pages.length
       measurement.totalPages = pages
       bindBatchResources(store, Math.max(1, pages)); await reserveBatchAllocation(store, 0)
       const opInput = {capture, store, discovery, sourceRepository: source, devRepository: repository,
         ...(replay ? {replayFixtureBytes: Uint8Array.from(replay.fixtureBytes)} : {})}
-      const material = await collectOperation(replay ? replayOperation(opInput) : observedOperation(opInput, preparation !== undefined), dependencyExport)
+      const material = await collectOperation(
+        replay ? replayOperation(opInput) : observedOperation(opInput, preparation !== undefined, sharded?.session),
+        dependencyExport,
+        sharded,
+      )
       currentBatchLifetime()!.check()
       if (material.status !== 'material-complete') return result(material.status, material.reasons)
       await checkpointBatchProgress(store, 'qualification')
@@ -1579,6 +1816,134 @@ export function prepareReplayGuidesBatchCandidate(options: Parameters<typeof col
  * to retain only after live settlement. The reference itself grants no writes. */
 export function prepareObservedBatchHandoff(options: Parameters<typeof collectObservedGuidesBatch>[0]): Promise<BatchHandoffResult> {
   return collectCompleteBatch(options, undefined, 'handoff')
+}
+
+/** Sharded internal producer path: imports pre-rendered page materials from
+ * authenticated shard archives, re-validates every page graph and runs the
+ * exact same closure, qualification, Python verification and handoff pipeline. */
+export function prepareObservedShardedBatchHandoff(
+  options: Readonly<{sourceRepository: string; out: string}> & ShardedBatchImport,
+): Promise<BatchHandoffResult> {
+  const {sourceRepository, out, session, devSha, sourceSha, shardCount, shardTars} = options
+  return collectCompleteBatch({sourceRepository, out}, undefined, 'handoff', undefined, {session, devSha, sourceSha, shardCount, shardTars})
+}
+
+/** Zero-credential shard worker entry: renders a deterministic round-robin slice
+ * of Guides pages for the pinned (master, dev, source, session) plan and writes
+ * canonical shard-manifest.json alongside deduplicated CAS blobs under out/. */
+export async function collectObservedBatchShard(options: Readonly<{
+  sourceRepository: string; out: string; shardIndex: number; shardCount: number;
+  session: string; devSha: string; sourceSha: string;
+}>): Promise<Readonly<{kind: 'guides-batch-shard-result-v1'; shardIndex: number; shardCount: number; pageCount: number; manifestPath: string; blobsDir: string; toolsetSha256: string}>> {
+  if (!Number.isSafeInteger(options.shardIndex) || !Number.isSafeInteger(options.shardCount) ||
+      options.shardCount < 1 || options.shardCount > 32 || options.shardIndex < 0 || options.shardIndex >= options.shardCount ||
+      !/^[a-f0-9]{64}$/.test(options.session) || !/^[a-f0-9]{40}$/.test(options.devSha) || !/^[a-f0-9]{40}$/.test(options.sourceSha)) {
+    throw Error('BATCH_SHARD_ARGUMENTS')
+  }
+  return withBatchLifetime(async () => {
+    const repository = toolingRoot, source = await realpath(options.sourceRepository), out = resolve(options.out)
+    for (const root of [repository, source]) {
+      const rel = relative(await realpath(root), out), inverse = relative(out, await realpath(root))
+      if ((!rel.startsWith('..') && !isAbsolute(rel)) || (!inverse.startsWith('..') && !isAbsolute(inverse))) throw Error('BATCH_OUTPUT_OVERLAP')
+    }
+    let parent = dirname(out)
+    for (;;) {try {await lstat(parent); break} catch (e) {if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; parent = dirname(parent)}}
+    const fs = await statfs(parent, {bigint: true})
+    checkBatchAllocation({available: Number(fs.bavail * fs.bsize), blockSize: Number(fs.bsize), existing: 0}, 8192, 4)
+    const store = await initializeEvidence({root: out, repositories: [repository, source], owner: `guides-batch-shard-${options.shardIndex}`, maxBytes: 64 * 1024 * 1024})
+    const started = performance.now()
+    const measurement: OperationMeasurement = {observation: 'observed', started, pages: [], totalPages: null}
+    operationMeasurements.set(store, measurement)
+    await checkpointBatchProgress(store, 'capture')
+    const commit = await resolveCommit(repository)
+    const capture = await captureTrustedToolset({root: repository, commit, cwd: repository})
+    currentBatchLifetime()!.check()
+    const allPages = batchSorted(await listBatchRegistryPages(repository, {master: commit, dev: options.devSha, source: options.sourceSha}), p => p.pageId)
+    const slice = allPages.filter((_, idx) => idx % options.shardCount === options.shardIndex)
+    measurement.totalPages = slice.length
+    bindBatchResources(store, Math.max(1, slice.length)); await reserveBatchAllocation(store, 0)
+    batchCasCategory(store, 'page')
+    const base: BatchBase = immutable({
+      origin: {kind: 'observed', purpose: 'isolated-candidate'},
+      session: options.session,
+      pins: {master: commit, dev: options.devSha, source: options.sourceSha, trustedTools: describeTrustedToolset(capture).commit, toolsetSha256: capture.toolsetSha256},
+    })
+    const op: Operation = {
+      active: true, capture, store, base, sourceRepository: source, devRepository: repository,
+      discovery: null, shardAllowedPages: new Set(slice.map(p => p.pageId)),
+      pages: new Map(), issued: new Set(), outstanding: new Set(),
+    }
+    const blobRefsBySha = new Map<string, BatchBlobRef>()
+    const retainBlob = createPageBlobRetainer(store)
+    if (slice.length > 0) {
+      await checkpointBatchProgress(store, 'launcher')
+      const launcher = batchContentLauncher(await prepareTrustedLauncher(capture, store))
+      await runBatchPagePipeline(slice, {
+        signal: currentBatchLifetime()?.signal,
+        async preflight(window) {
+          const lifetime = currentBatchLifetime()
+          if (lifetime) {
+            lifetime.check()
+            await reserveBatchContentWindow(store, {
+              masterRepository: capture.root, master: base.pins.master,
+              devRepository: repository, dev: base.pins.dev,
+              sourceRepository: source,
+            }, window.map(page => [page.current, page.oldNext, base.pins.source]))
+          }
+        },
+        launchPair: async ([first, second], signal) => {
+          signal.throwIfAborted()
+          const pageStart = performance.now()
+          const tickets = issueObservedContentPair(op, first.pageId, second.pageId)
+          const jobs = await launcher.runObservedBatchContentPair(tickets, signal)
+          return [
+            jobs[0].then(child => ({ticket: tickets[0], child, started: pageStart})),
+            jobs[1].then(child => ({ticket: tickets[1], child, started: pageStart})),
+          ] as const
+        },
+        async launch(page, signal) {
+          signal.throwIfAborted()
+          const pageStart = performance.now()
+          const ticket = issueContent(op, page.pageId)
+          const child = await launcher.runObservedBatchContent(ticket, signal)
+          return {ticket, child, started: pageStart}
+        },
+        async retain(page, {ticket, child, started: pageStart}) {
+          const {retained, authenticationMs, blobRefs} = await retainPage(op, ticket, child, retainBlob)
+          for (const ref of blobRefs) blobRefsBySha.set(ref.sha256, ref)
+          const pageElapsedMs = Math.ceil(performance.now() - pageStart)
+          measurement.pages.push({
+            pageId: page.pageId, elapsedMs: pageElapsedMs,
+            responseBytes: retained.responseBytes, materialBytes: retained.materialRef.bytes,
+            ...(authenticationMs === undefined ? {} : {authenticationMs}),
+          })
+          const wallMin = ((performance.now() - started) / 60_000).toFixed(1)
+          emitBatchProgressLine('observed',
+            `shard=${options.shardIndex + 1} of=${options.shardCount} page=${measurement.pages.length} total=${slice.length} id=${page.pageId} elapsed=${(pageElapsedMs / 1000).toFixed(1)}s wall=${wallMin}m`)
+        },
+      })
+    }
+    const manifest: BatchShardManifest = BatchShardManifestSchema.parse({
+      kind: 'guides-batch-shard-v1',
+      shardIndex: options.shardIndex,
+      shardCount: options.shardCount,
+      base,
+      pages: batchSorted([...op.pages.values()], p => p.pageId),
+      measurements: batchSorted(measurement.pages, m => m.pageId),
+      blobs: batchSorted([...blobRefsBySha.values()], b => b.sha256),
+    })
+    const manifestPath = join(out, 'shard-manifest.json')
+    writeFileSync(manifestPath, canonicalBytes(manifest), {flag: 'wx', mode: 0o600})
+    return immutable({
+      kind: 'guides-batch-shard-result-v1',
+      shardIndex: options.shardIndex,
+      shardCount: options.shardCount,
+      pageCount: slice.length,
+      manifestPath,
+      blobsDir: join(out, 'blobs'),
+      toolsetSha256: capture.toolsetSha256,
+    })
+  })
 }
 
 /** Test fixture exercises the same measured handoff with permanent replay provenance. */

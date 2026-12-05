@@ -1,5 +1,5 @@
 import {execFileSync, spawnSync} from 'node:child_process'
-import {createHash} from 'node:crypto'
+import {createHash, randomBytes} from 'node:crypto'
 import {constants, openSync, fstatSync, readSync, closeSync, appendFileSync, writeFileSync} from 'node:fs'
 import {dirname, join} from 'node:path'
 import {fileURLToPath, pathToFileURL} from 'node:url'
@@ -207,7 +207,23 @@ function run(args) {
     } catch {
       preview = {status: 'held', reason: 'BATCH_FETCH_UNOBSERVED'}
     }
-    appendFileSync(process.env.GITHUB_OUTPUT, 'status=' + preview.status + '\n')
+    let output = 'status=' + preview.status + '\n'
+    if (preview.status === 'check') {
+      try {
+        const devRef = ghGetJson('repos/zilliztech/zdoc/git/ref/heads/dev')
+        const sourceRef = ghGetJson('repos/milvus-io/milvus-docs/git/ref/heads/v3.0.x')
+        const validOid = value => typeof value === 'string' && oid.test(value) && !/^0+$/.test(value)
+        const devSha = devRef?.ref === 'refs/heads/dev' && devRef?.object?.type === 'commit' && validOid(devRef?.object?.sha) ? devRef.object.sha : null
+        const sourceSha = sourceRef?.ref === 'refs/heads/v3.0.x' && sourceRef?.object?.type === 'commit' && validOid(sourceRef?.object?.sha) ? sourceRef.object.sha : null
+        if (!devSha || !sourceSha) throw Error('BATCH_PREVIEW_PINS_UNAVAILABLE')
+        const session = randomBytes(32).toString('hex')
+        output += `session=${session}\ndev_sha=${devSha}\nsource_sha=${sourceSha}\n`
+      } catch {
+        preview = {status: 'held', reason: 'BATCH_PREVIEW_PINS_UNAVAILABLE'}
+        output = 'status=held\n'
+      }
+    }
+    appendFileSync(process.env.GITHUB_OUTPUT, output)
     const summary = preview.status === 'check'
       ? 'Latest normal Fetch ' + preview.runId + ' finished successfully. Batch verification is pending.'
       : 'Batch qualification paused (' + preview.reason + ').'
