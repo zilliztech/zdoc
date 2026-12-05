@@ -567,6 +567,63 @@ test('records when --source-repo was omitted and fell back to --repo', SLOW, asy
     } finally { await cleanup() }
 })
 
+test('drafts pages with bounded concurrency and keeps the artifact order deterministic', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-concurrency-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        let active = 0
+        let peak = 0
+        const base = fakeThread({ [TS.page]: draftedBody(TS), [TS.otherPage]: draftedBody(TS) })
+        const thread = async input => {
+            active += 1
+            peak = Math.max(peak, active)
+            // Hold the turn long enough for the second unit to enter the pool.
+            await new Promise(resolve => setTimeout(resolve, 75))
+            try {
+                return await base(input)
+            } finally {
+                active -= 1
+            }
+        }
+        const result = await run(fixture, { runThread: thread, maxConcurrency: 2 })
+        assert.equal(peak, 2, 'both first turns must be in flight at once')
+        assert.equal(result.report.writing.max_concurrency, 2)
+        assert.equal(result.report.summary.actionable, 2, JSON.stringify(result.report.summary))
+        // Completion order is irrelevant: the document is sorted by page.
+        const pages = result.document.items.map(item => item.page)
+        assert.deepEqual(pages, [...pages].sort())
+    } finally { await cleanup() }
+})
+
+test('a spent wall-clock budget skips first turns and still writes partial artifacts', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-deadline-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        let called = 0
+        const result = await run(fixture, {
+            runThread: async() => {
+                called += 1
+                throw new Error('a turn must not start after the wall-clock budget is spent')
+            },
+            maxConcurrency: 1,
+            // One millisecond: the remaining budget is far below the one-minute minimum.
+            deadlineMs: 1,
+        })
+        assert.equal(called, 0)
+        assert.equal(result.document.degraded, true)
+        assert.match(result.document.degraded_reason, /wall-clock budget/)
+        assert.deepEqual(result.report.deadline.skipped_pages.sort(), [TS.otherPage, TS.page].sort())
+        assert.equal(result.report.summary.deadline_skipped, 2)
+        assert.equal(result.report.deadline.enabled, true)
+        assert.equal(result.report.deadline.exceeded, true)
+        // The artifacts exist and are readable: partial delivery, not a killed job.
+        const written = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        assert.equal(written.deadline.skipped_pages.length, 2)
+    } finally { await cleanup() }
+})
+
 test('a page declared by two watchers is drafted once by the first declaration', SLOW, async() => {
     const { root, cleanup } = await temp('cloud-pages-two-watchers-')
     try {

@@ -15,6 +15,9 @@ on:
 
 permissions:
   contents: read
+  # CA-WP10: the stale-proposal reminder lists open proposal PRs and reads their ledger at the
+  # head branch. Read-only, and the step never comments, labels or closes a pull request.
+  pull-requests: read
 
 concurrency:
   group: shared-docs-pin-drift-watchdog
@@ -132,6 +135,28 @@ jobs:
           const cardStatus = totals.unhealthyCount === 0 && totals.errorCount === 0 ? 'success' : 'fail';
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `card_status=${cardStatus}\ndrifted_count=${totals.driftedCount}\nunhealthy_count=${totals.unhealthyCount}\n`);
           NODE
+
+      # CA-WP10: an open proposal PR nobody replies to is invisible in a run list, and while it
+      # stays open its source pin stays behind. The daily watchdog already runs read-only and
+      # produces the report card, so it counts them here; nothing is commented on, labelled or
+      # closed.
+      - name: Note proposal PRs awaiting adjudication
+        if: ${{ always() && steps.scan.conclusion == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          directory=tmp/shared-docs-pin-drift
+          mkdir -p "$directory"
+          gh pr list --repo "$REPOSITORY" --state open --limit 200 \
+            --json number,title,url,headRefName,createdAt,updatedAt > "$directory/open-proposal-prs.json"
+          node scripts/docs-workflow/shared-docs-proposal-reminders.js \
+            --repo "$REPOSITORY" --prs "$directory/open-proposal-prs.json" \
+            --threshold-days 3 --out "$directory/proposal-reminders.md" >> "$GITHUB_STEP_SUMMARY"
+          # The report card attaches watchdog-report.md, so the reminder belongs in that file.
+          printf '\n' >> "$directory/watchdog-report.md"
+          cat "$directory/proposal-reminders.md" >> "$directory/watchdog-report.md"
 
       - name: Upload the audit report
         if: ${{ always() && steps.scan.conclusion == 'success' }}
