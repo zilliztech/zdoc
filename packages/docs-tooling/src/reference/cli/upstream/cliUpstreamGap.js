@@ -24,12 +24,14 @@ const DEFAULT_ROOT = path.join(__dirname, '..')
 const DEFAULT_LOCK = path.join(DEFAULT_ROOT, 'meta', 'upstream', 'cli-upstream-lock.json')
 const DEFAULT_SKELETON = path.join(DEFAULT_ROOT, 'meta', 'upstream', 'cli-upstream-skeleton.json')
 const DEFAULT_FRAGMENTS = path.join(DEFAULT_ROOT, 'meta', 'commands')
+const DEFAULT_LEDGER = path.join(DEFAULT_ROOT, 'meta', 'upstream', 'ledger.json')
 
 function parseArgs(argv) {
     const args = {
         lock: DEFAULT_LOCK,
         skeleton: DEFAULT_SKELETON,
         fragments: DEFAULT_FRAGMENTS,
+        ledger: DEFAULT_LEDGER,
         out: null,
         refreshSkeleton: false,
         writeSkeleton: false,
@@ -49,6 +51,7 @@ function parseArgs(argv) {
             case '--lock': args.lock = next(); break
             case '--skeleton': args.skeleton = next(); break
             case '--fragments': args.fragments = next(); break
+            case '--ledger': args.ledger = next(); break
             case '--out': args.out = next(); break
             case '--python': args.python = next(); break
             case '--git': args.git = next(); break
@@ -69,10 +72,17 @@ function loadFragments(root) {
     return loadFragmentGroups(root)
 }
 
+// The ledger is optional for ad-hoc runs (fixtures, a fragment checkout without
+// meta/upstream); when it is present, rejected commands leave the backlog.
+function loadLedger(filePath) {
+    if (!filePath || !fs.existsSync(filePath)) return null
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'))
+}
+
 function main(argv) {
     const args = parseArgs(argv)
     if (args.help) {
-        process.stdout.write('Usage: cliUpstreamGap.js [--out DIR] [--refresh-skeleton] [--verify-skeleton] [--write-skeleton] [--check]\n')
+        process.stdout.write('Usage: cliUpstreamGap.js [--out DIR] [--ledger PATH] [--refresh-skeleton] [--verify-skeleton] [--write-skeleton] [--check]\n')
         return 0
     }
     if (args.verifySkeleton && args.writeSkeleton) {
@@ -99,7 +109,7 @@ function main(argv) {
         }
     }
 
-    const report = buildUpstreamGapReport({skeleton, fragments: loadFragments(args.fragments)})
+    const report = buildUpstreamGapReport({skeleton, fragments: loadFragments(args.fragments), ledger: loadLedger(args.ledger)})
     const markdown = renderGapReportMarkdown(report)
     if (args.out) {
         fs.mkdirSync(args.out, {recursive: true})

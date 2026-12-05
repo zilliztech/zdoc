@@ -213,6 +213,7 @@ async function runRefresh({
     skeletonPath,
     fragmentsRoot = null,
     fragments = null,
+    ledger = null,
     fetchImpl = globalThis.fetch,
     tokens = {},
     targetVersion = null,
@@ -275,7 +276,7 @@ async function runRefresh({
         : fragmentsRoot
             ? loadFragmentGroups(fragmentsRoot)
             : []
-    const gap = buildUpstreamGapReport({skeleton, fragments: commandList})
+    const gap = buildUpstreamGapReport({skeleton, fragments: commandList, ledger})
 
     const report = {
         schemaVersion: '1.0',

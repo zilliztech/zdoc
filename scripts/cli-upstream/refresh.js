@@ -28,12 +28,14 @@ const DEFAULT_ROOT = path.join(__dirname, '..', '..', 'packages', 'docs-tooling'
 const DEFAULT_LOCK = path.join(DEFAULT_ROOT, 'meta', 'upstream', 'cli-upstream-lock.json')
 const DEFAULT_SKELETON = path.join(DEFAULT_ROOT, 'meta', 'upstream', 'cli-upstream-skeleton.json')
 const DEFAULT_FRAGMENTS = path.join(DEFAULT_ROOT, 'meta', 'commands')
+const DEFAULT_LEDGER = path.join(DEFAULT_ROOT, 'meta', 'upstream', 'ledger.json')
 
 function parseArgs(argv) {
     const args = {
         lock: DEFAULT_LOCK,
         skeleton: DEFAULT_SKELETON,
         fragments: DEFAULT_FRAGMENTS,
+        ledger: DEFAULT_LEDGER,
         out: null,
         release: null,
         apply: false,
@@ -53,6 +55,7 @@ function parseArgs(argv) {
             case '--lock': args.lock = next(); break
             case '--skeleton': args.skeleton = next(); break
             case '--fragments': args.fragments = next(); break
+            case '--ledger': args.ledger = next(); break
             case '--out': args.out = next(); break
             case '--release': args.release = next(); break
             case '--python': args.python = next(); break
@@ -73,10 +76,12 @@ async function main(argv) {
         return 0
     }
     const privateToken = process.env[args.tokenEnv] || process.env.REST_UPSTREAM_GITHUB_TOKEN || process.env.PRODUCT_DOC_LINKS_GITHUB_TOKEN || null
+    const ledger = fs.existsSync(args.ledger) ? JSON.parse(fs.readFileSync(args.ledger, 'utf8')) : null
     const report = await runRefresh({
         lockPath: args.lock,
         skeletonPath: args.skeleton,
         fragmentsRoot: args.fragments,
+        ledger,
         tokens: {private: privateToken, public: process.env.GITHUB_TOKEN || null},
         targetVersion: args.release,
         apply: args.apply,
