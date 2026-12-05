@@ -9,6 +9,21 @@
 // the outputs are collected. Nothing here is product-specific: roles are
 // generic (fragment / diff / skeleton / evidence / seeds) and the required set
 // is injected by the instance adapter.
+//
+// A manifest declares one or more output channels:
+//   patch (`out/*.json`) — the CLI/Terraform shape: one JSON document the host
+//                          parses and validates structurally. Required when
+//                          declared, so the CLI lane is unchanged;
+//   draft (`out/*.md`)   — the writing shape: the model authors the finished
+//                          Markdown body in the sandbox and the host collects
+//                          it as text, never as JSON;
+//   flags (`out/*.json`) — the writing lane's advisory half: a strict JSON
+//                          document of findings that carry no body (an
+//                          incompatibility, a marker request, …).
+// `draft` and `flags` are optional individually — the model may produce either,
+// both, or neither — but a manifest must declare at least one channel, and the
+// sandbox's out/ inventory must be a subset of the declared ones.
+// `patch` stays the default so the CLI lane and its adapters are unchanged.
 
 const crypto = require('node:crypto')
 const fs = require('node:fs')
@@ -20,7 +35,10 @@ const SAFE_RELATIVE_PATH = /^(?![\\/])(?!.*(?:^|\/)\.\.(?:\/|$))[A-Za-z0-9._/-]+
 const ROLES = new Set(['fragment', 'diff', 'skeleton', 'evidence', 'seeds'])
 const MANIFEST_KEYS = ['allowedCommands', 'batchId', 'createdAt', 'groupId', 'inputs', 'limits', 'outputs', 'product', 'schemaVersion']
 const INPUT_KEYS = ['bytes', 'path', 'role', 'sha256']
-const OUTPUT_KEYS = ['patch']
+/** The allowed output channels and the file shape each one must declare. */
+const OUTPUT_SUFFIX = Object.freeze({patch: '.json', draft: '.md', flags: '.json'})
+const OUTPUT_KEYS = Object.keys(OUTPUT_SUFFIX)
+const DOC_OUTPUT_KEYS = ['draft', 'flags']
 const LIMIT_KEYS = ['maxChars', 'targetChars']
 
 function fail(code, message) {
@@ -68,10 +86,13 @@ function canonicalText(value) {
   return JSON.stringify(canonicalJson(value))
 }
 
+/** A command allowlist is optional: only CLI-shaped products ask the model to run
+ * commands. When present it must still be a unique list of bounded, control-free
+ * strings, so an empty list and an absent one mean the same thing (no commands)
+ * and neither can carry an injected newline. */
 function assertAllowedCommandList(commands) {
-  if (!Array.isArray(commands) || commands.length === 0) {
-    fail('AGENT_SANDBOX_COMMANDS_EMPTY', 'allowedCommands must be non-empty')
-  }
+  if (commands === undefined) return []
+  if (!Array.isArray(commands)) fail('AGENT_SANDBOX_COMMANDS_INVALID', String(commands))
   if (new Set(commands).size !== commands.length) {
     fail('AGENT_SANDBOX_COMMANDS_DUPLICATE', 'allowedCommands must be unique')
   }
@@ -81,6 +102,33 @@ function assertAllowedCommandList(commands) {
     }
     if (/[\u0000-\u001f\u007f]/.test(command)) fail('AGENT_SANDBOX_COMMAND_INVALID', JSON.stringify(command))
   }
+  return [...commands]
+}
+
+/** Every declared output lives under `out/` with the extension its channel
+ * requires, and a manifest declares at least one channel. Returns the declared
+ * channel names in a stable order. */
+function assertOutputs(outputs) {
+  if (!outputs || typeof outputs !== 'object' || Array.isArray(outputs)) fail('AGENT_SANDBOX_SHAPE', 'outputs must be an object')
+  for (const key of Object.keys(outputs)) {
+    if (!OUTPUT_KEYS.includes(key)) {
+      fail('AGENT_SANDBOX_KEYS', `outputs may only declare [${OUTPUT_KEYS.join(', ')}], found ${key}`)
+    }
+  }
+  const declared = OUTPUT_KEYS.filter(key => outputs[key] !== undefined)
+  if (declared.length === 0) {
+    fail('AGENT_SANDBOX_OUTPUTS', `outputs must declare at least one of ${OUTPUT_KEYS.join(', ')}`)
+  }
+  for (const channel of declared) {
+    assertSafeRelativePath(outputs[channel], `outputs.${channel}`)
+    if (!outputs[channel].startsWith('out/')) {
+      fail('AGENT_SANDBOX_OUTPUT_OUTSIDE_OUT', 'declared outputs must live under out/')
+    }
+    if (!outputs[channel].endsWith(OUTPUT_SUFFIX[channel])) {
+      fail('AGENT_SANDBOX_OUTPUT_EXTENSION', `outputs.${channel} must end with ${OUTPUT_SUFFIX[channel]}`)
+    }
+  }
+  return declared
 }
 
 function sha256Bytes(bytes) {
@@ -93,7 +141,9 @@ function sha256File(file) {
 
 /** Build the allowlist manifest for one batch. `inputs` are host-side source
  * files under `stagingRoot`; each is copied into the sandbox under
- * `in/<relative source path>` and bound by SHA-256. */
+ * `in/<relative source path>` and bound by SHA-256. `allowedCommands` is
+ * optional (non-CLI products pass nothing) and `outputs` defaults to the CLI
+ * lane's single patch document. */
 function buildAgentManifest({
   product,
   batchId,
@@ -101,6 +151,7 @@ function buildAgentManifest({
   stagingRoot,
   inputs,
   allowedCommands,
+  outputs = {patch: 'out/patch.json'},
   limits,
   requiredRoles = ['fragment', 'diff', 'skeleton'],
   createdAt = new Date().toISOString(),
@@ -109,7 +160,8 @@ function buildAgentManifest({
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(batchId || '')) fail('AGENT_SANDBOX_BATCH_INVALID', String(batchId))
   if (!/^[A-Za-z][A-Za-z0-9._-]{0,127}$/.test(groupId || '')) fail('AGENT_SANDBOX_GROUP_INVALID', String(groupId))
   if (!Array.isArray(inputs) || inputs.length === 0) fail('AGENT_SANDBOX_INPUTS_EMPTY', 'inputs must be non-empty')
-  assertAllowedCommandList(allowedCommands)
+  const commands = assertAllowedCommandList(allowedCommands)
+  assertOutputs(outputs)
   assertLimits(limits)
 
   const records = []
@@ -141,8 +193,8 @@ function buildAgentManifest({
     batchId,
     groupId,
     inputs: records,
-    allowedCommands: [...allowedCommands],
-    outputs: {patch: 'out/patch.json'},
+    allowedCommands: commands,
+    outputs: {...outputs},
     limits,
     createdAt,
   }
@@ -167,11 +219,7 @@ function validateAgentManifest(manifest) {
   }
   assertLimits(manifest.limits)
   assertAllowedCommandList(manifest.allowedCommands)
-  assertExactKeys(manifest.outputs, OUTPUT_KEYS, 'outputs')
-  assertSafeRelativePath(manifest.outputs.patch, 'outputs.patch')
-  if (!manifest.outputs.patch.startsWith('out/')) {
-    fail('AGENT_SANDBOX_OUTPUT_OUTSIDE_OUT', 'declared outputs must live under out/')
-  }
+  assertOutputs(manifest.outputs)
   if (!Array.isArray(manifest.inputs) || manifest.inputs.length === 0) fail('AGENT_SANDBOX_INPUTS_EMPTY', 'inputs')
   const seenPaths = new Set()
   for (const input of manifest.inputs) {
@@ -198,6 +246,9 @@ function parseAgentManifest(text) {
 }
 
 module.exports = {
+  DOC_OUTPUT_KEYS,
+  OUTPUT_KEYS,
+  OUTPUT_SUFFIX,
   SHA256,
   canonicalText,
   assertExactKeys,
