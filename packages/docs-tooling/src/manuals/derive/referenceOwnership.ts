@@ -28,3 +28,13 @@ export function referenceManualForPath(filePath: string): string | undefined {
   if (filePath === 'content/en/guides/tutorials/home.md') return 'guides';
   return ownershipPrefixes.find(candidate => filePath === candidate.prefix || filePath.startsWith(`${candidate.prefix}/`))?.manual;
 }
+
+// Spec-generated manuals publish the same generated page set in every locale,
+// so their target files are produced rather than translated. Callers that
+// reconcile translation bookkeeping must skip them instead of treating a
+// locale-to-locale difference as a retirement decision.
+export function specGeneratedReferenceManuals(): ReadonlySet<string> {
+  return new Set(manualRegistry
+    .filter(manual => manual.kind === 'reference' && manual.presentation?.specGenerated === true)
+    .map(manual => manual.id));
+}

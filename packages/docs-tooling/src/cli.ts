@@ -15,7 +15,7 @@ import {resolveSiteProfile} from '@zilliz/site-config';
 
 import {resolveManualPublication, type SourceEntry} from './manuals/registry.ts';
 import {publicationPreservedPaths} from './manuals/registry.ts';
-import {referenceManualForPath} from './manuals/derive/referenceOwnership.ts';
+import {referenceManualForPath, specGeneratedReferenceManuals} from './manuals/derive/referenceOwnership.ts';
 import type {ManualDefinition, ManualPublication, ManualSource, SiteId} from './manuals/schema.ts';
 import {atomicReplace, withAtomicPublicationGroupFence, type AtomicReplaceOptions, type AtomicValidationSnapshot} from './publication/atomicReplace.ts';
 import {
@@ -760,22 +760,30 @@ function assertRetirementsMatchManifest(
   sourceSnapshot: ReferenceTreeSnapshot,
   targetSnapshot: ReferenceTreeSnapshot,
   repositoryRoot: string,
-  options: {prevalidatedExternalSnapshot?: boolean} = {},
+  options: {prevalidatedExternalSnapshot?: boolean; excludedManuals?: ReadonlySet<string>} = {},
 ): void {
+  // Spec-generated manuals (REST, CLI) publish the same generated page set in
+  // every locale, so their Chinese targets are produced rather than translated.
+  // A produce job builds one locale against the dev baseline of the other, so
+  // their page sets legitimately differ on the way to a symmetric final tree;
+  // retirement approvals and retired records describe translated manuals only.
+  const excludedManuals = options.excludedManuals ?? new Set<string>();
   // A retirement approval can predate a source becoming explicitly excluded
   // from the target locale. Once the authenticated translation manifest
   // records that tuple as language-excluded, it is covered by that state and
   // must not also be required as a `retired` record. Keep the comparison
   // tuple-based so unrelated registry entries remain fail-closed.
   const languageExcluded = new Set((translationManifest.languageExcludedRecords ?? [])
+    .filter(record => !excludedManuals.has(record.manual))
     .map(record => `${record.manual}\0${record.sourcePath}\0${record.targetPath}`));
   const expected = registry.retirements
+    .filter(record => !excludedManuals.has(record.manual))
     .filter(record => sourceSnapshot.has(record.sourcePath) !== targetSnapshot.has(record.targetPath))
     .filter(record => !languageExcluded.has(`${record.manual}\0${record.sourcePath}\0${record.targetPath}`))
     .map(record => `${record.manual}\0${record.sourcePath}\0${record.targetPath}`);
   const expectedSet = new Set(expected);
   const retiredRecords = translationManifest.records
-    .filter(record => record.status === 'retired');
+    .filter(record => record.status === 'retired' && !excludedManuals.has(record.manual));
   const actual = retiredRecords
     .map(record => `${record.manual}\0${record.sourcePath}\0${record.targetPath}`);
   const actualSet = new Set(actual);
@@ -1038,6 +1046,7 @@ export async function executeReferenceDocsToolingCommand(
       validateRetirementRegistry(retirementRegistry, sourceSnapshot, targetSnapshot, manualForPath);
       assertRetirementsMatchManifest(retirementRegistry, translationManifest, sourceSnapshot, targetSnapshot, repositoryRoot, {
         prevalidatedExternalSnapshot: externalSnapshot !== undefined,
+        excludedManuals: specGeneratedReferenceManuals(),
       });
       validateReferenceTranslation({
         repositoryRoot,
