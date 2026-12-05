@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-04T10:25:56.516Z",
+  "generated_at": "2026-12-05T02:27:53.117Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
@@ -14733,7 +14733,7 @@
       "doc_token": "YtUYwMN6diDi9mkOK18cdrTUn1e",
       "doc_link": "https://zilliverse.feishu.cn/wiki/YtUYwMN6diDi9mkOK18cdrTUn1e",
       "source_file": "YtUYwMN6diDi9mkOK18cdrTUn1e.json",
-      "source_hash": "37550de6d063ad2dbab1e82693887466be25673861cdaf7fc8a07c91d97ac0a2",
+      "source_hash": "a8920efd289d66408b9ce16a8585132b0954dbac429523597d32a06aef5c8d25",
       "node_metadata": {
         "requested_token": "YtUYwMN6diDi9mkOK18cdrTUn1e",
         "requested_node_token": "YtUYwMN6diDi9mkOK18cdrTUn1e",
@@ -15080,7 +15080,7 @@
       "doc_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
       "doc_link": "https://zilliverse.feishu.cn/wiki/HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
       "source_file": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9.json",
-      "source_hash": "66795185063f5d0062c3f3b3bb04e2a8de38b8345f489deeeaa0814b93977216",
+      "source_hash": "81cfe1779364736a4703f1f747de47ae0b65acd5a9c60a76bdcc0ec103cd6446",
       "node_metadata": {
         "requested_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
         "requested_node_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
@@ -15094,15 +15094,15 @@
         "parent_node_token": "YtUYwMN6diDi9mkOK18cdrTUn1e",
         "node_create_time": "1796375535",
         "obj_create_time": "1796375535",
-        "obj_edit_time": "1796378218",
-        "revision_id": "71"
+        "obj_edit_time": "1796431811",
+        "revision_id": "74"
       },
       "node_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
       "origin_node_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
       "obj_token": "TUOWdyXFcoqyiKxd51JcSuhgnTg",
       "obj_type": "docx",
-      "obj_edit_time": "1796378218",
-      "revision_id": "71",
+      "obj_edit_time": "1796431811",
+      "revision_id": "74",
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"

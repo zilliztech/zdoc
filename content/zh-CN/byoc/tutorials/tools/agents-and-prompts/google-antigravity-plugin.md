@@ -25,7 +25,7 @@ import Procedures from '@site/src/components/Procedures';
 
 # Antigravity 插件
 
-**Zilliz Cloud** 官方 **Google Antigravity** 插件（**zilliz）**将 Zilliz Cloud 与 Milvus 向量数据库的全生命周期管理能力,直接带到 Antigravity App、Antigravity IDE 扩展以及 **agy** CLI 中。
+**Zilliz Cloud** 官方 **Google Antigravity** 插件（**zilliz**）将 Zilliz Cloud 与 Milvus 向量数据库的全生命周期管理能力,直接带到 Antigravity App、Antigravity IDE 扩展以及 **agy** CLI 中。
 
 ## 概述
 
@@ -46,7 +46,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 前提条件
 
-- 已安装 **Google Antigravity（**Antigravity App 2.0 及以上版本、IDE 扩展,或 **agy** CLI）。
+- 已安装 **Google Antigravity**（Antigravity App 2.0 及以上版本、IDE 扩展或 **agy** CLI）。
 
 - 一个 **Zilliz Cloud 账号**。
 
