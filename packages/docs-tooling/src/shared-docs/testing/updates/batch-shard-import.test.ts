@@ -5,7 +5,7 @@ import {mkdtempSync, readFileSync, realpathSync, rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {describe, expect, it} from 'vitest'
-import {extractValidatedShardTar} from '../../adapters/updates/batch-collection'
+import {computePortableToolsetSha256, extractValidatedShardTar} from '../../adapters/updates/batch-collection'
 import {BatchShardManifestSchema} from '../../adapters/updates/batch-collection-contract'
 
 const hash = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex')
@@ -108,6 +108,7 @@ with tarfile.open(sys.argv[1], 'w:') as tf:
       kind: 'guides-batch-shard-v1',
       shardIndex: 0,
       shardCount: 5,
+      portableToolsetSha256: '7'.repeat(64),
       base: {
         origin: {kind: 'observed', purpose: 'isolated-candidate'},
         session: 'c'.repeat(64),
@@ -140,5 +141,55 @@ with tarfile.open(sys.argv[1], 'w:') as tf:
     expect(BatchShardManifestSchema.parse(valid).shardCount).toBe(5)
     expect(() => BatchShardManifestSchema.parse({...valid, shardIndex: 5})).toThrow()
     expect(() => BatchShardManifestSchema.parse({...valid, extraField: true})).toThrow()
+  })
+
+  it('computes identical portableToolsetSha256 across host-volatile metadata changes while catching real code/dependency changes', () => {
+    const baseCapture = {
+      material: {
+        kind: 'shared-update-toolset' as const,
+        schemaVersion: 1 as const,
+        runtime: {name: 'node' as const, version: 'v22.23.4', platform: 'darwin', architecture: 'arm64'},
+        flags: [],
+        environment: [{name: 'LANG', value: 'C'}],
+        dependencies: [{name: 'zdoc', version: '0.0.0', integrity: 'sha256-abc', resolvedPath: 'repo'}],
+        files: [{path: 'toolset/closure-v1.json', sha256: '1'.repeat(64), bytes: 100}],
+      },
+      closure: {
+        kind: 'shared-update-executable-closure' as const,
+        schemaVersion: 1 as const,
+        hostTcb: {
+          kind: 'host-os-tcb' as const,
+          schemaVersion: 1 as const,
+          policy: 'host-os-tcb-v1' as const,
+          platform: 'darwin',
+          release: '24.6.0',
+          architecture: 'arm64',
+          systemLibraries: 'trusted-host-unmeasured' as const,
+        },
+        entries: [
+          {path: 'repo/index.ts', state: 'file' as const, mode: '100644' as const, sha256: 'a'.repeat(64), bytes: 10},
+          {path: 'runtime/identity-profile/Search.plist', state: 'file' as const, mode: '100644' as const, sha256: 'b'.repeat(64), bytes: 50},
+          {path: 'runtime/lookup-scopes/repo/.modules.yaml', state: 'file' as const, mode: '100644' as const, sha256: 'c'.repeat(64), bytes: 50},
+          {path: 'runtime/lookup-scopes/repo/.pnpm-workspace-state-v1.json', state: 'file' as const, mode: '100644' as const, sha256: 'd'.repeat(64), bytes: 50},
+          {path: 'runtime/node', state: 'file' as const, mode: '100755' as const, sha256: 'e'.repeat(64), bytes: 1000},
+        ],
+        packageLocators: [],
+        resolutions: [],
+      },
+    }
+    const runnerB = structuredClone(baseCapture)
+    runnerB.closure.hostTcb.release = '24.6.1'
+    runnerB.closure.entries[1].sha256 = '1'.repeat(64)
+    runnerB.closure.entries[2].sha256 = '2'.repeat(64)
+    runnerB.closure.entries[3].sha256 = '3'.repeat(64)
+    expect(computePortableToolsetSha256(baseCapture)).toBe(computePortableToolsetSha256(runnerB))
+
+    const alteredCode = structuredClone(baseCapture)
+    alteredCode.closure.entries[0].sha256 = '9'.repeat(64)
+    expect(computePortableToolsetSha256(baseCapture)).not.toBe(computePortableToolsetSha256(alteredCode))
+
+    const alteredRuntime = structuredClone(baseCapture)
+    alteredRuntime.closure.entries[4].sha256 = '8'.repeat(64)
+    expect(computePortableToolsetSha256(baseCapture)).not.toBe(computePortableToolsetSha256(alteredRuntime))
   })
 })

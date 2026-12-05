@@ -887,6 +887,38 @@ export function extractValidatedShardTar(tarPath: string, tempParent: string) {
   }
 }
 
+const HOST_VOLATILE_CLOSURE_PATHS = new Set([
+  'runtime/lookup-scopes/repo/.modules.yaml',
+  'runtime/lookup-scopes/repo/.pnpm-workspace-state-v1.json',
+  'runtime/identity-profile/Search.plist',
+])
+
+/** Portable toolset digest across identical hosted macOS runners: pins every
+ * tracked repo file, installed dependency byte/locator, runtime binary/library,
+ * resolution edge, and Node/platform identity while excluding only the three
+ * per-host bookkeeping files that embed install timestamps or a VM UUID. */
+export function computePortableToolsetSha256(capture: Pick<TrustedToolsetCapture, 'closure' | 'material'>): string {
+  const {closure, material} = capture
+  return batchSha256(canonicalBytes({
+    kind: 'guides-batch-portable-toolset-v1',
+    runtime: material.runtime,
+    flags: material.flags,
+    environment: material.environment,
+    dependencies: material.dependencies,
+    hostTcb: {
+      kind: closure.hostTcb.kind,
+      schemaVersion: closure.hostTcb.schemaVersion,
+      policy: closure.hostTcb.policy,
+      platform: closure.hostTcb.platform,
+      architecture: closure.hostTcb.architecture,
+      systemLibraries: closure.hostTcb.systemLibraries,
+    },
+    entries: closure.entries.filter(entry => !HOST_VOLATILE_CLOSURE_PATHS.has(entry.path)),
+    packageLocators: closure.packageLocators,
+    resolutions: closure.resolutions,
+  }))
+}
+
 async function importValidatedBatchShards(
   operation: Operation,
   registry: readonly {pageId: string}[],
@@ -899,6 +931,7 @@ async function importValidatedBatchShards(
   if (!Number.isSafeInteger(sharded.shardCount) || sharded.shardCount < 1 || sharded.shardCount > 32 ||
       sharded.shardTars.length !== sharded.shardCount) throw Error('BATCH_SHARD_PLAN_INVALID')
   const tempParent = dirname(sharded.shardTars[0])
+  const expectedPortableToolset = computePortableToolsetSha256(operation.capture)
   batchCasCategory(operation.store, 'page')
   for (let shardIndex = 0; shardIndex < sharded.shardCount; shardIndex++) {
     currentBatchLifetime()?.check()
@@ -907,8 +940,12 @@ async function importValidatedBatchShards(
       const manifestBytes = await readRegularBytes(join(extractDir, 'shard-manifest.json'), 16 * 1024 * 1024)
       const manifest = parseBatchCanonical(manifestBytes, BatchShardManifestSchema)
       if (manifest.shardIndex !== shardIndex || manifest.shardCount !== sharded.shardCount) throw Error('BATCH_SHARD_INDEX_INVALID')
-      if (manifest.base.pins.toolsetSha256 !== operation.base.pins.toolsetSha256) throw Error('BATCH_SHARD_TOOLSET_MISMATCH')
-      if (!same(manifest.base, operation.base)) throw Error('BATCH_SHARD_BASE_MISMATCH')
+      if (manifest.portableToolsetSha256 !== expectedPortableToolset) throw Error('BATCH_SHARD_TOOLSET_MISMATCH')
+      const expectedShardBase = {
+        ...operation.base,
+        pins: {...operation.base.pins, toolsetSha256: manifest.base.pins.toolsetSha256},
+      }
+      if (!same(manifest.base, expectedShardBase)) throw Error('BATCH_SHARD_BASE_MISMATCH')
       const expectedSlice = registry.filter((_, idx) => idx % sharded.shardCount === shardIndex).map(p => p.pageId)
       const actualSlice = manifest.pages.map(p => p.pageId)
       if (actualSlice.length !== expectedSlice.length || actualSlice.some((id, idx) => id !== expectedSlice[idx])) {
@@ -937,7 +974,10 @@ async function importValidatedBatchShards(
         if (!raw || raw.length !== ref.bytes) throw Error('BATCH_MATERIAL_GRAPH_INCOMPLETE')
         return raw
       }
+      const needsHeaderRebind = manifest.base.pins.toolsetSha256 !== operation.base.pins.toolsetSha256
       const shardReached = new Set<string>()
+      const replacedHeaderShas = new Set<string>()
+      const reboundHeaders = new Map<string, {ref: BatchBlobRef; bytes: Buffer}>()
       const validatedPages: {retained: RetainedPage; projected: BatchCompactPage; measurement: BatchShardManifest['measurements'][number]; namespaceRef: BatchBlobRef}[] = []
       let baseExisting = compactPages[0]?.existing
       for (const retained of manifest.pages) {
@@ -953,21 +993,46 @@ async function importValidatedBatchShards(
         shardReached.add(retained.materialRef.sha256)
         const header = parseBatchCanonical(materialBytes, BatchPageMaterialHeaderSchema)
         if (batchDigest('material', header) !== retained.materialDigest) throw Error('BATCH_SHARD_MATERIAL_DIGEST_INVALID')
-        const expectedRequest = BatchRenderRequestSchema.parse({
-          kind: 'guides-batch-render-v1', origin: operation.base.origin, session: operation.base.session,
-          pageId: retained.pageId, pins: operation.base.pins,
+        const expectedShardRequest = BatchRenderRequestSchema.parse({
+          kind: 'guides-batch-render-v1', origin: manifest.base.origin, session: manifest.base.session,
+          pageId: retained.pageId, pins: manifest.base.pins,
           sourceRepository: operation.sourceRepository, devRepository: operation.devRepository,
         })
-        const checked = validateBatchMaterial(header, expectedRequest, readShardBlob)
+        const checked = validateBatchMaterial(header, expectedShardRequest, readShardBlob)
         for (const sha of checked.reached) shardReached.add(sha)
-        const projected = compactMaterial(readShardBlob, checked, baseExisting)
+        let finalRetained: RetainedPage = retained
+        let finalMeasurement = m
+        let finalChecked = checked
+        if (needsHeaderRebind) {
+          const reboundHeader = BatchPageMaterialHeaderSchema.parse({...header, base: operation.base})
+          const reboundBytes = Buffer.from(canonicalBytes(reboundHeader))
+          const reboundRef = batchRef(reboundBytes)
+          const reboundDigest = batchDigest('material', reboundHeader)
+          const expectedAggregatorRequest = BatchRenderRequestSchema.parse({
+            kind: 'guides-batch-render-v1', origin: operation.base.origin, session: operation.base.session,
+            pageId: retained.pageId, pins: operation.base.pins,
+            sourceRepository: operation.sourceRepository, devRepository: operation.devRepository,
+          })
+          finalChecked = validateBatchMaterial(reboundHeader, expectedAggregatorRequest, readShardBlob)
+          replacedHeaderShas.add(retained.materialRef.sha256)
+          reboundHeaders.set(reboundRef.sha256, {ref: reboundRef, bytes: reboundBytes})
+          finalRetained = immutable({...retained, materialRef: reboundRef, materialDigest: reboundDigest})
+          finalMeasurement = {...m, materialBytes: reboundRef.bytes}
+        }
+        const projected = compactMaterial(readShardBlob, finalChecked, baseExisting)
         baseExisting ??= projected.existing
-        validatedPages.push({retained, projected, measurement: m, namespaceRef: checked.config.namespaceRef})
+        validatedPages.push({retained: finalRetained, projected, measurement: finalMeasurement, namespaceRef: finalChecked.config.namespaceRef})
       }
       if (shardReached.size !== manifest.blobs.length) throw Error('BATCH_SHARD_ORPHAN_BLOB')
       for (const item of validatedPages) onNamespace(item.namespaceRef)
       // Retain into EvidenceStore only after the entire shard graph passes validation with zero orphans.
-      await retainBlob.retainPage(manifest.blobs.map(ref => ({ref})), item => shardBytes.get(item.ref.sha256)!,
+      const retainedBlobs = new Map<string, {ref: BatchBlobRef; bytes: Buffer}>()
+      for (const ref of manifest.blobs) {
+        if (!replacedHeaderShas.has(ref.sha256)) retainedBlobs.set(ref.sha256, {ref, bytes: shardBytes.get(ref.sha256)!})
+      }
+      for (const [sha, entry] of reboundHeaders) retainedBlobs.set(sha, entry)
+      const orderedBlobs = batchSorted([...retainedBlobs.values()], item => item.ref.sha256)
+      await retainBlob.retainPage(orderedBlobs, item => item.bytes,
         () => { if (!operation.active) invalid() })
       for (const item of validatedPages) {
         compactPages.push(item.projected)
@@ -1927,6 +1992,7 @@ export async function collectObservedBatchShard(options: Readonly<{
       kind: 'guides-batch-shard-v1',
       shardIndex: options.shardIndex,
       shardCount: options.shardCount,
+      portableToolsetSha256: computePortableToolsetSha256(capture),
       base,
       pages: batchSorted([...op.pages.values()], p => p.pageId),
       measurements: batchSorted(measurement.pages, m => m.pageId),
