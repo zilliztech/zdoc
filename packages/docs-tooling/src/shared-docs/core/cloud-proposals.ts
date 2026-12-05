@@ -22,8 +22,10 @@ export const CLOUD_PROPOSAL_KINDS = [
   'update_cloud_page',
 ] as const
 
-/** Kinds whose item carries `target_file` + `proposed_content`. */
-const BODY_PROPOSAL_KINDS: readonly CloudProposalKind[] = ['update_transform_fragment', 'update_cloud_page']
+/** Kinds whose item carries `target_file` + `proposed_content`. Exported because the
+ * adjudication contract (CA-WP7) must recognise a body item without re-declaring the list. */
+export const CLOUD_PROPOSAL_BODY_KINDS: readonly CloudProposalKind[] = ['update_transform_fragment', 'update_cloud_page']
+const BODY_PROPOSAL_KINDS = CLOUD_PROPOSAL_BODY_KINDS
 const BODY_KIND_LIST = BODY_PROPOSAL_KINDS.join(' or ')
 /** Manual `cloud_pages[logical].channel`; absent in the manual means both channels. */
 export const CLOUD_PAGE_CHANNELS = ['both', 'current', 'next', 'retire-in-next'] as const

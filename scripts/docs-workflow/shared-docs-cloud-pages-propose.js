@@ -96,6 +96,11 @@ const crypto = require('node:crypto')
 const yaml = require('js-yaml')
 const { parseArgs } = require('../rest-upstream/decide-batches')
 const { parseGroupManual, DEFAULT_MAX_PROMPT_BYTES } = require('./shared-docs-manual-decide')
+const {
+    CloudAdjudicationError,
+    adjudication,
+    readAdjudication,
+} = require(path.join(path.resolve(__dirname, '..', '..'), 'scripts', 'lib', 'cloud-adjudication-state'))
 
 const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')
 const { loadTypeScript } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'load-typescript'))
@@ -1136,6 +1141,96 @@ async function proposeCloudPages({
         throw error
     }
 
+    // The adjudication ledger is the durable record of human decisions (CA-WP7). A rejected
+    // proposal is dropped after drafting (below); a deferred one is revived here, before the
+    // `up_to_date` early exit, because a deferral is precisely the case where the next run has
+    // no new upstream change at all.
+    let adjudicationState
+    try {
+        adjudicationState = readAdjudication({ groupDir, group: groupName, mode: 'cloud-pages' }).state
+    } catch (error) {
+        if (error instanceof CloudAdjudicationError) fail(error.message)
+        throw error
+    }
+    const deferredCandidates = adjudication.deferredEntries(adjudicationState).filter(entry => entry.target_file !== undefined)
+    const revivedPages = []
+    const revivalSkipped = []
+    if (deferredCandidates.length > 0) {
+        // A synthetic lock whose pin is the recorded deferral base for exactly the watchers that
+        // own a deferred page. WP9's per-page attribution turns this into one bounded extra
+        // extraction, and every other watcher keeps its real pin.
+        const syntheticLock = { ...lock, watchers: { ...lock.watchers } }
+        const owners = new Map()
+        for (const entry of deferredCandidates) {
+            if (typeof entry.base_pin !== 'string' || !/^[a-f0-9]{40}$/.test(entry.base_pin)) {
+                revivalSkipped.push({ page: entry.page, target_file: entry.target_file, reason: 'the defer entry records no source pin to re-read' })
+                continue
+            }
+            const watcher = config.watchers.find(candidate => candidate.cloud_pages.includes(entry.page))
+            if (!watcher) {
+                revivalSkipped.push({ page: entry.page, target_file: entry.target_file, reason: 'no watcher binds the deferred page any more' })
+                continue
+            }
+            owners.set(watcher.name, entry.base_pin)
+            syntheticLock.watchers[watcher.name] = { ...(lock.watchers[watcher.name] ?? {}), commit: entry.base_pin }
+        }
+        if (owners.size > 0) {
+            let revivalDiff
+            try {
+                revivalDiff = await extractCloudSourceDiff({
+                    config, lock: syntheticLock, upstream: sourceRepo, lexicon, maxDiffBytes,
+                    repositoryRoot: path.resolve(repositoryRoot),
+                })
+            } catch (error) {
+                if (!(error instanceof CloudSourceDiffError)) throw error
+                for (const entry of deferredCandidates) {
+                    const watcher = config.watchers.find(candidate => candidate.cloud_pages.includes(entry.page))
+                    if (!watcher || !owners.has(watcher.name)) continue
+                    revivalSkipped.push({
+                        page: entry.page,
+                        target_file: entry.target_file,
+                        reason: `the recorded source range ${owners.get(watcher.name)} cannot be read: ${error.code}`,
+                    })
+                }
+            }
+            if (revivalDiff !== undefined) {
+                for (const entry of deferredCandidates) {
+                    const watcher = config.watchers.find(candidate => candidate.cloud_pages.includes(entry.page))
+                    if (!watcher || !owners.has(watcher.name)) continue
+                    const revivalWatcher = revivalDiff.watchers.find(candidate => candidate.name === watcher.name)
+                    const attribution = revivalWatcher?.attributions.find(candidate => candidate.page === entry.page)
+                    const mainWatcher = diff.watchers.find(candidate => candidate.name === watcher.name)
+                    if (!revivalWatcher || !attribution || !mainWatcher) {
+                        revivalSkipped.push({ page: entry.page, target_file: entry.target_file, reason: 'the deferred source range attributes no hunk to this page' })
+                        continue
+                    }
+                    if (attribution.empty) {
+                        revivalSkipped.push({ page: entry.page, target_file: entry.target_file, reason: 'the deferred source range attributes no hunk to this page' })
+                        continue
+                    }
+                    // Replace the page's attribution with the deferred-range one and make sure the
+                    // owning watcher is not skipped as "no changed files" by the drafting loop.
+                    mainWatcher.attributions = [
+                        ...mainWatcher.attributions.filter(candidate => candidate.page !== entry.page),
+                        attribution,
+                    ]
+                    for (const change of revivalWatcher.changed) {
+                        if (!mainWatcher.changed.some(candidate => candidate.path === change.path)) mainWatcher.changed.push(change)
+                    }
+                    revivedPages.push({
+                        page: entry.page,
+                        target_file: entry.target_file,
+                        watcher: watcher.name,
+                        from: entry.base_pin,
+                        to: revivalWatcher.to,
+                        comment_id: entry.comment_id,
+                    })
+                }
+                diff.upToDate = diff.watchers.every(watcher => watcher.changed.length === 0)
+            }
+        }
+    }
+
     // The web-content pins are the build's link universe: both locked trees publish pages, so
     // the union is what a link can legitimately reach. They are commits of the docs checkout.
     const webContentLockText = readText(path.join(groupDir, 'lock.yaml'), { optional: true })
@@ -1352,7 +1447,22 @@ async function proposeCloudPages({
         fs.mkdirSync(resolvedOut, { recursive: true })
         const jsonPath = path.join(resolvedOut, 'cloud-pages-proposals.json')
         const markdownPath = path.join(resolvedOut, 'cloud-pages-proposals.md')
-        document.items = [...document.items]
+        // Both propose lanes drop what a previous `reject` suppressed (design rev 3). Body and
+        // advisory items have different suppression keys, so they are filtered separately.
+        const currentItems = [...document.items]
+        const bodyItems = currentItems.filter(item => adjudication.isBodyItem({ kind: item.kind, target_file: item.target_file }))
+        const advisoryItems = currentItems.filter(item => !adjudication.isBodyItem({ kind: item.kind, target_file: item.target_file }))
+        const kept = adjudication.filterSuppressed(adjudicationState, { items: bodyItems, advisory: advisoryItems })
+        const keptItems = [...kept.items, ...kept.advisory]
+        document.items = [...keptItems]
+        report.adjudication = {
+            mode: 'cloud-pages',
+            suppressed_items: kept.suppressed_items,
+            suppressed_advisory: kept.suppressed_advisory,
+            deferred_candidates: deferredCandidates.length,
+            revived: revivedPages,
+            revival_skipped: revivalSkipped,
+        }
         fs.writeFileSync(jsonPath, `${JSON.stringify(document, null, 2)}\n`)
         fs.writeFileSync(markdownPath,
             `${renderCloudProposalsMarkdown(document)}${renderNewPagesSection(document, registrationDir)}`)
@@ -1383,6 +1493,8 @@ async function proposeCloudPages({
             diff_truncated: diff.truncated,
             proposals: document.items.length,
             advisory: document.items.filter(item => item.proposed_content === undefined).length,
+            suppressed: kept.suppressed_items + kept.suppressed_advisory,
+            revived: revivedPages.length,
             actionable: document.items.filter(item => item.validation?.passed === true).length,
             non_actionable: document.items.filter(item => item.validation?.passed !== true).length,
             rejected: report.rejected.length,
@@ -1402,13 +1514,14 @@ async function proposeCloudPages({
         const resolvedReport = path.resolve(reportOutPath ?? path.join(resolvedOut, 'cloud-pages-propose-report.json'))
         fs.mkdirSync(path.dirname(resolvedReport), { recursive: true })
         fs.writeFileSync(resolvedReport, `${JSON.stringify(report, null, 2)}\n`)
-        console.log(`cloud-pages: ${report.summary.proposals} proposal(s) (${report.summary.actionable} actionable, ${report.summary.quarantined} quarantined, ${report.summary.over_budget} over budget); ${report.summary.files_changed} changed file(s), diffTruncated=${diff.truncated}; gate=${report.gate.status} (${report.summary.gate_builds} build(s)); repairs=${report.summary.repair_turns}; degraded=${document.degraded} -> ${jsonPath}`)
+        console.log(`cloud-pages: ${report.summary.proposals} proposal(s) (${report.summary.actionable} actionable, ${report.summary.quarantined} quarantined, ${report.summary.over_budget} over budget), ${report.summary.revived} revived deferral(s), ${report.summary.suppressed} suppressed; ${report.summary.files_changed} changed file(s), diffTruncated=${diff.truncated}; gate=${report.gate.status} (${report.summary.gate_builds} build(s)); repairs=${report.summary.repair_turns}; degraded=${document.degraded} -> ${jsonPath}`)
         return { document, report, jsonPath, markdownPath, reportPath: resolvedReport }
     }
 
-    if (diff.upToDate) {
+    if (diff.upToDate && revivedPages.length === 0) {
         // A legitimate no-op: no watcher matched a changed file, so there is nothing to draft
-        // and no model call. The artifacts still exist so the lane always finds them.
+        // and no model call. A pending deferral is the one exception and is revived above. The
+        // artifacts still exist so the lane always finds them.
         for (const outcome of pageOutcomes.values()) outcome.gate = { status: 'up_to_date', diagnostics: [] }
         report.gate = { status: 'no_op', builds: [], sandbox: 'none', max_builds: maxGateBuilds }
         return writeArtifacts()

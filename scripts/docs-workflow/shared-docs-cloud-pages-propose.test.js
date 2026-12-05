@@ -1777,3 +1777,66 @@ test('v2: the first watcher to declare a page owns it, even when it has no hunks
         assert.equal(thread.turns.length, 0, 'a page owned by an empty first declaration is not drafted')
     } finally { await cleanup() }
 })
+
+// ---------------------------------------------------------------------------------------
+// CA-WP7: the lane reads the adjudication ledger and revives deferred pages
+// ---------------------------------------------------------------------------------------
+
+const { adjudication } = require('../../scripts/lib/cloud-adjudication-state')
+
+function writeAdjudicationLedger(groupDir, group, decisions) {
+    const built = adjudication.buildAdjudicationSnapshot({
+        group, mode: 'cloud-pages', staged: true,
+        prHead: 'e'.repeat(40),
+        items: [], advisory: [], bodies: {}, decisions,
+    })
+    assert.equal('snapshot' in built, true, 'errors' in built ? built.errors.join('; ') : '')
+    writeFileSync(path.join(groupDir, adjudication.adjudicationFileName('cloud-pages')),
+        adjudication.serializeAdjudicationSnapshot(built.snapshot))
+}
+
+const cloudDecision = overrides => ({
+    comment_id: '9', decided_at: '2026-12-05T00:00:00.000Z',
+    proposals_sha256: 'f'.repeat(64), pr_head: 'e'.repeat(40),
+    id: 'cp-old', page: TS.page, kind: 'update_cloud_page',
+    target_file: TS.file, action: 'defer', base_pin: '', head_pin: '',
+    ...overrides,
+})
+
+test('a rejected cloud page is dropped from the proposals document', SLOW, async () => {
+    const { root, cleanup } = await temp('cloud-pages-suppress-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        writeAdjudicationLedger(fixture.groupDir, TS.group, [cloudDecision({
+            action: 'reject', reason: 'internal utility class',
+            base_pin: fixture.from, head_pin: fixture.to,
+        })])
+        const result = await run(fixture, { runThread: fakeThread({ [TS.page]: draftedBody(TS) }) })
+        assert.equal(result.report.summary.suppressed, 1)
+        assert.equal(result.report.summary.revived, 0)
+        assert.equal(result.document.items.some(item => item.page === TS.page), false)
+        assert.equal(result.report.adjudication.suppressed_items, 1)
+    } finally { await cleanup() }
+})
+
+test('a deferred cloud page is re-proposed with no new upstream change', SLOW, async () => {
+    const { root, cleanup } = await temp('cloud-pages-revive-')
+    try {
+        // The lock already sits at the deferred range's head, so the normal diff is empty and
+        // only the ledger-driven revival can produce the page.
+        const fixture = await writeFixture(root, { pin: 'to' })
+        process.env[API_KEY_ENV] = 'k'
+        writeAdjudicationLedger(fixture.groupDir, TS.group, [cloudDecision({
+            base_pin: fixture.from, head_pin: fixture.to,
+        })])
+        const sink = []
+        const result = await run(fixture, { runThread: fakeThread({ [TS.page]: draftedBody(TS) }, sink) })
+        assert.equal(result.report.summary.revived, 1)
+        assert.equal(result.report.adjudication.revived.length, 1)
+        assert.equal(result.report.adjudication.revived[0].from, fixture.from)
+        assert.ok(result.document.items.some(item => item.page === TS.page))
+        assert.equal(result.report.summary.suppressed, 0)
+        assert.ok(sink.some(turn => turn.unit.page === TS.page), 'the revived page reached a writing unit')
+    } finally { await cleanup() }
+})

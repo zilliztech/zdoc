@@ -372,8 +372,22 @@ test('--stage writes only the accepted fragment and stages exactly that path', {
         assert.equal(await readFile(path.join(fixture.group, 'content', FRAGMENT_A), 'utf8'), UPDATED_A)
         assert.equal(await readFile(path.join(fixture.group, 'content', FRAGMENT_B), 'utf8'), GOOD_B)
         assert.equal(await readFile(path.join(fixture.group, 'content', 'unrelated.md'), 'utf8'), 'Untouched fragment.\n')
-        assert.deepEqual(git(root, ['status', '--porcelain']).split('\n'), [`M  shared-docs/node/content/${FRAGMENT_A}`])
+        // The staged commit set is the fragment plus its adjudication snapshot (CA-WP7).
+        assert.deepEqual(git(root, ['status', '--porcelain']).split('\n').sort(), [
+            'A  shared-docs/node/cloud-proposals-adjudication.json',
+            `M  shared-docs/node/content/${FRAGMENT_A}`,
+        ])
         assert.equal(result.report.accepted[0].already_matching, false)
+        const snapshot = JSON.parse(await readFile(path.join(fixture.group, 'cloud-proposals-adjudication.json'), 'utf8'))
+        assert.equal(snapshot.schema_version, 1)
+        assert.equal(snapshot.mode, 'shared-page')
+        assert.equal(snapshot.staged, true)
+        assert.equal(snapshot.pr_head, git(root, ['rev-parse', 'HEAD']))
+        assert.deepEqual(snapshot.items.map(item => item.id), ['cp-001'])
+        assert.equal(snapshot.items[0].content_sha256.length, 64)
+        assert.equal(snapshot.decisions.length, 0)
+        assert.equal(result.report.adjudication.items, 1)
+        assert.match(await readFile(path.join(fixture.outDir, 'adjudication-template.md'), 'utf8'), /cloud-proposals-adjudication begin/)
     } finally { await cleanup() }
 })
 
@@ -389,7 +403,10 @@ test('--stage is idempotent on an already-matching fragment', { timeout: 60_000 
         const second = await run(fixture, { stage: true, buildRunner: acceptingBuild([]) })
         assert.equal(second.report.counts.accepted, 1)
         assert.equal(second.report.accepted[0].already_matching, true)
-        assert.deepEqual(git(root, ['status', '--porcelain']).split('\n'), [`M  shared-docs/node/content/${FRAGMENT_A}`])
+        assert.deepEqual(git(root, ['status', '--porcelain']).split('\n').sort(), [
+            'A  shared-docs/node/cloud-proposals-adjudication.json',
+            `M  shared-docs/node/content/${FRAGMENT_A}`,
+        ])
         assert.equal(git(root, ['diff', '--cached', '--', `shared-docs/node/content/${FRAGMENT_A}`]), diffAfterFirst)
         assert.equal(await readFile(path.join(fixture.group, 'content', FRAGMENT_A), 'utf8'), UPDATED_A)
     } finally { await cleanup() }
@@ -431,7 +448,10 @@ test('the real shared-docs build accepts the sound fragment and rolls back the b
         // Only the accepted fragment reached the group; the broken one stays at its pin.
         assert.equal(await readFile(path.join(fixture.group, 'content', FRAGMENT_A), 'utf8'), UPDATED_A)
         assert.equal(await readFile(path.join(fixture.group, 'content', FRAGMENT_B), 'utf8'), GOOD_B)
-        assert.equal(git(root, ['status', '--porcelain']).trim(), `M  shared-docs/node/content/${FRAGMENT_A}`)
+        assert.deepEqual(git(root, ['status', '--porcelain']).trim().split('\n').sort(), [
+            'A  shared-docs/node/cloud-proposals-adjudication.json',
+            `M  shared-docs/node/content/${FRAGMENT_A}`,
+        ])
         const markdown = await readFile(path.join(fixture.outDir, 'cloud-patch-staging.md'), 'utf8')
         assert.match(markdown, /### Staged fragments/)
         assert.match(markdown, /### Rolled back/)
@@ -462,4 +482,66 @@ test('buildDiagnostic keeps the diagnostic lines and bounds the tail', () => {
     assert.match(diagnostic, /LINK_UNRESOLVED/)
     assert.match(diagnostic, /PRODUCT_NAME_FOUND/)
     assert.ok(buildDiagnostic('x'.repeat(5000), '').length <= 2000 + 32)
+})
+// ---------------------------------------------------------------------------------------
+// CA-WP7: the snapshot the reviewer replies against
+// ---------------------------------------------------------------------------------------
+
+const { adjudication } = require('../../scripts/lib/cloud-adjudication-state')
+
+test('--stage writes the adjudication snapshot and the reply template', { timeout: 60_000 }, async () => {
+    const { root, cleanup } = await temp('stage-cloud-snapshot-')
+    try {
+        const fixture = await writeFixture(root)
+        const reportPath = path.join(root, 'cloud-propose-report.json')
+        await writeFile(reportPath, JSON.stringify({
+            schema_version: 1, kind: 'shared-docs-cloud-propose', group: 'node',
+            units: [
+                { page: PAGE, file: FRAGMENT_A, content_file: FRAGMENT_A, status: 'passed' },
+                { page: OTHER_PAGE, file: 'other.md', content_file: 'other.md', status: 'no_body', reason: 'the declared fragment is missing' },
+            ],
+        }, null, 2))
+        await writeProposals(fixture, [proposal()])
+        const result = await run(fixture, { stage: true, reportPath, buildRunner: acceptingBuild([]) })
+        const snapshotPath = path.join(fixture.group, 'cloud-proposals-adjudication.json')
+        assert.equal(existsSync(snapshotPath), true)
+        const snapshot = JSON.parse(await readFile(snapshotPath, 'utf8'))
+        assert.equal(snapshot.mode, 'shared-page')
+        assert.equal(snapshot.staged, true)
+        assert.equal(snapshot.pr_head, git(root, ['rev-parse', 'HEAD']))
+        assert.deepEqual(snapshot.items.map(item => item.id), ['cp-001'])
+        assert.equal(snapshot.items[0].target_file, FRAGMENT_A)
+        assert.equal(snapshot.items[0].new_page, false)
+        assert.equal(snapshot.items[0].content_sha256.length, 64)
+        assert.equal(snapshot.items[0].preservation.headings_before >= 0, true)
+        assert.equal(snapshot.not_proposed.length, 1)
+        assert.equal(snapshot.not_proposed[0].status, 'no_body')
+        assert.equal(snapshot.decisions.length, 0)
+        assert.equal(result.report.adjudication.items, 1)
+        assert.match(await readFile(path.join(fixture.outDir, 'adjudication-template.md'), 'utf8'), /"action": "accept"/)
+    } finally { await cleanup() }
+})
+
+test('a re-run preserves the human decision ledger', { timeout: 60_000 }, async () => {
+    const { root, cleanup } = await temp('stage-cloud-ledger-')
+    try {
+        const fixture = await writeFixture(root)
+        await writeProposals(fixture, [proposal()])
+        await run(fixture, { stage: true, buildRunner: acceptingBuild([]) })
+        const snapshotPath = path.join(fixture.group, 'cloud-proposals-adjudication.json')
+        const first = JSON.parse(await readFile(snapshotPath, 'utf8'))
+        const decision = {
+            comment_id: '7', decided_at: '2026-12-05T00:00:00.000Z',
+            proposals_sha256: first.proposals_sha256, pr_head: first.pr_head,
+            id: 'cp-001', page: PAGE, kind: 'update_transform_fragment',
+            action: 'reject', reason: 'duplicates the page body', target_file: FRAGMENT_A,
+        }
+        await writeFile(snapshotPath, adjudication.serializeAdjudicationSnapshot({ ...first, decisions: [decision] }))
+        git(root, ['add', '.'])
+        git(root, ['-c', 'commit.gpgsign=false', 'commit', '--quiet', '-m', 'decision'])
+        await run(fixture, { stage: true, buildRunner: acceptingBuild([]) })
+        const second = JSON.parse(await readFile(snapshotPath, 'utf8'))
+        assert.deepEqual(second.decisions, [decision])
+        assert.equal(second.proposals_sha256, first.proposals_sha256)
+    } finally { await cleanup() }
 })

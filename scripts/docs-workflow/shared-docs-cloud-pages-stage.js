@@ -40,6 +40,12 @@ const { parseGroupManual } = require('./shared-docs-manual-decide')
 const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')
 const { loadTypeScript } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'load-typescript'))
 const {
+    CloudAdjudicationError,
+    adjudication,
+    resolvePrHead,
+    writeAdjudicationSnapshot,
+} = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'cloud-adjudication-state'))
+const {
     parseCloudSourceConfig,
     parseCloudSourceLock,
     planCloudSourceLock,
@@ -57,7 +63,7 @@ const STAGEABLE_KIND = 'update_cloud_page'
 const SAFE_CONTENT_FILENAME = /^[A-Za-z0-9][A-Za-z0-9._-]*\.md$/
 
 function usage() {
-    return 'Usage: node scripts/docs-workflow/shared-docs-cloud-pages-stage.js --proposals <cloud-pages-proposals.json> --report <cloud-pages-propose-report.json> --shared-docs <groupDir> --out <dir> [--stage]'
+    return 'Usage: node scripts/docs-workflow/shared-docs-cloud-pages-stage.js --proposals <cloud-pages-proposals.json> --report <cloud-pages-propose-report.json> --shared-docs <groupDir> --out <dir> [--pr-head <commit>] [--stage]'
 }
 
 function fail(message) {
@@ -239,6 +245,154 @@ function validateHeads(heads, label) {
     })
 }
 
+/** The first CA-WP9 attribution string for a page, if the propose report carries one. */
+function matchedByForPage(proposeReport, page) {
+    const entry = Array.isArray(proposeReport?.pages)
+        ? proposeReport.pages.find(candidate => candidate && candidate.page === page)
+        : undefined
+    const attribution = entry?.attribution
+    if (!attribution) return undefined
+    if (Array.isArray(attribution.matched_by) && attribution.matched_by.length > 0) return attribution.matched_by[0]
+    if (Array.isArray(attribution.discovered) && attribution.discovered.length > 0) return `discovered: ${attribution.discovered[0]}`
+    if (Array.isArray(attribution.path_only) && attribution.path_only.length > 0) return 'path-only'
+    return undefined
+}
+
+/**
+ * Candidates the lane could not propose at all (global review gap 7): `unit_too_large`,
+ * `no_body`, `filename_unusable`, a failed check, and the like. The propose report's per-page
+ * `gate.status` and per-unit `status` are the only record; without this section the page is
+ * invisible in the PR body while its sibling pages advance the pin.
+ */
+function collectNotProposed(proposeReport, adjudicatedPages) {
+    const entries = []
+    const unitStatus = new Map()
+    for (const unit of Array.isArray(proposeReport?.units) ? proposeReport.units : []) {
+        if (unit && typeof unit.page === 'string' && typeof unit.status === 'string') unitStatus.set(unit.page, unit)
+    }
+    for (const page of Array.isArray(proposeReport?.pages) ? proposeReport.pages : []) {
+        if (!page || typeof page.page !== 'string') continue
+        if (adjudicatedPages.has(page.page)) continue
+        const gate = page.gate ?? {}
+        const unit = unitStatus.get(page.page)
+        // `up_to_date` is not a page-level failure: the whole run had no diff.
+        if (gate.status === 'validated' || gate.status === 'advisory' || gate.status === 'up_to_date' || gate.status === 'not_applicable') continue
+        const status = unit?.status ?? gate.reason ?? gate.status ?? 'not_proposed'
+        const reason = typeof unit?.reason === 'string'
+            ? unit.reason
+            : Array.isArray(gate.diagnostics) && gate.diagnostics.length > 0 ? gate.diagnostics[0] : undefined
+        entries.push({
+            page: page.page,
+            ...(typeof page.content_file === 'string' ? { target_file: page.content_file } : {}),
+            status: String(status),
+            ...(reason ? { reason } : {}),
+        })
+    }
+    return entries.sort((left, right) => (left.page < right.page ? -1 : left.page > right.page ? 1 : 0))
+}
+
+/**
+ * The adjudication snapshot for this staging run (CA-WP7).
+ *
+ * Every staged page and every build-validated new page is an item; every advisory kind is an
+ * advisory entry. A new page carries its body in both modes (the lane never writes it, so the
+ * snapshot is the only durable copy — global review gap 2). The channel is the descriptive one
+ * for a registered page and `next` for a new page (D6). Existing decisions are preserved by the
+ * writer, so a rejection survives every later run.
+ */
+function writeAdjudication({ groupDir, gitRoot, groupName, document, selection, manual, proposeReport, originals, prHead, buildCount }) {
+    const cloudPages = manual?.cloud_pages ?? {}
+    // Per-page source range: the owning watcher's pin and head. A deferral records these so the
+    // next run can re-read exactly the range it deferred (global review gap 1). A watcher that
+    // resolved several heads (`multiple`) has no single range to record and omits them.
+    const pinsForPage = page => {
+        const outcome = Array.isArray(proposeReport?.pages) ? proposeReport.pages.find(entry => entry?.page === page) : undefined
+        const head = Array.isArray(proposeReport?.heads) && typeof outcome?.watcher === 'string'
+            ? proposeReport.heads.find(entry => entry?.name === outcome.watcher)
+            : undefined
+        const pins = {}
+        if (typeof head?.from === 'string' && /^[a-f0-9]{40}$/.test(head.from)) pins.base_pin = head.from
+        if (typeof head?.head === 'string' && /^[a-f0-9]{40}$/.test(head.head)) pins.head_pin = head.head
+        return pins
+    }
+    const items = []
+    const bodies = new Map()
+    for (const entry of selection.staged) {
+        items.push({
+            id: entry.id,
+            page: entry.page,
+            kind: 'update_cloud_page',
+            target_file: entry.file,
+            channel: cloudPages[entry.page]?.channel ?? 'both',
+            new_page: false,
+            matched_by: matchedByForPage(proposeReport, entry.page),
+            summary: entry.summary ?? 'Refresh a Cloud-only page.',
+            evidence: [],
+            gate: `build-proven (${buildCount} build(s))`,
+            preservation: adjudication.computePreservationDelta(originals.get(entry.file) ?? '', entry.content, {
+                page: entry.page,
+                file: entry.file,
+            }),
+            ...pinsForPage(entry.page),
+        })
+        bodies.set(entry.id, entry.content)
+    }
+    for (const item of document.items) {
+        if (!isPlainObject(item) || item.new_page !== true || item.validation?.passed !== true) continue
+        if (typeof item.id !== 'string' || typeof item.page !== 'string' || typeof item.target_file !== 'string') continue
+        if (typeof item.proposed_content !== 'string' || item.proposed_content.trim() === '') continue
+        items.push({
+            id: item.id,
+            page: item.page,
+            kind: item.kind,
+            target_file: item.target_file,
+            channel: item.channel ?? 'next',
+            new_page: true,
+            matched_by: matchedByForPage(proposeReport, item.page),
+            summary: item.summary ?? 'New Cloud-only page.',
+            evidence: Array.isArray(item.evidence) ? item.evidence : [],
+            gate: 'build-proven in the sandbox; not written to this branch',
+            ...pinsForPage(item.page),
+        })
+        bodies.set(item.id, item.proposed_content)
+    }
+    const advisory = []
+    for (const item of document.items) {
+        if (!isPlainObject(item)) continue
+        if (item.validation?.passed !== true) continue
+        if (adjudication.isBodyItem({ kind: item.kind, target_file: item.target_file })) continue
+        if (typeof item.id !== 'string' || typeof item.page !== 'string' || typeof item.kind !== 'string') continue
+        advisory.push({
+            id: item.id,
+            page: item.page,
+            kind: item.kind,
+            summary: typeof item.summary === 'string' ? item.summary : item.kind,
+            matched_by: matchedByForPage(proposeReport, item.page),
+        })
+    }
+    const adjudicatedPages = new Set(items.map(item => item.page))
+    const written = writeAdjudicationSnapshot({
+        groupDir,
+        group: groupName,
+        mode: 'cloud-pages',
+        build: decisions => adjudication.buildAdjudicationSnapshot({
+            group: groupName,
+            mode: 'cloud-pages',
+            staged: true,
+            prHead,
+            ...(typeof document.base_pin === 'string' ? { basePin: document.base_pin } : {}),
+            ...(typeof document.head_pin === 'string' ? { headPin: document.head_pin } : {}),
+            items,
+            advisory,
+            bodies,
+            decisions,
+            notProposed: collectNotProposed(proposeReport, adjudicatedPages),
+        }),
+    })
+    const relative = path.relative(gitRoot, written.path).split(path.sep).join('/')
+    return { ...written, path: relative }
+}
+
 /** Deterministic, PR-body-ready rendering: no timestamps, stable section and item order. */
 function renderStagingMarkdown(report) {
     const lines = [
@@ -292,6 +446,7 @@ async function stageCloudPages({
     sharedDocsPath = 'shared-docs',
     outDir,
     stage = false,
+    prHead = undefined,
 } = {}) {
     if (!proposalsPath || !reportPath || !sharedDocsPath || !outDir) fail(usage())
     const groupDir = path.resolve(process.cwd(), sharedDocsPath)
@@ -366,7 +521,42 @@ async function stageCloudPages({
     const wouldAdvance = nextLockText !== lockText
 
     const selection = selectItems({ document, manual, groupDir })
+    // The preservation signal needs the bytes each staged page had before this run; read them
+    // before the write replaces them.
+    const originals = new Map()
+    for (const entry of selection.staged) {
+        try {
+            originals.set(entry.file, fs.readFileSync(entry.absolute_path, 'utf8'))
+        } catch (error) {
+            if (error.code !== 'ENOENT') throw error
+            originals.set(entry.file, '')
+        }
+    }
     const applied = stage ? applyStaged({ staged: selection.staged }) : { written: new Set() }
+
+    // The adjudication snapshot ships in the same commit set as the staged pages and the lock.
+    // A report-only run, or a run that staged nothing (no commit would carry it), writes nothing.
+    let adjudicationResult
+    if (stage && selection.staged.length > 0) {
+        try {
+            adjudicationResult = writeAdjudication({
+                groupDir,
+                gitRoot: process.cwd(),
+                groupName,
+                document,
+                selection,
+                manual,
+                proposeReport,
+                originals,
+                prHead: prHead ?? resolvePrHead(groupDir),
+                buildCount: Array.isArray(proposeReport.gate?.builds) ? proposeReport.gate.builds.length : 0,
+            })
+        } catch (error) {
+            applied.restore?.()
+            if (error instanceof CloudAdjudicationError) fail(error.message)
+            throw error
+        }
+    }
 
     // A pin may only advance together with content a human will review in this PR. Without a
     // staged page the pin stays behind, so the identical source range is re-proposed next run.
@@ -434,6 +624,15 @@ async function stageCloudPages({
             })),
         },
         written: [...applied.written].map(displayPath).sort(),
+        adjudication: adjudicationResult === undefined ? undefined : {
+            path: adjudicationResult.path,
+            written: adjudicationResult.written,
+            proposals_sha256: adjudicationResult.snapshot.proposals_sha256,
+            pr_head: adjudicationResult.snapshot.pr_head,
+            items: adjudicationResult.snapshot.items.length,
+            advisory: adjudicationResult.snapshot.advisory.length,
+            not_proposed: adjudicationResult.snapshot.not_proposed.length,
+        },
     }
     const resolvedOut = path.resolve(outDir)
     fs.mkdirSync(resolvedOut, { recursive: true })
@@ -441,8 +640,13 @@ async function stageCloudPages({
     const markdownPath = path.join(resolvedOut, REPORT_MARKDOWN)
     fs.writeFileSync(jsonPath, `${JSON.stringify(report, null, 2)}\n`)
     fs.writeFileSync(markdownPath, `${renderStagingMarkdown(report)}\n`)
+    // Rendered from the snapshot itself; the workflow places it before any truncatable appendix.
+    if (adjudicationResult !== undefined) {
+        fs.writeFileSync(path.join(resolvedOut, 'adjudication-template.md'),
+            adjudication.renderAdjudicationTemplate(adjudicationResult.snapshot))
+    }
     console.log(`cloud page staging (${stage ? 'staged' : 'report only'}): ${report.counts.staged} staged / ${report.counts.not_staged} not staged / ${report.counts.new_pages} new page(s) from ${report.counts.items} item(s); lock ${lockAdvanced ? 'advanced' : 'unchanged'} -> ${jsonPath}`)
-    return { report, jsonPath, markdownPath }
+    return { report, jsonPath, markdownPath, adjudicationPath: adjudicationResult?.path, adjudicationSnapshot: adjudicationResult?.snapshot }
 }
 
 async function main() {
@@ -451,7 +655,7 @@ async function main() {
         process.stdout.write(`${usage()}\n`)
         return
     }
-    const known = new Set(['proposals', 'report', 'shared-docs', 'out', 'stage', 'help'])
+    const known = new Set(['proposals', 'report', 'shared-docs', 'out', 'stage', 'pr-head', 'help'])
     for (const key of args.keys()) if (!known.has(key)) fail(`${usage()}\nunknown option: --${key}`)
     await stageCloudPages({
         proposalsPath: args.get('proposals'),
@@ -459,6 +663,7 @@ async function main() {
         sharedDocsPath: args.get('shared-docs') ?? 'shared-docs',
         outDir: args.get('out'),
         stage: args.get('stage') === 'true',
+        prHead: args.get('pr-head') ?? undefined,
     })
 }
 
@@ -474,6 +679,9 @@ module.exports = {
     selectItems,
     resolveContentTarget,
     applyStaged,
+    writeAdjudication,
+    collectNotProposed,
+    matchedByForPage,
     renderStagingMarkdown,
     validateHeads,
     STAGEABLE_KIND,
