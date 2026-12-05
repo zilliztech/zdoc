@@ -1789,6 +1789,30 @@
       "reason": "The layer-2 cloud-pages lane has two halves. The drafting agent reads the cloud-source contract and source diff (CA-WP4), writes one page per sandboxed writing unit (CA-WP8: declared materials only, one draft.md and optional flags.json collected as text, bounded repair from the link and build diagnostics, unit_too_large instead of truncation), and proves every draft with the real whole-group `shared-docs build` in a throwaway sandbox. The deterministic staging step is the only writer: it re-derives each page's content file from manual.yaml, refuses anything but a high-confidence build-validated draft of a registered page, writes the proposed bytes exactly, never writes manual.yaml or creates a new page, and advances the cloud-source pin only alongside a staged page. The workflow that calls both, and the node pilot's cloud-source config plus lock, ride the same gate so a change can never silently leave the refresh lane unmapped. Both node --test suites spawn the real build or the real CLI, so the grouped shared-docs suite must stay green alongside them."
     },
     {
+      "id": "shared-docs-adjudication",
+      "paths": [
+        "scripts/docs-workflow/shared-docs-adjudicate-proposals.js",
+        "scripts/docs-workflow/shared-docs-adjudicate-proposals.test.js",
+        "scripts/lib/cloud-adjudication-state.js",
+        ".github/workflows/shared-docs-proposals-adjudicate.yml",
+        ".github/workflows/_shared-docs-adjudicate-apply.yml"
+      ],
+      "focusedTests": [
+        "pnpm test:shared-docs",
+        "node --test scripts/docs-workflow/shared-docs-adjudicate-proposals.test.js",
+        "node --test scripts/docs-workflow/shared-docs-cloud-pages-stage.test.js",
+        "node --test scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm typecheck",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The PR-comment adjudication executor turns a human's decision into a deterministic commit on a shared-docs candidate branch, so its identity predicates, revision binding, file-level revert with a build proof, surgical manual.yaml registration, append-only ledger and idempotency are all contract surfaces. The gate workflow and its internal reusable writer ride the same area: the workflow decides who may adjudicate and the reusable joins the scheduled lane's per-group lock. The core schema (packages/docs-tooling/src/shared-docs/**) is covered by the shared-docs area; this entry pins the node-level executor suite and the two staging suites that write the snapshot."
+    },
+    {
       "id": "shared-guides-upstream-update",
       "paths": [
         ".github/workflows/shared-guides-update.yml",

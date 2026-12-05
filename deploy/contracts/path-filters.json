@@ -165,7 +165,11 @@
         ".github/workflows/shared-docs-cloud-pages-refresh.yml",
         "scripts/docs-workflow/shared-docs-cloud-pages-stage*",
         "scripts/docs-workflow/shared-docs-cloud-pages-config*",
-        "scripts/docs-workflow/shared-docs-cloud-param-audit*"
+        "scripts/docs-workflow/shared-docs-cloud-param-audit*",
+        ".github/workflows/shared-docs-proposals-adjudicate.yml",
+        ".github/workflows/_shared-docs-adjudicate-apply.yml",
+        "scripts/docs-workflow/shared-docs-adjudicate-proposals*",
+        "scripts/lib/cloud-adjudication-state.js"
       ],
       "checks": [
         "build:en",
@@ -212,7 +216,9 @@
         ".github/workflows/shared-docs-pin-drift-watchdog.yml",
         ".github/workflows/shared-docs-manual-update.yml",
         ".github/workflows/shared-docs-cloud-pages-refresh.yml",
-        "scripts/translation/**"
+        "scripts/translation/**",
+        ".github/workflows/shared-docs-proposals-adjudicate.yml",
+        ".github/workflows/_shared-docs-adjudicate-apply.yml"
       ],
       "checks": [
         "build:en",
