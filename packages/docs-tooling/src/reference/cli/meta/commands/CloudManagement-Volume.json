@@ -308,23 +308,25 @@
         "deprecatedSince": false,
         "beta": false
       },
-      "summary": "This operation applys (attach) a volume to a project.",
-      "synopsis": "zilliz volume apply [OPTIONS]",
-      "examples": "zilliz volume apply --name my-volume --project-id proj-xxxx",
+      "summary": "This operation returns temporary upload credentials for a managed volume path.",
+      "synopsis": "zilliz volume apply [OPTIONS]\n[--path <value>]",
+      "examples": "# Request credentials for a subdirectory\nzilliz volume apply --name my-volume --path data/2026-10/\n\n# Request credentials for the volume root\nzilliz volume apply --name my-volume",
       "x-i18n": {
         "zh-CN": {
-          "summary": "此操作会将卷附加到项目。",
+          "summary": "此操作会为托管 Volume 的路径返回临时上传凭据。",
           "options": {
-            "--name": "    卷名称。",
-            "--project-id": "    要将该卷附加到的项目 ID。"
-          }
+            "--name": "    指定 Volume 名称。",
+            "--path": "    指定 Volume 内用于上传的目录，例如 `data/2026-10/`。默认为 Volume 根目录。"
+          },
+          "description": "响应包含 endpoint、bucket、远程路径和 STS 凭据，可用于直接向 Volume 上传数据。使用 `--path` 请求子目录的凭据；默认使用 Volume 根目录。"
         },
         "ja-JP": {
-          "summary": "この操作はボリュームをプロジェクトに適用（アタッチ）します。",
+          "summary": "この操作はマネージドボリュームのパスに対する一時アップロード認証情報を返します。",
           "options": {
-            "--name": "    ボリューム名。",
-            "--project-id": "    ボリュームをアタッチするプロジェクト ID。"
-          }
+            "--name": "    ボリューム名を指定します。",
+            "--path": "    アップロード先のボリューム内ディレクトリを指定します（例: `data/2026-10/`）。デフォルトはボリュームのルートです。"
+          },
+          "description": "レスポンスには、ボリュームに直接データをアップロードするためのエンドポイント、バケット、リモートパス、STS 認証情報が含まれます。`--path` でサブディレクトリの認証情報を要求できます。デフォルトはボリュームのルートです。"
         }
       },
       "options": [
@@ -339,14 +341,15 @@
         },
         {
           "kind": "option",
-          "flag": "--project-id",
+          "flag": "--path",
           "aliases": [],
           "type": "string",
           "required": false,
           "requiredUnless": null,
-          "description": "    Project ID to attach the volume to."
+          "description": "    Indicates the directory inside the volume to upload into, for example `data/2026-10/`. Defaults to the volume root."
         }
-      ]
+      ],
+      "description": "The response includes the endpoint, bucket, remote path, and STS credentials that you can use to upload data directly to the volume. Use `--path` to request credentials for a subdirectory; the volume root is used by default."
     },
     {
       "command": "zilliz volume describe",
@@ -389,6 +392,167 @@
           "required": true,
           "requiredUnless": null,
           "description": "    Volume name."
+        }
+      ]
+    },
+    {
+      "command": "zilliz volume upload",
+      "h1": "upload",
+      "dir": "CloudManagement/CloudManagement-Volume",
+      "baseName": "Volume-upload",
+      "slug": "/cli/cli/Volume-upload",
+      "sidebarLabel": "upload",
+      "title": "upload | Cloud",
+      "order": 6,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation uploads a local file or directory into a volume.",
+      "synopsis": "zilliz volume upload\n--name <value>\n--source <value>\n[--path <value>]\n[--concurrency <value>]\n[--part-size <value>]\n[--policy <value>]\n[--max-retries <value>]\n[--api-key <value>]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "# Upload a directory to the volume root\nzilliz volume upload --name my-volume --source ./data\n\n# Upload into a subdirectory and skip files that already exist\nzilliz volume upload --name my-volume --source ./data --path imports/2026-12 --policy skip-if-exists",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会将本地文件或目录上传到 Volume。",
+          "description": "文件会上传到 Volume 根目录，或上传到 `--path` 指定的目录。大文件会以分片方式上传，`--part-size` 用于设置分片大小（MiB）。\n\n`--policy` 用于控制目标位置已存在文件时的行为：`overwrite`、`skip-if-exists`、`skip-if-same-size` 或 `size-and-mtime`。",
+          "options": {
+            "--name": "    指定 Volume 名称。",
+            "--source": "    指定要上传的本地文件或目录。",
+            "--path": "    指定 Volume 内的目录。默认为 Volume 根目录。",
+            "--concurrency": "    指定并发上传请求数。",
+            "--part-size": "    指定分片大小（MiB），范围为 5 到 5120。默认自动选择。",
+            "--policy": "    指定已存在文件的处理方式：`overwrite`、`skip-if-exists`、`skip-if-same-size` 或 `size-and-mtime`。",
+            "--max-retries": "    指定存储请求失败时的重试次数。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はローカルファイルまたはディレクトリをボリュームにアップロードします。",
+          "description": "ファイルはボリュームのルート、または `--path` を指定した場合はそのディレクトリにアップロードされます。大きなファイルはマルチパートでアップロードされ、`--part-size` でパートサイズ（MiB）を指定します。\n\n`--policy` は、対象に既存ファイルがある場合の動作を指定します: `overwrite`、`skip-if-exists`、`skip-if-same-size`、`size-and-mtime`。",
+          "options": {
+            "--name": "    ボリューム名を指定します。",
+            "--source": "    アップロードするローカルファイルまたはディレクトリを指定します。",
+            "--path": "    ボリューム内のディレクトリを指定します。デフォルトはボリュームのルートです。",
+            "--concurrency": "    同時アップロードリクエスト数を指定します。",
+            "--part-size": "    マルチパートのパートサイズを MiB で指定します（5〜5120）。デフォルトでは自動的に選択されます。",
+            "--policy": "    既存ファイルの処理方法を指定します: `overwrite`、`skip-if-exists`、`skip-if-same-size`、`size-and-mtime`。",
+            "--max-retries": "    ストレージリクエスト失敗時の再試行回数を指定します。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "Files are uploaded under the volume root, or under `--path` when it is given. Large files are uploaded in multipart parts; `--part-size` sets the part size in MiB.\n\nThe `--policy` option controls what happens when a file already exists at the target: `overwrite`, `skip-if-exists`, `skip-if-same-size`, or `size-and-mtime`.",
+      "options": [
+        {
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the volume name.",
+          "kind": "option"
+        },
+        {
+          "flag": "--source",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the local file or directory to upload.",
+          "kind": "option"
+        },
+        {
+          "flag": "--path",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the directory inside the volume. Defaults to the volume root.",
+          "kind": "option"
+        },
+        {
+          "flag": "--concurrency",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of concurrent upload requests.",
+          "kind": "option"
+        },
+        {
+          "flag": "--part-size",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the multipart part size in MiB, from 5 to 5120. By default the size is chosen automatically.",
+          "kind": "option"
+        },
+        {
+          "flag": "--policy",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates how to handle files that already exist: `overwrite`, `skip-if-exists`, `skip-if-same-size`, or `size-and-mtime`.",
+          "kind": "option"
+        },
+        {
+          "flag": "--max-retries",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of retries for a failed storage request.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
         }
       ]
     }

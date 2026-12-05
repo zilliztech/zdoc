@@ -55,6 +55,16 @@
       ]
     },
     {
+      "label": "Access Control",
+      "dir": "AccessControl",
+      "groups": [
+        {
+          "label": "ACL",
+          "dir": "AccessControl-ACL"
+        }
+      ]
+    },
+    {
       "label": "Configuration",
       "dir": "Configuration",
       "groups": [

@@ -283,7 +283,7 @@
           "flag": "--plan",
           "aliases": [],
           "type": "string",
-          "required": false,
+          "required": true,
           "requiredUnless": null,
           "description": "    Indicates a target subscription plan. Possible values: <include lang=\"en-US\">`Serverless`, `Standard`, </include>`Enterprise`."
         }
@@ -334,7 +334,7 @@
           "flag": "--project-id",
           "aliases": [],
           "type": "string",
-          "required": false,
+          "required": true,
           "requiredUnless": null,
           "description": "    Specifies the project ID to bind additional regions to."
         },
@@ -355,6 +355,136 @@
           "required": false,
           "requiredUnless": null,
           "description": "    Specifies an API key for this command. This value overrides the environment or configured API key."
+        }
+      ]
+    },
+    {
+      "command": "zilliz project delete",
+      "h1": "delete",
+      "dir": "CloudManagement/CloudManagement-Project",
+      "baseName": "Project-delete",
+      "slug": "/cli/cli/Project-delete",
+      "sidebarLabel": "delete",
+      "title": "delete | Cloud",
+      "order": 6,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation deletes an empty project.",
+      "synopsis": "zilliz project delete\n--project-id <value>\n[--output <value>]\n[--no-header]\n[--query <value>]\n[--api-key <value>]\n[--wait]\n[--body <value>]\n[--yes]",
+      "examples": "# Delete a project after confirmation\nzilliz project delete --project-id proj-xxxxxxxx\n\n# Skip the confirmation prompt\nzilliz project delete --project-id proj-xxxxxxxx --yes",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除空项目。",
+          "description": "只有不包含任何集群或其他资源的项目才能被删除。除非提供 `--yes`，否则命令会请求确认。",
+          "options": {
+            "--project-id": "    指定要删除的项目 ID。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--wait": "    等待异步任务完成。",
+            "--body": "    指定原始 JSON 请求体，或指向该请求体的 `file://` 路径。",
+            "--yes": "    跳过确认提示。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は空のプロジェクトを削除します。",
+          "description": "クラスターやその他のリソースが含まれていないプロジェクトのみ削除できます。`--yes` を指定しない限り、確認プロンプトが表示されます。",
+          "options": {
+            "--project-id": "    削除するプロジェクトの ID を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--wait": "    非同期ジョブの完了を待機します。",
+            "--body": "    生の JSON リクエストボディ、またはその `file://` パスを指定します。",
+            "--yes": "    確認プロンプトをスキップします。"
+          }
+        }
+      },
+      "description": "A project can only be deleted when it contains no clusters or other resources. The command asks for confirmation unless `--yes` is given.",
+      "options": [
+        {
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the project to delete.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--wait",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Waits for the asynchronous job to complete."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the raw JSON request body, or a `file://` path to one."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Skips the confirmation prompt."
         }
       ]
     }
