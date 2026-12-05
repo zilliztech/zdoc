@@ -67,3 +67,5 @@ The telemetry manager attached to this client. Use it to inspect telemetry state
 ```javascript
 const telemetry = milvusClient.getTelemetry();
 ```
+
+Telemetry is only reported when the client connects to a Zilliz Cloud cluster.
