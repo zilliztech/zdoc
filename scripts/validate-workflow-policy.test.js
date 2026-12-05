@@ -3916,3 +3916,46 @@ test('workflow policy enforces site-resolved assembly descriptor paths and safe 
     fs.rmSync(directory, {recursive: true, force: true})
   }
 })
+
+test('a reusable workflow call may not request permissions the caller does not grant', () => {
+  const directory = fs.mkdtempSync(path.join(__dirname, '.reusable-permission-policy-'))
+  try {
+    const caller = (extra) => [
+      'name: caller',
+      'on: workflow_dispatch',
+      'permissions:',
+      '  contents: read',
+      'jobs:',
+      '  call:',
+      ...extra,
+      '    uses: ./.github/workflows/callee.yml',
+      '',
+    ].join('\n')
+    fs.writeFileSync(path.join(directory, 'callee.yml'), [
+      'name: callee',
+      'on:',
+      '  workflow_call:',
+      'permissions:',
+      '  contents: read',
+      'jobs:',
+      '  run:',
+      '    runs-on: ubuntu-latest',
+      '    timeout-minutes: 1',
+      '    permissions:',
+      '      contents: read',
+      '      pull-requests: read',
+      '    steps:',
+      '      - run: echo ok',
+      '',
+    ].join('\n'))
+    fs.writeFileSync(path.join(directory, 'caller.yml'), caller([]))
+    assert.ok(
+      validateWorkflowPolicies(directory).some(error => error.includes('which requests pull-requests: read, but the caller job grants pull-requests: none')),
+      'a caller that grants less than its callee must be rejected',
+    )
+    fs.writeFileSync(path.join(directory, 'caller.yml'), caller(['    permissions:', '      contents: read', '      pull-requests: read']))
+    assert.deepEqual(validateWorkflowPolicies(directory), [], 'granting the same permission on the calling job is valid')
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
