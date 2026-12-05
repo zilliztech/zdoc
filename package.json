@@ -60,7 +60,8 @@
     "test:replay:shared-pages": "node --test --test-concurrency=4 scripts/docs-workflow/guides-shared-regeneration.test.js scripts/docs-workflow/replay-shared-pages.test.js scripts/docs-workflow/replay-shared-pages-fallback.test.js scripts/docs-workflow/replay-shared-pages-channels.test.js",
     "test:replay:localized-pages": "node --test scripts/docs-workflow/replay-localized-pages.test.js",
     "rest:availability": "node packages/docs-tooling/src/reference/rest/index.js rest-availability --base http://127.0.0.1:19530 --label milvus-dev --out tmp/rest-availability",
-    "test:vitest-groups": "node --test scripts/testing/run-vitest-groups.test.mjs"
+    "test:vitest-groups": "node --test scripts/testing/run-vitest-groups.test.mjs",
+    "test:cli-upstream": "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstream.test.js packages/docs-tooling/src/reference/cli/upstream/cliUpstreamDiff.test.js packages/docs-tooling/src/reference/cli/upstream/extractCliSkeleton.test.js scripts/cli-upstream/drift-watchdog.test.js"
   },
   "dependencies": {
     "@actions/artifact": "6.2.1",
