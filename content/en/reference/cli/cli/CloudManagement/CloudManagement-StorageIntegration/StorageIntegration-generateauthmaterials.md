@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation generates authorization materials for a storage integration. Use it to obtain the cloud-side credential material required before finalizing external storage access. | Cloud"
-type: docx
-token: Wa4Bd7HvNont3WxgFNxcteFqn6g
 sidebar_position: 4
-keywords: 
-  - What is unstructured data
-  - Vector embeddings
-  - Vector store
-  - open source vector database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - generate-auth-materials
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ This operation generates authorization materials for a storage integration. Use 
 zilliz storage-integration generate-auth-materials --bucket-name <string> [OPTIONS]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--bucket-name** (*string*) -
 

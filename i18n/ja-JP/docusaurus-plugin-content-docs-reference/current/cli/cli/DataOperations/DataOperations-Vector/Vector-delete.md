@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "この操作はフィルター式によってエンティティを削除します。 | Cloud"
-type: docx
-token: NtaUdIxZBoupfkxG52lco4oZnzf
+description: "この操作は、フィルター式によってエンティティを削除します。 | Cloud"
 sidebar_position: 1
-keywords: 
-  - 類似性検索
-  - マルチモーダル RAG
-  - llm hallucinations
-  - ハイブリッド検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -54,13 +40,13 @@ zilliz vector delete
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the コレクション name.
 
 - **--filter** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     削除するエンティティのフィルター式を示します。
 

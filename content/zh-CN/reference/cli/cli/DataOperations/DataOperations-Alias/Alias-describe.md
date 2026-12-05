@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作用于获取别名的详细信息。 | Cloud"
-type: docx
-token: QsPodYWJfoSCmAxbWatc6dw0nCp
 sidebar_position: 3
-keywords: 
-  - 什么是语义搜索
-  - Embedding 模型
-  - 图像相似性搜索
-  - 上下文窗口
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

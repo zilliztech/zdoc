@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists recent commands recorded in the local history log, ordered newest first. Each entry includes the timestamp, command line, command type, and success flag. | Cloud"
-type: docx
-token: JsXAdb04GodEnVxihb5csm28nze
 sidebar_position: 2
-keywords: 
-  - Hierarchical Navigable Small Worlds
-  - Dense embedding
-  - Faiss vector database
-  - Chroma vector database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

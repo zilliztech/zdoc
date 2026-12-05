@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作列出 Collection 中的 Partition。 | Cloud"
-type: docx
-token: QVxadXWKIo8YcHxZgD1c0F0VnXf
 sidebar_position: 5
-keywords: 
-  - 什么是语义搜索
-  - Embedding 模型
-  - 图像相似性搜索
-  - 上下文窗口
-  - zilliz
-  - zilliz cloud
-  - 云
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作列出 Collection 中的 Partition。
 
-## 摘要\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz partition list

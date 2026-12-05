@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会列出所有 Database。 | Cloud"
-type: docx
-token: KiwWdLJ8houEeRxGECEcc3glnoh
 sidebar_position: 4
-keywords: 
-  - 语义搜索
-  - 异常检测
-  - 句子转换器
-  - 推荐系统
-  - Zilliz
-  - Zilliz Cloud
-  - 云
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

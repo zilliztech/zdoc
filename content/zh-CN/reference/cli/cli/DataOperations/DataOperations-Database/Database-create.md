@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会创建一个新的 Database。（仅 Dedicated） | Cloud"
-type: docx
-token: DaK3dvUJpoKOLTxy1iRc4YZAnjf
 sidebar_position: 1
-keywords: 
-  - 上下文窗口
-  - 自然语言搜索
-  - 相似度搜索
-  - 多模态 RAG
-  - zilliz
-  - Zilliz Cloud
-  - 云
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -55,7 +41,7 @@ zilliz database create
 
 ## 选项\{#options}
 
-- **--name** （*string*） -
+- **--name** (*string*) -
 
     **[必需]**
 
@@ -63,7 +49,7 @@ zilliz database create
 
     该值应为不超过 255 个字符的字母数字字符串，且以**下划线（_）或字母**开头。
 
-- **--output, -o** （*string*） -
+- **--output, -o** (*string*) -
 
     指示输出格式。可选值包括：
 
@@ -77,15 +63,15 @@ zilliz database create
 
     - `csv`。
 
-- **--no-header** （*boolean*） -
+- **--no-header** (*boolean*) -
 
     指示当输出设置为 `table` 或 `csv` 时是否省略标题行。
 
-- **--query, -q** （*string*） -
+- **--query, -q** (*string*) -
 
     指示用于筛选输出的 JMESPath 表达式。
 
-- **--body** （*json*） -
+- **--body** (*json*) -
 
     指示原始 JSON 请求体（或 `file://path`）。
 

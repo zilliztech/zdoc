@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation creates a new database. (Dedicated only) | Cloud"
-type: docx
-token: DaK3dvUJpoKOLTxy1iRc4YZAnjf
 sidebar_position: 1
-keywords: 
-  - Context Window
-  - Natural language search
-  - Similarity Search
-  - multimodal RAG
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

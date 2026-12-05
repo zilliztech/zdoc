@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会列出所有 Collection。 | Cloud"
-type: docx
-token: N10RdNXeNoseZNxkxBtcLGa1nKf
 sidebar_position: 9
-keywords: 
-  - 向量 Database
-  - IVF
-  - knn
-  - 图像搜索
-  - zilliz
-  - zilliz cloud
-  - 云
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets details of a volume. | Cloud"
-type: docx
-token: ZNogdKQgHotZObx7vXbc6FI8nZc
 sidebar_position: 5
-keywords: 
-  - Knowledge base
-  - natural language processing
-  - AI chatbots
-  - cosine distance
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,13 +18,13 @@ import Admonition from '@theme/Admonition';
 
 This operation gets details of a volume.
 
-## Usage\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz volume describe [OPTIONS]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--name** (*string*) -
 

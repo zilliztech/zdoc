@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "この操作はボリュームをプロジェクトに適用（アタッチ）します。 | Cloud"
-type: docx
-token: VJ8cdV2uuoYAuMxrJAjcMmRknke
+description: "この操作はマネージドボリュームのパスに対する一時アップロード認証情報を返します。 | Cloud"
 sidebar_position: 4
-keywords: 
-  - ベクトルデータベースとは
-  - vectordb
-  - マルチモーダルベクトルデータベース検索
-  - Retrieval Augmented Generation
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - apply
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -30,28 +16,37 @@ import Admonition from '@theme/Admonition';
 
 # apply
 
-この操作はボリュームをプロジェクトに適用（アタッチ）します。
+この操作はマネージドボリュームのパスに対する一時アップロード認証情報を返します。
 
-## Usage\{#usage}
+## Description\{#description}
+
+レスポンスには、ボリュームに直接データをアップロードするためのエンドポイント、バケット、リモートパス、STS 認証情報が含まれます。`--path` でサブディレクトリの認証情報を要求できます。デフォルトはボリュームのルートです。
+
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz volume apply [OPTIONS]
+[--path <value>]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
-    ボリューム名。
+    ボリューム名を指定します。
 
-- **--project-id** (*string*) -
+- **--path** (*string*) -
 
-    ボリュームをアタッチするプロジェクト ID。
+    アップロード先のボリューム内ディレクトリを指定します（例: `data/2026-10/`）。デフォルトはボリュームのルートです。
 
 ## Example\{#example}
 
 ```bash
-zilliz volume apply --name my-volume --project-id proj-xxxx
+# Request credentials for a subdirectory
+zilliz volume apply --name my-volume --path data/2026-10/
+
+# Request credentials for the volume root
+zilliz volume apply --name my-volume
 ```

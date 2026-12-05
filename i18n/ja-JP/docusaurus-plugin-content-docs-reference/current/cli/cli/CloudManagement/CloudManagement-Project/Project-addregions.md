@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、既存のプロジェクトに追加のリージョンを関連付けます。 | Cloud"
-type: docx
-token: JP80dUdphoM5N9xsTFTccZeRnhp
 sidebar_position: 5
-keywords: 
-  - AI チャットボット
-  - コサイン距離
-  - ベクトルデータベースとは
-  - vectordb
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - add-regions
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -49,11 +35,13 @@ zilliz project add-regions
 
 - **--project-id** (*string*) -
 
+    **[必須]**
+
     追加のリージョンを関連付けるプロジェクト ID を指定します。
 
 - **--region** (*array*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     追加するリージョン ID（繰り返し指定可能。例: **--region aws-us-east-1 --region gcp-us-west1**）。
 

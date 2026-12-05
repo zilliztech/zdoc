@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation removes the CLI binary and the `zz` alias. | Cloud"
-type: docx
-token: LeH5d568MolZfhxAwoZcmjWTnGc
 sidebar_position: 2
-keywords: 
-  - Vectorization
-  - k nearest neighbor algorithm
-  - ANNS
-  - Vector search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - uninstall
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

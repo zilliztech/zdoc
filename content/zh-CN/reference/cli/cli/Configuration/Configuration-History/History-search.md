@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会筛选命令历史记录，找出命令行中包含给定关键字的条目（不区分大小写的子字符串匹配），并按从新到旧的顺序排序。 | Cloud"
-type: docx
-token: FVmwd1ishoRaqUxQQNNch019nOf
 sidebar_position: 3
-keywords: 
-  - 混合搜索
-  - 词法搜索
-  - 最近邻搜索
-  - Agentic RAG
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - search
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

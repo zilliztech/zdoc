@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、検索のためにコレクションをメモリにロードします。 | Cloud"
-type: docx
-token: SOaOdH3o6o7dsyx1VjPc4LPynqc
 sidebar_position: 10
-keywords: 
-  - レコメンダーシステム
-  - 情報検索
-  - 次元削減
-  - hnsw algorithm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - load
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

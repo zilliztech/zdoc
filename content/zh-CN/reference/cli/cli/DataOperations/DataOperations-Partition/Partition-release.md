@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会从内存中释放 Partition。 | Cloud"
-type: docx
-token: XpaudNsR2o3MRoxTbAMcj4tEn1w
 sidebar_position: 7
-keywords: 
-  - 多模态搜索
-  - 向量搜索算法
-  - 问答系统
-  - llm-as-a-judge
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - release
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

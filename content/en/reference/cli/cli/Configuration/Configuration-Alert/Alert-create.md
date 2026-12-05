@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation creates a new alert rule. | Cloud"
-type: docx
-token: VSewdBpmioKEJ2xtGAHczoO5nWh
 sidebar_position: 1
-keywords: 
-  - RAG
-  - NLP
-  - Neural Network
-  - Deep Learning
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

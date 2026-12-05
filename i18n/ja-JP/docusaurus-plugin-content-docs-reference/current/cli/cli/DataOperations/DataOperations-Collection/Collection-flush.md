@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はコレクションデータをディスクにフラッシュします。 | Cloud"
-type: docx
-token: DIVvdqJlOoneFwxqs0xcG313nmg
 sidebar_position: 5
-keywords: 
-  - what is ベクトル db
-  - what are ベクトル データベース
-  - ベクトル データベース comparison
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - flush
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ import Admonition from '@theme/Admonition';
 
 このコマンドを手動で実行するのではなく、Zilliz Cloud によるデータのディスクへのフラッシュに任せることを推奨します。
 
-## Usage\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz collection flush
@@ -49,11 +35,11 @@ zilliz collection flush
 [--query <value>]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を指定します。
 

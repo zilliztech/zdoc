@@ -15,11 +15,12 @@ import {resolveSiteProfile} from '@zilliz/site-config';
 
 import {resolveManualPublication, type SourceEntry} from './manuals/registry.ts';
 import {publicationPreservedPaths} from './manuals/registry.ts';
-import {referenceManualForPath} from './manuals/derive/referenceOwnership.ts';
+import {referenceManualForPath, specGeneratedReferenceManuals} from './manuals/derive/referenceOwnership.ts';
 import type {ManualDefinition, ManualPublication, ManualSource, SiteId} from './manuals/schema.ts';
 import {atomicReplace, withAtomicPublicationGroupFence, type AtomicReplaceOptions, type AtomicValidationSnapshot} from './publication/atomicReplace.ts';
 import {
   capturePublicationDiagnostics,
+  cliDerivationManifestTargets,
   localizedRestTargets,
   publicationDiagnosticsOwnedTargets,
   publicationOwnedTargets,
@@ -80,6 +81,15 @@ import {canonicalPublicationGroupForManual} from './workflows/groups.ts';
 const requireFromCli = createRequire(import.meta.url);
 const {validateRestDerivationManifest} = requireFromCli('./reference/rest/restDerivationManifest.js') as {
   validateRestDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
+};
+const {generateReference: generateCliReference} = requireFromCli('./reference/cli/cliGen.js') as {
+  generateReference: (options: {
+    outputRoot: string; fragmentRoot: string; categoriesPath: string; locales: string[]; sidebarLocales: string[];
+    toolingSha: string; generatedAt: string; writeManifests: boolean;
+  }) => unknown;
+};
+const {validateCliDerivationManifest} = requireFromCli('./reference/cli/cliDerivationManifest.js') as {
+  validateCliDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
 };
 
 export type DocsToolingCommand = 'fetch' | 'validate' | 'publish';
@@ -750,22 +760,30 @@ function assertRetirementsMatchManifest(
   sourceSnapshot: ReferenceTreeSnapshot,
   targetSnapshot: ReferenceTreeSnapshot,
   repositoryRoot: string,
-  options: {prevalidatedExternalSnapshot?: boolean} = {},
+  options: {prevalidatedExternalSnapshot?: boolean; excludedManuals?: ReadonlySet<string>} = {},
 ): void {
+  // Spec-generated manuals (REST, CLI) publish the same generated page set in
+  // every locale, so their Chinese targets are produced rather than translated.
+  // A produce job builds one locale against the dev baseline of the other, so
+  // their page sets legitimately differ on the way to a symmetric final tree;
+  // retirement approvals and retired records describe translated manuals only.
+  const excludedManuals = options.excludedManuals ?? new Set<string>();
   // A retirement approval can predate a source becoming explicitly excluded
   // from the target locale. Once the authenticated translation manifest
   // records that tuple as language-excluded, it is covered by that state and
   // must not also be required as a `retired` record. Keep the comparison
   // tuple-based so unrelated registry entries remain fail-closed.
   const languageExcluded = new Set((translationManifest.languageExcludedRecords ?? [])
+    .filter(record => !excludedManuals.has(record.manual))
     .map(record => `${record.manual}\0${record.sourcePath}\0${record.targetPath}`));
   const expected = registry.retirements
+    .filter(record => !excludedManuals.has(record.manual))
     .filter(record => sourceSnapshot.has(record.sourcePath) !== targetSnapshot.has(record.targetPath))
     .filter(record => !languageExcluded.has(`${record.manual}\0${record.sourcePath}\0${record.targetPath}`))
     .map(record => `${record.manual}\0${record.sourcePath}\0${record.targetPath}`);
   const expectedSet = new Set(expected);
   const retiredRecords = translationManifest.records
-    .filter(record => record.status === 'retired');
+    .filter(record => record.status === 'retired' && !excludedManuals.has(record.manual));
   const actual = retiredRecords
     .map(record => `${record.manual}\0${record.sourcePath}\0${record.targetPath}`);
   const actualSet = new Set(actual);
@@ -873,6 +891,7 @@ export async function executeReferenceDocsToolingCommand(
       });
       assertRetirementsMatchManifest(retirementRegistry, manifestState.translationManifest, sourceSnapshot, targetSnapshot, repositoryRoot, {
         prevalidatedExternalSnapshot: externalSnapshot !== undefined,
+        excludedManuals: specGeneratedReferenceManuals(),
       });
       validateReferenceTranslation({
         repositoryRoot,
@@ -883,6 +902,7 @@ export async function executeReferenceDocsToolingCommand(
         supplementalMappings: REFERENCE_SUPPLEMENTAL_TRANSLATION_MAPPINGS,
         manualForPath,
         excludedSourcePaths: masterAuthoritative,
+        excludedManuals: specGeneratedReferenceManuals(),
         verifySourceProvenance: dependencies.verifyTranslationSourceProvenance
           ?? (externalSnapshot
             ? createPrevalidatedExternalSnapshotProvenanceVerifier(externalSnapshot)
@@ -1014,6 +1034,7 @@ export async function executeReferenceDocsToolingCommand(
         translationManifest: parseReferenceTranslationManifest(readJson(repositoryRoot, JAPANESE_REFERENCE_TRANSLATION_MANIFEST)),
         manualForPath: japaneseReferenceManualForPath,
         excludedSourcePaths: masterAuthoritative,
+        excludedManuals: specGeneratedReferenceManuals(),
         verifySourceProvenance: dependencies.verifyTranslationSourceProvenance
           ?? createGitTranslationSourceProvenanceVerifier(repositoryRoot, REFERENCE_SOURCE_ROOT),
       });
@@ -1028,6 +1049,7 @@ export async function executeReferenceDocsToolingCommand(
       validateRetirementRegistry(retirementRegistry, sourceSnapshot, targetSnapshot, manualForPath);
       assertRetirementsMatchManifest(retirementRegistry, translationManifest, sourceSnapshot, targetSnapshot, repositoryRoot, {
         prevalidatedExternalSnapshot: externalSnapshot !== undefined,
+        excludedManuals: specGeneratedReferenceManuals(),
       });
       validateReferenceTranslation({
         repositoryRoot,
@@ -1038,6 +1060,7 @@ export async function executeReferenceDocsToolingCommand(
         supplementalMappings: REFERENCE_SUPPLEMENTAL_TRANSLATION_MAPPINGS,
         manualForPath,
         excludedSourcePaths: masterAuthoritative,
+        excludedManuals: specGeneratedReferenceManuals(),
         verifySourceProvenance: dependencies.verifyTranslationSourceProvenance
           ?? (externalSnapshot
             ? createPrevalidatedExternalSnapshotProvenanceVerifier(externalSnapshot)
@@ -1355,6 +1378,13 @@ async function validatePublicationFilesystem(
       validateRestDerivationManifest({fragmentRoot, manifestPath, locale: target.locale});
     }
   }
+  if (context.source.sourceType === 'cli') {
+    const fragmentRoot = assertExistingSource(context.repositoryRoot, context.source as ManualSource);
+    for (const target of cliDerivationManifestTargets(context.request.site, publication)) {
+      const manifestPath = resolveSecureRepositoryPath(root, target.manifestPath, 'CLI derivation manifest', {finalKind: 'file'});
+      validateCliDerivationManifest({fragmentRoot, manifestPath, locale: target.locale});
+    }
+  }
   const inventory = validateStageFilesystem(root);
   const allExceptions = loadPublicationIntegrityAllowlist(context.repositoryRoot, integrityAllowlist);
   const scopedAllowlist = publicationIntegrityAllowlistForScope(context, allExceptions);
@@ -1588,6 +1618,29 @@ async function defaultFetch(context: CommandContext, runner: GeneratorRunner, en
     stageGeneratedRestSidebar(context);
     return;
   }
+  if (source.sourceType === 'cli') {
+    const fragmentRoot = assertExistingSource(context.repositoryRoot, source);
+    const categoriesPath = resolveOwnedRepositoryPath(
+      context.repositoryRoot,
+      'packages/docs-tooling/src/reference/cli/meta/categories.json',
+      'CLI sidebar categories',
+    );
+    const toolingSha = restToolingSha(context.repositoryRoot, environment);
+    const generatedAt = new Date().toISOString();
+    const localized = localizedRestTargets(context.request.site, context.publication as ManualPublication);
+    const locales = context.request.site === 'en' ? ['en', ...localized.map(target => target.lang)] : [context.request.site];
+    generateCliReference({
+      outputRoot: context.stagePath,
+      fragmentRoot,
+      categoriesPath,
+      locales,
+      sidebarLocales: [context.request.site],
+      toolingSha,
+      generatedAt,
+      writeManifests: true,
+    });
+    return;
+  }
   if (source.sourceType === 'shared') {
     // Whole-manual producer (design 10 R2): the fetch workflow prepares the upstream
     // checkout and the image scratch; both arrive through the environment, so a missing
@@ -1628,13 +1681,15 @@ async function defaultPublish(
   if (!context.publicationDiagnostics) throw new Error('Validated publication diagnostics are missing');
   const localizedTargets = localizedRestTargets(context.request.site, context.publication as ManualPublication);
   const derivationTargets = restDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
+  const cliDerivationTargets = cliDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
+  const allDerivationTargets = [...derivationTargets, ...cliDerivationTargets];
   const localizedOutputDirs = localizedTargets.map(target => target.outputDir);
   const preservedPaths = context.publication.preservedPaths ?? [];
   const ownedTargets = publicationOwnedTargets(context.request.site, context.publication as ManualPublication);
   const removalTargets = ownedTargets.filter(target => target !== context.publication.outputDir
     && target !== context.publication.sidebarPath
     && !localizedOutputDirs.includes(target)
-    && !derivationTargets.some(derivation => derivation.manifestPath === target)
+    && !allDerivationTargets.some(derivation => derivation.manifestPath === target)
     && !preservedPaths.includes(target));
   await replace({
     publicationRoot: context.repositoryRoot,
@@ -1650,8 +1705,8 @@ async function defaultPublish(
         source: resolveSecureRepositoryPath(context.stagePath, localized.outputDir, 'Staged localized REST outputDir'),
         target: localized.outputDir,
       })),
-      ...derivationTargets.map(target => ({
-        source: resolveSecureRepositoryPath(context.stagePath, target.manifestPath, 'Staged REST derivation manifest', {finalKind: 'file'}),
+      ...allDerivationTargets.map(target => ({
+        source: resolveSecureRepositoryPath(context.stagePath, target.manifestPath, 'Staged derivation manifest', {finalKind: 'file'}),
         target: target.manifestPath,
       })),
       ...(sharedManualRecordTarget(context) ? [{

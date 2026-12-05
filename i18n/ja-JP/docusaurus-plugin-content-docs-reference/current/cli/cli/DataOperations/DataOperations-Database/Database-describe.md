@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はデータベースの詳細を取得します。（Dedicated のみ） | Cloud"
-type: docx
-token: A8XSdcz0UoXHnyxHPcOcaLExn3o
 sidebar_position: 2
-keywords: 
-  - Milvus とは
-  - milvus データベース
-  - Milvus lite
-  - Milvus benchmark
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

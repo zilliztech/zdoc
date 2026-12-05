@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会创建一个新角色。 | Cloud"
-type: docx
-token: V9xIdjMEMowIh2xVJUUcvir6nUf
 sidebar_position: 1
-keywords: 
-  - 向量 Database 对比
-  - Faiss
-  - 视频搜索
-  - AI 幻觉
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -50,12 +36,11 @@ zilliz role create
 [--output <json | table | text | yaml | csv]
 [--no-header]
 [--query <value>]
-[--database <value>]
 ```
 
 ## 选项\{#options}
 
-- **--role** （*string*） -
+- **--role** (*string*) -
 
     **[必需]**
 
@@ -63,7 +48,7 @@ zilliz role create
 
     该值应为一个长度不超过 **255** 个字符的字符串，且**以下划线（_）或字母开头**。
 
-- **--output, -o** （*string*） -
+- **--output, -o** (*string*) -
 
     指示输出格式。可选值包括：
 
@@ -77,17 +62,13 @@ zilliz role create
 
     - `csv`。
 
-- **--no-header** （*boolean*） -
+- **--no-header** (*boolean*) -
 
     指示当输出设置为 `table` 或 `csv` 时是否省略表头行。
 
-- **--query, -q** （*string*） -
+- **--query, -q** (*string*) -
 
     指示用于筛选输出的 JMESPath 表达式。
-
-- **--database** （*string*） -
-
-    指示 Database 名称。该值默认为 `default`。
 
 ## 示例\{#example}
 

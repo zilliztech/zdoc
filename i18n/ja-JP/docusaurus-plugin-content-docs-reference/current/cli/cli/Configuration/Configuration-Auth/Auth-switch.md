@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は別の organization に切り替えます。 | Cloud"
-type: docx
-token: WVn4dXc9FocqhRxmuwlcFcTynBg
 sidebar_position: 4
-keywords: 
-  - ベクトル類似検索
-  - 近似最近傍探索
-  - DiskANN
-  - Sparse ベクトル
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - switch
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

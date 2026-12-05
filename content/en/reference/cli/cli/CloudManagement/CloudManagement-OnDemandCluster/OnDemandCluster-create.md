@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation creates an on-demand cluster in Zilliz Cloud. | Cloud"
-type: docx
-token: IqkTduvaBo7477xaW1Hc1wBTn9c
 sidebar_position: 1
-keywords: 
-  - rag llm architecture
-  - private llms
-  - nn search
-  - llm eval
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

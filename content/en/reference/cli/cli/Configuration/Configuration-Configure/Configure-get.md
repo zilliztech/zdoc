@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets a configuration value. | Cloud"
-type: docx
-token: G7Gqdc2JzosNPDx3r4ictkbgnyh
 sidebar_position: 2
-keywords: 
-  - Video search
-  - AI Hallucination
-  - AI Agent
-  - semantic search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

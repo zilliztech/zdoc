@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は保存されているすべての認証情報をクリアします。 | Cloud"
-type: docx
-token: KYQYdyaoToUGCjxVUVTc16fqn1e
 sidebar_position: 1
-keywords: 
-  - Faiss ベクトル データベース
-  - Chroma ベクトル データベース
-  - nlp search
-  - hallucinations llm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - clear
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

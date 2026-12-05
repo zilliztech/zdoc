@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、プロジェクトのアラートルールを一覧表示します。 | Cloud"
-type: docx
-token: DTiIdd5NBocV9JxsNHZcoUownwh
 sidebar_position: 5
-keywords: 
-  - rag llm architecture
-  - private llms
-  - nn search
-  - llm eval
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -36,7 +22,7 @@ import Admonition from '@theme/Admonition';
 
 ```bash
 zilliz alert list
-[--project-id <value>]
+--project-id <value>
 [--page-size <value>]
 [--page <value>]
 [--output <json | table | text>]
@@ -45,6 +31,8 @@ zilliz alert list
 ## Options\{#options}
 
 - **--project-id** (*string*) -
+
+    **[必須]**
 
     `proj-xxxxx` のようなプロジェクト ID を示します。
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はインデックスの詳細を取得します。 | Cloud"
-type: docx
-token: T0VYdnnlIo0VwAxLaBjcryM1n7b
 sidebar_position: 2
-keywords: 
-  - knn
-  - 画像検索
-  - LLMs
-  - 機械学習
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,13 +34,13 @@ zilliz index describe
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を示します。
 
 - **--index-name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     インデックス名を示します。
 

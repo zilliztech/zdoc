@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation adds region to PrivateLink endpoint whitelist. | Cloud"
-type: docx
-token: Tz35d2fXsogFeWxJblIcS7n2nYc
 sidebar_position: 1
-keywords: 
-  - AI Agent
-  - semantic search
-  - Anomaly Detection
-  - sentence transformers
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - add-whitelist
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,13 +18,13 @@ import Admonition from '@theme/Admonition';
 
 This operation adds region to PrivateLink endpoint whitelist.
 
-## Usage\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz privatelink add-whitelist [OPTIONS]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--project-id** (*string*) -
 

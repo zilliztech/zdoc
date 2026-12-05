@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はローカルのコマンド履歴ファイルを切り詰めます。truncate-then-remove シーケンス中、スクリプトは排他的ロックを保持するため、CLI の同時実行によって追加済みレコードが失われることはありません。 | Cloud"
-type: docx
-token: I7fKd8mPNoKYEAxmKpxcgaH8nsb
 sidebar_position: 1
-keywords: 
-  - ベクトル次元
-  - ANN 検索
-  - ベクトル埋め込みとは
-  - ベクトルデータベースチュートリアル
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - clear
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、最新の GitHub リリースを確認し、ホストプラットフォーム向けの公式インストーラスクリプトに処理を委譲することで、CLI を自己更新します。 | Cloud"
-type: docx
-token: ZCnedaDvloSUhwxvycSc4gwhnbf
 sidebar_position: 3
-keywords: 
-  - ベクトル検索
-  - 音声類似検索
-  - Elastic ベクトル データベース
-  - Pinecone vs Milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - upgrade
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

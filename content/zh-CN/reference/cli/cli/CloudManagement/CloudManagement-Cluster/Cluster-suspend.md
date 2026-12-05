@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会挂起正在运行的集群。挂起后将停止计算费用。 | Cloud"
-type: docx
-token: RjlQdGJyzolWm0xZVyUc6yAdnyc
 sidebar_position: 10
-keywords: 
-  - 音频相似性搜索
-  - 弹性向量 Database
-  - Pinecone vs Milvus
-  - Chroma vs Milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - suspend
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

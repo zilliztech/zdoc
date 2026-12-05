@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会对 Entity 执行 upsert。 | Cloud"
-type: docx
-token: PdMmdJQS6o1rVbxtD49cO62Onad
 sidebar_position: 7
-keywords: 
-  - IVF
-  - knn
-  - 图像搜索
-  - LLMs
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - upsert
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -45,10 +31,9 @@ upsert 请求结合了插入和删除操作。当收到针对现有 Entity 的 `
 ```bash
 zilliz vector upsert
 --collection <value>
---data <value>
+[--data <value>]
 [--database <value>]
 [--partition <value>]
-[--partial-update]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -64,8 +49,6 @@ zilliz vector upsert
     表示 Collection 名称。
 
 - **--data** (*array*) -
-
-    **[必需]**
 
     以 JSON 数组或 file://path.json. 的形式指定 Entity。除非提供了 `--body`，否则此项为必需。
 
@@ -151,10 +134,6 @@ zilliz vector upsert
         ]
     }
     ```
-
-- **--partial-update** (*boolean*) -
-
-    表示是否启用部分更新。启用后，仅更新已提供的字段。
 
 ## 示例\{#example}
 

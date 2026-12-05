@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation creates a partition in a コレクション. | Cloud"
-type: docx
-token: JBRhd3cb5owndqxODOxcd08InRe
 sidebar_position: 1
-keywords: 
-  - ベクトルデータベース比較
-  - Faiss
-  - 動画検索
-  - AI Hallucination
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -58,13 +44,13 @@ zilliz partition create
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates a コレクション name.
 
 - **--partition** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     partition 名を指定します。
 

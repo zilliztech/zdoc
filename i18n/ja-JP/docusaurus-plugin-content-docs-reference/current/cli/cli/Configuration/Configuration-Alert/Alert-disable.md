@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はアラートルールを無効化します。 | Cloud"
-type: docx
-token: AVX3dxX68oYAc1x06uVc7bgcnx1
 sidebar_position: 3
-keywords: 
-  - オープンソースのベクトルデータベース
-  - open source ベクトル db
-  - ベクトルデータベースの例
-  - rag ベクトル データベース
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - disable
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -49,7 +35,7 @@ zilliz alert disable
 
 - **--id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     無効化するアラートルールの ID を示します。たとえば `alert-xxxx` です。既存のアラートルールの完全な一覧を取得するには、`zilliz alert list` を実行します。
 

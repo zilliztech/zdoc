@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は CLI バイナリと `zz` エイリアスを削除します。 | Cloud"
-type: docx
-token: LeH5d568MolZfhxAwoZcmjWTnGc
 sidebar_position: 2
-keywords: 
-  - ベクトル化
-  - k 近傍法アルゴリズム
-  - ANNS
-  - ベクトル検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - uninstall
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "此操作会将您退出 Zilliz Cloud，并清除已存储的凭据。 | Go"
-type: docx
-token: QeHdd8MunoG5Krxwpr1cx0Ninwd
+description: "此操作会将您退出 Zilliz Cloud，并清除已存储的凭据。 | Cloud"
 sidebar_position: 2
-keywords: 
-  - 多模态 RAG
-  - LLM 幻觉
-  - 混合搜索
-  - 词法搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - logout
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

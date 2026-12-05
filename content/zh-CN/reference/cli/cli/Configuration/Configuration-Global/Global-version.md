@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
 description: "此操作显示已安装的 Zilliz CLI 的版本。 | Cloud"
-type: docx
-token: MzJHdc3iSoGlKsx4D6TcoY5anOf
 sidebar_position: 1
-keywords: 
-  - 稀疏向量
-  - 向量维度
-  - ANN 搜索
-  - 什么是向量嵌入
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - version
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

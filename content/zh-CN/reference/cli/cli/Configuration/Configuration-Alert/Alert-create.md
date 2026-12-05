@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会创建一条新的告警规则。 | Cloud"
-type: docx
-token: VSewdBpmioKEJ2xtGAHczoO5nWh
 sidebar_position: 1
-keywords: 
-  - RAG
-  - NLP
-  - 神经网络
-  - 深度学习
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -65,7 +51,7 @@ zilliz alert create
 
 ## 选项\{#options}
 
-- **--project-id** （*string*） -
+- **--project-id** (*string*) -
 
     **[必需]**
 
@@ -73,7 +59,7 @@ zilliz alert create
 
     如果使用 `zilliz context set` 配置了项目，则未配置此选项时会自动应用该项目。
 
-- **--metric-name** （*string*） -
+- **--metric-name** (*string*) -
 
     **[必需]**
 
@@ -105,13 +91,13 @@ zilliz alert create
 
     - `DAILY_USAGE`
 
-- **--threshold** （*string*） -
+- **--threshold** (*string*) -
 
     **[必需]**
 
     表示所选指标的阈值。
 
-- **--comparison** （*string*） -
+- **--comparison** (*string*) -
 
     **[必需]**
 
@@ -119,45 +105,45 @@ zilliz alert create
 
     可选值：`>`（或 `gt`）、`<`（或 `lt`）、`>=`（或 `gte`）、`<=`（或 `lte`）、`=`（或 `eq`）。
 
-- **--rule-name** （*string*） -
+- **--rule-name** (*string*) -
 
     表示告警规则的显示名称。
 
-- **--level** （*string*） -
+- **--level** (*string*) -
 
     表示告警严重级别。该值默认为 `WARNING`。
 
     可能的值包括：`WARNING`、`CRITICAL`。
 
-- **--window-size** （*string*） -
+- **--window-size** (*string*) -
 
     表示监控窗口。例如：`5m`、`15m`、`1h` 等。
 
-- **--cluster-id** （*array*） -
+- **--cluster-id** (*array*) -
 
     表示目标集群 ID。
 
     您可以在同一命令中将此选项与不同的集群 ID 一起使用。如果使用 `zilliz context set` 配置了集群，则未配置此选项时会自动应用该集群。
 
-- **--action** （*array*） -
+- **--action** (*array*) -
 
     表示通知动作，格式如 `type:config`。例如：`email:user<em>@</em>example.com`。
 
     您可以在同一命令中将此选项与不同的集群 ID 一起使用。
 
-- **--send-resolved** （*string*） -
+- **--send-resolved** (*string*) -
 
     表示在告警恢复时是否发送通知。
 
-- **--repeat-interval** （*integer*） -
+- **--repeat-interval** (*integer*) -
 
     表示发送通知的间隔时间，单位为秒。
 
-- **--enabled** （*string*） -
+- **--enabled** (*string*) -
 
     表示是否启用该规则。此选项默认为 true。
 
-- **--output, -o** （*string*） -
+- **--output, -o** (*string*) -
 
     表示输出格式。可能的值包括：
 

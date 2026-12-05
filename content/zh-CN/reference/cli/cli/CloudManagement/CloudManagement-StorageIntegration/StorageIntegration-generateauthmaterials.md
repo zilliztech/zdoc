@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会为存储集成生成授权材料。您可使用它获取在最终完成外部存储访问之前所需的云侧凭证材料。 | Cloud"
-type: docx
-token: Wa4Bd7HvNont3WxgFNxcteFqn6g
 sidebar_position: 4
-keywords: 
-  - 什么是非结构化数据
-  - 向量嵌入
-  - 向量存储
-  - 开源向量 Database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - generate-auth-materials
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ import Admonition from '@theme/Admonition';
 zilliz storage-integration generate-auth-materials --bucket-name <string> [OPTIONS]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--bucket-name** (*string*) -
 

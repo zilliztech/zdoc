@@ -22,15 +22,15 @@ function selectionItem(locale, group, order) {
 }
 
 function targetsFor(group, locale) {
-  if (locale === 'ja-JP') return group === 'rest' ? [] : ['ja-JP'];
+  if (locale === 'ja-JP') return ['rest', 'cli'].includes(group) ? [] : ['ja-JP'];
   if (locale === 'zh-CN') {
     if (group === 'reference-landings') return ['zh-CN'];
-    if (group === 'rest') return [];
+    if (['rest', 'cli'].includes(group)) return [];
     return group === 'guides' ? [] : ['zh-CN'];
   }
   if (locale === 'all') {
     if (group === 'reference-landings') return ['ja-JP', 'zh-CN'];
-    if (group === 'rest') return [];
+    if (['rest', 'cli'].includes(group)) return [];
     return group === 'guides' ? ['ja-JP'] : ['ja-JP', 'zh-CN'];
   }
   throw new Error(`Unsupported translation locale: ${locale}`);
@@ -49,7 +49,7 @@ function buildTranslationSelection({locale, group}) {
     // Comma lists are dispatch-group sets for budgeted producer runs; the
     // landings-only selector stays a single-token form, matching the manual
     // handoff builder which rejects landings inside comma lists.
-    if (requested.size === 0 || [...requested].some(token => !GROUPS.includes(token) || token === 'rest')) {
+    if (requested.size === 0 || [...requested].some(token => !GROUPS.includes(token) || ['rest', 'cli'].includes(token))) {
       throw new Error(`Unsupported translation selection: ${locale}/${group}`);
     }
     groups = GROUPS.filter(candidate => requested.has(candidate));

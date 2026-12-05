@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets details of a user. | Cloud"
-type: docx
-token: ES6CdyFsgoXMEtxpLRAcrnZ3n9f
 sidebar_position: 2
-keywords: 
-  - Faiss
-  - Video search
-  - AI Hallucination
-  - AI Agent
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

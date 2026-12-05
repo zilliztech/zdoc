@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は外部コレクションの更新ジョブをトリガーします。ジョブ ID を返します。 | Cloud"
-type: docx
-token: ApSLdblNKo7ru0xGTqbconxBnSh
 sidebar_position: 3
-keywords: 
-  - openai ベクトル db
-  - 自然言語処理データベース
-  - cheap ベクトル データベース
-  - Managed ベクトル データベース
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - trigger
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -50,7 +36,7 @@ zilliz external-collection refresh trigger
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     外部コレクション名を指定します。
 

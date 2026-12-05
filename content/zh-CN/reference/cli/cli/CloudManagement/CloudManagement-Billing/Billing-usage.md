@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作用于查询指定时间范围内的使用成本。 | Cloud"
-type: docx
-token: FpDzdA1nSo6sOHxYxAhcTPCLn5d
 sidebar_position: 4
-keywords: 
-  - 上下文窗口
-  - 自然语言搜索
-  - 相似性搜索
-  - 多模态 RAG
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - usage
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -36,7 +22,7 @@ import Admonition from '@theme/Admonition';
 
 Zilliz Cloud 为您的组织提供详细的使用信息，便于您从多个维度进行成本分析。要访问发票，您必须具有 **Organization Owner** 或 **Billing Admin** 权限。
 
-## 概述\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz billing usage

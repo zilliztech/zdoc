@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はエンティティを upsert します。 | Cloud"
-type: docx
-token: PdMmdJQS6o1rVbxtD49cO62Onad
 sidebar_position: 7
-keywords: 
-  - IVF
-  - knn
-  - Image Search
-  - LLMs
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - upsert
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -45,10 +31,9 @@ upsert リクエストは insert と delete を組み合わせたものです。
 ```bash
 zilliz vector upsert
 --collection <value>
---data <value>
+[--data <value>]
 [--database <value>]
 [--partition <value>]
-[--partial-update]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -59,13 +44,11 @@ zilliz vector upsert
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the コレクション name.
 
 - **--data** (*array*) -
-
-    **[REQUIRED]**
 
     Indicates the entities as JSON array or file://path.json. Required unless `--body` is provided.
 
@@ -151,10 +134,6 @@ zilliz vector upsert
         ]
     }
     ```
-
-- **--partial-update** (*boolean*) -
-
-    部分更新を有効にするかどうかを示します。有効にすると、指定されたフィールドのみが更新されます。
 
 ## Example\{#example}
 

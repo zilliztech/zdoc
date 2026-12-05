@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はすべての alias を一覧表示します。 | Cloud"
-type: docx
-token: L8PEdl4Dio11q5x4rPBc4OFZn8b
 sidebar_position: 5
-keywords: 
-  - ベクトル次元
-  - ANN 検索
-  - ベクトル埋め込みとは
-  - ベクトルデータベースチュートリアル
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -42,7 +28,7 @@ zilliz alias list [OPTIONS]
 
 - **--database** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     データベース名を指定します。
 

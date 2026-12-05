@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation self-updates the CLI by checking the latest GitHub release and delegating to the official installer script for the host platform. | Cloud"
-type: docx
-token: ZCnedaDvloSUhwxvycSc4gwhnbf
 sidebar_position: 3
-keywords: 
-  - Vector retrieval
-  - Audio similarity search
-  - Elastic vector database
-  - Pinecone vs Milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - upgrade
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

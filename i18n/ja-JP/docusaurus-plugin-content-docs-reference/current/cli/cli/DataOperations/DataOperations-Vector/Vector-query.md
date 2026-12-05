@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、スカラー フィルター式によってエンティティをクエリします。 | Cloud"
-type: docx
-token: VSRhdmsCvodJ7pxwGgqcuvZ3n7g
 sidebar_position: 5
-keywords: 
-  - コンテキストウィンドウ
-  - 自然言語検索
-  - 類似性検索
-  - マルチモーダル RAG
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - query
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,8 +30,6 @@ zilliz vector query
 --filter <value>
 [--limit <value>]
 [--database <value>]
-[--partition <value>]
-[--offset <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -55,13 +39,13 @@ zilliz vector query
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を示します。
 
 - **--filter** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     スカラー フィルター式を示します。
 
@@ -100,16 +84,6 @@ zilliz vector query
 - **--query, -q** (*string*) -
 
     出力をフィルタリングするための JMESPath 式を示します。
-
-- **--offset** (*integer*) -
-
-    一致結果を返す前にスキップする結果数を示します。`--limit` とともにページネーションに使用されます。
-
-    `limit` との積は **16,384** 未満である必要があります。
-
-- **--partition, -p** (*array*) -
-
-    クエリ対象とするパーティション名のリストを示します。指定しない場合は、すべてのパーティションをクエリします。
 
 ## Example\{#example}
 

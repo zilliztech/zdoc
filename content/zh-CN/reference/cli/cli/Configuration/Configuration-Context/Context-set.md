@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
 description: "此操作用于选择后续数据平面命令使用的默认集群 Endpoint 和 Database。在运行 Collection、vector、index、Partition、user、role 或 alias 命令之前，请先设置上下文。 | Cloud"
-type: docx
-token: WF1JdhGAgodzpExXO1hcPjADn8b
 sidebar_position: 3
-keywords: 
-  - 音频搜索
-  - 什么是语义搜索
-  - Embedding 模型
-  - 图像相似性搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - set
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "この操作は Zilliz Cloud からログアウトし、保存されている認証情報をクリアします。 | Go"
-type: docx
-token: QeHdd8MunoG5Krxwpr1cx0Ninwd
+description: "この操作は Zilliz Cloud からログアウトし、保存されている認証情報をクリアします。 | Cloud"
 sidebar_position: 2
-keywords: 
-  - マルチモーダル RAG
-  - llm hallucinations
-  - ハイブリッド検索
-  - レキシカル検索
-  - zilliz
-  - zilliz cloud
-  - クラウド
-  - logout
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,13 +18,13 @@ import Admonition from '@theme/Admonition';
 
 この操作は Zilliz Cloud からログアウトし、保存されている認証情報をクリアします。
 
-## 概要\{#synopsis}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz logout
 ```
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz logout

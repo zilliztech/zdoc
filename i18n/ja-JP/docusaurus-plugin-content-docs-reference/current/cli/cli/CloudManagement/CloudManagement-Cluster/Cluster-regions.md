@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、クラウドプロバイダーで利用可能なすべてのリージョンを一覧表示します。 | Cloud"
-type: docx
-token: YHtudYo81oBKruxujL5cw0yZnxd
 sidebar_position: 8
-keywords: 
-  - DiskANN
-  - Sparse ベクトル
-  - ベクトル Dimension
-  - ANN Search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - regions
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -42,7 +28,7 @@ zilliz cluster regions
 [--no-header]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--cloud-id** (*string*) -
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、ロールの詳細と権限を取得します。 | Cloud"
-type: docx
-token: Fj9Yd4SOPoppxTx7K8WcyMd7ncd
 sidebar_position: 2
-keywords: 
-  - what is ベクトル db
-  - what are ベクトル データベース
-  - ベクトル データベース comparison
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -46,14 +32,13 @@ zilliz role describe
 [--output <json | table | text | yaml | csv]
 [--no-header]
 [--query <value>]
-[--database <value>]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--role** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     ロール名を示します。
 
@@ -78,10 +63,6 @@ zilliz role describe
 - **--query, -q** (*string*) -
 
     出力をフィルタリングするための JMESPath 式を示します。
-
-- **--database** (*string*) -
-
-    データベース名を示します。デフォルト値は `default` です。
 
 ## Example\{#example}
 

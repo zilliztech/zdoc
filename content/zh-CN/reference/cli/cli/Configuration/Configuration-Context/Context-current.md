@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作显示当前上下文。 | Cloud"
-type: docx
-token: E1lydJB5BorHaExspUKcwQ2ande
 sidebar_position: 2
-keywords: 
-  - 视频去重
-  - 视频相似性搜索
-  - 向量检索
-  - 音频相似性搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - current
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作显示当前上下文。
 
-## 简介\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz context current

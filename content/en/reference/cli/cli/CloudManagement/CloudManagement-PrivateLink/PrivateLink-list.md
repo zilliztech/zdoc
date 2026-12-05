@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists PrivateLink endpoints for a project. | Cloud"
-type: docx
-token: JQ1JdRsfBo1LdpxdTSpcgrx4n3b
 sidebar_position: 4
-keywords: 
-  - milvus open source
-  - how does milvus work
-  - Zilliz vector database
-  - Zilliz database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -47,6 +33,8 @@ zilliz privatelink list
 ## Options\{#options}
 
 - **--project-id** (*string*) -
+
+    **[REQUIRED]**
 
     Specifies the project ID whose PrivateLink endpoints you want to list.
 

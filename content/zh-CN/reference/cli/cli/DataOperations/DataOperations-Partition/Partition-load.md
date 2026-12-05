@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会将 Partition 加载到内存中。 | Cloud"
-type: docx
-token: GYyKdrbkvozJxVx6uGhcpMfonoe
 sidebar_position: 6
-keywords: 
-  - milvus Database
-  - milvus lite
-  - milvus benchmark
-  - managed milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - load
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

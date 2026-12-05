@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
 description: "この操作は、バックアップを新しいクラスターに復元します。 | Cloud"
-type: docx
-token: XAhudiqXqoHS1zxSDqgcNY9anxb
 sidebar_position: 7
-keywords: 
-  - Retrieval Augmented Generation
-  - Large language model
-  - Vectorization
-  - k nearest neighbor algorithm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - restore-クラスター
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -54,7 +40,9 @@ zilliz backup restore-cluster
 --name <value>
 --cu-size <value>
 --collection-status <KEEP | RELEASE>
---restore-version-policy <LATEST | ORIGINAL>
+[--version <value>]
+[--channel <value>]
+[--restore-version-policy <LATEST | ORIGINAL>]
 [--output <value>]
 [--query <value>]
 [--no-header]
@@ -64,7 +52,7 @@ zilliz backup restore-cluster
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `inxx-xxxxx` に似た形式の、ソースクラスター ID を示します。
 
@@ -72,25 +60,25 @@ zilliz backup restore-cluster
 
 - **--backup-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `backupx-xxxxx` に似た形式の、復元するバックアップの ID を示します。
 
 - **--project-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `proj-xxxxx` に似た形式の、ターゲットプロジェクト ID を示します。
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     新しいクラスター名を示します。
 
 - **--cu-size** (*integer*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     新しいクラスターのコンピュートユニット (CU) を示します。
 
@@ -102,11 +90,19 @@ zilliz backup restore-cluster
 
 - **--collection-status** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     復元後のコレクションの状態を示します。
 
     使用可能な値: `KEEP` および `RELEASE`。
+
+- **--version** (*string*) -
+
+    復元に使用する Milvus バージョン系統を指定します（例: `2.6.x`）。`--channel` と併用します。
+
+- **--channel** (*string*) -
+
+    バージョンチャネルを指定します。`--version` と併用します。
 
 - **--output, -o** (*string*) -
 

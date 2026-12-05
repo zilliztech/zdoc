@@ -9,6 +9,7 @@ const {execFileSync} = require('node:child_process');
 
 const {loadContract, verifySyncCandidate} = require('./master-tooling-sync');
 const {
+  CLI_DERIVED_PATHS,
   RECONCILE_COMMIT_SUBJECT,
   RECONCILE_DERIVED_PATHS,
   REST_DERIVED_PATHS,
@@ -82,8 +83,8 @@ function fixture() {
   return {root, dev, tooling, merge: git(root, 'rev-parse', 'HEAD')};
 }
 
-function isStage(step, site, stage) {
-  return step.args.includes('publish-group') && step.args.includes(site) && step.args.includes(stage);
+function isStage(step, site, stage, group) {
+  return step.args.includes('publish-group') && step.args.includes(site) && step.args.includes(stage) && step.args.includes(group);
 }
 
 function fakeRunner(root, {pagesChange = true, inventoryChanges = true, extraWrite = null} = {}) {
@@ -92,7 +93,7 @@ function fakeRunner(root, {pagesChange = true, inventoryChanges = true, extraWri
     calls,
     run(step, options) {
       calls.push({command: step.command, args: [...step.args], env: options.env, cwd: options.cwd});
-      if (isStage(step, 'en', 'publish')) {
+      if (isStage(step, 'en', 'publish', 'rest')) {
         if (pagesChange) {
           write(root, EN_PAGE, 'en page with contact link\n');
           write(root, EN_NEW_PAGE, 'brand new en page\n');
@@ -102,8 +103,20 @@ function fakeRunner(root, {pagesChange = true, inventoryChanges = true, extraWri
         write(root, 'generated/ja-JP/manifests/rest-derivation.json', `{"fragmentHashes":{"new":"2"},"toolingSha":"${options.env.ZDOC_REST_TOOLING_SHA}"}\n`);
         if (extraWrite) write(root, extraWrite, 'out of scope\n');
       }
-      if (isStage(step, 'zh-CN', 'publish')) {
+      if (isStage(step, 'zh-CN', 'publish', 'rest')) {
         write(root, 'generated/zh-CN/manifests/rest-derivation.json', `{"fragmentHashes":{"new":"2"},"toolingSha":"${options.env.ZDOC_REST_TOOLING_SHA}"}\n`);
+      }
+      if (isStage(step, 'en', 'publish', 'cli')) {
+        if (pagesChange) write(root, 'content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'cli en page\n');
+        write(root, 'generated/en/manifests/cli-derivation.json', `{"fragmentHashes":{"new":"2"},"toolingSha":"${options.env.ZDOC_REST_TOOLING_SHA}"}\n`);
+        write(root, 'generated/ja-JP/manifests/cli-derivation.json', `{"fragmentHashes":{"new":"2"},"toolingSha":"${options.env.ZDOC_REST_TOOLING_SHA}"}\n`);
+      }
+      if (isStage(step, 'zh-CN', 'publish', 'cli')) {
+        if (pagesChange) {
+          write(root, 'content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'cli zh page\n');
+          write(root, 'generated/zh-CN/sidebars/cli.sidebar.js', 'module.exports = [];\n');
+        }
+        write(root, 'generated/zh-CN/manifests/cli-derivation.json', `{"fragmentHashes":{"new":"2"},"toolingSha":"${options.env.ZDOC_REST_TOOLING_SHA}"}\n`);
       }
       if (step.args.includes('reference-manifest')) {
         const sourceCommit = step.args[step.args.indexOf('--source-commit') + 1];
@@ -128,18 +141,24 @@ test('regenerates REST outputs into the amended merge commit and reconciles refe
   const result = regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run});
 
   const lines = commandLines(runner.calls);
-  assert.deepEqual(lines.slice(0, 6), [
+  assert.deepEqual(lines.slice(0, 12), [
     'pnpm docs-tooling publish-group --site en --group rest --stage fetch',
     'pnpm docs-tooling publish-group --site en --group rest --stage validate',
     'pnpm docs-tooling publish-group --site en --group rest --stage publish',
     'pnpm docs-tooling publish-group --site zh-CN --group rest --stage fetch',
     'pnpm docs-tooling publish-group --site zh-CN --group rest --stage validate',
     'pnpm docs-tooling publish-group --site zh-CN --group rest --stage publish',
+    'pnpm docs-tooling publish-group --site en --group cli --stage fetch',
+    'pnpm docs-tooling publish-group --site en --group cli --stage validate',
+    'pnpm docs-tooling publish-group --site en --group cli --stage publish',
+    'pnpm docs-tooling publish-group --site zh-CN --group cli --stage fetch',
+    'pnpm docs-tooling publish-group --site zh-CN --group cli --stage validate',
+    'pnpm docs-tooling publish-group --site zh-CN --group cli --stage publish',
   ]);
-  assert.equal(lines[6], `pnpm docs-tooling reference-manifest --source content/en/reference --target content/zh-CN/reference --source-commit ${result.restCandidateSha} --write`);
-  assert.deepEqual(lines.slice(7), ['pnpm generate:localization-input-inventory', 'pnpm check:localization-input-inventory']);
-  for (const call of runner.calls.slice(0, 6)) assert.equal(call.env.ZDOC_REST_TOOLING_SHA, tooling);
-  for (const call of runner.calls.slice(6)) assert.equal(call.env.ZDOC_REST_TOOLING_SHA, undefined);
+  assert.equal(lines[12], `pnpm docs-tooling reference-manifest --source content/en/reference --target content/zh-CN/reference --source-commit ${result.restCandidateSha} --write`);
+  assert.deepEqual(lines.slice(13), ['pnpm generate:localization-input-inventory', 'pnpm check:localization-input-inventory']);
+  for (const call of runner.calls.slice(0, 12)) assert.equal(call.env.ZDOC_REST_TOOLING_SHA, tooling);
+  for (const call of runner.calls.slice(12)) assert.equal(call.env.ZDOC_REST_TOOLING_SHA, undefined);
 
   assert.equal(result.mergeSha, merge);
   assert.notEqual(result.restCandidateSha, merge);
@@ -158,7 +177,7 @@ test('regenerates REST outputs into the amended merge commit and reconciles refe
     [INVENTORY, EN_REFERENCE_MANIFEST, ZH_REFERENCE_MANIFEST].sort(),
   );
   const restDiff = git(root, 'diff', '--name-only', `${dev}..${result.restCandidateSha}`).split('\n').sort();
-  assert.deepEqual(restDiff, [FRAGMENT, EN_PAGE, EN_NEW_PAGE, JA_PAGE, ...REST_MANIFESTS].sort());
+  assert.deepEqual(restDiff, [FRAGMENT, EN_PAGE, EN_NEW_PAGE, JA_PAGE, ...REST_MANIFESTS, 'content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json', 'generated/zh-CN/sidebars/cli.sidebar.js'].sort());
   assert.equal(git(root, 'status', '--porcelain', '--untracked-files=all'), '');
   assert.equal(fs.readFileSync(path.join(root, PRESERVED_PAGE), 'utf8'), 'preserved landing\n');
 
@@ -179,7 +198,7 @@ test('skips reference reconciliation and the child commit when only derivation m
   assert.deepEqual(result.reconcileChanges, []);
   assert.equal(result.candidateSha, result.restCandidateSha);
   assert.deepEqual(git(root, 'rev-list', '--parents', '-n', '1', result.candidateSha).split(' ').slice(1).sort(), [dev, tooling].sort());
-  assert.deepEqual(result.restChanges, [...REST_MANIFESTS].sort());
+  assert.deepEqual(result.restChanges, [...REST_MANIFESTS, 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json'].sort());
   verifySyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, candidateSha: result.candidateSha, contract});
 });
 
@@ -188,7 +207,7 @@ test('fails closed when regeneration touches paths outside the candidate-derived
   const runner = fakeRunner(root, {extraWrite: 'content/en/guides/page.md'});
   assert.throws(
     () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run}),
-    /REST publication changed paths outside its candidate-derived set: content\/en\/guides\/page\.md/,
+    /Generated publication changed paths outside its candidate-derived set: content\/en\/guides\/page\.md/,
   );
   assert.equal(git(root, 'rev-parse', 'HEAD'), merge, 'nothing is committed when the gate fails');
 });
@@ -231,7 +250,7 @@ test('requires the contract to declare every supported candidate-derived path an
 });
 
 test('phase path sets partition the contract exactly', () => {
-  const phases = [...REST_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
+  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
   assert.deepEqual(phases, [...contract.candidateDerivedPaths].sort());
   assert.equal(new Set(phases).size, phases.length);
 });

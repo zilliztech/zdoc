@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会删除 Database。（仅 Dedicated） | Cloud"
-type: docx
-token: WjbrdMFuXoR2etxfpMdcmIebnCh
 sidebar_position: 3
-keywords: 
-  - 词法搜索
-  - 最近邻搜索
-  - Agentic RAG
-  - RAG LLM 架构
-  - Zilliz
-  - Zilliz Cloud
-  - 云
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -50,13 +36,13 @@ zilliz database drop
 
 ## 选项\{#options}
 
-- **--name** （*string*） -
+- **--name** (*string*) -
 
     **[必需]**
 
     指示要删除的 Database 名称。
 
-- **--output, -o** （*string*） -
+- **--output, -o** (*string*) -
 
     指示输出格式。可选值：
 
@@ -70,15 +56,15 @@ zilliz database drop
 
     - `csv`.
 
-- **--no-header** （*boolean*） -
+- **--no-header** (*boolean*) -
 
     指示当输出设置为 `table` 或 `csv` 时是否省略表头行。
 
-- **--query, -q** （*string*） -
+- **--query, -q** (*string*) -
 
     指示用于筛选输出的 JMESPath 表达式。
 
-- **--yes, -y** （*boolean*） -
+- **--yes, -y** (*boolean*) -
 
     指示是否跳过确认提示。
 

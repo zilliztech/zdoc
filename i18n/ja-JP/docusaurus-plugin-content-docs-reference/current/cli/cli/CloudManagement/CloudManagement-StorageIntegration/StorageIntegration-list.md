@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists external storage integrations so you can review integration IDs, names, status, regions, buckets, and server messages before using them with import or external コレクション workflows. | Cloud"
-type: docx
-token: XScGdoVr8oYyWVxQzqKcy7eQnFG
 sidebar_position: 5
-keywords: 
-  - ベクトル化
-  - k nearest neighbor algorithm
-  - ANNS
-  - ベクトル検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,13 +18,13 @@ import Admonition from '@theme/Admonition';
 
 This operation lists external storage integrations so you can review integration IDs, names, status, regions, buckets, and server messages before using them with import or external コレクション workflows.
 
-## 概要\{#synopsis}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz storage-integration list [OPTIONS]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--project-id** (*string*) -
 
@@ -52,7 +38,7 @@ zilliz storage-integration list [OPTIONS]
 
     返すページ番号を指定します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz storage-integration list

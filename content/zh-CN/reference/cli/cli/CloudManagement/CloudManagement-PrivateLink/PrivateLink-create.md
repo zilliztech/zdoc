@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会创建一个 PrivateLink Endpoint。 | Cloud"
-type: docx
-token: GBdVd6bJ1o6VhRxgHxLcsFsVn2b
 sidebar_position: 2
-keywords: 
-  - 音频搜索
-  - 什么是语义搜索
-  - Embedding 模型
-  - 图像相似性搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,15 +18,17 @@ import Admonition from '@theme/Admonition';
 
 此操作会创建一个 PrivateLink Endpoint。
 
-## 用法\{#usage}
+## 概要\{#synopsis}
 
 ```bash
 zilliz privatelink create [OPTIONS]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--project-id** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 
@@ -48,11 +36,15 @@ zilliz privatelink create [OPTIONS]
 
 - **--region-id** (*string*) -
 
+    **[必需]**
+
     **[必填]**
 
     Cloud 区域。
 
 - **--endpoint-id** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation checks if a partition exists. | Cloud"
-type: docx
-token: IQy0d491iojaTEx3teycfP3snCe
 sidebar_position: 4
-keywords: 
-  - Zilliz
-  - milvus vector database
-  - milvus db
-  - milvus vector db
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - has
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は新しいクラスターを作成します。 | Cloud"
-type: docx
-token: GZ2jdLkKAojfofxm9BTcvwVCn4b
 sidebar_position: 1
-keywords: 
-  - ベクトル埋め込み
-  - ベクトルストア
-  - オープンソースのベクトルデータベース
-  - ベクトルインデックス
-  - zilliz
-  - zilliz cloud
-  - クラウド
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -68,11 +54,16 @@ Tiered-storage クラスターは BYOC プロジェクトでは利用できま�
 zilliz cluster create
 --name <value>
 --type <serverless | free | dedicated>
-[--project-id <value>]
-[--region <value>]
+--project-id <value>
+--region <value>
 [--cu-type <Performance-optimized | Capacity-optimized | Tiered-storage>]
 [--cu-size <value>]
 [--plan <Free | Serverless | Standard | Enterprise>]
+[--replica <value>]
+[--autoscaling-cu-min <value>]
+[--autoscaling-cu-max <value>]
+[--version <value>]
+[--channel <value>]
 [--output <value>]
 ```
 
@@ -80,7 +71,7 @@ zilliz cluster create
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     クラスターの表示名を指定します。 
 
@@ -88,7 +79,7 @@ zilliz cluster create
 
 - **--type** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     クラスタータイプを指定します。 
 
@@ -102,9 +93,13 @@ zilliz cluster create
 
 - **--project-id** (*string*) -
 
+    **[必須]**
+
     クラスターを作成するプロジェクトを指定します。
 
 - **--region** (*string*) -
+
+    **[必須]**
 
     クラウドリージョンを指定します。
 
@@ -189,6 +184,26 @@ zilliz cluster create
     - `Standard`,
 
     - `Enterprise`.
+
+- **--replica** (*integer*) -
+
+    レプリカ数を指定します（Dedicated クラスターのみ）。
+
+- **--autoscaling-cu-min** (*integer*) -
+
+    動的クエリ CU の最小値を指定します（Dedicated クラスターのみ。`--cu-size` とは併用できません）。
+
+- **--autoscaling-cu-max** (*integer*) -
+
+    動的クエリ CU の最大値を指定します（Dedicated クラスターのみ。`--cu-size` とは併用できません）。
+
+- **--version** (*string*) -
+
+    `zilliz cluster versions` で取得した Milvus バージョン系統を指定します（Dedicated クラスターのみ。`--channel` と併用します）。
+
+- **--channel** (*string*) -
+
+    バージョンチャネルを指定します: `GA` または `PUBLIC_PREVIEW`（Dedicated クラスターのみ。`--version` と併用します）。
 
 - **--output, -o** (*string*) -
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作可在创建集成之前或之后验证外部存储集成配置。 | Cloud"
-type: docx
-token: UCq8dJomCoUqZixRiXsczdtqnfg
 sidebar_position: 6
-keywords: 
-  - 余弦距离
-  - 什么是向量 Database
-  - vectordb
-  - 多模态向量 Database 检索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - validate
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ import Admonition from '@theme/Admonition';
 zilliz storage-integration validate --bucket-name <string> [OPTIONS]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--bucket-name** (*string*) -
 

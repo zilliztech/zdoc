@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会撤销用户的角色。 | Cloud"
-type: docx
-token: W7NedO3aXoF3UdxWp51cPe0kn2b
 sidebar_position: 6
-keywords: 
-  - 向量维度
-  - ANN 搜索
-  - 什么是向量嵌入
-  - 向量 Database 教程
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - revoke-role
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -51,19 +37,19 @@ zilliz user revoke-role
 
 ## 选项\{#options}
 
-- **--user** （*string*） -
+- **--user** (*string*) -
 
     **[必需]**
 
     指示用户名。
 
-- **--role** （*string*） -
+- **--role** (*string*) -
 
     **[必需]**
 
     指示要撤销的角色名称。
 
-- **--output, -o** （*string*） -
+- **--output, -o** (*string*) -
 
     指示输出格式。可选值包括：
 
@@ -77,11 +63,11 @@ zilliz user revoke-role
 
     - `csv`。
 
-- **--no-header** （*boolean*） -
+- **--no-header** (*boolean*) -
 
     指示当输出设置为 `table` 或 `csv` 时，是否省略标题行。
 
-- **--query, -q** （*string*） -
+- **--query, -q** (*string*) -
 
     指示用于筛选输出的 JMESPath 表达式。
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会列出所有 Database 用户。 | Cloud"
-type: docx
-token: RhYcd912ioVJNOxjy9kc3rnbnzK
 sidebar_position: 5
-keywords: 
-  - 什么是 Milvus
-  - Milvus Database
-  - Milvus Lite
-  - Milvus 基准测试
-  - Zilliz
-  - Zilliz Cloud
-  - 云
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -49,7 +35,7 @@ zilliz user list
 
 ## 选项\{#options}
 
-- **--output, -o** （*string*） -
+- **--output, -o** (*string*) -
 
     指示输出格式。可选值包括：
 
@@ -63,11 +49,11 @@ zilliz user list
 
     - `csv`。
 
-- **--no-header** （*boolean*） -
+- **--no-header** (*boolean*) -
 
     指示当输出设置为 `table` 或 `csv` 时，是否省略表头行。
 
-- **--query, -q** （*string*） -
+- **--query, -q** (*string*) -
 
     指示用于筛选输出的 JMESPath 表达式。
 

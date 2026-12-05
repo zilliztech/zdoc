@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists import jobs for a cluster. | Cloud"
-type: docx
-token: ObdhdVWTpogXQhx3A0YcdU2yntd
 sidebar_position: 1
-keywords: 
-  - llm hallucinations
-  - hybrid search
-  - lexical search
-  - nearest neighbor search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -36,10 +22,12 @@ This operation lists import jobs for a cluster.
 
 ```bash
 zilliz import list
---cluster-id <value>
+[--cluster-id <value>]
 [--page-size <value>]
 [--page <size>]
 [--database <value>]
+[--project-id <value>]
+[--region-id <value>]
 [--output <value>]
 [--query <value>]
 [--no-header]
@@ -48,8 +36,6 @@ zilliz import list
 ## Options\{#options}
 
 - **--cluster-id** (*string*) -
-
-    **[REQUIRED]**
 
     Indicates a cluster ID, which is similar to `inxx-xxxxx`.
 
@@ -68,6 +54,14 @@ zilliz import list
     Indicates the name of a database in the specified cluster.
 
     If a database is configured using `zilliz context set`, it automatically applies if this option is left unconfigured.
+
+- **--project-id** (*string*) -
+
+    Indicates the project ID. Use it with `--region-id` as an alternative to `--cluster-id`.
+
+- **--region-id** (*string*) -
+
+    Indicates the region ID. Use it with `--project-id` as an alternative to `--cluster-id`.
 
 - **--output, -o** (*string*) -
 

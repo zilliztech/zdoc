@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation loads a collection into memory for search. | Cloud"
-type: docx
-token: SOaOdH3o6o7dsyx1VjPc4LPynqc
 sidebar_position: 10
-keywords: 
-  - Recommender systems
-  - information retrieval
-  - dimension reduction
-  - hnsw algorithm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - load
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

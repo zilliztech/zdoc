@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作将 Collection 从内存中释放。 | Cloud"
-type: docx
-token: G0s2d1DVconhc5xeX02cJWbUnLf
 sidebar_position: 12
-keywords: 
-  - LLMs
-  - 机器学习
-  - RAG
-  - NLP
-  - zilliz
-  - zilliz cloud
-  - 云
-  - release
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作将 Collection 从内存中释放。
 
-## 用法\{#usage}
+## 概要\{#synopsis}
 
 ```bash
 zilliz collection release
@@ -43,7 +29,7 @@ zilliz collection release
 [--query <value>]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--name** (*string*) -
 

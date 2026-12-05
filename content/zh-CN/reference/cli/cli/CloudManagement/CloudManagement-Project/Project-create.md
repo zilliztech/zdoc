@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
 description: "此操作将创建一个新项目。 | Cloud"
-type: docx
-token: GXhEdTZt9or6nix81GtcENu9n0f
 sidebar_position: 1
-keywords: 
-  - milvus
-  - Zilliz
-  - milvus 向量 Database
-  - milvus db
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -64,7 +50,7 @@ zilliz project create
 
     指定要绑定的区域 ID（可重复，例如 `--region aws-us-east-1 --region gcp-us-west1`）。
 
-- **--api-key** (string) -
+- **--api-key** (*string*) -
 
     为此命令指定 API 密钥。此值将覆盖环境变量中的 API 密钥或已配置的 API 密钥。
 

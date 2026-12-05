@@ -77,12 +77,6 @@ module.exports = [
         "items": [
           {
             "type": "doc",
-            "id": "cli/cli/CloudManagement/CloudManagement-Billing/Billing-bindcard",
-            "label": "bind-card",
-            "key": "doc:cli/cli/CloudManagement/CloudManagement-Billing/billing-bindcard"
-          },
-          {
-            "type": "doc",
             "id": "cli/cli/CloudManagement/CloudManagement-Billing/Billing-downloadinvoice",
             "label": "download-invoice",
             "key": "doc:cli/cli/CloudManagement/CloudManagement-Billing/billing-downloadinvoice"
@@ -165,6 +159,18 @@ module.exports = [
             "id": "cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-suspend",
             "label": "suspend",
             "key": "doc:cli/cli/CloudManagement/CloudManagement-Cluster/cluster-suspend"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-create-vectorlake",
+            "label": "create-vectorlake",
+            "key": "doc:cli/cli/CloudManagement/CloudManagement-Cluster/cluster-create-vectorlake"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-versions",
+            "label": "versions",
+            "key": "doc:cli/cli/CloudManagement/CloudManagement-Cluster/cluster-versions"
           }
         ]
       },
@@ -240,6 +246,12 @@ module.exports = [
             "id": "cli/cli/CloudManagement/CloudManagement-Project/Project-addregions",
             "label": "add-regions",
             "key": "doc:cli/cli/CloudManagement/CloudManagement-Project/project-addregions"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/CloudManagement/CloudManagement-Project/Project-delete",
+            "label": "delete",
+            "key": "doc:cli/cli/CloudManagement/CloudManagement-Project/project-delete"
           }
         ]
       },
@@ -277,6 +289,12 @@ module.exports = [
             "id": "cli/cli/CloudManagement/CloudManagement-Volume/Volume-describe",
             "label": "describe",
             "key": "doc:cli/cli/CloudManagement/CloudManagement-Volume/volume-describe"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/CloudManagement/CloudManagement-Volume/Volume-upload",
+            "label": "upload",
+            "key": "doc:cli/cli/CloudManagement/CloudManagement-Volume/volume-upload"
           }
         ]
       },
@@ -395,6 +413,104 @@ module.exports = [
   },
   {
     "type": "category",
+    "label": "Access Control",
+    "key": "category:cli/cli/accesscontrol",
+    "items": [
+      {
+        "type": "category",
+        "label": "ACL",
+        "key": "category:cli/cli/AccessControl/accesscontrol-acl",
+        "items": [
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-role-list",
+            "label": "role list",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-role-list"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-role-describe",
+            "label": "role describe",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-role-describe"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-role-create",
+            "label": "role create",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-role-create"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-role-update",
+            "label": "role update",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-role-update"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-role-delete",
+            "label": "role delete",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-role-delete"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-role-principals",
+            "label": "role principals",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-role-principals"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-member-roles",
+            "label": "member roles",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-member-roles"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-member-grant",
+            "label": "member grant",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-member-grant"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-member-revoke",
+            "label": "member revoke",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-member-revoke"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-group-list",
+            "label": "group list",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-group-list"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-group-members",
+            "label": "group members",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-group-members"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-group-roles",
+            "label": "group roles",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-group-roles"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-group-grant",
+            "label": "group grant",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-group-grant"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/AccessControl/AccessControl-ACL/Acl-group-revoke",
+            "label": "group revoke",
+            "key": "doc:cli/cli/AccessControl/AccessControl-ACL/acl-group-revoke"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "category",
     "label": "Configuration",
     "key": "category:cli/cli/configuration",
     "items": [
@@ -475,6 +591,43 @@ module.exports = [
             "id": "cli/cli/Configuration/Configuration-Auth/Auth-whoami",
             "label": "whoami",
             "key": "doc:cli/cli/Configuration/Configuration-Auth/auth-whoami"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/Configuration/Configuration-Auth/Switch",
+            "label": "switch",
+            "key": "doc:cli/cli/Configuration/Configuration-Auth/switch"
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Completion",
+        "key": "category:cli/cli/Configuration/configuration-completion",
+        "items": [
+          {
+            "type": "doc",
+            "id": "cli/cli/Configuration/Configuration-Completion/Completion-install",
+            "label": "install",
+            "key": "doc:cli/cli/Configuration/Configuration-Completion/completion-install"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/Configuration/Configuration-Completion/Completion-show",
+            "label": "show",
+            "key": "doc:cli/cli/Configuration/Configuration-Completion/completion-show"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/Configuration/Configuration-Completion/Completion-status",
+            "label": "status",
+            "key": "doc:cli/cli/Configuration/Configuration-Completion/completion-status"
+          },
+          {
+            "type": "doc",
+            "id": "cli/cli/Configuration/Configuration-Completion/Completion-uninstall",
+            "label": "uninstall",
+            "key": "doc:cli/cli/Configuration/Configuration-Completion/completion-uninstall"
           }
         ]
       },

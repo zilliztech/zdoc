@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "此操作列出所有项目。| Cloud"
-type: docx
-token: KZ5gdkIy0ojiWixSU0dc6C5KnEd
+description: "此操作列出所有项目。 | Cloud"
 sidebar_position: 3
-keywords: 
-  - 视频去重
-  - 视频相似性搜索
-  - 向量检索
-  - 音频相似性搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

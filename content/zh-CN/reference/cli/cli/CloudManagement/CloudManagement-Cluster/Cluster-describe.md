@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作获取集群的详细信息。 | Cloud"
-type: docx
-token: OgJTdgaTIoMPGGx0EmachVPKnHc
 sidebar_position: 3
-keywords: 
-  - AI 聊天机器人
-  - 余弦距离
-  - 什么是向量 Database
-  - 向量数据库
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -60,7 +46,7 @@ import Admonition from '@theme/Admonition';
 
 - 为其配置的自动扩缩容策略（`autoscaling`）。
 
-## 用法\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz cluster describe

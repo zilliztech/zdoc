@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作用于恢复已暂停的集群。 | Cloud"
-type: docx
-token: EfaUd8o9LoguWnx6jndcyTJfnzd
 sidebar_position: 9
-keywords: 
-  - Zilliz
-  - milvus 向量 Database
-  - milvus 数据库
-  - milvus 向量数据库
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - resume
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation performs hybrid search with multiple vectors and reranking. | Cloud"
-type: docx
-token: EiCXdUuf2oTB3HxiL20clnSPn8g
 sidebar_position: 3
-keywords: 
-  - nlp search
-  - hallucinations llm
-  - Multimodal search
-  - vector search algorithms
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - hybrid-search
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -49,13 +35,11 @@ For details, refer to [Multi-Vector Hybrid Search](/docs/hybrid-search).
 ```bash
 zilliz vector hybrid-search
 --collection <value>
---search <value>
---rerank <value>
+[--search <value>]
+[--rerank <value>]
 [--limit <value>]
 [--output-fields <value>]
 [--database <value>]
-[--partition <value>]
-[--offset <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -70,8 +54,6 @@ zilliz vector hybrid-search
     Indicates the collection name.
 
 - **--search** (*array*) -
-
-    **[REQUIRED]**
 
     Indicates the search requests as JSON array (unless --body). Required unless `--body` is provided.
 
@@ -161,8 +143,6 @@ zilliz vector hybrid-search
     ```
 
 - **--rerank** (*object*) -
-
-    **[REQUIRED]**
 
     Indicates the reranking strategy as JSON (unless --body). Required unless `--body` is provided.
 
@@ -455,16 +435,6 @@ zilliz vector hybrid-search
         ]
     }
     ```
-
-- **--partition, -p** (*array*) -
-
-    Indicates a list of partition names to search within.
-
-- **--offset** (*integer*) -
-
-    Indicates the number of results to skip before returning matches.
-
-    The product of this value and `limit` should be less than **16,384**.
 
 ## Example\{#example}
 

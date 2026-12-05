@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会列出所有别名。 | Cloud"
-type: docx
-token: L8PEdl4Dio11q5x4rPBc4OFZn8b
 sidebar_position: 5
-keywords: 
-  - 向量维度
-  - ANN 搜索
-  - 什么是向量嵌入
-  - 向量 Database 教程
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -41,6 +27,8 @@ zilliz alias list [OPTIONS]
 ## 选项\{#options}
 
 - **--database** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 

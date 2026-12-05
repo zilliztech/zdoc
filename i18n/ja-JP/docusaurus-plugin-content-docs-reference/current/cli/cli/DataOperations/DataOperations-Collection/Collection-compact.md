@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation compacts コレクション segments to optimize storage. | Cloud"
-type: docx
-token: PgZ0dL39ho6wLbxJKANcm0jyn9b
 sidebar_position: 1
-keywords: 
-  - ベクトル埋め込み
-  - ベクトルストア
-  - オープンソースのベクトルデータベース
-  - ベクトルインデックス
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - compact
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -49,14 +35,13 @@ zilliz collection compact
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
-[--clustering]
 ```
 
 ## Options\{#options}
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     Indicates the コレクション name. You can run `zilliz collection list` to obtain the list of all existing コレクション.
 
@@ -77,10 +62,6 @@ zilliz collection compact
 - **--query, -q** (*string*) -
 
     出力をフィルタリングするための JMESPath 式を示します。
-
-- **--clustering** (*boolean*) -
-
-    Indicates whether to perform clustering Compaction.
 
 ## Example\{#example}
 

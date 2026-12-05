@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会删除一个 PrivateLink Endpoint。 | Cloud"
-type: docx
-token: JYr4dveljoLs84xSAXJclFSkn8d
 sidebar_position: 3
-keywords: 
-  - AI 幻觉
-  - AI 智能体
-  - 语义搜索
-  - 异常检测
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,13 +18,13 @@ import Admonition from '@theme/Admonition';
 
 此操作会删除一个 PrivateLink Endpoint。
 
-## 用法\{#usage}
+## 概要\{#synopsis}
 
 ```bash
 zilliz privatelink delete [OPTIONS]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--project-id** (*string*) -
 

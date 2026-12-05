@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation exports a backup to external storage. | Cloud"
-type: docx
-token: MqCqdE8mqotzaXxk8nfcOvHinX0
 sidebar_position: 5
-keywords: 
-  - dimension reduction
-  - hnsw algorithm
-  - vector similarity search
-  - approximate nearest neighbor search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - export
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,7 +30,7 @@ This feature is available only to **Dedicated** clusters.
 
 </Admonition>
 
-## Usage\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz backup export
@@ -57,7 +43,7 @@ zilliz backup export
 [--no-header]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--cluster-id** (*string*) -
 

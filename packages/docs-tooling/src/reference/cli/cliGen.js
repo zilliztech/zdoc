@@ -254,6 +254,7 @@ function generateReference(options) {
     fragmentRoot = path.join(META_DIR, 'commands'),
     categoriesPath = path.join(META_DIR, 'categories.json'),
     locales = LOCALES,
+    sidebarLocales = ['en', 'zh-CN'],
     toolingSha,
     generatedAt,
     writeManifests = true,
@@ -277,7 +278,7 @@ function generateReference(options) {
   }
 
   const sidebars = {}
-  for (const locale of ['en', 'zh-CN']) {
+  for (const locale of sidebarLocales) {
     const target = path.join(outputRoot, 'generated', locale, 'sidebars', 'cli.sidebar.js')
     fs.mkdirSync(path.dirname(target), {recursive: true})
     fs.writeFileSync(target, renderSidebar(categories, groups, locale))

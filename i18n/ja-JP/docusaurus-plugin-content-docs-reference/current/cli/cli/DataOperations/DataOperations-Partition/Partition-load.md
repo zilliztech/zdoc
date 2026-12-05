@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はパーティションをメモリにロードします。 | Cloud"
-type: docx
-token: GYyKdrbkvozJxVx6uGhcpMfonoe
 sidebar_position: 6
-keywords: 
-  - milvus データベース
-  - milvus lite
-  - milvus benchmark
-  - managed milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - load
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,13 +34,13 @@ zilliz partition load
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を示します。
 
 - **--names** (*array*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     パーティション名を JSON 配列として示します。
 

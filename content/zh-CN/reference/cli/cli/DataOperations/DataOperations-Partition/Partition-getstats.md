@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作获取 Partition 统计信息。 | Cloud"
-type: docx
-token: VEEzdJ5tyoaFVbxG6JvcDpULnMg
 sidebar_position: 3
-keywords: 
-  - 自然语言处理
-  - AI 聊天机器人
-  - 余弦距离
-  - 什么是向量 Database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get-stats
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -36,7 +22,7 @@ import Admonition from '@theme/Admonition';
 
 此命令返回指定 Partition 中的 Entity 数量。
 
-## 语法\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz partition get-stats

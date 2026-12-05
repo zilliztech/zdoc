@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作列出发票，或获取特定发票的详细信息。 | Cloud"
-type: docx
-token: Pw8Xd2yoGolKYZxsg1ZcJ0Odnmb
 sidebar_position: 3
-keywords: 
-  - 私有 llms
-  - nn 搜索
-  - llm 评测
-  - 稀疏 vs 稠密
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - invoices
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

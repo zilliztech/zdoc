@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation creates a PrivateLink endpoint. | Cloud"
-type: docx
-token: GBdVd6bJ1o6VhRxgHxLcsFsVn2b
 sidebar_position: 2
-keywords: 
-  - Audio search
-  - what is semantic search
-  - Embedding model
-  - image similarity search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,13 +18,13 @@ import Admonition from '@theme/Admonition';
 
 This operation creates a PrivateLink endpoint.
 
-## Usage\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz privatelink create [OPTIONS]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--project-id** (*string*) -
 

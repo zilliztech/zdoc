@@ -35,6 +35,12 @@ function fixture() {
   for (const locale of ['en', 'ja-JP', 'zh-CN']) {
     write(root, `generated/${locale}/manifests/rest-derivation.json`, JSON.stringify({schemaVersion: 1, locale, fragmentHashes: {'spec.json': fragmentHash}, toolingSha: 'a'.repeat(40), generatedAt: '2026-09-09T00:00:00.000Z'}) + '\n');
   }
+  const cliFragment = '{}\n';
+  write(root, 'packages/docs-tooling/src/reference/cli/meta/commands/demo.json', cliFragment);
+  const cliFragmentHash = createHash('sha256').update(cliFragment).digest('hex');
+  for (const locale of ['en', 'ja-JP', 'zh-CN']) {
+    write(root, `generated/${locale}/manifests/cli-derivation.json`, JSON.stringify({schemaVersion: 1, locale, fragmentHashes: {'demo.json': cliFragmentHash}, toolingSha: 'a'.repeat(40), generatedAt: '2026-09-09T00:00:00.000Z'}) + '\n');
+  }
   write(root, 'generated/zh-CN/sidebars/tools.sidebar.js', 'module.exports = []\n');
   write(root, 'tracked.txt', 'tracked\n');
   execFileSync('git', ['add', '.'], {cwd: root});
@@ -170,11 +176,12 @@ test('writes canonical byte-identical provenance with required components and no
   assert.equal(manifest.site, 'en');
   assert.equal(manifest.workingTree, 'clean');
   assert.deepEqual(Object.keys(manifest.componentHashes).sort(), [
-    'contentManifests', 'dependencies', 'environment', 'legacyFiles', 'localizationInputs', 'lockfile', 'profile', 'restDerivation', 'routeInventories', 'routes',
+    'cliDerivation', 'contentManifests', 'dependencies', 'environment', 'legacyFiles', 'localizationInputs', 'lockfile', 'profile', 'restDerivation', 'routeInventories', 'routes',
   ]);
   assert.deepEqual(manifest.environmentFields, ['CI', 'NODE_ENV']);
   assert.equal(manifest.contentManifests.mode, 'explicit');
   assert.deepEqual(manifest.restDerivation.records.map(record => record.locale), ['en', 'ja-JP']);
+  assert.deepEqual(manifest.cliDerivation.records.map(record => record.locale), ['en', 'ja-JP']);
   assert.ok(manifest.restDerivation.records.every(record => record.fragmentCount === 1 && /^[0-9a-f]{64}$/.test(record.sha256)));
   assert.deepEqual(manifest.contentManifests.records.map(record => record.path), [
     'content/en/guides/content-manifest.json',

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は設定値を取得します。 | Cloud"
-type: docx
-token: G7Gqdc2JzosNPDx3r4ictkbgnyh
 sidebar_position: 2
-keywords: 
-  - 動画検索
-  - AI ハルシネーション
-  - AI エージェント
-  - セマンティック検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -42,7 +28,7 @@ zilliz configure get <KEY>
 
 - **KEY** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     対象の設定項目の名前を示します。
 

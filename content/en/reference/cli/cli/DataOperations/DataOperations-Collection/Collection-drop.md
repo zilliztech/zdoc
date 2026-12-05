@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation drops a collection. This action is irreversible. | Cloud"
-type: docx
-token: IM2CdOqn5oKCTUxFVImcbDCRnFc
 sidebar_position: 4
-keywords: 
-  - vector database example
-  - rag vector database
-  - what is vector db
-  - what are vector databases
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

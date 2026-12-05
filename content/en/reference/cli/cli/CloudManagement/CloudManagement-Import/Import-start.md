@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation starts a data import job. | Cloud"
-type: docx
-token: KXgLdSiiZoMou6xEvnQcdVe3n25
 sidebar_position: 2
-keywords: 
-  - milvus lite
-  - milvus benchmark
-  - managed milvus
-  - Serverless vector database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - start
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -40,8 +26,10 @@ To import data, ensure it is converted to the acceptable format. For details, re
 
 ```bash
 zilliz import start
---cluster-id <value>
+[--cluster-id <value>]
 --collection <value>
+[--project-id <value>]
+[--region-id <value>]
 [--output <value>]
 [--query <value>]
 [--no-header]
@@ -52,8 +40,6 @@ zilliz import start
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
-
     Indicates the target cluster ID, which is similar to `inxx-xxxxx`.
 
     If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured.
@@ -63,6 +49,14 @@ zilliz import start
     **[REQUIRED]**
 
     Indicates the target collection name.
+
+- **--project-id** (*string*) -
+
+    Indicates the project ID. Use it with `--region-id` as an alternative to `--cluster-id`.
+
+- **--region-id** (*string*) -
+
+    Indicates the region ID. Use it with `--project-id` as an alternative to `--cluster-id`.
 
 - **--output, -o** (*string*) -
 

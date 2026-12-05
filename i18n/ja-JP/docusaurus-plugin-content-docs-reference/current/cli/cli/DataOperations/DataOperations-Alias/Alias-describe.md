@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はエイリアスの詳細を取得します。 | Cloud"
-type: docx
-token: QsPodYWJfoSCmAxbWatc6dw0nCp
 sidebar_position: 3
-keywords: 
-  - セマンティック検索とは
-  - Embedding model
-  - 画像類似検索
-  - Context Window
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -47,7 +33,7 @@ zilliz alias describe
 
 - **--alias** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     エイリアス名を示します。
 

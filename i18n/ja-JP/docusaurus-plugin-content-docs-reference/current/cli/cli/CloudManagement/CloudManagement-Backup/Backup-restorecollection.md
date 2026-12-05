@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation restores specific コレクション from a backup. | Cloud"
-type: docx
-token: XvDzdZsb3ojqgXxhEjfcZBxbnNb
 sidebar_position: 8
-keywords: 
-  - ベクトル db comparison
-  - openai ベクトル db
-  - natural language processing データベース
-  - cheap ベクトル データベース
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - restore-コレクション
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,7 +30,7 @@ Restoring a クラスター creates a new クラスター and copies all backed-
 
 </Admonition>
 
-## Synopisis\{#synopisis}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz backup restore-collection
@@ -57,11 +43,11 @@ zilliz backup restore-collection
 [--body <value>]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `inxx-xxxxx` に似た、ソースクラスター ID を示します。
 
@@ -69,13 +55,13 @@ zilliz backup restore-collection
 
 - **--backup-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `backupx-xxxxx` に似た、バックアップ ID を示します。
 
 - **--dest-cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `inxx-xxxxx` に似た、宛先クラスター ID を示します。
 

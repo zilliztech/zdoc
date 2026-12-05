@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はインデックスを削除します。 | Cloud"
-type: docx
-token: EJO8dhKSYoWk3AxksTrcGCzdnxf
 sidebar_position: 3
-keywords: 
-  - what is ベクトル db
-  - what are ベクトル データベース
-  - ベクトル データベース comparison
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -49,13 +35,13 @@ zilliz index drop
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を示します。
 
 - **--index-name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     削除するインデックス名を示します。
 

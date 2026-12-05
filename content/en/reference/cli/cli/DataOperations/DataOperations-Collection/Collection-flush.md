@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation flushes collection data to disk. | Cloud"
-type: docx
-token: DIVvdqJlOoneFwxqs0xcG313nmg
 sidebar_position: 5
-keywords: 
-  - what is vector db
-  - what are vector databases
-  - vector databases comparison
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - flush
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ Running this command seals the current growing segments and saves them to disk. 
 
 You are advised to rely on Zilliz Cloud to flush data to disk rather than run this command manually.
 
-## Usage\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz collection flush
@@ -49,7 +35,7 @@ zilliz collection flush
 [--query <value>]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--name** (*string*) -
 

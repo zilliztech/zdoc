@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はパーティションが存在するかどうかを確認します。 | Cloud"
-type: docx
-token: IQy0d491iojaTEx3teycfP3snCe
 sidebar_position: 4
-keywords: 
-  - Zilliz
-  - Milvus ベクトルデータベース
-  - Milvus DB
-  - Milvus ベクトル DB
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - has
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,13 +34,13 @@ zilliz partition has
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を示します。
 
 - **--partition** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     パーティション名を示します。
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はクラスターのバックアップを作成します。 | Cloud"
-type: docx
-token: RriNdfGjjofQL4x8XlhcHug6nvd
 sidebar_position: 1
-keywords: 
-  - 自然言語検索
-  - 類似度検索
-  - マルチモーダルRAG
-  - llm hallucinations
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -53,6 +39,7 @@ zilliz backup create
 --cluster-id <value>
 [--database <value>]
 [--collection <value>]
+[--type <value>]
 [--output <value>]
 [--query <value>]
 [--no-header]
@@ -76,6 +63,10 @@ zilliz backup create
 - **--collection** (*string*) -
 
     コレクション名を指定します。クラスター全体のバックアップでは省略できます。
+
+- **--type** (*string*) -
+
+    バックアップタイプを指定します: `CLUSTER` または `COLLECTION`。デフォルトは `CLUSTER` です。
 
 - **--output, -o** (*string*) -
 

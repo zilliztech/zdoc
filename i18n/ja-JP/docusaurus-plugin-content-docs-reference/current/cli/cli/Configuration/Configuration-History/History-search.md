@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、コマンドラインに指定されたキーワードを含むエントリにコマンド履歴を絞り込みます（大文字・小文字を区別しない部分文字列一致）。新しい順に並べられます。 | Cloud"
-type: docx
-token: FVmwd1ishoRaqUxQQNNch019nOf
 sidebar_position: 3
-keywords: 
-  - ハイブリッド検索
-  - レキシカル検索
-  - 最近傍探索
-  - Agentic RAG
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - search
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -43,7 +29,7 @@ zilliz history search
 
 - **--keyword** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     検索語を指定します。記録されたコマンドラインに対して、大文字・小文字を区別しない部分文字列一致で検索します。
 

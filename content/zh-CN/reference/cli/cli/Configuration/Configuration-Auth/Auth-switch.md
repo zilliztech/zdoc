@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会切换到其他组织。 | Cloud"
-type: docx
-token: WVn4dXc9FocqhRxmuwlcFcTynBg
 sidebar_position: 4
-keywords: 
-  - 向量相似性搜索
-  - 近似最近邻搜索
-  - DiskANN
-  - 稀疏向量
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - switch
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

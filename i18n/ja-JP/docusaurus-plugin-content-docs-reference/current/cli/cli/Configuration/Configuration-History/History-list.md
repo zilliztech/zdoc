@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、ローカルの履歴ログに記録された最近のコマンドを新しい順に一覧表示します。各エントリには、タイムスタンプ、コマンドライン、コマンドタイプ、成功フラグが含まれます。 | Cloud"
-type: docx
-token: JsXAdb04GodEnVxihb5csm28nze
 sidebar_position: 2
-keywords: 
-  - 階層型ナビゲーブルスモールワールド
-  - 高密度埋め込み
-  - Faiss ベクトルデータベース
-  - Chroma ベクトルデータベース
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

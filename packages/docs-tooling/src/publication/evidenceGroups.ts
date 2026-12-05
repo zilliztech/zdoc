@@ -18,7 +18,7 @@ import {manualRegistry, resolveManualPublication} from '../manuals/registry.ts';
 import type {SiteId} from '../manuals/schema.ts';
 import {translationTargets} from '../translation/targets.ts';
 import {canonicalPublicationGroupForManual} from '../workflows/groups.ts';
-import {localizedRestTargets, restDerivationManifestTargets} from './diagnostics.ts';
+import {cliDerivationManifestTargets, localizedRestTargets, restDerivationManifestTargets} from './diagnostics.ts';
 import {retiredPublicationManifestPaths} from './retiredManifests.ts';
 
 export type EvidenceGroupId = 'fetch' | 'spec-derived' | 'translation';
@@ -67,7 +67,7 @@ function specDerivedPublications(): readonly {site: SiteId; publication: ReturnT
       const publication = manual.publications[site];
       if (!publication?.enabled) continue;
       const resolved = resolveManualPublication(manual.id, site);
-      if (resolved.source.sourceType !== 'rest') continue;
+      if (resolved.source.sourceType !== 'rest' && resolved.source.sourceType !== 'cli') continue;
       publications.push({site, publication: resolved.publication});
     }
   }
@@ -98,8 +98,10 @@ function buildFetchGroup(): EvidenceGroup {
 function buildSpecDerivedGroup(): EvidenceGroup {
   const publications = specDerivedPublications();
   if (publications.length === 0) throw new Error('Evidence groups require the spec-derived REST publications');
-  const derivationManifests = publications.flatMap(entry =>
-    restDerivationManifestTargets(entry.site, entry.publication).map(target => target.manifestPath));
+  const derivationManifests = publications.flatMap(entry => [
+    ...restDerivationManifestTargets(entry.site, entry.publication).map(target => target.manifestPath),
+    ...cliDerivationManifestTargets(entry.site, entry.publication).map(target => target.manifestPath),
+  ]);
   // The docusaurus-i18n REST output (currently ja-JP) rides the English site's
   // REST lane, so its output directory belongs to this group as well.
   const localizedOutputs = publications
@@ -107,7 +109,7 @@ function buildSpecDerivedGroup(): EvidenceGroup {
     .flatMap(entry => localizedRestTargets('en', entry.publication).map(target => target.outputDir));
   return Object.freeze({
     id: 'spec-derived',
-    summary: 'REST publications generated from the OpenAPI fragment set for en, zh-CN, and the docusaurus-i18n locales, anchored by per-locale derivation manifests.',
+    summary: 'Spec-generated REST and CLI publications (OpenAPI fragments / Click command fragments) for en, zh-CN, and the docusaurus-i18n locales, anchored by per-locale derivation manifests.',
     contentRoots: sortedUnique([
       ...publications.map(entry => entry.publication.outputDir),
       ...localizedOutputs,

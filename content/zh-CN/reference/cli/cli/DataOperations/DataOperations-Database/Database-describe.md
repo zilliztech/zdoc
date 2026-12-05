@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作可获取 Database 的详细信息。（仅 Dedicated） | Cloud"
-type: docx
-token: A8XSdcz0UoXHnyxHPcOcaLExn3o
 sidebar_position: 2
-keywords: 
-  - 什么是 Milvus
-  - Milvus Database
-  - Milvus Lite
-  - Milvus benchmark
-  - Zilliz
-  - Zilliz Cloud
-  - 云
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -50,13 +36,13 @@ zilliz database describe
 
 ## 选项\{#options}
 
-- **--name** （*string*） -
+- **--name** (*string*) -
 
     **[必需]**
 
     指示 Database 名称。
 
-- **--output, -o** （*string*） -
+- **--output, -o** (*string*) -
 
     指示输出格式。可选值包括：
 
@@ -70,11 +56,11 @@ zilliz database describe
 
     - `csv`。
 
-- **--no-header** （*boolean*） -
+- **--no-header** (*boolean*) -
 
     指示当输出设置为 `table` 或 `csv` 时是否省略标题行。
 
-- **--query, -q** （*string*） -
+- **--query, -q** (*string*) -
 
     指示用于筛选输出的 JMESPath 表达式。
 

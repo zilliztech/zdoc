@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はすべてのクラスターを一覧表示します。 | Cloud"
-type: docx
-token: F2RtdzmQ0oQlWfxf7SYcT200nNf
 sidebar_position: 4
-keywords: 
-  - milvus db
-  - milvus ベクトル db
-  - Zilliz Cloud
-  - what is milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -58,6 +44,8 @@ import Admonition from '@theme/Admonition';
 zilliz cluster list
 [--page-size <value>]
 [--page <value>]
+[--region-id <value>]
+[--project-id <value>]
 [--output <value>]
 [--query <value>]
 [--no-header]
@@ -73,6 +61,14 @@ zilliz cluster list
 - **--page** (*integer*) -
 
     ページ番号を示します。デフォルト値は **1** です。
+
+- **--region-id** (*string*) -
+
+    リージョン ID でクラスターを絞り込みます（例: `aws-us-east-1`）。
+
+- **--project-id** (*string*) -
+
+    プロジェクト ID でクラスターを絞り込みます。
 
 - **--output, -o** (*string*) -
 

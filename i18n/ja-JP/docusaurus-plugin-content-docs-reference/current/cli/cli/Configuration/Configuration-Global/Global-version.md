@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
 description: "この操作は、インストールされている Zilliz CLI のバージョンを表示します。 | Cloud"
-type: docx
-token: MzJHdc3iSoGlKsx4D6TcoY5anOf
 sidebar_position: 1
-keywords: 
-  - スパースベクトル
-  - ベクトル次元
-  - ANN Search
-  - ベクトル埋め込みとは
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - version
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,21 +18,21 @@ import Admonition from '@theme/Admonition';
 
 この操作は、インストールされている Zilliz CLI のバージョンを表示します。
 
-## 説明\{#description}
+## Description\{#description}
 
 インストールされている Zilliz CLI のバージョンを表示します。この例では、グローバル出力オプションを使用して JSON 出力を要求する方法も示しています。
 
-## 構文\{#synopsis}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz version
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 このコマンドには、コマンド固有のオプションはありません。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz version

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はデータベースを削除します。（Dedicated のみ） | Cloud"
-type: docx
-token: WjbrdMFuXoR2etxfpMdcmIebnCh
 sidebar_position: 3
-keywords: 
-  - 語彙検索
-  - 最近傍探索
-  - Agentic RAG
-  - rag llm architecture
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,7 +34,7 @@ zilliz database drop
 [--query <value>]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--name** (*string*) -
 
@@ -82,7 +68,7 @@ zilliz database drop
 
     確認プロンプトをスキップするかどうかを指定します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz database drop --name my_database

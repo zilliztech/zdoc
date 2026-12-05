@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作用于修改集群配置，例如扩缩容已分配的 CU 数量或要创建的副本数。 | Cloud"
-type: docx
-token: AYlXdnqMKoQOzRxSbWScn0A5nqf
 sidebar_position: 6
-keywords: 
-  - DiskANN
-  - 稀疏向量
-  - 向量维度
-  - ANN 搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - modify
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

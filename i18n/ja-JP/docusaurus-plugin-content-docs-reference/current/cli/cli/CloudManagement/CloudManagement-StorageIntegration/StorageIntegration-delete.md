@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、ID によってストレージ統合を削除します。外部バケットの認証情報を Zilliz Cloud で利用できないようにする必要がある場合に使用します。 | Cloud"
-type: docx
-token: Is4sdUuC2odTHKxq9NKcl8dynfh
 sidebar_position: 2
-keywords: 
-  - 情報検索
-  - 次元削減
-  - hnsw algorithm
-  - ベクトル similarity search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,11 +24,11 @@ import Admonition from '@theme/Admonition';
 zilliz storage-integration delete --integration-id <string>
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--integration-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     ストレージ統合 ID を指定します。
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作获取 Collection 统计信息（行数等）。 | Cloud"
-type: docx
-token: XTHTd7x3soBmeTx9ftwc369PnCe
 sidebar_position: 7
-keywords: 
-  - 向量索引
-  - 开源向量 Database
-  - 开源向量数据库 db
-  - 向量 Database 示例
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get-stats
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作获取 Collection 统计信息（行数等）。
 
-## 摘要\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz collection get-stats

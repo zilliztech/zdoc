@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は一時停止中のクラスターを再開します。 | Cloud"
-type: docx
-token: EfaUd8o9LoguWnx6jndcyTJfnzd
 sidebar_position: 9
-keywords: 
-  - Zilliz
-  - milvus ベクトル データベース
-  - milvus db
-  - milvus ベクトル db
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - resume
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -46,7 +32,7 @@ zilliz cluster resume
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     再開するクラスターの ID を示します。
 

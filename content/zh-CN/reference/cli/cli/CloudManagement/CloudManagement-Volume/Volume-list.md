@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会列出项目中的所有卷。 | Cloud"
-type: docx
-token: OShTd6lMhoaxK2xDlExcmzXTnLd
 sidebar_position: 3
-keywords: 
-  - Annoy 向量搜索
-  - milvus
-  - Zilliz
-  - milvus 向量 Database
-  - zilliz
-  - zilliz cloud
-  - 云
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作会列出项目中的所有卷。
 
-## 简介\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz volume list

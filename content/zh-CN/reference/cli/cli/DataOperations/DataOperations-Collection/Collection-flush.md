@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会将 Collection 数据刷新到磁盘。 | Cloud"
-type: docx
-token: DIVvdqJlOoneFwxqs0xcG313nmg
 sidebar_position: 5
-keywords: 
-  - 什么是向量数据库
-  - 什么是向量 Database
-  - 向量 Database 对比
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - flush
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ import Admonition from '@theme/Admonition';
 
 建议您依赖 Zilliz Cloud 将数据刷新到磁盘，而不是手动运行此命令。
 
-## 用法\{#usage}
+## 概要\{#synopsis}
 
 ```bash
 zilliz collection flush
@@ -49,7 +35,7 @@ zilliz collection flush
 [--query <value>]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--name** (*string*) -
 

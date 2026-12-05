@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets entities by primary key IDs. | Cloud"
-type: docx
-token: Nez2dlNZloLWEPxBHOWcad2anLf
 sidebar_position: 2
-keywords: 
-  - Context Window
-  - Natural language search
-  - Similarity Search
-  - multimodal RAG
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

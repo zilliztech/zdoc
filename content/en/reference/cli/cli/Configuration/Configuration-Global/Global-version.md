@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
 description: "This operation shows the version of the installed Zilliz CLI. | Cloud"
-type: docx
-token: MzJHdc3iSoGlKsx4D6TcoY5anOf
 sidebar_position: 1
-keywords: 
-  - Sparse vector
-  - Vector Dimension
-  - ANN Search
-  - What are vector embeddings
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - version
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

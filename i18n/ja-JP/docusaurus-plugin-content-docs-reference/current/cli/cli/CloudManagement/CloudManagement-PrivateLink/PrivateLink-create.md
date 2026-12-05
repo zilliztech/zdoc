@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は PrivateLink エンドポイントを作成します。 | Cloud"
-type: docx
-token: GBdVd6bJ1o6VhRxgHxLcsFsVn2b
 sidebar_position: 2
-keywords: 
-  - 音声検索
-  - セマンティック検索とは
-  - Embedding model
-  - 画像類似検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,29 +18,29 @@ import Admonition from '@theme/Admonition';
 
 この操作は PrivateLink エンドポイントを作成します。
 
-## Usage\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz privatelink create [OPTIONS]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--project-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     プロジェクト ID。
 
 - **--region-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     クラウドリージョン。
 
 - **--endpoint-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     VPC エンドポイント ID（例: vpce-xxxx）。
 

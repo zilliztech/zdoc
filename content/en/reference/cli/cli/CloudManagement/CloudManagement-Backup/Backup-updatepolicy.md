@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation updates the backup policy of a cluster. | Cloud"
-type: docx
-token: PJsSdI8JBoUchVx1IkrcmakLnCc
 sidebar_position: 9
-keywords: 
-  - Sparse vector
-  - Vector Dimension
-  - ANN Search
-  - What are vector embeddings
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - update-policy
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

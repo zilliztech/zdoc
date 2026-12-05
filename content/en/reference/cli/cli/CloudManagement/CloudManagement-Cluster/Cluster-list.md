@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists all clusters. | Cloud"
-type: docx
-token: F2RtdzmQ0oQlWfxf7SYcT200nNf
 sidebar_position: 4
-keywords: 
-  - milvus db
-  - milvus vector db
-  - Zilliz Cloud
-  - what is milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -58,6 +44,8 @@ This command returns the following fields for each listed cluster:
 zilliz cluster list
 [--page-size <value>]
 [--page <value>]
+[--region-id <value>]
+[--project-id <value>]
 [--output <value>]
 [--query <value>]
 [--no-header]
@@ -73,6 +61,14 @@ zilliz cluster list
 - **--page** (*integer*) -
 
     Indicates the page number. The value defaults to **1**.
+
+- **--region-id** (*string*) -
+
+    Filters clusters by region ID, for example `aws-us-east-1`.
+
+- **--project-id** (*string*) -
+
+    Filters clusters by project ID.
 
 - **--output, -o** (*string*) -
 

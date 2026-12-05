@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation creates a backup for a cluster. | Cloud"
-type: docx
-token: RriNdfGjjofQL4x8XlhcHug6nvd
 sidebar_position: 1
-keywords: 
-  - Natural language search
-  - Similarity Search
-  - multimodal RAG
-  - llm hallucinations
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -53,6 +39,7 @@ zilliz backup create
 --cluster-id <value>
 [--database <value>]
 [--collection <value>]
+[--type <value>]
 [--output <value>]
 [--query <value>]
 [--no-header]
@@ -76,6 +63,10 @@ zilliz backup create
 - **--collection** (*string*) -
 
     Indicates a collection name. You can omit it for a full cluster backup.
+
+- **--type** (*string*) -
+
+    Indicates the backup type: `CLUSTER` or `COLLECTION`. Defaults to `CLUSTER`.
 
 - **--output, -o** (*string*) -
 

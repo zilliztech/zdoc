@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作用于获取 Collection 的加载状态。 | Cloud"
-type: docx
-token: ROPbdTU6doxFGRxxcfYcgyBPnqg
 sidebar_position: 6
-keywords: 
-  - 什么是向量数据库
-  - 什么是向量 Database
-  - 向量 Database 对比
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get-load-state
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作用于获取 Collection 的加载状态。
 
-## 简介\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz collection get-load-state
@@ -41,7 +27,6 @@ zilliz collection get-load-state
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
-[--partition-names <value>]
 ```
 
 ## 选项\{#options}
@@ -79,10 +64,6 @@ zilliz collection get-load-state
 - **--query, -q** (*string*) -
 
     指定用于过滤输出的 JMESPath 表达式。
-
-- **--partition-names** (*array*) -
-
-    指定要检查其加载状态的 Partition 名称。您可以使用不同的 Partition 名称多次链式使用此选项。
 
 ## 示例\{#example}
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は新しいロールを作成します。 | Cloud"
-type: docx
-token: V9xIdjMEMowIh2xVJUUcvir6nUf
 sidebar_position: 1
-keywords: 
-  - ベクトル データベース comparison
-  - Faiss
-  - 動画検索
-  - AI Hallucination
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -50,7 +36,6 @@ zilliz role create
 [--output <json | table | text | yaml | csv]
 [--no-header]
 [--query <value>]
-[--database <value>]
 ```
 
 ## Options\{#options}
@@ -84,10 +69,6 @@ zilliz role create
 - **--query, -q** (*string*) -
 
     出力をフィルタリングするための JMESPath 式を示します。
-
-- **--database** (*string*) -
-
-    データベース名を示します。デフォルト値は `default` です。
 
 ## Example\{#example}
 

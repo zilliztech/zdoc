@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "获取卷的详细信息。 | Cloud"
-type: docx
-token: ZNogdKQgHotZObx7vXbc6FI8nZc
+description: "此操作可获取卷的详细信息。 | Cloud"
 sidebar_position: 5
-keywords: 
-  - 知识库
-  - 自然语言处理
-  - AI 聊天机器人
-  - 余弦距离
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,15 +18,17 @@ import Admonition from '@theme/Admonition';
 
 此操作可获取卷的详细信息。
 
-## 用法\{#usage}
+## 概要\{#synopsis}
 
 ```bash
 zilliz volume describe [OPTIONS]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--name** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 

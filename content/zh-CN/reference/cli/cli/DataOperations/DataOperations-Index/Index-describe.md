@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作获取索引的详细信息。 | Cloud"
-type: docx
-token: T0VYdnnlIo0VwAxLaBjcryM1n7b
 sidebar_position: 2
-keywords: 
-  - knn
-  - 图像搜索
-  - LLMs
-  - 机器学习
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,11 +34,15 @@ zilliz index describe
 
 - **--collection** (*string*) -
 
+    **[必需]**
+
     **[必填]**
 
     表示 Collection 名称。
 
 - **--index-name** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 

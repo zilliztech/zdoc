@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation enables an alert rule. | Cloud"
-type: docx
-token: MLrJdT9TdojvcJxhauic8s9anBf
 sidebar_position: 4
-keywords: 
-  - open source vector database
-  - Vector index
-  - vector database open source
-  - open source vector db
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - enable
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作用于设置配置值。 | Cloud"
-type: docx
-token: Jp9VdKpVoooz9ix1vYMcAun4nwe
 sidebar_position: 4
-keywords: 
-  - 音频相似性搜索
-  - 弹性向量 Database
-  - Pinecone 与 Milvus 对比
-  - Chroma 与 Milvus 对比
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - set
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,21 +24,21 @@ import Admonition from '@theme/Admonition';
 
 </Admonition>
 
-## 用法\{#usage}
+## 概要\{#synopsis}
 
 ```bash
 zilliz configure set <KEY> <VALUE>
 ```
 
-**选项：**
+## 选项\{#options}
 
-- **KEY** （*string*） -
+- **KEY** (*string*) -
 
     **[必需]**
 
     指示配置项的名称。目前，只有 `api_key` 适用。
 
-- **VALUE** （*string*） -
+- **VALUE** (*string*) -
 
     指示配置项的值。
 

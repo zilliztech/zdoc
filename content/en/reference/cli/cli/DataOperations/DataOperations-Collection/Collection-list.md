@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists all collections. | Cloud"
-type: docx
-token: N10RdNXeNoseZNxkxBtcLGa1nKf
 sidebar_position: 9
-keywords: 
-  - vector database
-  - IVF
-  - knn
-  - Image Search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

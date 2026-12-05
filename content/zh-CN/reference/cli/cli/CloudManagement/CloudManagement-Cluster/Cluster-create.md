@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作将创建一个新集群。 | Cloud"
-type: docx
-token: GZ2jdLkKAojfofxm9BTcvwVCn4b
 sidebar_position: 1
-keywords: 
-  - 向量嵌入
-  - 向量存储
-  - 开源向量 Database
-  - 向量索引
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -68,17 +54,22 @@ BYOC 项目中不可使用 Tiered-storage 集群。
 zilliz cluster create
 --name <value>
 --type <serverless | free | dedicated>
-[--project-id <value>]
-[--region <value>]
+--project-id <value>
+--region <value>
 [--cu-type <Performance-optimized | Capacity-optimized | Tiered-storage>]
 [--cu-size <value>]
 [--plan <Free | Serverless | Standard | Enterprise>]
+[--replica <value>]
+[--autoscaling-cu-min <value>]
+[--autoscaling-cu-max <value>]
+[--version <value>]
+[--channel <value>]
 [--output <value>]
 ```
 
 ## 选项\{#options}
 
-- **--name** （*string*） -
+- **--name** (*string*) -
 
     **[必需]**
 
@@ -86,7 +77,7 @@ zilliz cluster create
 
     该值是以字母开头、长度不超过 **255** 个字符的字母数字字符串。
 
-- **--type** （*string*） -
+- **--type** (*string*) -
 
     **[必需]**
 
@@ -100,11 +91,15 @@ zilliz cluster create
 
     - `dedicated`。
 
-- **--project-id** （*string*） -
+- **--project-id** (*string*) -
+
+    **[必需]**
 
     指示要在其中创建集群的项目。
 
-- **--region** （*string*） -
+- **--region** (*string*) -
+
+    **[必需]**
 
     指示云区域。
 
@@ -154,7 +149,7 @@ zilliz cluster create
 
     </Admonition>
 
-- **--cu-type** （*string*） -
+- **--cu-type** (*string*) -
 
     指示计算单元类型（仅 Dedicated）。
 
@@ -166,7 +161,7 @@ zilliz cluster create
 
     - `Tiered-storage`。
 
-- **--cu-size** （*integer*） -
+- **--cu-size** (*integer*) -
 
     指示计算单元数量（仅 Dedicated）。
 
@@ -176,7 +171,7 @@ zilliz cluster create
 
     - 对于 **Enterprise** 项目中的 **Dedicated** 集群，其 CU 大小与副本数的乘积必须小于或等于 1,024。
 
-- **--plan** （*string*） -
+- **--plan** (*string*) -
 
     指示订阅计划（仅 Dedicated）。
 
@@ -190,7 +185,27 @@ zilliz cluster create
 
     - `Enterprise`。
 
-- **--output, -o** （*string*） -
+- **--replica** (*integer*) -
+
+    指定副本数（仅限 Dedicated 集群）。
+
+- **--autoscaling-cu-min** (*integer*) -
+
+    指定动态查询 CU 的最小值（仅限 Dedicated 集群；与 `--cu-size` 互斥）。
+
+- **--autoscaling-cu-max** (*integer*) -
+
+    指定动态查询 CU 的最大值（仅限 Dedicated 集群；与 `--cu-size` 互斥）。
+
+- **--version** (*string*) -
+
+    指定来自 `zilliz cluster versions` 的 Milvus 版本系列（仅限 Dedicated 集群；请与 `--channel` 一起使用）。
+
+- **--channel** (*string*) -
+
+    指定版本通道：`GA` 或 `PUBLIC_PREVIEW`（仅限 Dedicated 集群；请与 `--version` 一起使用）。
+
+- **--output, -o** (*string*) -
 
     输出格式。
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation triggers a refresh job for an external collection. Returns the job ID. | Cloud"
-type: docx
-token: ApSLdblNKo7ru0xGTqbconxBnSh
 sidebar_position: 3
-keywords: 
-  - openai vector db
-  - natural language processing database
-  - cheap vector database
-  - Managed vector database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - trigger
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

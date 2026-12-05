@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会将区域添加到 PrivateLink Endpoint 白名单中。 | Cloud"
-type: docx
-token: Tz35d2fXsogFeWxJblIcS7n2nYc
 sidebar_position: 1
-keywords: 
-  - AI Agent
-  - 语义搜索
-  - 异常检测
-  - sentence transformers
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - add-whitelist
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,13 +18,13 @@ import Admonition from '@theme/Admonition';
 
 此操作会将区域添加到 PrivateLink Endpoint 白名单中。
 
-## 用法\{#usage}
+## 概要\{#synopsis}
 
 ```bash
 zilliz privatelink add-whitelist [OPTIONS]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--project-id** (*string*) -
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はコレクションフィールドにインデックスを作成します。 | Cloud"
-type: docx
-token: BUnSd1445oFLBxxHWfYc8UpmnXe
 sidebar_position: 1
-keywords: 
-  - ニューラルネットワーク
-  - ディープラーニング
-  - ナレッジベース
-  - 自然言語処理
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ import Admonition from '@theme/Admonition';
 
 For スカラー fields, you can set インデックス types according to the field types. For the mapping of field types to applicable インデックス types, refer to [BITMAP](/docs/bitmap-index-type) and its sibling pages.
 
-## Synposis\{#synposis}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz index create
@@ -54,7 +40,7 @@ zilliz index create
 
 - **--collection** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を示します。
 

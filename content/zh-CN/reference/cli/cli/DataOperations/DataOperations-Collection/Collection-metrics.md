@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会在请求的时间窗口内，按给定的指标名称获取每个 Collection 的指标（QPS、延迟、VPS、失败率、Entity 数量）。默认情况下，结果会渲染为内联盲文图表；传入 `-o table` 可显示为数据透视表，或传入 `-o json` / `-o yaml` / `-o csv` / `--query` 可获取原始数据。 | Cloud"
-type: docx
-token: X1rVdVsuHogCohx1CX3cZFaQn1e
 sidebar_position: 11
-keywords: 
-  - 向量相似性搜索
-  - 近似最近邻搜索
-  - DiskANN
-  - 稀疏向量
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - metrics
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作会在请求的时间窗口内，按给定的指标名称获取每个 Collection 的指标（QPS、延迟、VPS、失败率、Entity 数量）。默认情况下，结果会渲染为内联盲文图表；传入 `-o table` 可显示为数据透视表，或传入 `-o json` / `-o yaml` / `-o csv` / `--query` 可获取原始数据。
 
-## 用法\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz collection metrics

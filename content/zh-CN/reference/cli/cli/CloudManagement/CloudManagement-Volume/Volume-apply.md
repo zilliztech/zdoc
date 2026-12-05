@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "此操作会将卷应用（附加）到项目。 | Cloud"
-type: docx
-token: VJ8cdV2uuoYAuMxrJAjcMmRknke
+description: "此操作会为托管 Volume 的路径返回临时上传凭据。 | Cloud"
 sidebar_position: 4
-keywords: 
-  - 什么是向量 Database
-  - vectordb
-  - 多模态向量 Database 检索
-  - 检索增强生成
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - apply
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -30,28 +16,37 @@ import Admonition from '@theme/Admonition';
 
 # apply
 
-此操作会将卷附加到项目。
+此操作会为托管 Volume 的路径返回临时上传凭据。
 
-## 用法\{#usage}
+## 说明\{#description}
+
+响应包含 endpoint、bucket、远程路径和 STS 凭据，可用于直接向 Volume 上传数据。使用 `--path` 请求子目录的凭据；默认使用 Volume 根目录。
+
+## 概要\{#synopsis}
 
 ```bash
 zilliz volume apply [OPTIONS]
+[--path <value>]
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--name** (*string*) -
 
     **[必需]**
 
-    卷名称。
+    指定 Volume 名称。
 
-- **--project-id** (*string*) -
+- **--path** (*string*) -
 
-    要将该卷附加到的项目 ID。
+    指定 Volume 内用于上传的目录，例如 `data/2026-10/`。默认为 Volume 根目录。
 
 ## 示例\{#example}
 
 ```bash
-zilliz volume apply --name my-volume --project-id proj-xxxx
+# Request credentials for a subdirectory
+zilliz volume apply --name my-volume --path data/2026-10/
+
+# Request credentials for the volume root
+zilliz volume apply --name my-volume
 ```

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はロールに権限を付与します。 | Cloud"
-type: docx
-token: U83ddOym4o7WgAx1ekac4nFHnzf
 sidebar_position: 4
-keywords: 
-  - ベクトル化
-  - k nearest neighbor algorithm
-  - ANNS
-  - ベクトル検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - grant-privilege
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -51,10 +37,9 @@ This command is available for Dedicated クラスター only. You can run `zilli
 ```bash
 zilliz role grant-privilege
 --role <value>
---object-type <Global | Collection | Database>
---object-name <value>
 --privilege <value>
 [--database <value>]
+--collection <value>
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -64,37 +49,25 @@ zilliz role grant-privilege
 
 - **--role** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     ロール名を指定します。
 
-- **--object-type** (*string*) -
-
-    **[REQUIRED]**
-
-    オブジェクトタイプを指定します。指定可能な値:
-
-    - `Global`,
-
-    - `Collection`,
-
-    - `Database`.
-
-- **--object-name** (*string*) -
-
-    **[REQUIRED]**
-
-    オブジェクト名を指定します。`'*'` を使用して、指定したタイプのすべてのオブジェクトを含めることができます。
-
 - **--privilege** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     権限名を指定します。`'*'` を使用してすべての権限を含めることができます。利用可能な権限は [Privileges and Privilege Groups](/docs/cluster-privileges) に記載されています。
 
 - **--database** (*string*) -
 
     Indicates the データベース name.
+
+- **--collection** (*string*) -
+
+    **[必須]**
+
+    コレクション名、またはすべてのコレクションを表す `*` を指定します。このオプションは必須です。
 
 - **--output, -o** (*string*) -
 
@@ -122,8 +95,8 @@ zilliz role grant-privilege
 
 ```bash
 # Grant search on a specific collection
-zilliz role grant-privilege --role my_role --object-type Collection --object-name my_col --privilege Search
+zilliz role grant-privilege --role my_role --collection my_col --privilege Search
 
 # Grant all privileges on all collections
-zilliz role grant-privilege --role my_role --object-type Collection --object-name '*' --privilege '*'
+zilliz role grant-privilege --role my_role --collection '*' --privilege '*'
 ```

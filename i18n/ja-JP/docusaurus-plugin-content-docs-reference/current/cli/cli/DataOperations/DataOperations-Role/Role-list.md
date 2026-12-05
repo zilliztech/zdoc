@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はすべてのロールを一覧表示します。 | Cloud"
-type: docx
-token: BNH0dujcioUq4Px0EmncEqlOnVe
 sidebar_position: 5
-keywords: 
-  - what is ベクトル db
-  - what are ベクトル データベース
-  - ベクトル データベース comparison
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -42,7 +28,6 @@ import Admonition from '@theme/Admonition';
 
 ```bash
 zilliz role list
-[--database <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -71,10 +56,6 @@ zilliz role list
 - **--query, -q** (*string*) -
 
     出力をフィルタリングするための JMESPath 式を示します。
-
-- **--database** (*string*) -
-
-    データベース名を示します。デフォルト値は `default` です。
 
 ## Example\{#example}
 

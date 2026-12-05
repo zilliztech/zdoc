@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation reassigns an alias to another collection. | Cloud"
-type: docx
-token: PLvbdUqI6onWmWxFPYKcgcFpnwb
 sidebar_position: 1
-keywords: 
-  - Recommender systems
-  - information retrieval
-  - dimension reduction
-  - hnsw algorithm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - alter
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作用于描述集群的备份策略。 | Cloud"
-type: docx
-token: WcQadTMuCo9voCxPT86cxFzFnkf
 sidebar_position: 4
-keywords: 
-  - Milvus 向量 Database
-  - Milvus 数据库
-  - Milvus 向量数据库
-  - Zilliz Cloud
-  - Zilliz
-  - Zilliz Cloud
-  - 云
-  - describe-policy
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

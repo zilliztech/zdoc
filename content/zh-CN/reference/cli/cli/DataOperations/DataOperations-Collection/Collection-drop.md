@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会删除一个 Collection。此操作不可逆。 | Cloud"
-type: docx
-token: IM2CdOqn5oKCTUxFVImcbDCRnFc
 sidebar_position: 4
-keywords: 
-  - 向量 Database 示例
-  - RAG 向量 Database
-  - 什么是向量数据库
-  - 什么是向量 Database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作会删除一个 Collection。此操作不可逆。
 
-## 摘要\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz collection drop

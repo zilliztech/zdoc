@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets details and privileges of a role. | Cloud"
-type: docx
-token: Fj9Yd4SOPoppxTx7K8WcyMd7ncd
 sidebar_position: 2
-keywords: 
-  - what is vector db
-  - what are vector databases
-  - vector databases comparison
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -46,10 +32,9 @@ zilliz role describe
 [--output <json | table | text | yaml | csv]
 [--no-header]
 [--query <value>]
-[--database <value>]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--role** (*string*) -
 
@@ -78,10 +63,6 @@ zilliz role describe
 - **--query, -q** (*string*) -
 
     Indicates a JMESPath expression to filter output.
-
-- **--database** (*string*) -
-
-    Indicates a database name. The value defaults to `default`.
 
 ## Example\{#example}
 

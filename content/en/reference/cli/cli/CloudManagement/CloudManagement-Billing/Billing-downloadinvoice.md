@@ -6,23 +6,9 @@ beta: false
 added_since: v1.0.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "This operation downloads an invoice as PDF. Use `zilliz billing invoices` to list available invoice IDs first. The PDF is saved as `./.pdf` if neither `--output-file` nor `--dir` is supplied. | Cloud"
-type: docx
-token: RnGZdWUpmojfvHxReFicTHYEnwd
+description: "This operation downloads an invoice as PDF. Use `zilliz billing invoices` to list available invoice IDs first. The PDF is saved as `./<invoiceId>.pdf` if neither `--output-file` nor `--dir` is supplied. | Cloud"
 sidebar_position: 2
-keywords: 
-  - image similarity search
-  - Context Window
-  - Natural language search
-  - Similarity Search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - download-invoice
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

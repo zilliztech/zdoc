@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作按 ID 描述存储集成，以便您检查其当前配置、状态和验证消息。 | Cloud"
-type: docx
-token: Ia7VdhmCgoO6R3xcWtIck7Tfndf
 sidebar_position: 3
-keywords: 
-  - 音频搜索
-  - 什么是语义搜索
-  - Embedding 模型
-  - 图像相似度搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ import Admonition from '@theme/Admonition';
 zilliz storage-integration describe --integration-id <string>
 ```
 
-**选项：**
+## 选项\{#options}
 
 - **--integration-id** (*string*) -
 

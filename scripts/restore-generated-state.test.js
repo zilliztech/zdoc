@@ -34,7 +34,9 @@ const restorePaths = [
   ...referenceSidebars().map((sidebar) => `generated/en/sidebars/${sidebar}.sidebar.js`),
   referenceSourceManifest,
   revisionInventoryRoot,
+  'generated/en/manifests/cli-derivation.json',
   'generated/en/manifests/rest-derivation.json',
+  'generated/ja-JP/manifests/cli-derivation.json',
   'generated/ja-JP/manifests/rest-derivation.json',
   'generated/zh-CN',
   'packages/docs-tooling/src/lark/meta/snapshots',
@@ -141,6 +143,33 @@ test('restore list covers every REST derivation manifest consumed by build prove
   const targets = [
     ...restDerivationManifestTargets('en', publications.en),
     ...restDerivationManifestTargets('zh-CN', publications['zh-CN']),
+  ]
+  assert.ok(targets.length >= 3, 'expected the en, ja-JP, and zh-CN derivation manifests')
+  for (const target of targets) {
+    const covered = restorePaths.some(
+      (restorePath) => restorePath === target.manifestPath || target.manifestPath.startsWith(`${restorePath}/`),
+    )
+    assert.ok(covered, `restore list must cover ${target.manifestPath}; otherwise restored workspaces fail build provenance`)
+  }
+})
+
+test('restore list covers every CLI derivation manifest consumed by build provenance', () => {
+  const {cliDerivationManifestTargets} = loadTypeScript('../../packages/docs-tooling/src/publication/diagnostics.ts')
+  const publications = {
+    en: {
+      contentRoot: 'content/en/reference',
+      outputDir: 'content/en/reference/cli/cli',
+      sidebarPath: 'generated/en/sidebars/cli.sidebar.js',
+    },
+    'zh-CN': {
+      contentRoot: 'content/zh-CN/reference',
+      outputDir: 'content/zh-CN/reference/cli/cli',
+      sidebarPath: 'generated/zh-CN/sidebars/cli.sidebar.js',
+    },
+  }
+  const targets = [
+    ...cliDerivationManifestTargets('en', publications.en),
+    ...cliDerivationManifestTargets('zh-CN', publications['zh-CN']),
   ]
   assert.ok(targets.length >= 3, 'expected the en, ja-JP, and zh-CN derivation manifests')
   for (const target of targets) {

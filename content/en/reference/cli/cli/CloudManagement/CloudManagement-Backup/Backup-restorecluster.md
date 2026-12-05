@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
 description: "This operation restores a backup to a new cluster. | Cloud"
-type: docx
-token: XAhudiqXqoHS1zxSDqgcNY9anxb
 sidebar_position: 7
-keywords: 
-  - Retrieval Augmented Generation
-  - Large language model
-  - Vectorization
-  - k nearest neighbor algorithm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - restore-cluster
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -54,7 +40,9 @@ zilliz backup restore-cluster
 --name <value>
 --cu-size <value>
 --collection-status <KEEP | RELEASE>
---restore-version-policy <LATEST | ORIGINAL>
+[--version <value>]
+[--channel <value>]
+[--restore-version-policy <LATEST | ORIGINAL>]
 [--output <value>]
 [--query <value>]
 [--no-header]
@@ -107,6 +95,14 @@ zilliz backup restore-cluster
     Indicates the collection state after restoration.
 
     Possible values: `KEEP` and `RELEASE`.
+
+- **--version** (*string*) -
+
+    Indicates the Milvus version family to restore with, for example `2.6.x`. Use it together with `--channel`.
+
+- **--channel** (*string*) -
+
+    Indicates the version channel. Use it together with `--version`.
 
 - **--output, -o** (*string*) -
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はボリュームの詳細を取得します。 | Cloud"
-type: docx
-token: ZNogdKQgHotZObx7vXbc6FI8nZc
 sidebar_position: 5
-keywords: 
-  - ナレッジベース
-  - 自然言語処理
-  - AIチャットボット
-  - コサイン距離
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,21 +18,21 @@ import Admonition from '@theme/Admonition';
 
 この操作はボリュームの詳細を取得します。
 
-## 使用方法\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz volume describe [OPTIONS]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     ボリューム名。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz volume describe --name my-volume

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会创建一个指向 Collection 的别名。 | Cloud"
-type: docx
-token: WxTjdBaBqoNhRex5kR0cfekqnOc
 sidebar_position: 2
-keywords: 
-  - DiskANN
-  - 稀疏向量
-  - 向量维度
-  - ANN 搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

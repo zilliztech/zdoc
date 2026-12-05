@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作使用多个向量和重排序执行混合搜索。 | Cloud"
-type: docx
-token: EiCXdUuf2oTB3HxiL20clnSPn8g
 sidebar_position: 3
-keywords: 
-  - 自然语言处理搜索
-  - 幻觉 大语言模型
-  - 多模态搜索
-  - 向量搜索算法
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - hybrid-search
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -49,13 +35,11 @@ import Admonition from '@theme/Admonition';
 ```bash
 zilliz vector hybrid-search
 --collection <value>
---search <value>
---rerank <value>
+[--search <value>]
+[--rerank <value>]
 [--limit <value>]
 [--output-fields <value>]
 [--database <value>]
-[--partition <value>]
-[--offset <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -70,8 +54,6 @@ zilliz vector hybrid-search
     表示 Collection 名称。
 
 - **--search** (*array*) -
-
-    **[必需]**
 
     表示以 JSON 数组形式提供的搜索请求（除非提供 --body）。除非提供 `--body`，否则此项必需。
 
@@ -161,8 +143,6 @@ zilliz vector hybrid-search
     ```
 
 - **--rerank** (*object*) -
-
-    **[必需]**
 
     表示以 JSON 形式提供的重排序策略（除非提供 --body）。除非提供 `--body`，否则此项必需。
 
@@ -455,16 +435,6 @@ zilliz vector hybrid-search
         ]
     }
     ```
-
-- **--partition, -p** (*array*) -
-
-    表示要在其中搜索的 Partition 名称列表。
-
-- **--offset** (*integer*) -
-
-    表示在返回匹配结果之前要跳过的结果数量。
-
-    该值与 `limit` 的乘积应小于 **16,384**。
 
 ## 示例\{#example}
 

@@ -16,7 +16,7 @@ test('selects one Chinese SDK translation group', () => {
 
 test('orders all Chinese Reference groups', () => {
   assert.deepEqual(buildTranslationSelection({locale: 'zh-CN', group: 'all'}).map(item => item.group), [
-    'python', 'java', 'node', 'go', 'cli', 'cpp',
+    'python', 'java', 'node', 'go', 'cpp', 'rust',
   ]);
 });
 
@@ -28,8 +28,8 @@ test('expands all locales deterministically', () => {
     'ja-JP/java', 'zh-CN-reference/java',
     'ja-JP/node', 'zh-CN-reference/node',
     'ja-JP/go', 'zh-CN-reference/go',
-    'ja-JP/cli', 'zh-CN-reference/cli',
     'ja-JP/cpp', 'zh-CN-reference/cpp',
+    'ja-JP/rust', 'zh-CN-reference/rust',
   ]);
   assert.deepEqual(selected.map(item => item.publicationOrder), selected.map((_, index) => index));
 });
@@ -74,7 +74,7 @@ test('selects Japanese and all-locale Reference landings', () => {
 
 test('derives the canonical source-group set from the manual registry', () => {
   const groups = [...new Set(buildTranslationSelection({locale: 'all', group: 'all'}).map(item => item.sourceGroup))];
-  assert.deepEqual(groups, [...sourcePublicationGroups()].filter(group => group !== 'rest'));
+  assert.deepEqual(groups, [...sourcePublicationGroups()].filter(group => !['rest', 'cli'].includes(group)));
 });
 
 test('fails unsupported locale and group combinations before translation', () => {

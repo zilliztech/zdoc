@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会列出项目中的按需集群/region. | Cloud"
-type: docx
-token: BZ6WdvA0eoRUJyxAqfMcJe6QnMd
 sidebar_position: 4
-keywords: 
-  - Zilliz Cloud
-  - 什么是 Milvus
-  - Milvus Database
-  - Milvus Lite
-  - Zilliz
-  - Zilliz Cloud
-  - 云
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -36,7 +22,7 @@ import Admonition from '@theme/Admonition';
 
 列出项目和区域中的按需集群，包括集群状态和 CU 大小。
 
-## Synopsis\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz on-demand-cluster list
@@ -48,11 +34,15 @@ zilliz on-demand-cluster list
 
 - **--project-id** (*string*) -
 
+    **[必需]**
+
     **[必填]**
 
     项目 ID。
 
 - **--region-id** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 

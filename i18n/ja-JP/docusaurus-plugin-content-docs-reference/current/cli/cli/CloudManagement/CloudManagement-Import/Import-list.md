@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、クラスターのインポートジョブを一覧表示します。 | Cloud"
-type: docx
-token: ObdhdVWTpogXQhx3A0YcdU2yntd
 sidebar_position: 1
-keywords: 
-  - llm hallucinations
-  - hybrid search
-  - lexical search
-  - nearest neighbor search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -36,10 +22,12 @@ import Admonition from '@theme/Admonition';
 
 ```bash
 zilliz import list
---cluster-id <value>
+[--cluster-id <value>]
 [--page-size <value>]
 [--page <size>]
 [--database <value>]
+[--project-id <value>]
+[--region-id <value>]
 [--output <value>]
 [--query <value>]
 [--no-header]
@@ -48,8 +36,6 @@ zilliz import list
 ## Options\{#options}
 
 - **--cluster-id** (*string*) -
-
-    **[REQUIRED]**
 
     `inxx-xxxxx` に似たクラスター ID を示します。
 
@@ -68,6 +54,14 @@ zilliz import list
     指定されたクラスター内のデータベース名を示します。
 
     `zilliz context set` を使用してデータベースが設定されている場合、このオプションが未設定であれば自動的に適用されます。
+
+- **--project-id** (*string*) -
+
+    プロジェクト ID を指定します。`--region-id` と併用すると `--cluster-id` の代替になります。
+
+- **--region-id** (*string*) -
+
+    リージョン ID を指定します。`--project-id` と併用すると `--cluster-id` の代替になります。
 
 - **--output, -o** (*string*) -
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
-description: "此操作会将备份恢复到一个新集群。| Cloud"
-type: docx
-token: XAhudiqXqoHS1zxSDqgcNY9anxb
+description: "此操作会将备份恢复到一个新集群。 | Cloud"
 sidebar_position: 7
-keywords: 
-  - 检索增强生成
-  - 大语言模型
-  - 向量化
-  - k 近邻算法
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - restore-cluster
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -54,7 +40,9 @@ zilliz backup restore-cluster
 --name <value>
 --cu-size <value>
 --collection-status <KEEP | RELEASE>
---restore-version-policy <LATEST | ORIGINAL>
+[--version <value>]
+[--channel <value>]
+[--restore-version-policy <LATEST | ORIGINAL>]
 [--output <value>]
 [--query <value>]
 [--no-header]
@@ -107,6 +95,14 @@ zilliz backup restore-cluster
     指示恢复后的 Collection 状态。
 
     可选值为 `KEEP` 和 `RELEASE`。
+
+- **--version** (*string*) -
+
+    指定恢复时使用的 Milvus 版本系列，例如 `2.6.x`。请与 `--channel` 一起使用。
+
+- **--channel** (*string*) -
+
+    指定版本通道。请与 `--version` 一起使用。
 
 - **--output, -o** (*string*) -
 

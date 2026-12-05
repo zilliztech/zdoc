@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation grants a role to a user. | Cloud"
-type: docx
-token: SvpmdXjkYo3LYTxt2ipcKhLFnZg
 sidebar_position: 4
-keywords: 
-  - what is vector db
-  - what are vector databases
-  - vector databases comparison
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - grant-role
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会为集群创建备份。 | Cloud"
-type: docx
-token: RriNdfGjjofQL4x8XlhcHug6nvd
 sidebar_position: 1
-keywords: 
-  - 自然语言搜索
-  - 相似度搜索
-  - 多模态 RAG
-  - LLM 幻觉
-  - Zilliz
-  - Zilliz Cloud
-  - 云
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -53,6 +39,7 @@ zilliz backup create
 --cluster-id <value>
 [--database <value>]
 [--collection <value>]
+[--type <value>]
 [--output <value>]
 [--query <value>]
 [--no-header]
@@ -61,7 +48,7 @@ zilliz backup create
 
 ## 选项\{#options}
 
-- **--cluster-id** （*string*） -
+- **--cluster-id** (*string*) -
 
     **[必需]**
 
@@ -69,15 +56,19 @@ zilliz backup create
 
     如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用该集群。
 
-- **--database** （*string*） -
+- **--database** (*string*) -
 
     指示用于 Collection 级备份的 Database 名称。
 
-- **--collection** （*string*） -
+- **--collection** (*string*) -
 
     指示 Collection 名称。如果执行整个集群备份，可以省略此参数。
 
-- **--output, -o** （*string*） -
+- **--type** (*string*) -
+
+    指定备份类型：`CLUSTER` 或 `COLLECTION`。默认为 `CLUSTER`。
+
+- **--output, -o** (*string*) -
 
     指示输出格式。可选值包括：
 
@@ -91,15 +82,15 @@ zilliz backup create
 
     - `csv`。
 
-- **--no-header** （*boolean*） -
+- **--no-header** (*boolean*) -
 
     指示当输出设置为 `table` 或 `csv` 时是否省略表头行。
 
-- **--query, -q** （*string*） -
+- **--query, -q** (*string*) -
 
     指示用于筛选输出的 JMESPath 表达式。
 
-- **--body** （*string*） -
+- **--body** (*string*) -
 
     与以下 Schema 匹配的原始 JSON 字符串。具体示例请参见 [创建备份](/reference/restful/create-backup-v2)。
 

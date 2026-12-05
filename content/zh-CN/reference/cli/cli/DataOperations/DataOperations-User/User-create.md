@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会创建新的 Database 用户。 | Cloud"
-type: docx
-token: UJuOdGGu3okE0Sx1jARc45lMnGb
 sidebar_position: 1
-keywords: 
-  - 相似度搜索
-  - 多模态 RAG
-  - LLM 幻觉
-  - 混合搜索
-  - zilliz
-  - zilliz cloud
-  - 云
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -59,7 +45,7 @@ zilliz user create
 
 ## 选项\{#options}
 
-- **--user**（*string*）-
+- **--user** (*string*) -
 
     **[必需]**
 
@@ -67,7 +53,7 @@ zilliz user create
 
     该值应为不超过 **32** 个字符的字符串，并以**下划线（_）或字母**开头。
 
-- **--password**（*string*）-
+- **--password** (*string*) -
 
     **[必需]**
 
@@ -83,7 +69,7 @@ zilliz user create
 
     - 特殊字符（`!`、`@`、`#` 等）
 
-- **--output, -o**（*string*）-
+- **--output, -o** (*string*) -
 
     指示输出格式。可选值如下：
 
@@ -97,11 +83,11 @@ zilliz user create
 
     - `csv`
 
-- **--no-header**（*boolean*）-
+- **--no-header** (*boolean*) -
 
     指示当输出设置为 `table` 或 `csv` 时是否省略表头行。
 
-- **--query, -q**（*string*）-
+- **--query, -q** (*string*) -
 
     指示用于筛选输出的 JMESPath 表达式。
 

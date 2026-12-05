@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists external-collection refresh jobs (optionally filtered by collection). | Cloud"
-type: docx
-token: YRQbd0bSOoMIDixpInlcg05jn4g
 sidebar_position: 2
-keywords: 
-  - knn
-  - Image Search
-  - LLMs
-  - Machine Learning
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

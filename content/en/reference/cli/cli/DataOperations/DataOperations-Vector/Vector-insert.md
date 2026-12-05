@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation inserts entities into a collection. | Cloud"
-type: docx
-token: IyKzdBU2zoXcNUxvmhvcJCISnJe
 sidebar_position: 4
-keywords: 
-  - AI Hallucination
-  - AI Agent
-  - semantic search
-  - Anomaly Detection
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - insert
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -41,9 +27,8 @@ When inserting or upserting data, ensure the data structure matches the schema o
 ```bash
 zilliz vector insert
 --collection <value>
---data <value>
+[--data <value>]
 [--database <value>]
-[--partition <value>]
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
@@ -59,8 +44,6 @@ zilliz vector insert
     Indicates the collection name.
 
 - **--data** (*array*) -
-
-    **[REQUIRED]**
 
     Indicates the entities as JSON array or `file://path.json`. Required unless `--body` is provided.
 
@@ -138,10 +121,6 @@ zilliz vector insert
         ]
     }
     ```
-
-- **--partition, -p** (*string*) -
-
-    Indicates the name of the partition to insert data into.
 
 ## Example\{#example}
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はデータベースユーザーを削除します。 | Cloud"
-type: docx
-token: Isx7dzFS9obGxyxEwgncxs67nXe
 sidebar_position: 3
-keywords: 
-  - ANNS
-  - ベクトル検索
-  - knn algorithm
-  - HNSW
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -53,7 +39,7 @@ zilliz user drop
 
 - **--user** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     削除するユーザー名を指定します。
 

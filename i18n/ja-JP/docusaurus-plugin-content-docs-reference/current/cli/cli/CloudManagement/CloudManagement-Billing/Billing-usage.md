@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、指定した時間範囲内の使用コストを照会します。 | Cloud"
-type: docx
-token: FpDzdA1nSo6sOHxYxAhcTPCLn5d
 sidebar_position: 4
-keywords: 
-  - コンテキストウィンドウ
-  - 自然言語検索
-  - 類似検索
-  - マルチモーダルRAG
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - usage
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

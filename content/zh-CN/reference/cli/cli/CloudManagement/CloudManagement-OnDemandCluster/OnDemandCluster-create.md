@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "此操作用于在 Zilliz Cloud 中创建按需集群。| Cloud"
-type: docx
-token: IqkTduvaBo7477xaW1Hc1wBTn9c
+description: "此操作用于在 Zilliz Cloud 中创建按需集群。 | Cloud"
 sidebar_position: 1
-keywords: 
-  - RAG LLM 架构
-  - 私有 LLM
-  - 近邻搜索
-  - LLM 评估
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - 创建
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -36,7 +22,7 @@ import Admonition from '@theme/Admonition';
 
 在 Zilliz Cloud 中创建按需集群。按需集群在空闲时可以挂起，并在查询工作负载到来时恢复。
 
-## 概述\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz on-demand-cluster create

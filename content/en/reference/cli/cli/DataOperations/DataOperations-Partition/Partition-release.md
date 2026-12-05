@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation releases partitions from memory. | Cloud"
-type: docx
-token: XpaudNsR2o3MRoxTbAMcj4tEn1w
 sidebar_position: 7
-keywords: 
-  - Multimodal search
-  - vector search algorithms
-  - Question answering system
-  - llm-as-a-judge
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - release
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

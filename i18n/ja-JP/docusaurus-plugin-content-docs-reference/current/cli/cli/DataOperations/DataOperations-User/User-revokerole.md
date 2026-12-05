@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はユーザーからロールを取り消します。 | Cloud"
-type: docx
-token: W7NedO3aXoF3UdxWp51cPe0kn2b
 sidebar_position: 6
-keywords: 
-  - ベクトル次元
-  - ANN 検索
-  - ベクトル埋め込みとは
-  - ベクトルデータベースチュートリアル
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - revoke-role
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ This command is available for Dedicated クラスター only. You can run `zilli
 
 </Admonition>
 
-## 概要\{#synopsis}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz user revoke-role
@@ -49,17 +35,17 @@ zilliz user revoke-role
 [--query <value>]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--user** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     ユーザー名を指定します。
 
 - **--role** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     取り消すロール名を指定します。
 
@@ -85,7 +71,7 @@ zilliz user revoke-role
 
     出力をフィルタリングするための JMESPath 式を指定します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz user revoke-role --user my_user --role admin

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会为用户授予角色。 | Cloud"
-type: docx
-token: SvpmdXjkYo3LYTxt2ipcKhLFnZg
 sidebar_position: 4
-keywords: 
-  - 什么是向量数据库
-  - 什么是向量 Database
-  - 向量 Database 对比
-  - Faiss
-  - zilliz
-  - Zilliz Cloud
-  - 云
-  - grant-role
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -51,19 +37,19 @@ zilliz user grant-role
 
 ## 选项\{#options}
 
-- **--user** （*string*） -
+- **--user** (*string*) -
 
     **[必需]**
 
     指示用户名。
 
-- **--role** （*string*） -
+- **--role** (*string*) -
 
     **[必需]**
 
     指示要授予的角色名称。
 
-- **--output, -o** （*string*） -
+- **--output, -o** (*string*) -
 
     指示输出格式。可选值包括：
 
@@ -77,11 +63,11 @@ zilliz user grant-role
 
     - `csv`。
 
-- **--no-header** （*boolean*） -
+- **--no-header** (*boolean*) -
 
     指示当输出设置为 `table` 或 `csv` 时，是否省略表头行。
 
-- **--query, -q** （*string*） -
+- **--query, -q** (*string*) -
 
     指示用于筛选输出的 JMESPath 表达式。
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はユーザーにロールを付与します。 | Cloud"
-type: docx
-token: SvpmdXjkYo3LYTxt2ipcKhLFnZg
 sidebar_position: 4
-keywords: 
-  - what is ベクトル db
-  - what are ベクトル データベース
-  - ベクトル データベース comparison
-  - Faiss
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - grant-role
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -53,13 +39,13 @@ zilliz user grant-role
 
 - **--user** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     ユーザー名を示します。
 
 - **--role** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     付与するロール名を示します。
 

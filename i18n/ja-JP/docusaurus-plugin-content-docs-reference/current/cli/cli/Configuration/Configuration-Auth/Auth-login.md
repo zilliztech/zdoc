@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
 description: "この操作は CLI を Zilliz Cloud で認証し、後続のコマンドのためにログイン状態を保存します。対話的なローカル利用にはブラウザログインを、スクリプトまたはヘッドレス環境には API-key ログインを使用し、Zilliz Cloud China サイトにログインする際は `--cn` と `--api-key` を併用してください。 | Cloud"
-type: docx
-token: GaWqdekPvokCUtxBjRTcpNxInXg
 sidebar_position: 1
-keywords: 
-  - ベクトル埋め込みとは
-  - ベクトルデータベースチュートリアル
-  - ベクトルデータベースはどのように動作するか
-  - ベクトル db comparison
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - login
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

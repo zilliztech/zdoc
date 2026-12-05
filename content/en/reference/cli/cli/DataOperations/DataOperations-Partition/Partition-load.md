@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation loads partitions into memory. | Cloud"
-type: docx
-token: GYyKdrbkvozJxVx6uGhcpMfonoe
 sidebar_position: 6
-keywords: 
-  - milvus database
-  - milvus lite
-  - milvus benchmark
-  - managed milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - load
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

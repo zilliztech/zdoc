@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: v1.4.x
 deprecate_since: false
-notebook: false
 description: "この操作は、現在の Zilliz Cloud クラスターコンテキストでコレクションを作成します。 | Cloud"
-type: docx
-token: Oq1Pd3N3popZ2ExT184cksHfnxh
 sidebar_position: 2
-keywords: 
-  - ナレッジベース
-  - 自然言語処理
-  - AIチャットボット
-  - コサイン距離
-  - zilliz
-  - zilliz cloud
-  - クラウド
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -56,7 +42,7 @@ zilliz collection create
 
 - **--name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     コレクション名を指定します。
 

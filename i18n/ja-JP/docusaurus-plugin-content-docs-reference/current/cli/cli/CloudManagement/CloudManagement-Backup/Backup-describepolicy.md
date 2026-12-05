@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、クラスターのバックアップポリシーを説明します。 | Cloud"
-type: docx
-token: WcQadTMuCo9voCxPT86cxFzFnkf
 sidebar_position: 4
-keywords: 
-  - milvus ベクトルデータベース
-  - milvus db
-  - milvus ベクトル db
-  - Zilliz Cloud
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe-policy
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

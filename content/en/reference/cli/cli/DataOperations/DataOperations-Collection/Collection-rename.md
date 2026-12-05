@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation renames a collection. | Cloud"
-type: docx
-token: N1uadJS98ojQhixbOQacLOwknke
 sidebar_position: 13
-keywords: 
-  - Vector search
-  - knn algorithm
-  - HNSW
-  - What is unstructured data
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - rename
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -45,7 +31,7 @@ zilliz collection rename
 [--query <value>]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--name** (*string*) -
 

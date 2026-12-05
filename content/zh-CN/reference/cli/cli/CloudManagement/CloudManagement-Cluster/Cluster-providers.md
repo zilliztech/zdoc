@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会列出所有适用的云服务提供商。 | Cloud"
-type: docx
-token: Rhked7rPvopHixxQZe6czSUwnvf
 sidebar_position: 7
-keywords: 
-  - knn
-  - 图像搜索
-  - LLMs
-  - 机器学习
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - providers
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

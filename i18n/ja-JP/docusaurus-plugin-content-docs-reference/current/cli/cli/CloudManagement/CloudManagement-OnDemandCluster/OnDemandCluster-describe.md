@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はオンデマンドクラスターの詳細を取得します。 | Cloud"
-type: docx
-token: L2WsdkbDVoD5sGxAkkkcK4UEnHb
 sidebar_position: 3
-keywords: 
-  - 動画検索
-  - AI ハルシネーション
-  - AI エージェント
-  - セマンティック検索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -47,7 +33,7 @@ zilliz on-demand-cluster describe
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     オンデマンドクラスター ID。
 

@@ -37,8 +37,11 @@ const REFERENCE_SIDEBAR_KEYS = Object.freeze(
 ) as readonly [string, ...string[]];
 
 function isIndependentGeneratedReference(target: Target): boolean {
+  // Spec-generated manuals (REST, CLI) build both locale trees from the same
+  // in-repo spec, so a produce job that regenerates one locale against the
+  // other locale's dev baseline sees a legitimately different structure.
   const manual = manualRegistry.find(candidate => candidate.id === target.manual);
-  return manual?.presentation?.referenceKind === 'restful';
+  return manual?.presentation?.specGenerated === true;
 }
 
 type Site = 'en' | 'zh-CN';

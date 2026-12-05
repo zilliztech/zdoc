@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation resumes a suspended cluster. | Cloud"
-type: docx
-token: EfaUd8o9LoguWnx6jndcyTJfnzd
 sidebar_position: 9
-keywords: 
-  - Zilliz
-  - milvus vector database
-  - milvus db
-  - milvus vector db
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - resume
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "This operation applys (attach) a volume to a project. | Cloud"
-type: docx
-token: VJ8cdV2uuoYAuMxrJAjcMmRknke
+description: "This operation returns temporary upload credentials for a managed volume path. | Cloud"
 sidebar_position: 4
-keywords: 
-  - what is a vector database
-  - vectordb
-  - multimodal vector database retrieval
-  - Retrieval Augmented Generation
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - apply
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -30,15 +16,20 @@ import Admonition from '@theme/Admonition';
 
 # apply
 
-This operation applys (attach) a volume to a project.
+This operation returns temporary upload credentials for a managed volume path.
 
-## Usage\{#usage}
+## Description\{#description}
+
+The response includes the endpoint, bucket, remote path, and STS credentials that you can use to upload data directly to the volume. Use `--path` to request credentials for a subdirectory; the volume root is used by default.
+
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz volume apply [OPTIONS]
+[--path <value>]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--name** (*string*) -
 
@@ -46,12 +37,16 @@ zilliz volume apply [OPTIONS]
 
     Volume name.
 
-- **--project-id** (*string*) -
+- **--path** (*string*) -
 
-    Project ID to attach the volume to.
+    Indicates the directory inside the volume to upload into, for example `data/2026-10/`. Defaults to the volume root.
 
 ## Example\{#example}
 
 ```bash
-zilliz volume apply --name my-volume --project-id proj-xxxx
+# Request credentials for a subdirectory
+zilliz volume apply --name my-volume --path data/2026-10/
+
+# Request credentials for the volume root
+zilliz volume apply --name my-volume
 ```

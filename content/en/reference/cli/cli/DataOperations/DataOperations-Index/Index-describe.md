@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets details of an index. | Cloud"
-type: docx
-token: T0VYdnnlIo0VwAxLaBjcryM1n7b
 sidebar_position: 2
-keywords: 
-  - knn
-  - Image Search
-  - LLMs
-  - Machine Learning
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

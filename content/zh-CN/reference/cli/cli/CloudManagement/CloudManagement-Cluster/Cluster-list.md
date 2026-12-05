@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会列出所有集群。 | Cloud"
-type: docx
-token: F2RtdzmQ0oQlWfxf7SYcT200nNf
 sidebar_position: 4
-keywords: 
-  - Milvus 数据库
-  - Milvus 向量数据库
-  - Zilliz Cloud
-  - 什么是 Milvus
-  - Zilliz
-  - Zilliz Cloud
-  - 云
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -58,6 +44,8 @@ import Admonition from '@theme/Admonition';
 zilliz cluster list
 [--page-size <value>]
 [--page <value>]
+[--region-id <value>]
+[--project-id <value>]
 [--output <value>]
 [--query <value>]
 [--no-header]
@@ -73,6 +61,14 @@ zilliz cluster list
 - **--page** (*integer*) -
 
     表示页码。默认值为 **1**。
+
+- **--region-id** (*string*) -
+
+    按区域 ID 筛选集群，例如 `aws-us-east-1`。
+
+- **--project-id** (*string*) -
+
+    按项目 ID 筛选集群。
 
 - **--output, -o** (*string*) -
 

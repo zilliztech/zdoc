@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はユーザーパスワードを更新します。 | Cloud"
-type: docx
-token: AB6Hd6NHUoNLXIxgXywc3hmtnjc
 sidebar_position: 7
-keywords: 
-  - 最近傍探索
-  - Agentic RAG
-  - rag llm architecture
-  - private llms
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - update-password
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -50,23 +36,23 @@ zilliz user update-password
 [--query <value>]
 ```
 
-## オプション\{#options}
+## Options\{#options}
 
 - **--user** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     ユーザー名を示します。
 
 - **--password** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     現在のパスワードを示します。
 
 - **--new-password** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     新しいパスワードを示します。
 
@@ -102,7 +88,7 @@ zilliz user update-password
 
     出力をフィルタリングするための JMESPath 式を示します。
 
-## 例\{#example}
+## Example\{#example}
 
 ```bash
 zilliz user update-password --user my_user --password old_pass --new-password new_pass

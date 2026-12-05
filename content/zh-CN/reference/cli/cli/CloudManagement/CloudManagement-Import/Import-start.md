@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会启动一个数据导入作业。 | Cloud"
-type: docx
-token: KXgLdSiiZoMou6xEvnQcdVe3n25
 sidebar_position: 2
-keywords: 
-  - Milvus Lite
-  - Milvus benchmark
-  - 托管式 Milvus
-  - Serverless 向量 Database
-  - zilliz
-  - zilliz cloud
-  - 云
-  - start
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -40,8 +26,10 @@ import Admonition from '@theme/Admonition';
 
 ```bash
 zilliz import start
---cluster-id <value>
+[--cluster-id <value>]
 --collection <value>
+[--project-id <value>]
+[--region-id <value>]
 [--output <value>]
 [--query <value>]
 [--no-header]
@@ -52,8 +40,6 @@ zilliz import start
 
 - **--cluster-id** (*string*) -
 
-    **[必需]**
-
     表示目标集群 ID，类似于 `inxx-xxxxx`。
 
     如果使用 `zilliz context set` 配置了集群，则在未配置此选项时会自动应用该配置。
@@ -63,6 +49,14 @@ zilliz import start
     **[必需]**
 
     表示目标 Collection 名称。
+
+- **--project-id** (*string*) -
+
+    指定项目 ID。与 `--region-id` 一起使用时，可作为 `--cluster-id` 的替代。
+
+- **--region-id** (*string*) -
+
+    指定区域 ID。与 `--project-id` 一起使用时，可作为 `--cluster-id` 的替代。
 
 - **--output, -o** (*string*) -
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation gets details of a backup. | Cloud"
-type: docx
-token: OQIRdZ8iOoZxd1xNPHtcWPTBnye
 sidebar_position: 3
-keywords: 
-  - Recommender systems
-  - information retrieval
-  - dimension reduction
-  - hnsw algorithm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,7 +30,7 @@ This feature is available only to **Dedicated** clusters.
 
 </Admonition>
 
-## Synposis\{#synposis}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz backup describe

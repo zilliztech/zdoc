@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は、適用可能なすべてのクラウドプロバイダーを一覧表示します。 | Cloud"
-type: docx
-token: Rhked7rPvopHixxQZe6czSUwnvf
 sidebar_position: 7
-keywords: 
-  - knn
-  - Image Search
-  - LLMs
-  - Machine Learning
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - providers
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

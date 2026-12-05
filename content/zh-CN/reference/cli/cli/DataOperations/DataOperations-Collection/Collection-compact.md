@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
-description: "此操作会对 Collection 的 Segment 执行 Compaction 以优化存储。| Cloud"
-type: docx
-token: PgZ0dL39ho6wLbxJKANcm0jyn9b
+description: "此操作会对 Collection 的 Segment 执行 Compaction 以优化存储。 | Cloud"
 sidebar_position: 1
-keywords: 
-  - 向量嵌入
-  - 向量存储
-  - 开源向量 Database
-  - 向量索引
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - compact
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -40,7 +26,7 @@ Zilliz Cloud 会定期自动对 Collection 的 Segment 执行 Compaction。在�
 
 运行此命令时如果不带任何选项，将触发一组交互式提示来帮助您完成设置。
 
-## 语法\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz collection compact
@@ -49,7 +35,6 @@ zilliz collection compact
 [--output <json | table | text | yaml | csv>]
 [--no-header]
 [--query <value>]
-[--clustering]
 ```
 
 ## 选项\{#options}
@@ -77,10 +62,6 @@ zilliz collection compact
 - **--query, -q** (*string*) -
 
     指定用于筛选输出的 JMESPath 表达式。
-
-- **--clustering** (*boolean*) -
-
-    指定是否执行聚类 Compaction。
 
 ## 示例\{#example}
 

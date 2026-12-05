@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は新しいアラートルールを作成します。 | Cloud"
-type: docx
-token: VSewdBpmioKEJ2xtGAHczoO5nWh
 sidebar_position: 1
-keywords: 
-  - RAG
-  - NLP
-  - Neural Network
-  - Deep Learning
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -67,7 +53,7 @@ zilliz alert create
 
 - **--project-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `proj-xxxxx` に似た Project ID を示します。
 
@@ -75,7 +61,7 @@ zilliz alert create
 
 - **--metric-name** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     監視するメトリクスを示します。指定可能な値:
 
@@ -107,13 +93,13 @@ zilliz alert create
 
 - **--threshold** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     選択したメトリクスのしきい値を示します。
 
 - **--comparison** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     比較演算子を示します。 
 

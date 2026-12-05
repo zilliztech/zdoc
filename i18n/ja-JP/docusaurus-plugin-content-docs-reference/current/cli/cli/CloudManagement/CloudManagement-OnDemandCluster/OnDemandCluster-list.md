@@ -6,23 +6,9 @@ beta: false
 added_since: v1.4.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation lists on-demand クラスター in a project/region. | Cloud"
-type: docx
-token: BZ6WdvA0eoRUJyxAqfMcJe6QnMd
 sidebar_position: 4
-keywords: 
-  - Zilliz Cloud
-  - Milvus とは
-  - milvus データベース
-  - milvus lite
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - list
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -48,13 +34,13 @@ zilliz on-demand-cluster list
 
 - **--project-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     プロジェクト ID。
 
 - **--region-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     クラウドリージョン（例: aws-us-west-2）。
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation switches to a different organization. | Cloud"
-type: docx
-token: WVn4dXc9FocqhRxmuwlcFcTynBg
 sidebar_position: 4
-keywords: 
-  - vector similarity search
-  - approximate nearest neighbor search
-  - DiskANN
-  - Sparse vector
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - switch
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

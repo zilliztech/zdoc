@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作获取一个配置值。 | Cloud"
-type: docx
-token: G7Gqdc2JzosNPDx3r4ictkbgnyh
 sidebar_position: 2
-keywords: 
-  - 视频搜索
-  - AI 幻觉
-  - AI 代理
-  - 语义搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - get
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -42,7 +28,7 @@ zilliz configure get <KEY>
 
 - **KEY** (*string*) -
 
-    **[REQUIRED]**
+    **[必需]**
 
     表示目标配置项的名称。
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はクラスターのパフォーマンスメトリクス（QPS、レイテンシ、ストレージなど）を照会します。 | Cloud"
-type: docx
-token: BVHRdq4miotjdVxI72fcI7XznKc
 sidebar_position: 5
-keywords: 
-  - ベクトル データベース open source
-  - open source ベクトル db
-  - ベクトル データベース example
-  - rag ベクトル データベース
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - metrics
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -61,7 +47,7 @@ zilliz cluster metrics
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     クラスター ID を指定します。例: `in01-xxxxxxxxxxxx`。
 
@@ -69,7 +55,7 @@ zilliz cluster metrics
 
 - **--metric, -m** (*array*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     メトリクス名を指定します。このオプションを複数回指定することで、複数のメトリクス名を設定できます。
 

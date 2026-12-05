@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作获取项目的详细信息。 | Cloud"
-type: docx
-token: OBDNd4bW2oCJqhxEPDSccggSnif
 sidebar_position: 2
-keywords: 
-  - Chroma 向量 Database
-  - NLP 搜索
-  - 幻觉 LLM
-  - 多模态搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - describe
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -32,7 +18,7 @@ import Admonition from '@theme/Admonition';
 
 此操作获取项目的详细信息。
 
-## 简介\{#synopsis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz project describe
@@ -45,6 +31,8 @@ zilliz project describe
 ## 选项\{#options}
 
 - **--project-id** (*string*) -
+
+    **[必需]**
 
     **[必填]**
 

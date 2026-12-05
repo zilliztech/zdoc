@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会删除一个 Database 用户。 | Cloud"
-type: docx
-token: Isx7dzFS9obGxyxEwgncxs67nXe
 sidebar_position: 3
-keywords: 
-  - ANNS
-  - 向量搜索
-  - knn 算法
-  - HNSW
-  - zilliz
-  - zilliz cloud
-  - 云
-  - drop
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -51,13 +37,13 @@ zilliz user drop
 
 ## 选项\{#options}
 
-- **--user** （*string*） -
+- **--user** (*string*) -
 
     **[必需]**
 
     指示要删除的用户名。
 
-- **--output, -o** （*string*） -
+- **--output, -o** (*string*) -
 
     指示输出格式。可选值包括：
 
@@ -71,15 +57,15 @@ zilliz user drop
 
     - `csv`。
 
-- **--no-header** （*boolean*） -
+- **--no-header** (*boolean*) -
 
     指示当输出设置为 `table` 或 `csv` 时是否省略表头行。
 
-- **--query, -q** （*string*） -
+- **--query, -q** (*string*) -
 
     指示用于筛选输出的 JMESPath 表达式。
 
-- **--yes, -y** （*boolean*） -
+- **--yes, -y** (*boolean*) -
 
     指示是否跳过确认提示。
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作可从备份中恢复特定 Collection。 | Cloud"
-type: docx
-token: XvDzdZsb3ojqgXxhEjfcZBxbnNb
 sidebar_position: 8
-keywords: 
-  - 向量数据库对比
-  - OpenAI 向量数据库
-  - 自然语言处理 Database
-  - 便宜的向量 Database
-  - zilliz
-  - zilliz cloud
-  - 云
-  - restore-collection
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,7 +30,7 @@ import Admonition from '@theme/Admonition';
 
 </Admonition>
 
-## 概要\{#synopisis}
+## 概要\{#synopsis}
 
 ```bash
 zilliz backup restore-collection
@@ -57,9 +43,9 @@ zilliz backup restore-collection
 [--body <value>]
 ```
 
-**选项：**
+## 选项\{#options}
 
-- **--cluster-id** （*string*） -
+- **--cluster-id** (*string*) -
 
     **[必需]**
 
@@ -67,19 +53,19 @@ zilliz backup restore-collection
 
     如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用该集群。
 
-- **--backup-id** （*string*） -
+- **--backup-id** (*string*) -
 
     **[必需]**
 
     指示备份 ID，其格式类似于 `backupx-xxxxx`。
 
-- **--dest-cluster-id** （*string*） -
+- **--dest-cluster-id** (*string*) -
 
     **[必需]**
 
     指示目标集群 ID，其格式类似于 `inxx-xxxxx`。
 
-- **--output, -o** （*string*） -
+- **--output, -o** (*string*) -
 
     指示输出格式。可选值包括：
 
@@ -93,15 +79,15 @@ zilliz backup restore-collection
 
     - `csv`。
 
-- **--no-header** （*boolean*） -
+- **--no-header** (*boolean*) -
 
     指示当输出设置为 `table` 或 `csv` 时是否省略表头行。
 
-- **--query, -q** （*string*） -
+- **--query, -q** (*string*) -
 
     指示用于筛选输出的 JMESPath 表达式。
 
-- **--body** （*string*） -
+- **--body** (*string*) -
 
     与以下 Schema 匹配的原始 JSON 字符串。具体示例请参见 [恢复 Collection 备份](/reference/restful/restore-collection-backup-v2)。
 

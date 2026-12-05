@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "此操作会删除一个卷。 | Cloud"
-type: docx
-token: CgVKdrm2YoAiM8xBvFacmxpWnrb
 sidebar_position: 2
-keywords: 
-  - 图像相似性搜索
-  - 上下文窗口
-  - 自然语言搜索
-  - 相似性搜索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - delete
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';

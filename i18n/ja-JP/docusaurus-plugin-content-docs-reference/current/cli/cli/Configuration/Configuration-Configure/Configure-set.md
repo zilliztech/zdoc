@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作は構成値を設定します。 | Cloud"
-type: docx
-token: Jp9VdKpVoooz9ix1vYMcAun4nwe
 sidebar_position: 4
-keywords: 
-  - 音声類似検索
-  - Elastic ベクトル データベース
-  - Pinecone vs Milvus
-  - Chroma vs Milvus
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - set
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,17 +24,17 @@ import Admonition from '@theme/Admonition';
 
 </Admonition>
 
-## Usage\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz configure set <KEY> <VALUE>
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **KEY** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     構成項目の名前を示します。現在は、`api_key` のみが適用可能です。
 

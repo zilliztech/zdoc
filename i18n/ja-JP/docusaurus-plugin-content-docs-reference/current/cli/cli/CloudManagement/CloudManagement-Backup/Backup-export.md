@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "この操作はバックアップを外部ストレージにエクスポートします。 | Cloud"
-type: docx
-token: MqCqdE8mqotzaXxk8nfcOvHinX0
 sidebar_position: 5
-keywords: 
-  - 次元削減
-  - hnsw algorithm
-  - ベクトル類似検索
-  - 近似最近傍探索
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - export
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -44,7 +30,7 @@ Zilliz Cloud では、バックアップはデータのコピーであり、デ�
 
 </Admonition>
 
-## Usage\{#usage}
+## Synopsis\{#synopsis}
 
 ```bash
 zilliz backup export
@@ -57,11 +43,11 @@ zilliz backup export
 [--no-header]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--cluster-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `inxx-xxxxx` のようなクラスター ID を示します。
 
@@ -69,13 +55,13 @@ zilliz backup export
 
 - **--backup-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `backupx-xxxxx` のようなバックアップ ID を示します。
 
 - **--integration-id** (*string*) -
 
-    **[REQUIRED]**
+    **[必須]**
 
     `integ-xxxxx` のようなストレージインテグレーション ID を示します。
 

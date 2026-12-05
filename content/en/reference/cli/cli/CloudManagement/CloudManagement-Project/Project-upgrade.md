@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation upgrades a project's subscription plan. | Cloud"
-type: docx
-token: QIhWdtFpNotKksx7KmxcTdwXnEh
 sidebar_position: 4
-keywords: 
-  - Retrieval Augmented Generation
-  - Large language model
-  - Vectorization
-  - k nearest neighbor algorithm
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - upgrade
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
@@ -38,7 +24,7 @@ This operation upgrades a project's subscription plan.
 zilliz project upgrade [OPTIONS]
 ```
 
-**OPTIONS:**
+## Options\{#options}
 
 - **--project-id** (*string*) -
 
@@ -47,6 +33,8 @@ zilliz project upgrade [OPTIONS]
     Indicates a project ID, which is similar to `proj-xxxxx`.
 
 - **--plan** (*string*) -
+
+    **[REQUIRED]**
 
     Indicates a target subscription plan. Possible values: <include lang="en-US">`Serverless`, `Standard`, </include>`Enterprise`.
 

@@ -6,23 +6,9 @@ beta: false
 added_since: v0.1.x
 last_modified: false
 deprecate_since: false
-notebook: false
 description: "This operation queries cluster performance metrics (QPS, latency, storage, etc.). | Cloud"
-type: docx
-token: BVHRdq4miotjdVxI72fcI7XznKc
 sidebar_position: 5
-keywords: 
-  - vector database open source
-  - open source vector db
-  - vector database example
-  - rag vector database
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - metrics
-  - cliv14
 displayed_sidebar: cliSidebar
-
 ---
 
 import Admonition from '@theme/Admonition';
