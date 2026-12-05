@@ -84,7 +84,7 @@ PoC のためにさらにクレジットが必要な場合は、[営業担当](h
 
 ## クレジット残高を表示する\{#view-credit-balance}
 
-![NaOAbYZEAo9xLqxSkAGcWeGBnAe](https://zdoc-images.s3.us-west-2.amazonaws.com/naoabyzeao9xlqxskagcwegbnae.png "NaOAbYZEAo9xLqxSkAGcWeGBnAe")
+![Credits カードに残りの残高が表示されている Billing Overview ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/billing-overview-page-with-the-credits-card-showing-the-remaining-balance.png "Credits カードに残りの残高が表示されている Billing Overview ページ")
 
 クレジット残高を表示するには、次の手順に従います。
 
@@ -106,4 +106,3 @@ Zilliz Cloud は、クレジットと支払いの健全性を監視するのに�
 | --- | --- | --- |
 | Credit Validity (days) | 無料クレジットの有効期限までの日数。 | 対象となるクレジットを有効期限前に使用するか、PoC を完全に完了するためにクレジットの有効期限を延長する必要がある場合は [Zilliz 営業担当](http://zilliz.com/contact-sales) にお問い合わせください。 |
 | Remaining Credits (&#36;) | 残りのクレジット残高。 | クレジットがなくなる前に、別の支払い方法を追加または設定してください。PoC 用の追加クレジットについては、[Zilliz 営業担当](http://zilliz.com/contact-sales) にお問い合わせいただけます。 |
-
