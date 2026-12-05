@@ -122,12 +122,18 @@ The gap report answers three questions:
 - **removed / reshaped commands** — documented commands that disappeared or
   became a group;
 - **parameter drift** — command-specific options and arguments that exist on one
-  side only, plus required flips.
+  side only, plus required flips and `requiredUnless` flips (a
+  required↔conditionally-required change is invisible to a plain required
+  comparison).
 
 Noise policy: the root command's inherited options (`--output`, `--no-header`,
 `--query`, `--api-key`) and the options the model command factory synthesizes on
 every applicable command (`--wait`, `--all`, `--body`, `--yes`) are excluded from
-per-command findings and counted once in the `systematic` table. Type
+per-command findings and counted once in the `systematic` table. Upstream
+parameters marked `hidden` are excluded too — hidden surface is a ledger
+decision (D3), not drift; a *documented* option that upstream hides still shows
+up as doc-only. Two parameters that collapse onto one canonical flag fail the
+report instead of letting the last one win. Type
 differences are informational only: Click types JSON-valued flags as `string`
 while a fragment records the logical `array`/`object`.
 

@@ -47,6 +47,8 @@ const FIXTURE_SKELETON = skeleton([
                     option('--upstream-only'),
                     option('--req', {required: true}),
                     option('--typed'),
+                    option('--cond', {requiredUnless: 'body'}),
+                    option('--hidden-flag', {hidden: true}),
                     option('--wait'),
                 ],
             }),
@@ -69,6 +71,7 @@ const FIXTURE_FRAGMENTS = [
         {kind: 'option', flag: '--doc-only', aliases: [], type: 'string', required: false},
         {kind: 'option', flag: '--req', aliases: [], type: 'string', required: false},
         {kind: 'option', flag: '--typed', aliases: [], type: 'array', required: false},
+        {kind: 'option', flag: '--cond', aliases: [], type: 'string', required: false, requiredUnless: null},
     ]),
     fragment('zilliz demo gone', []),
     fragment('zilliz demo became-group', []),
@@ -106,6 +109,23 @@ test('parameter drift separates upstream-only, doc-only and required flips', () 
     assert.deepEqual(entry.missingInDocs, [{flag: '--upstream-only', kind: 'option'}])
     assert.deepEqual(entry.missingInUpstream, [{flag: '--doc-only', kind: 'option'}])
     assert.deepEqual(entry.requiredMismatches, [{flag: '--req', documented: false, upstream: true}])
+    assert.deepEqual(entry.requiredUnlessMismatches, [{flag: '--cond', documented: null, upstream: 'body'}])
+})
+
+test('hidden upstream options are not reported as drift', () => {
+    const report = buildUpstreamGapReport({skeleton: FIXTURE_SKELETON, fragments: FIXTURE_FRAGMENTS})
+    const flags = report.drift.flatMap(entry => entry.missingInDocs.map(item => item.flag))
+    assert.equal(flags.includes('--hidden-flag'), false)
+})
+
+test('two parameters collapsing onto one canonical flag fail closed', () => {
+    const fragments = [
+        fragment('zilliz demo keep', [
+            {kind: 'option', flag: '--shared', aliases: [], type: 'string', required: false},
+            {kind: 'option', flag: '--shared', aliases: [], type: 'string', required: true},
+        ]),
+    ]
+    assert.throws(() => buildUpstreamGapReport({skeleton: FIXTURE_SKELETON, fragments}), /CLI_UPSTREAM_GAP_INPUT_INVALID: .*--shared is declared twice/)
 })
 
 test('global and systematic options are excluded per command but counted once', () => {

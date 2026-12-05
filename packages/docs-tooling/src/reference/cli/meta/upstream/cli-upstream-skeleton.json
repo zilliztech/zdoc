@@ -6025,7 +6025,7 @@
                   },
                   {
                     "name": "dimension",
-                    "required": true,
+                    "required": false,
                     "kind": "option",
                     "type": "integer",
                     "opts": [
@@ -15597,7 +15597,7 @@
                   },
                   {
                     "name": "search",
-                    "required": true,
+                    "required": false,
                     "kind": "option",
                     "type": "string",
                     "opts": [
@@ -15608,7 +15608,7 @@
                   },
                   {
                     "name": "rerank",
-                    "required": true,
+                    "required": false,
                     "kind": "option",
                     "type": "string",
                     "opts": [
@@ -15743,7 +15743,7 @@
                   },
                   {
                     "name": "data",
-                    "required": true,
+                    "required": false,
                     "kind": "option",
                     "type": "string",
                     "opts": [
@@ -16146,7 +16146,7 @@
                   },
                   {
                     "name": "data",
-                    "required": true,
+                    "required": false,
                     "kind": "option",
                     "type": "string",
                     "opts": [

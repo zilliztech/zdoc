@@ -37,6 +37,11 @@ function fail(code, message) {
     throw new Error(`${code}: ${message}`)
 }
 
+function normalizeRequiredUnless(value) {
+    if (value === null || value === undefined || value === '') return null
+    return String(value).replace(/^-+/, '')
+}
+
 function longFlag(flags) {
     const longs = flags.filter(flag => flag.startsWith('--'))
     return longs.length > 0 ? longs[0] : flags[0]
@@ -46,17 +51,26 @@ function longFlag(flags) {
 // carries the Click opts list. Both collapse onto one canonical long flag.
 // Global and systematic options are dropped on both sides so the per-command
 // comparison only sees command-specific parameters.
+//
+// Two silent-loss shapes are rejected instead of collapsing: two parameters
+// resolving to the same canonical flag (`--body-file` and `-b/--body-file`)
+// would otherwise make the last one win and mis-attribute required-ness.
+function indexOption(index, key, entry, label) {
+    if (index.has(key)) fail('CLI_UPSTREAM_GAP_INPUT_INVALID', `${label}: ${key} is declared twice`)
+    index.set(key, entry)
+}
+
 function fragmentOptionIndex(command, policy) {
     const excluded = new Set([...policy.globalOptions, ...policy.systematicOptions])
     const index = new Map()
     for (const option of command.options || []) {
         if (option.kind === 'argument') {
-            index.set(`ARG:${option.flag.toUpperCase()}`, option)
+            indexOption(index, `ARG:${option.flag.toUpperCase()}`, option, command.command)
             continue
         }
         const canonical = longFlag([option.flag, ...(option.aliases || [])])
         if (excluded.has(canonical) || excluded.has(option.flag)) continue
-        index.set(canonical, option)
+        indexOption(index, canonical, option, command.command)
     }
     return index
 }
@@ -65,15 +79,19 @@ function skeletonOptionIndex(node, policy) {
     const global = new Set(policy.globalOptions)
     const systematic = new Set(policy.systematicOptions)
     const index = new Map()
+    const label = node.path.join(' ')
     for (const param of node.params) {
         if (param.kind === 'argument') {
-            index.set(`ARG:${param.name.toUpperCase()}`, param)
+            indexOption(index, `ARG:${param.name.toUpperCase()}`, param, label)
             continue
         }
+        // A hidden upstream parameter is intentionally undocumented surface
+        // (the ledger's "do not document hidden" default), so it is not drift.
+        if (param.hidden) continue
         const opts = param.opts || []
         if (opts.some(flag => global.has(flag))) continue
         if (opts.some(flag => systematic.has(flag))) continue
-        index.set(longFlag(opts), param)
+        indexOption(index, longFlag(opts), param, label)
     }
     return index
 }
@@ -131,6 +149,7 @@ function compareCommand(fragment, node, policy) {
     const missingInDocs = []
     const missingInUpstream = []
     const requiredMismatches = []
+    const requiredUnlessMismatches = []
     const typeNotes = []
 
     for (const [key, param] of upstream) {
@@ -145,6 +164,14 @@ function compareCommand(fragment, node, policy) {
         }
         if (Boolean(doc.required) !== Boolean(param.required)) {
             requiredMismatches.push({flag: key, documented: Boolean(doc.required), upstream: Boolean(param.required)})
+        }
+        // Both sides may render the conditional requirement differently
+        // ("--body" in a fragment, "body" from the extractor); compare the bare
+        // flag name so a required↔conditionally-required flip is visible.
+        const documentedUnless = normalizeRequiredUnless(doc.requiredUnless)
+        const upstreamUnless = normalizeRequiredUnless(param.requiredUnless)
+        if (documentedUnless !== upstreamUnless) {
+            requiredUnlessMismatches.push({flag: key, documented: documentedUnless, upstream: upstreamUnless})
         }
         if (doc.type && param.type && doc.type !== param.type) {
             typeNotes.push({flag: key, documented: doc.type, upstream: param.type})
@@ -164,8 +191,9 @@ function compareCommand(fragment, node, policy) {
         systematic.push({flag: key, documented: documentedSystematic.has(key), upstream: upstreamSystematic.has(key)})
     }
 
-    const drift = missingInDocs.length > 0 || missingInUpstream.length > 0 || requiredMismatches.length > 0
-    return {drift, missingInDocs, missingInUpstream, requiredMismatches, typeNotes, systematic}
+    const drift = missingInDocs.length > 0 || missingInUpstream.length > 0 ||
+        requiredMismatches.length > 0 || requiredUnlessMismatches.length > 0
+    return {drift, missingInDocs, missingInUpstream, requiredMismatches, requiredUnlessMismatches, typeNotes, systematic}
 }
 
 function sortByCommand(entries) {
@@ -238,6 +266,7 @@ function buildUpstreamGapReport({skeleton, fragments, policy = DEFAULT_POLICY}) 
             missingInDocs: comparison.missingInDocs,
             missingInUpstream: comparison.missingInUpstream,
             requiredMismatches: comparison.requiredMismatches,
+            requiredUnlessMismatches: comparison.requiredUnlessMismatches,
         })
     }
 
@@ -359,6 +388,9 @@ function renderGapReportMarkdown(report) {
             if (entry.missingInUpstream.length > 0) parts.push(`doc-only: ${formatFlagList(entry.missingInUpstream)}`)
             if (entry.requiredMismatches.length > 0) {
                 parts.push(`required: ${entry.requiredMismatches.map(item => `${item.flag} (doc ${item.documented ? 'yes' : 'no'} / upstream ${item.upstream ? 'yes' : 'no'})`).join(', ')}`)
+            }
+            if (entry.requiredUnlessMismatches.length > 0) {
+                parts.push(`unless: ${entry.requiredUnlessMismatches.map(item => `${item.flag} (doc ${item.documented ?? 'none'} / upstream ${item.upstream ?? 'none'})`).join(', ')}`)
             }
             lines.push(`- \`${entry.command}\` — ${parts.join('; ')}`)
         }

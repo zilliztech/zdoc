@@ -49,6 +49,7 @@ def demo():
 @click.option('--mode', type=click.Choice(['fast', 'slow']), help='Mode.')
 @click.option('--force', is_flag=True, help='Force it.')
 @click.option('--secret', hidden=True, help='Hidden flag.')
+@click.option('--bounded', type=click.IntRange(1, 64), help='Bounded integer.')
 @click.argument('item')
 def leaf(name, count, mode, force, secret, item):
     """A leaf command."""
@@ -83,8 +84,9 @@ lazy = LazyGroup(name='lazy')
 demo.add_command(lazy)
 main.add_command(demo)
 
-# A model-built command carries the conditional requirement on the option
-# instead of required=True (zilliz_cli.core.command_factory does the same).
+# Model-built commands carry requirements on the option instead of
+# required=True (zilliz_cli.core.command_factory does the same). A conditional
+# requirement must not be promoted to a plain one.
 @click.command()
 def model_built():
     pass
@@ -93,6 +95,9 @@ def model_built():
 model_option = click.Option(['--payload'], required=False, help='Payload.')
 model_option._model_required = True
 model_built.params.append(model_option)
+conditional_option = click.Option(['--conditional'], required=False, help='Conditional (unless --body).')
+conditional_option._model_required = True
+model_built.params.append(conditional_option)
 main.add_command(model_built)
 `,
     )
@@ -150,6 +155,7 @@ test('the extractor walks groups, lazy groups, arguments and option metadata', {
     assert.equal(byOpt.get('--mode').type, 'string')
     assert.equal(byOpt.get('--force').type, 'boolean')
     assert.equal(byOpt.get('--secret').hidden, true)
+    assert.equal(byOpt.get('--bounded').type, 'integer')
 
     const argumentParams = leaf.params.filter(param => param.kind === 'argument')
     assert.deepEqual(argumentParams, [{name: 'item', required: true, kind: 'argument', type: 'string'}])
@@ -163,6 +169,9 @@ test('the extractor honours the model-injected required flag', {skip: pythonSkip
     const modelBuilt = skeleton.cli.commands[0].subcommands.find(node => node.name === 'model-built')
     const payload = modelBuilt.params.find(param => param.name === 'payload')
     assert.equal(payload.required, true)
+    const conditional = modelBuilt.params.find(param => param.name === 'conditional')
+    assert.equal(conditional.required, false, 'a conditionally required option must not be reported as required')
+    assert.equal(conditional.requiredUnless, 'body')
 })
 
 test('the extractor is deterministic across runs', {skip: pythonSkip}, () => {

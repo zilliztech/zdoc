@@ -294,3 +294,32 @@ test('the extractor child never receives repository credentials', () => {
         assert.equal(Object.hasOwn(child, secret), false, `${secret} must not reach the extractor`)
     }
 })
+
+test('a symlinked checkout root is rejected instead of written through', () => {
+    const dir = tempDir('cli-upstream-symlink-')
+    const target = path.join(dir, 'target')
+    fs.mkdirSync(target)
+    const link = path.join(dir, 'root-link')
+    fs.symlinkSync(target, link)
+    assert.throws(
+        () => materializeUpstreamSource({source: lockSource(), root: link, gitBin: fakeGit(dir)}),
+        /CLI_UPSTREAM_ROOT_INVALID: checkout root must not be a symlink/,
+    )
+    assert.deepEqual(fs.readdirSync(target), [], 'nothing may be written through the link')
+})
+
+test('two options sharing a canonical long flag fail skeleton validation', () => {
+    const {source} = loadCliUpstreamLock(LOCK)
+    const skeleton = JSON.parse(fs.readFileSync(SKELETON, 'utf8'))
+    skeleton.cli.commands[0].params = [
+        {name: 'body_file', required: false, kind: 'option', type: 'string', opts: ['--body-file']},
+        {name: 'body_file_alias', required: false, kind: 'option', type: 'string', opts: ['-b', '--body-file']},
+    ]
+    assert.throws(() => validateSkeleton(skeleton, {source}), /declares --body-file twice/)
+})
+
+test('the checkout runs without a user or system git config', () => {
+    const env = gitEnv(null, {PATH: '/usr/bin', GIT_CONFIG_GLOBAL: '/home/user/.gitconfig', GIT_CONFIG_NOSYSTEM: '0'})
+    assert.equal(env.GIT_CONFIG_GLOBAL, process.platform === 'win32' ? 'NUL' : '/dev/null')
+    assert.equal(env.GIT_CONFIG_NOSYSTEM, '1')
+})

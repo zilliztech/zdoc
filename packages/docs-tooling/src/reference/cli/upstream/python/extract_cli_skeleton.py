@@ -59,6 +59,7 @@ _CLICK_TYPE_MAP = {
     "datetime": "string",
     "unprocessed": "string",
     "int range": "integer",
+    "integer range": "integer",
     "float range": "float",
 }
 
@@ -154,9 +155,12 @@ def extract_parameter(param, click) -> dict:
     if required_unless:
         out["requiredUnless"] = required_unless
 
-    # Model-built commands mark conditional requirements on the Click option
-    # instead of ``required=True`` (command_factory sets ``_model_required``).
-    if getattr(param, "_model_required", False) and not out["required"]:
+    # Model-built commands mark requirements on the Click option instead of
+    # ``required=True`` (command_factory sets ``_model_required``). A param that
+    # is only *conditionally* required (``requiredUnless``) must stay
+    # ``required: false``: the schema carries the condition separately, and
+    # promoting it would report a plain requirement the CLI does not have.
+    if getattr(param, "_model_required", False) and not out["required"] and not required_unless:
         out["required"] = True
 
     if getattr(param, "hidden", False):

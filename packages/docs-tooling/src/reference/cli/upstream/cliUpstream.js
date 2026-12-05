@@ -100,7 +100,10 @@ function git(gitBin, args, {cwd, env, label, token = null}) {
 const GIT_ENV_KEYS = Object.freeze(['PATH', 'HOME', 'TMPDIR', 'TEMP', 'TMP', 'LANG', 'LC_ALL', 'SYSTEMROOT'])
 
 function gitEnv(token = null, env = process.env) {
-    const out = {GIT_TERMINAL_PROMPT: '0'}
+    // A user (or a compromised runner) global config could rewrite the remote
+    // through insteadOf or install credentials; the checkout runs with no
+    // global or system config at all.
+    const out = {GIT_TERMINAL_PROMPT: '0', GIT_CONFIG_GLOBAL: process.platform === 'win32' ? 'NUL' : '/dev/null', GIT_CONFIG_NOSYSTEM: '1'}
     for (const key of GIT_ENV_KEYS) {
         if (env[key] !== undefined) out[key] = env[key]
     }
@@ -118,7 +121,11 @@ function assertEmptyRoot(root) {
         fs.mkdirSync(root, {recursive: true})
         return
     }
-    if (!fs.statSync(root).isDirectory()) fail('CLI_UPSTREAM_ROOT_INVALID', `checkout root is not a directory: ${root}`)
+    // lstat, not stat: a symlink to an empty directory would otherwise pass and
+    // the checkout would write through it into a caller-chosen location.
+    const stat = fs.lstatSync(root)
+    if (stat.isSymbolicLink()) fail('CLI_UPSTREAM_ROOT_INVALID', `checkout root must not be a symlink: ${root}`)
+    if (!stat.isDirectory()) fail('CLI_UPSTREAM_ROOT_INVALID', `checkout root is not a directory: ${root}`)
     if (fs.readdirSync(root).length > 0) fail('CLI_UPSTREAM_ROOT_NOT_EMPTY', `checkout root must be empty: ${root}`)
 }
 
@@ -149,8 +156,12 @@ function materializeUpstreamSource({source, root, gitBin = 'git', token = null, 
             fail('CLI_UPSTREAM_PIN_MISMATCH', `checked out ${head} but the lock pins ${source.pin.commit}`)
         }
         const cliSrc = path.join(root, cliSourceDir(source))
-        if (!fs.existsSync(cliSrc) || !fs.statSync(cliSrc).isDirectory()) {
+        if (!fs.existsSync(cliSrc)) {
             fail('CLI_UPSTREAM_LAYOUT_UNSUPPORTED', `pinned commit ${source.pin.commit} has no ${path.relative(root, cliSrc)} directory`)
+        }
+        const cliSrcStat = fs.lstatSync(cliSrc)
+        if (cliSrcStat.isSymbolicLink() || !cliSrcStat.isDirectory()) {
+            fail('CLI_UPSTREAM_LAYOUT_UNSUPPORTED', `pinned commit ${source.pin.commit} has a non-directory ${path.relative(root, cliSrc)}`)
         }
         return {root, cliSrc, commit: head}
     } catch (error) {
@@ -228,6 +239,15 @@ function assertSkeletonSemantics(skeleton, source, label) {
             const paramKey = param.kind === 'option' ? (param.opts || []).join('/') : param.name
             if (paramNames.has(paramKey)) fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: ${key} declares ${paramKey} twice`)
             paramNames.add(paramKey)
+            if (param.kind === 'option') {
+                // `--body-file` and `-b/--body-file` are the same option name to
+                // a reader; two params sharing it would collapse in the diff.
+                const opts = param.opts || []
+                const canonical = opts.find(opt => opt.startsWith('--')) || opts[0]
+                const canonicalKey = `canonical:${canonical}`
+                if (paramNames.has(canonicalKey)) fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: ${key} declares ${canonical} twice`)
+                paramNames.add(canonicalKey)
+            }
             if (param.kind === 'option' && (!Array.isArray(param.opts) || param.opts.length === 0)) {
                 fail('CLI_UPSTREAM_SKELETON_INVALID', `${label}: ${key} option ${param.name} has no opts`)
             }
