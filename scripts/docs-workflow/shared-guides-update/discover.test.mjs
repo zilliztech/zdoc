@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { discover, inspectBatchWriterScope, targetRef } from './discover.mjs'
+import { discover, inspectBatchWriterScope, targetRef, workflowRestrictsWritesToWriteJob } from './discover.mjs'
 
 const repo = 'zilliztech/zdoc'
 const source = 'milvus-io/milvus-docs'
@@ -418,4 +419,59 @@ test('a verified setup failure before the only mutation step permits another run
   f.checkpointFiles[current][workflow.path] = 'reviewed workflow'
   job.steps[0].conclusion = 'failure'
   assert.equal((await discover(f)).historyVerified, false)
+})
+
+test('a cancelled write job that never reached a runner permits another run on the same workflow', async () => {
+  const f = inventory()
+  const prior = run(1, { head_sha: current })
+  f.runNumber = 2
+  f.runId = 1002
+  f.runs = [run(2, { status: 'in_progress' }), prior]
+  const job = { ...writerJob(prior, 1, 'cancelled'), runner_id: null, runner_name: null, steps: [] }
+  f.jobs['/actions/runs/1001/attempts/1/jobs'] = [job]
+  const helper = 'scripts/docs-workflow/shared-guides-update/discover.mjs'
+  f.checkpointFiles[current] = { [workflow.path]: 'reviewed workflow', [helper]: 'prior verifier' }
+  f.checkpointFiles[master] = { [workflow.path]: 'reviewed workflow', [helper]: 'current verifier' }
+  assert.equal((await discover(f)).historyVerified, true)
+  // Assigned to a runner -> fail closed
+  f.jobs['/actions/runs/1001/attempts/1/jobs'] = [{ ...job, runner_id: 42, runner_name: 'GitHub Actions 1' }]
+  assert.equal((await discover(f)).historyVerified, false)
+  // Non-empty steps -> fail closed
+  f.jobs['/actions/runs/1001/attempts/1/jobs'] = [{ ...job, steps: [{ name: 'Set up job', status: 'completed', conclusion: 'success' }] }]
+  assert.equal((await discover(f)).historyVerified, false)
+  // Different workflow bytes with write permissions still restricted to write job -> allowed
+  f.jobs['/actions/runs/1001/attempts/1/jobs'] = [job]
+  f.checkpointFiles[current][workflow.path] = 'permissions:\n  contents: read\njobs:\n  prepare:\n    permissions:\n      contents: read\n  write:\n    permissions:\n      contents: write\n'
+  assert.equal((await discover(f)).historyVerified, true)
+  // Different workflow bytes granting write outside write job -> fail closed
+  f.checkpointFiles[current][workflow.path] = 'permissions:\n  contents: read\njobs:\n  prepare:\n    permissions:\n      contents: write\n  write:\n    permissions:\n      contents: write\n'
+  assert.equal((await discover(f)).historyVerified, false)
+  // Top-level write-all -> fail closed
+  f.checkpointFiles[current][workflow.path] = 'permissions: write-all\njobs:\n  write:\n    permissions:\n      contents: write\n'
+  assert.equal((await discover(f)).historyVerified, false)
+  // Non-null runner_group_id -> fail closed
+  f.checkpointFiles[current][workflow.path] = 'reviewed workflow'
+  f.jobs['/actions/runs/1001/attempts/1/jobs'] = [{ ...job, runner_group_id: 1 }]
+  assert.equal((await discover(f)).historyVerified, false)
+})
+
+test('workflowRestrictsWritesToWriteJob accepts current workflow and fails closed on YAML bypasses', () => {
+  const liveWorkflow = readFileSync(new URL('../../../.github/workflows/shared-guides-update.yml', import.meta.url))
+  assert.equal(workflowRestrictsWritesToWriteJob(liveWorkflow), true)
+  const checkYaml = yamlText => workflowRestrictsWritesToWriteJob(Buffer.from(yamlText, 'utf8'))
+  assert.equal(checkYaml('permissions:\n  contents: read\njobs:\n  prepare:\n    permissions: {}\n  write:\n    permissions:\n      contents: write\n'), true)
+  for (const [label, bad] of [
+    ['missing top-level permissions', 'jobs:\n  prepare:\n    runs-on: ubuntu-24.04\n  write:\n    permissions:\n      contents: write\n'],
+    ['quoted write permission', "permissions:\n  contents: read\njobs:\n  prepare:\n    permissions:\n      contents: 'write'\n  write:\n    permissions:\n      contents: write\n"],
+    ['double-quoted write permission', 'permissions:\n  contents: read\njobs:\n  prepare:\n    permissions:\n      contents: "write"\n  write:\n    permissions:\n      contents: write\n'],
+    ['YAML alias reuse', 'permissions:\n  contents: read\njobs:\n  write:\n    permissions: &w\n      contents: write\n  evil:\n    permissions: *w\n'],
+    ['flow job after write', 'permissions:\n  contents: read\njobs:\n  write:\n    permissions:\n      contents: write\n  evil: { runs-on: ubuntu-latest, permissions: { contents: write } }\n'],
+    ['job name aliasing write', 'permissions:\n  contents: read\njobs:\n  write:\n    name: real-writer\n    permissions:\n      contents: write\n  other:\n    name: write\n    permissions: {}\n'],
+    ['reusable workflow uses', 'permissions:\n  contents: read\njobs:\n  prepare:\n    uses: org/repo/.github/workflows/w.yml@main\n  write:\n    permissions:\n      contents: write\n'],
+    ['custom secret in non-write job', 'permissions:\n  contents: read\njobs:\n  prepare:\n    permissions:\n      contents: read\n    steps:\n      - env:\n          TOKEN: ${{ secrets.PAT }}\n  write:\n    permissions:\n      contents: write\n'],
+    ['multi-document YAML', '---\npermissions:\n  contents: read\njobs:\n  write:\n    permissions:\n      contents: write\n'],
+  ]) {
+    assert.equal(checkYaml(bad), false, label)
+  }
+  assert.equal(workflowRestrictsWritesToWriteJob(Buffer.from([0xff, 0xfe])), false)
 })

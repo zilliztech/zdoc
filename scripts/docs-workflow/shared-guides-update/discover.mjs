@@ -178,7 +178,122 @@ const workflowPath = '.github/workflows/shared-guides-update.yml'
 const workflowApi = '/actions/workflows/shared-guides-update.yml'
 const historyPath = 'scripts/docs-workflow/shared-guides-update/discover.mjs'
 const maxRunsPerScan = 1000
-const maxAttemptsPerScan = 60
+const maxAttemptsPerScan = 250
+
+export function workflowRestrictsWritesToWriteJob(rawBytes) {
+  let text
+  try {
+    text = new TextDecoder('utf8', { fatal: true }).decode(rawBytes)
+  } catch {
+    return false
+  }
+  const lines = text.split(/\r?\n/)
+  let sawTopPermissions = false, inTopPermissions = false, topPermEntries = 0
+  let sawJobs = false, inJobs = false, currentJob = null
+  let inJobPermissions = false, jobPermEntries = 0
+  const seenJobs = new Set(), jobSawPermissions = new Set()
+
+  const closeTopPermissions = () => {
+    if (!inTopPermissions) return true
+    inTopPermissions = false
+    return topPermEntries > 0
+  }
+  const closeJobPermissions = () => {
+    if (!inJobPermissions) return true
+    inJobPermissions = false
+    return jobPermEntries > 0
+  }
+
+  for (const rawLine of lines) {
+    if (/^ *\t/.test(rawLine) || /^(?:---|\.\.\.|%)/.test(rawLine)) return false
+    const line = rawLine.replace(/(?:^|\s)#.*$/, '')
+    if (!line.trim()) continue
+    const indent = line.length - line.trimStart().length
+
+    if (indent === 0) {
+      if (!closeTopPermissions() || !closeJobPermissions()) return false
+      const m = /^([a-zA-Z0-9_-]+):(.*)$/.exec(line)
+      if (!m) return false
+      const [, key, rest] = m
+      inJobs = false
+      currentJob = null
+      if (key === 'permissions') {
+        if (sawTopPermissions) return false
+        sawTopPermissions = true
+        const val = rest.trim()
+        if (val === '{}' || val === 'read-all') continue
+        if (val !== '') return false
+        inTopPermissions = true
+        topPermEntries = 0
+        continue
+      }
+      if (key === 'jobs') {
+        if (sawJobs || rest.trim() !== '') return false
+        sawJobs = true
+        inJobs = true
+        continue
+      }
+      continue
+    }
+
+    if (inTopPermissions) {
+      if (!/^  [a-z-]+:\s*(?:read|none)\s*$/.test(line)) return false
+      topPermEntries++
+      continue
+    }
+
+    if (!inJobs) continue
+
+    if (indent === 1 || indent === 3) return false
+    if (indent === 2) {
+      if (!closeJobPermissions()) return false
+      const m = /^  ([a-zA-Z0-9_-]+):\s*$/.exec(line)
+      if (!m || seenJobs.has(m[1])) return false
+      currentJob = m[1]
+      seenJobs.add(currentJob)
+      continue
+    }
+    if (currentJob === null) return false
+
+    if (indent === 4) {
+      if (!closeJobPermissions()) return false
+      const m = /^    ([a-zA-Z0-9_-]+):(.*)$/.exec(line)
+      if (!m) return false
+      const [, key, rest] = m
+      const val = rest.trim()
+      if (key === 'uses' || key === 'secrets') return false
+      if (key === 'strategy' && currentJob === 'write') return false
+      if (key === 'name') {
+        if (currentJob === 'write') return false
+        if (/^['"]?write['"]?$/i.test(val) || /^['"]?\$\{\{/.test(val)) return false
+      }
+      if (key === 'permissions') {
+        if (jobSawPermissions.has(currentJob)) return false
+        jobSawPermissions.add(currentJob)
+        if (currentJob !== 'write') {
+          if (val === '{}' || val === 'read-all') continue
+          if (val !== '') return false
+          inJobPermissions = true
+          jobPermEntries = 0
+        }
+        continue
+      }
+      if (currentJob !== 'write' && /\bsecrets(?:\.(?!GITHUB_TOKEN\b)|\[)/i.test(rawLine)) return false
+      continue
+    }
+
+    if (inJobPermissions) {
+      if (!/^      [a-z-]+:\s*(?:read|none)\s*$/.test(line)) return false
+      jobPermEntries++
+      continue
+    }
+
+    if (currentJob !== 'write' && /\bsecrets(?:\.(?!GITHUB_TOKEN\b)|\[)/i.test(rawLine)) return false
+  }
+
+  if (!closeTopPermissions() || !closeJobPermissions()) return false
+  return sawTopPermissions && sawJobs && seenJobs.has('write')
+}
 
 function passedStep(jobs, name, step) {
   const matches = jobs.filter(job => job.name === name)
@@ -253,6 +368,15 @@ async function writerHistory(read, runId, runNumber, master) {
             const [former, current] = await Promise.all([checkpointCode(run.head_sha), checkpointCode(master)])
             settled = former[0].equals(current[0])
           }
+        }
+        if (!settled && writer?.status === 'completed' && writer.conclusion === 'cancelled' && trustedBranch && attempt === 1 &&
+          writer.runner_id === null && writer.runner_name === null &&
+          (writer.runner_group_id ?? null) === null && (writer.runner_group_name ?? null) === null &&
+          Array.isArray(writer.steps) && writer.steps.length === 0) {
+          // A cancelled write job never assigned to any runner with zero executed steps cannot have issued any write
+          // as long as the workflow revision at that run granted write permissions exclusively to the write job.
+          const [former, current] = await Promise.all([checkpointCode(run.head_sha), checkpointCode(master)])
+          settled = former[0].equals(current[0]) || workflowRestrictsWritesToWriteJob(former[0])
         }
         if (!settled) return [`UNRESOLVED_WRITER_RUN_${run.id}_ATTEMPT_${attempt}`]
         if (run.run_attempt !== 1 || !trustedBranch ||
