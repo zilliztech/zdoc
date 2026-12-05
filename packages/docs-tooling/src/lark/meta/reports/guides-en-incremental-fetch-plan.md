@@ -1,15 +1,15 @@
 # guides Incremental Fetch Plan
 
-Generated: 2026-12-04T18:30:00.932Z
+Generated: 2026-12-05T02:33:46.656Z
 Mode: incremental
 Build env: uat
 Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
-Previous snapshot: 2026-12-04T18:30:00.932Z
+Previous snapshot: 2026-12-05T02:33:46.656Z
 
 ## Summary
 
-- Changed docs: 96 (1 with Feishu tokens)
-- Expanded docs: 67
+- Changed docs: 95 (0 with Feishu tokens)
+- Expanded docs: 57
 - Removed docs: 0
 - Warnings: 0
 
@@ -109,7 +109,6 @@ Previous snapshot: 2026-12-04T18:30:00.932Z
 - Remove Punct (shared:recvlPvJP0pbh9): shared inputs changed
 - Regex (shared:recvlPvLU6eZIJ): shared inputs changed
 - Snapshots (shared:recvlPnHgnRg7i): shared inputs changed
-- Credits (YWhwwvlxOiGk9gkTm0Pc2w00npe): wiki node revision changed
 - Implement Multi-tenancy (shared:recvm2lliV1DA6): shared inputs changed
 
 ## Expanded Tokens
@@ -128,8 +127,7 @@ Previous snapshot: 2026-12-04T18:30:00.932Z
 - EA2twSf5oiERMDkriKScU9GInc4: incoming reference to ARalwpaVDiCwDZkoSHtcPNgXnRg
 - EAwdw2ZbtiBKttk66FTctUebn7f: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
 - EOxmwUDxMiy2cpkOfIsc1dYzn4c: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
-- EV41wG08BiOWW8kbo9xcTGoPnKd: incoming reference to YWhwwvlxOiGk9gkTm0Pc2w00npe
-- FSUqwEEIii9k2sklkcLcIFJJnbf: incoming reference to YWhwwvlxOiGk9gkTm0Pc2w00npe
+- EV41wG08BiOWW8kbo9xcTGoPnKd: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
 - Fighwx5zFiwaoIkV4q5cAJ1enDg: incoming reference to JWZGw89MBiUDBNkhtGfcyyUcnsd
 - GBynwwkyBihIHukvJXfc76dMnth: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
 - GanXwLnJkiymKVkNPhecdi9MnGf: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
@@ -141,13 +139,9 @@ Previous snapshot: 2026-12-04T18:30:00.932Z
 - IxO5wZ1meiYrTckUPkQca9JOnbS: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
 - JPNiwF6rPiNe0pkx460cr321nTc: incoming reference to MBVVww2Zii8k6Bk77GJcXbZJnpf
 - JaTxw9EtHivMv9kMSAnckG0vn1b: incoming reference to OVxRwZWxNi4pYrkdKxCcOuY2nf1
-- K8hFwmeBQiCSO4ktT9ScD9zMnua: outgoing reference from YWhwwvlxOiGk9gkTm0Pc2w00npe
 - KTWtw4V6SiTpDMkeGMQc8lChn8b: incoming reference to DtLVw8EUyi6MqMkXh3Cc3rfZnic
-- LDlOweEzmiLkdQkvPFec5lrcnbf: outgoing reference from YWhwwvlxOiGk9gkTm0Pc2w00npe
 - LRRVwYzxKioMiMk7cf6czQuhn7d: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
-- LbFXwpruviFWWokwtkhcVmnhnFh: outgoing reference from YWhwwvlxOiGk9gkTm0Pc2w00npe
 - LqMIw1DXyiHUjAk9TEAcqHp6nDd: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
-- MIqTw7iJ4iQAtVkYKiEc98a7nsh: outgoing reference from YWhwwvlxOiGk9gkTm0Pc2w00npe
 - MTqjwwUKhiyns4kGV7Lc7PRlnwb: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
 - MUL3wkn7Yi3YoFkYk59csf8bnNc: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
 - MYHwwhKtri4MMJku6BbcMjF4n1d: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
@@ -168,18 +162,13 @@ Previous snapshot: 2026-12-04T18:30:00.932Z
 - R33EwQchxiO3HKk4vPnce6vkntc: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
 - RxUiwJ77WiFKZGkC8rEcLeopnTf: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
 - SwgXwdHG6iqpbUknXrHcOPd7nRe: incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd
-- TVnkwXupUiX3zDkzYPWcxKP3nvg: outgoing reference from YWhwwvlxOiGk9gkTm0Pc2w00npe
 - Uk0Nw1ZdbiOEBtkAOKacLTf8nGe: incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd
 - V7xfwDariioU5GkcmfXctzSEnyc: incoming reference to Oyy6w5DYJiVCMYkdduEc6eD9nZg
 - Vs4YwNnvzitoQ8kunlGcWMJInbf: incoming reference to D2ctwKZhNilLY0ke1vpcHL62n5G
 - WBONwyqFAi02DTkCG41c93wCn6e: incoming reference to MBVVww2Zii8k6Bk77GJcXbZJnpf
 - WTsmwWdgOiKnwpkdZdScp093njh: incoming reference to CpBbwcJ87irHp0k9oCSc2RNIn3d
 - WZe4w7lNji6RVHkR5alcrTw8nQ2: incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf
-- X6nAwrgYAiJ3Lzku8mBczdbXnuo: incoming reference to YWhwwvlxOiGk9gkTm0Pc2w00npe
-- XCZaw6aKbixxWIkMssEchOtOnlg: incoming reference to YWhwwvlxOiGk9gkTm0Pc2w00npe
 - XDoSwZodyigAEVkjkWfc9nsfnCg: incoming reference to CemEwKryciMUepkgYWZcOw6wncb
-- Y6Qqw4a3XiWPlCkQYMqcLEORnAU: outgoing reference from YWhwwvlxOiGk9gkTm0Pc2w00npe
-- YWhwwvlxOiGk9gkTm0Pc2w00npe: wiki node revision changed
 - ZBEiwpvlbijhYDkmnNScc7zyn5d: incoming reference to WMh8w3tbKiBhukk3ICMc4ctznEg
 
 ## Removed Docs
