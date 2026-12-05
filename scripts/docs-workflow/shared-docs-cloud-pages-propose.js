@@ -1215,6 +1215,8 @@ async function proposeCloudPages({
     // draft, how many repair turns it needed, and why it did not become a proposal.
     const unitRecords = new Map()
     const overBudgetPages = []
+    // Pages whose repair turn failed its transport retries: degraded, never fatal.
+    const degradedPages = new Map()
 
     const report = {
         schema_version: 1,
@@ -1310,6 +1312,7 @@ async function proposeCloudPages({
             non_actionable: document.items.filter(item => item.validation?.passed !== true).length,
             rejected: report.rejected.length,
             quarantined: report.pages.filter(page => page.gate.status === 'quarantined').length,
+            degraded_pages: degradedPages.size,
             validated: report.pages.filter(page => page.gate.status === 'validated').length,
             over_budget: overBudgetPages.length,
             repair_turns: report.units.reduce((total, unit) => total + (unit.repair_turns ?? 0), 0),
@@ -1481,6 +1484,7 @@ async function proposeCloudPages({
                         repairPromptBuilder: cloudPagesRepairPrompt,
                         runThread,
                         validateFlags,
+                        transportAttempts: retries,
                         unit: { page, targetFile },
                     })
                 } catch (error) {
@@ -1499,7 +1503,11 @@ async function proposeCloudPages({
                     unit.cleanup()
                     continue
                 }
-                states.set(page, { unit, entry, watcher, attempts: 0, repairs: 0 })
+                const state = { unit, entry, watcher, attempts: 0, repairs: 0 }
+                states.set(page, state)
+                // The unit record exists from now on, so a degrade path can update it and the
+                // report always names every unit that reached a sandbox.
+                unitRecords.set(page, unitRecordBase(page, state))
             }
         }
 
@@ -1531,6 +1539,53 @@ async function proposeCloudPages({
         const seenIds = new Set()
         const draftOwner = new Map()
         const retriesPerUnit = retries
+        const repairFailure = error => `the repair turn failed: ${sanitizeDiagnostic(
+            error instanceof Error ? error.message : String(error),
+            { docsRepo, sourceRepo, repositoryRoot: path.resolve(repositoryRoot) },
+        )}`
+        const markDegraded = (page, reason) => {
+            degradedPages.set(page, reason)
+            const outcome = pageOutcomes.get(page)
+            if (outcome) {
+                outcome.rejected = false
+                outcome.rejected_reason = undefined
+                outcome.gate = { status: 'degraded', diagnostics: [reason] }
+            }
+            const record = unitRecords.get(page)
+            if (record) {
+                record.status = 'degraded'
+                record.reason = reason
+            }
+        }
+        // The flags channel is re-read after every completed repair turn: a revision replaces
+        // the page's advisory items and a deletion withdraws them (P2-2 review).
+        const acceptedFlags = new Map()
+        const replaceFlags = (page, state, snapshot) => {
+            // A malformed document is not a withdrawal: keep what was accepted.
+            if (snapshot.invalid !== undefined) return
+            const previous = acceptedFlags.get(page) ?? []
+            for (const item of previous) {
+                const index = accepted.indexOf(item)
+                if (index >= 0) accepted.splice(index, 1)
+                seenIds.delete(item.id)
+            }
+            acceptedFlags.set(page, [])
+            if (snapshot.absent || snapshot.flags === undefined) return
+            const options = validationOptions(page, state.entry, state.watcher)
+            const items = []
+            for (const [index, flag] of snapshot.flags.items.entries()) {
+                const verdict = acceptItem(composeFlagItem({ page, flag, index }), options)
+                if (verdict.item === undefined) {
+                    report.rejected.push({ page, reason: verdict.rejected })
+                    continue
+                }
+                verdict.item.validation = { passed: true, errors: [] }
+                seenIds.add(verdict.item.id)
+                items.push(verdict.item)
+            }
+            acceptedFlags.set(page, items)
+            accepted.push(...items)
+        }
 
         const validationOptions = (page, entry, watcher) => ({
             request: { watcher },
@@ -1607,9 +1662,20 @@ async function proposeCloudPages({
             let evaluation = collected.invalid === undefined ? evaluateUnit(page, state, collected) : null
             // A malformed flags document is the model's own output, so it is repairable like a
             // rejected item; a tampered layout already threw above.
+            let repairFailed = false
             while ((evaluation === null || evaluation.problems.length > 0) && unit.canRepair()) {
                 const diagnostics = evaluation === null ? [collected.invalid] : evaluation.problems
-                const repaired = await unit.repair({ diagnostics })
+                let repaired
+                try {
+                    repaired = await unit.repair({ diagnostics })
+                } catch (error) {
+                    // The unit already retried the transport: degrade this page with the reason
+                    // and let the other pages finish.
+                    state.repairs = unit.repairTurns
+                    markDegraded(page, repairFailure(error))
+                    repairFailed = true
+                    break
+                }
                 state.repairs = unit.repairTurns
                 collected = repaired
                 if (repaired.invalid !== undefined) {
@@ -1619,6 +1685,7 @@ async function proposeCloudPages({
                 // A repair turn may legitimately decide there is nothing to propose.
                 evaluation = evaluateUnit(page, state, collected)
             }
+            if (repairFailed) continue
             if (evaluation === null) {
                 const reason = collected.invalid
                 if (outcome) {
@@ -1669,6 +1736,7 @@ async function proposeCloudPages({
                 item.validation = { passed: true, errors: [] }
                 accepted.push(item)
             }
+            acceptedFlags.set(page, flagItems)
             const status = bodyItem !== undefined && flagItems.length > 0
                 ? 'drafted+flagged'
                 : bodyItem !== undefined ? 'drafted' : 'flagged'
@@ -1708,8 +1776,18 @@ async function proposeCloudPages({
             if (repairable.length === 0) break
             for (const page of repairable) {
                 const state = states.get(page)
-                const repaired = await state.unit.repair({ diagnostics: linkProblems.get(page) })
+                let repaired
+                try {
+                    repaired = await state.unit.repair({ diagnostics: linkProblems.get(page) })
+                } catch (error) {
+                    state.repairs = state.unit.repairTurns
+                    markDegraded(page, repairFailure(error))
+                    linkProblems.delete(page)
+                    continue
+                }
                 state.repairs = state.unit.repairTurns
+                // The model may have revised or withdrawn flags.json while fixing the body.
+                replaceFlags(page, state, repaired)
                 // A repair turn that leaves no draft does not invent one: the page keeps its
                 // previous body, stays refused, and only the budget bounds further attempts.
                 if (repaired.text === undefined) continue
@@ -1727,6 +1805,7 @@ async function proposeCloudPages({
         const finalLinkProblems = linkProblemsByPage()
         const linkRefusedPages = new Set(finalLinkProblems.keys())
         for (const page of linkRefusedPages) {
+            if (degradedPages.has(page)) continue
             const item = accepted.find(candidate => candidate.page === page)
             const problems = finalLinkProblems.get(page)
             if (item) item.validation = { passed: false, errors: problems }
@@ -1840,8 +1919,24 @@ async function proposeCloudPages({
                                 sourceRepo,
                                 repositoryRoot: path.resolve(repositoryRoot),
                             }))
-                            const repaired = await state.unit.repair({ diagnostics: sanitized })
+                            let repaired
+                            try {
+                                repaired = await state.unit.repair({ diagnostics: sanitized })
+                            } catch (error) {
+                                state.repairs = state.unit.repairTurns
+                                const reason = repairFailure(error)
+                                markDegraded(page, reason)
+                                quarantined.delete(page)
+                                const record = unitRecords.get(page)
+                                if (record) {
+                                    record.status = 'degraded'
+                                    record.reason = reason
+                                }
+                                continue
+                            }
                             state.repairs = state.unit.repairTurns
+                            // Flags are part of the unit's current state, not of the first turn.
+                            replaceFlags(page, state, repaired)
                             if (repaired.text !== undefined) {
                                 drafts.get(page).text = repaired.text
                                 const item = accepted.find(candidate => candidate.page === page)
@@ -1864,12 +1959,13 @@ async function proposeCloudPages({
                     if (outcome.unavailable || outcome.exhausted) break
                 }
                 report.gate = {
-                    status: gateUnavailable ? 'unavailable' : gateExhausted ? 'exhausted' : quarantined.size > 0 ? 'partial' : 'passed',
+                    status: gateUnavailable ? 'unavailable' : gateExhausted ? 'exhausted' : (quarantined.size > 0 || degradedPages.size > 0) ? 'partial' : 'passed',
                     builds,
                     sandbox: sandboxLabel,
                     max_builds: maxGateBuilds,
                     validated_pages: [...validated].sort(),
                     quarantined_pages: [...quarantined.keys()].sort(),
+                    degraded_pages: [...degradedPages.keys()].sort(),
                     // No failing diagnostic named a staged draft: the group does not build on
                     // its own, so no draft could be proven and the human must fix the group first.
                     unattributed_failure: quarantined.size > 0 && [...quarantined.values()].every(entry => entry.unattributed === true),
@@ -1925,7 +2021,8 @@ async function proposeCloudPages({
                     item.confidence = 'high'
                     outcome.actionable = true
                 } else {
-                    const diagnostics = quarantined.get(item.page)?.diagnostics ?? ['the draft was not staged in any passing build']
+                    const diagnostics = quarantined.get(item.page)?.diagnostics
+                        ?? (degradedPages.has(item.page) ? [degradedPages.get(item.page)] : ['the draft was not staged in any passing build'])
                     item.validation = { passed: false, errors: diagnostics.slice(0, 8) }
                     outcome.actionable = false
                 }
@@ -1965,6 +2062,12 @@ async function proposeCloudPages({
             else outcome.gate = { status: 'no_proposal', diagnostics: [] }
         }
 
+        // A repair-transport failure is a degraded run even when other pages landed: the report
+        // names the page, and the document says the lane did not complete normally.
+        if (degradedPages.size > 0) {
+            document.degraded = true
+            document.degraded_reason = `a repair turn failed and its page was degraded: ${[...new Set(degradedPages.values())].join('; ')}`
+        }
         // Deterministic document order: by page, then id.
         document.items = [...accepted].sort((left, right) => {
             if (left.page !== right.page) return left.page < right.page ? -1 : 1
@@ -2008,8 +2111,18 @@ function unitRecordBase(page, state) {
     }
 }
 
-/** Strip every absolute path this lane knows from one build diagnostic. The build already
- * replaces the sandbox root, but manual-expansion diagnostics can print the docs checkout. */
+/** Strip every absolute path from one diagnostic before it can reach a repair prompt. Known
+ * roots get a readable placeholder; anything else (a pnpm store, a toolcache, a build cache)
+ * is scrubbed to `<path>`, because the prompt must never teach the model the runner's layout. */
+const ABSOLUTE_PATH_TOKEN = /(^|[\s"'(=:,])\/[^\s"'():]*\/[^\s"'():]*/g
+const WINDOWS_PATH_TOKEN = /[A-Za-z]:\\[^\s"'():]+/g
+
+function scrubAbsolutePaths(text) {
+    return text
+        .replace(ABSOLUTE_PATH_TOKEN, (_match, lead) => `${lead}<path>`)
+        .replace(WINDOWS_PATH_TOKEN, '<path>')
+}
+
 function sanitizeDiagnostic(diagnostic, { sandboxRoot: sandbox, docsRepo, sourceRepo, repositoryRoot }) {
     let text = String(diagnostic ?? '')
     for (const [root, placeholder] of [
@@ -2027,7 +2140,7 @@ function sanitizeDiagnostic(diagnostic, { sandboxRoot: sandbox, docsRepo, source
             // A missing root has nothing to replace.
         }
     }
-    return text
+    return scrubAbsolutePaths(text)
 }
 
 /**

@@ -17,7 +17,7 @@ const test = require('node:test')
 const assert = require('node:assert')
 const { execFileSync, spawnSync } = require('node:child_process')
 const { mkdtemp, mkdir, readFile, rm, writeFile } = require('node:fs/promises')
-const { chmodSync, existsSync, readFileSync, readdirSync, symlinkSync, writeFileSync } = require('node:fs')
+const { chmodSync, existsSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 
@@ -28,6 +28,7 @@ const {
     acceptItem,
     deriveItemId,
     loadMatrixSnapshot,
+    sanitizeDiagnostic,
     snapshotSliceForPage,
 } = require('./shared-docs-manual-cloud-propose')
 
@@ -88,6 +89,7 @@ async function writeFixture(root, {
     productNames = PRODUCT_NAMES,
     fragment = fragmentBody,
     manual = null,
+    extraFragments = {},
     pages = { 'Collections/createCollection.md': [PAGE_BEFORE, PAGE_AFTER], 'Client/Client.md': [CLIENT_BEFORE, CLIENT_AFTER] },
 } = {}) {
     const sharedDocs = path.join(root, 'shared-docs', group)
@@ -96,6 +98,7 @@ async function writeFixture(root, {
     await writeFile(path.join(sharedDocs, 'Variables.json'), VARIABLES)
     if (productNames !== null) await writeFile(path.join(sharedDocs, 'product-names.yaml'), productNames)
     if (fragment !== null) await writeFile(path.join(sharedDocs, 'content', FRAGMENT_NAME), fragment)
+    for (const [name, body] of Object.entries(extraFragments)) await writeFile(path.join(sharedDocs, 'content', name), body)
 
     const repo = path.join(root, 'upstream')
     await mkdir(repo, { recursive: true })
@@ -154,7 +157,10 @@ function fakeThread(drafts, sink = [], flags = null) {
         const value = typeof drafts === 'function' ? drafts(unit, turn, { workingDirectory }) : drafts[unit.page]
         if (value !== undefined && value !== null) writeFileSync(path.join(workingDirectory, 'draft.md'), value)
         const flagValue = typeof flags === 'function' ? flags(unit, turn) : flags?.[unit.page]
-        if (flagValue !== undefined && flagValue !== null) {
+        if (flagValue === null) {
+            // null = the model withdrew the advisory channel by deleting the file.
+            rmSync(path.join(workingDirectory, 'flags.json'), {force: true})
+        } else if (flagValue !== undefined) {
             writeFileSync(path.join(workingDirectory, 'flags.json'), typeof flagValue === 'string' ? flagValue : `${JSON.stringify(flagValue)}\n`)
         }
         return { text: 'DONE', usage: { input_tokens: 10, output_tokens: 10 } }
@@ -682,6 +688,119 @@ test('a flag that carries a body or an unknown kind is refused and repaired', as
         const wrongReport = JSON.parse(await readFile(wrong.reportPath, 'utf8'))
         assert.match(wrongReport.units[0].reason, /AGENT_SANDBOX_FLAGS_KIND/)
     } finally { await cleanup() }
+})
+
+test('a repair-turn transport failure degrades that unit and still emits artifacts', async() => {
+    const { root, cleanup } = await temp('cloud-propose-repair-transport-')
+    try {
+        // A second transform target on another page, so one unit can fail while the other lands.
+        const manual = `${manualFor('node', true)}  Client/Client.md:
+    - operation: add
+      position: after
+      target:
+        block: client-token
+      content:
+        file: client-token.md
+`
+        const fixture = await writeFixture(root, { manual })
+        process.env[API_KEY_ENV] = 'k'
+        const smuggled = {
+            items: [{
+                kind: 'flag_cloud_incompatibility',
+                summary: 'A body in a flag.',
+                evidence: [{ source: 'upstream-diff', ref: 'Client/Client.md:1' }],
+                proposed_content: GOOD_DRAFT,
+            }],
+        }
+        const thread = fakeThread(
+            unit => (unit.page === 'Collections/createCollection.md' ? GOOD_DRAFT : undefined),
+            [],
+            (unit, turn) => {
+                if (unit.page !== 'Client/Client.md') return undefined
+                if (turn === 1) return smuggled
+                throw new Error('502 upstream exploded')
+            },
+        )
+        const result = await run(fixture, { runThread: thread, retries: 2, maxRepairTurns: 2 })
+        const clientTurns = thread.turns.filter(turn => turn.unit.page === 'Client/Client.md')
+        assert.equal(clientTurns.length, 3, 'one draft plus two transport attempts for the repair')
+        // Artifacts exist: a gateway failure must never lose the run.
+        assert.ok(existsSync(path.join(fixture.outDir, 'cloud-proposals.json')))
+        assert.ok(existsSync(path.join(fixture.outDir, 'cloud-proposals.md')))
+        assert.ok(existsSync(result.reportPath))
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        const failed = report.units.find(unit => unit.page === 'Client/Client.md')
+        assert.equal(failed.status, 'degraded')
+        assert.match(failed.reason, /502 upstream exploded/)
+        for (const turn of clientTurns.slice(1)) {
+            assert.ok(!turn.prompt.includes(fixture.root))
+            assert.ok(!turn.prompt.includes('/opt/'))
+        }
+        // The other unit landed, and the document records the degraded run.
+        const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-proposals.json'), 'utf8'))
+        assert.deepEqual(document.items.map(item => item.page), ['Collections/createCollection.md'])
+        assert.equal(document.degraded, true)
+        assert.match(document.degraded_reason, /repair turn failed/)
+        assert.equal(report.summary.degradedUnits, 1)
+        assert.equal(report.summary.proposals, 1)
+    } finally { await cleanup() }
+})
+
+test('a declined unit is not reported rejected because a sibling target on the page was (P2-3)', async() => {
+    const { root, cleanup } = await temp('cloud-propose-declined-status-')
+    try {
+        // Two transform targets on ONE page: the first is rejected, the second declines.
+        const manual = `schema_version: 1
+source:
+  dir: ${SOURCE_DIR}
+publish:
+  manual: node
+transforms:
+  Collections/createCollection.md:
+    - operation: add
+      position: after
+      target:
+        block: ${BLOCK}
+      content:
+        file: ${FRAGMENT_NAME}
+    - operation: add
+      position: after
+      target:
+        block: second-block
+      content:
+        file: second-fragment.md
+`
+        const fixture = await writeFixture(root, { manual, extraFragments: { 'second-fragment.md': 'Second fragment.\n' } })
+        process.env[API_KEY_ENV] = 'k'
+        // Unit 1 (the declared fragment) writes a flag whose evidence names a page this run never
+        // showed, so it is rejected; unit 2 (second-fragment.md) writes nothing at all.
+        const badEvidence = {
+            items: [{
+                kind: 'flag_cloud_incompatibility',
+                summary: 'Ungrounded.',
+                evidence: [{ source: 'upstream-diff', ref: 'Management/NotShown.md:1' }],
+            }],
+        }
+        const thread = fakeThread(() => undefined, [], unit => (unit.targetFile === FRAGMENT_NAME ? badEvidence : undefined))
+        const result = await run(fixture, { runThread: thread, maxRepairTurns: 0 })
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        const first = report.units.find(unit => unit.file === FRAGMENT_NAME)
+        const second = report.units.find(unit => unit.file === 'second-fragment.md')
+        assert.equal(first.status, 'rejected')
+        assert.match(first.reason, /evidence\[0\]\.ref must start with a changed page path/)
+        assert.equal(second.status, 'no_draft', 'a sibling target on the same page must not inherit the rejection')
+        assert.equal(report.rejected.filter(entry => entry.target_file === 'second-fragment.md').length, 0)
+    } finally { await cleanup() }
+})
+
+test('sanitizeDiagnostic scrubs a toolcache path it does not know (P2-4)', () => {
+    const sanitized = sanitizeDiagnostic(
+        '/opt/hostedtoolcache/node/22.1.0/x64/bin/pnpm: not found\nELIFECYCLE  Command failed with exit code 1',
+        { repoPath: '/Users/dev/docs', sharedDocsPath: '/Users/dev/docs/shared-docs', scratchRoot: '/tmp/sandbox', repositoryRoot: '/Users/dev/docs' },
+    )
+    assert.ok(!sanitized.includes('/opt/'), sanitized)
+    assert.match(sanitized, /<path>: not found/)
+    assert.match(sanitized, /ELIFECYCLE/)
 })
 
 test('handles a synthetic non-node SDK group through the same code path', async() => {

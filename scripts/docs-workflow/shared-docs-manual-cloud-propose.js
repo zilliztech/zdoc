@@ -569,7 +569,18 @@ function resolveGroupDirectory(sharedDocsPath, group) {
     fail(`no manual.yaml found under ${group ? `${sharedDocsPath} or ${path.join(sharedDocsPath, group)}` : sharedDocsPath}`)
 }
 
-/** Strip every absolute path this lane knows from one diagnostic fed back to the model. */
+/** Strip every absolute path from one diagnostic fed back to the model. Known roots get a
+ * readable placeholder; anything else (a pnpm store, a toolcache, a build cache) is scrubbed to
+ * `<path>`, because a repair prompt must never teach the model the runner's layout. */
+const ABSOLUTE_PATH_TOKEN = /(^|[\s"'(=:,])\/[^\s"'():]*\/[^\s"'():]*/g
+const WINDOWS_PATH_TOKEN = /[A-Za-z]:\\[^\s"'():]+/g
+
+function scrubAbsolutePaths(text) {
+    return text
+        .replace(ABSOLUTE_PATH_TOKEN, (_match, lead) => `${lead}<path>`)
+        .replace(WINDOWS_PATH_TOKEN, '<path>')
+}
+
 function sanitizeDiagnostic(diagnostic, { repoPath, sharedDocsPath, scratchRoot, repositoryRoot }) {
     let text = String(diagnostic ?? '')
     for (const [root, placeholder] of [
@@ -581,7 +592,7 @@ function sanitizeDiagnostic(diagnostic, { repoPath, sharedDocsPath, scratchRoot,
         if (!root) continue
         text = text.split(root).join(placeholder)
     }
-    return text
+    return scrubAbsolutePaths(text)
 }
 
 // ---------------------------------------------------------------------------------------
@@ -716,6 +727,8 @@ async function proposeCloudContent({
     const pageKey = target => `${target.page}\u0000${target.file}`
     const unitRecords = new Map()
     const overBudgetUnits = []
+    // Units whose repair turn failed its transport retries: degraded, never fatal.
+    const degradedUnits = new Map()
     const unitStates = new Map()
     const pageState = page => ({
         page,
@@ -754,6 +767,7 @@ async function proposeCloudContent({
             nonActionable: items.filter(item => item.validation?.passed !== true).length,
             rejectedLines: rejected.length,
             overBudget: overBudgetUnits.length,
+            degradedUnits: degradedUnits.size,
             repairTurns: units.reduce((total, unit) => total + (unit.repair_turns ?? 0), 0),
             degraded,
             reason: degradedReason,
@@ -862,6 +876,7 @@ async function proposeCloudContent({
                     repairPromptBuilder: fragmentRepairPrompt,
                     runThread,
                     validateFlags,
+                    transportAttempts: retries,
                     unit: { page: target.page, targetFile: target.file },
                 })
             } catch (error) {
@@ -917,6 +932,10 @@ async function proposeCloudContent({
         // -------------------------------------------------------------------------------
         const items = []
         const rejectedLines = []
+        const repairFailure = error => `the repair turn failed: ${sanitizeDiagnostic(
+            error instanceof Error ? error.message : String(error),
+            { repoPath, sharedDocsPath, scratchRoot, repositoryRoot },
+        )}`
         const unitOptions = target => ({
             validationContext,
             allowedPages,
@@ -997,11 +1016,24 @@ async function proposeCloudContent({
                         scratchRoot,
                         repositoryRoot,
                     }))
-                const repaired = await unit.repair({ diagnostics })
+                let repaired
+                try {
+                    repaired = await unit.repair({ diagnostics })
+                } catch (error) {
+                    // The unit already retried the transport: degrade this one and continue.
+                    record.repair_turns = unit.repairTurns
+                    const reason = repairFailure(error)
+                    record.status = 'degraded'
+                    record.reason = reason
+                    degradedUnits.set(key, reason)
+                    evaluation = null
+                    break
+                }
                 record.repair_turns = unit.repairTurns
                 collected = repaired
                 evaluation = repaired.invalid === undefined ? evaluateUnit(target, repaired) : null
             }
+            if (degradedUnits.has(key)) continue
             if (evaluation === null) {
                 record.status = 'rejected'
                 record.reason = collected.invalid
@@ -1014,7 +1046,7 @@ async function proposeCloudContent({
             const flagItems = flagVerdicts.filter(verdict => verdict.item !== undefined).map(verdict => verdict.item)
             for (const verdict of flagVerdicts) {
                 if (verdict.item === undefined) {
-                    rejectedLines.push({ page: target.page, reason: verdict.rejected ?? verdict.extended?.errors?.join('; ') ?? 'rejected' })
+                    rejectedLines.push({ page: target.page, target_file: target.file, reason: verdict.rejected ?? verdict.extended?.errors?.join('; ') ?? 'rejected' })
                 }
             }
             if (bodyVerdict !== undefined && bodyItem === undefined) {
@@ -1024,7 +1056,10 @@ async function proposeCloudContent({
             if (bodyItem === undefined && flagItems.length === 0) {
                 if (bodyVerdict === undefined) {
                     // The model wrote neither file (or every flag was refused): no proposal.
-                    record.status = rejectedLines.some(entry => entry.page === target.page) ? 'rejected' : 'no_draft'
+                    // Match this unit's own target, not any unit that shares the page.
+                    const rejection = rejectedLines.find(entry => entry.page === target.page && entry.target_file === target.file)
+                    record.status = rejection ? 'rejected' : 'no_draft'
+                    if (rejection) record.reason = rejection.reason
                 } else {
                     record.status = bodyVerdict.extended?.status === 'failed' ? 'check_failed' : 'rejected'
                 }
@@ -1053,9 +1088,12 @@ async function proposeCloudContent({
         }
 
         const anyPassed = items.some(item => item.validation?.passed === true)
-        const degraded = !anyPassed
+        // A repair-transport failure is a degraded run even when other units landed.
+        const degraded = !anyPassed || degradedUnits.size > 0
         const degradedReason = degraded
-            ? `no usable fragment proposal survived validation: ${[...new Set(rejectedLines.map(entry => entry.reason).filter(Boolean))].join('; ') || 'every unit declined or failed'}`
+            ? (degradedUnits.size > 0
+                ? `a repair turn failed and its unit was degraded: ${[...new Set(degradedUnits.values())].join('; ')}`
+                : `no usable fragment proposal survived validation: ${[...new Set(rejectedLines.map(entry => entry.reason).filter(Boolean))].join('; ') || 'every unit declined or failed'}`)
             : undefined
         const pageResults = items.map(item => ({
             id: item.id,

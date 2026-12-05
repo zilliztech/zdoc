@@ -301,7 +301,10 @@ function fakeThread(drafts, sink = [], flags = null) {
         const value = typeof drafts === 'function' ? drafts(unit, turn, { workingDirectory }) : drafts[unit.page]
         if (value !== undefined && value !== null) writeFileSync(path.join(workingDirectory, 'draft.md'), value)
         const flagValue = typeof flags === 'function' ? flags(unit, turn) : flags?.[unit.page]
-        if (flagValue !== undefined && flagValue !== null) {
+        if (flagValue === null) {
+            // null = the model withdrew the advisory channel by deleting the file.
+            rmSync(path.join(workingDirectory, 'flags.json'), {force: true})
+        } else if (flagValue !== undefined) {
             writeFileSync(path.join(workingDirectory, 'flags.json'), typeof flagValue === 'string' ? flagValue : `${JSON.stringify(flagValue)}\n`)
         }
         return { text: 'DONE', usage: { input_tokens: 10, output_tokens: 10 } }
@@ -1154,6 +1157,116 @@ test('a flags document that carries a body or an unknown kind is refused and rep
     } finally { await cleanup() }
 })
 
+test('a repair-turn transport failure degrades that page and still emits artifacts', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-repair-transport-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        // Turn 1 writes a flags document that carries a body (a repairable defect); the repair
+        // turn then fails every transport attempt. The run must still write its artifacts, mark
+        // that page degraded, and keep the other page's draft.
+        const smuggled = {
+            items: [{
+                kind: 'flag_cloud_incompatibility',
+                summary: 'A body in a flag.',
+                evidence: [{ source: 'sdk-source', ref: `${TS.sourcePath}:VolumeManagerConfig` }],
+                proposed_content: '# VolumeManager\n\nSmuggled.\n',
+            }],
+        }
+        const thread = fakeThread((unit, turn) => draftedBody(TS), [], (unit, turn) => {
+            if (unit.page !== TS.page) return undefined
+            if (turn === 1) return smuggled
+            throw new Error('502 upstream exploded')
+        })
+        const result = await run(fixture, { runThread: thread, retries: 2, maxRepairTurns: 2 })
+        const pageTurns = thread.turns.filter(turn => turn.unit.page === TS.page)
+        assert.equal(pageTurns.length, 3, 'one draft plus two transport attempts for the repair')
+        // Artifacts exist: a gateway failure must never lose the run.
+        assert.ok(existsSync(path.join(fixture.outDir, 'cloud-pages-proposals.json')))
+        assert.ok(existsSync(path.join(fixture.outDir, 'cloud-pages-proposals.md')))
+        assert.ok(existsSync(result.reportPath))
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        const outcome = report.pages.find(page => page.page === TS.page)
+        assert.equal(outcome.gate.status, 'degraded')
+        assert.equal(outcome.rejected, false)
+        assert.match(outcome.gate.diagnostics.join('\n'), /502 upstream exploded/)
+        // No repair prompt leaks a checkout or sandbox path.
+        for (const turn of pageTurns.slice(1)) assert.ok(!turn.prompt.includes(fixture.root))
+        const unit = report.units.find(entry => entry.page === TS.page)
+        assert.ok(unit, JSON.stringify(report.units.map(entry => [entry.page, entry.status])))
+        assert.equal(unit.status, 'degraded')
+        assert.match(unit.reason, /502 upstream exploded/)
+        assert.equal(report.summary.degraded_pages, 1)
+        // The other page landed and the document says the run did not complete normally.
+        assert.equal(report.summary.actionable, 1, JSON.stringify(report.summary))
+        const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.json'), 'utf8'))
+        assert.deepEqual(document.items.map(item => item.page), [TS.otherPage])
+        assert.equal(document.degraded, true)
+        assert.match(document.degraded_reason, /repair turn failed/)
+    } finally { await cleanup() }
+})
+
+test('a build-repair transport failure degrades the page instead of quarantining it', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-build-repair-transport-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        // A product-connection value only the real build catches; its repair direction is the
+        // build gate's, and that repair turn fails.
+        const leaking = fixture.shape.body.replace('## Constructor', 'Run against `localhost:19530` first.\n\n## Constructor')
+        const thread = fakeThread((unit, turn) => {
+            if (unit.page !== TS.page) return draftedBody(TS)
+            if (turn > 1) throw new Error('502 upstream exploded')
+            return leaking
+        })
+        const result = await run(fixture, { runThread: thread, retries: 2, maxRepairTurns: 1 })
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        const outcome = report.pages.find(page => page.page === TS.page)
+        assert.equal(outcome.gate.status, 'degraded')
+        assert.match(outcome.gate.diagnostics.join('\n'), /502/)
+        assert.deepEqual(report.gate.quarantined_pages, [])
+        assert.deepEqual(report.gate.degraded_pages, [TS.page])
+        assert.equal(report.summary.actionable, 1)
+        assert.ok(existsSync(path.join(fixture.outDir, 'cloud-pages-proposals.json')))
+    } finally { await cleanup() }
+})
+
+test('a repair turn may revise or withdraw the advisory flags (P2-2)', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-flags-revision-')
+    try {
+        const fixture = await writeFixture(root)
+        process.env[API_KEY_ENV] = 'k'
+        const broken = fixture.shape.body.replace('See [Storage](Storage.md).', 'See [nowhere](NoSuchPage.md).')
+        const first = { items: [{ kind: 'flag_cloud_incompatibility', summary: 'first finding', evidence: [{ source: 'sdk-source', ref: `${TS.sourcePath}:VolumeManagerConfig` }] }] }
+        const second = { items: [{ kind: 'flag_cloud_incompatibility', summary: 'revised finding', evidence: [{ source: 'sdk-source', ref: `${TS.sourcePath}:VolumeManagerConfig` }] }] }
+        const revisions = fakeThread((unit, turn) => {
+            if (unit.page !== TS.page) return draftedBody(TS)
+            return turn === 1 ? broken : draftedBody(TS)
+        }, [], (unit, turn) => {
+            if (unit.page !== TS.page) return undefined
+            return turn === 1 ? first : second
+        })
+        const revised = await run(fixture, { runThread: revisions, maxRepairTurns: 2 })
+        const revisedDocument = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.json'), 'utf8'))
+        const revisedFlags = revisedDocument.items.filter(item => item.kind === 'flag_cloud_incompatibility')
+        assert.equal(revisedFlags.length, 1)
+        assert.equal(revisedFlags[0].summary, 'revised finding')
+        assert.ok(!JSON.stringify(revisedDocument).includes('first finding'))
+        assert.equal(revised.report.summary.degraded, false)
+
+        // Withdrawal: the repair turn deletes flags.json while fixing the draft.
+        const withdrawals = fakeThread((unit, turn) => (unit.page === TS.page ? (turn === 1 ? broken : draftedBody(TS)) : draftedBody(TS)), [], (unit, turn) => {
+            if (unit.page !== TS.page) return undefined
+            return turn === 1 ? first : null
+        })
+        await run(fixture, { runThread: withdrawals, maxRepairTurns: 2 })
+        const withdrawnDocument = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.json'), 'utf8'))
+        assert.ok(!withdrawnDocument.items.some(item => item.kind === 'flag_cloud_incompatibility'))
+        assert.ok(!JSON.stringify(withdrawnDocument).includes('first finding'))
+        assert.ok(withdrawnDocument.items.some(item => item.page === TS.page))
+    } finally { await cleanup() }
+})
+
 test('degrades with exit 0 when the API key is missing or the thread fails', SLOW, async() => {
     const { root, cleanup } = await temp('cloud-pages-degrade-')
     try {
@@ -1373,6 +1486,16 @@ test('evidence and link helpers refuse ungrounded references', () => {
         selfText: '# VolumeManager\n\n[b](#volume-manager)\n',
         fileText: () => undefined,
     }).join('\n'), /anchor #volume-manager matches no heading in this page/)
+})
+
+test('sanitizeDiagnostic scrubs a toolcache path it does not know (P2-4)', () => {
+    const sanitized = sanitizeDiagnostic(
+        '/opt/hostedtoolcache/node/22.1.0/x64/bin/pnpm: not found\nELIFECYCLE  Command failed with exit code 1',
+        { sandboxRoot: '/tmp/sandbox', docsRepo: '/Users/dev/docs', sourceRepo: '/Users/dev/sdk', repositoryRoot: '/Users/dev/docs' },
+    )
+    assert.ok(!sanitized.includes('/opt/'), sanitized)
+    assert.match(sanitized, /<path>: not found/)
+    assert.match(sanitized, /ELIFECYCLE/)
 })
 
 test('parseBuildDiagnostics keeps only real diagnostics and sanitizes sandbox and checkout paths', () => {
