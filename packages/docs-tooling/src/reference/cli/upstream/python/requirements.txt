@@ -1,10 +1,13 @@
 # Runtime dependencies of the pinned zilliz-cli, installed only in the
 # extractor environment (design/13 §3.1): the CLI package itself is never
 # installed, the extractor imports it from the pinned source tree.
-# The watchdog workflow installs this file with actions/setup-python.
-click>=8.1,<9
-httpx>=0.25
-rich>=13.0
-questionary>=2.0
-pyyaml>=6.0
-jmespath>=1.0
+#
+# Exact pins: the extractor's output is the committed skeleton baseline, so the
+# reflection environment must be reproducible. Bump these only together with a
+# re-extraction (`--refresh-skeleton --write-skeleton`) and a reviewed pin.
+click==8.5.1
+httpx==0.29.0
+rich==15.0.0
+questionary==2.1.1
+pyyaml==6.0.4
+jmespath==1.1.0

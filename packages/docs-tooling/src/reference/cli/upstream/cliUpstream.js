@@ -64,11 +64,22 @@ function checkoutUrl(repository, token) {
     return `https://github.com/${repository}.git`
 }
 
-function git(gitBin, args, {cwd, env, label}) {
+// Git echoes the remote URL in transport errors, and that URL carries the
+// token. Every captured git output is scrubbed before it can reach an error
+// message, a log line, or a PR/artifact.
+function redactSecrets(text, token) {
+    if (!token || !text) return text
+    const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    return text
+        .replace(new RegExp(`x-access-token:${escaped}@`, 'g'), 'x-access-token:***@')
+        .replace(new RegExp(escaped, 'g'), '***')
+}
+
+function git(gitBin, args, {cwd, env, label, token = null}) {
     const result = spawnSync(gitBin, args, {cwd, env, encoding: 'utf8'})
-    if (result.error) fail('CLI_UPSTREAM_CHECKOUT_FAILED', `${label}: ${result.error.message}`)
+    if (result.error) fail('CLI_UPSTREAM_CHECKOUT_FAILED', `${label}: ${redactSecrets(result.error.message, token)}`)
     if (result.status !== 0) {
-        const detail = (result.stderr || result.stdout || 'no output').trim().slice(0, 600)
+        const detail = redactSecrets((result.stderr || result.stdout || 'no output').trim().slice(0, 600), token)
         fail('CLI_UPSTREAM_CHECKOUT_FAILED', `${label}: git ${args[0]} exited ${result.status}: ${detail}`)
     }
     return result.stdout.trim()
@@ -98,13 +109,17 @@ function removeTree(root) {
 function materializeUpstreamSource({source, root, gitBin = 'git', token = null, env = process.env}) {
     assertEmptyRoot(root)
     const url = checkoutUrl(source.repository, token)
+    const cleanUrl = checkoutUrl(source.repository, null)
     const gitEnv = {...env, GIT_TERMINAL_PROMPT: '0'}
     try {
         git(gitBin, ['init', '--quiet'], {cwd: root, env: gitEnv, label: 'git init'})
         git(gitBin, ['remote', 'add', 'origin', url], {cwd: root, env: gitEnv, label: 'git remote add'})
         git(gitBin, ['sparse-checkout', 'init', '--cone'], {cwd: root, env: gitEnv, label: 'git sparse-checkout init'})
         git(gitBin, ['sparse-checkout', 'set', ...source.artifact.paths], {cwd: root, env: gitEnv, label: 'git sparse-checkout set'})
-        git(gitBin, ['fetch', '--quiet', '--depth', '1', 'origin', source.pin.commit], {cwd: root, env: gitEnv, label: 'git fetch pin'})
+        git(gitBin, ['fetch', '--quiet', '--depth', '1', 'origin', source.pin.commit], {cwd: root, env: gitEnv, label: 'git fetch pin', token})
+        // The token-bearing URL must not survive in .git/config (a kept
+        // checkout is inspectable and could be archived).
+        git(gitBin, ['remote', 'set-url', 'origin', cleanUrl], {cwd: root, env: gitEnv, label: 'git remote set-url'})
         git(gitBin, ['checkout', '--quiet', '--detach', 'FETCH_HEAD'], {cwd: root, env: gitEnv, label: 'git checkout pin'})
         const head = git(gitBin, ['rev-parse', 'HEAD'], {cwd: root, env: gitEnv, label: 'git rev-parse'})
         if (head !== source.pin.commit) {
@@ -121,7 +136,20 @@ function materializeUpstreamSource({source, root, gitBin = 'git', token = null, 
     }
 }
 
-function runExtractor({pythonBin = 'python3', cliSrc, source, outFile, entryName = null}) {
+// The extractor imports upstream code, so it gets a minimal environment: no
+// repository token, no refresh PAT, no credentials of any kind. Only what the
+// interpreter needs to find its stdlib and its dependencies is forwarded.
+const EXTRACTOR_ENV_KEYS = Object.freeze(['PATH', 'HOME', 'TMPDIR', 'TEMP', 'TMP', 'LANG', 'LC_ALL', 'SYSTEMROOT', 'PYTHONIOENCODING'])
+
+function extractorEnv(env = process.env) {
+    const out = {PYTHONDONTWRITEBYTECODE: '1'}
+    for (const key of EXTRACTOR_ENV_KEYS) {
+        if (env[key] !== undefined) out[key] = env[key]
+    }
+    return out
+}
+
+function runExtractor({pythonBin = 'python3', cliSrc, source, outFile, entryName = null, env = process.env}) {
     if (!isFile(EXTRACTOR)) fail('CLI_UPSTREAM_EXTRACT_FAILED', `vendored extractor is missing: ${EXTRACTOR}`)
     const args = [
         '-I',
@@ -134,7 +162,7 @@ function runExtractor({pythonBin = 'python3', cliSrc, source, outFile, entryName
         '--out', outFile,
     ]
     if (entryName) args.push('--name', entryName)
-    const result = spawnSync(pythonBin, args, {encoding: 'utf8', env: {...process.env, PYTHONDONTWRITEBYTECODE: '1'}})
+    const result = spawnSync(pythonBin, args, {encoding: 'utf8', env: extractorEnv(env)})
     if (result.error) {
         fail('CLI_UPSTREAM_EXTRACT_FAILED', `cannot run ${pythonBin}: ${result.error.message}; install upstream/python/requirements.txt`)
     }
@@ -226,6 +254,8 @@ module.exports = {
     PYTHON_DIR,
     cliSourceDir,
     checkoutUrl,
+    extractorEnv,
+    redactSecrets,
     extractUpstreamSkeleton,
     loadCliUpstreamLock,
     materializeUpstreamSource,

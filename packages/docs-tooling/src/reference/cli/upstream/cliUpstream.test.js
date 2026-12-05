@@ -9,7 +9,9 @@ const test = require('node:test')
 const {
   cliSourceDir,
   checkoutUrl,
+  extractorEnv,
   loadCliUpstreamLock,
+  redactSecrets,
   materializeUpstreamSource,
   readSkeletonFile,
   validateSkeleton,
@@ -101,8 +103,9 @@ test('materialize runs sparse checkout of exactly the pinned commit and verifies
     assert.equal(argv[2], 'sparse-checkout init --cone')
     assert.equal(argv[3], 'sparse-checkout set vdc/zilliz-cli')
     assert.equal(argv[4], `fetch --quiet --depth 1 origin ${PIN}`)
-    assert.equal(argv[5], 'checkout --quiet --detach FETCH_HEAD')
-    assert.equal(argv[6], 'rev-parse HEAD')
+    assert.equal(argv[5], 'remote set-url origin https://github.com/zilliztech/zilliz-cloud.git')
+    assert.equal(argv[6], 'checkout --quiet --detach FETCH_HEAD')
+    assert.equal(argv[7], 'rev-parse HEAD')
 })
 
 test('materialize refuses a non-absolute or non-empty root', () => {
@@ -181,4 +184,58 @@ test('the extractor is vendored next to its requirements', () => {
     assert.equal(fs.existsSync(path.join(upstreamDir, 'python', 'extract_cli_skeleton.py')), true)
     assert.equal(fs.existsSync(path.join(upstreamDir, 'python', 'requirements.txt')), true)
     assert.equal(fs.existsSync(REPO_ROOT), true)
+})
+test('checkout failures never leak the token into the error message', () => {
+    const dir = tempDir('cli-upstream-token-')
+    const root = path.join(dir, 'tree')
+    const remoteFile = path.join(dir, 'remote-url')
+    const script = path.join(dir, 'leaky-git.sh')
+    fs.writeFileSync(
+        script,
+        `#!/bin/sh
+if [ "$1" = "remote" ] && [ "$2" = "add" ]; then printf '%s' "$4" > "${remoteFile}"; fi
+if [ "$1" = "fetch" ]; then echo "fatal: unable to access '$(cat "${remoteFile}")'" >&2; exit 128; fi
+exit 0
+`,
+        {mode: 0o755},
+    )
+    const token = 's3cret-token-value'
+    assert.throws(
+        () => materializeUpstreamSource({source: lockSource(), root, gitBin: script, token}),
+        error => {
+            assert.match(error.message, /CLI_UPSTREAM_CHECKOUT_FAILED/)
+            assert.match(error.message, /x-access-token:\*\*\*@/)
+            assert.equal(error.message.includes(token), false)
+            return true
+        },
+    )
+    assert.equal(fs.existsSync(root), false)
+})
+
+test('redaction removes both the raw token and the token-bearing URL form', () => {
+    assert.equal(redactSecrets('fatal: https://x-access-token:abc123@github.com/o/r.git', 'abc123'), 'fatal: https://x-access-token:***@github.com/o/r.git')
+    assert.equal(redactSecrets('Bearer abc123 rejected', 'abc123'), 'Bearer *** rejected')
+    assert.equal(redactSecrets('nothing to redact', 'abc123'), 'nothing to redact')
+    assert.equal(redactSecrets(null, 'abc123'), null)
+    assert.equal(redactSecrets('plain', null), 'plain')
+})
+
+test('the extractor child never receives repository credentials', () => {
+    const env = {
+        PATH: '/usr/bin',
+        HOME: '/home/user',
+        LANG: 'en_US.UTF-8',
+        CLI_UPSTREAM_GITHUB_TOKEN: 'ghp_secret',
+        GITHUB_TOKEN: 'ghs_secret',
+        REST_UPSTREAM_REFRESH_PAT: 'pat_secret',
+        AWS_SECRET_ACCESS_KEY: 'aws_secret',
+        NODE_OPTIONS: '--require /tmp/evil.js',
+    }
+    const child = extractorEnv(env)
+    assert.equal(child.PATH, '/usr/bin')
+    assert.equal(child.LANG, 'en_US.UTF-8')
+    assert.equal(child.PYTHONDONTWRITEBYTECODE, '1')
+    for (const secret of ['CLI_UPSTREAM_GITHUB_TOKEN', 'GITHUB_TOKEN', 'REST_UPSTREAM_REFRESH_PAT', 'AWS_SECRET_ACCESS_KEY', 'NODE_OPTIONS']) {
+        assert.equal(Object.hasOwn(child, secret), false, `${secret} must not reach the extractor`)
+    }
 })
