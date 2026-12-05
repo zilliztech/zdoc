@@ -1761,6 +1761,7 @@
       "paths": [
         "scripts/docs-workflow/shared-docs-cloud-pages-propose.js",
         "scripts/docs-workflow/shared-docs-cloud-pages-propose.test.js",
+        "scripts/docs-workflow/shared-docs-cloud-pages-config.test.js",
         "scripts/docs-workflow/shared-docs-cloud-pages-stage.js",
         "scripts/docs-workflow/shared-docs-cloud-pages-stage.test.js",
         "scripts/docs-workflow/shared-docs-cloud-param-audit.js",
@@ -1771,6 +1772,7 @@
       ],
       "focusedTests": [
         "pnpm test:shared-docs",
+        "node --test scripts/docs-workflow/shared-docs-cloud-pages-config.test.js",
         "node --test scripts/docs-workflow/shared-docs-cloud-pages-propose.test.js",
         "node --test scripts/docs-workflow/shared-docs-cloud-param-audit.test.js",
         "node --test scripts/lib/agent-writing-unit.test.js",

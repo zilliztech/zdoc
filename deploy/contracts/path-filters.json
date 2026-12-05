@@ -164,6 +164,7 @@
         "scripts/docs-workflow/replay-shared-pages*",
         ".github/workflows/shared-docs-cloud-pages-refresh.yml",
         "scripts/docs-workflow/shared-docs-cloud-pages-stage*",
+        "scripts/docs-workflow/shared-docs-cloud-pages-config*",
         "scripts/docs-workflow/shared-docs-cloud-param-audit*"
       ],
       "checks": [
