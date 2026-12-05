@@ -229,7 +229,7 @@ function auditJapaneseCacheProvenance({repositoryRoot, revision = 'HEAD', git = 
   for (const [sourcePath, {legacyPath, entry}] of [...selected].sort(([a], [b]) => compareText(a, b))) {
     try {
       const manual = manualForSource(sourcePath)
-      if (manual === 'rest') continue
+      if (manual === 'rest' || manual === 'cli') continue
       if (!entry || typeof entry !== 'object' || !SHA256.test(entry.sourceHash || '')) throw new Error('invalid source hash')
       const targetPath = targetForSource(sourcePath)
       if (entry.targetPath !== targetPath) throw new Error('non-canonical target path')
@@ -283,7 +283,7 @@ function buildJapanesePublicationManifest({repositoryRoot, sourceCommit, revisio
   for (const mapping of MAPPINGS) {
     for (const sourcePath of repositoryFiles(repositoryRoot, mapping.sourceRoot)) {
       const manual = manualForSource(sourcePath)
-      if (manual === 'rest' || covered.has(sourcePath)) continue
+      if (manual === 'rest' || manual === 'cli' || covered.has(sourcePath)) continue
       const targetPath = targetForSource(sourcePath)
       if (regularFile(repositoryRoot, targetPath)) throw new Error(`Japanese target is not represented in the translation cache: ${targetPath}`)
       const sourceBytes = regularFile(repositoryRoot, sourcePath)

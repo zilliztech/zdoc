@@ -31,6 +31,7 @@ function commitMessage(group: string, referenceKind: string | undefined): string
 export const FETCH_BUSINESS_ORDER = Object.freeze([
   ...sdkGroupIds().map((id) => `source/${id}`),
   'source/rest-zh-CN',
+  'source/cli-zh-CN',
   'source/guides-en', 'source/guides-zh-CN',
 ]) as readonly string[];
 
@@ -70,6 +71,7 @@ export function fetchUnitDefinitions(): readonly FetchUnitDefinition[] {
   const units = [
     ...sdk,
     {unitKey: 'source/rest-zh-CN', producerJob: 'publish_rest_zh-CN', site: 'zh-CN' as SiteId, group: 'rest', translationSourceGroup: null, commitMessage: 'docs(rest): publish REST reference'},
+    {unitKey: 'source/cli-zh-CN', producerJob: 'publish_cli_zh-CN', site: 'zh-CN' as SiteId, group: 'cli', translationSourceGroup: null, commitMessage: 'docs(cli): publish CLI reference'},
     {unitKey: 'source/guides-en', producerJob: 'produce_guides', site: 'en' as SiteId, group: 'guides', translationSourceGroup: 'guides', commitMessage: 'docs(guides): publish fetched content'},
     {unitKey: 'source/guides-zh-CN', producerJob: 'produce_zh_guides', site: 'zh-CN' as SiteId, group: 'guides', translationSourceGroup: null, commitMessage: 'docs(guides): publish fetched content'},
   ];
@@ -167,7 +169,7 @@ export function referenceSidebarsByGroup(): Readonly<Record<string, readonly str
 export const TRANSLATION_UNIT_ORDER = Object.freeze([
   'translation/ja-JP/guides',
   ...sdkGroupIds().flatMap((id) => (
-    id === 'rest' ? [] : [
+    id === 'rest' || id === 'cli' ? [] : [
       `translation/ja-JP/${id}`,
       `translation/zh-CN-reference/${id}`,
     ]

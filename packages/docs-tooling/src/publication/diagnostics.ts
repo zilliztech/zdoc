@@ -25,7 +25,7 @@ const NullableString = z.string().nullable();
 
 const SourceIdentityEntrySchema = z.object({
   key: z.string().min(1),
-  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'local', 'shared']),
+  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'cli', 'local', 'shared']),
   lifecycle: z.enum(['active', 'fallback', 'retired', 'translation']),
   root: NullableString,
   base: NullableString,
@@ -185,6 +185,7 @@ export function publicationOwnedTargets(site: SiteId, publication: PublicationId
     publication.sidebarPath,
     ...localizedRestTargets(site, publication).map(target => target.outputDir),
     ...restDerivationManifestTargets(site, publication).map(target => target.manifestPath),
+    ...cliDerivationManifestTargets(site, publication).map(target => target.manifestPath),
     ...(publication.preservedPaths ?? []),
     ...(publication.retiredPaths ?? []).map(retiredPath => `content/${site}/${retiredPath}`),
   ].sort((left, right) => left.localeCompare(right, 'en')));
@@ -199,6 +200,17 @@ export function restDerivationManifestTargets(site: SiteId, publication: Publica
   })));
 }
 
+// The CLI reference has its own derivation manifest family; the filename is not
+// interchangeable with the REST one even though the locale set is the same.
+export function cliDerivationManifestTargets(site: SiteId, publication: PublicationIdentityInput): readonly Readonly<{locale: 'en' | 'zh-CN' | 'ja-JP'; manifestPath: string}>[] {
+  if (!publication.sidebarPath.endsWith('/cli.sidebar.js')) return Object.freeze([]);
+  const locales = site === 'en' ? ['en', ...localizedRestTargets(site, publication).map(target => target.lang)] : [site];
+  return Object.freeze(locales.map(locale => Object.freeze({
+    locale: locale as 'en' | 'zh-CN' | 'ja-JP',
+    manifestPath: `generated/${locale}/manifests/cli-derivation.json`,
+  })));
+}
+
 // The English REST manual is also generated for each docusaurus-i18n locale in the
 // English site profile (currently ja-JP). Its output lands under
 // `${translationRoot}/${locale}/docusaurus-plugin-content-docs-${contentId}/current/...`
@@ -206,9 +218,9 @@ export function restDerivationManifestTargets(site: SiteId, publication: Publica
 // convention alone.
 export function localizedRestTargets(site: SiteId, publication: PublicationIdentityInput): readonly Readonly<{lang: string; outputDir: string}>[] {
   if (site !== 'en') return Object.freeze([]);
-  // Only the spec-generated REST manual (sidebar basename `restful`) is localized
-  // from the English source; the SDK reference manuals are translated, not generated.
-  if (!publication.sidebarPath.endsWith('/restful.sidebar.js')) return Object.freeze([]);
+  // Only spec-generated manuals (REST `restful`, CLI `cli`) are localized from the
+  // English source; the SDK reference manuals are translated, not generated.
+  if (!/(?:restful|cli)\.sidebar\.js$/u.test(publication.sidebarPath)) return Object.freeze([]);
   const profile = resolveSiteProfile('en');
   const content = profile.content.find(entry => entry.sourcePath === publication.contentRoot);
   if (!content) return Object.freeze([]);

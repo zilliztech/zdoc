@@ -41,18 +41,20 @@ test('requested Guides fetch workflow stays a read-only queued plan dispatch', (
   assert.equal(requestedSources['on'].workflow_call.inputs.media_upload_mode.default, 'skip')
 })
 
-test('workflow policy keeps spec-generated REST out of canonical Translation selection', () => {
+test('workflow policy keeps spec-generated references out of canonical Translation selection', () => {
   // Keep the copy under scripts/ so selection.js's relative require('../lib/load-typescript')
   // (it now derives GROUPS from the registry) still resolves to the real helper.
   const directory = fs.mkdtempSync(path.join(__dirname, '.translation-selection-policy-'))
   const selection = path.join(directory, 'selection.js')
   try {
     const source = fs.readFileSync('scripts/translation/selection.js', 'utf8')
-    fs.writeFileSync(selection, source.replaceAll("group === 'rest'", "group === '__rest__'"))
+    fs.writeFileSync(selection, source.replaceAll("['rest', 'cli']", "['__rest__', '__cli__']"))
     const errors = validateWorkflowPolicies(undefined, {translationSelectionPath: selection})
-    assert.ok(errors.includes('translation selection: canonical REST selection must reject ja-JP/rest'))
-    assert.ok(errors.includes('translation selection: canonical REST selection must reject all/rest'))
-    assert.ok(errors.includes('translation selection: canonical REST selection must reject zh-CN/rest'))
+    for (const group of ['rest', 'cli']) {
+      assert.ok(errors.includes(`translation selection: canonical spec-generated selection must reject ja-JP/${group}`))
+      assert.ok(errors.includes(`translation selection: canonical spec-generated selection must reject all/${group}`))
+      assert.ok(errors.includes(`translation selection: canonical spec-generated selection must reject zh-CN/${group}`))
+    }
   } finally {
     fs.rmSync(directory, {recursive: true, force: true})
   }
