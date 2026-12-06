@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "ada10750028c4d1b1fb0e3bc27b98048d14e5a1f",
+  "sourceCommit": "2225f1b3fd405c061cbbf70e055fa0546765dfcc",
   "records": [
     {
       "manual": "cli",
@@ -6445,7 +6445,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-exact-search-job-v2.mdx",
-      "sourceHash": "2b3e2780ead1f19efc7d1be88482f6b9ec693a56eb586268afe086e91c54f819"
+      "sourceHash": "c563334aca4fb2dbe31267050104f56b6d0ad94a93835b639ccb5dea78ce52a5"
     },
     {
       "manual": "rest",
@@ -6460,7 +6460,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-pyspark-job-v2.mdx",
-      "sourceHash": "877ba008cae660118e44b6dc71b0447cf54ade62a6d6c05fc81652ec8dcffffb"
+      "sourceHash": "bad9d196b6fd269b307c4dcee372bfd719c0224504fe3ac207dbbff3a77d9836"
     },
     {
       "manual": "rest",
@@ -6475,7 +6475,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/get-spark-job-logs-v2.mdx",
-      "sourceHash": "ff7f7ac8ffcddd78c6f0c2d6180d6cfb8c33e7935ebe7438c2c52575791433fe"
+      "sourceHash": "d532c5b648860e7fbe70004cb6472f4ba096c7aa6ce1cbb490d3c87be570751a"
     },
     {
       "manual": "rest",
@@ -6510,7 +6510,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/grant-role-to-member-v2.mdx",
-      "sourceHash": "ff5e5f37ade0ca606dd76e8788ac6b47c661decc9c92917c229c51ce5cafa3a0"
+      "sourceHash": "72aedf42970e3061659a2566a11e9f18cf7cdeefe8bf15f0fb64599c3fb64f79"
     },
     {
       "manual": "rest",
@@ -6540,7 +6540,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-member-roles-v2.mdx",
-      "sourceHash": "5f11b9f672847709d7fffbd88af98a16d130408f73f8976d6e87208259c42dc9"
+      "sourceHash": "88882cd7579b6bd8b321de39ffc95f0d10468406e911f05c0bb05be4bfc50d0c"
     },
     {
       "manual": "rest",
@@ -6555,7 +6555,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/revoke-role-from-member-v2.mdx",
-      "sourceHash": "80975e1fd1fc7e6a642ad4509f02c77cd875d8fa18f417c470e9d1358358c4f6"
+      "sourceHash": "fd519ede94329dd7fd7eea312b7822e2fb6b9f6a86b15fcd572351dd1c4d726d"
     },
     {
       "manual": "rest",
@@ -6570,22 +6570,22 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-api-key-operations-v2/create-api-key-v2.mdx",
-      "sourceHash": "de38dfe0e3f01693f83f013b679d128d980806a4c76a5c0731ea6842fad74204"
+      "sourceHash": "84b0c791a6f57bdda415a4a75ab7f4c9128ee37f19568d358302e48ed5c51c98"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-api-key-operations-v2/delete-api-key-v2.mdx",
-      "sourceHash": "7a41db2058e871fdf7d46b0aeb2034624ebec2c774beb54f4935f8d782e5555e"
+      "sourceHash": "9bd68d3b4f345c85147321adfecdc6069be3328f66ed5b0c2dc784e4f34c38f0"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-api-key-operations-v2/describe-api-key-v2.mdx",
-      "sourceHash": "1426eac68a30751f587a3e1b0ff1594b11018cf56055338c49699bddff2d158b"
+      "sourceHash": "ccb942e7db46fdee942669afa192dbb1957213946c3becb34716156ff595016c"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-api-key-operations-v2/update-api-key-v2.mdx",
-      "sourceHash": "e679a81028b90db43e5d5b8437d86143172d320e3eb7faac1da042ab89018a71"
+      "sourceHash": "dc162990d416f6744832ec5ba63b62fdc74a4a266f4ff745845fe167a14fc879"
     },
     {
       "manual": "rest",
@@ -6665,12 +6665,12 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cluster-operations-v2/get-cluster-labels-v2.mdx",
-      "sourceHash": "e443d0790a5387040b14529a18d1a7d6b5a631cf915c6ac271ba294d8edca65b"
+      "sourceHash": "679432ee7d8225d524b2b4aa80abc44b66036442ec422c348ae0c1c31b7e0ed6"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cluster-operations-v2/list-cluster-version-options-v2.mdx",
-      "sourceHash": "d036039e9a37052972d9828b6383d1d01451c17f8fee97f47ecc5deef4da442d"
+      "sourceHash": "18255890962002e8b450083239606535f89e1f188e83cf542356d5fa031d4d0f"
     },
     {
       "manual": "rest",
@@ -6680,7 +6680,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cluster-operations-v2/modify-cluster-properties-v2.mdx",
-      "sourceHash": "94d2bfdf76eeee818392a7ad00b60e76d4e991143386e65738f9a6c4c3a6c0e8"
+      "sourceHash": "fe4520de56c8c15e5cbb33ec169865d5607ebb95c2300452917f686b32494ab3"
     },
     {
       "manual": "rest",
@@ -6695,7 +6695,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cluster-operations-v2/replace-cluster-labels-v2.mdx",
-      "sourceHash": "66b958e1652ed5f7aedb39f2656ba088db4ea02dc407694589abfedc96e8e5a6"
+      "sourceHash": "710e27cb8f8c629ddac73d3b87c8ebccd558ceba920f9b2084030be16c2d1941"
     },
     {
       "manual": "rest",
@@ -6715,7 +6715,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cluster-operations-v2/update-on-demand-cluster-info-v2.mdx",
-      "sourceHash": "3f2334ef2011ea57579048534fae9961f52eea0ac11cd0ef05030882070e71bc"
+      "sourceHash": "ffca50db74128beef6278809e959328b6b32932b9b107fb23ae1b1ce414a1b77"
     },
     {
       "manual": "rest",
@@ -6825,7 +6825,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/invoices-v2/download-invoice-pdf-v2.mdx",
-      "sourceHash": "246fc0432ba35cbc6c42def65b866c9b9ee6393765f259df9a7098a4a348310d"
+      "sourceHash": "2a718dd987774f54165eec81c47bd7be453b1951597e6dda003bdb1a3ca3eb30"
     },
     {
       "manual": "rest",
@@ -6875,22 +6875,22 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/model-integrations-v2/create-model-integration-v2.mdx",
-      "sourceHash": "0a9cb739b9f2758c0b3cfbe40fd6983f8da43cd7d414a16ddb79838f4983f693"
+      "sourceHash": "7611bdfc8fc5ccc9b7d9890163d51c97a60c322a05508140f2df22bcd8e38770"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/model-integrations-v2/delete-model-integration-v2.mdx",
-      "sourceHash": "8f53cfba7d09acb5196979a5ad718443109eec638678ab7173c1c22326c87b29"
+      "sourceHash": "4302f03e7cbef6d67fbeed48c6ea7c911899c9b5b1085aafa019cb479c521f6a"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/model-integrations-v2/describe-model-integration-v2.mdx",
-      "sourceHash": "bfc3a8eb084ac2ef2086b9677a85f56b30f86bb1ba1a8a1822032eaba78dc473"
+      "sourceHash": "4f47b592e25e04965daa1a869fa064a2e9722b49276da596387ec8cb79c71285"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/model-integrations-v2/list-model-integrations-v2.mdx",
-      "sourceHash": "3ee7b040fd04e79fb7aaa617724f902e2127034dbe084b526143d28e78280334"
+      "sourceHash": "5b2700c0323cc0fa52ab89aac50a43e075c8c1a6cd5b29ab6366c8b9c57ad2a2"
     },
     {
       "manual": "rest",
@@ -6900,12 +6900,12 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/model-integrations-v2/update-model-integration-v2.mdx",
-      "sourceHash": "9d39def271c32d6956581b2b22eefb684bcb1a6d5a88d86464546ef06b7ae0d6"
+      "sourceHash": "4c8a2c95a0df54a69e590a11c11be75d3e790124ca8a0b6867b99d3b763d7673"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/model-integrations-v2/validate-model-integration-v2.mdx",
-      "sourceHash": "b4d5cac59f402631b6c760dae23a9f6bd10c9a984d960dc990213fdac1c291fa"
+      "sourceHash": "240557d77fba63305fefb100536fa8ad320d4c50cc00dc49903673b264a8ad0b"
     },
     {
       "manual": "rest",
@@ -6955,12 +6955,12 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/project-operations-v2/describe-project-v2.mdx",
-      "sourceHash": "63b954b558e727322f30b657d72203acdb15ea39049fd97f226e3b035f73e8b4"
+      "sourceHash": "480483a4b75992e25c57d632c6491c872c563f7178a6612bf9f921d17d83120d"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/project-operations-v2/list-projects-v2.mdx",
-      "sourceHash": "e32bff92859e1af303a93ba48a943635b95b9bc6a09840df882b635f574fb7ff"
+      "sourceHash": "dbb3b66d6c6588a0d85e157f6a0001fdb875ca4f08c2aabc4912c4d0c4e71894"
     },
     {
       "manual": "rest",
@@ -6985,57 +6985,57 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/assign-service-account-to-project-v2.mdx",
-      "sourceHash": "9c54d7709e558fae395bc94591555e84666dd6ca610869a03a694ef247f78cfb"
+      "sourceHash": "1f3d000f5db72e4739ac10c6aa47bbbd5147a43f1aa50ff0856604b1114244d0"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/create-project-service-account-v2.mdx",
-      "sourceHash": "7d5cf00ebd61fee1508214dab79b43243865a3a51883228c3a3312b8106f495f"
+      "sourceHash": "8a34e324a8b9cf2484b3b5bea5b762a81e2cb38c2f13fee112f10e9f33d8149c"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/create-service-account-api-key-v2.mdx",
-      "sourceHash": "b1fe75114c5d16efc317d825f0a7844d90023d9df0d95710b77110d129cba52c"
+      "sourceHash": "44d7bfb4deb26ebffb8a223e40bb06c497fdf26f51400dcd4f1a74880b43c894"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/create-service-account-v2.mdx",
-      "sourceHash": "fce9037dd94d65cda65188712ef4c3527dde675ccd7702c38397b912b9ed7b0b"
+      "sourceHash": "39f2880118e214e6a76ec853a40f4b0498fa0278545fe8b841a59991fa5711a8"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/delete-service-account-api-key-v2.mdx",
-      "sourceHash": "7f43cc920ad91891a95b5aabba11e6d4321761613e3b6d9e460f485b01d6321b"
+      "sourceHash": "28e31d3b4cb28bcc594b7998dafe187b5bb7e35f1cba691e5b9f7281608c4464"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/delete-service-account-v2.mdx",
-      "sourceHash": "b9b452a091de80e7b70b2061bb0c827ea0bbd0e6172c2c589c5c87ba6b0d4b7a"
+      "sourceHash": "f3de4b1e6c19e7acf6c31460aacf5a0b45ba54d1a24463662c405d5be73e2177"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/get-service-account-api-key-v2.mdx",
-      "sourceHash": "9dabc5ab90a4ee2925eba62597960f956534fe6f69ad585c9e189c39262b8ad3"
+      "sourceHash": "6e205d04d047d76f0953e0127800b6d637eb12589f637afc34377f6ddfe116be"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/get-service-account-v2.mdx",
-      "sourceHash": "b96ba66ba36682d3ca1940e775c8f891e25a2c61d2668cfd2ff79fdcfa951d44"
+      "sourceHash": "25e71e7921ce1daf248bf3de1c1ab332d4b57c9de030a638377000c2ff185a72"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/list-service-account-api-keys-v2.mdx",
-      "sourceHash": "a34b0087cca2ecf95862cfdc58bf63c2b722ad5a97f29406bb2d199b8a6c06e9"
+      "sourceHash": "f931e44edeae21e8e4c881c6a8a9d8ba4fafe314593b78f6f18d41644d1f8a98"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/list-service-accounts-v2.mdx",
-      "sourceHash": "22bc809fbcf5b8961ac5abf313850ab92bd2576f4ad0a5fc8fc7b9675314d83d"
+      "sourceHash": "ee2473a5d4554e480f1b1a6a27f2a81d1cb48d0b6af1c2ad0d6cd14d6721bf1c"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/replace-service-account-access-v2.mdx",
-      "sourceHash": "508e7775c42492ffab8e0274e33ef1cb15942443a355dc8df79ee7c7c7adf030"
+      "sourceHash": "4944408b9d67a1d38826dc92feb266af42549358dcf916288dcb07e2d5861735"
     },
     {
       "manual": "rest",
@@ -7045,22 +7045,22 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/unassign-service-account-from-project-v2.mdx",
-      "sourceHash": "e453fb9f27c8ceef1b16fb46a6cde72250dd7c4d884cdeeee182ccc20aed709a"
+      "sourceHash": "945d9e26feb23f8402d90a6b74b486aa4ec10eebe3aea5a339ec2568a92c3b71"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-api-key-v2.mdx",
-      "sourceHash": "37b4075ba38843c632f585dba815595e35e35bcd813a6af2fe1f89a16c22504f"
+      "sourceHash": "b594b1e88d51314de687da1257aaf4f84800bc90c7caec7e8fb7a8ec73174d93"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-project-roles-v2.mdx",
-      "sourceHash": "cb08f2d936cc5d7c1cde67baf98e7edf7403a14fb19eb26fb0ee74d3aadf015a"
+      "sourceHash": "e4763f893e832c826609e4a0f980295a16dad7ab2553e15d7abf98414635050b"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/service-accounts-v2/update-service-account-v2.mdx",
-      "sourceHash": "60258289b142a6b719b5e0ecc738d208f0a6add1bdd818f9dd20663c7dc19c2d"
+      "sourceHash": "93593aeb9fd7f132dceca83640fe45e1ad3703357e93f6213af068f00a7199bf"
     },
     {
       "manual": "rest",
@@ -7110,7 +7110,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/volume-operations-v2/apply-for-volume-upload-credentials-v2.mdx",
-      "sourceHash": "2e5531844e37c181b05fb781013ed8098f966c07cebe43bbea2e8aa8fa440ea8"
+      "sourceHash": "9f006ff5bb9b2848669022f795a945fa49e98b77f4e5526aff57beb2e24b7e80"
     },
     {
       "manual": "rest",
@@ -7120,7 +7120,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/volume-operations-v2/delete-volume-files-v2.mdx",
-      "sourceHash": "d3558caafd46c617c2f8b9685007c822f1f435919493e9a0fdaaf31166e474eb"
+      "sourceHash": "6b1f5574b0944195a54d549a0f685dea497aefa24c346a8cdc6856045fe03f20"
     },
     {
       "manual": "rest",
@@ -7135,7 +7135,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/volume-operations-v2/list-volume-files-v2.mdx",
-      "sourceHash": "c7edd2ba7fd7b6a79560341c808a9e4481f8107c665f7e9ddbbcd54306e574be"
+      "sourceHash": "f2f08ec42bbd0f936d8aa644626467e2c7052b5e32b892c42d77b6cfaf71335a"
     },
     {
       "manual": "rest",
@@ -7145,7 +7145,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/volume-operations-v2/presign-a-volume-file-for-download-v2.mdx",
-      "sourceHash": "577d98ec6c873769d0e3e7cea54a4eb59c4f0a0a398db443bd88abc9aeaf2b03"
+      "sourceHash": "c2c5df0ebb845db2d2cce9b701c8f247b86b4285e142ad76365c1a568fbba081"
     },
     {
       "manual": "rest",
