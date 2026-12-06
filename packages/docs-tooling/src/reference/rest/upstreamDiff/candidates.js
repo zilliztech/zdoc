@@ -33,6 +33,12 @@ function isStanceable(entry) {
     if (!STANCEABLE_CATEGORIES.has(entry.category)) return false
     if (PROSE_KINDS.has(entry.change?.kind)) return false
     if (AUTO_KINDS.has(entry.change?.kind)) return false
+    // Settled local-truth (fresh spec-divergence) and bootstrap `external`
+    // operations never reach the stance stage: the former is already resolved
+    // on the wire-truth side, the latter needs one operation-level
+    // reconciliation, not a field-by-field verdict.
+    if ((entry.specDivergences?.length ?? 0) > 0) return false
+    if (entry.ledgerClassification === 'external') return false
     return true
 }
 

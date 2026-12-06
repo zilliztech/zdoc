@@ -182,7 +182,7 @@ function candidateAdjudicationAnnotation(applicable) {
     if (!applicable) return ''
     const parts = []
     if (applicable.fresh.length > 0) {
-        parts.push(`|| prior adjudication(s) ${applicable.fresh.map(entry => canonicalKey(entry)).join(' + ')} — facts: ${applicable.fresh.flatMap(entry => entry.facts).join(' ')} (evidence: PR #${applicable.fresh[0].evidence.pr}, decided ${applicable.fresh[0].decidedAt}); align and cite one key via "adjudication"`)
+        parts.push(`|| prior adjudication(s) ${applicable.fresh.map(entry => canonicalKey(entry)).join(' + ')} — facts: ${applicable.fresh.flatMap(entry => entry.facts).join(' ')} (evidence: ${evidenceLabel(applicable.fresh[0])}, decided ${applicable.fresh[0].decidedAt}); align and cite one key via "adjudication"`)
     }
     if (applicable.stale.length > 0) {
         parts.push(`|| prior adjudication(s) ${applicable.stale.map(entry => canonicalKey(entry)).join(' + ')} STALE this round — the recorded literals no longer hold in the upstream payload; re-adjudicate and never cite the stale key`)
@@ -193,8 +193,18 @@ function candidateAdjudicationAnnotation(applicable) {
 // Per-key metadata the PR body renders next to each applied, deviated, or
 // stale key (2026-11-25 review condition 4: the human reviewer sees decidedAt
 // and the evidence PR, not just the canonical-key string).
+// Evidence label for a fact that may carry either a reviewed PR or an upstream
+// issue (the 2026-12-06 spec-divergence evidence shape).
+function evidenceLabel(entry) {
+    const evidence = entry?.evidence ?? {}
+    if (Number.isInteger(evidence.pr)) return `PR #${evidence.pr}`
+    if (typeof evidence.upstreamIssue === 'string' && evidence.upstreamIssue) return evidence.upstreamIssue
+    return 'adjudications.json'
+}
+
 function adjudicationKeyDetails(entry) {
-    return {decidedAt: entry.decidedAt, pr: entry.evidence.pr,
+    return {decidedAt: entry.decidedAt, pr: entry.evidence.pr ?? null,
+        ...(entry.evidence.upstreamIssue ? {upstreamIssue: entry.evidence.upstreamIssue} : {}),
         ...(entry.evidence.commentUrl ? {commentUrl: entry.evidence.commentUrl} : {})}
 }
 
