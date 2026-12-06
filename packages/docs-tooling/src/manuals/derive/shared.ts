@@ -17,7 +17,7 @@ export function activeGeneratorSources(manual: DeepReadonly<ManualDefinition>): 
     const source = manual.sources[key];
     if (!source) continue;
     if (source.lifecycle === 'retired') continue;
-    if (source.sourceType === 'local' || source.sourceType === 'rest') continue;
+    if (source.sourceType === 'local' || source.sourceType === 'rest' || source.sourceType === 'cli') continue;
     result.push({...source, key, manualId: manual.id});
   }
   return result;

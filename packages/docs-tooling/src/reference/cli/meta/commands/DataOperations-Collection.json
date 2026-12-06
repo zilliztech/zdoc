@@ -1,0 +1,1312 @@
+{
+  "schemaVersion": "1.0",
+  "category": "DataOperations",
+  "group": "Collection",
+  "commands": [
+    {
+      "command": "zilliz collection compact",
+      "h1": "compact",
+      "dir": "DataOperations/DataOperations-Collection",
+      "baseName": "Collection-compact",
+      "slug": "/cli/cli/Collection-compact",
+      "sidebarLabel": "compact",
+      "title": "compact | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation compacts collection segments to optimize storage.",
+      "synopsis": "zilliz collection compact\n--name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz collection compact --name my_collection",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会对 Collection 的 Segment 执行 Compaction 以优化存储。",
+          "description": "Zilliz Cloud 会定期自动对 Collection 的 Segment 执行 Compaction。在大多数情况下，您无需手动运行此命令，除非您需要优化 Collection 中的存储。\n\n聚类 Compaction 旨在提升大型 Collection 中的搜索性能并降低成本。本指南将帮助您了解聚类 Compaction，以及此功能如何提升搜索性能。与普通 Compaction 不同，聚类 Compaction 会根据标量字段中的值，重新分布 Collection 各个 Segment 内的 Entity。\n\n运行此命令时如果不带任何选项，将触发一组交互式提示来帮助您完成设置。",
+          "options": {
+            "--name": "    指定 Collection 名称。您可以运行 `zilliz collection list` 获取所有现有 Collection 的列表。",
+            "--database": "    指定 Database 名称。\n\n    如果集群是使用 `zilliz context set` 配置的，则在未配置此选项时，会自动应用其所属的 Database。",
+            "--output": "    指定输出格式。可选值：`json`、`table`、`text`、`yaml`、`csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation compacts コレクション segments to optimize storage.",
+          "description": "Zilliz Cloud automatically compacts コレクション segments at intervals. In most cases, you do not need to run this command manually unless you need to optimize storage in the コレクション.\n\nClustering Compaction is designed to improve search performance and reduce costs in large コレクション. This guide will help you understand clustering Compaction and how this feature can improve search performance. Unlike normal Compaction, clustering Compaction redistributes entities within a コレクション's segments based on values in a スカラー field.\n\nオプションを指定せずにこのコマンドを実行すると、設定を支援する対話型プロンプトが開始されます。",
+          "options": {
+            "--name": "    Indicates the コレクション name. You can run `zilliz collection list` to obtain the list of all existing コレクション.",
+            "--database": "    Indicates the データベース name.\n\n    If a クラスター is configured using `zilliz context set`, the データベース it belongs automatically applies if this option is left unconfigured.",
+            "--output": "    出力形式を示します。選択肢: `json`、`table`、`text`、`yaml`、`csv`。",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "description": "Zilliz Cloud automatically compacts collection segments at intervals. In most cases, you do not need to run this command manually unless you need to optimize storage in the collection.\n\nClustering compaction is designed to improve search performance and reduce costs in large collections. This guide will help you understand clustering compaction and how this feature can improve search performance. Unlike normal compaction, clustering compaction redistributes entities within a collection's segments based on values in a scalar field.\n\nRunning this command without any options triggers a set of interactive prompts to help you set it up.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name. You can run `zilliz collection list` to obtain the list of all existing collections."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Choices: `json`, `table`, `text`, `yaml`, `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz collection create",
+      "h1": "create",
+      "dir": "DataOperations/DataOperations-Collection",
+      "baseName": "Collection-create",
+      "slug": "/cli/cli/Collection-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": "v1.4.x",
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a collection in the current Zilliz Cloud cluster context.",
+      "synopsis": "zilliz collection create\n[--name <value>]\n[--dimension <value>]\n[--metric-type <value>]\n[--id-type <value>]\n[--auto-id]\n[--primary-field <value>]\n[--vector-field <value>]\n[--api-key <value>]\n[--database <value>]\n[--body <value>]",
+      "examples": "# Quick create with defaults\nzilliz collection create --name my_collection --dimension 768\n\n# Create with a body file\nzilliz collection create --body file://schema.json",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会在当前 Zilliz Cloud 集群上下文中创建一个 Collection。",
+          "description": "在当前 Zilliz Cloud 集群上下文中创建一个 Collection。对于常见 Schema，您可以使用 CLI 选项；对于高级 Collection 定义和外部 Collection，您可以传入 JSON 请求体。",
+          "options": {
+            "--name": "    **[必填]**\n\n    指定 Collection 名称。",
+            "--dimension": "    指定向量维度。除非提供了 `--body`，否则此项为必填。",
+            "--metric-type": "    指定距离度量。默认值：`COSINE`。可选值：`COSINE`、`L2`、`IP`。",
+            "--id-type": "    指定主键类型。可选值：`Int64`、`VarChar`。",
+            "--auto-id": "    指定是否由 Zilliz Cloud 自动生成主键值。",
+            "--primary-field": "    指定主键字段名称。",
+            "--vector-field": "    指定向量字段名称。",
+            "--api-key": "    为此命令指定 API 密钥。此值会覆盖环境变量或已配置的 API 密钥。",
+            "--database": "    指定 Database 名称。",
+            "--body": "    传入原始 JSON 请求体。使用 JSON 对象字符串或 `file://path`，例如 `file://schema.json`。请求体会与其他标志合并。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、現在の Zilliz Cloud クラスターコンテキストでコレクションを作成します。",
+          "description": "現在の Zilliz Cloud クラスターコンテキストでコレクションを作成します。一般的なスキーマには CLI オプションを使用し、高度なコレクション定義や外部コレクションには JSON body を渡します。",
+          "options": {
+            "--name": "    コレクション名を指定します。",
+            "--dimension": "    ベクトル次元を指定します。`--body` が指定されていない場合は必須です。",
+            "--metric-type": "    距離メトリックを指定します。デフォルト: `COSINE`。選択肢: `COSINE`, `L2`, `IP`。",
+            "--id-type": "    主キーの型を指定します。選択肢: `Int64`, `VarChar`。",
+            "--auto-id": "    Zilliz Cloud が主キー値を自動的に生成するかどうかを指定します。",
+            "--primary-field": "    主キーフィールド名を指定します。",
+            "--vector-field": "    ベクトルフィールド名を指定します。",
+            "--api-key": "    このコマンド用の API キーを指定します。この値は、環境変数または設定済みの API キーを上書きします。",
+            "--database": "    データベース名を指定します。",
+            "--body": "    生の JSON リクエスト body を渡します。JSON オブジェクト文字列または `file://path` を使用します。たとえば `file://schema.json` です。body は他のフラグとマージされます。"
+          }
+        }
+      },
+      "description": "Creates a collection in the current Zilliz Cloud cluster context. Use CLI options for common schemas, or pass a JSON body for advanced collection definitions and external collections.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--dimension",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": "--body",
+          "description": "    Specifies the vector dimension. Required unless `--body` is provided."
+        },
+        {
+          "kind": "option",
+          "flag": "--metric-type",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the distance metric. Default: `COSINE`. Choices: `COSINE`, `L2`, `IP`."
+        },
+        {
+          "kind": "option",
+          "flag": "--id-type",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the primary key type. Choices: `Int64`, `VarChar`."
+        },
+        {
+          "kind": "option",
+          "flag": "--auto-id",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies whether Zilliz Cloud automatically generates primary key values."
+        },
+        {
+          "kind": "option",
+          "flag": "--primary-field",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the primary key field name."
+        },
+        {
+          "kind": "option",
+          "flag": "--vector-field",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the vector field name."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies an API key for this command. This value overrides the environment or configured API key."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Passes a raw JSON request body. Use a JSON object string or `file://path`, for example `file://schema.json`. The body is merged with other flags."
+        }
+      ]
+    },
+    {
+      "command": "zilliz collection describe",
+      "h1": "describe",
+      "dir": "DataOperations/DataOperations-Collection",
+      "baseName": "Collection-describe",
+      "slug": "/cli/cli/Collection-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets details of a collection.",
+      "synopsis": "zilliz collection describe\n--name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz collection describe --name my_collection",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作获取 Collection 的详细信息。",
+          "options": {
+            "--name": "    指定 Collection 名称。",
+            "--database": "    指定 Database 名称。\n\n    如果集群使用 `zilliz context set` 进行配置，而此选项未配置，则会自动使用其所属的 Database。",
+            "--output": "    指定输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    指定用于过滤输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はコレクションの詳細を取得します。",
+          "options": {
+            "--name": "    コレクション名を示します。",
+            "--database": "    データベース名を示します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを設定しなくても、それが属するデータベースが自動的に適用されます。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz collection drop",
+      "h1": "drop",
+      "dir": "DataOperations/DataOperations-Collection",
+      "baseName": "Collection-drop",
+      "slug": "/cli/cli/Collection-drop",
+      "sidebarLabel": "drop",
+      "title": "drop | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation drops a collection. This action is irreversible.",
+      "synopsis": "zilliz collection drop\n--name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]\n[--yes]",
+      "examples": "zilliz collection drop --name my_collection",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除一个 Collection。此操作不可逆。",
+          "options": {
+            "--name": "    表示要删除的 Collection 名称。",
+            "--database": "    表示 Database 名称。\n\n    如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用其所属的 Database。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。",
+            "--yes": "    表示是否跳过确认提示。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation drops a コレクション. This action is irreversible.",
+          "options": {
+            "--name": "    Indicates the コレクション name to drop.",
+            "--database": "    Indicates the データベース name.\n\n    If a クラスター is configured using `zilliz context set`, the データベース it belongs automatically applies if this option is left unconfigured.",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--yes": "    確認プロンプトをスキップするかどうかを示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name to drop."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to skip the confirmation prompt."
+        }
+      ]
+    },
+    {
+      "command": "zilliz collection flush",
+      "h1": "flush",
+      "dir": "DataOperations/DataOperations-Collection",
+      "baseName": "Collection-flush",
+      "slug": "/cli/cli/Collection-flush",
+      "sidebarLabel": "flush",
+      "title": "flush | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation flushes collection data to disk.",
+      "synopsis": "zilliz collection flush\n--name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz collection flush --name my_collection",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会将 Collection 数据刷新到磁盘。",
+          "description": "运行此命令会封存当前正在增长的 Segment，并将其保存到磁盘。手动运行此命令可能会产生大量较小的 Segment，从而影响搜索性能。 \n\n建议您依赖 Zilliz Cloud 将数据刷新到磁盘，而不是手动运行此命令。",
+          "options": {
+            "--name": "    指定 Collection 名称。",
+            "--database": "    指定 Database 名称。\n\n    如果集群是使用 `zilliz context set` 配置的，则在未配置此选项时，会自动应用其所属的 Database。",
+            "--output": "    指定输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はコレクションデータをディスクにフラッシュします。",
+          "description": "このコマンドを実行すると、現在成長中のセグメントがシールされ、ディスクに保存されます。このコマンドを手動で実行すると、多数の小さなセグメントが生成される可能性があり、検索パフォーマンスに影響する場合があります。 \n\nこのコマンドを手動で実行するのではなく、Zilliz Cloud によるデータのディスクへのフラッシュに任せることを推奨します。",
+          "options": {
+            "--name": "    コレクション名を指定します。",
+            "--database": "    データベース名を指定します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを設定しなくても、それが属するデータベースが自動的に適用されます。",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "description": "Running this command seals the current growing segments and saves them to disk. Manually running this command can produce a large number of small segments, which may affect search performance. \n\nYou are advised to rely on Zilliz Cloud to flush data to disk rather than run this command manually.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz collection get-load-state",
+      "h1": "get-load-state",
+      "dir": "DataOperations/DataOperations-Collection",
+      "baseName": "Collection-getloadstate",
+      "slug": "/cli/cli/Collection-getloadstate",
+      "sidebarLabel": "get-load-state",
+      "title": "get-load-state | Cloud",
+      "order": 6,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets collection load state.",
+      "synopsis": "zilliz collection get-load-state\n--name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz collection get-load-state --name my_collection",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于获取 Collection 的加载状态。",
+          "options": {
+            "--name": "    指定 Collection 名称。",
+            "--database": "    指定 Database 名称。\n\n    如果使用 `zilliz context set` 配置了集群，则在未配置此选项时，会自动应用其所属的 Database。",
+            "--output": "    指定输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    指定用于过滤输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation gets コレクション load state.",
+          "options": {
+            "--name": "    Indicates the コレクション name.",
+            "--database": "    Indicates the データベース name.\n\n    If a クラスター is configured using `zilliz context set`, the データベース it belongs automatically applies if this option is left unconfigured.",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz collection get-stats",
+      "h1": "get-stats",
+      "dir": "DataOperations/DataOperations-Collection",
+      "baseName": "Collection-getstats",
+      "slug": "/cli/cli/Collection-getstats",
+      "sidebarLabel": "get-stats",
+      "title": "get-stats | Cloud",
+      "order": 7,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets collection statistics (row count, etc.).",
+      "synopsis": "zilliz collection get-stats\n--name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]\n[--partition-names <value>]",
+      "examples": "zilliz collection get-stats --name my_collection",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作获取 Collection 统计信息（行数等）。",
+          "options": {
+            "--name": "    指定 Collection 名称。",
+            "--database": "    指定 Database 名称。\n\n    如果使用 `zilliz context set` 配置了集群，则在未配置此选项时，会自动应用其所属的 Database。",
+            "--output": "    指定输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation gets コレクション statistics (row count, etc.).",
+          "options": {
+            "--name": "    Indicates the コレクション name.",
+            "--database": "    Indicates the データベース name.\n\n    If a クラスター is configured using `zilliz context set`, the データベース it belongs automatically applies if this option is left unconfigured.",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz collection has",
+      "h1": "has",
+      "dir": "DataOperations/DataOperations-Collection",
+      "baseName": "Collection-has",
+      "slug": "/cli/cli/Collection-has",
+      "sidebarLabel": "has",
+      "title": "has | Cloud",
+      "order": 8,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation checks if a collection exists.",
+      "synopsis": "zilliz collection has\n--name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz collection has --name my_collection",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于检查 Collection 是否存在。",
+          "options": {
+            "--name": "    表示 Collection 名称。",
+            "--database": "    表示 Database 名称。\n\n    如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用其所属的 Database。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はコレクションが存在するかどうかを確認します。",
+          "options": {
+            "--name": "    コレクション名を示します。",
+            "--database": "    データベース名を示します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを設定しなくても、そのクラスターが属するデータベースが自動的に適用されます。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz collection list",
+      "h1": "list",
+      "dir": "DataOperations/DataOperations-Collection",
+      "baseName": "Collection-list",
+      "slug": "/cli/cli/Collection-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 9,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists all collections.",
+      "synopsis": "zilliz collection list\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz collection list",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出所有 Collection。",
+          "options": {
+            "--database": "    指示 Database 名称。\n\n    如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用其所属的 Database。",
+            "--output": "    指示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はすべてのコレクションを一覧表示します。",
+          "options": {
+            "--database": "    データベース名を示します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを設定しなくても、それが属するデータベースが自動的に適用されます。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz collection load",
+      "h1": "load",
+      "dir": "DataOperations/DataOperations-Collection",
+      "baseName": "Collection-load",
+      "slug": "/cli/cli/Collection-load",
+      "sidebarLabel": "load",
+      "title": "load | Cloud",
+      "order": 10,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation loads a collection into memory for search.",
+      "synopsis": "zilliz collection load\n--name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz collection load --name my_collection",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会将 Collection 加载到内存中以供搜索。",
+          "options": {
+            "--name": "    表示 Collection 名称。",
+            "--database": "    表示 Database 名称。\n\n    如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用其所属的 Database。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、検索のためにコレクションをメモリにロードします。",
+          "options": {
+            "--name": "    コレクション名を示します。",
+            "--database": "    データベース名を示します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションが未設定であれば、それが属するデータベースが自動的に適用されます。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz collection metrics",
+      "h1": "metrics",
+      "dir": "DataOperations/DataOperations-Collection",
+      "baseName": "Collection-metrics",
+      "slug": "/cli/cli/Collection-metrics",
+      "sidebarLabel": "metrics",
+      "title": "metrics | Cloud",
+      "order": 11,
+      "lifecycle": {
+        "addedSince": "v1.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation fetches per-collection metrics (QPS, latency, VPS, failure rate, entity counts) for the given metric names over the requested time window. By default the result is rendered as an inline Braille chart; pass `-o table` for a pivot table or `-o json` / `-o yaml` / `-o csv` / `--query` for raw data.",
+      "synopsis": "zilliz collection metrics\n[--cluster-id <string>]\n--collection-name <string>\n--metric <string>...\n[--period <string>]\n[--start <iso8601>]\n[--end <iso8601>]\n[--granularity <string>]",
+      "examples": "# Inline chart of insert + search QPS over the last hour\nzilliz collection metrics -c my_collection -m INSERT_QPS -m SEARCH_QPS\n\n# Pivot table of latency for the last 24 hours, 5-minute granularity\nzilliz collection metrics -c my_collection -m SEARCH_LATENCY_P99 -m QUERY_LATENCY_P99 --period 24h -g 5m -o table\n\n# Raw JSON for downstream tooling\nzilliz collection metrics -c my_collection -m ENTITIES -o json",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会在请求的时间窗口内，按给定的指标名称获取每个 Collection 的指标（QPS、延迟、VPS、失败率、Entity 数量）。默认情况下，结果会渲染为内联盲文图表；传入 `-o table` 可显示为数据透视表，或传入 `-o json` / `-o yaml` / `-o csv` / `--query` 可获取原始数据。",
+          "options": {
+            "--cluster-id": "    指定集群 ID。省略时，将使用当前活动上下文中的集群。",
+            "--collection-name": "    指定要获取指标的 Collection 名称。",
+            "--metric": "    指定指标名称。可重复使用。有效的 Collection 范围指标包括：`SEARCH_QPS`、`QUERY_QPS`、`INSERT_QPS`、`UPSERT_QPS`、`DELETE_QPS`、`BULK_INSERT_QPS`、`HYBRID_SEARCH_QPS`、`SEARCH_LATENCY_AVG`、`SEARCH_LATENCY_P99`、`QUERY_LATENCY_AVG`、`QUERY_LATENCY_P99`、`INSERT_LATENCY_AVG`、`INSERT_LATENCY_P99`、`UPSERT_LATENCY_AVG`、`UPSERT_LATENCY_P99`、`DELETE_LATENCY_AVG`、`DELETE_LATENCY_P99`、`HYBRID_SEARCH_LATENCY_AVG`、`HYBRID_SEARCH_LATENCY_P99`、`SEARCH_VPS`、`INSERT_VPS`、`UPSERT_VPS`、`DELETE_VPS`、`BULK_INSERT_VPS`、`SEARCH_FAIL_RATE`、`QUERY_FAIL_RATE`、`INSERT_FAIL_RATE`、`UPSERT_FAIL_RATE`、`DELETE_FAIL_RATE`、`HYBRID_SEARCH_FAIL_RATE`、`BULK_INSERT_FAIL_RATE`、`ENTITIES`、`ENTITIES_LOADED`、`ENTITIES_INDEXED`。",
+            "--period": "    指定回溯时间窗口。可接受的值包括：`10m`、`1h`、`6h`、`24h`、`3d`、`7d`。默认值：`1h`。与 `--start` / `--end` 互斥。",
+            "--start": "    指定 ISO 8601 格式的开始时间戳（例如 `2026-04-01T00:00:00Z`）。如需显式时间范围，请结合 `--end` 使用，而不要使用 `--period`。",
+            "--end": "    指定 ISO 8601 格式的结束时间戳。与 `--start` 配合使用。",
+            "--granularity": "    指定数据点间隔。可接受的值包括：`1m`、`5m`、`1h`、`1d`。默认会根据 `--period` 选择一个合适的值。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、指定されたメトリック名について、要求された時間範囲にわたるコレクションごとのメトリクス（QPS、レイテンシ、VPS、失敗率、エンティティ数）を取得します。デフォルトでは、結果はインラインの点字チャートとして表示されます。ピボットテーブルを表示するには `-o table` を、未加工データを表示するには `-o json` / `-o yaml` / `-o csv` / `--query` を指定してください。",
+          "options": {
+            "--cluster-id": "    クラスター ID を示します。省略した場合は、アクティブなコンテキストのクラスターが使用されます。",
+            "--collection-name": "    メトリクスを取得するコレクション名を指定します。",
+            "--metric": "    メトリック名を指定します。繰り返し指定可能です。有効なコレクションスコープのメトリクスは次のとおりです: `SEARCH_QPS`, `QUERY_QPS`, `INSERT_QPS`, `UPSERT_QPS`, `DELETE_QPS`, `BULK_INSERT_QPS`, `HYBRID_SEARCH_QPS`, `SEARCH_LATENCY_AVG`, `SEARCH_LATENCY_P99`, `QUERY_LATENCY_AVG`, `QUERY_LATENCY_P99`, `INSERT_LATENCY_AVG`, `INSERT_LATENCY_P99`, `UPSERT_LATENCY_AVG`, `UPSERT_LATENCY_P99`, `DELETE_LATENCY_AVG`, `DELETE_LATENCY_P99`, `HYBRID_SEARCH_LATENCY_AVG`, `HYBRID_SEARCH_LATENCY_P99`, `SEARCH_VPS`, `INSERT_VPS`, `UPSERT_VPS`, `DELETE_VPS`, `BULK_INSERT_VPS`, `SEARCH_FAIL_RATE`, `QUERY_FAIL_RATE`, `INSERT_FAIL_RATE`, `UPSERT_FAIL_RATE`, `DELETE_FAIL_RATE`, `HYBRID_SEARCH_FAIL_RATE`, `BULK_INSERT_FAIL_RATE`, `ENTITIES`, `ENTITIES_LOADED`, `ENTITIES_INDEXED`.",
+            "--period": "    遡って参照する時間範囲を示します。使用可能な値: `10m`, `1h`, `6h`, `24h`, `3d`, `7d`。デフォルト: `1h`。`--start` / `--end` とは相互排他的です。",
+            "--start": "    ISO 8601 形式の開始タイムスタンプを示します（例: `2026-04-01T00:00:00Z`）。明示的な範囲を指定する場合は、`--period` の代わりに `--end` と一緒に使用します。",
+            "--end": "    ISO 8601 形式の終了タイムスタンプを示します。`--start` と組み合わせて使用します。",
+            "--granularity": "    データポイントの間隔を示します。使用可能な値: `1m`, `5m`, `1h`, `1d`。デフォルトでは、`--period` に基づいて適切な値が設定されます。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the cluster ID. When omitted, the active context cluster is used."
+        },
+        {
+          "kind": "option",
+          "flag": "--collection-name",
+          "aliases": [
+            "-c"
+          ],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the collection name to fetch metrics for."
+        },
+        {
+          "kind": "option",
+          "flag": "--metric",
+          "aliases": [
+            "-m"
+          ],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies a metric name. Repeatable. Valid collection-scope metrics include: `SEARCH_QPS`, `QUERY_QPS`, `INSERT_QPS`, `UPSERT_QPS`, `DELETE_QPS`, `BULK_INSERT_QPS`, `HYBRID_SEARCH_QPS`, `SEARCH_LATENCY_AVG`, `SEARCH_LATENCY_P99`, `QUERY_LATENCY_AVG`, `QUERY_LATENCY_P99`, `INSERT_LATENCY_AVG`, `INSERT_LATENCY_P99`, `UPSERT_LATENCY_AVG`, `UPSERT_LATENCY_P99`, `DELETE_LATENCY_AVG`, `DELETE_LATENCY_P99`, `HYBRID_SEARCH_LATENCY_AVG`, `HYBRID_SEARCH_LATENCY_P99`, `SEARCH_VPS`, `INSERT_VPS`, `UPSERT_VPS`, `DELETE_VPS`, `BULK_INSERT_VPS`, `SEARCH_FAIL_RATE`, `QUERY_FAIL_RATE`, `INSERT_FAIL_RATE`, `UPSERT_FAIL_RATE`, `DELETE_FAIL_RATE`, `HYBRID_SEARCH_FAIL_RATE`, `BULK_INSERT_FAIL_RATE`, `ENTITIES`, `ENTITIES_LOADED`, `ENTITIES_INDEXED`."
+        },
+        {
+          "kind": "option",
+          "flag": "--period",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the look-back window. Accepted values: `10m`, `1h`, `6h`, `24h`, `3d`, `7d`. Default: `1h`. Mutually exclusive with `--start` / `--end`."
+        },
+        {
+          "kind": "option",
+          "flag": "--start",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the start timestamp in ISO 8601 format (for example, `2026-04-01T00:00:00Z`). Use with `--end` instead of `--period` for explicit ranges."
+        },
+        {
+          "kind": "option",
+          "flag": "--end",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the end timestamp in ISO 8601 format. Pairs with `--start`."
+        },
+        {
+          "kind": "option",
+          "flag": "--granularity",
+          "aliases": [
+            "-g"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the data-point interval. Accepted values: `1m`, `5m`, `1h`, `1d`. Defaults to a sensible value based on `--period`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz collection release",
+      "h1": "release",
+      "dir": "DataOperations/DataOperations-Collection",
+      "baseName": "Collection-release",
+      "slug": "/cli/cli/Collection-release",
+      "sidebarLabel": "release",
+      "title": "release | Cloud",
+      "order": 12,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation releases a collection from memory.",
+      "synopsis": "zilliz collection release\n--name <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz collection release --name my_collection",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作将 Collection 从内存中释放。",
+          "options": {
+            "--name": "    表示 Collection 名称。",
+            "--database": "    表示 Database 名称。\n\n    如果使用 `zilliz context set` 配置了集群，则在未配置此选项时，会自动应用其所属的 Database。",
+            "--output": "    表示输出格式。可能的值有：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はコレクションをメモリから解放します。",
+          "options": {
+            "--name": "    コレクション名を指定します。",
+            "--database": "    データベース名を指定します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを設定しなくても、それに属するデータベースが自動的に適用されます。",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name.\n\n    If a cluster is configured using `zilliz context set`, the database it belongs automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz collection rename",
+      "h1": "rename",
+      "dir": "DataOperations/DataOperations-Collection",
+      "baseName": "Collection-rename",
+      "slug": "/cli/cli/Collection-rename",
+      "sidebarLabel": "rename",
+      "title": "rename | Cloud",
+      "order": 13,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation renames a collection.",
+      "synopsis": "zilliz collection rename\n--name <value>\n--new-name <value>\n[--database <value>]\n[--new-database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz collection rename --name old_collection --new-name new_collection",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于重命名 Collection。",
+          "title": "重命名 | Cloud",
+          "options": {
+            "--name": "    **[必填]**\n\n    表示当前 Collection 名称。",
+            "--new-name": "    **[必填]**\n\n    表示新的 Collection 名称。\n\n    该值应为最多 255 个字符的字母数字字符串，并以下划线 (_) 或字母开头。",
+            "--database": "    表示当前 Database 名称。",
+            "--new-database": "    表示目标 Database 名称（用于跨 Database 重命名）。",
+            "--output": "    表示输出格式。可选值：`json`、`table`、`text`、`yaml`、`csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation renames a コレクション.",
+          "options": {
+            "--name": "    Indicates the current コレクション name.",
+            "--new-name": "    Indicates the new コレクション name.\n\n    値は、先頭がアンダースコア (_) または英字で始まる、最大 255 文字の英数字文字列である必要があります。",
+            "--database": "    Indicates the current データベース name.",
+            "--new-database": "    Indicates the target データベース name (for cross-db rename).",
+            "--output": "    出力形式を示します。選択肢: `json`, `table`, `text`, `yaml`, `csv`。",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the current collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--new-name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the new collection name.\n\n    The value should be an alphanumeric string of up to 255 characters, starting with an underscore (_) or a letter."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the current database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--new-database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the target database name (for cross-db rename)."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Choices: `json`, `table`, `text`, `yaml`, `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    }
+  ]
+}

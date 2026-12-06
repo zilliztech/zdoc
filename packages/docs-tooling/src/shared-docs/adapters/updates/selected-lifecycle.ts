@@ -11,6 +11,8 @@ import { gitRead, sha } from './git'
 import { batchSelectionArtifact, exactlyOne, isBatchFetchRun, latestGuidesRun, stepWindow, successfulJob } from './guides-run-metadata'
 export { latestGuidesRun } from './guides-run-metadata'
 import { boundArtifact, object, type ReadonlyGitHub, type retainedMetadata } from './github'
+import { assertScopedForwardCompare, isBatchDevProtectedPath } from './batch-github'
+import { LifecycleHttpError } from './guides-lifecycle-transport'
 import { parseFetchSelectionZip, parseRemoteZip } from './remote-github'
 import { parseStrictJson } from '../../core/updates/canonical'
 import {immutable} from '../../core/updates/types'
@@ -231,7 +233,17 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
   const effective = validateCandidateSnapshot(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(effectiveBytes)), { manual: 'guides', buildEnv: 'uat', baseAppToken: snapshot.base_app_token })
   const published = exactlyOne(effective.records, row => row.record_id === record.record_id || row.slug === selected.page || row.shared_page?.page === selected.page)
   const outputPaths = outcome.outputs.map((o: Row) => o.path).sort()
-  if (effective.generated_at !== snapshot.generated_at || !equal(published, { ...record, output_paths: outputPaths }) ||
+  // On a zero-drift replay round, sharedPagePublication.effectiveSnapshot intentionally
+  // keeps previous_snapshot.generated_at so the published snapshot stays byte-identical
+  // to devBaselineSha. Accept that exact replayed stamp only when the published snapshot
+  // at unit.resultSha is byte-for-byte identical to manifest.devBaselineSha.
+  const timestampMatches = effective.generated_at === snapshot.generated_at || (
+    reused &&
+    typeof bundle.preparation.previous_snapshot?.generated_at === 'string' &&
+    effective.generated_at === bundle.preparation.previous_snapshot.generated_at &&
+    equal(effectiveBytes, await reader.readBytes(manifest.devBaselineSha, publishedSnapshot))
+  )
+  if (!timestampMatches || !equal(published, { ...record, output_paths: outputPaths }) ||
     !equal(effectiveBytes, await reader.readBytes(selected.dev, publishedSnapshot))) return unknown('PUBLISHED_RECORD_MISMATCH')
 
   const receiptPath = record.shared_page.record
@@ -254,8 +266,7 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
   }
   if (!cached) {
     if (!await latestGuidesRun(api, run, scan.start)) return unknown('LATEST_OBSERVATION_UNPROVEN')
-    const tip = object(await api.get(`${apiRoot}/branches/dev`))
-    if (tip.name !== 'dev' || tip.commit?.sha !== selected.dev) return unknown('DEV_TIP_CHANGED')
+    if (!await verifyDevTipFresh(api, selected.dev)) return unknown('DEV_TIP_CHANGED')
   }
   return { outputPaths, recordId: record.record_id, observedAt: new Date(scan.start).toISOString(), identity: {
     observedPage: selected.page, observedRecordId: record.record_id, observedTableId: record.table_id, sourceJobId: job!.id, ...membership,
@@ -285,6 +296,26 @@ export type ReviewedCommon = {readonly [reviewedCommonBrand]: true;
   readonly selectionArtifact?: Readonly<{id: number; bytes: number; sha256: string}>}
 type Publication = Exclude<Awaited<ReturnType<typeof acquirePublication>>, {reason: string}>
 const reviewedCommons = new WeakMap<object, {api: ReadonlyGitHub; facts: Metadata; snapshot: Metadata; dev: string; publication: Publication; source?: {payload: string; manifest: Row; snapshot: Row; bundleBytes: Buffer; bundle: Row; handoff: any}}>()
+async function verifyDevTipFresh(api: ReadonlyGitHub, expectedDev: string): Promise<boolean> {
+  const tip = object(await api.get(`${apiRoot}/branches/dev`))
+  if (tip.name !== 'dev' || typeof tip.commit?.sha !== 'string' || !/^[0-9a-f]{40}$/.test(tip.commit.sha)) return false
+  if (tip.commit.sha === expectedDev) return true
+  let compare: unknown
+  try {
+    compare = await api.get(`${apiRoot}/compare/${expectedDev}...${tip.commit.sha}?per_page=100`)
+  } catch (error) {
+    if (error instanceof LifecycleHttpError && (error.status === 404 || error.status === 422)) return false
+    throw error
+  }
+  try {
+    assertScopedForwardCompare(compare, expectedDev, tip.commit.sha, isBatchDevProtectedPath, 'DEV_TIP_CHANGED')
+    return true
+  } catch (error) {
+    if (error instanceof Error && error.message === 'DEV_TIP_CHANGED') return false
+    throw error
+  }
+}
+
 async function acquireManualSelection(api: ReadonlyGitHub, {run, jobs, artifacts}: Metadata, publication: Publication, manifest?: Row) {
   if (!manifest) throw Error('BATCH_MANUAL_FETCH_UNPROVEN')
   const artifact = batchSelectionArtifact(run, jobs, artifacts)
@@ -293,11 +324,14 @@ async function acquireManualSelection(api: ReadonlyGitHub, {run, jobs, artifacts
   if (archive.length !== artifact.size_in_bytes || `sha256:${sha256(archive)}` !== artifact.digest)
     throw Error('BATCH_SELECTION_ARCHIVE_BINDING_INVALID')
   const selection = validatePublicationSelection(parseStrictJson(parseFetchSelectionZip(archive)))
+  const unitKeys = selection.units.map((unit: Row) => unit.unitKey)
+  const validManualSelection =
+    (selection.inputs.selectedGroup === 'guides' && unitKeys.join(',') === 'source/guides-en,source/guides-zh-CN') ||
+    (selection.inputs.selectedGroup === 'all' && unitKeys.includes('source/guides-en') && unitKeys.includes('source/guides-zh-CN'))
   if (selection.workflow !== 'fetch' || selection.repository !== 'zilliztech/zdoc' || selection.runId !== run.id ||
       selection.runAttempt !== 1 || selection.toolingSha !== run.head_sha || selection.targetBranch !== 'dev' ||
       selection.initialTargetSha !== manifest.devBaselineSha || selection.sourceBaselineSha !== manifest.devBaselineSha ||
-      selection.inputs.selectedGroup !== 'guides' || selection.inputs.publish !== true || selection.inputs.runTranslations !== false ||
-      selection.units.map((unit: Row) => unit.unitKey).join(',') !== 'source/guides-en,source/guides-zh-CN' ||
+      !validManualSelection || selection.inputs.publish !== true || selection.inputs.runTranslations !== false ||
       publication.result.mode !== 'publish') throw Error('BATCH_MANUAL_FETCH_UNPROVEN')
   // The publisher must have returned terminal results for this exact selection
   // and its complete ordered set of units.
@@ -313,8 +347,7 @@ export async function acquireReviewedCommon(api: ReadonlyGitHub, facts: Metadata
   const selectionArtifact = snapshot.run.event === 'workflow_dispatch' ? await acquireManualSelection(api, snapshot, publication, source?.manifest) : undefined
   const scan = stepWindow(successfulJob(snapshot.jobs, 'produce_guides_sources / fetch', snapshot.run), 'Fetch shared guides sources')
   if (!scan || !await latestGuidesRun(api, snapshot.run, scan.start)) throw Error('LATEST_OBSERVATION_UNPROVEN')
-  const tip = object(await api.get(`${apiRoot}/branches/dev`))
-  if (tip.name !== 'dev' || tip.commit?.sha !== dev) throw Error('DEV_TIP_CHANGED')
+  if (!await verifyDevTipFresh(api, dev)) throw Error('DEV_TIP_CHANGED')
   let sourceFacts
   if (source) {
     const bundleBytes = await readFile(join(source.payload, sharedBundle.ROOT, 'bundle.json'))

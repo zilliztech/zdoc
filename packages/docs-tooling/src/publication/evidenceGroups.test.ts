@@ -20,7 +20,8 @@ describe('evidence group authority', () => {
     // its content has not been published to dev yet).
     expect(group.contentRoots).toContain('content/en/reference/api/python/python');
     expect(group.contentRoots).toContain('content/en/reference/api/cpp/cpp');
-    expect(group.contentRoots).toContain('content/en/reference/cli/cli');
+    // CLI left the Lark family with the fragment cutover; it is spec-derived now.
+    expect(group.contentRoots).not.toContain('content/en/reference/cli/cli');
     // Translated Chinese Reference output is not fetch-owned.
     expect(group.contentRoots.some(root => root.startsWith('content/zh-CN/reference'))).toBe(false);
     expect(group.evidenceManifests).toContain('generated/en/manifests/lark-revisions/guides.json');
@@ -30,17 +31,24 @@ describe('evidence group authority', () => {
     expect(group.sidebars).toContain('generated/zh-CN/sidebars/guides.sidebar.js');
   });
 
-  it('derives the spec-derived REST group for all three locales from rest-sourced publications', () => {
+  it('derives the spec-derived group for all three locales from REST and CLI publications', () => {
     const group = evidenceGroup('spec-derived');
     expect(group.contentRoots).toContain('content/en/reference/api/restful/restful');
     expect(group.contentRoots).toContain('content/zh-CN/reference/api/restful/restful');
     expect(group.contentRoots).toContain('i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful');
+    expect(group.contentRoots).toContain('content/en/reference/cli/cli');
+    expect(group.contentRoots).toContain('content/zh-CN/reference/cli/cli');
+    expect(group.contentRoots).toContain('i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli');
     expect(group.evidenceManifests).toEqual([
+      'generated/en/manifests/cli-derivation.json',
       'generated/en/manifests/rest-derivation.json',
+      'generated/ja-JP/manifests/cli-derivation.json',
       'generated/ja-JP/manifests/rest-derivation.json',
+      'generated/zh-CN/manifests/cli-derivation.json',
       'generated/zh-CN/manifests/rest-derivation.json',
     ]);
     expect(group.sidebars).toContain('generated/en/sidebars/restful.sidebar.js');
+    expect(group.sidebars).toContain('generated/en/sidebars/cli.sidebar.js');
   });
 
   it('derives the translation group from the registered translation targets', () => {
@@ -69,6 +77,9 @@ describe('evidence group authority', () => {
     expect(classifyEvidencePath('content/zh-CN/reference/api/restful/restful/v2/foo.md')).toEqual(['spec-derived', 'translation']);
     expect(classifyEvidencePath('i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful/v2/foo.md')).toEqual(['spec-derived', 'translation']);
     expect(classifyEvidencePath('content/en/reference/api/restful/restful/v2/foo.md')).toEqual(['spec-derived']);
+    expect(classifyEvidencePath('content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md')).toEqual(['spec-derived']);
+    expect(classifyEvidencePath('content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md')).toEqual(['spec-derived', 'translation']);
+    expect(classifyEvidencePath('i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md')).toEqual(['spec-derived', 'translation']);
     // Chinese Guides output is fetch-owned, and its tree is also a translation landing mapping root.
     expect(classifyEvidencePath('content/zh-CN/guides/tutorials/tools/a.md')).toEqual(['fetch', 'translation']);
     expect(classifyEvidencePath('generated/zh-CN/manifests/guides-source-publication.json')).toEqual(['fetch']);

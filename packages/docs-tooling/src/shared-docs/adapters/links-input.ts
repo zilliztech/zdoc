@@ -2,8 +2,8 @@ import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { posix } from 'node:path'
 import type { DiagnosticContext } from '../core/types'
-import { diagnostic, parseYaml } from '../core/yaml'
-import { classifyLink, collectReferences, imageDigest, isMilvusFilename } from '../core/links'
+import { diagnostic } from '../core/yaml'
+import { classifyLink, collectReferences, imageDigest } from '../core/links'
 import type { ImageContent, PreparedLinkInputs } from '../core/links'
 import type { MilvusDocsReader } from './types'
 import { GitMilvusDocsReader } from './git-milvus-docs-reader'
@@ -14,12 +14,15 @@ import type { ImageFetcher } from './images'
 import type { MilvusSeedPage } from '../core/links/seed'
 import { isMilvusPagePath } from '../core/links/milvus-page-path'
 
-export { isMilvusPagePath }
+import { milvusPageMetadata } from '../core/links/milvus-page-metadata'
+
+export { isMilvusPagePath, milvusPageMetadata }
 
 /** WP5-owned capabilities; shared WP3 interfaces stay unchanged. */
 export interface LinkInputReader extends MilvusDocsReader {
   listFiles(commit: string, directory: string): Promise<string[]>
   readBytes(commit: string, path: string): Promise<Uint8Array>
+  readPageMetadata?(commit: string, path: string): Promise<ReturnType<typeof milvusPageMetadata>>
 }
 const gitOutputLimit = 32 * 1024 * 1024
 const historicalLinkCacheBytes = 24 * 1024 * 1024
@@ -197,17 +200,6 @@ export class FakeLinkInputReader implements LinkInputReader {
   }
 }
 
-/** Shared with WP5's target lookup; invalid or deprecated IDs are not public targets. */
-export function milvusPageMetadata(path: string, content: string): { id: string; title: string } | undefined {
-  const front = /^---[ \t]*\r?\n([\s\S]*?)\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/.exec(content)
-  if (!front) return undefined
-  const parsed = parseYaml(front[1], 'LINK_TARGET_ABSENT', { file: path })
-  if ('errors' in parsed) return undefined
-  const meta = parsed.document.value as { id?: unknown; title?: unknown; deprecate?: unknown } | null
-  if (!meta || typeof meta.id !== 'string' || !isMilvusFilename(meta.id) || meta.deprecate) return undefined
-  return { id: meta.id, title: typeof meta.title === 'string' ? meta.title : '' }
-}
-
 /** Layout sources (source_dir) carry no front matter; the globally unique basename is the public ID. */
 export const layoutPageMetadata = (path: string): { id: string; title: string } => ({ id: posix.basename(path), title: '' })
 
@@ -233,12 +225,20 @@ async function readTargetIndex(commit: string, reader: LinkInputReader, wanted: 
   // WP8 may batch target reads across pages and channels with git cat-file --batch.
   for (const path of (await reader.listFiles(commit, sourceRoot)).sort()) {
     if (!isMilvusPagePath(path, sourceRoot)) continue
-    const content = await reader.readFile(commit, path)
-    const meta = layout?.sourceRoot ? layoutPageMetadata(path) : milvusPageMetadata(path, content)
-    if (!meta || targets.get(meta.id) !== null) continue
-    targets.set(meta.id, content)
+    if (reader.readPageMetadata && !layout?.sourceRoot) {
+      const meta = await reader.readPageMetadata(commit, path)
+      if (meta && targets.get(meta.id) === null) targets.set(meta.id, await reader.readFile(commit, path))
+    } else {
+      const content = await reader.readFile(commit, path)
+      const meta = layout?.sourceRoot ? layoutPageMetadata(path) : milvusPageMetadata(path, content)
+      if (meta && targets.get(meta.id) === null) targets.set(meta.id, content)
+    }
   }
   return targets
+}
+
+export async function readMilvusPageMetadata(reader: LinkInputReader, commit: string, path: string) {
+  return reader.readPageMetadata ? reader.readPageMetadata(commit, path) : milvusPageMetadata(path, await reader.readFile(commit, path))
 }
 
 export async function prepareLinkInputs(markdown: string, sourceFile: string, commit: string,

@@ -117,15 +117,26 @@ sys.stdout.buffer.write(out.getvalue())`, member], {input: JSON.stringify(docume
   const {buildFetchPublicationSelection} = createRequire(import.meta.url)('../../../../../../scripts/docs-workflow/fetch-publication-selection.js')
   const base = {repository: 'zilliztech/zdoc', runId: 123, runAttempt: 1, toolingSha: f.master, targetBranch: 'dev',
     initialTargetSha: f.baseline, sourceBaselineSha: f.baseline, selectedGroup: 'guides', publish: true, runTranslations: false}
-  for (const patch of [{runTranslations: true}, {selectedGroup: 'all'}, {selectedGroup: 'guides,python'}, {publish: false},
+  for (const patch of [{runTranslations: true}, {selectedGroup: 'python'}, {selectedGroup: 'guides,python'}, {publish: false},
     {targetBranch: 'review'}, {sourceBaselineSha: f.master}, {initialTargetSha: f.master}, {toolingSha: f.baseline},
     {runId: 124}, {runAttempt: 2}]) {
     replaceArchive(selectionArtifact, 'publication-selection.json', buildFetchPublicationSelection({...base, ...patch}))
     await expect(prove()).rejects.toThrow('BATCH_MANUAL_FETCH_UNPROVEN')
   }
+  const published = facts.artifacts.find(artifact => artifact.id === f.fixture.archives.publication.id)!
+  // Manual group=all with publish=true and runTranslations=false qualifies when all selected units have terminal results.
+  const allSelection = buildFetchPublicationSelection({...base, selectedGroup: 'all'})
+  replaceArchive(selectionArtifact, 'publication-selection.json', allSelection)
+  const existingUnits = new Map<string, any>(f.result.units.map((u: any) => [u.unitKey, u]))
+  const templateUnit = f.result.units[0]
+  const allResultUnits = allSelection.units.map((unit: any, index: number) => ({
+    ...(existingUnits.get(unit.unitKey) ?? {...templateUnit, unitKey: unit.unitKey}),
+    sequence: index + 1,
+  }))
+  replaceArchive(published, 'publication-results.json', {...f.result, selectionSha256: allSelection.selectionSha256, units: allResultUnits})
+  await expect(prove()).resolves.toMatchObject({selectionArtifact: {id: selection.id}})
   buffers.set(selection.id, originalSelection)
   Object.assign(selectionArtifact, originalArtifact)
-  const published = facts.artifacts.find(artifact => artifact.id === f.fixture.archives.publication.id)!
   replaceArchive(published, 'publication-results.json', {...f.result, units: f.result.units.slice(0, 1)})
   await expect(prove()).rejects.toThrow('units must exactly cover selection')
   replaceArchive(published, 'publication-results.json', {...f.result, selectionSha256: 'b'.repeat(64)})
@@ -339,11 +350,13 @@ b=io.BytesIO()
 with zipfile.ZipFile(b,'w') as z:z.writestr('publication-results.json',sys.stdin.buffer.read())
 sys.stdout.buffer.write(b.getvalue())`], {input: JSON.stringify(value)})
   let archive = zip(results), dev = published, tip = published, latest = run
+  let devCompare: unknown = {status: 'behind', ahead_by: 0, behind_by: 1, base_commit: {sha: published}, merge_base_commit: {sha: baseline}}
   const publication = {id: 5, name: 'publication-results-fetch-1-1', created_at: at, expired: false, size_in_bytes: archive.length,
     digest: 'sha256:' + hash(archive), workflow_run: {id: 1, repository_id: 660446555, head_repository_id: 660446555, head_sha: master, head_branch: 'master'}}
   const facts = {run, jobs, artifact: {created_at: at}, artifacts: [publication]}
   const api = {zip: async () => archive, get: async (path: string) => {
     if (path.endsWith('/branches/dev')) return {name: 'dev', commit: {sha: tip}}
+    if (path.includes('/compare/')) return devCompare
     if (path.includes('fetch-guides-requested.yml')) return {total_count: 0, workflow_runs: []}
     if (path.includes('fetch-docs.yml')) return {total_count: 1, workflow_runs: [latest]}
     throw new Error('Unexpected fixture read')
@@ -351,6 +364,44 @@ sys.stdout.buffer.write(b.getvalue())`], {input: JSON.stringify(value)})
   const observe = (manifest = originalManifest, observedSnapshot = snapshot) => readReviewedObservation(api, facts, manifest, observedSnapshot, payload,
     {page: 'sample', producerRepo: options.repositoryRoot, devRepo: options.baselineRoot, dev})
   expect(await observe()).toMatchObject({identity: {observedPage: 'sample', publicationResultSha: published}})
+
+  // Zero-drift replay rounds keep previous_snapshot.generated_at on dev verbatim
+  // instead of rewriting guides-uat-last-success.json with the new scan timestamp.
+  const zeroDriftBaselineBytes = gitBytes(options.baselineRoot, 'show', `${baseline}:${publishedSnapshot}`)
+  const zeroDriftBaseline = JSON.parse(zeroDriftBaselineBytes.toString())
+  const laterAt = '2026-10-26T01:00:00.000Z'
+  expect(zeroDriftBaseline.generated_at).not.toBe(laterAt)
+  expect(original.preparation.previous_snapshot.generated_at).toBe(zeroDriftBaseline.generated_at)
+  const laterSnapshot = {...snapshot, generated_at: laterAt}
+  jobs[0].steps[0].completed_at = laterAt
+  const zeroDriftResults = {...results, finalTargetSha: baseline,
+    units: [{...results.units[0], resultSha: baseline, commitShas: [baseline]}]}
+  archive = zip(zeroDriftResults)
+  Object.assign(publication, {size_in_bytes: archive.length, digest: 'sha256:' + hash(archive)})
+  dev = tip = baseline
+  expect(await observe(originalManifest, laterSnapshot)).toMatchObject({identity: {observedPage: 'sample', publicationResultSha: baseline}})
+  // A stale previous timestamp on a modified (non-baseline) snapshot must still fail closed.
+  const staleEffective = {...effective, generated_at: zeroDriftBaseline.generated_at}
+  await writeFile(join(options.baselineRoot, publishedSnapshot), JSON.stringify(staleEffective, null, 4))
+  git('add', publishedSnapshot); git('commit', '--quiet', '-m', 'Modified snapshot with stale baseline stamp')
+  const stalePublished = git('rev-parse', 'HEAD')
+  archive = zip({...results, finalTargetSha: stalePublished,
+    units: [{...results.units[0], resultSha: stalePublished, commitShas: [stalePublished]}]})
+  Object.assign(publication, {size_in_bytes: archive.length, digest: 'sha256:' + hash(archive)})
+  dev = tip = stalePublished
+  expect(await observe(originalManifest, laterSnapshot)).toEqual({reason: 'PUBLISHED_RECORD_MISMATCH'})
+  // Restore the published observation tip for the remaining assertions.
+  jobs[0].steps[0].completed_at = at
+  await writeFile(join(options.baselineRoot, publishedSnapshot), JSON.stringify(effective))
+  git('add', publishedSnapshot); git('commit', '--quiet', '-m', 'Restore published observation after zero-drift check')
+  const restoredPublished = git('rev-parse', 'HEAD')
+  results.finalTargetSha = restoredPublished
+  results.units[0].resultSha = restoredPublished
+  results.units[0].commitShas = [restoredPublished]
+  archive = zip(results)
+  Object.assign(publication, {size_in_bytes: archive.length, digest: 'sha256:' + hash(archive)})
+  dev = tip = restoredPublished
+  expect(await observe()).toMatchObject({identity: {observedPage: 'sample', publicationResultSha: restoredPublished}})
 
   // Every semantic negative enters the full source bundle validator.
   const mutateBundle = async (change: (bundle: any) => void, files: Record<string, Buffer> = {}) => {
@@ -456,6 +507,14 @@ sys.stdout.buffer.write(b.getvalue())`], {input: JSON.stringify(value)})
   latest = {...run, run_attempt: 2}
   expect(await observe()).toEqual({reason: 'LATEST_OBSERVATION_UNPROVEN'})
   latest = run; tip = baseline
+  expect(await observe()).toEqual({reason: 'DEV_TIP_CHANGED'})
+  // Scoped forward non-Guides dev commit (e.g. translations/tooling sync) passes; protected English Guides dev commit fails closed.
+  tip = '9'.repeat(40)
+  devCompare = {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: dev}, merge_base_commit: {sha: dev},
+    files: [{filename: 'content/zh-CN/guides/tutorials/home.md', status: 'modified'}, {filename: 'packages/docs-tooling/src/index.ts', status: 'modified'}]}
+  expect(await observe()).toHaveProperty('identity')
+  devCompare = {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: dev}, merge_base_commit: {sha: dev},
+    files: [{filename: 'content/en/guides/tutorials/home.md', status: 'modified'}]}
   expect(await observe()).toEqual({reason: 'DEV_TIP_CHANGED'})
   tip = dev
   for (const patch of [{runId: 2}, {runAttempt: 2}, {initialTargetSha: 'a'.repeat(40)}]) {

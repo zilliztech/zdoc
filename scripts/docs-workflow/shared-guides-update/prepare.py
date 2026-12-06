@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
+import urllib.parse
 import zipfile
 import io
 import time
@@ -596,29 +597,46 @@ def batch_exact(value, fields):
     return value
 
 
+_BATCH_RARE_CTRL_RE = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f]')
+_BATCH_RARE_CTRL_MAP = {chr(i): f'\\u{i:04x}' for i in range(32) if i not in (9, 10, 13)}
+
+
 def batch_canonical(value):
     def quote(text):
-        require(type(text) is str and not any(0xd800 <= ord(c) <= 0xdfff for c in text), "BATCH_UNICODE_INVALID")
-        return '"' + ''.join('\\"' if c == '"' else '\\\\' if c == '\\' else f'\\u{ord(c):04x}' if ord(c) < 32 else c for c in text) + '"'
+        require(type(text) is str, "BATCH_UNICODE_INVALID")
+        if '\\' in text:
+            text = text.replace('\\', '\\\\')
+        if '"' in text:
+            text = text.replace('"', '\\"')
+        if '\n' in text:
+            text = text.replace('\n', '\\u000a')
+        if '\r' in text:
+            text = text.replace('\r', '\\u000d')
+        if '\t' in text:
+            text = text.replace('\t', '\\u0009')
+        if _BATCH_RARE_CTRL_RE.search(text) is not None:
+            text = _BATCH_RARE_CTRL_RE.sub(lambda match: _BATCH_RARE_CTRL_MAP[match.group(0)], text)
+        return '"' + text + '"'
 
     def encode(item):
+        item_type = type(item)
         if item is None:
             return "null"
-        if type(item) is bool:
+        if item_type is bool:
             return "true" if item else "false"
-        if type(item) is int:
+        if item_type is int:
             require(abs(item) <= 9007199254740991, "BATCH_NUMBER_INVALID")
             return str(item)
-        if type(item) is str:
+        if item_type is str:
             return quote(item)
-        if type(item) is list:
+        if item_type is list:
             return '[' + ','.join(encode(v) for v in item) + ']'
-        require(type(item) is dict and all(type(k) is str for k in item), "BATCH_SCHEMA_INVALID")
-        for key in item:
-            quote(key)
-        return '{' + ','.join(quote(k) + ':' + encode(item[k]) for k in sorted(item, key=lambda k: k.encode('utf-8'))) + '}'
+        require(item_type is dict and all(type(k) is str for k in item), "BATCH_SCHEMA_INVALID")
+        return '{' + ','.join(quote(k) + ':' + encode(item[k]) for k in sorted(item)) + '}'
     try:
         return encode(value).encode('utf-8')
+    except UnicodeEncodeError:
+        raise Hold("BATCH_UNICODE_INVALID")
     except (UnicodeError, RecursionError):
         raise Hold("BATCH_CANONICAL_INVALID")
 
@@ -645,7 +663,10 @@ def batch_parse(raw, canonical=True):
 
     def original_unicode(value):
         if type(value) is str:
-            require(not any(0xd800 <= ord(c) <= 0xdfff for c in value), "BATCH_UNICODE_INVALID")
+            try:
+                value.encode('utf-8')
+            except UnicodeEncodeError:
+                raise Hold("BATCH_UNICODE_INVALID")
         elif type(value) is dict:
             for key, child in value.items():
                 original_unicode(key)
@@ -761,7 +782,7 @@ class _BatchReader:
                     "BATCH_BLOB_BINDING_INVALID")
             if digest not in self.seen:
                 self.total += size
-                require(self.total <= 12 * 1024**3 + 192 * 1024**2, "BATCH_CAS_INPUT_LIMIT")
+                require(self.total <= 12 * 1024**3 + 640 * 1024**2, "BATCH_CAS_INPUT_LIMIT")
                 self.seen[digest] = (size, git_sha.hexdigest())
             if git_kind is not None:
                 raw = b''.join(chunks)
@@ -991,7 +1012,240 @@ def _batch_render_commits(parents, current, old_next, target, legacy=False):
     return sorted((interval | {parent for point in interval for parent in parents[point]}) - {current, old_next, target})
 
 
-def _batch_material(reader, retained, base):
+_HISTORICAL_VARIABLE_EDITS = {
+    ('Milvus', '{{var.product_name}}'),
+    ('root:Milvus', '{{var.example_token}}'),
+    ('localhost:19530', '{{var.example_endpoint}}'),
+    ('http://localhost:19530', '{{var.example_endpoint}}'),
+}
+
+
+def _batch_historical_rules(raw):
+    require(len(raw) <= 32768, 'BATCH_HISTORICAL_RULES_INVALID')
+    table = batch_exact(batch_parse(raw, canonical=False), 'kind rules')
+    require(table['kind'] == 'guides-historical-render-rules-v1' and type(table['rules']) is list and len(table['rules']) == 2,
+            'BATCH_HISTORICAL_RULES_INVALID')
+    index = {}
+    previous_page = ''
+    for rule in table['rules']:
+        batch_exact(rule, 'pageId sourceFile rawOid rawSha256 commits markedOid renderSha256 edits')
+        require(type(rule['pageId']) is str and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', rule['pageId'])
+                and previous_page < rule['pageId'] and _batch_inventory_path(rule['sourceFile']).startswith('site/en/')
+                and rule['sourceFile'].endswith(('.md', '.mdx'))
+                and oid(rule['rawOid']) and oid(rule['markedOid']) and rule['rawOid'] != rule['markedOid']
+                and all(type(rule[k]) is str and DIGEST.fullmatch(rule[k]) for k in ('rawSha256', 'renderSha256')),
+                'BATCH_HISTORICAL_RULES_INVALID')
+        require(type(rule['edits']) is list and 0 < len(rule['edits']) <= 128, 'BATCH_HISTORICAL_RULES_INVALID')
+        previous_offset, previous_end = -1, 0
+        for edit in rule['edits']:
+            batch_exact(edit, 'offset before after')
+            offset = edit['offset']
+            require(type(offset) is int and previous_offset < offset <= _BATCH_MAX and offset >= previous_end
+                    and all(type(edit[k]) is str and len(edit[k].encode()) <= 128 for k in ('before', 'after')),
+                    'BATCH_HISTORICAL_RULES_INVALID')
+            marker = not edit['before'] and re.fullmatch(r'(?:<!-- doc:block:(?:start|end) id="[a-z0-9]+(?:-[a-z0-9]+)*" -->\n)+', edit['after'])
+            require(marker or (edit['before'], edit['after']) in _HISTORICAL_VARIABLE_EDITS, 'BATCH_HISTORICAL_RULES_INVALID')
+            previous_offset, previous_end = offset, offset + len(edit['before'].encode())
+        commits = rule['commits']
+        require(type(commits) is list and 0 < len(commits) <= 24 and all(oid(c) for c in commits),
+                'BATCH_HISTORICAL_RULES_INVALID')
+        for commit in batch_sorted(commits):
+            key = (rule['pageId'], commit)
+            require(key not in index, 'BATCH_HISTORICAL_RULES_INVALID')
+            index[key] = rule
+        previous_page = rule['pageId']
+    require(len(index) == 24, 'BATCH_HISTORICAL_RULES_INVALID')
+    return sha256(raw), index
+
+
+def _batch_load_historical_rules():
+    path = Path(__file__).with_name('historical-render-rules.json')
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as handle:
+        before = os.fstat(handle.fileno())
+        require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and 0 < before.st_size <= 32768,
+                'BATCH_HISTORICAL_RULES_INVALID')
+        raw = handle.read(32769)
+        identity = lambda st: (st.st_dev, st.st_ino, st.st_mode, st.st_size, st.st_mtime_ns, st.st_ctime_ns, st.st_nlink)
+        require(len(raw) == before.st_size and identity(before) == identity(os.fstat(handle.fileno())) == identity(path.lstat()),
+                'BATCH_HISTORICAL_RULES_INVALID')
+    return _batch_historical_rules(raw)
+
+
+def _batch_historical_metadata(content):
+    # These two pinned Git blobs use a plain filename and a double-quoted title.
+    # Accept only their unambiguous front-matter syntax.
+    front = re.match(rb'---\r?\n(.*?)\r?\n---\r?\n', content, re.DOTALL)
+    require(front, 'BATCH_HISTORICAL_METADATA_INVALID')
+    ids = re.findall(rb'^id: ([A-Za-z0-9_-]+\.md)\r?$', front[1], re.MULTILINE)
+    titles = re.findall(rb'^title: ("[^"\\\r\n]+")\r?$', front[1], re.MULTILINE)
+    require(len(ids) == len(titles) == 1, 'BATCH_HISTORICAL_METADATA_INVALID')
+    return dict(id=ids[0].decode(), title=json.loads(titles[0]))
+
+
+def _batch_verify_historical_view(reader, registry, config, endpoints, observation, raw_tree, discovery_metadata):
+    digest, rules = registry
+    page, commit, source = config['pageId'], observation['commit'], config['sourceFile']
+    rule = rules.get((page, commit))
+    if commit in endpoints or rule is None:
+        require('historicalView' not in observation, 'BATCH_HISTORICAL_VIEW_UNREGISTERED')
+        return
+    require(discovery_metadata is not None and 'historicalView' in observation and observation['sourceFile'] == source == rule['sourceFile']
+            and observation['outputStatus'] == observation['imageStatus'] == 'observed', 'BATCH_HISTORICAL_VIEW_REQUIRED')
+    witness = batch_exact(observation['historicalView'], 'rulesSha256 pageId sourceFile commit rawOid rawSha256 viewRef')
+    ref = batch_ref(witness['viewRef'])
+    require(witness == dict(rulesSha256=digest, pageId=page, sourceFile=source, commit=commit,
+                            rawOid=rule['rawOid'], rawSha256=rule['rawSha256'], viewRef=ref)
+            and ref['sha256'] == rule['renderSha256'], 'BATCH_HISTORICAL_VIEW_BINDING')
+    roots = [entry for entry in raw_tree['entries'] if entry['path'] == source]
+    require(len(roots) == 1 and roots[0]['oid'] == rule['rawOid'] and roots[0]['ref']['sha256'] == rule['rawSha256']
+            and roots[0]['ref']['bytes'] <= 1024**2,
+            'BATCH_HISTORICAL_VIEW_BINDING')
+    # The caller has independently linked these raw entries to the commit's authenticated Git tree.
+    original = reader.blob(roots[0]['ref'], raw_bytes=True)
+    require(sha256(original) == rule['rawSha256'] and hashlib.sha1(f'blob {len(original)}\0'.encode() + original).hexdigest() == rule['rawOid'],
+            'BATCH_HISTORICAL_VIEW_BINDING')
+    projected = bytearray()
+    cursor = 0
+    for edit in rule['edits']:
+        offset = edit['offset']
+        before = edit['before'].encode()
+        require(cursor <= offset <= len(original) and original.startswith(before, offset)
+                and (before or not offset or original[offset - 1] == 10), 'BATCH_HISTORICAL_VIEW_EDIT')
+        projected.extend(original[cursor:offset])
+        projected.extend(edit['after'].encode())
+        cursor = offset + len(before)
+    projected.extend(original[cursor:])
+    require(ref['bytes'] == len(projected) and sha256(projected) == rule['renderSha256']
+            and reader.blob(ref, raw_bytes=True) == projected, 'BATCH_HISTORICAL_VIEW_BINDING')
+    require(_batch_historical_metadata(original) == _batch_historical_metadata(projected) == discovery_metadata.get(rule['rawOid']),
+            'BATCH_HISTORICAL_METADATA_INVALID')
+    variables_file = next((row for row in config['files'] if row['path'] == 'shared-docs/guides/Variables.json'), None)
+    require(variables_file is not None, 'BATCH_HISTORICAL_DEPENDENCY_INVALID')
+    variables = batch_parse(reader.blob(variables_file['ref'], raw_bytes=True), canonical=False)
+    require(type(variables) is dict, 'BATCH_HISTORICAL_DEPENDENCY_INVALID')
+    required = {value.decode() for value in re.findall(rb'\{\{var\.([a-z0-9_]+)\}\}', projected)}
+    source_digests = {entry['path']: entry['ref']['sha256'] for entry in raw_tree['entries']}
+    dependencies = observation['dependencies']
+    for dep in batch_sorted(dependencies, lambda d: d['kind'] + ':' + d['identity']):
+        batch_exact(dep, 'kind identity state sha256')
+        require(dep['state'] == 'resolved' and type(dep['sha256']) is str and DIGEST.fullmatch(dep['sha256']),
+                'BATCH_HISTORICAL_DEPENDENCY_INVALID')
+        if dep['kind'] == 'fragment':
+            require(source_digests.get(dep['identity']) == dep['sha256'], 'BATCH_HISTORICAL_DEPENDENCY_INVALID')
+        else:
+            require(dep['kind'] == 'variable', 'BATCH_HISTORICAL_DEPENDENCY_INVALID')
+            if dep['identity'] in required:
+                values = [v for k, v in variables.items() if k.lower() == dep['identity']]
+                require(len(values) == 1 and type(values[0]) is str and sha256(json.dumps(
+                    values[0], ensure_ascii=False).encode()) == dep['sha256'], 'BATCH_HISTORICAL_DEPENDENCY_INVALID')
+                required.remove(dep['identity'])
+    require(not required, 'BATCH_HISTORICAL_DEPENDENCY_INVALID')
+
+
+_EQUIVALENCE_ERROR = 'BATCH_HISTORY_EQUIVALENCE_INVALID'
+# ECMAScript whitespace for the same nonempty source/output check as the wire verifier.
+_JS_TRIM = '\t\n\v\f\r \u00a0\u1680' + ''.join(map(chr, range(0x2000, 0x200b))) + '\u2028\u2029\u202f\u205f\u3000\ufeff'
+
+
+def _batch_equivalent_source(raw, variables, dependencies):
+    try:
+        source = raw.decode('utf-8')
+    except UnicodeDecodeError:
+        raise Hold(_EQUIVALENCE_ERROR)
+    require(source.strip(_JS_TRIM) and '\ufffd' not in source, _EQUIVALENCE_ERROR)
+    used = {}
+
+    def expand(match):
+        key = match[1].lower()
+        matches = [value for name, value in variables.items() if name.lower() == key]
+        require(len(matches) == 1 and type(matches[0]) is str and re.fullmatch(r'[A-Za-z0-9_. -]{1,256}', matches[0]),
+                _EQUIVALENCE_ERROR)
+        value = matches[0]
+        used[key] = dict(kind='variable', identity=key, state='resolved', sha256=sha256(json.dumps(value).encode()))
+        return value
+
+    expanded = re.sub(r'\{\{var\.([A-Za-z0-9_]+)\}\}', expand, source)
+    require(dependencies == [used[key] for key in sorted(used)] and '{{' not in expanded
+            and not re.search(r'!\[|<img', expanded, re.IGNORECASE | re.ASCII), _EQUIVALENCE_ERROR)
+
+
+def _batch_verify_equivalent_intervals(reader, config, targets, endpoints, history, rules):
+    aliases = [row for row in history['interval'] if 'equivalentTo' in row]
+    if not aliases:
+        return
+    require('inventoryProofRef' in history and 'commitProofRef' in history, _EQUIVALENCE_ERROR)
+    files = {row['path']: row for row in config['files']}
+    prefix = 'shared-docs/guides/pages/' + config['pageId'] + '/'
+    source = config['sourceFile']
+    variables_path = 'shared-docs/guides/Variables.json'
+    require({name[len(prefix):] for name in files if name.startswith(prefix)} == {'lock.yaml', 'page.yaml'}
+            and variables_path in files and all(re.fullmatch(r'[A-Za-z0-9_./-]+', path)
+            for path in [source] + [target['path'] for target in targets]), _EQUIVALENCE_ERROR)
+    expected = ['schema_version: 1', 'source:', '  file: ' + source, 'publish:']
+    for target in targets:
+        expected.extend(['  - manual: ' + target['manual'], '    path: ' + target['path']])
+    yaml_bytes = reader.blob(files[prefix + 'page.yaml']['ref'], raw_bytes=True)
+    require([line for line in yaml_bytes.split(b'\n') if line] == [s.encode() for s in expected], _EQUIVALENCE_ERROR)
+    variables = batch_parse(reader.blob(files[variables_path]['ref'], raw_bytes=True), canonical=False)
+    require(type(variables) is dict, _EQUIVALENCE_ERROR)
+    natives = {row['commit']: row for row in history['interval'] if 'equivalentTo' not in row}
+    verified = set()
+
+    def root(row):
+        # The main interval loop authenticates each of these root OIDs against the
+        # Git commit object and verifies its inventory and all raw source entries.
+        return reader.object(row['inventoryRef'], 'kind commit treeOid commitRef absentPaths')['treeOid']
+
+    def measured(row):
+        return {k: v for k, v in row.items() if k not in ('commit', 'equivalentTo', 'inventoryRef', 'rawRef')}
+
+    for alias in aliases:
+        require(oid(alias['equivalentTo']), _EQUIVALENCE_ERROR)
+        native = natives.get(alias['equivalentTo'])
+        require(native is not None and all(row['commit'] not in endpoints and 'historicalView' not in row
+                and (config['pageId'], row['commit']) not in rules for row in (alias, native))
+                and root(alias) == root(native), _EQUIVALENCE_ERROR)
+        entries = reader.object(alias['rawRef'], 'commit entries')['entries']
+        require(batch_canonical(measured(alias)) == batch_canonical(measured(native))
+                and batch_canonical(entries) == batch_canonical(reader.object(native['rawRef'], 'commit entries')['entries']),
+                _EQUIVALENCE_ERROR)
+        if native['commit'] in verified:
+            continue
+        require(alias['sourceFile'] == source and len(entries) == 1 and entries[0]['path'] == source
+                and alias['outputStatus'] == alias['imageStatus'] == 'observed'
+                and sorted((m['manual'], m['path']) for m in alias['manuals']) ==
+                    sorted((m['manual'], m['path']) for m in targets), _EQUIVALENCE_ERROR)
+        _batch_equivalent_source(reader.blob(entries[0]['ref'], raw_bytes=True), variables, alias['dependencies'])
+        require(reader.blob(alias['imagesRef'], parse=True) == [dict(role=role, images=[]) for role in ('current', 'oldNext', 'target')]
+                and reader.object(alias['diagnosticsRef'], 'errors rawErrors reasons') == dict(errors=[], rawErrors=[], reasons=[]),
+                _EQUIVALENCE_ERROR)
+        verified.add(native['commit'])
+
+
+_POST_PREPROCESS_RENDER_ERRORS = frozenset({
+    'PRODUCT_NAME_FOUND',
+    'ANCHOR_NOT_FOUND',
+    'LINK_UNRESOLVED',
+    'LINK_UNKNOWN_FORM',
+    'TABS_REQUIRED_MISSING',
+    'TABS_UNKNOWN_LANGUAGE',
+    'IMAGE_FETCH_FAILED',
+})
+_COLLATERAL_RENDER_ERRORS = _POST_PREPROCESS_RENDER_ERRORS | frozenset({'TRANSFORM_TARGET_NOT_FOUND'})
+
+
+def _batch_non_consumable_repo_path(path):
+    # Shared-docs reads Variables.json exclusively from zdoc (shared-docs/guides/Variables.json),
+    # never from upstream milvus-docs (site/en/Variables.json, also ignored by Milvus discovery).
+    # Upstream root scripts, manifests, and editor/agent config directories are never consumed by page builds.
+    return (path.startswith(('.github/', '.skills/', '.agents/', '.claude/', '.codex/', '.opencode/',
+                             'scripts/', 'site/zh-CN/', 'site/en/menuStructure/'))
+            or path in ('site/en/Variables.json', '.gitignore', 'AGENTS.md', 'CONTRIBUTING.md', 'LICENSE', 'README.md',
+                        'check-link.js', 'package.json', 'package-lock.json', 'replace-image-paths.js',
+                        'replace-paths.sh', 'version.json'))
+
+
+def _batch_material(reader, retained, base, *, collateral_history=None, collateral_errors=None, source_traces=None, historical_rules=None):
     batch_exact(retained, 'pageId requestSha256 requestBytes responseSha256 responseBytes materialRef materialDigest')
     header = reader.blob(retained['materialRef'], parse=True)
     fields = 'kind base pageId configRef lockRef targets current oldNext rawMaterialRefs inventoryRefs historyRef renderedManualRefs imagesRef projectionRef diagnosticsRef'
@@ -1042,6 +1296,11 @@ def _batch_material(reader, retained, base):
             batch_exact(entry, 'path oid ref')
             batch_path(entry['path'])
             require(reader.blob(entry['ref'])[1] == entry['oid'], 'BATCH_SOURCE_INVALID')
+        if source_traces is not None:
+            paths = {entry['path']: entry['oid'] for entry in tree['entries']}
+            prior = source_traces.setdefault(commit, {})
+            require(all(path not in prior or prior[path] == value for path, value in paths.items()), 'BATCH_SOURCE_INVALID')
+            prior.update(paths)
         return tree
 
     # Histories and their tree index can be large. Keep their parsed forms only
@@ -1068,9 +1327,15 @@ def _batch_material(reader, retained, base):
     if exact_history:
         _batch_verify_commit_proof(reader.blob(history['commitProofRef'], raw_bytes=True), parents)
     git_inventory = None
+    if historical_rules is None:
+        historical_rules = _batch_load_historical_rules()
+    discovery_metadata = None
     if compact:
         proof = reader.object(history['inventoryProofRef'], 'trees discovery', transient=True)
         git_inventory = _BatchGitInventory(reader, proof, parents)
+        if exact_history:
+            roots = {r['rawOid'] for (page, _), r in historical_rules[1].items() if page == header['pageId']}
+            discovery_metadata = {r['oid']: r['metadata'] for r in proof['discovery'] if r['oid'] in roots}
         del proof
     inventories = {}
     consumed = {config['sourceFile']} if config['sourceFile'].startswith('site/en/') else set()
@@ -1094,14 +1359,26 @@ def _batch_material(reader, retained, base):
         inventories[ref['sha256']] = lookup, value['absentPaths']
         return lookup
 
-    def manual(ref, expected):
-        value = reader.object(ref, 'manual path markdown output headings references')
+    nonempty_manuals = set()
+
+    def manual(ref, expected, nonempty_error=None):
+        fields = 'manual path markdown output headings references'
+        value = reader.object(ref, fields)
+        cache_key = (ref['sha256'], nonempty_error)
+        check_text = nonempty_error and cache_key not in nonempty_manuals
+        if check_text and (not value['markdown'] or not value['output']):
+            # Earlier references can already have released the cached text below.
+            value = reader.object(ref, fields, transient=True)
         require(value['manual'] == expected['manual'] and value['path'] == expected['path'] and type(value['output']) is str
                 and type(value['markdown']) is str and type(value['headings']) is list and type(value['references']) is list, 'BATCH_MANUAL_INVALID')
+        if check_text:
+            trim = _JS_TRIM if nonempty_error == _EQUIVALENCE_ERROR else None
+            require(value['markdown'].strip(trim) and value['output'].strip(trim), nonempty_error)
+            nonempty_manuals.add(cache_key)
         # Only identity/extent is reused after this validation. Drop large text.
         value['markdown'], value['output'] = '', ''
 
-    def images(ref):
+    def images(ref, historical_commit=None, git_lookup=None, allow_missing_external=False):
         value = reader.blob(ref, parse=True)
         require(type(value) is list and len(value) == 3, 'BATCH_IMAGE_INVALID')
         for index, group in enumerate(value):
@@ -1111,14 +1388,33 @@ def _batch_material(reader, retained, base):
             for image in group['images']:
                 batch_exact(image, 'original origin observed emitted uses ref')
                 key = batch_canonical([image['original'], image['origin']])
-                require(key not in seen_images and image['ref'] and image['observed'], 'BATCH_IMAGE_INVALID')
+                require(key not in seen_images, 'BATCH_IMAGE_INVALID')
                 seen_images.add(key)
+                if allow_missing_external and image['origin'].get('kind') == 'external' and image['ref'] is None and image['observed'] is None:
+                    continue
+                require(image['ref'] and image['observed'], 'BATCH_IMAGE_INVALID')
                 require(image['ref']['sha256'] == image['observed']['sha256'] == image['emitted']['sha256']
                         and image['ref']['bytes'] == image['observed']['bytes'], 'BATCH_IMAGE_INVALID')
+                if historical_commit is not None:
+                    origin = image['origin']
+                    if origin['kind'] == 'repository':
+                        batch_exact(origin, 'kind commit path')
+                        require(origin['commit'] == historical_commit
+                                and git_lookup(batch_path(origin['path'])) == reader.blob(image['ref'])[1], 'BATCH_IMAGE_INVALID')
+                    else:
+                        batch_exact(origin, 'kind uri policy')
+                        require(origin['kind'] == 'external' and origin['policy'] == 'paired-read', 'BATCH_IMAGE_INVALID')
                 reader.blob(image['ref'])
 
+    page_prefix = f"shared-docs/guides/pages/{header['pageId']}/"
+    local_transform_uses_fragment = any(
+        b'{{fragments/' in reader.blob(file['ref'], raw_bytes=True)
+        for file in config['files']
+        if file['path'].startswith(page_prefix) and not file['path'].endswith(('/page.yaml', '/lock.yaml'))
+    )
     commits = [header['current'], header['oldNext'], base['pins']['source']]
     trees = []
+    raw_by_commit = {}
     for index, role in enumerate(('current', 'oldNext', 'target')):
         edge, inv = header['rawMaterialRefs'][index], header['inventoryRefs'][index]
         batch_exact(edge, 'role commit ref')
@@ -1127,20 +1423,76 @@ def _batch_material(reader, retained, base):
         tree, listing = raw_tree(edge['ref'], commits[index]), inventory(inv['ref'], commits[index])
         require(all(listing(f['path']) == f['oid'] for f in tree['entries']), 'BATCH_SOURCE_INVALID')
         consumed.update(f['path'] for f in tree['entries'])
+        raw_by_commit[commits[index]] = [(f['path'], f['oid']) for f in tree['entries']]
         trees.append(tree)
     batch_sorted(history['interval'], lambda o: o['commit'])
+    _batch_verify_equivalent_intervals(reader, config, header['targets'], commits, history, historical_rules[1])
+    interval_raws = []
     for observation in history['interval']:
-        batch_exact(observation, 'commit sourceFile rawRef inventoryRef manuals imagesRef diagnosticsRef dependencies outputStatus imageStatus')
+        fields = 'commit sourceFile rawRef inventoryRef manuals imagesRef diagnosticsRef dependencies outputStatus imageStatus'
+        if 'equivalentTo' in observation:
+            fields += ' equivalentTo'
+        batch_exact(observation, fields + (' historicalView' if 'historicalView' in observation else ''))
         raw = raw_tree(observation['rawRef'], observation['commit'])
+        raw_by_commit[observation['commit']] = [(f['path'], f['oid']) for f in raw['entries']]
+        interval_raws.append((observation, raw))
+    for observation, raw in interval_raws:
         listing = inventory(observation['inventoryRef'], observation['commit'])
         if git_inventory:
             require(all(listing(f['path']) == f['oid'] for f in raw['entries']), 'BATCH_SOURCE_INVALID')
             consumed.update(f['path'] for f in raw['entries'])
-        for output in observation['manuals']:
-            batch_exact(output, 'manual path ref')
-            manual(output['ref'], output)
-        images(observation['imagesRef'])
-        reader.object(observation['diagnosticsRef'], 'errors rawErrors reasons')
+        _batch_verify_historical_view(reader, historical_rules, config, commits, observation, raw, discovery_metadata)
+        historical_view = 'historicalView' in observation
+        if historical_view:
+            targets = sorted((row['manual'], row['path']) for row in header['targets'])
+            require(len(targets) == 2 and [row[0] for row in targets] == ['guides', 'guides-byoc']
+                    and sorted((row['manual'], row['path']) for row in observation['manuals']) == targets,
+                    'BATCH_HISTORICAL_VIEW_BINDING')
+        diagnostics = reader.object(observation['diagnosticsRef'], 'errors rawErrors reasons')
+        errors = diagnostics['errors'] + diagnostics['rawErrors']
+        has_image_fetch_failed = any(e['code'] == 'IMAGE_FETCH_FAILED' for e in diagnostics['errors'])
+        collateral_interval = (collateral_history is not None and observation['sourceFile'] == config['sourceFile']
+                               and any(entry['path'] == config['sourceFile'] for entry in raw['entries'])
+                               and not diagnostics['rawErrors'] and not diagnostics['reasons'] and diagnostics['errors']
+                               and all(e['code'] in _COLLATERAL_RENDER_ERRORS for e in diagnostics['errors'])
+                               and all(d['state'] == 'resolved' for d in observation['dependencies'])
+                               and (observation['outputStatus'] == 'error' and observation['imageStatus'] == 'unavailable'
+                                    or has_image_fetch_failed and observation['outputStatus'] == 'observed' and observation['imageStatus'] == 'unavailable'))
+        if collateral_interval:
+            if observation['outputStatus'] == 'error':
+                require(sorted((row['manual'], row['path']) for row in observation['manuals']) ==
+                        sorted((row['manual'], row['path']) for row in header['targets']),
+                        'BATCH_COLLATERAL_HISTORY_INVALID')
+                for row in observation['manuals']:
+                    batch_exact(row, 'manual path ref')
+                    leaf = reader.object(row['ref'], 'manual path markdown output headings references')
+                    require(leaf == dict(manual=row['manual'], path=row['path'], markdown='', output=None,
+                                         headings=[], references=[]), 'BATCH_COLLATERAL_HISTORY_INVALID')
+            else:
+                for output in observation['manuals']:
+                    batch_exact(output, 'manual path ref')
+                    manual(output['ref'], output)
+            if not has_image_fetch_failed:
+                require(reader.blob(observation['imagesRef'], parse=True) ==
+                        [dict(role=role, images=[]) for role in ('current', 'oldNext', 'target')], 'BATCH_COLLATERAL_HISTORY_INVALID')
+            first_parent = (parents.get(observation['commit']) or [None])[0]
+            same_raw_as_first_parent = (not local_transform_uses_fragment and first_parent is not None
+                                        and first_parent in raw_by_commit
+                                        and raw_by_commit[first_parent] == raw_by_commit[observation['commit']])
+            if same_raw_as_first_parent and collateral_errors is not None:
+                collateral_errors.extend(e['code'] for e in diagnostics['errors'])
+            else:
+                collateral_history.add(observation['commit'])
+        else:
+            require(observation['outputStatus'] == observation['imageStatus'] == 'observed'
+                    and not errors and not diagnostics['reasons']
+                    and all(d['state'] == 'resolved' for d in observation['dependencies']), 'BATCH_INTERVAL_OBSERVATION_INVALID')
+            for output in observation['manuals']:
+                batch_exact(output, 'manual path ref')
+                manual(output['ref'], output, _EQUIVALENCE_ERROR if 'equivalentTo' in observation else
+                       'BATCH_HISTORICAL_VIEW_BINDING' if historical_view else None)
+        images(observation['imagesRef'], observation['commit'] if historical_view else None, listing,
+               allow_missing_external=collateral_interval and has_image_fetch_failed)
     if git_inventory:
         git_inventory.finish()
         require([o['commit'] for o in history['interval']] == _batch_render_commits(parents, *commits, legacy=not exact_history),
@@ -1148,20 +1500,44 @@ def _batch_material(reader, retained, base):
         paths = sorted(consumed, key=lambda path: path.encode('utf-8'))
         for lookup, absent in inventories.values():
             require(absent == [path for path in paths if lookup(path) is None], 'BATCH_SOURCE_ABSENCE_INVALID')
-    for output in header['renderedManualRefs']:
-        batch_exact(output, 'role manual path ref')
-        manual(output['ref'], output)
-    images(header['imagesRef'])
+    diagnostics = reader.object(header['diagnosticsRef'], 'errors rawErrors reasons')
     projection = reader.object(header['projectionRef'], 'pageId observations promotionAnchors sourceAnchors')
     require(projection['pageId'] == header['pageId'] and len(projection['observations']) == 3, 'BATCH_PROJECTION_INVALID')
+    collateral_endpoint = (collateral_errors is not None and not local_transform_uses_fragment
+                           and not diagnostics['rawErrors'] and not diagnostics['reasons'] and bool(diagnostics['errors'])
+                           and all(e['code'] in _COLLATERAL_RENDER_ERRORS for e in diagnostics['errors']))
+    endpoint_has_image_fetch_failed = collateral_endpoint and any(e['code'] == 'IMAGE_FETCH_FAILED' for e in diagnostics['errors'])
+    if collateral_endpoint:
+        collateral_errors.extend(e['code'] for e in diagnostics['errors'])
+    else:
+        require(diagnostics == {'errors': [], 'rawErrors': [], 'reasons': []}, 'BATCH_MATERIAL_DIAGNOSTICS')
+    role_status = {}
     for index, observation in enumerate(projection['observations']):
         batch_exact(observation, 'role commit sourceFile consumed manuals dependencies outputStatus imageStatus hasChannelRules')
-        require(observation['role'] == ('current', 'oldNext', 'target')[index] and observation['commit'] == commits[index]
-                and observation['consumed'] == trees[index]['entries'] and observation['outputStatus'] == observation['imageStatus'] == 'observed', 'BATCH_PROJECTION_INVALID')
+        role_name = ('current', 'oldNext', 'target')[index]
+        require(observation['role'] == role_name and observation['commit'] == commits[index]
+                and observation['consumed'] == trees[index]['entries'], 'BATCH_PROJECTION_INVALID')
+        if collateral_endpoint:
+            require(any(entry['path'] == config['sourceFile'] for entry in trees[index]['entries'])
+                    and all(d['state'] == 'resolved' for d in observation['dependencies'])
+                    and (observation['outputStatus'] == observation['imageStatus'] == 'observed'
+                         or observation['outputStatus'] == 'error' and observation['imageStatus'] == 'unavailable'
+                         or endpoint_has_image_fetch_failed and observation['outputStatus'] == 'observed' and observation['imageStatus'] == 'unavailable'),
+                    'BATCH_PROJECTION_INVALID')
+        else:
+            require(observation['outputStatus'] == observation['imageStatus'] == 'observed', 'BATCH_PROJECTION_INVALID')
+        role_status[role_name] = observation['outputStatus']
         for output in observation['manuals']:
             require(any(r['role'] == observation['role'] and all(r[k] == output[k] for k in ('manual', 'path', 'ref')) for r in header['renderedManualRefs']), 'BATCH_PROJECTION_INVALID')
-    diagnostics = reader.object(header['diagnosticsRef'], 'errors rawErrors reasons')
-    require(diagnostics == {'errors': [], 'rawErrors': [], 'reasons': []}, 'BATCH_MATERIAL_DIAGNOSTICS')
+    for output in header['renderedManualRefs']:
+        batch_exact(output, 'role manual path ref')
+        if collateral_endpoint and role_status.get(output['role']) == 'error':
+            leaf = reader.object(output['ref'], 'manual path markdown output headings references')
+            require(leaf == dict(manual=output['manual'], path=output['path'], markdown='', output=None,
+                                 headings=[], references=[]), 'BATCH_MANUAL_INVALID')
+        else:
+            manual(output['ref'], output)
+    images(header['imagesRef'], allow_missing_external=endpoint_has_image_fetch_failed)
     if 'detailRef' in header:
         detail = reader.object(header['detailRef'], 'kind pageId configPaths targets observations')
         require(detail['kind'] == 'guides-batch-material-detail-v1' and detail['pageId'] == header['pageId']
@@ -1185,18 +1561,27 @@ def _batch_material(reader, retained, base):
                         and isinstance(block['summary'], str) and isinstance(block['languages'], list)
                         and all(v is None or isinstance(v, str) for v in block['languages']), 'BATCH_MATERIAL_DETAIL_INVALID')
             endpoint_diagnostics = reader.object(endpoint['diagnosticsRef'], 'errors rawErrors reasons')
-            require(endpoint_diagnostics == {'errors': [], 'rawErrors': [], 'reasons': []}, 'BATCH_MATERIAL_DIAGNOSTICS')
+            if collateral_endpoint:
+                require(not endpoint_diagnostics['rawErrors'] and not endpoint_diagnostics['reasons']
+                        and all(e['code'] in _COLLATERAL_RENDER_ERRORS for e in endpoint_diagnostics['errors']),
+                        'BATCH_MATERIAL_DIAGNOSTICS')
+            else:
+                require(endpoint_diagnostics == {'errors': [], 'rawErrors': [], 'reasons': []}, 'BATCH_MATERIAL_DIAGNOSTICS')
     return header, [p['pageId'] for p in config['registry']]
 
 
 def _batch_verify_source_edge_proofs(reader, report, ledger, history):
     """Validate narrow merged feature exceptions from retained raw evidence."""
-    pairs, copies = {}, []
+    pairs, copies, at_locks = {}, [], []
     fields = 'commit parent oldPath newPath oldOid newOid oldMode newMode rangeIds associationResult introductionOid seedKey evidenceRefs evidence reasons'
     for index, edge in enumerate(ledger):
         restored = edge.get('associationResult') == 'restored'
         copied = edge.get('associationResult') == 'copied'
-        batch_exact(edge, fields + (' restorationRef' if restored else ' copyRef' if copied else ''))
+        at_lock = 'atLockRef' in edge
+        require(not at_lock or edge['associationResult'] == 'complete', 'BATCH_SOURCE_EDGE_PROOF_INVALID')
+        batch_exact(edge, fields + (' restorationRef' if restored else ' copyRef' if copied else ' atLockRef' if at_lock else ''))
+        if at_lock:
+            at_locks.append((index, edge))
         for ref in edge['evidenceRefs']:
             reader.blob(ref)
         if restored:
@@ -1204,13 +1589,14 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
             pairs.setdefault(proof_ref['sha256'], []).append((index, edge))
         if copied:
             copies.append((index, edge))
-    if not pairs and not copies:
+    at_lock_clues = [clue for clue in report['dependencies'] if any(e.startswith('at-lock:') for e in clue['evidence'])]
+    if not pairs and not copies and not at_locks and not at_lock_clues:
         return {}
 
     def checked(condition):
         require(condition, 'BATCH_SOURCE_EDGE_PROOF_INVALID')
 
-    checked(len(history) <= 50_000 and len(pairs) + len(copies) <= 1000)
+    checked(len(history) <= 50_000 and len(pairs) + len(copies) + len(at_locks) <= 1000)
     graph = {}
     for entry in batch_sorted(history, lambda row: row['oid']):
         batch_exact(entry, 'oid parents')
@@ -1254,17 +1640,28 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
             ancestor_sets[key] = seen
         return ancestor_sets[key]
 
-    def file(git, c, path):
-        tree = commit(git, c)[0]
+    def tree_entries(git, oid_at_tree):
+        key = git['sha256'], oid_at_tree
+        if key not in trees:
+            ref = git_ref(git, oid_at_tree, 'tree')
+            trees[key] = reader.blob(ref, git_kind='tree', git_oid=oid_at_tree)
+        return trees[key]
+
+    def path_identity(git, c, path, source=True):
+        if source:
+            tree = commit(git, c)[0]
+        else:
+            tree = reader.blob(git_ref(git, c, 'commit'), git_kind='commit', git_oid=c)[0]
         identity = b'40000', tree
         for name in path.split('/'):
             checked(identity[0] == b'40000')
-            key = git['sha256'], identity[1]
-            if key not in trees:
-                ref = git_ref(git, identity[1], 'tree')
-                trees[key] = reader.blob(ref, git_kind='tree', git_oid=identity[1])
-            identity = trees[key].get(name)
+            identity = tree_entries(git, identity[1]).get(name)
             checked(identity is not None)
+        return identity
+
+    def file(git, c, path, source=True):
+        identity = path_identity(git, c, path, source)
+        checked(identity[0] in (b'100644', b'100755'))
         ref = git_ref(git, identity[1], 'blob')
         checked(reader.blob(ref)[1] == identity[1])
         return identity
@@ -1285,14 +1682,19 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
                 and type(pull['merged_at']) is str and bool(pull['merged_at']) and pull['head']['sha'] == head
                 and pull['base']['ref'] == 'v3.0.x' and fixed_repository(pull))
 
-    def pull_observation(proof, path, merge, head, earlier, edge):
+    def pull_observation(proof, path, merge, head, earlier, edge, expected_blob=None):
         number = proof['number']
         direct = reply(proof['detailRef'], f'/pulls/{number}', edge['evidence'])
         files = reply(proof['filesRef'], f'/pulls/{number}/files?per_page=100&page=1', edge['evidence'])
         checked(related(direct, number, head) and direct['merged'] is True and direct['merge_commit_sha'] == merge and direct['base']['sha'] in earlier)
         checked(type(files) is list and type(direct['changed_files']) is int and len(files) == direct['changed_files'] < 100)
         names = [batch_path(item['filename']) for item in files]
-        checked(len(set(names)) == len(names) and path not in names)
+        checked(len(set(names)) == len(names))
+        if expected_blob is None:
+            checked(path not in names)
+        else:
+            matched = [item for item in files if item['filename'] == path]
+            checked(len(matched) == 1 and matched[0]['status'] == 'modified' and matched[0]['sha'] == expected_blob)
         for item in files:
             previous = item.get('previous_filename')
             if previous is not None:
@@ -1479,16 +1881,134 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
         label = f"{index}:{edge['parent']}:{edge['commit']}:{path}"
         for c in coverage:
             obligations[(c['pageId'], label)] = edge
+    verified_registries = set()
+
+    def verify_registry(git):
+        key = git['sha256']
+        if key in verified_registries:
+            return
+        master = report['pins']['master']
+        root = 'shared-docs/guides/pages'
+        mode, tree = path_identity(git, master, root, source=False)
+        checked(mode == b'40000')
+        configured = tree_entries(git, tree)
+        checked(set(configured) == set(pages) and all(mode == b'40000' for mode, _ in configured.values()))
+        for page_id, page in pages.items():
+            checked(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', page_id) and oid(page['current']) and oid(page['oldNext']))
+            prefix = f'{root}/{page_id}/'
+            def config_bytes(name):
+                _, object_id = file(git, master, prefix + name, source=False)
+                return reader.blob(git_ref(git, object_id, 'blob'), raw_bytes=True)
+            lock = lock_bytes(page['current'], page['oldNext'])
+            checked(config_bytes('lock.yaml') in (lock, lock[:-1]))
+            # Only plain source stanzas can authorize this narrow proof.
+            try:
+                config = config_bytes('page.yaml').decode('utf-8', errors='strict')
+            except UnicodeDecodeError:
+                checked(False)
+            body = [line for line in config.splitlines() if line.strip() and not line.lstrip().startswith('#')]
+            top = [i for i, line in enumerate(body) if not line.startswith(' ')]
+            names = []
+            for i in top:
+                match = re.fullmatch(r'(schema_version|source|metadata|publish|transforms):.*', body[i])
+                checked(match is not None)
+                names.append(match[1])
+            checked(top and top[0] == 0 and len(names) == len(set(names)) and {'schema_version', 'source', 'publish'} <= set(names))
+            idx = names.index('source')
+            first, last = top[idx], top[idx+1] if idx+1 < len(top) else len(body)
+            source_file = page['sourceFile']
+            checked(batch_path(source_file).startswith('site/en/') and re.fullmatch(r'[A-Za-z0-9_./-]+', source_file)
+                    and body[first:last] == ['source:', f'  file: {source_file}'])
+        verified_registries.add(key)
+
+    pages = {page['pageId']: page for page in report['pages']}
+    checked(len(pages) == len(report['pages']) and len(at_lock_clues) == len(at_locks))
+    verified_copies = {}
+    for (page_id, _), edge in obligations.items():
+        if edge['associationResult'] == 'copied':
+            key = (page_id, edge['commit'], edge['parent'], edge['newPath'])
+            verified_copies.setdefault(key, []).append(edge)
+    for index, edge in at_locks:
+        ref = batch_ref(edge['atLockRef'])
+        proof = reader.object(ref, 'pageId detailRef filesRef associationRef')
+        page = pages.get(proof['pageId'])
+        checked(page is not None and proof['pageId'] in edge['rangeIds'] and len(edge['evidenceRefs']) == 1 and not edge['reasons'])
+        path = batch_path(edge['newPath'])
+        checked(path == page['sourceFile'] == edge['oldPath'] and edge['oldOid'] != edge['newOid']
+                and edge['oldMode'] in ('100644', '100755') and edge['newMode'] in ('100644', '100755'))
+        git = edge['evidenceRefs'][0]
+        merge, base = edge['commit'], edge['parent']
+        parents = commit(git, merge)[1]
+        checked(len(parents) == 2 and parents[0] == base)
+        head = parents[1]
+        seed = seeds.get(edge['seedKey'])
+        checked(seed is not None and seed['kind'] == 'pr' and seed['pr']['mergeCommit'] == edge['introductionOid'] == merge)
+        number = seed['pr']['number']
+        checked(type(number) is int and number > 0 and edge['seedKey'] == f'pr:{number}')
+        verify_registry(git)
+        reachable = ancestors(git, target)
+        checked(all(row['oldNext'] in reachable and row['current'] in ancestors(git, row['oldNext']) for row in pages.values()))
+        expected_range_ids = sorted(page_id for page_id, row in pages.items() if merge not in ancestors(git, row['oldNext']))
+        checked(edge['rangeIds'] == expected_range_ids)
+        old = page['oldNext']
+        old_ancestors = ancestors(git, old)
+        members = reachable - old_ancestors
+        pre_merge = ancestors(git, merge) - old_ancestors
+        checked(old in reachable and merge in members and head in members
+                and 0 < len(pre_merge) <= 128
+                and old in ancestors(git, head) and old not in ancestors(git, base))
+        carried = edge['newMode'].encode(), edge['newOid']
+        values = {}
+        def value(c):
+            if c not in values:
+                values[c] = file(git, c, path)
+            return values[c]
+        checked(all(value(c) == carried for c in (old, head, merge))
+                and value(base) == (edge['oldMode'].encode(), edge['oldOid']))
+        direct = pull_observation({**proof, 'number': number}, path, merge, head, {base}, edge, carried[1])
+        check_association(proof['associationRef'], edge, direct, head)
+        for child in pre_merge:
+            parents = commit(git, child)[1]
+            checked(parents)
+            for parent in parents:
+                before, after = value(parent), value(child)
+                if before == after or (child, parent) == (merge, base):
+                    continue
+                matches = verified_copies.get((proof['pageId'], child, parent, path), [])
+                checked(len(matches) == 1 and before == (matches[0]['oldMode'].encode(), matches[0]['oldOid'])
+                        and after == (matches[0]['newMode'].encode(), matches[0]['newOid']))
+        evidence = sorted([f'at-lock:{ref["sha256"]}', f'pr-file:{number}:modified:{carried[1]}'])
+        matching = [clue for clue in at_lock_clues if clue == {'pageIds': [proof['pageId']], 'seedKeys': [edge['seedKey']],
+                    'paths': [path], 'evidence': evidence, 'reasons': ['PR_PATH_REQUIRES_COLLECTOR']}]
+        checked(len(matching) == 1)
+        at_lock_clues.remove(matching[0])
+        # The certificate does not discharge the ordinary source transition.
+        # Require the same per-page raw consumption obligations at verification.
+        for page_id in edge['rangeIds']:
+            label = f'{index}:{base}:{merge}:{path}'
+            checked((page_id, label) not in obligations)
+            obligations[(page_id, label)] = edge
+    checked(not at_lock_clues)
     return obligations
 
 
-def _batch_verify_proved_edge_obligation(reader, obligation, header, edge):
+def _batch_require_pr_path_proofs(report, proved):
+    reason = 'PR_PATH_REQUIRES_COLLECTOR'
+    pending = [clue for clue in report['dependencies'] if reason in clue['reasons']]
+    require(reason not in report['reasons'] or pending, 'BATCH_SOURCE_EDGE_PROOF_INVALID')
+    certified = {f"at-lock:{edge['atLockRef']['sha256']}" for edge in proved.values() if 'atLockRef' in edge}
+    for clue in pending:
+        markers = [entry for entry in clue['evidence'] if entry.startswith('at-lock:')]
+        require(len(markers) == 1 and markers[0] in certified, 'BATCH_SOURCE_EDGE_PROOF_INVALID')
+
+
+def _batch_verify_proved_edge_obligation(reader, obligation, header, edge, deferred=False):
     reason = 'BATCH_SOURCE_EDGE_PROOF_INVALID'
-    subtype = edge.get('restorationRef') or edge['copyRef']
+    subtype = edge.get('restorationRef') or edge.get('copyRef') or edge['atLockRef']
     require(obligation['range'] == {'from': header['oldNext'], 'to': header['base']['pins']['source']}
             and obligation['seedKey'] == edge['seedKey']
             and obligation['supportRefs'] == sorted(edge['evidenceRefs'] + [subtype], key=lambda r: r['sha256']), reason)
-    history = reader.blob(header['historyRef'], parse=True)
+    history = reader.blob(header['historyRef'], parse=True, transient=True)
     raw_refs = [(r['commit'], r['ref']) for r in header['rawMaterialRefs']]
     raw_refs.extend((r['commit'], r['rawRef']) for r in history['interval'])
     used = False
@@ -1501,10 +2021,108 @@ def _batch_verify_proved_edge_obligation(reader, obligation, header, edge):
             consumed = [entry for entry in raw['entries'] if entry['path'] == edge['newPath']]
             require(len(consumed) <= 1 and all(entry['oid'] == oid_at_path for entry in consumed), reason)
             used = used or bool(consumed)
+    if deferred:
+        require(obligation['consumedPaths'] == ([edge['newPath']] if used else []), reason)
+        return
     copied = edge['associationResult'] == 'copied'
     require(obligation['status'] == ('consumed' if used and not copied else 'irrelevant')
             and obligation['reason'] == ('EXACT_UPSTREAM_COPY' if copied else 'ACTUAL_CONSUMED_PATH' if used else 'COMPLETE_CONSUMPTION_ABSENCE')
             and obligation['consumedPaths'] == ([edge['newPath']] if used else []), reason)
+
+
+def _batch_isolated_obligations(ledger, pages, traces, partial, members, selected_seeds):
+    """Independently verify all source edges when accepting collateral failures.
+    Every document edge incident on a partial trace is a possible dependency."""
+    roots = {page['sourceFile'] for page in pages}
+    source_by_page = {page['pageId']: page['sourceFile'] for page in pages if 'pageId' in page}
+    expected, connected = {}, {}
+    member_seeds = set()
+    reason = 'BATCH_COLLATERAL_EDGE_UNPROVEN'
+    def document_path(path):
+        return path.startswith('site/en/') and (path.endswith(('.md', '.mdx')) or
+               path.startswith('site/en/fragments/') or path in roots)
+
+    for index, edge in enumerate(ledger):
+        paths = (edge['oldPath'], edge['newPath'])
+        changed = [p for p in paths if p is not None]
+        if any(not document_path(p) and not _batch_non_consumable_repo_path(p) for p in changed):
+            require(all(not partial.get(page, set()).intersection((edge['parent'], edge['commit']))
+                        for page in edge['rangeIds']), reason)
+        if not any(document_path(p) for p in changed):
+            continue
+        require(edge['associationResult'] in ('complete', 'restored', 'copied'), reason)
+        for page in edge['rangeIds']:
+            reads = traces[page]
+            parent, commit = edge['parent'], edge['commit']
+            require(commit in reads and (parent is None or parent in reads), reason)
+            before = reads[parent].get(paths[0]) if parent and paths[0] else None
+            after = reads[commit].get(paths[1]) if paths[1] else None
+            require((not before or before == edge['oldOid']) and (not after or after == edge['newOid']), reason)
+            consumed = sorted({p for p, oid_at_path in zip(paths, (before, after)) if oid_at_path})
+            stopped = partial.get(page, ())
+            page_source = source_by_page.get(page)
+            may_consume_stopped = (page_source is None or any(
+                p is not None and (p == page_source or p.startswith('site/en/fragments/')) for p in paths
+            ))
+            if edge['associationResult'] == 'copied':
+                status, why = 'irrelevant', 'EXACT_UPSTREAM_COPY'
+            elif may_consume_stopped and (parent in stopped or commit in stopped):
+                status, why = 'held', 'INCOMPLETE_HISTORICAL_READS'
+            elif consumed:
+                status, why = 'consumed', 'ACTUAL_CONSUMED_PATH'
+            else:
+                status, why = 'irrelevant', 'COMPLETE_CONSUMPTION_ABSENCE'
+            if status != 'irrelevant':
+                seed = edge['seedKey']
+                require(seed and edge['introductionOid'] and edge['evidence'] and edge['evidenceRefs'], reason)
+                connected.setdefault(seed, set()).add(page)
+                if page in members:
+                    require(status == 'consumed', reason)
+                    member_seeds.add(seed)
+            label = f"{index}:{parent or 'root'}:{commit}:{paths[1] or paths[0]}"
+            expected[(page, label)] = (status, why, edge['seedKey'], consumed)
+    require(member_seeds == selected_seeds and all(not group.intersection(members) or group <= members
+            for group in connected.values()), reason)
+    return expected
+
+
+def _batch_verify_adoption_boundary(reader, headers, members):
+    """Recheck possible cross-component anchor adoption from all target outputs."""
+    projections = {page: reader.blob(header['projectionRef'], parse=True) for page, header in headers.items()}
+    unrendered_collateral = {
+        page for page, projection in projections.items()
+        if page not in members and projection['observations'][2].get('outputStatus', 'observed') != 'observed'
+    }
+    if unrendered_collateral:
+        for member in members:
+            for relation in projections[member]['promotionAnchors']:
+                require(relation['status'] == 'confirmed' and relation['kind'] == 'unchanged',
+                        'BATCH_COLLATERAL_ADOPTION_UNPROVEN')
+    for source, projection in projections.items():
+        if source in unrendered_collateral:
+            continue
+        for manual in projection['observations'][2]['manuals']:
+            output = reader.blob(manual['ref'], parse=True)
+            for reference in output['references']:
+                url = reference['url']
+                if '#' not in url or re.match(r'^(?:[a-z][a-z0-9+.-]*:|//)', url, re.I):
+                    continue
+                try:
+                    parts = urllib.parse.urlsplit(urllib.parse.urljoin('https://batch.invalid/' + source, url))
+                    require(not re.search(r'%(?![0-9a-fA-F]{2})', parts.path + '#' + parts.fragment), 'BATCH_COLLATERAL_ROUTE_UNPROVEN')
+                    route = urllib.parse.unquote(parts.path, errors='strict').removeprefix('/')
+                    fragment = urllib.parse.unquote(parts.fragment, errors='strict')
+                except (ValueError, UnicodeError):
+                    raise Hold('BATCH_COLLATERAL_ROUTE_UNPROVEN')
+                if route not in projections or (source in members) == (route in members):
+                    continue
+                if route in unrendered_collateral:
+                    raise Hold('BATCH_COLLATERAL_ADOPTION_UNPROVEN')
+                for relation in projections[route]['promotionAnchors']:
+                    if relation['manual'] == manual['manual']:
+                        require(relation['status'] == 'confirmed' and
+                                not (relation['kind'] == 'renamed' and relation.get('after', {}).get('anchor') == fragment),
+                                'BATCH_COLLATERAL_ADOPTION_UNPROVEN')
 
 
 def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
@@ -1533,16 +2151,28 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
     ledger = reader.blob(discovery['edgeLedgerRef'], parse=True)
     history = reader.blob(discovery['introductionOrderRef'], parse=True)
     proved = _batch_verify_source_edge_proofs(reader, report, ledger, history)
-    source_proof_refs = {(edge.get('restorationRef') or edge['copyRef'])['sha256'] for edge in proved.values()}
+    _batch_require_pr_path_proofs(report, proved)
+    source_proof_refs = {(edge.get('restorationRef') or edge.get('copyRef') or edge['atLockRef'])['sha256'] for edge in proved.values()}
     source_proof_keys = set(proved)
     materials = reader.object(control['materialRoot'], 'base pages')
     require(materials['base'] == base and batch_digest('materials', materials) == control['materialDigest'], 'BATCH_MATERIAL_BINDING_INVALID')
     batch_sorted(materials['pages'], lambda p: p['pageId'])
     all_ids = [p['pageId'] for p in materials['pages']]
     require(all_ids == sorted([p['pageId'] for p in report['pages']], key=lambda s: s.encode()), 'BATCH_REGISTRY_INVALID')
-    headers = {}
+    headers, partial, collateral_pages, traces = {}, {}, set(), {}
+    historical_rules = _batch_load_historical_rules()
     for retained in materials['pages']:
-        header, registry = _batch_material(reader, retained, base)
+        page_id = retained['pageId']
+        deferred = set() if page_id not in members else None
+        collateral = [] if page_id not in members else None
+        traces[page_id] = {}
+        header, registry = _batch_material(reader, retained, base, collateral_history=deferred,
+                                           collateral_errors=collateral, source_traces=traces[page_id],
+                                           historical_rules=historical_rules)
+        if deferred:
+            partial[page_id] = deferred
+        if collateral:
+            collateral_pages.add(page_id)
         require(registry == all_ids, 'BATCH_REGISTRY_INVALID')
         headers[retained['pageId']] = header
     closure = reader.object(control['closureRef'], 'base discoveryDigest allMaterialDigest memberIds consideredPageIds componentIds seedKeys intervalRefs obligationRefs adoptionRef namespaceRef dispositionsRef')
@@ -1552,18 +2182,28 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
         interval = reader.object(ref, 'base pageId intervals historyRef')
         require(interval['base'] == base and interval['pageId'] in members, 'BATCH_CLOSURE_INVALID')
         require(interval['historyRef'] == headers[interval['pageId']]['historyRef'], 'BATCH_CLOSURE_INVALID')
+    expected_edges = (_batch_isolated_obligations(ledger, report['pages'], traces, partial, set(members), set(closure['seedKeys']))
+                      if (partial or collateral_pages) else None)
+    if len(members) < len(headers):
+        _batch_verify_adoption_boundary(reader, headers, set(members))
     for ref in closure['obligationRefs']:
         obligation = reader.object(ref, 'base pageId range edge seedKey status consumedPaths supportRefs reason')
-        require(obligation['base'] == base and obligation['pageId'] in all_ids and obligation['status'] in ('consumed', 'irrelevant'), 'BATCH_CLOSURE_INVALID')
+        require(obligation['base'] == base and obligation['pageId'] in all_ids, 'BATCH_CLOSURE_INVALID')
         key = obligation['pageId'], obligation['edge']
+        if expected_edges is not None:
+            require(expected_edges.pop(key, None) == (obligation['status'], obligation['reason'], obligation['seedKey'],
+                                                       obligation['consumedPaths']), 'BATCH_COLLATERAL_EDGE_UNPROVEN')
+        else:
+            require(obligation['status'] in ('consumed', 'irrelevant'), 'BATCH_CLOSURE_INVALID')
         proved_edge = proved.pop(key, None)
         if proved_edge:
-            _batch_verify_proved_edge_obligation(reader, obligation, headers[obligation['pageId']], proved_edge)
+            _batch_verify_proved_edge_obligation(reader, obligation, headers[obligation['pageId']], proved_edge, deferred=obligation['status'] == 'held')
         else:
             require(key not in source_proof_keys and not any(support['sha256'] in source_proof_refs for support in obligation['supportRefs']),
                     'BATCH_SOURCE_EDGE_PROOF_INVALID')
         for support in obligation['supportRefs']:
             reader.blob(support)
+    require(not expected_edges, 'BATCH_COLLATERAL_EDGE_UNPROVEN')
     require(not proved, 'BATCH_SOURCE_EDGE_PROOF_INVALID')
     adoption = reader.object(closure['adoptionRef'], 'base dependencies')
     namespace = reader.object(closure['namespaceRef'], 'base destinations')
@@ -1675,9 +2315,9 @@ def batch_archive_admission(members):
     total = 0
     for name, raw in members:
         batch_path(name)
-        require(len(raw) <= 1024**2, 'BATCH_ARCHIVE_ENTRY_LIMIT')
+        require(len(raw) <= 16 * 1024**2, 'BATCH_ARCHIVE_ENTRY_LIMIT')
         total += len(raw)
-        require(total <= 16 * 1024**2, 'BATCH_ARCHIVE_EXPANDED_LIMIT')
+        require(total <= 64 * 1024**2, 'BATCH_ARCHIVE_EXPANDED_LIMIT')
     return total
 
 

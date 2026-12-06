@@ -1,0 +1,299 @@
+{
+  "schemaVersion": "1.0",
+  "category": "CloudManagement",
+  "group": "PrivateLink",
+  "commands": [
+    {
+      "command": "zilliz privatelink add-whitelist",
+      "h1": "add-whitelist",
+      "dir": "CloudManagement/CloudManagement-PrivateLink",
+      "baseName": "PrivateLink-addwhitelist",
+      "slug": "/cli/cli/PrivateLink-addwhitelist",
+      "sidebarLabel": "add-whitelist",
+      "title": "add-whitelist | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation adds region to PrivateLink endpoint whitelist.",
+      "synopsis": "zilliz privatelink add-whitelist [OPTIONS]",
+      "examples": "zilliz privatelink add-whitelist --project-id proj-xxxx --region-id aws-us-east-1",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会将区域添加到 PrivateLink Endpoint 白名单中。",
+          "options": {
+            "--project-id": "    项目 ID。",
+            "--region-id": "    要加入白名单的 Cloud 区域。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、PrivateLink エンドポイントのホワイトリストにリージョンを追加します。",
+          "options": {
+            "--project-id": "    Project ID。",
+            "--region-id": "    ホワイトリストに追加するクラウドリージョン。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Project ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Cloud region to whitelist."
+        }
+      ]
+    },
+    {
+      "command": "zilliz privatelink create",
+      "h1": "create",
+      "dir": "CloudManagement/CloudManagement-PrivateLink",
+      "baseName": "PrivateLink-create",
+      "slug": "/cli/cli/PrivateLink-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a PrivateLink endpoint.",
+      "synopsis": "zilliz privatelink create [OPTIONS]",
+      "examples": "zilliz privatelink create --project-id proj-xxxx --region-id aws-us-east-1 --endpoint-id vpce-xxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会创建一个 PrivateLink Endpoint。",
+          "options": {
+            "--project-id": "    **[必填]**\n\n    项目 ID。",
+            "--region-id": "    **[必填]**\n\n    Cloud 区域。",
+            "--endpoint-id": "    **[必填]**\n\n    VPC Endpoint ID（例如 vpce-xxxx）。",
+            "--gcp-project-id": "    GCP 项目 ID（仅 GCP）。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は PrivateLink エンドポイントを作成します。",
+          "options": {
+            "--project-id": "    プロジェクト ID。",
+            "--region-id": "    クラウドリージョン。",
+            "--endpoint-id": "    VPC エンドポイント ID（例: vpce-xxxx）。",
+            "--gcp-project-id": "    GCP プロジェクト ID（GCP のみ）。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Project ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Cloud region."
+        },
+        {
+          "kind": "option",
+          "flag": "--endpoint-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    VPC endpoint ID (e.g. vpce-xxxx)."
+        },
+        {
+          "kind": "option",
+          "flag": "--gcp-project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    GCP project ID (GCP only)."
+        }
+      ]
+    },
+    {
+      "command": "zilliz privatelink delete",
+      "h1": "delete",
+      "dir": "CloudManagement/CloudManagement-PrivateLink",
+      "baseName": "PrivateLink-delete",
+      "slug": "/cli/cli/PrivateLink-delete",
+      "sidebarLabel": "delete",
+      "title": "delete | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation deletes a PrivateLink endpoint.",
+      "synopsis": "zilliz privatelink delete [OPTIONS]",
+      "examples": "zilliz privatelink delete --project-id proj-xxxx --endpoint-id vpce-xxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除一个 PrivateLink Endpoint。",
+          "options": {
+            "--project-id": "    项目 ID。",
+            "--endpoint-id": "    要删除的 Endpoint ID。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は PrivateLink エンドポイントを削除します。",
+          "options": {
+            "--project-id": "    プロジェクト ID。",
+            "--endpoint-id": "    削除するエンドポイント ID。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Project ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--endpoint-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Endpoint ID to delete."
+        }
+      ]
+    },
+    {
+      "command": "zilliz privatelink list",
+      "h1": "list",
+      "dir": "CloudManagement/CloudManagement-PrivateLink",
+      "baseName": "PrivateLink-list",
+      "slug": "/cli/cli/PrivateLink-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists PrivateLink endpoints for a project.",
+      "synopsis": "zilliz privatelink list\n--project-id <value>\n[--api-key <value>]",
+      "examples": "zilliz -o json privatelink list --project-id proj-xxxx\n\n# Example output\n# {\n#   \"count\": 0,\n#   \"currentPage\": 1,\n#   \"endpoints\": [],\n#   \"pageSize\": 10\n# }",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作列出项目的 PrivateLink Endpoint。",
+          "title": "列出 | Cloud",
+          "sidebarLabel": "列出",
+          "h1": "列出",
+          "description": "列出项目的 PrivateLink Endpoint，包括 JSON 输出中的分页字段和 Endpoint 条目。",
+          "options": {
+            "--project-id": "    指定您要列出其 PrivateLink Endpoint 的项目 ID。\n\n    项目 ID。",
+            "--api-key": "    为此命令指定 API 密钥。此值会覆盖环境变量中的 API 密钥或已配置的 API 密钥。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、プロジェクトの PrivateLink エンドポイントを一覧表示します。",
+          "description": "JSON 出力で、ページネーション項目とエンドポイントエントリを含めて、プロジェクトの PrivateLink エンドポイントを一覧表示します。",
+          "options": {
+            "--project-id": "    一覧表示したい PrivateLink エンドポイントが属するプロジェクト ID を指定します。\n\n    プロジェクト ID。",
+            "--api-key": "    このコマンド用の API key を指定します。この値は、環境変数または設定済みの API key を上書きします。"
+          }
+        }
+      },
+      "description": "Lists PrivateLink endpoints for a project, including pagination fields and endpoint entries in JSON output.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the project ID whose PrivateLink endpoints you want to list.\n\n    Project ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies an API key for this command. This value overrides the environment or configured API key."
+        }
+      ]
+    },
+    {
+      "command": "zilliz privatelink list-services",
+      "h1": "list-services",
+      "dir": "CloudManagement/CloudManagement-PrivateLink",
+      "baseName": "PrivateLink-listservices",
+      "slug": "/cli/cli/PrivateLink-listservices",
+      "sidebarLabel": "list-services",
+      "title": "list-services | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists available PrivateLink endpoint services.",
+      "synopsis": "zilliz privatelink list-services [OPTIONS]",
+      "examples": "zilliz privatelink list-services\nzilliz privatelink list-services --region-id aws-us-east-1",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作列出可用的 PrivateLink Endpoint 服务。",
+          "options": {
+            "--region-id": "    按云区域筛选。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は利用可能な PrivateLink エンドポイントサービスを一覧表示します。",
+          "options": {
+            "--region-id": "    クラウドリージョンでフィルタリングします。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Filter by cloud region."
+        }
+      ]
+    }
+  ]
+}

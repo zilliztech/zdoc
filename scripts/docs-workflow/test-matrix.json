@@ -229,7 +229,8 @@
         "packages/docs-ui/src/en/inkeep.config.ts",
         "packages/chat-ui/src/components/GroundedMarkdown*",
         "packages/chat-ui/dist/**",
-        "packages/chat-ui/tsconfig.json"
+        "packages/chat-ui/tsconfig.json",
+        "packages/chat-ui/vite.config.ts"
       ],
       "focusedTests": [
         "pnpm vitest run packages/docs-ui/src/shared/utils/analytics.test.ts packages/docs-ui/src/shared/components/ChatPanel/ChatContext.test.tsx packages/docs-ui/src/shared/components/ChatPanel/sourceAnalytics.test.ts packages/docs-ui/src/shared/theme/Search/index.test.tsx packages/docs-ui/src/shared/theme/DocFeedback/index.test.tsx packages/docs-ui/src/en/inkeepEventBridge.test.ts packages/chat-ui/src/components/GroundedMarkdown.test.tsx",
@@ -250,6 +251,7 @@
         "packages/docs-tooling/src/reference/rest/meta/fragment-migration.json",
         "packages/docs-tooling/src/reference/rest/meta/titles.json",
         "packages/docs-tooling/src/reference/rest/meta/descriptions.json",
+        "packages/docs-tooling/src/reference/rest/meta/plane-config.json",
         "packages/docs-tooling/src/reference/rest/specLoader.js",
         "packages/docs-tooling/src/reference/rest/specLoader.test.js",
         "packages/docs-tooling/src/reference/rest/integratedSpecBuilder.js",
@@ -271,18 +273,26 @@
         "packages/docs-tooling/src/reference/rest/restCompletenessReceipt.js",
         "packages/docs-tooling/src/reference/rest/restCompletenessReceipt.test.js",
         "packages/docs-tooling/src/reference/rest/dualTargetStructure.contract.test.js",
+        "scripts/verify-rest-fragment-migration.mjs",
         "scripts/verify-rest-lifecycle-evidence.mjs",
         "packages/docs-tooling/src/reference/rest/customAttributes.contract.test.js",
         "packages/docs-tooling/src/reference/rest/refGen.next-channel.test.js",
         "packages/docs-tooling/src/reference/rest/templates/**",
-        "packages/docs-tooling/src/reference/rest/templates/reference.mdx"
+        "packages/docs-tooling/src/reference/rest/templates/reference.mdx",
+        "packages/docs-tooling/src/reference/rest/conformance/suites/**",
+        "packages/docs-tooling/src/reference/rest/conformance/fragmentQualityScan.mjs",
+        "packages/docs-tooling/src/reference/rest/conformance/fragment-lint.test.mjs",
+        "packages/docs-tooling/src/reference/rest/conformance/fragment-quality-baseline.json"
       ],
       "focusedTests": [
         "node --test packages/docs-tooling/src/reference/rest/integratedSpecBuilder.test.js packages/docs-tooling/src/reference/rest/integratedSpecArtifacts.test.js packages/docs-tooling/src/reference/rest/fragmentCollection.test.js packages/docs-tooling/src/reference/rest/index.integrated-spec.test.js packages/docs-tooling/src/reference/rest/restCompletenessReceipt.test.js packages/docs-tooling/src/reference/rest/restDerivationManifest.test.js packages/docs-tooling/src/reference/rest/refGen.route-scope.test.js packages/docs-tooling/src/reference/rest/specLoader.test.js packages/docs-tooling/src/reference/rest/refGen.next-channel.test.js packages/docs-tooling/src/reference/rest/lifecycle.test.js packages/docs-tooling/src/reference/rest/milvusTargetHygiene.test.js packages/docs-tooling/src/reference/rest/refGen.beta-tier.test.js packages/docs-tooling/src/reference/rest/refGen.availability.test.js",
         "node --test packages/docs-tooling/src/reference/rest/conformance/inventory/inventory.test.mjs",
         "node --test scripts/rest-upstream/assert-track-projection.test.js",
         "node packages/docs-tooling/src/reference/rest/refGen.plane.test.js",
-        "node packages/docs-tooling/src/reference/rest/refGen.lang-filter.test.js"
+        "node packages/docs-tooling/src/reference/rest/refGen.lang-filter.test.js",
+        "node --test packages/docs-tooling/src/reference/rest/conformance/fragment-lint.test.mjs",
+        "node --test packages/docs-tooling/src/reference/rest/conformance/suites/cases-integrity.test.mjs",
+        "node --test packages/docs-tooling/src/reference/rest/conformance/suites/goldens-integrity.test.mjs"
       ],
       "harnesses": [
         "pnpm test:rest-publication-contract"
@@ -291,7 +301,98 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "REST OpenAPI fragments feed fragment migration, lifecycle evidence, integrated specs, and publication artifacts; the zh title table (titles.json) is written by the refresh land step alongside fragment changes."
+      "reason": "REST OpenAPI fragments feed fragment migration, lifecycle evidence, integrated specs, and publication artifacts; the zh title table (titles.json) is written by the refresh land step alongside fragment changes, and plane-config.json carries the control-plane keyword routing consumed at build time (tag slug) and runtime (endpoint path)."
+    },
+    {
+      "id": "cli-reference-fragments",
+      "paths": [
+        "packages/docs-tooling/src/reference/cli/**"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/reference/cli/cliFragments.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/cliGen.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/cliDerivationManifest.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/scripts/shadow-audit.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:cli-publication-contract",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "CLI reference fragments are the source truth for the generated trilingual CLI pages; the contract gate validates the five schemas, inventory, generator, and derivation manifest so a fragment change cannot silently drift from the generator."
+    },
+    {
+      "id": "agent-sandbox",
+      "paths": [
+        "packages/docs-tooling/src/reference/common/**",
+        "packages/docs-tooling/src/reference/cli/agent/**"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/reference/common/agentSandbox/manifest.test.js",
+        "node --test packages/docs-tooling/src/reference/common/agentSandbox/sandbox.test.js",
+        "node --test packages/docs-tooling/src/reference/common/agentSandbox/batch.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/agent/cliProsePatch.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:agent-sandbox",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The shared agent sandbox enforces the D12 rules (allowlisted inputs, writes only under out/, declared outputs only, batched context); its manifest/preflight/collector and the CLI prose-patch adapter are fail-closed contracts. It now serves the CLI's JSON patch and the docs lanes' Markdown draft plus advisory flags.json: the manifest may declare one or more output channels, out/ must be a subset of them, and each present output is validated by its own hook. A change there must run the dedicated suite, including the draft channel's no-JSON-parse case and the flags contract."
+    },
+    {
+      "id": "cli-upstream-pipeline",
+      "paths": [
+        "packages/docs-tooling/src/reference/cli/upstream/**",
+        "packages/docs-tooling/src/reference/cli/contracts/cli-upstream-lock.schema.json",
+        "packages/docs-tooling/src/reference/cli/contracts/cli-upstream-skeleton.schema.json",
+        "scripts/cli-upstream/**",
+        ".github/workflows/cli-upstream-drift-watchdog.yml",
+        ".github/workflows/cli-upstream-refresh.yml"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstream.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamDiff.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/upstream/extractCliSkeleton.test.js",
+        "node --test scripts/cli-upstream/drift-watchdog.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:cli-upstream",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The CLI upstream lane is the only path that imports pinned upstream code: the vendored Click extractor, the sparse checkout driver, the committed skeleton baseline, the gap diff, the read-only release watchdog, and the reviewed refresh PR must move together so the skeleton the fragments are diffed against stays reproducible from the pin and a new release cannot move either side alone."
+    },
+    {
+      "id": "agent-writing-lanes",
+      "paths": [
+        "scripts/lib/agent-thread.js",
+        "scripts/lib/agent-thread.test.js",
+        "scripts/lib/agent-writing-unit.js",
+        "scripts/lib/agent-writing-unit.test.js",
+        "scripts/lib/bounded-turns.js",
+        "scripts/lib/bounded-turns.test.js"
+      ],
+      "focusedTests": [
+        "node --test scripts/lib/agent-thread.test.js",
+        "node --test scripts/lib/agent-writing-unit.test.js",
+        "node --test scripts/lib/bounded-turns.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:agent-sandbox",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The CA-WP8 writing lane: a generic codex thread runner (no product vocabulary, injectable SDK loader) and the per-unit sandbox lifecycle both docs lanes drive (prepare/preflight/collect a body draft.md and an advisory flags.json with one validator per output, bounded repair with sanitized diagnostics, and a unit_too_large quarantine instead of truncation). The unit tests pin the cwd-relative prompt paths, the two-channel collector, the flags contract (allowed kinds, exact keys, no body fields) and the bounded repair; the lane suites exercise the same helper end to end, including every restored advisory kind."
     },
     {
       "id": "rest-upstream-pipeline",
@@ -300,6 +401,7 @@
         "packages/docs-tooling/src/reference/rest/meta/upstream/**",
         "packages/docs-tooling/src/reference/rest/contracts/rest-upstream-lock.schema.json",
         "packages/docs-tooling/src/reference/rest/contracts/rest-upstream-ledger.schema.json",
+        "packages/docs-tooling/src/reference/rest/contracts/rest-upstream-adjudications.schema.json",
         "packages/docs-tooling/src/reference/rest/contracts/rest-upstream-change-set.schema.json",
         "packages/docs-tooling/src/reference/rest/contracts/rest-upstream-decisions.schema.json",
         "packages/docs-tooling/src/reference/rest/contracts/rest-upstream-branch-plan.schema.json",
@@ -326,6 +428,7 @@
         "pnpm test:rest-upstream",
         "node --test scripts/rest-upstream/drift-watchdog.test.js",
         "node --test scripts/rest-upstream/dispatch-refresh.test.js",
+        "node --test scripts/rest-upstream/build-refresh-pr-body.test.js",
         "node --test scripts/rest-upstream/dispatch-linkage-workflow.test.js",
         "node --test scripts/rest-upstream/decide-batches.test.js",
         "node --test scripts/rest-upstream/branch-plan.test.js",
@@ -333,7 +436,10 @@
         "node --test scripts/rest-upstream/refresh-lifecycle-inventory.test.js",
         "node --test scripts/rest-upstream/assert-track-projection.test.js",
         "node --test scripts/rest-upstream/verify-rest-meta.test.js",
-        "node --test scripts/rest-upstream/webcontent-sync-drift.test.js"
+        "node --test scripts/rest-upstream/webcontent-sync-drift.test.js",
+        "node --test scripts/rest-upstream/fragment-audit-report.test.js",
+        "node --test scripts/rest-upstream/smoke-integrated-spec.test.js",
+        "node --test scripts/rest-upstream/adjudication-lib.test.js"
       ],
       "harnesses": [
         "pnpm test:rest-publication-contract"
@@ -343,7 +449,7 @@
         "git diff --check",
         "pnpm test:workflow-policy"
       ],
-      "reason": "The rest-upstream pipeline pins upstream REST sources (lock), records adoption decisions (ledger), diffs pinned upstreams against the fragments branch-aware, and applies agent change sets deterministically; its hermetic suite also guards the canonical fragment byte format every fragment must keep. P1 adds the read-only drift watchdog, the staged single-turn refresh agent with a repository-path isolation sweep, the deterministic ledger bootstrap, and the PAT-opened refresh workflow; the 10-21 replay alignment report is its acceptance evidence. P2 adds the vendored Go source-tree extractor (milvus data plane), the skeleton contract and converter, structure-only diffing for source-tree sources, cross-fragment component resolution, and source-tree drift classification in the watchdog; the P2 report is its acceptance evidence. P3 adds the data-plane lifecycle suggestions (x-added-at/x-last-modified/x-deprecated-since bound into change-set entries), the T4 ledger accounting gate with the schemaVersion 2 completeness receipt, and the machine-checked fragment-migration gate behind the rest-upstream-accounting and rest-upstream-migration CLI commands; the refresh workflow gains the milvus source-tree lane (setup-go + vendored extractor) and lands ledger drafts as deferred entries so adoption stays atomic, and regenerates the conformance schema-inventory with the land step (same generator the byte-identical drift gate runs) so a fragment refresh cannot strand the inventory outside the refresh commit. The decisions-first pipeline (2026-10-29) retires the codex agent turn and the instruction pack: the decision contract, the machine-generated candidate list, and the deterministic assembler behind rest-upstream-candidates/rest-upstream-assemble produce the change set from stances alone (never loci or values), decide-batches.js shards the model calls per fragment behind citation/contract/coverage gates, and the refresh workflow embeds the decision divergences in the PR body; the decisions-pipeline design doc is its acceptance anchor. The entry owns the shared `.github/prompts` root, including the retired codex-rest-refresh-agent pack whose deletion this pipeline supersedes. The 2026-10-30 merge model (.claude/specs/2026-10-30-rest-upstream-mirror-model.md; the PR #964 review) moves structure into deterministic lanes: diff.js collapses any deep API-truth difference into one schema|mirror entry carrying the resolved upstream subtree (structure-only sources strip scalar-constraint keys the extractor cannot speak to), the assembler auto-assembles mirrors and placed additions (mergeMirrorProse keeps local prose/x-* at surviving nodes; placements come from the branch-plan stage whose model only picks existing tab labels), translate-additions fills zh/ja fail-closed before apply, and the applier gains recomputation-bound mirror/addition writes, a translation-completeness gate, and the shape gate against object+items/scalar+properties monsters; prose/retirements/unplaced/pending-confirmation lists ride the PR body."
+      "reason": "The rest-upstream pipeline pins upstream REST sources (lock), records adoption decisions (ledger), diffs pinned upstreams against the fragments branch-aware, and applies agent change sets deterministically; its hermetic suite also guards the canonical fragment byte format every fragment must keep. P1 adds the read-only drift watchdog, the staged single-turn refresh agent with a repository-path isolation sweep, the deterministic ledger bootstrap, and the PAT-opened refresh workflow; the 10-21 replay alignment report is its acceptance evidence. P2 adds the vendored Go source-tree extractor (milvus data plane), the skeleton contract and converter, structure-only diffing for source-tree sources, cross-fragment component resolution, and source-tree drift classification in the watchdog; the P2 report is its acceptance evidence. P3 adds the data-plane lifecycle suggestions (x-added-at/x-last-modified/x-deprecated-since bound into change-set entries), the T4 ledger accounting gate with the schemaVersion 2 completeness receipt, and the machine-checked fragment-migration gate behind the rest-upstream-accounting and rest-upstream-migration CLI commands; the refresh workflow gains the milvus source-tree lane (setup-go + vendored extractor) and lands ledger drafts as deferred entries so adoption stays atomic, and regenerates the conformance schema-inventory with the land step (same generator the byte-identical drift gate runs) so a fragment refresh cannot strand the inventory outside the refresh commit. The decisions-first pipeline (2026-10-29) retires the codex agent turn and the instruction pack: the decision contract, the machine-generated candidate list, and the deterministic assembler behind rest-upstream-candidates/rest-upstream-assemble produce the change set from stances alone (never loci or values), decide-batches.js shards the model calls per fragment behind citation/contract/coverage gates, and the refresh workflow embeds the decision divergences in the PR body; the decisions-pipeline design doc is its acceptance anchor. The entry owns the shared `.github/prompts` root, including the retired codex-rest-refresh-agent pack whose deletion this pipeline supersedes. The 2026-10-30 merge model (.claude/specs/2026-10-30-rest-upstream-mirror-model.md; the PR #964 review) moves structure into deterministic lanes: diff.js collapses any deep API-truth difference into one schema|mirror entry carrying the resolved upstream subtree (structure-only sources strip scalar-constraint keys the extractor cannot speak to), the assembler auto-assembles mirrors and placed additions (mergeMirrorProse keeps local prose/x-* at surviving nodes; placements come from the branch-plan stage whose model only picks existing tab labels), translate-additions fills zh/ja fail-closed before apply, and the applier gains recomputation-bound mirror/addition writes, a translation-completeness gate, and the shape gate against object+items/scalar+properties monsters; prose/retirements/unplaced/pending-confirmation lists ride the PR body. The semantic-adjudication layer (2026-11-25) adds field-level human-adjudicated facts (meta/upstream/adjudications.json + its contract schema): the decision stage injects fresh facts into candidates and enforces adjudication-key citations on adopt/ledger stances, the assembler re-proves the same citation gate fail-closed and reports deviations, describe-additions grounds on the facts, and stale literals degrade the entry back to re-adjudication instead of auto-aligning. The refresh PR body builder (scripts/rest-upstream/build-refresh-pr-body.js) renders a human-first TL;DR header, dynamic checklist, promoted Decisions required sections (new upstream operations, degraded entries, stale/deviated adjudications, pending confirmations, kind-grouped retirements, unresolvable subtrees, unplaced additions, reorganizations, and per-endpoint substantive description-drift tables with template copy collapsed), one endpoint path per line with operation titles and indented parameter bullets, collapsed Automatic stage reports, and an actionable diff view sourced from diff/diff.json inside the 60000-character body budget with balanced non-nested `<details>` wrappers outside truncation and separate overflow notes (run 46576113085 regression)."
     },
     {
       "id": "rest-conformance-live-rounds",
@@ -631,6 +737,7 @@
         "packages/docs-tooling/src/lark/larkDocWriter.js",
         "packages/docs-tooling/src/lark/larkDocWriter.test.js",
         "packages/docs-tooling/src/lark/larkDocWriter.beta.test.js",
+        "packages/docs-tooling/src/lark/larkDocWriter.media-prefetch.test.js",
         "packages/docs-tooling/src/lark/larkDriveWriter.js",
         "packages/docs-tooling/src/lark/regression.test.js",
         "scripts/docs-workflow/generate-guides-sidebars*",
@@ -658,6 +765,7 @@
         "pnpm test:guides-workflow",
         "node --test packages/docs-tooling/src/lark/guidesBaseRecordSemantics.test.js packages/docs-tooling/src/lark/guidesBasePreflight.test.js packages/docs-tooling/src/lark/sourceSnapshot.test.js packages/docs-tooling/src/lark/incrementalFetchPlanner.test.js packages/docs-tooling/src/lark/incrementalSharedReceipts.test.js packages/docs-tooling/src/lark/canonicalLinkAuditor.test.js",
         "node packages/docs-tooling/src/lark/larkDocWriter.beta.test.js",
+        "node --test packages/docs-tooling/src/lark/larkDocWriter.media-prefetch.test.js",
         "node packages/docs-tooling/src/lark/regression.test.js"
       ],
       "harnesses": [
@@ -673,12 +781,17 @@
       "paths": [
         "packages/docs-tooling/src/lark/feishuFetch.js",
         "packages/docs-tooling/src/lark/feishuFetch.test.js",
+        "packages/docs-tooling/src/lark/boardPreview.js",
+        "packages/docs-tooling/src/lark/boardPreview.test.js",
         "packages/docs-tooling/src/lark/larkImageDownloader.js",
         "packages/docs-tooling/src/lark/larkImageDownloader.test.js"
       ],
       "focusedTests": [
         "node packages/docs-tooling/src/lark/feishuFetch.test.js",
-        "node packages/docs-tooling/src/lark/larkImageDownloader.test.js"
+        "node --test packages/docs-tooling/src/lark/boardPreview.test.js",
+        "node packages/docs-tooling/src/lark/larkImageDownloader.test.js",
+        "node --test packages/docs-tooling/src/lark/larkDocWriter.media-prefetch.test.js",
+        "pnpm test:guides-workflow"
       ],
       "harnesses": [
         "pnpm test:replay:fetch"
@@ -744,6 +857,7 @@
       "id": "manual-registry-and-workflow-units",
       "paths": [
         "packages/docs-tooling/src/manuals/**",
+        "config/reference-navigation.json",
         "scripts/docs-workflow/content-groups*",
         "scripts/docs-workflow/group-paths*",
         "scripts/docs-workflow/print-workflow-groups*",
@@ -751,7 +865,8 @@
       ],
       "focusedTests": [
         "pnpm vitest run packages/docs-tooling/src/manuals",
-        "node --test scripts/docs-workflow/prepare-shared-upstream.test.js"
+        "pnpm vitest run packages/docs-tooling/src/validation/referenceNavigation.test.ts",
+        "node --test scripts/docs-workflow/content-groups.test.js scripts/docs-workflow/group-paths.test.js scripts/docs-workflow/prepare-shared-upstream.test.js"
       ],
       "harnesses": [
         "pnpm test:replay:all"
@@ -760,7 +875,7 @@
         "pnpm test:workflow-policy",
         "node --test deploy/contracts/fetch-translation-workflow.test.mjs"
       ],
-      "reason": "Manual registry changes alter unit order, matrix jobs, artifact names, sidebars, and replay cardinality; the shared-docs upstream prep derives from the same group contract."
+      "reason": "Manual registry changes alter unit order, matrix jobs, artifact names, sidebars, and replay cardinality; the shared-docs upstream prep derives from the same group contract. The pinned content-group list (including the fetch readiness gate's own suite) must enumerate every registered group — the rust wiring (#1515) updated the registry but not the pinned lists, which failed the fetch readiness gate on the first group=rust dispatch. The reference navigation fixture mirrors every registered reference manual, so a registration or navigation change must re-run it: the rust registration (#1515) left the fixture at seven targets and the suite stayed red outside this selector until 2026-12-05."
     },
     {
       "id": "shared-mdx-normalization",
@@ -892,19 +1007,23 @@
     {
       "id": "docs-tooling-cli-dispatch",
       "paths": [
+        "config/publication-integrity-allowlist.json",
         "packages/docs-tooling/src/cli-main*",
         "packages/docs-tooling/src/cli.ts",
         "packages/docs-tooling/src/index.ts",
+        "packages/docs-tooling/src/validation/integrity.mjs",
+        "packages/docs-tooling/src/validation/integrity-parity.test.ts",
         "packages/docs-tooling/src/validation/validation.test.ts"
       ],
       "focusedTests": [
-        "pnpm vitest run packages/docs-tooling/src/cli-main.integration.test.ts packages/docs-tooling/src/validation/validation.test.ts"
+        "pnpm vitest run packages/docs-tooling/src/cli-main.integration.test.ts packages/docs-tooling/src/validation/validation.test.ts packages/docs-tooling/src/validation/integrity-parity.test.ts",
+        "node --test scripts/migration/integrity.test.mjs"
       ],
       "harnesses": [],
       "gates": [
         "pnpm test:workflow-policy"
       ],
-      "reason": "The docs-tooling CLI composes dispatch, secure staging, validation, and atomic publication; its integration and validation suites must stay green for any boundary change."
+      "reason": "The docs-tooling CLI composes dispatch, secure staging, publication integrity scanning (with its checked-in scoped allowlist), validation, and atomic publication; its integration, validation, and integrity-parity suites must stay green for any boundary change."
     },
     {
       "id": "external-link-watchdog-tooling",
@@ -1235,6 +1354,22 @@
       "reason": "Docs UI text dictionary drives navbar, sidebar, search, and chat copy per site and locale; keep locale selection, secondary navbar label mapping, and Japanese copy deterministic."
     },
     {
+      "id": "docs-ui-reference-icons",
+      "paths": [
+        "packages/docs-ui/src/en/navigation/navIcons*",
+        "packages/docs-ui/src/shared/icons/**"
+      ],
+      "focusedTests": [
+        "pnpm vitest run packages/docs-ui/src/en/navigation/navIcons.test.tsx"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Navbar and sidebar SDK icons are keyed by reference kind; a new SDK section without a registered icon renders an iconless dropdown entry, so every generated reference target kind must resolve to a registry icon."
+    },
+    {
       "id": "docs-ui-docusaurus-plugin",
       "paths": [
         "packages/docs-ui/src/docusaurus*"
@@ -1248,6 +1383,22 @@
         "git diff --check"
       ],
       "reason": "The docs-ui Docusaurus plugin registers shared and Chinese UI modules and pins the standalone Chinese developer hub page, including its favicon declaration and localized copy."
+    },
+    {
+      "id": "docs-ui-ui-label",
+      "paths": [
+        "packages/docs-ui/src/shared/components/UI/**"
+      ],
+      "focusedTests": [
+        "pnpm vitest run packages/docs-ui/src/shared/components/UI/index.test.tsx"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm typecheck",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Global <UI> inline console-label MDX component must render <strong className=\"zd-ui-label\"> across English and Chinese copy, empty/nested children, and SSR while remaining globally registered in MDXComponents."
     },
     {
       "id": "translation-quality-assets",
@@ -1293,6 +1444,8 @@
       "id": "translation-zh-style-guide",
       "paths": [
         ".github/prompts/codex-style-guide.zh-CN-reference.md",
+        "config/translation/zh-CN-common.json",
+        "config/translation/zh-CN-guides.json",
         "config/translation/zh-CN-reference.json"
       ],
       "focusedTests": [],
@@ -1302,7 +1455,7 @@
         "pnpm test:workflow-matrix",
         "pnpm test:workflow-policy"
       ],
-      "reason": "The zh-CN-reference style guide joins the prompt contract chain (promptContractSha256); contract JSON schema and recovery prompt-hash tests must stay green. Mirror of the ja-JP quality-assets change for Phase C."
+      "reason": "The zh-CN-reference style guide, shared Chinese glossary base (zh-CN-common.json), and contract shells (zh-CN-reference.json, zh-CN-guides.json) belong to the locale-contract and prompt-contract chain; contract JSON schema, inheritance/security, and recovery prompt-hash tests must stay green."
     },
     {
       "id": "manual-translation-entry",
@@ -1444,6 +1597,23 @@
       "reason": "The staged REST sidebar derivation keeps the English and Chinese generated inventories aligned except for operations deliberately excluded from Chinese through x-include-langs; the focused test pins that exception list."
     },
     {
+      "id": "reference-sidebar-derivation",
+      "paths": [
+        "packages/docs-tooling/src/reference/sidebarDerivation.ts",
+        "packages/docs-tooling/src/reference/sidebarDerivation.test.ts",
+        "packages/docs-tooling/src/manuals/registry.ts",
+        "config/reference-navigation.json"
+      ],
+      "focusedTests": [
+        "pnpm vitest run packages/docs-tooling/src/reference/sidebarDerivation.test.ts"
+      ],
+      "harnesses": [],
+      "gates": [
+        "git diff --check"
+      ],
+      "reason": "The full-lane Reference sidebar derivation (reference-manifest) reads every registered manual's canonical English sidebar. Manual sidebars are dev-owned fetch products, so registration changes (manuals/registry.ts) must re-run the derivation tests that pin the skip-when-unpublished tolerance; the 2026-12-02 sync failure was exactly this blind spot."
+    },
+    {
       "id": "release-channel-gating",
       "paths": [
         "packages/docs-ui/src/shared/utils/releaseChannel*",
@@ -1452,6 +1622,7 @@
         "deploy/en/nginx.conf",
         "deploy/zh-CN/nginx.conf",
         "deploy/contracts/container.test.mjs",
+        "deploy/contracts/nginx-gate-guards*",
         "deploy/contracts/en-redirect-target-routes.json",
         "deploy/contracts/zh-CN-redirect-target-routes.json",
         "scripts/chat-agent-nginx.test.js",
@@ -1486,6 +1657,7 @@
         "pnpm vitest run packages/docs-ui/src/shared/utils/channelCode.test.ts packages/docs-ui/src/shared/components/ChannelCode/index.test.tsx",
         "node --test packages/docs-tooling/src/lark/codeVariantFilter.test.js",
         "pnpm vitest run packages/docs-ui/src/shared/theme/TOCItems/filterGatedHeadings.test.ts",
+        "node --test deploy/contracts/nginx-gate-guards.test.js",
         "pnpm test:containers",
         "pnpm test:chat-agent-config",
         "pnpm test:retirement",
@@ -1558,7 +1730,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The grouped supervisor must retain the full discovered selection, ordinary parallel light coverage and isolated complete real-Git suites; protocol, owned process failure stop and aggregate accounting are part of the gate. CI runs this gate as two path-gated parallel site-validation jobs (--phases light and --phases transactions,local-runner,update-prepare), so phase-subset selection and verdict v3 selectedPhases accounting are contract surfaces too."
+      "reason": "The grouped supervisor must retain the full discovered selection, ordinary parallel light coverage and isolated complete real-Git suites; protocol, owned process failure stop and aggregate accounting are part of the gate. CI runs this gate as parallel path-gated site-validation jobs (three --phases light-N round-robin light jobs plus the isolated real-Git phase jobs), so phase-subset selection and verdict v3 selectedPhases accounting are contract surfaces too."
     },
     {
       "id": "frontend-test-harness",
@@ -1581,20 +1753,31 @@
       "id": "shared-docs",
       "paths": [
         "packages/docs-tooling/src/shared-docs/**",
+        "packages/docs-tooling/src/shared-docs/core/cloud-source.ts",
+        "packages/docs-tooling/src/shared-docs/adapters/cloud-source-diff.ts",
+        "packages/docs-tooling/src/shared-docs/testing/manual/cloud-source.test.ts",
         "shared-docs/**",
         ".github/workflows/shared-docs-lock.yml",
         ".github/workflows/shared-docs-validate.yml",
         ".github/workflows/shared-docs-adopt-variant.yml",
         ".github/workflows/shared-docs-pin-drift-watchdog.yml",
         ".github/workflows/shared-docs-manual-update.yml",
+        "scripts/docs-workflow/discover-manual-groups.js",
+        "scripts/docs-workflow/discover-manual-groups.test.js",
         "scripts/docs-workflow/shared-docs-pin-drift.js",
+        "scripts/docs-workflow/shared-docs-proposal-reminders.js",
+        "scripts/docs-workflow/shared-docs-proposal-reminders.test.js",
         "scripts/docs-workflow/shared-docs-manual-decide.js",
         "scripts/docs-workflow/shared-docs-manual-decide.test.js",
-        "scripts/docs-workflow/shared-docs-manual-merge-proposals.js"
+        "scripts/docs-workflow/shared-docs-manual-cloud-propose.js",
+        "scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js",
+        "scripts/docs-workflow/shared-docs-manual-merge-proposals.js",
+        "scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js",
+        "scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js"
       ],
       "focusedTests": [
         "pnpm test:shared-docs",
-        "node --test scripts/docs-workflow/shared-docs-manual-decide.test.js"
+        "node --test scripts/docs-workflow/discover-manual-groups.test.js scripts/docs-workflow/shared-docs-manual-decide.test.js scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js scripts/docs-workflow/shared-docs-proposal-reminders.test.js"
       ],
       "harnesses": [],
       "gates": [
@@ -1602,7 +1785,63 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "Shared docs types, test helpers, fixtures, adapter contracts and grouped onboarding source/page inputs (including malformed layouts under shared-docs/**) must keep complete requirement coverage and whole-group candidate validation without external test dependencies. The shared-docs CI workflow shells and the pin-drift watchdog core ride the same gate: their multi-group contract tests are part of the grouped suite and their trigger surfaces stay sharedDocsGate-classified. The manual update lane's decision ledger, surface blocking, exclude pairing and the advisory decide/merge stages ride it too: the grouped suite covers the deterministic core and the node --test suite covers the advisory gates."
+      "reason": "Shared docs types, test helpers, fixtures, adapter contracts and grouped onboarding source/page inputs (including malformed layouts under shared-docs/**) must keep complete requirement coverage and whole-group candidate validation without external test dependencies. The shared-docs CI workflow shells and the pin-drift watchdog core ride the same gate: their multi-group contract tests are part of the grouped suite and their trigger surfaces stay sharedDocsGate-classified. The manual update lane's dynamic group discovery, decision ledger, surface blocking, exclude pairing and advisory decide/merge/cloud-propose stages ride it too: the grouped suite covers the deterministic core and the node --test suite covers group discovery and the advisory gates, including the all-SDK cloud-content proposal contract and the deterministic cloud-patch staging gate (manual.yaml re-derivation, sandboxed real-build acceptance, and rollback)."
+    },
+    {
+      "id": "shared-docs-cloud-pages",
+      "paths": [
+        "scripts/docs-workflow/shared-docs-cloud-pages-propose.js",
+        "scripts/docs-workflow/shared-docs-cloud-pages-propose.test.js",
+        "scripts/docs-workflow/shared-docs-cloud-pages-config.test.js",
+        "scripts/docs-workflow/shared-docs-cloud-pages-stage.js",
+        "scripts/docs-workflow/shared-docs-cloud-pages-stage.test.js",
+        "scripts/docs-workflow/shared-docs-cloud-param-audit.js",
+        "scripts/docs-workflow/shared-docs-cloud-param-audit.test.js",
+        ".github/workflows/shared-docs-cloud-pages-refresh.yml",
+        "shared-docs/node/cloud-source.yaml",
+        "shared-docs/node/cloud-source.lock.yaml"
+      ],
+      "focusedTests": [
+        "pnpm test:shared-docs",
+        "node --test scripts/docs-workflow/shared-docs-cloud-pages-config.test.js",
+        "node --test scripts/docs-workflow/shared-docs-cloud-pages-propose.test.js",
+        "node --test scripts/docs-workflow/shared-docs-cloud-param-audit.test.js",
+        "node --test scripts/lib/agent-writing-unit.test.js",
+        "node --test scripts/docs-workflow/shared-docs-cloud-pages-stage.test.js"
+      ],
+      "harnesses": [
+        "pnpm test:replay"
+      ],
+      "gates": [
+        "pnpm typecheck",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The layer-2 cloud-pages lane has two halves. The drafting agent reads the cloud-source contract and source diff (CA-WP4), writes one page per sandboxed writing unit (CA-WP8: declared materials only, one draft.md and optional flags.json collected as text, bounded repair from the link and build diagnostics, unit_too_large instead of truncation), and proves every draft with the real whole-group `shared-docs build` in a throwaway sandbox. The deterministic staging step is the only writer: it re-derives each page's content file from manual.yaml, refuses anything but a high-confidence build-validated draft of a registered page, writes the proposed bytes exactly, never writes manual.yaml or creates a new page, and advances the cloud-source pin only alongside a staged page. The workflow that calls both, and the node pilot's cloud-source config plus lock, ride the same gate so a change can never silently leave the refresh lane unmapped. Both node --test suites spawn the real build or the real CLI, so the grouped shared-docs suite must stay green alongside them."
+    },
+    {
+      "id": "shared-docs-adjudication",
+      "paths": [
+        "scripts/docs-workflow/shared-docs-adjudicate-proposals.js",
+        "scripts/docs-workflow/shared-docs-adjudicate-proposals.test.js",
+        "scripts/lib/cloud-adjudication-state.js",
+        ".github/workflows/shared-docs-proposals-adjudicate.yml",
+        ".github/workflows/_shared-docs-adjudicate-apply.yml"
+      ],
+      "focusedTests": [
+        "pnpm test:shared-docs",
+        "node --test scripts/docs-workflow/shared-docs-adjudicate-proposals.test.js",
+        "node --test scripts/docs-workflow/shared-docs-cloud-pages-stage.test.js",
+        "node --test scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm typecheck",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The PR-comment adjudication executor turns a human's decision into a deterministic commit on a shared-docs candidate branch, so its identity predicates, revision binding, file-level revert with a build proof, surgical manual.yaml registration, append-only ledger and idempotency are all contract surfaces. The gate workflow and its internal reusable writer ride the same area: the workflow decides who may adjudicate and the reusable joins the scheduled lane's per-group lock. The core schema (packages/docs-tooling/src/shared-docs/**) is covered by the shared-docs area; this entry pins the node-level executor suite and the two staging suites that write the snapshot."
     },
     {
       "id": "shared-guides-upstream-update",
@@ -1651,6 +1890,25 @@
         "git diff --check"
       ],
       "reason": "Shared docs PR checks must preserve the read-only whole-group candidate boundary, NUL-safe affected-group detection and unsupported-layout rejection, same-repository grouped lock-only writer, immutable SHA-bound child validation, fork notice and isolated infrastructure reporting. Actual workflow shell blocks run offline against local Git and GitHub stubs; run actionlint on both workflows. The adoption dispatch workflow stays dispatch-only, read-only on the checkout, PAT-delivered, and single-flight per page and pull request."
+    },
+    {
+      "id": "generated-sidebars-validation",
+      "paths": [
+        "scripts/validate-generated-sidebars.js",
+        "scripts/validate-generated-sidebars.test.js"
+      ],
+      "focusedTests": [
+        "node --test scripts/validate-generated-sidebars.test.js"
+      ],
+      "harnesses": [
+        "pnpm test:replay:fetch"
+      ],
+      "gates": [
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Generated sidebar validation checks duplicate doc/key identities and verifies every registered reference sidebar's doc targets against content/en/reference; targets are derived from the manual registry so adding a new manual is covered automatically."
     },
     {
       "id": "shared-handoff-routing",
@@ -1874,6 +2132,81 @@
         "git diff --check"
       ],
       "reason": "The .claude local workspace retains only plans/, specs/, and skills/ per the working-tree policy; moved or added workspace documents carry no runtime behavior, so the guard is the retired-layout repository sweep (which treats all of .claude as non-production) plus matrix and whitespace gates. Tracked residue outside those three directories is removed through reviewed PRs, never accumulated."
+    },
+    {
+      "id": "localized-docs-core",
+      "paths": [
+        "packages/docs-tooling/src/localized-docs/**"
+      ],
+      "focusedTests": [
+        "pnpm exec vitest run packages/docs-tooling/src/localized-docs --pool=forks --isolate --maxWorkers=1"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:typescript-runtime-boundary",
+        "pnpm typecheck",
+        "pnpm test:workflow-matrix",
+        "pnpm test:workflow-policy",
+        "git diff --check"
+      ],
+      "reason": "Localized zh-CN guides core schema, EN shell stripping, <UI>/channel validation, md2md preprocessing, and offline CLI checks."
+    },
+    {
+      "id": "localized-docs-pr-workflow",
+      "paths": [
+        ".github/workflows/localized-docs-validate.yml",
+        ".github/workflows/translate-zh-guides.yml",
+        ".github/CODEOWNERS"
+      ],
+      "focusedTests": [
+        "pnpm exec vitest run packages/docs-tooling/src/localized-docs --pool=forks --isolate --maxWorkers=1"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Localized zh-CN guides PR validation workflow, scheduled rolling-PR/digest workflow, and CODEOWNERS keep candidate checks read-only, immutable-SHA-bound, required-check-safe via in-job change detection, isolated from docs-production-dev, credential-reusing with TRANSLATION_AGENT_* fallbacks, and owned by @zilliztech/techcomms."
+    },
+    {
+      "id": "localized-docs-content",
+      "paths": [
+        "localized-docs/zh-CN/guides/**"
+      ],
+      "focusedTests": [
+        "pnpm docs-tooling localized-docs check --root localized-docs/zh-CN/guides"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Localized zh-CN Guides source inputs (Variables.json and pages/<page-id>/{page.yaml,source.md,.baseline.json}) are master-authored and validated offline by localized-docs check/pr-check before Fetch consumes them."
+    },
+    {
+      "id": "localized-pages-fetch-and-replay",
+      "paths": [
+        "packages/docs-tooling/src/lark/localizedPageRouting*",
+        "scripts/docs-workflow/guides-localized-sources*",
+        "scripts/docs-workflow/replay-localized-pages*"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/lark/localizedPageRouting.test.js scripts/docs-workflow/guides-localized-sources.test.js",
+        "pnpm exec vitest run packages/docs-tooling/src/localized-docs --pool=forks --isolate --maxWorkers=1"
+      ],
+      "harnesses": [
+        "pnpm test:replay:localized-pages",
+        "pnpm test:replay:fetch"
+      ],
+      "gates": [
+        "pnpm test:typescript-runtime-boundary",
+        "pnpm typecheck",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Localized zh-CN Guides Fetch routing, pinned-Git assembly, record_id-decoupled active/receipt handoff, Promote unwrapping, and isolated local bare-remote replay preserve strict zh-CN Guides write-boundary isolation and per-page fallback."
     }
   ]
 }

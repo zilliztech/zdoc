@@ -32,9 +32,10 @@ test('matrix entries have unique identities, existing path roots, and nonempty r
     for (const pattern of entry.paths) {
       const declaredRoot = pattern.replace(/(?:\/\*\*|\*)$/u, '')
       const declaredByOwnership = ownership.devOwnedPaths.includes(declaredRoot) || ownership.masterAuthoritativePaths.includes(declaredRoot)
-      // This runtime input tree is created by the first onboarding PR, not by tooling installation.
+      // These runtime input trees are created by the first onboarding PR, not by tooling installation.
       const prospectiveSharedDocsInputs = entry.id === 'shared-docs' && pattern === 'shared-docs/**'
-      assert.equal(patternHasMatch(pattern) || declaredByOwnership || prospectiveSharedDocsInputs, true, `${entry.id}: ${pattern}`)
+      const prospectiveLocalizedDocsInputs = entry.id === 'localized-docs-content' && pattern === 'localized-docs/zh-CN/guides/**'
+      assert.equal(patternHasMatch(pattern) || declaredByOwnership || prospectiveSharedDocsInputs || prospectiveLocalizedDocsInputs, true, `${entry.id}: ${pattern}`)
     }
     for (const key of ['focusedTests', 'harnesses', 'gates']) assert.equal(Array.isArray(entry[key]), true, `${entry.id}: ${key}`)
     for (const command of [...entry.focusedTests, ...entry.harnesses, ...entry.gates]) {
@@ -216,6 +217,27 @@ test('selector maps grouped shared-docs onboarding inputs before the first page 
     }
   }
   assert.throws(() => selectTests(['shared-docs-unrelated/source.yaml']), /no entry/u)
+})
+
+test('selector maps localized zh-CN Guides onboarding inputs before the first page exists', () => {
+  const inputs = [
+    'localized-docs/zh-CN/guides/Variables.json',
+    'localized-docs/zh-CN/guides/pages/multi-tenancy/page.yaml',
+    'localized-docs/zh-CN/guides/pages/multi-tenancy/source.md',
+    'localized-docs/zh-CN/guides/pages/multi-tenancy/.baseline.json',
+  ]
+  for (const input of inputs) {
+    const selected = selectTests([input])
+    assert.deepEqual(selected.areas.map(area => area.id), ['localized-docs-content'], input)
+    assert.equal(selected.branchPolicies[0].targetBranch, 'master', input)
+    for (const command of [
+      'pnpm docs-tooling localized-docs check --root localized-docs/zh-CN/guides',
+      'pnpm test:workflow-matrix',
+      'git diff --check',
+    ]) {
+      assert.equal(selected.commands.includes(command), true, `${input}: ${command}`)
+    }
+  }
 })
 
 test('selector maps shared MDX normalization to its regression and aggregate replay', () => {

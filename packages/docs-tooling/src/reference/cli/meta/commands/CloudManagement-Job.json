@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0",
+  "category": "CloudManagement",
+  "group": "Job",
+  "commands": [
+    {
+      "command": "zilliz job describe",
+      "h1": "describe",
+      "dir": "CloudManagement/CloudManagement-Job",
+      "baseName": "Job-describe",
+      "slug": "/cli/cli/Job-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets the status of an async job (backup, restore, migration, import, etc.).",
+      "synopsis": "zilliz job describe\n--job-id <value>\n[--wait]\n[--timeout <value>]\n[--interval <value>]\n[--output <value>]",
+      "examples": "zilliz job describe --job-id job-xxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于获取异步作业（备份、恢复、迁移、导入等）的状态。",
+          "options": {
+            "--job-id": "    表示 Job ID。例如，`job-xxxxxxxxxxxxxxxxxxxx`。",
+            "--wait": "    表示是否等待直到作业达到终止状态。",
+            "--timeout": "    表示等待的最长秒数。默认值为 `1800`。",
+            "--interval": "    表示轮询间隔（秒）。默认值为 5，这表示 Zilliz Cloud 每 5 秒检索一次指定作业的状态。",
+            "--output": "    表示输出格式。可选值：`json`、`table`、`text`、`yaml`、`csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、非同期ジョブ（backup、restore、migration、import など）のステータスを取得します。",
+          "options": {
+            "--job-id": "    Job ID を指定します。たとえば、`job-xxxxxxxxxxxxxxxxxxxx` です。",
+            "--wait": "    ジョブが終了状態に達するまで待機するかどうかを指定します。",
+            "--timeout": "    待機する最大秒数を指定します。デフォルト値は `1800` です。",
+            "--interval": "    秒単位のポーリング間隔を指定します。デフォルト値は 5 で、Zilliz Cloud が指定されたジョブのステータスを 5 秒ごとに取得することを示します。",
+            "--output": "    出力形式を指定します。選択肢: `json`, `table`, `text`, `yaml`, `csv`."
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--job-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a Job ID. For example, `job-xxxxxxxxxxxxxxxxxxxx`."
+        },
+        {
+          "kind": "option",
+          "flag": "--wait",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to wait until the job reaches a termination state."
+        },
+        {
+          "kind": "option",
+          "flag": "--timeout",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the maximum number of seconds to wait. The value defaults to `1800`."
+        },
+        {
+          "kind": "option",
+          "flag": "--interval",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the polling interval in seconds. The value defaults to 5, indicating that Zilliz Cloud retrieves the status of the specified job every 5 seconds."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Choices: `json`, `table`, `text`, `yaml`, `csv`."
+        }
+      ]
+    }
+  ]
+}

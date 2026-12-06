@@ -264,7 +264,6 @@ function handoff() {
     'translation/ja-JP/java', 'translation/zh-CN-reference/java',
     'translation/ja-JP/node', 'translation/zh-CN-reference/node',
     'translation/ja-JP/go', 'translation/zh-CN-reference/go',
-    'translation/ja-JP/cli', 'translation/zh-CN-reference/cli',
     'translation/ja-JP/cpp', 'translation/zh-CN-reference/cpp',
   ]
   return {

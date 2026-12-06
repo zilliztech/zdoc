@@ -13,6 +13,8 @@ import { currentBatchLifetime } from './evidence'
 const zdoc = 'zilliztech/zdoc', milvus = 'milvus-io/milvus-docs'
 const githubOrigin = 'https://api.github.com'
 export const BATCH_ASSOCIATION_WINDOW = 8
+const retryableDiscoveryStatuses = new Set([429, 502, 503, 504])
+const discoveryRetryDelaysMs = [500, 1500]
 const repoIds = { [zdoc]: 660446555, [milvus]: 267273319 }
 const positive = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
 const repository = z.object({ id: positive, full_name: z.string() })
@@ -74,7 +76,7 @@ export function createBatchGitHub(budget: BatchBudget, seam: BatchGitHubTestSeam
   let admissionClosed = false
   // Dispatch shares the same limits as pins and pagination. Near a limit a concurrent
   // read can spend the last allowance, leaving another edge unresolved.
-  async function get(repo: keyof typeof clients, suffix = '') {
+  async function getOnce(repo: keyof typeof clients, suffix: string, allowTransientRetry: boolean) {
     let available: number
     for (;;) {
       budget.remaining()
@@ -118,7 +120,10 @@ export function createBatchGitHub(budget: BatchBudget, seam: BatchGitHubTestSeam
       }
       if (response.body.byteLength > maximum) stop('METADATA_BYTE_LIMIT')
       charge = response.body.byteLength
-      if (response.status !== 200) stop('METADATA_READ_FAILED')
+      if (response.status !== 200) {
+        if (allowTransientRetry && retryableDiscoveryStatuses.has(response.status)) return { retryable: true as const }
+        stop('METADATA_READ_FAILED')
+      }
       const value = parseStrictJson(response.body)
       budget.remaining()
       const requestHash = createHash('sha256').update('GET /repos/' + repo + suffix + '\n200\n' + (response.headers.link ?? '')).digest('hex')
@@ -132,6 +137,20 @@ export function createBatchGitHub(budget: BatchBudget, seam: BatchGitHubTestSeam
       clearTimeout(timer); signal.removeEventListener('abort', onAbort)
       budget.apiBytes += charge; reserved -= maximum
       inFlight.delete(done); settle()
+    }
+  }
+  async function get(repo: keyof typeof clients, suffix = '') {
+    for (let attempt = 0; ; attempt++) {
+      const outcome = await getOnce(repo, suffix, mode === 'discovery' && attempt < discoveryRetryDelaysMs.length)
+      if (!('retryable' in outcome)) return outcome
+      const waitMs = Math.min(discoveryRetryDelaysMs[attempt], Math.max(1, budget.remaining() - 1))
+      await new Promise<void>((resolve, reject) => {
+        const lifetimeSignal = currentBatchLifetime()?.signal
+        if (admissionClosed || lifetimeSignal?.aborted) { reject(new BatchReadError('METADATA_READ_FAILED')); return }
+        const onAbort = () => { clearTimeout(timer); reject(new BatchReadError('METADATA_READ_FAILED')) }
+        const timer = setTimeout(() => { lifetimeSignal?.removeEventListener('abort', onAbort); resolve() }, waitMs)
+        lifetimeSignal?.addEventListener('abort', onAbort, {once: true})
+      })
     }
   }
   async function pages<T>(suffix: string, schema: z.ZodType<T>, key: (entry: T) => string | number, count?: number) {
@@ -248,14 +267,169 @@ export function createBatchGitHub(budget: BatchBudget, seam: BatchGitHubTestSeam
     const [master, dev, source] = await fixedReads([() => ref(zdoc, 'master'), () => ref(zdoc, 'dev'), () => ref(milvus, 'v3.0.x')])
     return { master, dev, source }
   }
+  async function mergedSeed(number: number) {
+    if (!positive.safeParse(number).success) stop('METADATA_QUERY_INVALID')
+    const response = await get(milvus, '/pulls/' + number)
+    const parsed = detail.safeParse(response.value)
+    if (!parsed.success) stop('METADATA_SHAPE_INVALID')
+    const pr = parsed.data
+    if (pr.number !== number || pr.base.repo.id !== repoIds[milvus] || pr.base.repo.full_name !== milvus ||
+        pr.base.ref !== 'v3.0.x') stop('PR_BASE_MISMATCH')
+    if (!pr.merged || pr.state !== 'closed' || !pr.merged_at || !pr.merge_commit_sha) stop('UPSTREAM_UNMERGED')
+    return {number, head: pr.head.sha, mergeCommit: pr.merge_commit_sha, commits: pr.commits, digest: response.digest}
+  }
   function close() { admissionClosed = true; agent?.destroy() }
-  return { pins, association, associations, close }
+  return { pins, association, associations, mergedSeed, close }
 }
 
 import {retainedMetadata, boundArtifact, object, type ReadonlyGitHub} from './github'
 import {batchSelectionArtifact, latestGuidesRun, sameBatchFetchRun, selectBatchFetchRun, stepWindow, successfulJob} from './guides-run-metadata'
-import {coordinatorBodyReader} from './guides-lifecycle-transport'
+import {coordinatorBodyReader, LifecycleHttpError} from './guides-lifecycle-transport'
 import {replayMetadataReader, type ReplayMetadataRow} from './guides-metadata-broker'
+
+const batchPinSha = (value: unknown): value is string => typeof value === 'string' && /^[0-9a-f]{40}$/.test(value) && !/^0+$/.test(value)
+const batchMasterProtectedExact = new Set([
+  '.github/workflows/shared-guides-update.yml',
+  'pnpm-lock.yaml',
+  'pnpm-workspace.yaml',
+])
+const batchMasterProtectedPrefixes = [
+  'shared-docs/guides/',
+  'packages/docs-tooling/src/shared-docs/',
+  'scripts/docs-workflow/shared-guides-update/',
+]
+// Non-Guides / non-runtime files under packages/docs-tooling/src/shared-docs/
+// (manual/cloud-pages lane, tests, fixtures, specs, docs) never affect Guides
+// batch runtime. Any other path under shared-docs/ stays protected by default.
+// Must stay in lockstep with scripts/docs-workflow/shared-guides-update/discover.mjs.
+const batchMasterExcludedExact = new Set([
+  'packages/docs-tooling/src/shared-docs/README.md',
+  'packages/docs-tooling/src/shared-docs/AGENTS.md',
+  'packages/docs-tooling/src/shared-docs/core/code-tokens.ts',
+  'packages/docs-tooling/src/shared-docs/core/path-glob.ts',
+  'packages/docs-tooling/src/shared-docs/adapters/manual-sidebar.ts',
+  'packages/docs-tooling/src/shared-docs/commands/fetch-manual.ts',
+])
+const batchMasterExcludedPrefixes = [
+  'packages/docs-tooling/src/shared-docs/testing/',
+  'packages/docs-tooling/src/shared-docs/fixtures/',
+  'packages/docs-tooling/src/shared-docs/spec/',
+  'packages/docs-tooling/src/shared-docs/adapters/contract/',
+  'packages/docs-tooling/src/shared-docs/core/cloud-',
+  'packages/docs-tooling/src/shared-docs/adapters/cloud-',
+]
+const batchDevProtectedExact = new Set([
+  'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json',
+])
+const batchDevProtectedPrefixes = [
+  'generated/en/manifests/shared-pages/guides/',
+  'content/en/guides/',
+  'generated/en/sidebars/guides',
+]
+
+export function isBatchMasterProtectedPath(path: string): boolean {
+  if (batchMasterExcludedExact.has(path) || batchMasterExcludedPrefixes.some(prefix => path.startsWith(prefix))) {
+    return false
+  }
+  return batchMasterProtectedExact.has(path) || batchMasterProtectedPrefixes.some(prefix => path.startsWith(prefix))
+}
+export function isBatchDevProtectedPath(path: string): boolean {
+  return batchDevProtectedExact.has(path) || batchDevProtectedPrefixes.some(prefix => path.startsWith(prefix))
+}
+
+/** Validates that a moved branch tip is a strict forward descendant of expected, and when
+ * protectedPath is provided, proves no protected file changed (fail-closed on truncation). */
+export function assertScopedForwardCompare(
+  rawCompare: unknown,
+  expected: string,
+  live: string,
+  protectedPath?: (path: string) => boolean,
+  errorCode = 'BATCH_PIN_CHANGED',
+): void {
+  if (!batchPinSha(expected) || !batchPinSha(live)) throw Error(errorCode)
+  if (expected === live) return
+  let compare: Record<string, any>
+  try { compare = object(rawCompare) } catch { throw Error(errorCode) }
+  if (
+    compare.status !== 'ahead' ||
+    !Number.isSafeInteger(compare.ahead_by) || compare.ahead_by < 1 ||
+    compare.behind_by !== 0 ||
+    compare.base_commit?.sha !== expected ||
+    compare.merge_base_commit?.sha !== expected
+  ) throw Error(errorCode)
+  if (!protectedPath) return
+  if (
+    !Number.isSafeInteger(compare.total_commits) || compare.total_commits < 1 || compare.total_commits > 100 ||
+    !Array.isArray(compare.files) || compare.files.length >= 300
+  ) throw Error(errorCode)
+  for (const entry of compare.files) {
+    if (!entry || typeof entry !== 'object' || typeof entry.filename !== 'string' || !entry.filename) throw Error(errorCode)
+    if (protectedPath(entry.filename)) throw Error(errorCode)
+    if (entry.status === 'renamed' && (typeof entry.previous_filename !== 'string' || !entry.previous_filename)) throw Error(errorCode)
+    if (entry.previous_filename !== undefined) {
+      if (typeof entry.previous_filename !== 'string' || !entry.previous_filename || protectedPath(entry.previous_filename)) {
+        throw Error(errorCode)
+      }
+    }
+  }
+}
+
+async function checkBatchPinsForwardFreshness(
+  api: ReadonlyGitHub,
+  expectedPins: {master: string; dev: string; source: string},
+  replay?: readonly ReplayMetadataRow[],
+) {
+  for (const [repo, id] of [['zilliztech/zdoc', 660446555], ['milvus-io/milvus-docs', 267273319]] as const) {
+    const value = object(await api.get('repos/' + repo))
+    if (value.id !== id || value.full_name !== repo) throw Error('GITHUB_REPOSITORY_MISMATCH')
+  }
+  const pinChecks: readonly [string, string, string, ((path: string) => boolean) | undefined][] = [
+    ['zilliztech/zdoc', 'master', expectedPins.master, isBatchMasterProtectedPath],
+    ['zilliztech/zdoc', 'dev', expectedPins.dev, isBatchDevProtectedPath],
+    ['milvus-io/milvus-docs', 'v3.0.x', expectedPins.source, undefined],
+  ]
+  for (const [repo, branch, sha, protectedPath] of pinChecks) {
+    const value = object(await api.get(`repos/${repo}/git/ref/heads/${branch}`))
+    const liveSha = value.object?.sha
+    if (value.ref !== 'refs/heads/' + branch || value.object?.type !== 'commit' || !batchPinSha(liveSha)) throw Error('BATCH_PIN_CHANGED')
+    if (liveSha !== sha) {
+      const comparePath = `repos/${repo}/compare/${sha}...${liveSha}?per_page=${protectedPath ? 100 : 1}`
+      if (replay !== undefined && !replay.some(row => row.path === comparePath)) throw Error('BATCH_PIN_CHANGED')
+      let compare: unknown
+      try {
+        compare = await api.get(comparePath)
+      } catch (error) {
+        if (error instanceof LifecycleHttpError && (error.status === 404 || error.status === 422)) throw Error('BATCH_PIN_CHANGED')
+        throw error
+      }
+      assertScopedForwardCompare(compare, sha, liveSha, protectedPath, 'BATCH_PIN_CHANGED')
+    }
+  }
+}
+
+/** Independently bounded attachment-time pin freshness check. Allows forward advances on
+ * milvus-docs v3.0.x and non-protected paths on zdoc master/dev (e.g., i18n translations),
+ * failing closed on protected paths, history divergence, or truncated diffs. */
+export async function verifyBatchPinsFreshness(
+  expectedPins: {master: string; dev: string; source: string},
+  replay?: readonly ReplayMetadataRow[],
+  signal?: AbortSignal,
+) {
+  const raw = replay === undefined ? undefined : replayMetadataReader(replay)
+  const read = coordinatorBodyReader(process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN ?? '', signal, {includeMilvusPins: true})
+  let count = 0, total = 0
+  const api: ReadonlyGitHub = {async get(path) {
+    signal?.throwIfAborted()
+    if (++count > 12) throw Error('BATCH_FINAL_METADATA_LIMIT')
+    const bytes = raw ? await raw.read(path) : await read(path, 16 * 1024 * 1024, 30_000)
+    total += bytes.length
+    if (total > 32 * 1024 * 1024) throw Error('BATCH_FINAL_METADATA_LIMIT')
+    signal?.throwIfAborted(); return parseStrictJson(bytes)
+  }, async zip() {throw Error('BATCH_FINAL_ARCHIVE_REQUEST_INVALID')}}
+  await checkBatchPinsForwardFreshness(api, expectedPins, replay)
+  raw?.finish(); signal?.throwIfAborted()
+}
+
 /** A separate fixed GET sequence, after Python has finished reading. No broker
  * channels, archive grant or caller-supplied positive classification is reused. */
 export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; sourceJobId: number; run: {id: number; attempt: 1; head: string};
@@ -267,13 +441,13 @@ export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; 
   let count = 0, total = 0
   const api: ReadonlyGitHub = {async get(path) {
     signal?.throwIfAborted()
-    if (++count > 63) throw Error('BATCH_FINAL_METADATA_LIMIT')
+    if (++count > 100) throw Error('BATCH_FINAL_METADATA_LIMIT')
     const bytes = raw ? await raw.read(path) : await read(path, 16 * 1024 * 1024, 30_000)
     total += bytes.length
     if (total > 64 * 1024 * 1024) throw Error('BATCH_FINAL_METADATA_LIMIT')
     signal?.throwIfAborted(); return parseStrictJson(bytes)
   }, async zip() {throw Error('BATCH_FINAL_ARCHIVE_REQUEST_INVALID')}}
-  const selected = await selectBatchFetchRun(api)
+  const selected = await selectBatchFetchRun(api, {replay: replay !== undefined})
   if (selected.id !== expected.run.id || selected.head_sha !== expected.run.head) throw Error('BATCH_FINAL_RUN_CHANGED')
   const facts = await retainedMetadata(api, expected.run.id), {run} = facts
   if (!sameBatchFetchRun(selected, run)) throw Error('BATCH_FINAL_RUN_CHANGED')
@@ -291,13 +465,6 @@ export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; 
   if (!scan || scan.start !== expected.scanStartMs || sourceJob?.id !== expected.sourceJobId) throw Error('BATCH_FINAL_SCAN_CHANGED')
   if (!scan || !Number.isSafeInteger(now) || now - scan.start > 36 * 3600_000 || scan.start - now > 5 * 60_000) throw Error('BATCH_FRESHNESS_EXPIRED')
   if (!await latestGuidesRun(api, run, scan.start)) throw Error('BATCH_FINAL_HISTORY_CHANGED')
-  for (const [repo, id] of [['zilliztech/zdoc', 660446555], ['milvus-io/milvus-docs', 267273319]] as const) {
-    const value = object(await api.get('repos/' + repo))
-    if (value.id !== id || value.full_name !== repo) throw Error('GITHUB_REPOSITORY_MISMATCH')
-  }
-  for (const [repo, branch, sha] of [['zilliztech/zdoc', 'master', expected.pins.master], ['zilliztech/zdoc', 'dev', expected.pins.dev], ['milvus-io/milvus-docs', 'v3.0.x', expected.pins.source]]) {
-    const value = object(await api.get(`repos/${repo}/git/ref/heads/${branch}`))
-    if (value.ref !== 'refs/heads/' + branch || value.object?.type !== 'commit' || value.object.sha !== sha) throw Error('BATCH_PIN_CHANGED')
-  }
+  await checkBatchPinsForwardFreshness(api, expected.pins, replay)
   raw?.finish(); signal?.throwIfAborted()
 }

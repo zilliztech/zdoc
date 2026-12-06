@@ -5,7 +5,9 @@ const fs = require('node:fs')
 const path = require('node:path')
 const {execFileSync} = require('node:child_process')
 
+const {loadTypeScript} = require('../lib/load-typescript')
 const {parseReferenceTranslationManifest} = require('../../packages/docs-tooling/src/reference/translationManifest.ts')
+const {referenceManualForPath} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/referenceOwnership.ts')
 
 const CACHE_PATH = '.translation-cache/ja-JP.json'
 const MANIFEST_PATH = 'generated/ja-JP/manifests/reference-translations.json'
@@ -34,14 +36,8 @@ function targetForSource(sourcePath) {
 }
 function manualForSource(sourcePath) {
   if (sourcePath.startsWith('content/en/guides/') || sourcePath.startsWith('content/en/byoc/')) return 'guides'
-  const relative = sourcePath.slice('content/en/reference/'.length)
-  if (relative.startsWith('api/python/')) return 'python'
-  if (relative.startsWith('api/java/')) return 'java'
-  if (relative.startsWith('api/nodejs/')) return 'node'
-  if (relative.startsWith('api/go/')) return 'go'
-  if (relative.startsWith('api/cpp/')) return 'cpp'
-  if (relative.startsWith('cli/')) return 'cli'
-  if (relative.startsWith('api/restful/')) return 'rest'
+  const owner = referenceManualForPath(sourcePath)
+  if (owner) return owner
   throw new Error(`Japanese source has no canonical manual owner: ${sourcePath}`)
 }
 function regularFile(root, relativePath) {
@@ -233,7 +229,7 @@ function auditJapaneseCacheProvenance({repositoryRoot, revision = 'HEAD', git = 
   for (const [sourcePath, {legacyPath, entry}] of [...selected].sort(([a], [b]) => compareText(a, b))) {
     try {
       const manual = manualForSource(sourcePath)
-      if (manual === 'rest') continue
+      if (manual === 'rest' || manual === 'cli') continue
       if (!entry || typeof entry !== 'object' || !SHA256.test(entry.sourceHash || '')) throw new Error('invalid source hash')
       const targetPath = targetForSource(sourcePath)
       if (entry.targetPath !== targetPath) throw new Error('non-canonical target path')
@@ -287,7 +283,7 @@ function buildJapanesePublicationManifest({repositoryRoot, sourceCommit, revisio
   for (const mapping of MAPPINGS) {
     for (const sourcePath of repositoryFiles(repositoryRoot, mapping.sourceRoot)) {
       const manual = manualForSource(sourcePath)
-      if (manual === 'rest' || covered.has(sourcePath)) continue
+      if (manual === 'rest' || manual === 'cli' || covered.has(sourcePath)) continue
       const targetPath = targetForSource(sourcePath)
       if (regularFile(repositoryRoot, targetPath)) throw new Error(`Japanese target is not represented in the translation cache: ${targetPath}`)
       const sourceBytes = regularFile(repositoryRoot, sourcePath)

@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {createRequire} from 'node:module';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+
+const require = createRequire(import.meta.url);
+const {assertNoStagedRestNginxCollisions} = require('../deploy/contracts/nginx-gate-guards.js');
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const inventoryPath = path.join(root, 'packages/docs-tooling/src/reference/rest/meta/fragment-migration.json');
@@ -43,4 +47,10 @@ for (const entry of inventory.fragments) {
   counts[entry.apiSurface]++;
 }
 
-console.log(`Verified ${inventory.fragments.length} legacy REST fragments: ${counts['data-plane']} data-plane, ${counts['control-plane']} control-plane.`);
+const {stagedOperations} = assertNoStagedRestNginxCollisions({
+  rootDir: root,
+  openapiDir: legacyRoot,
+  fragmentFiles: declaredFiles,
+});
+
+console.log(`Verified ${inventory.fragments.length} legacy REST fragments: ${counts['data-plane']} data-plane, ${counts['control-plane']} control-plane (${stagedOperations} x-next-channel op(s) clear of nginx gate collisions).`);

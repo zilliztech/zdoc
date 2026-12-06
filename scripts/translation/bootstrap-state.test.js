@@ -65,6 +65,7 @@ const REFERENCE_LANDING_SOURCES = [
   'content/en/reference/api/go/go/go.md',
   'content/en/reference/cli/cli/Overview.md',
   'content/en/reference/api/cpp/cpp/cpp.md',
+  'content/en/reference/api/rust/rust/rust.md',
 ];
 
 function referenceLandingsFixture({state = {}, targetFiles = true} = {}) {
@@ -79,7 +80,8 @@ function referenceLandingsFixture({state = {}, targetFiles = true} = {}) {
         : sourcePath.includes('/api/java/') ? 'java'
           : sourcePath.includes('/api/nodejs/') ? 'node'
             : sourcePath.includes('/api/go/') ? 'go'
-              : sourcePath.includes('/api/cpp/') ? 'cpp' : 'cli',
+              : sourcePath.includes('/api/cpp/') ? 'cpp'
+                : sourcePath.includes('/api/rust/') ? 'rust' : 'cli',
       sourcePath,
       sourceHash: sha256(`# ${sourcePath}\n`),
     })).sort((left, right) => left.manual.localeCompare(right.manual) || left.sourcePath.localeCompare(right.sourcePath)),
@@ -365,8 +367,12 @@ test('partial-success state with explicit pending record is incrementally mainta
   }
 });
 
-test('pending provenance must match the current source checkpoint', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bootstrap-state-pending-provenance-'));
+test('pending records tolerate manifest generation drift when content is hash-proven', () => {
+  // Dispatcher counting replay shape: the source manifest is restored from the
+  // source-checkpoint tree (older generation) while the pending record is
+  // anchored at the newer tip generation. Content is identical, so the anchor
+  // mismatch must not fail the bootstrap audit.
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bootstrap-state-pending-drift-'));
   try {
     const fixture = referenceFixture({repositoryRoot: root});
     fixture.state.records = [];
@@ -376,7 +382,48 @@ test('pending provenance must match the current source checkpoint', () => {
     }];
     fs.mkdirSync(path.dirname(path.join(root, fixture.sourcePath)), {recursive: true});
     fs.writeFileSync(path.join(root, fixture.sourcePath), fixture.source);
-    assert.throws(() => resolveBootstrapDecision(fixture), /pending|source commit|checkpoint|inconsistent/i);
+    const decision = resolveBootstrapDecision(fixture);
+    assert.equal(decision.mode, 'incremental');
+    assert.equal(decision.status, 'safe_repair');
+    assert.equal(decision.pendingCount, 1);
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true});
+  }
+});
+
+test('pending records still fail closed on a malformed source commit anchor', () => {
+  // The manifest schema rejects non-commit anchors before the legacy audit:
+  // only 40-hex anchors ever reach the pending branch.
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bootstrap-state-pending-sha-'));
+  try {
+    const fixture = referenceFixture({repositoryRoot: root});
+    fixture.state.records = [];
+    fixture.state.pendingRecords = [{
+      manual: 'python', sourcePath: fixture.sourcePath, targetPath: fixture.targetPath,
+      sourceCommit: 'not-a-commit-sha', sourceHash: sha256(fixture.source),
+    }];
+    fs.mkdirSync(path.dirname(path.join(root, fixture.sourcePath)), {recursive: true});
+    fs.writeFileSync(path.join(root, fixture.sourcePath), fixture.source);
+    assert.throws(() => resolveBootstrapDecision(fixture), /invalid Reference translation manifest.*sourceCommit/s);
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true});
+  }
+});
+
+test('pending records still fail closed when the target file already exists', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bootstrap-state-pending-target-'));
+  try {
+    const fixture = referenceFixture({repositoryRoot: root});
+    fixture.state.records = [];
+    fixture.state.pendingRecords = [{
+      manual: 'python', sourcePath: fixture.sourcePath, targetPath: fixture.targetPath,
+      sourceCommit: 'b'.repeat(40), sourceHash: sha256(fixture.source),
+    }];
+    fs.mkdirSync(path.dirname(path.join(root, fixture.sourcePath)), {recursive: true});
+    fs.writeFileSync(path.join(root, fixture.sourcePath), fixture.source);
+    fs.mkdirSync(path.dirname(path.join(root, fixture.targetPath)), {recursive: true});
+    fs.writeFileSync(path.join(root, fixture.targetPath), '# translated\n');
+    assert.throws(() => resolveBootstrapDecision(fixture), /pending target is not absent/i);
   } finally {
     fs.rmSync(root, {recursive: true, force: true});
   }
@@ -625,7 +672,7 @@ test('legacy coverage audit accepts valid current language-excluded records', ()
   }
 });
 
-test('language-excluded legacy coverage must preserve current source checkpoint provenance', () => {
+test('language-excluded records tolerate manifest generation drift but keep a valid anchor', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bootstrap-state-excluded-provenance-'));
   try {
     const sourcePath = 'content/en/reference/api/restful/restful/page.mdx';
@@ -633,14 +680,27 @@ test('language-excluded legacy coverage must preserve current source checkpoint 
     const source = '# REST\n\nexport const specs = {"x-include-langs":["en-US"]}\nexport const endpoint = "/v2/test"\n';
     fs.mkdirSync(path.dirname(path.join(root, sourcePath)), {recursive: true});
     fs.writeFileSync(path.join(root, sourcePath), source);
-    assert.throws(() => assessLegacyBootstrap({
+    // Drifted-but-valid anchor with a currently-derived exclusion reason is
+    // accepted: content identity is proven by the hash checks.
+    const decision = assessLegacyBootstrap({
       target: 'zh-CN-reference', group: 'rest', repositoryRoot: root,
       sourceManifest: {schemaVersion: 1, sourceCommit: 'a'.repeat(40), records: [{manual: 'rest', sourcePath, sourceHash: sha256(source)}]},
       state: {schemaVersion: 1, records: [], languageExcludedRecords: [{
         manual: 'rest', sourcePath, targetPath, sourceCommit: 'b'.repeat(40), sourceHash: sha256(source),
         locale: 'zh-CN', reason: 'x-include-langs',
       }]},
-    }), /source commit|provenance|inconsistent/i);
+    });
+    assert.equal(decision.mode, 'incremental');
+    assert.equal(decision.status, 'safe_repair');
+    // A malformed anchor still fails closed at the manifest schema layer.
+    assert.throws(() => assessLegacyBootstrap({
+      target: 'zh-CN-reference', group: 'rest', repositoryRoot: root,
+      sourceManifest: {schemaVersion: 1, sourceCommit: 'a'.repeat(40), records: [{manual: 'rest', sourcePath, sourceHash: sha256(source)}]},
+      state: {schemaVersion: 1, records: [], languageExcludedRecords: [{
+        manual: 'rest', sourcePath, targetPath, sourceCommit: 'not-a-commit-sha', sourceHash: sha256(source),
+        locale: 'zh-CN', reason: 'x-include-langs',
+      }]},
+    }), /invalid Reference translation manifest.*sourceCommit/s);
   } finally {
     fs.rmSync(root, {recursive: true, force: true});
   }

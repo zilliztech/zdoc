@@ -54,15 +54,18 @@ it('validates deep shared prefixes within the existing tree bounds without rebui
   const parsed = parseFetchTree(raw)
   expect(parsed).toHaveLength(depth + leaves + 5)
   expect(fetchProducerProfile(parsed, lock())).toMatch(/^[0-9a-f]{64}$/)
+  expect(fetchProducerProfileV2(parseFetchTreeV2(raw), new Map([[pilotLockPath, lock()]]))).toMatch(/^[0-9a-f]{64}$/)
   expect(() => parseFetchTree(listing(lock(), `100644 blob ${blob}\tdir\0` +
     `100644 blob ${blob}\tdir/file\0`))).toThrow(/parent/)
   expect(() => parseFetchTree(listing(lock(), `040000 tree ${directory}\tmissing/dir\0` +
     `100644 blob ${blob}\tmissing/dir/file\0`))).toThrow(/parent/)
 })
 
-it('v2 uses its exact distinct domain and marker while binding directories, modes and unsupported variants', () => {
+it('v2 uses its exact distinct domain and marker while binding Guides Fetch inputs and excluding non-Guides paths', () => {
   const bytes = lock(), path = 'shared-docs/guides/pages/page-a/lock.yaml'
-  const raw = Buffer.from(listing(bytes).toString().replaceAll('json-field-overview', 'page-a'))
+  const raw = Buffer.from(
+    listing(bytes, `100644 blob ${'b'.repeat(40)}\ttool.ts\0`).toString().replaceAll('json-field-overview', 'page-a'),
+  )
   const entries = parseFetchTreeV2(raw), locks = new Map([[path, bytes]])
   const expected = createHash('sha256').update('zdoc/fetch-producer-profile-v2\0')
   for (const entry of entries) expected.update(`${entry.mode} ${entry.type} ${entry.type === 'tree' ? '<directory>' : entry.path === path ? '<guides-lock-data>' : entry.oid}\t${entry.path}\0`)
@@ -70,11 +73,26 @@ it('v2 uses its exact distinct domain and marker while binding directories, mode
   expect(base).toBe(expected.digest('hex'))
   expect(() => parseFetchTree(raw)).toThrow(/pilot/)
   expect(fetchProducerProfileV2(parseFetchTreeV2(Buffer.from(raw.toString().replaceAll('040000 tree ' + 'c'.repeat(40), '040000 tree ' + 'd'.repeat(40)))), locks)).toBe(base)
-  for (const extra of [`040000 tree ${'a'.repeat(40)}\tempty\0`, `100644 blob ${'a'.repeat(40)}\tshared-docs/guides/pages/page-a/variant-next.md\0`]) {
+  for (const extra of [
+    `040000 tree ${'a'.repeat(40)}\tempty\0`,
+    `040000 tree ${'a'.repeat(40)}\tnested\0` + `040000 tree ${'a'.repeat(40)}\tnested/empty\0`,
+    `100644 blob ${'a'.repeat(40)}\tshared-docs/guides/pages/page-a/variant-next.md\0`,
+    `100644 blob ${'a'.repeat(40)}\tshared-docs/guides/pages/page-a/evil.test.md\0`,
+    `100644 blob ${'a'.repeat(40)}\tshared-docs/common.yaml\0`,
+    `040000 tree ${'a'.repeat(40)}\t.github\0` + `040000 tree ${'a'.repeat(40)}\t.github/workflows\0` + `100644 blob ${'a'.repeat(40)}\t.github/workflows/fetch-docs.yml\0`,
+  ]) {
     expect(fetchProducerProfileV2(parseFetchTreeV2(Buffer.concat([raw, Buffer.from(extra)])), locks)).not.toBe(base)
   }
   expect(fetchProducerProfileV2(parseFetchTreeV2(Buffer.from(raw.toString().replace('100644 blob ' + 'b'.repeat(40), '100755 blob ' + 'b'.repeat(40)))), locks)).not.toBe(base)
-  expect(fetchProducerProfileV2(entries.filter(entry => entry.path !== 'README.md'), locks)).not.toBe(base)
+  expect(fetchProducerProfileV2(entries.filter(entry => entry.path !== 'tool.ts'), locks)).not.toBe(base)
+  // Proven non-Guides-Fetch paths (including excluded directory trees) must not drift the v2 profile.
+  for (const benign of [
+    `100644 blob ${'f'.repeat(40)}\tREADME.md\0`,
+    `040000 tree ${'f'.repeat(40)}\tshared-docs/node\0` + `100644 blob ${'f'.repeat(40)}\tshared-docs/node/cloud-source.yaml\0`,
+    `040000 tree ${'f'.repeat(40)}\trunbook\0` + `100644 blob ${'f'.repeat(40)}\trunbook/notes.md\0`,
+  ]) {
+    expect(fetchProducerProfileV2(parseFetchTreeV2(Buffer.concat([raw, Buffer.from(benign)])), locks)).toBe(base)
+  }
   const alias = `120000 blob 47dc3e3d863cfb5727b87d785d09abf9743c0a72\tCLAUDE.md\0`
   expect(() => parseFetchTreeV2(Buffer.concat([raw, Buffer.from(alias)]))).toThrow(/alias/)
   expect(() => parseFetchTreeV2(Buffer.concat([raw, Buffer.from(alias + `100644 blob ${'b'.repeat(40)}\tAGENTS.md\0`)]))).not.toThrow()

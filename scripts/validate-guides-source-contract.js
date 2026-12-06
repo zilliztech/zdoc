@@ -74,12 +74,15 @@ function collectGeneratedDocsByToken(outputDir, idPrefix) {
       const contents = fs.readFileSync(path.join(outputDir, child), 'utf8')
       const frontmatter = contents.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
       if (!frontmatter) continue
-      const token = yaml.load(frontmatter[1])?.token
-      if (!token) continue
+      const parsed = yaml.load(frontmatter[1]) || {}
+      const tokens = [parsed.token, parsed.next_token].filter(Boolean)
+      if (tokens.length === 0) continue
       const id = path.posix.join(idPrefix, child.replace(/\.mdx?$/, ''))
-      const key = String(token)
-      if (!docsByToken.has(key)) docsByToken.set(key, [])
-      docsByToken.get(key).push(id)
+      for (const token of tokens) {
+        const key = String(token)
+        if (!docsByToken.has(key)) docsByToken.set(key, [])
+        docsByToken.get(key).push(id)
+      }
     }
   }
   visit()
@@ -157,6 +160,18 @@ function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir
       }
       if (ids.length > 1) errors.push(`canonical ${record.record_id} generated duplicate files: ${ids.join(', ')}`)
       const id = ids[0]
+      // A same-slug NEXT rewrite merges into its RETIRE-IN-NEXT partner's .md
+      // file (indexed via frontmatter next_token) and emits a NEXT-gated link
+      // entry keyed at its own navPath.
+      const pairedNextLink = entries.find(item => item.type === 'link' && item.key === `doc:${navPath}`)
+      if (pairedNextLink) {
+        const routeBase = target === 'zilliz.paas' ? '/docs/byoc' : '/docs'
+        const expectedHref = `${routeBase}/${String(record.slug || segment).replace(/^\/+/, '')}`
+        if (pairedNextLink.href !== expectedHref) {
+          errors.push(`canonical ${record.record_id} paired NEXT link href mismatch: expected ${expectedHref}, found ${pairedNextLink.href}`)
+        }
+        continue
+      }
       const matches = entries.filter(item =>
         (item.type === 'doc' && item.id === id && !String(item.key || '').startsWith('ref:')) ||
         (item.type === 'category' && item.link?.type === 'doc' && item.link.id === id)

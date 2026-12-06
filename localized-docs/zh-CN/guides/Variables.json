@@ -1,0 +1,6 @@
+{
+  "product_name": "Zilliz Cloud",
+  "connection_target": "您的集群",
+  "example_endpoint": "YOUR_CLUSTER_ENDPOINT",
+  "example_token": "YOUR_CLUSTER_TOKEN"
+}

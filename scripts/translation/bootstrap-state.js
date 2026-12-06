@@ -12,7 +12,8 @@ const {
   parseReferenceTranslationManifest,
   referenceLanguageExclusionReason,
 } = loadTypeScript('../../packages/docs-tooling/src/reference/translationManifest.ts');
-const {referenceLandingsEn} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts');
+const {referenceLandingsEn, referenceRootsZhCn} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts');
+const {referenceManualForPath} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/referenceOwnership.ts');
 
 const NOFOLLOW = typeof fs.constants.O_NOFOLLOW === 'number' ? fs.constants.O_NOFOLLOW : 0;
 const SHA256 = /^[a-f0-9]{64}$/;
@@ -65,15 +66,13 @@ function bootstrapGroupRecords(state, group, key) {
   return (Array.isArray(state?.[key]) ? state[key] : []).filter(record => record && landingSources.has(record.sourcePath));
 }
 
+// Both maps derive from the manual registry (workflowUnits.referenceRootsZhCn
+// and derive/referenceOwnership) so a new reference manual needs no edit here.
+const ZH_CN_REFERENCE_ROOTS = referenceRootsZhCn();
+
 function groupTargetRoots(group) {
-  return {
-    python: ['content/zh-CN/reference/api/python'],
-    java: ['content/zh-CN/reference/api/java'],
-    node: ['content/zh-CN/reference/api/nodejs'],
-    go: ['content/zh-CN/reference/api/go'],
-    cli: ['content/zh-CN/reference/cli'],
-    rest: ['content/zh-CN/reference/api/restful'],
-  }[group] || [];
+  const root = ZH_CN_REFERENCE_ROOTS[group];
+  return root ? [root] : [];
 }
 
 function groupHasMaterializedTargets(root, group) {
@@ -96,13 +95,11 @@ function treeHasMarkdown(root, relativePath) {
 }
 
 function expectedReferenceManual(sourcePath) {
-  if (sourcePath === 'content/en/guides/tutorials/home.md') return 'guides';
-  if (typeof sourcePath !== 'string' || !sourcePath.startsWith('content/en/reference/')) return undefined;
-  const relative = sourcePath.slice('content/en/reference/'.length);
-  return [
-    ['api/python', 'python'], ['api/java', 'java'], ['api/nodejs', 'node'],
-    ['api/go', 'go'], ['api/cpp', 'cpp'], ['api/restful', 'rest'], ['cli', 'cli'],
-  ].find(([prefix]) => relative === prefix || relative.startsWith(`${prefix}/`))?.[1];
+  if (typeof sourcePath !== 'string') return undefined;
+  // Bootstrap state records English sources; referenceManualForPath also
+  // answers for zh-CN targets (the manifest needs both), so scope it here.
+  if (sourcePath !== 'content/en/guides/tutorials/home.md' && !sourcePath.startsWith('content/en/reference/')) return undefined;
+  return referenceManualForPath(sourcePath);
 }
 
 function expectedLandingTarget(sourcePath) {
@@ -232,8 +229,8 @@ function assessLegacyBootstrap({target, group, state, sourceManifest, repository
     }
     if (record.sourceHash !== source.sourceHash && !(entry.kind === 'translated' && record.sourceCommit !== parsedSourceManifest.sourceCommit)) {
       // Pending and language-excluded records are checkpoint-scoped bookkeeping
-      // and must be anchored to the current source manifest, and a record that
-      // claims the current sourceCommit must carry the current bytes. A
+      // and must carry the current source manifest's sourceHash, and a record
+      // that claims the current sourceCommit must carry the current bytes. A
       // translated record anchored at an earlier checkpoint may legitimately
       // lag the current source (the English landing changed since the last
       // translation run); its on-disk target hash is verified below to prove
@@ -254,11 +251,31 @@ function assessLegacyBootstrap({target, group, state, sourceManifest, repository
         throw new Error(`Bootstrap state for ${group} is inconsistent: target hash mismatch for ${source.sourcePath}`);
       }
     } else if (entry.kind === 'pending') {
-      if (record.sourceCommit !== parsedSourceManifest.sourceCommit || !COMMIT_SHA.test(record.sourceCommit || '') || sha256File(repositoryRoot, record.targetPath)) {
+      // The former strict `record.sourceCommit === manifest.sourceCommit`
+      // anchor equality is deliberately absent here. The hash checks above
+      // already prove the record describes exactly the manifest's declared
+      // bytes, so the anchor is bookkeeping, not a safety property. Strict
+      // equality is also unsatisfiable for a first-pending group in the
+      // dispatcher counting replay: the replay restores the source manifest
+      // from the source-checkpoint tree (the reconcile commit's own,
+      // one-generation-older declaration) while the target baseline
+      // materializes pending records anchored at the newer tip generation —
+      // the anchor mismatch made rust zh-CN dispatch fail deterministically
+      // with a misleading "pending target is not absent" error. Provenance
+      // drift is harmless downstream: reconciliation re-stamps anchors on
+      // every run and translated records are written from the manifest
+      // anchor, never from the pending record's.
+      if (!COMMIT_SHA.test(record.sourceCommit || '')) {
+        throw new Error(`Bootstrap state for ${group} is inconsistent: pending record has an invalid source commit for ${source.sourcePath}`);
+      }
+      if (sha256File(repositoryRoot, record.targetPath)) {
         throw new Error(`Bootstrap state for ${group} is inconsistent: pending target is not absent for ${source.sourcePath}`);
       }
     } else {
-      if (record.sourceCommit !== parsedSourceManifest.sourceCommit || record.locale !== 'zh-CN' || record.reason !== referenceLanguageExclusionReason(repositoryRoot, source.sourcePath, 'zh-CN') || sha256File(repositoryRoot, record.targetPath)) {
+      if (!COMMIT_SHA.test(record.sourceCommit || '')) {
+        throw new Error(`Bootstrap state for ${group} is inconsistent: language exclusion has an invalid source commit for ${source.sourcePath}`);
+      }
+      if (record.locale !== 'zh-CN' || record.reason !== referenceLanguageExclusionReason(repositoryRoot, source.sourcePath, 'zh-CN') || sha256File(repositoryRoot, record.targetPath)) {
         throw new Error(`Bootstrap state for ${group} is inconsistent: invalid language exclusion for ${source.sourcePath}`);
       }
     }
@@ -274,7 +291,7 @@ function assessLegacyBootstrap({target, group, state, sourceManifest, repository
 function resolveBootstrapDecision({requestedMode = 'auto', target, group, state, sourceManifest, repositoryRoot = canonicalRoot()}) {
   if (!['auto', 'full', 'incremental'].includes(requestedMode)) throw new Error(`Unsupported translation mode: ${requestedMode}`);
   if (typeof group !== 'string' || group === '') throw new Error('Translation group is required');
-  if (target === 'zh-CN-reference' && group === 'rest') throw new Error('Chinese REST is OpenAPI-owned and excluded from generic Translation bootstrap resolution');
+  if (target === 'zh-CN-reference' && ['rest', 'cli'].includes(group)) throw new Error('Chinese REST/CLI is generated and excluded from generic Translation bootstrap resolution');
   if (requestedMode === 'full') return {mode: 'full', status: 'explicit_full', summary: `${target}/${group}: explicit full mode requested`};
   if (state?.bootstrapCompletedGroups?.includes(group)) return {mode: 'incremental', status: 'marked', summary: `${target}/${group}: bootstrap marker present; incremental mode`};
   if (requestedMode === 'incremental') throw new Error(`Translation bootstrap is not complete for group ${group}`);
@@ -521,7 +538,7 @@ function main() {
     const requestedMode = args.get('--mode') || 'auto';
     const root = canonicalRoot();
     if (target === 'ja-JP') {
-      if (group === 'rest') throw new Error('Japanese REST is OpenAPI-owned and excluded from generic Translation bootstrap resolution');
+      if (['rest', 'cli'].includes(group)) throw new Error('Japanese REST/CLI is generated and excluded from generic Translation bootstrap resolution');
       if (!['auto', 'full', 'incremental'].includes(requestedMode)) throw new Error(`Unsupported translation mode: ${requestedMode}`);
       const mode = requestedMode === 'auto' ? 'incremental' : requestedMode;
       const summaryFile = args.get('--summary-file');

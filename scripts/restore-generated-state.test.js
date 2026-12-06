@@ -8,6 +8,12 @@ const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
 const { createCheckpointArtifact } = require('./docs-workflow/create-checkpoint-artifact')
+const { loadTypeScript } = require('./lib/load-typescript')
+
+// The managed per-manual sidebar paths derive from the manual registry
+// (group order, matching the fetch publish order), so a new manual needs no
+// test edit — only the shell list must match this.
+const { referenceSidebars } = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
 
 const scriptPath = path.resolve('scripts/restore-generated-state.sh')
 const revisionInventoryRoot = 'generated/en/manifests/lark-revisions'
@@ -25,16 +31,12 @@ const restorePaths = [
   'config/generated',
   'generated/en/sidebars/guides.sidebar.js',
   'generated/en/sidebars/guides-byoc.sidebar.js',
-  'generated/en/sidebars/python.sidebar.js',
-  'generated/en/sidebars/java.sidebar.js',
-  'generated/en/sidebars/node.sidebar.js',
-  'generated/en/sidebars/go.sidebar.js',
-  'generated/en/sidebars/cli.sidebar.js',
-  'generated/en/sidebars/cpp.sidebar.js',
-  'generated/en/sidebars/restful.sidebar.js',
+  ...referenceSidebars().map((sidebar) => `generated/en/sidebars/${sidebar}.sidebar.js`),
   referenceSourceManifest,
   revisionInventoryRoot,
+  'generated/en/manifests/cli-derivation.json',
   'generated/en/manifests/rest-derivation.json',
+  'generated/ja-JP/manifests/cli-derivation.json',
   'generated/ja-JP/manifests/rest-derivation.json',
   'generated/zh-CN',
   'packages/docs-tooling/src/lark/meta/snapshots',
@@ -125,7 +127,6 @@ test('source preserves the fixed restore path list exactly', () => {
 })
 
 test('restore list covers every REST derivation manifest consumed by build provenance', () => {
-  const {loadTypeScript} = require('./lib/load-typescript')
   const {restDerivationManifestTargets} = loadTypeScript('../../packages/docs-tooling/src/publication/diagnostics.ts')
   const publications = {
     en: {
@@ -142,6 +143,33 @@ test('restore list covers every REST derivation manifest consumed by build prove
   const targets = [
     ...restDerivationManifestTargets('en', publications.en),
     ...restDerivationManifestTargets('zh-CN', publications['zh-CN']),
+  ]
+  assert.ok(targets.length >= 3, 'expected the en, ja-JP, and zh-CN derivation manifests')
+  for (const target of targets) {
+    const covered = restorePaths.some(
+      (restorePath) => restorePath === target.manifestPath || target.manifestPath.startsWith(`${restorePath}/`),
+    )
+    assert.ok(covered, `restore list must cover ${target.manifestPath}; otherwise restored workspaces fail build provenance`)
+  }
+})
+
+test('restore list covers every CLI derivation manifest consumed by build provenance', () => {
+  const {cliDerivationManifestTargets} = loadTypeScript('../../packages/docs-tooling/src/publication/diagnostics.ts')
+  const publications = {
+    en: {
+      contentRoot: 'content/en/reference',
+      outputDir: 'content/en/reference/cli/cli',
+      sidebarPath: 'generated/en/sidebars/cli.sidebar.js',
+    },
+    'zh-CN': {
+      contentRoot: 'content/zh-CN/reference',
+      outputDir: 'content/zh-CN/reference/cli/cli',
+      sidebarPath: 'generated/zh-CN/sidebars/cli.sidebar.js',
+    },
+  }
+  const targets = [
+    ...cliDerivationManifestTargets('en', publications.en),
+    ...cliDerivationManifestTargets('zh-CN', publications['zh-CN']),
   ]
   assert.ok(targets.length >= 3, 'expected the en, ja-JP, and zh-CN derivation manifests')
   for (const target of targets) {

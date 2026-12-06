@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       group:
-        description: "Content group(s) to publish: all, guides, or a comma-separated subset (e.g. python,java). Valid groups: all, guides, python, java, node, go, cli, rest, cpp"
+        description: "Content group(s) to publish: all, guides, or a comma-separated subset (e.g. python,java). Valid groups: all, guides, python, java, node, go, cli, rest, cpp, rust"
         type: string
         default: all
       artifact_retention_days:
@@ -131,7 +131,7 @@ jobs:
           tooling_sha=$master_sha
           dev_baseline_sha=$source_sha
           [[ "$tooling_sha" =~ ^[0-9a-f]{40}$ && "$source_sha" =~ ^[0-9a-f]{40}$ && "$initial_target_sha" =~ ^[0-9a-f]{40}$ ]]
-          case "$SELECTED_GROUP" in all|guides|python|java|node|go|cli|rest|cpp|*,*) ;; *) exit 2 ;; esac
+          case "$SELECTED_GROUP" in all|guides|python|java|node|go|cli|rest|cpp|rust|*,*) ;; *) exit 2 ;; esac
           case "$MEDIA_UPLOAD_MODE" in write|skip) ;; *) exit 2 ;; esac
           if [[ "$MEDIA_UPLOAD_MODE" == skip ]]; then
             [[ "$PUBLISH" == false && "$RUN_TRANSLATIONS" == false && "$SELECTED_GROUP" == guides ]] || {
@@ -145,7 +145,7 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF" == refs/heads/master &&
                 "$GITHUB_REPOSITORY" == zilliztech/zdoc && "$GITHUB_REPOSITORY_ID" == 660446555 &&
                 "$GITHUB_RUN_ATTEMPT" == 1 && "$REF_PROTECTED" == true && "$tooling_sha" == "$GITHUB_SHA" &&
-                "$SELECTED_GROUP" == guides && "$TARGET_BRANCH" == dev && "$TOOLING_REF" == master &&
+                ( "$SELECTED_GROUP" == guides || "$SELECTED_GROUP" == all ) && "$TARGET_BRANCH" == dev && "$TOOLING_REF" == master &&
                 "$SOURCE_REF" == dev && "$PUBLISH" == true && "$RUN_TRANSLATIONS" == false &&
                 "$MEDIA_UPLOAD_MODE" == write && "$FORCE_FULL_FETCH" == false ]]; then
             batch_qualification=true
@@ -196,6 +196,9 @@ jobs:
             exit 0
           fi
           echo '::warning::immutable target localization inventory is stale; repairing Fetch Reference derived state before retrying'
+          if [[ "$(git rev-parse --is-shallow-repository)" == true ]]; then
+            git fetch --no-tags --unshallow origin "+refs/heads/$TARGET_BRANCH:refs/remotes/origin/$TARGET_BRANCH"
+          fi
           node scripts/docs-workflow/repair-fetch-dev.js repair \
             --repository-root "$GITHUB_WORKSPACE" \
             --runner-temp "$RUNNER_TEMP" \
@@ -464,8 +467,32 @@ jobs:
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
+  publish_cli_zh-CN:
+    needs: prepare
+    name: publish_cli_zh-CN
+    if: ${{ needs.prepare.outputs.selected_group == 'all' || contains(needs.prepare.outputs.selected_group, 'cli') }}
+    uses: ./.github/workflows/_fetch-content-group.yml
+    with:
+      site: zh-CN
+      group: cli
+      master_sha: ${{ needs.prepare.outputs.master_sha }}
+      dev_baseline_sha: ${{ needs.prepare.outputs.dev_baseline_sha }}
+      target_branch: ${{ needs.prepare.outputs.target_branch }}
+      publication_selection_artifact_name: ${{ needs.prepare.outputs.publication_selection_artifact_name }}
+      publication_selection_sha256: ${{ needs.prepare.outputs.publication_selection_sha256 }}
+      publication_unit_key: source/cli-zh-CN
+      artifact_retention_days: ${{ fromJSON(needs.prepare.outputs.retention_days) }}
+    secrets:
+      APP_ID: ${{ secrets.APP_ID }}
+      APP_SECRET: ${{ secrets.APP_SECRET }}
+      SPACE_ID: ${{ secrets.SPACE_ID }}
+      FIGMA_API_KEY: ${{ secrets.FIGMA_API_KEY }}
+      MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
   reconciliation_preflight:
-    needs: [prepare, produce_guides, produce_zh_guides, produce_sdk_reference, publish_rest_zh-CN]
+    needs: [prepare, produce_guides, produce_zh_guides, produce_sdk_reference, publish_rest_zh-CN, publish_cli_zh-CN]
     if: ${{ always() && needs.prepare.outputs.publish == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30

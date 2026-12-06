@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "1.0",
+  "category": "CloudManagement",
+  "group": "StorageIntegration",
+  "commands": [
+    {
+      "command": "zilliz storage-integration create",
+      "h1": "create",
+      "dir": "CloudManagement/CloudManagement-StorageIntegration",
+      "baseName": "StorageIntegration-create",
+      "slug": "/cli/cli/StorageIntegration-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates an external storage integration. Use it to register bucket credentials for AWS, Azure, or GCP so Zilliz Cloud can access external data sources.",
+      "synopsis": "zilliz storage-integration create --name <string> --bucket-name <string> [OPTIONS]",
+      "examples": "# AWS\n\nzilliz storage-integration create --name s3-int --bucket-name my-bucket --region-id aws-us-east-1 --role-arn arn:aws:iam::123456789012:role/my-role --external-id ext-1\n\n# Azure\n\nzilliz storage-integration create --name az-int --bucket-name my-container --region-id azure-eastus --account-name myacct --client-id <client> --tenant-id <tenant>\n\n# GCP\n\nzilliz storage-integration create --name gcs-int --bucket-name my-bucket --region-id gcp-us-central1 --gcp-project-id my-proj --service-account-email sa@my-proj.iam.gserviceaccount.com\n\n# Raw body escape hatch\n\nzilliz storage-integration create --body file://integration.json",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作将创建一个外部存储集成。您可以使用它为 AWS、Azure 或 GCP 注册存储桶凭证，以便 Zilliz Cloud 访问外部数据源。",
+          "title": "创建 | Cloud",
+          "options": {
+            "--name": "    指定存储集成名称。",
+            "--bucket-name": "    指定外部存储桶或容器名称。",
+            "--project-id": "    指定所属项目 ID。",
+            "--description": "    指定该集成的人类可读描述。",
+            "--region-id": "    指定云区域，例如 `aws-us-east-1`。",
+            "--role-arn": "    指定 AWS IAM 角色 ARN。",
+            "--external-id": "    指定 AWS 外部 ID。此值会从本地命令历史记录中隐藏。",
+            "--account-name": "    指定 Azure 存储账户名称。",
+            "--client-id": "    指定 Azure 客户端 ID。",
+            "--tenant-id": "    指定 Azure 租户 ID。",
+            "--gcp-project-id": "    指定 GCP 项目 ID。",
+            "--service-account-email": "    指定 GCP 服务账号电子邮件地址。",
+            "--body": "    当扁平标志不足以满足需求时，指定一个 JSON 正文文件，例如 `file://integration.json`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は外部ストレージ統合を作成します。これを使用して AWS、Azure、または GCP のバケット認証情報を登録し、Zilliz Cloud が外部データソースにアクセスできるようにします。",
+          "options": {
+            "--name": "    ストレージ統合名を指定します。",
+            "--bucket-name": "    外部バケットまたはコンテナ名を指定します。",
+            "--project-id": "    所有元のプロジェクト ID を指定します。",
+            "--description": "    統合についての人間が読める説明を指定します。",
+            "--region-id": "    `aws-us-east-1` などのクラウドリージョンを指定します。",
+            "--role-arn": "    AWS IAM ロール ARN を指定します。",
+            "--external-id": "    AWS external ID を指定します。この値はローカルのコマンド履歴では秘匿化されます。",
+            "--account-name": "    Azure ストレージアカウント名を指定します。",
+            "--client-id": "    Azure クライアント ID を指定します。",
+            "--tenant-id": "    Azure テナント ID を指定します。",
+            "--gcp-project-id": "    GCP プロジェクト ID を指定します。",
+            "--service-account-email": "    GCP サービスアカウントのメールアドレスを指定します。",
+            "--body": "    フラットフラグでは不十分な場合に、`file://integration.json` のような JSON ボディファイルを指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the storage integration name."
+        },
+        {
+          "kind": "option",
+          "flag": "--bucket-name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the external bucket or container name."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the owning project ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--description",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies a human-readable description for the integration."
+        },
+        {
+          "kind": "option",
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the cloud region, such as `aws-us-east-1`."
+        },
+        {
+          "kind": "option",
+          "flag": "--role-arn",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the AWS IAM role ARN."
+        },
+        {
+          "kind": "option",
+          "flag": "--external-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the AWS external ID. This value is redacted from local command history."
+        },
+        {
+          "kind": "option",
+          "flag": "--account-name",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the Azure storage account name."
+        },
+        {
+          "kind": "option",
+          "flag": "--client-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the Azure client ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--tenant-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the Azure tenant ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--gcp-project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the GCP project ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--service-account-email",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the GCP service account email."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "path",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies a JSON body file, such as `file://integration.json`, when the flat flags are not sufficient."
+        }
+      ]
+    },
+    {
+      "command": "zilliz storage-integration delete",
+      "h1": "delete",
+      "dir": "CloudManagement/CloudManagement-StorageIntegration",
+      "baseName": "StorageIntegration-delete",
+      "slug": "/cli/cli/StorageIntegration-delete",
+      "sidebarLabel": "delete",
+      "title": "delete | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation deletes a storage integration by ID. Use it when an external bucket credential should no longer be available to Zilliz Cloud.",
+      "synopsis": "zilliz storage-integration delete --integration-id <string>",
+      "examples": "zilliz storage-integration delete --integration-id int-xxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作按 ID 删除存储集成。当外部存储桶凭证不应再对 Zilliz Cloud 可用时，请使用此操作。",
+          "options": {
+            "--integration-id": "    **[必填]**\n\n    指定存储集成 ID。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、ID によってストレージ統合を削除します。外部バケットの認証情報を Zilliz Cloud で利用できないようにする必要がある場合に使用します。",
+          "options": {
+            "--integration-id": "    ストレージ統合 ID を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--integration-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the storage integration ID."
+        }
+      ]
+    },
+    {
+      "command": "zilliz storage-integration describe",
+      "h1": "describe",
+      "dir": "CloudManagement/CloudManagement-StorageIntegration",
+      "baseName": "StorageIntegration-describe",
+      "slug": "/cli/cli/StorageIntegration-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation describes a storage integration by ID so you can inspect its current configuration, status, and validation message.",
+      "synopsis": "zilliz storage-integration describe --integration-id <string>",
+      "examples": "zilliz storage-integration describe --integration-id int-xxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作按 ID 描述存储集成，以便您检查其当前配置、状态和验证消息。",
+          "options": {
+            "--integration-id": "    指定存储集成 ID。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、ストレージ統合を ID で詳細表示し、現在の設定、ステータス、検証メッセージを確認できるようにします。",
+          "options": {
+            "--integration-id": "    ストレージ統合 ID を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--integration-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the storage integration ID."
+        }
+      ]
+    },
+    {
+      "command": "zilliz storage-integration generate-auth-materials",
+      "h1": "generate-auth-materials",
+      "dir": "CloudManagement/CloudManagement-StorageIntegration",
+      "baseName": "StorageIntegration-generateauthmaterials",
+      "slug": "/cli/cli/StorageIntegration-generateauthmaterials",
+      "sidebarLabel": "generate-auth-materials",
+      "title": "generate-auth-materials | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation generates authorization materials for a storage integration. Use it to obtain the cloud-side credential material required before finalizing external storage access.",
+      "synopsis": "zilliz storage-integration generate-auth-materials --bucket-name <string> [OPTIONS]",
+      "examples": "zilliz storage-integration generate-auth-materials --bucket-name my-bucket --region-id aws-us-east-1",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会为存储集成生成授权材料。您可使用它获取在最终完成外部存储访问之前所需的云侧凭证材料。",
+          "options": {
+            "--bucket-name": "    指定外部 bucket 或 container 名称。",
+            "--project-id": "    指定项目 ID。",
+            "--region-id": "    指定云区域，例如 `aws-us-east-1`。",
+            "--body": "    指定 JSON 正文文件，例如 `file://authorization-materials.json`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、storage integration の認可マテリアルを生成します。外部ストレージアクセスを最終的に確定する前に必要な、クラウド側の認証情報マテリアルを取得するために使用します。",
+          "options": {
+            "--bucket-name": "    外部バケットまたはコンテナ名を指定します。",
+            "--project-id": "    project ID を指定します。",
+            "--region-id": "    `aws-us-east-1` などのクラウドリージョンを指定します。",
+            "--body": "    `file://authorization-materials.json` などの JSON ボディファイルを指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--bucket-name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the external bucket or container name."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the project ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the cloud region, such as `aws-us-east-1`."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "path",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies a JSON body file, such as `file://authorization-materials.json`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz storage-integration list",
+      "h1": "list",
+      "dir": "CloudManagement/CloudManagement-StorageIntegration",
+      "baseName": "StorageIntegration-list",
+      "slug": "/cli/cli/StorageIntegration-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists external storage integrations so you can review integration IDs, names, status, regions, buckets, and server messages before using them with import or external collection workflows.",
+      "synopsis": "zilliz storage-integration list [OPTIONS]",
+      "examples": "zilliz storage-integration list\n\nzilliz storage-integration list --project-id proj-xxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出外部存储集成，以便您在将其用于导入或外部 Collection 工作流之前，查看集成 ID、名称、状态、区域、存储桶和服务器消息。",
+          "options": {
+            "--project-id": "    指定用于筛选存储集成的项目 ID。",
+            "--page-size": "    指定每页返回的条目数。",
+            "--page": "    指定要返回的页码。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation lists external storage integrations so you can review integration IDs, names, status, regions, buckets, and server messages before using them with import or external コレクション workflows.",
+          "options": {
+            "--project-id": "    ストレージ統合をフィルタリングするために使用する project ID を指定します。",
+            "--page-size": "    1 ページあたりに返す項目数を指定します。",
+            "--page": "    返すページ番号を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the project ID used to filter storage integrations."
+        },
+        {
+          "kind": "option",
+          "flag": "--page-size",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the number of items to return per page."
+        },
+        {
+          "kind": "option",
+          "flag": "--page",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the page number to return."
+        }
+      ]
+    },
+    {
+      "command": "zilliz storage-integration validate",
+      "h1": "validate",
+      "dir": "CloudManagement/CloudManagement-StorageIntegration",
+      "baseName": "StorageIntegration-validate",
+      "slug": "/cli/cli/StorageIntegration-validate",
+      "sidebarLabel": "validate",
+      "title": "validate | Cloud",
+      "order": 6,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation validates an external storage integration configuration before or after creating the integration.",
+      "synopsis": "zilliz storage-integration validate --bucket-name <string> [OPTIONS]",
+      "examples": "zilliz storage-integration validate --bucket-name my-bucket --region-id aws-us-east-1 --role-arn arn:aws:iam::123456789012:role/my-role --external-id ext-1",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作可在创建集成之前或之后验证外部存储集成配置。",
+          "title": "验证 | Cloud",
+          "options": {
+            "--bucket-name": "    指定要验证的外部存储桶或容器名称。",
+            "--project-id": "    指定项目 ID。",
+            "--region-id": "    指定云区域，例如 `aws-us-east-1`。",
+            "--role-arn": "    指定 AWS IAM 角色 ARN。",
+            "--external-id": "    指定 AWS 外部 ID。此值会从本地命令历史记录中隐藏。",
+            "--account-name": "    指定 Azure 存储账户名称。",
+            "--client-id": "    指定 Azure 客户端 ID。",
+            "--tenant-id": "    指定 Azure 租户 ID。",
+            "--gcp-project-id": "    指定 GCP 项目 ID。",
+            "--service-account-email": "    指定 GCP 服务账户电子邮件。",
+            "--body": "    当平铺标志不足以满足需求时，指定一个 JSON 正文文件，例如 `file://integration.json`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、統合の作成前または作成後に外部ストレージ統合設定を検証します。",
+          "options": {
+            "--bucket-name": "    検証する外部 bucket またはコンテナ名を指定します。",
+            "--project-id": "    プロジェクト ID を指定します。",
+            "--region-id": "    `aws-us-east-1` などのクラウドリージョンを指定します。",
+            "--role-arn": "    AWS IAM role ARN を指定します。",
+            "--external-id": "    AWS external ID を指定します。この値はローカルのコマンド履歴では伏せ字になります。",
+            "--account-name": "    Azure ストレージアカウント名を指定します。",
+            "--client-id": "    Azure client ID を指定します。",
+            "--tenant-id": "    Azure tenant ID を指定します。",
+            "--gcp-project-id": "    GCP project ID を指定します。",
+            "--service-account-email": "    GCP service account のメールアドレスを指定します。",
+            "--body": "    フラットフラグだけでは不十分な場合に、`file://integration.json` などの JSON ボディファイルを指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--bucket-name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the external bucket or container name to validate."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the project ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the cloud region, such as `aws-us-east-1`."
+        },
+        {
+          "kind": "option",
+          "flag": "--role-arn",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the AWS IAM role ARN."
+        },
+        {
+          "kind": "option",
+          "flag": "--external-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the AWS external ID. This value is redacted from local command history."
+        },
+        {
+          "kind": "option",
+          "flag": "--account-name",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the Azure storage account name."
+        },
+        {
+          "kind": "option",
+          "flag": "--client-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the Azure client ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--tenant-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the Azure tenant ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--gcp-project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the GCP project ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--service-account-email",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the GCP service account email."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "path",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies a JSON body file, such as `file://integration.json`, when the flat flags are not sufficient."
+        }
+      ]
+    }
+  ]
+}

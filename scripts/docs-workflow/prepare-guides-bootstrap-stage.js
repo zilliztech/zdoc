@@ -24,10 +24,64 @@ function replaceDirectory(root, preserved = []) {
   }
 }
 
-function prepareGuidesBootstrapStage({ site, workspace, decisionFile, matrixFile }) {
+const DEFAULT_CHINESE_SNAPSHOT_PATH = 'packages/docs-tooling/src/lark/meta/snapshots/guides-zh-CN-uat-last-success.json'
+
+function hasBaselineSnapshotFile(baselineRoot, baselineSnapshot) {
+  const resolvedRoot = path.resolve(baselineRoot)
+  let rootStat
+  try {
+    rootStat = fs.lstatSync(resolvedRoot)
+  } catch (error) {
+    throw new Error(`Guides bootstrap baseline root is unavailable: ${baselineRoot} (${error.message})`)
+  }
+  if (rootStat.isSymbolicLink() || !rootStat.isDirectory()) {
+    throw new Error(`Guides bootstrap baseline root must be a real directory: ${baselineRoot}`)
+  }
+  if (
+    typeof baselineSnapshot !== 'string' ||
+    !baselineSnapshot ||
+    path.isAbsolute(baselineSnapshot) ||
+    baselineSnapshot.includes('\\') ||
+    baselineSnapshot.includes('\0') ||
+    baselineSnapshot.split('/').some(segment => !segment || segment === '.' || segment === '..')
+  ) {
+    throw new Error(`Guides bootstrap baseline snapshot must be a safe relative path: ${String(baselineSnapshot)}`)
+  }
+  let current = resolvedRoot
+  const segments = baselineSnapshot.split('/')
+  for (let i = 0; i < segments.length; i += 1) {
+    current = path.join(current, segments[i])
+    let stat
+    try {
+      stat = fs.lstatSync(current)
+    } catch (error) {
+      if (error.code === 'ENOENT') return false
+      throw error
+    }
+    if (stat.isSymbolicLink()) {
+      throw new Error(`Guides bootstrap baseline snapshot must not traverse symlinks: ${baselineSnapshot}`)
+    }
+    if (i < segments.length - 1) {
+      if (!stat.isDirectory()) {
+        throw new Error(`Guides bootstrap baseline snapshot parent must be a directory: ${baselineSnapshot}`)
+      }
+    } else if (!stat.isFile()) {
+      throw new Error(`Guides bootstrap baseline snapshot must be a regular file: ${baselineSnapshot}`)
+    }
+  }
+  return true
+}
+
+function prepareGuidesBootstrapStage({ site, workspace, decisionFile, matrixFile, baselineRoot = null, baselineSnapshot = DEFAULT_CHINESE_SNAPSHOT_PATH }) {
   if (site !== 'zh-CN') return { cleaned: false, reason: 'site-not-chinese' }
   const decision = readJson(decisionFile, 'Guides assembly decision')
   if (decision.baselineDescriptorPresent !== false) return { cleaned: false, reason: 'baseline-descriptor-present' }
+  // A missing assembly descriptor on an already-bootstrapped baseline (for example,
+  // the first rollout of a site-specific descriptor path) must not wipe untouched
+  // tables seeded from dev. Fail closed on missing/invalid baseline roots or unsafe paths.
+  if (baselineRoot !== null && baselineRoot !== undefined && hasBaselineSnapshotFile(baselineRoot, baselineSnapshot)) {
+    return { cleaned: false, reason: 'baseline-snapshot-present' }
+  }
   if (decision.mode !== 'regenerate') throw new Error('Chinese Guides bootstrap cleanup requires regenerate mode')
   const matrix = readJson(matrixFile, 'Guides table matrix')
   if (!Array.isArray(matrix.include) || matrix.include.length !== decision.tableCount) {
@@ -64,6 +118,8 @@ if (require.main === module) {
       workspace: args.workspace,
       decisionFile: args.decision,
       matrixFile: args['matrix-file'],
+      baselineRoot: args['baseline-root'] || null,
+      baselineSnapshot: args['baseline-snapshot'] || DEFAULT_CHINESE_SNAPSHOT_PATH,
     })
     console.log(`[guides-bootstrap] ${result.cleaned ? 'cleaned seeded Chinese output' : `skipped: ${result.reason}`}`)
   } catch (error) {

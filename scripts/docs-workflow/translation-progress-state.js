@@ -17,11 +17,15 @@ const SUPPORTED_UNITS = new Set([
   'zh-CN-reference/reference-landings',
 ])
 
+const GROUP_PATTERN = [...sdkGroupIds(), 'reference-landings'].join('|')
+const DIRECT_TRANSLATE_JOB = new RegExp(`^translate:(ja-JP|zh-CN-reference)\\/(${GROUP_PATTERN}) \\/ translate$`)
+const LEGACY_TRANSLATE_JOB = new RegExp(`^translate_sdk \\((ja-JP|zh-CN-reference), (${GROUP_PATTERN}), \\2, (?:(?:[^\\s,()]+, )?[^\\s,()]+\\.\\.\\.|[^\\s,()]+, [^\\s,()]+\\)) \\/ translate$`)
+
 function parseSdkTranslationJob(job) {
   const name = String(job?.name || '')
-  const direct = name.match(/^translate:(ja-JP|zh-CN-reference)\/(python|java|node|go|cli|cpp|rest|reference-landings) \/ translate$/)
+  const direct = name.match(DIRECT_TRANSLATE_JOB)
   if (direct) return SUPPORTED_UNITS.has(`${direct[1]}/${direct[2]}`) ? {target: direct[1], group: direct[2]} : null
-  const match = name.match(/^translate_sdk \((ja-JP|zh-CN-reference), (python|java|node|go|cli|cpp|rest|reference-landings), \2, (?:(?:[^\s,()]+, )?[^\s,()]+\.\.\.|[^\s,()]+, [^\s,()]+\)) \/ translate$/)
+  const match = name.match(LEGACY_TRANSLATE_JOB)
   return match && SUPPORTED_UNITS.has(`${match[1]}/${match[2]}`) ? {target: match[1], group: match[2]} : null
 }
 

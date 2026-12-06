@@ -54,6 +54,7 @@ import {
 import IconButton from '../../../shared/components/IconButton';
 import SidebarIconVisibilityContext from '../../../shared/theme/DocSidebarItem/iconVisibility';
 import {filterNextChannelSidebarItems, filterRetiredChannelSidebarItems, useRuntimeReleaseChannel} from '../../../shared/utils/releaseChannel';
+import {buildGuidesRailSections, type RailSection} from './manualReferenceSidebar';
 import {
   parseDocsRoute,
   withLocalePrefix,
@@ -66,7 +67,6 @@ import {
   type ManualReferenceNavigation,
 } from '../../../shared/navigation/manualReferenceNavigation';
 import {getDocsUiText} from '../../../shared/i18n/uiText';
-import {isNavMerged} from '../../../shared/navigation/breakpoints';
 
 import styles from './styles.module.css';
 
@@ -261,27 +261,11 @@ const RAW_GUIDES: any[] = Array.isArray(guidesSidebarRaw)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ? guidesSidebarRaw : (((guidesSidebarRaw as any)?.default) ?? []);
 
-type RailSection = {label: string; href: string | undefined};
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function resolveFirstHref(item: any, docPath: Record<string, string>): string | undefined {
-  if (!item) return undefined;
-  if (item.type === 'link' && item.href) return item.href;
-  if (item.type === 'doc' && item.id) return docPath[item.id];
-  if (item.type === 'category') {
-    if (item.href) return item.href;
-    for (const child of item.items ?? []) {
-      const h = resolveFirstHref(child, docPath);
-      if (h) return h;
-    }
-  }
-  return undefined;
-}
-
-function buildGuidesRail(docPath: Record<string, string>): RailSection[] {
-  return RAW_GUIDES
-    .filter(it => it && (it.type === 'category' || it.type === 'link') && typeof it.label === 'string')
-    .map(it => ({label: it.label as string, href: resolveFirstHref(it, docPath)}));
+function buildGuidesRail(
+  docPath: Record<string, string>,
+  runtimeChannel: string,
+): RailSection[] {
+  return buildGuidesRailSections(RAW_GUIDES, docPath, runtimeChannel);
 }
 
 function itemContainsPath(item: PropSidebarItem, pathname: string): boolean {
@@ -296,30 +280,6 @@ function itemContainsPath(item: PropSidebarItem, pathname: string): boolean {
   return false;
 }
 
-/** Collapsed/merged state — see isNavMerged(); the topbar tabs fold on the very
- *  same condition, so the two halves of the nav never disagree. */
-function useMergedMode(): boolean {
-  const [merged, setMerged] = useState(false);
-  useEffect(() => {
-    const compute = () => {
-      setMerged(isNavMerged());
-    };
-    compute();
-    window.addEventListener('resize', compute);
-    const wrapper = document.querySelector('[class*="docsWrapper"]');
-    const bodyMo = new MutationObserver(compute);
-    const mo = new MutationObserver(compute);
-    if (wrapper) mo.observe(wrapper, {attributes: true, attributeFilter: ['class']});
-    bodyMo.observe(document.body, {attributes: true, attributeFilter: ['class']});
-    return () => {
-      window.removeEventListener('resize', compute);
-      mo.disconnect();
-      bodyMo.disconnect();
-    };
-  }, []);
-  return merged;
-}
-
 function TwoLevelSidebar(props: Props): ReactNode {
   const {pathname} = useLocation();
   const history = useHistory();
@@ -331,7 +291,6 @@ function TwoLevelSidebar(props: Props): ReactNode {
   const referenceNavigation = getManualReferenceNavigation(site);
   const docsSidebar = useDocsSidebar();
   const [tooltip, setTooltip] = useState<SidebarTooltipState | null>(null);
-  const merged = useMergedMode();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const activeIndex = useMemo(() => {
@@ -407,17 +366,18 @@ function TwoLevelSidebar(props: Props): ReactNode {
   // section's landing URL from the guides plugin's doc list (id → path). Plain,
   // non-throwing hooks so the sidebar never crashes if the data is absent.
   const allDocsData = useAllDocsData();
+  const runtimeChannel = useRuntimeReleaseChannel();
   const guidesRail = useMemo<RailSection[]>(() => {
     const guides = allDocsData?.default;
     if (!guides) return [];
     const latest = guides.versions.find(v => v.isLast) ?? guides.versions[0];
     const docPath: Record<string, string> = {};
     for (const d of latest?.docs ?? []) docPath[d.id] = d.path;
-    return buildGuidesRail(docPath).map(section => ({
+    return buildGuidesRail(docPath, runtimeChannel).map(section => ({
       ...section,
       href: section.href ? withLocalePrefix(section.href, route) : undefined,
     }));
-  }, [allDocsData, route.localePrefix]);
+  }, [allDocsData, route.localePrefix, runtimeChannel]);
   const clientLibsIndex = guidesRail.findIndex(s => s.label === referenceNavigation.clientLibrariesLabel);
   const toolsIndex = guidesRail.findIndex(s => s.label === referenceNavigation.toolsLabel);
   const referenceRailIndex = referenceTarget?.kind === 'cli' ? toolsIndex : clientLibsIndex;
@@ -453,7 +413,7 @@ function TwoLevelSidebar(props: Props): ReactNode {
   }, [dropdownOpen]);
 
   // Merged single-layer: section picker dropdown on top, current section's pages below.
-  if (merged) {
+  const renderMergedSidebar = () => {
     const selectedLabel = selectedItem && 'label' in selectedItem ? (selectedItem as {label: string}).label : uiText.sidebar.section;
     // Client-library reference pages (Python, Java, …) carry a language TREE, not
     // guides "sections" — merging by section collapses the tree to a single
@@ -563,7 +523,7 @@ function TwoLevelSidebar(props: Props): ReactNode {
         </section>
       </div>
     );
-  }
+  };
 
   const showTooltipForTarget = (target: EventTarget | null) => {
     if (!(target instanceof HTMLElement)) return;
@@ -592,145 +552,224 @@ function TwoLevelSidebar(props: Props): ReactNode {
   };
   const hideTooltip = () => setTooltip(null);
 
-  // Client-library reference (desktop): the guides sections ALWAYS stay as the
-  // fixed left rail (Client Libraries active). Only the SECONDARY column drills
-  // between the language LIST and a language's page TREE, with a "← Client
-  // Libraries" back link — a quick Vercel-style crossfade (opacity + 8px slide +
-  // 2px blur, 0.2s).
-  if (inRefContext && guidesRail.length > 0) {
-    // Only play the drill slide when an actual drill click set a direction flag.
-    // On a plain load/refresh or a non-drill landing (e.g. clicking "Install
-    // SDKs", the parent list itself), pushNav is null → no animation, no jitter.
-    const animDir = pushNav?.dir === 'back' ? 'back' : pushNav?.dir === 'forward' ? 'fwd' : undefined;
-    const childLabel = subnavLabel ?? (pushNav?.dir === 'back' ? pushNav.label : '');
-    return (
-      <div
-        className={styles.twoLevelSidebar}
-        onMouseOver={(event) => showTooltipForTarget(event.target)}
-        onFocus={(event) => showTooltipForTarget(event.target)}
-        onMouseOut={(event) => {
-          const tooltipTarget = (event.target as HTMLElement).closest?.('[data-sidebar-tooltip]');
-          if (tooltipTarget?.contains(event.relatedTarget as Node | null)) return;
-          hideTooltip();
-        }}
-        onBlur={hideTooltip}>
-        <div className={styles.twoLevelBody}>
-          <nav className={styles.primaryRail} aria-label={uiText.sidebar.documentationSections}>
-            {guidesRail.map((section, index) => {
-              const isActive = index === referenceRailIndex;
-              return (
-                <button
-                  key={`${section.label}-${index}`}
-                  type="button"
-	                  className={`${styles.primaryRailItem} ${isActive ? styles.primaryRailItemActive : ''}`}
-	                  data-label={section.label}
-	                  data-sidebar-tooltip={isActive ? undefined : section.label}
-                  onClick={() => {
-                    if (section.href) history.push(section.href);
-                  }}
-                  aria-current={isActive ? 'true' : undefined}>
-                  <span className={styles.primaryRailLabel} data-sidebar-tooltip-label>
-                    <span className={styles.primaryRailLabelSizer} aria-hidden="true">
-                      {section.label}
+  const renderTwoLevelSidebar = () => {
+    // Client-library reference (desktop): the guides sections ALWAYS stay as the
+    // fixed left rail (Client Libraries active). Only the SECONDARY column drills
+    // between the language LIST and a language's page TREE, with a "← Client
+    // Libraries" back link — a quick Vercel-style crossfade (opacity + 8px slide +
+    // 2px blur, 0.2s).
+    if (inRefContext && guidesRail.length > 0) {
+      // Only play the drill slide when an actual drill click set a direction flag.
+      // On a plain load/refresh or a non-drill landing (e.g. clicking "Install
+      // SDKs", the parent list itself), pushNav is null → no animation, no jitter.
+      const animDir = pushNav?.dir === 'back' ? 'back' : pushNav?.dir === 'forward' ? 'fwd' : undefined;
+      const childLabel = subnavLabel ?? (pushNav?.dir === 'back' ? pushNav.label : '');
+      return (
+        <div
+          className={styles.twoLevelSidebar}
+          onMouseOver={(event) => showTooltipForTarget(event.target)}
+          onFocus={(event) => showTooltipForTarget(event.target)}
+          onMouseOut={(event) => {
+            const tooltipTarget = (event.target as HTMLElement).closest?.('[data-sidebar-tooltip]');
+            if (tooltipTarget?.contains(event.relatedTarget as Node | null)) return;
+            hideTooltip();
+          }}
+          onBlur={hideTooltip}>
+          <div className={styles.twoLevelBody}>
+            <nav className={styles.primaryRail} aria-label={uiText.sidebar.documentationSections}>
+              {guidesRail.map((section, index) => {
+                const isActive = index === referenceRailIndex;
+                return (
+                  <button
+                    key={`${section.label}-${index}`}
+                    type="button"
+                    className={`${styles.primaryRailItem} ${isActive ? styles.primaryRailItemActive : ''}`}
+                    data-label={section.label}
+                    data-sidebar-tooltip={isActive ? undefined : section.label}
+                    onClick={() => {
+                      if (section.href) history.push(section.href);
+                    }}
+                    aria-current={isActive ? 'true' : undefined}>
+                    <span className={styles.primaryRailLabel} data-sidebar-tooltip-label>
+                      <span className={styles.primaryRailLabelSizer} aria-hidden="true">
+                        {section.label}
+                      </span>
+                      <span className={styles.primaryRailLabelText}>{section.label}</span>
                     </span>
-                    <span className={styles.primaryRailLabelText}>{section.label}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
+                  </button>
+                );
+              })}
+            </nav>
 
-          <section className={styles.secondaryPane} aria-label={uiText.sidebar.documentationPages}>
-            <div className={styles.refViewport}>
-              <div className={styles.refPane} data-anim={animDir} key={subnavLabel ?? 'parent'}>
-                {subnavLabel ? (
-                  <>
-                    <a
-                      className={styles.refHeaderRow}
-                      href={referenceBackHref}
-                      aria-label={uiText.sidebar.backTo(referenceBackLabel)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        try {
-                          sessionStorage.setItem('zd-nav-dir', 'back');
-                          sessionStorage.setItem('zd-nav-back-label', childLabel);
-                        } catch { /* ignore */ }
-                        history.push(referenceBackHref);
-                      }}>
-                      <svg className={styles.refHeaderRowArrow} width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="M11 8H3M6.5 4.5L3 8 6.5 11.5" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeLinecap="butt" strokeLinejoin="miter" />
-                      </svg>
-                      <span className={styles.refHeaderRowTitle}>{childLabel}</span>
-                    </a>
+            <section className={styles.secondaryPane} aria-label={uiText.sidebar.documentationPages}>
+              <div className={styles.refViewport}>
+                <div className={styles.refPane} data-anim={animDir} key={subnavLabel ?? 'parent'}>
+                  {subnavLabel ? (
+                    <>
+                      <a
+                        className={styles.refHeaderRow}
+                        href={referenceBackHref}
+                        aria-label={uiText.sidebar.backTo(referenceBackLabel)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          try {
+                            sessionStorage.setItem('zd-nav-dir', 'back');
+                            sessionStorage.setItem('zd-nav-back-label', childLabel);
+                          } catch { /* ignore */ }
+                          history.push(referenceBackHref);
+                        }}>
+                        <svg className={styles.refHeaderRowArrow} width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M11 8H3M6.5 4.5L3 8 6.5 11.5" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeLinecap="butt" strokeLinejoin="miter" />
+                        </svg>
+                        <span className={styles.refHeaderRowTitle}>{childLabel}</span>
+                      </a>
+                      <div className={styles.refPanelScroll}>
+                        <div className={styles.secondarySidebarContent}>
+                          <SidebarIconVisibilityContext.Provider value={false}>
+                            <ul className="menu__list">
+                              <DocSidebarItems
+                                items={props.sidebar}
+                                activePath={pathname}
+                                level={1}
+                                tabIndex={0}
+                              />
+                            </ul>
+                          </SidebarIconVisibilityContext.Provider>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
                     <div className={styles.refPanelScroll}>
                       <div className={styles.secondarySidebarContent}>
-                        <SidebarIconVisibilityContext.Provider value={false}>
-                          <ul className="menu__list">
-                            <DocSidebarItems
-                              items={props.sidebar}
-                              activePath={pathname}
-                              level={1}
-                              tabIndex={0}
-                            />
-                          </ul>
-                        </SidebarIconVisibilityContext.Provider>
+                        <ul className="menu__list">
+                          {clientLibraryItems.map((it) => {
+                            const active = normalizePath(it.href) === normalizePath(route.pathname);
+                            return (
+                              <li className="menu__list-item" key={it.href}>
+                                <a
+                                  className={`menu__link${active ? ' menu__link--active' : ''}`}
+                                  href={it.href}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    // Only the language refs actually drill in; "Install SDKs" is
+                                    // the parent list itself, so it must NOT trigger the drill
+                                    // animation (that caused the jitter on click).
+                                    if (!it.isParent) {
+                                      try { sessionStorage.setItem('zd-nav-dir', 'forward'); } catch { /* ignore */ }
+                                    }
+                                    history.push(it.href);
+                                  }}>
+                                  <span>{it.label}</span>
+                                  {!it.isParent && (
+                                    <svg className={styles.refListCaret} width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                      <path d="M5 8H13M9.5 4.5L13 8 9.5 11.5" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeLinecap="butt" strokeLinejoin="miter" />
+                                    </svg>
+                                  )}
+                                </a>
+                              </li>
+                            );
+                          })}
+                        </ul>
                       </div>
                     </div>
-                  </>
-                ) : (
-                  <div className={styles.refPanelScroll}>
-                    <div className={styles.secondarySidebarContent}>
-                      <ul className="menu__list">
-                        {clientLibraryItems.map((it) => {
-                          const active = normalizePath(it.href) === normalizePath(route.pathname);
-                          return (
-                            <li className="menu__list-item" key={it.href}>
-                              <a
-                                className={`menu__link${active ? ' menu__link--active' : ''}`}
-                                href={it.href}
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  // Only the language refs actually drill in; "Install SDKs" is
-                                  // the parent list itself, so it must NOT trigger the drill
-                                  // animation (that caused the jitter on click).
-                                  if (!it.isParent) {
-                                    try { sessionStorage.setItem('zd-nav-dir', 'forward'); } catch { /* ignore */ }
-                                  }
-                                  history.push(it.href);
-                                }}>
-                                <span>{it.label}</span>
-                                {!it.isParent && (
-                                  <svg className={styles.refListCaret} width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                    <path d="M5 8H13M9.5 4.5L13 8 9.5 11.5" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeLinecap="butt" strokeLinejoin="miter" />
-                                  </svg>
-                                )}
-                              </a>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
-            </div>
-          </section>
-        </div>
-        {tooltip && (
-          <div
-            className={styles.sidebarTooltip}
-            style={{top: tooltip.top, left: tooltip.left}}>
-            {tooltip.label}
+            </section>
           </div>
-        )}
-      </div>
-    );
-  }
+          {tooltip && (
+            <div
+              className={styles.sidebarTooltip}
+              style={{top: tooltip.top, left: tooltip.left}}>
+              {tooltip.label}
+            </div>
+          )}
+        </div>
+      );
+    }
 
-  if (isReleasesSidebar && guidesRail.length > 0) {
-    const activeReleasesRailIndex = releasesRailActiveIndex >= 0 ? releasesRailActiveIndex : 0;
-    const releasesBackHref = guidesRail[activeReleasesRailIndex]?.href
-      ?? withLocalePrefix('/docs/register-with-zilliz-cloud', route);
+    if (isReleasesSidebar && guidesRail.length > 0) {
+      const activeReleasesRailIndex = releasesRailActiveIndex >= 0 ? releasesRailActiveIndex : 0;
+      const releasesBackHref = guidesRail[activeReleasesRailIndex]?.href
+        ?? withLocalePrefix('/docs/register-with-zilliz-cloud', route);
+      return (
+        <div
+          className={styles.twoLevelSidebar}
+          onMouseOver={(event) => showTooltipForTarget(event.target)}
+          onFocus={(event) => showTooltipForTarget(event.target)}
+          onMouseOut={(event) => {
+            const tooltipTarget = (event.target as HTMLElement).closest?.('[data-sidebar-tooltip]');
+            if (tooltipTarget?.contains(event.relatedTarget as Node | null)) return;
+            hideTooltip();
+          }}
+          onBlur={hideTooltip}>
+          <div className={styles.twoLevelBody}>
+            <nav className={styles.primaryRail} aria-label={uiText.sidebar.documentationSections}>
+              {guidesRail.map((section, index) => {
+                const isActive = index === activeReleasesRailIndex;
+                return (
+                  <button
+                    key={`${section.label}-${index}`}
+                    type="button"
+                    className={`${styles.primaryRailItem} ${isActive ? styles.primaryRailItemActive : ''}`}
+                    data-label={section.label}
+                    data-sidebar-tooltip={isActive ? undefined : section.label}
+                    onClick={() => {
+                      if (section.href) history.push(section.href);
+                    }}
+                    aria-current={isActive ? 'true' : undefined}>
+                    <span className={styles.primaryRailLabel} data-sidebar-tooltip-label>
+                      <span className={styles.primaryRailLabelSizer} aria-hidden="true">
+                        {section.label}
+                      </span>
+                      <span className={styles.primaryRailLabelText}>{section.label}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <section className={styles.secondaryPane} aria-label={uiText.sidebar.releaseNotes}>
+              <a
+                className={styles.refHeaderRow}
+                href={releasesBackHref}
+                aria-label={uiText.sidebar.backTo(guidesRail[activeReleasesRailIndex]?.label ?? uiText.sidebar.section)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  history.push(releasesBackHref);
+                }}>
+                <svg className={styles.refHeaderRowArrow} width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M11 8H3M6.5 4.5L3 8 6.5 11.5" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeLinecap="butt" strokeLinejoin="miter" />
+                </svg>
+                <span className={styles.refHeaderRowTitle}>{uiText.breadcrumbs.releases}</span>
+              </a>
+              <div className={styles.refPanelScroll}>
+                <div className={styles.secondarySidebarContent}>
+                  <SidebarIconVisibilityContext.Provider value={false}>
+                    <ul className="menu__list">
+                      <DocSidebarItems
+                        items={props.sidebar}
+                        activePath={pathname}
+                        level={1}
+                        tabIndex={0}
+                      />
+                    </ul>
+                  </SidebarIconVisibilityContext.Provider>
+                </div>
+              </div>
+            </section>
+          </div>
+          {tooltip && (
+            <div
+              className={styles.sidebarTooltip}
+              style={{top: tooltip.top, left: tooltip.left}}>
+              {tooltip.label}
+            </div>
+          )}
+        </div>
+      );
+    }
+
     return (
       <div
         className={styles.twoLevelSidebar}
@@ -742,61 +781,78 @@ function TwoLevelSidebar(props: Props): ReactNode {
           hideTooltip();
         }}
         onBlur={hideTooltip}>
+        {subnavLabel && (
+          <div className={styles.refHeaderBar}>
+            <a className={styles.refBack} href={referenceBackHref} onClick={() => { try { sessionStorage.setItem('zd-nav-back', '1'); } catch { /* ignore */ } }}>
+              <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M11 8H3M6.5 4.5L3 8 6.5 11.5" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeLinecap="butt" strokeLinejoin="miter" />
+              </svg>
+              {referenceBackLabel}
+            </a>
+            <div className={styles.refTitle}>{subnavLabel}</div>
+          </div>
+        )}
+
         <div className={styles.twoLevelBody}>
-          <nav className={styles.primaryRail} aria-label={uiText.sidebar.documentationSections}>
-            {guidesRail.map((section, index) => {
-              const isActive = index === activeReleasesRailIndex;
+          <nav
+            className={styles.primaryRail}
+            data-solo={selectedHasChildren ? undefined : 'true'}
+            aria-label={uiText.sidebar.documentationSections}>
+            {props.sidebar.map((item, index) => {
+              const label = 'label' in item ? item.label : uiText.sidebar.numberedSection(index + 1);
+              const isActive = index === selectedIndex;
+              const icon = getSidebarSectionIcon(item, label);
               return (
                 <button
-                  key={`${section.label}-${index}`}
+                  key={`${label}-${index}`}
                   type="button"
                   className={`${styles.primaryRailItem} ${isActive ? styles.primaryRailItemActive : ''}`}
-                  data-label={section.label}
-                  data-sidebar-tooltip={isActive ? undefined : section.label}
+                  data-label={label}
+                  data-sidebar-tooltip={isActive ? undefined : label}
                   onClick={() => {
-                    if (section.href) history.push(section.href);
+                    // Always update the rail selection — even for a leaf whose page
+                    // is already open (history.push would be a no-op), so clicking
+                    // e.g. "Overview" after another section always re-selects it.
+                    setSelectedIndex(index);
+                    if (item.type === 'category' && item.items.length > 0) return;
+                    const href = getItemHref(item);
+                    if (href) history.push(href);
                   }}
                   aria-current={isActive ? 'true' : undefined}>
+                  <span className={styles.primaryRailIcon} aria-hidden="true">
+                    {icon}
+                  </span>
                   <span className={styles.primaryRailLabel} data-sidebar-tooltip-label>
                     <span className={styles.primaryRailLabelSizer} aria-hidden="true">
-                      {section.label}
+                      {label}
                     </span>
-                    <span className={styles.primaryRailLabelText}>{section.label}</span>
+                    <span className={styles.primaryRailLabelText}>{label}</span>
                   </span>
                 </button>
               );
             })}
           </nav>
 
-          <section className={styles.secondaryPane} aria-label={uiText.sidebar.releaseNotes}>
-            <a
-              className={styles.refHeaderRow}
-              href={releasesBackHref}
-              aria-label={uiText.sidebar.backTo(guidesRail[activeReleasesRailIndex]?.label ?? uiText.sidebar.section)}
-              onClick={(e) => {
-                e.preventDefault();
-                history.push(releasesBackHref);
-              }}>
-              <svg className={styles.refHeaderRowArrow} width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M11 8H3M6.5 4.5L3 8 6.5 11.5" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeLinecap="butt" strokeLinejoin="miter" />
-              </svg>
-              <span className={styles.refHeaderRowTitle}>{uiText.breadcrumbs.releases}</span>
-            </a>
-            <div className={styles.refPanelScroll}>
-              <div className={styles.secondarySidebarContent}>
-                <SidebarIconVisibilityContext.Provider value={false}>
-                  <ul className="menu__list">
-                    <DocSidebarItems
-                      items={props.sidebar}
-                      activePath={pathname}
-                      level={1}
-                      tabIndex={0}
-                    />
-                  </ul>
-                </SidebarIconVisibilityContext.Provider>
+          {selectedHasChildren && (
+            <section
+              className={`${styles.secondaryPane} ${backAnim ? styles.backEnter : ''}`}
+              aria-label={uiText.sidebar.documentationPages}>
+              <div className={styles.sidebarScroll}>
+                <div className={styles.secondarySidebarContent}>
+                  <SidebarIconVisibilityContext.Provider value={false}>
+                    <ul className="menu__list" key={selectedIndex}>
+                      <DocSidebarItems
+                        items={secondarySidebar}
+                        activePath={pathname}
+                        level={1}
+                        tabIndex={0}
+                      />
+                    </ul>
+                  </SidebarIconVisibilityContext.Provider>
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+          )}
         </div>
         {tooltip && (
           <div
@@ -807,100 +863,13 @@ function TwoLevelSidebar(props: Props): ReactNode {
         )}
       </div>
     );
-  }
+  };
 
   return (
-    <div
-      className={styles.twoLevelSidebar}
-      onMouseOver={(event) => showTooltipForTarget(event.target)}
-      onFocus={(event) => showTooltipForTarget(event.target)}
-      onMouseOut={(event) => {
-        const tooltipTarget = (event.target as HTMLElement).closest?.('[data-sidebar-tooltip]');
-        if (tooltipTarget?.contains(event.relatedTarget as Node | null)) return;
-        hideTooltip();
-      }}
-      onBlur={hideTooltip}>
-      {subnavLabel && (
-        <div className={styles.refHeaderBar}>
-          <a className={styles.refBack} href={referenceBackHref} onClick={() => { try { sessionStorage.setItem('zd-nav-back', '1'); } catch { /* ignore */ } }}>
-            <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M11 8H3M6.5 4.5L3 8 6.5 11.5" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeLinecap="butt" strokeLinejoin="miter" />
-            </svg>
-            {referenceBackLabel}
-          </a>
-          <div className={styles.refTitle}>{subnavLabel}</div>
-        </div>
-      )}
-
-      <div className={styles.twoLevelBody}>
-        <nav
-          className={styles.primaryRail}
-          data-solo={selectedHasChildren ? undefined : 'true'}
-          aria-label={uiText.sidebar.documentationSections}>
-          {props.sidebar.map((item, index) => {
-            const label = 'label' in item ? item.label : uiText.sidebar.numberedSection(index + 1);
-            const isActive = index === selectedIndex;
-            const icon = getSidebarSectionIcon(item, label);
-            return (
-              <button
-                key={`${label}-${index}`}
-                type="button"
-	                className={`${styles.primaryRailItem} ${isActive ? styles.primaryRailItemActive : ''}`}
-	                data-label={label}
-	                data-sidebar-tooltip={isActive ? undefined : label}
-                onClick={() => {
-                  // Always update the rail selection — even for a leaf whose page
-                  // is already open (history.push would be a no-op), so clicking
-                  // e.g. "Overview" after another section always re-selects it.
-                  setSelectedIndex(index);
-                  if (item.type === 'category' && item.items.length > 0) return;
-                  const href = getItemHref(item);
-                  if (href) history.push(href);
-                }}
-                aria-current={isActive ? 'true' : undefined}>
-                <span className={styles.primaryRailIcon} aria-hidden="true">
-                  {icon}
-                </span>
-                <span className={styles.primaryRailLabel} data-sidebar-tooltip-label>
-                  <span className={styles.primaryRailLabelSizer} aria-hidden="true">
-                    {label}
-                  </span>
-                  <span className={styles.primaryRailLabelText}>{label}</span>
-                </span>
-              </button>
-            );
-          })}
-        </nav>
-
-        {selectedHasChildren && (
-          <section
-            className={`${styles.secondaryPane} ${backAnim ? styles.backEnter : ''}`}
-            aria-label={uiText.sidebar.documentationPages}>
-            <div className={styles.sidebarScroll}>
-              <div className={styles.secondarySidebarContent}>
-                <SidebarIconVisibilityContext.Provider value={false}>
-                  <ul className="menu__list" key={selectedIndex}>
-                    <DocSidebarItems
-                      items={secondarySidebar}
-                      activePath={pathname}
-                      level={1}
-                      tabIndex={0}
-                    />
-                  </ul>
-                </SidebarIconVisibilityContext.Provider>
-              </div>
-            </div>
-          </section>
-        )}
-      </div>
-      {tooltip && (
-        <div
-          className={styles.sidebarTooltip}
-          style={{top: tooltip.top, left: tooltip.left}}>
-          {tooltip.label}
-        </div>
-      )}
-    </div>
+    <>
+      {renderMergedSidebar()}
+      {renderTwoLevelSidebar()}
+    </>
   );
 }
 

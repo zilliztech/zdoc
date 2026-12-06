@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
+import {createRequire} from 'node:module';
 import path from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
+
+const require = createRequire(import.meta.url);
+const {assertNoStagedRestNginxCollisions} = require('./nginx-gate-guards.js');
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const sourceRepository = 'https://github.com/zilliztech/zdoc';
@@ -680,6 +684,14 @@ test('the runtime entrypoint generates matching nginx 404 gates from both channe
   // active, so flipping the deployment channel never serves a stale gate.
   assert.match(entrypoint, /rm -f "\$gate_dir\/blocked-routes\.conf"/);
   assert.match(entrypoint, /rm -f "\$gate_dir\/blocked-retired-routes\.conf"/);
+});
+
+test('nginx site configs contain no duplicate location blocks and no exact redirect colliding with staged REST channel routes', () => {
+  // Re-adding a retired REST operation under x-next-channel ("include" or
+  // "exclude") generates a gated route that deploy/runtime/40-zdoc-env.sh turns
+  // into `location = <route>` and `location = <route>/`. Any legacy 301 still
+  // matching that route crashes nginx at container startup with duplicate location.
+  assertNoStagedRestNginxCollisions({rootDir: repositoryRoot});
 });
 
 test('browser chat assets keep UI and SSE ownership in docs-ui without server-only configuration', () => {

@@ -332,16 +332,16 @@ function runFastpath(argv, dependencies = createDependencies()) {
   const finalPorcelain = dependencies.stagedAndUnstagedStatus(root)
   const finalChanged = new Set([...state.changedPaths])
   if (state.referenceManifestGenerated) {
-    // The manifest pair and derived sidebars are the expected generated outputs.
+    // The manifest pair and the derived per-manual sidebars are the expected
+    // generated outputs (sidebar names derive from the manual registry).
+    // Loaded lazily so importing this module stays dependency-free.
     finalChanged.add('generated/en/manifests/reference.json')
     finalChanged.add('generated/zh-CN/manifests/reference-translations.json')
-    finalChanged.add('generated/zh-CN/sidebars/python.sidebar.js')
-    finalChanged.add('generated/zh-CN/sidebars/java.sidebar.js')
-    finalChanged.add('generated/zh-CN/sidebars/node.sidebar.js')
-    finalChanged.add('generated/zh-CN/sidebars/go.sidebar.js')
-    finalChanged.add('generated/zh-CN/sidebars/cli.sidebar.js')
-    finalChanged.add('generated/zh-CN/sidebars/cpp.sidebar.js')
-    finalChanged.add('generated/zh-CN/sidebars/restful.sidebar.js')
+    const {loadTypeScript} = require('../lib/load-typescript')
+    const {referenceSidebars} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
+    for (const sidebar of referenceSidebars()) {
+      finalChanged.add(`generated/zh-CN/sidebars/${sidebar}.sidebar.js`)
+    }
   }
   for (const line of finalNameStatus.stdout.split('\n')) {
     if (!line) continue

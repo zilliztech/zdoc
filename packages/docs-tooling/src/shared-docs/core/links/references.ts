@@ -1,5 +1,5 @@
 import MarkdownIt from 'markdown-it'
-import { analysisMarkdown, headingText } from './anchors'
+import { analysisMarkdown, headingText, maskMarkdownRanges } from './anchors'
 import type { ImageRef, LinkRef } from './types'
 
 /** Use Markdown rules for recognition, retaining the original destination offsets. */
@@ -60,17 +60,24 @@ function scanReferences(markdown: string, onLink?: (ref: LinkRef, text: string) 
   })
   const tokens = []
   blocks.block.parse(source, blocks, env, tokens)
-  let masked = source
-  for (const [start, end] of masks) masked = masked.slice(0, start)
-    + masked.slice(start, end).replace(/[^\r\n]/g, ' ') + masked.slice(end)
+  const masked = maskMarkdownRanges(source, masks)
   const links: LinkRef[] = []
   const images: ImageRef[] = []
   const containers: { name: string; ignored: boolean }[] = []
   const ignored = () => containers.some(item => item.ignored)
+  function lineForOffset(offset: number) {
+    let first = 0, last = lines.length
+    while (first < last) {
+      const middle = (first + last) >>> 1
+      if (lines[middle] <= offset) first = middle + 1
+      else last = middle
+    }
+    return first
+  }
   const add = (image: boolean, url: string, span: { start: number; end: number }, occurrence: number, text = '',
     extras: Partial<LinkRef> = {}) => {
     const collection = image ? images : links
-    const ref = { url, ...span, line: source.slice(0, occurrence).split('\n').length, ...extras }
+    const ref = { url, ...span, line: lineForOffset(occurrence), ...extras }
     collection.push(ref)
     if (!image) onLink?.(ref, text)
   }
@@ -121,8 +128,13 @@ function scanReferences(markdown: string, onLink?: (ref: LinkRef, text: string) 
     const ok = autoRule(state, silent)
     if (ok && !silent && state.src === masked && !ignored()) {
       const token = state.tokens.slice(first).find(token => token.type === 'link_open')
-      if (token) add(false, String(token.attrGet('href')), { start: start + 1, end: state.pos - 1 }, start,
-        onLink ? headingText(masked.slice(start, state.pos)) : '')
+      if (token) {
+        const text = onLink ? headingText(masked.slice(start, state.pos)) : ''
+        add(false, String(token.attrGet('href')), { start: start + 1, end: state.pos - 1 }, start, text,
+          // The whole `<...>` construct rides along so a rewrite can strip the autolink
+          // to its text; the inner span stays the edit target for destination rewrites.
+          { text, full: { start, end: state.pos } })
+      }
     }
     return ok
   })

@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0",
+  "category": "Configuration",
+  "group": "Completion",
+  "commands": [
+    {
+      "command": "zilliz completion install",
+      "h1": "install",
+      "dir": "Configuration/Configuration-Completion",
+      "baseName": "Completion-install",
+      "slug": "/cli/cli/Completion-install",
+      "sidebarLabel": "install",
+      "title": "install | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation installs shell completion for the Zilliz CLI.",
+      "synopsis": "zilliz completion install [<SHELL>]\n[--apply]",
+      "examples": "# Print the setup line for the current shell\nzilliz completion install\n\n# Install zsh completion and write it to ~/.zshrc\nzilliz completion install zsh --apply",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会为 Zilliz CLI 安装 Shell 自动补全。",
+          "description": "Shell 自动补全让您可以使用 Tab 键补全 `zilliz` 子命令和选项。\n\n支持的 Shell 包括 `bash`、`zsh`、`fish`、`elvish` 和 `powershell`。如果省略 Shell，CLI 会从 `$SHELL` 检测当前 Shell。\n\n默认情况下，此命令会打印需要添加到 Shell RC 文件中的内容。使用 `--apply` 可将补全设置自动写入 RC 文件。",
+          "options": {
+            "SHELL": "    指定要安装自动补全的 Shell。可选值为 `bash`、`zsh`、`fish`、`elvish` 和 `powershell`。如果省略，CLI 会从 `$SHELL` 检测当前 Shell。",
+            "--apply": "    将补全设置写入 Shell 的 RC 文件，而不是打印出来。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は Zilliz CLI のシェル補完をインストールします。",
+          "description": "シェル補完を使用すると、Tab キーで `zilliz` のサブコマンドとオプションを補完できます。\n\nサポートされるシェルは `bash`、`zsh`、`fish`、`elvish`、`powershell` です。シェルを省略すると、CLI は `$SHELL` から現在のシェルを検出します。\n\nデフォルトでは、シェルの RC ファイルに追加する行が出力されます。`--apply` を指定すると、補完設定が RC ファイルに自動的に書き込まれます。",
+          "options": {
+            "SHELL": "    補完をインストールするシェルを指定します。指定可能な値は `bash`、`zsh`、`fish`、`elvish`、`powershell` です。省略した場合、CLI は `$SHELL` から現在のシェルを検出します。",
+            "--apply": "    補完設定を出力する代わりに、シェルの RC ファイルに書き込みます。"
+          }
+        }
+      },
+      "description": "Shell completion lets you complete `zilliz` subcommands and options with the Tab key.\n\nSupported shells are `bash`, `zsh`, `fish`, `elvish`, and `powershell`. If you omit the shell, the CLI detects the current shell from `$SHELL`.\n\nBy default, this command prints the line to add to your shell's RC file. Use `--apply` to write the completion setup to the RC file automatically.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "SHELL",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the shell to install completion for. Supported values are `bash`, `zsh`, `fish`, `elvish`, and `powershell`. If omitted, the CLI detects the current shell from `$SHELL`."
+        },
+        {
+          "kind": "option",
+          "flag": "--apply",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Writes the completion setup to the shell RC file instead of printing it."
+        }
+      ]
+    },
+    {
+      "command": "zilliz completion show",
+      "h1": "show",
+      "dir": "Configuration/Configuration-Completion",
+      "baseName": "Completion-show",
+      "slug": "/cli/cli/Completion-show",
+      "sidebarLabel": "show",
+      "title": "show | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation prints the completion script for a shell.",
+      "synopsis": "zilliz completion show <SHELL>",
+      "examples": "# Print the zsh completion script\nzilliz completion show zsh\n\n# Source the bash completion script in the current shell\nsource <(zilliz completion show bash)",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会打印指定 Shell 的自动补全脚本。",
+          "description": "补全脚本会写入标准输出。您可以使用此命令查看脚本，或在自行管理的配置文件中 source 它。",
+          "options": {
+            "SHELL": "    指定要打印补全脚本的 Shell。可选值为 `bash`、`zsh`、`fish`、`elvish` 和 `powershell`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は指定したシェルの補完スクリプトを出力します。",
+          "description": "補完スクリプトは標準出力に書き込まれます。このコマンドを使用してスクリプトを確認したり、独自に管理している設定ファイルから読み込んだりできます。",
+          "options": {
+            "SHELL": "    補完スクリプトを出力するシェルを指定します。指定可能な値は `bash`、`zsh`、`fish`、`elvish`、`powershell` です。"
+          }
+        }
+      },
+      "description": "The completion script is written to standard output. Use this command to inspect the script or to source it from a configuration file you manage yourself.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "SHELL",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the shell whose completion script to print. Supported values are `bash`, `zsh`, `fish`, `elvish`, and `powershell`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz completion status",
+      "h1": "status",
+      "dir": "Configuration/Configuration-Completion",
+      "baseName": "Completion-status",
+      "slug": "/cli/cli/Completion-status",
+      "sidebarLabel": "status",
+      "title": "status | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation checks whether shell completion is installed.",
+      "synopsis": "zilliz completion status [<SHELL>]",
+      "examples": "# Check the current shell\nzilliz completion status\n\n# Check zsh explicitly\nzilliz completion status zsh",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会检查 Shell 自动补全是否已安装。",
+          "description": "此命令会检查 Shell 的 RC 文件中是否存在由 `zilliz completion install` 写入的补全设置。",
+          "options": {
+            "SHELL": "    指定要检查的 Shell。可选值为 `bash`、`zsh`、`fish`、`elvish` 和 `powershell`。如果省略，CLI 会从 `$SHELL` 检测当前 Shell。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はシェル補完がインストールされているかどうかを確認します。",
+          "description": "このコマンドは、`zilliz completion install` によって書き込まれた補完設定がシェルの RC ファイルに存在するかどうかを確認します。",
+          "options": {
+            "SHELL": "    確認するシェルを指定します。指定可能な値は `bash`、`zsh`、`fish`、`elvish`、`powershell` です。省略した場合、CLI は `$SHELL` から現在のシェルを検出します。"
+          }
+        }
+      },
+      "description": "The command checks the shell's RC file for the completion setup written by `zilliz completion install`.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "SHELL",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the shell to check. Supported values are `bash`, `zsh`, `fish`, `elvish`, and `powershell`. If omitted, the CLI detects the current shell from `$SHELL`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz completion uninstall",
+      "h1": "uninstall",
+      "dir": "Configuration/Configuration-Completion",
+      "baseName": "Completion-uninstall",
+      "slug": "/cli/cli/Completion-uninstall",
+      "sidebarLabel": "uninstall",
+      "title": "uninstall | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation removes shell completion from the shell RC file.",
+      "synopsis": "zilliz completion uninstall [<SHELL>]",
+      "examples": "# Remove completion for the current shell\nzilliz completion uninstall\n\n# Remove zsh completion explicitly\nzilliz completion uninstall zsh",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会从 Shell 的 RC 文件中移除自动补全。",
+          "description": "此命令会从 Shell 的 RC 文件中移除由 `zilliz completion install` 写入的补全设置。如果未找到补全设置，则会提示未移除任何内容。",
+          "options": {
+            "SHELL": "    指定要移除自动补全的 Shell。可选值为 `bash`、`zsh`、`fish`、`elvish` 和 `powershell`。如果省略，CLI 会从 `$SHELL` 检测当前 Shell。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はシェルの RC ファイルから補完設定を削除します。",
+          "description": "このコマンドは、`zilliz completion install` によって書き込まれた補完設定をシェルの RC ファイルから削除します。設定が見つからない場合は、何も削除されなかったことが報告されます。",
+          "options": {
+            "SHELL": "    補完を削除するシェルを指定します。指定可能な値は `bash`、`zsh`、`fish`、`elvish`、`powershell` です。省略した場合、CLI は `$SHELL` から現在のシェルを検出します。"
+          }
+        }
+      },
+      "description": "The command removes the completion setup written by `zilliz completion install` from the shell's RC file. If no setup is found, it reports that nothing was removed.",
+      "options": [
+        {
+          "kind": "argument",
+          "flag": "SHELL",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the shell to remove completion from. Supported values are `bash`, `zsh`, `fish`, `elvish`, and `powershell`. If omitted, the CLI detects the current shell from `$SHELL`."
+        }
+      ]
+    }
+  ]
+}

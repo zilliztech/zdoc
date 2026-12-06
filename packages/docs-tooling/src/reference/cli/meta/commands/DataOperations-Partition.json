@@ -1,0 +1,736 @@
+{
+  "schemaVersion": "1.0",
+  "category": "DataOperations",
+  "group": "Partition",
+  "commands": [
+    {
+      "command": "zilliz partition create",
+      "h1": "create",
+      "dir": "DataOperations/DataOperations-Partition",
+      "baseName": "Partition-create",
+      "slug": "/cli/cli/Partition-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a partition in a collection.",
+      "synopsis": "zilliz partition create\n--collection <value>\n--partition <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz partition create --collection my_collection --partition my_partition",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于在 Collection 中创建一个 Partition。",
+          "description": "Partition 是 Collection 的一个子集。每个 Partition 与其父 Collection 共享相同的数据结构，但仅包含 Collection 中的部分数据。\n\n创建 Collection 时，Zilliz Cloud 还会在 Collection 中创建一个名为 **default** 的 Partition。如果您不打算添加其他 Partition，则插入到 Collection 中的所有 Entity 都会进入默认 Partition，所有搜索和查询也都会在其中执行。\n\n您可以根据特定条件添加更多 Partition，并将 Entity 插入其中。然后，您可以将搜索和查询限制在特定的 Partition 内，从而提升搜索性能。\n\n一个 Collection 最多可以包含 1,024 个 Partition。",
+          "options": {
+            "--collection": "    **[必填]**\n\n    表示 Collection 名称。",
+            "--partition": "    **[必填]**\n\n    表示 Partition 名称。\n\n    该值应为长度不超过 **255** 个字符的字符串，并且**以下划线 (_) 或字母开头**。",
+            "--database": "    表示 Database 名称。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation creates a partition in a コレクション.",
+          "description": "A partition is a subset of a コレクション. Each partition shares the same data structure with its parent コレクション but contains only a subset of the data in the コレクション.\n\nWhen creating a コレクション, Zilliz Cloud also creates a partition named **default** in the コレクション. If you are not going to add any other partitions, all entities inserted into the コレクション go into the default partition, and all searches and queries are carried out within it.\n\n特定の条件に基づいて、さらに partition を追加し、それらに entity を挿入できます。その後、特定の partition 内に検索やクエリを制限でき、検索パフォーマンスを向上させることができます。\n\nA コレクション can have up to 1,024 partitions.",
+          "options": {
+            "--collection": "    Indicates a コレクション name.",
+            "--partition": "    partition 名を指定します。\n\n    値は **255** 文字以内の文字列で、**アンダースコア (_) または英字で始まる** 必要があります。",
+            "--database": "    Indicates the データベース name.",
+            "--output": "    出力形式を指定します。指定可能な値は次のとおりです。\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "description": "A partition is a subset of a collection. Each partition shares the same data structure with its parent collection but contains only a subset of the data in the collection.\n\nWhen creating a collection, Zilliz Cloud also creates a partition named **default** in the collection. If you are not going to add any other partitions, all entities inserted into the collection go into the default partition, and all searches and queries are carried out within it.\n\nYou can add more partitions and insert entities into them based on certain criteria. Then you can restrict your searches and queries within certain partitions, improving search performance.\n\nA collection can have up to 1,024 partitions.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--partition",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the partition name.\n\n    The value should be a string of no more than **255** characters, starting **with an underscore (_) or a letter**."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz partition drop",
+      "h1": "drop",
+      "dir": "DataOperations/DataOperations-Partition",
+      "baseName": "Partition-drop",
+      "slug": "/cli/cli/Partition-drop",
+      "sidebarLabel": "drop",
+      "title": "drop | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation drops a partition.",
+      "synopsis": "zilliz partition drop\n--collection <value>\n--partition <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]\n[--yes]",
+      "examples": "zilliz partition drop --collection my_collection --partition my_partition",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除一个 Partition。",
+          "options": {
+            "--collection": "    表示 Collection 名称。",
+            "--partition": "    表示要删除的 Partition 名称。",
+            "--database": "    表示 Database 名称。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。",
+            "--yes": "    表示是否跳过确认提示。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は partition を削除します。",
+          "options": {
+            "--collection": "    Indicates the コレクション name.",
+            "--partition": "    削除する partition 名を示します。",
+            "--database": "    Indicates the データベース name.",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--yes": "    確認プロンプトをスキップするかどうかを示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--partition",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the partition name to drop."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to skip the confirmation prompt."
+        }
+      ]
+    },
+    {
+      "command": "zilliz partition get-stats",
+      "h1": "get-stats",
+      "dir": "DataOperations/DataOperations-Partition",
+      "baseName": "Partition-getstats",
+      "slug": "/cli/cli/Partition-getstats",
+      "sidebarLabel": "get-stats",
+      "title": "get-stats | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets partition statistics.",
+      "synopsis": "zilliz partition get-stats\n--collection <value>\n--partition <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz partition get-stats --collection my_collection --partition my_partition",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作获取 Partition 统计信息。",
+          "description": "此命令返回指定 Partition 中的 Entity 数量。",
+          "options": {
+            "--collection": "    指示 Collection 名称。",
+            "--partition": "    指示 Partition 名称。",
+            "--database": "    指示 Database 名称。",
+            "--output": "    指示输出格式。可能的值包括：\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    指示当输出设置为 `table` 或 `csv` 时，是否省略标头行。",
+            "--query": "    指示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はパーティションの統計情報を取得します。",
+          "description": "このコマンドは、指定されたパーティション内のエンティティ数を返します。",
+          "options": {
+            "--collection": "    コレクション名を示します。",
+            "--partition": "    パーティション名を示します。",
+            "--database": "    データベース名を示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "description": "The command returns the number of entities in the specified partition.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--partition",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the partition name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz partition has",
+      "h1": "has",
+      "dir": "DataOperations/DataOperations-Partition",
+      "baseName": "Partition-has",
+      "slug": "/cli/cli/Partition-has",
+      "sidebarLabel": "has",
+      "title": "has | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation checks if a partition exists.",
+      "synopsis": "zilliz partition has\n--collection <value>\n--partition <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz partition has --collection my_collection --partition my_partition",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作检查 Partition 是否存在。",
+          "options": {
+            "--collection": "    指定 Collection 名称。",
+            "--partition": "    指定 Partition 名称。",
+            "--database": "    指定 Database 名称。",
+            "--output": "    指定输出格式。可选值：`json`、`table`、`text`、`yaml`、`csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はパーティションが存在するかどうかを確認します。",
+          "options": {
+            "--collection": "    コレクション名を示します。",
+            "--partition": "    パーティション名を示します。",
+            "--database": "    データベース名を示します。",
+            "--output": "    出力形式を示します。選択肢: `json`, `table`, `text`, `yaml`, `csv`。",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--partition",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the partition name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Choices: `json`, `table`, `text`, `yaml`, `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz partition list",
+      "h1": "list",
+      "dir": "DataOperations/DataOperations-Partition",
+      "baseName": "Partition-list",
+      "slug": "/cli/cli/Partition-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists partitions in a collection.",
+      "synopsis": "zilliz partition list\n--collection <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz partition list --collection my_collection",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作列出 Collection 中的 Partition。",
+          "options": {
+            "--collection": "    表示 Collection 名称。",
+            "--database": "    表示 Database 名称。",
+            "--output": "    表示输出格式。可选值：`json`、`table`、`text`、`yaml`、`csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation lists partitions in a コレクション.",
+          "options": {
+            "--collection": "    Indicates the コレクション name.",
+            "--database": "    Indicates the データベース name.",
+            "--output": "    出力形式を示します。選択肢: `json`, `table`, `text`, `yaml`, `csv`。",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Choices: `json`, `table`, `text`, `yaml`, `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz partition load",
+      "h1": "load",
+      "dir": "DataOperations/DataOperations-Partition",
+      "baseName": "Partition-load",
+      "slug": "/cli/cli/Partition-load",
+      "sidebarLabel": "load",
+      "title": "load | Cloud",
+      "order": 6,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation loads partitions into memory.",
+      "synopsis": "zilliz partition load\n--collection <value>\n--names <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz partition load --collection my_collection --names '[\"p1\", \"p2\"]'",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会将 Partition 加载到内存中。",
+          "options": {
+            "--collection": "    表示 Collection 名称。",
+            "--names": "    表示以 JSON 数组形式提供的 Partition 名称。",
+            "--database": "    表示 Database 名称。",
+            "--output": "    表示输出格式。可选值：`json`、`table`、`text`、`yaml`、`csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はパーティションをメモリにロードします。",
+          "options": {
+            "--collection": "    コレクション名を示します。",
+            "--names": "    パーティション名を JSON 配列として示します。",
+            "--database": "    データベース名を示します。",
+            "--output": "    出力形式を示します。選択肢: `json`, `table`, `text`, `yaml`, `csv`。",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--names",
+          "aliases": [],
+          "type": "array",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the partition names as JSON array."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Choices: `json`, `table`, `text`, `yaml`, `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz partition release",
+      "h1": "release",
+      "dir": "DataOperations/DataOperations-Partition",
+      "baseName": "Partition-release",
+      "slug": "/cli/cli/Partition-release",
+      "sidebarLabel": "release",
+      "title": "release | Cloud",
+      "order": 7,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation releases partitions from memory.",
+      "synopsis": "zilliz partition release [OPTIONS]",
+      "examples": "zilliz partition release --collection my_collection --names '[\"p1\", \"p2\"]'",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会从内存中释放 Partition。",
+          "options": {
+            "--collection": "    表示 Collection 名称。",
+            "--names": "    表示 JSON 数组形式的 Partition 名称。",
+            "--database": "    表示 Database 名称。",
+            "--output": "    表示输出格式。可选值：`json`、`table`、`text`、`yaml`、`csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はパーティションをメモリから解放します。",
+          "options": {
+            "--collection": "    コレクション名を示します。",
+            "--names": "    パーティション名を JSON 配列として示します。",
+            "--database": "    データベース名を示します。",
+            "--output": "    出力形式を示します。選択肢: `json`, `table`, `text`, `yaml`, `csv`。",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--names",
+          "aliases": [],
+          "type": "array",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the partition names as JSON array."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Choices: `json`, `table`, `text`, `yaml`, `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    }
+  ]
+}

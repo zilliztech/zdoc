@@ -42,6 +42,10 @@ export type ValidateReferenceTranslationOptions = Readonly<{
   // contract rather than by the declared fetch snapshot; file verification
   // skips their working-tree source bytes.
   excludedSourcePaths?: ReadonlySet<string>;
+  // Spec-generated manuals (REST, CLI) have no translated targets: their
+  // locale trees are produced from fragments, so historical translation
+  // records for them are stale and must not be hash- or existence-checked.
+  excludedManuals?: ReadonlySet<string>;
 }>;
 
 export type ValidateReferenceSourceOptions = Readonly<{
@@ -214,7 +218,7 @@ export function validateReferenceTranslation(options: ValidateReferenceTranslati
   }
 
   for (const source of sourceManifest.records) {
-    if (options.manualForPath && options.manualForPath(source.sourcePath) === 'rest') continue;
+    if (options.manualForPath && ['rest', 'cli'].includes(options.manualForPath(source.sourcePath))) continue;
     if (!translationsBySource.has(source.sourcePath) && !pendingBySource.has(source.sourcePath) && !languageExcludedBySource.has(source.sourcePath)) {
       throw new Error(`Active Reference source lacks coverage by a translation record, pending record, or language-excluded record: ${source.sourcePath}`);
     }
@@ -232,6 +236,7 @@ export function validateReferenceTranslation(options: ValidateReferenceTranslati
   const sourceFiles = readMappedTrees(options.repositoryRoot, mappings, 'source');
   const targetFiles = readMappedTrees(options.repositoryRoot, mappings, 'target');
   for (const record of translationManifest.pendingRecords ?? []) {
+    if (options.excludedManuals?.has(record.manual)) continue;
     if (fileHash(options.repositoryRoot, record.targetPath) !== undefined) {
       throw new Error(`Pending target must be missing: ${record.targetPath}`);
     }
@@ -242,6 +247,7 @@ export function validateReferenceTranslation(options: ValidateReferenceTranslati
     }
   }
   for (const record of translationManifest.records) {
+    if (options.excludedManuals?.has(record.manual)) continue;
     const sourceHash = fileHash(options.repositoryRoot, record.sourcePath);
     const targetHash = fileHash(options.repositoryRoot, record.targetPath);
     const sourceMissing = sourceHash === undefined;
@@ -270,7 +276,7 @@ export function validateReferenceTranslation(options: ValidateReferenceTranslati
     if (!sourceFiles.has(source.sourcePath)) throw new Error(`Source manifest path is missing: ${source.sourcePath}`);
   }
   for (const [filePath] of targetFiles) {
-    if (options.manualForPath && options.manualForPath(filePath) === 'rest') continue;
+    if (options.manualForPath && ['rest', 'cli'].includes(options.manualForPath(filePath))) continue;
     if (!mappingForTarget(filePath, mappings)) throw new Error(`Active target is outside canonical mappings: ${filePath}`);
     if (!targetPaths.has(filePath)) throw new Error(`Orphan target is absent from the translation manifest: ${filePath}`);
   }

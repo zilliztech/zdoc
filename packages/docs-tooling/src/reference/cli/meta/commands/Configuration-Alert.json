@@ -1,0 +1,688 @@
+{
+  "schemaVersion": "1.0",
+  "category": "Configuration",
+  "group": "Alert",
+  "commands": [
+    {
+      "command": "zilliz alert create",
+      "h1": "create",
+      "dir": "Configuration/Configuration-Alert",
+      "baseName": "Alert-create",
+      "slug": "/cli/cli/Alert-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a new alert rule.",
+      "synopsis": "zilliz alert create\n--project-id <value>\n--metric-name <value>\n--threshold <value>\n--comparison <value>\n[--rule-name <value>]\n[--level <WARNING | CRITICAL>]\n[--window-size <value>]\n[--cluster-id <value>]\n[--action <value>]\n[--send-resolved]\n[--repeat-interval <value>]\n[--enabled]\n[--output <json | table | text>]",
+      "examples": "zilliz alert create --project-id porj-xxxx \\\n--metric-name WALLET_BALANCE \\\n--threshold 100 \\\n--comparison eq \\\n--rule-name wallet-watch \\\n--level warning \\\n--window-size 1d \\\n--cluster-id inx-xxxx \\\n--action email:john.doe@zilliz.com \\\n--send-resolved \\\n--repeat-interval 300 \\\n--enabled",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会创建一条新的告警规则。",
+          "description": "Zilliz Cloud 允许您配置告警规则，以便接收关于您关注事件的通知。告警分为组织告警和项目告警。\n\n组织告警会监控整个 Zilliz Cloud 组织中的计费和账户相关指标。与侧重集群性能的项目告警不同，组织告警可帮助您跟踪额度余额、支付方式和使用模式，以确保服务不中断并防止意外的计费问题。通过及时接收有关额度耗尽、支付失败和使用量阈值的通知，您可以随时了解账户健康状况并避免服务中断。\n\n项目告警会在满足指定条件时发送通知，从而支持您主动监控 Zilliz Cloud 集群。您可以配置项目告警来监控集群指标（例如 CU 容量和查询性能），确保在出现需要关注的潜在问题时立即收到通知。\n\nZilliz Cloud 中的告警通知可让您及时了解集群内发生的事件。默认情况下，这些通知会发送到指定的用户电子邮件地址。不过，您也可以使用 webhook 设置自定义通知渠道，以实现更集成、事件驱动的通知。\n\n如果不带任何选项运行此命令，将触发一组交互式提示来帮助您完成设置。",
+          "options": {
+            "--project-id": "    表示项目 ID，格式类似于 `proj-xxxxx`。\n\n    如果使用 `zilliz context set` 配置了项目，则未配置此选项时会自动应用该项目。",
+            "--metric-name": "    表示要监控的指标。可能的值包括：\n\n    - `CU_COMPUTATION`\n\n    - `CU_CAPACITY`\n\n    - `REQ_SEARCH_COUNT`\n\n    - `REQ_QUERY_COUNT`\n\n    - `REQ_SEARCH_LATENCY_P99`\n\n    - `REQ_QUERY_LATENCY_P99`\n\n    - `REQ_SEARCH_FAILURE_RATE`\n\n    - `REQ_QUERY_FAILURE_RATE`\n\n    - `TOTAL_ENTITIES`\n\n    - `CREDIT_CARD_EXPIRATION`\n\n    - `FREE_CREDITS_BALANCE`\n\n    - `WALLET_BALANCE`\n\n    - `DAILY_USAGE`",
+            "--threshold": "    表示所选指标的阈值。",
+            "--comparison": "    表示比较运算符。\n\n    可选值：`>`（或 `gt`）、`<`（或 `lt`）、`>=`（或 `gte`）、`<=`（或 `lte`）、`=`（或 `eq`）。",
+            "--rule-name": "    表示告警规则的显示名称。",
+            "--level": "    表示告警严重级别。该值默认为 `WARNING`。\n\n    可能的值包括：`WARNING`、`CRITICAL`。",
+            "--window-size": "    表示监控窗口。例如：`5m`、`15m`、`1h` 等。",
+            "--cluster-id": "    表示目标集群 ID。\n\n    您可以在同一命令中将此选项与不同的集群 ID 一起使用。如果使用 `zilliz context set` 配置了集群，则未配置此选项时会自动应用该集群。",
+            "--action": "    表示通知动作，格式如 `type:config`。例如：`email:user<em>@</em>example.com`。\n\n    您可以在同一命令中将此选项与不同的集群 ID 一起使用。",
+            "--send-resolved": "    表示在告警恢复时是否发送通知。",
+            "--repeat-interval": "    表示发送通知的间隔时间，单位为秒。",
+            "--enabled": "    表示是否启用该规则。此选项默认为 true。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は新しいアラートルールを作成します。",
+          "description": "Zilliz Cloud では、関心のあるイベントに関する通知を受け取るためにアラートルールを設定できます。アラートには組織アラートとプロジェクトアラートがあります。\n\n組織アラートは、Zilliz Cloud 組織全体にわたって請求およびアカウント関連のメトリクスを監視します。クラスターのパフォーマンスに焦点を当てるプロジェクトアラートとは異なり、組織アラートはクレジット残高、支払い方法、使用パターンを追跡するのに役立ち、中断のないサービスを確保し、予期しない請求の問題を防止します。クレジットの枯渇、支払い失敗、使用量のしきい値に関するタイムリーな通知を受け取ることで、アカウントの健全性を把握し、サービス中断を回避できます。\n\nプロジェクトアラートでは、指定した条件が満たされたときに通知を送信することで、Zilliz Cloud クラスターをプロアクティブに監視できます。プロジェクトアラートを設定して、CU capacity やクエリパフォーマンスなどのクラスターメトリクスを監視し、対応が必要な潜在的な問題を即座に通知されるようにできます。\n\nZilliz Cloud のアラート通知は、クラスター内で発生しているイベントについて情報を提供します。デフォルトでは、これらの通知は指定されたユーザーのメールアドレスに送信されます。ただし、webhook を使用してカスタム通知チャネルを設定し、より統合されたイベント駆動型の通知を行うこともできます。\n\nオプションを指定せずにこのコマンドを実行すると、設定を支援する一連の対話型プロンプトが開始されます。",
+          "options": {
+            "--project-id": "    `proj-xxxxx` に似た Project ID を示します。\n\n    `zilliz context set` を使用してプロジェクトが設定されている場合、このオプションを指定しなくても自動的に適用されます。",
+            "--metric-name": "    監視するメトリクスを示します。指定可能な値:\n\n    - `CU_COMPUTATION`\n\n    - `CU_CAPACITY`\n\n    - `REQ_SEARCH_COUNT`\n\n    - `REQ_QUERY_COUNT`\n\n    - `REQ_SEARCH_LATENCY_P99`\n\n    - `REQ_QUERY_LATENCY_P99`\n\n    - `REQ_SEARCH_FAILURE_RATE`\n\n    - `REQ_QUERY_FAILURE_RATE`\n\n    - `TOTAL_ENTITIES`\n\n    - `CREDIT_CARD_EXPIRATION`\n\n    - `FREE_CREDITS_BALANCE`\n\n    - `WALLET_BALANCE`\n\n    - `DAILY_USAGE`",
+            "--threshold": "    選択したメトリクスのしきい値を示します。",
+            "--comparison": "    比較演算子を示します。 \n\n    選択肢: `>` (または `gt`)、`<` (または `lt`)、`>=` (または `gte`)、`<=` (または `lte`)、`=` (または `eq`)。",
+            "--rule-name": "    アラートルールの表示名を示します。",
+            "--level": "    アラートの重大度を示します。デフォルト値は `WARNING` です。\n\n    指定可能な値: `WARNING`, `CRITICAL`。",
+            "--window-size": "    監視ウィンドウを示します。たとえば、`5m`、`15m`、`1h` などです。",
+            "--cluster-id": "    対象のクラスター ID を示します。 \n\n    このオプションは、同じコマンド内で異なるクラスター ID とともに使用できます。`zilliz context set` を使用してクラスターが設定されている場合、このオプションを指定しなくても自動的に適用されます。",
+            "--action": "    Indicates the notification action as in `type:config`. For example, `email:user<em>@</em>example.com`.\n\n    このオプションは、同じコマンド内で異なるクラスター ID とともに使用できます。",
+            "--send-resolved": "    アラートが解消されたときに通知を送信するかどうかを示します。",
+            "--repeat-interval": "    通知を送信する間隔を秒単位で示します。",
+            "--enabled": "    ルールを有効にするかどうかを示します。このオプションのデフォルトは true です。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`."
+          }
+        }
+      },
+      "description": "Zilliz Cloud allows you to configure alert rules to receive notifications about the events of concern. There are organization alerts and project alerts.\n\nOrganization alerts monitor billing and account-related metrics across your entire Zilliz Cloud organization. Unlike project alerts that focus on cluster performance, organization alerts help you track credit balances, payment methods, and usage patterns to ensure uninterrupted service and prevent unexpected billing issues. Stay informed about account health and avoid service disruptions by receiving timely notifications about credit depletion, payment failures, and usage thresholds.\n\nProject alerts enable proactive monitoring of your Zilliz Cloud clusters by sending notifications when specified conditions are met. You can configure project alerts to monitor cluster metrics such as CU capacity and query performance, ensuring you're immediately notified of potential issues that require attention.\n\nAlert notifications in Zilliz Cloud keep you informed about events occurring within your clusters. By default, these notifications are sent to specified user email addresses. However, you can also set up custom notification channels using webhooks for more integrated, event-driven notifications.\n\nRunning this command without any options triggers a set of interactive prompts to help you set it up.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a Project ID, which is simlar to `proj-xxxxx`.\n\n    If a project is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--metric-name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the metric to monitor. Possible values:\n\n    - `CU_COMPUTATION`\n\n    - `CU_CAPACITY`\n\n    - `REQ_SEARCH_COUNT`\n\n    - `REQ_QUERY_COUNT`\n\n    - `REQ_SEARCH_LATENCY_P99`\n\n    - `REQ_QUERY_LATENCY_P99`\n\n    - `REQ_SEARCH_FAILURE_RATE`\n\n    - `REQ_QUERY_FAILURE_RATE`\n\n    - `TOTAL_ENTITIES`\n\n    - `CREDIT_CARD_EXPIRATION`\n\n    - `FREE_CREDITS_BALANCE`\n\n    - `WALLET_BALANCE`\n\n    - `DAILY_USAGE`"
+        },
+        {
+          "kind": "option",
+          "flag": "--threshold",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the threshold value for the selected metrics."
+        },
+        {
+          "kind": "option",
+          "flag": "--comparison",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the comparison operator. \n\n    Choices: `>` (or `gt`), `<` (or `lt`), `>=` (or `gte`), `<=` (or `lte`), `=` (or `eq`)."
+        },
+        {
+          "kind": "option",
+          "flag": "--rule-name",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a display name for the alert rule."
+        },
+        {
+          "kind": "option",
+          "flag": "--level",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates alert severity. The value defaults to `WARNING`.\n\n    Possible values: `WARNING`, `CRITICAL`."
+        },
+        {
+          "kind": "option",
+          "flag": "--window-size",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the monitoring window. For example, `5m`, `15m`, `1h`, etc."
+        },
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the target cluster ID. \n\n    You can use this option with different cluster IDs in the same command. If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--action",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the notification action as in `type:config`. For example, `email:user<em>@</em>example.com`.\n\n    You can use this option with different cluster IDs in the same command."
+        },
+        {
+          "kind": "option",
+          "flag": "--send-resolved",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to send notifications when the alert resolves."
+        },
+        {
+          "kind": "option",
+          "flag": "--repeat-interval",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the interval at which the notification will be sent, in seconds."
+        },
+        {
+          "kind": "option",
+          "flag": "--enabled",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to enable the rule. This option defaults to true."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz alert delete",
+      "h1": "delete",
+      "dir": "Configuration/Configuration-Alert",
+      "baseName": "Alert-delete",
+      "slug": "/cli/cli/Alert-delete",
+      "sidebarLabel": "delete",
+      "title": "delete | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation deletes an alert rule.",
+      "synopsis": "zilliz alert delete\n--id <value>\n[--project-id <value>]\n[--output <json | table | text>]\n[--yes]",
+      "examples": "zilliz alert delete",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除一条告警规则。",
+          "title": "删除 | Cloud",
+          "sidebarLabel": "删除",
+          "h1": "删除",
+          "description": "当不再需要指定的告警规则时，您可以运行此命令将其移除。此操作不可逆，请谨慎执行。要获取现有告警规则的完整列表，请运行 `zilliz alert list`。\n\n运行此命令时如果不带任何选项，将触发一组交互式提示来帮助您完成设置。",
+          "options": {
+            "--id": "    指定要删除的告警规则 ID，例如 `alert-xxxx`。要获取现有告警规则的完整列表，请运行 `zilliz alert list`。",
+            "--project-id": "    如果您希望从列表中选择告警规则，则指定项目 ID，例如 `proj-xxxx`。\n\n    如果已使用 `zilliz context set` 配置项目，则在未配置此选项时会自动应用该项目。",
+            "--output": "    指定输出格式。可选值：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`。",
+            "--yes": "    指定是否跳过确认提示。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はアラートルールを削除します。",
+          "description": "このコマンドを実行すると、不要になった指定のアラートルールを削除できます。この操作は元に戻せないため、注意して実行してください。既存のアラートルールの完全な一覧を取得するには、`zilliz alert list` を実行します。\n\nオプションを指定せずにこのコマンドを実行すると、設定を支援する一連の対話型プロンプトが表示されます。",
+          "options": {
+            "--id": "    削除するアラートルールの ID を指定します。たとえば `alert-xxxx` です。既存のアラートルールの完全な一覧を取得するには、`zilliz alert list` を実行します。",
+            "--project-id": "    リストからアラートルールを選択したい場合に、プロジェクトの ID を指定します。たとえば `proj-xxxx` です。\n\n    `zilliz context set` を使用してプロジェクトが設定されている場合、このオプションを指定しなくても自動的に適用されます。",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`.",
+            "--yes": "    確認プロンプトをスキップするかどうかを指定します。"
+          }
+        }
+      },
+      "description": "You can run this command to remove the specified alert rule once it is no longer needed. This operation is irreversible; exercise caution. To get an exhaustive list of existing alert rules, run `zilliz alert list`.\n\nRunning this command without any options triggers a set of interactive prompts to help you set it up.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the alert rule to delete, such as `alert-xxxx`. To get an exhaustive list of existing alert rules, run `zilliz alert list`."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of a project if you expect to select alert rules from a list, such as `proj-xxxx`.\n\n    If a project is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to skip the confirmation prompts."
+        }
+      ]
+    },
+    {
+      "command": "zilliz alert disable",
+      "h1": "disable",
+      "dir": "Configuration/Configuration-Alert",
+      "baseName": "Alert-disable",
+      "slug": "/cli/cli/Alert-disable",
+      "sidebarLabel": "disable",
+      "title": "disable | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation disables an alert rule.",
+      "synopsis": "zilliz alert disable\n--id <value>\n[--project-id <value>]\n[--output <json | table | text>]",
+      "examples": "zilliz alert disable --id xxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会禁用一条告警规则。",
+          "description": "当指定的告警规则暂时不需要时，您可以运行此命令将其禁用。被禁用的告警规则仍然存在，您可以在需要时重新启用其中任意一条。",
+          "options": {
+            "--id": "    **[必填]**\n\n    表示要禁用的告警规则 ID，例如 `alert-xxxx`。要获取现有告警规则的完整列表，请运行 `zilliz alert list`。",
+            "--project-id": "    表示从列表中选择告警规则时的项目 ID。\n\n    如果使用 `zilliz context set` 配置了项目，则在未配置此选项时会自动应用该项目。",
+            "--output": "    表示输出格式。可选值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はアラートルールを無効化します。",
+          "description": "このコマンドを実行すると、一時的に不要な場合に指定したアラートルールを無効化できます。無効化されたアラートルールは引き続き存在し、必要に応じてそのいずれかを有効化できます。",
+          "options": {
+            "--id": "    無効化するアラートルールの ID を示します。たとえば `alert-xxxx` です。既存のアラートルールの完全な一覧を取得するには、`zilliz alert list` を実行します。",
+            "--project-id": "    リストからアラートルールを選択する際のプロジェクト ID を示します。\n\n    `zilliz context set` を使用してプロジェクトが設定されている場合、このオプションを設定しなくても自動的に適用されます。",
+            "--output": "    出力形式を示します。指定可能な値: \n\n    - `json`,\n\n    - `table`,\n\n    - `text`."
+          }
+        }
+      },
+      "description": "You can run this command to disable the specified alert rules when they are temporarily not needed. The disabled alert rules still exist, and you can enable any of them as needed.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the alert rule to disable, such as `alert-xxxx`. To get an exhaustive list of existing alert rules, run `zilliz alert list`."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the project ID when selecting an alert rule from a list.\n\n    If a project is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values: \n\n    - `json`,\n\n    - `table`,\n\n    - `text`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz alert enable",
+      "h1": "enable",
+      "dir": "Configuration/Configuration-Alert",
+      "baseName": "Alert-enable",
+      "slug": "/cli/cli/Alert-enable",
+      "sidebarLabel": "enable",
+      "title": "enable | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation enables an alert rule.",
+      "synopsis": "zilliz alert enable\n--id <value>\n[--project-id <value>]\n[--output <json | table | text>]",
+      "examples": "zilliz alert enable --id xxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于启用告警规则。",
+          "title": "启用 | Cloud",
+          "sidebarLabel": "启用",
+          "h1": "启用",
+          "description": "只有已启用的告警规则才会生效。您可以根据需要运行此命令以启用指定的告警规则。",
+          "options": {
+            "--id": "    表示要启用的告警规则 ID，例如 `alert-xxxxx`。要获取现有告警规则的完整列表，请运行 `zilliz alert list`。",
+            "--project-id": "    如果您希望从列表中选择告警规则，则表示项目 ID。\n\n    如果使用 `zilliz context set` 配置了项目，则在未配置此选项时会自动生效。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はアラートルールを有効にします。",
+          "description": "有効化されたアラートルールのみが適用されます。必要に応じて、このコマンドを実行して指定したアラートルールを有効にできます。",
+          "options": {
+            "--id": "    有効にするアラートルールの ID（`alert-xxxxx` など）を指定します。既存のアラートルールの一覧を完全に取得するには、`zilliz alert list` を実行します。",
+            "--project-id": "    一覧からアラートルールを選択する場合は、project ID を指定します。\n\n    `zilliz context set` を使用して project が設定されている場合、このオプションを設定しなくても自動的に適用されます。",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`."
+          }
+        }
+      },
+      "description": "Only enabled alert rules apply. You can run this command to enable the specified alert rules as needed.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the alert rule to enable, such as `alert-xxxxx`. To get an exhaustive list of existing alert rules, run `zilliz alert list`."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the project ID if you expect to select an alert rule from a list.\n\n    If a project is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values: \n\n    - `json`,\n\n    - `table`,\n\n    - `text`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz alert list",
+      "h1": "list",
+      "dir": "Configuration/Configuration-Alert",
+      "baseName": "Alert-list",
+      "slug": "/cli/cli/Alert-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists alert rules for a project.",
+      "synopsis": "zilliz alert list\n--project-id <value>\n[--page-size <value>]\n[--page <value>]\n[--output <json | table | text>]",
+      "examples": "zilliz alert list",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作列出项目的告警规则。",
+          "options": {
+            "--project-id": "    表示项目 ID，例如 `proj-xxxxx`。\n\n    如果项目使用 `zilliz context set` 进行了配置，则在未配置此选项时会自动应用该项目。",
+            "--page-size": "    表示每页的条目数。默认值为 **10**。",
+            "--page": "    表示页码。默认值为 **1**。",
+            "--output": "    表示输出格式。可选值：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、プロジェクトのアラートルールを一覧表示します。",
+          "options": {
+            "--project-id": "    `proj-xxxxx` のようなプロジェクト ID を示します。\n\n    `zilliz context set` を使用してプロジェクトが設定されている場合、このオプションが未設定であれば自動的に適用されます。",
+            "--page-size": "    1 ページあたりの項目数を示します。デフォルト値は **10** です。",
+            "--page": "    ページ番号を示します。デフォルト値は **1** です。",
+            "--output": "    出力形式を示します。指定可能な値は次のとおりです。\n\n    - `json`,\n\n    - `table`,\n\n    - `text`."
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the project ID, such as `proj-xxxxx`.\n\n    If a project is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--page-size",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of items per page. The value defaults to **10**."
+        },
+        {
+          "kind": "option",
+          "flag": "--page",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the page number. The value defaults to **1**."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible value:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz alert update",
+      "h1": "update",
+      "dir": "Configuration/Configuration-Alert",
+      "baseName": "Alert-update",
+      "slug": "/cli/cli/Alert-update",
+      "sidebarLabel": "update",
+      "title": "update | Cloud",
+      "order": 6,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation updates an existing alert rule.",
+      "synopsis": "zilliz alert update\n--id <value>\n[--project-id <value>]\n[--metric-name <value>]\n[--threshold <value>]\n[--comparison <value>]\n[--rule-name <value>]\n[--level <WARNING | CRITICAL>]\n[--window-size <value>]\n[--cluster-id <value>]\n[--action <value>]\n[--send-resolved]\n[--repeat-interval <value>]\n[--enabled]\n[--output <json | table | text>]",
+      "examples": "zilliz alert update --project-id porj-xxxx \\\n--metric-name WALLET_BALANCE \\\n--threshold 100 \\\n--comparison eq \\\n--rule-name wallet-watch \\\n--level warning \\\n--window-size 1d \\\n--cluster-id inx-xxxx \\\n--action email:john.doe@zilliz.com \\\n--send-resolved \\\n--repeat-interval 300 \\\n--enabled",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会更新现有告警规则。",
+          "options": {
+            "--id": "    指示要启用的告警规则的 ID，例如 `alert-xxxxx`。要获取现有告警规则的完整列表，请运行 `zilliz alert list`。",
+            "--project-id": "    指示 Project ID，例如 `proj-xxxx`。\n\n    如果使用 `zilliz context set` 配置了项目，而此选项未配置，则会自动应用该项目。",
+            "--metric-name": "    指示要监控的指标。可选值：\n\n    - `CU_COMPUTATION`\n\n    - `CU_CAPACITY`\n\n    - `REQ_SEARCH_COUNT`\n\n    - `REQ_QUERY_COUNT`\n\n    - `REQ_SEARCH_LATENCY_P99`\n\n    - `REQ_QUERY_LATENCY_P99`\n\n    - `REQ_SEARCH_FAILURE_RATE`\n\n    - `REQ_QUERY_FAILURE_RATE`\n\n    - `TOTAL_ENTITIES`\n\n    - `CREDIT_CARD_EXPIRATION`\n\n    - `FREE_CREDITS_BALANCE`\n\n    - `WALLET_BALANCE`\n\n    - `DAILY_USAGE`",
+            "--threshold": "    指示阈值。",
+            "--comparison": "    指示比较运算符。\n\n    可选值：`>`（或 `gt`）、`<`（或 `lt`）、`>=`（或 `gte`）、`<=`（或 `lte`）、`=`（或 `eq`）。",
+            "--rule-name": "    指示告警规则的显示名称。",
+            "--level": "    指示告警严重级别。该值默认为 `WARNING`。\n\n    可选值：`WARNING`、`CRITICAL`。",
+            "--window-size": "    指示监控窗口。例如 `5m`、`15m`、`1h` 等。",
+            "--cluster-id": "    指示目标集群 ID。\n\n    您可以在同一命令中将此选项与不同的集群 ID 一起使用。如果使用 `zilliz context set` 配置了集群，而此选项未配置，则会自动应用该集群。",
+            "--action": "    指示通知操作，格式为 `type:config`。例如 `email:user<em>@</em>example.com`。\n\n    您可以在同一命令中将此选项与不同的集群 ID 一起使用。",
+            "--send-resolved": "    指示告警解除时是否发送通知。",
+            "--repeat-interval": "    指示发送通知的间隔，单位为秒。",
+            "--enabled": "    指示是否启用该规则。此选项默认为 true。",
+            "--output": "    指示输出格式。可选值：`json`、`table`、`text`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は既存のアラートルールを更新します。",
+          "options": {
+            "--id": "    有効化するアラートルールの ID を示します。例: `alert-xxxxx`。既存のアラートルールの一覧を完全に取得するには、`zilliz alert list` を実行します。",
+            "--project-id": "    `proj-xxxx` のような Project ID を示します。\n\n    `zilliz context set` を使用して project が設定されている場合、このオプションを指定しなくても自動的に適用されます。",
+            "--metric-name": "    監視するメトリクスを示します。指定可能な値:\n\n    - `CU_COMPUTATION`\n\n    - `CU_CAPACITY`\n\n    - `REQ_SEARCH_COUNT`\n\n    - `REQ_QUERY_COUNT`\n\n    - `REQ_SEARCH_LATENCY_P99`\n\n    - `REQ_QUERY_LATENCY_P99`\n\n    - `REQ_SEARCH_FAILURE_RATE`\n\n    - `REQ_QUERY_FAILURE_RATE`\n\n    - `TOTAL_ENTITIES`\n\n    - `CREDIT_CARD_EXPIRATION`\n\n    - `FREE_CREDITS_BALANCE`\n\n    - `WALLET_BALANCE`\n\n    - `DAILY_USAGE`",
+            "--threshold": "    しきい値を示します。",
+            "--comparison": "    比較演算子を示します。 \n\n    選択肢: `>` (または `gt`)、`<` (または `lt`)、`>=` (または `gte`)、`<=` (または `lte`)、`=` (または `eq`)。",
+            "--rule-name": "    アラートルールの表示名を示します。",
+            "--level": "    アラートの重要度を示します。デフォルト値は `WARNING` です。\n\n    指定可能な値: `WARNING`、`CRITICAL`。",
+            "--window-size": "    監視ウィンドウを示します。例: `5m`、`15m`、`1h` など。",
+            "--cluster-id": "    Indicates the target クラスター ID. \n\n    You can use this option with different クラスター IDs in the same command. If a クラスター is configured using `zilliz context set`, it automatically applies if this option is left unconfigured.",
+            "--action": "    Indicates the notification action as in `type:config`. For example, `email:user<em>@</em>example.com`.\n\n    You can use this option with different クラスター IDs in the same command.",
+            "--send-resolved": "    アラートが解消されたときに通知を送信するかどうかを示します。",
+            "--repeat-interval": "    通知を送信する間隔を秒単位で示します。",
+            "--enabled": "    ルールを有効にするかどうかを示します。このオプションのデフォルトは true です。",
+            "--output": "    出力形式を示します。選択肢: `json`、`table`、`text`。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the alert rule to enable, such as `alert-xxxxx`. To get an exhaustive list of existing alert rules, run `zilliz alert list`."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a Project ID, such as `proj-xxxx`.\n\n    If a project is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--metric-name",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the metric to monitor. Possible values:\n\n    - `CU_COMPUTATION`\n\n    - `CU_CAPACITY`\n\n    - `REQ_SEARCH_COUNT`\n\n    - `REQ_QUERY_COUNT`\n\n    - `REQ_SEARCH_LATENCY_P99`\n\n    - `REQ_QUERY_LATENCY_P99`\n\n    - `REQ_SEARCH_FAILURE_RATE`\n\n    - `REQ_QUERY_FAILURE_RATE`\n\n    - `TOTAL_ENTITIES`\n\n    - `CREDIT_CARD_EXPIRATION`\n\n    - `FREE_CREDITS_BALANCE`\n\n    - `WALLET_BALANCE`\n\n    - `DAILY_USAGE`"
+        },
+        {
+          "kind": "option",
+          "flag": "--threshold",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the threshold value."
+        },
+        {
+          "kind": "option",
+          "flag": "--comparison",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the comparison operator. \n\n    Choices: `>` (or `gt`), `<` (or `lt`), `>=` (or `gte`), `<=` (or `lte`), `=` (or `eq`)."
+        },
+        {
+          "kind": "option",
+          "flag": "--rule-name",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a display name for the alert rule."
+        },
+        {
+          "kind": "option",
+          "flag": "--level",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates alert severity. The value defaults to `WARNING`.\n\n    Possible values: `WARNING`, `CRITICAL`."
+        },
+        {
+          "kind": "option",
+          "flag": "--window-size",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the monitoring window. For example, `5m`, `15m`, `1h`, etc."
+        },
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the target cluster ID. \n\n    You can use this option with different cluster IDs in the same command. If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--action",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the notification action as in `type:config`. For example, `email:user<em>@</em>example.com`.\n\n    You can use this option with different cluster IDs in the same command."
+        },
+        {
+          "kind": "option",
+          "flag": "--send-resolved",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to send notifications when the alert resolves."
+        },
+        {
+          "kind": "option",
+          "flag": "--repeat-interval",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the interval at which the notification will be sent, in seconds."
+        },
+        {
+          "kind": "option",
+          "flag": "--enabled",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to enable the rule. This option defaults to true."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Choices: `json`, `table`, `text`."
+        }
+      ]
+    }
+  ]
+}

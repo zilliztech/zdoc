@@ -14,9 +14,17 @@
 // steps are deliberately omitted: the ledger accounting gate (it needs the
 // run's staging diff.json, which a hand edit does not have) and the
 // standalone release-track projection step (the matrix union still selects
-// its test for fragment and lifecycle paths). See
-// runbook/rest-reference-pipeline.md ("Adjudicating and landing a refresh PR
-// by hand").
+// its test for fragment and lifecycle paths).
+//
+// Beyond the workflow twins, the ceremony adds what only the hand lane
+// needs: a base-freshness preflight (the selector union computes changed
+// paths against the LOCAL base ref; a stale origin/master once dragged
+// master-side tests into the union and produced failures unrelated to the
+// branch), the integrated-spec generation smoke for fragment edits
+// (generation is the only titles.json completeness check, and master PRs
+// skip site builds by design), and an informational fragment-audit report
+// (the fragment-lint test in the union owns the gating; see
+// runbook/rest-reference-pipeline.md).
 //
 // Changed paths default to the branch+working-tree delta against --base
 // (default origin/master): committed and uncommitted edits in one view, so
@@ -33,17 +41,19 @@ const INVENTORY_GENERATOR = 'packages/docs-tooling/src/reference/rest/conformanc
 const LIFECYCLE_VERIFY = 'scripts/verify-rest-lifecycle-evidence.mjs'
 const FORMAT_CLI = 'packages/docs-tooling/src/reference/rest/index.js'
 const SELECTOR = 'scripts/docs-workflow/select-tests-for-changes.js'
+const SMOKE = 'scripts/rest-upstream/smoke-integrated-spec.mjs'
+const AUDIT_REPORT = 'scripts/rest-upstream/fragment-audit-report.mjs'
 const CONTRACT_GATES = [['pnpm', ['test:rest-publication-contract']], ['pnpm', ['test:workflow-policy']]]
 const DEFAULT_BASE = 'origin/master'
 
 const USAGE = [
-  'Usage: verify-rest-meta.js [--base REF] [--skip-pnpm] [--json] [PATH ...]',
+  'Usage: verify-rest-meta.js [--base REF] [--skip-pnpm] [--skip-smoke] [--allow-stale-base] [--json] [PATH ...]',
   '  PATH defaults to the branch+working-tree delta against --base',
   '  (default origin/master), untracked files included.',
 ].join('\n')
 
 function parseArgs(argv) {
-  const args = {base: DEFAULT_BASE, skipPnpm: false, json: false, paths: []}
+  const args = {base: DEFAULT_BASE, skipPnpm: false, skipSmoke: false, allowStaleBase: false, json: false, paths: []}
   for (let index = 0; index < argv.length; index += 1) {
     const flag = argv[index]
     if (flag === '--base') {
@@ -55,6 +65,14 @@ function parseArgs(argv) {
     }
     if (flag === '--skip-pnpm') {
       args.skipPnpm = true
+      continue
+    }
+    if (flag === '--skip-smoke') {
+      args.skipSmoke = true
+      continue
+    }
+    if (flag === '--allow-stale-base') {
+      args.allowStaleBase = true
       continue
     }
     if (flag === '--json') {
@@ -86,6 +104,57 @@ const touchesDir = (changedPath, dir) => changedPath === dir || changedPath.star
 
 const commandLabel = (file, args) => [file, ...args].join(' ')
 
+// The selector union is computed against the LOCAL base ref. Two drift
+// flavors poison the default changed-path delta, both seen live on 12-02:
+// a stale ref (master-side tests dragged into the union, failures unrelated
+// to the branch) and a branch behind an already-fetched base (same
+// pollution, opposite direction — master landed commits after the branch
+// was cut). Fail loudly and name the fix; --allow-stale-base is the
+// reviewed escape hatch. The branch-behind check applies only when paths
+// are auto-computed; explicit paths are the caller's own scope.
+function preflightBase({args, spawnFn, gitFn, cwd, record, explicitPaths}) {
+  const remoteBranch = args.base.startsWith('origin/') ? args.base.slice('origin/'.length) : null
+  if (!remoteBranch) {
+    record('preflight', null, 'skipped', 'base is not remote-tracking; freshness not checked')
+    return true
+  }
+  const label = `git ls-remote origin ${remoteBranch}`
+  const local = gitFn(['rev-parse', args.base]).trim()
+  const ls = spawnFn('git', ['ls-remote', 'origin', remoteBranch], {cwd, encoding: 'utf8'})
+  const remoteLine = (ls.stdout || '').split('\n').find(line => line.includes(`refs/heads/${remoteBranch}`))
+  const remote = remoteLine ? remoteLine.split('\t')[0].trim() : null
+  const warnings = []
+  if (!args.skipSmoke) {
+    const busy = spawnFn('/bin/sh', ['-c', 'ps -eo command 2>/dev/null | grep "[r]un-vitest-groups" || true'], {cwd, encoding: 'utf8'})
+    if (busy.status === 0 && (busy.stdout || '').trim()) {
+      warnings.push('a shared-docs grouped-gate run appears active — overlapping runs flake (REMOTE_STATE_UNKNOWN signature); run the ceremony serially')
+    }
+  }
+  const warningNote = warnings.length > 0 ? ` — ${warnings.join('; ')}` : ''
+  const tolerate = detail => {
+    if (args.allowStaleBase) {
+      record('preflight', label, 'pass', `stale base tolerated by --allow-stale-base: ${detail}`)
+      return true
+    }
+    record('preflight', label, 'fail', detail)
+    return false
+  }
+  if (!remote) {
+    return tolerate(`could not read ${remoteBranch} from origin (offline?) — retry online or pass --allow-stale-base`)
+  }
+  if (remote !== local) {
+    return tolerate(`local ${args.base} (${local.slice(0, 12)}) diverges from origin (${remote.slice(0, 12)}) — git fetch origin, then merge origin/${remoteBranch} into this branch${warningNote}`)
+  }
+  if (!explicitPaths) {
+    const behind = gitFn(['rev-list', '--count', `HEAD..${args.base}`]).trim()
+    if (behind !== '0') {
+      return tolerate(`branch is ${behind} commit(s) behind ${args.base} — the auto-computed changed-path delta would include master-side changes; merge origin/${remoteBranch} into this branch${warningNote}`)
+    }
+  }
+  record('preflight', label, 'pass', `base fresh${warningNote}`)
+  return true
+}
+
 async function runVerifyMeta({
   argv = process.argv.slice(2),
   cwd = process.cwd(),
@@ -99,9 +168,12 @@ async function runVerifyMeta({
   const args = parseArgs(argv)
   const steps = []
   const record = (name, command, status, detail) => steps.push({name, command, status, ...(detail === undefined ? {} : {detail})})
+  let paths = []
   const finish = ok => ({ok, base: args.base, changedPaths: paths, steps})
 
-  const paths = changedPaths({base: args.base, explicit: args.paths, gitFn})
+  if (!preflightBase({args, spawnFn, gitFn, cwd, record, explicitPaths: args.paths.length > 0})) return finish(false)
+
+  paths = changedPaths({base: args.base, explicit: args.paths, gitFn})
   if (paths.length === 0) {
     return {ok: true, base: args.base, changedPaths: paths, steps, note: 'no changed paths against the base; nothing to verify'}
   }
@@ -127,6 +199,35 @@ async function runVerifyMeta({
     const result = spawnFn(process.execPath, [FORMAT_CLI, 'rest-upstream-format'], {cwd, stdio: ['ignore', 'inherit', 'inherit']})
     record('canonical-bytes', format, result.status === 0 ? 'pass' : 'fail')
     if (result.status !== 0) return finish(false)
+  }
+
+  if (fragmentChanged) {
+    // Titles gate: generation is the only check that fails on a missing
+    // titles.json mapping, and nothing else in the ceremony runs it.
+    if (args.skipSmoke) {
+      record('integrated-spec-smoke', null, 'skipped', '--skip-smoke')
+    } else {
+      const smoke = commandLabel(process.execPath, [SMOKE])
+      const result = spawnFn(process.execPath, [SMOKE], {cwd, stdio: ['ignore', 'inherit', 'inherit']})
+      record('integrated-spec-smoke', smoke, result.status === 0 ? 'pass' : 'fail')
+      if (result.status !== 0) return finish(false)
+    }
+    // Informational: the report adds semantic cross-checks the lint cannot
+    // judge (a partial example may be deliberate). Never gates.
+    const audit = commandLabel(process.execPath, [AUDIT_REPORT, '--json'])
+    const result = spawnFn(process.execPath, [AUDIT_REPORT, '--json'], {cwd, stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8'})
+    let detail = 'report printed'
+    try {
+      const findings = JSON.parse(result.stdout)
+      const total = Object.values(findings).reduce((sum, rows) => sum + rows.length, 0)
+      detail = `${total} finding(s) across ${Object.keys(findings).length} classes — run scripts/rest-upstream/fragment-audit-report.mjs for the full markdown`
+    } catch {
+      // keep fallback detail
+    }
+    record('fragment-audit-report', audit, 'pass', detail)
+  } else {
+    record('integrated-spec-smoke', null, 'skipped', 'no fragment changed')
+    record('fragment-audit-report', null, 'skipped', 'no fragment changed')
   }
 
   if (lifecycleChanged) {
@@ -221,4 +322,4 @@ if (require.main === module) {
   main()
 }
 
-module.exports = {DEFAULT_BASE, USAGE, changedPaths, parseArgs, renderSummary, runVerifyMeta, touchesDir}
+module.exports = {DEFAULT_BASE, USAGE, changedPaths, parseArgs, preflightBase, renderSummary, runVerifyMeta, touchesDir}

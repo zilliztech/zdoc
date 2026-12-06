@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cli-fragment-inventory.schema.json",
+  "title": "CLI Fragment Inventory",
+  "description": "The page contract for the generated CLI reference set: which pages exist, which fragment owns them, and where each locale writes them. Regenerated from the fragments by the CLI tooling; never hand-edited.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "pageCount", "locales", "pages"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "pageCount": {"type": "integer", "minimum": 1},
+    "locales": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh-CN", "ja-JP"],
+      "properties": {
+        "en": {"$ref": "#/$defs/localeRoot"},
+        "zh-CN": {"$ref": "#/$defs/localeRoot"},
+        "ja-JP": {"$ref": "#/$defs/localeRoot"}
+      }
+    },
+    "pages": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/page"}}
+  },
+  "$defs": {
+    "localeRoot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["root"],
+      "properties": {
+        "root": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(^|/)\\.\\.\\.?(/|$)).+$"}
+      }
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filePath", "command", "slug", "category", "group", "fragment", "order"],
+      "properties": {
+        "filePath": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9-]*/[A-Za-z][A-Za-z0-9-]*/[A-Za-z][A-Za-z0-9-]*\\.md$"
+        },
+        "command": {"type": "string", "pattern": "^zilliz [a-z0-9][a-z0-9-]*( [a-z0-9][a-z0-9-]*)*$"},
+        "slug": {"type": "string", "pattern": "^/cli/cli/[A-Za-z][A-Za-z0-9-]*$"},
+        "category": {"enum": ["CloudManagement", "AccessControl", "DataOperations", "Configuration"]},
+        "group": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9-]*$"},
+        "fragment": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9-]*\\.json$"},
+        "order": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

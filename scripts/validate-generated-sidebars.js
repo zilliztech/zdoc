@@ -2,15 +2,13 @@
 
 const fs = require('node:fs')
 const path = require('node:path')
+const { loadTypeScript } = require('./lib/load-typescript')
 
-const referenceSidebarTargets = Object.freeze([
-  { sidebar: 'python.sidebar.js', idPrefix: 'api/python/python' },
-  { sidebar: 'java.sidebar.js', idPrefix: 'api/java/java/v2' },
-  { sidebar: 'node.sidebar.js', idPrefix: 'api/nodejs/nodejs' },
-  { sidebar: 'go.sidebar.js', idPrefix: 'api/go/go/v2' },
-  { sidebar: 'cli.sidebar.js', idPrefix: 'cli/cli' },
-  { sidebar: 'restful.sidebar.js', idPrefix: 'api/restful/restful' },
-])
+const {
+  referenceSidebarTargets: deriveReferenceSidebarTargets,
+} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
+
+const referenceSidebarTargets = deriveReferenceSidebarTargets()
 
 function validateSidebar(sidebar, label = 'sidebar') {
   const seenIds = new Map()

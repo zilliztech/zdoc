@@ -5,6 +5,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const slugify = require('slugify')
 const {validateSharedSnapshotRecord} = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
+const {validateLocalizedSnapshotRecord} = require('../../packages/docs-tooling/src/lark/localizedPageRouting')
 
 function figmaIdentity(rawUrl) {
   const url = new URL(decodeURIComponent(rawUrl))
@@ -26,6 +27,7 @@ function allSourceFiles(sourceDir) {
 function sourceFilesForSnapshot(sourceDir, snapshot) {
   for (const record of snapshot.records || []) {
     if (record.source_kind === 'shared-page') validateSharedSnapshotRecord(record)
+    else if (record.source_kind === 'localized-page') validateLocalizedSnapshotRecord(record)
     else if (record.source_kind !== undefined) throw new Error(`Unknown media source kind: ${record.source_kind}`)
   }
   const available = new Set(allSourceFiles(sourceDir))
@@ -57,6 +59,7 @@ function selectSourceFiles({ sourceDir, planPath = null, snapshotPath = null, do
   const sourceByToken = new Map()
   for (const record of snapshot.records || []) {
     if (record.source_kind === 'shared-page') { validateSharedSnapshotRecord(record); continue }
+    if (record.source_kind === 'localized-page') { validateLocalizedSnapshotRecord(record); continue }
     if (record.source_kind !== undefined) throw new Error(`Unknown media source kind: ${record.source_kind}`)
     for (const token of [record.doc_token, record.node_token, record.origin_node_token, record.obj_token].filter(Boolean)) {
       sourceByToken.set(token, record.source_file)
@@ -279,16 +282,12 @@ function writeMediaPrefetchReport(output, { mode, cacheState, metrics, generated
   return report
 }
 
-async function trimBoard(buffer) {
-  const sharp = require('sharp')
-  return sharp(buffer)
-    .trim({ background: { r: 255, g: 255, b: 255 }, threshold: 10 })
-    .png()
-    .extend({ top: 20, bottom: 20, left: 20, right: 20, background: { r: 255, g: 255, b: 255 } })
-    .toBuffer()
+async function trimBoard(buffer, options = {}) {
+  const { trimBoardPreview } = require('../../packages/docs-tooling/src/lark/boardPreview')
+  return trimBoardPreview(buffer, options)
 }
 
-async function resolveReference(reference, downloader, trim, upload) {
+async function resolveReference(reference, downloader, trim, upload, { onBlankDetected = null } = {}) {
     if (reference.type === 'feishu-image') {
       const buffer = await downloader.__downloadImage(reference.token)
       if (upload) await downloader.__uploadToS3(buffer, reference.objectKey)
@@ -296,7 +295,13 @@ async function resolveReference(reference, downloader, trim, upload) {
     }
     if (reference.type === 'feishu-board') {
       const objectKey = `${reference.token}.png`
-      const buffer = await trim(await downloader.__downloadBoardPreview(reference.token))
+      const buffer = await trim(await downloader.__downloadBoardPreview(reference.token), {
+        boardToken: reference.token,
+        onBlankDetected,
+        getBoardNodeCount: typeof downloader.__getBoardNodeCount === 'function'
+          ? token => downloader.__getBoardNodeCount(token)
+          : null,
+      })
       if (upload) await downloader.__uploadToS3(buffer, objectKey)
       return { ...reference, objectKey }
     }
@@ -364,7 +369,9 @@ async function prefetchGuidesMedia({
       const index = cursor
       cursor += 1
       try {
-        resolved[index] = await resolveReference(referencesToResolve[index], downloader, trim, upload)
+        resolved[index] = await resolveReference(referencesToResolve[index], downloader, trim, upload, {
+          onBlankDetected: () => { stopped = true },
+        })
       } catch (error) {
         // Stop pulling new work so a failing upstream does not keep consuming
         // the whole queue after the run is already doomed to fail.

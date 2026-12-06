@@ -15,6 +15,10 @@ const {
   validateSdkCliCompletenessReceipt,
   validateSdkCliDeletionEvidence,
 } = require('./sdkCliCompletenessReceipt')
+const {loadTypeScript} = require('../lib/load-typescript')
+
+const {sdkCliGroupIds} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
+const {referenceManualForPath} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/referenceOwnership.ts')
 
 const SHA = /^[0-9a-f]{40}$/u
 const DIGEST = /^sha256:[0-9a-f]{64}$/u
@@ -170,14 +174,8 @@ function durablePolicyAuthorization(candidate, policy, exceptions, target, group
 
 function manualForCandidate(group, sourcePath) {
   if (group !== 'reference-landings') return group
-  const ownership = [
-    ['content/en/reference/api/python/', 'python'],
-    ['content/en/reference/api/java/', 'java'],
-    ['content/en/reference/api/nodejs/', 'node'],
-    ['content/en/reference/api/go/', 'go'],
-    ['content/en/reference/cli/', 'cli'],
-  ]
-  return ownership.find(([prefix]) => sourcePath.startsWith(prefix))?.[1] || null
+  const owner = referenceManualForPath(sourcePath)
+  return owner && owner !== 'guides' ? owner : null
 }
 
 function legacyApproval(candidate, retirements, group) {
@@ -292,6 +290,7 @@ function evaluateReconciliationPolicy(options) {
   const percentage = options.activeSourceCount === 0 ? (operationCount === 0 ? 0 : 100) : operationCount * 100 / options.activeSourceCount
   const thresholdExceeded = operationCount > rule.maxOperations || percentage > rule.maxPercent || (operationCount > 0 && operationCount >= options.activeSourceCount)
   const decisions = []
+  const sdkCliGroups = sdkCliGroupIds()
   const operations = options.candidates.map(candidate => {
     const legacy = legacyApproval(candidate, retirements, group)
     let authorization
@@ -326,7 +325,7 @@ function evaluateReconciliationPolicy(options) {
           ? completenessReceipts.find(item => item?.receiptSha256 === digest)
           : completenessReceipts[digest]
         try {
-          const sdkCli = target === 'zh-CN-reference' && ['python', 'java', 'node', 'go', 'cli', 'cpp'].includes(group)
+          const sdkCli = target === 'zh-CN-reference' && sdkCliGroups.includes(group)
           const validated = sdkCli ? validateSdkCliCompletenessReceipt(receipt) : validateRestCompletenessReceipt(receipt)
           if (sdkCli) {
             validateSdkCliDeletionEvidence({

@@ -194,6 +194,23 @@ test('every sourcing and shape guarantee fails closed', () => {
     assert.throws(() => applyChangeSet({documents, changeSet: unknownFragment, diff, ruleset: RULESET}), /REST_UPSTREAM_APPLY_FRAGMENT_UNKNOWN/)
 })
 
+test('an empty change set parses and applies as a legal no-op round (2026-11-30)', () => {
+    const diff = baseDiff()
+    const documents = new Map([['11-import-operations-v2.json', importFragment()]])
+    const before = JSON.stringify(importFragment())
+    const parsed = parseChangeSet(JSON.stringify(changeSet([], diff)))
+    assert.deepEqual(parsed.entries, [])
+    const result = applyChangeSet({documents, titles: {'查看导入': 'import-data'}, changeSet: parsed, diff, ruleset: RULESET})
+    assert.deepEqual(result.appliedLog, [])
+    assert.equal(result.changedFiles.size, 0)
+    assert.deepEqual(result.ledgerDrafts, [])
+    assert.deepEqual(result.titles, {'查看导入': 'import-data'})
+    // nothing applied: every diff entry rides unaddressed as a report
+    assert.deepEqual(reconcile(result.appliedLog, parsed, diff), diff.entries.map(entry => entry.id))
+    // fragments stay byte-identical through the apply
+    assert.equal(JSON.stringify(result.documents.get('11-import-operations-v2.json')), before)
+})
+
 test('title conflicts fail closed in both directions', () => {
     assert.throws(() => applyTitleEntries({'查看导入': 'other-slug'}, [
         {diffEntryId: 'x', value: {action: 'add', zhTitle: '查看导入', slug: 'import-data'}},

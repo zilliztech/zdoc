@@ -1,0 +1,6 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  shared_page: scalar-index-overview
+sync_policy: independent

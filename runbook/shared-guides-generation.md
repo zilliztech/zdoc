@@ -223,6 +223,40 @@ sets and bytes, zero shared generation/image-store calls and no empty authority
 directory. Separate site/browser and retained-artifact inventory/build gates remain
 required; the default suite and requirement tags cannot replace them.
 
+## Screen the scope of an upstream Guides change
+
+Start with the merged Milvus PR numbers and the exact Zdoc master, published dev
+and Milvus track commits used for the comparison. With Git objects for those
+commits available locally and a read-only GitHub token, run:
+
+```sh
+node scripts/docs-workflow/shared-guides-update/batch-scope.cjs \
+  --zdoc-repo "$ZDOC_REPOSITORY" --source-repo "$MILVUS_DOCS_REPOSITORY" \
+  --master "$MASTER_SHA" --dev "$DEV_SHA" --source "$SOURCE_SHA" \
+  --pulls 3842,3861 > batch-scope.json
+```
+
+The report lists each page's own old `next`, the upstream merge identities and
+the disposition for the requested batch. `full` means a source change or
+dependency needs further verification. A link from a published page can put
+that page on the verification list without requiring a lock update.
+`excluded` requires affirmative evidence. `unknown` records the missing
+evidence. The separate `sourceCounts` summarize root and fragment dependencies.
+The report has `writeEligible: false`. Use the production qualification below
+to obtain an acceptance ID and the exact set of locks eligible for a Draft.
+
+For a page whose membership is still uncertain, add `--verify-page PAGE_ID`
+to the same command. This checks one page's current, old next and target
+outputs and its bounded historical range. Inspect `membership.decision` for
+the page's contribution to the batch and any published routes that still need
+checking against candidate outputs.
+
+To retain versioned dependency evidence while performing a measured collection,
+add `--dependency-index` to `batch-collect.mjs --source-repo DIR --out FRESH_DIR`.
+The opt-in summary lists each completed page's journal, material digest and
+namespace digest. Save the summary with its producing run. A missing journal
+leaves that page's dependency coverage unknown.
+
 ## Qualify a production batch on demand
 
 Use [fetch lark docs](../.github/workflows/fetch-docs.yml) on protected `master`.
@@ -242,9 +276,28 @@ against the preparation step and the terminal publication results.
 
 A newer unfinished or incompatible Fetch can hold the batch. Check the
 reported reason and the producer's retained selection, source, and publication
-artifacts before continuing. The daily schedule uses the same batch
-qualification and can open a Draft when the complete batch is eligible. The
-manual `scope=pilot` path uses scheduled Fetch evidence for its one page.
+artifacts before continuing. The daily schedule runs the same 5-shard batch
+qualification after verifying earlier writer attempts and can open a Draft in
+the same run when the complete batch is eligible. The manual `scope=pilot` path
+uses scheduled Fetch evidence for its one page.
+
+The selector keeps pages linked by the same upstream change or a proven
+dependency in one group. It first looks for a complete group with at least
+two advancing locks, then a multi-page group with one advancing lock. A group
+with a known historical rendering failure can wait while a
+separate group advances, provided the evidence accounts for their shared
+inputs and references. An unresolved dependency between the groups pauses
+selection. Each Draft contains the pages from one accepted group.
+
+To create the Draft, open the completed read-only run of **Shared Guides
+upstream update**. Check that **Confirm read-only batch acceptance** succeeded.
+Review the selected pages in the handoff manifest and the lock changes in its
+plan. Keep the run ID shown in the URL. Dispatch the same workflow on
+`master` with `scope=batch`, `create_draft=true`, and that ID in
+`accepted_run_id`. The writer authenticates the archived handoff from the
+first attempt and rechecks the live inputs before using that candidate.
+A changed input requires a new read-only run. To check repeat delivery, use
+the same accepted run ID and check the writer's result and the open PR list.
 
 ## Manual target Check validation and finalization
 

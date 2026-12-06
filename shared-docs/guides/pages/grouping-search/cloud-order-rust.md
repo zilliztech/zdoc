@@ -5,7 +5,7 @@ let config = ConnectConfig::new().uri("{{var.example_endpoint}}").token("{{var.e
 let client = ClientV2::new(&config).await?;
 
 // Prerequisite: client is connected to the project endpoint;
-// cluster_id identifies the on-demand cluster containing product_catalog.
+// cluster_id identifies the Lake-Search cluster containing product_catalog.
 let cluster_id = "YOUR_CLUSTER_ID";
 let session = client.session(cluster_id)?;
 

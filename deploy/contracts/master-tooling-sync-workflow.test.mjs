@@ -74,7 +74,8 @@ test('master tooling sync validates exact ownership, both sites, and dev identit
   assert.equal(push.env.CANDIDATE_SHA, '${{ steps.candidate.outputs.candidate_sha }}');
   assert.match(push.run, /test "\$\(git rev-parse HEAD\)" = "\$CANDIDATE_SHA"[\s\S]*git push origin "HEAD:refs\/heads\/\$SYNC_BRANCH"/);
   assert.equal(dispatch.env.CANDIDATE_SHA, '${{ steps.candidate.outputs.candidate_sha }}');
-  assert.match(dispatch.run, /gh workflow run "\$VALIDATION_WORKFLOW"[\s\S]*-f site=all[\s\S]*-f source_ref="\$CANDIDATE_SHA"/);
+  assert.equal(dispatch.env.DEV_SHA, '${{ steps.refs.outputs.dev_sha }}');
+  assert.match(dispatch.run, /gh workflow run "\$VALIDATION_WORKFLOW"[\s\S]*-f site=all[\s\S]*-f source_ref="\$CANDIDATE_SHA"[\s\S]*-f base_sha="\$DEV_SHA"/);
   assert.match(source, /gh run watch "\$validation_run_id" --exit-status/);
   assert.equal((source.match(/test "\$\(git rev-parse origin\/dev\)" = "\$DEV_SHA"/g) || []).length, 2);
   assert.equal(merge.env.CANDIDATE_SHA, '${{ steps.candidate.outputs.candidate_sha }}');
@@ -104,6 +105,7 @@ test('the ownership contract covers every generated publication root and keeps r
     'content/en/reference/api/java/java/java.md',
     'content/en/reference/api/nodejs/nodejs/nodejs.md',
     'content/en/reference/api/python/python/python.md',
+    'content/en/reference/api/rust/rust/rust.md',
     'content/en/reference/api/restful/restful/restful.md',
     'content/en/reference/api/restful/restful/v1/error-codes.md',
     'content/en/reference/api/restful/restful/v2/error-codes-v2.md',
@@ -112,16 +114,24 @@ test('the ownership contract covers every generated publication root and keeps r
   ]);
   assert.deepEqual(contract.candidateDerivedPaths, [
     'content/en/reference/api/restful/restful',
+    'content/en/reference/cli/cli',
     'content/zh-CN/reference/api/restful/restful',
+    'content/zh-CN/reference/cli/cli',
     'deploy/contracts/localization-inputs.inventory.json',
+    'generated/en/manifests/cli-derivation.json',
     'generated/en/manifests/reference.json',
     'generated/en/manifests/rest-derivation.json',
+    'generated/en/sidebars/cli.sidebar.js',
     'generated/en/sidebars/restful.sidebar.js',
+    'generated/ja-JP/manifests/cli-derivation.json',
     'generated/ja-JP/manifests/rest-derivation.json',
+    'generated/zh-CN/manifests/cli-derivation.json',
     'generated/zh-CN/manifests/reference-translations.json',
     'generated/zh-CN/manifests/rest-derivation.json',
+    'generated/zh-CN/sidebars/cli.sidebar.js',
     'generated/zh-CN/sidebars/restful.sidebar.js',
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful',
+    'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli',
   ]);
   // Preserved REST landing pages sit inside a candidate-derived directory and
   // must stay master-authoritative so regeneration can never rewrite them.

@@ -12,7 +12,8 @@ This file is the operator runbook: setup, branch ownership, the publication runb
 - [Release Channel gating](runbook/release-channel-gating.md) — CURRENT / NEXT / RETIRE-IN-NEXT and `<NextChannel>`
 - [Shared-docs variants](runbook/shared-docs-variants.md) — adopting unmerged upstream PR content, the adoption workflow, pin drift watchdog and reconciliation
 - [Analytics](runbook/analytics.md) — GA4 reports and console reconciliation
-- [Content production recipes](runbook/content-production.md) — adding a new reference manual
+- [Content production recipes](runbook/content-production.md) — adding a new reference manual (`shared-docs` and Lark Drive onboarding, sync-before-fetch rollout, troubleshooting)
+- [Screenshot and illustration spec](runbook/screenshot-spec.md) — capture configuration, partial-shot canvas rules, QA guards, refresh triggers
 
 ## Prerequisites
 
@@ -205,6 +206,7 @@ Task recipes and deep-dives live under [`runbook/`](runbook/):
 - Adding a new reference manual: [runbook/content-production.md](runbook/content-production.md).
 - Editing REST spec fragments, the REST upstream drift watchdog and refresh, and the REST upstream and availability operations cadence: [runbook/rest-reference-pipeline.md](runbook/rest-reference-pipeline.md).
 - Syncing the milvus.io RESTful reference mirror: [runbook/web-content-restful-mirror.md](runbook/web-content-restful-mirror.md).
+- Capturing or refreshing docs screenshots and illustrations: [runbook/screenshot-spec.md](runbook/screenshot-spec.md).
 
 ## Production publication runbook
 
@@ -233,7 +235,8 @@ Use the stable package scripts so local development and CI exercise the same sui
 - `pnpm test:replay:translation` covers Translation FIFO publication and monitor artifact authentication; it is slower and runs on the scheduled replay workflow.
 - `pnpm test:replay:requested` covers the requested Guides fetch surfaces (planner closure, state-merge receipts, checkpoint scope) against a committed real-data slice extracted from retained production artifacts.
 - `pnpm test:replay:shared-pages` includes the focused independent regeneration tests and exercises selected shared Guides generation, authenticated source artifacts, offline tables, fresh assembly, immutable image uploads and a real checkpoint transaction against a local bare remote. It also compares ordinary Feishu output with valid and malformed inactive configuration.
-- `pnpm test:replay` is the PR-level contract + Fetch + recovery + requested Guides + shared-pages gate.
+- `pnpm test:replay:localized-pages` exercises localized Chinese Guides Fetch source generation, `record_id`-decoupled `(page, page_url)` ownership, per-page fallback, NEXT channel Promote unwrapping, strict `content/zh-CN/guides/` write-boundary isolation, and real `zh-CN` checkpoint publication against an isolated local bare remote.
+- `pnpm test:replay` is the PR-level contract + Fetch + recovery + requested Guides + shared-pages + localized-pages gate.
 - `pnpm test:replay:all` runs every hermetic replay suite before a cross-pipeline merge.
 
 The replay harnesses use the platform system temporary directory for their isolated lanes, replicas, and evidence roots. The translation replay harness accepts an explicit override via `ZDOC_REPLAY_SAFE_ROOT` when the default is not appropriate.
@@ -442,8 +445,10 @@ Before merging, review the lock diff, `shared-guides-batch-decision-<run>-1`,
 Fetch schedule picks up a merged change.
 
 Dispatch the workflow on protected `master` with `scope=batch` and
-`create_draft=false` to inspect qualification on demand. An explicit
-`create_draft=true` opts in to the same batch writer. See
+`create_draft=false` to inspect qualification on demand across the 5 read-only
+preparation shards. After reviewing the accepted handoff, dispatch with
+`scope=batch`, `create_draft=true`, and that run's `accepted_run_id` to open
+the Draft PR through the same batch writer. See
 [Qualify a production batch on demand](runbook/shared-guides-generation.md#qualify-a-production-batch-on-demand).
 
 An overlapping open PR, a remaining writer branch, or unresolved earlier

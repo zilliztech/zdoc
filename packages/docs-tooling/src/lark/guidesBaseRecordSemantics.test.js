@@ -10,6 +10,7 @@ const {
   guidesRecordPublishTargets,
   guidesRecordChannel,
   guidesRecordRefTarget,
+  guidesRecordChapter,
 } = require('./guidesBaseRecordSemantics')
 
 test('uses explicit Guides placement types', () => {
@@ -74,4 +75,15 @@ test('normalizes RETIRE-IN-NEXT and keeps near-misses on CURRENT', () => {
   // to NEXT: approximate spellings fall back to CURRENT.
   assert.equal(guidesRecordChannel({ fields: { 'Release Channel': 'to-retire' } }), 'current')
   assert.equal(guidesRecordChannel({ fields: { 'Release Channel': 'retired' } }), 'current')
+})
+
+test('normalizes Bitable Chapter values and returns null when empty', () => {
+  assert.equal(guidesRecordChapter({ fields: { Chapter: 'Development' } }), 'Development')
+  assert.equal(guidesRecordChapter({ fields: { Chapter: { text: ' Management ' } } }), 'Management')
+  assert.equal(guidesRecordChapter({ fields: { Chapter: [{ name: '开发指南' }] } }), '开发指南')
+  assert.equal(guidesRecordChapter({ base_chapter: 'Management' }), 'Management')
+  assert.equal(guidesRecordChapter({ chapter: 'Development' }), 'Development')
+  assert.equal(guidesRecordChapter({ fields: { Chapter: '   ' } }), null)
+  assert.equal(guidesRecordChapter({ fields: {} }), null)
+  assert.equal(guidesRecordChapter(null), null)
 })

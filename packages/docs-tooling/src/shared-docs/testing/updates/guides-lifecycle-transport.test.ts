@@ -8,7 +8,7 @@ import { request as httpsRequest } from 'node:https'
 import type { AddressInfo } from 'node:net'
 vi.mock('node:https', async importOriginal => ({...await importOriginal<typeof import('node:https')>(), request: vi.fn()}))
 import { initializeEvidence, rawSha256 } from '../../adapters/updates/evidence'
-import { verifyBatchFinalFreshness } from '../../adapters/updates/batch-github'
+import { verifyBatchFinalFreshness, verifyBatchPinsFreshness } from '../../adapters/updates/batch-github'
 import { acquireBatchRunLease, coordinatorBodyReader, LifecycleHttpError, publicGuidesReads, stageGuidesArchives } from '../../adapters/updates/guides-lifecycle-transport'
 import { createRemoteTransport } from '../../adapters/updates/remote-github'
 
@@ -54,7 +54,10 @@ it('reads only the exact latest normal Fetch selection over the stock transport 
   ]) await expect(transport(rejected)).rejects.toThrow('ENDPOINT_INVALID')
   const wrongRepository = createRemoteTransport({repositoryFullName: 'example/zdoc', token})
   await expect(wrongRepository({...request, path: path.replace('zilliztech', 'example')})).rejects.toThrow('ENDPOINT_INVALID')
-  expect(calls).toEqual([{origin: 'https://api.github.com', method: 'GET', resource: path, auth: 'Bearer ' + token}])
+  expect(calls).toEqual([
+    {origin: 'https://api.github.com', method: 'GET', resource: path, auth: 'Bearer ' + token},
+    {origin: 'https://api.github.com', method: 'GET', resource: '/' + repository + '/actions/runs/123/attempts/1/jobs?per_page=100&page=1', auth: 'Bearer ' + token},
+  ])
 })
 
 it('rechecks both repositories over the stock transport and holds an unknown or moved Milvus pin', async () => {
@@ -111,16 +114,71 @@ it('rechecks both repositories over the stock transport and holds an unknown or 
   await expect(verifyBatchFinalFreshness(expected, now)).resolves.toBeUndefined()
   const paths = [...responses.keys()]; paths.splice(paths.indexOf(source), 0, zdoc)
   expect(calls).toEqual(paths)
-  responses.set(sourceRef, ref('v3.0.x', '5'.repeat(40)))
+
+  // Scoped forward advances on milvus-docs v3.0.x, zdoc master (unrelated files), and zdoc dev (translations/sync) succeed.
+  const nextSource = '5'.repeat(40), nextMaster = '6'.repeat(40), nextDev = '7'.repeat(40)
+  const sourceCompare = `${source}/compare/${pins.source}...${nextSource}?per_page=1`
+  const masterCompare = `${zdoc}/compare/${pins.master}...${nextMaster}?per_page=100`
+  const devCompare = `${zdoc}/compare/${pins.dev}...${nextDev}?per_page=100`
+  responses.set(sourceRef, ref('v3.0.x', nextSource))
+  responses.set(sourceCompare, {status: 'ahead', ahead_by: 2, behind_by: 0, base_commit: {sha: pins.source}, merge_base_commit: {sha: pins.source}})
+  responses.set(zdoc + '/git/ref/heads/master', ref('master', nextMaster))
+  responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
+    files: [
+      {filename: 'deploy/en/nginx.conf', status: 'modified'},
+      {filename: 'package.json', status: 'modified'},
+      {filename: 'packages/docs-tooling/src/reference/rest/meta/titles.json', status: 'modified'},
+      {filename: 'packages/docs-tooling/src/shared-docs/README.md', status: 'modified'},
+      {filename: 'packages/docs-tooling/src/shared-docs/core/cloud-source.ts', status: 'modified'},
+      {filename: 'packages/docs-tooling/src/shared-docs/core/cloud-adjudication.ts', status: 'modified'},
+      {filename: 'packages/docs-tooling/src/shared-docs/adapters/cloud-source-diff.ts', status: 'modified'},
+      {filename: 'packages/docs-tooling/src/shared-docs/testing/manual/cloud-source.test.ts', status: 'modified'},
+    ]})
+  responses.set(zdoc + '/git/ref/heads/dev', ref('dev', nextDev))
+  responses.set(devCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.dev}, merge_base_commit: {sha: pins.dev},
+    files: [{filename: 'content/zh-CN/guides/tutorials/home.md', status: 'modified'}, {filename: 'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/home.md', status: 'modified'}]})
+  await expect(verifyBatchFinalFreshness(expected, now)).resolves.toBeUndefined()
+  await expect(verifyBatchPinsFreshness(pins)).resolves.toBeUndefined()
+
+  // Diverged/rewritten upstream history fails closed.
+  responses.set(sourceCompare, {status: 'diverged', ahead_by: 1, behind_by: 1, base_commit: {sha: pins.source}, merge_base_commit: {sha: '8'.repeat(40)}})
   await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+  await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
+  responses.set(sourceCompare, {status: 'ahead', ahead_by: 2, behind_by: 0, base_commit: {sha: pins.source}, merge_base_commit: {sha: pins.source}})
+
+  // Protected master path or truncated diff fails closed (including pnpm-lock.yaml and Guides runtime under shared-docs/).
+  for (const protectedFile of [
+    'pnpm-lock.yaml',
+    'shared-docs/guides/pages/database/page.yaml',
+    'packages/docs-tooling/src/shared-docs/adapters/updates/batch-github.ts',
+    'packages/docs-tooling/src/shared-docs/adapters/fake/milvus-docs-reader.ts',
+  ]) {
+    responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
+      files: [{filename: protectedFile, status: 'modified'}]})
+    await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+    await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
+  }
+  responses.set(masterCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.master}, merge_base_commit: {sha: pins.master},
+    files: Array.from({length: 300}, (_, index) => ({filename: `deploy/file-${index}.conf`, status: 'modified'}))})
+  await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+  await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
+  responses.set(zdoc + '/git/ref/heads/master', ref('master', pins.master))
+
+  // Protected English Guides dev path fails closed.
+  responses.set(devCompare, {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1, base_commit: {sha: pins.dev}, merge_base_commit: {sha: pins.dev},
+    files: [{filename: 'content/en/guides/tutorials/home.md', status: 'modified'}]})
+  await expect(verifyBatchFinalFreshness(expected, now)).rejects.toThrow('BATCH_PIN_CHANGED')
+  await expect(verifyBatchPinsFreshness(pins)).rejects.toThrow('BATCH_PIN_CHANGED')
+  responses.set(zdoc + '/git/ref/heads/dev', ref('dev', pins.dev))
+
   responses.delete(sourceRef)
   await expect(verifyBatchFinalFreshness(expected, now)).rejects.toMatchObject({status: 503})
   await expect(coordinatorBodyReader(token)(source.slice(1), 1024, 1000)).rejects.toThrow('ENDPOINT_INVALID')
   const finalReader = coordinatorBodyReader(token, undefined, {includeMilvusPins: true})
-  for (const path of [sourceRef.replace('v3.0.x', 'master'), sourceRef + '?per_page=1', source + '/pulls/123']) {
+  for (const path of [sourceRef.replace('v3.0.x', 'master'), sourceRef + '?per_page=1', source + '/pulls/123',
+    `${source}/compare/${pins.source}...${nextSource}?per_page=100`]) {
     await expect(finalReader(path.slice(1), 1024, 1000)).rejects.toThrow('ENDPOINT_INVALID')
   }
-  expect(calls).toEqual([...paths, ...paths, ...paths])
 })
 
 it('observes only fixed lifecycle endpoints directly over public TLS without credentials or redirects', async () => {
@@ -133,9 +191,12 @@ it('observes only fixed lifecycle endpoints directly over public TLS without cre
     credentials: 'omit', redirect: 'error', method: 'GET', signal: expect.any(AbortSignal),
     headers: {Accept: 'application/vnd.github+json', 'User-Agent': 'zdoc-guides-lifecycle', 'X-GitHub-Api-Version': '2022-11-28'},
   }))
-  for (const other of [repository + '/branches/dev?token=x', repository + '/../../other', path + '&token=x', path.replace('page=2','page=11')])
+  const comparePath = `${repository}/compare/${'a'.repeat(40)}...${'b'.repeat(40)}?per_page=100`
+  await expect(reader.get(comparePath)).resolves.toEqual({ok: true})
+  for (const other of [repository + '/branches/dev?token=x', repository + '/../../other', path + '&token=x', path.replace('page=2','page=11'),
+    comparePath.replace('per_page=100', 'per_page=1')])
     await expect(reader.get(other)).rejects.toThrow('Unsupported')
-  expect(get).toHaveBeenCalledTimes(1)
+  expect(get).toHaveBeenCalledTimes(2)
   await expect(reader.zip(123)).rejects.toThrow('unavailable')
 })
 

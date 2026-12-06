@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cli-categories.schema.json",
+  "title": "CLI Sidebar Categories",
+  "description": "Sidebar order and labels for the generated CLI reference. Rendered by cliGen into generated/<locale>/sidebars/cli.sidebar.js; the first item is the hand-authored Overview landing page, which the generator never emits.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "landing", "categories"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "landing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["documentId", "labels"],
+      "properties": {
+        "documentId": {"const": "cli/cli/Overview"},
+        "labels": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["en", "zh-CN"],
+          "properties": {
+            "en": {"type": "string", "minLength": 1},
+            "zh-CN": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/category"}
+    }
+  },
+  "$defs": {
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "dir", "groups"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "dir": {"enum": ["CloudManagement", "AccessControl", "DataOperations", "Configuration"]},
+        "groups": {"type": "array", "items": {"$ref": "#/$defs/group"}}
+      }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "dir"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "dir": {"type": "string", "pattern": "^(CloudManagement|AccessControl|DataOperations|Configuration)-[A-Za-z][A-Za-z0-9-]*$"}
+      }
+    }
+  }
+}

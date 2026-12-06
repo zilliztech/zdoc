@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "1.0",
+  "category": "CloudManagement",
+  "group": "Import",
+  "commands": [
+    {
+      "command": "zilliz import list",
+      "h1": "list",
+      "dir": "CloudManagement/CloudManagement-Import",
+      "baseName": "Import-list",
+      "slug": "/cli/cli/Import-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists import jobs for a cluster.",
+      "synopsis": "zilliz import list\n[--cluster-id <value>]\n[--page-size <value>]\n[--page <size>]\n[--database <value>]\n[--project-id <value>]\n[--region-id <value>]\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz import list --cluster-id in01-xxxxxxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作列出集群的导入任务。",
+          "options": {
+            "--cluster-id": "    表示集群 ID，类似于 `inxx-xxxxx`。\n\n    如果使用 `zilliz context set` 配置了集群，则在未配置此选项时会自动应用该配置。",
+            "--page-size": "    表示每页的项目数。默认值为 **10**。",
+            "--page": "    表示当前页码。默认值为 **1**。",
+            "--database": "    表示指定集群中的 Database 名称。\n\n    如果使用 `zilliz context set` 配置了 Database，则在未配置此选项时会自动应用该配置。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    表示用于过滤输出的 JMESPath 表达式。",
+            "--project-id": "    指定项目 ID。与 `--region-id` 一起使用时，可作为 `--cluster-id` 的替代。",
+            "--region-id": "    指定区域 ID。与 `--project-id` 一起使用时，可作为 `--cluster-id` 的替代。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、クラスターのインポートジョブを一覧表示します。",
+          "options": {
+            "--cluster-id": "    `inxx-xxxxx` に似たクラスター ID を示します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションが未設定であれば自動的に適用されます。",
+            "--page-size": "    1 ページあたりの項目数を示します。デフォルト値は **10** です。",
+            "--page": "    現在のページ番号を示します。デフォルト値は **1** です。",
+            "--database": "    指定されたクラスター内のデータベース名を示します。\n\n    `zilliz context set` を使用してデータベースが設定されている場合、このオプションが未設定であれば自動的に適用されます。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--project-id": "    プロジェクト ID を指定します。`--region-id` と併用すると `--cluster-id` の代替になります。",
+            "--region-id": "    リージョン ID を指定します。`--project-id` と併用すると `--cluster-id` の代替になります。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a cluster ID, which is similar to `inxx-xxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--page-size",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of items per page. The value defaults to **10**."
+        },
+        {
+          "kind": "option",
+          "flag": "--page",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the current page number. The value defaults to **1**."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the name of a database in the specified cluster.\n\n    If a database is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the project ID. Use it with `--region-id` as an alternative to `--cluster-id`."
+        },
+        {
+          "kind": "option",
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the region ID. Use it with `--project-id` as an alternative to `--cluster-id`."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz import start",
+      "h1": "start",
+      "dir": "CloudManagement/CloudManagement-Import",
+      "baseName": "Import-start",
+      "slug": "/cli/cli/Import-start",
+      "sidebarLabel": "start",
+      "title": "start | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation starts a data import job.",
+      "synopsis": "zilliz import start\n[--cluster-id <value>]\n--collection <value>\n[--project-id <value>]\n[--region-id <value>]\n[--output <value>]\n[--query <value>]\n[--no-header]\n--body <value>",
+      "examples": "# Import from S3\nzilliz import start --cluster-id in01-xxxx --collection my_col --body '{\"files\": [[\"s3://bucket/data.json\"]]}'\n\n# Import using a JSON file\nzilliz import start --cluster-id in01-xxxx --collection my_col --body file://import-spec.json",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会启动一个数据导入作业。",
+          "description": "要导入数据，请确保其已转换为可接受的格式。有关详细信息，请参阅 [使用 BulkWriter](/docs/use-bulkwriter)。",
+          "options": {
+            "--cluster-id": "    表示目标集群 ID，类似于 `inxx-xxxxx`。\n\n    如果使用 `zilliz context set` 配置了集群，则在未配置此选项时会自动应用该配置。",
+            "--collection": "    表示目标 Collection 名称。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。",
+            "--body": "    表示请求体，应为包含多个文件路径的字符串化 JSON 对象，或单个文件或文件夹的路径。有关应用存储选项和格式选项，请参阅 [存储选项](/docs/data-import-storage-options) 和 [格式选项](/docs/data-import-format-options)。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"data paths\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"array\",\n            \"items\": {\n                \"type\": \"string\",\n            }\n        }\n    }\n    ```",
+            "--project-id": "    指定项目 ID。与 `--region-id` 一起使用时，可作为 `--cluster-id` 的替代。",
+            "--region-id": "    指定区域 ID。与 `--project-id` 一起使用时，可作为 `--cluster-id` 的替代。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はデータインポートジョブを開始します。",
+          "description": "データをインポートするには、受け入れ可能な形式に変換されていることを確認してください。詳細については、[BulkWriter を使用する](/docs/use-bulkwriter)を参照してください。",
+          "options": {
+            "--cluster-id": "    Indicates the target クラスター ID, which is similar to `inxx-xxxxx`.\n\n    If a クラスター is configured using `zilliz context set`, it automatically applies if this option is left unconfigured.",
+            "--collection": "    Indicates the target コレクション name.",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--body": "    リクエストボディを示します。これは複数のファイルパスを含む文字列化された JSON オブジェクト、または単一のファイルやフォルダへのパスである必要があります。アプリケーションのストレージオプションおよび形式オプションについては、[Storage Options](/docs/data-import-storage-options) と [Format Options](/docs/data-import-format-options) を参照してください。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"data paths\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"array\",\n            \"items\": {\n                \"type\": \"string\",\n            }\n        }\n    }\n    ```",
+            "--project-id": "    プロジェクト ID を指定します。`--region-id` と併用すると `--cluster-id` の代替になります。",
+            "--region-id": "    リージョン ID を指定します。`--project-id` と併用すると `--cluster-id` の代替になります。"
+          }
+        }
+      },
+      "description": "To import data, ensure it is converted to the acceptable format. For details, refer to [Use BulkWriter](/docs/use-bulkwriter).",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the target cluster ID, which is similar to `inxx-xxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the target collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the project ID. Use it with `--region-id` as an alternative to `--cluster-id`."
+        },
+        {
+          "kind": "option",
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the region ID. Use it with `--project-id` as an alternative to `--cluster-id`."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the request body, which should be a stringified JSON object containing multiple file paths, or a path to a single file or folder. For application storage options and format options, refer to [Storage Options](/docs/data-import-storage-options) and [Format Options](/docs/data-import-format-options).\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"data paths\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"array\",\n            \"items\": {\n                \"type\": \"string\",\n            }\n        }\n    }\n    ```"
+        }
+      ]
+    },
+    {
+      "command": "zilliz import status",
+      "h1": "status",
+      "dir": "CloudManagement/CloudManagement-Import",
+      "baseName": "Import-status",
+      "slug": "/cli/cli/Import-status",
+      "sidebarLabel": "status",
+      "title": "status | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets the status of an import job.",
+      "synopsis": "zilliz import status\n--job-id <value>\n[--cluster-id <value>]\n[--project-id <value>]\n[--region-id <value>]\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz import status --job-id job-xxxx --cluster-id in01-xxxxxxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作获取导入作业的状态。",
+          "options": {
+            "--job-id": "    表示导入作业 ID，类似于 `job-xxxxx`。",
+            "--cluster-id": "    表示指定导入作业中相关集群的 ID，类似于 `inxx-xxxxx`。\n\n    如果使用 `zilliz context set` 配置了集群，则在未配置此选项时会自动应用该集群。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于过滤输出的 JMESPath 表达式。",
+            "--project-id": "    指定项目 ID。与 `--region-id` 一起使用时，可作为 `--cluster-id` 的替代。",
+            "--region-id": "    指定区域 ID。与 `--project-id` 一起使用时，可作为 `--cluster-id` 的替代。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は import job のステータスを取得します。",
+          "options": {
+            "--job-id": "    `job-xxxxx` に似た import job ID を指定します。",
+            "--cluster-id": "    Indicates the ID of the involved クラスター in the specified import job, which is similar to `inxx-xxxxx`.\n\n    If a クラスター is configured using `zilliz context set`, it automatically applies if this option is left unconfigured.",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。",
+            "--project-id": "    プロジェクト ID を指定します。`--region-id` と併用すると `--cluster-id` の代替になります。",
+            "--region-id": "    リージョン ID を指定します。`--project-id` と併用すると `--cluster-id` の代替になります。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--job-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates an import job ID, which is similar to `job-xxxxx`."
+        },
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the involved cluster in the specified import job, which is similar to `inxx-xxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the project ID. Use it with `--region-id` as an alternative to `--cluster-id`."
+        },
+        {
+          "kind": "option",
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the region ID. Use it with `--project-id` as an alternative to `--cluster-id`."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    }
+  ]
+}

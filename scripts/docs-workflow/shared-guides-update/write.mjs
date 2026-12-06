@@ -47,10 +47,19 @@ export function context(env) {
 export function batchWriterContext(env) {
   const job = workflowContext(env)
   need(env.GITHUB_REF_PROTECTED === 'true', 'Batch writer requires protected master')
-  const {BATCH_ARTIFACT_DIGEST:digest,BATCH_HANDOFF_DIGEST:handoffDigest} = env
-  need([digest,handoffDigest].every(value => typeof value === 'string' && value.length === 64 && /^[a-f0-9]{64}$/.test(value)),
-    'Invalid batch artifact or witness digest')
-  return {...job,artifact:number(env.BATCH_ARTIFACT_ID),digest,handoffDigest}
+  if (job.event === 'schedule') {
+    need(!env.BATCH_ACCEPTED_RUN_ID, 'Scheduled batch writer does not accept a manual run ID')
+    const {BATCH_ARTIFACT_DIGEST:digest,BATCH_HANDOFF_DIGEST:handoffDigest} = env
+    need([digest,handoffDigest].every(value => typeof value === 'string' && value.length === 64 && /^[a-f0-9]{64}$/.test(value)),
+      'Invalid batch artifact or witness digest')
+    return {...job,artifact:number(env.BATCH_ARTIFACT_ID),digest,handoffDigest}
+  }
+  need(job.event === 'workflow_dispatch', 'Batch writer requires schedule or explicit run on protected master')
+  need(!env.BATCH_ARTIFACT_ID && !env.BATCH_ARTIFACT_DIGEST && !env.BATCH_HANDOFF_DIGEST,
+    'Manual batch writer requires an earlier read-only run ID')
+  const acceptedRun = number(env.BATCH_ACCEPTED_RUN_ID)
+  need(acceptedRun !== job.run, 'Batch acceptance must come from an earlier read-only run')
+  return {...job,acceptedRun,runNumber:number(env.GITHUB_RUN_NUMBER),actor:number(env.GITHUB_ACTOR_ID)}
 }
 
 export function gitReader(workspace, scratch) {
@@ -137,78 +146,169 @@ export async function authenticatePrepare(contract, transport, ctx) {
   return new Map([...files].map(([key, value]) => [key,Buffer.from(value)]))
 }
 
-// The batch writer uses the same production write job and only accepts its
-// own successful batch-preparation job on the first attempt.
+// Manual dispatches select a prior completed read-only run, never page data or artifact digests.
+// Scheduled runs authenticate their own first-attempt prepare_batch job and exact artifact outputs.
 export async function authenticateBatchPrepare(contract, transport, ctx) {
-  const jobName = 'prepare_batch'
-  const uploadName = 'Upload verified batch handoff'
-  const name = 'shared-guides-batch-handoff-' + number(ctx.run) + '-1'
-  const artifactId = number(ctx.artifact)
-  const limit = 2 * 1024 * 1024
-  need(ctx.attempt === 1 && oid(ctx.master) && ['schedule','workflow_dispatch'].includes(ctx.event) &&
-    /^[0-9a-f]{64}$/.test(ctx.digest ?? ''), 'Invalid batch prepare context')
+  const scheduled = ctx.event === 'schedule'
+  need(ctx.attempt === 1 && oid(ctx.master) && (scheduled || ctx.event === 'workflow_dispatch'),
+    'Invalid batch acceptance context')
+  const accepted = scheduled ? number(ctx.run) : number(ctx.acceptedRun)
+  if (scheduled) {
+    need(/^[0-9a-f]{64}$/.test(ctx.digest ?? '') && /^[0-9a-f]{64}$/.test(ctx.handoffDigest ?? ''),
+      'Invalid batch acceptance context')
+    number(ctx.artifact)
+  } else {
+    need(accepted !== ctx.run, 'Invalid batch acceptance context')
+  }
+  const name = 'shared-guides-batch-handoff-' + accepted + '-1'
+  const limit = 32 * 1024 * 1024
 
   async function get(suffix, maximum = limit, zip = false) {
     const response = await transport({method:'GET',path:'/repos/' + repo + suffix,maximum,signal:AbortSignal.timeout(30000)})
     need(response.status === 200 && response.body.length <= maximum && !response.headers?.link, 'Batch prepare evidence unavailable')
     return zip ? Buffer.from(response.body) : contract.parseStrictJson(response.body)
   }
-  const runPath = '/actions/runs/' + ctx.run
+  const runPath = '/actions/runs/' + accepted
   const attemptPath = runPath + '/attempts/1'
-  const artifactPath = '/actions/artifacts/' + artifactId
-  const [run, jobList, artifactList] = await Promise.all([
-    get(attemptPath),
-    get(attemptPath + '/jobs?per_page=100'),
-    get(runPath + '/artifacts?per_page=100')
-  ])
-  need(run.id === ctx.run && run.run_attempt === 1 && run.head_sha === ctx.master && run.head_branch === 'master' &&
-    run.event === ctx.event && run.status === 'in_progress' && run.conclusion === null && run.path === workflow &&
-    run.repository?.id === repoId && run.head_repository?.id === repoId, 'Batch prepare run identity changed')
+  let writer, run, jobList, artifactList
+  if (scheduled) {
+    ;[run, jobList, artifactList] = await Promise.all([
+      get(attemptPath), get(attemptPath + '/jobs?per_page=100'), get(runPath + '/artifacts?per_page=100')
+    ])
+  } else {
+    ;[writer, run, jobList, artifactList] = await Promise.all([
+      get('/actions/runs/' + ctx.run), get(attemptPath), get(attemptPath + '/jobs?per_page=100'),
+      get(runPath + '/artifacts?per_page=100')
+    ])
+  }
+  const acceptedMaster = scheduled ? ctx.master : run.head_sha
+  need(oid(acceptedMaster), 'Batch acceptance head invalid')
+  function boundRun(candidateRun, id, expectedSha, expectedEvent) {
+    const base = candidateRun.id === id && candidateRun.run_attempt === 1 && candidateRun.head_sha === expectedSha &&
+      candidateRun.head_branch === 'master' && candidateRun.event === expectedEvent && candidateRun.path === workflow &&
+      candidateRun.workflow_id === 414826845 && candidateRun.repository?.id === repoId && candidateRun.head_repository?.id === repoId
+    if (expectedEvent === 'schedule') return base
+    return base && Number.isSafeInteger(candidateRun.actor?.id) && candidateRun.actor.id > 0 &&
+      candidateRun.triggering_actor?.id === candidateRun.actor.id
+  }
+  if (!scheduled) {
+    need(boundRun(writer, ctx.run, ctx.master, 'workflow_dispatch') && writer.status === 'in_progress' && writer.conclusion === null &&
+      writer.run_number === ctx.runNumber && writer.actor.id === ctx.actor, 'Batch writer run identity changed')
+  }
+  function acceptedRun(raw) {
+    if (scheduled) {
+      need(boundRun(raw, accepted, acceptedMaster, 'schedule') && raw.status === 'in_progress' && raw.conclusion === null,
+        'Batch prepare run identity changed')
+      return
+    }
+    need(boundRun(raw, accepted, acceptedMaster, 'workflow_dispatch') && raw.status === 'completed' && raw.conclusion === 'success' &&
+      Number.isSafeInteger(raw.run_number) && raw.run_number > 0 && raw.run_number < writer.run_number &&
+      raw.run_number === run.run_number && raw.actor.id === run.actor.id, 'Batch acceptance run identity changed')
+  }
+  acceptedRun(run)
   function completeList(value, key) {
     need(Array.isArray(value[key]) && value.total_count === value[key].length && value.total_count < 100,
       'Incomplete batch prepare inventory')
     return value[key]
   }
-  const jobs = completeList(jobList,'jobs').filter(job => job.name === jobName)
-  const job = jobs[0]
-  need(jobs.length === 1 && job.run_id === ctx.run && job.run_attempt === 1 && job.head_sha === ctx.master &&
-    job.status === 'completed' && job.conclusion === 'success' && Array.isArray(job.steps), 'Batch prepare job not authenticated')
-  const uploads = job.steps.filter(step => step.name === uploadName)
-  const upload = uploads[0]
-  need(uploads.length === 1 && upload.status === 'completed' && upload.conclusion === 'success', 'Batch handoff upload not authenticated')
+  const jobs = completeList(jobList,'jobs')
+  function completedJob(jobName, conclusion) {
+    const matches = jobs.filter(j => j.name === jobName)
+    const job = matches[0]
+    need(matches.length === 1 && job.run_id === accepted && job.run_attempt === 1 && job.head_sha === acceptedMaster &&
+      job.status === 'completed' && job.conclusion === conclusion, 'Batch acceptance job not authenticated')
+    return job
+  }
+  if (!scheduled) completedJob('write', 'skipped')
+  const job = completedJob('prepare_batch', 'success')
+  function passedStep(stepName) {
+    const steps = job.steps.filter(step => step.name === stepName)
+    need(steps.length === 1 && steps[0].status === 'completed' && steps[0].conclusion === 'success', 'Batch acceptance step not authenticated')
+    return steps[0]
+  }
+  if (!scheduled) passedStep('Confirm read-only batch acceptance')
+  const upload = passedStep('Upload verified batch handoff')
   const [jobStart, jobEnd, uploadStart, uploadEnd] = [job.started_at,job.completed_at,upload.started_at,upload.completed_at].map(value => Date.parse(value))
   need(jobStart <= uploadStart && uploadStart <= uploadEnd && uploadEnd <= jobEnd, 'Batch handoff upload window unknown')
 
   function bindArtifact(artifact) {
     const created = Date.parse(artifact.created_at)
     const origin = artifact.workflow_run
+    // GitHub Actions truncates step timestamps and artifact created_at to whole seconds on
+    // separate backend clocks, so created_at can legitimately land up to 2s after uploadEnd
+    // while still completing inside the prepare_batch job window.
+    const uploadUpperBound = Math.min(jobEnd, uploadEnd + 2000)
     need(artifact.id === artifactId && artifact.name === name && artifact.expired === false &&
       Number.isSafeInteger(artifact.size_in_bytes) && artifact.size_in_bytes > 0 && artifact.size_in_bytes <= limit &&
-      artifact.digest === 'sha256:' + ctx.digest && created >= uploadStart && created <= uploadEnd &&
-      origin?.id === ctx.run && origin.head_sha === ctx.master && origin.head_branch === 'master' &&
+      artifact.digest === 'sha256:' + digest && created >= uploadStart && created <= uploadUpperBound &&
+      origin?.id === accepted && origin.head_sha === acceptedMaster && origin.head_branch === 'master' &&
       origin.repository_id === repoId && origin.head_repository_id === repoId, 'Batch handoff artifact binding changed')
     return artifact
   }
   const matches = completeList(artifactList,'artifacts').filter(artifact => artifact.name === name)
   need(matches.length === 1, 'Missing or ambiguous batch handoff artifact')
+  const artifactId = scheduled ? number(ctx.artifact) : number(matches[0].id)
+  need(typeof matches[0].digest === 'string' && /^sha256:[0-9a-f]{64}$/.test(matches[0].digest), 'Invalid batch archive digest')
+  const digest = scheduled ? ctx.digest : matches[0].digest.slice(7)
   const artifact = bindArtifact(matches[0])
+  const artifactPath = '/actions/artifacts/' + artifactId
   const bytes = await get(artifactPath + '/zip',artifact.size_in_bytes,true)
-  need(bytes.length === artifact.size_in_bytes && hash(bytes) === ctx.digest, 'Downloaded batch handoff digest changed')
-  const after = bindArtifact(await get(artifactPath))
-  need(after.size_in_bytes === artifact.size_in_bytes && after.created_at === artifact.created_at, 'Batch handoff artifact changed after download')
+  need(bytes.length === artifact.size_in_bytes && hash(bytes) === digest, 'Downloaded batch handoff digest changed')
+  // An attempt-specific URL remains readable after a rerun. Check the current run independently.
+  async function recheckAcceptance() {
+    const [latest, metadata] = await Promise.all([get(runPath), get(artifactPath)])
+    acceptedRun(latest)
+    const after = bindArtifact(metadata)
+    need(after.size_in_bytes === artifact.size_in_bytes && after.created_at === artifact.created_at, 'Batch handoff artifact changed after download')
+  }
+  await recheckAcceptance()
   const files = contract.parseBatchHandoffZip(bytes)
   need(files.size === 1 && files.has('handoff.json'), 'Unexpected batch handoff archive members')
-  return Buffer.from(files.get('handoff.json'))
+  const handoff = Buffer.from(files.get('handoff.json'))
+  const handoffDigest = hash(handoff)
+  if (scheduled) need(handoffDigest === ctx.handoffDigest, 'Batch raw witness digest changed')
+  return {bytes:handoff, artifact:artifactId, digest, handoffDigest, acceptedMaster, acceptedRun:accepted, recheckAcceptance}
+}
+
+function singlePageCompareLink(link, acceptedMaster, currentMaster) {
+  if (!link) return true
+  if (typeof link !== 'string' || link.length > 2048) return false
+  // GitHub Compare API emits a single rel="first" Link header even on non-paginated page 1 responses.
+  const match = /^\s*<([^<>\s]+)>;\s*rel="first"\s*$/.exec(link)
+  if (!match) return false
+  try {
+    const url = new URL(match[1])
+    const suffix = '/compare/' + acceptedMaster + '...' + currentMaster
+    return url.origin === 'https://api.github.com' &&
+      (url.pathname === '/repositories/' + repoId + suffix || url.pathname === '/repos/' + repo + suffix) &&
+      url.searchParams.get('page') === '1'
+  } catch {
+    return false
+  }
 }
 
 export async function inspectPreparedBatch(contract, transport, ctx, git) {
-  need(git.head === ctx.master && /^[0-9a-f]{64}$/.test(ctx.handoffDigest ?? ''), 'Batch writer checkout or raw witness identity invalid')
-  const bytes = await authenticateBatchPrepare(contract, transport, ctx)
-  const sha256 = hash(bytes)
-  need(sha256 === ctx.handoffDigest, 'Batch raw witness digest changed')
+  need(git.head === ctx.master, 'Batch writer checkout identity invalid')
+  const {bytes,artifact,digest,handoffDigest:sha256,acceptedMaster,acceptedRun,recheckAcceptance} = await authenticateBatchPrepare(contract, transport, ctx)
   const {manifest} = contract.parseStrictJson(bytes)
   const {pins} = manifest.base
-  need(pins.master === ctx.master && pins.trustedTools === git.head, 'Batch tool revision changed')
+  need(pins.master === acceptedMaster && pins.trustedTools === acceptedMaster, 'Batch tool revision changed')
+  if (acceptedMaster !== ctx.master) {
+    const compare = await transport({
+      method: 'GET',
+      path: '/repos/' + repo + '/compare/' + acceptedMaster + '...' + ctx.master + '?per_page=100',
+      maximum: 16 * 1024 * 1024,
+      signal: AbortSignal.timeout(30000),
+    })
+    need(compare.status === 200 && compare.body.length <= 16 * 1024 * 1024 && singlePageCompareLink(compare.headers?.link, acceptedMaster, ctx.master), 'Batch tool revision changed')
+    contract.assertScopedForwardCompare(
+      contract.parseStrictJson(compare.body),
+      acceptedMaster,
+      ctx.master,
+      contract.isBatchMasterProtectedPath,
+      'Batch tool revision changed',
+    )
+  }
   // The verified Actions archive binds the producer's measured toolset.
   // Git objects and live authority are independently checked by the reader.
   const result = await contract.inspectObservedBatchHandoff({
@@ -217,7 +317,7 @@ export async function inspectPreparedBatch(contract, transport, ctx, git) {
   })
   need(result.status === 'verified-witness' && result.observation === 'observed', 'Batch witness not authenticated')
   await contract.verifyBatchFinalFreshness({...result.manifest.fetch,pins:result.manifest.base.pins},Date.now(),undefined,AbortSignal.timeout(180000))
-  return result
+  return {witness:result, artifact, digest, handoffDigest:sha256, acceptedMaster, acceptedRun, recheckAcceptance}
 }
 
 export async function material(contract, ctx, files, git) {
@@ -464,7 +564,7 @@ export async function createDraft({api, candidate, fresh, form, verify, journal,
     dev:prep.dev,target:edit.target,candidate:k,seal:s,...signed,stage,targetRef}
 }
 
-async function openSignedDraft({api,fresh,journal,waitRef,targetRef,stage,ownedStage,s,master,changeCount,title,body}) {
+async function openSignedDraft({api,fresh,journal,waitRef,targetRef,stage,ownedStage,s,master,baseMaster,changeCount,title,body}) {
   const owned = {ownedStage}
   const mutate = writerMutation(fresh,journal,stage,targetRef,owned)
   await createRef(api,waitRef,mutate,'create-target',targetRef,s)
@@ -474,9 +574,14 @@ async function openSignedDraft({api,fresh,journal,waitRef,targetRef,stage,ownedS
   const pr = await api.rest('/pulls/' + prNumber)
   need(pr.id === created.id && pr.number === prNumber && pr.state === 'open' && pr.draft === true && pr.merged === false &&
     pr.user.id === bot && pr.changed_files === changeCount && pr.base.repo.id === repoId && pr.head.repo.id === repoId &&
-    pr.base.ref === 'master' && pr.base.sha === master && pr.head.ref === targetRef && pr.head.sha === s,
+    pr.base.ref === 'master' && oid(pr.base.sha) && pr.head.ref === targetRef && pr.head.sha === s,
     'Draft PR readback differs')
+  if (!baseMaster) need(pr.base.sha === master, 'Draft PR readback differs')
   await fresh({...owned,ownedPull:{number:prNumber,...owned.ownedHead}})
+  if (baseMaster) {
+    const allowedBase = baseMaster()
+    need(pr.base.sha === master || pr.base.sha === allowedBase, 'Draft PR readback differs')
+  }
   return prNumber
 }
 
@@ -485,7 +590,8 @@ export function batchDraftMaterial(contract, ctx, witness) {
     'Batch writer requires an observed verified witness')
   const {manifest, plan, proof, objects, baseTree, upstream, nextLocks} = witness
   const {master,dev,source} = manifest.base.pins
-  need(master === ctx.master && ctx.attempt === 1 && manifest.members.length > 0 &&
+  const acceptedMaster = ctx.acceptedMaster ?? ctx.master
+  need(master === acceptedMaster && ctx.attempt === 1 && manifest.members.length > 0 &&
     plan.disposition === 'candidate', 'Batch writer requires a complete candidate group')
   const blobs = new Map(objects.filter(item => item.type === 'blob').map(item => [hash(item.bytes),item.bytes]))
   const rawCommit = Buffer.from(objects.find(item => item.type === 'commit' && item.oid === proof.candidate).bytes)
@@ -497,15 +603,16 @@ export function batchDraftMaterial(contract, ctx, witness) {
   const commit = {tree:proof.candidateTree,parents:[master],author:actor,committer:actor,message:rawCommit.subarray(messageStart + 2).toString()}
   const overlays = plan.nextEdits.map(edit => ({path:edit.before.path,bytes:blobs.get(edit.afterBlob.sha256),sha256:edit.afterBlob.sha256}))
   const targetRef = 'shared-update/' + hash(contract.canonicalBytes({kind:'remote-guides-batch',group:manifest.groupSha256}))
+  const acceptedRun = number(ctx.acceptedRun)
   const transactionId = hash(contract.canonicalBytes({kind:'remote-guides-batch-transaction-v2',repositoryId:repoId,master,dev,source,
-    run:ctx.run,attempt:ctx.attempt,binding:manifest.binding.digest,handoffSha256:ctx.handoffDigest,artifact:ctx.artifact,archiveSha256:ctx.digest}))
+    run:ctx.run,attempt:ctx.attempt,acceptedRun,binding:manifest.binding.digest,handoffSha256:ctx.handoffDigest,artifact:ctx.artifact,archiveSha256:ctx.digest}))
   const seal = {kind:'shared-update-seal',schemaVersion:1,repositoryId:repoId,transactionId,unitKey:plan.unitKey,
     planSha256:contract.digest('plan',plan),proofSha256:hash(contract.canonicalBytes(proof)),master,dev,preparedBase:proof.prepared.base,
     candidate:proof.candidate,candidateTree:proof.candidateTree,previousSeal:null,preservedHumanHeads:[],runId:ctx.run,runAttempt:ctx.attempt}
-  return {manifest,unit:plan,proof,seal,baseTree,commit,overlays,upstream,nextLocks,targetRef,stage:'shared-update-staging/' + transactionId}
+  return {manifest,unit:plan,proof,seal,baseTree,commit,overlays,upstream,nextLocks,acceptedRun,targetRef,stage:'shared-update-staging/' + transactionId}
 }
 
-export async function createBatchDraft({api,candidate,fresh,form,verify,journal,provenance,waitRef = awaitRef}) {
+export async function createBatchDraft({api,candidate,fresh,form,verify,journal,provenance,baseMaster,waitRef = awaitRef}) {
   const {manifest,seal,stage,targetRef,overlays,upstream,nextLocks} = candidate
   const changes = [
     ...upstream.pulls.map(pr => '- [milvus-io/milvus-docs#' + pr + '](' + upstreamRepository + '/pull/' + pr + ')'),
@@ -518,13 +625,16 @@ export async function createBatchDraft({api,candidate,fresh,form,verify,journal,
     '','### Upstream changes','',...changes,
     '','### Next locks','','| Page | Previous `next` | Proposed `next` | Result |','| --- | --- | --- | --- |',...rows,
     '','Signed head `' + signed + '`.',
-    '[Qualification and writer evidence](https://github.com/' + repo + '/actions/runs/' + seal.runId + ').'].join('\n')
+    candidate.acceptedRun === seal.runId
+      ? '[Qualification and writer evidence](https://github.com/' + repo + '/actions/runs/' + seal.runId + ').'
+      : '[Read-only acceptance](https://github.com/' + repo + '/actions/runs/' + number(candidate.acceptedRun) + ') · ' +
+        '[Writer evidence](https://github.com/' + repo + '/actions/runs/' + seal.runId + ').'].join('\n')
   // K and its signed child have the same OID width. Reject a body too
   // large to post before creating any Git objects or refs.
   need(Buffer.byteLength(draftBody(seal.candidate)) <= 65536, 'Batch Draft body exceeds limit')
   const {candidate:k,seal:s,signed,ownedStage} = await stageSignedCandidate({api,candidate,overlays,fresh,form,verify,journal,waitRef})
   provenance(s,signed)
-  const prNumber = await openSignedDraft({api,fresh,journal,waitRef,targetRef,stage,ownedStage,s,master,changeCount:overlays.length,
+  const prNumber = await openSignedDraft({api,fresh,journal,waitRef,targetRef,stage,ownedStage,s,master,baseMaster,changeCount:overlays.length,
     title:'Update the shared Guides batch to ' + source.slice(0,8),body:draftBody(s)})
   return {status:'created',repository:repo,prNumber,url:'https://github.com/' + repo + '/pull/' + prNumber,master,dev,target:source,
     candidate:k,seal:s,...signed,stage,targetRef,groupSha256:manifest.groupSha256}
@@ -565,8 +675,8 @@ async function main() {
   mkdirSync(dest,{mode:0o700})
   const append = entry => appendFileSync(join(dest,'journal.ndjson'),JSON.stringify({run:process.env.GITHUB_RUN_ID,
     attempt:process.env.GITHUB_RUN_ATTEMPT,master:process.env.GITHUB_SHA,
-    artifactId:mode === 'batch' ? process.env.BATCH_ARTIFACT_ID : process.env.PREPARE_ARTIFACT_ID,
-    archiveSha256:mode === 'batch' ? process.env.BATCH_ARTIFACT_DIGEST : process.env.PREPARE_ARTIFACT_DIGEST,...entry}) + '\n',{mode:0o600})
+    artifactId:mode === 'pilot' ? process.env.PREPARE_ARTIFACT_ID : undefined,
+    archiveSha256:mode === 'pilot' ? process.env.PREPARE_ARTIFACT_DIGEST : undefined,...entry}) + '\n',{mode:0o600})
   const write = (name,bytes) => writeFileSync(join(dest,name),bytes,{flag:'wx',mode:0o600})
   const result = await runWithJournal(async journal => {
     const ctx = mode === 'batch' ? batchWriterContext(process.env) : context(process.env)
@@ -577,30 +687,35 @@ async function main() {
     need(git.head === ctx.master, 'Writer checkout differs from workflow head')
     const transport = contract.createRemoteTransport({repositoryFullName:repo,token})
     if (mode === 'batch') {
-      const witness = await inspectPreparedBatch(contract,transport,ctx,git)
-      const candidate = batchDraftMaterial(contract,ctx,witness)
+      const {witness,artifact,digest,handoffDigest,acceptedMaster,acceptedRun,recheckAcceptance} = await inspectPreparedBatch(contract,transport,ctx,git)
+      const acceptedEvidence = {acceptedRun,acceptedAttempt:1,artifactId:artifact,archiveSha256:digest,handoffSha256:handoffDigest}
+      journal({state:'acceptance-verified',...acceptedEvidence})
+      const candidate = batchDraftMaterial(contract,{...ctx,acceptedMaster,acceptedRun,artifact,digest,handoffDigest},witness)
       const {manifest,seal,overlays,stage,targetRef} = candidate
       const expected = manifest.base.pins
       const pageIds = manifest.members.map(member => member.pageId)
       const changedPageIds = manifest.members.filter(member => member.disposition === 'advance').map(member => member.pageId)
       need(changedPageIds.length === overlays.length, 'Batch advance list differs from overlays')
+      let liveMaster = ctx.master
       const fresh = async owned => {
+        await recheckAcceptance()
         await contract.verifyBatchFinalFreshness({...manifest.fetch,pins:expected},Date.now(),undefined,AbortSignal.timeout(180000))
-        const scope = await inspectBatchWriterScope({token,expected,pageIds,changedPageIds,target:targetRef,stage,...owned})
+        const scope = await inspectBatchWriterScope({token,expected,writerMaster:ctx.master,event:ctx.event,pageIds,changedPageIds,target:targetRef,stage,...owned,
+          onLivePins:pins => { liveMaster = pins.master }})
         need(scope.status === 'clear' && scope.historyVerified, 'Batch writer paused: ' + scope.reasons.join(','))
       }
       const provenance = (s,signed) => {
         const output = join(temp,'shared-guides-batch-producer')
         mkdirSync(output,{mode:0o700})
         const producer = {kind:'shared-guides-batch-producer',schemaVersion:2,seal:s,sealMetadata:seal,signed,
-          groupSha256:manifest.groupSha256,artifactId:ctx.artifact,archiveSha256:ctx.digest,handoffSha256:ctx.handoffDigest,
+          groupSha256:manifest.groupSha256,...acceptedEvidence,
           workflowDefinitionSha256:hash(git.baseFile(ctx.master,workflow))}
         writeFileSync(join(output,'provenance.json'),contract.canonicalBytes(producer),{flag:'wx',mode:0o600})
       }
       const api = apiClient(token)
       const draft = await createBatchDraft({api,candidate,fresh,form:contract.formalValidation,
-        verify:(metadata,s) => verifySignature(api,git,contract,metadata,s),journal,provenance})
-      write('draft.json',contract.canonicalBytes({...draft,artifactId:ctx.artifact,archiveSha256:ctx.digest}))
+        verify:(metadata,s) => verifySignature(api,git,contract,metadata,s),journal,provenance,baseMaster:() => liveMaster})
+      write('draft.json',contract.canonicalBytes({...draft,...acceptedEvidence}))
       return draft
     }
     const files = await authenticatePrepare(contract,transport,ctx)

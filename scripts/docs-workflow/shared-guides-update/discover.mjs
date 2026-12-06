@@ -179,7 +179,122 @@ const workflowPath = '.github/workflows/shared-guides-update.yml'
 const workflowApi = '/actions/workflows/shared-guides-update.yml'
 const historyPath = 'scripts/docs-workflow/shared-guides-update/discover.mjs'
 const maxRunsPerScan = 1000
-const maxAttemptsPerScan = 60
+const maxAttemptsPerScan = 250
+
+export function workflowRestrictsWritesToWriteJob(rawBytes) {
+  let text
+  try {
+    text = new TextDecoder('utf8', { fatal: true }).decode(rawBytes)
+  } catch {
+    return false
+  }
+  const lines = text.split(/\r?\n/)
+  let sawTopPermissions = false, inTopPermissions = false, topPermEntries = 0
+  let sawJobs = false, inJobs = false, currentJob = null
+  let inJobPermissions = false, jobPermEntries = 0
+  const seenJobs = new Set(), jobSawPermissions = new Set()
+
+  const closeTopPermissions = () => {
+    if (!inTopPermissions) return true
+    inTopPermissions = false
+    return topPermEntries > 0
+  }
+  const closeJobPermissions = () => {
+    if (!inJobPermissions) return true
+    inJobPermissions = false
+    return jobPermEntries > 0
+  }
+
+  for (const rawLine of lines) {
+    if (/^ *\t/.test(rawLine) || /^(?:---|\.\.\.|%)/.test(rawLine)) return false
+    const line = rawLine.replace(/(?:^|\s)#.*$/, '')
+    if (!line.trim()) continue
+    const indent = line.length - line.trimStart().length
+
+    if (indent === 0) {
+      if (!closeTopPermissions() || !closeJobPermissions()) return false
+      const m = /^([a-zA-Z0-9_-]+):(.*)$/.exec(line)
+      if (!m) return false
+      const [, key, rest] = m
+      inJobs = false
+      currentJob = null
+      if (key === 'permissions') {
+        if (sawTopPermissions) return false
+        sawTopPermissions = true
+        const val = rest.trim()
+        if (val === '{}' || val === 'read-all') continue
+        if (val !== '') return false
+        inTopPermissions = true
+        topPermEntries = 0
+        continue
+      }
+      if (key === 'jobs') {
+        if (sawJobs || rest.trim() !== '') return false
+        sawJobs = true
+        inJobs = true
+        continue
+      }
+      continue
+    }
+
+    if (inTopPermissions) {
+      if (!/^  [a-z-]+:\s*(?:read|none)\s*$/.test(line)) return false
+      topPermEntries++
+      continue
+    }
+
+    if (!inJobs) continue
+
+    if (indent === 1 || indent === 3) return false
+    if (indent === 2) {
+      if (!closeJobPermissions()) return false
+      const m = /^  ([a-zA-Z0-9_-]+):\s*$/.exec(line)
+      if (!m || seenJobs.has(m[1])) return false
+      currentJob = m[1]
+      seenJobs.add(currentJob)
+      continue
+    }
+    if (currentJob === null) return false
+
+    if (indent === 4) {
+      if (!closeJobPermissions()) return false
+      const m = /^    ([a-zA-Z0-9_-]+):(.*)$/.exec(line)
+      if (!m) return false
+      const [, key, rest] = m
+      const val = rest.trim()
+      if (key === 'uses' || key === 'secrets') return false
+      if (key === 'strategy' && currentJob === 'write') return false
+      if (key === 'name') {
+        if (currentJob === 'write') return false
+        if (/^['"]?write['"]?$/i.test(val) || /^['"]?\$\{\{/.test(val)) return false
+      }
+      if (key === 'permissions') {
+        if (jobSawPermissions.has(currentJob)) return false
+        jobSawPermissions.add(currentJob)
+        if (currentJob !== 'write') {
+          if (val === '{}' || val === 'read-all') continue
+          if (val !== '') return false
+          inJobPermissions = true
+          jobPermEntries = 0
+        }
+        continue
+      }
+      if (currentJob !== 'write' && /\bsecrets(?:\.(?!GITHUB_TOKEN\b)|\[)/i.test(rawLine)) return false
+      continue
+    }
+
+    if (inJobPermissions) {
+      if (!/^      [a-z-]+:\s*(?:read|none)\s*$/.test(line)) return false
+      jobPermEntries++
+      continue
+    }
+
+    if (currentJob !== 'write' && /\bsecrets(?:\.(?!GITHUB_TOKEN\b)|\[)/i.test(rawLine)) return false
+  }
+
+  if (!closeTopPermissions() || !closeJobPermissions()) return false
+  return sawTopPermissions && sawJobs && seenJobs.has('write')
+}
 
 function passedStep(jobs, name, step) {
   const matches = jobs.filter(job => job.name === name)
@@ -256,6 +371,15 @@ async function writerHistory(read, runId, runNumber, master, event) {
             settled = former[0].equals(current[0])
           }
         }
+        if (!settled && writer?.status === 'completed' && writer.conclusion === 'cancelled' && trustedBranch && attempt === 1 &&
+          writer.runner_id === null && writer.runner_name === null &&
+          (writer.runner_group_id ?? null) === null && (writer.runner_group_name ?? null) === null &&
+          Array.isArray(writer.steps) && writer.steps.length === 0) {
+          // A cancelled write job never assigned to any runner with zero executed steps cannot have issued any write
+          // as long as the workflow revision at that run granted write permissions exclusively to the write job.
+          const [former, current] = await Promise.all([checkpointCode(run.head_sha), checkpointCode(master)])
+          settled = former[0].equals(current[0]) || workflowRestrictsWritesToWriteJob(former[0])
+        }
         if (!settled) return [`UNRESOLVED_WRITER_RUN_${run.id}_ATTEMPT_${attempt}`]
         const verifiedScan = passedStep(jobs, 'discover', 'Check upstream pins and open updates') ||
           passedStep(jobs, 'preview_batch', 'Check earlier writer attempts')
@@ -296,29 +420,109 @@ export async function inspectBatchWriterHistory({ token, read = githubReader(tok
   return {historyVerified:reasons.length === 0, reasons}
 }
 
+const batchMasterProtectedExact = new Set([
+  '.github/workflows/shared-guides-update.yml',
+  'pnpm-lock.yaml',
+  'pnpm-workspace.yaml',
+])
+const batchMasterProtectedPrefixes = [
+  'shared-docs/guides/',
+  'packages/docs-tooling/src/shared-docs/',
+  'scripts/docs-workflow/shared-guides-update/',
+]
+// Mirror packages/docs-tooling/src/shared-docs/adapters/updates/batch-github.ts.
+const batchMasterExcludedExact = new Set([
+  'packages/docs-tooling/src/shared-docs/README.md',
+  'packages/docs-tooling/src/shared-docs/AGENTS.md',
+  'packages/docs-tooling/src/shared-docs/core/code-tokens.ts',
+  'packages/docs-tooling/src/shared-docs/core/path-glob.ts',
+  'packages/docs-tooling/src/shared-docs/adapters/manual-sidebar.ts',
+  'packages/docs-tooling/src/shared-docs/commands/fetch-manual.ts',
+])
+const batchMasterExcludedPrefixes = [
+  'packages/docs-tooling/src/shared-docs/testing/',
+  'packages/docs-tooling/src/shared-docs/fixtures/',
+  'packages/docs-tooling/src/shared-docs/spec/',
+  'packages/docs-tooling/src/shared-docs/adapters/contract/',
+  'packages/docs-tooling/src/shared-docs/core/cloud-',
+  'packages/docs-tooling/src/shared-docs/adapters/cloud-',
+]
+const batchDevProtectedExact = new Set([
+  'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json',
+])
+const batchDevProtectedPrefixes = [
+  'generated/en/manifests/shared-pages/guides/',
+  'content/en/guides/',
+  'generated/en/sidebars/guides',
+]
+const isBatchMasterProtectedPath = path => {
+  if (batchMasterExcludedExact.has(path) || batchMasterExcludedPrefixes.some(prefix => path.startsWith(prefix))) {
+    return false
+  }
+  return batchMasterProtectedExact.has(path) || batchMasterProtectedPrefixes.some(prefix => path.startsWith(prefix))
+}
+const isBatchDevProtectedPath = path => batchDevProtectedExact.has(path) || batchDevProtectedPrefixes.some(prefix => path.startsWith(prefix))
+
+async function assertBatchPinFresh(read, repository, expected, live, protectedPath) {
+  check(sha(expected) && sha(live), 'BATCH_WRITER_PINS_CHANGED')
+  if (expected === live) return
+  const perPage = protectedPath ? 100 : 1
+  let compare
+  try {
+    compare = await read(repository, `/compare/${expected}...${live}?per_page=${perPage}`)
+  } catch (error) {
+    if (error instanceof Error && /^GITHUB_READ_FAILED (?:404|422)\b/.test(error.message)) throw new Error('BATCH_WRITER_PINS_CHANGED')
+    throw error
+  }
+  check(
+    compare?.status === 'ahead' && positive(compare.ahead_by) && compare.behind_by === 0 &&
+    compare.base_commit?.sha === expected && compare.merge_base_commit?.sha === expected,
+    'BATCH_WRITER_PINS_CHANGED',
+  )
+  if (!protectedPath) return
+  check(
+    positive(compare.total_commits) && compare.total_commits <= 100 &&
+    Array.isArray(compare.files) && compare.files.length < 300,
+    'BATCH_WRITER_PINS_CHANGED',
+  )
+  for (const entry of compare.files) {
+    check(entry && typeof entry === 'object' && typeof entry.filename === 'string' && entry.filename.length > 0, 'BATCH_WRITER_PINS_CHANGED')
+    check(!protectedPath(entry.filename), 'BATCH_WRITER_PINS_CHANGED')
+    if (entry.status === 'renamed') check(typeof entry.previous_filename === 'string' && entry.previous_filename.length > 0, 'BATCH_WRITER_PINS_CHANGED')
+    if (entry.previous_filename !== undefined) {
+      check(typeof entry.previous_filename === 'string' && entry.previous_filename.length > 0 && !protectedPath(entry.previous_filename), 'BATCH_WRITER_PINS_CHANGED')
+    }
+  }
+}
+
+async function verifyBatchWriterPins(read, expected, live) {
+  await assertBatchPinFresh(read, zdoc, expected.master, live[0], isBatchMasterProtectedPath)
+  await assertBatchPinFresh(read, zdoc, expected.dev, live[1], isBatchDevProtectedPath)
+  await assertBatchPinFresh(read, milvus, expected.source, live[2], undefined)
+}
+
 // Called with the verified handoff's complete group and exact changed subset.
 // No authority to publish is implied by this read-only check.
-export async function inspectBatchWriterScope({ token, read = githubReader(token), expected, pageIds, changedPageIds, target, stage,
-  ownedHead, ownedStage, ownedPull, runId = Number(process.env.GITHUB_RUN_ID), runNumber = Number(process.env.GITHUB_RUN_NUMBER) }) {
+export async function inspectBatchWriterScope({ token, read = githubReader(token), expected, writerMaster = expected?.master, event, pageIds, changedPageIds, target, stage,
+  ownedHead, ownedStage, ownedPull, onLivePins, runId = Number(process.env.GITHUB_RUN_ID), runNumber = Number(process.env.GITHUB_RUN_NUMBER) }) {
   const validPages = ids => Array.isArray(ids) && ids.length > 0 && ids.length <= 64 && ids.every((id, index) =>
     typeof id === 'string' && id.length <= 128 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && (!index || ids[index - 1] < id))
   check(validPages(pageIds) && validPages(changedPageIds) && changedPageIds.every(id => pageIds.includes(id)) &&
     typeof target === 'string' && /^shared-update\/[0-9a-f]{64}$/.test(target) && target !== targetRef &&
     typeof stage === 'string' && /^shared-update-staging\/[0-9a-f]{64}$/.test(stage), 'INVALID_BATCH_WRITER_SCOPE')
+  const pins = [expected?.master, expected?.dev, expected?.source]
+  check(pins.every(sha) && sha(writerMaster), 'INVALID_BATCH_WRITER_PINS')
   const directory = id => `shared-docs/guides/pages/${id}/`
   const scope = {directories:pageIds.map(directory), locks:new Set(changedPageIds.map(id => directory(id) + 'lock.yaml')),
     targetRef:target, stageRef:stage}
-  const pins = [expected?.master, expected?.dev, expected?.source]
-  check(pins.every(sha), 'INVALID_BATCH_WRITER_PINS')
   await assertRepositories(read)
-  function requirePins(live) {
-    check(JSON.stringify(pins) === JSON.stringify(live), 'BATCH_WRITER_PINS_CHANGED')
-  }
-  requirePins(await livePins(read))
+  await verifyBatchWriterPins(read, expected, await livePins(read))
   const reasons = await overlapReasons(read, ownedHead, ownedStage, ownedPull, scope)
-  const historyReasons = await writerHistory(read, runId, runNumber, expected.master)
+  const historyReasons = await writerHistory(read, runId, runNumber, writerMaster, event)
   reasons.push(...historyReasons)
-  requirePins(await livePins(read))
+  const liveAfter = await livePins(read)
+  await verifyBatchWriterPins(read, expected, liveAfter)
+  if (typeof onLivePins === 'function') onLivePins({ master: liveAfter[0], dev: liveAfter[1], source: liveAfter[2] })
   return {status:reasons.length ? 'held' : 'clear', historyVerified:historyReasons.length === 0, reasons}
 }
 

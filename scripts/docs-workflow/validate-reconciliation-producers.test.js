@@ -49,7 +49,9 @@ test('accepts all required English source producers that succeeded', async () =>
     {name: 'produce_go / produce', conclusion: 'success'},
     {name: 'produce_cli / produce', conclusion: 'success'},
     {name: 'produce_cpp / produce', conclusion: 'success'},
+    {name: 'produce_rust / produce', conclusion: 'success'},
     {name: 'produce_rest / produce', conclusion: 'success'},
+    {name: 'publish_cli_zh-CN / produce', conclusion: 'success'},
     {name: 'produce_zh_guides / assemble', conclusion: 'success'},
   ]
   await validateReconciliationProducers(file, clientWith(jobs))
@@ -65,7 +67,9 @@ test('rejects when a required English source producer did not succeed', async ()
     {name: 'produce_go / produce', conclusion: 'success'},
     {name: 'produce_cli / produce', conclusion: 'success'},
     {name: 'produce_cpp / produce', conclusion: 'success'},
+    {name: 'produce_rust / produce', conclusion: 'success'},
     {name: 'produce_rest / produce', conclusion: 'success'},
+    {name: 'publish_cli_zh-CN / produce', conclusion: 'success'},
     {name: 'produce_zh_guides / assemble', conclusion: 'success'},
   ]
   await assert.rejects(() => validateReconciliationProducers(file, clientWith(jobs)), /source\/python/)

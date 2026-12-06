@@ -82,6 +82,23 @@ function contentPlugin(
   ];
 }
 
+// The hand-maintained nginx map lives under the site's deploy directory; the
+// client-side SPA map and release-channel gate guard derive from the same file
+// so the surfaces cannot drift apart (nginx 301s cover full page loads, the
+// SPA map covers in-app clicks, and the gate guard blocks duplicate locations).
+const SITE_NGINX_CONF: Record<string, string> = {
+  en: 'deploy/en/nginx.conf',
+  'zh-CN': 'deploy/zh-CN/nginx.conf',
+};
+
+function siteNginxConfPath(siteId: string): string {
+  const confRelativePath = SITE_NGINX_CONF[siteId];
+  if (confRelativePath === undefined) {
+    throw new Error(`No nginx redirect map is configured for site "${siteId}"`);
+  }
+  return repositoryPath(confRelativePath);
+}
+
 function buildCapabilityPlugins(profile: DeepReadonly<SiteProfile>): PluginConfig[] {
   const sources = profile.content.map(content => ({
     id: content.id,
@@ -95,18 +112,9 @@ function buildCapabilityPlugins(profile: DeepReadonly<SiteProfile>): PluginConfi
     [repositoryPath('apps/docs/plugins/embed-markdown'), {sources}],
     [repositoryPath('apps/docs/plugins/llms-txt'), {sources}],
     [repositoryPath('apps/docs/plugins/structured-data'), {sources}],
-    [repositoryPath('apps/docs/plugins/release-channel-routes'), {sources}],
+    [repositoryPath('apps/docs/plugins/release-channel-routes'), {sources, nginxConfPath: siteNginxConfPath(profile.id)}],
   ];
 }
-
-// The hand-maintained nginx map lives under the site's deploy directory; the
-// client-side SPA map derives from the same file so the two surfaces cannot
-// drift apart (nginx 301s cover full page loads, the SPA map covers in-app
-// clicks — but both must agree on where a retired path goes).
-const SITE_NGINX_CONF: Record<string, string> = {
-  en: 'deploy/en/nginx.conf',
-  'zh-CN': 'deploy/zh-CN/nginx.conf',
-};
 
 // The redirect-target route snapshots (deploy/contracts) record which pages
 // production actually serves. postBuild uses them to tell "this checkout's
@@ -133,11 +141,7 @@ function loadProductionRedirectRoutes(siteId: string): string[] {
 }
 
 function redirectPlugin(profile: DeepReadonly<SiteProfile>): PluginConfig[] {
-  const confRelativePath = SITE_NGINX_CONF[profile.id];
-  if (confRelativePath === undefined) {
-    throw new Error(`No nginx redirect map is configured for site "${profile.id}"`);
-  }
-  const derivedRules = loadNginxRedirectRules(repositoryPath(confRelativePath));
+  const derivedRules = loadNginxRedirectRules(siteNginxConfPath(profile.id));
   const profileRules = profile.redirects.rules.map(rule => ({from: rule.from, to: rule.to}));
   const spaRules = mergeRedirectRules(derivedRules, profileRules);
   const productionRoutes = loadProductionRedirectRoutes(profile.id);

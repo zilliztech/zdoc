@@ -11,6 +11,11 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { serveGuidesMetadata, serveReplayGuidesMetadata } from '../../adapters/updates/guides-metadata-broker'
 
 vi.mock('node:https', async original => ({...await original<typeof import('node:https')>(), request: vi.fn()}))
+// Every case here drives a real child node process that compiles production adapters
+// through jiti with JITI_CACHE disabled; under CI load that easily exceeds the 5s
+// default while the child's own budget is 10s (same genus as the providers.test.ts
+// timeout flake fixed in #1500).
+vi.setConfig({testTimeout: 30_000, hookTimeout: 30_000})
 const repository = 'repos/zilliztech/zdoc'
 const token = 'only-the-coordinator-may-read-this'
 const run = {id: 123, repository: {id: 660446555}, run_attempt: 2, head_sha: '1'.repeat(40), head_branch: 'master',
@@ -93,6 +98,30 @@ it('serves each expected live GET on a private pipe and samples the changed dev 
     expect(result).toEqual({credential:null, values:responses})
   }
   expect(calls).toEqual([...paths, ...paths])
+})
+
+it('serves the scoped dev compare endpoint when expectedDev differs from the live dev branch tip', async () => {
+  const expectedDev = 'a'.repeat(40), movedDev = 'b'.repeat(40)
+  const comparePath = `${repository}/compare/${expectedDev}...${movedDev}?per_page=100`
+  const compareResponse = {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1,
+    base_commit: {sha: expectedDev}, merge_base_commit: {sha: expectedDev}, files: [{filename: 'content/zh-CN/guides/a.md'}]}
+  const savedDev = responses[6]
+  responses[6] = {name: 'dev', commit: {sha: movedDev}} as any
+  paths.push(comparePath)
+  responses.push(compareResponse as any)
+  try {
+    const child = launchReader(paths)
+    let failure: Error | undefined
+    try { await serveGuidesMetadata(child.requests, child.replies, run.id, token, AbortSignal.timeout(10_000), expectedDev) }
+    catch (error) { failure = error as Error }
+    finally { child.requests.destroy(); child.replies.end() }
+    const result = await child.result
+    expect(failure).toBeUndefined()
+    expect(result).toEqual({credential: null, values: responses})
+    expect(calls).toEqual(paths)
+  } finally {
+    paths.pop(); responses.pop(); responses[6] = savedDev
+  }
 })
 
 it('replays exact raw bodies through the real worker FD4/5 reader and rejects manifest order and digests', async () => {

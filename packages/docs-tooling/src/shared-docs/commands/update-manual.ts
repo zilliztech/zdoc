@@ -3,22 +3,53 @@ import { join, resolve } from 'node:path'
 import { gitMetadataDirectories } from '../adapters/updates/git'
 import { MilvusDocsReaderError } from '../adapters/reader-errors'
 import { createBuildReader } from '../adapters/build-page'
+import { RealMd2md } from '../adapters/md2md'
 import { checkOutput } from './update'
 import { readManualSharedDocs } from './build'
 import { mergeManualLedgerEntries, parseManualLedger, serializeManualLedger } from '../core/ledger'
 import { parseManualConfig } from '../core/manual-config'
 import { DOC_HEADING_TAGS } from '../../../../docs-ui/src/shared/utils/docHeadingTags'
-import type { ManualLedgerEntry, ManualMetadata } from '../core/types'
+import type { ManualLedgerEntry, ManualMetadata, Transform } from '../core/types'
 
 /** Manual-layout upstream update (design 06, WP12 manual-level): compare the tracking
  * head with the locked `next` over the whole manual and produce the candidate lock plus
  * the impact report. The publish surface is never changed by the lane alone (design:
  * B + tiered blocking): a removed page that is still published blocks the run, and each
  * unadjudicated added page is paired with a new `exclude` entry plus a deferred
- * `ledger.json` entry, so adoption always needs a human-authored edit. The command never
+ * `ledger.json` entry, so adoption always needs a human-authored edit. A tracking-head
+ * advance with a zero tracked-page diff is a no-op: nothing is staged (the pin stays
+ * behind) and the caller should not open an update PR. The command never
  * edits the group; the caller commits the candidate files into the rolling update PR,
  * whose validation runs the normal build. */
 export interface ManualUpdateOptions { sharedDocs: string; repo: string; dev: string; out: string }
+
+export interface ChangedWithTransformEntry {
+  page: string
+  blocks: string[]
+  contentFiles: string[]
+}
+
+export interface BrokenTransformTarget {
+  page: string
+  block: string
+  contentFile?: string
+}
+
+export interface BlockParseErrorEntry {
+  page: string
+  errors: string[]
+}
+
+/** Module prefixes whose pages frequently diverge on Zilliz Cloud and are prioritized
+ * ahead of other non-transform changed pages during cloud-content proposal triage. */
+export const CLOUD_DIVERGENT_MODULE_PREFIXES: readonly string[] = [
+  'Client/',
+  'Authentication/',
+  'Collections/',
+  'DataImport/',
+  'Snapshot/',
+  'Snapshots/',
+]
 
 export interface ManualUpdateReport {
   schema_version: 1
@@ -42,10 +73,26 @@ export interface ManualUpdateReport {
   removedExcluded: string[]
   /** Pages present at both commits whose bytes differ. */
   changed: string[]
+  /** Non-excluded changed pages that have active (`channel !== 'current'`) `transforms`
+   * entries in manual.yaml, with their referenced target.block ids and content.file names. */
+  changedWithTransforms: ChangedWithTransformEntry[]
+  /** Non-excluded changed pages sorted by priority: transform-bearing pages first, then pages
+   * matching cloud-divergent module prefixes, then the rest (stable within each tier). */
+  changedByPriority: string[]
+  /** Declared active (`channel !== 'current'`) transform target.block ids missing from the
+   * candidate upstream head on non-excluded pages whose block markers parsed cleanly. */
+  brokenTransformTargets: BrokenTransformTarget[]
+  /** Non-excluded transform-bearing changed pages whose upstream block markers failed to parse
+   * at the candidate head (recorded separately instead of emitting false missing-block targets). */
+  blockParseErrors: BlockParseErrorEntry[]
   /** One existing page metadata entry as drafting grounding for the advisory stage. */
   metadataExample?: { file: string; fields: ManualMetadata }
   blocked: boolean
   upToDate: boolean
+  /** True when the tracking head advanced past the locked next with a zero tracked-page
+   * diff: nothing is staged or delivered (like up-to-date), but the pin stays behind and
+   * `upToDate` stays false so the report keeps the pin identity honest. */
+  noop: boolean
   counts: { added: number; removed: number; changed: number; addedPending: number; removedPublished: number }
 }
 
@@ -99,7 +146,9 @@ export async function manualUpdate(options: ManualUpdateOptions, write: (text: s
     const report: ManualUpdateReport = { schema_version: 1, kind: 'shared-manual-update', group,
       manual: shared.manualConfig.publish.manual, tracking: shared.sourceConfig.track, from: shared.lock.next, to: head,
       added: [], addedPending: [], removed: [], removedPublished: [], removedExcluded: [], changed: [],
-      blocked: false, upToDate: false, counts: { added: 0, removed: 0, changed: 0, addedPending: 0, removedPublished: 0 } }
+      changedWithTransforms: [], changedByPriority: [], brokenTransformTargets: [], blockParseErrors: [],
+      blocked: false, upToDate: false, noop: false,
+      counts: { added: 0, removed: 0, changed: 0, addedPending: 0, removedPublished: 0 } }
     const exampleKey = Object.keys(shared.manualConfig.metadata ?? {}).find(key => key.endsWith('.md'))
     if (exampleKey) report.metadataExample = { file: exampleKey, fields: shared.manualConfig.metadata![exampleKey] }
     // Fail closed on a rewritten or diverged upstream history before anything else:
@@ -131,14 +180,71 @@ export async function manualUpdate(options: ManualUpdateOptions, write: (text: s
     const nextSet = await logicals(shared.lock.next), headSet = await logicals(head)
     report.added = [...headSet].filter(file => !nextSet.has(file)).sort()
     report.removed = [...nextSet].filter(file => !headSet.has(file)).sort()
+    const excluded = (logical: string) => isExcludedLogical(shared.manualConfig.exclude, logical)
+    const transformsByPage: Record<string, Transform[]> = shared.manualConfig.transforms ?? {}
+    const activeRulesByPage = new Map<string, Transform[]>()
+    const headContents = new Map<string, string>()
     for (const logical of [...nextSet].filter(file => headSet.has(file)).sort()) {
       const [before, after] = await Promise.all([reader.readFile(shared.lock.next, prefix + logical), reader.readFile(head, prefix + logical)])
-      if (before !== after) report.changed.push(logical)
+      if (before !== after) {
+        report.changed.push(logical)
+        if (!excluded(logical)) {
+          const activeRules = (transformsByPage[logical] ?? []).filter(rule => rule.channel !== 'current')
+          if (activeRules.length > 0) {
+            activeRulesByPage.set(logical, activeRules)
+            headContents.set(logical, after)
+          }
+        }
+      }
     }
+    const md2md = new RealMd2md()
+    const transformChangedSet = new Set<string>()
+    for (const logical of report.changed) {
+      if (excluded(logical)) continue
+      const activeRules = activeRulesByPage.get(logical)
+      if (!activeRules?.length) continue
+      transformChangedSet.add(logical)
+      const blocks: string[] = []
+      const contentFiles: string[] = []
+      for (const rule of activeRules) {
+        if (!blocks.includes(rule.target.block)) blocks.push(rule.target.block)
+        if (rule.content?.file && !contentFiles.includes(rule.content.file)) contentFiles.push(rule.content.file)
+      }
+      report.changedWithTransforms.push({ page: logical, blocks, contentFiles })
+      const after = headContents.get(logical)!
+      const parsed = md2md.parseBlocks(after, { sourceName: prefix + logical })
+      if (!parsed.ok) {
+        report.blockParseErrors.push({
+          page: logical,
+          errors: parsed.errors.map(err => `${err.code}: ${err.message}`),
+        })
+        continue
+      }
+      const blockIds = new Set(parsed.blocks.map(block => block.id))
+      const seenBroken = new Set<string>()
+      for (const rule of activeRules) {
+        if (!blockIds.has(rule.target.block)) {
+          const key = `${logical}\0${rule.target.block}\0${rule.content?.file ?? ''}`
+          if (seenBroken.has(key)) continue
+          seenBroken.add(key)
+          report.brokenTransformTargets.push({
+            page: logical,
+            block: rule.target.block,
+            ...(rule.content?.file ? { contentFile: rule.content.file } : {}),
+          })
+        }
+      }
+    }
+    const activeChanged = report.changed.filter(page => !excluded(page))
+    const tier0 = activeChanged.filter(page => transformChangedSet.has(page))
+    const tier1 = activeChanged.filter(page => !transformChangedSet.has(page)
+      && CLOUD_DIVERGENT_MODULE_PREFIXES.some(modulePrefix => page.startsWith(modulePrefix)))
+    const tier2 = activeChanged.filter(page => !transformChangedSet.has(page)
+      && !CLOUD_DIVERGENT_MODULE_PREFIXES.some(modulePrefix => page.startsWith(modulePrefix)))
+    report.changedByPriority = [...tier0, ...tier1, ...tier2]
     // Tiered surface classification (B + tiered blocking): only a removal that retires a
     // live route blocks; excluded removals and everything else annotate.
     const currentSet = await logicals(shared.lock.current)
-    const excluded = (logical: string) => isExcludedLogical(shared.manualConfig.exclude, logical)
     report.removedPublished = report.removed.filter(file => currentSet.has(file) && !excluded(file)).sort()
     report.removedExcluded = report.removed.filter(file => excluded(file)).sort()
     report.addedPending = report.added.filter(file => !excluded(file)).sort()
@@ -152,6 +258,16 @@ export async function manualUpdate(options: ManualUpdateOptions, write: (text: s
       await writeReport(out, report, undefined, undefined, undefined)
       write(JSON.stringify({ exitCode: 3, out, blocked: true, removedPublished: report.removedPublished.length, ...report.counts, upToDate: false }) + '\n')
       return 3
+    }
+    if (report.added.length === 0 && report.removed.length === 0 && report.changed.length === 0) {
+      // Zero tracked-page diff: the tracking head advanced past the locked next without
+      // touching any page in the manual's source set. Nothing is staged or delivered — a
+      // pin-bump-only PR carries no reviewable change — and the pin stays behind, so the
+      // next real change is still computed from this pin (the diff is content-based).
+      report.noop = true
+      await writeReport(out, report, undefined, undefined, undefined)
+      write(JSON.stringify({ exitCode: 0, out, ...report.counts, blocked: false, upToDate: false, noop: true }) + '\n')
+      return 0
     }
     let candidateManual: string | undefined
     let candidateLedger: string | undefined
@@ -209,6 +325,12 @@ function updateMarkdown(report: ManualUpdateReport): string {
     return [`# Manual update: ${report.manual}`, '',
       `The tracking head equals the locked next (${short} on \`${report.tracking}\`); there is nothing to adopt.`,
       'No lock candidate was staged, so the caller should not open an update PR.'].join('\n') + '\n'
+  }
+  if (report.noop) {
+    return [`# Manual update: ${report.manual} — no tracked-page changes at ${short}`, '',
+      `Range: ${report.from.slice(0, 12)}…${short} on \`${report.tracking}\`: the tracking head advanced past the locked next`,
+      `without touching any page in the manual's source set. No lock candidate was staged, so the caller should not`,
+      'open an update PR; the pin stays behind and the next real change is computed from it.'].join('\n') + '\n'
   }
   if (report.blocked) {
     return [`# Manual update: ${report.manual} — blocked at ${short}`, '',

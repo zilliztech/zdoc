@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { lstat, realpath } from 'node:fs/promises'
-import { isAbsolute, join } from 'node:path'
+import { isAbsolute, join, relative } from 'node:path'
 import {currentBatchLifetime} from './evidence'
 import { GitShaSchema, RepoPathSchema } from '../../core/updates/envelope'
 import { REMOTE_IO_LIMITS as IO } from '../../core/updates/remote'
@@ -12,14 +12,40 @@ export {BatchReadError, batchRenderCommitSet, stop} from './batch-git-object'
 export function safeReason(error: unknown, fallback: string) {
   return error instanceof BatchReadError ? error.message : fallback
 }
+function remainingMilliseconds(deadline: number, requestLimit: number) {
+  const ms = Math.floor(deadline - performance.now())
+  if (ms < 1) stop('OBSERVATION_DEADLINE')
+  return Math.min(ms, requestLimit, currentBatchLifetime()?.check() ?? Infinity)
+}
+function budgetUntil(deadline: () => number) {
+  return { gitBytes: 0, apiBytes: 0, calls: 0,
+    remaining() { return remainingMilliseconds(deadline(), IO.requestMilliseconds) } }
+}
 export function batchBudget() {
   const deadline = performance.now() + IO.inspectionMilliseconds
-  return { gitBytes: 0, apiBytes: 0, calls: 0,
-    remaining() {
-      const ms = Math.floor(deadline - performance.now())
-      if (ms < 1) stop('OBSERVATION_DEADLINE')
-      return Math.min(ms, IO.requestMilliseconds, currentBatchLifetime()?.check() ?? Infinity)
-    } }
+  return budgetUntil(() => deadline)
+}
+
+/** Whole-batch discovery inspects all configured pages and upstream PR history under a bounded 6-minute deadline. */
+export function batchDiscoveryBudget() {
+  const deadline = performance.now() + 360_000
+  return budgetUntil(() => deadline)
+}
+
+/** A page keeps one set of byte counters and a deadline below the worker watchdog. */
+export function batchPageBudget() {
+  const started = performance.now(), pageDeadline = started + 540_000
+  let phaseDeadline = started + IO.inspectionMilliseconds
+  const deadline = () => Math.min(pageDeadline, phaseDeadline)
+  const budget = budgetUntil(deadline)
+  return Object.assign(budget, {
+    remainingImageTime() { return remainingMilliseconds(deadline(), 120_000) },
+    beginPhase() {
+      const now = performance.now()
+      budget.remaining()
+      phaseDeadline = now + IO.inspectionMilliseconds
+    },
+  })
 }
 export type BatchBudget = ReturnType<typeof batchBudget>
 const traversalLimit = BATCH_TREE_VISITS
@@ -42,6 +68,21 @@ export class BatchHistory {
     return result
   }
   parents(oid: string) { return (this.commits.get(oid) ?? stop('SOURCE_NOT_ANCESTOR')).parents }
+  has(oid: string) { return this.commits.has(oid) }
+  isAncestor(ancestor: string, descendant: string) {
+    if (!this.commits.has(ancestor) || !this.commits.has(descendant)) return false
+    if (ancestor === descendant) { this.budget.remaining(); return true }
+    const visited = new Set<string>(), pending = [descendant]
+    while (pending.length) {
+      this.budget.remaining()
+      const oid = pending.pop()!
+      if (oid === ancestor) return true
+      if (visited.has(oid)) continue
+      visited.add(oid)
+      for (const parent of this.parents(oid)) pending.push(parent)
+    }
+    return false
+  }
   range(from: string, to: string) {
     if (from === to) { this.parents(to); return [] }
     if (!this.ancestors(to).has(from)) stop('SOURCE_NOT_ANCESTOR')
@@ -107,6 +148,7 @@ export class BatchGitStore {
   private blobs = new Map<string, Buffer>()
   private regularObjects = new Set<string>()
   private proofObjects = new Map<string, {kind: 'commit' | 'tree' | 'blob'; bytes: Buffer}>()
+  private readQueue = Promise.resolve()
   private constructor(private readonly root: string, private readonly spelling: string, private readonly budget: BatchBudget,
     private readonly localCandidateGit?: string) {}
   static async open(root: string, budget: BatchBudget, localCandidateGit?: string) {
@@ -116,6 +158,12 @@ export class BatchGitStore {
     return store
   }
   private run(args: string[], input?: string): Promise<Buffer> {
+    // Reserve against the same aggregate byte budget when historical renders overlap.
+    const next = this.readQueue.then(() => this.runBounded(args, input))
+    this.readQueue = next.then(() => undefined, () => undefined)
+    return next
+  }
+  private runBounded(args: string[], input?: string): Promise<Buffer> {
     if (this.localCandidateGit && ++this.budget.calls > IO.calls) stop('GIT_BYTE_LIMIT')
     const maximum = Math.min(gitCommandBytes, IO.objectBytes - this.budget.gitBytes)
     if (maximum < 1) stop('GIT_BYTE_LIMIT')
@@ -223,7 +271,7 @@ export class BatchGitStore {
     const raw = await this.run(['rev-list', '--max-count=' + (traversalLimit + 1), target])
     const ids = raw.toString('ascii').split('\n')
     if (ids.pop() !== '' || ids[0] !== target || ids.length > traversalLimit) stop('SOURCE_HISTORY_LIMIT')
-    for (let at = 0; at < ids.length; at += 256) await this.loadCommits(ids.slice(at, at + 256))
+    for (let at = 0; at < ids.length; at += 2048) await this.loadCommits(ids.slice(at, at + 2048))
     const graph = new Map(ids.map(id => [id, this.commits.get(id)!]))
     const reachable = new Set<string>(), pending = [target]
     while (pending.length) {
@@ -249,40 +297,45 @@ export class BatchGitStore {
     }
     return Buffer.concat(parts)
   }
-  private async readTrees(ids: string[]) {
-    const bodies = await this.objects('tree', ids)
-    bodies.forEach((bytes, i) => this.trees.set(ids[i], parseBatchGitTree(bytes)))
-  }
-  private async loadTrees(ids: Set<string>) {
-    const missing = [...ids].filter(oid => !this.trees.has(oid))
-    for (let at = 0; at < missing.length; at += 256) {
-      const chunk = missing.slice(at, at + 256)
+  private async prefetchObjects(kind: 'tree' | 'blob', ids: Iterable<string>) {
+    const missing = [...new Set(ids)].filter(oid => {
+      if (!GitShaSchema.safeParse(oid).success) stop('GIT_OBJECT_INVALID')
+      const existing = this.proofObjects.get(oid)
+      if (existing && existing.kind !== kind) stop('GIT_OBJECT_INVALID')
+      return !existing
+    })
+    for (let at = 0; at < missing.length; at += 1024) {
+      const chunk = missing.slice(at, at + 1024)
       if (chunk.length === 1) {
-        await this.readTrees(chunk)
+        await this.objects(kind, chunk)
         continue
       }
-      // Size hints keep each process within the existing stdout bound even for large trees.
-      // Only the independently hashed contents returned by readTrees populate the cache.
+      // Size hints only group requests. The separately authenticated bodies populate the cache.
       const hints = await this.run(['cat-file', '--batch-check=%(objectname) %(objecttype) %(objectsize)'], chunk.join('\n') + '\n')
       const lines = hints.toString('latin1').split('\n')
       if (lines.pop() !== '' || lines.length !== chunk.length) stop('GIT_OBJECT_UNAVAILABLE')
       let batch: string[] = [], bytes = 0
       for (const [index, line] of lines.entries()) {
-        const match = /^([a-f0-9]{40}) tree (0|[1-9][0-9]*)$/.exec(line)
-        if (!match || match[1] !== chunk[index]) stop('GIT_OBJECT_UNAVAILABLE')
-        const frameBytes = Number(match[2]) + line.length + 2
-        if (frameBytes > gitCommandBytes) stop('GIT_BYTE_LIMIT')
+        const match = /^([a-f0-9]{40}) (tree|blob) (0|[1-9][0-9]*)$/.exec(line)
+        if (!match || match[1] !== chunk[index] || match[2] !== kind) stop('GIT_OBJECT_UNAVAILABLE')
+        const frameBytes = Number(match[3]) + line.length + 2
+        if (!Number.isSafeInteger(frameBytes) || frameBytes > gitCommandBytes) stop('GIT_BYTE_LIMIT')
         if (bytes + frameBytes > gitCommandBytes) {
-          await this.readTrees(batch)
+          await this.objects(kind, batch)
           batch = []; bytes = 0
         }
         batch.push(match[1]); bytes += frameBytes
       }
-      await this.readTrees(batch)
+      await this.objects(kind, batch)
     }
   }
+  private async loadTrees(ids: Set<string>) {
+    const missing = [...ids].filter(oid => !this.trees.has(oid))
+    await this.prefetchObjects('tree', missing)
+    for (const oid of missing) this.trees.set(oid, parseBatchGitTree(this.proofObjects.get(oid)!.bytes))
+  }
   private async tree(oid: string) {
-    if (!this.trees.has(oid)) await this.readTrees([oid])
+    if (!this.trees.has(oid)) await this.loadTrees(new Set([oid]))
     return this.trees.get(oid)!
   }
   private async entriesAt(commits: readonly string[], path: string, recordTree?: (oid: string, bytes: Buffer) => void) {
@@ -328,6 +381,32 @@ export class BatchGitStore {
     return {treeOid, commitBytes: this.proofObjects.get(commit)!.bytes,
       entries: entry ? await this.inventoryTree('site/en', entry.oid, recordTree) : []}
   }
+  /** Fetch shared directory objects in bounded batches; each inventory still follows its full commit path. */
+  async prefetchSourceInventoryTrees(commits: readonly string[]) {
+    const roots = await this.entriesAt(commits, 'site/en')
+    let frontier = new Set<string>()
+    for (const root of roots) {
+      if (!root) continue
+      if (root.mode !== '40000') stop('GIT_PATH_TYPE_INVALID')
+      frontier.add(root.oid)
+    }
+    const visited = new Set<string>()
+    while (frontier.size) {
+      this.budget.remaining()
+      if (frontier.size + visited.size > traversalLimit) stop('SOURCE_TREE_LIMIT')
+      await this.loadTrees(frontier)
+      const next = new Set<string>()
+      for (const oid of frontier) visited.add(oid)
+      for (const oid of frontier) for (const child of this.trees.get(oid)!.values()) {
+        if (child.mode === '40000' && !visited.has(child.oid)) next.add(child.oid)
+      }
+      frontier = next
+    }
+  }
+  async readVerifiedBlobs(ids: readonly string[]) {
+    await this.prefetchObjects('blob', ids)
+    return new Map(ids.map(oid => [oid, Buffer.from(this.proofObjects.get(oid)!.bytes)]))
+  }
   async sourceInventoryHas(commit: string, path: string) {
     let entry: TreeEntry = {mode: '40000', oid: this.commits.get(commit)!.tree}
     for (const component of path.split('/')) {
@@ -337,6 +416,20 @@ export class BatchGitStore {
     return entry?.mode === '100644' || entry?.mode === '100755'
   }
   private async inventoryTree(root: string, oid: string, recordTree?: (oid: string, bytes: Buffer) => void) {
+    // Prefetch all nested tree objects level by level so directory walks amortize git cat-file startup.
+    let frontier = new Set<string>([oid])
+    const prefetched = new Set<string>()
+    while (frontier.size) {
+      this.budget.remaining()
+      if (frontier.size + prefetched.size > traversalLimit) stop('SOURCE_TREE_LIMIT')
+      await this.loadTrees(frontier)
+      const next = new Set<string>()
+      for (const treeOid of frontier) prefetched.add(treeOid)
+      for (const treeOid of frontier) for (const child of this.trees.get(treeOid)!.values()) {
+        if (child.mode === '40000' && !prefetched.has(child.oid)) next.add(child.oid)
+      }
+      frontier = next
+    }
     const entries: {path: string; oid: string; mode: '100644' | '100755'}[] = []
     let visits = 0
     const walk = async (path: string, oid: string) => {
@@ -356,7 +449,11 @@ export class BatchGitStore {
   }
   private async blob(entry: TreeEntry) {
     if (!['100644', '100755'].includes(entry.mode)) stop('GIT_PATH_TYPE_INVALID')
-    if (!this.blobs.has(entry.oid)) this.blobs.set(entry.oid, (await this.objects('blob', [entry.oid]))[0])
+    if (!this.blobs.has(entry.oid)) {
+      const cached = this.proofObjects.get(entry.oid)
+      if (cached && cached.kind !== 'blob') stop('GIT_OBJECT_INVALID')
+      this.blobs.set(entry.oid, cached ? Buffer.from(cached.bytes) : (await this.objects('blob', [entry.oid]))[0])
+    }
     return { oid: entry.oid, bytes: this.blobs.get(entry.oid)! }
   }
   async regularOid(commit: string, path: string) {
@@ -413,7 +510,17 @@ export class BatchGitStore {
   }
 
   /** Walk changed subtrees from both authenticated roots. Report regular-file transitions and hash both endpoint blobs. */
-  async delta(from: string | null, to: string): Promise<RawChange[]> {
+  delta(from: string | null, to: string): Promise<RawChange[]> {
+    return this.walkDelta(from, to, 'verify-blobs')
+  }
+
+  /** Read-only scope evidence: a verified Git tree binds the name, mode and object ID, even
+   * when a separate local blob is unavailable. This does not certify the contents of that blob. */
+  treeIdentityDelta(from: string | null, to: string): Promise<RawChange[]> {
+    return this.walkDelta(from, to, 'tree-identities')
+  }
+
+  private async walkDelta(from: string | null, to: string, evidence: 'verify-blobs' | 'tree-identities'): Promise<RawChange[]> {
     await this.loadCommits(from ? [from, to] : [to])
     const changes: RawChange[] = []
     let visits = 0
@@ -430,8 +537,11 @@ export class BatchGitStore {
           if (a && b && a.mode !== b.mode) stop('GIT_PATH_TYPE_INVALID')
           await walk(path + '/', a?.oid, b?.oid); continue
         }
-        if (a) await this.blob(a)
-        if (b) await this.blob(b)
+        for (const entry of [a, b]) {
+          if (!entry) continue
+          if (evidence === 'verify-blobs') await this.blob(entry)
+          else if (!['100644', '100755'].includes(entry.mode)) stop('GIT_PATH_TYPE_INVALID')
+        }
         changes.push({ path, before: a?.oid ?? null, after: b?.oid ?? null, beforeMode: a?.mode ?? null, afterMode: b?.mode ?? null })
       }
     }
@@ -445,6 +555,19 @@ import {dirname} from 'node:path'
 import {batchAllocatedTree, checkBatchAllocation, reserveBatchAllocation, type EvidenceStore} from './evidence'
 const exportBlobLimit = 32 * 1024 * 1024
 const exportBatchBytes = 4 * 1024 * 1024
+async function verifyExportParent(parent: string, root: string) {
+  for (let cursor = parent; ; cursor = dirname(cursor)) {
+    const stat = await lstat(cursor).catch(error => {
+      if (error.code === 'ENOENT') return null
+      throw error
+    })
+    if (stat) {
+      if (!stat.isDirectory() || await realpath(cursor) !== cursor) stop('BATCH_EXPORT_INVALID')
+      return
+    }
+    if (cursor === root) stop('BATCH_EXPORT_INVALID')
+  }
+}
 async function exportRead(repository: string, args: string[], maximum = exportBlobLimit, input?: string): Promise<Buffer> {
   const lifetime = currentBatchLifetime()
   const timeout = Math.min(30_000, lifetime?.check() ?? 30_000)
@@ -486,9 +609,9 @@ export async function measureBatchFragmentSnapshots(repository: string, commits:
   await store.verify()
   return {bytes, count, snapshots: distinct.length}
 }
-/** All endpoint and intermediate snapshots share ONE authenticated read budget.
- * The endpoint reader disposes before sequential intermediate observations, each
- * of which also disposes its reader. M/D exports remain live throughout. */
+export const BATCH_HISTORICAL_WINDOW = 4
+/** Endpoints dispose before intermediate rendering. Reserve the largest possible
+ * window of intermediate snapshots in addition to the live M/D exports. */
 export async function measureBatchRenderFragments(repository: string, commits: readonly string[]) {
   if (commits.length !== 3) stop('BATCH_FRAGMENT_BINDING_INVALID')
   const [current, oldNext, target] = commits
@@ -501,29 +624,55 @@ export async function measureBatchRenderFragments(repository: string, commits: r
   for (const endpoint of measured.slice(0, endpoints.length)) {
     endpointBytes += endpoint.bytes; endpointCount += endpoint.count
   }
-  const sequential = measured.slice(endpoints.length)
+  const intermediates = measured.slice(endpoints.length)
+  const peak = (field: 'bytes' | 'count') => intermediates.map(snapshot => snapshot[field])
+    .sort((a, b) => b - a).slice(0, BATCH_HISTORICAL_WINDOW).reduce((sum, value) => sum + value, 0)
   await store.verify()
-  return {bytes: Math.max(endpointBytes, ...sequential.map(snapshot => snapshot.bytes)),
-    count: Math.max(endpointCount, ...sequential.map(snapshot => snapshot.count)),
-    snapshots: endpoints.length + sequential.length, endpoints: {bytes: endpointBytes, count: endpointCount}, sequential}
+  return {bytes: Math.max(endpointBytes, peak('bytes')), count: Math.max(endpointCount, peak('count')),
+    snapshots: endpoints.length + intermediates.length, endpoints: {bytes: endpointBytes, count: endpointCount}, intermediates}
 }
-export async function reserveBatchContentAllocation(store: EvidenceStore, inputs: {
-  masterRepository: string; master: string; devRepository: string; dev: string; sourceRepository: string; commits: readonly string[]
-}) {
+type BatchContentStores = {masterRepository: string; master: string; devRepository: string; dev: string; sourceRepository: string}
+
+/** Each simultaneous worker owns separate exports and fragment snapshots, even
+ * for identical Git objects. Check their combined peak before launching any of
+ * them. The coordinator waits for every child to exit before retaining CAS. */
+export async function reserveBatchContentWindow(store: EvidenceStore, inputs: BatchContentStores, pages: readonly (readonly string[])[]) {
+  if (pages.length < 1 || pages.length > 2 || pages.some(commits => commits.length !== 3)) stop('BATCH_CONTENT_WINDOW_INVALID')
   const master = await measureBatchExport(inputs.masterRepository, inputs.master, ['shared-docs/guides'])
   const dev = await measureBatchExport(inputs.devRepository, inputs.dev, ['content/en/guides', 'content/en/byoc',
     'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json', 'generated/en/manifests/shared-pages/guides/active.json'])
-  const fragments = await measureBatchRenderFragments(inputs.sourceRepository, inputs.commits)
-  await reserveBatchAllocation(store, master.bytes + dev.bytes + fragments.bytes, master.count + dev.count + fragments.count + 4)
+  let bytes = pages.length * (master.bytes + dev.bytes)
+  let entries = pages.length * (master.count + dev.count + 4)
+  const fragments = []
+  for (const commits of pages) {
+    const peak = await measureBatchRenderFragments(inputs.sourceRepository, commits)
+    bytes += peak.bytes
+    entries += peak.count
+    fragments.push(peak)
+  }
+  await reserveBatchAllocation(store, bytes, entries)
   return {master, dev, fragments}
 }
-/** Batch-only exporter: bound the complete next representation before creating
- * it, then recheck the filesystem before each exclusive regular-file write. */
+export async function reserveBatchContentAllocation(store: EvidenceStore, inputs: BatchContentStores & {commits: readonly string[]}) {
+  if (inputs.commits.length !== 3) stop('BATCH_FRAGMENT_BINDING_INVALID')
+  const {master, dev, fragments: [fragments]} = await reserveBatchContentWindow(store, inputs, [inputs.commits])
+  return {master, dev, fragments}
+}
+/** Bound the whole export, then reserve each chunk from the physical tree.
+ * Check free space before each exclusive file creation. */
 export async function exportBatchTree(repository: string, commit: string, roots: string[], destination: string, ownedRoot: string) {
   const measured = await measureBatchExport(repository, commit, roots)
+  const physicalRoot = await realpath(ownedRoot)
+  const rootIdentity = await lstat(physicalRoot)
+  if (!rootIdentity.isDirectory()) stop('BATCH_EXPORT_INVALID')
+  const destinationPath = join(physicalRoot, relative(ownedRoot, destination))
+  if (!destinationPath.startsWith(physicalRoot + '/')) stop('BATCH_EXPORT_INVALID')
   const reserve = async (bytes: number, entries: number) => {
-    const fs = await statfs(ownedRoot, {bigint: true})
-    checkBatchAllocation({available: Number(fs.bavail * fs.bsize), blockSize: Number(fs.bsize), existing: await batchAllocatedTree(ownedRoot)}, bytes, entries)
+    const currentRoot = await lstat(physicalRoot)
+    if (!currentRoot.isDirectory() || currentRoot.dev !== rootIdentity.dev || currentRoot.ino !== rootIdentity.ino)
+      stop('BATCH_EXPORT_INVALID')
+    const fs = await statfs(physicalRoot, {bigint: true})
+    checkBatchAllocation({available: Number(fs.bavail * fs.bsize), blockSize: Number(fs.bsize), existing: await batchAllocatedTree(physicalRoot)}, bytes, entries)
   }
   await reserve(measured.bytes, measured.count)
   // Amortize process startup without retaining the entire export in memory.
@@ -531,7 +680,7 @@ export async function exportBatchTree(repository: string, commit: string, roots:
   for (let offset = 0; offset < measured.entries.length;) {
     const frames = []
     let batchBytes = 0
-    while (offset < measured.entries.length && frames.length < 256) {
+    while (offset < measured.entries.length && frames.length < 1024) {
       const entry = measured.entries[offset]
       const header = Buffer.from(`${entry.oid} blob ${entry.bytes}\n`, 'ascii')
       const frameBytes = header.length + entry.bytes + 1
@@ -543,18 +692,27 @@ export async function exportBatchTree(repository: string, commit: string, roots:
     const raw = await exportRead(repository, ['cat-file', '--batch'], batchBytes,
       frames.map(({entry}) => entry.oid).join('\n') + '\n')
     if (raw.length !== batchBytes) stop('BATCH_EXPORT_BINDING_INVALID')
+    // Summing each path's full depth conservatively charges new directories even if they are shared.
+    await reserve(frames.reduce((sum, {entry}) => sum + entry.bytes, 0),
+      frames.reduce((sum, {entry}) => sum + entry.path.split('/').length, 1))
     let at = 0
     for (const {entry, header} of frames) {
       const start = at + header.length, end = start + entry.bytes
       const bytes = raw.subarray(start, end)
       if (!raw.subarray(at, start).equals(header) || raw[end] !== 10 ||
           createHash('sha1').update(`blob ${entry.bytes}\0`).update(bytes).digest('hex') !== entry.oid) stop('BATCH_EXPORT_BINDING_INVALID')
-      await reserve(bytes.length, entry.path.split('/').length)
-      await mkdir(dirname(join(destination, entry.path)), {recursive: true, mode: 0o700})
-      await writeFile(join(destination, entry.path), bytes, {flag: 'wx', mode: 0o600})
+      currentBatchLifetime()?.check()
+      const fs = await statfs(physicalRoot, {bigint: true})
+      checkBatchAllocation({available: Number(fs.bavail * fs.bsize), blockSize: Number(fs.bsize), existing: 0}, bytes.length, entry.path.split('/').length)
+      const target = join(destinationPath, entry.path), parent = dirname(target)
+      await verifyExportParent(parent, physicalRoot)
+      await mkdir(parent, {recursive: true, mode: 0o700})
+      if (await realpath(parent) !== parent) stop('BATCH_EXPORT_INVALID')
+      await writeFile(target, bytes, {flag: 'wx', mode: 0o600})
       at = end + 1
     }
   }
+  await reserve(0, 1)
   return measured.entries.length
 }
 

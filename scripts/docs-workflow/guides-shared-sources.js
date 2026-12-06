@@ -28,6 +28,7 @@ const renderIdentity = require('../../packages/docs-tooling/src/lark/sharedPageR
 const {HttpImageFetcher} = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/adapters/images.ts'))
 const regeneration = require('./guides-shared-regeneration')
 const {sharedGroupConfig} = require('../../packages/docs-tooling/src/lark/sharedGroups')
+const SourceIndex = require('../../packages/docs-tooling/src/lark/larkSourceIndex')
 const sharedRoot = 'shared-docs/guides'
 const groupConfig = group => sharedGroupConfig(group)
 function write(root, relative, bytes) {
@@ -230,6 +231,30 @@ async function generateSharedSources(options, dependencies = {}) {
   }
   const scratchRoot = path.resolve(scratch)
   fs.mkdirSync(scratchRoot, {recursive: true})
+  // Cache immutable read-only checks/indexes within this run while preserving per-record
+  // fallback isolation if any record carries distinct evidence or invalid state.
+  const verifiedInventories = new Set()
+  const assertInventoryOnce = (root, inventory) => {
+    if (!Array.isArray(inventory)) return fetch.assertInventory(root, inventory)
+    const key = `${root}\0${fetch.digest(JSON.stringify(inventory))}`
+    if (verifiedInventories.has(key)) return
+    fetch.assertInventory(root, inventory)
+    verifiedInventories.add(key)
+  }
+  let sharedSourceIndex = null
+  if (selected.length && sourceDir) {
+    try { sharedSourceIndex = SourceIndex.load(sourceDir) } catch { sharedSourceIndex = null }
+  }
+  let baselineActiveCache = {loaded: false, value: null}
+  const getBaselineActiveState = () => {
+    if (!baselineActiveCache.loaded) baselineActiveCache = {loaded: true, value: readActiveState(baselineRoot, group)}
+    return baselineActiveCache.value
+  }
+  let baselineSnapshotCache = {loaded: false, value: null}
+  const getBaselineSnapshot = () => {
+    if (!baselineSnapshotCache.loaded) baselineSnapshotCache = {loaded: true, value: JSON.parse(fetch.regularBytes(baselineRoot, groupPaths.snapshotPath))}
+    return baselineSnapshotCache.value
+  }
   for (const record of selected) {
     const input = data.inputs[record.record_id], page = input.identity.page
     const buildOut = path.join(scratchRoot, `build-${page}`)
@@ -240,7 +265,7 @@ async function generateSharedSources(options, dependencies = {}) {
         if (options.upstreamStatus.code !== 'SHARED_UPSTREAM_REF_MISSING') throw Object.assign(new Error('Invalid upstream setup status'), {hardStop: true})
         throw Object.assign(new Error(options.upstreamStatus.message), {code: options.upstreamStatus.code})
       }
-      fetch.assertInventory(repositoryRoot, input.evidence.files); fetch.assertInventory(baselineRoot, input.evidence.dev_files)
+      assertInventoryOnce(repositoryRoot, input.evidence.files); assertInventoryOnce(baselineRoot, input.evidence.dev_files)
       const expectedPaths = ['source.yaml', 'Variables.json', 'links.yaml', 'product-names.yaml', 'presentation/cloud-sdk-tabs.yaml', `pages/${page}/page.yaml`, `pages/${page}/lock.yaml`]
       for (const file of expectedPaths) if (!input.evidence.files.some(entry => entry.path === `${groupPaths.overlayRoot}/${file}`)) {
         throw Object.assign(new Error(`Missing pinned input: ${file}`), file === `pages/${page}/page.yaml` ? {code: 'OWNERSHIP_CONFIG_MISSING'} : {})
@@ -263,12 +288,12 @@ async function generateSharedSources(options, dependencies = {}) {
       // Never gates the lane and never triggers a re-pin (that is the repin bot's
       // separate change entry).
       const upstreamLag = upstreamLagCounts(repo, lock, source.config.track)
-      const targets = fetch.planFetchTargets({record, sourceDir, baselineRoot, rootToken, page, navigation: data.navigation, previousSnapshot: data.previous_snapshot, group})
-      const active = readActiveState(baselineRoot, group)?.pages.find(entry => entry.record === record.record_id && entry.page === page)
+      const targets = fetch.planFetchTargets({record, sourceDir, baselineRoot, rootToken, page, navigation: data.navigation, previousSnapshot: data.previous_snapshot, group, sourceIndex: sharedSourceIndex})
+      const active = getBaselineActiveState()?.pages.find(entry => entry.record === record.record_id && entry.page === page)
       let previousReceipt = null
       let previousSnapshot = null
       if (active) {
-        previousSnapshot = JSON.parse(fetch.regularBytes(baselineRoot, groupPaths.snapshotPath))
+        previousSnapshot = getBaselineSnapshot()
         const previous = previousSnapshot.records?.find(row => row.record_id === active.record && row.shared_page?.page === page)
         if (!previous) throw new Error('Active shared page has no corresponding baseline snapshot record')
         previousReceipt = readSharedReceipt(baselineRoot, previous.shared_page)

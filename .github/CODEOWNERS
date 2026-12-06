@@ -1,0 +1,4 @@
+# Code owners for localized Chinese Guides source files.
+# Temporary during Phase B/C pilot: route review requests to @liyun95 only.
+# Restore @zilliztech/techcomms (or per-page owners) when expanding in Phase D.
+/localized-docs/zh-CN/guides/ @liyun95

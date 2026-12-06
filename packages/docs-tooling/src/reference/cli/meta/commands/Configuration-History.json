@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0",
+  "category": "Configuration",
+  "group": "History",
+  "commands": [
+    {
+      "command": "zilliz history clear",
+      "h1": "clear",
+      "dir": "Configuration/Configuration-History",
+      "baseName": "History-clear",
+      "slug": "/cli/cli/History-clear",
+      "sidebarLabel": "clear",
+      "title": "clear | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v1.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation truncates the local command history file. The script holds an exclusive lock during the truncate-then-remove sequence so concurrent CLI invocations cannot lose appended records.",
+      "synopsis": "zilliz history clear\n[--force]",
+      "examples": "# Interactive (asks for confirmation)\nzilliz history clear\n\n# Non-interactive\nzilliz history clear --force",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会截断本地命令历史文件。脚本在先截断再删除的过程中持有独占锁，因此并发的 CLI 调用不会丢失已追加的记录。",
+          "options": {
+            "--force": "    跳过交互式 `[y/N]` 确认提示。非交互式脚本必须使用此选项。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はローカルのコマンド履歴ファイルを切り詰めます。truncate-then-remove シーケンス中、スクリプトは排他的ロックを保持するため、CLI の同時実行によって追加済みレコードが失われることはありません。",
+          "options": {
+            "--force": "    対話式の `[y/N]` 確認プロンプトをスキップします。非対話型スクリプトでは必須です。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--force",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Skips the interactive `[y/N]` confirmation prompt. Required for non-interactive scripts."
+        }
+      ]
+    },
+    {
+      "command": "zilliz history list",
+      "h1": "list",
+      "dir": "Configuration/Configuration-History",
+      "baseName": "History-list",
+      "slug": "/cli/cli/History-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v1.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists recent commands recorded in the local history log, ordered newest first. Each entry includes the timestamp, command line, command type, and success flag.",
+      "synopsis": "zilliz history list\n[--limit <integer>]\n[--all]",
+      "examples": "# Last 50 entries\nzilliz history list\n\n# Last 10 entries as JSON\nzilliz history list --limit 10 -o json\n\n# Full history\nzilliz history list --all",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出本地历史记录日志中记录的最近命令，并按最新优先排序。每条记录都包含时间戳、命令行、命令类型和成功标志。",
+          "options": {
+            "--limit": "    指示要显示的最大条目数。默认值：50。当设置 `--all` 时将忽略此选项。",
+            "--all": "    显示所有已记录的条目，而不是仅显示最近的 `--limit` 条。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、ローカルの履歴ログに記録された最近のコマンドを新しい順に一覧表示します。各エントリには、タイムスタンプ、コマンドライン、コマンドタイプ、成功フラグが含まれます。",
+          "options": {
+            "--limit": "    表示するエントリの最大数を示します。デフォルト: 50。`--all` が設定されている場合は無視されます。",
+            "--all": "    最新の `--limit` 件のエントリではなく、記録されたすべてのエントリを表示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--limit",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the maximum number of entries to display. Default: 50. Ignored when `--all` is set."
+        },
+        {
+          "kind": "option",
+          "flag": "--all",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Shows every recorded entry instead of the most recent `--limit` entries."
+        }
+      ]
+    },
+    {
+      "command": "zilliz history search",
+      "h1": "search",
+      "dir": "Configuration/Configuration-History",
+      "baseName": "History-search",
+      "slug": "/cli/cli/History-search",
+      "sidebarLabel": "search",
+      "title": "search | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v1.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation filters command history to entries whose command line contains the given keyword (case-insensitive substring match), ordered newest first.",
+      "synopsis": "zilliz history search\n--keyword <string>",
+      "examples": "# Find every recorded `cluster create` invocation\nzilliz history search --keyword \"cluster create\"\n\n# Find any command that mentioned a specific cluster ID\nzilliz history search --keyword inxx-1234567890ab",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会筛选命令历史记录，找出命令行中包含给定关键字的条目（不区分大小写的子字符串匹配），并按从新到旧的顺序排序。",
+          "options": {
+            "--keyword": "    指定搜索词。系统会针对已记录的命令行执行不区分大小写的子字符串匹配。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、コマンドラインに指定されたキーワードを含むエントリにコマンド履歴を絞り込みます（大文字・小文字を区別しない部分文字列一致）。新しい順に並べられます。",
+          "options": {
+            "--keyword": "    検索語を指定します。記録されたコマンドラインに対して、大文字・小文字を区別しない部分文字列一致で検索します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--keyword",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the search term. Case-insensitive substring match against the recorded command line."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1326 @@
+{
+  "schemaVersion": "1.0",
+  "category": "CloudManagement",
+  "group": "Cluster",
+  "commands": [
+    {
+      "command": "zilliz cluster create",
+      "h1": "create",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-create",
+      "slug": "/cli/cli/Cluster-create",
+      "sidebarLabel": "create",
+      "title": "create | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a new cluster.",
+      "synopsis": "zilliz cluster create\n--name <value>\n--type <serverless | free | dedicated>\n--project-id <value>\n--region <value>\n[--cu-type <Performance-optimized | Capacity-optimized | Tiered-storage>]\n[--cu-size <value>]\n[--plan <Free | Serverless | Standard | Enterprise>]\n[--replica <value>]\n[--autoscaling-cu-min <value>]\n[--autoscaling-cu-max <value>]\n[--version <value>]\n[--channel <value>]\n[--output <value>]",
+      "examples": "zilliz cluster create --name my-cluster \\\n--type serverless \\\n--region aws-us-west-2",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作将创建一个新集群。",
+          "description": "对于 Dedicated 集群，Zilliz Cloud 提供以下集群类型：**Performance-optimized、Capacity-optimized** 和 **Tiered-storage。**\n\n### Performance-optimized 集群\\{#performance-optimized-cluster}\n\n- 专为强调低延迟和高吞吐的场景设计。\n\n- 非常适合生成式 AI、推荐系统、聊天机器人等实时应用。\n\n### Capacity-optimized 集群\\{#capacity-optimized-cluster}\n\n- 专为处理海量数据集而设计，数据容量是其 Performance-optimized 对应类型的 4 倍，但搜索性能相对较弱。\n\n- 非常适合大规模非结构化数据搜索、版权检测和身份验证。\n\n### Tiered-storage 集群\\{#tiered-storage-cluster}\n\n- 最适合超大规模且对成本敏感的工作负载。\n\n- 非常适合需要以低成本存储海量数据的应用。Tiered-storage 集群的容量是 Capacity-optimized 集群的 5 倍。\n\n运行此命令时如果不带任何选项，将触发一组交互式提示。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nBYOC 项目中不可使用 Tiered-storage 集群。\n\n</Admonition>",
+          "options": {
+            "--name": "    指示集群显示名称。\n\n    该值是以字母开头、长度不超过 **255** 个字符的字母数字字符串。",
+            "--type": "    指示集群类型。\n\n    可能的值：\n\n    - `serverless`，\n\n    - `free`，以及\n\n    - `dedicated`。",
+            "--project-id": "    指示要在其中创建集群的项目。",
+            "--region": "    指示云区域。\n\n    可能的值：\n\n    - `aws-us-east-1`\n\n    - `aws-us-east-2`\n\n    - `aws-us-west-2`\n\n    - `aws-ca-central-1`\n\n    - `aws-eu-central-1`\n\n    - `aws-eu-west-1`\n\n    - `aws-ap-northeast-1`\n\n    - `aws-ap-southeast-1`\n\n    - `aws-ap-southeast-2`\n\n    - `gcp-us-west1`\n\n    - `gcp-us-east4`\n\n    - `gcp-us-central1`\n\n    - `gcp-asia-southeast1`\n\n    - `az-eastus`\n\n    - `az-eastus2`\n\n    - `az-centralus`\n\n    - `az-germanywestcentral`\n\n    - `az-northeurope`\n\n    - `az-centralindia`\n\n    <Admonition type=\"info\" title=\"Notes\">\n\n    如需了解您的 BYOC 项目中可用的区域，请咨询您的组织所有者。\n\n    </Admonition>",
+            "--cu-type": "    指示计算单元类型（仅 Dedicated）。\n\n    可能的值：\n\n    - `Performance-optimized`，\n\n    - `Capacity-optimized`，\n\n    - `Tiered-storage`。",
+            "--cu-size": "    指示计算单元数量（仅 Dedicated）。\n\n    CU 是用于并行处理数据的计算资源的基本单位，不同的 CU 类型由 CPU、内存和存储的不同组合构成。CU 的概念仅适用于 **Dedicated** 集群。\n\n    - 对于 **Standard** 项目中的 **Dedicated** 集群，其 CU 大小与副本数的乘积必须小于或等于 32。\n\n    - 对于 **Enterprise** 项目中的 **Dedicated** 集群，其 CU 大小与副本数的乘积必须小于或等于 1,024。",
+            "--plan": "    指示订阅计划（仅 Dedicated）。\n\n    可能的值：\n\n    - `Free`，\n\n    - `Serverless`，\n\n    - `Standard`，\n\n    - `Enterprise`。",
+            "--output": "    输出格式。\n\n    可能的值：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`。",
+            "--replica": "    指定副本数（仅限 Dedicated 集群）。",
+            "--autoscaling-cu-min": "    指定动态查询 CU 的最小值（仅限 Dedicated 集群；与 `--cu-size` 互斥）。",
+            "--autoscaling-cu-max": "    指定动态查询 CU 的最大值（仅限 Dedicated 集群；与 `--cu-size` 互斥）。",
+            "--version": "    指定来自 `zilliz cluster versions` 的 Milvus 版本系列（仅限 Dedicated 集群；请与 `--channel` 一起使用）。",
+            "--channel": "    指定版本通道：`GA` 或 `PUBLIC_PREVIEW`（仅限 Dedicated 集群；请与 `--version` 一起使用）。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は新しいクラスターを作成します。",
+          "description": "Dedicated クラスターについて、Zilliz Cloud は次のクラスタータイプを提供しています：**Performance-optimized、Capacity-optimized**、および **Tiered-storage**。\n\n### Performance-optimized クラスター\\{#performance-optimized-cluster}\n\n- 低レイテンシと高スループットを重視するシナリオ向けに設計されています。\n\n- 生成 AI、レコメンデーションシステム、チャットボットなどのリアルタイムアプリケーションに最適です。\n\n### Capacity-optimized クラスター\\{#capacity-optimized-cluster}\n\n- 大規模なデータセットの処理向けに設計されており、Performance-optimized クラスターの 4 倍のデータ容量を誇りますが、検索パフォーマンスは控えめです。\n\n- 大規模な非構造化データ検索、著作権検出、本人確認に最適です。\n\n### Tiered-storage クラスター\\{#tiered-storage-cluster}\n\n- 超大規模でコスト重視のワークロードに最適です。\n\n- 大量のデータを低コストで保存する必要があるアプリケーションに最適です。Tiered-storage クラスターの容量は、Capacity-optimized クラスターの 5 倍です。\n\nこのコマンドをオプションなしで実行すると、一連の対話型プロンプトが開始されます。\n\n<Admonition type=\"info\" title=\"Notes\">\n\nTiered-storage クラスターは BYOC プロジェクトでは利用できません。\n\n</Admonition>",
+          "options": {
+            "--name": "    クラスターの表示名を指定します。 \n\n    値は、英字で始まる 255 文字以内の英数字文字列です。",
+            "--type": "    クラスタータイプを指定します。 \n\n    使用可能な値:\n\n    - `serverless`,\n\n    - `free`,  および\n\n    - `dedicated`.",
+            "--project-id": "    クラスターを作成するプロジェクトを指定します。",
+            "--region": "    クラウドリージョンを指定します。\n\n    使用可能な値:\n\n    - `aws-us-east-1`\n\n    - `aws-us-east-2`\n\n    - `aws-us-west-2`\n\n    - `aws-ca-central-1`\n\n    - `aws-eu-central-1`\n\n    - `aws-eu-west-1`\n\n    - `aws-ap-northeast-1`\n\n    - `aws-ap-southeast-1`\n\n    - `aws-ap-southeast-2`\n\n    - `gcp-us-west1`\n\n    - `gcp-us-east4`\n\n    - `gcp-us-central1`\n\n    - `gcp-asia-southeast1`\n\n    - `az-eastus`\n\n    - `az-eastus2`\n\n    - `az-centralus`\n\n    - `az-germanywestcentral`\n\n    - `az-northeurope`\n\n    - `az-centralindia`\n\n    <Admonition type=\"info\" title=\"Notes\">\n\n    BYOC プロジェクトで利用可能なリージョンについては、組織のオーナーに確認してください。\n\n    </Admonition>",
+            "--cu-type": "    コンピュートユニットのタイプを指定します（dedicated のみ）。 \n\n    使用可能な値: \n\n    - `Performance-optimized`,\n\n    - `Capacity-optimized`,\n\n    - `Tiered-storage`.",
+            "--cu-size": "    コンピュートユニットの数を指定します（dedicated のみ）。\n\n    CU は、データの並列処理に使用されるコンピュートリソースの基本単位であり、CU タイプごとに CPU、メモリ、ストレージの組み合わせが異なります。CU の概念は **Dedicated** クラスターにのみ適用されます。\n\n    - **Standard** プロジェクト内の **Dedicated** クラスターでは、CU サイズとレプリカ数の積は 32 以下である必要があります。\n\n    - **Enterprise** プロジェクト内の **Dedicated** クラスターでは、CU サイズとレプリカ数の積は 1,024 以下である必要があります。",
+            "--plan": "    サブスクリプションプランを指定します（dedicated のみ）。 \n\n    使用可能な値: \n\n    - `Free`,\n\n    - `Serverless`,\n\n    - `Standard`,\n\n    - `Enterprise`.",
+            "--output": "    出力形式。 \n\n    使用可能な値: \n\n    - `json`,\n\n    - `table`,\n\n    - `text`.",
+            "--replica": "    レプリカ数を指定します（Dedicated クラスターのみ）。",
+            "--autoscaling-cu-min": "    動的クエリ CU の最小値を指定します（Dedicated クラスターのみ。`--cu-size` とは併用できません）。",
+            "--autoscaling-cu-max": "    動的クエリ CU の最大値を指定します（Dedicated クラスターのみ。`--cu-size` とは併用できません）。",
+            "--version": "    `zilliz cluster versions` で取得した Milvus バージョン系統を指定します（Dedicated クラスターのみ。`--channel` と併用します）。",
+            "--channel": "    バージョンチャネルを指定します: `GA` または `PUBLIC_PREVIEW`（Dedicated クラスターのみ。`--version` と併用します）。"
+          }
+        }
+      },
+      "description": "Regarding dedicated clusters, Zilliz Cloud offers the following cluster types: **Performance-optimized, Capacity-optimized**, and **Tiered-storage.**\n\n### Performance-optimized cluster\\{#performance-optimized-cluster}\n\n- Tailored for scenarios emphasizing low latency and high throughput.\n\n- Ideal for real-time applications like generative AI, recommendation systems, chatbots, and more.\n\n### Capacity-optimized cluster\\{#capacity-optimized-cluster}\n\n- Crafted for handling vast datasets, boasting 4 times the data capacity of its Performance-optimized counterpart, albeit with subdued search performance.\n\n- Ideal for large-scale unstructured data search, copyright detection, and identity verification.\n\n### Tiered-storage cluster\\{#tiered-storage-cluster}\n\n- Best for ultra-large-scale, cost-sensitive workloads.\n\n- Ideal for applications that need to store massive volumes of data at a low cost. The capacity of a Tiered-storage cluster is 5 times that of a Capacity-optimized cluster.\n\nRunning this command without any options triggers a set of interactive prompts.\n\n<Admonition type=\"info\" title=\"Notes\">\n\nTiered-storage clusters are unavailable in BYOC projects.\n\n</Admonition>",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the cluster display name. \n\n    The value is an alphanumeric string of no more than **255** characters that starts with a letter."
+        },
+        {
+          "kind": "option",
+          "flag": "--type",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the cluster type. \n\n    Possible values:\n\n    - `serverless`,\n\n    - `free`,  and\n\n    - `dedicated`."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the project to create the cluster in."
+        },
+        {
+          "kind": "option",
+          "flag": "--region",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a cloud region.\n\n    Possible values:\n\n    - `aws-us-east-1`\n\n    - `aws-us-east-2`\n\n    - `aws-us-west-2`\n\n    - `aws-ca-central-1`\n\n    - `aws-eu-central-1`\n\n    - `aws-eu-west-1`\n\n    - `aws-ap-northeast-1`\n\n    - `aws-ap-southeast-1`\n\n    - `aws-ap-southeast-2`\n\n    - `gcp-us-west1`\n\n    - `gcp-us-east4`\n\n    - `gcp-us-central1`\n\n    - `gcp-asia-southeast1`\n\n    - `az-eastus`\n\n    - `az-eastus2`\n\n    - `az-centralus`\n\n    - `az-germanywestcentral`\n\n    - `az-northeurope`\n\n    - `az-centralindia`\n\n    <Admonition type=\"info\" title=\"Notes\">\n\n    For available regions in your BYOC project, consult with your organization owner.\n\n    </Admonition>"
+        },
+        {
+          "kind": "option",
+          "flag": "--cu-type",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the compute unit type (dedicated only). \n\n    Possible Values: \n\n    - `Performance-optimized`,\n\n    - `Capacity-optimized`,\n\n    - `Tiered-storage`."
+        },
+        {
+          "kind": "option",
+          "flag": "--cu-size",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of compute units (dedicated only).\n\n    A CU is the basic unit of compute resources used for parallel processing of data, and different CU types comprise varying combinations of CPU, memory, and storage. The concept of CU only applies to **Dedicated** clusters.\n\n    - For a **Dedicated** cluster in a **Standard** project, the product of its CU size and the number of replicas must be less than or equal to 32.\n\n    - For a **Dedicated** cluster in an **Enterprise** project, the product of its CU size and the number of replicas must be less than or equal to 1,024."
+        },
+        {
+          "kind": "option",
+          "flag": "--plan",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the subscription plan (dedicated only). \n\n    Possible values: \n\n    - `Free`,\n\n    - `Serverless`,\n\n    - `Standard`,\n\n    - `Enterprise`."
+        },
+        {
+          "kind": "option",
+          "flag": "--replica",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of replicas (dedicated clusters only)."
+        },
+        {
+          "kind": "option",
+          "flag": "--autoscaling-cu-min",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the minimum Dynamic Query CU (dedicated clusters only; mutually exclusive with `--cu-size`)."
+        },
+        {
+          "kind": "option",
+          "flag": "--autoscaling-cu-max",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the maximum Dynamic Query CU (dedicated clusters only; mutually exclusive with `--cu-size`)."
+        },
+        {
+          "kind": "option",
+          "flag": "--version",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the Milvus version family from `zilliz cluster versions` (dedicated clusters only; use it with `--channel`)."
+        },
+        {
+          "kind": "option",
+          "flag": "--channel",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the version channel: `GA` or `PUBLIC_PREVIEW` (dedicated clusters only; use it with `--version`)."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Output format. \n\n    Possible values: \n\n    - `json`,\n\n    - `table`,\n\n    - `text`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz cluster delete",
+      "h1": "delete",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-delete",
+      "slug": "/cli/cli/Cluster-delete",
+      "sidebarLabel": "delete",
+      "title": "delete | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation deletes a cluster. This action is irreversible.",
+      "synopsis": "zilliz cluster delete\n--cluster-id <value>\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz cluster delete --cluster-id in01-xxxxxxxxxxxx\n\n# Skip confirmation prompt\nzilliz cluster delete --cluster-id in01-xxxxxxxxxxxx -y",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会删除集群。此操作不可逆。",
+          "description": "删除集群也会清除其中存储的数据。请谨慎操作。在不带任何选项的情况下运行此命令，会触发一组交互式提示。",
+          "options": {
+            "--cluster-id": "    指定要删除的集群 ID，格式类似于 `inxx-xxxxx`。\n\n    如果集群是使用 `zilliz context set` 配置的，则在未配置此选项时会自动应用该配置。",
+            "--output": "    指定输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--yes": "    指定是否跳过确认提示。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はクラスターを削除します。このアクションは元に戻せません。",
+          "description": "クラスターを削除すると、保存されているデータも消去されます。十分に注意して実行してください。オプションを指定せずにこのコマンドを実行すると、一連の対話型プロンプトが表示されます。",
+          "options": {
+            "--cluster-id": "    削除するクラスターの ID を示します。これは `inxx-xxxxx` に似た形式です。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを設定しなくても自動的に適用されます。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--yes": "    確認プロンプトをスキップするかどうかを示します。"
+          }
+        }
+      },
+      "description": "Removing a cluster also wipes out the data that it stores. Please exercise with caution. Running this command without any options triggers a set of interactive prompts.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the cluster to delete, which is similar to `inxx-xxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to skip the confirmation prompt."
+        }
+      ]
+    },
+    {
+      "command": "zilliz cluster describe",
+      "h1": "describe",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-describe",
+      "slug": "/cli/cli/Cluster-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets details of a cluster.",
+      "synopsis": "zilliz cluster describe\n--cluster-id <value>\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz cluster describe --cluster-id in01-xxxxxxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作获取集群的详细信息。",
+          "description": "此命令返回集群的详细信息，包括：\n\n- 集群显示名称（`clusterName`），\n\n- 其所属项目的 ID（`projectId`），\n\n- 其所在区域（`regionId`），\n\n- 其使用的订阅计划（`plan`），\n\n- 其当前状态（`status`），\n\n- 其公网和私网连接 Endpoint（`connectAddress` 和 `privateLinkAddress`），\n\n- 其创建时间（`createTime`），\n\n- 其副本数（`replica`），\n\n- 其 CU 大小（`cuSize`，对于免费和 Serverless 集群，该值始终为 0），\n\n- 其存储大小（`storageSize`）和部署选项（`deploymentOption`），\n\n- 已创建的备份数量（`snapshotNumber`，对于免费和 Serverless 集群，该值始终为 0），\n\n- 为其配置的自动扩缩容策略（`autoscaling`）。",
+          "options": {
+            "--cluster-id": "    表示集群 ID。例如，`in01-xxxxxxxxxxxx`。\n\n    如果某个集群使用 `zilliz context set` 进行配置，则在未配置此选项时会自动应用它。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はクラスターの詳細を取得します。",
+          "description": "このコマンドは、以下を含むクラスターの詳細を返します。\n\n- クラスターの表示名（`clusterName`）\n\n- 所属するプロジェクトの ID（`projectId`）\n\n- 配置されているリージョン（`regionId`）\n\n- 使用しているサブスクリプションプラン（`plan`）\n\n- 現在のステータス（`status`）\n\n- パブリックおよびプライベート接続エンドポイント（`connectAddress` および `privateLinkAddress`）\n\n- 作成された時刻（`createTime`）\n\n- レプリカ数（`replica`）\n\n- CU サイズ（`cuSize`、無料クラスターおよびサーバーレスクラスターでは常に 0）\n\n- ストレージサイズ（`storageSize`）およびデプロイオプション（`deploymentOption`）\n\n- 作成されたバックアップ数（`snapshotNumber`、無料クラスターおよびサーバーレスクラスターでは常に 0）\n\n- 設定されているオートスケーリングポリシー（`autoscaling`）",
+          "options": {
+            "--cluster-id": "    クラスター ID を指定します。例: `in01-xxxxxxxxxxxx`。\n\n    クラスターが `zilliz context set` を使用して設定されている場合、このオプションを指定しなくても自動的に適用されます。",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`\n\n    - `table`\n\n    - `text`\n\n    - `yaml`\n\n    - `csv`",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "description": "This command returns the details of a cluster, including \n\n- The cluster display name (`clusterName`),\n\n- The ID of the project it belongs to (`projectId`),\n\n- The region it is located in (`regionId`),\n\n- The subscription plan it uses (`plan`),\n\n- Its current status (`status`),\n\n- Its public and private connection endpoints (`connectAddress` and `privateLinkAddress`),\n\n- The time it was created (`createTime`),\n\n- The number of replicas it has (`replica`),\n\n- Its CU size (`cuSize`, the value is always 0 for free and serverless clusters),\n\n- Its storage size (`storageSize`) and deployment option (`deploymentOption`),\n\n- The number of created backups (`snapshotNumber`, the value is always 0 for free and serverless clusters),\n\n- The autoscaling policies (`autoscaling`) that are configured for it.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a cluster ID. For example, `in01-xxxxxxxxxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz cluster list",
+      "h1": "list",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-list",
+      "slug": "/cli/cli/Cluster-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists all clusters.",
+      "synopsis": "zilliz cluster list\n[--page-size <value>]\n[--page <value>]\n[--region-id <value>]\n[--project-id <value>]\n[--output <value>]\n[--query <value>]\n[--no-header]\n[--all]",
+      "examples": "# List all clusters\nzilliz cluster list\n\n# Fetch all pages\nzilliz cluster list --all",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出所有集群。",
+          "description": "此命令会为列出的每个集群返回以下字段：\n\n- `clusterId`\n\n- `clusterName`\n\n- `description`\n\n- `regionId`\n\n- `cuType`\n\n- `plan`\n\n- `cuSize`\n\n- `status`",
+          "options": {
+            "--page-size": "    表示每页条目数。默认值为 **10**。",
+            "--page": "    表示页码。默认值为 **1**。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。",
+            "--all": "    表示是否获取所有页面。",
+            "--region-id": "    按区域 ID 筛选集群，例如 `aws-us-east-1`。",
+            "--project-id": "    按项目 ID 筛选集群。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はすべてのクラスターを一覧表示します。",
+          "description": "このコマンドは、一覧表示された各クラスターについて以下のフィールドを返します。\n\n- `clusterId`\n\n- `clusterName`\n\n- `description`\n\n- `regionId`\n\n- `cuType`\n\n- `plan`\n\n- `cuSize`\n\n- `status`",
+          "options": {
+            "--page-size": "    1ページあたりの項目数を示します。デフォルト値は **10** です。",
+            "--page": "    ページ番号を示します。デフォルト値は **1** です。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--all": "    すべてのページを取得するかどうかを示します。",
+            "--region-id": "    リージョン ID でクラスターを絞り込みます（例: `aws-us-east-1`）。",
+            "--project-id": "    プロジェクト ID でクラスターを絞り込みます。"
+          }
+        }
+      },
+      "description": "This command returns the following fields for each listed cluster:\n\n- `clusterId`\n\n- `clusterName`\n\n- `description`\n\n- `regionId`\n\n- `cuType`\n\n- `plan`\n\n- `cuSize`\n\n- `status`",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--page-size",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the items per page. The value defaults to **10**."
+        },
+        {
+          "kind": "option",
+          "flag": "--page",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the page number. The value defaults to **1**."
+        },
+        {
+          "kind": "option",
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Filters clusters by region ID, for example `aws-us-east-1`."
+        },
+        {
+          "kind": "option",
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Filters clusters by project ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--all",
+          "aliases": [
+            "-a"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to fetch all pages."
+        }
+      ]
+    },
+    {
+      "command": "zilliz cluster metrics",
+      "h1": "metrics",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-metrics",
+      "slug": "/cli/cli/Cluster-metrics",
+      "sidebarLabel": "metrics",
+      "title": "metrics | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation queries cluster performance metrics (QPS, latency, storage, etc.).",
+      "synopsis": "zilliz cluster metrics\n--cluster-id <value>\n--metric <value>\n[--period <value>]\n[--start <value>]\n[--end <value>]\n[--granularity <value>]\n[--output <value>]",
+      "examples": "zilliz cluster metrics -m READ_VCU -m WRITE_VCU",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于查询集群性能指标（QPS、延迟、存储等）。",
+          "description": "Zilliz Cloud 将指标划分为以下层级：\n\n- **组织级指标**：反映所有项目范围内的账户整体状态（例如许可证额度、使用量）。\n\n- **集群级指标**：反映各个集群中的资源使用情况、性能和数据。\n\n- **Collection 级指标**：按 Collection 细分的集群指标子集，可帮助您定位性能问题，并为单个 Collection 规划容量。\n\n运行此命令时如果不带任何选项，将触发一组交互式提示，引导您设置该命令。",
+          "options": {
+            "--cluster-id": "    表示集群 ID。例如，`in01-xxxxxxxxxxxx`。\n\n    如果使用 `zilliz context set` 配置了集群，则在未配置此选项时会自动应用该配置。",
+            "--metric": "    表示指标名称。您可以在另一个此选项后继续追加，以配置多个指标名称。\n\n    资源指标：\n\n    - `CU_COMPUTATION`\n\n    - `CU_CAPACITY`\n\n    - `CU_SIZE`\n\n    - `REPLICA_COUNT`\n\n    - `STORAGE`\n\n    QPS 指标：\n\n    - `SEARCH_QPS`\n\n    - `QUERY_QPS`\n\n    - `INSERT_QPS`\n\n    - `UPSERT_QPS`\n\n    - `DELETE_QPS`\n\n    - `BULK_INSERT_QPS`\n\n    延迟指标：\n\n    - `SEARCH_LATENCY_AVG`\n\n    - `SEARCH_LATENCY_P99`\n\n    - `QUERY_LATENCY_AVG`\n\n    - `QUERY_LATENCY_P99`\n\n    - `INSERT_LATENCY_AVG`\n\n    - `INSERT_LATENCY_P99`\n\n    - `UPSERT_LATENCY_AVG`\n\n    - `UPSERT_LATENCY_P99`\n\n    - `DELETE_LATENCY_AVG`\n\n    - `DELETE_LATENCY_P99`\n\n    VPS 指标：\n\n    - `SEARCH_VPS`\n\n    - `INSERT_VPS`\n\n    - `UPSERT_VPS`\n\n    - `DELETE_VPS`\n\n    - `BULK_INSERT_VPS`\n\n    失败率指标：\n\n    - `SEARCH_FAIL_RATE`\n\n    - `QUERY_FAIL_RATE`\n\n    - `INSERT_FAIL_RATE`\n\n    - `UPSERT_FAIL_RATE`\n\n    - `DELTE_FAIL_RATE`\n\n    - `BULK_INSERT_FAIL_RATE`\n\n    数据指标：\n\n    - `ENTITIES`\n\n    - `ENTITIES_LOADED`\n\n    - `ENTITIES_INDEXED`\n\n    - `COLLECTIONS`\n\n    - `SLOW_QURIES`\n\n    Serverless 指标：\n\n    - `READ_VCU`\n\n    - `WRITE_VCU`",
+            "--period": "    表示从现在开始的相对时间段。\n\n    天使用 `d`，月使用 `m`。默认值为 `1h`，表示统计接下来一小时内收集的数据。",
+            "--start": "    表示时间范围的开始时间。例如，`2026-03-01` 或 `2026-03-01T10:00:00Z`。",
+            "--end": "    表示时间范围的结束时间。例如，`2026-03-15` 或 `2026-03-15T18:00:00Z`。",
+            "--granularity": "    表示数据点间隔。例如，`30s`、`5m`、`1h`。此选项默认值为 `auto`。",
+            "--output": "    表示输出格式。省略此选项时，结果将显示为终端内的盲文图表可视化形式（自 v1.3.1 起）。显式值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はクラスターのパフォーマンスメトリクス（QPS、レイテンシ、ストレージなど）を照会します。",
+          "description": "Zilliz Cloud では、メトリクスは次のレベルに整理されています。\n\n- **組織レベルのメトリクス**: すべてのプロジェクトにわたる、アカウント全体の状態（例: ライセンスクレジット、使用状況）を反映します。\n\n- **クラスターレベルのメトリクス**: 個々のクラスター内のリソース使用状況、パフォーマンス、およびデータを反映します。\n\n- **コレクションレベルのメトリクス**: コレクションごとに分類されたクラスターメトリクスのサブセットで、個々のコレクションのパフォーマンス問題の特定や容量計画に役立ちます。\n\nこのコマンドをオプションなしで実行すると、コマンドを設定するための対話型プロンプトが表示されます。",
+          "options": {
+            "--cluster-id": "    クラスター ID を指定します。例: `in01-xxxxxxxxxxxx`。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを設定しなくても自動的に適用されます。",
+            "--metric": "    メトリクス名を指定します。このオプションを複数回指定することで、複数のメトリクス名を設定できます。\n\n    リソースメトリクス:\n\n    - `CU_COMPUTATION`\n\n    - `CU_CAPACITY`\n\n    - `CU_SIZE`\n\n    - `REPLICA_COUNT`\n\n    - `STORAGE`\n\n    QPS メトリクス:\n\n    - `SEARCH_QPS`\n\n    - `QUERY_QPS`\n\n    - `INSERT_QPS`\n\n    - `UPSERT_QPS`\n\n    - `DELETE_QPS`\n\n    - `BULK_INSERT_QPS`\n\n    レイテンシメトリクス:\n\n    - `SEARCH_LATENCY_AVG`\n\n    - `SEARCH_LATENCY_P99`\n\n    - `QUERY_LATENCY_AVG`\n\n    - `QUERY_LATENCY_P99`\n\n    - `INSERT_LATENCY_AVG`\n\n    - `INSERT_LATENCY_P99`\n\n    - `UPSERT_LATENCY_AVG`\n\n    - `UPSERT_LATENCY_P99`\n\n    - `DELETE_LATENCY_AVG`\n\n    - `DELETE_LATENCY_P99`\n\n    VPS メトリクス:\n\n    - `SEARCH_VPS`\n\n    - `INSERT_VPS`\n\n    - `UPSERT_VPS`\n\n    - `DELETE_VPS`\n\n    - `BULK_INSERT_VPS`\n\n    失敗率メトリクス:\n\n    - `SEARCH_FAIL_RATE`\n\n    - `QUERY_FAIL_RATE`\n\n    - `INSERT_FAIL_RATE`\n\n    - `UPSERT_FAIL_RATE`\n\n    - `DELTE_FAIL_RATE`\n\n    - `BULK_INSERT_FAIL_RATE`\n\n    データメトリクス:\n\n    - `ENTITIES`\n\n    - `ENTITIES_LOADED`\n\n    - `ENTITIES_INDEXED`\n\n    - `COLLECTIONS`\n\n    - `SLOW_QURIES`\n\n    Serverless メトリクス:\n\n    - `READ_VCU`\n\n    - `WRITE_VCU`",
+            "--period": "    現在時刻からの相対的な期間を指定します。 \n\n    日には `d`、月には `m` を使用します。デフォルト値は `1h` で、次の 1 時間以内に収集された統計を示します。",
+            "--start": "    時間範囲の開始時刻を指定します。例: `2026-03-01` または `2026-03-01T10:00:00Z`。",
+            "--end": "    時間範囲の終了時刻を指定します。例: `2026-03-15` または `2026-03-15T18:00:00Z`。",
+            "--granularity": "    データポイントの間隔を指定します。例: `30s`、`5m`、`1h`。このオプションのデフォルト値は `auto` です。",
+            "--output": "    出力形式を指定します。このオプションを省略すると、結果はターミナル内の点字チャート可視化として表示されます（v1.3.1 以降）。明示的に指定できる値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`."
+          }
+        }
+      },
+      "description": "Zilliz Cloud organizes metrics into the following levels:\n\n- **Organization-level metrics**: Reflect account-wide status (e.g., license credits, usage) across all projects.\n\n- **Cluster-level metrics**: Reflect resource usage, performance, and data within individual clusters.\n\n- **Collection-level metrics**: A subset of cluster metrics broken down per collection, helping you pinpoint performance issues and plan capacity for individual collections.\n\nRunning this command without any options triggers a set of interactive prompts for you to set up the command.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates a cluster ID. For example, `in01-xxxxxxxxxxxx`.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--metric",
+          "aliases": [
+            "-m"
+          ],
+          "type": "array",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the metric name(s). You can chain this option after another to configure multiple metric names.\n\n    Resource metrics:\n\n    - `CU_COMPUTATION`\n\n    - `CU_CAPACITY`\n\n    - `CU_SIZE`\n\n    - `REPLICA_COUNT`\n\n    - `STORAGE`\n\n    QPS metrics:\n\n    - `SEARCH_QPS`\n\n    - `QUERY_QPS`\n\n    - `INSERT_QPS`\n\n    - `UPSERT_QPS`\n\n    - `DELETE_QPS`\n\n    - `BULK_INSERT_QPS`\n\n    Latency metrics:\n\n    - `SEARCH_LATENCY_AVG`\n\n    - `SEARCH_LATENCY_P99`\n\n    - `QUERY_LATENCY_AVG`\n\n    - `QUERY_LATENCY_P99`\n\n    - `INSERT_LATENCY_AVG`\n\n    - `INSERT_LATENCY_P99`\n\n    - `UPSERT_LATENCY_AVG`\n\n    - `UPSERT_LATENCY_P99`\n\n    - `DELETE_LATENCY_AVG`\n\n    - `DELETE_LATENCY_P99`\n\n    VPS metrics:\n\n    - `SEARCH_VPS`\n\n    - `INSERT_VPS`\n\n    - `UPSERT_VPS`\n\n    - `DELETE_VPS`\n\n    - `BULK_INSERT_VPS`\n\n    Failure rate metrics:\n\n    - `SEARCH_FAIL_RATE`\n\n    - `QUERY_FAIL_RATE`\n\n    - `INSERT_FAIL_RATE`\n\n    - `UPSERT_FAIL_RATE`\n\n    - `DELTE_FAIL_RATE`\n\n    - `BULK_INSERT_FAIL_RATE`\n\n    Data metrics:\n\n    - `ENTITIES`\n\n    - `ENTITIES_LOADED`\n\n    - `ENTITIES_INDEXED`\n\n    - `COLLECTIONS`\n\n    - `SLOW_QURIES`\n\n    Serverless metrics:\n\n    - `READ_VCU`\n\n    - `WRITE_VCU`"
+        },
+        {
+          "kind": "option",
+          "flag": "--period",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a relative time period from now. \n\n    Uses `d` for days, `m` for months. The value defaults to `1h`, indicating that the statistics are collected within the next hour."
+        },
+        {
+          "kind": "option",
+          "flag": "--start",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the start time of a time range. For example, `2026-03-01` or `2026-03-01T10:00:00Z`."
+        },
+        {
+          "kind": "option",
+          "flag": "--end",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the end time of a time range. For example, `2026-03-15` or `2026-03-15T18:00:00Z`."
+        },
+        {
+          "kind": "option",
+          "flag": "--granularity",
+          "aliases": [
+            "-g"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the data point interval. For example, `30s`, `5m`, `1h`. This option defaults to `auto`."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. When this option is omitted, results are rendered as an in-terminal Braille chart visualization (since v1.3.1). Explicit values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz cluster modify",
+      "h1": "modify",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-modify",
+      "slug": "/cli/cli/Cluster-modify",
+      "sidebarLabel": "modify",
+      "title": "modify | Cloud",
+      "order": 6,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation modifies a cluster configuration, such as scaling the number of allocated CUs or the number of replicas to create.",
+      "synopsis": "zilliz cluster modify\n--cluster-id <value>\n[--cu-size <value>]\n[--replica <value>]\n[--output <value>]\n[--query <value>]\n[--no-header]\n[--body <value>]",
+      "examples": "# Scale to 2 CUs\nzilliz cluster modify --cluster-id in01-xxxxxxxxxxxx --cu-size 2\n\n# Set replicas\nzilliz cluster modify --cluster-id in01-xxxxxxxxxxxx --replica 2",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于修改集群配置，例如扩缩容已分配的 CU 数量或要创建的副本数。",
+          "description": "您可以使用此命令更改指定集群的 CU 规格和副本数量。此命令仅适用于 Dedicated 集群。\n\n运行",
+          "options": {
+            "--cluster-id": "    表示要修改的集群 ID。\n\n    如果集群是使用 `zilliz context set` 配置的，则在未配置此选项时会自动应用。",
+            "--cu-size": "    表示此操作后的计算单元（CU）数量。\n\n    CU 是用于数据并行处理的计算资源基本单位，不同类型的 CU 由不同组合的 CPU、内存和存储构成。CU 的概念仅适用于 **Dedicated** 集群。\n\n    - 对于 **Standard** 项目中的 **Dedicated** 集群，其 CU 规格与副本数量的乘积必须小于或等于 32。\n\n    - 对于 **Enterprise** 项目中的 **Dedicated** 集群，其 CU 规格与副本数量的乘积必须小于或等于 1,024。",
+            "--replica": "    表示此操作后的副本数量。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。",
+            "--body": "    表示与以下 Schema 匹配的 JSON 负载。有关具体示例，请参见 [修改集群](/reference/restful/modify-cluster-v2)。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"modify cluster\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"cuSize\": {\n                \"type\": \"integer\",\n                \"minimum\": 1,\n                \"maximum\": 1024\n            },\n            \"replica\": {\n                \"type\": \"integer\",\n                \"minimum\": 1,\n                \"maximum\": 1024\n            }\n        },\n        \"required\": [\n            \"cuSize\"\n        ]\n    }\n    ```"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作では、割り当てられた CU 数や作成するレプリカ数のスケーリングなど、クラスターの設定を変更します。",
+          "description": "このコマンドを使用すると、指定したクラスターの CU サイズとレプリカ数を変更できます。このコマンドは Dedicated クラスターにのみ適用されます。\n\n実行中",
+          "options": {
+            "--cluster-id": "    変更するクラスターの ID を示します。\n\n    クラスターが `zilliz context set` を使用して設定されている場合、このオプションを設定しなくても自動的に適用されます。",
+            "--cu-size": "    この操作後のコンピュートユニット（CU）数を示します。\n\n    CU は、データの並列処理に使用される計算リソースの基本単位であり、CU のタイプごとに CPU、メモリ、ストレージの組み合わせが異なります。CU の概念は **Dedicated** クラスターにのみ適用されます。\n\n    - **Standard** プロジェクト内の **Dedicated** クラスターでは、CU サイズとレプリカ数の積は 32 以下である必要があります。\n\n    - **Enterprise** プロジェクト内の **Dedicated** クラスターでは、CU サイズとレプリカ数の積は 1,024 以下である必要があります。",
+            "--replica": "    この操作後のレプリカ数を示します。",
+            "--output": "    出力形式を示します。指定可能な値は次のとおりです。\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--body": "    Indicates the JSON payload that match the following スキーマ. For concrete examples, refer to [Modify クラスター](/reference/restful/modify-cluster-v2).\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"modify cluster\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"cuSize\": {\n                \"type\": \"integer\",\n                \"minimum\": 1,\n                \"maximum\": 1024\n            },\n            \"replica\": {\n                \"type\": \"integer\",\n                \"minimum\": 1,\n                \"maximum\": 1024\n            }\n        },\n        \"required\": [\n            \"cuSize\"\n        ]\n    }\n    ```"
+          }
+        }
+      },
+      "description": "You can change the CU size and number of replicas of the specified cluster using this command. This command applies only to Dedicated clusters.\n\nRunning",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the cluster to modify.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--cu-size",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of compute units (CUs) after this operation.\n\n    A CU is the basic unit of compute resources used for parallel processing of data, and different CU types comprise varying combinations of CPU, memory, and storage. The concept of CU only applies to **Dedicated** clusters.\n\n    - For a **Dedicated** cluster in a **Standard** project, the product of its CU size and the number of replicas must be less than or equal to 32.\n\n    - For a **Dedicated** cluster in an **Enterprise** project, the product of its CU size and the number of replicas must be less than or equal to 1,024."
+        },
+        {
+          "kind": "option",
+          "flag": "--replica",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the number of replicas after this operation."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JSON payload that match the following schema. For concrete examples, refer to [Modify Cluster](/reference/restful/modify-cluster-v2).\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"modify cluster\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"cuSize\": {\n                \"type\": \"integer\",\n                \"minimum\": 1,\n                \"maximum\": 1024\n            },\n            \"replica\": {\n                \"type\": \"integer\",\n                \"minimum\": 1,\n                \"maximum\": 1024\n            }\n        },\n        \"required\": [\n            \"cuSize\"\n        ]\n    }\n    ```"
+        }
+      ]
+    },
+    {
+      "command": "zilliz cluster providers",
+      "h1": "providers",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-providers",
+      "slug": "/cli/cli/Cluster-providers",
+      "sidebarLabel": "providers",
+      "title": "providers | Cloud",
+      "order": 7,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists all applicable cloud providers.",
+      "synopsis": "zilliz cluster providers\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz cluster providers",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出所有适用的云服务提供商。",
+          "options": {
+            "--output": "    指定输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、適用可能なすべてのクラウドプロバイダーを一覧表示します。",
+          "options": {
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz cluster regions",
+      "h1": "regions",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-regions",
+      "slug": "/cli/cli/Cluster-regions",
+      "sidebarLabel": "regions",
+      "title": "regions | Cloud",
+      "order": 8,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists all available regions for a cloud provider.",
+      "synopsis": "zilliz cluster regions\n--cloud-id <value>\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "# List all regions\nzilliz cluster regions\n\n# List AWS regions only\nzilliz cluster regions --cloud-id aws",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出云服务提供商的所有可用区域。",
+          "options": {
+            "--cloud-id": "    表示云服务提供商。可能的值包括：`aws`、`gcp` 和 `azure`。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、クラウドプロバイダーで利用可能なすべてのリージョンを一覧表示します。",
+          "options": {
+            "--cloud-id": "    クラウドプロバイダーを指定します。指定可能な値は次のとおりです: `aws`、`gcp`、`azure`。",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cloud-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a cloud provider. Possible values are: `aws`, `gcp`, and `azure`."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz cluster resume",
+      "h1": "resume",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-resume",
+      "slug": "/cli/cli/Cluster-resume",
+      "sidebarLabel": "resume",
+      "title": "resume | Cloud",
+      "order": 9,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation resumes a suspended cluster.",
+      "synopsis": "zilliz cluster resume\n--cluster-id <value>\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz cluster resume --cluster-id in01-xxxxxxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于恢复已暂停的集群。",
+          "options": {
+            "--cluster-id": "    指定要恢复的集群 ID。\n\n    如果某个集群使用 `zilliz context set` 进行配置，则在未配置此选项时会自动应用。",
+            "--output": "    指定输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は一時停止中のクラスターを再開します。",
+          "options": {
+            "--cluster-id": "    再開するクラスターの ID を示します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションが未設定でも自動的に適用されます。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the cluster to resume.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz cluster suspend",
+      "h1": "suspend",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-suspend",
+      "slug": "/cli/cli/Cluster-suspend",
+      "sidebarLabel": "suspend",
+      "title": "suspend | Cloud",
+      "order": 10,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation suspends a running cluster. Suspending stops compute charges.",
+      "synopsis": "zilliz cluster suspend\n--cluster-id <value>\n[--output <value>]\n[--query <value>]\n[--no-header]",
+      "examples": "zilliz cluster suspend --cluster-id in01-xxxxxxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会挂起正在运行的集群。挂起后将停止计算费用。",
+          "options": {
+            "--cluster-id": "    指定要挂起的集群 ID。\n\n    如果集群使用 `zilliz context set` 进行了配置，则在未配置此选项时会自动应用。",
+            "--output": "    指定输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は実行中のクラスターを一時停止します。一時停止するとコンピュート料金の請求が停止されます。",
+          "options": {
+            "--cluster-id": "    一時停止するクラスターの ID を指定します。\n\n    `zilliz context set` を使用してクラスターが設定されている場合、このオプションを設定しなくても自動的に適用されます。",
+            "--output": "    出力形式を指定します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を指定します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the cluster to suspend.\n\n    If a cluster is configured using `zilliz context set`, it automatically applies if this option is left unconfigured."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz cluster create-vectorlake",
+      "h1": "create-vectorlake",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-create-vectorlake",
+      "slug": "/cli/cli/Cluster-create-vectorlake",
+      "sidebarLabel": "create-vectorlake",
+      "title": "create-vectorlake | Cloud",
+      "order": 11,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation creates a standalone VectorLake instance.",
+      "synopsis": "zilliz cluster create-vectorlake\n--project-id <value>\n--region-id <value>\n[--session-ttl <value>]\n[--max-query-node-cu <value>]\n[--max-query-node-replicas <value>]\n[--api-key <value>]\n[--wait]\n[--no-header]\n[--query <value>]\n[--output <value>]",
+      "examples": "# Create a VectorLake instance in a project and region\nzilliz cluster create-vectorlake --project-id proj-xxxxxxxx --region-id aws-us-east-1\n\n# Cap the query nodes and suspend after 30 minutes of inactivity\nzilliz cluster create-vectorlake --project-id proj-xxxxxxxx --region-id aws-us-east-1 \\\n  --session-ttl 30m --max-query-node-cu 4 --max-query-node-replicas 2",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会创建独立的 VectorLake 实例。",
+          "description": "实例将创建在指定的项目和区域中。可使用 `--session-ttl` 在空闲时自动挂起实例，并通过查询节点上限限制其容量。\n\n使用 `--wait` 等待异步创建任务完成。",
+          "options": {
+            "--project-id": "    指定拥有该实例的项目 ID。",
+            "--region-id": "    指定云区域，例如 `aws-us-east-1`。",
+            "--session-ttl": "    指定自动挂起的 TTL，例如 `30m`、`1h` 或 `90s`。最小值为 60 秒。",
+            "--max-query-node-cu": "    指定查询节点的最大 CU。",
+            "--max-query-node-replicas": "    指定查询节点的最大副本数。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--wait": "    等待异步任务完成。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はスタンドアロンの VectorLake インスタンスを作成します。",
+          "description": "インスタンスは指定したプロジェクトとリージョンに作成されます。`--session-ttl` でアイドル時に自動サスペンドし、クエリノードの上限で容量を制限できます。\n\n非同期の作成ジョブを待機するには `--wait` を指定します。",
+          "options": {
+            "--project-id": "    インスタンスを所有するプロジェクトの ID を指定します。",
+            "--region-id": "    クラウドリージョンを指定します（例: `aws-us-east-1`）。",
+            "--session-ttl": "    自動サスペンドの TTL を指定します（例: `30m`、`1h`、`90s`）。最小値は 60 秒です。",
+            "--max-query-node-cu": "    クエリノードの最大 CU を指定します。",
+            "--max-query-node-replicas": "    クエリノードの最大レプリカ数を指定します。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--wait": "    非同期ジョブの完了を待機します。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。"
+          }
+        }
+      },
+      "description": "The instance is created in the specified project and region. Use `--session-ttl` to suspend an idle instance and the query-node limits to cap its capacity.\n\nUse `--wait` to wait for the asynchronous creation job.",
+      "options": [
+        {
+          "flag": "--project-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the ID of the project that owns the instance.",
+          "kind": "option"
+        },
+        {
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the cloud region, for example `aws-us-east-1`.",
+          "kind": "option"
+        },
+        {
+          "flag": "--session-ttl",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the auto-suspend TTL, for example `30m`, `1h`, or `90s`. The minimum is 60 seconds.",
+          "kind": "option"
+        },
+        {
+          "flag": "--max-query-node-cu",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the maximum query node CU.",
+          "kind": "option"
+        },
+        {
+          "flag": "--max-query-node-replicas",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the maximum number of query node replicas.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--wait",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Waits for the asynchronous job to complete."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz cluster versions",
+      "h1": "versions",
+      "dir": "CloudManagement/CloudManagement-Cluster",
+      "baseName": "Cluster-versions",
+      "slug": "/cli/cli/Cluster-versions",
+      "sidebarLabel": "versions",
+      "title": "versions | Cloud",
+      "order": 12,
+      "lifecycle": {
+        "addedSince": "v2.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists the Milvus versions available for a region or a backup.",
+      "synopsis": "zilliz cluster versions\n[--region-id <value>]\n[--backup-id <value>]\n[--output <value>]\n[--no-header]\n[--query <value>]\n[--api-key <value>]\n[--wait]\n[--body <value>]",
+      "examples": "# Versions available in a region\nzilliz cluster versions --region-id aws-us-east-1\n\n# Versions a backup can be restored to\nzilliz cluster versions --backup-id backup-xxxxxxxx",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会列出区域或备份可用的 Milvus 版本。",
+          "description": "使用 `--region-id` 列出该区域中新集群可用的版本，或使用 `--backup-id` 列出备份在其源区域中可恢复到的版本。两者必须且只能提供一个。",
+          "options": {
+            "--region-id": "    指定目标区域 ID，例如 `aws-us-west-2`。除非提供 `--backup-id`，否则此项为必填。",
+            "--backup-id": "    指定备份 ID。列出该备份在其源区域中可恢复到的版本。",
+            "--output": "    指定输出格式。可选值为 `json`、`table`、`text`、`yaml` 和 `csv`。",
+            "--no-header": "    指定当输出格式为 `table` 或 `csv` 时是否省略表头行。",
+            "--query": "    指定用于筛选输出的 JMESPath 表达式。",
+            "--api-key": "    指定 API Key，优先于环境变量和配置文件。",
+            "--wait": "    等待异步任务完成。",
+            "--body": "    指定原始 JSON 请求体，或指向该请求体的 `file://` 路径。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はリージョンまたはバックアップで利用可能な Milvus バージョンを一覧表示します。",
+          "description": "`--region-id` を指定するとそのリージョンで新しいクラスターに利用可能なバージョンを、`--backup-id` を指定するとバックアップをソースリージョンで復元できるバージョンを一覧表示します。どちらか一方のみを指定してください。",
+          "options": {
+            "--region-id": "    対象リージョン ID を指定します（例: `aws-us-west-2`）。`--backup-id` を指定しない場合は必須です。",
+            "--backup-id": "    バックアップ ID を指定します。このバックアップをソースリージョンで復元できるバージョンを一覧表示します。",
+            "--output": "    出力形式を指定します。指定可能な値は `json`、`table`、`text`、`yaml`、`csv` です。",
+            "--no-header": "    出力形式が `table` または `csv` の場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--api-key": "    API キーを指定します。環境変数および設定ファイルより優先されます。",
+            "--wait": "    非同期ジョブの完了を待機します。",
+            "--body": "    生の JSON リクエストボディ、またはその `file://` パスを指定します。"
+          }
+        }
+      },
+      "description": "Pass `--region-id` to list the versions available for new clusters in that region, or `--backup-id` to list the versions a backup can be restored to in its source region. Exactly one of the two is required.",
+      "options": [
+        {
+          "flag": "--region-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the target region ID, for example `aws-us-west-2`. Required unless `--backup-id` is given.",
+          "kind": "option"
+        },
+        {
+          "flag": "--backup-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the backup ID. Lists the versions available for restoring this backup in its source region.",
+          "kind": "option"
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values are `json`, `table`, `text`, `yaml`, and `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output format is `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the JMESPath expression used to filter the output."
+        },
+        {
+          "kind": "option",
+          "flag": "--api-key",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the API key, which overrides the environment variable and the configuration file."
+        },
+        {
+          "kind": "option",
+          "flag": "--wait",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Waits for the asynchronous job to complete."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the raw JSON request body, or a `file://` path to one."
+        }
+      ]
+    }
+  ]
+}

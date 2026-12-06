@@ -236,3 +236,109 @@ test('gates a stale translation on every deployment while channels disagree', as
     fs.rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('rejects relative or unreadable nginxConfPath', async () => {
+  assert.throws(
+    () => plugin({}, {sources: [{id: 'a', folder: '/tmp', route: 'docs'}], nginxConfPath: 'deploy/en/nginx.conf'}),
+    /nginxConfPath must be an absolute path/,
+  )
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'release-channel-routes-'))
+  try {
+    const content = path.join(root, 'content')
+    const outDir = path.join(root, 'build')
+    fs.mkdirSync(outDir)
+    writeDoc(content, 'docs/preview.md', 'title: Preview\nslug: /preview\nchannel: next')
+    const instance = plugin({}, {
+      sources: [{id: 'default', folder: content, route: 'docs'}],
+      nginxConfPath: path.join(root, 'missing-nginx.conf'),
+    })
+    await assert.rejects(
+      instance.postBuild(lifecycle({outDir, routesPaths: ['/docs/preview']})),
+      /Unable to read nginx config/,
+    )
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('fails postBuild when a NEXT or RETIRE-IN-NEXT route collides with nginx.conf exact locations', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'release-channel-routes-'))
+  try {
+    const content = path.join(root, 'content')
+    const outDir = path.join(root, 'build')
+    const nginxConf = path.join(root, 'nginx.conf')
+    fs.mkdirSync(outDir)
+    writeDoc(content, 'reference/export-cluster-metrics-v2.mdx', 'title: Export\nslug: /restful/export-cluster-metrics-v2\nchannel: next')
+    writeDoc(content, 'docs/legacy.md', 'title: Legacy\nslug: /legacy\nchannel: retire-in-next')
+
+    // Clean nginx.conf (including a commented-out rule) passes.
+    fs.writeFileSync(nginxConf, [
+      'server {',
+      '    # location = /reference/restful/export-cluster-metrics-v2 { return 301 /reference/restful/cluster-operations-v2; }',
+      '    location = /docs/unrelated { return 301 /docs/home; }',
+      '}',
+    ].join('\n'))
+    const instance = plugin({}, {
+      sources: [
+        {id: 'default', folder: path.join(content, 'docs'), route: 'docs'},
+        {id: 'reference', folder: path.join(content, 'reference'), route: 'reference'},
+      ],
+      nginxConfPath: nginxConf,
+    })
+    await instance.postBuild(lifecycle({
+      outDir,
+      routesPaths: [
+        '/reference/restful/export-cluster-metrics-v2',
+        '/ja-JP/reference/restful/export-cluster-metrics-v2',
+        '/docs/legacy',
+      ],
+      locales: ['ja-JP'],
+    }))
+
+    // Localized /ja-JP NEXT route collision fails loudly (the exact regression
+    // pattern where a staged REST page revived a previously redirected slug).
+    fs.writeFileSync(nginxConf, [
+      'server {',
+      '    location = /ja-JP/reference/restful/export-cluster-metrics-v2 { return 301 /ja-JP/reference/restful/cluster-operations-v2; }',
+      '}',
+    ].join('\n'))
+    await assert.rejects(
+      instance.postBuild(lifecycle({
+        outDir,
+        routesPaths: ['/reference/restful/export-cluster-metrics-v2', '/ja-JP/reference/restful/export-cluster-metrics-v2'],
+        locales: ['ja-JP'],
+      })),
+      /NEXT-channel gate route\(s\) collide.*\/ja-JP\/reference\/restful\/export-cluster-metrics-v2/,
+    )
+
+    // Trailing-slash twin emitted by 40-zdoc-env.sh also collides.
+    fs.writeFileSync(nginxConf, [
+      'server {',
+      '    location = /reference/restful/export-cluster-metrics-v2/ { return 301 /reference/restful/cluster-operations-v2; }',
+      '}',
+    ].join('\n'))
+    await assert.rejects(
+      instance.postBuild(lifecycle({
+        outDir,
+        routesPaths: ['/reference/restful/export-cluster-metrics-v2'],
+      })),
+      /NEXT-channel gate route\(s\) collide.*\/reference\/restful\/export-cluster-metrics-v2\//,
+    )
+
+    // RETIRE-IN-NEXT collision is caught as well.
+    fs.writeFileSync(nginxConf, [
+      'server {',
+      '    location = /docs/legacy { return 301 /docs/home; }',
+      '}',
+    ].join('\n'))
+    await assert.rejects(
+      instance.postBuild(lifecycle({
+        outDir,
+        routesPaths: ['/docs/legacy'],
+      })),
+      /RETIRE-IN-NEXT gate route\(s\) collide.*\/docs\/legacy/,
+    )
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})

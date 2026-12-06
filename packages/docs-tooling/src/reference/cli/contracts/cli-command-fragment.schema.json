@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cli-command-fragment.schema.json",
+  "title": "CLI Command Fragment Group",
+  "description": "One fragment file per command group. A fragment is the source of truth for one CLI command page: structure (command path, slug, lifecycle, options) plus the English prose and the zh-CN / ja-JP translations in x-i18n. No titles.json is needed because the slug is identical across locales.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "category",
+    "group",
+    "commands"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "category": {
+      "enum": [
+        "CloudManagement",
+        "AccessControl",
+        "DataOperations",
+        "Configuration"
+      ]
+    },
+    "group": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9-]*$"
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/command"
+      }
+    }
+  },
+  "$defs": {
+    "locale": {
+      "enum": [
+        "zh-CN",
+        "ja-JP"
+      ]
+    },
+    "releaseTrack": {
+      "type": "string",
+      "pattern": "^v[0-9]+\\.[0-9]+\\.x$"
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "addedSince",
+        "lastModified",
+        "deprecatedSince",
+        "beta"
+      ],
+      "properties": {
+        "addedSince": {
+          "$ref": "#/$defs/releaseTrack"
+        },
+        "lastModified": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/releaseTrack"
+            },
+            {
+              "const": false
+            }
+          ]
+        },
+        "deprecatedSince": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/releaseTrack"
+            },
+            {
+              "const": false
+            }
+          ]
+        },
+        "beta": {
+          "type": "boolean"
+        }
+      }
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "flag",
+        "aliases",
+        "type",
+        "required",
+        "requiredUnless",
+        "description"
+      ],
+      "properties": {
+        "flag": {
+          "type": "string",
+          "pattern": "^(?:--[a-z0-9][a-z0-9-]*|[A-Z][A-Z0-9_]*)$",
+          "description": "Primary option flag or positional argument name as published."
+        },
+        "kind": {
+          "enum": [
+            "option",
+            "argument"
+          ],
+          "description": "option = --flag table row; argument = positional argument row (e.g. ORG_ID) that the CLI documents in the same table."
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-[a-zA-Z]$"
+          },
+          "uniqueItems": true
+        },
+        "type": {
+          "enum": [
+            "string",
+            "boolean",
+            "integer",
+            "array",
+            "json",
+            "path",
+            "object"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "requiredUnless": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^--[a-z0-9][a-z0-9-]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "English description block, verbatim markdown including the 4-space paragraph indentation and any nested fenced blocks. The [REQUIRED] marker line is not stored; required drives it."
+        }
+      }
+    },
+    "i18nCommand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "object",
+          "description": "Localized option/argument descriptions keyed by primary flag or argument name; coverage must equal the English table and is enforced by cliFragments.js.",
+          "propertyNames": {
+            "pattern": "^(?:--[a-z0-9][a-z0-9-]*|[A-Z][A-Z0-9_]*)$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "synopsis": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Reserved: only set when a locale needs a translated synopsis; absent keeps the locale-invariant English content."
+        },
+        "examples": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Reserved: only set when a locale needs translated example text; absent keeps the locale-invariant English content."
+        },
+        "shellCompletion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Locale override for the browser title, only when the published translation localizes it (e.g. 创建 | Cloud)."
+        },
+        "sidebarLabel": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Locale override for the sidebar label, only when the published translation localizes it."
+        },
+        "h1": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Locale override for the page H1, only when the published translation localizes it."
+        }
+      }
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command",
+        "h1",
+        "dir",
+        "baseName",
+        "slug",
+        "sidebarLabel",
+        "title",
+        "order",
+        "lifecycle",
+        "summary",
+        "synopsis",
+        "examples",
+        "x-i18n"
+      ],
+      "properties": {
+        "command": {
+          "type": "string",
+          "pattern": "^zilliz [a-z0-9][a-z0-9-]*( [a-z0-9][a-z0-9-]*)*$",
+          "description": "Full command path as typed, e.g. zilliz backup create."
+        },
+        "h1": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Page H1 as published today (usually the leaf action, e.g. create)."
+        },
+        "dir": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9-]*/[A-Za-z][A-Za-z0-9-]*$",
+          "description": "Repository directory relative to the manual root, e.g. CloudManagement/CloudManagement-Backup."
+        },
+        "baseName": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9-]*$"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^/cli/cli/[A-Za-z][A-Za-z0-9-]*$",
+          "description": "Locale-invariant page slug; this is why the CLI instance needs no titles.json."
+        },
+        "sidebarLabel": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Sidebar and frontmatter sidebar_label; identical across locales (command names stay English)."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Browser title as published today, e.g. create | Cloud."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "sidebar_position within the group; unique per group."
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/lifecycle"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "English summary paragraph directly under the H1."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "English Description section body (markdown, may contain Admonition blocks). Absent when the page has no Description section."
+        },
+        "synopsis": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Synopsis code-block content without fences; locale-invariant."
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          },
+          "description": "Absent when the page has no Options section. An empty array renders the 'no command-specific options' sentence."
+        },
+        "examples": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Example code-block content without fences; locale-invariant."
+        },
+        "shellCompletion": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional extra shell-completion section body (Global-version only today)."
+        },
+        "x-i18n": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "zh-CN",
+            "ja-JP"
+          ],
+          "properties": {
+            "zh-CN": {
+              "$ref": "#/$defs/i18nCommand"
+            },
+            "ja-JP": {
+              "$ref": "#/$defs/i18nCommand"
+            }
+          }
+        }
+      }
+    }
+  }
+}
