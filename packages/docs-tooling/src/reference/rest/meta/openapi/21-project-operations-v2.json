@@ -255,6 +255,30 @@
                                   }
                                 }
                               },
+                              "regionEndpoints": {
+                                "type": "object",
+                                "description": "Project base URLs keyed by bound region ID. Omitted when no addresses are available. Probe the target service to check readiness.",
+                                "additionalProperties": {
+                                  "type": "string",
+                                  "description": "A region-specific endpoint value for the project, keyed by region.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "项目的区域特定端点值，以 region 为键。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "プロジェクトのリージョン固有のエンドポイント値。リージョンをキーとします。"
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "按已绑定地域 ID 返回项目访问地址。没有可用地址时省略此字段。就绪状态需直接探测目标服务。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "バインドされた Region ID をキーとするプロジェクトのベース URL。利用可能なアドレスがない場合は省略されます。ターゲットサービスをプローブして準備状態を確認します。"
+                                  }
+                                }
+                              },
                               "orgType": {
                                 "type": "string",
                                 "description": "The type of the organization. Possible values are `SAAS` or `BYOC`.",
@@ -1204,6 +1228,30 @@
                                 },
                                 "ja-JP": {
                                   "description": "ProjectのRegion ID。"
+                                }
+                              }
+                            },
+                            "regionEndpoints": {
+                              "type": "object",
+                              "description": "Project base URLs keyed by bound region ID. Omitted when no addresses are available. Probe the target service to check readiness.",
+                              "additionalProperties": {
+                                "type": "string",
+                                "description": "A mapping of region identifiers to the endpoint string associated with each region for the project. Each entry associates one region key with its corresponding endpoint value.",
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "项目各 region 标识符到对应 endpoint 字符串的映射。每个条目将一个 region 键与其对应的 endpoint 值关联。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "プロジェクトの各 region の識別子からエンドポイント文字列へのマッピング。各エントリは 1 つの region キーを対応するエンドポイント値に関連付けます。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "按已绑定地域 ID 返回项目访问地址。没有可用地址时省略此字段。就绪状态需直接探测目标服务。"
+                                },
+                                "ja-JP": {
+                                  "description": "バインドされた region ID をキーとするプロジェクトのベース URL。利用可能なアドレスがない場合は省略されます。対象サービスをプローブして準備状態を確認します。"
                                 }
                               }
                             },
