@@ -52,7 +52,7 @@ new MilvusClient(config: ClientConfig)
     Milvus インスタンスのアドレス。例:
 
     ```javascript
-    https://inxx-xxxxxxxxxxxxxxxxx.aws-us-west-2.vectordb-uat3.zillizcloud.com:19540
+    https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
     ```
 
 - **configOrAddress** (*ClientConfig*)
@@ -64,7 +64,7 @@ new MilvusClient(config: ClientConfig)
         クラスターエンドポイント。例:
 
         ```javascript
-        https://inxx-xxxxxxxxxxxxxxxxx.aws-us-west-2.vectordb-uat3.zillizcloud.com:19540
+        https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
         ```
 
     - **__SKIP_CONNECT__** (*boolean*) -
@@ -238,7 +238,7 @@ new MilvusClient(config: ClientConfig)
     Milvus インスタンスのアドレス。例:
 
     ```javascript
-    https://inxx-xxxxxxxxxxxxxxxxx.aws-us-west-2.vectordb-uat3.zillizcloud.com:19540
+    https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
     ```
 
 - **configOrAddress** (*ClientConfig*)
@@ -250,7 +250,7 @@ new MilvusClient(config: ClientConfig)
         クラスターエンドポイント。例:
 
         ```javascript
-        https://inxx-xxxxxxxxxxxxxxxxx.aws-us-west-2.vectordb-uat3.zillizcloud.com:19540
+        https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
         ```
 
     - **__SKIP_CONNECT__** (*boolean*)
