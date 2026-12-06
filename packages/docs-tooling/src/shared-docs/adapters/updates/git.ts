@@ -12,7 +12,8 @@ export const sha = (value: string) => /^[a-f0-9]{40}$/.test(value)
 let inheritedEnvironment: NodeJS.ProcessEnv | null = null
 const childEnvironments = new Map<string, NodeJS.ProcessEnv>()
 function inherited(): NodeJS.ProcessEnv {
-  if (!inheritedEnvironment) inheritedEnvironment = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
+  if (!inheritedEnvironment) inheritedEnvironment = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
+    !key.startsWith('GIT_') && key !== 'VDC_JENKINS_PREVIEW_API_TOKEN'))
   return inheritedEnvironment
 }
 /** One retained child environment per variant: GIT_* stays excluded and the
@@ -21,6 +22,9 @@ export function gitEnvironment(variant: 'read' | 'blob'): NodeJS.ProcessEnv {
   let environment = childEnvironments.get(variant)
   if (!environment) {
     environment = {...inherited()}
+    environment.GIT_CONFIG_NOSYSTEM = '1'
+    environment.GIT_CONFIG_GLOBAL = '/dev/null'
+    environment.GIT_ALLOW_PROTOCOL = ''
     environment.GIT_NO_LAZY_FETCH = '1'
     environment.GIT_TERMINAL_PROMPT = '0'
     if (variant === 'read') environment.GIT_OPTIONAL_LOCKS = '0'
