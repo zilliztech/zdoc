@@ -10,11 +10,16 @@
       "facts": [
         "writeCondition.op accepts only {gt, gte} — WriteConditionReq.toProto rejects any other value"
       ],
-      "specLiterals": ["gt", "gte"],
+      "specLiterals": [
+        "gt",
+        "gte"
+      ],
       "evidence": {
         "pr": 1414,
         "commentUrl": "https://github.com/zilliztech/zdoc/pull/1414#issuecomment-7091046660",
-        "goSymbols": ["WriteConditionReq.toProto"],
+        "goSymbols": [
+          "WriteConditionReq.toProto"
+        ],
         "validatedBy": "code-verification-at-pin-8e8036ce"
       },
       "decidedAt": "2026-11-23",
@@ -29,11 +34,17 @@
       "facts": [
         "writeCondition.onMissing accepts {insert, skip, error} and defaults to insert — WriteConditionReq.toProto"
       ],
-      "specLiterals": ["insert", "skip", "error"],
+      "specLiterals": [
+        "insert",
+        "skip",
+        "error"
+      ],
       "evidence": {
         "pr": 1414,
         "commentUrl": "https://github.com/zilliztech/zdoc/pull/1414#issuecomment-7091046660",
-        "goSymbols": ["WriteConditionReq.toProto"],
+        "goSymbols": [
+          "WriteConditionReq.toProto"
+        ],
         "validatedBy": "code-verification-at-pin-8e8036ce"
       },
       "decidedAt": "2026-11-23",
@@ -52,7 +63,9 @@
       "evidence": {
         "pr": 1414,
         "commentUrl": "https://github.com/zilliztech/zdoc/pull/1414#issuecomment-7091046660",
-        "goSymbols": ["task_upsert_condition.go"],
+        "goSymbols": [
+          "task_upsert_condition.go"
+        ],
         "validatedBy": "code-verification-at-pin-8e8036ce"
       },
       "decidedAt": "2026-11-23",
@@ -70,7 +83,10 @@
       "evidence": {
         "pr": 1414,
         "commentUrl": "https://github.com/zilliztech/zdoc/pull/1414#issuecomment-7091046660",
-        "goSymbols": ["WriteConditionReq", "task_upsert_condition.go"],
+        "goSymbols": [
+          "WriteConditionReq",
+          "task_upsert_condition.go"
+        ],
         "validatedBy": "code-verification-at-pin-8e8036ce"
       },
       "decidedAt": "2026-11-23",
@@ -85,11 +101,16 @@
       "facts": [
         "upstream FlushReq carries only {dbName, collectionName} — partitionNames was retired from the flush fragment on 2026-11-23 (PR #1414); a re-added partitionNames is a genuine upstream change to re-adjudicate"
       ],
-      "specLiterals": ["dbName", "collectionName"],
+      "specLiterals": [
+        "dbName",
+        "collectionName"
+      ],
       "evidence": {
         "pr": 1414,
         "commentUrl": "https://github.com/zilliztech/zdoc/pull/1414#issuecomment-7091046660",
-        "goSymbols": ["FlushReq"],
+        "goSymbols": [
+          "FlushReq"
+        ],
         "validatedBy": "code-verification-at-pin-8e8036ce"
       },
       "decidedAt": "2026-11-23",
@@ -104,15 +125,186 @@
       "facts": [
         "upstream CollectionFilterReq carries {dbName, collectionName, partitionName, filter, exprParams} — id was retired on 2026-11-23 (PR #1414) as never-required; a re-added id re-opens this adjudication"
       ],
-      "specLiterals": ["dbName", "collectionName", "filter"],
+      "specLiterals": [
+        "dbName",
+        "collectionName",
+        "filter"
+      ],
       "evidence": {
         "pr": 1414,
         "commentUrl": "https://github.com/zilliztech/zdoc/pull/1414#issuecomment-7091046660",
-        "goSymbols": ["CollectionFilterReq"],
+        "goSymbols": [
+          "CollectionFilterReq"
+        ],
         "validatedBy": "code-verification-at-pin-8e8036ce"
       },
       "decidedAt": "2026-11-23",
       "decidedBy": "human-review"
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "OpenSparkJobController.createSparkJob",
+          "HttpStatus.CREATED"
+        ],
+        "validatedBy": "code-verification-at-pin-9b04186"
+      },
+      "decidedAt": "2026-12-06",
+      "decidedBy": "code-verification-at-pin-9b04186",
+      "opKey": "post /v2/projects/{projectId}/jobs/pyspark",
+      "scope": "response",
+      "responseStatus": "201",
+      "fieldPath": "201",
+      "facts": [
+        "OpenSparkJobController.createSparkJob answers HttpStatus.CREATED for every built-in kind"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "SparkApiExceptionAdvice",
+          "SparkApiErrorResponse"
+        ],
+        "validatedBy": "code-verification-at-pin-9b04186"
+      },
+      "decidedAt": "2026-12-06",
+      "decidedBy": "code-verification-at-pin-9b04186",
+      "opKey": "post /v2/projects/{projectId}/jobs/pyspark",
+      "scope": "response",
+      "responseStatus": "400",
+      "fieldPath": "400",
+      "facts": [
+        "SparkApiExceptionAdvice maps INVALID_PARAMETER to HttpStatus.BAD_REQUEST with SparkApiErrorResponse {code,message,details}"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12107",
+        "goSymbols": [
+          "validateTopLevelPySparkTask"
+        ],
+        "validatedBy": "code-verification-at-pin-9b04186"
+      },
+      "decidedAt": "2026-12-06",
+      "decidedBy": "code-verification-at-pin-9b04186",
+      "opKey": "post /v2/projects/{projectId}/jobs/pyspark",
+      "scope": "requestBody",
+      "fieldPath": "artifact",
+      "facts": [
+        "CreateSparkPySparkJobRequest requires artifact; validateTopLevelPySparkTask rejects a missing artifact"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "OpenSparkExactSearchController.create"
+        ],
+        "validatedBy": "code-verification-at-pin-9b04186"
+      },
+      "decidedAt": "2026-12-06",
+      "decidedBy": "code-verification-at-pin-9b04186",
+      "opKey": "post /v2/projects/{projectId}/jobs/exactSearch",
+      "scope": "response",
+      "responseStatus": "201",
+      "fieldPath": "201",
+      "facts": [
+        "OpenSparkExactSearchController.create answers HttpStatus.CREATED"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "SparkApiExceptionAdvice",
+          "SparkApiErrorResponse"
+        ],
+        "validatedBy": "code-verification-at-pin-9b04186"
+      },
+      "decidedAt": "2026-12-06",
+      "decidedBy": "code-verification-at-pin-9b04186",
+      "opKey": "post /v2/projects/{projectId}/jobs/exactSearch",
+      "scope": "response",
+      "responseStatus": "400",
+      "fieldPath": "400",
+      "facts": [
+        "SparkApiExceptionAdvice answers INVALID_PARAMETER as HttpStatus.BAD_REQUEST with SparkApiErrorResponse {code,message,details}"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "SparkApiExceptionAdvice",
+          "SparkApiErrorResponse"
+        ],
+        "validatedBy": "code-verification-at-pin-9b04186"
+      },
+      "decidedAt": "2026-12-06",
+      "decidedBy": "code-verification-at-pin-9b04186",
+      "opKey": "post /v2/projects/{projectId}/jobs/{jobId}/cancel",
+      "scope": "response",
+      "responseStatus": "400",
+      "fieldPath": "400",
+      "facts": [
+        "SparkApiExceptionAdvice answers Spark route errors as real HTTP statuses with SparkApiErrorResponse {code,message,details}"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "SparkApiExceptionAdvice",
+          "SparkApiErrorResponse"
+        ],
+        "validatedBy": "code-verification-at-pin-9b04186"
+      },
+      "decidedAt": "2026-12-06",
+      "decidedBy": "code-verification-at-pin-9b04186",
+      "opKey": "post /v2/projects/{projectId}/jobs/{jobId}/cancel",
+      "scope": "response",
+      "responseStatus": "404",
+      "fieldPath": "404",
+      "facts": [
+        "SparkApiExceptionAdvice answers Spark route errors as real HTTP statuses with SparkApiErrorResponse {code,message,details}"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "SparkApiExceptionAdvice",
+          "SparkApiErrorResponse"
+        ],
+        "validatedBy": "code-verification-at-pin-9b04186"
+      },
+      "decidedAt": "2026-12-06",
+      "decidedBy": "code-verification-at-pin-9b04186",
+      "opKey": "post /v2/projects/{projectId}/jobs/{jobId}/cancel",
+      "scope": "response",
+      "responseStatus": "409",
+      "fieldPath": "409",
+      "facts": [
+        "SparkApiExceptionAdvice answers Spark route errors as real HTTP statuses with SparkApiErrorResponse {code,message,details}"
+      ]
     }
   ]
 }

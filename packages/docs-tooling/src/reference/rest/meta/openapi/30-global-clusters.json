@@ -75,43 +75,6 @@
                       "x-tab-label": "success",
                       "type": "object",
                       "properties": {
-                        "regionGroups": {
-                          "type": "array",
-                          "description": "Region groups where member regions can communicate with each other for Global Cluster usage. An empty array means no available region combination is currently exposed for the organization.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "可用于全球集群且成员地域之间可互通的地域组。空数组表示当前组织没有可用的地域组合。"
-                            },
-                            "ja-JP": {
-                              "description": "Global Cluster で使用するために、メンバーリージョン同士が相互に通信できるリージョングループです。空の配列は、現在その組織に対して利用可能なリージョンの組み合わせが公開されていないことを意味します。"
-                            }
-                          },
-                          "items": {
-                            "type": "array",
-                            "items": {
-                              "type": "string",
-                              "example": "aws-us-west-2",
-                              "description": "A region group whose member regions can communicate with each other for Global Cluster usage.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "一个区域组，组内区域之间可以为 Global Cluster 互相通信。"
-                                },
-                                "ja-JP": {
-                                  "description": "リージョングループ。同じグループ内のリージョン同士は Global Cluster のために相互に通信できます。"
-                                }
-                              }
-                            },
-                            "description": "Region groups whose member regions can communicate with each other for Global Cluster usage. An empty array means no available region combination is currently exposed for the organization.",
-                            "x-i18n": {
-                              "zh-CN": {
-                                "description": "可用于 Global Cluster 的区域组，组内区域之间可以互相通信。空数组表示当前没有为该组织提供可用的区域组合。"
-                              },
-                              "ja-JP": {
-                                "description": "Global Cluster で利用できるリージョングループ。同じグループ内のリージョン同士は相互に通信できます。空の配列は、現在この組織に利用可能なリージョンの組み合わせが公開されていないことを示します。"
-                              }
-                            }
-                          }
-                        },
                         "data": {
                           "type": "object",
                           "description": "Response payload; the type varies by endpoint.",
@@ -373,188 +336,6 @@
                       "x-tab-label": "success",
                       "type": "object",
                       "properties": {
-                        "count": {
-                          "type": "integer",
-                          "description": "Total number of global clusters.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "全球集群总数。"
-                            },
-                            "ja-JP": {
-                              "description": "グローバルクラスターの総数。"
-                            }
-                          }
-                        },
-                        "currentPage": {
-                          "type": "integer",
-                          "description": "Current page number.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "当前页码。"
-                            },
-                            "ja-JP": {
-                              "description": "現在のページ番号。"
-                            }
-                          }
-                        },
-                        "pageSize": {
-                          "type": "integer",
-                          "description": "Number of records per page.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "每页记录数。"
-                            },
-                            "ja-JP": {
-                              "description": "1 ページあたりのレコード数。"
-                            }
-                          }
-                        },
-                        "globalClusters": {
-                          "type": "array",
-                          "description": "List of global clusters.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "全球集群列表。"
-                            },
-                            "ja-JP": {
-                              "description": "グローバルクラスターの一覧。"
-                            }
-                          },
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "globalClusterId": {
-                                "type": "string",
-                                "description": "ID of a global cluster.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "全球集群 ID。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "グローバルクラスターの ID。"
-                                  }
-                                },
-                                "example": "glo-xxxxxxxxxxxxxxx"
-                              },
-                              "globalClusterName": {
-                                "type": "string",
-                                "description": "Name of a global cluster.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "全球集群名称。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "グローバルクラスターの名前。"
-                                  }
-                                },
-                                "example": "my-global-cluster"
-                              },
-                              "projectId": {
-                                "type": "string",
-                                "description": "ID of the project that the global cluster belongs to.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "全球集群所属项目 ID。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "このグローバルクラスターが属するプロジェクトの ID。"
-                                  }
-                                },
-                                "example": "proj-xxxxxxxxxxxxxxx"
-                              },
-                              "regionIds": {
-                                "type": "array",
-                                "description": "List of region IDs where the global cluster is deployed.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "全球集群部署的区域 ID 列表。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "このグローバルクラスターがデプロイされているリージョン ID の一覧。"
-                                  }
-                                },
-                                "items": {
-                                  "type": "string",
-                                  "description": "A region ID.",
-                                  "x-i18n": {
-                                    "zh-CN": {
-                                      "description": "区域 ID。"
-                                    },
-                                    "ja-JP": {
-                                      "description": "リージョン ID。"
-                                    }
-                                  }
-                                }
-                              },
-                              "cuType": {
-                                "type": "string",
-                                "description": "Compute unit (CU) type of the global cluster. Members of a global cluster share the same CU type.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "全球集群的计算单元类型（CU）。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "グローバルクラスターの Compute unit (CU) タイプ。グローバルクラスターのメンバーは同じ CU タイプを共有します。"
-                                  }
-                                },
-                                "example": "Performance-optimized",
-                                "enum": [
-                                  "Performance-optimized",
-                                  "Capacity-optimized",
-                                  "Tiered-storage"
-                                ]
-                              },
-                              "cuSize": {
-                                "type": "integer",
-                                "description": "Compute unit (CU) size of the global cluster. Members of a global cluster share the same CU size.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "全球集群的计算单元大小（CU）。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "グローバルクラスターの Compute unit (CU) サイズ。グローバルクラスターのメンバーは同じ CU サイズを共有します。"
-                                  }
-                                },
-                                "example": 4
-                              },
-                              "connectAddress": {
-                                "type": "string",
-                                "description": "Connection address of the global cluster.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "全球集群的连接地址。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "グローバルクラスターの接続アドレス。"
-                                  }
-                                }
-                              },
-                              "createTime": {
-                                "type": "string",
-                                "format": "date-time",
-                                "description": "Creation time of the global cluster.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "全球集群的创建时间。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "グローバルクラスターの作成時刻。"
-                                  }
-                                },
-                                "example": "2026-06-01T12:00:00Z"
-                              }
-                            },
-                            "description": "A single Global Cluster returned in the list.",
-                            "x-i18n": {
-                              "zh-CN": {
-                                "description": "列表中返回的一个 Global Cluster。"
-                              },
-                              "ja-JP": {
-                                "description": "リストに含まれる 1 つの Global Cluster。"
-                              }
-                            }
-                          }
-                        },
                         "data": {
                           "type": "object",
                           "description": "Response payload; the type varies by endpoint.",
@@ -991,7 +772,8 @@
                         "description": "global cluster の Compute unit (CU) size。global cluster のメンバーは同じ CU size を共有します。<br/>global cluster 内のメンバーでは、この値は `1` ～ `1,024` を指定でき、使用可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024 です。<br/>CU size の増分ルールの詳細については、[Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) の `Deployment` セクションを参照してください。"
                       }
                     },
-                    "example": 4
+                    "example": 4,
+                    "format": "int64"
                   },
                   "primaryCluster": {
                     "type": "object",
@@ -1342,7 +1124,6 @@
                   "globalClusterName",
                   "projectId",
                   "cuType",
-                  "cuSize",
                   "primaryCluster",
                   "secondaryClusters"
                 ],
@@ -1430,58 +1211,6 @@
                       "x-tab-label": "success",
                       "type": "object",
                       "properties": {
-                        "globalClusterId": {
-                          "type": "string",
-                          "description": "ID of the created global cluster.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "创建的全球集群 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "作成された global cluster の ID。"
-                            }
-                          },
-                          "example": "glo-xxxxxxxxxxxxxxx"
-                        },
-                        "username": {
-                          "type": "string",
-                          "description": "Username for accessing the global cluster.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "访问全球集群的用户名。"
-                            },
-                            "ja-JP": {
-                              "description": "global cluster へのアクセスに使用するユーザー名。"
-                            }
-                          },
-                          "example": "admin"
-                        },
-                        "password": {
-                          "type": "string",
-                          "description": "Password for accessing the global cluster.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "访问全球集群的密码。"
-                            },
-                            "ja-JP": {
-                              "description": "global cluster へのアクセスに使用するパスワード。"
-                            }
-                          },
-                          "example": "Passw0rd!"
-                        },
-                        "jobId": {
-                          "type": "string",
-                          "description": "ID of the job for creating the global cluster. You can use this ID to query the progress of the creation job.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "创建全球集群的任务 ID。您可以使用此 ID 查询创建任务的进度。"
-                            },
-                            "ja-JP": {
-                              "description": "global cluster 作成ジョブの ID。この ID を使用して作成ジョブの進行状況を照会できます。"
-                            }
-                          },
-                          "example": "job-xxxxxxxxxxxxxxx"
-                        },
                         "data": {
                           "type": "object",
                           "description": "Response payload; the type varies by endpoint.",
@@ -1705,223 +1434,6 @@
                     {
                       "type": "object",
                       "properties": {
-                        "globalClusterId": {
-                          "type": "string",
-                          "description": "Global Cluster ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "全球集群 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "Global Cluster ID。"
-                            }
-                          },
-                          "example": "glo-xxxxxxxxxxxxxxx"
-                        },
-                        "globalClusterName": {
-                          "type": "string",
-                          "description": "Global Cluster display name.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "全球集群显示名称。"
-                            },
-                            "ja-JP": {
-                              "description": "Global Cluster の表示名。"
-                            }
-                          },
-                          "example": "my-global-cluster"
-                        },
-                        "projectId": {
-                          "type": "string",
-                          "description": "Project ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "项目 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "Project ID。"
-                            }
-                          },
-                          "example": "proj-xxxxxxxxxxxxxxx"
-                        },
-                        "regionIds": {
-                          "type": "array",
-                          "description": "Region IDs of member clusters. Values keep member order and are not deduplicated.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "成员集群的区域 ID。取值保留成员顺序且不会去重。"
-                            },
-                            "ja-JP": {
-                              "description": "メンバークラスターの Region ID。値はメンバーの順序を保持し、重複排除はされません。"
-                            }
-                          },
-                          "items": {
-                            "type": "string",
-                            "example": "aws-us-west-2",
-                            "description": "A region ID associated with the global cluster.",
-                            "x-i18n": {
-                              "zh-CN": {
-                                "description": "与 Global Cluster 关联的一个区域 ID。"
-                              },
-                              "ja-JP": {
-                                "description": "Global Cluster に関連付けられたリージョン ID。"
-                              }
-                            }
-                          }
-                        },
-                        "cuType": {
-                          "type": "string",
-                          "description": "CU type shared by member clusters.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "成员集群共享的 CU 类型。"
-                            },
-                            "ja-JP": {
-                              "description": "メンバークラスター間で共有される CU type。"
-                            }
-                          },
-                          "enum": [
-                            "Performance-optimized",
-                            "Capacity-optimized",
-                            "Tiered-storage"
-                          ],
-                          "example": "Performance-optimized"
-                        },
-                        "cuSize": {
-                          "type": "integer",
-                          "description": "CU size shared by member clusters.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "成员集群共享的 CU 大小。"
-                            },
-                            "ja-JP": {
-                              "description": "メンバークラスター間で共有される CU size。"
-                            }
-                          },
-                          "example": 4
-                        },
-                        "connectAddress": {
-                          "type": "string",
-                          "description": "Global endpoint address.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "全球端点地址。"
-                            },
-                            "ja-JP": {
-                              "description": "グローバルエンドポイントアドレス。"
-                            }
-                          },
-                          "example": "https://glo-xxxxxxxx.global-cluster.vectordb.zillizcloud.com"
-                        },
-                        "createTime": {
-                          "type": "string",
-                          "description": "Creation time in ISO 8601 format.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "ISO 8601 格式的创建时间。"
-                            },
-                            "ja-JP": {
-                              "description": "ISO 8601 形式の作成時刻。"
-                            }
-                          },
-                          "format": "date-time",
-                          "example": "2026-06-04T10:00:00Z"
-                        },
-                        "clusters": {
-                          "type": "array",
-                          "description": "Member clusters in the Global Cluster.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "全球集群中的成员集群。"
-                            },
-                            "ja-JP": {
-                              "description": "Global Cluster 内のメンバークラスター。"
-                            }
-                          },
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "clusterId": {
-                                "type": "string",
-                                "description": "Member cluster ID.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "成员集群 ID。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "メンバークラスター ID。"
-                                  }
-                                },
-                                "example": "in01-xxxxxxxxxxxxxxx"
-                              },
-                              "clusterName": {
-                                "type": "string",
-                                "description": "Member cluster name.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "成员集群名称。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "メンバークラスター名。"
-                                  }
-                                },
-                                "example": "primary-cluster"
-                              },
-                              "regionId": {
-                                "type": "string",
-                                "description": "Region ID where the member cluster is deployed.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "成员集群部署的区域 ID。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "メンバークラスターがデプロイされている Region ID。"
-                                  }
-                                },
-                                "example": "aws-us-west-2"
-                              },
-                              "role": {
-                                "type": "string",
-                                "description": "Member role.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "成员角色。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "メンバーロール。"
-                                  }
-                                },
-                                "enum": [
-                                  "PRIMARY",
-                                  "SECONDARY"
-                                ],
-                                "example": "PRIMARY"
-                              },
-                              "status": {
-                                "type": "string",
-                                "description": "Member cluster status.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "成员集群状态。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "メンバークラスターのステータス。"
-                                  }
-                                },
-                                "example": "RUNNING"
-                              }
-                            },
-                            "description": "A member cluster in the global cluster.",
-                            "x-i18n": {
-                              "zh-CN": {
-                                "description": "Global Cluster 中的一个成员集群。"
-                              },
-                              "ja-JP": {
-                                "description": "Global Cluster 内のメンバークラスター。"
-                              }
-                            }
-                          }
-                        },
                         "data": {
                           "type": "object",
                           "description": "Response payload; the type varies by endpoint.",
@@ -2601,110 +2113,6 @@
                       "x-tab-label": "success",
                       "type": "object",
                       "properties": {
-                        "globalClusterId": {
-                          "type": "string",
-                          "description": "Global Cluster ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "全球集群 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "Global Cluster ID。"
-                            }
-                          },
-                          "example": "glo-xxxxxxxxxxxxxxx"
-                        },
-                        "primaryClusterId": {
-                          "type": "string",
-                          "description": "Primary cluster ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "主集群 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "プライマリクラスター ID。"
-                            }
-                          },
-                          "example": "in01-primary"
-                        },
-                        "primaryRegionId": {
-                          "type": "string",
-                          "description": "Primary cluster region ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "主集群区域 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "プライマリクラスターのリージョン ID。"
-                            }
-                          },
-                          "example": "aws-us-west-2"
-                        },
-                        "lags": {
-                          "type": "array",
-                          "description": "Replication lag from the primary cluster to each secondary cluster.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "主集群到各个从集群的复制延迟。"
-                            },
-                            "ja-JP": {
-                              "description": "プライマリクラスターから各セカンダリクラスターへのレプリケーションラグ。"
-                            }
-                          },
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "secondaryClusterId": {
-                                "type": "string",
-                                "description": "Secondary cluster ID.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "从集群 ID。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "セカンダリクラスター ID。"
-                                  }
-                                },
-                                "example": "in01-secondary-eu"
-                              },
-                              "secondaryRegionId": {
-                                "type": "string",
-                                "description": "Secondary cluster region ID.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "从集群区域 ID。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "セカンダリクラスターのリージョン ID。"
-                                  }
-                                },
-                                "example": "aws-eu-west-1"
-                              },
-                              "lagMs": {
-                                "type": "integer",
-                                "description": "Replication lag in milliseconds.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "复制延迟，单位为毫秒。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "ミリ秒単位のレプリケーションラグ。"
-                                  }
-                                },
-                                "example": 120
-                              }
-                            },
-                            "description": "Replication lag from the primary cluster to a secondary cluster.",
-                            "x-i18n": {
-                              "zh-CN": {
-                                "description": "从主集群到一个辅助集群的复制延迟。"
-                              },
-                              "ja-JP": {
-                                "description": "プライマリクラスターからセカンダリクラスターへのレプリケーションラグ。"
-                              }
-                            }
-                          }
-                        },
                         "data": {
                           "type": "object",
                           "description": "Response payload; the type varies by endpoint.",
@@ -3091,19 +2499,6 @@
                       "x-tab-label": "success",
                       "type": "object",
                       "properties": {
-                        "jobId": {
-                          "type": "string",
-                          "description": "Job ID for the asynchronous operation.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "异步操作的任务 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "非同期操作のジョブ ID。"
-                            }
-                          },
-                          "example": "job-xxxxxxxxxxxxxxx"
-                        },
                         "data": {
                           "type": "object",
                           "description": "Response payload; the type varies by endpoint.",
@@ -3309,45 +2704,6 @@
                       "x-tab-label": "success",
                       "type": "object",
                       "properties": {
-                        "globalClusterId": {
-                          "type": "string",
-                          "description": "Global Cluster ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "全球集群 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "Global Cluster ID。"
-                            }
-                          },
-                          "example": "glo-xxxxxxxxxxxxxxx"
-                        },
-                        "clusterId": {
-                          "type": "string",
-                          "description": "Deleted member cluster ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "已删除成员集群 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "削除されたメンバークラスタID。"
-                            }
-                          },
-                          "example": "in01-xxxxxxxxxxxxxxx"
-                        },
-                        "prompt": {
-                          "type": "string",
-                          "description": "Deletion prompt shown to users.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "展示给用户的删除提示。"
-                            },
-                            "ja-JP": {
-                              "description": "ユーザーに表示される削除プロンプト。"
-                            }
-                          },
-                          "example": "The cluster has been deleted. If you consider this action to be an error, you have the option to restore the deleted cluster from the recycle bin within a 30-day period. Kindly note, this recovery feature does not apply to free clusters."
-                        },
                         "data": {
                           "type": "object",
                           "description": "Response payload; the type varies by endpoint.",
@@ -3616,58 +2972,6 @@
                       "x-tab-label": "success",
                       "type": "object",
                       "properties": {
-                        "globalClusterId": {
-                          "type": "string",
-                          "description": "Global Cluster ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "全球集群 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "Global Cluster ID。"
-                            }
-                          },
-                          "example": "glo-xxxxxxxxxxxxxxx"
-                        },
-                        "oldPrimaryClusterId": {
-                          "type": "string",
-                          "description": "Previous primary cluster ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "原主集群 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "以前のプライマリクラスター ID。"
-                            }
-                          },
-                          "example": "in01-primary"
-                        },
-                        "newPrimaryClusterId": {
-                          "type": "string",
-                          "description": "New primary cluster ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "新主集群 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "新しいプライマリクラスター ID。"
-                            }
-                          },
-                          "example": "in01-secondary"
-                        },
-                        "jobId": {
-                          "type": "string",
-                          "description": "Job ID for the asynchronous operation.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "异步操作的任务 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "非同期操作の Job ID。"
-                            }
-                          },
-                          "example": "job-xxxxxxxxxxxxxxx"
-                        },
                         "data": {
                           "type": "object",
                           "description": "Response payload; the type varies by endpoint.",
@@ -3949,58 +3253,6 @@
                       "x-tab-label": "success",
                       "type": "object",
                       "properties": {
-                        "globalClusterId": {
-                          "type": "string",
-                          "description": "Global Cluster ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "全球集群 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "Global Cluster ID。"
-                            }
-                          },
-                          "example": "glo-xxxxxxxxxxxxxxx"
-                        },
-                        "oldPrimaryClusterId": {
-                          "type": "string",
-                          "description": "Previous primary cluster ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "原主集群 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "以前のプライマリクラスター ID。"
-                            }
-                          },
-                          "example": "in01-primary"
-                        },
-                        "newPrimaryClusterId": {
-                          "type": "string",
-                          "description": "New primary cluster ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "新主集群 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "新しいプライマリクラスター ID。"
-                            }
-                          },
-                          "example": "in01-secondary"
-                        },
-                        "jobId": {
-                          "type": "string",
-                          "description": "Job ID for the asynchronous operation.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "异步操作的任务 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "非同期操作の Job ID。"
-                            }
-                          },
-                          "example": "job-xxxxxxxxxxxxxxx"
-                        },
                         "data": {
                           "type": "object",
                           "description": "Response payload; the type varies by endpoint.",
@@ -4434,19 +3686,6 @@
                       "x-tab-label": "success",
                       "type": "object",
                       "properties": {
-                        "jobId": {
-                          "type": "string",
-                          "description": "Job ID for the asynchronous operation.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "异步操作的任务 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "非同期操作の Job ID。"
-                            }
-                          },
-                          "example": "job-xxxxxxxxxxxxxxx"
-                        },
                         "data": {
                           "type": "object",
                           "description": "Response payload; the type varies by endpoint.",
@@ -4634,19 +3873,6 @@
                       "x-tab-label": "success",
                       "type": "object",
                       "properties": {
-                        "oldGlobalClusterId": {
-                          "type": "string",
-                          "description": "ID of the removed Global Cluster endpoint.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "已移除全球集群端点的 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "削除されたGlobal Cluster endpointのID。"
-                            }
-                          },
-                          "example": "glo-xxxxxxxxxxxxxxx"
-                        },
                         "data": {
                           "type": "object",
                           "description": "Response payload; the type varies by endpoint.",
@@ -4965,32 +4191,6 @@
                       "x-tab-label": "success",
                       "type": "object",
                       "properties": {
-                        "globalClusterId": {
-                          "type": "string",
-                          "description": "New Global Cluster ID.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "新的全球集群 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "新しいGlobal Cluster ID。"
-                            }
-                          },
-                          "example": "glo-xxxxxxxxxxxxxxx"
-                        },
-                        "jobId": {
-                          "type": "string",
-                          "description": "Job ID for the asynchronous conversion operation.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "异步转换操作的任务 ID。"
-                            },
-                            "ja-JP": {
-                              "description": "非同期変換操作のジョブID。"
-                            }
-                          },
-                          "example": "job-xxxxxxxxxxxxxxx"
-                        },
                         "data": {
                           "type": "object",
                           "description": "Response payload; the type varies by endpoint.",

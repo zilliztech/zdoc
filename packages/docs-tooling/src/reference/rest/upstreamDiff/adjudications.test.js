@@ -111,7 +111,7 @@ test('applicableAdjudications splits fresh from stale and exposes citable keys',
     assert.equal(applicable.stale.length, 1)
     assert.deepEqual([...applicable.keys], [canonicalKey(adjudication())])
     assert.deepEqual([...applicable.keys].map(key => key.split('|')),
-        [['milvus-data-plane', 'post /v2/vectordb/entities/upsert', 'requestBody', '', 'writeCondition.op']])
+        [['milvus-data-plane', 'post /v2/vectordb/entities/upsert', 'requestBody', '', '', 'writeCondition.op']])
 })
 
 test('a missing adjudications file stays inert; a present-but-broken one fails closed', () => {
