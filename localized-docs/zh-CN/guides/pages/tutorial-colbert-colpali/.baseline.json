@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "page_id": "tutorial-colbert-colpali",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "tutorial-colbert-colpali",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/search-and-query/struct-array-search/tutorial-colbert-colpali.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/tutorial-colbert-colpali.json",
+    "file_sha256": "a0e04d84d007e81ccc7631b19adcc30bea196021012607a04e5c764204dd0ec1",
+    "channels": {
+      "current_sha256": "861de2dc20f011e489f5a8cfcc4493f87053e41440550eee61afd94333c2d415",
+      "next_sha256": "861de2dc20f011e489f5a8cfcc4493f87053e41440550eee61afd94333c2d415"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "2034054f8760cacf4495473eb247e9f82c9ff9f069ed2f8ad1580ffe287ed994",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:49:00.469Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "14a6e57cd9c2603e9906814b4b198cc18ad6de4f517dd054798c6724fbe2c1a3",
+      "zh_sha256": "240557d7b25a9e1fa403f2782b6b848ec654a673d4768043e607b4e324951ec8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "97c9fa2e8127aa2100fa734f0bf2b9136a70d7a51c91cd2891901e9e6a41b2a0",
+      "zh_sha256": "c40a3a84e77d9e2dc98750d37e710de91c8cdbcf8d8095f9f1befe874ebf2d57",
+      "code_blocks": []
+    },
+    {
+      "anchor": "token-wise-encoding",
+      "en_sha256": "926cfba6c7b164804ab5e0d71a9a1f130e05cbf8c1eb5abba757fa18d9047986",
+      "zh_sha256": "fa949c746bd4630307ec4bf6b5488302767cbcd082c1395a4cd1d56f3efa34b8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "late-interaction",
+      "en_sha256": "a2e7b6b65664bbe8aaabb3f077338e8beef0ab40f009eb31ae0d51d98fe59461",
+      "zh_sha256": "e1a2639b625c696e7ec85621703b83fc5cf955ca8aa7f2125d4b226febb9cd3d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "colpali-extension",
+      "en_sha256": "a91bddb397ea9c8b31c286d3f10be29308c2c5dbdc7f0921f178c84a16c05f68",
+      "zh_sha256": "3d62730083a834653c2391427d10a78bb89329ba2922e7d183b6e3bcd3c10cf2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "colbert-text-retrieval-system",
+      "en_sha256": "9e52287da900b227c0e57a8e0ccadbd0133d8843a3989ecd1d9cb2f92bb26558",
+      "zh_sha256": "93f592a5579f565f1ccbacebe9607473ecf864eb9791669fc7fe5bd190155ee0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "step-1-install-the-dependencies",
+      "en_sha256": "05c0fe62510c3f7498f62c79dda65eccb64bca312ed7dc77850f5f208971e57a",
+      "zh_sha256": "6da25f09aa55057149b35f5a74d88e111c498d466b3e91a2f88c61166d789ddf",
+      "code_blocks": [
+        {
+          "lang": "shell",
+          "customized_for_zh": false,
+          "en_sha256": "93a50c7764e946053935f08172c3aea4ab7db61327b2f4ed028bc03b4beda0f9"
+        }
+      ]
+    },
+    {
+      "anchor": "step-2-load-the-cohere-dataset",
+      "en_sha256": "daf927f59b4ec761dad5947dbf00ad84b88868ae5a65a665037979b23effb1f7",
+      "zh_sha256": "70c27fac36b1a5937d9e355c6e745ee40ba40bf82aa47861226b663db33776ca",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "11eeaa9d54b9f459f746841cbd84d27a582cac655c56d116e4192e9261cbb935"
+        }
+      ]
+    },
+    {
+      "anchor": "step-3-group-paragraphs-by-title",
+      "en_sha256": "ee48ea90f082d4b09410fe60f6bc83c4e2229c1fa7f91157c9463c26d9b8d0b6",
+      "zh_sha256": "663fa9dd7d96f65512ed7e6e86646b9b6eda1d38726acecedc32c6a2f2fea4e6",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "28f77d80ba638450221acc936148b9e90b53d453cf161841b5485cb8fe344768"
+        }
+      ]
+    },
+    {
+      "anchor": "step-4-create-a-collection-for-the-cohere-dataset",
+      "en_sha256": "70eb5861fecdab96c4bff692fd6c948d79744f03747dcdf0206a429f65a13959",
+      "zh_sha256": "9dc5c94c2bc9877ea2fd5d63642339d75e942345a7e3dc61ce82ad46b23bbf9a",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "e4bdb81b3b4f26115781345da97823db2d521b2f3e3a41ff363e7bfffa7030ec"
+        }
+      ]
+    },
+    {
+      "anchor": "step-5-insert-cohere-dataset-into-the-collection",
+      "en_sha256": "25a9ebcc756a688566ae5ea68700fc02cb727dd3a18f1ed55b8b19456bf76f1a",
+      "zh_sha256": "c09998f88b0ecc38d6cdca2cddb981e00908f26e906e7802658d9a448d965b23",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "5429b4a7db9a1732d679c41b8ce5233396b4576dd78c2a732407b273f3ed1ffb"
+        }
+      ]
+    },
+    {
+      "anchor": "step-6-search-within-the-cohere-dataset",
+      "en_sha256": "0ec31e7c1ebd10235b022cf5be3ac39812a11b536afd7499b73b3263ba737798",
+      "zh_sha256": "13b05ba07ab9d27a94ef3e56d9f251e589a365202d274dbf9b4c0a43b1ee4d90",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "8a33271632ac89f56bfa6fd6921c6cb450b17ce5974e0e69184bb36af16caf10"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "5b26aee534b3dc7bffc8d09d0f51fd9ce514cb4ff5eae03cb65c689e05505070"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "ca431b202f276e14bb4c0f4ba2196c575f017d8de228aea5924fdf28f264765a"
+        }
+      ]
+    },
+    {
+      "anchor": "colpali-document-retrieval-system",
+      "en_sha256": "5d1354884c8803c3eed3b7d8477095a4bccd0ef39fb370fee5801b94e671a674",
+      "zh_sha256": "e2e3b6f1d73a7811a687d84554bb09b39aaf7ff14c12dc2fa9a349ce32bebc1c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "step-1-install-the-dependencies-1",
+      "en_sha256": "9be4dd6ab426ecf94c8e4e2fba19bfc50acc7720f79d4fde671e9f1eab4d35d2",
+      "zh_sha256": "0c226d2167ef6a18423c4a6e4c379b2ffe80aafccb6b80e212b3da9898ea013f",
+      "code_blocks": [
+        {
+          "lang": "shell",
+          "customized_for_zh": false,
+          "en_sha256": "1e3d3cc5aa3626a65226d10a09a1debacce457de4e16e69df12c288ce6149715"
+        }
+      ]
+    },
+    {
+      "anchor": "step-2-load-the-vidore-dataset",
+      "en_sha256": "5abd0de4dba41d22a0891298da0cec616fa4e854080378111bb886a27fa5cb16",
+      "zh_sha256": "945c00ba93ede8137e5106ccfc2b849f8f732c6fc334349f3fac65bfb394b792",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "f4eeb34f9542a560ad03b8c4b1d02c1b4bf216b2a5b6f18a2b07c71af9df26d0"
+        }
+      ]
+    },
+    {
+      "anchor": "step-3-generate-embeddings-for-the-page-images",
+      "en_sha256": "53dd132a467d3991dfdb34f844c30e7d7b4f2100b9ba633c90811837a7d09fdb",
+      "zh_sha256": "383e481613d776d8180c3535e6b2ecefd6e0744e9be5560649c9208e1dd00a20",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "8afa5b5baba070ad75454286b9c1d8144add68cc88cb66faba22cf98bd976935"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "480964c627b2c82adff3ca6b4ca0961ad7d316a5491888243aa6a321c460b1b7"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "572d96c802b6e742e1f532854d68608ab0e424177cccd933e60f76cad2269bfc"
+        }
+      ]
+    },
+    {
+      "anchor": "step-4-create-a-collection-for-the-financial-reports-dataset",
+      "en_sha256": "c94d32cdf53469655efd6f91ecc9e301198bb7c644e877841e2b30364bc4068b",
+      "zh_sha256": "fcea5ea2e893a5f086bfc90581dbd591c2b9e57c01b06b6a2dc5d749b878de23",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "f101a0b7d82c82fc169da7c8a237b16a3d102a426fa985335e951259a1a64be3"
+        }
+      ]
+    },
+    {
+      "anchor": "step-5-insert-the-financial-reports-into-the-collection",
+      "en_sha256": "6d567f1295e29f7fdac2b8ebe7ae5e8f5fb79a9d57819f41c6a2d832de2542c3",
+      "zh_sha256": "acfb89ae0d77015fad409bea49a17870cfca5015da6ab70e85b38670d4992864",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "c41119c99e776f995563e645bb6c09463e957d82d677e934c739ef1261a45a98"
+        }
+      ]
+    },
+    {
+      "anchor": "step-6-search-within-the-financial-reports",
+      "en_sha256": "4b214ee93d47a1efc055c768ada7e2eb1803ddb2b7bbc2abcb80cc6226f9b0e1",
+      "zh_sha256": "f589059d8d475419eb6c6cea8c4a5346c25ccfe6519a4bad228c52bd2ad95ed8",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "a14218fc014cd5b0f99d1c0f30dcc1ce6632dd915ec2b3673c4d9a8fa825fc1a"
+        }
+      ]
+    }
+  ]
+}
