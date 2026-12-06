@@ -93,16 +93,22 @@ jobs:
             exit 1
           fi
           if [[ "$PAGES" != 'all-eligible' ]]; then
-            IFS=',' read -r -a page_list <<< "$PAGES"
-            if [[ "${#page_list[@]}" -eq 0 ]]; then
+            if [[ "$PAGES" == *$'\n'* || "$PAGES" == *$'\r'* || ! "$PAGES" =~ ^[a-z0-9]+(-[a-z0-9]+)*(,[a-z0-9]+(-[a-z0-9]+)*)*$ ]]; then
               echo '::error::pages must be all-eligible or a comma-separated list of Guides page IDs.' >&2
               exit 1
             fi
+            IFS=',' read -r -a page_list <<< "$PAGES"
+            seen_pages=' '
             for page in "${page_list[@]}"; do
-              if [[ ! "$page" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ || "$page" == 'active' || "$page" == 'all-eligible' ]]; then
+              if [[ "$page" == 'active' || "$page" == 'all-eligible' ]]; then
                 echo "::error::Invalid Guides page ID: $page" >&2
                 exit 1
               fi
+              if [[ "$seen_pages" == *" $page "* ]]; then
+                echo "::error::Duplicate Guides page ID: $page" >&2
+                exit 1
+              fi
+              seen_pages+="$page "
             done
           fi
 

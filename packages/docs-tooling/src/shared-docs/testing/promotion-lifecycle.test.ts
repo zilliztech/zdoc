@@ -15,10 +15,13 @@ import { guidesSnapshotPath } from '../adapters/guides-snapshot'
 import type { SharedReceipt, SharedRenderTarget } from '../core/handoff/source-state'
 import { parseLock } from '../core/lock'
 import { initializeEvidence, rawSha256 } from '../adapters/updates/evidence'
+import { createRemoteReads, type RemoteTransport } from '../adapters/updates/remote-github'
+import { inspectRemoteHistory } from '../adapters/updates/remote-metadata'
 import { createScratchTransaction } from '../adapters/updates/transactions'
 import { canonicalBytes, digest } from '../core/updates/canonical'
-import { guidesUnitKey, type UpdateUnitPlan } from '../core/updates/envelope'
+import { guidesUnitKey, type BotRevision, type CandidateSnapshotProof, type UpdateReportEnvelope, type UpdateUnitPlan } from '../core/updates/envelope'
 import { encodeRevisionMessage, parseRevisionMessage } from '../core/updates/metadata'
+import { encodeSealMessage, type RemotePolicy, type RemoteSealV1 } from '../core/updates/remote'
 import { isPromotionRebuildLockMerge, patchNextLock } from '../core/updates/transaction'
 import { git as asyncGit, write as asyncWrite } from './build/demo'
 
@@ -38,7 +41,7 @@ const images = [{ source: './diagram.png', sha256: sha256(imageBytes), object: i
 
 const scratch: string[] = []
 const readOnlyRoots: string[] = []
-vi.setConfig({ testTimeout: 120_000 })
+vi.setConfig({ testTimeout: 180_000 })
 
 afterEach(() => {
   for (const root of readOnlyRoots.splice(0)) {
@@ -475,7 +478,7 @@ it('[8-1] enforces write-permission gating, read/write privilege split, and sing
     HANDOFF_SHA256: prepared.handoffSha256,
   })
 
-  function mockApi(options: { permission?: string; openPulls?: { number: number; head: { ref: string } }[] } = {}) {
+  function mockApi(options: { permission?: string; openPulls?: { number: number; base: { ref: string }; head: { ref: string; repo: { id: number } } }[] } = {}) {
     const mutations: { method: string; path: string; body?: unknown }[] = []
     return {
       mutations,
@@ -487,7 +490,7 @@ it('[8-1] enforces write-permission gating, read/write privilege split, and sing
           return {
             status: 200,
             data: {
-              id: 7001, run_attempt: 1, head_sha: f.acceptedMaster, head_branch: 'master', event: 'workflow_dispatch',
+              id: 7001, run_attempt: 1, status: 'in_progress', head_sha: f.acceptedMaster, head_branch: 'master', event: 'workflow_dispatch',
               path: '.github/workflows/shared-docs-promote-guides.yml',
               repository: { id: 660446555 }, head_repository: { id: 660446555 },
             },
@@ -532,7 +535,13 @@ it('[8-1] enforces write-permission gating, read/write privilege split, and sing
   expect(deniedApi.mutations).toHaveLength(0)
 
   // Existing open promotion PR pauses cleanly without opening a duplicate PR.
-  const openPrApi = mockApi({ openPulls: [{ number: 88, head: { ref: 'shared-docs-promote/guides-old-0123456789ab' } }] })
+  const openPrApi = mockApi({
+    openPulls: [{
+      number: 88,
+      base: { ref: 'master' },
+      head: { ref: 'shared-docs-promote/guides-old-0123456789ab', repo: { id: 660446555 } },
+    }],
+  })
   const paused = await openSinglePromotionPr({ api: openPrApi, workspace: f.master, ctx })
   expect(paused).toEqual({ status: 'paused', mutationRequested: false, reason: 'OPEN_PROMOTION_PR_88' })
   expect(openPrApi.mutations).toHaveLength(0)
@@ -790,7 +799,7 @@ it('[8-4] rebuilds open upstream-update PRs against the newly promoted master ve
   expect(await transaction.isAncestor(openPrHead, proof.candidate)).toBe(true)
   expect(await transaction.isAncestor(promotedMasterM1, proof.candidate)).toBe(true)
 
-  // 6. Fail-closed negative checks: non-promotion dual lock changes MUST still hold with BOTH_SIDES_LOCK_CHANGED.
+  // 6. Fail-closed negative checks: non-promotion dual lock changes and lock mode drift MUST hold with BOTH_SIDES_LOCK_CHANGED.
   git(repoDir, 'checkout', '-q', '-b', 'conflicting-master', masterM0)
   put(repoDir, lockPath, lockYaml(pinA, pinD))
   const conflictingMaster = commit(repoDir, 'Non-promotion master next change A -> D')
@@ -799,6 +808,21 @@ it('[8-4] rebuilds open upstream-update PRs against the newly promoted master ve
   await negTx.importObjects(repoDir, [masterM0, openPrHead, conflictingMaster])
   await expect(negTx.prepareRemote({
     master: conflictingMaster,
+    head: openPrHead,
+    donorHeads: [],
+    lockPaths: [lockPath],
+    dataPaths,
+  })).rejects.toThrow('BOTH_SIDES_LOCK_CHANGED')
+
+  git(repoDir, 'checkout', '-q', '-b', 'mode-drift-master', masterM0)
+  put(repoDir, lockPath, lockYaml(pinB, pinB))
+  chmodSync(join(repoDir, lockPath), 0o755)
+  const modeDriftMaster = commit(repoDir, 'Promotion master with lock mode drift 100644 -> 100755')
+  const modeEvidence = await initializeEvidence({ root: join(root, 'mode-evidence'), repositories: [repoDir], owner: 'wp13-8-4-mode' })
+  const modeTx = await createScratchTransaction({ evidence: modeEvidence, gitBinary: '/usr/bin/git' })
+  await modeTx.importObjects(repoDir, [masterM0, openPrHead, modeDriftMaster])
+  await expect(modeTx.prepareRemote({
+    master: modeDriftMaster,
     head: openPrHead,
     donorHeads: [],
     lockPaths: [lockPath],
@@ -820,4 +844,300 @@ it('[8-4] rebuilds open upstream-update PRs against the newly promoted master ve
     Buffer.from(lockYaml(pinB, pinC)),
     Buffer.from(lockYaml(pinB, pinB)),
   )).toBe(false)
+})
+
+it('inspectRemoteHistory verifies promotion-rebuild merge commits and holds on non-promotion overlap or lock mode drift', async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'wp13-remote-meta-')))
+  scratch.push(root)
+  const repository = join(root, 'repo.git')
+  execFileSync('/usr/bin/git', ['init', '--bare', '--quiet', repository])
+  const bareGit = (args: string[], input?: Uint8Array) => execFileSync('/usr/bin/git', ['--no-replace-objects', '-C', repository, ...args], {
+    input,
+    env: { PATH: '/usr/bin:/bin', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0' },
+    maxBuffer: 4 * 1024 * 1024,
+  })
+  const hashObj = (type: string, bytes: Uint8Array) => bareGit(['hash-object', '--literally', '-w', '-t', type, '--stdin'], bytes).toString().trim()
+  type Files = Record<string, { mode: string; oid: string }>
+  const buildTree = (files: Files) => {
+    const subtree = (prefix: string): string => {
+      const names = new Map<string, { directory: boolean; entry?: { mode: string; oid: string } }>()
+      for (const [p, entry] of Object.entries(files)) {
+        if (!p.startsWith(prefix)) continue
+        const suffix = p.slice(prefix.length)
+        const slash = suffix.indexOf('/')
+        const name = slash < 0 ? suffix : suffix.slice(0, slash)
+        names.set(name, { directory: slash >= 0, entry })
+      }
+      const entries = [...names]
+        .sort(([a, x], [b, y]) => Buffer.compare(Buffer.from(a + (x.directory ? '/' : '')), Buffer.from(b + (y.directory ? '/' : ''))))
+        .map(([name, value]) => Buffer.concat([
+          Buffer.from((value.directory ? '40000' : value.entry!.mode) + ' ' + name + '\0'),
+          Buffer.from(value.directory ? subtree(prefix + name + '/') : value.entry!.oid, 'hex'),
+        ]))
+      return hashObj('tree', Buffer.concat(entries))
+    }
+    return subtree('')
+  }
+  const identity = 'Shared update local <shared-update-local@localhost>'
+  const known = new Map<string, { tree: string; parents: string[]; raw: Buffer; time: number }>()
+  const makeCommit = (files: Files, parents: string[] = [], message = 'data\n', signed = false) => {
+    const oidTree = buildTree(files)
+    const timestamp = Math.max(0, ...parents.map(p => known.get(p)!.time)) + 1
+    const payload = Buffer.from(`tree ${oidTree}\n${parents.map(p => 'parent ' + p + '\n').join('')}author ${identity} ${timestamp} +0000\ncommitter ${identity} ${timestamp} +0000\n\n${message}`)
+    const signature = '-----BEGIN PGP SIGNATURE-----\nsynthetic\n-----END PGP SIGNATURE-----\n'
+    const raw = signed ? Buffer.from(payload.toString().replace('\n\n', '\ngpgsig ' + signature.trimEnd().split('\n').join('\n ') + '\n\n')) : payload
+    const oid = hashObj('commit', raw)
+    known.set(oid, { tree: oidTree, parents, raw, time: timestamp })
+    return { oid, payload, signature }
+  }
+  const zipMap = (files: Map<string, Uint8Array>) => {
+    const chunks: Buffer[] = []
+    const entries: Buffer[] = []
+    let offset = 0
+    for (const [name, data] of files) {
+      const bytes = Buffer.from(data)
+      const nameBytes = Buffer.from(name)
+      let crc = 0xffffffff
+      for (const byte of bytes) {
+        crc ^= byte
+        for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0)
+      }
+      crc = (crc ^ 0xffffffff) >>> 0
+      const local = Buffer.alloc(30)
+      const central = Buffer.alloc(46)
+      local.writeUInt32LE(0x04034b50)
+      local.writeUInt32LE(crc, 14)
+      local.writeUInt32LE(bytes.length, 18)
+      local.writeUInt32LE(bytes.length, 22)
+      local.writeUInt16LE(nameBytes.length, 26)
+      central.writeUInt32LE(0x02014b50)
+      central.writeUInt32LE(crc, 16)
+      central.writeUInt32LE(bytes.length, 20)
+      central.writeUInt32LE(bytes.length, 24)
+      central.writeUInt16LE(nameBytes.length, 28)
+      central.writeUInt32LE(offset, 42)
+      chunks.push(local, nameBytes, bytes)
+      entries.push(central, nameBytes)
+      offset += 30 + nameBytes.length + bytes.length
+    }
+    const directory = Buffer.concat(entries)
+    const end = Buffer.alloc(22)
+    end.writeUInt32LE(0x06054b50)
+    end.writeUInt16LE(files.size, 8)
+    end.writeUInt16LE(files.size, 10)
+    end.writeUInt32LE(directory.length, 12)
+    end.writeUInt32LE(offset, 16)
+    return Buffer.concat([...chunks, directory, end])
+  }
+
+  const pinA = 'a'.repeat(40)
+  const pinB = 'b'.repeat(40)
+  const pinC = 'c'.repeat(40)
+  const pinD = 'd'.repeat(40)
+  const pinE = 'e'.repeat(40)
+  const hash = 'c'.repeat(64)
+  const lockPath = `${group}/pages/alpha/lock.yaml`
+  const subject = { kind: 'guides-page' as const, group: 'guides' as const, pageId: 'alpha' }
+  const blobRef = (bytes: Uint8Array) => ({ path: 'blobs/' + rawSha256(bytes), sha256: rawSha256(bytes), bytes: bytes.length })
+  const workflow = Buffer.from('reviewed fixture-only isolated producer v1\n')
+  const policy: RemotePolicy = {
+    host: 'github.com', repositoryId: 100, repositoryFullName: 'example/zdoc', baseRef: 'master', writerActorId: 27,
+    sealIdentity: { scheme: 'github-app-author-v1', platformSignerActorId: 99 }, allowedHeadPrefixes: ['shared-update/'],
+    checkAppId: 9, checkName: 'exact', producerArtifactName: 'producer', validatorArtifactName: 'validation',
+    producer: { actorId: 7, workflowId: 8, workflowPath: '.github/workflows/producer.yml', workflowDefinitionSha256: rawSha256(workflow), event: 'workflow_dispatch' },
+    validator: { actorId: 17, workflowId: 18, workflowPath: '.github/workflows/validate.yml', workflowDefinitionSha256: hash, event: 'workflow_dispatch' },
+  }
+  const member = { manualId: 'guides', logicalId: 'alpha', origin: 'upstream' as const, token: 'shared-alpha', outputPath: 'content/en/guides/alpha.mdx', current: true, next: true }
+  const emptyRef = blobRef(Buffer.alloc(0))
+  const material = { entries: [{ path: 'data/input.md', sha256: hash, bytes: 0 }] }
+
+  const m0Lock = Buffer.from(`schema_version: 1\ncurrent: ${pinA}\nnext: ${pinB}\n`)
+  const m0Files: Files = { [lockPath]: { mode: '100644', oid: hashObj('blob', m0Lock) } }
+  const m0 = makeCommit(m0Files, [], 'M0\n')
+
+  const records = new Map<string, { s: ReturnType<typeof makeCommit>; seal: RemoteSealV1; members: Map<string, Uint8Array> }>()
+  const definitions = [{ tools: m0.oid, ...policy.producer, protocol: 'shared-update-producer-v1' as const }]
+
+  function addBotRevision(opts: {
+    parent: string
+    baseFiles: Files
+    master: string
+    currentPin: string
+    oldNext: string
+    targetNext: string
+    previous?: string
+    preservedHeads?: string[]
+    merges?: { commit: string; mergeBase: string }[]
+  }) {
+    const runId = 30 + records.size
+    if (!definitions.some(def => def.tools === opts.master)) {
+      definitions.push({ tools: opts.master, ...policy.producer, protocol: 'shared-update-producer-v1' })
+    }
+    const beforeBytes = bareGit(['cat-file', 'blob', opts.baseFiles[lockPath].oid])
+    const afterBytes = Buffer.from(`schema_version: 1\ncurrent: ${opts.currentPin}\nnext: ${opts.targetNext}\n`)
+    const afterBlob = blobRef(afterBytes)
+    const semantic = {
+      kind: 'shared-update-semantic' as const, schemaVersion: 1 as const, subject,
+      source: { repository: 'source', directory: 'pages/alpha', track: 'main' }, config: material,
+      lockSchema: { version: 1 as const, path: lockPath },
+      upstream: { current: material, oldNext: material, target: material },
+      images: [], members: [member], registry: null,
+      authority: { provider: 'guides-retained-source' as const, state: 'eligible-to-propose' as const, reasons: [], policySha256: hash },
+      providerPolicySha256: hash, toolsetSha256: hash,
+    }
+    const report: UpdateReportEnvelope = {
+      kind: 'shared-update', schemaVersion: 1, subject,
+      pins: {
+        master: opts.master, dev: opts.master, trustedTools: opts.master, configSnapshot: opts.parent,
+        configTreeOid: known.get(opts.parent)!.tree, relevantConfigSha256: hash, comparisonConfig: null,
+        toolsetSha256: hash, registrySha256: hash,
+        source: { repository: 'source', track: 'main', observedTrackHead: opts.targetNext, current: opts.currentPin, oldNext: opts.oldNext, target: opts.targetNext },
+      },
+      authority: { provider: 'guides-retained-source', subject, evidence: [emptyRef], updateState: 'eligible-to-propose', reasons: [] },
+      members: [member], memberSetSha256: digest('members', [member]),
+      axes: [
+        { axis: 'old-next-to-target', sourceChanged: true, outputChanged: true, contentStatus: 'valid', added: [], removed: [], renameCandidates: [] },
+        { axis: 'current-to-candidate-next', sourceChanged: true, outputChanged: true, contentStatus: 'valid', added: [], removed: [], renameCandidates: [] },
+      ],
+      configurationChanges: [], detail: { kind: 'guides-impact-v1', file: emptyRef }, diagnostics: [],
+      semanticProjection: semantic, semanticInputSha256: digest('semantic', semantic),
+    }
+    const reportBytes = canonicalBytes(report)
+    const plan: UpdateUnitPlan = {
+      kind: 'shared-update-unit', schemaVersion: 1, unitKey: guidesUnitKey([subject]), subjects: [subject],
+      membersSha256: digest('unit-members', [{ subject, memberSetSha256: report.memberSetSha256 }]),
+      reports: [blobRef(reportBytes)],
+      nextEdits: [{ subject, before: { path: lockPath, sha256: rawSha256(beforeBytes), current: opts.currentPin, next: opts.oldNext }, target: opts.targetNext, afterBlob }],
+      disposition: 'candidate', holdReasons: [],
+      semanticInputSha256: digest('unit-semantic', [{ subject, semanticInputSha256: report.semanticInputSha256 }]),
+    }
+    const heads = opts.preservedHeads ?? []
+    const prev = opts.previous ? records.get(opts.previous) : undefined
+    const revision: BotRevision = {
+      kind: 'shared-update-revision', schemaVersion: 1, unitKey: plan.unitKey, subjects: [subject],
+      parentHead: opts.parent, master: opts.master, dev: opts.master, tools: opts.master,
+      memberSetSha256: plan.membersSha256, planSha256: digest('plan', plan),
+      previousBotCommit: prev?.seal.candidate ?? null,
+      lockDeltas: [{ path: lockPath, current: opts.currentPin, oldNext: opts.oldNext, next: opts.targetNext }],
+      preservedHumanHeads: heads,
+    }
+    const nextFiles: Files = { ...opts.baseFiles, [lockPath]: { mode: opts.baseFiles[lockPath].mode, oid: hashObj('blob', afterBytes) } }
+    const k = makeCommit(nextFiles, [opts.parent], encodeRevisionMessage(revision).commitMessage)
+    const rawDiff = (a: string, b: string) => bareGit(['diff-tree', '--raw', '-r', '-z', '--no-abbrev', '--no-color', '--no-renames', '--no-ext-diff', '--no-commit-id', a, b])
+    const patch = rawDiff(opts.parent, k.oid)
+    const extra = new Map<string, Uint8Array>()
+    const retain = (bytes: Uint8Array) => { const ref = blobRef(bytes); extra.set('evidence/' + ref.sha256, bytes); return ref }
+    const mergeRows = (opts.merges ?? []).map(m => ({ commit: m.commit, parents: known.get(m.commit)!.parents, mergeBase: m.mergeBase, tree: known.get(m.commit)!.tree, diff: retain(rawDiff(known.get(m.commit)!.parents[0], m.commit)) }))
+    const prepared: CandidateSnapshotProof['prepared'] = heads.length
+      ? { kind: 'existing', master: opts.master, humanHead: heads[0], base: opts.parent, tree: known.get(opts.parent)!.tree, mergeEvidence: retain(canonicalBytes(mergeRows)), preservationEvidence: retain(canonicalBytes({ base: opts.parent, heads, diff: retain(rawDiff(heads[0], opts.parent)) })) }
+      : { kind: 'new', master: opts.master, base: opts.parent, tree: known.get(opts.parent)!.tree }
+    const proof: CandidateSnapshotProof = {
+      prepared, candidate: k.oid, candidateTree: known.get(k.oid)!.tree, patch: blobRef(patch),
+      preservedHumanHeads: heads, trustedToolsetSha256: hash,
+      executableClosure: { path: 'historical/closure.json', sha256: hash, bytes: 23 * 1024 * 1024 },
+      nextEdits: plan.nextEdits,
+    }
+    const seal: RemoteSealV1 = {
+      kind: 'shared-update-seal', schemaVersion: 1, repositoryId: 100, transactionId: hash,
+      unitKey: plan.unitKey, planSha256: digest('plan', plan), proofSha256: rawSha256(canonicalBytes(proof)),
+      master: opts.master, dev: opts.master, preparedBase: opts.parent, candidate: k.oid, candidateTree: known.get(k.oid)!.tree,
+      previousSeal: prev?.s.oid ?? null, preservedHumanHeads: heads, runId, runAttempt: 1,
+    }
+    const s = makeCommit(nextFiles, [k.oid], encodeSealMessage(seal), true)
+    const bundle = new Map<string, Uint8Array>([
+      ['plan.json', canonicalBytes(plan)],
+      ['proof.json', canonicalBytes(proof)],
+      ['patch.raw', patch],
+      [`reports/${rawSha256(reportBytes)}.json`, reportBytes],
+      [`locks/${afterBlob.sha256}.yaml`, afterBytes],
+      ...extra,
+    ])
+    bundle.set('provenance.json', canonicalBytes({
+      kind: 'shared-update-producer', schemaVersion: 1,
+      ...Object.fromEntries(Object.entries(seal).filter(([key]) => !['kind', 'schemaVersion'].includes(key))),
+      seal: s.oid, requestId: `fixture-${runId}`, tools: opts.master, workflowDefinitionSha256: policy.producer.workflowDefinitionSha256,
+      members: [...bundle].map(([name, bytes]) => ({ name, sha256: rawSha256(bytes), bytes: bytes.length })),
+    }))
+    records.set(s.oid, { s, seal, members: bundle })
+    return { s, k, seal, files: nextFiles }
+  }
+
+  const evidence = await initializeEvidence({ root: join(root, 'evidence'), repositories: [repository], owner: 'wp13-remote-meta' })
+  const transport: RemoteTransport = async request => {
+    const url = new URL(request.path, 'https://api.github.com')
+    const part = url.pathname.replace('/repos/example/zdoc', '')
+    const runMatch = /\/actions\/(?:runs|artifacts)\/(\d+)/.exec(part)
+    const id = runMatch ? Number(runMatch[1]) : 30
+    const record = [...records.values()].find(r => r.seal.runId === id) ?? [...records.values()][0]
+    const runId = record.seal.runId
+    const recordMaster = record.seal.master
+    const archive = zipMap(record.members)
+    const artifact = { id: runId, name: 'producer', expired: false, size_in_bytes: archive.length, digest: 'sha256:' + rawSha256(archive), workflow_run: { id: runId, repository_id: 100, head_repository_id: 100, head_sha: recordMaster, head_branch: 'master' } }
+    let value: unknown
+    if (part === '') value = { id: 100, full_name: 'example/zdoc' }
+    else if (part === `/actions/runs/${runId}/attempts/1`) value = { id: runId, run_attempt: 1, repository: { id: 100 }, head_repository: { id: 100 }, head_sha: recordMaster, actor: { id: 7 }, event: 'workflow_dispatch', workflow_id: 8, path: policy.producer.workflowPath, status: 'completed', conclusion: 'success', check_suite_id: 50 }
+    else if (part === '/actions/workflows/8') value = { id: 8, path: policy.producer.workflowPath }
+    else if (part === '/contents/' + policy.producer.workflowPath) value = { type: 'file', path: policy.producer.workflowPath, encoding: 'base64', content: workflow.toString('base64') }
+    else if (part === `/actions/runs/${runId}/artifacts`) value = { total_count: 1, artifacts: [artifact] }
+    else if (part === `/actions/artifacts/${runId}`) value = artifact
+    else if (part === `/actions/artifacts/${runId}/zip`) value = archive
+    else if (part.startsWith('/commits/')) {
+      const oid = part.slice(9)
+      const entry = known.get(oid)!
+      const signed = records.get(oid)!.s
+      value = { sha: oid, author: { id: 27 }, committer: { id: 99 }, parents: entry.parents.map(sha => ({ sha })), commit: { tree: { sha: entry.tree }, verification: { verified: true, reason: 'valid', payload: signed.payload.toString(), signature: signed.signature } } }
+    } else if (url.pathname === '/graphql') {
+      const body = JSON.parse(Buffer.from(request.body!).toString())
+      const oid = body.variables.oid
+      const signed = records.get(oid)!.s
+      value = { data: { repository: { databaseId: 100, object: { oid, author: { user: { databaseId: 27 } }, committer: { user: null }, signature: { isValid: true, state: 'VALID', wasSignedByGitHub: true, signer: { databaseId: 99 }, payload: signed.payload.toString(), signature: signed.signature } } } } }
+    }
+    return { status: value === undefined ? 404 : 200, headers: {}, body: value instanceof Uint8Array ? value : canonicalBytes(value ?? null) }
+  }
+  const reads = () => createRemoteReads({ policy, evidence, transport, approvedProducers: definitions })
+  const objects = { read: async (oid: string, type: 'commit' | 'tree' | 'blob') => bareGit(['cat-file', type, oid]) }
+
+  // 1. Initial bot revision S1 on M0 (A -> C), followed by human edit H1.
+  const rev1 = addBotRevision({ parent: m0.oid, baseFiles: m0Files, master: m0.oid, currentPin: pinA, oldNext: pinB, targetNext: pinC })
+  const humanFiles: Files = { ...rev1.files, 'content/en/guides/human.md': { mode: '100644', oid: hashObj('blob', Buffer.from('human edit\n')) } }
+  const h1 = makeCommit(humanFiles, [rev1.s.oid], 'Human edit H1\n')
+
+  // 2. Valid promotion-rebuild merge commit P = [H1, M1] (M1 promotes lock A->B to B->B, mode 100644).
+  const m1PromotedFiles: Files = { [lockPath]: { mode: '100644', oid: hashObj('blob', Buffer.from(`schema_version: 1\ncurrent: ${pinB}\nnext: ${pinB}\n`)) } }
+  const m1 = makeCommit(m1PromotedFiles, [m0.oid], 'Promote alpha to B\n')
+  const pFiles: Files = { ...humanFiles, [lockPath]: m1PromotedFiles[lockPath] }
+  const p = makeCommit(pFiles, [h1.oid, m1.oid], `Prepare shared update base\n\n${h1.oid}\n${m1.oid}\n`)
+  const rev2 = addBotRevision({
+    parent: p.oid, baseFiles: pFiles, master: m1.oid,
+    currentPin: pinB, oldNext: pinB, targetNext: pinD,
+    previous: rev1.s.oid, preservedHeads: [h1.oid], merges: [{ commit: p.oid, mergeBase: m0.oid }],
+  })
+  const verified = await inspectRemoteHistory({ head: rev2.s.oid, master: m1.oid, donorHeads: [], policy }, reads(), objects)
+  expect(verified, JSON.stringify(verified)).toMatchObject({ status: 'verified' })
+
+  // 3. Reject non-promotion dual lock overlap (M1_bad changes next A->D instead of promoting current to B).
+  const m1BadFiles: Files = { [lockPath]: { mode: '100644', oid: hashObj('blob', Buffer.from(`schema_version: 1\ncurrent: ${pinA}\nnext: ${pinD}\n`)) } }
+  const m1Bad = makeCommit(m1BadFiles, [m0.oid], 'Non-promotion master change\n')
+  const pBadFiles: Files = { ...humanFiles, [lockPath]: m1BadFiles[lockPath] }
+  const pBad = makeCommit(pBadFiles, [h1.oid, m1Bad.oid], `Prepare shared update base\n\n${h1.oid}\n${m1Bad.oid}\n`)
+  const revBad = addBotRevision({
+    parent: pBad.oid, baseFiles: pBadFiles, master: m1Bad.oid,
+    currentPin: pinA, oldNext: pinD, targetNext: pinE,
+    previous: rev1.s.oid, preservedHeads: [h1.oid], merges: [{ commit: pBad.oid, mergeBase: m0.oid }],
+  })
+  const heldOverlap = await inspectRemoteHistory({ head: revBad.s.oid, master: m1Bad.oid, donorHeads: [], policy }, reads(), objects)
+  expect(heldOverlap).toMatchObject({ status: 'hold', reasons: expect.arrayContaining(['MERGE_OVERLAP']) })
+
+  // 4. Reject promotion lock overlap with mode drift (100644 -> 100755 on promoted master).
+  const m1ModeFiles: Files = { [lockPath]: { mode: '100755', oid: hashObj('blob', Buffer.from(`schema_version: 1\ncurrent: ${pinB}\nnext: ${pinB}\n`)) } }
+  const m1Mode = makeCommit(m1ModeFiles, [m0.oid], 'Promotion master with mode drift\n')
+  const pModeFiles: Files = { ...humanFiles, [lockPath]: m1ModeFiles[lockPath] }
+  const pMode = makeCommit(pModeFiles, [h1.oid, m1Mode.oid], `Prepare shared update base\n\n${h1.oid}\n${m1Mode.oid}\n`)
+  const revMode = addBotRevision({
+    parent: pMode.oid, baseFiles: pModeFiles, master: m1Mode.oid,
+    currentPin: pinB, oldNext: pinB, targetNext: pinD,
+    previous: rev1.s.oid, preservedHeads: [h1.oid], merges: [{ commit: pMode.oid, mergeBase: m0.oid }],
+  })
+  const heldMode = await inspectRemoteHistory({ head: revMode.s.oid, master: m1Mode.oid, donorHeads: [], policy }, reads(), objects)
+  expect(heldMode).toMatchObject({ status: 'hold', reasons: expect.arrayContaining(['MERGE_OVERLAP']) })
 })

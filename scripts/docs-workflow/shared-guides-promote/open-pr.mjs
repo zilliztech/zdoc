@@ -3,9 +3,9 @@
 // and zero `git push` (uses GitHub Git Data API with minimal contents: write + pull-requests: write).
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { appendFileSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { inflateRawSync } from 'node:zlib'
 
@@ -20,11 +20,18 @@ const EXPECTED_MEMBERS = [
   'promotion.patch',
 ]
 const PATCH_FILE_RE = /^shared-docs\/guides\/pages\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(lock|page)\.yaml$/
+const DIFF_HEADER_RE = /^diff --git a\/(\S+) b\/(\S+)$/
+const INDEX_HEADER_RE = /^index [0-9a-f]{40}\.\.[0-9a-f]{40} 100(?:644|755)$/
+const HUNK_HEADER_RE = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(?: .*)?$/
+const LOCK_CURRENT_LINE_RE = /^current:[ \t]*(?:([0-9a-f]{40})|'([0-9a-f]{40})'|"([0-9a-f]{40})")[ \t]*(?:#[^\r\n]*)?$/gm
+const LOCK_NEXT_LINE_RE = /^next:[ \t]*(?:([0-9a-f]{40})|'([0-9a-f]{40})'|"([0-9a-f]{40})")[ \t]*(?:#[^\r\n]*)?$/gm
 const SHA40_RE = /^[0-9a-f]{40}$/
 const SHA64_RE = /^[0-9a-f]{64}$/
 const ALLOWED_PERMISSIONS = new Set(['admin', 'maintain', 'write'])
+const ALLOWED_OBSERVATIONS = new Set(['uat-evidence', 'jenkins-direct'])
 const MAX_ARCHIVE_BYTES = 4 * 1024 * 1024
 const MAX_MEMBER_BYTES = 2 * 1024 * 1024
+const MAX_OPEN_PULL_PAGES = 10
 
 const sha256 = data => createHash('sha256').update(data).digest('hex')
 const serialize = value => JSON.stringify(value, null, 2) + '\n'
@@ -51,9 +58,13 @@ export function parseZip(buffer) {
     }
   }
   need(eocd >= 0, 'Invalid ZIP end-of-central-directory record')
+  const diskNum = buf.readUInt16LE(eocd + 4)
+  const centralDisk = buf.readUInt16LE(eocd + 6)
+  const diskEntries = buf.readUInt16LE(eocd + 8)
   const totalEntries = buf.readUInt16LE(eocd + 10)
   const centralSize = buf.readUInt32LE(eocd + 12)
   const centralOffset = buf.readUInt32LE(eocd + 16)
+  need(diskNum === 0 && centralDisk === 0 && diskEntries === totalEntries, 'Multi-disk ZIP archives are unsupported')
   need(totalEntries > 0 && totalEntries <= 16, 'Unexpected ZIP entry count')
   need(centralOffset + centralSize <= eocd, 'Invalid ZIP central directory bounds')
 
@@ -61,13 +72,17 @@ export function parseZip(buffer) {
   let cursor = centralOffset
   for (let i = 0; i < totalEntries; i++) {
     need(cursor + 46 <= centralOffset + centralSize && buf.readUInt32LE(cursor) === 0x02014b50, 'Invalid ZIP central directory entry')
+    const centralFlags = buf.readUInt16LE(cursor + 8)
     const method = buf.readUInt16LE(cursor + 10)
     const compressedSize = buf.readUInt32LE(cursor + 20)
     const uncompressedSize = buf.readUInt32LE(cursor + 24)
     const nameLen = buf.readUInt16LE(cursor + 28)
     const extraLen = buf.readUInt16LE(cursor + 30)
     const commentLen = buf.readUInt16LE(cursor + 32)
+    const extAttr = buf.readUInt32LE(cursor + 38)
     const localOffset = buf.readUInt32LE(cursor + 42)
+    need((centralFlags & 1) === 0, 'Encrypted ZIP entries are unsupported')
+    need(((extAttr >>> 16) & 0o170000) !== 0o120000, 'ZIP symlink entries are unsupported')
     need(uncompressedSize <= MAX_MEMBER_BYTES && compressedSize <= MAX_ARCHIVE_BYTES, 'ZIP member exceeds size limit')
     const name = buf.subarray(cursor + 46, cursor + 46 + nameLen).toString('utf8')
     need(name.length > 0 && !name.includes('/') && !name.includes('\\') && name !== '.' && name !== '..' && !entries.has(name),
@@ -75,8 +90,16 @@ export function parseZip(buffer) {
     cursor += 46 + nameLen + extraLen + commentLen
 
     need(localOffset + 30 <= centralOffset && buf.readUInt32LE(localOffset) === 0x04034b50, 'Invalid ZIP local file header')
+    const localFlags = buf.readUInt16LE(localOffset + 6)
+    const localMethod = buf.readUInt16LE(localOffset + 8)
     const localNameLen = buf.readUInt16LE(localOffset + 26)
     const localExtraLen = buf.readUInt16LE(localOffset + 28)
+    need((localFlags & 1) === 0, 'Encrypted ZIP local entries are unsupported')
+    need(localMethod === method, `ZIP local/central method mismatch: ${name}`)
+    need(localOffset + 30 + localNameLen <= centralOffset, 'ZIP local filename out of bounds')
+    const localName = buf.subarray(localOffset + 30, localOffset + 30 + localNameLen).toString('utf8')
+    need(localName === name, `ZIP local/central filename mismatch: ${name}`)
+
     const dataStart = localOffset + 30 + localNameLen + localExtraLen
     const dataEnd = dataStart + compressedSize
     need(dataEnd <= centralOffset, 'ZIP member data out of bounds')
@@ -121,28 +144,128 @@ export function validateWriterContext(env) {
   }
 }
 
+/**
+ * Strict line-by-line unified git-diff verifier.
+ * Tracks hunk line counts so every non-hunk line is authenticated strictly against the active file.
+ */
 export function verifyPatchScope(patchText, expectedPages) {
-  need(typeof patchText === 'string' && patchText.length > 0, 'Promotion patch must be non-empty')
-  need(!/^(?:GIT binary patch|Binary files |old mode |new mode |deleted file mode |new file mode |rename from |rename to |copy from |copy to )/m.test(patchText),
-    'Promotion patch contains forbidden file mode, rename, deletion, creation, or binary changes')
-  const headers = [...patchText.matchAll(/^diff --git a\/(\S+) b\/(\S+)$/gm)]
-  need(headers.length > 0, 'Promotion patch contains no file headers')
+  need(typeof patchText === 'string' && patchText.length > 0 && !patchText.includes('\0'),
+    'Promotion patch must be a non-empty UTF-8 diff')
+  const rawLines = patchText.split('\n')
+  if (rawLines.length > 0 && rawLines[rawLines.length - 1] === '') rawLines.pop()
+  need(rawLines.length > 0, 'Promotion patch contains no lines')
+
   const expectedSet = new Set(expectedPages)
-  const touched = []
+  const seenPaths = new Set()
   const lockPages = new Set()
-  for (const [, aPath, bPath] of headers) {
-    need(aPath === bPath, `Promotion patch path mismatch: ${aPath}`)
-    const match = PATCH_FILE_RE.exec(aPath)
-    need(match && expectedSet.has(match[1]), `Promotion patch modifies unauthorized path: ${aPath}`)
-    if (match[2] === 'lock') lockPages.add(match[1])
-    touched.push(aPath)
+  let activePath = null
+  let sawMinus = false
+  let sawPlus = false
+  let sawHunkForFile = false
+  let oldRemaining = 0
+  let newRemaining = 0
+
+  for (const line of rawLines) {
+    if (oldRemaining > 0 || newRemaining > 0) {
+      if (line === '\\ No newline at end of file') continue
+      const prefix = line[0]
+      if (prefix === ' ') {
+        need(oldRemaining > 0 && newRemaining > 0, 'Promotion patch hunk context exceeds declared line count')
+        oldRemaining--
+        newRemaining--
+      } else if (prefix === '-') {
+        need(oldRemaining > 0, 'Promotion patch hunk deletion exceeds declared line count')
+        oldRemaining--
+      } else if (prefix === '+') {
+        need(newRemaining > 0, 'Promotion patch hunk addition exceeds declared line count')
+        newRemaining--
+      } else {
+        throw new Error(`Unexpected hunk line in promotion patch: ${line.slice(0, 80)}`)
+      }
+      continue
+    }
+
+    if (line === '\\ No newline at end of file') {
+      need(sawHunkForFile, 'Unexpected no-newline marker outside hunk')
+      continue
+    }
+    if (line.startsWith('diff ')) {
+      if (activePath !== null) {
+        need(sawMinus && sawPlus && sawHunkForFile, `Incomplete diff section for ${activePath}`)
+      }
+      const match = DIFF_HEADER_RE.exec(line)
+      need(match, `Promotion patch contains invalid diff header: ${line.slice(0, 120)}`)
+      const [, aPath, bPath] = match
+      need(aPath === bPath, `Promotion patch path mismatch: ${aPath}`)
+      const scope = PATCH_FILE_RE.exec(aPath)
+      need(scope && expectedSet.has(scope[1]), `Promotion patch modifies unauthorized path: ${aPath}`)
+      need(!seenPaths.has(aPath), `Duplicate file entry in promotion patch: ${aPath}`)
+      seenPaths.add(aPath)
+      if (scope[2] === 'lock') lockPages.add(scope[1])
+      activePath = aPath
+      sawMinus = false
+      sawPlus = false
+      sawHunkForFile = false
+      continue
+    }
+    if (line.startsWith('index ')) {
+      need(activePath !== null && !sawMinus && !sawPlus && INDEX_HEADER_RE.test(line),
+        `Promotion patch contains unsupported index header: ${line.slice(0, 120)}`)
+      continue
+    }
+    if (line.startsWith('--- ')) {
+      need(activePath !== null && !sawMinus && !sawPlus && line === `--- a/${activePath}`,
+        `Promotion patch contains unexpected source header: ${line.slice(0, 120)}`)
+      sawMinus = true
+      continue
+    }
+    if (line.startsWith('+++ ')) {
+      need(activePath !== null && sawMinus && !sawPlus && line === `+++ b/${activePath}`,
+        `Promotion patch contains unexpected target header: ${line.slice(0, 120)}`)
+      sawPlus = true
+      continue
+    }
+    if (line.startsWith('@@ ')) {
+      need(activePath !== null && sawMinus && sawPlus, 'Promotion patch hunk header appeared before file headers')
+      const hunk = HUNK_HEADER_RE.exec(line)
+      need(hunk, `Promotion patch contains malformed hunk header: ${line.slice(0, 120)}`)
+      oldRemaining = hunk[2] === undefined ? 1 : Number(hunk[2])
+      newRemaining = hunk[4] === undefined ? 1 : Number(hunk[4])
+      need(Number.isSafeInteger(oldRemaining) && Number.isSafeInteger(newRemaining) && (oldRemaining > 0 || newRemaining > 0),
+        'Promotion patch hunk line counts are invalid')
+      sawHunkForFile = true
+      continue
+    }
+    throw new Error(`Promotion patch contains forbidden or unrecognized header/content: ${line.slice(0, 120)}`)
   }
-  need(new Set(touched).size === touched.length, 'Duplicate file entries in promotion patch')
+
+  need(oldRemaining === 0 && newRemaining === 0, 'Promotion patch ended mid-hunk')
+  need(activePath !== null && sawMinus && sawPlus && sawHunkForFile, 'Promotion patch contains no complete file diff')
   for (const page of expectedPages) need(lockPages.has(page), `Missing lock.yaml edit for ${page}`)
-  return touched.sort()
+  return [...seenPaths].sort()
 }
 
-export function createGitHubApi(token) {
+async function readBoundedBody(response, limit = MAX_ARCHIVE_BYTES) {
+  if (!response.body) {
+    const data = Buffer.from(await response.arrayBuffer())
+    need(data.length <= limit, 'GitHub API response exceeds size limit')
+    return data
+  }
+  const chunks = []
+  let total = 0
+  for await (const chunk of response.body) {
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
+    total += buf.length
+    if (total > limit) {
+      try { await response.body.cancel?.() } catch { /* best-effort stream cancel */ }
+      throw new Error('GitHub API response exceeds size limit')
+    }
+    chunks.push(buf)
+  }
+  return Buffer.concat(chunks, total)
+}
+
+export function createGitHubApi(token, { fetchImpl = globalThis.fetch } = {}) {
   need(typeof token === 'string' && token.length > 0, 'GH_TOKEN is required')
   async function request(path, { method = 'GET', body, expectedStatus = 200, binary = false, allowNotFound = false } = {}) {
     need(path.startsWith('/'), 'API path must start with /')
@@ -153,21 +276,53 @@ export function createGitHubApi(token) {
       'X-GitHub-Api-Version': '2022-11-28',
     }
     if (body !== undefined) headers['Content-Type'] = 'application/json'
-    const response = await fetch(url, {
+
+    if (binary) {
+      need(method === 'GET' && body === undefined, 'Binary downloads require GET without body')
+      const redirectResp = await fetchImpl(url, {
+        method: 'GET',
+        headers,
+        redirect: 'manual',
+        signal: AbortSignal.timeout(30_000),
+      })
+      need(redirectResp.status === 302, `Expected HTTP 302 redirect for artifact download ${path}, got ${redirectResp.status}`)
+      const location = redirectResp.headers?.get?.('location')
+      need(typeof location === 'string' && location.length > 0, 'Missing Location header on artifact download redirect')
+      let targetUrl
+      try {
+        targetUrl = new URL(location)
+      } catch {
+        throw new Error('Invalid artifact download redirect URL')
+      }
+      need(
+        targetUrl.protocol === 'https:' &&
+        targetUrl.hostname !== 'api.github.com' &&
+        !targetUrl.username &&
+        !targetUrl.password,
+        `Unsafe artifact download redirect target: ${targetUrl.protocol}//${targetUrl.hostname}`,
+      )
+      // Fetch the signed artifact URL with NO Authorization header and NO further redirects.
+      const downloadResp = await fetchImpl(targetUrl, {
+        method: 'GET',
+        redirect: 'error',
+        signal: AbortSignal.timeout(30_000),
+      })
+      need(downloadResp.status === 200, `Artifact blob download failed with HTTP ${downloadResp.status}`)
+      const data = await readBoundedBody(downloadResp, MAX_ARCHIVE_BYTES)
+      return { status: downloadResp.status, data }
+    }
+
+    const response = await fetchImpl(url, {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
-      redirect: binary ? 'follow' : 'error',
+      redirect: 'error',
       signal: AbortSignal.timeout(30_000),
     })
     if (allowNotFound && response.status === 404) return { status: 404, data: null }
     need(response.status === expectedStatus, `GitHub API ${method} ${path} failed with HTTP ${response.status}`)
-    if (binary) {
-      const data = Buffer.from(await response.arrayBuffer())
-      need(data.length <= MAX_ARCHIVE_BYTES, 'Downloaded artifact exceeds size limit')
-      return { status: response.status, data }
-    }
-    return { status: response.status, data: await response.json() }
+    const raw = await readBoundedBody(response, MAX_ARCHIVE_BYTES)
+    return { status: response.status, data: JSON.parse(raw.toString('utf8')) }
   }
   return { request }
 }
@@ -187,7 +342,7 @@ export async function authenticatePromotionHandoff(api, ctx) {
   ])
   need(
     run.id === ctx.run && run.run_attempt === 1 && run.head_sha === ctx.master && run.head_branch === 'master' &&
-    run.event === 'workflow_dispatch' && run.path === WORKFLOW_PATH &&
+    run.event === 'workflow_dispatch' && run.status === 'in_progress' && run.path === WORKFLOW_PATH &&
     run.repository?.id === REPO_ID && run.head_repository?.id === REPO_ID,
     'Promotion workflow run identity mismatch',
   )
@@ -229,9 +384,18 @@ export async function authenticatePromotionHandoff(api, ctx) {
   const patchText = patchBytes.toString('utf8')
 
   need(handoff.schemaVersion === 1 && handoff.workflowPath === WORKFLOW_PATH, 'Invalid handoff metadata')
-  need(handoff.runId === ctx.run && handoff.runAttempt === 1, 'Handoff run binding mismatch')
+  need(handoff.runId === ctx.run && handoff.runAttempt === 1 && handoff.actor === ctx.actor, 'Handoff run or actor binding mismatch')
   need(handoff.masterSha === ctx.master && result.baseline?.master === ctx.master, 'Handoff master SHA mismatch')
   need(result.status === 'prepared', 'Promotion result is not in prepared status')
+  need(
+    ALLOWED_OBSERVATIONS.has(result.observation) &&
+    handoff.observation === result.observation &&
+    handoff.build === result.build,
+    'Handoff observation or build mismatch',
+  )
+  const expectedDeploymentStatus = result.observation === 'jenkins-direct' ? 'build-validated' : 'record-validated'
+  need(result.deployment?.status === expectedDeploymentStatus,
+    `Promotion result deployment is not authenticated (${result.deployment?.status ?? 'missing'})`)
   need(sha256(previewBytes) === handoff.previewSha256 && handoff.previewSha256 === result.previewSha256, 'Preview digest mismatch')
   need(sha256(resultBytes) === handoff.resultSha256, 'Result digest mismatch')
   need(sha256(patchBytes) === handoff.patchSha256 && handoff.patchSha256 === result.patchSha256, 'Patch digest mismatch')
@@ -249,13 +413,19 @@ export async function checkSinglePrAndBaseline(api, ctx, branchName) {
     return { ok: false, reason: 'MASTER_DRIFTED' }
   }
   const openPulls = []
-  for (let page = 1; page <= 10; page++) {
+  for (let page = 1; page <= MAX_OPEN_PULL_PAGES; page++) {
     const { data: batch } = await api.request(`/pulls?state=open&per_page=100&page=${page}`)
     need(Array.isArray(batch), 'Invalid open PR list response')
     openPulls.push(...batch)
     if (batch.length < 100) break
+    if (page === MAX_OPEN_PULL_PAGES) {
+      return { ok: false, reason: 'OPEN_PULLS_SCAN_LIMIT' }
+    }
   }
-  const existingPromotionPr = openPulls.find(pr => typeof pr.head?.ref === 'string' && pr.head.ref.startsWith(BRANCH_PREFIX))
+  const existingPromotionPr = openPulls.find(
+    pr => pr.head?.repo?.id === REPO_ID && pr.base?.ref === 'master' &&
+      typeof pr.head?.ref === 'string' && pr.head.ref.startsWith(BRANCH_PREFIX),
+  )
   if (existingPromotionPr) {
     return { ok: false, reason: `OPEN_PROMOTION_PR_${existingPromotionPr.number}` }
   }
@@ -264,6 +434,30 @@ export async function checkSinglePrAndBaseline(api, ctx, branchName) {
     return { ok: false, reason: 'PROMOTION_BRANCH_EXISTS' }
   }
   return { ok: true }
+}
+
+function collectRegularFiles(rootDir, currentDir = rootDir, found = []) {
+  for (const name of readdirSync(currentDir)) {
+    const full = join(currentDir, name)
+    const stat = lstatSync(full)
+    need(!stat.isSymbolicLink(), `Unexpected symlink created by patch: ${relative(rootDir, full)}`)
+    if (stat.isDirectory()) {
+      collectRegularFiles(rootDir, full, found)
+    } else {
+      need(stat.isFile(), `Unexpected non-regular file created by patch: ${relative(rootDir, full)}`)
+      found.push(relative(rootDir, full).replaceAll('\\', '/'))
+    }
+  }
+  return found
+}
+
+function verifyExactPromotedLock(content, expectedPin, pageId) {
+  const currents = [...content.matchAll(LOCK_CURRENT_LINE_RE)].map(m => m[1] || m[2] || m[3])
+  const nexts = [...content.matchAll(LOCK_NEXT_LINE_RE)].map(m => m[1] || m[2] || m[3])
+  need(currents.length === 1 && currents[0] === expectedPin,
+    `Patched lock.yaml current pin mismatch for ${pageId}`)
+  need(nexts.length === 1 && nexts[0] === expectedPin,
+    `Patched lock.yaml next pin mismatch for ${pageId}`)
 }
 
 export function applyPatchInScratch(workspace, masterSha, patchText, touchedPaths, result) {
@@ -298,6 +492,12 @@ export function applyPatchInScratch(workspace, masterSha, patchText, touchedPath
     git(scratch, ['apply', '--check', '--', patchFile])
     git(scratch, ['apply', '--', patchFile])
 
+    // Walk scratch recursively and prove no symlinks, extra files, or missing files exist.
+    const actualFiles = collectRegularFiles(scratch).sort()
+    const expectedFiles = [...touchedPaths, '.promotion.patch'].sort()
+    need(JSON.stringify(actualFiles) === JSON.stringify(expectedFiles),
+      `Scratch file set after git apply differs from authorized paths: ${actualFiles.join(', ')}`)
+
     const updated = []
     for (const relPath of touchedPaths) {
       const raw = readFileSync(join(scratch, relPath))
@@ -308,8 +508,7 @@ export function applyPatchInScratch(workspace, masterSha, patchText, touchedPath
         const pageCheck = result.pages.find(item => item.page === lockMatch[1])
         need(pageCheck?.lock?.to?.current && pageCheck.lock.to.current === pageCheck.lock.to.next,
           `Missing expected lock transition for ${lockMatch[1]}`)
-        const expectedPin = pageCheck.lock.to.current
-        need(content.includes(expectedPin), `Patched lock.yaml for ${lockMatch[1]} does not contain promoted commit ${expectedPin}`)
+        verifyExactPromotedLock(content, pageCheck.lock.to.current, lockMatch[1])
       }
       updated.push({ path: relPath, content })
     }

@@ -15,10 +15,15 @@ import {
   verifyPromotionPatchScope,
 } from './prepare.mjs'
 import {
+  applyPatchInScratch,
+  authenticatePromotionHandoff,
   buildPromotionBranchName,
+  checkSinglePrAndBaseline,
+  createGitHubApi,
   openSinglePromotionPr,
   parseZip,
   validateWriterContext,
+  verifyPatchScope,
 } from './open-pr.mjs'
 
 const sha256 = data => createHash('sha256').update(data).digest('hex')
@@ -122,9 +127,15 @@ test('parsePromotionDispatchInputs validates build exclusivity, page IDs, and dr
   assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '1', UAT_BUILD: 'vdc-jenkins/english-uat/1' }), /not both/)
   assert.throws(() => parsePromotionDispatchInputs({}), /exactly one/)
   assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '0' }), /positive integer/)
-  assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '12', PAGES: '../escape' }), /Invalid Guides page ID/)
+  assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '12', PAGES: '../escape' }), /comma-separated list/)
+  assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '12', PAGES: 'first,' }), /comma-separated list/)
+  assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '12', PAGES: ',first' }), /comma-separated list/)
+  assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '12', PAGES: 'first,,second' }), /comma-separated list/)
+  assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '12', PAGES: 'first\nsecond' }), /comma-separated list/)
+  assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '12', PAGES: 'active' }), /Invalid Guides page ID/)
   assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '12', PAGES: 'first,first' }), /duplicate/)
-  assert.equal(scrubSecrets('leaked token-xyz here', ['token-xyz']), 'leaked [REDACTED] here')
+  const basic = Buffer.from('jenkins-user:secret-token', 'utf8').toString('base64')
+  assert.equal(scrubSecrets(`Authorization: Basic ${basic} token-xyz`, [basic, 'token-xyz']), 'Authorization: Basic [REDACTED] [REDACTED]')
 })
 
 test('classifyWorkflowSelection surfaces PROMOTE_PAGE_NOT_FOUND and PROMOTE_NOTHING_TO_DO as non-error notices and fails closed on blocked pages', () => {
@@ -173,7 +184,7 @@ test('classifyWorkflowSelection surfaces PROMOTE_PAGE_NOT_FOUND and PROMOTE_NOTH
   assert.match(summary, /PROMOTE_NOTHING_TO_DO/)
 })
 
-test('verifyPromotionPatchScope accepts authorized lock/page patches and rejects unauthorized paths or mode changes', () => {
+test('verifyPromotionPatchScope and verifyPatchScope enforce strict line-by-line diff grammar and reject bypass payloads', () => {
   const validPatch = [
     'diff --git a/shared-docs/guides/pages/first/lock.yaml b/shared-docs/guides/pages/first/lock.yaml',
     '--- a/shared-docs/guides/pages/first/lock.yaml',
@@ -182,10 +193,43 @@ test('verifyPromotionPatchScope accepts authorized lock/page patches and rejects
     '-current: a',
     '+current: b',
   ].join('\n') + '\n'
-  assert.deepEqual(verifyPromotionPatchScope(validPatch, ['first']), ['shared-docs/guides/pages/first/lock.yaml'])
-  assert.throws(() => verifyPromotionPatchScope(validPatch, ['first', 'second']), /missing lock\.yaml/)
-  assert.throws(() => verifyPromotionPatchScope(validPatch.replaceAll('shared-docs/guides/pages/first/lock.yaml', '.github/workflows/evil.yml'), ['first']), /unauthorized path/)
-  assert.throws(() => verifyPromotionPatchScope(validPatch + 'new mode 100755\n', ['first']), /forbidden file mode/)
+  for (const verify of [verifyPromotionPatchScope, verifyPatchScope]) {
+    assert.deepEqual(verify(validPatch, ['first']), ['shared-docs/guides/pages/first/lock.yaml'])
+    assert.throws(() => verify(validPatch, ['first', 'second']), /[Mm]issing lock\.yaml/)
+    assert.throws(() => verify(validPatch.replaceAll('shared-docs/guides/pages/first/lock.yaml', '.github/workflows/evil.yml'), ['first']), /unauthorized path/)
+    assert.throws(() => verify(validPatch + 'new mode 100755\n', ['first']), /forbidden or unrecognized/)
+
+    // Quoted diff header bypass attempt
+    const quotedPatch = [
+      'diff --git "a/shared-docs/guides/pages/first/lock.yaml" "b/shared-docs/guides/pages/first/lock.yaml"',
+      '--- a/shared-docs/guides/pages/first/lock.yaml',
+      '+++ b/shared-docs/guides/pages/first/lock.yaml',
+      '@@ -1 +1 @@',
+      '-current: a',
+      '+current: b',
+    ].join('\n') + '\n'
+    assert.throws(() => verify(quotedPatch, ['first']), /invalid diff header/)
+
+    // Plain unified-diff section injected after a valid git diff hunk
+    const injectedUnified = validPatch + [
+      '--- a/.github/workflows/pwn.yml',
+      '+++ b/.github/workflows/pwn.yml',
+      '@@ -0,0 +1 @@',
+      '+run: evil',
+    ].join('\n') + '\n'
+    assert.throws(() => verify(injectedUnified, ['first']), /unexpected source header/)
+
+    // Mismatched target header
+    const mismatchedTarget = [
+      'diff --git a/shared-docs/guides/pages/first/lock.yaml b/shared-docs/guides/pages/first/lock.yaml',
+      '--- a/shared-docs/guides/pages/first/lock.yaml',
+      '+++ b/.github/workflows/pwn.yml',
+      '@@ -1 +1 @@',
+      '-current: a',
+      '+current: b',
+    ].join('\n') + '\n'
+    assert.throws(() => verify(mismatchedTarget, ['first']), /unexpected target header/)
+  }
 })
 
 test('openSinglePromotionPr enforces write permission, authenticates handoff digest, pauses on existing open PR or drift, and opens one PR', async t => {
@@ -211,6 +255,7 @@ test('openSinglePromotionPr enforces write permission, authenticates handoff dig
     build: '150',
     previewSha256: sha256(previewBytes),
     baseline: { master: masterSha, dev: 'd'.repeat(40), upstream: 'c'.repeat(40) },
+    deployment: { status: 'build-validated' },
     selected: ['first'],
     pages: [{ page: 'first', lock: { from: { current: a, next: b }, to: { current: b, next: b } }, edits: [lockPath] }],
     reasons: [],
@@ -272,7 +317,7 @@ test('openSinglePromotionPr enforces write permission, authenticates handoff dig
     HANDOFF_SHA256: sha256(handoffBytes),
   })
 
-  function makeMockApi({ permission = 'write', liveMaster = masterSha, openPulls = [], branchExists = false, zipOverride = zipBytes } = {}) {
+  function makeMockApi({ permission = 'write', liveMaster = masterSha, openPulls = [], branchExists = false, zipOverride = zipBytes, runStatus = 'in_progress' } = {}) {
     const mutations = []
     return {
       mutations,
@@ -284,7 +329,7 @@ test('openSinglePromotionPr enforces write permission, authenticates handoff dig
           return {
             status: 200,
             data: {
-              id: 999, run_attempt: 1, head_sha: masterSha, head_branch: 'master', event: 'workflow_dispatch',
+              id: 999, run_attempt: 1, status: runStatus, head_sha: masterSha, head_branch: 'master', event: 'workflow_dispatch',
               path: '.github/workflows/shared-docs-promote-guides.yml',
               repository: { id: 660446555 }, head_repository: { id: 660446555 },
             },
@@ -336,13 +381,28 @@ test('openSinglePromotionPr enforces write permission, authenticates handoff dig
   await assert.rejects(() => openSinglePromotionPr({ api: readOnlyApi, workspace: repoDir, ctx }), /lacks write permission/)
   assert.equal(readOnlyApi.mutations.length, 0)
 
-  // 2. Existing open promotion PR pauses cleanly with zero mutations (single-PR handoff).
+  // 2. Existing same-repo open promotion PR targeting master pauses cleanly with zero mutations (single-PR handoff).
   const existingPrApi = makeMockApi({
-    openPulls: [{ number: 77, head: { ref: 'shared-docs-promote/guides-149-abcdef012345' } }],
+    openPulls: [{
+      number: 77,
+      base: { ref: 'master' },
+      head: { ref: 'shared-docs-promote/guides-149-abcdef012345', repo: { id: 660446555 } },
+    }],
   })
   const pausedOpen = await openSinglePromotionPr({ api: existingPrApi, workspace: repoDir, ctx })
   assert.deepEqual(pausedOpen, { status: 'paused', mutationRequested: false, reason: 'OPEN_PROMOTION_PR_77' })
   assert.equal(existingPrApi.mutations.length, 0)
+
+  // 2b. External fork PR with matching branch prefix MUST NOT DoS/block promotion!
+  const forkPrApi = makeMockApi({
+    openPulls: [
+      { number: 666, base: { ref: 'master' }, head: { ref: 'shared-docs-promote/guides-dos', repo: { id: 999999 } } },
+      { number: 667, base: { ref: 'dev' }, head: { ref: 'shared-docs-promote/guides-non-master', repo: { id: 660446555 } } },
+    ],
+  })
+  const createdDespiteForkPr = await openSinglePromotionPr({ api: forkPrApi, workspace: repoDir, ctx })
+  assert.equal(createdDespiteForkPr.status, 'created')
+  assert.equal(createdDespiteForkPr.prNumber, 1850)
 
   // 3. Drifted master pauses cleanly with zero mutations.
   const driftedApi = makeMockApi({ liveMaster: '9'.repeat(40) })
@@ -375,4 +435,386 @@ test('openSinglePromotionPr enforces write permission, authenticates handoff dig
   assert.equal(prPost.draft, false)
   assert.match(prPost.body, /PROMOTE_PAGE_NOT_FOUND/)
   assert.match(prPost.body, /Image labels: `pending`/)
+})
+
+test('createGitHubApi validates 302 artifact redirects, strips Authorization on blob fetch, and enforces streaming byte cap', async () => {
+  // 1. Happy 302 -> external https signed URL strips Authorization header and uses redirect: error
+  const calls = []
+  const happyApi = createGitHubApi('secret-gh-token', {
+    async fetchImpl(url, opts) {
+      calls.push({ url: String(url), opts })
+      if (calls.length === 1) {
+        return {
+          status: 302,
+          headers: new Headers({ location: 'https://objects.githubusercontent.example/signed?sig=abc' }),
+        }
+      }
+      return {
+        status: 200,
+        body: new ReadableStream({
+          start(controller) {
+            controller.enqueue(Buffer.from('hello '))
+            controller.enqueue(Buffer.from('zip'))
+            controller.close()
+          },
+        }),
+      }
+    },
+  })
+  const dl = await happyApi.request('/actions/artifacts/1/zip', { binary: true })
+  assert.equal(dl.status, 200)
+  assert.equal(dl.data.toString('utf8'), 'hello zip')
+  assert.equal(calls.length, 2)
+  assert.equal(calls[0].opts.redirect, 'manual')
+  assert.equal(calls[0].opts.headers.Authorization, 'Bearer secret-gh-token')
+  assert.equal(calls[1].opts.redirect, 'error')
+  assert.equal(calls[1].opts.headers, undefined)
+
+  // 2. Rejects non-https redirect
+  const httpRedirectApi = createGitHubApi('token', {
+    async fetchImpl() {
+      return { status: 302, headers: new Headers({ location: 'http://objects.example/file.zip' }) }
+    },
+  })
+  await assert.rejects(() => httpRedirectApi.request('/actions/artifacts/1/zip', { binary: true }), /Unsafe artifact download redirect/)
+
+  // 3. Rejects redirect back to api.github.com
+  const apiRedirectApi = createGitHubApi('token', {
+    async fetchImpl() {
+      return { status: 302, headers: new Headers({ location: 'https://api.github.com/repos/zilliztech/zdoc/secrets' }) }
+    },
+  })
+  await assert.rejects(() => apiRedirectApi.request('/actions/artifacts/1/zip', { binary: true }), /Unsafe artifact download redirect/)
+
+  // 4. Rejects non-302 response on binary download
+  const noRedirectApi = createGitHubApi('token', {
+    async fetchImpl() {
+      return { status: 200, headers: new Headers() }
+    },
+  })
+  await assert.rejects(() => noRedirectApi.request('/actions/artifacts/1/zip', { binary: true }), /Expected HTTP 302/)
+
+  // 5. Aborts streaming binary response exceeding 4 MiB without buffering unbounded chunks
+  let binaryChunksProduced = 0
+  let binaryCancelled = false
+  const oversizedBinaryApi = createGitHubApi('token', {
+    async fetchImpl(url) {
+      if (String(url).includes('api.github.com')) {
+        return { status: 302, headers: new Headers({ location: 'https://objects.githubusercontent.example/huge.zip' }) }
+      }
+      return {
+        status: 200,
+        body: new ReadableStream({
+          pull(controller) {
+            binaryChunksProduced++
+            controller.enqueue(Buffer.alloc(1024 * 1024))
+          },
+          cancel() {
+            binaryCancelled = true
+          },
+        }),
+      }
+    },
+  })
+  await assert.rejects(() => oversizedBinaryApi.request('/actions/artifacts/1/zip', { binary: true }), /exceeds size limit/)
+  assert.ok(binaryChunksProduced <= 6, `expected early abort, produced ${binaryChunksProduced} chunks`)
+  assert.equal(binaryCancelled, true)
+
+  // 6. Aborts streaming JSON response exceeding 4 MiB
+  let jsonCancelled = false
+  const oversizedJsonApi = createGitHubApi('token', {
+    async fetchImpl() {
+      return {
+        status: 200,
+        body: new ReadableStream({
+          pull(controller) {
+            controller.enqueue(Buffer.alloc(1024 * 1024, 0x20))
+          },
+          cancel() {
+            jsonCancelled = true
+          },
+        }),
+      }
+    },
+  })
+  await assert.rejects(() => oversizedJsonApi.request('/git/ref/heads/master'), /exceeds size limit/)
+  assert.equal(jsonCancelled, true)
+})
+
+test('checkSinglePrAndBaseline fails closed with OPEN_PULLS_SCAN_LIMIT when pagination hits 10 full pages', async () => {
+  const masterSha = 'a'.repeat(40)
+  const fullPage = Array.from({ length: 100 }, (_, i) => ({
+    number: i + 1,
+    base: { ref: 'master' },
+    head: { ref: `feat/unrelated-${i}`, repo: { id: 660446555 } },
+  }))
+  const api = {
+    async request(path) {
+      if (path === '/git/ref/heads/master') return { status: 200, data: { object: { sha: masterSha } } }
+      if (path.startsWith('/pulls?state=open')) return { status: 200, data: fullPage }
+      throw new Error(`Unexpected call: ${path}`)
+    },
+  }
+  const res = await checkSinglePrAndBaseline(api, { master: masterSha }, 'shared-docs-promote/guides-1-aaaaaaaaaaaa')
+  assert.deepEqual(res, { ok: false, reason: 'OPEN_PULLS_SCAN_LIMIT' })
+})
+
+test('applyPatchInScratch rejects unchanged lock current pin and extra files created in scratch', t => {
+  const root = mkdtempSync(join(tmpdir(), 'promote-apply-sec-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const a = 'a'.repeat(40)
+  const b = 'b'.repeat(40)
+  const lockPath = 'shared-docs/guides/pages/first/lock.yaml'
+  const beforeLock = `schema_version: 1\ncurrent: ${a}\nnext: ${b}\n`
+  const repoDir = join(root, 'master')
+  const { masterSha } = initMasterRepo(repoDir, { [lockPath]: beforeLock })
+
+  const result = {
+    pages: [{ page: 'first', lock: { from: { current: a, next: b }, to: { current: b, next: b } } }],
+  }
+
+  // 1. Patch only adds a comment without updating current: a -> b (next: b already exists in file!)
+  const fakeCommentPatch = [
+    `diff --git a/${lockPath} b/${lockPath}`,
+    `--- a/${lockPath}`,
+    `+++ b/${lockPath}`,
+    '@@ -1,3 +1,4 @@',
+    ' schema_version: 1',
+    ` current: ${a}`,
+    ` next: ${b}`,
+    `+# ${b}`,
+  ].join('\n') + '\n'
+  assert.throws(
+    () => applyPatchInScratch(repoDir, masterSha, fakeCommentPatch, [lockPath], result),
+    /current pin mismatch/,
+  )
+
+  // 2. Patch creates an unauthorized extra file in scratch
+  const extraFilePatch = [
+    `diff --git a/${lockPath} b/${lockPath}`,
+    `--- a/${lockPath}`,
+    `+++ b/${lockPath}`,
+    '@@ -1,3 +1,3 @@',
+    ' schema_version: 1',
+    `-current: ${a}`,
+    `+current: ${b}`,
+    ` next: ${b}`,
+    'diff --git a/evil.txt b/evil.txt',
+    'new file mode 100644',
+    '--- /dev/null',
+    '+++ b/evil.txt',
+    '@@ -0,0 +1 @@',
+    '+owned',
+  ].join('\n') + '\n'
+  assert.throws(
+    () => applyPatchInScratch(repoDir, masterSha, extraFilePatch, [lockPath], result),
+    /Scratch file set after git apply differs/,
+  )
+})
+
+test('authenticatePromotionHandoff enforces run status, actor, observation, build, and deployment validation bindings', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'promote-auth-sec-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const a = 'a'.repeat(40)
+  const b = 'b'.repeat(40)
+  const lockPath = 'shared-docs/guides/pages/first/lock.yaml'
+  const repoDir = join(root, 'master')
+  const { masterSha, git } = initMasterRepo(repoDir, { [lockPath]: `schema_version: 1\ncurrent: ${a}\nnext: ${b}\n` })
+  writeFileSync(join(repoDir, lockPath), `schema_version: 1\ncurrent: ${b}\nnext: ${b}\n`)
+  const patchText = git('diff', '--no-ext-diff', '--no-textconv', '--no-color', '--full-index')
+  git('checkout', '--', lockPath)
+
+  function makeScenario({
+    runStatus = 'in_progress',
+    handoffActor = 'alice',
+    handoffObservation = 'jenkins-direct',
+    resultObservation = 'jenkins-direct',
+    handoffBuild = '150',
+    resultBuild = '150',
+    deploymentStatus = 'build-validated',
+  } = {}) {
+    const previewBytes = Buffer.from(JSON.stringify({ schema_version: 1, observation: resultObservation, status: 'preview', build: resultBuild, pages: [] }) + '\n')
+    const resultBytes = Buffer.from(JSON.stringify({
+      schema_version: 1,
+      observation: resultObservation,
+      status: 'prepared',
+      build: resultBuild,
+      previewSha256: sha256(previewBytes),
+      baseline: { master: masterSha, dev: 'd'.repeat(40), upstream: 'c'.repeat(40) },
+      deployment: { status: deploymentStatus },
+      selected: ['first'],
+      pages: [{ page: 'first', lock: { from: { current: a, next: b }, to: { current: b, next: b } }, edits: [lockPath] }],
+      reasons: [],
+      patchSha256: sha256(patchText),
+    }) + '\n')
+    const handoffBytes = Buffer.from(JSON.stringify({
+      schemaVersion: 1,
+      workflowPath: '.github/workflows/shared-docs-promote-guides.yml',
+      runId: 999,
+      runAttempt: 1,
+      actor: handoffActor,
+      source: 'jenkins',
+      observation: handoffObservation,
+      build: handoffBuild,
+      requestedPages: ['first'],
+      selectedPages: ['first'],
+      touchedPaths: [lockPath],
+      masterSha,
+      devSha: 'd'.repeat(40),
+      upstreamSha: 'c'.repeat(40),
+      previewSha256: sha256(previewBytes),
+      resultSha256: sha256(resultBytes),
+      patchSha256: sha256(patchText),
+      notices: [],
+    }) + '\n')
+    const zipBytes = buildStoredZip({
+      'promotion-handoff.json': handoffBytes,
+      'promotion-preview.json': previewBytes,
+      'promotion-result.json': resultBytes,
+      'promotion.patch': Buffer.from(patchText, 'utf8'),
+    }, true)
+    const ctx = validateWriterContext({
+      GITHUB_ACTIONS: 'true',
+      GITHUB_SERVER_URL: 'https://github.com',
+      GITHUB_API_URL: 'https://api.github.com',
+      GITHUB_REPOSITORY: 'zilliztech/zdoc',
+      GITHUB_REPOSITORY_ID: '660446555',
+      GITHUB_REF: 'refs/heads/master',
+      GITHUB_REF_PROTECTED: 'true',
+      GITHUB_EVENT_NAME: 'workflow_dispatch',
+      GITHUB_SHA: masterSha,
+      GITHUB_WORKFLOW_SHA: masterSha,
+      GITHUB_WORKFLOW_REF: 'zilliztech/zdoc/.github/workflows/shared-docs-promote-guides.yml@refs/heads/master',
+      GITHUB_JOB: 'open_promotion_pr',
+      GITHUB_RUN_ID: '999',
+      GITHUB_RUN_ATTEMPT: '1',
+      GITHUB_ACTOR: 'alice',
+      HANDOFF_ARTIFACT_ID: '555',
+      HANDOFF_ARTIFACT_DIGEST: sha256(zipBytes),
+      HANDOFF_SHA256: sha256(handoffBytes),
+    })
+    const api = {
+      async request(path) {
+        if (path === '/actions/runs/999/attempts/1') {
+          return {
+            status: 200,
+            data: {
+              id: 999, run_attempt: 1, status: runStatus, head_sha: masterSha, head_branch: 'master', event: 'workflow_dispatch',
+              path: '.github/workflows/shared-docs-promote-guides.yml',
+              repository: { id: 660446555 }, head_repository: { id: 660446555 },
+            },
+          }
+        }
+        if (path === '/actions/runs/999/attempts/1/jobs?per_page=100') {
+          return {
+            status: 200,
+            data: { total_count: 1, jobs: [{ name: 'prepare_promotion', run_id: 999, run_attempt: 1, head_sha: masterSha, status: 'completed', conclusion: 'success' }] },
+          }
+        }
+        if (path === '/actions/runs/999/artifacts?per_page=100') {
+          return {
+            status: 200,
+            data: {
+              total_count: 1,
+              artifacts: [{
+                id: 555, name: 'shared-guides-promotion-handoff-999-1', expired: false,
+                digest: `sha256:${sha256(zipBytes)}`, size_in_bytes: zipBytes.length,
+                workflow_run: { id: 999, head_sha: masterSha, head_branch: 'master', repository_id: 660446555, head_repository_id: 660446555 },
+              }],
+            },
+          }
+        }
+        if (path === '/actions/artifacts/555/zip') return { status: 200, data: zipBytes }
+        throw new Error(`Unexpected: ${path}`)
+      },
+    }
+    return { api, ctx }
+  }
+
+  // Happy baselines (jenkins-direct and uat-evidence)
+  const okJenkins = makeScenario()
+  assert.equal((await authenticatePromotionHandoff(okJenkins.api, okJenkins.ctx)).result.build, '150')
+  const okUat = makeScenario({
+    handoffObservation: 'uat-evidence',
+    resultObservation: 'uat-evidence',
+    handoffBuild: 'vdc-jenkins/english-uat/42',
+    resultBuild: 'vdc-jenkins/english-uat/42',
+    deploymentStatus: 'record-validated',
+  })
+  assert.equal((await authenticatePromotionHandoff(okUat.api, okUat.ctx)).result.observation, 'uat-evidence')
+
+  // Rejects each missing binding
+  const completedRun = makeScenario({ runStatus: 'completed' })
+  await assert.rejects(() => authenticatePromotionHandoff(completedRun.api, completedRun.ctx), /run identity mismatch/)
+
+  const wrongActor = makeScenario({ handoffActor: 'bob' })
+  await assert.rejects(() => authenticatePromotionHandoff(wrongActor.api, wrongActor.ctx), /actor binding mismatch/)
+
+  const wrongObs = makeScenario({ handoffObservation: 'uat-evidence', resultObservation: 'jenkins-direct' })
+  await assert.rejects(() => authenticatePromotionHandoff(wrongObs.api, wrongObs.ctx), /observation or build mismatch/)
+
+  const wrongBuild = makeScenario({ handoffBuild: '150', resultBuild: '151' })
+  await assert.rejects(() => authenticatePromotionHandoff(wrongBuild.api, wrongBuild.ctx), /observation or build mismatch/)
+
+  const wrongDeploy = makeScenario({ deploymentStatus: 'record-validated' })
+  await assert.rejects(() => authenticatePromotionHandoff(wrongDeploy.api, wrongDeploy.ctx), /deployment is not authenticated/)
+})
+
+test('parseZip rejects multi-disk EOCD, encrypted entries, local/central header mismatches, and symlink attributes', () => {
+  const baseZip = buildStoredZip({ 'promotion.patch': Buffer.from('ok\n') }, false)
+  assert.equal(parseZip(baseZip).get('promotion.patch').toString('utf8'), 'ok\n')
+
+  const eocdPos = baseZip.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]))
+  const cdPos = baseZip.readUInt32LE(eocdPos + 16)
+
+  // 1. Multi-disk EOCD
+  const multiDisk = Buffer.from(baseZip)
+  multiDisk.writeUInt16LE(1, eocdPos + 4)
+  assert.throws(() => parseZip(multiDisk), /Multi-disk/)
+
+  // 2. Encrypted entry flag in central directory
+  const encrypted = Buffer.from(baseZip)
+  encrypted.writeUInt16LE(1, cdPos + 8)
+  assert.throws(() => parseZip(encrypted), /Encrypted/)
+
+  // 3. Local vs central filename mismatch
+  const nameMismatch = Buffer.from(baseZip)
+  nameMismatch[30] = 'x'.charCodeAt(0)
+  assert.throws(() => parseZip(nameMismatch), /filename mismatch/)
+
+  // 4. Local vs central method mismatch
+  const methodMismatch = Buffer.from(baseZip)
+  methodMismatch.writeUInt16LE(8, 8)
+  assert.throws(() => parseZip(methodMismatch), /method mismatch/)
+
+  // 5. Symlink external file attributes (0o120777 << 16)
+  const symlinkZip = Buffer.from(baseZip)
+  symlinkZip.writeUInt32LE((0o120777 << 16) >>> 0, cdPos + 38)
+  assert.throws(() => parseZip(symlinkZip), /symlink/)
+})
+
+test('workflow YAML input validator rejects trailing commas, empty segments, multiline input, reserved IDs, and duplicates', () => {
+  const workflow = yaml.load(readFileSync(new URL('../../../.github/workflows/shared-docs-promote-guides.yml', import.meta.url), 'utf8'))
+  const validateStep = workflow.jobs.prepare_promotion.steps.find(step => step.name === 'Validate promotion dispatch inputs')
+  assert.ok(validateStep?.run)
+
+  const runValidator = pages => {
+    try {
+      execFileSync('bash', ['-c', validateStep.run], {
+        env: { PATH: process.env.PATH, JENKINS_BUILD: '150', UAT_BUILD: '', DRY_RUN: 'true', PAGES: pages },
+        stdio: 'pipe',
+      })
+      return true
+    } catch {
+      return false
+    }
+  }
+  assert.equal(runValidator('all-eligible'), true)
+  assert.equal(runValidator('first,second-page'), true)
+  assert.equal(runValidator('first,'), false)
+  assert.equal(runValidator(',first'), false)
+  assert.equal(runValidator('first,,second'), false)
+  assert.equal(runValidator('first\nsecond'), false)
+  assert.equal(runValidator('first,first'), false)
+  assert.equal(runValidator('active'), false)
 })

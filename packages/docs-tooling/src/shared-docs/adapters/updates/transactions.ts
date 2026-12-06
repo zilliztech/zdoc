@@ -196,10 +196,16 @@ export async function createScratchTransaction(input:{evidence:EvidenceStore;git
       const promotedLocks=new Map<string,string>()
       if(dualLocks.length) {
         if(right!==request.master)hold('BOTH_SIDES_LOCK_CHANGED')
-        const baseEntries=new Map((await tree(bases[0],true,budget)).map(entry=>[entry.path,entry]))
+        const [baseEntries,leftEntries,rightEntries]=await Promise.all([
+          tree(bases[0],true,budget).then(rows=>new Map(rows.map(entry=>[entry.path,entry]))),
+          tree(left,true,budget).then(rows=>new Map(rows.map(entry=>[entry.path,entry]))),
+          tree(right,true,budget).then(rows=>new Map(rows.map(entry=>[entry.path,entry]))),
+        ])
         for(const path of dualLocks) {
-          const baseEntry=baseEntries.get(path)
-          if(!baseEntry||baseEntry.type!=='blob'||!['100644','100755'].includes(baseEntry.mode))hold('BOTH_SIDES_LOCK_CHANGED')
+          const baseEntry=baseEntries.get(path),leftEntry=leftEntries.get(path),rightEntry=rightEntries.get(path)
+          if(!baseEntry||baseEntry.type!=='blob'||!['100644','100755'].includes(baseEntry.mode)
+            ||!leftEntry||leftEntry.type!=='blob'||leftEntry.mode!==baseEntry.mode
+            ||!rightEntry||rightEntry.type!=='blob'||rightEntry.mode!==baseEntry.mode)hold('BOTH_SIDES_LOCK_CHANGED')
           const [baseBytes,leftBytes,rightBytes]=await Promise.all([blobAt(bases[0],path,budget),blobAt(left,path,budget),blobAt(right,path,budget)])
           if(!isPromotionRebuildLockMerge(baseBytes,leftBytes,rightBytes))hold('BOTH_SIDES_LOCK_CHANGED')
           promotedLocks.set(path,baseEntry.oid)

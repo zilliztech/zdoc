@@ -11,6 +11,9 @@ const PAGE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const JENKINS_BUILD_RE = /^[1-9][0-9]*$/
 const UAT_BUILD_RE = /^vdc-jenkins\/english-uat\/[1-9][0-9]*$/
 const PATCH_FILE_RE = /^shared-docs\/guides\/pages\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(lock|page)\.yaml$/
+const DIFF_HEADER_RE = /^diff --git a\/(\S+) b\/(\S+)$/
+const INDEX_HEADER_RE = /^index [0-9a-f]{40}\.\.[0-9a-f]{40} 100(?:644|755)$/
+const HUNK_HEADER_RE = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(?: .*)?$/
 const SHA40_RE = /^[0-9a-f]{40}$/
 const SHA64_RE = /^[0-9a-f]{64}$/
 
@@ -57,8 +60,9 @@ export function parsePromotionDispatchInputs(env) {
   if (rawPages === 'all-eligible') {
     pages = 'all-eligible'
   } else {
-    const list = rawPages ? rawPages.split(',').map(item => item.trim()) : []
-    need(list.length > 0, 'PAGES must be all-eligible or a non-empty comma-separated list of Guides page IDs.')
+    need(/^[a-z0-9]+(?:-[a-z0-9]+)*(?:,[a-z0-9]+(?:-[a-z0-9]+)*)*$/.test(rawPages),
+      'PAGES must be all-eligible or a comma-separated list of Guides page IDs.')
+    const list = rawPages.split(',')
     for (const id of list) need(isValidPageId(id), `Invalid Guides page ID: ${id}`)
     need(new Set(list).size === list.length, 'PAGES must not contain duplicate page IDs.')
     pages = list
@@ -121,27 +125,109 @@ export function classifyWorkflowSelection(preview, selection) {
   return { eligible, blocked, notices }
 }
 
+/**
+ * Strict line-by-line unified git-diff verifier.
+ * Tracks exact hunk line counts so every non-hunk line is strictly authenticated,
+ * rejecting quoted paths, stray plain unified-diff headers, mode changes, renames,
+ * deletions, creations, symlinks, and binary patches.
+ */
 export function verifyPromotionPatchScope(patchText, expectedPages) {
-  need(typeof patchText === 'string' && patchText.length > 0, 'Promotion patch must be non-empty.')
-  need(!/^(?:GIT binary patch|Binary files |old mode |new mode |deleted file mode |new file mode |rename from |rename to |copy from |copy to )/m.test(patchText),
-    'Promotion patch contains forbidden file mode, rename, deletion, creation, or binary changes.')
-  const headers = [...patchText.matchAll(/^diff --git a\/(\S+) b\/(\S+)$/gm)]
-  need(headers.length > 0, 'Promotion patch contains no file headers.')
+  need(typeof patchText === 'string' && patchText.length > 0 && !patchText.includes('\0'),
+    'Promotion patch must be a non-empty UTF-8 diff.')
+  const rawLines = patchText.split('\n')
+  if (rawLines.length > 0 && rawLines[rawLines.length - 1] === '') rawLines.pop()
+  need(rawLines.length > 0, 'Promotion patch contains no lines.')
+
   const expectedSet = new Set(expectedPages)
-  const touched = []
+  const seenPaths = new Set()
   const lockPages = new Set()
-  for (const [, aPath, bPath] of headers) {
-    need(aPath === bPath, `Promotion patch path mismatch: ${aPath} vs ${bPath}`)
-    const match = PATCH_FILE_RE.exec(aPath)
-    need(match && expectedSet.has(match[1]), `Promotion patch modifies unauthorized path: ${aPath}`)
-    if (match[2] === 'lock') lockPages.add(match[1])
-    touched.push(aPath)
+  let activePath = null
+  let sawMinus = false
+  let sawPlus = false
+  let sawHunkForFile = false
+  let oldRemaining = 0
+  let newRemaining = 0
+
+  for (const line of rawLines) {
+    if (oldRemaining > 0 || newRemaining > 0) {
+      if (line === '\\ No newline at end of file') continue
+      const prefix = line[0]
+      if (prefix === ' ') {
+        need(oldRemaining > 0 && newRemaining > 0, 'Promotion patch hunk context exceeds declared line count.')
+        oldRemaining--
+        newRemaining--
+      } else if (prefix === '-') {
+        need(oldRemaining > 0, 'Promotion patch hunk deletion exceeds declared line count.')
+        oldRemaining--
+      } else if (prefix === '+') {
+        need(newRemaining > 0, 'Promotion patch hunk addition exceeds declared line count.')
+        newRemaining--
+      } else {
+        throw new Error(`Unexpected hunk line in promotion patch: ${line.slice(0, 80)}`)
+      }
+      continue
+    }
+
+    if (line === '\\ No newline at end of file') {
+      need(sawHunkForFile, 'Unexpected no-newline marker outside hunk.')
+      continue
+    }
+    if (line.startsWith('diff ')) {
+      if (activePath !== null) {
+        need(sawMinus && sawPlus && sawHunkForFile, `Incomplete diff section for ${activePath}.`)
+      }
+      const match = DIFF_HEADER_RE.exec(line)
+      need(match, `Promotion patch contains invalid diff header: ${line.slice(0, 120)}`)
+      const [, aPath, bPath] = match
+      need(aPath === bPath, `Promotion patch path mismatch: ${aPath} vs ${bPath}`)
+      const scope = PATCH_FILE_RE.exec(aPath)
+      need(scope && expectedSet.has(scope[1]), `Promotion patch modifies unauthorized path: ${aPath}`)
+      need(!seenPaths.has(aPath), `Promotion patch contains duplicate file entry: ${aPath}`)
+      seenPaths.add(aPath)
+      if (scope[2] === 'lock') lockPages.add(scope[1])
+      activePath = aPath
+      sawMinus = false
+      sawPlus = false
+      sawHunkForFile = false
+      continue
+    }
+    if (line.startsWith('index ')) {
+      need(activePath !== null && !sawMinus && !sawPlus && INDEX_HEADER_RE.test(line),
+        `Promotion patch contains unsupported index header: ${line.slice(0, 120)}`)
+      continue
+    }
+    if (line.startsWith('--- ')) {
+      need(activePath !== null && !sawMinus && !sawPlus && line === `--- a/${activePath}`,
+        `Promotion patch contains unexpected source header: ${line.slice(0, 120)}`)
+      sawMinus = true
+      continue
+    }
+    if (line.startsWith('+++ ')) {
+      need(activePath !== null && sawMinus && !sawPlus && line === `+++ b/${activePath}`,
+        `Promotion patch contains unexpected target header: ${line.slice(0, 120)}`)
+      sawPlus = true
+      continue
+    }
+    if (line.startsWith('@@ ')) {
+      need(activePath !== null && sawMinus && sawPlus, 'Promotion patch hunk header appeared before file headers.')
+      const hunk = HUNK_HEADER_RE.exec(line)
+      need(hunk, `Promotion patch contains malformed hunk header: ${line.slice(0, 120)}`)
+      oldRemaining = hunk[2] === undefined ? 1 : Number(hunk[2])
+      newRemaining = hunk[4] === undefined ? 1 : Number(hunk[4])
+      need(Number.isSafeInteger(oldRemaining) && Number.isSafeInteger(newRemaining) && (oldRemaining > 0 || newRemaining > 0),
+        'Promotion patch hunk line counts are invalid.')
+      sawHunkForFile = true
+      continue
+    }
+    throw new Error(`Promotion patch contains forbidden or unrecognized header/content: ${line.slice(0, 120)}`)
   }
-  need(new Set(touched).size === touched.length, 'Promotion patch contains duplicate file entries.')
+
+  need(oldRemaining === 0 && newRemaining === 0, 'Promotion patch ended mid-hunk.')
+  need(activePath !== null && sawMinus && sawPlus && sawHunkForFile, 'Promotion patch contains no complete file diff.')
   for (const page of expectedPages) {
     need(lockPages.has(page), `Promotion patch is missing lock.yaml update for ${page}.`)
   }
-  return touched.sort()
+  return [...seenPaths].sort()
 }
 
 export function formatPromotionSummary(summary) {
@@ -239,7 +325,9 @@ export function preparePromotionWorkflow({
   actor = env.GITHUB_ACTOR || 'unknown',
 }) {
   const capturedToken = env.VDC_JENKINS_PREVIEW_API_TOKEN ?? ''
-  const secrets = [capturedToken, env.VDC_JENKINS_PREVIEW_USER ?? '', env.GH_TOKEN ?? '', env.GITHUB_TOKEN ?? '']
+  const capturedUser = env.VDC_JENKINS_PREVIEW_USER ?? ''
+  const basicAuth = capturedUser && capturedToken ? Buffer.from(`${capturedUser}:${capturedToken}`, 'utf8').toString('base64') : ''
+  const secrets = [basicAuth, capturedToken, capturedUser, env.GH_TOKEN ?? '', env.GITHUB_TOKEN ?? '']
   const inputs = parsePromotionDispatchInputs(env)
   need(typeof upstreamRepo === 'string' && upstreamRepo.length > 0, 'UPSTREAM_REPO is required.')
   need(typeof devRepo === 'string' && devRepo.length > 0, 'DEV_REPO is required.')
