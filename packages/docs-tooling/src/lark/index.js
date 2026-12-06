@@ -559,6 +559,7 @@ function larkDocsPlugin(context, options) {
                 .option('--forceFullFetch', 'Ignore incremental planning and force a full source fetch')
                 .option('--offline', 'Render only from local source metadata and prefetched media')
                 .option('--sharedBundle <path>', 'Authenticated English shared source bundle for offline emission')
+                .option('--localizedBundle <path>', 'Authenticated Chinese localized source bundle for offline emission')
                 .option('--mediaManifest <path>', 'Prefetched media manifest used by --offline')
                 .action(async (opts) => {
                     validateOfflineOptions(opts)
@@ -617,6 +618,7 @@ function larkDocsPlugin(context, options) {
                     const sharedLaneGroup = manualName === 'guides'
                         ? (path.basename(docSourceDir) === 'guides' ? 'guides' : null)
                         : (require('./sharedGroups').isSharedDocGroup(manualName) ? manualName : null)
+                    const isLocalizedGuidesLane = manualName === 'guides' && path.basename(docSourceDir) === 'guides-zh-CN'
                     let requestedSharedBaseline = null
                     if (sharedLaneGroup && opts.requestedBaselineSha) {
                         const publication = require('./sharedPagePublication')
@@ -628,7 +630,9 @@ function larkDocsPlugin(context, options) {
                         }
                     }
                     let sharedHandoff = null
+                    let localizedHandoff = null
                     const generatedSharedRoot = require('./sharedPageBundle').rootFor(sharedLaneGroup ?? 'guides')
+                    const generatedLocalizedRoot = require('./localizedPageBundle').ROOT
                     const isStandaloneCanonicalAudit = (opts.auditCanonicalLinks || opts.failOnBrokenCanonicalLinks)
                         && !opts.sidebarOnly && opts.pubTarget === undefined && !opts.sourceOnly && opts.docToken === undefined
                         && !opts.guidesBasePreflight && !opts.requestedSelection && !opts.requestedPlan
@@ -640,6 +644,12 @@ function larkDocsPlugin(context, options) {
                             readSnapshot(opts.snapshotCandidatePath || `packages/docs-tooling/src/lark/meta/reports/${sharedLaneGroup}-source-snapshot-candidate.json`))
                         scraper.routingContext = sharedHandoff.routing
                         scraper.records = structuredClone(sharedHandoff.bundle.preparation.records)
+                    } else if (opts.localizedBundle) {
+                        if (!opts.offline || !opts.skipSourceDown || !isLocalizedGuidesLane) throw new Error('Localized bundle requires Chinese offline localized sources')
+                        localizedHandoff = require('./localizedPageBundle').loadBundle(opts.localizedBundle, {
+                            masterSha: process.env.DOCS_TOOLING_SHARED_MASTER_SHA,
+                            devBaselineSha: process.env.DOCS_TOOLING_SHARED_DEV_SHA,
+                        })
                     } else if (isStandaloneCanonicalAudit && sharedLaneGroup
                         && process.env.DOCS_TOOLING_SHARED_MASTER_SHA && process.env.DOCS_TOOLING_SHARED_DEV_SHA
                         && fs.existsSync(`${generatedSharedRoot}/bundle.json`)) {
@@ -661,6 +671,27 @@ function larkDocsPlugin(context, options) {
                             masterCommit: process.env.DOCS_TOOLING_SHARED_MASTER_SHA, devCommit: process.env.DOCS_TOOLING_SHARED_DEV_SHA,
                             requireCompleteScan: !opts.requestedBaselineSha && scraper.use_all_base_tables,
                             output: process.env.DOCS_TOOLING_SHARED_PREPARATION,
+                        })
+                    }
+                    if (!localizedHandoff && isLocalizedGuidesLane
+                        && process.env.DOCS_TOOLING_SHARED_BASELINE && process.env.DOCS_TOOLING_SHARED_MASTER_SHA) {
+                        let postGenerateActive
+                        if (isStandaloneCanonicalAudit && fs.existsSync(`${generatedLocalizedRoot}/bundle.json`)) {
+                            localizedHandoff = require('./localizedPageBundle').loadBundle(generatedLocalizedRoot, {
+                                masterSha: process.env.DOCS_TOOLING_SHARED_MASTER_SHA,
+                                devBaselineSha: process.env.DOCS_TOOLING_SHARED_DEV_SHA,
+                            })
+                            postGenerateActive = localizedHandoff.bundle.effective_active
+                        }
+                        await require('./localizedPageRouting').initializeLocalizedScraper(scraper, {
+                            site: 'zh-CN',
+                            repositoryRoot: process.cwd(),
+                            baselineRoot: process.env.DOCS_TOOLING_SHARED_BASELINE,
+                            masterCommit: process.env.DOCS_TOOLING_SHARED_MASTER_SHA,
+                            devCommit: process.env.DOCS_TOOLING_SHARED_DEV_SHA,
+                            snapshotPath: opts.snapshotPath,
+                            ...(postGenerateActive !== undefined ? { active: postGenerateActive } : {}),
+                            requireCompleteScan: !opts.requestedBaselineSha && scraper.use_all_base_tables,
                         })
                     }
 
@@ -747,6 +778,19 @@ function larkDocsPlugin(context, options) {
                         if (sharedReceiptsByRecordId.size === 0 && (previousSnapshot?.records || []).some(record => record.source_kind === 'shared-page')) {
                             console.warn(`[incremental-fetch] Shared publication receipts are unavailable in this workspace; shared records will count as missing sources (${receiptDiagnostics.join('; ')}).`)
                         }
+                        const localizedReceiptDiagnostics = []
+                        const localizedReceiptsByPageUrl = isLocalizedGuidesLane
+                            ? require('./localizedPageRouting').localizedReceiptsForPlanning({
+                                workspace: process.cwd(),
+                                baselineRoot: process.env.DOCS_TOOLING_SHARED_BASELINE || null,
+                                sourceDirName: path.basename(docSourceDir),
+                                snapshot: previousSnapshot,
+                                diagnostics: localizedReceiptDiagnostics,
+                            })
+                            : new Map()
+                        if (localizedReceiptsByPageUrl.size === 0 && (previousSnapshot?.records || []).some(record => record.source_kind === 'localized-page')) {
+                            console.warn(`[incremental-fetch] Localized publication receipts are unavailable in this workspace; localized records will count as missing sources (${localizedReceiptDiagnostics.join('; ')}).`)
+                        }
                         const sourceCompleteness = previousSnapshot && !sourceCacheIsFresh ? validateSourceCompleteness({
                             manual: manualName,
                             buildEnv: snapshotEnv,
@@ -754,6 +798,7 @@ function larkDocsPlugin(context, options) {
                             sourceDir: docSourceDir,
                             snapshot: previousSnapshot,
                             sharedReceiptsByRecordId,
+                            localizedReceiptsByPageUrl,
                         }) : null
                         if (sourceCompleteness && !sourceCompleteness.complete) {
                             console.warn(`[incremental-fetch] Source cache incomplete (${sourceCompleteness.validCanonicalSources}/${sourceCompleteness.expectedCanonicalSources}); selecting full fetch.`)
@@ -1168,7 +1213,9 @@ function larkDocsPlugin(context, options) {
                             rootToken: root,
                             sourceDir: docSourceDir,
                             snapshot: scraper.routingContext && process.env.DOCS_TOOLING_GUIDES_STAGE === 'source'
-                                ? require('./sharedPageFetch').pendingSourceSnapshot(candidate, scraper.routingContext)
+                                ? (require('./localizedPageRouting').isLocalizedRoutingContext(scraper.routingContext)
+                                    ? require('./localizedPageRouting').pendingLocalizedSourceSnapshot(candidate, scraper.routingContext)
+                                    : require('./sharedPageFetch').pendingSourceSnapshot(candidate, scraper.routingContext))
                                 : candidate,
                         })
                         writeSnapshot(opts.snapshotCandidatePath, candidate)
@@ -1257,7 +1304,12 @@ function larkDocsPlugin(context, options) {
                                 incrementalPlanOnly: false,
                                 linkShim: opts.linkShim,
                                 mediaResolver,
-                                writerFactory: (...args) => {const writer = new docWriter(...args); if (sharedHandoff) writer.sharedBundle = sharedHandoff; return writer},
+                                writerFactory: (...args) => {
+                                    const writer = new docWriter(...args)
+                                    if (sharedHandoff) writer.sharedBundle = sharedHandoff
+                                    if (localizedHandoff) { writer.localizedBundle = localizedHandoff; writer.localizedWorkspace = process.cwd() }
+                                    return writer
+                                },
                                 writeSidebarPair: async outputs => {
                                     writeSidebarPairTransactional({ outputs })
                                     for (const output of outputs) console.log(`Sidebar written to ${output.sidebarPath}`)
@@ -1280,6 +1332,7 @@ function larkDocsPlugin(context, options) {
                             ? new docWriter(root, base, displayedSidebar, docSourceDir, null, opts.pubTarget ?? Object.keys(targets)[0], true, false, opts.linkShim, mediaResolver)
                             : new driveWriter(root, base, displayedSidebar, docSourceDir, null, opts.pubTarget ?? Object.keys(targets)[0], true, false, opts.manual)
                         if (sharedHandoff) { writer.sharedBundle = sharedHandoff; writer.sharedWorkspace = process.cwd() }
+                        if (localizedHandoff) { writer.localizedBundle = localizedHandoff; writer.localizedWorkspace = process.cwd() }
                         console.log('Generating sidebar from existing sources...')
                         const sidebarItems = await writer.generate_sidebar(outputDir, contentRoot || outputDir.split('/')[0])
                         const sidebarDir = require('node:path').dirname(effectiveSidebarPath)
@@ -1354,6 +1407,7 @@ function larkDocsPlugin(context, options) {
                             new driveWriter(root, base, displayedSidebar, docSourceDir, imageDir, opts.pubTarget, opts.skipImageDown, opts.uploadToS3, opts.manual)
 
                         if (sharedHandoff) { writer.sharedBundle = sharedHandoff; writer.sharedWorkspace = process.cwd() }
+                        if (localizedHandoff) { writer.localizedBundle = localizedHandoff; writer.localizedWorkspace = process.cwd() }
 
                         // Ensure S3 connections are always closed, even on error or Ctrl+C
                         const writerCleanup = () => { try { writer.destroy() } catch (_) {} }

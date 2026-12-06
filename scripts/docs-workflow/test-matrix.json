@@ -2214,11 +2214,12 @@
       "id": "localized-pages-fetch-and-replay",
       "paths": [
         "packages/docs-tooling/src/lark/localizedPageRouting*",
+        "packages/docs-tooling/src/lark/localizedPageBundle*",
         "scripts/docs-workflow/guides-localized-sources*",
         "scripts/docs-workflow/replay-localized-pages*"
       ],
       "focusedTests": [
-        "node --test packages/docs-tooling/src/lark/localizedPageRouting.test.js scripts/docs-workflow/guides-localized-sources.test.js",
+        "node --test packages/docs-tooling/src/lark/localizedPageRouting.test.js packages/docs-tooling/src/lark/localizedPageBundle.test.js scripts/docs-workflow/guides-localized-sources.test.js",
         "pnpm exec vitest run packages/docs-tooling/src/localized-docs --pool=forks --isolate --maxWorkers=1"
       ],
       "harnesses": [

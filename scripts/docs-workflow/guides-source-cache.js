@@ -54,8 +54,12 @@ function createSourceCacheManifest({ workspace = process.cwd(), site = 'en', sou
   const snapshot = readSnapshot(snapshotPath)
   const authority = path.join(workspace, 'generated/en/manifests/shared-pages/guides/_publication.json')
   if (site === 'en' && fs.existsSync(authority) && JSON.parse(fs.readFileSync(authority)).cache_eligible !== true) throw new Error('Partial shared publication cannot create a source cache')
+  const localizedAuthority = path.join(workspace, 'generated/zh-CN/manifests/localized-pages/guides/_publication.json')
+  if (site === 'zh-CN' && fs.existsSync(localizedAuthority) && JSON.parse(fs.readFileSync(localizedAuthority)).cache_eligible !== true) throw new Error('Partial localized publication cannot create a source cache')
   const shared = snapshot.records.some(record => record.source_kind === 'shared-page')
+  const localized = snapshot.records.some(record => record.source_kind === 'localized-page')
   let evidence = null
+  let localizedReceipts = null
   if (shared) {
     const publication = require('../../packages/docs-tooling/src/lark/sharedPagePublication')
     const sharedBundle = require('../../packages/docs-tooling/src/lark/sharedPageBundle')
@@ -70,8 +74,31 @@ function createSourceCacheManifest({ workspace = process.cwd(), site = 'en', sou
       if (retainedAuthority.cache_eligible !== true) throw new Error('Partial shared publication cannot create a source cache')
     } else evidence = publication.publishedEvidence(workspace, snapshot)
   }
+  if (localized) {
+    const localizedRouting = require('../../packages/docs-tooling/src/lark/localizedPageRouting')
+    localizedReceipts = new Map()
+    for (const record of snapshot.records) {
+      if (record.source_kind !== 'localized-page') continue
+      localizedRouting.validateLocalizedSnapshotRecord(record)
+      const pageUrl = record.localized_page.page_url
+      localizedReceipts.set(pageUrl, localizedRouting.readLocalizedReceipt(workspace, {
+        locale: 'zh-CN',
+        group: 'guides',
+        page: record.localized_page.page,
+        page_url: pageUrl,
+      }))
+    }
+  }
   if (evidence?.fallbackIds.size) throw new Error('Partial shared publication cannot create a source cache')
-  assertSourceCompleteness({ manual: 'guides', buildEnv: 'uat', rootToken, sourceDir, snapshot, sharedReceiptsByRecordId: evidence?.receipts })
+  assertSourceCompleteness({
+    manual: 'guides',
+    buildEnv: 'uat',
+    rootToken,
+    sourceDir,
+    snapshot,
+    sharedReceiptsByRecordId: evidence?.receipts,
+    localizedReceiptsByPageUrl: localizedReceipts || undefined,
+  })
   const manifest = {
     schemaVersion: 2,
     site: guidesSite(site),
@@ -82,6 +109,7 @@ function createSourceCacheManifest({ workspace = process.cwd(), site = 'en', sou
     files: sourceFiles(sourceDir),
     mediaManifest: mediaManifestFile(mediaManifestPath, sourceDir, snapshot),
     ...(evidence ? {sharedReceipts: Object.fromEntries(evidence.receipts)} : {}),
+    ...(localizedReceipts ? {localizedReceipts: Object.fromEntries(localizedReceipts)} : {}),
   }
   fs.mkdirSync(path.dirname(manifestPath), { recursive: true })
   const temporary = `${manifestPath}.${process.pid}.tmp`
@@ -102,7 +130,8 @@ function validateSourceCache({ site = 'en', sourceDir, snapshotPath, manifestPat
   const actual = sourceFiles(sourceDir)
   if (JSON.stringify(actual) !== JSON.stringify(manifest.files)) throw new Error('Source cache is invalid: file manifest mismatch')
   return assertSourceCompleteness({ manual: 'guides', buildEnv: 'uat', rootToken, sourceDir, snapshot,
-    sharedReceiptsByRecordId: new Map(Object.entries(manifest.sharedReceipts || {})) })
+    sharedReceiptsByRecordId: new Map(Object.entries(manifest.sharedReceipts || {})),
+    localizedReceiptsByPageUrl: new Map(Object.entries(manifest.localizedReceipts || {})) })
 }
 
 function validateMediaCache({ site = 'en', sourceDir, snapshotPath, manifestPath, mediaManifestPath }) {

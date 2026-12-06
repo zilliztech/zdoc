@@ -94,7 +94,9 @@ function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir
   const sourceByRecordId = new Map((snapshot.records || []).map(record => [record.record_id, record]))
   const records = snapshot.navigation_records.map(row => {
     const source = sourceByRecordId.get(row.record_id)
-    return source?.source_kind === 'shared-page' ? {...row, doc_token: `shared-${source.shared_page.page}`} : row
+    if (source?.source_kind === 'shared-page') return {...row, doc_token: `shared-${source.shared_page.page}`}
+    if (source?.source_kind === 'localized-page') return {...row, doc_token: `zh-${source.localized_page.page}`}
+    return row
   })
   const byId = new Map(records.map(record => [record.record_id, record]))
   const children = new Map()
@@ -118,7 +120,9 @@ function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir
   const canonicalRecords = records.filter(record => record.placement_type === 'canonical' && record.doc_token)
   const tokenAliases = record => {
     const source = sourceByRecordId.get(record.record_id)
-    return source?.source_kind === 'shared-page' ? [record.doc_token] : recordTokenAliases(record, source)
+    return source?.source_kind === 'shared-page' || source?.source_kind === 'localized-page'
+      ? [record.doc_token]
+      : recordTokenAliases(record, source)
   }
   const canonicalByToken = new Map()
   for (const record of canonicalRecords) {
@@ -126,7 +130,12 @@ function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir
     for (const alias of tokenAliases(record)) if (!canonicalByToken.has(alias)) canonicalByToken.set(alias, record)
   }
   for (const entry of activeState?.pages || []) {
-    const canonical = canonicalRecords.find(record => record.record_id === entry.record)
+    const canonical = activeState.locale === 'zh-CN'
+      ? canonicalRecords.find(record => {
+          const source = sourceByRecordId.get(record.record_id)
+          return source?.localized_page?.page_url === entry.page_url || record.localized_page?.page_url === entry.page_url || record.slug === entry.page
+        })
+      : canonicalRecords.find(record => record.record_id === entry.record)
     if (canonical) for (const token of require('../packages/docs-tooling/src/lark/sharedPageAliases').activeTokens(entry)) canonicalByToken.set(token, canonical)
   }
   const generatedDocsByToken = collectGeneratedDocsByToken(outputDir, idPrefix)
@@ -209,7 +218,11 @@ function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir
       }
       const routeBase = target === 'zilliz.paas' ? '/docs/byoc' : '/docs'
       const expectedHref = canonical ? `${routeBase}/${String(canonical.slug || '').replace(/^\/+/, '')}` : null
-      const active = activeState?.pages.find(entry => entry.record === canonical.record_id && require('../packages/docs-tooling/src/lark/sharedPageAliases').matches(entry, targetToken))
+      const active = activeState?.pages.find(entry => (
+        activeState.locale === 'zh-CN'
+          ? (sourceByRecordId.get(canonical.record_id)?.localized_page?.page_url === entry.page_url || canonical.localized_page?.page_url === entry.page_url || canonical.slug === entry.page)
+          : entry.record === canonical.record_id
+      ) && require('../packages/docs-tooling/src/lark/sharedPageAliases').matches(entry, targetToken))
       const mappedAnchor = record.ref_target_anchor && active && Object.hasOwn(active.anchors, record.ref_target_anchor)
         ? active.anchors[record.ref_target_anchor] : null
       const hrefMatches = active ? item?.href === `${expectedHref}${mappedAnchor ? `#${mappedAnchor}` : ''}` : record.ref_target_anchor
@@ -243,11 +256,32 @@ function sourceContractConfig(site) {
   }
 }
 
+function localizedPublishedEvidence(workspace, snapshot) {
+  const localized = require('../packages/docs-tooling/src/lark/localizedPageRouting')
+  const localizedRecords = (snapshot?.records || []).filter(record => record.source_kind === 'localized-page')
+  const active = localized.readLocalizedActiveState(workspace)
+  const receipts = new Map()
+  for (const record of localizedRecords) {
+    localized.validateLocalizedSnapshotRecord(record)
+    const pageUrl = record.localized_page.page_url
+    receipts.set(pageUrl, localized.readLocalizedReceipt(workspace, {
+      locale: 'zh-CN',
+      group: 'guides',
+      page: record.localized_page.page,
+      page_url: pageUrl,
+    }))
+  }
+  return { receipts, active }
+}
+
 function validateGuidesSourceSite({ site, config = sourceContractConfig(site), loadJson = file => JSON.parse(fs.readFileSync(file, 'utf8')), loadSidebar = file => require(path.resolve(file)) }) {
   const snapshot = loadJson(config.snapshotPath)
   const evidence = site === 'en' ? require('../packages/docs-tooling/src/lark/sharedPagePublication').publishedEvidence(process.cwd(), snapshot) : {receipts: new Map(), fallbackIds: new Set()}
+  const localizedEvidence = site === 'zh-CN' ? localizedPublishedEvidence(process.cwd(), snapshot) : {receipts: new Map(), active: null}
   assertSourceCompleteness({
-    sharedReceiptsByRecordId: evidence.receipts, authenticatedFallbackIds: evidence.fallbackIds,
+    sharedReceiptsByRecordId: evidence.receipts,
+    localizedReceiptsByPageUrl: localizedEvidence.receipts,
+    authenticatedFallbackIds: evidence.fallbackIds,
     manual: 'guides', buildEnv: 'uat', rootToken: config.rootToken,
     sourceDir: config.sourceDir, snapshot,
   })
@@ -263,7 +297,7 @@ function validateGuidesSourceSite({ site, config = sourceContractConfig(site), l
     site,
     target: target.target,
     outputDir: target.outputDir,
-    activeState: evidence.active,
+    activeState: site === 'zh-CN' ? localizedEvidence.active : evidence.active,
     sidebar: loadSidebar(target.sidebarPath),
   }))
 }

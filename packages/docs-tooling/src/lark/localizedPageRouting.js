@@ -1,8 +1,11 @@
 'use strict'
 
+const fs = require('node:fs')
 const path = require('node:path')
+const slugify = require('slugify')
 const { loadTypeScript } = require('../../../../scripts/lib/load-typescript')
 const { guidesRecordPublishTargets } = require('./guidesBaseRecordSemantics')
+const { guidesTableSlug } = require('./guidesTableSlugs')
 
 const sourceState = loadTypeScript(path.resolve(__dirname, '../localized-docs/core/handoff/source-state.ts'))
 const routingCore = loadTypeScript(path.resolve(__dirname, '../localized-docs/core/handoff/routing.ts'))
@@ -10,6 +13,9 @@ const receiptCore = loadTypeScript(path.resolve(__dirname, '../localized-docs/co
 const promoteCore = loadTypeScript(path.resolve(__dirname, '../localized-docs/core/handoff/promote.ts'))
 const routingAdapter = loadTypeScript(path.resolve(__dirname, '../localized-docs/adapters/handoff/routing.ts'))
 const fetchBuildAdapter = loadTypeScript(path.resolve(__dirname, '../localized-docs/adapters/handoff/fetch-build.ts'))
+
+const LOCALIZED_GUIDES_SNAPSHOT_PATH = 'packages/docs-tooling/src/lark/meta/snapshots/guides-zh-CN-uat-last-success.json'
+const SOURCE_CACHE_DIR = 'packages/docs-tooling/src/lark/meta/source-cache'
 
 function plain(value) {
   if (value == null) return ''
@@ -31,21 +37,135 @@ function recordPlacement(record) {
   return String(typeof value === 'object' ? value?.text || value?.name || '' : value || '').trim().toLowerCase()
 }
 
-/**
- * Extracts the canonical target `page_url` primary key for a localized Chinese
- * Guides record, completely independent of Feishu Base `record_id`.
- */
-function recordPageUrl(record) {
-  const raw =
+function explicitRecordPageUrl(record) {
+  return (
     record?.page_url ||
     record?.localized_page?.page_url ||
     plain(record?.fields?.['Page URL']) ||
     plain(record?.fields?.['page_url']) ||
-    plain(record?.fields?.Slug) ||
-    record?.slug ||
     ''
+  )
+}
+
+function recordParentIds(record) {
+  if (Array.isArray(record?.parent_record_ids)) {
+    return record.parent_record_ids.filter(Boolean)
+  }
+  const parent = record?.fields?.Parent
+  const values = Array.isArray(parent) ? parent : parent == null ? [] : [parent]
+  return values.flatMap(value => {
+    if (typeof value === 'string') return [value]
+    if (Array.isArray(value?.record_ids)) return value.record_ids
+    return [value?.record_id || value?.id].filter(Boolean)
+  })
+}
+
+function recordTableName(record) {
+  return record?.table_name || record?.base_table_name || record?.table_id || record?.base_table_id || ''
+}
+
+function recordSlug(record) {
+  return plain(record?.fields?.Slug) || record?.slug || ''
+}
+
+function recordTitle(record) {
+  return (
+    record?.title ||
+    plain(record?.fields?.Docs) ||
+    plain(record?.fields?.Doc) ||
+    plain(record?.fields?.Labels) ||
+    record?.labels ||
+    record?.record_id ||
+    ''
+  )
+}
+
+/**
+ * Extracts the canonical target `page_url` primary key for a localized Chinese
+ * Guides record, completely independent of Feishu Base `record_id`.
+ */
+function recordPageUrl(record, routingContext = null) {
+  if (record?.record_id && routingContext?.pageUrlByRecordId?.has(record.record_id)) {
+    return routingContext.pageUrlByRecordId.get(record.record_id)
+  }
+  const raw = explicitRecordPageUrl(record) || recordSlug(record) || ''
   if (!raw) return ''
   return routingCore.tryNormalizeLocalizedPageUrl(raw) || String(raw).trim()
+}
+
+/**
+ * Derives canonical `tutorials/<table-slug>/<parent-slugs...>/<slug>` page URLs
+ * for Chinese Guides Base records that omit an explicit `Page URL` column, while
+ * preserving explicit `Page URL` values verbatim.
+ */
+function deriveLocalizedPageUrls(records, { navigationRecords = null } = {}) {
+  const byId = new Map()
+  const navList = Array.isArray(navigationRecords) && navigationRecords.length > 0 ? navigationRecords : (records || [])
+  for (const row of navList) {
+    if (row?.record_id) byId.set(row.record_id, row)
+  }
+  for (const row of records || []) {
+    if (row?.record_id && !byId.has(row.record_id)) byId.set(row.record_id, row)
+  }
+
+  const hasChildren = new Set()
+  for (const row of byId.values()) {
+    for (const parentId of recordParentIds(row)) {
+      if (byId.has(parentId)) hasChildren.add(parentId)
+    }
+  }
+
+  const derived = new Map()
+  for (const row of records || []) {
+    if (!row?.record_id) continue
+    const explicit = explicitRecordPageUrl(row)
+    if (explicit) {
+      derived.set(row.record_id, routingCore.tryNormalizeLocalizedPageUrl(explicit) || String(explicit).trim())
+      continue
+    }
+    const navRow = byId.get(row.record_id) || row
+    const tableName = recordTableName(navRow)
+    if (!tableName) {
+      const fallback = recordPageUrl(row)
+      if (fallback) derived.set(row.record_id, fallback)
+      continue
+    }
+    let tableSlug
+    try {
+      tableSlug = guidesTableSlug('zh-CN', tableName)
+    } catch {
+      const fallback = recordPageUrl(row)
+      if (fallback) derived.set(row.record_id, fallback)
+      continue
+    }
+    const segments = []
+    const seen = new Set()
+    let current = navRow
+    let invalid = false
+    while (current && !seen.has(current.record_id)) {
+      if (current.record_id) seen.add(current.record_id)
+      const seg = recordSlug(current) || slugify(recordTitle(current), { lower: true, strict: true })
+      if (!seg) {
+        invalid = true
+        break
+      }
+      segments.unshift(seg)
+      const parentId = recordParentIds(current).find(id => byId.has(id))
+      current = parentId ? byId.get(parentId) : null
+    }
+    if (invalid || segments.length === 0) {
+      const fallback = recordPageUrl(row)
+      if (fallback) derived.set(row.record_id, fallback)
+      continue
+    }
+    const parts = ['tutorials', tableSlug, ...segments]
+    if (recordPlacement(navRow) === 'canonical' && navRow.record_id && hasChildren.has(navRow.record_id)) {
+      parts.push(segments[segments.length - 1])
+    }
+    const rawUrl = parts.join('/')
+    derived.set(row.record_id, routingCore.tryNormalizeLocalizedPageUrl(rawUrl) || rawUrl)
+  }
+  return derived
 }
 
 function recordPublishTargets(record) {
@@ -58,9 +178,15 @@ function recordPublishTargets(record) {
 
 function normalizePreviousSnapshot(previousSnapshot) {
   if (!previousSnapshot || !Array.isArray(previousSnapshot.records)) return previousSnapshot
+  const derivedById = deriveLocalizedPageUrls(previousSnapshot.records, {
+    navigationRecords: previousSnapshot.navigation_records || null,
+  })
   const records = []
   for (const row of previousSnapshot.records) {
-    const pageUrl = row?.page_url !== undefined ? row.page_url : recordPageUrl(row)
+    const pageUrl =
+      row?.page_url !== undefined
+        ? row.page_url
+        : (row?.record_id && derivedById.get(row.record_id)) || recordPageUrl(row)
     if (row?.page_url === undefined && !pageUrl) continue
     records.push({
       ...row,
@@ -72,14 +198,16 @@ function normalizePreviousSnapshot(previousSnapshot) {
 }
 
 function createLocalizedRoutingContext(input) {
-  const records = (input.records || []).map(record => ({
+  const rawRecords = input.records || []
+  const pageUrlByRecordId = deriveLocalizedPageUrls(rawRecords)
+  const records = rawRecords.map(record => ({
     ...(record.record_id !== undefined ? { record_id: record.record_id } : {}),
     placement_type: recordPlacement(record),
-    page_url: recordPageUrl(record),
+    page_url: (record.record_id && pageUrlByRecordId.get(record.record_id)) || recordPageUrl(record),
     doc_link: recordLink(record),
     publish_targets: recordPublishTargets(record),
   }))
-  return routingAdapter.createLocalizedFetchRoutingContext({
+  const context = routingAdapter.createLocalizedFetchRoutingContext({
     ...input,
     site: input.site ?? 'zh-CN',
     records,
@@ -87,6 +215,8 @@ function createLocalizedRoutingContext(input) {
       ? { previousSnapshot: normalizePreviousSnapshot(input.previousSnapshot) }
       : {}),
   })
+  context.pageUrlByRecordId = pageUrlByRecordId
+  return context
 }
 
 function isLocalizedRoutingContext(routingContext) {
@@ -102,7 +232,7 @@ function routeForLocalizedRecord(record, routingContext = null) {
   })
   if (!routingContext) return observed
 
-  const rawPageUrl = recordPageUrl(record)
+  const rawPageUrl = recordPageUrl(record, routingContext)
   const normalizedUrl = routingCore.tryNormalizeLocalizedPageUrl(rawPageUrl)
   if (normalizedUrl && routingContext.activePageUrls?.has(normalizedUrl) && observed.kind === 'feishu') {
     const activeEntry = routingContext.activeByPageUrl?.get(normalizedUrl)
@@ -152,7 +282,7 @@ function sourceFieldsForLocalizedRecord(record, routingContext = null) {
   if (route.kind === 'invalid') {
     return { routing_error: { code: route.code, message: route.message } }
   }
-  const normalizedUrl = routingCore.tryNormalizeLocalizedPageUrl(recordPageUrl(record))
+  const normalizedUrl = routingCore.tryNormalizeLocalizedPageUrl(recordPageUrl(record, routingContext))
   const identity = normalizedUrl ? routingContext?.localizedInputsByPageUrl?.get(normalizedUrl) : null
   return {
     source_kind: 'localized-page',
@@ -164,6 +294,128 @@ function sourceFieldsForLocalizedRecord(record, routingContext = null) {
       record: receiptCore.localizedReceiptPath(route.locale, route.group, route.page),
     },
   }
+}
+
+function pendingLocalizedSourceSnapshot(candidate, routingContext) {
+  const records = (candidate.records || []).filter(record => {
+    if (record.source_kind !== 'localized-page') return true
+    validateLocalizedSnapshotRecord(record)
+    const pageUrl = record.localized_page?.page_url || recordPageUrl(record, routingContext)
+    const route = routingContext?.routesByPageUrl?.get(pageUrl)
+    if (route?.kind !== 'localized-page' || route.page !== record.localized_page.page) {
+      throw new Error(`Unauthenticated pending localized source: ${pageUrl || record.record_id}`)
+    }
+    return false
+  })
+  return { ...candidate, records }
+}
+
+async function initializeLocalizedScraper(scraper, options = {}) {
+  if (options.site !== 'zh-CN') return null
+  if (options.requireCompleteScan || !scraper.records) {
+    await scraper.__base({
+      progressLabel: '[localized-routes] Base scan',
+      requireComplete: options.requireCompleteScan === true,
+    })
+  }
+  const records = scraper.records || []
+  const repositoryRoot = options.repositoryRoot || process.cwd()
+  const baselineRoot = options.baselineRoot || null
+  const masterCommit = options.masterCommit || null
+
+  const active =
+    options.active !== undefined
+      ? options.active
+      : baselineRoot
+        ? routingAdapter.readLocalizedActiveState(baselineRoot)
+        : null
+
+  let previousSnapshot = options.previousSnapshot !== undefined ? options.previousSnapshot : null
+  if (previousSnapshot === null && baselineRoot) {
+    const baselineSnapshotPath = path.join(baselineRoot, LOCALIZED_GUIDES_SNAPSHOT_PATH)
+    if (fs.existsSync(baselineSnapshotPath)) {
+      previousSnapshot = routingAdapter.readLocalizedHandoffJson(baselineRoot, LOCALIZED_GUIDES_SNAPSHOT_PATH)
+    }
+  }
+  if (previousSnapshot === null && options.snapshotPath && fs.existsSync(options.snapshotPath)) {
+    previousSnapshot = JSON.parse(fs.readFileSync(options.snapshotPath, 'utf8'))
+  }
+
+  let availablePages = options.availablePages
+  if (availablePages === undefined && masterCommit) {
+    const links = records.map(recordLink).filter(Boolean)
+    availablePages = routingAdapter.pinnedLocalizedPages(repositoryRoot, masterCommit, links)
+  }
+
+  const context = createLocalizedRoutingContext({
+    site: 'zh-CN',
+    records,
+    availablePages,
+    active,
+    previousSnapshot,
+  })
+  scraper.routingContext = context
+  return { context, active, previousSnapshot, availablePages }
+}
+
+function localizedReceiptsFromManifest(workspace, sourceDirName, snapshot) {
+  const { hashSnapshot } = require('./sourceCompleteness')
+  const manifestPath = path.join(workspace, SOURCE_CACHE_DIR, `${sourceDirName}-manifest.json`)
+  const stat = fs.lstatSync(manifestPath)
+  if (stat.isSymbolicLink() || !stat.isFile()) {
+    throw new Error('source cache manifest must be a regular file')
+  }
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+  if (manifest.manual !== 'guides' || manifest.snapshotHash !== hashSnapshot(snapshot)) {
+    throw new Error('source cache manifest does not describe this snapshot')
+  }
+  if (!manifest.localizedReceipts || typeof manifest.localizedReceipts !== 'object' || Array.isArray(manifest.localizedReceipts)) {
+    throw new Error('source cache manifest has no localized receipts')
+  }
+  return new Map(Object.entries(manifest.localizedReceipts))
+}
+
+function localizedReceiptsFromPublishedManifests(root, snapshot) {
+  const receipts = new Map()
+  for (const record of snapshot?.records || []) {
+    if (record.source_kind !== 'localized-page') continue
+    validateLocalizedSnapshotRecord(record)
+    const pageUrl = record.localized_page.page_url
+    const receipt = routingAdapter.readLocalizedReceipt(root, {
+      locale: 'zh-CN',
+      group: 'guides',
+      page: record.localized_page.page,
+      page_url: pageUrl,
+    })
+    receipts.set(pageUrl, receipt)
+  }
+  return receipts
+}
+
+function localizedReceiptsForPlanning({
+  workspace = process.cwd(),
+  baselineRoot = null,
+  sourceDirName = 'guides-zh-CN',
+  snapshot = null,
+  diagnostics = [],
+} = {}) {
+  const localizedRows = (snapshot?.records || []).filter(record => record.source_kind === 'localized-page')
+  if (localizedRows.length === 0) return new Map()
+  const sources = [
+    ['source cache manifest', () => localizedReceiptsFromManifest(workspace, sourceDirName, snapshot)],
+    ['workspace localized manifests', () => localizedReceiptsFromPublishedManifests(workspace, snapshot)],
+    ...(baselineRoot ? [['baseline localized manifests', () => localizedReceiptsFromPublishedManifests(baselineRoot, snapshot)]] : []),
+  ]
+  for (const [label, source] of sources) {
+    try {
+      const receipts = source()
+      if (receipts.size > 0) return receipts
+      diagnostics.push(`${label}: no localized receipts recorded`)
+    } catch (error) {
+      diagnostics.push(`${label}: ${error.message}`)
+    }
+  }
+  return new Map()
 }
 
 function validateLocalizedPageIdentity(identity) {
@@ -231,13 +483,19 @@ module.exports = {
   ...promoteCore,
   ...routingAdapter,
   ...fetchBuildAdapter,
+  LOCALIZED_GUIDES_SNAPSHOT_PATH,
   recordLink,
   recordPlacement,
   recordPageUrl,
+  deriveLocalizedPageUrls,
+  normalizePreviousSnapshot,
   isLocalizedRoutingContext,
   createLocalizedRoutingContext,
   routeForLocalizedRecord,
   sourceFieldsForLocalizedRecord,
+  pendingLocalizedSourceSnapshot,
+  initializeLocalizedScraper,
+  localizedReceiptsForPlanning,
   validateLocalizedPageIdentity,
   validateLocalizedSnapshotRecord,
   localizedSourceProjection,

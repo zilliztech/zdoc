@@ -204,7 +204,8 @@ function stageBaselineFallbackByPageUrl({ pageUrl, baselineRoot, baselineActive,
 
   // Pre-activation fallback: if a previous Feishu snapshot record existed for this page_url,
   // retain its output path from baseline if safely inside content/zh-CN/guides/.
-  const prevRecord = (previousSnapshot?.records || []).find(row => {
+  const normalizedPrev = localized.normalizePreviousSnapshot(previousSnapshot)
+  const prevRecord = (normalizedPrev?.records || []).find(row => {
     const rowUrl = row.localized_page?.page_url || row.page_url || localized.recordPageUrl(row)
     return rowUrl === pageUrl
   })
@@ -974,6 +975,7 @@ async function main(argv = process.argv.slice(2)) {
       const snapshotByRecordId = new Map(
         (candidate.records || []).filter(row => row?.record_id).map(row => [row.record_id, row]),
       )
+      const derivedPageUrls = localized.deriveLocalizedPageUrls(candidate.navigation_records)
       records = candidate.navigation_records.map(nav => {
         const snap = snapshotByRecordId.get(nav.record_id)
         const releaseChannel = snap?.release_channel
@@ -984,7 +986,7 @@ async function main(argv = process.argv.slice(2)) {
           base_record_index: nav.order,
           placement_type: nav.placement_type,
           ...(releaseChannel ? { base_channel: releaseChannel } : {}),
-          page_url: nav.localized_page?.page_url || snap?.page_url || nav.slug,
+          page_url: nav.localized_page?.page_url || snap?.page_url || derivedPageUrls.get(nav.record_id) || nav.slug,
           doc_link: nav.doc_link || '',
           fields: {
             'Placement Type': nav.placement_type,
