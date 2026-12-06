@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "page_id": "range-search-with-struct-arrays",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "range-search-with-struct-arrays",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/search-and-query/struct-array-search/range-search-with-struct-arrays.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/range-search-with-struct-arrays.json",
+    "file_sha256": "f9ca1c41bbf5cc935d5c09d58aa77234a9720704112089cb8cd2bafc08aefed4",
+    "channels": {
+      "current_sha256": "31f079f80b95a19f9cade89425d71e144710a51f05d400fa92c3354b7f6c9dfd",
+      "next_sha256": "31f079f80b95a19f9cade89425d71e144710a51f05d400fa92c3354b7f6c9dfd"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "71ad4f88e122c7a97a548f9ea59daa741aa9682bebd0d4be1c25504fe0d27106",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:40:42.061Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "bafd7de02be23243740819e52cd334a96e388f409f01236b5aa7941a6227c8d1",
+      "zh_sha256": "aae61f15b5f240ea0342e5888effb693d573d7e01d06784c6815b772a1ecb66c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-range-search-applies-to-structarray",
+      "en_sha256": "0b315a6c4784b2dbafe4e348869e6a4edbb468770d1ef6352df34294f6a71f68",
+      "zh_sha256": "a320fd8915e276f39ae391a1cdd07153b8383069299837c30fe6c6c35d9c3316",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-begin",
+      "en_sha256": "113cd2b6e254f34c201f9cbcf708a3a815a24775dd9d3f7baeaf5e0beae78708",
+      "zh_sha256": "6259e50a1e7e6588d7d0823c6799d5a821bbdd1ed7d3bf080171110085ad2b00",
+      "code_blocks": []
+    },
+    {
+      "anchor": "use-radius-and-range-filter",
+      "en_sha256": "4fce35d78520607c122bc1eab41c785fab05e99f3550496df743a06487f978ae",
+      "zh_sha256": "196341bb9ad3154ee6c847364623f7515f8ea149af87a7cd13386300cd09f2eb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "run-element-level-range-search",
+      "en_sha256": "7255c18421be0ae06617b3300af3317aebbe382782efeb92e4da4e012ab38e3f",
+      "zh_sha256": "2c85e420390a649273bf072da36874b69fd5391ccefadcd607813cabaa3df96f",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "245090bc44a7e24da471b3254674daf0369e0725a13e8db8991473f44e2a9c15"
+        }
+      ]
+    },
+    {
+      "anchor": "add-scalar-filters",
+      "en_sha256": "7e02fe9bc1e912a5227d2769b539f1c0ae11f1f793edef0190fb7af1cf14b891",
+      "zh_sha256": "99307443c822902a7e1d0ea786f2fb142d2f082dea5f10e757807df61bc6a4a0",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "d06ec0dbbbdfc62a19dd87af734a4ac90ce2cc2dbf83b3879cfe30f27777bc80"
+        }
+      ]
+    },
+    {
+      "anchor": "use-range-search-in-hybrid-search",
+      "en_sha256": "336f99e30cf11ad1110137e853ab9b8972327b224f856138db1bae544ac787b8",
+      "zh_sha256": "512204259f28b3834ef222e53fa3126d3b514a75af2ee82f4b9c05afdcc30e42",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "1da41b38045bc422924d8ab073fc85b050b1d6771f300b9965122a10043d7bf4"
+        }
+      ]
+    },
+    {
+      "anchor": "interpret-range-results",
+      "en_sha256": "7ffb441a6342c4fd5e55bf5ca29ec94436b02498d566a270f51fefa5f5ad7584",
+      "zh_sha256": "1e08b6ddbc4b46bc2ec6ffa24885c9771144a4991ef1bcfba06e17fc591c9766",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limitations",
+      "en_sha256": "121d7024c3a7104b02f59af5e02e73aefd67c149dffb224d66496b35fed49515",
+      "zh_sha256": "8858ac61b51d2009fd73e482e6c12b4386a627a071b786290f6100da16b2a3bf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "common-mistakes",
+      "en_sha256": "ed7f0ff83e77d53cf6ac336e038b8eea4e8c2e0b84897f94530ba6d4b26ab02c",
+      "zh_sha256": "3e1a4edc53b15edd2b6912b872e0957e99ff99531ae2429de03b5e3ee57d26e9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "1272938ae3d62f3d7e177c0e06cbe3e48eca6202ffa964b76f7e64714f5967bf",
+      "zh_sha256": "7649fef6a84bb4a3f5889102f011a354ad850ece5447f196be80f07465847fb3",
+      "code_blocks": []
+    }
+  ]
+}

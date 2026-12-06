@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "page_id": "grouping-search-with-struct-array",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "grouping-search-with-struct-array",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/search-and-query/struct-array-search/grouping-search-with-struct-array.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/grouping-search-with-struct-array.json",
+    "file_sha256": "d60dcd332b22d2542c0e36d3bf4040ebf9c3e9a4878e2abb2d378e4ef28654bf",
+    "channels": {
+      "current_sha256": "238f24790be1e2c108236e7c845788f4ca8bbac9f1089ae852648004103d837b",
+      "next_sha256": "238f24790be1e2c108236e7c845788f4ca8bbac9f1089ae852648004103d837b"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "7bd1bad14b9c1c83cdcbbb52355f8b1fb331495bd8431f748f541ed0df729979",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:40:41.150Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "95c70d5583af307b7ac88dbc2aed597735d7130f3d40829bbe1c4f4e7970a61a",
+      "zh_sha256": "61af96fb8b7e5a391304a755c53b01dd6e0d9810dbc0d25aba2f3cc873f90eb0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-grouping-applies-to-structarray",
+      "en_sha256": "c40cf548e59c5caaca3534939b6287e88453e43621df7082e3095f3ec1ce00cb",
+      "zh_sha256": "e0c4981cb9d1c010f79f4a908e3a0403df88b4514d65598ce8bda9ab226d8ea6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-begin",
+      "en_sha256": "74188c3684ae7ae00db7f2d5372cb72e64b1effd0df2d19a3b63684f43d17aac",
+      "zh_sha256": "d3c0759c404a5bffe9767efd166fe649acf4f98970d1b92166c46ee480d4abd7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "run-grouped-element-level-search",
+      "en_sha256": "c66330c0a2211c2f7b37b19fb15ed1597829ecd216d790ae746200e937181f85",
+      "zh_sha256": "03b7207a5f5397ec1b64497fe8b21abaa8d8784f3e6559d460dc27b744f6fc82",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "33e081f9b31f6834a72017b1bf492ae6fb86512600447f79c2c2268f0977bc0b"
+        }
+      ]
+    },
+    {
+      "anchor": "add-scalar-filters",
+      "en_sha256": "6ecfa1eac341d5fb4dfb37e221381b40d8070e361faca248865f3c15b771a40b",
+      "zh_sha256": "f31ad3bf5298e313987f28d34f6666f00d51afd70d1735da60aba884fe34d582",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "e51f1a5e5871208741c262c7bab662ff9ad6c02296d1f4e77c41ed10c8bd0f97"
+        }
+      ]
+    },
+    {
+      "anchor": "use-grouping-in-hybrid-search",
+      "en_sha256": "e88d081ad04c3ca2680963b57b7f209b0d0cf2665d4a76cc88968fb5d12b0c47",
+      "zh_sha256": "9e7611ab81fb4b392917f958bdab055517741a742a750a6d3e2f38cb6beb2731",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "9b47135de34db0bdc734a44fd5d1ddc650920773991aa4797d743de3bd9d1b7f"
+        }
+      ]
+    },
+    {
+      "anchor": "interpret-grouped-results",
+      "en_sha256": "11c15ae582e7540eff14e84de8272d0a5cc6be3f6f03718b3bef8af10cf649d6",
+      "zh_sha256": "96a3dbe2c172495ccf5193079eb6471087822fe78fd2fd0d127eb492d3903fed",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limitations",
+      "en_sha256": "31ec540df8655717b2ed80b8b0cc528bc8eb61245ddba6eb49ecea43c8aeb354",
+      "zh_sha256": "78cb7b5bc74028dc801baa8d216c3a068f7dfa3a918d92f31b13497824ccc9bd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "common-mistakes",
+      "en_sha256": "f5b5352b51b6c4eac0e6c24f6aeaccc3fe62910e5f9b504f8d6b5a1e53ba7c55",
+      "zh_sha256": "a23e64b85ea59eafcd47415f09b283542100860403999dda4b3d8ddff3823415",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "cb585cae729253119a0b7ebaa75dfcb69bc6e500f87f6ff3cb5a75c8e187838c",
+      "zh_sha256": "590772ef2dbcc534beadcad8baaf9c35b0d27d2467b1640a24e02f35c4307b7b",
+      "code_blocks": []
+    }
+  ]
+}
