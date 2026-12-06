@@ -640,6 +640,31 @@ export async function createBatchDraft({api,candidate,fresh,form,verify,journal,
     candidate:k,seal:s,...signed,stage,targetRef,groupSha256:manifest.groupSha256}
 }
 
+export async function closeRetiredDrafts({api,contract,pages,pulls,journal}) {
+  const policy = {
+    repositoryId:repoId,
+    repositoryFullName:repo,
+    baseRef:'master',
+    writerActorId:bot,
+    allowedHeadPrefixes:['shared-update/'],
+  }
+  const decision = contract.planRetiredPullClosures({policy,pages,pulls})
+  const closeApi = {
+    getPull: prNumber => api.rest('/pulls/' + number(prNumber)),
+    commentPull: (prNumber,body) => api.rest('/issues/' + number(prNumber) + '/comments','POST',{body},201),
+    closePull: prNumber => api.rest('/pulls/' + number(prNumber),'PATCH',{state:'closed'},200),
+  }
+  if (typeof journal === 'function') {
+    journal({operation:'close-retired-pulls',state:'planned',count:decision.close.length,skipped:decision.skipped.length})
+  }
+  const outcome = await contract.closeRetiredUpdatePulls({policy,plans:decision.close,api:closeApi})
+  if (typeof journal === 'function') {
+    journal({operation:'close-retired-pulls',state:'completed',closed:outcome.closed.map(item => item.prNumber),
+      skipped:outcome.skipped.length,held:outcome.held.length})
+  }
+  return {decision,outcome}
+}
+
 // A successful hold is possible only while every outbound operation was read-only.
 // Once a mutation request is recorded, even losing its response must fail the job.
 export async function runWithJournal(work, append) {

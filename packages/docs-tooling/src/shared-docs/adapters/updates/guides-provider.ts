@@ -185,6 +185,10 @@ export async function collectGuidesWithDependencies(data: GuidesCollectionReques
         const fixed = b1.report.impact?.input.pages.find(page => page.pageId === id)
         const impact = b1.report.impact?.pages.find(page => page.pageId === id)
         const leaf = b1.report.pages.find(page => page.pageId === id)
+        if (leaf?.status === 'retired') {
+          result.holds.push({ subject, disposition: 'hold', diagnostics: [{ code: 'AUTHORITY_RETIRED', message: 'Page is retired from upstream update checks', file: null, line: null }] })
+          continue
+        }
         if (!page || !fixed || !impact || !leaf) throw new Error('Minimum known observation/configuration envelope unavailable; full inventory retained')
         const lockPath = expectedLockPath(subject), lockBytes = await reads.readCommitted(request.repositoryRoot, configFiles, lockPath)
         if (lockBytes === null) throw new Error('Committed page lock unavailable')

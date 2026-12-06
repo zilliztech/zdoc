@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { test } from 'node:test'
-import { authenticateBatchPrepare, authenticatePrepare, batchDraftMaterial, batchWriterContext, context, createBatchDraft,
+import { authenticateBatchPrepare, authenticatePrepare, batchDraftMaterial, batchWriterContext, closeRetiredDrafts, context, createBatchDraft,
   createDraft, gitReader, inspectPreparedBatch, material, producerBundle, runWithJournal, stageSignedCandidate, verifySignature } from './write.mjs'
 
 const master = 'a'.repeat(40), dev = 'b'.repeat(40), k = 'c'.repeat(40), tree = 'd'.repeat(40), s = 'e'.repeat(40)
@@ -619,5 +619,56 @@ test('authenticate the two native signature observations against the raw Git obj
     const f = facts()
     tamper(f)
     await assert.rejects(() => verify(f))
+  }
+})
+
+test('closeRetiredDrafts comments and closes verified retired PRs via the bundled writer contract while refusing forks and active PRs', async () => {
+  const root = mkdtempSync(join(tmpdir(),'shared-guides-retire-'))
+  try {
+    const bundle = join(root,'writer-contract.mjs')
+    execFileSync('node_modules/.pnpm/esbuild@0.25.12/node_modules/esbuild/bin/esbuild',
+      ['scripts/docs-workflow/shared-guides-update/writer-contract.ts','--bundle','--platform=node','--format=esm','--target=node22','--log-level=error','--outfile=' + bundle])
+    const contract = await import(pathToFileURL(bundle))
+    const actions = []
+    const journalEntries = []
+    const live = new Map([
+      [401, {number:401,state:'open',merged:false,draft:true,base:{ref:'master',repo:{id:660446555}},head:{ref:'shared-update/retired-a',sha:s,repo:{id:660446555}},user:{id:41898282}}],
+    ])
+    const api = {
+      async rest(path, method = 'GET', data) {
+        actions.push({method,path,data})
+        if (method === 'GET' && path === '/pulls/401') return live.get(401)
+        if (method === 'POST' && path === '/issues/401/comments') return {id:9901}
+        if (method === 'PATCH' && path === '/pulls/401') {
+          const next = {...live.get(401),state:'closed'}
+          live.set(401,next)
+          return next
+        }
+        throw new Error('Unexpected API call: ' + method + ' ' + path)
+      },
+    }
+    const {decision,outcome} = await closeRetiredDrafts({
+      api,
+      contract,
+      journal: entry => journalEntries.push(entry),
+      pages: [
+        {pageId:'retired-a',lifecycle:{state:'retire',reasons:[],retireReason:'retire-in-next',recordId:'rec_a',retainedSource:'shared-page'}},
+        {pageId:'active-b',lifecycle:{state:'active',reasons:[],recordId:'rec_b',retainedSource:'shared-page'}},
+      ],
+      pulls: [
+        {number:401,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:660446555,baseRef:'master',headRef:'shared-update/retired-a',head:s,state:'open',draft:true,actorId:41898282,unitKey:'guides:unit-a',subjects:[{kind:'guides-page',group:'guides',pageId:'retired-a'}]},
+        {number:402,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:999999,baseRef:'master',headRef:'shared-update/fork-a',head:s,state:'open',draft:true,actorId:41898282,unitKey:'guides:unit-a',subjects:[{kind:'guides-page',group:'guides',pageId:'retired-a'}]},
+        {number:403,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:660446555,baseRef:'master',headRef:'shared-update/active-b',head:s,state:'open',draft:true,actorId:41898282,unitKey:'guides:unit-b',subjects:[{kind:'guides-page',group:'guides',pageId:'active-b'}]},
+      ],
+    })
+    assert.deepEqual(decision.close.map(c => c.prNumber), [401])
+    assert.deepEqual(decision.skipped, [{prNumber:402,reason:'PR_FOREIGN_OR_FORK_REPOSITORY'},{prNumber:403,reason:'PAGES_ACTIVE'}])
+    assert.deepEqual(outcome.closed.map(c => c.prNumber), [401])
+    assert.deepEqual(actions.map(a => a.method + ' ' + a.path), ['GET /pulls/401','POST /issues/401/comments','PATCH /pulls/401'])
+    assert.match(actions[1].data.body, /RETIRE-IN-NEXT/)
+    assert.equal(live.get(401).state, 'closed')
+    assert.equal(journalEntries.length, 2)
+  } finally {
+    rmSync(root,{recursive:true,force:true})
   }
 })
