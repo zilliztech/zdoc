@@ -54,11 +54,10 @@ jobs:
         run: pnpm test:cli-upstream
 
       # Read-only: the lock pins a released version and is never written here.
-      # Pins move only through reviewed refresh PRs, so this workflow reports
-      # a new published release and never opens one. A newer release exits
-      # nonzero on purpose: it is the action signal, and a green scheduled run
-      # would let the docs stay pinned while the product ships. Unreleased
-      # master work is informational and never fails the job.
+      # Pins move only through reviewed refresh PRs. The scan follows the shared
+      # exit contract (design/14 §3.3): a newer release is data in the report
+      # and the dispatch plan, not a failed job; only a real scan error exits
+      # non-zero. Unreleased master work stays informational and never fails.
       - name: Scan release drift
         id: scan
         # Every secret in this fallback chain is a contents:read token on the
@@ -68,6 +67,39 @@ jobs:
           CLI_UPSTREAM_GITHUB_TOKEN: ${{ secrets.CLI_UPSTREAM_GITHUB_TOKEN || secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/cli-upstream/drift-watchdog.js --out tmp/cli-upstream-watchdog
+
+      # Auto-refresh linkage (design/14 §3.4): turn the drift report into a
+      # validated dispatch plan and, unless the kill switch var is set, dispatch
+      # one cli-upstream-refresh run for the drifting source. The plan is
+      # written before the artifact upload below so the evidence always lands,
+      # and every dispatch decision is made inside the script — no model writes
+      # any structured data on this path. Runs before the skeleton verification
+      # on purpose (the lane's reproducibility gate still runs with always()).
+      - name: Dispatch refresh for the drifting source
+        id: dispatch
+        if: ${{ steps.scan.conclusion == 'success' }}
+        env:
+          # The CLI lane reuses the REST refresh PAT (design/14 §2.3): one
+          # production-proven capability instead of a second secret. The notice
+          # below names this secret because that is the one to provision.
+          GH_TOKEN: ${{ secrets.REST_UPSTREAM_REFRESH_PAT }}
+          CLI_UPSTREAM_AUTO_REFRESH_DISABLED: ${{ vars.CLI_UPSTREAM_AUTO_REFRESH_DISABLED || '' }}
+        run: |
+          args=()
+          if [ -n "$CLI_UPSTREAM_AUTO_REFRESH_DISABLED" ]; then
+            echo "::notice::CLI_UPSTREAM_AUTO_REFRESH_DISABLED is set; the dispatch plan is computed but nothing is dispatched."
+          elif [ -z "$GH_TOKEN" ]; then
+            echo "::notice::REST_UPSTREAM_REFRESH_PAT is not configured; the dispatch plan stays unverified and nothing is dispatched."
+          else
+            args+=(--execute)
+          fi
+          node scripts/cli-upstream/dispatch-refresh.js \
+            --report tmp/cli-upstream-watchdog/watchdog-report.json \
+            --lock packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-lock.json \
+            --out tmp/cli-upstream-watchdog/dispatch-plan.json \
+            --repo "$GITHUB_REPOSITORY" \
+            --token-env GH_TOKEN \
+            "${args[@]}"
 
       # Reproducibility gate: re-extract the pinned commit and require the
       # committed skeleton to match it exactly. A mismatch means the gap list
@@ -96,4 +128,5 @@ jobs:
         run: |
           test -f tmp/cli-upstream-watchdog/watchdog-report.md || { echo '::notice::No watchdog report was produced; see the scan step for the failure.'; exit 0; }
           cat tmp/cli-upstream-watchdog/watchdog-report.md >> "$GITHUB_STEP_SUMMARY"
+          test ! -f tmp/cli-upstream-watchdog/dispatch-plan.md || cat tmp/cli-upstream-watchdog/dispatch-plan.md >> "$GITHUB_STEP_SUMMARY"
           test ! -f tmp/cli-upstream-watchdog/gap/gap-report.md || cat tmp/cli-upstream-watchdog/gap/gap-report.md >> "$GITHUB_STEP_SUMMARY"

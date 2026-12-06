@@ -1,16 +1,27 @@
 name: cli upstream refresh
 
-# Reviewed pin bumps for the CLI reference (design/13 §6 P3). The watchdog only
-# reports a new published release; this lane turns that signal into one draft PR
-# that moves the lock and the skeleton baseline together. It is dispatch-only:
-# nothing opens a PR on its own, and the PR never targets dev.
+# Reviewed pin bumps for the CLI reference (design/13 §6 P3, design/14 §3.4).
+# The daily watchdog dispatches this workflow when a newer published release
+# appears; a manual dispatch is the fallback. Either way it turns the signal
+# into one draft PR that moves the lock and the skeleton baseline together, it
+# opens no PR on its own beyond that dispatch, and the PR never targets dev.
 on:
   workflow_dispatch:
     inputs:
+      source:
+        description: 'Lock source id to refresh (must be zilliz-cli)'
+        required: true
+        default: 'zilliz-cli'
+        type: string
       release:
         description: 'Release version to pin (x.y.z; empty = newest published release)'
         required: false
         default: ''
+        type: string
+      base_ref:
+        description: 'Branch the refresh PR targets (only master is supported)'
+        required: true
+        default: 'master'
         type: string
       draft_pr:
         description: 'Open the refresh PR as a draft for human review'
@@ -35,14 +46,18 @@ jobs:
       proceed: ${{ steps.single_flight.outputs.proceed }}
     env:
       GH_TOKEN: ${{ github.token }}
+      SOURCE: ${{ inputs.source }}
     steps:
       - name: Gate the single-flight refresh
         id: single_flight
         run: |
+          # The branch shape is the discriminator, matching the dispatch
+          # engine's branchShapeRegex: <prefix>/<source slug>-<7-40 hex>.
+          slug=$(echo "$SOURCE" | tr '[:upper:]' '[:lower:]')
           open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json headRefName --jq '.[].headRefName')
-          matching=$(printf '%s\n' "$open_prs" | grep -E '^cli-upstream-refresh/zilliz-cli-[0-9a-f]{7,40}$' || true)
+          matching=$(printf '%s\n' "$open_prs" | grep -E "^cli-upstream-refresh/${slug}-[0-9a-f]{7,40}$" || true)
           if [ -n "$matching" ]; then
-            echo "::notice::An open cli-upstream-refresh PR already exists; the next bump opens after it merges."
+            echo "::notice::An open cli-upstream-refresh PR already exists for ${SOURCE}; the next bump opens after it merges."
             echo "proceed=false" >> "$GITHUB_OUTPUT"
           else
             echo "proceed=true" >> "$GITHUB_OUTPUT"
@@ -57,7 +72,7 @@ jobs:
       - name: Check out the refresh base
         uses: actions/checkout@v5
         with:
-          ref: master
+          ref: ${{ inputs.base_ref }}
           fetch-depth: 0
           # The PAT is only used by the final push/PR step; the workspace git
           # config must not retain the default checkout token.
@@ -86,6 +101,22 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      # The refresh flow only targets master-owned fragments today, and the
+      # single source is read from the lock rather than trusted from the input:
+      # a dispatch with a typo must fail here, not open a PR against a branch
+      # that cannot carry the bump.
+      - name: Validate dispatch inputs
+        run: |
+          test '${{ inputs.base_ref }}' = 'master' || {
+            echo "base_ref must be 'master' (got '${{ inputs.base_ref }}')" >&2
+            exit 1
+          }
+          expected=$(node -p "require('./packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-lock.json').sources[0].id")
+          test '${{ inputs.source }}' = "$expected" || {
+            echo "source must be '$expected' (got '${{ inputs.source }}')" >&2
+            exit 1
+          }
 
       # Resolves the release tag to its monorepo version-bump commit, checks out
       # exactly that commit, re-extracts the Click skeleton, and only then
@@ -153,13 +184,15 @@ jobs:
           VERSION: ${{ steps.refresh.outputs.version }}
           PIN: ${{ steps.refresh.outputs.pin }}
           DRAFT: ${{ inputs.draft_pr }}
+          SOURCE: ${{ inputs.source }}
         run: |
           test -n "$CLI_UPSTREAM_REFRESH_PAT" || {
             echo 'REST_UPSTREAM_REFRESH_PAT is not configured; the verified bump is committed on this run but was not delivered. Provision the PAT and re-dispatch.' >&2
             exit 1
           }
           pin_short=$(echo "$PIN" | cut -c1-7)
-          branch="cli-upstream-refresh/zilliz-cli-${pin_short}"
+          slug=$(echo "$SOURCE" | tr '[:upper:]' '[:lower:]')
+          branch="cli-upstream-refresh/${slug}-${pin_short}"
           auth=$(printf 'x-access-token:%s' "$CLI_UPSTREAM_REFRESH_PAT" | base64 | tr -d '\n')
           GIT_CONFIG_VALUE_0="Authorization: Basic ${auth}"
           export GIT_CONFIG_COUNT=1
