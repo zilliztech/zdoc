@@ -1848,6 +1848,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -2224,6 +2225,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -2237,6 +2239,7 @@
                         },
                         "data": {
                           "type": "object",
+                          "description": "Result of deleting a file or directory prefix inside a managed volume.",
                           "properties": {
                             "volumeName": {
                               "type": "string",
@@ -2276,9 +2279,35 @@
                                   "description": "请求删除目录前缀时为 true。"
                                 }
                               }
+                            },
+                            "deletedCount": {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "Number of objects deleted in this synchronous request.",
+                              "example": 1,
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "本次同步请求中删除的对象数量。"
+                                },
+                                "ja-JP": {
+                                  "description": "この同期リクエストで削除されたオブジェクトの数。"
+                                }
+                              }
+                            },
+                            "truncated": {
+                              "type": "boolean",
+                              "description": "True when additional objects remain under the directory prefix after the per-request time budget; repeat the delete call until false.",
+                              "example": false,
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当每个请求的时间预算用尽后，目录前缀下仍有剩余对象时为 true；请重复调用删除操作，直到返回 false。"
+                                },
+                                "ja-JP": {
+                                  "description": "リクエストごとのタイムバジェット終了後にディレクトリプレフィックス配下にオブジェクトが残っている場合に true になります。false になるまで削除呼び出しを繰り返してください。"
+                                }
+                              }
                             }
                           },
-                          "description": "Result of deleting a file or directory prefix inside a managed volume.",
                           "x-i18n": {
                             "zh-CN": {
                               "description": "删除托管 Volume 内文件或目录前缀的结果。"
@@ -2434,6 +2463,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -2923,6 +2953,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {

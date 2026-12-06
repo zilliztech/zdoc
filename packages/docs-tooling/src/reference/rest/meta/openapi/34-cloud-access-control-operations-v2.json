@@ -2827,6 +2827,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -3243,6 +3244,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -3459,6 +3461,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
