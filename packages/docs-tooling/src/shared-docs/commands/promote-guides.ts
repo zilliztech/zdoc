@@ -11,8 +11,8 @@ import { checkOutput } from './update'
 const serialize = (value: unknown) => JSON.stringify(value, null, 2) + '\n'
 
 const usage = [
-  'shared-docs promote-guides --mode preview --jenkins-build NUMBER --page ID --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
-  'shared-docs promote-guides --mode preview --uat-build vdc-jenkins/english-uat/BUILD --page ID --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
+  'shared-docs promote-guides --mode preview --jenkins-build NUMBER [--page ID] --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
+  'shared-docs promote-guides --mode preview --uat-build vdc-jenkins/english-uat/BUILD [--page ID] --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
   'shared-docs promote-guides --mode preview --uat-record FILE --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
   'shared-docs promote-guides --mode prepare --uat-record FILE --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY --preview FILE --pages ID,ID|all-eligible',
   'Run from the candidate zdoc checkout. Committed HEADs supply the candidate and dev baselines.',
@@ -23,7 +23,7 @@ const usage = [
 ].join('\n') + '\n'
 
 type Options = { upstream: string; dev: string; out: string } & (
-  { mode: 'preview'; record: string } | { mode: 'preview'; build: string; page: string; source: 'mount' | 'jenkins' }
+  { mode: 'preview'; record: string } | { mode: 'preview'; build: string; page?: string; source: 'mount' | 'jenkins' }
   | { mode: 'prepare'; record: string; preview: string; selection: 'all-eligible' | string[] }
 )
 
@@ -51,12 +51,12 @@ function argumentsFor(argv: string[], root: string): Options {
     if (mode !== 'preview' || values.has('--preview') || values.has('--pages')) throw new Error(`${buildFlag} is preview only`)
     if (values.has('--uat-record')) throw new Error(`${buildFlag} and --uat-record are mutually exclusive`)
     const build = required(buildFlag)
-    const page = required('--page')
+    const page = values.get('--page')
     const source = buildFlag === '--jenkins-build' ? 'jenkins' : 'mount'
     if (source === 'jenkins' && !isJenkinsBuildNumber(build)) throw new Error('--jenkins-build requires an exact positive build number')
     if (source === 'mount' && !isEnglishUatBuildIdentity(build)) throw new Error('--uat-build requires an exact English UAT build identity')
-    if (!promotionPageId(page)) throw new Error('--page requires one Guides page ID')
-    return { mode, ...requestPaths(), build, page, source }
+    if (page !== undefined && !promotionPageId(page)) throw new Error('--page requires one Guides page ID')
+    return { mode, ...requestPaths(), build, ...(page !== undefined ? { page } : {}), source }
   }
   if (values.has('--page')) throw new Error('--page requires --uat-build or --jenkins-build')
   const common = { record: path('--uat-record'), ...requestPaths() }
@@ -153,10 +153,17 @@ export async function runGuidesPromotion(
         : await previewUatEvidence({ ...options, master, requestDirectories, uatEvidenceEnvironment }, scratch)
       await writeFile(join(options.out, 'promotion-preview.json'), serialize(report), { flag: 'wx' })
       const reason = 'reason' in report.deployment ? report.deployment.reason
+        : 'pages' in report ? report.reason
         : report.comparison.status === 'blocked' ? report.comparison.reason : undefined
       const source = report.observation === 'jenkins-direct' ? 'Jenkins UAT' : 'UAT'
-      write(reason ? `Guides ${source} preview paused: ${reason}\n`
-        : `Guides ${source} evidence preview written. Image label verification and operator acceptance are pending. Open update PRs were not checked.\n`)
+      if (reason) {
+        write(`Guides ${source} preview paused: ${reason}\n`)
+      } else if ('pages' in report) {
+        const count = (status: string) => report.pages.filter(page => page.status === status).length
+        write(`Guides ${source} evidence preview written. ${count('eligible')} eligible, ${count('unnecessary')} unnecessary, ${count('blocked')} blocked. Image label verification and operator acceptance are pending. Open update PRs were not checked.\n`)
+      } else {
+        write(`Guides ${source} evidence preview written. Image label verification and operator acceptance are pending. Open update PRs were not checked.\n`)
+      }
       return report.status === 'paused' ? 1 : 0
     }
     if (options.mode === 'preview') {
