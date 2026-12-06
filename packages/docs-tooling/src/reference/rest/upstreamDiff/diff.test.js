@@ -955,3 +955,76 @@ test('a spec-file upstream with no validation marker keeps diff output byte-stab
     })
     for (const entry of result.entries) assert.equal('upstreamValidation' in entry, false)
 })
+
+test('a fresh response-scope spec-divergence fact annotates the drift and pins the status', () => {
+    const fragment = {openapi: '3.0.1', info: {title: 'REST', version: 'v2'}, paths: {
+        '/v2/jobs/{id}/cancel': {post: {summary: 'Cancel', responses: {
+            201: {description: 'created', content: {'application/json': {schema: {type: 'object', properties: {code: {type: 'integer'}}}}}},
+        }}},
+    }}
+    const upstream = downgradeDocument({openapi: '3.1.0', info: {title: 'upstream', version: 'v1'}, paths: {
+        '/v2/jobs/{id}/cancel': {post: {summary: 'Cancel', responses: {
+            200: {description: 'ok', content: {'application/json': {schema: {type: 'object', properties: {code: {type: 'integer'}}}}}},
+        }}},
+    }})
+    const fact = extra => ({schemaVersion: 1, adjudications: [{
+        source: SOURCE.id, opKey: 'post /v2/jobs/{id}/cancel', scope: 'response', responseStatus: '201', fieldPath: '201',
+        decision: 'spec-divergence', facts: ['HttpStatus.CREATED'],
+        evidence: {upstreamIssue: 'https://github.com/zilliztech/zilliz-cloud/issues/1'},
+        decidedAt: '2026-12-06', decidedBy: 'code-verification', ...extra,
+    }]})
+    const run = adjudications => diffSpecifications({source: SOURCE, upstreamPin: SHA, upstream,
+        fragments: new Map([['01-jobs-v2.json', fragment]]), ledger: EMPTY_LEDGER, ruleset: RULESET, adjudications})
+
+    const diff = run(fact())
+    const entry = diff.entries.find(candidate => candidate.change.kind === 'response-absent-upstream')
+    assert.ok(entry, 'the 201 status is local-only and must be reported')
+    assert.equal(entry.specDivergences.length, 1)
+    assert.equal(entry.specDivergences[0].upstreamIssue, 'https://github.com/zilliztech/zilliz-cloud/issues/1')
+    assert.equal(diff.specDivergences, 1)
+
+    // The same fact on 200 must not settle the 201 drift.
+    const wrong = run(fact({responseStatus: '200', fieldPath: '200'}))
+    assert.equal(wrong.entries.find(candidate => candidate.change.kind === 'response-absent-upstream').specDivergences, undefined)
+    assert.equal(wrong.specDivergences, undefined)
+})
+
+test('branch-level x-include-target keeps the other publication\'s branch fields out of this lane', () => {
+    const fragment = {openapi: '3.0.1', info: {title: 'REST', version: 'v2'}, paths: {
+        '/v2/things': {post: {summary: 'Create Thing', requestBody: {content: {'application/json': {schema: {oneOf: [
+            {'x-tab-label': 'Cloud', 'x-include-target': ['zilliz'], type: 'object', properties: {alpha: {type: 'string'}}},
+            {'x-tab-label': 'Milvus', 'x-include-target': ['milvus'], type: 'object', properties: {beta: {type: 'string'}}},
+        ]}}}}, responses: {200: {description: 'ok'}}}},
+    }}
+    const upstream = downgradeDocument({openapi: '3.1.0', info: {title: 'upstream', version: 'v1'}, paths: {
+        '/v2/things': {post: {summary: 'Create Thing', requestBody: {content: {'application/json': {schema: {
+            type: 'object', properties: {alpha: {type: 'string'}, gamma: {type: 'string'}},
+        }}}}, responses: {200: {description: 'ok'}}}},
+    }})
+    const diff = diffSpecifications({source: SOURCE, upstreamPin: SHA, upstream,
+        fragments: new Map([['01-things-v2.json', fragment]]), ledger: EMPTY_LEDGER, ruleset: RULESET})
+    const fields = diff.entries.map(entry => `${entry.category}:${entry.field}`)
+    assert.ok(!fields.includes('zdoc-only:beta'), 'the milvus-only branch must not surface as zdoc-only drift for zilliz')
+    assert.ok(fields.includes('unattributed:gamma'), 'an upstream-only field no published branch covers stays a placement/ledger decision')
+    assert.ok(!fields.includes('upstream-added-field:alpha'), 'the zilliz branch covers alpha')
+})
+
+test('a ledger-external operation tags its field-level drift for the reconciliation lane', () => {
+    const fragment = {openapi: '3.0.1', info: {title: 'REST', version: 'v2'}, paths: {
+        '/v2/groups': {get: {summary: 'List Groups', responses: {200: {description: 'ok', content: {'application/json': {schema: {oneOf: [
+            {'x-tab-label': 'success', type: 'object', required: ['count'], properties: {count: {type: 'integer'}, groups: {type: 'array', items: {type: 'object'}}}},
+            {'x-tab-label': 'failure', type: 'object', properties: {code: {type: 'integer'}, message: {type: 'string'}}},
+        ]}}}}}}},
+    }}
+    const upstream = downgradeDocument({openapi: '3.1.0', info: {title: 'upstream', version: 'v1'}, paths: {
+        '/v2/groups': {get: {summary: 'List SCIM Groups', responses: {200: {description: 'ok', content: {'application/json': {schema: {
+            type: 'object', properties: {code: {type: 'integer'}, data: {type: 'object', properties: {count: {type: 'integer'}, groups: {type: 'array'}}}},
+        }}}}}}},
+    }})
+    const ledger = {schemaVersion: '1.0', entries: [{source: SOURCE.id, opKey: 'get /v2/groups', classification: 'external', decidedAt: '2026-10-28'}]}
+    const diff = diffSpecifications({source: SOURCE, upstreamPin: SHA, upstream,
+        fragments: new Map([['01-acl-v2.json', fragment]]), ledger, ruleset: RULESET})
+    const fieldEntries = diff.entries.filter(entry => entry.scope !== 'operation')
+    assert.ok(fieldEntries.length > 0)
+    assert.ok(fieldEntries.every(entry => entry.ledgerClassification === 'external'))
+})

@@ -410,7 +410,7 @@ test('acceptDecisionLine enforces adjudication citations per line', () => {
         decision: 'upstream-truth', facts: ['name accepts only {gt, gte} keyed comparators — NameReq.toProto'],
         evidence: {pr: 1414}, decidedAt: '2026-11-23', decidedBy: 'human-review',
     }]}
-    const key = `${'zilliz-cloud-control-plane'}|post /v2/things|requestBody||name`
+    const key = `${'zilliz-cloud-control-plane'}|post /v2/things|requestBody|||name`
     const applicableById = new Map([[entry.id, {keys: new Set([key]), fresh: doc.adjudications, stale: []}]])
     assert.deepEqual(acceptDecisionLine({diffEntryId: entry.id, action: 'adopt', adjudication: key}, candidateIds, entryById, applicableById).decision.adjudication, key)
     assert.match(acceptDecisionLine({diffEntryId: entry.id, action: 'adopt'}, candidateIds, entryById, applicableById).rejected, /cite one via "adjudication"/)
@@ -442,7 +442,7 @@ test('decide-batches injects prior adjudications into the prompt and accepts cit
         // specLiterals omitted: the constraint payload '{"maxLength":50}'
         // contains neither default literal, so the fixture must stay fresh.
         const adjudicationsPath = writeAdjudications(dir, {specLiterals: undefined})
-        const key = 'zilliz-cloud-control-plane|post /v2/things|requestBody||name'
+        const key = 'zilliz-cloud-control-plane|post /v2/things|requestBody|||name'
         const responses = {
             '01-things-v2.json': JSON.stringify({decisions: [
                 {diffEntryId: 'upstream-modified|post /v2/things|01-things-v2.json|operation||||deprecated|', action: 'adopt'},
@@ -461,7 +461,7 @@ test('decide-batches injects prior adjudications into the prompt and accepts cit
         })
         const prompted = calls.find(call => call.fragment === '01-things-v2.json')
         assert.ok(prompted)
-        assert.match(prompted.prompt, /\|\| prior adjudication\(s\) zilliz-cloud-control-plane\|post \/v2\/things\|requestBody\|\|name/)
+        assert.match(prompted.prompt, /\|\| prior adjudication\(s\) zilliz-cloud-control-plane\|post \/v2\/things\|requestBody\|\|\|name/)
         assert.match(prompted.prompt, /facts: name accepts only \{gt, gte\}/)
         const decisions = fs.readFileSync(outPath, 'utf8').trim().split('\n').map(line => JSON.parse(line))
         assert.deepEqual(decisions.find(decision => decision.diffEntryId === NAME_CONSTRAINT_ID).adjudication, key)
@@ -486,7 +486,7 @@ test('a stale prior adjudication stops gating and is reported for re-adjudicatio
         // so the entry degrades to stale: an UNCITED adopt must now pass, and
         // the stale key must surface in the report.
         const adjudicationsPath = writeAdjudications(dir)
-        const key = 'zilliz-cloud-control-plane|post /v2/things|requestBody||name'
+        const key = 'zilliz-cloud-control-plane|post /v2/things|requestBody|||name'
         const responses = {
             '01-things-v2.json': JSON.stringify({decisions: [
                 {diffEntryId: 'upstream-modified|post /v2/things|01-things-v2.json|operation||||deprecated|', action: 'adopt'},
