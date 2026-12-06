@@ -49,8 +49,15 @@ export class GitLinkInputReader implements LinkInputReader {
   isOnBranch(commit: string, branch: string) { return this.reader.isOnBranch(commit, branch) }
   isAncestor(ancestor: string, descendant: string) { return this.reader.isAncestor(ancestor, descendant) }
   private async run(args: string[], input?: string): Promise<Buffer> {
-    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
-    Object.assign(env, { GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0' })
+    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
+      !key.startsWith('GIT_') && key !== 'VDC_JENKINS_PREVIEW_API_TOKEN'))
+    Object.assign(env, {
+      GIT_CONFIG_NOSYSTEM: '1',
+      GIT_CONFIG_GLOBAL: '/dev/null',
+      GIT_ALLOW_PROTOCOL: '',
+      GIT_NO_LAZY_FETCH: '1',
+      GIT_TERMINAL_PROMPT: '0',
+    })
     const timeout = this.historical?.remaining() ?? 30_000
     return new Promise((resolve, reject) => {
       const child = execFile('git', ['--no-replace-objects', '-C', this.repository, ...args],

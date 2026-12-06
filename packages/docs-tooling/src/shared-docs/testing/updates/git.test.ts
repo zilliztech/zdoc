@@ -7,6 +7,7 @@ import { git, write } from '../build/demo'
 import { exportTree, sourceEndpoints, requireOrdered, gitEnvironment, resetGitEnvironment } from '../../adapters/updates/git'
 it('reuses one filtered child environment and rebuilds it after a reset', () => {
   process.env.GIT_DIR = '/tmp/ambient-git-dir'
+  process.env.VDC_JENKINS_PREVIEW_API_TOKEN = 'secret-preview-token'
   try {
     resetGitEnvironment()
     const read = gitEnvironment('read'), blob = gitEnvironment('blob')
@@ -15,14 +16,21 @@ it('reuses one filtered child environment and rebuilds it after a reset', () => 
     expect(read).not.toBe(blob)
     for (const environment of [read, blob]) {
       expect(Object.keys(environment).filter(key => key.startsWith('GIT_')).sort()).toEqual(
-        environment === read ? ['GIT_NO_LAZY_FETCH', 'GIT_OPTIONAL_LOCKS', 'GIT_TERMINAL_PROMPT'] : ['GIT_NO_LAZY_FETCH', 'GIT_TERMINAL_PROMPT'])
+        environment === read
+          ? ['GIT_ALLOW_PROTOCOL', 'GIT_CONFIG_GLOBAL', 'GIT_CONFIG_NOSYSTEM', 'GIT_NO_LAZY_FETCH', 'GIT_OPTIONAL_LOCKS', 'GIT_TERMINAL_PROMPT']
+          : ['GIT_ALLOW_PROTOCOL', 'GIT_CONFIG_GLOBAL', 'GIT_CONFIG_NOSYSTEM', 'GIT_NO_LAZY_FETCH', 'GIT_TERMINAL_PROMPT'])
+      expect(environment.GIT_CONFIG_NOSYSTEM).toBe('1')
+      expect(environment.GIT_CONFIG_GLOBAL).toBe('/dev/null')
+      expect(environment.GIT_ALLOW_PROTOCOL).toBe('')
       expect(environment.GIT_NO_LAZY_FETCH).toBe('1')
       expect(environment.GIT_TERMINAL_PROMPT).toBe('0')
+      expect(environment.VDC_JENKINS_PREVIEW_API_TOKEN).toBeUndefined()
     }
     resetGitEnvironment()
     expect(gitEnvironment('read')).not.toBe(read)
   } finally {
     delete process.env.GIT_DIR
+    delete process.env.VDC_JENKINS_PREVIEW_API_TOKEN
     resetGitEnvironment()
   }
 })

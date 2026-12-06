@@ -259,6 +259,51 @@ test('selector maps the MDX adapter surface to its export-contract test', () => 
   assert.equal(selected.commands.includes('pnpm test:replay:all'), false)
 })
 
+test('selector maps the shared upstream GitHub reader to its unit tests and every consuming lane suite', () => {
+  // The reader sits under common/, next to the agent sandbox: before its own
+  // entry, a change here selected the sandbox suite and none of the lanes
+  // that read GitHub through it.
+  const selected = selectTests(['packages/docs-tooling/src/reference/common/upstream/github.js'])
+  assert.deepEqual(selected.areas.map(area => area.id), ['common-upstream-reader'])
+  for (const command of [
+    'node --test packages/docs-tooling/src/reference/common/upstream/github.test.js',
+    'node --test packages/docs-tooling/src/reference/common/upstream/semver.test.js',
+    'node --test packages/docs-tooling/src/reference/common/upstream/testing.test.js',
+    'node --test scripts/rest-upstream/drift-watchdog.test.js',
+    'node --test scripts/rest-upstream/dispatch-refresh.test.js',
+    'node --test scripts/docs-workflow/dispatch-pr-validation.test.js',
+    'node --test scripts/cli-upstream/drift-watchdog.test.js',
+    'node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh.test.js',
+    'pnpm test:cli-upstream',
+    'pnpm test:workflow-policy',
+    'pnpm test:workflow-matrix',
+    'git diff --check',
+  ]) {
+    assert.equal(selected.commands.includes(command), true, command)
+  }
+  assert.equal(selected.commands.includes('pnpm test:agent-sandbox'), false)
+  assert.equal(branchPolicy('packages/docs-tooling/src/reference/common/upstream/github.js').targetBranch, 'master')
+})
+
+test('selector keeps the agent sandbox on its own subtree and maps the common/ CommonJS marker to both subtrees', () => {
+  // cliProsePatch.js also lies under the cli/ fragments root, so that input
+  // legitimately selects a second area; neither sandbox input may reach the
+  // reader's entry.
+  for (const input of ['packages/docs-tooling/src/reference/common/agentSandbox/manifest.js', 'packages/docs-tooling/src/reference/cli/agent/cliProsePatch.js']) {
+    const selected = selectTests([input])
+    assert.equal(selected.areas.some(area => area.id === 'agent-sandbox'), true, input)
+    assert.equal(selected.areas.some(area => area.id === 'common-upstream-reader'), false, input)
+    assert.equal(selected.commands.includes('pnpm test:agent-sandbox'), true, input)
+    assert.equal(selected.commands.includes('pnpm test:cli-upstream'), false, input)
+  }
+  // Both subtrees are required from ESM parents, so the marker that keeps them
+  // CommonJS belongs to both suites.
+  const marker = selectTests(['packages/docs-tooling/src/reference/common/package.json'])
+  assert.deepEqual(marker.areas.map(area => area.id), ['agent-sandbox', 'common-upstream-reader'])
+  assert.equal(marker.commands.includes('pnpm test:agent-sandbox'), true)
+  assert.equal(marker.commands.includes('pnpm test:cli-upstream'), true)
+})
+
 test('selector maps staged REST sidebar derivation to its inventory test', () => {
   const selected = selectTests(['packages/docs-tooling/src/reference/restSidebarDerivation.ts'])
   assert.deepEqual(selected.areas.map(area => area.id), ['rest-sidebar-language-inventory'])

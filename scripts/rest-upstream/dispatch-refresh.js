@@ -41,6 +41,7 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const {spawnSync} = require('node:child_process')
+const {githubJson: sharedGithubJson, githubPages} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'github'))
 
 const REPORT_SCHEMA_VERSION = '1.0'
 const PLAN_SCHEMA_VERSION = 1
@@ -51,6 +52,12 @@ const RUNS_LIST_SIZE = 50
 const DEFAULT_API_BASE = 'https://api.github.com'
 const DEFAULT_LOCK_API_PATH = 'packages/docs-tooling/src/reference/rest/meta/upstream/rest-upstream-lock.json'
 const REFRESH_WORKFLOW = 'rest-upstream-refresh.yml'
+
+// GitHub REST access for this helper. Unlike the watchdog it pins
+// X-GitHub-Api-Version, which the shared reader carries as an option; its
+// default error code is already this lane's GITHUB_API_FAILED.
+const GITHUB = Object.freeze({apiVersionHeader: true})
+const githubJson = (fetchImpl, url, token) => sharedGithubJson(fetchImpl, url, token, GITHUB)
 
 const USAGE = [
   'Usage: dispatch-refresh.js --report FILE --lock FILE --out FILE [--repo OWNER/NAME]',
@@ -90,14 +97,6 @@ function refreshBranchRegex(slug) {
   return new RegExp(`^rest-upstream-refresh/${escaped}-[0-9a-f]{7,40}$`)
 }
 
-async function githubJson(fetchImpl, url, token) {
-  const headers = {Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
-  if (token) headers.Authorization = `Bearer ${token}`
-  const response = await fetchImpl(url, {headers})
-  if (!response.ok) fail(`GITHUB_API_FAILED: ${url} -> ${response.status}`)
-  return response.json()
-}
-
 // REST /pulls ignores `label` (verified against the live API): list open
 // pulls with pagination and let the caller filter by branch shape. The REST
 // shape nests the branch under head.ref (`headRefName` is the gh/GraphQL
@@ -105,17 +104,19 @@ async function githubJson(fetchImpl, url, token) {
 // reading as "no open pulls".
 async function listOpenPullHeadRefs(fetchImpl, {apiBase, repository, token}) {
   const headRefs = []
-  for (let page = 1; page <= PULLS_MAX_PAGES; page += 1) {
-    const url = `${apiBase}/repos/${repository}/pulls?state=open&per_page=${PULLS_PAGE_SIZE}&page=${page}`
-    const listing = await githubJson(fetchImpl, url, token)
-    if (!Array.isArray(listing)) fail(`GITHUB_API_UNEXPECTED: open pulls listing for ${repository} is not a list`)
-    for (const pull of listing) {
+  const listing = `${apiBase}/repos/${repository}/pulls?state=open&per_page=${PULLS_PAGE_SIZE}`
+  // Page-number pagination: a short page is the last one. Ten full pages
+  // means the listing is too long to judge single flight on, so that refuses
+  // here instead of ending the walk silently.
+  for await (const pulls of githubPages(fetchImpl, listing, token, {...GITHUB, pagination: 'page', maxPages: PULLS_MAX_PAGES})) {
+    if (!Array.isArray(pulls)) fail(`GITHUB_API_UNEXPECTED: open pulls listing for ${repository} is not a list`)
+    for (const pull of pulls) {
       if (!pull || typeof pull.head?.ref !== 'string') {
         fail(`GITHUB_API_UNEXPECTED: open pulls listing for ${repository} carries an entry without head.ref`)
       }
       headRefs.push(pull.head.ref)
     }
-    if (listing.length < PULLS_PAGE_SIZE) return headRefs
+    if (pulls.length < PULLS_PAGE_SIZE) return headRefs
   }
   fail(`GITHUB_API_UNEXPECTED: ${repository} has more than ${PULLS_MAX_PAGES * PULLS_PAGE_SIZE} open pulls; refusing to evaluate single-flight on a partial listing`)
 }

@@ -4,6 +4,7 @@ const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 const {run, refreshBranchRegex, FAILURE_BACKOFF_MS} = require('./dispatch-refresh')
+const {fetchStub, jsonResponse, recordingFetch} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'testing'))
 
 const NOW_MS = Date.parse('2026-11-09T04:20:00.000Z')
 
@@ -33,19 +34,6 @@ function reportSource(id, overrides = {}) {
     diffDigest: 'sha256:' + 'c'.repeat(16),
     ...overrides,
   }
-}
-
-function fetchStub(routes) {
-  return async url => {
-    const route = routes.find(([pattern]) => url.includes(pattern))
-    if (!route) throw new Error(`unexpected fetch: ${url}`)
-    const [, response] = route
-    return typeof response === 'function' ? response(url) : response
-  }
-}
-
-function jsonResponse(body) {
-  return {ok: true, status: 200, json: async () => body}
 }
 
 function routesFor({headRefs = [], failedRunUpdated_at = null, masterLock = null} = {}) {
@@ -353,6 +341,86 @@ test('malformed reports fail closed before any GitHub call', async () => {
         argv: ['--report', reportPath, '--lock', lockPath, '--out', path.join(dir, `plan-${index}.json`), '--repo', 'o/r'],
       }), /schemaVersion|no sources|absent from the lock|unknown status|no substantiveCount/)
     }
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true})
+  }
+})
+
+// Characterisation of the GitHub access itself (2026-12-06), ahead of sharing
+// the plumbing with the CLI lane: this helper pins X-GitHub-Api-Version (the
+// REST watchdog and the CLI lane do not) and walks the open-pull listing by
+// page number until a short page, refusing to judge single flight on a
+// partial listing.
+const TOKEN = 't'.repeat(20)
+const PINNED_HEADERS = {Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', Authorization: `Bearer ${TOKEN}`}
+const PULLS = 'https://api.github.com/repos/o/r/pulls?state=open&per_page=100'
+
+function planArgv(dir, name) {
+  return [
+    '--report', writeJson(dir, `report-${name}.json`, watchdogReport([reportSource('zilliz-cloud-control-plane')])),
+    '--lock', writeJson(dir, `lock-${name}.json`, {schemaVersion: '1.0', sources: [lockSource('zilliz-cloud-control-plane', 'a'.repeat(40))]}),
+    '--out', path.join(dir, `plan-${name}.json`),
+    '--repo', 'o/r',
+  ]
+}
+
+test('the single-flight listing pins the api-version header and walks page numbers until a short page', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dispatch-refresh-'))
+  try {
+    const requests = []
+    const pullPage = page => Array.from({length: page === 1 ? 100 : 1}, (_, index) => ({head: {ref: `branch-${page}-${index}`}}))
+    const pageOf = url => Number(/[?&]page=(\d+)$/.exec(url)[1])
+    const {plan} = await run({
+      argv: planArgv(dir, 'paged'),
+      env: {GITHUB_REPOSITORY: 'o/r', GH_TOKEN: TOKEN},
+      fetchImpl: recordingFetch(fetchStub([
+        ['/repos/o/r/pulls?', url => jsonResponse(pullPage(pageOf(url)))],
+        ['/repos/o/r/actions/workflows/', jsonResponse({workflow_runs: []})],
+      ]), requests),
+      nowMs: NOW_MS,
+      dispatchFn: () => {},
+    })
+    assert.equal(plan.sources[0].dispatchable, true)
+    // Page one is full, so page two is read; page two is short, so the walk ends there.
+    assert.deepEqual(requests, [
+      {url: `${PULLS}&page=1`, headers: PINNED_HEADERS},
+      {url: `${PULLS}&page=2`, headers: PINNED_HEADERS},
+      {url: 'https://api.github.com/repos/o/r/actions/workflows/rest-upstream-refresh.yml/runs?per_page=50', headers: PINNED_HEADERS},
+    ])
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true})
+  }
+})
+
+test('ten full pages of open pulls fail closed instead of judging single flight on a partial listing', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dispatch-refresh-'))
+  try {
+    const requests = []
+    await assert.rejects(() => run({
+      argv: planArgv(dir, 'full'),
+      env: {GITHUB_REPOSITORY: 'o/r', GH_TOKEN: TOKEN},
+      fetchImpl: recordingFetch(fetchStub([
+        ['/repos/o/r/pulls?', () => jsonResponse(Array.from({length: 100}, () => ({head: {ref: 'feature/x'}})))],
+      ]), requests),
+      nowMs: NOW_MS,
+      dispatchFn: () => {},
+    }), {message: 'GITHUB_API_UNEXPECTED: o/r has more than 1000 open pulls; refusing to evaluate single-flight on a partial listing'})
+    assert.deepEqual(requests.map(request => request.url), Array.from({length: 10}, (_, index) => `${PULLS}&page=${index + 1}`))
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true})
+  }
+})
+
+test('a failed GitHub request names the URL and status under GITHUB_API_FAILED', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dispatch-refresh-'))
+  try {
+    await assert.rejects(() => run({
+      argv: planArgv(dir, 'failed'),
+      env: {GITHUB_REPOSITORY: 'o/r', GH_TOKEN: TOKEN},
+      fetchImpl: async () => ({ok: false, status: 403}),
+      nowMs: NOW_MS,
+      dispatchFn: () => {},
+    }), {message: `GITHUB_API_FAILED: ${PULLS}&page=1 -> 403`})
   } finally {
     fs.rmSync(dir, {recursive: true, force: true})
   }
