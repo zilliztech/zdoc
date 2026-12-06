@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "multi-tenancy",
+  "page_url": "tutorials/product-architecture/best-practices/multi-tenancy",
+  "inputs": {
+    "master_commit": "acb2837a5ba12061b9b6adfcb6055dbfa7612474",
+    "dev_commit": "7109b44aeddfa3b6df7a67e1bca2c0f04324fc9b",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/multi-tenancy/.baseline.json",
+        "sha256": "5add819fcb01f8582ea301e7cac5c61089b39a09b3665b4073ff467eab1cf05d"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/multi-tenancy/page.yaml",
+        "sha256": "44dd3a1fad53d1c382dbc72eee0d649eb9249b12ba05e7e1c2e17b398f2179f2"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/multi-tenancy/source.md",
+        "sha256": "8645921d287ce522a02522417a94a348ef5bb982d3665f0bfad7a3922b57e69c"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "9971956735247ff7ce7efd2a7fc100f1365dde4791d2059717e3768efd58cb0d",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-tenancy.md",
+    "sha256": "28dca02592f66b88b7a4e109f8b49c7ce29389c8c521a050e19fe339fe661883"
+  },
+  "channel": null,
+  "fetch_run_id": "47616757941",
+  "reference_record_id": "recvtoe7yEFaTf"
+}

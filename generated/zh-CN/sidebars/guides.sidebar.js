@@ -1575,6 +1575,15 @@ module.exports = [
                 "id": "tutorials/development/index/scalar-index/slt-sort-index-type",
                 "label": "STL_SORT",
                 "key": "doc:tutorials/development/index/scalar-index/slt-sort-index-type"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/index/scalar-index/scalar-index-overview",
+                "label": "概述",
+                "key": "doc:tutorials/development/index/scalar-index/scalar-index-overview",
+                "customProps": {
+                  "channel": "next"
+                }
               }
             ]
           },

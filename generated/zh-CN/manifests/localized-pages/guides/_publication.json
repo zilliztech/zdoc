@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "cache_eligible": true,
+  "effective_sha256": "777e80d036a41dc2954aac5db0a011d5eb7a9ad2f82eb08e0057f9fec640f940",
+  "pages": [
+    {
+      "page": "delete-entities",
+      "page_url": "tutorials/development/insert-and-delete/delete-entities",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/delete-entities.json",
+      "output_sha256": "f4c3c337f304329f255729200d9cd7d4a4b1d430bf191b2f02964ffc83835ff4"
+    },
+    {
+      "page": "multi-tenancy",
+      "page_url": "tutorials/product-architecture/best-practices/multi-tenancy",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/multi-tenancy.json",
+      "output_sha256": "28dca02592f66b88b7a4e109f8b49c7ce29389c8c521a050e19fe339fe661883"
+    },
+    {
+      "page": "scalar-index-overview",
+      "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json",
+      "output_sha256": "aadafa6902fb3a2150b78821abf929a7cebf325b8f4005521dbf5d029097ced9"
+    },
+    {
+      "page": "slt-sort-index-type",
+      "page_url": "tutorials/development/index/scalar-index/slt-sort-index-type",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/slt-sort-index-type.json",
+      "output_sha256": "597b9c2699f68b05a52cf5b97ab7673506c7e19a02e5a2104760453702caea0b"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "slt-sort-index-type",
+  "page_url": "tutorials/development/index/scalar-index/slt-sort-index-type",
+  "inputs": {
+    "master_commit": "acb2837a5ba12061b9b6adfcb6055dbfa7612474",
+    "dev_commit": "7109b44aeddfa3b6df7a67e1bca2c0f04324fc9b",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/slt-sort-index-type/.baseline.json",
+        "sha256": "6e3318650dee1586a62dc70a5808c7293b750a10064f24f452d8e736098cba1c"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/slt-sort-index-type/page.yaml",
+        "sha256": "b6ffd7efa6a998a93a0c5f370f0d1a64c2d50b76e7a866c863e4acc9bac62bac"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/slt-sort-index-type/source.md",
+        "sha256": "c35a841cededf506b36fba8d1416946060ea4c558029ed9cb01323908cfb6780"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "c6fa7882952f720567d0f949928a00f1a640bbbdc7fa7dd5764e24279e7eb194",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md",
+    "sha256": "597b9c2699f68b05a52cf5b97ab7673506c7e19a02e5a2104760453702caea0b"
+  },
+  "channel": null,
+  "fetch_run_id": "47616757941",
+  "reference_record_id": "recvmzKOO8v7iL"
+}

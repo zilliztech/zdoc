@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "pages": [
+    {
+      "page": "delete-entities",
+      "page_url": "tutorials/development/insert-and-delete/delete-entities",
+      "feishu_token": "J7kywlJIki4aG3kUSj8cErcynnf",
+      "feishu_aliases": [
+        "J7kywlJIki4aG3kUSj8cErcynnf",
+        "Yr66dUOMyoSC9jxEHyWcayQWnwg"
+      ],
+      "anchors": {},
+      "activated_in": "47616757941",
+      "last_seen_record_id": "recvmzKFz1VQMl"
+    },
+    {
+      "page": "multi-tenancy",
+      "page_url": "tutorials/product-architecture/best-practices/multi-tenancy",
+      "feishu_token": "H996wdrf3iU9vjkAARzcnA5enId",
+      "feishu_aliases": [
+        "H996wdrf3iU9vjkAARzcnA5enId",
+        "LSGad0r8wow5RGxwQqpcfCPtn5g"
+      ],
+      "anchors": {},
+      "activated_in": "47616757941",
+      "last_seen_record_id": "recvtoe7yEFaTf"
+    },
+    {
+      "page": "scalar-index-overview",
+      "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "47616757941",
+      "last_seen_record_id": "reczz28i70ruLHKb"
+    },
+    {
+      "page": "slt-sort-index-type",
+      "page_url": "tutorials/development/index/scalar-index/slt-sort-index-type",
+      "feishu_token": "EfjMwCJrAiY2M4kyo8vcPhOhn1c",
+      "feishu_aliases": [
+        "EfjMwCJrAiY2M4kyo8vcPhOhn1c",
+        "O2qmdBb2mooEngxfRYnc24Q6nJf"
+      ],
+      "anchors": {},
+      "activated_in": "47616757941",
+      "last_seen_record_id": "recvmzKOO8v7iL"
+    }
+  ]
+}

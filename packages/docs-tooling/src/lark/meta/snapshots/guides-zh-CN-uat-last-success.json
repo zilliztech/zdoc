@@ -7,9 +7,9 @@
   ],
   "build_env": "uat",
   "source_branch": "dev",
-  "publish_url": "https://docs.cloud-uat3.zilliz.com",
-  "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-05T02:27:53.117Z",
+  "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
+  "link_check_remote": "https://docs.zilliz.com.cn",
+  "generated_at": "2026-12-06T06:28:31.817Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
@@ -6036,7 +6036,7 @@
       "doc_token": "E722wYOs1i8YbVkrFrcci3Rynfb",
       "doc_link": "https://zilliverse.feishu.cn/wiki/E722wYOs1i8YbVkrFrcci3Rynfb",
       "source_file": "E722wYOs1i8YbVkrFrcci3Rynfb.json",
-      "source_hash": "6c130ee8c74c1271fb582b89e3b5ec8d40c4da50ba9e93f5130c4d4b287e308c",
+      "source_hash": "64f99e9d6249956a3716cd09b860f466b9c5e8b570647c5fb96ae3de77f14bf1",
       "node_metadata": {
         "requested_token": "E722wYOs1i8YbVkrFrcci3Rynfb",
         "requested_node_token": "E722wYOs1i8YbVkrFrcci3Rynfb",
@@ -6596,43 +6596,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "删除 Entity",
+      "labels": "删除 Entity",
       "slug": "delete-entities",
-      "doc_token": "J7kywlJIki4aG3kUSj8cErcynnf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/J7kywlJIki4aG3kUSj8cErcynnf",
-      "source_file": "J7kywlJIki4aG3kUSj8cErcynnf.json",
-      "source_hash": "af69cc5998f81e3a9308444acb7d0db39f14061f75e7fd681b655bd60bc12d6e",
-      "node_metadata": {
-        "requested_token": "J7kywlJIki4aG3kUSj8cErcynnf",
-        "requested_node_token": "J7kywlJIki4aG3kUSj8cErcynnf",
-        "node_token": "J7kywlJIki4aG3kUSj8cErcynnf",
-        "origin_node_token": "J7kywlJIki4aG3kUSj8cErcynnf",
-        "obj_token": "Yr66dUOMyoSC9jxEHyWcayQWnwg",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "删除 Entity",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Z2ZzwXgyWitEBFkP4E5cN6r4nAh",
-        "node_create_time": "1725950839",
-        "obj_create_time": "1725950839",
-        "obj_edit_time": "1786506184",
-        "revision_id": "565"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/delete-entities",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "delete-entities",
+        "page_url": "tutorials/development/insert-and-delete/delete-entities",
+        "inputs_sha256": "23560b95e8fc072a09d6347b4c99ba1a39f74c215bd6ef3f4f57252234ed7f4b",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/delete-entities.json"
       },
-      "node_token": "J7kywlJIki4aG3kUSj8cErcynnf",
-      "origin_node_token": "J7kywlJIki4aG3kUSj8cErcynnf",
-      "obj_token": "Yr66dUOMyoSC9jxEHyWcayQWnwg",
-      "obj_type": "docx",
-      "obj_edit_time": "1786506184",
-      "revision_id": "565",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/insert-and-delete/delete-entities",
+      "parent_record_ids": [
+        "recvmzyDv7fLml"
+      ],
+      "order": 107,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "XIhbwrNsoiBfJvkENlFc3H8Xnjb"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/insert-and-delete/delete-entities.md"
+      ]
     },
     {
       "record_id": "recvmzI1qxrE0u",
@@ -9831,45 +9825,75 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "STL_SORT",
+      "labels": "STL_SORT",
       "slug": "slt-sort-index-type",
-      "doc_token": "EfjMwCJrAiY2M4kyo8vcPhOhn1c",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/EfjMwCJrAiY2M4kyo8vcPhOhn1c",
-      "source_file": "EfjMwCJrAiY2M4kyo8vcPhOhn1c.json",
-      "source_hash": "27e042fd1db8a99b3a48233fd87f0adca737370a3b50de728a935ab42a874d33",
-      "node_metadata": {
-        "requested_token": "EfjMwCJrAiY2M4kyo8vcPhOhn1c",
-        "requested_node_token": "EfjMwCJrAiY2M4kyo8vcPhOhn1c",
-        "node_token": "EfjMwCJrAiY2M4kyo8vcPhOhn1c",
-        "origin_node_token": "EfjMwCJrAiY2M4kyo8vcPhOhn1c",
-        "obj_token": "O2qmdBb2mooEngxfRYnc24Q6nJf",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "STL_SORT",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "RR9wwEL7Milox4kHlKlck87fnce",
-        "node_create_time": "1773816361",
-        "obj_create_time": "1773816361",
-        "obj_edit_time": "1773819477",
-        "revision_id": "881"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/slt-sort-index-type",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "slt-sort-index-type",
+        "page_url": "tutorials/development/index/scalar-index/slt-sort-index-type",
+        "inputs_sha256": "b261bb430537f734c97b1f6f692219cdcb0e507fbb47f37ec7a03ddbf6079739",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/slt-sort-index-type.json"
       },
-      "node_token": "EfjMwCJrAiY2M4kyo8vcPhOhn1c",
-      "origin_node_token": "EfjMwCJrAiY2M4kyo8vcPhOhn1c",
-      "obj_token": "O2qmdBb2mooEngxfRYnc24Q6nJf",
-      "obj_type": "docx",
-      "obj_edit_time": "1773819477",
-      "revision_id": "881",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/index/scalar-index/slt-sort-index-type",
+      "parent_record_ids": [
+        "recvmzyCwTP6No"
+      ],
+      "order": 195,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "Axmuw0uKmiIwdhk3pH9cGKThn5d",
-        "E722wYOs1i8YbVkrFrcci3Rynfb",
-        "Z1kKwms8miXdCnkQEzWc9hNyn9f"
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md"
+      ]
+    },
+    {
+      "record_id": "reczz28i70ruLHKb",
+      "table_id": "tblYpqCgevikMomb",
+      "table_name": "开发指南",
+      "placement_type": "canonical",
+      "title": "标量索引",
+      "labels": "概述",
+      "slug": "scalar-index-overview",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/scalar-index-overview",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "scalar-index-overview",
+        "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
+        "inputs_sha256": "0f1d2fcf7bc46206767f87b148ed10d47271328b981aceeeab831db3f287a051",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json"
+      },
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
+      "parent_record_ids": [
+        "recvmzyCwTP6No"
       ],
-      "output_paths": []
+      "order": 196,
+      "publish_targets": [
+        "Zilliz.PaaS",
+        "Zilliz.SaaS"
+      ],
+      "publish_status": "Draft",
+      "release_channel": "next",
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/index/scalar-index/scalar-index-overview.md"
+      ]
     },
     {
       "record_id": "recvmzKXUfEXso",
@@ -9881,7 +9905,7 @@
       "doc_token": "YUETwzDssiTUs9kCSn4cgUYLnrd",
       "doc_link": "https://zilliverse.feishu.cn/wiki/YUETwzDssiTUs9kCSn4cgUYLnrd",
       "source_file": "YUETwzDssiTUs9kCSn4cgUYLnrd.json",
-      "source_hash": "f112171b49aa840ea82509985594e86917e31d9c693de068a8861e01988c3f9d",
+      "source_hash": "0c686b35f97e66ff752903f92a90ae70f26de3b08c986681229f8b3c47da014c",
       "node_metadata": {
         "requested_token": "YUETwzDssiTUs9kCSn4cgUYLnrd",
         "requested_node_token": "YUETwzDssiTUs9kCSn4cgUYLnrd",
@@ -15932,47 +15956,37 @@
       "table_name": "产品架构",
       "placement_type": "canonical",
       "title": "多租户策略",
+      "labels": "",
       "slug": "multi-tenancy",
-      "doc_token": "H996wdrf3iU9vjkAARzcnA5enId",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/H996wdrf3iU9vjkAARzcnA5enId",
-      "source_file": "H996wdrf3iU9vjkAARzcnA5enId.json",
-      "source_hash": "7cb61022ed6c3ac2deca58aaecfa9e776227f1962fbfcb967bcba867a6a9b904",
-      "node_metadata": {
-        "requested_token": "H996wdrf3iU9vjkAARzcnA5enId",
-        "requested_node_token": "H996wdrf3iU9vjkAARzcnA5enId",
-        "node_token": "H996wdrf3iU9vjkAARzcnA5enId",
-        "origin_node_token": "H996wdrf3iU9vjkAARzcnA5enId",
-        "obj_token": "LSGad0r8wow5RGxwQqpcfCPtn5g",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "多租户策略",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Q08CwxBoMiLJLnkbMWUcFMdsnvb",
-        "node_create_time": "1745200204",
-        "obj_create_time": "1745200204",
-        "obj_edit_time": "1788310366",
-        "revision_id": "451"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/multi-tenancy",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "multi-tenancy",
+        "page_url": "tutorials/product-architecture/best-practices/multi-tenancy",
+        "inputs_sha256": "2de004b750912f214ce29529e969dbb72c6677cfe2cd221f84036e6e4abf02d9",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/multi-tenancy.json"
       },
-      "node_token": "H996wdrf3iU9vjkAARzcnA5enId",
-      "origin_node_token": "H996wdrf3iU9vjkAARzcnA5enId",
-      "obj_token": "LSGad0r8wow5RGxwQqpcfCPtn5g",
-      "obj_type": "docx",
-      "obj_edit_time": "1788310366",
-      "revision_id": "451",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/product-architecture/best-practices/multi-tenancy",
+      "parent_record_ids": [
+        "recvtoe4HGenob"
+      ],
+      "order": 3,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "A8UFwSbMniMl6IkpJkNc4HsHnLc",
-        "FhDxwrdHUi6Ienk34rqcDAyHnm7",
-        "QT2Vw3FvJiuwzBkeZvicRBlsnae",
-        "T944whOEaiDKWbkhJVUcLxmNnRg",
-        "VhSHwx56YiKY8VkRCHZcXspznbh"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-tenancy.md"
+      ]
     },
     {
       "record_id": "recvtoefEnXk85",
@@ -23578,11 +23592,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "J7kywlJIki4aG3kUSj8cErcynnf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/J7kywlJIki4aG3kUSj8cErcynnf",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/delete-entities",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "delete-entities",
+        "page_url": "tutorials/development/insert-and-delete/delete-entities",
+        "inputs_sha256": "23560b95e8fc072a09d6347b4c99ba1a39f74c215bd6ef3f4f57252234ed7f4b",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/delete-entities.json"
+      }
     },
     {
       "record_id": "recvmzyMcWZNRd",
@@ -25531,11 +25554,52 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "EfjMwCJrAiY2M4kyo8vcPhOhn1c",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/EfjMwCJrAiY2M4kyo8vcPhOhn1c",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/slt-sort-index-type",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "slt-sort-index-type",
+        "page_url": "tutorials/development/index/scalar-index/slt-sort-index-type",
+        "inputs_sha256": "b261bb430537f734c97b1f6f692219cdcb0e507fbb47f37ec7a03ddbf6079739",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/slt-sort-index-type.json"
+      }
+    },
+    {
+      "record_id": "reczz28i70ruLHKb",
+      "table_id": "tblYpqCgevikMomb",
+      "table_name": "开发指南",
+      "placement_type": "canonical",
+      "parent_record_ids": [
+        "recvmzyCwTP6No"
+      ],
+      "order": 196,
+      "title": "标量索引",
+      "labels": "概述",
+      "slug": "scalar-index-overview",
+      "targets": [
+        "zilliz.paas",
+        "zilliz.saas"
+      ],
+      "progress": "Draft",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/scalar-index-overview",
+      "ref_target": null,
+      "ref_target_token": null,
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "scalar-index-overview",
+        "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
+        "inputs_sha256": "0f1d2fcf7bc46206767f87b148ed10d47271328b981aceeeab831db3f287a051",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json"
+      }
     },
     {
       "record_id": "recvmzKXUfEXso",
@@ -25545,7 +25609,7 @@
       "parent_record_ids": [
         "reczz28fgvEfEOAn"
       ],
-      "order": 196,
+      "order": 197,
       "title": "AUTOINDEX",
       "labels": "AUTOINDEX",
       "slug": "autoindex-explained",
@@ -25637,11 +25701,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "H996wdrf3iU9vjkAARzcnA5enId",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/H996wdrf3iU9vjkAARzcnA5enId",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/multi-tenancy",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "multi-tenancy",
+        "page_url": "tutorials/product-architecture/best-practices/multi-tenancy",
+        "inputs_sha256": "2de004b750912f214ce29529e969dbb72c6677cfe2cd221f84036e6e4abf02d9",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/multi-tenancy.json"
+      }
     },
     {
       "record_id": "recvtoefEnXk85",
@@ -25697,7 +25770,7 @@
     "tblr7Zec2ReTfRmw": "12f28bf5a8d3d26dfa5c696b65e1dd8ddac6747a321225cf3ed13464122f1939",
     "tblRaa3JnIhllHb9": "39e4ff2388f265b0445a2dc41871b7ffb386e86013148e447dc0adecfe1b80c7",
     "tblsw6S3J0ekcgNB": "a115c76bac63febdd493711fbf28260fc5dd823e70341e8e33e327886a5512ba",
-    "tblYpqCgevikMomb": "9619b537993eb53948d855a30f4ccf5b500ffd30cd9e773fc20ecc142a2f9803",
-    "tblzcM4ERJ00Wjjx": "30108a608ef31893e2fb70dc9f0be1f2df244d272029235cec4e209f7ec11911"
+    "tblYpqCgevikMomb": "b896b15872e31afdb13afff437d116de5a3bfe3fa4184472c510a14e7a2dc9bd",
+    "tblzcM4ERJ00Wjjx": "692f29609282559b842f26f76ecc85b99d95231614d56b5b8dbaf49b89f20b96"
   }
 }

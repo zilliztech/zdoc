@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "delete-entities",
+  "page_url": "tutorials/development/insert-and-delete/delete-entities",
+  "inputs": {
+    "master_commit": "acb2837a5ba12061b9b6adfcb6055dbfa7612474",
+    "dev_commit": "7109b44aeddfa3b6df7a67e1bca2c0f04324fc9b",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/delete-entities/.baseline.json",
+        "sha256": "345cab8752b06fd9ddc97ce18c4e11fa6c637940b40c71b955781ed86b750170"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/delete-entities/page.yaml",
+        "sha256": "deb3a3f98fab0d371eb6612291c62258d6b3020760ff3bee182400b5205a6916"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/delete-entities/source.md",
+        "sha256": "c45fd75a2a3247419671ac0d5f35419c6ea2dba67ba0cdb44a751d926c26e589"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "8e345505d8985af8176dddd61e78adbef205d684cafadcd59a81b02514f85fca",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/insert-and-delete/delete-entities.md",
+    "sha256": "f4c3c337f304329f255729200d9cd7d4a4b1d430bf191b2f02964ffc83835ff4"
+  },
+  "channel": null,
+  "fetch_run_id": "47616757941",
+  "reference_record_id": "recvmzKFz1VQMl"
+}

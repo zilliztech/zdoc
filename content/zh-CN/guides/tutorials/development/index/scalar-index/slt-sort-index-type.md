@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 中使用 `STLSORT` 索引，可以将如 `INT8` 与 `INT16` 这一类数值类字段，`VARCHAR` 字段或 `TIMESTAMPTZ` 字段的中的值按照既定的方式排列，进而强化在上述字段中进行查询时的性能。 | Cloud"
 type: origin
-token: EfjMwCJrAiY2M4kyo8vcPhOhn1c
-sidebar_position: 5
+token: zh-slt-sort-index-type
+sidebar_position: 195
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/slt-sort-index-type/source.md"
 displayed_sidebar: default
 
 ---

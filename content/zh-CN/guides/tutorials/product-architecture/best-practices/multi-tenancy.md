@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 中，多租户（multi-tenancy）指多个客户或团队（即租户）共享同一个集群，同时保持各自数据环境的隔离。 | Cloud"
 type: origin
-token: H996wdrf3iU9vjkAARzcnA5enId
-sidebar_position: 1
+token: zh-multi-tenancy
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/multi-tenancy/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 多租户策略
 
