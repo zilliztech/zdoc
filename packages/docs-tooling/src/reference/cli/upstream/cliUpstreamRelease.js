@@ -2,10 +2,13 @@
 
 // Release-side GitHub helpers shared by the CLI upstream lane (design/13 §3.1,
 // §6 P3): the watchdog and the refresh lane must agree on what the newest
-// published release is, so tag pagination and semantic comparison live here
-// once instead of drifting between two callers.
+// published release is, so the release lookup lives here once instead of
+// drifting between two callers. The GitHub access and pagination it reads
+// through are the shared upstream reader (design/13 §2.5).
 
-const GITHUB_API = 'https://api.github.com'
+const {GITHUB_API, githubJson: sharedGithubJson, githubList: sharedGithubList} = require('../../common/upstream/github')
+const {compareVersions, parseVersion: parseSemver} = require('../../common/upstream/semver')
+
 // Only the CLI's own release tags count. The mirror also carries installers
 // and other artifacts; a tag that does not parse as zilliz-v<semver> is not a
 // docs pin candidate.
@@ -15,59 +18,25 @@ function fail(code, message) {
     throw new Error(`${code}: ${message}`)
 }
 
-function authHeaders(token) {
-    const headers = {Accept: 'application/vnd.github+json'}
-    if (token) headers.Authorization = `Bearer ${token}`
-    return headers
-}
+// Every GitHub failure in this lane carries the lane's own code. The lane
+// sends no X-GitHub-Api-Version, so the error prefix is all it adds to the
+// shared reader.
+const GITHUB = Object.freeze({errorPrefix: 'CLI_UPSTREAM_GITHUB_API_FAILED'})
 
-async function githubJson(fetchImpl, url, token) {
-    const response = await fetchImpl(url, {headers: authHeaders(token)})
-    if (!response.ok) fail('CLI_UPSTREAM_GITHUB_API_FAILED', `${url} -> ${response.status}`)
-    return response.json()
-}
-
-function nextLinkOf(response) {
-    const header = typeof response.headers?.get === 'function' ? response.headers.get('link') : ''
-    if (!header) return null
-    for (const part of header.split(',')) {
-        if (!/rel="next"/.test(part)) continue
-        const match = /<([^>]+)>/.exec(part.trim())
-        if (match) return match[1]
-    }
-    return null
-}
+const githubJson = (fetchImpl, url, token) => sharedGithubJson(fetchImpl, url, token, GITHUB)
 
 // Paginated list read. Tag order is not a documented semver order, so callers
 // must not assume the newest release is on page 1; the Link header is followed
 // for a bounded number of pages instead.
 async function githubList(fetchImpl, url, token, {maxPages = 5} = {}) {
-    const items = []
-    let next = url
-    for (let page = 0; next && page < maxPages; page += 1) {
-        const response = await fetchImpl(next, {headers: authHeaders(token)})
-        if (!response.ok) fail('CLI_UPSTREAM_GITHUB_API_FAILED', `${next} -> ${response.status}`)
-        const body = await response.json()
-        if (!Array.isArray(body)) fail('CLI_UPSTREAM_GITHUB_API_FAILED', `${next} is not a list`)
-        items.push(...body)
-        next = nextLinkOf(response)
-    }
-    return items
+    return sharedGithubList(fetchImpl, url, token, {maxPages, ...GITHUB})
 }
 
-function compareVersions(left, right) {
-    for (let index = 0; index < 3; index += 1) {
-        if (left[index] !== right[index]) return left[index] - right[index]
-    }
-    return 0
-}
-
+// The CLI's versions are strict major.minor.patch. A pre-release is neither a
+// pin candidate here (RELEASE_TAG would not match it) nor a version to the
+// shared parser.
 function parseVersion(version) {
-    const parts = String(version).split('.').map(Number)
-    if (parts.length !== 3 || parts.some(part => !Number.isInteger(part) || part < 0)) {
-        fail('CLI_UPSTREAM_VERSION_INVALID', `not a semantic version: ${version}`)
-    }
-    return parts
+    return parseSemver(version, {errorPrefix: 'CLI_UPSTREAM_VERSION_INVALID'})
 }
 
 // Newest published release on the public mirror. Tags are ordered newest-first

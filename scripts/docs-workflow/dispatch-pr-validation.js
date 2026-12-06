@@ -20,6 +20,7 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const {spawnSync} = require('node:child_process')
+const {githubJson: sharedGithubJson} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'github'))
 
 const PLAN_SCHEMA_VERSION = 1
 const SITE_VALIDATION_WORKFLOW = 'site-validation.yml'
@@ -28,6 +29,12 @@ const SHA_PATTERN = /^[0-9a-f]{40}$/
 const DEFAULT_API_BASE = 'https://api.github.com'
 const DEFAULT_OUTPUT = 'tmp/dispatch-pr-validation.json'
 const DISPATCH_REASON = 'missing-head-run'
+
+// GitHub REST access for this helper. It pins X-GitHub-Api-Version, which the
+// shared reader carries as an option (the upstream watchdogs send none); its
+// default error code is already this helper's GITHUB_API_FAILED.
+const GITHUB = Object.freeze({apiVersionHeader: true})
+const githubJson = (fetchImpl, url, token) => sharedGithubJson(fetchImpl, url, token, GITHUB)
 
 const SKIP_REASONS = new Set(['run-exists', 'dispatch-failed'])
 
@@ -66,14 +73,6 @@ function safeOutputPath(value, root = process.cwd()) {
   const resolved = path.resolve(resolvedRoot, value)
   if (resolved !== resolvedRoot && !resolved.startsWith(`${resolvedRoot}${path.sep}`)) throw new Error('--out must stay inside the repository')
   return resolved
-}
-
-async function githubJson(fetchImpl, url, token) {
-  const headers = {Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
-  if (token) headers.Authorization = `Bearer ${token}`
-  const response = await fetchImpl(url, {headers})
-  if (!response.ok) fail(`GITHUB_API_FAILED: ${url} -> ${response.status}`)
-  return response.json()
 }
 
 // The PR record is the only SHA source of truth here. A response whose head
