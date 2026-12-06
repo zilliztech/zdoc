@@ -165,6 +165,13 @@ created and its finish status mirrors the drift result (`success` only when
 no source drifts and no unmanaged release track exists); delivery is
 best-effort and subject to `FEISHU_NOTIFICATIONS_DISABLED`. The lock file is
 never written by the watchdog; pins move only through reviewed refresh PRs.
+Since design 14 (D15) the report is `schemaVersion: "2.0"`: a top-level
+`lane` id, the per-source fields stay flat (`status`/`substantiveCount`/
+`diffDigest`/`summary`, so the daily digest keeps reading them), and the REST
+lane data — `releaseTrackCoverage` plus the `attention` flag that fails the
+card for an unmanaged track — lives under `details`. The dispatch plan is
+`schemaVersion: 2` with the lane id and the closed reason vocabulary
+(`already-refreshed-at-target` replaced the old `already-refreshed-at-head`).
 
 **Auto-refresh linkage (2026-11-09).** After the scan, the watchdog turns the
 report into a validated `dispatch-plan.json` (same artifact) and dispatches

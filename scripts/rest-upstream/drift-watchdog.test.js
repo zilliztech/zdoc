@@ -180,9 +180,8 @@ test('checkMilvusTrackCoverage flags upstream minor lines no fragment manages', 
     const coverage = await checkMilvusTrackCoverage(fetchStub([['/repos/milvus-io/milvus/tags', tags]]), {managedTracks: ['2.6.x', '3.0.x']})
     assert.deepEqual(coverage.newTracks, ['3.1.x'])
     assert.equal(coverage.upstreamTracks.find(entry => entry.track === '3.0.x').latestTag, 'v3.0.5')
-    const report = {sources: [{status: 'no-drift'}], releaseTrackCoverage: coverage}
-    assert.equal(watchdogCardStatus(report), 'fail')
-    assert.equal(watchdogCardStatus({sources: [{status: 'no-drift'}], releaseTrackCoverage: {...coverage, newTracks: []}}), 'success')
+    assert.equal(watchdogCardStatus({sources: [{status: 'no-drift'}], details: {attention: coverage.newTracks.length > 0}}), 'fail')
+    assert.equal(watchdogCardStatus({sources: [{status: 'no-drift'}], details: {attention: false}}), 'success')
 })
 
 // Characterisation of the GitHub access itself (2026-12-06), ahead of sharing
@@ -218,4 +217,36 @@ test('the release-track tag read is one page, however full that page is', async 
     assert.deepEqual(requests.map(request => request.url), ['https://api.github.com/repos/milvus-io/milvus/tags?per_page=100'])
     assert.deepEqual(coverage.upstreamTracks, [{track: '2.4.x', latestTag: 'v2.4.0'}])
     assert.deepEqual(coverage.newTracks, [])
+})
+
+// The v2 report contract (design/14 §3.1): ISO generatedOn, the lane id and
+// lane data under details (releaseTrackCoverage + the attention flag).
+test('the v2 report envelope: ISO generatedOn, lane id and details.releaseTrackCoverage', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rest-upstream-watchdog-v1-'))
+    try {
+        const lockPath = writeLock(dir, [lockSource({pin: {commit: 'a'.repeat(40), contentSha256: 'b'.repeat(64)}})])
+        const outDir = path.join(dir, 'out')
+        const report = await runWatchdog({
+            lockPath,
+            outDir,
+            tokens: {private: 'token', public: 'public-token'},
+            fetchImpl: fetchStub([
+                ['zilliztech/zilliz-cloud/commits', jsonResponse({sha: 'a'.repeat(40)})],
+                TAGS_ROUTE,
+            ]),
+            date: '2026-10-28',
+        })
+        assert.equal(report.schemaVersion, '2.0')
+        assert.equal(report.lane, 'rest')
+        assert.equal(report.generatedOn, '2026-10-28T00:00:00.000Z')
+        assert.equal(report.releaseTrackCoverage, undefined)
+        assert.ok(report.details.releaseTrackCoverage)
+        assert.equal(report.details.attention, false)
+        assert.deepEqual(report.sources.map(source => [source.id, source.status]), [['zilliz-cloud-control-plane', 'no-drift']])
+        const markdown = fs.readFileSync(path.join(outDir, 'watchdog-report.md'), 'utf8')
+        assert.match(markdown, /REST upstream drift watchdog — 2026-10-28/)
+        assert.match(markdown, /✅ no drift/)
+    } finally {
+        fs.rmSync(dir, {recursive: true, force: true})
+    }
 })
