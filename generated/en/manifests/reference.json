@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "b133d0c43d353325174befdc8341cc56514cab45",
+  "sourceCommit": "ada10750028c4d1b1fb0e3bc27b98048d14e5a1f",
   "records": [
     {
       "manual": "cli",
@@ -3465,187 +3465,187 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-GrantEntity.md",
-      "sourceHash": "e4da2b77b1d5cf28e57565d1fde8e0d8e9a5bd94870dfcf49080d97beba8045e"
+      "sourceHash": "844e1b0b8247a09849689425219bc0855c1a75fe71705b5edd6b80dd619eb284"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-PrivelegeGroup.md",
-      "sourceHash": "6aae52ceb05387a9508b0a9001ab209fdcd4a217e5a2dcf7d938da117b100de6"
+      "sourceHash": "2b8c0933947abf2e92f1f5e400590b3bd5785f20e342221dc810b3d77b79ca3c"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-PrivilegeEntity.md",
-      "sourceHash": "b5e81ba703bcb97f1a25e9c7888439d768d67008212110034e3488d3bfc7635d"
+      "sourceHash": "01a1ceedac9b07dfabc2857d68b95065c3c78ab603267a4e10e88c4b289e5a3e"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-RBACMeta.md",
-      "sourceHash": "c9275f0e39636c4f55c7ebce8f2c2c9fd24df62efafb2226ba4a95b82d2413b1"
+      "sourceHash": "d50c49316ec5e4f788edd539bfc8e6724475a71586d8fc7debd7733074c9d576"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-RoleEntity.md",
-      "sourceHash": "e669de51a95630fd6f67731a469467cd67d24cbd932b3d797b2bc454119ef228"
+      "sourceHash": "6db3fac744c5059fa26bfb853fddc721ea95e3674faba38d970a9ec92cf7a555"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-User.md",
-      "sourceHash": "a410a601a64d930e021799513195241f0adb06f775034c89e86ab9ec23ec29b6"
+      "sourceHash": "5e57ede9a3aad5fd7c6e8ae6fc9971510ae5252846d3ea034e14fcebdfc83d48"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-addPrivilegesToGroup.md",
-      "sourceHash": "86fc2c185476cd32683910f2ce6d5aa43f789382d9c4a950a13be6d315f83366"
+      "sourceHash": "b09be871217bc3ab889dc75c8ab7ba5c5ca9327fcc46a4a6720f60144115f595"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-addUserToRole.md",
-      "sourceHash": "ebe5611343525f06a9d311873cabf25015f6ab75e10ce43be2ed47633e58d96e"
+      "sourceHash": "6fb76a2dfa4b3cf5703234f77e0a420b0c9c5dbc814de5d505f81a8f93009c33"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-alterRole.md",
-      "sourceHash": "eeba2d6c887a1687586b944a5055164e441bdde33b95e8544a13b395964a664c"
+      "sourceHash": "0de07d9fb4454c973e22c8135a45eaa5982b19dcad15f33c330aaf5b5bcd64c5"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-backupRBAC.md",
-      "sourceHash": "8faa319ba9ff439502988f623f8d7438e168bce9575c81a85031f13828616a70"
+      "sourceHash": "f87d08203b0450fac3261c9f7f3f330e0143c9d6c967f9e142c928c5400b9484"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-createPrivilegeGroup.md",
-      "sourceHash": "b395c0c243342952c93a4014ab59fb27af2820177c67edec0237763b2f9f5bc2"
+      "sourceHash": "40577e3db1b2a410e7d7a8cc3478610859a8828bfafa2874e3b30f2f615304e3"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-createRole.md",
-      "sourceHash": "c72ea88609fb6472848eed478f213ffcfe6f23b1716df21986c886564f864758"
+      "sourceHash": "7eab2ef5ea5bd35918dde301b9e9cce49d9f4be0395bbe5c95348c09fd1182d8"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-createUser.md",
-      "sourceHash": "eea760252c6a1904d922b7452e1fc133afdafedf136a9579ee3df24cc853caa6"
+      "sourceHash": "c519c58f3ac71ee0e3cc63158cc7447540b3a87f3175653a3a0b6a1bf98e6f90"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-deleteUser.md",
-      "sourceHash": "6c36555620cf20e5448320ffaf4b38689f170ec5c3d1eb130f5ec47af1313a17"
+      "sourceHash": "554bfc501f80ae225e7f81b30df0a15d9dce4badee23aaa2020ddc81e9f6f2a3"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-describeRole.md",
-      "sourceHash": "52e0b907a36f986c1fa87876acf513ece9bb48f1fd21a8bf2e8231254edd52a9"
+      "sourceHash": "76e35845be113877c2cf1532e78ba0484bfab194064bb7d54a5f446fc356aa89"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-describeUser.md",
-      "sourceHash": "0783e45580cc28e10645b2197cbd9d9dfa698821eddfe0dacbb9b4a27ee4ddb1"
+      "sourceHash": "36e7509ceb60cbb018a0c963d33e529fd3f429680ad10b9296f93affdc164c0c"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-dropAllRoles.md",
-      "sourceHash": "9ad0cbbf14d46a01c765bccdc4252160807d654fd81d3bf75b55668cf0f8d9cf"
+      "sourceHash": "573532ad890f3536acc2ff6978823449755a00bdc8941be565c4d7c802490440"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-dropPrivilegeGroup.md",
-      "sourceHash": "44c777155a2b614134aafa22f0f9096627ca72ee82da0f90fa961de2e84ab71e"
+      "sourceHash": "992666b0d7afd399b0669807a996fd08959aa9775e002f3474242836cce2007b"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-dropRole.md",
-      "sourceHash": "d9559d4c8855e574e41200bbc7f0aa32203979c4e9a1fa16ed1b8d95780ac2e2"
+      "sourceHash": "ce512312b7daee96cfc1cb31c35fb172b19062fced3dfa451cd1936e71bd37de"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-grantPrivilegeV2.md",
-      "sourceHash": "837a8c5f500b61b0e835e77b4634c0b885552bec32398f255e3fd33267ddada4"
+      "sourceHash": "4671b0c69f15c8765be9300aaa5dc753a4247b51aa49852537008aa0e647c437"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-grantRole.md",
-      "sourceHash": "e4e569f7b0754678e5da293ba91d4ec1a67055a9a296a971c8ce80d4f3550653"
+      "sourceHash": "30d449f001bdec10056ae52dc307d57cc0c7338d1b6f7a9cb4df8deabb5e340a"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-hasRole.md",
-      "sourceHash": "d337f451f42fd84e4f88b0911847a896df98c0318cb678c381201621ac8ed018"
+      "sourceHash": "9c097c2f1259b3ed0db77089fcc36ffc5f2164d0d6945529d592f7b970b01ff2"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-listGrant.md",
-      "sourceHash": "e0e707f4707789d70ee76f8a41d52e2a5c036e49e71dff7c2fd8662a5275fe7a"
+      "sourceHash": "b8ff57e8c5098bd664567b1a50752a9f4c3e16d92e6686a86e4c04ccd967ec4d"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-listGrants.md",
-      "sourceHash": "ee6df4fe2d504c889f082e0d0ebbbb3b48bfaa0a2fc069d1a00752160493ef44"
+      "sourceHash": "404b18f74683f266e2f4986e29b9ab5901ea0ca26231e2a3d3ecbfd9bd91a0a2"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-listPrivilegeGroups.md",
-      "sourceHash": "61efa4ebfedfcf1da814860f77cc307539185d4ed3e946b4d5db623582d76aab"
+      "sourceHash": "af3e0f59686bba9e0660461e4e809857eda59f59f19f82edf78b0f79a4b6ac20"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-listRoles.md",
-      "sourceHash": "80e951320c87272b082cd9bf85d96c39a826637b012a739a5dc95bee3fdc6838"
+      "sourceHash": "fc5ee7d24186fe0100fed6790883d93623a141d46903d005cd314c66253d093a"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-listUsers.md",
-      "sourceHash": "380a1af4d3b5880c56a9d7795a415fbfb60eb09439ec2e98e1a70e137e1c5bff"
+      "sourceHash": "356771a4e631fbcfada80d4b2ecbb19745c268ea8802c6a22d022e8724f9e43f"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-removePrivilegesFromGroup.md",
-      "sourceHash": "31d146ae137742873502cbf6bcea2b5e556f52ca2f2e228a85c8468417720598"
+      "sourceHash": "3ce7748fc76c72460191481847a8337a81278dc0af2f3eb333d5c96a5d1fa6e3"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-removeUserFromRole.md",
-      "sourceHash": "f568a96a385e1b9b35af6a2b264d53dd54acdc7c788a0ddb65ef317afe8be0a2"
+      "sourceHash": "bb8498b1377acbada35132688ef79ce209dda770c08e78b16d4a93522e85aa7c"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-restoreRBAC.md",
-      "sourceHash": "0ee03ebfb151df7d5eed1037d0d62398e7aac2b2d8011791241510ef0b3b5855"
+      "sourceHash": "0a6e51402f3bf85cbdf09e6e810acd073c5619788cd9ebbf0f6ea358604718aa"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-revokePrivilegeV2.md",
-      "sourceHash": "e5156f3eff173b74e06297da8b6e93abd069a29d2abb8999724320d202162061"
+      "sourceHash": "40cd271d43bfcbb308c7982f720da0b97fc754540ebc27d4d0041b6e0fcfc808"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-revokeRole.md",
-      "sourceHash": "d1ad5cb637e3fd3ae8dfcec8b39e6a8d7079d2d835dded4069b0f215f478dee2"
+      "sourceHash": "584a2cb6b368d2bd14ec62db2fc51f418f2b3c8130d42922f9bda6b2e7fa55d8"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-selectGrant.md",
-      "sourceHash": "613f15cdf947e99901d874926a22cf6ec4deaa0c08260bfa87d8507fc3673ee2"
+      "sourceHash": "d4fc6b56fce9337e5821ebd3c29bda3194de56c513a90cc798825e83e8b5a452"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Authentication/Authentication-updateUser.md",
-      "sourceHash": "3bbe0609145090d1129792b024a8abe960b13a733b7f879e1cb60b79555b6ae3"
+      "sourceHash": "9f11ad8f7ecbcce6e7752054590ec94834a3926e75cc5aa57d9f482939f44b4f"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Client/Client-MilvusClient.md",
-      "sourceHash": "8dc197fb62d461fcec30c708ed664cc01c3502c3f07cda9368b1861be787a594"
+      "sourceHash": "44a5daad0e453ac295ca5b9fc4a694a26b9105107747e5f6b25c9584e7be8991"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Client/Client-checkCompatibility.md",
-      "sourceHash": "76d03f85131a4361e9e27b5ab03e4381c88efaa157550189526490aa931b307f"
+      "sourceHash": "52953574341a55204a0383474175d7cf24fd8068a274a37c923d5361f1537c37"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Client/Client-checkHealth.md",
-      "sourceHash": "ed68d8fc8b157ba285020f88e0093915430d90cd615b68c00dd7af5efdd15bb8"
+      "sourceHash": "de0f06164a7b4707574315beab6f2df748557e62acd74bb86cd7358a13adb3fd"
     },
     {
       "manual": "node",
@@ -3660,7 +3660,7 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Client/Client-connect.md",
-      "sourceHash": "2acbad1132642add7140d41659713420894a916e4054ca81e3325c8566c18782"
+      "sourceHash": "f109258eef623d5aaccde3cced147e2810117bee3b8cb8fd310f17b2f7f63c5f"
     },
     {
       "manual": "node",
@@ -3670,7 +3670,7 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Client/Client-getVersion.md",
-      "sourceHash": "f9297c5f022e59ea374764e08029ace3b615fd1f65e2f48aab7d71fb0d800d9c"
+      "sourceHash": "79dc45d4790bb285beea6e4f032f27f5bd5220314e80273fcd02a8aee8e574b9"
     },
     {
       "manual": "node",
@@ -3680,12 +3680,12 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Client/Client-session.md",
-      "sourceHash": "06c271544a2b3357599230c91792ed6c0fe7ad5018772df3477f8c764dd0b959"
+      "sourceHash": "fb6de5cc2f8ec752f890587b81cf7fd7e9fe1aab4af7dcfa81dbd10140a29326"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Client/Client-use.md",
-      "sourceHash": "323d8ff3979ea3e565c7bcf03931555bba77d466fd85d70829384e92e663087f"
+      "sourceHash": "a77f9451ae12283f002d742ccf358191c609704e0429d2b7da619ac50389e176"
     },
     {
       "manual": "node",
@@ -3700,12 +3700,12 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-FieldType.md",
-      "sourceHash": "05c8ccee252432810adf53cb1140dd5f70d47533fb6f8b1688e6d8b11c126857"
+      "sourceHash": "22769e7b5c6554f4fda51f40bfb3da33b48ec1a353ff2f5e9c7010de5ae2c4d3"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-FunctionObject.md",
-      "sourceHash": "6327d403815f3f1c0695efb38d09997fc82d1d1d24437c6acfc6def2d19638b6"
+      "sourceHash": "bab46baf4b8c314c1ab1bd33d6bef7272e927b78d3dc1e234c1f71ac46202b05"
     },
     {
       "manual": "node",
@@ -3715,177 +3715,177 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-RefreshExternalCollectionJobInfo.md",
-      "sourceHash": "d9f17179b28f857203660c08c21847bef8ea3ae95eee062934c308ad5204c921"
+      "sourceHash": "c441e316937843dfd5db19a810fef3fb4dbf5caa35d498c97bb65d711fa1b62f"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-addCollectionField.md",
-      "sourceHash": "dd808da7bd308e5b91c2dfd4c9e19058062dca4753c80af6a99093495d745012"
+      "sourceHash": "eae9cc7216ffd15e9e3fc7fe7f33d22816537d37dbbc6259234d0fd42a95079b"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-addCollectionFields.md",
-      "sourceHash": "2e4177c25b3fe1deaae9bfe16c5c72d09dd277a4adb291d3debae1c3579f8b45"
+      "sourceHash": "f9b3836b2072663f107a735e80e793c922e54695ea8e84936c7da58884cff3c9"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-addCollectionFunction.md",
-      "sourceHash": "3dbe8446e4c75d760113428123f9dabc5453b9c59721471e148b26670b64b145"
+      "sourceHash": "2a3a2d90814d4f2ccf7003b72f0ccfad14f870a5825673107891658bb41cd6e6"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-addFunctionField.md",
-      "sourceHash": "cda5946b1c97d77ba4994c09d68b53e6da30d2e1d11def19172836b6fde9951e"
+      "sourceHash": "e5ca22203b7c621b63eb2144d8330ede3b0114de6b60dd79db37d2f15eefa401"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-alterAlias.md",
-      "sourceHash": "8f05d31784dc1ea57591dff0b966b00e9d26b9a91dae6370f4908e9299ba96be"
+      "sourceHash": "2e1311ac7ffc019d201fb7e5ed7bbf5f32d79578d4b7a1f3a3b5bc39e87f8af8"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-alterCollectionFieldProperties.md",
-      "sourceHash": "f6b529d1b9b769dfeae309c8e34c1ed7bc8387eeaf8d77fd693326ec56285a3c"
+      "sourceHash": "25e151eabd736d7645322649857cf31e5f98496481580e4b4a6a67e5625152d4"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-alterCollectionFunction.md",
-      "sourceHash": "b5bbf8eb5256a3853c4b99eed43306a92ec8eb2bc7919d96d664ec4285e4206f"
+      "sourceHash": "d9b83eff5752e720719fcf90f3d51429bf17bc8ae65d55b62106f9edb282c4aa"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-alterCollectionProperties.md",
-      "sourceHash": "e87e95d3cc826ff7568e5bbeea1ac6e1a37346655a463e8016420b8106c6035f"
+      "sourceHash": "5d61c59d26c18480da4e57e065c5ccde6174acc9c653881841894939c0c04fb1"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-alterCollectionSchema.md",
-      "sourceHash": "f672b3705d3ee66066b2366f9cbcef7ed64b3f53420af1920946138bb6249da9"
+      "sourceHash": "62543a2bc4590e34d8be00849f79bae69a1e3d6555e9827193c99cbc207f0e3e"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-batchDescribeCollections.md",
-      "sourceHash": "5ee525253448d5a706a70987f8404c09924559589a3b3503519bc3d8753a5467"
+      "sourceHash": "3468449af8c45ffb03b1b13964035e9f738968dccb79e4712f366f88b3f43ece"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-createAlias.md",
-      "sourceHash": "a5fac50820dd6ceb06119a2266e84a99052863d5f85142d7e7de7f0f84cbdf43"
+      "sourceHash": "f593e2d83e78a02efc665cdb3e5bb5c8f8f85ba8df00af550ae2c00bd99e8e1e"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-createCollection.md",
-      "sourceHash": "3b9cc445c28a24ad1f6e14a0145f52e9ac3515e0c039a0b19f783a71732ce8c5"
+      "sourceHash": "55b0d3dd6adf5b1ebb978c303ba8fc867faee397398a03d9392a264d08f6dcf3"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-describeAlias.md",
-      "sourceHash": "327359ed15e0dd55623994572ab53b9caa6ddbdf5fb0c4a4a61a9aa2f5f095e4"
+      "sourceHash": "dd55ce7eaa2c57e6d86bea5ba8cf78223251b0c4de52aa7b93a37ffdab5b3ce9"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-describeCollection.md",
-      "sourceHash": "6ebd728201ea69e6811045c95beacadcf1fff6ceb8d965949a5cb84302c3e1e1"
+      "sourceHash": "d9bd78bc1038e3e024a86e19dbbf8194925f07e44302a99656dbc0042659b77f"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-dropAlias.md",
-      "sourceHash": "438499fe3bdcacc6fbaeae93ea41ec590d9583634cef36e3135c90e8f4efbf48"
+      "sourceHash": "2efcf1f8bcd26762e74fe0bd3c4c895b1601fbe07d09241da536f64489d018c7"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-dropCollection.md",
-      "sourceHash": "36865e545752a22e5caa9d3bcc9136919df75259731fa3a39c512c63c2354cf0"
+      "sourceHash": "4d2c833d645ea050783fe7ed0c2158231730f48d16e52ec0b33908cbdf1ba6ce"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-dropCollectionField.md",
-      "sourceHash": "728eb56907aa42e0a58bfd397fa685489eea93a313e7b1c6cdd82b362d8692be"
+      "sourceHash": "6ae0c5605ddfb57deaf636295ddca57d6c29c46c5cd4edefa9ef42f5ae0298d4"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-dropCollectionFunction.md",
-      "sourceHash": "6b6d0ef026995dc0ec0937a6d1b919e1293763d32fef07417c89e18bbb55d275"
+      "sourceHash": "d039e99ed44a94f6cefbeb463bdca3f7cb7417c028d4f39ab514418aea6f6367"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-dropCollectionProperties.md",
-      "sourceHash": "13ce6a9e9258a3868a50af588fdd45d5f2fb36d88134842386dc0c49b00d59c7"
+      "sourceHash": "01bc60e3fcc8f6c00f7829d5d64d37841dc33cc708e6d086ee73682aa2decda1"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-dropFunctionField.md",
-      "sourceHash": "fa2870ac5cff97f15af9dd4f65b61f838c3f9f4758141b3e5a673f6e7fcbc241"
+      "sourceHash": "c46c520e60289f7427fed1de1b733a77e885c37075973f58657926aaadf696d5"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-getCollectionStatistics.md",
-      "sourceHash": "5671e11e9905d961b51ae26c7b7f61c46ccfb20d130288a48afb0ec9a8a6ccad"
+      "sourceHash": "27a99c7c559513c3e61675cad4266c4d149aac07aee520e2a9896c9130399867"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-getPkField.md",
-      "sourceHash": "3190d4af377632b2d2ee6e69e6319a3d8db49733e85794a2a552c3b08ef32e1c"
+      "sourceHash": "e7d54a1f93650f5975cba31fb5fdc1b7d1c96c96872bcc0d86a8567a2d46397c"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-getPkFieldName.md",
-      "sourceHash": "4b831603cd309438b7cb42a3d5a3b6fd9fb4bb12ce595d39d4512bba3cf04297"
+      "sourceHash": "bdc87520ef5e0f8f8bca0a46d1bb2d88916eee30292cebcdfe391ceff18be60e"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-getPkFieldType.md",
-      "sourceHash": "b0216cc771b4520ee70900653bc75f15b210359748bdac141d93ca8bade38ef4"
+      "sourceHash": "1bb7a69f839a345c68acead030ef7c8b0f0724612ed77f3ebf61e0c9f8e0236f"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-getRefreshExternalCollectionProgress.md",
-      "sourceHash": "75d79418200fcfe7dab83b208fb4e9a5fde7af7ba2af7dae2ec4a44544665c6b"
+      "sourceHash": "4803e25f7fd2755b3f465f3e4966a712263858339dff8408d5629970fd4a3fe0"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-hasCollection.md",
-      "sourceHash": "223af1d61427ed5405ada148a96e0e78e28b73e841ac9edcc37d5fb1b5be9e0a"
+      "sourceHash": "9203f7cbe734529c7a07db2367d69377ebe0986cabe74417a3860b7783dc214a"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-listAliases.md",
-      "sourceHash": "a6c7fd9c05a0a795b399932b59ad98baabac77feea51bc8314106106c1112614"
+      "sourceHash": "6cb5217df3cb937d4f5e9969064a45ed2c30d6840a3659cc01a0d01848712ecd"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-listCollections.md",
-      "sourceHash": "bcad1726d95e9c19ecd90ed4293e3204fb7d44e35b619603a446d96eceb33d9c"
+      "sourceHash": "e235a4fbe1179ede5e7a756e63c2b7723313ab65e2895a9786bab971a6e84383"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-listRefreshExternalCollectionJobs.md",
-      "sourceHash": "8dc24d06671464147f0b69dbb80d3b60a89f4aff2b07977986fe9d0322ec25a3"
+      "sourceHash": "efc30c3124b85ab747e7cae30f74366aa4985ae7b258668610aca401cc1dd017"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-refreshExternalCollection.md",
-      "sourceHash": "997f2732dc5d4bc06aec486c7f9a995d16d972131f8d3d0fd476ae2ccf45bd07"
+      "sourceHash": "313cd91f43d55c9111f02fbbda3985ff6946882b682bc9e53a4b1dc4e1093f7b"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-renameCollection.md",
-      "sourceHash": "1a14820bb1c9603504c8c5cb8b27428dfce3bff0322f86a50e1162192dfbc67a"
+      "sourceHash": "b45054bc291616e979b00e39ef7ca921ee0675f1e7bfb808c7109f67f230c868"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-runAnalyzer.md",
-      "sourceHash": "53b6674bfea29a44d54d50f43f842acf07c746d320769c50e4f5609718daa397"
+      "sourceHash": "00afefafa8520e7e05dc2bab0bd944d20b8d5d38c45678b6667dad73d74107e2"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-truncateCollection.md",
-      "sourceHash": "04ebb986e8885f316427c4d48a32c004faaa09288e84b4632fab23403bb776e6"
+      "sourceHash": "57cf7c78f16648e0f44f41223e55e840c951893829711604c11d6bf15153488f"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/DataImport/DataImport-BulkWriter.md",
-      "sourceHash": "3276613c8e7b139d10b01dbd83f1c9a2719a40d9fbcfa9cf6b20f4d0b21821ae"
+      "sourceHash": "28a000f225d53bf170aa315f7ac9f8ea6d9bb7c3ad206ebb36dc51f2a2d555f7"
     },
     {
       "manual": "node",
@@ -3895,7 +3895,7 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/DataImport/DataImport-BulkWriterSchema.md",
-      "sourceHash": "e68fa21d9c0716d945ff531b6a72772427b408cfe0f1b3897bcc1583d741e322"
+      "sourceHash": "d4db65c42a06990993790923f258146c7f48129101a5fe3bbe67bf820d9ca9de"
     },
     {
       "manual": "node",
@@ -3945,87 +3945,87 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/DataImport/DataImport-bulkInsert.md",
-      "sourceHash": "fc901d52cf62eac4ddb9f1cc8607720b46ec96d90cf977ee94e0c4852ebea5cc"
+      "sourceHash": "60a65efd3042e60f7c1f28de40b7bca3ea7708671737f7475bf5b3c1508e4aae"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/DataImport/DataImport-createImportJobs.md",
-      "sourceHash": "04a5f2bdc392d7efef41e802941e3eda6359d874496767026374d30bdbde0177"
+      "sourceHash": "7c6c72717099fda40feba89fadff43fc7c2830c17b229cbef87a8034ee858237"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/DataImport/DataImport-getImportJobProgress.md",
-      "sourceHash": "ad52f83d1296fbe2115a71c03286e8812fde467c64fcbac098f5620956fad84f"
+      "sourceHash": "aaa5dc3d74af3be87c35a526d5df657a99aa11d19ab199cee4185a50f9563f4b"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/DataImport/DataImport-getImportState.md",
-      "sourceHash": "f3e1dd76c54e6759248ce3625f02a2705116c0582ed21bb51bb3d60b4f262f06"
+      "sourceHash": "d41b219ce8fd8d0ddfca279b2f0f78ed2fab723e15823a4cb3291809ee74a3d8"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/DataImport/DataImport-listImportJobs.md",
-      "sourceHash": "ed4771af270b554c2425b2c8f33d75ded38431f58a0279d659ce74d219b0b2cd"
+      "sourceHash": "b1d5bb598a25aff30674ab81bbd001a3dad46315bf87423fc2719210fb314899"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/DataImport/DataImport-listImportTasks.md",
-      "sourceHash": "b9238cd9c10be5506201d12b6f2f0dd9eb38440fbae285e164541065d8547195"
+      "sourceHash": "cbb7500229578a922b4eb9469d361a0e3be37fce09c9c49ad083193ae5856636"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Database/Database-alterDatabase.md",
-      "sourceHash": "5715e2094c2e0474b4948d7c85ce8a0bc163a3367ac9380ea6eff2f754f5aca7"
+      "sourceHash": "46bd9dd916fae35efa06a6739e2ea916ed6232bc58c948155d80885a78fabe48"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Database/Database-alterDatabaseProperties.md",
-      "sourceHash": "b37c4360dc24b74a63b6a3120c1ea867a08f40217de09f2ad21e544164a2a8a9"
+      "sourceHash": "b70c3c4f252e436c689a0124fc63fb7a608034d6a97a2ededef351f199b3c29a"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Database/Database-createDatabase.md",
-      "sourceHash": "c53d9a7e17dd3efb717f554b2be0f00456327e2a12d1dc734333142123843ed8"
+      "sourceHash": "7915987c08e13f59c7a9c97f2e346a84be988cf0991a70bc28bea7f4a7d6d055"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Database/Database-describeDatabase.md",
-      "sourceHash": "f25df44893266a5bed5facc1d49dafdf90781f33c19e7e10bfa03df0bee176f8"
+      "sourceHash": "aa039376e4d79eacbdfb9e912156d2786aeb1a8d961ad0f8c727d0721ae9d4b1"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Database/Database-dropDatabase.md",
-      "sourceHash": "d4b3281ae6a959262c4ec148c32b5d905908ed66b76dc2f66044ad3d14a1fa3c"
+      "sourceHash": "7b18b0576c3ebc0544c560edadd4d86f61e94837d168a4f3349004f35a0ae81b"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Database/Database-dropDatabaseProperties.md",
-      "sourceHash": "bfe7d8e1a72c30b6188833384a03fdaaafe122ae9ccc53e753bf8c59cee74ee4"
+      "sourceHash": "ebda8c7b3151c5499b09b394c5db3641b1b7fa912525dba71fe4a971813b5453"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Database/Database-listDatabases.md",
-      "sourceHash": "9b5aeeafbbed43a6f1cd9346f9cad2b39b89b3f884f6a182bb68bc56376ac481"
+      "sourceHash": "9467dfe6e60c5c354f73b6502a46b374e372b600b621cfbf2daa509ec1367fb2"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Database/Database-useDatabase.md",
-      "sourceHash": "f692a4c8c88259cd027f75ac13227ceb33b53651102dcf5193e33b0b112093cb"
+      "sourceHash": "2cbf5ac15dbea6130635bbf7a1db19b276107495ebe57cd7542021f025e48271"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/FileResources/FileResources-addFileResource.md",
-      "sourceHash": "1785b65e4236fea85b2a18c82b04df37a733288760f1bbf198eed004bc6460f7"
+      "sourceHash": "eea008ac7cc63afdd0fe0ec3383367652773a1ee085528f16a37f3809d075a8b"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/FileResources/FileResources-listFileResources.md",
-      "sourceHash": "fcdc5ebbe97cac679ec7686ad0e907a4e5d60a11a5309077a69e936386b9ddbd"
+      "sourceHash": "3f205f08152a28eec677f457067fb19845d088c8cbf4b1c2e508ba75d46946d6"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/FileResources/FileResources-removeFileResource.md",
-      "sourceHash": "b9440ab57414aa14298fcb2637f8351cdb2cb3db1f0ee4e5df070c0e563c42a0"
+      "sourceHash": "7f1fe613c46d8d85b242a42dec9bf97ed0ff2bdcef7f64b9249c96f3e95702e0"
     },
     {
       "manual": "node",
@@ -4035,7 +4035,7 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-IndexDescription.md",
-      "sourceHash": "0859c7561ea6a54b5446b37e318484908f39b328188c1936707dc7d7bf7d2efd"
+      "sourceHash": "e07ccf40704f94d09745947a5df010264e99607d56d014b46f2e804573750f82"
     },
     {
       "manual": "node",
@@ -4050,262 +4050,262 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-alterIndexProperties.md",
-      "sourceHash": "6ce516338a902f668511236fb79c92d380c380efb14f00852425fdd325246eff"
+      "sourceHash": "5128ded9f0085d719812b91f3ce5af8d056d4bc394e86cddb6a6ec0016aa9456"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-compact.md",
-      "sourceHash": "5d4d0d521168037b0ecbdfde8a66e9289d0ab680cdee8f739fc359475a06f07d"
+      "sourceHash": "b4e898b2ce4afd7cd37ab50a74d1efb129c4dfc11220be4b72f310ce1e145445"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-createIndex.md",
-      "sourceHash": "084fbc3494d5d201ce62fa10dcc4ecae518609a13b300d68f7960820af94638e"
+      "sourceHash": "c46a2721f33707b081df8f131911c8679e8c7a15909ec45887de2a8739740c41"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-describeIndex.md",
-      "sourceHash": "5a1edf6a0ffbf199e6ab23c6fedb4579c521fe266d18b3c79af83f72563f6e13"
+      "sourceHash": "eb179ea7e6d747ffa4f35e63dd8c471fc89c94eea898d87d6a8d106ea93fa5d0"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-dropIndex.md",
-      "sourceHash": "b7c854bb69899a477368b1816ed288cc008cbb9c1e557090542a71c11d01ec71"
+      "sourceHash": "fad3929dc1b51027d58ee4199265fe922c839d7962489dd008531b227c1ad3a6"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-dropIndexProperties.md",
-      "sourceHash": "44d3a70828f6960637dc2df8d45f7803cc3ff4b358bed642f3bb98d01e28dadc"
+      "sourceHash": "8a07163ef20d5bfd45f4f7e93005bfe601bf213be3b1b33f38e85e0210968c18"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-flush.md",
-      "sourceHash": "f87e97be1e7248eaa1e4512a87ea0aa5c2b0a561064033e8488f24d8f3a3e030"
+      "sourceHash": "fc0b297bcbdb292b87a5d62116dcf0205530c64f2582daab61fa0d904e2cc753"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-flushAll.md",
-      "sourceHash": "06c48603269044529ae9d34b35be86e36613fcf5e235e8f9464e14d54e68f24c"
+      "sourceHash": "867330ca2599af869da778a7f27ca03045044770c6c62f26489ac820d1556f4e"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-flushAllSync.md",
-      "sourceHash": "048a1e0d01e090ec138d3aadc20e5785841e4299799be7eeb31ece837b071854"
+      "sourceHash": "ad098b65fc894e93fb2b4c82632ce562c9b398b2908e8d7b43ab8ebbcaedb458"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-flushSync.md",
-      "sourceHash": "cd41c5b45db3cc4589a414ca549e9b5c22bea24ee1532cc52718807e1ab35e51"
+      "sourceHash": "266d8ad0be65ac714dd97f003c601928801f6221eb47db7cc618a71f6d701b31"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-getCompactionState.md",
-      "sourceHash": "0ab16c2868f0333545b04d244dc983d4e32e6b506d282c1f864ecc48337b8caf"
+      "sourceHash": "58a98048eea0427ac1337a5b9bb24cad291816f23204c70541d01e53c4902bbc"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-getCompactionStateWithPlans.md",
-      "sourceHash": "67bf5fc26837b790b9989ef46f8e4e971a15420d574a459568a0f135a55998aa"
+      "sourceHash": "76027bf5df8557da2011d33e81f3ea95ace3d3793281153369a92e82bd608bf1"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-getFlushAllState.md",
-      "sourceHash": "57a5cf5d458e8316550784c55cd8aa29db622175032ddae675db7cb3601217f0"
+      "sourceHash": "02de3fcba8c873d08d42cb6c109a8a45d893c9b9b166873fcb31fa2b123e0a98"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-getFlushState.md",
-      "sourceHash": "63cf8532ae0a8ec51535f041c03e5d8a4456425c9b54ac64f226f602dbe4829e"
+      "sourceHash": "5ebe0a51da019ae4daccc4d56dd4eef83b766b67ca59364cd43bb8abb2f074c1"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-getIndexBuildProgress.md",
-      "sourceHash": "948a5b60fb859743f0ef50d542aa6ac76a4f27b90942f000e66fbe950c9197e9"
+      "sourceHash": "5708026a9325df8bdf0e0209a8d9b6dc4a2b21e7b27c1d07aa55c18c3edadd3e"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-getIndexState.md",
-      "sourceHash": "48b5c18c0fcbd5fdec4c2d13a95ab589b078ce298463e4a727613915d442cd4a"
+      "sourceHash": "90e67e6e4ab005143a2555f28812b830814ddb6296fb1c937514af47dd24303c"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-getIndexStatistics.md",
-      "sourceHash": "58045a45b4b7b54aeadfb5abadc8b4f0b89ff98e4eb4af3a8233d47befea0373"
+      "sourceHash": "1ec21c82b33532b2d3f90095e63e0a0e4d0e1386ec9baacf90d21641ced95752"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-getLoadState.md",
-      "sourceHash": "c3f6ca4fccf6dad6771a5656cafc9ed8c7ac315f424b7df04a5f5788201bf368"
+      "sourceHash": "48bdf438167302a1650ce4499810352c5bb4885440bf44e06d697aa6b3be1304"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-getLoadingProgress.md",
-      "sourceHash": "f8fbfc6b0e20c98058ae4b172d80f8f4f66286a7cb72c20c339f3e6684b3964f"
+      "sourceHash": "3ca918edabab58a0026af77a00b2cae95754469808412ca94175f3cc77bdef9b"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-getReplicas.md",
-      "sourceHash": "21d1874815e104cbc3db3b377673dc65859c799d37cd44817b897887c15ed928"
+      "sourceHash": "be4ba7e4d4e19e836cafed60df380e5769b89f7c18bd62c2e8a8aa69c0071a3c"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-listIndexes.md",
-      "sourceHash": "a1c82b67cbd52e2674396a2df963634fc00bb3d238fdc9458a59443f25777c18"
+      "sourceHash": "8d67dbad6fdc3f6421570b9e83bf26e2abdf8b8719a3f9d42f2fa90c4e0e3961"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-loadCollection.md",
-      "sourceHash": "adfe953a5fccf5d2a96eee55e5559018977543890ccdd25b75c08efed26ebce3"
+      "sourceHash": "4b1986c94e0578a02626e218af86ff553e6bf6b62312ede2c10cebda90dbbb49"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-loadCollectionAsync.md",
-      "sourceHash": "1558d31826911ffcfe20e1c63e92037d832cd74cad131311201327b9274273b5"
+      "sourceHash": "66221b16c3e1534aec69e270b4f8fedf97f8023adf9ade3844868d11c8b0865b"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-loadCollectionSync.md",
-      "sourceHash": "0986cd23814552b214380d110b36a88dbe6584bfce1d826e95f96dd5d179c8de"
+      "sourceHash": "a6ea024974af42f1fd01d266d5454b01a9ac21c462dde7d6bee0e7b432502e48"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-refreshLoad.md",
-      "sourceHash": "498218af3b5aa49f5f8805436a1847cb0739351d61365d25fcf220db9cf25f36"
+      "sourceHash": "41e9dbb6ea25f34a6a18128dd56536a4150074c6eb98f6b6c022f8fbd505e266"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Management/Management-releaseCollection.md",
-      "sourceHash": "b8b1f9dfaf480d1e53c946eafe38269e35eb51616b7a2e65c48914514255f629"
+      "sourceHash": "ea97a0a6abc980ae50d762ecd15bb99c16d27417c24e90a3170b13ef78925e99"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Partitions/Partitions-createPartition.md",
-      "sourceHash": "af4450398fa38885e959673b1958643fc2ae6cbeb346c60fa9b025ee640465d6"
+      "sourceHash": "7fd9ddd33aed33b10c0a269b95ce799b94dc141b6dac9a7ca91eb040a01b9931"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Partitions/Partitions-dropPartition.md",
-      "sourceHash": "545fde82f2eb944457d02473be4423f4f9c8173c4bb36999c735051cfd1d76d0"
+      "sourceHash": "c9a77128c67f8a807351d351e89d40500ddc5b6ef51451d26771e2f786e39a50"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Partitions/Partitions-getPartitionStatistics.md",
-      "sourceHash": "f1e9f5189f43e70a011c5c5f056ce5a335ab19cedc928a669f40746207fcd877"
+      "sourceHash": "b29a603ce2818a831014dc0336ff5a6c2940f0b32535318607be7a9690c664c2"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Partitions/Partitions-hasPartition.md",
-      "sourceHash": "e57d96751ccfd741e9840a2275e28de7c55a04c0cfd8cb727c3a0a0f2cfdb354"
+      "sourceHash": "794ac3915470cec7726c7e48c623ce64034d74c93a04b7efc2f73211ab2cb87d"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Partitions/Partitions-listPartitions.md",
-      "sourceHash": "48222f2fe67c3afba75361eeacb1438c5d1ae42d252e243ffa11051a1adf2326"
+      "sourceHash": "47f3f67f52a39ce02919e2411973520061957d060edd69d065bbd08fbb7b0ff6"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Partitions/Partitions-loadPartitions.md",
-      "sourceHash": "443e746bb2d3a8b9077f8a5b2556ac4bea920c0c9d8a84fd9f343f56b6124f93"
+      "sourceHash": "08a84cafe3b2c36d18b261f832eb29c7ab9667e29de7a6b89f4e237fe2ca64a1"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Partitions/Partitions-loadPartitionsSync.md",
-      "sourceHash": "0a97004ae3e00b13be0b321f9858a4bc499c351328952df23b9125f5a40af5f5"
+      "sourceHash": "06dfe6210d505102c29e75c4df0173a70a0b21ed8fbdb817695b4b01b2ab5141"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Partitions/Partitions-releasePartitions.md",
-      "sourceHash": "d68c5a8ffe9d9b40e934753a2aec4e417d59e45a79c9bcf9f8e3c351600069ef"
+      "sourceHash": "f5f2f8c99bdc9498d2020c82585f1e1249e3fe108c7eafc8da3622285e5b20b8"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-RestoreSnapshotJobInfo.md",
-      "sourceHash": "54eb0559e321615ccbfcbbd8087f8088c206d3d2214cfce660c9c421ba7a8f8f"
+      "sourceHash": "24adcf2edce9ca31a68c15cfc2a3f32de7c06388bacef945900cdd0cdc462076"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-createSnapshot.md",
-      "sourceHash": "a0c775d69229cc34f1e56bf590cb411875bd96da4376d41486062d4c49918dcf"
+      "sourceHash": "3fb82019bed33187edb937872a26e6afd288e17ecfe9e1fc1764303b7f92c4f7"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-describeSnapshot.md",
-      "sourceHash": "d2dae2e84d449e742921f0f46c3341c3e6354e8b353f0476bfb735ccb5b19a99"
+      "sourceHash": "5fd2de931a4d4b7941c0074ce3a0adefcb6cdc9ca195c9de89df07091bbd4c27"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-dropSnapshot.md",
-      "sourceHash": "e60ce9d23b0e7369fdc48483c8a9bbc43cdd01fe5b0a803dbdef8e2c5a01d150"
+      "sourceHash": "15dcd8124aca6e92e7c2e1978e34f84130a26aca51ed76844d7de8a006cf861d"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-getRestoreSnapshotState.md",
-      "sourceHash": "1a0588301dd98dd79642a8fe46bd290703c6b79c0cf84ac31f6670da61848622"
+      "sourceHash": "aac034aea1a910eb591bceca9003d70d880692133b3eb21780f9eadc57ad2fcb"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-listRestoreSnapshotJobs.md",
-      "sourceHash": "46eb5e54833f3450608d1c5926a7d8437812cf7a4ee7808deb9a119210e4c6c3"
+      "sourceHash": "0a9a819ab8e6a8f45defd640135387f8c8629ed0077d9e7ac9c5fd1a28c90dbf"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-listSnapshots.md",
-      "sourceHash": "cb76b4ebcca04d801e2e1d7b02a7b8107896a98e0d35304c31908be35ec6cb09"
+      "sourceHash": "96db2c9a274bb1a580bfc55a8fd481e10dfda7a61841720992e3d0820c355f20"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-pinSnapshotData.md",
-      "sourceHash": "ea335899631895fcc6815b675578a05f0b23e08d2653ef019c0c2f0ace99294f"
+      "sourceHash": "c7802c8ff9baae6e8d6ee578bf1a6d017b9ea21e49c23f695bc4554912651b24"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-restoreSnapshot.md",
-      "sourceHash": "4e41818861ad775f166a6a65f8f8d3f209c2629dfb8a42673ce00c63be142905"
+      "sourceHash": "b1b6b0b1af04bc93d162a73edfd3c3661a6c3732232e9b4c343229e6ae038431"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-unpinSnapshotData.md",
-      "sourceHash": "5ce7f0d1b1fb742a1c4074144652e3d1e14966cafb2abfd218366bddd9508877"
+      "sourceHash": "783ee5cbad275cd4b57309503d5b355ee0524e4b9764240b59f380bacf0b00bc"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-FunctionChain.md",
-      "sourceHash": "0fb4537b9d56b882b4f78e6ba7dd2a13324d1ab928c2f2887234c5e93b3c8eb4"
+      "sourceHash": "3a62561d846cc9890d06db6841b3b910a7682dcd04874bf7b80e8d6bf7ce9214"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-FunctionScore.md",
-      "sourceHash": "3a80eb856900a8782208c0d63d612f60cf1abc7fa79524586badca138b1848b3"
+      "sourceHash": "f45dc90146a28b035bc4f25d1bbd70b15811e18b5b50c31277cf5eaa16307efe"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-Highlighter.md",
-      "sourceHash": "4ea437d668c960bb39a9804ba9b443b2b166c6721d58eaa470f18b93e8d15671"
+      "sourceHash": "3d46a8279595dc3a738c041d6be3fcd24c6533e328dc9e6cd122de8a117a8a62"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-NumberArrayId.md",
-      "sourceHash": "a560a2b31435f2c4c0856340bfb27dba2aa5e4ee7e7190b6752026ea46e65ffa"
+      "sourceHash": "73afe2877ec44e6219990ce00f99361c6f1fbbdb25d50f8ca7ec1702829cb0e8"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-OrderByFields.md",
-      "sourceHash": "b1f44c6690970cffd2f75df30768002cce1229ea50f1c824067ebc2de7e23639"
+      "sourceHash": "666059a14370c779c0672aeb3d09679df120262ceac8067000ce73ce53298219"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-OutputTransformers.md",
-      "sourceHash": "3fb66e72209a3005def10427603a8bbedf6b8b2c4545b88c76a01c96e6f6461d"
+      "sourceHash": "c2ce2cc2ed573d531398852db3e90598249234771724b7f5852224c3447b3d48"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-RerankerObj.md",
-      "sourceHash": "26a67eb338efac3c507d971712556ecd1e7f01091d89c8cac9004ad50b90d347"
+      "sourceHash": "68cd581e1c8c6563f4c96b17a35aeb6b38200cca1ecbfbe46d1f21f81a1cb928"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-RowData.md",
-      "sourceHash": "b732aa12aea94b373446887dbbe58f7d1970e765a341ec57f6187e23586489b6"
+      "sourceHash": "b02fdc649d2c0435c38f6190729c122f0aee36ce321e43bc123d7e3c4cd4e4e9"
     },
     {
       "manual": "node",
@@ -4315,67 +4315,67 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-StringArrayId.md",
-      "sourceHash": "18749f82cc9225d87b2dcb9d2061d263bbc5e2c48b2131aba01be34f5be8036a"
+      "sourceHash": "9ce30a77cada59298bc97896a9bd88f65f6f13cc5faa8a7d94a031efc271e3cc"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-count.md",
-      "sourceHash": "18af42ca11891671000a8eac31caec26642f0ed7c8263a98bfda80fafd930a9e"
+      "sourceHash": "bf3352f3d9a46c623eb805f956e73228033384e4afa033a3cd10a05e3fefef99"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-delete.md",
-      "sourceHash": "307555b4a9dcb6f319600fbe796c64457378dd6ac74c082acabc34c30f15339f"
+      "sourceHash": "3b16e9125c2c99bf03ac0018e6b2f92b2edbf4cb23b13f79c715819c6496beca"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-deleteEntities.md",
-      "sourceHash": "d989fdf9148afd0343e283a3f9ef5416a046d9f319faeca7fde0b128b242e08e"
+      "sourceHash": "9f2a900bdf0c7c42135627b96229a993f1b177cea9d68a50ed9bf96373c0b40a"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-get.md",
-      "sourceHash": "562e56c9c61ec56b19ed8c02bd48faeff0228cae38e8bbf5a09d461f6ac8be91"
+      "sourceHash": "73e6c1a65cd56e1fb36125a212a9cfdf7b692f55853c46a2b5c92bd975848aef"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-getMetric.md",
-      "sourceHash": "0957068fb60eb06d07a54d4ea6a56480eb14f193982d52ec7f9201b74bf990c9"
+      "sourceHash": "c4383eae5ff0de237c17568c553baba812f8e7e5b4f44e92106fb7970654a015"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-hybridSearch.md",
-      "sourceHash": "c99d422e0aa5318ff4dc28a977fbb8c5946333f7f5a0608bba525d831e8bc1fa"
+      "sourceHash": "82134fbb9f19f73d60ba9fc2fdf42c632c8601d64269b600b21c8821d395a10d"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-insert.md",
-      "sourceHash": "170bae549cf49322104568a7384a5cfb1682dee215cbd14e30d08edea90ce88d"
+      "sourceHash": "a57e9a68fff5a501cef1bc463418220976c689086b66cec2f8ca35dc9793a887"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-query.md",
-      "sourceHash": "dd05e6569f84eecf80e911643a03c073478cf329bdbf7bebe669738ead911727"
+      "sourceHash": "b311d45cc5b559e308fd9a0995cb41fb7aa61c73fda1d279cf815bb422a922aa"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-queryIterator.md",
-      "sourceHash": "d7c36d99fb6ba1881640f203d18c1df650645f0fceb14a6c0ea84094af7771a7"
+      "sourceHash": "64d67a6ae604617ed3b7cceccfd9be09cd6a2def3795adf516607b550e95600f"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-search.md",
-      "sourceHash": "44a5d496c5f263990f99cee2f5f53d32d0788d5b97b795221e47a428fa44be05"
+      "sourceHash": "a2407c04f8cbd20f8e03ea75886e9a9deb2bf194cc61ba4c6d78e86f3f096171"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-searchIterator.md",
-      "sourceHash": "fc72eb583a689f08818586a19bb877abab83d9a7adc7aa8bb8140c8b2c6c4809"
+      "sourceHash": "1181cadb0baa5571a0049301fa7e51c4df8cb23a995c4b23e7f89f3b70ad4994"
     },
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-upsert.md",
-      "sourceHash": "2b0c066d6935bb3c5e5452adf6a2dc44ce2ea2fb041a2c8dd9d43e063e5d6889"
+      "sourceHash": "eaf5239372879abf642cba196fc26da44a6580a2be12bf39f5898cf1a9a9c136"
     },
     {
       "manual": "node",
@@ -7735,12 +7735,12 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Authentication/Authentication-describe_role.md",
-      "sourceHash": "f935441c376d7618a27b35713741ec8f47db751e9942f056c0593368b7cee6ad"
+      "sourceHash": "a03bbaacb15b6d6503d58035aa2f96f07d7668352cc849a08249ec85b1ba21a2"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Authentication/Authentication-describe_user.md",
-      "sourceHash": "62b7dccb3cdf25325fb3c87a050671db5699dd64d8f5b6cc179e27ab80c08dc7"
+      "sourceHash": "d7185d04f988c4fbad3e1996163c68ea8e0f4f3c5926214b3c1a2decc02c9866"
     },
     {
       "manual": "rust",
@@ -7770,17 +7770,17 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Authentication/Authentication-list_privilege_groups.md",
-      "sourceHash": "b397283f274d55c33f7c185ff2710da28a461f803d3171f33daa225901be8885"
+      "sourceHash": "a833b4e764fc4340e797b3cbea6c1f99a3e557e858630c83cb9048de19e1e533"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Authentication/Authentication-list_roles.md",
-      "sourceHash": "62efee554d12a4a7779690636fb0b135b4426ea5c27b1f399d1dae371a041e97"
+      "sourceHash": "c9b90bf0a2664fc18d994fc44b6f28ce0197bff9a6aad2c12d5b63d7066dccc4"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Authentication/Authentication-list_users.md",
-      "sourceHash": "8ccaf421e05d4a93181a3b6b6dca77bcc410238e43bce101b79311ad48b29556"
+      "sourceHash": "1e555a16b084be1774d63b8c3789adbfdb37c0a1c7eee19001f58b01ec88f121"
     },
     {
       "manual": "rust",
@@ -7815,7 +7815,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Client/Client-ConnectConfig.md",
-      "sourceHash": "8f381a18d4176339bd298c60fdfcb7f15c66e0e1d65a2a67d0a5b961aca93e4f"
+      "sourceHash": "ac861580985dc0520ab337d60461e638481d212394ddff9f701b74940760c680"
     },
     {
       "manual": "rust",
@@ -7825,22 +7825,22 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Client/Client-RetryConfig.md",
-      "sourceHash": "77f74789d75fe90486b4cad33e1b8e9df60bc29c338213ae18a5528f61f5be83"
+      "sourceHash": "c3250f1ac6722a3f6509e0d258e4088d598dc787ccda26854b04f45ec3a274bb"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Client/Client-TelemetryConfig.md",
-      "sourceHash": "d915aadb45118cde753b2345e04f55346fecb6f9f34d7efd4f3f536e95cd0219"
+      "sourceHash": "3f2a10c7a07811b8d59120a9b54e6d08180237936449519dba95148e5c3a9002"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-CollectionDesc.md",
-      "sourceHash": "ab6642f28c941f25920f77e6c2abfbc26186b8ba95a689fa7b7bc26802c6f1c3"
+      "sourceHash": "3ae46ff013d9ce4fc8fd7bbc78b1cc4974cd1d71b6af0bb153ba7de36401f87d"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-CollectionSchema.md",
-      "sourceHash": "25b47e34b9fde9cae67208fdf74c403b25483826cbfe5f939dbb257e5c0f7408"
+      "sourceHash": "6a229869709fd61e2bc475a0d2dd340957d7f73643a6cd827beb11e8d9e8a177"
     },
     {
       "manual": "rust",
@@ -7855,7 +7855,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-FieldSchema.md",
-      "sourceHash": "b4f3d8b4b79bfc3a06ab197a8582eaa0d5a5be37d5bcae47dbd975bd11819855"
+      "sourceHash": "517abb83724c6b506fdfc71d0b1aef767340ac21d5a2cfc4e9da1e942d4b260a"
     },
     {
       "manual": "rust",
@@ -7865,12 +7865,12 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-IndexParam.md",
-      "sourceHash": "a97c1e4d4fbaf75515bd9abc9cde04e2c4ec3a7704c60ebe61c7e87e70d4bc8f"
+      "sourceHash": "c3e378625b312135a4ac88ab605c903c721292dd491fee9ba318064b16d5dff5"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-StructFieldSchema.md",
-      "sourceHash": "3e3ba9d5f6fb43dea10f5e858a45f18ff3b41e593cd5dbd6ec297c7d925484a7"
+      "sourceHash": "ebaa689bcfa98c5127d17983ee257dd12191e72ec5fe122d83bf58b2b7d7b877"
     },
     {
       "manual": "rust",
@@ -7915,7 +7915,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-batch_describe_collections.md",
-      "sourceHash": "947c855336287272473b6b2d5516c5c43c0c58d15fdb93ba7bcc58c994b76bd4"
+      "sourceHash": "dca8dd6f49ce6eb45380ad5a6c000a58ecd90d6c72e24741cf7548f1f0803614"
     },
     {
       "manual": "rust",
@@ -7930,12 +7930,12 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-describe_alias.md",
-      "sourceHash": "daf1d8dd2261fc2d1a8cf589f366a8b05b50e41593ae3fb11bef3f62215257c2"
+      "sourceHash": "4fa058ecf3d5493de219fc46ffd4bb13a6f75d6f4ceb9bdd1a0a69bcde81658b"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-describe_collection.md",
-      "sourceHash": "c63d6611b335fc866fedee48ab6a679ecf2226f5408320ff351263189bbf7662"
+      "sourceHash": "f8f884ca72ff99b4b04416829971e5a06ceff7095821ace678a071736d4ad293"
     },
     {
       "manual": "rust",
@@ -7975,27 +7975,27 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-get_collection_stats.md",
-      "sourceHash": "3dc0fb7d341e2b7559257969a9bb911f94dab0fed60e38ec8926ecbfce3fced0"
+      "sourceHash": "6632e070a80df83d304e05d38131f4f9ad4f0e288d6e56cf777febd48032e8be"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-get_load_state.md",
-      "sourceHash": "8bfbdb109fbbb2ac6e8066463c05c18e34c1467ecf120598b8060c19fdfed157"
+      "sourceHash": "c15d6ac848f744e66466021ca0c59dd87887ccae242a1c7f4cddacb48db454ac"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-has_collection.md",
-      "sourceHash": "348acbc8093fc45a3777f598e7bd70cb1df6025c3dff2819acdb22f866fa84c0"
+      "sourceHash": "a222e8c22cb4a905d6cc64371a6fa8471880a26d374b6f8e146bd810ab4ad614"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-list_aliases.md",
-      "sourceHash": "85efb279e967fdd3dd272cd55ab5bad55adc2e52157dd87905a45449ce70472d"
+      "sourceHash": "21a7a9e48246d3f8f463c4f9cb98298b5652f31c3cfbc95923802a397863ccd1"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-list_collections.md",
-      "sourceHash": "18ae701a4c8a26a8a7069254545ee4d29fc5400844e25723a44f5599a11d0aa9"
+      "sourceHash": "4fad97b0db4b4ec53cee6fea65b4bfb3a91fc77d2b42ef1da906399f500360ca"
     },
     {
       "manual": "rust",
@@ -8025,32 +8025,32 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-BoostRerank.md",
-      "sourceHash": "b5c8a3ddd88d08c5187f7c72457c5f73f545d043f122668413f87a4eba167444"
+      "sourceHash": "0702995ae7d8c8d8b649a310eab880fcb09caf0df170fc83290f36f79d57398b"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-DecayRerank.md",
-      "sourceHash": "af3b23293c199e06eabbe487f02099416b2886650830c9c99e4322b5bc411238"
+      "sourceHash": "af4c1eeeb8417bec87ea3c03c6ab72924d41e894c26f22e1ea5ffd292ce7e952"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-Function.md",
-      "sourceHash": "ab5e11a63e2a2aafa87bb909e09ca6184dec61fdecbfbdb79494fc0c6c78b080"
+      "sourceHash": "58dbc873dbf218a12cd411092c27b7a1b9449b72ea258b997f8de2b3af9abccc"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-ModelRerank.md",
-      "sourceHash": "31c7a7edd50981cde7f81fd97793083312ef6a158548b6b00f42ebb85bba98af"
+      "sourceHash": "f55f6cb1372628c2ea5f72e58039ebad9ed155951c37919c93e8eef4640c8680"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-RRFRerank.md",
-      "sourceHash": "5afa2bff9b829a00b2602031bdd3c33d2e0b229797c527db0793059a5cd26a1e"
+      "sourceHash": "594e1691f12acf6ed7cef8a545fec9e4800829befa6ee98db1fdf313cc1f9bfe"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-WeightedRerank.md",
-      "sourceHash": "6021df7c8e37069bc9911d394ad17ff7aff789790623df99ab7a4c90fa2aac25"
+      "sourceHash": "75126f3de5289f95e225183318ab9a614ee525521476297865e61a8203f4c5a5"
     },
     {
       "manual": "rust",
@@ -8060,7 +8060,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/DataImport/DataImport-BulkImportResponse.md",
-      "sourceHash": "b716ea763b2eac574d237d999ef57e0dea9fbbeba0af6e17f5acf106c45e62d0"
+      "sourceHash": "5c72ac8789342e1e7c08b1f5287f543510ae1610de3c742322bcbd7f84611b1a"
     },
     {
       "manual": "rust",
@@ -8095,7 +8095,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Database/Database-describe_database.md",
-      "sourceHash": "ca0d2c9ad0806c6114ecbf3f473a80aa8b56c9f3d5615731045b80b64d4b4d0e"
+      "sourceHash": "f71767831a1b96f55c16c03a3afd69b3579e6cb80c7903d7b2771c82abd5143e"
     },
     {
       "manual": "rust",
@@ -8110,7 +8110,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Database/Database-list_databases.md",
-      "sourceHash": "04c73d0b6ca1902c0c3f308d6b5830d04037639a3a1b54b20b161c0561f18bb5"
+      "sourceHash": "b6f76e7e0b591b75c8734573eab91eb0c2b56c3c34e357e12f7dbb6487000079"
     },
     {
       "manual": "rust",
@@ -8125,7 +8125,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/FileResources/FileResources-list_file_resources.md",
-      "sourceHash": "17193dca8c7f6cec455f9746bff11b435d74e861f7b45e7a12b15d410849f30c"
+      "sourceHash": "57951d33a7ac98e310acad486ecb2d56613b55760b6f55583453beb8c6631198"
     },
     {
       "manual": "rust",
@@ -8135,7 +8135,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-CompactionMerge.md",
-      "sourceHash": "d9608679fa5c881bcb3d055e1b747aebe061b5c9f0eb1d545ad9b8e3f45a86ee"
+      "sourceHash": "66c19a9d796e6e7f7f8dd9aaa18889b211b1bb770e8471acbf4eb97c7c1cb1c9"
     },
     {
       "manual": "rust",
@@ -8145,7 +8145,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-IndexDesc.md",
-      "sourceHash": "c3508e93cd5656754f8e1ef8fc53149eb4bbf59e8ca5a1104c3e89f3b2ad6946"
+      "sourceHash": "7559fa6ef6fa8ed3503dc09c08d67561f3a97a5741503a5b513f49b47ea56dd8"
     },
     {
       "manual": "rust",
@@ -8160,7 +8160,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-RefreshExternalCollectionJobInfo.md",
-      "sourceHash": "185a1971f54f08ec7f4dda5db897b3f5cc0469ea2669a1396ab893e2f3248422"
+      "sourceHash": "808c5bba6b3496749c0ea6891ef0d6cf216f5c275dc388af5d6791f7b393f22b"
     },
     {
       "manual": "rust",
@@ -8175,12 +8175,12 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-check_health.md",
-      "sourceHash": "304357c0f36fa3bf68d191e9614f71c943b68ab5bf481690eba004e0112292ca"
+      "sourceHash": "29f76180c46aa9a7f44193f59bcf4e52e1a62fc0bc9a76a0da403103b32340e5"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-compact.md",
-      "sourceHash": "fd465d3b79d9f0d1a4ba2d0b345a69696e4ec67ae565b205964718a4037eedbb"
+      "sourceHash": "f53d53d40328d19a401387a6a9a0e0a1aa4f790957750ee1bd9cee8f591712b4"
     },
     {
       "manual": "rust",
@@ -8190,7 +8190,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-describe_index.md",
-      "sourceHash": "d211e100bc169bd6232f9eb92271e370b8b7628cd87a60037fe0c41ad48e8f10"
+      "sourceHash": "b4c4b1e6d31f5452afbb323491c6d7defc3cedabeb4f497d33a3882ffb2b05a2"
     },
     {
       "manual": "rust",
@@ -8205,47 +8205,47 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-flush.md",
-      "sourceHash": "5a865c7a86abb799405e52eb59b3890b4c568f9768c06d6d5f3c5ee8d546a216"
+      "sourceHash": "c4637e234cf3d4a5e26872051eebd1d5525fd45667c9e895cd6bd1f2b9100b43"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-flush_all.md",
-      "sourceHash": "2e0bd564094ca821bdf179c255e47c14a6fc799ba0e6a105c565875fc14175da"
+      "sourceHash": "a00c761990194a041768a5969df1c93c192e410ae1b2aa205475cdc3f12fb951"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-get_compaction_plans.md",
-      "sourceHash": "734f291f0eefa35bcf2b09ad812e5943347066731cf2ea5c5ea15b14bf6cbf37"
+      "sourceHash": "8d4542ac9b70eff1b127ecdba580024c21b8ade1aee289549365044f09568923"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-get_compaction_state.md",
-      "sourceHash": "c55db755d3bdf35291f7f8ad30bd1b7a104b78a17926ef2662a3345b295c2d74"
+      "sourceHash": "dc71a06c940e60751b140ce34ba1064aae3766c720b9b63c121ed40c5db81a66"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-get_flush_all_state.md",
-      "sourceHash": "00b8851ed39b03fb4ed444b03e52078b94319e16fdba300a60305a44f1b06111"
+      "sourceHash": "8deeef4853de9fa491a5042761bbd515eb73c164646256e206ced80304259888"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-get_refresh_external_collection_progress.md",
-      "sourceHash": "55e7c6175b557290116baac0d4d96d934a03873b0af92f57c30f73ee0b100ca5"
+      "sourceHash": "08f6508dfe280d26a3c5b4eaeb283be3203a3739b51b878d5f37c15fd0e35065"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-list_indexes.md",
-      "sourceHash": "e20ec15f35235d69192053acf59a957fb5dfe404a00c93498236b662eb774a24"
+      "sourceHash": "3b7ce5fd202ac07f24651def66d41e4b477afbe40e4f1b3bcb4e09b4575b11d5"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-list_refresh_external_collection_jobs.md",
-      "sourceHash": "69e375441679a2c2ea0c0d850d71d086c8e43a7e542be8699e894ead3c243be7"
+      "sourceHash": "f8556fb4fcf15b3bc7eaa8bd4f3dba38adb022b11870258a46e1d8fe52524355"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-refresh_external_collection.md",
-      "sourceHash": "43c9afce8b76e70174d1b5d3ea98370a1d6ebda2cecedc12fc392b1d2284d508"
+      "sourceHash": "804ba8e9b70b3ee3299bdd15ad8eab2d464572d0e7f508ab8dd71d2131a9d398"
     },
     {
       "manual": "rust",
@@ -8255,7 +8255,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-server_version.md",
-      "sourceHash": "ce9801335c8b794a7fcdd75b3bd9f1714242f24d034aa4ab270aef3fd9f5facc"
+      "sourceHash": "0dca29aeb9480cf153953f2004fff569f12efb95dfe305e621f2eeee48eaca9f"
     },
     {
       "manual": "rust",
@@ -8270,17 +8270,17 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Partitions/Partitions-get_partition_stats.md",
-      "sourceHash": "3761f01cf5828a9b7b0b4fed3ae45c7299dda64239677008bfc67f142ffed768"
+      "sourceHash": "a5d7c7d2a1c9b7438cbd33569fbce52bc58279ad46a7d62ba6b5e14e31fb8ba1"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Partitions/Partitions-has_partition.md",
-      "sourceHash": "75d7ac10ac80fd04754e985ac5d7c1f2042a05437bf0b76c636250da96eab63c"
+      "sourceHash": "7889917b164ab6908af1aa609324ca9acf251d34507f407c725c9b4d82aa4433"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Partitions/Partitions-list_partitions.md",
-      "sourceHash": "7a23139a324455949792a8321051e3d3b7a8d8d2dc791724bd725fb7ff84bf6e"
+      "sourceHash": "03345a571d76b6df830d2a4fa0bbadcfb7e3710dc2c88751c329c805c25076e5"
     },
     {
       "manual": "rust",
@@ -8295,7 +8295,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
-      "sourceHash": "e5e5bce2f066eedd7c1d9547dd17bbd9b593614a81656bcb996c84fe6386338f"
+      "sourceHash": "f44e2f80f53d8935a7b1f0fb10a11b30c045ce86fa5a786aaa981a9f251121a0"
     },
     {
       "manual": "rust",
@@ -8310,7 +8310,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-describe_snapshot.md",
-      "sourceHash": "5fb493b3e565c01df8c1e6608ce572482faa95220da3601326c9e8818cc37f5b"
+      "sourceHash": "23cf51cc271fe167cee15b2433d596726804d06955187b7c168e6bd966f254fe"
     },
     {
       "manual": "rust",
@@ -8320,27 +8320,27 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-get_restore_snapshot_state.md",
-      "sourceHash": "661e86dce1c6e71a042570c0248bd911dc502ac78395a27b7b2367bdeb9c03c1"
+      "sourceHash": "89f63bead211bf7c273bb2d7b2c10737ca978ba2d1be822c0e9d1270379b3e31"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-list_restore_snapshot_jobs.md",
-      "sourceHash": "5e3ed131d34197e4e482ed1f8cd74681d68f4c0c6c03c82475b9a6aadf9b1c0c"
+      "sourceHash": "76810b109d736c287de69516da4a05ad68d644505483bda5a02323914b8a9e64"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-list_snapshots.md",
-      "sourceHash": "c48eb6ba5f3d8a09c08b9ae33fd59cc31d14f3f999eca83d9fe6ccc47101fdc4"
+      "sourceHash": "334f933875515a9ab6925dd961653b051cd76f9876c013465c2720d2fa65386c"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-pin_snapshot_data.md",
-      "sourceHash": "d5607e27f99fb6ea7f32f170c6fa56769c90e28e22a76f960c11a756cb1a6b5d"
+      "sourceHash": "f1e53c37d2959484fe28f99ec13fedc2fe601da977c18541312189888ee70376"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-restore_snapshot.md",
-      "sourceHash": "f35dc18b0acb91adab91b047f26acfbfeb3bc6713aa23a3c813af74bcde11bba"
+      "sourceHash": "22f953f97152586c3280ec75d556ef42c922fa12499a1fd60732ba344246e844"
     },
     {
       "manual": "rust",
@@ -8370,7 +8370,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-FieldData.md",
-      "sourceHash": "43dbb1ba6ec3c19653ead39306212a7e5bbf3cf6df284da050c0eea19f1ee7f3"
+      "sourceHash": "40af05835299d0b625c419b762358419ffa6dd56d3350f56b2a3ff9054770de1"
     },
     {
       "manual": "rust",
@@ -8380,22 +8380,22 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-FunctionChain.md",
-      "sourceHash": "f35ecc9bf36c2ae9f0bb121478c74bddeb268d66414574bc43e70fe962f8ac61"
+      "sourceHash": "463b78b656a12026d4b8043c4331d0dbb7081679b77b005093409520a15f7b39"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-FunctionScore.md",
-      "sourceHash": "514ababd356c6a3a4297647c44fb584847f84b41e916f280afdce0f0a9e8770c"
+      "sourceHash": "8350a66cd26d3ac48e359ce0413144a6142b31fcc123c90c21d02fbfe36148ee"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-Ids.md",
-      "sourceHash": "7508362f87c692bd39c421ed8220f2fcc2fe1289b87cf19e4e15aed90dcd654b"
+      "sourceHash": "40ce8bbd2096468f223af05ec71145831041d4065309fc18910adfdbf18d4883"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-OrderByField.md",
-      "sourceHash": "2b5ca77f4f47742a1e8e6b36ed7dc4666edc950194be2250e3d5c34b8a9198b0"
+      "sourceHash": "203cb3c461353e0b4f3737c13c4b8073f259f48d1336cdaab78d4a848263f950"
     },
     {
       "manual": "rust",
@@ -8405,57 +8405,57 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-SearchVectors.md",
-      "sourceHash": "ff8ad8aeb02495bda5cb2702db40ab79959234279298f86e97c4e80d9bf07706"
+      "sourceHash": "b3ca4c8924f3b73ccb5f965d5f72ec332ef9e36719bd0ebeadc4050dcdb46bfa"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-delete.md",
-      "sourceHash": "330307076c37034d388141cc2d68a43d09a40fde8305800cb8ffb1b746b83d00"
+      "sourceHash": "e56f28cfb6377e9af215c51d4ac20418fb1048e56c5829ea896bfb2558a41c09"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-get.md",
-      "sourceHash": "c6f51d3ee1fb19dbb0d15be442adfad43b076db918690e6844b5f2a878b32fa9"
+      "sourceHash": "680507b752cd2b246121d83e14c88da7a5eca8d0c4b9d999e76a4b69209bad1c"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-hybrid_search.md",
-      "sourceHash": "91cfdc53c0078e83c6de2c857efce2c174891f663687eb18816b8698b5ddf666"
+      "sourceHash": "f59d12c4a6341c65d35988ac24215d09742e20bf4c5f63fac35ee2e5e5d0b653"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-insert.md",
-      "sourceHash": "032ae1e1dfe2ca85d46165140108df3c9dcd25a739d45e8d1d3c9573480d9059"
+      "sourceHash": "0159f6a57e07c38ff67eb188b6eed4c7a21f8f08834d88f117dc73878bb7719f"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-query.md",
-      "sourceHash": "120d154c12ac54e2813ae55c8956bf39787aa8c49e9c1635f3494361fb909b72"
+      "sourceHash": "888d5872153796993a10b7478ee7d9f5362346449e753094b7aa6133c2c58d50"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-query_iterator.md",
-      "sourceHash": "32beaa1185378c2dbd1fa7ccd40df17ddfdf5c1277106c93560727fce405b851"
+      "sourceHash": "7be50e0f13cdbfba43eed214da4a593e1cd4573eef0eaf286a5a9bb6cb1c0516"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-run_analyzer.md",
-      "sourceHash": "091b893beaa761672ea5d30690cc5e8746e6005c9d7af0035f700a79a12360e9"
+      "sourceHash": "7f2e38183b3d444eb06cc3b5fb5700333ff9fc5368c59e517929cc3e301d9e40"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-search.md",
-      "sourceHash": "809c4e5133c7353d44fa465b81a662d1104ddf96635f3a09d87f7fcaa7d9067c"
+      "sourceHash": "3921e289959dbc21b56998b51c4350dd450fbf5ecc30ac0a6a2250bf1c0af451"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-search_iterator.md",
-      "sourceHash": "00c39af34c0092ba92b844ee16138ea4f028097c35f3f1dce6751f08c7673c53"
+      "sourceHash": "0f0ea47e10f452aa6c11600a5e413456060ca21f369547ae9027a437b264f809"
     },
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-upsert.md",
-      "sourceHash": "8d3ab20fa7995951e91a2092b8e8ccf2488cc82d53627635fb47c529eb751645"
+      "sourceHash": "dfea1b4cae320db18a986ae9c3a4bc5a3bb7ee960f558fdcc0808bfb610b2f69"
     },
     {
       "manual": "rust",
