@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "page_id": "inverted-index-type",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "inverted-index-type",
+    "dev_commit": "3aa195ab15ecbfbeda3fce24c5669741ea99c475",
+    "en_path": "content/en/guides/tutorials/development/index/scalar-index/inverted-index-type.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/inverted-index-type.json",
+    "file_sha256": "8da82d4653fc1d81f37b49e1a09a6b286c3083118e3aa4a3bb682456293e7160",
+    "channels": {
+      "current_sha256": "7cc5b54046a881876fc935eb1062d827127bab887fe0bbb1759877dc64f6bedb",
+      "next_sha256": "0d32646943741ff5cf5987ed41673d2a1b9e44969ca4fd7b8d4705cc015f2801"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "663293c513392c1760da483a2675a076831b19599e8cf10d2459c2d41c16ac99",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T01:53:13.962Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "4d128a7f5ea885f26bf8c1c13dfb3dbf550de71b4c069fcc74120b1cd515b1cd",
+      "zh_sha256": "1a1c1285c05ddd82dd986e09fcf76375437807ff516c13f1e7caec241ba60655",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "46f0e19eb12e3490beeeab57c4d88bfcc63f4a62b3a4817431dc0476435f69d6",
+      "zh_sha256": "fe29fad4c95774d7aa12ad272227657b748a57f2b451d7326de99c152d5ab02c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-inverted-index",
+      "en_sha256": "69d5996f3262a497bc039302d2d1b74342910d7b6e5ac6ef29c53316eb9f65d4",
+      "zh_sha256": "955070672bb4ae9a6e3633e2a7f8ec1de5840baede0aa649cf2bbcdb47becf24",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "91d24ac1cc4ad69a37f4eae9400c096d998b451db706f1fc62ebed358d027c15"
+        }
+      ]
+    },
+    {
+      "anchor": "drop-an-index",
+      "en_sha256": "6080cd77e353fcbbfb01fbddfb048e4819dd8e1075acbe72a9804bbd8d715cf2",
+      "zh_sha256": "411fd5fcda32a4bfcd084582b5c9158fd023cb409fdfe538d457bee89cff2eb7",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "c46baa35cb6abe11937c5b41cba249eb6c96e18c162e9db4028dbc6239fd66e9"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "ca794ee197c3f6c625baf28485d82973b09715370856cf1967488650ed4a66ed"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "a7178d279cd9bc3bbeaffb0418a1b2283b6ce9476dc8a6c3f021cc0b1d76fc50"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "7ee31df61ee2d37626cc401d93cba141669e508530bd0a59c9c381f1b78b54e6"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": false,
+          "en_sha256": "bd314954537102534edbe554f80a3c209dad1531518ed9040f262a948942413b"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "34f6e00bdbe93cb03c5b55e702957052995cd87ec6dfda68b09719ef6f8f9ccf"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "0e894d21d24637d4483b12ce8342f3d928fbb312ecad2a6023b3d26c5968ee94"
+        }
+      ]
+    },
+    {
+      "anchor": "limits",
+      "en_sha256": "8aa4ea4b6a6ccf7c80ae345de958703b52b89bf674ad17ec6a72e0e13f5f8888",
+      "zh_sha256": "66c28310181dd85280f073409dcaef76a0d0acf29494c1efd97ade70405b22e4",
+      "code_blocks": []
+    }
+  ]
+}

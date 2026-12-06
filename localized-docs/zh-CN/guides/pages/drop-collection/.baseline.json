@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "drop-collection",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "drop-collection",
+    "dev_commit": "3aa195ab15ecbfbeda3fce24c5669741ea99c475",
+    "en_path": "content/en/guides/tutorials/development/collection/drop-collection.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/drop-collection.json",
+    "file_sha256": "a1566e7f780bbc31f400aa60ba90aceefed109887d405ad1477f526e5f1a0a77",
+    "channels": {
+      "current_sha256": "31e0b9803cc6d53e7b087de1dd5788c4d155a5c453b611baf9a25b9f4fb94f4a",
+      "next_sha256": "31e0b9803cc6d53e7b087de1dd5788c4d155a5c453b611baf9a25b9f4fb94f4a"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "546b73d7b14e09edf6b4a0ae0cda1794dede39b95b0cecc293905ec4592d4306",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T01:53:17.029Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "e1f8fc378531700a92de77369d2f27bfe260b0696bf1308a4f541d184ac24598",
+      "zh_sha256": "53b683eb86ba3876cf7503c90f05e587365365a0e208bc84a6f43629220707e1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "examples",
+      "en_sha256": "8248e68746faf08c67fe055c9243517cee700ba401dc7aa332410639c1f017ff",
+      "zh_sha256": "a9b5a57cf9c546c21bb6e0cd6d4a89327c5be8c4cfd988c5270b34240db3ecaa",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "06bd8b6f46edfff958e39cf0e580b16a4550d15d326a976382223f140d6a46b9"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "c2d174b7b223526811cca0b1e761346951058ec4442259937926c06ffd203f3a"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "3b9fce5e573183eb73388fe0409fdc1b77872aa6def7a56c59d3a7b56a929b87"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": true,
+          "en_sha256": "454b042df3c600fa50114f6af60dbbab260b31f4ead51ee8c688c198f341b05f"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": false,
+          "en_sha256": "636b0264c7ad69838970c2b2b79243abfdf8dc420e121cbf97ee88c4ec5a5016"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "881ed959f6d12571fb0003de8668e15ae2e128316092e48ae795dfd28e843d0d"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "2e3ced85d990d17fbf211cd2fa33037db5c027c52264fefae36f1e827f5f21da"
+        }
+      ]
+    }
+  ]
+}
