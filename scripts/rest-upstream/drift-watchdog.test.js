@@ -8,6 +8,7 @@ const {runWatchdog, renderWatchdogMarkdown, watchdogCardStatus, resolveHeadSha, 
 
 const ROOT = path.join(__dirname, '..', '..')
 const INDEX = path.join(ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'index.js')
+const {fetchStub, jsonResponse, recordingFetch} = require(path.join(ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'testing'))
 
 function writeLock(dir, sources) {
     const lockPath = path.join(dir, 'lock.json')
@@ -28,20 +29,6 @@ function lockSource(overrides = {}) {
         ...overrides,
     }
 }
-
-function fetchStub(routes) {
-    return async url => {
-        const route = routes.find(([pattern]) => url.includes(pattern))
-        if (!route) throw new Error(`unexpected fetch: ${url}`)
-        const [, response] = route
-        return response
-    }
-}
-
-function jsonResponse(body) {
-    return {ok: true, status: 200, json: async () => body, arrayBuffer: async () => Buffer.from('{}')}
-}
-
 
 const TAGS_ROUTE = ['/repos/milvus-io/milvus/tags', jsonResponse([
     {name: 'v3.0.5'}, {name: 'v3.0.4'}, {name: 'v2.6.26'}, {name: 'v2.5.14'}, {name: 'v2.4.17'},
@@ -204,10 +191,7 @@ test('checkMilvusTrackCoverage flags upstream minor lines no fragment manages', 
 // X-GitHub-Api-Version — and a failed request names the URL and status.
 test('the GitHub JSON read sends Accept and the bearer token only, with no api-version header', async () => {
     const requests = []
-    const fetchImpl = async (url, init) => {
-        requests.push({url, headers: init.headers})
-        return jsonResponse({sha: 'c'.repeat(40)})
-    }
+    const fetchImpl = recordingFetch(fetchStub([['/repos/o/r/commits', jsonResponse({sha: 'c'.repeat(40)})]]), requests)
     await resolveHeadSha(fetchImpl, {repository: 'o/r', ref: 'master', token: 'secret'})
     await resolveHeadSha(fetchImpl, {repository: 'o/r', ref: 'master'})
     assert.deepEqual(requests, [
@@ -227,11 +211,11 @@ test('a failed GitHub request names the URL and status under GITHUB_API_FAILED',
 test('the release-track tag read is one page, however full that page is', async () => {
     const requests = []
     const fullPage = Array.from({length: 100}, (_, index) => ({name: `v2.4.${index}`}))
-    const coverage = await checkMilvusTrackCoverage(async url => {
-        requests.push(url)
-        return jsonResponse(fullPage)
-    }, {managedTracks: ['2.6.x']})
-    assert.deepEqual(requests, ['https://api.github.com/repos/milvus-io/milvus/tags?per_page=100'])
+    const coverage = await checkMilvusTrackCoverage(
+        recordingFetch(fetchStub([['/repos/milvus-io/milvus/tags', jsonResponse(fullPage)]]), requests),
+        {managedTracks: ['2.6.x']},
+    )
+    assert.deepEqual(requests.map(request => request.url), ['https://api.github.com/repos/milvus-io/milvus/tags?per_page=100'])
     assert.deepEqual(coverage.upstreamTracks, [{track: '2.4.x', latestTag: 'v2.4.0'}])
     assert.deepEqual(coverage.newTracks, [])
 })

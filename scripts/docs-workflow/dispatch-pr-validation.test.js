@@ -15,23 +15,11 @@ const {
   run,
   validatePlan,
 } = require('./dispatch-pr-validation')
+const {fetchStub, jsonResponse, recordingFetch} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'testing'))
 
 const HEAD_SHA = 'a'.repeat(40)
 const BASE_SHA = 'b'.repeat(40)
 const NOW_MS = Date.parse('2026-11-23T08:00:00.000Z')
-
-function jsonResponse(body) {
-  return {ok: true, status: 200, json: async () => body}
-}
-
-function fetchStub(routes) {
-  return async url => {
-    const route = routes.find(([pattern]) => url.includes(pattern))
-    if (!route) throw new Error(`unexpected fetch: ${url}`)
-    const [, response] = route
-    return typeof response === 'function' ? response(url) : jsonResponse(response)
-  }
-}
 
 function pullFixture(overrides = {}) {
   return {head: {ref: 'rest-upstream-refresh/milvus-data-plane-db1ba1974', sha: HEAD_SHA}, base: {ref: 'master', sha: BASE_SHA}, ...overrides}
@@ -39,9 +27,9 @@ function pullFixture(overrides = {}) {
 
 function routesFor({pull = pullFixture(), siteRuns = 0, sharedRuns = 0} = {}) {
   return [
-    ['/repos/o/r/pulls/1414', pull],
-    [`/repos/o/r/actions/workflows/${SITE_VALIDATION_WORKFLOW}/runs?`, {total_count: siteRuns, workflow_runs: []}],
-    [`/repos/o/r/actions/workflows/${SHARED_DOCS_VALIDATE_WORKFLOW}/runs?`, {total_count: sharedRuns, workflow_runs: []}],
+    ['/repos/o/r/pulls/1414', jsonResponse(pull)],
+    [`/repos/o/r/actions/workflows/${SITE_VALIDATION_WORKFLOW}/runs?`, jsonResponse({total_count: siteRuns, workflow_runs: []})],
+    [`/repos/o/r/actions/workflows/${SHARED_DOCS_VALIDATE_WORKFLOW}/runs?`, jsonResponse({total_count: sharedRuns, workflow_runs: []})],
   ]
 }
 
@@ -70,20 +58,20 @@ test('parseArgs requires a numeric --pr and accepts boolean flags', () => {
 
 test('fetchPull accepts exact API SHAs and fails closed on anything else', async () => {
   const options = {apiBase: 'https://api.github.com', repository: 'o/r', token: 't', prNumber: 7}
-  const pull = await fetchPull(fetchStub([['/pulls/7', pullFixture()]]), options)
+  const pull = await fetchPull(fetchStub([['/pulls/7', jsonResponse(pullFixture())]]), options)
   assert.equal(pull.headSha, HEAD_SHA)
   assert.equal(pull.baseSha, BASE_SHA)
   assert.equal(pull.headRefName, 'rest-upstream-refresh/milvus-data-plane-db1ba1974')
   await assert.rejects(
-    fetchPull(fetchStub([['/pulls/7', pullFixture({head: {ref: 'x', sha: 'a'.repeat(39)}})]]), options),
+    fetchPull(fetchStub([['/pulls/7', jsonResponse(pullFixture({head: {ref: 'x', sha: 'a'.repeat(39)}}))]]), options),
     {message: /no exact head sha/},
   )
   await assert.rejects(
-    fetchPull(fetchStub([['/pulls/7', pullFixture({base: {ref: 'master', sha: ''}})]]), options),
+    fetchPull(fetchStub([['/pulls/7', jsonResponse(pullFixture({base: {ref: 'master', sha: ''}}))]]), options),
     {message: /no exact base sha/},
   )
   await assert.rejects(
-    fetchPull(fetchStub([['/pulls/7', pullFixture({head: {ref: '', sha: HEAD_SHA}})]]), options),
+    fetchPull(fetchStub([['/pulls/7', jsonResponse(pullFixture({head: {ref: '', sha: HEAD_SHA}}))]]), options),
     {message: /no head ref/},
   )
 })
@@ -280,10 +268,7 @@ test('safeOutputPath rejects absolute and escaping paths', () => {
 test('the pull record is read with the pinned api-version header, and a failed request names the URL and status', async () => {
   const options = {apiBase: 'https://api.github.com', repository: 'o/r', token: 'secret', prNumber: 7}
   const requests = []
-  await fetchPull(async (url, init) => {
-    requests.push({url, headers: init.headers})
-    return jsonResponse(pullFixture())
-  }, options)
+  await fetchPull(recordingFetch(fetchStub([['/pulls/7', jsonResponse(pullFixture())]]), requests), options)
   assert.deepEqual(requests, [{
     url: 'https://api.github.com/repos/o/r/pulls/7',
     headers: {Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', Authorization: 'Bearer secret'},

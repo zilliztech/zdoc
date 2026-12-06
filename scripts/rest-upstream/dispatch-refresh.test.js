@@ -4,6 +4,7 @@ const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 const {run, refreshBranchRegex, FAILURE_BACKOFF_MS} = require('./dispatch-refresh')
+const {fetchStub, jsonResponse, recordingFetch} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'testing'))
 
 const NOW_MS = Date.parse('2026-11-09T04:20:00.000Z')
 
@@ -33,19 +34,6 @@ function reportSource(id, overrides = {}) {
     diffDigest: 'sha256:' + 'c'.repeat(16),
     ...overrides,
   }
-}
-
-function fetchStub(routes) {
-  return async url => {
-    const route = routes.find(([pattern]) => url.includes(pattern))
-    if (!route) throw new Error(`unexpected fetch: ${url}`)
-    const [, response] = route
-    return typeof response === 'function' ? response(url) : response
-  }
-}
-
-function jsonResponse(body) {
-  return {ok: true, status: 200, json: async () => body}
 }
 
 function routesFor({headRefs = [], failedRunUpdated_at = null, masterLock = null} = {}) {
@@ -376,13 +364,6 @@ function planArgv(dir, name) {
   ]
 }
 
-function recordingFetch(routes, requests) {
-  return async (url, init) => {
-    requests.push({url, headers: init.headers})
-    return fetchStub(routes)(url)
-  }
-}
-
 test('the single-flight listing pins the api-version header and walks page numbers until a short page', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dispatch-refresh-'))
   try {
@@ -392,10 +373,10 @@ test('the single-flight listing pins the api-version header and walks page numbe
     const {plan} = await run({
       argv: planArgv(dir, 'paged'),
       env: {GITHUB_REPOSITORY: 'o/r', GH_TOKEN: TOKEN},
-      fetchImpl: recordingFetch([
+      fetchImpl: recordingFetch(fetchStub([
         ['/repos/o/r/pulls?', url => jsonResponse(pullPage(pageOf(url)))],
         ['/repos/o/r/actions/workflows/', jsonResponse({workflow_runs: []})],
-      ], requests),
+      ]), requests),
       nowMs: NOW_MS,
       dispatchFn: () => {},
     })
@@ -418,9 +399,9 @@ test('ten full pages of open pulls fail closed instead of judging single flight 
     await assert.rejects(() => run({
       argv: planArgv(dir, 'full'),
       env: {GITHUB_REPOSITORY: 'o/r', GH_TOKEN: TOKEN},
-      fetchImpl: recordingFetch([
+      fetchImpl: recordingFetch(fetchStub([
         ['/repos/o/r/pulls?', () => jsonResponse(Array.from({length: 100}, () => ({head: {ref: 'feature/x'}})))],
-      ], requests),
+      ]), requests),
       nowMs: NOW_MS,
       dispatchFn: () => {},
     }), {message: 'GITHUB_API_UNEXPECTED: o/r has more than 1000 open pulls; refusing to evaluate single-flight on a partial listing'})

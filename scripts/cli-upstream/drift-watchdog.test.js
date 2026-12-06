@@ -9,29 +9,23 @@ const test = require('node:test')
 const {compareVersions, exitCodeFor, latestPublishedRelease, parseVersion, renderWatchdogMarkdown, runWatchdog} = require('./drift-watchdog')
 
 const LOCK = path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'cli', 'meta', 'upstream', 'cli-upstream-lock.json')
-
-function json(body, status = 200, headers = {}) {
-    return {ok: status >= 200 && status < 300, status, headers: new Map(Object.entries(headers)), json: async () => body}
-}
-
-function jsonWithNext(body, next) {
-    return json(body, 200, {link: `<${next}>; rel="next"`})
-}
+const {fetchStub, jsonWithNext, jsonResponse, recordingFetch} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'testing'))
 
 // Minimal GitHub API double: the watchdog only reads tags, one commit and one
 // path-scoped commit listing.
 function fakeFetch({tags, tagPages = null, pinExists = true, headCommit}) {
-    return async url => {
-        if (url.includes('/tags?')) {
-            if (!tagPages) return json(tags)
-            const page = Number(new URL(url).searchParams.get('page') || '1')
-            const body = tagPages[page - 1] || []
-            return page < tagPages.length ? jsonWithNext(body, `${new URL(url).origin}${new URL(url).pathname}?per_page=100&page=${page + 1}`) : json(body)
-        }
-        if (url.includes('/commits?')) return json([{sha: headCommit}])
-        if (/\/commits\/[a-f0-9]{40}$/.test(new URL(url).pathname)) return pinExists ? json({sha: 'x'}) : json({message: 'Not Found'}, 404)
-        throw new Error(`unexpected fetch: ${url}`)
+    const tagPage = url => {
+        const page = Number(new URL(url).searchParams.get('page') || '1')
+        const body = tagPages[page - 1] || []
+        return page < tagPages.length
+            ? jsonWithNext(body, `${new URL(url).origin}${new URL(url).pathname}?per_page=100&page=${page + 1}`)
+            : jsonResponse(body)
     }
+    return fetchStub([
+        ['/tags?', tagPages ? tagPage : () => jsonResponse(tags)],
+        ['/commits?', () => jsonResponse([{sha: headCommit}])],
+        [url => /\/commits\/[a-f0-9]{40}$/.test(new URL(url).pathname), () => (pinExists ? jsonResponse({sha: 'x'}) : jsonResponse({message: 'Not Found'}, {status: 404}))],
+    ])
 }
 
 const PIN = '47bf1fe181930de0a160636dc1c98c63e31e5216'
@@ -103,7 +97,7 @@ test('a deleted pin commit fails closed', async () => {
 })
 
 test('a failing GitHub response surfaces as an API error', async () => {
-    const fetchImpl = async url => (url.includes('/tags?') ? json({message: 'rate limited'}, 403) : json({}))
+    const fetchImpl = async url => (url.includes('/tags?') ? jsonResponse({message: 'rate limited'}, {status: 403}) : jsonResponse({}))
     await assert.rejects(() => runWatchdog({lockPath: LOCK, fetchImpl, tokens: {private: 't'}}), /CLI_UPSTREAM_GITHUB_API_FAILED/)
 })
 
@@ -134,12 +128,7 @@ test('a published release makes the watchdog exit nonzero; info never does', asy
 // given, and fails under its own error code naming the URL or commit.
 test('the watchdog sends Accept and bearer only, and reads the public tags anonymously without a public token', async () => {
     const requests = []
-    const inner = fakeFetch({tags: TAGS_CURRENT, headCommit: PIN})
-    const fetchImpl = async (url, init) => {
-        requests.push({url, headers: init.headers})
-        return inner(url)
-    }
-    await runWatchdog({lockPath: LOCK, fetchImpl, tokens: {private: 'private-token'}})
+    await runWatchdog({lockPath: LOCK, fetchImpl: recordingFetch(fakeFetch({tags: TAGS_CURRENT, headCommit: PIN}), requests), tokens: {private: 'private-token'}})
     const accept = {Accept: 'application/vnd.github+json'}
     const asPrivate = {...accept, Authorization: 'Bearer private-token'}
     assert.deepEqual(requests, [
@@ -150,9 +139,10 @@ test('the watchdog sends Accept and bearer only, and reads the public tags anony
 })
 
 test('the tag listing follows the Link header for at most five pages', async () => {
-    const requested = []
+    const recorded = []
     const inner = fakeFetch({tagPages: [TAGS_CURRENT, [], [], [], [], [{name: 'zilliz-v9.9.9'}], []], headCommit: PIN})
-    const report = await runWatchdog({lockPath: LOCK, fetchImpl: async url => (requested.push(url), inner(url)), tokens: {private: 't'}})
+    const report = await runWatchdog({lockPath: LOCK, fetchImpl: recordingFetch(inner, recorded), tokens: {private: 't'}})
+    const requested = recorded.map(request => request.url)
     assert.deepEqual(requested.filter(url => url.includes('/tags')), [1, 2, 3, 4, 5].map(page => (
         page === 1 ? 'https://api.github.com/repos/zilliztech/zilliz-cli/tags?per_page=100' : `https://api.github.com/repos/zilliztech/zilliz-cli/tags?per_page=100&page=${page}`
     )))
@@ -161,6 +151,6 @@ test('the tag listing follows the Link header for at most five pages', async () 
 })
 
 test('a pin probe that fails for another reason than 404 is an API error naming the commit', async () => {
-    const fetchImpl = async url => (url.includes('/tags?') ? json(TAGS_CURRENT) : json({message: 'boom'}, 500))
+    const fetchImpl = async url => (url.includes('/tags?') ? jsonResponse(TAGS_CURRENT) : jsonResponse({message: 'boom'}, {status: 500}))
     await assert.rejects(() => runWatchdog({lockPath: LOCK, fetchImpl, tokens: {private: 't'}}), {message: `CLI_UPSTREAM_GITHUB_API_FAILED: commit ${PIN} -> 500`})
 })

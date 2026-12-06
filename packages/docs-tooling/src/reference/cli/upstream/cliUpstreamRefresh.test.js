@@ -14,18 +14,17 @@ const {
     resolveVersionBumpCommit,
     runRefresh,
 } = require('./cliUpstreamRefresh')
+const {fetchStub, jsonResponse, recordingFetch} = require('../../common/upstream/testing')
 
 const PIN = '47bf1fe181930de0a160636dc1c98c63e31e5216'
 const BUMP = 'aaaa1111bbbb2222cccc3333dddd4444eeee5555'
 const LATER = 'ffff6666aaaa7777bbbb8888cccc9999dddd0000'
 const PREVIOUS = '1111222233334444555566667777888899990000'
 
-function json(body, status = 200, headers = {}) {
-    return {ok: status >= 200 && status < 300, status, headers: new Map(Object.entries(headers)), json: async () => body}
-}
+const pathOf = url => new URL(url).pathname
 
 function file(text) {
-    return json({encoding: 'base64', content: Buffer.from(text, 'utf8').toString('base64')})
+    return jsonResponse({encoding: 'base64', content: Buffer.from(text, 'utf8').toString('base64')})
 }
 
 function pyproject(version) {
@@ -59,30 +58,22 @@ const COMMITS = [
 // old version (a touch that is not a bump), LATER carries the new version but
 // is newer than the bump. Only BUMP is the version-bump commit.
 function fakeFetch({tags = TAGS, commits = COMMITS, versions = {}, pulls = {}} = {}) {
-    return async url => {
-        const parsed = new URL(url)
-        if (parsed.pathname.includes('/tags')) return json(tags)
-        if (parsed.pathname.includes('/commits')) {
-            if (parsed.pathname.endsWith('/pulls')) {
-                const sha = parsed.pathname.split('/').at(-2)
-                const value = pulls[sha]
-                if (Array.isArray(value)) return json(value)
-                return json({message: 'Resource not accessible'}, 403)
-            }
-            if (!parsed.pathname.endsWith('/commits')) {
-                const sha = parsed.pathname.split('/').at(-1)
-                return json({sha}, 200)
-            }
-            return json(commits)
-        }
-        if (parsed.pathname.includes('/contents/')) {
-            const sha = parsed.searchParams.get('ref')
-            const version = versions[sha]
-            if (!version) return json({message: 'Not Found'}, 404)
-            return file(pyproject(version))
-        }
-        throw new Error(`unexpected fetch: ${url}`)
-    }
+    return fetchStub([
+        [url => pathOf(url).includes('/tags'), () => jsonResponse(tags)],
+        // The pulls of one commit; a commit without a fixture answer gets the
+        // 403 GitHub answers for a commit that has none on a private fork.
+        [url => pathOf(url).includes('/commits') && pathOf(url).endsWith('/pulls'), url => {
+            const value = pulls[pathOf(url).split('/').at(-2)]
+            return Array.isArray(value) ? jsonResponse(value) : jsonResponse({message: 'Resource not accessible'}, {status: 403})
+        }],
+        // A single commit, as against the history listing, answers with its own sha.
+        [url => pathOf(url).includes('/commits') && !pathOf(url).endsWith('/commits'), url => jsonResponse({sha: pathOf(url).split('/').at(-1)})],
+        [url => pathOf(url).includes('/commits'), () => jsonResponse(commits)],
+        [url => pathOf(url).includes('/contents/'), url => {
+            const version = versions[new URL(url).searchParams.get('ref')]
+            return version ? file(pyproject(version)) : jsonResponse({message: 'Not Found'}, {status: 404})
+        }],
+    ])
 }
 
 function versionsFixture(overrides = {}) {
@@ -358,11 +349,10 @@ const PYPROJECT_URL = sha => `https://api.github.com/repos/zilliztech/zilliz-clo
 
 test('the GitHub reads send Accept and bearer only, and a page that is not a list or not ok fails under the lane code', async () => {
     const requests = []
-    const inner = fakeFetch({versions: versionsFixture()})
-    await resolveVersionBumpCommit(async (url, init) => {
-        requests.push({url, headers: init.headers})
-        return inner(url)
-    }, {source: BASE_SOURCE, version: '2.0.6', token: 'secret'})
+    await resolveVersionBumpCommit(
+        recordingFetch(fakeFetch({versions: versionsFixture()}), requests),
+        {source: BASE_SOURCE, version: '2.0.6', token: 'secret'},
+    )
     // One page without a Link header ends the walk; the next reads are the pyproject at each post-pin commit, oldest first.
     assert.deepEqual(requests.map(request => request.url), [COMMITS_URL, PYPROJECT_URL(PREVIOUS), PYPROJECT_URL(BUMP)])
     for (const request of requests) {
@@ -375,7 +365,7 @@ test('the GitHub reads send Accept and bearer only, and a page that is not a lis
         {message: `CLI_UPSTREAM_GITHUB_API_FAILED: ${COMMITS_URL} is not a list`},
     )
     await assert.rejects(
-        resolveVersionBumpCommit(async () => json({message: 'rate limited'}, 403), options),
+        resolveVersionBumpCommit(async () => jsonResponse({message: 'rate limited'}, {status: 403}), options),
         {message: `CLI_UPSTREAM_GITHUB_API_FAILED: ${COMMITS_URL} -> 403`},
     )
 })
