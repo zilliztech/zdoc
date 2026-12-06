@@ -13,10 +13,11 @@ export const componentImports: Readonly<Record<Component, string>> = {
   Supademo: '@site/src/components/Supademo',
   Procedures: '@site/src/components/Procedures',
   DocCardList: '@theme/DocCardList',
+  Grid: '@site/src/components/Grid',
 }
 
 /** Canonical emission order; imports are deduplicated and emitted once. */
-export const componentOrder: readonly Component[] = ['Admonition', 'Tabs', 'TabItem', 'Supademo', 'Procedures', 'DocCardList']
+export const componentOrder: readonly Component[] = ['Admonition', 'Tabs', 'TabItem', 'Supademo', 'Procedures', 'DocCardList', 'Grid']
 
 /** True when the generator knows how to import this authored component. */
 export const isImportableComponent = (name: string): name is Component => name in componentImports
