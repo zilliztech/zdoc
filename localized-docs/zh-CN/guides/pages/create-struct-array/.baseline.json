@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "page_id": "create-struct-array",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "create-struct-array",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/schema/struct-array/create-struct-array.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/create-struct-array.json",
+    "file_sha256": "04f248723ea653f733e9dd7231cd968861bc9e5fd53e6f6d603d451ca80a3466",
+    "channels": {
+      "current_sha256": "386677d0e5c9b63887845dc09f1985ec3b8cf891e204baf53a336b155d8f31f9",
+      "next_sha256": "386677d0e5c9b63887845dc09f1985ec3b8cf891e204baf53a336b155d8f31f9"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "3e5880d7e4f20e986ff367764944e7980cad4a1af799c73b086224433fcecfb2",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:46:08.376Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d23373e4ce4e8c2934ea1f2badfc9b44120bc2e076f9ca4f0a4aabe4370145cf",
+      "zh_sha256": "ce609716fd5e9a0c5ca79b52123c95291d03baefe5206e0333f547ab90c03c6e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-begin",
+      "en_sha256": "975ccfa5386517a391b3f30e26551457a58520ea1c0debc55666e3ba16a6b186",
+      "zh_sha256": "64463bb8d73d77f2d9ebf4c25d9aa38472de63f28e6bde4db7d1aac982980487",
+      "code_blocks": []
+    },
+    {
+      "anchor": "supported-subfield-data-types",
+      "en_sha256": "011cd8c43a3f1c79a063cb637bbd570dbdfcda634b978593be42e81320ec71fd",
+      "zh_sha256": "ad6ef1bcb7365293a966dab3f5f4bd4f17fe0e5aa39d0395514a9fee73b2e161",
+      "code_blocks": []
+    },
+    {
+      "anchor": "add-a-scalar-array-subfield",
+      "en_sha256": "39759a1501462956e9288bc924969b78a09a1c884d6cc6bbdb8d276bb6d2f715",
+      "zh_sha256": "53f8d740207067e8f86cbb42e5ab9addc779122bcdb535e7b798214571d727a3",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "e3d792ac26253872f1e72bce52da9844790259dd426a51addf63af948beddc27"
+        }
+      ]
+    },
+    {
+      "anchor": "allow-null-values-in-struct-elements",
+      "en_sha256": "e3544d7e30f934758832030dc1fb26c55df0273b993ab41b56381b6497cc3b53",
+      "zh_sha256": "d4a6a61a23a5fc8eb91f59555b248a203f7a998aa81c1debeca39f848b998f31",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "3f0113c81a11961219ca2a01688ac2ea458f0469fb89a71bf4b393c92b1db931"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "f515582267dec8db08f718c2c8d95ee3c3c3fa93e4d3b9c78ab77f37495549d0"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "8cbc42ea1db5ed2c94e10eb4702c6e68a42f76bfe073d2efd7277db78608a4d0"
+        }
+      ]
+    },
+    {
+      "anchor": "create-a-collection-with-a-structarray-field",
+      "en_sha256": "ba45192d9c90388e19da0633aa7b2d5c610339f2188f47487a1b4c77e6e50afb",
+      "zh_sha256": "8fd86a8c4cb42f11e262e1b2f9edacbd751a8fcf3bc2778899e8728921da6899",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "7c915f4ef704052c67d259fc46d69f6bcf2d96dbb0fba20346817e78f6ae97b6"
+        }
+      ]
+    },
+    {
+      "anchor": "understand-structarray-field-paths",
+      "en_sha256": "0f431cddf2135e2b9c5ae09b4d9341d722236b285cf33e32e0250856a0d5a01c",
+      "zh_sha256": "d11d4d087c384a4f39b7902bea3fe8051c1720c7f73b2e8ab62f5c42c1fb8a50",
+      "code_blocks": []
+    },
+    {
+      "anchor": "make-a-structarray-field-nullable",
+      "en_sha256": "b4d70cd785e162a4f66a4aa1d8e8c69df3496f8ef2b036752df4fb3521a302e3",
+      "zh_sha256": "77e3975d70c18342ea16a02270abe97b67fefa48998abfac87e1f3b66d8dc62e",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "7a766b76d8a015bc257e23684dc0908f28ab2a6617efd85cad89ad9334daa6ac"
+        }
+      ]
+    },
+    {
+      "anchor": "add-a-structarray-field-to-an-existing-collection",
+      "en_sha256": "bdf2efa1d09ad5e85032bb00f671afb54a560e41993406aef7641b5679865102",
+      "zh_sha256": "52061ffa34ea6989935ef1907cec7772c959c7acd2eaaa8d4656e84f7997bda5",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "6ce7c03a566d3723245da7d2ea6c6f23ddc125ead41643cf52efba1422251a1f"
+        }
+      ]
+    },
+    {
+      "anchor": "add-a-subfield-to-an-existing-structarray-field",
+      "en_sha256": "3c767139cb3dabe81ecbb643c1fed590757bab37430269f8e572ef375f0d6f40",
+      "zh_sha256": "3f2d8b6685ee1c49ca7500825f0fbece745a8f015ca9d5a1401d125858da9f61",
+      "code_blocks": []
+    },
+    {
+      "anchor": "drop-a-subfield-from-a-structarray-field",
+      "en_sha256": "ecd180da805431a1658a3eca7aadd71326d6ca99dbc8120fe3ee89e27fadd0cc",
+      "zh_sha256": "60ef87152ca719f8d33fe4daa045a23cf11a81ee775fcc3de510494ecf5d6d01",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "207110f166349e3102b5462c4ddada673d198e12ae9446fe4bdb2b3dfe59b2f9"
+        }
+      ]
+    },
+    {
+      "anchor": "schema-rules",
+      "en_sha256": "f0d5356a7623a7d2b6dc643d1b5abf47c17b3e9793f08f6264d6e8d3ba39ac39",
+      "zh_sha256": "84b86104d7700f881e021ba57a8790aa267a6d61694f7b9ddca77f5383608fad",
+      "code_blocks": []
+    },
+    {
+      "anchor": "common-mistakes",
+      "en_sha256": "fa103240cff10796bfb0ba38f395a41ced3191f1dacead9080e776e0bb2a058a",
+      "zh_sha256": "f1fe250a2b0ca996c41d663f047cde25483e48e253317abe8df216f2f7f472c2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "d228681f01923211741d14c3acb7999a60cc0314297a5b5d3cca17ebbe2fafca",
+      "zh_sha256": "903aa6796a02ddc02fb6324e5e1cdf0c6da3264cab4adc6caa502a841c85ecbd",
+      "code_blocks": []
+    }
+  ]
+}
