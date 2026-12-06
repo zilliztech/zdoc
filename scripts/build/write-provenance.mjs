@@ -42,7 +42,7 @@ const {SiteProfileSchema, resolveSiteProfile} = jiti(
 const {resolveTranslationTarget, translationTargets} = jiti(
   path.join(toolRepositoryRoot, 'packages/docs-tooling/src/translation/targets.ts'),
 );
-const {restDerivationManifestTargets} = jiti(
+const {restDerivationManifestTargets, cliDerivationManifestTargets} = jiti(
   path.join(toolRepositoryRoot, 'packages/docs-tooling/src/publication/diagnostics.ts'),
 );
 const {retiredPublicationManifestPaths} = jiti(
@@ -51,6 +51,9 @@ const {retiredPublicationManifestPaths} = jiti(
 const RETIRED_MANIFEST_INPUTS = new Set(retiredPublicationManifestPaths());
 const restDerivationValidator = createRequire(path.join(toolRepositoryRoot, 'packages/docs-tooling/package.json'))(
   './src/reference/rest/restDerivationManifest.js',
+);
+const cliDerivationValidator = createRequire(path.join(toolRepositoryRoot, 'packages/docs-tooling/package.json'))(
+  './src/reference/cli/cliDerivationManifest.js',
 );
 const allowedEnvironmentFields = Object.freeze([
   'BUILD_ID',
@@ -335,6 +338,9 @@ function hashLocalizationInputs(repositoryRoot, site, {trackedInputInventory, ca
   let candidateActual = [];
   let candidateDirty = [];
   let candidateDeleted = [];
+  let candidateEnglishSidebars = [];
+  const isCandidateEnglishSidebar = relativePath =>
+    /^generated\/en\/sidebars\/[a-z0-9-]+\.(?:sidebar|items)\.js$/u.test(relativePath);
   if (candidateWorkspace) {
     const targetDefinitions = translationTargets.map(target => ({
       target,
@@ -363,11 +369,15 @@ function hashLocalizationInputs(repositoryRoot, site, {trackedInputInventory, ca
       owner: localizationDefinitions.find(entry => isInputPath(relativePath, entry.definition)),
     })).find(({relativePath, owner}) => owner &&
       !isInputPath(relativePath, candidateWorkspace.definition) &&
-      !(owner.label === 'English release' && pathInRoot(relativePath, 'generated/en/sidebars')));
+      !(owner.label === 'English release' && isCandidateEnglishSidebar(relativePath)));
     if (unrelated) {
       throw new Error(`Candidate workspace ${candidateWorkspace.target} cannot accept dirty ${unrelated.owner.label} input: ${unrelated.relativePath}`);
     }
     candidateDirty = dirty.filter(relativePath => isInputPath(relativePath, candidateWorkspace.definition));
+    if (site === 'en') {
+      candidateEnglishSidebars = dirty.filter(relativePath =>
+        isCandidateEnglishSidebar(relativePath) && isInputPath(relativePath, definition));
+    }
     const candidateActualSet = new Set(candidateActual);
     candidateDeleted = targetOwnedTracked
       .filter(relativePath => isInputPath(relativePath, candidateWorkspace.definition))
@@ -376,16 +386,18 @@ function hashLocalizationInputs(repositoryRoot, site, {trackedInputInventory, ca
     assertNoInputPathCollisions([...new Set([...targetOwnedTracked, ...candidateActual])]);
   }
   const allowedCandidates = new Set(candidateDirty);
+  const allowedCandidateSidebars = new Set(candidateEnglishSidebars);
   const candidateDeletedSet = new Set(candidateDeleted);
   const selected = [...new Set([
     ...[...tracked].filter(relativePath =>
       isInputPath(relativePath, definition) && !candidateDeletedSet.has(relativePath)),
-    ...actual.filter(relativePath => allowedCandidates.has(relativePath)),
+    ...actual.filter(relativePath => allowedCandidates.has(relativePath) || allowedCandidateSidebars.has(relativePath)),
   ])].sort(compareBinary);
   assertNoInputPathCollisions(selected);
   assertNoRetiredManifestInputs([...selected, ...candidateDirty, ...candidateDeleted]);
   const actualSet = new Set(actual);
-  const untracked = actual.filter(relativePath => !tracked.has(relativePath) && !allowedCandidates.has(relativePath));
+  const untracked = actual.filter(relativePath =>
+    !tracked.has(relativePath) && !allowedCandidates.has(relativePath) && !allowedCandidateSidebars.has(relativePath));
   if (untracked.length > 0) {
     throw new Error(`Localization input must be tracked: ${untracked[0]}`);
   }
@@ -396,7 +408,7 @@ function hashLocalizationInputs(repositoryRoot, site, {trackedInputInventory, ca
   }
   const records = selected.map(relativePath => {
     const {bytes, mode, nlink} = secureReadRegularFile(repositoryRoot, relativePath, 'localization input');
-    if (candidateWorkspace && allowedCandidates.has(relativePath) && nlink !== 1) {
+    if (candidateWorkspace && (allowedCandidates.has(relativePath) || allowedCandidateSidebars.has(relativePath)) && nlink !== 1) {
       throw new Error(`Candidate workspace localization input must not be a hard link: ${relativePath}`);
     }
     return {path: relativePath, mode, sha256: hashBytes(bytes)};
@@ -447,6 +459,36 @@ function hashRestDerivationEvidence(repositoryRoot, site) {
   });
   const toolingShas = new Set(records.map(record => record.toolingSha));
   if (toolingShas.size !== 1) throw new Error('REST derivation manifests must use one tooling SHA');
+  return {records};
+}
+
+function hashCliDerivationEvidence(repositoryRoot, site) {
+  const publication = site === 'en'
+    ? {
+        contentRoot: 'content/en/reference',
+        outputDir: 'content/en/reference/cli/cli',
+        sidebarPath: 'generated/en/sidebars/cli.sidebar.js',
+      }
+    : {
+        contentRoot: 'content/zh-CN/reference',
+        outputDir: 'content/zh-CN/reference/cli/cli',
+        sidebarPath: 'generated/zh-CN/sidebars/cli.sidebar.js',
+      };
+  const targets = cliDerivationManifestTargets(site, publication);
+  if (targets.length === 0) return undefined;
+  const fragmentRoot = path.join(repositoryRoot, 'packages/docs-tooling/src/reference/cli/meta/commands');
+  const records = targets.map(target => {
+    const manifestBytes = secureReadRegularFile(repositoryRoot, target.manifestPath, 'CLI derivation manifest').bytes;
+    let manifest;
+    try { manifest = JSON.parse(manifestBytes.toString('utf8')); } catch {
+      throw new Error(`CLI derivation manifest is not valid JSON: ${target.manifestPath}`);
+    }
+    const validated = cliDerivationValidator.validateCliDerivationManifest({fragmentRoot, manifestPath: path.join(repositoryRoot, target.manifestPath), locale: target.locale});
+    if (validated.toolingSha !== manifest.toolingSha) throw new Error(`CLI derivation manifest tooling SHA mismatch: ${target.manifestPath}`);
+    return {locale: target.locale, manifestPath: target.manifestPath, sha256: hashBytes(manifestBytes), toolingSha: validated.toolingSha, fragmentCount: Object.keys(validated.fragmentHashes).length};
+  });
+  const toolingShas = new Set(records.map(record => record.toolingSha));
+  if (toolingShas.size !== 1) throw new Error('CLI derivation manifests must use one tooling SHA');
   return {records};
 }
 
@@ -782,6 +824,7 @@ export function writeBuildProvenance({
   };
   const finalRouteInventories = routeInventories(site, routes, root);
   const restDerivation = hashRestDerivationEvidence(root, site);
+  const cliDerivation = hashCliDerivationEvidence(root, site);
   const selectedEnvironment = Object.fromEntries(
     allowedEnvironmentFields
       .filter(name => environment[name] !== undefined)
@@ -805,6 +848,7 @@ export function writeBuildProvenance({
     },
     localizationInputs,
     ...(restDerivation ? {restDerivation} : {}),
+    ...(cliDerivation ? {cliDerivation} : {}),
     routeInventories: finalRouteInventories,
     componentHashes: {
       profile: hashCanonical(parsedProfile),
@@ -814,6 +858,7 @@ export function writeBuildProvenance({
       contentManifests: hashCanonical(contentManifestRecords),
       localizationInputs: hashCanonical(localizationInputs),
       ...(restDerivation ? {restDerivation: hashCanonical(restDerivation)} : {}),
+      ...(cliDerivation ? {cliDerivation: hashCanonical(cliDerivation)} : {}),
       routes: hashCanonical(routes),
       routeInventories: hashCanonical(finalRouteInventories),
       environment: hashCanonical(selectedEnvironment),

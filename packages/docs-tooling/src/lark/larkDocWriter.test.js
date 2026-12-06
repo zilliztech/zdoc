@@ -1335,6 +1335,116 @@ function testDocIdForTokenResolvesCanonicalParentThroughBaseRecordFallback() {
   }
 }
 
+async function testFallbackSharedParentStillRendersFeishuChildren() {
+  const sourceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-writer-fallback-src-'));
+  // The legacy source scan reads every docSourceDir entry, so rendered output
+  // and the baseline restore must live outside it.
+  const outRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-writer-fallback-out-'));
+  try {
+    const blocks = () => ({
+      items: [
+        { block_type: 1, page: {}, children: ['text-block'] },
+        { block_id: 'text-block', block_type: 2, text: { elements: [{ text_run: { content: 'body' } }] } },
+      ],
+    });
+    fs.writeFileSync(path.join(sourceDir, 'root.json'), JSON.stringify({
+      title: 'Root', slug: 'root', node_token: 'root', has_child: true,
+      children: [{ title: 'Development', slug: 'development', node_token: 'base:tbl-dev', has_child: true }],
+    }));
+    fs.writeFileSync(path.join(sourceDir, 'base_tbl.json'), JSON.stringify({
+      title: 'Development', slug: 'development', node_token: 'base:tbl-dev', parent_node_token: 'root',
+      base_record_id: 'rec-table', base_placement_type: 'section', base_targets: [], base_status: 'Draft',
+      has_child: true,
+      children: [{ title: 'Snapshots', slug: 'snapshots', node_token: 'base:tbl-dev:rec-parent', has_child: true }],
+    }));
+    fs.writeFileSync(path.join(sourceDir, 'parent.json'), JSON.stringify({
+      title: 'Snapshots', name: 'Snapshots', slug: 'snapshots', node_token: 'base:tbl-dev:rec-parent',
+      parent_node_token: 'base:tbl-dev', has_child: true,
+      children: [
+        { title: 'Manage Snapshots (SDK)', slug: 'manage-snapshots', node_token: 'sdk-token', has_child: false },
+        { title: 'Manage Snapshots (Console)', slug: 'manage-snapshots-console', node_token: 'console-token', has_child: false },
+      ],
+      base_record_id: 'rec-parent', base_placement_type: 'canonical',
+      base_targets: ['Zilliz.SaaS'], base_status: 'Draft',
+    }));
+    for (const [file, title, slug, token, channel] of [
+      ['sdk', 'Manage Snapshots (SDK)', 'manage-snapshots', 'sdk-token', null],
+      ['console', 'Manage Snapshots (Console)', 'manage-snapshots-console', 'console-token', 'NEXT'],
+    ]) {
+      fs.writeFileSync(path.join(sourceDir, `${file}.json`), JSON.stringify({
+        title, name: title, slug, node_token: token, parent_node_token: 'base:tbl-dev:rec-parent',
+        base_record_id: `rec-${file}`, base_placement_type: 'canonical',
+        base_targets: ['Zilliz.SaaS'], base_status: 'Draft', base_channel: channel, blocks: blocks(),
+      }));
+    }
+
+    const writer = new LarkDocWriter(
+      'root', 'base:*', 'default', sourceDir, path.join(sourceDir, 'images'),
+      'zilliz.saas', true, false,
+    );
+    const bundle = {
+      outcomes: [{ status: 'fallback', record_id: 'rec-parent', baseline: { outputs: [{ path: 'content/en/guides/tutorials/development/snapshots/snapshots.md', file: 'baseline-landing' }] } }],
+      effective_active: { pages: [] },
+      preparation: { previous_snapshot: {
+        navigation_records: [{ record_id: 'rec-parent', table_id: 'tbl-dev', table_name: 'Development', placement_type: 'canonical', slug: 'snapshots', title: 'Snapshots', labels: 'Snapshots', parent_record_ids: [], order: 0 }],
+        records: [{ record_id: 'rec-parent', release_channel: 'current' }],
+      } },
+    };
+    writer.sharedBundle = { group: 'guides', bundle };
+
+    try {
+      const outputDir = path.join(outRoot, 'tutorials', 'development');
+      fs.mkdirSync(outputDir, { recursive: true });
+      // The traversal gate under test decides which docs get written; record
+      // the write_doc calls instead of exercising the markdown pipeline.
+      const written = [];
+      writer.write_doc = async options => { written.push(options); };
+      await writer.write_docs(outputDir, 'base:tbl-dev');
+
+      // The fallback parent contributes no landing of its own; its Feishu
+      // children must still be traversed and written beside the restored
+      // baseline file.
+      assert.deepEqual(written.map(options => options.page_slug), ['manage-snapshots', 'manage-snapshots-console']);
+      assert.deepEqual(written.map(options => options.page_token), ['sdk-token', 'console-token']);
+      assert.equal(written[1].page_channel, 'next');
+      assert.equal(written[0].page_channel, 'current');
+
+      const { restoreTableFallbacks } = require('./sharedPageBundle');
+      const handoff = { bundle, files: new Map([['baseline-landing', Buffer.from('---\ntoken: shared-snapshots\n---\nBaseline landing.\n')]]) };
+      const restored = restoreTableFallbacks(handoff, outRoot, 'tmp/docs-tooling/en/guides/content/en/guides/tutorials/development');
+      assert.deepEqual(restored, ['tmp/docs-tooling/en/guides/content/en/guides/tutorials/development/snapshots/snapshots.md']);
+      const landing = fs.readFileSync(path.join(outRoot, 'tmp/docs-tooling/en/guides/content/en/guides/tutorials/development/snapshots/snapshots.md'), 'utf8');
+      assert.match(landing, /token: shared-snapshots/);
+
+      const items = await writer.generate_sidebar('content/en/guides/tutorials', 'content/en/guides');
+      assert.deepEqual(items, [
+        {
+          type: 'category',
+          label: 'Development',
+          key: 'category:tutorials/development',
+          items: [
+            {
+              type: 'category',
+              label: 'Snapshots',
+              key: 'category:tutorials/development/snapshots',
+              link: { type: 'doc', id: 'tutorials/development/snapshots/snapshots' },
+              items: [
+                { type: 'doc', id: 'tutorials/development/snapshots/manage-snapshots', label: 'Manage Snapshots (SDK)', key: 'doc:tutorials/development/snapshots/manage-snapshots' },
+                { type: 'doc', id: 'tutorials/development/snapshots/manage-snapshots-console', label: 'Manage Snapshots (Console)', key: 'doc:tutorials/development/snapshots/manage-snapshots-console', customProps: { channel: 'next' } },
+              ],
+            },
+          ],
+        },
+      ]);
+    } finally {
+      writer.destroy();
+    }
+  } finally {
+    fs.rmSync(sourceDir, { recursive: true, force: true });
+    fs.rmSync(outRoot, { recursive: true, force: true });
+  }
+}
+
 function testSourceIndexSourcesAreClonedBeforeWriterMutation() {
   const sourceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-doc-writer-clone-index-'));
   fs.writeFileSync(path.join(sourceDir, 'source.json'), JSON.stringify({
@@ -1463,8 +1573,206 @@ async function testPlainWriterSidebarSkipsSharedManualResolution() {
   }
 }
 
+function writeChapterHatSidebarFixture(dir) {
+  const leafSource = (title, slug, token, extra = {}) => ({
+    title,
+    name: title,
+    slug,
+    node_token: token,
+    origin_node_token: token,
+    base_record_id: `rec-${token}`,
+    base_placement_type: 'canonical',
+    base_targets: ['Zilliz.SaaS'],
+    base_status: 'Draft',
+    blocks: {
+      items: [
+        { block_id: `page-${token}`, block_type: 1, page: {}, children: [`text-${token}`] },
+        { block_id: `text-${token}`, block_type: 2, text: { elements: [{ text_run: { content: 'body' } }] } },
+      ],
+    },
+    ...extra,
+  });
+  const tableSource = (title, slug, token, children) => ({
+    title,
+    name: title,
+    slug,
+    node_token: token,
+    origin_node_token: token,
+    base_table_id: token.replace(/^base:/, ''),
+    base_nav_virtual: true,
+    base_placement_type: 'section',
+    has_child: children.length > 0,
+    children,
+  });
+  fs.writeFileSync(path.join(dir, 'root.json'), JSON.stringify({
+    title: 'Root', slug: 'root', node_token: 'root', has_child: true,
+    children: [
+      { title: 'Get Started', slug: 'get-started', node_token: 'base:tblstart', has_child: true },
+      { title: 'Development', slug: 'development', node_token: 'base:tbldev', has_child: true },
+      { title: 'Management', slug: 'management', node_token: 'base:tblmgmt', has_child: true },
+      { title: 'Vector Database', slug: 'vector-database', node_token: 'base:tblvdb', has_child: true },
+    ],
+  }, null, 2));
+  fs.writeFileSync(path.join(dir, 'base_tblstart.json'), JSON.stringify(tableSource('Get Started', 'get-started', 'base:tblstart', [
+    { title: 'Quickstart', slug: 'quickstart', node_token: 'start-doc', has_child: false },
+  ]), null, 2));
+  fs.writeFileSync(path.join(dir, 'base_tbldev.json'), JSON.stringify(tableSource('Development', 'development', 'base:tbldev', [
+    { title: 'Search & Query', slug: 'search-and-query', node_token: 'dev-doc', has_child: false },
+  ]), null, 2));
+  fs.writeFileSync(path.join(dir, 'base_tblmgmt.json'), JSON.stringify(tableSource('Management', 'management', 'base:tblmgmt', [
+    { title: 'Organizations', slug: 'organizations', node_token: 'mgmt-doc', has_child: false },
+  ]), null, 2));
+  fs.writeFileSync(path.join(dir, 'base_tblvdb.json'), JSON.stringify(tableSource('Vector Database', 'vector-database', 'base:tblvdb', [
+    { title: 'Overview', slug: 'overview', node_token: 'vdb-overview', has_child: false },
+    { title: 'Search & Query', slug: 'search-and-query', node_token: 'vdb-search', has_child: false },
+    { title: 'Clusters', slug: 'clusters', node_token: 'vdb-clusters', has_child: true },
+    { title: 'Index', slug: 'index', node_token: 'vdb-index', has_child: false },
+  ]), null, 2));
+  fs.writeFileSync(path.join(dir, 'start-doc.json'), JSON.stringify(leafSource('Quickstart', 'quickstart', 'start-doc'), null, 2));
+  fs.writeFileSync(path.join(dir, 'dev-doc.json'), JSON.stringify(leafSource('Search & Query', 'search-and-query', 'dev-doc'), null, 2));
+  fs.writeFileSync(path.join(dir, 'mgmt-doc.json'), JSON.stringify(leafSource('Organizations', 'organizations', 'mgmt-doc'), null, 2));
+  fs.writeFileSync(path.join(dir, 'vdb-overview.json'), JSON.stringify(leafSource('Overview', 'overview', 'vdb-overview'), null, 2));
+  fs.writeFileSync(path.join(dir, 'vdb-search.json'), JSON.stringify(leafSource('Search & Query', 'search-and-query', 'vdb-search', { base_chapter: 'Development' }), null, 2));
+  fs.writeFileSync(path.join(dir, 'vdb-clusters.json'), JSON.stringify({
+    title: 'Clusters',
+    name: 'Clusters',
+    slug: 'clusters',
+    node_token: 'vdb-clusters',
+    origin_node_token: 'vdb-clusters',
+    base_record_id: 'rec-vdb-clusters',
+    base_placement_type: 'section',
+    base_targets: ['Zilliz.SaaS'],
+    base_chapter: 'Management & Ops',
+    has_child: true,
+    children: [{ title: 'Dedicated', slug: 'dedicated', node_token: 'vdb-dedicated', has_child: false }],
+  }, null, 2));
+  // Non-root rows carrying Chapter must NOT emit chapter hats inside subcategories.
+  fs.writeFileSync(path.join(dir, 'vdb-dedicated.json'), JSON.stringify(leafSource('Dedicated', 'dedicated', 'vdb-dedicated', { base_chapter: 'Ignored Nested' }), null, 2));
+  fs.writeFileSync(path.join(dir, 'vdb-index.json'), JSON.stringify(leafSource('Index', 'index', 'vdb-index', { base_chapter: 'Development' }), null, 2));
+}
+
+async function testChapterHatsRenderInsideTableSecondarySidebarOnlyWhenChapterIsSet() {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-doc-writer-chapter-hat-'));
+  const writer = new LarkDocWriter('root', 'base:*', 'default', tempDir, path.join(tempDir, 'images'), 'zilliz.saas', true, false);
+  try {
+    writeChapterHatSidebarFixture(tempDir);
+    const items = await writer.generate_sidebar('docs/tutorials', 'docs');
+    assert.deepEqual(items, [
+      {
+        type: 'category',
+        label: 'Get Started',
+        key: 'category:tutorials/get-started',
+        items: [
+          { type: 'doc', id: 'tutorials/get-started/quickstart', label: 'Quickstart', key: 'doc:tutorials/get-started/quickstart' },
+        ],
+      },
+      // Legacy Development and Management tables stay Level-1 categories with zero hats when Chapter is empty
+      {
+        type: 'category',
+        label: 'Development',
+        key: 'category:tutorials/development',
+        items: [
+          { type: 'doc', id: 'tutorials/development/search-and-query', label: 'Search & Query', key: 'doc:tutorials/development/search-and-query' },
+        ],
+      },
+      {
+        type: 'category',
+        label: 'Management',
+        key: 'category:tutorials/management',
+        items: [
+          { type: 'doc', id: 'tutorials/management/organizations', label: 'Organizations', key: 'doc:tutorials/management/organizations' },
+        ],
+      },
+      // Product table with Bitable Chapter values renders Level-2 HTML hats inside its secondary sidebar
+      {
+        type: 'category',
+        label: 'Vector Database',
+        key: 'category:tutorials/vector-database',
+        items: [
+          // Unchaptered root rows stay unhatted at the top
+          { type: 'doc', id: 'tutorials/vector-database/overview', label: 'Overview', key: 'doc:tutorials/vector-database/overview' },
+          {
+            type: 'html',
+            value: '<span class="sidebar-chapter-hat">Development</span>',
+            defaultStyle: false,
+            className: 'sidebar-chapter-hat',
+          },
+          // Doc ids keep the table-slug path segment without any chapter prefix
+          { type: 'doc', id: 'tutorials/vector-database/search-and-query', label: 'Search & Query', key: 'doc:tutorials/vector-database/search-and-query' },
+          { type: 'doc', id: 'tutorials/vector-database/index', label: 'Index', key: 'doc:tutorials/vector-database/index' },
+          {
+            type: 'html',
+            value: '<span class="sidebar-chapter-hat">Management &amp; Ops</span>',
+            defaultStyle: false,
+            className: 'sidebar-chapter-hat',
+          },
+          {
+            type: 'category',
+            label: 'Clusters',
+            key: 'category:tutorials/vector-database/clusters',
+            items: [
+              { type: 'doc', id: 'tutorials/vector-database/clusters/dedicated', label: 'Dedicated', key: 'doc:tutorials/vector-database/clusters/dedicated' },
+            ],
+          },
+        ],
+      },
+    ]);
+  } finally {
+    writer.destroy();
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+}
+
+async function testChapterHatSkippedWhenEveryRowInChapterIsGatedOut() {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-doc-writer-chapter-hat-'));
+  const writer = new LarkDocWriter('root', 'base:*', 'default', tempDir, path.join(tempDir, 'images'), 'zilliz.saas', true, false);
+  try {
+    writeChapterHatSidebarFixture(tempDir);
+    // Gate out every Development row in Vector Database; Management & Ops still emits its single hat.
+    for (const file of ['vdb-search.json', 'vdb-index.json']) {
+      const doc = JSON.parse(fs.readFileSync(path.join(tempDir, file), 'utf8'));
+      doc.base_status = 'Deprecated';
+      fs.writeFileSync(path.join(tempDir, file), JSON.stringify(doc, null, 2));
+    }
+    const items = await writer.generate_sidebar('docs/tutorials', 'docs');
+    const vdb = items.find(item => item.key === 'category:tutorials/vector-database');
+    assert.deepEqual(vdb.items.map(item => item.type === 'html' ? item.value : item.label), [
+      'Overview',
+      '<span class="sidebar-chapter-hat">Management &amp; Ops</span>',
+      'Clusters',
+    ]);
+  } finally {
+    writer.destroy();
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+}
+
+async function testSupademoStripsTrackingParamsFromEmbedIds() {
+  const writer = new LarkDocWriter('', '', 'default');
+  try {
+    const cases = [
+      ['cmwxafqzn3p0kbnwwpbg', 'cmwxafqzn3p0kbnwwpbg'],
+      ['cmwxafqzn3p0kbnwwpbg?utm_source=link', 'cmwxafqzn3p0kbnwwpbg'],
+      ['cmwxafqzn3p0kbnwwpbg?utm_source=link&foo=bar', 'cmwxafqzn3p0kbnwwpbg'],
+      ['cmwxafqzn3p0kbnwwpbg&utm_source=link', 'cmwxafqzn3p0kbnwwpbg'],
+      ['https://app.supademo.com/embed/cmwxafqzn3p0kbnwwpbg?utm_source=link', 'cmwxafqzn3p0kbnwwpbg'],
+      [' cmwxafqzn3p0kbnwwpbg ', 'cmwxafqzn3p0kbnwwpbg'],
+    ];
+    for (const [raw, expected] of cases) {
+      const out = await writer.__supademo({ record: JSON.stringify({ id: raw, isShowcase: false }) }, 0);
+      assert.equal(out, `<Supademo id="${expected}" title=""  />`);
+    }
+    const showcase = await writer.__supademo({ record: JSON.stringify({ id: 'recabc123?utm_source=link', isShowcase: true }) }, 4);
+    assert.equal(showcase, '    <Supademo id="recabc123" title="" isShowcase />');
+  } finally {
+    writer.destroy();
+  }
+}
+
 async function run() {
   await testPlainWriterSidebarSkipsSharedManualResolution();
+  await testChapterHatsRenderInsideTableSecondarySidebarOnlyWhenChapterIsSet();
+  await testChapterHatSkippedWhenEveryRowInChapterIsGatedOut();
   testExampleHttpUrlsPreservesRawExampleUrls();
   testExampleHttpUrlsSkipsInlineCodeSpans();
   testExampleHttpUrlsSkipsFencedCodeBlocks();
@@ -1484,6 +1792,7 @@ async function run() {
   testHeadingCleanupStillRemovesActualHtmlTags();
   await testConvertedHeadingLinkDropsVisibilitySuffixes();
   await testConvertedAnchorLinkToleratesTargetWithoutBlocks();
+  await testSupademoStripsTrackingParamsFromEmbedIds();
   testFeatureCardMarkerParserAcceptsReadableSpacing();
   await testCalloutPreservesMarkdownBody();
   await testCalloutStripsStyledTitleMarkers();
@@ -1516,6 +1825,7 @@ async function run() {
   testNullAndOmittedSourceIndexKeepLegacyFilesystemLookupSemantics();
   testDocIdForTokenResolvesCanonicalParentThroughBaseRecordFallback();
   testFallbackWithoutPreviousNavigationRecordNamesBaseRecord();
+  await testFallbackSharedParentStillRendersFeishuChildren();
   await testBaseTablesRetriesPrematureClose();
   await testBaseRecordsRetriesDataNotReadyResponse();
   console.log('larkDocWriter tests passed');

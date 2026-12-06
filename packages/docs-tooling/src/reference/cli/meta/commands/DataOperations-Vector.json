@@ -1,0 +1,924 @@
+{
+  "schemaVersion": "1.0",
+  "category": "DataOperations",
+  "group": "Vector",
+  "commands": [
+    {
+      "command": "zilliz vector delete",
+      "h1": "delete",
+      "dir": "DataOperations/DataOperations-Vector",
+      "baseName": "Vector-delete",
+      "slug": "/cli/cli/Vector-delete",
+      "sidebarLabel": "delete",
+      "title": "delete | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation deletes entities by filter expression.",
+      "synopsis": "zilliz vector delete\n--collection <value>\n--filter <value>\n[--partition <value>]\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]\n[--yes]",
+      "examples": "zilliz vector delete --collection my_col --filter 'id in [1, 2, 3]'",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作按过滤表达式删除 Entity。",
+          "description": "Zilliz Cloud 提供了一组实用的过滤运算符，帮助您构建满足需求的过滤表达式。有关详细信息，请参阅 [过滤概述](/docs/filtering-overview) 及相关页面。",
+          "options": {
+            "--collection": "    表示 Collection 名称。",
+            "--filter": "    表示要删除的 Entity 的过滤表达式。",
+            "--partition": "    表示 Partition 名称。",
+            "--database": "    表示 Database 名称。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于过滤输出的 JMESPath 表达式。",
+            "--yes": "    表示是否跳过确认提示。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、フィルター式によってエンティティを削除します。",
+          "description": "Zilliz Cloud は、ニーズに合ったフィルター式を構築するのに役立つ便利なフィルタリング演算子一式を提供します。詳細については、[フィルタリングの概要](/docs/filtering-overview) および関連ページを参照してください。",
+          "options": {
+            "--collection": "    Indicates the コレクション name.",
+            "--filter": "    削除するエンティティのフィルター式を示します。",
+            "--partition": "    partition 名を示します。",
+            "--database": "    Indicates the データベース name.",
+            "--output": "    出力形式を示します。使用可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--yes": "    確認プロンプトをスキップするかどうかを示します。"
+          }
+        }
+      },
+      "description": "Zilliz Cloud provides a set of useful filtering operators to help you build filter expressions that meet your needs. For details, refer to [Filtering Overview](/docs/filtering-overview) and related pages.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--filter",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the filter expression for entities to delete."
+        },
+        {
+          "kind": "option",
+          "flag": "--partition",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the partition name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--yes",
+          "aliases": [
+            "-y"
+          ],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to skip the confirmation prompt."
+        }
+      ]
+    },
+    {
+      "command": "zilliz vector get",
+      "h1": "get",
+      "dir": "DataOperations/DataOperations-Vector",
+      "baseName": "Vector-get",
+      "slug": "/cli/cli/Vector-get",
+      "sidebarLabel": "get",
+      "title": "get | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets entities by primary key IDs.",
+      "synopsis": "zilliz vector get\n--collection <value>\n--id <value>\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz vector get --collection my_col --id '[1, 2, 3]'",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作通过主键 ID 获取 Entity。",
+          "options": {
+            "--collection": "    表示 Collection 名称。",
+            "--id": "    表示以 JSON 数组形式提供的主键 ID，例如 `'[1, 2, 3]'`。",
+            "--output-fields": "    表示要返回的字段，以 JSON 数组形式提供，例如 `'[\"title\", \"abstract\"]'`。",
+            "--database": "    表示 Database 名称。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略标题行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、主キー ID によってエンティティを取得します。",
+          "options": {
+            "--collection": "    コレクション名を示します。",
+            "--id": "    主キー ID を JSON 配列で指定します。例: `'[1, 2, 3]'`。",
+            "--output-fields": "    返されるフィールドを JSON 配列で指定します。例: `'[\"title\", \"abstract\"]'`。",
+            "--database": "    データベース名を示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--id",
+          "aliases": [],
+          "type": "array",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the primary key IDs as JSON array, such as `'[1, 2, 3]'`."
+        },
+        {
+          "kind": "option",
+          "flag": "--output-fields",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the fields to return as JSON array, such as `'[\"title\", \"abstract\"]'`."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz vector hybrid-search",
+      "h1": "hybrid-search",
+      "dir": "DataOperations/DataOperations-Vector",
+      "baseName": "Vector-hybridsearch",
+      "slug": "/cli/cli/Vector-hybridsearch",
+      "sidebarLabel": "hybrid-search",
+      "title": "hybrid-search | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation performs hybrid search with multiple vectors and reranking.",
+      "synopsis": "zilliz vector hybrid-search\n--collection <value>\n[--search <value>]\n[--rerank <value>]\n[--limit <value>]\n[--output-fields <value>]\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz vector hybrid-search --collection my_col --body file://hybrid-search.json",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作使用多个向量和重排序执行混合搜索。",
+          "description": "在许多应用中，可以使用丰富的信息集来搜索某个对象，例如标题和描述；也可以使用多种模态进行搜索，例如文本、图像和音频。Zilliz Cloud 通过支持跨多个向量字段搜索并同时执行多个近似最近邻（ANN）搜索来实现这一点。如果您想同时搜索文本和图像、描述同一对象的多个文本字段，或者结合稠密向量与稀疏向量来提升搜索质量，多向量混合搜索会特别有用。\n\n混合搜索主要有两种，分别是：\n\n- 稀疏-稠密向量搜索\n\n- 多模态向量搜索\n\n有关详细信息，请参阅 [多向量混合搜索](/docs/hybrid-search)。",
+          "options": {
+            "--collection": "    表示 Collection 名称。",
+            "--search": "    表示以 JSON 数组形式提供的搜索请求（除非提供 --body）。除非提供 `--body`，否则此项必需。\n\n    该 JSON 数组应符合以下 Schema。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"search parameters\",\n        \"type\": \"array\",\n        \"items\": {\n            \"description\": \"Search parameter for a vector field.\",\n            \"type\": \"object\",\n            \"properties\": {\n                \"data\": {\n                    \"type\": \"array\",\n                    \"items\": {\n                        \"type\": \"number\",\n                        \"description\": \"A vector embedding\",\n                        \"format\": \"float32\"\n                    },\n                    \"description\": \"A list of vector embeddings. Zilliz Cloud searches for the most similar vector embeddings to the specified ones.\"\n                },\n                \"annsField\": {\n                    \"type\": \"string\",\n                    \"description\": \"The name of the vector field.\"\n                },\n                \"filter\": {\n                    \"type\": \"string\",\n                    \"description\": \"A boolean expression filter.\"\n                },\n                \"groupingField\": {\n                    \"type\": \"string\",\n                    \"description\": \"The name of the field that serve as the aggregation criteria.\"\n                },\n                \"metricType\": {\n                    \"type\": \"string\",\n                    \"description\": \"The name of the metric type that applies to the current search. The value should be the same as the metric type of the target collection.\",\n                    \"enum\": [\n                        \"L2\",\n                        \"IP\",\n                        \"COSINE\"\n                    ],\n                    \"default\": \"COSINE\"\n                },\n                \"limit\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The number of entities to return.\"\n                },\n                \"offset\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The number of entities to skip in the returned entities.\"\n                },\n                \"ignoreGrowing\": {\n                    \"type\": \"boolean\",\n                    \"description\": \"Whether to ignore the entities found in the growing segments.\"\n                },\n                \"params\": {\n                    \"description\": \"Extra search parameters.\",\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"radius\": {\n                            \"type\": \"number\",\n                            \"format\": \"float64\",\n                            \"description\": \"Determines the threshold of least similarity. When setting metric_type to L2, ensure that this value is greater than that of range_filter. Otherwise, this value should be lower than that of range_filter. \"\n                        },\n                        \"range_filter\": {\n                            \"type\": \"number\",\n                            \"format\": \"float64\",\n                            \"description\": \"Refines the search to vectors within a specific similarity range. When setting metric_type to IP or COSINE, ensure that this value is greater than that of radius. Otherwise, this value should be lower than that of radius. \"\n                        }\n                    }\n                }\n            },\n            \"required\": [\n                \"data\",\n                \"annsField\",\n                \"filter\",\n                \"groupingField\",\n                \"limit\",\n                \"offset\",\n                \"ignoreGrowing\"\n            ]\n        },\n        \"description\": \"The search parameters\"\n    }\n    ```",
+            "--rerank": "    表示以 JSON 形式提供的重排序策略（除非提供 --body）。除非提供 `--body`，否则此项必需。\n\n    该 JSON 对象应符合以下 Schema。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"rerank parameters\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"strategy\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the reranking strategy.\",\n                \"enum\": [\n                    \"rrf\",\n                    \"weighted\"\n                ]\n            },\n            \"params\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"k\": {\n                        \"type\": \"integer\",\n                        \"description\": \"A tunable constant in the RRF algorithm. This applies only when the strategy is set to `rrf`.\"\n                    }\n                },\n                \"description\": \"A set of parameters related to the specified strategy\",\n                \"required\": [\n                    \"k\"\n                ]\n            }\n        },\n        \"description\": \"The reranking strategy.\",\n        \"required\": [\n            \"params\"\n        ]\n    }\n    ```",
+            "--limit": "    表示要返回的最大结果数。\n\n    该值默认为 **10**，并且它与 `offset` 的乘积应小于 **16,384**。",
+            "--output-fields": "    表示要返回的字段，采用 JSON 数组形式，例如 `'[\"title\", \"abstract\"]'`。",
+            "--database": "    表示 Database 名称。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。",
+            "--body": "    表示原始 JSON 请求体（或 `file://path`）。\n\n    该 JSON 对象应符合以下 Schema。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"hybrid search\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"dbName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the database.\"\n            },\n            \"partitionNames\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"string\",\n                    \"description\": \"A partition name.\"\n                },\n                \"description\": \"The name of the partitions to which this operation applies. Setting this parameter indicates that the search is within the specified partitions. Otherwise, the search is across all partitions in the collection.\"\n            },\n            \"search\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"description\": \"Search parameter for a vector field.\",\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"data\": {\n                            \"type\": \"array\",\n                            \"items\": {\n                                \"type\": \"number\",\n                                \"description\": \"A vector embedding\",\n                                \"format\": \"float32\"\n                            },\n                            \"description\": \"A list of vector embeddings. Zilliz Cloud searches for the most similar vector embeddings to the specified ones.\"\n                        },\n                        \"annsField\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the vector field.\"\n                        },\n                        \"filter\": {\n                            \"type\": \"string\",\n                            \"description\": \"A boolean expression filter.\"\n                        },\n                        \"groupingField\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the field that serves as the aggregation criteria.\"\n                        },\n                        \"metricType\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the metric type that applies to the current search. The value should be the same as the metric type of the target collection.\",\n                            \"enum\": [\n                                \"L2\",\n                                \"IP\",\n                                \"COSINE\"\n                            ],\n                            \"default\": \"COSINE\"\n                        },\n                        \"limit\": {\n                            \"type\": \"integer\",\n                            \"description\": \"The number of entities to return.\"\n                        },\n                        \"offset\": {\n                            \"type\": \"integer\",\n                            \"description\": \"The number of entities to skip in the returned entities.\"\n                        },\n                        \"ignoreGrowing\": {\n                            \"type\": \"boolean\",\n                            \"description\": \"Whether to ignore the entities found in the growing segments.\"\n                        },\n                        \"params\": {\n                            \"description\": \"Extra search parameters.\",\n                            \"type\": \"object\",\n                            \"properties\": {\n                                \"radius\": {\n                                    \"type\": \"number\",\n                                    \"format\": \"float64\",\n                                    \"description\": \"Determines the threshold of least similarity. When setting metric_type to L2, ensure that this value is greater than that of range_filter. Otherwise, this value should be lower than that of range_filter. \"\n                                },\n                                \"range_filter\": {\n                                    \"type\": \"number\",\n                                    \"format\": \"float64\",\n                                    \"description\": \"Refines the search to vectors within a specific similarity range. When setting metric_type to IP or COSINE, ensure that this value is greater than that of radius. Otherwise, this value should be lower than that of radius. \"\n                                }\n                            }\n                        }\n                    },\n                    \"required\": [\n                        \"data\",\n                        \"annsField\",\n                        \"filter\",\n                        \"groupingField\",\n                        \"limit\",\n                        \"offset\",\n                        \"ignoreGrowing\"\n                    ]\n                },\n                \"description\": \"The search parameters\"\n            },\n            \"rerank\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"strategy\": {\n                        \"type\": \"string\",\n                        \"description\": \"The name of the reranking strategy.\",\n                        \"enum\": [\n                            \"rrf\",\n                            \"weighted\"\n                        ]\n                    },\n                    \"params\": {\n                        \"type\": \"object\",\n                        \"properties\": {\n                            \"k\": {\n                                \"type\": \"integer\",\n                                \"description\": \"A tunable constant in the RRF algorithm. This applies only when the strategy is set to `rrf`.\"\n                            }\n                        },\n                        \"description\": \"A set of parameters related to the specified strategy\",\n                        \"required\": [\n                            \"k\"\n                        ]\n                    }\n                },\n                \"description\": \"The reranking strategy.\",\n                \"required\": [\n                    \"params\"\n                ]\n            },\n            \"limit\": {\n                \"type\": \"integer\",\n                \"description\": \"The total number of entities to return.\\nYou can use this parameter in combination with **offset** in **param** to enable pagination.\\nThe sum of this value and **offset** in **param** should be less than 16,384. \"\n            },\n            \"groupSize\": {\n                \"type\": \"integer\",\n                \"description\": \"The number of entities to return for each group. This parameter is only valid when `groupingField` is specified.\"\n            },\n            \"strictGroupSize\": {\n                \"type\": \"boolean\",\n                \"description\": \"Whether to return only the top k entities for each group. This parameter is only valid when `groupingField` is specified.\"\n            },\n            \"outputFields\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"string\",\n                    \"description\": \"A field name\"\n                },\n                \"description\": \"An array of fields to return along with the search results.\"\n            },\n            \"consistencyLevel\": {\n                \"type\": \"string\",\n                \"description\": \"The consistency level of the search operation. The value should be the same as the consistency level of the target collection.\",\n                \"enum\": [\n                    \"Strong\",\n                    \"Eventually\",\n                    \"Bounded\"\n                ],\n                \"default\": \"Bounded\"\n            },\n            \"functionScore\": {\n                \"type\": \"object\",\n                \"description\": \"Function settings for the current search request.\",\n                \"properties\": {\n                    \"name\": {\n                        \"type\": \"string\",\n                        \"description\": \"The name of the function to apply.\"\n                    },\n                    \"description\": {\n                        \"type\": \"string\",\n                        \"description\": \"The description of the function to apply.\"\n                    },\n                    \"type\": {\n                        \"type\": \"string\",\n                        \"description\": \"The type of the function to apply.\",\n                        \"enum\": [\n                            \"BM25\",\n                            \"TEXTEMBEDDING\",\n                            \"RERANK\"\n                        ]\n                    },\n                    \"inputFieldNames\": {\n                        \"type\": \"array\",\n                        \"description\": \"A list of scalar fields to use as input for the function.\",\n                        \"items\": {\n                            \"type\": \"string\",\n                            \"description\": \"A scalar field to use as input for the function.\",\n                            \"x-i18n\": {\n                                \"zh-CN\": {\n                                    \"description\": \"作为 Function 输入的一个标量字段名称。\"\n                                }\n                            }\n                        }\n                    },\n                    \"outputFieldNames\": {\n                        \"type\": \"array\",\n                        \"description\": \"A list of vector fields to use as output for the function.\",\n                        \"items\": {\n                            \"type\": \"string\",\n                            \"description\": \"A vector field to use as output for the function.\"\n                        }                                           },\n                    \"params\": {\n                        \"type\": \"object\",\n                        \"description\": \"Extra parameters for the function in key-value pairs.\",\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"collectionName\",\n            \"search\"\n        ]\n    }\n    ```"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation performs hybrid search with multiple ベクトル and reranking.",
+          "description": "In many applications, an object can be searched by a rich set of information, such as title and description, or with multiple modalities, such as text, images, and audio. Zilliz Cloud supports this by allowing searches across multiple ベクトル fields and conducting several Approximate Nearest Neighbor (ANN) searches simultaneously. Multi-ベクトル hybrid search is particularly useful if you want to search both text and images, multiple text fields that describe the same object, or dense and sparse ベクトル to improve search quality.\n\n主なハイブリッド検索には次の 2 種類があります。\n\n- Sparse-Dense ベクトル Search\n\n- Multimodal ベクトル Search\n\nFor details, refer to [Multi-ベクトル Hybrid Search](/docs/hybrid-search).",
+          "options": {
+            "--collection": "    Indicates the コレクション name.",
+            "--search": "    Indicates the search requests as JSON array (unless --body). Required unless `--body` is provided.\n\n    JSON 配列は次のスキーマに一致する必要があります。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"search parameters\",\n        \"type\": \"array\",\n        \"items\": {\n            \"description\": \"Search parameter for a vector field.\",\n            \"type\": \"object\",\n            \"properties\": {\n                \"data\": {\n                    \"type\": \"array\",\n                    \"items\": {\n                        \"type\": \"number\",\n                        \"description\": \"A vector embedding\",\n                        \"format\": \"float32\"\n                    },\n                    \"description\": \"A list of vector embeddings. Zilliz Cloud searches for the most similar vector embeddings to the specified ones.\"\n                },\n                \"annsField\": {\n                    \"type\": \"string\",\n                    \"description\": \"The name of the vector field.\"\n                },\n                \"filter\": {\n                    \"type\": \"string\",\n                    \"description\": \"A boolean expression filter.\"\n                },\n                \"groupingField\": {\n                    \"type\": \"string\",\n                    \"description\": \"The name of the field that serve as the aggregation criteria.\"\n                },\n                \"metricType\": {\n                    \"type\": \"string\",\n                    \"description\": \"The name of the metric type that applies to the current search. The value should be the same as the metric type of the target collection.\",\n                    \"enum\": [\n                        \"L2\",\n                        \"IP\",\n                        \"COSINE\"\n                    ],\n                    \"default\": \"COSINE\"\n                },\n                \"limit\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The number of entities to return.\"\n                },\n                \"offset\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The number of entities to skip in the returned entities.\"\n                },\n                \"ignoreGrowing\": {\n                    \"type\": \"boolean\",\n                    \"description\": \"Whether to ignore the entities found in the growing segments.\"\n                },\n                \"params\": {\n                    \"description\": \"Extra search parameters.\",\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"radius\": {\n                            \"type\": \"number\",\n                            \"format\": \"float64\",\n                            \"description\": \"Determines the threshold of least similarity. When setting metric_type to L2, ensure that this value is greater than that of range_filter. Otherwise, this value should be lower than that of range_filter. \"\n                        },\n                        \"range_filter\": {\n                            \"type\": \"number\",\n                            \"format\": \"float64\",\n                            \"description\": \"Refines the search to vectors within a specific similarity range. When setting metric_type to IP or COSINE, ensure that this value is greater than that of radius. Otherwise, this value should be lower than that of radius. \"\n                        }\n                    }\n                }\n            },\n            \"required\": [\n                \"data\",\n                \"annsField\",\n                \"filter\",\n                \"groupingField\",\n                \"limit\",\n                \"offset\",\n                \"ignoreGrowing\"\n            ]\n        },\n        \"description\": \"The search parameters\"\n    }\n    ```",
+            "--rerank": "    Indicates the reranking strategy as JSON (unless --body). Required unless `--body` is provided.\n\n    JSON オブジェクトは次のスキーマに一致する必要があります。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"rerank parameters\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"strategy\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the reranking strategy.\",\n                \"enum\": [\n                    \"rrf\",\n                    \"weighted\"\n                ]\n            },\n            \"params\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"k\": {\n                        \"type\": \"integer\",\n                        \"description\": \"A tunable constant in the RRF algorithm. This applies only when the strategy is set to `rrf`.\"\n                    }\n                },\n                \"description\": \"A set of parameters related to the specified strategy\",\n                \"required\": [\n                    \"k\"\n                ]\n            }\n        },\n        \"description\": \"The reranking strategy.\",\n        \"required\": [\n            \"params\"\n        ]\n    }\n    ```",
+            "--limit": "    返す結果の最大数を指定します。 \n\n    デフォルト値は **10** で、`offset` との積は **16,384** 未満である必要があります。",
+            "--output-fields": "    返す field を JSON 配列として指定します。例: `'[\"title\", \"abstract\"]'`。",
+            "--database": "    Indicates the データベース name.",
+            "--output": "    出力形式を指定します。指定可能な値は次のとおりです。\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを指定します。",
+            "--query": "    出力をフィルタリングする JMESPath 式を指定します。",
+            "--body": "    生の JSON body（または `file://path`）を指定します。\n\n    JSON オブジェクトは次のスキーマに一致する必要があります。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"hybrid search\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"dbName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the database.\"\n            },\n            \"partitionNames\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"string\",\n                    \"description\": \"A partition name.\"\n                },\n                \"description\": \"The name of the partitions to which this operation applies. Setting this parameter indicates that the search is within the specified partitions. Otherwise, the search is across all partitions in the collection.\"\n            },\n            \"search\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"description\": \"Search parameter for a vector field.\",\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"data\": {\n                            \"type\": \"array\",\n                            \"items\": {\n                                \"type\": \"number\",\n                                \"description\": \"A vector embedding\",\n                                \"format\": \"float32\"\n                            },\n                            \"description\": \"A list of vector embeddings. Zilliz Cloud searches for the most similar vector embeddings to the specified ones.\"\n                        },\n                        \"annsField\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the vector field.\"\n                        },\n                        \"filter\": {\n                            \"type\": \"string\",\n                            \"description\": \"A boolean expression filter.\"\n                        },\n                        \"groupingField\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the field that serves as the aggregation criteria.\"\n                        },\n                        \"metricType\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the metric type that applies to the current search. The value should be the same as the metric type of the target collection.\",\n                            \"enum\": [\n                                \"L2\",\n                                \"IP\",\n                                \"COSINE\"\n                            ],\n                            \"default\": \"COSINE\"\n                        },\n                        \"limit\": {\n                            \"type\": \"integer\",\n                            \"description\": \"The number of entities to return.\"\n                        },\n                        \"offset\": {\n                            \"type\": \"integer\",\n                            \"description\": \"The number of entities to skip in the returned entities.\"\n                        },\n                        \"ignoreGrowing\": {\n                            \"type\": \"boolean\",\n                            \"description\": \"Whether to ignore the entities found in the growing segments.\"\n                        },\n                        \"params\": {\n                            \"description\": \"Extra search parameters.\",\n                            \"type\": \"object\",\n                            \"properties\": {\n                                \"radius\": {\n                                    \"type\": \"number\",\n                                    \"format\": \"float64\",\n                                    \"description\": \"Determines the threshold of least similarity. When setting metric_type to L2, ensure that this value is greater than that of range_filter. Otherwise, this value should be lower than that of range_filter. \"\n                                },\n                                \"range_filter\": {\n                                    \"type\": \"number\",\n                                    \"format\": \"float64\",\n                                    \"description\": \"Refines the search to vectors within a specific similarity range. When setting metric_type to IP or COSINE, ensure that this value is greater than that of radius. Otherwise, this value should be lower than that of radius. \"\n                                }\n                            }\n                        }\n                    },\n                    \"required\": [\n                        \"data\",\n                        \"annsField\",\n                        \"filter\",\n                        \"groupingField\",\n                        \"limit\",\n                        \"offset\",\n                        \"ignoreGrowing\"\n                    ]\n                },\n                \"description\": \"The search parameters\"\n            },\n            \"rerank\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"strategy\": {\n                        \"type\": \"string\",\n                        \"description\": \"The name of the reranking strategy.\",\n                        \"enum\": [\n                            \"rrf\",\n                            \"weighted\"\n                        ]\n                    },\n                    \"params\": {\n                        \"type\": \"object\",\n                        \"properties\": {\n                            \"k\": {\n                                \"type\": \"integer\",\n                                \"description\": \"A tunable constant in the RRF algorithm. This applies only when the strategy is set to `rrf`.\"\n                            }\n                        },\n                        \"description\": \"A set of parameters related to the specified strategy\",\n                        \"required\": [\n                            \"k\"\n                        ]\n                    }\n                },\n                \"description\": \"The reranking strategy.\",\n                \"required\": [\n                    \"params\"\n                ]\n            },\n            \"limit\": {\n                \"type\": \"integer\",\n                \"description\": \"The total number of entities to return.\\nYou can use this parameter in combination with **offset** in **param** to enable pagination.\\nThe sum of this value and **offset** in **param** should be less than 16,384. \"\n            },\n            \"groupSize\": {\n                \"type\": \"integer\",\n                \"description\": \"The number of entities to return for each group. This parameter is only valid when `groupingField` is specified.\"\n            },\n            \"strictGroupSize\": {\n                \"type\": \"boolean\",\n                \"description\": \"Whether to return only the top k entities for each group. This parameter is only valid when `groupingField` is specified.\"\n            },\n            \"outputFields\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"string\",\n                    \"description\": \"A field name\"\n                },\n                \"description\": \"An array of fields to return along with the search results.\"\n            },\n            \"consistencyLevel\": {\n                \"type\": \"string\",\n                \"description\": \"The consistency level of the search operation. The value should be the same as the consistency level of the target collection.\",\n                \"enum\": [\n                    \"Strong\",\n                    \"Eventually\",\n                    \"Bounded\"\n                ],\n                \"default\": \"Bounded\"\n            },\n            \"functionScore\": {\n                \"type\": \"object\",\n                \"description\": \"Function settings for the current search request.\",\n                \"properties\": {\n                    \"name\": {\n                        \"type\": \"string\",\n                        \"description\": \"The name of the function to apply.\"\n                    },\n                    \"description\": {\n                        \"type\": \"string\",\n                        \"description\": \"The description of the function to apply.\"\n                    },\n                    \"type\": {\n                        \"type\": \"string\",\n                        \"description\": \"The type of the function to apply.\",\n                        \"enum\": [\n                            \"BM25\",\n                            \"TEXTEMBEDDING\",\n                            \"RERANK\"\n                        ]\n                    },\n                    \"inputFieldNames\": {\n                        \"type\": \"array\",\n                        \"description\": \"A list of scalar fields to use as input for the function.\",\n                        \"items\": {\n                            \"type\": \"string\",\n                            \"description\": \"A scalar field to use as input for the function.\",\n                            \"x-i18n\": {\n                                \"zh-CN\": {\n                                    \"description\": \"作为 Function 输入的一个标量字段名称。\"\n                                }\n                            }\n                        }\n                    },\n                    \"outputFieldNames\": {\n                        \"type\": \"array\",\n                        \"description\": \"A list of vector fields to use as output for the function.\",\n                        \"items\": {\n                            \"type\": \"string\",\n                            \"description\": \"A vector field to use as output for the function.\"\n                        }                                           },\n                    \"params\": {\n                        \"type\": \"object\",\n                        \"description\": \"Extra parameters for the function in key-value pairs.\",\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"collectionName\",\n            \"search\"\n        ]\n    }\n    ```"
+          }
+        }
+      },
+      "description": "In many applications, an object can be searched by a rich set of information, such as title and description, or with multiple modalities, such as text, images, and audio. Zilliz Cloud supports this by allowing searches across multiple vector fields and conducting several Approximate Nearest Neighbor (ANN) searches simultaneously. Multi-vector hybrid search is particularly useful if you want to search both text and images, multiple text fields that describe the same object, or dense and sparse vectors to improve search quality.\n\nThere are two major hybrid searches, and they are:\n\n- Sparse-Dense Vector Search\n\n- Multimodal Vector Search\n\nFor details, refer to [Multi-Vector Hybrid Search](/docs/hybrid-search).",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--search",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": "--body",
+          "description": "    Indicates the search requests as JSON array (unless --body). Required unless `--body` is provided.\n\n    The JSON array should match the following schema.\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"search parameters\",\n        \"type\": \"array\",\n        \"items\": {\n            \"description\": \"Search parameter for a vector field.\",\n            \"type\": \"object\",\n            \"properties\": {\n                \"data\": {\n                    \"type\": \"array\",\n                    \"items\": {\n                        \"type\": \"number\",\n                        \"description\": \"A vector embedding\",\n                        \"format\": \"float32\"\n                    },\n                    \"description\": \"A list of vector embeddings. Zilliz Cloud searches for the most similar vector embeddings to the specified ones.\"\n                },\n                \"annsField\": {\n                    \"type\": \"string\",\n                    \"description\": \"The name of the vector field.\"\n                },\n                \"filter\": {\n                    \"type\": \"string\",\n                    \"description\": \"A boolean expression filter.\"\n                },\n                \"groupingField\": {\n                    \"type\": \"string\",\n                    \"description\": \"The name of the field that serve as the aggregation criteria.\"\n                },\n                \"metricType\": {\n                    \"type\": \"string\",\n                    \"description\": \"The name of the metric type that applies to the current search. The value should be the same as the metric type of the target collection.\",\n                    \"enum\": [\n                        \"L2\",\n                        \"IP\",\n                        \"COSINE\"\n                    ],\n                    \"default\": \"COSINE\"\n                },\n                \"limit\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The number of entities to return.\"\n                },\n                \"offset\": {\n                    \"type\": \"integer\",\n                    \"description\": \"The number of entities to skip in the returned entities.\"\n                },\n                \"ignoreGrowing\": {\n                    \"type\": \"boolean\",\n                    \"description\": \"Whether to ignore the entities found in the growing segments.\"\n                },\n                \"params\": {\n                    \"description\": \"Extra search parameters.\",\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"radius\": {\n                            \"type\": \"number\",\n                            \"format\": \"float64\",\n                            \"description\": \"Determines the threshold of least similarity. When setting metric_type to L2, ensure that this value is greater than that of range_filter. Otherwise, this value should be lower than that of range_filter. \"\n                        },\n                        \"range_filter\": {\n                            \"type\": \"number\",\n                            \"format\": \"float64\",\n                            \"description\": \"Refines the search to vectors within a specific similarity range. When setting metric_type to IP or COSINE, ensure that this value is greater than that of radius. Otherwise, this value should be lower than that of radius. \"\n                        }\n                    }\n                }\n            },\n            \"required\": [\n                \"data\",\n                \"annsField\",\n                \"filter\",\n                \"groupingField\",\n                \"limit\",\n                \"offset\",\n                \"ignoreGrowing\"\n            ]\n        },\n        \"description\": \"The search parameters\"\n    }\n    ```"
+        },
+        {
+          "kind": "option",
+          "flag": "--rerank",
+          "aliases": [],
+          "type": "object",
+          "required": false,
+          "requiredUnless": "--body",
+          "description": "    Indicates the reranking strategy as JSON (unless --body). Required unless `--body` is provided.\n\n    The JSON object should match the following schema.\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"rerank parameters\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"strategy\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the reranking strategy.\",\n                \"enum\": [\n                    \"rrf\",\n                    \"weighted\"\n                ]\n            },\n            \"params\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"k\": {\n                        \"type\": \"integer\",\n                        \"description\": \"A tunable constant in the RRF algorithm. This applies only when the strategy is set to `rrf`.\"\n                    }\n                },\n                \"description\": \"A set of parameters related to the specified strategy\",\n                \"required\": [\n                    \"k\"\n                ]\n            }\n        },\n        \"description\": \"The reranking strategy.\",\n        \"required\": [\n            \"params\"\n        ]\n    }\n    ```"
+        },
+        {
+          "kind": "option",
+          "flag": "--limit",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the max results to return. \n\n    The value defaults to **10**, and its product with the `offset` should be less than **16,384**."
+        },
+        {
+          "kind": "option",
+          "flag": "--output-fields",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the fields to return as JSON array, such as `'[\"title\", \"abstract\"]'`."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "json",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a raw JSON body (or `file://path`).\n\n    The JSON object should match the following schema.\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"hybrid search\",\n        \"type\": \"object\",\n        \"properties\": {\n            \"dbName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the database.\"\n            },\n            \"partitionNames\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"string\",\n                    \"description\": \"A partition name.\"\n                },\n                \"description\": \"The name of the partitions to which this operation applies. Setting this parameter indicates that the search is within the specified partitions. Otherwise, the search is across all partitions in the collection.\"\n            },\n            \"search\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"description\": \"Search parameter for a vector field.\",\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"data\": {\n                            \"type\": \"array\",\n                            \"items\": {\n                                \"type\": \"number\",\n                                \"description\": \"A vector embedding\",\n                                \"format\": \"float32\"\n                            },\n                            \"description\": \"A list of vector embeddings. Zilliz Cloud searches for the most similar vector embeddings to the specified ones.\"\n                        },\n                        \"annsField\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the vector field.\"\n                        },\n                        \"filter\": {\n                            \"type\": \"string\",\n                            \"description\": \"A boolean expression filter.\"\n                        },\n                        \"groupingField\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the field that serves as the aggregation criteria.\"\n                        },\n                        \"metricType\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the metric type that applies to the current search. The value should be the same as the metric type of the target collection.\",\n                            \"enum\": [\n                                \"L2\",\n                                \"IP\",\n                                \"COSINE\"\n                            ],\n                            \"default\": \"COSINE\"\n                        },\n                        \"limit\": {\n                            \"type\": \"integer\",\n                            \"description\": \"The number of entities to return.\"\n                        },\n                        \"offset\": {\n                            \"type\": \"integer\",\n                            \"description\": \"The number of entities to skip in the returned entities.\"\n                        },\n                        \"ignoreGrowing\": {\n                            \"type\": \"boolean\",\n                            \"description\": \"Whether to ignore the entities found in the growing segments.\"\n                        },\n                        \"params\": {\n                            \"description\": \"Extra search parameters.\",\n                            \"type\": \"object\",\n                            \"properties\": {\n                                \"radius\": {\n                                    \"type\": \"number\",\n                                    \"format\": \"float64\",\n                                    \"description\": \"Determines the threshold of least similarity. When setting metric_type to L2, ensure that this value is greater than that of range_filter. Otherwise, this value should be lower than that of range_filter. \"\n                                },\n                                \"range_filter\": {\n                                    \"type\": \"number\",\n                                    \"format\": \"float64\",\n                                    \"description\": \"Refines the search to vectors within a specific similarity range. When setting metric_type to IP or COSINE, ensure that this value is greater than that of radius. Otherwise, this value should be lower than that of radius. \"\n                                }\n                            }\n                        }\n                    },\n                    \"required\": [\n                        \"data\",\n                        \"annsField\",\n                        \"filter\",\n                        \"groupingField\",\n                        \"limit\",\n                        \"offset\",\n                        \"ignoreGrowing\"\n                    ]\n                },\n                \"description\": \"The search parameters\"\n            },\n            \"rerank\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"strategy\": {\n                        \"type\": \"string\",\n                        \"description\": \"The name of the reranking strategy.\",\n                        \"enum\": [\n                            \"rrf\",\n                            \"weighted\"\n                        ]\n                    },\n                    \"params\": {\n                        \"type\": \"object\",\n                        \"properties\": {\n                            \"k\": {\n                                \"type\": \"integer\",\n                                \"description\": \"A tunable constant in the RRF algorithm. This applies only when the strategy is set to `rrf`.\"\n                            }\n                        },\n                        \"description\": \"A set of parameters related to the specified strategy\",\n                        \"required\": [\n                            \"k\"\n                        ]\n                    }\n                },\n                \"description\": \"The reranking strategy.\",\n                \"required\": [\n                    \"params\"\n                ]\n            },\n            \"limit\": {\n                \"type\": \"integer\",\n                \"description\": \"The total number of entities to return.\\nYou can use this parameter in combination with **offset** in **param** to enable pagination.\\nThe sum of this value and **offset** in **param** should be less than 16,384. \"\n            },\n            \"groupSize\": {\n                \"type\": \"integer\",\n                \"description\": \"The number of entities to return for each group. This parameter is only valid when `groupingField` is specified.\"\n            },\n            \"strictGroupSize\": {\n                \"type\": \"boolean\",\n                \"description\": \"Whether to return only the top k entities for each group. This parameter is only valid when `groupingField` is specified.\"\n            },\n            \"outputFields\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"string\",\n                    \"description\": \"A field name\"\n                },\n                \"description\": \"An array of fields to return along with the search results.\"\n            },\n            \"consistencyLevel\": {\n                \"type\": \"string\",\n                \"description\": \"The consistency level of the search operation. The value should be the same as the consistency level of the target collection.\",\n                \"enum\": [\n                    \"Strong\",\n                    \"Eventually\",\n                    \"Bounded\"\n                ],\n                \"default\": \"Bounded\"\n            },\n            \"functionScore\": {\n                \"type\": \"object\",\n                \"description\": \"Function settings for the current search request.\",\n                \"properties\": {\n                    \"name\": {\n                        \"type\": \"string\",\n                        \"description\": \"The name of the function to apply.\"\n                    },\n                    \"description\": {\n                        \"type\": \"string\",\n                        \"description\": \"The description of the function to apply.\"\n                    },\n                    \"type\": {\n                        \"type\": \"string\",\n                        \"description\": \"The type of the function to apply.\",\n                        \"enum\": [\n                            \"BM25\",\n                            \"TEXTEMBEDDING\",\n                            \"RERANK\"\n                        ]\n                    },\n                    \"inputFieldNames\": {\n                        \"type\": \"array\",\n                        \"description\": \"A list of scalar fields to use as input for the function.\",\n                        \"items\": {\n                            \"type\": \"string\",\n                            \"description\": \"A scalar field to use as input for the function.\",\n                            \"x-i18n\": {\n                                \"zh-CN\": {\n                                    \"description\": \"作为 Function 输入的一个标量字段名称。\"\n                                }\n                            }\n                        }\n                    },\n                    \"outputFieldNames\": {\n                        \"type\": \"array\",\n                        \"description\": \"A list of vector fields to use as output for the function.\",\n                        \"items\": {\n                            \"type\": \"string\",\n                            \"description\": \"A vector field to use as output for the function.\"\n                        }                                           },\n                    \"params\": {\n                        \"type\": \"object\",\n                        \"description\": \"Extra parameters for the function in key-value pairs.\",\n                    }\n                }\n            }\n        },\n        \"required\": [\n            \"collectionName\",\n            \"search\"\n        ]\n    }\n    ```"
+        }
+      ]
+    },
+    {
+      "command": "zilliz vector insert",
+      "h1": "insert",
+      "dir": "DataOperations/DataOperations-Vector",
+      "baseName": "Vector-insert",
+      "slug": "/cli/cli/Vector-insert",
+      "sidebarLabel": "insert",
+      "title": "insert | Cloud",
+      "order": 4,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation inserts entities into a collection.",
+      "synopsis": "zilliz vector insert\n--collection <value>\n[--data <value>]\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]\n[--body <value>]",
+      "examples": "# Insert with inline JSON\nzilliz vector insert --collection my_col --data '[{\"id\": 1, \"vector\": [0.1, 0.2, 0.3]}]'\n\n# Insert from a JSON file\nzilliz vector insert --collection my_col --data file:///path/to/data.json",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作将 Entity 插入到 Collection 中。",
+          "description": "插入或 upsert 数据时，请确保数据结构与目标 Collection 的 Schema 匹配。您可以选择",
+          "options": {
+            "--collection": "    表示 Collection 名称。",
+            "--data": "    以 JSON 数组或 `file://path.json` 形式指定 Entity。除非提供了 `--body`，否则此项为必需。\n\n    JSON 数组应符合以下 Schema：\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"insert data\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"object\",\n            \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n        }\n    }\n    ```",
+            "--database": "    表示 Database 名称。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    表示用于过滤输出的 JMESPath 表达式。",
+            "--body": "    表示原始 JSON 请求体（或 `file://path`）。\n\n    JSON 请求体应符合以下 Schema。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"insert data\",\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"properties\": {\n            \"dbName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the database.\"\n            },\n            \"partitionName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the partition to which this operation applies.\"\n            },\n            \"data\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n                }\n            }\n        },\n        \"required\": [\n            \"data\"\n        ]\n    }\n    ```"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation inserts entities into a コレクション.",
+          "description": "When inserting or upserting data, ensure the data structure matches the スキーマ of the target コレクション. You can either",
+          "options": {
+            "--collection": "    Indicates the コレクション name.",
+            "--data": "    JSON 配列または `file://path.json` としてエンティティを示します。`--body` が指定されていない限り必須です。\n\n    JSON 配列は次のスキーマに一致している必要があります。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"insert data\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"object\",\n            \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n        }\n    }\n    ```",
+            "--database": "    Indicates the データベース name.",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--body": "    生の JSON ボディ（または `file://path`）を示します。\n\n    JSON ボディは次のスキーマに一致している必要があります。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"insert data\",\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"properties\": {\n            \"dbName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the database.\"\n            },\n            \"partitionName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the partition to which this operation applies.\"\n            },\n            \"data\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n                }\n            }\n        },\n        \"required\": [\n            \"data\"\n        ]\n    }\n    ```"
+          }
+        }
+      },
+      "description": "When inserting or upserting data, ensure the data structure matches the schema of the target collection. You can either",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--data",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": "--body",
+          "description": "    Indicates the entities as JSON array or `file://path.json`. Required unless `--body` is provided.\n\n    The JSON array should match the following schema:\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"insert data\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"object\",\n            \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n        }\n    }\n    ```"
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "json",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a raw JSON body (or `file://path`).\n\n    The JSON body should match the following schema.\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"insert data\",\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"properties\": {\n            \"dbName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the database.\"\n            },\n            \"partitionName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the partition to which this operation applies.\"\n            },\n            \"data\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n                }\n            }\n        },\n        \"required\": [\n            \"data\"\n        ]\n    }\n    ```"
+        }
+      ]
+    },
+    {
+      "command": "zilliz vector query",
+      "h1": "query",
+      "dir": "DataOperations/DataOperations-Vector",
+      "baseName": "Vector-query",
+      "slug": "/cli/cli/Vector-query",
+      "sidebarLabel": "query",
+      "title": "query | Cloud",
+      "order": 5,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation queries entities by scalar filter expression.",
+      "synopsis": "zilliz vector query\n--collection <value>\n--filter <value>\n[--limit <value>]\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "zilliz vector query --collection my_col --filter 'id > 100' --limit 10",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作通过标量过滤表达式查询 Entity。",
+          "description": "Zilliz Cloud 提供了一组实用的过滤运算符，帮助您构建满足需求的过滤表达式。有关详细信息，请参见 [过滤概述](/docs/filtering-overview) 及相关页面。",
+          "options": {
+            "--collection": "    **[必填]**\n\n    指定 Collection 名称。",
+            "--filter": "    **[必填]**\n\n    指定标量过滤表达式。",
+            "--limit": "    指定要返回的最大结果数。 \n\n    该值默认为 **10**，并且它与 `offset` 的乘积应小于 **16,384**。",
+            "--output-fields": "    指定要以 JSON 数组形式返回的字段。",
+            "--database": "    指定 Database 名称。",
+            "--output": "    指定输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    指定当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    指定用于过滤输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は、スカラー フィルター式によってエンティティをクエリします。",
+          "description": "Zilliz Cloud は、ニーズに合ったフィルター式を構築するのに役立つ一連の便利なフィルタリング演算子を提供しています。詳細については、[Filtering Overview](/docs/filtering-overview) および関連ページを参照してください。",
+          "options": {
+            "--collection": "    コレクション名を示します。",
+            "--filter": "    スカラー フィルター式を示します。",
+            "--limit": "    返される結果の最大数を示します。 \n\n    デフォルト値は **10** で、`offset` との積は **16,384** 未満である必要があります。",
+            "--output-fields": "    JSON 配列として返すフィールドを示します。",
+            "--database": "    データベース名を示します。",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "description": "Zilliz Cloud provides a set of useful filtering operators to help you build filter expressions that meet your needs. For details, refer to [Filtering Overview](/docs/filtering-overview) and related pages.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--filter",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the scalar filter expression."
+        },
+        {
+          "kind": "option",
+          "flag": "--limit",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the max results to return. \n\n    The value defaults to **10**, and its product with `offset` should be less than **16,384**."
+        },
+        {
+          "kind": "option",
+          "flag": "--output-fields",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the fields to return as JSON array."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz vector search",
+      "h1": "search",
+      "dir": "DataOperations/DataOperations-Vector",
+      "baseName": "Vector-search",
+      "slug": "/cli/cli/Vector-search",
+      "sidebarLabel": "search",
+      "title": "search | Cloud",
+      "order": 6,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation searches for similar vectors.",
+      "synopsis": "zilliz vector search\n--collection <value>\n--data <value>\n[--anns-field <value>]\n[--limit <value>]\n[--filter <value>]\n[--database <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]",
+      "examples": "# Basic vector search\nzilliz vector search --collection my_col --data '[[0.1, 0.2, 0.3]]' --limit 10\n\n# Search with scalar filter\nzilliz vector search --collection my_col --data '[[0.1, 0.2]]' --filter 'age > 18' --output-fields '[\"name\", \"age\"]'",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于搜索相似向量。",
+          "description": "ANN 和 k 最近邻（kNN）搜索是向量相似性搜索中最常见的方法。在 kNN 搜索中，您必须先将向量空间中的所有向量与搜索请求中携带的查询向量进行比较，才能找出最相似的向量，因此这种方式耗时且资源开销大。\n\nANN 搜索依赖预先构建的索引，搜索吞吐量、内存使用量和搜索正确性可能会因您选择的索引类型而异。您需要在搜索性能和正确性之间取得平衡。\n\n为降低学习门槛，Zilliz Cloud 提供了 **AUTOINDEX**。借助 **AUTOINDEX**，Zilliz Cloud 可以在构建索引时分析您的 Collection 中的数据分布，并基于分析结果设置最优的索引参数，从而在搜索性能和正确性之间取得平衡。\n\n有关 AUTOINDEX 和适用度量类型的详细信息，请参见 [AUTOINDEX Explained](/docs/autoindex-explained) 和 [Metric Types](/docs/search-metrics-explained)。",
+          "options": {
+            "--collection": "    表示 Collection 名称。",
+            "--data": "    表示以 JSON 数组形式提供的查询向量。\n\n    该 JSON 数组应符合以下 Schema：\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"search data\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"array\",\n            \"description\": \"A vector embedding, whose length should match the dimensionality of the target vector field.\",\n            \"items\": {\n                \"type\": \"number\",\n                \"description\": \"A dimension value of the vector embedding\"\n            }\n        }\n    }\n    ```",
+            "--anns-field": "    表示要搜索的向量字段。",
+            "--limit": "    表示要返回的最大结果数。\n\n    该值默认为 **10**，且其与 `offset` 的乘积应小于 **16,384**。",
+            "--filter": "    表示标量过滤表达式。",
+            "--output-fields": "    表示要以 JSON 数组形式返回的字段。",
+            "--database": "    表示 Database 名称。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    表示用于过滤输出的 JMESPath 表达式。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は類似ベクトルを検索します。",
+          "description": "ANN と k-Nearest Neighbors（kNN）検索は、ベクトル類似性検索で最も一般的な方法です。kNN 検索では、最も類似したベクトルを特定する前に、ベクトル空間内のすべてのベクトルを検索リクエストに含まれるクエリベクトルと比較する必要があるため、時間がかかり、リソース消費も大きくなります。\n\nANN searches depend on pre-built インデックス, and the search throughput, memory usage, and search correctness may vary with the インデックス types you choose. You need to balance search performance and correctness.\n\nTo reduce the learning curve, Zilliz Cloud provides **AUTOINDEX**. With **AUTOINDEX**, Zilliz Cloud can analyze the data distribution within your コレクション while building the インデックス and set the most optimized インデックス parameters based on the analysis to strike a balance between search performance and correctness.\n\nAUTOINDEX および適用可能な metric type の詳細については、[AUTOINDEX Explained](/docs/autoindex-explained) および [Metric Types](/docs/search-metrics-explained) を参照してください。",
+          "options": {
+            "--collection": "    Indicates the コレクション name.",
+            "--data": "    クエリベクトルを JSON 配列として示します。\n\n    JSON 配列は次のスキーマに一致する必要があります。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"search data\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"array\",\n            \"description\": \"A vector embedding, whose length should match the dimensionality of the target vector field.\",\n            \"items\": {\n                \"type\": \"number\",\n                \"description\": \"A dimension value of the vector embedding\"\n            }\n        }\n    }\n    ```",
+            "--anns-field": "    Indicates the vector field to search on.",
+            "--limit": "    返される結果の最大数を示します。\n\n    デフォルト値は **10** で、`offset` との積は **16,384** 未満である必要があります。",
+            "--filter": "    Indicates the スカラー filter expression.",
+            "--output-fields": "    返す field を JSON 配列として示します。",
+            "--database": "    Indicates the データベース name.",
+            "--output": "    出力形式を示します。指定可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。"
+          }
+        }
+      },
+      "description": "The ANN and k-Nearest Neighbors (kNN) search are the most common methods for vector similarity search. In a kNN search, you must compare all vectors in a vector space with the query vector carried in the search request before figuring out the most similar ones, which is time-consuming and resource-intensive.\n\nANN searches depend on pre-built indexes, and the search throughput, memory usage, and search correctness may vary with the index types you choose. You need to balance search performance and correctness.\n\nTo reduce the learning curve, Zilliz Cloud provides **AUTOINDEX**. With **AUTOINDEX**, Zilliz Cloud can analyze the data distribution within your collection while building the index and set the most optimized index parameters based on the analysis to strike a balance between search performance and correctness.\n\nFor details on AUTOINDEX and applicable metric types, refer to [AUTOINDEX Explained](/docs/autoindex-explained) and [Metric Types](/docs/search-metrics-explained).",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--data",
+          "aliases": [],
+          "type": "array",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the query vectors as JSON array.\n\n    The JSON array should match the following schema:\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"search data\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"array\",\n            \"description\": \"A vector embedding, whose length should match the dimensionality of the target vector field.\",\n            \"items\": {\n                \"type\": \"number\",\n                \"description\": \"A dimension value of the vector embedding\"\n            }\n        }\n    }\n    ```"
+        },
+        {
+          "kind": "option",
+          "flag": "--anns-field",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the vector field to search on."
+        },
+        {
+          "kind": "option",
+          "flag": "--limit",
+          "aliases": [],
+          "type": "integer",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the max results to return.\n\n    The value defaults to **10**, and its product with `offset` should be less than **16,384**."
+        },
+        {
+          "kind": "option",
+          "flag": "--filter",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the scalar filter expression."
+        },
+        {
+          "kind": "option",
+          "flag": "--output-fields",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the fields to return as JSON array."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        }
+      ]
+    },
+    {
+      "command": "zilliz vector upsert",
+      "h1": "upsert",
+      "dir": "DataOperations/DataOperations-Vector",
+      "baseName": "Vector-upsert",
+      "slug": "/cli/cli/Vector-upsert",
+      "sidebarLabel": "upsert",
+      "title": "upsert | Cloud",
+      "order": 7,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation upserts entities.",
+      "synopsis": "zilliz vector upsert\n--collection <value>\n[--data <value>]\n[--database <value>]\n[--partition <value>]\n[--output <json | table | text | yaml | csv>]\n[--no-header]\n[--query <value>]\n[--body <value>]",
+      "examples": "# Upsert with inline JSON\nzilliz vector upsert --collection my_col --data '[{\"id\": 1, \"vector\": [0.1, 0.2, 0.3]}]'\n\n# Upsert from a JSON file\nzilliz vector upsert --collection my_col --data file:///path/to/data.json",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会对 Entity 执行 upsert。",
+          "description": "您可以运行此命令来插入新的 Entity 或更新现有 Entity，具体取决于 upsert 请求中提供的主键是否存在于 Collection 中。如果未找到该主键，则会执行插入操作；否则，将执行更新操作。\n\nupsert 请求结合了插入和删除操作。当收到针对现有 Entity 的 `upsert` 请求时，Zilliz Cloud 会插入请求负载中的数据，同时删除数据中指定原始主键的现有 Entity。\n\n您还可以在命令中包含 `--partial_update` 选项，使 upsert 请求以合并模式工作。这样，您就只需在请求负载中包含需要更新的字段。",
+          "options": {
+            "--collection": "    表示 Collection 名称。",
+            "--data": "    以 JSON 数组或 file://path.json. 的形式指定 Entity。除非提供了 `--body`，否则此项为必需。\n\n    JSON 数组应符合以下 Schema：\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"insert data\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"object\",\n            \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n        }\n    }\n    ```",
+            "--partition": "    表示 Partition 名称。",
+            "--database": "    表示 Database 名称。",
+            "--output": "    表示输出格式。可能的值包括：\n\n    - `json`，\n\n    - `table`，\n\n    - `text`，\n\n    - `yaml`，\n\n    - `csv`。",
+            "--no-header": "    表示当输出设置为 `table` 或 `csv` 时，是否省略表头行。",
+            "--query": "    表示用于筛选输出的 JMESPath 表达式。",
+            "--body": "    表示原始 JSON 请求体（或 `file://path`）。\n\n    JSON 请求体应符合以下 Schema。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"upsert data\",\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"properties\": {\n            \"dbName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the database.\"\n            },\n            \"partitionName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the partition to which this operation applies.\"\n            },\n            \"data\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n                }\n            },\n            \"partialUpdate\": {\n                \"type\": \"boolean\",\n                \"description\": \"Whether to enable partial update. When enabled, only the provided fields are updated.\"\n            }\n        },\n        \"required\": [\n            \"data\"\n        ]\n    }\n    ```"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作はエンティティを upsert します。",
+          "description": "You can run this command to either insert a new entity or update an existing one, depending on whether the primary key provided in the upsert request exists in the コレクション. If the primary key is not found, an insert operation occurs. Otherwise, an update operation will be performed.\n\nupsert リクエストは insert と delete を組み合わせたものです。既存のエンティティに対する `upsert` リクエストを受信すると、Zilliz Cloud はリクエストペイロード内のデータを挿入すると同時に、データ内で指定された元の主キーを持つ既存のエンティティを削除します。\n\nコマンドに `--partial_update` オプションを含めて、upsert リクエストをマージモードで動作させることもできます。これにより、リクエストペイロードには更新が必要なフィールドのみを含めることができます。",
+          "options": {
+            "--collection": "    Indicates the コレクション name.",
+            "--data": "    Indicates the entities as JSON array or file://path.json. Required unless `--body` is provided.\n\n    JSON 配列は次のスキーマに一致する必要があります。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"insert data\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"object\",\n            \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n        }\n    }\n    ```",
+            "--partition": "    partition 名を示します。",
+            "--database": "    Indicates the データベース name.",
+            "--output": "    出力形式を示します。使用可能な値:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`.",
+            "--no-header": "    出力が `table` または `csv` に設定されている場合に、ヘッダー行を省略するかどうかを示します。",
+            "--query": "    出力をフィルタリングするための JMESPath 式を示します。",
+            "--body": "    生の JSON ボディ（または `file://path`）を示します。\n\n    JSON ボディは次のスキーマに一致する必要があります。\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"upsert data\",\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"properties\": {\n            \"dbName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the database.\"\n            },\n            \"partitionName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the partition to which this operation applies.\"\n            },\n            \"data\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n                }\n            },\n            \"partialUpdate\": {\n                \"type\": \"boolean\",\n                \"description\": \"Whether to enable partial update. When enabled, only the provided fields are updated.\"\n            }\n        },\n        \"required\": [\n            \"data\"\n        ]\n    }\n    ```"
+          }
+        }
+      },
+      "description": "You can run this command to either insert a new entity or update an existing one, depending on whether the primary key provided in the upsert request exists in the collection. If the primary key is not found, an insert operation occurs. Otherwise, an update operation will be performed.\n\nAn upsert request combines an insert and a delete. When an `upsert` request for an existing entity is received, Zilliz Cloud inserts the data in the request payload and, at the same time, deletes the existing entity with the original primary key specified in the data.\n\nYou can also include the `--partial_update` option in the command to make an upsert request work in merge mode. This allows you to include only the fields that need updating in the request payload.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--collection",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Indicates the collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--data",
+          "aliases": [],
+          "type": "array",
+          "required": false,
+          "requiredUnless": "--body",
+          "description": "    Indicates the entities as JSON array or file://path.json. Required unless `--body` is provided.\n\n    The JSON array should match the following schema:\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"insert data\",\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"object\",\n            \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n        }\n    }\n    ```"
+        },
+        {
+          "kind": "option",
+          "flag": "--partition",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the partition name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Possible values:\n\n    - `json`,\n\n    - `table`,\n\n    - `text`,\n\n    - `yaml`,\n\n    - `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--no-header",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates whether to omit the header row when the output is set to `table` or `csv`."
+        },
+        {
+          "kind": "option",
+          "flag": "--query",
+          "aliases": [
+            "-q"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a JMESPath expression to filter output."
+        },
+        {
+          "kind": "option",
+          "flag": "--body",
+          "aliases": [],
+          "type": "json",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates a raw JSON body (or `file://path`).\n\n    The JSON body should match the following schema.\n\n    ```json\n    {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"title\": \"upsert data\",\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"properties\": {\n            \"dbName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the database.\"\n            },\n            \"partitionName\": {\n                \"type\": \"string\",\n                \"description\": \"The name of the partition to which this operation applies.\"\n            },\n            \"data\": {\n                \"type\": \"array\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"description\": \"A list of entities, each of which should match the schema of the target collection.\"\n                }\n            },\n            \"partialUpdate\": {\n                \"type\": \"boolean\",\n                \"description\": \"Whether to enable partial update. When enabled, only the provided fields are updated.\"\n            }\n        },\n        \"required\": [\n            \"data\"\n        ]\n    }\n    ```"
+        }
+      ]
+    }
+  ]
+}

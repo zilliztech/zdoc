@@ -181,6 +181,9 @@ jobs:
       actions: read
     outputs:
       status: ${{ steps.fetch.outputs.status }}
+      session: ${{ steps.fetch.outputs.session }}
+      dev_sha: ${{ steps.fetch.outputs.dev_sha }}
+      source_sha: ${{ steps.fetch.outputs.source_sha }}
     steps:
       - name: Validate batch dispatch inputs
         env:
@@ -204,11 +207,83 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/docs-workflow/shared-guides-update/batch-qualify-workflow.mjs preview
 
-  prepare_batch:
+  prepare_batch_shard:
+    name: prepare_batch_shard (${{ matrix.shard }})
     needs: preview_batch
     if: needs.preview_batch.outputs.status == 'check'
     runs-on: macos-15
     timeout-minutes: 90
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate the hosted macOS Search configuration
+        env:
+          HOSTED_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: /bin/sh scripts/docs-workflow/shared-guides-update/provision-search.sh
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22.23.4'
+          architecture: arm64
+          package-manager-cache: false
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - run: pnpm install --frozen-lockfile
+      - name: Stage complete upstream Git objects
+        env:
+          BATCH_SHARD_INDEX: ${{ matrix.shard }}
+          BATCH_DEV_SHA: ${{ needs.preview_batch.outputs.dev_sha }}
+          BATCH_SOURCE_SHA: ${{ needs.preview_batch.outputs.source_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          directory="$(cd "$RUNNER_TEMP" && pwd -P)/shared-guides-batch-shard-${GITHUB_RUN_ID}-1-${BATCH_SHARD_INDEX}"
+          mkdir "$directory"
+          GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_ALLOW_PROTOCOL=https GIT_TERMINAL_PROMPT=0 \
+            git -c http.followRedirects=false clone --quiet --bare --single-branch --no-tags --branch v3.0.x \
+            https://github.com/milvus-io/milvus-docs.git "$directory/source.git"
+          GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_ALLOW_PROTOCOL=https GIT_TERMINAL_PROMPT=0 \
+            git -c http.followRedirects=false -c fetch.writeCommitGraph=false \
+            fetch --quiet --no-tags --no-write-fetch-head --no-auto-maintenance \
+            https://github.com/zilliztech/zdoc.git +refs/heads/dev:refs/remotes/origin/dev
+          git rev-parse --verify 'refs/remotes/origin/dev^{commit}' >/dev/null
+          git -C "$directory/source.git" merge-base --is-ancestor "$BATCH_SOURCE_SHA" refs/heads/v3.0.x
+          git -C "$directory/source.git" update-ref refs/heads/v3.0.x "$BATCH_SOURCE_SHA"
+          git merge-base --is-ancestor "$BATCH_DEV_SHA" refs/remotes/origin/dev
+      - id: shard
+        name: Render assigned Guides batch shard
+        env:
+          BATCH_SHARD_INDEX: ${{ matrix.shard }}
+          BATCH_SHARD_COUNT: '5'
+          BATCH_SESSION: ${{ needs.preview_batch.outputs.session }}
+          BATCH_DEV_SHA: ${{ needs.preview_batch.outputs.dev_sha }}
+          BATCH_SOURCE_SHA: ${{ needs.preview_batch.outputs.source_sha }}
+        run: node scripts/docs-workflow/shared-guides-update/batch-prepare-shard.mjs
+      - id: upload
+        name: Upload batch shard artifact
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: shared-guides-batch-shard-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: ${{ steps.shard.outputs.shard_path }}
+          if-no-files-found: error
+          retention-days: 7
+
+  prepare_batch:
+    needs: [preview_batch, prepare_batch_shard]
+    if: needs.preview_batch.outputs.status == 'check'
+    runs-on: macos-15
+    timeout-minutes: 265
     permissions:
       contents: read
       actions: read
@@ -231,22 +306,36 @@ jobs:
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
       - run: pnpm install --frozen-lockfile
       - name: Stage complete upstream Git objects
+        env:
+          BATCH_DEV_SHA: ${{ needs.preview_batch.outputs.dev_sha }}
+          BATCH_SOURCE_SHA: ${{ needs.preview_batch.outputs.source_sha }}
         shell: bash
         run: |
           set -euo pipefail
           umask 077
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-parse --is-shallow-repository)" = false
-          git rev-parse --verify 'refs/remotes/origin/dev^{commit}' >/dev/null
           directory="$(cd "$RUNNER_TEMP" && pwd -P)/shared-guides-batch-prepare-${GITHUB_RUN_ID}-1"
           mkdir "$directory"
           GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_ALLOW_PROTOCOL=https GIT_TERMINAL_PROMPT=0 \
             git -c http.followRedirects=false clone --quiet --bare --single-branch --no-tags --branch v3.0.x \
             https://github.com/milvus-io/milvus-docs.git "$directory/source.git"
+          GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_ALLOW_PROTOCOL=https GIT_TERMINAL_PROMPT=0 \
+            git -c http.followRedirects=false -c fetch.writeCommitGraph=false \
+            fetch --quiet --no-tags --no-write-fetch-head --no-auto-maintenance \
+            https://github.com/zilliztech/zdoc.git +refs/heads/dev:refs/remotes/origin/dev
+          git rev-parse --verify 'refs/remotes/origin/dev^{commit}' >/dev/null
+          git -C "$directory/source.git" merge-base --is-ancestor "$BATCH_SOURCE_SHA" refs/heads/v3.0.x
+          git -C "$directory/source.git" update-ref refs/heads/v3.0.x "$BATCH_SOURCE_SHA"
+          git merge-base --is-ancestor "$BATCH_DEV_SHA" refs/remotes/origin/dev
       - id: prepare
         name: Qualify the complete batch and prepare its candidate
         env:
           GH_TOKEN: ${{ github.token }}
+          BATCH_SHARD_COUNT: '5'
+          BATCH_SESSION: ${{ needs.preview_batch.outputs.session }}
+          BATCH_DEV_SHA: ${{ needs.preview_batch.outputs.dev_sha }}
+          BATCH_SOURCE_SHA: ${{ needs.preview_batch.outputs.source_sha }}
         run: node scripts/docs-workflow/shared-guides-update/batch-prepare.mjs
       - name: Retain the batch preparation decision
         if: success()

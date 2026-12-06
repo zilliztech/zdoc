@@ -1,0 +1,25 @@
+{
+  "comment": "Ratchet allowlist for fragment response-data quality. Any occurrence NOT listed here fails fragment-lint.test.mjs; tightening this list is how cleanups land.",
+  "placeholderData": [
+    "25 DELETE /v2/alertRules/{ALERT_RULE_ID}",
+    "26 GET /v2/jobs/{JOB_ID}",
+    "30 DELETE /v2/globalClusters/{globalClusterId}/clusters/{clusterId}",
+    "30 GET /v2/globalClusters",
+    "30 GET /v2/globalClusters/availableRegions",
+    "30 GET /v2/globalClusters/{globalClusterId}",
+    "30 GET /v2/globalClusters/{globalClusterId}/replicationLag",
+    "30 POST /v2/globalClusters/convert",
+    "30 POST /v2/globalClusters/create",
+    "30 POST /v2/globalClusters/{globalClusterId}/failover",
+    "30 POST /v2/globalClusters/{globalClusterId}/modifyCU",
+    "30 POST /v2/globalClusters/{globalClusterId}/removeGlobalEndpoint",
+    "30 POST /v2/globalClusters/{globalClusterId}/secondaryClusters",
+    "30 POST /v2/globalClusters/{globalClusterId}/switchover"
+  ],
+  "opaqueData": [
+    "06 POST /v2/vectordb/databases/alter",
+    "06 POST /v2/vectordb/databases/drop",
+    "06 POST /v2/vectordb/databases/drop_properties",
+    "25 DELETE /v2/alertRules/{ALERT_RULE_ID}"
+  ]
+}

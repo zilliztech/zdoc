@@ -333,6 +333,11 @@ describe('createDocusaurusConfig', () => {
       expect(JSON.stringify(plugin?.[1].sources)).not.toContain('i18n/ja-JP');
       expect(require(plugin![0])({}, plugin![1]).name).toBe(name);
     }
+    const releaseChannelPlugin = (config.plugins ?? []).find(
+      (plugin): plugin is [string, {sources: Array<Record<string, string>>; nginxConfPath?: string}] =>
+        Array.isArray(plugin) && String(plugin[0]).replaceAll('\\', '/').endsWith('/plugins/release-channel-routes'),
+    );
+    expect(releaseChannelPlugin?.[1].nginxConfPath).toBe(path.resolve(process.cwd(), 'deploy/en/nginx.conf'));
     expect(config.i18n?.locales).toEqual(['en', 'ja-JP']);
     expect(docsPlugins(config)).toHaveLength(english.content.length);
   });
@@ -409,6 +414,11 @@ describe('createDocusaurusConfig', () => {
       expect(JSON.stringify(plugin?.[1].sources)).not.toContain('i18n/zh-CN');
       expect(require(plugin![0])({}, plugin![1]).name).toBe(name);
     }
+    const releaseChannelPlugin = (chinese.plugins ?? []).find(
+      (plugin): plugin is [string, {sources: Array<Record<string, string>>; nginxConfPath?: string}] =>
+        Array.isArray(plugin) && String(plugin[0]).replaceAll('\\', '/').endsWith('/plugins/release-channel-routes'),
+    );
+    expect(releaseChannelPlugin?.[1].nginxConfPath).toBe(path.resolve(process.cwd(), 'deploy/zh-CN/nginx.conf'));
     expect(chinese.i18n?.locales).toEqual(['zh-CN']);
     expect(docsPlugins(chinese)).toHaveLength(chineseProfile.content.length);
   });

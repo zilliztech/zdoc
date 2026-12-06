@@ -67,7 +67,8 @@ function selection(runAttempt = 2, toolingSha = RETAINED_TOOLING_SHA, recoveryPr
     ['ja-JP', 'java'], ['zh-CN-reference', 'java'],
     ['ja-JP', 'node'], ['zh-CN-reference', 'node'],
     ['ja-JP', 'go'], ['zh-CN-reference', 'go'],
-    ['ja-JP', 'cli'], ['zh-CN-reference', 'cli'],
+    ['ja-JP', 'cpp'], ['zh-CN-reference', 'cpp'],
+    ['ja-JP', 'rust'], ['zh-CN-reference', 'rust'],
   ]
   const units = identities.map(([target, group], order) => ({...selectedUnit(target, group, order), toolingSha}))
     .map(({publicationOrder: _ignored, ...unit}) => unit)
@@ -355,8 +356,8 @@ test('authenticates the selection and exact artifact identities, generates the r
   assert.deepEqual(planned.plan.handoff, planned.handoff)
   assert.deepEqual(Object.keys(planned.plan.recoveryMap), value.selected.units.map(unit => `${unit.target}/${unit.group}`))
   assert.deepEqual(planned.plan.recoveryMap['ja-JP/guides'].artifacts.map(item => item.batchNumber), [1, 2])
-  assert.equal(planned.plan.retainedFileCount, 12)
-  assert.equal(planned.plan.sourceCandidateCount, 12)
+  assert.equal(planned.plan.retainedFileCount, 14)
+  assert.equal(planned.plan.sourceCandidateCount, 14)
   assert.deepEqual(planned.plan.rejected, [])
   assert.equal(planned.plan.compatibilityStatus, 'pending-current-contract-preflight')
   assert.equal('paidModelCalls' in planned.plan, false)
@@ -664,8 +665,8 @@ test('accepts the exact retained zero-work Markdown-only report without requirin
     targetBaselineSha: SHA('8'), executionToolingSha: EXECUTION_TOOLING_SHA,
     client: {...value.client, listArtifacts: async () => zeroWork.artifacts},
   })
-  assert.equal(planned.plan.sourceCandidateCount, 11)
-  assert.equal(planned.plan.retainedFileCount, 11)
+  assert.equal(planned.plan.sourceCandidateCount, 13)
+  assert.equal(planned.plan.retainedFileCount, 13)
   assert.equal(planned.plan.recoveryMap['ja-JP/python'], undefined)
   assert.equal(planned.handoff.units.some(unit => unit.target === 'ja-JP' && unit.group === 'python'), false)
   assert.equal(planned.plan.rejectedRecoveryCount, 0)
@@ -1188,7 +1189,7 @@ test('forwardReferenceManifestCheckpoints forwards the manifest-bound checkpoint
     if (unit.group === 'guides') assert.equal(unit.sourceCheckpointSha, SHA('c'))
     else assert.equal(unit.sourceCheckpointSha, SHA('e'), `${unit.target}/${unit.group} must carry the group-forwarded checkpoint`)
   }
-  assert.deepEqual([...new Set(resolvedGroups)].sort(), ['cli', 'go', 'java', 'node', 'python'])
+  assert.deepEqual([...new Set(resolvedGroups)].sort(), ['cpp', 'go', 'java', 'node', 'python', 'rust'])
 })
 
 test('forwardReferenceManifestCheckpoints rejects a non-SHA resolved checkpoint', async t => {
@@ -1561,7 +1562,7 @@ test('excludes a unit whose retained files are superseded by a newer published s
   assert.equal(rejection.batchNumber, 0)
   assert.match(rejection.reason, /^superseded source generation: /u)
   assert.match(rejection.reason, new RegExp(supersededTargetPath.replaceAll('/', '\\/'), 'u'))
-  assert.equal(planned.plan.retainedFileCount, 11)
+  assert.equal(planned.plan.retainedFileCount, 13)
   assert.equal(planned.plan.provenance.artifacts.filter(item => item.unit === 'ja-JP/python').length, 0)
   assert.ok(planned.handoff.units.every(unit => unit.target !== 'ja-JP' || unit.group !== 'python'))
 })
@@ -1579,5 +1580,5 @@ test('keeps a unit when the differing published basis is older than the recovere
   })
   assert.equal(Object.hasOwn(planned.plan.recoveryMap, 'ja-JP/python'), true)
   assert.deepEqual(planned.plan.rejected, [])
-  assert.equal(planned.plan.retainedFileCount, 12)
+  assert.equal(planned.plan.retainedFileCount, 14)
 })

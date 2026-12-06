@@ -27,6 +27,7 @@ import { createGuidesReadSession, type GitFile } from './guides-read-session'
 import { isMilvusPagePath, milvusPageMetadata } from '../links-input'
 import type { LinkInputReader } from '../links-input'
 import { MilvusDocsReaderError } from '../reader-errors'
+import { getHistoricalRenderView, isHistoricalRenderPoint, loadHistoricalRenderRules } from './historical-render'
 
 const toolingRoot = fileURLToPath(new URL('../../../../../../', import.meta.url))
 const localPath = z.string().min(1).max(4096).refine(value => isAbsolute(value) && !/[\x00-\x1f\x7f]/.test(value), 'Expected an absolute local path')
@@ -561,12 +562,12 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
     const discovery = new Map<string, ReturnType<typeof milvusPageMetadata> | null>()
     const inventoryDescriptors = new Map<string, {treeOid: string; commitRef: BlobRef}>()
     const consumedPaths = new Set([configured.sourceFile].filter(path => path.startsWith('site/en/')))
-    async function sourceInventory(commit: string) {
+    async function sourceInventory(commit: string, crossCheckReads = false) {
       const snapshot = await sourceProof.sourceInventory(commit, (oid, bytes) => {
         if (!inventoryTrees.has(oid)) inventoryTrees.set(oid, retain(bytes))
       })
-      const entries = await reads.inventory(request.sourceRepository, commit, ['site/en'])
-      if (!equal(entries, snapshot.entries)) throw Error('BATCH_SOURCE_INVENTORY_INVALID')
+      const entries = crossCheckReads ? await reads.inventory(request.sourceRepository, commit, ['site/en']) : snapshot.entries
+      if (crossCheckReads && !equal(entries, snapshot.entries)) throw Error('BATCH_SOURCE_INVENTORY_INVALID')
       if (!inventoryDescriptors.has(commit)) {
         inventoryDescriptors.set(commit, {treeOid: snapshot.treeOid, commitRef: retain(snapshot.commitBytes)})
       }
@@ -590,7 +591,7 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
       const role = contract.batchRoles[i]
       if (observation.commit !== [configured.current, configured.oldNext, request.pins.source][i] || observation.sourceFile !== configured.sourceFile ||
           !equal(contract.batchSorted(observation.targets, t => t.manual), configured.targets)) throw Error('BATCH_OBSERVATION_BINDING_INVALID')
-      const sourceEntries = await sourceInventory(observation.commit)
+      const sourceEntries = await sourceInventory(observation.commit, true)
       const consumed: {path: string; oid: string; ref: BlobRef}[] = []
       for (const path of paths) {
         const declared = observation.files.find(f => f.file === path), isRoot = path === observation.sourceFile
@@ -658,10 +659,24 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
     const requiredCommits = batchRenderCommitSet(commitHistory, configured.current, configured.oldNext, request.pins.source)
     await sourceProof.prefetchSourceInventoryTrees(requiredCommits)
     const commitProofRef = retain(sourceProof.commitProof(commitHistory))
-    const intervalObservations = []
+    type IntervalRow = Omit<import('zod').infer<typeof contract.BatchIntervalObservationSchema>, 'inventoryRef'>
+    type RawEntry = {path: string; oid: string; ref: BlobRef}
+    const intervalObservations: IntervalRow[] = []
+    const representatives = new Map<string, {row: IntervalRow; entries: RawEntry[]}>()
+    const configBytesAt = (path: string) => {
+      const entry = configFiles.find(file => file.path === path)
+      return entry && configBlobs.get(entry.oid)
+    }
+    const variables = configBytesAt('shared-docs/guides/Variables.json')
+    const pageYaml = configBytesAt(`shared-docs/guides/pages/${request.pageId}/page.yaml`)
+    const eligibleConfig = pageYaml && variables &&
+      contract.batchEquivalentPageConfig(request.pageId, configured.sourceFile, configured.targets, configFiles, pageYaml)
     const finalizeHistoricalMdx = createHistoricalMdxFinalizer()
     const historicalFragments = createHistoricalFragmentReader(sourceProof, rawBudget.remaining)
-    const historicalInventory = new AsyncLocalStorage<{commit: string; paths: ReadonlyMap<string, string>}>()
+    const rules = loadHistoricalRenderRules()
+    type View = {proof: import('./batch-collection-contract').BatchHistoricalView; bytes: Buffer}
+    const historicalInventory = new AsyncLocalStorage<{commit: string; paths: ReadonlyMap<string, string>; externalReads: number;
+      readBytesCount: number; nonSiteEnReads: number; readFiles: Map<string, string | null>; wantedLinks: Map<string, boolean>; view?: View}>()
     const gitLinks = GitLinkInputReader.historical(request.sourceRepository, rawBudget.remaining, (commit, path) => {
       const inventory = historicalInventory.getStore()
       return inventory?.commit === commit ? inventory.paths.get(path) : undefined
@@ -681,23 +696,50 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
     // Lookup uses the authenticated inventory, while rendered reads still check their raw Git OIDs.
     const historicalLinks: LinkInputReader = {
       async listFiles(commit, directory) {
-        if (directory !== 'site/en' && !directory.startsWith('site/en/')) return gitLinks.listFiles(commit, directory)
+        if (directory !== 'site/en' && !directory.startsWith('site/en/')) {
+          const store = historicalInventory.getStore()
+          if (store) store.nonSiteEnReads++
+          return gitLinks.listFiles(commit, directory)
+        }
         return [...snapshotPaths(commit).keys()].filter(path => path === directory || path.startsWith(directory + '/')).sort()
       },
       async readFile(commit, path) {
-        if (!path.startsWith('site/en/')) return gitLinks.readFile(commit, path)
-        return (await sourceProof.read(snapshotOid(commit, path), 'blob')).toString('utf8')
+        const store = historicalInventory.getStore()
+        if (!path.startsWith('site/en/')) {
+          if (store) store.nonSiteEnReads++
+          return gitLinks.readFile(commit, path)
+        }
+        const oid = snapshotPaths(commit).get(path)
+        if (store) store.readFiles.set(path, oid ?? null)
+        if (oid === undefined) throw new MilvusDocsReaderError('MISSING_FILE', `Regular file not found: ${commit}:${path}`)
+        const view = store?.view
+        if (view && path === configured.sourceFile) {
+          if (view.proof.commit !== commit || view.proof.rawOid !== oid) throw Error('BATCH_HISTORICAL_RENDER_UNPROVEN')
+          return view.bytes.toString('utf8')
+        }
+        return (await sourceProof.read(oid, 'blob')).toString('utf8')
       },
       async readPageMetadata(commit, path) {
-        if (!path.startsWith('site/en/')) return milvusPageMetadata(path, await gitLinks.readFile(commit, path))
+        if (!path.startsWith('site/en/')) {
+          const store = historicalInventory.getStore()
+          if (store) store.nonSiteEnReads++
+          return milvusPageMetadata(path, await gitLinks.readFile(commit, path))
+        }
         const oid = snapshotOid(commit, path)
         const meta = discovery.get(oid)
         if (meta !== undefined) return meta ? {...meta} : undefined
         return milvusPageMetadata(path, (await sourceProof.read(oid, 'blob')).toString('utf8'))
       },
-      readBytes: gitLinks.readBytes.bind(gitLinks),
+      async readBytes(commit, path) {
+        const store = historicalInventory.getStore()
+        if (store) store.readBytesCount++
+        return gitLinks.readBytes(commit, path)
+      },
       isOnBranch: gitLinks.isOnBranch.bind(gitLinks),
       async isAncestor(ancestor, descendant) {
+        if (sourceHistory.has(ancestor) && sourceHistory.has(descendant)) {
+          return sourceHistory.isAncestor(ancestor, descendant)
+        }
         if (ancestor === descendant && historicalInventory.getStore()?.commit === ancestor) {
           rawBudget.remaining()
           return true
@@ -705,19 +747,47 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
         return gitLinks.isAncestor(ancestor, descendant)
       },
     }
+    // Within one live observed worker, reuse already stability-verified external image bytes across historical commits.
+    const verifiedExternalImages = new Map<string, Uint8Array>()
+    if (replay === undefined) {
+      for (const observation of observations) {
+        for (const image of observation.images) {
+          if (image.origin.kind === 'external' && image.observed) {
+            const bytes = imageBytes.get(image.observed.sha256)
+            if (bytes && bytes.length === image.observed.bytes) verifiedExternalImages.set(image.original, bytes)
+          }
+        }
+      }
+    }
     const collectHistoricalCandidate = createHistoricalCandidateCollector({repo: request.sourceRepository, dev: devRoot, pageId: request.pageId,
-      configuration: loaded.configuration, fetcher}, finalizeHistoricalMdx, historicalFragments, historicalLinks)
-    async function retainHistoricalObservation(commit: string, sourceEntries: readonly GitFile[], o: PageObservation) {
+      configuration: loaded.configuration, fetcher: {async fetch(url) {
+        const point = historicalInventory.getStore()
+        if (!point) throw Error('BATCH_SOURCE_INVENTORY_INVALID')
+        point.externalReads++
+        const cached = replay === undefined ? verifiedExternalImages.get(url) : undefined
+        if (cached) return Uint8Array.from(cached)
+        return fetcher.fetch(url)
+      }}}, finalizeHistoricalMdx, historicalFragments, historicalLinks, wanted => {
+        const point = historicalInventory.getStore()
+        if (point) for (const [id, hasAnchor] of wanted) point.wantedLinks.set(id, (point.wantedLinks.get(id) ?? false) || hasAnchor)
+      })
+    async function retainHistoricalObservation(commit: string, sourceEntries: readonly GitFile[], o: PageObservation, view?: View) {
+      if (o.commit !== commit || o.sourceFile !== configured.sourceFile) throw Error('BATCH_OBSERVATION_BINDING_INVALID')
+      if (view && (!o.source || o.source.sha256 !== view.proof.viewRef.sha256 || o.source.text !== view.bytes.toString('utf8') ||
+          !o.files.some(f => f.file === o.sourceFile && f.sha256 === o.source!.sha256 && f.text === o.source!.text)))
+        throw Error('BATCH_HISTORICAL_RENDER_UNPROVEN')
       const entries = []
       for (const path of sorted([o.sourceFile, ...o.files.map(f => f.file)].filter(path => path.startsWith('site/en/')))) {
-        const raw = await reads.readCommitted(request.sourceRepository, sourceEntries, path), declared = o.files.find(f => f.file === path)
+        const declared = o.files.find(f => f.file === path)
         const authenticated = await sourceProof.optionalFile(commit, path)
-        if (authenticated && (!raw || !authenticated.bytes.equals(raw)) || !authenticated && raw) throw Error('BATCH_SOURCE_BYTES_INVALID')
-        if (declared && (!raw || rawSha256(raw) !== declared.sha256 || new TextDecoder('utf8', {fatal: true}).decode(raw) !== declared.text)) throw Error('BATCH_SOURCE_BYTES_INVALID')
+        const raw = authenticated?.bytes ?? null
+        const input = view && path === o.sourceFile ? view.bytes : raw
+        if (declared && (!raw || !input || rawSha256(input) !== declared.sha256 || new TextDecoder('utf8', {fatal: true}).decode(input) !== declared.text)) throw Error('BATCH_SOURCE_BYTES_INVALID')
         if (raw && (declared || path === o.sourceFile && o.source !== null)) entries.push({path, oid: sourceEntries.find(e => e.path === path)!.oid, ref: retain(raw)})
       }
-      const manuals = contract.batchSorted(configured.targets, m => `${m.manual}:${m.path}`).map(target => {
+      const manuals = contract.batchSorted(configured.targets, m => `${m.manual}:${m.path}`).map((target): IntervalRow['manuals'][number] => {
         const m = o.manuals.find(m => m.manual === target.manual && m.path === target.path) ?? {...target, markdown: '', output: undefined, headings: [], references: []}
+        if (m.manual !== 'guides' && m.manual !== 'guides-byoc') throw Error('BATCH_MANUAL_INVALID')
         return {manual: m.manual, path: m.path, ref: object({...m, output: m.output ?? null})}
       })
       const images = []
@@ -730,12 +800,70 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
         images.push({...image, ref})
       }
       for (const entry of entries) consumedPaths.add(entry.path)
-      intervalObservations.push({commit, sourceFile: o.sourceFile, rawRef: object({commit, entries}),
+      const row: IntervalRow = {commit, sourceFile: o.sourceFile, rawRef: object({commit, entries}),
+        ...(view ? {historicalView: view.proof} : {}),
         manuals, imagesRef: object(contract.batchRoles.map(role => ({role, images: contract.batchSorted(images, contract.batchImageKey)}))),
         diagnosticsRef: object({errors: o.errors.map(normalizeDiagnostic), rawErrors: o.rawErrors.map(normalizeDiagnostic), reasons: []}),
-        dependencies: contract.batchSorted(o.dependencies, d => `${d.kind}:${d.identity}`), outputStatus: o.outputStatus, imageStatus: o.imageStatus})
+        dependencies: contract.batchSorted(o.dependencies, d => `${d.kind}:${d.identity}`), outputStatus: o.outputStatus, imageStatus: o.imageStatus}
+      intervalObservations.push(row)
+      return {row, entries}
     }
     const intermediates = requiredCommits.filter(oid => ![configured.current, configured.oldNext, request.pins.source].includes(oid))
+    // Batch-prefetch all intermediate page metadata blobs once before the loop instead of per commit.
+    const intermediateEntries = new Map<string, readonly GitFile[]>()
+    const pendingMetaPages: {oid: string; path: string}[] = []
+    const seenMetaOids = new Set<string>()
+    for (const commit of intermediates) {
+      const snapshot = await sourceProof.sourceInventory(commit, (oid, bytes) => {
+        if (!inventoryTrees.has(oid)) inventoryTrees.set(oid, retain(bytes))
+      })
+      if (!inventoryDescriptors.has(commit)) {
+        inventoryDescriptors.set(commit, {treeOid: snapshot.treeOid, commitRef: retain(snapshot.commitBytes)})
+      }
+      intermediateEntries.set(commit, snapshot.entries)
+      for (const entry of snapshot.entries) {
+        if (isMilvusPagePath(entry.path) && !discovery.has(entry.oid) && !seenMetaOids.has(entry.oid)) {
+          seenMetaOids.add(entry.oid)
+          pendingMetaPages.push({oid: entry.oid, path: entry.path})
+        }
+      }
+    }
+    if (pendingMetaPages.length) {
+      const pageBlobs = await sourceProof.readVerifiedBlobs(pendingMetaPages.map(entry => entry.oid))
+      for (const entry of pendingMetaPages) {
+        rawBudget.remaining()
+        discovery.set(entry.oid, milvusPageMetadata(entry.path, new TextDecoder('utf8', {fatal: true}).decode(pageBlobs.get(entry.oid)!)) ?? null)
+      }
+    }
+    // Pure in-worker memoization of identical historical inputs (exact source OID, consumed fragments,
+    // shared-page ID projection, and every actually-queried link target). Emits normal verified rows.
+    type MemoEntry = {row: IntervalRow; entries: RawEntry[]; readFiles: ReadonlyMap<string, string | null>; firstMatchOids: ReadonlyMap<string, string | null>; firstMatchPaths: ReadonlyMap<string, string | null>; requireFragmentsKey: string | null; equivalentEligible: boolean}
+    const memoByBase = new Map<string, MemoEntry[]>()
+    const firstMatchIndex = (entries: readonly GitFile[]) => {
+      const byId = new Map<string, {path: string; oid: string}>()
+      for (const entry of entries) {
+        if (!isMilvusPagePath(entry.path)) continue
+        const meta = discovery.get(entry.oid)
+        if (meta && !byId.has(meta.id)) byId.set(meta.id, {path: entry.path, oid: entry.oid})
+      }
+      return byId
+    }
+    const fragmentsKeyFor = (entries: readonly GitFile[]) => {
+      const parts: string[] = []
+      for (const entry of entries) {
+        if (entry.path.startsWith('site/en/fragments/')) parts.push(`${entry.path}:${entry.oid}`)
+      }
+      return rawSha256(Buffer.from(parts.join('\n')))
+    }
+    const baseKeyFor = (paths: ReadonlyMap<string, string>) => {
+      const parts: string[] = [paths.get(configured.sourceFile) ?? 'MISSING']
+      for (const page of registry) {
+        const oid = paths.get(page.sourceFile)
+        const id = oid === undefined ? 'MISSING' : (discovery.get(oid)?.id ?? 'NO_META')
+        parts.push(`S:${page.pageId}:${id}`)
+      }
+      return rawSha256(Buffer.from(parts.join('\n')))
+    }
     try {
       for (let at = 0; at < intermediates.length; at += BATCH_HISTORICAL_WINDOW) {
         // The previous window has settled and been retained. The page budget still applies.
@@ -743,15 +871,142 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
         const window = []
         // Keep a complete, independent inventory and paired reads for every historical point.
         for (const commit of intermediates.slice(at, at + BATCH_HISTORICAL_WINDOW)) {
-          const sourceEntries = await sourceInventory(commit)
-          window.push({commit, sourceEntries, paths: new Map(sourceEntries.map(entry => [entry.path, entry.oid]))})
+          const sourceEntries = intermediateEntries.get(commit) ?? await sourceInventory(commit)
+          const paths = new Map(sourceEntries.map(entry => [entry.path, entry.oid]))
+          let view: View | undefined
+          if (isHistoricalRenderPoint(rules, request.pageId, commit)) {
+            const rawOid = paths.get(configured.sourceFile)
+            if (!rawOid) throw Error('BATCH_HISTORICAL_RENDER_UNPROVEN')
+            const point = {pageId: request.pageId, sourceFile: configured.sourceFile, commit, rawOid}
+            const raw = await sourceProof.read(rawOid, 'blob')
+            const rendered = getHistoricalRenderView(rules, point, raw)
+            if (!rendered) throw Error('BATCH_HISTORICAL_RENDER_UNPROVEN')
+            view = {bytes: rendered.bytes, proof: {...point, rawSha256: rendered.rawSha256,
+              rulesSha256: rendered.rulesSha256, viewRef: retain(rendered.bytes)}}
+          }
+          let byId: Map<string, {path: string; oid: string}> | undefined
+          let fragKey: string | undefined
+          window.push({commit, sourceEntries, paths, view, externalReads: 0, readBytesCount: 0, nonSiteEnReads: 0,
+            readFiles: new Map<string, string | null>(), wantedLinks: new Map<string, boolean>(),
+            tree: inventoryDescriptors.get(commit)!.treeOid,
+            baseKey: view ? null : baseKeyFor(paths),
+            fragmentsKey: () => (fragKey ??= fragmentsKeyFor(sourceEntries)),
+            firstMatch: (id: string) => (byId ??= firstMatchIndex(sourceEntries)).get(id) ?? null})
         }
-        const rendered = await Promise.allSettled(window.map(({commit, paths}) =>
-          historicalInventory.run({commit, paths}, () => collectHistoricalCandidate(commit))))
+        type Point = typeof window[number]
+        const findMemo = (point: Point): MemoEntry | undefined => {
+          if (!point.baseKey) return undefined
+          const candidates = memoByBase.get(point.baseKey)
+          if (!candidates) return undefined
+          for (const candidate of candidates) {
+            if (candidate.requireFragmentsKey !== null && candidate.requireFragmentsKey !== point.fragmentsKey()) continue
+            let match = true
+            for (const entry of candidate.entries) {
+              if (point.paths.get(entry.path) !== entry.oid) { match = false; break }
+            }
+            if (!match) continue
+            for (const [path, oid] of candidate.readFiles) {
+              if ((point.paths.get(path) ?? null) !== oid) { match = false; break }
+            }
+            if (!match) continue
+            for (const [id, expected] of candidate.firstMatchOids) {
+              const actual = point.firstMatch(id)
+              if ((actual ? `${actual.path}\0${actual.oid}` : null) !== expected) { match = false; break }
+            }
+            if (!match) continue
+            for (const [id, expected] of candidate.firstMatchPaths) {
+              const actual = point.firstMatch(id)
+              if ((actual ? actual.path : null) !== expected) { match = false; break }
+            }
+            if (match) return candidate
+          }
+          return undefined
+        }
+        const render = (point: Point) => historicalInventory.run(point, () => collectHistoricalCandidate(point.commit))
+        const scheduledTrees = new Set<string>()
+        const scheduledBases = new Set<string>()
+        // Start native renders concurrently. Equal trees or identical input signatures within this window
+        // wait for the first representative so unchanged pages never redundantly recompile MDX.
+        const rendered = await Promise.allSettled(window.map(point => {
+          if (eligibleConfig && !point.view) {
+            if (representatives.has(point.tree) || scheduledTrees.has(point.tree)) return undefined
+            scheduledTrees.add(point.tree)
+          }
+          if (point.baseKey) {
+            if (findMemo(point) || scheduledBases.has(point.baseKey)) return undefined
+            scheduledBases.add(point.baseKey)
+          }
+          return render(point)
+        }))
         for (let index = 0; index < window.length; index++) {
-          const result = rendered[index], {commit, sourceEntries} = window[index]
+          const result = rendered[index], point = window[index]
           if (result.status === 'rejected') throw result.reason
-          await retainHistoricalObservation(commit, sourceEntries, result.value)
+          const representative = !point.view && representatives.get(point.tree)
+          if (result.value === undefined && representative) {
+            intervalObservations.push({...representative.row, commit: point.commit, equivalentTo: representative.row.commit,
+              rawRef: object({commit: point.commit, entries: representative.entries})})
+            continue
+          }
+          const memo = result.value === undefined ? findMemo(point) : undefined
+          if (memo) {
+            for (const entry of memo.entries) consumedPaths.add(entry.path)
+            const row: IntervalRow = {...memo.row, commit: point.commit,
+              rawRef: object({commit: point.commit, entries: memo.entries})}
+            intervalObservations.push(row)
+            if (memo.equivalentEligible && eligibleConfig && !point.view && !representatives.has(point.tree)) {
+              representatives.set(point.tree, {row, entries: memo.entries})
+            }
+            continue
+          }
+          const observed = result.value ?? await render(point)
+          if (replay === undefined && observed.imageStatus === 'observed') {
+            for (const image of observed.images) {
+              if (image.origin.kind === 'external' && image.observed) {
+                const bytes = imageBytes.get(image.observed.sha256)
+                if (bytes && bytes.length === image.observed.bytes) verifiedExternalImages.set(image.original, bytes)
+              }
+            }
+          }
+          const material = await retainHistoricalObservation(point.commit, point.sourceEntries, observed, point.view)
+          const equivalentEligible = Boolean(
+            eligibleConfig && variables && !point.view && !point.externalReads && !observed.hasChannelRules &&
+            observed.outputStatus === 'observed' && observed.imageStatus === 'observed' &&
+            !observed.errors.length && !observed.rawErrors.length && !observed.images.length &&
+            material.entries.length === 1 && material.entries[0].path === configured.sourceFile &&
+            observed.manuals.length === configured.targets.length &&
+            configured.targets.every(target => observed.manuals.some(m => m.manual === target.manual && m.path === target.path && m.output?.trim() && m.markdown.trim())) &&
+            observed.source && contract.batchEquivalentSourceBytes(Buffer.from(observed.source.text), variables, material.row.dependencies),
+          )
+          const stableExternalImagesOnly = observed.images.length === 0 || (
+            replay === undefined && observed.imageStatus === 'observed' &&
+            observed.images.every(image => image.origin.kind === 'external' && image.observed))
+          if (point.baseKey && !point.view && !point.readBytesCount && !point.nonSiteEnReads &&
+              (point.externalReads === 0 || stableExternalImagesOnly) &&
+              !JSON.stringify([observed.errors, observed.rawErrors]).includes(point.commit)) {
+            const hasUnresolvedLink = observed.errors.some(e => e.code === 'LINK_UNRESOLVED')
+            const firstMatchOids = new Map<string, string | null>()
+            const firstMatchPaths = new Map<string, string | null>()
+            const presenceOnlyPaths = new Set<string>()
+            for (const [id, hasAnchor] of point.wantedLinks) {
+              const actual = point.firstMatch(id)
+              if (hasAnchor || hasUnresolvedLink) {
+                firstMatchOids.set(id, actual ? `${actual.path}\0${actual.oid}` : null)
+              } else {
+                firstMatchPaths.set(id, actual ? actual.path : null)
+                if (actual) presenceOnlyPaths.add(actual.path)
+              }
+            }
+            const strictReadFiles = new Map<string, string | null>()
+            for (const [path, oid] of point.readFiles) {
+              if (!presenceOnlyPaths.has(path) || path === configured.sourceFile) strictReadFiles.set(path, oid)
+            }
+            const list = memoByBase.get(point.baseKey) ?? []
+            const requireFragmentsKey = (observed.errors.length || observed.rawErrors.length) ? point.fragmentsKey() : null
+            list.push({row: material.row, entries: material.entries, readFiles: strictReadFiles, firstMatchOids, firstMatchPaths, requireFragmentsKey, equivalentEligible})
+            memoByBase.set(point.baseKey, list)
+          }
+          if (!equivalentEligible) continue
+          representatives.set(point.tree, material)
         }
       }
     } finally {

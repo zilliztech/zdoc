@@ -35,6 +35,36 @@ it('reports no changes when the tracking head equals the locked next', async () 
   await expect(readdir(out)).resolves.not.toContain('next-lock.yaml')
 })
 
+it('stages nothing when the tracking head advances with a zero tracked-page diff', async () => {
+  const demo = await createManualDemo(await temp('manual-upd-noop-'))
+  expect(await runLock({ fromFork: false, sharedDocs: demo.sharedDocs, repo: demo.repo }, () => {})).toBe(0)
+  // The tracking head moves past the locked next, but the commit only touches files
+  // outside the manual's source dir — the real-lane "upstream housekeeping" case that
+  // would otherwise open a pin-bump-only PR with no reviewable change.
+  await write(demo.repo, 'README.md', '# web-content\n\nHousekeeping outside the manual source.\n')
+  await git(demo.repo, 'add', '.')
+  await git(demo.repo, 'commit', '--quiet', '-m', 'Upstream housekeeping outside the manual')
+  const head = await git(demo.repo, 'rev-parse', 'HEAD')
+  const out = join(demo.root, 'report')
+  let output = ''
+  const code = await runUpdate({ sharedDocs: demo.sharedDocs, repo: demo.repo, dev: join(demo.root, 'dev'), out },
+    text => { output += text })
+  expect(code).toBe(0)
+  expect(output).toContain('"noop":true')
+  expect(output).toContain('"upToDate":false')
+  const report = JSON.parse(await readFile(join(out, 'report.json'), 'utf8'))
+  expect(report).toMatchObject({ kind: 'shared-manual-update', manual: 'node', blocked: false, upToDate: false,
+    noop: true, from: demo.commit, to: head,
+    counts: { added: 0, removed: 0, changed: 0, addedPending: 0, removedPublished: 0 } })
+  // Nothing is staged: the pin stays behind so the next real change is computed from it.
+  await expect(readdir(out)).resolves.not.toContain('next-lock.yaml')
+  await expect(readdir(out)).resolves.not.toContain('manual.yaml')
+  await expect(readdir(out)).resolves.not.toContain('ledger.json')
+  const markdown = await readFile(join(out, 'report.md'), 'utf8')
+  expect(markdown).toContain('no tracked-page changes')
+  expect(markdown).toContain('should not')
+})
+
 const UPDATE_MANUAL = `schema_version: 1
 source:
   dir: ${sourceDir}
@@ -485,4 +515,211 @@ it('refuses an up-to-date report when the locked current left the tracking branc
     text => { output += text })
   expect(code).toBe(2)
   expect(output).toContain('is missing from or off the tracking branch')
+})
+
+it('reports changedWithTransforms, changedByPriority, and brokenTransformTargets', async () => {
+  const manualWithTransforms = `schema_version: 1
+source:
+  dir: ${sourceDir}
+publish:
+  manual: node
+transforms:
+  Collections/createCollection.md:
+    - operation: add
+      target:
+        block: create-note
+      position: after
+      content:
+        file: create-note.md
+    - operation: replace
+      target:
+        block: removed-block
+      content:
+        file: removed-block.md
+`
+  const demo = await createManualDemo(await temp('manual-upd-transforms-'), {
+    manual: manualWithTransforms,
+    upstream: {
+      'Collections/createCollection.md': '# createCollection\n\n<!-- doc:block:start id="create-note" -->\nNote.\n<!-- doc:block:end id="create-note" -->\n\n<!-- doc:block:start id="removed-block" -->\nOld.\n<!-- doc:block:end id="removed-block" -->\n',
+      'Client/MilvusClientV2.md': '# MilvusClientV2\n\nInitial.\n',
+      'Extras/helper.md': '# helper\n\nInitial.\n',
+    },
+    cloud: {
+      'create-note.md': 'Cloud note.\n',
+      'removed-block.md': 'Cloud replacement.\n',
+    },
+  })
+  expect(await runLock({ fromFork: false, sharedDocs: demo.sharedDocs, repo: demo.repo }, () => {})).toBe(0)
+  await write(demo.repo, `${sourceDir}/Collections/createCollection.md`,
+    '# createCollection\n\n<!-- doc:block:start id="create-note" -->\nUpdated note.\n<!-- doc:block:end id="create-note" -->\n')
+  await write(demo.repo, `${sourceDir}/Client/MilvusClientV2.md`, '# MilvusClientV2\n\nUpdated.\n')
+  await write(demo.repo, `${sourceDir}/Extras/helper.md`, '# helper\n\nUpdated.\n')
+  await git(demo.repo, 'add', '.')
+  await git(demo.repo, 'commit', '--quiet', '-m', 'Update pages and drop removed-block')
+  const out = join(demo.root, 'report')
+  const code = await runUpdate({ sharedDocs: demo.sharedDocs, repo: demo.repo, dev: join(demo.root, 'dev'), out }, () => {})
+  expect(code).toBe(0)
+  const report = JSON.parse(await readFile(join(out, 'report.json'), 'utf8'))
+  expect(report.changedWithTransforms).toEqual([
+    {
+      page: 'Collections/createCollection.md',
+      blocks: ['create-note', 'removed-block'],
+      contentFiles: ['create-note.md', 'removed-block.md'],
+    },
+  ])
+  expect(report.changedByPriority).toEqual([
+    'Collections/createCollection.md',
+    'Client/MilvusClientV2.md',
+    'Extras/helper.md',
+  ])
+  expect(report.brokenTransformTargets).toEqual([
+    {
+      page: 'Collections/createCollection.md',
+      block: 'removed-block',
+      contentFile: 'removed-block.md',
+    },
+  ])
+  expect(report.blockParseErrors).toEqual([])
+})
+
+it('skips excluded pages and channel: current transforms, deduplicates broken targets, and classifies Snapshots/ as tier 1', async () => {
+  const manualYaml = `schema_version: 1
+source:
+  dir: ${sourceDir}
+publish:
+  manual: node
+exclude:
+  - Collections/DataType.md
+transforms:
+  Collections/DataType.md:
+    - operation: replace
+      target:
+        block: excluded-missing-block
+      content:
+        file: excluded-note.md
+  Client/MilvusClientV2.md:
+    - operation: replace
+      channel: current
+      target:
+        block: legacy-current-only-block
+      content:
+        file: legacy-note.md
+  Collections/createCollection.md:
+    - operation: replace
+      channel: current
+      target:
+        block: current-only-block
+      content:
+        file: current-note.md
+    - operation: add
+      position: before
+      target:
+        block: dup-missing-block
+      content:
+        file: dup-note.md
+    - operation: add
+      position: after
+      target:
+        block: dup-missing-block
+      content:
+        file: dup-note.md
+`
+  const demo = await createManualDemo(await temp('manual-upd-filter-'), {
+    manual: manualYaml,
+    upstream: {
+      'Collections/DataType.md': '# DataType\n\nInitial.\n',
+      'Collections/createCollection.md': '# createCollection\n\n<!-- doc:block:start id="dup-missing-block" -->\nInitial.\n<!-- doc:block:end id="dup-missing-block" -->\n',
+      'Client/MilvusClientV2.md': '# MilvusClientV2\n\nInitial.\n',
+      'Snapshots/createSnapshot.md': '# createSnapshot\n\nInitial.\n',
+      'Extras/helper.md': '# helper\n\nInitial.\n',
+    },
+    cloud: {
+      'excluded-note.md': 'Excluded note.\n',
+      'legacy-note.md': 'Legacy current note.\n',
+      'current-note.md': 'Current note.\n',
+      'dup-note.md': 'Dup note.\n',
+    },
+  })
+  expect(await runLock({ fromFork: false, sharedDocs: demo.sharedDocs, repo: demo.repo }, () => {})).toBe(0)
+  await write(demo.repo, `${sourceDir}/Collections/DataType.md`, '# DataType\n\nChanged while excluded.\n')
+  await write(demo.repo, `${sourceDir}/Collections/createCollection.md`, '# createCollection\n\nBlock dropped.\n')
+  await write(demo.repo, `${sourceDir}/Client/MilvusClientV2.md`, '# MilvusClientV2\n\nUpdated.\n')
+  await write(demo.repo, `${sourceDir}/Snapshots/createSnapshot.md`, '# createSnapshot\n\nUpdated.\n')
+  await write(demo.repo, `${sourceDir}/Extras/helper.md`, '# helper\n\nUpdated.\n')
+  await git(demo.repo, 'add', '.')
+  await git(demo.repo, 'commit', '--quiet', '-m', 'Update excluded, current-only, Snapshots, and duplicate-target pages')
+
+  const out = join(demo.root, 'report')
+  const code = await runUpdate({ sharedDocs: demo.sharedDocs, repo: demo.repo, dev: join(demo.root, 'dev'), out }, () => {})
+  expect(code).toBe(0)
+  const report = JSON.parse(await readFile(join(out, 'report.json'), 'utf8'))
+
+  // Excluded page is still in changed, but skipped from changedWithTransforms, brokenTransformTargets, and changedByPriority.
+  expect(report.changed).toContain('Collections/DataType.md')
+  // channel: current rules are excluded from both changedWithTransforms and brokenTransformTargets.
+  expect(report.changedWithTransforms).toEqual([
+    {
+      page: 'Collections/createCollection.md',
+      blocks: ['dup-missing-block'],
+      contentFiles: ['dup-note.md'],
+    },
+  ])
+  // Duplicate (page, block, contentFile) broken targets are deduplicated.
+  expect(report.brokenTransformTargets).toEqual([
+    {
+      page: 'Collections/createCollection.md',
+      block: 'dup-missing-block',
+      contentFile: 'dup-note.md',
+    },
+  ])
+  expect(report.blockParseErrors).toEqual([])
+  // Tier 0: createCollection.md (active transforms); Tier 1: Client/ and Snapshots/ (alphabetical); Tier 2: Extras/helper.md.
+  // Excluded DataType.md is omitted; current-only Client/MilvusClientV2.md is NOT promoted to Tier 0.
+  expect(report.changedByPriority).toEqual([
+    'Collections/createCollection.md',
+    'Client/MilvusClientV2.md',
+    'Snapshots/createSnapshot.md',
+    'Extras/helper.md',
+  ])
+})
+
+it('records parseBlocks failures in blockParseErrors without emitting false brokenTransformTargets', async () => {
+  const manualYaml = `schema_version: 1
+source:
+  dir: ${sourceDir}
+publish:
+  manual: node
+transforms:
+  Collections/createCollection.md:
+    - operation: add
+      position: after
+      target:
+        block: create-note
+      content:
+        file: create-note.md
+`
+  const demo = await createManualDemo(await temp('manual-upd-parse-err-'), {
+    manual: manualYaml,
+    upstream: {
+      'Collections/createCollection.md': '# createCollection\n\n<!-- doc:block:start id="create-note" -->\nValid.\n<!-- doc:block:end id="create-note" -->\n',
+    },
+    cloud: {
+      'create-note.md': 'Cloud note.\n',
+    },
+  })
+  expect(await runLock({ fromFork: false, sharedDocs: demo.sharedDocs, repo: demo.repo }, () => {})).toBe(0)
+  // Upstream introduces a malformed/unclosed doc:block marker at head.
+  await write(demo.repo, `${sourceDir}/Collections/createCollection.md`,
+    '# createCollection\n\n<!-- doc:block:start id="create-note" -->\nMissing end marker.\n')
+  await git(demo.repo, 'add', '.')
+  await git(demo.repo, 'commit', '--quiet', '-m', 'Introduce malformed block marker')
+
+  const out = join(demo.root, 'report')
+  const code = await runUpdate({ sharedDocs: demo.sharedDocs, repo: demo.repo, dev: join(demo.root, 'dev'), out }, () => {})
+  expect(code).toBe(0)
+  const report = JSON.parse(await readFile(join(out, 'report.json'), 'utf8'))
+  expect(report.brokenTransformTargets).toEqual([])
+  expect(report.blockParseErrors).toHaveLength(1)
+  expect(report.blockParseErrors[0].page).toBe('Collections/createCollection.md')
+  expect(report.blockParseErrors[0].errors.length).toBeGreaterThan(0)
 })

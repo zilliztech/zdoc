@@ -145,6 +145,13 @@ test('batch writer verifies provenance of the handoff upload and rereads metadat
   const fixture = batchPrepareEvidence()
   const accepted = await fixture.authenticate()
   assert.deepEqual(accepted.bytes,fixture.payload)
+  // Allow up to 2s of whole-second clock skew after uploadEnd while staying inside jobEnd.
+  for (const skewed of ['2026-11-20T13:03:07Z', '2026-11-20T13:03:08Z']) {
+    const validSkew = batchPrepareEvidence()
+    validSkew.artifact.created_at = skewed
+    validSkew.after.created_at = skewed
+    assert.deepEqual((await validSkew.authenticate()).bytes, validSkew.payload)
+  }
   fixture.latest.run_attempt = 2
   await assert.rejects(accepted.recheckAcceptance, /acceptance run identity/)
   assert.ok(fixture.calls.indexOf('/actions/artifacts/31/zip') < fixture.calls.indexOf('/actions/artifacts/31'))
@@ -156,12 +163,15 @@ test('batch writer verifies provenance of the handoff upload and rereads metadat
     [f => { f.latest.run_attempt = 2 }, /acceptance run identity/],
     [f => { f.priorWrite.conclusion = 'success' }, /job not authenticated/],
     [f => { f.run.status = 'in_progress' }, /acceptance run identity/],
-    [f => { f.run.head_sha = dev }, /acceptance run identity/],
+    [f => { f.run.head_sha = dev }, /job not authenticated/],
+    [f => { f.latest.head_sha = dev }, /acceptance run identity/],
     [f => { f.run.workflow_id++ }, /acceptance run identity/],
     [f => { f.run.run_number = f.current.run_number }, /acceptance run identity/],
     [f => { f.latest.triggering_actor.id++ }, /acceptance run identity/],
     [f => { f.current.actor.id++ }, /writer run identity/],
     [f => { f.artifact.created_at = '2026-11-20T13:01:00Z' }, /artifact binding/],
+    [f => { f.artifact.created_at = '2026-11-20T13:03:09Z'; f.after.created_at = '2026-11-20T13:03:09Z' }, /artifact binding/],
+    [f => { f.job.completed_at = '2026-11-20T13:03:07Z'; f.artifact.created_at = '2026-11-20T13:03:08Z'; f.after.created_at = '2026-11-20T13:03:08Z' }, /artifact binding/],
     [f => { f.artifact.workflow_run.head_repository_id = 1 }, /artifact binding/],
     [f => { f.artifacts.artifacts.push({...f.artifact,id:32}); f.artifacts.total_count++ }, /ambiguous/],
     [f => { f.after.expired = true }, /artifact binding/],
@@ -209,6 +219,45 @@ test('joins hosted artifact provenance, independent Git inspection and live Fetc
   assert.deepEqual(stages,['reader','fresh'])
   contract.verifyBatchFinalFreshness = () => { throw Error('BATCH_FINAL_RUN_CHANGED') }
   await assert.rejects(inspect(), /BATCH_FINAL_RUN_CHANGED/)
+
+  // Writer on a forward unrelated master commit accepts a handoff prepared on acceptedMaster and rejects protected-path drift.
+  const nextMaster = 'f'.repeat(40)
+  const forwardFixture = batchPrepareEvidence(payload)
+  forwardFixture.ctx.master = nextMaster
+  forwardFixture.current.head_sha = nextMaster
+  const forwardBaseTransport = forwardFixture.transport
+  let comparePayload = {
+    status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1,
+    base_commit: { sha: master }, merge_base_commit: { sha: master },
+    files: [{ filename: 'deploy/en/nginx.conf', status: 'modified' }],
+  }
+  let compareHeaders = {}
+  const forwardTransport = async request => {
+    if (request.path === `/repos/zilliztech/zdoc/compare/${master}...${nextMaster}?per_page=100`) {
+      return { status: 200, headers: compareHeaders, body: Buffer.from(JSON.stringify(comparePayload)) }
+    }
+    return forwardBaseTransport(request)
+  }
+  const forwardContract = {
+    ...contract,
+    verifyBatchFinalFreshness() {},
+    isBatchMasterProtectedPath: path => path.startsWith('shared-docs/guides/'),
+    assertScopedForwardCompare(compare, expected, live, protectedPath, code) {
+      assert.equal(expected, master)
+      assert.equal(live, nextMaster)
+      if (compare.files.some(entry => protectedPath(entry.filename))) throw Error(code)
+    },
+  }
+  const forwardAdmitted = await inspectPreparedBatch(forwardContract, forwardTransport, forwardFixture.ctx, { head: nextMaster, baseline })
+  assert.equal(forwardAdmitted.acceptedMaster, master)
+  compareHeaders = { link: `<https://api.github.com/repositories/660446555/compare/${master}...${nextMaster}?per_page=100&page=1>; rel="first"` }
+  const firstLinkAdmitted = await inspectPreparedBatch(forwardContract, forwardTransport, forwardFixture.ctx, { head: nextMaster, baseline })
+  assert.equal(firstLinkAdmitted.acceptedMaster, master)
+  compareHeaders = { link: `<https://api.github.com/repositories/660446555/compare/${master}...${nextMaster}?per_page=100&page=2>; rel="next"` }
+  await assert.rejects(inspectPreparedBatch(forwardContract, forwardTransport, forwardFixture.ctx, { head: nextMaster, baseline }), /Batch tool revision changed/)
+  compareHeaders = {}
+  comparePayload = { ...comparePayload, files: [{ filename: 'shared-docs/guides/pages/database/page.yaml', status: 'modified' }] }
+  await assert.rejects(inspectPreparedBatch(forwardContract, forwardTransport, forwardFixture.ctx, { head: nextMaster, baseline }), /Batch tool revision changed/)
 })
 
 test('batch writer sends one signed Draft with two changed locks and one unchanged member',async () => {
@@ -242,6 +291,14 @@ test('batch writer sends one signed Draft with two changed locks and one unchang
   assert.equal(result.status,'created')
   assert.equal(result.groupSha256,manifest.groupSha256)
   assert.deepEqual(fixture.calls,['tree','candidate','stage','sign','target','draft'])
+  const advancedBase = 'f'.repeat(40)
+  const forwardMaterial = batchDraftMaterial(contract,{...ctx,master:advancedBase,acceptedMaster:master},witness)
+  assert.equal(forwardMaterial.seal.master,master)
+  const forwardFixture = scenario({batch:true,expectedOverlays:overlays,prBaseSha:advancedBase})
+  const forwardResult = await createBatchDraft({...forwardFixture.hooks,candidate:{...forwardMaterial,stage,targetRef},baseMaster:() => advancedBase})
+  assert.equal(forwardResult.status,'created')
+  await assert.rejects(createBatchDraft({...scenario({batch:true,expectedOverlays:overlays,prBaseSha:advancedBase}).hooks,
+    candidate:{...forwardMaterial,stage,targetRef},baseMaster:() => 'e'.repeat(40)}),/Draft PR readback differs/)
   const blocked = scenario({batch:true,expectedOverlays:overlays,stopAt:1})
   await assert.rejects(run(blocked.hooks),/stale inputs/)
   const large = {...material,upstream:{pulls:Array.from({length:1000},(_,i) => i+1),directCommits:[]}}
@@ -249,10 +306,10 @@ test('batch writer sends one signed Draft with two changed locks and one unchang
   assert.deepEqual(blocked.calls,[])
 })
 
-function scenario({stopAt,wrongTree,wrongK,badSeal,failAfter,brokenDraft,batch,expectedOverlays = [pilotOverlay]} = {}, record = () => {}) {
+function scenario({stopAt,wrongTree,wrongK,badSeal,failAfter,brokenDraft,batch,prBaseSha = master,expectedOverlays = [pilotOverlay]} = {}, record = () => {}) {
   const calls = [], checks = [], journal = [], verified = [], receipts = [], readbacks = []
   const pr = {id:9,number:8,state:'open',draft:true,merged:false,user:{id:41898282},changed_files:expectedOverlays.length,
-    head:{ref:targetRef,sha:s,repo:{id:660446555}},base:{ref:'master',sha:master,repo:{id:660446555}}}
+    head:{ref:targetRef,sha:s,repo:{id:660446555}},base:{ref:'master',sha:prBaseSha,repo:{id:660446555}}}
   const mutation = (name,response) => {
     calls.push(name)
     if (name === failAfter) throw new Error('Unknown remote outcome')

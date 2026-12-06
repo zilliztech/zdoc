@@ -15,7 +15,10 @@ import {HEAVY_FILES,REFERENCE_FILE,parseOptions,partitionFiles,inspectEvents,val
 import StopReporter from './vitest-stop-reporter.mjs'
 
 const expectedIsolatedFiles=['packages/docs-tooling/src/shared-docs/testing/updates/transactions.test.ts',
-  'packages/docs-tooling/src/shared-docs/testing/updates/local-runner.test.ts',
+  'packages/docs-tooling/src/shared-docs/testing/updates/local-runner-plan-prepare.test.ts',
+  'packages/docs-tooling/src/shared-docs/testing/updates/local-runner-recovery-history.test.ts',
+  'packages/docs-tooling/src/shared-docs/testing/updates/local-runner-guides.test.ts',
+  'packages/docs-tooling/src/shared-docs/testing/updates/local-runner-remote-bridge.test.ts',
   'packages/docs-tooling/src/shared-docs/testing/updates/update-prepare.test.ts']
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 const fixture=async()=>mkdtemp(join(await realpath(tmpdir()),'vitest-supervisor-contract-'))
@@ -43,13 +46,13 @@ test('gate options preserve report requests and reject every narrowing/unsupport
   assert.throws(()=>parseOptions(['--scope=all','--scope=all']))
 })
 test('phase selection accepts distinct known names and rejects unknown, duplicate or empty entries',()=>{
-  assert.deepEqual(parseOptions(['--scope=shared-docs','--phases','light']).phases,['light'])
-  assert.deepEqual(parseOptions(['--scope=shared-docs','--phases=transactions,local-runner,update-prepare']).phases,
-    ['transactions','local-runner','update-prepare'])
+  assert.deepEqual(parseOptions(['--scope=shared-docs','--phases','light-1']).phases,['light-1'])
+  assert.deepEqual(parseOptions(['--scope=shared-docs','--phases=transactions,local-runner-guides,update-prepare']).phases,
+    ['transactions','local-runner-guides','update-prepare'])
   assert.deepEqual(parseOptions(['--scope=all','--phases','reference-integration']).phases,['reference-integration'])
   assert.equal(parseOptions(['--scope=shared-docs']).phases,null)
-  for(const value of ['invented','light,,update-prepare','light,light','light, light ,light']) assert.throws(()=>parseOptions(['--scope=shared-docs','--phases',value]),/phase/)
-  assert.throws(()=>parseOptions(['--scope=shared-docs','--phases','light','--phases','update-prepare']))
+  for(const value of ['invented','light-1,,update-prepare','light-1,light-1','light-1, light-1 ,light-1']) assert.throws(()=>parseOptions(['--scope=shared-docs','--phases',value]),/phase/)
+  assert.throws(()=>parseOptions(['--scope=shared-docs','--phases','light-1','--phases','update-prepare']))
 })
 test('temporary parent policy is explicit and rejects aliases/metadata/unsupported platforms',()=>{
   assert.equal(tempParentPath('darwin','/Users/example'),'/Users/example/.cache/zdoc-vitest')
@@ -106,8 +109,8 @@ test('file partition is disjoint/exhaustive and automatically includes new light
   const root='/repo',files=[...expectedIsolatedFiles,'packages/docs-tooling/src/shared-docs/new.test.ts'].map(p=>({file:join(root,p)}))
   const result=partitionFiles(files,root,'shared-docs')
   assert.deepEqual(HEAVY_FILES,expectedIsolatedFiles)
-  assert.deepEqual(result.phases.map(p=>[p.name,p.files.length]),[['light',1],['transactions',1],['local-runner',1],['update-prepare',1]])
-  assert.deepEqual(result.phases.at(-1).files,[join(root,expectedIsolatedFiles[2])])
+  assert.deepEqual(result.phases.map(p=>[p.name,p.files.length]),[['light-1',1],['transactions',1],['local-runner-plan-prepare',1],['local-runner-recovery-history',1],['local-runner-guides',1],['local-runner-remote-bridge',1],['update-prepare',1]])
+  assert.deepEqual(result.phases.at(-1).files,[join(root,expectedIsolatedFiles.at(-1))])
   assert.equal(result.phases[0].files.includes(join(root,expectedIsolatedFiles[2])),false)
   assert.deepEqual(result.phases.flatMap(p=>p.files).sort(),files.map(x=>x.file).sort())
   assert.throws(()=>partitionFiles([...files,files[0]],root,'shared-docs'),/Duplicate/)
@@ -121,10 +124,10 @@ test('all scope isolates the complete reference file; shared-docs never admits o
   const reference={file:join(root,REFERENCE_FILE)},ui={file:join(root,'src/new.test.ts')}
   const all=[...shared,reference,ui],partition=partitionFiles(all,root,'all')
   assert.deepEqual(partition.phases.map(p=>[p.name,p.files.length,p.heavy]),[
-    ['light',2,false],['reference-integration',1,true],['transactions',1,true],['local-runner',1,true],['update-prepare',1,true]])
-  assert.deepEqual(partition.phases[1].files,[reference.file])
+    ['light-1',1,false],['light-2',1,false],['reference-integration',1,true],['transactions',1,true],['local-runner-plan-prepare',1,true],['local-runner-recovery-history',1,true],['local-runner-guides',1,true],['local-runner-remote-bridge',1,true],['update-prepare',1,true]])
+  assert.deepEqual(partition.phases[2].files,[reference.file])
   assert.deepEqual(partition.phases.flatMap(p=>p.files).sort(),all.map(p=>p.file).sort())
-  assert.deepEqual(partitionFiles(shared,root,'shared-docs').phases.map(p=>p.name),['light','transactions','local-runner','update-prepare'])
+  assert.deepEqual(partitionFiles(shared,root,'shared-docs').phases.map(p=>p.name),['light-1','transactions','local-runner-plan-prepare','local-runner-recovery-history','local-runner-guides','local-runner-remote-bridge','update-prepare'])
   assert.throws(()=>partitionFiles(shared,root,'all'),/Missing heavy/)
   for(const required of expectedIsolatedFiles)assert.throws(()=>partitionFiles(all.filter(p=>p.file!==join(root,required)),root,'all'),/Missing heavy/)
   assert.throws(()=>partitionFiles([...shared,reference],root,'shared-docs'),/Out-of-scope/)
@@ -542,8 +545,8 @@ for(const scope of ['all','shared-docs']) {
     const qualified=await readGateReport(f.paths[0])
     assert.equal(qualified.success,true);assert.equal(qualified.terminal.version,3)
     assert.equal(qualified.terminal.scope,scope)
-    assert.deepEqual(qualified.terminal.selectedPhases,scope==='all'?['light','reference-integration','transactions','local-runner','update-prepare']:['light','transactions','local-runner','update-prepare'])
-    assert.deepEqual(qualified.terminal.phases.map(p=>p.name),scope==='all'?['light','reference-integration','transactions','local-runner','update-prepare']:['light','transactions','local-runner','update-prepare'])
+    assert.deepEqual(qualified.terminal.selectedPhases,scope==='all'?['light-1','reference-integration','transactions','local-runner-plan-prepare','local-runner-recovery-history','local-runner-guides','local-runner-remote-bridge','update-prepare']:['light-1','transactions','local-runner-plan-prepare','local-runner-recovery-history','local-runner-guides','local-runner-remote-bridge','update-prepare'])
+    assert.deepEqual(qualified.terminal.phases.map(p=>p.name),scope==='all'?['light-1','reference-integration','transactions','local-runner-plan-prepare','local-runner-recovery-history','local-runner-guides','local-runner-remote-bridge','update-prepare']:['light-1','transactions','local-runner-plan-prepare','local-runner-recovery-history','local-runner-guides','local-runner-remote-bridge','update-prepare'])
     await writeFile(join(f.root,'discovery.json'),'[]')
     assert.equal((await readGateReport(f.paths[0])).success,false,'discovery bytes are bound')
   })
@@ -577,7 +580,7 @@ for(const scope of ['all','shared-docs']) {
 }
 test('phase subsets qualify against the partition intersection and reject selection drift',async()=>{
   for(const scope of ['all','shared-docs']) {
-    const selectedNames=scope==='all'?['light','local-runner']:['light','update-prepare']
+    const selectedNames=scope==='all'?['light-1','local-runner-plan-prepare']:['light-1','update-prepare']
     // A passing subset keeps the complete discovered manifest: unselected files
     // have no raw reports yet must not count as unaccounted, and discoveredFiles
     // stays pinned to the full partition while phases cover only the selection.
@@ -655,7 +658,7 @@ test('partial, corrupt, mismatched and non-passing terminal evidence is rejected
       if(corrupt==='missing discovery')delete value.discovery
       if(corrupt==='scope mismatch')value.scope='all'
       await writeFile(prepared.terminalPath,JSON.stringify(value))
-      if(corrupt==='raw tampered')await writeFile(join(f.root,'light/raw.json'),'{}')
+      if(corrupt==='raw tampered')await writeFile(join(f.root,'light-1/raw.json'),'{}')
     }
     assert.equal((await readGateReport(f.paths[0])).success,false,corrupt)
   }
@@ -742,7 +745,7 @@ for(const scope of ['all','shared-docs'])test(`${scope} reader rejects internall
   for(const fault of ['missing','duplicate','reordered','failed raw','missing terminal','unrun','historical v2 policy']) {
     const f=await terminalFixture(scope),prepared=await withGateDeadline(b=>prepareGateReports(f.aggregate,f.paths,b),{evidenceRoot:f.root})
     const terminal=JSON.parse(prepared.terminalBytes),index=terminal.phases.findIndex(p=>p.name==='update-prepare')
-    assert.equal(index,scope==='all'?4:3)
+    assert.equal(index,scope==='all'?7:6)
     const reports=await Promise.all(f.paths.map(async path=>JSON.parse(await readFile(path,'utf8'))))
     if(fault==='missing'||fault==='historical v2 policy') {terminal.phases.splice(index,1);for(const report of reports)report.phases.splice(index,1)}
     if(fault==='duplicate') {terminal.phases.push(terminal.phases[index]);for(const report of reports)report.phases.push(report.phases[index])}
@@ -764,7 +767,7 @@ for(const scope of ['all','shared-docs'])test(`${scope} reader rejects internall
       const path=terminal.phases[index].receipt.path,receipt=JSON.parse(await readFile(path,'utf8'))
       receipt.observed.terminal=null;await writeFile(path,JSON.stringify(receipt));terminal.phases[index].receipt=await rebindFixtureFile(path)
     }
-    if(fault==='unrun')for(const report of reports)report.unrunFiles.push(join(report.checkout,expectedIsolatedFiles[2]))
+    if(fault==='unrun')for(const report of reports)report.unrunFiles.push(join(report.checkout,expectedIsolatedFiles.at(-1)))
     for(let i=0;i<f.paths.length;i++)await writeFile(f.paths[i],JSON.stringify(reports[i]))
     terminal.reports=await Promise.all(f.paths.map(rebindFixtureFile))
     await writeFile(prepared.terminalPath,JSON.stringify(terminal))

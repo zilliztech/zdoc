@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 2,
+  "context": "Narrow, hash-pinned publication integrity exceptions scoped to registered publication outputs. Entries are validated fail-closed on every publication run and emit allowlist.stale-exception once the file changes or the finding is resolved.",
+  "exceptions": []
+}

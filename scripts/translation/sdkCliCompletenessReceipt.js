@@ -2,6 +2,9 @@
 
 const crypto = require('node:crypto')
 const path = require('node:path')
+const {loadTypeScript} = require('../lib/load-typescript')
+
+const {sdkCliGroupIds} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
 
 const SHA = /^[0-9a-f]{40}$/
 const SHA256 = /^[0-9a-f]{64}$/
@@ -69,7 +72,7 @@ function receiptBody(value) {
 function validateSdkCliCompletenessReceipt(value) {
   exactKeys(value, RECEIPT_KEYS, 'SDK/CLI completeness receipt')
   if (value.schemaVersion !== 1 || value.document !== 'sdk-cli-generation-completeness') throw new Error('SDK/CLI completeness receipt identity is invalid')
-  if (value.target !== 'zh-CN-reference' || !['python', 'java', 'node', 'go', 'cli', 'cpp'].includes(value.group)) throw new Error('SDK/CLI completeness receipt target/group is invalid')
+  if (value.target !== 'zh-CN-reference' || !sdkCliGroupIds().includes(value.group)) throw new Error('SDK/CLI completeness receipt target/group is invalid')
   if (value.manual !== value.group) throw new Error('SDK/CLI completeness receipt manual must match the group')
   for (const key of ['toolingSha', 'sourceBaselineSha', 'sourceCheckpointSha']) if (!SHA.test(value[key] || '')) throw new Error(`SDK/CLI completeness receipt ${key} is invalid`)
   exactKeys(value.validation, VALIDATION_KEYS, 'SDK/CLI completeness receipt validation')

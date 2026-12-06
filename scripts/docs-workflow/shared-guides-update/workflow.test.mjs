@@ -3,9 +3,10 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import yaml from 'js-yaml'
+import { batchCollectorTimeoutMs } from './batch-prepare.mjs'
 
 const config = yaml.load(readFileSync(new URL('../../../.github/workflows/shared-guides-update.yml', import.meta.url), 'utf8'))
-const { test: ci, discover, prepare, prepare_batch: batch, preview_batch: preview, write } = config.jobs
+const { test: ci, discover, prepare, prepare_batch_shard: shard, prepare_batch: batch, preview_batch: preview, write } = config.jobs
 
 test('only master schedule or explicit master dispatch can reach the writer', () => {
   assert.deepEqual(Object.keys(config.on).sort(), ['pull_request', 'schedule', 'workflow_dispatch'])
@@ -15,7 +16,8 @@ test('only master schedule or explicit master dispatch can reach the writer', ()
   assert.equal(config.on.workflow_dispatch.inputs.accepted_run_id.type, 'string')
   assert.equal(ci.if, "github.event_name == 'pull_request'")
   assert.deepEqual(ci.permissions, { contents: 'read' })
-  assert.deepEqual([prepare.needs, batch.needs, write.needs], ['discover', 'preview_batch', ['prepare','prepare_batch','preview_batch']])
+  assert.deepEqual([prepare.needs, shard.needs, batch.needs, write.needs],
+    ['discover', 'preview_batch', ['preview_batch', 'prepare_batch_shard'], ['prepare','prepare_batch','preview_batch']])
   assert.equal(prepare.if, "needs.discover.outputs.status == 'candidate'")
   for (const job of [discover, write]) {
     assert.match(job.if, /github\.ref == 'refs\/heads\/master'/)
@@ -36,8 +38,17 @@ test('only the writer can mutate and batch creation consumes a prior accepted re
   assert.deepEqual(discover.permissions, { contents: 'read', 'pull-requests': 'read', actions: 'read' })
   assert.deepEqual(prepare.permissions, { contents: 'read', actions: 'read' })
   assert.deepEqual(preview.permissions, { contents: 'read', actions: 'read' })
+  assert.deepEqual(shard.permissions, { contents: 'read' })
   assert.deepEqual(batch.permissions, { contents: 'read', actions: 'read', 'pull-requests': 'read' })
   assert.deepEqual(write.permissions, { contents: 'write', 'pull-requests': 'write', actions: 'read' })
+  assert.equal(shard['runs-on'], 'macos-15')
+  assert.equal(shard['timeout-minutes'], 90)
+  assert.equal(shard.if, "needs.preview_batch.outputs.status == 'check'")
+  assert.equal(shard.strategy['fail-fast'], true)
+  assert.deepEqual(shard.strategy.matrix.shard, [0, 1, 2, 3, 4])
+  assert.equal(shard.steps.some(s => s.env?.GH_TOKEN || s.env?.GITHUB_TOKEN), false)
+  assert.equal(shard.steps.find(s => s.id === 'upload').name, 'Upload batch shard artifact')
+  assert.equal(shard.steps.find(s => s.id === 'upload').with.path, '${{ steps.shard.outputs.shard_path }}')
   assert.equal(prepare['runs-on'], 'macos-15')
   assert.equal(prepare.steps.find(s => s.id === 'report').with.path, '${{ steps.prepare.outputs.report_evidence }}')
   assert.equal(prepare.steps.find(s => s.id === 'upload').with.path, '${{ steps.prepare.outputs.evidence }}')
@@ -46,7 +57,7 @@ test('only the writer can mutate and batch creation consumes a prior accepted re
   const writer = write.steps.find(s => s.run?.endsWith('/write.mjs'))
   assert.equal(writer.env.PREPARE_ARTIFACT_ID, '${{ needs.prepare.outputs.artifact_id }}')
   assert.equal(writer.env.PREPARE_ARTIFACT_DIGEST, '${{ needs.prepare.outputs.artifact_digest }}')
-  for (const job of [discover, prepare, preview, batch, write]) {
+  for (const job of [discover, prepare, preview, shard, batch, write]) {
     assert.ok(job.steps.filter(s => s.uses).every(s => /@[a-f\d]{40}$/.test(s.uses)))
     const checkout = job.steps.find(s => s.uses?.startsWith('actions/checkout@'))
     assert.equal(checkout.with.ref, '${{ github.sha }}')
@@ -69,6 +80,26 @@ test('only the writer can mutate and batch creation consumes a prior accepted re
   assert.ok(preview.if.includes("github.event_name == 'workflow_dispatch' && inputs.scope == 'batch'"))
   assert.equal(batch.if, "needs.preview_batch.outputs.status == 'check'")
   assert.deepEqual(Object.values(config.jobs).filter(job => job.permissions.contents === 'write'),[write])
+})
+
+test('batch qualification enforces strictly ordered bounded timeouts and refreshes origin/dev before collection', () => {
+  const evidenceSource = readFileSync(new URL('../../../packages/docs-tooling/src/shared-docs/adapters/updates/evidence.ts', import.meta.url), 'utf8')
+  const match = /^export const BATCH_OPERATION_LIFETIME_MS = ([0-9_]+)$/m.exec(evidenceSource)
+  assert.ok(match, 'BATCH_OPERATION_LIFETIME_MS export must exist')
+  const collectorLifetimeMs = Number(match[1].replaceAll('_', ''))
+  const jobTimeoutMs = batch['timeout-minutes'] * 60_000
+  assert.equal(collectorLifetimeMs, 240 * 60_000)
+  assert.equal(batchCollectorTimeoutMs, 245 * 60_000)
+  assert.equal(batch['timeout-minutes'], 265)
+  assert.ok(collectorLifetimeMs < batchCollectorTimeoutMs && batchCollectorTimeoutMs < jobTimeoutMs && batch['timeout-minutes'] < 360)
+  const stage = batch.steps.find(step => step.name === 'Stage complete upstream Git objects')
+  assert.ok(stage && typeof stage.run === 'string')
+  const cloneAt = stage.run.indexOf('https://github.com/milvus-io/milvus-docs.git')
+  const fetchAt = stage.run.indexOf('fetch --quiet --no-tags --no-write-fetch-head --no-auto-maintenance')
+  const verifyAt = stage.run.indexOf("git rev-parse --verify 'refs/remotes/origin/dev^{commit}'")
+  assert.ok(cloneAt > 0 && fetchAt > cloneAt && verifyAt > fetchAt)
+  assert.ok(stage.run.includes('https://github.com/zilliztech/zdoc.git +refs/heads/dev:refs/remotes/origin/dev'))
+  assert.ok(stage.run.includes('-c http.followRedirects=false -c fetch.writeCommitGraph=false'))
 })
 
 test('a history checkpoint requires a successful authenticated discovery and cannot write', () => {
@@ -149,7 +180,7 @@ test('manual-only target Check registration pins approved identities and origina
       producer,
       414826845,
       '.github/workflows/shared-guides-update.yml',
-      '26dcc669ab21b719e2010f7db85f1233d10769d7d362c0083e9e7b4350243107'
+      'b90df92c6330cfdb8150323a12d99a6d6d97dae7cd6156d1d124b20700e957ac'
     ],
     [
       validator,

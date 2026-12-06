@@ -1,28 +1,36 @@
 import {execFileSync, fork} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {appendFileSync, closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readSync,
-  realpathSync, writeFileSync} from 'node:fs'
+  realpathSync, rmSync, unlinkSync, writeFileSync, writeSync} from 'node:fs'
+import {request as httpsRequest} from 'node:https'
 import {createRequire} from 'node:module'
 import {isAbsolute, join, relative, resolve} from 'node:path'
+import {rootCertificates} from 'node:tls'
 import {fileURLToPath, pathToFileURL} from 'node:url'
 
 const repository = 'zilliztech/zdoc'
+const repositoryId = 660446555
 const workflow = '.github/workflows/shared-guides-update.yml'
 const sourceUrl = 'https://github.com/milvus-io/milvus-docs.git'
 const checkout = fileURLToPath(new URL('../../../', import.meta.url))
 const script = fileURLToPath(import.meta.url)
 // Keep this outer archive allowance aligned with BATCH_HANDOFF_LIMITS.
-const handoffLimit = 2 * 1024 ** 2
-const memberLimit = 1024 ** 2
+const handoffLimit = 32 * 1024 ** 2
+const memberLimit = 16 * 1024 ** 2
 const resultLimit = 65536
 const pageResponseLimit = 128 * 1024 ** 2
-const materialPhases = new Set(['discovery-retention', 'launcher', 'allocation', 'worker', 'page-retention', 'projection', 'closure'])
+const shardZipLimit = 512 * 1024 ** 2
+const shardArchiveLimit = 512 * 1024 ** 2
+const materialPhases = new Set(['discovery-retention', 'launcher', 'allocation', 'worker', 'page-retention', 'shard-import', 'projection', 'closure'])
+const progressPhases = new Set([...materialPhases, 'launch-authentication', 'render-worker', 'capture', 'discovery', 'qualification', 'candidate'])
+const pagePhases = new Set(['launch-authentication', 'render-worker', 'allocation', 'worker', 'page-retention', 'projection'])
 const fixedEnvironment = {PATH: '/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin', LANG: 'C', LC_ALL: 'C', TZ: 'UTC', JITI_CACHE: 'false'}
 const gitEnvironment = {...fixedEnvironment, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null',
   GIT_NO_REPLACE_OBJECTS: '1', GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0', GIT_ALLOW_PROTOCOL: ''}
 const contextKeys = ['GITHUB_ACTIONS', 'GITHUB_SERVER_URL', 'GITHUB_API_URL', 'GITHUB_REPOSITORY', 'GITHUB_REPOSITORY_ID',
   'GITHUB_REF', 'GITHUB_REF_PROTECTED', 'GITHUB_SHA', 'GITHUB_WORKFLOW_SHA', 'GITHUB_WORKFLOW_REF', 'GITHUB_JOB',
   'GITHUB_RUN_ATTEMPT', 'GITHUB_RUN_ID', 'GITHUB_EVENT_NAME', 'GITHUB_WORKSPACE', 'RUNNER_TEMP']
+const shardContextKeys = ['BATCH_SHARD_COUNT', 'BATCH_SESSION', 'BATCH_DEV_SHA', 'BATCH_SOURCE_SHA']
 
 const check = (condition, code) => { if (!condition) throw Error(code) }
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -83,16 +91,276 @@ function git(directory, argv) {
     {env: gitEnvironment, encoding: 'utf8', timeout: 30000, maxBuffer: resultLimit}).trim()
 }
 
-function verifyStores(paths, ctx) {
+function verifyStores(paths, ctx, plan = null) {
   check(git(paths.workspace, ['rev-parse', '--verify', 'HEAD^{commit}']) === ctx.master &&
     git(paths.workspace, ['rev-parse', '--is-shallow-repository']) === 'false' &&
     oid(git(paths.workspace, ['rev-parse', '--verify', 'refs/remotes/origin/dev^{commit}'])) &&
     git(paths.workspace, ['status', '--porcelain=v1', '--untracked-files=no', '--ignore-submodules=none']) === '',
     'BATCH_PREPARE_CHECKOUT')
+  if (plan) {
+    try {
+      execFileSync('/usr/bin/git', ['-C', paths.workspace, '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false',
+        'merge-base', '--is-ancestor', plan.devSha, 'refs/remotes/origin/dev'], {env: gitEnvironment, stdio: 'ignore', timeout: 30000})
+    } catch {
+      throw Error('BATCH_PREPARE_CHECKOUT')
+    }
+  }
+  const sourceHead = git(paths.source, ['rev-parse', '--verify', 'refs/heads/v3.0.x^{commit}'])
   check(git(paths.source, ['rev-parse', '--is-bare-repository']) === 'true' &&
     git(paths.source, ['rev-parse', '--is-shallow-repository']) === 'false' &&
     git(paths.source, ['config', '--local', '--get-all', 'remote.origin.url']) === sourceUrl &&
-    oid(git(paths.source, ['rev-parse', '--verify', 'refs/heads/v3.0.x^{commit}'])), 'BATCH_PREPARE_SOURCE')
+    oid(sourceHead) && (!plan || sourceHead === plan.sourceSha), 'BATCH_PREPARE_SOURCE')
+}
+
+export function parseShardPlan(env) {
+  const present = shardContextKeys.filter(key => env[key] !== undefined && env[key] !== '')
+  if (present.length === 0) return null
+  check(present.length === shardContextKeys.length, 'BATCH_PREPARE_SHARD_PLAN')
+  const shardCount = Number(env.BATCH_SHARD_COUNT)
+  check(Number.isSafeInteger(shardCount) && shardCount >= 1 && shardCount <= 32 &&
+    String(shardCount) === env.BATCH_SHARD_COUNT && digest(env.BATCH_SESSION) &&
+    oid(env.BATCH_DEV_SHA) && oid(env.BATCH_SOURCE_SHA), 'BATCH_PREPARE_SHARD_PLAN')
+  return {shardCount, session: env.BATCH_SESSION, devSha: env.BATCH_DEV_SHA, sourceSha: env.BATCH_SOURCE_SHA}
+}
+
+export function shardStageDirectory(env, ctx) {
+  return join(env.RUNNER_TEMP, `shared-guides-batch-shards-${ctx.run}-1`)
+}
+
+export function verifyShardArtifactBinding(artifact, expected, ctx) {
+  const created = Date.parse(artifact?.created_at)
+  const origin = artifact?.workflow_run
+  const uploadUpperBound = Math.min(expected.jobEnd, expected.uploadEnd + 2000)
+  check(isRecord(artifact) && artifact.id === expected.id && artifact.name === expected.name &&
+    artifact.expired === false && positive(artifact.size_in_bytes) && artifact.size_in_bytes <= shardZipLimit &&
+    artifact.digest === 'sha256:' + expected.digest && Number.isFinite(created) &&
+    created >= expected.uploadStart && created <= uploadUpperBound &&
+    origin?.id === ctx.run && origin.head_sha === ctx.master && origin.head_branch === 'master' &&
+    origin.repository_id === repositoryId && origin.head_repository_id === repositoryId,
+    'BATCH_PREPARE_SHARD_ARTIFACT')
+  return artifact
+}
+
+export function authenticateBatchShardInventory(jobList, artifactList, ctx, shardCount) {
+  check(Number.isSafeInteger(shardCount) && shardCount >= 1 && shardCount <= 32, 'BATCH_PREPARE_SHARD_PLAN')
+  check(Array.isArray(jobList?.jobs) && jobList.total_count === jobList.jobs.length && jobList.total_count < 100 &&
+    Array.isArray(artifactList?.artifacts) && artifactList.total_count === artifactList.artifacts.length && artifactList.total_count < 100,
+    'BATCH_PREPARE_SHARD_INVENTORY')
+  const descriptors = []
+  const seenIds = new Set()
+  for (let shardIndex = 0; shardIndex < shardCount; shardIndex++) {
+    const jobName = `prepare_batch_shard (${shardIndex})`
+    const jobs = jobList.jobs.filter(j => j?.name === jobName)
+    const job = jobs[0]
+    check(jobs.length === 1 && job.run_id === ctx.run && job.run_attempt === 1 && job.head_sha === ctx.master &&
+      job.status === 'completed' && job.conclusion === 'success' && Array.isArray(job.steps), 'BATCH_PREPARE_SHARD_JOB')
+    const steps = job.steps.filter(s => s?.name === 'Upload batch shard artifact')
+    const upload = steps[0]
+    check(steps.length === 1 && upload.status === 'completed' && upload.conclusion === 'success', 'BATCH_PREPARE_SHARD_JOB')
+    const [jobStart, jobEnd, uploadStart, uploadEnd] = [job.started_at, job.completed_at, upload.started_at, upload.completed_at].map(Date.parse)
+    check([jobStart, jobEnd, uploadStart, uploadEnd].every(Number.isFinite) &&
+      jobStart <= uploadStart && uploadStart <= uploadEnd && uploadEnd <= jobEnd, 'BATCH_PREPARE_SHARD_WINDOW')
+    const artifactName = `shared-guides-batch-shard-${ctx.run}-1-${shardIndex}`
+    const matches = artifactList.artifacts.filter(a => a?.name === artifactName)
+    check(matches.length === 1, 'BATCH_PREPARE_SHARD_ARTIFACT')
+    const rawArtifact = matches[0]
+    check(positive(rawArtifact.id) && !seenIds.has(rawArtifact.id) && typeof rawArtifact.digest === 'string' && /^sha256:[a-f0-9]{64}$/.test(rawArtifact.digest),
+      'BATCH_PREPARE_SHARD_ARTIFACT')
+    seenIds.add(rawArtifact.id)
+    const expected = {
+      shardIndex, id: rawArtifact.id, name: artifactName, size: rawArtifact.size_in_bytes,
+      digest: rawArtifact.digest.slice(7), createdAt: rawArtifact.created_at,
+      jobStart, jobEnd, uploadStart, uploadEnd,
+    }
+    verifyShardArtifactBinding(rawArtifact, expected, ctx)
+    descriptors.push(expected)
+  }
+  return descriptors
+}
+
+function githubApiGet(token, path, maxBytes = 2 * 1024 * 1024, socket = httpsRequest) {
+  return new Promise((resolveJson, reject) => {
+    const url = new URL(path, 'https://api.github.com')
+    check(url.origin === 'https://api.github.com' && url.pathname === path.split('?')[0], 'BATCH_PREPARE_SHARD_API')
+    const req = socket(url, {
+      method: 'GET', agent: false, ca: [...rootCertificates], rejectUnauthorized: true,
+      signal: AbortSignal.timeout(30_000),
+      headers: {Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`,
+        'User-Agent': 'zdoc-batch-prepare', 'X-GitHub-Api-Version': '2022-11-28'},
+    }, res => {
+      if (res.statusCode !== 200 || res.headers.link) {
+        res.resume()
+        reject(Error('BATCH_PREPARE_SHARD_API'))
+        return
+      }
+      const chunks = []
+      let total = 0
+      res.on('data', chunk => {
+        total += chunk.length
+        if (total > maxBytes) { res.destroy(); req.destroy(); reject(Error('BATCH_PREPARE_SHARD_API')); return }
+        chunks.push(chunk)
+      })
+      res.on('error', () => reject(Error('BATCH_PREPARE_SHARD_API')))
+      res.on('end', () => {
+        try { resolveJson(JSON.parse(Buffer.concat(chunks).toString('utf8'))) }
+        catch { reject(Error('BATCH_PREPARE_SHARD_API')) }
+      })
+    })
+    req.on('error', () => reject(Error('BATCH_PREPARE_SHARD_API')))
+    req.end()
+  })
+}
+
+function streamResponseToFile(url, token, destPath, expectedBytes, expectedDigest, allowRedirect, socket = httpsRequest) {
+  return new Promise((resolveStream, reject) => {
+    const headers = {Accept: 'application/vnd.github+json', 'User-Agent': 'zdoc-batch-prepare', 'X-GitHub-Api-Version': '2022-11-28'}
+    if (token) headers.Authorization = `Bearer ${token}`
+    let fd = -1, failed = false
+    const closeFd = () => { if (fd !== -1) { const handle = fd; fd = -1; try { closeSync(handle) } catch {} } }
+    const req = socket(url, {
+      method: 'GET', agent: false, ca: [...rootCertificates], rejectUnauthorized: true,
+      signal: AbortSignal.timeout(120_000), headers,
+    }, res => {
+      if (res.statusCode >= 300 && res.statusCode < 400) {
+        const location = res.headers.location
+        res.resume()
+        if (!allowRedirect || typeof location !== 'string') { reject(Error('BATCH_PREPARE_SHARD_DOWNLOAD')); return }
+        let target
+        try { target = new URL(location) } catch { reject(Error('BATCH_PREPARE_SHARD_DOWNLOAD')); return }
+        if (target.protocol !== 'https:' || target.username || target.password || (target.port && target.port !== '443') ||
+            !['.blob.core.windows.net', '.actions.githubusercontent.com'].some(suffix => target.hostname.endsWith(suffix))) {
+          reject(Error('BATCH_PREPARE_SHARD_DOWNLOAD'))
+          return
+        }
+        streamResponseToFile(target, null, destPath, expectedBytes, expectedDigest, false, socket).then(resolveStream, reject)
+        return
+      }
+      if (res.statusCode !== 200) {
+        res.resume()
+        reject(Error('BATCH_PREPARE_SHARD_DOWNLOAD'))
+        return
+      }
+      try {
+        fd = openSync(destPath, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | constants.O_NOFOLLOW, 0o600)
+      } catch {
+        res.resume()
+        reject(Error('BATCH_PREPARE_SHARD_DOWNLOAD'))
+        return
+      }
+      const hasher = createHash('sha256')
+      let written = 0
+      const fail = () => {
+        if (failed) return
+        failed = true
+        closeFd()
+        res.destroy()
+        req.destroy()
+        reject(Error('BATCH_PREPARE_SHARD_DOWNLOAD'))
+      }
+      res.on('data', chunk => {
+        if (failed) return
+        const buf = Buffer.from(chunk)
+        written += buf.length
+        if (written > expectedBytes || written > shardZipLimit) { fail(); return }
+        hasher.update(buf)
+        try {
+          let off = 0
+          while (off < buf.length) off += writeSync(fd, buf, off, buf.length - off)
+        } catch { fail() }
+      })
+      res.on('error', fail)
+      res.on('close', () => { if (!failed && !res.complete) fail() })
+      res.on('end', () => {
+        if (failed) return
+        closeFd()
+        if (!res.complete || written !== expectedBytes || hasher.digest('hex') !== expectedDigest) {
+          failed = true
+          reject(Error('BATCH_PREPARE_SHARD_DIGEST'))
+          return
+        }
+        resolveStream()
+      })
+    })
+    req.on('error', () => {
+      if (failed) return
+      failed = true
+      closeFd()
+      reject(Error('BATCH_PREPARE_SHARD_DOWNLOAD'))
+    })
+    req.end()
+  })
+}
+
+const EXTRACT_SHARD_ZIP_PY = `
+import os, sys, zipfile
+
+zip_path, tar_path, max_bytes = sys.argv[1], sys.argv[2], int(sys.argv[3])
+with zipfile.ZipFile(zip_path, 'r') as zf:
+    infos = zf.infolist()
+    if len(infos) != 1:
+        sys.exit(2)
+    info = infos[0]
+    mode = (info.external_attr >> 16) & 0o170000
+    if info.filename != 'shard.tar' or info.is_dir() or mode not in (0, 0o100000):
+        sys.exit(2)
+    if info.file_size <= 0 or info.file_size > max_bytes:
+        sys.exit(2)
+    fd = os.open(tar_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    written = 0
+    with os.fdopen(fd, 'wb') as dst, zf.open(info, 'r') as src:
+        while True:
+            chunk = src.read(1024 * 1024)
+            if not chunk:
+                break
+            written += len(chunk)
+            if written > info.file_size or written > max_bytes:
+                sys.exit(2)
+            dst.write(chunk)
+    if written != info.file_size:
+        sys.exit(2)
+`.trim()
+
+export function extractShardZipToTar(zipPath, tarPath) {
+  try {
+    execFileSync('/usr/bin/python3', ['-B', '-c', EXTRACT_SHARD_ZIP_PY, zipPath, tarPath, String(shardArchiveLimit)], {
+      env: {PATH: '/usr/bin:/bin', LC_ALL: 'C', PYTHONNOUSERSITE: '1'},
+      stdio: 'ignore', timeout: 120_000,
+    })
+  } catch {
+    throw Error('BATCH_PREPARE_SHARD_ZIP')
+  }
+}
+
+async function stageAuthenticatedShards(env, ctx, plan) {
+  check(validText(env.GH_TOKEN) && env.GH_TOKEN.length > 0, 'BATCH_PREPARE_TOKEN')
+  const [jobList, artifactList] = await Promise.all([
+    githubApiGet(env.GH_TOKEN, `/repos/${repository}/actions/runs/${ctx.run}/attempts/1/jobs?per_page=100`),
+    githubApiGet(env.GH_TOKEN, `/repos/${repository}/actions/runs/${ctx.run}/artifacts?per_page=100`),
+  ])
+  const descriptors = authenticateBatchShardInventory(jobList, artifactList, ctx, plan.shardCount)
+  const shardsDir = shardStageDirectory(env, ctx)
+  mkdirSync(shardsDir, {mode: 0o700})
+  physicalDirectory(shardsDir, 'BATCH_PREPARE_SHARD_STAGE', true)
+  try {
+    for (const desc of descriptors) {
+      const zipPath = join(shardsDir, `shard-${desc.shardIndex}.zip`)
+      const tarPath = join(shardsDir, `shard-${desc.shardIndex}.tar`)
+      const url = new URL(`/repos/${repository}/actions/artifacts/${desc.id}/zip`, 'https://api.github.com')
+      try {
+        await streamResponseToFile(url, env.GH_TOKEN, zipPath, desc.size, desc.digest, true)
+        const after = await githubApiGet(env.GH_TOKEN, `/repos/${repository}/actions/artifacts/${desc.id}`)
+        verifyShardArtifactBinding(after, desc, ctx)
+        check(after.size_in_bytes === desc.size && after.created_at === desc.createdAt, 'BATCH_PREPARE_SHARD_ARTIFACT')
+        extractShardZipToTar(zipPath, tarPath)
+      } finally {
+        try { unlinkSync(zipPath) } catch {}
+      }
+    }
+    return shardsDir
+  } catch (error) {
+    rmSync(shardsDir, {recursive: true, force: true})
+    throw error
+  }
 }
 
 function checkedReference(ref, limit = handoffLimit) {
@@ -137,8 +405,8 @@ function ownedBlob(path, ref) {
 
 // Only project bounded public fields from the settled evidence into the
 // decision artifact. No log, worker text, local path or capability leaves here.
-export function readBatchMeasurements(paths) {
-  const path = join(paths.evidence, 'measurement.json')
+function readDiagnostic(paths, journal, kind) {
+  const path = join(paths.evidence, journal)
   physicalDirectory(paths.root, 'BATCH_PREPARE_STAGE', true)
   let stat
   try { stat = lstatSync(path) }
@@ -146,15 +414,23 @@ export function readBatchMeasurements(paths) {
   physicalDirectory(paths.evidence, 'BATCH_PREPARE_EVIDENCE', true)
   check(stat.isFile() && positive(stat.size) && stat.size <= resultLimit, 'BATCH_PREPARE_MEASUREMENT')
   const value = json(ownedBytes(path, stat.size))
-  check(value?.kind === 'guides-batch-measurement-v1' && value.observation === 'observed' &&
+  check(value?.kind === kind && value.observation === 'observed' &&
     Array.isArray(value.pages) && count(value.elapsedMs), 'BATCH_PREPARE_MEASUREMENT')
   const seen = new Set()
-  const pages = value.pages.map(({pageId: id, elapsedMs, responseBytes, materialBytes}) => {
+  const pages = value.pages.map(({pageId: id, elapsedMs, responseBytes, materialBytes, authenticationMs}) => {
     check(pageId(id) && !seen.has(id) && count(elapsedMs) && positive(responseBytes) && responseBytes <= pageResponseLimit &&
       positive(materialBytes) && materialBytes <= 64 * 1024 ** 2, 'BATCH_PREPARE_MEASUREMENT')
     seen.add(id)
-    return {pageId: id, elapsedMs, responseBytes, materialBytes}
+    check(authenticationMs === undefined || count(authenticationMs) && authenticationMs <= elapsedMs, 'BATCH_PREPARE_MEASUREMENT')
+    return {pageId: id, elapsedMs, responseBytes, materialBytes, ...(authenticationMs === undefined ? {} : {authenticationMs})}
   })
+  return {value, seen, pages}
+}
+
+export function readBatchMeasurements(paths) {
+  const diagnostic = readDiagnostic(paths, 'measurement.json', 'guides-batch-measurement-v1')
+  if (!diagnostic) return undefined
+  const {value, seen, pages} = diagnostic
   const result = {elapsedMs: value.elapsedMs, pages}
   if (value.materialFailure !== undefined) {
     const {phase, pageId: id, completedPages, phaseElapsedMs} = value.materialFailure
@@ -165,11 +441,31 @@ export function readBatchMeasurements(paths) {
   return result
 }
 
+function readLastProgress(paths) {
+  const diagnostic = readDiagnostic(paths, 'progress.json', 'guides-batch-progress-v1')
+  if (!diagnostic) return undefined
+  const {value, seen, pages} = diagnostic
+  const {phase, pageId: id, elapsedMs, totalPages} = value
+  const discovering = phase === 'capture' || phase === 'discovery'
+  check(progressPhases.has(phase) && (pagePhases.has(phase) ? pageId(id) && !seen.has(id) : id === null) &&
+    (discovering ? totalPages === null && pages.length === 0 : count(totalPages) && pages.length + Number(id !== null) <= totalPages),
+    'BATCH_PREPARE_MEASUREMENT')
+  const {authenticationMs} = value
+  check(phase === 'render-worker' ? count(authenticationMs) && authenticationMs <= elapsedMs : authenticationMs === undefined,
+    'BATCH_PREPARE_MEASUREMENT')
+  return {phase, pageId: id, elapsedMs, totalPages, pages, ...(authenticationMs === undefined ? {} : {authenticationMs})}
+}
+
 export function batchDecisionSummary(summary, paths) {
   physicalDirectory(paths.root, 'BATCH_PREPARE_STAGE', true)
   try {
     const measurements = readBatchMeasurements(paths)
-    return measurements ? {...summary, measurements} : summary
+    if (measurements) return {...summary, measurements}
+    if (summary.status === 'held') {
+      const lastProgress = readLastProgress(paths)
+      if (lastProgress) return {...summary, lastProgress}
+    }
+    return summary
   } catch {
     // The independently settled decision remains useful when diagnostics fail.
     return {...summary, measurementStatus: 'unavailable'}
@@ -278,7 +574,7 @@ function decodeMember(value) {
 
 // The trusted collector is the only producer. Rebind its settled index and
 // handoff outside the collector before exposing a file to the upload step.
-export function settleBatchPrepare(result, paths, ctx) {
+export function settleBatchPrepare(result, paths, ctx, plan = null) {
   check(isRecord(result) && result.kind === 'guides-batch-collection-v1' && result.observation === 'observed' &&
     noWrites(result) && Array.isArray(result.reasons) && result.reasons.length <= 32 &&
     result.reasons.every(code => typeof code === 'string' && code.length <= 96 && /^[A-Z][0-9A-Z_]*$/.test(code)),
@@ -296,6 +592,10 @@ export function settleBatchPrepare(result, paths, ctx) {
   physicalDirectory(join(paths.evidence, 'blobs'), 'BATCH_PREPARE_EVIDENCE', true)
   const indexRaw = readRetained(paths.evidence, result.index), index = json(indexRaw)
   const changed = validateIndex(index, ctx.master)
+  if (plan) {
+    check(index.base.session === plan.session && index.base.pins.dev === plan.devSha &&
+      index.base.pins.source === plan.sourceSha, 'BATCH_PREPARE_INDEX')
+  }
   const summary = {pageCount: index.pages.length, changeCount: changed}
   if (candidate.status === 'no-change') {
     check(!Object.hasOwn(result, 'handoff') && changed === 0, 'BATCH_PREPARE_RESULT')
@@ -319,13 +619,56 @@ export function settleBatchPrepare(result, paths, ctx) {
 
 export function collectorEnvironment(env) {
   check(validText(env.GH_TOKEN) && env.GH_TOKEN.length > 0, 'BATCH_PREPARE_TOKEN')
-  return {...fixedEnvironment, ...Object.fromEntries(contextKeys.map(key => [key, env[key]])), GH_TOKEN: env.GH_TOKEN}
+  const extra = Object.fromEntries(shardContextKeys.filter(key => env[key] !== undefined && env[key] !== '').map(key => [key, env[key]]))
+  return {...fixedEnvironment, ...Object.fromEntries(contextKeys.map(key => [key, env[key]])), ...extra, GH_TOKEN: env.GH_TOKEN}
+}
+
+export const batchCollectorTimeoutMs = 245 * 60000
+const safeProgressLine = /^\[batch-progress\] (?:phase=[a-z-]+ elapsed=\d+\.\ds done=\d+ total=(?:\d+|pending)|page=\d+ total=\d+ id=[a-z0-9-]+ elapsed=\d+\.\ds wall=\d+\.\dm|shard=\d+ of=\d+ (?:page=\d+ total=\d+ id=[a-z0-9-]+ elapsed=\d+\.\ds wall=\d+\.\dm|done=\d+ total=\d+ wall=\d+\.\dm))$/
+const maxForwardedProgressLines = 10_000
+
+export function forwardBatchProgressStream(stream, write = line => process.stderr.write(line)) {
+  if (!stream) return
+  let pending = '', overflow = false, forwarded = 0
+  const emit = line => {
+    if (forwarded >= maxForwardedProgressLines) return
+    const clean = line.endsWith('\r') ? line.slice(0, -1) : line
+    if (!safeProgressLine.test(clean)) return
+    forwarded++
+    try { write(`${clean}\n`) } catch { /* best-effort operator telemetry */ }
+  }
+  stream.on('error', () => {})
+  stream.setEncoding('utf8')
+  stream.on('data', chunk => {
+    const parts = String(chunk).split('\n')
+    for (let i = 0; i < parts.length; i++) {
+      const isComplete = i < parts.length - 1
+      if (!overflow) {
+        pending += parts[i]
+        if (pending.length > 4096) {
+          pending = ''
+          overflow = true
+        }
+      }
+      if (isComplete) {
+        if (!overflow) emit(pending)
+        pending = ''
+        overflow = false
+      }
+    }
+  })
+  stream.on('end', () => {
+    if (!overflow && pending) emit(pending)
+    pending = ''
+    overflow = false
+  })
 }
 
 function collect(env, workspace) {
   return new Promise((resolveResult, reject) => {
     const worker = fork(script, [], {cwd: workspace, env: collectorEnvironment(env), execArgv: [],
-      stdio: ['ignore', 'ignore', 'ignore', 'ipc'], timeout: 76 * 60000, killSignal: 'SIGKILL'})
+      stdio: ['ignore', 'ignore', 'pipe', 'ipc'], timeout: batchCollectorTimeoutMs, killSignal: 'SIGKILL'})
+    forwardBatchProgressStream(worker.stderr)
     let result, messages = 0
     worker.on('message', message => {
       messages++
@@ -339,12 +682,32 @@ function collect(env, workspace) {
   }).then(jsonText => JSON.parse(jsonText))
 }
 
-async function collectInternal(paths) {
+async function collectInternal(paths, env, ctx, plan) {
   const require = createRequire(import.meta.url)
   const {loadTypeScript} = require('../../lib/load-typescript.js')
-  const {prepareObservedBatchHandoff} = loadTypeScript(
+  const {prepareObservedBatchHandoff, prepareObservedShardedBatchHandoff} = loadTypeScript(
     join(paths.workspace, 'packages/docs-tooling/src/shared-docs/adapters/updates/batch-collection.ts'))
-  const result = JSON.stringify(await prepareObservedBatchHandoff({sourceRepository: paths.source, out: paths.evidence}))
+  let value
+  if (plan) {
+    const shardsDir = shardStageDirectory(env, ctx)
+    physicalDirectory(shardsDir, 'BATCH_PREPARE_SHARD_STAGE', true)
+    const shardTars = []
+    for (let i = 0; i < plan.shardCount; i++) {
+      const tarPath = join(shardsDir, `shard-${i}.tar`)
+      const stat = lstatSync(tarPath)
+      check(stat.isFile() && stat.uid === process.getuid() && stat.nlink === 1 && (stat.mode & 0o077) === 0 &&
+        positive(stat.size) && stat.size <= shardArchiveLimit, 'BATCH_PREPARE_SHARD_STAGE')
+      shardTars.push(tarPath)
+    }
+    value = await prepareObservedShardedBatchHandoff({
+      sourceRepository: paths.source, out: paths.evidence,
+      session: plan.session, devSha: plan.devSha, sourceSha: plan.sourceSha,
+      shardCount: plan.shardCount, shardTars,
+    })
+  } else {
+    value = await prepareObservedBatchHandoff({sourceRepository: paths.source, out: paths.evidence})
+  }
+  const result = JSON.stringify(value)
   check(Buffer.byteLength(result) <= resultLimit, 'BATCH_PREPARE_RESULT_LIMIT')
   await new Promise((resolveSend, reject) => process.send(result, error => error ? reject(error) : resolveSend()))
   process.disconnect()
@@ -363,14 +726,21 @@ function workflowOutputPath(env) {
 
 async function main(env) {
   check(process.argv.length === 2, 'BATCH_PREPARE_ARGUMENTS')
-  const ctx = prepareContext(env), paths = preparePaths(env, ctx)
+  const ctx = prepareContext(env), paths = preparePaths(env, ctx), plan = parseShardPlan(env)
   if (process.send) {
-    await collectInternal(paths)
+    await collectInternal(paths, env, ctx, plan)
     return
   }
-  verifyStores(paths, ctx)
-  const output = workflowOutputPath(env), collected = await collect(env, paths.workspace)
-  const result = settleBatchPrepare(collected, paths, ctx)
+  verifyStores(paths, ctx, plan)
+  const output = workflowOutputPath(env)
+  let shardsDir, collected
+  try {
+    if (plan) shardsDir = await stageAuthenticatedShards(env, ctx, plan)
+    collected = await collect(env, paths.workspace)
+  } finally {
+    if (shardsDir) rmSync(shardsDir, {recursive: true, force: true})
+  }
+  const result = settleBatchPrepare(collected, paths, ctx, plan)
   const {handoffPath, handoffSha256, ...summary} = result
   writeFileSync(join(paths.root, 'summary.json'), JSON.stringify(batchDecisionSummary(summary, paths)) + '\n', {flag: 'wx', mode: 0o600})
   let values = 'status=' + result.status + '\n'

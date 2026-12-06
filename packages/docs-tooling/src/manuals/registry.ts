@@ -117,7 +117,7 @@ export function validateManualRegistry(input: unknown): ManualDefinition[] {
           throw new Error(`Manual ${manual.id} ${site} disabled publication must not use a fallback source`);
         }
       }
-      if (manual.kind === 'reference' && site === 'zh-CN' && publication.enabled && manual.presentation?.referenceKind !== 'restful') {
+      if (manual.kind === 'reference' && site === 'zh-CN' && publication.enabled && manual.presentation?.specGenerated !== true) {
         if (source.sourceType !== 'local' || !source.sourceDir.startsWith('content/zh-CN/reference/')) {
           throw new Error(`Manual ${manual.id} Chinese Reference publication must use committed local content`);
         }
@@ -228,6 +228,10 @@ function rest(sourceDir: string): ManualSource {
   return {sourceType: 'rest', lifecycle: 'active', sourceDir};
 }
 
+function cliReference(sourceDir: string): ManualSource {
+  return {sourceType: 'cli', lifecycle: 'active', sourceDir};
+}
+
 /** Shared-docs group source (design 10): the English producer is the whole-manual
  * generation pipeline; the upstream repository and tracking branch live in the
  * group's source.yaml, not in the registry. */
@@ -277,21 +281,18 @@ export function publicationPreservedPaths(publication: Readonly<{
   ]);
 }
 
-const definitions: ManualDefinition[] = [
+const definitions = [
   {
     id: 'cli',
     kind: 'reference',
     sources: {
-      'chinese-v0.1': remote('drive', 'PPuBfnEIWltim9dw8hxcC3EDnwb', 'OAK4bJaNuac501sX6Y1cS3OGnzf', 'cli/v0.1.x', undefined, '0.1.x', 'retired'),
-      'english-v1.3': remote('drive', 'QBLKf6CCPloK0cddw6gcXUZqnob', 'Rr4lbWr8baQj5psICV9cEFa2nYe', 'cli/v1.3.x', 'cliv13', 'v1.3.x', 'fallback'),
-      'chinese-v1.3': remote('drive', 'QBLKf6CCPloK0cddw6gcXUZqnob', 'Rr4lbWr8baQj5psICV9cEFa2nYe', 'cli/v1.3.x', undefined, '1.3.x', 'retired'),
-      'english-v1.4': remote('drive', 'LF1Kf54jFllUBydVk7hcha30nUh', 'Lx1bbCdpMaSmJXs8wz5cjsDengf', 'cli/v1.4.x', 'cliv14', '1.4.x', 'active', 'english-v1.3'),
-      chineseTranslation: local('content/zh-CN/reference/cli/cli'),
+      canonical: cliReference('packages/docs-tooling/src/reference/cli/meta/commands'),
+      chineseTranslation: cliReference('packages/docs-tooling/src/reference/cli/meta/commands'),
     },
-    sourceOrder: ['chinese-v0.1', 'english-v1.3', 'chinese-v1.3', 'english-v1.4', 'chineseTranslation'],
+    sourceOrder: ['canonical', 'chineseTranslation'],
     publications: {
-      en: publication('en', 'english-v1.4', 'reference/cli/cli', 'reference', 'cli', 'zilliz', ['reference/cli/v0.1', 'reference/cli/v1.3'], ['Overview.md']),
-      'zh-CN': publication('zh-CN', 'chineseTranslation', 'reference/cli/cli', 'reference', 'cli', 'zilliz', ['reference/cli/v0.1', 'reference/cli/v1.3']),
+      en: publication('en', 'canonical', 'reference/cli/cli', 'reference', 'cli', 'zilliz', ['reference/cli/v0.1', 'reference/cli/v1.3'], ['Overview.md']),
+      'zh-CN': publication('zh-CN', 'chineseTranslation', 'reference/cli/cli', 'reference', 'cli', 'zilliz', ['reference/cli/v0.1', 'reference/cli/v1.3'], ['Overview.md']),
     },
     presentation: {
       referenceKind: 'cli',
@@ -310,6 +311,7 @@ const definitions: ManualDefinition[] = [
       minimumProseCharacters: 400,
       minimumHeadingCount: 3,
       requireSourceDifference: true,
+      specGenerated: true,
     },
   },
   {
@@ -540,17 +542,55 @@ const definitions: ManualDefinition[] = [
       icon: 'rest',
       href: '/reference/restful',
       prefix: '/reference/restful',
-      groupOrder: 7,
-      navOrder: {en: 6, 'zh-CN': 6},
+      groupOrder: 8,
+      navOrder: {en: 7, 'zh-CN': 7},
       standalone: false,
       documentIdPrefix: 'api/restful/restful',
       landingPage: 'api/restful/restful/restful.md',
       minimumProseCharacters: 500,
       minimumHeadingCount: 3,
       requireSourceDifference: true,
+      specGenerated: true,
     },
   },
-];
+  {
+    id: 'rust',
+    kind: 'reference',
+    // Greenfield whole-manual group (design 10, playbook B): the English producer
+    // is the shared-docs manual pipeline (shared-docs/rust, Git-pinned through its
+    // lock.yaml). There is no Lark history to migrate; the hand-written landing
+    // page below content/ is the master-reserved go.md-mode file, and zh-CN is
+    // machine-translated from the publication like every other SDK.
+    sources: {
+      rust: shared('shared-docs/rust'),
+      chineseTranslation: local('content/zh-CN/reference/api/rust/rust'),
+    },
+    sourceOrder: ['rust', 'chineseTranslation'],
+    publications: {
+      en: publication('en', 'rust', 'reference/api/rust/rust', 'reference', 'rust', 'zilliz', undefined, ['rust.md']),
+      'zh-CN': publication('zh-CN', 'chineseTranslation', 'reference/api/rust/rust', 'reference', 'rust'),
+    },
+    presentation: {
+      referenceKind: 'rust',
+      sidebar: 'rust',
+      sidebarKey: 'rustSidebar',
+      label: {en: 'Rust SDK', 'zh-CN': 'Rust SDK'},
+      icon: 'rust',
+      href: '/reference/rust',
+      prefix: '/reference/rust',
+      groupOrder: 7,
+      navOrder: {en: 6, 'zh-CN': 6},
+      standalone: false,
+      documentIdPrefix: 'api/rust/rust',
+      landingPage: 'api/rust/rust/rust.md',
+      minimumProseCharacters: 300,
+      minimumHeadingCount: 2,
+      requireSourceDifference: true,
+    },
+  },
+] as const satisfies readonly DeepReadonly<ManualDefinition>[];
+
+export type RegisteredManualId = (typeof definitions)[number]['id'];
 
 export const manualRegistry = deepFreeze(validateManualRegistry(definitions));
 
@@ -575,6 +615,7 @@ export type GuidesSourceConfig = Readonly<{
   snapshotPath: string;
   sourceManifestPath: string;
   mediaManifestPath: string;
+  assemblyDescriptorPath: string;
 }>;
 
 export function resolveGuidesSourceConfig(site: SiteId): GuidesSourceConfig {
@@ -588,5 +629,6 @@ export function resolveGuidesSourceConfig(site: SiteId): GuidesSourceConfig {
     snapshotPath: source.snapshotPath,
     sourceManifestPath: `packages/docs-tooling/src/lark/meta/source-cache/${identity}-manifest.json`,
     mediaManifestPath: `packages/docs-tooling/src/lark/meta/media-cache/${identity}.json`,
+    assemblyDescriptorPath: `packages/docs-tooling/src/lark/meta/assembly/${identity}.json`,
   });
 }

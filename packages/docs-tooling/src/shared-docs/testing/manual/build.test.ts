@@ -54,6 +54,21 @@ it('rejects upstream pages that collide case-insensitively', () => {
   expect(errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE')).toBe(true)
 })
 
+it('expands snake_case pages and nested module directories preserving upstream hierarchy', () => {
+  // The rust upstream names method pages snake_case and nests Collections/Function/;
+  // the page ID names the immediate parent module and the publish directory preserves
+  // the nested directory structure.
+  const manual: ManualConfig = { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'rust' },
+    metadata: { 'Collections/Function/': { beta: 'PUBLIC' } } }
+  const { pages, errors } = expandManualPages(
+    [`${sourceDir}/Database/list_databases.md`, `${sourceDir}/Collections/Function/BoostRerank.md`], manual)
+  expect(errors).toEqual([])
+  expect([...pages.keys()].sort()).toEqual(['Database-list_databases', 'Function-BoostRerank'])
+  const rerank = pages.get('Function-BoostRerank')!
+  expect(JSON.parse(rerank.pageYaml).publish[0].path).toBe('Collections/Function/Function-BoostRerank')
+  expect(rerank.config.metadata).toEqual({ beta: 'PUBLIC' })
+})
+
 it('expands excluded pages out of the manual while consuming their metadata', () => {
   const manual: ManualConfig = { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'node' },
     exclude: ['Collections/DataType.md'], metadata: { 'Collections/DataType.md': { added_since: 'v2.3.x' } } }
@@ -79,6 +94,11 @@ it('rejects cloud pages colliding with upstream, excluded, or sibling identities
   const reserved = expandManualPages([`${sourceDir}/Collections/createCollection.md`, `${sourceDir}/Overview.md`],
     { ...base, exclude: ['Overview.md'] }, cloud)
   expect(reserved.errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE' && error.message.includes('excluded upstream page'))).toBe(true)
+  // A nested excluded page reserves its deeper publish address against cloud identity.
+  const nestedReserved = expandManualPages([`${sourceDir}/Collections/Function/BoostRerank.md`],
+    { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'rust' }, exclude: ['Collections/Function/BoostRerank.md'] },
+    new Map([['Collections/Function/BoostRerank.md', { file: 'shared-docs/node/content/x.md', text: '' }]]))
+  expect(nestedReserved.errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE' && error.message.includes('excluded upstream page'))).toBe(true)
   const sibling = expandManualPages([], base, new Map([...cloud, ['overview.md', { file: 'shared-docs/node/content/other.md', text: '' }]]))
   expect(sibling.errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE')).toBe(true)
   const invalid = expandManualPages([], base, new Map([['MilvusCloud/dotted.name.md', { file: 'shared-docs/node/content/x.md', text: '' }]]))
@@ -89,6 +109,11 @@ it('derives the title and description from the first heading', () => {
   expect(deriveHeadingMetadata('# createCollection()\n\nCreates a collection.\n\n## Example\n...')).toEqual({
     title: 'createCollection()', description: 'Creates a collection.' })
   expect(deriveHeadingMetadata('No heading here.').title).toBeUndefined()
+  // The description is meta copy: inline links keep their label but never carry a raw
+  // relative target past the link rewriter, which only rewrites body prose.
+  expect(deriveHeadingMetadata('# BoostRerank\n\nBuild it with [FunctionScore](../../Vector/FunctionScore.md) and [search](../../Vector/search.md)\u0027s `rerank(...)`.'))
+    .toEqual({ title: 'BoostRerank',
+      description: 'Build it with FunctionScore and search\u0027s `rerank(...)`.' })
 })
 
 it('classifies one-sided pages and channel-absent basenames over the union of both trees', () => {
@@ -797,4 +822,138 @@ transforms:
   expect(await runBuild({ sharedDocs: demo.sharedDocs, repo: demo.repo, dev: join(demo.root, 'dev'), out: demo.out },
     text => { output += text })).toBe(1)
   expect(output).toContain('TRANSFORM_CONTENT_NOT_FOUND')
+})
+
+it('filters product-filter directives inside manual transform fragments', async () => {
+  const marked = `# createCollection()
+
+Creates a collection.
+
+<!-- doc:block:start id="demo-anchor" -->
+Base paragraph.
+<!-- doc:block:end id="demo-anchor" -->
+`
+  const manual = `schema_version: 1
+source:
+  dir: ${sourceDir}
+publish:
+  manual: node
+transforms:
+  Collections/createCollection.md:
+    - operation: add
+      position: after
+      target:
+        block: demo-anchor
+      content:
+        file: filtered-note.md
+`
+  const fragment = `<include target="saas">
+Visible on Zilliz Cloud SaaS.
+</include>
+<exclude target="saas">
+Hidden on Zilliz Cloud SaaS.
+</exclude>
+`
+  const demo = await createManualDemo(await temp('manual-transform-filter-'), {
+    upstream: { 'Collections/createCollection.md': marked }, manual,
+    cloud: { 'filtered-note.md': fragment } })
+  expect(await runLock({ fromFork: false, sharedDocs: demo.sharedDocs, repo: demo.repo }, () => {})).toBe(0)
+  let output = ''
+  expect(await runBuild({ sharedDocs: demo.sharedDocs, repo: demo.repo, dev: join(demo.root, 'dev'), out: demo.out },
+    text => { output += text })).toBe(0)
+  const created = await readFile(join(demo.out, 'node/Collections/Collections-createCollection.md'), 'utf8')
+  expect(created).toContain('Visible on Zilliz Cloud SaaS.')
+  expect(created).not.toContain('Hidden on Zilliz Cloud SaaS.')
+  expect(created).not.toContain('<include')
+  expect(created).not.toContain('<exclude')
+})
+
+it('attributes forbidden connection values inside a transform fragment to the content file', async () => {
+  const marked = `# createCollection()
+
+Creates a collection.
+
+<!-- doc:block:start id="demo-anchor" -->
+Base paragraph.
+<!-- doc:block:end id="demo-anchor" -->
+`
+  const manual = `schema_version: 1
+source:
+  dir: ${sourceDir}
+publish:
+  manual: node
+transforms:
+  Collections/createCollection.md:
+    - operation: add
+      position: after
+      target:
+        block: demo-anchor
+      content:
+        file: milvus-client-ssl.md
+`
+  const productNames = `check:
+  - localhost:19530
+allow: []
+`
+  const demo = await createManualDemo(await temp('manual-transform-product-name-'), {
+    upstream: { 'Collections/createCollection.md': marked }, manual, productNames,
+    cloud: { 'milvus-client-ssl.md': 'Connect via localhost:19530 for local testing.\n' } })
+  expect(await runLock({ fromFork: false, sharedDocs: demo.sharedDocs, repo: demo.repo }, () => {})).toBe(0)
+  let output = ''
+  expect(await runBuild({ sharedDocs: demo.sharedDocs, repo: demo.repo, dev: join(demo.root, 'dev'), out: demo.out },
+    text => { output += text })).toBe(1)
+  expect(output).toContain('PRODUCT_NAME_FOUND')
+  expect(output).toContain('content/milvus-client-ssl.md')
+  expect(output).not.toContain(`${sourceDir}/Collections/createCollection.md`)
+})
+
+it('produces byte-identical output for plain transform fragments compared to a no-transform baseline', async () => {
+  const fragment = 'On Zilliz Cloud, external_source accepts two schemes.\n'
+  const baselineUpstream = `# createCollection()
+
+Creates a collection.
+
+Base paragraph.
+
+On Zilliz Cloud, external_source accepts two schemes.
+
+Following paragraph.
+`
+  const markedUpstream = `# createCollection()
+
+Creates a collection.
+
+<!-- doc:block:start id="demo-anchor" -->
+Base paragraph.
+<!-- doc:block:end id="demo-anchor" -->
+
+Following paragraph.
+`
+  const baselineManual = `schema_version: 1
+source:
+  dir: ${sourceDir}
+publish:
+  manual: node
+`
+  const transformManual = `${baselineManual}transforms:
+  Collections/createCollection.md:
+    - operation: add
+      position: after
+      target:
+        block: demo-anchor
+      content:
+        file: plain-fragment.md
+`
+  const baselineDemo = await createManualDemo(await temp('manual-transform-baseline-'), {
+    upstream: { 'Collections/createCollection.md': baselineUpstream }, manual: baselineManual })
+  const transformDemo = await createManualDemo(await temp('manual-transform-plain-'), {
+    upstream: { 'Collections/createCollection.md': markedUpstream }, manual: transformManual,
+    cloud: { 'plain-fragment.md': fragment } })
+  expect(await runLock({ fromFork: false, sharedDocs: baselineDemo.sharedDocs, repo: baselineDemo.repo }, () => {})).toBe(0)
+  expect(await runLock({ fromFork: false, sharedDocs: transformDemo.sharedDocs, repo: transformDemo.repo }, () => {})).toBe(0)
+  expect(await runBuild({ sharedDocs: baselineDemo.sharedDocs, repo: baselineDemo.repo, dev: join(baselineDemo.root, 'dev'), out: baselineDemo.out }, () => {})).toBe(0)
+  expect(await runBuild({ sharedDocs: transformDemo.sharedDocs, repo: transformDemo.repo, dev: join(transformDemo.root, 'dev'), out: transformDemo.out }, () => {})).toBe(0)
+  const baselineOut = await readFile(join(baselineDemo.out, 'node/Collections/Collections-createCollection.md'), 'utf8')
+  const transformOut = await readFile(join(transformDemo.out, 'node/Collections/Collections-createCollection.md'), 'utf8')
+  expect(transformOut).toBe(baselineOut)
 })

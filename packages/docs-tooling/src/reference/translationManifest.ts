@@ -295,7 +295,10 @@ function readRegularFileNoFollow(absolutePath: string): Buffer {
   }
 }
 
-export function unseededReferencePreservedSourcePaths(repositoryRoot: string): ReadonlySet<string> {
+export function unseededReferencePreservedSourcePaths(
+  repositoryRoot: string,
+  hasSidebar: (sidebarPath: string) => boolean = sidebarPath => existsSync(path.join(repositoryRoot, sidebarPath)),
+): ReadonlySet<string> {
   const paths = new Set<string>();
   for (const {manual, site, publication} of publicationEntries(manualRegistry)) {
     if (manual.kind !== 'reference' || site !== 'en') continue;
@@ -304,7 +307,7 @@ export function unseededReferencePreservedSourcePaths(repositoryRoot: string): R
     // A manual whose canonical English sidebar has not been seeded yet (dev-owned,
     // produced by the fetch pipeline) keeps its preserved landing page on master but is
     // not yet part of the translation source tree — exclude it until it is first fetched.
-    if (existsSync(path.join(repositoryRoot, publication.sidebarPath))) continue;
+    if (hasSidebar(publication.sidebarPath)) continue;
     for (const preservedPath of preservedPaths) paths.add(preservedPath);
   }
   return paths;
@@ -509,11 +512,12 @@ export function buildReferenceManifests(options: BuildReferenceManifestOptions):
       });
       continue;
     }
-    // REST localization is authored in the OpenAPI spec and generated independently
-    // for each site. It is not an en -> zh-CN Translation pairing. Language
-    // exclusions above remain explicit, while either site's active REST output may
-    // exist before the other site's publication without becoming pending or retired.
-    if (manual === 'rest') continue;
+    // REST (OpenAPI) and CLI (Click fragments) localization is generated
+    // independently for each site. Neither is an en -> zh-CN Translation
+    // pairing. Language exclusions above remain explicit, while either site's
+    // generated output may exist before the other site's publication without
+    // becoming pending or retired.
+    if (manual === 'rest' || manual === 'cli') continue;
     if (source && previousSourcePaths.has(sourcePath) && !previous && !previousPending && !previousExcluded) {
       throw new Error(`Historical Reference source is missing its translation record, pending record, or language-excluded record: ${sourcePath}`);
     }

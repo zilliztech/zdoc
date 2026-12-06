@@ -3,8 +3,9 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
-const {parseDecisions, loadDecisions, assembleChangeSet, stanceError} = require('./assembler')
-const {parseChangeSet} = require('./changeSet')
+const {parseDecisions, loadDecisions, assembleChangeSet, decisionShapeError, stanceError} = require('./assembler')
+const {canonicalKey} = require('./adjudications')
+const {parseChangeSet, verifyAgainstDiff} = require('./changeSet')
 const {diffDigestOf} = require('./changeSet')
 
 // Fragment copy shaped like the staged copies: scenario branches are oneOf /
@@ -538,4 +539,104 @@ test('mirror-retired local fields follow the same cross-track scoping', () => {
     assert.deepEqual(withoutLedger.reports.deletions,
         [{id: mirror.id, opKey: 'post /v2/things', scope: 'requestBody', field: 'legacyFlag', kind: 'mirror-retired-local'}])
     assert.deepEqual(withoutLedger.reports.crossTrackDeletions, [])
+})
+
+// Cross-track required-array scoping (2026-11-30 adjudication of the
+// milvus-data-plane import/list loop): the required-array tripwire on an
+// operation the ledger attributes only to another source is not this lane's
+// human call to make — the owning lane has standing over those requireds.
+function requiredArrayDiff(source) {
+    return {
+        source,
+        entries: [
+            {id: 'upstream-modified|post /v2/etl/merge|01-things-v2.json|requestBody||||required-array-missing-upstream|',
+                category: 'upstream-modified', opKey: 'post /v2/etl/merge', fragment: '01-things-v2.json', scope: 'requestBody',
+                branch: '', responseStatus: '', field: '',
+                change: {kind: 'required-array-missing-upstream', before: 'per-branch required arrays', after: null}, evidence: '',
+                requiresConfirmation: 'required-array'},
+        ],
+    }
+}
+
+test('a required-array tripwire on an operation the ledger attributes only to another source moves to the cross-track report', () => {
+    const diff = requiredArrayDiff('milvus-data-plane')
+    const ledger = ledgerWith('post /v2/etl/merge', 'zilliz-cloud-control-plane')
+    const decision = {diffEntryId: diff.entries[0].id, action: 'skip', reason: 'requiresConfirmation=required-array needs a human call'}
+    const {changeSet, reports} = assembleChangeSet({diffDocument: diff, decisions: [decision], fragmentLoader: name => FRAGMENTS.get(name), ledger})
+    assert.deepEqual(changeSet.entries, [])
+    assert.deepEqual(reports.crossTrackRequiredArrays,
+        [{id: diff.entries[0].id, opKey: 'post /v2/etl/merge', scope: 'requestBody', ledgerSource: 'zilliz-cloud-control-plane'}])
+    // The empty change set is schema-legal (the 2026-11-30 no-op round) and
+    // stays digest-bound to the diff it was assembled against.
+    const parsed = parseChangeSet(JSON.stringify(changeSet))
+    assert.equal(parsed.entries.length, 0)
+    verifyAgainstDiff(parsed, diff)
+})
+
+test('a required-array tripwire with a current-source or absent ledger row keeps the stance flow (back-compat)', () => {
+    const diff = requiredArrayDiff('milvus-data-plane')
+    const decision = {diffEntryId: diff.entries[0].id, action: 'skip', reason: 'requiresConfirmation=required-array needs a human call'}
+    const sameTrack = assembleChangeSet({diffDocument: structuredClone(diff), decisions: [decision], fragmentLoader: name => FRAGMENTS.get(name), ledger: ledgerWith('post /v2/etl/merge', 'milvus-data-plane')})
+    assert.deepEqual(sameTrack.reports.crossTrackRequiredArrays, [])
+    assert.deepEqual(sameTrack.changeSet.entries, [])
+    const noLedger = assembleChangeSet({diffDocument: structuredClone(diff), decisions: [decision], fragmentLoader: name => FRAGMENTS.get(name)})
+    assert.deepEqual(noLedger.reports.crossTrackRequiredArrays, [])
+    assert.deepEqual(noLedger.changeSet.entries, [])
+    // A no-op round is legal end to end: the empty set parses and binds.
+    const parsed = parseChangeSet(JSON.stringify(noLedger.changeSet))
+    assert.equal(parsed.entries.length, 0)
+    verifyAgainstDiff(parsed, diff)
+})
+
+// Prior-adjudication citation gate (2026-11-23 design, 2026-11-25 review
+// condition 2): a settled field-level fact changes what the stance must cite,
+// not who decides. Same DB_NAME fixture the mainEntry constraint lane writes.
+const DB_NAME_CONSTRAINT_ID = 'upstream-modified|post /v2/things|01-things-v2.json|requestBody|||dbName|constraint|maxLength'
+
+function adjudicationsDoc(overrides = {}) {
+    return {schemaVersion: 1, adjudications: [{
+        source: 'zilliz-cloud-control-plane',
+        opKey: 'post /v2/things',
+        scope: 'requestBody',
+        fieldPath: 'dbName',
+        decision: 'upstream-truth',
+        facts: ['dbName identifies the {dbName} of the target cluster — DbNameReq'],
+        evidence: {pr: 1414},
+        decidedAt: '2026-11-23',
+        decidedBy: 'human-review',
+        ...overrides,
+    }]}
+}
+
+test('an adopt stance on an adjudicated entry must cite the governing key', () => {
+    const doc = adjudicationsDoc()
+    const key = canonicalKey(doc.adjudications[0])
+    const cited = assembleChangeSet({diffDocument: diffDocument(), decisions: [{diffEntryId: DB_NAME_CONSTRAINT_ID, action: 'adopt', adjudication: key}], fragmentLoader: name => FRAGMENTS.get(name), adjudications: doc})
+    assert.ok(cited.changeSet.entries.length > 0)
+    assert.deepEqual(cited.reports.adjudicationDeviations, [])
+    assert.throws(() => assembleChangeSet({diffDocument: diffDocument(), decisions: [{diffEntryId: DB_NAME_CONSTRAINT_ID, action: 'adopt'}], fragmentLoader: name => FRAGMENTS.get(name), adjudications: doc}),
+        /REST_UPSTREAM_ADJUDICATION_UNCITED/)
+    // an invented key cannot satisfy the gate
+    assert.throws(() => assembleChangeSet({diffDocument: diffDocument(), decisions: [{diffEntryId: DB_NAME_CONSTRAINT_ID, action: 'adopt', adjudication: 'invented|key'}], fragmentLoader: name => FRAGMENTS.get(name), adjudications: doc}),
+        /REST_UPSTREAM_ADJUDICATION_UNCITED/)
+})
+
+test('a recorded deviation keeps its cited key and lands in the deviations report', () => {
+    const doc = adjudicationsDoc()
+    const key = canonicalKey(doc.adjudications[0])
+    const {reports} = assembleChangeSet({diffDocument: diffDocument(), decisions: [{diffEntryId: DB_NAME_CONSTRAINT_ID, action: 'adopt', adjudication: key, deviationReason: 'upstream extended the accepted set beyond the recorded facts'}], fragmentLoader: name => FRAGMENTS.get(name), adjudications: doc})
+    assert.deepEqual(reports.adjudicationDeviations,
+        [{id: DB_NAME_CONSTRAINT_ID, adjudication: key, reason: 'upstream extended the accepted set beyond the recorded facts'}])
+    assert.notEqual(decisionShapeError({diffEntryId: DB_NAME_CONSTRAINT_ID, action: 'adopt', deviationReason: 'why'}), null)
+    // a skip cites nothing: the key would render as "aligned" while deciding nothing
+    assert.notEqual(decisionShapeError({diffEntryId: DB_NAME_CONSTRAINT_ID, action: 'skip', adjudication: key}), null)
+})
+
+test('the citation gate stays inert without adjudications and never gates skips', () => {
+    // legacy callers (no adjudications argument) keep their exact behavior
+    const legacy = assembleChangeSet({diffDocument: diffDocument(), decisions: [{diffEntryId: DB_NAME_CONSTRAINT_ID, action: 'adopt'}], fragmentLoader: name => FRAGMENTS.get(name)})
+    assert.ok(legacy.changeSet.entries.length > 0)
+    const doc = adjudicationsDoc()
+    const {reports} = assembleChangeSet({diffDocument: diffDocument(), decisions: [{diffEntryId: DB_NAME_CONSTRAINT_ID, action: 'skip', reason: 'human review requested'}], fragmentLoader: name => FRAGMENTS.get(name), adjudications: doc})
+    assert.deepEqual(reports.adjudicationDeviations, [])
 })

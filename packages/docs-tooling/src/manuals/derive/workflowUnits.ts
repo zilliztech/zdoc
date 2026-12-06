@@ -31,11 +31,22 @@ function commitMessage(group: string, referenceKind: string | undefined): string
 export const FETCH_BUSINESS_ORDER = Object.freeze([
   ...sdkGroupIds().map((id) => `source/${id}`),
   'source/rest-zh-CN',
+  'source/cli-zh-CN',
   'source/guides-en', 'source/guides-zh-CN',
 ]) as readonly string[];
 
 export function sdkGroupIds(): readonly string[] {
   return Object.freeze(referenceManuals().map((manual) => manual.id));
+}
+
+// Non-REST reference manuals (SDKs and CLI) whose zh-CN-reference translations
+// use SDK/CLI completeness receipts rather than spec-generated REST receipts.
+export function sdkCliGroupIds(): readonly string[] {
+  return Object.freeze(
+    referenceManuals()
+      .filter((manual) => manual.presentation!.referenceKind !== 'restful')
+      .map((manual) => manual.id),
+  );
 }
 
 // SDK groups that carry a Lark snapshot source (excludes spec-generated
@@ -60,6 +71,7 @@ export function fetchUnitDefinitions(): readonly FetchUnitDefinition[] {
   const units = [
     ...sdk,
     {unitKey: 'source/rest-zh-CN', producerJob: 'publish_rest_zh-CN', site: 'zh-CN' as SiteId, group: 'rest', translationSourceGroup: null, commitMessage: 'docs(rest): publish REST reference'},
+    {unitKey: 'source/cli-zh-CN', producerJob: 'publish_cli_zh-CN', site: 'zh-CN' as SiteId, group: 'cli', translationSourceGroup: null, commitMessage: 'docs(cli): publish CLI reference'},
     {unitKey: 'source/guides-en', producerJob: 'produce_guides', site: 'en' as SiteId, group: 'guides', translationSourceGroup: 'guides', commitMessage: 'docs(guides): publish fetched content'},
     {unitKey: 'source/guides-zh-CN', producerJob: 'produce_zh_guides', site: 'zh-CN' as SiteId, group: 'guides', translationSourceGroup: null, commitMessage: 'docs(guides): publish fetched content'},
   ];
@@ -113,6 +125,27 @@ export function referenceSidebars(): readonly string[] {
   return Object.freeze(referenceManuals().map((manual) => manual.presentation!.sidebar));
 }
 
+export type ReferenceSidebarTarget = Readonly<{
+  sidebar: string;
+  idPrefix: string;
+}>;
+
+export function referenceSidebarTargets(): readonly ReferenceSidebarTarget[] {
+  const referenceRoot = 'content/en/reference/';
+  return Object.freeze(
+    referenceManuals().map((manual) => {
+      const outputDir = manual.publications.en!.outputDir;
+      const idPrefix = outputDir.startsWith(referenceRoot)
+        ? outputDir.slice(referenceRoot.length)
+        : manual.presentation!.documentIdPrefix;
+      return Object.freeze({
+        sidebar: `${manual.presentation!.sidebar}.sidebar.js`,
+        idPrefix,
+      });
+    }),
+  );
+}
+
 export function referenceLandingSidebars(): readonly string[] {
   return Object.freeze(
     referenceManuals()
@@ -121,13 +154,22 @@ export function referenceLandingSidebars(): readonly string[] {
   );
 }
 
+export function referenceSidebarsByGroup(): Readonly<Record<string, readonly string[]>> {
+  const map: Record<string, readonly string[]> = {};
+  for (const manual of referenceManuals()) {
+    map[manual.id] = Object.freeze([manual.presentation!.sidebar]);
+  }
+  map['reference-landings'] = referenceLandingSidebars();
+  return Object.freeze(map);
+}
+
 // Stable translation unit order matching the committed Translation
 // publication selection. REST units are intentionally absent for both
 // ja-JP and zh-CN-reference (the REST reference is spec-generated).
 export const TRANSLATION_UNIT_ORDER = Object.freeze([
   'translation/ja-JP/guides',
   ...sdkGroupIds().flatMap((id) => (
-    id === 'rest' ? [] : [
+    id === 'rest' || id === 'cli' ? [] : [
       `translation/ja-JP/${id}`,
       `translation/zh-CN-reference/${id}`,
     ]

@@ -14,11 +14,13 @@ import type {AliyunOssValidator, PublicationContext} from '@zilliz/publication-a
 import {resolveSiteProfile} from '@zilliz/site-config';
 
 import {resolveManualPublication, type SourceEntry} from './manuals/registry.ts';
-import {manualRegistry, publicationEntries, publicationPreservedPaths} from './manuals/registry.ts';
+import {publicationPreservedPaths} from './manuals/registry.ts';
+import {referenceManualForPath, specGeneratedReferenceManuals} from './manuals/derive/referenceOwnership.ts';
 import type {ManualDefinition, ManualPublication, ManualSource, SiteId} from './manuals/schema.ts';
 import {atomicReplace, withAtomicPublicationGroupFence, type AtomicReplaceOptions, type AtomicValidationSnapshot} from './publication/atomicReplace.ts';
 import {
   capturePublicationDiagnostics,
+  cliDerivationManifestTargets,
   localizedRestTargets,
   publicationDiagnosticsOwnedTargets,
   publicationOwnedTargets,
@@ -68,7 +70,7 @@ import {
   type TranslationSourceProvenance,
   type TranslationSourceProvenanceVerifier,
 } from './validation/translation.ts';
-import {scanIntegrity} from './validation/integrity.mjs';
+import {scanIntegrity, validateAllowlist} from './validation/integrity.mjs';
 import {
   assertPublicationOwnership,
   assertSafeRepositoryRelativePath,
@@ -79,6 +81,15 @@ import {canonicalPublicationGroupForManual} from './workflows/groups.ts';
 const requireFromCli = createRequire(import.meta.url);
 const {validateRestDerivationManifest} = requireFromCli('./reference/rest/restDerivationManifest.js') as {
   validateRestDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
+};
+const {generateReference: generateCliReference} = requireFromCli('./reference/cli/cliGen.js') as {
+  generateReference: (options: {
+    outputRoot: string; fragmentRoot: string; categoriesPath: string; locales: string[]; sidebarLocales: string[];
+    toolingSha: string; generatedAt: string; writeManifests: boolean;
+  }) => unknown;
+};
+const {validateCliDerivationManifest} = requireFromCli('./reference/cli/cliDerivationManifest.js') as {
+  validateCliDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
 };
 
 export type DocsToolingCommand = 'fetch' | 'validate' | 'publish';
@@ -112,6 +123,17 @@ export type PublicationStagePaths = Readonly<{
   sidebarPath: string;
 }>;
 
+export type PublicationIntegrityAllowlistEntry = Readonly<{
+  sourceRepository: 'zdoc' | 'zdoc_cn';
+  rule: string;
+  path: string;
+  expectedSha256: string;
+  owner: string;
+  reason: string;
+}>;
+
+export const PUBLICATION_INTEGRITY_ALLOWLIST_PATH = 'config/publication-integrity-allowlist.json';
+
 export type CliDependencies = {
   repositoryRoot?: string;
   environment?: NodeJS.ProcessEnv;
@@ -120,6 +142,7 @@ export type CliDependencies = {
   atomicReplace?: (options: AtomicReplaceOptions) => Promise<void>;
   spawnSync?: GeneratorRunner;
   aliyunOssValidator?: AliyunOssValidator;
+  integrityAllowlist?: readonly PublicationIntegrityAllowlistEntry[];
   write?: (message: string) => void;
 };
 
@@ -203,11 +226,28 @@ function referenceContentPath(filePath: string, root: string): boolean {
   return filePath !== `${root}/.gitkeep` && filePath !== `${root}/content-manifest.json`;
 }
 
+function gitCommitSidebarSet(repositoryRoot: string, commit: string): ReadonlySet<string> {
+  const listing = nodeSpawnSync('git', ['ls-tree', '-rz', '--full-tree', '--name-only', commit, '--', 'generated/en/sidebars'], {
+    cwd: repositoryRoot,
+    encoding: 'utf8',
+    maxBuffer: 1024 * 1024,
+  });
+  if (listing.error || listing.status !== 0) {
+    throw new Error(`Could not enumerate declared commit sidebars ${commit}: ${listing.stderr || listing.error?.message || 'git failed'}`);
+  }
+  return new Set(listing.stdout.split('\0').filter(Boolean));
+}
+
 function gitCommitSnapshot(repositoryRoot: string, commit: string, sourceRoot: string): ReferenceTreeSnapshot {
-  const listing = nodeSpawnSync('git', ['ls-tree', '-rz', '--full-tree', commit, '--', sourceRoot], {cwd: repositoryRoot, encoding: 'buffer', maxBuffer: 64 * 1024 * 1024});
+  const listing = nodeSpawnSync('git', ['ls-tree', '-rz', '--full-tree', commit, '--', sourceRoot], {cwd: repositoryRoot, encoding: 'buffer', maxBuffer: GIT_MAX_BUFFER});
   if (listing.error || listing.status !== 0) throw new Error(`Could not enumerate declared commit tree ${commit}: ${listing.stderr?.toString() || listing.error?.message || 'git failed'}`);
-  const excludedSourcePaths = unseededReferencePreservedSourcePaths(repositoryRoot);
-  const files = new Map<string, string>();
+  const commitSidebars = gitCommitSidebarSet(repositoryRoot, commit);
+  const excludedSourcePaths = unseededReferencePreservedSourcePaths(
+    repositoryRoot,
+    sidebarPath => commitSidebars.has(sidebarPath),
+  );
+  const entries: Array<Readonly<{filePath: string; objectId: string}>> = [];
+  const uniqueObjectIds = new Set<string>();
   for (const entry of listing.stdout.toString('utf8').split('\0')) {
     if (!entry) continue;
     const match = /^\d+ blob ([a-f0-9]+)\t(.+)$/u.exec(entry);
@@ -216,9 +256,30 @@ function gitCommitSnapshot(repositoryRoot: string, commit: string, sourceRoot: s
     if (!referenceContentPath(filePath, sourceRoot)) continue;
     if (excludedSourcePaths.has(filePath)) continue;
     assertSafeRepositoryRelativePath(filePath, 'Declared Reference source path');
-    const blob = nodeSpawnSync('git', ['cat-file', 'blob', objectId], {cwd: repositoryRoot, encoding: 'buffer', maxBuffer: 64 * 1024 * 1024});
-    if (blob.error || blob.status !== 0) throw new Error(`Could not read declared source blob ${objectId}: ${blob.stderr?.toString() || blob.error?.message || 'git failed'}`);
-    files.set(filePath, createHash('sha256').update(blob.stdout).digest('hex'));
+    entries.push({filePath, objectId});
+    uniqueObjectIds.add(objectId);
+  }
+  const hashes = new Map<string, string>();
+  const objectIds = [...uniqueObjectIds];
+  for (let index = 0; index < objectIds.length; index += GIT_BATCH_BLOB_LIMIT) {
+    const batch = objectIds.slice(index, index + GIT_BATCH_BLOB_LIMIT);
+    const result = nodeSpawnSync(
+      'git',
+      ['cat-file', '--batch'],
+      {cwd: repositoryRoot, encoding: 'buffer', maxBuffer: GIT_MAX_BUFFER, input: Buffer.from(`${batch.join('\n')}\n`)},
+    );
+    if (result.error || result.signal || result.status !== 0) {
+      throw gitCommandFailure(result as ReferenceGitCommandResult, `Could not read declared source blob batch at ${commit}`);
+    }
+    for (const [objectId, hash] of parseBlobBatch(result.stdout, batch, 'Declared source blob batch')) {
+      hashes.set(objectId, hash);
+    }
+  }
+  const files = new Map<string, string>();
+  for (const {filePath, objectId} of entries) {
+    const hash = hashes.get(objectId);
+    if (!hash) throw new Error(`Declared source blob hash missing for ${objectId}`);
+    files.set(filePath, hash);
   }
   return files;
 }
@@ -308,26 +369,34 @@ function parseHistoricalTree(listing: Buffer, commit: string): ReadonlyMap<strin
   return entries;
 }
 
-function parseBlobBatch(output: Buffer, objectIds: readonly string[]): ReadonlyMap<string, string> {
+function parseBlobBatch(
+  output: Buffer,
+  objectIds: readonly string[],
+  label = 'Historical source blob batch',
+): ReadonlyMap<string, string> {
   const hashes = new Map<string, string>();
   let offset = 0;
   for (const expectedObjectId of objectIds) {
     const headerEnd = output.indexOf(0x0a, offset);
-    if (headerEnd < 0) throw new Error(`Historical source blob batch response is truncated at ${expectedObjectId}`);
-    const [objectId, type, sizeText] = output.subarray(offset, headerEnd).toString('utf8').split(' ');
-    const size = Number(sizeText);
+    if (headerEnd < 0) throw new Error(`${label} response is truncated at ${expectedObjectId}`);
+    const parts = output.subarray(offset, headerEnd).toString('utf8').split(' ');
+    if (parts.length !== 3) {
+      throw new Error(`${label} returned an invalid header for ${expectedObjectId}`);
+    }
+    const [objectId, type, sizeText] = parts;
+    const size = /^\d+$/u.test(sizeText) ? Number(sizeText) : Number.NaN;
     if (objectId !== expectedObjectId || type !== 'blob' || !Number.isSafeInteger(size) || size < 0) {
-      throw new Error(`Historical source blob batch returned an invalid header for ${expectedObjectId}`);
+      throw new Error(`${label} returned an invalid header for ${expectedObjectId}`);
     }
     const contentsStart = headerEnd + 1;
     const contentsEnd = contentsStart + size;
     if (contentsEnd >= output.length || output[contentsEnd] !== 0x0a) {
-      throw new Error(`Historical source blob batch response is truncated at ${expectedObjectId}`);
+      throw new Error(`${label} response is truncated at ${expectedObjectId}`);
     }
     hashes.set(objectId, createHash('sha256').update(output.subarray(contentsStart, contentsEnd)).digest('hex'));
     offset = contentsEnd + 1;
   }
-  if (offset !== output.length) throw new Error('Historical source blob batch returned unexpected trailing data');
+  if (offset !== output.length) throw new Error(`${label} returned unexpected trailing data`);
   return hashes;
 }
 
@@ -471,25 +540,9 @@ function createPrevalidatedExternalSnapshotProvenanceVerifier(
 }
 
 export function defaultReferenceManualForPath(filePath: string): string {
-  // The Guides home participates in reference publication as a supplemental
-  // landing mapping and as the reference-landings translation group, but it
-  // lives in the Guides tree outside every reference manual's output prefix.
-  if (filePath === 'content/en/guides/tutorials/home.md') return 'guides';
-  const candidates = publicationEntries(manualRegistry)
-    .filter(entry => entry.manual.kind === 'reference')
-    .flatMap(entry => {
-      const active = entry.publication.outputDir;
-      const retired = (entry.publication.retiredPaths ?? []).map(retiredPath => `content/${entry.site}/${retiredPath}`);
-      const referenceRoot = `content/${entry.site}/reference/`;
-      const relative = active.slice(referenceRoot.length).split('/');
-      const family = `${referenceRoot}${relative[0] === 'api' ? relative.slice(0, 2).join('/') : relative[0]}`;
-      return [active, ...retired, family].map(prefix => ({manual: entry.manual.id, prefix}));
-    })
-    .filter(candidate => filePath === candidate.prefix || filePath.startsWith(`${candidate.prefix}/`))
-    .sort((left, right) => right.prefix.length - left.prefix.length || (left.manual < right.manual ? -1 : left.manual > right.manual ? 1 : 0));
-  const selected = candidates[0];
-  if (!selected) throw new Error(`Reference file is not owned by a registered manual: ${filePath}`);
-  return selected.manual;
+  const manual = referenceManualForPath(filePath);
+  if (!manual) throw new Error(`Reference file is not owned by a registered manual: ${filePath}`);
+  return manual;
 }
 
 function compareReferenceRecords(
@@ -707,22 +760,30 @@ function assertRetirementsMatchManifest(
   sourceSnapshot: ReferenceTreeSnapshot,
   targetSnapshot: ReferenceTreeSnapshot,
   repositoryRoot: string,
-  options: {prevalidatedExternalSnapshot?: boolean} = {},
+  options: {prevalidatedExternalSnapshot?: boolean; excludedManuals?: ReadonlySet<string>} = {},
 ): void {
+  // Spec-generated manuals (REST, CLI) publish the same generated page set in
+  // every locale, so their Chinese targets are produced rather than translated.
+  // A produce job builds one locale against the dev baseline of the other, so
+  // their page sets legitimately differ on the way to a symmetric final tree;
+  // retirement approvals and retired records describe translated manuals only.
+  const excludedManuals = options.excludedManuals ?? new Set<string>();
   // A retirement approval can predate a source becoming explicitly excluded
   // from the target locale. Once the authenticated translation manifest
   // records that tuple as language-excluded, it is covered by that state and
   // must not also be required as a `retired` record. Keep the comparison
   // tuple-based so unrelated registry entries remain fail-closed.
   const languageExcluded = new Set((translationManifest.languageExcludedRecords ?? [])
+    .filter(record => !excludedManuals.has(record.manual))
     .map(record => `${record.manual}\0${record.sourcePath}\0${record.targetPath}`));
   const expected = registry.retirements
+    .filter(record => !excludedManuals.has(record.manual))
     .filter(record => sourceSnapshot.has(record.sourcePath) !== targetSnapshot.has(record.targetPath))
     .filter(record => !languageExcluded.has(`${record.manual}\0${record.sourcePath}\0${record.targetPath}`))
     .map(record => `${record.manual}\0${record.sourcePath}\0${record.targetPath}`);
   const expectedSet = new Set(expected);
   const retiredRecords = translationManifest.records
-    .filter(record => record.status === 'retired');
+    .filter(record => record.status === 'retired' && !excludedManuals.has(record.manual));
   const actual = retiredRecords
     .map(record => `${record.manual}\0${record.sourcePath}\0${record.targetPath}`);
   const actualSet = new Set(actual);
@@ -830,6 +891,7 @@ export async function executeReferenceDocsToolingCommand(
       });
       assertRetirementsMatchManifest(retirementRegistry, manifestState.translationManifest, sourceSnapshot, targetSnapshot, repositoryRoot, {
         prevalidatedExternalSnapshot: externalSnapshot !== undefined,
+        excludedManuals: specGeneratedReferenceManuals(),
       });
       validateReferenceTranslation({
         repositoryRoot,
@@ -840,6 +902,7 @@ export async function executeReferenceDocsToolingCommand(
         supplementalMappings: REFERENCE_SUPPLEMENTAL_TRANSLATION_MAPPINGS,
         manualForPath,
         excludedSourcePaths: masterAuthoritative,
+        excludedManuals: specGeneratedReferenceManuals(),
         verifySourceProvenance: dependencies.verifyTranslationSourceProvenance
           ?? (externalSnapshot
             ? createPrevalidatedExternalSnapshotProvenanceVerifier(externalSnapshot)
@@ -971,6 +1034,7 @@ export async function executeReferenceDocsToolingCommand(
         translationManifest: parseReferenceTranslationManifest(readJson(repositoryRoot, JAPANESE_REFERENCE_TRANSLATION_MANIFEST)),
         manualForPath: japaneseReferenceManualForPath,
         excludedSourcePaths: masterAuthoritative,
+        excludedManuals: specGeneratedReferenceManuals(),
         verifySourceProvenance: dependencies.verifyTranslationSourceProvenance
           ?? createGitTranslationSourceProvenanceVerifier(repositoryRoot, REFERENCE_SOURCE_ROOT),
       });
@@ -985,6 +1049,7 @@ export async function executeReferenceDocsToolingCommand(
       validateRetirementRegistry(retirementRegistry, sourceSnapshot, targetSnapshot, manualForPath);
       assertRetirementsMatchManifest(retirementRegistry, translationManifest, sourceSnapshot, targetSnapshot, repositoryRoot, {
         prevalidatedExternalSnapshot: externalSnapshot !== undefined,
+        excludedManuals: specGeneratedReferenceManuals(),
       });
       validateReferenceTranslation({
         repositoryRoot,
@@ -995,6 +1060,7 @@ export async function executeReferenceDocsToolingCommand(
         supplementalMappings: REFERENCE_SUPPLEMENTAL_TRANSLATION_MAPPINGS,
         manualForPath,
         excludedSourcePaths: masterAuthoritative,
+        excludedManuals: specGeneratedReferenceManuals(),
         verifySourceProvenance: dependencies.verifyTranslationSourceProvenance
           ?? (externalSnapshot
             ? createPrevalidatedExternalSnapshotProvenanceVerifier(externalSnapshot)
@@ -1165,12 +1231,15 @@ function diagnosticsIdentity(context: CommandContext): PublicationDiagnosticsIde
   };
 }
 
-async function validatePublicationStage(context: CommandContext): Promise<Readonly<{
+async function validatePublicationStage(
+  context: CommandContext,
+  integrityAllowlist?: readonly PublicationIntegrityAllowlistEntry[],
+): Promise<Readonly<{
   inventory: StageInventory;
   diagnostics: PublicationDiagnostics;
 }>> {
   const diagnostics = readAndValidatePublicationDiagnostics(context.repositoryRoot, context.stagePath, diagnosticsIdentity(context));
-  const inventory = await validatePublicationFilesystem(context, context.stagePath);
+  const inventory = await validatePublicationFilesystem(context, context.stagePath, integrityAllowlist);
   return {inventory, diagnostics};
 }
 
@@ -1241,7 +1310,60 @@ async function validateSelectedPublicationAdapters(
   await selected.registry.validatePublication(selected.ids, publicationAdapterContext(context, publicationRoot));
 }
 
-async function validatePublicationFilesystem(context: CommandContext, root: string): Promise<StageInventory> {
+export function loadPublicationIntegrityAllowlist(
+  repositoryRoot: string,
+  injected?: readonly PublicationIntegrityAllowlistEntry[],
+): readonly PublicationIntegrityAllowlistEntry[] {
+  if (injected !== undefined) {
+    validateAllowlist(injected);
+    return [...injected];
+  }
+  const allowlistPath = resolveSecureRepositoryPath(
+    repositoryRoot,
+    PUBLICATION_INTEGRITY_ALLOWLIST_PATH,
+    'Publication integrity allowlist',
+    {allowMissing: true},
+  );
+  if (!securePathExists(repositoryRoot, allowlistPath, 'Publication integrity allowlist')) return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readSecureFile(repositoryRoot, allowlistPath, 'Publication integrity allowlist').toString('utf8'));
+  } catch (error) {
+    throw new Error(`Invalid JSON in ${PUBLICATION_INTEGRITY_ALLOWLIST_PATH}: ${error instanceof Error ? error.message : String(error)}`, {cause: error});
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error(`${PUBLICATION_INTEGRITY_ALLOWLIST_PATH} must be a JSON object`);
+  }
+  const document = parsed as {schemaVersion?: unknown; exceptions?: unknown};
+  if (document.schemaVersion !== 2) {
+    throw new Error(`${PUBLICATION_INTEGRITY_ALLOWLIST_PATH} schemaVersion must be 2`);
+  }
+  validateAllowlist(document.exceptions);
+  return [...(document.exceptions as PublicationIntegrityAllowlistEntry[])];
+}
+
+function publicationIntegrityAllowlistForScope(
+  context: CommandContext,
+  exceptions: readonly PublicationIntegrityAllowlistEntry[],
+): readonly PublicationIntegrityAllowlistEntry[] {
+  if (exceptions.length === 0) return [];
+  const ownedTargets = publicationDiagnosticsOwnedTargets({
+    site: context.request.site,
+    manual: context.request.manual,
+    stage: context.request.stage,
+    publication: context.publication as ManualPublication,
+    sourceChain: context.sourceChain,
+  });
+  return exceptions.filter(entry =>
+    ownedTargets.some(target => entry.path === target || entry.path.startsWith(`${target}/`)),
+  );
+}
+
+async function validatePublicationFilesystem(
+  context: CommandContext,
+  root: string,
+  integrityAllowlist?: readonly PublicationIntegrityAllowlistEntry[],
+): Promise<StageInventory> {
   const publication = context.publication as ManualPublication;
   const outputPath = resolveSecureRepositoryPath(root, publication.outputDir, 'Publication content artifact', {allowMissing: true});
   const sidebarPath = resolveSecureRepositoryPath(root, publication.sidebarPath, 'Publication sidebar artifact', {allowMissing: true});
@@ -1256,12 +1378,22 @@ async function validatePublicationFilesystem(context: CommandContext, root: stri
       validateRestDerivationManifest({fragmentRoot, manifestPath, locale: target.locale});
     }
   }
+  if (context.source.sourceType === 'cli') {
+    const fragmentRoot = assertExistingSource(context.repositoryRoot, context.source as ManualSource);
+    for (const target of cliDerivationManifestTargets(context.request.site, publication)) {
+      const manifestPath = resolveSecureRepositoryPath(root, target.manifestPath, 'CLI derivation manifest', {finalKind: 'file'});
+      validateCliDerivationManifest({fragmentRoot, manifestPath, locale: target.locale});
+    }
+  }
   const inventory = validateStageFilesystem(root);
+  const allExceptions = loadPublicationIntegrityAllowlist(context.repositoryRoot, integrityAllowlist);
+  const scopedAllowlist = publicationIntegrityAllowlistForScope(context, allExceptions);
   const integrity = await scanIntegrity(root, {
     repository: 'zdoc',
     contentRoots: [publication.outputDir],
     allowedRoutePrefixes: ['/docs', '/img', '/reference'],
     allowedExactRoutes: ['/'],
+    allowlist: scopedAllowlist,
   });
   const unreviewed = integrity.findings.filter((finding: {status: string}) => finding.status === 'unreviewed');
   if (unreviewed.length > 0) {
@@ -1275,6 +1407,7 @@ async function validatePublicationSnapshot(
   context: CommandContext,
   selected: SelectedPublicationAdapters,
   snapshot: AtomicValidationSnapshot,
+  integrityAllowlist?: readonly PublicationIntegrityAllowlistEntry[],
 ): Promise<void> {
   // One owned-target derivation with capture and manifest (the drift between those
   // sets was the deterministic stale-baseline failure of the first production node
@@ -1290,7 +1423,7 @@ async function validatePublicationSnapshot(
     || expectedOwnedPaths.some((target, index) => snapshot.ownedPaths[index] !== target)) {
     throw new Error('Atomic publication snapshot owned paths do not match the validated publication contract');
   }
-  await validatePublicationFilesystem(context, snapshot.publicationRoot);
+  await validatePublicationFilesystem(context, snapshot.publicationRoot, integrityAllowlist);
   await validateSelectedPublicationAdapters(context, selected, snapshot.publicationRoot);
 }
 
@@ -1485,6 +1618,29 @@ async function defaultFetch(context: CommandContext, runner: GeneratorRunner, en
     stageGeneratedRestSidebar(context);
     return;
   }
+  if (source.sourceType === 'cli') {
+    const fragmentRoot = assertExistingSource(context.repositoryRoot, source);
+    const categoriesPath = resolveOwnedRepositoryPath(
+      context.repositoryRoot,
+      'packages/docs-tooling/src/reference/cli/meta/categories.json',
+      'CLI sidebar categories',
+    );
+    const toolingSha = restToolingSha(context.repositoryRoot, environment);
+    const generatedAt = new Date().toISOString();
+    const localized = localizedRestTargets(context.request.site, context.publication as ManualPublication);
+    const locales = context.request.site === 'en' ? ['en', ...localized.map(target => target.lang)] : [context.request.site];
+    generateCliReference({
+      outputRoot: context.stagePath,
+      fragmentRoot,
+      categoriesPath,
+      locales,
+      sidebarLocales: [context.request.site],
+      toolingSha,
+      generatedAt,
+      writeManifests: true,
+    });
+    return;
+  }
   if (source.sourceType === 'shared') {
     // Whole-manual producer (design 10 R2): the fetch workflow prepares the upstream
     // checkout and the image scratch; both arrive through the environment, so a missing
@@ -1519,18 +1675,21 @@ async function defaultPublish(
   context: CommandContext,
   selected: SelectedPublicationAdapters,
   replace: (options: AtomicReplaceOptions) => Promise<void> = atomicReplace,
+  integrityAllowlist?: readonly PublicationIntegrityAllowlistEntry[],
 ): Promise<void> {
   const staged = publicationStagePaths(context);
   if (!context.publicationDiagnostics) throw new Error('Validated publication diagnostics are missing');
   const localizedTargets = localizedRestTargets(context.request.site, context.publication as ManualPublication);
   const derivationTargets = restDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
+  const cliDerivationTargets = cliDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
+  const allDerivationTargets = [...derivationTargets, ...cliDerivationTargets];
   const localizedOutputDirs = localizedTargets.map(target => target.outputDir);
   const preservedPaths = context.publication.preservedPaths ?? [];
   const ownedTargets = publicationOwnedTargets(context.request.site, context.publication as ManualPublication);
   const removalTargets = ownedTargets.filter(target => target !== context.publication.outputDir
     && target !== context.publication.sidebarPath
     && !localizedOutputDirs.includes(target)
-    && !derivationTargets.some(derivation => derivation.manifestPath === target)
+    && !allDerivationTargets.some(derivation => derivation.manifestPath === target)
     && !preservedPaths.includes(target));
   await replace({
     publicationRoot: context.repositoryRoot,
@@ -1546,8 +1705,8 @@ async function defaultPublish(
         source: resolveSecureRepositoryPath(context.stagePath, localized.outputDir, 'Staged localized REST outputDir'),
         target: localized.outputDir,
       })),
-      ...derivationTargets.map(target => ({
-        source: resolveSecureRepositoryPath(context.stagePath, target.manifestPath, 'Staged REST derivation manifest', {finalKind: 'file'}),
+      ...allDerivationTargets.map(target => ({
+        source: resolveSecureRepositoryPath(context.stagePath, target.manifestPath, 'Staged derivation manifest', {finalKind: 'file'}),
         target: target.manifestPath,
       })),
       ...(sharedManualRecordTarget(context) ? [{
@@ -1556,7 +1715,7 @@ async function defaultPublish(
       }] : []),
     ],
     removals: removalTargets,
-    validatePublication: snapshot => validatePublicationSnapshot(context, selected, snapshot),
+    validatePublication: snapshot => validatePublicationSnapshot(context, selected, snapshot, integrityAllowlist),
   });
 }
 
@@ -1611,13 +1770,13 @@ async function executeParsedDocsToolingCommand(
     if (publicationDiagnostics) {
       stagePreservedPublicationFiles(fetchContext, true);
       transformStagedMarkdown(fetchContext, selectedAdapters);
-      await validatePublicationStage(fetchContext);
+      await validatePublicationStage(fetchContext, dependencies.integrityAllowlist);
     }
     dependencies.write?.(`fetched ${request.manual}/${request.site} into ${request.stage}`);
     return fetchContext;
   }
 
-  const {inventory, diagnostics} = await validatePublicationStage(baseContext);
+  const {inventory, diagnostics} = await validatePublicationStage(baseContext, dependencies.integrityAllowlist);
   const validatedContext: CommandContext = {
     ...baseContext,
     inventory,
@@ -1627,7 +1786,7 @@ async function executeParsedDocsToolingCommand(
   await validateSelectedPublicationAdapters(validatedContext, selectedAdapters);
   if (request.command === 'publish') {
     if (dependencies.publish) await dependencies.publish(validatedContext);
-    else await defaultPublish(validatedContext, selectedAdapters, dependencies.atomicReplace);
+    else await defaultPublish(validatedContext, selectedAdapters, dependencies.atomicReplace, dependencies.integrityAllowlist);
   }
   dependencies.write?.(`${request.command === 'publish' ? 'published' : 'validated'} ${request.manual}/${request.site} from ${request.stage}`);
   return validatedContext;

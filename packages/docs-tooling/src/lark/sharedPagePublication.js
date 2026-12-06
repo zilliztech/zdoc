@@ -313,34 +313,20 @@ function projectFallbackSidebar(items, handoff, manual, workspace = null) {
       historical = JSON.parse(JSON.stringify(sandbox.module.exports.default || sandbox.module.exports))
     }
   }
-  const restoreHistorical = (id) => {
-    if (!historical) return false
-    const locate = (siblings, chain = []) => {
-      for (const item of siblings) {
-        const next = [...chain, {item, siblings}]
-        if (item.type === 'doc' && item.id === id || item.type === 'category' && item.link?.id === id) return next
-        if (item.items) {const found = locate(item.items, next); if (found) return found}
-      }
-      return null
+  const isChapterHat = row => row?.type === 'html' && row.className === 'sidebar-chapter-hat'
+  const escapeChapterHat = value => String(value ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  const chapterHatItem = label => ({
+    type: 'html',
+    value: `<span class="sidebar-chapter-hat">${escapeChapterHat(label)}</span>`,
+    defaultStyle: false,
+    className: 'sidebar-chapter-hat',
+  })
+  const sidebarKey = row => row.key || `${row.type}:${row.id || row.label || row.value}`
+  const precedingChapterHat = (siblings, position) => {
+    for (let i = position - 1; i >= 0; i -= 1) {
+      if (isChapterHat(siblings[i])) return {hat: siblings[i], index: i}
     }
-    const chain = locate(historical)
-    if (!chain) return false
-    let current = result
-    for (const [index, {item, siblings}] of chain.entries()) {
-      const key = row => row.key || `${row.type}:${row.id || row.label}`
-      let retained = current.find(row => key(row) === key(item))
-      if (index === chain.length - 1 && item.type === 'doc') check(!retained, 'duplicate fallback sidebar output')
-      if (retained && item.type === 'category') Object.assign(retained, structuredClone({...item, items: retained.items}))
-      if (!retained) {
-        retained = structuredClone(item)
-        if (item.type === 'category') retained.items = []
-        const position = siblings.indexOf(item)
-        const next = current.findIndex(row => siblings.findIndex(old => key(old) === key(row)) > position)
-        current.splice(next < 0 ? current.length : next, 0, retained)
-      }
-      current = retained.items
-    }
-    return true
+    return null
   }
   const rows = previous?.navigation_records || [], byId = new Map(rows.map(row => [row.record_id, row]))
   const slug = row => row.slug || require('slugify')(row.title, {lower: true, strict: true})
@@ -361,9 +347,147 @@ function projectFallbackSidebar(items, handoff, manual, workspace = null) {
     orders.set(`category:${relative}`, row.order); orders.set(`doc:${relative}`, row.order)
     orders.set(`ref:${relative}`, row.order); orders.set(`link:${relative}`, row.order)
   }
+  const chapterRankByTable = new Map()
+  for (const row of [...rows].sort((a, b) => (a.order ?? 0) - (b.order ?? 0))) {
+    if (!row.chapter || (row.parent_record_ids || []).some(id => byId.has(id))) continue
+    if (!chapterRankByTable.has(row.table_id)) chapterRankByTable.set(row.table_id, new Map())
+    const tableRanks = chapterRankByTable.get(row.table_id)
+    const hatKey = sidebarKey(chapterHatItem(row.chapter))
+    if (!tableRanks.has(hatKey)) tableRanks.set(hatKey, tableRanks.size)
+  }
   const insert = (siblings, item, order) => {
     const index = siblings.findIndex(other => Number.isFinite(orders.get(other.key)) && orders.get(other.key) > order)
     siblings.splice(index < 0 ? siblings.length : index, 0, item)
+  }
+  const insertInTable = (tableItems, item, order, chapter, tableId) => {
+    if (!chapter) {
+      const firstHat = tableItems.findIndex(isChapterHat)
+      const end = firstHat < 0 ? tableItems.length : firstHat
+      let index = end
+      for (let i = 0; i < end; i += 1) {
+        if (Number.isFinite(orders.get(tableItems[i].key)) && orders.get(tableItems[i].key) > order) {index = i; break}
+      }
+      tableItems.splice(index, 0, item)
+      return
+    }
+    const hat = chapterHatItem(chapter), hatKey = sidebarKey(hat)
+    let hatIndex = tableItems.findIndex(row => sidebarKey(row) === hatKey)
+    if (hatIndex < 0) {
+      const tableRanks = chapterRankByTable.get(tableId)
+      const rank = tableRanks?.get(hatKey)
+      let insertAt = tableItems.length
+      if (Number.isFinite(rank)) {
+        for (let i = 0; i < tableItems.length; i += 1) {
+          if (!isChapterHat(tableItems[i])) continue
+          const existingRank = tableRanks.get(sidebarKey(tableItems[i]))
+          if (Number.isFinite(existingRank) && existingRank > rank) {insertAt = i; break}
+        }
+      }
+      hatIndex = insertAt
+      tableItems.splice(hatIndex, 0, hat)
+    }
+    let sliceEnd = tableItems.length
+    for (let i = hatIndex + 1; i < tableItems.length; i += 1) {
+      if (isChapterHat(tableItems[i])) {sliceEnd = i; break}
+    }
+    let index = sliceEnd
+    for (let i = hatIndex + 1; i < sliceEnd; i += 1) {
+      if (Number.isFinite(orders.get(tableItems[i].key)) && orders.get(tableItems[i].key) > order) {index = i; break}
+    }
+    tableItems.splice(index, 0, item)
+  }
+  const restoreHistorical = (id, nav) => {
+    if (!historical) return false
+    const locate = (siblings, chain = []) => {
+      for (const item of siblings) {
+        const next = [...chain, {item, siblings}]
+        if (item.type === 'doc' && item.id === id || item.type === 'category' && item.link?.id === id) return next
+        if (item.items) {const found = locate(item.items, next); if (found) return found}
+      }
+      return null
+    }
+    const chain = locate(historical)
+    if (!chain) return false
+    const historicalIndexFor = row => {
+      const direct = historical.findIndex(old => sidebarKey(old) === sidebarKey(row))
+      if (direct >= 0) return direct
+      if (row.type === 'category' && row.label) {
+        const hatKey = sidebarKey(chapterHatItem(row.label))
+        return historical.findIndex(old => isChapterHat(old) && sidebarKey(old) === hatKey)
+      }
+      return -1
+    }
+    const indexIn = (siblings, row) => siblings === historical
+      ? historicalIndexFor(row)
+      : siblings.findIndex(old => sidebarKey(old) === sidebarKey(row))
+    let current = result
+    // Transition safety: if the pinned baseline came from PR #1511's flattened
+    // top-level Development/Management HTML hat layout, restore into the
+    // table's Level-1 category instead of splicing onto Level 1.
+    if (nav && chain[0].siblings === historical) {
+      const tableSlugPath = tablePath(nav)
+      const tableKey = `category:${tableSlugPath}`
+      const firstKey = chain[0].item.key
+      const isFlattenedTableChild = typeof firstKey === 'string'
+        && /^(?:doc|category|link|ref):/.test(firstKey)
+        && firstKey.slice(firstKey.indexOf(':') + 1).startsWith(`${tableSlugPath}/`)
+      if (firstKey !== tableKey && isFlattenedTableChild) {
+        const topHat = precedingChapterHat(historical, historical.indexOf(chain[0].item))
+        const expectedHatKey = sidebarKey(chapterHatItem(nav.table_name || nav.table_id))
+        if (topHat && sidebarKey(topHat.hat) === expectedHatKey) {
+          let tableContainer = result.find(row => row.type === 'category' && row.key === tableKey)
+          if (!tableContainer) {
+            tableContainer = {type: 'category', label: nav.table_name || nav.table_id, key: tableKey, items: []}
+            const next = result.findIndex(row => historicalIndexFor(row) > topHat.index)
+            result.splice(next < 0 ? result.length : next, 0, tableContainer)
+          }
+          current = tableContainer.items
+        }
+      }
+    }
+    for (const [index, {item, siblings}] of chain.entries()) {
+      let retained = current.find(row => sidebarKey(row) === sidebarKey(item))
+      if (index === chain.length - 1 && item.type === 'doc') check(!retained, 'duplicate fallback sidebar output')
+      if (retained && item.type === 'category') Object.assign(retained, structuredClone({...item, items: retained.items}))
+      if (!retained) {
+        retained = structuredClone(item)
+        if (item.type === 'category') retained.items = []
+        const position = siblings.indexOf(item)
+        // Chapter hats only belong inside a table's secondary sidebar, never on Level 1.
+        if (siblings !== historical) {
+          const hatMatch = precedingChapterHat(siblings, position)
+          let sliceStart = 0
+          let sliceEnd = current.length
+          if (hatMatch) {
+            const hatKey = sidebarKey(hatMatch.hat)
+            let hatIndex = current.findIndex(row => sidebarKey(row) === hatKey)
+            if (hatIndex < 0) {
+              const hatNext = current.findIndex(row => indexIn(siblings, row) > hatMatch.index)
+              hatIndex = hatNext < 0 ? current.length : hatNext
+              current.splice(hatIndex, 0, structuredClone(hatMatch.hat))
+            }
+            sliceStart = hatIndex + 1
+            sliceEnd = current.length
+            for (let i = sliceStart; i < current.length; i += 1) {
+              if (isChapterHat(current[i])) {sliceEnd = i; break}
+            }
+          } else {
+            const firstHat = current.findIndex(isChapterHat)
+            if (firstHat >= 0) sliceEnd = firstHat
+          }
+          let insertAt = sliceEnd
+          for (let i = sliceStart; i < sliceEnd; i += 1) {
+            if (indexIn(siblings, current[i]) > position) {insertAt = i; break}
+          }
+          current.splice(insertAt, 0, retained)
+        } else {
+          const next = current.findIndex(row => indexIn(siblings, row) > position)
+          current.splice(next < 0 ? current.length : next, 0, retained)
+        }
+      }
+      current = retained.items
+    }
+    return true
   }
   for (const outcome of handoff.bundle.outcomes) if (outcome.status === 'fallback') {
     const nav = byId.get(outcome.record_id)
@@ -372,22 +496,36 @@ function projectFallbackSidebar(items, handoff, manual, workspace = null) {
       if (!output.path.startsWith(prefix)) continue
       check(nav, 'missing fallback sidebar navigation')
       const id = output.path.slice(prefix.length).replace(/\.mdx?$/, '')
-      if (restoreHistorical(id)) continue
+      if (restoreHistorical(id, nav)) continue
       const parentRows = ancestors(nav)
+      const rootChapter = (parentRows[0] || nav).chapter || null
       const containers = [{key: `category:${tablePath(nav)}`, label: nav.table_name || nav.table_id, order: nav.order},
         ...parentRows.map(row => ({key: `category:${rowPath(row)}`, label: row.labels || row.title, order: row.order, ...channel(row)}))]
       let siblings = result
-      for (const descriptor of containers) {
+      for (const [containerIndex, descriptor] of containers.entries()) {
         let container = siblings.find(row => row.type === 'category' && row.key === descriptor.key)
         if (!container) {
           const {order, ...metadata} = descriptor
-          container = {type: 'category', ...metadata, items: []}; insert(siblings, container, order)
+          container = {type: 'category', ...metadata, items: []}
+          if (containerIndex === 1) insertInTable(siblings, container, order, rootChapter, nav.table_id)
+          else insert(siblings, container, order)
         }
         siblings = container.items
       }
+      // A baseline category landing (id === rowPath(nav)/slug(nav)) mounts on
+      // the category shell the writer emits for that fallback parent's
+      // Base-record children, not beside it as a parallel doc node.
+      const landingCategory = siblings.find(row => row.type === 'category' && row.key === `category:${rowPath(nav)}` && !row.link)
+      if (id === `${rowPath(nav)}/${slug(nav)}` && landingCategory) {
+        landingCategory.link = {type: 'doc', id}
+        if (!landingCategory.label) landingCategory.label = nav.labels || nav.title
+        Object.assign(landingCategory, channel(nav))
+        continue
+      }
       const leaf = {type: 'doc', id, label: nav.labels || nav.title, key: `doc:${id}`, ...channel(nav)}
       check(!siblings.some(row => row.key === leaf.key), 'duplicate fallback sidebar output')
-      insert(siblings, leaf, nav.order)
+      if (parentRows.length === 0) insertInTable(siblings, leaf, nav.order, rootChapter, nav.table_id)
+      else insert(siblings, leaf, nav.order)
     }
   }
   return result

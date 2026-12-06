@@ -1508,6 +1508,184 @@ test('pinned fallback sidebar restores missing nested metadata before surviving 
     require('../validate-guides-coverage').validateGuidesCoverage({outputDir, sidebar})
   }
 })
+
+test('fallback shared parent keeps Feishu children through sidebar projection and contract validation', async t => {
+  const api = require('../../packages/docs-tooling/src/lark/sharedPagePublication')
+  const nav = [
+    {record_id: 'rec-parent', table_id: 'table', table_name: 'Development', placement_type: 'canonical', slug: 'snapshots', title: 'Snapshots', labels: 'Snapshots', parent_record_ids: [], order: 0, targets: ['Zilliz.SaaS'], progress: 'Draft'},
+    {record_id: 'rec-sdk', table_id: 'table', table_name: 'Development', placement_type: 'canonical', slug: 'manage-snapshots', title: 'Manage Snapshots (SDK)', labels: 'Manage Snapshots (SDK)', doc_token: 'sdk-token', parent_record_ids: ['rec-parent'], order: 1, targets: ['Zilliz.SaaS'], progress: 'Draft'},
+    {record_id: 'rec-console', table_id: 'table', table_name: 'Development', placement_type: 'canonical', slug: 'manage-snapshots-console', title: 'Manage Snapshots (Console)', labels: 'Manage Snapshots (Console)', doc_token: 'console-token', parent_record_ids: ['rec-parent'], order: 2, targets: ['Zilliz.SaaS'], progress: 'Draft'},
+  ]
+  const records = [{record_id: 'rec-parent', source_kind: 'shared-page', shared_page: {page: 'snapshots'}, release_channel: 'current'}, ...nav.slice(1)]
+  const snapshot = {schema_version: 3, manual: 'guides', navigation_records: nav, records}
+  const handoff = {bundle: {preparation: {previous_snapshot: {navigation_records: nav, records}},
+    outcomes: [{status: 'fallback', record_id: 'rec-parent', baseline: {outputs: [{path: 'content/en/guides/tutorials/development/snapshots/snapshots.md'}]}}]}}
+  const sdkItem = {type: 'doc', id: 'tutorials/development/snapshots/manage-snapshots', label: 'Manage Snapshots (SDK)', key: 'doc:tutorials/development/snapshots/manage-snapshots'}
+  const consoleItem = {type: 'doc', id: 'tutorials/development/snapshots/manage-snapshots-console', label: 'Manage Snapshots (Console)', key: 'doc:tutorials/development/snapshots/manage-snapshots-console', customProps: {channel: 'next'}}
+  const shell = items => ({type: 'category', label: 'Snapshots', key: 'category:tutorials/development/snapshots', items})
+  const table = items => ({type: 'category', label: 'Development', key: 'category:tutorials/development', items})
+
+  // The writer's category shell mounts the baseline landing beside its children
+  // instead of a parallel leaf doc node.
+  const projected = api.projectFallbackSidebar([table([shell([sdkItem, consoleItem])])], handoff, 'guides')
+  assert.deepEqual(projected, [table([{type: 'category', label: 'Snapshots', key: 'category:tutorials/development/snapshots', link: {type: 'doc', id: 'tutorials/development/snapshots/snapshots'}, items: [sdkItem, consoleItem]}])])
+
+  // Output from a writer without the shell still restores the landing as a
+  // plain leaf doc (pre-fix backward compatibility).
+  const legacy = api.projectFallbackSidebar([table([])], handoff, 'guides')
+  assert.deepEqual(legacy, [table([{type: 'doc', id: 'tutorials/development/snapshots/snapshots', label: 'Snapshots', key: 'doc:tutorials/development/snapshots/snapshots'}])])
+
+  // The combined output satisfies the assemble contract for every canonical row.
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wp9-fallback-parent-'))
+  t.after(() => fs.rmSync(root, {recursive: true, force: true}))
+  const outputDir = path.join(root, 'tutorials')
+  await write(outputDir, 'development/snapshots/snapshots.md', '---\ntoken: shared-snapshots\n---\nBaseline landing.\n')
+  await write(outputDir, 'development/snapshots/manage-snapshots.md', '---\ntoken: sdk-token\n---\nManage snapshots with the SDK.\n')
+  await write(outputDir, 'development/snapshots/manage-snapshots-console.md', '---\ntoken: console-token\nchannel: next\n---\nManage snapshots on the console.\n')
+  require('../validate-guides-source-contract').validateGuidesSourceContract({snapshot, target: 'zilliz.saas', outputDir, sidebar: projected})
+  require('../validate-guides-coverage').validateGuidesCoverage({outputDir, sidebar: projected})
+})
+
+test('projectFallbackSidebar handles PR #1511 flattened baseline transition and Level-2 chapter hats', async t => {
+  const api = require('../../packages/docs-tooling/src/lark/sharedPagePublication')
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wp9-chapter-hat-fallback-'))
+  t.after(() => fs.rmSync(root, {recursive: true, force: true}))
+
+  // 1) Rollback transition: historical dev commit has PR #1511 top-level flattened Development/Management hats,
+  // while current result has categorized Development/Management tables.
+  const devNav = [
+    {record_id: 'rec-connect', table_id: 'tbldev', table_name: 'Development', placement_type: 'canonical', slug: 'connect', title: 'Connect', labels: 'Connect', doc_token: 'connect', parent_record_ids: [], order: 0, targets: ['zilliz.saas'], progress: 'Published'},
+    {record_id: 'rec-search', table_id: 'tbldev', table_name: 'Development', placement_type: 'canonical', slug: 'search', title: 'Search', labels: 'Search', doc_token: 'search', parent_record_ids: [], order: 1, targets: ['zilliz.saas'], progress: 'Published'},
+    {record_id: 'rec-db', table_id: 'tbldev', table_name: 'Development', placement_type: 'canonical', slug: 'database', title: 'Database', labels: 'Database', doc_token: 'db', parent_record_ids: [], order: 2, targets: ['zilliz.saas'], progress: 'Published'},
+  ]
+  const hat = label => ({type: 'html', value: `<span class="sidebar-chapter-hat">${label}</span>`, defaultStyle: false, className: 'sidebar-chapter-hat'})
+  const getStartedDoc = {type: 'doc', id: 'tutorials/get-started/start', label: 'Start', key: 'doc:tutorials/get-started/start'}
+  const getStarted = {type: 'category', label: 'Get Started', key: 'category:tutorials/get-started', items: [getStartedDoc]}
+  const connectDoc = {type: 'doc', id: 'tutorials/development/connect', label: 'Connect', key: 'doc:tutorials/development/connect'}
+  const searchDoc = {type: 'doc', id: 'tutorials/development/search', label: 'Search', key: 'doc:tutorials/development/search'}
+  const dbDoc = {type: 'doc', id: 'tutorials/development/database', label: 'Database', key: 'doc:tutorials/development/database'}
+  const mgmtOrg = {type: 'doc', id: 'tutorials/management/org', label: 'Organizations', key: 'doc:tutorials/management/org'}
+  const toolsDoc = {type: 'doc', id: 'tutorials/tools/cli', label: 'CLI', key: 'doc:tutorials/tools/cli'}
+  const toolsCategory = {type: 'category', label: 'Tools', key: 'category:tutorials/tools', items: [toolsDoc]}
+  const archDoc = {type: 'doc', id: 'tutorials/architecture/overview', label: 'Overview', key: 'doc:tutorials/architecture/overview'}
+  const archCategory = {type: 'category', label: 'Architecture', key: 'category:tutorials/architecture', items: [archDoc]}
+  const flattenedHistorical = [getStarted, hat('Development'), connectDoc, searchDoc, dbDoc, hat('Management'), mgmtOrg, toolsCategory, archCategory]
+  await write(root, 'generated/en/sidebars/guides.sidebar.js', `module.exports = ${JSON.stringify(flattenedHistorical)}\n`)
+  await git(root, 'init', '--quiet', '--initial-branch=dev', '--template='); await git(root, 'add', '.'); await git(root, 'commit', '--quiet', '-m', 'Flattened baseline')
+  const flattenedCommit = await git(root, 'rev-parse', 'HEAD')
+
+  const handoffRollback = {
+    bundle: {
+      dev_commit: flattenedCommit,
+      preparation: {previous_snapshot: {schema_version: 3, manual: 'guides', navigation_records: devNav, records: devNav}},
+      outcomes: [{status: 'fallback', record_id: 'rec-search', baseline: {outputs: [{path: 'content/en/guides/tutorials/development/search.md'}]}}],
+    },
+  }
+  const mgmtCategory = {type: 'category', label: 'Management', key: 'category:tutorials/management', items: [mgmtOrg]}
+  const devCategoryPartial = {type: 'category', label: 'Development', key: 'category:tutorials/development', items: [connectDoc, dbDoc]}
+  const restoredIntoExisting = api.projectFallbackSidebar([getStarted, devCategoryPartial, mgmtCategory, toolsCategory, archCategory], handoffRollback, 'guides', root)
+  assert.deepEqual(restoredIntoExisting, [
+    getStarted,
+    {type: 'category', label: 'Development', key: 'category:tutorials/development', items: [connectDoc, searchDoc, dbDoc]},
+    mgmtCategory,
+    toolsCategory,
+    archCategory,
+  ])
+
+  // Even if Development had zero surviving items, it restores as a Level-1 category BEFORE Management (never leaking to Level 1).
+  const restoredNewTable = api.projectFallbackSidebar([getStarted, mgmtCategory, toolsCategory, archCategory], handoffRollback, 'guides', root)
+  assert.deepEqual(restoredNewTable, [
+    getStarted,
+    {type: 'category', label: 'Development', key: 'category:tutorials/development', items: [searchDoc]},
+    mgmtCategory,
+    toolsCategory,
+    archCategory,
+  ])
+
+  // Regression guard (P0): restoring a regular table AFTER flattened Management (e.g. Tools) must NEVER leak Management's HTML hat onto Level 1.
+  const toolsNav = [{record_id: 'rec-cli', table_id: 'tbltools', table_name: 'Tools', placement_type: 'canonical', slug: 'cli', title: 'CLI', labels: 'CLI', doc_token: 'cli', parent_record_ids: [], order: 0, targets: ['zilliz.saas'], progress: 'Published'}]
+  const handoffTools = {
+    bundle: {
+      dev_commit: flattenedCommit,
+      preparation: {previous_snapshot: {schema_version: 3, manual: 'guides', navigation_records: toolsNav, records: toolsNav}},
+      outcomes: [{status: 'fallback', record_id: 'rec-cli', baseline: {outputs: [{path: 'content/en/guides/tutorials/tools/cli.md'}]}}],
+    },
+  }
+  const devCategoryFull = {type: 'category', label: 'Development', key: 'category:tutorials/development', items: [connectDoc, searchDoc, dbDoc]}
+  assert.deepEqual(
+    api.projectFallbackSidebar([getStarted, devCategoryFull, mgmtCategory, archCategory], handoffTools, 'guides', root),
+    [getStarted, devCategoryFull, mgmtCategory, toolsCategory, archCategory],
+  )
+
+  // Regression guard (P1): restoring a table BEFORE flattened Development/Management (Get Started) preserves its leading Level-1 position.
+  const startNav = [{record_id: 'rec-start', table_id: 'tblstart', table_name: 'Get Started', placement_type: 'canonical', slug: 'start', title: 'Start', labels: 'Start', doc_token: 'start', parent_record_ids: [], order: 0, targets: ['zilliz.saas'], progress: 'Published'}]
+  const handoffStart = {
+    bundle: {
+      dev_commit: flattenedCommit,
+      preparation: {previous_snapshot: {schema_version: 3, manual: 'guides', navigation_records: startNav, records: startNav}},
+      outcomes: [{status: 'fallback', record_id: 'rec-start', baseline: {outputs: [{path: 'content/en/guides/tutorials/get-started/start.md'}]}}],
+    },
+  }
+  assert.deepEqual(
+    api.projectFallbackSidebar([devCategoryFull, mgmtCategory, toolsCategory, archCategory], handoffStart, 'guides', root),
+    [getStarted, devCategoryFull, mgmtCategory, toolsCategory, archCategory],
+  )
+
+  // 2) Level-2 chapter hats inside a product table: historical restore keeps distinct hat keys, restores missing hats,
+  // and bounds insertion to the item's chapter slice even when a brand-new chapter hat was inserted in current.
+  const vdbNav = [
+    {record_id: 'rec-vdb-dev1', table_id: 'tblvdb', table_name: 'Vector Database', placement_type: 'canonical', slug: 'search', title: 'Search', labels: 'Search', doc_token: 'vdb-dev1', parent_record_ids: [], order: 0, chapter: 'Development', targets: ['zilliz.saas'], progress: 'Published'},
+    {record_id: 'rec-vdb-dev2', table_id: 'tblvdb', table_name: 'Vector Database', placement_type: 'canonical', slug: 'index', title: 'Index', labels: 'Index', doc_token: 'vdb-dev2', parent_record_ids: [], order: 1, chapter: 'Development', targets: ['zilliz.saas'], progress: 'Published'},
+    {record_id: 'rec-vdb-mgmt', table_id: 'tblvdb', table_name: 'Vector Database', placement_type: 'canonical', slug: 'clusters', title: 'Clusters', labels: 'Clusters', doc_token: 'vdb-mgmt', parent_record_ids: [], order: 2, chapter: 'Management', targets: ['zilliz.saas'], progress: 'Published'},
+  ]
+  const vdbDev1Doc = {type: 'doc', id: 'tutorials/vector-database/search', label: 'Search', key: 'doc:tutorials/vector-database/search'}
+  const vdbDev2Doc = {type: 'doc', id: 'tutorials/vector-database/index', label: 'Index', key: 'doc:tutorials/vector-database/index'}
+  const vdbMgmtDoc = {type: 'doc', id: 'tutorials/vector-database/clusters', label: 'Clusters', key: 'doc:tutorials/vector-database/clusters'}
+  const vdbNewAgentDoc = {type: 'doc', id: 'tutorials/vector-database/agents', label: 'Agents', key: 'doc:tutorials/vector-database/agents'}
+  const vdbFull = {type: 'category', label: 'Vector Database', key: 'category:tutorials/vector-database', items: [hat('Development'), vdbDev1Doc, vdbDev2Doc, hat('Management'), vdbMgmtDoc]}
+  await write(root, 'generated/en/sidebars/guides.sidebar.js', `module.exports = ${JSON.stringify([vdbFull])}\n`)
+  await git(root, 'add', '.'); await git(root, 'commit', '--quiet', '-m', 'Level-2 chapter hats baseline')
+  const chapterCommit = await git(root, 'rev-parse', 'HEAD')
+
+  const handoffChapterMgmt = {
+    bundle: {
+      dev_commit: chapterCommit,
+      preparation: {previous_snapshot: {schema_version: 3, manual: 'guides', navigation_records: vdbNav, records: vdbNav}},
+      outcomes: [{status: 'fallback', record_id: 'rec-vdb-mgmt', baseline: {outputs: [{path: 'content/en/guides/tutorials/vector-database/clusters.md'}]}}],
+    },
+  }
+  const vdbOnlyDev = {type: 'category', label: 'Vector Database', key: 'category:tutorials/vector-database', items: [hat('Development'), vdbDev1Doc, vdbDev2Doc]}
+  assert.deepEqual(api.projectFallbackSidebar([vdbOnlyDev], handoffChapterMgmt, 'guides', root), [vdbFull])
+
+  // New chapter hat inserted between Development and Management in current: Development fallback stays inside Development, not Agentbase.
+  const handoffChapterDev2 = {
+    bundle: {
+      dev_commit: chapterCommit,
+      preparation: {previous_snapshot: {schema_version: 3, manual: 'guides', navigation_records: vdbNav, records: vdbNav}},
+      outcomes: [{status: 'fallback', record_id: 'rec-vdb-dev2', baseline: {outputs: [{path: 'content/en/guides/tutorials/vector-database/index.md'}]}}],
+    },
+  }
+  const vdbWithNewHat = {type: 'category', label: 'Vector Database', key: 'category:tutorials/vector-database', items: [hat('Development'), vdbDev1Doc, hat('Agentbase'), vdbNewAgentDoc, hat('Management'), vdbMgmtDoc]}
+  assert.deepEqual(
+    api.projectFallbackSidebar([vdbWithNewHat], handoffChapterDev2, 'guides', root),
+    [{type: 'category', label: 'Vector Database', key: 'category:tutorials/vector-database', items: [hat('Development'), vdbDev1Doc, vdbDev2Doc, hat('Agentbase'), vdbNewAgentDoc, hat('Management'), vdbMgmtDoc]}],
+  )
+
+  // 3) Containers rebuild path (no historical workspace) restores Level-2 chapter hats in Bitable first-appearance order
+  // even when an earlier chapter (Development) fell back while a later chapter (Management) survived.
+  assert.deepEqual(api.projectFallbackSidebar([vdbOnlyDev], handoffChapterMgmt, 'guides'), [vdbFull])
+  const handoffChapterDev1 = {
+    bundle: {
+      preparation: {previous_snapshot: {schema_version: 3, manual: 'guides', navigation_records: vdbNav, records: vdbNav}},
+      outcomes: [{status: 'fallback', record_id: 'rec-vdb-dev1', baseline: {outputs: [{path: 'content/en/guides/tutorials/vector-database/search.md'}]}}],
+    },
+  }
+  const vdbOnlyMgmt = {type: 'category', label: 'Vector Database', key: 'category:tutorials/vector-database', items: [hat('Management'), vdbMgmtDoc]}
+  assert.deepEqual(
+    api.projectFallbackSidebar([vdbOnlyMgmt], handoffChapterDev1, 'guides'),
+    [{type: 'category', label: 'Vector Database', key: 'category:tutorials/vector-database', items: [hat('Development'), vdbDev1Doc, hat('Management'), vdbMgmtDoc]}],
+  )
+})
 test('[9-3][OWNERSHIP_REVERTED] an activated record removed from Base or demoted from publishable canonical fails the run by name', {timeout: 120000}, async t => {
   const options = await fixture(t, {active: true})
   const demote = [
@@ -2097,4 +2275,180 @@ test('pinned Git inventories memoize per immutable (root, commit, paths) and rec
   assert.notEqual(next, inventory)
   assert.deepEqual(next.map(row => row.path).sort(), ['a.txt', 'b.txt'])
   assert.equal(next.find(row => row.path === 'a.txt').sha256, adapter.digest(Buffer.from('two\n')))
+})
+
+test('aliases.collect caches git history scans per call while preserving gaps, conflict checks, and evidence limits', {timeout: 60000}, async () => {
+  const aliases = require('../../packages/docs-tooling/src/lark/sharedPageAliases')
+  const crypto = require('node:crypto')
+  const devCommit = 'a'.repeat(40)
+  const pinned = 'b'.repeat(40)
+  const c1 = '1'.repeat(40)
+  const c2 = '2'.repeat(40)
+  const c3 = '3'.repeat(40)
+  const cBig = '4'.repeat(40)
+  const cDup = '5'.repeat(40)
+  const snapshotPath = adapter.snapshotPath
+  const manifestDir = 'generated/en/manifests/shared-pages/guides'
+
+  const pages = ['p1', 'p2', 'p3', 'p4', 'p4b', 'p5']
+  const recordIds = ['rec1', 'rec2', 'rec3', 'rec4', 'rec4b', 'rec5']
+  const active = {schema_version: 1, pages: pages.map((page, i) => ({page, record: recordIds[i], feishu_token: `tok${i + 1}`, feishu_aliases: [`tok${i + 1}`], anchors: {}, activated_in: '1'}))}
+  const previousSnapshot = {schema_version: 3, manual: 'guides', build_env: 'uat', records: recordIds.map((record_id, i) => ({record_id, source_kind: 'shared-page', shared_page: {group: 'guides', page: pages[i], inputs_sha256: 'c'.repeat(64), record: `${manifestDir}/${pages[i]}.json`}})), navigation_records: [], table_digests: {}}
+
+  // Build a valid ~9 MiB retained snapshot so total > 8 MiB before the loop starts,
+  // then test cBig (~8 MiB, under single-item limit but over combined limit) with TWO records
+  // to exercise both the pre-gitProof combined-size check and failedAddSnapshots memoization.
+  const gitObjHash = (type, bytes) => crypto.createHash('sha1').update(Buffer.from(`${type} ${bytes.length}\0`)).update(bytes).digest('hex')
+  const makeTree = (mode, name, oid) => Buffer.concat([Buffer.from(`${mode} ${name}\0`), Buffer.from(oid, 'hex')])
+  const retainedContent = JSON.stringify({records: [], padding: 'r'.repeat(9 * 1024 * 1024)})
+  const parts = snapshotPath.split('/')
+  let curOid = gitObjHash('blob', Buffer.from(retainedContent))
+  const trees = []
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const mode = i === parts.length - 1 ? '100644' : '40000'
+    const treeBytes = makeTree(mode, parts[i], curOid)
+    curOid = gitObjHash('tree', treeBytes)
+    trees.unshift({oid: curOid, content: treeBytes.toString('base64')})
+  }
+  const commitContent = `tree ${curOid}\nauthor Test <t@e> 0 +0000\ncommitter Test <t@e> 0 +0000\n\nseed\n`
+  const realDevCommit = gitObjHash('commit', Buffer.from(commitContent))
+  const retainedEvidence = {
+    dev_commit: realDevCommit,
+    snapshots: [{
+      commit: realDevCommit,
+      path: snapshotPath,
+      sha256: adapter.digest(retainedContent),
+      content: retainedContent,
+      proof: {commits: [{oid: realDevCommit, content: commitContent}], trees},
+    }],
+    caches: [],
+    gaps: [],
+  }
+
+  // Single-item legal (~8 MiB <= 16 MiB), but combined with retained (~9 MiB) > 16 MiB.
+  const combinedOverLimitSnapshot = JSON.stringify({
+    records: [
+      {record_id: 'rec4', doc_token: 'legacy4'},
+      {record_id: 'rec4b', doc_token: 'legacy4b'},
+    ],
+    padding: 'x'.repeat(8 * 1024 * 1024),
+  })
+  const snapshotsByCommit = new Map([
+    [pinned, JSON.stringify({records: []})],
+    [c1, JSON.stringify({records: []})],
+    [c2, JSON.stringify({records: []})],
+    [cDup, JSON.stringify({records: [{record_id: 'rec5', doc_token: 'dupA'}, {record_id: 'rec5', doc_token: 'dupB'}]})],
+    [cBig, combinedOverLimitSnapshot],
+    [c3, JSON.stringify({records: []})],
+  ])
+
+  const counts = {mergeBase: 0, log: 0, snapshotShows: new Map(), catFile: 0}
+  const fakeGit = (_root, args) => {
+    if (args[0] === 'merge-base') { counts.mergeBase++; return Buffer.from('') }
+    if (args[0] === 'log') { counts.log++; return Buffer.from([c1, c2, cDup, cBig, c3].join('\n') + '\n') }
+    if (args[0] === 'cat-file') { counts.catFile++; throw new Error('cat-file should not run for combined-over-limit snapshot or unmatched commits') }
+    if (args[0] === 'show') {
+      const spec = args[1]
+      if (spec.startsWith(`${realDevCommit}:${manifestDir}/`)) {
+        return Buffer.from(JSON.stringify({inputs: {dev: {commit: pinned}}}))
+      }
+      if (spec.endsWith(`:${snapshotPath}`)) {
+        const commit = spec.slice(0, 40)
+        counts.snapshotShows.set(commit, (counts.snapshotShows.get(commit) || 0) + 1)
+        if (!snapshotsByCommit.has(commit)) throw new Error(`missing snapshot ${commit}`)
+        return Buffer.from(snapshotsByCommit.get(commit))
+      }
+    }
+    throw new Error(`unexpected git call: ${args.join(' ')}`)
+  }
+
+  const evidence = aliases.collect({
+    baselineRoot: '/unused', devCommit: realDevCommit, active, previousSnapshot,
+    sourceDir: null, retainedEvidence, recordIds, git: fakeGit, regularBytes: adapter.regularBytes,
+  })
+  // merge-base and log run once across all 6 pages sharing the same pinned commit
+  assert.equal(counts.mergeBase, 1)
+  assert.equal(counts.log, 1)
+  // Unmatched commits parsed once; cBig parsed once in scan + once in first addSnapshot,
+  // and rec4b hits failedAddSnapshots cache without a 3rd git show.
+  assert.equal(counts.snapshotShows.get(pinned), 1)
+  assert.equal(counts.snapshotShows.get(c1), 1)
+  assert.equal(counts.snapshotShows.get(c2), 1)
+  assert.equal(counts.snapshotShows.get(cDup), 1)
+  assert.equal(counts.snapshotShows.get(c3), 1)
+  assert.equal(counts.snapshotShows.get(cBig), 2)
+  // Combined-size precheck rejected cBig before invoking gitProof's cat-file walk
+  assert.equal(counts.catFile, 0)
+  // Gaps preserved accurately for all records
+  assert.ok(evidence.gaps.some(g => g.record_id === 'rec1' && g.message.includes('Historical Feishu snapshot is unavailable')))
+  assert.ok(evidence.gaps.some(g => g.record_id === 'rec2' && g.message.includes('Historical Feishu snapshot is unavailable')))
+  assert.ok(evidence.gaps.some(g => g.record_id === 'rec3' && g.message.includes('Historical Feishu snapshot is unavailable')))
+  assert.ok(evidence.gaps.some(g => g.record_id === 'rec4' && g.message.includes('exceeds bounded evidence limits')))
+  assert.ok(evidence.gaps.some(g => g.record_id === 'rec4b' && g.message.includes('exceeds bounded evidence limits')))
+  assert.ok(evidence.gaps.some(g => g.record_id === 'rec5' && g.message.includes('exceeds bounded evidence limits')))
+})
+
+test('planFetchTargets reuses a preloaded SourceIndex with identical output', {timeout: 60000}, async t => {
+  const options = await fixture(t, {pages: ['sample']})
+  const SourceIndex = require('../../packages/docs-tooling/src/lark/larkSourceIndex')
+  const params = {
+    record: options.preparation.records[0],
+    sourceDir: options.sourceDir,
+    baselineRoot: options.baselineRoot,
+    rootToken,
+    page: 'sample',
+    navigation: options.preparation.navigation,
+    previousSnapshot: options.preparation.previous_snapshot,
+  }
+  const uncached = adapter.planFetchTargets(params)
+  const sharedIndex = SourceIndex.load(options.sourceDir)
+  let loadCalls = 0
+  t.mock.method(SourceIndex, 'load', (...args) => { loadCalls++; return sharedIndex })
+  const cached = adapter.planFetchTargets({...params, sourceIndex: sharedIndex})
+  assert.deepEqual(cached, uncached)
+  assert.equal(loadCalls, 0)
+})
+
+test('standalone --auditCanonicalLinks reuses generated shared bundle without calling Feishu and fails closed on SHA mismatch', {timeout: 120000}, async t => {
+  const {execFileSync} = require('node:child_process')
+  const options = await fixture(t, {pages: ['sample']})
+  const bundle = await generateSharedSources(options, {fetchOld: async () => ({blocks: {items: []}})})
+  assert.equal(bundle.outcomes[0].status, 'success')
+  // Stage generated bundle and source cache under the expected repo layout in a temp cwd
+  const work = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'audit-reuse-bundle-')))
+  t.after(() => fs.rmSync(work, {recursive: true, force: true}))
+  const repoRoot = path.resolve(__dirname, '../..')
+  const bundleDir = path.join(work, 'tmp/docs-tooling/en/shared-pages/guides')
+  fs.cpSync(options.out, bundleDir, {recursive: true})
+  const sourceDest = path.join(work, 'packages/docs-tooling/src/lark/meta/sources/guides')
+  fs.cpSync(options.sourceDir, sourceDest, {recursive: true})
+  const prefix = path.join(work, 'audit-report')
+  // Deliberately withhold Feishu credentials and stale preparation env so any Base scan fails immediately.
+  const env = {...process.env,
+    DOCS_TOOLING_SHARED_MASTER_SHA: options.masterCommit,
+    DOCS_TOOLING_SHARED_DEV_SHA: options.devCommit,
+    DOCS_TOOLING_SHARED_BASELINE: options.baselineRoot,
+    ZDOC_SITE: 'en',
+  }
+  delete env.APP_ID; delete env.APP_SECRET; delete env.SPACE_ID; delete env.DOCS_TOOLING_SHARED_PREPARATION
+  const cliArgs = [
+    path.join(repoRoot, 'packages/docs-tooling/src/lark/standalone-cli.js'),
+    'fetch-lark-docs', '--manual', 'guides', '--auditCanonicalLinks',
+    '--canonicalLinkReportPrefix', prefix,
+  ]
+  const stdout = execFileSync(process.execPath, cliArgs, {cwd: work, env, encoding: 'utf8'})
+  assert.match(stdout, /\[canonical-links\] Report written to/)
+  assert.ok(fs.existsSync(`${prefix}.json`))
+  assert.ok(fs.existsSync(`${prefix}.md`))
+  const report = JSON.parse(fs.readFileSync(`${prefix}.json`, 'utf8'))
+  assert.equal(report.manual, 'guides')
+  assert.equal(report.summary.canonical_records, options.preparation.records.length)
+  assert.equal(report.summary.broken_references, 0)
+  // Stale or mismatched bundle SHA must fail closed rather than silently accepting the bundle.
+  assert.throws(() => execFileSync(process.execPath, cliArgs, {
+    cwd: work,
+    env: {...env, DOCS_TOOLING_SHARED_MASTER_SHA: 'f'.repeat(40)},
+    encoding: 'utf8',
+    stdio: 'pipe',
+  }))
 })

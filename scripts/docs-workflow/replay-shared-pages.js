@@ -446,66 +446,70 @@ const LEGACY_SHA = '5cbe28d2ade931d242b4443547002c6670cf0c92'
 async function ordinaryWorker({toolingRoot, root, records, malformed, configurationRoot, baselineConfiguration = false}) {
   const NativeDate = Date
   global.Date = class extends NativeDate {constructor(...args) {super(...(args.length ? args : [FIXED_TIME]))} static now() {return new NativeDate(FIXED_TIME).getTime()}}
-  const sourceDir = path.join(root, 'ordinary-sources'), workspace = path.join(root, 'ordinary-output')
-  fs.rmSync(sourceDir, {recursive: true, force: true}); fs.rmSync(workspace, {recursive: true, force: true})
-  fs.mkdirSync(sourceDir, {recursive: true}); fs.mkdirSync(workspace, {recursive: true})
-  const OldScraper = require(path.join(toolingRoot, 'packages/docs-tooling/src/lark/larkDocScraper'))
-  const OldWriter = require(path.join(toolingRoot, 'packages/docs-tooling/src/lark/larkDocWriter'))
-  const snapshotApi = require(path.join(toolingRoot, 'packages/docs-tooling/src/lark/sourceSnapshot'))
-  for (const [index, record] of records.filter(row => row.fields.Docs).entries()) {
-    const token = new URL(record.fields.Docs.link).pathname.split('/').at(-1)
-    await put(sourceDir, `${token}.json`, {node_token: token, obj_token: token, obj_type: 'docx', title: record.fields.Docs.text, slug: record.fields.Slug,
-      blocks: {items: [{block_id: `${token}-page`, block_type: 1, children: [`${token}-text`], page: {elements: []}},
-        {block_id: `${token}-text`, block_type: 2, text: {elements: [{text_run: {content: `Ordinary Feishu payload ${index}.`, text_element_style: {}}}]}}]}})
+  try {
+    const sourceDir = path.join(root, 'ordinary-sources'), workspace = path.join(root, 'ordinary-output')
+    fs.rmSync(sourceDir, {recursive: true, force: true}); fs.rmSync(workspace, {recursive: true, force: true})
+    fs.mkdirSync(sourceDir, {recursive: true}); fs.mkdirSync(workspace, {recursive: true})
+    const OldScraper = require(path.join(toolingRoot, 'packages/docs-tooling/src/lark/larkDocScraper'))
+    const OldWriter = require(path.join(toolingRoot, 'packages/docs-tooling/src/lark/larkDocWriter'))
+    const snapshotApi = require(path.join(toolingRoot, 'packages/docs-tooling/src/lark/sourceSnapshot'))
+    for (const [index, record] of records.filter(row => row.fields.Docs).entries()) {
+      const token = new URL(record.fields.Docs.link).pathname.split('/').at(-1)
+      await put(sourceDir, `${token}.json`, {node_token: token, obj_token: token, obj_type: 'docx', title: record.fields.Docs.text, slug: record.fields.Slug,
+        blocks: {items: [{block_id: `${token}-page`, block_type: 1, children: [`${token}-text`], page: {elements: []}},
+          {block_id: `${token}-text`, block_type: 2, text: {elements: [{text_run: {content: `Ordinary Feishu payload ${index}.`, text_element_style: {}}}]}}]}})
+    }
+    fs.cpSync(path.join(configurationRoot, 'shared-docs'), path.join(workspace, 'shared-docs'), {recursive: true})
+    if (baselineConfiguration) {
+      // Copy the actual onboarded tree unchanged in the normal lane. Only the
+      // malformed lane changes one already-present inactive page.
+      const page = fs.readdirSync(path.join(workspace, 'shared-docs/guides/pages')).sort()[0]
+      assert.ok(page, 'The pinned onboarding tree must contain a page')
+      if (malformed) await write(workspace, `shared-docs/guides/pages/${page}/page.yaml`, 'broken: [')
+    } else {
+      await write(workspace, 'shared-docs/guides/pages/inactive/page.yaml', malformed ? 'broken: ['
+        : fs.readFileSync(path.join(configurationRoot, 'shared-docs/guides/pages/sample/page.yaml')))
+      await write(workspace, 'shared-docs/guides/pages/inactive/lock.yaml',
+        fs.readFileSync(path.join(configurationRoot, 'shared-docs/guides/pages/sample/lock.yaml')))
+    }
+    const configurationFiles = blobMap(workspace, ['shared-docs/guides'])
+    await git(workspace, 'init', '--quiet', '--initial-branch=fixture', '--template=')
+    await git(workspace, 'add', '.'); await git(workspace, 'commit', '--quiet', '-m', 'Inactive shared configs')
+    const configCommit = await git(workspace, 'rev-parse', 'HEAD')
+    const scraper = new OldScraper(rootToken, 'base:*', 'wiki', sourceDir)
+    scraper.records = records; scraper.base_tables = [{table_id: 'table', name: 'Manage Data'}]
+    let sharedCalls = 0
+    if (toolingRoot === TOOLING) {
+      const prepared = adapter.prepareSharedSources({records, repositoryRoot: workspace, baselineRoot: workspace, masterCommit: configCommit, devCommit: configCommit})
+      assert.equal(prepared, null)
+      assert.equal(await generateSharedSources({preparation: null}, {fetchOld() {sharedCalls++; throw Error('No shared selection')}}), null)
+    }
+    await scraper.__apply_base_navigation()
+    assert.equal(scraper.__field_token(records.at(-1).fields['Ref Target Doc']), 'old-heading')
+    for (const [manual, physical, target] of [['guides', 'guides', 'zilliz.saas'], ['guides-byoc', 'byoc', 'zilliz.paas']]) {
+      const writer = new OldWriter(rootToken, 'base:*', 'default', sourceDir, null, target, true, false)
+      writer.sourceIndex = require(path.join(toolingRoot, 'packages/docs-tooling/src/lark/larkSourceIndex')).load(sourceDir)
+      const out = path.join(workspace, `content/en/${physical}/tutorials`); fs.mkdirSync(out, {recursive: true})
+      try {
+        await writer.write_docs(out, rootToken)
+        const sidebar = await writer.generate_sidebar(`content/en/${physical}/tutorials`, `content/en/${physical}`)
+        await write(workspace, `generated/en/sidebars/${manual}.sidebar.js`, `module.exports = ${JSON.stringify(sidebar, null, 2)}\n`)
+      } finally {writer.destroy()}
+    }
+    const snapshot = snapshotApi.createSourceSnapshot({manualName: 'guides', buildEnv: 'uat', docSourceDir: sourceDir, baseAppToken: 'base', records})
+    await put(workspace, SNAPSHOT, snapshotApi.promoteCandidateSnapshot(snapshot, {manual: 'guides', buildEnv: 'uat', sourceDir, targetsBuilt: ['zilliz.saas', 'zilliz.paas'], sourceBranch: 'dev', publishUrl: 'https://docs.example.test', linkCheckRemote: 'https://docs.example.test'}))
+    assert.equal(fs.existsSync(path.join(workspace, publication.MANIFEST)), false)
+    assert.ok(snapshot.records.every(row => row.source_kind === undefined && row.shared_page === undefined))
+    assert.ok(snapshot.navigation_records.every(row => row.source_kind === undefined && row.shared_page === undefined))
+    if (toolingRoot === TOOLING) assert.deepEqual(await uploadSharedImages({bundleRoot: path.join(workspace, ROOT), scratch: path.join(root, 'unused-scratch'),
+      uploader: {async upload() {throw new Error('No-selected run must never use the image store')}, destroy() {throw new Error('No-selected run must never open the image store')}}}), {images: 0})
+    assert.equal(sharedCalls, 0)
+    const prefixes = ['content/en', 'generated/en', 'packages/docs-tooling/src/lark/meta/snapshots']
+    const output = blobMap(workspace, prefixes)
+    await put(root, 'ordinary-result.json', {files: output, sharedCalls, configurationFiles, sourceFiles: blobMap(root, ['ordinary-sources'])})
+  } finally {
+    global.Date = NativeDate
   }
-  fs.cpSync(path.join(configurationRoot, 'shared-docs'), path.join(workspace, 'shared-docs'), {recursive: true})
-  if (baselineConfiguration) {
-    // Copy the actual onboarded tree unchanged in the normal lane. Only the
-    // malformed lane changes one already-present inactive page.
-    const page = fs.readdirSync(path.join(workspace, 'shared-docs/guides/pages')).sort()[0]
-    assert.ok(page, 'The pinned onboarding tree must contain a page')
-    if (malformed) await write(workspace, `shared-docs/guides/pages/${page}/page.yaml`, 'broken: [')
-  } else {
-    await write(workspace, 'shared-docs/guides/pages/inactive/page.yaml', malformed ? 'broken: ['
-      : fs.readFileSync(path.join(configurationRoot, 'shared-docs/guides/pages/sample/page.yaml')))
-    await write(workspace, 'shared-docs/guides/pages/inactive/lock.yaml',
-      fs.readFileSync(path.join(configurationRoot, 'shared-docs/guides/pages/sample/lock.yaml')))
-  }
-  const configurationFiles = blobMap(workspace, ['shared-docs/guides'])
-  await git(workspace, 'init', '--quiet', '--initial-branch=fixture', '--template=')
-  await git(workspace, 'add', '.'); await git(workspace, 'commit', '--quiet', '-m', 'Inactive shared configs')
-  const configCommit = await git(workspace, 'rev-parse', 'HEAD')
-  const scraper = new OldScraper(rootToken, 'base:*', 'wiki', sourceDir)
-  scraper.records = records; scraper.base_tables = [{table_id: 'table', name: 'Manage Data'}]
-  let sharedCalls = 0
-  if (toolingRoot === TOOLING) {
-    const prepared = adapter.prepareSharedSources({records, repositoryRoot: workspace, baselineRoot: workspace, masterCommit: configCommit, devCommit: configCommit})
-    assert.equal(prepared, null)
-    assert.equal(await generateSharedSources({preparation: null}, {fetchOld() {sharedCalls++; throw Error('No shared selection')}}), null)
-  }
-  await scraper.__apply_base_navigation()
-  assert.equal(scraper.__field_token(records.at(-1).fields['Ref Target Doc']), 'old-heading')
-  for (const [manual, physical, target] of [['guides', 'guides', 'zilliz.saas'], ['guides-byoc', 'byoc', 'zilliz.paas']]) {
-    const writer = new OldWriter(rootToken, 'base:*', 'default', sourceDir, null, target, true, false)
-    writer.sourceIndex = require(path.join(toolingRoot, 'packages/docs-tooling/src/lark/larkSourceIndex')).load(sourceDir)
-    const out = path.join(workspace, `content/en/${physical}/tutorials`); fs.mkdirSync(out, {recursive: true})
-    try {
-      await writer.write_docs(out, rootToken)
-      const sidebar = await writer.generate_sidebar(`content/en/${physical}/tutorials`, `content/en/${physical}`)
-      await write(workspace, `generated/en/sidebars/${manual}.sidebar.js`, `module.exports = ${JSON.stringify(sidebar, null, 2)}\n`)
-    } finally {writer.destroy()}
-  }
-  const snapshot = snapshotApi.createSourceSnapshot({manualName: 'guides', buildEnv: 'uat', docSourceDir: sourceDir, baseAppToken: 'base', records})
-  await put(workspace, SNAPSHOT, snapshotApi.promoteCandidateSnapshot(snapshot, {manual: 'guides', buildEnv: 'uat', sourceDir, targetsBuilt: ['zilliz.saas', 'zilliz.paas'], sourceBranch: 'dev', publishUrl: 'https://docs.example.test', linkCheckRemote: 'https://docs.example.test'}))
-  assert.equal(fs.existsSync(path.join(workspace, publication.MANIFEST)), false)
-  assert.ok(snapshot.records.every(row => row.source_kind === undefined && row.shared_page === undefined))
-  assert.ok(snapshot.navigation_records.every(row => row.source_kind === undefined && row.shared_page === undefined))
-  if (toolingRoot === TOOLING) assert.deepEqual(await uploadSharedImages({bundleRoot: path.join(workspace, ROOT), scratch: path.join(root, 'unused-scratch'),
-    uploader: {async upload() {throw new Error('No-selected run must never use the image store')}, destroy() {throw new Error('No-selected run must never open the image store')}}}), {images: 0})
-  assert.equal(sharedCalls, 0)
-  const prefixes = ['content/en', 'generated/en', 'packages/docs-tooling/src/lark/meta/snapshots']
-  const output = blobMap(workspace, prefixes)
-  await put(root, 'ordinary-result.json', {files: output, sharedCalls, configurationFiles, sourceFiles: blobMap(root, ['ordinary-sources'])})
 }
 async function legacyComparison(options, {exactBaseline = false, baselineSha = LEGACY_SHA} = {}) {
   if (!/^[a-f0-9]{40}$/.test(baselineSha)) throw new Error('Comparison baseline must be an exact 40-character commit SHA')

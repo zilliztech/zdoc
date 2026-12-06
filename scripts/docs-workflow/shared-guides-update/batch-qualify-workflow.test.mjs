@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {test} from 'node:test'
 import yaml from 'js-yaml'
-import {collectionCounts, collectionSummary, previewBatchFetch, summarizeCollection} from './batch-qualify-workflow.mjs'
+import {batchQualifyTimeoutMs, collectionCounts, collectionSummary, isProvenNonGuidesFetchJobs, previewBatchFetch, selectPreviewBatchFetch, summarizeCollection} from './batch-qualify-workflow.mjs'
 
 const run = {
   id: 101, repository: {id: 660446555}, head_repository: {id: 660446555}, workflow_id: 83360731,
@@ -28,6 +28,55 @@ test('preview considers the latest normal Fetch on master and holds on unsupport
   for (const workflow_runs of [undefined, [], [run, run]]) {
     assert.equal(previewBatchFetch({workflow_runs}).status, 'held')
   }
+})
+
+test('preview skips proven non-Guides Fetch runs and fails closed on Guides-affecting runs', () => {
+  const nonGuidesFailed = {...run, id: 102, event: 'workflow_dispatch', actor: {id: 100}, triggering_actor: {id: 100}, conclusion: 'failure'}
+  const nonGuidesSucceeded = {...run, id: 103, event: 'workflow_dispatch', actor: {id: 100}, triggering_actor: {id: 100}, conclusion: 'success'}
+  const guidesFailed = {...run, id: 104, event: 'workflow_dispatch', actor: {id: 100}, triggering_actor: {id: 100}, conclusion: 'failure'}
+  const job = (runId, name, conclusion = 'skipped', status = 'completed', attempt = 1) => ({id: Math.floor(Math.random() * 1e6) + 1, run_id: runId, run_attempt: attempt, name, status, conclusion})
+  assert.equal(isProvenNonGuidesFetchJobs([
+    job(102, 'prepare', 'success'),
+    job(102, 'produce_rust / produce', 'failure'),
+    job(102, 'produce_guides_sources', 'skipped'),
+    job(102, 'produce_guides', 'skipped'),
+    job(102, 'render_guides_tables / ${{ matrix.target_name }} / ${{ matrix.table_name }}', 'skipped'),
+  ], nonGuidesFailed), true)
+  // Running or non-skipped Guides jobs fail closed.
+  assert.equal(isProvenNonGuidesFetchJobs([
+    job(104, 'produce_guides_sources / fetch', 'success'),
+    job(104, 'produce_guides / assemble', 'failure'),
+  ], guidesFailed), false)
+  assert.equal(isProvenNonGuidesFetchJobs([
+    job(102, 'produce_guides_sources', 'skipped'),
+    job(102, 'produce_guides', '', 'in_progress'),
+  ], nonGuidesFailed), false)
+  assert.equal(isProvenNonGuidesFetchJobs([], {...nonGuidesFailed, status: 'completed', conclusion: 'cancelled'}), true)
+  assert.equal(isProvenNonGuidesFetchJobs([
+    job(102, 'prepare', 'success'),
+    job(102, 'produce_zh_guides_sources / fetch', 'failure'),
+    job(102, 'produce_guides_sources / fetch', 'cancelled'),
+  ], {...nonGuidesFailed, status: 'completed', conclusion: 'cancelled'}), true)
+  assert.equal(isProvenNonGuidesFetchJobs([
+    job(102, 'prepare', 'success'),
+    job(102, 'produce_guides_sources / fetch', 'success'),
+    job(102, 'produce_guides / assemble', 'cancelled'),
+  ], {...nonGuidesFailed, status: 'completed', conclusion: 'cancelled'}), false)
+  assert.equal(isProvenNonGuidesFetchJobs([], {...nonGuidesFailed, status: 'queued', conclusion: null}), false)
+  assert.equal(isProvenNonGuidesFetchJobs([], {...nonGuidesFailed, status: 'completed', conclusion: 'failure'}), false)
+  assert.equal(isProvenNonGuidesFetchJobs([
+    job(102, 'produce_guides_sources', 'skipped'),
+    job(102, 'produce_guides', 'skipped'),
+  ], {...nonGuidesFailed, run_attempt: 2}), false)
+
+  assert.deepEqual(
+    selectPreviewBatchFetch({workflow_runs: [nonGuidesFailed, nonGuidesSucceeded, run]}, candidate => candidate.id === 102 || candidate.id === 103),
+    {status: 'check', runId: run.id, head: run.head_sha},
+  )
+  assert.deepEqual(
+    selectPreviewBatchFetch({workflow_runs: [nonGuidesFailed, guidesFailed, run]}, candidate => candidate.id === 102),
+    {status: 'held', reason: 'BATCH_FETCH_UNAVAILABLE'},
+  )
 })
 
 test('Fetch records the successful manual preparation step only for the exact production Guides dispatch', t => {
@@ -57,9 +106,10 @@ test('Fetch records the successful manual preparation step only for the exact pr
     return readFileSync(output, 'utf8').trim()
   }
   assert.equal(record({}), 'batch_qualification=true')
+  assert.equal(record({SELECTED_GROUP: 'all'}), 'batch_qualification=true')
   for (const patch of [{GITHUB_EVENT_NAME: 'schedule'}, {GITHUB_REF: 'refs/heads/dev'}, {GITHUB_REPOSITORY_ID: '99'},
     {GITHUB_REPOSITORY: 'wrong/zdoc'}, {GITHUB_RUN_ATTEMPT: '2'}, {tooling_sha: 'b'.repeat(40)}, {REF_PROTECTED: 'false'},
-    {SELECTED_GROUP: 'all'}, {SELECTED_GROUP: 'guides,python'}, {TARGET_BRANCH: 'branch'}, {TOOLING_REF: 'MASTER'},
+    {SELECTED_GROUP: 'python'}, {SELECTED_GROUP: 'guides,python'}, {TARGET_BRANCH: 'branch'}, {TOOLING_REF: 'MASTER'},
     {SOURCE_REF: 'refs/heads/dev'}, {PUBLISH: 'false'}, {RUN_TRANSLATIONS: 'true'}, {MEDIA_UPLOAD_MODE: 'skip'},
     {FORCE_FULL_FETCH: 'true'}]) assert.equal(record(patch), 'batch_qualification=false', JSON.stringify(patch))
 })
@@ -137,7 +187,18 @@ test('production batch qualification is dispatch-only, gated and grants exclusiv
   assert.ok(qualify.if.startsWith("needs.preview.outputs.status == 'check' &&"))
   assert.deepEqual(qualify.permissions, {contents: 'read', actions: 'read', 'pull-requests': 'read'})
   assert.equal(qualify['runs-on'], 'macos-15')
+  assert.equal(qualify['timeout-minutes'], 265)
+  assert.equal(batchQualifyTimeoutMs, 245 * 60 * 1000)
+  assert.ok(batchQualifyTimeoutMs < qualify['timeout-minutes'] * 60 * 1000 && qualify['timeout-minutes'] < 360)
   assert.equal(qualify.steps.find(step => step.uses?.startsWith('actions/checkout@')).with['fetch-depth'], 0)
+  const stage = qualify.steps.find(step => step.id === 'stage')
+  assert.ok(stage && typeof stage.run === 'string')
+  const cloneAt = stage.run.indexOf('https://github.com/milvus-io/milvus-docs.git')
+  const fetchAt = stage.run.indexOf('fetch --quiet --no-tags --no-write-fetch-head --no-auto-maintenance')
+  const verifyAt = stage.run.indexOf("git rev-parse --verify 'refs/remotes/origin/dev^{commit}'")
+  assert.ok(cloneAt > 0 && fetchAt > cloneAt && verifyAt > fetchAt)
+  assert.ok(stage.run.includes('https://github.com/zilliztech/zdoc.git +refs/heads/dev:refs/remotes/origin/dev'))
+  assert.ok(stage.run.includes('-c http.followRedirects=false -c fetch.writeCommitGraph=false'))
   assert.ok(qualify.steps.some(step => step.run?.includes('batch-qualify-workflow.mjs collect')))
   const helper = readFileSync(new URL('batch-qualify-workflow.mjs', import.meta.url), 'utf8')
   assert.match(helper, /spawnSync\(process\.execPath,[\s\S]*batch-collect\.mjs/)

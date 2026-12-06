@@ -628,11 +628,28 @@ function larkDocsPlugin(context, options) {
                         }
                     }
                     let sharedHandoff = null
+                    const generatedSharedRoot = require('./sharedPageBundle').rootFor(sharedLaneGroup ?? 'guides')
+                    const isStandaloneCanonicalAudit = (opts.auditCanonicalLinks || opts.failOnBrokenCanonicalLinks)
+                        && !opts.sidebarOnly && opts.pubTarget === undefined && !opts.sourceOnly && opts.docToken === undefined
+                        && !opts.guidesBasePreflight && !opts.requestedSelection && !opts.requestedPlan
+                        && !opts.validateLinks && !opts.incrementalPlanOnly && !opts.requestedBaselineSha
                     if (opts.sharedBundle) {
                         if (!opts.offline || !opts.skipSourceDown || !sharedLaneGroup) throw new Error('Shared bundle requires English offline shared sources')
                         sharedHandoff = require('./sharedPageBundle').loadBundle(opts.sharedBundle, {masterSha: process.env.DOCS_TOOLING_SHARED_MASTER_SHA, devBaselineSha: process.env.DOCS_TOOLING_SHARED_DEV_SHA, group: sharedLaneGroup})
                         if (sharedHandoff.continuation) require('./sharedPagePublication').authenticateContinuation(process.cwd(), sharedHandoff,
                             readSnapshot(opts.snapshotCandidatePath || `packages/docs-tooling/src/lark/meta/reports/${sharedLaneGroup}-source-snapshot-candidate.json`))
+                        scraper.routingContext = sharedHandoff.routing
+                        scraper.records = structuredClone(sharedHandoff.bundle.preparation.records)
+                    } else if (isStandaloneCanonicalAudit && sharedLaneGroup
+                        && process.env.DOCS_TOOLING_SHARED_MASTER_SHA && process.env.DOCS_TOOLING_SHARED_DEV_SHA
+                        && fs.existsSync(`${generatedSharedRoot}/bundle.json`)) {
+                        // Reuse the authenticated post-generation bundle instead of repeating a
+                        // full Base scan and shared-source preparation only to discard its routing.
+                        sharedHandoff = require('./sharedPageBundle').loadBundle(generatedSharedRoot, {
+                            masterSha: process.env.DOCS_TOOLING_SHARED_MASTER_SHA,
+                            devBaselineSha: process.env.DOCS_TOOLING_SHARED_DEV_SHA,
+                            group: sharedLaneGroup,
+                        })
                         scraper.routingContext = sharedHandoff.routing
                         scraper.records = structuredClone(sharedHandoff.bundle.preparation.records)
                     }
@@ -654,7 +671,6 @@ function larkDocsPlugin(context, options) {
 
                     // The separate post-generation audit must use the authenticated run outcomes,
                     // including aliases recovered after source-cache restoration.
-                    const generatedSharedRoot = require('./sharedPageBundle').rootFor(sharedLaneGroup ?? 'guides')
                     if (!sharedHandoff && opts.auditCanonicalLinks && sharedLaneGroup
                         && process.env.DOCS_TOOLING_SHARED_MASTER_SHA && process.env.DOCS_TOOLING_SHARED_DEV_SHA
                         && fs.existsSync(`${generatedSharedRoot}/bundle.json`)) {

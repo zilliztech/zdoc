@@ -1,18 +1,42 @@
 import {execFileSync, spawnSync} from 'node:child_process'
-import {createHash} from 'node:crypto'
+import {createHash, randomBytes} from 'node:crypto'
 import {constants, openSync, fstatSync, readSync, closeSync, appendFileSync, writeFileSync} from 'node:fs'
 import {dirname, join} from 'node:path'
 import {fileURLToPath, pathToFileURL} from 'node:url'
 
 const repositoryId = 660446555
 const fetchPath = '.github/workflows/fetch-docs.yml'
-const latestFetch = 'repos/zilliztech/zdoc/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=1'
+const recentFetches = 'repos/zilliztech/zdoc/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=20'
+const guidesJobName = /^(?:produce_guides_sources|produce_guides|render_guides_tables)(?:\s|$)/
+const guidesOrPublishJobName = /^(?:produce_guides_sources|produce_guides|render_guides_tables|publish_ready)(?:\s|$)/
 const summaryLimit = 64 * 1024 + 1
 const indexLimit = 16 * 1024 * 1024
 const pageResponseLimit = 128 * 1024 * 1024
 const oid = /^[a-f0-9]{40}$/
 const digest = /^[a-f0-9]{64}$/
 const pageId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
+export function isProvenNonGuidesFetchJobs(jobs, run) {
+  if (!Array.isArray(jobs) || !Number.isSafeInteger(run?.id) || run.id < 1 || run.run_attempt !== 1) return false
+  const cancelledRun = run.status === 'completed' && run.conclusion === 'cancelled'
+  if (jobs.length === 0) return cancelledRun
+  let skippedSources = false, skippedAssemble = false
+  let cancelledClean = cancelledRun
+  for (const job of jobs) {
+    if (!job || typeof job !== 'object' || job.run_id !== run.id || job.run_attempt !== 1 || typeof job.name !== 'string') return false
+    if (cancelledClean && guidesOrPublishJobName.test(job.name)) {
+      if (job.status !== 'completed' || (job.conclusion !== 'skipped' && job.conclusion !== 'cancelled')) cancelledClean = false
+    }
+    if (!guidesJobName.test(job.name)) continue
+    if (job.status !== 'completed' || job.conclusion !== 'skipped') {
+      if (!cancelledClean) return false
+      continue
+    }
+    if (job.name === 'produce_guides_sources') skippedSources = true
+    if (job.name === 'produce_guides') skippedAssemble = true
+  }
+  return (skippedSources && skippedAssemble) || cancelledClean
+}
 
 export function previewBatchFetch(value) {
   const runs = value?.workflow_runs
@@ -90,6 +114,8 @@ function readBounded(path, limit) {
   }
 }
 
+export const batchQualifyTimeoutMs = 245 * 60 * 1000
+
 function collect(directory) {
   const resultPath = join(directory, 'collector-result.json')
   const output = openSync(resultPath, 'wx', 0o600)
@@ -102,7 +128,7 @@ function collect(directory) {
       env: {LANG: 'C', LC_ALL: 'C', TZ: 'UTC', JITI_CACHE: 'false',
         PATH: '/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin', GH_TOKEN: process.env.GH_TOKEN},
       stdio: ['ignore', output, 'ignore'],
-      timeout: 80 * 60 * 1000,
+      timeout: batchQualifyTimeoutMs,
     })
   } finally {
     closeSync(output)
@@ -129,17 +155,75 @@ export function collectionSummary(resultPath, exitCode) {
   return {...report, ...collectionCounts(JSON.parse(rawIndex), measurement)}
 }
 
+function ghGetJson(path) {
+  const raw = execFileSync('gh', ['api', '--hostname', 'github.com', '--method', 'GET', path],
+    {stdio: ['ignore', 'pipe', 'pipe'], timeout: 25000, maxBuffer: 2 * 1024 * 1024})
+  return JSON.parse(raw)
+}
+
+function isNonGuidesFetchRun(run) {
+  if (!Number.isSafeInteger(run?.id) || run.id < 1 || run.run_attempt !== 1 ||
+      run.repository?.id !== repositoryId || run.workflow_id !== 83360731 || run.path !== fetchPath) return false
+  try {
+    let total
+    const ids = new Set()
+    const jobs = []
+    for (let page = 1; page <= 20; page++) {
+      const data = ghGetJson(`repos/zilliztech/zdoc/actions/runs/${run.id}/attempts/1/jobs?per_page=100&page=${page}`)
+      if (!Number.isSafeInteger(data?.total_count) || data.total_count < 0 || data.total_count > 2000 ||
+          (total !== undefined && total !== data.total_count) || !Array.isArray(data.jobs) || data.jobs.length > 100) return false
+      total = data.total_count
+      for (const job of data.jobs) {
+        if (!Number.isSafeInteger(job?.id) || job.id < 1 || ids.has(job.id)) return false
+        ids.add(job.id)
+        jobs.push(job)
+      }
+      if (ids.size === total) return isProvenNonGuidesFetchJobs(jobs, run)
+      if (data.jobs.length < 100 || page === 20) return false
+    }
+    return false
+  } catch {
+    return false
+  }
+}
+
+export function selectPreviewBatchFetch(value, isNonGuides = () => false) {
+  const runs = value?.workflow_runs
+  if (!Array.isArray(runs) || !runs.length) return {status: 'held', reason: 'BATCH_FETCH_UNOBSERVED'}
+  for (const candidate of runs) {
+    const first = previewBatchFetch({workflow_runs: [candidate]})
+    if (first.status === 'check' && candidate?.event === 'schedule') return first
+    if (isNonGuides(candidate)) continue
+    return first
+  }
+  return {status: 'held', reason: 'BATCH_FETCH_UNAVAILABLE'}
+}
+
 function run(args) {
   if (args.length === 1 && args[0] === 'preview') {
     let preview
     try {
-      const raw = execFileSync('gh', ['api', '--hostname', 'github.com', '--method', 'GET', latestFetch],
-        {stdio: ['ignore', 'pipe', 'pipe'], timeout: 25000, maxBuffer: 256 * 1024})
-      preview = previewBatchFetch(JSON.parse(raw))
+      preview = selectPreviewBatchFetch(ghGetJson(recentFetches), isNonGuidesFetchRun)
     } catch {
       preview = {status: 'held', reason: 'BATCH_FETCH_UNOBSERVED'}
     }
-    appendFileSync(process.env.GITHUB_OUTPUT, 'status=' + preview.status + '\n')
+    let output = 'status=' + preview.status + '\n'
+    if (preview.status === 'check') {
+      try {
+        const devRef = ghGetJson('repos/zilliztech/zdoc/git/ref/heads/dev')
+        const sourceRef = ghGetJson('repos/milvus-io/milvus-docs/git/ref/heads/v3.0.x')
+        const validOid = value => typeof value === 'string' && oid.test(value) && !/^0+$/.test(value)
+        const devSha = devRef?.ref === 'refs/heads/dev' && devRef?.object?.type === 'commit' && validOid(devRef?.object?.sha) ? devRef.object.sha : null
+        const sourceSha = sourceRef?.ref === 'refs/heads/v3.0.x' && sourceRef?.object?.type === 'commit' && validOid(sourceRef?.object?.sha) ? sourceRef.object.sha : null
+        if (!devSha || !sourceSha) throw Error('BATCH_PREVIEW_PINS_UNAVAILABLE')
+        const session = randomBytes(32).toString('hex')
+        output += `session=${session}\ndev_sha=${devSha}\nsource_sha=${sourceSha}\n`
+      } catch {
+        preview = {status: 'held', reason: 'BATCH_PREVIEW_PINS_UNAVAILABLE'}
+        output = 'status=held\n'
+      }
+    }
+    appendFileSync(process.env.GITHUB_OUTPUT, output)
     const summary = preview.status === 'check'
       ? 'Latest normal Fetch ' + preview.runId + ' finished successfully. Batch verification is pending.'
       : 'Batch qualification paused (' + preview.reason + ').'

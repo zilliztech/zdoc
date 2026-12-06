@@ -16,8 +16,11 @@ export function buildControlSuite(ctx, call) {
     const j = (p) => JSON.stringify(p).slice(0, 160)
 
   async function sweep() {
-    // residual cleanup: any run- prefixed clusters/api-keys/projects from
-    // crashed prior rounds are removed before cases run.
+    // residual cleanup: run- prefixed clusters from crashed prior rounds are
+    // removed before cases run. Stale run- prefixed API keys are not swept:
+    // the renamed /v2/apiKeys family has no list endpoint, so residue from
+    // crashed rounds between apikeys.create-run and apikeys.delete-run is
+    // undiscoverable via the API and must be removed manually.
     const cl = await call("GET", "/v2/clusters?pageSize=100")
     for (const c of (cl.json && cl.json.data && cl.json.data.clusters) || (cl.json && cl.json.data) || []) {
       const name = c.clusterName || c.name || ""
@@ -25,15 +28,6 @@ export function buildControlSuite(ctx, call) {
       if (String(name).startsWith(P) && id) {
         console.log(`# sweep: dropping stale cluster ${name} (${id})`)
         await call("DELETE", `/v2/clusters/${id}/drop`, {})
-      }
-    }
-    const ak = await call("GET", "/v2/api-keys")
-    for (const k of (ak.json && ak.json.data && ak.json.data.apiKeys) || (ak.json && ak.json.data) || []) {
-      const id = k.apiKeyId || k.id
-      const name = k.name || ""
-      if (String(name).startsWith(P) && id) {
-        console.log(`# sweep: deleting stale api-key ${name} (${id})`)
-        await call("DELETE", `/v2/api-keys/${id}`)
       }
     }
   }
@@ -57,16 +51,28 @@ export function buildControlSuite(ctx, call) {
     },
     {
       id: "setup.region", family: "setup", op: "/v2/regions", method: "GET", kind: "setup", critical: true,
-      expect: "ok", param: "(no body)", intent: "split regions by supportedClusterTypes (user-clarified 2026-11-04: only some regions carry the serverless plan, e.g. gcp-us-west1 in UAT3)",
+      expect: "ok", param: "(no body)", intent: "resolve serverless/dedicated regions from the PROJECT-BOUND regionIds intersected with /v2/regions supportedClusterTypes (live-learned 2026-11-24: the raw regions list may lead with regions the project is not bound to, and createDedicated rejects unbound regions)",
       body: {},
       effect: (hh, res) => {
         const regions = (res.json && res.json.data) || []
         const types = (r) => r.supportedClusterTypes || []
-        const sv = Array.isArray(regions) ? regions.find((r) => types(r).includes("serverless")) : null
-        const dv = Array.isArray(regions) ? regions.find((r) => types(r).includes("dedicated")) : null
-        if (sv) state.serverlessRegionId = sv.regionId || sv.id
-        if (dv) state.dedicatedRegionId = dv.regionId || dv.id
-        return { ok: !!state.serverlessRegionId && !!state.dedicatedRegionId, detail: `serverless=${state.serverlessRegionId || "none"} dedicated=${state.dedicatedRegionId || "none"}` }
+        let bound = []
+        try {
+          const pd = call("GET", `/v2/projects/${PROJECT}`)
+          bound = (pd.json && pd.json.data && pd.json.data.regionIds) || []
+        } catch (e) { bound = [] }
+        const pick = (kind) => {
+          for (const rid of bound) {
+            const r = Array.isArray(regions) ? regions.find((x) => x.regionId === rid && types(x).includes(kind)) : null
+            if (r) return rid
+          }
+          if (state.existingRegionId && (!bound.length || bound.includes(state.existingRegionId))) return state.existingRegionId
+          const r = Array.isArray(regions) ? regions.find((x) => types(x).includes(kind)) : null
+          return r ? (r.regionId || r.id) : null
+        }
+        state.serverlessRegionId = pick("serverless")
+        state.dedicatedRegionId = pick("dedicated")
+        return { ok: !!state.serverlessRegionId && !!state.dedicatedRegionId, detail: `serverless=${state.serverlessRegionId || "none"} dedicated=${state.dedicatedRegionId || "none"} (project-bound: ${bound.join(",") || "unknown"})` }
       },
     },
   ]
@@ -186,13 +192,25 @@ export function buildControlSuite(ctx, call) {
 
   // ---- dedicated lifecycle (full state machine: suspend/resume across async STOPPING) ----
   push({
-    id: "clusters.create-dedicated", family: "clusters", op: "/v2/clusters/createDedicated", method: "POST", kind: "positive", expect: "ok",
-    param: "clusterName/projectId/regionId/cuSize/cuType", intent: "dedicated cluster lifecycle: create (smallest CU, mirroring the region's existing cuType)",
-    body: (hh) => ({ clusterName: `${P}_cl_${Date.now() % 100000}`, projectId: PROJECT, regionId: state.dedicatedRegionId, cuType: state.cuType, cuSize: 1 }),
-    effect: (hh, res) => {
-      const d = (res.json && res.json.data) || {}
-      state.dedicatedClusterId = d.clusterId || d.id
-      return { ok: !!state.dedicatedClusterId, detail: "clusterId=" + (state.dedicatedClusterId || "none") }
+    id: "clusters.create-dedicated", family: "clusters", op: "skip-request", kind: "positive", expect: "ok",
+    param: "clusterName/projectId/regionId/cuSize/cuType", intent: "dedicated cluster lifecycle: create (smallest CU; cuType mirrors the existing cluster or falls back to live-verified Performance-optimized; on a 99203 unbound-region rejection the Supported regionIds from the error are parsed and the create is retried once on a supported region — /v2/regions ordering is not stable across days)",
+    body: {},
+    effect: async (hh) => {
+      const mk = (regionId, cuType) => call("POST", "/v2/clusters/createDedicated",
+        { clusterName: `${P}_cl_${Date.now() % 100000}`, projectId: PROJECT, regionId, cuType, cuSize: 1 })
+      let d = await mk(state.dedicatedRegionId, state.cuType || "Performance-optimized")
+      if (d.code !== 0 && d.http !== 200) {
+        const m = String(d.message || "").match(/Supported regionIds: \[([^\]]*)\]/)
+        if (m) {
+          const supported = m[1].split(",").map((x) => x.trim())
+          const reg = supported.includes(state.dedicatedRegionId) ? state.dedicatedRegionId : supported[0]
+          state.dedicatedRegionId = reg
+          d = await mk(reg, state.cuType || "Performance-optimized")
+        }
+      }
+      const dd = d.code === 0 || d.http === 200 ? (d.json && d.json.data) : null
+      state.dedicatedClusterId = typeof dd === "string" ? dd : (dd && (dd.clusterId || dd.id)) || null
+      return { ok: !!state.dedicatedClusterId, detail: "clusterId=" + (state.dedicatedClusterId || "none") + " region=" + state.dedicatedRegionId + (d.code !== 0 && d.http !== 200 ? " (create rejected: " + String(d.message || "").slice(0, 80) + ")" : "") }
     },
   })
   push({
@@ -264,21 +282,20 @@ export function buildControlSuite(ctx, call) {
   push({ id: "backups.policy-set", family: "backups", op: "/v2/clusters", method: "POST", kind: "observe", expect: "record", param: "(policy schema)", intent: "set backup policy on run- cluster", body: {}, url: () => `/v2/clusters/${state.dedicatedClusterId || "none"}/backups/policy` })
   push({ id: "backups.create-run", family: "backups", op: "/v2/clusters", method: "POST", kind: "observe", expect: "record", param: "(create schema)", intent: "create backup of run- cluster (serverless may reject)", body: {}, url: () => `/v2/clusters/${state.dedicatedClusterId || "none"}/backups/create` })
 
-  // ---- api keys ----
-  push({ id: "apikeys.list", family: "api_keys", op: "/v2/api-keys", method: "GET", kind: "positive", expect: "ok", param: "(no body)", intent: "list api keys", body: {} })
+  // ---- api keys (renamed camelCase /v2/apiKeys family; no list endpoint) ----
   push({
-    id: "apikeys.create-run", family: "api_keys", op: "/v2/api-keys", method: "POST", kind: "positive", expect: "ok",
-    param: "name", intent: "api-key lifecycle: create disposable run- key",
-    body: { name: `${P}_key_${Date.now() % 100000}` },
+    id: "apikeys.create-run", family: "api_keys", op: "/v2/apiKeys", method: "POST", kind: "positive", expect: "ok",
+    param: "name,orgRole", intent: "api-key lifecycle: create disposable run- key",
+    body: { name: `${P}_key_${Date.now() % 100000}`, orgRole: "Billing-Admin" },
     effect: (hh, res) => {
       const d = (res.json && res.json.data) || {}
       state.apiKeyId = d.apiKeyId || d.id
       return { ok: !!state.apiKeyId, detail: "apiKeyId=" + (state.apiKeyId || "none") }
     },
   })
-  push({ id: "apikeys.describe-run", family: "api_keys", op: "/v2/api-keys", method: "GET", kind: "positive", expect: "ok", param: "apiKeyId(path)", intent: "describe run- key", body: {}, url: () => `/v2/api-keys/${state.apiKeyId || "none"}` })
-  push({ id: "apikeys.update-run", family: "api_keys", op: "/v2/api-keys", method: "PUT", kind: "observe", expect: "record", param: "(update schema)", intent: "update run- key", body: { name: `${P}_key_renamed` }, url: () => `/v2/api-keys/${state.apiKeyId || "none"}` })
-  push({ id: "apikeys.delete-run", family: "api_keys", op: "/v2/api-keys", method: "DELETE", kind: "positive", expect: "ok", param: "apiKeyId(path)", intent: "api-key lifecycle: delete run- key", body: {}, url: () => `/v2/api-keys/${state.apiKeyId || "none"}` })
+  push({ id: "apikeys.describe-run", family: "api_keys", op: "/v2/apiKeys/{apiKeyId}", method: "GET", kind: "positive", expect: "ok", param: "apiKeyId(path)", intent: "describe run- key", body: {}, url: () => `/v2/apiKeys/${state.apiKeyId || "none"}` })
+  push({ id: "apikeys.update-run", family: "api_keys", op: "/v2/apiKeys/{apiKeyId}", method: "PUT", kind: "observe", expect: "record", param: "(update schema)", intent: "update run- key", body: { name: `${P}_key_renamed`, orgRole: "Billing-Admin" }, url: () => `/v2/apiKeys/${state.apiKeyId || "none"}` })
+  push({ id: "apikeys.delete-run", family: "api_keys", op: "/v2/apiKeys/{apiKeyId}", method: "DELETE", kind: "positive", expect: "ok", param: "apiKeyId(path)", intent: "api-key lifecycle: delete run- key", body: {}, url: () => `/v2/apiKeys/${state.apiKeyId || "none"}` })
 
   // ---- storage integrations (user's existing integration is READ-ONLY) ----
   push({ id: "storageint.list", family: "storage_integrations", op: "/v2/storageIntegrations", method: "GET", kind: "positive", expect: "ok", param: "projectId(query)", intent: "list storage integrations", body: {}, url: (hh) => `/v2/storageIntegrations?projectId=${hh.PROJECT}`, effect: (hh, res) => { const d = (res.json && res.json.data) || []; const first = Array.isArray(d) && d.find((x) => x.integrationId || x.id); if (first) state.integrationId = first.integrationId || first.id; return { ok: true, detail: "n=" + (Array.isArray(d) ? d.length : "?") } } })

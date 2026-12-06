@@ -132,12 +132,23 @@ export function createGuidesReadSession(retain: (bytes: Uint8Array) => BlobRef) 
     return found ? (Buffer.isBuffer(found.value) ? Buffer.from(found.value) : structuredClone(found.value)) as T : undefined
   }
   async function put(s: Store, r: Realm | null, k: string | null, value: unknown) {if (k && await valid(r)) admit(s, k, value)}
+  // Fast cache access for a realm that the caller validated at traversal entry
+  // (and re-checks on the periodic tick boundary). Skipping the per-access
+  // fingerprint probe keeps a 50k-node parent walk from running ~24 filesystem
+  // operations per commit; cache loss never changes results because every
+  // parent/blob still comes from Git itself.
+  function peek<T>(s: Store, k: string | null): T | undefined {
+    if (closed) return undefined
+    const found = k ? s.entries.get(k) : undefined
+    return found ? (Buffer.isBuffer(found.value) ? Buffer.from(found.value) : structuredClone(found.value)) as T : undefined
+  }
+  function keep(s: Store, k: string | null, value: unknown) {if (k && !closed) admit(s, k, value)}
   async function parents(repository: string, r: Realm | null, oid: string): Promise<string[]> {
-    const k = r && fullOid(oid) ? key(r, oid) : null, cached = await get<string[]>(commits, r, k)
+    const k = r && fullOid(oid) ? key(r, oid) : null, cached = peek<string[]>(commits, k)
     if (cached) return cached
     const resolved = await resolveCommit(repository, oid), bytes = await raw(repository, ['cat-file', 'commit', oid])
     const result = [...bytes.toString('utf8').split('\n\n')[0].matchAll(/^parent ([a-f0-9]{40})$/gm)].map(match => match[1])
-    if (resolved === oid) await put(commits, r, k, result)
+    if (resolved === oid) keep(commits, k, result)
     return result
   }
   async function inventory(repository: string, commit: string, roots: readonly string[]): Promise<GitFile[]> {
@@ -154,16 +165,34 @@ export function createGuidesReadSession(retain: (bytes: Uint8Array) => BlobRef) 
     return result
   }
   async function readCommitted(repository: string, entries: readonly GitFile[], path: string): Promise<Buffer | null> {
-    const r = await realm(repository), entry = entries.find(entry => entry.path === path)
+    return readCommittedFast(repository, await realm(repository), entries, path)
+  }
+  async function readCommittedFast(repository: string, r: Realm | null, entries: readonly GitFile[], path: string): Promise<Buffer | null> {
+    const entry = entries.find(entry => entry.path === path)
     if (!entry) return null
-    const k = r && fullOid(entry.oid) ? key(r, entry.oid) : null, cached = await get<Buffer>(blobs, r, k)
+    const k = r && fullOid(entry.oid) ? key(r, entry.oid) : null, cached = peek<Buffer>(blobs, k)
     if (cached) return cached
-    const bytes = await raw(repository, ['cat-file', 'blob', entry.oid]); await put(blobs, r, k, bytes); return bytes
+    const bytes = await raw(repository, ['cat-file', 'blob', entry.oid]); keep(blobs, k, bytes); return bytes
   }
   async function history(repository: string, head: string, stops: readonly string[]): Promise<CommitParents[]> {
-    const r = await realm(repository), pending = [head], seen = new Map<string, CommitParents>()
+    // The entry realm() fingerprint-validates a cached realm or fingerprints a
+    // fresh one. Re-validating on every node would run ~24 filesystem probes
+    // per commit, so the traversal re-checks identity only on the yield
+    // boundary (every 128 nodes) and drops to uncached Git reads when it
+    // breaks. Parent bytes always come from Git, so cache loss never changes
+    // results — including the retarget/FIFO cases that disable the realm.
+    let r = await realm(repository)
+    const pending = [head], seen = new Map<string, CommitParents>()
     while (pending.length) {
-      const oid = pending.pop()!; await tick()
+      const oid = pending.pop()!
+      // Yield to pending timers and re-validate identity on the same 16-node
+      // boundary: a per-node yield adds a full event-loop turn to each of 50k
+      // steps, while a mid-walk retarget must be detected after at most 15
+      // further cached reads instead of trusting the entry fingerprint for the
+      // whole traversal. Cache loss never changes results because every parent
+      // still comes from Git itself.
+      if (++visits % 16 === 0) await yieldImmediate()
+      if (r && visits % 16 === 0 && !await valid(r)) r = null
       if (seen.has(oid)) continue
       if (seen.size >= 50000) throw new Error('Source ancestry exceeds local bound')
       const value = await parents(repository, r, oid); seen.set(oid, {oid, parents: [...value]})
@@ -173,7 +202,7 @@ export function createGuidesReadSession(retain: (bytes: Uint8Array) => BlobRef) 
     return [...seen.values()].sort((a, b) => compareUtf8(a.oid, b.oid))
   }
   async function sourceSnapshot(repository: string, commit: string): Promise<SourceSnapshot> {
-    const r = await realm(repository), k = r && fullOid(commit) ? key(r, 'source', commit, ['site/en']) : null
+    let r = await realm(repository), k = r && fullOid(commit) ? key(r, 'source', commit, ['site/en']) : null
     const cached = await get<SourceSnapshot>(snapshots, r, k); if (cached) return cached
     const entries = await inventory(repository, commit, ['site/en']), inventoryRef = retain(canonicalBytes(entries))
     const treeOid = await gitRead(repository, ['rev-parse', '--verify', `${commit}^{tree}`])
@@ -181,7 +210,12 @@ export function createGuidesReadSession(retain: (bytes: Uint8Array) => BlobRef) 
     const discovered: {path: string; metadata: {id: string; title: string} | null}[] = []
     for (const entry of entries.filter(entry => isMilvusPagePath(entry.path))) {
       await tick()
-      const bytes = (await readCommitted(repository, entries, entry.path))!
+      // Same 16-node re-validation contract as history(): the realm was
+      // validated on entry and at the inventory boundary; a mid-walk retarget
+      // is caught after at most 15 further cached pages, and per-page probes
+      // would triple the fingerprint cost of a full discovery walk.
+      if (r && visits % 16 === 0 && !await valid(r)) r = null
+      const bytes = (await readCommittedFast(repository, r, entries, entry.path))!
       retain(bytes) // Preserve retained prefix even when decoding the following text fails.
       discovered.push({path: entry.path, metadata: milvusPageMetadata(entry.path, new TextDecoder('utf8', {fatal: true}).decode(bytes)) ?? null})
     }

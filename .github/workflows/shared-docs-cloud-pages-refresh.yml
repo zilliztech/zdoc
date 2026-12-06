@@ -1,0 +1,581 @@
+name: shared docs cloud pages refresh
+run-name: shared-docs-cloud-pages-refresh ${{ github.event_name == 'workflow_dispatch' && inputs.group || 'all' }}
+
+# Layer 2 of the SDK cloud-content agent (design 12 / CA-WP6): the independent lane that keeps
+# cloud-only reference pages in sync with the SDK source code they describe.
+#
+# A group is in scope only when it owns both halves of layer 2: `manual.yaml` (the publication
+# surface) and `cloud-source.yaml` (the watch configuration). The scheduled run fans out over
+# every such group; `workflow_dispatch` runs one explicit group. Distinct groups run in
+# parallel; overlapping runs of the same group queue behind a per-group lock.
+#
+# Delivery rule (the whole point of the lane's safety shape):
+#   - zero staged pages  => no commit, no push, no PR. The `cloud-source.lock.yaml` pin stays
+#     behind (the staging step does not advance it without content), so the next run retries the
+#     same source range instead of silently dropping it.
+#   - one or more staged pages => the staged content files and the advanced
+#     `cloud-source.lock.yaml` are committed together and delivered as a PR. Merging therefore
+#     advances every watcher's pin to its head at once; a draft reported as "not staged" will
+#     not be re-proposed unless its source changes again. Closing the PR without merging is the
+#     retry path.
+#
+# Read-only lane: it writes only its own candidate branch through a PAT and never master or dev,
+# so it must not reacquire the production queue (`concurrency.group: docs-production-dev`).
+#
+# Credential isolation (decision D9): every analysis step — the configuration readers, the
+# clones, and the whole model stage — runs with `contents: read`, `persist-credentials: false`
+# and no write credential in its environment. The PAT appears only in `Deliver the refresh as a
+# PR`. A future SDK source repository that is private needs its own read-only credential on the
+# clone step; that credential must never be the delivery PAT, because one secret that can read
+# private source and push branches would collapse the "analysis cannot write" boundary.
+# Today's SDKs (`milvus-io/milvus-sdk-node`, `milvus-io/web-content`) are public and every clone
+# below is anonymous.
+
+on:
+# Daily at a low peak (decision D3). A zero-diff day costs no model call: the propose stage
+# returns `up_to_date` before any request is built (D3b: no cross-run spend cap).
+  schedule:
+    - cron: '17 18 * * *'
+  workflow_dispatch:
+    inputs:
+      group:
+        description: 'Shared-docs group with both manual.yaml and cloud-source.yaml'
+        required: true
+        default: 'node'
+        type: string
+      draft_pr:
+        description: 'Open the refresh PR as a draft for human review'
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+      base_ref:
+        description: 'Branch the refresh PR targets'
+        required: true
+        default: 'master'
+        type: string
+
+permissions:
+  contents: read
+
+# Same serialization shape as the manual lane: overlapping schedule ticks queue against each
+# other, duplicate dispatches for one group queue against each other, and a scheduled run can
+# proceed alongside a dispatch for a different group without cancelling it.
+concurrency:
+  group: shared-docs-cloud-pages-refresh-${{ github.event_name == 'workflow_dispatch' && format('dispatch-{0}', inputs.group) || 'schedule' }}
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      groups: ${{ steps.groups.outputs.groups }}
+    env:
+      EVENT_NAME: ${{ github.event_name }}
+      GROUP: ${{ inputs.group || '' }}
+      BASE_REF: ${{ inputs.base_ref || 'master' }}
+      DRAFT_PR: ${{ inputs.draft_pr || 'true' }}
+    steps:
+      - name: Check out the pinned base for group discovery
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Validate the dispatch inputs before discovery
+        run: |
+          set -euo pipefail
+          [[ "$BASE_REF" == master ]] || { echo '::error::the refresh PR must target master'; exit 1; }
+          [[ "$DRAFT_PR" == true || "$DRAFT_PR" == false ]] || { echo '::error::draft_pr must be true or false'; exit 1; }
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            [[ "$GROUP" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo '::error::group must be a lowercase slug'; exit 1; }
+            test -f "shared-docs/$GROUP/manual.yaml" || { echo "::error::shared-docs/$GROUP must be a manual-layout group with manual.yaml"; exit 1; }
+            test -f "shared-docs/$GROUP/cloud-source.yaml" || { echo "::error::shared-docs/$GROUP has no cloud-source.yaml, so it is not a layer-2 cloud-pages group"; exit 1; }
+          fi
+
+      # Discovery is deliberately a file test, not `discover-manual-groups.js`: that script lists
+      # every manual group, and a group without `cloud-source.yaml` is simply not in this lane.
+      # Zero groups is a hard error on both triggers — a scheduled run that silently refreshes
+      # nothing would hide a moved or renamed configuration.
+      - name: Discover cloud-pages groups
+        id: groups
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            found=("$GROUP")
+          else
+            found=()
+            shopt -s nullglob
+            for manual in shared-docs/*/manual.yaml; do
+              directory="${manual%/manual.yaml}"
+              [ -f "$directory/cloud-source.yaml" ] || continue
+              found+=("${directory##*/}")
+            done
+          fi
+          if [ "${#found[@]}" -eq 0 ]; then
+            echo '::error::no shared-docs group declares both manual.yaml and cloud-source.yaml; the cloud-pages lane has nothing to refresh'
+            exit 1
+          fi
+          groups=$(printf '%s\n' "${found[@]}" | sort -u | jq -R -s -c 'split("\n") | map(select(length > 0))')
+          groups=$(jq -ce 'select(type == "array" and length > 0 and all(.[]; test("^[a-z0-9]+(-[a-z0-9]+)*$")))' <<< "$groups")
+          printf 'groups=%s\n' "$groups" >> "$GITHUB_OUTPUT"
+
+  lane:
+    needs: discover
+    name: lane (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    # Generous because the model stage drafts up to twelve pages and the gate spawns a real
+    # whole-group build; each individual subprocess is bounded inside the scripts.
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.discover.outputs.groups) }}
+    # Keyed strictly by `matrix.group` (a different prefix from the workflow-level group to
+    # avoid self-deadlock) so distinct groups run in parallel while overlapping runs of the same
+    # group queue and observe any PR opened by the predecessor.
+    concurrency:
+      group: shared-docs-cloud-pages-lane-${{ matrix.group }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      GROUP: ${{ matrix.group }}
+      BASE_REF: ${{ inputs.base_ref || 'master' }}
+      DRAFT_PR: ${{ inputs.draft_pr || 'true' }}
+    steps:
+      - name: Check out the lane base
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.base_ref || 'master' }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Validate the dispatch inputs before any upstream access
+        run: |
+          set -euo pipefail
+          [[ "$GROUP" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo '::error::group must be a lowercase slug'; exit 1; }
+          [[ "$BASE_REF" == master ]] || { echo '::error::the refresh PR must target master'; exit 1; }
+          [[ "$DRAFT_PR" == true || "$DRAFT_PR" == false ]] || { echo '::error::draft_pr must be true or false'; exit 1; }
+          test -f "shared-docs/$GROUP/manual.yaml" || { echo "::error::shared-docs/$GROUP must be a manual-layout group with manual.yaml"; exit 1; }
+          test -f "shared-docs/$GROUP/cloud-source.yaml" || { echo "::error::shared-docs/$GROUP has no cloud-source.yaml, so it is not a layer-2 cloud-pages group"; exit 1; }
+
+      # Single flight per group, matching the manual lane's branch shape. The hex suffix keeps
+      # per-candidate branches apart; a closed PR leaves its branch to the operator (the next
+      # identical candidate fails as a non-fast-forward instead of resurrecting a reviewed
+      # branch). Running inside the per-group concurrency lock means a queued run observes the
+      # PR its predecessor just opened.
+      - name: Gate the single-flight lane per group
+        id: single_flight
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # `multi-` covers the deterministic suffix used when the watchers resolve to different heads.
+          open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json headRefName --jq '.[].headRefName')
+          matching=$(printf '%s\n' "$open_prs" | grep -E "^shared-docs-cloud-pages/${GROUP}-(multi-)?[0-9a-f]{7,40}$" || true)
+          if [ -n "$matching" ]; then
+            echo "::notice::An open cloud-pages refresh PR already exists for $GROUP; the next refresh opens after it merges or closes."
+            echo 'proceed=false' >> "$GITHUB_OUTPUT"
+          else
+            # A branch left behind by a closed PR reuses the same deterministic name; the deliver
+            # step deletes it before pushing (global review gap 6). Say so here, so the notice is
+            # actionable instead of a red push failure on every run.
+            stale=$(git ls-remote --heads origin "refs/heads/shared-docs-cloud-pages/${GROUP}-*" | sed 's#^[0-9a-f]*[[:space:]]*refs/heads/##' || true)
+            if [ -n "$stale" ]; then
+              echo "::notice::Stale closed cloud-pages branch(es) for $GROUP: $(printf '%s' "$stale" | tr '\n' ' '); the deliver step replaces them."
+            fi
+            echo 'proceed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install pnpm
+        if: steps.single_flight.outputs.proceed == 'true'
+        uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        if: steps.single_flight.outputs.proceed == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Install tooling
+        if: steps.single_flight.outputs.proceed == 'true'
+        run: pnpm install --frozen-lockfile
+
+      # Both configurations are parsed by the same modules the scripts use, so a malformed
+      # `cloud-source.yaml`, a lock whose watcher set no longer matches it, or a non-GitHub-HTTPS
+      # docs repository stops the run before any clone or paid call. The adapter takes exactly
+      # one SDK checkout, so a group naming two SDK repositories is a configuration error here,
+      # not something the lane guesses around.
+      - name: Read the layer-2 configuration
+        id: config
+        if: steps.single_flight.outputs.proceed == 'true'
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs')
+          const path = require('node:path')
+          const { loadTypeScript } = require('./scripts/lib/load-typescript')
+          const { parseSourceConfig } = loadTypeScript(path.resolve('packages/docs-tooling/src/shared-docs/core/config.ts'))
+          const { parseCloudSourceConfig, parseCloudSourceLock, resolveCloudSourceWatches, validateCloudSourceLockShape } =
+            loadTypeScript(path.resolve('packages/docs-tooling/src/shared-docs/core/cloud-source.ts'))
+          const group = process.env.GROUP
+          const file = name => `shared-docs/${group}/${name}`
+          const githubHttps = /^https:\/\/github\.com\/[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+$/
+          const read = name => fs.readFileSync(file(name), 'utf8')
+
+          const source = parseSourceConfig(read('source.yaml'), { file: file('source.yaml') })
+          if ('errors' in source) throw new Error(source.errors.map(error => `${error.code}: ${error.message}`).join('; '))
+          const docsRepository = String(source.config.repository).replace(/\.git$/, '')
+          if (!githubHttps.test(docsRepository) || /\/(?:\.|\.\.)$/.test(docsRepository)) {
+            throw new Error(`source.yaml repository for ${group} must be a credential-free GitHub HTTPS repository URL, got ${source.config.repository}`)
+          }
+
+          const cloud = parseCloudSourceConfig(read('cloud-source.yaml'), { file: file('cloud-source.yaml') })
+          if ('errors' in cloud) throw new Error(cloud.errors.map(error => `${error.code}: ${error.message}`).join('; '))
+          // Read the repository and the tracks through the resolver: a v1 watcher carries its
+          // own `repository`/`track`, a v2 watcher names a `sources[]` entry instead, and the
+          // workflow must see exactly what the adapter will resolve. Reading `watcher.repository`
+          // directly yields `undefined` for every migrated group and kills the run before the
+          // clone (CA-WP9 migrated node to v2).
+          const watches = resolveCloudSourceWatches(cloud.config)
+          const repositories = [...new Set(watches.map(watch => String(watch.repository).replace(/\.git$/, '')))].sort()
+          if (repositories.length !== 1) {
+            const detail = watches.map(watch => `${watch.watcher.name}->${watch.repository}`).join(', ')
+            throw new Error(`shared-docs/${group}/cloud-source.yaml resolves ${repositories.length} SDK repositories (${detail}); the cloud-pages adapter takes one checkout per group`)
+          }
+          const sdkRepository = repositories[0]
+          if (!/^[A-Za-z0-9][A-Za-z0-9._-]*\/[A-Za-z0-9][A-Za-z0-9._-]*$/.test(sdkRepository) || sdkRepository.split('/').some(part => part === '.' || part === '..')) {
+            throw new Error(`shared-docs/${group}/cloud-source.yaml declares an unusable SDK repository ${JSON.stringify(sdkRepository)}; expected an owner/repo slug`)
+          }
+          const tracks = [...new Set(watches.map(watch => watch.track))].sort()
+          if (tracks.length === 0) throw new Error(`shared-docs/${group}/cloud-source.yaml resolves no watcher track`)
+
+          const lock = parseCloudSourceLock(read('cloud-source.lock.yaml'), { file: file('cloud-source.lock.yaml') })
+          if ('errors' in lock) throw new Error(lock.errors.map(error => `${error.code}: ${error.message}`).join('; '))
+          const shape = validateCloudSourceLockShape(cloud.config, lock.lock, { file: file('cloud-source.lock.yaml') })
+          if (shape.length > 0) throw new Error(shape.map(error => `${error.code}: ${error.message}`).join('; '))
+
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,
+            `repository=${docsRepository}\ntrack=${source.config.track}\n` +
+            `sdk_repository=${sdkRepository}\nsdk_tracks=${JSON.stringify(tracks)}\n`)
+          NODE
+
+      - name: Clone the docs upstream
+        if: steps.single_flight.outputs.proceed == 'true'
+        run: |
+          set -euo pipefail
+          git clone --quiet --single-branch --branch "$TRACK" --no-tags "$REPOSITORY" "$RUNNER_TEMP/upstream/$GROUP"
+          git -C "$RUNNER_TEMP/upstream/$GROUP" show-ref --verify "refs/heads/$TRACK" > /dev/null
+          test "$(git -C "$RUNNER_TEMP/upstream/$GROUP" rev-parse --is-shallow-repository)" = false
+        env:
+          REPOSITORY: ${{ steps.config.outputs.repository }}
+          TRACK: ${{ steps.config.outputs.track }}
+
+      # The SDK checkout is cloned full: no `--depth` and no `--single-branch`, because the
+      # adapter must be able to resolve every watcher's track and prove that the pinned commit
+      # is an ancestor of it. A shallow clone cannot answer the ancestry question, so the
+      # repository is asserted complete. Each watcher's track is then materialized as a local
+      # branch when the clone has one, otherwise as the tag; a full clone carries both ref
+      # kinds, and which one the adapter follows is decided by the watcher's `track_kind`
+      # (`branch` by default). The clone is anonymous: see D9 above.
+      - name: Clone the SDK source and materialize every watcher ref
+        if: steps.single_flight.outputs.proceed == 'true'
+        run: |
+          set -euo pipefail
+          sdk_dir="$RUNNER_TEMP/sdk/$GROUP"
+          git clone --quiet "$SDK_URL" "$sdk_dir"
+          # The checked-out repository must be exactly the one cloud-source.yaml declares; a
+          # redirect or a mistyped URL would otherwise diff unrelated history.
+          test "$(git -C "$sdk_dir" config --get remote.origin.url)" = "$SDK_URL"
+          test "$(git -C "$sdk_dir" rev-parse --is-shallow-repository)" = false
+          # Detach the default branch before materializing tracks: Git refuses to fetch into a
+          # branch that is currently checked out, and a watcher's track is often the default
+          # branch itself. The adapter reads objects through Git plumbing, never the worktree.
+          git -C "$sdk_dir" checkout --quiet --detach
+          while IFS= read -r track; do
+            [ -n "$track" ] || continue
+            # Resolve from the full clone's own ref snapshot (no extra network round-trip).
+            if git -C "$sdk_dir" show-ref --verify --quiet "refs/remotes/origin/$track"; then
+              git -C "$sdk_dir" fetch --quiet --no-tags origin "refs/heads/$track:refs/heads/$track"
+            elif git -C "$sdk_dir" show-ref --verify --quiet "refs/tags/$track"; then
+              git -C "$sdk_dir" fetch --quiet --no-tags origin "refs/tags/$track:refs/tags/$track"
+            else
+              echo "::error::watcher track '$track' is neither a branch nor a tag in $SDK_URL" >&2
+              exit 1
+            fi
+          done < <(jq -r '.[]' <<< "$SDK_TRACKS")
+        env:
+          SDK_URL: https://github.com/${{ steps.config.outputs.sdk_repository }}.git
+          SDK_TRACKS: ${{ steps.config.outputs.sdk_tracks }}
+
+      # Model/base-url are wiring, not an optional extra: a run without them can only degrade,
+      # and a silently-degrading daily lane would report green forever while never refreshing a
+      # page. The step therefore fails hard, exactly like the manual lane's preflight.
+      - name: Draft the cloud pages
+        if: steps.single_flight.outputs.proceed == 'true'
+        env:
+          AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
+          REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
+          REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$REST_UPSTREAM_AGENT_MODEL" || { echo 'REST_UPSTREAM_AGENT_MODEL (or AGENTIC_TRANSLATION_MODEL) var is not configured' >&2; exit 1; }
+          test -n "$REST_UPSTREAM_AGENT_BASE_URL" || { echo 'REST_UPSTREAM_AGENT_BASE_URL (or AGENTIC_BASE_URL or DEEPSEEK_BASE_URL) var is not configured' >&2; exit 1; }
+          out="$RUNNER_TEMP/cloud-pages-out"
+          rm -rf "$out" "$RUNNER_TEMP/cloud-pages-sandbox"
+          node scripts/docs-workflow/shared-docs-cloud-pages-propose.js \
+            --shared-docs "shared-docs/$GROUP" \
+            --repo "$RUNNER_TEMP/upstream/$GROUP" \
+            --source-repo "$RUNNER_TEMP/sdk/$GROUP" \
+            --out "$out" \
+            --report-out "$out/cloud-pages-propose-report.json" \
+            --base-url "$REST_UPSTREAM_AGENT_BASE_URL" \
+            --api-key-env AGENTIC_PROVIDER_API_KEY \
+            --model "$REST_UPSTREAM_AGENT_MODEL" \
+            --sandbox "$RUNNER_TEMP/cloud-pages-sandbox" 2>&1 | tee "$RUNNER_TEMP/cloud-pages-propose.log"
+          jq -e '.schema_version == 1 and .mode == "cloud-pages" and (.items | type == "array")' "$out/cloud-pages-proposals.json" > /dev/null
+          jq -e '.kind == "shared-docs-cloud-pages-propose" and (.heads | type == "array")' "$out/cloud-pages-propose-report.json" > /dev/null
+
+      # A degraded draft (no key at request time, a gateway failure, an unusable response) is a
+      # legitimate advisory outcome and must not fail the lane — but staging it yields "staged 0"
+      # and the run would look clean, leaving the only signal inside the artifact. Surface it in
+      # the run list and the step summary instead of silently reporting green forever.
+      - name: Report a degraded drafting run
+        if: steps.single_flight.outputs.proceed == 'true'
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/cloud-pages-out/cloud-pages-propose-report.json"
+          if [ ! -f "$report" ]; then
+            echo "::warning::cloud pages for $GROUP produced no propose report; see the lane log"
+            echo "Cloud pages for \`$GROUP\` produced no propose report; see the lane log." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$(jq -r '.degraded // false' "$report")" = true ]; then
+            reason=$(jq -r '.degraded_reason // "unavailable"' "$report" | tr '\n' ' ')
+            echo "::warning::cloud pages for $GROUP degraded: $reason"
+            printf "Cloud pages for \`%s\` **degraded**: %s (no page was drafted; see the run artifact).\n" "$GROUP" "$reason" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Cloud pages for $GROUP were drafted without degradation."
+          fi
+
+      # CA-WP9 step 9a, wired into the lane by CA-WP10: the four coverage tables (should-bind-
+      # not-bound, dead anchors, anchorless pages, cloud-page candidates) were only available to
+      # whoever ran the audit by hand. Both checkouts it needs are already here. It is read-only
+      # and advisory: a failure is a warning plus the log in the artifact, never a blocked
+      # refresh, and the PR body appends the Markdown only when it was produced.
+      - name: Audit the cloud-parameter coverage (read-only)
+        if: steps.single_flight.outputs.proceed == 'true'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cloud-pages-out"
+          mkdir -p "$out/audit"
+          if ! node scripts/docs-workflow/shared-docs-cloud-param-audit.js \
+            --group "$GROUP" \
+            --shared-docs shared-docs \
+            --source-repo "$RUNNER_TEMP/sdk/$GROUP" \
+            --upstream-repo "$RUNNER_TEMP/upstream/$GROUP" \
+            --out "$out/audit" > "$out/audit.log" 2>&1; then
+            echo "::warning::the cloud-parameter audit for $GROUP failed; the refresh continues without its tables (log in the run artifact)"
+            echo "Cloud-parameter audit for \`$GROUP\` failed; see \`audit.log\` in the run artifact." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # Deterministic landing: only registered pages whose draft is high-confidence, contract-
+      # validated and build-validated are written, byte for byte. New pages are reported for a
+      # human to register (D4); `manual.yaml` is never written. The lock advances only when at
+      # least one page was staged.
+      - name: Stage the validated cloud pages
+        id: stage
+        if: steps.single_flight.outputs.proceed == 'true'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cloud-pages-out"
+          # `--pr-head` is the commit the snapshot is written on top of (the candidate branch's
+          # future parent). The executor requires it to be the pull request tip's parent, so any
+          # later push invalidates older replies wholesale (CA-WP7 design rev 9).
+          node scripts/docs-workflow/shared-docs-cloud-pages-stage.js \
+            --proposals "$out/cloud-pages-proposals.json" \
+            --report "$out/cloud-pages-propose-report.json" \
+            --shared-docs "shared-docs/$GROUP" \
+            --pr-head "$(git rev-parse HEAD)" \
+            --out "$out" \
+            --stage 2>&1 | tee "$RUNNER_TEMP/cloud-pages-stage.log"
+          jq -e '.kind == "shared-docs-cloud-pages-staging"' "$out/cloud-pages-staging.json" > /dev/null
+          printf 'staged=%s\n' "$(jq -r '.counts.staged' "$out/cloud-pages-staging.json")" >> "$GITHUB_OUTPUT"
+          printf 'lock_advanced=%s\n' "$(jq -r '.lock.advanced' "$out/cloud-pages-staging.json")" >> "$GITHUB_OUTPUT"
+
+      # A staged byte change must build in the real group before it can ride a PR. `--dev` is
+      # required by the CLI and ignored for manual layouts (node, rust); the repository root
+      # satisfies it.
+      - name: Prove the integrated tree builds
+        if: steps.single_flight.outputs.proceed == 'true' && steps.stage.outputs.staged != '0'
+        run: |
+          set -euo pipefail
+          pnpm docs-tooling shared-docs build \
+            --shared-docs "shared-docs/$GROUP" \
+            --repo "$RUNNER_TEMP/upstream/$GROUP" \
+            --dev . \
+            --out "$RUNNER_TEMP/cloud-pages-out/build" 2>&1 | tee "$RUNNER_TEMP/cloud-pages-build.log"
+
+      - name: Retain the lane evidence
+        if: always() && steps.single_flight.outputs.proceed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: shared-docs-cloud-pages-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/cloud-pages-out
+            ${{ runner.temp }}/cloud-pages-propose.log
+            ${{ runner.temp }}/cloud-pages-stage.log
+            ${{ runner.temp }}/cloud-pages-build.log
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Deliver the refresh as a PR
+        id: deliver
+        if: steps.single_flight.outputs.proceed == 'true' && steps.stage.outputs.staged != '0'
+        env:
+          # This is the only step that sees a write credential (decision D9).
+          SHARED_DOCS_UPDATE_PAT: ${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}
+          REPOSITORY: ${{ github.repository }}
+          SDK_REPOSITORY: ${{ steps.config.outputs.sdk_repository }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SHARED_DOCS_UPDATE_PAT" ]; then
+            echo 'SHARED_DOCS_UPDATE_PAT is not configured; the staged change stays on this runner. Provision the PAT and re-dispatch, or open the PR from the run artifact.' >&2
+            exit 1
+          fi
+          out="$RUNNER_TEMP/cloud-pages-out"
+          # Branch identity: one deterministic suffix per candidate. A single shared head gives
+          # its 12-char prefix; distinct heads (a multi-track group) give a stable hash of the
+          # sorted head set, so a re-run for the same source state names the same branch.
+          head_pin=$(jq -r '.head_pin // empty' "$out/cloud-pages-propose-report.json")
+          if [[ "$head_pin" =~ ^[0-9a-f]{40}$ ]]; then
+            suffix="${head_pin:0:12}"
+          elif [ "$head_pin" = multiple ]; then
+            suffix="multi-$(jq -r '.heads | map(.head) | sort | join(",")' "$out/cloud-pages-propose-report.json" | sha256sum | cut -c1-12)"
+          else
+            echo '::error::the propose report carries no usable head_pin, so the branch identity cannot be derived' >&2
+            exit 1
+          fi
+          branch="shared-docs-cloud-pages/$GROUP-$suffix"
+          base_sha=$(git rev-parse HEAD)
+          mapfile -t staged_paths < <(jq -r '.staged[].path' "$out/cloud-pages-staging.json")
+          [ "${#staged_paths[@]}" -gt 0 ] || { echo '::error::no staged path in the staging report'; exit 1; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$branch"
+          # Content files, the pin advance, and the adjudication snapshot are one commit: merging
+          # them together is what makes "this source range was reviewed" true, and it is what lets
+          # a later reply bind to exactly these proposals (CA-WP7).
+          adjudication_path="shared-docs/$GROUP/cloud-pages-adjudication.json"
+          [ -f "$adjudication_path" ] || { echo "::error::the staging step staged content without writing $adjudication_path"; exit 1; }
+          git add -- "${staged_paths[@]}" "$adjudication_path" "shared-docs/$GROUP/cloud-source.lock.yaml"
+          if git diff --cached --quiet; then
+            echo 'The staged content and lock already match the base; nothing to deliver.'
+            echo 'result=no-change' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo 'result=staged' >> "$GITHUB_OUTPUT"
+          git commit -m "chore(shared-docs): refresh $GROUP cloud pages to $suffix"
+          [[ "$(git rev-parse HEAD)" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          authorization=$(printf 'x-access-token:%s' "$SHARED_DOCS_UPDATE_PAT" | base64 | tr -d '\n')
+          push_env=(GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization")
+          # Global review gap 6: a deterministic branch name is reused after its PR closes, and the
+          # next push would be a non-fast-forward forever. With no open PR for this branch, delete
+          # the stale remote branch once and push fresh.
+          open_for_branch=$(GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr list --repo "$REPOSITORY" --head "$branch" --state open --json number --jq 'length')
+          if [ "$open_for_branch" = 0 ] && env "${push_env[@]}" git ls-remote --exit-code --heads "https://github.com/$REPOSITORY.git" "$branch" > /dev/null 2>&1; then
+            echo "::notice::Deleting the stale branch $branch (its pull request is closed) before pushing the new candidate."
+            env "${push_env[@]}" git push --delete "https://github.com/$REPOSITORY.git" "$branch"
+          fi
+          env "${push_env[@]}" git push "https://github.com/$REPOSITORY.git" "HEAD:refs/heads/$branch"
+          {
+            echo '## Shared-docs cloud page refresh'
+            echo ''
+            echo "Group: \`$GROUP\`; SDK source: \`$SDK_REPOSITORY\`; candidate \`$suffix\`; base \`${base_sha:0:12}\`."
+            echo ''
+            echo "This branch stages only drafts that were **high confidence and proven by a full \`shared-docs build\`**; the integrated tree was rebuilt after staging. A draft listed as \"not staged\" below was rejected by the deterministic staging rules and is shown with its diagnostic."
+            echo ''
+            echo '> **Merging advances every watcher pin** in `shared-docs/'"$GROUP"'/cloud-source.lock.yaml` to its head. A draft reported as "not staged" will therefore **not** be re-proposed unless its source changes again. To retry it, close this PR without merging: the pin then stays behind and the next run re-diffs the same range.'
+            echo ''
+          } > "$RUNNER_TEMP/cloud-pages-pr-body.md"
+          # The adjudication reply block and its human template go into the body *before* any
+          # truncatable appendix: a truncated block would be a malformed command (CA-WP7).
+          body="$RUNNER_TEMP/cloud-pages-pr-body.md"
+          template="$out/adjudication-template.md"
+          if [ -f "$template" ]; then
+            template_size=$(LC_ALL=C wc -c < "$template")
+            if [ "$template_size" -gt 52000 ]; then
+              echo "::error::the adjudication template is ${template_size} bytes, too large for a pull request body; review the proposals from the run artifact and reply with a hand-written block"
+              exit 1
+            fi
+            printf '\n' >> "$body"
+            cat "$template" >> "$body"
+          else
+            printf '\n> The adjudication template is unavailable; see the run artifact.\n' >> "$body"
+          fi
+          # GitHub caps a PR body at 65536 characters. The header and the adjudication template
+          # above are never truncated; the two generated reports are appended under a 60000-byte
+          # line (bytes are never fewer than characters) with newline-safe truncation.
+          pr_body_budget=60000
+          artifact="shared-docs-cloud-pages-$GROUP-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          append_pr_section() {
+            local file="$1" used remaining allowed size omitted
+            [ -f "$file" ] || return 0
+            used=$(LC_ALL=C wc -c < "$body")
+            remaining=$((pr_body_budget - used))
+            if [ "$remaining" -le 400 ]; then
+              printf '\n> **PR body truncated**: %s was omitted because the header already fills the PR-body budget. The full text is in the %s run artifact.\n' "$file" "$artifact" >> "$body"
+              return 0
+            fi
+            allowed=$((remaining - 400))
+            size=$(LC_ALL=C wc -c < "$file")
+            printf '\n' >> "$body"
+            if [ "$size" -le "$allowed" ]; then
+              cat "$file" >> "$body"
+            else
+              omitted=$((size - allowed))
+              python3 -c 'import sys;n=int(sys.argv[1]);d=open(sys.argv[2],"rb").read(n);c=d.rfind(b"\n");sys.stdout.write((d[:c+1] if c>=0 else d).decode("utf-8","ignore"))' "$allowed" "$file" >> "$body"
+              printf '\n\n> **Truncated**: %s exceeded the PR-body budget; %s byte(s) were cut. The full text is in the %s run artifact.\n' "$file" "$omitted" "$artifact" >> "$body"
+            fi
+          }
+          append_pr_section "$out/cloud-pages-proposals.md"
+          append_pr_section "$out/cloud-pages-staging.md"
+          # The read-only coverage audit (CA-WP9/CA-WP10). Missing when the audit failed; the
+          # staging and proposals sections above are the reviewable change either way.
+          append_pr_section "$out/audit/cloud-param-audit.md"
+          GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh label create shared-docs-cloud-pages --color 0E8A16 --description 'Automated shared-docs cloud-page refresh' --repo "$REPOSITORY" > /dev/null 2>&1 || true
+          draft_args=()
+          [[ "$DRAFT_PR" == true ]] && draft_args=(--draft)
+          GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr create \
+            --repo "$REPOSITORY" --base "$BASE_REF" --head "$branch" "${draft_args[@]}" \
+            --title "shared-docs: refresh $GROUP cloud pages to $suffix" \
+            --body-file "$RUNNER_TEMP/cloud-pages-pr-body.md" \
+            --label 'shared-docs-cloud-pages' | tee "$RUNNER_TEMP/cloud-pages-pr-url"
+          printf 'Pull request: %s\n' "$(cat "$RUNNER_TEMP/cloud-pages-pr-url")" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Summarize the lane outcome
+        if: always()
+        env:
+          SINGLE_FLIGHT_PROCEED: ${{ steps.single_flight.outputs.proceed }}
+          STAGED: ${{ steps.stage.outputs.staged }}
+          LOCK_ADVANCED: ${{ steps.stage.outputs.lock_advanced }}
+          DELIVERED: ${{ steps.deliver.conclusion }}
+        run: |
+          set -euo pipefail
+          if [ "$SINGLE_FLIGHT_PROCEED" = false ]; then
+            echo "Single-flight gate skipped $GROUP: an open cloud-pages refresh PR already exists." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$STAGED" = 0 ]; then
+            echo "Nothing was staged for $GROUP, so no commit, push, or PR was made and the source pin stays behind; the next run retries the same range. The run artifact carries every rejection and every new page needing manual registration." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$DELIVERED" = success ]; then
+            echo "Staged $STAGED page(s) for $GROUP and delivered the refresh PR (lock advanced: $LOCK_ADVANCED)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Lane outcome: staged ${STAGED:-unknown} page(s) but delivery did not succeed (staged: ${DELIVERED:-none}). The run artifact keeps the staged tree and the reports." >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -76,6 +76,22 @@ For a new interface, the minimum review checklist is: source operation and
 matrix coverage; generated English/Chinese output; and the English build's
 Japanese localization provenance.
 
+For a refresh PR, review the **derived availability badge expectation**, not
+just the fragment diff: nodes whose `x-added-at` is at or after the derivation
+floor resolve to `x-zilliz-availability: PUBLIC_PREVIEW` on zilliz v2 pages —
+an explicit `x-zilliz-availability` mark wins over the derivation, and pages
+carrying their own page-level preview badge do not materialize per-node chips.
+The floor (`AVAILABILITY_DERIVATION_FLOOR` in
+`packages/docs-tooling/src/reference/rest/refGen.js`) pins the **current
+Public Preview track and is a moving pin, not a constant rule**: 3.0.x today;
+when 3.0.x reaches GA and 3.1.x becomes the Public Preview track, the floor
+must move in the same change that updates the release-note tiers — otherwise
+3.0.x nodes keep badging Public Preview after GA. Diff the regenerated page
+payload (or run the availability suites) on every refresh PR to catch
+unintended chip appearance or disappearance, and revisit the floor at every
+GA/preview transition. (Known limitation: the floor is a hardcoded constant;
+sourcing it from version-tier metadata is the durable fix candidate.)
+
 ### Narrowed variants of shared schema components
 
 Scenario-branched bodies often reuse one component with per-branch
@@ -206,11 +222,17 @@ applier binds lifecycle change-set values to those suggestions and requires an
 explicit override to deviate. The refresh workflow handles source-tree sources
 end to end (checkout-free GitHub contents fetch, `setup-go` 1.27, vendored
 extractor).
-The PR body embeds the diff report, the applier log (overrides, ledger
-drafts, inherited lifecycle attributions, unaddressed entries), the
-retirement/translation/description review lists, and the decision divergences
-(explicit model skips with reasons plus every model output line the
-citation/contract gates rejected) for human review. Pre-existing prose in all
+The PR body opens with a TL;DR summary (**At a glance** counts of open decisions
+and automatically applied fragment/ledger targets, plus a dynamic review
+checklist tailored to what actually changed in the run), followed by **Decisions
+required** and collapsed **Automatic stage reports** (`<details>` blocks for
+cross-track items, lifecycle evidence & inherited attributions, description and
+translation totals, applier log and decision divergences, aligned prior
+adjudications, actionable diff details rendered from `diff/diff.json`, and
+compact raw diagnostics JSON; the complete `diff/diff.md` and `diff/diff.json`
+remain in the run artifact). Every endpoint path prints on its own line with
+its operation title in parentheses, with per-parameter bullets beneath it (and
+per-endpoint tables for substantive description drift). Pre-existing prose in all
 three languages is preserved by the mirror; newly introduced prose lands with
 zh-CN and ja-JP, and model-drafted English descriptions are grounded on
 upstream evidence and fragment references. Retired-field reports include
@@ -231,15 +253,55 @@ before it starts.
 
 ### Adjudicating and landing a refresh PR by hand
 
-The refresh PR body groups its sections: **Decisions required** (description
-drift to harvest, retirements to confirm, pending confirmations, unresolvable
-subtrees, unplaced additions, reorganization proposals) come first, and the
-automatic stage reports follow as reference. Record the adjudication in a PR
-comment — the comment is the decision anchor on this lane — and land each
-agreed batch as a follow-up commit on the refresh branch. Keep decisions that
-only reclassify ledger entries in their own master PR (the
+The refresh PR body groups its sections: **Decisions required** (new upstream
+operations landed as `deferred`, degraded translation/description entries,
+stale prior adjudications and stance deviations, pending confirmations,
+retirements to confirm, unresolvable subtrees, unplaced additions,
+reorganization proposals, and description drift with template copy collapsed)
+come first — with empty categories summarized in one compact footer line — and
+the automatic stage reports follow collapsed as reference. Record the
+adjudication in a PR comment — the comment is the decision anchor on this lane
+— and land each agreed batch as a follow-up commit on the refresh branch. Keep
+decisions that only reclassify ledger entries in their own master PR (the
 `rest-upstream-ledger-bootstrap` merge above); they have no fragment effect
 and do not belong inside the refresh commit.
+
+An empty change set is a legal round (2026-11-30): when every diff entry is
+accounted for by ledger attribution, cross-track reports, or skipped stances,
+the assembler emits zero entries, apply passes, and the run lands a
+lock-only pin bump ("verified at HEAD, nothing adoptable") that opens a
+refresh PR with the full report body — check the unaddressed-diff list and
+the cross-track sections before merging it. Merging quiets the drift
+watchdog; the dispatcher then reports `no-drift` until upstream moves again.
+A schema-invalid change set still rejects the whole run — legality is about
+the entry count, not about skipping validation.
+
+Settled field-level semantic facts ("what the upstream IS") go into
+`packages/docs-tooling/src/reference/rest/meta/upstream/adjudications.json`
+(append-only, reviewed PR, `(source, opKey, scope, branch, fieldPath)`
+unique — duplicate or unevidenced facts fail closed). This is the sibling of
+the ledger: the ledger records operation-level classification
+(adopted/rejected/deferred/external) for the T4 accounting gate; the
+adjudication file records facts like "writeCondition.op accepts only
+{gt, gte}" so later rounds stop re-asking. Operation-level verdicts never
+belong here, and adjudication entries never change who decides — the next
+refresh's decision stage sees the facts as a `prior adjudication`
+annotation, an adopt/ledger stance must cite the key (deviations need a
+`deviationReason`, enforced again by the assembler), and an entry whose
+cited literals no longer hold in the upstream payload degrades to stale and
+re-opens in the PR body instead of auto-aligning. Bootstrap source: PR
+#1414's adjudication comment.
+
+Two known blind spots of that staleness check — it is a floor, not proof:
+a cited literal appearing anywhere in the mirrored subtree's prose still
+counts as confirmed, and a retired field re-added upstream keeps the
+surviving literals fresh, so the re-adjudication of a re-addition relies on
+the facts text plus the human seeing the drift in the diff. And when
+replaying an old run's decisions through `rest-upstream-assemble` or
+`decide-batches` by hand, pass the staging copy explicitly
+(`--adjudications <staging>/meta/adjudications.json`): the repo default
+points at today's file, which would hard-gate yesterday's stances against
+adjudications they never saw.
 
 After any hand edit on the refresh branch, re-run the whole landing chain in
 one command instead of stepping through it:
@@ -256,6 +318,46 @@ changed, execute the change-scoped `test:for-change` union for every changed
 path plus `pnpm test:rest-publication-contract` and
 `pnpm test:workflow-policy`, and check whitespace. Commit any regenerated
 inventory in the same commit as the fragment edit (atomic adoption).
+
+The ceremony adds three steps the workflow does not have. The preflight
+checks the LOCAL base ref against `git ls-remote origin` and fails with the
+fetch-and-merge instruction on either drift flavor — a stale ref
+(master-side tests get dragged into the union, producing failures unrelated
+to the branch) or a branch behind an already-fetched base (master landed
+commits after the branch was cut; the auto-computed delta would include
+master-side files; explicit-path runs skip this check)
+(`--allow-stale-base` is the reviewed escape hatch; a concurrent
+shared-docs grouped-gate run produces a warning, since overlapping runs
+flake). Fragment edits then run the integrated-spec generation smoke
+(`scripts/rest-upstream/smoke-integrated-spec.mjs`) — generation is the only
+check that fails on a missing `titles.json` mapping, and master PRs skip
+site builds — and print the informational fragment audit
+(`scripts/rest-upstream/fragment-audit-report.mjs`) covering misplaced
+example blocks, placeholder/opaque `data` descriptions, success envelopes
+that declare no `data`, and response examples whose payload shape
+contradicts the declared schema. The gating versions of the structural rules
+and the placeholder/opaque ratchet live in
+`packages/docs-tooling/src/reference/rest/conformance/fragment-lint.test.mjs`
+with its allowlist in
+`conformance/fragment-quality-baseline.json`: occurrences already on the
+baseline are tolerated debt on published pages, any new occurrence fails,
+and tightening the baseline inside a reviewed change is how cleanups land.
+
+Hand-authored adjudication work uses the promoted toolkit instead of a
+per-round scratch lib:
+
+```js
+const kit = require('scripts/rest-upstream/adjudication-lib.js')
+  .createAdjudicationKit({upstreamSpecPath: '/tmp/<pin>.json', fragmentsDir: '<worktree>/packages/docs-tooling/src/reference/rest/meta/openapi'})
+```
+
+`kit.placeOp(...)` mirrors an upstream op with the envelope conventions and
+`x-next-channel: include`; `kit.buildResponses(...)` nests response examples
+under the media type — the scratch lib this replaces once wrote them beside
+it across 36 operations of the 12-01 refresh, which is why the lint now
+hard-fails that placement. When master moves under the branch, merge it in
+(the selector union needs the fresh base); the stale-base preflight will
+tell you when.
 
 When master moves under a refresh branch, resolve the two derived-file
 conflicts as a union, never as a side: fragments auto-merge; the lifecycle

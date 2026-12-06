@@ -3395,6 +3395,62 @@ metadata:
       - zilliz cloud
       - cloud
       - nodejs30
+  Vector/FunctionChain.md:
+    description: Builds an ordered chain of operations for a Milvus execution stage, passed to search, query, and hybridSearch via function_chains.
+    sidebar_position: 1
+    type: origin
+    added_since: v3.0.x
+    last_modified: v3.0.x
+    deprecate_since: false
+    notebook: false
+    keywords:
+      - FunctionChain
+      - function chains
+      - FunctionChainStage
+      - rerank
+      - hybrid search
+      - col
+      - fn
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - nodejs30
+  Vector/Highlighter.md:
+    description: Defines the Highlighter union for post-processing search results, covering LexicalHighlighter and SemanticHighlighter options.
+    sidebar_position: 10
+    type: origin
+    added_since: v3.0.x
+    last_modified: v3.0.x
+    deprecate_since: false
+    notebook: false
+    keywords:
+      - highlighter
+      - lexical highlighter
+      - semantic highlighter
+      - highlight search terms
+      - search results
+      - typescript sdk
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - nodejs30
+  Vector/OrderByFields.md:
+    description: Specifies one or more scalar fields and sort directions for ordering search or query results.
+    type: origin
+    added_since: v3.0.x
+    last_modified: v3.0.x
+    deprecate_since: false
+    notebook: false
+    keywords:
+      - OrderByFields
+      - order by fields
+      - sort
+      - search
+      - query
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - nodejs30
   Authentication/:
     sidebar_position: 7
   Client/:
@@ -3429,7 +3485,17 @@ exclude:
   - Management/getPersistentSegmentInfo.md
   - Management/getQuerySegmentInfo.md
   - Management/loadBalance.md
-  - Vector/OrderByFields.md
+  - Client/allocTimestamp.md
+  - Client/deleteClientCommand.md
+  - Client/getClientTelemetry.md
+  - Client/getComponentStates.md
+  - Client/pushClientCommand.md
+  - Client/registerLink.md
+  - Collections/computePhraseMatchSlop.md
+  - Management/batchUpdateManifest.md
+  - Snapshot/exportSnapshot.md
+  - Snapshot/getExportSnapshotState.md
+  - Snapshot/restoreExternalSnapshot.md
 milvus_values:
   endpoint: "'localhost:19530'"
   token: root:Milvus

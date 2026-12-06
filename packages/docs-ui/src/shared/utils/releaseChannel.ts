@@ -85,6 +85,47 @@ export function isRetiredChannelSidebarItem(item: PropSidebarItem): boolean {
  * three levels down), and the ancestors of that leaf keep the same direct child
  * count. Returning the rebuilt children only when the subtree actually changed
  * keeps unfiltered categories reference-identical for React. */
+function isChapterHatSidebarItem(item: PropSidebarItem): boolean {
+  return item.type === 'html' && (item as {className?: unknown}).className === 'sidebar-chapter-hat';
+}
+
+/** Chapter hats are non-interactive HTML leaves preceding a group of siblings.
+ * When channel filtering removes every sibling under a hat, drop the orphaned
+ * hat too so an all-NEXT product table collapses to zero items on CURRENT
+ * (and mirror for RETIRE-IN-NEXT on NEXT). */
+function stripEmptyChapterHats(items: PropSidebarItem[]): {items: PropSidebarItem[]; changed: boolean} {
+  let hasHat = false;
+  for (const item of items) {
+    if (isChapterHatSidebarItem(item)) {
+      hasHat = true;
+      break;
+    }
+  }
+  if (!hasHat) return {items, changed: false};
+
+  const kept: PropSidebarItem[] = [];
+  let changed = false;
+  for (let i = 0; i < items.length; i += 1) {
+    const item = items[i];
+    if (!isChapterHatSidebarItem(item)) {
+      kept.push(item);
+      continue;
+    }
+    let hasContent = false;
+    for (let j = i + 1; j < items.length; j += 1) {
+      if (isChapterHatSidebarItem(items[j])) break;
+      hasContent = true;
+      break;
+    }
+    if (hasContent) {
+      kept.push(item);
+    } else {
+      changed = true;
+    }
+  }
+  return {items: changed ? kept : items, changed};
+}
+
 function filterChannelBlockedItems(
   items: readonly PropSidebarItem[],
   isBlocked: (item: PropSidebarItem) => boolean,
@@ -116,7 +157,8 @@ function filterChannelBlockedItems(
     }
     filtered.push(item);
   }
-  return {items: filtered, changed};
+  const stripped = stripEmptyChapterHats(filtered);
+  return {items: stripped.items, changed: changed || stripped.changed};
 }
 
 export function filterNextChannelSidebarItems(items: readonly PropSidebarItem[]): PropSidebarItem[] {
@@ -138,10 +180,30 @@ function sidebarItemHref(item: PropSidebarItem): string | undefined {
   return (item as {href?: string}).href;
 }
 
+/** Writer-produced navigation rows (base_nav_ref / base_nav_link) arrive as
+ * link items without `docId`: their channel marks the navigation entry only,
+ * never the target route — a NEXT-marked ref may legitimately point at a
+ * CURRENT-live page. Resolved doc leaves also arrive as link items but always
+ * carry `docId`, so those keep gating routes exactly as before. */
+function isNavigationOnlyLinkItem(item: PropSidebarItem): boolean {
+  return item.type === 'link' && !('docId' in (item as {docId?: unknown}));
+}
+
+/** Sidebar entries marked `customProps.navOnly = true` hide only their sidebar
+ * placement on the hidden channel (for example a legacy RETIRE-IN-NEXT entry
+ * whose page stays live on NEXT via a NEXT ref or a same-slug NEXT rewrite).
+ * The route itself remains 200 OK, so client 404 and pagination gates exempt
+ * them while sidebar visibility filters still remove them. */
+function isNavigationOnlyChannelItem(item: PropSidebarItem): boolean {
+  return (item as {customProps?: {navOnly?: unknown}}).customProps?.navOnly === true;
+}
+
 /** Whether the sidebar entry resolving to `pathname` is on the hidden channel
  * for this predicate — used by the docs shell to swap in the shared 404 page
  * before any doc chrome mounts. Page-exact by design: a CURRENT page below a
- * NEXT category still renders. */
+ * NEXT category still renders. Navigation-only entries (link rows without docId
+ * or entries carrying `customProps.navOnly: true`) are exempt: their channel
+ * describes the sidebar entry, and blocking their href would 404 a live page. */
 function sidebarPathIsChannelBlocked(
   items: readonly PropSidebarItem[],
   pathname: string,
@@ -149,7 +211,7 @@ function sidebarPathIsChannelBlocked(
 ): boolean {
   const target = normalizeSidebarPath(pathname);
   for (const item of items) {
-    if (isBlocked(item)) {
+    if (!isNavigationOnlyLinkItem(item) && !isNavigationOnlyChannelItem(item) && isBlocked(item)) {
       const href = sidebarItemHref(item);
       if (href && normalizeSidebarPath(href) === target) return true;
     }

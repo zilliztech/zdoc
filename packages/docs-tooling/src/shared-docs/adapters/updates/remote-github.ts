@@ -10,7 +10,7 @@ import { ApprovedProducerDefinitionSchema, REMOTE_IO_LIMITS as IO, REMOTE_LIMITS
   type ApprovedProducerDefinition, type RemoteCommit, type RemotePolicy, type RemotePull,
   type RemoteReadResult, type RemoteRef, type RemoteRepository } from '../../core/updates/remote'
 import { rawSha256, writeOwnedBlob, type EvidenceStore } from './evidence'
-import { batchSelectionLimit, latestBatchFetchRunPath } from './guides-run-metadata'
+import { batchSelectionLimit, latestBatchFetchRunPath, recentBatchFetchRunsPath } from './guides-run-metadata'
 
 const fail = (code: string): never => { throw new Error(code) }
 const integer = (value: unknown): number => z.number().int().positive().max(Number.MAX_SAFE_INTEGER).parse(value)
@@ -34,12 +34,18 @@ export function createRemoteTransport(options: { repositoryFullName: string; tok
     if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(options.repositoryFullName))fail('ENDPOINT_INVALID')
     // Only these historical listing queries need percent-encoded comparison operators.
     const lifecycleList = options.repositoryFullName === 'zilliztech/zdoc' && /^\/repos\/zilliztech\/zdoc\/actions\/workflows\/(?:fetch-docs|fetch-guides-requested)\.yml\/runs\?created=%3E%3D[0-9]{4}-[0-9]{2}-[0-9]{2}&per_page=100&page=(?:[1-9]|10)$/.test(input.path)
-    const batchFetch = options.repositoryFullName === 'zilliztech/zdoc' && input.path === '/' + latestBatchFetchRunPath
+    const batchFetch = options.repositoryFullName === 'zilliztech/zdoc' &&
+      (input.path === '/' + latestBatchFetchRunPath || input.path === '/' + recentBatchFetchRunsPath)
     const lifecycleTip = options.repositoryFullName === 'zilliztech/zdoc' && input.path === prefix + '/branches/dev'
     // The single reviewed Milvus track ref (dotted, so it does not match the generic ref shape).
     const milvusRef = options.repositoryFullName === 'milvus-io/milvus-docs' && input.path === prefix + '/git/ref/heads/v3.0.x'
     const milvusBatchPage = options.repositoryFullName === 'milvus-io/milvus-docs' &&
       /^\/repos\/milvus-io\/milvus-docs\/(?:commits\/[0-9a-f]{40}\/pulls|pulls\/[1-9][0-9]*\/files)\?per_page=100&page=(?:[1-9]|1[0-9]|20)$/.test(input.path)
+    const batchCompare =
+      (options.repositoryFullName === 'zilliztech/zdoc' &&
+        /^\/repos\/zilliztech\/zdoc\/compare\/[0-9a-f]{40}\.\.\.[0-9a-f]{40}\?per_page=(?:1|100)$/.test(input.path)) ||
+      (options.repositoryFullName === 'milvus-io/milvus-docs' &&
+        /^\/repos\/milvus-io\/milvus-docs\/compare\/[0-9a-f]{40}\.\.\.[0-9a-f]{40}\?per_page=1$/.test(input.path))
     if(input.method==='POST') {
       if(input.path!=='/graphql'||!input.body)fail('ENDPOINT_INVALID')
       const body=obj(parseStrictJson(input.body)),variables=obj(body.variables)
@@ -48,7 +54,7 @@ export function createRemoteTransport(options: { repositoryFullName: string; tok
       if(input.method!=='GET')fail('ENDPOINT_INVALID')
       if(input.body||!input.path.startsWith(prefix))fail('ENDPOINT_INVALID')
       const suffix=input.path.slice(prefix.length),parts=suffix.split('?')
-      if (!lifecycleList && !batchFetch && !lifecycleTip && !milvusRef && !milvusBatchPage) {
+      if (!lifecycleList && !batchFetch && !lifecycleTip && !milvusRef && !milvusBatchPage && !batchCompare) {
         if(parts.length>2||parts[0].includes('..')||! /^(?:|\/git\/(?:ref\/heads\/[A-Za-z0-9_/-]+|matching-refs\/heads\/)|\/pulls(?:\/[1-9][0-9]*)?|\/commits\/[a-f0-9]{40}(?:\/check-runs)?|\/actions\/runs\/[1-9][0-9]*(?:\/attempts\/[1-9][0-9]*(?:\/jobs)?|\/artifacts)?|\/actions\/workflows\/[1-9][0-9]*(?:\/runs)?|\/actions\/artifacts\/[1-9][0-9]*(?:\/zip)?|\/contents\/\.github\/workflows\/[A-Za-z0-9_.-]+)$/.test(parts[0]))fail('ENDPOINT_INVALID')
         for(const [key,value] of new URLSearchParams(parts[1]??''))if(!['page','per_page','state','base','filter','ref','event','head_sha'].includes(key)||! /^(?:[1-9][0-9]*|all|open|master|workflow_dispatch|[a-f0-9]{40})$/.test(value))fail('ENDPOINT_INVALID')
       }
@@ -102,7 +108,7 @@ export function parseFetchSelectionZip(input: Uint8Array): Uint8Array {
 
 /** A compact handoff is one bounded JSON member, separate from v1 archives. */
 export function parseBatchHandoffZip(input: Uint8Array): ReadonlyMap<string, Uint8Array> {
-  const handoffLimit = 2 * 1024 ** 2
+  const handoffLimit = 32 * 1024 ** 2
   return parseZip(input, handoffLimit, 1, handoffLimit, 'handoff.json')
 }
 
@@ -137,7 +143,7 @@ function parseZip(input: Uint8Array, archiveLimit: number, memberLimit: number, 
     } else if(!same(localValues,actual))fail('ZIP_LOCAL')
     if(ranges.some(range=>local<range.end&&rangeEnd>range.start))fail('ZIP_OVERLAP')
     ranges.push({start:local,end:rangeEnd})
-    expanded+=size;if(expanded>IO.expandedBytes)fail('ZIP_LIMIT')
+    expanded+=size;if(expanded>Math.max(IO.expandedBytes,entryLimit))fail('ZIP_LIMIT')
     const inflated=method===8?(inflateRawSync(bytes.subarray(start,stop),{maxOutputLength:entryLimit,info:true}) as unknown as {buffer:Buffer;engine:{bytesWritten:number}}):null
     if(inflated&&inflated.engine.bytesWritten!==compressed)fail('ZIP_COMPRESSED_TRAILING')
     const data=inflated?inflated.buffer:bytes.subarray(start,stop)

@@ -132,7 +132,7 @@ it('authenticates a scheduled producer definition with its matching schedule eve
 })
 it.each([true,false])('parses synthetic deflate ZIP with descriptor=%s using central and actual CRC/size',descriptor=>{const archive=zip({'provenance.json':Buffer.from('{}')},descriptor);expect(Buffer.from(parseRemoteZip(archive).get('provenance.json')!).toString()).toBe('{}')})
 it('decodes the bounded single batch handoff without widening the ordinary ZIP contract', () => {
-  const payload = Buffer.alloc(2 * 1024 ** 2, 'x')
+  const payload = Buffer.alloc(32 * 1024 ** 2, 'x')
   const archive = zip({'handoff.json': payload})
   expect(() => parseRemoteZip(archive)).toThrow('ZIP_UNSUPPORTED')
   const extracted = parseBatchHandoffZip(archive).get('handoff.json')!
@@ -180,6 +180,13 @@ it('allows only the exact reviewed Milvus dotted ref through the transport allow
   const request = { method: 'GET' as const, path: '/repos/milvus-io/milvus-docs/git/ref/heads/v3.0.x', maximum: 4096, signal: new AbortController().signal }
   await expect(transport(request)).rejects.toThrow('NETWORK_REACHED')
   await expect(transport({ ...request, path: '/repos/milvus-io/milvus-docs/git/ref/heads/v3.1.x' })).rejects.toThrow('ENDPOINT_INVALID')
+  const a = 'a'.repeat(40), b = 'b'.repeat(40)
+  await expect(transport({ ...request, path: `/repos/milvus-io/milvus-docs/compare/${a}...${b}?per_page=1` })).rejects.toThrow('NETWORK_REACHED')
+  await expect(transport({ ...request, path: `/repos/milvus-io/milvus-docs/compare/${a}...${b}?per_page=100` })).rejects.toThrow('ENDPOINT_INVALID')
+  const zdocTransport = createRemoteTransport({ repositoryFullName: 'zilliztech/zdoc', token: 'SYNTHETIC_TOKEN', socketRequest: socket })
+  await expect(zdocTransport({ ...request, path: `/repos/zilliztech/zdoc/compare/${a}...${b}?per_page=100` })).rejects.toThrow('NETWORK_REACHED')
+  await expect(zdocTransport({ ...request, path: `/repos/zilliztech/zdoc/compare/${a}...${b}?per_page=200` })).rejects.toThrow('ENDPOINT_INVALID')
+  await expect(zdocTransport({ ...request, path: `/repos/zilliztech/zdoc/compare/master...dev?per_page=100` })).rejects.toThrow('ENDPOINT_INVALID')
 })
 
 function checkSocket(respond: (method: string, path: string, body: unknown) => { status: number; body: unknown }) {

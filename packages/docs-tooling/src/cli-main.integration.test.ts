@@ -266,6 +266,76 @@ describe('docs-tooling executable composition root', () => {
     expect(result.stderr).toBe('');
   });
 
+  it('batches gitCommitSnapshot across >64 unique blobs, duplicate OIDs, and empty files', () => {
+    const repositoryRoot = temporaryRoot();
+    initGitRepository(repositoryRoot);
+    const refEntries: Array<readonly [string, string]> = [
+      ['content/en/reference/api/python/empty.md', ''],
+      ['content/en/reference/api/python/dup-a.md', '# Shared identical body\n'],
+      ['content/en/reference/api/python/dup-b.md', '# Shared identical body\n'],
+    ];
+    for (let index = 0; index < 70; index += 1) {
+      refEntries.push([`content/en/reference/api/python/page-${String(index).padStart(3, '0')}.md`, `# Page ${index}\n`]);
+    }
+    const homeEntries: Array<readonly [string, string]> = [
+      ['content/en/byoc/tutorials/home.md', '# English byoc home\n'],
+      ['content/en/guides/tutorials/home.md', '# English guides home\n'],
+    ];
+    for (const [relativePath, contents] of [...homeEntries, ...refEntries]) {
+      mkdirSync(path.dirname(path.join(repositoryRoot, relativePath)), {recursive: true});
+      writeFileSync(path.join(repositoryRoot, relativePath), contents);
+    }
+    commitGitRepository(repositoryRoot, 'seed multi-batch reference sources');
+    const sourceCommit = spawnSync('git', ['rev-parse', 'HEAD'], {cwd: repositoryRoot, encoding: 'utf8'}).stdout.trim();
+    writeJson(repositoryRoot, 'generated/en/manifests/reference.json', {
+      schemaVersion: 1,
+      sourceCommit,
+      records: refEntries.map(([sourcePath, contents]) => ({
+        manual: 'python',
+        sourcePath,
+        sourceHash: createHash('sha256').update(contents).digest('hex'),
+      })),
+    });
+    const translationEntries: Array<readonly [string, string, string, string]> = [
+      ['content/en/byoc/tutorials/home.md', 'i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/home.md', '# JA byoc home\n', 'guides'],
+      ['content/en/guides/tutorials/home.md', 'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/home.md', '# JA guides home\n', 'guides'],
+      ...refEntries.map(([sourcePath, contents]): readonly [string, string, string, string] => [
+        sourcePath,
+        sourcePath.replace('content/en/reference/', 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/'),
+        contents,
+        'python',
+      ]),
+    ];
+    for (const [, targetPath, contents] of translationEntries) {
+      mkdirSync(path.dirname(path.join(repositoryRoot, targetPath)), {recursive: true});
+      writeFileSync(path.join(repositoryRoot, targetPath), contents);
+    }
+    writeJson(repositoryRoot, 'generated/ja-JP/manifests/reference-translations.json', {
+      schemaVersion: 1,
+      records: translationEntries.map(([sourcePath, targetPath, contents, manual]) => ({
+        manual,
+        sourcePath,
+        targetPath,
+        sourceCommit,
+        sourceHash: createHash('sha256').update(readFileSync(path.join(repositoryRoot, sourcePath))).digest('hex'),
+        targetHash: createHash('sha256').update(contents).digest('hex'),
+        status: 'translated',
+      })),
+    });
+
+    const result = spawnSync(process.execPath, [
+      '--experimental-strip-types', cliMain,
+      'validate-reference', '--site', 'ja-JP',
+    ], {
+      cwd: repositoryRoot,
+      encoding: 'utf8',
+      env: process.env,
+    });
+
+    expect(result.status, result.stderr || result.stdout).toBe(0);
+    expect(result.stderr).toBe('');
+  });
+
   it('fails Chinese publication preflight before fetch when OSS storage is incomplete', () => {
     const repositoryRoot = temporaryRoot();
     mkdirSync(path.join(repositoryRoot, 'providers'), {recursive: true});
@@ -506,6 +576,7 @@ describe('docs-tooling executable composition root', () => {
       'snapshot_path=packages/docs-tooling/src/lark/meta/snapshots/guides-zh-CN-uat-last-success.json',
       'source_manifest_path=packages/docs-tooling/src/lark/meta/source-cache/guides-zh-CN-manifest.json',
       'media_manifest_path=packages/docs-tooling/src/lark/meta/media-cache/guides-zh-CN.json',
+      'assembly_descriptor_path=packages/docs-tooling/src/lark/meta/assembly/guides-zh-CN.json',
       '',
     ].join('\n'));
   });
@@ -813,5 +884,110 @@ describe('revision inventory snapshot gating', () => {
     const report = JSON.parse(readFileSync(path.join(root, 'tmp/revision-reports/node.json'), 'utf8'));
     expect(report.changes).toMatchObject([{type: 'deleted', canonicalToken: 'legacy'}]);
     expect(report.authoritativeReplacements ?? []).toEqual([]);
+  });
+});
+
+describe('localized-docs draft dispatch', () => {
+  it('dispatches localized-docs draft with fake provider and rejects unknown flags with exit 2', () => {
+    const repoCheckout = path.resolve(import.meta.dirname, '../../..');
+    const launcher = path.join(repoCheckout, 'scripts/docs-tooling.js');
+    const root = realpathSync(temporaryRoot());
+    try {
+      const guidesRoot = path.join(root, 'localized-docs/zh-CN/guides');
+      mkdirSync(path.join(guidesRoot, 'pages/demo-page'), {recursive: true});
+      writeFileSync(path.join(guidesRoot, 'Variables.json'), JSON.stringify({product_name: 'Zilliz Cloud'}));
+      writeFileSync(
+        path.join(guidesRoot, 'pages/demo-page/page.yaml'),
+        'schema_version: 1\nmode: incremental\nen_source:\n  manual: guides\n  shared_page: demo-page\n',
+      );
+      const enNew = path.join(root, 'demo-en.md');
+      writeFileSync(enNew, '# Demo Page\n\nClick <UI>Connect</UI>.\n');
+      const outDir = path.join(root, 'draft-out');
+
+      const result = spawnSync(process.execPath, [
+        launcher,
+        'localized-docs',
+        'draft',
+        '--root',
+        guidesRoot,
+        '--page',
+        'demo-page',
+        '--en-new',
+        enNew,
+        '--out',
+        outDir,
+        '--provider',
+        'fake',
+        '--locale-contract-root',
+        repoCheckout,
+      ], {cwd: repoCheckout, encoding: 'utf8'});
+      expect(result.status, result.stderr || result.stdout).toBe(0);
+      expect(JSON.parse(readFileSync(path.join(outDir, 'draft-report.json'), 'utf8'))).toMatchObject({
+        status: 'drafted',
+        page_id: 'demo-page',
+        mode: 'initial',
+      });
+
+      const unknownFlag = spawnSync(process.execPath, [
+        launcher,
+        'localized-docs',
+        'draft',
+        '--root',
+        guidesRoot,
+        '--page',
+        'demo-page',
+        '--en-new',
+        enNew,
+        '--out',
+        path.join(root, 'draft-out-2'),
+        '--unknown-flag',
+        '1',
+      ], {cwd: repoCheckout, encoding: 'utf8'});
+      expect(unknownFlag.status).toBe(2);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+});
+
+describe('localized-docs schedule dispatch', () => {
+  it('dispatches localized-docs schedule cleanly on an empty/absent root and rejects unknown flags with exit 2', () => {
+    const repoCheckout = path.resolve(import.meta.dirname, '../../..');
+    const launcher = path.join(repoCheckout, 'scripts/docs-tooling.js');
+    const root = realpathSync(temporaryRoot());
+    try {
+      const missingRoot = path.join(root, 'localized-docs/zh-CN/guides');
+      const outDir = path.join(root, 'schedule-out');
+
+      const result = spawnSync(process.execPath, [
+        launcher,
+        'localized-docs',
+        'schedule',
+        '--root',
+        missingRoot,
+        '--dry-run',
+        '--out',
+        outDir,
+      ], {cwd: repoCheckout, encoding: 'utf8'});
+      expect(result.status, result.stderr || result.stdout).toBe(0);
+      expect(JSON.parse(readFileSync(path.join(outDir, 'schedule-summary.json'), 'utf8'))).toMatchObject({
+        schema_version: 1,
+        scanned_pages: 0,
+        should_notify: false,
+        dry_run: true,
+      });
+
+      const unknownFlag = spawnSync(process.execPath, [
+        launcher,
+        'localized-docs',
+        'schedule',
+        '--root',
+        missingRoot,
+        '--unknown-flag',
+      ], {cwd: repoCheckout, encoding: 'utf8'});
+      expect(unknownFlag.status).toBe(2);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
   });
 });

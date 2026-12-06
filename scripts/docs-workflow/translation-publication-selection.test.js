@@ -26,14 +26,14 @@ const EXPECTED_UNIT_KEYS = [
   'translation/ja-JP/java', 'translation/zh-CN-reference/java',
   'translation/ja-JP/node', 'translation/zh-CN-reference/node',
   'translation/ja-JP/go', 'translation/zh-CN-reference/go',
-  'translation/ja-JP/cli', 'translation/zh-CN-reference/cli',
   'translation/ja-JP/cpp', 'translation/zh-CN-reference/cpp',
+  'translation/ja-JP/rust', 'translation/zh-CN-reference/rust',
   'translation/ja-JP/reference-landings',
   'translation/zh-CN-reference/reference-landings',
 ]
 
 function handoff() {
-  const groups = ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rest', 'reference-landings']
+  const groups = ['guides', 'python', 'java', 'node', 'go', 'cpp', 'rust', 'rest', 'reference-landings']
   const selectedUnitKeys = EXPECTED_UNIT_KEYS.slice(0, -2)
   return {
     schemaVersion: 2,

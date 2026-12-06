@@ -6,7 +6,7 @@ import { retainedMetadata, type ReadonlyGitHub } from './github'
 import { coordinatorBodyReader, LifecycleHttpError, metadataLimit } from './guides-lifecycle-transport'
 import { latestGuidesRun, stepWindow, successfulJob } from './guides-run-metadata'
 
-const maximumRequests = 63 // repo, run, jobs/artifacts (20 pages each), two histories (10 each), dev
+const maximumRequests = 100 // repo, run, jobs/artifacts, two histories, non-Guides run checks, dev
 const requestBytes = 33
 const replyHeaderBytes = 5
 
@@ -69,10 +69,10 @@ export function openWorkerMetadataReader() {
 
 /** The parent derives every endpoint from the selected run and fresh responses. The child sends
  * only its sequence and expected path digest. It still authenticates all returned metadata itself. */
-export async function serveGuidesMetadata(requests: Readable, replies: Writable, runId: number, token: string, signal: AbortSignal) {
-  return serveFixedMetadata(requests, replies, runId, coordinatorBodyReader(token, signal), signal)
+export async function serveGuidesMetadata(requests: Readable, replies: Writable, runId: number, token: string, signal: AbortSignal, expectedDev?: string) {
+  return serveFixedMetadata(requests, replies, runId, coordinatorBodyReader(token, signal), signal, expectedDev)
 }
-async function serveFixedMetadata(requests: Readable, replies: Writable, runId: number, fetchBody: (path: string, maximum: number, milliseconds: number) => Promise<Uint8Array>, signal: AbortSignal) {
+async function serveFixedMetadata(requests: Readable, replies: Writable, runId: number, fetchBody: (path: string, maximum: number, milliseconds: number) => Promise<Uint8Array>, signal: AbortSignal, expectedDev?: string) {
   const read = framedReader(requests)
   let sequence = 0
   const api: ReadonlyGitHub = {
@@ -103,7 +103,19 @@ async function serveFixedMetadata(requests: Readable, replies: Writable, runId: 
   }
   const {run, jobs} = await retainedMetadata(api, runId)
   const scan = stepWindow(successfulJob(jobs, 'produce_guides_sources / fetch', run), 'Fetch shared guides sources')
-  if (scan && await latestGuidesRun(api, run, scan.start)) await api.get('repos/zilliztech/zdoc/branches/dev')
+  if (scan && await latestGuidesRun(api, run, scan.start)) {
+    const tip = await api.get('repos/zilliztech/zdoc/branches/dev') as Record<string, any> | null
+    const tipSha = tip && typeof tip === 'object' && !Array.isArray(tip) && tip.name === 'dev' &&
+      typeof tip.commit?.sha === 'string' && /^[0-9a-f]{40}$/.test(tip.commit.sha) ? tip.commit.sha : null
+    if (expectedDev && tipSha && tipSha !== expectedDev) {
+      try {
+        await api.get(`repos/zilliztech/zdoc/compare/${expectedDev}...${tipSha}?per_page=100`)
+      } catch (error) {
+        if (error instanceof LifecycleHttpError && (error.status === 404 || error.status === 422)) return
+        throw error
+      }
+    }
+  }
 }
 
 export interface ReplayMetadataRow {path: string; bytes: number; sha256: string; base64: string}
@@ -126,8 +138,8 @@ export function replayMetadataReader(input: readonly ReplayMetadataRow[]) {
     finish() {if (offset !== rows.length) throw Error('BATCH_REPLAY_METADATA_INVALID')},
   }
 }
-export async function serveReplayGuidesMetadata(requests: Readable, replies: Writable, runId: number, rows: readonly ReplayMetadataRow[], signal: AbortSignal) {
+export async function serveReplayGuidesMetadata(requests: Readable, replies: Writable, runId: number, rows: readonly ReplayMetadataRow[], signal: AbortSignal, expectedDev?: string) {
   const reader = replayMetadataReader(rows)
-  await serveFixedMetadata(requests, replies, runId, reader.read, signal)
+  await serveFixedMetadata(requests, replies, runId, reader.read, signal, expectedDev)
   reader.finish()
 }

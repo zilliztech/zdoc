@@ -29,6 +29,9 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // The REST refresh pushes one new refresh branch per dispatch with a PAT and
   // opens a draft PR; it never pushes master or dev.
   ['rest-upstream-refresh.yml', new Set(['refresh'])],
+  // The CLI upstream refresh follows the same contract: one pin-bump branch per
+  // published release, opened as a master PR, never master or dev directly.
+  ['cli-upstream-refresh.yml', new Set(['refresh'])],
   // The GA4 404 remediation pushes one remediation branch per classified
   // batch with the same PAT (remediation job) and applies triage replies to
   // that branch (apply_reply job); it never pushes master or dev.
@@ -45,6 +48,14 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // The manual update/promote lane pushes one candidate branch per dispatch with a
   // PAT and opens a master PR; it never pushes master or dev.
   ['shared-docs-manual-update.yml', new Set(['lane'])],
+  // The cloud-pages refresh lane pushes one refresh branch per candidate with a PAT
+  // and opens a master PR; it never pushes master or dev.
+  ['shared-docs-cloud-pages-refresh.yml', new Set(['lane'])],
+  // The proposal adjudication executor (CA-WP7) applies a human's PR-comment decision and
+  // pushes it to that candidate branch only. The push lives in the internal reusable
+  // workflow because the per-lane concurrency lock is computed from the PR branch, which
+  // the issue_comment event exposes only after the gate resolves the pull request.
+  ['_shared-docs-adjudicate-apply.yml', new Set(['apply'])],
   ['sync-master-tooling-to-dev.yml', new Set(['sync'])],
 ]))
 const publishingWorkflows = new Set([
@@ -454,8 +465,274 @@ function validateSharedDocsWorkflow(workflow, source, file, errors) {
       })) fail('only best-effort infrastructure card steps may receive Feishu secrets and must honor the kill switch')
 }
 
-/** Manual-layout update/promote lane (design 10 WP12/WP13): one candidate PR per
- *  group and mode, delivered only through a PAT, never touching master or dev.
+function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
+  const fail = message => errors.push(`${file}: localized-docs ${message}`)
+  const jobs = workflow.jobs || {}
+  const stepsOf = job => jobs[job]?.steps || []
+  const step = (job, name) => stepsOf(job).find(item => item.name === name)
+  const run = (job, name) => String(step(job, name)?.run || '')
+  const allSteps = Object.values(jobs).flatMap(job => job.steps || [])
+
+  if (workflow.concurrency?.group !== 'localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}' ||
+      workflow.concurrency?.['cancel-in-progress'] !== true ||
+      workflow.concurrency?.queue !== undefined ||
+      Object.values(jobs).some(job => job.concurrency !== undefined)) {
+    fail('must use isolated per-PR and per-event concurrency without the production queue')
+  }
+
+  if (JSON.stringify(workflow.permissions) !== JSON.stringify({ contents: 'read' }) ||
+      Object.keys(jobs).join(',') !== 'validate' ||
+      jobs.validate?.permissions !== undefined ||
+      /\bsecrets\s*[.[\])]|\btoJSON\s*\(\s*secrets\b|\bgithub\s*(?:\.\s*token|\[\s*['"]token['"]\s*\])|\bGH_TOKEN\b|\bGITHUB_TOKEN\b|git push|report-card/i.test(source)) {
+    fail('must remain strictly read-only without secrets, tokens, or writers')
+  }
+
+  if (jobs.validate?.name !== 'localized-docs-validate' ||
+      jobs.validate?.if !== undefined ||
+      jobs.validate?.['timeout-minutes'] !== 30) {
+    fail('must define a single stable validate job with a 30-minute timeout')
+  }
+
+  const expectedTypes = ['opened', 'synchronize', 'reopened', 'ready_for_review', 'edited']
+  if (Object.keys(workflow.on || {}).sort().join(',') !== 'pull_request,workflow_dispatch' ||
+      JSON.stringify(workflow.on?.pull_request?.branches) !== JSON.stringify(['master']) ||
+      workflow.on?.pull_request?.paths !== undefined ||
+      workflow.on?.pull_request?.['paths-ignore'] !== undefined ||
+      JSON.stringify(workflow.on?.pull_request?.types) !== JSON.stringify(expectedTypes)) {
+    fail('must target master without top-level pull_request paths filters (using in-job change detection for required-check safety) with edited in pull_request types plus workflow_dispatch')
+  }
+
+  const inputs = workflow.on?.workflow_dispatch?.inputs || {}
+  if (['pr_number', 'source_sha', 'base_sha'].some(name => inputs[name]?.type !== 'string' || inputs[name]?.required !== true) ||
+      inputs.request_id?.type !== 'string' || inputs.request_id?.required !== false ||
+      workflow['run-name'] !== 'localized-docs-validate ${{ inputs.request_id || github.event.pull_request.number || inputs.pr_number }}') {
+    fail('dispatch must expose immutable identities and a discoverable request ID')
+  }
+
+  if (workflow.env?.GH_TOKEN !== undefined || /secrets\./.test(JSON.stringify(workflow.env || {})) ||
+      Object.values(jobs).some(job => job.env?.GH_TOKEN !== undefined || /secrets\./.test(JSON.stringify(job.env || {}))) ||
+      allSteps.some(item => /\$\{\{/.test(item.run || '')) ||
+      source.includes('github.event.pull_request.body')) {
+    fail('must isolate expressions in env and never interpolate PR body in shell scripts')
+  }
+
+  const identityStep = step('validate', 'Validate immutable PR identities')
+  const expectedIdentityEnv = {
+    PR_NUMBER: '${{ github.event.pull_request.number || inputs.pr_number }}',
+    SOURCE_SHA: '${{ github.event.pull_request.head.sha || inputs.source_sha }}',
+    BASE_SHA: '${{ github.event.pull_request.base.sha || inputs.base_sha }}',
+  }
+  const identityRun = run('validate', 'Validate immutable PR identities')
+  if (identityStep?.id !== 'identity' ||
+      Object.entries(expectedIdentityEnv).some(([key, value]) => identityStep.env?.[key] !== value) ||
+      !identityRun.includes('^[1-9][0-9]*$') ||
+      !identityRun.includes('^[0-9a-f]{40}$') ||
+      !identityRun.includes('test "$GITHUB_SHA" = "$SOURCE_SHA"')) {
+    fail('must validate immutable PR/SHA identities and bind dispatch to github.sha')
+  }
+
+  const checkouts = allSteps.filter(item => String(item.uses || '').startsWith('actions/checkout@'))
+  const headCheckout = step('validate', 'Check out exact PR head')
+  const steps = stepsOf('validate')
+  if (checkouts.length !== 1 ||
+      headCheckout?.uses !== 'actions/checkout@v5' ||
+      headCheckout?.with?.ref !== '${{ steps.identity.outputs.source_sha }}' ||
+      headCheckout?.with?.['persist-credentials'] !== false ||
+      steps.indexOf(headCheckout) <= steps.indexOf(identityStep)) {
+    fail('must check out exact immutable PR head after identity validation with persist-credentials disabled')
+  }
+
+  const detectStep = step('validate', 'Detect localized Chinese Guides changes')
+  const detectRun = run('validate', 'Detect localized Chinese Guides changes')
+  const unchangedStep = step('validate', 'Report unchanged localized Chinese Guides inputs')
+  const prBodyStep = step('validate', 'Extract PR body metadata')
+  const prBodyRun = run('validate', 'Extract PR body metadata')
+  const checkStep = step('validate', 'Validate localized Chinese Guides candidate')
+  const checkRun = run('validate', 'Validate localized Chinese Guides candidate')
+  if (detectStep?.id !== 'changes' ||
+      detectStep?.env?.SOURCE_SHA !== '${{ steps.identity.outputs.source_sha }}' ||
+      detectStep?.env?.BASE_SHA !== '${{ steps.identity.outputs.base_sha }}' ||
+      !detectRun.includes('node packages/docs-tooling/src/localized-docs/adapters/detect-changes.cjs') ||
+      steps.indexOf(detectStep) <= steps.indexOf(headCheckout) ||
+      steps.indexOf(detectStep) >= steps.indexOf(checkStep) ||
+      unchangedStep?.if !== "steps.changes.outputs.changed != 'true'") {
+    fail('must detect localized Chinese Guides input changes via detect-changes.cjs after checkout and short-circuit unchanged PRs cleanly')
+  }
+
+  if (prBodyStep?.id !== 'pr_body' ||
+      prBodyStep?.if !== "steps.changes.outputs.changed == 'true'" ||
+      !prBodyRun.includes('GITHUB_EVENT_PATH') ||
+      !prBodyRun.includes('localized-docs-pr-body.md') ||
+      steps.indexOf(prBodyStep) < 0 ||
+      steps.indexOf(prBodyStep) >= steps.indexOf(checkStep)) {
+    fail('must safely extract PR body from GITHUB_EVENT_PATH before running pr-check')
+  }
+
+  if (checkStep?.['continue-on-error'] === true ||
+      checkStep?.if !== "steps.changes.outputs.changed == 'true'" ||
+      checkStep?.env?.HAS_PR_BODY_FILE !== '${{ steps.pr_body.outputs.has_file }}' ||
+      !checkRun.includes('pnpm docs-tooling localized-docs pr-check') ||
+      !checkRun.includes('--root localized-docs/zh-CN/guides') ||
+      !checkRun.includes('--preview-out "$RUNNER_TEMP/localized-docs-preview"') ||
+      !checkRun.includes('--pr-body-file "$RUNNER_TEMP/localized-docs-pr-body.md"') ||
+      !checkRun.includes('exit "$status"') ||
+      !checkRun.includes('GITHUB_STEP_SUMMARY')) {
+    fail('must fail-closed invoke pnpm docs-tooling localized-docs pr-check with safe PR body and preview paths')
+  }
+
+  const uploadStep = step('validate', 'Upload dual-channel preview artifact')
+  if (uploadStep?.uses !== 'actions/upload-artifact@v6' ||
+      uploadStep?.if !== "${{ always() && steps.changes.outputs.changed == 'true' }}" ||
+      uploadStep?.with?.path !== '${{ runner.temp }}/localized-docs-preview' ||
+      uploadStep?.with?.['retention-days'] !== 14) {
+    fail('must upload read-only dual-channel preview artifact with 14-day retention')
+  }
+}
+
+function validateTranslateZhGuidesWorkflow(workflow, source, file, errors) {
+  const fail = message => errors.push(`${file}: translate-zh-guides ${message}`)
+  const jobs = workflow.jobs || {}
+  const stepsOf = job => jobs[job]?.steps || []
+  const step = (job, name) => stepsOf(job).find(item => item.name === name)
+  const run = (job, name) => String(step(job, name)?.run || '')
+  const allSteps = Object.values(jobs).flatMap(job => job.steps || [])
+
+  // 1. Triggers: weekday 08:00 CST schedule + safe workflow_dispatch (dry_run default true)
+  const triggerKeys = Object.keys(workflow.on || {}).sort().join(',')
+  const scheduleCrons = (workflow.on?.schedule || []).map(item => item?.cron)
+  const dispatchInputs = workflow.on?.workflow_dispatch?.inputs || {}
+  if (triggerKeys !== 'schedule,workflow_dispatch' ||
+      JSON.stringify(scheduleCrons) !== JSON.stringify(['0 0 * * 1-5']) ||
+      dispatchInputs.page?.type !== 'string' ||
+      dispatchInputs.dry_run?.type !== 'boolean' ||
+      dispatchInputs.dry_run?.default !== true ||
+      dispatchInputs.provider?.type !== 'string') {
+    fail('must keep weekday 08:00 CST schedule (0 0 * * 1-5) and workflow_dispatch with page, dry_run (default true), and provider')
+  }
+
+  // 2. Concurrency: independent translate-zh-guides group, never docs-production-dev
+  if (workflow.concurrency?.group !== 'translate-zh-guides' ||
+      workflow.concurrency?.['cancel-in-progress'] !== false ||
+      workflow.concurrency?.queue !== undefined ||
+      Object.values(jobs).some(job => job.concurrency !== undefined)) {
+    fail('must use independent concurrency group translate-zh-guides with cancel-in-progress: false and never acquire docs-production-dev')
+  }
+
+  // 3. Minimal permissions & exact job inventory
+  const expectedSchedulePerms = { contents: 'write', 'pull-requests': 'write', actions: 'write' }
+  const expectedDigestPerms = { contents: 'read' }
+  const permsEqual = (actual, expected) => {
+    if (!actual || typeof actual !== 'object') return false
+    const aKeys = Object.keys(actual).sort()
+    const eKeys = Object.keys(expected).sort()
+    return aKeys.length === eKeys.length && aKeys.every((k, i) => k === eKeys[i] && actual[k] === expected[k])
+  }
+  if (!permsEqual(workflow.permissions, { contents: 'read' }) ||
+      Object.keys(jobs).join(',') !== 'schedule,daily_digest' ||
+      !permsEqual(jobs.schedule?.permissions, expectedSchedulePerms) ||
+      !permsEqual(jobs.daily_digest?.permissions, expectedDigestPerms)) {
+    fail('must declare minimal top-level contents: read and exact job permissions for schedule and daily_digest')
+  }
+
+  // 4. Timeouts & checkout hygiene
+  if (jobs.schedule?.['timeout-minutes'] !== 45 || jobs.daily_digest?.['timeout-minutes'] !== 10) {
+    fail('must keep bounded job timeouts (schedule: 45, daily_digest: 10)')
+  }
+  const checkouts = allSteps.filter(item => String(item.uses || '').startsWith('actions/checkout@'))
+  if (checkouts.length < 2 || checkouts.some(item => item.uses !== 'actions/checkout@v5' || item.with?.['persist-credentials'] !== false)) {
+    fail('every checkout must use actions/checkout@v5 with persist-credentials: false')
+  }
+
+  // 5. No untrusted expression interpolation in shell run blocks & no direct git push to master/dev
+  if (allSteps.some(item => /\$\{\{/.test(item.run || ''))) {
+    fail('must pass GitHub expressions through step env rather than interpolating into shell run blocks')
+  }
+  if (/\bgit\s+(?:-C\s+\S+\s+)?push\b/.test(source) || /refs\/heads\/(?:master|dev)\b/.test(
+    allSteps.map(item => String(item.run || '')).filter(text => /\bpush\b/.test(text)).join('\n'),
+  )) {
+    fail('must never push directly to master or dev from workflow shell scripts; branch delivery is mediated by localized-docs schedule')
+  }
+
+  // 6. Schedule step wiring: localized-docs schedule + localized-docs-validate.yml dispatch
+  const validateInputsStep = step('schedule', 'Validate dispatch inputs')
+  const validateInputsRun = run('schedule', 'Validate dispatch inputs')
+  if (!validateInputsStep ||
+      !validateInputsRun.includes('^[a-z0-9]+(-[a-z0-9]+)*$') ||
+      !validateInputsRun.includes('"$INPUT_PROVIDER" == fake || "$INPUT_PROVIDER" == openai')) {
+    fail('must validate page slug and provider inputs before execution')
+  }
+
+  const scanStep = step('schedule', 'Scan localized zh-CN Guides and maintain rolling PRs')
+  const scanRun = run('schedule', 'Scan localized zh-CN Guides and maintain rolling PRs')
+  if (!scanStep ||
+      scanStep.id !== 'scan' ||
+      scanStep['continue-on-error'] === true ||
+      scanStep.env?.ZDOC_DRAFT_LLM_BASE_URL !== "${{ vars.ZDOC_DRAFT_LLM_BASE_URL || vars.TRANSLATION_AGENT_BASE_URL || '' }}" ||
+      scanStep.env?.ZDOC_DRAFT_LLM_MODEL !== "${{ vars.ZDOC_DRAFT_LLM_MODEL || vars.TRANSLATION_AGENT_MODEL || '' }}" ||
+      scanStep.env?.ZDOC_DRAFT_LLM_API_KEY !== "${{ secrets.ZDOC_DRAFT_LLM_API_KEY || secrets.TRANSLATION_AGENT_API_KEY || '' }}" ||
+      !scanRun.includes('localized-docs schedule') ||
+      !scanRun.includes('--root localized-docs/zh-CN/guides') ||
+      !scanRun.includes('--base-branch master') ||
+      !scanRun.includes('--manual-state-file "$manual_state_file"') ||
+      !scanRun.includes('--validation-workflow localized-docs-validate.yml') ||
+      scanRun.includes('--no-dispatch-validate')) {
+    fail('must invoke localized-docs schedule targeting master with credential fallbacks, manual dedup state, and localized-docs-validate.yml dispatch enabled')
+  }
+
+  const digestSerialized = JSON.stringify(jobs.daily_digest || {})
+  if (/\bZDOC_DRAFT_LLM_API_KEY\b|\bTRANSLATION_AGENT_API_KEY\b/.test(digestSerialized)) {
+    fail('must isolate draft LLM secrets out of the daily_digest job')
+  }
+
+  // 7. Feishu kill switch & secret isolation (only best-effort report-card steps in daily_digest)
+  const killSwitchExpr = "${{ vars.FEISHU_NOTIFICATIONS_DISABLED || '' }}"
+  if (workflow.env?.FEISHU_NOTIFICATIONS_DISABLED !== killSwitchExpr) {
+    fail('must honor FEISHU_NOTIFICATIONS_DISABLED kill switch at workflow env')
+  }
+
+  const digestCardSteps = [
+    'Create daily zh-CN Guides digest card',
+    'Attach daily zh-CN Guides digest note',
+    'Finish daily zh-CN Guides digest card',
+  ]
+  const scheduleSerialized = JSON.stringify(jobs.schedule || {})
+  if (/\bAPP_ID\b|\bAPP_SECRET\b|\bFEISHU_HOST\b|report-card/.test(scheduleSerialized)) {
+    fail('must isolate Feishu secrets and report-card calls out of the schedule job')
+  }
+  const digestJob = jobs.daily_digest
+  if (digestJob?.needs !== 'schedule' ||
+      digestJob?.if !== "${{ needs.schedule.result == 'success' && needs.schedule.outputs.should_notify == 'true' && needs.schedule.outputs.dry_run != 'true' }}") {
+    fail('daily_digest must run only after a successful non-dry-run schedule job with should_notify == true')
+  }
+  const digestNoteRun = run('daily_digest', 'Attach daily zh-CN Guides digest note')
+  if (!digestNoteRun.includes('--file tmp/zh-guides-schedule/digest-note.md')) {
+    fail('daily digest note must use repository-relative path tmp/zh-guides-schedule/digest-note.md')
+  }
+  for (const [jobName, job] of Object.entries(jobs)) {
+    for (const item of job.steps || []) {
+      const serialized = JSON.stringify(item)
+      const touchesFeishuSecrets = /\bAPP_ID\b|\bAPP_SECRET\b/.test(serialized)
+      if (touchesFeishuSecrets && (jobName !== 'daily_digest' || !digestCardSteps.includes(item.name))) {
+        fail('only best-effort report-card steps in daily_digest may receive Feishu secrets')
+      }
+    }
+  }
+  for (const name of digestCardSteps) {
+    const item = step('daily_digest', name)
+    if (!item ||
+        item['continue-on-error'] !== true ||
+        item.env?.FEISHU_NOTIFICATIONS_DISABLED !== killSwitchExpr ||
+        !/pnpm docs-tooling report-card (?:create|note|finish)/.test(item.run || '')) {
+      fail('every daily digest report-card step must be best-effort and honor FEISHU_NOTIFICATIONS_DISABLED')
+    }
+  }
+}
+
+/** Manual-layout update/promote lane (design 10 WP12/WP13 + CA-WP0c): discovers
+ *  every registered manual-layout group on schedule (or validates one explicit group
+ *  on dispatch), fans out independently per group with fail-fast: false, enforces
+ *  single-flight open-PR gating inside each per-group concurrency lock, and delivers
+ *  at most one candidate PR per group through a PAT without touching master or dev.
  *  Publish-surface safety: a removal that would retire a live route blocks the lane
  *  before staging, additions ride behind exclude entries plus deferred ledger entries,
  *  and the model stage drafts advisory proposals only — humans decide. */
@@ -466,43 +743,91 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   const step = (job, name) => stepsOf(job).find(item => item.name === name)
   const run = (job, name) => String(step(job, name)?.run || '')
   const modeFallback = "${{ inputs.mode || 'update' }}"
-  const groupFallback = "${{ inputs.group || 'node' }}"
   const baseFallback = "${{ inputs.base_ref || 'master' }}"
+  const proceedGuard = "steps.single_flight.outputs.proceed == 'true'"
   if (JSON.stringify(Object.keys(workflow.on || {}).sort()) !== JSON.stringify(['schedule', 'workflow_dispatch'])) {
     fail('must keep the scheduled update and dispatch-only lane triggers')
   }
   const dispatch = workflow.on?.workflow_dispatch?.inputs || {}
-  if (JSON.stringify(Object.keys(dispatch).sort()) !== JSON.stringify(['base_ref', 'draft_pr', 'group', 'mode']) ||
+  if (JSON.stringify(Object.keys(dispatch).sort()) !== JSON.stringify(['base_ref', 'draft_pr', 'group', 'mode', 'stage_cloud_patches']) ||
       dispatch.mode?.default !== 'update' || dispatch.group?.default !== 'node' || dispatch.base_ref?.default !== 'master' ||
-      dispatch.draft_pr?.default !== 'true') fail('must keep the default update/node/master/draft dispatch inputs')
-  if (workflow.concurrency?.group !== `shared-docs-manual-update-${modeFallback}-${groupFallback}` ||
+      dispatch.draft_pr?.default !== 'true' || dispatch.stage_cloud_patches?.default !== 'true') {
+    fail('must keep the default update/node/master/draft dispatch inputs with cloud-patch staging on')
+  }
+  const expectedWorkflowConcurrency = "shared-docs-manual-update-${{ github.event_name == 'workflow_dispatch' && format('dispatch-{0}', inputs.group) || 'schedule' }}"
+  if (workflow.concurrency?.group !== expectedWorkflowConcurrency ||
       workflow.concurrency?.['cancel-in-progress'] !== false || workflow.concurrency?.queue !== undefined) {
-    fail('must serialize lane runs per mode and group without the production queue')
+    fail('must serialize schedule runs and per-group dispatches without the production queue')
   }
   if (JSON.stringify(workflow.permissions) !== JSON.stringify({contents: 'read'}) ||
-      JSON.stringify(jobs.gate?.permissions) !== JSON.stringify({contents: 'read', 'pull-requests': 'read'}) ||
-      JSON.stringify(jobs.lane?.permissions) !== JSON.stringify({contents: 'read'}) || jobs.lane?.needs !== 'gate' ||
-      jobs.lane?.if !== "needs.gate.outputs.proceed == 'true'") {
-    fail('gate and lane must stay least-privileged with the lane behind the single-flight gate')
+      JSON.stringify(Object.keys(jobs)) !== JSON.stringify(['discover', 'lane']) ||
+      JSON.stringify(jobs.discover?.permissions) !== JSON.stringify({contents: 'read'}) ||
+      JSON.stringify(jobs.lane?.permissions) !== JSON.stringify({contents: 'read', 'pull-requests': 'read'}) ||
+      jobs.discover?.outputs?.groups !== '${{ steps.groups.outputs.groups }}' ||
+      jobs.lane?.needs !== 'discover') {
+    fail('discover and lane must stay least-privileged with lane wired to discover outputs')
   }
-  const gateEnv = jobs.gate?.env || {}
-  if (gateEnv.GH_TOKEN !== '${{ github.token }}' || gateEnv.MODE !== modeFallback || gateEnv.GROUP !== groupFallback || gateEnv.BASE_REF !== baseFallback) {
-    fail('gate identity must fall back to the scheduled update/node/master defaults')
+  if (jobs.lane?.strategy?.['fail-fast'] !== false ||
+      jobs.lane?.strategy?.matrix?.group !== '${{ fromJSON(needs.discover.outputs.groups) }}') {
+    fail('lane must fan out across discovered groups with fail-fast: false')
   }
-  const gateCheckout = step('gate', 'Check out pinned master for the layout gate')
-  if (gateCheckout?.with?.ref !== '${{ github.sha }}' || gateCheckout?.with?.['persist-credentials'] !== false) {
-    fail('the gate must check out the pinned master without credential persistence')
+  if (jobs.lane?.concurrency?.group !== 'shared-docs-manual-lane-${{ matrix.group }}' ||
+      jobs.lane?.concurrency?.['cancel-in-progress'] !== false || jobs.lane?.concurrency?.queue !== undefined) {
+    fail('lane must serialize per matrix group without cancellation or the production queue')
   }
-  const guard = run('gate', 'Validate the dispatch inputs before any upstream access')
+  const discoverEnv = jobs.discover?.env || {}
+  if (discoverEnv.EVENT_NAME !== '${{ github.event_name }}' || discoverEnv.MODE !== modeFallback ||
+      discoverEnv.GROUP !== "${{ inputs.group || '' }}" || discoverEnv.BASE_REF !== baseFallback) {
+    fail('discover identity must bind event name, mode, optional dispatch group and master base')
+  }
+  const discoverCheckout = step('discover', 'Check out pinned master for group discovery')
+  if (discoverCheckout?.with?.ref !== '${{ github.sha }}' || discoverCheckout?.with?.['persist-credentials'] !== false) {
+    fail('discover must check out the pinned master without credential persistence')
+  }
+  const discoverGuard = run('discover', 'Validate the dispatch inputs before discovery')
+  if (!discoverGuard.includes("test -f \"shared-docs/$GROUP/manual.yaml\"") || !discoverGuard.includes("== master") ||
+      !discoverGuard.includes('^[a-z0-9]+(-[a-z0-9]+)*$') || !discoverGuard.includes('== update || "$MODE" == promote')) {
+    fail('discover must require a manual-layout group on dispatch, a slug group, master base and a known mode')
+  }
+  const discoverGroupsStep = step('discover', 'Discover manual-layout groups')
+  const discoverGroupsRun = run('discover', 'Discover manual-layout groups')
+  if (discoverGroupsStep?.id !== 'groups' ||
+      !discoverGroupsRun.includes('node scripts/docs-workflow/discover-manual-groups.js --group "$GROUP"') ||
+      !/node scripts\/docs-workflow\/discover-manual-groups\.js(?:\s*\)|\s*$)/m.test(discoverGroupsRun) ||
+      !discoverGroupsRun.includes('jq -ce ') ||
+      !discoverGroupsRun.includes('groups=%s')) {
+    fail('discover must invoke discover-manual-groups.js in passthrough mode on dispatch and full discovery mode on schedule')
+  }
+  const laneEnv = jobs.lane?.env || {}
+  if (laneEnv.GH_TOKEN !== undefined || laneEnv.MODE !== modeFallback ||
+      laneEnv.GROUP !== '${{ matrix.group }}' || laneEnv.BASE_REF !== baseFallback) {
+    fail('lane identity must bind matrix.group with update/master defaults and keep GH_TOKEN out of job-level env')
+  }
+  const guard = run('lane', 'Validate the dispatch inputs before any upstream access')
   if (!guard.includes("test -f \"shared-docs/$GROUP/manual.yaml\"") || !guard.includes("== master") ||
       !guard.includes('^[a-z0-9]+(-[a-z0-9]+)*$') || !guard.includes('== update || "$MODE" == promote')) {
-    fail('the gate must require a manual-layout group, a slug group, master base and a known mode')
+    fail('the lane gate must require a manual-layout group, a slug group, master base and a known mode')
   }
-  const flight = run('gate', 'Gate the single-flight lane per group')
-  if (!flight.includes('--state open --limit 500 --json headRefName') ||
+  const flightStep = step('lane', 'Gate the single-flight lane per group')
+  const flight = run('lane', 'Gate the single-flight lane per group')
+  if (flightStep?.id !== 'single_flight' || flightStep?.env?.GH_TOKEN !== '${{ github.token }}' ||
+      !flight.includes('--state open --limit 500 --json headRefName') ||
       !flight.includes('grep -E "^shared-docs-(update|promote)/${GROUP}-[0-9a-f]{7,40}$"') ||
       !flight.includes("echo 'proceed=false' >> \"$GITHUB_OUTPUT\"")) {
-    fail('the single-flight gate must match open candidate branches per group across both modes')
+    fail('the single-flight gate must run per group with step-scoped github.token and match open candidate branches across both modes')
+  }
+  const gatedSteps = [
+    'Install pnpm',
+    'Set up Node.js',
+    'Install tooling',
+    'Read public source configuration',
+    'Clone complete tracking history',
+    'Check out read-only upstream dev snapshot',
+    'Prepare the lane candidate',
+    'Classify the lane result',
+  ]
+  if (gatedSteps.some(name => step('lane', name)?.if !== proceedGuard)) {
+    fail('every lane work step must stay gated behind the per-group single-flight check')
   }
   const checkouts = Object.values(jobs).flatMap(job => job.steps || []).filter(item => String(item.uses || '').startsWith('actions/checkout@'))
   if (checkouts.some(item => item.uses !== 'actions/checkout@v5' || item.with?.['persist-credentials'] !== false)) {
@@ -527,17 +852,18 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   }
   const classify = run('lane', 'Classify the lane result')
   if (!classify.includes("jq -e '.blocked == true'") || !classify.includes("echo 'result=blocked'") ||
-      !classify.includes("echo 'result=up-to-date'") || !classify.includes("echo 'result=candidate'")) {
-    fail('the lane must classify blocked, up-to-date and candidate outcomes from the authenticated report')
+      !classify.includes("echo 'result=up-to-date'") || !classify.includes("jq -e '.noop == true'") ||
+      !classify.includes("echo 'result=no-op'") || !classify.includes("echo 'result=candidate'")) {
+    fail('the lane must classify blocked, up-to-date, no-op and candidate outcomes from the authenticated report')
   }
   const blocked = run('lane', 'Report the blocked surface')
-  if (step('lane', 'Report the blocked surface')?.if !== "steps.classify.outputs.result == 'blocked'" ||
+  if (step('lane', 'Report the blocked surface')?.if !== `${proceedGuard} && steps.classify.outputs.result == 'blocked'` ||
       !blocked.includes("jq -r '.removedPublished[]'") || !blocked.includes('exit 1')) {
     fail('a blocked surface must fail the lane without staging anything and list the retired-live-route removals')
   }
   const decideStep = step('lane', 'Draft the advisory proposals')
   const decide = run('lane', 'Draft the advisory proposals')
-  if (decideStep?.if !== "steps.classify.outputs.result == 'candidate' && env.MODE == 'update'") {
+  if (decideStep?.if !== `${proceedGuard} && steps.classify.outputs.result == 'candidate' && env.MODE == 'update'`) {
     fail('the advisory stage must run only for update-mode candidates: the promote report carries no surface counts')
   }
   const decideEnv = decideStep?.env || {}
@@ -552,20 +878,58 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
     fail('the advisory stage must skip zero-pending runs, preflight the wiring vars and run the gated decide script')
   }
   const merge = run('lane', 'Merge the advisory proposals')
-  if (step('lane', 'Merge the advisory proposals')?.if !== "steps.classify.outputs.result == 'candidate'" ||
+  if (step('lane', 'Merge the advisory proposals')?.if !== `${proceedGuard} && steps.classify.outputs.result == 'candidate'` ||
       !merge.includes('shared-docs-manual-merge-proposals.js') || !merge.includes('[ -f "$out/proposals.jsonl" ]')) {
     fail('proposal landing must be deterministic and absent when the advisory stage drafted nothing')
   }
+  const cloudStep = step('lane', 'Draft cloud-content proposals')
+  const cloud = run('lane', 'Draft cloud-content proposals')
+  if (cloudStep?.if !== `${proceedGuard} && steps.classify.outputs.result == 'candidate' && env.MODE == 'update'`) {
+    fail('the cloud-content stage must run only for update-mode candidates')
+  }
+  const cloudEnv = cloudStep?.env || {}
+  if (cloudEnv.AGENTIC_PROVIDER_API_KEY !== decideEnv.AGENTIC_PROVIDER_API_KEY ||
+      cloudEnv.REST_UPSTREAM_AGENT_MODEL !== decideEnv.REST_UPSTREAM_AGENT_MODEL ||
+      cloudEnv.REST_UPSTREAM_AGENT_BASE_URL !== decideEnv.REST_UPSTREAM_AGENT_BASE_URL) {
+    fail('the cloud-content stage must use the same provisioned gateway chain as the advisory stage')
+  }
+  if (!cloud.includes('shared-docs-manual-cloud-propose.js') || !cloud.includes('--lane-report "$out/report.json"') ||
+      !cloud.includes('--report-out "$out/cloud-propose-report.json"') ||
+      !cloud.includes('--api-key-env AGENTIC_PROVIDER_API_KEY') ||
+      !cloud.includes('test -n "$REST_UPSTREAM_AGENT_MODEL"') || !cloud.includes('test -n "$REST_UPSTREAM_AGENT_BASE_URL"')) {
+    fail('the cloud-content stage must preflight its wiring vars and run the degrade-safe propose script')
+  }
+  if (cloud.includes('addedPending')) {
+    fail('the cloud-content stage must not inherit the advisory pending-additions gate: it reviews changed pages')
+  }
+  const stageCloudStep = step('lane', 'Stage the validated cloud fragments')
+  const stageCloud = run('lane', 'Stage the validated cloud fragments')
+  if (stageCloudStep?.if !== `${proceedGuard} && steps.apply.outputs.result == 'staged' && env.MODE == 'update'`) {
+    fail('the cloud fragment staging gate must run only after a staged update candidate')
+  }
+  if (!stageCloud.includes('shared-docs-manual-stage-cloud-patches.js') ||
+      !stageCloud.includes('[ -f "$out/cloud-proposals.json" ]') ||
+      !stageCloud.includes('--shared-docs "shared-docs/$GROUP"') ||
+      !stageCloud.includes('--dev .shared-docs-dev') || !stageCloud.includes('args+=(--stage)') ||
+      !stageCloud.includes('[ "$STAGE_CLOUD_PATCHES" = true ]')) {
+    fail('the staging gate must stay off by default and treat an absent proposal artifact as a clean skip')
+  }
   const laneStepNames = stepsOf('lane').map(item => item.name)
   const position = name => laneStepNames.indexOf(name)
-  if (position('Draft the advisory proposals') > position('Merge the advisory proposals') ||
-      position('Merge the advisory proposals') > position('Apply the candidate to the group')) {
-    fail('proposals must be drafted and merged before the candidate is applied')
+  if (position('Gate the single-flight lane per group') > position('Install pnpm') ||
+      position('Draft the advisory proposals') > position('Draft cloud-content proposals') ||
+      position('Draft cloud-content proposals') > position('Merge the advisory proposals') ||
+      position('Merge the advisory proposals') > position('Apply the candidate to the group') ||
+      position('Apply the candidate to the group') > position('Stage the validated cloud fragments') ||
+      position('Stage the validated cloud fragments') > position('Deliver the candidate as a PR')) {
+    fail('single-flight gating must precede install, proposals must be drafted and merged before the candidate is applied, and cloud fragments must stage before delivery')
   }
+  const applyStep = step('lane', 'Apply the candidate to the group')
   const apply = run('lane', 'Apply the candidate to the group')
-  if (!apply.includes('grep -Eq "^next: [0-9a-f]{40}$"') || !apply.includes('grep -Eq "^current: [0-9a-f]{40}$"') ||
+  if (applyStep?.if !== `${proceedGuard} && steps.classify.outputs.result == 'candidate'` ||
+      !apply.includes('grep -Eq "^next: [0-9a-f]{40}$"') || !apply.includes('grep -Eq "^current: [0-9a-f]{40}$"') ||
       !apply.includes('git add -- ') || /git add -A|git add \./.test(apply)) {
-    fail('candidate application must authenticate the lock identity and stage explicit paths only')
+    fail('candidate application must stay single-flight gated, authenticate the lock identity and stage explicit paths only')
   }
   if (!apply.includes('if [ -f "$out/manual.yaml" ]') || !apply.includes('if [ -f "$out/ledger.json" ]') ||
       !apply.includes('staged_paths=') || !apply.includes('git add -- "${staged_paths[@]}"')) {
@@ -573,8 +937,9 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   }
   const deliverStep = step('lane', 'Deliver the candidate as a PR')
   const deliver = run('lane', 'Deliver the candidate as a PR')
-  if (deliverStep?.env?.SHARED_DOCS_UPDATE_PAT !== '${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}') {
-    fail('delivery credentials must flow only through the delivery step env')
+  if (deliverStep?.if !== `${proceedGuard} && steps.apply.outputs.result == 'staged'` ||
+      deliverStep?.env?.SHARED_DOCS_UPDATE_PAT !== '${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}') {
+    fail('delivery must stay single-flight gated and credentials must flow only through the delivery step env')
   }
   if (!deliver.includes('if [ -z "$SHARED_DOCS_UPDATE_PAT" ]') || !deliver.includes('exit 1') ||
       !deliver.includes('Provision the PAT and re-dispatch')) {
@@ -592,12 +957,98 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
       !deliver.includes("jq -r '.summary.degraded'")) {
     fail('the candidate PR body must surface the pairing and any advisory degradation loudly')
   }
-  if (!run('lane', 'Summarize the lane outcome').includes('[ "$CLASSIFY_RESULT" = blocked ]')) {
-    fail('the lane summary must report the blocked outcome and point at the adjudication recipe')
+  if (!deliver.includes('pr_body_budget=60000') || !deliver.includes('append_pr_section "$CANDIDATE_OUT/cloud-proposals.md"') ||
+      !deliver.includes('append_pr_section "$CANDIDATE_OUT/cloud-patch-staging.md"') || !deliver.includes('PR body truncated')) {
+    fail('the candidate PR body must append the cloud-content sections under the PR-body budget with a truncation notice')
   }
-  if (step('lane', 'Retain the lane evidence')?.if !== 'always()') {
-    fail('lane evidence must be retained even when the lane fails')
+  const summary = run('lane', 'Summarize the lane outcome')
+  if (!summary.includes('[ "$CLASSIFY_RESULT" = blocked ]') || !summary.includes('[ "$CLASSIFY_RESULT" = no-op ]')) {
+    fail('the lane summary must report the blocked outcome and point at the adjudication recipe, and must explain the zero-diff no-op outcome')
   }
+  const retainStep = step('lane', 'Retain the lane evidence')
+  if (retainStep?.if !== `always() && ${proceedGuard}` ||
+      !String(retainStep?.with?.name || '').includes('${{ matrix.group }}')) {
+    fail('lane evidence must be retained per matrix group even when the lane fails')
+  }
+}
+
+const PERMISSION_LEVELS = Object.freeze({ none: 0, read: 1, write: 2 })
+
+/**
+ * A called workflow's `GITHUB_TOKEN` can only be reduced by its caller, never elevated. When a
+ * called job asks for a permission the caller job does not grant, GitHub rejects the whole run
+ * at startup before a single job starts ("requesting 'pull-requests: read', but is only allowed
+ * 'pull-requests: none'"), which is invisible in normal CI because such workflows are usually
+ * dispatch-only. Check every local `uses:` call against the permissions its callee requests,
+ * treating the calling job's `permissions` (falling back to the workflow's) as the ceiling.
+ */
+function reusableCallPermissionErrors(directory, files) {
+  const errors = []
+  const load = file => {
+    try {
+      return yaml.load(fs.readFileSync(path.join(directory, file), 'utf8'))
+    } catch {
+      return undefined
+    }
+  }
+  for (const file of files) {
+    const workflow = load(file)
+    for (const [jobName, job] of Object.entries(workflow?.jobs ?? {})) {
+      if (typeof job?.uses !== 'string') continue
+      const local = /^\.\/\.github\/workflows\/(.+?)(?:@.*)?$/.exec(job.uses)
+      if (!local) continue
+      const calledFile = local[1]
+      const called = load(calledFile)
+      if (called === undefined) {
+        errors.push(`${file}: job ${jobName} calls ${calledFile}, which is not a readable local reusable workflow`)
+        continue
+      }
+      const requested = new Map()
+      for (const calledJob of Object.values(called.jobs ?? {})) {
+        for (const [permission, level] of Object.entries(calledJob?.permissions ?? called.permissions ?? {})) {
+          requested.set(permission, Math.max(requested.get(permission) ?? 0, PERMISSION_LEVELS[level] ?? 0))
+        }
+      }
+      const granted = job.permissions ?? workflow.permissions ?? {}
+      for (const [permission, level] of requested) {
+        if ((PERMISSION_LEVELS[granted[permission]] ?? 0) >= level) continue
+        const wanted = level >= PERMISSION_LEVELS.write ? 'write' : 'read'
+        errors.push(`${file}: job ${jobName} calls ${calledFile}, which requests ${permission}: ${wanted}, but the caller job grants ${permission}: ${granted[permission] ?? 'none'}; a reusable workflow can only reduce its caller's token permissions`)
+      }
+    }
+  }
+  return errors
+}
+
+/**
+ * `actions/setup-node@v5` enables package-manager caching by default and probes the package
+ * manager before any step runs. This repository declares pnpm in `package.json`, so a job that
+ * sets up Node without `pnpm/action-setup` before it dies with "Unable to locate executable
+ * file: pnpm" (CA-WP7 live-fire, 2026-12-05). A job either installs pnpm first or opts out of
+ * the cache explicitly.
+ */
+function setupNodePackageManagerErrors(directory, files) {
+  const errors = []
+  for (const file of files) {
+    let workflow
+    try {
+      workflow = yaml.load(fs.readFileSync(path.join(directory, file), 'utf8'))
+    } catch {
+      continue
+    }
+    for (const [jobName, job] of Object.entries(workflow?.jobs ?? {})) {
+      const steps = Array.isArray(job?.steps) ? job.steps : []
+      const index = steps.findIndex(step => typeof step?.uses === 'string' && /^actions\/setup-node@/.test(step.uses))
+      if (index < 0) continue
+      const options = steps[index].with ?? {}
+      if (options['package-manager-cache'] === false || options.cache === false || options.cache === '') continue
+      const installed = steps.slice(0, index).some(step => typeof step?.uses === 'string' && /^pnpm\/action-setup@/.test(step.uses))
+      if (!installed) {
+        errors.push(`${file}: job ${jobName} runs actions/setup-node with package-manager caching but no pnpm/action-setup before it; setup-node v5 probes pnpm and fails with "Unable to locate executable file: pnpm"`)
+      }
+    }
+  }
+  return errors
 }
 
 function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
@@ -605,6 +1056,9 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
   const files = fs.readdirSync(directory).filter(file => /\.ya?ml$/.test(file)).sort()
   const sourcePublicationWorkflows = new Set(['_fetch-content-group.yml', '_fetch-guides-sources.yml', '_assemble-guides.yml'])
   const scriptsRoot = options.scriptsRoot || path.join(process.cwd(), 'scripts', 'docs-workflow')
+
+  errors.push(...reusableCallPermissionErrors(directory, files))
+  errors.push(...setupNodePackageManagerErrors(directory, files))
 
   if (files.includes('fetch-docs.yml')) {
     const transactionSource = fs.readFileSync(path.join(scriptsRoot, 'fetch-reference-reconciliation.js'), 'utf8')
@@ -718,6 +1172,8 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       errors.push(`${file}: declare explicit top-level permissions`)
     }
     if (file === 'shared-docs-lock.yml' || file === 'shared-docs-validate.yml') validateSharedDocsWorkflow(workflow, source, file, errors)
+    if (file === 'localized-docs-validate.yml') validateLocalizedDocsWorkflow(workflow, source, file, errors)
+    if (file === 'translate-zh-guides.yml') validateTranslateZhGuidesWorkflow(workflow, source, file, errors)
     if (file === 'shared-docs-manual-update.yml') validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors)
     const primaryJobs = Object.values(workflow.jobs || {}).filter(job => job?.['runs-on'])
     if (primaryJobs.some(job => !Number.isFinite(job?.['timeout-minutes']))) {
@@ -774,7 +1230,10 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       errors.push(`${file}: validation workflow must be read-only`)
     }
 
-    if (!file.startsWith('_')) {
+    // Reusable (`_`-prefixed) workflows are checked too: a writer must never be able to hide
+    // behind the filename. Every reusable workflow that pushes declares its writer job in the
+    // same inventory as the public ones.
+    {
       const allowed = TOP_LEVEL_DIRECT_PUSH_JOBS.get(file) || new Set()
       const directPushJobs = []
       for (const [jobName, job] of Object.entries(workflow.jobs || {})) {
@@ -804,14 +1263,15 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       if (classifierCheckout?.uses !== 'actions/checkout@v5' ||
           classifierCheckout?.with?.['fetch-depth'] !== 2 ||
           classifierCheckout?.with?.['sparse-checkout'] !== 'deploy/contracts' ||
-          String(comparisonFetch?.if || '').trim() !== "${{ github.event_name != 'workflow_dispatch' || inputs.site == 'auto' }}" ||
+          String(comparisonFetch?.if || '').trim() !== "${{ github.event_name != 'workflow_dispatch' || inputs.site == 'auto' || (inputs.site == 'all' && inputs.base_sha != '') }}" ||
           comparisonFetch?.env?.BASE_SHA !== '${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}' ||
-          !/\[\[ "\$BASE_SHA" =~ \^\[0-9a-f\]\{40\}\$ \]\]/.test(comparisonRun) ||
-          !/\[\[ ! "\$BASE_SHA" =~ \^0\{40\}\$ \]\][\s\S]*git cat-file -e "\$BASE_SHA\^\{commit\}"/.test(comparisonRun) ||
-          !/git fetch --no-tags --filter=blob:none --depth=1 origin -- "\$BASE_SHA"/.test(comparisonRun)) {
+          comparisonFetch?.env?.PR_HEAD_SHA !== '${{ github.event.pull_request.head.sha }}' ||
+          !/\[\[ "\$base_sha" =~ \^\[0-9a-f\]\{40\}\$ \]\]/.test(comparisonRun) ||
+          !/\[\[ ! "\$base_sha" =~ \^0\{40\}\$ \]\][\s\S]*git cat-file -e "\$base_sha\^\{commit\}"/.test(comparisonRun) ||
+          !/git fetch --no-tags --filter=blob:none --depth=1 origin -- "\$base_sha"/.test(comparisonRun)) {
         errors.push(`${file}: classifier must use a shallow sparse checkout and exact comparison-base fetch`)
       }
-      for (const jobName of ['build_en', 'build_zh_cn', 'reference_coverage']) {
+      for (const jobName of ['build_en', 'build_zh_cn']) {
         const steps = workflow.jobs?.[jobName]?.steps || []
         const checkout = steps.find(step => step?.uses === 'actions/checkout@v5')
         const sourceFetch = steps.find(step => step?.name === 'Fetch immutable Reference source commit')
@@ -840,10 +1300,16 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       }
       const referenceCommand = 'pnpm docs-tooling validate-reference --site zh-CN'
       const zhBuildRuns = (workflow.jobs?.build_zh_cn?.steps || []).map(step => String(step?.run || '').trim())
-      const referenceRuns = (workflow.jobs?.reference_coverage?.steps || []).map(step => String(step?.run || '').trim())
+      const referenceJob = workflow.jobs?.reference_coverage
+      const referenceNeeds = Array.isArray(referenceJob?.needs) ? referenceJob.needs : []
+      const referenceRuns = (referenceJob?.steps || []).map(step => String(step?.run || '').trim()).join('\n')
       const referenceIndex = zhBuildRuns.indexOf(referenceCommand)
       const zhBuildIndex = zhBuildRuns.indexOf('pnpm build:zh-CN')
-      if (referenceIndex < 0 || zhBuildIndex < 0 || referenceIndex > zhBuildIndex || !referenceRuns.includes(referenceCommand)) {
+      if (referenceIndex < 0 || zhBuildIndex < 0 || referenceIndex > zhBuildIndex ||
+          !referenceNeeds.includes('build_zh_cn') ||
+          !/always\(\)/.test(String(referenceJob?.if || '')) ||
+          referenceJob?.env?.ZH_CN_RESULT !== '${{ needs.build_zh_cn.result }}' ||
+          !/test "\$ZH_CN_RESULT" = success/.test(referenceRuns)) {
         errors.push(`${file}: Chinese Reference validation must run before the Chinese build and in focused coverage`)
       }
       const englishReferenceCommand = 'pnpm docs-tooling validate-reference --site en'
@@ -1239,6 +1705,15 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       if (!(validateIndex >= 0 && validateIndex < selectIndex && selectIndex < createIndex && createIndex < saveIndex && saveIndex < reportIndex)) {
         errors.push(`${file}: Guides v5 generation must follow combined validation and promoted snapshot selection before save and reporting`)
       }
+      const finalizeLocalizedIndex = stepIndex('Finalize localized Chinese Guides publication')
+      const finalizeLocalizedStep = steps[finalizeLocalizedIndex]
+      if (finalizeLocalizedIndex < 0 ||
+          finalizeLocalizedIndex >= validateIndex ||
+          finalizeLocalizedStep?.if ||
+          !/\[\[ "\$\{\{ inputs\.site \}\}" == "zh-CN" && -d tmp\/docs-tooling\/zh-CN\/localized-pages\/guides \]\]/.test(finalizeLocalizedStep?.run || '') ||
+          !/guides-localized-sources\.js --operation finalize/.test(finalizeLocalizedStep?.run || '')) {
+        errors.push(`${file}: localized Chinese Guides finalization must run only on zh-CN and precede combined guides validation`)
+      }
       if (!(decisionIndex >= 0 && decisionIndex < generateIndex && generateIndex < validateIndex && validateIndex < finalizeIndex && finalizeIndex < selectIndex)) {
         errors.push(`${file}: observe-only assembly must validate decision, generate, validate the selected site, then finalize identity`)
       }
@@ -1251,6 +1726,9 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
         errors.push(`${file}: Guides assembly must fail early on source completeness, media, coverage, and generated navigation for the selected site`)
       }
       const checkpointStep = steps.find(step => step.name === 'Create combined guides checkpoint')
+      if (!/guides-localized-sources\.js --operation validate/.test(checkpointStep?.run || '')) {
+        errors.push(`${file}: Guides checkpoint creation must wire localized Chinese Guides validation when localized outputs exist`)
+      }
       const expectedBuildMapping = "${{ inputs.site == 'en' && 'pnpm run build:en' || inputs.site == 'zh-CN' && 'pnpm run build:zh-CN:site' || '' }}"
       if (workflow.jobs?.assemble?.env?.ZDOC_BUILD_COMMAND !== expectedBuildMapping ||
           !/\[\[ -n "\$ZDOC_BUILD_COMMAND" \]\][\s\S]*validate-generated-sidebars\.js --site "\$ZDOC_SITE"[\s\S]*run-doc-build-stage\.js --build "\$ZDOC_BUILD_COMMAND" --skipLinkChecks --skipCardReporting/.test(validationStep?.run || '') ||
@@ -1260,6 +1738,23 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       }
       const finalizeStep = steps[finalizeIndex]
       if (!/saas=generated\/\$\{\{ inputs\.site \}\}\/sidebars\/guides\.sidebar\.js[\s\S]*byoc=generated\/\$\{\{ inputs\.site \}\}\/sidebars\/guides-byoc\.sidebar\.js[\s\S]*cmp -s[^\n]*\$saas[\s\S]*cmp -s[^\n]*\$byoc[\s\S]*write-descriptor[\s\S]*--expected-decision-sha256 "\$\{\{ inputs\.assembly_decision_sha256 \}\}"[\s\S]*verify-descriptor[\s\S]*write-result[\s\S]*guides-assembly-result\.json/.test(finalizeStep?.run || '')) errors.push(`${file}: finalize must compare reuse bytes and write verified descriptor plus a separate result`)
+      const sourceConfigStepIndex = steps.findIndex(step => step.name === 'Resolve site-owned Guides source')
+      if (sourceConfigStepIndex < 0 || sourceConfigStepIndex >= decisionIndex ||
+          steps[sourceConfigStepIndex]?.run !== 'pnpm docs-tooling guides-source-config --site "${{ inputs.site }}" --github-output "$GITHUB_ENV"') {
+        errors.push(`${file}: site-owned Guides source config must be resolved before assembly decision verification`)
+      }
+      if (/packages\/docs-tooling\/src\/lark\/meta\/assembly\/guides(?:-zh-CN)?\.json/.test(source) ||
+          !/--descriptor "\$assembly_descriptor_path"/.test(decisionStep?.run || '') ||
+          !/node - "\$decision" "\$RUNNER_TEMP\/baseline" "\$assembly_descriptor_path"/.test(decisionStep?.run || '') ||
+          !/descriptor="\$assembly_descriptor_path"/.test(finalizeStep?.run || '')) {
+        errors.push(`${file}: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path instead of hardcoding guides.json`)
+      }
+      const bootstrapStep = steps.find(step => step.name === 'Prepare Chinese Guides first bootstrap output')
+      if (!bootstrapStep || bootstrapStep.if !== "${{ inputs.site == 'zh-CN' && inputs.requested_mode != true }}" ||
+          !/--baseline-root "\$RUNNER_TEMP\/baseline"/.test(bootstrapStep.run || '') ||
+          !/--baseline-snapshot "\$snapshot_path"/.test(bootstrapStep.run || '')) {
+        errors.push(`${file}: Chinese Guides bootstrap cleanup must skip requested mode and guard against wiping an already-bootstrapped baseline snapshot`)
+      }
       if (/npx docusaurus fetch-lark-docs[\s\S]*-sidebar/.test(source) || /cp[^\n]*baseline[^\n]*config\/generated\/guides(?:-byoc)?\.sidebar\.js/.test(source)) errors.push(`${file}: observe-only assembly must not restore sidebars or use the legacy split generators`)
       if (/--output packages\/docs-tooling\/src\/lark\/meta\/reports\/guides-assembly-decision\.json/.test(finalizeStep?.run || '')) errors.push(`${file}: finalize must never mutate the immutable assembly decision`)
       const selection = stepById.get('promoted_snapshot')
@@ -1883,8 +2378,12 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       errors.push('fetch-docs.yml: prepare must validate the immutable target localization inventory before paid work starts')
     }
     const repairIndex = inventoryCommands.findIndex(command => /^node\s+scripts\/docs-workflow\/repair-fetch-dev\.js\s+repair(?:\s|$)/.test(command))
+    const unshallowIndex = inventoryCommands.findIndex(command => /^git\s+fetch\s+--no-tags\s+--unshallow\s+origin\s+"\+refs\/heads\/\$TARGET_BRANCH:refs\/remotes\/origin\/\$TARGET_BRANCH"$/.test(command))
     const inventoryRun = String(inventoryStep?.run || '')
     if (repairIndex < 0 ||
+        unshallowIndex < 0 ||
+        unshallowIndex >= repairIndex ||
+        !/if \[\[ "\$\(git rev-parse --is-shallow-repository\)" == true \]\]; then[\s\S]*git fetch --no-tags --unshallow origin "\+refs\/heads\/\$TARGET_BRANCH:refs\/remotes\/origin\/\$TARGET_BRANCH"/.test(inventoryRun) ||
         inventoryStep?.env?.TOOLING_SHA !== '${{ steps.refs.outputs.tooling_sha }}' ||
         inventoryStep?.env?.TARGET_BRANCH !== '${{ steps.refs.outputs.target_branch }}' ||
         !/repair-fetch-dev\.js repair[\s\S]*--target-branch "\$TARGET_BRANCH"[\s\S]*--remote origin/.test(inventoryRun) ||
@@ -2205,8 +2704,38 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
         !/git -C "\$RUNNER_TEMP\/baseline" rev-parse HEAD[\s\S]*guides-assembly-identity\.js decide[\s\S]*--table-count "\$\{\{ steps\.table_matrix\.outputs\.count \}\}"[\s\S]*validate-decision[\s\S]*decision-sha[\s\S]*assembly_decision_sha256/.test(decisionStep?.run || '')) {
       errors.push('_fetch-guides-sources.yml: assembly reuse decision must follow final table planning and precede source artifact creation')
     }
+    const localizedStep = guidesSteps.find(step => step.name === 'Generate selected localized Chinese Guides sources')
+    if (!localizedStep || localizedStep.if !== "${{ inputs.site == 'zh-CN' }}" ||
+        !/guides-localized-sources\.js/.test(localizedStep.run || '')) {
+      errors.push('_fetch-guides-sources.yml: localized Chinese Guides source generation must stay isolated to site zh-CN')
+    }
+    const baselineStep = guidesSteps.find(step => step.name === 'Prepare immutable baseline')
+    if (!/generated\/zh-CN\/manifests\/localized-pages\/guides/.test(baselineStep?.run || '')) {
+      errors.push('_fetch-guides-sources.yml: immutable baseline preparation must seed localized Chinese Guides manifests for zh-CN')
+    }
     if (!/^      assembly_decision_sha256: \{ value: '\$\{\{ jobs\.fetch\.outputs\.assembly_decision_sha256 \}\}' \}$/m.test(guidesSource) || !/^      assembly_decision_sha256: \$\{\{ steps\.assembly_decision\.outputs\.assembly_decision_sha256 \}\}$/m.test(guidesSource)) {
       errors.push('_fetch-guides-sources.yml: must expose the canonical assembly decision hash')
+    }
+    if (/packages\/docs-tooling\/src\/lark\/meta\/assembly\/guides(?:-zh-CN)?\.json/.test(guidesSource) ||
+        !/--baseline-descriptor "\$assembly_descriptor_path"/.test(stepById.get('baseline_recovery')?.run || '') ||
+        !/--baseline-descriptor "\$assembly_descriptor_path"/.test(decisionStep?.run || '')) {
+      errors.push('_fetch-guides-sources.yml: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path instead of hardcoding guides.json')
+    }
+  }
+  const requestedGuidesSource = readWorkflow('_fetch-guides-requested-sources.yml')
+  if (requestedGuidesSource) {
+    let requestedWorkflow = {}
+    try { requestedWorkflow = yaml.load(requestedGuidesSource) } catch {}
+    const requestedSteps = requestedWorkflow.jobs?.fetch?.steps || []
+    const requestedConfigIndex = requestedSteps.findIndex(step => step.name === 'Resolve site-owned Guides source')
+    const requestedDecisionIndex = requestedSteps.findIndex(step => step.name === 'Evaluate Guides assembly reuse')
+    if (requestedConfigIndex < 0 || requestedConfigIndex >= requestedDecisionIndex ||
+        requestedSteps[requestedConfigIndex]?.run !== 'pnpm docs-tooling guides-source-config --site "${{ inputs.site }}" --github-output "$GITHUB_ENV"') {
+      errors.push('_fetch-guides-requested-sources.yml: site-owned Guides source config must be resolved before assembly decision')
+    }
+    if (/packages\/docs-tooling\/src\/lark\/meta\/assembly\/guides(?:-zh-CN)?\.json/.test(requestedGuidesSource) ||
+        !/--baseline-descriptor "\$assembly_descriptor_path"/.test(requestedGuidesSource)) {
+      errors.push('_fetch-guides-requested-sources.yml: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path instead of hardcoding guides.json')
     }
   }
 
@@ -2420,11 +2949,13 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
   try {
     delete require.cache[require.resolve(selectionPath)]
     const {buildTranslationSelection} = require(selectionPath)
-    for (const locale of ['ja-JP', 'all', 'zh-CN']) {
-      try {
-        buildTranslationSelection({locale, group: 'rest'})
-        errors.push(`translation selection: canonical REST selection must reject ${locale}/rest`)
-      } catch {}
+    for (const group of ['rest', 'cli']) {
+      for (const locale of ['ja-JP', 'all', 'zh-CN']) {
+        try {
+          buildTranslationSelection({locale, group})
+          errors.push(`translation selection: canonical spec-generated selection must reject ${locale}/${group}`)
+        } catch {}
+      }
     }
   } catch {
     errors.push('translation selection: canonical REST selection policy could not be evaluated')

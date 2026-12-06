@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "file": "Client/CacheConfig.md",
+      "first_seen_pin": "983c51fe247091f076cc0fa9c35bba260f453937",
+      "first_seen_at": "2026-12-03",
+      "classification": "adopted",
+      "reason": "Adopted 2026-12-04: the page documents the public Rust SDK CacheConfig API for tuning the process-wide schema and last-DML-timestamp caches; it is standalone reference content for cloud users.",
+      "owner": "docs-team",
+      "decided_at": "2026-12-04",
+      "proposal": {
+        "action": "adopt",
+        "reason": "Public SDK reference page documenting the CacheConfig API for tuning the process-wide schema and last-DML-timestamp caches; standalone reference value for cloud users.",
+        "metadata_draft": {
+          "description": "Static entry points to tune the process-wide schema and last-DML-timestamp caches.",
+          "keywords": [
+            "CacheConfig",
+            "cache",
+            "capacity",
+            "set_capacity",
+            "get_capacity",
+            "schema cache",
+            "timestamp cache"
+          ],
+          "sidebar_position": 10
+        }
+      }
+    }
+  ]
+}

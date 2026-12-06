@@ -192,7 +192,9 @@ Two whole-manual lifecycle commands complete the manual layout (design 04/06/10)
 tracking head with the locked `next`, writing `next-lock.yaml` plus
 `report.json`/`report.md` (added, removed, and changed pages) into an empty
 output directory. A head that is not a descendant of the locked `next` fails
-closed; an up-to-date manual produces the report without a lock candidate.
+closed; an up-to-date manual produces the report without a lock candidate. A
+head that advanced past the locked `next` with a zero tracked-page diff is a
+no-op: no candidate is staged (the pin stays behind) and the lane opens no PR.
 `promote` moves `current` to `next` and carries the one-sided configuration
 across: `cloud_pages` `channel: next` entries become two-sided,
 `retire-in-next` entries leave the manual (their `content/` files stay in
@@ -204,15 +206,87 @@ removed automatically. Both commands stage their outputs (`lock.yaml`,
 `manual.yaml`, reports) for the caller's PR; neither edits the group.
 
 The scheduled lane that turns those outputs into PRs is
-`shared-docs-manual-update.yml`: it runs `update` daily for the configured manual-layout group
-(default `node`; further groups need a dispatch or schedule entry, `promote` is
-dispatch-only), opens one candidate PR per group and mode through
-a PAT (single-flight per open candidate branch), and lets the normal
-shared-docs PR workflows validate the candidate. The daily pin-drift watchdog
+`shared-docs-manual-update.yml`: on schedule it discovers every registered
+manual-layout shared-docs group via `scripts/docs-workflow/discover-manual-groups.js`
+and runs `update` across them in a matrix (`workflow_dispatch` targets one
+explicit `group`, and `promote` is dispatch-only), opens one candidate PR per
+group and mode through a PAT (single-flight per open candidate branch), and
+lets the normal shared-docs PR workflows validate the candidate. The daily pin-drift watchdog
 (`shared-docs-pin-drift-watchdog.yml` + `scripts/docs-workflow/shared-docs-pin-drift.js`)
 audits both layouts: page groups page by page, manual groups as one manual
 (group lock pins, upstream `source.dir`, `cloud_pages` content references), and
 asserts declared transform target blocks still exist at the upstream head.
+
+## Onboarding a new SDK (cloud-content agent)
+
+The cloud-content agent has two independent layers, and a new SDK enters them separately.
+
+**Layer 1 — required: a manual group.** Create `shared-docs/<sdk>/manual.yaml` as
+described in [Manual layout](#manual-layout-whole-manual-groups) and register the
+manual as an active shared source in
+`packages/docs-tooling/src/manuals/registry.ts`. That is the whole onboarding:
+`shared-docs-manual-update.yml` discovers every registered manual group
+automatically (multi-group schedule, single-group `workflow_dispatch`) and the
+shared-page cloud-content proposal stage runs for its changed pages. No lane
+file, script, or workflow change is needed.
+
+**Layer 2 — optional, only when the SDK publishes `cloud_pages`.** A cloud-only
+page has no upstream prose to diff, so its truth lives in the SDK source
+repository. Add two files next to `manual.yaml`:
+
+- `shared-docs/<sdk>/cloud-source.yaml` (author-owned): one or more watchers,
+  each declaring a `repository` (`owner/repo`), a `track` (branch name),
+  `source_globs` (repository-relative Git pathspecs), and the `cloud_pages`
+  logical paths it feeds. Optionally declare `rest_openapi_refs` — JSON
+  fragments under `packages/docs-tooling/src/reference/rest/meta/openapi/` that
+  document the same Cloud capability.
+- `shared-docs/<sdk>/cloud-source.lock.yaml` (tool-owned): every watcher pinned
+  at the commit it was last reviewed at. Generate it with
+  `serializeCloudSourceLock` (or copy `shared-docs/node/cloud-source.lock.yaml`);
+  the pin advances only when a refresh PR with staged content merges.
+
+`shared-docs-cloud-pages-refresh.yml` discovers every group that owns **both**
+files (no registry change), drafts from the SDK diff, stages only
+build-proven high-confidence drafts, proves the integrated tree builds, and
+opens one refresh PR. The schema reference is
+`packages/docs-tooling/src/shared-docs/core/cloud-source.ts`.
+
+**`track` semantics.** `track` names a branch by default, and the adapter resolves
+`refs/heads/<track>`. A watcher that is meant to follow a tag declares
+`track_kind: tag`, and then only `refs/tags/<track>` is resolved. A `branch`
+watcher whose branch is deleted while a same-named tag survives is a hard
+failure (`CLOUD_SOURCE_TRACK_DELETED`) carrying the configuration remedy — a
+release tag is frozen, so silently following it would report "up to date"
+forever instead of watching the upstream. The scheduled lane materializes each
+watcher's ref before the run — a local branch when the clone has one, otherwise
+the tag — so what the agent diffs is what the lane fetched, and the adapter
+applies the watcher's declared kind to those refs.
+
+**New pages (decision D4).** A watcher may name a `cloud_pages` entry the manual
+does not publish yet. The agent still drafts it, marks the proposal
+`new_page: true`, and proves it in a sandbox whose `manual.yaml` temporarily
+registers it — the real `manual.yaml` and `content/` stay byte-unchanged. The
+refresh PR lists it under "New pages needing manual registration" with its
+proposed content filename and `channel: next`. A human adds the `cloud_pages`
+entry (`file:` becomes the published slug) before it can land. A typo'd logical
+path therefore surfaces as a new page, never as an update to an existing one.
+
+**Pin advance on merge (the trade-off).** A refresh PR stages the content files
+and the advanced `cloud-source.lock.yaml` in one commit. Merging advances
+**every** watcher's pin to its head, so a draft the PR lists as "not staged"
+will not be re-proposed until that source changes again. To retry it, close the
+PR without merging: the pin stays behind and the next run re-diffs the same
+range. A run that stages nothing opens no PR, pushes nothing, and advances no
+pin.
+
+**Private source repositories (decision D9).** Today's sources
+(`milvus-io/web-content`, `milvus-io/milvus-sdk-node`) are public and every
+clone is anonymous. Every analysis step of the lane runs with `contents: read`
+and `persist-credentials: false`, and the delivery PAT appears only in the final
+PR step. A private SDK repository needs its **own read-only credential** on the
+clone step; never reuse the delivery PAT for it. One secret that could both read
+private source and push branches would collapse the "analysis cannot write"
+boundary the lane is built on.
 
 ## Fetch production for shared-source manuals (design 10 R2)
 
@@ -950,3 +1024,44 @@ must not become a new-PR fallback. Replanning an unchanged completed content sta
 produces no new candidate. Production activation, real runner/capture qualification,
 trusted validation producer, external CAS/dispatch evidence and rollout policy
 remain B4 work; local synthetic tests do not close those gaps.
+
+## Adjudicating a proposal PR
+
+The two cloud lanes (`shared-docs-manual-update.yml` and
+`shared-docs-cloud-pages-refresh.yml`) draft advisory proposals and stage the ones that pass a
+full `shared-docs build` into a candidate PR. A human decides what ships by posting a reply
+block as a **PR comment**; the executor
+(`scripts/docs-workflow/shared-docs-adjudicate-proposals.js`, workflow
+`shared-docs-proposals-adjudicate.yml`) turns that comment into a deterministic commit on the
+candidate branch. The block and its template are rendered from the snapshot, pre-filled
+`accept`, so posting it unchanged is a no-op in staging mode.
+
+- **Comment only.** The PR body carries the same block as inert template text; editing the body
+  does nothing. The commenter must be on the repository variable
+  `SHARED_DOCS_ADJUDICATION_ALLOWLIST` (comma or space separated, case-insensitive). The
+  variable being unset disables the executor entirely; bot identities and fork PRs are refused.
+- **Silence ships in staging mode, and must not in report mode.** With the proposed bytes
+  already in the PR diff (`staged: true`), `accept` writes nothing and `reject`/`defer` remove
+  the item's file (restored from the PR merge base) after a fresh build proof. In report mode
+  (`stage_cloud_patches=false`, nothing written yet) `accept` lands the body and the template
+  defaults to `defer`, because silence must never mean "publish".
+- **`defer` is not `reject`.** A `defer` removes the bytes now and records the source range in
+  the ledger; the next lane run re-reads that range and proposes the item again, even when no
+  new upstream change exists. A `reject` records a suppression key — the page, kind and target
+  file for a body item, the page and kind for an advisory finding — and the lanes never propose
+  it again. Both decisions are append-only in the adjudication file.
+- **New pages need an explicit `content_file`.** The filename decides the published URL, so an
+  `accept` of a `new_page` item must name it (the template pre-fills the host-derived name) and
+  may set `channel` to `current`, `next` (the default) or `retire-in-next`. `both` is rejected:
+  it is the description of an absent `manual.yaml` declaration, not a value that can be written.
+  The executor creates `content/<content_file>` and inserts exactly three lines into the
+  existing `cloud_pages:` block; it never parses and reserializes `manual.yaml`.
+- **The reply binds to one revision.** `proposals_sha256` covers the proposal identities, and
+  `pr_head` in the snapshot is the commit the proposals were written on top of (the tip's
+  parent). A reply whose hash differs, or that arrives after a later push, is refused wholesale
+  and the confirmation says why; nothing is ever applied to different bytes. Duplicate
+  deliveries of the same comment are a no-op.
+- **Files.** `shared-docs/<group>/cloud-proposals-adjudication.json` (shared-page lane) and
+  `shared-docs/<group>/cloud-pages-adjudication.json` (cloud-pages lane) hold both the current
+  snapshot and the append-only decision ledger, so the two lanes can hold PRs for one group
+  without conflicting. The lane re-run replaces the snapshot fields and preserves `decisions`.

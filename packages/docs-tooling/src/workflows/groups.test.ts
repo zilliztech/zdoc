@@ -47,6 +47,8 @@ describe('site-owned publication groups', () => {
       expect(english).toContain(sharedPath);
       expect(chinese).not.toContain(sharedPath);
     }
+    expect(chinese).toContain('packages/docs-tooling/src/lark/meta/assembly/guides-zh-CN.json');
+    expect(english).not.toContain('packages/docs-tooling/src/lark/meta/assembly/guides-zh-CN.json');
     expect(chinese).not.toContainEqual(
       expect.stringMatching(/^packages\/docs-tooling\/src\/lark\/meta\/reports\/guides-/),
     );

@@ -35,6 +35,12 @@ function fixture() {
   for (const locale of ['en', 'ja-JP', 'zh-CN']) {
     write(root, `generated/${locale}/manifests/rest-derivation.json`, JSON.stringify({schemaVersion: 1, locale, fragmentHashes: {'spec.json': fragmentHash}, toolingSha: 'a'.repeat(40), generatedAt: '2026-09-09T00:00:00.000Z'}) + '\n');
   }
+  const cliFragment = '{}\n';
+  write(root, 'packages/docs-tooling/src/reference/cli/meta/commands/demo.json', cliFragment);
+  const cliFragmentHash = createHash('sha256').update(cliFragment).digest('hex');
+  for (const locale of ['en', 'ja-JP', 'zh-CN']) {
+    write(root, `generated/${locale}/manifests/cli-derivation.json`, JSON.stringify({schemaVersion: 1, locale, fragmentHashes: {'demo.json': cliFragmentHash}, toolingSha: 'a'.repeat(40), generatedAt: '2026-09-09T00:00:00.000Z'}) + '\n');
+  }
   write(root, 'generated/zh-CN/sidebars/tools.sidebar.js', 'module.exports = []\n');
   write(root, 'tracked.txt', 'tracked\n');
   execFileSync('git', ['add', '.'], {cwd: root});
@@ -170,11 +176,12 @@ test('writes canonical byte-identical provenance with required components and no
   assert.equal(manifest.site, 'en');
   assert.equal(manifest.workingTree, 'clean');
   assert.deepEqual(Object.keys(manifest.componentHashes).sort(), [
-    'contentManifests', 'dependencies', 'environment', 'legacyFiles', 'localizationInputs', 'lockfile', 'profile', 'restDerivation', 'routeInventories', 'routes',
+    'cliDerivation', 'contentManifests', 'dependencies', 'environment', 'legacyFiles', 'localizationInputs', 'lockfile', 'profile', 'restDerivation', 'routeInventories', 'routes',
   ]);
   assert.deepEqual(manifest.environmentFields, ['CI', 'NODE_ENV']);
   assert.equal(manifest.contentManifests.mode, 'explicit');
   assert.deepEqual(manifest.restDerivation.records.map(record => record.locale), ['en', 'ja-JP']);
+  assert.deepEqual(manifest.cliDerivation.records.map(record => record.locale), ['en', 'ja-JP']);
   assert.ok(manifest.restDerivation.records.every(record => record.fragmentCount === 1 && /^[0-9a-f]{64}$/.test(record.sha256)));
   assert.deepEqual(manifest.contentManifests.records.map(record => record.path), [
     'content/en/guides/content-manifest.json',
@@ -470,6 +477,31 @@ test('candidate workspace accepts regenerated English sidebars that differ from 
     ZDOC_PROVENANCE_CANDIDATE_TARGET: 'ja-JP',
     ZDOC_PROVENANCE_CANDIDATE_SOURCE_SHA: sourceSha,
   })}));
+});
+
+test('candidate workspace hashes an untracked greenfield English sidebar while normal builds and non-sidebar files still fail closed', () => {
+  const root = fixture();
+  write(root, 'generated/en/sidebars/rust.sidebar.js', 'module.exports = [{type: "doc", id: "api/rust/rust/rust"}]\n');
+
+  // Normal (non-candidate) release builds must still reject untracked sidebars.
+  assert.throws(() => run(root), /Localization input must be tracked: generated\/en\/sidebars\/rust\.sidebar\.js/);
+
+  // Candidate builds (e.g., first Fetch of a newly registered manual) accept and attest the new sidebar,
+  // keeping candidateWorkspace.records scoped strictly to target-owned ja-JP files.
+  const {manifest} = run(root, {environment: candidateEnvironment({
+    ZDOC_PROVENANCE_CANDIDATE_TARGET: 'ja-JP',
+  })});
+  assert.ok(manifest.localizationInputs.records.some(record =>
+    record.path === 'generated/en/sidebars/rust.sidebar.js' && /^[0-9a-f]{64}$/u.test(record.sha256)));
+  assert.equal(manifest.localizationInputs.candidateWorkspace.records.some(record =>
+    record.path === 'generated/en/sidebars/rust.sidebar.js'), false);
+
+  // Arbitrary non-sidebar files under generated/en/sidebars are still rejected even in candidate mode.
+  write(root, 'generated/en/sidebars/scratch.txt', 'unexpected\n');
+  assert.throws(
+    () => run(root, {environment: candidateEnvironment({ZDOC_PROVENANCE_CANDIDATE_TARGET: 'ja-JP'})}),
+    /cannot accept dirty English release input: generated\/en\/sidebars\/scratch\.txt/i,
+  );
 });
 
 test('candidate workspace requires an exact target and two immutable Git identities', () => {

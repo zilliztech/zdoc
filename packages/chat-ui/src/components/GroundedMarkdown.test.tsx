@@ -48,3 +48,31 @@ describe('GroundedMarkdown onCitationClick', () => {
     expect(onCitationClick).not.toHaveBeenCalled();
   });
 });
+
+describe('GroundedMarkdown code highlighting', () => {
+  it.each([false, true])('highlights Java while preserving code text (grounded: %s)', grounded => {
+    const code = 'import io.milvus.v2.client.MilvusClientV2;\n\nString token = "YOUR_TOKEN";\n';
+    const {container} = render(
+      <GroundedMarkdown
+        text={`An example.\n\n\`\`\`java\n${code}\`\`\``}
+        sources={grounded ? sources : undefined}
+        grounding={grounded ? grounding : undefined}
+      />,
+    );
+
+    const block = container.querySelector('pre > code');
+    expect(block?.textContent).toBe(code);
+    expect(block?.querySelector('.token.keyword')?.textContent).toBe('import');
+    expect(block?.querySelector('.token.string')?.textContent).toBe('"YOUR_TOKEN"');
+  });
+
+  it('preserves plain, unknown-language, and inline code', () => {
+    const {container} = render(
+      <GroundedMarkdown text={'Use `return`.\n\n```unknown\nreturn 1;\n```\n\n```\nreturn 2;\n```'} />,
+    );
+
+    expect(Array.from(container.querySelectorAll('code'), code => code.textContent))
+      .toEqual(['return', 'return 1;\n', 'return 2;\n']);
+    expect(container.querySelector('.token')).toBeNull();
+  });
+});

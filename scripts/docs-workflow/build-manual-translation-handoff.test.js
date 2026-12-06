@@ -12,14 +12,14 @@ const {
   resolvePublishedSourceUnit,
 } = require('./build-manual-translation-handoff');
 
-const GROUPS = Object.freeze(['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp']);
+const GROUPS = Object.freeze(['guides', 'python', 'java', 'node', 'go', 'cpp', 'rust']);
 const COMMIT_MESSAGES = Object.freeze({
   guides: 'docs(guides): publish fetched content',
   python: 'docs(python): publish SDK reference',
   java: 'docs(java): publish SDK reference',
   node: 'docs(node): publish SDK reference',
   go: 'docs(go): publish SDK reference',
-  cli: 'docs(cli): publish CLI reference',
+  rust: 'docs(rust): publish SDK reference',
   cpp: 'docs(cpp): publish SDK reference',
 });
 

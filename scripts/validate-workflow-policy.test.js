@@ -41,18 +41,20 @@ test('requested Guides fetch workflow stays a read-only queued plan dispatch', (
   assert.equal(requestedSources['on'].workflow_call.inputs.media_upload_mode.default, 'skip')
 })
 
-test('workflow policy keeps spec-generated REST out of canonical Translation selection', () => {
+test('workflow policy keeps spec-generated references out of canonical Translation selection', () => {
   // Keep the copy under scripts/ so selection.js's relative require('../lib/load-typescript')
   // (it now derives GROUPS from the registry) still resolves to the real helper.
   const directory = fs.mkdtempSync(path.join(__dirname, '.translation-selection-policy-'))
   const selection = path.join(directory, 'selection.js')
   try {
     const source = fs.readFileSync('scripts/translation/selection.js', 'utf8')
-    fs.writeFileSync(selection, source.replaceAll("group === 'rest'", "group === '__rest__'"))
+    fs.writeFileSync(selection, source.replaceAll("['rest', 'cli']", "['__rest__', '__cli__']"))
     const errors = validateWorkflowPolicies(undefined, {translationSelectionPath: selection})
-    assert.ok(errors.includes('translation selection: canonical REST selection must reject ja-JP/rest'))
-    assert.ok(errors.includes('translation selection: canonical REST selection must reject all/rest'))
-    assert.ok(errors.includes('translation selection: canonical REST selection must reject zh-CN/rest'))
+    for (const group of ['rest', 'cli']) {
+      assert.ok(errors.includes(`translation selection: canonical spec-generated selection must reject ja-JP/${group}`))
+      assert.ok(errors.includes(`translation selection: canonical spec-generated selection must reject all/${group}`))
+      assert.ok(errors.includes(`translation selection: canonical spec-generated selection must reject zh-CN/${group}`))
+    }
   } finally {
     fs.rmSync(directory, {recursive: true, force: true})
   }
@@ -571,10 +573,11 @@ test('site classifier checks out only the shallow contract tree and fetches a mi
   assert.equal(checkout.uses, 'actions/checkout@v5')
   assert.equal(checkout.with['fetch-depth'], 2)
   assert.equal(checkout.with['sparse-checkout'], 'deploy/contracts')
-  assert.equal(comparison.if, "${{ github.event_name != 'workflow_dispatch' || inputs.site == 'auto' }}")
+  assert.equal(comparison.if, "${{ github.event_name != 'workflow_dispatch' || inputs.site == 'auto' || (inputs.site == 'all' && inputs.base_sha != '') }}")
   assert.equal(comparison.env.BASE_SHA, '${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}')
-  assert.match(comparison.run, /git cat-file -e "\$BASE_SHA\^\{commit\}"/)
-  assert.match(comparison.run, /git fetch --no-tags --filter=blob:none --depth=1 origin -- "\$BASE_SHA"/)
+  assert.equal(comparison.env.PR_HEAD_SHA, '${{ github.event.pull_request.head.sha }}')
+  assert.match(comparison.run, /git cat-file -e "\$base_sha\^\{commit\}"/)
+  assert.match(comparison.run, /git fetch --no-tags --filter=blob:none --depth=1 origin -- "\$base_sha"/)
 })
 
 test('site classifier disables package-manager caching when pnpm is not installed', () => {
@@ -590,7 +593,7 @@ test('workflow policy rejects classifier checkout regressions that restore whole
   const cases = [
     ['fetch-depth: 2', 'fetch-depth: 0'],
     ['sparse-checkout: deploy/contracts', 'sparse-checkout: .'],
-    ['git fetch --no-tags --filter=blob:none --depth=1 origin -- "$BASE_SHA"', 'git fetch origin "$BASE_SHA"'],
+    ['git fetch --no-tags --filter=blob:none --depth=1 origin -- "$base_sha"', 'git fetch origin "$base_sha"'],
   ]
   for (const [from, to] of cases) {
     const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'site-classifier-fetch-policy-'))
@@ -617,17 +620,17 @@ test('master tooling sync keeps the full commit graph without downloading histor
   assert.equal(checkout.with.filter, 'blob:none')
 })
 
-test('Chinese Reference validation jobs retain full history for per-record source checkpoints', () => {
+test('Chinese Reference validation retains full history on build_zh_cn and reuses it in focused coverage', () => {
   const workflow = yaml.load(fs.readFileSync('.github/workflows/site-validation.yml', 'utf8'))
-  for (const jobName of ['build_zh_cn', 'reference_coverage']) {
-    const steps = workflow.jobs[jobName].steps
-    const checkout = steps.find(step => step.uses === 'actions/checkout@v5')
-    const sourceFetch = steps.find(step => step.name === 'Fetch immutable Reference source commit')
+  const buildSteps = workflow.jobs.build_zh_cn.steps
+  const checkout = buildSteps.find(step => step.uses === 'actions/checkout@v5')
+  const sourceFetch = buildSteps.find(step => step.name === 'Fetch immutable Reference source commit')
 
-    assert.equal(checkout.with.ref, '${{ needs.classify.outputs.source_sha }}')
-    assert.equal(checkout.with['fetch-depth'], 0)
-    assert.equal(sourceFetch, undefined)
-  }
+  assert.equal(checkout.with.ref, '${{ needs.classify.outputs.source_sha }}')
+  assert.equal(checkout.with['fetch-depth'], 0)
+  assert.equal(sourceFetch, undefined)
+  assert.deepEqual(workflow.jobs.reference_coverage.needs, ['classify', 'build_zh_cn'])
+  assert.equal(workflow.jobs.reference_coverage.env.ZH_CN_RESULT, '${{ needs.build_zh_cn.result }}')
 })
 
 test('English site build retains full history and validates Reference before building', () => {
@@ -716,12 +719,18 @@ test('workflow policy rejects Chinese Tools gates that bypass provenance or requ
       to: 'toolsSidebarUnchecked',
     },
     {
+      // The success gate line exists in BOTH the reference_coverage and
+      // tools_coverage jobs (the reference job's gate landed with #1673);
+      // a first-occurrence String.replace would patch the wrong job, so
+      // these two fixtures mutate only the tools_coverage section.
       from: 'run: test "$ZH_CN_RESULT" = success',
       to: 'run: true',
+      section: '\n  tools_coverage:',
     },
     {
       from: 'run: test "$ZH_CN_RESULT" = success',
       to: 'run: |\n          test "$ZH_CN_RESULT" = success\n          node scripts/validate-guides-source-contract.js --site zh-CN',
+      section: '\n  tools_coverage:',
     },
   ]
   for (const fixture of cases) {
@@ -731,7 +740,14 @@ test('workflow policy rejects Chinese Tools gates that bypass provenance or requ
       const file = path.join(directory, 'site-validation.yml')
       const source = fs.readFileSync(file, 'utf8')
       assert.ok(source.includes(fixture.from), `site-validation.yml must contain ${fixture.from}`)
-      fs.writeFileSync(file, source.replace(fixture.from, fixture.to))
+      const patched = fixture.section
+        ? (() => {
+            const start = source.indexOf(fixture.section)
+            assert.ok(start !== -1, `site-validation.yml must contain ${fixture.section}`)
+            return source.slice(0, start) + source.slice(start).replace(fixture.from, fixture.to)
+          })()
+        : source.replace(fixture.from, fixture.to)
+      fs.writeFileSync(file, patched)
       assert.ok(validateWorkflowPolicies(directory).includes('site-validation.yml: Chinese Tools validation must rely on the provenance-enforced Chinese build without unavailable source-state checks'))
     } finally {
       fs.rmSync(directory, {recursive: true, force: true})
@@ -783,8 +799,8 @@ test('workflow policy requires Chinese Reference validation before the build and
       '      - run: pnpm build:zh-CN',
     ),
     validSource.replace(
-      '      - run: pnpm docs-tooling validate-reference --site zh-CN\n\n  tools_coverage:',
-      '      - run: echo missing focused Reference validation\n\n  tools_coverage:',
+      '      - name: Require the Reference-validated Chinese build\n        run: test "$ZH_CN_RESULT" = success',
+      '      - name: Require the Reference-validated Chinese build\n        run: echo missing focused Reference validation',
     ),
   ]
   for (const mutated of cases) {
@@ -2499,6 +2515,7 @@ test('fetch preparation blocks paid translation until publication readiness regr
   assert.match(inventory.run, /git fetch --no-tags origin "\$INITIAL_TARGET_SHA"/)
   assert.match(inventory.run, /restore-generated-state\.sh --exact --ref "\$INITIAL_TARGET_SHA"/)
   assert.match(inventory.run, /pnpm check:localization-input-inventory/)
+  assert.match(inventory.run, /if \[\[ "\$\(git rev-parse --is-shallow-repository\)" == true \]\]; then[\s\S]*git fetch --no-tags --unshallow origin "\+refs\/heads\/\$TARGET_BRANCH:refs\/remotes\/origin\/\$TARGET_BRANCH"/)
   assert.match(inventory.run, /repair-fetch-dev\.js repair[\s\S]*--target-branch "\$TARGET_BRANCH"[\s\S]*--remote origin/)
   assert.match(inventory.run, /repaired_target_sha=\$\(git rev-parse "refs\/remotes\/origin\/\$TARGET_BRANCH\^\{commit\}"\)/)
   assert.match(inventory.run, /restore-generated-state\.sh --exact --ref "\$repaired_target_sha"/)
@@ -2576,6 +2593,28 @@ test('workflow policy rejects fetch preparation without inventory self-heal', ()
     const mutated = original.replace(
       '            --target-branch "$TARGET_BRANCH" \\\n            --remote origin',
       '            --target-branch "$TARGET_BRANCH"',
+    )
+    assert.notEqual(mutated, original)
+    fs.writeFileSync(file, mutated)
+    assert.ok(validateWorkflowPolicies(directory).includes(
+      'fetch-docs.yml: prepare must self-heal a stale inventory via repair-fetch-dev and re-validate the repaired target tip',
+    ))
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
+
+test('workflow policy rejects fetch preparation self-heal that invokes repair-fetch-dev on a shallow clone without unshallowing', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'fetch-inventory-unshallow-policy-'))
+  try {
+    fs.cpSync('.github/workflows', directory, {recursive: true})
+    const file = path.join(directory, 'fetch-docs.yml')
+    const original = fs.readFileSync(file, 'utf8')
+    const mutated = original.replace(
+      '          if [[ "$(git rev-parse --is-shallow-repository)" == true ]]; then\n' +
+      '            git fetch --no-tags --unshallow origin "+refs/heads/$TARGET_BRANCH:refs/remotes/origin/$TARGET_BRANCH"\n' +
+      '          fi\n',
+      '',
     )
     assert.notEqual(mutated, original)
     fs.writeFileSync(file, mutated)
@@ -3509,7 +3548,7 @@ test('shared-docs workflow policy rejects trigger, permission, input, writer and
   } finally { fs.rmSync(directory, {recursive: true, force: true}) }
 })
 
-test('shared-docs manual update lane policy rejects trigger, permission, gate and delivery mutations', () => {
+test('shared-docs manual update lane policy rejects trigger, permission, discovery, matrix, gate and delivery mutations', () => {
   const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'shared-docs-lane-policy-'))
   const laneFile = 'shared-docs-manual-update.yml'
   const lane = fs.readFileSync(path.join('.github/workflows', laneFile), 'utf8')
@@ -3519,19 +3558,31 @@ test('shared-docs manual update lane policy rejects trigger, permission, gate an
     [objectMutation(w => { delete w.on.schedule }), 'scheduled update and dispatch-only lane triggers'],
     [objectMutation(w => { w.on.workflow_dispatch.inputs.mode.default = 'promote' }), 'dispatch inputs'],
     [objectMutation(w => { w.on.workflow_dispatch.inputs.draft_pr.default = 'false' }), 'dispatch inputs'],
-    [objectMutation(w => { w.concurrency['cancel-in-progress'] = true }), 'serialize lane runs'],
+    [objectMutation(w => { w.concurrency['cancel-in-progress'] = true }), 'serialize schedule runs and per-group dispatches'],
     [objectMutation(w => { w.concurrency.queue = 'max' }), 'production queue'],
-    [objectMutation(w => { w.concurrency.group = 'shared-docs-manual-update' }), 'serialize lane runs'],
+    [objectMutation(w => { w.concurrency.group = 'shared-docs-manual-update' }), 'serialize schedule runs and per-group dispatches'],
+    [objectMutation(w => { w.concurrency.group = "shared-docs-manual-update-${{ github.event_name == 'workflow_dispatch' && inputs.group || 'schedule' }}" }), 'serialize schedule runs and per-group dispatches'],
     [objectMutation(w => { w.jobs.lane.permissions.contents = 'write' }), 'least-privileged'],
-    [objectMutation(w => { w.jobs.gate.permissions['pull-requests'] = 'write' }), 'least-privileged'],
-    [objectMutation(w => { w.jobs.lane.needs = [] }), 'behind the single-flight gate'],
-    [objectMutation(w => { w.jobs.lane.if = 'always()' }), 'behind the single-flight gate'],
-    [objectMutation(w => { w.jobs.gate.env.GROUP = '${{ inputs.group }}' }), 'scheduled update/node/master defaults'],
-    [objectMutation(w => { step(w, 'gate', 'Check out pinned master for the layout gate').with['persist-credentials'] = true }), 'credential persistence'],
-    [source => source.replace('test -f "shared-docs/$GROUP/manual.yaml"', 'true'), 'manual-layout group'],
-    [source => source.replace('[[ "$BASE_REF" == master ]]', 'true'), 'master base'],
-    [source => source.replace('^[a-z0-9]+(-[a-z0-9]+)*$', '.*'), 'a slug group'],
-    [source => source.replace('"$MODE" == promote', '"$MODE" == "$MODE"'), 'a known mode'],
+    [objectMutation(w => { w.jobs.lane.permissions['pull-requests'] = 'write' }), 'least-privileged'],
+    [objectMutation(w => { w.jobs.discover.permissions.contents = 'write' }), 'least-privileged'],
+    [objectMutation(w => { w.jobs.lane.needs = [] }), 'wired to discover outputs'],
+    [objectMutation(w => { w.jobs.lane.strategy['fail-fast'] = true }), 'fail-fast: false'],
+    [objectMutation(w => { w.jobs.lane.strategy.matrix.group = ['node'] }), 'discovered groups with fail-fast: false'],
+    [objectMutation(w => { w.jobs.lane.concurrency.group = 'shared-docs-manual-lane' }), 'serialize per matrix group'],
+    [objectMutation(w => { w.jobs.lane.concurrency['cancel-in-progress'] = true }), 'serialize per matrix group'],
+    [objectMutation(w => { w.jobs.lane.concurrency.queue = 'max' }), 'serialize per matrix group'],
+    [objectMutation(w => { step(w, 'discover', 'Check out pinned master for group discovery').with['persist-credentials'] = true }), 'credential persistence'],
+    [source => source.replace('node scripts/docs-workflow/discover-manual-groups.js --group "$GROUP"', 'echo \'["node"]\''), 'discover-manual-groups.js'],
+    [source => source.replace('$(node scripts/docs-workflow/discover-manual-groups.js)', '\'["node"]\''), 'discover-manual-groups.js'],
+    [source => source.replace('jq -ce ', 'jq -e '), 'discover-manual-groups.js'],
+    [objectMutation(w => { w.jobs.lane.env.GROUP = '${{ inputs.group }}' }), 'matrix.group'],
+    [objectMutation(w => { w.jobs.lane.env.GH_TOKEN = '${{ github.token }}' }), 'keep GH_TOKEN out of job-level env'],
+    [objectMutation(w => { step(w, 'lane', 'Gate the single-flight lane per group').env.GH_TOKEN = '${{ secrets.SHARED_DOCS_UPDATE_PAT }}' }), 'step-scoped github.token'],
+    [objectMutation(w => { delete step(w, 'lane', 'Install tooling').if }), 'gated behind the per-group single-flight check'],
+    [source => source.replaceAll('test -f "shared-docs/$GROUP/manual.yaml"', 'true'), 'manual-layout group'],
+    [source => source.replaceAll('[[ "$BASE_REF" == master ]]', 'true'), 'master base'],
+    [source => source.replaceAll('^[a-z0-9]+(-[a-z0-9]+)*$', '.*'), 'a slug group'],
+    [source => source.replaceAll('"$MODE" == promote', '"$MODE" == "$MODE"'), 'a known mode'],
     [source => source.replace('--state open --limit 500', '--state merged --limit 500'), 'open candidate branches'],
     [source => source.replace('grep -E "^shared-docs-(update|promote)/${GROUP}-[0-9a-f]{7,40}$"', 'true'), 'open candidate branches'],
     [objectMutation(w => { step(w, 'lane', 'Check out the lane base').with.ref = '${{ github.head_ref }}' }), 'validated dispatch input'],
@@ -3547,13 +3598,16 @@ test('shared-docs manual update lane policy rejects trigger, permission, gate an
     [source => source.replace('git push "https:', 'git push --force "https:'), 'non-forcefully'],
     [source => source.replace('GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr create', 'gh pr create'), 'through the PAT'],
     [source => source.replace('--repo "$GITHUB_REPOSITORY" --base "$BASE_REF" --head "$branch"', '--repo "$GITHUB_REPOSITORY" --head "$branch"'), 'through the PAT'],
-    [objectMutation(w => { step(w, 'lane', 'Retain the lane evidence').if = 'failure()' }), 'retained even when the lane fails'],
-    [source => source.replace("jq -e '.blocked == true'", "jq -e '.never == true'"), 'classify blocked, up-to-date and candidate outcomes'],
-    [source => source.replace("echo 'result=blocked'", "echo 'result=candidate'"), 'classify blocked, up-to-date and candidate outcomes'],
+    [objectMutation(w => { step(w, 'lane', 'Retain the lane evidence').if = 'failure()' }), 'retained per matrix group even when the lane fails'],
+    [objectMutation(w => { step(w, 'lane', 'Retain the lane evidence').with.name = 'shared-docs-manual-lane-${{ github.run_id }}' }), 'retained per matrix group even when the lane fails'],
+    [source => source.replace("jq -e '.blocked == true'", "jq -e '.never == true'"), 'classify blocked, up-to-date, no-op and candidate outcomes'],
+    [source => source.replace("echo 'result=blocked'", "echo 'result=candidate'"), 'classify blocked, up-to-date, no-op and candidate outcomes'],
+    [source => source.replace("jq -e '.noop == true'", "jq -e '.never == true'"), 'classify blocked, up-to-date, no-op and candidate outcomes'],
+    [source => source.replace("echo 'result=no-op'", "echo 'result=candidate'"), 'classify blocked, up-to-date, no-op and candidate outcomes'],
     [objectMutation(w => { step(w, 'lane', 'Report the blocked surface').if = 'always()' }), 'fail the lane without staging anything'],
     [source => source.split("jq -r '.removedPublished[]'").join('true'), 'fail the lane without staging anything'],
     [objectMutation(w => { step(w, 'lane', 'Draft the advisory proposals').if = 'always()' }), 'run only for update-mode candidates'],
-    [objectMutation(w => { step(w, 'lane', 'Draft the advisory proposals').if = "steps.classify.outputs.result == 'candidate'" }), 'run only for update-mode candidates'],
+    [objectMutation(w => { step(w, 'lane', 'Draft the advisory proposals').if = "steps.single_flight.outputs.proceed == 'true' && steps.classify.outputs.result == 'candidate'" }), 'run only for update-mode candidates'],
     [objectMutation(w => { step(w, 'lane', 'Draft the advisory proposals').env.AGENTIC_PROVIDER_API_KEY = '${{ secrets.DEEPSEEK_API_KEY }}' }), 'same provisioned gateway chain as the REST refresh'],
     [objectMutation(w => { step(w, 'lane', 'Draft the advisory proposals').env.REST_UPSTREAM_AGENT_BASE_URL = '${{ vars.DEEPSEEK_BASE_URL }}' }), 'same provisioned gateway chain as the REST refresh'],
     [source => source.replace('shared-docs-manual-decide.js', 'decide-batches.js'), 'gated decide script'],
@@ -3566,6 +3620,7 @@ test('shared-docs manual update lane policy rejects trigger, permission, gate an
     [source => source.replace('Zero-auto-adoption pairing', 'pairing'), 'pairing and any advisory degradation'],
     [source => source.replace('Advisory stage degraded', 'degraded'), 'pairing and any advisory degradation'],
     [source => source.replace('[ "$CLASSIFY_RESULT" = blocked ]', 'false'), 'report the blocked outcome'],
+    [source => source.replace('[ "$CLASSIFY_RESULT" = no-op ]', 'false'), 'report the blocked outcome'],
   ]
   try {
     for (const [mutate, expected] of fixtures) {
@@ -3600,6 +3655,353 @@ test('the GA4 404 remediation Git writer inventory rejects renamed or extra push
       validateWorkflowPolicies(directory).includes('ga4-404-remediation.yml: git push is forbidden outside the declared Git writer inventory: rogue_publisher'),
       'an undeclared pushing job must be rejected',
     )
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
+
+test('localized-docs PR validation workflow policy rejects permission, queue, trigger, SHA, PR body interpolation, and command mutations', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'localized-docs-policy-'))
+  const file = 'localized-docs-validate.yml'
+  const original = fs.readFileSync(path.join('.github/workflows', file), 'utf8')
+  const objectMutation = mutate => source => {
+    const workflow = yaml.load(source)
+    mutate(workflow)
+    return yaml.dump(workflow, { lineWidth: -1, noRefs: true })
+  }
+  const step = (workflow, job, name) => workflow.jobs[job].steps.find(item => item.name === name)
+  const fixtures = [
+    [objectMutation(w => { w.permissions.contents = 'write' }), 'must remain strictly read-only'],
+    [objectMutation(w => { w.jobs.validate.permissions = { contents: 'write' } }), 'must remain strictly read-only'],
+    [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_TOKEN: '${{ github.token }}' } }), 'must remain strictly read-only without secrets, tokens, or writers'],
+    [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_TOKEN: "${{ github['token'] }}" } }), 'must remain strictly read-only without secrets, tokens, or writers'],
+    [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), ALL_SECRETS: '${{ toJSON(secrets) }}' } }), 'must remain strictly read-only without secrets, tokens, or writers'],
+    [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_SECRET: "${{ secrets['DEPLOY_KEY'] }}" } }), 'must remain strictly read-only without secrets, tokens, or writers'],
+    [objectMutation(w => { w.concurrency.group = 'docs-production-dev' }), 'only production dev queue owners may use docs-production-dev'],
+    [objectMutation(w => { w.concurrency.queue = 'max' }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.concurrency['cancel-in-progress'] = false }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.on.pull_request.branches = ['master', 'dev'] }), 'must target master'],
+    [objectMutation(w => { w.on.pull_request.types = ['opened', 'synchronize', 'reopened', 'ready_for_review'] }), 'edited in pull_request types'],
+    [objectMutation(w => { w.on.pull_request.paths = ['localized-docs/zh-CN/guides/**'] }), 'without top-level pull_request paths filters'],
+    [objectMutation(w => { step(w, 'validate', 'Detect localized Chinese Guides changes').run = 'echo changed=true >> "$GITHUB_OUTPUT"' }), 'detect-changes.cjs'],
+    [objectMutation(w => { w.on.workflow_dispatch.inputs.source_sha.required = false }), 'dispatch must expose immutable identities'],
+    [objectMutation(w => { w.jobs.validate['timeout-minutes'] = 15 }), '30-minute timeout'],
+    [objectMutation(w => { step(w, 'validate', 'Check out exact PR head').with.ref = '${{ github.head_ref }}' }), 'exact immutable PR head'],
+    [objectMutation(w => { step(w, 'validate', 'Check out exact PR head').with['persist-credentials'] = true }), 'exact immutable PR head'],
+    [objectMutation(w => { step(w, 'validate', 'Validate immutable PR identities').env.SOURCE_SHA = '${{ github.sha }}' }), 'immutable PR/SHA identities'],
+    [s => s.replace('test "$GITHUB_SHA" = "$SOURCE_SHA"', 'true'), 'immutable PR/SHA identities'],
+    [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.run = `${target.run}\necho '\${{ github.event.pull_request.body }}'` }), 'never interpolate PR body in shell scripts'],
+    [s => s.replace('pnpm docs-tooling localized-docs pr-check', 'pnpm docs-tooling localized-docs check'), 'fail-closed invoke pnpm docs-tooling localized-docs pr-check'],
+    [s => s.replace('exit "$status"', 'exit 0'), 'fail-closed invoke pnpm docs-tooling localized-docs pr-check'],
+    [objectMutation(w => { step(w, 'validate', 'Validate localized Chinese Guides candidate')['continue-on-error'] = true }), 'fail-closed invoke pnpm docs-tooling localized-docs pr-check'],
+    [objectMutation(w => { step(w, 'validate', 'Upload dual-channel preview artifact').with['retention-days'] = 7 }), '14-day retention'],
+  ]
+  try {
+    for (const [mutate, expected] of fixtures) {
+      const changed = mutate(original)
+      assert.notEqual(changed, original, `${file}: ${expected} mutation must change the source`)
+      const destination = path.join(directory, file)
+      fs.writeFileSync(destination, changed)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(
+        errors.some(error => error.includes(expected)),
+        `${file}: expected "${expected}"; got:\n${errors.join('\n')}`,
+      )
+      fs.unlinkSync(destination)
+    }
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('translate-zh-guides workflow policy rejects queue, permission, kill-switch, secret-leak, push, interpolation, and dispatch mutations', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'translate-zh-guides-policy-'))
+  const file = 'translate-zh-guides.yml'
+  const original = fs.readFileSync(path.join('.github/workflows', file), 'utf8')
+  const objectMutation = mutate => source => {
+    const workflow = yaml.load(source)
+    mutate(workflow)
+    return yaml.dump(workflow, { lineWidth: -1, noRefs: true })
+  }
+  const step = (workflow, job, name) => workflow.jobs[job].steps.find(item => item.name === name)
+  const fixtures = [
+    [objectMutation(w => { w.concurrency.group = 'docs-production-dev' }), 'only production dev queue owners may use docs-production-dev'],
+    [objectMutation(w => { w.concurrency['cancel-in-progress'] = true }), 'independent concurrency group translate-zh-guides'],
+    [objectMutation(w => { w.concurrency.queue = 'max' }), 'independent concurrency group translate-zh-guides'],
+    [objectMutation(w => { w.jobs.schedule.concurrency = { group: 'docs-production-dev', queue: 'max' } }), 'job-level concurrency must not acquire docs-production-dev'],
+    [objectMutation(w => { delete w.env.FEISHU_NOTIFICATIONS_DISABLED }), 'FEISHU_NOTIFICATIONS_DISABLED kill switch'],
+    [objectMutation(w => { delete step(w, 'daily_digest', 'Create daily zh-CN Guides digest card').env.FEISHU_NOTIFICATIONS_DISABLED }), 'honor FEISHU_NOTIFICATIONS_DISABLED'],
+    [objectMutation(w => { step(w, 'daily_digest', 'Finish daily zh-CN Guides digest card')['continue-on-error'] = false }), 'best-effort and honor FEISHU_NOTIFICATIONS_DISABLED'],
+    [objectMutation(w => { const target = step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs'); target.env = { ...(target.env || {}), APP_SECRET: '${{ secrets.APP_SECRET }}' } }), 'isolate Feishu secrets and report-card calls out of the schedule job'],
+    [objectMutation(w => { const target = step(w, 'daily_digest', 'Download daily digest artifact'); target.env = { APP_ID: '${{ secrets.APP_ID }}' } }), 'only best-effort report-card steps in daily_digest may receive Feishu secrets'],
+    [objectMutation(w => { w.permissions = { contents: 'write' } }), 'minimal top-level contents: read'],
+    [objectMutation(w => { delete w.jobs.schedule.permissions.actions }), 'minimal top-level contents: read and exact job permissions'],
+    [objectMutation(w => { w.jobs.schedule.permissions.packages = 'write' }), 'minimal top-level contents: read and exact job permissions'],
+    [objectMutation(w => { w.jobs.daily_digest.permissions.contents = 'write' }), 'minimal top-level contents: read and exact job permissions'],
+    [objectMutation(w => { w.on.workflow_dispatch.inputs.dry_run.default = false }), 'dry_run (default true)'],
+    [objectMutation(w => { w.on.schedule = [{ cron: '0 2 * * *' }] }), 'weekday 08:00 CST schedule (0 0 * * 1-5)'],
+    [objectMutation(w => { w.on.push = { branches: ['master'] } }), 'weekday 08:00 CST schedule'],
+    [objectMutation(w => { step(w, 'schedule', 'Check out pinned master').with['persist-credentials'] = true }), 'persist-credentials: false'],
+    [objectMutation(w => { const target = step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs'); target.run = `${target.run}\necho '\${{ inputs.page }}'` }), 'pass GitHub expressions through step env'],
+    [objectMutation(w => { const target = step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs'); target.run = `${target.run}\ngit push origin HEAD:refs/heads/master` }), 'must never push directly to master or dev'],
+    [objectMutation(w => { const target = step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs'); target.run = `${target.run}\ngit push origin HEAD:refs/heads/dev` }), 'must never push directly to master or dev'],
+    [s => s.replace('--validation-workflow localized-docs-validate.yml', '--no-dispatch-validate'), 'localized-docs-validate.yml dispatch enabled'],
+    [objectMutation(w => { step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs').env.ZDOC_DRAFT_LLM_API_KEY = "${{ secrets.ZDOC_DRAFT_LLM_API_KEY || '' }}" }), 'credential fallbacks'],
+    [objectMutation(w => { const target = step(w, 'daily_digest', 'Download daily digest artifact'); target.env = { TRANSLATION_AGENT_API_KEY: '${{ secrets.TRANSLATION_AGENT_API_KEY }}' } }), 'isolate draft LLM secrets out of the daily_digest job'],
+    [objectMutation(w => { w.jobs.daily_digest.if = 'always()' }), 'daily_digest must run only after a successful non-dry-run schedule job'],
+    [objectMutation(w => { w.jobs.daily_digest.if = "${{ needs.schedule.result == 'success' && needs.schedule.outputs.should_notify == 'true' }}" }), 'daily_digest must run only after a successful non-dry-run schedule job'],
+    [s => s.replace('--manual-state-file "$manual_state_file"\n', ''), 'manual dedup state'],
+    [s => s.replace('--file tmp/zh-guides-schedule/digest-note.md', '--file /tmp/digest-note.md'), 'repository-relative path tmp/zh-guides-schedule/digest-note.md'],
+  ]
+  try {
+    for (const [mutate, expected] of fixtures) {
+      const changed = mutate(original)
+      assert.notEqual(changed, original, `${file}: ${expected} mutation must change the source`)
+      const destination = path.join(directory, file)
+      fs.writeFileSync(destination, changed)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(
+        errors.some(error => error.includes(expected)),
+        `${file}: expected "${expected}"; got:\n${errors.join('\n')}`,
+      )
+      fs.unlinkSync(destination)
+    }
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('localized Chinese Guides wiring in reusable Fetch workflows stays isolated to zh-CN and never reacquires docs-production-dev', () => {
+  const sourceDirectory = path.join(process.cwd(), '.github/workflows')
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'localized-guides-fetch-policy-'))
+  try {
+    fs.cpSync(sourceDirectory, directory, { recursive: true })
+    const fetchFile = path.join(directory, '_fetch-guides-sources.yml')
+    const fetchOrig = fs.readFileSync(fetchFile, 'utf8')
+    const assembleFile = path.join(directory, '_assemble-guides.yml')
+    const assembleOrig = fs.readFileSync(assembleFile, 'utf8')
+
+    // 1. Removing site == 'zh-CN' guard on source generation must fail
+    fs.writeFileSync(
+      fetchFile,
+      fetchOrig.replace(
+        "      - name: Generate selected localized Chinese Guides sources\n        if: ${{ inputs.site == 'zh-CN' }}",
+        '      - name: Generate selected localized Chinese Guides sources',
+      ),
+    )
+    assert.ok(
+      validateWorkflowPolicies(directory).includes(
+        '_fetch-guides-sources.yml: localized Chinese Guides source generation must stay isolated to site zh-CN',
+      ),
+    )
+    fs.writeFileSync(fetchFile, fetchOrig)
+
+    // 2. Removing the zh-CN guard on localized finalization must fail
+    fs.writeFileSync(
+      assembleFile,
+      assembleOrig.replace(
+        'if [[ "${{ inputs.site }}" == "zh-CN" && -d tmp/docs-tooling/zh-CN/localized-pages/guides ]]; then',
+        'if [[ -d tmp/docs-tooling/zh-CN/localized-pages/guides ]]; then',
+      ),
+    )
+    assert.ok(
+      validateWorkflowPolicies(directory).includes(
+        '_assemble-guides.yml: localized Chinese Guides finalization must run only on zh-CN and precede combined guides validation',
+      ),
+    )
+    fs.writeFileSync(assembleFile, assembleOrig)
+
+    // 3. Adding concurrency: docs-production-dev to either reusable workflow must fail
+    fs.writeFileSync(fetchFile, `concurrency:\n  group: docs-production-dev\n  queue: max\n\n${fetchOrig}`)
+    assert.ok(
+      validateWorkflowPolicies(directory).includes(
+        '_fetch-guides-sources.yml: reusable workflow must not reacquire docs-production-dev',
+      ),
+    )
+    fs.writeFileSync(fetchFile, fetchOrig)
+
+    fs.writeFileSync(assembleFile, `concurrency:\n  group: docs-production-dev\n  queue: max\n\n${assembleOrig}`)
+    assert.ok(
+      validateWorkflowPolicies(directory).includes(
+        '_assemble-guides.yml: reusable workflow must not reacquire docs-production-dev',
+      ),
+    )
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('fetch dispatch group allowlist stays aligned with the registry', () => {
+  // The early shell guard runs before pnpm install, so it cannot invoke the
+  // derived validator; this policy check is the guard's registry alignment.
+  // The derived --validate-groups step later in prepare remains the strict
+  // authority (it also rejects unknown tokens inside comma lists, which the
+  // `*,*` shell pattern intentionally lets through).
+  const { loadTypeScript } = require('./lib/load-typescript')
+  const { sourcePublicationGroups } = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
+  const expected = ['all', ...sourcePublicationGroups()]
+
+  const source = fs.readFileSync('.github/workflows/fetch-docs.yml', 'utf8')
+
+  const caseMatch = source.match(/case "\$SELECTED_GROUP" in ([^\s]+)\) ;; \*\) exit 2 ;; esac/)
+  assert.ok(caseMatch, 'fetch-docs.yml must keep the SELECTED_GROUP early allowlist guard')
+  const caseTokens = caseMatch[1].split('|').filter((token) => token !== '*,*')
+  assert.deepEqual(
+    [...caseTokens].sort(),
+    [...expected].sort(),
+    'fetch-docs.yml SELECTED_GROUP allowlist must equal the registry-derived publication groups plus all',
+  )
+
+  const description = source.match(/Valid groups: ([^"]+)"/)
+  assert.ok(description, 'fetch-docs.yml must document the valid dispatch groups in the input description')
+  assert.deepEqual(
+    description[1].split(',').map((group) => group.trim()).sort(),
+    [...expected].sort(),
+    'fetch-docs.yml input description must list the registry-derived publication groups plus all',
+  )
+})
+
+test('workflow policy enforces site-resolved assembly descriptor paths and safe Chinese bootstrap cleanup', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'guides-assembly-descriptor-policy-'))
+  try {
+    fs.cpSync('.github/workflows', directory, {recursive: true})
+    assert.deepEqual(validateWorkflowPolicies(directory), [])
+
+    for (const file of ['_fetch-guides-sources.yml', '_fetch-guides-requested-sources.yml', '_assemble-guides.yml']) {
+      const target = path.join(directory, file)
+      const original = fs.readFileSync(target, 'utf8')
+      for (const hardcoded of [
+        'packages/docs-tooling/src/lark/meta/assembly/guides.json',
+        'packages/docs-tooling/src/lark/meta/assembly/guides-zh-CN.json',
+      ]) {
+        fs.writeFileSync(target, original.replace('"$assembly_descriptor_path"', hardcoded))
+        assert.ok(
+          validateWorkflowPolicies(directory).some(error => error.includes(`${file}: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path`)),
+          `${file} hardcoded ${hardcoded} should be rejected`,
+        )
+      }
+      fs.writeFileSync(target, original)
+    }
+
+    const assemblePath = path.join(directory, '_assemble-guides.yml')
+    const assembleOriginal = fs.readFileSync(assemblePath, 'utf8')
+    for (const [label, mutated, expected] of [
+      [
+        'inline node descriptor argument dropped',
+        assembleOriginal.replace('node - "$decision" "$RUNNER_TEMP/baseline" "$assembly_descriptor_path"', 'node - "$decision" "$RUNNER_TEMP/baseline"'),
+        '_assemble-guides.yml: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path',
+      ],
+      [
+        'bootstrap runs in requested mode',
+        assembleOriginal.replace("if: ${{ inputs.site == 'zh-CN' && inputs.requested_mode != true }}", "if: ${{ inputs.site == 'zh-CN' }}"),
+        'Chinese Guides bootstrap cleanup must skip requested mode',
+      ],
+      [
+        'bootstrap drops --baseline-root',
+        assembleOriginal.replace('            --baseline-root "$RUNNER_TEMP/baseline" \\\n', ''),
+        'Chinese Guides bootstrap cleanup must skip requested mode',
+      ],
+      [
+        'bootstrap drops --baseline-snapshot',
+        assembleOriginal.replace('            --baseline-snapshot "$snapshot_path" \\\n', ''),
+        'Chinese Guides bootstrap cleanup must skip requested mode',
+      ],
+    ]) {
+      fs.writeFileSync(assemblePath, mutated)
+      assert.ok(
+        validateWorkflowPolicies(directory).some(error => error.includes(expected)),
+        label,
+      )
+      fs.writeFileSync(assemblePath, assembleOriginal)
+    }
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
+
+test('a reusable workflow call may not request permissions the caller does not grant', () => {
+  const directory = fs.mkdtempSync(path.join(__dirname, '.reusable-permission-policy-'))
+  try {
+    const caller = (extra) => [
+      'name: caller',
+      'on: workflow_dispatch',
+      'permissions:',
+      '  contents: read',
+      'jobs:',
+      '  call:',
+      ...extra,
+      '    uses: ./.github/workflows/callee.yml',
+      '',
+    ].join('\n')
+    fs.writeFileSync(path.join(directory, 'callee.yml'), [
+      'name: callee',
+      'on:',
+      '  workflow_call:',
+      'permissions:',
+      '  contents: read',
+      'jobs:',
+      '  run:',
+      '    runs-on: ubuntu-latest',
+      '    timeout-minutes: 1',
+      '    permissions:',
+      '      contents: read',
+      '      pull-requests: read',
+      '    steps:',
+      '      - run: echo ok',
+      '',
+    ].join('\n'))
+    fs.writeFileSync(path.join(directory, 'caller.yml'), caller([]))
+    assert.ok(
+      validateWorkflowPolicies(directory).some(error => error.includes('which requests pull-requests: read, but the caller job grants pull-requests: none')),
+      'a caller that grants less than its callee must be rejected',
+    )
+    fs.writeFileSync(path.join(directory, 'caller.yml'), caller(['    permissions:', '      contents: read', '      pull-requests: read']))
+    assert.deepEqual(validateWorkflowPolicies(directory), [], 'granting the same permission on the calling job is valid')
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
+
+test('setup-node jobs install pnpm before the package-manager cache probe', () => {
+  const directory = fs.mkdtempSync(path.join(__dirname, '.setup-node-pnpm-policy-'))
+  try {
+    const workflow = (steps) => [
+      'name: probe',
+      'on: workflow_dispatch',
+      'permissions:',
+      '  contents: read',
+      'jobs:',
+      '  run:',
+      '    runs-on: ubuntu-latest',
+      '    timeout-minutes: 1',
+      '    steps:',
+      ...steps,
+      '',
+    ].join('\n')
+    fs.writeFileSync(path.join(directory, 'probe.yml'), workflow([
+      '      - uses: actions/setup-node@v5',
+      '        with:',
+      "          node-version: '22'",
+    ]))
+    assert.ok(
+      validateWorkflowPolicies(directory).some(error => error.includes('fails with "Unable to locate executable file: pnpm"')),
+      'setup-node with the default cache probe must require pnpm/action-setup',
+    )
+    fs.writeFileSync(path.join(directory, 'probe.yml'), workflow([
+      '      - uses: pnpm/action-setup@v5',
+      '      - uses: actions/setup-node@v5',
+      '        with:',
+      "          node-version: '22'",
+      '          cache: pnpm',
+    ]))
+    assert.deepEqual(validateWorkflowPolicies(directory), [], 'pnpm before setup-node is valid')
+    fs.writeFileSync(path.join(directory, 'probe.yml'), workflow([
+      '      - uses: actions/setup-node@v5',
+      '        with:',
+      "          node-version: '22'",
+      '          package-manager-cache: false',
+    ]))
+    assert.deepEqual(validateWorkflowPolicies(directory), [], 'opting out of the cache probe is valid')
   } finally {
     fs.rmSync(directory, {recursive: true, force: true})
   }

@@ -1,0 +1,146 @@
+schema_version: 1
+# OpenAPI fragments that document the same Cloud capability as the watched code. They are
+# read from this repository (never the network), and a proposal may cite an operation or
+# schema declared in them.
+rest_openapi_refs:
+  - packages/docs-tooling/src/reference/rest/meta/openapi/11-import-operations-v2.json
+  - packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json
+
+# One watched source (CA-WP9). The scope is the cloud-only module family of milvus-sdk-node:
+# every file here exists to talk to the Zilliz Cloud control plane (bulk writer, volumes,
+# telemetry, the HTTP import jobs, the DQL session and its cluster routing parameter) and the
+# open-source Milvus server has no equivalent. The diff is taken over this whole scope, so a
+# cloud parameter appearing in a file no page happens to list is still seen — the blind spot
+# the file-glob watcher had. Pages narrow it through their own `paths`.
+sources:
+  - id: sdk
+    repository: milvus-io/milvus-sdk-node
+    track: main
+    paths:
+      - milvus/bulkwriter/**
+      - milvus/telemetry/**
+      - milvus/http/Import.ts
+      - milvus/MilvusClient.ts
+      - milvus/grpc/Data.ts
+      - milvus/const/defaults.ts
+      - milvus/types/Volume.ts
+      - milvus/types/Http.ts
+      - milvus/types/Search.ts
+
+# One watcher per cloud page: the binding is the page, not a group of pages. `symbols` are the
+# semantic anchors (lexicon classes) whose presence in a hunk attributes it to this page (T0);
+# `paths` is the narrowing that provides the file-level fallback (T2) and the T1 discovery
+# scope. `discovery: true` lets the lane *propose* unknown cloud-looking identifiers — it never
+# edits this file, the lexicon, or `manual.yaml`.
+#
+# `Client/session.md` is deliberately absent: it publishes the cloud-only
+# `MilvusClient.session(clusterId)`, but registering it as a cloud page is a human decision
+# (D4), and `shared-docs-cloud-param-audit.js --group node` reports it under 云页候选 until
+# someone makes that call.
+watchers:
+  # Client telemetry is a Cloud-only client option.
+  - name: client-telemetry
+    source: sdk
+    paths:
+      - milvus/telemetry/**
+    symbols: [semantic:telemetry]
+    discovery: true
+    cloud_pages:
+      - Client/getTelemetry.md
+
+  # Volume management exists only on Zilliz Cloud: the manager talks to the control plane and
+  # the wire types carry the Cloud project/region/storage-integration parameters.
+  - name: volume-manager
+    source: sdk
+    paths:
+      - milvus/bulkwriter/VolumeManager.ts
+      - milvus/types/Volume.ts
+    symbols: [semantic:volume, semantic:project, semantic:region, semantic:integration]
+    discovery: true
+    cloud_pages:
+      - Volume/VolumeManager.md
+
+  # The bulk-writer surface (import from remote storage/volume, formatters, flush events). Each
+  # page declares only the classes it documents, so a volume change no longer makes the import
+  # request pages candidates, and vice versa.
+  - name: bulkwriter-options
+    source: sdk
+    paths:
+      - milvus/bulkwriter/BulkWriter.ts
+      - milvus/bulkwriter/Types.ts
+    symbols: [semantic:import_job, semantic:volume]
+    discovery: true
+    cloud_pages:
+      - DataImport/BulkWriterOptions.md
+
+  - name: flush-event
+    source: sdk
+    paths:
+      - milvus/bulkwriter/Types.ts
+    symbols: [semantic:import_job]
+    discovery: true
+    cloud_pages:
+      - DataImport/FlushEvent.md
+
+  - name: formatter
+    source: sdk
+    paths:
+      - milvus/bulkwriter/Types.ts
+      - milvus/bulkwriter/JsonFormatter.ts
+      - milvus/bulkwriter/ParquetFormatter.ts
+    symbols: [semantic:import_job]
+    discovery: true
+    cloud_pages:
+      - DataImport/Formatter.md
+
+  # The HTTP import-job API that backs the bulk import. `HttpImportProjectRegionReq` is where
+  # the Cloud project/region parameters live, so these pages anchor them as well.
+  - name: http-import-create-req
+    source: sdk
+    paths:
+      - milvus/types/Http.ts
+      - milvus/http/Import.ts
+    symbols: [semantic:import_job, semantic:project, semantic:region]
+    discovery: true
+    cloud_pages:
+      - DataImport/HttpImportCreateReq.md
+
+  - name: http-import-create-response
+    source: sdk
+    paths:
+      - milvus/types/Http.ts
+      - milvus/http/Import.ts
+    symbols: [semantic:import_job]
+    discovery: true
+    cloud_pages:
+      - DataImport/HttpImportCreateResponse.md
+
+  - name: http-import-list-response
+    source: sdk
+    paths:
+      - milvus/types/Http.ts
+      - milvus/http/Import.ts
+    symbols: [semantic:import_job, semantic:project, semantic:region]
+    discovery: true
+    cloud_pages:
+      - DataImport/HttpImportListResponse.md
+
+  - name: http-import-progress-req
+    source: sdk
+    paths:
+      - milvus/types/Http.ts
+      - milvus/http/Import.ts
+    symbols: [semantic:import_job, semantic:project, semantic:region]
+    discovery: true
+    cloud_pages:
+      - DataImport/HttpImportProgressReq.md
+
+  - name: http-import-progress-response
+    source: sdk
+    paths:
+      - milvus/types/Http.ts
+      - milvus/http/Import.ts
+    symbols: [semantic:import_job]
+    discovery: true
+    cloud_pages:
+      - DataImport/HttpImportProgressResponse.md

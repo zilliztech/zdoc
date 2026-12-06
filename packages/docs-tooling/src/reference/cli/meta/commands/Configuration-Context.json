@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0",
+  "category": "Configuration",
+  "group": "Context",
+  "commands": [
+    {
+      "command": "zilliz context clear",
+      "h1": "clear",
+      "dir": "Configuration/Configuration-Context",
+      "baseName": "Context-clear",
+      "slug": "/cli/cli/Context-clear",
+      "sidebarLabel": "clear",
+      "title": "clear | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v1.0.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation removes the active cluster context. Cluster ID, endpoint, database, and plan are all cleared. Use this before switching organizations or when troubleshooting stale context state.",
+      "synopsis": "zilliz context clear",
+      "examples": "zilliz context clear",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会移除当前活动的集群上下文。Cluster ID、Endpoint、Database 和 plan 都会被清除。在切换组织之前，或在排查过期上下文状态问题时，请使用此操作。"
+        },
+        "ja-JP": {
+          "summary": "This operation removes the active クラスター context. クラスター ID, endpoint, データベース, and plan are all cleared. Use this before switching organizations or when troubleshooting stale context state."
+        }
+      }
+    },
+    {
+      "command": "zilliz context current",
+      "h1": "current",
+      "dir": "Configuration/Configuration-Context",
+      "baseName": "Context-current",
+      "slug": "/cli/cli/Context-current",
+      "sidebarLabel": "current",
+      "title": "current | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation shows the current context.",
+      "synopsis": "zilliz context current\n[--output <json | table | text>]",
+      "examples": "zilliz context current",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作显示当前上下文。",
+          "options": {
+            "--output": "    指示输出格式。可选值：`json`、`table`、`text`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は現在の context を表示します。",
+          "options": {
+            "--output": "    出力形式を指定します。選択肢: `json`, `table`, `text`."
+          }
+        }
+      },
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--output",
+          "aliases": [
+            "-o"
+          ],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Indicates the output format. Choices: `json`, `table`, `text`."
+        }
+      ]
+    },
+    {
+      "command": "zilliz context set",
+      "h1": "set",
+      "dir": "Configuration/Configuration-Context",
+      "baseName": "Context-set",
+      "slug": "/cli/cli/Context-set",
+      "sidebarLabel": "set",
+      "title": "set | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v0.1.x",
+        "lastModified": "v1.4.x",
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation selects the default cluster endpoint and database that later data-plane commands use. Set a context before running collection, vector, index, partition, user, role, or alias commands.",
+      "synopsis": "zilliz context set\n[--cluster-id <value>]\n[--endpoint <value>]\n[--database <value>]\n[--on-demand]",
+      "examples": "# Set context to a standard cluster\nzilliz context set --cluster-id in01-xxxxxxxxxxxx\n\n# Set context to an on-demand cluster\nzilliz context set --cluster-id in-xxxxxxxxxxxx --on-demand\n\n# Update the database for the current context\nzilliz context set --database my_db",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作用于选择后续数据平面命令使用的默认集群 Endpoint 和 Database。在运行 Collection、vector、index、Partition、user、role 或 alias 命令之前，请先设置上下文。",
+          "description": "设置后续数据平面命令使用的默认集群 Endpoint 和 Database。在运行 Collection、vector、index、Partition、user、role 或 alias 命令之前，请先设置上下文。",
+          "options": {
+            "--cluster-id": "    指定后续数据平面命令要使用的集群。如果您省略 --endpoint，CLI 会根据此集群 ID 解析集群 Endpoint。",
+            "--endpoint": "    直接指定集群 Endpoint。如果您已经知道该 Endpoint，或者不希望 CLI 根据集群 ID 解析它，请使用此选项。",
+            "--database": "    指定当前上下文中后续数据平面命令使用的默认 Database。此操作不会创建 Database。",
+            "--on-demand": "    解析按需集群的集群详细信息。当该集群 ID 属于按需集群时，请使用此选项。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation selects the default クラスター endpoint and データベース that later data-plane commands use. Set a context before running コレクション, ベクトル, インデックス, partition, user, role, or alias commands.",
+          "description": "Sets the default クラスター endpoint and データベース that later data-plane commands use. Set a context before running コレクション, ベクトル, インデックス, partition, user, role, or alias commands.",
+          "options": {
+            "--cluster-id": "    Specifies the クラスター to use for subsequent data-plane commands. If you omit --endpoint, the CLI resolves the クラスター endpoint from this クラスター ID.",
+            "--endpoint": "    Specifies the クラスター endpoint directly. Use this when you already know the endpoint or do not want the CLI to resolve it from a クラスター ID.",
+            "--database": "    Specifies the default データベース for subsequent data-plane commands in the current context. This does not create a データベース.",
+            "--on-demand": "    Resolves クラスター details for an on-demand クラスター. Use this when the クラスター ID belongs to an on-demand クラスター."
+          }
+        }
+      },
+      "description": "Sets the default cluster endpoint and database that later data-plane commands use. Set a context before running collection, vector, index, partition, user, role, or alias commands.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--cluster-id",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the cluster to use for subsequent data-plane commands. If you omit --endpoint, the CLI resolves the cluster endpoint from this cluster ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--endpoint",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the cluster endpoint directly. Use this when you already know the endpoint or do not want the CLI to resolve it from a cluster ID."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the default database for subsequent data-plane commands in the current context. This does not create a database."
+        },
+        {
+          "kind": "option",
+          "flag": "--on-demand",
+          "aliases": [],
+          "type": "boolean",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Resolves cluster details for an on-demand cluster. Use this when the cluster ID belongs to an on-demand cluster."
+        }
+      ]
+    }
+  ]
+}

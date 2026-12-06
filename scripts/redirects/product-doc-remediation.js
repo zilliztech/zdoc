@@ -32,6 +32,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const {applyBatch, formatBatch, parseExactSources, validateBatch} = require('./conf-rules.js')
+const {collectGateSources} = require('./gate-routes.js')
 const {aggregateRows, classify, DENYLIST_PATHS, filterPaths, selectBatch} = require('./pipeline.js')
 const {loadLedger} = require('./ga4-404-remediation.js')
 
@@ -339,7 +340,7 @@ function buildProposalMarkdown({report, rules, confLabels}) {
 // One site lane through the shared pipeline: ledger/denylist gates first
 // (zero probe traffic for decided paths), then classify with fresh probes
 // against that site's production host, then the site's conf contract.
-async function classifyLane({site, entries, contracts, ledgerMap, batchLimit, fetchImpl, probe}) {
+async function classifyLane({site, entries, contracts, ledgerMap, batchLimit, fetchImpl, probe, gateSources}) {
   const contract = contracts[site]
   const confText = fs.readFileSync(contract.confPath, 'utf8')
   const confSources = parseExactSources(confText)
@@ -352,11 +353,11 @@ async function classifyLane({site, entries, contracts, ledgerMap, batchLimit, fe
   const {direct, triage, exempt} = await classify({
     batch, routes, confSources, origin: contract.origin, fetchImpl, probe, site,
   })
-  const verdict = validateBatch({rules: direct, confSources, routes, allowlist, denylist: DENYLIST_PATHS, site})
+  const verdict = validateBatch({rules: direct, confSources, routes, allowlist, denylist: DENYLIST_PATHS, site, gateSources})
   return {confText, confSources, direct, triage, exempt, filtered, batch, verdict}
 }
 
-async function run({fetchImpl = fetch, env = process.env, argv = process.argv.slice(2), nowMs = Date.now()} = {}) {
+async function run({fetchImpl = fetch, env = process.env, argv = process.argv.slice(2), nowMs = Date.now(), collectGateSourcesImpl = collectGateSources} = {}) {
   const args = parseArgs(argv)
   const mode = args.mode ?? 'direct'
   if (!MODES.has(mode)) throw new Error(`--mode must be one of ${[...MODES].join(', ')}`)
@@ -391,7 +392,8 @@ async function run({fetchImpl = fetch, env = process.env, argv = process.argv.sl
   const warnings = []
   for (const site of Object.keys(SITE_HOSTS)) {
     const entries = lanes.get(site)
-    const result = await classifyLane({site, entries, contracts, ledgerMap, batchLimit: batchLimitRaw, fetchImpl, probe})
+    const gateSources = collectGateSourcesImpl({repoRoot: process.cwd(), site})
+    const result = await classifyLane({site, entries, contracts, ledgerMap, batchLimit: batchLimitRaw, fetchImpl, probe, gateSources})
     laneResults[site] = result
     for (const entry of result.direct) allDirect.push(entry)
     for (const entry of result.triage) allTriage.push(entry)

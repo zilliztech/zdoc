@@ -10,7 +10,7 @@ import { GitShaSchema, RepoPathSchema } from '../../core/updates/envelope'
 import { guidesSnapshotPath } from '../guides-snapshot'
 import { BATCH_ASSOCIATION_WINDOW, createBatchGitHub, type BatchGitHubReply, type BatchGitHubTestSeam, type BatchPullFile } from './batch-github'
 import { guidesNextOutputPaths, guidesVariantNames, validateGuidesPage, validateGuidesSource, type AuthenticatedRegistryPage } from './guides-batch-registry'
-import { BatchGitStore, batchBudget, safeReason, stop, type BatchBudget, type BatchHistory, type RawChange } from './batch-source'
+import { BatchGitStore, batchDiscoveryBudget, safeReason, stop, type BatchBudget, type BatchHistory, type RawChange } from './batch-source'
 import {BatchAtLockProofSchema, BatchCopyProofSchema, BatchRestoreProofSchema, batchRef, batchSha256, parseBatchCanonical, type BatchEdge, type BatchOrigin, type BatchBlobRef, type BatchRestoreProof} from './batch-collection-contract'
 import { makeRestoreProof, mergedRestoreFacts, restoreEdgeMatches } from './batch-restore-proof'
 import { importedCopyFacts } from './batch-import-proof'
@@ -60,7 +60,9 @@ const snapshotShape = z.object({ schema_version: z.literal(3), build_env: z.lite
   }).passthrough()).min(1) })
 const publishedRecord = z.object({ shared_page: z.object({ group: z.literal('guides'), page: z.string() }), record_id: z.string(), slug: z.string(),
   release_channel: z.string(), output_paths: z.array(RepoPathSchema), publish_targets: z.array(z.string()) })
-async function lifecycle(store: BatchGitStore, input: BatchDiscoveryInput) {
+export type BatchPublishedOutput = {path: string; oid: string}
+export async function readBatchPublicationInventory(store: BatchGitStore, input: Pick<BatchDiscoveryInput, 'pins' | 'pages' | 'reasons'>,
+  outputs?: Map<string, BatchPublishedOutput[]>) {
   const { dev } = input.pins, byPage = new Map(input.pages.map(p => [p.pageId, p]))
   const activeIds = new Map<string, string>()
   try {
@@ -112,7 +114,9 @@ async function lifecycle(store: BatchGitStore, input: BatchDiscoveryInput) {
       const nextOutputs = guidesNextOutputPaths(p.pageId, activeIds.get(p.pageId), p.publish, row, snapshot.targets_built, snapshot.records)
       if (nextOutputs) {
         try {
-          for (const path of nextOutputs) await store.regularOid(dev, path)
+          const verified: BatchPublishedOutput[] = []
+          for (const path of nextOutputs) verified.push({path, oid: await store.regularOid(dev, path)})
+          outputs?.set(p.pageId, verified)
           p.published = false
         } catch { p.published = null; add(p.reasons, 'PUBLISHED_OUTPUT_UNAVAILABLE') }
         continue
@@ -132,11 +136,15 @@ async function lifecycle(store: BatchGitStore, input: BatchDiscoveryInput) {
         p.published = null; add(p.reasons, 'PUBLISHED_OUTPUT_OWNERSHIP_AMBIGUOUS'); continue
       }
       try {
+        const verified: BatchPublishedOutput[] = []
         for (const { target, publication } of expected) {
           const stem = publication.contentRoot + '/' + target.path
           const path = row.output_paths.find(path => path === stem + '.md' || path === stem + '.mdx')!
-          p.evidence.push(['output', target.manual, path.slice(stem.length + 1), await store.regularOid(dev, path)].join(':'))
+          const oid = await store.regularOid(dev, path)
+          p.evidence.push(['output', target.manual, path.slice(stem.length + 1), oid].join(':'))
+          verified.push({path, oid})
         }
+        outputs?.set(p.pageId, verified)
         p.published = true
       } catch { p.published = null; p.reasons.push('PUBLISHED_OUTPUT_UNAVAILABLE') }
     }
@@ -144,19 +152,22 @@ async function lifecycle(store: BatchGitStore, input: BatchDiscoveryInput) {
 }
 
 interface PageRange { page: BatchPageObservation; members: Set<string>; fragments: Set<string>; interval: BatchInterval }
-// This proves a repeated PR-file clue without discharging the ordinary merge edge.
+// This proves a repeated PR-file clue across the pre-merge lock interval without discharging the ordinary merge edge.
 async function provePathAtLock(store: BatchGitStore, history: BatchHistory, range: PageRange, merge: BatchEdge, ledger: BatchEdge[]) {
   const {page, members} = range
-  if (members.size > 128) return false
+  if (!merge.parent || !members.has(merge.commit)) return false
+  const preMerge = new Set(history.range(page.oldNext, merge.commit))
+  if (!preMerge.size || preMerge.size > 128) return false
   const entries = new Map<string, Awaited<ReturnType<BatchGitStore['regularIdentity']>>>()
   async function entry(commit: string) {
     if (!entries.has(commit)) entries.set(commit, await store.regularIdentity(commit, page.sourceFile))
     return entries.get(commit)
   }
-  const pinned = await entry(page.oldNext), target = await entry(page.target)
+  const pinned = await entry(page.oldNext), merged = await entry(merge.commit), base = await entry(merge.parent)
   if (!pinned || pinned.oid !== merge.newOid || pinned.mode !== merge.newMode ||
-      !target || target.oid !== pinned.oid || target.mode !== pinned.mode) return false
-  for (const commit of members) {
+      !merged || merged.oid !== pinned.oid || merged.mode !== pinned.mode ||
+      !base || base.oid !== merge.oldOid || base.mode !== merge.oldMode) return false
+  for (const commit of preMerge) {
     const after = await entry(commit)
     if (!after) return false
     const parents = history.parents(commit)
@@ -561,14 +572,14 @@ next: ${page.oldNext}
 
 /** Observe three independent fixed refs. No caller pin, network address, repository identity or mode can select an observed result. */
 export async function collectBatchDiscovery(options: BatchDiscoveryOptions, testSeam?: BatchGitHubTestSeam) {
-  const budget = batchBudget(), api = createBatchGitHub(budget, testSeam, 'discovery')
+  const budget = batchDiscoveryBudget(), api = createBatchGitHub(budget, testSeam, 'discovery')
   try {
     if (Object.keys(options).sort().join(',') !== 'sourceRepository,tools,zdocRepository') stop('BATCH_OPTIONS_INVALID')
     if (!GitShaSchema.safeParse(options.tools).success) stop('TOOLS_IDENTITY_INVALID')
     const pins = await api.pins(), zdoc = await BatchGitStore.open(options.zdocRepository, budget)
     const pages = await registry(zdoc, pins, budget)
     const input: BatchDiscoveryInput = { observation: 'observed', tools: options.tools, pins, pages, seeds: [], changes: [], dependencies: [], reasons: [] }
-    await lifecycle(zdoc, input)
+    await readBatchPublicationInventory(zdoc, input)
     try {
       const source = await BatchGitStore.open(options.sourceRepository, budget)
       await observeSource(source, input, api, budget)
@@ -605,17 +616,31 @@ export function readBatchDiscoveryCapture(capture: BatchDiscoveryCapture): Reado
   if (!found) stop('BATCH_DISCOVERY_CAPTURE_INVALID')
   return found
 }
-async function captureDiscovery(options: BatchDiscoveryOptions, origin: BatchOrigin, seam?: BatchGitHubTestSeam): Promise<BatchDiscoveryCapture> {
+async function captureDiscovery(options: BatchDiscoveryOptions, origin: BatchOrigin, seam?: BatchGitHubTestSeam, pinnedPins?: Pins): Promise<BatchDiscoveryCapture> {
   if (Object.keys(options).sort().join(',') !== 'sourceRepository,tools,zdocRepository') stop('BATCH_OPTIONS_INVALID')
   GitShaSchema.parse(options.tools)
-  const budget = batchBudget(), api = createBatchGitHub(budget, seam, 'discovery')
+  const budget = batchDiscoveryBudget(), api = createBatchGitHub(budget, seam, 'discovery')
   try {
-    const pins = await api.pins()
-    if (origin.kind === 'observed' && pins.master !== options.tools) stop('OBSERVED_REF_MOVED')
+    let pins: Pins
+    if (pinnedPins) {
+      if (origin.kind !== 'observed') stop('BATCH_OPTIONS_INVALID')
+      GitShaSchema.parse(pinnedPins.master); GitShaSchema.parse(pinnedPins.dev); GitShaSchema.parse(pinnedPins.source)
+      if (pinnedPins.master !== options.tools) stop('OBSERVED_REF_MOVED')
+      const exactPins: Pins = {master: pinnedPins.master, dev: pinnedPins.dev, source: pinnedPins.source}
+      const [{verifyBatchPinsFreshness}, {currentBatchLifetime}] = await Promise.all([
+        import('./batch-github'),
+        import('./evidence'),
+      ])
+      await verifyBatchPinsFreshness(exactPins, undefined, currentBatchLifetime()?.signal)
+      pins = exactPins
+    } else {
+      pins = await api.pins()
+      if (origin.kind === 'observed' && pins.master !== options.tools) stop('OBSERVED_REF_MOVED')
+    }
     const zdoc = await BatchGitStore.open(options.zdocRepository, budget), pages = await registry(zdoc, pins, budget)
     const input: BatchDiscoveryInput = {observation: origin.kind, tools: options.tools, pins, pages, seeds: [], changes: [], dependencies: [], reasons: []}
     const ledger: BatchEdge[] = [], evidence: CapturedDiscovery['evidence'] = []
-    await lifecycle(zdoc, input)
+    await readBatchPublicationInventory(zdoc, input)
     const source = await BatchGitStore.open(options.sourceRepository, budget)
     const retained = new Map<string, BatchBlobRef>()
     const retain = (bytes: Uint8Array) => {
@@ -625,8 +650,16 @@ async function captureDiscovery(options: BatchDiscoveryOptions, origin: BatchOri
     }
     const introductionOrder = await observeSource(source, input, api, budget, ledger, retain, zdoc)
     await source.verify(); await zdoc.verify()
-    const final = await api.pins()
-    if (Object.keys(pins).some(k => pins[k as keyof Pins] !== final[k as keyof Pins])) stop('OBSERVED_REF_MOVED')
+    if (pinnedPins) {
+      const [{verifyBatchPinsFreshness}, {currentBatchLifetime}] = await Promise.all([
+        import('./batch-github'),
+        import('./evidence'),
+      ])
+      await verifyBatchPinsFreshness(pins, undefined, currentBatchLifetime()?.signal)
+    } else {
+      const final = await api.pins()
+      if (Object.keys(pins).some(k => pins[k as keyof Pins] !== final[k as keyof Pins])) stop('OBSERVED_REF_MOVED')
+    }
     const objects = [...source.evidenceObjects(), ...zdoc.evidenceObjects()].map(object => {
       const ref = batchRef(object.bytes); evidence.push({ref, bytes: object.bytes}); return {oid: object.oid, kind: object.kind, ref}
     }).sort((a, b) => compareUtf8(a.oid, b.oid))
@@ -644,6 +677,18 @@ async function captureDiscovery(options: BatchDiscoveryOptions, origin: BatchOri
 }
 /** Internal observed acquisition, with no caller pins or fixture transport. */
 export function observeBatchDiscovery(options: BatchDiscoveryOptions) {return captureDiscovery(options, {kind: 'observed'})}
+/** Internal observed acquisition pinned to shard-plan commits, gated by scoped forward freshness. */
+export function observeBatchDiscoveryAtPins(options: BatchDiscoveryOptions, pins: Pins) {
+  return captureDiscovery(options, {kind: 'observed'}, undefined, pins)
+}
+/** Enumerate UTF-8 sorted Guides page IDs from the local zdoc master commit (zero network calls). */
+export async function listBatchRegistryPages(zdocRepository: string, pins: Pins): Promise<readonly {pageId: string; current: string; oldNext: string}[]> {
+  const budget = batchDiscoveryBudget()
+  const zdoc = await BatchGitStore.open(zdocRepository, budget)
+  const pages = await registry(zdoc, pins, budget)
+  await zdoc.verify()
+  return pages.map(p => ({pageId: p.pageId, current: p.current, oldNext: p.oldNext}))
+}
 /** Fixture acquisition remains nominally and digest-bound replay evidence. */
 export function replayBatchDiscovery(options: BatchDiscoveryOptions, replay: {fixtureBytes: Uint8Array; replayClockMs: number}, seam: BatchGitHubTestSeam) {
   return captureDiscovery(options, {kind: 'replay', fixtureSha256: batchSha256(replay.fixtureBytes), replayClockMs: replay.replayClockMs}, seam)

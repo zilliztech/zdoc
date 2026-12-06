@@ -6,9 +6,10 @@ import type { ImageContent } from '../core/links'
 import type { Channel, LockHistory, ManualConfig, ManualMetadata, PageConfigContext, PageLock, SharedDocsError, SourceConfig, Variables } from '../core/types'
 import { validateLockHistory } from '../core/lock'
 import { diagnostic } from '../core/yaml'
-import type { ProductNameRules } from '../core/product-names'
+import type { ProductNameRules, ProductNameSource } from '../core/product-names'
 import type { TabsRules } from '../core/site'
 import { inspectPage } from './inspect-page'
+import type { InspectedChannel } from './inspect-page'
 import { MilvusDocsReaderError } from './reader-errors'
 import type { Md2md } from './types'
 import { toMdx } from './mdx'
@@ -55,7 +56,10 @@ export const MANUAL_TABS_RULES: TabsRules = { schema_version: 1, group_id: 'shar
 const EMPTY_LINK_MAP = new Map<string, string>()
 const milvusParser = new MarkdownIt({ html: false })
 
-/** First level-1 heading and the first paragraph after it; manual pages have no front matter. */
+/** First level-1 heading and the first paragraph after it; manual pages have no front matter.
+ * The description lands in front matter as meta copy, where the link rewriter never runs, so
+ * inline links keep their label but lose the raw relative target — an unrewritten `../` path
+ * there both renders badly as meta text and fails the publication integrity traversal scan. */
 export function deriveHeadingMetadata(markdown: string): { title?: string; description?: string } {
   const lines = markdown.split(/\r?\n/)
   let title: string | undefined
@@ -76,23 +80,28 @@ export function deriveHeadingMetadata(markdown: string): { title?: string; descr
     if (/^#{1,6}\s/.test(line)) break
     paragraph.push(line.trim())
   }
-  return { title, description: paragraph.length ? paragraph.join(' ') : undefined }
+  const description = paragraph.length ? paragraph.join(' ').replace(/!?\[((?:[^\][\\]|\[[^\]]*\])+)\]\([^)\s]*(?:\s+["'][^"']*["'])?\)/gu, '$1') : undefined
+  return { title, description }
 }
 
 function mergedMetadata(manual: ManualConfig, logical: string, consumed: Set<string>): ManualMetadata | undefined {
   const segments = logical.split('/')
-  const moduleKey = `${segments[0]}/`
+  const dirPrefixes = segments.slice(0, -1).map((_, index) => `${segments.slice(0, index + 1).join('/')}/`)
+  const entries: (ManualMetadata | undefined)[] = []
   // A key present in manual.yaml is consumed even when its entry is empty, so
   // unconsumed leftovers can be reported as typos instead of failing open.
-  if (manual.metadata && moduleKey in manual.metadata) consumed.add(moduleKey)
-  if (manual.metadata && logical in manual.metadata) consumed.add(logical)
-  // Module `title` and `sidebar_position` describe the sidebar category, not the page:
+  // Directory `title` and `sidebar_position` describe the sidebar category, not the page:
   // merging them would rename every page title to the category label and give positionless
-  // pages the category order as their own. beta keeps flowing to the module's pages.
-  const moduleEntry = segments.length > 1 ? manual.metadata?.[moduleKey] : undefined
-  const modulePageFields = moduleEntry && Object.fromEntries(Object.entries(moduleEntry)
-    .filter(([field]) => field !== 'title' && field !== 'sidebar_position'))
-  const entries = [Object.keys(modulePageFields ?? {}).length ? modulePageFields as ManualMetadata : undefined, manual.metadata?.[logical]]
+  // pages the category order as their own. beta keeps flowing to the directory's pages.
+  for (const dirKey of dirPrefixes) {
+    if (manual.metadata && dirKey in manual.metadata) consumed.add(dirKey)
+    const dirEntry = manual.metadata?.[dirKey]
+    const dirPageFields = dirEntry && Object.fromEntries(Object.entries(dirEntry)
+      .filter(([field]) => field !== 'title' && field !== 'sidebar_position'))
+    if (dirPageFields && Object.keys(dirPageFields).length) entries.push(dirPageFields as ManualMetadata)
+  }
+  if (manual.metadata && logical in manual.metadata) consumed.add(logical)
+  entries.push(manual.metadata?.[logical])
   const merged: ManualMetadata = {}
   for (const entry of entries) if (entry) Object.assign(merged, entry)
   return Object.keys(merged).length ? merged : undefined
@@ -153,8 +162,10 @@ export function visibleChannels(page: Pick<BuildPageInputFiles, 'channel'>): ('c
 }
 
 /** Expand the union of both locked upstream tree listings into virtual page configs:
- * <module>/<file>.md pages publish as <Module>-<file> under the module directory,
- * root-level files publish flat. A page present in one tree only is a whole-page channel
+ * nested upstream directories keep their hierarchy (`Collections/Function/BoostRerank.md`
+ * publishes as `Collections/Function/Function-BoostRerank`), one-level pages publish as
+ * `<Module>-<file>` under the module directory, root-level files publish flat.
+ * A page present in one tree only is a whole-page channel
  * (next-only when upstream added it after current, retire-in-next when upstream removed
  * it). cloud_pages join the same identity space from the group content/ directory with
  * their configured channel. Identity and collisions are checked over the whole union. */
@@ -177,9 +188,14 @@ export function expandManualPages(files: readonly string[] | { current: readonly
   const identity = (logical: string) => {
     const segments = logical.split('/')
     const stem = segments[segments.length - 1].slice(0, -3)
-    const module = segments.length > 1 ? segments[0] : undefined
-    const pageId = module ? `${module}-${stem}` : stem
-    return { pageId, publishPath: module ? `${module}/${pageId}` : pageId,
+    const dirSegments = segments.slice(0, -1)
+    // The page ID names the defining module (the immediate parent, mirroring the node
+    // `<Module>-<Page>` precedent), and the publish directory preserves the upstream
+    // directory hierarchy: `Collections/Function/BoostRerank.md` publishes as
+    // `Collections/Function/Function-BoostRerank`.
+    const idModule = dirSegments.at(-1)
+    const pageId = idModule ? `${idModule}-${stem}` : stem
+    return { pageId, publishPath: dirSegments.length ? `${dirSegments.join('/')}/${pageId}` : pageId,
       basename: logical.slice(logical.lastIndexOf('/') + 1).toLowerCase() }
   }
   // Excluded pages emit nothing but keep reserving their identity: a cloud page may not
@@ -205,7 +221,7 @@ export function expandManualPages(files: readonly string[] | { current: readonly
       // Metadata for excluded pages is inert rather than a typo; consume it so the
       // leftover check below stays about genuine mistakes.
       const segments = logical.split('/')
-      if (segments.length > 1) consumedMetadata.add(`${segments[0]}/`)
+      for (let index = 0; index < segments.length - 1; index++) consumedMetadata.add(`${segments.slice(0, index + 1).join('/')}/`)
       consumedMetadata.add(logical)
     }
   }
@@ -237,7 +253,7 @@ export function expandManualPages(files: readonly string[] | { current: readonly
     if (manual.transforms?.[logical]?.length) consumedTransforms.add(logical)
     if (excludedLogicals.has(logical)) continue
     const derived = identity(logical)
-    if (!/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(derived.pageId)) {
+    if (!/^[A-Za-z0-9_]+(?:-[A-Za-z0-9_]+)*$/.test(derived.pageId)) {
       errors.push({ file: 'manual.yaml', page: derived.pageId, channel: 'both' as const, code: 'CONFIG_PAGE_ID_INVALID', message: `Upstream page ${logical} does not derive a valid page ID: ${derived.pageId}` })
       continue
     }
@@ -252,7 +268,7 @@ export function expandManualPages(files: readonly string[] | { current: readonly
   }
   for (const [logical, content] of (cloud ?? new Map<string, ContentFile>()).entries()) {
     const derived = identity(logical)
-    if (!/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(derived.pageId)) {
+    if (!/^[A-Za-z0-9_]+(?:-[A-Za-z0-9_]+)*$/.test(derived.pageId)) {
       errors.push({ file: 'manual.yaml', page: derived.pageId, channel: 'both' as const, code: 'CONFIG_PAGE_ID_INVALID', message: `Cloud page ${logical} does not derive a valid page ID: ${derived.pageId}` })
       continue
     }
@@ -339,6 +355,16 @@ async function acceptedImageContents(runtime: BuildRuntime, fetchImages: boolean
   return contents
 }
 
+/** Product provenance for an upstream manual channel: surviving transform sources when
+ * transforms ran, otherwise the pinned upstream file. */
+async function manualProductSources(version: InspectedChannel, sourceFile: string, reader: BuildReader): Promise<ProductNameSource[]> {
+  const sources: ProductNameSource[] = version.transformSources
+    ? [...version.transformSources]
+    : [{ kind: 'source', file: sourceFile, text: await reader.readFile(version.commit, sourceFile) }]
+  if (!sources.some(entry => entry.kind === 'source')) sources.unshift({ kind: 'source', file: sourceFile, text: '' })
+  return sources
+}
+
 /** Generate one manual page: pinned group lock, upstream source, registry presentation, manual link set.
  * Cloud pages substitute the group content/ file for the upstream source. One-sided pages
  * (whole-page `next`/`retire-in-next`) build their only visible channel; the two-version
@@ -392,6 +418,7 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
   }
   // Manual-local pages answer link targets upstream preparation cannot see; cloud builds
   // answer the rest from the pinned upstream tree, since their content has no commit.
+  const manualChannel = (channel: Channel) => inspected!.manualChannels?.get(target.manual)?.[channel] ?? inspected!.channels[channel]
   const manualCloudPages = new Map<string, string>()
   for (const [logical, content] of shared.cloudFiles) manualCloudPages.set(logical.slice(logical.lastIndexOf('/') + 1), content.text)
   const versions = new Map<'current' | 'next', ManualChannelVersion>()
@@ -405,7 +432,7 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
     // block-level gate would double-gate (and the Fetch lint rejects its literal text).
     if (page.channel) {
       if (page.cloud) content = page.cloud.text
-      else content = applyMilvusValues(inspected!.channels[channel].content, replacements)
+      else content = applyMilvusValues(manualChannel(channel).content, replacements)
       if (/<\/?NextChannel\b/.test(content)) {
         errors.push({ ...location, code: 'MERGE_NESTED_CHANNEL',
           message: `A whole-page ${page.channel} page must not contain block-level NextChannel markers; the front matter already gates the page.` })
@@ -424,7 +451,7 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
         targets.set(basename(entry.config.source.file), await reader.readFile(commit, entry.config.source.file))
       }
     } else {
-      const version = inspected!.channels[channel]
+      const version = manualChannel(channel)
       content = applyMilvusValues(version.content, replacements)
       commit = version.commit
       const prepared = await runtime.prepare(content, sourceFile, commit, location)
@@ -456,9 +483,9 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
       provenance: { inputLines: [...version.adapted.provenance.inputLines], outputLines: [...version.adapted.provenance.outputLines] } }, location, {})
     if ('errors' in mdx) return { errors: mdx.errors }
     // Product provenance keeps the original upstream bytes; cloud pages attest their own content file.
-    const sources = page.cloud
+    const sources: ProductNameSource[] = page.cloud
       ? [{ kind: 'content-file' as const, file: sourceFile, text: page.cloud.text }]
-      : [{ kind: 'source' as const, file: sourceFile, text: await reader.readFile(shared.lock[visible], sourceFile) }]
+      : await manualProductSources(manualChannel(visible), sourceFile, reader)
     const checked = checkProductNames({ mdx: mdx.mdx, rules: shared.productNames, manual: target.manual, sources,
       rulesFile: groupFile(shared.sharedDocsPath, 'product-names.yaml'), context: location })
     if (checked.errors.length) return { errors: checked.errors }
@@ -501,10 +528,9 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
   const mdx = await toMdx({ markdown: merged.markdown, components: merged.components, provenance: { inputLines, outputLines } }, location, {})
   if ('errors' in mdx) return { errors: mdx.errors }
   // Product provenance keeps the original upstream bytes; cloud pages attest their own content file.
-  const sources = page.cloud
+  const sources: ProductNameSource[] = page.cloud
     ? [{ kind: 'content-file' as const, file: sourceFile, text: page.cloud.text }]
-    : await Promise.all(['current', 'next'].map(async channel => ({ kind: 'source' as const, file: sourceFile,
-      text: await reader.readFile(inspected!.channels[channel].commit, sourceFile) })))
+    : (await Promise.all((['current', 'next'] as const).map(channel => manualProductSources(manualChannel(channel), sourceFile, reader)))).flat()
   const checked = checkProductNames({ mdx: mdx.mdx, rules: shared.productNames, manual: target.manual, sources,
     rulesFile: groupFile(shared.sharedDocsPath, 'product-names.yaml'), context: location })
   if (checked.errors.length) return { errors: checked.errors }

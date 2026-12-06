@@ -408,21 +408,175 @@
 }
 
 /* After-endpoint description tails (the <!-- zdoc:after-endpoint --> marker,
-   CUSTOM_ATTRIBUTES.md §4.3) land here as a bare <details> block. This class
-   is a slot hook — the design is owned by the site-wide .markdown details
-   system in apps/docs custom.css (note-palette card, chevron summary, table
-   ink); RestSpecs adds the alert alert--info classes at render time so the
-   box gets the same Infima chrome (14px/12px padding, 16px radius) the
-   guides-side Details blocks carry. */
-.afterEndpoint {
-    /* spacing comes from the alert's own margin-top */
+   CUSTOM_ATTRIBUTES.md §4.3) land here as a bare <details> block, redesigned
+   as an attached drawer row of the endpoint header — the same card family as
+   the RestHeader bar itself (subtle stroke, off-white tint, 8px radius,
+   neutral ink), NOT the lavender alert banner. The drawer is rendered INSIDE
+   the endpoint wrapper (index.js), so .introEndpointJoined sizes the whole
+   unit: width hugs its content — the summary sentence — instead of clipping
+   it at an arbitrary 50%; min-width keeps short tails at the familiar bar
+   width and the frame never steps narrower than the bar above it. The box
+   hangs flush under the bar (the joined class squares the bar's bottom
+   corners and drops its bottom edge so the two read as one frame) and
+   carries no margins of its own: the bare <details> UA margin (1em) and the
+   old alert margin-bottom stacked ~100px of dead space between the bar and
+   the section divider, making this page's intro block visibly taller than
+   every page without the tail — the divider's own 4.25rem rhythm now
+   provides the standard gap. Selectors chain :global(.restTail) (injected at
+   render time) so every rule below wins the site-wide .markdown details
+   system in apps/docs custom.css on specificity alone — the global system
+   keeps owning the chevron mask (content fix below) and the open-state
+   rotation. */
+/* double-class selector: must out-rank plain .introEndpoint (width: 50%)
+   regardless of stylesheet order — same-specificity later rules would win */
+.introEndpoint.introEndpointJoined {
+    width: fit-content;
+    min-width: 50%;
+    max-width: 100%;
 }
 
-/* The global chevron draws its mask on a ::before whose `content` comes from
-   Infima's Details-component marker CSS, which only ever upgrades JSX Details
-   — never runtime-injected raw HTML. Supply the content so the mask shows. */
-.afterEndpoint details > summary::before {
+/* Expanded: the whole unit extends to the full column so the policy table
+   fits without horizontal scrolling. JS (RestSpecs effect) animates the
+   width/height transition between the two states; this is the final state
+   AND the no-JS / reduced-motion fallback. */
+.introEndpoint.introEndpointJoined:has(details[open]) {
+    width: 100%;
+}
+
+/* The endpoint bar's own frame would double-line the seam; square it off and
+   drop its bottom edge (RestHeader's root div is the wrapper's first child —
+   width auto makes it fill the hugged unit). */
+.introEndpointJoined > div {
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+}
+
+.afterEndpoint {
+    margin: 0;
+}
+
+.afterEndpoint :global(.restTail) {
+    margin: 0;
+    padding: 0;
+    background: #fcfcfb !important;
+    border: 1px solid var(--zd-surface-border-subtle);
+    border-radius: 0 0 8px 8px;
+    /* clipping stays on the box so the summary hover tint never pokes past
+       the rounded corners; wide content scrolls in .restTailBody below */
+    overflow: hidden;
+}
+
+/* Post-summary content body, injected at render time. Size containment is the
+   point: without it the wide policy table inflates the joined unit's
+   fit-content width (the unit would always jump to the full column). With it
+   the body sizes independently — the summary sentence alone drives the unit
+   width, and the table scrolls horizontally inside the drawer. */
+.afterEndpoint :global(.restTailBody) {
+    padding: 2px 16px 14px;
+    overflow-x: auto;
+    contain: inline-size;
+}
+
+/* inline code (summary chip and table chips): custom.css styles code inside
+   details through TWO paths — the banner-code variable chain, AND direct
+   --zd-details-* rules (.markdown details :not(pre) > code / …table
+   :not(pre) > code). Beat BOTH explicitly so every chip in the drawer is the
+   neutral document tag. */
+.afterEndpoint :global(.restTail) :not(pre) > code,
+.afterEndpoint :global(.restTail) :not(pre) > a > code,
+.afterEndpoint :global(.restTail) table :not(pre) > code {
+    background: var(--zd-inline-code-bg) !important;
+    color: var(--zd-inline-code-color) !important;
+    border-color: var(--zd-inline-code-border) !important;
+}
+
+.afterEndpoint :global(.restTail) > summary {
+    /* block, NOT the global flex: the summary here is a sentence with an inline
+       code chip, and flex splits it into three ragged flex items (text / chip /
+       text). Block keeps one flowing line that wraps naturally; the chevron
+       inline-blocks before it. 12px/16px padding + 13px/20px line == the
+       RestHeader bar's exact row height (44px), so the joined frame keeps one
+       steady left edge. */
+    display: block;
+    margin: 0 !important;
+    padding: 12px 16px !important;
+    border-radius: 0 !important;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--zd-page-ink) !important;
+    font-weight: 500;
+}
+
+/* the chevron sits in muted ink before the text; inline-block sizes the mask
+   box and -2px centers it on the 20px line */
+.afterEndpoint :global(.restTail) > summary::before {
     content: '';
+    display: inline-block;
+    vertical-align: -2px;
+    margin-right: 8px;
+    color: var(--zd-muted-text);
+}
+
+.afterEndpoint :global(.restTail) > summary:hover {
+    background-color: color-mix(in srgb, #fcfcfb 88%, var(--zd-surface-border)) !important;
+    background-image: none !important;
+}
+
+.afterEndpoint :global(.restTail[open]) > summary {
+    border-radius: 0 !important;
+    border-bottom-color: var(--zd-surface-border-subtle) !important;
+}
+
+/* fallback paths for a tail that escapes .restTailBody injection (no summary
+   in the authored html): a pre-wrapped div gets the same inset + scroll, and
+   a bare direct-child table is inset instead */
+.afterEndpoint :global(.restTail) > summary + div {
+    padding: 2px 16px 14px !important;
+    overflow-x: auto;
+}
+
+/* the description's table arrives as a BARE direct child (summary + table, no
+   wrapper div): inset it under the summary divider and size it against the
+   inset box so narrow tables don't phantom-scroll */
+.afterEndpoint :global(.restTail) > table {
+    margin: 0 16px 14px !important;
+    min-width: calc(100% - 32px);
+}
+
+/* expanded table: back to the neutral document table ink (the global system
+   re-tints both cells and dividers with the note palette) */
+.afterEndpoint :global(.restTail) table th,
+.afterEndpoint :global(.restTail) table td {
+    color: var(--zd-page-ink) !important;
+    border-color: var(--zd-table-divider) !important;
+}
+
+.afterEndpoint :global(.restTail) table th {
+    border-bottom-color: var(--zd-surface-border-strong) !important;
+}
+
+/* Table footnote (authored as a blockquote after the table): auxiliary fine
+   print. Left alone it inherits the 15px markdown body size AND the note
+   palette's purple ink — bigger than the 14px table above it, which reads
+   backwards for fine print. Drop it to the 12px small-print size in muted
+   ink; the 12px inline-code chips keep their size, so the line stays
+   coherent. */
+.afterEndpoint :global(.restTail) blockquote {
+    margin: 10px 0 0 !important;
+    padding: 0 0 0 10px !important;
+    border-left: 2px solid var(--zd-surface-border) !important;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.afterEndpoint :global(.restTail) blockquote :where(p, li, td, th, strong, b, a) {
+    color: var(--zd-muted-text) !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+
+.afterEndpoint :global(.restTail) blockquote p {
+    margin: 0 !important;
 }
 
 .specLayout {
@@ -457,6 +611,13 @@
 
     .introEndpoint {
         width: 100%;
+    }
+
+    /* the joined unit drops the content-hug on mobile: the bar is full width,
+       so the drawer under it must be too */
+    .introEndpoint.introEndpointJoined {
+        width: 100%;
+        min-width: 0;
     }
 
     /* single column on mobile — the divider spans just the one column */

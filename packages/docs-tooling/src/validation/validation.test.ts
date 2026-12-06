@@ -7,8 +7,14 @@ import path from 'node:path';
 
 import {describe, expect, it, vi} from 'vitest';
 
-import {executeDocsToolingCommand, parseCliArgs, publicationStagePaths} from '../cli';
-import {resolveManualPublication} from '../manuals/registry';
+import {
+  executeDocsToolingCommand,
+  loadPublicationIntegrityAllowlist,
+  parseCliArgs,
+  PUBLICATION_INTEGRITY_ALLOWLIST_PATH,
+  publicationStagePaths,
+} from '../cli';
+import {manualRegistry, resolveManualPublication} from '../manuals/registry';
 import {atomicReplace as realAtomicReplace, ownedTreeCommit} from '../publication/atomicReplace';
 import {
   createPublicationDiagnostics,
@@ -1184,11 +1190,31 @@ describe('docs-tooling CLI boundary', () => {
     writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/content/en/reference/cli/cli/fresh.md'), '# fresh\n');
     mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/generated/en/sidebars'), {recursive: true});
     writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/generated/en/sidebars/cli.sidebar.js'), 'module.exports = ["fresh"]\n');
+    // The en lane also stages the ja-JP localization of the generated CLI pages.
+    mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli'), {recursive: true});
+    writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli/fresh.md'), '# fresh\n');
     mkdirSync(path.join(repositoryRoot, 'content/en/reference/cli/cli'), {recursive: true});
     writeFileSync(path.join(repositoryRoot, 'content/en/reference/cli/cli/stale.md'), '# stale\n');
     for (const retired of ['content/en/reference/cli/v0.1', 'content/en/reference/cli/v1.3']) {
       mkdirSync(path.join(repositoryRoot, retired), {recursive: true});
       writeFileSync(path.join(repositoryRoot, retired, 'retired.md'), '# retired\n');
+    }
+    // CLI publishes from the in-repo command fragments; the en lane validates
+    // the en and ja-JP derivation manifests against that fragment set.
+    const fragmentRoot = path.join(repositoryRoot, 'packages/docs-tooling/src/reference/cli/meta/commands');
+    mkdirSync(fragmentRoot, {recursive: true});
+    writeFileSync(path.join(fragmentRoot, 'Fixture.json'), '{}\n');
+    const fragmentHash = createHash('sha256').update('{}\n').digest('hex');
+    for (const locale of ['en', 'ja-JP']) {
+      // Derivation manifests travel inside the stage; publish validates them there.
+      mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/generated', locale, 'manifests'), {recursive: true});
+      writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/cli/generated', locale, 'manifests', 'cli-derivation.json'), `${JSON.stringify({
+        schemaVersion: 1,
+        locale,
+        fragmentHashes: {'Fixture.json': fragmentHash},
+        toolingSha: 'a'.repeat(40),
+        generatedAt: '2026-01-01T00:00:00.000Z',
+      })}\n`);
     }
     writeDiagnosticsFixture(repositoryRoot, 'cli', 'en', 'tmp/docs-tooling/en/cli');
 
@@ -1236,6 +1262,86 @@ describe('docs-tooling CLI boundary', () => {
     )).rejects.toThrow(/secret|credential|private key|token|traversal|integrity/i);
     expect(publish).not.toHaveBeenCalled();
     expect(existsSync(path.join(repositoryRoot, 'content/en/reference/api/python/python'))).toBe(false);
+  });
+
+  it('honors hash-pinned publication integrity allowlist entries scoped to the validated publication', async () => {
+    const repositoryRoot = temporaryRoot();
+    const output = path.join(repositoryRoot, 'tmp/docs-tooling/en/python/content/en/reference/api/python/python');
+    const relativePage = 'content/en/reference/api/python/python/note.md';
+    const contents = '[escape](../../../../../../../../.env)\n';
+    const digest = createHash('sha256').update(contents).digest('hex');
+    mkdirSync(output, {recursive: true});
+    writeFileSync(path.join(output, 'note.md'), contents);
+    mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/generated/en/sidebars'), {recursive: true});
+    writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/generated/en/sidebars/python.sidebar.js'), 'module.exports = []\n');
+    writeDiagnosticsFixture(repositoryRoot, 'python', 'en', 'tmp/docs-tooling/en/python');
+    mkdirSync(path.join(repositoryRoot, 'config'), {recursive: true});
+    writeFileSync(path.join(repositoryRoot, PUBLICATION_INTEGRITY_ALLOWLIST_PATH), `${JSON.stringify({
+      schemaVersion: 2,
+      exceptions: [
+        {
+          sourceRepository: 'zdoc',
+          rule: 'link.traversal',
+          path: relativePage,
+          expectedSha256: digest,
+          owner: 'docs-tooling',
+          reason: 'Reviewed synthetic traversal fixture for scoped publication allowlist test.',
+        },
+        {
+          sourceRepository: 'zdoc',
+          rule: 'link.traversal',
+          path: 'content/en/reference/api/rust/rust/other.md',
+          expectedSha256: 'a'.repeat(64),
+          owner: 'docs-tooling',
+          reason: 'Unrelated manual entry must not cause stale-exception failures when validating python.',
+        },
+      ],
+    }, null, 2)}\n`);
+
+    await executeDocsToolingCommand(
+      ['publish', '--manual', 'python', '--group', 'python', '--site', 'en', '--stage', 'tmp/docs-tooling/en/python'],
+      {repositoryRoot},
+    );
+    expect(readFileSync(path.join(repositoryRoot, relativePage), 'utf8')).toBe(contents);
+
+    // Changing the file invalidates the hash pin and fails closed with allowlist.stale-exception.
+    writeFileSync(path.join(output, 'note.md'), '# cleaned\n');
+    await expect(executeDocsToolingCommand(
+      ['validate', '--manual', 'python', '--group', 'python', '--site', 'en', '--stage', 'tmp/docs-tooling/en/python'],
+      {repositoryRoot},
+    )).rejects.toThrow(/allowlist\.stale-exception/i);
+  });
+
+  it('fails closed on a malformed checked-in publication integrity allowlist file', async () => {
+    const repositoryRoot = temporaryRoot();
+    const output = path.join(repositoryRoot, 'tmp/docs-tooling/en/python/content/en/reference/api/python/python');
+    mkdirSync(output, {recursive: true});
+    writeFileSync(path.join(output, 'page.md'), '# ok\n');
+    mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/generated/en/sidebars'), {recursive: true});
+    writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/generated/en/sidebars/python.sidebar.js'), 'module.exports = []\n');
+    writeDiagnosticsFixture(repositoryRoot, 'python', 'en', 'tmp/docs-tooling/en/python');
+    mkdirSync(path.join(repositoryRoot, 'config'), {recursive: true});
+    writeFileSync(path.join(repositoryRoot, PUBLICATION_INTEGRITY_ALLOWLIST_PATH), '{"schemaVersion": 1, "exceptions": []}\n');
+
+    await expect(executeDocsToolingCommand(
+      ['validate', '--manual', 'python', '--group', 'python', '--site', 'en', '--stage', 'tmp/docs-tooling/en/python'],
+      {repositoryRoot},
+    )).rejects.toThrow(/schemaVersion must be 2/i);
+  });
+
+  it('validates the checked-in publication integrity allowlist against registered publication targets', () => {
+    const repositoryRoot = path.resolve(__dirname, '../../../..');
+    const exceptions = loadPublicationIntegrityAllowlist(repositoryRoot);
+    const registeredTargets = manualRegistry.flatMap(manual =>
+      Object.entries(manual.publications).flatMap(([site, publication]) =>
+        publication ? publicationOwnedTargets(site as 'en' | 'zh-CN', publication) : [],
+      ),
+    );
+    for (const entry of exceptions) {
+      expect(
+        registeredTargets.some(target => entry.path === target || entry.path.startsWith(`${target}/`)),
+      ).toBe(true);
+    }
   });
 
   it('clears stale REST stages before generation and leaves failures unpublishable', async () => {

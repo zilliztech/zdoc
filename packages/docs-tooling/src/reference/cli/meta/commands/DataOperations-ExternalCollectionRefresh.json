@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0",
+  "category": "DataOperations",
+  "group": "ExternalCollectionRefresh",
+  "commands": [
+    {
+      "command": "zilliz external-collection refresh describe",
+      "h1": "describe",
+      "dir": "DataOperations/DataOperations-ExternalCollectionRefresh",
+      "baseName": "ExternalCollectionRefresh-describe",
+      "slug": "/cli/cli/ExternalCollectionRefresh-describe",
+      "sidebarLabel": "describe",
+      "title": "describe | Cloud",
+      "order": 1,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation gets the status of a single external-collection refresh job.",
+      "synopsis": "zilliz external-collection refresh describe\n--job-id <value>",
+      "examples": "zilliz -o json external-collection refresh describe --job-id 123456\n\n# Example output\n# {\n#   \"jobId\": 123456,\n#   \"state\": \"RefreshInProgress\"\n# }",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作获取单个外部 Collection 刷新作业的状态。",
+          "description": "获取单个外部 Collection 刷新作业的当前状态和详细信息。传入 `zilliz external-collection refresh trigger` 返回的 `jobId`。刷新作业的状态会从 `RefreshInProgress` 变为 `RefreshCompleted` 或 `RefreshFailed`。",
+          "options": {
+            "--job-id": "    **[必填]**\n\n    指定刷新作业 ID，由 trigger 返回。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation gets the status of a single external-コレクション refresh job.",
+          "description": "1 つの外部コレクションのリフレッシュジョブの現在のステータスと詳細を取得します。`zilliz external-collection refresh trigger` によって返される `jobId` を渡します。リフレッシュジョブは、`RefreshInProgress` から `RefreshCompleted` または `RefreshFailed` に遷移します。",
+          "options": {
+            "--job-id": "    trigger によって返される refresh ジョブ ID を指定します。"
+          }
+        }
+      },
+      "description": "Gets the current status and details for one external-collection refresh job. Pass the `jobId` returned by `zilliz external-collection refresh trigger`. A refresh job transitions from `RefreshInProgress` to `RefreshCompleted` or `RefreshFailed`.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--job-id",
+          "aliases": [],
+          "type": "integer",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the refresh job ID, returned by trigger."
+        }
+      ]
+    },
+    {
+      "command": "zilliz external-collection refresh list",
+      "h1": "list",
+      "dir": "DataOperations/DataOperations-ExternalCollectionRefresh",
+      "baseName": "ExternalCollectionRefresh-list",
+      "slug": "/cli/cli/ExternalCollectionRefresh-list",
+      "sidebarLabel": "list",
+      "title": "list | Cloud",
+      "order": 2,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation lists external-collection refresh jobs (optionally filtered by collection).",
+      "synopsis": "zilliz external-collection refresh list\n[--name <value>]\n[--database <value>]",
+      "examples": "zilliz -o json external-collection refresh list --name my_external_coll\n\n# Example output\n# {\n#   \"jobs\": []\n# }",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作列出外部 Collection 刷新作业（可按 Collection 进行筛选）。",
+          "description": "列出当前集群上下文中的外部 Collection 刷新作业。使用 `--name` 和 `--database` 缩小结果范围。",
+          "options": {
+            "--name": "    按外部 Collection 名称筛选。",
+            "--database": "    指定 Database 名称。"
+          }
+        },
+        "ja-JP": {
+          "summary": "This operation lists external-コレクション refresh jobs (optionally filtered by コレクション).",
+          "description": "Lists external-コレクション refresh jobs in the current クラスター context. Use `--name` and `--database` to narrow the result set.",
+          "options": {
+            "--name": "    Filter by external コレクション name.",
+            "--database": "    Specifies the データベース name."
+          }
+        }
+      },
+      "description": "Lists external-collection refresh jobs in the current cluster context. Use `--name` and `--database` to narrow the result set.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Filter by external collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the database name."
+        }
+      ]
+    },
+    {
+      "command": "zilliz external-collection refresh trigger",
+      "h1": "trigger",
+      "dir": "DataOperations/DataOperations-ExternalCollectionRefresh",
+      "baseName": "ExternalCollectionRefresh-trigger",
+      "slug": "/cli/cli/ExternalCollectionRefresh-trigger",
+      "sidebarLabel": "trigger",
+      "title": "trigger | Cloud",
+      "order": 3,
+      "lifecycle": {
+        "addedSince": "v1.4.x",
+        "lastModified": false,
+        "deprecatedSince": false,
+        "beta": false
+      },
+      "summary": "This operation triggers a refresh job for an external collection. Returns the job ID.",
+      "synopsis": "zilliz external-collection refresh trigger\n--name <value>\n[--database <value>]\n[--external-source <value>]\n[--external-spec <value>]",
+      "examples": "# Trigger refresh for an external collection\nzilliz external-collection refresh trigger --name my_external_coll\n\n# Example output\n# {\n#   \"jobId\": 123456\n# }\n\n# Trigger refresh in a non-default database\nzilliz external-collection refresh trigger --name my_external_coll --database my_db\n# next-channel-start\n\n# Trigger refresh for an external collection that uses a milvus:// source\nzilliz external-collection refresh trigger --name my_external_coll --external-source milvus://in01-xxxx/default/orders\n# next-channel-end",
+      "x-i18n": {
+        "zh-CN": {
+          "summary": "此操作会为外部 Collection 触发一个刷新作业。返回作业 ID。",
+          "description": "在当前集群上下文中为外部 Collection 启动一个刷新作业。使用返回的 `jobId`，通过 `zilliz external-collection refresh describe` 检查该作业。",
+          "options": {
+            "--name": "    **[必填]**\n\n    指定外部 Collection 名称。",
+            "--database": "    指定 Database 名称。",
+            "--external-source": "    指定本次刷新使用的外部源 URI。\n\n    请将其与 `--external-spec` 一起提供，或同时省略两者；当两者都省略时，刷新会复用已持久化的外部源和规范。\n\n    该选项支持两种方案：`volume://<volume_name>/<path>` 和 `milvus://<instance_id>/<db_name>/<collection_name>`。对于 `volume://` URI，适用上述规则。对于 `milvus://` 源，同样适用上述规则——省略该项会复用已持久化的源，刷新仍会同步最新数据。",
+            "--external-spec": "    以 JSON 字符串形式指定本次刷新的外部源规范。请将其与 `--external-source` 一起提供，或同时省略两者。\n\n    对于 `milvus://` 源，您可以省略此选项；`format` 默认为 `milvus-table`。"
+          }
+        },
+        "ja-JP": {
+          "summary": "この操作は外部コレクションの更新ジョブをトリガーします。ジョブ ID を返します。",
+          "description": "現在のクラスターコンテキスト内の外部コレクションに対する更新ジョブを開始します。返された `jobId` を使用して、`zilliz external-collection refresh describe` でジョブを確認します。",
+          "options": {
+            "--name": "    外部コレクション名を指定します。",
+            "--database": "    データベース名を指定します。",
+            "--external-source": "    この更新で使用する外部ソース URI を指定します。\n\n    `--external-spec` と併せて指定するか、両方を省略してください。両方を省略した場合、更新では永続化されたソースと仕様が再利用されます。\n\n    このオプションは、`volume://<volume_name>/<path>` と `milvus://<instance_id>/<db_name>/<collection_name>` の2つのスキームを受け付けます。`volume://` URI の場合は、上記のルールが適用されます。`milvus://` ソースの場合も同じルールが適用されます。省略すると永続化されたソースが再利用され、更新では引き続き最新データが同期されます。",
+            "--external-spec": "    この更新で使用する外部ソース仕様を JSON 文字列として指定します。`--external-source` と併せて指定するか、両方を省略してください。\n\n    `milvus://` ソースの場合は省略できます。`format` のデフォルトは `milvus-table` です。"
+          }
+        }
+      },
+      "description": "Starts a refresh job for an external collection in the current cluster context. Use the returned `jobId` to check the job with `zilliz external-collection refresh describe`.",
+      "options": [
+        {
+          "kind": "option",
+          "flag": "--name",
+          "aliases": [],
+          "type": "string",
+          "required": true,
+          "requiredUnless": null,
+          "description": "    Specifies the external collection name."
+        },
+        {
+          "kind": "option",
+          "flag": "--database",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the database name."
+        },
+        {
+          "kind": "option",
+          "flag": "--external-source",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the external source URI for this refresh.\n\n    Provide it together with `--external-spec`, or omit both; when both are omitted, the refresh reuses the persisted source and spec.\n\n    The option accepts two schemes: `volume://<volume_name>/<path>` and `milvus://<instance_id>/<db_name>/<collection_name>`. For a `volume://` URI, the rule above applies. For a `milvus://` source, the same rule applies — omitting it reuses the persisted source, and the refresh still syncs the latest data."
+        },
+        {
+          "kind": "option",
+          "flag": "--external-spec",
+          "aliases": [],
+          "type": "string",
+          "required": false,
+          "requiredUnless": null,
+          "description": "    Specifies the external source specifications for this refresh as a JSON string. Provide it together with `--external-source`, or omit both.\n\n    For a `milvus://` source, you can omit it; `format` defaults to `milvus-table`."
+        }
+      ]
+    }
+  ]
+}
