@@ -313,6 +313,8 @@ function generateGuidesSidebars({ workspace, mediaManifest, site = resolveBootst
     ]
     const bundle = require('../../packages/docs-tooling/src/lark/sharedPageBundle')
     if (site === 'en' && fsImpl.existsSync(path.join(workspace, bundle.ROOT))) args.push('--sharedBundle', bundle.ROOT)
+    const localizedBundle = require('../../packages/docs-tooling/src/lark/localizedPageBundle')
+    if (site === 'zh-CN' && fsImpl.existsSync(path.join(workspace, localizedBundle.ROOT))) args.push('--localizedBundle', localizedBundle.ROOT)
     const result = spawnSync(process.execPath, args, { cwd: workspace, stdio: 'inherit', env: process.env })
     if (result.error) throw new Error(`Guides sidebar generation could not spawn: ${result.error.message}`)
     if (result.signal) throw new Error(`Guides sidebar generation failed with signal ${result.signal}`)

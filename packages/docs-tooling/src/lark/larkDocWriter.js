@@ -208,6 +208,13 @@ class larkDocWriter {
     __has_renderable_page(source) {
         const shared = this.sharedBundle?.bundle.outcomes.find(outcome => outcome.record_id === source?.base_record_id)
         if (shared) return ['success', 'reused', 'inherited'].includes(shared.status)
+        const localizedOutcome = this.localizedBundle
+            ? require('./localizedPageBundle').outcomeForSource(this.localizedBundle, source)
+            : null
+        if (localizedOutcome) {
+            return ['success', 'reused'].includes(localizedOutcome.status)
+                || (localizedOutcome.status === 'fallback' && Boolean(localizedOutcome.baseline?.output))
+        }
         const page = source?.blocks?.items?.find(block => block.block_type === 1)
         return !!(page?.children && page.children.length > 0)
     }
@@ -624,6 +631,16 @@ class larkDocWriter {
             const shared = this.sourceIndex.find('base_record_id', active.record, {where: source => source.source_kind === 'shared-page'})
             return this.__clone_indexed_source(shared || this.sourceIndex.find('base_record_id', active.record))
         }
+        const localizedActive = this.localizedBundle
+            ? require('./localizedPageBundle').activeAliasMatch(this.localizedBundle, token)
+            : null
+        if (localizedActive && this.sourceIndex && typeof this.sourceIndex.allSources === 'function') {
+            const localized = this.sourceIndex.allSources().find(source =>
+                source.source_kind === 'localized-page'
+                && (source.localized_page?.page_url === localizedActive.page_url || source.localized_page?.page === localizedActive.page)
+            )
+            if (localized) return this.__clone_indexed_source(localized)
+        }
         if (this.sourceIndex) return this.__clone_indexed_source(this.sourceIndex.findAnyToken(token))
         const tokenKeys = ['node_token', 'origin_node_token', 'obj_token', 'token']
         const files = fs.readdirSync(this.docSourceDir).filter(file => file.endsWith('.json'))
@@ -685,9 +702,13 @@ class larkDocWriter {
         const href = `${routeBase}/${routeSlug}`
         if (!anchor) return href
         const active = this.sharedBundle?.bundle.effective_active.pages.find(entry => entry.record === source.base_record_id)
+            || (source.source_kind === 'localized-page'
+                ? this.localizedBundle?.bundle.effective_active.pages.find(entry =>
+                    entry.page_url === source.localized_page?.page_url || entry.page === source.localized_page?.page)
+                : null)
         if (active) {
             if (Object.hasOwn(active.anchors, anchor)) return `${href}#${active.anchors[anchor]}`
-            const navigation = this.sharedBundle.bundle.navigation.navigationRecords.find(row => row.record_id === reference?.base_record_id)
+            const navigation = this.sharedBundle?.bundle.navigation?.navigationRecords?.find(row => row.record_id === reference?.base_record_id)
             const notice = {code: 'SHARED_ANCHOR_UNKNOWN', page: reference?.slug || source.slug,
                 url: navigation?.ref_target || `${active.feishu_token || source.node_token}#${anchor}`, target: href}
             this.sharedLinkNotices ||= []
@@ -818,13 +839,15 @@ class larkDocWriter {
     }
 
     __apply_link_replacement_shim(rawUrl) {
-        if ((!this.linkReplacementShim && !this.sharedBundle) || !rawUrl) return rawUrl
+        if ((!this.linkReplacementShim && !this.sharedBundle && !this.localizedBundle) || !rawUrl) return rawUrl
         const original = this.__safe_url(rawUrl)
         if (!original) return rawUrl
 
-        const active = this.sharedBundle?.bundle.effective_active.pages.find(entry => require('./sharedPageAliases').matches(entry, this.__link_token(rawUrl)))
+        const token = this.__link_token(rawUrl)
+        const active = this.sharedBundle?.bundle.effective_active.pages.find(entry => require('./sharedPageAliases').matches(entry, token))
+            || (this.localizedBundle ? require('./localizedPageBundle').activeAliasMatch(this.localizedBundle, token) : null)
         const replacement = active ? {replacement_url: `./${active.page}`, anchor_map: active.anchors} :
-            this.linkReplacementShim?.byToken.get(this.__link_token(rawUrl)) || this.linkReplacementShim?.byUrl.get(`${original.origin}${original.pathname}`)
+            this.linkReplacementShim?.byToken.get(token) || this.linkReplacementShim?.byUrl.get(`${original.origin}${original.pathname}`)
         if (!replacement) return rawUrl
         if (replacement.anchor_map) {
             const block = original.hash.slice(1), anchor = Object.hasOwn(replacement.anchor_map, block) ? replacement.anchor_map[block] : null
@@ -1106,6 +1129,7 @@ class larkDocWriter {
         ) ? null : page_channel
 
         if (this.sharedBundle && require('./sharedPageBundle').emitPrebuilt(this, {path, page_title, page_slug, page_token, sidebar_position, sidebar_label, page_channel: effectiveChannel})) return
+        if (this.localizedBundle && require('./localizedPageBundle').emitPrebuilt(this, {path, page_title, page_slug, page_token, sidebar_position, sidebar_label, page_channel: effectiveChannel})) return
         let obj;
         let blocks;
         if (page_token) {
@@ -1442,6 +1466,23 @@ class larkDocWriter {
                         traverseChildren: shared.status === 'fallback' && basePublishable,
                         title: baseSource.title || title, slug, beta: null, channel: guidesRecordChannel(baseSource),
                         labels: this.__plain_value(baseSource.base_labels) || baseSource.title || title}
+                }
+                const localizedOutcome = this.localizedBundle
+                    ? require('./localizedPageBundle').outcomeForSource(this.localizedBundle, baseSource)
+                    : null
+                if (localizedOutcome) {
+                    const basePublishable = this.__base_source_is_publishable(baseSource)
+                    const publishableStatus = ['success', 'reused'].includes(localizedOutcome.status)
+                        || (localizedOutcome.status === 'fallback' && Boolean(localizedOutcome.baseline?.output))
+                    return {
+                        publish: publishableStatus && basePublishable,
+                        traverseChildren: localizedOutcome.status === 'fallback' && basePublishable,
+                        title: baseSource.title || title,
+                        slug,
+                        beta: this.__plain_value(baseSource.base_beta) || null,
+                        channel: guidesRecordChannel(baseSource),
+                        labels: this.__plain_value(baseSource.base_labels) || baseSource.title || title,
+                    }
                 }
                 if (baseSource.base_nav_virtual) {
                     return {
