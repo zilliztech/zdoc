@@ -41,7 +41,9 @@ function stringLeaves(value: unknown): string[] {
   return []
 }
 
-it('[CONFIG_VARIABLES_INTERNAL_HOST] keeps every shared-docs group Variables.json free of local and pre-production hosts', () => {
+// Deliberately untagged: this is a repository-hygiene guard, not a PRD requirement, so it must
+// not claim a requirement ID in the coverage matrix (coverage.test.ts rejects unknown IDs).
+it('keeps every shared-docs group Variables.json free of local and pre-production hosts', () => {
   const root = fileURLToPath(new URL('../../../../../', import.meta.url))
   const sharedDocs = join(root, 'shared-docs')
   const files = readdirSync(sharedDocs, { withFileTypes: true })
