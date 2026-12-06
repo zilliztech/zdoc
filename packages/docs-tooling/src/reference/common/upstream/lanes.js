@@ -6,7 +6,7 @@
 // here. A lane joins the loop by adding an entry, its two workflows and its
 // adapter; lane-contract.test.js then asserts those workflows against the
 // uniform shape in design/14 §3.4. Terraform and zilliz-sdk register when they
-// land; zilliz-cli registers with its dispatch integration.
+// land.
 
 const LANES = Object.freeze({
   rest: Object.freeze({
@@ -29,6 +29,29 @@ const LANES = Object.freeze({
     driftArtifact: 'rest-upstream-drift',
     refreshArtifact: 'rest-upstream-refresh',
     testCommand: 'pnpm test:rest-upstream',
+  }),
+  cli: Object.freeze({
+    id: 'cli',
+    displayName: 'CLI',
+    watchdogWorkflow: 'cli-upstream-drift-watchdog.yml',
+    refreshWorkflow: 'cli-upstream-refresh.yml',
+    lockPath: 'packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-lock.json',
+    lockApiPath: 'packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-lock.json',
+    branchPrefix: 'cli-upstream-refresh',
+    prLabel: 'cli-upstream-refresh',
+    killSwitchVar: 'CLI_UPSTREAM_AUTO_REFRESH_DISABLED',
+    // The CLI refresh lane reuses the REST PAT (design/14 §2.3): the
+    // capability is production-proven and the alias CLI_UPSTREAM_REFRESH_PAT
+    // is only a shell-level name inside that workflow, so no new secret is
+    // needed. The notice text names this secret, not the alias.
+    patSecret: 'REST_UPSTREAM_REFRESH_PAT',
+    privateTokenEnvs: ['CLI_UPSTREAM_GITHUB_TOKEN', 'REST_UPSTREAM_GITHUB_TOKEN', 'PRODUCT_DOC_LINKS_GITHUB_TOKEN'],
+    publicTokenEnvs: ['GITHUB_TOKEN'],
+    driftDir: 'tmp/cli-upstream-watchdog',
+    refreshDir: 'tmp/cli-upstream-refresh',
+    driftArtifact: 'cli-upstream-drift',
+    refreshArtifact: 'cli-upstream-refresh',
+    testCommand: 'pnpm test:cli-upstream',
   }),
 })
 

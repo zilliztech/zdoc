@@ -5,6 +5,7 @@ This repository builds the English/Japanese and Chinese documentation sites from
 This file is the operator runbook: setup, branch ownership, the publication runbook, and verification. Deep-dive reference pages live under [`runbook/`](runbook/):
 
 - [REST reference pipeline](runbook/rest-reference-pipeline.md) — editing fragments, upstream drift watchdog and refresh, availability operations
+- [CLI reference pipeline](runbook/cli-reference-pipeline.md) — zilliz-cli upstream loop: daily watchdog, auto-dispatched refresh, Draft PR, plan reasons, kill switches
 - [web-content RESTful mirror](runbook/web-content-restful-mirror.md) — milvus.io RESTful reference sync channel: drift check, regeneration, sanity gates, PR conventions
 - [Replay harnesses](runbook/replay-harnesses.md) — long-form replay evidence modes
 - [Translation operations](runbook/translation-operations.md) — quality assets, the scheduled dispatcher, manifest migration, fast-path precheck, reconciliation card
@@ -205,6 +206,7 @@ Task recipes and deep-dives live under [`runbook/`](runbook/):
 
 - Adding a new reference manual: [runbook/content-production.md](runbook/content-production.md).
 - Editing REST spec fragments, the REST upstream drift watchdog and refresh, and the REST upstream and availability operations cadence: [runbook/rest-reference-pipeline.md](runbook/rest-reference-pipeline.md).
+- Operating the zilliz-cli reference upstream loop (release watchdog, auto-dispatched refresh, Draft PR evidence, kill switches): [runbook/cli-reference-pipeline.md](runbook/cli-reference-pipeline.md).
 - Syncing the milvus.io RESTful reference mirror: [runbook/web-content-restful-mirror.md](runbook/web-content-restful-mirror.md).
 - Capturing or refreshing docs screenshots and illustrations: [runbook/screenshot-spec.md](runbook/screenshot-spec.md).
 
