@@ -1051,6 +1051,90 @@ function setupNodePackageManagerErrors(directory, files) {
   return errors
 }
 
+function validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors) {
+  const fail = message => errors.push(`${file}: shared-docs promote-guides ${message}`)
+  const jobs = workflow.jobs || {}
+  if (Object.keys(workflow.on || {}).join(',') !== 'workflow_dispatch') {
+    fail('must be triggered exclusively by workflow_dispatch')
+  }
+  const inputs = workflow.on?.workflow_dispatch?.inputs || {}
+  if (inputs.dry_run?.type !== 'boolean' || inputs.dry_run?.default !== true ||
+      inputs.pages?.type !== 'string' || inputs.pages?.default !== 'all-eligible' ||
+      inputs.jenkins_build?.type !== 'string' || inputs.uat_build?.type !== 'string') {
+    fail('must declare explicit dispatch inputs with dry_run defaulting to true and pages defaulting to all-eligible')
+  }
+  if (JSON.stringify(workflow.permissions) !== JSON.stringify({contents: 'read'})) {
+    fail('must keep top-level permissions read-only')
+  }
+  if (workflow.concurrency?.group !== 'shared-docs-promote-guides' ||
+      workflow.concurrency?.['cancel-in-progress'] !== false ||
+      workflow.concurrency?.queue !== undefined) {
+    fail('must serialize dispatches on shared-docs-promote-guides without acquiring the production queue')
+  }
+  if (JSON.stringify(Object.keys(jobs)) !== JSON.stringify(['prepare_promotion', 'open_promotion_pr'])) {
+    fail('must split into prepare_promotion (read-only) and open_promotion_pr (write-only)')
+  }
+  const prepare = jobs.prepare_promotion || {}
+  const writer = jobs.open_promotion_pr || {}
+  const allSteps = [...(prepare.steps || []), ...(writer.steps || [])]
+  if (JSON.stringify(prepare.permissions) !== JSON.stringify({contents: 'read'})) {
+    fail('prepare_promotion must hold contents: read only')
+  }
+  if ((prepare.steps || []).some(step => step?.env?.GH_TOKEN || step?.env?.GITHUB_TOKEN)) {
+    fail('prepare_promotion must not receive GitHub tokens')
+  }
+  if (JSON.stringify(writer.permissions) !== JSON.stringify({actions: 'read', contents: 'write', 'pull-requests': 'write'})) {
+    fail('open_promotion_pr must hold minimal actions: read, contents: write, and pull-requests: write')
+  }
+  const prepareIf = String(prepare.if || '')
+  const writerIf = String(writer.if || '')
+  for (const [label, expr] of [['prepare_promotion', prepareIf], ['open_promotion_pr', writerIf]]) {
+    if (!expr.includes("github.event_name == 'workflow_dispatch'") ||
+        !expr.includes("github.repository_id == '660446555'") ||
+        !expr.includes("github.ref == 'refs/heads/master'") ||
+        !expr.includes('github.ref_protected') ||
+        !expr.includes('github.run_attempt == 1')) {
+      fail(`${label} must be restricted to first-attempt workflow_dispatch on protected master`)
+    }
+  }
+  if (!writerIf.includes("needs.prepare_promotion.outputs.status == 'prepared'") ||
+      !writerIf.includes('!inputs.dry_run')) {
+    fail('open_promotion_pr must run only when dry_run is false and prepare_promotion succeeded with status prepared')
+  }
+  if (JSON.stringify(writer.needs) !== JSON.stringify(['prepare_promotion'])) {
+    fail('open_promotion_pr must depend on prepare_promotion')
+  }
+  if (allSteps.some(step => /\$\{\{/.test(step?.run || ''))) {
+    fail('must pass GitHub expressions through step env rather than inline run interpolation')
+  }
+  const usesSteps = allSteps.filter(step => step?.uses)
+  if (usesSteps.some(step => !/@[0-9a-f]{40}$/.test(String(step.uses)))) {
+    fail('every action reference must be pinned to a full 40-character commit SHA')
+  }
+  const checkouts = allSteps.filter(step => String(step?.uses || '').startsWith('actions/checkout@'))
+  if (checkouts.length < 2 || checkouts.some(step => step.with?.['persist-credentials'] !== false || step.with?.ref !== '${{ github.sha }}')) {
+    fail('every checkout must pin github.sha with persist-credentials: false')
+  }
+  if ((writer.steps || []).some(step => /pnpm\s+install/.test(String(step?.run || '')) || String(step?.uses || '').startsWith('actions/download-artifact@'))) {
+    fail('open_promotion_pr must not run pnpm install or actions/download-artifact')
+  }
+  const prepareStep = (prepare.steps || []).find(step => step?.id === 'prepare')
+  const openPrStep = (writer.steps || []).find(step => step?.id === 'open_pr')
+  if (prepareStep?.run?.trim() !== 'node scripts/docs-workflow/shared-guides-promote/prepare.mjs') {
+    fail('prepare_promotion must invoke scripts/docs-workflow/shared-guides-promote/prepare.mjs')
+  }
+  if (openPrStep?.run?.trim() !== 'node scripts/docs-workflow/shared-guides-promote/open-pr.mjs' ||
+      openPrStep?.env?.GH_TOKEN !== '${{ github.token }}' ||
+      openPrStep?.env?.HANDOFF_ARTIFACT_ID !== '${{ needs.prepare_promotion.outputs.artifact_id }}' ||
+      openPrStep?.env?.HANDOFF_ARTIFACT_DIGEST !== '${{ needs.prepare_promotion.outputs.artifact_digest }}' ||
+      openPrStep?.env?.HANDOFF_SHA256 !== '${{ needs.prepare_promotion.outputs.handoff_digest }}') {
+    fail('open_promotion_pr must authenticate the handoff artifact via open-pr.mjs using github.token')
+  }
+  if (allSteps.some(step => /git(?:\s+-C\s+\S+)?\s+push\b/.test(String(step?.run || '')))) {
+    fail('must not run git push directly')
+  }
+}
+
 function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
   const errors = []
   const files = fs.readdirSync(directory).filter(file => /\.ya?ml$/.test(file)).sort()
@@ -1175,6 +1259,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     if (file === 'localized-docs-validate.yml') validateLocalizedDocsWorkflow(workflow, source, file, errors)
     if (file === 'translate-zh-guides.yml') validateTranslateZhGuidesWorkflow(workflow, source, file, errors)
     if (file === 'shared-docs-manual-update.yml') validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors)
+    if (file === 'shared-docs-promote-guides.yml') validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors)
     const primaryJobs = Object.values(workflow.jobs || {}).filter(job => job?.['runs-on'])
     if (primaryJobs.some(job => !Number.isFinite(job?.['timeout-minutes']))) {
       errors.push(`${file}: every primary job must have a timeout`)

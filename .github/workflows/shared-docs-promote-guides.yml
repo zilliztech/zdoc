@@ -1,0 +1,230 @@
+name: Shared Guides promote
+run-name: Shared Guides promote ${{ inputs.jenkins_build || inputs.uat_build || 'preview' }}
+
+# Shared Guides promotion workflow (WP13, requirement 8-1):
+# - Explicit human workflow_dispatch on protected master only (GitHub restricts
+#   workflow_dispatch on master to actors with write permission; open_promotion_pr
+#   independently verifies collaborator write permission).
+# - Strict privilege separation:
+#   1. prepare_promotion runs with contents: read only, validates inputs, runs
+#      shared-docs promote-guides preview + prepare against exact pinned baselines,
+#      and uploads the authenticated handoff artifact.
+#   2. open_promotion_pr runs only when dry_run is false and prepare_promotion
+#      produced a verified patch. It holds minimal contents: write and
+#      pull-requests: write, authenticates the handoff artifact by ID and SHA-256
+#      digest, enforces single-PR handoff (pausing cleanly if an open promotion PR
+#      already exists), applies the verified patch in isolated scratch, and opens
+#      ONE Promotion PR for human review via the GitHub Git Data API (no git push).
+
+on:
+  workflow_dispatch:
+    inputs:
+      jenkins_build:
+        description: Exact positive Jenkins build number for English UAT (mutually exclusive with uat_build)
+        type: string
+        required: false
+        default: ''
+      uat_build:
+        description: Exact mounted English UAT build identity vdc-jenkins/english-uat/BUILD (mutually exclusive with jenkins_build)
+        type: string
+        required: false
+        default: ''
+      pages:
+        description: Comma-separated Guides page IDs to promote, or all-eligible
+        type: string
+        required: true
+        default: 'all-eligible'
+      dry_run:
+        description: Preview and verify patch without opening a Promotion PR
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shared-docs-promote-guides
+  cancel-in-progress: false
+
+jobs:
+  prepare_promotion:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository_id == '660446555' && github.repository == 'zilliztech/zdoc' &&
+      github.ref == 'refs/heads/master' && github.ref_protected && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      status: ${{ steps.prepare.outputs.status }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+      handoff_digest: ${{ steps.prepare.outputs.handoff_sha256 }}
+    steps:
+      - name: Validate promotion dispatch inputs
+        env:
+          JENKINS_BUILD: ${{ inputs.jenkins_build }}
+          UAT_BUILD: ${{ inputs.uat_build }}
+          PAGES: ${{ inputs.pages }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -n "$JENKINS_BUILD" && -n "$UAT_BUILD" ]]; then
+            echo '::error::Provide either jenkins_build or uat_build, not both.' >&2
+            exit 1
+          fi
+          if [[ -z "$JENKINS_BUILD" && -z "$UAT_BUILD" ]]; then
+            echo '::error::Provide exactly one of jenkins_build or uat_build.' >&2
+            exit 1
+          fi
+          if [[ -n "$JENKINS_BUILD" && ! "$JENKINS_BUILD" =~ ^[1-9][0-9]*$ ]]; then
+            echo '::error::jenkins_build must be a positive integer.' >&2
+            exit 1
+          fi
+          if [[ -n "$UAT_BUILD" && ! "$UAT_BUILD" =~ ^vdc-jenkins/english-uat/[1-9][0-9]*$ ]]; then
+            echo '::error::uat_build must match vdc-jenkins/english-uat/<positive-integer>.' >&2
+            exit 1
+          fi
+          if [[ "$DRY_RUN" != 'true' && "$DRY_RUN" != 'false' ]]; then
+            echo '::error::dry_run must be true or false.' >&2
+            exit 1
+          fi
+          if [[ "$PAGES" != 'all-eligible' ]]; then
+            IFS=',' read -r -a page_list <<< "$PAGES"
+            if [[ "${#page_list[@]}" -eq 0 ]]; then
+              echo '::error::pages must be all-eligible or a comma-separated list of Guides page IDs.' >&2
+              exit 1
+            fi
+            for page in "${page_list[@]}"; do
+              if [[ ! "$page" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ || "$page" == 'active' || "$page" == 'all-eligible' ]]; then
+                echo "::error::Invalid Guides page ID: $page" >&2
+                exit 1
+              fi
+            done
+          fi
+
+      - name: Check out pinned master
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22.23.4'
+          package-manager-cache: false
+
+      - name: Install tooling
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Stage read-only upstream and dev Git baselines
+        id: baselines
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          base_dir="$(cd "$RUNNER_TEMP" && pwd -P)/shared-guides-promote-baselines-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -m 0700 "$base_dir"
+          GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_ALLOW_PROTOCOL=https GIT_TERMINAL_PROMPT=0 \
+            git -c http.followRedirects=false clone --quiet --bare --single-branch --no-tags --branch v3.0.x \
+            https://github.com/milvus-io/milvus-docs.git "$base_dir/upstream.git"
+          GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_ALLOW_PROTOCOL=https GIT_TERMINAL_PROMPT=0 \
+            git -c http.followRedirects=false clone --quiet --bare --single-branch --no-tags --branch dev \
+            https://github.com/zilliztech/zdoc.git "$base_dir/dev.git"
+          test "$(git -C "$base_dir/upstream.git" rev-parse --is-shallow-repository)" = false
+          test "$(git -C "$base_dir/dev.git" rev-parse --is-shallow-repository)" = false
+          printf 'upstream_repo=%s\ndev_repo=%s\n' "$base_dir/upstream.git" "$base_dir/dev.git" >> "$GITHUB_OUTPUT"
+
+      - name: Preview and prepare Guides promotion
+        id: prepare
+        env:
+          JENKINS_BUILD: ${{ inputs.jenkins_build }}
+          UAT_BUILD: ${{ inputs.uat_build }}
+          PAGES: ${{ inputs.pages }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          UPSTREAM_REPO: ${{ steps.baselines.outputs.upstream_repo }}
+          DEV_REPO: ${{ steps.baselines.outputs.dev_repo }}
+          PROMOTE_WORK_DIR: ${{ runner.temp }}/shared-guides-promote-prepare-${{ github.run_id }}-${{ github.run_attempt }}
+          VDC_JENKINS_PREVIEW_ORIGIN: ${{ vars.VDC_JENKINS_PREVIEW_ORIGIN }}
+          VDC_JENKINS_PREVIEW_JOB: ${{ vars.VDC_JENKINS_PREVIEW_JOB }}
+          VDC_JENKINS_PREVIEW_USER: ${{ secrets.VDC_JENKINS_PREVIEW_USER }}
+          VDC_JENKINS_PREVIEW_API_TOKEN: ${{ secrets.VDC_JENKINS_PREVIEW_API_TOKEN }}
+        run: node scripts/docs-workflow/shared-guides-promote/prepare.mjs
+
+      - name: Upload verified promotion handoff
+        id: upload
+        if: success() && steps.prepare.outputs.status == 'prepared'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: shared-guides-promotion-handoff-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.prepare.outputs.handoff_dir }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Retain promotion summary
+        if: always() && steps.prepare.outputs.summary_file != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: shared-guides-promotion-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.prepare.outputs.summary_file }}
+          if-no-files-found: warn
+          retention-days: 30
+
+  open_promotion_pr:
+    needs: [prepare_promotion]
+    if: >-
+      !cancelled() &&
+      needs.prepare_promotion.result == 'success' &&
+      needs.prepare_promotion.outputs.status == 'prepared' &&
+      github.event_name == 'workflow_dispatch' &&
+      !inputs.dry_run &&
+      github.repository_id == '660446555' && github.repository == 'zilliztech/zdoc' &&
+      github.ref == 'refs/heads/master' && github.ref_protected && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out pinned master
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22.23.4'
+          package-manager-cache: false
+
+      - name: Authenticate handoff and open single Promotion PR
+        id: open_pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HANDOFF_ARTIFACT_ID: ${{ needs.prepare_promotion.outputs.artifact_id }}
+          HANDOFF_ARTIFACT_DIGEST: ${{ needs.prepare_promotion.outputs.artifact_digest }}
+          HANDOFF_SHA256: ${{ needs.prepare_promotion.outputs.handoff_digest }}
+          WRITER_OUTPUT: ${{ runner.temp }}/shared-guides-promote-writer
+        run: node scripts/docs-workflow/shared-guides-promote/open-pr.mjs
+
+      - name: Retain promotion writer journal
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: shared-guides-promotion-writer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/shared-guides-promote-writer/
+          if-no-files-found: warn
+          retention-days: 30

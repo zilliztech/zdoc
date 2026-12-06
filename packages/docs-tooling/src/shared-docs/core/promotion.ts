@@ -27,6 +27,14 @@ export interface PromotionPage {
   reason?: string
 }
 
+export type PromotionNoticeCode = 'PROMOTE_PAGE_NOT_FOUND' | 'PROMOTE_NOTHING_TO_DO'
+
+export interface PromotionNotice {
+  code: PromotionNoticeCode
+  page?: string
+  message: string
+}
+
 export interface PromotionPreview {
   schema_version: 1
   observation: 'replay'
@@ -34,7 +42,16 @@ export interface PromotionPreview {
   uat?: { record: ReplayUatRelease; sha256: string; openUpdatePages: string[] }
   baseline?: { master: string; dev: string; upstream: string }
   pages: PromotionPage[]
+  notices?: PromotionNotice[]
   reason?: string
+}
+
+export function previewNotices(pages: readonly PromotionPage[]): PromotionNotice[] {
+  if (!pages.length) return [{ code: 'PROMOTE_NOTHING_TO_DO', message: 'No active pages require promotion' }]
+  if (pages.every(page => page.status === 'unnecessary')) {
+    return [{ code: 'PROMOTE_NOTHING_TO_DO', message: 'All active pages are already promoted' }]
+  }
+  return []
 }
 
 export function classifyPromotion(page: Omit<PromotionPage, 'status'>): PromotionPage {
@@ -49,16 +66,43 @@ export const promotionPageId = (value: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.t
 export function selectPromotionPages<T extends PromotionPage>(
   preview: { pages: readonly T[] },
   selection: 'all-eligible' | readonly string[],
-): { pages: T[]; reasons: string[] } {
+): { pages: T[]; reasons: string[]; notices: PromotionNotice[] } {
   const eligible = preview.pages.filter(page => page.status === 'eligible')
-  if (selection === 'all-eligible') return { pages: eligible, reasons: [] }
+  if (selection === 'all-eligible') {
+    return {
+      pages: eligible,
+      reasons: [],
+      notices: eligible.length ? [] : [{ code: 'PROMOTE_NOTHING_TO_DO', message: 'No eligible pages require promotion' }],
+    }
+  }
+  if (!selection.length) {
+    return {
+      pages: [],
+      reasons: [],
+      notices: [{ code: 'PROMOTE_NOTHING_TO_DO', message: 'No pages selected for promotion' }],
+    }
+  }
   const requested = new Set(selection)
+  const reasons: string[] = []
+  const notices: PromotionNotice[] = []
+  for (const id of selection) {
+    const page = preview.pages.find(row => row.page === id)
+    if (!page) {
+      const message = `${id}: Absent from the approved preview`
+      reasons.push(message)
+      notices.push({ code: 'PROMOTE_PAGE_NOT_FOUND', page: id, message })
+    } else if (page.status === 'unnecessary') {
+      const message = `${id}: No promotion needed`
+      reasons.push(message)
+      notices.push({ code: 'PROMOTE_NOTHING_TO_DO', page: id, message })
+    } else if (page.status !== 'eligible') {
+      reasons.push(`${id}: ${page.reason ?? 'Incomplete promotion inputs'}`)
+    }
+  }
   return {
     pages: eligible.filter(page => requested.has(page.page)),
-    reasons: selection.flatMap(id => {
-      const page = preview.pages.find(row => row.page === id)
-      return page?.status === 'eligible' ? [] : [`${id}: ${page?.reason ?? (page ? 'No promotion needed' : 'Absent from the approved preview')}`]
-    }),
+    reasons,
+    notices,
   }
 }
 
@@ -80,6 +124,7 @@ interface UatGuidesPreviewBase {
   status: 'preview' | 'paused'
   build: string
   baseline?: PromotionPreview['baseline']
+  notices?: PromotionNotice[]
   imageLabels: { status: 'pending' }
   operatorAcceptance: { status: 'pending' }
   openUpdatePrs: { status: 'unobserved' }
@@ -152,6 +197,7 @@ export interface PromotionResult {
   selected: string[]
   pages: PromotionPageCheck[]
   reasons: string[]
+  notices?: PromotionNotice[]
   patchSha256?: string
 }
 
@@ -164,6 +210,7 @@ interface UatGuidesPromotionResultBase {
   selected: string[]
   pages: PromotionPageCheck[]
   reasons: string[]
+  notices?: PromotionNotice[]
   patchSha256?: string
   imageLabels: { status: 'pending' }
   operatorAcceptance: { status: 'pending' }
