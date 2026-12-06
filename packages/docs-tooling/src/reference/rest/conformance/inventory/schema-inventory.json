@@ -12,7 +12,7 @@
   "08-partition-operations-v2.json": "77c60f81b12a",
   "09-role-operations-v2.json": "7930c706c338",
   "10-resource-group-v2.json": "f3d4eac72970",
-  "11-import-operations-v2.json": "e7388b178afd",
+  "11-import-operations-v2.json": "b1f656b18c6c",
   "12-alias-operations-v2.json": "ee3a49401ffb",
   "13-user-operations-v2.json": "10756aa34d80",
   "14-privilege-group-operations-v2.json": "813768dc3ff8",
@@ -17820,7 +17820,7 @@
          "name": "collectionName",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": true
         },
         {
          "name": "partitionName",
@@ -17847,7 +17847,9 @@
          }
         }
        ],
-       "required": []
+       "required": [
+        "collectionName"
+       ]
       },
       {
        "type": "object",
@@ -17874,7 +17876,7 @@
          "name": "collectionName",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": true
         },
         {
          "name": "partitionName",
@@ -17901,7 +17903,9 @@
          }
         }
        ],
-       "required": []
+       "required": [
+        "collectionName"
+       ]
       },
       {
        "type": "object",
@@ -17922,7 +17926,7 @@
          "name": "collectionName",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": true
         },
         {
          "name": "partitionName",
@@ -17981,7 +17985,9 @@
          "required": false
         }
        ],
-       "required": []
+       "required": [
+        "collectionName"
+       ]
       },
       {
        "type": "object",
@@ -18008,7 +18014,7 @@
          "name": "collectionName",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": true
         },
         {
          "name": "partitionName",
@@ -18067,7 +18073,9 @@
          "required": false
         }
        ],
-       "required": []
+       "required": [
+        "collectionName"
+       ]
       },
       {
        "type": "object",
@@ -18082,7 +18090,7 @@
          "name": "collectionName",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": true
         },
         {
          "name": "partitionName",
@@ -18094,7 +18102,7 @@
          "name": "files",
          "in": "body",
          "type": "array",
-         "required": false,
+         "required": true,
          "items": {
           "type": "array",
           "items": {
@@ -18111,7 +18119,10 @@
          "dynamic": true
         }
        ],
-       "required": []
+       "required": [
+        "collectionName",
+        "files"
+       ]
       }
      ]
     }
