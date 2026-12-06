@@ -37,6 +37,8 @@ export type RBACMeta = {
 
 **FIELDS:**
 
+<NextChannel action="exclude">
+
 - **users** (**[User](./Authentication-User)[]**) -
 
     All users. See [User](./Authentication-User).
@@ -52,6 +54,28 @@ export type RBACMeta = {
 - **privilege_groups** (**[PrivelegeGroup](./Authentication-PrivelegeGroup)[]**) -
 
     All privilege groups. See [PrivelegeGroup](./Authentication-PrivelegeGroup).
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **users** (**[User](./Authentication-User)[]**)
+
+    All users. See [User](./Authentication-User).
+
+- **roles** (**[RoleEntity](./Authentication-RoleEntity)[]**)
+
+    All roles. See [RoleEntity](./Authentication-RoleEntity).
+
+- **grants** (**[GrantEntity](./Authentication-GrantEntity)[]**)
+
+    All privilege grants. See [GrantEntity](./Authentication-GrantEntity).
+
+- **privilege_groups** (**[PrivelegeGroup](./Authentication-PrivelegeGroup)[]**)
+
+    All privilege groups. See [PrivelegeGroup](./Authentication-PrivelegeGroup).
+
+</NextChannel>
 
 ## Example\{#example}
 
@@ -69,4 +93,3 @@ await milvusClient.restoreRBAC({
     RBAC_meta: res.RBAC_meta, // RBACMeta
 });
 ```
-

@@ -56,6 +56,8 @@ dropCollectionFunction({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[REQUIRED]**
@@ -75,6 +77,32 @@ dropCollectionFunction({
 - **timeout** (*number*) -
 
     The timeout duration in milliseconds for this operation. Optional.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of the collection containing the function to remove.
+
+- **function_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of the function to drop.
+
+- **db_name** (*string*)
+
+    The name of the database where the collection resides. Optional.
+
+- **timeout** (*number*)
+
+    The timeout duration in milliseconds for this operation. Optional.
+
+</NextChannel>
 
 **RETURNS:**
 

@@ -39,6 +39,8 @@ export type FunctionObject = {
 
 **FIELDS:**
 
+<NextChannel action="exclude">
+
 - **name** (*string*) -
 
     The function name.
@@ -63,6 +65,36 @@ export type FunctionObject = {
 
     Function parameters.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **name** (*string*)
+
+    The function name.
+
+- **description** (*string*)
+
+    Optional description of the function.
+
+- **type** (*FunctionType | FunctionTypeName*)
+
+    The function type.
+
+- **input_field_names** (*string[]*)
+
+    The input field names of the function.
+
+- **output_field_names** (*string[]*)
+
+    The output field names of the function.
+
+- **params** (*Record&lt;string, any&gt;*)
+
+    Function parameters.
+
+</NextChannel>
+
 ## Example\{#example}
 
 ```javascript
@@ -86,4 +118,3 @@ await milvusClient.createCollection({
     ],
 });
 ```
-

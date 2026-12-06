@@ -36,6 +36,8 @@ await milvusClient.selectGrant({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **roleName** (*string*) -
 
     **[REQUIRED]**
@@ -58,6 +60,34 @@ await milvusClient.selectGrant({
 
     An optional duration of time in milliseconds to allow for the RPC.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **roleName** (*string*)
+
+    **[REQUIRED]**
+
+    The name of the role.
+
+- **object** (*string*)
+
+    The type of the object on which the privilege is granted. Possible values include **Global**, **Collection**, and **User**.
+
+- **objectName** (*string*)
+
+    The name of the object to which the role is granted the specified privilege.
+
+- **db_name** (*string*)
+
+    An optional database name.
+
+- **timeout** (*number*)
+
+    An optional duration of time in milliseconds to allow for the RPC.
+
+</NextChannel>
+
 **RETURNS:**
 
 *Promise&lt;SelectGrantResponse&gt;*
@@ -72,6 +102,8 @@ This method returns a promise that resolves to a **SelectGrantResponse** object.
 ```
 
 **PARAMETERS:**
+
+<NextChannel action="exclude">
 
 - **entities** (**[GrantEntity](./Authentication-GrantEntity)[]**) -
 
@@ -93,6 +125,31 @@ This method returns a promise that resolves to a **SelectGrantResponse** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **entities** (**[GrantEntity](./Authentication-GrantEntity)[]**)
+
+    A list of grant entities describing the privileges granted to the role.
+
+- **ResStatus**
+
+    A **ResStatus** object.
+
+    - **code** (*number*)
+
+        A code that indicates the operation result. It remains **0** if this operation succeeds.
+
+    - **error_code** (*string* | *number*)
+
+        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
+
+    - **reason** (*string*)
+
+        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
+
+</NextChannel>
 
 **EXCEPTIONS:**
 

@@ -41,18 +41,31 @@ connect(sdkVersion: string)
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **sdkVersion** (*string*) -
 
     **[REQUIRED]**
 
     The version of your Node.js SDK.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **sdkVersion** (*string*)
+
+    **[REQUIRED]**
+
+    The version of your Node.js SDK.
+
+</NextChannel>
+
 **RETURNS:**
 
 *void*
 
 This method returns nothing.
-
 
 **EXCEPTIONS:**
 
@@ -65,4 +78,3 @@ This method returns nothing.
 ```javascript
 connect('2.3.5')
 ```
-

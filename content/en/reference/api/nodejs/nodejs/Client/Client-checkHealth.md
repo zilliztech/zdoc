@@ -54,6 +54,8 @@ This method returns a promise that resolves to a **CheckHealthResponse** object.
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **isHealthy** (*boolean*) -
 
     A boolean that indicates whether all critical components of the Milvus deployment are healthy.
@@ -62,6 +64,19 @@ This method returns a promise that resolves to a **CheckHealthResponse** object.
 
     When **isHealthy** is **false**, a list of human-readable reasons explaining which components are unhealthy. The list is empty when **isHealthy** is **true**.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **isHealthy** (*boolean*)
+
+    A boolean that indicates whether all critical components of the Milvus deployment are healthy.
+
+- **reasons** (*string[]*)
+
+    When **isHealthy** is **false**, a list of human-readable reasons explaining which components are unhealthy. The list is empty when **isHealthy** is **true**.
+
+</NextChannel>
 
 **EXCEPTIONS:**
 

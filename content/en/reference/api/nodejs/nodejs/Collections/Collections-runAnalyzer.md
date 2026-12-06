@@ -50,6 +50,8 @@ milvusClient.runAnalyzer({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **analyzer_params** (*Record&lt;string, any&gt;*) -
 
     The parameter for the analyzer.
@@ -82,6 +84,44 @@ milvusClient.runAnalyzer({
 
     The names of the analyzers to run on the input text.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **analyzer_params** (*Record&lt;string, any&gt;*)
+
+    The parameter for the analyzer.
+
+- **text** (*string* | *string[]*)
+
+    The input text or a list of texts to be analyzed.
+
+- **with_detail** (*boolean*)
+
+    Optional flag indicating whether to return detailed analysis output.
+
+- **with_hash** (*boolean*)
+
+    Optional flag indicating whether to include hash-based processing.
+
+- **db_name** (*string*)
+
+    The name of the database in which the analyzer is defined.
+
+- **collection_name** (*string*)
+
+    The name of the collection that uses the analyzer.
+
+- **field_name** (*string*)
+
+    The name of the field that uses the analyzer.
+
+- **analyzer_names** (*string[]*)
+
+    The names of the analyzers to run on the input text.
+
+</NextChannel>
+
 **RETURNS:**
 
 *Promise&lt;RunAnalyzerResponse&gt;*
@@ -96,6 +136,8 @@ This method returns a promise that resolves to a **RunAnalyzerResponse** object.
 ```
 
 **PARAMETERS:**
+
+<NextChannel action="exclude">
 
 - **results** (*AnalyzerResult[]*) -
 The tokenization output. When **text** is a single string, this list has one entry; when **text** is an array, the entries align with the input order.
@@ -142,6 +184,58 @@ A **ResStatus** object.
     - **reason** (*string*) -
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **results** (*AnalyzerResult[]*)
+The tokenization output. When **text** is a single string, this list has one entry; when **text** is an array, the entries align with the input order.
+
+    - **tokens** (*AnalyzerToken[]*)
+
+        The tokens produced by the analyzer.
+
+        - **token** (*string*)
+
+        The token text.
+
+        - **start_offset** (*number*)
+
+        The zero-based character offset where the token begins in the input.
+
+        - **end_offset** (*number*)
+
+        The zero-based character offset immediately after the token.
+
+        - **position** (*number*)
+
+        The token position in the stream, used by phrase queries.
+
+        - **position_length** (*number*)
+
+        The number of stream positions the token spans.
+
+        - **hash** (*number*)
+
+        The token hash, populated when the request set **with_hash** to **true**.
+
+- **ResStatus**
+A **ResStatus** object.
+
+    - **code** (*number*)
+
+        A code that indicates the operation result. It remains **0** if this operation succeeds.
+
+    - **error_code** (*string* | *number*)
+
+        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
+
+    - **reason** (*string*)
+
+        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
+
+</NextChannel>
 
 **EXCEPTIONS:**
 

@@ -47,6 +47,8 @@ await milvusClient.listIndexes({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     The name of the database that holds the target collection.
@@ -69,6 +71,34 @@ await milvusClient.listIndexes({
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    The name of the database that holds the target collection.
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of an existing collection.
+
+- **field_name** (*string*)
+
+    The name of an existing field in the collection. 
+
+- **index_name** (*string*)
+
+    The name of the index to describe.
+
+- **timeout** (*number*)  
+
+    The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
+
+</NextChannel>
+
 **RETURNS:**
 
 *Promise&lt;ListIndexResponse&gt;*
@@ -83,6 +113,8 @@ This method returns a promise that resolves to a **ListIndexResponse** object.
 ```
 
 **PARAMETERS:**
+
+<NextChannel action="exclude">
 
 - **indexes** (*string[]*) -
 A list of index names defined on the requested collection.
@@ -101,6 +133,30 @@ A **ResStatus** object.
     - **reason** (*string*) -
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **indexes** (*string[]*)
+A list of index names defined on the requested collection.
+
+- **ResStatus**
+A **ResStatus** object.
+
+    - **code** (*number*)
+
+        A code that indicates the operation result. It remains **0** if this operation succeeds.
+
+    - **error_code** (*string* | *number*)
+
+        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
+
+    - **reason** (*string*)
+
+        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
+
+</NextChannel>
 
 **EXCEPTIONS:**
 

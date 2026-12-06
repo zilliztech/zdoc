@@ -34,9 +34,21 @@ export interface StringArrayId {
 
 **FIELDS:**
 
+<NextChannel action="exclude">
+
 - **str_id** (*StringArray*) -
 
     The string primary key values.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **str_id** (*StringArray*)
+
+    The string primary key values.
+
+</NextChannel>
 
 ## Example\{#example}
 
@@ -55,4 +67,3 @@ const res = await milvusClient.insert({
 
 console.log(res.IDs); // StringArrayId, e.g. { str_id: { data: ['a1'] } }
 ```
-

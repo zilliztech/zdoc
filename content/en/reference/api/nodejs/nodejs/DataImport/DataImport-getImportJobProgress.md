@@ -35,6 +35,8 @@ await milvusClient.getImportJobProgress({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **jobId** (*string*) -
 
     **[REQUIRED]**
@@ -53,6 +55,30 @@ await milvusClient.getImportJobProgress({
 
     The ID of the Zilliz Cloud region. Optional.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **jobId** (*string*)
+
+    **[REQUIRED]**
+
+    Specifies the import job ID returned by `createImportJobs()`.
+
+- **dbName** (*string*)
+
+    Specifies the database name.
+
+- **projectId** (*string*)
+
+    The ID of the Zilliz Cloud project. Optional.
+
+- **regionId** (*string*)
+
+    The ID of the Zilliz Cloud region. Optional.
+
+</NextChannel>
+
 **RETURNS:**
 
 *Promise&lt;HttpImportProgressResponse&gt;*
@@ -60,6 +86,8 @@ await milvusClient.getImportJobProgress({
 This method returns a promise that resolves to a **HttpImportProgressResponse** object.
 
 **PARAMETERS:**
+
+<NextChannel action="exclude">
 
 - **code** (*number*) -
 
@@ -105,6 +133,55 @@ This method returns a promise that resolves to a **HttpImportProgressResponse** 
 
     Specifies the failure reason when the job fails.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    Specifies the HTTP API response code.
+
+- **data.jobId** (*string*)
+
+    Specifies the import job ID.
+
+- **data.progress** (*number*)
+
+    Specifies the job progress.
+
+- **data.state** (*string*)
+
+    Specifies the current job state.
+
+- **data.totalRows** (*number*)
+
+    Specifies the total row count when available.
+
+- **data.importedRows** (*number*)
+
+    Specifies the imported row count when available.
+
+- **data.fileSize** (*number*)
+
+    Specifies the total file size in bytes when available.
+
+- **data.completeTime** (*string*)
+
+    Specifies the completion time when the job is finished.
+
+- **data.collectionName** (*string*)
+
+    Specifies the target collection name.
+
+- **data.details** (*ImportJobDetailType[]*)
+
+    Lists per-file import progress details when available.
+
+- **data.reason** (*string*)
+
+    Specifies the failure reason when the job fails.
+
+</NextChannel>
 
 **EXCEPTIONS:**
 

@@ -53,6 +53,8 @@ await milvusClient.flush({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     The name of the target database to which the target collections belong.
@@ -68,6 +70,28 @@ await milvusClient.flush({
     The timeout duration for this operation. 
 
     Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    The name of the target database to which the target collections belong.
+
+- **collection_names** (*string[]*)
+
+    **[REQUIRED]**
+
+    A list of the target collection names.
+
+- **timeout** (*number*)  
+
+    The timeout duration for this operation. 
+
+    Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
+
+</NextChannel>
 
 **RETURNS:**
 
@@ -124,24 +148,24 @@ A **ResStatus** object.
 
 <NextChannel action="include">
 
-- **coll_segIDs** (*Record&lt;string, \{ data: number[] }&gt;*) -
+- **coll_segIDs** (*Record&lt;string, \{ data: number[] }&gt;*)
 A mapping from collection name to the segment IDs that were sealed by this flush. Use the returned IDs with `getFlushState()` to confirm persistence.
 
-- **coll_flush_ts** (*Record&lt;string, string&gt;*) -
+- **coll_flush_ts** (*Record&lt;string, string&gt;*)
 Optional. A mapping from collection name to the flush timestamp of the sealed segments, returned as decimal strings.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

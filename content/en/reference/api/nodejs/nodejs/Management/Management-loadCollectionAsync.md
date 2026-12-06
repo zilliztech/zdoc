@@ -50,6 +50,8 @@ await milvusClient.loadCollectionAsync({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[REQUIRED]**
@@ -83,6 +85,46 @@ await milvusClient.loadCollectionAsync({
 - **timeout** (*number*) -
 
     RPC timeout in milliseconds. Optional.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of the collection to load.
+
+- **db_name** (*string*)
+
+    The name of the database. Optional.
+
+- **replica_number** (*number*)
+
+    The number of replicas to load. Optional.
+
+- **resource_groups** (*string[]*)
+
+    Resource group names for load balancing. Optional.
+
+- **refresh** (*boolean*)
+
+    Whether to refresh loading to include new fields. Optional.
+
+- **load_fields** (*string[]*)
+
+    Specific field names to load. Optional.
+
+- **skip_load_dynamic_field** (*boolean*)
+
+    Whether to skip loading the dynamic field. Optional.
+
+- **timeout** (*number*)
+
+    RPC timeout in milliseconds. Optional.
+
+</NextChannel>
 
 **RETURNS:**
 

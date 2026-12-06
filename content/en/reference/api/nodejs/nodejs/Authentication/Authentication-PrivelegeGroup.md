@@ -34,6 +34,8 @@ export type PrivelegeGroup = {
 
 **FIELDS:**
 
+<NextChannel action="exclude">
+
 - **group_name** (*string*) -
 
     The privilege group name.
@@ -41,6 +43,20 @@ export type PrivelegeGroup = {
 - **privileges** (**[PrivilegeEntity](./Authentication-PrivilegeEntity)[]**) -
 
     The privileges contained in the group. See [PrivilegeEntity](./Authentication-PrivilegeEntity).
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **group_name** (*string*)
+
+    The privilege group name.
+
+- **privileges** (**[PrivilegeEntity](./Authentication-PrivilegeEntity)[]**)
+
+    The privileges contained in the group. See [PrivilegeEntity](./Authentication-PrivilegeEntity).
+
+</NextChannel>
 
 ## Example\{#example}
 
@@ -56,4 +72,3 @@ const res = await milvusClient.listPrivilegeGroups();
 
 console.log(res.privilege_groups); // PrivelegeGroup[]
 ```
-

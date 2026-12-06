@@ -45,6 +45,8 @@ await milvusClient.getCollectionStatistics({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     The name of the database that holds the target collection.
@@ -61,6 +63,28 @@ await milvusClient.getCollectionStatistics({
 
     Setting this to **None** indicates that this operation timeouts when any response returns or error occurs.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    The name of the database that holds the target collection.
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of a collection.
+
+- **timeout** (*number*)
+
+    The timeout duration for this operation. 
+
+    Setting this to **None** indicates that this operation timeouts when any response returns or error occurs.
+
+</NextChannel>
+
 **RETURNS:**
 
 *Promise&lt;StatisticsResponse&gt;*
@@ -76,6 +100,8 @@ This method returns a promise that resolves to a **StatisticsResponse** object.
 ```
 
 **PARAMETERS:**
+
+<NextChannel action="exclude">
 
 - **stats** (*KeyValuePair[]*) -
 The raw statistics list returned by Milvus. Each entry has a **key** (for example, **row_count**) and a **value** as a string.
@@ -98,6 +124,32 @@ A **ResStatus** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **stats** (*KeyValuePair[]*)
+The raw statistics list returned by Milvus. Each entry has a **key** (for example, **row_count**) and a **value** as a string.
+
+- **data** (*Record&lt;string, any&gt;*)
+A flattened, key-indexed view of **stats** for convenience. For example, `data.row_count` returns the row count as a string.
+
+- **ResStatus**
+A **ResStatus** object.
+
+    - **code** (*number*)
+
+        A code that indicates the operation result. It remains **0** if this operation succeeds.
+
+    - **error_code** (*string* | *number*)
+
+        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
+
+    - **reason** (*string*)
+
+        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
+
+</NextChannel>
 
 **EXCEPTIONS:**
 
@@ -114,4 +166,3 @@ const milvusClient = new MilvusClient({
 });
  const res = await milvusClient.getCollectionStatistics({ collection_name: 'my_collection' });
 ```
-

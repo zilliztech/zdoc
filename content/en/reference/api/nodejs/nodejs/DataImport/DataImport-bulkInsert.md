@@ -49,6 +49,8 @@ await milvusClient.bulkInsert({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     The name of the database to which the target collection belongs.
@@ -81,6 +83,44 @@ await milvusClient.bulkInsert({
 
     Extra options for the current operation in key-value pairs.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    The name of the database to which the target collection belongs.
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of the target collection.
+
+- **partition_name** (*string*)
+
+    The name of the target partition.
+
+- **channel_names** (*string[]*)
+
+    The message channels to use for the import. Optional.
+
+- **files** (*string[]*)
+
+    A list of paths to the data files from which the import is conducted.
+
+- **timeout** (*number*)
+
+    The timeout duration for this operation. 
+
+    Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
+
+- **options** (*KeyValuePair&lt;string, string | number&gt;[]*)
+
+    Extra options for the current operation in key-value pairs.
+
+</NextChannel>
+
 **RETURNS:**
 
 *Promise&lt;ImportResponse&gt;*
@@ -95,6 +135,8 @@ This method returns a promise that resolves to a **ImportResponse** object.
 ```
 
 **PARAMETERS:**
+
+<NextChannel action="exclude">
 
 - **tasks** (*number[]*) -
 The identifiers of the asynchronous import tasks dispatched to the data nodes. Pass these values to `listImportTasks()` to poll for completion.
@@ -114,6 +156,29 @@ A **ResStatus** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **tasks** (*number[]*)
+The identifiers of the asynchronous import tasks dispatched to the data nodes. Pass these values to `listImportTasks()` to poll for completion.
+
+- **ResStatus**
+A **ResStatus** object.
+
+    - **code** (*number*)
+
+        A code that indicates the operation result. It remains **0** if this operation succeeds.
+
+    - **error_code** (*string* | *number*)
+
+        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
+
+    - **reason** (*string*)
+
+        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
+
+</NextChannel>
 
 **EXCEPTIONS:**
 

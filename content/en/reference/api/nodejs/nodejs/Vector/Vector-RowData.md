@@ -34,9 +34,21 @@ export interface RowData {
 
 **FIELDS:**
 
+<NextChannel action="exclude">
+
 - **[field: string]** (*FieldData*) -
 
     The field value, keyed by the field name.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **[field: string]** (*FieldData*)
+
+    The field value, keyed by the field name.
+
+</NextChannel>
 
 ## Example\{#example}
 
@@ -56,4 +68,3 @@ const res = await milvusClient.insert({
     ],
 });
 ```
-

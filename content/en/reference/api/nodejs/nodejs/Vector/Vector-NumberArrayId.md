@@ -34,9 +34,21 @@ export interface NumberArrayId {
 
 **FIELDS:**
 
+<NextChannel action="exclude">
+
 - **int_id** (*NumberArray*) -
 
     The numeric primary key values.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **int_id** (*NumberArray*)
+
+    The numeric primary key values.
+
+</NextChannel>
 
 ## Example\{#example}
 
@@ -55,4 +67,3 @@ const res = await milvusClient.insert({
 
 console.log(res.IDs); // NumberArrayId, e.g. { int_id: { data: [1] } }
 ```
-

@@ -43,9 +43,21 @@ await milvusClient.use({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     The name of the database to use.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    The name of the database to use.
+
+</NextChannel>
 
 **RETURNS:**
 

@@ -47,6 +47,8 @@ await milvusClient.revokePrivilegeV2({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **role** (*string*) -
 
     **[REQUIRED]**
@@ -79,6 +81,44 @@ await milvusClient.revokePrivilegeV2({
 
     Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **role** (*string*)
+
+    **[REQUIRED]**
+
+    The name of the role from which to revoke the specified privileges.
+
+- **privilege** (*string*)
+
+    **[REQUIRED]**
+
+    The name of the privilege or privilege group to assign. 
+
+    For details, refer to [Users and Roles](https://milvus.io/docs/users_and_roles.md).
+
+- **db_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of the target database of this operation. 
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of the target collection of this operation. 
+
+- **timeout** (*float* | *None*)  
+
+    The timeout duration for this operation. 
+
+    Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
+
+</NextChannel>
+
 **RETURNS:**
 
 *Promise\<ResStatus\>*
@@ -95,6 +135,8 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
@@ -107,6 +149,23 @@ This method returns a promise that resolves to a **ResStatus** object.
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    A code that indicates the operation result. It remains **0** if this operation succeeds.
+
+- **error_code** (*string* | *number*)
+
+    An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
+
+- **reason** (*string*)
+
+    The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
+
+</NextChannel>
 
 **EXCEPTIONS:**
 
@@ -124,4 +183,3 @@ await milvusClient.revokePrivilegeV2({
     collection_name: 'exampleCollection',
 });
 ```
-

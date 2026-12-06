@@ -44,6 +44,8 @@ await milvusClient.hasRole({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **roleName** (*string*) -
 
     **[REQUIRED]**
@@ -53,6 +55,22 @@ await milvusClient.hasRole({
 - **timeout** (*number*) -
 
     RPC timeout in milliseconds. Optional.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **roleName** (*string*)
+
+    **[REQUIRED]**
+
+    The name of the role to check.
+
+- **timeout** (*number*)
+
+    RPC timeout in milliseconds. Optional.
+
+</NextChannel>
 
 **RETURNS:**
 
@@ -68,6 +86,8 @@ This method returns a promise that resolves to a **HasRoleResponse** object.
 ```
 
 **PARAMETERS:**
+
+<NextChannel action="exclude">
 
 - **hasRole** (*boolean*) -
 A boolean that indicates whether the requested role exists. It is **true** when the role exists and **false** when it does not.
@@ -87,6 +107,29 @@ A **ResStatus** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **hasRole** (*boolean*)
+A boolean that indicates whether the requested role exists. It is **true** when the role exists and **false** when it does not.
+
+- **ResStatus**
+A **ResStatus** object.
+
+    - **code** (*number*)
+
+        A code that indicates the operation result. It remains **0** if this operation succeeds.
+
+    - **error_code** (*string* | *number*)
+
+        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
+
+    - **reason** (*string*)
+
+        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
+
+</NextChannel>
 
 **EXCEPTIONS:**
 

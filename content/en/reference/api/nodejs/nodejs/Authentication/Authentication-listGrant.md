@@ -90,6 +90,8 @@ This method returns a promise that resolves to a **SelectGrantResponse** object.
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **entities** (*[GrantEntity](./Authentication-GrantEntity)[]*) -
 
     A list of grant entities, each of which is shaped as follows.
@@ -110,6 +112,31 @@ This method returns a promise that resolves to a **SelectGrantResponse** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **entities** (*[GrantEntity](./Authentication-GrantEntity)[]*)
+
+    A list of grant entities, each of which is shaped as follows.
+
+- **status** (*ResStatus*)
+
+    A **ResStatus object.
+
+    - **code** (*number*)
+
+        A code that indicates the operation result. It remains **0** if this operation succeeds.
+
+    - **error_code** (*string* | *number*)
+
+        An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
+
+    - **reason** (*string*)
+
+        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
+
+</NextChannel>
 
 **EXCEPTIONS:**
 
@@ -126,4 +153,3 @@ This method returns a promise that resolves to a **SelectGrantResponse** object.
    objectName: '*'
  });
 ```
-

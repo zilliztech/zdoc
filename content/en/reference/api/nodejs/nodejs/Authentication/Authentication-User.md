@@ -31,9 +31,21 @@ export type User = { name: string };
 
 **FIELDS:**
 
+<NextChannel action="exclude">
+
 - **name** (*string*) -
 
     The user name.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **name** (*string*)
+
+    The user name.
+
+</NextChannel>
 
 ## Example\{#example}
 
@@ -51,4 +63,3 @@ const res = await milvusClient.describeUser({
 
 console.log(res.results[0]?.user); // User
 ```
-

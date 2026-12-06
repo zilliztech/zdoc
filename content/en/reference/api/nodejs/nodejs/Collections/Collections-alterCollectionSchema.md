@@ -48,6 +48,8 @@ await milvusClient.alterCollectionSchema({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[REQUIRED]**
@@ -82,6 +84,46 @@ await milvusClient.alterCollectionSchema({
 
     The timeout duration in milliseconds for this operation.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of the collection to alter.
+
+- **field** (*[FieldType](./Collections-FieldType)*)
+
+    **[REQUIRED]**
+
+    The schema of the function output field to add.
+
+- **function** (*[FunctionObject](./Collections-FunctionObject)*)
+
+    **[REQUIRED]**
+
+    The function schema to add.
+
+- **index_name** (*string*)
+
+    The name of the bound index for the new field.
+
+- **extra_params** (*Record&lt;string, any&gt;*)
+
+    Additional field metadata.
+
+- **db_name** (*string*)
+
+    The name of the database where the collection resides.
+
+- **timeout** (*number*)
+
+    The timeout duration in milliseconds for this operation.
+
+</NextChannel>
+
 **RETURNS:**
 
 *Promise&lt;AlterCollectionSchemaResponse&gt;*
@@ -96,6 +138,8 @@ This method returns a promise that resolves to an **AlterCollectionSchemaRespons
 ```
 
 **PARAMETERS:**
+
+<NextChannel action="exclude">
 
 - **alter_status** (*ResStatus*) -
 
@@ -116,6 +160,32 @@ This method returns a promise that resolves to an **AlterCollectionSchemaRespons
 - **index_status** (*ResStatus*) -
 
     Deprecated. This member has been removed from the `AlterCollectionSchema` wire response. Use **alter_status** instead.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **alter_status** (*ResStatus*)
+
+    A **ResStatus** object that reports whether the schema alteration succeeded.
+
+    - **code** (*number*)
+
+        A code that indicates the operation result. It remains **0** if this operation succeeds.
+
+    - **error_code** (*string* | *number*)
+
+        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
+
+    - **reason** (*string*)
+
+        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
+
+- **index_status** (*ResStatus*)
+
+    Deprecated. This member has been removed from the `AlterCollectionSchema` wire response. Use **alter_status** instead.
+
+</NextChannel>
 
 **EXCEPTIONS:**
 

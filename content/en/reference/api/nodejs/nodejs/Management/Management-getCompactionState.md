@@ -44,6 +44,8 @@ await milvusClient.getCompactionState({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **compactionID** (*string | number*) -
 
     **[REQUIRED]**
@@ -55,6 +57,24 @@ await milvusClient.getCompactionState({
     The timeout duration for this operation. 
 
     Setting this to **None** indicates that this operation timeouts when any response returns or error occurs.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **compactionID** (*string | number*)
+
+    **[REQUIRED]**
+
+    The ID of a compaction job that is returned by a call to [`compact()`](./Management-compact).
+
+- **timeout** (*number*)
+
+    The timeout duration for this operation. 
+
+    Setting this to **None** indicates that this operation timeouts when any response returns or error occurs.
+
+</NextChannel>
 
 **RETURNS:**
 
@@ -75,9 +95,21 @@ This method returns a promise that resolves to a **GetCompactionStateResponse** 
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **state** (*[CompactionState](./Management-CompactionState)*) -
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **state** (*[CompactionState](./Management-CompactionState)*)
+
+</NextChannel>
+
 The aggregate state of the compaction. Possible values are **UndefiedState**, **Executing**, and **Completed**.
+
+<NextChannel action="exclude">
 
 - **executingPlanNo** (*string*) -
 The number of plans still executing.
@@ -106,6 +138,38 @@ A **ResStatus** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **executingPlanNo** (*string*)
+The number of plans still executing.
+
+- **timeoutPlanNo** (*string*)
+The number of plans that timed out.
+
+- **completedPlanNo** (*string*)
+The number of plans that completed successfully.
+
+- **failedPlanNo** (*string*)
+The number of plans that failed.
+
+- **ResStatus**
+A **ResStatus** object.
+
+    - **code** (*number*)
+
+        A code that indicates the operation result. It remains **0** if this operation succeeds.
+
+    - **error_code** (*string* | *number*)
+
+        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
+
+    - **reason** (*string*)
+
+        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
+
+</NextChannel>
 
 **EXCEPTIONS:**
 
@@ -124,4 +188,3 @@ const resStatus = await milvusClient.getCompactionState({
     compactionID: 'your_compaction_id',
 });
 ```
-
