@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud でクエリベクトル、出力フィールド、フィルター、範囲、イテレーターを使用した基本的な ANN 検索を実行します。 | Cloud"
+description: "Zilliz Cloud でクエリベクトル、出力フィールド、フィルター、範囲、イテレーターを使用して基本的な ANN 検索を実行します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-single-vector-search
@@ -22,45 +22,45 @@ import TabItem from '@theme/TabItem';
 
 # 基本的なベクトル検索
 
-ベクトル埋め込みのソート順を記録したインデックスファイルに基づき、近似最近傍（ANN）検索は、受信した検索リクエストに含まれるクエリベクトルに基づいてベクトル埋め込みのサブセットを特定し、クエリベクトルをそのサブグループ内のベクトルと比較して、最も類似した結果を返します。ANN 検索により、Zilliz Cloud は効率的な検索エクスペリエンスを提供します。このページでは、基本的な ANN 検索の実行方法について説明します。
+ベクトル埋め込みの並べ替え順序を記録したインデックスファイルに基づき、近似最近傍（ANN）検索は、受信した検索リクエストに含まれるクエリベクトルを基にベクトル埋め込みのサブセットを特定し、クエリベクトルをそのサブセット内のベクトルと比較して、最も類似した結果を返します。ANN 検索により、Zilliz Cloud は効率的な検索体験を提供します。このページでは、基本的な ANN 検索の実行方法について説明します。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-コレクションの作成後に新しいフィールドを追加した場合、それらのフィールドを含む検索では、値を明示的に設定していないエンティティに対して、定義済みのデフォルト値または `NULL` が返されます。詳細については、[Alter コレクション スキーマ](./add-fields-to-an-existing-collection) を参照してください。
+コレクションの作成後に新しいフィールドを追加した場合、それらのフィールドを含む検索では、値を明示的に設定していないエンティティに対して、定義されたデフォルト値または `NULL` が返されます。詳細については、[コレクションスキーマの変更](./add-fields-to-an-existing-collection) を参照してください。
 
 </Admonition>
 
 ## 概要\{#overview}
 
-ANN 検索と k 近傍法（kNN）検索は、ベクトル類似検索で一般的に使用される手法です。kNN 検索では、最も類似したベクトルを特定する前に、ベクトル空間内のすべてのベクトルを検索リクエストに含まれるクエリベクトルと比較する必要があるため、時間とリソースを大量に消費します。
+ANN 検索と k-Nearest Neighbors（kNN）検索は、ベクトル類似検索で一般的に使用される手法です。kNN 検索では、検索リクエストに含まれるクエリベクトルとベクトル空間内のすべてのベクトルを比較してから、最も類似したものを特定する必要があるため、時間とリソースを消費します。
 
-kNN 検索とは異なり、ANN 検索アルゴリズムでは、ベクトル埋め込みのソート順を記録した **インデックス** ファイルが必要です。検索リクエストを受信すると、インデックスファイルを参照して、クエリベクトルに最も類似したベクトル埋め込みを含む可能性が高いサブグループを迅速に特定できます。次に、指定された **メトリクスタイプ** を使用してクエリベクトルとサブグループ内のベクトルとの類似度を測定し、クエリベクトルとの類似度に基づいてグループメンバーを並べ替え、**top-K** のグループメンバーを特定します。
+kNN 検索とは異なり、ANN 検索アルゴリズムでは、ベクトル埋め込みの並べ替え順序を記録した **インデックス**ファイルが必要です。検索リクエストを受信すると、インデックスファイルを参照して、クエリベクトルに最も類似したベクトル埋め込みを含む可能性が高いサブグループをすばやく特定できます。次に、指定した **メトリクスタイプ**を使用してクエリベクトルとサブグループ内のベクトルとの類似度を測定し、クエリベクトルとの類似度に基づいてグループのメンバーを並べ替え、**top-K** のグループメンバーを特定します。
 
-ANN 検索は事前に構築されたインデックスに依存し、検索スループット、メモリ使用量、検索の正確性は、選択するインデックスの種類によって変わる可能性があります。検索パフォーマンスと正確性のバランスを取る必要があります。
+ANN 検索は事前に構築されたインデックスに依存するため、検索スループット、メモリ使用量、検索の正確性は、選択するインデックスタイプによって異なる場合があります。検索パフォーマンスと正確性のバランスを調整する必要があります。
 
-学習曲線を緩和するため、Zilliz Cloud は **AUTOINDEX** を提供しています。**AUTOINDEX** を使用すると、Zilliz Cloud はインデックスの構築中にコレクション内のデータ分布を分析し、その分析に基づいて最適化されたインデックスパラメーターを設定して、検索パフォーマンスと正確性のバランスを取ることができます。
+学習コストを下げるため、Zilliz Cloud は **AUTOINDEX** を提供しています。**AUTOINDEX** を使用すると、Zilliz Cloud はインデックスの構築中にコレクション内のデータ分布を分析し、その分析に基づいて最適化されたインデックスパラメーターを設定し、検索パフォーマンスと正確性のバランスを取ります。
 
 - [単一ベクトル検索](./single-vector-search#single-vector-search)
 
-- [一括ベクトル検索](./single-vector-search#bulk-vector-search)
+- [バルクベクトル検索](./single-vector-search#bulk-vector-search)
 
 - [パーティション内の ANN 検索](./single-vector-search#ann-search-in-partition)
 
-- [出力フィールドを使用する](./single-vector-search#use-output-fields)
+- [出力フィールドの使用](./single-vector-search#use-output-fields)
 
-- [limit と offset を使用する](./single-vector-search#use-limit-and-offset)
+- [limit と offset の使用](./single-vector-search#use-limit-and-offset)
 
-- level を使用する
+- level の使用
 
-- 再現率を取得する
+- 再現率の取得
 
-- [ANN 検索を強化する](./single-vector-search#enhancing-ann-search)
+- [ANN 検索の強化](./single-vector-search#enhancing-ann-search)
 
 ## 単一ベクトル検索\{#single-vector-search}
 
-ANN 検索において、単一ベクトル検索とは、クエリベクトルを 1 つだけ使用する検索を指します。事前に構築されたインデックスと検索リクエストに含まれるメトリクスタイプに基づいて、Zilliz Cloud はクエリベクトルに最も類似した top-K のベクトルを検索します。
+ANN 検索において、単一ベクトル検索とは、1 つのクエリベクトルのみを使用する検索を指します。事前に構築されたインデックスと検索リクエストに含まれるメトリクスタイプに基づき、Zilliz Cloud はクエリベクトルに最も類似した top-K のベクトルを検索します。
 
-このセクションでは、単一ベクトル検索の実行方法について説明します。検索リクエストには 1 つのクエリベクトルが含まれ、Zilliz Cloud に Inner Product（IP）を使用してクエリベクトルとコレクション内のベクトルとの類似度を計算するよう要求し、最も類似した 3 つの結果を返します。
+このセクションでは、単一ベクトル検索の実行方法について説明します。検索リクエストには 1 つのクエリベクトルが含まれ、Zilliz Cloud に対して Inner Product（IP）を使用してクエリベクトルとコレクション内のベクトルとの類似度を計算するよう要求し、最も類似した 3 件を返します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -405,15 +405,15 @@ zilliz vector search \
 
 </Tabs>
 
-Zilliz Cloud は、検索結果をクエリベクトルとの類似度スコアの降順に並べ替えます。類似度スコアはクエリベクトルとの距離とも呼ばれ、その値の範囲は使用するメトリクスタイプによって異なります。
+Zilliz Cloud は、クエリベクトルとの類似度スコアに基づいて検索結果を降順に並べ替えます。類似度スコアはクエリベクトルとの距離とも呼ばれ、その値の範囲は使用するメトリクスタイプによって異なります。
 
-次の表に、適用可能なメトリクスタイプと対応する距離範囲を示します。
+次の表に、適用可能なメトリクスタイプと対応する距離の範囲を示します。
 
 <table>
    <tr>
      <th><p>メトリクスタイプ</p></th>
      <th><p>特性</p></th>
-     <th><p>距離範囲</p></th>
+     <th><p>距離の範囲</p></th>
    </tr>
    <tr>
      <td><p><code>L2</code></p></td>
@@ -437,14 +437,14 @@ Zilliz Cloud は、検索結果をクエリベクトルとの類似度スコア�
    </tr>
    <tr>
      <td><p><code>HAMMING</code></p></td>
-     <td><p>A smaller value indicates a higher similarity.</p></td>
+     <td><p>値が小さいほど類似度が高くなります。</p></td>
      <td><p>[0, dim(vector)]</p></td>
    </tr>
 </table>
 
-## 一括ベクトル検索\{#bulk-vector-search}
+## バルクベクトル検索\{#bulk-vector-search}
 
-同様に、検索リクエストに複数のクエリベクトルを含めることができます。Zilliz Cloud はクエリベクトルに対して ANN 検索を並列で実行し、2 セットの結果を返します。
+同様に、検索リクエストに複数のクエリベクトルを含めることができます。Zilliz Cloud はクエリベクトルに対して ANN 検索を並列に実行し、2 セットの結果を返します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -802,7 +802,7 @@ zilliz vector search \
 
 ## 主キー検索\{#primary-key-search}
 
-クエリベクトルを設定する代わりに、クエリベクトルがターゲットコレクションにすでに存在する場合は、主キーを使用できます。
+クエリベクトルを設定する代わりに、対象のコレクションにクエリベクトルがすでに存在する場合は、主キーを使用できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1014,9 +1014,9 @@ zilliz vector search \
 
 ## パーティション内の ANN 検索\{#ann-search-in-partition}
 
-コレクション内に複数のパーティションを作成している場合は、検索スコープを特定の数のパーティションに絞り込めます。その場合は、検索リクエストに対象パーティション名を含めて、検索スコープを指定したパーティション内に制限できます。検索に関与するパーティションの数を減らすと、検索パフォーマンスが向上します。
+コレクションに複数のパーティションを作成している場合は、検索範囲を特定の数のパーティションに絞り込むことができます。その場合は、検索リクエストに対象のパーティション名を含めて、検索範囲を指定したパーティション内に制限できます。検索対象のパーティション数を減らすと、検索パフォーマンスが向上します。
 
-次のコードスニペットでは、コレクション内に **PartitionA** という名前のパーティションがあることを前提としています。
+次のコードスニペットでは、コレクションに **PartitionA** という名前のパーティションがあることを前提としています。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1293,9 +1293,9 @@ zilliz vector search \
 
 </Tabs>
 
-## 出力フィールドを使用する\{#use-output-fields}
+## 出力フィールドの使用\{#use-output-fields}
 
-Zilliz Cloud の検索結果には、デフォルトで、top-K のベクトル埋め込みを含むエンティティの主フィールド値と類似度距離/scores が含まれます。検索リクエストに対象フィールドの名前を出力フィールドとして含めることで、ベクトルフィールドとスカラーフィールドの両方を含め、検索結果にこれらのエンティティの他のフィールドの値を含めることができます。
+検索結果には、デフォルトで、Zilliz Cloud は top-K のベクトル埋め込みを含むエンティティの主フィールド値と類似度 distance/scores を含めます。検索リクエストに、ベクトルフィールドとスカラーフィールドの両方を含む対象フィールドの名前を出力フィールドとして含めると、検索結果にこれらのエンティティの他のフィールドの値を含めることができます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1585,11 +1585,13 @@ zilliz vector search \
 
 ## スカラーフィールドで検索結果を並べ替える | PUBLIC\{#sort-search-results-by-scalar-fields-or-public}
 
-デフォルトでは、Zilliz Cloud は検索結果をクエリベクトルとの類似度スコアで並べ替えます。返されるエンティティをスカラーフィールドの順序に従わせる場合は、`order_by_fields` を検索リクエストに追加します。
+デフォルトでは、Zilliz Cloud はクエリベクトルとの類似度スコアに基づいて検索結果を並べ替えます。返されるエンティティをスカラーフィールドの順序に従わせる場合は、検索リクエストに `order_by_fields` を追加します。
 
-`order_by_fields` の各項目は、スカラーフィールドと並べ替え方向を指定します。昇順には `"asc"`、降順には `"desc"` を使用します。`order` を省略した場合、Zilliz Cloud はそのフィールドを昇順で並べ替えます。
+`order_by_fields` の各項目では、スカラーフィールドと並べ替え方向を指定します。昇順には `"asc"`、降順には `"desc"` を使用します。`order` を省略した場合、Zilliz Cloud はそのフィールドを昇順に並べ替えます。
 
 次の例では、検索結果を `price` の低い順から高い順に並べ替えます。レスポンスでフィールド値を確認する場合は、並べ替えフィールドを `output_fields` に含めてください。
+
+<NextChannel action="exclude">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1819,7 +1821,258 @@ zilliz vector search \
 
 </Tabs>
 
-複数のスカラーフィールドで並べ替えることもできます。Zilliz Cloud は指定した順序でフィールドを適用します。次の例では、Zilliz Cloud は結果を `price` の昇順で並べ替えます。`price` が同じエンティティについては、Zilliz Cloud は次に `rating` の降順で並べ替えます。
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<TabItem value='python'>
+
+```python
+res = client.search(
+    collection_name="product_catalog",
+    data=query_vectors,
+    anns_field="embedding",
+    limit=20,
+    output_fields=["id", "price", "rating", "category"],
+    # highlight-start
+    order_by_fields=[
+        {"field": "price", "order": "asc"}
+    ],
+    # highlight-end
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.aggregation.AggDirection;
+import io.milvus.v2.service.vector.request.aggregation.OrderByField;
+import io.milvus.v2.service.vector.request.data.FloatVec;
+import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.Arrays;
+import java.util.Collections;
+
+FloatVec queryVector = new FloatVec(new float[]{0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f});
+SearchReq searchReq = SearchReq.builder()
+        .collectionName("product_catalog")
+        .data(Collections.singletonList(queryVector))
+        .annsField("embedding")
+        .limit(20)
+        .outputFields(Arrays.asList("id", "price", "rating", "category"))
+        // highlight-start
+        .orderByFields(Collections.singletonList(
+                OrderByField.builder()
+                        .fieldName("price")
+                        .direction(AggDirection.ASC)
+                        .build()
+        ))
+        // highlight-end
+        .build();
+
+SearchResp searchResp = client.search(searchReq);
+System.out.println(searchResp.getSearchResults());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+queryVector := []float32{0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385}
+resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
+    "product_catalog", // collectionName
+    20,                // limit
+    []entity.Vector{entity.FloatVector(queryVector)},
+).WithANNSField("embedding").
+    WithOutputFields("id", "price", "rating", "category").
+    WithSearchParam("order_by_fields", "price:asc"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+for _, resultSet := range resultSets {
+    fmt.Println("IDs: ", resultSet.IDs.FieldData().GetScalars())
+    fmt.Println("Prices: ", resultSet.GetColumn("price").FieldData().GetScalars())
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+let query_vector = vec![0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385];
+let response = client
+    .search(
+        SearchRequest::builder()
+            .collection_name("product_catalog")
+            .vector_field("embedding")
+            .vectors(SearchVectors::Float(vec![query_vector]))
+            .limit(20)
+            .output_fields(["id", "price", "rating", "category"])
+            .order_by_fields(vec![OrderByField::new().field_name("price").direction(AggDirection::Asc)])
+            .build()?,
+    )
+    .await?;
+
+for result in response.results() {
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto searchRequest = milvus::SearchRequest()
+                         .WithCollectionName("product_catalog")
+                         .WithAnnsField("embedding")
+                         .WithLimit(20)
+                         .WithOutputFields({"id", "price", "rating", "category"})
+                         // highlight-start
+                         .AddOrderByField(milvus::OrderByField(
+                             "price", milvus::AggregationDirection::ASC))
+                         // highlight-end
+                         .AddFloatVector(queryVector);
+
+milvus::SearchResponse searchResponse;
+auto status = client->Search(searchRequest, searchResponse);
+if (!status.IsOk()) {
+    std::cerr << "Search failed: " << status.Message() << std::endl;
+    return;
+}
+
+for (const auto& result : searchResponse.Results().Results()) {
+    const auto ids = result.Ids().IntIDArray();
+    const auto prices = result.OutputField<milvus::Int64FieldData>("price");
+    for (size_t i = 0; i < result.GetRowCount(); ++i) {
+        std::cout << "id=" << ids[i] << ", price=" << prices->Data()[i] << std::endl;
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const res = await client.search({
+    collection_name: "product_catalog",
+    data: query_vector,
+    anns_field: "embedding",
+    limit: 20,
+    output_fields: ["id", "price", "rating", "category"],
+    // highlight-start
+    order_by_fields: [
+        { field: "price", order: "asc" }
+    ],
+    // highlight-end
+})
+
+console.log(res.results)
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Types;
+
+var queryVector = new[] { new ReadOnlyMemory<float>(new[] { 0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f }) };
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "product_catalog",
+    VectorFieldName = "embedding",
+    Vectors = queryVector,
+    Limit = 20,
+    Parameters = new SearchParameters
+    {
+        OutputFields = { "id", "price", "rating", "category" },
+        ExtraParameters = { ["order_by_fields"] = "price:asc" }
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "product_catalog",
+    "data": [[0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592]],
+    "annsField": "embedding",
+    "limit": 20,
+    "outputFields": ["id", "price", "rating", "category"],
+    "orderByFields": ["price:asc"]
+}'
+```
+
+</TabItem>
+
+<TabItem value='shell'>
+
+```shell
+zilliz vector search \
+  --collection quick_setup \
+  --body '{
+  "data": [
+    [
+      0.3580376395471989,
+      -0.6023495712049978,
+      0.18414012509913835,
+      -0.26286205330961354,
+      0.9029438446296592
+    ]
+  ],
+  "annsField": "vector",
+  "outputFields": [
+    "price"
+  ],
+  "orderByFields": [
+    "price:asc"
+  ],
+  "limit": 3
+}' \
+  --output json
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
+
+複数のスカラーフィールドで並べ替えることもできます。Zilliz Cloud は指定した順序でフィールドを適用します。次の例では、Zilliz Cloud は結果を `price` の昇順に並べ替えます。`price` が同じエンティティについては、Zilliz Cloud は次に `rating` の降順で並べ替えます。
+
+<NextChannel action="exclude">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -2065,15 +2318,280 @@ zilliz vector search \
 
 </Tabs>
 
-指定したすべての並べ替えフィールドで値が同じエンティティについては、Zilliz Cloud は元の類似度スコアの順序を維持します。
+</NextChannel>
 
-## limit と offset を使用する\{#use-limit-and-offset}
+<NextChannel action="include">
 
-検索リクエストに含まれる `limit` パラメーターが、検索結果に含めるエンティティの数を決定することに気付くかもしれません。このパラメーターは、1 回の検索で返すエンティティの最大数を指定し、通常 **top-K** と呼ばれます。
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<TabItem value='python'>
 
-ページ分割されたクエリを実行する場合は、ループを使用して複数の Search リクエストを送信し、各クエリリクエストに **Limit** パラメーターと **Offset** パラメーターを含めることができます。具体的には、**Limit** パラメーターを現在のクエリ結果に含めるエンティティ数に設定し、**Offset** をすでに返されたエンティティの合計数に設定します。
+```python
+res = client.search(
+    collection_name="product_catalog",
+    data=query_vectors,
+    anns_field="embedding",
+    limit=20,
+    output_fields=["id", "price", "rating", "category"],
+    # highlight-start
+    order_by_fields=[
+        {"field": "price", "order": "asc"},
+        {"field": "rating", "order": "desc"},
+    ],
+    # highlight-end
+)
+```
 
-次の表は、一度に 100 エンティティを返す場合のページ分割クエリで、**Limit** パラメーターと **Offset** パラメーターを設定する方法を示しています。
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.aggregation.AggDirection;
+import io.milvus.v2.service.vector.request.aggregation.OrderByField;
+import io.milvus.v2.service.vector.request.data.FloatVec;
+import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.Arrays;
+import java.util.Collections;
+
+FloatVec queryVector = new FloatVec(new float[]{0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f});
+SearchReq searchReq = SearchReq.builder()
+        .collectionName("product_catalog")
+        .data(Collections.singletonList(queryVector))
+        .annsField("embedding")
+        .limit(20)
+        .outputFields(Arrays.asList("id", "price", "rating", "category"))
+        // highlight-start
+        .orderByFields(Arrays.asList(
+                OrderByField.builder()
+                        .fieldName("price")
+                        .direction(AggDirection.ASC)
+                        .build(),
+                OrderByField.builder()
+                        .fieldName("rating")
+                        .direction(AggDirection.DESC)
+                        .build()
+        ))
+        // highlight-end
+        .build();
+
+SearchResp searchResp = client.search(searchReq);
+System.out.println(searchResp.getSearchResults());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+queryVector := []float32{0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385}
+resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
+    "product_catalog", // collectionName
+    20,                // limit
+    []entity.Vector{entity.FloatVector(queryVector)},
+).WithANNSField("embedding").
+    WithOutputFields("id", "price", "rating", "category").
+    WithSearchParam("order_by_fields", "price:asc,rating:desc"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+for _, resultSet := range resultSets {
+    fmt.Println("IDs: ", resultSet.IDs.FieldData().GetScalars())
+    fmt.Println("Prices: ", resultSet.GetColumn("price").FieldData().GetScalars())
+    fmt.Println("Ratings: ", resultSet.GetColumn("rating").FieldData().GetScalars())
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+let query_vector = vec![0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385];
+let response = client
+    .search(
+        SearchRequest::builder()
+            .collection_name("product_catalog")
+            .vector_field("embedding")
+            .vectors(SearchVectors::Float(vec![query_vector]))
+            .limit(20)
+            .output_fields(["id", "price", "rating", "category"])
+            .order_by_fields(vec![
+                OrderByField::new().field_name("price").direction(AggDirection::Asc),
+                OrderByField::new().field_name("rating").direction(AggDirection::Desc),
+            ])
+            .build()?,
+    )
+    .await?;
+
+for result in response.results() {
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto searchRequest = milvus::SearchRequest()
+                         .WithCollectionName("product_catalog")
+                         .WithAnnsField("embedding")
+                         .WithLimit(20)
+                         .WithOutputFields({"id", "price", "rating", "category"})
+                         // highlight-start
+                         .WithOrderByFields({
+                             milvus::OrderByField("price", milvus::AggregationDirection::ASC),
+                             milvus::OrderByField("rating", milvus::AggregationDirection::DESC),
+                         })
+                         // highlight-end
+                         .AddFloatVector(queryVector);
+
+milvus::SearchResponse searchResponse;
+auto status = client->Search(searchRequest, searchResponse);
+if (!status.IsOk()) {
+    std::cerr << "Search failed: " << status.Message() << std::endl;
+    return;
+}
+
+for (const auto& result : searchResponse.Results().Results()) {
+    const auto ids = result.Ids().IntIDArray();
+    const auto prices = result.OutputField<milvus::Int64FieldData>("price");
+    const auto ratings = result.OutputField<milvus::DoubleFieldData>("rating");
+    for (size_t i = 0; i < result.GetRowCount(); ++i) {
+        std::cout << "id=" << ids[i] << ", price=" << prices->Data()[i]
+                  << ", rating=" << ratings->Data()[i] << std::endl;
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const res = await client.search({
+    collection_name: "product_catalog",
+    data: query_vector,
+    anns_field: "embedding",
+    limit: 20,
+    output_fields: ["id", "price", "rating", "category"],
+    // highlight-start
+    order_by_fields: [
+        { field: "price", order: "asc" },
+        { field: "rating", order: "desc" },
+    ],
+    // highlight-end
+})
+
+console.log(res.results)
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Types;
+
+var queryVector = new[] { new ReadOnlyMemory<float>(new[] { 0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f }) };
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "product_catalog",
+    VectorFieldName = "embedding",
+    Vectors = queryVector,
+    Limit = 20,
+    Parameters = new SearchParameters
+    {
+        OutputFields = { "id", "price", "rating", "category" },
+        ExtraParameters = { ["order_by_fields"] = "price:asc,rating:desc" }
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "product_catalog",
+    "data": [[0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592]],
+    "annsField": "embedding",
+    "limit": 20,
+    "outputFields": ["id", "price", "rating", "category"],
+    "orderByFields": ["price:asc", "rating:desc"]
+}'
+```
+
+</TabItem>
+
+<TabItem value='shell'>
+
+```shell
+zilliz vector search \
+  --collection quick_setup \
+  --body '{
+  "data": [
+    [
+      0.3580376395471989,
+      -0.6023495712049978,
+      0.18414012509913835,
+      -0.26286205330961354,
+      0.9029438446296592
+    ]
+  ],
+  "annsField": "vector",
+  "outputFields": [
+    "price",
+    "rating"
+  ],
+  "orderByFields": [
+    "price:asc",
+    "rating:desc"
+  ],
+  "limit": 3
+}' \
+  --output json
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
+
+指定したすべての並べ替えフィールドで値が同じエンティティについては、Zilliz Cloud は元の類似度スコア順を維持します。
+
+## limit と offset の使用\{#use-limit-and-offset}
+
+検索リクエストに含まれる `limit` パラメーターが、検索結果に含めるエンティティ数を決定することに気付くかもしれません。このパラメーターは 1 回の検索で返すエンティティの最大数を指定し、通常 **top-K** と呼ばれます。
+
+ページネーションによるクエリを実行する場合は、ループを使用して複数の検索リクエストを送信し、各クエリリクエストに **Limit** パラメーターと **Offset** パラメーターを含めます。具体的には、**Limit** パラメーターを現在のクエリ結果に含めるエンティティ数に設定し、**Offset** をすでに返されたエンティティの合計数に設定します。
+
+次の表は、一度に 100 件のエンティティを返す場合に、ページネーションによるクエリで **Limit** パラメーターと **Offset** パラメーターを設定する方法を示しています。
 
 <table>
    <tr>
@@ -2103,7 +2621,7 @@ zilliz vector search \
    </tr>
 </table>
 
-単一の ANN 検索における `limit` と `offset` の合計は、16,384 未満である必要があることに注意してください。
+1 回の ANN 検索における `limit` と `offset` の合計は、16,384 未満である必要があります。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -2331,11 +2849,11 @@ zilliz vector search \
 
 ## 検索のタイムゾーンを一時的に設定する\{#temporarily-set-a-timezone-for-a-search}
 
-コレクションに `TIMESTAMPTZ` フィールドがある場合、検索呼び出しで `timezone` パラメーターを設定することにより、単一の操作に対してデータベースまたはコレクションのデフォルトタイムゾーンを一時的に上書きできます。これにより、操作中に `TIMESTAMPTZ` 値が表示および比較される方法が制御されます。
+コレクションに `TIMESTAMPTZ` フィールドがある場合は、検索呼び出しで `timezone` パラメーターを設定することで、1 回の操作に対してデータベースまたはコレクションのデフォルトのタイムゾーンを一時的に上書きできます。これにより、操作中に `TIMESTAMPTZ` 値が表示および比較される方法を制御できます。
 
-`timezone` の値は、有効な [IANA time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)（例：**Asia/Shanghai**, **America/Chicago**, **UTC**）である必要があります。`TIMESTAMPTZ` フィールドの使用方法の詳細については、[TIMESTAMPTZ Field](./use-timestamptz-field) を参照してください。
+`timezone` の値は、有効な [IANA タイムゾーン識別子](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)（たとえば、**Asia/Shanghai**, **America/Chicago**, **UTC**）である必要があります。`TIMESTAMPTZ` フィールドの使用方法の詳細については、[TIMESTAMPTZ フィールド](./use-timestamptz-field) を参照してください。
 
-次の例は、検索操作のタイムゾーンを一時的に設定する方法を示しています。
+次の例では、検索操作のタイムゾーンを一時的に設定する方法を示します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -2559,79 +3077,143 @@ zilliz vector search \
 
 </Tabs>
 
-## ANN 検索を強化する\{#enhancing-ann-search}
+## ANN 検索の強化\{#enhancing-ann-search}
 
-AUTOINDEX は ANN 検索の学習曲線を大幅に緩和します。ただし、top-K が増えるにつれて、検索結果が常に正確であるとは限りません。検索スコープの縮小、検索結果の関連性の向上、検索結果の多様化により、Zilliz Cloud は以下の検索強化機能を実現します。
+AUTOINDEX は ANN 検索の学習コストを大幅に軽減します。ただし、top-K が増えると、検索結果が常に正確であるとは限りません。検索範囲を絞り込み、検索結果の関連性を高め、検索結果を多様化することで、Zilliz Cloud は次の検索強化機能を提供します。
+
+<NextChannel action="exclude">
 
 - フィルター検索
 
-    検索リクエストにフィルター条件を含めることで、Zilliz Cloud は ANN 検索を実行する前にメタデータフィルタリングを実行し、検索スコープをコレクション全体から指定されたフィルター条件に一致するエンティティのみに縮小します。
+    検索リクエストにフィルター条件を含めると、Zilliz Cloud は ANN 検索を実行する前にメタデータフィルタリングを実行し、検索範囲をコレクション全体から指定したフィルター条件に一致するエンティティのみに絞り込むことができます。
 
-    メタデータフィルタリングとフィルター条件の詳細については、[Filtered Search](./filtered-search)、[Filtering Explained](./filtering-overview) などの関連トピックを参照してください。
+    メタデータフィルタリングとフィルター条件の詳細については、[フィルター検索](./filtered-search)、[フィルタリングの説明](./filtering-overview)、および関連トピックを参照してください。
 
 - 範囲検索
 
-    返されるエンティティの距離またはスコアを特定の範囲内に制限することで、検索結果の関連性を向上できます。Zilliz Cloud では、範囲検索はクエリベクトルに最も類似したベクトル埋め込みを中心とする 2 つの同心円を描くことを伴います。検索リクエストで両方の円の半径を指定すると、Zilliz Cloud は外側の円の内側で内側の円の外側にあるすべてのベクトル埋め込みを返します。
+    返されるエンティティの距離またはスコアを特定の範囲内に制限することで、検索結果の関連性を高めることができます。Zilliz Cloud の範囲検索では、クエリベクトルに最も類似したベクトル埋め込みを中心として、2 つの同心円を描きます。検索リクエストで両方の円の半径を指定すると、Zilliz Cloud は外側の円の内側で内側の円の外側にあるすべてのベクトル埋め込みを返します。
 
-    範囲検索の詳細については、[Range Search](./range-search) を参照してください。
+    範囲検索の詳細については、[範囲検索](./range-search) を参照してください。
 
 - グループ化検索
 
-    返されるエンティティが特定のフィールドで同じ値を持つ場合、検索結果はベクトル空間内のすべてのベクトル埋め込みの分布を表さない可能性があります。検索結果を多様化するには、グループ化検索の使用を検討してください。
+    返されるエンティティが特定のフィールドで同じ値を持つ場合、検索結果がベクトル空間内のすべてのベクトル埋め込みの分布を表さない可能性があります。検索結果を多様化するには、グループ化検索の使用を検討してください。
 
-    グループ化検索の詳細については、[Grouping Search](./grouping-search) を参照してください。
+    グループ化検索の詳細については、[グループ化検索](./grouping-search) を参照してください。
 
 - ハイブリッド検索
 
-    コレクションには、異なる埋め込みモデルを使用して生成されたベクトル埋め込みを保存するために、複数のベクトルフィールドを含めることができます。これにより、ハイブリッド検索を使用してこれらのベクトルフィールドからの検索結果を再ランク付けし、再現率を向上できます。
+    コレクションには、異なる埋め込みモデルを使用して生成されたベクトル埋め込みを保存するために、複数のベクトルフィールドを含めることができます。これにより、ハイブリッド検索を使用してこれらのベクトルフィールドからの検索結果を再ランク付けし、再現率を向上させることができます。
 
-    ハイブリッド検索の詳細については、[Hybrid Search](./hybrid-search) を参照してください。
+    ハイブリッド検索の詳細については、[ハイブリッド検索](./hybrid-search) を参照してください。
 
 - 検索イテレーター
 
-    1 回の ANN 検索では、最大 16,384 個のエンティティが返されます。1 回の検索でより多くのエンティティを返す必要がある場合は、検索イテレーターの使用を検討してください。
+    1 回の ANN 検索で返されるエンティティは最大 16,384 件です。1 回の検索でより多くのエンティティを返す必要がある場合は、検索イテレーターの使用を検討してください。
 
-    検索イテレーターの詳細については、[Search Iterator](./with-iterators) を参照してください。
+    検索イテレーターの詳細については、[検索イテレーター](./with-iterators) を参照してください。
 
 - 全文検索
 
-    全文検索は、テキストデータセット内で特定の用語またはフレーズを含むドキュメントを取得し、関連性に基づいて結果をランク付けする機能です。この機能は、正確な用語を見落とす可能性があるセマンティック検索の制限を克服し、最も正確で文脈に関連する結果を得られるようにします。さらに、生のテキスト入力を受け付け、ベクトル埋め込みを手動で生成する必要なくテキストデータを自動的にスパース埋め込みに変換することで、ベクトル検索を簡素化します。
+    全文検索は、テキストデータセット内の特定の用語またはフレーズを含むドキュメントを取得し、関連性に基づいて結果をランク付けする機能です。この機能は、正確な用語を見落とす可能性があるセマンティック検索の制限を克服し、最も正確で文脈に関連した結果が得られるようにします。さらに、生のテキスト入力を受け付け、手動でベクトル埋め込みを生成することなくテキストデータを自動的にスパース埋め込みに変換するため、ベクトル検索を簡素化します。
 
-    全文検索の詳細については、[Full Text Search](./full-text-search) を参照してください。
+    全文検索の詳細については、[全文検索](./full-text-search) を参照してください。
 
-- テキストマッチ
+- テキスト一致
 
-    Zilliz Cloud のキーワードマッチにより、特定の用語に基づいてドキュメントを正確に取得できます。この機能は主に、特定の条件を満たすためのフィルター検索に使用され、スカラーフィルタリングを組み込んでクエリ結果を絞り込むことができ、スカラー条件を満たすベクトル内での類似検索を可能にします。
+    Zilliz Cloud のキーワード一致により、特定の用語に基づいてドキュメントを正確に取得できます。この機能は主に、特定の条件を満たすためのフィルター検索で使用され、スカラーフィルタリングを組み込んでクエリ結果を絞り込み、スカラー条件を満たすベクトル内で類似検索を実行できます。
 
-    キーワードマッチの詳細については、[Keyword Match](https://milvus.io/docs/keyword-match.md) を参照してください。
+    キーワード一致の詳細については、[Keyword Match](https://milvus.io/docs/keyword-match.md) を参照してください。
 
-- パーティションキーを使用する
+- パーティションキーの使用
 
-    メタデータフィルタリングで複数のスカラーフィールドを使用し、かなり複雑なフィルター条件を使用すると、検索効率に影響する可能性があります。スカラーフィールドをパーティションキーとして設定し、検索リクエストでパーティションキーを含むフィルター条件を使用すると、指定したパーティションキー値に対応するパーティション内に検索スコープを制限するのに役立ちます。
+    メタデータフィルタリングに複数のスカラーフィールドを含め、かなり複雑なフィルター条件を使用すると、検索効率に影響する可能性があります。スカラーフィールドをパーティションキーとして設定し、検索リクエストでパーティションキーを含むフィルター条件を使用すると、指定したパーティションキー値に対応するパーティション内に検索範囲を制限するのに役立ちます。
 
-    パーティションキーの詳細については、[Use Partition Key](./use-partition-key) を参照してください。
+    パーティションキーの詳細については、[パーティションキーの使用](./use-partition-key) を参照してください。
 
-- mmap を使用する
+- mmap の使用
 
-    mmap 設定の詳細については、[Use mmap](./use-mmap) を参照してください。
+    mmap 設定の詳細については、[mmap の使用](./use-mmap) を参照してください。
 
 - クラスタリング Compaction
 
     クラスタリング Compaction の詳細については、[Clustering Compaction](https://milvus.io/docs/clustering-compaction.md) を参照してください。
 
-- 再ランキングを使用する
+- 再ランク付けの使用
 
-    ランカーを使用して検索結果の関連性を高める方法の詳細については、[Decay Ranker Overview](./decay-ranker-oveview) と [Model Ranker Overview](https://milvus.io/docs/model-ranker-overview.md) を参照してください。
+    検索結果の関連性を高めるためのランカー使用の詳細については、[減衰ランカー概要](./decay-ranker-oveview) および [モデルランカー概要](https://milvus.io/docs/model-ranker-overview.md) を参照してください。
 
-## level を使用する\{#use-level}
+</NextChannel>
 
-ANN 検索を最適化するため、Zilliz Cloud は、簡素化された検索最適化で検索精度を制御する `level` という名前のパラメーターを提供しています。
+<NextChannel action="include">
 
-このパラメーターの範囲は `1` から `10` で、デフォルトは `1` です。値を大きくすると検索の再現率が向上しますが、検索パフォーマンスは低下します。一般的なケースでは、デフォルト値で最大 90% の再現率が得られます。必要に応じて値を大きくできます。
+- フィルター検索
+
+    検索リクエストにフィルター条件を含めると、Zilliz Cloud は ANN 検索を実行する前にメタデータフィルタリングを実行し、検索範囲をコレクション全体から指定したフィルター条件に一致するエンティティのみに絞り込むことができます。
+
+    メタデータフィルタリングとフィルター条件の詳細については、[フィルター検索](./filtered-search)、[フィルタリングの説明](./filtering-overview)、および関連トピックを参照してください。
+
+- 範囲検索
+
+    返されるエンティティの距離またはスコアを特定の範囲内に制限することで、検索結果の関連性を高めることができます。Zilliz Cloud の範囲検索では、クエリベクトルに最も類似したベクトル埋め込みを中心として、2 つの同心円を描きます。検索リクエストで両方の円の半径を指定すると、Zilliz Cloud は外側の円の内側で内側の円の外側にあるすべてのベクトル埋め込みを返します。
+
+    範囲検索の詳細については、[範囲検索](./range-search) を参照してください。
+
+- グループ化検索
+
+    返されるエンティティが特定のフィールドで同じ値を持つ場合、検索結果がベクトル空間内のすべてのベクトル埋め込みの分布を表さない可能性があります。検索結果を多様化するには、グループ化検索の使用を検討してください。
+
+    グループ化検索の詳細については、[グループ化検索](./grouping-search) を参照してください。
+
+- ハイブリッド検索
+
+    コレクションには、異なる埋め込みモデルを使用して生成されたベクトル埋め込みを保存するために、複数のベクトルフィールドを含めることができます。これにより、ハイブリッド検索を使用してこれらのベクトルフィールドからの検索結果を再ランク付けし、再現率を向上させることができます。
+
+    ハイブリッド検索の詳細については、[ハイブリッド検索](./hybrid-search) を参照してください。
+
+- 検索イテレーター
+
+    1 回の ANN 検索で返されるエンティティは最大 16,384 件です。1 回の検索でより多くのエンティティを返す必要がある場合は、検索イテレーターの使用を検討してください。
+
+    検索イテレーターの詳細については、[検索イテレーター](./with-iterators) を参照してください。
+
+- 全文検索
+
+    全文検索は、テキストデータセット内の特定の用語またはフレーズを含むドキュメントを取得し、関連性に基づいて結果をランク付けする機能です。この機能は、正確な用語を見落とす可能性があるセマンティック検索の制限を克服し、最も正確で文脈に関連した結果が得られるようにします。さらに、生のテキスト入力を受け付け、手動でベクトル埋め込みを生成することなくテキストデータを自動的にスパース埋め込みに変換するため、ベクトル検索を簡素化します。
+
+    全文検索の詳細については、[全文検索](./full-text-search) を参照してください。
+
+- テキスト一致
+
+    Zilliz Cloud のキーワード一致により、特定の用語に基づいてドキュメントを正確に取得できます。この機能は主に、特定の条件を満たすためのフィルター検索で使用され、スカラーフィルタリングを組み込んでクエリ結果を絞り込み、スカラー条件を満たすベクトル内で類似検索を実行できます。
+
+    キーワード一致の詳細については、[Keyword Match](https://milvus.io/docs/keyword-match.md) を参照してください。
+
+- パーティションキーの使用
+
+    メタデータフィルタリングに複数のスカラーフィールドを含め、かなり複雑なフィルター条件を使用すると、検索効率に影響する可能性があります。スカラーフィールドをパーティションキーとして設定し、検索リクエストでパーティションキーを含むフィルター条件を使用すると、指定したパーティションキー値に対応するパーティション内に検索範囲を制限するのに役立ちます。
+
+    パーティションキーの詳細については、[パーティションキーの使用](./use-partition-key) を参照してください。
+
+- mmap の使用
+
+    mmap 設定の詳細については、[mmap の使用](./use-mmap) を参照してください。
+
+- 再ランク付けの使用
+
+    検索結果の関連性を高めるためのランカー使用の詳細については、[減衰ランカー概要](./decay-ranker-oveview) および [モデルランカー概要](https://milvus.io/docs/model-ranker-overview.md) を参照してください。
+
+</NextChannel>
+
+## level の使用\{#use-level}
+
+ANN 検索を最適化するため、Zilliz Cloud は、簡素化された検索最適化によって検索精度を制御するための `level` パラメーターを提供しています。
+
+このパラメーターの範囲は `1` から `10` で、デフォルトは `1` です。値を大きくすると検索の再現率が向上しますが、検索パフォーマンスは低下します。一般的なケースでは、デフォルト値で最大 90% の再現率が得られます。必要に応じて値を大きくすることができます。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> `level` パラメーターはまだ **Public Preview** です。`5` より大きい値に設定できない場合、クラスターがこの機能を完全にはサポートしていない可能性があります。回避策として、代わりに `1` から `5` の範囲内の値に設定するか、[Zilliz Cloud support](https://zilliz.com/contact-sales) にお問い合わせください。
+> `level` パラメーターはまだ **パブリックプレビュー** です。`5` より大きい値に設定できない場合、クラスターがこの機能を完全にはサポートしていない可能性があります。回避策として、代わりに `1` から `5` の範囲内の値に設定するか、[Zilliz Cloud サポート](https://zilliz.com/contact-sales) にお問い合わせください。
 
 </Admonition>
 
@@ -2881,13 +3463,13 @@ zilliz vector search \
 
 </Tabs>
 
-## 再現率を取得する\{#get-recall-rate}
+## 再現率の取得\{#get-recall-rate}
 
-`level` パラメーターを調整するときに `enable_recall_calculation` を `true` に設定すると、異なる `level` 値での検索の精度を評価できます。
+`level` パラメーターを調整するときに `enable_recall_calculation` を `true` に設定すると、異なる `level` 値での検索精度を評価できます。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> `enable_recall_calculation` パラメーターはまだ **Public Preview** であり、互換性の問題により使用できない場合があります。サポートが必要な場合は、[Zilliz Cloud support](https://zilliz.com/contact-sales) までお問い合わせください。
+> `enable_recall_calculation` パラメーターはまだ **パブリックプレビュー** であり、互換性の問題により使用できない場合があります。サポートが必要な場合は、[Zilliz Cloud サポート](https://zilliz.com/contact-sales) までお問い合わせください。
 
 </Admonition>
 

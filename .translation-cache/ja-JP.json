@@ -326,9 +326,9 @@
       "translatedAt": "2026-11-18T12:05:06.383Z"
     },
     "content/en/byoc/tutorials/development/collection/manage-collections.md": {
-      "sourceHash": "7a3d52af51c4e1d9ecd0dbcace9633d6b9cf96d4a771eefaf097ce268e1cf43f",
+      "sourceHash": "b9501d4d2d3be907ee299bad45689a7e5f0316e99cba2fb83c7706fc8e7fcf6b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/manage-collections.md",
-      "translatedAt": "2026-11-06T11:48:36.003Z"
+      "translatedAt": "2026-12-06T11:01:01.770Z"
     },
     "content/en/byoc/tutorials/development/collection/manage-partitions.md": {
       "sourceHash": "102f1467b0e7fb2f1f66475b5a673697e1ed2a3aa6f8afbb0c19b5425276589a",
@@ -821,9 +821,9 @@
       "translatedAt": "2026-09-19T13:54:29.135Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/single-vector-search.md": {
-      "sourceHash": "da9a63233d032ff52a13bb838e5361197d4ba6966ebaf88a9d0b292466e25890",
+      "sourceHash": "f8bc8fd5e3d1dd31b3351bcd1d56ff9ad2d7408762dc513c1eaad94b34351dda",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/single-vector-search.md",
-      "translatedAt": "2026-11-19T03:42:23.854Z"
+      "translatedAt": "2026-12-06T11:01:01.770Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays.md": {
       "sourceHash": "eaaec7d2add9fafd173bcf128127f862b900ad1bff7ebcbd6e246e8f57a316b8",
@@ -1431,9 +1431,9 @@
       "translatedAt": "2026-11-10T13:08:08.036Z"
     },
     "content/en/byoc/tutorials/management/organizations/organization-settings.md": {
-      "sourceHash": "d91ceddddc264b7d28e4ee06212d5a42ad48737aafb671ffd94c31575f2b0de0",
+      "sourceHash": "713ca802e62ec9b08ec95af99c6af7ab693ba59481a08c934e048555308569fd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/organizations/organization-settings.md",
-      "translatedAt": "2026-11-09T12:57:16.914Z"
+      "translatedAt": "2026-12-06T11:01:01.770Z"
     },
     "content/en/byoc/tutorials/management/organizations/use-recycle-bin.md": {
       "sourceHash": "76558b66f44a49e77c337d2c23cda058083409331b45ae549ca3b5f482f5ad9f",
@@ -1766,9 +1766,9 @@
       "translatedAt": "2026-11-18T12:31:16.860Z"
     },
     "content/en/guides/tutorials/development/collection/manage-collections.md": {
-      "sourceHash": "3aa98cc0e0df86ba57e2806ccd07b6e07eaa10d521b8420c93eabc5cb6f222a8",
+      "sourceHash": "f8664b72cdf7346b53f89df0d086575a78a0c1cebfa3108e3993255cac805f05",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/manage-collections.md",
-      "translatedAt": "2026-11-06T12:02:10.961Z"
+      "translatedAt": "2026-12-06T11:01:01.770Z"
     },
     "content/en/guides/tutorials/development/collection/manage-partitions.md": {
       "sourceHash": "c3e09afb489d518fc1301bda5a4f7fc8e1f9421f37db8e2839e4683a24bdb706",
@@ -2301,9 +2301,9 @@
       "translatedAt": "2026-09-19T14:10:49.557Z"
     },
     "content/en/guides/tutorials/development/search-and-query/single-vector-search.md": {
-      "sourceHash": "5f94a76569a268890ade8a73e0781426c38ce8d2dbba422331b77065504a331f",
+      "sourceHash": "3ccc82aac5dad8a15fdba6a4559dc435a3c59b0d8e041f4d4c79c01b1ed51046",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/single-vector-search.md",
-      "translatedAt": "2026-11-19T03:42:23.854Z"
+      "translatedAt": "2026-12-06T11:01:01.770Z"
     },
     "content/en/guides/tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays.md": {
       "sourceHash": "28c3df8930386cb6e13f89eae948e4787542b7e24d4878b26c422018d9982941",
@@ -2836,14 +2836,14 @@
       "translatedAt": "2026-09-19T14:19:41.492Z"
     },
     "content/en/guides/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace.md": {
-      "sourceHash": "a57270038135a4a509d4e1504cdb5b9e1335e77c7351ec1ec0391ba9777a177b",
+      "sourceHash": "39bc12485ecc59125dac81755da72870fc4d344bcdc22f4f00ed1fa59953d346",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace.md",
-      "translatedAt": "2026-09-19T14:19:41.492Z"
+      "translatedAt": "2026-12-06T11:01:01.770Z"
     },
     "content/en/guides/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-azure-marketplace.md": {
-      "sourceHash": "4ef34314acf3901180da86233f7061746c45118a9b6ed726ac34b39809b01e64",
+      "sourceHash": "c2db33b876ec0980a5c1010dc4836c44e5f6937b41bc8528d616777a3e4a760a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-azure-marketplace.md",
-      "translatedAt": "2026-09-19T14:19:41.492Z"
+      "translatedAt": "2026-12-06T11:01:01.770Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/advance-pay.md": {
       "sourceHash": "5a246f73dd3764a45a7913bae57d9ced59104cdc8a56f6d26dc63944b34743d4",
@@ -3296,9 +3296,9 @@
       "translatedAt": "2026-09-19T14:25:42.714Z"
     },
     "content/en/guides/tutorials/management/organizations/organization-settings.md": {
-      "sourceHash": "685222e21de0deb0b47139d6d2c55d6343abd609337349258ec0a43b933989f6",
+      "sourceHash": "8ca3410d065358708ab6b5220f5947439ea164dd276408e809e22600c05ad32c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/organizations/organization-settings.md",
-      "translatedAt": "2026-12-04T14:49:47.743Z"
+      "translatedAt": "2026-12-06T11:01:01.770Z"
     },
     "content/en/guides/tutorials/management/organizations/use-recycle-bin.md": {
       "sourceHash": "f6f0884151582cba176f520e1df05ab5222afd35fc9b7d5a1337d1434f3bdad2",
