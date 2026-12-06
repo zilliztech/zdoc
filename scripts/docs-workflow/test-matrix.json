@@ -352,6 +352,11 @@
         "packages/docs-tooling/src/reference/common/package.json"
       ],
       "focusedTests": [
+        "node --test packages/docs-tooling/src/reference/common/upstream/report.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/watchdog.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/dispatch.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/lanes.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/lane-contract.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/github.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/semver.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/testing.test.js",
@@ -363,12 +368,13 @@
       ],
       "harnesses": [],
       "gates": [
+        "pnpm test:rest-upstream",
         "pnpm test:cli-upstream",
         "pnpm test:workflow-policy",
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The shared GitHub REST reader, strict semver parser and hermetic fetch doubles that the REST and CLI upstream lanes read through (design/13 §2.5, D14): Accept plus bearer token, an ok check naming the URL and status, and a bounded paginated list, with the lanes' differences carried as options (X-GitHub-Api-Version on the REST dispatch helpers only, GITHUB_API_FAILED versus CLI_UPSTREAM_GITHUB_API_FAILED, Link-header versus page-number pagination). Each caller's characterisation test pins its exact headers, URLs and error text, and those suites run here because a change to the shared module is invisible in its own unit tests and surfaces in the lanes; the common/package.json marker keeps both common subtrees require-able from ESM parents, so agent-sandbox lists it too. Drift reports, dispatch judgment and PR delivery are deliberately not shared."
+      "reason": "The shared upstream loop (design/14, D15): the lane registry, the standard report v2 (envelope, validation, reportStatus), the watchdog runner and the dispatch engine (single-flight, 24h backoff, TOCTOU, plan v2, gh dispatch), plus the GitHub reader, strict semver parser and hermetic fetch doubles the lanes read through: Accept plus bearer token, an ok check naming the URL and status, and a bounded paginated list, with the lanes' differences carried as options (X-GitHub-Api-Version on the REST dispatch helpers only, GITHUB_API_FAILED versus CLI_UPSTREAM_GITHUB_API_FAILED, Link-header versus page-number pagination). The lane-contract test asserts every registered lane's two workflows against the uniform shape, so Terraform / zilliz-sdk onboarding is registration-only; each lane's own suites run here because a change to a shared module is invisible in its own unit tests and surfaces in the lanes. The common/package.json marker keeps both common subtrees require-able from ESM parents, so agent-sandbox lists it too. Lane judges (isSubstantive, alreadyAtTarget, dispatchInputs) stay in each lane adapter; delivery stays per-lane workflow YAML."
     },
     {
       "id": "cli-upstream-pipeline",

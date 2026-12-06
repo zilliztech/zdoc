@@ -1,0 +1,106 @@
+'use strict'
+
+// Uniform workflow shape for every registered lane (design/14 §3.4). The
+// registry is the single list of lanes; a lane that registers is covered here
+// automatically, which is what keeps four lanes from drifting apart.
+
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const test = require('node:test')
+const yaml = require('js-yaml')
+
+const {LANES} = require('./lanes')
+
+const ROOT = path.resolve(__dirname, '..', '..', '..', '..', '..', '..')
+
+function load(file) {
+  return yaml.load(fs.readFileSync(path.join(ROOT, file), 'utf8'))
+}
+
+function indexOfStep(steps, predicate) {
+  return steps.findIndex(predicate)
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+for (const [laneId, lane] of Object.entries(LANES)) {
+  test(`lane ${laneId}: the watchdog workflow follows the shared shape`, () => {
+    const source = fs.readFileSync(path.join(ROOT, `.github/workflows/${lane.watchdogWorkflow}`), 'utf8')
+    const workflow = load(`.github/workflows/${lane.watchdogWorkflow}`)
+    const job = workflow.jobs.watchdog
+    assert.ok(job, 'the watchdog workflow keeps its single watchdog job')
+    assert.equal(typeof job['timeout-minutes'], 'number')
+    assert.deepEqual(workflow.permissions, {contents: 'read'})
+    assert.doesNotMatch(source, /git push/)
+    const triggers = workflow.on ?? workflow[true]
+    assert.equal((triggers?.schedule ?? []).length, 1, 'one daily schedule')
+
+    const steps = job.steps
+    const scanIndex = indexOfStep(steps, step => step.id === 'scan')
+    const dispatchIndex = indexOfStep(steps, step => step.id === 'dispatch')
+    const uploadIndex = indexOfStep(steps, step => String(step.uses || '').startsWith('actions/upload-artifact'))
+    const summaryIndex = indexOfStep(steps, step => String(step.run || '').includes('GITHUB_STEP_SUMMARY'))
+    assert.ok(scanIndex >= 0 && dispatchIndex > scanIndex, 'dispatch runs after the scan')
+    assert.ok(uploadIndex > dispatchIndex && summaryIndex > uploadIndex, 'the plan rides the artifact upload before the summary')
+
+    const dispatch = steps[dispatchIndex]
+    assert.equal(dispatch.if, "${{ steps.scan.conclusion == 'success' }}")
+    assert.equal(dispatch.env.GH_TOKEN, `\${{ secrets.${lane.patSecret} }}`)
+    assert.equal(dispatch.env[lane.killSwitchVar], `\${{ vars.${lane.killSwitchVar} || '' }}`)
+    const run = String(dispatch.run)
+    assert.equal(steps[scanIndex]['continue-on-error'], undefined, 'the scan step must fail the job on a real error')
+    assert.match(run, new RegExp(`--report ${escapeRegExp(lane.driftDir)}/watchdog-report\\.json`))
+    assert.match(run, new RegExp(`--lock ${escapeRegExp(lane.lockPath)}`))
+    assert.match(run, new RegExp(`--out ${escapeRegExp(lane.driftDir)}/dispatch-plan\\.json`))
+    assert.match(run, /--token-env GH_TOKEN/)
+    assert.match(run, /args\+=\(--execute\)/)
+    assert.match(run, new RegExp(`${lane.killSwitchVar} is set; the dispatch plan is computed but nothing is dispatched`))
+    assert.match(run, new RegExp(`${lane.patSecret} is not configured`))
+
+    const upload = steps[uploadIndex]
+    assert.match(String(upload.if), /always\(\)/)
+    assert.match(String(upload.if), /hashFiles\(/)
+    assert.equal(upload.with.name, `${lane.driftArtifact}-\${{ github.run_id }}`)
+    assert.equal(steps[summaryIndex].if, '${{ always() }}')
+    assert.match(String(steps[summaryIndex].run), /dispatch-plan\.md/)
+  })
+
+  test(`lane ${laneId}: the refresh workflow follows the shared shape`, () => {
+    const source = fs.readFileSync(path.join(ROOT, `.github/workflows/${lane.refreshWorkflow}`), 'utf8')
+    const workflow = load(`.github/workflows/${lane.refreshWorkflow}`)
+    assert.deepEqual(Object.keys(workflow.jobs), ['gate', 'refresh'])
+    const triggers = workflow.on ?? workflow[true]
+    assert.deepEqual(Object.keys(triggers), ['workflow_dispatch'], 'refresh is dispatch-only')
+    const inputs = triggers.workflow_dispatch.inputs
+    assert.equal(inputs.source.required, true)
+    assert.equal(inputs.base_ref.required, true)
+    assert.equal(inputs.base_ref.default, 'master')
+    assert.equal(inputs.draft_pr.required, true)
+    assert.equal(inputs.draft_pr.default, true)
+
+    const gate = workflow.jobs.gate
+    assert.equal(typeof gate['timeout-minutes'], 'number')
+    assert.match(String(gate.steps[0].run), /gh pr list --repo "\$GITHUB_REPOSITORY" --state open --limit 500 --json headRefName/)
+    assert.match(String(gate.steps[0].run), new RegExp(lane.branchPrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
+    assert.equal(workflow.jobs.refresh.needs, 'gate')
+    assert.equal(workflow.jobs.refresh.if, "${{ needs.gate.outputs.proceed == 'true' }}")
+
+    assert.match(source, new RegExp(lane.branchPrefix), 'the branch prefix is the single naming source')
+    assert.match(source, new RegExp(`--label '?${lane.prLabel}'?`))
+    assert.doesNotMatch(source, /git push\s+-f|--force/)
+    // The PAT appears once, in the final delivery step's environment.
+    assert.equal((source.match(new RegExp(`secrets\\.${lane.patSecret}`, 'g')) || []).length, 1)
+  })
+}
+
+test('the registered lanes keep disjoint daily schedules', () => {
+  const crons = Object.values(LANES).map(lane => {
+    const workflow = load(`.github/workflows/${lane.watchdogWorkflow}`)
+    const triggers = workflow.on ?? workflow[true]
+    return triggers.schedule[0].cron
+  })
+  assert.equal(new Set(crons).size, crons.length)
+})
