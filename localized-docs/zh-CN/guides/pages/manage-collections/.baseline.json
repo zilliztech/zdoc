@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-collections",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "manage-collections",
+    "dev_commit": "3aa195ab15ecbfbeda3fce24c5669741ea99c475",
+    "en_path": "content/en/guides/tutorials/development/collection/manage-collections.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/manage-collections.json",
+    "file_sha256": "3aa98cc0e0df86ba57e2806ccd07b6e07eaa10d521b8420c93eabc5cb6f222a8",
+    "channels": {
+      "current_sha256": "242a4e134e3291fa7caba9fafa6f1d672c4adb25f011c5baf4f2e3d4e331a194",
+      "next_sha256": "242a4e134e3291fa7caba9fafa6f1d672c4adb25f011c5baf4f2e3d4e331a194"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "953a2316461634c4fc7580f6def7bd701ddd50434cda383c7b1dbfbb46e1c424",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T01:53:11.987Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "f19012a5cc5cfd6994b6de94890abeb4e1bfa102ce9e1eaecc50a80d3587b17e",
+      "zh_sha256": "9d67a3116906c8e8fcc7839ed00d1c7d5cf3e17cef9f799a6d4484f0b7d11fa9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "collection",
+      "en_sha256": "6f4028b322018b45df7f25c8cce859b730850f68ae904d6c1142e858186b329f",
+      "zh_sha256": "be855ba7cd53674f254007375685f768b79601b7389b87121e8d6dc4a3650d60",
+      "code_blocks": []
+    },
+    {
+      "anchor": "schema-and-fields",
+      "en_sha256": "1374986e21bf5ba3352c98ef27482c55df4fdd901ee4d2992974ffb484f456ab",
+      "zh_sha256": "e0917f5af4b5e6140c1c377b9d10cc08b23a8b01008b72f62eee8f58ef87a28e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "primary-key-and-autoid",
+      "en_sha256": "f2f91a4421e0a0af9c5f3fce5e7ce657061a2a2b6a2a1a16c27f65cbd336a45d",
+      "zh_sha256": "5d04f67d8844f809b80e4cc46bb8745fb9a0dbcb64058bfd130ea9507fc847b8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "index",
+      "en_sha256": "b299bfc79a9e90095fb93bb875587ae0c148e5b0e77a89bf8d7dc0d0a3f7498d",
+      "zh_sha256": "b5bf52e3e1ee4ffd469ce6e48b316e5702ad6d884f31ccbf88ce16db276f1abe",
+      "code_blocks": []
+    },
+    {
+      "anchor": "entities",
+      "en_sha256": "6853c2a5e768009a690753413699a00f384617055c4f8904857bb733bbee93b3",
+      "zh_sha256": "200b978ff8c53c6316bea709a052bbadfee7e186eb9ca9fbdf6698539c3b872f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "load-and-release",
+      "en_sha256": "2d5d35b04f32e4c0ee957906249d7fb1aff0e0fef576ee1ee0d48b26f5bda3de",
+      "zh_sha256": "5683b1f35175019abc7b8ca06b7f504faf74874258a8e7c4a4d2e12842629bad",
+      "code_blocks": []
+    },
+    {
+      "anchor": "search-and-query",
+      "en_sha256": "da283355f7acd0571f23d3ffd086118aed6601eec944ad2388ebb3d125dd78e0",
+      "zh_sha256": "3172ff7d17ea4d357edc75a1058664f18b393a9266ffe36557f28db1ab743a6a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "partition",
+      "en_sha256": "5936aaf8d9b1e5c7b8d40c72ac10bea840541b32db3ea6247a09a891189d9927",
+      "zh_sha256": "e6724e5ff6c2d2232654b2007f4cae214140e23e2b6cd31a54b8f151d7697d52",
+      "code_blocks": []
+    },
+    {
+      "anchor": "shard",
+      "en_sha256": "08a8aa68219cf6c9ce49d83cbc3a9da0e0d121dc3b0ad45c67a5ae6f43e9934b",
+      "zh_sha256": "6394621ff49aa718a3ebf89bec6ea8769a074400f2631a2168560e8bcbf53c67",
+      "code_blocks": []
+    },
+    {
+      "anchor": "alias",
+      "en_sha256": "fa566a51edc28d1893846ab8638d9159f1191f4ab2db53c3ed93ce4cfd42b281",
+      "zh_sha256": "c86c9f3149d3f9ddf6e4a51906e2f765b99aad529f989e594e6a4673b7a28c89",
+      "code_blocks": []
+    },
+    {
+      "anchor": "function",
+      "en_sha256": "09a5570fda8a4569934c8a50bbffbff279538106f2468cc434ce5c46d47c3d4c",
+      "zh_sha256": "3917e3b6fb8d80f70f993c5915be0a2904ca3589b1eb529a5452df145464c3e2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "consistency-level",
+      "en_sha256": "7b12a7095f47b503afe046228e81e1b633e960fbdf836bcc11fa63d609ce8b07",
+      "zh_sha256": "ebbce04410984c6ae03c72350e4789529c555b5cc85e40f643b9af7caf39503a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limits",
+      "en_sha256": "bc64821e2413762f9aae8277e636ec61927b4a62dff303b9b520bd46df090119",
+      "zh_sha256": "5d04ea23cd29927ff797e975dcde3a3013236fbf9ef6eee5d2922c98743b8d1d",
+      "code_blocks": []
+    }
+  ]
+}
