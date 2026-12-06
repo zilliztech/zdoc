@@ -9,7 +9,7 @@ import { GitShaSchema, RepoPathSchema, UpdateUnitPlanSchema, CandidateSnapshotPr
   type BlobRef, type BotRevision, type CandidateSnapshotProof, type PreparedBase, type UpdateUnitPlan } from '../../core/updates/envelope'
 import { assertRevisionBinding, encodeRevisionMessage, parseRevisionMessage } from '../../core/updates/metadata'
 import { REMOTE_IO_LIMITS } from '../../core/updates/remote'
-import { assertNextOnlyDiff, verifyNextLockPatch } from '../../core/updates/transaction'
+import { assertNextOnlyDiff, isPromotionRebuildLockMerge, verifyNextLockPatch } from '../../core/updates/transaction'
 import { immutable } from '../../core/updates/types'
 import { checkedAncestors, readRegularBytes, writeOwnedBlob, type EvidenceStore } from './evidence'
 import { protectedToolsetPath } from './toolset'
@@ -192,10 +192,36 @@ export async function createScratchTransaction(input:{evidence:EvidenceStore;git
       const bases=(await run(repository,['merge-base','--all',left,right],undefined,{},budget)).toString().trim().split('\n')
       if(bases.length!==1||!GitShaSchema.safeParse(bases[0]).success)hold('MERGE_BASE_UNSUPPORTED')
       const touchedLeft=new Set(await changedPaths(bases[0],left,budget)),touchedRight=new Set(await changedPaths(bases[0],right,budget))
-      if([...locks].some(path=>touchedLeft.has(path)&&touchedRight.has(path)))hold('BOTH_SIDES_LOCK_CHANGED')
+      const dualLocks=[...locks].filter(path=>touchedLeft.has(path)&&touchedRight.has(path))
+      const promotedLocks=new Map<string,string>()
+      if(dualLocks.length) {
+        if(right!==request.master)hold('BOTH_SIDES_LOCK_CHANGED')
+        const [baseEntries,leftEntries,rightEntries]=await Promise.all([
+          tree(bases[0],true,budget).then(rows=>new Map(rows.map(entry=>[entry.path,entry]))),
+          tree(left,true,budget).then(rows=>new Map(rows.map(entry=>[entry.path,entry]))),
+          tree(right,true,budget).then(rows=>new Map(rows.map(entry=>[entry.path,entry]))),
+        ])
+        for(const path of dualLocks) {
+          const baseEntry=baseEntries.get(path),leftEntry=leftEntries.get(path),rightEntry=rightEntries.get(path)
+          if(!baseEntry||baseEntry.type!=='blob'||!['100644','100755'].includes(baseEntry.mode)
+            ||!leftEntry||leftEntry.type!=='blob'||leftEntry.mode!==baseEntry.mode
+            ||!rightEntry||rightEntry.type!=='blob'||rightEntry.mode!==baseEntry.mode)hold('BOTH_SIDES_LOCK_CHANGED')
+          const [baseBytes,leftBytes,rightBytes]=await Promise.all([blobAt(bases[0],path,budget),blobAt(left,path,budget),blobAt(right,path,budget)])
+          if(!isPromotionRebuildLockMerge(baseBytes,leftBytes,rightBytes))hold('BOTH_SIDES_LOCK_CHANGED')
+          promotedLocks.set(path,baseEntry.oid)
+        }
+      }
       for(const head of [bases[0],left,right]) if((await tree(head,true,budget)).some(entry=>/(^|\/)\.gitattributes$/.test(entry.path)))hold('MERGE_ATTRIBUTES_UNSUPPORTED')
       let treeOid:string
-      try{treeOid=(await run(repository,['merge-tree','--write-tree',left,right],undefined,{},budget)).toString().trim()}
+      try {
+        if(promotedLocks.size) {
+          const leftTree=(await commit(left,budget)).tree
+          const mergeLeft=await replaceLocks(leftTree,new Map(promotedLocks),'',budget)
+          treeOid=(await run(repository,['merge-tree','--write-tree',`--merge-base=${bases[0]}`,mergeLeft,right],undefined,{},budget)).toString().trim()
+        } else {
+          treeOid=(await run(repository,['merge-tree','--write-tree',left,right],undefined,{},budget)).toString().trim()
+        }
+      }
       catch(error){if((error as {exitCode?:number}).exitCode===1)hold('MERGE_CONFLICT');throw error}
       if(!GitShaSchema.safeParse(treeOid).success)hold('MERGE_RESULT_INVALID')
       const oid=await deterministicCommit(treeOid,[left,right],`Prepare shared update base\n\n${left}\n${right}\n`,budget)

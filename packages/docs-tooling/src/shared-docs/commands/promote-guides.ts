@@ -5,10 +5,12 @@ import { isEnglishUatBuildIdentity } from '../../../../../deploy/contracts/verif
 import { isJenkinsBuildNumber, openJenkinsUatEvidence, type JenkinsEvidenceReader, type JenkinsPreviewEnvironment } from '../adapters/jenkins-promotion-evidence'
 import { collectPromotionPreview, prepareJenkinsUatPromotion, preparePromotion, prepareUatEvidencePromotion, previewJenkinsUatEvidence, previewUatEvidence, promotionError, readUatGitDirectories, type UatEvidenceEnvironment } from '../adapters/promotion'
 import { gitMetadataDirectories } from '../adapters/updates/git'
-import { promotionPageId, type GuidesPromotionResult, type PromotionPreview } from '../core/promotion'
+import { promotionPageId, type GuidesPromotionResult, type PromotionNotice, type PromotionPreview } from '../core/promotion'
 import { checkOutput } from './update'
 
 const serialize = (value: unknown) => JSON.stringify(value, null, 2) + '\n'
+const noticeSuffix = (notices?: readonly PromotionNotice[]) =>
+  notices?.length ? ` Notices: ${notices.map(notice => `${notice.code}${notice.page ? `(${notice.page})` : ''}`).join(', ')}.` : ''
 
 const usage = [
   'shared-docs promote-guides --mode preview --jenkins-build NUMBER [--page ID] --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
@@ -168,12 +170,12 @@ export async function runGuidesPromotion(
         : report.comparison.status === 'blocked' ? report.comparison.reason : undefined
       const source = report.observation === 'jenkins-direct' ? 'Jenkins UAT' : 'UAT'
       if (reason) {
-        write(`Guides ${source} preview paused: ${reason}\n`)
+        write(`Guides ${source} preview paused: ${reason}${noticeSuffix(report.notices)}\n`)
       } else if ('pages' in report) {
         const count = (status: string) => report.pages.filter(page => page.status === status).length
-        write(`Guides ${source} evidence preview written. ${count('eligible')} eligible, ${count('unnecessary')} unnecessary, ${count('blocked')} blocked. Image label verification and operator acceptance are pending. Open update PRs were not checked.\n`)
+        write(`Guides ${source} evidence preview written. ${count('eligible')} eligible, ${count('unnecessary')} unnecessary, ${count('blocked')} blocked. Image label verification and operator acceptance are pending. Open update PRs were not checked.${noticeSuffix(report.notices)}\n`)
       } else {
-        write(`Guides ${source} evidence preview written. Image label verification and operator acceptance are pending. Open update PRs were not checked.\n`)
+        write(`Guides ${source} evidence preview written. Image label verification and operator acceptance are pending. Open update PRs were not checked.${noticeSuffix(report.notices)}\n`)
       }
       return report.status === 'paused' ? 1 : 0
     }
@@ -182,12 +184,12 @@ export async function runGuidesPromotion(
       try {
         report = (await collectPromotionPreview({ ...options, master }, scratch)).preview
       } catch (error) {
-        report = { schema_version: 1, observation: 'replay', status: 'paused', reason: promotionError(error), pages: [] }
+        report = { schema_version: 1, observation: 'replay', status: 'paused', reason: promotionError(error), pages: [], notices: [] }
       }
       await writeFile(join(options.out, 'promotion-preview.json'), serialize(report), { flag: 'wx' })
       const count = (status: string) => report.pages.filter(page => page.status === status).length
       write(report.reason ? `Guides promotion paused: ${report.reason}\n`
-        : `Guides promotion replay preview written. ${count('eligible')} eligible, ${count('unnecessary')} unnecessary, ${count('blocked')} blocked.\n`)
+        : `Guides promotion replay preview written. ${count('eligible')} eligible, ${count('unnecessary')} unnecessary, ${count('blocked')} blocked.${noticeSuffix(report.notices)}\n`)
       return report.status === 'paused' ? 1 : 0
     }
     let report: GuidesPromotionResult
@@ -239,21 +241,23 @@ export async function runGuidesPromotion(
     if (report.observation === 'replay') {
       if (report.status === 'paused') {
         const reasons = [...report.reasons, ...report.pages.filter(page => page.reason).map(page => `${page.page}: ${page.reason}`)]
-        write(`Guides promotion paused: ${reasons.join('\n')}\n`)
+        write(`Guides promotion paused: ${reasons.join('\n')}${noticeSuffix(report.notices)}\n`)
         return 1
       }
-      write(report.status === 'empty' ? 'Guides promotion replay selected no pages.\n' : 'Guides promotion replay patch and report written.\n')
+      write(report.status === 'empty'
+        ? `Guides promotion replay selected no pages.${noticeSuffix(report.notices)}\n`
+        : `Guides promotion replay patch and report written.${noticeSuffix(report.notices)}\n`)
       return 0
     }
     const source = report.observation === 'jenkins-direct' ? 'Jenkins UAT' : 'UAT'
     if (report.status === 'paused') {
       const reasons = [...report.reasons, ...report.pages.filter(page => page.reason).map(page => `${page.page}: ${page.reason}`)]
-      write(`Guides ${source} promotion paused: ${reasons.join('\n')}\n`)
+      write(`Guides ${source} promotion paused: ${reasons.join('\n')}${noticeSuffix(report.notices)}\n`)
       return 1
     }
     write(report.status === 'empty'
-      ? `Guides ${source} promotion selected no pages. Image label verification and operator acceptance are pending. Open update PRs were not checked.\n`
-      : `Guides ${source} promotion patch and report written. Image label verification and operator acceptance are pending. Open update PRs were not checked.\n`)
+      ? `Guides ${source} promotion selected no pages. Image label verification and operator acceptance are pending. Open update PRs were not checked.${noticeSuffix(report.notices)}\n`
+      : `Guides ${source} promotion patch and report written. Image label verification and operator acceptance are pending. Open update PRs were not checked.${noticeSuffix(report.notices)}\n`)
     return 0
   } finally {
     await rm(scratch, { recursive: true, force: true })

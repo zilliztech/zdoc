@@ -7,7 +7,7 @@ import { CandidateSnapshotProofSchema, GitShaSchema, RepoPathSchema, UpdateRepor
 import { assertRevisionBinding, encodeRevisionMessage, METADATA_LIMITS, parseRevisionMessage } from '../../core/updates/metadata'
 import { ProducerBundleReceiptSchema, RemotePolicySchema, REMOTE_IO_LIMITS, REMOTE_LIMITS,
   hasSealTrailer, parseSignedGitHubSealMessage, type RemoteCommit, type RemotePolicy, type RemoteSealV1, type RemoteReadResult } from '../../core/updates/remote'
-import { assertNextOnlyDiff, type NextOnlyDelta } from '../../core/updates/transaction'
+import { assertNextOnlyDiff, isPromotionRebuildLockMerge, type NextOnlyDelta } from '../../core/updates/transaction'
 import { verifySealSignature } from './verify-seal-signature.mjs'
 import { protectedToolsetPath } from './toolset'
 import { rawSha256, type EvidenceStore } from './evidence'
@@ -215,8 +215,18 @@ export async function inspectRemoteHistory(request:{head:string;donorHeads:reado
       if(value.parents.length===1)inspectData(await tree(graph.get(value.parents[0])!.tree),after)
       else if(value.parents.length===2){const [left,right]=value.parents
         const base=await tree(graph.get(mergeBase(left,right))!.tree),a=await tree(graph.get(left)!.tree),b=await tree(graph.get(right)!.tree),ac=changed(base,a),bc=changed(base,b)
-        check(!ac.some(path=>bc.includes(path)),'MERGE_OVERLAP');const union=new Map(base)
-        for(const [parent,files,paths] of [[left,a,ac],[right,b,bc]] as const){if(!baseline.has(parent))inspectData(base,files);for(const path of paths){const entry=files.get(path);if(entry)union.set(path,entry);else union.delete(path)}}
+        const overlap=ac.filter(path=>bc.includes(path))
+        const promotedLocks=new Set<string>()
+        for(const path of overlap){
+          check(baseline.has(right)&&/^shared-docs\/.+\/lock\.yaml$/.test(path),'MERGE_OVERLAP')
+          const baseEntry=base.get(path),aEntry=a.get(path),bEntry=b.get(path)
+          check(baseEntry&&aEntry&&bEntry&&['100644','100755'].includes(baseEntry.mode)&&aEntry.mode===baseEntry.mode&&bEntry.mode===baseEntry.mode,'MERGE_OVERLAP')
+          const [baseBytes,aBytes,bBytes]=await Promise.all([raw(baseEntry!.oid,'blob'),raw(aEntry!.oid,'blob'),raw(bEntry!.oid,'blob')])
+          check(isPromotionRebuildLockMerge(baseBytes,aBytes,bBytes),'MERGE_OVERLAP')
+          promotedLocks.add(path)
+        }
+        const union=new Map(base)
+        for(const [parent,files,paths] of [[left,a,ac],[right,b,bc]] as const){if(!baseline.has(parent))inspectData(base,files);for(const path of paths){if(parent===left&&promotedLocks.has(path))continue;const entry=files.get(path);if(entry)union.set(path,entry);else union.delete(path)}}
         check(changed(union,after).length===0,'MERGE_RESULT')
       }else fail('HUMAN_ORPHAN')
     }
