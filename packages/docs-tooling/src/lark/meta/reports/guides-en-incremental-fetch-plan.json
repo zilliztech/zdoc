@@ -1,142 +1,2524 @@
 {
-  "generated_at": "2026-12-06T08:58:54.660Z",
+  "generated_at": "2026-12-06T10:36:47.472Z",
   "manual": "guides",
   "build_env": "uat",
   "mode": "incremental",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "changed_records": [
     {
-      "record_id": "recvlVTqYVeQsH",
-      "table_id": "tblZMzoITXNsyKmQ",
-      "table_name": "Management",
-      "title": "Manage Organization Settings",
-      "labels": "Organization Settings",
-      "slug": "organization-settings",
+      "record_id": "recvlPoTGW03Cp",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Basic Vector Search",
+      "labels": "Basic Vector Search",
+      "slug": "single-vector-search",
       "release_channel": "current",
-      "doc_token": "AAqUwQW3qia3akkjfDNc0kwanlh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/AAqUwQW3qia3akkjfDNc0kwanlh",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/single-vector-search",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "single-vector-search",
+        "inputs_sha256": "7ee6bb916da16788606701b616b1e57037a2e91862f5ebe770b857a09bbf7d9a",
+        "record": "generated/en/manifests/shared-pages/guides/single-vector-search.json"
+      },
       "reasons": [
-        "wiki node revision changed"
+        "shared inputs changed"
       ]
     },
     {
-      "record_id": "recvlW1Te1J9Wq",
-      "table_id": "tblZMzoITXNsyKmQ",
-      "table_name": "Management",
-      "title": "Separate Zilliz Cloud Billing on AWS Marketplace",
-      "labels": "AWS Marketplace",
-      "slug": "separate-zilliz-cloud-billing-on-aws-marketplace",
+      "record_id": "recvlPp3B7L5Gj",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Filtered Search",
+      "labels": "Filtered Search",
+      "slug": "filtered-search",
       "release_channel": "current",
-      "doc_token": "V7nZwzmpFiOokGksfTqcAcjcnXh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/V7nZwzmpFiOokGksfTqcAcjcnXh",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/filtered-search",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "filtered-search",
+        "inputs_sha256": "47ee6f0bacd467b321bcc6aa51fea788259625713c4bae19b5c002400de2cd63",
+        "record": "generated/en/manifests/shared-pages/guides/filtered-search.json"
+      },
       "reasons": [
-        "wiki node revision changed"
+        "shared inputs changed"
       ]
     },
     {
-      "record_id": "recvlW1U4pYuXC",
-      "table_id": "tblZMzoITXNsyKmQ",
-      "table_name": "Management",
-      "title": "Separate Zilliz Cloud Billing on Microsoft Marketplace",
-      "labels": "Microsoft Marketplace",
-      "slug": "separate-zilliz-cloud-billing-on-azure-marketplace",
+      "record_id": "recvlPp5huUFoy",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Range Search",
+      "labels": "Range Search",
+      "slug": "range-search",
       "release_channel": "current",
-      "doc_token": "RLu1wO0FpiisJxkkViQcq039nff",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/RLu1wO0FpiisJxkkViQcq039nff",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/range-search",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "range-search",
+        "inputs_sha256": "0fd950da2de8bdddfd856fd5b69243f6a3d96223f4e7978dc1b42aacbcf8c511",
+        "record": "generated/en/manifests/shared-pages/guides/range-search.json"
+      },
       "reasons": [
-        "wiki node revision changed"
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPp6ZPf0yY",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Grouping Search",
+      "labels": "Grouping Search",
+      "slug": "grouping-search",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/grouping-search",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "grouping-search",
+        "inputs_sha256": "e68cfc57a94684024698008f688eb5410be42219a7a69070d9038fe49d4a64c0",
+        "record": "generated/en/manifests/shared-pages/guides/grouping-search.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPpiienCU8",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Query",
+      "labels": "Query",
+      "slug": "get-and-scalar-query",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/get-and-scalar-query",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "get-and-scalar-query",
+        "inputs_sha256": "025dd049de19b497959bfc906f7a48d409f98678811df9bc6924ab8cc9fa278d",
+        "record": "generated/en/manifests/shared-pages/guides/get-and-scalar-query.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPpnGdYFm8",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Basic Operators",
+      "labels": "Basic",
+      "slug": "basic-filtering-operators",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/basic-filtering-operators",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "basic-filtering-operators",
+        "inputs_sha256": "4af30ce02cc3deab0887bf58b17a7b7dda5ed6b3c760f6136ed826814f26a817",
+        "record": "generated/en/manifests/shared-pages/guides/basic-filtering-operators.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPpp7XvPZS",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Pattern Matching",
+      "labels": "Pattern Matching",
+      "slug": "pattern-match",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/pattern-match",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "pattern-match",
+        "inputs_sha256": "159d2156c89b40346d7127b8ef706a1961af98857d2be1829a9c6f61412a9d82",
+        "record": "generated/en/manifests/shared-pages/guides/pattern-match.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPpqLltfoK",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Filter Templating",
+      "labels": "Template",
+      "slug": "filtering-templating",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/filtering-templating",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "filtering-templating",
+        "inputs_sha256": "9217fee8e0d5b0cf1dbad23c86398e8994cafa0a10f2bad129a352288735dba1",
+        "record": "generated/en/manifests/shared-pages/guides/filtering-templating.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPpsbFNmVH",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "JSON Operators",
+      "labels": "JSON",
+      "slug": "json-filtering-operators",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/json-filtering-operators",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "json-filtering-operators",
+        "inputs_sha256": "e43c21665268236aad63f48e2671e29ba6c92bf2f5c1066306411f3c47a6b4eb",
+        "record": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPptQJZwue",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "ARRAY Operators",
+      "labels": "Array",
+      "slug": "array-filtering-operators",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/array-filtering-operators",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "array-filtering-operators",
+        "inputs_sha256": "3a9a236f690070e563c94035590b4d6b939ad7cdf0a85166750ec3b78b8ea3ef",
+        "record": "generated/en/manifests/shared-pages/guides/array-filtering-operators.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPpvCPSjHn",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "StructArray Operators",
+      "labels": "StructArray",
+      "slug": "struct-array-filtering",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/struct-array-filtering",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "struct-array-filtering",
+        "inputs_sha256": "16555bd10955942ac26df27ef05d42dea96fdf72799f2a06b5fe7e2890995019",
+        "record": "generated/en/manifests/shared-pages/guides/struct-array-filtering.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPpxxbPaVv",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Random Sampling",
+      "labels": "Random Sampling",
+      "slug": "ramdom-sampling",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/ramdom-sampling",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "ramdom-sampling",
+        "inputs_sha256": "be2f07b2a224af7e0773038386c16f7663918407c2e8de00aa5aaeb3e4488117",
+        "record": "generated/en/manifests/shared-pages/guides/ramdom-sampling.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPqEajVvUb",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Full Text Search",
+      "labels": "Full Text Search",
+      "slug": "full-text-search",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/full-text-search",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "full-text-search",
+        "inputs_sha256": "6cce142842e887a7bcf898e93a82c56c7005dc2e67a0eac2bcedc3d255823c3a",
+        "record": "generated/en/manifests/shared-pages/guides/full-text-search.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPqGLmC059",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Text Match",
+      "labels": "Text Match",
+      "slug": "text-match",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/text-match",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "text-match",
+        "inputs_sha256": "00ee162c6c287ae869aebae8f6dac96d09acea9eb9cf239e84a3beebe80d0e0f",
+        "record": "generated/en/manifests/shared-pages/guides/text-match.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvmiYaf8cCsm",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Basic Vector Search with StructArray",
+      "labels": "Basic Vector Search",
+      "slug": "search-with-struct-array",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/search-with-struct-array",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "search-with-struct-array",
+        "inputs_sha256": "256ee14a76d7122fe0ec1ecdc6ef57688ee5930af16df06cef7b516c2a671b1a",
+        "record": "generated/en/manifests/shared-pages/guides/search-with-struct-array.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvmiYazRHkb7",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Filtered Search with StructArray",
+      "labels": "Filtered Search",
+      "slug": "filtered-search-with-struct-arrays",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/filtered-search-with-struct-arrays",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "filtered-search-with-struct-arrays",
+        "inputs_sha256": "a9776bcbf900e76e879754944a545a0345ae784c3b09b11ae6d20b1170aa6384",
+        "record": "generated/en/manifests/shared-pages/guides/filtered-search-with-struct-arrays.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvmiYaHQq90e",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Range Search with StructArray",
+      "labels": "Range Search",
+      "slug": "range-search-with-struct-arrays",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/range-search-with-struct-arrays",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "range-search-with-struct-arrays",
+        "inputs_sha256": "367f9121e580e9c501a9068606fde0450816c1be860816e6b6cc4821342bd382",
+        "record": "generated/en/manifests/shared-pages/guides/range-search-with-struct-arrays.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvmiYaOEEiuv",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Grouping Search with StructArray",
+      "labels": "Grouping Search",
+      "slug": "grouping-search-with-struct-array",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/grouping-search-with-struct-array",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "grouping-search-with-struct-array",
+        "inputs_sha256": "ae1ba8f91692f00826c97824d76a9d014c3fd6131b8591d5d01dd6c46a51ba11",
+        "record": "generated/en/manifests/shared-pages/guides/grouping-search-with-struct-array.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvmiYaUTQk9R",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Hybrid Search with StructArray",
+      "labels": "Hybrid Search",
+      "slug": "hybrid-search-with-struct-array",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/hybrid-search-with-struct-array",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "hybrid-search-with-struct-array",
+        "inputs_sha256": "450cd843eb8ca0a0bc6115f880658e9f4c3ed25125c46534811a9d1c2bfc6253",
+        "record": "generated/en/manifests/shared-pages/guides/hybrid-search-with-struct-array.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvmiYb14LJdy",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Search with EmbeddingLists: ColBERT and ColPali",
+      "labels": "ColBERT and ColPali",
+      "slug": "tutorial-colbert-colpali",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/tutorial-colbert-colpali",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "tutorial-colbert-colpali",
+        "inputs_sha256": "351dae15fd697f64ea303d9f172a8308832b3056d62f8458284938e0494675a5",
+        "record": "generated/en/manifests/shared-pages/guides/tutorial-colbert-colpali.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPqTR752sW",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Search Iterator",
+      "labels": "Search Iterator",
+      "slug": "with-iterators",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/with-iterators",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "with-iterators",
+        "inputs_sha256": "6c2193f5b8558e8081525f51b1e207fb92b9a9a95904e2b120b83bf7fdb0b3af",
+        "record": "generated/en/manifests/shared-pages/guides/with-iterators.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPrgAAOJzT",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Use Partition Key",
+      "labels": "Partition Key (Namespace)",
+      "slug": "use-partition-key",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/use-partition-key",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "use-partition-key",
+        "inputs_sha256": "a7fd27e86bab88811473fa11459310f7f2d043f107c0919b5f90efbfb7ddbc25",
+        "record": "generated/en/manifests/shared-pages/guides/use-partition-key.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPqj7tDVew",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Database in Serving Clusters",
+      "labels": "",
+      "slug": "database",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/database",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "database",
+        "inputs_sha256": "c06622172a2fa6166f4291688b6a0d22f80bbcea1a55db6c50ad13d5856ad976",
+        "record": "generated/en/manifests/shared-pages/guides/database.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPrrKKZqxc",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Collection Explained",
+      "labels": "Overview",
+      "slug": "manage-collections",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-collections",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "manage-collections",
+        "inputs_sha256": "448f37260a3380a9c74e2c29ccebb235a9500e3bf8676d51dd32f31f8ff8a258",
+        "record": "generated/en/manifests/shared-pages/guides/manage-collections.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPs1hp3qSc",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Create a Collection",
+      "labels": "Managed Collection",
+      "slug": "manage-collections-sdks",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-collections-sdks",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "manage-collections-sdks",
+        "inputs_sha256": "e3e43da86080948a659e227346230822179224352e2dddfe5beb0cf7f0c35fe1",
+        "record": "generated/en/manifests/shared-pages/guides/manage-collections-sdks.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPs8qTFnJf",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "View Collections",
+      "labels": "View",
+      "slug": "view-collections",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/view-collections",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "view-collections",
+        "inputs_sha256": "6f262a684d7936c7548b11ed4a5e400bee82c890990660e8fc0b66a0d4f293d7",
+        "record": "generated/en/manifests/shared-pages/guides/view-collections.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPs9FBazpP",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Modify Collection",
+      "labels": "Modify",
+      "slug": "modify-collections",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/modify-collections",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "modify-collections",
+        "inputs_sha256": "a89805b9b7532f8c04a6110aeb463039c51d3769c2e8fc919ad2f1cf75300e18",
+        "record": "generated/en/manifests/shared-pages/guides/modify-collections.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPsbs7JQy4",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Set Collection TTL",
+      "labels": "TTL",
+      "slug": "set-collection-ttl",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/set-collection-ttl",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "set-collection-ttl",
+        "inputs_sha256": "40bb7e24e8f4969d3f37bb18d512ebe5b045f2fe4399e692df9601550752cd4a",
+        "record": "generated/en/manifests/shared-pages/guides/set-collection-ttl.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPsgF6xRb2",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Load & Release",
+      "labels": "Load & Release",
+      "slug": "load-release-collections",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/load-release-collections",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "load-release-collections",
+        "inputs_sha256": "54123721daefe1056bfbf84d62a0f0febb107471366621105c07c9e9e73ce165",
+        "record": "generated/en/manifests/shared-pages/guides/load-release-collections.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPsisxHlZC",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Manage Partitions",
+      "labels": "Partitions",
+      "slug": "manage-partitions",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-partitions",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "manage-partitions",
+        "inputs_sha256": "0a772e6ccd1f11ac18fed33bf72f31c380e9aabb406519f5b715eae3032afe3b",
+        "record": "generated/en/manifests/shared-pages/guides/manage-partitions.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPsksPcET1",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Manage Aliases",
+      "labels": "Aliases",
+      "slug": "manage-aliases",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "manage-aliases",
+        "inputs_sha256": "2be9616d51b11dc250016cb20a55067ecce553b981e6195aeb22555ecde6c40e",
+        "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPso50Hw2Q",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Drop Collection",
+      "labels": "Drop",
+      "slug": "drop-collection",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/drop-collection",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "drop-collection",
+        "inputs_sha256": "8db2ce4abd31b60ff975ae6afbb0be348f981647cfdd79bba6e3aefd956460c0",
+        "record": "generated/en/manifests/shared-pages/guides/drop-collection.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPsYLHP3xd",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Primary Field & AutoID",
+      "labels": "Primary Field",
+      "slug": "primary-field-auto-id",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/primary-field-auto-id",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "primary-field-auto-id",
+        "inputs_sha256": "9229ba907c4710094cc537460c7be16963eb7cfc3a78fe02cf21b94f3e086b75",
+        "record": "generated/en/manifests/shared-pages/guides/primary-field-auto-id.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPt0fX4m9U",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Dense Vector",
+      "labels": "Dense Vector",
+      "slug": "use-dense-vector",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/use-dense-vector",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "use-dense-vector",
+        "inputs_sha256": "e7d001cbcc9f78b50c42205473a75385aaff93a69031cc8b65577c5e91366107",
+        "record": "generated/en/manifests/shared-pages/guides/use-dense-vector.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPt1KuBotc",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Binary Vector",
+      "labels": "Binary Vector",
+      "slug": "use-binary-vector",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/use-binary-vector",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "use-binary-vector",
+        "inputs_sha256": "ee7998758f125ca0f3c187d12a47ee66b255c5e1fa3e61b21d9ae5f55d338826",
+        "record": "generated/en/manifests/shared-pages/guides/use-binary-vector.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPt3BHiutO",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Sparse Vector",
+      "labels": "Sparse Vector",
+      "slug": "use-sparse-vector",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/use-sparse-vector",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "use-sparse-vector",
+        "inputs_sha256": "dd395cfbfe26a58b3e58322802b371a1108bf6a8ccb57ba73b56e36ffa070fc8",
+        "record": "generated/en/manifests/shared-pages/guides/use-sparse-vector.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPt5P3vHmN",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "VarChar Field",
+      "labels": "VarChar",
+      "slug": "use-string-field",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/use-string-field",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "use-string-field",
+        "inputs_sha256": "1132dca4f234e00dee5134a996b2ed22a760617aa2bcc7809a24ff86dba3cf09",
+        "record": "generated/en/manifests/shared-pages/guides/use-string-field.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtalAvq5J",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Boolean & Number",
+      "labels": "Boolean & Number",
+      "slug": "use-number-field",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/use-number-field",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "use-number-field",
+        "inputs_sha256": "8fbb0a9fb4d4b1c0d547e71495fee8405f4bad475cdf86399cd50c9927df446c",
+        "record": "generated/en/manifests/shared-pages/guides/use-number-field.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtdaxUufo",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "JSON Field Overview",
+      "labels": "Overview",
+      "slug": "json-field-overview",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/json-field-overview",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "json-field-overview",
+        "inputs_sha256": "d2e414253c9f6aa51a5cced4042285e7e29853432f00e05593919d5f87c3a8b8",
+        "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtf0BFNBS",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "JSON Indexing",
+      "labels": "Indexing",
+      "slug": "json-indexing",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/json-indexing",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "json-indexing",
+        "inputs_sha256": "36a9542b9849fe354b0c5ed3a9323c1e560bdfb76e2601cd4271d1cbd6a9e6b1",
+        "record": "generated/en/manifests/shared-pages/guides/json-indexing.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtgwWsj2G",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "JSON Shredding",
+      "labels": "Shredding",
+      "slug": "json-shredding",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/json-shredding",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "json-shredding",
+        "inputs_sha256": "dcb5ff85197fe87e4107a9621b643c4ee57fe114fad54327d77b730f94d5a49a",
+        "record": "generated/en/manifests/shared-pages/guides/json-shredding.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtinkuviw",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Array Field",
+      "labels": "Array",
+      "slug": "use-array-fields",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/use-array-fields",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "use-array-fields",
+        "inputs_sha256": "d8644186ad4a55be21031b6d337d73d92df892192a2eb72cf99a68870674914a",
+        "record": "generated/en/manifests/shared-pages/guides/use-array-fields.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvmiX4gMiGuY",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "StructArray Overview",
+      "labels": "Overview",
+      "slug": "use-array-of-structs",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/use-array-of-structs",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "use-array-of-structs",
+        "inputs_sha256": "90ed5ce1affc2d856d98a180b7f3d6e710ced3d6f606a675f5b3cbe76d0d8ec8",
+        "record": "generated/en/manifests/shared-pages/guides/use-array-of-structs.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvmiXcFCqTXW",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Create a StructArray Field",
+      "labels": "",
+      "slug": "create-struct-array",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/create-struct-array",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "create-struct-array",
+        "inputs_sha256": "b5b463034a36f8029649e39a7734e812e37cbcf81866ab33d871843554088bf7",
+        "record": "generated/en/manifests/shared-pages/guides/create-struct-array.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvmiXeibUjFw",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Insert Data into StructArray Fields",
+      "labels": "",
+      "slug": "insert-struct-array",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/insert-struct-array",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "insert-struct-array",
+        "inputs_sha256": "05aa9c73b97ded49d338d85363c29a4978041221d35a0b002ca2c31a408a54cc",
+        "record": "generated/en/manifests/shared-pages/guides/insert-struct-array.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvmiXfJKVEi6",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Index StructArray Fields",
+      "labels": "",
+      "slug": "index-struct-array",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/index-struct-array",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "index-struct-array",
+        "inputs_sha256": "3651466184b2d1c6926b558de23a5a7268dc328841a67f26ef5d1eed13b0798e",
+        "record": "generated/en/manifests/shared-pages/guides/index-struct-array.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvmiXheOIXXi",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "StructArray Limits",
+      "labels": "",
+      "slug": "struct-array-limits",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/struct-array-limits",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "struct-array-limits",
+        "inputs_sha256": "6759118adb23823f8b58c306b1d7360adf433d745d3b7f2b166534e74dd1c4d9",
+        "record": "generated/en/manifests/shared-pages/guides/struct-array-limits.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtyb6yLAl",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Dynamic Field",
+      "labels": "Dynamic Field",
+      "slug": "enable-dynamic-field",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/enable-dynamic-field",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "enable-dynamic-field",
+        "inputs_sha256": "dbb8720c407649b4eea31d7980ce7b5e18ccb1888ea3f4a4f8992939a975346e",
+        "record": "generated/en/manifests/shared-pages/guides/enable-dynamic-field.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtyEujTZ1",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Nullable Fields",
+      "labels": "Nullable Fields",
+      "slug": "nullable-fields",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/nullable-fields",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "nullable-fields",
+        "inputs_sha256": "7b260ce1b7f5b504bc0df4d40f2d6189d364ef240ddf7833d94c44fa056d74d4",
+        "record": "generated/en/manifests/shared-pages/guides/nullable-fields.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtz1y4ReX",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Default Values",
+      "labels": "Default Values",
+      "slug": "default-fields",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/default-fields",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "default-fields",
+        "inputs_sha256": "4dfcb12bb7fc4b4ce4534b469bc9bd2cf7240280f97f4dd3a295c22f9c323849",
+        "record": "generated/en/manifests/shared-pages/guides/default-fields.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtzpXFjxH",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Alter Collection Field",
+      "labels": "Alter Field",
+      "slug": "alter-collection-field",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/alter-collection-field",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "alter-collection-field",
+        "inputs_sha256": "b1621af77362bdc810b0f78a9fc179800d2b24c2000778afea4859960d694f89",
+        "record": "generated/en/manifests/shared-pages/guides/alter-collection-field.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtzPnygUH",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Alter Collection Schema",
+      "labels": "Alter Schema (Managed Collection)",
+      "slug": "add-fields-to-an-existing-collection",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/add-fields-to-an-existing-collection",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "add-fields-to-an-existing-collection",
+        "inputs_sha256": "97996c366bd5a428587832ab00cd5b4e217ec1724a948728d80afc81d5d3b72f",
+        "record": "generated/en/manifests/shared-pages/guides/add-fields-to-an-existing-collection.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvob1UVb2vLT",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Alter External Collection Schema",
+      "labels": "Alter Schema (External Collection)",
+      "slug": "alter-external-collection-schema",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/alter-external-collection-schema",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "alter-external-collection-schema",
+        "inputs_sha256": "8ab2398f0ee5bf587fc9437ed5aba11ab37417bf9ccfd7a11371e13312356473",
+        "record": "generated/en/manifests/shared-pages/guides/alter-external-collection-schema.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtLE9aMJa",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Data Model Design with an Array of Structs",
+      "labels": "Data Model with Structs",
+      "slug": "schema-design-with-structs",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/schema-design-with-structs",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "schema-design-with-structs",
+        "inputs_sha256": "5ca9ad420abcd2fabd54df5027290ab592353d887bda9ed88675b294fef669db",
+        "record": "generated/en/manifests/shared-pages/guides/schema-design-with-structs.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "reczz28azvR66R4a",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Scalar Index",
+      "labels": "Overview",
+      "slug": "scalar-index-overview",
+      "release_channel": "next",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/scalar-index-overview",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "scalar-index-overview",
+        "inputs_sha256": "c8c348ecd56e2ab29fc7e70eaaec7181e604279e15b7256c6f70303fe6734339",
+        "record": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPuupw8MTT",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "BITMAP",
+      "labels": "BITMAP",
+      "slug": "bitmap-index-type",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/bitmap-index-type",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "bitmap-index-type",
+        "inputs_sha256": "41e4ae60254bbeac7f94314b9c2792dc6ae08cc16110e5a6125659e238bdce99",
+        "record": "generated/en/manifests/shared-pages/guides/bitmap-index-type.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPuxIa4nK7",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "INVERTED",
+      "labels": "INVERTED",
+      "slug": "inverted-index-type",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/inverted-index-type",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "inverted-index-type",
+        "inputs_sha256": "a4fd50c47b8d24607ea7f270703d41bfb49e00f36dca022df6afa79bf46eb662",
+        "record": "generated/en/manifests/shared-pages/guides/inverted-index-type.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPuAMvtXHT",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "NGRAM",
+      "labels": "NGRAM",
+      "slug": "ngram-index-type",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/ngram-index-type",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "ngram-index-type",
+        "inputs_sha256": "71d61279c1568b58b3afbd9d2c8b27d946ae51961764eb20f29afbff2c6b21d4",
+        "record": "generated/en/manifests/shared-pages/guides/ngram-index-type.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPuEqbVGK6",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "RTREE",
+      "labels": "RTREE",
+      "slug": "rtree-index-type",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/rtree-index-type",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "rtree-index-type",
+        "inputs_sha256": "b11fc9f50f93d5bebd9238fb51bdc7d7543085b782c02e381c678a6830bd758b",
+        "record": "generated/en/manifests/shared-pages/guides/rtree-index-type.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPuHlCSNKs",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "STL_SORT",
+      "labels": "STL_SORT",
+      "slug": "slt-sort-index-type",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/slt-sort-index-type",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "slt-sort-index-type",
+        "inputs_sha256": "911a621c41fa9cc883c24d4dab28b0ddbe227b52af80b2f6103c2a9f073b52b7",
+        "record": "generated/en/manifests/shared-pages/guides/slt-sort-index-type.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "reczz28azxg3CJMK",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "TRIE",
+      "labels": "TRIE",
+      "slug": "trie-index-type",
+      "release_channel": "next",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/trie-index-type",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "trie-index-type",
+        "inputs_sha256": "0a2990e9f9fb7eb9b6c076780e112137b1d09fc66dedd88887dada430d3d05fa",
+        "record": "generated/en/manifests/shared-pages/guides/trie-index-type.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtOn6UqbP",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Insert Entities",
+      "labels": "Insert",
+      "slug": "insert-entities",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/insert-entities",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "insert-entities",
+        "inputs_sha256": "2c3d167a466a4bb14b034941c022d564682827064a39a974c1b6dbe8de802713",
+        "record": "generated/en/manifests/shared-pages/guides/insert-entities.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtRh7nvjU",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Upsert Entities",
+      "labels": "Upsert",
+      "slug": "upsert-entities",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/upsert-entities",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "upsert-entities",
+        "inputs_sha256": "a287ccce55bee4056fabc2279c8b6b1f8d8eca79cc8cc216248876ff9b57bd98",
+        "record": "generated/en/manifests/shared-pages/guides/upsert-entities.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPtUuUu4el",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Delete Entities",
+      "labels": "Delete",
+      "slug": "delete-entities",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/delete-entities",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "delete-entities",
+        "inputs_sha256": "467ac2b09229cd34a04a96eedf6c459486f11ac0ac17fc114b3afed839bd4170",
+        "record": "generated/en/manifests/shared-pages/guides/delete-entities.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlUId1kLImN",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "BM25 Function",
+      "labels": "BM25 Function",
+      "slug": "bm25-function",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/bm25-function",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "bm25-function",
+        "inputs_sha256": "6df97fb0222e2a36aa3c6257c9b14febc4c66257ea00c484154ca9d83a026f74",
+        "record": "generated/en/manifests/shared-pages/guides/bm25-function.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlUWs3Xt0EG",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Weighted Ranker",
+      "labels": "Weighted Ranker",
+      "slug": "reranking-weighted-reranker",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/reranking-weighted-reranker",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "reranking-weighted-reranker",
+        "inputs_sha256": "6d7e62bd67513298ed8b0d5afb3950b4f4b86e5c91c248d5143e9be6a9244725",
+        "record": "generated/en/manifests/shared-pages/guides/reranking-weighted-reranker.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlUWzUlvYoV",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "RRF Ranker",
+      "labels": "RRF Ranker",
+      "slug": "reranking-rrf",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/reranking-rrf",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "reranking-rrf",
+        "inputs_sha256": "bfe734f5ffb08aeb5d81fd58c11e214bd0acd0cad88a54d0fcf68e522ae3cbe8",
+        "record": "generated/en/manifests/shared-pages/guides/reranking-rrf.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlUWBvd2QTv",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Boost Ranker",
+      "labels": "Boost Ranker",
+      "slug": "boost-ranker",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/boost-ranker",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "boost-ranker",
+        "inputs_sha256": "8c91a037e30163169518ab94bd0e6e59f4caa80d7ae1c989e798b3a0425c3768",
+        "record": "generated/en/manifests/shared-pages/guides/boost-ranker.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlUWMyUPaS4",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Decay Ranker Overview",
+      "labels": "Decay Ranker Overview",
+      "slug": "decay-ranker-oveview",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/decay-ranker-oveview",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "decay-ranker-oveview",
+        "inputs_sha256": "54fe3fa40c0c32e5caa91f3f2b9abda027bc04343f57737559582aec6438337f",
+        "record": "generated/en/manifests/shared-pages/guides/decay-ranker-oveview.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlUWQKXwuqf",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Gaussian Decay",
+      "labels": "Gaussian Decay",
+      "slug": "gaussian-decay",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/gaussian-decay",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "gaussian-decay",
+        "inputs_sha256": "df8ca3f06d7390d39ef8e730cbd8e22b23673b7e2123fc83d4fe8db3e4d9c62c",
+        "record": "generated/en/manifests/shared-pages/guides/gaussian-decay.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlUWT2D8Gjx",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Exponential Decay",
+      "labels": "Exponential Decay",
+      "slug": "exponential-decay",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/exponential-decay",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "exponential-decay",
+        "inputs_sha256": "f4f3ff64b2bc691865c79a3a01dbcc0134b66333327b7959cd072fd73912eb40",
+        "record": "generated/en/manifests/shared-pages/guides/exponential-decay.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlUWUQGODld",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Linear Decay",
+      "labels": "Linear Decay",
+      "slug": "linear-decay",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/linear-decay",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "linear-decay",
+        "inputs_sha256": "06c0c9f66e7d6cc394cda6b7480fb37a3fd70ff147aec3004986a1a95b0991ca",
+        "record": "generated/en/manifests/shared-pages/guides/linear-decay.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvbnOXxlM",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Standard Analyzer",
+      "labels": "Standard",
+      "slug": "standard-analyzer",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/standard-analyzer",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "standard-analyzer",
+        "inputs_sha256": "e5263fcb49e400c358ac437b4e14ec1604f866011a819c8f3917b8bf372e4907",
+        "record": "generated/en/manifests/shared-pages/guides/standard-analyzer.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvdszHqaO",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "English",
+      "labels": "English",
+      "slug": "english-analyzer",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/english-analyzer",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "english-analyzer",
+        "inputs_sha256": "856a27a2220f1daacf8d1b44ea3f7b00e52c9a0fdf13dc1e5d07fac4906c2558",
+        "record": "generated/en/manifests/shared-pages/guides/english-analyzer.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvgjcQdII",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Chinese",
+      "labels": "Chinese",
+      "slug": "chinese-analyzer",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/chinese-analyzer",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "chinese-analyzer",
+        "inputs_sha256": "1eae169ca0cba4d0988d47e7ba207f095cb26be205015906c17f7b4e6d4ddc82",
+        "record": "generated/en/manifests/shared-pages/guides/chinese-analyzer.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvhgnFFDA",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Standard Tokenizer",
+      "labels": "Standard",
+      "slug": "standard-tokenizer",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/standard-tokenizer",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "standard-tokenizer",
+        "inputs_sha256": "fa54e438363daece0ead33bd8dc613c715b25f77d46b2ee14bcf986f966882d8",
+        "record": "generated/en/manifests/shared-pages/guides/standard-tokenizer.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvjOudf2Z",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Whitespace",
+      "labels": "Whitespace",
+      "slug": "whitespace-tokenizer",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/whitespace-tokenizer",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "whitespace-tokenizer",
+        "inputs_sha256": "88f28f80ef372a281db937e4fd1de525b95870e631cd4a3cf120c1bf83c08ae5",
+        "record": "generated/en/manifests/shared-pages/guides/whitespace-tokenizer.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvlBPwyMm",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Jieba",
+      "labels": "Jieba",
+      "slug": "jieba-tokenizer",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/jieba-tokenizer",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "jieba-tokenizer",
+        "inputs_sha256": "2b358e6603e09f9123551acb269eb44382da56e9ae7a3bcfb57a3684952228ed",
+        "record": "generated/en/manifests/shared-pages/guides/jieba-tokenizer.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvni6z12G",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Lindera",
+      "labels": "Lindera",
+      "slug": "lindera-tokenizer",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/lindera-tokenizer",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "lindera-tokenizer",
+        "inputs_sha256": "126139fe912237ce8ceb7f8d2bc4868ade578ee0b5970b4b72a0ca07745bb149",
+        "record": "generated/en/manifests/shared-pages/guides/lindera-tokenizer.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvps6Vpde",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "ICU",
+      "labels": "ICU",
+      "slug": "icu-tokenizer",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/icu-tokenizer",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "icu-tokenizer",
+        "inputs_sha256": "5f600beb8c4c43111b4656d886c2a31f3a83c9026e386634a8901f921b12393d",
+        "record": "generated/en/manifests/shared-pages/guides/icu-tokenizer.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvrt6KTif",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Language Identifier",
+      "labels": "Language Identifier",
+      "slug": "language-identifier-tokenizer",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/language-identifier-tokenizer",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "language-identifier-tokenizer",
+        "inputs_sha256": "219ce9fe9d4de33b378dddb48077cf49ed8c490035d5fcdacfc4ac030e096321",
+        "record": "generated/en/manifests/shared-pages/guides/language-identifier-tokenizer.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvtPoZNRE",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Lowercase",
+      "labels": "Lowercase",
+      "slug": "lowercase-filter",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/lowercase-filter",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "lowercase-filter",
+        "inputs_sha256": "1a9f982df1945111cf335ff81d588e5542b7bb83dc2a358d9039f250a12b384d",
+        "record": "generated/en/manifests/shared-pages/guides/lowercase-filter.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvwdnURsZ",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "ASCII folding",
+      "labels": "ASCII folding",
+      "slug": "ascii-folding-filter",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/ascii-folding-filter",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "ascii-folding-filter",
+        "inputs_sha256": "dc6e0e6b9a1635800fa169d104c20d42c7d5d78081ce9ee3a8476736180bb736",
+        "record": "generated/en/manifests/shared-pages/guides/ascii-folding-filter.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvxLc6exY",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Alphanumonly",
+      "labels": "Alphanumonly",
+      "slug": "alphanumonly-filter",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/alphanumonly-filter",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "alphanumonly-filter",
+        "inputs_sha256": "6aa1c9048707eb7b7b9e8f02268135540a5b2e21c1c320ba5ab50221068859f6",
+        "record": "generated/en/manifests/shared-pages/guides/alphanumonly-filter.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvzooBaHs",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Cnalphanumonly",
+      "labels": "Cnalphanumonly",
+      "slug": "cnalphanumonly-filter",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/cnalphanumonly-filter",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "cnalphanumonly-filter",
+        "inputs_sha256": "21469c3908ce00cb830811c242aa0d708f96749d75b1517b1ba78735bb62c423",
+        "record": "generated/en/manifests/shared-pages/guides/cnalphanumonly-filter.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvBahthMV",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Cncharonly",
+      "labels": "Cncharonly",
+      "slug": "cncharonly-filter",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/cncharonly-filter",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "cncharonly-filter",
+        "inputs_sha256": "5b8ce0832ed391173ddbae46f3b2ee9cfdeb8536cbce866e9a8063a66fe9ff66",
+        "record": "generated/en/manifests/shared-pages/guides/cncharonly-filter.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvoRzF7kb5hZ",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Pinyin",
+      "labels": "pinyin",
+      "slug": "pinyin-filter",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/pinyin-filter",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "pinyin-filter",
+        "inputs_sha256": "dab486da472c157602eda98326781419f0bad762ce1a4c60eef60fb90c70a180",
+        "record": "generated/en/manifests/shared-pages/guides/pinyin-filter.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvCRBemua",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Length",
+      "labels": "Length",
+      "slug": "length-filter",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/length-filter",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "length-filter",
+        "inputs_sha256": "fbbbf5e255c243e1f0d4fe373f65ee8c3a720fb364462f2f19a13834b390c700",
+        "record": "generated/en/manifests/shared-pages/guides/length-filter.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvEwuN1gf",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Stop",
+      "labels": "Stop",
+      "slug": "stop-filter",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/stop-filter",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "stop-filter",
+        "inputs_sha256": "1f33d94da059d6e2673a9afe355ecf1f021883c49f6a0b9719b81ce758af95ba",
+        "record": "generated/en/manifests/shared-pages/guides/stop-filter.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvGmAYglw",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Decompounder",
+      "labels": "Decompounder",
+      "slug": "decompounder-filter",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/decompounder-filter",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "decompounder-filter",
+        "inputs_sha256": "ded6173c46de405886c2ef82485cd2a109be8ac40a920d7759e922bd3e9db7f9",
+        "record": "generated/en/manifests/shared-pages/guides/decompounder-filter.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvI4UujsG",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Stemmer",
+      "labels": "Stemmer",
+      "slug": "stemmer-filter",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/stemmer-filter",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "stemmer-filter",
+        "inputs_sha256": "da636e01d8e0e3e9296e1caf851b60836f49f4a6a336fff65dff6e2712b036e3",
+        "record": "generated/en/manifests/shared-pages/guides/stemmer-filter.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvJP0pbh9",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Remove Punct",
+      "labels": "Remove Punct",
+      "slug": "remove-punct-filter",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/remove-punct-filter",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "remove-punct-filter",
+        "inputs_sha256": "80db436712a894adb47112b3ca0c424632c50d6f8dc9cf73b53e91317bb67132",
+        "record": "generated/en/manifests/shared-pages/guides/remove-punct-filter.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPvLU6eZIJ",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Regex",
+      "labels": "Regex Analyzer Filter",
+      "slug": "regex-filter",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/regex-filter",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "regex-filter",
+        "inputs_sha256": "b8fd093a234980cc4d237235c6a23b7c05545e430641185fabc889b6539b0bce",
+        "record": "generated/en/manifests/shared-pages/guides/regex-filter.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvlPnHgnRg7i",
+      "table_id": "tblWv7PjNDsexddH",
+      "table_name": "Development",
+      "title": "Snapshots",
+      "labels": "Snapshots",
+      "slug": "snapshots",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/snapshots",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "snapshots",
+        "inputs_sha256": "9c1c5ebc9af7e9cf98528bbae2cada42bf816bab75fd4f15a6743d4eb1e171d9",
+        "record": "generated/en/manifests/shared-pages/guides/snapshots.json"
+      },
+      "reasons": [
+        "shared inputs changed"
+      ]
+    },
+    {
+      "record_id": "recvm2lliV1DA6",
+      "table_id": "tblh7utKxg0dgdTo",
+      "table_name": "Architecture",
+      "title": "Implement Multi-tenancy",
+      "labels": "",
+      "slug": "multi-tenancy",
+      "release_channel": "current",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/multi-tenancy",
+      "source_kind": "shared-page",
+      "shared_page": {
+        "group": "guides",
+        "page": "multi-tenancy",
+        "inputs_sha256": "67f7bbe53cb0cab9ba3e57b3e9863df56b3edbba3650cc38cf554b8925d300fa",
+        "record": "generated/en/manifests/shared-pages/guides/multi-tenancy.json"
+      },
+      "reasons": [
+        "shared inputs changed"
       ]
     }
   ],
-  "changed_tokens": [
-    "AAqUwQW3qia3akkjfDNc0kwanlh",
-    "RLu1wO0FpiisJxkkViQcq039nff",
-    "V7nZwzmpFiOokGksfTqcAcjcnXh"
-  ],
+  "changed_tokens": [],
   "expanded_tokens": [
-    "A33MwQX84iXyQNkzopece3oenye",
-    "AAqUwQW3qia3akkjfDNc0kwanlh",
-    "Fd8EwsD0JiIt98kmps4c5wGlnrh",
-    "J274wT61xiEM4fkYeL8cMb4Pnbd",
-    "LDlOweEzmiLkdQkvPFec5lrcnbf",
-    "LJplw7Q9Gi09GMkiy8PcbYp6nrg",
-    "LQwnwNY73iCd8Hkj55ZczQTOn6g",
-    "LbFXwpruviFWWokwtkhcVmnhnFh",
-    "MIqTw7iJ4iQAtVkYKiEc98a7nsh",
+    "A4jhweVMMigHOpkwDlLcKo0SnFe",
+    "AIb1wNAE3iiKVSk8MHAcVA4QnJb",
+    "B7SFwbn76iUM06kkYzBcffE8nYf",
+    "BClgwKlHaiushBkPPssclTkYnef",
+    "BJCjwpj8JizP0nkI11uci1pPndh",
+    "BYtDwHuOXiG7imkyIjHcWa6fnlb",
+    "BcXMwUYQ3iD7mEkWKFhcU5PUnB5",
+    "BnYLwepruiGNpwkJfBHcdrrOnOh",
+    "CK0ewQWC2iz6lakP0kscqogbnGh",
+    "CmR5wFcybi3iMokOJBxcXDQcntg",
+    "Dj2NwrlqTiYlmDkwfAbcJNWSntd",
+    "EA2twSf5oiERMDkriKScU9GInc4",
+    "EAwdw2ZbtiBKttk66FTctUebn7f",
+    "EOxmwUDxMiy2cpkOfIsc1dYzn4c",
+    "EV41wG08BiOWW8kbo9xcTGoPnKd",
+    "Fighwx5zFiwaoIkV4q5cAJ1enDg",
+    "GBynwwkyBihIHukvJXfc76dMnth",
+    "GanXwLnJkiymKVkNPhecdi9MnGf",
+    "H2GHwE8umiuP6WkwjxPcQOfGn0e",
+    "H8MVwnjdgihp0hkRHHKcjBe9n5e",
+    "HHXewT7wTiM1zqkySjHcMNX5n9b",
+    "IO4fwm5fJiroaoktKeIcbdkDnRb",
+    "IrQ2wm2oaiAWl4kqQhkc303Rnlg",
+    "IxO5wZ1meiYrTckUPkQca9JOnbS",
+    "JPNiwF6rPiNe0pkx460cr321nTc",
+    "JaTxw9EtHivMv9kMSAnckG0vn1b",
+    "KTWtw4V6SiTpDMkeGMQc8lChn8b",
+    "LRRVwYzxKioMiMk7cf6czQuhn7d",
+    "LqMIw1DXyiHUjAk9TEAcqHp6nDd",
+    "MTqjwwUKhiyns4kGV7Lc7PRlnwb",
     "MUL3wkn7Yi3YoFkYk59csf8bnNc",
+    "MYHwwhKtri4MMJku6BbcMjF4n1d",
     "MocQwCCItiHYEbkkJtOcROPTnod",
-    "MyKpwdBxUizDsukJm5Kc8orenbT",
-    "N2XtwwchPi79M7kW1UjcnjC4nzc",
-    "PharwAysCiBzvgkuqqecmNzunQf",
-    "QGVxwmnGTidbjtk1LcYcEfqbnOe",
-    "RLu1wO0FpiisJxkkViQcq039nff",
-    "V7nZwzmpFiOokGksfTqcAcjcnXh",
-    "X6nAwrgYAiJ3Lzku8mBczdbXnuo",
-    "Y6Qqw4a3XiWPlCkQYMqcLEORnAU",
-    "ZvSOwB7zkir7PjkzrOPciC5WnTe"
+    "N6fZwCUXqiqoJEkFiVNcvDJEnnc",
+    "NRF1wGr3AiWWC1kVfWucZD6Xneb",
+    "O1qjwpv0Ri9afmkSUwWcU2aTn5f",
+    "O2YiwLai5iSjT1k1WEsc06E8nEe",
+    "OFl9wHXpriM8aEkoONScpU1lnIf",
+    "OJVrwOiE4i3fFjk2J3NcneLznfh",
+    "OZtawoDUci0CKokf9RlchvInnMf",
+    "PNj2w5fY9ifr82kbX8ucKgXAn0r",
+    "PV2bwNENViEjXWkOgzZcXoKHnce",
+    "PlX3wo82Di6oWVkg2ercRWCUnvV",
+    "PmaowiSUaiTa8ckPMYJcqdRYnQg",
+    "Pulhw06e5iXJTFkidFXcGbylnod",
+    "PuxkwMWvbiHxvTkHsVkcMZP9n5f",
+    "R33EwQchxiO3HKk4vPnce6vkntc",
+    "RxUiwJ77WiFKZGkC8rEcLeopnTf",
+    "SwgXwdHG6iqpbUknXrHcOPd7nRe",
+    "Uk0Nw1ZdbiOEBtkAOKacLTf8nGe",
+    "V7xfwDariioU5GkcmfXctzSEnyc",
+    "Vs4YwNnvzitoQ8kunlGcWMJInbf",
+    "WBONwyqFAi02DTkCG41c93wCn6e",
+    "WTsmwWdgOiKnwpkdZdScp093njh",
+    "WZe4w7lNji6RVHkR5alcrTw8nQ2",
+    "XDoSwZodyigAEVkjkWfc9nsfnCg",
+    "ZBEiwpvlbijhYDkmnNScc7zyn5d"
   ],
   "removed_records": [],
   "removed_tokens": [],
   "reasons_by_token": {
-    "AAqUwQW3qia3akkjfDNc0kwanlh": [
-      "wiki node revision changed"
+    "shared:recvlPoTGW03Cp": [
+      "shared inputs changed"
     ],
-    "V7nZwzmpFiOokGksfTqcAcjcnXh": [
-      "wiki node revision changed"
+    "shared:recvlPp3B7L5Gj": [
+      "shared inputs changed"
     ],
-    "RLu1wO0FpiisJxkkViQcq039nff": [
-      "wiki node revision changed"
+    "shared:recvlPp5huUFoy": [
+      "shared inputs changed"
     ],
-    "MyKpwdBxUizDsukJm5Kc8orenbT": [
-      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    "shared:recvlPp6ZPf0yY": [
+      "shared inputs changed"
     ],
-    "J274wT61xiEM4fkYeL8cMb4Pnbd": [
-      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    "shared:recvlPpiienCU8": [
+      "shared inputs changed"
     ],
-    "PharwAysCiBzvgkuqqecmNzunQf": [
-      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    "shared:recvlPpnGdYFm8": [
+      "shared inputs changed"
     ],
-    "A33MwQX84iXyQNkzopece3oenye": [
-      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    "shared:recvlPpp7XvPZS": [
+      "shared inputs changed"
     ],
-    "Y6Qqw4a3XiWPlCkQYMqcLEORnAU": [
-      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    "shared:recvlPpqLltfoK": [
+      "shared inputs changed"
     ],
-    "LDlOweEzmiLkdQkvPFec5lrcnbf": [
-      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    "shared:recvlPpsbFNmVH": [
+      "shared inputs changed"
     ],
-    "MIqTw7iJ4iQAtVkYKiEc98a7nsh": [
-      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    "shared:recvlPptQJZwue": [
+      "shared inputs changed"
     ],
-    "LbFXwpruviFWWokwtkhcVmnhnFh": [
-      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    "shared:recvlPpvCPSjHn": [
+      "shared inputs changed"
     ],
-    "Fd8EwsD0JiIt98kmps4c5wGlnrh": [
-      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    "shared:recvlPpxxbPaVv": [
+      "shared inputs changed"
     ],
-    "LQwnwNY73iCd8Hkj55ZczQTOn6g": [
-      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    "shared:recvlPqEajVvUb": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPqGLmC059": [
+      "shared inputs changed"
+    ],
+    "shared:recvmiYaf8cCsm": [
+      "shared inputs changed"
+    ],
+    "shared:recvmiYazRHkb7": [
+      "shared inputs changed"
+    ],
+    "shared:recvmiYaHQq90e": [
+      "shared inputs changed"
+    ],
+    "shared:recvmiYaOEEiuv": [
+      "shared inputs changed"
+    ],
+    "shared:recvmiYaUTQk9R": [
+      "shared inputs changed"
+    ],
+    "shared:recvmiYb14LJdy": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPqTR752sW": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPrgAAOJzT": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPqj7tDVew": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPrrKKZqxc": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPs1hp3qSc": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPs8qTFnJf": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPs9FBazpP": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPsbs7JQy4": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPsgF6xRb2": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPsisxHlZC": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPsksPcET1": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPso50Hw2Q": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPsYLHP3xd": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPt0fX4m9U": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPt1KuBotc": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPt3BHiutO": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPt5P3vHmN": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtalAvq5J": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtdaxUufo": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtf0BFNBS": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtgwWsj2G": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtinkuviw": [
+      "shared inputs changed"
+    ],
+    "shared:recvmiX4gMiGuY": [
+      "shared inputs changed"
+    ],
+    "shared:recvmiXcFCqTXW": [
+      "shared inputs changed"
+    ],
+    "shared:recvmiXeibUjFw": [
+      "shared inputs changed"
+    ],
+    "shared:recvmiXfJKVEi6": [
+      "shared inputs changed"
+    ],
+    "shared:recvmiXheOIXXi": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtyb6yLAl": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtyEujTZ1": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtz1y4ReX": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtzpXFjxH": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtzPnygUH": [
+      "shared inputs changed"
+    ],
+    "shared:recvob1UVb2vLT": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtLE9aMJa": [
+      "shared inputs changed"
+    ],
+    "shared:reczz28azvR66R4a": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPuupw8MTT": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPuxIa4nK7": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPuAMvtXHT": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPuEqbVGK6": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPuHlCSNKs": [
+      "shared inputs changed"
+    ],
+    "shared:reczz28azxg3CJMK": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtOn6UqbP": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtRh7nvjU": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPtUuUu4el": [
+      "shared inputs changed"
+    ],
+    "shared:recvlUId1kLImN": [
+      "shared inputs changed"
+    ],
+    "shared:recvlUWs3Xt0EG": [
+      "shared inputs changed"
+    ],
+    "shared:recvlUWzUlvYoV": [
+      "shared inputs changed"
+    ],
+    "shared:recvlUWBvd2QTv": [
+      "shared inputs changed"
+    ],
+    "shared:recvlUWMyUPaS4": [
+      "shared inputs changed"
+    ],
+    "shared:recvlUWQKXwuqf": [
+      "shared inputs changed"
+    ],
+    "shared:recvlUWT2D8Gjx": [
+      "shared inputs changed"
+    ],
+    "shared:recvlUWUQGODld": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvbnOXxlM": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvdszHqaO": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvgjcQdII": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvhgnFFDA": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvjOudf2Z": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvlBPwyMm": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvni6z12G": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvps6Vpde": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvrt6KTif": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvtPoZNRE": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvwdnURsZ": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvxLc6exY": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvzooBaHs": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvBahthMV": [
+      "shared inputs changed"
+    ],
+    "shared:recvoRzF7kb5hZ": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvCRBemua": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvEwuN1gf": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvGmAYglw": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvI4UujsG": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvJP0pbh9": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPvLU6eZIJ": [
+      "shared inputs changed"
+    ],
+    "shared:recvlPnHgnRg7i": [
+      "shared inputs changed"
+    ],
+    "shared:recvm2lliV1DA6": [
+      "shared inputs changed"
+    ],
+    "A4jhweVMMigHOpkwDlLcKo0SnFe": [
+      "incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd"
+    ],
+    "BClgwKlHaiushBkPPssclTkYnef": [
+      "incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd"
+    ],
+    "GanXwLnJkiymKVkNPhecdi9MnGf": [
+      "incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd"
+    ],
+    "IrQ2wm2oaiAWl4kqQhkc303Rnlg": [
+      "incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd"
     ],
     "MUL3wkn7Yi3YoFkYk59csf8bnNc": [
-      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+      "incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd"
+    ],
+    "MYHwwhKtri4MMJku6BbcMjF4n1d": [
+      "incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd"
     ],
     "MocQwCCItiHYEbkkJtOcROPTnod": [
-      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+      "incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd"
     ],
-    "N2XtwwchPi79M7kW1UjcnjC4nzc": [
-      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    "NRF1wGr3AiWWC1kVfWucZD6Xneb": [
+      "incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd"
     ],
-    "QGVxwmnGTidbjtk1LcYcEfqbnOe": [
-      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    "OFl9wHXpriM8aEkoONScpU1lnIf": [
+      "incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd"
     ],
-    "X6nAwrgYAiJ3Lzku8mBczdbXnuo": [
-      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    "OJVrwOiE4i3fFjk2J3NcneLznfh": [
+      "incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd"
     ],
-    "ZvSOwB7zkir7PjkzrOPciC5WnTe": [
-      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    "PV2bwNENViEjXWkOgzZcXoKHnce": [
+      "incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd"
     ],
-    "LJplw7Q9Gi09GMkiy8PcbYp6nrg": [
-      "outgoing reference from RLu1wO0FpiisJxkkViQcq039nff"
+    "RxUiwJ77WiFKZGkC8rEcLeopnTf": [
+      "incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd"
+    ],
+    "Uk0Nw1ZdbiOEBtkAOKacLTf8nGe": [
+      "incoming reference to BaGlwzDmyiyVvVk6NurcFclInCd"
+    ],
+    "WTsmwWdgOiKnwpkdZdScp093njh": [
+      "incoming reference to CpBbwcJ87irHp0k9oCSc2RNIn3d"
+    ],
+    "Fighwx5zFiwaoIkV4q5cAJ1enDg": [
+      "incoming reference to JWZGw89MBiUDBNkhtGfcyyUcnsd"
+    ],
+    "AIb1wNAE3iiKVSk8MHAcVA4QnJb": [
+      "incoming reference to LBbUwOGcwi1UMak3eE2cM1gvnUe"
+    ],
+    "BJCjwpj8JizP0nkI11uci1pPndh": [
+      "incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf"
+    ],
+    "BnYLwepruiGNpwkJfBHcdrrOnOh": [
+      "incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf"
+    ],
+    "CmR5wFcybi3iMokOJBxcXDQcntg": [
+      "incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf"
+    ],
+    "EAwdw2ZbtiBKttk66FTctUebn7f": [
+      "incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf"
+    ],
+    "EOxmwUDxMiy2cpkOfIsc1dYzn4c": [
+      "incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf"
+    ],
+    "GBynwwkyBihIHukvJXfc76dMnth": [
+      "incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf"
+    ],
+    "H8MVwnjdgihp0hkRHHKcjBe9n5e": [
+      "incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf"
+    ],
+    "LRRVwYzxKioMiMk7cf6czQuhn7d": [
+      "incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf"
+    ],
+    "PlX3wo82Di6oWVkg2ercRWCUnvV": [
+      "incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf"
+    ],
+    "Pulhw06e5iXJTFkidFXcGbylnod": [
+      "incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf"
+    ],
+    "WZe4w7lNji6RVHkR5alcrTw8nQ2": [
+      "incoming reference to RQTRwhOVPiwnwokqr4scAtyfnBf"
+    ],
+    "N6fZwCUXqiqoJEkFiVNcvDJEnnc": [
+      "incoming reference to QVTnwVz2aifvSAkgomAc9KWRnHb"
+    ],
+    "EV41wG08BiOWW8kbo9xcTGoPnKd": [
+      "incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd"
+    ],
+    "LqMIw1DXyiHUjAk9TEAcqHp6nDd": [
+      "incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd"
+    ],
+    "R33EwQchxiO3HKk4vPnce6vkntc": [
+      "incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd"
+    ],
+    "SwgXwdHG6iqpbUknXrHcOPd7nRe": [
+      "incoming reference to QWqiwrgJViA5AJkv64VcgQX2nKd"
+    ],
+    "B7SFwbn76iUM06kkYzBcffE8nYf": [
+      "incoming reference to DtLVw8EUyi6MqMkXh3Cc3rfZnic"
+    ],
+    "KTWtw4V6SiTpDMkeGMQc8lChn8b": [
+      "incoming reference to DtLVw8EUyi6MqMkXh3Cc3rfZnic"
+    ],
+    "PNj2w5fY9ifr82kbX8ucKgXAn0r": [
+      "incoming reference to DtLVw8EUyi6MqMkXh3Cc3rfZnic"
+    ],
+    "O1qjwpv0Ri9afmkSUwWcU2aTn5f": [
+      "incoming reference to EmcowmwYpiFbWgkmnqfcMf3knVc"
+    ],
+    "CK0ewQWC2iz6lakP0kscqogbnGh": [
+      "incoming reference to WMh8w3tbKiBhukk3ICMc4ctznEg"
+    ],
+    "ZBEiwpvlbijhYDkmnNScc7zyn5d": [
+      "incoming reference to WMh8w3tbKiBhukk3ICMc4ctznEg"
+    ],
+    "IO4fwm5fJiroaoktKeIcbdkDnRb": [
+      "incoming reference to CemEwKryciMUepkgYWZcOw6wncb"
+    ],
+    "IxO5wZ1meiYrTckUPkQca9JOnbS": [
+      "incoming reference to CemEwKryciMUepkgYWZcOw6wncb"
+    ],
+    "MTqjwwUKhiyns4kGV7Lc7PRlnwb": [
+      "incoming reference to CemEwKryciMUepkgYWZcOw6wncb"
+    ],
+    "XDoSwZodyigAEVkjkWfc9nsfnCg": [
+      "incoming reference to CemEwKryciMUepkgYWZcOw6wncb"
+    ],
+    "Vs4YwNnvzitoQ8kunlGcWMJInbf": [
+      "incoming reference to D2ctwKZhNilLY0ke1vpcHL62n5G"
+    ],
+    "EA2twSf5oiERMDkriKScU9GInc4": [
+      "incoming reference to ARalwpaVDiCwDZkoSHtcPNgXnRg"
+    ],
+    "PmaowiSUaiTa8ckPMYJcqdRYnQg": [
+      "incoming reference to ARalwpaVDiCwDZkoSHtcPNgXnRg"
+    ],
+    "BYtDwHuOXiG7imkyIjHcWa6fnlb": [
+      "incoming reference to NTwawtvYdiXTkukbss7ccw2RnXc"
+    ],
+    "BcXMwUYQ3iD7mEkWKFhcU5PUnB5": [
+      "incoming reference to Neq4wR0EdiXokRkhXwbcMPfanCd"
+    ],
+    "JPNiwF6rPiNe0pkx460cr321nTc": [
+      "incoming reference to MBVVww2Zii8k6Bk77GJcXbZJnpf"
+    ],
+    "WBONwyqFAi02DTkCG41c93wCn6e": [
+      "incoming reference to MBVVww2Zii8k6Bk77GJcXbZJnpf"
+    ],
+    "JaTxw9EtHivMv9kMSAnckG0vn1b": [
+      "incoming reference to OVxRwZWxNi4pYrkdKxCcOuY2nf1"
+    ],
+    "H2GHwE8umiuP6WkwjxPcQOfGn0e": [
+      "incoming reference to DjROwgK6ziCf7Rkoji6ccyEUnsg"
+    ],
+    "OZtawoDUci0CKokf9RlchvInnMf": [
+      "incoming reference to DjROwgK6ziCf7Rkoji6ccyEUnsg"
+    ],
+    "PuxkwMWvbiHxvTkHsVkcMZP9n5f": [
+      "outgoing reference from UR9SwucAIiQ2TYkc9EucsgvSnng"
+    ],
+    "V7xfwDariioU5GkcmfXctzSEnyc": [
+      "incoming reference to Oyy6w5DYJiVCMYkdduEc6eD9nZg"
+    ],
+    "Dj2NwrlqTiYlmDkwfAbcJNWSntd": [
+      "incoming reference to QZYhwcQhWigYTVkLnHeczkwYnZb"
+    ],
+    "O2YiwLai5iSjT1k1WEsc06E8nEe": [
+      "incoming reference to WMSvwXXz4iR7mZkGmUscF3Y1nxs"
+    ],
+    "HHXewT7wTiM1zqkySjHcMNX5n9b": [
+      "incoming reference to XC1ow3jGBi7hVvkINtBcXhQ6n8g"
     ]
   },
   "warnings": [],
@@ -144,7 +2526,6 @@
     "tbl9BeCMjBmalJVb",
     "tblWv7PjNDsexddH",
     "tblZMzoITXNsyKmQ",
-    "tblgHPdSvZP8gUz6",
     "tblh7utKxg0dgdTo"
   ],
   "current_table_targets": {
@@ -240,7 +2621,7 @@
     "tblZMzoITXNsyKmQ": "Management"
   },
   "snapshot_basis": {
-    "generated_at": "2026-12-06T08:58:54.660Z",
+    "generated_at": "2026-12-06T10:36:47.472Z",
     "records": 417
   },
   "source_scope": "partial"
