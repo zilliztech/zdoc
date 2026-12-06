@@ -105,10 +105,15 @@ jobs:
 
       # The refresh flow only targets master-owned fragments today; other
       # bases would open a refresh PR against a branch that cannot carry them.
+      # The input reaches the shell through env, never interpolated into the
+      # script: a value containing a quote must not run before the commit and
+      # delivery steps that hold the PAT.
       - name: Validate dispatch inputs
+        env:
+          BASE_REF: ${{ inputs.base_ref }}
         run: |
-          test '${{ inputs.base_ref }}' = 'master' || {
-            echo "base_ref must be 'master' (got '${{ inputs.base_ref }}')" >&2
+          test "$BASE_REF" = 'master' || {
+            echo "base_ref must be 'master' (got '$BASE_REF')" >&2
             exit 1
           }
 
@@ -222,6 +227,7 @@ jobs:
       - name: Prepare agent staging
         env:
           LIFECYCLE_TRACK: ${{ inputs.lifecycle_track }}
+          SOURCE: ${{ inputs.source }}
         run: |
           args=()
           if test -n "$LIFECYCLE_TRACK"; then args+=(--lifecycle-track "$LIFECYCLE_TRACK"); fi
@@ -232,7 +238,7 @@ jobs:
             input_args+=(--skeleton '${{ steps.upstream-skeleton.outputs.skeleton_path }}')
           fi
           node packages/docs-tooling/src/reference/rest/index.js rest-upstream-prepare \
-            --source '${{ inputs.source }}' \
+            --source "$SOURCE" \
             "${input_args[@]}" \
             --upstream-commit '${{ steps.upstream.outputs.commit }}' \
             "${args[@]}" \
@@ -559,6 +565,7 @@ jobs:
           SOURCE: ${{ inputs.source }}
           UPSTREAM_COMMIT: ${{ steps.upstream.outputs.commit }}
           DRAFT: ${{ inputs.draft_pr }}
+          BASE_REF: ${{ inputs.base_ref }}
         run: |
           test -n "$REST_UPSTREAM_REFRESH_PAT" || {
             echo 'REST_UPSTREAM_REFRESH_PAT is not configured; the verified change is committed on this run but was not delivered. Provision the PAT and re-dispatch, or open the PR from the run artifact.' >&2
@@ -577,7 +584,7 @@ jobs:
           draft_args=()
           test "$DRAFT" = 'true' && draft_args+=(--draft)
           GH_TOKEN="$REST_UPSTREAM_REFRESH_PAT" gh pr create \
-            --base '${{ inputs.base_ref }}' \
+            --base "$BASE_REF" \
             --head "$branch" \
             --title "refactor(rest): refresh fragments from ${SOURCE} @ $(echo "$UPSTREAM_COMMIT" | cut -c1-7)" \
             --body-file "$RUNNER_TEMP/pr-body.md" \
