@@ -391,11 +391,6 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
         scratch: requiredOption(options, 'scratch')}, text => process.stdout.write(text));
       return true;
     }
-    if (argv[1] === 'promote-guides') {
-      const {runGuidesPromotion} = await import('./shared-docs/commands/promote-guides.ts');
-      process.exitCode = await runGuidesPromotion(argv.slice(2), repositoryRoot);
-      return true;
-    }
     if (argv[1] !== 'inspect') throw new Error('shared-docs action must be inspect, links-seed, build, lock, adopt-variant, update, promote, upload-images or promote-guides');
     const options = parseOptions(argv.slice(2));
     for (const key of Object.keys(options)) {
@@ -685,6 +680,31 @@ async function main(): Promise<void> {
     if (argv[0] === 'shared-docs' && argv[1] === 'update-prepare') {
       const {runUpdatePrepare} = await import('./shared-docs/commands/update-prepare.ts');
       process.exitCode = await runUpdatePrepare(argv.slice(2));
+      return;
+    }
+    if (argv[0] === 'shared-docs' && argv[1] === 'promote-guides') {
+      const {captureJenkinsPreviewEnvironment} = await import('./shared-docs/adapters/jenkins-promotion-evidence.ts');
+      const environment = captureJenkinsPreviewEnvironment();
+      const uatEvidenceEnvironment = {
+        VDC_JENKINS_EVIDENCE_ROOT: process.env.VDC_JENKINS_EVIDENCE_ROOT,
+        VDC_JENKINS_EVIDENCE_PROTECTION: process.env.VDC_JENKINS_EVIDENCE_PROTECTION,
+      };
+      // Snapshot the pre-import environment so legacy transitive dotenv loads
+      // inside promote-guides dependencies cannot pollute process.env.
+      const preImportEnv = Object.entries(process.env);
+      const {runGuidesPromotion} = await import('./shared-docs/commands/promote-guides.ts');
+      const {resetGitEnvironment} = await import('./shared-docs/adapters/updates/git.ts');
+      const preImportKeys = new Set(preImportEnv.map(([key]) => key));
+      for (const key of Object.keys(process.env)) {
+        if (!preImportKeys.has(key)) delete process.env[key];
+      }
+      for (const [key, value] of preImportEnv) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+      delete process.env.VDC_JENKINS_PREVIEW_API_TOKEN;
+      resetGitEnvironment();
+      process.exitCode = await runGuidesPromotion(argv.slice(2), repositoryRoot, undefined, environment, uatEvidenceEnvironment);
       return;
     }
     loadDotenv({path: path.join(repositoryRoot, '.env'), override: false});
