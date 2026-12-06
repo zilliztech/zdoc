@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "scalar-index-overview",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "scalar-index-overview",
+    "dev_commit": "9de635033e3257e52d932c2138cc23289c36920e",
+    "en_path": "content/en/guides/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json",
+    "file_sha256": "2473ace310aa9c4b73efaea98ba60786dd74b442a08b1eea0e32812f29f0be96",
+    "channels": {
+      "current_sha256": "3313dcdafd7eee4801ab2188dd9ec1ccede475149bbc7c733e819905f2358169",
+      "next_sha256": "3313dcdafd7eee4801ab2188dd9ec1ccede475149bbc7c733e819905f2358169"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "c138de1a006cbd526eeb12894b64467956a17aa9b6d9255c8ae8d951d4b50e3b",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-02T09:33:36.322Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "6fb27d6f92ae378ce5813b2a94d39bc9f8914f5b8c8da738eebaff8dba12666c",
+      "zh_sha256": "3a38a268523dff38f00dfd19092811b69d36b99e6e59c6d69021b99fb86c6911",
+      "code_blocks": []
+    },
+    {
+      "anchor": "index-types",
+      "en_sha256": "efbac978b7b5eddd913b3e7c763ddc8bb38e717ee3db539df1be8df35fe76c06",
+      "zh_sha256": "fada85c0d20a5591971920dbb579f11a1c879847b57b7b369ab76fe38f1a04df",
+      "code_blocks": []
+    },
+    {
+      "anchor": "supported-field-types",
+      "en_sha256": "4760fee8f412d52bfd7e3566b4ac0c5748480f7bd882457e114d1242d4e056ab",
+      "zh_sha256": "0c0ec31cf29b4ad0571fb20a6d6aee53ed0406ad752e3df0f929817dd4d1cb47",
+      "code_blocks": []
+    },
+    {
+      "anchor": "autoindex-behavior",
+      "en_sha256": "26cbe5db7d6c6b17533d545798fb1ae308a78a9e4f7a1f698124655eefffe237",
+      "zh_sha256": "cfadf7c23f484aad657175fce3b248f577df1dc4aec8f9a7c56c20cbd68e576a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "whats-next",
+      "en_sha256": "fded071b68dac3706f2a51b14d5f9710bfc163e62fbc4f99958490b96195980b",
+      "zh_sha256": "c85d995708c208e1817e65a2d24af0d813ec23f1ca46500244dcb80d188d610d",
+      "code_blocks": []
+    }
+  ]
+}
