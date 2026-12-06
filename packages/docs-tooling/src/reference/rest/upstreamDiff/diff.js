@@ -144,13 +144,19 @@ function resolveTargetBranches(document, schema, shared, publicationTarget) {
     for (const combinator of BRANCH_COMBINATORS) {
         const value = effective[combinator]
         if (!Array.isArray(value) || value.filter(isPlainObject).length < 2) continue
-        const included = value.filter(isPlainObject).filter(branch => includesTarget(branch, publicationTarget))
+        const members = value.filter(isPlainObject)
+        const labels = members.map((branch, index) => (typeof branch['x-tab-label'] === 'string' ? branch['x-tab-label'] : `branch-${index + 1}`))
+        const included = members
+            .map((branch, index) => ({branch, label: labels[index]}))
+            .filter(({branch}) => includesTarget(branch, publicationTarget))
         if (included.length === 0) return {skip: true}
         return {
             branches: {
                 combinator,
-                branches: included.map(branch => resolveSchema(document, branch, 0, shared)),
-                labels: included.map((branch, index) => (typeof branch['x-tab-label'] === 'string' ? branch['x-tab-label'] : `branch-${index + 1}`)),
+                branches: included.map(({branch}) => resolveSchema(document, branch, 0, shared)),
+                // Labels keep the ORIGINAL member index: the assembler resolves
+                // branch-N against the full member list of the real fragment.
+                labels: included.map(({label}) => label),
             },
         }
     }
@@ -781,7 +787,12 @@ function diffSpecifications({source, upstreamPin, upstream, fragments, ledger, r
             // Operation-level ledger slots keep their existing meaning.
             const opLedger = ledger.entries.find(candidate => candidate.source === source.id && candidate.opKey === opKey)
             if (opLedger && opLedger.classification === 'external') {
-                for (const entry of opEntries) entry.ledgerClassification = 'external'
+                for (const entry of opEntries) {
+                    // Deprecation flips are operation lifecycle, not hand-authored
+                    // shape drift: keep them stanceable. Everything else on the
+                    // operation (its prose included) rides the reconciliation row.
+                    if (entry.change?.kind !== 'deprecated') entry.ledgerClassification = 'external'
+                }
             }
             entries.push(...opEntries)
         }

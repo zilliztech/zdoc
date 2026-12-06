@@ -23,17 +23,17 @@
   "19-extract-load-and-transform-v2.json": "22d968006116",
   "20-volume-operations-v2.json": "02156c158083",
   "21-project-operations-v2.json": "ac3db53599f7",
-  "22-cluster-operations-v2.json": "e4c65bad964b",
+  "22-cluster-operations-v2.json": "4ef240ba4b03",
   "23-cloud-migration-v2.json": "3b838a159f91",
-  "24-backup-and-restore-v2.json": "04e6cee76054",
-  "25-metrics-and-alerts-v2.json": "4f9e542d407b",
-  "26-cloud-job-v2.json": "0f8d77bd7071",
+  "24-backup-and-restore-v2.json": "d43b22a2e1b9",
+  "25-metrics-and-alerts-v2.json": "da89449728e1",
+  "26-cloud-job-v2.json": "f51f5ae66f49",
   "27-invoices-v2.json": "8dbc21cbfaab",
   "28-usage-v2.json": "846526bc2445",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "6fc8784943c1",
   "31-storage-integration-v2.json": "19edbb071c9f",
-  "32-spark-job-v2.json": "81b28930a069",
+  "32-spark-job-v2.json": "de1a8f1c7b60",
   "33-on-demand-cluster-operations-v2.json": "6b444657c8c7",
   "34-cloud-access-control-operations-v2.json": "c3ae29f954e4",
   "35-cloud-api-key-operations-v2.json": "1dbe402f3fb2",
@@ -38483,106 +38483,129 @@
    "requestBody": null,
    "response": {
     "shape": {
-     "type": "object",
-     "fields": [
+     "type": "anyOf",
+     "branches": [
       {
-       "name": "code",
-       "in": "body",
-       "type": "integer",
-       "required": false
-      },
-      {
-       "name": "data",
-       "in": "body",
        "type": "object",
-       "required": [],
        "fields": [
         {
-         "name": "jobId",
+         "name": "code",
          "in": "body",
-         "type": "string",
+         "type": "integer",
          "required": false
         },
         {
-         "name": "type",
+         "name": "data",
          "in": "body",
-         "type": "string",
-         "required": false,
-         "enum": [
-          "IMPORT",
-          "MIGRATION",
-          "BACKUP",
-          "RESTORE",
-          "CLONE_COLLECTION",
-          "CREATE_SAMPLE_COLLECTION",
-          "EXPORT_BACKUP",
-          "UPGRADE",
-          "FREE_TO_DEDICATE",
-          "SERVERLESS_TO_DEDICATE",
-          "DEDICATE_TO_DEDICATE",
-          "CROSS_BACKUP",
-          "CREATE_CLUSTER",
-          "MODIFY_CLUSTER_CU",
-          "MODIFY_CLUSTER_REPLICA",
-          "RESUME_CLUSTER",
-          "SUSPEND_CLUSTER",
-          "ETL",
-          "CREATE_GLOBAL_CLUSTER",
-          "CREATE_SECONDARY_CLUSTER",
-          "CREATE_SPARK_APPLICATION",
-          "DELETE_SPARK_APPLICATION",
-          "RESTART_SPARK_APPLICATION",
-          "SWITCHOVER_GLOBAL_CLUSTER",
-          "MODIFY_GLOBAL_CLUSTER_CU",
-          "FAILOVER_GLOBAL_CLUSTER",
-          "DELETE_SECONDARY_CLUSTER",
-          "CREATE_NEW_SECONDARIES",
-          "CREATE_SPARK_BATCH_JOB"
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "jobId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "type",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "IMPORT",
+            "MIGRATION",
+            "BACKUP",
+            "RESTORE",
+            "CLONE_COLLECTION",
+            "CREATE_SAMPLE_COLLECTION",
+            "EXPORT_BACKUP",
+            "UPGRADE",
+            "FREE_TO_DEDICATE",
+            "SERVERLESS_TO_DEDICATE",
+            "DEDICATE_TO_DEDICATE",
+            "CROSS_BACKUP",
+            "CREATE_CLUSTER",
+            "MODIFY_CLUSTER_CU",
+            "MODIFY_CLUSTER_REPLICA",
+            "RESUME_CLUSTER",
+            "SUSPEND_CLUSTER",
+            "ETL",
+            "CREATE_GLOBAL_CLUSTER",
+            "CREATE_SECONDARY_CLUSTER",
+            "CREATE_SPARK_APPLICATION",
+            "DELETE_SPARK_APPLICATION",
+            "RESTART_SPARK_APPLICATION",
+            "SWITCHOVER_GLOBAL_CLUSTER",
+            "MODIFY_GLOBAL_CLUSTER_CU",
+            "FAILOVER_GLOBAL_CLUSTER",
+            "DELETE_SECONDARY_CLUSTER",
+            "CREATE_NEW_SECONDARIES",
+            "CREATE_SPARK_BATCH_JOB"
+           ]
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "PENDING",
+            "IN_PROGRESS",
+            "SUCCESSFUL",
+            "FAILED",
+            "CANCELING",
+            "CANCELED",
+            "SCHEDULER"
+           ]
+          },
+          {
+           "name": "progress",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "startTime",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "endTime",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "reason",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
          ]
-        },
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
         {
-         "name": "status",
+         "name": "code",
          "in": "body",
-         "type": "string",
-         "required": false,
-         "enum": [
-          "PENDING",
-          "IN_PROGRESS",
-          "SUCCESSFUL",
-          "FAILED",
-          "CANCELING",
-          "CANCELED",
-          "SCHEDULER"
-         ]
-        },
-        {
-         "name": "progress",
-         "in": "body",
-         "type": "string",
+         "type": "integer",
          "required": false
         },
         {
-         "name": "startTime",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "endTime",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "reason",
+         "name": "message",
          "in": "body",
          "type": "string",
          "required": false
         }
-       ]
+       ],
+       "required": []
       }
-     ],
-     "required": []
+     ]
     },
     "examples": [
      {
@@ -44750,7 +44773,11 @@
        "name": "metric",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": true,
+       "enum": [
+        "cosine",
+        "l2"
+       ]
       },
       {
        "name": "similarityThreshold",
@@ -44763,7 +44790,11 @@
        "name": "outputMode",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": false,
+       "enum": [
+        "map",
+        "deduped_rows"
+       ]
       },
       {
        "name": "targetDedupRate",
@@ -44969,7 +45000,11 @@
        "name": "metric",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": true,
+       "enum": [
+        "cosine",
+        "l2"
+       ]
       },
       {
        "name": "numClusters",
@@ -45454,78 +45489,101 @@
    "requestBody": null,
    "response": {
     "shape": {
-     "type": "object",
-     "fields": [
+     "type": "anyOf",
+     "branches": [
       {
-       "name": "code",
-       "in": "body",
-       "type": "integer",
-       "required": false
-      },
-      {
-       "name": "data",
-       "in": "body",
        "type": "object",
-       "required": [],
        "fields": [
         {
-         "name": "jobId",
+         "name": "code",
          "in": "body",
-         "type": "string",
+         "type": "integer",
          "required": false
         },
         {
-         "name": "applicationId",
+         "name": "data",
          "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "entries",
-         "in": "body",
-         "type": "array",
-         "required": false,
-         "items": {
-          "type": "object",
-          "fields": [
-           {
-            "name": "timestamp",
-            "in": "body",
-            "type": "string",
-            "required": false
-           },
-           {
-            "name": "pod",
-            "in": "body",
-            "type": "string",
-            "required": false
-           },
-           {
-            "name": "container",
-            "in": "body",
-            "type": "string",
-            "required": false
-           },
-           {
-            "name": "line",
-            "in": "body",
-            "type": "string",
-            "required": false
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "jobId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "applicationId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "entries",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "timestamp",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "pod",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "container",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "line",
+              "in": "body",
+              "type": "string",
+              "required": false
+             }
+            ],
+            "required": []
            }
-          ],
-          "required": []
-         }
+          },
+          {
+           "name": "truncated",
+           "in": "body",
+           "type": "boolean",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false
         },
         {
-         "name": "truncated",
+         "name": "message",
          "in": "body",
-         "type": "boolean",
+         "type": "string",
          "required": false
         }
-       ]
+       ],
+       "required": []
       }
-     ],
-     "required": []
+     ]
     },
     "examples": [
      {

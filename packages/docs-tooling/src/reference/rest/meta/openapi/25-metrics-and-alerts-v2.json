@@ -1096,13 +1096,13 @@
                     }
                   ]
                 },
-                "description": "Request body for creating an alert rule, containing `projectId`, `ruleName`, `level`, `metricName`, `enabled`, `sendResolved`, and `actions` as required fields.",
+                "description": "Request body for creating an alert rule. `projectId`, `level`, `metricName`, `enabled`, `sendResolved`, `comparisonMethod`, and `actions` are required; `ruleName` defaults to the metric display name when omitted.",
                 "x-i18n": {
                   "zh-CN": {
-                    "description": "创建告警规则的请求体，`projectId`、`ruleName`、`level`、`metricName`、`enabled`、`sendResolved` 和 `actions` 为必需字段。"
+                    "description": "创建告警规则的请求体。`projectId`、`level`、`metricName`、`enabled`、`sendResolved`、`comparisonMethod` 和 `actions` 为必填项；省略 `ruleName` 时默认使用指标显示名称。"
                   },
                   "ja-JP": {
-                    "description": "アラートルールを作成するためのリクエストボディで、`projectId`、`ruleName`、`level`、`metricName`、`enabled`、`sendResolved`、`actions` が必須フィールドです。"
+                    "description": "アラートルールを作成するためのリクエストボディです。`projectId`、`level`、`metricName`、`enabled`、`sendResolved`、`comparisonMethod`、`actions` は必須で、`ruleName` を省略するとメトリックの表示名が既定値になります。"
                   }
                 }
               },

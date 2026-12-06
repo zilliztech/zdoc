@@ -305,69 +305,6 @@
       "facts": [
         "SparkApiExceptionAdvice answers Spark route errors as real HTTP statuses with SparkApiErrorResponse {code,message,details}"
       ]
-    },
-    {
-      "source": "zilliz-cloud-control-plane",
-      "decision": "spec-divergence",
-      "evidence": {
-        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
-        "goSymbols": [
-          "SparkApiExceptionAdvice",
-          "SparkApiErrorResponse"
-        ],
-        "validatedBy": "code-verification-at-pin-9b04186"
-      },
-      "decidedAt": "2026-12-06",
-      "decidedBy": "code-verification-at-pin-9b04186",
-      "opKey": "get /v2/projects/{projectId}/jobs/{jobId}/logs",
-      "scope": "response",
-      "responseStatus": "400",
-      "fieldPath": "400",
-      "facts": [
-        "SparkApiExceptionAdvice answers Spark route errors as real HTTP statuses with SparkApiErrorResponse {code,message,details}"
-      ]
-    },
-    {
-      "source": "zilliz-cloud-control-plane",
-      "decision": "spec-divergence",
-      "evidence": {
-        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
-        "goSymbols": [
-          "SparkApiExceptionAdvice",
-          "SparkApiErrorResponse"
-        ],
-        "validatedBy": "code-verification-at-pin-9b04186"
-      },
-      "decidedAt": "2026-12-06",
-      "decidedBy": "code-verification-at-pin-9b04186",
-      "opKey": "get /v2/projects/{projectId}/jobs/{jobId}/logs",
-      "scope": "response",
-      "responseStatus": "404",
-      "fieldPath": "404",
-      "facts": [
-        "SparkApiExceptionAdvice answers Spark route errors as real HTTP statuses with SparkApiErrorResponse {code,message,details}"
-      ]
-    },
-    {
-      "source": "zilliz-cloud-control-plane",
-      "decision": "spec-divergence",
-      "evidence": {
-        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
-        "goSymbols": [
-          "SparkApiExceptionAdvice",
-          "SparkApiErrorResponse"
-        ],
-        "validatedBy": "code-verification-at-pin-9b04186"
-      },
-      "decidedAt": "2026-12-06",
-      "decidedBy": "code-verification-at-pin-9b04186",
-      "opKey": "get /v2/jobs/{JOB_ID}",
-      "scope": "response",
-      "responseStatus": "400",
-      "fieldPath": "400",
-      "facts": [
-        "SparkApiExceptionAdvice answers Spark route errors as real HTTP statuses with SparkApiErrorResponse {code,message,details}"
-      ]
     }
   ]
 }

@@ -161,9 +161,11 @@ function substantiveDriftEntries(diff) {
         && (entry.ledgerStatus ?? 'pending') !== 'classified'
         // A fresh spec-divergence adjudication settles the drift on the
         // wire-truth side; a bootstrap-external operation owes one
-        // operation-level reconciliation, not a per-field run.
+        // operation-level reconciliation, not a per-field run — but a NEW
+        // upstream change on such an operation must still open a refresh PR,
+        // because that reconciliation row only renders inside a refresh run.
         && (entry.specDivergences?.length ?? 0) === 0
-        && entry.ledgerClassification !== 'external'
+        && (entry.ledgerClassification !== 'external' || entry.freshness === 'new')
         && !PROSE_KINDS.has(entry.change?.kind))
 }
 

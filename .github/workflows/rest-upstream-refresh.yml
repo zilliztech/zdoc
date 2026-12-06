@@ -251,8 +251,8 @@ jobs:
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `previous_spec_path=${specPath}\nprevious_pin=${previousPin}\n`)
             console.log(`fetched previous ${source.repository}:${source.artifact.path}@${previousPin} (${bytes.length} bytes)`)
           })().catch(error => {
-            console.error(String(error?.message || error))
-            process.exit(1)
+            // Report-only baseline: never fail the refresh for it.
+            console.warn(`freshness baseline unavailable: ${String(error?.message || error)}`)
           })
           NODE
 
@@ -288,8 +288,8 @@ jobs:
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `previous_skeleton_path=${skeletonPath}\nprevious_pin=${previousPin}\n`)
             console.log(`extracted previous ${source.repository}:${source.artifact.paths[0]}@${previousPin} -> ${skeletonPath}`)
           })().catch(error => {
-            console.error(String(error?.message || error))
-            process.exit(1)
+            // Report-only baseline: never fail the refresh for it.
+            console.warn(`freshness baseline unavailable: ${String(error?.message || error)}`)
           })
           NODE
 

@@ -122,9 +122,10 @@
             "description": "Optional ISO-8601 UTC lower bound on job creation time.",
             "required": false,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "date-time"
             },
-            "example": {},
+            "example": "2026-01-01T00:00:00Z",
             "x-i18n": {
               "zh-CN": {
                 "description": "可选的任务创建时间下界（ISO-8601 UTC）。"
@@ -144,9 +145,10 @@
             "description": "Optional ISO-8601 UTC upper bound on job creation time.",
             "required": false,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "date-time"
             },
-            "example": {},
+            "example": "2026-01-31T23:59:59Z",
             "x-i18n": {
               "zh-CN": {
                 "description": "可选的任务创建时间上界（ISO-8601 UTC）。"
@@ -3218,7 +3220,196 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "jobId": {
+                              "type": "string",
+                              "description": "Job ID.",
+                              "example": "job-03e1eefbd82dmo2oeb8pe2",
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "ジョブ ID。"
+                                },
+                                "zh-CN": {
+                                  "description": "任务 ID。"
+                                }
+                              }
+                            },
+                            "applicationId": {
+                              "type": "string",
+                              "description": "Spark application ID.",
+                              "example": "spark-batch-sp-xxxxxxxxxxxxxxxx-0",
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "Spark アプリケーション ID。"
+                                },
+                                "zh-CN": {
+                                  "description": "Spark 应用程序 ID。"
+                                }
+                              }
+                            },
+                            "entries": {
+                              "type": "array",
+                              "description": "Log entries ordered from newest to oldest.",
+                              "items": {
+                                "type": "object",
+                                "description": "A single log line emitted by a Spark driver or executor pod.",
+                                "properties": {
+                                  "timestamp": {
+                                    "type": "string",
+                                    "description": "UTC epoch nanoseconds encoded as a string (e.g. \"1800000000000000000\").",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "以字符串编码的 UTC 纪元纳秒（例如 \"1800000000000000000\"）。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "文字列としてエンコードされた UTC エポックナノ秒（例: \"1800000000000000000\"）。"
+                                      }
+                                    }
+                                  },
+                                  "pod": {
+                                    "type": "string",
+                                    "description": "Pod name.",
+                                    "example": "spark-batch-sp-xxxxxxxxxxxxxxxx-driver",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "Pod 名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "Pod 名。"
+                                      }
+                                    }
+                                  },
+                                  "container": {
+                                    "type": "string",
+                                    "description": "Container name.",
+                                    "example": "spark-kubernetes-driver",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "容器名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "コンテナ名。"
+                                      }
+                                    }
+                                  },
+                                  "line": {
+                                    "type": "string",
+                                    "description": "Log line text.",
+                                    "example": "INFO SparkContext: Running Spark version 4.0.1",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "日志行文本。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ログ行のテキスト。"
+                                      }
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "Spark driver 或 executor Pod 输出的单条日志。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "Spark ドライバーまたはエグゼキューター Pod が出力した 1 行のログ。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "新しい順に並べられたログエントリ。"
+                                },
+                                "zh-CN": {
+                                  "description": "按新到旧排序的日志条目。"
+                                }
+                              }
+                            },
+                            "truncated": {
+                              "type": "boolean",
+                              "description": "True when the result reached the requested line limit.",
+                              "example": false,
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "結果が要求された行数上限に達した場合に true。"
+                                },
+                                "zh-CN": {
+                                  "description": "结果达到请求行数上限时为 true。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "Bounded log entries for a Spark batch job.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 批处理任务的限量日志条目。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark バッチジョブの範囲指定されたログエントリ。"
+                            }
+                          }
+                        }
+                      },
+                      "x-tab-label": "success"
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗レスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误描述。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
                   "description": "A successful response.",
                   "x-i18n": {
                     "zh-CN": {
@@ -3226,151 +3417,6 @@
                     },
                     "ja-JP": {
                       "description": "成功したレスポンス。"
-                    }
-                  },
-                  "properties": {
-                    "code": {
-                      "type": "integer",
-                      "description": "The response code.",
-                      "x-i18n": {
-                        "zh-CN": {
-                          "description": "响应码。"
-                        },
-                        "ja-JP": {
-                          "description": "レスポンスコード。"
-                        }
-                      },
-                      "example": 0
-                    },
-                    "data": {
-                      "type": "object",
-                      "properties": {
-                        "jobId": {
-                          "type": "string",
-                          "description": "Job ID.",
-                          "example": "job-03e1eefbd82dmo2oeb8pe2",
-                          "x-i18n": {
-                            "ja-JP": {
-                              "description": "ジョブ ID。"
-                            },
-                            "zh-CN": {
-                              "description": "任务 ID。"
-                            }
-                          }
-                        },
-                        "applicationId": {
-                          "type": "string",
-                          "description": "Spark application ID.",
-                          "example": "spark-batch-sp-xxxxxxxxxxxxxxxx-0",
-                          "x-i18n": {
-                            "ja-JP": {
-                              "description": "Spark アプリケーション ID。"
-                            },
-                            "zh-CN": {
-                              "description": "Spark 应用程序 ID。"
-                            }
-                          }
-                        },
-                        "entries": {
-                          "type": "array",
-                          "description": "Log entries ordered from newest to oldest.",
-                          "items": {
-                            "type": "object",
-                            "description": "A single log line emitted by a Spark driver or executor pod.",
-                            "properties": {
-                              "timestamp": {
-                                "type": "string",
-                                "description": "UTC epoch nanoseconds encoded as a string (e.g. \"1800000000000000000\").",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "以字符串编码的 UTC 纪元纳秒（例如 \"1800000000000000000\"）。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "文字列としてエンコードされた UTC エポックナノ秒（例: \"1800000000000000000\"）。"
-                                  }
-                                }
-                              },
-                              "pod": {
-                                "type": "string",
-                                "description": "Pod name.",
-                                "example": "spark-batch-sp-xxxxxxxxxxxxxxxx-driver",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "Pod 名称。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "Pod 名。"
-                                  }
-                                }
-                              },
-                              "container": {
-                                "type": "string",
-                                "description": "Container name.",
-                                "example": "spark-kubernetes-driver",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "容器名称。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "コンテナ名。"
-                                  }
-                                }
-                              },
-                              "line": {
-                                "type": "string",
-                                "description": "Log line text.",
-                                "example": "INFO SparkContext: Running Spark version 4.0.1",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "日志行文本。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "ログ行のテキスト。"
-                                  }
-                                }
-                              }
-                            },
-                            "x-i18n": {
-                              "zh-CN": {
-                                "description": "Spark driver 或 executor Pod 输出的单条日志。"
-                              },
-                              "ja-JP": {
-                                "description": "Spark ドライバーまたはエグゼキューター Pod が出力した 1 行のログ。"
-                              }
-                            }
-                          },
-                          "x-i18n": {
-                            "ja-JP": {
-                              "description": "新しい順に並べられたログエントリ。"
-                            },
-                            "zh-CN": {
-                              "description": "按新到旧排序的日志条目。"
-                            }
-                          }
-                        },
-                        "truncated": {
-                          "type": "boolean",
-                          "description": "True when the result reached the requested line limit.",
-                          "example": false,
-                          "x-i18n": {
-                            "ja-JP": {
-                              "description": "結果が要求された行数上限に達した場合に true。"
-                            },
-                            "zh-CN": {
-                              "description": "结果达到请求行数上限时为 true。"
-                            }
-                          }
-                        }
-                      },
-                      "description": "Bounded log entries for a Spark batch job.",
-                      "x-i18n": {
-                        "zh-CN": {
-                          "description": "Spark 批处理任务的限量日志条目。"
-                        },
-                        "ja-JP": {
-                          "description": "Spark バッチジョブの範囲指定されたログエントリ。"
-                        }
-                      }
                     }
                   }
                 },
@@ -3395,52 +3441,6 @@
                     },
                     "x-target-response": "OPTION 1"
                   }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The request is invalid.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "请求参数无效。"
-              },
-              "ja-JP": {
-                "description": "リクエストが無効です。"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SparkApiError"
-                },
-                "examples": {
-                  "2": {
-                    "summary": "failure",
-                    "value": {
-                      "code": 1800,
-                      "message": "User hasn't authenticated"
-                    },
-                    "x-target-response": "OPTION 2"
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "The Spark job was not found.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "未找到指定的 Spark 任务。"
-              },
-              "ja-JP": {
-                "description": "Spark ジョブが見つかりません。"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SparkApiError"
                 }
               }
             }
@@ -6449,13 +6449,13 @@
           },
           "keepBy": {
             "type": "string",
-            "description": "Which duplicate record to keep.",
+            "description": "Which duplicate record to keep, as `<column>:min` or `<column>:max` (for example, `createdAt:max`).",
             "x-i18n": {
               "zh-CN": {
-                "description": "保留哪条重复记录。"
+                "description": "保留哪条重复记录，格式为 `<column>:min` 或 `<column>:max`（例如 `createdAt:max`）。"
               },
               "ja-JP": {
-                "description": "どの重複レコードを保持するか。"
+                "description": "どの重複レコードを保持するか。`<column>:min` または `<column>:max`（例: `createdAt:max`）の形式で指定します。"
               }
             }
           }
@@ -6560,27 +6560,31 @@
           },
           "keepBy": {
             "type": "string",
-            "description": "Which duplicate record to keep.",
+            "description": "Which duplicate record to keep, as `<column>:min` or `<column>:max` (for example, `createdAt:max`).",
             "x-i18n": {
               "zh-CN": {
-                "description": "保留哪条重复记录。"
+                "description": "保留哪条重复记录，格式为 `<column>:min` 或 `<column>:max`（例如 `createdAt:max`）。"
               },
               "ja-JP": {
-                "description": "どの重複レコードを保持するか。"
+                "description": "どの重複レコードを保持するか。`<column>:min` または `<column>:max`（例: `createdAt:max`）の形式で指定します。"
               }
             }
           },
           "metric": {
             "type": "string",
-            "description": "The distance metric.",
+            "description": "The distance metric: `cosine` or `l2`.",
             "x-i18n": {
               "zh-CN": {
-                "description": "距离度量方式。"
+                "description": "距离度量方式：`cosine` 或 `l2`。"
               },
               "ja-JP": {
-                "description": "距離メトリック。"
+                "description": "距離メトリックは `cosine` または `l2` です。"
               }
-            }
+            },
+            "enum": [
+              "cosine",
+              "l2"
+            ]
           },
           "similarityThreshold": {
             "type": "number",
@@ -6597,15 +6601,19 @@
           },
           "outputMode": {
             "type": "string",
-            "description": "The output mode.",
+            "description": "The output mode: `map` or `deduped_rows`.",
             "x-i18n": {
               "zh-CN": {
-                "description": "输出模式。"
+                "description": "输出模式：`map` 或 `deduped_rows`。"
               },
               "ja-JP": {
-                "description": "出力モード。"
+                "description": "出力モードは `map` または `deduped_rows` です。"
               }
-            }
+            },
+            "enum": [
+              "map",
+              "deduped_rows"
+            ]
           },
           "targetDedupRate": {
             "type": "number",
@@ -6722,28 +6730,33 @@
           },
           "metric": {
             "type": "string",
-            "description": "The distance metric.",
+            "description": "The distance metric: `cosine` or `l2`.",
             "x-i18n": {
               "zh-CN": {
-                "description": "距离度量方式。"
+                "description": "距离度量方式：`cosine` 或 `l2`。"
               },
               "ja-JP": {
-                "description": "距離メトリック。"
+                "description": "距離メトリックは `cosine` または `l2` です。"
               }
-            }
+            },
+            "enum": [
+              "cosine",
+              "l2"
+            ]
           },
           "numClusters": {
             "type": "integer",
             "format": "int32",
-            "description": "The number of clusters.",
+            "description": "The number of clusters. Must be a positive integer.",
             "x-i18n": {
               "zh-CN": {
-                "description": "簇数量。"
+                "description": "簇数量，必须为正整数。"
               },
               "ja-JP": {
-                "description": "クラスター数。"
+                "description": "クラスター数。正の整数である必要があります。"
               }
-            }
+            },
+            "minimum": 1
           }
         },
         "required": [

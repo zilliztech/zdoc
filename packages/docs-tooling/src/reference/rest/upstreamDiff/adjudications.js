@@ -93,10 +93,14 @@ function matchAdjudicationsForEntry(adjudications, source, diffEntry) {
         }
         // A request schema whose whole `required` array is missing upstream is
         // the container-level form of the same fact a field adjudication
-        // records (the required set is locally authored): one settled
-        // required member settles the container entry too.
+        // records (the required set is locally authored). Only a fact ON one of
+        // the locally required members may settle it — otherwise an unrelated
+        // requestBody fact (e.g. an enum divergence on another field) would
+        // silently close the container drift.
         if (diffEntry.change && diffEntry.change.kind === 'required-array-missing-upstream') {
             return diffEntry.scope === 'requestBody'
+                && Array.isArray(diffEntry.change.before)
+                && diffEntry.change.before.includes(entry.fieldPath.split('.')[0])
         }
         return entry.fieldPath.split('.')[0] === fieldRootOf(diffEntry.field)
     })

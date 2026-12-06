@@ -1261,13 +1261,13 @@
                   "projectId",
                   "cuType"
                 ],
-                "description": "Request body for creating a Dedicated Cluster. Requires `clusterName`, `projectId`, `regionId`, `cuSize`, and `cuType`.",
+                "description": "Request body for creating a Dedicated Cluster. `clusterName`, `projectId`, and `cuType` are required. Supply either `cuSize` or `autoscaling.cu`; `regionId` is required for non-BYOC creation.",
                 "x-i18n": {
                   "zh-CN": {
-                    "description": "用于创建 Dedicated Cluster 的请求体。需要 `clusterName`、`projectId`、`regionId`、`cuSize` 和 `cuType`。"
+                    "description": "用于创建 Dedicated Cluster 的请求体。`clusterName`、`projectId` 和 `cuType` 为必填项；`cuSize` 与 `autoscaling.cu` 二选一；非 BYOC 创建需要 `regionId`。"
                   },
                   "ja-JP": {
-                    "description": "Dedicated Cluster を作成するためのリクエストボディです。`clusterName`、`projectId`、`regionId`、`cuSize`、`cuType` が必要です。"
+                    "description": "Dedicated Cluster を作成するためのリクエストボディです。`clusterName`、`projectId`、`cuType` は必須です。`cuSize` または `autoscaling.cu` のいずれかを指定し、BYOC 以外の作成では `regionId` が必要です。"
                   }
                 }
               },

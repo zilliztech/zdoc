@@ -738,8 +738,10 @@ function buildRefreshPrBody({
     const date = typeof info.decidedAt === 'string' && info.decidedAt.trim()
       ? info.decidedAt.slice(0, 10)
       : 'unknown'
-    const pr = info.pr ?? '?'
-    return ` (decided ${date}, PR #${pr})`
+    const ref = Number.isInteger(info.pr)
+      ? `PR #${info.pr}`
+      : (info.upstreamIssue ? info.upstreamIssue : 'adjudications.json')
+    return ` (decided ${date}, ${ref})`
   }
 
   const crossTrackDeletions = assembleReports.crossTrackDeletions ?? []
@@ -1687,6 +1689,14 @@ function buildRefreshPrBody({
   // even shed reference blocks still exceed a very tight caller budget.
   const minimalDiff = `> Diff details omitted to stay within GitHub's PR body limit — see ${artifactRef} (\`diff/diff.md\`).`
   let body = buildDocument({activeDecisionSections, activeRefBlocks, activeDiagnostics, diffBody: minimalDiff})
+  if (body.length > effectiveCap && activeInformationalSections.length > 0) {
+    activeInformationalSections = [{
+      key: 'settled',
+      heading: 'Settled outside the decision lane',
+      text: `### Settled outside the decision lane\n\n> Settled-lane sections omitted to stay within GitHub's PR body limit — see ${artifactRef} (\`assemble-reports.json\`).`,
+    }]
+    body = buildDocument({activeDecisionSections, activeRefBlocks, activeDiagnostics, activeInformationalSections, diffBody: minimalDiff})
+  }
   if (body.length > effectiveCap) {
     const trimmedSections = activeDecisionSections.map(sec => {
       const headingLine = sec.text.split('\n')[0]

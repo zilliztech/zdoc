@@ -3186,13 +3186,13 @@
                   "clusterName",
                   "cuSize"
                 ],
-                "description": "Request body for restoring a cluster from a backup. `projectId`, `clusterName`, `cuSize`, and `collectionStatus` are required.",
+                "description": "Request body for restoring a cluster from a backup. `projectId`, `clusterName`, and `cuSize` are required; `collectionStatus` defaults to `RELEASE` when omitted.",
                 "x-i18n": {
                   "zh-CN": {
-                    "description": "用于从备份恢复集群的请求体。`projectId`、`clusterName`、`cuSize` 和 `collectionStatus` 为必填项。"
+                    "description": "用于从备份恢复集群的请求体。`projectId`、`clusterName` 和 `cuSize` 为必填项；省略 `collectionStatus` 时默认为 `RELEASE`。"
                   },
                   "ja-JP": {
-                    "description": "バックアップからクラスターを復元するためのリクエストボディ。`projectId`、`clusterName`、`cuSize`、`collectionStatus` は必須です。"
+                    "description": "バックアップからクラスターを復元するためのリクエストボディです。`projectId`、`clusterName`、`cuSize` は必須で、`collectionStatus` を省略すると `RELEASE` が既定値になります。"
                   }
                 }
               },

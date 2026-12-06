@@ -352,7 +352,7 @@ test('new upstream operations, real describeReport.degraded root/nested paths, a
   assert.equal(degradedText.includes('  - `requestBody.bucketInfo` → `region` — model dropped path'), true)
 
   const staleText = section(body, 'Stale adjudications and stance deviations').join('\n')
-  assert.equal(staleText.includes('(decided unknown, PR #?)'), true, 'partial priorMeta degrades safely without undefined')
+  assert.equal(staleText.includes('(decided unknown, adjudications.json)'), true, 'partial priorMeta degrades safely without undefined or a placeholder PR')
   assert.equal(staleText.includes('recorded literals no longer hold'), true, 'multiline deviationReason normalized to single line')
 
   const alignedBlock = detailsBlock(body, 'Prior adjudications aligned (1)')
