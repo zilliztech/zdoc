@@ -10161,9 +10161,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/DataImport/DataImport-BulkImportResponse.md": {
-      "sourceHash": "b716ea763b2eac574d237d999ef57e0dea9fbbeba0af6e17f5acf106c45e62d0",
+      "sourceHash": "5c72ac8789342e1e7c08b1f5287f543510ae1610de3c742322bcbd7f84611b1a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/DataImport/DataImport-BulkImportResponse.md",
-      "translatedAt": "2026-12-02T10:18:56.623Z"
+      "translatedAt": "2026-12-06T12:46:35.301Z"
     },
     "content/en/reference/api/rust/rust/DataImport/DataImport-abort_import.md": {
       "sourceHash": "6c2e002238bb7522db47228ec3427a707e77760dc6e3643a27d8a495d7502b8a",
@@ -10396,9 +10396,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Snapshots/Snapshots-RestoreSnapshotJobInfo.md": {
-      "sourceHash": "e5e5bce2f066eedd7c1d9547dd17bbd9b593614a81656bcb996c84fe6386338f",
+      "sourceHash": "f44e2f80f53d8935a7b1f0fb10a11b30c045ce86fa5a786aaa981a9f251121a0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
-      "translatedAt": "2026-12-02T10:18:56.623Z"
+      "translatedAt": "2026-12-06T12:46:35.301Z"
     },
     "content/en/reference/api/rust/rust/Snapshots/Snapshots-RestoreSnapshotStateCode.md": {
       "sourceHash": "c80dcfc77673f274d183403f712f1179b960d559726d4387d35bc5ef3bcf5a45",
@@ -10471,9 +10471,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-FieldData.md": {
-      "sourceHash": "43dbb1ba6ec3c19653ead39306212a7e5bbf3cf6df284da050c0eea19f1ee7f3",
+      "sourceHash": "40af05835299d0b625c419b762358419ffa6dd56d3350f56b2a3ff9054770de1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-FieldData.md",
-      "translatedAt": "2026-12-02T10:18:56.623Z"
+      "translatedAt": "2026-12-06T12:46:35.301Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-FilterTemplateValue.md": {
       "sourceHash": "9f97391af3e4178bdefe82fa4b3a86b3c4186a69a41304fe9aa2e8a6f6bdc9bb",
