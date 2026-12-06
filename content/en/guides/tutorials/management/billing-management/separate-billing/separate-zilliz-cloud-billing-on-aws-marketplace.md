@@ -116,6 +116,8 @@ Each organization has its own:
 
 For each business unit:
 
+![The Billing page shows an Add Payment Method card when no payment method is bound.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-billing-page-shows-an-add-payment-method-card-when-no-payment-method-is-bound.png "The Billing page shows an Add Payment Method card when no payment method is bound.")
+
 <Procedures>
 
 1. Sign in to [AWS Marketplace](https://aws.amazon.com/marketplace) using the AWS member account for the target billing unit.
@@ -123,8 +125,6 @@ For each business unit:
 1. On Zilliz Cloud, Navigate to the corresponding Zilliz Cloud organization for your target billing unit.
 
 1. On the Zilliz Cloud Billing page, click **+ Add Payment Method**, and then select **Marketplace**. Click **Subscribe Now**.
-
-    ![The Billing page shows an Add Payment Method card when no payment method is bound.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-billing-page-shows-an-add-payment-method-card-when-no-payment-method-is-bound.png "The Billing page shows an Add Payment Method card when no payment method is bound.")
 
     ![The payment method dialog exposes the three Marketplace channels so each organization can bind its own subscription.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-payment-method-dialog-exposes-the-three-marketplace-channels-so-each-organization-can-bind-its-own-subscription.png "The payment method dialog exposes the three Marketplace channels so each organization can bind its own subscription.")
 

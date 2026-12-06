@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-06T08:58:54.660Z",
+  "generated_at": "2026-12-06T10:36:47.472Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "base_app_token": "Ac7xbs2k1ad7bjsCXr0ccHe9nMh",
   "records": [
@@ -6738,7 +6738,7 @@
       "doc_token": "AAqUwQW3qia3akkjfDNc0kwanlh",
       "doc_link": "https://zilliverse.feishu.cn/wiki/AAqUwQW3qia3akkjfDNc0kwanlh",
       "source_file": "AAqUwQW3qia3akkjfDNc0kwanlh.json",
-      "source_hash": "9e8171b82aebaa692c2d7910b472a328bcee3cc9db814276e807764d3e3ccfd9",
+      "source_hash": "d11fa7e10ae3faea564e6923f449d3c7d3114ddcc28ad70c04f75f5fb72eab4b",
       "node_metadata": {
         "requested_token": "AAqUwQW3qia3akkjfDNc0kwanlh",
         "requested_node_token": "AAqUwQW3qia3akkjfDNc0kwanlh",
@@ -6752,15 +6752,15 @@
         "parent_node_token": "Dh6vwCrzYimC7skvDRUcvPi4n2c",
         "node_create_time": "1734071067",
         "obj_create_time": "1734071067",
-        "obj_edit_time": "1796527471",
-        "revision_id": "1232"
+        "obj_edit_time": "1796550667",
+        "revision_id": "1249"
       },
       "node_token": "AAqUwQW3qia3akkjfDNc0kwanlh",
       "origin_node_token": "AAqUwQW3qia3akkjfDNc0kwanlh",
       "obj_token": "PMp4d1c9DobrZzx3fOccneK9nRg",
       "obj_type": "docx",
-      "obj_edit_time": "1796527471",
-      "revision_id": "1232",
+      "obj_edit_time": "1796550667",
+      "revision_id": "1249",
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
@@ -9949,7 +9949,7 @@
       "doc_token": "V7nZwzmpFiOokGksfTqcAcjcnXh",
       "doc_link": "https://zilliverse.feishu.cn/wiki/V7nZwzmpFiOokGksfTqcAcjcnXh",
       "source_file": "V7nZwzmpFiOokGksfTqcAcjcnXh.json",
-      "source_hash": "f17982fa7cd193b415dd51c1c7869cffba3a685c8dacef2369e22d13cb73ff6f",
+      "source_hash": "5b358b11eda11c0d4c86731f218b295367f8441de9157e4074ceb33dce798ec5",
       "node_metadata": {
         "requested_token": "V7nZwzmpFiOokGksfTqcAcjcnXh",
         "requested_node_token": "V7nZwzmpFiOokGksfTqcAcjcnXh",
@@ -9963,15 +9963,15 @@
         "parent_node_token": "ItpQwEBvjix1z5kb5qEcYf0Pngc",
         "node_create_time": "1779171168",
         "obj_create_time": "1779171168",
-        "obj_edit_time": "1796527475",
-        "revision_id": "130"
+        "obj_edit_time": "1796550674",
+        "revision_id": "134"
       },
       "node_token": "V7nZwzmpFiOokGksfTqcAcjcnXh",
       "origin_node_token": "V7nZwzmpFiOokGksfTqcAcjcnXh",
       "obj_token": "QYjpdAfOLoUbLexLaOUcDdxqnPc",
       "obj_type": "docx",
-      "obj_edit_time": "1796527475",
-      "revision_id": "130",
+      "obj_edit_time": "1796550674",
+      "revision_id": "134",
       "publish_targets": [
         "Zilliz.SaaS"
       ],
@@ -9994,7 +9994,7 @@
       "doc_token": "RLu1wO0FpiisJxkkViQcq039nff",
       "doc_link": "https://zilliverse.feishu.cn/wiki/RLu1wO0FpiisJxkkViQcq039nff",
       "source_file": "RLu1wO0FpiisJxkkViQcq039nff.json",
-      "source_hash": "25cc662edd8bbd49bde8407927113a5a9ce506701eded975770362e74b47ac7e",
+      "source_hash": "46e1b28a616777dd52a07292fe182d809b5713a80c0d00441706b0d10fa9ad01",
       "node_metadata": {
         "requested_token": "RLu1wO0FpiisJxkkViQcq039nff",
         "requested_node_token": "RLu1wO0FpiisJxkkViQcq039nff",
@@ -10008,15 +10008,15 @@
         "parent_node_token": "ItpQwEBvjix1z5kb5qEcYf0Pngc",
         "node_create_time": "1778575051",
         "obj_create_time": "1778575051",
-        "obj_edit_time": "1796527480",
-        "revision_id": "713"
+        "obj_edit_time": "1796550675",
+        "revision_id": "716"
       },
       "node_token": "RLu1wO0FpiisJxkkViQcq039nff",
       "origin_node_token": "RLu1wO0FpiisJxkkViQcq039nff",
       "obj_token": "UZ7zd96hAoYQbFxP4yNc9rq1nLc",
       "obj_type": "docx",
-      "obj_edit_time": "1796527480",
-      "revision_id": "713",
+      "obj_edit_time": "1796550675",
+      "revision_id": "716",
       "publish_targets": [
         "Zilliz.SaaS"
       ],

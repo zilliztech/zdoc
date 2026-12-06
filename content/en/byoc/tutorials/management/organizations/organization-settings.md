@@ -44,8 +44,6 @@ If you need multiple organizations, please [submit a support ticket](http://supp
 
 ![The All Organizations page lists every organization you belong to, including newly created ones.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-all-organizations-page-lists-every-organization-you-belong-to-including-newly-created-ones.png "The All Organizations page lists every organization you belong to, including newly created ones.")
 
-![The Create Organization dialog takes a display name and adds the new organization to your list.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-create-organization-dialog-takes-a-display-name-and-adds-the-new-organization-to-your-list.png "The Create Organization dialog takes a display name and adds the new organization to your list.")
-
 <Procedures>
 
 1. Navigate to the organization list.
@@ -53,6 +51,8 @@ If you need multiple organizations, please [submit a support ticket](http://supp
 1. Click **+ Organization**.
 
 1. Enter the organization name and click **Create**.
+
+    ![The Create Organization dialog takes a display name and adds the new organization to your list.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-create-organization-dialog-takes-a-display-name-and-adds-the-new-organization-to-your-list.png "The Create Organization dialog takes a display name and adds the new organization to your list.")
 
 </Procedures>
 
@@ -122,7 +122,7 @@ If maintenance runs past your preferred window, it will continue until completio
 
 7 days before scheduled maintenance, you will see a notification on the **Cluster Overview** page in the web console.
 
-![Czaab7qPaoElX6xVizQcEiwznmh](https://zdoc-images.s3.us-west-2.amazonaws.com/czaab7qpaoelx6xvizqceiwznmh.png "Czaab7qPaoElX6xVizQcEiwznmh")
+![A scheduled-maintenance banner on the cluster Overview offers upgrade now, defer seven days, or no action.](https://zdoc-images.s3.us-west-2.amazonaws.com/a-scheduled-maintenance-banner-on-the-cluster-overview-offers-upgrade-now-defer-seven-days-or-no-action.png "A scheduled-maintenance banner on the cluster Overview offers upgrade now, defer seven days, or no action.")
 
 - For **Organization Owners** and **Project Admins**, you can choose to:
 

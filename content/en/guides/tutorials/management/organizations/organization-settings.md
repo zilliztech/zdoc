@@ -44,8 +44,6 @@ If you need multiple organizations, please [submit a support ticket](http://supp
 
 ![The All Organizations page lists every organization you belong to, including newly created ones.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-all-organizations-page-lists-every-organization-you-belong-to-including-newly-created-ones.png "The All Organizations page lists every organization you belong to, including newly created ones.")
 
-![The Create Organization dialog takes a display name and adds the new organization to your list.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-create-organization-dialog-takes-a-display-name-and-adds-the-new-organization-to-your-list.png "The Create Organization dialog takes a display name and adds the new organization to your list.")
-
 <Procedures>
 
 1. Navigate to the organization list.
@@ -53,6 +51,8 @@ If you need multiple organizations, please [submit a support ticket](http://supp
 1. Click **+ Organization**.
 
 1. Enter the organization name and click **Create**.
+
+    ![The Create Organization dialog takes a display name and adds the new organization to your list.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-create-organization-dialog-takes-a-display-name-and-adds-the-new-organization-to-your-list.png "The Create Organization dialog takes a display name and adds the new organization to your list.")
 
 </Procedures>
 
@@ -64,6 +64,8 @@ You can rename an organization in either of the following ways:
 
 - Rename an organization on the organization list page:
 
+    ![An organization card menu offers Rename and Leave directly from the organization list.](https://zdoc-images.s3.us-west-2.amazonaws.com/an-organization-card-menu-offers-rename-and-leave-directly-from-the-organization-list.png "An organization card menu offers Rename and Leave directly from the organization list.")
+
     <Procedures>
 
     1. Navigate to the organization list page.
@@ -71,8 +73,6 @@ You can rename an organization in either of the following ways:
     1. Click on the **...** button of your target organization.
 
     1. Click **Rename**.
-
-        ![An organization card menu offers Rename and Leave directly from the organization list.](https://zdoc-images.s3.us-west-2.amazonaws.com/an-organization-card-menu-offers-rename-and-leave-directly-from-the-organization-list.png "An organization card menu offers Rename and Leave directly from the organization list.")
 
     </Procedures>
 
@@ -86,9 +86,9 @@ You can rename an organization in either of the following ways:
 
     1. In the **Organization Information** area, click **Edit**.
 
-        ![Rename Organization dialog with the organization name](https://zdoc-images.s3.us-west-2.amazonaws.com/rename-organization-dialog-with-the-organization-name.png "Rename Organization dialog with the organization name")
+    1. Rename the organization and click **Save**.
 
-    1. Rename the organization and click **Confirm**.
+        ![Rename Organization dialog with the organization name](https://zdoc-images.s3.us-west-2.amazonaws.com/rename-organization-dialog-with-the-organization-name.png "Rename Organization dialog with the organization name")
 
     </Procedures>
 
@@ -104,11 +104,11 @@ To view the current time zone, you can either be an Organization Owner or an Org
 
 1. Navigate to the **Organizations Settings** page.
 
-1. In the **Time Zone** area, click **Edit**.
-
-    ![Edit System Time Zone dialog with the time zone selector](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-system-time-zone-dialog-with-the-time-zone-selector.png "Edit System Time Zone dialog with the time zone selector")
+1. In the **System Time Zone** area, click **Edit**.
 
 1. Select your preferred system time zone and click **Save**.
+
+    ![Edit System Time Zone dialog with the time zone selector](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-system-time-zone-dialog-with-the-time-zone-selector.png "Edit System Time Zone dialog with the time zone selector")
 
 </Procedures>
 
@@ -144,7 +144,7 @@ If maintenance runs past your preferred window, it will continue until completio
 
 7 days before scheduled maintenance, you will see a notification on the **Cluster Overview** page in the web console.
 
-![Czaab7qPaoElX6xVizQcEiwznmh](https://zdoc-images.s3.us-west-2.amazonaws.com/czaab7qpaoelx6xvizqceiwznmh.png "Czaab7qPaoElX6xVizQcEiwznmh")
+![A scheduled-maintenance banner on the cluster Overview offers upgrade now, defer seven days, or no action.](https://zdoc-images.s3.us-west-2.amazonaws.com/a-scheduled-maintenance-banner-on-the-cluster-overview-offers-upgrade-now-defer-seven-days-or-no-action.png "A scheduled-maintenance banner on the cluster Overview offers upgrade now, defer seven days, or no action.")
 
 - For **Organization Owners** and **Project Admins**, you can choose to:
 
