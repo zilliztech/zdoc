@@ -44,6 +44,11 @@ function drivePlacementAncestryTokens(sourceRoot) {
   return new Set([...structuralTokens].filter(token => referencedTokens.has(token)));
 }
 
+function isEnglishSharedOutputScope(root, outputRoot) {
+  const rel = path.relative(root, outputRoot).split(path.sep).join('/');
+  return /^(?:tmp\/docs-tooling\/en\/[^/]+\/)?(?:content\/en\/(?:guides|byoc)|i18n\/ja-JP\/docusaurus-plugin-content-docs(?:-byoc)?)(?:\/|$)/.test(rel);
+}
+
 function cleanupRemovedIncrementalRecords({
   plan,
   docSourceDir,
@@ -52,6 +57,8 @@ function cleanupRemovedIncrementalRecords({
   determineFilePath = null,
   preservePlacementAncestry = false,
   currentRecords = [],
+  activeSharedState = undefined,
+  activeOutputPaths = [],
 }) {
   const root = path.resolve(cwd);
   const sourceRoot = path.resolve(docSourceDir);
@@ -60,9 +67,72 @@ function cleanupRemovedIncrementalRecords({
     throw new Error('Incremental reconciliation directories must stay inside the workspace');
   }
 
+  const sharedRouting = require('./sharedPageRouting');
+  const resolvedActive = activeSharedState === undefined
+    ? (isEnglishSharedOutputScope(root, outputRoot) ? sharedRouting.readActiveState(root) : null)
+    : activeSharedState;
+  const resolvedOutputPaths = resolvedActive?.pages?.length
+    ? [...new Set([
+      ...(Array.isArray(activeOutputPaths) ? activeOutputPaths : []),
+      ...sharedRouting.readActiveOutputPaths(root, resolvedActive),
+    ])]
+    : [];
+
   const currentIds = new Set(require('./canonicalLinkAuditor').canonicalRecordsFrom(currentRecords).map(record => record.record_id));
+  const fallbackTargetsByRecord = new Map();
   for (const record of plan?.removed_records || []) {
     if (currentIds.has(record.record_id)) throw new Error(`Refusing cleanup of still canonical record ${record.record_id}: source transition is not removal`);
+    const recordTokens = [record.doc_token, record.node_token, record.origin_node_token, record.obj_token].filter(Boolean);
+    const recordedOutputs = record.output_paths || [];
+    const fallbackOutputs = [];
+    if (recordedOutputs.length === 0 && recordTokens.length > 0 && determineFilePath && fs.existsSync(outputRoot)) {
+      // Older snapshots recorded no output paths; resolve every candidate BEFORE any deletion.
+      for (const token of new Set(recordTokens)) {
+        try {
+          const relativePath = determineFilePath(token, outputRoot);
+          const outputPath = path.resolve(outputRoot, relativePath);
+          if (!isInsideOrEqual(outputRoot, outputPath)) throw new Error('Token lookup escaped output directory');
+          if (fs.existsSync(outputPath)) fallbackOutputs.push({ token, outputPath });
+        } catch (error) {
+          if (!/Cannot find file for token/.test(error.message)) throw error;
+        }
+      }
+    }
+    fallbackTargetsByRecord.set(record, fallbackOutputs);
+
+    if (resolvedActive?.pages?.length) {
+      sharedRouting.assertFeishuWriteAllowed({
+        active: resolvedActive,
+        recordId: record.record_id,
+        slug: record.slug,
+        knownOutputPaths: resolvedOutputPaths,
+      });
+      for (const token of recordTokens) {
+        sharedRouting.assertFeishuWriteAllowed({
+          active: resolvedActive,
+          token,
+          knownOutputPaths: resolvedOutputPaths,
+        });
+      }
+      for (const relativePath of recordedOutputs) {
+        const absolutePath = path.resolve(root, ...String(relativePath).split('/'));
+        sharedRouting.assertFeishuWriteAllowed({
+          active: resolvedActive,
+          outputPath: sharedRouting.canonicalSharedOutputPath(absolutePath, root),
+          existingFrontMatterToken: sharedRouting.extractFrontMatterToken(absolutePath),
+          knownOutputPaths: resolvedOutputPaths,
+        });
+      }
+      for (const { token, outputPath } of fallbackOutputs) {
+        sharedRouting.assertFeishuWriteAllowed({
+          active: resolvedActive,
+          token,
+          outputPath: sharedRouting.canonicalSharedOutputPath(outputPath, root),
+          existingFrontMatterToken: sharedRouting.extractFrontMatterToken(outputPath),
+          knownOutputPaths: resolvedOutputPaths,
+        });
+      }
+    }
   }
   const removedSources = [];
   const removedOutputs = [];
@@ -97,20 +167,11 @@ function cleanupRemovedIncrementalRecords({
         fs.rmSync(outputPath, { force: true });
         removedOutputs.push(path.relative(root, outputPath).split(path.sep).join('/'));
       }
-    } else if (recordTokens.length > 0 && determineFilePath && fs.existsSync(outputRoot)) {
-      // Older snapshots recorded no output paths; the generated frontmatter may
-      // carry any alias of the record (the wiki node token for a docx Base link).
-      for (const token of new Set(recordTokens)) {
-        try {
-          const relativePath = determineFilePath(token, outputRoot);
-          const outputPath = path.resolve(outputRoot, relativePath);
-          if (!isInsideOrEqual(outputRoot, outputPath)) throw new Error('Token lookup escaped output directory');
-          if (fs.existsSync(outputPath)) {
-            fs.rmSync(outputPath, { force: true });
-            removedOutputs.push(path.relative(root, outputPath).split(path.sep).join('/'));
-          }
-        } catch (error) {
-          if (!/Cannot find file for token/.test(error.message)) throw error;
+    } else {
+      for (const { outputPath } of fallbackTargetsByRecord.get(record) || []) {
+        if (fs.existsSync(outputPath)) {
+          fs.rmSync(outputPath, { force: true });
+          removedOutputs.push(path.relative(root, outputPath).split(path.sep).join('/'));
         }
       }
     }

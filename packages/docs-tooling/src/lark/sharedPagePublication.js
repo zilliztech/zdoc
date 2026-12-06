@@ -5,7 +5,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const yaml = require('js-yaml')
 const {digest, regularBytes, pendingSourceSnapshot, git, snapshotPath, publicationPath, gitInventory, baselineOutputPaths} = require('./sharedPageFetch')
-const {validateSharedReceipt, validateSharedSnapshotRecord, validateActiveState} = require('./sharedPageRouting')
+const {validateSharedReceipt, validateSharedSnapshotRecord, validateActiveState, safeHandoffPath} = require('./sharedPageRouting')
 const hashSnapshot = snapshot => require('./sourceCompleteness').hashSnapshot(snapshot)
 const MANIFEST = 'generated/en/manifests/shared-pages/guides'
 const EFFECTIVE = 'packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-effective.json'
@@ -84,6 +84,9 @@ function effectiveSnapshot(candidate, handoff) {
       const record = snapshot.records.find(row => row.record_id === outcome.record_id)
       check(record && equal(record.shared_page, outcome.identity), 'observed successful identity mismatch')
       record.output_paths = outcome.outputs.map(o => o.path).sort()
+    } else if (outcome.status === 'retired') {
+      snapshot.records = snapshot.records.filter(row => row.record_id !== outcome.record_id)
+      snapshot.navigation_records = snapshot.navigation_records.filter(row => row.record_id !== outcome.record_id)
     } else {
       snapshot.records = snapshot.records.filter(row => row.record_id !== outcome.record_id)
       snapshot.navigation_records = snapshot.navigation_records.filter(row => row.record_id !== outcome.record_id)
@@ -96,6 +99,13 @@ function effectiveSnapshot(candidate, handoff) {
       }
     }
   }
+  const liveSharedPages = new Set(snapshot.records.filter(row => row.source_kind === 'shared-page').map(row => row.shared_page.page))
+  const retiredSharedPages = [...new Set([
+    ...(previous?.retired_shared_pages || []),
+    ...handoff.bundle.outcomes.filter(row => row.status === 'retired').map(row => row.page),
+  ])].filter(page => page && !liveSharedPages.has(page)).sort()
+  if (retiredSharedPages.length) snapshot.retired_shared_pages = retiredSharedPages
+  else delete snapshot.retired_shared_pages
   snapshot.records.sort((a, b) => a.record_id.localeCompare(b.record_id))
   snapshot.navigation_records.sort((a, b) => a.table_id.localeCompare(b.table_id) || a.order - b.order || a.record_id.localeCompare(b.record_id))
   snapshot.table_digests = Object.fromEntries([...new Set(snapshot.navigation_records.map(row => row.table_id))].sort().map(id =>
@@ -109,12 +119,28 @@ function effectiveSnapshot(candidate, handoff) {
     && equal(stripPublicationVolatile(snapshot), stripPublicationVolatile(previous))) snapshot.generated_at = previous.generated_at
   return snapshot
 }
+function assertSafeWorkspaceRelativePath(workspace, relative) {
+  check(typeof relative === 'string' && safeHandoffPath(relative), `unsafe workspace path: ${String(relative)}`)
+  const root = path.resolve(workspace)
+  let current = root
+  for (const part of relative.split('/')) {
+    current = path.join(current, part)
+    let stat = null
+    try { stat = fs.lstatSync(current) } catch { stat = null }
+    if (stat) check(!stat.isSymbolicLink(), `symlink path forbidden: ${relative}`)
+  }
+  const resolved = path.resolve(root, ...relative.split('/'))
+  check(resolved.startsWith(`${root}${path.sep}`), `workspace path escape: ${relative}`)
+  return resolved
+}
 function finalizePublication({workspace, handoff, candidate}) {
   if (!handoff) return null
   if (handoff.continuation) return finalizeContinuation({workspace, handoff, candidate})
   const groupConfig = sharedGroupConfig(handoff.group ?? 'guides'), manifestDir = groupConfig.manifestDir
   const {bundle, files} = handoff, snapshot = effectiveSnapshot(candidate, handoff)
   const fallbacks = []
+  const retiredPages = []
+  const retiredReceiptRemovals = []
   // Read and verify every byte before writing any new authority.
   const receipts = [], baselineReceipts = [], regeneration = {}
   for (const outcome of bundle.outcomes) {
@@ -146,6 +172,37 @@ function finalizePublication({workspace, handoff, candidate}) {
         regeneration[outcome.record_id] = outcome.regeneration
       }
       receipts.push([record.shared_page.record, receipt])
+    } else if (outcome.status === 'retired') {
+      const prior = bundle.preparation.previous_snapshot?.records?.find(row => row.record_id === outcome.record_id)
+      check(prior && prior.release_channel === 'retire-in-next', `retired record missing or not previously RETIRE-IN-NEXT: ${outcome.record_id}`)
+      const expectedReceipt = `${manifestDir}/${outcome.page}.json`
+      check(typeof outcome.removed_receipt === 'string' && outcome.removed_receipt === expectedReceipt, `invalid retired receipt path: ${outcome.removed_receipt}`)
+      assertSafeWorkspaceRelativePath(workspace, expectedReceipt)
+      if (git(workspace, ['ls-tree', bundle.dev_commit, '--', expectedReceipt]).length) {
+        let baselineReceipt = null
+        try { baselineReceipt = JSON.parse(git(workspace, ['show', `${bundle.dev_commit}:${expectedReceipt}`]).toString('utf8')) }
+        catch { baselineReceipt = null }
+        check(baselineReceipt?.channel === 'retire-in-next', `baseline receipt disagrees with RETIRE-IN-NEXT for ${outcome.record_id}`)
+      }
+      const expectedRemovedOutputs = Array.isArray(prior.output_paths) ? [...prior.output_paths].sort() : []
+      check(
+        expectedRemovedOutputs.length > 0 && Array.isArray(outcome.removed_outputs)
+          && outcome.removed_outputs.length === expectedRemovedOutputs.length
+          && outcome.removed_outputs.every(filePath => typeof filePath === 'string' && outputPathPattern(groupConfig.group).test(filePath))
+          && equal([...outcome.removed_outputs].sort(), expectedRemovedOutputs),
+        `retired output set mismatch for ${outcome.record_id}`,
+      )
+      for (const removedOutput of expectedRemovedOutputs) {
+        const resolvedOutput = assertSafeWorkspaceRelativePath(workspace, removedOutput)
+        check(!fs.existsSync(resolvedOutput), `retired output still present in workspace: ${removedOutput}`)
+      }
+      retiredReceiptRemovals.push(expectedReceipt)
+      retiredPages.push({
+        page: outcome.page,
+        record: outcome.record_id,
+        removed_outputs: expectedRemovedOutputs,
+        removed_receipt: expectedReceipt,
+      })
     } else {
       const record = bundle.preparation.previous_snapshot?.records?.find(row => row.record_id === outcome.record_id)
       for (const output of outcome.baseline.outputs) {
@@ -180,9 +237,9 @@ function finalizePublication({workspace, handoff, candidate}) {
   if (replayAuthority) check(replayPublication?.schema_version === 1
     && replayPublication.effective_sha256 === hashSnapshot(bundle.preparation.previous_snapshot), 'reused baseline authority mismatch')
   const publication = {schema_version: 1, dev_commit: bundle.dev_commit, observed_sha256: hashSnapshot(candidate),
-    effective_sha256: hashSnapshot(snapshot), active: bundle.effective_active, cache_eligible: bundle.outcomes.every(row => row.status === 'success' || row.status === 'reused'),
+    effective_sha256: hashSnapshot(snapshot), active: bundle.effective_active, cache_eligible: bundle.outcomes.every(row => ['success', 'reused', 'retired'].includes(row.status)),
     baseline_snapshot: bundle.previous_snapshot_file ? files.get(bundle.previous_snapshot_file).toString('utf8') : null,
-    fallbacks, alias_evidence: bundle.preparation.alias_evidence, regeneration}
+    fallbacks, ...(retiredPages.length ? {retired_pages: retiredPages} : {}), alias_evidence: bundle.preparation.alias_evidence, regeneration}
   // A clean assembly checkout has no dev-owned receipt directory. The bundle
   // binds these exact bytes to the pinned baseline; never reserialize old receipts.
   for (const [file, bytes] of baselineReceipts) {
@@ -190,7 +247,11 @@ function finalizePublication({workspace, handoff, candidate}) {
     fs.mkdirSync(path.dirname(destination), {recursive: true}); fs.writeFileSync(destination, bytes)
   }
   for (const [file, receipt] of receipts) put(workspace, file, receipt)
+  for (const receiptRel of retiredReceiptRemovals) {
+    fs.rmSync(assertSafeWorkspaceRelativePath(workspace, receiptRel), {force: true})
+  }
   if (bundle.effective_active.pages.length) put(workspace, `${manifestDir}/active.json`, bundle.effective_active)
+  else fs.rmSync(assertSafeWorkspaceRelativePath(workspace, `${manifestDir}/active.json`), {force: true})
   if (replayAuthority && replayPublication.effective_sha256 === publication.effective_sha256) {
     const destination = path.join(workspace, `${manifestDir}/_publication.json`)
     fs.mkdirSync(path.dirname(destination), {recursive: true}); fs.writeFileSync(destination, replayAuthority)
@@ -233,6 +294,7 @@ function publishedEvidence(workspace, snapshot, {verifyFiles = true, files = nul
     check(Object.keys(proofs).every(id => receipts.has(id)), 'extra regeneration evidence')
     active = validateActiveState(authority.active)
     if (authority.active.pages.length) check(equal(readJson(workspace, `${manifestDir}/active.json`), authority.active), 'active state mismatch')
+    else check(!existsFile(`${manifestDir}/active.json`), 'active state file must not exist when all shared pages are retired')
     const oldSnapshot = authority.baseline_snapshot ? JSON.parse(authority.baseline_snapshot) : null
     if (authority.baseline_snapshot) check(git(workspace, ['show', `${authority.dev_commit}:${groupConfig.snapshotPath}`]).toString('utf8') === authority.baseline_snapshot, 'activation baseline snapshot mismatch')
     let oldActive = {schema_version: 1, pages: []}
@@ -241,7 +303,42 @@ function publishedEvidence(workspace, snapshot, {verifyFiles = true, files = nul
     if (exists) oldActive = validateActiveState(JSON.parse(git(workspace, ['show', `${authority.dev_commit}:${oldActivePath}`])))
     aliases.authenticate({workspace, devCommit: authority.dev_commit, evidence: authority.alias_evidence, git, group: groupConfig.group})
     const recovered = aliases.recover({active: oldActive, previousSnapshot: oldSnapshot, evidence: authority.alias_evidence, recordIds: authority.active.pages.map(entry => entry.record), group: groupConfig.group})
-    for (const old of oldActive.pages) aliases.verifyEnrichment(old, authority.active.pages.find(entry => entry.record === old.record), recovered.aliases[old.record] || [])
+    const retiredList = Array.isArray(authority.retired_pages) ? authority.retired_pages : []
+    const retiredByRecord = new Map()
+    for (const retired of retiredList) {
+      check(retired && typeof retired.record === 'string' && typeof retired.page === 'string' && !retiredByRecord.has(retired.record), 'invalid retired page entry')
+      const wasActive = oldActive.pages.find(old => old.record === retired.record && old.page === retired.page)
+      check(wasActive, `retired page was not active in baseline: ${retired.record}`)
+      check(!authority.active.pages.some(entry => entry.record === retired.record), `retired page still present in active.json: ${retired.record}`)
+      check(!snapshot.records.some(row => row.record_id === retired.record), `retired page still present in snapshot: ${retired.record}`)
+      const oldRecord = oldSnapshot?.records?.find(row => row.record_id === retired.record)
+      check(oldRecord && oldRecord.release_channel === 'retire-in-next', `retired page was not previously RETIRE-IN-NEXT: ${retired.record}`)
+      const oldReceiptPath = `${manifestDir}/${retired.page}.json`
+      check(retired.removed_receipt === oldReceiptPath, `retired receipt path mismatch: ${retired.record}`)
+      const expectedOldOutputs = Array.isArray(oldRecord.output_paths) ? [...oldRecord.output_paths].sort() : []
+      check(expectedOldOutputs.length > 0 && Array.isArray(retired.removed_outputs) && equal([...retired.removed_outputs].sort(), expectedOldOutputs),
+        `retired outputs mismatch: ${retired.record}`)
+      if (git(workspace, ['ls-tree', authority.dev_commit, '--', oldReceiptPath]).length) {
+        let oldReceiptParsed = null
+        try {
+          oldReceiptParsed = JSON.parse(git(workspace, ['show', `${authority.dev_commit}:${oldReceiptPath}`]).toString('utf8'))
+        } catch {
+          oldReceiptParsed = null
+        }
+        check(oldReceiptParsed?.channel === 'retire-in-next', `retired receipt was not previously RETIRE-IN-NEXT: ${retired.record}`)
+      }
+      if (verifyFiles) {
+        check(!existsFile(oldReceiptPath), `retired receipt still exists: ${oldReceiptPath}`)
+        for (const oldOutput of expectedOldOutputs) {
+          check(!existsFile(oldOutput), `retired output still exists: ${oldOutput}`)
+        }
+      }
+      retiredByRecord.set(retired.record, retired)
+    }
+    for (const old of oldActive.pages) {
+      if (retiredByRecord.has(old.record)) continue
+      aliases.verifyEnrichment(old, authority.active.pages.find(entry => entry.record === old.record), recovered.aliases[old.record] || [])
+    }
     for (const entry of authority.active.pages) if (!oldActive.pages.some(old => old.record === entry.record)) {
       const record = snapshot.records.find(row => row.record_id === entry.record)
       const previous = oldSnapshot?.records.find(row => row.record_id === entry.record)
