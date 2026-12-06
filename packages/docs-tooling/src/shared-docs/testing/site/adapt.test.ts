@@ -94,6 +94,13 @@ it('detects authored component tags and emits their imports once', async () => {
   expect(await toMdx(result, context)).toHaveProperty('mdx')
 })
 
+it('detects <Grid> components and emits @site/src/components/Grid once', async () => {
+  const result = adapted(page('<Grid columnSize="2">\n\nCard A\n\n</Grid>\n\n<Grid columnSize="2">\n\nCard B\n\n</Grid>'))
+  expect(result.components).toEqual(['Grid'])
+  expect(result.markdown.match(/^import Grid from '@site\/src\/components\/Grid';$/gm)).toHaveLength(1)
+  expect(await toMdx(result, context)).toHaveProperty('mdx')
+})
+
 it('preserves globally registered <UI> tags across paragraphs, lists and NextChannel without emitting an import', async () => {
   const body = [
     'Click <UI>Create Cluster</UI>.',
