@@ -12,13 +12,13 @@
       "next": "2faadf15bc19c2b48fb88e73b70a52176be4f11c"
     },
     "tools": {
-      "zdoc": "01fce45ab48c4fe2fda87cbd2b22f45cc19c08e3"
+      "zdoc": "775b516d213c8ba4666cf88f48141b6caa6799f4"
     },
     "config": {
       "files": [
         {
           "path": "Variables.json",
-          "sha256": "8072f71b11bd788b287e375d7d8db1e2a6d7b2511963843cc4511e04c587438d"
+          "sha256": "273e3eb2dac74d8ca6d1f7df7ad5588104aa75acd0276fd88e3e51457a00e5f7"
         },
         {
           "path": "content/DataImport-BulkWriterOptions.md",
@@ -577,7 +577,7 @@
       "channel": "current",
       "output": {
         "path": "node/Client/Client-MilvusClient.md",
-        "sha256": "44a5daad0e453ac295ca5b9fc4a694a26b9105107747e5f6b25c9584e7be8991"
+        "sha256": "3607cb0af1b590e808d207b31f63d34f5d849ac56ba7dc540eb328800fa538a7"
       }
     },
     {
@@ -2775,7 +2775,7 @@
     },
     {
       "path": "node/Client/Client-MilvusClient.md",
-      "sha256": "44a5daad0e453ac295ca5b9fc4a694a26b9105107747e5f6b25c9584e7be8991"
+      "sha256": "3607cb0af1b590e808d207b31f63d34f5d849ac56ba7dc540eb328800fa538a7"
     },
     {
       "path": "node/Client/Client-checkCompatibility.md",
