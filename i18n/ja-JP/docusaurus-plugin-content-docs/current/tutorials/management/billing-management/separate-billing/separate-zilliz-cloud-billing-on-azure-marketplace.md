@@ -108,13 +108,13 @@ Microsoft Marketplace で Zilliz Cloud の課金を分離するには、各課�
 
 ビジネスユニットごとに、次の手順を実行します。
 
+![支払い方法が紐付けられていない場合、Billing ページに Add Payment Method カードが表示されます。](https://zdoc-images.s3.us-west-2.amazonaws.com/the-billing-page-shows-an-add-payment-method-card-when-no-payment-method-is-bound.png "支払い方法が紐付けられていない場合、Billing ページに Add Payment Method カードが表示されます。")
+
 <Procedures>
 
 1. Zilliz Cloud で、対象の課金単位に対応する Zilliz Cloud 組織に移動します。
 
 1. Zilliz Cloud の課金ページで **+ Add Payment Method** をクリックし、**Marketplace** を選択します。**Subscribe Now** をクリックします。
-
-    ![支払い方法が紐付けられていない場合、Billing ページに Add Payment Method カードが表示されます。](https://zdoc-images.s3.us-west-2.amazonaws.com/the-billing-page-shows-an-add-payment-method-card-when-no-payment-method-is-bound.png "支払い方法が紐付けられていない場合、Billing ページに Add Payment Method カードが表示されます。")
 
     ![支払い方法ダイアログには 3 つの Marketplace チャネルが表示され、各組織が独自のサブスクリプションをバインドできます。](https://zdoc-images.s3.us-west-2.amazonaws.com/the-payment-method-dialog-exposes-the-three-marketplace-channels-so-each-organization-can-bind-its-own-subscription.png "支払い方法ダイアログには 3 つの Marketplace チャネルが表示され、各組織が独自のサブスクリプションをバインドできます。")
 
@@ -197,3 +197,4 @@ Microsoft の課金ビューと Zilliz Cloud の使用量ビューを照合す�
 - Microsoft の請求書 PDF を分離できるかどうかは Microsoft の課金アカウントの種類によって異なり、Zilliz Cloud のアーキテクチャだけでは保証されません。
 
 - コミット済み支出、プライベートオファー、複数の Marketplace サブスクリプション間で共有されるコミットメントなどの商業条件は、Microsoft Sales または Marketplace Operations に確認する必要があります。
+

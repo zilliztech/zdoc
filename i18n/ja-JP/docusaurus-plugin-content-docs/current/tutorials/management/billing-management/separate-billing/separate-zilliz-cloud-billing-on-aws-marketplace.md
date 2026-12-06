@@ -116,6 +116,8 @@ AWS Organizations management account / consolidated bill
 
 各ビジネスユニットについて、次の手順を実行します。
 
+![支払い方法がバインドされていない場合、Billing ページに Add Payment Method カードが表示されます。](https://zdoc-images.s3.us-west-2.amazonaws.com/the-billing-page-shows-an-add-payment-method-card-when-no-payment-method-is-bound.png "支払い方法がバインドされていない場合、Billing ページに Add Payment Method カードが表示されます。")
+
 <Procedures>
 
 1. 対象の請求単位の AWS メンバーアカウントを使用して [AWS Marketplace](https://aws.amazon.com/marketplace) にサインインします。
@@ -123,8 +125,6 @@ AWS Organizations management account / consolidated bill
 1. Zilliz Cloud で、対象の請求単位に対応する Zilliz Cloud 組織に移動します。
 
 1. Zilliz Cloud の Billing ページで **+ Add Payment Method** をクリックし、**Marketplace** を選択します。**Subscribe Now** をクリックします。
-
-    ![支払い方法がバインドされていない場合、Billing ページに Add Payment Method カードが表示されます。](https://zdoc-images.s3.us-west-2.amazonaws.com/the-billing-page-shows-an-add-payment-method-card-when-no-payment-method-is-bound.png "支払い方法がバインドされていない場合、Billing ページに Add Payment Method カードが表示されます。")
 
     ![支払い方法ダイアログには 3 つの Marketplace チャネルが表示され、各組織が独自のサブスクリプションをバインドできます。](https://zdoc-images.s3.us-west-2.amazonaws.com/the-payment-method-dialog-exposes-the-three-marketplace-channels-so-each-organization-can-bind-its-own-subscription.png "支払い方法ダイアログには 3 つの Marketplace チャネルが表示され、各組織が独自のサブスクリプションをバインドできます。")
 
@@ -215,3 +215,4 @@ AWS の請求ビューと Zilliz Cloud の使用状況ビューを突き合わ�
 - AWS 請求書 PDF を分離できるかどうかは、AWS アカウント構造、AWS Organizations の設定、請求構成、および Marketplace 契約条件によって異なります。Zilliz Cloud のアーキテクチャだけでは保証されません。
 
 - コミット済み支出、プライベートオファー、発注書、複数の Marketplace サブスクリプションにまたがる共有コミットメントなどの商取引条件は、AWS Sales または Marketplace Operations に確認してください。
+

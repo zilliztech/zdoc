@@ -44,8 +44,6 @@ Zilliz Cloud にサインアップすると、デフォルトの組織が自動�
 
 ![All Organizations ページには、新しく作成した組織を含め、所属しているすべての組織が一覧表示されます。](https://zdoc-images.s3.us-west-2.amazonaws.com/the-all-organizations-page-lists-every-organization-you-belong-to-including-newly-created-ones.png "All Organizations ページには、新しく作成した組織を含め、所属しているすべての組織が一覧表示されます。")
 
-![Create Organization ダイアログで表示名を入力すると、新しい組織が一覧に追加されます。](https://zdoc-images.s3.us-west-2.amazonaws.com/the-create-organization-dialog-takes-a-display-name-and-adds-the-new-organization-to-your-list.png "Create Organization ダイアログで表示名を入力すると、新しい組織が一覧に追加されます。")
-
 <Procedures>
 
 1. 組織一覧に移動します。
@@ -53,6 +51,8 @@ Zilliz Cloud にサインアップすると、デフォルトの組織が自動�
 1. **+ Organization** をクリックします。
 
 1. 組織名を入力し、**Create** をクリックします。
+
+    ![Create Organization ダイアログで表示名を入力すると、新しい組織が一覧に追加されます。](https://zdoc-images.s3.us-west-2.amazonaws.com/the-create-organization-dialog-takes-a-display-name-and-adds-the-new-organization-to-your-list.png "Create Organization ダイアログで表示名を入力すると、新しい組織が一覧に追加されます。")
 
 </Procedures>
 
@@ -64,6 +64,8 @@ Zilliz Cloud にサインアップすると、デフォルトの組織が自動�
 
 - 組織一覧ページで組織の名前を変更する場合：
 
+    ![組織カードのメニューでは、組織一覧から直接 **Rename** と **Leave** を実行できます。](https://zdoc-images.s3.us-west-2.amazonaws.com/an-organization-card-menu-offers-rename-and-leave-directly-from-the-organization-list.png "組織カードのメニューでは、組織一覧から直接 **Rename** と **Leave** を実行できます。")
+
     <Procedures>
 
     1. 組織一覧ページに移動します。
@@ -71,8 +73,6 @@ Zilliz Cloud にサインアップすると、デフォルトの組織が自動�
     1. 対象の組織の **...** ボタンをクリックします。
 
     1. **Rename** をクリックします。
-
-        ![組織カードのメニューでは、組織一覧から直接 **Rename** と **Leave** を実行できます。](https://zdoc-images.s3.us-west-2.amazonaws.com/an-organization-card-menu-offers-rename-and-leave-directly-from-the-organization-list.png "組織カードのメニューでは、組織一覧から直接 **Rename** と **Leave** を実行できます。")
 
     </Procedures>
 
@@ -86,9 +86,9 @@ Zilliz Cloud にサインアップすると、デフォルトの組織が自動�
 
     1. **Organization Information** エリアで **Edit** をクリックします。
 
-        ![組織名が表示された Rename Organization ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/rename-organization-dialog-with-the-organization-name.png "組織名が表示された Rename Organization ダイアログ")
+    1. 組織の名前を変更し、**Save** をクリックします。
 
-    1. 組織の名前を変更し、**Confirm** をクリックします。
+        ![組織名が表示された Rename Organization ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/rename-organization-dialog-with-the-organization-name.png "組織名が表示された Rename Organization ダイアログ")
 
     </Procedures>
 
@@ -104,11 +104,11 @@ Zilliz Cloud にサインアップすると、デフォルトの組織が自動�
 
 1. **Organizations Settings** ページに移動します。
 
-1. **Time Zone** エリアで **Edit** をクリックします。
-
-    ![タイムゾーンセレクターが表示された Edit System Time Zone ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-system-time-zone-dialog-with-the-time-zone-selector.png "タイムゾーンセレクターが表示された Edit System Time Zone ダイアログ")
+1. **System Time Zone** エリアで **Edit** をクリックします。
 
 1. 希望するシステムタイムゾーンを選択し、**Save** をクリックします。
+
+    ![タイムゾーンセレクターが表示された Edit System Time Zone ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-system-time-zone-dialog-with-the-time-zone-selector.png "タイムゾーンセレクターが表示された Edit System Time Zone ダイアログ")
 
 </Procedures>
 
@@ -144,7 +144,7 @@ Zilliz Cloud にサインアップすると、デフォルトの組織が自動�
 
 予定メンテナンスの 7 日前になると、Web コンソールの **クラスター Overview** ページに通知が表示されます。
 
-![Czaab7qPaoElX6xVizQcEiwznmh](https://zdoc-images.s3.us-west-2.amazonaws.com/czaab7qpaoelx6xvizqceiwznmh.png "Czaab7qPaoElX6xVizQcEiwznmh")
+![クラスターの Overview ページに表示される予定メンテナンスのバナーでは、今すぐアップグレードするか、7 日間延期するか、何も行わないかを選択できます](https://zdoc-images.s3.us-west-2.amazonaws.com/a-scheduled-maintenance-banner-on-the-cluster-overview-offers-upgrade-now-defer-seven-days-or-no-action.png "クラスターの Overview ページに表示される予定メンテナンスのバナーでは、今すぐアップグレードするか、7 日間延期するか、何も行わないかを選択できます")
 
 - **Organization Owners** と **Project Admins** の場合は、次のいずれかを選択できます：
 
@@ -189,7 +189,6 @@ Zilliz Cloud にサインアップすると、デフォルトの組織が自動�
 1. ポップアップウィンドウの指示に従い、ボタンをクリックして組織の削除を完了します。
 
 </Procedures>
-
 
 <Admonition type="danger" title="Danger">
 

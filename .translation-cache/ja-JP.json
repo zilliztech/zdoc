@@ -1431,9 +1431,9 @@
       "translatedAt": "2026-11-10T13:08:08.036Z"
     },
     "content/en/byoc/tutorials/management/organizations/organization-settings.md": {
-      "sourceHash": "713ca802e62ec9b08ec95af99c6af7ab693ba59481a08c934e048555308569fd",
+      "sourceHash": "03d7b2503339084f40cb7f2144a1889e6d2f65466a5a60618b49bf9a22d18a17",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/organizations/organization-settings.md",
-      "translatedAt": "2026-12-06T11:01:01.770Z"
+      "translatedAt": "2026-12-06T12:45:29.375Z"
     },
     "content/en/byoc/tutorials/management/organizations/use-recycle-bin.md": {
       "sourceHash": "76558b66f44a49e77c337d2c23cda058083409331b45ae549ca3b5f482f5ad9f",
@@ -2836,14 +2836,14 @@
       "translatedAt": "2026-09-19T14:19:41.492Z"
     },
     "content/en/guides/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace.md": {
-      "sourceHash": "39bc12485ecc59125dac81755da72870fc4d344bcdc22f4f00ed1fa59953d346",
+      "sourceHash": "065ba665f696adc2550d8728e705005f4f21923ba15e2169851f3918f11a0332",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace.md",
-      "translatedAt": "2026-12-06T11:01:01.770Z"
+      "translatedAt": "2026-12-06T12:45:29.375Z"
     },
     "content/en/guides/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-azure-marketplace.md": {
-      "sourceHash": "c2db33b876ec0980a5c1010dc4836c44e5f6937b41bc8528d616777a3e4a760a",
+      "sourceHash": "a440cf898b9ce7539f690efd710fd9418e41b0d1a5f113293205a5e49bcd71d7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-azure-marketplace.md",
-      "translatedAt": "2026-12-06T11:01:01.770Z"
+      "translatedAt": "2026-12-06T12:45:29.375Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/advance-pay.md": {
       "sourceHash": "5a246f73dd3764a45a7913bae57d9ced59104cdc8a56f6d26dc63944b34743d4",
@@ -3296,9 +3296,9 @@
       "translatedAt": "2026-09-19T14:25:42.714Z"
     },
     "content/en/guides/tutorials/management/organizations/organization-settings.md": {
-      "sourceHash": "8ca3410d065358708ab6b5220f5947439ea164dd276408e809e22600c05ad32c",
+      "sourceHash": "a17711420948c99d7135f85917595567c335736161601c90f2c406a657f88010",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/organizations/organization-settings.md",
-      "translatedAt": "2026-12-06T11:01:01.770Z"
+      "translatedAt": "2026-12-06T12:45:29.375Z"
     },
     "content/en/guides/tutorials/management/organizations/use-recycle-bin.md": {
       "sourceHash": "f6f0884151582cba176f520e1df05ab5222afd35fc9b7d5a1337d1434f3bdad2",

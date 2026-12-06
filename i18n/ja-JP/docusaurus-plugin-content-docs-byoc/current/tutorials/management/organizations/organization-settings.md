@@ -44,8 +44,6 @@ Zilliz Cloud にサインアップすると、デフォルトの組織が作成�
 
 ![All Organizations ページには、新しく作成した組織を含め、所属しているすべての組織が一覧表示されます。](https://zdoc-images.s3.us-west-2.amazonaws.com/the-all-organizations-page-lists-every-organization-you-belong-to-including-newly-created-ones.png "All Organizations ページには、新しく作成した組織を含め、所属しているすべての組織が一覧表示されます。")
 
-![Create Organization ダイアログで表示名を入力すると、新しい組織が一覧に追加されます。](https://zdoc-images.s3.us-west-2.amazonaws.com/the-create-organization-dialog-takes-a-display-name-and-adds-the-new-organization-to-your-list.png "Create Organization ダイアログで表示名を入力すると、新しい組織が一覧に追加されます。")
-
 <Procedures>
 
 1. 組織一覧に移動します。
@@ -53,6 +51,8 @@ Zilliz Cloud にサインアップすると、デフォルトの組織が作成�
 1. **+ Organization** をクリックします。
 
 1. 組織名を入力し、**Create** をクリックします。
+
+    ![Create Organization ダイアログで表示名を入力すると、新しい組織が一覧に追加されます。](https://zdoc-images.s3.us-west-2.amazonaws.com/the-create-organization-dialog-takes-a-display-name-and-adds-the-new-organization-to-your-list.png "Create Organization ダイアログで表示名を入力すると、新しい組織が一覧に追加されます。")
 
 </Procedures>
 
@@ -122,7 +122,7 @@ Zilliz Cloud にサインアップすると、デフォルトの組織が作成�
 
 スケジュールされたメンテナンスの 7 日前に、Web コンソールの **クラスター Overview** ページに通知が表示されます。
 
-![Czaab7qPaoElX6xVizQcEiwznmh](https://zdoc-images.s3.us-west-2.amazonaws.com/czaab7qpaoelx6xvizqceiwznmh.png "Czaab7qPaoElX6xVizQcEiwznmh")
+![クラスターの Overview ページのスケジュール済みメンテナンスバナーでは、今すぐアップグレードするか、7 日間延期するか、何も行わないかを選択できます。](https://zdoc-images.s3.us-west-2.amazonaws.com/a-scheduled-maintenance-banner-on-the-cluster-overview-offers-upgrade-now-defer-seven-days-or-no-action.png "クラスターの Overview ページのスケジュール済みメンテナンスバナーでは、今すぐアップグレードするか、7 日間延期するか、何も行わないかを選択できます。")
 
 - **Organization Owners** および **Project Admins** の場合は、次のいずれかを選択できます。
 
