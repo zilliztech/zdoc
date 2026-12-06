@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+  "sourceCommit": "9da6a74a55e4acef372a4098bc3367580aecdad2",
   "records": [
     {
       "manual": "cli",
@@ -3635,7 +3635,7 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Client/Client-MilvusClient.md",
-      "sourceHash": "44a5daad0e453ac295ca5b9fc4a694a26b9105107747e5f6b25c9584e7be8991"
+      "sourceHash": "3607cb0af1b590e808d207b31f63d34f5d849ac56ba7dc540eb328800fa538a7"
     },
     {
       "manual": "node",
