@@ -73,12 +73,12 @@ function targetsFor(page: string): SharedRenderTarget[] {
   }))
 }
 
-async function buildFixture(master: string, upstream: string, dev: string, page: string, out: string) {
+async function buildFixture(master: string, upstream: string, dev: string, page: string, out: string, targets: SharedRenderTarget[] = targetsFor(page)) {
   let built: readonly BuiltPage[] = []
   let log = ''
   const status = await runBuild({ sharedDocs: join(master, group), repo: upstream, dev, page, out }, text => { log += text }, {
     repositoryRoot: master, onBuilt(outputs) { built = outputs },
-    fetchContext: { page, targets: targetsFor(page), records: [] },
+    fetchContext: { page, targets, records: [] },
     fetcher: { async fetch(url) { throw new Error(`Unexpected network image: ${url}`) } },
   })
   expect(status, log).toBe(0)
@@ -88,7 +88,8 @@ async function buildFixture(master: string, upstream: string, dev: string, page:
 async function fixture(options: { secondEligible?: boolean; missingTarget?: boolean; badDigest?: boolean; mismatchedOutput?: string;
   omittedTarget?: boolean; channelRules?: boolean; openUpdatePages?: readonly string[];
   devInventory?: 'missing' | 'mismatched'; dependencyHref?: string; snapshotMismatch?: 'targets' | 'navigation';
-  malformedYaml?: 'lock.yaml' | 'page.yaml'; nextAliasForSelected?: boolean } = {}) {
+  malformedYaml?: 'lock.yaml' | 'page.yaml'; nextAliasForSelected?: boolean; reverseActive?: boolean;
+  cloudOnlyPage?: string; emptyActive?: boolean } = {}) {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'wp13-replay-')))
   scratch.push(root)
   const repos = Object.fromEntries(['master', 'dev', 'upstream'].map(name => {
@@ -125,7 +126,10 @@ async function fixture(options: { secondEligible?: boolean; missingTarget?: bool
     put(master, `${group}/${file}`, readFileSync(join(toolingRoot, group, file)))
   }
   for (const page of [...pages, 'inactive']) {
-    put(master, `${group}/pages/${page}/page.yaml`, pageYaml(page))
+    const yaml = options.cloudOnlyPage === page
+      ? `schema_version: 1\nsource: {file: site/en/${page}.md}\npublish:\n  - {manual: guides, path: tutorials/${page}}\n`
+      : pageYaml(page)
+    put(master, `${group}/pages/${page}/page.yaml`, yaml)
     put(master, `${group}/pages/${page}/lock.yaml`, lock(page === 'second' && !options.secondEligible ? b : a, b))
   }
   if (options.channelRules) {
@@ -144,13 +148,17 @@ async function fixture(options: { secondEligible?: boolean; missingTarget?: bool
   const acceptedMaster = commit(master, 'Pinned Guides overlay')
   const overlay = git(master, 'ls-files', group).trim().split('\n').map(path => ({ path, sha256: sha256(readFileSync(join(master, path))) }))
   const historicalBuilds = new Map<string, Awaited<ReturnType<typeof buildFixture>>>()
-  for (const page of pages) historicalBuilds.set(page, await buildFixture(master, upstream, dev, page, join(root, `built-${page}`)))
+  for (const page of pages) {
+    const buildTargets = options.cloudOnlyPage === page ? targetsFor(page).slice(0, 1) : targetsFor(page)
+    historicalBuilds.set(page, await buildFixture(master, upstream, dev, page, join(root, `built-${page}`), buildTargets))
+  }
   const active = [], records = [], navigationRecords = []
   for (const page of pages) {
     const path = `${manifests}/${page}.json`
     const recordId = `record-${page}`
     const docLink = `https://github.com/zilliztech/zdoc/tree/master/${group}/pages/${page}`
-    const targets = options.omittedTarget && page === 'first' ? targetsFor(page).slice(0, 1) : targetsFor(page)
+    const targets = (options.omittedTarget && page === 'first') || options.cloudOnlyPage === page
+      ? targetsFor(page).slice(0, 1) : targetsFor(page)
     const snapshotTargets = targets.length === 1 || options.snapshotMismatch === 'targets' && page === 'first'
       ? ['Zilliz.SaaS'] : ['Zilliz.PaaS', 'Zilliz.SaaS']
     const navigation = { record_id: recordId, table_id: 'fixture-table', table_name: 'Guides replay', placement_type: 'canonical',
@@ -190,7 +198,8 @@ async function fixture(options: { secondEligible?: boolean; missingTarget?: bool
       title: options.snapshotMismatch === 'navigation' && page === 'first' ? 'Unapproved navigation title' : navigation.title })
     put(dev, path, json(receipt))
   }
-  put(dev, `${manifests}/active.json`, json({ schema_version: 1, pages: active }))
+  const orderedActive = options.emptyActive ? [] : options.reverseActive ? [...active].reverse() : active
+  put(dev, `${manifests}/active.json`, json({ schema_version: 1, pages: orderedActive }))
   put(dev, guidesSnapshotPath, json({ schema_version: 1, records, navigation_records: navigationRecords,
     table_digests: { 'fixture-table': sha256(JSON.stringify(navigationRecords)) } }))
   const byocDependency = options.dependencyHref ? 'channel: next\n' : ''
@@ -225,10 +234,10 @@ function deploymentFixture(f: Fixture, root = join(f.root, 'trusted')) {
     VDC_JENKINS_EVIDENCE_PROTECTION: 'kernel-read-only-mount' } }
 }
 
-function deploymentPreview(f: Fixture, evidence: ReturnType<typeof deploymentFixture>, out: string, page = 'first') {
+function deploymentPreview(f: Fixture, evidence: ReturnType<typeof deploymentFixture>, out: string, page: string | null = 'first') {
   return spawnSync(process.execPath, [launcher, 'shared-docs', 'promote-guides',
     '--mode', 'preview', '--repo', f.upstream, '--dev', f.dev,
-    '--uat-build', evidence.release.jenkinsBuildIdentity, '--page', page, '--out', out],
+    '--uat-build', evidence.release.jenkinsBuildIdentity, ...(page !== null ? ['--page', page] : []), '--out', out],
   { cwd: f.master, encoding: 'utf8', env: evidence.env })
 }
 
@@ -320,7 +329,7 @@ function jenkinsReplies(data: JenkinsResponses): JenkinsReply[] {
 }
 
 function jenkinsCli(f: Fixture, name: string, replies: JenkinsReply[], options: {
-  number?: string; args?: string[]; env?: NodeJS.ProcessEnv; traceGit?: boolean; mode?: 'preview' | 'prepare'; nodeTlsDebug?: string;
+  number?: string; page?: string | null; args?: string[]; env?: NodeJS.ProcessEnv; traceGit?: boolean; mode?: 'preview' | 'prepare'; nodeTlsDebug?: string;
 } = {}) {
   const preload = join(f.root, options.nodeTlsDebug ? 'block-jenkins-tls.cjs' : 'fake-jenkins-https.cjs')
   const out = join(f.root, name)
@@ -396,7 +405,8 @@ require('node:module').syncBuiltinESMExports()
   }
   const command = spawnSync(process.execPath, ['--require', preload, launcher, 'shared-docs', 'promote-guides',
     '--mode', options.mode ?? 'preview', '--repo', f.upstream, '--dev', f.dev, '--jenkins-build', options.number ?? jenkinsNumber,
-    '--page', 'first', '--out', out, ...options.args ?? []], { cwd: f.master, encoding: 'utf8', env, timeout: 15_000 })
+    ...(options.page === null ? [] : ['--page', options.page ?? 'first']), '--out', out, ...options.args ?? []],
+  { cwd: f.master, encoding: 'utf8', env, timeout: 30_000 })
   const reportPath = join(out, 'promotion-preview.json')
   const report = existsSync(reportPath) ? JSON.parse(readFileSync(reportPath, 'utf8')) : undefined
   const requests = existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').map(line => JSON.parse(line)) : []
@@ -1045,4 +1055,188 @@ it.each(['lock.yaml', 'page.yaml'] as const)('holds the page when committed %s c
   const result = prepare(f, 'first')
   expect(result.command.status).toBe(1)
   expect(existsSync(result.patch)).toBe(false)
+})
+
+it('classifies all active Guides pages deterministically for multi-page --uat-build previews and fast-rejects prepare', async () => {
+  const f = await fixture({ reverseActive: true })
+  const evidence = deploymentFixture(f)
+  const out = join(f.root, 'uat-multipage')
+  const secondOut = join(f.root, 'uat-multipage-repeat')
+  const command = deploymentPreview(f, evidence, out, null)
+  expect(command.status, command.stderr || command.stdout).toBe(0)
+  const repeat = deploymentPreview(f, evidence, secondOut, null)
+  expect(repeat.status, repeat.stderr || repeat.stdout).toBe(0)
+  const raw = readFileSync(join(out, 'promotion-preview.json'), 'utf8')
+  expect(raw).toBe(readFileSync(join(secondOut, 'promotion-preview.json'), 'utf8'))
+  const report = JSON.parse(raw)
+  expect(report).toMatchObject({
+    schema_version: 1,
+    observation: 'uat-evidence',
+    status: 'preview',
+    build: evidence.release.jenkinsBuildIdentity,
+    baseline: { master: f.currentMaster, dev: f.deployed, upstream: f.c },
+    deployment: { status: 'record-validated', record: evidence.release, recordSha256: expect.stringMatching(/^[0-9a-f]{64}$/) },
+    imageLabels: { status: 'pending' },
+    operatorAcceptance: { status: 'pending' },
+    openUpdatePrs: { status: 'unobserved' },
+  })
+  expect(report).not.toHaveProperty('page')
+  expect(report).not.toHaveProperty('comparison')
+  expect(report).not.toHaveProperty('reason')
+  expect(report.pages.map((page: { page: string; status: string }) => [page.page, page.status])).toEqual([
+    ['first', 'eligible'], ['second', 'unnecessary'], ['third', 'blocked'],
+  ])
+  expect(report.pages[0]).toMatchObject({
+    page: 'first', status: 'eligible', lock: { current: f.a, next: f.b }, acceptedNext: f.b,
+    targets: [{ manual: 'guides' }, { manual: 'guides-byoc' }],
+    views: [{ manual: 'guides' }, { manual: 'guides-byoc' }],
+  })
+  for (const view of report.pages[0].views) expect(view.uatViewSha256).toBe(view.candidateProdViewSha256)
+  expect(report.pages[1]).toMatchObject({
+    page: 'second', status: 'unnecessary', lock: { current: f.b, next: f.b }, acceptedNext: f.b,
+    targets: [{ manual: 'guides' }, { manual: 'guides-byoc' }],
+  })
+  expect(report.pages[1]).not.toHaveProperty('views')
+  expect(report.pages[2]).toMatchObject({ page: 'third', status: 'blocked', reason: expect.stringMatching(/locked next changed/i) })
+  expect(report.pages[2]).not.toHaveProperty('views')
+  expect(command.stdout).toContain('Guides UAT evidence preview written. 1 eligible, 1 unnecessary, 1 blocked.')
+  expect(command.stdout).toContain('Image label verification and operator acceptance are pending. Open update PRs were not checked.')
+  expect(readdirSync(out)).toEqual(['promotion-preview.json'])
+  expect(git(f.master, 'status', '--porcelain')).toBe('')
+  expect(git(f.dev, 'status', '--porcelain')).toBe('')
+
+  // Prepare fast-rejects multi-page uat-evidence reports before reading --uat-record.
+  const uatPrepareOut = join(f.root, 'uat-multipage-prepare')
+  rmSync(f.recordPath)
+  const uatPrepare = cli(f, ['--mode', 'prepare', '--preview', join(out, 'promotion-preview.json'), '--pages', 'all-eligible', '--out', uatPrepareOut])
+  expect(uatPrepare.status, uatPrepare.stderr || uatPrepare.stdout).toBe(1)
+  expect(uatPrepare.stdout).toContain('Prepare requires a replay preview. The UAT evidence preview is read-only.')
+  expect(readdirSync(uatPrepareOut)).toEqual(['promotion-result.json'])
+
+  // Pauses globally and clears pages when Git grafts are present.
+  put(f.dev, '.git/info/grafts', '')
+  const graftedOut = join(f.root, 'uat-multipage-grafted')
+  const grafted = deploymentPreview(f, evidence, graftedOut, null)
+  expect(grafted.status, grafted.stderr || grafted.stdout).toBe(1)
+  expect(JSON.parse(readFileSync(join(graftedOut, 'promotion-preview.json'), 'utf8'))).toMatchObject({
+    observation: 'uat-evidence', status: 'paused', pages: [], reason: expect.stringMatching(/Git grafts/i),
+  })
+})
+
+it('blocks single-target, tampered, and empty-manifest pages accurately in multi-page --uat-build previews', async () => {
+  const missingByoc = await fixture({ secondEligible: true, cloudOnlyPage: 'first' })
+  const missingByocOut = join(missingByoc.root, 'cloud-only')
+  const missingByocRun = deploymentPreview(missingByoc, deploymentFixture(missingByoc), missingByocOut, null)
+  expect(missingByocRun.status, missingByocRun.stderr || missingByocRun.stdout).toBe(0)
+  const missingByocReport = JSON.parse(readFileSync(join(missingByocOut, 'promotion-preview.json'), 'utf8'))
+  expect(missingByocReport.pages.map((page: { page: string; status: string }) => [page.page, page.status])).toEqual([
+    ['first', 'blocked'], ['second', 'eligible'], ['third', 'blocked'],
+  ])
+  expect(missingByocReport.pages[0].reason).toMatch(/requires both English Cloud and BYOC targets/i)
+  expect(missingByocReport.pages[1].views).toHaveLength(2)
+
+  const tampered = await fixture({ secondEligible: true, mismatchedOutput: 'first' })
+  const tamperedOut = join(tampered.root, 'tampered')
+  const tamperedRun = deploymentPreview(tampered, deploymentFixture(tampered), tamperedOut, null)
+  expect(tamperedRun.status, tamperedRun.stderr || tamperedRun.stdout).toBe(0)
+  const tamperedReport = JSON.parse(readFileSync(join(tamperedOut, 'promotion-preview.json'), 'utf8'))
+  expect(tamperedReport.pages.map((page: { page: string; status: string }) => [page.page, page.status])).toEqual([
+    ['first', 'blocked'], ['second', 'eligible'], ['third', 'blocked'],
+  ])
+  expect(tamperedReport.pages[0].reason).toMatch(/differs from deployed UAT/i)
+  expect(tamperedReport.pages[0]).not.toHaveProperty('views')
+  expect(tamperedReport.pages[1].views).toHaveLength(2)
+
+  const empty = await fixture({ emptyActive: true })
+  const emptyOut = join(empty.root, 'empty')
+  const emptyRun = deploymentPreview(empty, deploymentFixture(empty), emptyOut, null)
+  expect(emptyRun.status, emptyRun.stderr || emptyRun.stdout).toBe(0)
+  expect(JSON.parse(readFileSync(join(emptyOut, 'promotion-preview.json'), 'utf8'))).toMatchObject({
+    observation: 'uat-evidence', status: 'preview', pages: [],
+  })
+})
+
+it('previews all active Guides pages via --jenkins-build with one initial fetch, one reobserve, drift pausing, and zero credential leakage', async () => {
+  const f = await fixture({ secondEligible: true })
+  put(f.master, '.env', [
+    'VDC_JENKINS_PREVIEW_ORIGIN=https://untrusted.example.invalid',
+    'VDC_JENKINS_PREVIEW_JOB=untrusted/job',
+    'VDC_JENKINS_PREVIEW_USER=untrusted',
+    'VDC_JENKINS_PREVIEW_API_TOKEN=dotenv-leaked-token',
+    'GIT_CONFIG_GLOBAL=/tmp/untrusted-gitconfig',
+  ].join('\n'))
+  const evidence = jenkinsResponses(f.deployed)
+  const replies = jenkinsReplies(evidence)
+  git(f.dev, 'commit', '--allow-empty', '-qm', 'Advance dev without republishing pages')
+  const devHead = git(f.dev, 'rev-parse', 'HEAD').trim()
+
+  const run = jenkinsCli(f, 'jenkins-multipage', [...replies, ...replies], { page: null, traceGit: true })
+  expect(run.command.status, run.command.stderr || run.command.stdout).toBe(0)
+  expect(run.report).toMatchObject({
+    schema_version: 1,
+    observation: 'jenkins-direct',
+    status: 'preview',
+    build: jenkinsNumber,
+    baseline: { master: f.currentMaster, dev: devHead, upstream: f.c },
+    deployment: {
+      status: 'build-validated', job: jenkinsJob, number: jenkinsNumber, buildId: evidence.archive.jenkins_build_id,
+      stage: { id: '131', name: 'uat-en', status: 'SUCCESS' }, archivePath: 'output.json',
+      archiveSha256: sha256(replies[2].body!), buildMetadataSha256: sha256(replies[0].body!), stagesSha256: sha256(replies[1].body!),
+      sourceSha: f.deployed, finalDeployedDigest: jenkinsDigest,
+    },
+    imageLabels: { status: 'pending' },
+    operatorAcceptance: { status: 'pending' },
+    openUpdatePrs: { status: 'unobserved' },
+  })
+  expect(run.report).not.toHaveProperty('page')
+  expect(run.report).not.toHaveProperty('comparison')
+  expect(run.report.pages.map((page: { page: string; status: string }) => [page.page, page.status])).toEqual([
+    ['first', 'eligible'], ['second', 'eligible'], ['third', 'blocked'],
+  ])
+  for (const page of run.report.pages.slice(0, 2)) {
+    expect(page.views).toHaveLength(2)
+    for (const view of page.views) expect(view.uatViewSha256).toBe(view.candidateProdViewSha256)
+  }
+  expect(run.report.pages[2].reason).toMatch(/locked next changed/i)
+  expect(run.command.stdout).toContain('Guides Jenkins UAT evidence preview written. 2 eligible, 0 unnecessary, 1 blocked.')
+  expect(readdirSync(run.out)).toEqual(['promotion-preview.json'])
+  expect(new Set(readFileSync(run.gitLog, 'utf8').trim().split('\n'))).toEqual(new Set(['absent']))
+  const outputBundle = run.command.stdout + run.command.stderr + JSON.stringify(run.report)
+  expect(outputBundle).not.toContain(jenkinsCredentials.token)
+  expect(outputBundle).not.toContain('dotenv-leaked-token')
+  expect(outputBundle).not.toContain('registry.example.invalid')
+  const metadata = new URL('api/json', jenkinsBuildUrl)
+  metadata.searchParams.set('tree', 'number,building,result,url,artifacts[fileName,relativePath]')
+  const urls = [metadata.href, jenkinsBuildUrl + 'wfapi/describe', jenkinsBuildUrl + 'artifact/output.json']
+  expect(run.requests.map(request => request.url)).toEqual([...urls, ...urls])
+
+  // Mid-flight Jenkins archive drift pauses multi-page preview and clears stale pages.
+  const drifted = jenkinsCli(f, 'jenkins-multipage-drift', [...replies, replies[0], replies[1], { body: replies[2].body + '\n' }], { page: null })
+  assertJenkinsPaused(drifted, /output\.json changed/, 6)
+  expect(drifted.report).toMatchObject({
+    observation: 'jenkins-direct', status: 'paused',
+    deployment: { status: 'changed' },
+    pages: [],
+    reason: 'Deployment evidence changed during UAT preview',
+  })
+
+  // Mid-flight Git ref drift after reobserve pauses multi-page preview and clears stale pages.
+  const refDrift = jenkinsCli(f, 'jenkins-multipage-git-drift', [...replies, replies[0], replies[1],
+    { ...replies[2], moveRef: { repo: f.dev, commit: f.devBaseline } }], { page: null })
+  expect(refDrift.command.status, refDrift.command.stderr || refDrift.command.stdout).toBe(1)
+  expect(refDrift.report).toMatchObject({
+    observation: 'jenkins-direct', status: 'paused',
+    deployment: { status: 'build-validated' },
+    pages: [],
+    reason: 'Pinned repositories changed during UAT preview',
+  })
+  expect(refDrift.requests).toHaveLength(6)
+
+  // Prepare fast-rejects multi-page jenkins-direct reports before loading replay evidence.
+  const prepareOut = join(f.root, 'jenkins-multipage-prepare')
+  rmSync(f.recordPath)
+  const prepareRun = cli(f, ['--mode', 'prepare', '--preview', run.reportPath, '--pages', 'all-eligible', '--out', prepareOut])
+  expect(prepareRun.status, prepareRun.stderr || prepareRun.stdout).toBe(1)
+  expect(prepareRun.stdout).toContain('Prepare requires a replay preview. The Jenkins preview is read-only.')
+  expect(readdirSync(prepareOut)).toEqual(['promotion-result.json'])
 })

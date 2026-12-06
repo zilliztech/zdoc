@@ -68,25 +68,39 @@ export interface PromotionViewCheck {
   candidateProdViewSha256: string
 }
 
-interface UatGuidesPreview {
+export interface UatPromotionPage extends PromotionPage {
+  views?: PromotionViewCheck[]
+}
+
+interface UatGuidesPreviewBase {
   schema_version: 1
   status: 'preview' | 'paused'
-  page: string
   build: string
   baseline?: PromotionPreview['baseline']
-  comparison:
-    | { status: 'matched'; lock: PageLock; deployedNext: string; views: PromotionViewCheck[] }
-    | { status: 'unnecessary'; lock: PageLock; deployedNext: string }
-    | { status: 'blocked'; reason: string }
-    | { status: 'not-run' }
   imageLabels: { status: 'pending' }
   operatorAcceptance: { status: 'pending' }
   openUpdatePrs: { status: 'unobserved' }
 }
 
+interface UatGuidesSinglePagePreview extends UatGuidesPreviewBase {
+  page: string
+  comparison:
+    | { status: 'matched'; lock: PageLock; deployedNext: string; views: PromotionViewCheck[] }
+    | { status: 'unnecessary'; lock: PageLock; deployedNext: string }
+    | { status: 'blocked'; reason: string }
+    | { status: 'not-run' }
+}
+
+interface UatGuidesMultiPagePreview extends UatGuidesPreviewBase {
+  pages: UatPromotionPage[]
+  reason?: string
+}
+
+type UatGuidesPreview = UatGuidesSinglePagePreview | UatGuidesMultiPagePreview
+
 type UatEvidenceFailure = { status: 'unavailable' | 'changed'; reason: string }
 
-export interface UatEvidencePreview extends UatGuidesPreview {
+export type UatEvidencePreview = UatGuidesPreview & {
   observation: 'uat-evidence'
   deployment: { status: 'record-validated'; record: ReplayUatRelease; recordSha256: string } | UatEvidenceFailure
 }
@@ -104,7 +118,7 @@ export interface JenkinsUatDeployment {
   finalDeployedDigest: string
 }
 
-export interface JenkinsUatPreview extends UatGuidesPreview {
+export type JenkinsUatPreview = UatGuidesPreview & {
   observation: 'jenkins-direct'
   deployment: ({ status: 'build-validated' } & JenkinsUatDeployment) | UatEvidenceFailure
 }
