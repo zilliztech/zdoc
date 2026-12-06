@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "faa4396549c158c9059247f2968b3e6c743df407",
+  "sourceCommit": "b133d0c43d353325174befdc8341cc56514cab45",
   "records": [
     {
       "manual": "cli",
@@ -6800,7 +6800,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/import-operations-v2/create-import-jobs-v2.mdx",
-      "sourceHash": "6572dbd861754b23f668abc6930ca8cf8111881345002039ed97a20d5ec30182"
+      "sourceHash": "257b173d1afd07dc9cd9963295a19c13b93495f0008cf739a4be44d9defd66f5"
     },
     {
       "manual": "rest",
