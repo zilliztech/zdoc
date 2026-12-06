@@ -6,11 +6,14 @@ const path = require('node:path')
 const yaml = require('js-yaml')
 const {loadTypeScript} = require('../lib/load-typescript')
 const {digest, git, gitBlobs, gitInventory, regularBytes} = require('../../packages/docs-tooling/src/lark/sharedPageFetch')
-const {validateSharedReceipt} = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
+const {safeHandoffPath, validateSharedReceipt} = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
 const {validateImageBaseUrl} = require('../../packages/docs-tooling/src/lark/sharedImageUploader')
+const renderIdentity = require('../../packages/docs-tooling/src/lark/sharedPageRenderIdentity')
 const {runBuild} = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/commands/build.ts'))
 const {collectReferences} = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/core/links/references.ts'))
 const {parseVariants, variantFileName, variantSidecarName, variantReceiptEntries} = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/core/variants.ts'))
+const {auditRecoveryInputs, createRecoverInputMissingError} = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/core/handoff/recovery.ts'))
+const {HttpImageFetcher} = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/adapters/images.ts'))
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const outputKey = row => `${row.manual}:${row.path}`
 const sorted = rows => [...rows].sort((a, b) => outputKey(a).localeCompare(outputKey(b)))
@@ -103,28 +106,43 @@ function validateRegenerationEvidence(proof, receipt, outputs) {
   if (outputs) compareOutputs(receipt, outputs, outputs)
   return proof
 }
-async function regenerateReceipt(options, dependencies = {}) {
-  const {receipt, navigation, repositoryRoot, baselineRoot, repo, scratch, outputs, readAcceptedImage} = options
-  const overlayRoot = `shared-docs/${receipt.shared_page?.group ?? 'guides'}`
+function commitExists(repository, commit) {
+  if (!repository || !fs.existsSync(repository)) return false
+  try {
+    const result = git(repository, ['cat-file', '--batch-check'], {input: `${commit}^{commit}\n`}).toString().trim()
+    return /^[a-f0-9]{40} commit \d+$/.test(result)
+  } catch {
+    return false
+  }
+}
+function gitPathsAtCommit(repository, commit, roots) {
+  const entries = git(repository, ['ls-tree', '-r', '-z', commit, '--', ...roots]).toString().split('\0').filter(Boolean)
+  const paths = new Set()
+  for (const line of entries) {
+    const match = /^(\d+) blob ([a-f0-9]{40})\t(.+)$/.exec(line)
+    if (match && ['100644', '100755'].includes(match[1]) && safeHandoffPath(match[3])) paths.add(match[3])
+  }
+  return paths
+}
+async function buildPinnedReceiptOutputs({receipt, navigation, repositoryRoot, baselineRoot, repo, scratch, group, accepted, assertToolIdentity: checkTools}) {
+  const inputs = receipt.inputs, base = validateImageBaseUrl(inputs.fetch.image_base_url)
+  const overlayRoot = `shared-docs/${group}`
+  const groupConfig = sharedGroupConfig(group)
+  requireEqual(draftInputs(receipt).fetch.navigation, digest(JSON.stringify(navigation)), receipt, 'navigation', 'Navigation digest mismatch')
+  await (checkTools || assertToolIdentity)(inputs.tools)
+  verifyInventory(repositoryRoot, inputs.zdoc.commit, [overlayRoot], inputs.zdoc.files, receipt)
+  verifyInventory(baselineRoot, inputs.dev.commit, devRootsFor(group), inputs.dev.files, receipt)
+  for (const version of ['current', 'next']) verifyInventory(repo, inputs.milvus_docs[version], ['site/en'],
+    inputs.milvus_docs.files.filter(file => file[version]).map(file => ({path: file.path, sha256: file[version]})), receipt)
   let fresh
   try {
-    validateSharedReceipt(receipt, {group: receipt.shared_page?.group ?? 'guides', page: receipt.page})
-    if (!receipt.inputs.fetch.render_targets) throw Error('Legacy receipt is upgrade-comparison-only; no live replay proof')
-    const inputs = receipt.inputs, base = validateImageBaseUrl(inputs.fetch.image_base_url)
-    requireEqual(draftInputs(receipt).fetch.navigation, digest(JSON.stringify(navigation)), receipt, 'navigation', 'Navigation digest mismatch')
-    await (dependencies.assertToolIdentity || assertToolIdentity)(inputs.tools)
-    verifyInventory(repositoryRoot, inputs.zdoc.commit, [`shared-docs/${receipt.shared_page?.group ?? 'guides'}`], inputs.zdoc.files, receipt)
-    verifyInventory(baselineRoot, inputs.dev.commit, devRootsFor(receipt.shared_page?.group ?? 'guides'), inputs.dev.files, receipt)
-    for (const version of ['current', 'next']) verifyInventory(repo, inputs.milvus_docs[version], ['site/en'],
-      inputs.milvus_docs.files.filter(file => file[version]).map(file => ({path: file.path, sha256: file[version]})), receipt)
-    fs.mkdirSync(scratch, {recursive: true}); fresh = fs.mkdtempSync(path.join(scratch, 'receipt-replay-'))
+    fs.mkdirSync(scratch, {recursive: true}); fresh = fs.mkdtempSync(path.join(fs.realpathSync(scratch), 'receipt-replay-'))
     const master = path.join(fresh, 'master'), dev = path.join(fresh, 'dev'), upstream = path.join(fresh, 'upstream')
     hydrate(repositoryRoot, inputs.zdoc.commit, inputs.zdoc.files, master, receipt)
     hydrate(baselineRoot, inputs.dev.commit, inputs.dev.files, dev, receipt)
-    for (const root of groupDevRoots(receipt.shared_page?.group ?? 'guides')) fs.mkdirSync(path.join(dev, root), {recursive: true})
+    for (const root of groupDevRoots(group)) fs.mkdirSync(path.join(dev, root), {recursive: true})
     // A local object-only clone supplies ancestry without reading a mutable checkout or branch head.
     git(fresh, ['clone', '--quiet', '--shared', '--no-checkout', '--', path.resolve(repo), upstream])
-    const overlayRoot = `shared-docs/${receipt.shared_page?.group ?? 'guides'}`
     const source = yaml.load(fs.readFileSync(path.join(master, `${overlayRoot}/source.yaml`), 'utf8'))
     git(upstream, ['update-ref', `refs/heads/${source.track}`, inputs.milvus_docs.next])
     const configFile = `${overlayRoot}/pages/${receipt.page}/page.yaml`
@@ -151,22 +169,16 @@ async function regenerateReceipt(options, dependencies = {}) {
     const targets = structuredClone(inputs.fetch.render_targets.targets)
     const row = navigation.navigationRecords.filter(row => row.source_kind === 'shared-page' && row.shared_page?.page === receipt.page)
     if (row.length !== 1) throw Error('Missing unique authenticated render record')
-    const groupSnapshot = sharedGroupConfig(receipt.shared_page?.group ?? 'guides').snapshotPath
+    const groupSnapshot = groupConfig.snapshotPath
     const previous = inputs.dev.files.some(file => file.path === groupSnapshot) ? JSON.parse(fs.readFileSync(path.join(dev, groupSnapshot))).records.find(record => record.record_id === row[0].record_id) : null
     for (const target of targets) {
       if (!config.publish.some(item => item.manual === target.manual && item.path === target.path)) throw mismatch(receipt.page, configFile, 'configured target', JSON.stringify(target), target.manual)
-      const root = sharedGroupConfig(receipt.shared_page?.group ?? 'guides').byManual.get(target.manual).contentRoot
+      const root = groupConfig.byManual.get(target.manual).contentRoot
       const old = (previous?.output_paths || []).filter(file => file.startsWith(`${root}/`) && /\.mdx?$/.test(file))
       const existing = ['.md', '.mdx'].filter(ext => fs.existsSync(path.join(dev, root, target.path + ext)))
       const extension = old.length ? path.extname(old[0]) : existing[0] || '.mdx'
       requireEqual(target.extension, extension, receipt, configFile, 'Retained extension differs')
       requireEqual(target.navigation.sidebar_label, row[0].labels || row[0].title, receipt, configFile, 'Frozen label differs')
-    }
-    const accepted = new Map()
-    for (const image of inputs.images) {
-      const bytes = Buffer.from(await readAcceptedImage(image.source, image.sha256))
-      if (digest(bytes) !== image.sha256) throw mismatch(receipt.page, image.object, image.sha256, digest(bytes))
-      accepted.set(image.source, bytes)
     }
     const fetchContext = {page: receipt.page, targets, recordedImages: new Map(inputs.images.map(image => [image.source, image.sha256])),
       records: navigation.navigationRecords.map(row => ({record_id: row.record_id, slug: row.slug, placement_type: row.placement_type, publish_targets: row.targets, output_paths: {}}))}
@@ -178,14 +190,134 @@ async function regenerateReceipt(options, dependencies = {}) {
     const replayImages = new Map()
     for (const output of built) for (const image of output.images) replayImages.set(image.original, {source: image.original, sha256: image.sha256, object: image.address})
     requireEqual([...replayImages.values()].sort((a, b) => a.source.localeCompare(b.source)), [...inputs.images].sort((a, b) => a.source.localeCompare(b.source)), receipt, 'images', 'Image manifest differs')
-    const rebuilt = built.map(output => ({manual: output.manual, path: `${sharedGroupConfig(receipt.shared_page?.group ?? 'guides').byManual.get(output.manual).contentRoot}/${output.path}${output.extension}`,
+    return built.map(output => ({manual: output.manual, path: `${groupConfig.byManual.get(output.manual).contentRoot}/${output.path}${output.extension}`,
       bytes: Buffer.from(rewriteImageDestinations(output.mdx, inputs.images, base))}))
+  } finally { if (fresh) fs.rmSync(fresh, {recursive: true, force: true}) }
+}
+async function regenerateReceipt(options, dependencies = {}) {
+  const {receipt, navigation, repositoryRoot, baselineRoot, repo, scratch, outputs, readAcceptedImage} = options
+  const group = options.group ?? receipt.shared_page?.group ?? 'guides'
+  const overlayRoot = `shared-docs/${group}`
+  try {
+    validateSharedReceipt(receipt, {group, page: receipt.page})
+    if (!receipt.inputs.fetch.render_targets) throw Error('Legacy receipt is upgrade-comparison-only; no live replay proof')
+    const accepted = new Map()
+    for (const image of receipt.inputs.images) {
+      const bytes = Buffer.from(await readAcceptedImage(image.source, image.sha256))
+      if (digest(bytes) !== image.sha256) throw mismatch(receipt.page, image.object, image.sha256, digest(bytes))
+      accepted.set(image.source, bytes)
+    }
+    const rebuilt = await buildPinnedReceiptOutputs({receipt, navigation, repositoryRoot, baselineRoot, repo, scratch, group, accepted,
+      assertToolIdentity: dependencies.assertToolIdentity})
     compareOutputs(receipt, outputs, rebuilt)
     return validateRegenerationEvidence({schema_version: 1, page: receipt.page, inputs_sha256: digest(JSON.stringify(draftInputs(receipt))),
-      channel: receipt.channel, tools: structuredClone(inputs.tools), outputs: projected(receipt.outputs)}, receipt, rebuilt)
+      channel: receipt.channel, tools: structuredClone(receipt.inputs.tools), outputs: projected(receipt.outputs)}, receipt, rebuilt)
   } catch (error) {
     if (error.code === 'PUBLISH_REGEN_MISMATCH') throw error
     throw mismatch(receipt.page, `${overlayRoot}/pages/${receipt.page}/page.yaml`, 'verified receipt replay', error.message)
-  } finally { if (fresh) fs.rmSync(fresh, {recursive: true, force: true}) }
+  }
 }
-module.exports = {regenerateReceipt, validateRegenerationEvidence, rewriteImageDestinations, assertToolIdentity, hydrate}
+function writeRecoveredOutputs(out, receipt, rebuilt, group) {
+  const targetRoot = path.resolve(out)
+  fs.mkdirSync(path.dirname(targetRoot), {recursive: true})
+  const stage = fs.mkdtempSync(path.join(path.dirname(targetRoot), '.shared-recovery-'))
+  try {
+    for (const output of rebuilt) {
+      if (!safeHandoffPath(output.path)) throw new Error(`Unsafe recovered output path: ${output.path}`)
+      const file = path.join(stage, output.path)
+      fs.mkdirSync(path.dirname(file), {recursive: true})
+      fs.writeFileSync(file, output.bytes, {flag: 'wx'})
+    }
+    const receiptPath = `${sharedGroupConfig(group).manifestDir}/${receipt.page}.json`
+    const receiptFile = path.join(stage, receiptPath)
+    fs.mkdirSync(path.dirname(receiptFile), {recursive: true})
+    fs.writeFileSync(receiptFile, `${JSON.stringify(receipt, null, 2)}\n`, {flag: 'wx'})
+    if (fs.existsSync(targetRoot)) {
+      if (fs.lstatSync(targetRoot).isSymbolicLink() || !fs.statSync(targetRoot).isDirectory() || fs.readdirSync(targetRoot).length) {
+        throw new Error(`Recovery output directory must be empty or absent: ${targetRoot}`)
+      }
+      fs.rmdirSync(targetRoot)
+    }
+    fs.renameSync(stage, targetRoot)
+  } catch (error) {
+    fs.rmSync(stage, {recursive: true, force: true})
+    throw error
+  }
+}
+/** Recover and rebuild a shared page solely from its committed receipt, pinned Git
+ *  repositories, and accepted image assets — without any temporary Fetch artifacts.
+ *  Missing commits, sources, configs, or images fail closed with RECOVER_INPUT_MISSING
+ *  before any output is materialized. */
+async function recoverSharedPage(options, dependencies = {}) {
+  const {receipt, repositoryRoot, baselineRoot, repo, scratch, out} = options
+  const group = options.group ?? receipt?.shared_page?.group ?? 'guides'
+  const groupConfig = sharedGroupConfig(group)
+  const overlayRoot = groupConfig.overlayRoot
+  validateSharedReceipt(receipt, {group, page: receipt.page, upstreamRepository: groupConfig.upstreamRepository,
+    renderManuals: [...groupConfig.byManual].map(([manual, entry]) => ({manual, contentRoot: entry.contentRoot}))})
+  if (!receipt.inputs.fetch.render_targets) {
+    throw createRecoverInputMissingError(receipt.page, [{kind: 'config', page: receipt.page, path: `${groupConfig.manifestDir}/${receipt.page}.json`,
+      reason: 'Receipt does not carry pinned render_targets required for artifact-free recovery'}])
+  }
+  const navigation = options.navigation ?? (typeof receipt.inputs.fetch.navigation === 'object' ? receipt.inputs.fetch.navigation : null)
+  if (!navigation) {
+    throw createRecoverInputMissingError(receipt.page, [{kind: 'config', page: receipt.page, path: `${groupConfig.manifestDir}/${receipt.page}.json`,
+      reason: 'Permanent navigation metadata is missing from receipt'}])
+  }
+  const inputs = receipt.inputs
+  const zdocCommitPresent = commitExists(repositoryRoot, inputs.zdoc.commit)
+  const devCommitPresent = commitExists(baselineRoot, inputs.dev.commit)
+  const upstreamCommitsPresent = {
+    current: commitExists(repo, inputs.milvus_docs.current),
+    next: commitExists(repo, inputs.milvus_docs.next),
+  }
+  const presentZdocPaths = zdocCommitPresent ? gitPathsAtCommit(repositoryRoot, inputs.zdoc.commit, [overlayRoot]) : new Set()
+  const presentDevPaths = devCommitPresent ? gitPathsAtCommit(baselineRoot, inputs.dev.commit, devRootsFor(group)) : new Set()
+  const presentUpstreamPaths = {
+    current: upstreamCommitsPresent.current ? gitPathsAtCommit(repo, inputs.milvus_docs.current, ['site/en']) : new Set(),
+    next: upstreamCommitsPresent.next ? gitPathsAtCommit(repo, inputs.milvus_docs.next, ['site/en']) : new Set(),
+  }
+  const acceptedFetcher = new HttpImageFetcher(Math.ceil((options.imageTimeout ?? 120) * 1000))
+  const imageBaseUrl = validateImageBaseUrl(inputs.fetch.image_base_url)
+  const readImage = options.readAcceptedImage || (async (_source, _sha256, object) => acceptedFetcher.fetch(`${imageBaseUrl}/${object}`))
+  const accepted = new Map()
+  const missingImages = []
+  for (const image of inputs.images) {
+    try {
+      const raw = await readImage(image.source, image.sha256, image.object)
+      if (!raw || raw.byteLength === undefined) {
+        missingImages.push({source: image.source, sha256: image.sha256, object: image.object, reason: `Accepted image unavailable: ${image.object}`})
+        continue
+      }
+      accepted.set(image.source, Buffer.from(raw))
+    } catch (error) {
+      missingImages.push({source: image.source, sha256: image.sha256, object: image.object, reason: error?.message || `Accepted image unavailable: ${image.object}`})
+    }
+  }
+  const missing = auditRecoveryInputs(receipt, {
+    zdocCommitPresent, devCommitPresent, upstreamCommitsPresent,
+    presentZdocPaths, presentDevPaths, presentUpstreamPaths, missingImages,
+  }, {overlayRoot})
+  if (missing.length) throw createRecoverInputMissingError(receipt.page, missing)
+  // Every required input exists; verify image integrity before building so corrupt
+  // bytes fail closed with PUBLISH_REGEN_MISMATCH rather than RECOVER_INPUT_MISSING.
+  for (const image of inputs.images) {
+    const bytes = accepted.get(image.source)
+    if (digest(bytes) !== image.sha256) throw mismatch(receipt.page, image.object, image.sha256, digest(bytes))
+  }
+  let rebuilt
+  try {
+    rebuilt = await buildPinnedReceiptOutputs({receipt, navigation, repositoryRoot, baselineRoot, repo, scratch, group, accepted,
+      assertToolIdentity: dependencies.assertToolIdentity})
+    compareOutputs(receipt, rebuilt, rebuilt)
+  } catch (error) {
+    if (error.code === 'PUBLISH_REGEN_MISMATCH' || error.code === 'RECOVER_INPUT_MISSING') throw error
+    throw mismatch(receipt.page, `${overlayRoot}/pages/${receipt.page}/page.yaml`, 'verified receipt recovery', error.message)
+  }
+  const proof = validateRegenerationEvidence({schema_version: 1, page: receipt.page, inputs_sha256: digest(JSON.stringify(draftInputs(receipt))),
+    channel: receipt.channel, tools: structuredClone(inputs.tools), outputs: projected(receipt.outputs)}, receipt, rebuilt)
+  const identity = renderIdentity.renderIdentity(renderIdentity.receiptProjection(inputs, receipt.page, group))
+  if (out) writeRecoveredOutputs(out, receipt, rebuilt, group)
+  return {page: receipt.page, receipt, outputs: rebuilt.map(output => ({...output, sha256: digest(output.bytes)})), proof, identity}
+}
+module.exports = {regenerateReceipt, recoverSharedPage, validateRegenerationEvidence, rewriteImageDestinations, assertToolIdentity, hydrate}

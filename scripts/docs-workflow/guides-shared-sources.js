@@ -212,6 +212,7 @@ async function generateSharedSources(options, dependencies = {}) {
     if (!rowsEqual(stripIdentity(candidateRecord), stripIdentity(previous))) return null
     if (!rowsEqual(stripNavIdentity(candidateNav), stripNavIdentity(previousNav))) return null
     if (!Array.isArray(previousReceipt.inputs.fetch.render_targets?.targets)) return null
+    if (previousReceipt.inputs.images?.length > 0 && previousReceipt.inputs.fetch.image_base_url !== imageBaseUrl) return null
     if (!data.dev_files.some(row => row.path === groupPaths.publicationPath)) return null
     // One memoized read of the pinned authority: it embeds the entire previous
     // snapshot, so per-page re-parses would dominate the replay round.

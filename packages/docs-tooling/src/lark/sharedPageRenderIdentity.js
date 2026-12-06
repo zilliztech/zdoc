@@ -24,10 +24,15 @@ const {sharedGroupConfig} = require('./sharedGroups')
 
 // Everything the shared build executes or reads from the zdoc tree on the pinned
 // master commit. Shared-docs owns the render pipeline (build command, adapters,
-// core transforms); manuals owns target resolution; docHeadingTags feeds heading
-// rendering; the md2md package version pins the markdown engine.
-const ENGINE_PATHS = ['docs-ui/src/shared/utils/docHeadingTags.ts',
-  'packages/docs-tooling/src/manuals', 'packages/docs-tooling/src/shared-docs']
+// core transforms); markdown owns accidental math span repair; manuals owns
+// target resolution; docHeadingTags feeds heading rendering; the md2md package
+// version pins the markdown engine.
+const ENGINE_PATHS = [
+  'packages/docs-tooling/src/manuals',
+  'packages/docs-tooling/src/markdown',
+  'packages/docs-tooling/src/shared-docs',
+  'packages/docs-ui/src/shared/utils/docHeadingTags.ts',
+]
 // Top-level overlay inputs plus the whole per-page directory: fetch reads exactly
 // these (readSharedDocs' single-page restriction). links.yaml deliberately stays
 // a global component — per-page extraction would risk missed invalidation.
