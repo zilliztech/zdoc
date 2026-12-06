@@ -25,7 +25,7 @@ import { RealMd2md } from './md2md'
 import { createZdocContentReader } from './zdoc-content'
 import type { ZdocContentReader } from './zdoc-content'
 import { classifyPromotion, decidePromotion, promotionPageId, selectPromotionPages } from '../core/promotion'
-import type { JenkinsUatPreview, PromotionEdit, PromotionPage, PromotionPageCheck, PromotionPreview, PromotionResult, PromotionViewCheck, ReplayUatRelease, UatEvidencePreview } from '../core/promotion'
+import type { JenkinsUatPreview, PromotionEdit, PromotionPage, PromotionPageCheck, PromotionPreview, PromotionResult, PromotionViewCheck, ReplayUatRelease, UatEvidencePreview, UatPromotionPage } from '../core/promotion'
 import { canonicalBytes, compareUtf8, parseStrictJson } from '../core/updates/canonical'
 import { guidesSnapshotPath } from './guides-snapshot'
 import type { JenkinsEvidenceReader } from './jenkins-promotion-evidence'
@@ -205,6 +205,24 @@ async function collectPinnedPromotion(
   if ('errors' in globals) throw new Error(globals.errors.map(error => error.message).join(', '))
   const upstream = new GitMilvusDocsReader(input.upstream)
   const upstreamHead = await upstream.trackedHead(globals.sourceConfig.track)
+  const masterBlobDigests = new Map<string, Promise<string>>()
+  const masterBlobSha256 = (oid: string) => {
+    let pending = masterBlobDigests.get(oid)
+    if (!pending) {
+      pending = readBlob(input.master, oid).then(sha256)
+      masterBlobDigests.set(oid, pending)
+    }
+    return pending
+  }
+  const devAncestors = new Map<string, Promise<boolean>>()
+  const isDevAncestor = (commit: string) => {
+    let pending = devAncestors.get(commit)
+    if (!pending) {
+      pending = devHistory.isAncestor(commit, deployed)
+      devAncestors.set(commit, pending)
+    }
+    return pending
+  }
   const pages: PromotionPage[] = []
   const pageReplays = new Map<string, PageReplay>()
   for (const page of ids) {
@@ -271,7 +289,7 @@ async function collectPinnedPromotion(
       }
 
       const relevant = selectedInputs.filter(file => groupInputs.includes(file.path) || file.path.startsWith(`${pageInputs(page)}/`))
-      const inventory = await Promise.all(relevant.map(async file => ({ path: file.path, sha256: sha256(await readBlob(input.master, file.oid)) })))
+      const inventory = await Promise.all(relevant.map(async file => ({ path: file.path, sha256: await masterBlobSha256(file.oid) })))
       state.inputs = { active: sha256(JSON.stringify(active)), receipt: sha256(receiptBytes),
         overlay: sha256(JSON.stringify(inventory)), snapshot: acceptedSnapshot.sha256 }
       const historical = receipt.inputs.zdoc.files.filter(file => groupInputs.includes(file.path) || file.path.startsWith(`${pageInputs(page)}/`))
@@ -282,7 +300,7 @@ async function collectPinnedPromotion(
           throw new Error('Guides configuration or Cloud content changed after UAT')
         }
         const acceptedOverlay = await listTree(input.master, receipt.inputs.zdoc.commit, [...groupInputs, pageInputs(page)])
-        if (!isDeepStrictEqual(acceptedOverlay, relevant) || !await devHistory.isAncestor(receipt.inputs.dev.commit, deployed)) {
+        if (!isDeepStrictEqual(acceptedOverlay, relevant) || !await isDevAncestor(receipt.inputs.dev.commit)) {
           throw new Error('Receipt history does not match the pinned Guides overlay and dev baseline')
         }
         if (uat.openUpdatePages?.includes(page)) throw new Error('An open upstream update for this page requires coordination')
@@ -453,7 +471,7 @@ async function checkPage(page: PageReplay, pins: PageLock, options: Parameters<t
   }
   const targetChecks: PromotionViewCheck[] = []
   const links = new Map<string, { anchors: Set<string>; urls: string[] }>()
-  for (const output of receipt.outputs) {
+  for (const output of [...receipt.outputs].sort((a, b) => compareUtf8(a.manual, b.manual))) {
     const target = receipt.inputs.fetch.render_targets!.targets.find(target => target.manual === output.manual)!
     const oldBuilt = original.outputs.find(row => row.manual === target.manual && row.path === target.path && row.extension === target.extension)
     const newBuilt = candidate.outputs.find(row => row.manual === target.manual && row.path === target.path && row.extension === target.extension)
@@ -667,12 +685,19 @@ export async function readUatGitDirectories(repository: string): Promise<{ metad
   return { metadata, worktree: await realpath(worktree.paths[0]) }
 }
 
-function evidencePreview(input: { build: string; page: string }) {
-  return {
-    schema_version: 1, status: 'paused', build: input.build, page: input.page,
-    comparison: { status: 'not-run' }, imageLabels: { status: 'pending' },
-    operatorAcceptance: { status: 'pending' }, openUpdatePrs: { status: 'unobserved' },
-  } as const
+function hasAllEnglishTargets(targets: readonly { manual: string }[]) {
+  return targets.length === manuals.length && manuals.every(manual => targets.some(target => target.manual === manual.manual))
+}
+
+function evidencePreview(input: { build: string; page?: string }) {
+  const honesty = {
+    imageLabels: { status: 'pending' as const },
+    operatorAcceptance: { status: 'pending' as const },
+    openUpdatePrs: { status: 'unobserved' as const },
+  }
+  return input.page !== undefined
+    ? { schema_version: 1 as const, status: 'paused' as const, build: input.build, page: input.page, comparison: { status: 'not-run' as const }, ...honesty }
+    : { schema_version: 1 as const, status: 'paused' as const, build: input.build, pages: [] as UatPromotionPage[], ...honesty }
 }
 
 export type UatEvidenceEnvironment = {
@@ -681,7 +706,7 @@ export type UatEvidenceEnvironment = {
 }
 
 export async function previewUatEvidence(
-  input: PromotionRepositories & { build: string; page: string; requestDirectories: string[]; uatEvidenceEnvironment: UatEvidenceEnvironment },
+  input: PromotionRepositories & { build: string; page?: string; requestDirectories: string[]; uatEvidenceEnvironment: UatEvidenceEnvironment },
   scratch: string,
 ): Promise<UatEvidencePreview> {
   const report: UatEvidencePreview = {
@@ -703,7 +728,7 @@ export async function previewUatEvidence(
 }
 
 export async function previewJenkinsUatEvidence(
-  input: PromotionRepositories & { build: string; page: string },
+  input: PromotionRepositories & { build: string; page?: string },
   read: JenkinsEvidenceReader,
   scratch: string,
 ): Promise<JenkinsUatPreview> {
@@ -734,30 +759,68 @@ async function compareEvidencePreview(
   reobserve: () => Promise<void>,
 ) {
   let pinnedTrack: string | undefined
+  const selectedPage = 'page' in report ? report.page : undefined
   try {
     await requireUatHistory(input)
-    const { baseline, pages: [page], pageReplays, track } = await collectPinnedPromotion(input, { record: { sourceSha } }, scratch, report.page)
+    const { baseline, pages, pageReplays, track } = await collectPinnedPromotion(input, { record: { sourceSha } }, scratch, selectedPage)
     report.baseline = baseline
     pinnedTrack = track
-    if (page.status === 'blocked') throw new Error(page.reason)
-    if (page.targets.length !== manuals.length || manuals.some(manual => !page.targets.some(target => target.manual === manual.manual))) {
-      throw new Error('A UAT evidence preview requires both English Cloud and BYOC targets')
-    }
-    if (page.status === 'unnecessary') {
-      report.comparison = { status: 'unnecessary', lock: page.lock!, deployedNext: page.acceptedNext! }
+    if ('page' in report) {
+      const [page] = pages
+      if (page.status === 'blocked') throw new Error(page.reason)
+      if (!hasAllEnglishTargets(page.targets)) {
+        throw new Error('A UAT evidence preview requires both English Cloud and BYOC targets')
+      }
+      if (page.status === 'unnecessary') {
+        report.comparison = { status: 'unnecessary', lock: page.lock!, deployedNext: page.acceptedNext! }
+      } else {
+        const replay = pageReplays.get(report.page)!
+        const outcomes = await compareUatPages(input, [{ page, replay }], baseline.dev, scratch)
+        const outcome = outcomes.get(report.page)!
+        if ('reason' in outcome) throw new Error(outcome.reason)
+        report.comparison = { status: 'matched', lock: page.lock!, deployedNext: page.acceptedNext!, views: outcome.views }
+      }
     } else {
-      const replay = pageReplays.get(report.page)!
-      const check = await compareUatPage(input, replay, page.lock!, baseline.dev, scratch)
-      report.comparison = { status: 'matched', lock: page.lock!, deployedNext: page.acceptedNext!, views: check.views }
+      const classified: UatPromotionPage[] = []
+      const toCompare: { page: PromotionPage; replay: PageReplay }[] = []
+      for (const page of pages) {
+        if (page.status === 'blocked') {
+          classified.push(page)
+        } else if (!hasAllEnglishTargets(page.targets)) {
+          classified.push({ ...page, status: 'blocked', reason: 'A UAT evidence preview requires both English Cloud and BYOC targets' })
+        } else if (page.status === 'unnecessary') {
+          classified.push(page)
+        } else {
+          classified.push(page)
+          toCompare.push({ page, replay: pageReplays.get(page.page)! })
+        }
+      }
+      const outcomes = toCompare.length ? await compareUatPages(input, toCompare, baseline.dev, scratch) : new Map()
+      report.pages = classified.map(page => {
+        const outcome = outcomes.get(page.page)
+        if (!outcome) return page
+        if ('reason' in outcome) return { ...page, status: 'blocked', reason: outcome.reason }
+        return { ...page, status: 'eligible', views: outcome.views }
+      })
     }
   } catch (error) {
-    report.comparison = { status: 'blocked', reason: promotionError(error) }
+    if ('page' in report) {
+      report.comparison = { status: 'blocked', reason: promotionError(error) }
+    } else {
+      report.pages = []
+      report.reason = promotionError(error)
+    }
   }
   try {
     await reobserve()
   } catch (error) {
     report.deployment = { status: 'changed', reason: promotionError(error) }
-    report.comparison = { status: 'blocked', reason: 'Deployment evidence changed during UAT preview' }
+    if ('page' in report) {
+      report.comparison = { status: 'blocked', reason: 'Deployment evidence changed during UAT preview' }
+    } else {
+      report.pages = []
+      report.reason = 'Deployment evidence changed during UAT preview'
+    }
     return
   }
   if (pinnedTrack) {
@@ -768,10 +831,19 @@ async function compareEvidencePreview(
       await requireUatHistory(input)
       if (!isDeepStrictEqual({ master, dev, upstream }, report.baseline)) throw new Error('Pinned repositories changed during UAT preview')
     } catch (error) {
-      report.comparison = { status: 'blocked', reason: promotionError(error) }
+      if ('page' in report) {
+        report.comparison = { status: 'blocked', reason: promotionError(error) }
+      } else {
+        report.pages = []
+        report.reason = promotionError(error)
+      }
     }
   }
-  if (report.comparison.status === 'matched' || report.comparison.status === 'unnecessary') report.status = 'preview'
+  if ('page' in report) {
+    if (report.comparison.status === 'matched' || report.comparison.status === 'unnecessary') report.status = 'preview'
+  } else if (!report.reason) {
+    report.status = 'preview'
+  }
 }
 
 async function requireUatHistory(input: PromotionRepositories) {
@@ -794,24 +866,47 @@ async function requireUatHistory(input: PromotionRepositories) {
   }
 }
 
-async function compareUatPage(
-  input: PromotionRepositories, page: PageReplay, pins: PageLock, devSha: string, scratch: string,
-) {
+async function compareUatPages(
+  input: PromotionRepositories,
+  candidates: readonly { page: PromotionPage; replay: PageReplay }[],
+  devSha: string,
+  scratch: string,
+): Promise<Map<string, { views: PromotionViewCheck[] } | { reason: string }>> {
   const devRoot = join(scratch, 'dev')
   await exportTree(input.dev, devSha, site.content.map(source => source.sourcePath), devRoot)
   await Promise.all(manuals.map(manual => mkdir(join(devRoot, manual.root), { recursive: true })))
   const devReaders = createDevReaders(devRoot)
-  const acceptedDev = await historicalDev(input.dev, page.receipt.inputs.dev.commit, scratch)
-  verifyHistoricalDev(page.receipt, acceptedDev.inventory)
+  const historical = new Map<string, Promise<Awaited<ReturnType<typeof historicalDev>>>>()
   const reader = createBuildReader(input.upstream)
+  const checks = new Map<string, Awaited<ReturnType<typeof checkPage>>>()
+  const outcomes = new Map<string, { views: PromotionViewCheck[] } | { reason: string }>()
   try {
-    const groupCheck = await checkPage(page, pins, { reader, devReaders, historicalReaders: acceptedDev.readers })
-    const gatedRoutes = await gatedEnglishGuidesRoutes(devRoot, scratch, devReaders)
-    await checkDependencies(page.page, groupCheck.links, new Map([[page.page, groupCheck]]), devReaders, devRoot, gatedRoutes)
-    return groupCheck.check
+    for (const { page, replay } of candidates) {
+      try {
+        const baseline = replay.receipt.inputs.dev.commit
+        if (!historical.has(baseline)) historical.set(baseline, historicalDev(input.dev, baseline, scratch))
+        const acceptedDev = await historical.get(baseline)!
+        verifyHistoricalDev(replay.receipt, acceptedDev.inventory)
+        checks.set(page.page, await checkPage(replay, page.lock!, { reader, devReaders, historicalReaders: acceptedDev.readers }))
+      } catch (error) {
+        outcomes.set(page.page, { reason: promotionError(error) })
+      }
+    }
+    if (checks.size) {
+      const gatedRoutes = await gatedEnglishGuidesRoutes(devRoot, scratch, devReaders)
+      for (const [pageId, groupCheck] of checks) {
+        try {
+          await checkDependencies(pageId, groupCheck.links, new Map([[pageId, groupCheck]]), devReaders, devRoot, gatedRoutes)
+          outcomes.set(pageId, { views: groupCheck.check.views })
+        } catch (error) {
+          outcomes.set(pageId, { reason: promotionError(error) })
+        }
+      }
+    }
   } finally {
     await reader.dispose()
   }
+  return outcomes
 }
 
 export async function preparePromotion(input: PromotionInputs & { previewPath: string; selection: 'all-eligible' | readonly string[] }, scratch: string) {
