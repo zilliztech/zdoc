@@ -10,7 +10,7 @@
     "08-partition-operations-v2.json": "77c60f81b12acef74f4d66608be12e4d3e7326aebe8c001d1beb29b0f0b8aef0",
     "09-role-operations-v2.json": "7930c706c3383437902b6c5237876a5bef066b5fa28429ee8a517a843c7d2701",
     "10-resource-group-v2.json": "f3d4eac7297051bbef158599a68ab0b1025a53b430e5584238aed9b5bc63a143",
-    "11-import-operations-v2.json": "e7388b178afd2174cd8083ec7e7344f7c418b3fd881b80d4c0bb76950c955f12",
+    "11-import-operations-v2.json": "b1f656b18c6cd58f307e07b781a52cdccae7c0c91ab3c140012c9cf3f16ebb69",
     "12-alias-operations-v2.json": "ee3a49401ffbdcc3399faafdfd72105b84acb6edd2652187eb8171ce4dfc9801",
     "13-user-operations-v2.json": "10756aa34d80213352dda4fc6764e93d3970d2dae0ed120a62b898fb5ef26796",
     "14-privilege-group-operations-v2.json": "813768dc3ff8001dbfd026aff6b1140f44d08d9d0d21414f2a2b546288eb698d",
@@ -41,8 +41,8 @@
     "39-service-account-operations-v2.json": "7b46b747a94143755f5a41c45a03a55e8ef0eb98802469c40b4fecda00677cc8",
     "40-model-integration-operations-v2.json": "a4730487e542aff25f2351f052115f88c3ef4f901773246faf0643b151abcece"
   },
-  "generatedAt": "2026-12-06T00:09:32.936Z",
+  "generatedAt": "2026-12-06T00:46:53.582Z",
   "locale": "en",
   "schemaVersion": 1,
-  "toolingSha": "c5c8939516c6698f07fc8d95b8adb15c82d3a4a5"
+  "toolingSha": "347d02d6a70124632dda9b46393d5241e18a330f"
 }
