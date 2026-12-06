@@ -2,7 +2,11 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const crypto = require('node:crypto')
+const fs = require('node:fs')
+const path = require('node:path')
 const renderIdentity = require('./sharedPageRenderIdentity')
+
+const REPOSITORY_ROOT = path.resolve(__dirname, '../../../..')
 
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
 const overlayFiles = page => [
@@ -16,7 +20,8 @@ const overlayFiles = page => [
   {path: 'shared-docs/guides/pages/other-page/page.yaml', sha256: sha('page-other')},
 ]
 const engineFiles = [{path: 'packages/docs-tooling/src/shared-docs/commands/build.ts', sha256: sha('build')},
-  {path: 'docs-ui/src/shared/utils/docHeadingTags.ts', sha256: sha('tags')},
+  {path: 'packages/docs-ui/src/shared/utils/docHeadingTags.ts', sha256: sha('tags')},
+  {path: 'packages/docs-tooling/src/markdown/accidentalMathSpans.js', sha256: sha('math')},
   {path: 'packages/docs-tooling/src/manuals/registry.ts', sha256: sha('registry')}]
 const targets = (position, label = 'Search') => [{manual: 'guides', path: 'tutorials/search', extension: '.mdx',
   navigation: {sidebar_label: label, sidebar_position: position}, channel: 'current'}]
@@ -146,4 +151,12 @@ test('test-only engine edits do not flip the render identity', () => {
   const editedTests = withTests.map(file => file.path.endsWith('remote.test.ts') ? {...file, sha256: sha('remote-test-2')} : file)
   const still = renderIdentity.renderIdentity({...planningProjection(), engine: {inventory_sha256: renderIdentity.engineDigest(editedTests), md2md: '9.9.9'}})
   assert.equal(still.inputs_sha256, base)
+})
+
+test('every declared ENGINE_PATHS entry exists in the repository and covers heading tags and math-span repair', () => {
+  for (const relative of renderIdentity.ENGINE_PATHS) {
+    assert.equal(fs.existsSync(path.join(REPOSITORY_ROOT, relative)), true, `missing ENGINE_PATHS entry: ${relative}`)
+  }
+  assert.ok(renderIdentity.ENGINE_PATHS.includes('packages/docs-ui/src/shared/utils/docHeadingTags.ts'))
+  assert.ok(renderIdentity.ENGINE_PATHS.includes('packages/docs-tooling/src/markdown'))
 })

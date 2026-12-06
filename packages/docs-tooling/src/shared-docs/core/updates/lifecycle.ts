@@ -8,9 +8,16 @@ export interface LifecycleEvidence {
   reasons: string[]; generatedAt?: string; records: LifecycleRecord[];
   identity: Record<string, string | number | boolean | null>;
   observedPage?: string;
+  /** True only when an authenticated full-table Feishu scan established complete membership. */
+  completeCensus?: boolean;
 }
-export interface LifecycleResult { state: 'active' | 'retire' | 'unknown'; reasons: string[]; recordId?: string; retainedSource?: 'shared-page' | 'feishu' }
-/** Positive observation only. No record absence can prove deletion or authorize a close. */
+export type LifecycleRetireReason = 'retire-in-next' | 'record-deleted'
+export interface LifecycleResult {
+  state: 'active' | 'retire' | 'unknown'; reasons: string[];
+  recordId?: string; retainedSource?: 'shared-page' | 'feishu';
+  retireReason?: LifecycleRetireReason;
+}
+/** Positive observation only. Record absence proves deletion only when completeCensus is established with zero provenance errors. */
 export function classifyLifecycle(evidence: LifecycleEvidence, page: string, targets: readonly { manual: string; path: string }[],
   now: number, policy = defaultLifecyclePolicy): LifecycleResult {
   if (![now, policy.maxAgeMs, policy.futureSkewMs].every(Number.isFinite) || policy.maxAgeMs <= 0 || policy.futureSkewMs < 0) throw new Error('Invalid lifecycle policy/clock')
@@ -21,17 +28,31 @@ export function classifyLifecycle(evidence: LifecycleEvidence, page: string, tar
   else if (time > now + policy.futureSkewMs) reasons.push('FUTURE_OBSERVATION')
   else if (now - time > policy.maxAgeMs) reasons.push('STALE_OBSERVATION')
   const candidates = evidence.records.filter(r => r.slug === page || r.shared_page?.page === page)
-  if (candidates.length !== 1) reasons.push(candidates.length ? 'AMBIGUOUS_RECORD' : 'NO_RECORD_NOT_DELETION')
-  const record = candidates.length === 1 ? candidates[0] : undefined
-  if (record) {
-    if (record.source_kind !== 'shared-page' || !record.shared_page) reasons.push('UNACTIVATED_SHARED_RECORD')
-    if (record.slug !== page || record.placement_type !== 'canonical' || !record.table_id ||
-      (record.shared_page && (record.shared_page.group !== 'guides' || record.shared_page.page !== page))) reasons.push('RECORD_IDENTITY_MISMATCH')
-    const expected = targets.map(t => `content/en/${t.manual === 'guides' ? 'guides' : 'byoc'}/${t.path}`)
-    if (!Array.isArray(record.output_paths) || record.output_paths.length !== expected.length || expected.some(p =>
-      record.output_paths.filter(path => path === `${p}.md` || path === `${p}.mdx`).length !== 1)) reasons.push('OUTPUT_IDENTITY_MISMATCH')
-    if (!['current', 'next', 'retire-in-next'].includes(record.release_channel ?? '')) reasons.push('UNKNOWN_CHANNEL')
+  if (candidates.length === 0) {
+    if (evidence.completeCensus === true && !reasons.length) {
+      return { state: 'retire', reasons: [], retireReason: 'record-deleted' }
+    }
+    if (evidence.completeCensus !== true) reasons.push('NO_RECORD_NOT_DELETION')
+    return { state: 'unknown', reasons: [...new Set(reasons)].sort() }
   }
-  return { state: reasons.length ? 'unknown' : record!.release_channel === 'retire-in-next' ? 'retire' : 'active',
-    reasons: [...new Set(reasons)].sort(), ...(record ? { recordId: record.record_id, retainedSource: record.source_kind === 'shared-page' ? 'shared-page' as const : 'feishu' as const } : {}) }
+  if (candidates.length > 1) {
+    reasons.push('AMBIGUOUS_RECORD')
+    return { state: 'unknown', reasons: [...new Set(reasons)].sort() }
+  }
+  const record = candidates[0]
+  if (record.source_kind !== 'shared-page' || !record.shared_page) reasons.push('UNACTIVATED_SHARED_RECORD')
+  if (record.slug !== page || record.placement_type !== 'canonical' || !record.table_id ||
+    (record.shared_page && (record.shared_page.group !== 'guides' || record.shared_page.page !== page))) reasons.push('RECORD_IDENTITY_MISMATCH')
+  const expected = targets.map(t => `content/en/${t.manual === 'guides' ? 'guides' : 'byoc'}/${t.path}`)
+  if (!Array.isArray(record.output_paths) || record.output_paths.length !== expected.length || expected.some(p =>
+    record.output_paths.filter(path => path === `${p}.md` || path === `${p}.mdx`).length !== 1)) reasons.push('OUTPUT_IDENTITY_MISMATCH')
+  if (!['current', 'next', 'retire-in-next'].includes(record.release_channel ?? '')) reasons.push('UNKNOWN_CHANNEL')
+  const retired = !reasons.length && record.release_channel === 'retire-in-next'
+  return {
+    state: reasons.length ? 'unknown' : retired ? 'retire' : 'active',
+    reasons: [...new Set(reasons)].sort(),
+    recordId: record.record_id,
+    retainedSource: record.source_kind === 'shared-page' ? 'shared-page' as const : 'feishu' as const,
+    ...(retired ? { retireReason: 'retire-in-next' as const } : {}),
+  }
 }

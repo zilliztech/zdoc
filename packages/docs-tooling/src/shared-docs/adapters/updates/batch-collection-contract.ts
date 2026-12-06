@@ -110,10 +110,17 @@ export const BatchQualificationRowSchema = z.strictObject({pageId: BatchPageIdSc
   bundleSha256: DigestSchema, publicationSnapshotSha256: DigestSchema, publishedOutputsSha256: DigestSchema,
   classification: z.strictObject({state: z.literal('active'), channel: z.literal('current'), reasons: z.tuple([])})})
 export type BatchQualificationRow = z.infer<typeof BatchQualificationRowSchema>
+export const BatchRetiredPageSchema = z.strictObject({
+  pageId: BatchPageIdSchema,
+  retireReason: z.enum(['retire-in-next', 'record-deleted']),
+  recordId: text.regex(/^[A-Za-z0-9_-]{1,64}$/).optional(),
+})
+export type BatchRetiredPage = z.infer<typeof BatchRetiredPageSchema>
 export const BatchQualificationSchema = z.strictObject({kind: z.literal('guides-batch-qualification-v1'), base: BatchBaseSchema,
   run: BatchRunSchema, scopeDigest: DigestSchema, method: BatchMethodSchema, sourceArtifact: BatchArtifactSchema,
   publicationArtifact: BatchArtifactSchema.refine(a => a.bytes <= 1024 * 1024), selectionArtifact: BatchSelectionArtifactSchema.optional(), scanStartMs: BatchCountSchema,
-  rows: z.array(BatchQualificationRowSchema).min(1).refine(v => ordered(v, r => r.pageId))})
+  rows: z.array(BatchQualificationRowSchema).min(1).refine(v => ordered(v, r => r.pageId)),
+  retiredPages: z.array(BatchRetiredPageSchema).refine(v => ordered(v, r => r.pageId)).optional()})
 export type BatchQualification = z.infer<typeof BatchQualificationSchema>
 export const BatchReceiptsRootSchema = z.strictObject({base: BatchBaseSchema, scopeDigest: DigestSchema, qualifierRawSha256: DigestSchema,
   pages: z.array(z.strictObject({pageId: BatchPageIdSchema, recordId: text.min(1), receiptPath: RepoPathSchema, receiptRef: BatchBlobRefSchema,

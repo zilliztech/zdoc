@@ -1088,8 +1088,101 @@ class larkDocWriter {
                 const match = content.match(/^token:\s*['"]?([^'"\r\n]+)['"]?\s*$/m)
                 if (match?.[1] !== token) continue
 
+                const activeShared = this.__active_shared_state(entryPath)
+                if (activeShared?.pages?.length) {
+                    const sharedRouting = require('./sharedPageRouting')
+                    sharedRouting.assertFeishuWriteAllowed({
+                        active: activeShared,
+                        token,
+                        outputPath: sharedRouting.canonicalSharedOutputPath(entryPath, this.sharedWorkspace || process.cwd()),
+                        existingFrontMatterToken: match?.[1],
+                        knownOutputPaths: this.__active_shared_output_paths(activeShared),
+                        target: this.targets || null,
+                    })
+                }
+
                 fs.rmSync(entryPath, { force: true })
                 console.log(`[write_doc] Removed stale generated doc for token ${token}: ${entryPath}`)
+            }
+        }
+    }
+
+    __is_english_shared_scope(candidatePath = null) {
+        if (this.localizedBundle) return false
+        const samplePath = String(candidatePath || this.outputRoot || this.sidebarOutputDir || '').replace(/\\/g, '/')
+        if (/(?:^|\/)content\/zh-CN(?:\/|$)/.test(samplePath)) return false
+        if (this.activeSharedState || this.sharedBundle || this.sharedWorkspace) return true
+        return /(?:^|\/)(?:content\/en\/(?:guides|byoc)|i18n\/ja-JP\/docusaurus-plugin-content-docs(?:-byoc)?)(?:\/|$)/.test(samplePath)
+    }
+
+    __active_shared_state(candidatePath = null) {
+        if (!this.__is_english_shared_scope(candidatePath)) return null
+        if (this.activeSharedState) return this.activeSharedState
+        const fromBundle = this.sharedBundle?.bundle?.effective_active || this.sharedBundle?.bundle?.baseline_active || null
+        if (fromBundle) return fromBundle
+        const workspace = this.sharedWorkspace || process.cwd()
+        if (!this._cachedActiveSharedState || this._cachedActiveSharedState.workspace !== workspace) {
+            let state = null
+            try { state = require('./sharedPageRouting').readActiveState(workspace) } catch { state = null }
+            this._cachedActiveSharedState = { workspace, state }
+        }
+        return this._cachedActiveSharedState.state
+    }
+
+    __active_shared_output_paths(active = null) {
+        const paths = new Set(Array.isArray(this.activeSharedOutputPaths) ? this.activeSharedOutputPaths : [])
+        for (const outcome of this.sharedBundle?.bundle?.outcomes || []) {
+            for (const output of outcome.outputs || outcome.baseline?.outputs || []) {
+                if (output?.path) paths.add(output.path)
+            }
+        }
+        if (active?.pages?.length) {
+            const workspace = this.sharedWorkspace || process.cwd()
+            for (const p of require('./sharedPageRouting').readActiveOutputPaths(workspace, active)) {
+                paths.add(p)
+            }
+        }
+        return [...paths]
+    }
+
+    __assert_feishu_write_not_shared({ path: dirPath, slug, token, recordId = null }) {
+        const sharedRouting = require('./sharedPageRouting')
+        const cleanDir = dirPath ? String(dirPath).replace(/\\/g, '/').replace(/\/+$/, '') : null
+        const rawCandidate = cleanDir && slug ? `${cleanDir}/${slug}.md` : null
+        const active = this.__active_shared_state(rawCandidate || cleanDir)
+        const knownOutputPaths = this.__active_shared_output_paths(active)
+        const candidateRelPath = rawCandidate
+            ? sharedRouting.canonicalSharedOutputPath(rawCandidate, this.sharedWorkspace || process.cwd())
+            : null
+        const existingToken = cleanDir && slug
+            ? (sharedRouting.extractFrontMatterToken(`${cleanDir}/${slug}.mdx`) || sharedRouting.extractFrontMatterToken(`${cleanDir}/${slug}.md`))
+            : null
+        if (active?.pages?.length) {
+            sharedRouting.assertFeishuWriteAllowed({
+                active,
+                token,
+                slug,
+                recordId,
+                outputPath: candidateRelPath,
+                existingFrontMatterToken: existingToken,
+                knownOutputPaths,
+                target: this.targets || null,
+            })
+        }
+        if (this.sharedBundle && candidateRelPath) {
+            const stem = candidateRelPath.replace(/\.mdx?$/i, '')
+            for (const outcome of this.sharedBundle.bundle.outcomes || []) {
+                if (outcome.status === 'retired') continue
+                const outputs = outcome.outputs || outcome.baseline?.outputs || []
+                for (const output of outputs) {
+                    const outputStem = String(output.path || '').replace(/\.mdx?$/i, '')
+                    if (outputStem && (stem === outputStem || stem.endsWith(`/${outputStem}`))) {
+                        throw Object.assign(
+                            new Error(`OWNERSHIP_DUPLICATE_PATH: Feishu page "${slug}" collides with shared Git output "${output.path}"`),
+                            { code: 'OWNERSHIP_DUPLICATE_PATH', path: output.path, record_id: outcome.record_id, slug },
+                        )
+                    }
+                }
             }
         }
     }
@@ -1130,6 +1223,8 @@ class larkDocWriter {
 
         if (this.sharedBundle && require('./sharedPageBundle').emitPrebuilt(this, {path, page_title, page_slug, page_token, sidebar_position, sidebar_label, page_channel: effectiveChannel})) return
         if (this.localizedBundle && require('./localizedPageBundle').emitPrebuilt(this, {path, page_title, page_slug, page_token, sidebar_position, sidebar_label, page_channel: effectiveChannel})) return
+        const baseMetaForGuard = this.__fetch_base_source_meta(page_title, page_slug, page_token)
+        this.__assert_feishu_write_not_shared({ path, slug: page_slug, token: page_token, recordId: baseMetaForGuard?.base_record_id || null })
         let obj;
         let blocks;
         if (page_token) {
@@ -1915,6 +2010,7 @@ class larkDocWriter {
         }
 
         if (path) {
+            this.__assert_feishu_write_not_shared({ path, slug, token })
             front_matter = front_matter.split('\n')
             front_matter.splice(5, 0, `added_since: ${addedSince ? addedSince : 'FALSE'}`)
             front_matter.splice(6, 0, `last_modified: ${lastModified ? lastModified : 'FALSE'}`)

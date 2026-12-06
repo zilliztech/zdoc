@@ -35,6 +35,8 @@ const LIMITS = {
   staleAdjudications: 20,
   deviatedDecisions: 20,
   pendingConfirmation: 20,
+  specDivergences: 40,
+  externalOperations: 40,
   droppedFieldsPerEntry: 12,
   deletions: 40,
   unresolvableSubtrees: 20,
@@ -100,6 +102,8 @@ function emptyAssembleReports() {
     reorganizations: [],
     missingDescriptions: [],
     adjudicationDeviations: [],
+    specDivergences: [],
+    externalOperations: [],
   }
 }
 
@@ -734,8 +738,10 @@ function buildRefreshPrBody({
     const date = typeof info.decidedAt === 'string' && info.decidedAt.trim()
       ? info.decidedAt.slice(0, 10)
       : 'unknown'
-    const pr = info.pr ?? '?'
-    return ` (decided ${date}, PR #${pr})`
+    const ref = Number.isInteger(info.pr)
+      ? `PR #${info.pr}`
+      : (info.upstreamIssue ? info.upstreamIssue : 'adjudications.json')
+    return ` (decided ${date}, ${ref})`
   }
 
   const crossTrackDeletions = assembleReports.crossTrackDeletions ?? []
@@ -769,6 +775,23 @@ function buildRefreshPrBody({
   const unresolvableSubtrees = assembleReports.unresolvableSubtrees ?? []
   const unplaced = assembleReports.unplaced ?? []
   const reorganizations = assembleReports.reorganizations ?? []
+  // 2026-12-06: drift settled outside the decision lane. `specDivergences`
+  // carries entries a fresh `spec-divergence` adjudication already resolved on
+  // the wire-truth side; `externalOperations` collapses the bootstrapped
+  // `external` operations the upstream spec now documents into one row each.
+  const specDivergences = assembleReports.specDivergences ?? []
+  const externalOperations = assembleReports.externalOperations ?? []
+  // Freshness (2026-12-06): the diff compares the whole upstream tree, so every
+  // round re-reports standing differences. Entries annotated from a second diff
+  // at the previous pin say which of them this round actually moved.
+  const freshnessOf = entry => (entry?.freshness === 'new' ? 'new' : entry?.freshness === 'standing' ? 'standing' : null)
+  const freshCount = list => list.filter(entry => freshnessOf(entry) === 'new').length
+  const freshTag = entry => (freshnessOf(entry) === 'new' ? ' **[new]**' : '')
+  const freshNote = list => {
+    if (!list.some(entry => freshnessOf(entry) !== null)) return ''
+    const fresh = freshCount(list)
+    return ` — **${fresh} new this round**, ${list.length - fresh} standing`
+  }
 
   // ---- Build Decisions required subsections ----
   const decisionHeadings = {
@@ -955,7 +978,7 @@ function buildRefreshPrBody({
     const secLines = [
       `### ${decisionHeadings.pending}`,
       '',
-      `**${pendingConfirmation.length}** mirrored field(s) were held back because adopting upstream would relax or drop required members or constraints. Confirm with R&D before applying manually.`,
+      `**${pendingConfirmation.length}** mirrored field(s) were held back because adopting upstream would relax or drop required members or constraints. Confirm with R&D before applying manually.${freshNote(pendingConfirmation)}`,
       '',
     ]
     const byOp = groupByInOrder(shown, entry => entry.opKey)
@@ -964,7 +987,7 @@ function buildRefreshPrBody({
       for (const entry of entries) {
         const parsedId = parseDiffEntryId(entry.id)
         const fieldDesc = formatFieldDescriptor(entry.field, entry.scope, entry.branch || parsedId?.branch || '', entry.responseStatus || parsedId?.responseStatus || '')
-        secLines.push(`  - ${fieldDesc} — \`${entry.reason}\``)
+        secLines.push(`  - ${fieldDesc}${freshTag(entry)} — \`${entry.reason}\``)
         const {constraints, fieldsOrRequired} = splitDroppedFields(entry.droppedLocalFields)
         if (constraints.length > 0) {
           secLines.push(`    - Would drop constraints (${constraints.length}): ${formatCappedCodeList(constraints, LIMITS.droppedFieldsPerEntry)}`)
@@ -993,7 +1016,7 @@ function buildRefreshPrBody({
     const secLines = [
       `### ${decisionHeadings.retirements}`,
       '',
-      `**${deletions.length}** local field(s)/parameter(s) are absent upstream. Verify each is genuinely removed in production before deleting (a container rename reports inner fields as absent; \`mirror-retired-local\` can be a constraint-only loss).`,
+      `**${deletions.length}** local field(s)/parameter(s) are absent upstream. Verify each is genuinely removed in production before deleting (a container rename reports inner fields as absent; \`mirror-retired-local\` can be a constraint-only loss).${freshNote(deletions)}`,
       '',
     ]
     const orderedKinds = [
@@ -1017,9 +1040,9 @@ function buildRefreshPrBody({
           const status = entry.responseStatus || parsedId?.responseStatus || ''
           if (entry.kind === 'mirror-retired-local' && parsedId?.field && parsedId.field !== entry.field) {
             const parentDesc = formatFieldDescriptor(parsedId.field, entry.scope, branch, status)
-            secLines.push(`  - ${parentDesc} → \`${entry.field}\``)
+            secLines.push(`  - ${parentDesc} → \`${entry.field}\`${freshTag(entry)}`)
           } else {
-            secLines.push(`  - ${formatFieldDescriptor(entry.field, entry.scope, branch, status)}`)
+            secLines.push(`  - ${formatFieldDescriptor(entry.field, entry.scope, branch, status)}${freshTag(entry)}`)
           }
         }
       }
@@ -1144,7 +1167,7 @@ function buildRefreshPrBody({
     const secLines = [...headerLines]
     if (substantiveDrift.length > 0) {
       const shown = head(substantiveDrift, LIMITS.descriptionDrift)
-      secLines.push(`#### Substantive prose drift (${substantiveDrift.length}${substantiveDrift.length > shown.length ? `, first ${shown.length} shown` : ''})`, '')
+      secLines.push(`#### Substantive prose drift (${substantiveDrift.length}${substantiveDrift.length > shown.length ? `, first ${shown.length} shown` : ''}${freshNote(substantiveDrift)})`, '')
       const byOp = groupByInOrder(shown, entry => entry.opKey)
       for (const [opKey, entries] of byOp) {
         secLines.push(`**${formatEndpoint(opKey, opTitles)}**`, '')
@@ -1156,7 +1179,7 @@ function buildRefreshPrBody({
           const fieldLabel = entry.field
             ? formatFieldDescriptor(entry.field, entry.scope, entry.branch, status)
             : `\`${proseKind}\`${entry.branch ? ` (${sanitizeInline(entry.branch)})` : ''}`
-          secLines.push(`| ${escapeTableCell(fieldLabel, 120)} | ${escapeTableCell(entry.before)} | ${escapeTableCell(entry.after)} |`)
+          secLines.push(`| ${escapeTableCell(`${fieldLabel}${freshTag(entry)}`, 120)} | ${escapeTableCell(entry.before)} | ${escapeTableCell(entry.after)} |`)
         }
         secLines.push('')
       }
@@ -1193,6 +1216,67 @@ function buildRefreshPrBody({
     })
   } else {
     emptyDecisionLabels.push('Description drift (0)')
+  }
+
+  // ---- Settled outside the decision lane (2026-12-06) ----
+  // Two report-only surfaces that replace hundreds of daily field questions:
+  // wire-truth divergences already recorded in adjudications.json, and the
+  // one-per-operation reconciliation of bootstrapped `external` operations.
+  const informationalSections = []
+  if (specDivergences.length > 0) {
+    const heading = 'Known upstream divergences (local truth wins — no action)'
+    const shown = head(specDivergences, LIMITS.specDivergences)
+    const secLines = [
+      `### ${heading}`,
+      '',
+      `**${specDivergences.length}** drift entr(ies) are settled by \`adjudications.json\` \`spec-divergence\` facts: the upstream spec is wrong or incomplete and the handler/issue is the authority. Nothing is written and nothing is re-asked; each upstream issue below tracks the spec fix.`,
+      '',
+    ]
+    const byOp = groupByInOrder(shown, entry => entry.opKey)
+    for (const [opKey, entries] of byOp) {
+      secLines.push(`- ${formatEndpoint(opKey, opTitles)}`)
+      for (const entry of entries) {
+        const parsedId = parseDiffEntryId(entry.id)
+        const scopeStatus = entry.responseStatus || parsedId?.responseStatus || ''
+        const statusOnly = entry.scope === 'response' && entry.field && entry.field === scopeStatus
+        const fieldDesc = statusOnly
+          ? `status \`${scopeStatus}\``
+          : entry.field
+            ? formatFieldDescriptor(entry.field, entry.scope, entry.branch || '', scopeStatus)
+            : `\`${entry.scope}\`${scopeStatus ? ` (${scopeStatus})` : ''}`
+        const facts = [...new Set((entry.divergences ?? []).flatMap(item => item.facts ?? []))]
+        const issue = (entry.divergences ?? []).find(item => item.upstreamIssue)?.upstreamIssue
+        secLines.push(`  - ${fieldDesc} — \`${entry.change?.kind ?? entry.category}\`; ${facts.join('; ')}${issue ? ` — ${issue}` : ''}`)
+      }
+    }
+    secLines.push(...overflowNote(specDivergences.length, shown.length, runId, repository))
+    informationalSections.push({key: 'specDivergences', text: secLines.join('\n'), heading})
+  }
+
+  if (externalOperations.length > 0) {
+    const heading = 'External operations now documented upstream (reconcile once)'
+    const totalEntries = externalOperations.reduce((sum, row) => sum + (row.entries ?? 0), 0)
+    const shown = head(externalOperations, LIMITS.externalOperations)
+    const secLines = [
+      `### ${heading}`,
+      '',
+      `**${externalOperations.length}** operation(s) were bootstrapped as \`external\` before the upstream spec covered them; the upstream now describes them differently, and **${totalEntries}** drift entr(ies) are collapsed here instead of being re-asked field by field. Each is ONE decision:`,
+      '',
+      '- **Adopt the upstream shape** — flip the ledger entry to `adopted`; the normal mirror lanes reconcile it on the next round.',
+      '- **Keep the hand-authored shape** — record `spec-divergence` adjudications for the fields that matter; they move to the section above.',
+      '',
+    ]
+    for (const row of shown) {
+      const kinds = Object.entries(row.byKind ?? {})
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .slice(0, 4)
+        .map(([kind, count]) => `${kind}: ${count}`)
+        .join(', ')
+      const fresh = row.fresh ? ` — **${row.fresh} new**, ${row.standing ?? 0} standing` : ''
+      secLines.push(`- ${formatEndpoint(row.opKey, opTitles)} — ${row.entries} drift entr(ies) (${kinds})${fresh}`)
+    }
+    secLines.push(...overflowNote(externalOperations.length, shown.length, runId, repository))
+    informationalSections.push({key: 'externalOperations', text: secLines.join('\n'), heading})
   }
 
   // ---- Build Automatic stage reports (reference) collapsed blocks ----
@@ -1474,6 +1558,18 @@ function buildRefreshPrBody({
   } else {
     atAGlanceLines.push('**Needs your decision:** none — all decision categories are empty this round.', '')
   }
+  // This round vs standing stock: the diff compares the whole upstream tree,
+  // so only a second diff at the previous pin can say what actually moved.
+  if (diffDocument?.delta) {
+    const previous = String(diffDocument.delta.previousPin ?? '').slice(0, 7)
+    atAGlanceLines.push(`_This round's delta: **${diffDocument.delta.new}** new, ${diffDocument.delta.standing} standing (previous pin \`${previous}\`)._`, '')
+  }
+  if (specDivergences.length > 0 || externalOperations.length > 0) {
+    const parts = []
+    if (specDivergences.length > 0) parts.push(`**${specDivergences.length}** entr(ies) settled as known upstream divergences (local truth wins)`)
+    if (externalOperations.length > 0) parts.push(`**${externalOperations.length}** external operation(s) collapsed to one reconciliation each`)
+    atAGlanceLines.push(`**Settled outside the decision lane:** ${parts.join('; ')} — see below.`, '')
+  }
 
   const appliedTargets = summarizeAppliedTargets(appliedLog)
   if (appliedTargets.length > 0) {
@@ -1509,7 +1605,7 @@ function buildRefreshPrBody({
     deviationCount: deviatedDecisions.length,
   })
 
-  const buildDocument = ({activeDecisionSections, activeRefBlocks, activeDiagnostics, diffBody}) => {
+  const buildDocument = ({activeDecisionSections, activeRefBlocks, activeDiagnostics, diffBody, activeInformationalSections = informationalSections}) => {
     const docLines = [
       `## REST upstream refresh — ${source} @ ${shortCommit}`,
       '',
@@ -1530,6 +1626,9 @@ function buildRefreshPrBody({
         ? ['', `> No items this round: ${emptyDecisionLabels.join(', ')}.`]
         : []),
       '',
+      ...(activeInformationalSections.length > 0
+        ? ['## Settled outside the decision lane (report only)', '', ...activeInformationalSections.flatMap(sec => [sec.text, ''])]
+        : []),
       '## Automatic stage reports (reference)',
       '',
       ...activeRefBlocks.flatMap(block => [block, '']),
@@ -1553,10 +1652,11 @@ function buildRefreshPrBody({
   let activeDecisionSections = decisionSections
   let activeRefBlocks = referenceBlocks
   let activeDiagnostics = diagnosticsBlock
+  let activeInformationalSections = informationalSections
 
   const fitDiffIntoBudget = () => {
     const placeholder = '@@DIFF_REPORT@@'
-    const shell = buildDocument({activeDecisionSections, activeRefBlocks, activeDiagnostics, diffBody: placeholder})
+    const shell = buildDocument({activeDecisionSections, activeRefBlocks, activeDiagnostics, activeInformationalSections, diffBody: placeholder})
     const reserved = shell.length - placeholder.length
     const remaining = effectiveCap - reserved
     if (remaining <= 0) return {fits: false, body: null, remaining}
@@ -1564,7 +1664,7 @@ function buildRefreshPrBody({
     const diffBody = diffView.markdown.length <= remaining
       ? diffView.markdown
       : truncateMarkdownSafely(diffView.markdown, remaining, truncNotice)
-    const body = buildDocument({activeDecisionSections, activeRefBlocks, activeDiagnostics, diffBody})
+    const body = buildDocument({activeDecisionSections, activeRefBlocks, activeDiagnostics, activeInformationalSections, diffBody})
     return {fits: body.length <= effectiveCap, body, remaining}
   }
 
@@ -1589,6 +1689,14 @@ function buildRefreshPrBody({
   // even shed reference blocks still exceed a very tight caller budget.
   const minimalDiff = `> Diff details omitted to stay within GitHub's PR body limit — see ${artifactRef} (\`diff/diff.md\`).`
   let body = buildDocument({activeDecisionSections, activeRefBlocks, activeDiagnostics, diffBody: minimalDiff})
+  if (body.length > effectiveCap && activeInformationalSections.length > 0) {
+    activeInformationalSections = [{
+      key: 'settled',
+      heading: 'Settled outside the decision lane',
+      text: `### Settled outside the decision lane\n\n> Settled-lane sections omitted to stay within GitHub's PR body limit — see ${artifactRef} (\`assemble-reports.json\`).`,
+    }]
+    body = buildDocument({activeDecisionSections, activeRefBlocks, activeDiagnostics, activeInformationalSections, diffBody: minimalDiff})
+  }
   if (body.length > effectiveCap) {
     const trimmedSections = activeDecisionSections.map(sec => {
       const headingLine = sec.text.split('\n')[0]

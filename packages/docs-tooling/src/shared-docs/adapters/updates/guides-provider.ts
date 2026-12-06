@@ -185,6 +185,10 @@ export async function collectGuidesWithDependencies(data: GuidesCollectionReques
         const fixed = b1.report.impact?.input.pages.find(page => page.pageId === id)
         const impact = b1.report.impact?.pages.find(page => page.pageId === id)
         const leaf = b1.report.pages.find(page => page.pageId === id)
+        if (leaf?.status === 'retired') {
+          result.holds.push({ subject, disposition: 'hold', diagnostics: [{ code: 'AUTHORITY_RETIRED', message: 'Page is retired from upstream update checks', file: null, line: null }] })
+          continue
+        }
         if (!page || !fixed || !impact || !leaf) throw new Error('Minimum known observation/configuration envelope unavailable; full inventory retained')
         const lockPath = expectedLockPath(subject), lockBytes = await reads.readCommitted(request.repositoryRoot, configFiles, lockPath)
         if (lockBytes === null) throw new Error('Committed page lock unavailable')
@@ -241,7 +245,7 @@ export async function collectGuidesWithDependencies(data: GuidesCollectionReques
           source: { repository: source.config.repository, track: source.config.track, observedTrackHead: endpoints.head, current: parsed.lock.current, oldNext: parsed.lock.next, target: endpoints.target } })
         const lifecycle = leaf.lifecycle as { state: string; reasons: string[] }
         let authority: AuthorityObservation = { provider: 'guides-retained-source', subject, evidence: detailFiles.filter(file => file.path.endsWith('/pins.json') || file.path.endsWith('/report.json')).map(file => file.blob).sort((a, b) => compareUtf8(a.path, b.path)),
-          updateState: lifecycle?.state === 'active' ? 'eligible-to-propose' : lifecycle?.state === 'retire' ? 'retired' : 'unknown', reasons: sorted(lifecycle?.reasons ?? ['LIFECYCLE_UNAVAILABLE']) }
+          updateState: lifecycle?.state === 'active' ? 'eligible-to-propose' : 'unknown', reasons: sorted(lifecycle?.reasons ?? ['LIFECYCLE_UNAVAILABLE']) }
         if (dependencies.authority) authority = await dependencies.authority.observe({ subject, pins, members, b1Lifecycle: lifecycle, retain })
         const images = new Map<string, SemanticInput['images'][number]>()
         let incomplete = false
@@ -1098,6 +1102,8 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
     const served = JSON.parse(new TextDecoder('utf8', {fatal: true}).decode((await devStore.file(pins.dev, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')).bytes))
     const bundle = JSON.parse(await (await import('node:fs/promises')).readFile(join(stage.payload, 'tmp/docs-tooling/en/shared-pages/guides/bundle.json'), 'utf8'))
     const rows: BatchQualificationRow[] = []
+    const retiredPages: { pageId: string; retireReason: 'retire-in-next' | 'record-deleted'; recordId?: string }[] = []
+    const clockMs = scope.base.origin.kind === 'replay' ? scope.base.origin.replayClockMs : Date.now()
     for (const page of scope.pages) {
       const config = trusted.registry.find(p => p.pageId === page.pageId), lock = trusted.masterLocks.find(p => p.pageId === page.pageId)
       if (!config || !lock) throw Error('MASTER_REGISTRY_INVALID')
@@ -1106,12 +1112,49 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
         {page: page.pageId, producerRepo: toolingRoot, devRepo: request.devRepository, dev: pins.dev}, undefined, {context, grant, common})
       if (!('identity' in observed)) throw Error(observed.reason)
       const record = observedRecord(bundle, stage.snapshot, page.pageId)
+      const isRetiredDeletion = 'retiredDeletion' in observed && observed.retiredDeletion === true
+      const isRetiredInNext = record?.record.release_channel === 'retire-in-next'
+      if (isRetiredDeletion || isRetiredInNext) {
+        const retiredClassified = classifyLifecycle(
+          {
+            reasons: [],
+            records: isRetiredInNext && record
+              ? [{
+                  record_id: record.record.record_id,
+                  table_id: record.record.table_id,
+                  slug: record.record.slug,
+                  placement_type: record.record.placement_type,
+                  release_channel: record.record.release_channel,
+                  source_kind: record.record.source_kind,
+                  shared_page: record.record.shared_page,
+                  output_paths: observed.outputPaths,
+                }]
+              : [],
+            completeCensus: isRetiredDeletion,
+            generatedAt: observed.observedAt,
+            observedPage: page.pageId,
+            identity: {},
+          },
+          page.pageId,
+          config.publish,
+          clockMs,
+        )
+        if (retiredClassified.state !== 'retire' || retiredClassified.reasons.length || !retiredClassified.retireReason) {
+          throw Error(retiredClassified.reasons[0] ?? 'BATCH_CLASSIFICATION_INVALID')
+        }
+        retiredPages.push({
+          pageId: page.pageId,
+          retireReason: retiredClassified.retireReason,
+          ...(retiredClassified.recordId ? { recordId: retiredClassified.recordId } : {}),
+        })
+        context.classified(page.pageId)
+        continue
+      }
       if (!record || record.record.release_channel !== 'current' || !Array.isArray(active.pages) ||
         active.pages.filter((p: {page: string; record: string}) => p.page === page.pageId || p.record === observed.recordId).length !== 1 ||
         !active.pages.some((p: {page: string; record: string}) => p.page === page.pageId && p.record === observed.recordId)) throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
       const classified = classifyLifecycle({reasons: [], records: [{record_id: record.record.record_id, table_id: record.record.table_id, slug: record.record.slug, placement_type: record.record.placement_type, release_channel: record.record.release_channel, source_kind: record.record.source_kind, shared_page: record.record.shared_page, output_paths: observed.outputPaths}],
-        generatedAt: observed.observedAt, observedPage: page.pageId, identity: {}}, page.pageId, config.publish,
-        scope.base.origin.kind === 'replay' ? scope.base.origin.replayClockMs : Date.now())
+        generatedAt: observed.observedAt, observedPage: page.pageId, identity: {}}, page.pageId, config.publish, clockMs)
       if (classified.state !== 'active' || classified.reasons.length) throw Error(classified.reasons[0] ?? 'BATCH_CLASSIFICATION_INVALID')
       const receiptPath = record.record.shared_page.record, receiptBlob = await devStore.file(pins.dev, receiptPath)
       const receipt = JSON.parse(new TextDecoder('utf8', {fatal: true}).decode(receiptBlob.bytes))
@@ -1127,6 +1170,7 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
         outputTuples.push({manual: output.manual, path: output.path, oid: blob.oid, bytes: blob.bytes.length, sha256: output.sha256})
       }
       const identity = observed.identity
+      if (!('publishedOutputsSha256' in identity)) throw Error('PUBLISHED_OUTPUT_MISMATCH')
       rows.push({pageId: page.pageId, materialDigest: page.materialSha256, configuredTargets: batchSorted(config.publish, t => t.manual) as BatchQualificationRow['configuredTargets'],
         current: lock.current, oldNext: lock.oldNext, target: pins.source, observedTrackHead: source.head, runId: scope.run.id, attempt: 1,
         method: BatchMethodSchema.parse((identity as Record<string, unknown>).producerAuthentication), recordId: observed.recordId, tableId: identity.observedTableId, sourceJobId: identity.sourceJobId,
@@ -1143,9 +1187,10 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
     const publication = facts.artifacts.find(a => a.id === request.archives.publication.id)
     if (!publication || facts.artifact.id !== request.archives.source.id ||
       common.selectionArtifact?.id !== request.archives.selection?.id) throw Error('BATCH_ARTIFACT_BINDING_INVALID')
+    if (!rows.length && retiredPages.length) throw Error('AUTHORITY_RETIRED')
     return BatchQualificationSchema.parse({kind: 'guides-batch-qualification-v1', base: scope.base, run: scope.run,
       scopeDigest: batchDigest('scope', scope), method: rows[0]?.method, sourceArtifact: artifact(facts.artifact), publicationArtifact: artifact(publication), ...(common.selectionArtifact ? {selectionArtifact: common.selectionArtifact} : {}),
-      scanStartMs: scan.start, rows})
+      scanStartMs: scan.start, rows, ...(retiredPages.length ? {retiredPages} : {})})
   } finally {context.close(); channel.close()}
 }
 

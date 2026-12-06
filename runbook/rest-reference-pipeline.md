@@ -247,6 +247,28 @@ constraint-only losses (an enum or bound dropped while the field survives) —
 check the fragment-level diff before accepting them, and remember a container
 rename reports every inner field as retired.
 
+The diff compares the whole pinned upstream tree, so a daily scan re-reports
+every standing difference against the fragments. Two report-only lanes keep that
+stock out of the decision load (2026-12-06):
+
+- **This round vs standing.** The workflow re-fetches the previously pinned
+  upstream artifact (still in the checked-out lock) and diffs against it too;
+  every entry is marked `new` or `standing` (`freshness` in `diff.json`, a
+  `## This round vs the previous pin` section in `diff.md`, an at-a-glance
+  delta line and `**[new]**` markers in the PR body). The marks are
+  informational — the diff result itself is unchanged.
+- **Settled outside the decision lane.** A field fact recorded in
+  `meta/upstream/adjudications.json` with `decision: "spec-divergence"` (wire
+  truth beats the upstream spec) suppresses the matched drift from candidates,
+  the assembler, and substantive drift, and surfaces it once under **Known
+  upstream divergences** with its `evidence.upstreamIssue`. An operation the
+  ledger still classifies `external` (bootstrapped before the upstream covered
+  it) collapses every field drift into one **External operations now documented
+  upstream** row: adopt the upstream shape by flipping the ledger entry to
+  `adopted`, or keep the local shape and record `spec-divergence` facts. A
+  stance that cites either settled lane fails the assembler
+  (`REST_UPSTREAM_ASSEMBLE_SETTLED_STANCE`).
+
 When a refresh run fails at a gate, its `rest-upstream-refresh-<run_id>`
 artifact carries the whole staging directory plus the applied output — enough
 to rehearse a fix locally instead of re-dispatching to discover the next
