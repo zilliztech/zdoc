@@ -94,6 +94,25 @@ for (const [laneId, lane] of Object.entries(LANES)) {
     // The PAT appears once, in the final delivery step's environment.
     assert.equal((source.match(new RegExp(`secrets\\.${lane.patSecret}`, 'g')) || []).length, 1)
   })
+
+  // Untrusted dispatch inputs must reach the shell through env. A run block
+  // that substitutes ${{ inputs.* }} directly lets a quote break out and run
+  // before the commit/delivery steps, which hold the PAT.
+  test(`lane ${laneId}: workflow scripts never interpolate dispatch inputs`, () => {
+    for (const file of [`.github/workflows/${lane.watchdogWorkflow}`, `.github/workflows/${lane.refreshWorkflow}`]) {
+      const workflow = load(file)
+      for (const [jobName, job] of Object.entries(workflow.jobs ?? {})) {
+        for (const step of job.steps ?? []) {
+          if (typeof step.run !== 'string') continue
+          assert.doesNotMatch(
+            step.run,
+            /\$\{\{\s*(github\.event\.)?inputs\./,
+            `${file}: ${jobName} / ${step.name ?? '(unnamed step)'} interpolates an input into the shell; pass it through env instead`,
+          )
+        }
+      }
+    }
+  })
 }
 
 test('the registered lanes keep disjoint daily schedules', () => {
