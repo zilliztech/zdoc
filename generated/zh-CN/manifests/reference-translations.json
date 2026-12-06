@@ -5238,11 +5238,11 @@
     },
     {
       "manual": "node",
-      "sourceCommit": "2225f1b3fd405c061cbbf70e055fa0546765dfcc",
-      "sourceHash": "44a5daad0e453ac295ca5b9fc4a694a26b9105107747e5f6b25c9584e7be8991",
+      "sourceCommit": "9da6a74a55e4acef372a4098bc3367580aecdad2",
+      "sourceHash": "3607cb0af1b590e808d207b31f63d34f5d849ac56ba7dc540eb328800fa538a7",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Client/Client-MilvusClient.md",
       "status": "translated",
-      "targetHash": "b84da84cced02f4d857dba484c9c14be8020d1ffad7b063530bfcdfffe5bfd56",
+      "targetHash": "c9ec353eee83cfda61602977db123a66fc2f337d7ecd0c4330ae0c5e5ab729e6",
       "targetPath": "content/zh-CN/reference/api/nodejs/nodejs/Client/Client-MilvusClient.md"
     },
     {
