@@ -1,6 +1,7 @@
 'use strict'
 
 const assert = require('node:assert/strict')
+const crypto = require('node:crypto')
 const { execFileSync } = require('node:child_process')
 const fs = require('node:fs')
 const Module = require('node:module')
@@ -595,7 +596,7 @@ test('zh-CN Guides full Fetch -> Generate -> Audit -> Offline Render -> Sidebars
     })
     assert.equal(validatedCache.complete, true)
 
-    // 7. Subsequent incremental run stays incremental using localizedReceiptsForPlanning
+    // 7. Subsequent zero-drift incremental run computes identical inputs_sha256 -> 0 changed_records, 0 affected_tables
     const planningReceipts = localizedRouting.localizedReceiptsForPlanning({
       workspace: fx.workspace,
       sourceDirName: 'guides-zh-CN',
@@ -612,23 +613,32 @@ test('zh-CN Guides full Fetch -> Generate -> Audit -> Offline Render -> Sidebars
     })
     assert.equal(completeness.complete, true)
 
-    const nextRoutingCtx = localizedRouting.createLocalizedRoutingContext({
+    const nextScraper = { records: fx.baseRecords }
+    const nextInit = await localizedRouting.initializeLocalizedScraper(nextScraper, {
       site: 'zh-CN',
-      records: fx.baseRecords,
-      availablePages: ['multi-tenancy', 'delete-entities', 'slt-sort-index-type', 'scalar-index-overview'],
+      repositoryRoot: fx.workspace,
+      baselineRoot: fx.workspace,
+      masterCommit: fx.masterCommit,
       active: activeState,
       previousSnapshot: promoted,
     })
+    assert.equal(nextInit.context.localizedInputsByPageUrl.size, 4)
+    const promotedFeishu = promoted.records.find(r => r.doc_token === 'FeishuOrdinary01')
     const nextPlan = planIncrementalFetch({
       manualName: 'guides',
       docSourceDir: sourceDir,
       records: fx.baseRecords,
       previousSnapshot: promoted,
+      currentNodeMetadataByToken: new Map([
+        ['FeishuOrdinary01', promotedFeishu.node_metadata],
+      ]),
       buildEnv: 'uat',
       sourceCompleteness: completeness,
-      routingContext: nextRoutingCtx,
+      routingContext: nextScraper.routingContext,
     })
     assert.equal(nextPlan.mode, 'incremental')
+    assert.equal(nextPlan.changed_records.length, 0)
+    assert.equal(nextPlan.affected_tables.length, 0)
   } finally {
     process.chdir(previousCwd)
     Module._load = originalLoad
@@ -704,4 +714,395 @@ test('fail-closed site isolation: EN rejects localized-docs, zh-CN rejects rever
   assert.match(adapted, /^title: "删除 Entity \| BYOC"$/m)
   assert.match(adapted, /^description: "说明 \| BYOC"$/m)
   assert.match(adapted, /正文中的 \| Cloud 不受影响/)
+})
+
+test('P0 security: loadBundle, emitPrebuilt, and restoreTableFallbacks reject path traversal, bad slugs, and symlinks', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'localized-bundle-sec-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  const bundleRoot = path.join(root, 'bundle')
+  const payloadFile = 'fallback/abc/output.md'
+  const payloadBytes = Buffer.from('---\ntitle: "Safe | Cloud"\n---\n# Safe\n', 'utf8')
+  const payloadHash = crypto.createHash('sha256').update(payloadBytes).digest('hex')
+  fs.mkdirSync(path.join(bundleRoot, 'fallback/abc'), { recursive: true })
+  fs.writeFileSync(path.join(bundleRoot, payloadFile), payloadBytes)
+
+  const makeBundleJson = fallbackOutputPath => ({
+    schema_version: 1,
+    locale: 'zh-CN',
+    group: 'guides',
+    master_commit: 'a'.repeat(40),
+    dev_commit: 'b'.repeat(40),
+    run_id: '1',
+    cache_eligible: false,
+    baseline_active: null,
+    effective_active: { schema_version: 1, locale: 'zh-CN', group: 'guides', pages: [] },
+    outcomes: [
+      {
+        status: 'fallback',
+        page: 'delete-entities',
+        page_url: 'tutorials/development/delete-entities',
+        record_id: 'rec-1',
+        code: 'LOCALIZED_BUILD_FAILED',
+        message: 'boom',
+        baseline: {
+          output: { path: fallbackOutputPath, file: payloadFile, sha256: payloadHash },
+          receipt: null,
+          active: null,
+        },
+      },
+    ],
+    errors: [],
+  })
+
+  // 1. loadBundle rejects path traversal in fallback output even when receipt is null
+  fs.writeFileSync(path.join(bundleRoot, 'bundle.json'), JSON.stringify(makeBundleJson('content/zh-CN/guides/../../../evil.md')))
+  assert.throws(() => localizedBundle.loadBundle(bundleRoot), /Unsafe localized fallback output path/)
+
+  // 2. loadBundle rejects outside-boundary path in fallback output when receipt is null
+  fs.writeFileSync(path.join(bundleRoot, 'bundle.json'), JSON.stringify(makeBundleJson('content/en/guides/tutorials/evil.md')))
+  assert.throws(() => localizedBundle.loadBundle(bundleRoot), /Unsafe localized fallback output path/)
+
+  // 3. Valid fallback bundle loads cleanly
+  fs.writeFileSync(path.join(bundleRoot, 'bundle.json'), JSON.stringify(makeBundleJson('content/zh-CN/guides/tutorials/development/delete-entities.md')))
+  const loaded = localizedBundle.loadBundle(bundleRoot)
+
+  // 4. restoreTableFallbacks rejects symlink ancestor inside workspace
+  const workspace = path.join(root, 'ws')
+  const outside = path.join(root, 'outside')
+  fs.mkdirSync(outside, { recursive: true })
+  fs.mkdirSync(path.join(workspace, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials'), { recursive: true })
+  fs.symlinkSync(outside, path.join(workspace, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/development'))
+  assert.throws(
+    () => localizedBundle.restoreTableFallbacks(loaded, workspace, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/development'),
+    /ancestor must be a non-symlink directory/,
+  )
+
+  // 5. emitPrebuilt returns true WITHOUT writing on fallback (single placement authority)
+  const cleanWs = path.join(root, 'clean-ws')
+  const outDir = path.join(cleanWs, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/development')
+  fs.mkdirSync(outDir, { recursive: true })
+  const fallbackWriter = {
+    localizedBundle: loaded,
+    localizedWorkspace: cleanWs,
+    targets: 'zilliz.saas',
+    __fetch_base_source_meta: () => ({
+      source_kind: 'localized-page',
+      localized_page: { page: 'delete-entities', page_url: 'tutorials/development/delete-entities' },
+    }),
+  }
+  assert.equal(
+    localizedBundle.emitPrebuilt(fallbackWriter, { path: outDir, page_title: '删除', page_slug: 'delete-entities', page_token: null }),
+    true,
+  )
+  assert.equal(fs.existsSync(path.join(outDir, 'delete-entities.md')), false)
+
+  // 6. emitPrebuilt rejects path traversal / bad characters in request.page_slug and symlink targets
+  const successHandoff = {
+    bundle: {
+      outcomes: [{
+        status: 'success',
+        page: 'delete-entities',
+        page_url: 'tutorials/development/delete-entities',
+        output: { path: 'content/zh-CN/guides/tutorials/development/delete-entities.md', file: payloadFile, sha256: payloadHash },
+      }],
+    },
+    files: new Map([[payloadFile, payloadBytes]]),
+  }
+  const successWriter = { ...fallbackWriter, localizedBundle: successHandoff }
+  for (const badSlug of ['../escape', 'nested/slug', 'back\\slash', 'bad\x00slug', '..']) {
+    assert.throws(
+      () => localizedBundle.emitPrebuilt(successWriter, { path: outDir, page_title: '删除', page_slug: badSlug, page_token: null }),
+      /Unsafe localized page_slug/,
+    )
+  }
+  const symlinkDest = path.join(outDir, 'delete-entities.md')
+  fs.symlinkSync(path.join(outside, 'target.md'), symlinkDest)
+  assert.throws(
+    () => localizedBundle.emitPrebuilt(successWriter, { path: outDir, page_title: '删除', page_slug: 'delete-entities', page_token: null }),
+    /must not be a symlink/,
+  )
+
+  // 7. P3: adaptFrontMatterSuffixForByoc preserves escaped quotes inside title/description
+  const escapedAdapted = localizedBundle.adaptFrontMatterSuffixForByoc(
+    '---\ntitle: "使用 \\"Milvus\\" 标量索引 | Cloud"\ndescription: "说明 \\"引号\\" | Cloud"\n---\n正文\n',
+  )
+  assert.match(escapedAdapted, /title: "使用 \\"Milvus\\" 标量索引 \| BYOC"/)
+  assert.match(escapedAdapted, /description: "说明 \\"引号\\" \| BYOC"/)
+})
+
+test('P1 #3 & #6: pre-activation first-cutover fallback with empty output_paths reconciles manifest, readiness, contract, and blocks cache save', async t => {
+  const fx = createEndToEndZhFixture(t)
+  const { validateGuidesRenderReadiness } = require('../../../../scripts/docs-workflow/guides-render-readiness')
+  const { createGenerationPayload } = require('../../../../scripts/docs-workflow/guides-source-cache-generation')
+
+  // Break delete-entities in master with forbidden shell import so first-cutover compilation fails while multi-tenancy succeeds
+  fs.writeFileSync(
+    path.join(fx.workspace, 'localized-docs/zh-CN/guides/pages/delete-entities/source.md'),
+    'import UI from "@site/src/components/UI"\n\n# 删除实体\n',
+  )
+  git(fx.workspace, 'add', '.')
+  git(fx.workspace, 'commit', '-m', 'break delete-entities for pre-activation fallback')
+  const brokenMasterSha = git(fx.workspace, 'rev-parse', 'HEAD')
+
+  // Simulate real origin/dev: previousSnapshot has output_paths: [], NO active.json exists,
+  // and baseline has content/zh-CN/guides/tutorials/development/insert-and-delete/delete-entities.md
+  const baselineDeleteRel = 'content/zh-CN/guides/tutorials/development/insert-and-delete/delete-entities.md'
+  const baselineDeleteMdx = '---\ntitle: "删除实体 | Cloud"\nslug: /delete-entities\ntoken: J7kywlJIki4aG3kUSj8cErcynnf\n---\n# 旧飞书删除实体\n'
+  fs.mkdirSync(path.join(fx.baseline, path.dirname(baselineDeleteRel)), { recursive: true })
+  fs.writeFileSync(path.join(fx.baseline, baselineDeleteRel), baselineDeleteMdx)
+  git(fx.baseline, 'add', '.')
+  git(fx.baseline, 'commit', '-m', 'add baseline feishu delete-entities output')
+  const baselineSha = git(fx.baseline, 'rev-parse', 'HEAD')
+
+  const prevSnap = JSON.parse(fs.readFileSync(path.join(fx.baseline, localizedRouting.LOCALIZED_GUIDES_SNAPSHOT_PATH), 'utf8'))
+  for (const row of prevSnap.records) row.output_paths = []
+  assert.equal(fs.existsSync(path.join(fx.baseline, localizedWorkflow.LOCALIZED_ACTIVE_PATH)), false)
+
+  const candidate = {
+    schema_version: 3,
+    manual: 'guides',
+    build_env: 'uat',
+    source_dir: 'packages/docs-tooling/src/lark/meta/sources/guides-zh-CN',
+    base_app_token: 'I6YUb1M0JajHrqsJGcLcZNh7neP',
+    generated_at: '2026-04-20T00:00:00.000Z',
+    records: [
+      {
+        record_id: 'rec-mt',
+        placement_type: 'canonical',
+        source_kind: 'localized-page',
+        doc_token: null,
+        source_file: null,
+        source_hash: null,
+        outgoing_tokens: [],
+        slug: 'multi-tenancy',
+        title: '多租户',
+        publish_targets: ['zilliz.paas', 'zilliz.saas'],
+        localized_page: {
+          locale: 'zh-CN',
+          group: 'guides',
+          page: 'multi-tenancy',
+          page_url: 'tutorials/product-architecture/best-practices/multi-tenancy',
+          record: 'generated/zh-CN/manifests/localized-pages/guides/multi-tenancy.json',
+        },
+      },
+      {
+        record_id: 'rec-delete',
+        placement_type: 'canonical',
+        source_kind: 'localized-page',
+        doc_token: null,
+        source_file: null,
+        source_hash: null,
+        outgoing_tokens: [],
+        slug: 'delete-entities',
+        title: '删除实体',
+        publish_targets: ['zilliz.paas', 'zilliz.saas'],
+        localized_page: {
+          locale: 'zh-CN',
+          group: 'guides',
+          page: 'delete-entities',
+          page_url: 'tutorials/development/insert-and-delete/delete-entities',
+          record: 'generated/zh-CN/manifests/localized-pages/guides/delete-entities.json',
+        },
+      },
+    ],
+    navigation_records: fx.baseRecords
+      .filter(r => ['sec-bp', 'rec-mt', 'sec-insert', 'rec-delete'].includes(r.record_id))
+      .map((r, idx) => ({
+        record_id: r.record_id,
+        table_id: r.base_table_id,
+        table_name: r.base_table_name,
+        order: idx,
+        placement_type: r.fields['Placement Type'],
+        title: r.fields.Labels || r.fields.Docs?.text || r.fields.Slug,
+        labels: r.fields.Labels || r.fields.Docs?.text || r.fields.Slug,
+        slug: r.fields.Slug,
+        progress: r.fields.Progress || '',
+        targets: r.fields.Targets || [],
+        parent_record_ids: (r.fields.Parent || []).flatMap(p => p.record_ids || [p.record_id]).filter(Boolean),
+        doc_link: r.fields.Docs?.link || '',
+        doc_token: null,
+      })),
+    table_digests: {
+      'tbl-arch': 'a'.repeat(64),
+      'tbl-dev': 'b'.repeat(64),
+    },
+  }
+
+  const bundleOut = path.join(fx.workspace, localizedBundle.ROOT)
+  const subsetRecords = fx.baseRecords.filter(r => ['sec-bp', 'rec-mt', 'sec-insert', 'rec-delete'].includes(r.record_id))
+  const bundle = await localizedWorkflow.generateLocalizedSources({
+    records: subsetRecords,
+    repositoryRoot: fx.workspace,
+    baselineRoot: fx.baseline,
+    masterCommit: brokenMasterSha,
+    devCommit: baselineSha,
+    candidate,
+    previousSnapshot: prevSnap,
+    out: bundleOut,
+    runId: '47602598999',
+  })
+
+  assert.equal(bundle.cache_eligible, false)
+  const delOutcome = bundle.outcomes.find(o => o.page === 'delete-entities')
+  assert.equal(delOutcome.status, 'fallback')
+  assert.equal(delOutcome.baseline.receipt, null)
+  assert.equal(delOutcome.baseline.active, null)
+  assert.equal(delOutcome.baseline.output.path, baselineDeleteRel)
+  assert.equal(delOutcome.baseline.previous_record.doc_token, 'J7kywlJIki4aG3kUSj8cErcynnf')
+
+  // Seed root source JSON so render readiness passes using authenticatedFallbackIds
+  const sourceDir = path.join(fx.workspace, 'packages/docs-tooling/src/lark/meta/sources/guides-zh-CN')
+  fs.mkdirSync(sourceDir, { recursive: true })
+  fs.writeFileSync(path.join(sourceDir, 'XyeFwdx6kiK9A6kq3yIcLNdEnDd.json'), JSON.stringify({ node_token: 'XyeFwdx6kiK9A6kq3yIcLNdEnDd', children: [{ node_token: 'base:tbl-dev' }] }))
+  const candPath = path.join(fx.workspace, 'packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json')
+  fs.mkdirSync(path.dirname(candPath), { recursive: true })
+  fs.writeFileSync(candPath, JSON.stringify(candidate, null, 2))
+
+  const readiness = validateGuidesRenderReadiness({
+    workspace: fx.workspace,
+    site: 'zh-CN',
+    snapshotPath: candPath,
+  })
+  assert.equal(readiness.complete, true)
+
+  // Pre-publish stage helper stages fallback into tmp/docs-tooling/zh-CN/guides
+  const staged = localizedWorkflow.stageLocalizedFallbacksForAssembly({
+    workspace: fx.workspace,
+    bundleRoot: bundleOut,
+    masterSha: brokenMasterSha,
+    devBaselineSha: baselineSha,
+  })
+  assert.equal(staged.staged.includes(`tmp/docs-tooling/zh-CN/guides/${baselineDeleteRel}`), true)
+
+  // Seed an existing guides-source-publication.json and verify finalize reconciles it cleanly
+  const pubManifestPath = path.join(fx.workspace, 'generated/zh-CN/manifests/guides-source-publication.json')
+  fs.mkdirSync(path.dirname(pubManifestPath), { recursive: true })
+  fs.writeFileSync(pubManifestPath, JSON.stringify({
+    schemaVersion: 1,
+    site: 'zh-CN',
+    group: 'guides',
+    files: [],
+    records: [],
+  }, null, 2))
+
+  const finalized = localizedWorkflow.finalizeLocalizedPublication({
+    workspace: fx.workspace,
+    bundleRoot: bundleOut,
+    candidate,
+    masterSha: brokenMasterSha,
+    devBaselineSha: baselineSha,
+  })
+  assert.equal(finalized.cacheEligible, false)
+  assert.equal(finalized.authority.fallbacks.length, 1)
+
+  // guides-source-publication.json was reconciled with both multi-tenancy and fallback delete-entities
+  const reconciledManifest = JSON.parse(fs.readFileSync(pubManifestPath, 'utf8'))
+  assert.equal(reconciledManifest.files.includes(baselineDeleteRel), true)
+  assert.equal(reconciledManifest.files.includes('content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-tenancy.md'), true)
+  const delRec = reconciledManifest.records.find(r => r.path === baselineDeleteRel)
+  assert.equal(delRec.sha256, crypto.createHash('sha256').update(baselineDeleteMdx).digest('hex'))
+
+  // Effective snapshot restored the Feishu projection for pre-activation fallback delete-entities
+  const effDelRecord = finalized.effectiveSnapshot.records.find(r => r.record_id === 'rec-delete')
+  assert.equal(effDelRecord.source_kind, undefined)
+  assert.equal(effDelRecord.doc_token, 'J7kywlJIki4aG3kUSj8cErcynnf')
+  const effDelNav = finalized.effectiveSnapshot.navigation_records.find(r => r.record_id === 'rec-delete')
+  assert.equal(effDelNav.doc_token, 'J7kywlJIki4aG3kUSj8cErcynnf')
+
+  // validateGuidesSourceContract passes against restored Feishu frontmatter token
+  const activeAfter = localizedRouting.readLocalizedActiveState(fx.workspace)
+  const sidebar = [
+    {
+      type: 'category',
+      label: '最佳实践',
+      key: 'category:tutorials/product-architecture/best-practices',
+      items: [
+        { type: 'doc', id: 'tutorials/product-architecture/best-practices/multi-tenancy', key: 'doc:tutorials/product-architecture/best-practices/multi-tenancy' },
+      ],
+    },
+    {
+      type: 'category',
+      label: '插入与删除',
+      key: 'category:tutorials/development/insert-and-delete',
+      items: [
+        { type: 'doc', id: 'tutorials/development/insert-and-delete/delete-entities', key: 'doc:tutorials/development/insert-and-delete/delete-entities' },
+      ],
+    },
+  ]
+  const contractResult = validateGuidesSourceContract({
+    snapshot: finalized.effectiveSnapshot,
+    site: 'zh-CN',
+    target: 'zilliz.saas',
+    outputDir: path.join(fx.workspace, 'content/zh-CN/guides/tutorials'),
+    sidebar,
+    activeState: activeAfter,
+  })
+  assert.equal(contractResult.errors.length, 0)
+
+  // P2: guides-source-cache-generation rejects saving cache when zh-CN _publication.json cache_eligible === false
+  assert.throws(
+    () => createGenerationPayload({
+      site: 'zh-CN',
+      workspace: fx.workspace,
+      snapshotPath: candPath,
+      rootToken: 'XyeFwdx6kiK9A6kq3yIcLNdEnDd',
+      outputDir: path.join(fx.root, 'cache-out'),
+    }),
+    /Partial localized publication cannot save a cache generation/,
+  )
+})
+
+test('P1 #4: canonicalLinkAuditor resolves derived localized page_url with routingContext and flags conflicts', t => {
+  const fx = createEndToEndZhFixture(t)
+  const { auditCanonicalLinks } = require('./canonicalLinkAuditor')
+  const active = {
+    schema_version: 1,
+    locale: 'zh-CN',
+    group: 'guides',
+    pages: [{
+      page: 'delete-entities',
+      page_url: 'tutorials/development/insert-and-delete/delete-entities',
+      feishu_token: 'J7kywlJIki4aG3kUSj8cErcynnf',
+      feishu_aliases: ['J7kywlJIki4aG3kUSj8cErcynnf'],
+      anchors: {},
+      activated_in: '1',
+    }],
+  }
+  const sourceDir = path.join(fx.root, 'audit-sources')
+  fs.mkdirSync(sourceDir, { recursive: true })
+  fs.writeFileSync(path.join(sourceDir, 'FeishuOrdinary01.json'), JSON.stringify({
+    node_token: 'FeishuOrdinary01',
+    slug: 'manage-partitions',
+    title: '管理分区',
+    base_record_id: 'rec-feishu',
+    base_placement_type: 'canonical',
+    blocks: { items: [{ block_id: 'p1', block_type: 1, children: [] }] },
+  }))
+
+  // Build a routingContext for the healthy records (with derived pageUrlByRecordId), then
+  // test canonicalLinkAuditor directly when a conflicting Feishu canonical shares the same token
+  const ctx = localizedRouting.createLocalizedRoutingContext({
+    site: 'zh-CN',
+    records: fx.baseRecords,
+    availablePages: ['multi-tenancy', 'delete-entities', 'slt-sort-index-type', 'scalar-index-overview'],
+    active,
+  })
+  const healthyAudit = auditCanonicalLinks({ records: fx.baseRecords, docSourceDir: sourceDir, routingContext: ctx })
+  assert.equal(healthyAudit.summary.broken_references, 0)
+
+  // If an ordinary Feishu canonical source (without explicit Page URL) aliases the same token as
+  // an active localized page, canonicalLinkAuditor compares derived page_url via routingContext and fails closed.
+  fs.writeFileSync(path.join(sourceDir, 'FeishuOrdinary01.json'), JSON.stringify({
+    node_token: 'FeishuOrdinary01',
+    origin_node_token: 'J7kywlJIki4aG3kUSj8cErcynnf',
+    slug: 'manage-partitions',
+    title: '管理分区',
+    base_record_id: 'rec-feishu',
+    base_placement_type: 'canonical',
+    blocks: { items: [{ block_id: 'p1', block_type: 1, children: [] }] },
+  }))
+  assert.throws(
+    () => auditCanonicalLinks({ records: fx.baseRecords, docSourceDir: sourceDir, routingContext: ctx }),
+    /Conflicting canonical alias: J7kywlJIki4aG3kUSj8cErcynnf/,
+  )
 })

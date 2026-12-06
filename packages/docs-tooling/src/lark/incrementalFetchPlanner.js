@@ -309,9 +309,17 @@ function planIncrementalFetch({
   }
 
   const previousById = snapshotRecordsById(previousSnapshot)
+  const { deriveLocalizedPageUrls } = require('./localizedPageRouting')
+  const derivedPrevPageUrls = deriveLocalizedPageUrls(previousSnapshot.records || [], {
+    navigationRecords: previousSnapshot.navigation_records || null,
+  })
   const previousByPageUrl = new Map()
   for (const prev of previousSnapshot.records || []) {
-    const prevUrl = prev.localized_page?.page_url || prev.page_url || recordPageUrl(prev)
+    const prevUrl =
+      prev.localized_page?.page_url ||
+      prev.page_url ||
+      (prev.record_id && derivedPrevPageUrls.get(prev.record_id)) ||
+      recordPageUrl(prev)
     if (prevUrl) previousByPageUrl.set(prevUrl, prev)
   }
   const previousByToken = snapshotRecordsByToken(previousSnapshot)

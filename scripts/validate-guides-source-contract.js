@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 'use strict'
 
+const crypto = require('node:crypto')
 const fs = require('node:fs')
 const path = require('node:path')
 const slugify = require('slugify')
@@ -129,12 +130,18 @@ function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir
     canonicalByToken.set(record.doc_token, record)
     for (const alias of tokenAliases(record)) if (!canonicalByToken.has(alias)) canonicalByToken.set(alias, record)
   }
+  const derivedLocalizedUrls = activeState?.locale === 'zh-CN'
+    ? require('../packages/docs-tooling/src/lark/localizedPageRouting').deriveLocalizedPageUrls(snapshot.records || [], {
+        navigationRecords: snapshot.navigation_records || null,
+      })
+    : null
+  const localizedUrlForRecord = record => {
+    const source = sourceByRecordId.get(record.record_id)
+    return source?.localized_page?.page_url || record.localized_page?.page_url || derivedLocalizedUrls?.get(record.record_id) || null
+  }
   for (const entry of activeState?.pages || []) {
     const canonical = activeState.locale === 'zh-CN'
-      ? canonicalRecords.find(record => {
-          const source = sourceByRecordId.get(record.record_id)
-          return source?.localized_page?.page_url === entry.page_url || record.localized_page?.page_url === entry.page_url || record.slug === entry.page
-        })
+      ? canonicalRecords.find(record => localizedUrlForRecord(record) === entry.page_url)
       : canonicalRecords.find(record => record.record_id === entry.record)
     if (canonical) for (const token of require('../packages/docs-tooling/src/lark/sharedPageAliases').activeTokens(entry)) canonicalByToken.set(token, canonical)
   }
@@ -220,7 +227,7 @@ function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir
       const expectedHref = canonical ? `${routeBase}/${String(canonical.slug || '').replace(/^\/+/, '')}` : null
       const active = activeState?.pages.find(entry => (
         activeState.locale === 'zh-CN'
-          ? (sourceByRecordId.get(canonical.record_id)?.localized_page?.page_url === entry.page_url || canonical.localized_page?.page_url === entry.page_url || canonical.slug === entry.page)
+          ? localizedUrlForRecord(canonical) === entry.page_url
           : entry.record === canonical.record_id
       ) && require('../packages/docs-tooling/src/lark/sharedPageAliases').matches(entry, targetToken))
       const mappedAnchor = record.ref_target_anchor && active && Object.hasOwn(active.anchors, record.ref_target_anchor)
@@ -271,17 +278,56 @@ function localizedPublishedEvidence(workspace, snapshot) {
       page_url: pageUrl,
     }))
   }
-  return { receipts, active }
+  const fallbackIds = new Set()
+  const authorityPath = path.join(workspace, localized.LOCALIZED_GUIDES_MANIFEST_DIR, '_publication.json')
+  if (fs.existsSync(authorityPath)) {
+    const authority = JSON.parse(fs.readFileSync(authorityPath, 'utf8'))
+    const fallbackUrls = new Set()
+    for (const fallback of authority.fallbacks || []) {
+      if (
+        typeof fallback?.output_path !== 'string'
+        || !localized.safeHandoffPath(fallback.output_path)
+        || !localized.isAllowedLocalizedGuidesOutputPath(fallback.output_path)
+      ) {
+        throw new Error(`Invalid localized fallback output path in publication authority: ${String(fallback?.output_path)}`)
+      }
+      const target = path.resolve(workspace, fallback.output_path)
+      const stat = fs.lstatSync(target)
+      if (stat.isSymbolicLink() || !stat.isFile()) {
+        throw new Error(`Localized fallback output must be a regular file: ${fallback.output_path}`)
+      }
+      const digest = crypto.createHash('sha256').update(fs.readFileSync(target)).digest('hex')
+      if (digest !== fallback.output_sha256) {
+        throw new Error(`Localized fallback output digest mismatch: ${fallback.output_path}`)
+      }
+      if (fallback.record_id) fallbackIds.add(fallback.record_id)
+      if (fallback.page_url) fallbackUrls.add(fallback.page_url)
+    }
+    if (fallbackUrls.size > 0 && snapshot) {
+      const derivedById = localized.deriveLocalizedPageUrls(snapshot.records || [], {
+        navigationRecords: snapshot.navigation_records || null,
+      })
+      for (const row of snapshot.records || []) {
+        const rowUrl = row.localized_page?.page_url || row.page_url || (row.record_id && derivedById.get(row.record_id)) || localized.recordPageUrl(row)
+        if (rowUrl && fallbackUrls.has(rowUrl) && row.record_id) fallbackIds.add(row.record_id)
+      }
+      for (const nav of snapshot.navigation_records || []) {
+        const navUrl = nav.localized_page?.page_url || (nav.record_id && derivedById.get(nav.record_id)) || localized.recordPageUrl(nav)
+        if (navUrl && fallbackUrls.has(navUrl) && nav.record_id) fallbackIds.add(nav.record_id)
+      }
+    }
+  }
+  return { receipts, active, fallbackIds }
 }
 
 function validateGuidesSourceSite({ site, config = sourceContractConfig(site), loadJson = file => JSON.parse(fs.readFileSync(file, 'utf8')), loadSidebar = file => require(path.resolve(file)) }) {
   const snapshot = loadJson(config.snapshotPath)
   const evidence = site === 'en' ? require('../packages/docs-tooling/src/lark/sharedPagePublication').publishedEvidence(process.cwd(), snapshot) : {receipts: new Map(), fallbackIds: new Set()}
-  const localizedEvidence = site === 'zh-CN' ? localizedPublishedEvidence(process.cwd(), snapshot) : {receipts: new Map(), active: null}
+  const localizedEvidence = site === 'zh-CN' ? localizedPublishedEvidence(process.cwd(), snapshot) : {receipts: new Map(), active: null, fallbackIds: new Set()}
   assertSourceCompleteness({
     sharedReceiptsByRecordId: evidence.receipts,
     localizedReceiptsByPageUrl: localizedEvidence.receipts,
-    authenticatedFallbackIds: evidence.fallbackIds,
+    authenticatedFallbackIds: site === 'zh-CN' ? localizedEvidence.fallbackIds : evidence.fallbackIds,
     manual: 'guides', buildEnv: 'uat', rootToken: config.rootToken,
     sourceDir: config.sourceDir, snapshot,
   })

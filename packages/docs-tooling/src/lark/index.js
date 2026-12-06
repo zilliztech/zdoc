@@ -1375,17 +1375,32 @@ function larkDocsPlugin(context, options) {
                             throw new Error(`Please provide a valid target... \n\nAvailable targets: \n- ${utils.list_valid_targets(targets).join('\n- ')}\n`)
                         }
 
-                        if (sharedLaneGroup && opts.skipSourceDown && !opts.postProcess) {
-                            const candidatePath = opts.snapshotCandidatePath || path.join('.', 'packages', 'docs-tooling', 'src', 'lark', 'meta', 'reports', `${sharedLaneGroup}-source-snapshot-candidate.json`)
-                            if (!fs.existsSync(candidatePath)) throw new Error(`Complete ${sharedLaneGroup} source candidate is required before rendering: ${candidatePath}`)
-                            assertSourceCompleteness({
-                                manual: manualName,
-                                buildEnv: opts.buildEnv || 'uat',
-                                rootToken: root,
-                                sourceDir: docSourceDir,
-                                snapshot: sharedHandoff && !sharedHandoff.continuation ? require('./sharedPageFetch').pendingSourceSnapshot(readSnapshot(candidatePath), sharedHandoff.routing) : readSnapshot(candidatePath),
-                                sharedReceiptsByRecordId: sharedHandoff?.receipts,
-                            })
+                        if ((sharedLaneGroup || isLocalizedGuidesLane) && opts.skipSourceDown && !opts.postProcess) {
+                            const candidateGroup = sharedLaneGroup || 'guides'
+                            const candidatePath = opts.snapshotCandidatePath || path.join('.', 'packages', 'docs-tooling', 'src', 'lark', 'meta', 'reports', `${candidateGroup}-source-snapshot-candidate.json`)
+                            if (!fs.existsSync(candidatePath)) throw new Error(`Complete ${candidateGroup} source candidate is required before rendering: ${candidatePath}`)
+                            const rawCandidate = readSnapshot(candidatePath)
+                            if (isLocalizedGuidesLane) {
+                                const completeness = require('./localizedPageBundle').completenessInputsForSnapshot(localizedHandoff, rawCandidate)
+                                assertSourceCompleteness({
+                                    manual: manualName,
+                                    buildEnv: opts.buildEnv || 'uat',
+                                    rootToken: root,
+                                    sourceDir: docSourceDir,
+                                    snapshot: completeness.snapshot,
+                                    localizedReceiptsByPageUrl: completeness.localizedReceiptsByPageUrl,
+                                    authenticatedFallbackIds: completeness.authenticatedFallbackIds,
+                                })
+                            } else {
+                                assertSourceCompleteness({
+                                    manual: manualName,
+                                    buildEnv: opts.buildEnv || 'uat',
+                                    rootToken: root,
+                                    sourceDir: docSourceDir,
+                                    snapshot: sharedHandoff && !sharedHandoff.continuation ? require('./sharedPageFetch').pendingSourceSnapshot(rawCandidate, sharedHandoff.routing) : rawCandidate,
+                                    sharedReceiptsByRecordId: sharedHandoff?.receipts,
+                                })
+                            }
                         }
 
                         if (!fs.existsSync(outputDir)) {

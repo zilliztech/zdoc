@@ -4,7 +4,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const slugify = require('slugify')
 const { loadTypeScript } = require('../../../../scripts/lib/load-typescript')
-const { guidesRecordPublishTargets } = require('./guidesBaseRecordSemantics')
+const { guidesRecordChannel, guidesRecordPublishTargets } = require('./guidesBaseRecordSemantics')
 const { guidesTableSlug } = require('./guidesTableSlugs')
 
 const sourceState = loadTypeScript(path.resolve(__dirname, '../localized-docs/core/handoff/source-state.ts'))
@@ -197,6 +197,44 @@ function normalizePreviousSnapshot(previousSnapshot) {
   return { ...previousSnapshot, records }
 }
 
+function extractNavigationFromRecord(record, pageUrl) {
+  const fields = record?.fields || {}
+  const nav = {}
+  const labels = plain(fields.Labels)
+  const slugField = plain(fields.Slug)
+  const titleField = plain(fields.Title)
+  const descField = plain(fields.Description)
+  const beta = plain(fields.Beta)
+  const addedSince = plain(fields['Added Since'] ?? fields.added_since)
+  const lastModified = plain(fields['Last Modified'] ?? fields.last_modified)
+  const deprecateSince = plain(fields['Deprecate Since'] ?? fields.deprecate_since)
+  const notebookRaw = fields.Notebook ?? fields.notebook
+  const customEditUrl = plain(fields['Custom Edit URL'] ?? fields.custom_edit_url)
+  const orderRaw = plain(fields['Sidebar Order'] ?? fields['Nav Order'] ?? fields.Order)
+
+  if (labels) nav.sidebar_label = labels
+  if (slugField) {
+    nav.slug = slugField.startsWith('/') ? slugField : `/${slugField}`
+  } else {
+    const tail = pageUrl.split('/').at(-1)
+    if (tail) nav.slug = `/${tail}`
+  }
+  if (titleField) nav.title = titleField
+  if (descField) nav.description = descField
+  if (beta) nav.beta = beta
+  if (addedSince) nav.added_since = addedSince
+  if (lastModified) nav.last_modified = lastModified
+  if (deprecateSince) nav.deprecate_since = deprecateSince
+  if (typeof notebookRaw === 'boolean') nav.notebook = notebookRaw
+  if (customEditUrl) nav.custom_edit_url = customEditUrl
+  if (orderRaw !== '' && Number.isFinite(Number(orderRaw))) {
+    nav.sidebar_position = Number(orderRaw)
+  } else if (Number.isFinite(Number(record?.base_record_index))) {
+    nav.sidebar_position = Number(record.base_record_index) + 1
+  }
+  return nav
+}
+
 function createLocalizedRoutingContext(input) {
   const rawRecords = input.records || []
   const pageUrlByRecordId = deriveLocalizedPageUrls(rawRecords)
@@ -354,6 +392,44 @@ async function initializeLocalizedScraper(scraper, options = {}) {
     active,
     previousSnapshot,
   })
+
+  if (masterCommit) {
+    const imageBaseUrl = options.imageBaseUrl || process.env.IMAGE_BED_URL || fetchBuildAdapter.DEFAULT_ZH_CN_IMAGE_BASE_URL
+    const rawRecordsByPageUrl = new Map()
+    for (const record of records) {
+      const url = recordPageUrl(record, context)
+      if (url && !rawRecordsByPageUrl.has(url)) {
+        rawRecordsByPageUrl.set(url, record)
+      }
+    }
+    const localizedInputsByPageUrl = new Map()
+    for (const [pageUrl, route] of context.routesByPageUrl.entries()) {
+      if (route?.kind !== 'localized-page') continue
+      const rawRecord = rawRecordsByPageUrl.get(pageUrl) || {}
+      const channel = guidesRecordChannel(rawRecord)
+      const receiptChannel = channel === 'current' ? null : channel
+      const navigation = extractNavigationFromRecord(rawRecord, pageUrl)
+      const navigationDigest = fetchBuildAdapter.computeLocalizedNavigationDigest({ pageUrl, channel, navigation })
+      try {
+        const pinnedDigests = routingAdapter.computePinnedLocalizedInputDigests(repositoryRoot, masterCommit, route.page)
+        const cacheIdentity = routingAdapter.computeLocalizedCacheIdentity({
+          page: route.page,
+          pageUrl,
+          sourceFiles: pinnedDigests.source_files,
+          navigationDigest,
+          channel: receiptChannel,
+          imageBaseUrl,
+          promoteExpectedEnNextSha: null,
+        })
+        localizedInputsByPageUrl.set(pageUrl, cacheIdentity)
+      } catch (_) {
+        // Leave identity unset if pinned inputs cannot be computed; generateLocalizedSources
+        // will emit the per-page fallback outcome without blocking sibling pages.
+      }
+    }
+    context.localizedInputsByPageUrl = localizedInputsByPageUrl
+  }
+
   scraper.routingContext = context
   return { context, active, previousSnapshot, availablePages }
 }
@@ -484,6 +560,7 @@ module.exports = {
   ...routingAdapter,
   ...fetchBuildAdapter,
   LOCALIZED_GUIDES_SNAPSHOT_PATH,
+  extractNavigationFromRecord,
   recordLink,
   recordPlacement,
   recordPageUrl,

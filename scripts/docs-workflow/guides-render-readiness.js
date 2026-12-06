@@ -37,6 +37,7 @@ function validateGuidesRenderReadiness(options) {
   const bundlePath = path.join(workspace, sharedBundle.ROOT)
   let sharedReceiptsByRecordId
   let localizedReceiptsByPageUrl
+  let authenticatedFallbackIds
   if (site === 'en' && fs.existsSync(bundlePath)) {
     const handoff = sharedBundle.loadBundle(bundlePath)
     if (handoff.continuation) {
@@ -50,7 +51,11 @@ function validateGuidesRenderReadiness(options) {
   }
   const localizedBundlePath = path.join(workspace, localizedSources.LOCALIZED_BUNDLE_ROOT)
   if (site === 'zh-CN' && fs.existsSync(localizedBundlePath)) {
-    localizedReceiptsByPageUrl = localizedSources.loadLocalizedBundle(localizedBundlePath).receiptsByPageUrl
+    const localizedHandoff = localizedSources.loadLocalizedBundle(localizedBundlePath)
+    const completeness = require('../../packages/docs-tooling/src/lark/localizedPageBundle').completenessInputsForSnapshot(localizedHandoff, snapshot)
+    snapshot = completeness.snapshot
+    localizedReceiptsByPageUrl = completeness.localizedReceiptsByPageUrl
+    authenticatedFallbackIds = completeness.authenticatedFallbackIds
   }
   return assertSourceCompleteness({
     manual: 'guides',
@@ -60,6 +65,7 @@ function validateGuidesRenderReadiness(options) {
     snapshot,
     sharedReceiptsByRecordId,
     localizedReceiptsByPageUrl,
+    authenticatedFallbackIds,
   })
 }
 

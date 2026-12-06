@@ -32,6 +32,9 @@ const ALLOWLIST = [
   'packages/docs-tooling/src/lark/sharedPageFetch.js',
   'packages/docs-tooling/src/lark/sharedPageBundle.js',
   'packages/docs-tooling/src/lark/sharedPageAliases.js',
+  'packages/docs-tooling/src/lark/localizedPageRouting.js',
+  'packages/docs-tooling/src/lark/localizedPageBundle.js',
+  'scripts/docs-workflow/guides-localized-sources.js',
   'scripts/docs-workflow/guides-shared-regeneration.js',
   'packages/docs-tooling/src/shared-docs/core/handoff/source-state.ts',
   'packages/docs-tooling/src/shared-docs/core/site/front-matter.ts',
@@ -235,7 +238,9 @@ test('generator fingerprint changes with masterSha and approved file bytes', () 
     const initial = generatorFingerprint({ repositoryRoot: f.root, masterSha: SHA_A })
     assert.notEqual(generatorFingerprint({ repositoryRoot: f.root, masterSha: SHA_B }), initial)
     for (const helper of ['scripts/docs-workflow/guides-render-readiness.js', 'scripts/docs-workflow/guides-source-cache.js',
-      'packages/docs-tooling/src/lark/sharedPageAliases.js', 'scripts/docs-workflow/guides-shared-regeneration.js']) {
+      'packages/docs-tooling/src/lark/sharedPageAliases.js', 'packages/docs-tooling/src/lark/localizedPageRouting.js',
+      'packages/docs-tooling/src/lark/localizedPageBundle.js', 'scripts/docs-workflow/guides-localized-sources.js',
+      'scripts/docs-workflow/guides-shared-regeneration.js']) {
       const file = path.join(f.root, helper), bytes = fs.readFileSync(file)
       fs.appendFileSync(file, 'changed continuation validation')
       assert.notEqual(generatorFingerprint({ repositoryRoot: f.root, masterSha: SHA_A }), initial)
