@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "page_id": "json-shredding",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "json-shredding",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/schema/json-fields/json-shredding.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/json-shredding.json",
+    "file_sha256": "157c20cae656d17507a36a69676d0178afaa45de7787af585c50285a059fce33",
+    "channels": {
+      "current_sha256": "42f677eaf888c380dde27d88ae760d5d4c3e4c587d4f1c33f3b2c3939edc4bc7",
+      "next_sha256": "42f677eaf888c380dde27d88ae760d5d4c3e4c587d4f1c33f3b2c3939edc4bc7"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "b26eb03410365562331688c2ddafa1abdc4ae18a3daf3f6033ece600ce78e84a",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:46:07.399Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "7a08c1f496bbb4926a4a5ca9750aed791108863b96551cc96b2ecda179ec8ca0",
+      "zh_sha256": "2503ee27e1d53bf0975a34d04a8a70bc414e2b6a436d5d4d99a18ea523a94e45",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-it-works",
+      "en_sha256": "e8c5407c3c89274ff517ec6b1d4e3538942e024044796c8a81f9d1c5f9503ca3",
+      "zh_sha256": "e4166b0071b7378ba56118ce70bdf0f03cc5f3fc884f316f8bb9ce4e4eff1abe",
+      "code_blocks": []
+    },
+    {
+      "anchor": "phase-1-Ingestion--key-classification",
+      "en_sha256": "2bf7a943997a7ac664a3793d296f48146042e15c1672e1c954c0edfb27a0b88e",
+      "zh_sha256": "0ca00879aaf0be514d6df92f49ddee42401c6280b6075c005aa88d16c9ce67ca",
+      "code_blocks": []
+    },
+    {
+      "anchor": "category-of-json-keys",
+      "en_sha256": "15907245fe0e91a20cec8958c466197d77f79cccd76705bda9a6fb7d8473de4d",
+      "zh_sha256": "5ef45b625d23eaa4beba71a0b9ef3e1c63b59689beb12e1a6f87f63b8025f7f4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "example-classification",
+      "en_sha256": "09a263b1f60b670121bee166720cecb2360b3d70832d5dfba2492cf160692fb3",
+      "zh_sha256": "278d2289b603381ba768b1f79f6bc76782b816ae1a5342c75eace12a1e288ea8",
+      "code_blocks": [
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "b1fba76d862a12bdf088e96510288b88a0f9480698c1d361e8b25ca815c897f6"
+        }
+      ]
+    },
+    {
+      "anchor": "phase-2-storage-optimization",
+      "en_sha256": "6700abea201e981eb1e273f17ba5e5ac38b80c212ab926763b38cc091a08b4e8",
+      "zh_sha256": "cfecf0d44e59327e7680266d9f6c852c6a600a11a4689cb112af99a087dc37aa",
+      "code_blocks": []
+    },
+    {
+      "anchor": "phase-3-query-execution",
+      "en_sha256": "518a40feca55acf8cf74f724e14b5f951f131aed9d13ca8ded0e7bd50cc9942b",
+      "zh_sha256": "ef661126a108ec0049ad962b04d210a63d334ed396f0ed4a055737112d9b91a1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "performance-benchmarks",
+      "en_sha256": "0aa55baee461c28c6821bb2da30ce543adc7437e76184f61cb2b1f27dbd3b18a",
+      "zh_sha256": "00e9ffc59d1529070cac54c90914f9741fdc621694d475f385f34edc97f5296e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "test-environment-and-methodology",
+      "en_sha256": "893b9684eadd8769005c7cc89484bcb281a13d7e673a747a36979adf39f22283",
+      "zh_sha256": "8ac688ca13d1f7875601f24d71813fd79767f653102d5df87e0baaccd003f022",
+      "code_blocks": []
+    },
+    {
+      "anchor": "results-typed-keys",
+      "en_sha256": "a89b1e155fceecc65aff3e48ba5e36ea798bcf82cf617e1603d67645b0367902",
+      "zh_sha256": "8681f31bf3bdb6748895aff4e7e5e9a525c1099f7e568dfb20fdac1e029acc9e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "results-shared-keys",
+      "en_sha256": "fef99974a060a6f34df7d35d01ea0fc62e711bf0287fa730950ed178257b0e33",
+      "zh_sha256": "5daa3ed3e2b67048f823036d22a6a028dbb515a2a56a60518b6090a8f2aabba8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "key-insights",
+      "en_sha256": "53056428e50cd8082274505a7d5062aad00e83cc837d1da8d5d6ad2d0d8ca2b5",
+      "zh_sha256": "8da8f7c683e306b05e4864e768ad79d8be481583f0d323b33c08b69c72d5680b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "6bf4a5c64ce50adc5eab0475077e9e3fa96e99b88b52aa7d90b80968b25c2c93",
+      "zh_sha256": "e4690ea9d306ed19a3a79a5f1cadca91430a304f542d4da271130c3a97435c97",
+      "code_blocks": []
+    }
+  ]
+}
