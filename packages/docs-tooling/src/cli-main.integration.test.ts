@@ -757,6 +757,16 @@ describe('shared-docs promotion dispatch', () => {
         observation: 'uat-evidence', status: 'paused', deployment: {status: 'unavailable',
           reason: expect.stringContaining('VDC_JENKINS_EVIDENCE_ROOT')},
       });
+      const multiOut = path.join(root, 'out-multi');
+      const multiBase = ['promote-guides', '--uat-build', 'vdc-jenkins/english-uat/1',
+        '--repo', upstream, '--dev', dev, '--out', multiOut];
+      expect(promotionWithEnv(master, env, [...multiBase, '--mode', 'prepare']).status).toBe(2);
+      const multiPreview = promotionWithEnv(master, env, [...multiBase, '--mode', 'preview']);
+      expect(multiPreview.status).toBe(1);
+      expect(JSON.parse(readFileSync(path.join(multiOut, 'promotion-preview.json'), 'utf8'))).toMatchObject({
+        observation: 'uat-evidence', status: 'paused', pages: [], deployment: {status: 'unavailable',
+          reason: expect.stringContaining('VDC_JENKINS_EVIDENCE_ROOT')},
+      });
     } finally {
       rmSync(root, {recursive: true, force: true});
     }
