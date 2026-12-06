@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "use-array-of-structs",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "use-array-of-structs",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/schema/struct-array/use-array-of-structs.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/use-array-of-structs.json",
+    "file_sha256": "331d627cdb22a28720f661133593521fb3af0d264fe2e50d7801febac68d4dd2",
+    "channels": {
+      "current_sha256": "65143aa86263e3864bce7ead99df3297589a6aabd1a1b74be48c3bf7d6bd2192",
+      "next_sha256": "65143aa86263e3864bce7ead99df3297589a6aabd1a1b74be48c3bf7d6bd2192"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "8a72a44044df7bfa1ab755036e5ac0c5b8d0bbe983e267748192c22fc40e2c62",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:46:10.208Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "eae9eb43364bd40d5cd6d2b74d92d00b0c826e2765743a7da61ef1b0b4a13d76",
+      "zh_sha256": "24f1445357c210451b271d95d66112bfb4362e8a7ac385e8f05d5d8ad14b599c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-is-structarray",
+      "en_sha256": "56a0fb857c7d0b5d4373ab613621a4f2dd561572bb99754be75ef85535c03a98",
+      "zh_sha256": "c84732fc6c0330f4d08530a745735a842a0d8483bfa3b7aa4acb2fbdb8806415",
+      "code_blocks": [
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "6cfbd3f494c1e1e8a577e17762958c5a3d7229eca19626ca1413ef6da6dfa28b"
+        }
+      ]
+    },
+    {
+      "anchor": "when-to-use-structarray",
+      "en_sha256": "bea1302b27dd61cc4fe0969f45bdd63bcf0cb4ab4d2b07d83136937e1765ea90",
+      "zh_sha256": "cce487b0890260111a16910e883a73386aca5497a13ede21f13a682046513786",
+      "code_blocks": []
+    },
+    {
+      "anchor": "decision-matrix",
+      "en_sha256": "f119ecdc4345c838592916e40846ebbc7c2d94d70a0fe0f4b18918639494767b",
+      "zh_sha256": "b992efa5fdfc94cfcec87a6587c6df73be3bd3bb98028fbd9afac50299209c7f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-the-two-search-models",
+      "en_sha256": "126ba115b8c7e991c3581106906b8ce72390543d023e09cbe248a4f324e14370",
+      "zh_sha256": "ba872faef7dffa2d0751e080db5ff9e1bfeeae243a4a89c24c44afd19ea18cf4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "documentation-map",
+      "en_sha256": "66268e66273814f400a061a4edc73e6dba954aefc1b6ad423bce081850c0f198",
+      "zh_sha256": "e3be252023b10d2ef9186e59f99310bbb277750a92d0be583212d71e2e89ce1a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "key-limits-to-check-first",
+      "en_sha256": "95c5c7c3b503256359e63c33de02febb26da6cf0c48936a93af0cf4ae4b016ab",
+      "zh_sha256": "324512c7ac3f84476026edc1bf003cd576476960c19b37bbe01023d6c5203efc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "87f30f3790544fc0553d47fd665e8dfc3d0c9afefb5d0375f82733c69c654ca7",
+      "zh_sha256": "220781d2deafa8fce8855a395d431e5ba7c8ffffd4adff795ac01203f31c2cec",
+      "code_blocks": []
+    }
+  ]
+}

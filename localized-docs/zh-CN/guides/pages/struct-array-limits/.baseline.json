@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "page_id": "struct-array-limits",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "struct-array-limits",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/schema/struct-array/struct-array-limits.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/struct-array-limits.json",
+    "file_sha256": "e061353771ef75fd9f4f0ede7ad9dc79fab86a3f48941ca87f0e317d36423654",
+    "channels": {
+      "current_sha256": "ce43b4994c2291331a165599c2e24893ab736fc13c28300ea0e3e6e4f5cb53e2",
+      "next_sha256": "ce43b4994c2291331a165599c2e24893ab736fc13c28300ea0e3e6e4f5cb53e2"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "2768b72a43114844b30eee9b655f4b1687cec958ddfc5cf8891598931ed26ef6",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:46:09.763Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d85facc7ba39bd49c88b17dffc7a06d9c959d1cf10e47da64caf89fc30598861",
+      "zh_sha256": "dff6fe095b9cd46dba3929f940474de7e7086de919a1ee75fc16eae4eeb5c7a1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limits-at-a-glance",
+      "en_sha256": "12a6fabe62d378ec777fc627c9c03fefc0e8a980f3dc2bb97ce9d7794c6d2053",
+      "zh_sha256": "59c5925e5eb6075ad0e0a9e34dbdf44f0134dca9b4343c325225398597a23393",
+      "code_blocks": []
+    },
+    {
+      "anchor": "schema-limits",
+      "en_sha256": "d21ea5d24a6999bb488aa238556661a461e22a972ae1bc251f112049a71a2064",
+      "zh_sha256": "992a1e86d7b2d59594db88eaab91771b99ae097f7d6430510ee7c3b912e5e240",
+      "code_blocks": []
+    },
+    {
+      "anchor": "supported-subfield-data-types",
+      "en_sha256": "d3c42c505cf242b63ba0168628f9a2c350a6e9e49825bb856e424eb1a04d65dc",
+      "zh_sha256": "d87aef5069baf907e0218eef064fa9dd251e8f2c2c4fd1ab65a28e7d54456c2d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "nullable-and-dynamic-schema-limits",
+      "en_sha256": "5fa25d9f3684bcb114af36f53468aa1038d517cc05201e6682dddff1837a8b1f",
+      "zh_sha256": "98ae1b510dbc4ab10fa34526bfe0f5aa0f77169d52437f08997ab65e72a97639",
+      "code_blocks": []
+    },
+    {
+      "anchor": "insert-limits",
+      "en_sha256": "6330db6f03011ba61138da04c97c18d545d77b3bd7aa8fd67630c8e54e8f49e0",
+      "zh_sha256": "244545041312326d3d8382996f6a35980b8b7c735adc332e15f7bbf7a5a23672",
+      "code_blocks": []
+    },
+    {
+      "anchor": "index-and-metric-limits",
+      "en_sha256": "e3c00d0b6fe58400416844f58abe24d0991943d92860ea6eb6c6421a727b3def",
+      "zh_sha256": "3a82704b34c7f2aa79aa1805751ea3660443397ccc037d324fb40b181c26ae6c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "search-limits",
+      "en_sha256": "556d222eff464de7d478b9eb27f044350c8b544d403a38413042ec31bc0375b2",
+      "zh_sha256": "95dcca9121e01e59e30e2d301c528c4e87e9be946b685822cc86e4a3128c66a4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "filter-and-operator-limits",
+      "en_sha256": "b60d14b0aa5feae924eb7a71172c0e277971023aa38f6f11a439b6737679a136",
+      "zh_sha256": "6e82b0a9d7398c310bb8fef37600d4c45fa162369c2aade5ff1039d19f60eeea",
+      "code_blocks": []
+    },
+    {
+      "anchor": "structarray-features-across-cluster-types",
+      "en_sha256": "ba08cd7fe8b3d586cbcfeed84a7f05a8e2b3e180162e54f526346eb7609d3fb0",
+      "zh_sha256": "f4c70aff76f1d3454a412aed9e0cf221b0695dfaf2aa0751a28dbc30a7c6f741",
+      "code_blocks": []
+    },
+    {
+      "anchor": "related-pages",
+      "en_sha256": "ce5c321580fa458879901810081bb7941268d0bcb88a0fdd75ced3c99384c18b",
+      "zh_sha256": "52690bc56da4e9b44713cca2c195d843f9876d6e836eaaf07341c4c2463bb6ff",
+      "code_blocks": []
+    }
+  ]
+}
