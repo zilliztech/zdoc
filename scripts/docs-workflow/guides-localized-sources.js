@@ -1124,6 +1124,7 @@ async function main(argv = process.argv.slice(2)) {
           record_id: nav.record_id,
           base_table_id: nav.table_id,
           base_table_name: nav.table_name,
+          order: nav.order,
           base_record_index: nav.order,
           placement_type: nav.placement_type,
           ...(releaseChannel ? { base_channel: releaseChannel } : {}),

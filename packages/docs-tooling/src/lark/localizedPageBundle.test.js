@@ -1039,6 +1039,49 @@ test('P1 #3 & #6: pre-activation first-cutover fallback with empty output_paths 
   })
   assert.equal(contractResult.errors.length, 0)
 
+  // Round-2 P1: validateGuidesSourceSite succeeds on zh-CN pre-activation fallback even when the
+  // fallback's old Feishu .json is absent from sourceDir (fallbackIds filters sourceFilesForSnapshot too!)
+  const { validateGuidesSourceSite } = require('../../../../scripts/validate-guides-source-contract')
+  assert.equal(fs.existsSync(path.join(sourceDir, effDelRecord.source_file)), false)
+  const mediaManifestPath = path.join(fx.workspace, 'packages/docs-tooling/src/lark/meta/media-cache/guides-zh-CN.json')
+  fs.mkdirSync(path.dirname(mediaManifestPath), { recursive: true })
+  fs.writeFileSync(mediaManifestPath, JSON.stringify({ schemaVersion: 1, entries: [] }, null, 2))
+  // Seed BYOC outputs for the site check
+  const byocMt = 'content/zh-CN/byoc/tutorials/product-architecture/best-practices/multi-tenancy.md'
+  const byocDel = 'content/zh-CN/byoc/tutorials/development/insert-and-delete/delete-entities.md'
+  fs.mkdirSync(path.join(fx.workspace, path.dirname(byocMt)), { recursive: true })
+  fs.mkdirSync(path.join(fx.workspace, path.dirname(byocDel)), { recursive: true })
+  fs.writeFileSync(
+    path.join(fx.workspace, byocMt),
+    localizedBundle.adaptFrontMatterSuffixForByoc(
+      fs.readFileSync(path.join(fx.workspace, 'content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-tenancy.md'), 'utf8'),
+    ),
+  )
+  fs.writeFileSync(path.join(fx.workspace, byocDel), localizedBundle.adaptFrontMatterSuffixForByoc(baselineDeleteMdx))
+  const prevCwd = process.cwd()
+  process.chdir(fx.workspace)
+  try {
+    const siteResults = validateGuidesSourceSite({
+      site: 'zh-CN',
+      config: {
+        site: 'zh-CN',
+        rootToken: 'XyeFwdx6kiK9A6kq3yIcLNdEnDd',
+        sourceDir: 'packages/docs-tooling/src/lark/meta/sources/guides-zh-CN',
+        snapshotPath: localizedWorkflow.LOCALIZED_EFFECTIVE_SNAPSHOT,
+        mediaManifestPath: 'packages/docs-tooling/src/lark/meta/media-cache/guides-zh-CN.json',
+        targets: [
+          { target: 'zilliz.saas', outputDir: 'content/zh-CN/guides/tutorials', sidebarPath: 'saas' },
+          { target: 'zilliz.paas', outputDir: 'content/zh-CN/byoc/tutorials', sidebarPath: 'byoc' },
+        ],
+      },
+      loadSidebar: () => sidebar,
+    })
+    assert.equal(siteResults.length, 2)
+    assert.equal(siteResults.every(item => item.errors.length === 0), true)
+  } finally {
+    process.chdir(prevCwd)
+  }
+
   // P2: guides-source-cache-generation rejects saving cache when zh-CN _publication.json cache_eligible === false
   assert.throws(
     () => createGenerationPayload({
@@ -1105,4 +1148,108 @@ test('P1 #4: canonicalLinkAuditor resolves derived localized page_url with routi
     () => auditCanonicalLinks({ records: fx.baseRecords, docSourceDir: sourceDir, routingContext: ctx }),
     /Conflicting canonical alias: J7kywlJIki4aG3kUSj8cErcynnf/,
   )
+})
+
+test('Round-2 P2: initializeLocalizedScraper and guides-localized-sources CLI compute identical inputs_sha256 with explicit Sidebar Order and optional fields', async t => {
+  const fx = createEndToEndZhFixture(t)
+  const { createSourceSnapshot } = require('./sourceSnapshot')
+
+  const records = structuredClone(fx.baseRecords).filter(r => ['sec-bp', 'rec-mt'].includes(r.record_id))
+  const mt = records.find(r => r.record_id === 'rec-mt')
+  mt.base_record_index = 1
+  mt.fields['Sidebar Order'] = 5
+  mt.fields.Beta = 'PRIVATE'
+  mt.fields.Title = '仅飞书自定义标题'
+  mt.fields.Description = '仅飞书自定义描述'
+
+  const initScraper = { records }
+  const init1 = await localizedRouting.initializeLocalizedScraper(initScraper, {
+    site: 'zh-CN',
+    repositoryRoot: fx.workspace,
+    baselineRoot: fx.baseline,
+    masterCommit: fx.masterCommit,
+  })
+  const pageUrl = 'tutorials/product-architecture/best-practices/multi-tenancy'
+  const initIdentity = init1.context.localizedInputsByPageUrl.get(pageUrl)
+  assert.ok(initIdentity?.inputs_sha256)
+
+  // Write candidate snapshot using the exact same sourceSnapshot pipeline as Fetch
+  const sourceDir = path.join(fx.workspace, 'packages/docs-tooling/src/lark/meta/sources/guides-zh-CN')
+  fs.mkdirSync(sourceDir, { recursive: true })
+  fs.writeFileSync(path.join(sourceDir, 'XyeFwdx6kiK9A6kq3yIcLNdEnDd.json'), JSON.stringify({ node_token: 'XyeFwdx6kiK9A6kq3yIcLNdEnDd', children: [{ node_token: 'base:tbl-arch' }] }))
+  const candidate = createSourceSnapshot({
+    manualName: 'guides',
+    buildEnv: 'uat',
+    docSourceDir: sourceDir,
+    baseAppToken: 'I6YUb1M0JajHrqsJGcLcZNh7neP',
+    records,
+    routingContext: initScraper.routingContext,
+  })
+  const candRel = 'packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json'
+  fs.mkdirSync(path.join(fx.workspace, path.dirname(candRel)), { recursive: true })
+  fs.writeFileSync(path.join(fx.workspace, candRel), JSON.stringify(candidate, null, 2))
+
+  // Run guides-localized-sources.js CLI main(['--operation', 'generate', ...]) which reconstructs from candidate.navigation_records
+  const bundleOut = path.join(fx.workspace, localizedBundle.ROOT)
+  await localizedWorkflow.main([
+    '--operation', 'generate',
+    '--workspace', fx.workspace,
+    '--baseline', fx.baseline,
+    '--master-sha', fx.masterCommit,
+    '--dev-baseline-sha', fx.devCommit,
+    '--snapshot', candRel,
+    '--previous-snapshot', localizedRouting.LOCALIZED_GUIDES_SNAPSHOT_PATH,
+    '--out', bundleOut,
+    '--run-id', '777',
+  ])
+
+  const refreshedCandidate = JSON.parse(fs.readFileSync(path.join(fx.workspace, candRel), 'utf8'))
+  const generatedIdentity = refreshedCandidate.records.find(r => r.record_id === 'rec-mt')?.localized_page
+  assert.equal(generatedIdentity.inputs_sha256, initIdentity.inputs_sha256)
+
+  // Verify next-run incremental planner sees zero drift (0 changed_records, 0 affected_tables)
+  localizedWorkflow.finalizeLocalizedPublication({
+    workspace: fx.workspace,
+    bundleRoot: bundleOut,
+    candidate: refreshedCandidate,
+    masterSha: fx.masterCommit,
+    devBaselineSha: fx.devCommit,
+  })
+  const activeState = localizedRouting.readLocalizedActiveState(fx.workspace)
+  const receipts = localizedRouting.localizedReceiptsForPlanning({
+    workspace: fx.workspace,
+    sourceDirName: 'guides-zh-CN',
+    snapshot: refreshedCandidate,
+  })
+  const completeness = validateSourceCompleteness({
+    manual: 'guides',
+    buildEnv: 'uat',
+    rootToken: 'XyeFwdx6kiK9A6kq3yIcLNdEnDd',
+    sourceDir,
+    snapshot: refreshedCandidate,
+    localizedReceiptsByPageUrl: receipts,
+  })
+  assert.equal(completeness.complete, true)
+
+  const nextScraper = { records }
+  await localizedRouting.initializeLocalizedScraper(nextScraper, {
+    site: 'zh-CN',
+    repositoryRoot: fx.workspace,
+    baselineRoot: fx.workspace,
+    masterCommit: fx.masterCommit,
+    active: activeState,
+    previousSnapshot: refreshedCandidate,
+  })
+  const nextPlan = planIncrementalFetch({
+    manualName: 'guides',
+    docSourceDir: sourceDir,
+    records,
+    previousSnapshot: refreshedCandidate,
+    buildEnv: 'uat',
+    sourceCompleteness: completeness,
+    routingContext: nextScraper.routingContext,
+  })
+  assert.equal(nextPlan.mode, 'incremental')
+  assert.equal(nextPlan.changed_records.length, 0)
+  assert.equal(nextPlan.affected_tables.length, 0)
 })

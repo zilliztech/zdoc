@@ -263,6 +263,31 @@ function sourceContractConfig(site) {
   }
 }
 
+function readNonSymlinkRegularFile(workspace, relativePath, label) {
+  const resolvedRoot = path.resolve(workspace)
+  const rootStat = fs.lstatSync(resolvedRoot)
+  if (rootStat.isSymbolicLink() || !rootStat.isDirectory()) {
+    throw new Error(`${label} workspace root must be a non-symlink directory: ${resolvedRoot}`)
+  }
+  const target = path.resolve(resolvedRoot, relativePath)
+  if (!target.startsWith(`${resolvedRoot}${path.sep}`)) {
+    throw new Error(`${label} escapes workspace: ${relativePath}`)
+  }
+  let current = resolvedRoot
+  for (const segment of relativePath.split('/')) {
+    current = path.join(current, segment)
+    const stat = fs.lstatSync(current)
+    if (stat.isSymbolicLink()) {
+      throw new Error(`${label} must not traverse symlinks: ${relativePath}`)
+    }
+  }
+  const stat = fs.lstatSync(target)
+  if (!stat.isFile()) {
+    throw new Error(`${label} must be a regular file: ${relativePath}`)
+  }
+  return fs.readFileSync(target)
+}
+
 function localizedPublishedEvidence(workspace, snapshot) {
   const localized = require('../packages/docs-tooling/src/lark/localizedPageRouting')
   const localizedRecords = (snapshot?.records || []).filter(record => record.source_kind === 'localized-page')
@@ -279,9 +304,17 @@ function localizedPublishedEvidence(workspace, snapshot) {
     }))
   }
   const fallbackIds = new Set()
-  const authorityPath = path.join(workspace, localized.LOCALIZED_GUIDES_MANIFEST_DIR, '_publication.json')
-  if (fs.existsSync(authorityPath)) {
-    const authority = JSON.parse(fs.readFileSync(authorityPath, 'utf8'))
+  const authorityRelPath = `${localized.LOCALIZED_GUIDES_MANIFEST_DIR}/_publication.json`
+  const authorityAbsPath = path.join(workspace, authorityRelPath)
+  let authorityExists = false
+  try {
+    fs.lstatSync(authorityAbsPath)
+    authorityExists = true
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error
+  }
+  if (authorityExists) {
+    const authority = localized.readLocalizedHandoffJson(workspace, authorityRelPath)
     const fallbackUrls = new Set()
     for (const fallback of authority.fallbacks || []) {
       if (
@@ -291,12 +324,8 @@ function localizedPublishedEvidence(workspace, snapshot) {
       ) {
         throw new Error(`Invalid localized fallback output path in publication authority: ${String(fallback?.output_path)}`)
       }
-      const target = path.resolve(workspace, fallback.output_path)
-      const stat = fs.lstatSync(target)
-      if (stat.isSymbolicLink() || !stat.isFile()) {
-        throw new Error(`Localized fallback output must be a regular file: ${fallback.output_path}`)
-      }
-      const digest = crypto.createHash('sha256').update(fs.readFileSync(target)).digest('hex')
+      const bytes = readNonSymlinkRegularFile(workspace, fallback.output_path, 'Localized fallback output')
+      const digest = crypto.createHash('sha256').update(bytes).digest('hex')
       if (digest !== fallback.output_sha256) {
         throw new Error(`Localized fallback output digest mismatch: ${fallback.output_path}`)
       }
@@ -324,10 +353,11 @@ function validateGuidesSourceSite({ site, config = sourceContractConfig(site), l
   const snapshot = loadJson(config.snapshotPath)
   const evidence = site === 'en' ? require('../packages/docs-tooling/src/lark/sharedPagePublication').publishedEvidence(process.cwd(), snapshot) : {receipts: new Map(), fallbackIds: new Set()}
   const localizedEvidence = site === 'zh-CN' ? localizedPublishedEvidence(process.cwd(), snapshot) : {receipts: new Map(), active: null, fallbackIds: new Set()}
+  const fallbackIds = site === 'zh-CN' ? localizedEvidence.fallbackIds : evidence.fallbackIds
   assertSourceCompleteness({
     sharedReceiptsByRecordId: evidence.receipts,
     localizedReceiptsByPageUrl: localizedEvidence.receipts,
-    authenticatedFallbackIds: site === 'zh-CN' ? localizedEvidence.fallbackIds : evidence.fallbackIds,
+    authenticatedFallbackIds: fallbackIds,
     manual: 'guides', buildEnv: 'uat', rootToken: config.rootToken,
     sourceDir: config.sourceDir, snapshot,
   })
@@ -336,7 +366,7 @@ function validateGuidesSourceSite({ site, config = sourceContractConfig(site), l
   validateEntries(mediaManifest.entries)
   assertMediaCoverage(
     mediaManifest.entries,
-    collectMediaReferences(config.sourceDir, sourceFilesForSnapshot(config.sourceDir, {...snapshot, records: snapshot.records.filter(record => !evidence.fallbackIds.has(record.record_id))})),
+    collectMediaReferences(config.sourceDir, sourceFilesForSnapshot(config.sourceDir, {...snapshot, records: snapshot.records.filter(record => !fallbackIds.has(record.record_id))})),
   )
   return config.targets.map(target => validateGuidesSourceContract({
     snapshot,

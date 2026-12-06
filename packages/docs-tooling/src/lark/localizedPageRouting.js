@@ -197,20 +197,24 @@ function normalizePreviousSnapshot(previousSnapshot) {
   return { ...previousSnapshot, records }
 }
 
-function extractNavigationFromRecord(record, pageUrl) {
+function canonicalNavigationOrder(record) {
+  const fields = record?.fields || {}
+  const explicit = plain(fields['Sidebar Order'] ?? fields['Nav Order'] ?? fields.Order)
+  if (explicit !== '' && Number.isFinite(Number(explicit))) return Number(explicit)
+  if (record?.order !== undefined && record?.order !== null && Number.isFinite(Number(record.order))) {
+    return Number(record.order)
+  }
+  if (record?.base_record_index !== undefined && record?.base_record_index !== null && Number.isFinite(Number(record.base_record_index))) {
+    return Number(record.base_record_index)
+  }
+  return null
+}
+
+function extractNavigationFromRecord(record, pageUrl, { canonicalOnly = false } = {}) {
   const fields = record?.fields || {}
   const nav = {}
   const labels = plain(fields.Labels)
   const slugField = plain(fields.Slug)
-  const titleField = plain(fields.Title)
-  const descField = plain(fields.Description)
-  const beta = plain(fields.Beta)
-  const addedSince = plain(fields['Added Since'] ?? fields.added_since)
-  const lastModified = plain(fields['Last Modified'] ?? fields.last_modified)
-  const deprecateSince = plain(fields['Deprecate Since'] ?? fields.deprecate_since)
-  const notebookRaw = fields.Notebook ?? fields.notebook
-  const customEditUrl = plain(fields['Custom Edit URL'] ?? fields.custom_edit_url)
-  const orderRaw = plain(fields['Sidebar Order'] ?? fields['Nav Order'] ?? fields.Order)
 
   if (labels) nav.sidebar_label = labels
   if (slugField) {
@@ -219,18 +223,29 @@ function extractNavigationFromRecord(record, pageUrl) {
     const tail = pageUrl.split('/').at(-1)
     if (tail) nav.slug = `/${tail}`
   }
-  if (titleField) nav.title = titleField
-  if (descField) nav.description = descField
-  if (beta) nav.beta = beta
-  if (addedSince) nav.added_since = addedSince
-  if (lastModified) nav.last_modified = lastModified
-  if (deprecateSince) nav.deprecate_since = deprecateSince
-  if (typeof notebookRaw === 'boolean') nav.notebook = notebookRaw
-  if (customEditUrl) nav.custom_edit_url = customEditUrl
-  if (orderRaw !== '' && Number.isFinite(Number(orderRaw))) {
-    nav.sidebar_position = Number(orderRaw)
-  } else if (Number.isFinite(Number(record?.base_record_index))) {
-    nav.sidebar_position = Number(record.base_record_index) + 1
+
+  if (!canonicalOnly) {
+    const titleField = plain(fields.Title)
+    const descField = plain(fields.Description)
+    const beta = plain(fields.Beta)
+    const addedSince = plain(fields['Added Since'] ?? fields.added_since)
+    const lastModified = plain(fields['Last Modified'] ?? fields.last_modified)
+    const deprecateSince = plain(fields['Deprecate Since'] ?? fields.deprecate_since)
+    const notebookRaw = fields.Notebook ?? fields.notebook
+    const customEditUrl = plain(fields['Custom Edit URL'] ?? fields.custom_edit_url)
+    if (titleField) nav.title = titleField
+    if (descField) nav.description = descField
+    if (beta) nav.beta = beta
+    if (addedSince) nav.added_since = addedSince
+    if (lastModified) nav.last_modified = lastModified
+    if (deprecateSince) nav.deprecate_since = deprecateSince
+    if (typeof notebookRaw === 'boolean') nav.notebook = notebookRaw
+    if (customEditUrl) nav.custom_edit_url = customEditUrl
+  }
+
+  const order = canonicalNavigationOrder(record)
+  if (order !== null) {
+    nav.sidebar_position = order
   }
   return nav
 }
@@ -408,7 +423,7 @@ async function initializeLocalizedScraper(scraper, options = {}) {
       const rawRecord = rawRecordsByPageUrl.get(pageUrl) || {}
       const channel = guidesRecordChannel(rawRecord)
       const receiptChannel = channel === 'current' ? null : channel
-      const navigation = extractNavigationFromRecord(rawRecord, pageUrl)
+      const navigation = extractNavigationFromRecord(rawRecord, pageUrl, { canonicalOnly: true })
       const navigationDigest = fetchBuildAdapter.computeLocalizedNavigationDigest({ pageUrl, channel, navigation })
       try {
         const pinnedDigests = routingAdapter.computePinnedLocalizedInputDigests(repositoryRoot, masterCommit, route.page)
@@ -560,6 +575,7 @@ module.exports = {
   ...routingAdapter,
   ...fetchBuildAdapter,
   LOCALIZED_GUIDES_SNAPSHOT_PATH,
+  canonicalNavigationOrder,
   extractNavigationFromRecord,
   recordLink,
   recordPlacement,
