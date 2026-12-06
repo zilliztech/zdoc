@@ -51,7 +51,7 @@ function init(root: string) {
 }
 function commit(root: string, message: string) {
   git(root, 'add', '.')
-  git(root, 'commit', '-qm', message)
+  git(root, '-c', 'user.name=Replay', '-c', 'user.email=replay@example.invalid', 'commit', '-qm', message)
   return git(root, 'rev-parse', 'HEAD').trim()
 }
 function lock(a: string, b: string) { return `schema_version: 1\ncurrent: '${a}' # reviewed pin\nnext:    ${b}\n` }
