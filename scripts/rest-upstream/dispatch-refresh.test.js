@@ -447,3 +447,30 @@ test('the v2 dispatch plan envelope: schemaVersion 2, lane id, ISO generatedAt',
     fs.rmSync(dir, {recursive: true, force: true})
   }
 })
+
+// The REST lane is commit-pinned: the shared envelope allows head:null for
+// release-pin lanes, so the adapter must re-tighten it (review P1).
+test('the REST adapter rejects a report source without a head sha', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dispatch-refresh-head-'))
+  try {
+    const bad = watchdogReport([reportSource('zilliz-cloud-control-plane', {head: null})])
+    await assert.rejects(() => writeInputsAndRun(dir, {report: bad}), /carries no head sha/)
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true})
+  }
+})
+
+test('the TOCTOU re-read fails closed when the master lock lacks the source', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dispatch-refresh-lock-'))
+  try {
+    const dispatchCalls = []
+    await assert.rejects(() => writeInputsAndRun(dir, {
+      argvExtra: ['--execute'],
+      routes: routesFor({masterLock: [lockSource('milvus-data-plane', 'a'.repeat(40))]}),
+      dispatchCalls,
+    }), /master lock has no source zilliz-cloud-control-plane/)
+    assert.deepEqual(dispatchCalls, [])
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true})
+  }
+})

@@ -22,6 +22,10 @@ function indexOfStep(steps, predicate) {
   return steps.findIndex(predicate)
 }
 
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
 for (const [laneId, lane] of Object.entries(LANES)) {
   test(`lane ${laneId}: the watchdog workflow follows the shared shape`, () => {
     const source = fs.readFileSync(path.join(ROOT, `.github/workflows/${lane.watchdogWorkflow}`), 'utf8')
@@ -47,9 +51,10 @@ for (const [laneId, lane] of Object.entries(LANES)) {
     assert.equal(dispatch.env.GH_TOKEN, `\${{ secrets.${lane.patSecret} }}`)
     assert.equal(dispatch.env[lane.killSwitchVar], `\${{ vars.${lane.killSwitchVar} || '' }}`)
     const run = String(dispatch.run)
-    assert.match(run, new RegExp(`--report ${lane.driftDir}/watchdog-report\\.json`))
-    assert.match(run, new RegExp(`--lock ${lane.lockPath}`))
-    assert.match(run, new RegExp(`--out ${lane.driftDir}/dispatch-plan\\.json`))
+    assert.equal(steps[scanIndex]['continue-on-error'], undefined, 'the scan step must fail the job on a real error')
+    assert.match(run, new RegExp(`--report ${escapeRegExp(lane.driftDir)}/watchdog-report\\.json`))
+    assert.match(run, new RegExp(`--lock ${escapeRegExp(lane.lockPath)}`))
+    assert.match(run, new RegExp(`--out ${escapeRegExp(lane.driftDir)}/dispatch-plan\\.json`))
     assert.match(run, /--token-env GH_TOKEN/)
     assert.match(run, /args\+=\(--execute\)/)
     assert.match(run, new RegExp(`${lane.killSwitchVar} is set; the dispatch plan is computed but nothing is dispatched`))
@@ -90,3 +95,12 @@ for (const [laneId, lane] of Object.entries(LANES)) {
     assert.equal((source.match(new RegExp(`secrets\\.${lane.patSecret}`, 'g')) || []).length, 1)
   })
 }
+
+test('the registered lanes keep disjoint daily schedules', () => {
+  const crons = Object.values(LANES).map(lane => {
+    const workflow = load(`.github/workflows/${lane.watchdogWorkflow}`)
+    const triggers = workflow.on ?? workflow[true]
+    return triggers.schedule[0].cron
+  })
+  assert.equal(new Set(crons).size, crons.length)
+})

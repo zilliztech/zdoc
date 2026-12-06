@@ -43,3 +43,21 @@ test('runWatchdogLoop requires a scan function and a valid clock', async () => {
     /SCAN_INVALID/,
   )
 })
+test('runWatchdogLoop applies the lane title and detail lines without a bespoke renderer', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'upstream-watchdog-title-'))
+  try {
+    await runWatchdogLoop({
+      lane: {id: 'test'},
+      outDir: dir,
+      now: new Date('2026-12-06T04:17:00.000Z'),
+      title: 'TEST upstream drift watchdog',
+      detailOf: source => `pin ${source.pin}`,
+      scan: async () => ({sources: [{id: 's', pin: 'a'.repeat(40), head: 'a'.repeat(40), status: 'no-drift'}]}),
+    })
+    const markdown = fs.readFileSync(path.join(dir, 'watchdog-report.md'), 'utf8')
+    assert.match(markdown, /^## TEST upstream drift watchdog — 2026-12-06T04:17:00\.000Z/m)
+    assert.match(markdown, /✅ no drift; pin a{40}/)
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true})
+  }
+})

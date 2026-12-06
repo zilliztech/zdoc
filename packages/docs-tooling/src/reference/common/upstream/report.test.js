@@ -66,3 +66,6 @@ test('writeReport writes the canonical JSON and the lane markdown side by side',
     fs.rmSync(dir, {recursive: true, force: true})
   }
 })
+test('validateReport allows head:null for release-pinned lanes', () => {
+  validateReport(report({sources: [{id: 's', pin: 'a'.repeat(40), head: null, status: 'no-drift'}]}))
+})

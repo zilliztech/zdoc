@@ -20,8 +20,10 @@ const LANES = Object.freeze({
     prLabel: 'rest-upstream-refresh',
     killSwitchVar: 'REST_UPSTREAM_AUTO_REFRESH_DISABLED',
     patSecret: 'REST_UPSTREAM_REFRESH_PAT',
-    privateTokenEnv: 'REST_UPSTREAM_GITHUB_TOKEN',
-    publicTokenEnv: 'GITHUB_TOKEN',
+    // The authoritative fallback chains (design/14 §3.5): the entry point
+    // resolves these in order, so a lane registry never hides a narrower set.
+    privateTokenEnvs: ['REST_UPSTREAM_GITHUB_TOKEN', 'PRODUCT_DOC_LINKS_GITHUB_TOKEN'],
+    publicTokenEnvs: ['REST_UPSTREAM_PUBLIC_GITHUB_TOKEN', 'GITHUB_TOKEN'],
     driftDir: 'tmp/rest-upstream-watchdog',
     refreshDir: 'tmp/rest-upstream-refresh',
     driftArtifact: 'rest-upstream-drift',

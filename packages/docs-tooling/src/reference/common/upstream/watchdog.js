@@ -5,7 +5,7 @@
 // error: the runner returns the report, and the entry point keeps the loop's
 // exit contract (drift -> 0, real failures non-zero).
 
-const {REPORT_SCHEMA_VERSION, validateReport, writeReport} = require('./report')
+const {REPORT_SCHEMA_VERSION, renderReportMarkdown, validateReport, writeReport} = require('./report')
 
 async function runWatchdogLoop({lane, scan, outDir, now = new Date(), markdown, title, detailOf} = {}) {
   if (typeof scan !== 'function') throw new Error('UPSTREAM_WATCHDOG_SCAN_REQUIRED: a lane scan function is required')
@@ -20,7 +20,7 @@ async function runWatchdogLoop({lane, scan, outDir, now = new Date(), markdown, 
     ...(result.details === undefined ? {} : {details: result.details}),
   }
   validateReport(report, {lane})
-  if (outDir) writeReport(outDir, report, {markdown: markdown ? markdown(report) : undefined})
+  if (outDir) writeReport(outDir, report, {markdown: markdown ? markdown(report) : renderReportMarkdown(report, {title, detailOf})})
   return report
 }
 

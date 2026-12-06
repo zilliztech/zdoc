@@ -14,8 +14,11 @@ test('every registered lane has unique ids, on-disk contracts and a real test co
   assert.deepEqual(LANE_IDS, Object.keys(LANES))
   for (const [id, lane] of Object.entries(LANES)) {
     assert.equal(lane.id, id)
-    for (const key of ['displayName', 'watchdogWorkflow', 'refreshWorkflow', 'lockPath', 'lockApiPath', 'branchPrefix', 'prLabel', 'killSwitchVar', 'patSecret', 'privateTokenEnv', 'publicTokenEnv', 'driftDir', 'refreshDir', 'driftArtifact', 'refreshArtifact', 'testCommand']) {
+    for (const key of ['displayName', 'watchdogWorkflow', 'refreshWorkflow', 'lockPath', 'lockApiPath', 'branchPrefix', 'prLabel', 'killSwitchVar', 'patSecret', 'driftDir', 'refreshDir', 'driftArtifact', 'refreshArtifact', 'testCommand']) {
       assert.equal(typeof lane[key] === 'string' && lane[key].length > 0, true, `${id}: ${key}`)
+    }
+    for (const key of ['privateTokenEnvs', 'publicTokenEnvs']) {
+      assert.equal(Array.isArray(lane[key]) && lane[key].length > 0 && lane[key].every(value => typeof value === 'string' && value.length > 0), true, `${id}: ${key}`)
     }
     for (const file of [lane.lockPath, `.github/workflows/${lane.watchdogWorkflow}`, `.github/workflows/${lane.refreshWorkflow}`]) {
       assert.equal(fs.existsSync(path.join(ROOT, file)), true, `${id}: ${file}`)

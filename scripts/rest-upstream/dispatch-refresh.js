@@ -36,6 +36,10 @@ const adapter = Object.freeze({
     validateReport(report, {lockSourceIds}) {
         for (const source of report.sources) {
             if (!lockSourceIds.has(source.id)) fail(`watchdog report source ${source.id} is absent from the lock`)
+            // The shared envelope allows head:null for release-pin lanes; the
+            // REST lane is commit-pinned, so a missing head is fail-closed here
+            // (a corrupted report must never reach the TOCTOU compare).
+            if (typeof source.head !== 'string') fail(`watchdog report source ${source.id} carries no head sha`)
             if (source.status === 'drift' && (!Number.isSafeInteger(source.substantiveCount) || source.substantiveCount < 0)) {
                 fail(`watchdog report source ${source.id} is drifting but carries no substantiveCount`)
             }
