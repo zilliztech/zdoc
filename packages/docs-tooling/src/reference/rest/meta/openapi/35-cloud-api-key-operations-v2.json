@@ -22,7 +22,7 @@
     "/v2/apiKeys": {
       "post": {
         "summary": "Create API Key",
-        "description": "Create a new organization or project-scoped API key.",
+        "description": "Create a new organization or project-scoped API key. Deprecated. Remains accessible for compatibility with older Terraform versions and will be removed in a future release. Use the Service Account APIs instead.",
         "tags": [
           "Cloud API Key Operations (V2)"
         ],
@@ -205,11 +205,11 @@
         "x-i18n": {
           "zh-CN": {
             "summary": "创建 API Key",
-            "description": "创建组织或项目级 API Key。"
+            "description": "创建组织或项目级 API Key。已废弃。为兼容旧版 Terraform 仍保留访问，并将在未来版本中移除。请改用 Service Account 相关接口。"
           },
           "ja-JP": {
             "summary": "API Key の作成",
-            "description": "新しい組織またはプロジェクトスコープの API Key を作成します。"
+            "description": "新しい組織またはプロジェクトスコープの API Key を作成します。非推奨です。旧バージョンの Terraform との互換性のため引き続きアクセスできますが、今後のリリースで削除される予定です。代わりに Service Account 系 API を使用してください。"
           }
         },
         "requestBody": {
@@ -398,7 +398,7 @@
     "/v2/apiKeys/{apiKeyId}": {
       "get": {
         "summary": "Describe API Key",
-        "description": "Get metadata and role bindings of a specific API key.",
+        "description": "Get metadata and role bindings of a specific API key. Deprecated. Remains accessible for compatibility with older Terraform versions and will be removed in a future release. Use the Service Account APIs instead.",
         "tags": [
           "Cloud API Key Operations (V2)"
         ],
@@ -845,18 +845,18 @@
         "x-i18n": {
           "zh-CN": {
             "summary": "查看 API Key 详情",
-            "description": "获取指定 API Key 的元数据与角色绑定信息。"
+            "description": "获取指定 API Key 的元数据与角色绑定信息。已废弃。为兼容旧版 Terraform 仍保留访问，并将在未来版本中移除。请改用 Service Account 相关接口。"
           },
           "ja-JP": {
             "summary": "API Key の詳細取得",
-            "description": "指定した API Key のメタデータとロールバインディングを取得します。"
+            "description": "指定した API Key のメタデータとロールバインディングを取得します。非推奨です。旧バージョンの Terraform との互換性のため引き続きアクセスできますが、今後のリリースで削除される予定です。代わりに Service Account 系 API を使用してください。"
           }
         },
         "deprecated": true
       },
       "put": {
         "summary": "Update API Key",
-        "description": "Update the name or role bindings of an existing API key.",
+        "description": "Update the name or role bindings of an existing API key. Deprecated. Remains accessible for compatibility with older Terraform versions and will be removed in a future release. Use the Service Account APIs instead.",
         "tags": [
           "Cloud API Key Operations (V2)"
         ],
@@ -1303,11 +1303,11 @@
         "x-i18n": {
           "zh-CN": {
             "summary": "更新 API Key",
-            "description": "更新已有 API Key 的名称或角色绑定。"
+            "description": "更新已有 API Key 的名称或角色绑定。已废弃。为兼容旧版 Terraform 仍保留访问，并将在未来版本中移除。请改用 Service Account 相关接口。"
           },
           "ja-JP": {
             "summary": "API Key の更新",
-            "description": "既存の API Key の名前またはロールバインディングを更新します。"
+            "description": "既存の API Key の名前またはロールバインディングを更新します。非推奨です。旧バージョンの Terraform との互換性のため引き続きアクセスできますが、今後のリリースで削除される予定です。代わりに Service Account 系 API を使用してください。"
           }
         },
         "requestBody": {
@@ -1494,7 +1494,7 @@
       },
       "delete": {
         "summary": "Delete API Key",
-        "description": "Permanently revoke and delete a specific API key.",
+        "description": "Permanently revoke and delete a specific API key. Deprecated. Remains accessible for compatibility with older Terraform versions and will be removed in a future release. Use the Service Account APIs instead.",
         "tags": [
           "Cloud API Key Operations (V2)"
         ],
@@ -1940,11 +1940,11 @@
         "x-i18n": {
           "zh-CN": {
             "summary": "删除 API Key",
-            "description": "永久吊销并删除指定的 API Key。"
+            "description": "永久吊销并删除指定的 API Key。已废弃。为兼容旧版 Terraform 仍保留访问，并将在未来版本中移除。请改用 Service Account 相关接口。"
           },
           "ja-JP": {
             "summary": "API Key の削除",
-            "description": "指定した API Key を永久に取り消して削除します。"
+            "description": "指定した API Key を永久に取り消して削除します。非推奨です。旧バージョンの Terraform との互換性のため引き続きアクセスできますが、今後のリリースで削除される予定です。代わりに Service Account 系 API を使用してください。"
           }
         },
         "deprecated": true
