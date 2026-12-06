@@ -61,7 +61,7 @@
     "test:replay:localized-pages": "node --test scripts/docs-workflow/replay-localized-pages.test.js",
     "rest:availability": "node packages/docs-tooling/src/reference/rest/index.js rest-availability --base http://127.0.0.1:19530 --label milvus-dev --out tmp/rest-availability",
     "test:vitest-groups": "node --test scripts/testing/run-vitest-groups.test.mjs",
-    "test:cli-upstream": "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstream.test.js packages/docs-tooling/src/reference/cli/upstream/cliUpstreamDiff.test.js packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh.test.js packages/docs-tooling/src/reference/cli/upstream/extractCliSkeleton.test.js scripts/cli-upstream/drift-watchdog.test.js"
+    "test:cli-upstream": "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstream.test.js packages/docs-tooling/src/reference/cli/upstream/cliUpstreamDiff.test.js packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh.test.js packages/docs-tooling/src/reference/cli/upstream/extractCliSkeleton.test.js scripts/cli-upstream/drift-watchdog.test.js scripts/cli-upstream/dispatch-refresh.test.js scripts/cli-upstream/dispatch-linkage-workflow.test.js"
   },
   "dependencies": {
     "@actions/artifact": "6.2.1",

@@ -364,6 +364,7 @@
         "node --test scripts/rest-upstream/dispatch-refresh.test.js",
         "node --test scripts/docs-workflow/dispatch-pr-validation.test.js",
         "node --test scripts/cli-upstream/drift-watchdog.test.js",
+        "node --test scripts/cli-upstream/dispatch-refresh.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh.test.js"
       ],
       "harnesses": [],
@@ -391,7 +392,9 @@
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamDiff.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/extractCliSkeleton.test.js",
-        "node --test scripts/cli-upstream/drift-watchdog.test.js"
+        "node --test scripts/cli-upstream/drift-watchdog.test.js",
+        "node --test scripts/cli-upstream/dispatch-refresh.test.js",
+        "node --test scripts/cli-upstream/dispatch-linkage-workflow.test.js"
       ],
       "harnesses": [],
       "gates": [
@@ -400,7 +403,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The CLI upstream lane is the only path that imports pinned upstream code: the vendored Click extractor, the sparse checkout driver, the committed skeleton baseline, the gap diff, the read-only release watchdog, and the reviewed refresh PR must move together so the skeleton the fragments are diffed against stays reproducible from the pin and a new release cannot move either side alone."
+      "reason": "The CLI upstream lane is the only path that imports pinned upstream code: the vendored Click extractor, the sparse checkout driver, the committed skeleton baseline, the gap diff, the read-only release watchdog, and the reviewed refresh PR must move together so the skeleton the fragments are diffed against stays reproducible from the pin and a new release cannot move either side alone. Since design/14 (D15) the watchdog writes report v2 and dispatches cli-upstream-refresh through the shared engine on a new release (dispatch-plan.json in the same artifact, Draft PR only, CLI_UPSTREAM_AUTO_REFRESH_DISABLED and the single-flight/24h-backoff gates), and the refresh workflow accepts the uniform source/base_ref inputs; the linkage test pins that workflow shape so the lane cannot silently drop the dispatch step."
     },
     {
       "id": "agent-writing-lanes",
