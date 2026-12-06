@@ -1,7 +1,7 @@
 // @vitest-environment node
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 
@@ -767,6 +767,23 @@ describe('shared-docs promotion dispatch', () => {
         observation: 'uat-evidence', status: 'paused', pages: [], deployment: {status: 'unavailable',
           reason: expect.stringContaining('VDC_JENKINS_EVIDENCE_ROOT')},
       });
+      const fakePreviewPath = path.join(root, 'fake-uat-preview.json');
+      writeFileSync(fakePreviewPath, JSON.stringify({
+        schema_version: 1, observation: 'uat-evidence', status: 'preview',
+        build: 'vdc-jenkins/english-uat/1', pages: [],
+        imageLabels: {status: 'pending'}, operatorAcceptance: {status: 'pending'}, openUpdatePrs: {status: 'unobserved'},
+      }) + '\n');
+      const prepareOut = path.join(root, 'out-prepare');
+      const uatPrepare = promotionWithEnv(master, env, [
+        'promote-guides', '--mode', 'prepare', '--uat-build', 'vdc-jenkins/english-uat/1',
+        '--repo', upstream, '--dev', dev, '--preview', fakePreviewPath, '--pages', 'first', '--out', prepareOut,
+      ]);
+      expect(uatPrepare.status).toBe(1);
+      expect(JSON.parse(readFileSync(path.join(prepareOut, 'promotion-result.json'), 'utf8'))).toMatchObject({
+        observation: 'uat-evidence', status: 'paused', deployment: {status: 'unavailable',
+          reason: expect.stringContaining('VDC_JENKINS_EVIDENCE_ROOT')},
+      });
+      expect(existsSync(path.join(prepareOut, 'promotion.patch'))).toBe(false);
     } finally {
       rmSync(root, {recursive: true, force: true});
     }
