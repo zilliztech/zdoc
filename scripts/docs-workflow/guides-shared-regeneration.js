@@ -6,7 +6,7 @@ const path = require('node:path')
 const yaml = require('js-yaml')
 const {loadTypeScript} = require('../lib/load-typescript')
 const {digest, git, gitBlobs, gitInventory, regularBytes} = require('../../packages/docs-tooling/src/lark/sharedPageFetch')
-const {safeHandoffPath, validateSharedReceipt} = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
+const {safeHandoffPath, sharedReceiptPath, validateSharedReceipt} = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
 const {validateImageBaseUrl} = require('../../packages/docs-tooling/src/lark/sharedImageUploader')
 const renderIdentity = require('../../packages/docs-tooling/src/lark/sharedPageRenderIdentity')
 const {runBuild} = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/commands/build.ts'))
@@ -217,9 +217,49 @@ async function regenerateReceipt(options, dependencies = {}) {
     throw mismatch(receipt.page, `${overlayRoot}/pages/${receipt.page}/page.yaml`, 'verified receipt replay', error.message)
   }
 }
-function writeRecoveredOutputs(out, receipt, rebuilt, group) {
+function lstatOrNull(target) {
+  try { return fs.lstatSync(target) }
+  catch (error) {
+    if (error.code === 'ENOENT') return null
+    throw error
+  }
+}
+function assertSafeRecoveryOutput(out) {
+  if (typeof out !== 'string' || !out || /[\0\r\n]/.test(out)) {
+    throw new Error('Recovery output path must be a non-empty safe string')
+  }
   const targetRoot = path.resolve(out)
+  if (path.dirname(targetRoot) === targetRoot) {
+    throw new Error(`Recovery output directory must not be filesystem root: ${targetRoot}`)
+  }
+  // Walk every existing ancestor from root down to parent and reject any symlink or non-directory.
+  const ancestors = []
+  for (let current = path.dirname(targetRoot); ; current = path.dirname(current)) {
+    ancestors.push(current)
+    if (path.dirname(current) === current) break
+  }
+  for (const ancestor of ancestors.reverse()) {
+    const stat = lstatOrNull(ancestor)
+    if (!stat) break
+    if (stat.isSymbolicLink() || !stat.isDirectory()) {
+      throw new Error(`Recovery output ancestor must be a regular non-symlink directory: ${ancestor}`)
+    }
+  }
+  // Inspect targetRoot via lstat so dangling symlinks are caught and rejected cleanly.
+  const targetStat = lstatOrNull(targetRoot)
+  if (targetStat) {
+    if (targetStat.isSymbolicLink() || !targetStat.isDirectory() || fs.readdirSync(targetRoot).length) {
+      throw new Error(`Recovery output directory must be empty or absent: ${targetRoot}`)
+    }
+  }
+  return targetRoot
+}
+function writeRecoveredOutputs(out, receipt, rebuilt, group) {
+  const targetRoot = assertSafeRecoveryOutput(out)
+  const receiptPath = sharedReceiptPath(group, receipt.page)
+  if (!safeHandoffPath(receiptPath)) throw new Error(`Unsafe recovered receipt path: ${receiptPath}`)
   fs.mkdirSync(path.dirname(targetRoot), {recursive: true})
+  assertSafeRecoveryOutput(targetRoot)
   const stage = fs.mkdtempSync(path.join(path.dirname(targetRoot), '.shared-recovery-'))
   try {
     for (const output of rebuilt) {
@@ -228,16 +268,11 @@ function writeRecoveredOutputs(out, receipt, rebuilt, group) {
       fs.mkdirSync(path.dirname(file), {recursive: true})
       fs.writeFileSync(file, output.bytes, {flag: 'wx'})
     }
-    const receiptPath = `${sharedGroupConfig(group).manifestDir}/${receipt.page}.json`
     const receiptFile = path.join(stage, receiptPath)
     fs.mkdirSync(path.dirname(receiptFile), {recursive: true})
     fs.writeFileSync(receiptFile, `${JSON.stringify(receipt, null, 2)}\n`, {flag: 'wx'})
-    if (fs.existsSync(targetRoot)) {
-      if (fs.lstatSync(targetRoot).isSymbolicLink() || !fs.statSync(targetRoot).isDirectory() || fs.readdirSync(targetRoot).length) {
-        throw new Error(`Recovery output directory must be empty or absent: ${targetRoot}`)
-      }
-      fs.rmdirSync(targetRoot)
-    }
+    assertSafeRecoveryOutput(targetRoot)
+    if (lstatOrNull(targetRoot)) fs.rmdirSync(targetRoot)
     fs.renameSync(stage, targetRoot)
   } catch (error) {
     fs.rmSync(stage, {recursive: true, force: true})
@@ -250,11 +285,12 @@ function writeRecoveredOutputs(out, receipt, rebuilt, group) {
  *  before any output is materialized. */
 async function recoverSharedPage(options, dependencies = {}) {
   const {receipt, repositoryRoot, baselineRoot, repo, scratch, out} = options
-  const group = options.group ?? receipt?.shared_page?.group ?? 'guides'
+  const group = options.group ?? 'guides'
   const groupConfig = sharedGroupConfig(group)
   const overlayRoot = groupConfig.overlayRoot
-  validateSharedReceipt(receipt, {group, page: receipt.page, upstreamRepository: groupConfig.upstreamRepository,
+  validateSharedReceipt(receipt, {group, page: receipt?.page, upstreamRepository: groupConfig.upstreamRepository,
     renderManuals: [...groupConfig.byManual].map(([manual, entry]) => ({manual, contentRoot: entry.contentRoot}))})
+  if (out !== undefined) assertSafeRecoveryOutput(out)
   if (!receipt.inputs.fetch.render_targets) {
     throw createRecoverInputMissingError(receipt.page, [{kind: 'config', page: receipt.page, path: `${groupConfig.manifestDir}/${receipt.page}.json`,
       reason: 'Receipt does not carry pinned render_targets required for artifact-free recovery'}])

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -42,7 +42,7 @@ afterEach(() => {
 })
 
 function makeTempDir(prefix: string): string {
-  const dir = mkdtempSync(join(tmpdir(), prefix))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), prefix)))
   tempRoots.push(dir)
   return dir
 }
@@ -866,7 +866,94 @@ describe('WP15 cache invalidation, translation boundary, and recovery', () => {
       })
       expect(existsSync(outMissingImage)).toBe(false)
 
-      // Case 5: Corrupted accepted image bytes (present, wrong digest) fail closed with PUBLISH_REGEN_MISMATCH.
+      // Case 5: Missing pinned dev baseline commit.
+      const emptyDev = makeTempDir('wp15-empty-dev-')
+      await git(emptyDev, 'init', '--quiet', '--initial-branch=dev', '--template=')
+      await write(emptyDev, 'README.md', 'empty dev\n')
+      await commitRepo(emptyDev, 'Unrelated dev commit')
+      const outMissingDevCommit = join(makeTempDir('wp15-out-dev-commit-'), 'recovered')
+      await expect(
+        regeneration.recoverSharedPage(
+          {
+            receipt: publishedReceipt,
+            repositoryRoot: options.repositoryRoot,
+            baselineRoot: emptyDev,
+            repo: options.repo,
+            scratch: makeTempDir('wp15-scratch-dev-commit-'),
+            out: outMissingDevCommit,
+            readAcceptedImage: readStoredImage,
+          },
+          { assertToolIdentity: () => {} },
+        ),
+      ).rejects.toMatchObject({
+        code: 'RECOVER_INPUT_MISSING',
+        detail: expect.arrayContaining([
+          expect.objectContaining({ kind: 'dev-commit', page: 'sample', commit: publishedReceipt.inputs.dev.commit }),
+        ]),
+      })
+      expect(existsSync(outMissingDevCommit)).toBe(false)
+
+      // Case 6: Missing pinned dev baseline file (commit exists, file absent).
+      const receiptMissingDevFile = structuredClone(publishedReceipt)
+      receiptMissingDevFile.inputs.dev.files.push({
+        path: 'content/en/guides/tutorials/manage-data/missing-baseline.md',
+        sha256: '3'.repeat(64),
+      })
+      const outMissingDevFile = join(makeTempDir('wp15-out-dev-file-'), 'recovered')
+      await expect(
+        regeneration.recoverSharedPage(
+          {
+            receipt: receiptMissingDevFile,
+            repositoryRoot: options.repositoryRoot,
+            baselineRoot: options.baselineRoot,
+            repo: options.repo,
+            scratch: makeTempDir('wp15-scratch-dev-file-'),
+            out: outMissingDevFile,
+            readAcceptedImage: readStoredImage,
+          },
+          { assertToolIdentity: () => {} },
+        ),
+      ).rejects.toMatchObject({
+        code: 'RECOVER_INPUT_MISSING',
+        detail: expect.arrayContaining([
+          expect.objectContaining({
+            kind: 'dev-file',
+            page: 'sample',
+            path: 'content/en/guides/tutorials/manage-data/missing-baseline.md',
+            commit: publishedReceipt.inputs.dev.commit,
+          }),
+        ]),
+      })
+      expect(existsSync(outMissingDevFile)).toBe(false)
+
+      // Case 7: Missing pinned zdoc commit.
+      const emptyZdoc = makeTempDir('wp15-empty-zdoc-')
+      await git(emptyZdoc, 'init', '--quiet', '--initial-branch=master', '--template=')
+      await write(emptyZdoc, 'README.md', 'empty zdoc\n')
+      await commitRepo(emptyZdoc, 'Unrelated zdoc commit')
+      const outMissingZdocCommit = join(makeTempDir('wp15-out-zdoc-commit-'), 'recovered')
+      await expect(
+        regeneration.recoverSharedPage(
+          {
+            receipt: publishedReceipt,
+            repositoryRoot: emptyZdoc,
+            baselineRoot: options.baselineRoot,
+            repo: options.repo,
+            scratch: makeTempDir('wp15-scratch-zdoc-commit-'),
+            out: outMissingZdocCommit,
+            readAcceptedImage: readStoredImage,
+          },
+          { assertToolIdentity: () => {} },
+        ),
+      ).rejects.toMatchObject({
+        code: 'RECOVER_INPUT_MISSING',
+        detail: expect.arrayContaining([
+          expect.objectContaining({ kind: 'config', page: 'sample', commit: publishedReceipt.inputs.zdoc.commit }),
+        ]),
+      })
+      expect(existsSync(outMissingZdocCommit)).toBe(false)
+
+      // Case 8: Corrupted accepted image bytes (present, wrong digest) fail closed with PUBLISH_REGEN_MISMATCH.
       const outCorruptImage = join(makeTempDir('wp15-out-5-'), 'recovered')
       await expect(
         regeneration.recoverSharedPage(
@@ -948,6 +1035,147 @@ describe('WP15 cache invalidation, translation boundary, and recovery', () => {
         encoding: 'utf8',
       }).trim()
       expect(remoteDevHead).toBe(commitC2)
+    },
+  )
+
+  it(
+    'recoverSharedPage rejects unsafe output paths (live symlink, dangling symlink, symlink ancestor, non-empty dir, root) and invalid receipts without leaving temp dirs',
+    { timeout: 180_000 },
+    async () => {
+      const options = await createPublishedFixture()
+      const publishedReceipt = JSON.parse(
+        readFileSync(join(options.baselineRoot, sharedPublication.MANIFEST, 'sample.json'), 'utf8'),
+      )
+      const readStoredImage = async (_source: string, _sha256: string, object: string) =>
+        readFileSync(join(options.store.root, object))
+
+      // Null/invalid receipt fails with a clean validation error (never a raw TypeError).
+      let nullErr: unknown
+      try {
+        await regeneration.recoverSharedPage(
+          {
+            receipt: null,
+            repositoryRoot: options.repositoryRoot,
+            baselineRoot: options.baselineRoot,
+            repo: options.repo,
+            scratch: makeTempDir('wp15-sec-null-'),
+            readAcceptedImage: readStoredImage,
+          },
+          { assertToolIdentity: () => {} },
+        )
+      } catch (error) {
+        nullErr = error
+      }
+      expect(nullErr).toBeInstanceOf(Error)
+      expect(nullErr).not.toBeInstanceOf(TypeError)
+      expect((nullErr as Error).message).toMatch(/Invalid shared group\/page/)
+
+      const sandbox = makeTempDir('wp15-sec-out-')
+      const externalTarget = makeTempDir('wp15-sec-external-')
+      const assertNoStageResidue = (dir: string) => {
+        expect(readdirSync(dir).filter(name => name.startsWith('.shared-recovery-'))).toEqual([])
+      }
+
+      // 1. Live symlink as --out.
+      const liveLink = join(sandbox, 'live-link')
+      symlinkSync(externalTarget, liveLink)
+      await expect(
+        regeneration.recoverSharedPage(
+          {
+            receipt: publishedReceipt,
+            repositoryRoot: options.repositoryRoot,
+            baselineRoot: options.baselineRoot,
+            repo: options.repo,
+            scratch: makeTempDir('wp15-sec-scratch-1-'),
+            out: liveLink,
+            readAcceptedImage: readStoredImage,
+          },
+          { assertToolIdentity: () => {} },
+        ),
+      ).rejects.toThrow(/empty or absent/)
+      expect(lstatSync(liveLink).isSymbolicLink()).toBe(true)
+      expect(readdirSync(externalTarget)).toEqual([])
+      assertNoStageResidue(sandbox)
+
+      // 2. Dangling symlink as --out.
+      const danglingLink = join(sandbox, 'dangling-link')
+      const danglingTarget = join(externalTarget, 'never-created')
+      symlinkSync(danglingTarget, danglingLink)
+      await expect(
+        regeneration.recoverSharedPage(
+          {
+            receipt: publishedReceipt,
+            repositoryRoot: options.repositoryRoot,
+            baselineRoot: options.baselineRoot,
+            repo: options.repo,
+            scratch: makeTempDir('wp15-sec-scratch-2-'),
+            out: danglingLink,
+            readAcceptedImage: readStoredImage,
+          },
+          { assertToolIdentity: () => {} },
+        ),
+      ).rejects.toThrow(/empty or absent/)
+      expect(lstatSync(danglingLink).isSymbolicLink()).toBe(true)
+      expect(existsSync(danglingTarget)).toBe(false)
+      assertNoStageResidue(sandbox)
+
+      // 3. Symlinked parent directory ancestor.
+      const parentLink = join(sandbox, 'parent-link')
+      symlinkSync(externalTarget, parentLink)
+      const underSymlinkParent = join(parentLink, 'nested', 'recovered')
+      await expect(
+        regeneration.recoverSharedPage(
+          {
+            receipt: publishedReceipt,
+            repositoryRoot: options.repositoryRoot,
+            baselineRoot: options.baselineRoot,
+            repo: options.repo,
+            scratch: makeTempDir('wp15-sec-scratch-3-'),
+            out: underSymlinkParent,
+            readAcceptedImage: readStoredImage,
+          },
+          { assertToolIdentity: () => {} },
+        ),
+      ).rejects.toThrow(/ancestor must be a regular non-symlink directory/)
+      expect(readdirSync(externalTarget)).toEqual([])
+      assertNoStageResidue(sandbox)
+
+      // 4. Existing non-empty directory leaves existing files untouched and zero stage dirs.
+      const nonEmpty = join(sandbox, 'non-empty')
+      const sentinel = writeLocal(nonEmpty, 'keep.txt', 'sentinel-bytes\n')
+      await expect(
+        regeneration.recoverSharedPage(
+          {
+            receipt: publishedReceipt,
+            repositoryRoot: options.repositoryRoot,
+            baselineRoot: options.baselineRoot,
+            repo: options.repo,
+            scratch: makeTempDir('wp15-sec-scratch-4-'),
+            out: nonEmpty,
+            readAcceptedImage: readStoredImage,
+          },
+          { assertToolIdentity: () => {} },
+        ),
+      ).rejects.toThrow(/empty or absent/)
+      expect(readFileSync(sentinel, 'utf8')).toBe('sentinel-bytes\n')
+      expect(readdirSync(nonEmpty)).toEqual(['keep.txt'])
+      assertNoStageResidue(sandbox)
+
+      // 5. Filesystem root rejected.
+      await expect(
+        regeneration.recoverSharedPage(
+          {
+            receipt: publishedReceipt,
+            repositoryRoot: options.repositoryRoot,
+            baselineRoot: options.baselineRoot,
+            repo: options.repo,
+            scratch: makeTempDir('wp15-sec-scratch-5-'),
+            out: '/',
+            readAcceptedImage: readStoredImage,
+          },
+          { assertToolIdentity: () => {} },
+        ),
+      ).rejects.toThrow(/filesystem root/)
     },
   )
 })
