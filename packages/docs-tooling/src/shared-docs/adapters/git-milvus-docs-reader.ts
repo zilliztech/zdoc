@@ -11,8 +11,15 @@ export class GitMilvusDocsReader implements InspectionReader {
   constructor(private readonly repository: string) {}
 
   private async git(args: string[], input?: string): Promise<{ status: number; stdout: string; stderr: string }> {
-    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
-    Object.assign(env, { GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0' })
+    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
+      !key.startsWith('GIT_') && key !== 'VDC_JENKINS_PREVIEW_API_TOKEN'))
+    Object.assign(env, {
+      GIT_CONFIG_NOSYSTEM: '1',
+      GIT_CONFIG_GLOBAL: '/dev/null',
+      GIT_ALLOW_PROTOCOL: '',
+      GIT_NO_LAZY_FETCH: '1',
+      GIT_TERMINAL_PROMPT: '0',
+    })
     return new Promise((resolve, reject) => {
       const child = execFile('git', ['--no-replace-objects', '-C', this.repository, ...args],
         { encoding: 'utf8', env, maxBuffer: 16 * 1024 * 1024, timeout: 30_000 }, (error, stdout, stderr) => {

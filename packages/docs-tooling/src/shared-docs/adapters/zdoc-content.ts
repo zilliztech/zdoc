@@ -53,8 +53,16 @@ export function createZdocContentReader(options: { checkout: string; manualDirec
     return pending
   }
   async function git(args: string[]) {
-    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
-    Object.assign(env, { GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0' })
+    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
+      !key.startsWith('GIT_') && key !== 'VDC_JENKINS_PREVIEW_API_TOKEN'))
+    Object.assign(env, {
+      GIT_CONFIG_NOSYSTEM: '1',
+      GIT_CONFIG_GLOBAL: '/dev/null',
+      GIT_ALLOW_PROTOCOL: '',
+      GIT_NO_LAZY_FETCH: '1',
+      GIT_TERMINAL_PROMPT: '0',
+      GIT_OPTIONAL_LOCKS: '0',
+    })
     return (await promisify(execFile)('git', ['--no-replace-objects', '-C', checkout, ...args],
       { env, timeout: 30_000, maxBuffer: 4 * 1024 * 1024 })).stdout
   }
