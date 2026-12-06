@@ -8,6 +8,9 @@
 // A JSON response. `ok` follows the status. `headers` is a plain object that
 // becomes a Map: real fetch exposes a case-insensitive Headers, this one is
 // case-sensitive, so name headers the way the lanes read them (`link`).
+// `arrayBuffer` is absent on purpose: a raw-bytes reader keeps its own double
+// (the REST watchdog's spec-bytes routes do), so a route wired through this
+// fixture fails loudly instead of reading JSON as bytes.
 function jsonResponse(body, {status = 200, headers = {}} = {}) {
   return {ok: status >= 200 && status < 300, status, headers: new Map(Object.entries(headers)), json: async () => body}
 }
