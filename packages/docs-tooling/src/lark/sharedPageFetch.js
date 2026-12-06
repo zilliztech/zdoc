@@ -169,33 +169,46 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
   const context = routing.createRoutingContext({records, availablePages, active: recovered.active, previousSnapshot})
   aliases.index(context, recovered.aliases)
   // Removing an active row that was previously published with RETIRE-IN-NEXT is an
-  // authorized retirement (10-2); removing an unretired row or demoting an active
-  // row from publishable canonical still fails closed with OWNERSHIP_REVERTED (9-3).
+  // authorized retirement (10-2); removing an unretired row, an empty Base scan,
+  // or demoting an active row from publishable canonical fails closed with OWNERSHIP_REVERTED (9-3).
+  if (active.pages.length > 0 && records.length === 0) {
+    const first = active.pages[0]
+    throw Object.assign(
+      new Error(`OWNERSHIP_REVERTED: empty Base scan cannot retire or remove activated record ${first.record} (page ${first.page}) (${active.pages.length} active shared page(s))`),
+      {code: 'OWNERSHIP_REVERTED', record_id: first.record},
+    )
+  }
   const retired = []
   for (const entry of active.pages) {
     const record = records.find(row => row.record_id === entry.record)
     if (!record) {
       const previousRecord = previousSnapshot?.records?.find(row => row.record_id === entry.record)
-      let receiptRetiredInNext = false
       const receiptRel = routing.sharedReceiptPath(group, entry.page)
-      if (fs.existsSync(path.join(baselineRoot, receiptRel))) {
+      const receiptAbs = path.join(baselineRoot, receiptRel)
+      let receiptAgrees = true
+      if (fs.existsSync(receiptAbs)) {
+        let parsedReceipt
         try {
-          receiptRetiredInNext = JSON.parse(regularBytes(baselineRoot, receiptRel))?.channel === 'retire-in-next'
-        } catch { receiptRetiredInNext = false }
+          parsedReceipt = JSON.parse(regularBytes(baselineRoot, receiptRel))
+        } catch {
+          parsedReceipt = null
+        }
+        receiptAgrees = parsedReceipt?.channel === 'retire-in-next'
       }
-      if (previousRecord?.release_channel === 'retire-in-next' || receiptRetiredInNext) {
+      if (previousRecord?.release_channel === 'retire-in-next' && receiptAgrees
+        && Array.isArray(previousRecord.output_paths) && previousRecord.output_paths.length > 0) {
         retired.push({
           record_id: entry.record,
           page: entry.page,
           feishu_token: entry.feishu_token,
-          output_paths: [...(previousRecord?.output_paths || [])].sort(),
+          output_paths: [...previousRecord.output_paths].sort(),
           receipt_path: receiptRel,
           table_id: previousRecord?.table_id || null,
           ...(pinnedPagesList.includes(entry.page) ? {leftover_directory: `${groupConfig.overlayRoot}/pages/${entry.page}`} : {}),
         })
         continue
       }
-      throw Object.assign(new Error(`OWNERSHIP_REVERTED: activated record ${entry.record} (page ${entry.page}) was removed from Base without prior RETIRE-IN-NEXT`),
+      throw Object.assign(new Error(`OWNERSHIP_REVERTED: activated record ${entry.record} (page ${entry.page}) was removed from Base without consistent prior RETIRE-IN-NEXT authority`),
         {code: 'OWNERSHIP_REVERTED', record_id: entry.record})
     }
     if (!guidesCanonicalIsPublishable(record)) {

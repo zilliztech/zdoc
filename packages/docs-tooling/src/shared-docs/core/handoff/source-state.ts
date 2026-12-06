@@ -249,12 +249,41 @@ const TRANSLATION_ROOT_PAIRS: readonly (readonly [string, string])[] = [
   ['content/en/byoc/tutorials', 'i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials'],
 ]
 
+function normalizePosixPath(value: string): string {
+  const parts = value.replace(/\\/g, '/').split('/')
+  const stack: string[] = []
+  for (const part of parts) {
+    if (!part || part === '.') continue
+    if (part === '..') {
+      if (stack.length > 0 && stack[stack.length - 1] !== '..') stack.pop()
+      else stack.push('..')
+      continue
+    }
+    stack.push(part)
+  }
+  return stack.join('/')
+}
+
 function normalizeOutputStem(value: string): string {
-  return value.replace(/\\/g, '/').replace(/^\/+/, '').replace(/\.mdx?$/i, '')
+  return normalizePosixPath(value).replace(/\.mdx?$/i, '')
 }
 
 function normalizedSlug(value: string | null | undefined): string {
-  return typeof value === 'string' ? value.trim().replace(/^\/+/, '').toLowerCase() : ''
+  return typeof value === 'string' ? value.trim().replace(/^\/+|\/+$/g, '').toLowerCase() : ''
+}
+
+function normalizeTargetName(value: string | null | undefined): string {
+  const raw = typeof value === 'string' ? value.trim().toLowerCase() : ''
+  if (raw === 'saas' || raw === 'zilliz.saas' || raw === 'guides') return 'zilliz.saas'
+  if (raw === 'paas' || raw === 'byoc' || raw === 'zilliz.paas' || raw === 'zilliz.byoc' || raw === 'guides-byoc') return 'zilliz.paas'
+  return raw
+}
+
+function targetPrefixFor(target: string): string | null {
+  const normalized = normalizeTargetName(target)
+  if (normalized === 'zilliz.saas') return 'content/en/guides/'
+  if (normalized === 'zilliz.paas') return 'content/en/byoc/'
+  return null
 }
 
 export function activeFeishuTokens(active: ActiveState | null | undefined): Map<string, ActivePage> {
@@ -291,6 +320,8 @@ export function checkFeishuWriteOwnership(input: {
   outputPath?: string | null
   existingFrontMatterToken?: string | null
   knownOutputPaths?: readonly string[]
+  target?: string | null
+  activeTargetsByRecord?: Readonly<Record<string, readonly string[]>>
 }): ActiveOwnershipConflict | null {
   const pages = input.active?.pages ?? []
   if (!pages.length) return null
@@ -349,12 +380,30 @@ export function checkFeishuWriteOwnership(input: {
   if (slug) {
     const bySlug = pages.find(entry => normalizedSlug(entry.page) === slug)
     if (bySlug) {
-      return {
-        code: 'OWNERSHIP_WRITE_DENIED',
-        message: `Feishu task cannot overwrite activated Git page slug "${bySlug.page}"`,
-        page: bySlug.page,
-        record_id: bySlug.record,
-        ...(input.outputPath ? { path: input.outputPath } : {}),
+      const target = normalizeTargetName(input.target)
+      let slugOwnedInTarget = true
+      if (target) {
+        const declaredTargets = input.activeTargetsByRecord?.[bySlug.record]
+        if (Array.isArray(declaredTargets) && declaredTargets.length > 0) {
+          slugOwnedInTarget = declaredTargets.map(normalizeTargetName).includes(target)
+        } else if (input.knownOutputPaths?.length) {
+          const prefix = targetPrefixFor(target)
+          const pagePaths = input.knownOutputPaths
+            .map(normalizeOutputStem)
+            .filter(stem => stem === slug || stem.endsWith(`/${slug}`))
+          if (prefix && pagePaths.length > 0) {
+            slugOwnedInTarget = pagePaths.some(stem => stem.startsWith(prefix))
+          }
+        }
+      }
+      if (slugOwnedInTarget) {
+        return {
+          code: 'OWNERSHIP_WRITE_DENIED',
+          message: `Feishu task cannot overwrite activated Git page slug "${bySlug.page}"`,
+          page: bySlug.page,
+          record_id: bySlug.record,
+          ...(input.outputPath ? { path: input.outputPath } : {}),
+        }
       }
     }
   }

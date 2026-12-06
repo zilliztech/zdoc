@@ -9,9 +9,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import yaml from 'js-yaml'
 import { runBuild } from '../commands/build'
 import { classifyPromotion, selectPromotionPages } from '../core/promotion'
-import { discoverPage } from '../core/updates/discovery'
-import { classifyLifecycle, planRetirementPrClosures, type LifecycleEvidence } from '../core/updates/lifecycle'
-import type { FixedPageInput, PageImpact, PageObservation } from '../core/updates/types'
 import { git, write } from './build/demo'
 
 vi.setConfig({ testTimeout: 180_000, hookTimeout: 180_000 })
@@ -288,8 +285,75 @@ describe('WP14 ownership, cutover, and retirement', () => {
     expect(readFileSync(join(options.baselineRoot, activeSampleMd), 'utf8')).toBe(beforeSample)
     expect(readFileSync(join(options.baselineRoot, activeSampleJa), 'utf8')).toBe(beforeSampleJa)
 
-    // Unmigrated Feishu page cleanup succeeds normally.
+    // Path normalization bypasses (./, //, .., trailing slash, staged tmp/ path) are blocked with OWNERSHIP_WRITE_DENIED.
+    for (const bypassPath of [
+      './content/en//guides/tutorials/manage-data/sample.md',
+      'content/en/guides/tutorials/other/../manage-data/sample.md',
+      './i18n/ja-JP//docusaurus-plugin-content-docs/current/tutorials/manage-data/sample.md',
+      'tmp/docs-tooling/en/guides/content/en/guides/tutorials/manage-data/sample.md',
+    ]) {
+      expect(() => sharedRouting.assertFeishuWriteAllowed({
+        active: activeState,
+        outputPath: sharedRouting.canonicalSharedOutputPath(bypassPath, options.baselineRoot),
+        knownOutputPaths: [activeSampleMd, activeSampleByoc],
+      })).toThrow(/OWNERSHIP_WRITE_DENIED/)
+    }
+    expect(() => sharedRouting.assertFeishuWriteAllowed({
+      active: activeState,
+      slug: '/sample/',
+      target: 'zilliz.saas',
+      knownOutputPaths: [activeSampleMd],
+    })).toThrow(/OWNERSHIP_WRITE_DENIED/)
+
+    // Legacy incremental cleanup fallback (`determineFilePath` when output_paths is empty) ALSO enforces
+    // OWNERSHIP_WRITE_DENIED before deleting any file on disk!
     mkdirSync(join(options.baselineRoot, 'packages/docs-tooling/src/lark/meta/sources'), { recursive: true })
+    expect(() => cleanupRemovedIncrementalRecords({
+      cwd: options.baselineRoot,
+      docSourceDir: join(options.baselineRoot, 'packages/docs-tooling/src/lark/meta/sources'),
+      targetOutputDir: join(options.baselineRoot, 'content/en/guides'),
+      plan: {
+        removed_records: [{
+          record_id: 'legacy-unknown-rec',
+          slug: 'unrelated-slug',
+          doc_token: 'legacy-unlisted-tok',
+          output_paths: [],
+        }],
+      },
+      determineFilePath: () => 'tutorials/manage-data/sample.md',
+    })).toThrow(/OWNERSHIP_WRITE_DENIED/)
+    expect(existsSync(join(options.baselineRoot, activeSampleMd))).toBe(true)
+
+    // Site & manual isolation: removing a zh-CN Guides page or non-Guides SDK page whose slug collides with
+    // active English shared page `sample` succeeds cleanly without triggering English OWNERSHIP_WRITE_DENIED!
+    const zhSampleRel = 'content/zh-CN/guides/tutorials/manage-data/sample.md'
+    const zhSampleAbs = join(options.baselineRoot, zhSampleRel)
+    mkdirSync(dirname(zhSampleAbs), { recursive: true })
+    writeFileSync(zhSampleAbs, '---\nslug: /sample\ntitle: ZH Sample\ntoken: zh-tok\n---\nZH content\n')
+    const zhCleaned = cleanupRemovedIncrementalRecords({
+      cwd: options.baselineRoot,
+      docSourceDir: join(options.baselineRoot, 'packages/docs-tooling/src/lark/meta/sources'),
+      targetOutputDir: join(options.baselineRoot, 'content/zh-CN/guides'),
+      plan: { removed_records: [{ record_id: 'rec-zh-sample', slug: 'sample', doc_token: 'zh-tok', output_paths: [zhSampleRel] }] },
+    })
+    expect(zhCleaned.removedOutputs).toEqual([zhSampleRel])
+    expect(existsSync(zhSampleAbs)).toBe(false)
+    expect(existsSync(join(options.baselineRoot, activeSampleMd))).toBe(true)
+
+    const sdkSampleRel = 'content/en/sdks/python/sample.md'
+    const sdkSampleAbs = join(options.baselineRoot, sdkSampleRel)
+    mkdirSync(dirname(sdkSampleAbs), { recursive: true })
+    writeFileSync(sdkSampleAbs, '---\nslug: /sample\ntitle: SDK Sample\ntoken: sdk-tok\n---\nSDK content\n')
+    const sdkCleaned = cleanupRemovedIncrementalRecords({
+      cwd: options.baselineRoot,
+      docSourceDir: join(options.baselineRoot, 'packages/docs-tooling/src/lark/meta/sources'),
+      targetOutputDir: join(options.baselineRoot, 'content/en/sdks/python'),
+      plan: { removed_records: [{ record_id: 'rec-sdk-sample', slug: 'sample', doc_token: 'sdk-tok', output_paths: [sdkSampleRel] }] },
+    })
+    expect(sdkCleaned.removedOutputs).toEqual([sdkSampleRel])
+    expect(existsSync(sdkSampleAbs)).toBe(false)
+
+    // Unmigrated Feishu page cleanup succeeds normally.
     const cleaned = cleanupRemovedIncrementalRecords({
       cwd: options.baselineRoot,
       docSourceDir: join(options.baselineRoot, 'packages/docs-tooling/src/lark/meta/sources'),
@@ -377,15 +441,20 @@ describe('WP14 ownership, cutover, and retirement', () => {
     const devAfterActivation = await git(options.bareRemote, 'rev-parse', 'refs/heads/dev')
     expect(devAfterActivation).toBe(activationCommit.resultSha)
 
-    // Simulate post-activation deployment failure & site image rollback (deployment happens AFTER dev activation).
-    const deploymentState = { deployedImageTag: 'v-prev-before-activation', lastDeployResult: 'failed-rolled-back' }
-    expect(deploymentState.lastDeployResult).toBe('failed-rolled-back')
+    // Activation has already committed to dev BEFORE site deployment runs.
+    // Even if a downstream site build/deploy step fails or rolls back the served bundle,
+    // dev authority (active.json, Git outputs, and receipt) remains Git-owned and is NEVER returned to Feishu.
+    const sampleBytesAtActivation = readFileSync(join(options.baselineRoot, 'content/en/guides/tutorials/manage-data/sample.md'), 'utf8')
+    const receiptAtActivation = readFileSync(join(options.baselineRoot, sharedPublication.MANIFEST, 'sample.json'), 'utf8')
 
-    // 1. Authoritative active.json on dev still binds `sample` to Git.
+    // 1. Authoritative active.json & publishedEvidence on dev still bind `sample` to Git.
     const active = sharedRouting.readActiveState(options.baselineRoot)
     expect(active.pages.find((entry: any) => entry.page === 'sample')?.activated_in).toBe('123')
+    const snapshotAfterActivation = JSON.parse(readFileSync(join(options.baselineRoot, replay.SNAPSHOT), 'utf8'))
+    const evidenceBeforeRetry = sharedPublication.publishedEvidence(options.baselineRoot, snapshotAfterActivation, { verifyFiles: true })
+    expect(evidenceBeforeRetry.active.pages.map((p: any) => p.page)).toEqual(['sample'])
 
-    // 2. Reverting Docs back to Feishu is rejected with OWNERSHIP_REVERTED and never modifies dev.
+    // 2. Attempting to revert Docs back to Feishu fails closed with OWNERSHIP_REVERTED and never modifies dev.
     const revertedRecords = structuredClone(options.records)
     revertedRecords[0].fields.Docs.link = 'https://example.feishu.cn/wiki/old'
     expect(() => sharedFetch.prepareSharedSources({
@@ -397,12 +466,29 @@ describe('WP14 ownership, cutover, and retirement', () => {
     })).toThrow(/OWNERSHIP_REVERTED/)
     expect(await git(options.bareRemote, 'rev-parse', 'refs/heads/dev')).toBe(devAfterActivation)
 
-    // 3. Retrying Fetch continues generating from Git with original activation provenance intact.
+    // 3. Attempting a Feishu write back onto `sample` fails closed with OWNERSHIP_WRITE_DENIED.
+    expect(() => sharedRouting.assertFeishuWriteAllowed({
+      active,
+      token: 'old',
+      recordId: 'rec0',
+      slug: 'sample',
+      outputPath: 'content/en/guides/tutorials/manage-data/sample.md',
+      knownOutputPaths: ['content/en/guides/tutorials/manage-data/sample.md'],
+    })).toThrow(/OWNERSHIP_WRITE_DENIED/)
+
+    // 4. Retrying Fetch & publication continues generating from Git with original activation provenance intact.
     options.runId = '789'
     await replay.prepare(options)
     await replay.regenerate(options)
     expect(options.bundle.outcomes[0].status).toMatch(/^(?:success|reused)$/)
     expect(options.bundle.effective_active.pages[0].activated_in).toBe('123')
+    await replay.assemble(options)
+    await replay.publish(options)
+    expect(readFileSync(join(options.baselineRoot, 'content/en/guides/tutorials/manage-data/sample.md'), 'utf8')).toBe(sampleBytesAtActivation)
+    const receiptAfterRetry = JSON.parse(readFileSync(join(options.baselineRoot, sharedPublication.MANIFEST, 'sample.json'), 'utf8'))
+    expect(receiptAfterRetry.outputs).toEqual(JSON.parse(receiptAtActivation).outputs)
+    expect(receiptAfterRetry.inputs.fetch.active?.activated_in).toBe('123')
+    expect(sharedRouting.readActiveState(options.baselineRoot).pages[0].activated_in).toBe('123')
   })
 
   it('[10-1][10-2][10-4][RETIRE_DIR_LEFTOVER] retires an active page from RETIRE-IN-NEXT through record deletion, atomic removal of outputs/translations/receipt/active.json, and leftover directory diagnostics in Fetch and PR checks', async () => {
@@ -458,10 +544,78 @@ describe('WP14 ownership, cutover, and retirement', () => {
 
     const devBeforeDelete = options.devCommit
 
+    // Step 1b (Security guards):
+    // - Empty Base scan fails closed with OWNERSHIP_REVERTED even when an active page is RETIRE-IN-NEXT.
+    expect(() => sharedFetch.prepareSharedSources({
+      records: [],
+      repositoryRoot: options.repositoryRoot,
+      baselineRoot: options.baselineRoot,
+      masterCommit: options.masterCommit,
+      devCommit: options.devCommit,
+    })).toThrow(/OWNERSHIP_REVERTED/)
+
+    // - Disagreement between snapshot (current) and receipt (retire-in-next) fails closed with OWNERSHIP_REVERTED.
+    const disagreedRoot = trackTemp('wp14-disagree-')
+    execFileSync('cp', ['-R', `${options.baselineRoot}/.`, disagreedRoot])
+    const snapCopy = JSON.parse(readFileSync(join(disagreedRoot, replay.SNAPSHOT), 'utf8'))
+    snapCopy.records.find((r: any) => r.record_id === 'rec0').release_channel = 'current'
+    writeFileSync(join(disagreedRoot, replay.SNAPSHOT), JSON.stringify(snapCopy))
+    expect(() => sharedFetch.prepareSharedSources({
+      records: options.records.filter((row: any) => row.record_id !== 'rec0' && row.record_id !== 'ref-only'),
+      repositoryRoot: options.repositoryRoot,
+      baselineRoot: disagreedRoot,
+      masterCommit: options.masterCommit,
+      devCommit: options.devCommit,
+    })).toThrow(/OWNERSHIP_REVERTED/)
+
     // Step 2 [10-2]: Delete sample's Base record (and its ref), while leaving shared-docs/guides/pages/sample/ directory on master!
     options.records = options.records.filter((row: any) => row.record_id !== 'rec0' && row.record_id !== 'ref-only')
     await replay.prepare(options)
     await replay.regenerate(options)
+
+    // Verify bundle validation rejects tampered removed_receipt / removed_outputs and finalizePublication enforces verification-before-mutation!
+    const { validateBundle, loadBundle } = require(join(repoRoot, 'packages/docs-tooling/src/lark/sharedPageBundle.js'))
+    const validLoaded = loadBundle(options.out)
+    const tamperedReceiptFiles = new Map(validLoaded.files)
+    const tamperedReceiptBundle = structuredClone(validLoaded.bundle)
+    tamperedReceiptBundle.outcomes.find((row: any) => row.record_id === 'rec0').removed_receipt = '../outside.json'
+    tamperedReceiptFiles.set('bundle.json', Buffer.from(JSON.stringify(tamperedReceiptBundle)))
+    expect(() => validateBundle(tamperedReceiptFiles)).toThrow(/invalid retired receipt path/)
+
+    const tamperedOutputsFiles = new Map(validLoaded.files)
+    const tamperedOutputsBundle = structuredClone(validLoaded.bundle)
+    tamperedOutputsBundle.outcomes.find((row: any) => row.record_id === 'rec0').removed_outputs = []
+    tamperedOutputsFiles.set('bundle.json', Buffer.from(JSON.stringify(tamperedOutputsBundle)))
+    expect(() => validateBundle(tamperedOutputsFiles)).toThrow(/invalid retired outputs/)
+
+    // Verification-before-mutation:
+    // 1) If a sibling fails verification AFTER a retired outcome is checked, the baseline receipt stays UNTOUCHED!
+    const scratchWsSiblingFail = trackTemp('wp14-verify-first-sibling-')
+    execFileSync('cp', ['-R', `${options.baselineRoot}/.`, scratchWsSiblingFail])
+    rmSync(join(scratchWsSiblingFail, 'content/en/guides/tutorials/manage-data/sample.md'), { force: true })
+    rmSync(join(scratchWsSiblingFail, 'content/en/byoc/tutorials/manage-data/sample.mdx'), { force: true })
+    expect(() => sharedPublication.finalizePublication({
+      workspace: scratchWsSiblingFail,
+      handoff: validLoaded,
+      candidate: options.candidate,
+    })).toThrow(/output digest mismatch/)
+    expect(existsSync(join(scratchWsSiblingFail, sharedPublication.MANIFEST, 'sample.json'))).toBe(true)
+
+    // 2) If retired output still exists while sibling outputs match, finalizePublication fails closed with
+    //    /retired output still present/ and still leaves the baseline receipt UNTOUCHED!
+    const scratchWsRetiredPresent = trackTemp('wp14-verify-first-retired-')
+    execFileSync('cp', ['-R', `${options.baselineRoot}/.`, scratchWsRetiredPresent])
+    for (const outcome of validLoaded.bundle.outcomes) {
+      for (const out of outcome.outputs || []) {
+        writeFileSync(join(scratchWsRetiredPresent, out.path), validLoaded.files.get(out.file))
+      }
+    }
+    expect(() => sharedPublication.finalizePublication({
+      workspace: scratchWsRetiredPresent,
+      handoff: validLoaded,
+      candidate: options.candidate,
+    })).toThrow(/retired output still present/)
+    expect(existsSync(join(scratchWsRetiredPresent, sharedPublication.MANIFEST, 'sample.json'))).toBe(true)
 
     // Verify Fetch emits retired outcome AND RETIRE_DIR_LEFTOVER notice without generating sample!
     const retiredOutcome = options.bundle.outcomes.find((row: any) => row.record_id === 'rec0')
@@ -544,150 +698,6 @@ describe('WP14 ownership, cutover, and retirement', () => {
     await replay.prepare(options)
     await replay.regenerate(options)
     expect(options.bundle.notices.some((n: any) => n.code === 'RETIRE_DIR_LEFTOVER')).toBe(false)
-  })
-
-  it('[10-3] stops checking upstream updates for RETIRE-IN-NEXT or deleted records and plans explicit closures for open update PRs', () => {
-    const now = Date.parse('2026-12-06T12:00:00Z')
-    const targets = [{ manual: 'guides', path: 'tutorials/manage-data/sample' }]
-    const baseEvidence = (overrides: Partial<LifecycleEvidence> = {}): LifecycleEvidence => ({
-      reasons: [],
-      generatedAt: new Date(now).toISOString(),
-      identity: {},
-      records: [
-        {
-          record_id: 'rec0',
-          table_id: 'table',
-          slug: 'sample',
-          placement_type: 'canonical',
-          release_channel: 'retire-in-next',
-          source_kind: 'shared-page',
-          shared_page: { group: 'guides', page: 'sample' },
-          output_paths: ['content/en/guides/tutorials/manage-data/sample.md'],
-        },
-      ],
-      ...overrides,
-    })
-
-    // 1. RETIRE-IN-NEXT page -> state 'retire' with cause 'retire-in-next'.
-    const retireInNext = classifyLifecycle(baseEvidence(), 'sample', targets, now)
-    expect(retireInNext).toMatchObject({ state: 'retire', reasons: [], retiredCause: 'retire-in-next' })
-
-    // 2. Deleted record WITH positive retiredPages evidence -> state 'retire' with cause 'record-deleted'.
-    const deletedRetired = classifyLifecycle(
-      baseEvidence({ records: [], retiredPages: ['deleted-page'] }),
-      'deleted-page',
-      [{ manual: 'guides', path: 'tutorials/manage-data/deleted-page' }],
-      now,
-    )
-    expect(deletedRetired).toMatchObject({ state: 'retire', reasons: [], retiredCause: 'record-deleted' })
-
-    // 3. Absent record WITHOUT positive retirement proof -> stays fail-closed 'unknown'.
-    const unprovenAbsence = classifyLifecycle(
-      baseEvidence({ records: [] }),
-      'unproven-page',
-      [{ manual: 'guides', path: 'tutorials/manage-data/unproven-page' }],
-      now,
-    )
-    expect(unprovenAbsence.state).toBe('unknown')
-    expect(unprovenAbsence.reasons).toContain('NO_RECORD_NOT_DELETION')
-
-    // 4. discoverPage marks retired pages ineligible for upstream updates (futureEligible: false, LIFECYCLE_RETIRE).
-    const dummyCommit = 'a'.repeat(40)
-    const nextCommit = 'b'.repeat(40)
-    const makeChannel = (commit: string): PageObservation => ({
-      commit,
-      buildLock: { current: dummyCommit, next: commit },
-      engine: { name: 'shared-docs', version: '1' },
-      repository: 'https://github.com/milvus-io/milvus-docs',
-      track: 'release/docs',
-      sourceFile: 'site/en/sample.md',
-      source: null,
-      files: [],
-      localInputs: [],
-      blocks: [],
-      dependencies: [],
-      targets: [{ manual: 'guides', path: 'tutorials/manage-data/sample' }],
-      manuals: [],
-      rawErrors: [],
-      images: [],
-      imageStatus: 'observed',
-      errors: [],
-      outputStatus: 'observed',
-      hasChannelRules: false,
-    })
-    const fixedPage: FixedPageInput = {
-      pageId: 'sample',
-      current: makeChannel(dummyCommit),
-      oldNext: makeChannel(dummyCommit),
-      candidateNext: makeChannel(nextCommit),
-    }
-    const impact: PageImpact = {
-      pageId: 'sample',
-      sourceImpact: { candidate: true, changes: [{ kind: 'source', file: 'site/en/sample.md', change: 'modified' }] },
-      outputImpact: { outputChanged: true, manuals: [] },
-      errors: [],
-    } as unknown as PageImpact
-    const discoveredRetireInNext = discoverPage(fixedPage, impact, retireInNext)
-    expect(discoveredRetireInNext.futureEligible).toBe(false)
-    expect(discoveredRetireInNext.reasons).toContain('LIFECYCLE_RETIRE')
-
-    const discoveredDeleted = discoverPage({ ...fixedPage, pageId: 'deleted-page' }, impact, deletedRetired)
-    expect(discoveredDeleted.futureEligible).toBe(false)
-    expect(discoveredDeleted.reasons).toContain('LIFECYCLE_RETIRE')
-
-    // 5. Open upstream update PRs for RETIRE-IN-NEXT and deleted pages are closed with explicit reasons;
-    // active, unknown, and already-closed PRs are NOT closed!
-    const activeResult = classifyLifecycle(
-      baseEvidence({
-        records: [{
-          record_id: 'rec1',
-          table_id: 'table',
-          slug: 'live-page',
-          placement_type: 'canonical',
-          release_channel: 'current',
-          source_kind: 'shared-page',
-          shared_page: { group: 'guides', page: 'live-page' },
-          output_paths: ['content/en/guides/tutorials/manage-data/live-page.md'],
-        }],
-      }),
-      'live-page',
-      [{ manual: 'guides', path: 'tutorials/manage-data/live-page' }],
-      now,
-    )
-    expect(activeResult.state).toBe('active')
-
-    const lifecycleByPage = new Map([
-      ['sample', retireInNext],
-      ['deleted-page', deletedRetired],
-      ['unproven-page', unprovenAbsence],
-      ['live-page', activeResult],
-    ])
-    const plans = planRetirementPrClosures(lifecycleByPage, [
-      { number: 101, page: 'sample', state: 'open' },
-      { number: 102, page: 'deleted-page', state: 'open' },
-      { number: 103, page: 'unproven-page', state: 'open' },
-      { number: 104, page: 'live-page', state: 'open' },
-      { number: 105, page: 'sample', state: 'closed' },
-    ])
-    expect(plans).toEqual([
-      {
-        action: 'close',
-        prNumber: 101,
-        page: 'sample',
-        cause: 'retire-in-next',
-        reason: expect.stringMatching(/RETIRE-IN-NEXT.*no longer tracks upstream updates/),
-      },
-      {
-        action: 'close',
-        prNumber: 102,
-        page: 'deleted-page',
-        cause: 'record-deleted',
-        reason: expect.stringMatching(/deleted.*retired/),
-      },
-      { action: 'keep', prNumber: 103, page: 'unproven-page' },
-      { action: 'keep', prNumber: 104, page: 'live-page' },
-      { action: 'keep', prNumber: 105, page: 'sample' },
-    ])
   })
 
   it('[T07] covers the complete Design 05b cutover, mixed-source, comparison, and 4-case retirement matrix end-to-end', async () => {

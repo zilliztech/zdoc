@@ -501,7 +501,7 @@ export async function runBuild(options: BuildOptions, write: (text: string) => v
     let failed = false
     let retiredPages = new Set<string>()
     let knownGuidesSlugs: Set<string> | null = null
-    if (!dependencies.fetchContext && dev) {
+    if (!dependencies.fetchContext && dev && group.name === 'guides') {
       const readOptionalJson = async (rel: string): Promise<Record<string, unknown> | null> => {
         try { return JSON.parse(await readFile(join(dev, rel), 'utf8')) as Record<string, unknown> }
         catch (error) {
@@ -517,8 +517,15 @@ export async function runBuild(options: BuildOptions, write: (text: string) => v
       ].filter((value): value is string => typeof value === 'string' && value.length > 0)
       if (retiredNames.length) {
         retiredPages = new Set(retiredNames)
-        try { knownGuidesSlugs = new Set((await runtime.records()).map(record => record.slug)) }
-        catch { knownGuidesSlugs = new Set() }
+        try {
+          knownGuidesSlugs = new Set(
+            (await runtime.records())
+              .filter(record => record.placement_type === 'canonical')
+              .map(record => record.slug),
+          )
+        } catch {
+          knownGuidesSlugs = new Set()
+        }
       }
     }
     try {

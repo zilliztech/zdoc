@@ -9,6 +9,7 @@ const {isLocalizedDocsUrl} = loadTypeScript(path.resolve(__dirname, '../localize
 const {guidesCanonicalIsPublishable, guidesRecordPublishTargets} = require('./guidesBaseRecordSemantics')
 const {guidesTableSlug} = require('./guidesTableSlugs')
 const slugify = require('slugify')
+const yaml = require('js-yaml')
 
 const LOCALIZED_ON_EN_MESSAGE = 'localized-docs URLs are exclusive to Chinese localized pages and cannot be routed on site "en"'
 
@@ -101,24 +102,71 @@ function extractFrontMatterToken(filePath) {
   try {
     const stat = fs.lstatSync(filePath)
     if (stat.isSymbolicLink() || !stat.isFile()) return null
-    const content = fs.readFileSync(filePath, 'utf8')
+    const content = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '')
     const front = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(content)
     if (!front) return null
-    const match = /^token:\s*['"]?([^'"\r\n]+)['"]?\s*$/m.exec(front[1])
-    return match?.[1]?.trim() || null
+    const parsed = yaml.load(front[1])
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null
+    const token = parsed.token
+    return typeof token === 'string' && token.trim() ? token.trim() : null
   } catch {
     return null
   }
+}
+function canonicalSharedOutputPath(filePath, workspaceRoot = null) {
+  if (!filePath || typeof filePath !== 'string') return null
+  let normalized = filePath
+  if (workspaceRoot && path.isAbsolute(filePath)) {
+    const root = path.resolve(workspaceRoot)
+    const resolved = path.resolve(filePath)
+    if (resolved === root || resolved.startsWith(`${root}${path.sep}`)) {
+      normalized = path.relative(root, resolved)
+    }
+  }
+  normalized = normalized.replace(/\\/g, '/').replace(/\/+$/, '')
+  const staged = normalized.match(/(?:^|\/)tmp\/docs-tooling\/en\/[^/]+\/(.+)$/)
+  if (staged) return staged[1]
+  const anchored = normalized.match(/(?:^|\/)((?:content\/en\/(?:guides|byoc)|i18n\/ja-JP\/docusaurus-plugin-content-docs(?:-byoc)?)\/.+)$/)
+  if (anchored) return anchored[1]
+  return normalized.replace(/^\/+/, '')
+}
+function readActiveOutputPaths(workspaceRoot, active, group = 'guides') {
+  if (!workspaceRoot || !active?.pages?.length) return []
+  const outputs = new Set()
+  for (const entry of active.pages) {
+    if (!entry?.page || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.page)) continue
+    const receiptRel = core.sharedReceiptPath(group, entry.page)
+    const receiptAbs = path.join(workspaceRoot, receiptRel)
+    try {
+      const stat = fs.lstatSync(receiptAbs)
+      if (stat.isSymbolicLink() || !stat.isFile()) continue
+      const parsed = JSON.parse(fs.readFileSync(receiptAbs, 'utf8'))
+      for (const output of parsed?.outputs || []) {
+        if (typeof output?.path === 'string' && output.path) outputs.add(output.path)
+      }
+    } catch {
+      // Missing or unreadable receipt is handled separately by receipt/publication validators.
+    }
+  }
+  return [...outputs].sort()
 }
 function listPinnedSharedPages(repositoryRoot, masterCommit, group = 'guides') {
   if (typeof masterCommit !== 'string' || !/^[a-f0-9]{40}$/.test(masterCommit)) {
     throw new Error('Pinned master commit must be a full Git SHA')
   }
+  if (typeof group !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(group)) {
+    throw new Error(`Invalid shared group name: ${String(group)}`)
+  }
   try {
     const raw = execFileSync(
       'git',
-      ['-C', repositoryRoot, 'ls-tree', '-z', `${masterCommit}:shared-docs/${group}/pages`],
-      {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']},
+      ['-C', repositoryRoot, '--no-replace-objects', 'ls-tree', '-z', `${masterCommit}:shared-docs/${group}/pages`],
+      {
+        encoding: 'utf8',
+        maxBuffer: 16 * 1024 * 1024,
+        stdio: ['ignore', 'pipe', 'pipe'],
+        env: {...process.env, GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0'},
+      },
     )
     const pages = []
     for (const line of raw.split('\0').filter(Boolean)) {
@@ -184,6 +232,8 @@ module.exports = {
   assertFeishuWriteAllowed,
   assertNoDuplicatePathOwnership,
   extractFrontMatterToken,
+  canonicalSharedOutputPath,
+  readActiveOutputPaths,
   listPinnedSharedPages,
   buildCanonicalPathClaims,
 }

@@ -1088,14 +1088,16 @@ class larkDocWriter {
                 const match = content.match(/^token:\s*['"]?([^'"\r\n]+)['"]?\s*$/m)
                 if (match?.[1] !== token) continue
 
-                const activeShared = this.__active_shared_state()
+                const activeShared = this.__active_shared_state(entryPath)
                 if (activeShared?.pages?.length) {
-                    require('./sharedPageRouting').assertFeishuWriteAllowed({
+                    const sharedRouting = require('./sharedPageRouting')
+                    sharedRouting.assertFeishuWriteAllowed({
                         active: activeShared,
                         token,
-                        outputPath: entryPath,
+                        outputPath: sharedRouting.canonicalSharedOutputPath(entryPath, this.sharedWorkspace || process.cwd()),
                         existingFrontMatterToken: match?.[1],
-                        knownOutputPaths: this.__active_shared_output_paths(),
+                        knownOutputPaths: this.__active_shared_output_paths(activeShared),
+                        target: this.targets || null,
                     })
                 }
 
@@ -1105,22 +1107,39 @@ class larkDocWriter {
         }
     }
 
-    __active_shared_state() {
-        if (this.localizedBundle) return null
+    __is_english_shared_scope(candidatePath = null) {
+        if (this.localizedBundle) return false
+        const samplePath = String(candidatePath || this.outputRoot || this.sidebarOutputDir || '').replace(/\\/g, '/')
+        if (/(?:^|\/)content\/zh-CN(?:\/|$)/.test(samplePath)) return false
+        if (this.activeSharedState || this.sharedBundle || this.sharedWorkspace) return true
+        return /(?:^|\/)(?:content\/en\/(?:guides|byoc)|i18n\/ja-JP\/docusaurus-plugin-content-docs(?:-byoc)?)(?:\/|$)/.test(samplePath)
+    }
+
+    __active_shared_state(candidatePath = null) {
+        if (!this.__is_english_shared_scope(candidatePath)) return null
         if (this.activeSharedState) return this.activeSharedState
         const fromBundle = this.sharedBundle?.bundle?.effective_active || this.sharedBundle?.bundle?.baseline_active || null
         if (fromBundle) return fromBundle
-        if (this.sharedWorkspace) {
-            try { return require('./sharedPageRouting').readActiveState(this.sharedWorkspace) } catch { return null }
+        const workspace = this.sharedWorkspace || process.cwd()
+        if (!this._cachedActiveSharedState || this._cachedActiveSharedState.workspace !== workspace) {
+            let state = null
+            try { state = require('./sharedPageRouting').readActiveState(workspace) } catch { state = null }
+            this._cachedActiveSharedState = { workspace, state }
         }
-        return null
+        return this._cachedActiveSharedState.state
     }
 
-    __active_shared_output_paths() {
+    __active_shared_output_paths(active = null) {
         const paths = new Set(Array.isArray(this.activeSharedOutputPaths) ? this.activeSharedOutputPaths : [])
         for (const outcome of this.sharedBundle?.bundle?.outcomes || []) {
             for (const output of outcome.outputs || outcome.baseline?.outputs || []) {
                 if (output?.path) paths.add(output.path)
+            }
+        }
+        if (active?.pages?.length) {
+            const workspace = this.sharedWorkspace || process.cwd()
+            for (const p of require('./sharedPageRouting').readActiveOutputPaths(workspace, active)) {
+                paths.add(p)
             }
         }
         return [...paths]
@@ -1128,11 +1147,15 @@ class larkDocWriter {
 
     __assert_feishu_write_not_shared({ path: dirPath, slug, token, recordId = null }) {
         const sharedRouting = require('./sharedPageRouting')
-        const active = this.__active_shared_state()
-        const knownOutputPaths = this.__active_shared_output_paths()
-        const candidateRelPath = dirPath && slug ? `${dirPath}/${slug}.md`.replace(/\\/g, '/') : null
-        const existingToken = dirPath && slug
-            ? (sharedRouting.extractFrontMatterToken(`${dirPath}/${slug}.mdx`) || sharedRouting.extractFrontMatterToken(`${dirPath}/${slug}.md`))
+        const cleanDir = dirPath ? String(dirPath).replace(/\\/g, '/').replace(/\/+$/, '') : null
+        const rawCandidate = cleanDir && slug ? `${cleanDir}/${slug}.md` : null
+        const active = this.__active_shared_state(rawCandidate || cleanDir)
+        const knownOutputPaths = this.__active_shared_output_paths(active)
+        const candidateRelPath = rawCandidate
+            ? sharedRouting.canonicalSharedOutputPath(rawCandidate, this.sharedWorkspace || process.cwd())
+            : null
+        const existingToken = cleanDir && slug
+            ? (sharedRouting.extractFrontMatterToken(`${cleanDir}/${slug}.mdx`) || sharedRouting.extractFrontMatterToken(`${cleanDir}/${slug}.md`))
             : null
         if (active?.pages?.length) {
             sharedRouting.assertFeishuWriteAllowed({
@@ -1143,6 +1166,7 @@ class larkDocWriter {
                 outputPath: candidateRelPath,
                 existingFrontMatterToken: existingToken,
                 knownOutputPaths,
+                target: this.targets || null,
             })
         }
         if (this.sharedBundle && candidateRelPath) {

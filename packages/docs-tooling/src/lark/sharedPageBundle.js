@@ -184,7 +184,18 @@ function validateBundle(files, expected = {}) {
       const activeIndex = activations.pages.findIndex(row => row.record === outcome.record_id && row.page === outcome.page)
       if (activeIndex < 0) fail('retired record not active in baseline')
       const prior = prep.previous_snapshot?.records?.find(row => row.record_id === outcome.record_id)
-      if (prior && prior.release_channel !== 'retire-in-next') fail('retired record was not previously RETIRE-IN-NEXT')
+      if (!prior || prior.release_channel !== 'retire-in-next') fail('retired record missing or not previously RETIRE-IN-NEXT')
+      const expectedReceipt = `${groupConfig.manifestDir}/${outcome.page}.json`
+      if (typeof outcome.removed_receipt !== 'string' || !safeHandoffPath(outcome.removed_receipt) || outcome.removed_receipt !== expectedReceipt) {
+        fail('invalid retired receipt path')
+      }
+      const expectedRemovedOutputs = Array.isArray(prior.output_paths) ? [...prior.output_paths].sort() : []
+      if (!expectedRemovedOutputs.length || !Array.isArray(outcome.removed_outputs) || !outcome.removed_outputs.length
+        || outcome.removed_outputs.some(filePath => typeof filePath !== 'string' || !safeHandoffPath(filePath) || !outputPathPattern(group).test(filePath))
+        || new Set(outcome.removed_outputs).size !== outcome.removed_outputs.length
+        || !equal([...outcome.removed_outputs].sort(), expectedRemovedOutputs)) {
+        fail('invalid retired outputs')
+      }
       activations.pages.splice(activeIndex, 1)
       descriptors = []
     } else fail('unknown outcome')

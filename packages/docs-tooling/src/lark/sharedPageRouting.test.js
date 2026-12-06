@@ -520,3 +520,34 @@ test('OWNERSHIP_WRITE_DENIED protects active Git pages and their ja-JP translati
   assert.equal(fs.existsSync(path.join(guidesDir, 'example.md')), true)
   assert.equal(fs.existsSync(path.join(jaDir, 'example.md')), true)
 })
+
+test('extractFrontMatterToken parses YAML comments and BOMs, listPinnedSharedPages rejects invalid groups, and zh-CN cleanup stays isolated', () => {
+  const {extractFrontMatterToken, listPinnedSharedPages} = require('./sharedPageRouting')
+  const {cleanupRemovedIncrementalRecords} = require('./incrementalReconciliation')
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wp14-hardening-'))
+  const bomFile = path.join(root, 'bom.md')
+  fs.writeFileSync(bomFile, '\uFEFF---\nslug: /example\ntoken: shared-example # trailing yaml comment\n---\nBody\n')
+  assert.equal(extractFrontMatterToken(bomFile), 'shared-example')
+  assert.throws(() => listPinnedSharedPages(root, 'a'.repeat(40), '../escape'), /Invalid shared group name/)
+
+  const activeDir = path.join(root, 'generated/en/manifests/shared-pages/guides')
+  const zhDir = path.join(root, 'content/zh-CN/guides/tutorials/manage-data')
+  const sourcesDir = path.join(root, 'sources')
+  fs.mkdirSync(activeDir, {recursive: true})
+  fs.mkdirSync(zhDir, {recursive: true})
+  fs.mkdirSync(sourcesDir, {recursive: true})
+  fs.writeFileSync(path.join(activeDir, 'active.json'), JSON.stringify({
+    schema_version: 1,
+    pages: [{page: 'example', record: 'rec-en', feishu_token: 'en-old', anchors: {}, activated_in: '1'}],
+  }))
+  fs.writeFileSync(path.join(zhDir, 'example.md'), '---\ntoken: zh-tok\nslug: /example\n---\nZH page\n')
+  const result = cleanupRemovedIncrementalRecords({
+    cwd: root,
+    docSourceDir: sourcesDir,
+    targetOutputDir: path.join(root, 'content/zh-CN/guides'),
+    plan: {removed_records: [{record_id: 'rec-zh', slug: 'example', doc_token: 'zh-tok', output_paths: ['content/zh-CN/guides/tutorials/manage-data/example.md']}]},
+  })
+  assert.deepEqual(result.removedOutputs, ['content/zh-CN/guides/tutorials/manage-data/example.md'])
+  assert.equal(fs.existsSync(path.join(zhDir, 'example.md')), false)
+  fs.rmSync(root, {recursive: true, force: true})
+})
