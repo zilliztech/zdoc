@@ -45,7 +45,7 @@ test('the watchdog computes the dispatch plan between the scan and the artifact 
   // A failed dispatch must not lose the evidence; a failed scan must not
   // add a misleading upload failure on top of the real one.
   const uploadStep = steps[upload]
-  assert.equal(uploadStep['if'], "${{ always() && steps.scan.conclusion == 'success' }}")
+  assert.equal(uploadStep['if'], "${{ always() && hashFiles('tmp/rest-upstream-watchdog/watchdog-report.json') != '' }}")
   assert.equal(steps[summary]['if'], '${{ always() }}')
   assert.match(steps[summary].run, /No watchdog report was produced/)
   assert.match(steps[summary].run, /dispatch-plan\.md/)
@@ -85,4 +85,12 @@ test('the refresh workflow gates on one open refresh PR per source before any pa
   assert.equal(jobs.refresh['timeout-minutes'], 180)
   assert.doesNotMatch(refreshSource, /git push\s+-f|--force/)
   assert.match(refreshSource, /git push "https:\/\/x-access-token:\$\{REST_UPSTREAM_REFRESH_PAT\}@github\.com/)
+})
+
+// The shared single status rule (design/14 §3.3): the scan step delegates the
+// card status to reportStatus, so an unmanaged release track also fails it.
+test('the scan step delegates the card status to the shared reportStatus rule', () => {
+  const scan = stepNamed(watchdog.jobs.watchdog, 'Scan REST upstream drift')
+  assert.match(scan.run, /reportStatus\(report\)/)
+  assert.doesNotMatch(scan.run, /drifting\.length === 0/)
 })

@@ -17,11 +17,17 @@ const {spawnSync} = require('node:child_process')
 const {loadRestUpstreamLock} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'upstreamDiff', 'lock'))
 const {substantiveDriftEntries} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'upstreamDiff', 'cli'))
 const {diffDigestOf} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'upstreamDiff', 'changeSet'))
-const {serializeDocument} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'upstreamDiff', 'formatter'))
 const {compareReleaseTracks} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'releaseTrack'))
 // This watchdog sends no X-GitHub-Api-Version, so the shared reader's defaults
 // are exactly its previous behaviour (design/13 §2.5).
 const {githubJson} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'github'))
+// Shared upstream loop (design/14): the lane scans, the runner owns the report
+// envelope and the single status rule.
+const {laneById} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'lanes'))
+const {reportStatus} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'report'))
+const {runWatchdogLoop} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'watchdog'))
+
+const LANE = laneById('rest')
 
 const REST_UPSTREAM_ENTRY = path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'index.js')
 // Vendored single-file extractor (design §6.1); stdlib-only, runs without a module.
@@ -61,7 +67,7 @@ async function checkSource(fetchImpl, {source, tokens}) {
     const headSha = await resolveHeadSha(fetchImpl, {repository: source.repository, ref: source.trackedRef, token})
     const base = {id: source.id, repository: source.repository, trackedRef: source.trackedRef, pin: source.pin.commit, head: headSha}
     if (headSha === source.pin.commit) return {...base, status: 'no-drift'}
-    return {...base, status: 'drift', artifactPath: source.artifact.kind === 'spec-file' ? source.artifact.path : source.artifact.paths.join(',')}
+    return {...base, status: 'drift', drift: {kind: 'upstream-change'}, artifactPath: source.artifact.kind === 'spec-file' ? source.artifact.path : source.artifact.paths.join(',')}
 }
 
 // Source-tree classification input: every non-test .go file of the pinned
@@ -99,7 +105,7 @@ function extractSourceTreeSkeleton(goFilesDir, skeletonPath) {
     }
 }
 
-async function runWatchdog({lockPath, outDir, tokens, fetchImpl = globalThis.fetch, date = new Date().toISOString().slice(0, 10)}) {
+async function runWatchdog({lockPath, outDir, tokens, fetchImpl = globalThis.fetch, now, date}) {
     const lock = loadRestUpstreamLock(lockPath)
     const sources = []
     for (const source of lock.sources) {
@@ -148,15 +154,26 @@ async function runWatchdog({lockPath, outDir, tokens, fetchImpl = globalThis.fet
         token: tokens.public,
         managedTracks: collectManagedTracks(fragmentsDir),
     })
-    const report = {schemaVersion: '1.0', generatedOn: date, sources, releaseTrackCoverage}
-    fs.mkdirSync(outDir, {recursive: true})
-    fs.writeFileSync(path.join(outDir, 'watchdog-report.json'), serializeDocument(report))
-    fs.writeFileSync(path.join(outDir, 'watchdog-report.md'), renderWatchdogMarkdown(report))
-    return report
+    // `date` stays as the deterministic-clock shorthand the tests use; the
+    // shared report carries the full ISO timestamp (design/14 §3.1).
+    const reportNow = now ?? (date ? new Date(`${date}T00:00:00.000Z`) : new Date())
+    return runWatchdogLoop({
+        lane: LANE,
+        outDir,
+        now: reportNow,
+        markdown: renderWatchdogMarkdown,
+        scan: async () => ({
+            sources,
+            details: {
+                releaseTrackCoverage,
+                attention: Array.isArray(releaseTrackCoverage?.newTracks) && releaseTrackCoverage.newTracks.length > 0,
+            },
+        }),
+    })
 }
 
 function renderWatchdogMarkdown(report) {
-    const lines = [`# REST upstream drift watchdog — ${report.generatedOn}`, '']
+    const lines = [`# REST upstream drift watchdog — ${report.generatedOn}`, '', `- status: **${reportStatus(report)}**`, '']
     for (const source of report.sources) {
         const label = source.status === 'no-drift' ? '✅ no drift'
             : `⚠️ drift — ${source.substantiveCount ?? '?'} substantive entr(ies)`
@@ -166,8 +183,8 @@ function renderWatchdogMarkdown(report) {
         if (source.summary) lines.push(`- diff summary: ${Object.entries(source.summary).map(([category, count]) => `${category} ${count}`).sort().join(', ')}`)
         lines.push('')
     }
-    if (report.releaseTrackCoverage) {
-        const coverage = report.releaseTrackCoverage
+    if (report.details?.releaseTrackCoverage) {
+        const coverage = report.details.releaseTrackCoverage
         lines.push(`## release-track coverage — ${coverage.newTracks.length === 0 ? '✅ managed' : `⚠️ ${coverage.newTracks.length} new upstream track(s)`}`, '')
         lines.push(`- managed: ${coverage.managedTracks.join(', ') || '(none)'}`)
         lines.push(`- upstream minor lines: ${coverage.upstreamTracks.map(entry => `${entry.track} (${entry.latestTag})`).join(', ')}`)
@@ -180,8 +197,9 @@ function renderWatchdogMarkdown(report) {
 }
 
 function watchdogCardStatus(report) {
-    const tracksClean = !report.releaseTrackCoverage || report.releaseTrackCoverage.newTracks.length === 0
-    return report.sources.every(source => source.status === 'no-drift') && tracksClean ? 'success' : 'fail'
+    // The shared single status rule (design/14 §3.3), kept as a named export
+    // for the REST tests. The watchdog marks lane attention in details.
+    return reportStatus(report)
 }
 
 // Managed release tracks = the distinct minor-track values the fragments
