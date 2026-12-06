@@ -1836,24 +1836,6 @@
             }
           },
           {
-            "name": "OrgId",
-            "in": "header",
-            "description": "The organization ID of the cluster.",
-            "required": true,
-            "example": "org-xxxxxxxxxxxxxxxxxxx",
-            "schema": {
-              "type": "string"
-            },
-            "x-i18n": {
-              "zh-CN": {
-                "description": "集群所属的组织 ID。"
-              },
-              "ja-JP": {
-                "description": "クラスターの組織 ID。"
-              }
-            }
-          },
-          {
             "name": "Accept",
             "in": "header",
             "description": "Use `application/json`.",

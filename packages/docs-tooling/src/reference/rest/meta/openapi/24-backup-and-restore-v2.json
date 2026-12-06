@@ -3095,8 +3095,7 @@
                       "ja-JP": {
                         "description": "復元後のクラスター内のコレクションのステータス。"
                       }
-                    },
-                    "required": false
+                    }
                   },
                   "restoreVersionPolicy": {
                     "type": "string",
@@ -3185,8 +3184,7 @@
                 "required": [
                   "projectId",
                   "clusterName",
-                  "cuSize",
-                  "collectionStatus"
+                  "cuSize"
                 ],
                 "description": "Request body for restoring a cluster from a backup. `projectId`, `clusterName`, `cuSize`, and `collectionStatus` are required.",
                 "x-i18n": {

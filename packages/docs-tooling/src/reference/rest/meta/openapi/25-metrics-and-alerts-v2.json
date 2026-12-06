@@ -782,8 +782,7 @@
                       "ja-JP": {
                         "description": "アラートルールの名前。"
                       }
-                    },
-                    "required": false
+                    }
                   },
                   "level": {
                     "type": "string",
@@ -998,7 +997,6 @@
                 },
                 "required": [
                   "projectId",
-                  "ruleName",
                   "level",
                   "metricName",
                   "enabled",
@@ -1982,18 +1980,6 @@
                         "ja-JP": {
                           "description": "クラスターの ID。"
                         }
-                      }
-                    }
-                  },
-                  "metricUnit": {
-                    "type": "string",
-                    "description": "The unit of the metric (e.g., \"bytes\", \"percent\").",
-                    "x-i18n": {
-                      "zh-CN": {
-                        "description": "指标单位（如 \"bytes\"、\"percent\"）。"
-                      },
-                      "ja-JP": {
-                        "description": "メトリクスの単位（例: \"bytes\"、\"percent\"）。"
                       }
                     }
                   },

@@ -78,281 +78,160 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "x-tab-label": "success",
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "Response code.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "响应码。"
+                        },
+                        "ja-JP": {
+                          "description": "レスポンスコード。"
+                        }
+                      },
+                      "example": 0
+                    },
+                    "data": {
                       "type": "object",
+                      "description": "Response payload; the type varies by endpoint.",
                       "properties": {
                         "jobId": {
                           "type": "string",
-                          "description": "The ID of the job that has been submitted.",
+                          "description": "ID of the job.",
                           "x-i18n": {
+                            "zh-CN": {
+                              "description": "任务的 ID。"
+                            },
                             "ja-JP": {
-                              "description": "送信済みのジョブの ID。"
+                              "description": "ジョブの ID。"
                             }
                           }
                         },
                         "type": {
                           "type": "string",
-                          "description": "The type of the job",
+                          "description": "Type of the job.",
                           "enum": [
                             "IMPORT",
                             "MIGRATION",
                             "BACKUP",
                             "RESTORE",
-                            "CLONE_COLLECTION"
+                            "CLONE_COLLECTION",
+                            "CREATE_SAMPLE_COLLECTION",
+                            "EXPORT_BACKUP",
+                            "UPGRADE",
+                            "FREE_TO_DEDICATE",
+                            "SERVERLESS_TO_DEDICATE",
+                            "DEDICATE_TO_DEDICATE",
+                            "CROSS_BACKUP",
+                            "CREATE_CLUSTER",
+                            "MODIFY_CLUSTER_CU",
+                            "MODIFY_CLUSTER_REPLICA",
+                            "RESUME_CLUSTER",
+                            "SUSPEND_CLUSTER",
+                            "ETL",
+                            "CREATE_GLOBAL_CLUSTER",
+                            "CREATE_SECONDARY_CLUSTER",
+                            "CREATE_SPARK_APPLICATION",
+                            "DELETE_SPARK_APPLICATION",
+                            "RESTART_SPARK_APPLICATION",
+                            "SWITCHOVER_GLOBAL_CLUSTER",
+                            "MODIFY_GLOBAL_CLUSTER_CU",
+                            "FAILOVER_GLOBAL_CLUSTER",
+                            "DELETE_SECONDARY_CLUSTER",
+                            "CREATE_NEW_SECONDARIES",
+                            "CREATE_SPARK_BATCH_JOB"
                           ],
                           "x-i18n": {
+                            "zh-CN": {
+                              "description": "任务的类型。"
+                            },
                             "ja-JP": {
-                              "description": "ジョブのタイプ"
+                              "description": "ジョブの種類。"
                             }
                           }
                         },
                         "status": {
                           "type": "string",
-                          "description": "The status of the job",
+                          "description": "Status of the job.",
                           "enum": [
                             "PENDING",
                             "IN_PROGRESS",
                             "SUCCESSFUL",
                             "FAILED",
-                            "CANCELING"
+                            "CANCELING",
+                            "CANCELED",
+                            "SCHEDULER"
                           ],
                           "x-i18n": {
+                            "zh-CN": {
+                              "description": "任务的状态。"
+                            },
                             "ja-JP": {
-                              "description": "ジョブのステータス"
+                              "description": "ジョブのステータス。"
                             }
                           }
                         },
                         "progress": {
                           "type": "string",
-                          "description": "The progress of the job",
+                          "description": "Progress of the job.",
                           "x-i18n": {
+                            "zh-CN": {
+                              "description": "任务的进度。"
+                            },
                             "ja-JP": {
-                              "description": "ジョブの進行状況"
+                              "description": "ジョブの進捗状況。"
                             }
                           }
                         },
                         "startTime": {
                           "type": "string",
-                          "description": "The time at which the job starts.",
+                          "description": "Time when the job started.",
                           "x-i18n": {
+                            "zh-CN": {
+                              "description": "任务的开始时间。"
+                            },
                             "ja-JP": {
-                              "description": "ジョブの開始時刻。"
+                              "description": "ジョブが開始された時刻。"
                             }
                           }
                         },
                         "endTime": {
                           "type": "string",
-                          "description": "The time at which the job end.",
+                          "description": "Time when the job ended.",
                           "x-i18n": {
+                            "zh-CN": {
+                              "description": "任务的结束时间。"
+                            },
                             "ja-JP": {
-                              "description": "ジョブの終了時刻。"
+                              "description": "ジョブが終了した時刻。"
                             }
                           }
                         },
                         "reason": {
                           "type": "string",
-                          "description": "The message of why the job failed.",
-                          "x-i18n": {
-                            "ja-JP": {
-                              "description": "ジョブが失敗した理由を示すメッセージ。"
-                            }
-                          }
-                        },
-                        "data": {
-                          "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
-                          "properties": {
-                            "jobId": {
-                              "type": "string",
-                              "description": "ID of the job.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "任务的 ID。"
-                                },
-                                "ja-JP": {
-                                  "description": "ジョブの ID。"
-                                }
-                              }
-                            },
-                            "type": {
-                              "type": "string",
-                              "description": "Type of the job.",
-                              "enum": [
-                                "IMPORT",
-                                "MIGRATION",
-                                "BACKUP",
-                                "RESTORE",
-                                "CLONE_COLLECTION",
-                                "CREATE_SAMPLE_COLLECTION",
-                                "EXPORT_BACKUP",
-                                "UPGRADE",
-                                "FREE_TO_DEDICATE",
-                                "SERVERLESS_TO_DEDICATE",
-                                "DEDICATE_TO_DEDICATE",
-                                "CROSS_BACKUP",
-                                "CREATE_CLUSTER",
-                                "MODIFY_CLUSTER_CU",
-                                "MODIFY_CLUSTER_REPLICA",
-                                "RESUME_CLUSTER",
-                                "SUSPEND_CLUSTER",
-                                "ETL",
-                                "CREATE_GLOBAL_CLUSTER",
-                                "CREATE_SECONDARY_CLUSTER",
-                                "CREATE_SPARK_APPLICATION",
-                                "DELETE_SPARK_APPLICATION",
-                                "RESTART_SPARK_APPLICATION",
-                                "SWITCHOVER_GLOBAL_CLUSTER",
-                                "MODIFY_GLOBAL_CLUSTER_CU",
-                                "FAILOVER_GLOBAL_CLUSTER",
-                                "DELETE_SECONDARY_CLUSTER",
-                                "CREATE_NEW_SECONDARIES",
-                                "CREATE_SPARK_BATCH_JOB"
-                              ],
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "任务的类型。"
-                                },
-                                "ja-JP": {
-                                  "description": "ジョブの種類。"
-                                }
-                              }
-                            },
-                            "status": {
-                              "type": "string",
-                              "description": "Status of the job.",
-                              "enum": [
-                                "PENDING",
-                                "IN_PROGRESS",
-                                "SUCCESSFUL",
-                                "FAILED",
-                                "CANCELING",
-                                "CANCELED",
-                                "SCHEDULER"
-                              ],
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "任务的状态。"
-                                },
-                                "ja-JP": {
-                                  "description": "ジョブのステータス。"
-                                }
-                              }
-                            },
-                            "progress": {
-                              "type": "string",
-                              "description": "Progress of the job.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "任务的进度。"
-                                },
-                                "ja-JP": {
-                                  "description": "ジョブの進捗状況。"
-                                }
-                              }
-                            },
-                            "startTime": {
-                              "type": "string",
-                              "description": "Time when the job started.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "任务的开始时间。"
-                                },
-                                "ja-JP": {
-                                  "description": "ジョブが開始された時刻。"
-                                }
-                              }
-                            },
-                            "endTime": {
-                              "type": "string",
-                              "description": "Time when the job ended.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "任务的结束时间。"
-                                },
-                                "ja-JP": {
-                                  "description": "ジョブが終了した時刻。"
-                                }
-                              }
-                            },
-                            "reason": {
-                              "type": "string",
-                              "description": "Reason for failure when the job did not succeed.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "任务未成功时的失败原因。"
-                                },
-                                "ja-JP": {
-                                  "description": "ジョブが成功しなかった場合の失敗理由。"
-                                }
-                              }
-                            }
-                          },
+                          "description": "Reason for failure when the job did not succeed.",
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "任务未成功时的失败原因。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。種類はエンドポイントによって異なります。"
+                              "description": "ジョブが成功しなかった場合の失敗理由。"
                             }
                           }
                         }
                       },
-                      "description": "One possible shape of the job response payload.",
                       "x-i18n": {
                         "zh-CN": {
-                          "description": "作业响应负载的一种可能形态。"
+                          "description": "响应负载，类型随端点而变化。"
                         },
                         "ja-JP": {
-                          "description": "ジョブのレスポンスペイロードが取り得る形式の 1 つです。"
-                        }
-                      }
-                    },
-                    {
-                      "x-tab-label": "failure",
-                      "description": "Returns an error message.",
-                      "x-i18n": {
-                        "zh-CN": {
-                          "description": "返回错误消息。"
-                        },
-                        "ja-JP": {
-                          "description": "エラーメッセージを返します。"
-                        }
-                      },
-                      "x-i18n-langs": [
-                        "zh-CN"
-                      ],
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "integer",
-                          "format": "int32",
-                          "description": "Response code.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "响应码。"
-                            },
-                            "ja-JP": {
-                              "description": "レスポンスコード。"
-                            }
-                          }
-                        },
-                        "message": {
-                          "type": "string",
-                          "description": "Error message.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "错误描述。"
-                            },
-                            "ja-JP": {
-                              "description": "エラーメッセージ。"
-                            }
-                          }
+                          "description": "レスポンスペイロード。種類はエンドポイントによって異なります。"
                         }
                       }
                     }
-                  ],
+                  },
                   "description": "Response body describing the job identified by `JOB_ID`.",
                   "x-i18n": {
                     "zh-CN": {
@@ -379,14 +258,6 @@
                         "reason": ""
                       }
                     }
-                  },
-                  "2": {
-                    "summary": "failure",
-                    "x-target-response": "OPTION 2",
-                    "value": {
-                      "code": 21119,
-                      "message": "The apikey is illegal."
-                    }
                   }
                 }
               }
@@ -394,6 +265,64 @@
             "x-i18n": {
               "ja-JP": {
                 "description": "成功"
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "请求参数无效。"
+              },
+              "ja-JP": {
+                "description": "リクエストが無効です。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "The error body the Spark Jobs API returns on a non-2xx response.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "Spark 任务 API 在非 2xx 响应中返回的错误体。"
+                    },
+                    "ja-JP": {
+                      "description": "Spark ジョブ API が非 2xx レスポンスで返すエラーボディ。"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "Business error code.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "业务错误码。"
+                        },
+                        "ja-JP": {
+                          "description": "ビジネスエラーコード。"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Human-readable error message.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "可读的错误信息。"
+                        },
+                        "ja-JP": {
+                          "description": "人が読めるエラーメッセージ。"
+                        }
+                      }
+                    }
+                  }
+                }
               }
             }
           }

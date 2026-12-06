@@ -98,23 +98,6 @@
             }
           },
           {
-            "name": "region",
-            "in": "query",
-            "description": "The ID of the cloud region. If specified, only clusters in that region are returned.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "x-i18n": {
-              "zh-CN": {
-                "description": "云区域 ID。若指定，则仅返回该区域内的集群。"
-              },
-              "ja-JP": {
-                "description": "クラウドリージョンの ID。指定した場合、そのリージョン内のクラスターのみが返されます。"
-              }
-            }
-          },
-          {
             "name": "Accept",
             "in": "header",
             "description": "Use `application/json`.",
@@ -885,8 +868,6 @@
                   },
                   "cuSize": {
                     "type": "integer",
-                    "minimum": 1,
-                    "maximum": 1024,
                     "description": "CU size of the cluster.<br/>For free and serverless clusters, the value is always `0`.<br/>For dedicated clusters in Standard plan, the value can be `1` to `32`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32.<br/>For dedicated clusters in Enterprise plan, the value can be `1` to `1,024`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024.<br/>For details on the increment rules for the CU size, refer to the `Deployment` section in [Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment).",
                     "x-i18n": {
                       "zh-CN": {
@@ -895,7 +876,8 @@
                       "ja-JP": {
                         "description": "クラスターの CU サイズ。<br/>free および serverless クラスターでは、この値は常に `0` です。<br/>Standard プランの Dedicated Cluster では、この値は `1` から `32` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32 です。<br/>Enterprise プランの Dedicated Cluster では、この値は `1` から `1,024` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024 です。<br/>CU サイズの増分ルールの詳細については、[Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) の `Deployment` セクションを参照してください。"
                       }
-                    }
+                    },
+                    "format": "int64"
                   },
                   "labels": {
                     "type": "object",
@@ -1277,7 +1259,6 @@
                 "required": [
                   "clusterName",
                   "projectId",
-                  "cuSize",
                   "cuType"
                 ],
                 "description": "Request body for creating a Dedicated Cluster. Requires `clusterName`, `projectId`, `regionId`, `cuSize`, and `cuType`.",
