@@ -1,18 +1,34 @@
 import * as z from 'zod'
 import { compareUtf8, isValidUnicode } from './canonical'
-import { GitShaSchema, SubjectSchema, type Subject } from './envelope'
+import { GitShaSchema, guidesUnitKey, SubjectSchema, type Subject } from './envelope'
 import type { LifecycleResult, LifecycleRetireReason } from './lifecycle'
 import { immutable } from './types'
 
 const label = z.string().min(1).max(256).refine(isValidUnicode).refine(value => !/[\x00-\x1f\x7f-\x9f]/.test(value))
 const positive = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
 const pageIdSchema = z.string().min(1).max(128).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+const recordIdSchema = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/)
+const reasonCodeSchema = z.string().regex(/^[A-Z0-9_]{1,100}$/)
+const guidesUnitKeySchema = z.string().regex(/^guides:[a-f0-9]{64}$/)
+
+export const RepositoryFullNameSchema = label
+  .regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/)
+  .refine(value => value.split('/').every(segment => segment !== '.' && segment !== '..'), 'Invalid repository path segment')
+
+export const LifecycleResultSchema = z.strictObject({
+  state: z.enum(['active', 'retire', 'unknown']),
+  channel: z.enum(['current', 'next']).optional(),
+  recordId: recordIdSchema.optional(),
+  retainedSource: z.enum(['shared-page', 'lark-doc']).optional(),
+  retireReason: z.enum(['retire-in-next', 'record-deleted']).optional(),
+  reasons: z.array(reasonCodeSchema).max(128),
+})
 
 export type RetirementReason = LifecycleRetireReason
 
 export const RetirementPolicySchema = z.strictObject({
   repositoryId: positive,
-  repositoryFullName: label.regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/),
+  repositoryFullName: RepositoryFullNameSchema,
   baseRef: z.literal('master'),
   writerActorId: positive,
   allowedHeadPrefixes: z.array(label).min(1).max(16),
@@ -60,26 +76,37 @@ export interface RetiredPullCloseDecision {
   readonly skipped: readonly { readonly prNumber: number; readonly reason: string }[]
 }
 
+export function retirementCommentMarker(unitKey: string, head: string): string {
+  const checkedUnitKey = guidesUnitKeySchema.parse(unitKey)
+  const checkedHead = GitShaSchema.parse(head)
+  return `Unit: \`${checkedUnitKey}\` · Head: \`${checkedHead}\``
+}
+
 export function renderRetirementCloseComment(input: {
   readonly unitKey: string
   readonly head: string
   readonly pages: readonly RetiredPullPageSummary[]
 }): string {
+  const marker = retirementCommentMarker(input.unitKey, input.head)
   const details = [...input.pages]
     .sort((a, b) => compareUtf8(a.pageId, b.pageId))
     .map(page => {
+      const id = pageIdSchema.parse(page.pageId)
       if (page.reason === 'retire-in-next') {
-        const record = page.recordId ? ` (record \`${page.recordId}\`)` : ''
-        return `- \`${page.pageId}\`: marked \`RETIRE-IN-NEXT\` in the Feishu table${record}.`
+        const record = page.recordId !== undefined ? ` (record \`${recordIdSchema.parse(page.recordId)}\`)` : ''
+        return `- \`${id}\`: marked \`RETIRE-IN-NEXT\` in the Feishu table${record}.`
       }
-      return `- \`${page.pageId}\`: Feishu table record was deleted (confirmed by complete snapshot census).`
+      if (page.reason === 'record-deleted') {
+        return `- \`${id}\`: Feishu table record was deleted (confirmed by authenticated retirement evidence).`
+      }
+      throw new Error('INVALID_RETIREMENT_REASON')
     })
   return [
     'Closing this automated upstream-update PR because every page in this update unit has been retired and is no longer checked for upstream updates:',
     '',
     ...details,
     '',
-    `Unit: \`${input.unitKey}\` · Head: \`${input.head}\``,
+    marker,
   ].join('\n')
 }
 
@@ -94,7 +121,8 @@ export function planRetiredPullClosures(input: {
   for (const entry of input.pages) {
     const id = pageIdSchema.parse(entry.pageId)
     if (pageMap.has(id)) throw new Error(`DUPLICATE_RETIREMENT_PAGE: ${id}`)
-    pageMap.set(id, entry.lifecycle)
+    const parsedLifecycle = LifecycleResultSchema.parse(entry.lifecycle) as LifecycleResult
+    pageMap.set(id, parsedLifecycle)
   }
 
   const seenPulls = new Set<number>()
@@ -139,12 +167,23 @@ export function planRetiredPullClosures(input: {
       continue
     }
 
+    const guidesSubjects = pr.subjects as Extract<Subject, { kind: 'guides-page' }>[]
+    const uniquePageIds = new Set(guidesSubjects.map(subject => subject.pageId))
+    if (uniquePageIds.size !== guidesSubjects.length) {
+      skipped.push({ prNumber: pr.number, reason: 'PR_DUPLICATE_SUBJECTS' })
+      continue
+    }
+    if (pr.unitKey !== guidesUnitKey(guidesSubjects)) {
+      skipped.push({ prNumber: pr.number, reason: 'PR_UNIT_KEY_MISMATCH' })
+      continue
+    }
+
     const retiredPages: RetiredPullPageSummary[] = []
     let activeCount = 0
     let holdReason: string | null = null
 
-    for (const subject of pr.subjects) {
-      const pageId = (subject as Extract<Subject, { kind: 'guides-page' }>).pageId
+    for (const subject of guidesSubjects) {
+      const pageId = subject.pageId
       const lifecycle = pageMap.get(pageId)
       if (!lifecycle) {
         holdReason = 'LIFECYCLE_UNOBSERVED'

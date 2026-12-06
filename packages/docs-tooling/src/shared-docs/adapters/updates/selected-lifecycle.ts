@@ -127,9 +127,24 @@ export function observedRecord(bundle: Row, snapshot: Row, page: string) {
     raw.record_id !== record.record_id || raw.base_table_id !== record.table_id ||
     record.source_kind !== 'shared-page' || record.placement_type !== 'canonical' || record.shared_page?.page !== page) return undefined
   const outcome = exactlyOne(bundle.outcomes, row => row.record_id === raw.record_id || row.page === page)
-  if (!outcome || outcome.record_id !== raw.record_id || outcome.page !== page || !['success', 'reused'].includes(outcome.status) ||
-    !equal(outcome.identity, record.shared_page)) return undefined
+  const validStatus = record.release_channel === 'retire-in-next'
+    ? ['success', 'reused', 'retired'].includes(outcome?.status)
+    : ['success', 'reused'].includes(outcome?.status)
+  if (!outcome || outcome.record_id !== raw.record_id || outcome.page !== page || !validStatus ||
+    (outcome.status !== 'retired' && !equal(outcome.identity, record.shared_page))) return undefined
   return { record, outcome }
+}
+
+const publicationManifestPath = 'generated/en/manifests/shared-pages/guides/_publication.json'
+const activeStatePath = 'generated/en/manifests/shared-pages/guides/active.json'
+
+async function readOptionalGitJson(reader: GitLinkInputReader, commit: string, path: string): Promise<{ bytes: Uint8Array; json: Row } | null> {
+  try {
+    const bytes = await reader.readBytes(commit, path)
+    return { bytes, json: parseStrictJson(bytes) as Row }
+  } catch {
+    return null
+  }
 }
 
 export async function selectedObservation(api: ReadonlyGitHub, facts: Metadata, manifest: Row, snapshot: Row, payload: string, selected: SelectedPage, fetchProducerContext?: FetchProducerContext,
@@ -204,15 +219,22 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
   const membership = recordMembership(bundle.preparation.records)
   if (!membership) return unknown('BASE_SCAN_CENSUS_UNPROVEN')
   const observation = observedRecord(bundle, snapshot, selected.page)
-  if (!observation) return unknown('BASE_SCAN_RECORD_UNPROVEN')
-  const { record, outcome } = observation
+  const link = `https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/${selected.page}`
+  const hasAnyActiveRecord =
+    bundle.preparation.records.some((row: Row) => row.fields?.Docs?.link === link || row.fields?.Slug === selected.page) ||
+    snapshot.records.some((row: Row) => row.slug === selected.page || row.shared_page?.page === selected.page)
+  if (!observation && hasAnyActiveRecord) return unknown('BASE_SCAN_RECORD_UNPROVEN')
+  const retiredDeletionCandidate = !observation && !hasAnyActiveRecord
+  const record = observation?.record
+  const outcome = observation?.outcome
   // Reuse the complete bundle validator: descriptors, baseline inventory, receipt
   // recipe, selected manuals/targets and regeneration must agree before reading
   // any archive-controlled paths. This boundary also protects direct callers.
-  const reused = outcome.status === 'reused'
+  const reused = outcome?.status === 'reused'
+  const retiredOutcome = outcome?.status === 'retired'
   const handoff = reused ? cached?.source?.handoff ?? sharedBundle.loadBundle(join(payload, sharedBundle.ROOT),
     {masterSha: run.head_sha, devBaselineSha: manifest.devBaselineSha}) : null
-  const archivedReceipt = handoff?.files.get(outcome.receipt.file)
+  const archivedReceipt = reused ? handoff?.files.get(outcome.receipt.file) : null
   if (reused && (!archivedReceipt || outcome.receipt.path !== record.shared_page.record ||
     outcome.receipt.sha256 !== sha256(archivedReceipt) ||
     !JSON.parse(archivedReceipt).inputs.fetch.render_targets || !outcome.regeneration)) return unknown('BASE_SCAN_RECORD_UNPROVEN')
@@ -231,18 +253,68 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
   if (!await reader.isAncestor(manifest.devBaselineSha, unit.resultSha) || !await reader.isAncestor(unit.resultSha, selected.dev)) return unknown('PUBLICATION_ANCESTRY_UNPROVEN')
   const effectiveBytes = await reader.readBytes(unit.resultSha, publishedSnapshot)
   const effective = validateCandidateSnapshot(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(effectiveBytes)), { manual: 'guides', buildEnv: 'uat', baseAppToken: snapshot.base_app_token })
-  const published = exactlyOne(effective.records, row => row.record_id === record.record_id || row.slug === selected.page || row.shared_page?.page === selected.page)
-  const outputPaths = outcome.outputs.map((o: Row) => o.path).sort()
   // On a zero-drift replay round, sharedPagePublication.effectiveSnapshot intentionally
   // keeps previous_snapshot.generated_at so the published snapshot stays byte-identical
   // to devBaselineSha. Accept that exact replayed stamp only when the published snapshot
   // at unit.resultSha is byte-for-byte identical to manifest.devBaselineSha.
-  const timestampMatches = effective.generated_at === snapshot.generated_at || (
-    reused &&
+  const baselineSnapshotEqual = (reused || retiredDeletionCandidate || retiredOutcome) &&
     typeof bundle.preparation.previous_snapshot?.generated_at === 'string' &&
     effective.generated_at === bundle.preparation.previous_snapshot.generated_at &&
     equal(effectiveBytes, await reader.readBytes(manifest.devBaselineSha, publishedSnapshot))
-  )
+  const timestampMatches = effective.generated_at === snapshot.generated_at || baselineSnapshotEqual
+
+  if (retiredDeletionCandidate || retiredOutcome) {
+    const retiredList = Array.isArray(effective.retired_shared_pages) ? effective.retired_shared_pages : []
+    const stillInEffective = effective.records.some((row: Row) => row.slug === selected.page || row.shared_page?.page === selected.page)
+    if (!timestampMatches || stillInEffective || !retiredList.includes(selected.page) ||
+      !equal(effectiveBytes, await reader.readBytes(selected.dev, publishedSnapshot))) {
+      return unknown(retiredDeletionCandidate ? 'BASE_SCAN_RECORD_UNPROVEN' : 'PUBLISHED_RECORD_MISMATCH')
+    }
+    const pubAtResult = await readOptionalGitJson(reader, unit.resultSha, publicationManifestPath)
+    const pubAtDev = await readOptionalGitJson(reader, selected.dev, publicationManifestPath)
+    if ((pubAtResult === null) !== (pubAtDev === null) ||
+      (pubAtResult && pubAtDev && !Buffer.from(pubAtResult.bytes).equals(Buffer.from(pubAtDev.bytes)))) {
+      return unknown('PUBLISHED_RECORD_MISMATCH')
+    }
+    if (pubAtResult) {
+      const pubRetired = Array.isArray(pubAtResult.json.retired_pages) ? pubAtResult.json.retired_pages : []
+      if (pubRetired.length > 0 && !pubRetired.some((entry: Row) => entry?.page === selected.page) && !retiredList.includes(selected.page)) {
+        return unknown('PUBLISHED_RECORD_MISMATCH')
+      }
+    }
+    const activeAtDev = await readOptionalGitJson(reader, selected.dev, activeStatePath)
+    if (activeAtDev && Array.isArray(activeAtDev.json.pages) &&
+      activeAtDev.json.pages.some((entry: Row) => entry?.page === selected.page)) {
+      return unknown('PUBLISHED_RECORD_MISMATCH')
+    }
+    if (!cached) {
+      if (!await latestGuidesRun(api, run, scan.start)) return unknown('LATEST_OBSERVATION_UNPROVEN')
+      if (!await verifyDevTipFresh(api, selected.dev)) return unknown('DEV_TIP_CHANGED')
+    }
+    return {
+      outputPaths: [] as string[],
+      recordId: record?.record_id,
+      ...(retiredDeletionCandidate ? { retiredDeletion: true as const } : { retiredInNext: true as const }),
+      observedAt: new Date(scan.start).toISOString(),
+      identity: {
+        observedPage: selected.page,
+        ...(record ? { observedRecordId: record.record_id, observedTableId: record.table_id } : {}),
+        ...(retiredDeletionCandidate ? { retiredDeletion: true } : { retiredInNext: true }),
+        sourceJobId: job!.id,
+        ...membership,
+        bundleSha256: sha256(bundleBytes),
+        publicationArtifactId: publication.id,
+        publicationZipSha256: sha256(archive),
+        publicationResultSha: unit.resultSha,
+        publicationSnapshotSha256: sha256(effectiveBytes),
+        latestRunId: run.id,
+        sampledDev: selected.dev,
+      },
+    }
+  }
+
+  const published = exactlyOne(effective.records, row => row.record_id === record.record_id || row.slug === selected.page || row.shared_page?.page === selected.page)
+  const outputPaths = outcome.outputs.map((o: Row) => o.path).sort()
   if (!timestampMatches || !equal(published, { ...record, output_paths: outputPaths }) ||
     !equal(effectiveBytes, await reader.readBytes(selected.dev, publishedSnapshot))) return unknown('PUBLISHED_RECORD_MISMATCH')
 

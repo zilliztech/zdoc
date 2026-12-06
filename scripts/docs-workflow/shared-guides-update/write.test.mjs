@@ -622,7 +622,7 @@ test('authenticate the two native signature observations against the raw Git obj
   }
 })
 
-test('closeRetiredDrafts comments and closes verified retired PRs via the bundled writer contract while refusing forks and active PRs', async () => {
+test('closeRetiredDrafts verifies viewer identity, journals requested mutations via runWithJournal, and closes verified retired PRs via the bundled writer contract', async () => {
   const root = mkdtempSync(join(tmpdir(),'shared-guides-retire-'))
   try {
     const bundle = join(root,'writer-contract.mjs')
@@ -635,9 +635,14 @@ test('closeRetiredDrafts comments and closes verified retired PRs via the bundle
       [401, {number:401,state:'open',merged:false,draft:true,base:{ref:'master',repo:{id:660446555}},head:{ref:'shared-update/retired-a',sha:s,repo:{id:660446555}},user:{id:41898282}}],
     ])
     const api = {
+      async graph(query) {
+        actions.push({method:'GRAPHQL',path:query})
+        return {viewer:{databaseId:41898282,login:'github-actions[bot]'}}
+      },
       async rest(path, method = 'GET', data) {
         actions.push({method,path,data})
         if (method === 'GET' && path === '/pulls/401') return live.get(401)
+        if (method === 'GET' && path === '/issues/401/comments?per_page=100') return []
         if (method === 'POST' && path === '/issues/401/comments') return {id:9901}
         if (method === 'PATCH' && path === '/pulls/401') {
           const next = {...live.get(401),state:'closed'}
@@ -647,27 +652,45 @@ test('closeRetiredDrafts comments and closes verified retired PRs via the bundle
         throw new Error('Unexpected API call: ' + method + ' ' + path)
       },
     }
-    const {decision,outcome} = await closeRetiredDrafts({
+    const unitA = contract.guidesUnitKey([{kind:'guides-page',group:'guides',pageId:'retired-a'}])
+    const unitB = contract.guidesUnitKey([{kind:'guides-page',group:'guides',pageId:'active-b'}])
+    const result = await runWithJournal(journal => closeRetiredDrafts({
       api,
       contract,
-      journal: entry => journalEntries.push(entry),
+      journal,
       pages: [
         {pageId:'retired-a',lifecycle:{state:'retire',reasons:[],retireReason:'retire-in-next',recordId:'rec_a',retainedSource:'shared-page'}},
         {pageId:'active-b',lifecycle:{state:'active',reasons:[],recordId:'rec_b',retainedSource:'shared-page'}},
       ],
       pulls: [
-        {number:401,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:660446555,baseRef:'master',headRef:'shared-update/retired-a',head:s,state:'open',draft:true,actorId:41898282,unitKey:'guides:unit-a',subjects:[{kind:'guides-page',group:'guides',pageId:'retired-a'}]},
-        {number:402,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:999999,baseRef:'master',headRef:'shared-update/fork-a',head:s,state:'open',draft:true,actorId:41898282,unitKey:'guides:unit-a',subjects:[{kind:'guides-page',group:'guides',pageId:'retired-a'}]},
-        {number:403,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:660446555,baseRef:'master',headRef:'shared-update/active-b',head:s,state:'open',draft:true,actorId:41898282,unitKey:'guides:unit-b',subjects:[{kind:'guides-page',group:'guides',pageId:'active-b'}]},
+        {number:401,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:660446555,baseRef:'master',headRef:'shared-update/retired-a',head:s,state:'open',draft:true,actorId:41898282,unitKey:unitA,subjects:[{kind:'guides-page',group:'guides',pageId:'retired-a'}]},
+        {number:402,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:999999,baseRef:'master',headRef:'shared-update/fork-a',head:s,state:'open',draft:true,actorId:41898282,unitKey:unitA,subjects:[{kind:'guides-page',group:'guides',pageId:'retired-a'}]},
+        {number:403,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:660446555,baseRef:'master',headRef:'shared-update/active-b',head:s,state:'open',draft:true,actorId:41898282,unitKey:unitB,subjects:[{kind:'guides-page',group:'guides',pageId:'active-b'}]},
       ],
-    })
-    assert.deepEqual(decision.close.map(c => c.prNumber), [401])
-    assert.deepEqual(decision.skipped, [{prNumber:402,reason:'PR_FOREIGN_OR_FORK_REPOSITORY'},{prNumber:403,reason:'PAGES_ACTIVE'}])
-    assert.deepEqual(outcome.closed.map(c => c.prNumber), [401])
-    assert.deepEqual(actions.map(a => a.method + ' ' + a.path), ['GET /pulls/401','POST /issues/401/comments','PATCH /pulls/401'])
-    assert.match(actions[1].data.body, /RETIRE-IN-NEXT/)
+    }), entry => journalEntries.push(entry))
+    assert.equal(result.status, 'retired-closed')
+    assert.deepEqual(result.decision.close.map(c => c.prNumber), [401])
+    assert.deepEqual(result.decision.skipped, [{prNumber:402,reason:'PR_FOREIGN_OR_FORK_REPOSITORY'},{prNumber:403,reason:'PAGES_ACTIVE'}])
+    assert.deepEqual(result.outcome.closed.map(c => c.prNumber), [401])
+    assert.deepEqual(actions.map(a => a.method + ' ' + a.path), [
+      'GRAPHQL query{viewer{databaseId login}}',
+      'GET /pulls/401',
+      'GET /issues/401/comments?per_page=100',
+      'POST /issues/401/comments',
+      'PATCH /pulls/401',
+    ])
+    assert.match(actions[3].data.body, /RETIRE-IN-NEXT/)
     assert.equal(live.get(401).state, 'closed')
-    assert.equal(journalEntries.length, 2)
+    // Verify mutation accounting: `requested` was journaled BEFORE both comment and close mutations.
+    assert.deepEqual(
+      journalEntries.filter(e => e.state === 'requested').map(e => e.step),
+      ['comment', 'close'],
+    )
+    // Verify viewer mismatch fails closed before any REST calls.
+    await assert.rejects(() => closeRetiredDrafts({
+      api: { graph: async () => ({viewer:{databaseId:999,login:'attacker'}}), rest: async () => { throw new Error('must not call rest') } },
+      contract, pages: [], pulls: [],
+    }), /Writer identity mismatch/)
   } finally {
     rmSync(root,{recursive:true,force:true})
   }

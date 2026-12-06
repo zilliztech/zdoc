@@ -322,7 +322,7 @@ CROSS_UNIT_DEPENDENCY_UNAVAILABLE GUIDES_INPUT_UNAVAILABLE GUIDES_ENVELOPE_UNAVA
 INPUT_UNAVAILABLE MATERIAL_UNAVAILABLE SOURCE_HISTORY_UNAVAILABLE NON_FORWARD_HISTORY
 PREPARED_NEXT_MATERIAL_REQUIRED CROSS_REPOSITORY_OR_EXECUTION_PINS EXISTING_UNIT_AUTHENTICATION_REQUIRED
 SUBJECT_OBSERVATION_UNAVAILABLE UPDATE_OBSERVATION_UNAVAILABLE
-CONFIGURATION_ONLY NO_FORWARD_RELEVANT_DELTA LIFECYCLE_UNKNOWN LIFECYCLE_RETIRE CONTENT_FAILURE_REQUIRES_REVIEW
+CONFIGURATION_ONLY NO_FORWARD_RELEVANT_DELTA LIFECYCLE_UNKNOWN LIFECYCLE_RETIRE RETIRE_IN_NEXT RECORD_DELETED CONTENT_FAILURE_REQUIRES_REVIEW
 STAGED_ARCHIVE_UNAVAILABLE METADATA_BROKER_FAILED SOURCE_ARCHIVE_EXTRACT_FAILED SOURCE_BUNDLE_INVALID
 LIFECYCLE_INFRA_DIAGNOSTIC_UNAVAILABLE
 """.split())
@@ -382,24 +382,61 @@ def infrastructure_codes(errors):
     return reason_codes(codes)
 
 
+def _read_bounded_regular(path, limit):
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW), "rb") as handle:
+        info = os.fstat(handle.fileno())
+        require(stat.S_ISREG(info.st_mode) and 0 < info.st_size <= limit, "B2_DIAGNOSTICS_UNAVAILABLE")
+        raw = handle.read(limit + 1)
+    require(len(raw) == info.st_size, "B2_DIAGNOSTICS_UNAVAILABLE")
+    return raw
+
+
+def _retired_diagnostic_codes(directory):
+    snapshot = json.loads(_read_bounded_regular(directory / "snapshot.json", 4 * 1024**2))
+    retired_subjects = snapshot.get("retiredSubjects", [])
+    require(isinstance(retired_subjects, list) and SUBJECT in retired_subjects, "B2_DIAGNOSTICS_UNAVAILABLE")
+    evidence = snapshot.get("collectionEvidence", [])
+    require(isinstance(evidence, list) and len(evidence) >= 1, "B2_DIAGNOSTICS_UNAVAILABLE")
+    observation = json.loads(blob(directory, evidence[0], 4 * 1024**2))
+    require(observation.get("kind") == "guides-local-collection-observation", "B2_DIAGNOSTICS_UNAVAILABLE")
+    groups = [["AUTHORITY_RETIRED"]]
+    for hold in observation.get("holds", []):
+        if isinstance(hold, dict) and hold.get("subject") == SUBJECT:
+            groups.append([d.get("code") for d in hold.get("diagnostics", []) if isinstance(d, dict)])
+    for detail in observation.get("detailFiles", []):
+        if not isinstance(detail, dict):
+            continue
+        detail_path = detail.get("path", "")
+        if re.fullmatch(r"launcher-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/guides-impact-v1/report\.json", detail_path):
+            impact = json.loads(blob(directory, detail["blob"], 16 * 1024**2))
+            pilots = [row for row in impact.get("pages", []) if isinstance(row, dict) and row.get("pageId") == PAGE]
+            if len(pilots) == 1 and pilots[0].get("selected") is True:
+                groups.append(pilots[0].get("reasons", []))
+                lifecycle = pilots[0].get("lifecycle", {})
+                if isinstance(lifecycle, dict):
+                    groups.append(lifecycle.get("reasons", []))
+    return sorted(set(code for values in groups for code in reason_codes(values)))[:128]
+
+
 def held_diagnostic_codes(directory):
     """Best-effort measured reasons only. Missing diagnostics never alter the original hold."""
     try:
         # Reject aliased ancestors as well as leaf symlinks before any retained reads.
-        for path in (directory, directory / "units", directory / "blobs"):
+        for path in (directory, directory / "blobs"):
             require(path.resolve(strict=True) == path and stat.S_ISDIR(path.lstat().st_mode), "B2_DIAGNOSTICS_UNAVAILABLE")
         units = directory / "units"
+        if not units.exists():
+            return _retired_diagnostic_codes(directory)
+        require(units.resolve(strict=True) == units and stat.S_ISDIR(units.lstat().st_mode), "B2_DIAGNOSTICS_UNAVAILABLE")
         paths = []
         with os.scandir(units) as entries:
             for entry in entries:
                 paths.append(units / entry.name)
                 require(len(paths) == 1, "B2_DIAGNOSTICS_UNAVAILABLE")
+        if len(paths) == 0:
+            return _retired_diagnostic_codes(directory)
         require(len(paths) == 1, "B2_DIAGNOSTICS_UNAVAILABLE")
-        with os.fdopen(os.open(paths[0], os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW), "rb") as handle:
-            info = os.fstat(handle.fileno())
-            require(stat.S_ISREG(info.st_mode) and 0 < info.st_size <= 1024**2, "B2_DIAGNOSTICS_UNAVAILABLE")
-            raw = handle.read(1024**2 + 1)
-        require(len(raw) == info.st_size, "B2_DIAGNOSTICS_UNAVAILABLE")
+        raw = _read_bounded_regular(paths[0], 1024**2)
         unit = json.loads(raw)
         canonical = lambda value: json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
         key = "guides:" + sha256(canonical([SUBJECT]))

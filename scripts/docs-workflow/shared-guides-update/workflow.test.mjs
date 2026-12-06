@@ -21,18 +21,25 @@ test('schedule uses the protected batch route and only opted-in dispatches can w
   assert.equal(config.on.workflow_dispatch.inputs.create_draft.default, false)
   assert.equal(config.on.workflow_dispatch.inputs.scope.default, 'pilot')
   assert.equal(config.on.workflow_dispatch.inputs.accepted_run_id.type, 'string')
+  assert.equal(config.on.workflow_dispatch.inputs.page.type, 'string')
+  assert.equal(config.on.workflow_dispatch.inputs.page.required, false)
+  assert.equal(config.on.workflow_dispatch.inputs.source_sha.type, 'string')
+  assert.equal(config.on.workflow_dispatch.inputs.source_sha.required, false)
   assert.equal(ci.if, "github.event_name == 'pull_request'")
   assert.deepEqual(ci.permissions, { contents: 'read' })
   assert.deepEqual([prepare.needs, shard.needs, batch.needs, write.needs],
     ['discover', ['preview_batch', 'history_checkpoint'], ['preview_batch', 'prepare_batch_shard'],
-      ['prepare', 'prepare_batch', 'preview_batch', 'history_checkpoint']])
+      ['discover', 'prepare', 'prepare_batch', 'preview_batch', 'history_checkpoint']])
   assert.equal(prepare.if, "needs.discover.outputs.status == 'candidate'")
   assert.equal(expression(discover.if), `${pilotDispatch} && ${production} && ${firstAttempt}`)
   assert.equal(expression(preview.if), `(${batchEvent}) && ${production} && github.ref_protected && ${firstAttempt}`)
   assert.equal(expression(write.if), `!cancelled() && ${production} && ${firstAttempt} && ( ` +
     `(needs.prepare.result == 'success' && needs.prepare.outputs.status == 'prepared' && ${pilotDispatch} && inputs.create_draft) || ` +
     `(needs.prepare_batch.result == 'success' && needs.prepare_batch.outputs.status == 'prepared' && needs.history_checkpoint.result == 'success' && github.event_name == 'schedule' && github.ref_protected) || ` +
-    `(needs.preview_batch.result == 'success' && needs.prepare_batch.result == 'skipped' && needs.preview_batch.outputs.history_verified == 'true' && needs.history_checkpoint.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft && github.ref_protected) )`)
+    `(needs.preview_batch.result == 'success' && needs.prepare_batch.result == 'skipped' && needs.preview_batch.outputs.history_verified == 'true' && needs.history_checkpoint.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft && github.ref_protected) || ` +
+    `(needs.history_checkpoint.result == 'success' && github.ref_protected && ( ` +
+    `(needs.preview_batch.result == 'success' && needs.preview_batch.outputs.history_verified == 'true' && needs.preview_batch.outputs.has_retired_prs == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft))) || ` +
+    `(needs.discover.result == 'success' && needs.discover.outputs.history_verified == 'true' && needs.discover.outputs.has_retired_prs == 'true' && ${pilotDispatch} && inputs.create_draft) )) )`)
   assert.equal(config.concurrency['cancel-in-progress'], false)
   assert.equal(config.concurrency.group, "shared-guides-update-${{ github.event.pull_request.number || 'json-field-overview' }}")
 })
@@ -40,7 +47,7 @@ test('schedule uses the protected batch route and only opted-in dispatches can w
 test('only the writer can mutate and batch creation consumes a prior accepted read-only run', () => {
   assert.deepEqual(discover.permissions, { contents: 'read', 'pull-requests': 'read', actions: 'read' })
   assert.deepEqual(prepare.permissions, { contents: 'read', actions: 'read' })
-  assert.deepEqual(preview.permissions, { contents: 'read', actions: 'read' })
+  assert.deepEqual(preview.permissions, { contents: 'read', actions: 'read', 'pull-requests': 'read' })
   assert.deepEqual(shard.permissions, { contents: 'read' })
   assert.deepEqual(batch.permissions, { contents: 'read', actions: 'read', 'pull-requests': 'read' })
   assert.deepEqual(write.permissions, { contents: 'write', 'pull-requests': 'write', actions: 'read' })
@@ -72,7 +79,8 @@ test('only the writer can mutate and batch creation consumes a prior accepted re
   assert.equal(write.steps.filter(s => s.env?.GH_TOKEN).length, 1)
   assert.equal(writer.env.GH_TOKEN, '${{ github.token }}')
   assert.equal(writer.id, 'writer')
-  assert.equal(write.env.SHARED_GUIDES_WRITER_MODE, "${{ (" + batchEvent + ") && 'batch' || 'pilot' }}")
+  assert.equal(write.env.SHARED_GUIDES_WRITER_MODE,
+    "${{ (needs.prepare.result == 'success' && needs.prepare.outputs.status == 'prepared') && 'pilot' || ((needs.prepare_batch.result == 'success' && needs.prepare_batch.outputs.status == 'prepared') || (github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.accepted_run_id != '')) && 'batch' || 'retire' }}")
   const receipt = write.steps.find(s => s.with?.name === 'shared-guides-update-producer')
   assert.equal(receipt.if, "success() && steps.writer.outputs.status == 'created' && env.SHARED_GUIDES_WRITER_MODE == 'pilot'")
   const batchReceipt = write.steps.find(s => s.with?.name === 'shared-guides-batch-producer-v2')
@@ -200,7 +208,7 @@ test('manual-only target Check registration pins approved identities and origina
       producer,
       414826845,
       '.github/workflows/shared-guides-update.yml',
-      '71bf9ccf961811b9870741d92ae7acd310b5a9588943a5c420dbc90012b4c492'
+      '5712c2a8242841720b333c92a38cbb69186996d2175cb22674dcb2fffa6ba5d8'
     ],
     [
       validator,

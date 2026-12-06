@@ -11,4 +11,5 @@ export { loadTargetCheckRegistration } from '../../../packages/docs-tooling/src/
 export { inspectObservedBatchHandoff } from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/batch-handoff'
 export { assertScopedForwardCompare, isBatchDevProtectedPath, isBatchMasterProtectedPath, verifyBatchFinalFreshness } from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/batch-github'
 export { planRetiredPullClosures, renderRetirementCloseComment } from '../../../packages/docs-tooling/src/shared-docs/core/updates/retirement'
-export { closeRetiredUpdatePulls } from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/retirement'
+export { closeRetiredUpdatePulls, createRetiredPullCloseApi } from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/retirement'
+export { guidesUnitKey } from '../../../packages/docs-tooling/src/shared-docs/core/updates/envelope'

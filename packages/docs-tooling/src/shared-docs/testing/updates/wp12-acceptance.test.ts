@@ -1,11 +1,10 @@
 // @vitest-environment node
 import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
-import { createServer, request as httpRequest } from 'node:http'
 import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { tmpdir } from 'node:os'
+import { release, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import yaml from 'js-yaml'
 import { parseLock } from '../../core/lock'
@@ -18,9 +17,9 @@ import { analyzeUpdates, renderImpactJson } from '../../core/updates/impact'
 import { classifyLifecycle, type LifecycleEvidence } from '../../core/updates/lifecycle'
 import { encodeRevisionMessage, parseRevisionMessage } from '../../core/updates/metadata'
 import { encodeSealMessage, RemoteTransactionIntentSchema, type RemotePolicy, type RemoteSealV1 } from '../../core/updates/remote'
-import { planRetiredPullClosures, type OpenUpstreamUpdatePull, type RetirementPolicy } from '../../core/updates/retirement'
+import { planRetiredPullClosures, RetirementPolicySchema, type OpenUpstreamUpdatePull, type RetirementPolicy } from '../../core/updates/retirement'
 import { assertNextOnlyDiff, isPromotionRebuildLockMerge, patchNextLock } from '../../core/updates/transaction'
-import { captureUnitMaterial, planUpdateBatch, planUpdateUnit } from '../../core/updates/unit-plan'
+import { planUpdateBatch, planUpdateUnit } from '../../core/updates/unit-plan'
 import { computeUpdateUnits } from '../../core/updates/units'
 import { buildPage, createBuildReader, createBuildRuntime } from '../../adapters/build-page'
 import { createGuidesSnapshot } from '../../adapters/guides-snapshot'
@@ -29,14 +28,16 @@ import { RealMd2md } from '../../adapters/md2md'
 import { collectUpdateInputs, readUpdateConfiguration } from '../../adapters/update-inputs'
 import { createZdocContentReader } from '../../adapters/zdoc-content'
 import { initializeEvidence, rawSha256 } from '../../adapters/updates/evidence'
-import { createRemoteReads, REMOTE_REF_CAS, REMOTE_SEAL_APPEND, type RemoteTransport } from '../../adapters/updates/remote-github'
+import { createLocalRunnerWithRuntime, type LocalUpdateRuntime } from '../../adapters/updates/local-runner'
+import { createRemoteReads, REMOTE_REF_CAS, type RemoteTransport } from '../../adapters/updates/remote-github'
 import { remoteSubjectOverlap } from '../../adapters/updates/remote-runner'
 import { createRemoteTransactionFixture } from '../../adapters/updates/remote-transaction'
 import { closeRetiredUpdatePulls, createRetiredPullCloseApi, type LivePullSnapshot } from '../../adapters/updates/retirement'
+import { bindClosure } from '../../adapters/updates/toolset'
 import { createScratchTransaction } from '../../adapters/updates/transactions'
 import { runUpdate } from '../../commands/update'
 import { createBuildDemo, externalImage, git as demoGit, imageBytes, pageYaml as demoPageYaml, write as demoWrite } from '../build/demo'
-import { fixtureBlob, fixtureMaterial } from './fixtures/manual-provider'
+import { fixtureMaterial } from './fixtures/manual-provider'
 
 vi.setConfig({ testTimeout: 180_000, hookTimeout: 180_000 })
 
@@ -47,10 +48,8 @@ const group = 'shared-docs/guides'
 const manifests = 'generated/en/manifests/shared-pages/guides'
 
 const scratch: string[] = []
-const servers: (() => Promise<void>)[] = []
 
-afterEach(async () => {
-  for (const close of servers.splice(0)) await close()
+afterEach(() => {
   for (const root of scratch.splice(0)) rmSync(root, { recursive: true, force: true })
 })
 
@@ -119,6 +118,8 @@ describe('WP12 upstream update acceptance suite', () => {
     }
     expect(workflow.on.schedule).toEqual([{ cron: '37 14 * * *' }])
     expect(workflow.on.workflow_dispatch).toBeDefined()
+    expect(workflow.on.workflow_dispatch?.inputs?.page).toMatchObject({ type: 'string', required: false })
+    expect(workflow.on.workflow_dispatch?.inputs?.source_sha).toMatchObject({ type: 'string', required: false })
     const prepareStage = workflow.jobs.prepare_batch.steps?.find(s => s.run?.includes('milvus-io/milvus-docs.git'))
     expect(prepareStage?.run).toContain('--branch v3.0.x')
 
@@ -1001,6 +1002,7 @@ describe('WP12 upstream update acceptance suite', () => {
     const nextCommit = await demoGit(demo.repo, 'rev-parse', 'HEAD')
 
     const out = join(configRoot, 'out')
+    const frozenIdentity = Object.freeze({ runId: 9001 })
     const code = await runUpdate(
       { sharedDocs: demo.sharedDocs, repo: demo.repo, dev: demo.dev, out },
       () => {},
@@ -1011,7 +1013,7 @@ describe('WP12 upstream update acceptance suite', () => {
         lifecycleEvidence: {
           reasons: [],
           generatedAt: new Date(now).toISOString(),
-          identity: {},
+          identity: frozenIdentity as Record<string, number>,
           completeCensus: true,
           records: [
             activeLifecycleRecord('build-pipeline', 'retire-in-next', 'rec_retire_pipeline'),
@@ -1022,6 +1024,31 @@ describe('WP12 upstream update acceptance suite', () => {
       },
     )
     expect(code).toBe(0)
+    // Caller's frozen identity object must never be mutated.
+    expect(frozenIdentity).toEqual({ runId: 9001 })
+    // proveIndependentPage targeting a retired pilot stops scanning sibling pages immediately.
+    const pilotRetireOut = join(configRoot, 'out-pilot-retire')
+    const pilotRetireCode = await runUpdate(
+      { sharedDocs: demo.sharedDocs, repo: demo.repo, dev: demo.dev, out: pilotRetireOut, lifecyclePage: 'build-pipeline', proveIndependentPage: true },
+      () => {},
+      configRoot,
+      {
+        fetcher: new FakeImageFetcher(new Map([[externalImage, imageBytes]])),
+        clock: { kind: 'offline-replay', now },
+        lifecycleEvidence: {
+          reasons: [],
+          generatedAt: new Date(now).toISOString(),
+          identity: frozenIdentity as Record<string, number>,
+          observedPage: 'build-pipeline',
+          records: [activeLifecycleRecord('build-pipeline', 'retire-in-next', 'rec_retire_pipeline')],
+        },
+      },
+    )
+    expect(pilotRetireCode).toBe(0)
+    const pilotRetireReport = JSON.parse(readFileSync(join(pilotRetireOut, 'report.json'), 'utf8'))
+    expect(pilotRetireReport.pages.find((p: any) => p.pageId === 'build-pipeline').status).toBe('retired')
+    expect(pilotRetireReport.pages.find((p: any) => p.pageId === 'shared-target').status).toBe('not-selected')
+    expect(pilotRetireReport.counts.analyzed).toBe(0)
     const report = JSON.parse(readFileSync(join(out, 'report.json'), 'utf8'))
     const retiredNext = report.pages.find((p: any) => p.pageId === 'build-pipeline')
     const retiredDeleted = report.pages.find((p: any) => p.pageId === 'deleted-page')
@@ -1047,7 +1074,7 @@ describe('WP12 upstream update acceptance suite', () => {
     const basePr = (overrides: Partial<OpenUpstreamUpdatePull> & { number: number; headRef: string; subjects: OpenUpstreamUpdatePull['subjects'] }): OpenUpstreamUpdatePull => ({
       repositoryId: 660446555, baseRepositoryId: 660446555, headRepositoryId: 660446555,
       baseRef: 'master', head: head1, state: 'open', draft: true, actorId: 41898282,
-      unitKey: guidesUnitKey([...overrides.subjects]),
+      unitKey: overrides.unitKey ?? guidesUnitKey([...overrides.subjects]),
       ...overrides,
     })
 
@@ -1088,12 +1115,40 @@ describe('WP12 upstream update acceptance suite', () => {
       { prNumber: 108, reason: 'PR_HEAD_PREFIX_OUT_OF_SCOPE' },
     ])
 
-    // Execute through real HTTP allowlisted adapter (with mock fetchImpl) to verify exact REST calls & order.
+    // Strict planner security checks: reject .. repo segments, injected recordId, mismatched unitKey, duplicate subjects.
+    expect(() => RetirementPolicySchema.parse({ ...policy, repositoryFullName: '../evil' })).toThrow()
+    expect(() => RetirementPolicySchema.parse({ ...policy, repositoryFullName: 'zilliztech/..' })).toThrow()
+    expect(() => planRetiredPullClosures({
+      policy,
+      pages: [{ pageId: 'build-pipeline', lifecycle: { state: 'retire', retireReason: 'retire-in-next', recordId: 'rec` @everyone\ninject', reasons: [] } }],
+      pulls: [],
+    })).toThrow()
+    const badMetaDecision = planRetiredPullClosures({
+      policy,
+      pages: [{ pageId: 'build-pipeline', lifecycle: retiredNext.lifecycle }],
+      pulls: [
+        basePr({ number: 198, headRef: 'shared-update/bad-key', unitKey: 'guides:forged', subjects: [mkSubj('build-pipeline')] }),
+        basePr({ number: 199, headRef: 'shared-update/dup-subj', unitKey: guidesUnitKey([mkSubj('build-pipeline')]), subjects: [mkSubj('build-pipeline'), mkSubj('build-pipeline')] }),
+      ],
+    })
+    expect(badMetaDecision.close).toEqual([])
+    expect(badMetaDecision.skipped).toEqual([
+      { prNumber: 198, reason: 'PR_UNIT_KEY_MISMATCH' },
+      { prNumber: 199, reason: 'PR_DUPLICATE_SUBJECTS' },
+    ])
+
+    // Execute through real HTTP allowlisted adapter (with mock fetchImpl) to verify exact REST calls, order,
+    // idempotent comment reuse, concurrent-merge refusal, and streaming byte limits.
     const liveState = new Map<number, LivePullSnapshot>([
       [101, { number: 101, state: 'open', merged: false, draft: true, base: { ref: 'master', repo: { id: 660446555 } }, head: { ref: 'shared-update/retire-next', sha: head1, repo: { id: 660446555 } }, user: { id: 41898282 } }],
       [102, { number: 102, state: 'open', merged: false, draft: true, base: { ref: 'master', repo: { id: 660446555 } }, head: { ref: 'shared-update/deleted-rec', sha: head2, repo: { id: 660446555 } }, user: { id: 41898282 } }],
       // PR #109 received a concurrent push before closing -> must hold with ZERO mutations!
       [109, { number: 109, state: 'open', merged: false, draft: true, base: { ref: 'master', repo: { id: 660446555 } }, head: { ref: 'shared-update/moved-head', sha: headMoved, repo: { id: 660446555 } }, user: { id: 41898282 } }],
+    ])
+    const existingComments = new Map<number, { id: number; body: string; user: { id: number } }[]>([
+      [101, []],
+      // PR #102 already has an identical bot comment from a prior interrupted attempt -> must NOT double-post!
+      [102, [{ id: 888, body: decision.close[1].commentBody, user: { id: 41898282 } }]],
     ])
     const calls: { method: string; path: string; body?: any }[] = []
     let nextCommentId = 500
@@ -1111,6 +1166,9 @@ describe('WP12 upstream update acceptance suite', () => {
           return new Response(JSON.stringify(liveState.get(Number(pullMatch[1]))), { status: 200 })
         }
         const commentMatch = /^\/repos\/zilliztech\/zdoc\/issues\/(\d+)\/comments$/.exec(parsed.pathname)
+        if (commentMatch && method === 'GET') {
+          return new Response(JSON.stringify(existingComments.get(Number(commentMatch[1])) ?? []), { status: 200 })
+        }
         if (commentMatch && method === 'POST') {
           return new Response(JSON.stringify({ id: ++nextCommentId }), { status: 201 })
         }
@@ -1124,25 +1182,312 @@ describe('WP12 upstream update acceptance suite', () => {
       }) as typeof fetch,
     })
 
-    const outcome = await closeRetiredUpdatePulls({ policy, plans: decision.close, api })
+    const beforeMutations: string[] = []
+    const outcome = await closeRetiredUpdatePulls({
+      policy,
+      plans: decision.close,
+      api,
+      onBeforeMutation: (kind, prNumber) => beforeMutations.push(`${kind}:${prNumber}`),
+    })
     expect(outcome.closed.map(c => c.prNumber)).toEqual([101, 102])
+    expect(outcome.closed[1].commentId).toBe(888)
+    expect(outcome.closed[1].commentReused).toBe(true)
     expect(outcome.held).toEqual([{ prNumber: 109, reason: 'PR_HEAD_SHA_CHANGED' }])
     expect(outcome.skipped).toEqual([])
     expect(liveState.get(101)?.state).toBe('closed')
     expect(liveState.get(102)?.state).toBe('closed')
     expect(liveState.get(109)?.state).toBe('open')
+    expect(beforeMutations).toEqual(['comment:101', 'close:101', 'close:102'])
 
-    // Comment must be posted BEFORE closing each PR, and PR #109 must have ZERO POST/PATCH calls.
+    // Comment must be posted BEFORE closing PR #101, PR #102 reuses its existing comment without duplicate POST,
+    // and PR #109 must have ZERO POST/PATCH calls.
     const mutations = calls.filter(c => c.method !== 'GET')
     expect(mutations.map(m => `${m.method} ${m.path}`)).toEqual([
       'POST /repos/zilliztech/zdoc/issues/101/comments',
       'PATCH /repos/zilliztech/zdoc/pulls/101',
-      'POST /repos/zilliztech/zdoc/issues/102/comments',
       'PATCH /repos/zilliztech/zdoc/pulls/102',
     ])
     expect(mutations[0].body.body).toContain('RETIRE-IN-NEXT')
-    expect(mutations[2].body.body).toContain('deleted-page')
+
+    // Concurrent merge race on closePull readback MUST reject rather than report closed.
+    await expect(closeRetiredUpdatePulls({
+      policy,
+      plans: [decision.close[0]],
+      api: {
+        async getPull() {
+          return { number: 101, state: 'open', merged: false, draft: true, base: { ref: 'master', repo: { id: 660446555 } }, head: { ref: 'shared-update/retire-next', sha: head1, repo: { id: 660446555 } }, user: { id: 41898282 } }
+        },
+        async listComments() { return [] },
+        async commentPull() { return { id: 700 } },
+        async closePull() {
+          return { number: 101, state: 'closed', merged: true, draft: true, base: { ref: 'master', repo: { id: 660446555 } }, head: { ref: 'shared-update/retire-next', sha: head1, repo: { id: 660446555 } }, user: { id: 41898282 } }
+        },
+      },
+    })).rejects.toThrow('RETIREMENT_CLOSE_CONCURRENT_MERGE')
+
+    // Duplicate prNumber in plans MUST reject before any API call.
+    await expect(closeRetiredUpdatePulls({
+      policy,
+      plans: [decision.close[0], decision.close[0]],
+      api: {
+        async getPull() { throw new Error('must not call') },
+        async commentPull() { throw new Error('must not call') },
+        async closePull() { throw new Error('must not call') },
+      },
+    })).rejects.toThrow('DUPLICATE_PULL_NUMBER')
+
+    // Streaming >2 MiB response is cancelled early and normalized to RESPONSE_LIMIT; non-2xx cancels stream cleanly.
+    let cancelledOversized = false
+    const oversizedApi = createRetiredPullCloseApi({
+      repositoryFullName: 'zilliztech/zdoc',
+      token: 'secret-token-must-not-leak',
+      fetchImpl: (async () => new Response(new ReadableStream({
+        pull(controller) { controller.enqueue(new Uint8Array(512 * 1024)) },
+        cancel() { cancelledOversized = true },
+      }), { status: 200 })) as typeof fetch,
+    })
+    await expect(oversizedApi.getPull(101)).rejects.toThrow('RESPONSE_LIMIT')
+    expect(cancelledOversized).toBe(true)
+
+    let cancelledErrorBody = false
+    const errStatusApi = createRetiredPullCloseApi({
+      repositoryFullName: 'zilliztech/zdoc',
+      token: 'secret-token-must-not-leak',
+      fetchImpl: (async () => new Response(new ReadableStream({
+        start(controller) { controller.enqueue(new TextEncoder().encode('secret-token-must-not-leak')) },
+        cancel() { cancelledErrorBody = true },
+      }), { status: 502 })) as typeof fetch,
+    })
+    await expect(errStatusApi.getPull(101)).rejects.toThrow(/^RETIREMENT_API_HTTP_502$/)
+    expect(cancelledErrorBody).toBe(true)
   })
+
+  it('[10-3] discovers retired RETIRE-IN-NEXT and dev retired_shared_pages PRs, closes them via writer, and isolates retired siblings in local-runner', async () => {
+    const { findRetiredOpenPulls } = await import(pathToFileURL(join(toolingRoot, 'scripts/docs-workflow/shared-guides-update/discover.mjs')).href)
+    const { closeRetiredDrafts, runWithJournal } = await import(pathToFileURL(join(toolingRoot, 'scripts/docs-workflow/shared-guides-update/write.mjs')).href)
+
+    const shaDev = 'd'.repeat(40)
+    const headRetiredNext = 'a'.repeat(40)
+    const headRetiredDeleted = 'b'.repeat(40)
+    const headUnproven = 'c'.repeat(40)
+    const unitRetiredNext = guidesUnitKey([{ kind: 'guides-page', group: 'guides', pageId: 'retire-next-page' }])
+    const unitRetiredDeleted = guidesUnitKey([{ kind: 'guides-page', group: 'guides', pageId: 'deleted-dev-page' }])
+    const unitUnproven = guidesUnitKey([{ kind: 'guides-page', group: 'guides', pageId: 'unproven-missing-page' }])
+    const refFor = (unitKey: string) => `shared-update/${rawSha256(canonicalBytes({ kind: 'remote-unit', unitKey }))}`
+    const blobResp = (path: string, value: unknown) => {
+      const bytes = Buffer.from(JSON.stringify(value))
+      const oid = execFileSync('git', ['hash-object', '--stdin'], { input: bytes }).toString().trim()
+      return { type: 'file', path, encoding: 'base64', size: bytes.length, sha: oid, content: bytes.toString('base64') }
+    }
+    const devSnapshot = {
+      schema_version: 1,
+      generated_at: '2026-11-05T14:00:00Z',
+      records: [
+        activeLifecycleRecord('retire-next-page', 'retire-in-next', 'rec_wp14_next'),
+        activeLifecycleRecord('still-active-page', 'current', 'rec_wp14_active'),
+      ],
+      retired_shared_pages: ['deleted-dev-page'],
+    }
+    const devActive = { schema_version: 1, pages: [{ page: 'still-active-page', record: 'rec_wp14_active' }] }
+    const openPrs = [
+      { number: 301, state: 'open', draft: true, user: { id: 41898282 }, base: { ref: 'master', sha: shaDev, repo: { id: 660446555, full_name: 'zilliztech/zdoc' } }, head: { ref: refFor(unitRetiredNext), sha: headRetiredNext, repo: { id: 660446555, full_name: 'zilliztech/zdoc' } }, changed_files: 1 },
+      { number: 302, state: 'open', draft: true, user: { id: 41898282 }, base: { ref: 'master', sha: shaDev, repo: { id: 660446555, full_name: 'zilliztech/zdoc' } }, head: { ref: refFor(unitRetiredDeleted), sha: headRetiredDeleted, repo: { id: 660446555, full_name: 'zilliztech/zdoc' } }, changed_files: 1 },
+      { number: 303, state: 'open', draft: true, user: { id: 41898282 }, base: { ref: 'master', sha: shaDev, repo: { id: 660446555, full_name: 'zilliztech/zdoc' } }, head: { ref: refFor(unitUnproven), sha: headUnproven, repo: { id: 660446555, full_name: 'zilliztech/zdoc' } }, changed_files: 1 },
+    ]
+    const prFiles = new Map<number, { filename: string; status: string }[]>([
+      [301, [{ filename: 'shared-docs/guides/pages/retire-next-page/lock.yaml', status: 'modified' }]],
+      [302, [{ filename: 'shared-docs/guides/pages/deleted-dev-page/lock.yaml', status: 'modified' }]],
+      [303, [{ filename: 'shared-docs/guides/pages/unproven-missing-page/lock.yaml', status: 'modified' }]],
+    ])
+    const mockRead = async (repository: string, path: string) => {
+      if (repository === 'zilliztech/zdoc' && path === '') return { id: 660446555, full_name: 'zilliztech/zdoc', default_branch: 'master' }
+      if (repository === 'milvus-io/milvus-docs' && path === '') return { id: 267273319, full_name: 'milvus-io/milvus-docs' }
+      if (path === '/git/ref/heads/dev') return { ref: 'refs/heads/dev', object: { type: 'commit', sha: shaDev } }
+      if (path === `/contents/packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json?ref=${shaDev}`) {
+        return blobResp('packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json', devSnapshot)
+      }
+      if (path === `/contents/generated/en/manifests/shared-pages/guides/active.json?ref=${shaDev}`) {
+        return blobResp('generated/en/manifests/shared-pages/guides/active.json', devActive)
+      }
+      if (path.startsWith('/pulls?state=open')) return openPrs
+      const prMatch = /^\/pulls\/(\d+)$/.exec(path)
+      if (prMatch) return openPrs.find(p => p.number === Number(prMatch[1]))
+      const filesMatch = /^\/pulls\/(\d+)\/files/.exec(path)
+      if (filesMatch) return prFiles.get(Number(filesMatch[1]))
+      throw new Error(`Unexpected read: ${repository} ${path}`)
+    }
+
+    const discovered = await findRetiredOpenPulls({ read: mockRead })
+    expect(discovered.hasRetiredPrs).toBe(true)
+    expect(discovered.pages.find((p: any) => p.pageId === 'retire-next-page')?.lifecycle).toMatchObject({ state: 'retire', retireReason: 'retire-in-next' })
+    expect(discovered.pages.find((p: any) => p.pageId === 'deleted-dev-page')?.lifecycle).toMatchObject({ state: 'retire', retireReason: 'record-deleted' })
+    // Page absent from active records AND absent from dev retired_shared_pages remains fail-closed unknown!
+    expect(discovered.pages.find((p: any) => p.pageId === 'unproven-missing-page')?.lifecycle).toMatchObject({ state: 'unknown', reasons: ['NO_RECORD_NOT_DELETION'] })
+
+    // Wire discovered retirement plans directly into closeRetiredDrafts + runWithJournal.
+    const livePrs = new Map(openPrs.map(pr => [pr.number, { ...pr, merged: false }]))
+    const posted: { prNumber: number; body: string }[] = []
+    const journal: Record<string, unknown>[] = []
+    const writerOutcome = await runWithJournal(
+      j => closeRetiredDrafts({
+        api: {
+          graph: async () => ({ viewer: { databaseId: 41898282, login: 'github-actions[bot]' } }),
+          rest: async () => { throw new Error('use closeApi') },
+        },
+        contract: { planRetiredPullClosures, closeRetiredUpdatePulls },
+        pages: discovered.pages,
+        pulls: discovered.pulls,
+        journal: j,
+        closeApi: {
+          async getPull(n: number) { return livePrs.get(n) as any },
+          async listComments() { return [] },
+          async commentPull(n: number, body: string) { posted.push({ prNumber: n, body }); return { id: 600 + n } },
+          async closePull(n: number) {
+            const next = { ...livePrs.get(n)!, state: 'closed' as const }
+            livePrs.set(n, next)
+            return next as any
+          },
+        },
+      }),
+      entry => journal.push(entry),
+    )
+    expect(writerOutcome.status).toBe('retired-closed')
+    expect(writerOutcome.outcome.closed.map((c: any) => c.prNumber)).toEqual([301, 302])
+    expect(writerOutcome.decision.skipped).toEqual([{ prNumber: 303, reason: 'LIFECYCLE_UNKNOWN' }])
+    expect(livePrs.get(301)?.state).toBe('closed')
+    expect(livePrs.get(302)?.state).toBe('closed')
+    expect(livePrs.get(303)?.state).toBe('open')
+    expect(posted.map(p => p.prNumber)).toEqual([301, 302])
+    expect(posted[0].body).toContain('RETIRE-IN-NEXT')
+    expect(posted[1].body).toMatch(/deleted/i)
+    expect(journal.some(e => e.state === 'requested' && e.step === 'comment' && e.prNumber === 301)).toBe(true)
+    expect(journal.some(e => e.state === 'requested' && e.step === 'close' && e.prNumber === 302)).toBe(true)
+
+    // Multi-page local-runner isolation [P0-3]: a retired sibling in the same request does NOT hold an active sibling!
+    const isoRoot = tempRoot('wp12-10-3-local-iso-')
+    const repo = join(isoRoot, 'zdoc'), srcRepo = join(isoRoot, 'milvus')
+    initGitRepo(srcRepo, 'v3.0.x')
+    putFile(srcRepo, 'site/en/active.md', '# Active v1\n')
+    const src1 = commitSync(srcRepo, 'source v1')
+    putFile(srcRepo, 'site/en/active.md', '# Active v2\n')
+    const src2 = commitSync(srcRepo, 'source v2')
+    gitSync(srcRepo, 'remote', 'add', 'origin', srcRepo)
+    initGitRepo(repo, 'master')
+    putFile(repo, 'shared-docs/guides/pages/active/lock.yaml', `schema_version: 1\ncurrent: '${src1}'\nnext: '${src1}'\n`)
+    putFile(repo, 'shared-docs/guides/pages/retired/lock.yaml', `schema_version: 1\ncurrent: '${src1}'\nnext: '${src1}'\n`)
+    const masterHead = commitSync(repo, 'master baseline')
+
+    const activeSubject = { kind: 'guides-page' as const, group: 'guides' as const, pageId: 'active' }
+    const retiredSubject = { kind: 'guides-page' as const, group: 'guides' as const, pageId: 'retired' }
+    const bound = bindClosure(
+      {
+        kind: 'shared-update-executable-closure',
+        schemaVersion: 1,
+        hostTcb: { kind: 'host-os-tcb', schemaVersion: 1, policy: 'host-os-tcb-v1', platform: process.platform, release: release(), architecture: process.arch, systemLibraries: 'trusted-host-unmeasured' },
+        entries: [],
+        packageLocators: [],
+        resolutions: [],
+      },
+      { kind: 'shared-update-toolset', schemaVersion: 1, runtime: { name: 'synthetic-local-runtime', version: '1', platform: process.platform, architecture: process.arch }, flags: [], environment: [], dependencies: [] },
+    )
+    const toolsetSha256 = digest('toolset', bound.material)
+    const runtime: LocalUpdateRuntime = {
+      master: masterHead,
+      trustedTools: masterHead,
+      gitBinary: '/usr/bin/git',
+      toolset: bound.material,
+      closureBytes: bound.bytes,
+      async fresh(store) { return store.writeBlob(canonicalBytes({ kind: 'access' })) },
+      async dataPaths() { return ['shared-docs/guides/pages/active/lock.yaml', 'shared-docs/guides/pages/retired/lock.yaml'] },
+      async compare() {},
+      async collect({ base, transaction, evidence }) {
+        const lockPath = 'shared-docs/guides/pages/active/lock.yaml'
+        const beforeBytes = await transaction.blobAt(base.prepared.base, lockPath)
+        const beforeRef = await evidence.writeBlob(beforeBytes)
+        const patched = patchNextLock({
+          subject: activeSubject,
+          before: { path: lockPath, current: src1, next: src1, sha256: beforeRef.sha256 },
+          bytes: beforeBytes,
+          target: src2,
+          mode: '100644',
+        })
+        const afterRef = await evidence.writeBlob(patched.bytes)
+        const emptyRef = await evidence.writeBlob(Buffer.alloc(0))
+        const src1Bytes = await transaction.blobAt(src1, 'site/en/active.md')
+        const src1Ref = await evidence.writeBlob(src1Bytes)
+        const src2Bytes = await transaction.blobAt(src2, 'site/en/active.md')
+        const src2Ref = await evidence.writeBlob(src2Bytes)
+        const inv1 = { entries: [{ path: 'site/en/active.md', sha256: src1Ref.sha256, bytes: src1Ref.bytes }] }
+        const inv2 = { entries: [{ path: 'site/en/active.md', sha256: src2Ref.sha256, bytes: src2Ref.bytes }] }
+        const inv1Ref = await evidence.writeBlob(canonicalBytes(inv1))
+        const inv2Ref = await evidence.writeBlob(canonicalBytes(inv2))
+        const mat = fixtureMaterial({
+          subject: activeSubject,
+          master: masterHead,
+          current: src1,
+          target: src2,
+          members: [{ logicalId: 'active', manualId: 'guides', token: 'shared-active', outputPath: 'content/en/guides/active.mdx', origin: 'upstream', current: true, next: true }],
+        })
+        const semanticProjection = {
+          ...mat.collectedReport.semanticProjection!,
+          source: { ...mat.collectedReport.semanticProjection!.source, repository: srcRepo, track: 'v3.0.x' },
+          upstream: { current: inv1, oldNext: inv1, target: inv2 },
+          toolsetSha256,
+        }
+        const rpt: UpdateReportEnvelope = {
+          ...mat.collectedReport,
+          pins: { ...mat.collectedReport.pins, master: masterHead, dev: masterHead, trustedTools: masterHead, configSnapshot: base.prepared.base, configTreeOid: base.prepared.tree, comparisonConfig: null, toolsetSha256, source: { repository: srcRepo, track: 'v3.0.x', observedTrackHead: src2, current: src1, oldNext: src1, target: src2 } },
+          authority: { ...mat.collectedReport.authority, evidence: [emptyRef] },
+          detail: { ...mat.collectedReport.detail, file: emptyRef },
+          semanticProjection,
+          semanticInputSha256: digest('semantic', semanticProjection),
+        }
+        const rptRef = await evidence.writeBlob(canonicalBytes(rpt))
+        const src1Facts = await transaction.commit(src1)
+        const src2Facts = await transaction.commit(src2)
+        const history = [
+          { oid: src1, parents: src1Facts.parents },
+          { oid: src2, parents: src2Facts.parents },
+        ]
+        const sourceInventories = [
+          { commit: src1, treeOid: src1Facts.tree, inventory: inv1Ref, absentPaths: [] },
+          { commit: src1, treeOid: src1Facts.tree, inventory: inv1Ref, absentPaths: [] },
+          { commit: src2, treeOid: src2Facts.tree, inventory: inv2Ref, absentPaths: [] },
+        ]
+        const ctx = {
+          ...mat,
+          reportBlob: rptRef,
+          collectedReport: rpt,
+          lock: { path: lockPath, before: { blob: beforeRef, text: beforeBytes.toString('utf8') }, preparedNext: { blob: afterRef, text: patched.text } },
+          history,
+          sourceInventories,
+          relevantSource: semanticProjection.upstream,
+        }
+        return { contexts: [ctx], grouping: {}, holds: [], retiredSubjects: [retiredSubject], collectionEvidence: [] }
+      },
+    }
+    const localRunner = createLocalRunnerWithRuntime(runtime)
+    const req = {
+      kind: 'shared-update-local-request' as const, schemaVersion: 1 as const,
+      repository: repo, devRepository: repo, sourceRepository: srcRepo,
+      master: masterHead, dev: masterHead, sourceTarget: src2, comparisonConfig: null,
+      subjects: [activeSubject, retiredSubject], existing: null, lifecycle: null,
+    }
+    const planDir = join(isoRoot, 'plan')
+    const planned = await localRunner.plan(req, planDir)
+    expect(planned.status).toBe('planned')
+    expect(planned.reasons).toEqual([])
+    const snap = JSON.parse(readFileSync(join(planDir, 'snapshot.json'), 'utf8'))
+    expect(snap.retiredSubjects).toEqual([retiredSubject])
+    expect(snap.plans).toHaveLength(1)
+    expect(snap.plans[0].subjects).toEqual([activeSubject])
+
+    const prepDir = join(isoRoot, 'prepared')
+    const prepared = await localRunner.prepare(req, planDir, snap.plans[0].unitKey, prepDir)
+    expect(prepared.status).toBe('prepared')
+    expect(prepared.disposition).toBe('candidate')
+    expect(prepared.candidate).toBeTruthy()
+  }, 45_000)
 
   it('[7-10] ensures community PRs in milvus-docs never run zdoc code or access Cloud credentials', () => {
     // 1. Audit all shared-guides and shared-docs validation workflows: no pull_request_target,
@@ -1277,23 +1622,60 @@ describe('WP12 upstream update acceptance suite', () => {
       expect(replacedImpact.pages[0].sourceImpact.outputChanged).toBe(false)
       expect(replacedImpact.pages[0].sourceImpact.blocks.some(b => b.id === 'connect')).toBe(true)
 
-      // 2 & 3. Upstream change only produces a next-only candidate (no auto-adoption); before PR merge,
-      //        building master's pinned lock keeps serving the original version, never unmerged candidate text.
+      // 2 & 3. Upstream change in unreplaced prose only produces a next-only candidate (no auto-adoption);
+      //        before PR merge, building master's pinned lock keeps serving the original version without unmerged text.
+      await demoWrite(
+        demo.repo,
+        'site/en/build-pipeline.md',
+        sourceText
+          .replace('connect("{{var.cloud.region}}")', 'connect_v2("{{var.cloud.region}}")')
+          .replace('Use {{VAR.Cloud.Product}} in {{var.cloud.region}}.', 'Use {{VAR.Cloud.Product}} in {{var.cloud.region}} UNMERGED_UPSTREAM_MARKER.'),
+      )
+      await demoGit(demo.repo, 'add', '.')
+      await demoGit(demo.repo, 'commit', '-qm', 'Upstream edit including unreplaced prose marker')
+      const unreplacedEditCommit = await demoGit(demo.repo, 'rev-parse', 'HEAD')
+
       const beforeLockBytes = readFileSync(join(demo.sharedDocs, 'pages/build-pipeline/lock.yaml'))
       const beforeLock = parseLock(beforeLockBytes.toString('utf8'))
       expect('errors' in beforeLock).toBe(false)
       if (!('errors' in beforeLock)) {
         expect(beforeLock.lock).toEqual({ schema_version: 1, current: baseCommit, next: baseCommit })
       }
-      const decision = discoverPage(replacedImpact.input.pages[0], replacedImpact.pages[0], { state: 'active', reasons: [] })
-      expect(decision.futureEligible).toBe(true)
-      expect(decision.proposedNext).toEqual({ current: baseCommit, oldNext: baseCommit, next: replacedEditCommit })
+      const unreplacedReader = createBuildReader(demo.repo)
+      try {
+        const unreplacedBuild = async ({ pageId, sharedDocs, observe }: Parameters<NonNullable<Parameters<typeof collectUpdateInputs>[0]['build']>>[0]) => {
+          const runtime = createBuildRuntime({
+            sharedDocs, reader: unreplacedReader,
+            fetcher: new FakeImageFetcher(new Map([[externalImage, imageBytes]])),
+            guides: createGuidesSnapshot(demo.dev),
+            zdoc: new Map(['guides', 'guides-byoc'].map(manual => [manual, createZdocContentReader({ checkout: demo.dev, manualDirectory: `content/en/${manual === 'guides' ? 'guides' : 'byoc'}` })])),
+          })
+          return buildPage({ pageId, sharedDocs, reader: unreplacedReader, md2md: new RealMd2md(), runtime, observe })
+        }
+        const unreplacedImpact = analyzeUpdates(await collectUpdateInputs({
+          versions, reader: unreplacedReader, md2md: new RealMd2md(), build: unreplacedBuild,
+          pages: [{
+            pageId: 'build-pipeline',
+            oldNext: { commit: baseCommit, configuration: config },
+            current: { commit: baseCommit, configuration: config },
+            candidateNext: { commit: unreplacedEditCommit, configuration: config },
+          }],
+        }))
+        expect(unreplacedImpact.pages[0].sourceImpact.outputChanged).toBe(true)
+        const decision = discoverPage(unreplacedImpact.input.pages[0], unreplacedImpact.pages[0], { state: 'active', reasons: [] })
+        expect(decision.futureEligible).toBe(true)
+        expect(decision.proposedNext).toEqual({ current: baseCommit, oldNext: baseCommit, next: unreplacedEditCommit })
 
-      const unmergedMasterBuild = await build({ pageId: 'build-pipeline', sharedDocs: config.sharedDocs, observe: () => {} })
-      expect('errors' in unmergedMasterBuild).toBe(false)
-      if (!('errors' in unmergedMasterBuild)) {
-        expect(unmergedMasterBuild.pages[0].mdx).toContain('connect_cloud("eu-west")')
-        expect(unmergedMasterBuild.pages[0].mdx).not.toContain('connect_v2')
+        // Candidate build WOULD emit UNMERGED_UPSTREAM_MARKER, whereas master's pinned build MUST NOT!
+        expect(unreplacedImpact.input.pages[0].candidateNext.manuals[0].output).toContain('UNMERGED_UPSTREAM_MARKER')
+        const unmergedMasterBuild = await unreplacedBuild({ pageId: 'build-pipeline', sharedDocs: config.sharedDocs, observe: () => {} })
+        expect('errors' in unmergedMasterBuild).toBe(false)
+        if (!('errors' in unmergedMasterBuild)) {
+          expect(unmergedMasterBuild.pages[0].mdx).toContain('connect_cloud("eu-west")')
+          expect(unmergedMasterBuild.pages[0].mdx).not.toContain('UNMERGED_UPSTREAM_MARKER')
+        }
+      } finally {
+        await unreplacedReader.dispose()
       }
 
       // 4. Upstream renames or deletes the named block `connect`:

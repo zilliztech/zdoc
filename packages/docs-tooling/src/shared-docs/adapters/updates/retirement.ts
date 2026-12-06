@@ -1,10 +1,45 @@
+import * as z from 'zod'
+import { parseStrictJson } from '../../core/updates/canonical'
+import { GitShaSchema } from '../../core/updates/envelope'
 import {
+  RepositoryFullNameSchema,
+  retirementCommentMarker,
   RetirementPolicySchema,
   type RetiredPullClosePlan,
   type RetiredPullPageSummary,
   type RetirementPolicy,
 } from '../../core/updates/retirement'
 import { immutable } from '../../core/updates/types'
+
+const MAX_RESPONSE_BYTES = 2 * 1024 * 1024
+const positive = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
+
+const LivePullSnapshotSchema = z.object({
+  number: positive,
+  state: z.enum(['open', 'closed']),
+  merged: z.boolean(),
+  draft: z.boolean(),
+  base: z.object({
+    ref: z.string().min(1).max(256),
+    repo: z.object({ id: positive }),
+  }),
+  head: z.object({
+    ref: z.string().min(1).max(256),
+    sha: GitShaSchema,
+    repo: z.object({ id: positive }),
+  }),
+  user: z.object({ id: positive }),
+})
+
+const PullCommentSchema = z.object({
+  id: positive,
+  body: z.string().max(262144),
+  user: z.object({ id: positive }).nullable().optional(),
+})
+
+const CommentCreatedSchema = z.object({
+  id: positive,
+})
 
 export interface LivePullSnapshot {
   readonly number: number
@@ -16,8 +51,15 @@ export interface LivePullSnapshot {
   readonly user: { readonly id: number }
 }
 
+export interface PullCommentSnapshot {
+  readonly id: number
+  readonly body: string
+  readonly user?: { readonly id: number } | null
+}
+
 export interface RetiredPullCloseApi {
   getPull(prNumber: number): Promise<LivePullSnapshot>
+  listComments?(prNumber: number): Promise<readonly PullCommentSnapshot[]>
   commentPull(prNumber: number, body: string): Promise<{ readonly id: number }>
   closePull(prNumber: number): Promise<LivePullSnapshot>
 }
@@ -27,6 +69,7 @@ export interface ClosedRetiredPull {
   readonly headRef: string
   readonly head: string
   readonly commentId: number
+  readonly commentReused?: boolean
   readonly pages: readonly RetiredPullPageSummary[]
 }
 
@@ -36,9 +79,38 @@ export interface RetiredPullCloseOutcome {
   readonly held: readonly { readonly prNumber: number; readonly reason: string }[]
 }
 
+const CLOSED_ERROR_CODE = /^(?:ENDPOINT_INVALID|CREDENTIAL_UNAVAILABLE|INVALID_PR_NUMBER|INVALID_RETIREMENT_COMMENT|RESPONSE_LIMIT|RETIREMENT_API_HTTP_[1-5][0-9]{2}|RETIREMENT_TRANSPORT_ERROR|RETIREMENT_INVALID_JSON|RETIREMENT_COMMENTS_PAGINATED)$/
+
 function assertPositiveInt(value: number, code: string): number {
   if (!Number.isSafeInteger(value) || value <= 0) throw new Error(code)
   return value
+}
+
+async function readBoundedBytes(response: Response, limit: number): Promise<Uint8Array> {
+  if (!response.body) {
+    return new Uint8Array(0)
+  }
+  const reader = response.body.getReader()
+  const chunks: Uint8Array[] = []
+  let total = 0
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      if (!value) continue
+      total += value.byteLength
+      if (total > limit) {
+        await reader.cancel().catch(() => {})
+        throw new Error('RESPONSE_LIMIT')
+      }
+      chunks.push(value)
+    }
+  } catch (error) {
+    if (error instanceof Error && error.message === 'RESPONSE_LIMIT') throw error
+    await reader.cancel().catch(() => {})
+    throw new Error('RETIREMENT_TRANSPORT_ERROR')
+  }
+  return Buffer.concat(chunks, total)
 }
 
 /** Scoped GitHub REST client restricted to reading, commenting on, and closing pull requests in one repo. */
@@ -47,57 +119,93 @@ export function createRetiredPullCloseApi(options: {
   readonly token?: string
   readonly fetchImpl?: typeof fetch
 }): RetiredPullCloseApi {
-  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(options.repositoryFullName)) {
+  if (!RepositoryFullNameSchema.safeParse(options.repositoryFullName).success) {
     throw new Error('ENDPOINT_INVALID')
   }
   const token = options.token ?? process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN
   const http = options.fetchImpl ?? fetch
   const prefix = `/repos/${options.repositoryFullName}`
 
-  async function call<T>(method: 'GET' | 'POST' | 'PATCH', suffix: string, expectedStatus: number, payload?: unknown): Promise<T> {
+  async function call<T>(
+    method: 'GET' | 'POST' | 'PATCH',
+    suffix: string,
+    expectedStatus: number,
+    payload?: unknown,
+    query = '',
+  ): Promise<{ value: T; headers: Headers }> {
     if (!token) throw new Error('CREDENTIAL_UNAVAILABLE')
-    const url = new URL(prefix + suffix, 'https://api.github.com')
+    const url = new URL(prefix + suffix + query, 'https://api.github.com')
     if (url.origin !== 'https://api.github.com' || url.pathname !== prefix + suffix) {
       throw new Error('ENDPOINT_INVALID')
     }
-    const response = await http(url, {
-      method,
-      redirect: 'error',
-      signal: AbortSignal.timeout(30_000),
-      headers: {
-        Accept: 'application/vnd.github+json',
-        Authorization: `Bearer ${token}`,
-        'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'zdoc-shared-update-retirement',
-        ...(payload === undefined ? {} : { 'Content-Type': 'application/json' }),
-      },
-      ...(payload === undefined ? {} : { body: JSON.stringify(payload) }),
-    })
+    let response: Response
+    try {
+      response = await http(url, {
+        method,
+        redirect: 'error',
+        signal: AbortSignal.timeout(30_000),
+        headers: {
+          Accept: 'application/vnd.github+json',
+          Authorization: `Bearer ${token}`,
+          'X-GitHub-Api-Version': '2022-11-28',
+          'User-Agent': 'zdoc-shared-update-retirement',
+          ...(payload === undefined ? {} : { 'Content-Type': 'application/json' }),
+        },
+        ...(payload === undefined ? {} : { body: JSON.stringify(payload) }),
+      })
+    } catch (error) {
+      if (error instanceof Error && CLOSED_ERROR_CODE.test(error.message)) throw error
+      throw new Error('RETIREMENT_TRANSPORT_ERROR')
+    }
     if (response.status !== expectedStatus) {
-      throw new Error(`RETIREMENT_API_HTTP_${response.status}`)
+      await response.body?.cancel().catch(() => {})
+      const status = Number.isSafeInteger(response.status) && response.status >= 100 && response.status <= 599
+        ? response.status
+        : 500
+      throw new Error(`RETIREMENT_API_HTTP_${status}`)
     }
-    const text = await response.text()
-    if (Buffer.byteLength(text, 'utf8') > 2 * 1024 * 1024) {
-      throw new Error('RESPONSE_LIMIT')
+    const bytes = await readBoundedBytes(response, MAX_RESPONSE_BYTES)
+    try {
+      return { value: parseStrictJson(bytes) as T, headers: response.headers }
+    } catch {
+      throw new Error('RETIREMENT_INVALID_JSON')
     }
-    return JSON.parse(text) as T
   }
 
   return {
-    getPull(prNumber) {
+    async getPull(prNumber) {
       const n = assertPositiveInt(prNumber, 'INVALID_PR_NUMBER')
-      return call<LivePullSnapshot>('GET', `/pulls/${n}`, 200)
+      const { value } = await call<unknown>('GET', `/pulls/${n}`, 200)
+      const parsed = LivePullSnapshotSchema.safeParse(value)
+      if (!parsed.success) throw new Error('RETIREMENT_LIVE_PR_INVALID')
+      return parsed.data
     },
-    commentPull(prNumber, body) {
+    async listComments(prNumber) {
+      const n = assertPositiveInt(prNumber, 'INVALID_PR_NUMBER')
+      const { value, headers } = await call<unknown>('GET', `/issues/${n}/comments`, 200, undefined, '?per_page=100')
+      if (/rel="next"/.test(headers.get('link') ?? '')) {
+        throw new Error('RETIREMENT_COMMENTS_PAGINATED')
+      }
+      const parsed = z.array(PullCommentSchema).max(100).safeParse(value)
+      if (!parsed.success) throw new Error('RETIREMENT_COMMENTS_INVALID')
+      return parsed.data
+    },
+    async commentPull(prNumber, body) {
       const n = assertPositiveInt(prNumber, 'INVALID_PR_NUMBER')
       if (typeof body !== 'string' || !body.trim() || Buffer.byteLength(body, 'utf8') > 65536) {
         throw new Error('INVALID_RETIREMENT_COMMENT')
       }
-      return call<{ readonly id: number }>('POST', `/issues/${n}/comments`, 201, { body })
+      const { value } = await call<unknown>('POST', `/issues/${n}/comments`, 201, { body })
+      const parsed = CommentCreatedSchema.safeParse(value)
+      if (!parsed.success) throw new Error('RETIREMENT_COMMENT_FAILED')
+      return parsed.data
     },
-    closePull(prNumber) {
+    async closePull(prNumber) {
       const n = assertPositiveInt(prNumber, 'INVALID_PR_NUMBER')
-      return call<LivePullSnapshot>('PATCH', `/pulls/${n}`, 200, { state: 'closed' })
+      const { value } = await call<unknown>('PATCH', `/pulls/${n}`, 200, { state: 'closed' })
+      const parsed = LivePullSnapshotSchema.safeParse(value)
+      if (!parsed.success) throw new Error('RETIREMENT_CLOSE_READBACK_MISMATCH')
+      return parsed.data
     },
   }
 }
@@ -107,19 +215,34 @@ export async function closeRetiredUpdatePulls(input: {
   readonly policy: RetirementPolicy
   readonly plans: readonly RetiredPullClosePlan[]
   readonly api: RetiredPullCloseApi
+  readonly onBeforeMutation?: (kind: 'comment' | 'close', prNumber: number) => void
 }): Promise<RetiredPullCloseOutcome> {
   const policy = RetirementPolicySchema.parse(input.policy) as RetirementPolicy
+  const seenPrNumbers = new Set<number>()
+  for (const plan of input.plans) {
+    assertPositiveInt(plan.prNumber, 'INVALID_PR_NUMBER')
+    if (seenPrNumbers.has(plan.prNumber)) {
+      throw new Error('DUPLICATE_PULL_NUMBER')
+    }
+    seenPrNumbers.add(plan.prNumber)
+  }
+
   const closed: ClosedRetiredPull[] = []
   const skipped: { prNumber: number; reason: string }[] = []
   const held: { prNumber: number; reason: string }[] = []
 
   for (const plan of input.plans) {
-    assertPositiveInt(plan.prNumber, 'INVALID_PR_NUMBER')
-    if (!plan.commentBody.trim() || Buffer.byteLength(plan.commentBody, 'utf8') > 65536) {
+    if (typeof plan.commentBody !== 'string' || !plan.commentBody.trim() || Buffer.byteLength(plan.commentBody, 'utf8') > 65536) {
       held.push({ prNumber: plan.prNumber, reason: 'INVALID_RETIREMENT_COMMENT' })
       continue
     }
-    const live = await input.api.getPull(plan.prNumber)
+    const rawLive = await input.api.getPull(plan.prNumber)
+    const parsedLive = LivePullSnapshotSchema.safeParse(rawLive)
+    if (!parsedLive.success) {
+      held.push({ prNumber: plan.prNumber, reason: 'RETIREMENT_LIVE_PR_INVALID' })
+      continue
+    }
+    const live = parsedLive.data
     if (live.number !== plan.prNumber) {
       held.push({ prNumber: plan.prNumber, reason: 'PR_IDENTITY_MISMATCH' })
       continue
@@ -129,8 +252,8 @@ export async function closeRetiredUpdatePulls(input: {
       continue
     }
     if (
-      live.base?.repo?.id !== policy.repositoryId ||
-      live.head?.repo?.id !== policy.repositoryId
+      live.base.repo.id !== policy.repositoryId ||
+      live.head.repo.id !== policy.repositoryId
     ) {
       held.push({ prNumber: plan.prNumber, reason: 'PR_FOREIGN_OR_FORK_REPOSITORY' })
       continue
@@ -150,22 +273,65 @@ export async function closeRetiredUpdatePulls(input: {
       held.push({ prNumber: plan.prNumber, reason: 'PR_HEAD_SHA_CHANGED' })
       continue
     }
-    if (live.user?.id !== policy.writerActorId) {
+    if (live.user.id !== policy.writerActorId) {
       held.push({ prNumber: plan.prNumber, reason: 'PR_ACTOR_NOT_WRITER' })
       continue
     }
 
-    const comment = await input.api.commentPull(plan.prNumber, plan.commentBody)
-    assertPositiveInt(comment?.id, 'RETIREMENT_COMMENT_FAILED')
-    const afterClose = await input.api.closePull(plan.prNumber)
-    if (afterClose.number !== plan.prNumber || afterClose.state !== 'closed') {
+    let commentId: number | null = null
+    let commentReused = false
+    if (typeof input.api.listComments === 'function') {
+      const rawComments = await input.api.listComments(plan.prNumber)
+      const parsedComments = z.array(PullCommentSchema).max(100).safeParse(rawComments)
+      if (!parsedComments.success) {
+        held.push({ prNumber: plan.prNumber, reason: 'RETIREMENT_COMMENTS_INVALID' })
+        continue
+      }
+      const marker = retirementCommentMarker(plan.unitKey, plan.head)
+      const existing = parsedComments.data.find(
+        comment =>
+          comment.user?.id === policy.writerActorId &&
+          (comment.body === plan.commentBody || comment.body.includes(marker)),
+      )
+      if (existing) {
+        commentId = existing.id
+        commentReused = true
+      }
+    }
+
+    if (commentId === null) {
+      input.onBeforeMutation?.('comment', plan.prNumber)
+      const rawComment = await input.api.commentPull(plan.prNumber, plan.commentBody)
+      const parsedComment = CommentCreatedSchema.safeParse(rawComment)
+      if (!parsedComment.success) {
+        throw new Error('RETIREMENT_COMMENT_FAILED')
+      }
+      commentId = parsedComment.data.id
+    }
+
+    input.onBeforeMutation?.('close', plan.prNumber)
+    const rawAfterClose = await input.api.closePull(plan.prNumber)
+    const parsedAfterClose = LivePullSnapshotSchema.safeParse(rawAfterClose)
+    if (!parsedAfterClose.success) {
+      throw new Error('RETIREMENT_CLOSE_READBACK_MISMATCH')
+    }
+    const afterClose = parsedAfterClose.data
+    if (afterClose.merged) {
+      throw new Error('RETIREMENT_CLOSE_CONCURRENT_MERGE')
+    }
+    if (
+      afterClose.number !== plan.prNumber ||
+      afterClose.state !== 'closed' ||
+      afterClose.head.sha !== plan.head
+    ) {
       throw new Error('RETIREMENT_CLOSE_READBACK_MISMATCH')
     }
     closed.push({
       prNumber: plan.prNumber,
       headRef: plan.headRef,
       head: plan.head,
-      commentId: comment.id,
+      commentId,
+      ...(commentReused ? { commentReused: true } : {}),
       pages: plan.pages,
     })
   }

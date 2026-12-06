@@ -99,9 +99,9 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
     }
     // The method is success-only evidence; final requested-page classification
     // still has to verify freshness and the configured output targets.
-    producerAuthentication = evidence.identity.producerAuthentication
-    delete evidence.identity.producerAuthentication
-    pins.lifecycle = { ...evidence.identity, reasons: evidence.reasons, generatedAt: evidence.generatedAt }
+    const { producerAuthentication: extractedAuth, ...lifecycleIdentity } = evidence.identity
+    producerAuthentication = extractedAuth
+    pins.lifecycle = { ...lifecycleIdentity, reasons: evidence.reasons, generatedAt: evidence.generatedAt }
     const first = options.proveIndependentPage && !options.pages ? inventory.find(item => item.pageId === options.lifecyclePage) : undefined
     const order = first ? [first, ...inventory.filter(item => item !== first)] : inventory
     const members = first ? [...configuration.sharedDocs.pages].flatMap(([pageId, item]) => item.config.publish.map(target => ({pageId, ...target}))) : []
@@ -118,6 +118,7 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
         item.proposedNext = null
         item.futureEligible = false
         item.reasons = ['LIFECYCLE_RETIRE', item.lifecycle.retireReason === 'record-deleted' ? 'RECORD_DELETED' : 'RETIRE_IN_NEXT']
+        if (item === first) scope = { independent: true, peers: new Set() }
         continue
       }
       try {

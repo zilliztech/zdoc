@@ -526,25 +526,175 @@ export async function inspectBatchWriterScope({ token, read = githubReader(token
   return {status:reasons.length ? 'held' : 'clear', historyVerified:historyReasons.length === 0, reasons}
 }
 
-export async function discover({ token, read = githubReader(token), ownedHead, ownedStage, ownedPull,
+const pageIdPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const guidesLockPathPattern = /^shared-docs\/guides\/pages\/([a-z0-9]+(?:-[a-z0-9]+)*)\/lock\.yaml$/
+const publishedSnapshotPath = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
+const activeStatePath = 'generated/en/manifests/shared-pages/guides/active.json'
+
+function computeGuidesUnitKey(pageIds) {
+  const subjects = [...pageIds].sort().map(pageId => ({ group: 'guides', kind: 'guides-page', pageId }))
+  const digest = createHash('sha256').update(JSON.stringify(subjects)).digest('hex')
+  return 'guides:' + digest
+}
+
+function computePageTargetRef(pageId) {
+  const unitKey = computeGuidesUnitKey([pageId])
+  return 'shared-update/' + createHash('sha256').update(JSON.stringify({ kind: 'remote-unit', unitKey })).digest('hex')
+}
+
+async function readDevJson(read, commit, path, maxBytes, optional = false) {
+  try {
+    const bytes = await pinnedBlob(read, commit, path, maxBytes)
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+  } catch (error) {
+    if (optional && error instanceof Error && /^GITHUB_READ_FAILED 404\b/.test(error.message)) return null
+    throw error
+  }
+}
+
+/** Read-only discovery of open writer-owned shared-update PRs whose pages are proven retired on dev. */
+export async function findRetiredOpenPulls({ token, read = githubReader(token), dev: expectedDev } = {}) {
+  await assertRepositories(read)
+  const dev = expectedDev ?? await branch(read, zdoc, 'dev')
+  check(sha(dev), 'INVALID_BRANCH_REF')
+  const [snapshot, activeState, open] = await Promise.all([
+    readDevJson(read, dev, publishedSnapshotPath, 16 * 1024 * 1024, false),
+    readDevJson(read, dev, activeStatePath, 4 * 1024 * 1024, true),
+    openPulls(read),
+  ])
+  check(snapshot && typeof snapshot === 'object' && Array.isArray(snapshot.records), 'INVALID_DEV_SNAPSHOT')
+  const retiredSharedSet = new Set(
+    Array.isArray(snapshot.retired_shared_pages)
+      ? snapshot.retired_shared_pages.filter(id => typeof id === 'string' && pageIdPattern.test(id))
+      : [],
+  )
+  const activePageSet = new Set(
+    Array.isArray(activeState?.pages)
+      ? activeState.pages.map(entry => entry?.page).filter(id => typeof id === 'string' && pageIdPattern.test(id))
+      : [],
+  )
+  const candidatePulls = []
+  const referencedPageIds = new Set()
+  for (const pr of open) {
+    if (pr.base?.repo?.id !== zdocId || pr.head?.repo?.id !== zdocId || pr.base.ref !== 'master') continue
+    if (!pr.head.ref.startsWith('shared-update/') || pr.user?.id !== 41898282) continue
+    const detail = await read(zdoc, `/pulls/${pr.number}`)
+    check(pullKey(detail) === pullKey(pr), 'OPEN_PR_CHANGED')
+    if (!Number.isSafeInteger(detail.changed_files) || detail.changed_files < 1 || detail.changed_files > 64) continue
+    const files = await list(read, `/pulls/${pr.number}/files`, 64)
+    if (files.length !== detail.changed_files) continue
+    const pageIds = []
+    let allGuidesLocks = true
+    for (const file of files) {
+      const m = guidesLockPathPattern.exec(file.filename ?? '')
+      if (!m || file.status !== 'modified' || file.previous_filename !== undefined) {
+        allGuidesLocks = false
+        break
+      }
+      pageIds.push(m[1])
+    }
+    if (!allGuidesLocks || new Set(pageIds).size !== pageIds.length) continue
+    const sortedIds = [...pageIds].sort()
+    const subjects = sortedIds.map(pageId => ({ kind: 'guides-page', group: 'guides', pageId }))
+    const unitKey = computeGuidesUnitKey(sortedIds)
+    if (!/^shared-update\/[0-9a-f]{64}$/.test(pr.head.ref)) continue
+    for (const id of sortedIds) referencedPageIds.add(id)
+    candidatePulls.push({
+      number: pr.number,
+      repositoryId: zdocId,
+      baseRepositoryId: pr.base.repo.id,
+      headRepositoryId: pr.head.repo.id,
+      baseRef: pr.base.ref,
+      headRef: pr.head.ref,
+      head: pr.head.sha,
+      state: 'open',
+      draft: Boolean(pr.draft),
+      actorId: pr.user.id,
+      unitKey,
+      subjects,
+    })
+  }
+  const pages = [...referencedPageIds].sort().map(pageId => {
+    const matches = snapshot.records.filter(row => row?.slug === pageId || row?.shared_page?.page === pageId)
+    if (matches.length === 1 && matches[0].release_channel === 'retire-in-next') {
+      const recordId = typeof matches[0].record_id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(matches[0].record_id)
+        ? matches[0].record_id
+        : undefined
+      return {
+        pageId,
+        lifecycle: {
+          state: 'retire',
+          retireReason: 'retire-in-next',
+          ...(recordId ? { recordId } : {}),
+          retainedSource: 'shared-page',
+          reasons: [],
+        },
+      }
+    }
+    if (matches.length === 0 && retiredSharedSet.has(pageId) && !activePageSet.has(pageId)) {
+      return {
+        pageId,
+        lifecycle: {
+          state: 'retire',
+          retireReason: 'record-deleted',
+          reasons: [],
+        },
+      }
+    }
+    if (matches.length === 1 && ['current', 'next'].includes(matches[0].release_channel)) {
+      return {
+        pageId,
+        lifecycle: {
+          state: 'active',
+          channel: matches[0].release_channel,
+          retainedSource: 'shared-page',
+          reasons: [],
+        },
+      }
+    }
+    return {
+      pageId,
+      lifecycle: {
+        state: 'unknown',
+        reasons: ['NO_RECORD_NOT_DELETION'],
+      },
+    }
+  })
+  const retiredPageSet = new Set(pages.filter(p => p.lifecycle.state === 'retire').map(p => p.pageId))
+  const hasRetiredPrs = candidatePulls.some(pr => pr.subjects.every(subject => retiredPageSet.has(subject.pageId)))
+  return { dev, pages, pulls: candidatePulls, hasRetiredPrs }
+}
+
+export async function discover({ token, read = githubReader(token), page: requestedPage, sourceSha: requestedSourceSha,
+  ownedHead, ownedStage, ownedPull,
   runId = Number(process.env.GITHUB_RUN_ID), runNumber = Number(process.env.GITHUB_RUN_NUMBER) } = {}) {
+  const targetPage = requestedPage && requestedPage.length > 0 ? requestedPage : page
+  check(typeof targetPage === 'string' && targetPage.length <= 128 && pageIdPattern.test(targetPage), 'INVALID_PILOT_PAGE')
+  const targetDirectory = `shared-docs/guides/pages/${targetPage}/`
+  const targetLockFile = `${targetDirectory}lock.yaml`
+  const scope = targetPage === page
+    ? pilotScope
+    : { directories: [targetDirectory], locks: new Set([targetLockFile]), targetRef: computePageTargetRef(targetPage) }
   await assertRepositories(read)
   const [master, dev, sourceHead] = await livePins(read)
-  const [config, lock] = await Promise.all([configFile(read, master, 'shared-docs/guides/source.yaml'), configFile(read, master, lockFile)])
+  const sourceTarget = requestedSourceSha && requestedSourceSha.length > 0 ? requestedSourceSha : sourceHead
+  check(sha(sourceTarget), 'INVALID_SOURCE_SHA')
+  const [config, lock] = await Promise.all([configFile(read, master, 'shared-docs/guides/source.yaml'), configFile(read, master, targetLockFile)])
   // This dependency-free fixed-scope gate recognizes only the reviewed config/lock forms.
   check(/^schema_version: 1\nrepository: https:\/\/github\.com\/milvus-io\/milvus-docs\ntrack: v3\.0\.x\n?$/.test(config), 'UNRECOGNIZED_SOURCE_CONFIG')
   const match = /^schema_version: 1\ncurrent: ([a-f0-9]{40})\nnext: ([a-f0-9]{40})\n?$/.exec(lock)
   check(match && sha(match[1]) && sha(match[2]), 'UNRECOGNIZED_PAGE_LOCK')
   const [, current, next] = match
-  const reasons = await overlapReasons(read, ownedHead, ownedStage, ownedPull, pilotScope)
+  const reasons = await overlapReasons(read, ownedHead, ownedStage, ownedPull, scope)
   const historyReasons = await writerHistory(read, runId, runNumber, master)
   reasons.push(...historyReasons)
   await assertAncestor(read, current, next)
-  await assertAncestor(read, next, sourceHead)
+  await assertAncestor(read, next, sourceTarget)
+  if (sourceTarget !== sourceHead) await assertAncestor(read, sourceTarget, sourceHead)
   check(JSON.stringify([master, dev, sourceHead]) === JSON.stringify(await livePins(read)), 'DISCOVERY_PINS_CHANGED')
   // Even if the page file last changed earlier, its referenced fragments may have changed at the tip.
-  return { schemaVersion: 1, page, master, dev, sourceTrack: track, sourceHead, sourceTarget: sourceHead, current, next,
-    historyVerified: historyReasons.length === 0, status: reasons.length ? 'held' : next === sourceHead ? 'unchanged' : 'candidate', reasons }
+  return { schemaVersion: 1, page: targetPage, master, dev, sourceTrack: track, sourceHead, sourceTarget, current, next,
+    historyVerified: historyReasons.length === 0, status: reasons.length ? 'held' : next === sourceTarget ? 'unchanged' : 'candidate', reasons }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -563,9 +713,25 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       appendFileSync(env.GITHUB_OUTPUT, 'history_verified=' + historyVerified + '\n')
       appendFileSync(env.GITHUB_STEP_SUMMARY, historyVerified ? 'Earlier writer attempts verified.\n' :
         'Batch preparation paused (' + reasons.join(', ') + ').\n')
+    } else if (process.argv.length === 3 && process.argv[2] === '--check-retired') {
+      check(env.GITHUB_ACTIONS === 'true' && env.GITHUB_SERVER_URL === 'https://github.com' &&
+        env.GITHUB_API_URL === 'https://api.github.com' && env.GITHUB_REPOSITORY === zdoc &&
+        env.GITHUB_REPOSITORY_ID === String(zdocId) && env.GITHUB_REF === 'refs/heads/master' &&
+        env.GITHUB_WORKFLOW_SHA === env.GITHUB_SHA &&
+        env.GITHUB_WORKFLOW_REF === zdoc + '/' + workflowPath + '@refs/heads/master' &&
+        ['discover', 'preview_batch'].includes(env.GITHUB_JOB) && env.GITHUB_RUN_ATTEMPT === '1', 'RETIREMENT_DISCOVERY_CONTEXT')
+      const retired = await findRetiredOpenPulls({ token: env.GH_TOKEN })
+      appendFileSync(env.GITHUB_OUTPUT, 'has_retired_prs=' + retired.hasRetiredPrs + '\n')
+      if (retired.hasRetiredPrs) {
+        appendFileSync(env.GITHUB_STEP_SUMMARY, 'Found open upstream-update PRs for retired pages.\n')
+      }
     } else {
       check(process.argv.length === 2, 'DISCOVERY_INVALID_ARGUMENTS')
-      console.log(JSON.stringify(await discover({ token:env.GH_TOKEN })))
+      console.log(JSON.stringify(await discover({
+        token: env.GH_TOKEN,
+        page: env.PILOT_PAGE || undefined,
+        sourceSha: env.PILOT_SOURCE_SHA || undefined,
+      })))
     }
   } catch (error) {
     console.error(error.message)

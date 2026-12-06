@@ -640,7 +640,15 @@ export async function createBatchDraft({api,candidate,fresh,form,verify,journal,
     candidate:k,seal:s,...signed,stage,targetRef,groupSha256:manifest.groupSha256}
 }
 
-export async function closeRetiredDrafts({api,contract,pages,pulls,journal}) {
+export function retireWriterContext(env) {
+  const job = workflowContext(env)
+  need(env.GITHUB_REF_PROTECTED === 'true', 'Retirement writer requires protected master')
+  return {...job, runNumber: number(env.GITHUB_RUN_NUMBER)}
+}
+
+export async function closeRetiredDrafts({api,contract,pages,pulls,journal,closeApi}) {
+  const viewer = (await api.graph('query{viewer{databaseId login}}')).viewer
+  need(viewer?.databaseId === bot && viewer.login === 'github-actions[bot]', 'Writer identity mismatch')
   const policy = {
     repositoryId:repoId,
     repositoryFullName:repo,
@@ -649,20 +657,30 @@ export async function closeRetiredDrafts({api,contract,pages,pulls,journal}) {
     allowedHeadPrefixes:['shared-update/'],
   }
   const decision = contract.planRetiredPullClosures({policy,pages,pulls})
-  const closeApi = {
+  const executorApi = closeApi ?? {
     getPull: prNumber => api.rest('/pulls/' + number(prNumber)),
+    listComments: prNumber => api.rest('/issues/' + number(prNumber) + '/comments?per_page=100'),
     commentPull: (prNumber,body) => api.rest('/issues/' + number(prNumber) + '/comments','POST',{body},201),
     closePull: prNumber => api.rest('/pulls/' + number(prNumber),'PATCH',{state:'closed'},200),
   }
   if (typeof journal === 'function') {
     journal({operation:'close-retired-pulls',state:'planned',count:decision.close.length,skipped:decision.skipped.length})
   }
-  const outcome = await contract.closeRetiredUpdatePulls({policy,plans:decision.close,api:closeApi})
+  const outcome = await contract.closeRetiredUpdatePulls({
+    policy,
+    plans:decision.close,
+    api:executorApi,
+    onBeforeMutation:(step,prNumber) => {
+      if (typeof journal === 'function') {
+        journal({operation:'close-retired-pulls',state:'requested',step,prNumber})
+      }
+    },
+  })
   if (typeof journal === 'function') {
     journal({operation:'close-retired-pulls',state:'completed',closed:outcome.closed.map(item => item.prNumber),
       skipped:outcome.skipped.length,held:outcome.held.length})
   }
-  return {decision,outcome}
+  return {status:outcome.closed.length ? 'retired-closed' : 'retired-noop',decision,outcome}
 }
 
 // A successful hold is possible only while every outbound operation was read-only.
@@ -676,6 +694,15 @@ export async function runWithJournal(work, append) {
   journal({state:'started'})
   try {
     const result = await work(journal)
+    if (result.status === 'retired-noop' && !requested) {
+      journal({state:'completed',mutationRequested:false,status:'retired-noop'})
+      return result
+    }
+    if (result.status === 'retired-closed') {
+      need(requested, 'Missing confirmed retirement mutation')
+      journal({state:'retired-closed',closed:result.outcome?.closed?.map(item => item.prNumber) ?? []})
+      return result
+    }
     need(requested && result.status === 'created', 'Missing confirmed draft')
     journal({state:'created',prNumber:result.prNumber,seal:result.seal})
     return result
@@ -695,7 +722,7 @@ async function main() {
   const token = process.env.GH_TOKEN, workspace = process.env.GITHUB_WORKSPACE, temp = process.env.RUNNER_TEMP
   const dest = process.env.WRITER_OUTPUT
   const mode = process.env.SHARED_GUIDES_WRITER_MODE ?? 'pilot'
-  need(['pilot','batch'].includes(mode), 'Invalid writer mode')
+  need(['pilot','batch','retire'].includes(mode), 'Invalid writer mode')
   need(workspace === process.cwd() && resolve(temp) === temp && dest === join(temp,'shared-guides-writer'), 'Invalid job paths or token')
   mkdirSync(dest,{mode:0o700})
   const append = entry => appendFileSync(join(dest,'journal.ndjson'),JSON.stringify({run:process.env.GITHUB_RUN_ID,
@@ -704,12 +731,22 @@ async function main() {
     archiveSha256:mode === 'pilot' ? process.env.PREPARE_ARTIFACT_DIGEST : undefined,...entry}) + '\n',{mode:0o600})
   const write = (name,bytes) => writeFileSync(join(dest,name),bytes,{flag:'wx',mode:0o600})
   const result = await runWithJournal(async journal => {
-    const ctx = mode === 'batch' ? batchWriterContext(process.env) : context(process.env)
+    const ctx = mode === 'batch' ? batchWriterContext(process.env) : mode === 'retire' ? retireWriterContext(process.env) : context(process.env)
     need(typeof token === 'string' && token.length > 0, 'Job token unavailable')
     const contract = await import(pathToFileURL(join(temp,'writer-contract.mjs')))
-    const {discover,inspectBatchWriterScope} = await import('./discover.mjs')
+    const {discover,findRetiredOpenPulls,inspectBatchWriterHistory,inspectBatchWriterScope} = await import('./discover.mjs')
     const git = gitReader(workspace,mkdtempSync(join(temp,'shared-guides-objects-')))
     need(git.head === ctx.master, 'Writer checkout differs from workflow head')
+    if (mode === 'retire') {
+      const history = await inspectBatchWriterHistory({token,master:ctx.master,event:ctx.event,runId:ctx.run,runNumber:ctx.runNumber})
+      need(history.historyVerified, 'Retirement writer paused: ' + history.reasons.join(','))
+      const retired = await findRetiredOpenPulls({token})
+      const api = apiClient(token)
+      const closeApi = contract.createRetiredPullCloseApi({repositoryFullName:repo,token})
+      const closed = await closeRetiredDrafts({api,contract,pages:retired.pages,pulls:retired.pulls,journal,closeApi})
+      write('retirement.json',contract.canonicalBytes({status:closed.status,dev:retired.dev,decision:closed.decision,outcome:closed.outcome}))
+      return closed
+    }
     const transport = contract.createRemoteTransport({repositoryFullName:repo,token})
     if (mode === 'batch') {
       const {witness,artifact,digest,handoffDigest,acceptedMaster,acceptedRun,recheckAcceptance} = await inspectPreparedBatch(contract,transport,ctx,git)
@@ -772,6 +809,12 @@ async function main() {
     write('held.json',JSON.stringify(result) + '\n')
     console.log('Held before requesting any GitHub mutation: ' + result.reason)
     summary = 'Held before requesting any GitHub mutation. The retained writer journal contains the reason.'
+  } else if (result.status === 'retired-closed' || result.status === 'retired-noop') {
+    const closedNumbers = result.outcome?.closed?.map(item => '#' + item.prNumber) ?? []
+    console.log('Retirement closure finished: ' + result.status + (closedNumbers.length ? ' (' + closedNumbers.join(', ') + ')' : ''))
+    summary = closedNumbers.length
+      ? 'Closed retired upstream-update PRs: ' + closedNumbers.join(', ') + '.'
+      : 'No open upstream-update PRs required retirement closure.'
   } else {
     console.log('Created draft ' + result.url)
     summary = 'Created [Draft PR #' + result.prNumber + '](' + result.url + ') at `' + result.seal + '`.'
