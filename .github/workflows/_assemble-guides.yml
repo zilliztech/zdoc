@@ -176,7 +176,14 @@ jobs:
         env:
           DOCS_BUILD_ENV: uat
           IMAGE_BED_URL: ${{ inputs.site == 'zh-CN' && vars.ZH_CN_IMAGE_BED_URL || vars.IMAGE_BED_URL }}
+          DOCS_TOOLING_SHARED_MASTER_SHA: ${{ inputs.master_sha }}
+          DOCS_TOOLING_SHARED_DEV_SHA: ${{ inputs.dev_baseline_sha }}
           NO_UPDATE_NOTIFIER: '1'
+      - name: Stage localized Chinese Guides fallbacks for publication
+        run: |
+          if [[ "$ZDOC_SITE" == "zh-CN" && -d tmp/docs-tooling/zh-CN/localized-pages/guides ]]; then
+            node scripts/docs-workflow/guides-localized-sources.js --operation stage --workspace "$GITHUB_WORKSPACE" --master-sha "${{ inputs.master_sha }}" --dev-baseline-sha "${{ inputs.dev_baseline_sha }}"
+          fi
       - name: Publish assembled Guides through docs-tooling
         run: |
           pnpm docs-tooling publish-group --site "${{ inputs.site }}" --group guides --stage validate

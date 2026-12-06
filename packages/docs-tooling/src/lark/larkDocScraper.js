@@ -4,6 +4,7 @@ const { auditCanonicalLinks, canonicalRecordsFrom, contentLinkTarget, sourceOwne
 const { guidesPlacementType, guidesCanonicalIsPublishable, guidesRecordChapter } = require('./guidesBaseRecordSemantics')
 const { guidesTableSlug } = require('./guidesTableSlugs')
 const {routeForRecord, sourceFieldsForRecord} = require('./sharedPageRouting')
+const {isLocalizedRoutingContext, recordPageUrl} = require('./localizedPageRouting')
 const { isRenderableCanonicalSource } = require('./sourceCompleteness')
 const fs = require('fs')
 const node_path = require('path')
@@ -1299,18 +1300,24 @@ class larkDocScraper {
             const titleMatches = Array.from(new Set(Array.from(sources.values())))
                 .filter(source => !source.base_nav_virtual && (source.title === title || source.name === title))
             const sharedSource = sourceRoute.kind === 'shared-page'
+            const localizedSource = sourceRoute.kind === 'localized-page'
             const invalidSource = placementType === 'canonical' && sourceRoute.kind === 'invalid'
-            const existingSource = sharedSource || invalidSource || isStructural ? null : (docToken ? sources.get(docToken) : (titleMatches.length === 1 ? titleMatches[0] : null))
+            const existingSource = sharedSource || localizedSource || invalidSource || isStructural ? null : (docToken ? sources.get(docToken) : (titleMatches.length === 1 ? titleMatches[0] : null))
             let source
 
             if (placementType === 'ref') {
                 const targetToken = this.__field_token(record.fields['Ref Target Doc'])
                 const targetSource = targetToken ? sourcesByToken().get(targetToken) : null
-                // A shared page's Feishu source is no longer written into the sources
+                // A shared or localized page's Feishu source is no longer written into the sources
                 // directory once activated; its Base row is still reachable through the
                 // routing aliases recorded when the page was onboarded.
+                const aliasOwner = targetToken ? this.routingContext?.aliasesByToken?.get(targetToken) : null
                 const targetRecord = targetToken ? (recordsByDocToken.get(targetToken)
-                    || this.records.find(row => this.routingContext?.aliasesByToken?.get(targetToken) === row.record_id)
+                    || (aliasOwner
+                        ? (isLocalizedRoutingContext(this.routingContext)
+                            ? this.records.find(row => recordPageUrl(row, this.routingContext) === aliasOwner)
+                            : this.records.find(row => row.record_id === aliasOwner))
+                        : null)
                     || null) : null
                 if (!targetSource && !targetRecord) {
                     console.warn(`[base-nav] Ref target not found for "${title}" (${record.record_id}): ${targetToken || 'empty Ref Target Doc'}`)
@@ -1368,7 +1375,7 @@ class larkDocScraper {
                 })
             }
 
-            if (sharedSource || invalidSource) {
+            if (sharedSource || localizedSource || invalidSource) {
                 Object.assign(source, sourceFieldsForRecord(record, this.routingContext))
                 source.base_source_record_id = record.record_id
             }
