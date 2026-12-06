@@ -476,10 +476,10 @@ export function isEnglishUatBuildIdentity(value) {
 }
 
 /** Opens the release environment's evidence once so later reads check the same pinned file. */
-export async function openEnglishUatEvidence(buildIdentity, requestDirectories) {
+export async function openEnglishUatEvidence(buildIdentity, requestDirectories, env = process.env) {
   if (!isEnglishUatBuildIdentity(buildIdentity)) fail('Expected an exact English UAT build identity');
   const requestRoots = await Promise.all(requestDirectories.map(directory => pinRoot(directory, 'request root')));
-  const provider = await openTrustedEvidence(requestRoots, process.env);
+  const provider = await openTrustedEvidence(requestRoots, env);
   return async () => {
     const records = validateEvidenceRecords(await provider.getAuthenticatedUatRecords(), 'authenticated UAT records');
     const record = records.find(candidate => candidate.jenkinsBuildIdentity === buildIdentity

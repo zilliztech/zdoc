@@ -628,6 +628,98 @@ it('compares both target views through the mounted-deployment preview CLI', asyn
   const replay = prepare(f, 'first')
   expect(replay.command.status).toBe(1)
   expect(existsSync(replay.patch)).toBe(false)
+
+  // A nonexistent replay record proves prepare rejects the UAT evidence report before loading replay evidence.
+  const uatPrepareOut = join(f.root, 'uat-prepare')
+  const unknownPreviewPath = join(f.root, 'unknown-preview.json')
+  writeFileSync(unknownPreviewPath, json({ ...report, observation: 'other-preview' }))
+  rmSync(f.recordPath)
+  const uatPrepare = cli(f, ['--mode', 'prepare', '--preview', join(out, 'promotion-preview.json'), '--pages', 'first', '--out', uatPrepareOut])
+  expect(uatPrepare.status, uatPrepare.stderr || uatPrepare.stdout).toBe(1)
+  expect(uatPrepare.stdout).toContain('Prepare requires a replay preview. The UAT evidence preview is read-only.')
+  expect(readdirSync(uatPrepareOut)).toEqual(['promotion-result.json'])
+
+  const unknownPrepareOut = join(f.root, 'unknown-prepare')
+  const unknownPrepare = cli(f, ['--mode', 'prepare', '--preview', unknownPreviewPath, '--pages', 'first', '--out', unknownPrepareOut])
+  expect(unknownPrepare.status, unknownPrepare.stderr || unknownPrepare.stdout).toBe(1)
+  expect(unknownPrepare.stdout).toContain('Prepare requires a replay preview.')
+  expect(readdirSync(unknownPrepareOut)).toEqual(['promotion-result.json'])
+})
+
+it('ignores untrusted checkout dotenv for --uat-build and isolates Git child environments across promote-guides modes', async () => {
+  const f = await fixture()
+  const evidence = deploymentFixture(f)
+  put(f.master, '.env', [
+    `VDC_JENKINS_EVIDENCE_ROOT=${evidence.root}`,
+    'VDC_JENKINS_EVIDENCE_PROTECTION=kernel-read-only-mount',
+    'VDC_JENKINS_PREVIEW_API_TOKEN=dotenv-leaked-token',
+    'GIT_CONFIG_GLOBAL=/tmp/untrusted-gitconfig',
+    'UNTRUSTED_DOTENV_VAR=polluted',
+  ].join('\n'))
+
+  const gitBin = execFileSync('/bin/sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim()
+  const bin = join(f.root, 'trace-bin')
+  const gitLog = join(f.root, 'git-env.log')
+  put(bin, 'git', [
+    '#!/bin/sh',
+    'printf "%s|%s|%s|%s\\n" "${VDC_JENKINS_PREVIEW_API_TOKEN+present}" "${GIT_CONFIG_NOSYSTEM:-}" "${GIT_CONFIG_GLOBAL:-}" "${UNTRUSTED_DOTENV_VAR+present}" >> "$WP13_TEST_GIT_LOG"',
+    'exec "$WP13_TEST_GIT_BIN" "$@"',
+  ].join('\n') + '\n')
+  chmodSync(join(bin, 'git'), 0o755)
+
+  const baseEnv: NodeJS.ProcessEnv = {
+    ...process.env,
+    PATH: `${bin}:${process.env.PATH}`,
+    WP13_TEST_GIT_BIN: gitBin,
+    WP13_TEST_GIT_LOG: gitLog,
+    VDC_JENKINS_PREVIEW_API_TOKEN: 'runner-secret-token',
+  }
+  delete baseEnv.VDC_JENKINS_EVIDENCE_ROOT
+  delete baseEnv.VDC_JENKINS_EVIDENCE_PROTECTION
+  delete baseEnv.UNTRUSTED_DOTENV_VAR
+
+  // 1. Neither evidence env var in runner: checkout .env must not inject them.
+  const noEnvOut = join(f.root, 'dotenv-uat-none')
+  const noEnvRun = spawnSync(process.execPath, [launcher, 'shared-docs', 'promote-guides',
+    '--mode', 'preview', '--repo', f.upstream, '--dev', f.dev,
+    '--uat-build', evidence.release.jenkinsBuildIdentity, '--page', 'first', '--out', noEnvOut],
+  { cwd: f.master, encoding: 'utf8', env: baseEnv })
+  expect(noEnvRun.status, noEnvRun.stderr || noEnvRun.stdout).toBe(1)
+  expect(JSON.parse(readFileSync(join(noEnvOut, 'promotion-preview.json'), 'utf8'))).toMatchObject({
+    observation: 'uat-evidence', status: 'paused',
+    deployment: { status: 'unavailable', reason: expect.stringContaining('VDC_JENKINS_EVIDENCE_ROOT') },
+  })
+
+  // 2. Only root in runner: checkout .env must not inject VDC_JENKINS_EVIDENCE_PROTECTION.
+  const noProtOut = join(f.root, 'dotenv-uat-no-prot')
+  const noProtRun = spawnSync(process.execPath, [launcher, 'shared-docs', 'promote-guides',
+    '--mode', 'preview', '--repo', f.upstream, '--dev', f.dev,
+    '--uat-build', evidence.release.jenkinsBuildIdentity, '--page', 'first', '--out', noProtOut],
+  { cwd: f.master, encoding: 'utf8', env: { ...baseEnv, VDC_JENKINS_EVIDENCE_ROOT: evidence.root } })
+  expect(noProtRun.status, noProtRun.stderr || noProtRun.stdout).toBe(1)
+  expect(JSON.parse(readFileSync(join(noProtOut, 'promotion-preview.json'), 'utf8'))).toMatchObject({
+    observation: 'uat-evidence', status: 'paused',
+    deployment: { status: 'unavailable', reason: expect.stringContaining('VDC_JENKINS_EVIDENCE_PROTECTION') },
+  })
+
+  // 3. Valid runner env for --uat-build and replay --uat-record: child git sees hardened config and no token/dotenv leakage.
+  const okOut = join(f.root, 'dotenv-uat-ok')
+  const okRun = spawnSync(process.execPath, [launcher, 'shared-docs', 'promote-guides',
+    '--mode', 'preview', '--repo', f.upstream, '--dev', f.dev,
+    '--uat-build', evidence.release.jenkinsBuildIdentity, '--page', 'first', '--out', okOut],
+  { cwd: f.master, encoding: 'utf8', env: { ...baseEnv, VDC_JENKINS_EVIDENCE_ROOT: evidence.root, VDC_JENKINS_EVIDENCE_PROTECTION: 'kernel-read-only-mount' } })
+  expect(okRun.status, okRun.stderr || okRun.stdout).toBe(0)
+
+  const replayOut = join(f.root, 'dotenv-replay-ok')
+  const replayRun = spawnSync(process.execPath, [launcher, 'shared-docs', 'promote-guides',
+    '--mode', 'preview', '--repo', f.upstream, '--dev', f.dev,
+    '--uat-record', f.recordPath, '--out', replayOut],
+  { cwd: f.master, encoding: 'utf8', env: baseEnv })
+  expect(replayRun.status, replayRun.stderr || replayRun.stdout).toBe(0)
+
+  const traceLines = readFileSync(gitLog, 'utf8').trim().split('\n')
+  expect(traceLines.length).toBeGreaterThan(0)
+  expect(new Set(traceLines)).toEqual(new Set(['|1|/dev/null|']))
 })
 
 it('holds a deployment preview for a page whose next pin advanced after deployment', async () => {
@@ -680,16 +772,27 @@ it('protects the whole Git worktree when the request names a subdirectory', asyn
   expect(report).toMatchObject({ status: 'paused', deployment: { status: 'unavailable', reason: expect.stringMatching(/must not overlap/i) } })
 })
 
-it('holds a deployment preview before using a local Git history overlay', async () => {
+it('holds a deployment preview before using a local Git history overlay or shallow repository', async () => {
   const f = await fixture()
+  const evidence = deploymentFixture(f)
   put(f.dev, '.git/info/grafts', '')
   const out = join(f.root, 'grafted')
-  const command = deploymentPreview(f, deploymentFixture(f), out)
+  const command = deploymentPreview(f, evidence, out)
   expect(command.status, command.stderr || command.stdout).toBe(1)
   const report = JSON.parse(readFileSync(join(out, 'promotion-preview.json'), 'utf8'))
   expect(report).toMatchObject({ status: 'paused',
     deployment: { status: 'record-validated' }, comparison: { status: 'blocked', reason: expect.stringMatching(/Git grafts/i) } })
   expect(readdirSync(out)).toEqual(['promotion-preview.json'])
+
+  rmSync(join(f.dev, '.git/info/grafts'))
+  put(f.master, '.git/shallow', `${f.currentMaster}\n`)
+  const shallowOut = join(f.root, 'shallow')
+  const shallowCommand = deploymentPreview(f, evidence, shallowOut)
+  expect(shallowCommand.status, shallowCommand.stderr || shallowCommand.stdout).toBe(1)
+  const shallowReport = JSON.parse(readFileSync(join(shallowOut, 'promotion-preview.json'), 'utf8'))
+  expect(shallowReport).toMatchObject({ status: 'paused',
+    deployment: { status: 'record-validated' }, comparison: { status: 'blocked', reason: expect.stringMatching(/shallow Git history/i) } })
+  expect(readdirSync(shallowOut)).toEqual(['promotion-preview.json'])
 })
 
 it('protects a worktree with a trailing space in its canonical path', async () => {

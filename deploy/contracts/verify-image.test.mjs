@@ -455,6 +455,31 @@ test('refuses deployment lookup from overlapping roots or misleading records', a
   await assert.rejects(openEnglishUatEvidence(selected.jenkinsBuildIdentity, [requestRoot]), /must be read-only/i);
 });
 
+test('openEnglishUatEvidence honors an explicit environment snapshot over process.env', async t => {
+  const {openEnglishUatEvidence} = await loadVerifier();
+  const {requestRoot, trustRoot} = await makeCliRoots();
+  const selected = uatRecord();
+  await writeTrustedEvidence(trustRoot, {uatRecords: [selected]});
+  useTrustedEnvironment(t, trustRoot);
+
+  await assert.rejects(
+    openEnglishUatEvidence(selected.jenkinsBuildIdentity, [requestRoot], {}),
+    /VDC_JENKINS_EVIDENCE_ROOT is required/i,
+  );
+  await assert.rejects(
+    openEnglishUatEvidence(selected.jenkinsBuildIdentity, [requestRoot], {VDC_JENKINS_EVIDENCE_ROOT: trustRoot}),
+    /VDC_JENKINS_EVIDENCE_PROTECTION must equal kernel-read-only-mount/i,
+  );
+
+  delete process.env.VDC_JENKINS_EVIDENCE_ROOT;
+  delete process.env.VDC_JENKINS_EVIDENCE_PROTECTION;
+  const read = await openEnglishUatEvidence(selected.jenkinsBuildIdentity, [requestRoot], {
+    VDC_JENKINS_EVIDENCE_ROOT: trustRoot,
+    VDC_JENKINS_EVIDENCE_PROTECTION: 'kernel-read-only-mount',
+  });
+  assert.deepEqual(await read(), selected);
+});
+
 test('CLI rollback ignores request-side Prod history and uses trusted history only', async () => {
   const {main} = await loadVerifier();
   const {requestRoot, trustRoot} = await makeCliRoots();

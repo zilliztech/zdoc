@@ -98,7 +98,8 @@ async function listTree(repository: string, commit: string, paths: readonly stri
 
 async function readBlob(repository: string, oid: string): Promise<Buffer> {
   const { stdout } = await exec('git', ['--no-replace-objects', '-C', repository, 'cat-file', 'blob', oid], {
-    env: { ...gitEnvironment('blob'), GIT_ALLOW_PROTOCOL: '' }, encoding: 'buffer', timeout: 30_000, maxBuffer: 32 * 1024 * 1024,
+    env: { ...gitEnvironment('blob'), GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_ALLOW_PROTOCOL: '' },
+    encoding: 'buffer', timeout: 30_000, maxBuffer: 32 * 1024 * 1024,
   })
   return stdout
 }
@@ -674,8 +675,13 @@ function evidencePreview(input: { build: string; page: string }) {
   } as const
 }
 
+export type UatEvidenceEnvironment = {
+  VDC_JENKINS_EVIDENCE_ROOT?: string
+  VDC_JENKINS_EVIDENCE_PROTECTION?: string
+}
+
 export async function previewUatEvidence(
-  input: PromotionRepositories & { build: string; page: string; requestDirectories: string[] },
+  input: PromotionRepositories & { build: string; page: string; requestDirectories: string[]; uatEvidenceEnvironment: UatEvidenceEnvironment },
   scratch: string,
 ): Promise<UatEvidencePreview> {
   const report: UatEvidencePreview = {
@@ -683,7 +689,7 @@ export async function previewUatEvidence(
     deployment: { status: 'unavailable', reason: 'No verified release record' },
   }
   try {
-    const read = await openEnglishUatEvidence(input.build, input.requestDirectories)
+    const read = await openEnglishUatEvidence(input.build, input.requestDirectories, input.uatEvidenceEnvironment)
     const record: ReplayUatRelease = await read()
     const recordSha256 = sha256(canonicalBytes(record))
     report.deployment = { status: 'record-validated', record, recordSha256 }
@@ -781,6 +787,11 @@ async function requireUatHistory(input: PromotionRepositories) {
     }
     throw new Error('Git grafts are unsupported in UAT evidence previews')
   }
+  for (const [index, repository] of repositories.entries()) {
+    if (!roots[index].metadata.length) continue
+    const shallow = await gitRead(repository, ['rev-parse', '--is-shallow-repository'])
+    if (shallow !== 'false') throw new Error('Shallow Git history is unsupported in UAT evidence previews')
+  }
 }
 
 async function compareUatPage(
@@ -806,9 +817,14 @@ async function compareUatPage(
 export async function preparePromotion(input: PromotionInputs & { previewPath: string; selection: 'all-eligible' | readonly string[] }, scratch: string) {
   const bytes = await readFile(input.previewPath)
   const prior = parseStrictJson(bytes)
-  if (recordObject(prior) && prior.observation === 'jenkins-direct') {
+  if (recordObject(prior) && prior.observation !== 'replay') {
+    const reason = prior.observation === 'jenkins-direct'
+      ? 'Prepare requires a replay preview. The Jenkins preview is read-only.'
+      : prior.observation === 'uat-evidence'
+        ? 'Prepare requires a replay preview. The UAT evidence preview is read-only.'
+        : 'Prepare requires a replay preview.'
     const result: PromotionResult = { schema_version: 1, observation: 'replay', status: 'paused', previewSha256: sha256(bytes),
-      selected: [], pages: [], reasons: ['Prepare requires a replay preview. The Jenkins preview is read-only.'] }
+      selected: [], pages: [], reasons: [reason] }
     return { result }
   }
   const { preview, pageReplays, devSha, track } = await collectPromotionPreview(input, scratch)

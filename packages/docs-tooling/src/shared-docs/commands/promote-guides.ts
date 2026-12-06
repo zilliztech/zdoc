@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { isEnglishUatBuildIdentity } from '../../../../../deploy/contracts/verify-image.mjs'
 import { isJenkinsBuildNumber, openJenkinsUatEvidence, type JenkinsEvidenceReader, type JenkinsPreviewEnvironment } from '../adapters/jenkins-promotion-evidence'
-import { collectPromotionPreview, preparePromotion, previewJenkinsUatEvidence, previewUatEvidence, promotionError, readUatGitDirectories } from '../adapters/promotion'
+import { collectPromotionPreview, preparePromotion, previewJenkinsUatEvidence, previewUatEvidence, promotionError, readUatGitDirectories, type UatEvidenceEnvironment } from '../adapters/promotion'
 import { gitMetadataDirectories } from '../adapters/updates/git'
 import { promotionPageId, type PromotionPreview, type PromotionResult } from '../core/promotion'
 import { checkOutput } from './update'
@@ -75,7 +75,7 @@ function argumentsFor(argv: string[], root: string): Options {
   return { mode, ...common, preview, selection }
 }
 
-async function reserveOutput(options: Options, master: string) {
+async function reserveOutput(options: Options, master: string, uatEvidenceEnvironment: UatEvidenceEnvironment) {
   const { out, upstream, dev } = options
   const repositories = [...new Set([master, upstream, dev])]
   // Git accepts subdirectories as -C, so protect the discovered worktree
@@ -85,7 +85,7 @@ async function reserveOutput(options: Options, master: string) {
       root.worktree ? [...root.metadata, root.worktree] : root.metadata)
     : (await Promise.all(repositories.map(gitMetadataDirectories))).flat()
   const requestDirectories = [...repositories, ...protectedDirectories]
-  const evidenceRoot = 'source' in options && options.source === 'mount' ? process.env.VDC_JENKINS_EVIDENCE_ROOT : undefined
+  const evidenceRoot = 'source' in options && options.source === 'mount' ? uatEvidenceEnvironment.VDC_JENKINS_EVIDENCE_ROOT : undefined
   const inputs = [...requestDirectories, ...('record' in options ? [options.record] : []),
     ...(options.mode === 'prepare' ? [options.preview] : []), ...(evidenceRoot ? [evidenceRoot] : [])]
   await checkOutput(out, inputs)
@@ -122,8 +122,13 @@ async function publishPrepared(out: string, report: PromotionResult, patch: stri
 }
 
 export async function runGuidesPromotion(
-  argv: string[], master: string, write = (message: string) => process.stdout.write(message), jenkinsEnvironment?: JenkinsPreviewEnvironment,
+  argv: string[],
+  master: string,
+  write = (message: string) => process.stdout.write(message),
+  jenkinsEnvironment?: JenkinsPreviewEnvironment,
+  uatEvidenceEnvironment: UatEvidenceEnvironment = {},
 ): Promise<number> {
+  delete process.env.VDC_JENKINS_PREVIEW_API_TOKEN
   if (argv.length === 1 && argv[0] === '--help') {
     write(usage)
     return 0
@@ -134,7 +139,7 @@ export async function runGuidesPromotion(
   try {
     options = argumentsFor(argv, master)
     if ('source' in options && options.source === 'jenkins') readJenkins = openJenkinsUatEvidence(options.build, jenkinsEnvironment)
-    requestDirectories = await reserveOutput(options, master)
+    requestDirectories = await reserveOutput(options, master, uatEvidenceEnvironment)
   } catch (error) {
     write(`Guides promotion arguments: ${promotionError(error)}\n`)
     return 2
@@ -145,7 +150,7 @@ export async function runGuidesPromotion(
     if ('build' in options) {
       const report = readJenkins
         ? await previewJenkinsUatEvidence({ ...options, master }, readJenkins, scratch)
-        : await previewUatEvidence({ ...options, master, requestDirectories }, scratch)
+        : await previewUatEvidence({ ...options, master, requestDirectories, uatEvidenceEnvironment }, scratch)
       await writeFile(join(options.out, 'promotion-preview.json'), serialize(report), { flag: 'wx' })
       const reason = 'reason' in report.deployment ? report.deployment.reason
         : report.comparison.status === 'blocked' ? report.comparison.reason : undefined
