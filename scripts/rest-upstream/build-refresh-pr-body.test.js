@@ -691,3 +691,25 @@ test('loadRefreshBodyInputs reads diff.json, fragment titles, upstream-spec.yaml
     fs.rmSync(root, {recursive: true, force: true})
   }
 })
+
+test('renders the freshness delta and the settled-outside sections', () => {
+    const body = buildRefreshPrBody(minimalInputs({
+        diffDocument: {entries: [], delta: {previousPin: '99ee664ed2fb218199bbcc7af83b43c0f936e22c', new: 3, standing: 7}},
+        assembleReports: {
+            ...minimalInputs().assembleReports,
+            specDivergences: [{id: 'zdoc-only|post /v2/x|01-things-v2.json|response||201|201|response-absent-upstream|',
+                opKey: 'post /v2/x', fragment: '01-things-v2.json', scope: 'response', responseStatus: '201', field: '201',
+                category: 'zdoc-only', change: {kind: 'response-absent-upstream'},
+                divergences: [{key: 'k', facts: ['HttpStatus.CREATED'], upstreamIssue: 'https://github.com/zilliztech/zilliz-cloud/issues/12106'}]}],
+            externalOperations: [{opKey: 'get /v2/y', fragment: '02-acl-v2.json', entries: 5, fresh: 2, standing: 3,
+                byKind: {description: 4, schema: 1}, ledgerDecidedAt: '2026-10-28'}],
+        },
+    }))
+    assert.match(body, /This round's delta: \*\*3\*\* new, 7 standing \(previous pin `99ee664`\)/)
+    const divergences = section(body, 'Known upstream divergences (local truth wins — no action)')
+    assert.ok(divergences.some(line => line.includes('status `201`')), 'status entries render as a status descriptor')
+    assert.ok(divergences.some(line => line.includes('issues/12106')))
+    const external = section(body, 'External operations now documented upstream (reconcile once)')
+    assert.ok(external.some(line => line.includes('`GET /v2/y`') || line.includes('get /v2/y')), 'external operation row missing')
+    assert.ok(external.some(line => line.includes('2 new') && line.includes('3 standing')))
+})

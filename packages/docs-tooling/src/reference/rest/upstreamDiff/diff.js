@@ -1,5 +1,6 @@
 const {isDeepStrictEqual} = require('node:util')
 const {attachLifecycleSuggestion, assertLifecycleSource, parseTrack} = require('./lifecycle')
+const {applicableAdjudications, canonicalKey} = require('./adjudications')
 const {apiProjection, resolveSchemaDeep, pruneSiblingCoveredOmissions, droppedLocalFieldPaths, droppedLocalKeys, relaxedRequiredMembers, stripScalarConstraints, overlayOpaque, stripOpaqueMarkers, harvestUpstreamComments, harvestUpstreamValidation} = require('./mirror')
 
 // Branch-aware diff between a pinned upstream spec and the zdoc fragments.
@@ -120,6 +121,40 @@ function branchesOf(document, schema, shared = null) {
         }
     }
     return null
+}
+
+// Scenario branches may be target-scoped (x-include-target on the branch, e.g.
+// the import file-list branch only the milvus publication renders). Resolve the
+// fragment schema into what THIS publication target actually compares:
+//   - no branches            -> {schema}      (plain comparison)
+//   - one branch for target  -> {branches}    (branch-style comparison: the
+//                              entry ids/loci keep the branch label, so the
+//                              assembler writes into that member instead of
+//                              onto the oneOf container)
+//   - several branches       -> {branches}
+//   - no branch for target   -> {skip: true}  (nothing published here)
+// Without a publicationTarget (unit tests, structure-only callers) every
+// branch participates, preserving the pre-2026-12-06 behavior.
+function resolveTargetBranches(document, schema, shared, publicationTarget) {
+    if (!publicationTarget) {
+        const branches = branchesOf(document, schema, shared)
+        return branches ? {branches} : {schema}
+    }
+    const effective = resolveSchema(document, schema, 0, shared)
+    for (const combinator of BRANCH_COMBINATORS) {
+        const value = effective[combinator]
+        if (!Array.isArray(value) || value.filter(isPlainObject).length < 2) continue
+        const included = value.filter(isPlainObject).filter(branch => includesTarget(branch, publicationTarget))
+        if (included.length === 0) return {skip: true}
+        return {
+            branches: {
+                combinator,
+                branches: included.map(branch => resolveSchema(document, branch, 0, shared)),
+                labels: included.map((branch, index) => (typeof branch['x-tab-label'] === 'string' ? branch['x-tab-label'] : `branch-${index + 1}`)),
+            },
+        }
+    }
+    return {schema}
 }
 
 function propertiesOf(document, schema, shared = null) {
@@ -401,10 +436,12 @@ function diffBodied(context, fragmentContent, upstreamContent, scope) {
             change: {kind: 'body-schema-absent-upstream', before: 'present', after: null}, evidence: context.upstreamEvidencePath})]
     }
 
-    const fragmentBranches = branchesOf(fragmentDocument, fragmentContent.schema, shared)
-    if (!fragmentBranches) {
-        return diffSchemaPair({...context, fragmentSchema: fragmentContent.schema, upstreamSchema: upstreamContent.schema, scope})
+    const targetShape = resolveTargetBranches(fragmentDocument, fragmentContent.schema, shared, context.publicationTarget)
+    if (targetShape.skip) return []
+    if (!targetShape.branches) {
+        return diffSchemaPair({...context, fragmentSchema: targetShape.schema, upstreamSchema: upstreamContent.schema, scope})
     }
+    const fragmentBranches = targetShape.branches
 
     const upstreamBranches = branchesOf(upstreamDocument, upstreamContent.schema)
     const upstreamUnionProperties = {}
@@ -494,8 +531,10 @@ function diffResponses(context) {
                 change: {kind: 'body-media-absent-upstream', before: 'application/json', after: null}, evidence: context.upstreamEvidencePath}))
             continue
         }
-        const fragmentBranches = branchesOf(fragmentDocument, fragmentContent.schema, shared)
-        if (fragmentBranches) {
+        const targetShape = resolveTargetBranches(fragmentDocument, fragmentContent.schema, shared, context.publicationTarget)
+        if (targetShape.skip) continue
+        if (targetShape.branches) {
+            const fragmentBranches = targetShape.branches
             // Match the upstream shape to the branch it most overlaps; the remaining
             // tabs (e.g. failure shapes) are preserved untouched.
             const upstreamProperties = propertiesOf(upstreamDocument, upstreamContent.schema)
@@ -628,9 +667,15 @@ function diffOperationPair(context) {
 }
 
 /*
- * diffSpecifications({source, upstreamPin, upstream, fragments, ledger, ruleset, fragmentSurfaces}) ->
+ * diffSpecifications({source, upstreamPin, upstream, fragments, ledger, ruleset, fragmentSurfaces, adjudications}) ->
  * {schemaVersion, source, upstreamPin, publicationTarget, summary, entries}
  * Deterministic: same inputs -> byte-identical output (no timestamps).
+ *
+ * `adjudications` (optional) carries the human/code-verified field facts. Only
+ * fresh `spec-divergence` facts annotate entries here: they mark a drift the
+ * local fragments already resolved on the wire-truth side, so every downstream
+ * lane (candidates, assembler, substantive drift) can keep it out of the daily
+ * decision load and report it once as a known upstream divergence.
  *
  * Operations that exist upstream are compared wherever a fragment documents
  * them, regardless of the fragment's api surface (the control-plane spec covers
@@ -639,7 +684,7 @@ function diffOperationPair(context) {
  * fragment missing from the control-plane spec is expected, not drift. When
  * `fragmentSurfaces` is supplied every fragment must be classified.
  */
-function diffSpecifications({source, upstreamPin, upstream, fragments, ledger, ruleset, fragmentSurfaces = null, lifecycleTrack = null}) {
+function diffSpecifications({source, upstreamPin, upstream, fragments, ledger, ruleset, fragmentSurfaces = null, lifecycleTrack = null, adjudications = null}) {
     if (!isPlainObject(ruleset) || !Array.isArray(ruleset.internalFieldDenylist)) {
         fail('REST_UPSTREAM_RULESET_INVALID', 'ruleset.internalFieldDenylist is required')
     }
@@ -714,7 +759,7 @@ function diffSpecifications({source, upstreamPin, upstream, fragments, ledger, r
             // hand-authored deprecated flag, even though nothing zilliz
             // publishes reads that route.
             if (!includesTarget(fragmentRecord.operation, source.publicationTarget)) continue
-            entries.push(...diffOperationPair({
+            const opEntries = diffOperationPair({
                 meta: {...meta, fragment: fragmentRecord.file},
                 upstreamDocument: upstreamRecord.document,
                 upstreamOperation: upstreamRecord.operation,
@@ -725,7 +770,20 @@ function diffSpecifications({source, upstreamPin, upstream, fragments, ledger, r
                 structureOnly,
                 shared,
                 lifecycle,
-            }))
+                publicationTarget: source.publicationTarget,
+            })
+            // Ledger `external` (2026-12-06): a bootstrap classification means
+            // the operation was hand-documented before the upstream spec
+            // covered it. The upstream now does, and comparing the two whole
+            // shapes every day is not a decision the reviewer can act on —
+            // tag the field-level drift so the assembler collapses it into ONE
+            // per-operation reconciliation row instead of N daily questions.
+            // Operation-level ledger slots keep their existing meaning.
+            const opLedger = ledger.entries.find(candidate => candidate.source === source.id && candidate.opKey === opKey)
+            if (opLedger && opLedger.classification === 'external') {
+                for (const entry of opEntries) entry.ledgerClassification = 'external'
+            }
+            entries.push(...opEntries)
         }
     }
 
@@ -744,6 +802,26 @@ function diffSpecifications({source, upstreamPin, upstream, fragments, ledger, r
 
     entries.sort((left, right) => (left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
     flagTemplateProse(entries)
+    // Fresh spec-divergence facts (wire truth wins over the upstream spec):
+    // annotate the entries they cover so candidates/assembler/substantive
+    // drift all agree on one verdict. Stale facts are deliberately not applied
+    // — their question re-opens in the PR body instead.
+    let specDivergenceCount = 0
+    if (adjudications) {
+        for (const entry of entries) {
+            const applicable = applicableAdjudications(adjudications, source.id, entry)
+            const divergences = applicable.fresh.filter(candidate => candidate.decision === 'spec-divergence')
+            if (divergences.length === 0) continue
+            entry.specDivergences = divergences.map(candidate => ({
+                key: canonicalKey(candidate),
+                facts: candidate.facts,
+                ...(candidate.evidence?.upstreamIssue ? {upstreamIssue: candidate.evidence.upstreamIssue} : {}),
+                decidedAt: candidate.decidedAt,
+                decidedBy: candidate.decidedBy,
+            }))
+            specDivergenceCount += 1
+        }
+    }
     const summary = {}
     for (const entry of entries) summary[entry.category] = (summary[entry.category] || 0) + 1
     return {
@@ -751,6 +829,7 @@ function diffSpecifications({source, upstreamPin, upstream, fragments, ledger, r
         source: source.id,
         publicationTarget: source.publicationTarget,
         upstreamPin,
+        ...(specDivergenceCount > 0 ? {specDivergences: specDivergenceCount} : {}),
         summary,
         entries,
     }

@@ -383,6 +383,13 @@ function buildReports() {
         reorganizations: [],
         missingDescriptions: [],
         adjudicationDeviations: [],
+        // Settled local truth (fresh spec-divergence adjudications): the drift
+        // is real but already resolved on the wire-truth side, so it is
+        // reported once and never re-offered as a decision.
+        specDivergences: [],
+        // Bootstrap `external` operations the upstream spec now documents:
+        // one reconciliation row per operation instead of every field drift.
+        externalOperations: [],
     }
 }
 
@@ -405,7 +412,7 @@ function crossTrackLedgerSource(source, ledger, opKey) {
 
 function reportDeletion(reports, entry, kind, source, ledger, field) {
     const ledgerSource = crossTrackLedgerSource(source, ledger, entry.opKey)
-    const line = {id: entry.id, opKey: entry.opKey, scope: entry.scope, field, kind}
+    const line = {id: entry.id, opKey: entry.opKey, scope: entry.scope, field, kind, ...(entry.freshness ? {freshness: entry.freshness} : {})}
     if (ledgerSource) reports.crossTrackDeletions.push({...line, ledgerSource})
     else reports.deletions.push(line)
 }
@@ -454,9 +461,54 @@ function assembleChangeSet({diffDocument, decisions, fragmentLoader, branchPlan 
     }
     const entries = []
 
+    // Settled lanes (2026-12-06): a fresh spec-divergence adjudication and a
+    // bootstrap `external` operation are both "already answered, report once"
+    // states. A stance on either is a contradiction — reject it loudly rather
+    // than silently dropping it.
+    const settled = new Map()
+    for (const entry of diffDocument.entries) {
+        if ((entry.specDivergences?.length ?? 0) > 0) settled.set(entry.id, 'spec-divergence')
+        else if (entry.ledgerClassification === 'external') settled.set(entry.id, 'external')
+    }
+    for (const decision of decisions) {
+        const state = settled.get(decision.diffEntryId)
+        if (!state) continue
+        fail('REST_UPSTREAM_ASSEMBLE_SETTLED_STANCE', state === 'spec-divergence'
+            ? `${decision.diffEntryId}: a fresh spec-divergence adjudication already settles this drift; no field stance is accepted`
+            : `${decision.diffEntryId}: this operation is ledger-classified "external" and needs one operation-level reconciliation; no field stance is accepted`)
+    }
+    const externalByOp = new Map()
+
     for (const entry of diffDocument.entries) {
         const change = entry.change || {}
         const decision = decisionById.get(entry.id)
+
+        // Settled local truth: report once, never assemble or re-ask.
+        if ((entry.specDivergences?.length ?? 0) > 0) {
+            reports.specDivergences.push({id: entry.id, opKey: entry.opKey, fragment: entry.fragment ?? null,
+                scope: entry.scope, branch: entry.branch ?? null, responseStatus: entry.responseStatus ?? null,
+                field: entry.field ?? null, category: entry.category, requiresConfirmation: entry.requiresConfirmation ?? null,
+                change: {kind: change.kind ?? null, before: change.before ?? null, after: change.after ?? null},
+                ...(entry.freshness ? {freshness: entry.freshness} : {}),
+                divergences: entry.specDivergences})
+            continue
+        }
+        // Bootstrap external operation: one reconciliation row per operation.
+        if (entry.ledgerClassification === 'external') {
+            const key = `${entry.fragment ?? ''}|${entry.opKey}`
+            if (!externalByOp.has(key)) {
+                externalByOp.set(key, {opKey: entry.opKey, fragment: entry.fragment ?? null,
+                    entries: 0, fresh: 0, standing: 0, byCategory: {}, byKind: {}, firstSeenAt: null, decidedAt: null})
+            }
+            const row = externalByOp.get(key)
+            row.entries += 1
+            if (entry.freshness === 'new') row.fresh += 1
+            else if (entry.freshness === 'standing') row.standing += 1
+            row.byCategory[entry.category] = (row.byCategory[entry.category] ?? 0) + 1
+            const kind = change.kind ?? 'unknown'
+            row.byKind[kind] = (row.byKind[kind] ?? 0) + 1
+            continue
+        }
 
         // Report lanes: prose harvest and retirement review.
         if (PROSE_KINDS.has(change.kind)) {
@@ -464,7 +516,7 @@ function assembleChangeSet({diffDocument, decisions, fragmentLoader, branchPlan 
                 fail('REST_UPSTREAM_ASSEMBLE_PROSE_ADOPT', `${entry.id}: prose drift is never assembled; the fragments keep their own text`)
             }
             reports.descriptionDrift.push({id: entry.id, opKey: entry.opKey, scope: entry.scope, branch: entry.branch ?? null,
-                field: entry.field ?? null, before: change.before ?? null, after: change.after ?? null, templateProse: entry.templateProse === true})
+                field: entry.field ?? null, before: change.before ?? null, after: change.after ?? null, templateProse: entry.templateProse === true, ...(entry.freshness ? {freshness: entry.freshness} : {})})
             continue
         }
         if (entry.category === 'zdoc-only' && DELETION_KINDS.has(change.kind)) {
@@ -476,7 +528,7 @@ function assembleChangeSet({diffDocument, decisions, fragmentLoader, branchPlan 
         // value): report for human follow-up and write nothing.
         if (entry.unresolvableSubtree) {
             reports.unresolvableSubtrees.push({id: entry.id, opKey: entry.opKey, scope: entry.scope, branch: entry.branch ?? null,
-                field: entry.field ?? null, category: entry.category, requiresConfirmation: entry.requiresConfirmation ?? null})
+                field: entry.field ?? null, category: entry.category, requiresConfirmation: entry.requiresConfirmation ?? null, ...(entry.freshness ? {freshness: entry.freshness} : {})})
             continue
         }
 
@@ -488,7 +540,7 @@ function assembleChangeSet({diffDocument, decisions, fragmentLoader, branchPlan 
             if (entry.requiresConfirmation) {
                 reports.pendingConfirmation.push({id: entry.id, opKey: entry.opKey, scope: entry.scope, branch: entry.branch ?? null,
                     field: entry.field ?? null, reason: entry.requiresConfirmation,
-                    droppedLocalFields: entry.droppedLocalFields ?? []})
+                    droppedLocalFields: entry.droppedLocalFields ?? [], ...(entry.freshness ? {freshness: entry.freshness} : {})})
                 continue
             }
             // Retired local content rides the same human-review list as
@@ -528,7 +580,7 @@ function assembleChangeSet({diffDocument, decisions, fragmentLoader, branchPlan 
             const branchInfo = entry.fragment ? branchLabelsForScope(loader(entry.fragment), entry) : null
             if (branchInfo) {
                 reports.unplaced.push({id: entry.id, opKey: entry.opKey, scope: entry.scope, responseStatus: entry.responseStatus ?? null,
-                    field: entry.field, branchLabels: branchInfo.labels})
+                    field: entry.field, branchLabels: branchInfo.labels, ...(entry.freshness ? {freshness: entry.freshness} : {})})
                 if (entry.category === 'unattributed' && decision?.action === 'ledger') entries.push(ledgerEntry({decision, entry}))
                 continue
             }
@@ -558,7 +610,7 @@ function assembleChangeSet({diffDocument, decisions, fragmentLoader, branchPlan 
         if (change.kind === 'required-array-missing-upstream') {
             const ledgerSource = crossTrackLedgerSource(diffDocument.source, ledger, entry.opKey)
             if (ledgerSource) {
-                reports.crossTrackRequiredArrays.push({id: entry.id, opKey: entry.opKey, scope: entry.scope, ledgerSource})
+                reports.crossTrackRequiredArrays.push({id: entry.id, opKey: entry.opKey, scope: entry.scope, ledgerSource, ...(entry.freshness ? {freshness: entry.freshness} : {})})
                 continue
             }
         }
@@ -581,6 +633,19 @@ function assembleChangeSet({diffDocument, decisions, fragmentLoader, branchPlan 
         entries.push(mainEntry({decision, entry, context}))
         if (entry.lifecycle) entries.push(...lifecycleEntries({entry, context}))
     }
+
+    // Materialize the external reconciliation rows with their ledger evidence:
+    // one line per operation, stable order, so the PR body can show the single
+    // question ("adopt the upstream shape, or keep the hand-authored one and
+    // adjudicate the divergence?") instead of a field-by-field list.
+    reports.externalOperations = [...externalByOp.values()]
+        .map(row => {
+            const ledgerEntry = (ledger?.entries ?? []).find(candidate => candidate.source === diffDocument.source && candidate.opKey === row.opKey)
+            return {...row, ledgerStatus: ledgerEntry?.classification ?? null,
+                ledgerDecidedAt: ledgerEntry?.decidedAt ?? null,
+                ledgerReason: ledgerEntry?.reason ?? null}
+        })
+        .sort((left, right) => (left.opKey < right.opKey ? -1 : left.opKey > right.opKey ? 1 : 0))
 
     const orderIds = (left, right) => (left < right ? -1 : left > right ? 1 : 0)
     // Stable sort: equal (diffEntryId, kind) keep assembly order — lifecycle

@@ -67,6 +67,45 @@ function loadSpecFile(filePath) {
 // one authority for lock/ledger/ruleset/fragment/spec validation ordering.
 // spec-file sources load --spec; source-tree sources load --skeleton, the
 // document produced by the Go extractor from the pinned checkout (design §6).
+//
+// Per-round freshness (2026-12-06): the diff deliberately compares the whole
+// upstream tree against the fragments, so a daily scan re-reports every
+// standing difference. When the previous pin's upstream document is supplied
+// (--previous-spec / --previous-skeleton), the same diff runs a second time
+// against it and each entry is marked `freshness: "new"` (absent last round,
+// or its compared content moved) or `"standing"` — the PR body can then put
+// this round's news ahead of the stock without changing what the diff means.
+function annotateFreshness(diff, baseline, previousPin) {
+    const signature = entry => JSON.stringify({
+        category: entry.category,
+        change: entry.change ?? null,
+        requiresConfirmation: entry.requiresConfirmation ?? null,
+        droppedLocalFields: entry.droppedLocalFields ?? null,
+        ledgerClassification: entry.ledgerClassification ?? null,
+        specDivergences: (entry.specDivergences ?? []).map(divergence => divergence.key),
+    })
+    const previousById = new Map(baseline.entries.map(entry => [entry.id, signature(entry)]))
+    let fresh = 0
+    for (const entry of diff.entries) {
+        const before = previousById.get(entry.id)
+        entry.freshness = before === undefined || before !== signature(entry) ? 'new' : 'standing'
+        if (entry.freshness === 'new') fresh += 1
+    }
+    diff.delta = {previousPin, new: fresh, standing: diff.entries.length - fresh}
+}
+
+function loadPreviousUpstream(opts, source) {
+    if (!opts.previousSpec && !opts.previousSkeleton) return null
+    if (source.artifact.kind === 'spec-file') {
+        if (!opts.previousSpec) return null
+        const loaded = loadSpecFile(opts.previousSpec)
+        return {document: downgradeDocument(loaded.document), pin: opts.previousPin || 'previous'}
+    }
+    if (!opts.previousSkeleton) return null
+    const skeleton = loadRestUpstreamSkeleton(opts.previousSkeleton)
+    return {document: downgradeDocument(skeletonToUpstreamDocument(skeleton)), pin: opts.previousPin || 'previous'}
+}
+
 function computeUpstreamDiff(opts) {
     const lock = loadRestUpstreamLock(opts.lock)
     const source = findLockSource(lock, opts.source)
@@ -74,6 +113,7 @@ function computeUpstreamDiff(opts) {
     const ruleset = loadRuleset(opts.rules)
     const fragments = loadCanonicalFragments(opts.fragments)
     const fragmentSurfaces = loadFragmentSurfaces(opts.migration)
+    const adjudications = opts.adjudications ? loadRestUpstreamAdjudications(opts.adjudications) : null
     let upstream
     let contentSha256 = null
     if (source.artifact.kind === 'spec-file') {
@@ -96,7 +136,13 @@ function computeUpstreamDiff(opts) {
     }
     const upstreamCommit = opts.upstreamCommit || source.pin.commit
     if (!/^[a-f0-9]{40}$/.test(upstreamCommit)) fail('REST_UPSTREAM_COMMIT_INVALID', upstreamCommit)
-    const diff = diffSpecifications({source, upstreamPin: upstreamCommit, upstream, fragments, ledger, ruleset, fragmentSurfaces, lifecycleTrack: opts.lifecycleTrack || null})
+    const diff = diffSpecifications({source, upstreamPin: upstreamCommit, upstream, fragments, ledger, ruleset, fragmentSurfaces, lifecycleTrack: opts.lifecycleTrack || null, adjudications})
+    const previous = loadPreviousUpstream(opts, source)
+    if (previous && previous.pin !== upstreamCommit) {
+        const baseline = diffSpecifications({source, upstreamPin: previous.pin, upstream: previous.document, fragments, ledger, ruleset,
+            fragmentSurfaces, lifecycleTrack: opts.lifecycleTrack || null, adjudications})
+        annotateFreshness(diff, baseline, previous.pin)
+    }
     return {diff, specSha256: contentSha256, source, ruleset, lock}
 }
 
@@ -113,6 +159,11 @@ function substantiveDriftEntries(diff) {
     return diff.entries.filter(entry =>
         entry.category !== 'zdoc-only'
         && (entry.ledgerStatus ?? 'pending') !== 'classified'
+        // A fresh spec-divergence adjudication settles the drift on the
+        // wire-truth side; a bootstrap-external operation owes one
+        // operation-level reconciliation, not a per-field run.
+        && (entry.specDivergences?.length ?? 0) === 0
+        && entry.ledgerClassification !== 'external'
         && !PROSE_KINDS.has(entry.change?.kind))
 }
 
@@ -132,6 +183,11 @@ function renderDiffMarkdown(diff) {
     lines.push(`Publication target: ${diff.publicationTarget}`, '')
     lines.push('## Summary', '')
     for (const [category, count] of Object.entries(diff.summary).sort()) lines.push(`- ${category}: ${count}`)
+    if (diff.specDivergences) lines.push(`- settled by spec-divergence adjudication (not a decision): ${diff.specDivergences}`)
+    if (diff.delta) {
+        lines.push('', `## This round vs the previous pin (${diff.delta.previousPin})`, '')
+        lines.push(`- new: ${diff.delta.new}; standing: ${diff.delta.standing} (entries marked \`[new]\` moved since the previous pin; the rest were already reported there)`)
+    }
     lines.push('')
     const byOperation = new Map()
     for (const entry of diff.entries) {
@@ -159,7 +215,10 @@ function renderDiffMarkdown(diff) {
                 detail = change.kind
             }
             const flags = [
+                entry.freshness === 'new' ? `new this round` : null,
                 entry.ledgerStatus ? `ledger: ${entry.ledgerStatus}` : null,
+                entry.ledgerClassification ? `ledger classification: ${entry.ledgerClassification}` : null,
+                (entry.specDivergences?.length ?? 0) > 0 ? `settled local truth: ${entry.specDivergences.map(item => item.key).join(', ')}` : null,
                 entry.requiresConfirmation ? `⚠️ confirm with R&D (${entry.requiresConfirmation})` : null,
                 entry.unresolvableSubtree ? `recursive upstream subtree — reported for human follow-up, nothing auto-mirrored` : null,
                 entry.templateProse ? `template copy (upstream repeats this text verbatim across many fields)` : null,
@@ -234,12 +293,16 @@ function registerDiffCommand(command) {
         .description('Diff a fetched upstream spec (spec-file sources: --spec) or an extracted source-tree skeleton (--skeleton) against the REST fragments (branch-aware, deterministic)')
         .requiredOption('--source <id>', 'Source id from the lock file')
         .option('--spec <path>', 'Upstream spec file (.yaml/.yml/.json) fetched at the commit under review; required for spec-file sources')
+        .option('--previous-spec <path>', 'Upstream spec at the previously pinned commit; adds per-entry freshness ("new"/"standing") and a delta summary')
         .option('--skeleton <path>', 'Source-tree skeleton JSON produced by the Go extractor; required for source-tree sources')
+        .option('--previous-skeleton <path>', 'Source-tree skeleton at the previously pinned commit; adds per-entry freshness and a delta summary')
+        .option('--previous-pin <sha>', 'Commit the previous upstream document was taken from (reported in the delta; defaults to "previous")')
         .requiredOption('--out <dir>', 'Output directory for diff.json and diff.md')
         .option('--upstream-commit <sha>', 'Commit the spec was fetched from; defaults to the lock pin')
         .option('--expect-pinned', 'Fail unless the spec bytes match the lock contentSha256', false)
         .option('--lock <path>', 'Lock file path', DEFAULTS.lock)
         .option('--ledger <path>', 'Ledger file path', DEFAULTS.ledger)
+        .option('--adjudications <path>', 'Semantic adjudications file (validated when present; fresh spec-divergence facts annotate the diff)', DEFAULTS.adjudications)
         .option('--rules <path>', 'Refresh ruleset path', DEFAULTS.rules)
         .option('--fragments <dir>', 'Fragment directory', DEFAULTS.fragments)
         .option('--migration <path>', 'fragment-migration.json used to scope fragment-only reporting by api surface', DEFAULTS.migration)
@@ -323,7 +386,10 @@ function registerPrepareCommand(command) {
         .description('Build the isolated agent staging directory (diff + touched fragment copies + ruleset + instructions)')
         .requiredOption('--source <id>', 'Source id from the lock file')
         .option('--spec <path>', 'Upstream spec file (.yaml/.yml/.json) fetched at the commit under review; required for spec-file sources')
+        .option('--previous-spec <path>', 'Upstream spec at the previously pinned commit; adds per-entry freshness ("new"/"standing") and a delta summary')
         .option('--skeleton <path>', 'Source-tree skeleton JSON produced by the Go extractor; required for source-tree sources')
+        .option('--previous-skeleton <path>', 'Source-tree skeleton at the previously pinned commit; adds per-entry freshness and a delta summary')
+        .option('--previous-pin <sha>', 'Commit the previous upstream document was taken from (reported in the delta; defaults to "previous")')
         .requiredOption('--staging <dir>', 'Staging directory to create (must be absent or empty)')
         .option('--upstream-commit <sha>', 'Commit the spec was fetched from; defaults to the lock pin')
         .option('--expect-pinned', 'Fail unless the spec bytes match the lock contentSha256', false)

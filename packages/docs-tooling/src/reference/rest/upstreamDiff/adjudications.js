@@ -20,9 +20,11 @@ const FACT_EVIDENCE_PATTERN = /\{[^{}]+\}|(?:^|[^A-Za-z])[A-Z][A-Za-z0-9_]{2,}/
 // The stable identity of one adjudication: source plus the diff entry's
 // structural coordinates plus the leaf dot path (2026-11-25 review condition
 // 1 — structured diff-entry vocabulary, not free-form JSON pointers; branch
-// is empty for unbranched request/response schemas).
-function canonicalKey({source, opKey, scope, branch, fieldPath}) {
-    return [source, opKey, scope, branch ?? '', fieldPath].join('|')
+// is empty for unbranched request/response schemas). Response-scope facts
+// (2026-12-06) add the HTTP status so the same field name under 200 and 4xx
+// never collapses into one key.
+function canonicalKey({source, opKey, scope, branch, responseStatus, fieldPath}) {
+    return [source, opKey, scope, branch ?? '', responseStatus ?? '', fieldPath].join('|')
 }
 
 function assertAdjudicationsShape(adjudications) {
@@ -73,14 +75,31 @@ function fieldRootOf(entryField) {
 // unbranched drift) and the adjudicated leaf sits anywhere inside the drifted
 // field's subtree: the diff always names the top-level property, the
 // adjudication addresses a leaf within it, so any drift involving the subtree
-// re-raises the facts.
+// re-raises the facts. Response-scope facts also pin the HTTP status: a 201
+// divergence must never answer a 200 drift on the same operation. A
+// response-scope fieldPath that IS a status code (3 digits) addresses the whole
+// status, so one fact covers that status's missing response, media drift, and
+// payload fields alike; a named field addresses just that field.
 function matchAdjudicationsForEntry(adjudications, source, diffEntry) {
     if (!adjudications || !diffEntry) return []
-    return adjudications.adjudications.filter(entry => entry.source === source
-        && entry.opKey === diffEntry.opKey
-        && entry.scope === diffEntry.scope
-        && (entry.branch ?? '') === (diffEntry.branch ?? '')
-        && entry.fieldPath.split('.')[0] === fieldRootOf(diffEntry.field))
+    return adjudications.adjudications.filter(entry => {
+        if (entry.source !== source) return false
+        if (entry.opKey !== diffEntry.opKey) return false
+        if (entry.scope !== diffEntry.scope) return false
+        if ((entry.branch ?? '') !== (diffEntry.branch ?? '')) return false
+        if (entry.scope === 'response') {
+            if (String(entry.responseStatus ?? '') !== String(diffEntry.responseStatus ?? '')) return false
+            if (/^[0-9]{3}$/.test(entry.fieldPath)) return true
+        }
+        // A request schema whose whole `required` array is missing upstream is
+        // the container-level form of the same fact a field adjudication
+        // records (the required set is locally authored): one settled
+        // required member settles the container entry too.
+        if (diffEntry.change && diffEntry.change.kind === 'required-array-missing-upstream') {
+            return diffEntry.scope === 'requestBody'
+        }
+        return entry.fieldPath.split('.')[0] === fieldRootOf(diffEntry.field)
+    })
 }
 
 // The upstream payload bytes a drift entry carries, when it carries any:

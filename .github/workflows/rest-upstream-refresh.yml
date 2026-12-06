@@ -217,11 +217,90 @@ jobs:
           })
           NODE
 
+      # Per-round freshness (2026-12-06): the diff compares the whole upstream
+      # tree, so every round re-reports standing differences. Re-fetch the
+      # PREVIOUS pin (still in the checked-out lock) and diff against it too;
+      # the prepare step marks each entry "new" or "standing" and the PR body
+      # puts this round's news ahead of the stock. A same-commit refresh (manual
+      # re-run) skips this and keeps the old single-diff shape.
+      - name: Fetch the previously pinned upstream spec
+        id: upstream-previous-spec
+        if: ${{ steps.upstream.outputs.kind == 'spec-file' }}
+        env:
+          REST_UPSTREAM_GITHUB_TOKEN: ${{ secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}
+          SOURCE: ${{ inputs.source }}
+          UPSTREAM_COMMIT: ${{ steps.upstream.outputs.commit }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs')
+          const path = require('node:path')
+          const {fetchSpecBytes, PRIVATE_TOKEN_REPOSITORIES} = require('./scripts/rest-upstream/drift-watchdog')
+          const {loadRestUpstreamLock, findLockSource} = require('./packages/docs-tooling/src/reference/rest/upstreamDiff/lock')
+          ;(async () => {
+            const lock = loadRestUpstreamLock('./packages/docs-tooling/src/reference/rest/meta/upstream/rest-upstream-lock.json')
+            const source = findLockSource(lock, process.env.SOURCE)
+            const previousPin = source.pin.commit
+            if (previousPin === process.env.UPSTREAM_COMMIT) {
+              console.log(`previous pin equals the resolved commit (${previousPin}); no freshness baseline`)
+              return
+            }
+            const token = PRIVATE_TOKEN_REPOSITORIES.has(source.repository) ? process.env.REST_UPSTREAM_GITHUB_TOKEN : null
+            const bytes = await fetchSpecBytes(globalThis.fetch, {repository: source.repository, specPath: source.artifact.path, ref: previousPin, token})
+            const specPath = path.join(process.env.RUNNER_TEMP, `previous-spec${path.extname(source.artifact.path) || '.yaml'}`)
+            fs.writeFileSync(specPath, bytes)
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `previous_spec_path=${specPath}\nprevious_pin=${previousPin}\n`)
+            console.log(`fetched previous ${source.repository}:${source.artifact.path}@${previousPin} (${bytes.length} bytes)`)
+          })().catch(error => {
+            console.error(String(error?.message || error))
+            process.exit(1)
+          })
+          NODE
+
+      - name: Extract the previously pinned source-tree skeleton
+        id: upstream-previous-skeleton
+        if: ${{ steps.upstream.outputs.kind == 'source-tree' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SOURCE: ${{ inputs.source }}
+          UPSTREAM_COMMIT: ${{ steps.upstream.outputs.commit }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs')
+          const path = require('node:path')
+          const {fetchSourceTreeFiles, extractSourceTreeSkeleton} = require('./scripts/rest-upstream/drift-watchdog')
+          const {loadRestUpstreamLock, findLockSource} = require('./packages/docs-tooling/src/reference/rest/upstreamDiff/lock')
+          ;(async () => {
+            const lock = loadRestUpstreamLock('./packages/docs-tooling/src/reference/rest/meta/upstream/rest-upstream-lock.json')
+            const source = findLockSource(lock, process.env.SOURCE)
+            const previousPin = source.pin.commit
+            if (previousPin === process.env.UPSTREAM_COMMIT) {
+              console.log(`previous pin equals the resolved commit (${previousPin}); no freshness baseline`)
+              return
+            }
+            const goFilesDir = await fetchSourceTreeFiles(globalThis.fetch, {
+              repository: source.repository,
+              sourceDir: source.artifact.paths[0],
+              ref: previousPin,
+              token: process.env.GITHUB_TOKEN,
+            })
+            const skeletonPath = path.join(process.env.RUNNER_TEMP, 'previous-skeleton.json')
+            extractSourceTreeSkeleton(goFilesDir, skeletonPath)
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `previous_skeleton_path=${skeletonPath}\nprevious_pin=${previousPin}\n`)
+            console.log(`extracted previous ${source.repository}:${source.artifact.paths[0]}@${previousPin} -> ${skeletonPath}`)
+          })().catch(error => {
+            console.error(String(error?.message || error))
+            process.exit(1)
+          })
+          NODE
+
       # Deterministic staging: diff + touched fragment copies + ruleset +
       # instructions, with the repository-path isolation sweep (design §8.1/§8.6).
       - name: Prepare agent staging
         env:
           LIFECYCLE_TRACK: ${{ inputs.lifecycle_track }}
+          PREVIOUS_SPEC: ${{ steps.upstream-previous-spec.outputs.previous_spec_path }}
+          PREVIOUS_SKELETON: ${{ steps.upstream-previous-skeleton.outputs.previous_skeleton_path }}
+          PREVIOUS_PIN: ${{ steps.upstream-previous-spec.outputs.previous_pin || steps.upstream-previous-skeleton.outputs.previous_pin }}
         run: |
           args=()
           if test -n "$LIFECYCLE_TRACK"; then args+=(--lifecycle-track "$LIFECYCLE_TRACK"); fi
@@ -231,9 +310,17 @@ jobs:
           else
             input_args+=(--skeleton '${{ steps.upstream-skeleton.outputs.skeleton_path }}')
           fi
+          previous_args=()
+          if test -n "$PREVIOUS_SPEC"; then
+            previous_args+=(--previous-spec "$PREVIOUS_SPEC" --previous-pin "$PREVIOUS_PIN")
+          fi
+          if test -n "$PREVIOUS_SKELETON"; then
+            previous_args+=(--previous-skeleton "$PREVIOUS_SKELETON" --previous-pin "$PREVIOUS_PIN")
+          fi
           node packages/docs-tooling/src/reference/rest/index.js rest-upstream-prepare \
             --source '${{ inputs.source }}' \
             "${input_args[@]}" \
+            "${previous_args[@]}" \
             --upstream-commit '${{ steps.upstream.outputs.commit }}' \
             "${args[@]}" \
             --staging "$RUNNER_TEMP/$STAGING"
