@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "inverted-index-type",
+  "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
+  "inputs": {
+    "master_commit": "4032f24d0460c3664d3b58cd63016ab365a5ad32",
+    "dev_commit": "806140d76585ec7d9b307fa757a864a080f06e1a",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/inverted-index-type/.baseline.json",
+        "sha256": "12e3131aabb2b39318c219c22a2c6da17d637a16090624b2da2848f0a6383657"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/inverted-index-type/page.yaml",
+        "sha256": "11830da7e88c16ee3e44336bf25b33e4900e35083ba17c0a388d37c38aa7ebf5"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/inverted-index-type/source.md",
+        "sha256": "663293c513392c1760da483a2675a076831b19599e8cf10d2459c2d41c16ac99"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "28e9fe3c4b9321939e5bbdf12a1676cd8274d819a7dae45a36f72d68e5db5fae",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/inverted-index-type.md",
+    "sha256": "5efc15b668350b7687cec31efd3e129d8c72cbaa2c71f9161376ec23fb8b47f2"
+  },
+  "channel": null,
+  "fetch_run_id": "47628802162",
+  "reference_record_id": "recvmzKOkQoE5D"
+}

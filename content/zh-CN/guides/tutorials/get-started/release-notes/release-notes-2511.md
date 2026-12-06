@@ -38,7 +38,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Struct Array 支持**：更自然地为多层嵌套和属性繁多的数据建模，简化 Schema 设计，提升元数据丰富的 AI 工作负载的查询能力。更多内容，可参考 [StructArray 概述](./use-array-of-structs)。
 
-        - **在现有 Collection 上开启 Dynamic Field**：自本次发布起，您无需重新创建 Collection，即可为现有 Collection 启用 Dynamic Field，灵活应对业务属性的动态扩展。更多内容，可以阅读[修改 Collection](./modify-collections#example-5-enable-dynamic-field)。
+        - **在现有 Collection 上开启 Dynamic Field**：自本次发布起，您无需重新创建 Collection，即可为现有 Collection 启用 Dynamic Field，灵活应对业务属性的动态扩展。更多内容，可以阅读[修改 Collection](./modify-collections)。
 
         - **支持在加载状态下删除标量索引** — 允许在 Collection 处于加载状态时删除和重建标量索引。
 
@@ -46,7 +46,7 @@ import Grid from '@site/src/components/Grid';
 
         本次发布后，所有订阅计划将统一提升到项目级别进行管理，以提升配置一致性并简化能力治理流程，这对于同时运行多个集群的组织尤为重要。您现有的工作负载、使用能力和计费将保持不变，无需进行任何配置调整。
 
-        发布后创建的新项目需选择订阅计划。目前控制台支持自行创建 Dedicated 版本；如需 BYOC 版本，欢迎[联系销售](https://zilliz.com.cn/contact-sales)咨询。
+        发布后创建的新项目需选择订阅计划。目前控制台支持自行创建 Dedicated 版本；如需 BYOC 版本，欢迎[联系销售](http://zilliz.com.cn/contact-sales)咨询。
 
         在项目内，新创建的集群可选择不同的部署方案，包括 Free、Serverless 和 Dedicated。
 

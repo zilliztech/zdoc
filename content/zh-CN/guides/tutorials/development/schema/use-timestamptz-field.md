@@ -1436,11 +1436,11 @@ curl --request POST \
 
 要查看分步骤说明与示例代码，请参阅以下页面：
 
-- [修改 Collection](./modify-collections#example-7-set-collection-time-zone)
+- [修改 Collection](./modify-collections)
 
 - [Query](./get-and-scalar-query#temporarily-set-a-timezone-for-a-query)
 
-- [基本 Vector Search](./single-vector-search#temporarily-set-a-timezone-for-a-search)
+- [基本 Vector Search](./single-vector-search)
 
 - [多向量混合搜索](./hybrid-search#temporarily-set-a-timezone-for-a-hybrid-search)
 

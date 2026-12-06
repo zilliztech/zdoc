@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "view-collections",
+  "page_url": "tutorials/development/collection/view-collections",
+  "inputs": {
+    "master_commit": "4032f24d0460c3664d3b58cd63016ab365a5ad32",
+    "dev_commit": "806140d76585ec7d9b307fa757a864a080f06e1a",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/view-collections/.baseline.json",
+        "sha256": "9cd4e064d9054c6eb2b2bee69e2a4576d40c833826bd962b07b9d0caaa4193ec"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/view-collections/page.yaml",
+        "sha256": "9fdd5d94140df758b5c4f4581f4735b4949470f528925808b4ab9c28035354be"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/view-collections/source.md",
+        "sha256": "91b532be330f947c6e2ee1c47ec29001992a91dfd079136e3d0d6324ce5caef0"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "c39facafddeeab1c0fbc5232f783117262ddee99a74045cfc082bbbbe71bbc8e",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/collection/view-collections.md",
+    "sha256": "c2220348268ad04a6a8a200b338b175f7ae078767c753d51c3f4d622bcd27353"
+  },
+  "channel": null,
+  "fetch_run_id": "47628802162",
+  "reference_record_id": "recvmzPAE0G5Tn"
+}

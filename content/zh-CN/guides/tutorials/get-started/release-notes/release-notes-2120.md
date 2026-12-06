@@ -62,10 +62,10 @@ Zilliz Cloud 在 Search 操作中引入了一个新参数 `level`，增加了召
 
 - 高精度搜索（`level=[6, 10]`）：对于有高召回率要求（如 99% 或更高）的场景，您可以通过在 `6` 到 `10` 之间滑动该参数的取值来进行调优。对于性能不敏感场景，可以考虑将该值设置为 `10`。
 
-您可以根据实际需要灵活调整向量搜索行为，从而达成搜索精度和搜索性能之间的平衡。更多内容，可以参考[使用 'level' 参数](./single-vector-search#use-level)。
+您可以根据实际需要灵活调整向量搜索行为，从而达成搜索精度和搜索性能之间的平衡。更多内容，可以参考[使用 'level' 参数](./single-vector-search)。
 
 ## 估算召回率\{#recall-rate-estimation}
 
 在提供高召回向量搜索的同时，Zilliz Cloud 还引入了搜索时召回率预估能力。通过在 Search 请求中将 `enable_recall_calculation` 参数设置为 `true`，可以在获取搜索结果的同时得到 Zilliz Cloud 针对本次搜索估算的召回率。
 
-通过结合召回率估算功能和 `level` 参数的设置，您可以轻松的完成对向量搜索召回率的调优。更多内容，可以参考[查看召回率](./single-vector-search#get-recall-rate)。
+通过结合召回率估算功能和 `level` 参数的设置，您可以轻松的完成对向量搜索召回率的调优。更多内容，可以参考[查看召回率](./single-vector-search)。

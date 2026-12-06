@@ -92,6 +92,16 @@ import io.milvus.v2.client.MilvusClientV2;
 import io.milvus.v2.common.DataType;
 import io.milvus.v2.service.collection.request.AddFieldReq;
 import io.milvus.v2.service.collection.request.CreateCollectionReq;
+import io.milvus.v2.common.IndexParam;
+import java.util.*;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import io.milvus.v2.service.vector.request.InsertReq;
+import io.milvus.v2.service.vector.response.InsertResp;
+import java.nio.ByteBuffer;
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.data.BinaryVec;
+import io.milvus.v2.service.vector.response.SearchResp;
 
 MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
         .uri("YOUR_CLUSTER_ENDPOINT")
@@ -125,7 +135,10 @@ import (
     "fmt"
 
     "github.com/milvus-io/milvus/client/v3/entity"
+
     milvusclient "github.com/milvus-io/milvus/client/v3/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/index"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -214,6 +227,8 @@ schema->AddField(milvus::FieldSchema("binary_vector", milvus::DataType::BINARY_V
 
 ```javascript
 import { MilvusClient, DataType } from "@zilliz/milvus2-sdk-node";
+import { MetricType, IndexType } from "@zilliz/milvus2-sdk-node";
+import { MilvusClient } from "@zilliz/milvus2-sdk-node";
 
 const client = new MilvusClient({
   address: "YOUR_CLUSTER_ENDPOINT",
@@ -242,6 +257,10 @@ const schema = [
 ```csharp
 using Milvus.Client.V2;
 using Milvus.Client.V2.Types;
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Requests.Dml;
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Responses.Dql;
 
 var config = new ConnectConfig
 {
@@ -323,9 +342,6 @@ index_params.add_index(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.common.IndexParam;
-import java.util.*;
-
 List<IndexParam> indexParams = new ArrayList<>();
 
 indexParams.add(IndexParam.builder()
@@ -341,12 +357,6 @@ indexParams.add(IndexParam.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "github.com/milvus-io/milvus/client/v3/entity"
-    "github.com/milvus-io/milvus/client/v3/index"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 idx := index.NewAutoIndex(entity.HAMMING)
 indexOption := milvusclient.NewCreateIndexOption("my_collection", "binary_vector", idx)
 ```
@@ -356,8 +366,6 @@ indexOption := milvusclient.NewCreateIndexOption("my_collection", "binary_vector
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 let index_params = vec![IndexParam::new()
     .field_name("binary_vector")
     .index_name("binary_vector_index")
@@ -380,8 +388,6 @@ std::vector<milvus::IndexDesc> indexes = {
 <TabItem value='javascript'>
 
 ```javascript
-import { MetricType, IndexType } from "@zilliz/milvus2-sdk-node";
-
 const indexParams = [{
   index_name: "binary_vector_index",
   field_name: "binary_vector",
@@ -395,8 +401,6 @@ const indexParams = [{
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Types;
-
 var indexParam = new IndexParam(
     fieldName: "binary_vector",
     indexName: "binary_vector_index",
@@ -446,8 +450,6 @@ client.create_collection(
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.collection.request.CreateCollectionReq;
-
 CreateCollectionReq requestCreate = CreateCollectionReq.builder()
         .collectionName("my_collection")
         .collectionSchema(schema)
@@ -461,12 +463,6 @@ client.createCollection(requestCreate);
 <TabItem value='go'>
 
 ```go
-import (
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 err = client.CreateCollection(ctx,
     milvusclient.NewCreateCollectionOption("my_collection", schema).
         WithIndexOptions(indexOption))
@@ -491,8 +487,6 @@ if err = loadTask.Await(ctx); err != nil {
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 client
     .create_collection(
         CreateCollectionRequest::builder()
@@ -523,8 +517,6 @@ if (!status.IsOk()) {
 <TabItem value='javascript'>
 
 ```javascript
-import { MilvusClient } from "@zilliz/milvus2-sdk-node";
-
 await client.createCollection({
     collection_name: 'my_collection',
     schema: schema,
@@ -537,8 +529,6 @@ await client.createCollection({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Requests.Collection;
-
 await client.CreateCollectionAsync(new CreateCollectionReq
 {
     CollectionName = "my_collection",
@@ -552,6 +542,9 @@ await client.CreateCollectionAsync(new CreateCollectionReq
 <TabItem value='bash'>
 
 ```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
 curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
 --header "Authorization: Bearer ${TOKEN}" \
@@ -607,12 +600,6 @@ client.insert(
 <TabItem value='java'>
 
 ```java
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import io.milvus.v2.service.vector.request.InsertReq;
-import io.milvus.v2.service.vector.response.InsertResp;
-import java.nio.ByteBuffer;
-
 // Binary vectors (128 bits = 16 bytes)
 // vector1: [1,0,0,1,1,0,1,1, 0,1,0,1,0,1,0,0] + [0]*112
 byte[] vector1 = new byte[16];
@@ -646,12 +633,6 @@ InsertResp insertR = client.insert(InsertReq.builder()
 <TabItem value='go'>
 
 ```go
-import (
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 _, err = client.Insert(ctx, milvusclient.NewColumnBasedInsertOption("my_collection").
     WithBinaryVectorColumn("binary_vector", 128, [][]byte{
         {0b11011001, 0b00101010, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -668,8 +649,6 @@ if err != nil {
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 // Binary vectors (128 bits = 16 bytes)
 let binary_vectors: Vec<Vec<u8>> = vec![
     vec![0xD9, 0x2A, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -734,9 +713,6 @@ await client.insert({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Types;
-
 // Binary vectors (128 bits = 16 bytes)
 // vector1: [1,0,0,1,1,0,1,1, 0,1,0,1,0,1,0,0] + [0]*112
 byte[] vector1 = { 0xD9, 0x2A, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
@@ -763,6 +739,9 @@ await client.InsertAsync(new InsertReq
 <TabItem value='bash'>
 
 ```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
 export data='[
     {"binary_vector": "2SoAAAAAAAAAAAAAAAAAAA=="},
     {"binary_vector": "KrMAAAAAAAAAAAAAAAAAAA=="}
@@ -819,11 +798,6 @@ print(res)
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.request.data.BinaryVec;
-import io.milvus.v2.service.vector.response.SearchResp;
-import java.nio.ByteBuffer;
-
 // query vector = vector1
 byte[] queryBytes = new byte[16];
 queryBytes[0] = (byte) 0xD9;
@@ -850,14 +824,6 @@ System.out.println(searchR.getSearchResults());
 <TabItem value='go'>
 
 ```go
-import (
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/entity"
-    "github.com/milvus-io/milvus/client/v3/index"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
 queryVector := []byte{0b11011001, 0b00101010, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
 
 annSearchParams := index.NewCustomAnnParam()
@@ -886,8 +852,6 @@ for _, resultSet := range resultSets {
 <TabItem value='rust'>
 
 ```rust
-use milvus::v2::prelude::*;
-
 // query vector = vector1
 let query_vector: Vec<u8> = vec![0xD9, 0x2A, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 
@@ -943,7 +907,7 @@ for (auto& result : search_results.Results()) {
 ```javascript
 const query_vector = [1,0,0,1,1,0,1,1,0,1,0,1,0,1,0,0];
 
-await client.search({
+const res = await client.search({
     collection_name: 'my_collection',
     data: query_vector,
     anns_field: 'binary_vector',
@@ -951,6 +915,8 @@ await client.search({
     output_fields: ['pk'],
     params: { nprobe: 10 }
 });
+
+console.log(res);
 ```
 
 </TabItem>
@@ -958,10 +924,6 @@ await client.search({
 <TabItem value='csharp'>
 
 ```csharp
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Responses.Dql;
-using Milvus.Client.V2.Types;
-
 // query vector = vector1
 byte[] queryBytes = { 0xD9, 0x2A, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
@@ -986,6 +948,9 @@ Console.WriteLine(res);
 <TabItem value='bash'>
 
 ```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
 export searchParams='{
         "params":{"nprobe":10}
     }'

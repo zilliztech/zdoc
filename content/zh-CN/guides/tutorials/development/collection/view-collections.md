@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "您既可以查看当前连接的数据库中已创建的 Collection 名称列表，也可以针对某个 Collection 了解其详细情况。 | Cloud"
 type: origin
-token: WH2nwtc8ZiZ8cokQfxHcO2Mqn6c
-sidebar_position: 3
+token: zh-view-collections
+sidebar_position: 48
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/view-collections/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

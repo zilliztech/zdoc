@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "RTREE 索引是一种基于树形结构的数据索引方式，用于加速 Zilliz Cloud 中 GEOMETRY（几何类型）字段 的查询。 | Cloud"
 type: origin
-token: Od2IwGgxIi3UK8k7qIDcQBBVnDe
-sidebar_position: 4
+token: zh-rtree-index-type
+sidebar_position: 194
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/rtree-index-type/source.md"
 displayed_sidebar: default
 
 ---

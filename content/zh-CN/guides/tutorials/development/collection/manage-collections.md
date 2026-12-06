@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 集群中，您可以创建多个 Collection 用于管理数据，并将数据记录作为 Entity 插入 Collection 中。Collection 与 Entity 这对概念与关系型数据库中的数据表和数据记录这对概念类似。本小节主要介绍 Zilliz Cloud 集群中与 Collection 及与之相关的一些概念。 | Cloud"
 type: origin
-token: FhDxwrdHUi6Ienk34rqcDAyHnm7
-sidebar_position: 1
+token: zh-manage-collections
+sidebar_position: 46
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-collections/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 了解 Collection
 

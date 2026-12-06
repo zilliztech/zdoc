@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "近似最近邻（ANN）Search 通过构建索引的方式对向量空间中的向量进行预排序，并在收到 Search 请求时根据索引快速定位到与查询向量相似可能性较高的子集中进行对比查询，从而提升查询效率。本节主要介绍如何使用 Milvus 进行 ANN Search 及相关的注意事项。 | BYOC"
 type: origin
-token: HtzdwrGPZi4bvnksR75ccetInrf
-sidebar_position: 1
+token: zh-single-vector-search
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/single-vector-search/source.md"
 displayed_sidebar: default
 
 ---

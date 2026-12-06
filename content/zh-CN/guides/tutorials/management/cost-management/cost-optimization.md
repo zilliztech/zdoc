@@ -201,7 +201,7 @@ collection.create_index(
 
 - **推荐场景：** 如果后续有重排序环节，TopK 设为重排序模型能处理的上限即可（通常 20–50）。
 
-- **如果您需要大 TopK：** 考虑用[分页](./single-vector-search#use-limit)（`offset` + `limit`）代替一次性大量返回，或者使用 [Iterator](./with-iterators) 方式逐步获取。
+- **如果您需要大 TopK：** 考虑用[分页](./single-vector-search)（`offset` + `limit`）代替一次性大量返回，或者使用 [Iterator](./with-iterators) 方式逐步获取。
 
 ### 精简 Output Fields\{#refine-output-fields}
 
@@ -220,7 +220,7 @@ results = collection.search(
 )
 ```
 
-详情请参考[使用 Output Fields 参数](./single-vector-search#use-output-fields)。
+详情请参考[使用 Output Fields 参数](./single-vector-search)。
 
 **优化建议：**
 

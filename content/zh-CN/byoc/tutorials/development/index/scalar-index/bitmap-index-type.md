@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Bitmap 索引是一种用于优化低基数标量字段（非主键列）查询性能的索引类型。基数（Cardinality）是指字段中不同值的数量。低基数字段通常包含有限的不同值。例如，`color` 字段若只包含 `red`、`green`、`blue` 三种值，即认为是低基数字段。 | BYOC"
 type: origin
-token: XvR4wXgb2iGBZ3kuUgVcRLWmnEd
-sidebar_position: 1
+token: zh-bitmap-index-type
+sidebar_position: 191
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/bitmap-index-type/source.md"
 displayed_sidebar: default
 
 ---

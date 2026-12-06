@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "drop-collection",
+  "page_url": "tutorials/development/collection/drop-collection",
+  "inputs": {
+    "master_commit": "4032f24d0460c3664d3b58cd63016ab365a5ad32",
+    "dev_commit": "806140d76585ec7d9b307fa757a864a080f06e1a",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/drop-collection/.baseline.json",
+        "sha256": "e4d658ffd526facf22ecba9699f4df64de1033cc5e2ae32bcc0910c458f1f302"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/drop-collection/page.yaml",
+        "sha256": "816b467ea9f4e3d793bda366cff7f5734e9169d6687976784dc9d55eff28bb88"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/drop-collection/source.md",
+        "sha256": "546b73d7b14e09edf6b4a0ae0cda1794dede39b95b0cecc293905ec4592d4306"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "6498abef7125d44f538ce27f6f3a2be940d3e78effa59b621130d50d95698b7d",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/collection/drop-collection.md",
+    "sha256": "f9d0c44889caf117557b1a64c81576a5d84fa2e4335b16acc84a1fbc1b26a5ba"
+  },
+  "channel": null,
+  "fetch_run_id": "47628802162",
+  "reference_record_id": "recvmzPNfEqH2Z"
+}

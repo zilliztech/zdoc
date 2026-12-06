@@ -428,7 +428,7 @@ import Grid from '@site/src/components/Grid';
 
         - ⏰   为您的集群[设置定时告警间隔时间](./manage-project-alerts#alert-settings)，减少冗余告警信息。
 
-        - 🔧   无须重新创建 Collection 即可[启用 Dynamic Field](./modify-collections#example-5-enable-dynamic-field)。
+        - 🔧   无须重新创建 Collection 即可[启用 Dynamic Field](./modify-collections)。
 
         - 💳   订阅计划现为项目级设置，而集群则保留原有的部署方案。更多详情，可阅读[Zilliz Cloud 版本对比](./select-zilliz-cloud-service-plans)。
 

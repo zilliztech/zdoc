@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 中，NGRAM 索引 用于加速对 VARCHAR 字段 或 JSON 字段中指定路径的 LIKE 查询。在建立索引之前，Zilliz Cloud 会将文本拆分为固定长度 n 的 重叠子串（n-gram）。例如，当 `n = 3` 时，单词 `\"Milvus\"` 会被拆分为以下 3-gram：`\"Mil\"`, `\"ilv\"`, `\"lvu\"`, `\"vus\"`。这些 n-gram 随后会存储在倒排索引中，每个 gram 都映射到包含它的文档 ID。在查询时，该索引使 Zilliz Cloud 能快速缩小候选范围，从而显著加速查询执行。 | Cloud"
 type: origin
-token: OFt6wNxK2ik9GBkyLKgcdTqanih
-sidebar_position: 3
+token: zh-ngram-index-type
+sidebar_position: 193
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/ngram-index-type/source.md"
 displayed_sidebar: default
 
 ---

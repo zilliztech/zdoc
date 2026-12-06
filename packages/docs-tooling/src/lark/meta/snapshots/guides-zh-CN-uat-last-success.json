@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-06T06:28:31.817Z",
+  "generated_at": "2026-12-06T09:23:48.641Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
@@ -2347,60 +2347,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "基本 Vector Search",
+      "labels": "基本 Vector Search",
       "slug": "single-vector-search",
-      "doc_token": "HtzdwrGPZi4bvnksR75ccetInrf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/HtzdwrGPZi4bvnksR75ccetInrf",
-      "source_file": "HtzdwrGPZi4bvnksR75ccetInrf.json",
-      "source_hash": "388b16c9a039c7e253bd52403478b143f58e1ef30910822995c81c99f0ffbfb9",
-      "node_metadata": {
-        "requested_token": "HtzdwrGPZi4bvnksR75ccetInrf",
-        "requested_node_token": "HtzdwrGPZi4bvnksR75ccetInrf",
-        "node_token": "HtzdwrGPZi4bvnksR75ccetInrf",
-        "origin_node_token": "HtzdwrGPZi4bvnksR75ccetInrf",
-        "obj_token": "Gfk7dHeURocf6ax8XwYcb4ERnah",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "基本 Vector Search",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "VH6rw9KsFiFlYckN2Ffcvwa1n1b",
-        "node_create_time": "1725950488",
-        "obj_create_time": "1725950488",
-        "obj_edit_time": "1793265660",
-        "revision_id": "5522"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/single-vector-search",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "single-vector-search",
+        "page_url": "tutorials/development/search-and-query/single-vector-search",
+        "inputs_sha256": "1f04ba9252bc5b738a4e76b6daee44097e9404e38032acc22b765736e376dc0c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       },
-      "node_token": "HtzdwrGPZi4bvnksR75ccetInrf",
-      "origin_node_token": "HtzdwrGPZi4bvnksR75ccetInrf",
-      "obj_token": "Gfk7dHeURocf6ax8XwYcb4ERnah",
-      "obj_type": "docx",
-      "obj_edit_time": "1793265660",
-      "revision_id": "5522",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/single-vector-search",
+      "parent_record_ids": [
+        "recvmzypNrN3Oh"
+      ],
+      "order": 3,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "A8UFwSbMniMl6IkpJkNc4HsHnLc",
-        "CjZpwlRVNilNytkbHdncperpnbf",
-        "E722wYOs1i8YbVkrFrcci3Rynfb",
-        "GsLqwoJK6iZgfZkyNMscbpzmn5l",
-        "HUDPwedOIi1eqikLQUVcvACgnwg",
-        "HtzdwrGPZi4bvnksR75ccetInrf",
-        "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-        "JU6ZwfYLpilJ6vkncdzcLtFLnjf",
-        "NZ3BwhuN0ip6MqkT4pQcqyO7nDd",
-        "QGEawcZDSiPZ1Mkoz0Zc6ZS0nKh",
-        "QT2Vw3FvJiuwzBkeZvicRBlsnae",
-        "RWKFw1KKWiwCyMk53zqcLx5WnRf",
-        "SU1DwjEeii0p2ik3odJcQ55Unbf",
-        "TO6fwkZ2jiT6FSkkgbCcyHTvn0d",
-        "U7tHwmHPCikQxWkzoSzcr8Lunmf",
-        "WWSZwJWLYiRBfckbN58cV85BnQb",
-        "XIhbwrNsoiBfJvkENlFc3H8Xnjb",
-        "YUETwzDssiTUs9kCSn4cgUYLnrd"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/single-vector-search.md"
+      ]
     },
     {
       "record_id": "recvmB5otbsVlc",
@@ -2493,45 +2470,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "Filtered Search",
+      "labels": "Filtered Search",
       "slug": "filtered-search",
-      "doc_token": "RWKFw1KKWiwCyMk53zqcLx5WnRf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/RWKFw1KKWiwCyMk53zqcLx5WnRf",
-      "source_file": "RWKFw1KKWiwCyMk53zqcLx5WnRf.json",
-      "source_hash": "2a3dbb04c8bb814edd84cd42209df72e23a36cb8085c76be38e53ed0e5c7eb6c",
-      "node_metadata": {
-        "requested_token": "RWKFw1KKWiwCyMk53zqcLx5WnRf",
-        "requested_node_token": "RWKFw1KKWiwCyMk53zqcLx5WnRf",
-        "node_token": "RWKFw1KKWiwCyMk53zqcLx5WnRf",
-        "origin_node_token": "RWKFw1KKWiwCyMk53zqcLx5WnRf",
-        "obj_token": "ROhsdNExuoDbw4xF6WkcbwK0nqc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Filtered Search",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "VH6rw9KsFiFlYckN2Ffcvwa1n1b",
-        "node_create_time": "1726026872",
-        "obj_create_time": "1726026872",
-        "obj_edit_time": "1791444235",
-        "revision_id": "1518"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/filtered-search",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "filtered-search",
+        "page_url": "tutorials/development/search-and-query/filtered-search",
+        "inputs_sha256": "e0a3757766766249d4ebfd3026f9aff9090077bba4f35c777b0a6f0366d1a032",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/filtered-search.json"
       },
-      "node_token": "RWKFw1KKWiwCyMk53zqcLx5WnRf",
-      "origin_node_token": "RWKFw1KKWiwCyMk53zqcLx5WnRf",
-      "obj_token": "ROhsdNExuoDbw4xF6WkcbwK0nqc",
-      "obj_type": "docx",
-      "obj_edit_time": "1791444235",
-      "revision_id": "1518",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/filtered-search",
+      "parent_record_ids": [
+        "recvmzypNrN3Oh"
+      ],
+      "order": 6,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "BkBywFWTzi8uS3k8WjHc5nU9npY",
-        "OEw6wSUvXiKQKpkOLIAcYk6unbc",
-        "XIhbwrNsoiBfJvkENlFc3H8Xnjb"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/filtered-search.md"
+      ]
     },
     {
       "record_id": "recvmB46Zb1OWi",
@@ -2543,7 +2512,7 @@
       "doc_token": "NZ3BwhuN0ip6MqkT4pQcqyO7nDd",
       "doc_link": "https://zilliverse.feishu.cn/wiki/NZ3BwhuN0ip6MqkT4pQcqyO7nDd",
       "source_file": "NZ3BwhuN0ip6MqkT4pQcqyO7nDd.json",
-      "source_hash": "a9c8c9e4e2c2d8db2d6b932e34d7149ee2c24101da76820d7b5c4a2a886afdc7",
+      "source_hash": "6d2f972ac7b09dc4dee641fa538ae0dd5fee9b55301f4c53fd65016a0a0226a4",
       "node_metadata": {
         "requested_token": "NZ3BwhuN0ip6MqkT4pQcqyO7nDd",
         "requested_node_token": "NZ3BwhuN0ip6MqkT4pQcqyO7nDd",
@@ -2572,9 +2541,7 @@
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "BkBywFWTzi8uS3k8WjHc5nU9npY"
-      ],
+      "outgoing_tokens": [],
       "output_paths": []
     },
     {
@@ -3188,7 +3155,7 @@
       "doc_token": "U0i0wkfowidG7xkkyercDwvKnMf",
       "doc_link": "https://zilliverse.feishu.cn/wiki/U0i0wkfowidG7xkkyercDwvKnMf",
       "source_file": "U0i0wkfowidG7xkkyercDwvKnMf.json",
-      "source_hash": "68644e86d798e7090fe4b918320cdd2db0805308e54c6b6b4bba36bdd6f8868e",
+      "source_hash": "30dcdcc7cebb9248027a0f0bfe86f7ed19005fe64b7874d7b74620916c2f0c74",
       "node_metadata": {
         "requested_token": "U0i0wkfowidG7xkkyercDwvKnMf",
         "requested_node_token": "U0i0wkfowidG7xkkyercDwvKnMf",
@@ -4155,66 +4122,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "了解 Collection",
+      "labels": "了解 Collection",
       "slug": "manage-collections",
-      "doc_token": "FhDxwrdHUi6Ienk34rqcDAyHnm7",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/FhDxwrdHUi6Ienk34rqcDAyHnm7",
-      "source_file": "FhDxwrdHUi6Ienk34rqcDAyHnm7.json",
-      "source_hash": "1533325918cce62d59dd1f7f841f53ec58f9c81137324ff97a3beabca121e203",
-      "node_metadata": {
-        "requested_token": "FhDxwrdHUi6Ienk34rqcDAyHnm7",
-        "requested_node_token": "FhDxwrdHUi6Ienk34rqcDAyHnm7",
-        "node_token": "FhDxwrdHUi6Ienk34rqcDAyHnm7",
-        "origin_node_token": "FhDxwrdHUi6Ienk34rqcDAyHnm7",
-        "obj_token": "UmUGdKClTo7mLAx8DAcc3a4FnPf",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "了解 Collection",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "K9x0wRjG7i3QNqkrQKVcvynCnCg",
-        "node_create_time": "1725948146",
-        "obj_create_time": "1725948146",
-        "obj_edit_time": "1786505769",
-        "revision_id": "2469"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-collections",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-collections",
+        "page_url": "tutorials/development/collection/manage-collections",
+        "inputs_sha256": "8b28e22a20cb00476073c5097f43c73f10e37c2041153cf53c6f8fb9e743558c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-collections.json"
       },
-      "node_token": "FhDxwrdHUi6Ienk34rqcDAyHnm7",
-      "origin_node_token": "FhDxwrdHUi6Ienk34rqcDAyHnm7",
-      "obj_token": "UmUGdKClTo7mLAx8DAcc3a4FnPf",
-      "obj_type": "docx",
-      "obj_edit_time": "1786505769",
-      "revision_id": "2469",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/collection/manage-collections",
+      "parent_record_ids": [
+        "recvmzyv4CJH9z"
+      ],
+      "order": 46,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "A8UFwSbMniMl6IkpJkNc4HsHnLc",
-        "BdZswOSRyiVxWakbGbCceGminNC",
-        "C6tVwPqeBiqNCwkbdCcc9dTpnYe",
-        "CjZpwlRVNilNytkbHdncperpnbf",
-        "Cwr5wh4WPix6M6kH1BycMgS2nEh",
-        "G7jYwhWH4iVtGakm2BHcGuzIn3f",
-        "GMOpwnUH0iYRN1kbRidcET0cnKg",
-        "GsLqwoJK6iZgfZkyNMscbpzmn5l",
-        "HpViwuoOai3L9Ok073tcihMGnIg",
-        "HtzdwrGPZi4bvnksR75ccetInrf",
-        "IJhRwKG2Qi8m1skZoD7ckUkxnBe",
-        "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-        "JUsZwHhIYiLtPekzNUxcFSVdn7g",
-        "L2M6wPhQOic817knYpacZuhJnX2",
-        "NZ3BwhuN0ip6MqkT4pQcqyO7nDd",
-        "QT2Vw3FvJiuwzBkeZvicRBlsnae",
-        "RWKFw1KKWiwCyMk53zqcLx5WnRf",
-        "SQQowEMkwiwYvWkwETbczgj8nUh",
-        "SU1DwjEeii0p2ik3odJcQ55Unbf",
-        "T944whOEaiDKWbkhJVUcLxmNnRg",
-        "TO6fwkZ2jiT6FSkkgbCcyHTvn0d",
-        "U7tHwmHPCikQxWkzoSzcr8Lunmf",
-        "WWSZwJWLYiRBfckbN58cV85BnQb",
-        "YUETwzDssiTUs9kCSn4cgUYLnrd"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/collection/manage-collections.md"
+      ]
     },
     {
       "record_id": "recvmzPu0ncw4j",
@@ -4272,33 +4210,27 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "查看 Collection",
+      "labels": "查看 Collection",
       "slug": "view-collections",
-      "doc_token": "WH2nwtc8ZiZ8cokQfxHcO2Mqn6c",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/WH2nwtc8ZiZ8cokQfxHcO2Mqn6c",
-      "source_file": "WH2nwtc8ZiZ8cokQfxHcO2Mqn6c.json",
-      "source_hash": "adece635f77038ce37d0455f7f53869e4086737f89ea393745c3abfd10ac918e",
-      "node_metadata": {
-        "requested_token": "WH2nwtc8ZiZ8cokQfxHcO2Mqn6c",
-        "requested_node_token": "WH2nwtc8ZiZ8cokQfxHcO2Mqn6c",
-        "node_token": "WH2nwtc8ZiZ8cokQfxHcO2Mqn6c",
-        "origin_node_token": "WH2nwtc8ZiZ8cokQfxHcO2Mqn6c",
-        "obj_token": "Pt57dlhkVoU7HSxoxhIc8f56nHd",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "查看 Collection",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "K9x0wRjG7i3QNqkrQKVcvynCnCg",
-        "node_create_time": "1729674544",
-        "obj_create_time": "1729674544",
-        "obj_edit_time": "1757400723",
-        "revision_id": "474"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/view-collections",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "view-collections",
+        "page_url": "tutorials/development/collection/view-collections",
+        "inputs_sha256": "bd52aab88089bc2371e5269727fa638eeeed78193d4a185a195c09aab3dff454",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/view-collections.json"
       },
-      "node_token": "WH2nwtc8ZiZ8cokQfxHcO2Mqn6c",
-      "origin_node_token": "WH2nwtc8ZiZ8cokQfxHcO2Mqn6c",
-      "obj_token": "Pt57dlhkVoU7HSxoxhIc8f56nHd",
-      "obj_type": "docx",
-      "obj_edit_time": "1757400723",
-      "revision_id": "474",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/collection/view-collections",
+      "parent_record_ids": [
+        "recvmzyv4CJH9z"
+      ],
+      "order": 48,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
@@ -4306,7 +4238,9 @@
       "publish_status": "Draft",
       "release_channel": "current",
       "outgoing_tokens": [],
-      "output_paths": []
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/collection/view-collections.md"
+      ]
     },
     {
       "record_id": "recvmzPDJ4v2JJ",
@@ -4314,47 +4248,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "修改 Collection",
+      "labels": "修改 Collection",
       "slug": "modify-collections",
-      "doc_token": "QB61wPMzoik03uk2r3ScJdaEnNf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/QB61wPMzoik03uk2r3ScJdaEnNf",
-      "source_file": "QB61wPMzoik03uk2r3ScJdaEnNf.json",
-      "source_hash": "e13d48deb950dfb3531583dc68c5efc79175180655fabb1eece3552ad05cf52c",
-      "node_metadata": {
-        "requested_token": "QB61wPMzoik03uk2r3ScJdaEnNf",
-        "requested_node_token": "QB61wPMzoik03uk2r3ScJdaEnNf",
-        "node_token": "QB61wPMzoik03uk2r3ScJdaEnNf",
-        "origin_node_token": "QB61wPMzoik03uk2r3ScJdaEnNf",
-        "obj_token": "HCXHd9j63o98eQxzkX9cgFUvnwL",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "修改 Collection",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "K9x0wRjG7i3QNqkrQKVcvynCnCg",
-        "node_create_time": "1727163388",
-        "obj_create_time": "1727163388",
-        "obj_edit_time": "1792755426",
-        "revision_id": "1552"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/modify-collections",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "modify-collections",
+        "page_url": "tutorials/development/collection/modify-collections",
+        "inputs_sha256": "18880030ec70f3298ad70c74991a9df43e1b9492364b9f522fffc8475587307c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/modify-collections.json"
       },
-      "node_token": "QB61wPMzoik03uk2r3ScJdaEnNf",
-      "origin_node_token": "QB61wPMzoik03uk2r3ScJdaEnNf",
-      "obj_token": "HCXHd9j63o98eQxzkX9cgFUvnwL",
-      "obj_type": "docx",
-      "obj_edit_time": "1792755426",
-      "revision_id": "1552",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/collection/modify-collections",
+      "parent_record_ids": [
+        "recvmzyv4CJH9z"
+      ],
+      "order": 49,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "C6tVwPqeBiqNCwkbdCcc9dTpnYe",
-        "E722wYOs1i8YbVkrFrcci3Rynfb",
-        "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-        "NYFIwLbc7iFeMbkP7T4cFfXJnLT",
-        "QT2Vw3FvJiuwzBkeZvicRBlsnae"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/collection/modify-collections.md"
+      ]
     },
     {
       "record_id": "recvmzPF2N8uhD",
@@ -4447,33 +4371,27 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "Load 和 Release",
+      "labels": "Load 和 Release",
       "slug": "load-release-collections",
-      "doc_token": "G7jYwhWH4iVtGakm2BHcGuzIn3f",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/G7jYwhWH4iVtGakm2BHcGuzIn3f",
-      "source_file": "G7jYwhWH4iVtGakm2BHcGuzIn3f.json",
-      "source_hash": "112fe7abce596a76b9f104a5ad007303a5d133f5c13b21e705aef60a812a141c",
-      "node_metadata": {
-        "requested_token": "G7jYwhWH4iVtGakm2BHcGuzIn3f",
-        "requested_node_token": "G7jYwhWH4iVtGakm2BHcGuzIn3f",
-        "node_token": "G7jYwhWH4iVtGakm2BHcGuzIn3f",
-        "origin_node_token": "G7jYwhWH4iVtGakm2BHcGuzIn3f",
-        "obj_token": "RD9UdyKxaoCAJ8xIpnDcWvCtnDg",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Load 和 Release",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "K9x0wRjG7i3QNqkrQKVcvynCnCg",
-        "node_create_time": "1725950343",
-        "obj_create_time": "1725950343",
-        "obj_edit_time": "1757401187",
-        "revision_id": "945"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/load-release-collections",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "load-release-collections",
+        "page_url": "tutorials/development/collection/load-release-collections",
+        "inputs_sha256": "1993f54cc49e9fc5769418aaaf2ad43541aca648da16f3c6c2abb4d797ccc3d0",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/load-release-collections.json"
       },
-      "node_token": "G7jYwhWH4iVtGakm2BHcGuzIn3f",
-      "origin_node_token": "G7jYwhWH4iVtGakm2BHcGuzIn3f",
-      "obj_token": "RD9UdyKxaoCAJ8xIpnDcWvCtnDg",
-      "obj_type": "docx",
-      "obj_edit_time": "1757401187",
-      "revision_id": "945",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/collection/load-release-collections",
+      "parent_record_ids": [
+        "recvmzyv4CJH9z"
+      ],
+      "order": 52,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
@@ -4481,7 +4399,9 @@
       "publish_status": "Draft",
       "release_channel": "current",
       "outgoing_tokens": [],
-      "output_paths": []
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/collection/load-release-collections.md"
+      ]
     },
     {
       "record_id": "recvmzPK9zr4hO",
@@ -4542,7 +4462,7 @@
       "doc_token": "Cwr5wh4WPix6M6kH1BycMgS2nEh",
       "doc_link": "https://zilliverse.feishu.cn/wiki/Cwr5wh4WPix6M6kH1BycMgS2nEh",
       "source_file": "Cwr5wh4WPix6M6kH1BycMgS2nEh.json",
-      "source_hash": "1e4f96607f5c14b1fe8f2b215c0283befbcced39d13e846dc7ac50da8de0730c",
+      "source_hash": "c0d3a635af2ef1cf5a2dc2b4acfd2018e2f5fe141f26ff60d86a8d799e1c960c",
       "node_metadata": {
         "requested_token": "Cwr5wh4WPix6M6kH1BycMgS2nEh",
         "requested_node_token": "Cwr5wh4WPix6M6kH1BycMgS2nEh",
@@ -4622,33 +4542,27 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "删除 Collection",
+      "labels": "删除 Collection",
       "slug": "drop-collection",
-      "doc_token": "OrvrwaSgFiNT5EkYZUvc8yWVnHQ",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/OrvrwaSgFiNT5EkYZUvc8yWVnHQ",
-      "source_file": "OrvrwaSgFiNT5EkYZUvc8yWVnHQ.json",
-      "source_hash": "7a26738f98cdd2bf25be24326118bd26b1b461840441cd9704b65ab93548e5cb",
-      "node_metadata": {
-        "requested_token": "OrvrwaSgFiNT5EkYZUvc8yWVnHQ",
-        "requested_node_token": "OrvrwaSgFiNT5EkYZUvc8yWVnHQ",
-        "node_token": "OrvrwaSgFiNT5EkYZUvc8yWVnHQ",
-        "origin_node_token": "OrvrwaSgFiNT5EkYZUvc8yWVnHQ",
-        "obj_token": "FzpYdra99oEEaqxFachckbOFndc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "删除 Collection",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "K9x0wRjG7i3QNqkrQKVcvynCnCg",
-        "node_create_time": "1725950364",
-        "obj_create_time": "1725950364",
-        "obj_edit_time": "1756628121",
-        "revision_id": "151"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/drop-collection",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "drop-collection",
+        "page_url": "tutorials/development/collection/drop-collection",
+        "inputs_sha256": "3222b30a0ea5558cac3cd0a47299bce3f2402960fb7c81f19472cfac29e95613",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/drop-collection.json"
       },
-      "node_token": "OrvrwaSgFiNT5EkYZUvc8yWVnHQ",
-      "origin_node_token": "OrvrwaSgFiNT5EkYZUvc8yWVnHQ",
-      "obj_token": "FzpYdra99oEEaqxFachckbOFndc",
-      "obj_type": "docx",
-      "obj_edit_time": "1756628121",
-      "revision_id": "151",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/collection/drop-collection",
+      "parent_record_ids": [
+        "recvmzyv4CJH9z"
+      ],
+      "order": 56,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
@@ -4656,7 +4570,9 @@
       "publish_status": "Draft",
       "release_channel": "current",
       "outgoing_tokens": [],
-      "output_paths": []
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/collection/drop-collection.md"
+      ]
     },
     {
       "record_id": "recvmzPSql1Nav",
@@ -5223,7 +5139,7 @@
       "doc_token": "HpViwuoOai3L9Ok073tcihMGnIg",
       "doc_link": "https://zilliverse.feishu.cn/wiki/HpViwuoOai3L9Ok073tcihMGnIg",
       "source_file": "HpViwuoOai3L9Ok073tcihMGnIg.json",
-      "source_hash": "4febf0c394f5a0999e60e4e97eb9e26771f1b0ba6084951ae5db331448b69b75",
+      "source_hash": "668977ab91a7c7c1cedd551fe7514adde1f2101bebbf10f9d2d1ccd6d599584c",
       "node_metadata": {
         "requested_token": "HpViwuoOai3L9Ok073tcihMGnIg",
         "requested_node_token": "HpViwuoOai3L9Ok073tcihMGnIg",
@@ -5316,7 +5232,7 @@
       "doc_token": "QaQRwXyZCiUV5IktNF9craq6nzh",
       "doc_link": "https://zilliverse.feishu.cn/wiki/QaQRwXyZCiUV5IktNF9craq6nzh",
       "source_file": "QaQRwXyZCiUV5IktNF9craq6nzh.json",
-      "source_hash": "2b76d4379997bc446eaa13d658fdafe1500316d54f26d953e83345b23b8533b3",
+      "source_hash": "e771029b633692c1214f8ed3c80b2af2cb3b2bb868ac23ac265ab06add1e7486",
       "node_metadata": {
         "requested_token": "QaQRwXyZCiUV5IktNF9craq6nzh",
         "requested_node_token": "QaQRwXyZCiUV5IktNF9craq6nzh",
@@ -6365,7 +6281,7 @@
       "doc_token": "AhYhwruK6impy5klHLdcs5Bfndh",
       "doc_link": "https://zilliverse.feishu.cn/wiki/AhYhwruK6impy5klHLdcs5Bfndh",
       "source_file": "AhYhwruK6impy5klHLdcs5Bfndh.json",
-      "source_hash": "58c1af34ec2760ca6c8da78f075f7771a3cde31ccb7f3fb60a7cefacf1ef4e53",
+      "source_hash": "6b60114e6490f2e64cec1eb8693766fd21627824c32794b5f41a054b6462a0f4",
       "node_metadata": {
         "requested_token": "AhYhwruK6impy5klHLdcs5Bfndh",
         "requested_node_token": "AhYhwruK6impy5klHLdcs5Bfndh",
@@ -9645,43 +9561,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "BITMAP",
+      "labels": "BITMAP",
       "slug": "bitmap-index-type",
-      "doc_token": "XvR4wXgb2iGBZ3kuUgVcRLWmnEd",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/XvR4wXgb2iGBZ3kuUgVcRLWmnEd",
-      "source_file": "XvR4wXgb2iGBZ3kuUgVcRLWmnEd.json",
-      "source_hash": "eea420d7296032e467fd8195c354f1b09224cc93daa84b260e6244a59692c8e8",
-      "node_metadata": {
-        "requested_token": "XvR4wXgb2iGBZ3kuUgVcRLWmnEd",
-        "requested_node_token": "XvR4wXgb2iGBZ3kuUgVcRLWmnEd",
-        "node_token": "XvR4wXgb2iGBZ3kuUgVcRLWmnEd",
-        "origin_node_token": "XvR4wXgb2iGBZ3kuUgVcRLWmnEd",
-        "obj_token": "Nm04dPuXpox1AsxG7ojcCvH5neb",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "BITMAP",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "RR9wwEL7Milox4kHlKlck87fnce",
-        "node_create_time": "1727231212",
-        "obj_create_time": "1727231212",
-        "obj_edit_time": "1787800632",
-        "revision_id": "203"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/bitmap-index-type",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "bitmap-index-type",
+        "page_url": "tutorials/development/index/scalar-index/bitmap-index-type",
+        "inputs_sha256": "064c85fa3102c6776108212da1d5ec05fe09d3d5c39f953ed0d1a1be01312a95",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/bitmap-index-type.json"
       },
-      "node_token": "XvR4wXgb2iGBZ3kuUgVcRLWmnEd",
-      "origin_node_token": "XvR4wXgb2iGBZ3kuUgVcRLWmnEd",
-      "obj_token": "Nm04dPuXpox1AsxG7ojcCvH5neb",
-      "obj_type": "docx",
-      "obj_edit_time": "1787800632",
-      "revision_id": "203",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/index/scalar-index/bitmap-index-type",
+      "parent_record_ids": [
+        "recvmzyCwTP6No"
+      ],
+      "order": 191,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "XIhbwrNsoiBfJvkENlFc3H8Xnjb"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/index/scalar-index/bitmap-index-type.md"
+      ]
     },
     {
       "record_id": "recvmzKOkQoE5D",
@@ -9689,44 +9599,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "INVERTED",
+      "labels": "INVERTED",
       "slug": "inverted-index-type",
-      "doc_token": "QeJCwBNh6iYssQkYcATcbjYun6c",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/QeJCwBNh6iYssQkYcATcbjYun6c",
-      "source_file": "QeJCwBNh6iYssQkYcATcbjYun6c.json",
-      "source_hash": "6fd4d22c0af3279f34408567878ca4ff81bf55efd88a61428474b9d6e8eb6cbe",
-      "node_metadata": {
-        "requested_token": "QeJCwBNh6iYssQkYcATcbjYun6c",
-        "requested_node_token": "QeJCwBNh6iYssQkYcATcbjYun6c",
-        "node_token": "QeJCwBNh6iYssQkYcATcbjYun6c",
-        "origin_node_token": "QeJCwBNh6iYssQkYcATcbjYun6c",
-        "obj_token": "Q8jbdhMFso8pcDxbpRycbFSCnse",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "INVERTED",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "RR9wwEL7Milox4kHlKlck87fnce",
-        "node_create_time": "1727231241",
-        "obj_create_time": "1727231241",
-        "obj_edit_time": "1787799956",
-        "revision_id": "312"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/inverted-index-type",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "inverted-index-type",
+        "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
+        "inputs_sha256": "6dc4309b25f2bbe6334e60fd3eef73b6f821390b19b3774b1e9b061359dd8f1a",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/inverted-index-type.json"
       },
-      "node_token": "QeJCwBNh6iYssQkYcATcbjYun6c",
-      "origin_node_token": "QeJCwBNh6iYssQkYcATcbjYun6c",
-      "obj_token": "Q8jbdhMFso8pcDxbpRycbFSCnse",
-      "obj_type": "docx",
-      "obj_edit_time": "1787799956",
-      "revision_id": "312",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
+      "parent_record_ids": [
+        "recvmzyCwTP6No"
+      ],
+      "order": 192,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "TO6fwkZ2jiT6FSkkgbCcyHTvn0d",
-        "WWSZwJWLYiRBfckbN58cV85BnQb"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/index/scalar-index/inverted-index-type.md"
+      ]
     },
     {
       "record_id": "recvmzKOvTNeuj",
@@ -9734,45 +9637,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "NGRAM",
+      "labels": "NGRAM",
       "slug": "ngram-index-type",
-      "doc_token": "OFt6wNxK2ik9GBkyLKgcdTqanih",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/OFt6wNxK2ik9GBkyLKgcdTqanih",
-      "source_file": "OFt6wNxK2ik9GBkyLKgcdTqanih.json",
-      "source_hash": "edcf98210cc4ea1e65e694c2334d3471376bc94161220d99831beb0c5202b8fd",
-      "node_metadata": {
-        "requested_token": "OFt6wNxK2ik9GBkyLKgcdTqanih",
-        "requested_node_token": "OFt6wNxK2ik9GBkyLKgcdTqanih",
-        "node_token": "OFt6wNxK2ik9GBkyLKgcdTqanih",
-        "origin_node_token": "OFt6wNxK2ik9GBkyLKgcdTqanih",
-        "obj_token": "I5ugdS5nRoZriFxgYy0cJNIrnxb",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "NGRAM",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "RR9wwEL7Milox4kHlKlck87fnce",
-        "node_create_time": "1758159391",
-        "obj_create_time": "1758159391",
-        "obj_edit_time": "1791595631",
-        "revision_id": "373"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/ngram-index-type",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "ngram-index-type",
+        "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
+        "inputs_sha256": "7daf5ad3cbe1f2435b8b9e1e2f08ce13b7f40c5aaa44a1f1c52ba5b793161f08",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json"
       },
-      "node_token": "OFt6wNxK2ik9GBkyLKgcdTqanih",
-      "origin_node_token": "OFt6wNxK2ik9GBkyLKgcdTqanih",
-      "obj_token": "I5ugdS5nRoZriFxgYy0cJNIrnxb",
-      "obj_type": "docx",
-      "obj_edit_time": "1791595631",
-      "revision_id": "373",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
+      "parent_record_ids": [
+        "recvmzyCwTP6No"
+      ],
+      "order": 193,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "GKEewZ99aij5Twk7OecceHdsnMg",
-        "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-        "NqgAwwXOHi0Hm8kUNl1cfV9VnQ9"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/index/scalar-index/ngram-index-type.md"
+      ]
     },
     {
       "record_id": "recvmzKOG86JE4",
@@ -9780,44 +9675,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "RTREE",
+      "labels": "RTREE",
       "slug": "rtree-index-type",
-      "doc_token": "Od2IwGgxIi3UK8k7qIDcQBBVnDe",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Od2IwGgxIi3UK8k7qIDcQBBVnDe",
-      "source_file": "Od2IwGgxIi3UK8k7qIDcQBBVnDe.json",
-      "source_hash": "b6294b4b211af749fb694d294af97717917cf65f5a61ac516d60d7a81fa6b1de",
-      "node_metadata": {
-        "requested_token": "Od2IwGgxIi3UK8k7qIDcQBBVnDe",
-        "requested_node_token": "Od2IwGgxIi3UK8k7qIDcQBBVnDe",
-        "node_token": "Od2IwGgxIi3UK8k7qIDcQBBVnDe",
-        "origin_node_token": "Od2IwGgxIi3UK8k7qIDcQBBVnDe",
-        "obj_token": "Cp4Tdm8oUoHjKjxi6f6c21ELngb",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "RTREE",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "RR9wwEL7Milox4kHlKlck87fnce",
-        "node_create_time": "1761615089",
-        "obj_create_time": "1761615089",
-        "obj_edit_time": "1773818974",
-        "revision_id": "160"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/rtree-index-type",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "rtree-index-type",
+        "page_url": "tutorials/development/index/scalar-index/rtree-index-type",
+        "inputs_sha256": "911e2cd5dd64feed242fdc5471d4afb0fed02fbb273f8e86b072c734f91e725b",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/rtree-index-type.json"
       },
-      "node_token": "Od2IwGgxIi3UK8k7qIDcQBBVnDe",
-      "origin_node_token": "Od2IwGgxIi3UK8k7qIDcQBBVnDe",
-      "obj_token": "Cp4Tdm8oUoHjKjxi6f6c21ELngb",
-      "obj_type": "docx",
-      "obj_edit_time": "1773818974",
-      "revision_id": "160",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/index/scalar-index/rtree-index-type",
+      "parent_record_ids": [
+        "recvmzyCwTP6No"
+      ],
+      "order": 194,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "IMamwu8Qyiaad2kbkJjc7p9Snag",
-        "U0i0wkfowidG7xkkyercDwvKnMf"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/index/scalar-index/rtree-index-type.md"
+      ]
     },
     {
       "record_id": "recvmzKOO8v7iL",
@@ -21262,11 +21150,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "HtzdwrGPZi4bvnksR75ccetInrf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/HtzdwrGPZi4bvnksR75ccetInrf",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/single-vector-search",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "single-vector-search",
+        "page_url": "tutorials/development/search-and-query/single-vector-search",
+        "inputs_sha256": "1f04ba9252bc5b738a4e76b6daee44097e9404e38032acc22b765736e376dc0c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
+      }
     },
     {
       "record_id": "recvmB5otbsVlc",
@@ -21330,11 +21227,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "RWKFw1KKWiwCyMk53zqcLx5WnRf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/RWKFw1KKWiwCyMk53zqcLx5WnRf",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/filtered-search",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "filtered-search",
+        "page_url": "tutorials/development/search-and-query/filtered-search",
+        "inputs_sha256": "e0a3757766766249d4ebfd3026f9aff9090077bba4f35c777b0a6f0366d1a032",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/filtered-search.json"
+      }
     },
     {
       "record_id": "recvmB46Zb1OWi",
@@ -22233,11 +22139,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "FhDxwrdHUi6Ienk34rqcDAyHnm7",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/FhDxwrdHUi6Ienk34rqcDAyHnm7",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-collections",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-collections",
+        "page_url": "tutorials/development/collection/manage-collections",
+        "inputs_sha256": "8b28e22a20cb00476073c5097f43c73f10e37c2041153cf53c6f8fb9e743558c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-collections.json"
+      }
     },
     {
       "record_id": "recvmzPu0ncw4j",
@@ -22279,11 +22194,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "WH2nwtc8ZiZ8cokQfxHcO2Mqn6c",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/WH2nwtc8ZiZ8cokQfxHcO2Mqn6c",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/view-collections",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "view-collections",
+        "page_url": "tutorials/development/collection/view-collections",
+        "inputs_sha256": "bd52aab88089bc2371e5269727fa638eeeed78193d4a185a195c09aab3dff454",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/view-collections.json"
+      }
     },
     {
       "record_id": "recvmzPDJ4v2JJ",
@@ -22302,11 +22226,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "QB61wPMzoik03uk2r3ScJdaEnNf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/QB61wPMzoik03uk2r3ScJdaEnNf",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/modify-collections",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "modify-collections",
+        "page_url": "tutorials/development/collection/modify-collections",
+        "inputs_sha256": "18880030ec70f3298ad70c74991a9df43e1b9492364b9f522fffc8475587307c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/modify-collections.json"
+      }
     },
     {
       "record_id": "recvmzPF2N8uhD",
@@ -22370,11 +22303,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "G7jYwhWH4iVtGakm2BHcGuzIn3f",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/G7jYwhWH4iVtGakm2BHcGuzIn3f",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/load-release-collections",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "load-release-collections",
+        "page_url": "tutorials/development/collection/load-release-collections",
+        "inputs_sha256": "1993f54cc49e9fc5769418aaaf2ad43541aca648da16f3c6c2abb4d797ccc3d0",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/load-release-collections.json"
+      }
     },
     {
       "record_id": "recvmzPK9zr4hO",
@@ -22462,11 +22404,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "OrvrwaSgFiNT5EkYZUvc8yWVnHQ",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/OrvrwaSgFiNT5EkYZUvc8yWVnHQ",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/drop-collection",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "drop-collection",
+        "page_url": "tutorials/development/collection/drop-collection",
+        "inputs_sha256": "3222b30a0ea5558cac3cd0a47299bce3f2402960fb7c81f19472cfac29e95613",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/drop-collection.json"
+      }
     },
     {
       "record_id": "recvmzPQeExose",
@@ -25462,11 +25413,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "XvR4wXgb2iGBZ3kuUgVcRLWmnEd",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/XvR4wXgb2iGBZ3kuUgVcRLWmnEd",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/bitmap-index-type",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "bitmap-index-type",
+        "page_url": "tutorials/development/index/scalar-index/bitmap-index-type",
+        "inputs_sha256": "064c85fa3102c6776108212da1d5ec05fe09d3d5c39f953ed0d1a1be01312a95",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/bitmap-index-type.json"
+      }
     },
     {
       "record_id": "recvmzKOkQoE5D",
@@ -25485,11 +25445,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "QeJCwBNh6iYssQkYcATcbjYun6c",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/QeJCwBNh6iYssQkYcATcbjYun6c",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/inverted-index-type",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "inverted-index-type",
+        "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
+        "inputs_sha256": "6dc4309b25f2bbe6334e60fd3eef73b6f821390b19b3774b1e9b061359dd8f1a",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/inverted-index-type.json"
+      }
     },
     {
       "record_id": "recvmzKOvTNeuj",
@@ -25508,11 +25477,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "OFt6wNxK2ik9GBkyLKgcdTqanih",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/OFt6wNxK2ik9GBkyLKgcdTqanih",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/ngram-index-type",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "ngram-index-type",
+        "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
+        "inputs_sha256": "7daf5ad3cbe1f2435b8b9e1e2f08ce13b7f40c5aaa44a1f1c52ba5b793161f08",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json"
+      }
     },
     {
       "record_id": "recvmzKOG86JE4",
@@ -25531,11 +25509,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Od2IwGgxIi3UK8k7qIDcQBBVnDe",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Od2IwGgxIi3UK8k7qIDcQBBVnDe",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/rtree-index-type",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "rtree-index-type",
+        "page_url": "tutorials/development/index/scalar-index/rtree-index-type",
+        "inputs_sha256": "911e2cd5dd64feed242fdc5471d4afb0fed02fbb273f8e86b072c734f91e725b",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/rtree-index-type.json"
+      }
     },
     {
       "record_id": "recvmzKOO8v7iL",
@@ -25770,7 +25757,7 @@
     "tblr7Zec2ReTfRmw": "12f28bf5a8d3d26dfa5c696b65e1dd8ddac6747a321225cf3ed13464122f1939",
     "tblRaa3JnIhllHb9": "39e4ff2388f265b0445a2dc41871b7ffb386e86013148e447dc0adecfe1b80c7",
     "tblsw6S3J0ekcgNB": "a115c76bac63febdd493711fbf28260fc5dd823e70341e8e33e327886a5512ba",
-    "tblYpqCgevikMomb": "b896b15872e31afdb13afff437d116de5a3bfe3fa4184472c510a14e7a2dc9bd",
+    "tblYpqCgevikMomb": "6ddfa49eb7d79e35dd81b9e42239825c29968200ae67e9520114997608efdc4a",
     "tblzcM4ERJ00Wjjx": "692f29609282559b842f26f76ecc85b99d95231614d56b5b8dbaf49b89f20b96"
   }
 }

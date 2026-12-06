@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "对 Collection 执行 Load 操作是在 Collection 中进行 Search 和 Query 的前提条件。本节主要介绍如何 Load 和 Release Collection。 | BYOC"
 type: origin
-token: G7jYwhWH4iVtGakm2BHcGuzIn3f
-sidebar_position: 7
+token: zh-load-release-collections
+sidebar_position: 52
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/load-release-collections/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

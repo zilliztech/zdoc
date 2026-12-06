@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "当 Collection 不再使用时，可以考虑删除 Collection。 | BYOC"
 type: origin
-token: OrvrwaSgFiNT5EkYZUvc8yWVnHQ
-sidebar_position: 11
+token: zh-drop-collection
+sidebar_position: 56
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/drop-collection/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

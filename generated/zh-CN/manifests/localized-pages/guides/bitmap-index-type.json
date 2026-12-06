@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "bitmap-index-type",
+  "page_url": "tutorials/development/index/scalar-index/bitmap-index-type",
+  "inputs": {
+    "master_commit": "4032f24d0460c3664d3b58cd63016ab365a5ad32",
+    "dev_commit": "806140d76585ec7d9b307fa757a864a080f06e1a",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/bitmap-index-type/.baseline.json",
+        "sha256": "ed258f7bc47425d028924a5eaf778f4cbf8a9a5112f7c19a1e81b0b564d61e38"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/bitmap-index-type/page.yaml",
+        "sha256": "36dd8216482df5ba4642e845b9dd906d33b909003f3a790adc1ea15916c366c7"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/bitmap-index-type/source.md",
+        "sha256": "fe3ed2705e2418bf9aec134af48095e0e0f2a8180f83caccaf33c555579adb8c"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "679edbdb4f525eeb1544a03349ed98a4f53421178e4a231ca35457908697a257",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/bitmap-index-type.md",
+    "sha256": "71d8d5415a9a8a6e3ad6e4faa05098ac40e7cf9529ed5fd160aaacbc7ee1f609"
+  },
+  "channel": null,
+  "fetch_run_id": "47628802162",
+  "reference_record_id": "recvmzKLxjKXCS"
+}

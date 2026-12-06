@@ -73,7 +73,7 @@ Zilliz Cloud 支持两种主键分配方式：
 
 在主键定义中启用 `auto_id=True`，系统会自动生成 ID。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -114,6 +114,12 @@ import io.milvus.v2.common.DataType;
 import io.milvus.v2.service.collection.request.AddFieldReq;
 import io.milvus.v2.service.collection.request.CreateCollectionReq;
 import io.milvus.v2.service.collection.request.DropCollectionReq;
+import io.milvus.v2.service.collection.request.HasCollectionReq;
+import com.google.gson.*;
+import io.milvus.v2.service.vector.request.InsertReq;
+import io.milvus.v2.service.vector.response.InsertResp;
+import java.util.ArrayList;
+import java.util.List;
 
 MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
         .uri("YOUR_CLUSTER_ENDPOINT")
@@ -138,9 +144,13 @@ collectionSchema.addField(AddFieldReq.builder()
         .maxLength(1000)
         .build());
 
-client.dropCollection(DropCollectionReq.builder()
+if (client.hasCollection(HasCollectionReq.builder()
         .collectionName("demo_autoid")
-        .build());
+        .build())) {
+    client.dropCollection(DropCollectionReq.builder()
+            .collectionName("demo_autoid")
+            .build());
+}
 
 CreateCollectionReq requestCreate = CreateCollectionReq.builder()
         .collectionName("demo_autoid")
@@ -154,7 +164,6 @@ client.createCollection(requestCreate);
 <TabItem value='go'>
 
 ```go
-// go
 import (
     "context"
     "fmt"
@@ -164,16 +173,18 @@ import (
     "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
+// go
+
 ctx := context.Background()
 
-cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
         Address: "YOUR_CLUSTER_ENDPOINT",
         APIKey:  "YOUR_CLUSTER_TOKEN",
 })
 if err != nil {
         log.Fatal("failed to connect:", err)
 }
-defer cli.Close(ctx)
+defer client.Close(ctx)
 
 schema := &entity.Schema{
         CollectionName: "demo_autoid",
@@ -184,9 +195,11 @@ schema := &entity.Schema{
         },
 }
 
-cli.DropCollection(ctx, milvusclient.NewDropCollectionOption("demo_autoid"))
+if has, _ := client.HasCollection(ctx, milvusclient.NewHasCollectionOption("demo_autoid")); has {
+    _ = client.DropCollection(ctx, milvusclient.NewDropCollectionOption("demo_autoid"))
+}
 
-err = cli.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("demo_autoid", schema))
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("demo_autoid", schema))
 if err != nil {
         log.Fatal("failed to create collection:", err)
 }
@@ -197,8 +210,9 @@ if err != nil {
 <TabItem value='rust'>
 
 ```rust
-// rust
 use milvus::v2::prelude::*;
+
+// rust
 
 let client = ClientV2::new(
     &ConnectConfig::new()
@@ -277,9 +291,13 @@ schema->AddField({"id", milvus::DataType::INT64, "Primary field", true, true});
 schema->AddField(milvus::FieldSchema("embedding", milvus::DataType::FLOAT_VECTOR, "Vector field").WithDimension(4));
 schema->AddField(milvus::FieldSchema("category", milvus::DataType::VARCHAR, "Scalar field").WithMaxLength(1000));
 
-status = client->DropCollection(milvus::DropCollectionRequest().WithCollectionName("demo_autoid"));
-if (!status.IsOk()) {
-    std::cout << status.Message() << std::endl;
+milvus::HasCollectionResponse has_response;
+status = client->HasCollection(milvus::HasCollectionRequest().WithCollectionName("demo_autoid"), has_response);
+if (has_response.Has()) {
+    status = client->DropCollection(milvus::DropCollectionRequest().WithCollectionName("demo_autoid"));
+    if (!status.IsOk()) {
+        std::cout << status.Message() << std::endl;
+    }
 }
 
 status = client->CreateCollection(milvus::CreateCollectionRequest()
@@ -324,10 +342,54 @@ const schema = [
   },
 ];
 
+if ((await client.hasCollection({ collection_name: "demo_autoid" })).value) {
+  await client.dropCollection({ collection_name: "demo_autoid" });
+}
+
 // Create the collection
 await client.createCollection({
   collection_name: "demo_autoid",
   fields: schema,
+});
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2;
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Types;
+using Milvus.Client.V2.Requests.Dml;
+using Milvus.Client.V2.Responses.Dml;
+
+var client = new MilvusClientV2(new ConnectConfig
+{
+    Uri = "YOUR_CLUSTER_ENDPOINT",
+    ApiKey = "YOUR_CLUSTER_TOKEN"
+});
+await client.ConnectAsync();
+
+var schema = new CollectionSchema
+{
+    Fields =
+    {
+        new FieldSchema("id", DataType.Int64, isPrimaryKey: true, autoId: true), // Milvus generates IDs automatically
+        FieldSchema.CreateFloatVector("embedding", dimension: 4), // Vector field
+        FieldSchema.CreateVarchar("category", maxLength: 1000) // Scalar field of the VARCHAR type
+    }
+};
+
+if ((await client.HasCollectionAsync(new HasCollectionReq { CollectionName = "demo_autoid" })).Has)
+{
+    await client.DropCollectionAsync(new DropCollectionReq { CollectionName = "demo_autoid" });
+}
+
+await client.CreateCollectionAsync(new CreateCollectionReq
+{
+    CollectionName = "demo_autoid",
+    Schema = schema
 });
 ```
 
@@ -365,6 +427,22 @@ export SCHEMA='{
     ]
 }'
 
+# Drop the collection if it already exists
+if curl --request GET \
+       --url "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/has?collectionName=demo_autoid" \
+       --header 'Authorization: Bearer YOUR_CLUSTER_TOKEN' \
+       --header 'Content-Type: application/json' \
+       --header "Request-Timeout: 10" | grep -q '"has"[^,]*true'; then
+  curl --request POST \
+       --url YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/drop \
+       --header 'Authorization: Bearer YOUR_CLUSTER_TOKEN' \
+       --header 'Content-Type: application/json' \
+       --header "Request-Timeout: 10" \
+       --data '{
+         "collectionName": "demo_autoid"
+       }'
+fi
+
 curl -X POST 'YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/create' \
 -H 'Content-Type: application/json' \
 -H "Request-Timeout: 10" \
@@ -381,7 +459,7 @@ curl -X POST 'YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/create' \
 
 **重要提示：** 插入数据时不要包含主键列，系统会自动生成 ID。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -402,12 +480,6 @@ print("Generated IDs:", res.get("ids"))
 <TabItem value='java'>
 
 ```java
-import com.google.gson.*;
-import io.milvus.v2.service.vector.request.InsertReq;
-import io.milvus.v2.service.vector.response.InsertResp;
-import java.util.ArrayList;
-import java.util.List;
-
 List<JsonObject> rows = new ArrayList<>();
 Gson gson = new Gson();
 JsonObject row1 = new JsonObject();
@@ -433,19 +505,13 @@ System.out.printf("Generated IDs: %s\n", insertR.getPrimaryKeys());
 
 ```go
 // go
-import (
-    "fmt"
-    "log"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
 
 data := []any{
         map[string]any{"embedding": []float32{0.1, 0.2, 0.3, 0.4}, "category": "book"},
         map[string]any{"embedding": []float32{0.2, 0.3, 0.4, 0.5}, "category": "toy"},
 }
 
-result, err := cli.Insert(ctx, milvusclient.NewRowBasedInsertOption("demo_autoid", data...))
+result, err := client.Insert(ctx, milvusclient.NewRowBasedInsertOption("demo_autoid", data...))
 if err != nil {
         log.Fatal("failed to insert:", err)
 }
@@ -461,7 +527,6 @@ for i := 0; i < result.IDs.Len(); i++ {
 
 ```rust
 // rust
-use milvus::v2::prelude::*;
 
 client
     .insert(
@@ -481,8 +546,6 @@ client
 <TabItem value='c++'>
 
 ```c++
-#include <iostream>
-
 milvus::EntityRows data = {{{"embedding", std::vector<float>{0.1, 0.2, 0.3, 0.4}}, {"category", "book"}},
                            {{"embedding", std::vector<float>{0.2, 0.3, 0.4, 0.5}}, {"category", "toy"}}};
 
@@ -513,6 +576,33 @@ const res = await client.insert({
 });
 
 console.log(res);
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+var data = new[]
+{
+    new Dictionary<string, object?>
+    {
+        ["embedding"] = new[] { 0.1f, 0.2f, 0.3f, 0.4f },
+        ["category"] = "book"
+    },
+    new Dictionary<string, object?>
+    {
+        ["embedding"] = new[] { 0.2f, 0.3f, 0.4f, 0.5f },
+        ["category"] = "toy"
+    }
+};
+
+MutationResp res = await client.InsertAsync(new InsertReq
+{
+    CollectionName = "demo_autoid",
+    RowsData = data
+});
+Console.WriteLine("Generated IDs: " + string.Join(", ", res.LongIds ?? []));
 ```
 
 </TabItem>
@@ -556,7 +646,7 @@ curl -X POST 'YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/insert' \
 
 ### 步骤 1：创建未启用 AutoID 的 Collection\{#step-1-create-a-collection-without-autoID}
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -598,6 +688,12 @@ import io.milvus.v2.common.DataType;
 import io.milvus.v2.service.collection.request.AddFieldReq;
 import io.milvus.v2.service.collection.request.CreateCollectionReq;
 import io.milvus.v2.service.collection.request.DropCollectionReq;
+import io.milvus.v2.service.collection.request.HasCollectionReq;
+import com.google.gson.*;
+import io.milvus.v2.service.vector.request.InsertReq;
+import io.milvus.v2.service.vector.response.InsertResp;
+import java.util.ArrayList;
+import java.util.List;
 
 MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
         .uri("YOUR_CLUSTER_ENDPOINT")
@@ -623,9 +719,13 @@ collectionSchema.addField(AddFieldReq.builder()
         .maxLength(1000)
         .build());
 
-client.dropCollection(DropCollectionReq.builder()
+if (client.hasCollection(HasCollectionReq.builder()
         .collectionName("demo_manual_ids")
-        .build());
+        .build())) {
+    client.dropCollection(DropCollectionReq.builder()
+            .collectionName("demo_manual_ids")
+            .build());
+}
 
 CreateCollectionReq requestCreate = CreateCollectionReq.builder()
         .collectionName("demo_manual_ids")
@@ -639,7 +739,6 @@ client.createCollection(requestCreate);
 <TabItem value='go'>
 
 ```go
-// go
 import (
     "context"
     "fmt"
@@ -649,16 +748,18 @@ import (
     "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
+// go
+
 ctx := context.Background()
 
-cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
         Address: "YOUR_CLUSTER_ENDPOINT",
         APIKey:  "YOUR_CLUSTER_TOKEN",
 })
 if err != nil {
         log.Fatal("failed to connect:", err)
 }
-defer cli.Close(ctx)
+defer client.Close(ctx)
 
 schema := &entity.Schema{
         CollectionName: "demo_manual_ids",
@@ -669,9 +770,11 @@ schema := &entity.Schema{
         },
 }
 
-cli.DropCollection(ctx, milvusclient.NewDropCollectionOption("demo_manual_ids"))
+if has, _ := client.HasCollection(ctx, milvusclient.NewHasCollectionOption("demo_manual_ids")); has {
+    _ = client.DropCollection(ctx, milvusclient.NewDropCollectionOption("demo_manual_ids"))
+}
 
-err = cli.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("demo_manual_ids", schema))
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("demo_manual_ids", schema))
 if err != nil {
         log.Fatal("failed to create collection:", err)
 }
@@ -682,8 +785,9 @@ if err != nil {
 <TabItem value='rust'>
 
 ```rust
-// rust
 use milvus::v2::prelude::*;
+
+// rust
 
 let client = ClientV2::new(
     &ConnectConfig::new()
@@ -762,9 +866,13 @@ schema->AddField(milvus::FieldSchema("product_id", milvus::DataType::VARCHAR, ""
 schema->AddField(milvus::FieldSchema("embedding", milvus::DataType::FLOAT_VECTOR).WithDimension(4));
 schema->AddField(milvus::FieldSchema("category", milvus::DataType::VARCHAR).WithMaxLength(1000));
 
-status = client->DropCollection(milvus::DropCollectionRequest().WithCollectionName("demo_manual_ids"));
-if (!status.IsOk()) {
-    std::cout << status.Message() << std::endl;
+milvus::HasCollectionResponse has_response;
+status = client->HasCollection(milvus::HasCollectionRequest().WithCollectionName("demo_manual_ids"), has_response);
+if (has_response.Has()) {
+    status = client->DropCollection(milvus::DropCollectionRequest().WithCollectionName("demo_manual_ids"));
+    if (!status.IsOk()) {
+        std::cout << status.Message() << std::endl;
+    }
 }
 
 status = client->CreateCollection(milvus::CreateCollectionRequest()
@@ -806,9 +914,53 @@ const schema = [
   },
 ];
 
+if ((await client.hasCollection({ collection_name: "demo_manual_ids" })).value) {
+  await client.dropCollection({ collection_name: "demo_manual_ids" });
+}
+
 await client.createCollection({
   collection_name: "demo_manual_ids",
   fields: schema,
+});
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2;
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Types;
+using Milvus.Client.V2.Requests.Dml;
+using Milvus.Client.V2.Responses.Dml;
+
+var client = new MilvusClientV2(new ConnectConfig
+{
+    Uri = "YOUR_CLUSTER_ENDPOINT",
+    ApiKey = "YOUR_CLUSTER_TOKEN"
+});
+await client.ConnectAsync();
+
+var schema = new CollectionSchema
+{
+    Fields =
+    {
+        FieldSchema.CreateVarchar("product_id", maxLength: 100, isPrimaryKey: true, autoId: false), // You provide IDs manually
+        FieldSchema.CreateFloatVector("embedding", dimension: 4), // Vector field
+        FieldSchema.CreateVarchar("category", maxLength: 1000) // Scalar field of the VARCHAR type
+    }
+};
+
+if ((await client.HasCollectionAsync(new HasCollectionReq { CollectionName = "demo_manual_ids" })).Has)
+{
+    await client.DropCollectionAsync(new DropCollectionReq { CollectionName = "demo_manual_ids" });
+}
+
+await client.CreateCollectionAsync(new CreateCollectionReq
+{
+    CollectionName = "demo_manual_ids",
+    Schema = schema
 });
 ```
 
@@ -848,6 +1000,22 @@ export SCHEMA='{
     ]
 }'
 
+# Drop the collection if it already exists
+if curl --request GET \
+       --url "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/has?collectionName=demo_manual_ids" \
+       --header 'Authorization: Bearer YOUR_CLUSTER_TOKEN' \
+       --header 'Content-Type: application/json' \
+       --header "Request-Timeout: 10" | grep -q '"has"[^,]*true'; then
+  curl --request POST \
+       --url YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/drop \
+       --header 'Authorization: Bearer YOUR_CLUSTER_TOKEN' \
+       --header 'Content-Type: application/json' \
+       --header "Request-Timeout: 10" \
+       --data '{
+         "collectionName": "demo_manual_ids"
+       }'
+fi
+
 curl -X POST 'YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/create' \
 -H 'Content-Type: application/json' \
 -H "Request-Timeout: 10" \
@@ -864,7 +1032,7 @@ curl -X POST 'YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/create' \
 
 插入数据时必须包含主键。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -886,12 +1054,6 @@ print("Generated IDs:", res.get("ids"))
 <TabItem value='java'>
 
 ```java
-import com.google.gson.*;
-import io.milvus.v2.service.vector.request.InsertReq;
-import io.milvus.v2.service.vector.response.InsertResp;
-import java.util.ArrayList;
-import java.util.List;
-
 List<JsonObject> rows = new ArrayList<>();
 Gson gson = new Gson();
 JsonObject row1 = new JsonObject();
@@ -919,19 +1081,13 @@ System.out.printf("Generated IDs: %s\n", insertR.getPrimaryKeys());
 
 ```go
 // go
-import (
-    "fmt"
-    "log"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
 
 data := []any{
         map[string]any{"product_id": "PROD-001", "embedding": []float32{0.1, 0.2, 0.3, 0.4}, "category": "book"},
         map[string]any{"product_id": "PROD-002", "embedding": []float32{0.2, 0.3, 0.4, 0.5}, "category": "toy"},
 }
 
-result, err := cli.Insert(ctx, milvusclient.NewRowBasedInsertOption("demo_manual_ids", data...))
+result, err := client.Insert(ctx, milvusclient.NewRowBasedInsertOption("demo_manual_ids", data...))
 if err != nil {
         log.Fatal("failed to insert:", err)
 }
@@ -947,7 +1103,6 @@ for i := 0; i < result.IDs.Len(); i++ {
 
 ```rust
 // rust
-use milvus::v2::prelude::*;
 
 client
     .insert(
@@ -967,8 +1122,6 @@ client
 <TabItem value='c++'>
 
 ```c++
-#include <iostream>
-
 milvus::EntityRows data = {{{"product_id", "PROD-001"}, {"embedding", std::vector<float>{0.1, 0.2, 0.3, 0.4}}, {"category", "book"}},
                            {{"product_id", "PROD-002"}, {"embedding", std::vector<float>{0.2, 0.3, 0.4, 0.5}}, {"category", "toy"}}};
 
@@ -980,7 +1133,7 @@ auto status = client->Insert(milvus::InsertRequest()
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
-auto ids = response.Results().IdArray().StrIDArray();
+auto string_ids = response.Results().IdArray().StrIDArray();
 ```
 
 </TabItem>
@@ -999,6 +1152,36 @@ const insert = await client.insert({
 });
 
 console.log(insert);
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+// Each entity must contain the primary field `product_id`
+var data = new[]
+{
+    new Dictionary<string, object?>
+    {
+        ["product_id"] = "PROD-001",
+        ["embedding"] = new[] { 0.1f, 0.2f, 0.3f, 0.4f },
+        ["category"] = "book"
+    },
+    new Dictionary<string, object?>
+    {
+        ["product_id"] = "PROD-002",
+        ["embedding"] = new[] { 0.2f, 0.3f, 0.4f, 0.5f },
+        ["category"] = "toy"
+    }
+};
+
+MutationResp res = await client.InsertAsync(new InsertReq
+{
+    CollectionName = "demo_manual_ids",
+    RowsData = data
+});
+Console.WriteLine("Generated IDs: " + string.Join(", ", res.StringIds ?? []));
 ```
 
 </TabItem>
