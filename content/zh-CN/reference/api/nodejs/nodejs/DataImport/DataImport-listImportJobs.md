@@ -46,6 +46,8 @@ await milvusClient.listImportJobs({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **collectionName** (*string*) -
 
     **[必需]**
@@ -64,6 +66,30 @@ await milvusClient.listImportJobs({
 
     Zilliz Cloud 区域的 ID。可选。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collectionName** (*string*)
+
+    **[必需]**
+
+    指定目标 Collection 名称。
+
+- **dbName** (*string*)
+
+    指定 Database 名称。
+
+- **projectId** (*string*)
+
+    Zilliz Cloud 项目的 ID。可选。
+
+- **regionId** (*string*)
+
+    Zilliz Cloud 区域的 ID。可选。
+
+</NextChannel>
+
 **返回：**
 
 *Promise&lt;HttpImportListResponse&gt;*
@@ -71,6 +97,8 @@ await milvusClient.listImportJobs({
 此方法返回一个 promise，解析为 **HttpImportListResponse** 对象。
 
 **参数：**
+
+<NextChannel action="exclude">
 
 - **code** (*number*) -
 
@@ -84,6 +112,23 @@ await milvusClient.listImportJobs({
 
     指定响应消息。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    指定 HTTP API 响应代码。
+
+- **data.records** (*ImportJobType[]*)
+
+    列出导入任务，包括 Collection 名称、任务 ID、进度和状态。
+
+- **message** (*string*)
+
+    指定响应消息。
+
+</NextChannel>
 
 **异常：**
 

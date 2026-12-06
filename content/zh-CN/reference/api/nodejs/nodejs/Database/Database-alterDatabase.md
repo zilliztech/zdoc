@@ -47,6 +47,8 @@ await milvusClient.alterDatabase({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     **[必需]**
@@ -70,6 +72,36 @@ await milvusClient.alterDatabase({
 - **timeout** (*number*) -
 
     以毫秒为单位的 RPC 超时时间。可选。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    **[必需]**
+
+    Database 的名称。
+
+- **db_id** (*string*)
+
+    要修改的 Database 的 ID。可选。
+
+- **properties** (*object*)
+
+    **[必需]**
+
+    要设置的属性对象（例如，`{ "database.resource_groups": "rg1" }` 用于设置 Database 资源组）。
+
+- **delete_keys** (*string[]*)
+
+    要删除的属性键。可选。
+
+- **timeout** (*number*)
+
+    以毫秒为单位的 RPC 超时时间。可选。
+
+</NextChannel>
 
 **返回：**
 

@@ -46,6 +46,8 @@ listCollections({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **collection_names** (*string[]*) -
 
     用于筛选的 Collection 名称列表。如果未指定，则返回所有 Collection。
@@ -64,6 +66,30 @@ listCollections({
 
     将其设置为 **None** 表示此操作会在返回任意响应或发生错误时超时。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_names** (*string[]*)
+
+    用于筛选的 Collection 名称列表。如果未指定，则返回所有 Collection。
+
+- **type** (*ShowCollectionsType*) 
+
+    此操作的范围。可能的值包括 **All** 或 **Loaded**。
+
+- **db_name** (*string*)
+
+    要从中列出 Collection 的 Database 名称。
+
+- **timeout** (*number*)
+
+    此操作的超时时长。 
+
+    将其设置为 **None** 表示此操作会在返回任意响应或发生错误时超时。
+
+</NextChannel>
+
 **返回：**
 
 *Promise&lt;ShowCollectionsResponse&gt;*
@@ -80,6 +106,8 @@ listCollections({
 ```
 
 **参数：**
+
+<NextChannel action="exclude">
 
 - **data** (*CollectionData[]*) -
 一个 Collection 数据对象列表。每个条目包含 Collection 名称、ID、时间戳和加载百分比。
@@ -105,6 +133,35 @@ listCollections({
 
         表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **data** (*CollectionData[]*)
+一个 Collection 数据对象列表。每个条目包含 Collection 名称、ID、时间戳和加载百分比。
+
+- **created_timestamps** (*string[]*)
+一个混合时间戳列表，指示每个 Collection 的创建时间。
+
+- **created_utc_timestamps** (*string[]*)
+一个 UTC 时间戳列表，指示每个 Collection 的创建时间。
+
+- **ResStatus**
+一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
+
+    - **reason** (*string*)
+
+        表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 

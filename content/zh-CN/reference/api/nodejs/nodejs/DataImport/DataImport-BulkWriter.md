@@ -45,6 +45,8 @@ const writer = new BulkWriter(options: BulkWriterOptions)
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `get totalRowCount(): number`
 
     追加到此写入器的行总数。
@@ -89,6 +91,56 @@ const writer = new BulkWriter(options: BulkWriterOptions)
 
         已刷新分块的从 0 开始的索引。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- `get totalRowCount(): number`
+
+    追加到此写入器的行总数。
+
+- `get bufferRowCount(): number`
+
+    当前已缓冲但尚未刷新的行数。
+
+- `get batchFiles(): string[][]`
+
+    截至目前生成的所有分块的文件路径，按分块分组。
+
+- `append(row: Record<string, any>): Promise<void>`
+
+    追加一行，并在缓冲数据达到 `chunkSize` 时自动提交。
+
+- `commit(): Promise<void>`
+
+    将当前缓冲区刷新到文件，并通过配置的存储适配器进行存储。
+
+- `close(): Promise<string[][]>`
+
+    刷新剩余行，并返回按分块分组的生成文件路径。
+
+- `writeFrom(source: AsyncIterable<Record<string, any>>): Promise<string[][]>`
+
+    消费异步可迭代对象，追加每一行，关闭写入器并返回生成的文件路径。
+
+- `flush` 事件（*FlushEvent*）
+
+    每次写入并存储一个分块时发出。该事件包含为该分块生成的文件、该分块中的行数以及分块索引。
+
+    - **files** (*string[]*)
+
+        为已刷新的分块生成的文件。
+
+    - **rowCount** (*number*)
+
+        已刷新的行数。
+
+    - **chunkIndex** (*number*)
+
+        已刷新分块的从 0 开始的索引。
+
+</NextChannel>
+
 **返回：**
 
 *BulkWriter*
@@ -108,6 +160,8 @@ interface BulkWriterOptions {
 ```
 
 **字段：**
+
+<NextChannel action="exclude">
 
 - **schema**（*[BulkWriterSchema](./DataImport-BulkWriterSchema)*）-
 
@@ -131,6 +185,34 @@ interface BulkWriterOptions {
 
     指定生成分块的本地基础目录。该值默认为当前工作目录。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **schema** (*[BulkWriterSchema](./DataImport-BulkWriterSchema)*)
+
+    **[必需]**
+
+    定义用于验证行并序列化文件的 Collection 字段和动态字段设置。
+
+- **[storage](./DataImport-Storage)** (*[Storage](./DataImport-Storage)*)
+
+    指定自定义存储适配器。如果省略此参数，`LocalStorage` 会将生成的文件保留在磁盘上。
+
+- **format** (*'json' | 'parquet'*)
+
+    指定输出文件格式。该值默认为 `json`。从 v3.0.3 起，Parquet 输出使用 `@shanghaikid/parquetjs`。
+
+- **chunkSize** (*number*)
+
+    指定触发自动刷新的近似缓冲字节大小。该值默认为 128 MB。
+
+- **localPath** (*string*)
+
+    指定生成分块的本地基础目录。该值默认为当前工作目录。
+
+</NextChannel>
+
 ## Formatter\{#formatter}
 
 此接口将缓冲的列集合序列化到一个或多个导入文件中。当 `format` 为 `json` 时，`BulkWriter` 选择 `JsonFormatter`；当 `format` 为 `parquet` 时，选择 `ParquetFormatter`。
@@ -144,11 +226,25 @@ interface Formatter {
 
 **字段：**
 
+<NextChannel action="exclude">
+
 - **extension**（*string*）-
 
     生成文件的文件扩展名（例如，`.json` 或 `.parquet`）。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **extension** (*string*)
+
+    生成文件的文件扩展名（例如，`.json` 或 `.parquet`）。
+
+</NextChannel>
+
 **方法：**
+
+<NextChannel action="exclude">
 
 - `persist(columns: Map<string, any[]>, dynamicCol: Record<string, any>[], rowCount: number, dir: string, schema: BulkWriterSchema): Promise<string[]>`
 
@@ -173,6 +269,36 @@ interface Formatter {
     - **schema**（*[BulkWriterSchema](./DataImport-BulkWriterSchema)*）-
 
         用于解释这些列的 Schema。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `persist(columns: Map<string, any[]>, dynamicCol: Record<string, any>[], rowCount: number, dir: string, schema: BulkWriterSchema): Promise<string[]>`
+
+    序列化已缓冲的列，并返回生成的本地文件路径。
+
+    - **columns** (*Map&lt;string, any[]&gt;*)
+
+        已缓冲的列数据。
+
+    - **dynamicCol** (*Record&lt;string, any&gt;[]*)
+
+        动态字段对应的行。
+
+    - **rowCount** (*number*)
+
+        正在序列化的行数。
+
+    - **dir** (*string*)
+
+        输出目录。
+
+    - **schema** (*[BulkWriterSchema](./DataImport-BulkWriterSchema)*)
+
+        用于解释这些列的 Schema。
+
+</NextChannel>
 
 **实现：**
 

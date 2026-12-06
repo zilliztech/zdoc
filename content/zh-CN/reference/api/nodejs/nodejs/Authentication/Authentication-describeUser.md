@@ -45,6 +45,8 @@ await milvusClient.describeUser({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **username** (*string*) -
 
     **[必需]**
@@ -61,6 +63,28 @@ await milvusClient.describeUser({
 
     将其设置为 **None** 表示当收到任意响应或发生任意错误时，此操作超时。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **username** (*string*)
+
+    **[必需]**
+
+    要描述的用户名称。
+
+- **includeRoleInfo** (*boolean*)
+
+    一个布尔值，用于指示是否包含角色信息。
+
+- **timeout** (*number*)  
+
+    此操作的超时时长。 
+
+    将其设置为 **None** 表示当收到任意响应或发生任意错误时，此操作超时。
+
+</NextChannel>
+
 **返回：**
 
 *Promise&lt;SelectUserResponse&gt;*
@@ -75,6 +99,8 @@ await milvusClient.describeUser({
 ```
 
 **参数：**
+
+<NextChannel action="exclude">
 
 - **results** (*UserResult[]*) -
 **UserResult** 对象列表。对于 `describeUser()`，此列表仅包含一个描述所请求用户的条目。
@@ -106,6 +132,41 @@ await milvusClient.describeUser({
 
         指示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **results** (*UserResult[]*)
+**UserResult** 对象列表。对于 `describeUser()`，此列表仅包含一个描述所请求用户的条目。
+
+    - **user** (*[User](./Authentication-User)*)
+
+        一个标识该用户的 **[User](./Authentication-User)** 对象。
+
+    - **roles** (*[RoleEntity](./Authentication-RoleEntity)[]*)
+
+        分配给该用户的角色列表。
+
+    - **description** (*string*)
+
+        用户的描述。
+
+- **ResStatus**
+一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+        指示操作结果的代码。如果此操作成功，则其值保持为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+        指示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
+
+    - **reason** (*string*)
+
+        指示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 

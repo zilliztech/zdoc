@@ -80,35 +80,35 @@ export interface RefreshExternalCollectionJobInfo {
 
 <NextChannel action="include">
 
-- **job_id** (*string*) -
+- **job_id** (*string*)
 
     刷新作业标识符。
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     正在刷新的外部 Collection 的名称。
 
-- **state** (*RefreshExternalCollectionState | keyof typeof RefreshExternalCollectionState*) -
+- **state** (*RefreshExternalCollectionState | keyof typeof RefreshExternalCollectionState*)
 
     刷新作业状态。可能值为 **RefreshPending**、**RefreshInProgress**、**RefreshCompleted** 和 **RefreshFailed**。刷新作业会从 **RefreshInProgress** 变为 **RefreshCompleted** 或 **RefreshFailed**。
 
-- **progress** (*string*) -
+- **progress** (*string*)
 
     刷新进度。
 
-- **reason** (*string*) -
+- **reason** (*string*)
 
     刷新失败时的失败原因。
 
-- **external_source** (*string*) -
+- **external_source** (*string*)
 
     Collection 的外部数据源。
 
-- **start_time** (*string*) -
+- **start_time** (*string*)
 
     刷新作业的开始时间。
 
-- **end_time** (*string*) -
+- **end_time** (*string*)
 
     刷新作业的结束时间。
 

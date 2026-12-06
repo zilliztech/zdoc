@@ -31,6 +31,8 @@ export type RoleEntity = { name: string; description?: string };
 
 **字段：**
 
+<NextChannel action="exclude">
+
 - **name** （*string*） -
 
     角色名称。
@@ -38,6 +40,20 @@ export type RoleEntity = { name: string; description?: string };
 - **description** （*string*） -
 
     角色的可选描述。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **name** (*string*)
+
+    角色名称。
+
+- **description** (*string*)
+
+    角色的可选描述。
+
+</NextChannel>
 
 ## 示例\{#example}
 

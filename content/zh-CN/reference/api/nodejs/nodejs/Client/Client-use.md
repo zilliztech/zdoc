@@ -43,9 +43,21 @@ await milvusClient.use({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     要使用的 Database 名称。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    要使用的 Database 名称。
+
+</NextChannel>
 
 **返回值：**
 

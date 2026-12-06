@@ -186,45 +186,45 @@ await milvusClient.query(data)
 
 <NextChannel action="include">
 
-- **db_name** （*string*） -
+- **db_name** (*string*)
 
     包含目标 Collection 的 Database 的名称。
 
-- **collection_name** （*string*） -
+- **collection_name** (*string*)
 
     **[必需]**
 
     现有 Collection 的名称。
 
-- **partition_names** （*string[]*） -
+- **partition_names** (*string[]*)
 
     要查询的 Partition 名称。
 
-- **output_fields** （*string[]*） -
+- **output_fields** (*string[]*)
 
     要在返回的每个 Entity 中包含的字段名列表。
 
     该值默认为 **None**。如果未指定，则会选择所有字段作为输出字段。
 
-- **ids** （*string[]* | *number[]*） - 
+- **ids** (*string[]* | *number[]*)
 
     要查询的 Entity 的 ID。
 
-- **filter** （*string*） -
+- **filter** (*string*)
 
     用于筛选匹配 Entity 的标量过滤条件。 
 
     您可以将此参数设置为空字符串以跳过标量过滤。要构建标量过滤条件，请参见 [布尔表达式规则](https://milvus.io/docs/boolean.md)。 
 
-- **expr** （*string*） -
+- **expr** (*string*)
 
     **filter** 的别名。请提供 **filter** 或 **expr**，不能同时提供两者。
 
-- **exprValues** （*keyValueObj*） -
+- **exprValues** (*keyValueObj*)
 
     如果您选择按照[过滤表达式模板](https://milvus.io/docs/filtering-templating.md)中所述，在 `filter` 中使用占位符，则可以将这些占位符的实际值以键值对的形式指定为此参数的值。
 
-- **offset** （*number*） -
+- **offset** (*number*)
 
     查询结果中要跳过的记录数。 
 
@@ -232,7 +232,7 @@ await milvusClient.query(data)
 
     此值与 `limit` 的总和应小于或等于 16,384。 
 
-- **limit** （*number*） -
+- **limit** (*number*)
 
     查询结果中要返回的记录数。
 
@@ -240,7 +240,7 @@ await milvusClient.query(data)
 
     此值与 `offset` 的总和应小于或等于 16,384。 
 
-- **consistency_level** （*ConsistencyLevelEnum*） -
+- **consistency_level** (*ConsistencyLevelEnum*)
 
     目标 Collection 的一致性级别。请参见 [ConsistencyLevelEnum](./Collections-ConsistencyLevelEnum)。
 
@@ -256,31 +256,31 @@ await milvusClient.query(data)
 
     </Admonition>
 
-- **timeout** （*number*） -
+- **timeout** (*number*)
 
     此操作的超时持续时间。将其设置为 **None** 表示当收到任意响应或发生任何错误时，此操作即超时。
 
-- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*)
 
     用于对查询结果排序的字段。可选。
 
-- **order_by** (*[OrderByFields](./Vector-OrderByFields)*) -
+- **order_by** (*[OrderByFields](./Vector-OrderByFields)*)
 
     order_by_fields 的别名。可选。
 
-- **group_by_fields** （*string[]*） -
+- **group_by_fields** (*string[]*)
 
     用于对聚合结果进行分组的标量字段。可选。
 
-- **transformers** (*[OutputTransformers](./Vector-OutputTransformers)*) -
+- **transformers** (*[OutputTransformers](./Vector-OutputTransformers)*)
 
     用于转换特定数据类型的数据的自定义函数。可选。
 
-- **params** （*keyValueObj*） -
+- **params** (*keyValueObj*)
 
     以键值对形式提供的其他查询参数。可选。
 
-- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*)
 
     应用于查询结果的可选服务端 **QUERY_SCAN** 链。仅支持一个链，且该链必须至少包含一个操作。
 
@@ -301,6 +301,8 @@ await milvusClient.query(data)
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **data** （*Record&lt;string, any&gt;[]*） -
 匹配的行。每个条目均以字段名作为键，并包含所请求的每个 **output_fields** 条目对应的值以及主键。当 Collection 上的 **enable_dynamic_field** 为 **true** 时，动态字段值会与已声明字段一起内联显示。
 
@@ -318,6 +320,30 @@ await milvusClient.query(data)
     - **reason** （*string*） -
 
         用于说明所报告错误的原因。如果此操作成功，则该值为空字符串。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **data** (*Record&lt;string, any&gt;[]*)
+匹配的行。每个条目均以字段名作为键，并包含所请求的每个 **output_fields** 条目对应的值以及主键。当 Collection 上的 **enable_dynamic_field** 为 **true** 时，动态字段值会与已声明字段一起内联显示。
+
+- **ResStatus**
+一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+        指示操作结果的代码。如果此操作成功，则该值保持为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+        指示所发生错误的错误代码。如果此操作成功，则该值保持为 **Success**。
+
+    - **reason** (*string*)
+
+        用于说明所报告错误的原因。如果此操作成功，则该值为空字符串。
+
+</NextChannel>
 
 **异常：**
 

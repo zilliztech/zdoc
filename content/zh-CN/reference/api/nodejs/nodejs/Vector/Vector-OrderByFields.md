@@ -44,15 +44,15 @@ export type OrderByFields = string | OrderByField[];
 
 <NextChannel action="include">
 
-- **OrderByField** (*OrderByField*) -
+- **OrderByField** (*OrderByField*)
 
     一个排序字段条目。它可以是字段名字符串，也可以是包含以下成员的对象：
 
-    - **field** (*string*) -
+    - **field** (*string*)
 
         要作为排序依据的字段名称。
 
-    - **order** (*OrderByOrder*) -
+    - **order** (*OrderByOrder*)
 
         排序顺序。可选值为 `asc`、`desc`、`ascending` 和 `descending`。
 

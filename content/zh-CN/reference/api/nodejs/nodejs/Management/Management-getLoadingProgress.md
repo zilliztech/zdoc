@@ -46,6 +46,8 @@ await milvusClient.getLoadingProgress({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     保存目标 Collection 的 Database 名称。
@@ -64,6 +66,30 @@ await milvusClient.getLoadingProgress({
 
     此操作的超时时长。将其设置为 **None** 表示当收到任意响应或发生任意错误时，此操作即超时。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    保存目标 Collection 的 Database 名称。
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    目标 Collection 的名称。
+
+- **partition_names** (*string[]*)
+
+    目标 Partition 的名称。
+
+- **timeout** (number)
+
+    此操作的超时时长。将其设置为 **None** 表示当收到任意响应或发生任意错误时，此操作即超时。
+
+</NextChannel>
+
 **返回：**
 
 *Promise&lt;GetLoadingProgressResponse&gt;*
@@ -78,6 +104,8 @@ await milvusClient.getLoadingProgress({
 ```
 
 **参数：**
+
+<NextChannel action="exclude">
 
 - **progress** (*string*) -
 加载操作的完成百分比，以 **"0"** 到 **"100"** 之间的整数表示。当此值达到 **"100"** 时，Collection 即完全加载。
@@ -97,6 +125,29 @@ await milvusClient.getLoadingProgress({
 
         表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **progress** (*string*)
+加载操作的完成百分比，以 **"0"** 到 **"100"** 之间的整数表示。当此值达到 **"100"** 时，Collection 即完全加载。
+
+- **ResStatus**
+一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
+
+    - **reason** (*string*)
+
+        表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 

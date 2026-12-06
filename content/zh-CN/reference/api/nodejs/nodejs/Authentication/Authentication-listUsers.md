@@ -62,6 +62,8 @@ milvusClient.listUsers()
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **usernames** (*string[]*) -
 当前 Milvus 实例中存在的用户名列表。
 
@@ -80,6 +82,29 @@ milvusClient.listUsers()
 
         表示所报告错误原因的原因。如果此操作成功，则该值保持为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **usernames** (*string[]*)
+当前 Milvus 实例中存在的用户名列表。
+
+- **ResStatus**
+一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+        表示操作结果的代码。如果此操作成功，则该值保持为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+        表示已发生错误的错误代码。如果此操作成功，则该值保持为 **Success**。
+
+    - **reason** (*string*)
+
+        表示所报告错误原因的原因。如果此操作成功，则该值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 

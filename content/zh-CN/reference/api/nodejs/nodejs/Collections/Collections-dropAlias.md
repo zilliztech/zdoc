@@ -44,6 +44,8 @@ await milvusClient.dropAlias({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **alias** (*string*) -
 
     **[必需]**
@@ -57,6 +59,26 @@ await milvusClient.dropAlias({
     此操作的超时时长。
 
     将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **alias** (*string*)
+
+    **[必需]**
+
+    Collection 的别名。
+
+    执行此操作前，请确保该别名存在。否则会引发异常。
+
+- **timeout** (*number*)  
+
+    此操作的超时时长。
+
+    将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
+
+</NextChannel>
 
 **返回：**
 
@@ -74,6 +96,8 @@ await milvusClient.dropAlias({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     表示操作结果的状态码。如果此操作成功，则其值为 **0**。
@@ -86,6 +110,23 @@ await milvusClient.dropAlias({
 
     表示已报告错误原因的说明。如果此操作成功，则其值为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    表示操作结果的状态码。如果此操作成功，则其值为 **0**。
+
+- **error_code** (*string* | *number*)
+
+    表示已发生错误的错误码。如果此操作成功，则其值为 **Success**。
+
+- **reason** (*string*)
+
+    表示已报告错误原因的说明。如果此操作成功，则其值为空字符串。
+
+</NextChannel>
 
 **异常：**
 

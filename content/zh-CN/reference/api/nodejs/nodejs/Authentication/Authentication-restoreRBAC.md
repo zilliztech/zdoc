@@ -42,6 +42,8 @@ await milvusClient.restoreRBAC({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **RBAC_meta** (*[RBACMeta](./Authentication-RBACMeta)*) -
 
     **[必需]**
@@ -53,6 +55,24 @@ await milvusClient.restoreRBAC({
     此操作的超时持续时间。 
 
     将其设置为 **None** 表示当收到任意响应或发生错误时，此操作即超时。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **RBAC_meta** (*[RBACMeta](./Authentication-RBACMeta)*)
+
+    **[必需]**
+
+    要恢复的完整 RBAC 元数据，包括用户、角色、授权和权限组。
+
+- **timeout** (*number*)
+
+    此操作的超时持续时间。 
+
+    将其设置为 **None** 表示当收到任意响应或发生错误时，此操作即超时。
+
+</NextChannel>
 
 **返回：**
 
@@ -70,6 +90,8 @@ await milvusClient.restoreRBAC({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     用于指示操作结果的代码。如果此操作成功，则该值保持为 **0**。
@@ -82,6 +104,23 @@ await milvusClient.restoreRBAC({
 
     用于指示所报告错误的原因。如果此操作成功，则该值保持为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    用于指示操作结果的代码。如果此操作成功，则该值保持为 **0**。
+
+- **error_code** (*string* | *number*)
+
+    用于指示所发生错误的错误代码。如果此操作成功，则该值保持为 **Success**。 
+
+- **reason** (*string*)
+
+    用于指示所报告错误的原因。如果此操作成功，则该值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 

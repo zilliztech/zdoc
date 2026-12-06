@@ -56,37 +56,37 @@ export interface LexicalHighlighter {
 
 **字段：**
 
-- **type**（*HighlightType.Lexical*）-
+- **type** (*HighlightType.Lexical*)
 
     **[必需]**
 
     将高亮器类型设置为 **Lexical**。
 
-- **pre_tags**（*string[]*）-
+- **pre_tags** (*string[]*)
 
     在输出中添加到高亮词项之前的标签。
 
-- **post_tags**（*string[]*）-
+- **post_tags** (*string[]*)
 
     在输出中紧跟高亮词项之后的标签。
 
-- **fragment_offset**（*number*）-
+- **fragment_offset** (*number*)
 
     要返回的片段的偏移量。
 
-- **fragment_size**（*number*）-
+- **fragment_size** (*number*)
 
     要返回的每个片段的大小。
 
-- **num_of_fragments**（*number*）-
+- **num_of_fragments** (*number*)
 
     要返回的片段数量。
 
-- **highlight_query**（*\{ type: string; field: string; text: string }[]*）-
+- **highlight_query** (*\{ type: string; field: string; text: string }[]*)
 
     其中的词项也应高亮的查询。
 
-- **highlight_search_text**（*boolean*）-
+- **highlight_search_text** (*boolean*)
 
     是否在输出中高亮搜索词。
 
@@ -110,45 +110,45 @@ export interface SemanticHighlighter {
 
 **字段：**
 
-- **type**（*HighlightType.Semantic*）-
+- **type** (*HighlightType.Semantic*)
 
     **[必需]**
 
     将高亮器类型设置为 **Semantic**。
 
-- **queries**（*string[]*）-
+- **queries** (*string[]*)
 
     **[必需]**
 
     用于查找语义相关段落的查询。
 
-- **input_fields**（*string[]*）-
+- **input_fields** (*string[]*)
 
     **[必需]**
 
     要对其执行语义高亮的文本字段。
 
-- **pre_tags**（*string[]*）-
+- **pre_tags** (*string[]*)
 
     在输出中添加到高亮段落之前的标签。
 
-- **post_tags**（*string[]*）-
+- **post_tags** (*string[]*)
 
     在输出中紧跟高亮段落之后的标签。
 
-- **threshold**（*number*）-
+- **threshold** (*number*)
 
     段落必须达到才能被高亮的相似度阈值。
 
-- **highlight_only**（*boolean*）-
+- **highlight_only** (*boolean*)
 
     是否仅返回高亮的段落。
 
-- **model_deployment_id**（*string*）-
+- **model_deployment_id** (*string*)
 
     用于语义高亮的已部署嵌入模型的 ID。
 
-- **max_client_batch_size**（*number*）-
+- **max_client_batch_size** (*number*)
 
     一次发送到模型的最大查询数。
 

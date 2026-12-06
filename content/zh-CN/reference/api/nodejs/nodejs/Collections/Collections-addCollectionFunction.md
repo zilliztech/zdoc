@@ -56,6 +56,8 @@ await milvusClient.addCollectionFunction({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **collection_name** （*string*） -
 
     **[必需]**
@@ -75,6 +77,32 @@ await milvusClient.addCollectionFunction({
 - **timeout** （*number*） -
 
     此操作的超时时间，以毫秒为单位。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    要添加函数的 Collection 名称。
+
+- **function** (*[FunctionObject](./Collections-FunctionObject)*)
+
+    **[必需]**
+
+    要添加到 Collection 的函数。请参阅 [FunctionObject](./Collections-FunctionObject)。
+
+- **db_name** (*string*)
+
+    Collection 所在的 Database 名称。
+
+- **timeout** (*number*)
+
+    此操作的超时时间，以毫秒为单位。
+
+</NextChannel>
 
 **返回：**
 

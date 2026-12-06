@@ -64,17 +64,17 @@ await milvusClient.listRefreshExternalCollectionJobs({
 
 <NextChannel action="include">
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 按 Collection 名称筛选，此项为可选。
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 按 Database 名称筛选，此项为可选。
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 允许 RPC 执行的可选时长，单位为毫秒。如果将其设置为 undefined，客户端会一直等待，直到服务器响应或发生错误。该值默认为 undefined。
 
-- **client_request_id** (*string*) -
-可选的、由调用方提供的 ID，用于请求跟踪以及日志或 Trace 关联。SDK 会将其作为 `client-request-id` gRPC 元数据 Header 发送，且绝不会自行生成该 ID。请为每个请求使用唯一值，例如 UUID。采用 OpenTelemetry Trace ID 格式的值（32 个小写十六进制字符）也会被客户端遥测用作 Trace ID。
+- **client_request_id** (*string*)
+用于请求跟踪以及日志或追踪关联的可选 ID，由调用方提供。SDK 会将其作为 `client-request-id` gRPC 元数据头发送，且绝不会自行生成。请为每个请求使用唯一的值，例如 UUID。采用 OpenTelemetry trace-ID 形式（32 个小写十六进制字符）的值也会被客户端遥测用作 Trace ID。
 
 </NextChannel>
 
@@ -93,9 +93,21 @@ await milvusClient.listRefreshExternalCollectionJobs({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **jobs** (*[RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo)[]*) -
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **jobs** (*[RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo)[]*)
+
+</NextChannel>
+
 与所请求的 Database 和 Collection 筛选条件匹配的刷新作业列表。有关 [RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo) 字段的完整参考，请参阅 `getRefreshExternalCollectionProgress()` 文档。
+
+<NextChannel action="exclude">
 
 - **ResStatus**
 一个 **ResStatus** 对象。
@@ -111,6 +123,27 @@ await milvusClient.listRefreshExternalCollectionJobs({
     - **reason** (*string*) -
 
         表示所报告错误原因的说明。如果此操作成功，则该值始终为空字符串。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **ResStatus**
+一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+        表示操作结果的代码。如果此操作成功，则该值始终为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+        表示已发生错误的错误码。如果此操作成功，则该值始终为 **Success**。
+
+    - **reason** (*string*)
+
+        表示所报告错误原因的说明。如果此操作成功，则该值始终为空字符串。
+
+</NextChannel>
 
 **异常：**
 

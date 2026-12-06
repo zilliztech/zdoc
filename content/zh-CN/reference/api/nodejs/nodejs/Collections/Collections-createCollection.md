@@ -64,6 +64,8 @@ await milvusClient.createCollection({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **db_name** （*string*） -
 
     目标 Collection 所属的 Database 名称。
@@ -141,6 +143,90 @@ await milvusClient.createCollection({
 - **timeout** （number） -
 
     此操作的超时持续时间。将其设置为 **None** 表示当收到任意响应或发生错误时，此操作即超时。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    目标 Collection 所属的 Database 名称。
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    要创建的 Collection 名称。
+
+- **dimension** (*number*)
+
+    **[必需]**
+
+    向量嵌入的维度。该值应为大于 1 的整数。如果需要自定义 Collection Schema，请跳过此参数。
+
+- **auto_id** (*boolean*)
+
+    主键字段是否在向此 Collection 插入数据时自动递增。
+
+    该值默认为 **False**。将其设置为 **True** 会使主键字段自动递增。在这种情况下，为避免出错，插入的数据中不应包含主键字段。自动生成的 ID 具有固定长度，且无法更改。
+
+    此参数用于 Collection 的快速设置；如果 **schema** 不为 **None**（即提供了 Schema），则会忽略此参数。
+
+- **consistency_level** （*string*）
+
+    目标 Collection 的一致性级别。
+
+    该值默认为 **Bounded**，可选值为 **Strong**、**Bounded**、**Session**、**Eventually** 和 **Customized**。
+
+    <Admonition type="info" icon="📘" title="Notes">
+    
+    分布式 Database 中的一致性特指一种属性，即确保每个节点或副本在给定时间写入或读取数据时具有相同的数据视图。
+    
+    Milvus 支持四种一致性级别：**Strong**、**Bounded Staleness**、**Session** 和 **Eventually**。Milvus 中的默认一致性级别为 **Bounded Staleness**。
+    
+    在执行向量相似度搜索或查询时，您可以轻松调整一致性级别，使其最适合您的应用。
+
+    </Admonition>
+
+- **description** (*string)*
+
+    要创建的 Collection 的描述。
+
+- **enable_dynamic_field** (*boolean)*
+
+    是否使用名为 **&#36;meta** 的保留 JSON 字段，以键值对形式存储未定义字段及其值。
+
+    该值默认为 **True**，表示使用 meta 字段。
+
+- **enableDynamicField** (*boolean)*
+
+    **enable_dynamic_field** 的别名。
+
+- **id_type** (*Int64* | *VarChar*)
+
+    主键字段的数据类型。
+
+- **index_params** (*CreateIndexParam*)
+
+    要创建的 Collection 的索引参数。
+
+- **metric_type** (*string* | *MetricType*)
+
+    度量类型决定如何度量向量嵌入之间的相似度。
+
+- **primary_field_name** (*string*)
+
+    主键字段的自定义名称。
+
+- **vector_field_name** (*string*)
+
+    向量字段的自定义名称。
+
+- **timeout** (number)
+
+    此操作的超时持续时间。将其设置为 **None** 表示当收到任意响应或发生错误时，此操作即超时。
+
+</NextChannel>
 
 ### 使用 CreateCollectionReq\{#with-createcollectionreq}
 
@@ -367,11 +453,11 @@ await milvusClient.createCollection({
 
 <NextChannel action="include">
 
-- **db_name** （*string*） -
+- **db_name** (*string*)
 
     目标 Collection 所属的 Database 名称。
 
-- **collection_name** （*string*） -
+- **collection_name** (*string*)
 
     **[必需]**
 
@@ -393,21 +479,21 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **description** （*string*） -
+- **description** (*string)*
 
     要创建的 Collection 的描述。
 
-- **enable_dynamic_field** （*boolean*） -
+- **enable_dynamic_field** (*boolean)*
 
     是否使用名为 **&#36;meta** 的保留 JSON 字段，以键值对形式存储未定义字段及其值。
 
     该值默认为 **True**，表示使用 meta 字段。
 
-- **schema**（Schema）（*[FieldType](./Collections-FieldType)[]*） -
+- **schema**（Schema） (*[FieldType](./Collections-FieldType)[]*)
 
     作为字段定义列表的 Collection Schema。
 
-- **fields** （*[FieldType](./Collections-FieldType)[]*） -
+- **fields** (*[FieldType](./Collections-FieldType)[]*)
 
     **schema**（Schema）的替代项，以字段定义列表的形式列出 Collection 的字段。
 
@@ -437,7 +523,7 @@ await milvusClient.createCollection({
 
         用于存储所生成嵌入的字段名称。这应与 Collection Schema 中定义的向量字段相对应。对于使用 `FunctionType.BM25` 的函数，此参数仅接受一个字段名称。
 
-- **num_partitions** （*number*） -
+- **num_partitions** (*number)*
 
     要在 Collection 中创建的 Partition 数量。
 
@@ -447,7 +533,7 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **partition_key_field** （*string*） -
+- **partition_key_field** (*string*)
 
     用作 Partition 键的字段名称。
 
@@ -457,7 +543,7 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **clustering_key_field** （*string*） -
+- **clustering_key_field** (*string*)
 
     用作聚类键的字段名称。
 
@@ -467,7 +553,7 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **shards_num** （*number*） -
+- **shards_num** (*number)*
 
     创建此 Collection 时同时要创建的分片数量。
 
@@ -485,37 +571,37 @@ await milvusClient.createCollection({
 
     以键值对形式表示的 Collection 额外属性。可选值：
 
-    - **collection.ttl.seconds** （*number*） -
+    - **collection.ttl.seconds** (*number*)
 
         当前 Collection 的生存时间，以秒为单位。
 
-    - **mmap.enabled** （*boolean*） -
+    - **mmap.enabled** (*boolean*)
 
         是否在 Collection 范围内启用 mmap。
 
-    - **partitionkey.isolation** （*boolean*） -
+    - **partitionkey.isolation** (*boolean*)
 
         是否启用 Partition 键隔离。
 
-    - **dynamicfield.enabled** （*boolean*） -
+    - **dynamicfield.enabled** (*boolean*)
 
         是否启用动态字段。
 
-    - **allow_insert_auto_id** （*boolean*） -
+    - **allow_insert_auto_id** (*boolean*)
 
         启用 autoID 时是否允许插入主键。
 
-- **timeout** （*float* | *None*） -
+- **timeout** (*float* | *None*)
 
     此操作的超时持续时间。将其设置为 **None** 表示当收到任意响应或发生错误时，此操作即超时。
 
-- **external_source** （*string*） -
+- **external_source** (*string*)
 
     外部源路径。此参数适用于创建外部 Collection。
 
     在 Zilliz Cloud 上，`external_source` 接受两种方案：`volume://<volume_name>/<path>` 和 `milvus://<instance_id>/<db_name>/<collection_name>`。`milvus://` 方案指向同一项目和区域中另一个与 Milvus v3.0.x 兼容的集群上的 Collection；该方案必须为小写，三个 Segment 均为必需，并且允许一个末尾斜杠。创建外部 Collection 时，此参数为必需项。
 
-- **external_spec** （*string*） -
+- **external_spec** (*string*)
 
     外部规格配置。此参数适用于创建外部 Collection。
 
@@ -523,7 +609,7 @@ await milvusClient.createCollection({
 
     在 Zilliz Cloud 上，创建外部 Collection 时 `external_spec` 为可选项：对于 `milvus://` 源，省略此项会将 `format` 默认为 `milvus-table`；对于其他源，请提供具有匹配 `format` 的规格（`parquet`、`vortex`、`lance-table`、`iceberg-table`）。
 
-- **file_resource_ids** （*Array&lt;number | string&gt;*） -
+- **file_resource_ids** (*Array&lt;number | string&gt;*)
 
     外部文件资源 ID。此参数适用于创建外部 Collection。
 
@@ -782,11 +868,11 @@ await milvusClient.createCollection({
 
 <NextChannel action="include">
 
-- **db_name** （*string*） -
+- **db_name** (*string*)
 
     目标 Collection 所属的 Database 名称。
 
-- **collection_name** （*string*） -
+- **collection_name** (*string*)
 
     **[必需]**
 
@@ -808,21 +894,21 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **description** （*string*） -
+- **description** (*string)*
 
     要创建的 Collection 的描述。
 
-- **enable_dynamic_field** （*boolean*） -
+- **enable_dynamic_field** (*boolean)*
 
     是否使用名为 **&#36;meta** 的保留 JSON 字段，以键值对形式存储未定义字段及其值。
 
     该值默认为 **True**，表示使用 meta 字段。
 
-- **schema**（Schema）（*[FieldType](./Collections-FieldType)[]*） -
+- **schema**（Schema） (*[FieldType](./Collections-FieldType)[]*)
 
     作为字段定义列表的 Collection Schema。
 
-- **fields** （*[FieldType](./Collections-FieldType)[]*） -
+- **fields** (*[FieldType](./Collections-FieldType)[]*)
 
     **schema**（Schema）的替代项，以字段定义列表的形式列出 Collection 的字段。
 
@@ -852,7 +938,7 @@ await milvusClient.createCollection({
 
         用于存储所生成嵌入的字段名称。这应与 Collection Schema 中定义的向量字段相对应。对于使用 `FunctionType.BM25` 的函数，此参数仅接受一个字段名称。
 
-- **num_partitions** （*number*） -
+- **num_partitions** (*number)*
 
     要在 Collection 中创建的 Partition 数量。
 
@@ -862,7 +948,7 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **partition_key_field** （*string*） -
+- **partition_key_field** (*string*)
 
     用作 Partition 键的字段名称。
 
@@ -872,7 +958,7 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **clustering_key_field** （*string*） -
+- **clustering_key_field** (*string*)
 
     用作聚类键的字段名称。
 
@@ -882,7 +968,7 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **shards_num** （*number*） -
+- **shards_num** (*number)*
 
     创建此 Collection 时同时要创建的分片数量。
 
@@ -900,23 +986,23 @@ await milvusClient.createCollection({
 
     以键值对形式表示的 Collection 额外属性。可选值：
 
-    - **collection.ttl.seconds** （*number*） -
+    - **collection.ttl.seconds** (*number*)
 
         当前 Collection 的生存时间，以秒为单位。
 
-    - **mmap.enabled** （*boolean*） -
+    - **mmap.enabled** (*boolean*)
 
         是否在 Collection 范围内启用 mmap。
 
-    - **partitionkey.isolation** （*boolean*） -
+    - **partitionkey.isolation** (*boolean*)
 
         是否启用 Partition 键隔离。
 
-    - **dynamicfield.enabled** （*boolean*） -
+    - **dynamicfield.enabled** (*boolean*)
 
         是否启用动态字段。
 
-    - **allow_insert_auto_id** （*boolean*） -
+    - **allow_insert_auto_id** (*boolean*)
 
         启用 autoID 时是否允许插入主键。
 
@@ -924,37 +1010,37 @@ await milvusClient.createCollection({
 
     索引参数。
 
-    - **field_name** （*string*） -
+    - **field_name** (*string*)
 
         要索引的字段名称。
 
-    - **index_name** （*string*） -
+    - **index_name** (*string*)
 
         要生成的索引文件名称。
 
-    - **index_type** （*string*） -
+    - **index_type** (*string*)
 
         要使用的索引算法类型。
 
-    - **metric_type** （*string*） -
+    - **metric_type** (*string*)
 
         用于度量向量嵌入之间相似度的度量类型。
 
-    - **params** （*KeyValueObj*） -
+    - **params** (*KeyValueObj*)
 
         以键值对形式表示的额外索引相关参数。
 
-- **timeout** （*number*） -
+- **timeout** (*number*)
 
     此操作的超时持续时间。将其设置为 **None** 表示当收到任意响应或发生错误时，此操作即超时。
 
-- **external_source** （*string*） -
+- **external_source** (*string*)
 
     外部源路径。此参数适用于创建外部 Collection。
 
     在 Zilliz Cloud 上，`external_source` 接受两种方案：`volume://<volume_name>/<path>` 和 `milvus://<instance_id>/<db_name>/<collection_name>`。`milvus://` 方案指向同一项目和区域中另一个与 Milvus v3.0.x 兼容的集群上的 Collection；该方案必须为小写，三个 Segment 均为必需，并且允许一个末尾斜杠。创建外部 Collection 时，此参数为必需项。
 
-- **external_spec** （*string*） -
+- **external_spec** (*string*)
 
     外部规格配置。此参数适用于创建外部 Collection。
 
@@ -962,7 +1048,7 @@ await milvusClient.createCollection({
 
     在 Zilliz Cloud 上，创建外部 Collection 时 `external_spec` 为可选项：对于 `milvus://` 源，省略此项会将 `format` 默认为 `milvus-table`；对于其他源，请提供具有匹配 `format` 的规格（`parquet`、`vortex`、`lance-table`、`iceberg-table`）。
 
-- **file_resource_ids** （*Array&lt;number | string&gt;*） -
+- **file_resource_ids** (*Array&lt;number | string&gt;*)
 
     外部文件资源 ID。此参数适用于创建外部 Collection。
 
@@ -984,6 +1070,8 @@ await milvusClient.createCollection({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **code** （*number*） -
 
     指示操作结果的代码。如果此操作成功，该值保持为 **0**。
@@ -995,6 +1083,24 @@ await milvusClient.createCollection({
 - **reason** （*string*） - 
 
     指示所报告错误原因的字符串。如果此操作成功，该值保持为空字符串。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    指示操作结果的代码。如果此操作成功，该值保持为 **0**。
+
+- **error_code** (*string* | *number*)
+
+    指示所发生错误的错误代码。如果此操作成功，该值保持为 **Success**。
+
+- **reason** (*string*)
+
+    指示所报告错误原因的字符串。如果此操作成功，该值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 

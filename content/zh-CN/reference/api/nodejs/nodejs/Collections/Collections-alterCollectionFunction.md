@@ -47,6 +47,8 @@ await milvusClient.alterCollectionFunction({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **collection_name** （*string*） -
 
     **[必需]**
@@ -72,6 +74,38 @@ await milvusClient.alterCollectionFunction({
 - **timeout** （*number*） -
 
     此操作的超时时间，单位为毫秒。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    包含要修改的函数的 Collection 名称。
+
+- **function_name** (*string*)
+
+    **[必需]**
+
+    要修改的函数名称。
+
+- **function** (*[FunctionObject](./Collections-FunctionObject)*)
+
+    **[必需]**
+
+    更新后的函数 Schema。请参见 [FunctionObject](./Collections-FunctionObject)。
+
+- **db_name** (*string*)
+
+    Collection 所在 Database 的名称。
+
+- **timeout** (*number*)
+
+    此操作的超时时间，单位为毫秒。
+
+</NextChannel>
 
 **返回：**
 

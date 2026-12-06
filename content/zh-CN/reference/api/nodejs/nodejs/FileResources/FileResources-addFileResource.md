@@ -44,6 +44,8 @@ await milvusClient.addFileResource({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **name** (*string*) -
 
     **[必需]**
@@ -59,6 +61,28 @@ await milvusClient.addFileResource({
 - **timeout** (*number*) -
 
     此操作的超时时间，单位为毫秒。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **name** (*string*)
+
+    **[必需]**
+
+    文件资源的唯一名称。
+
+- **path** (*string*)
+
+    **[必需]**
+
+    该资源在服务器端可见的文件路径。
+
+- **timeout** (*number*)
+
+    此操作的超时时间，单位为毫秒。
+
+</NextChannel>
 
 **返回值：**
 
@@ -76,6 +100,8 @@ await milvusClient.addFileResource({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     指示操作结果的代码。如果此操作成功，该值保持为 **0**。
@@ -87,6 +113,24 @@ await milvusClient.addFileResource({
 - **reason** (*string*) -
 
     指示所报告错误原因的原因说明。如果此操作成功，该值为空字符串。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    指示操作结果的代码。如果此操作成功，该值保持为 **0**。
+
+- **error_code** (*string* | *number*)
+
+    指示所发生错误的错误代码。如果此操作成功，该值保持为 **Success**。
+
+- **reason** (*string*)
+
+    指示所报告错误原因的原因说明。如果此操作成功，该值为空字符串。
+
+</NextChannel>
 
 **异常：**
 

@@ -44,6 +44,8 @@ await milvusClient.getImportState({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **task** (*number*) -
 
     **[必需]** 由 `bulkInsert()` 返回的导入任务 ID。
@@ -51,6 +53,20 @@ await milvusClient.getImportState({
 - **timeout** (*number*) -
 
     RPC 允许的可选时长，单位为毫秒。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **task** (*number*)
+
+    **[必需]** 由 `bulkInsert()` 返回的导入任务 ID。
+
+- **timeout** (*number*)
+
+    RPC 允许的可选时长，单位为毫秒。
+
+</NextChannel>
 
 **返回：**
 
@@ -73,6 +89,8 @@ await milvusClient.getImportState({
 ```
 
 **参数：**
+
+<NextChannel action="exclude">
 
 - **state** (*[ImportState](./DataImport-ImportState)*) -
 
@@ -122,6 +140,59 @@ await milvusClient.getImportState({
 
     表示所报告错误原因的说明。如果此操作成功，则其值为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **state** (*[ImportState](./DataImport-ImportState)*)
+
+    导入任务的当前状态。可能的值包括 **ImportPending**、**ImportStarted**、**ImportPersisted**、**ImportCompleted**、**ImportFailed** 和 **ImportFailedAndCleaned**。
+
+- **row_count** (*number*)
+
+    已导入或已解析的行数。
+
+- **id_list** (*number[]*)
+
+    如果主键使用 autoID，则返回自动生成的 ID 列表。
+
+- **infos** (*KeyValuePair[]*)
+
+    有关导入任务的附加信息，例如进度、文件路径或失败原因。
+
+- **id** (*number*)
+
+    导入任务的 ID。
+
+- **collection_id** (*number*)
+
+    与导入任务关联的 Collection ID。
+
+- **segment_ids** (*number[]*)
+
+    导入任务创建的 Segment ID。
+
+- **create_ts** (*number*)
+
+    导入任务创建时的时间戳。
+
+- **ResStatus**
+
+    一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+    表示操作结果的代码。如果此操作成功，则其值为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+    表示已发生错误的错误代码。如果此操作成功，则其值为 **Success**。
+
+    - **reason** (*string*)
+
+    表示所报告错误原因的说明。如果此操作成功，则其值为空字符串。
+
+</NextChannel>
 
 **异常：**
 

@@ -47,6 +47,8 @@ await milvusClient.alterCollectionProperties({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     持有目标 Collection 的 Database 名称。
@@ -81,6 +83,46 @@ await milvusClient.alterCollectionProperties({
 
     将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    持有目标 Collection 的 Database 名称。
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    要重新分配别名的目标 Collection 名称。
+
+- **delete_keys** (*string[]*)
+
+    要删除的属性。
+
+- **properties** (*Properties*)
+
+    **[必需]**
+
+    要更改的属性及其预期值，以 TypeScript **Record** 表示。可能的值如下：
+
+    - **collection.ttl.seconds** (*number*)
+
+        Collection 的生存时间（TTL），单位为秒。
+
+    - **mmap.enabled** (*boolean*)
+
+        是否为 Collection 中所有字段的原始数据和索引启用 mmap。
+
+- **timeout** (*number*)  
+
+    此操作的超时时长。 
+
+    将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
+
+</NextChannel>
+
 **返回：**
 
 *Promise\<ResStatus\>*
@@ -97,6 +139,8 @@ await milvusClient.alterCollectionProperties({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     表示操作结果的代码。如果此操作成功，则其值为 **0**。
@@ -109,6 +153,23 @@ await milvusClient.alterCollectionProperties({
 
     表示所报告错误原因的说明。如果此操作成功，则其为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    表示操作结果的代码。如果此操作成功，则其值为 **0**。
+
+- **error_code** (*string* | *number*)
+
+    表示已发生错误的错误代码。如果此操作成功，则其值为 **Success**。 
+
+- **reason** (*string*)
+
+    表示所报告错误原因的说明。如果此操作成功，则其为空字符串。
+
+</NextChannel>
 
 **异常：**
 

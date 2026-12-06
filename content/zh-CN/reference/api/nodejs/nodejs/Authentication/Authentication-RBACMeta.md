@@ -37,6 +37,8 @@ export type RBACMeta = {
 
 **字段：**
 
+<NextChannel action="exclude">
+
 - **users** (**[User](./Authentication-User)[]**) -
 
     所有用户。请参见 [User](./Authentication-User)。
@@ -52,6 +54,28 @@ export type RBACMeta = {
 - **privilege_groups** (**[PrivelegeGroup](./Authentication-PrivelegeGroup)[]**) -
 
     所有权限组。请参见 [PrivelegeGroup](./Authentication-PrivelegeGroup)。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **users** (**[User](./Authentication-User)[]**)
+
+    所有用户。请参见 [User](./Authentication-User)。
+
+- **roles** (**[RoleEntity](./Authentication-RoleEntity)[]**)
+
+    所有角色。请参见 [RoleEntity](./Authentication-RoleEntity)。
+
+- **grants** (**[GrantEntity](./Authentication-GrantEntity)[]**)
+
+    所有权限授权。请参见 [GrantEntity](./Authentication-GrantEntity)。
+
+- **privilege_groups** (**[PrivelegeGroup](./Authentication-PrivelegeGroup)[]**)
+
+    所有权限组。请参见 [PrivelegeGroup](./Authentication-PrivelegeGroup)。
+
+</NextChannel>
 
 ## 示例\{#example}
 
@@ -69,4 +93,3 @@ await milvusClient.restoreRBAC({
     RBAC_meta: res.RBAC_meta, // RBACMeta
 });
 ```
-

@@ -47,6 +47,8 @@ await milvusClient.alterCollectionFieldProperties({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     包含目标 Collection 的 Database 名称。
@@ -91,6 +93,56 @@ await milvusClient.alterCollectionFieldProperties({
 
     将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作会超时。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    包含目标 Collection 的 Database 名称。
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    目标 Collection 的名称。
+
+- **field_name** (*string*)
+
+    **[必需]**
+
+    目标字段名称。
+
+- **properties** (*Properties*)
+
+    **[必需]**
+
+    要修改的属性及其期望值，以 TypeScript **Record** 的形式提供。可能的值如下：
+
+    - **max_length** (*number*)
+
+        允许插入的字符串的最大字节长度。请注意，多字节字符（例如 Unicode 字符）每个可能会占用多个字节，因此请确保插入字符串的字节长度不超过指定限制。取值范围：[1, 65,535]。
+
+        对于 **DataType.VARCHAR** 字段，此参数为必填项。请参见 [DataType](./Collections-DataType)。
+
+    - **max_capacity** (*number*)
+
+        Array 字段值中的元素数量。
+
+        对于 **DataType.ARRAY** 字段，此参数为必填项。请参见 [DataType](./Collections-DataType)。
+
+    - **mmap.enabled** (*boolean*)
+
+        是否让 Milvus 将字段数据映射到内存中，而不是将其完全加载到内存中。详情请参阅 MMap-enabled Data Storage。
+
+- **timeout** (*number*)  
+
+    此操作的超时时长。 
+
+    将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作会超时。
+
+</NextChannel>
+
 **返回：**
 
 *Promise\<ResStatus\>*
@@ -107,6 +159,8 @@ await milvusClient.alterCollectionFieldProperties({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
@@ -119,6 +173,23 @@ await milvusClient.alterCollectionFieldProperties({
 
     表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
+
+- **error_code** (*string* | *number*)
+
+    表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。 
+
+- **reason** (*string*)
+
+    表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 

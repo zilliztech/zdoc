@@ -101,19 +101,19 @@ await milvusClient.getFlushState({
 
 <NextChannel action="include">
 
-- **segmentIDs** (*number[]*) -
+- **segmentIDs** (*number[]*)
 
     目标 Segment ID 列表。
 
-- **flush_ts** (*number* | *string*) -
+- **flush_ts** (*number* | *string*)
 
     用于对照检查的 flush 时间戳。要获得完整精度，请将 int64 值作为十进制字符串传入。
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     持有目标 Collection 的 Database 名称。
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     要检查其 flush 状态的 Collection 名称。请至少提供 **segmentIDs**、**flush_ts** 和 **collection_name** 中的一项。
 
@@ -140,6 +140,8 @@ await milvusClient.getFlushState({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **flushed** (*boolean*) -
 所有目标 Segment 是否都已 flush 到持久化存储。当每个请求的 Segment ID 均已封存并持久化时，该值为 **true**；否则为 **false**。
 
@@ -157,6 +159,30 @@ await milvusClient.getFlushState({
     - **reason** (*string*) -
 
         表示所报告错误原因的说明。如果此操作成功，则该值保持为空字符串。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **flushed** (*boolean*)
+所有目标 Segment 是否都已 flush 到持久化存储。当每个请求的 Segment ID 均已封存并持久化时，该值为 **true**；否则为 **false**。
+
+- **ResStatus**
+一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+        表示操作结果的代码。如果此操作成功，则该值保持为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+        表示已发生错误的错误代码。如果此操作成功，则该值保持为 **Success**。
+
+    - **reason** (*string*)
+
+        表示所报告错误原因的说明。如果此操作成功，则该值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 

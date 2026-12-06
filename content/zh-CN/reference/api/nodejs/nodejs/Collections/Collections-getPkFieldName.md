@@ -46,6 +46,8 @@ getPkFieldName({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[必需]**
@@ -64,12 +66,35 @@ getPkFieldName({
 
     RPC 超时时间，单位为毫秒。可选。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    Collection 的名称。
+
+- **db_name** (*string*)
+
+    保存目标 Collection 的 Database 名称。
+
+- **cache** (*boolean*)
+
+    是否使用 Collection 的缓存描述。可选。
+
+- **timeout** (*number*)
+
+    RPC 超时时间，单位为毫秒。可选。
+
+</NextChannel>
+
 **返回：**
 
 *Promise&lt;string&gt;*
 
 主键字段的名称。
-
 
 **异常：**
 

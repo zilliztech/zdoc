@@ -56,6 +56,8 @@ dropCollectionFunction({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[必填]**
@@ -75,6 +77,32 @@ dropCollectionFunction({
 - **timeout** (*number*) -
 
     此操作的超时时长（以毫秒为单位）。可选。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必填]**
+
+    包含待移除函数的 Collection 名称。
+
+- **function_name** (*string*)
+
+    **[必填]**
+
+    要删除的函数名称。
+
+- **db_name** (*string*)
+
+    Collection 所在的 Database 名称。可选。
+
+- **timeout** (*number*)
+
+    此操作的超时时长（以毫秒为单位）。可选。
+
+</NextChannel>
 
 **返回：**
 

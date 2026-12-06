@@ -45,35 +45,35 @@ export class FunctionChain {
 
 **参数：**
 
-- **stage**（*[FunctionChainStage](#functionchainstage)*）-
+- **stage** (*[FunctionChainStage](#functionchainstage)*)
 
     **[必需]**
 
     Milvus 执行该链的阶段。
 
-- **options**（*\{ name?: string, outputColumns?: readonly string[] }*）-
+- **options** (*\{ name?: string, outputColumns?: readonly string[] }*)
 
     可选的链名称；对于已命名的 **QUERY_SCAN** 链，还表示要返回的输出列。
 
 **方法：**
 
-- `map(output: string, expr: FunctionChainExpr): this` -
+- `map(output: string, expr: FunctionChainExpr): this`
 
     将表达式的结果写入临时列或系统列。
 
-- `sort(by: string | ColumnRef, options?: { desc?: boolean, tieBreakCol?: string | ColumnRef }): this` -
+- `sort(by: string | ColumnRef, options?: { desc?: boolean, tieBreakCol?: string | ColumnRef }): this`
 
     按列排序，可选择使用第二列来打破平局。默认按降序排列。
 
-- `limit(limit: number, offset?: number): this` -
+- `limit(limit: number, offset?: number): this`
 
     保留一页结果。`limit` 必须为正的安全整数，`offset` 必须为非负的安全整数。
 
-- `merge(strategy: 'rrf' | 'weighted' | 'max' | 'sum' | 'avg', options?: { weights?: number[], normScore?: boolean, k?: number }): this` -
+- `merge(strategy: 'rrf' | 'weighted' | 'max' | 'sum' | 'avg', options?: { weights?: number[], normScore?: boolean, k?: number }): this`
 
     使用指定的融合策略合并混合搜索中的候选列表。
 
-- `toProto(): FunctionChainSpec` -
+- `toProto(): FunctionChainSpec`
 
     返回函数链的 protobuf 形状对象。
 
@@ -89,23 +89,23 @@ col(name: string): ColumnRef
 
 用于 `FunctionChain.map()` 的表达式辅助函数。
 
-- `numCombine(columns, options?): FunctionChainExpr` -
+- `numCombine(columns, options?): FunctionChainExpr`
 
     合并两个或多个数值列。选项接受 `mode`（`multiply`、`sum`、`max`、`min`、`avg` 或 `weighted`）和 `weights`。
 
-- `decay(column, options): FunctionChainExpr` -
+- `decay(column, options): FunctionChainExpr`
 
     使用 `gauss`、`exp` 或 `linear` 衰减函数，根据距原点的距离计算分数。
 
-- `roundDecimal(column, { decimal }): FunctionChainExpr` -
+- `roundDecimal(column, { decimal }): FunctionChainExpr`
 
     将数值列舍入到固定精度。`decimal` 必须是 `[0, 6]` 中的整数。
 
-- `rerankModel(column, options): FunctionChainExpr` -
+- `rerankModel(column, options): FunctionChainExpr`
 
     使用已配置的重排序提供方为文本列评分。
 
-- `xgboost(features, { modelResource, output? }): FunctionChainExpr` -
+- `xgboost(features, { modelResource, output? }): FunctionChainExpr`
 
     使用已注册的 UBJ XGBoost 模型为数值特征评分。`output` 为 `default` 或 `raw`。
 
@@ -128,35 +128,35 @@ export enum FunctionChainStage {
 
 **常量：**
 
-- **UNSPECIFIED**（0）-
+- **UNSPECIFIED** (0)
 
     未指定的阶段。
 
-- **INGESTION**（1）-
+- **INGESTION** (1)
 
     数据摄取阶段。
 
-- **PRE_PROCESS**（2）-
+- **PRE_PROCESS** (2)
 
     预处理阶段。
 
-- **L0_RERANK**（3）-
+- **L0_RERANK** (3)
 
     L0 重排序阶段。
 
-- **L1_RERANK**（4）-
+- **L1_RERANK** (4)
 
     L1 重排序阶段。
 
-- **L2_RERANK**（5）-
+- **L2_RERANK** (5)
 
     L2 重排序阶段。
 
-- **POST_PROCESS**（6）-
+- **POST_PROCESS** (6)
 
     后处理阶段。
 
-- **QUERY_SCAN**（7）-
+- **QUERY_SCAN** (7)
 
     `query()` 使用的查询扫描阶段。
 

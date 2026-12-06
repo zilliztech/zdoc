@@ -44,6 +44,8 @@ await milvusClient.hasRole({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **roleName** (*string*) -
 
     **[必需]**
@@ -53,6 +55,22 @@ await milvusClient.hasRole({
 - **timeout** (*number*) -
 
     RPC 超时时间，单位为毫秒。可选。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **roleName** (*string*)
+
+    **[必需]**
+
+    要检查的角色名称。
+
+- **timeout** (*number*)
+
+    RPC 超时时间，单位为毫秒。可选。
+
+</NextChannel>
 
 **返回：**
 
@@ -68,6 +86,8 @@ await milvusClient.hasRole({
 ```
 
 **参数：**
+
+<NextChannel action="exclude">
 
 - **hasRole** (*boolean*) -
 一个布尔值，表示所请求的角色是否存在。角色存在时为 **true**，不存在时为 **false**。
@@ -87,6 +107,29 @@ await milvusClient.hasRole({
 
         表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **hasRole** (*boolean*)
+一个布尔值，表示所请求的角色是否存在。角色存在时为 **true**，不存在时为 **false**。
+
+- **ResStatus**
+一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+        一个表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+        一个表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
+
+    - **reason** (*string*)
+
+        表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 

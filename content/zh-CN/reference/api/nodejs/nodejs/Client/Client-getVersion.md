@@ -47,10 +47,21 @@ await milvusClient.getVersion()
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **version** (*string*) -
 
     Milvus 服务器的语义版本号（例如 **"v3.0.0"**）。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **version** (*string*)
+
+    Milvus 服务器的语义版本号（例如 **"v3.0.0"**）。
+
+</NextChannel>
 
 **异常：**
 

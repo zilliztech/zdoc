@@ -46,6 +46,8 @@ await milvusClient.getLoadState({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     持有目标 Collection 的 Database 名称。
@@ -64,6 +66,30 @@ await milvusClient.getLoadState({
 
     此操作的超时时长。将其设置为 **None** 表示此操作会在返回任意响应或发生错误时超时。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    持有目标 Collection 的 Database 名称。
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    Collection 名称。
+
+- **partition_names** (*string[]*)
+
+    一个或多个 Partition 的名称。
+
+- **timeout** (*number*)
+
+    此操作的超时时长。将其设置为 **None** 表示此操作会在返回任意响应或发生错误时超时。
+
+</NextChannel>
+
 **返回：**
 
 *Promise&lt;GetLoadStateResponse&gt;*
@@ -78,6 +104,8 @@ await milvusClient.getLoadState({
 ```
 
 **参数：**
+
+<NextChannel action="exclude">
 
 - **state** (*LoadState*) -
 当前加载状态。可能的值包括 **LoadStateNotExist**、**LoadStateNotLoad**、**LoadStateLoading** 和 **LoadStateLoaded**。
@@ -97,6 +125,29 @@ await milvusClient.getLoadState({
 
         表示所报告错误原因的说明。如果此操作成功，则其值为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **state** (*LoadState*)
+当前加载状态。可能的值包括 **LoadStateNotExist**、**LoadStateNotLoad**、**LoadStateLoading** 和 **LoadStateLoaded**。
+
+- **ResStatus**
+一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+        表示操作结果的代码。如果此操作成功，则其值为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+        表示已发生错误的错误代码。如果此操作成功，则其值为 **Success**。
+
+    - **reason** (*string*)
+
+        表示所报告错误原因的说明。如果此操作成功，则其值为空字符串。
+
+</NextChannel>
 
 **异常：**
 

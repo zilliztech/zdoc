@@ -36,6 +36,8 @@ export interface FunctionScore {
 
 **字段：**
 
+<NextChannel action="exclude">
+
 - **functions**（*FunctionObject[]*）-
 
     应用于搜索结果的函数。请参见 [FunctionObject](./Collections-FunctionObject)。
@@ -43,6 +45,20 @@ export interface FunctionScore {
 - **params**（*keyValueObj*）-
 
     用于 function-score 重排的额外参数。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **functions** (*FunctionObject[]*)
+
+    应用于搜索结果的函数。请参见 [FunctionObject](./Collections-FunctionObject)。
+
+- **params** (*keyValueObj*)
+
+    用于 function-score 重排的额外参数。
+
+</NextChannel>
 
 ## 示例\{#example}
 

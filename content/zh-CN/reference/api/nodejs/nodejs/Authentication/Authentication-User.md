@@ -31,9 +31,21 @@ export type User = { name: string };
 
 **字段：**
 
+<NextChannel action="exclude">
+
 - **name** （*string*） -
 
     用户名。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **name** (*string*)
+
+    用户名。
+
+</NextChannel>
 
 ## 示例\{#example}
 

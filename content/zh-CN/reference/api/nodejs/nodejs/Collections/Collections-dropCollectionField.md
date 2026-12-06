@@ -45,6 +45,8 @@ await milvusClient.dropCollectionField({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **collection_name** （*string*） -
 
     **[必需]**
@@ -66,6 +68,34 @@ await milvusClient.dropCollectionField({
 - **timeout** （*number*） -
 
     此操作的超时时间，单位为毫秒。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    包含该字段的 Collection 的名称。
+
+- **field_name** (*string*)
+
+    要删除的字段名称。请提供 `field_name` 或 `field_id`，二者只能提供其一。
+
+- **field_id** (*number* | *string*)
+
+    要删除的字段 ID。请提供 `field_name` 或 `field_id`，二者只能提供其一。
+
+- **db_name** (*string*)
+
+    Collection 所在 Database 的名称。
+
+- **timeout** (*number*)
+
+    此操作的超时时间，单位为毫秒。
+
+</NextChannel>
 
 **返回：**
 

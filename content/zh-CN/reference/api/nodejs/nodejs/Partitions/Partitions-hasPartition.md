@@ -46,6 +46,8 @@ await milvusClient.hasPartition({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     持有目标 Collection 的 Database 名称。
@@ -68,6 +70,34 @@ await milvusClient.hasPartition({
 
     将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    持有目标 Collection 的 Database 名称。
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    现有 Collection 的名称。
+
+- **partition_name** (*string*)
+
+    **[必需]**
+
+    要检查的 Partition 名称。
+
+- **timeout** (*number*)  
+
+    此操作的超时时长。 
+
+    将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
+
+</NextChannel>
+
 **返回：**
 
 *Promise&lt;BoolResponse&gt;*
@@ -82,6 +112,8 @@ await milvusClient.hasPartition({
 ```
 
 **参数：**
+
+<NextChannel action="exclude">
 
 - **value** (*boolean*) -
 一个布尔值，表示所请求的 Partition 是否存在于该 Collection 中。Partition 存在时为 **true**，不存在时为 **false**。
@@ -101,6 +133,29 @@ await milvusClient.hasPartition({
 
         表示所报告错误原因的说明。如果此操作成功，则其值为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **value** (*boolean*)
+一个布尔值，表示所请求的 Partition 是否存在于该 Collection 中。Partition 存在时为 **true**，不存在时为 **false**。
+
+- **ResStatus**
+一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+        表示操作结果的代码。如果此操作成功，则其值为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+        表示已发生错误的错误代码。如果此操作成功，则其值为 **Success**。
+
+    - **reason** (*string*)
+
+        表示所报告错误原因的说明。如果此操作成功，则其值为空字符串。
+
+</NextChannel>
 
 **异常：**
 

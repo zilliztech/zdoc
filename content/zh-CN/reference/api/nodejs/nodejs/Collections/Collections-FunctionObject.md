@@ -39,6 +39,8 @@ export type FunctionObject = {
 
 **字段：**
 
+<NextChannel action="exclude">
+
 - **name**（*string*）-
 
     函数名称。
@@ -62,6 +64,36 @@ export type FunctionObject = {
 - **params**（*Record&lt;string, any&gt;*）-
 
     函数参数。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **name** (*string*)
+
+    函数名称。
+
+- **description** (*string*)
+
+    函数的可选描述。
+
+- **type** (*FunctionType | FunctionTypeName*)
+
+    函数类型。
+
+- **input_field_names** (*string[]*)
+
+    函数的输入字段名称。
+
+- **output_field_names** (*string[]*)
+
+    函数的输出字段名称。
+
+- **params** (*Record&lt;string, any&gt;*)
+
+    函数参数。
+
+</NextChannel>
 
 ## 示例\{#example}
 

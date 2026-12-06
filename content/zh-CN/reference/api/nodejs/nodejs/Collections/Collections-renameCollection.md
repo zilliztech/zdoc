@@ -47,6 +47,8 @@ await milvusClient.renameCollection({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     持有目标 Collection 的 Database 名称。
@@ -73,6 +75,38 @@ await milvusClient.renameCollection({
 
     将其设置为 **None** 表示当收到任意响应或发生任何错误时，此操作即超时。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    持有目标 Collection 的 Database 名称。
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    现有 Collection 的名称。
+
+- **new_collection_name** (*string*)
+
+    **[必需]**
+
+    执行此操作后目标 Collection 的名称。
+
+- **new_db_name** (*string*)
+
+    将 Collection 移动到的 Database 名称。可选。
+
+- **timeout** (*number*)
+
+    此操作的超时时长。 
+
+    将其设置为 **None** 表示当收到任意响应或发生任何错误时，此操作即超时。
+
+</NextChannel>
+
 **返回：**
 
 *Promise\<ResStatus\>*
@@ -89,6 +123,8 @@ await milvusClient.renameCollection({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
@@ -101,6 +137,23 @@ await milvusClient.renameCollection({
 
     表示已报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
+
+- **error_code** (*string* | *number*)
+
+    表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。 
+
+- **reason** (*string*)
+
+    表示已报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 

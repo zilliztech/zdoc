@@ -64,17 +64,17 @@ await milvusClient.listRestoreSnapshotJobs({
 
 <NextChannel action="include">
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 可选，按目标 Collection 名称进行筛选。
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 可选，按 Database 名称进行筛选。
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 允许 RPC 执行的可选时长，单位为毫秒。如果将此项设置为 undefined，则客户端会一直等待，直到服务器响应或发生错误。该值默认为 undefined。
 
-- **client_request_id** (*string*) -
-可选，由调用方提供的 ID，用于请求跟踪以及日志或追踪关联。SDK 会将其作为 `client-request-id` gRPC 元数据头发送，并且绝不会自动生成该 ID。请为每个请求使用唯一值，例如 UUID。采用 OpenTelemetry trace-ID 格式的值（32 个小写十六进制字符）也会被客户端遥测用作 trace ID。
+- **client_request_id** (*string*)
+由调用方提供的可选 ID，用于请求跟踪以及日志或追踪关联。SDK 会将其作为 `client-request-id` gRPC 元数据头发送，且绝不会自动生成该值。请为每个请求使用唯一值，例如 UUID。采用 OpenTelemetry trace-ID 形式的值（32 个小写十六进制字符）也会被客户端遥测用作 trace ID。
 
 </NextChannel>
 
@@ -93,9 +93,21 @@ await milvusClient.listRestoreSnapshotJobs({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **jobs** (*[RestoreSnapshotJobInfo](./Snapshot-RestoreSnapshotJobInfo)[]*) -
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **jobs** (*[RestoreSnapshotJobInfo](./Snapshot-RestoreSnapshotJobInfo)[]*)
+
+</NextChannel>
+
 与请求的 Database 和 Collection 筛选条件匹配的恢复作业列表。有关 [RestoreSnapshotJobInfo](./Snapshot-RestoreSnapshotJobInfo) 字段的完整参考，请参阅 `getRestoreSnapshotState()` 文档。
+
+<NextChannel action="exclude">
 
 - **ResStatus**
 一个 **ResStatus** 对象。
@@ -111,6 +123,27 @@ await milvusClient.listRestoreSnapshotJobs({
     - **reason** (*string*) -
 
         表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **ResStatus**
+一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
+
+    - **reason** (*string*)
+
+        表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 

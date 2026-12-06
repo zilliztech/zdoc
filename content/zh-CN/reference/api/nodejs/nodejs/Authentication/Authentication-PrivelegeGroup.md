@@ -34,6 +34,8 @@ export type PrivelegeGroup = {
 
 **字段：**
 
+<NextChannel action="exclude">
+
 - **group_name**（*string*） -
 
     权限组名称。
@@ -41,6 +43,20 @@ export type PrivelegeGroup = {
 - **privileges**（**[PrivilegeEntity](./Authentication-PrivilegeEntity)[]**） -
 
     组中包含的权限。请参见 [PrivilegeEntity](./Authentication-PrivilegeEntity)。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **group_name** (*string*)
+
+    权限组名称。
+
+- **privileges** (**[PrivilegeEntity](./Authentication-PrivilegeEntity)[]**)
+
+    组中包含的权限。请参见 [PrivilegeEntity](./Authentication-PrivilegeEntity)。
+
+</NextChannel>
 
 ## 示例\{#example}
 
@@ -56,4 +72,3 @@ const res = await milvusClient.listPrivilegeGroups();
 
 console.log(res.privilege_groups); // PrivelegeGroup[]
 ```
-

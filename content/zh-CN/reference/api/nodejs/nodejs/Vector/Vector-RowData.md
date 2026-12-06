@@ -34,9 +34,21 @@ export interface RowData {
 
 **字段：**
 
+<NextChannel action="exclude">
+
 - **[field: string]**（*FieldData*）-
 
     以字段名作为键的字段值。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **[field: string]** (*FieldData*)
+
+    以字段名作为键的字段值。
+
+</NextChannel>
 
 ## 示例\{#example}
 

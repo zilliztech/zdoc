@@ -43,11 +43,25 @@ await milvusClient.dropAllRoles({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **timeout** (*number*) -  
 
     此操作的超时时长。
 
     将此项设置为 **None** 表示，当收到任何响应或发生任何错误时，此操作即超时。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **timeout** (*number*)
+
+    此操作的超时时长。
+
+    将此项设置为 **None** 表示，当收到任何响应或发生任何错误时，此操作即超时。
+
+</NextChannel>
 
 **返回：**
 
@@ -65,6 +79,8 @@ await milvusClient.dropAllRoles({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
@@ -77,6 +93,23 @@ await milvusClient.dropAllRoles({
 
     表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
+
+- **error_code** (*string* | *number*)
+
+    表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
+
+- **reason** (*string*)
+
+    表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 
@@ -89,4 +122,3 @@ await milvusClient.dropAllRoles({
 ```javascript
 milvusClient.dropAllRoles()
 ```
-

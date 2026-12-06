@@ -41,11 +41,25 @@ const session = milvusClient.session('cluster-a')
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **clusterId** (*string*) -
 
     **[必需]**
 
     用于路由 DQL 请求的目标集群 ID。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **clusterId** (*string*)
+
+    **[必需]**
+
+    用于路由 DQL 请求的目标集群 ID。
+
+</NextChannel>
 
 **返回：**
 

@@ -41,6 +41,8 @@ export interface IndexDescription {
 
 **字段：**
 
+<NextChannel action="exclude">
+
 - **index_name**（*string*）-
 
     索引名称。
@@ -77,6 +79,48 @@ export interface IndexDescription {
 
     待建立索引的行数。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **index_name** (*string*)
+
+    索引名称。
+
+- **indexID** (*number*)
+
+    索引 ID。
+
+- **params** (*KeyValuePair[]*)
+
+    以键值对形式表示的索引参数。
+
+- **field_name** (*string*)
+
+    构建该索引所基于的字段。
+
+- **indexed_rows** (*string*)
+
+    到目前为止已建立索引的行数。
+
+- **total_rows** (*string*)
+
+    要建立索引的总行数。
+
+- **state** (*string*)
+
+    索引的构建状态。
+
+- **index_state_fail_reason** (*string*)
+
+    索引构建失败时的失败原因。
+
+- **pending_index_rows** (*string*)
+
+    待建立索引的行数。
+
+</NextChannel>
+
 ## 示例\{#example}
 
 ```javascript
@@ -93,4 +137,3 @@ const res = await milvusClient.describeIndex({
 
 console.log(res.index_descriptions); // IndexDescription[]
 ```
-

@@ -42,6 +42,8 @@ export interface RestoreSnapshotJobInfo {
 
 **字段：**
 
+<NextChannel action="exclude">
+
 - **job_id** (*string*) -
 
     恢复作业的标识符。
@@ -77,6 +79,48 @@ export interface RestoreSnapshotJobInfo {
 - **time_cost** (*string*) -
 
     恢复作业的耗时。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **job_id** (*string*)
+
+    恢复作业的标识符。
+
+- **snapshot_name** (*string*)
+
+    正在恢复的快照的名称。
+
+- **db_name** (*string*)
+
+    快照所属 Database 的名称。
+
+- **collection_name** (*string*)
+
+    正在恢复的 Collection 的名称。
+
+- **state** (*RestoreSnapshotState | keyof typeof RestoreSnapshotState*)
+
+    恢复作业的状态。
+
+- **progress** (*number*)
+
+    恢复进度的百分比。
+
+- **reason** (*string*)
+
+    恢复失败时的失败原因。
+
+- **start_time** (*string*)
+
+    恢复作业的开始时间。
+
+- **time_cost** (*string*)
+
+    恢复作业的耗时。
+
+</NextChannel>
 
 ## 示例\{#example}
 

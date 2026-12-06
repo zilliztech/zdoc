@@ -136,63 +136,63 @@ export type FieldType = {
 
 <NextChannel action="include">
 
-- **name** (*string*) -
+- **name** (*string*)
 
     字段名称。
 
-- **description** (*string*) -
+- **description** (*string*)
 
     字段的可选描述。
 
-- **data_type** (*DataType | keyof typeof DataTypeMap*) -
+- **data_type** (*DataType | keyof typeof DataTypeMap*)
 
     字段的数据类型。
 
-- **element_type** (*DataType | keyof typeof DataTypeMap*) -
+- **element_type** (*DataType | keyof typeof DataTypeMap*)
 
     数组字段的元素类型。
 
-- **is_primary_key** (*boolean*) -
+- **is_primary_key** (*boolean*)
 
     该字段是否为主键。
 
-- **is_partition_key** (*boolean*) -
+- **is_partition_key** (*boolean*)
 
     该字段是否为 Partition 键。
 
-- **is_function_output** (*boolean*) -
+- **is_function_output** (*boolean*)
 
     该字段是否由函数填充（例如文本嵌入输出）。
 
-- **is_clustering_key** (*boolean*) -
+- **is_clustering_key** (*boolean*)
 
     该字段是否为聚簇键。
 
-- **type_params** (*Partial&lt;Record&lt;TypeParamKey, TypeParam&gt;&gt;*) -
+- **type_params** (*Partial&lt;Record&lt;TypeParamKey, TypeParam&gt;&gt;*)
 
     维度或最大长度等类型参数。
 
-- **autoID** (*boolean*) -
+- **autoID** (*boolean*)
 
     主键值是否自动生成。
 
-- **default_value** (*number | string | boolean*) -
+- **default_value** (*number | string | boolean*)
 
     字段的默认值。
 
-- **nullable** (*boolean*) -
+- **nullable** (*boolean*)
 
     该字段是否接受 null 值。
 
-- **element_nullable** (*boolean*) -
+- **element_nullable** (*boolean*)
 
     StructArray 字段的 Array 子字段中的元素是否接受 null 值。仅适用于 StructArray 字段的 Array 子字段。
 
-- **external_field** (*string*) -
+- **external_field** (*string*)
 
     外部字段映射名称。
 
-- **fields** (*FieldType[]*) -
+- **fields** (*FieldType[]*)
 
     用于 struct 字段的嵌套字段。
 

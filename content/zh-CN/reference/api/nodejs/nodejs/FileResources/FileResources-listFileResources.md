@@ -42,9 +42,21 @@ await milvusClient.listFileResources({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **timeout** （*number*） -
 
     此操作的超时时长，单位为毫秒。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **timeout** (*number*)
+
+    此操作的超时时长，单位为毫秒。
+
+</NextChannel>
 
 **返回：**
 
@@ -60,6 +72,8 @@ await milvusClient.listFileResources({
 ```
 
 **参数：**
+
+<NextChannel action="exclude">
 
 - **resources** （*FileResourceInfo[]*） -
 
@@ -92,6 +106,44 @@ await milvusClient.listFileResources({
     - **reason** （*string*） -
 
         用于说明所报告错误的原因。如果此操作成功，则其值保持为空字符串。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **resources** (*FileResourceInfo[]*)
+
+    在 Milvus 元数据中注册的文件资源列表。
+
+    - **id** (*string*)
+
+        文件资源的内部 ID。
+
+    - **name** (*string*)
+
+        文件资源的名称。
+
+    - **path** (*string*)
+
+        文件资源的路径。
+
+- **status** (*ResStatus*)
+
+    一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
+
+    - **reason** (*string*)
+
+        用于说明所报告错误的原因。如果此操作成功，则其值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 

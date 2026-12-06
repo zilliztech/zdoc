@@ -46,6 +46,8 @@ getPkFieldType({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[必需]**
@@ -64,12 +66,35 @@ getPkFieldType({
 
     以毫秒为单位的 RPC 超时时间。可选。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    Collection 的名称。
+
+- **db_name** (*string*)
+
+    目标 Collection 所在 Database 的名称。
+
+- **cache** (*boolean*)
+
+    是否使用 Collection 的缓存描述。可选。
+
+- **timeout** (*number*)
+
+    以毫秒为单位的 RPC 超时时间。可选。
+
+</NextChannel>
+
 **返回：**
 
 *Promise\<keyof typeof DataType\\>*
 
 主键字段的数据类型（例如 `"Int64"`、`"VarChar"`）。请参见 [DataType](./Collections-DataType)。
-
 
 **异常：**
 

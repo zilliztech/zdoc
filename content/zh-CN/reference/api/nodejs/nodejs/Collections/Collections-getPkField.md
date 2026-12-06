@@ -46,30 +46,55 @@ getPkField({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[必需]**
 
-    Collection 的名称。
+    该 Collection 的名称。
 
 - **db_name** (*string*) -
 
-    包含目标 Collection 的 Database 名称。
+    用于存放目标 Collection 的 Database 名称。
 
 - **cache** (*boolean*) -
 
-    是否使用缓存的 Collection 描述。可选。
+    是否使用 Collection 描述的缓存版本。可选。
 
 - **timeout** (*number*) -
 
-    RPC 超时时间，单位为毫秒。可选。
+    RPC 超时时间（毫秒）。可选。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    该 Collection 的名称。
+
+- **db_name** (*string*)
+
+    用于存放目标 Collection 的 Database 名称。
+
+- **cache** (*boolean*)
+
+    是否使用 Collection 描述的缓存版本。可选。
+
+- **timeout** (*number*)
+
+    RPC 超时时间（毫秒）。可选。
+
+</NextChannel>
 
 **返回：**
 
 *Promise&lt;FieldSchema&gt;*
 
 主键的完整字段 Schema 对象，包括名称、数据类型、字段 ID 和其他属性。
-
 
 **异常：**
 

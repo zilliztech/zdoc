@@ -69,21 +69,21 @@ Database 名称。可选。
 
 <NextChannel action="include">
 
-- **collection_names** （*string[]*） -
+- **collection_names** （*string[]*）
 **[必需]**
 要描述的 Collection 的名称。
 
-- **db_name** （*string*） -
+- **db_name** （*string*）
 Database 名称。可选。
 
-- **collectionIDs** （*number[]*） -
+- **collectionIDs** （*number[]*）
 要描述的 Collection 的 ID。可选。
 
-- **timeout** （*number*） -
+- **timeout** （*number*）
 允许 RPC 执行的可选时长，单位为毫秒。如果将其设置为 undefined，客户端会持续等待，直到服务器响应或发生错误。默认为 undefined。
 
-- **client_request_id** (*string*) -
-由调用方提供的可选 ID，用于请求跟踪以及日志或追踪关联。SDK 会将其作为 `client-request-id` gRPC 元数据标头发送，且绝不会生成该 ID。请为每个请求使用唯一值，例如 UUID。采用 OpenTelemetry trace-ID 形式的值（32 个小写十六进制字符）也会被客户端遥测用作追踪 ID。
+- **client_request_id** （*string*）
+一个可选的、由调用方提供的 ID，用于请求跟踪以及日志或追踪关联。SDK 会将其作为 `client-request-id` gRPC 元数据头发送，并且绝不会生成该 ID。请为每个请求使用唯一值，例如 UUID。采用 OpenTelemetry trace-ID 形式的值（32 个小写十六进制字符）也会被客户端遥测用作追踪 ID。
 
 </NextChannel>
 
@@ -102,6 +102,8 @@ Database 名称。可选。
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **responses** （*DescribeCollectionResponse[]*） -
 包含每个所请求的 Collection 的 Schema 和元数据的数组。条目顺序与输入 Collection 名称的顺序相同。有关 **DescribeCollectionResponse** 的完整字段参考，请参阅 `describeCollection()` 文档。
 
@@ -119,6 +121,30 @@ Database 名称。可选。
     - **reason** (*string*) -
 
         表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **responses** （*DescribeCollectionResponse[]*）
+包含每个所请求的 Collection 的 Schema 和元数据的数组。条目顺序与输入 Collection 名称的顺序相同。有关 **DescribeCollectionResponse** 的完整字段参考，请参阅 `describeCollection()` 文档。
+
+- **ResStatus**
+一个 **ResStatus** 对象。
+
+    - **code** (*number*)
+
+        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
+
+    - **error_code** (*string* | *number*)
+
+        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
+
+    - **reason** (*string*)
+
+        表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
+
+</NextChannel>
 
 **异常：**
 

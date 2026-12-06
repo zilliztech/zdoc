@@ -61,15 +61,15 @@ await milvusClient.unpinSnapshotData({
 
 <NextChannel action="include">
 
-- **pin_id** (*number | string*) -
+- **pin_id** (*number | string*)
 **[必需]**
 由 pinSnapshotData() 返回的 pin ID。
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 允许 RPC 执行的可选时长，单位为毫秒。如果将其设置为 undefined，客户端会持续等待，直到服务器响应或发生错误。该值默认为 undefined。
 
-- **client_request_id** (*string*) -
-一个可选的、由调用方提供的 ID，用于跟踪请求以及关联日志或 trace。SDK 会将其作为 `client-request-id` gRPC 元数据标头发送，且绝不会自行生成该 ID。请为每个请求使用唯一值，例如 UUID。OpenTelemetry trace-ID 格式（32 个小写十六进制字符）的值也会被客户端遥测用作 trace ID。
+- **client_request_id** (*string*)
+由调用方提供的可选 ID，用于跟踪请求以及关联日志或追踪。SDK 会将其作为 `client-request-id` gRPC 元数据标头发送，且绝不会自动生成该 ID。请为每个请求使用唯一值，例如 UUID。OpenTelemetry trace-ID 形式的值（32 个小写十六进制字符）也会被客户端遥测用作 trace ID。
 
 </NextChannel>
 
