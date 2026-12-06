@@ -1,0 +1,6 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  shared_page: modify-collections
+sync_policy: independent
