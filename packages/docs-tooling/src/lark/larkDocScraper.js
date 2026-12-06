@@ -1439,6 +1439,22 @@ class larkDocScraper {
 
     async fetch_source_tokens(tokens) {
         const uniqueTokens = [...new Set((tokens || []).filter(Boolean))]
+        if (this.activeSharedState || this.routingContext) {
+            const sharedRouting = require('./sharedPageRouting')
+            const active = this.activeSharedState || null
+            for (const token of uniqueTokens) {
+                if (active) {
+                    sharedRouting.assertFeishuWriteAllowed({ active, token })
+                }
+                const ownerRecordId = this.routingContext?.aliasesByToken?.get(token)
+                if (ownerRecordId && this.routingContext?.activeRecordIds?.has(ownerRecordId)) {
+                    throw Object.assign(
+                        new Error(`OWNERSHIP_WRITE_DENIED: Feishu source fetch cannot update activated Git record ${ownerRecordId} via alias token ${token}`),
+                        { code: 'OWNERSHIP_WRITE_DENIED', record_id: ownerRecordId, token },
+                    )
+                }
+            }
+        }
         for (const token of uniqueTokens) {
             await this.fetch(false, token)
         }

@@ -158,7 +158,9 @@ function receiptNotes(built) {
 async function generateSharedSources(options, dependencies = {}) {
   const {preparation: preparation, repositoryRoot, baselineRoot, repo, sourceDir, candidate, rootToken, out, scratch, runId} = options
   const group = options.group ?? 'guides', groupPaths = groupConfig(group)
-  if (!preparation || (!Object.keys(preparation.inputs).length && !preparation.errors.length)) return null
+  const hasRetired = Array.isArray(preparation?.retired) && preparation.retired.length > 0
+  const hasLeftovers = Array.isArray(preparation?.leftover_directories) && preparation.leftover_directories.length > 0
+  if (!preparation || (!Object.keys(preparation.inputs).length && !preparation.errors.length && !hasRetired && !hasLeftovers)) return null
   const data = {...preparation, alias_evidence: aliases.collect({baselineRoot, devCommit: preparation.dev_commit, active: preparation.active,
     previousSnapshot: preparation.previous_snapshot, sourceDir, retainedEvidence: preparation.alias_evidence, recordIds: Object.keys(preparation.inputs), git: dependencies.aliasGit || fetch.git, regularBytes: fetch.regularBytes, group})}
   const recovered = aliases.recover({active: data.active, previousSnapshot: data.previous_snapshot, evidence: data.alias_evidence, recordIds: Object.keys(data.inputs), group})
@@ -213,6 +215,7 @@ async function generateSharedSources(options, dependencies = {}) {
     if (!rowsEqual(stripNavIdentity(candidateNav), stripNavIdentity(previousNav))) return null
     if (!Array.isArray(previousReceipt.inputs.fetch.render_targets?.targets)) return null
     if (previousReceipt.inputs.images?.length > 0 && previousReceipt.inputs.fetch.image_base_url !== imageBaseUrl) return null
+    if (!rowsEqual(targets, previousReceipt.inputs.fetch.render_targets.targets)) return null
     if (!data.dev_files.some(row => row.path === groupPaths.publicationPath)) return null
     // One memoized read of the pinned authority: it embeds the entire previous
     // snapshot, so per-page re-parses would dominate the replay round.
@@ -422,6 +425,20 @@ async function generateSharedSources(options, dependencies = {}) {
   for (const error of data.errors) if (!selected.some(record => record.record_id === error.record_id)) {
     outcomes.push({...error, status: 'fallback', baseline: baselineFallback(data, error.record_id, baselineRoot, out, group)})
   }
+  const retiredTables = new Set()
+  for (const item of data.retired || []) {
+    effectiveActive.pages = effectiveActive.pages.filter(entry => entry.record !== item.record_id)
+    if (item.table_id) retiredTables.add(item.table_id)
+    console.info(`[shared-retire] ${JSON.stringify({record_id: item.record_id, page: item.page, removed_outputs: item.output_paths.length, leftover_directory: item.leftover_directory || null})}`)
+    outcomes.push({
+      record_id: item.record_id,
+      page: item.page,
+      status: 'retired',
+      removed_outputs: item.output_paths,
+      removed_receipt: item.receipt_path,
+      ...(item.leftover_directory ? {leftover_directory: item.leftover_directory} : {}),
+    })
+  }
   for (const outcome of outcomes) if (outcome.status === 'fallback') {
     console.warn(`[shared-fallback] ${JSON.stringify({record_id: outcome.record_id, page: outcome.page || null,
       code: outcome.code, message: String(outcome.message || '').slice(0,2000), paths: outcome.baseline.outputs.map(output => output.path)})}`)
@@ -459,8 +476,15 @@ async function generateSharedSources(options, dependencies = {}) {
   const finalNavigation = createGuidesNavigationState(data.records, {routingContext: context})
   candidate.navigation_records = finalNavigation.navigationRecords; candidate.table_digests = finalNavigation.tableDigests
   if (options.plan) options.plan.affected_tables = [...new Set([...(options.plan.affected_tables || []), ...bundle.referring_tables,
-    ...selected.map(record => record.base_table_id)])].filter(Boolean).sort()
+    ...retiredTables, ...selected.map(record => record.base_table_id)])].filter(Boolean).sort()
   const notices = [...imageNotices.values()]
+  const leftoverSeen = new Set()
+  for (const item of data.leftover_directories || []) {
+    if (leftoverSeen.has(item.page)) continue
+    leftoverSeen.add(item.page)
+    notices.push({code: 'RETIRE_DIR_LEFTOVER', page: item.page, directory: item.directory, message: item.message})
+    console.warn(`[shared-retire] RETIRE_DIR_LEFTOVER: ${item.message}`)
+  }
   for (const source of currentSources) for (const link of require('../../packages/docs-tooling/src/lark/canonicalLinkAuditor').extractContentLinks(source)) {
     const active = effectiveActive.pages.find(entry => aliases.matches(entry, link.token))
     if (active && link.anchor && !Object.hasOwn(active.anchors, link.anchor)) notices.push({code: 'SHARED_ANCHOR_UNKNOWN', ...link, page: active.page})
