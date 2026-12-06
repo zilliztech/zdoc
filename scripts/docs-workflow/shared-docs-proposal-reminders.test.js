@@ -1,15 +1,21 @@
 'use strict'
 
 // Contract tests for the stale-proposal reminder (CA-WP10). The nightly watchdog hands this
-// script the open-PR list; the tests pin the three properties the lane depends on: only
-// proposal branches are classified, "waiting on a human" is decided by an empty ledger plus
-// age (not by the PR's own title or comments), and an unreadable ledger is reported instead of
-// guessed.
+// script the open-PR list; the tests pin the properties the lane depends on: only proposal
+// branches are classified, "waiting on a human" is decided by an empty (or absent) ledger plus
+// age (not by the PR's own title or comments), and a ledger that cannot be read or parsed is
+// reported instead of guessed.
 
 const test = require('node:test')
 const assert = require('node:assert')
 
-const { classifyBranch, decisionsIn, renderReminders, summarizeProposalPrs } = require('./shared-docs-proposal-reminders')
+const {
+    classifyBranch,
+    decisionsIn,
+    ledgerReadFailure,
+    renderReminders,
+    summarizeProposalPrs,
+} = require('./shared-docs-proposal-reminders')
 
 const NOW = Date.parse('2026-12-05T00:00:00.000Z')
 const daysAgo = days => new Date(NOW - days * 24 * 60 * 60 * 1000).toISOString()
@@ -69,15 +75,61 @@ test('reports an old empty ledger as awaiting, a young one as waiting, and a dec
 
 test('an unreadable or malformed ledger is reported, never treated as awaiting', () => {
     const summary = summarizeProposalPrs({
-        prs: [pr(20, 'shared-docs-cloud-pages/node-aaaaaaaaaaaa', 9), pr(21, 'shared-docs-update/node-bbbbbbbbbbbb', 9)],
+        prs: [pr(20, 'shared-docs-cloud-pages/node-aaaaaaaaaaaa', 9), pr(21, 'shared-docs-update/node-bbbbbbbbbbbb', 9),
+            pr(22, 'shared-docs-update/rust-cccccccccccc', 9)],
         repo: 'o/r',
         now: NOW,
         thresholdDays: 0,
-        readLedger: ({ path: file }) => (file.includes('cloud-pages') ? undefined : 'not json'),
+        readLedger: ({ path: file }) => (file.includes('cloud-pages')
+            ? { error: 'gh: Server Error (HTTP 500)' }
+            : 'not json'),
     })
-    assert.equal(summary.unreadable, 2)
+    assert.equal(summary.unreadable, 3)
     assert.equal(summary.awaiting, 0)
     assert.equal(summary.rows.every(row => row.state === 'unreadable'), true)
+})
+
+test('a branch without a ledger snapshot ages into awaiting instead of unreadable', () => {
+    const summary = summarizeProposalPrs({
+        prs: [pr(50, 'shared-docs-update/node-aaaaaaaaaaaa', 5), pr(51, 'shared-docs-update/rust-bbbbbbbbbbbb', 1)],
+        repo: 'o/r',
+        now: NOW,
+        thresholdDays: 3,
+        readLedger: () => ({ absent: true }),
+    })
+    assert.equal(summary.checked, 2)
+    assert.equal(summary.awaiting, 1)
+    assert.equal(summary.waiting, 1)
+    assert.equal(summary.unreadable, 0)
+    assert.equal(summary.no_snapshot, 2)
+    assert.deepEqual(summary.rows.map(row => row.ledger_state), ['none', 'none'])
+    assert.deepEqual(summary.rows.map(row => row.decisions), [0, 0])
+})
+
+test('ledgerReadFailure separates a missing file from every other read failure', () => {
+    assert.deepEqual(ledgerReadFailure({ status: 1, stderr: 'gh: Not Found (HTTP 404)\n' }), { absent: true })
+    assert.deepEqual(ledgerReadFailure({ status: 1, stderr: 'gh: Server Error (HTTP 500)\n' }), {
+        error: 'gh: Server Error (HTTP 500)',
+    })
+    assert.deepEqual(ledgerReadFailure({ status: 1, stderr: 'gh: API rate limit exceeded (HTTP 403)\n' }), {
+        error: 'gh: API rate limit exceeded (HTTP 403)',
+    })
+    // A real spawn failure carries `status: null`, not `undefined`.
+    assert.deepEqual(ledgerReadFailure({ status: null, code: 'ENOENT', message: 'spawnSync gh ENOENT' }), {
+        error: 'spawnSync gh ENOENT',
+    })
+    assert.deepEqual(ledgerReadFailure({ code: 'ENOENT', message: 'spawnSync gh ENOENT' }), {
+        error: 'spawnSync gh ENOENT',
+    })
+    // A 404 for the ref (deleted branch) is a read failure, not an absent ledger.
+    assert.deepEqual(ledgerReadFailure({ status: 1, stderr: 'gh: No commit found for the ref gone (HTTP 404)\n' }), {
+        error: 'gh: No commit found for the ref gone (HTTP 404)',
+    })
+    // Prose "not found" inside a 5xx body must not be read as an absent ledger.
+    assert.deepEqual(ledgerReadFailure({ status: 1, stderr: 'gh: resource not found (HTTP 502)\n' }), {
+        error: 'gh: resource not found (HTTP 502)',
+    })
+    assert.equal(Object.hasOwn(ledgerReadFailure({ status: 1, stderr: 'gh: Bad credentials (HTTP 401)\n' }), 'absent'), false)
 })
 
 test('renders the awaiting PR with its lane, group, age and decision count', () => {
@@ -90,7 +142,7 @@ test('renders the awaiting PR with its lane, group, age and decision count', () 
     assert.match(rendered, /## Proposal PRs awaiting adjudication/)
     assert.match(rendered, /#31/)
     assert.match(rendered, /cloud-pages/)
-    assert.match(rendered, /\| node \| 4 \| 0 \| awaiting \|/)
+    assert.match(rendered, /\| node \| 4 \| snapshot \| 0 \| awaiting \|/)
     assert.match(rendered, /Read-only reminder/)
 })
 

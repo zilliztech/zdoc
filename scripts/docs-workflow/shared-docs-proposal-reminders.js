@@ -3,11 +3,11 @@
 
 // Which proposal pull requests is nobody adjudicating? (CA-WP10)
 //
-// Both proposal lanes write a draft PR that carries a snapshot of the proposals and an empty
-// adjudication ledger; the PR only moves when a human replies with an accept/reject/defer
-// block (CA-WP7). A daily lane can therefore open a correct PR every day and, if nobody reads
-// it, accumulate work that quietly goes stale — and because merging advances the source pin, a
-// stale PR also blocks the next refresh.
+// Both proposal lanes write a draft PR that carries a snapshot of the proposals; the PR also
+// carries an adjudication ledger once a human accepts something (CA-WP7), so a PR opened before
+// the first verdict has no ledger file at all. A daily lane can therefore open a correct PR every
+// day and, if nobody reads it, accumulate work that quietly goes stale — and because merging
+// advances the source pin, a stale PR also blocks the next refresh.
 //
 // This script turns the open-PR list into an age-and-decisions table. It is read-only: the
 // caller (`shared-docs-pin-drift-watchdog.yml`) hands it `gh pr list --json ...` output, and
@@ -85,7 +85,29 @@ function classifyBranch(headRefName) {
     return null
 }
 
-/** Read a file at a branch head. A missing file is `undefined`, not an error. */
+/**
+ * Map a failed `gh api` read to the reminder's vocabulary. A 404 for the file itself means the
+ * branch has no adjudication ledger yet — the lanes only commit one after the first accepted
+ * proposal — so the PR has no recorded decision rather than an unreadable one. Every other
+ * failure, including a ref that no longer resolves, leaves the ledger genuinely unreadable.
+ */
+function ledgerReadFailure(error) {
+    const stderr = String(error?.stderr ?? '')
+    const status = error?.status
+    const detail = stderr.trim().split('\n').filter(Boolean).pop()
+    // `gh api` prints `(HTTP 404)` for every API 404 and exits 1. A missing ledger file is exactly
+    // that; a deleted head ref reports the same code with `No commit found for the ref`, which is
+    // a read failure. Do not match the prose "not found": a 5xx body may contain it.
+    if (status === 1 && /\(HTTP 404\)/.test(stderr) && !/No commit found for the ref/i.test(stderr)) {
+        return { absent: true }
+    }
+    // A spawn failure (no gh on PATH, timeout) has `status: null`, not `undefined`.
+    return {
+        error: detail || (status == null ? String(error?.message ?? error) : `gh exited ${status}`),
+    }
+}
+
+/** Read a file at a branch head: its text, `{absent: true}` when the branch has none, `{error}` otherwise. */
 function defaultReadLedger({ repo, path: file, ref }) {
     if (!repo) fail('--repo is required to read the adjudication ledger')
     try {
@@ -93,9 +115,7 @@ function defaultReadLedger({ repo, path: file, ref }) {
             `repos/${repo}/contents/${file}?ref=${encodeURIComponent(ref)}`],
         { encoding: 'utf8', timeout: 30_000, stdio: ['ignore', 'pipe', 'pipe'] })
     } catch (error) {
-        // 404 is the honest "this PR carries no snapshot yet"; anything else is also reported as
-        // unreadable rather than aborting the whole reminder.
-        return undefined
+        return ledgerReadFailure(error)
     }
 }
 
@@ -123,8 +143,12 @@ function summarizeProposalPrs({ prs, repo, thresholdDays = DEFAULT_THRESHOLD_DAY
         if (branch === null) continue
         const createdAt = Date.parse(pr.createdAt)
         const ageDays = Number.isFinite(createdAt) ? Math.max(0, Math.floor((now - createdAt) / day)) : null
-        const ledgerText = readLedger({ repo, path: branch.ledger, ref: pr.headRefName })
-        const decisions = decisionsIn(ledgerText)
+        const ledger = readLedger({ repo, path: branch.ledger, ref: pr.headRefName })
+        const absent = ledger !== null && typeof ledger === 'object' && ledger.absent === true
+        const failed = ledger !== null && typeof ledger === 'object' && typeof ledger.error === 'string'
+        // An absent ledger is a decision count of zero: the PR ages into `awaiting` like an empty
+        // one. Only a read failure or a malformed body stays `unreadable`, and never escalates.
+        const decisions = absent ? 0 : failed ? undefined : decisionsIn(ledger)
         const state = decisions === undefined
             ? 'unreadable'
             : decisions > 0 ? 'adjudicated' : ageDays !== null && ageDays >= thresholdDays ? 'awaiting' : 'waiting'
@@ -135,6 +159,7 @@ function summarizeProposalPrs({ prs, repo, thresholdDays = DEFAULT_THRESHOLD_DAY
             lane: branch.lane,
             group: branch.group,
             ledger: branch.ledger,
+            ledger_state: absent ? 'none' : failed ? 'error' : 'snapshot',
             age_days: ageDays,
             decisions: decisions ?? 0,
             state,
@@ -153,6 +178,7 @@ function summarizeProposalPrs({ prs, repo, thresholdDays = DEFAULT_THRESHOLD_DAY
         waiting: rows.filter(row => row.state === 'waiting').length,
         adjudicated: rows.filter(row => row.state === 'adjudicated').length,
         unreadable: rows.filter(row => row.state === 'unreadable').length,
+        no_snapshot: rows.filter(row => row.ledger_state === 'none').length,
         rows,
     }
 }
@@ -167,19 +193,25 @@ function renderReminders(summary) {
     }
     lines.push(`Checked ${summary.checked} open proposal PR(s): ${summary.awaiting} awaiting a human reply`
         + ` (older than ${summary.threshold_days} day(s)), ${summary.waiting} too new,`
-        + ` ${summary.adjudicated} carrying a decision, ${summary.unreadable} with no readable ledger.`, '')
+        + ` ${summary.adjudicated} carrying a decision, ${summary.unreadable} with an unreadable ledger.`, '')
+    if (summary.no_snapshot > 0) {
+        lines.push(`${summary.no_snapshot} of them carry no adjudication ledger snapshot yet (no accepted proposal);`
+            + ' they count as zero decisions and age into `awaiting` like an empty ledger.', '')
+    }
     if (summary.rows.length > 0) {
-        lines.push('| PR | lane | group | open (days) | decisions | state |', '| --- | --- | --- | --- | --- | --- |')
+        lines.push('| PR | lane | group | open (days) | ledger | decisions | state |')
+        lines.push('| --- | --- | --- | --- | --- | --- | --- |')
         for (const row of summary.rows) {
             lines.push(`| [#${cell(row.number)}](${row.url}) ${cell(row.title)} | ${row.lane} | ${row.group}`
-                + ` | ${row.age_days ?? '?'} | ${row.decisions} | ${row.state} |`)
+                + ` | ${row.age_days ?? '?'} | ${row.ledger_state} | ${row.decisions} | ${row.state} |`)
         }
         lines.push('')
     }
     if (summary.awaiting > 0) {
         lines.push('A reply is the only way these move: `accept` stages the proposed bytes, `reject` records a'
             + ' suppression, `defer` revives the page on the next run. Merging advances the pin, so an open PR also'
-            + ' holds the next refresh back.', '')
+            + ' holds the next refresh back. A PR with no proposal at all (for example a zero-diff pin bump) needs'
+            + ' only a merge review.', '')
     }
     lines.push('Read-only reminder: nothing here comments, labels or closes a pull request.', '')
     return `${lines.join('\n')}\n`
@@ -215,6 +247,7 @@ if (require.main === module) {
 module.exports = {
     classifyBranch,
     decisionsIn,
+    ledgerReadFailure,
     parseArguments,
     renderReminders,
     summarizeProposalPrs,
