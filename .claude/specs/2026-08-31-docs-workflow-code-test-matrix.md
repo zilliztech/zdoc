@@ -115,6 +115,13 @@ common writer boundaries. It covers stops for open PRs and unresolved writer
 history, the verified history checkpoint, and upload and signature checks.
 The workflow's pull-request job runs these activation-specific tests offline.
 
+The `shared-guides-promote` entry covers `.github/workflows/shared-docs-promote-guides.yml`
+and `scripts/docs-workflow/shared-guides-promote/**`. It verifies the read-only
+`prepare_promotion` vs write-only `open_promotion_pr` privilege split, actor
+write-permission enforcement, authenticated handoff digest checks, single-PR
+handoff guards, non-error `PROMOTE_PAGE_NOT_FOUND` / `PROMOTE_NOTHING_TO_DO`
+summary notices, and workflow policy compliance.
+
 ## How an Agent uses the matrix
 
 Pass every changed repository-relative path to the selector before editing tests:

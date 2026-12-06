@@ -114,3 +114,19 @@ export function assertNextOnlyDiff(deltas: readonly NextOnlyDelta[]): void {
     validateBlobBytes(edit.afterBlob, delta.afterBytes)
   }
 }
+
+/** True only when `left` is a next-only update and `right` is a current-only promotion of `base`. */
+export function isPromotionRebuildLockMerge(baseBytes: Uint8Array, leftBytes: Uint8Array, rightBytes: Uint8Array): boolean {
+  try {
+    const decode = (bytes: Uint8Array) => parseLock(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes))
+    const base = decode(baseBytes), left = decode(leftBytes), right = decode(rightBytes)
+    if ('errors' in base || 'errors' in left || 'errors' in right) return false
+    const { schema_version: sv, current: bCur, next: bNext } = base.lock
+    if (left.lock.schema_version !== sv || right.lock.schema_version !== sv) return false
+    const leftNextOnly = left.lock.current === bCur && left.lock.next !== bNext
+    const rightPromoted = bCur !== bNext && right.lock.current === bNext && right.lock.next === bNext
+    return leftNextOnly && rightPromoted
+  } catch {
+    return false
+  }
+}
