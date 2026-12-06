@@ -1088,8 +1088,77 @@ class larkDocWriter {
                 const match = content.match(/^token:\s*['"]?([^'"\r\n]+)['"]?\s*$/m)
                 if (match?.[1] !== token) continue
 
+                const activeShared = this.__active_shared_state()
+                if (activeShared?.pages?.length) {
+                    require('./sharedPageRouting').assertFeishuWriteAllowed({
+                        active: activeShared,
+                        token,
+                        outputPath: entryPath,
+                        existingFrontMatterToken: match?.[1],
+                        knownOutputPaths: this.__active_shared_output_paths(),
+                    })
+                }
+
                 fs.rmSync(entryPath, { force: true })
                 console.log(`[write_doc] Removed stale generated doc for token ${token}: ${entryPath}`)
+            }
+        }
+    }
+
+    __active_shared_state() {
+        if (this.localizedBundle) return null
+        if (this.activeSharedState) return this.activeSharedState
+        const fromBundle = this.sharedBundle?.bundle?.effective_active || this.sharedBundle?.bundle?.baseline_active || null
+        if (fromBundle) return fromBundle
+        if (this.sharedWorkspace) {
+            try { return require('./sharedPageRouting').readActiveState(this.sharedWorkspace) } catch { return null }
+        }
+        return null
+    }
+
+    __active_shared_output_paths() {
+        const paths = new Set(Array.isArray(this.activeSharedOutputPaths) ? this.activeSharedOutputPaths : [])
+        for (const outcome of this.sharedBundle?.bundle?.outcomes || []) {
+            for (const output of outcome.outputs || outcome.baseline?.outputs || []) {
+                if (output?.path) paths.add(output.path)
+            }
+        }
+        return [...paths]
+    }
+
+    __assert_feishu_write_not_shared({ path: dirPath, slug, token, recordId = null }) {
+        const sharedRouting = require('./sharedPageRouting')
+        const active = this.__active_shared_state()
+        const knownOutputPaths = this.__active_shared_output_paths()
+        const candidateRelPath = dirPath && slug ? `${dirPath}/${slug}.md`.replace(/\\/g, '/') : null
+        const existingToken = dirPath && slug
+            ? (sharedRouting.extractFrontMatterToken(`${dirPath}/${slug}.mdx`) || sharedRouting.extractFrontMatterToken(`${dirPath}/${slug}.md`))
+            : null
+        if (active?.pages?.length) {
+            sharedRouting.assertFeishuWriteAllowed({
+                active,
+                token,
+                slug,
+                recordId,
+                outputPath: candidateRelPath,
+                existingFrontMatterToken: existingToken,
+                knownOutputPaths,
+            })
+        }
+        if (this.sharedBundle && candidateRelPath) {
+            const stem = candidateRelPath.replace(/\.mdx?$/i, '')
+            for (const outcome of this.sharedBundle.bundle.outcomes || []) {
+                if (outcome.status === 'retired') continue
+                const outputs = outcome.outputs || outcome.baseline?.outputs || []
+                for (const output of outputs) {
+                    const outputStem = String(output.path || '').replace(/\.mdx?$/i, '')
+                    if (outputStem && (stem === outputStem || stem.endsWith(`/${outputStem}`))) {
+                        throw Object.assign(
+                            new Error(`OWNERSHIP_DUPLICATE_PATH: Feishu page "${slug}" collides with shared Git output "${output.path}"`),
+                            { code: 'OWNERSHIP_DUPLICATE_PATH', path: output.path, record_id: outcome.record_id, slug },
+                        )
+                    }
+                }
             }
         }
     }
@@ -1130,6 +1199,8 @@ class larkDocWriter {
 
         if (this.sharedBundle && require('./sharedPageBundle').emitPrebuilt(this, {path, page_title, page_slug, page_token, sidebar_position, sidebar_label, page_channel: effectiveChannel})) return
         if (this.localizedBundle && require('./localizedPageBundle').emitPrebuilt(this, {path, page_title, page_slug, page_token, sidebar_position, sidebar_label, page_channel: effectiveChannel})) return
+        const baseMetaForGuard = this.__fetch_base_source_meta(page_title, page_slug, page_token)
+        this.__assert_feishu_write_not_shared({ path, slug: page_slug, token: page_token, recordId: baseMetaForGuard?.base_record_id || null })
         let obj;
         let blocks;
         if (page_token) {
@@ -1915,6 +1986,7 @@ class larkDocWriter {
         }
 
         if (path) {
+            this.__assert_feishu_write_not_shared({ path, slug, token })
             front_matter = front_matter.split('\n')
             front_matter.splice(5, 0, `added_since: ${addedSince ? addedSince : 'FALSE'}`)
             front_matter.splice(6, 0, `last_modified: ${lastModified ? lastModified : 'FALSE'}`)

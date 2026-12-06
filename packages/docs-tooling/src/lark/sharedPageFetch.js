@@ -159,27 +159,70 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
   pinnedCommit(repositoryRoot, masterCommit); pinnedCommit(baselineRoot, devCommit)
   const active = routing.readActiveState(baselineRoot, group) || {schema_version: 1, pages: []}
   const previousSnapshot = fs.existsSync(path.join(baselineRoot, groupConfig.snapshotPath)) ? JSON.parse(regularBytes(baselineRoot, groupConfig.snapshotPath)) : null
+  const previousPublication = fs.existsSync(path.join(baselineRoot, groupConfig.publicationPath)) ? JSON.parse(regularBytes(baselineRoot, groupConfig.publicationPath)) : null
   const links = records.map(routing.recordLink)
   const availablePages = routing.pinnedSharedPages(repositoryRoot, masterCommit, links)
+  const pinnedPagesList = routing.listPinnedSharedPages(repositoryRoot, masterCommit, group)
   const recordIds = records.filter(record => guidesCanonicalIsPublishable(record) && routing.classifySourceRoute(routing.recordLink(record), {availablePages}).kind === 'shared-page').map(record => record.record_id)
   const aliasEvidence = recordIds.length ? aliases.collect({baselineRoot, devCommit, active, previousSnapshot, sourceDir, repositoryRoot, rootToken, recordIds, git, regularBytes, group}) : undefined
   const recovered = recordIds.length ? aliases.recover({active, previousSnapshot, evidence: aliasEvidence, recordIds, group}) : {active, aliases: {}}
   const context = routing.createRoutingContext({records, availablePages, active: recovered.active, previousSnapshot})
   aliases.index(context, recovered.aliases)
-  // Removing or demoting an activated row would otherwise drop its output while the
-  // published receipt still expects it. Retirement belongs to WP14; until then fail
-  // the run with a named error, like a revert to Feishu.
+  // Removing an active row that was previously published with RETIRE-IN-NEXT is an
+  // authorized retirement (10-2); removing an unretired row or demoting an active
+  // row from publishable canonical still fails closed with OWNERSHIP_REVERTED (9-3).
+  const retired = []
   for (const entry of active.pages) {
     const record = records.find(row => row.record_id === entry.record)
-    if (!record || !guidesCanonicalIsPublishable(record)) {
-      throw Object.assign(new Error(`OWNERSHIP_REVERTED: activated record ${entry.record} (page ${entry.page}) was removed from Base or is no longer a publishable canonical row; restore it until retirement is supported`),
+    if (!record) {
+      const previousRecord = previousSnapshot?.records?.find(row => row.record_id === entry.record)
+      let receiptRetiredInNext = false
+      const receiptRel = routing.sharedReceiptPath(group, entry.page)
+      if (fs.existsSync(path.join(baselineRoot, receiptRel))) {
+        try {
+          receiptRetiredInNext = JSON.parse(regularBytes(baselineRoot, receiptRel))?.channel === 'retire-in-next'
+        } catch { receiptRetiredInNext = false }
+      }
+      if (previousRecord?.release_channel === 'retire-in-next' || receiptRetiredInNext) {
+        retired.push({
+          record_id: entry.record,
+          page: entry.page,
+          feishu_token: entry.feishu_token,
+          output_paths: [...(previousRecord?.output_paths || [])].sort(),
+          receipt_path: receiptRel,
+          table_id: previousRecord?.table_id || null,
+          ...(pinnedPagesList.includes(entry.page) ? {leftover_directory: `${groupConfig.overlayRoot}/pages/${entry.page}`} : {}),
+        })
+        continue
+      }
+      throw Object.assign(new Error(`OWNERSHIP_REVERTED: activated record ${entry.record} (page ${entry.page}) was removed from Base without prior RETIRE-IN-NEXT`),
+        {code: 'OWNERSHIP_REVERTED', record_id: entry.record})
+    }
+    if (!guidesCanonicalIsPublishable(record)) {
+      throw Object.assign(new Error(`OWNERSHIP_REVERTED: activated record ${entry.record} (page ${entry.page}) is no longer a publishable canonical row`),
         {code: 'OWNERSHIP_REVERTED', record_id: entry.record})
     }
   }
   const selected = records.filter(record => guidesCanonicalIsPublishable(record) && context.routesByRecordId.get(record.record_id)?.kind === 'shared-page')
+  const selectedPageSet = new Set(selected.map(row => context.routesByRecordId.get(row.record_id)?.page).filter(Boolean))
+  const remainingActivePageSet = new Set(active.pages.filter(entry => !retired.some(item => item.record_id === entry.record)).map(entry => entry.page))
+  const retiredPageNames = [...new Set([
+    ...(previousSnapshot?.retired_shared_pages || []),
+    ...((previousPublication?.retired_pages || []).map(item => item.page)),
+    ...retired.map(item => item.page),
+  ])].filter(page => page && !selectedPageSet.has(page) && !remainingActivePageSet.has(page)).sort()
+  const leftoverDirectories = retiredPageNames
+    .filter(page => pinnedPagesList.includes(page))
+    .map(page => ({
+      page,
+      directory: `${groupConfig.overlayRoot}/pages/${page}`,
+      code: 'RETIRE_DIR_LEFTOVER',
+      message: `Base record for retired page "${page}" was deleted; delete leftover directory ${groupConfig.overlayRoot}/pages/${page}/`,
+    }))
   // No config parser, output file or changed legacy payload for an unselected group.
-  if (!selected.length && !context.errors.length) return null
+  if (!selected.length && !context.errors.length && !retired.length && !leftoverDirectories.length) return null
   const navigation = createGuidesNavigationState(records, {routingContext: context})
+  routing.assertNoDuplicatePathOwnership(routing.buildCanonicalPathClaims(navigation.navigationRecords))
   const devRoots = [...devTrees, groupConfig.snapshotPath, groupConfig.manifestDir]
   const devFiles = gitInventory(baselineRoot, devCommit, devRoots)
   assertInventory(baselineRoot, devFiles)
@@ -238,7 +281,9 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
     inputs[record.record_id] = {identity, evidence}
   }
   return {context, data: {schema_version: 1, master_commit: masterCommit, dev_commit: devCommit, records, active, alias_evidence: aliasEvidence, previous_snapshot: previousSnapshot,
-    available_pages: availablePages, navigation, dev_files: devFiles, inputs, errors: context.errors}}
+    available_pages: availablePages, navigation, dev_files: devFiles, inputs, errors: context.errors,
+    ...(retired.length ? {retired} : {}),
+    ...(leftoverDirectories.length ? {leftover_directories: leftoverDirectories} : {})}}
 }
 function pendingSourceSnapshot(candidate, context) {
   const records = candidate.records.filter(record => {

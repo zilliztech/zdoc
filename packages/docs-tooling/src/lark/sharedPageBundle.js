@@ -72,7 +72,9 @@ function validateBundle(files, expected = {}) {
     ? JSON.parse(baseline('baseline/publication.json', groupConfig.publicationPath)) : null
   // Reconstruct every inspected link and active ID, never alias-only state.
   const routing = require('./sharedPageFetch').restoreRouting(prep, group)
-  const expectedRecords = new Set([...Object.keys(prep.inputs), ...prep.errors.map(error => error.record_id)])
+  const retiredEntries = Array.isArray(prep.retired) ? prep.retired : []
+  const retiredByRecordId = new Map(retiredEntries.map(item => [item.record_id, item]))
+  const expectedRecords = new Set([...Object.keys(prep.inputs), ...prep.errors.map(error => error.record_id), ...retiredByRecordId.keys()])
   const seen = new Set(), outputs = new Set(), activations = structuredClone(bundle.baseline_active)
   const hasExactManuals = (rows, manuals) => Array.isArray(rows) && rows.length === manuals.length
     && equal(rows.map(row => row.manual).sort(), manuals)
@@ -175,6 +177,16 @@ function validateBundle(files, expected = {}) {
         if (receipt.file !== `fallback/${outcome.record_id}/receipt.json` || receipt.path !== `${groupConfig.manifestDir}/${active.page}.json`) fail('baseline receipt path')
         validateSharedReceipt(JSON.parse(baseline(receipt.file, receipt.path, receipt.sha256)), {group, page: active.page, upstreamRepository: groupConfig.upstreamRepository, renderManuals: [...groupConfig.byManual].map(([manual, entry]) => ({manual, contentRoot: entry.contentRoot}))})
       }
+    } else if (outcome.status === 'retired') {
+      const retiredEntry = retiredByRecordId.get(outcome.record_id)
+      if (!retiredEntry || retiredEntry.page !== outcome.page) fail('retired identity mismatch')
+      if (prep.records.some(row => row.record_id === outcome.record_id)) fail('retired record still present in Base')
+      const activeIndex = activations.pages.findIndex(row => row.record === outcome.record_id && row.page === outcome.page)
+      if (activeIndex < 0) fail('retired record not active in baseline')
+      const prior = prep.previous_snapshot?.records?.find(row => row.record_id === outcome.record_id)
+      if (prior && prior.release_channel !== 'retire-in-next') fail('retired record was not previously RETIRE-IN-NEXT')
+      activations.pages.splice(activeIndex, 1)
+      descriptors = []
     } else fail('unknown outcome')
     for (const output of descriptors) {
       if (!safeHandoffPath(output.path) || !outputPathPattern(group).test(output.path) || outputs.has(output.path) || !/^[a-f0-9]{64}$/.test(output.sha256)) fail('duplicate or unsafe output')
@@ -243,7 +255,7 @@ function emitPrebuilt(writer, request) {
   const outcome = handoff.bundle.outcomes.find(outcome => outcome.record_id === source?.base_record_id)
   if (!outcome) return false
   if (outcome.status === 'inherited') fail('requested render touched an inherited shared owner')
-  if (outcome.status === 'fallback') return true // Table completion restores exact prior paths, including moves.
+  if (outcome.status === 'fallback' || outcome.status === 'retired') return true // Table completion restores exact prior paths, or skips retired pages.
   const manual = groupConfig.manuals.find(manual => String(writer.targets).includes(groupConfig.byManual.get(manual).generatorTarget))
   const output = outcome.outputs.find(output => output.manual === manual), target = outcome.targets.find(target => target.manual === manual)
   const configPath = `${groupConfig.overlayRoot}/pages/${outcome.page}/page.yaml`

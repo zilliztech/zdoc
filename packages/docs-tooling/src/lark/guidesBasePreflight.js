@@ -8,7 +8,7 @@ const {
 const {createGuidesNavigationState} = require('./sourceSnapshot')
 const {validateGuidesTableNames} = require('./guidesTableSlugs')
 
-const {createRoutingContext} = require('./sharedPageRouting')
+const {createRoutingContext, assertNoDuplicatePathOwnership, buildCanonicalPathClaims} = require('./sharedPageRouting')
 const {createLocalizedRoutingContext, isLocalizedRoutingContext, recordPageUrl} = require('./localizedPageRouting')
 
 const TARGETS = new Set(['zilliz.paas', 'zilliz.saas'])
@@ -108,6 +108,9 @@ function validateGuidesBasePreflight({site, tables, records, routingContext = nu
     canonicalByToken.get(record.doc_token).push(record)
   }
   const isLocalized = isLocalizedRoutingContext(routingContext)
+  if (!isLocalized && site === 'en') {
+    assertNoDuplicatePathOwnership(buildCanonicalPathClaims(navigation))
+  }
   for (const [token, ownerKey] of routingContext.aliasesByToken) {
     const record = isLocalized
       ? navigation.find(entry => entry.placement_type === 'canonical' && recordPageUrl(entry, routingContext) === ownerKey)

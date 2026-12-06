@@ -472,3 +472,51 @@ test('[base-nav] a ref row whose Docs cell duplicates the target token never sha
     assert.equal(warnings.some(message => message.includes('Ref target not found') && message.includes('(rec-ref)')), false)
   }
 })
+
+test('OWNERSHIP_DUPLICATE_PATH rejects Feishu and Git shared-page records claiming the same path or slug', () => {
+  const {validateGuidesBasePreflight} = require('./guidesBasePreflight')
+  const sharedRow = row('rec-shared', link, 'tbl')
+  sharedRow.fields.Slug = 'example'
+  const feishuDup = row('rec-feishu', 'https://zilliverse.feishu.cn/wiki/feishu-tok', 'tbl')
+  feishuDup.fields.Slug = 'example'
+  const records = [sharedRow, feishuDup]
+  const routingContext = context(records)
+  assert.throws(() => validateGuidesBasePreflight({
+    site: 'en',
+    tables: [{table_id: 'tbl', name: 'Development'}],
+    records,
+    routingContext,
+  }), error => error.code === 'OWNERSHIP_DUPLICATE_PATH' && /OWNERSHIP_DUPLICATE_PATH/.test(error.message))
+})
+
+test('OWNERSHIP_WRITE_DENIED protects active Git pages and their ja-JP translations during Feishu incremental cleanup', t => {
+  const root = temporary(t)
+  const sourcesDir = path.join(root, 'sources')
+  const guidesDir = path.join(root, 'content/en/guides/tutorials/manage-data')
+  const jaDir = path.join(root, 'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/manage-data')
+  fs.mkdirSync(sourcesDir, {recursive: true})
+  fs.mkdirSync(guidesDir, {recursive: true})
+  fs.mkdirSync(jaDir, {recursive: true})
+  fs.writeFileSync(path.join(guidesDir, 'example.md'), '---\ntoken: shared-example\nslug: /example\n---\nGit page.\n')
+  fs.writeFileSync(path.join(jaDir, 'example.md'), '---\ntoken: shared-example\nslug: /example\n---\nJA Git page.\n')
+  const active = {schema_version: 1, pages: [{page: 'example', record: 'rec-shared', feishu_token: 'old', anchors: {}, activated_in: '123'}]}
+  const {cleanupRemovedIncrementalRecords} = require('./incrementalReconciliation')
+  assert.throws(() => cleanupRemovedIncrementalRecords({
+    cwd: root,
+    docSourceDir: sourcesDir,
+    targetOutputDir: path.join(root, 'content/en/guides'),
+    plan: {removed_records: [{record_id: 'rec-shared', doc_token: 'old', output_paths: ['content/en/guides/tutorials/manage-data/example.md']}]},
+    activeSharedState: active,
+    activeOutputPaths: ['content/en/guides/tutorials/manage-data/example.md'],
+  }), error => error.code === 'OWNERSHIP_WRITE_DENIED')
+  assert.throws(() => cleanupRemovedIncrementalRecords({
+    cwd: root,
+    docSourceDir: sourcesDir,
+    targetOutputDir: path.join(root, 'i18n'),
+    plan: {removed_records: [{record_id: 'other-rec', doc_token: 'other', output_paths: ['i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/manage-data/example.md']}]},
+    activeSharedState: active,
+    activeOutputPaths: ['content/en/guides/tutorials/manage-data/example.md'],
+  }), error => error.code === 'OWNERSHIP_WRITE_DENIED')
+  assert.equal(fs.existsSync(path.join(guidesDir, 'example.md')), true)
+  assert.equal(fs.existsSync(path.join(jaDir, 'example.md')), true)
+})

@@ -234,3 +234,172 @@ export function validateSharedReceipt(value: unknown, expected: SharedReceiptExp
   assert(Array.isArray(receipt.notes) && receipt.notes.every(note => typeof note === 'string'), 'Invalid shared notes')
   return receipt
 }
+
+export interface ActiveOwnershipConflict {
+  code: 'OWNERSHIP_WRITE_DENIED' | 'OWNERSHIP_DUPLICATE_PATH'
+  message: string
+  page?: string
+  record_id?: string
+  path?: string
+  token?: string
+}
+
+const TRANSLATION_ROOT_PAIRS: readonly (readonly [string, string])[] = [
+  ['content/en/guides/tutorials', 'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials'],
+  ['content/en/byoc/tutorials', 'i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials'],
+]
+
+function normalizeOutputStem(value: string): string {
+  return value.replace(/\\/g, '/').replace(/^\/+/, '').replace(/\.mdx?$/i, '')
+}
+
+function normalizedSlug(value: string | null | undefined): string {
+  return typeof value === 'string' ? value.trim().replace(/^\/+/, '').toLowerCase() : ''
+}
+
+export function activeFeishuTokens(active: ActiveState | null | undefined): Map<string, ActivePage> {
+  const byToken = new Map<string, ActivePage>()
+  for (const entry of active?.pages ?? []) {
+    byToken.set(`shared-${entry.page}`, entry)
+    if (entry.feishu_token) byToken.set(entry.feishu_token, entry)
+    for (const alias of entry.feishu_aliases ?? []) {
+      if (alias) byToken.set(alias, entry)
+    }
+  }
+  return byToken
+}
+
+export function isTranslationPathForOutputs(candidatePath: string, englishOutputPaths: readonly string[]): boolean {
+  const normalizedCandidate = normalizeOutputStem(candidatePath)
+  for (const englishPath of englishOutputPaths) {
+    const normalizedEnglish = normalizeOutputStem(englishPath)
+    for (const [sourceRoot, targetRoot] of TRANSLATION_ROOT_PAIRS) {
+      if (normalizedEnglish.startsWith(`${sourceRoot}/`)) {
+        const relative = normalizedEnglish.slice(sourceRoot.length + 1)
+        if (normalizedCandidate === `${targetRoot}/${relative}`) return true
+      }
+    }
+  }
+  return false
+}
+
+export function checkFeishuWriteOwnership(input: {
+  active: ActiveState | null | undefined
+  token?: string | null
+  slug?: string | null
+  recordId?: string | null
+  outputPath?: string | null
+  existingFrontMatterToken?: string | null
+  knownOutputPaths?: readonly string[]
+}): ActiveOwnershipConflict | null {
+  const pages = input.active?.pages ?? []
+  if (!pages.length) return null
+  const byToken = activeFeishuTokens(input.active)
+  if (input.recordId) {
+    const byRecord = pages.find(entry => entry.record === input.recordId)
+    if (byRecord) {
+      return {
+        code: 'OWNERSHIP_WRITE_DENIED',
+        message: `Feishu task cannot write or delete activated Git page "${byRecord.page}" (record ${byRecord.record})`,
+        page: byRecord.page,
+        record_id: byRecord.record,
+        ...(input.outputPath ? { path: input.outputPath } : {}),
+      }
+    }
+  }
+  if (input.token) {
+    const owner = byToken.get(input.token)
+    if (owner) {
+      return {
+        code: 'OWNERSHIP_WRITE_DENIED',
+        message: `Feishu task cannot write or delete activated Git page "${owner.page}" via token "${input.token}"`,
+        page: owner.page,
+        record_id: owner.record,
+        token: input.token,
+        ...(input.outputPath ? { path: input.outputPath } : {}),
+      }
+    }
+  }
+  if (input.existingFrontMatterToken) {
+    const owner = byToken.get(input.existingFrontMatterToken)
+    if (owner) {
+      return {
+        code: 'OWNERSHIP_WRITE_DENIED',
+        message: `Feishu task cannot overwrite or delete Git-generated output owned by "${owner.page}" (${input.existingFrontMatterToken})`,
+        page: owner.page,
+        record_id: owner.record,
+        token: input.existingFrontMatterToken,
+        ...(input.outputPath ? { path: input.outputPath } : {}),
+      }
+    }
+  }
+  if (input.outputPath && input.knownOutputPaths?.length) {
+    const candidateStem = normalizeOutputStem(input.outputPath)
+    const matchedDirect = input.knownOutputPaths.some(known => normalizeOutputStem(known) === candidateStem)
+    const matchedTranslation = !matchedDirect && isTranslationPathForOutputs(input.outputPath, input.knownOutputPaths)
+    if (matchedDirect || matchedTranslation) {
+      return {
+        code: 'OWNERSHIP_WRITE_DENIED',
+        message: `Feishu task cannot modify or delete ${matchedTranslation ? 'translation of ' : ''}activated Git page at "${input.outputPath}"`,
+        path: input.outputPath,
+      }
+    }
+  }
+  const slug = normalizedSlug(input.slug)
+  if (slug) {
+    const bySlug = pages.find(entry => normalizedSlug(entry.page) === slug)
+    if (bySlug) {
+      return {
+        code: 'OWNERSHIP_WRITE_DENIED',
+        message: `Feishu task cannot overwrite activated Git page slug "${bySlug.page}"`,
+        page: bySlug.page,
+        record_id: bySlug.record,
+        ...(input.outputPath ? { path: input.outputPath } : {}),
+      }
+    }
+  }
+  return null
+}
+
+export interface OwnershipPathClaim {
+  record_id: string
+  source_kind: 'feishu' | 'shared-page'
+  target: string
+  output_path: string
+  slug: string
+}
+
+export function checkDuplicatePathOwnership(claims: readonly OwnershipPathClaim[]): ActiveOwnershipConflict | null {
+  const byTargetPath = new Map<string, OwnershipPathClaim>()
+  const byTargetSlug = new Map<string, OwnershipPathClaim>()
+  for (const claim of claims) {
+    const target = claim.target.trim().toLowerCase()
+    const stem = normalizeOutputStem(claim.output_path)
+    const pathKey = `${target}\0${stem}`
+    const priorPath = byTargetPath.get(pathKey)
+    if (priorPath && priorPath.source_kind !== claim.source_kind) {
+      return {
+        code: 'OWNERSHIP_DUPLICATE_PATH',
+        message: `Output path "${claim.output_path}" (${target}) is claimed by both Feishu (${priorPath.source_kind === 'feishu' ? priorPath.record_id : claim.record_id}) and Git shared-page (${priorPath.source_kind === 'shared-page' ? priorPath.record_id : claim.record_id})`,
+        path: claim.output_path,
+        record_id: claim.record_id,
+      }
+    }
+    if (!priorPath) byTargetPath.set(pathKey, claim)
+
+    const slug = normalizedSlug(claim.slug)
+    if (!slug) continue
+    const slugKey = `${target}\0${slug}`
+    const priorSlug = byTargetSlug.get(slugKey)
+    if (priorSlug && priorSlug.source_kind !== claim.source_kind) {
+      return {
+        code: 'OWNERSHIP_DUPLICATE_PATH',
+        message: `Public address "/${slug}" (${target}) is claimed by both Feishu (${priorSlug.source_kind === 'feishu' ? priorSlug.record_id : claim.record_id}) and Git shared-page (${priorSlug.source_kind === 'shared-page' ? priorSlug.record_id : claim.record_id})`,
+        path: claim.output_path,
+        record_id: claim.record_id,
+      }
+    }
+    if (!priorSlug) byTargetSlug.set(slugKey, claim)
+  }
+  return null
+}

@@ -52,6 +52,8 @@ function cleanupRemovedIncrementalRecords({
   determineFilePath = null,
   preservePlacementAncestry = false,
   currentRecords = [],
+  activeSharedState = undefined,
+  activeOutputPaths = [],
 }) {
   const root = path.resolve(cwd);
   const sourceRoot = path.resolve(docSourceDir);
@@ -60,9 +62,39 @@ function cleanupRemovedIncrementalRecords({
     throw new Error('Incremental reconciliation directories must stay inside the workspace');
   }
 
+  const sharedRouting = require('./sharedPageRouting');
+  const resolvedActive = activeSharedState === undefined
+    ? sharedRouting.readActiveState(root)
+    : activeSharedState;
+
   const currentIds = new Set(require('./canonicalLinkAuditor').canonicalRecordsFrom(currentRecords).map(record => record.record_id));
   for (const record of plan?.removed_records || []) {
     if (currentIds.has(record.record_id)) throw new Error(`Refusing cleanup of still canonical record ${record.record_id}: source transition is not removal`);
+    if (resolvedActive?.pages?.length) {
+      const recordTokens = [record.doc_token, record.node_token, record.origin_node_token, record.obj_token].filter(Boolean);
+      sharedRouting.assertFeishuWriteAllowed({
+        active: resolvedActive,
+        recordId: record.record_id,
+        slug: record.slug,
+        knownOutputPaths: activeOutputPaths,
+      });
+      for (const token of recordTokens) {
+        sharedRouting.assertFeishuWriteAllowed({
+          active: resolvedActive,
+          token,
+          knownOutputPaths: activeOutputPaths,
+        });
+      }
+      for (const relativePath of record.output_paths || []) {
+        const absolutePath = path.resolve(root, ...String(relativePath).split('/'));
+        sharedRouting.assertFeishuWriteAllowed({
+          active: resolvedActive,
+          outputPath: String(relativePath),
+          existingFrontMatterToken: sharedRouting.extractFrontMatterToken(absolutePath),
+          knownOutputPaths: activeOutputPaths,
+        });
+      }
+    }
   }
   const removedSources = [];
   const removedOutputs = [];
