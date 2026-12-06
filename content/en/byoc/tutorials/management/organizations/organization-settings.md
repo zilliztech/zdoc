@@ -36,13 +36,15 @@ After logging into the [Zilliz Cloud console](https://cloud.zilliz.com/login), y
 
 For a quick view of all the organizations you've joined, just click **All Organizations** in the top left corner.
 
-![view-organizations](https://zdoc-images.s3.us-west-2.amazonaws.com/view-organizations.png "view-organizations")
+![All Organizations lists every organization you belong to with your role in each one.](https://zdoc-images.s3.us-west-2.amazonaws.com/all-organizations-lists-every-organization-you-belong-to-with-your-role-in-each-one.png "All Organizations lists every organization you belong to with your role in each one.")
 
 ## Create an organization\{#create-an-organization}
 
 If you need multiple organizations, please [submit a support ticket](http://support.zilliz.com) so that we can enable the multi-organization feature for you. Once the feature is enabled, you can create new organizations on your own.
 
-![SJ2xw2rO4h2LJTblDpmcgHh0nHg](https://zdoc-images.s3.us-west-2.amazonaws.com/SJ2xw2rO4h2LJTblDpmcgHh0nHg.png)
+![The All Organizations page lists every organization you belong to, including newly created ones.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-all-organizations-page-lists-every-organization-you-belong-to-including-newly-created-ones.png "The All Organizations page lists every organization you belong to, including newly created ones.")
+
+![The Create Organization dialog takes a display name and adds the new organization to your list.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-create-organization-dialog-takes-a-display-name-and-adds-the-new-organization-to-your-list.png "The Create Organization dialog takes a display name and adds the new organization to your list.")
 
 <Procedures>
 
@@ -153,6 +155,8 @@ To delete an organization:
 1. In the left-side navigation pane, click **Settings**.
 
 1. On the **System Settings** page, find the **Delete Organization** area and click the button.
+
+    ![Deleting an organization requires typing its exact name in the confirmation dialog.](https://zdoc-images.s3.us-west-2.amazonaws.com/deleting-an-organization-requires-typing-its-exact-name-in-the-confirmation-dialog.png "Deleting an organization requires typing its exact name in the confirmation dialog.")
 
 1. Follow the instructions in the pop-up window and click the button to complete deleting the organization.
 

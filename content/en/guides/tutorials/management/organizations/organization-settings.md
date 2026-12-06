@@ -36,13 +36,15 @@ After logging into the [Zilliz Cloud console](https://cloud.zilliz.com/login), y
 
 For a quick view of all the organizations you've joined, just click **All Organizations** in the top left corner.
 
-![view-organizations](https://zdoc-images.s3.us-west-2.amazonaws.com/view-organizations.png "view-organizations")
+![All Organizations lists every organization you belong to with your role in each one.](https://zdoc-images.s3.us-west-2.amazonaws.com/all-organizations-lists-every-organization-you-belong-to-with-your-role-in-each-one.png "All Organizations lists every organization you belong to with your role in each one.")
 
 ## Create an organization\{#create-an-organization}
 
 If you need multiple organizations, please [submit a support ticket](http://support.zilliz.com) so that we can enable the multi-organization feature for you. Once the feature is enabled, you can create new organizations on your own.
 
-![SJ2xw2rO4h2LJTblDpmcgHh0nHg](https://zdoc-images.s3.us-west-2.amazonaws.com/SJ2xw2rO4h2LJTblDpmcgHh0nHg.png)
+![The All Organizations page lists every organization you belong to, including newly created ones.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-all-organizations-page-lists-every-organization-you-belong-to-including-newly-created-ones.png "The All Organizations page lists every organization you belong to, including newly created ones.")
+
+![The Create Organization dialog takes a display name and adds the new organization to your list.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-create-organization-dialog-takes-a-display-name-and-adds-the-new-organization-to-your-list.png "The Create Organization dialog takes a display name and adds the new organization to your list.")
 
 <Procedures>
 
@@ -70,7 +72,7 @@ You can rename an organization in either of the following ways:
 
     1. Click **Rename**.
 
-        ![rename-organization](https://zdoc-images.s3.us-west-2.amazonaws.com/rename-organization.png "rename-organization")
+        ![An organization card menu offers Rename and Leave directly from the organization list.](https://zdoc-images.s3.us-west-2.amazonaws.com/an-organization-card-menu-offers-rename-and-leave-directly-from-the-organization-list.png "An organization card menu offers Rename and Leave directly from the organization list.")
 
     </Procedures>
 
@@ -182,6 +184,8 @@ To delete an organization:
 
 1. On the **System Settings** page, find the **Delete Organization** area and click the button.
 
+    ![Deleting an organization requires typing its exact name in the confirmation dialog.](https://zdoc-images.s3.us-west-2.amazonaws.com/deleting-an-organization-requires-typing-its-exact-name-in-the-confirmation-dialog.png "Deleting an organization requires typing its exact name in the confirmation dialog.")
+
 1. Follow the instructions in the pop-up window and click the button to complete deleting the organization.
 
 </Procedures>
@@ -192,7 +196,7 @@ The action of deleting an organization cannot be undone. Please take extra cauti
 
 </Admonition>
 
-![delete-organization-en](https://zdoc-images.s3.us-west-2.amazonaws.com/delete-organization-en.png "delete-organization-en")
+![The Delete Organization section removes an organization after all prerequisites are met.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-delete-organization-section-removes-an-organization-after-all-prerequisites-are-met.png "The Delete Organization section removes an organization after all prerequisites are met.")
 
 <Procedures>
 

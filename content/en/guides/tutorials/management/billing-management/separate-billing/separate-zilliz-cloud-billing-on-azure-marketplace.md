@@ -114,7 +114,9 @@ For each business unit:
 
 1. On the Zilliz Cloud Billing page, click **+ Add Payment Method**, and then select **Marketplace**. Click **Subscribe Now**.
 
-    ![VI6ew0JUHh3u1Yb5lrRcLhrxn9b](https://zdoc-images.s3.us-west-2.amazonaws.com/VI6ew0JUHh3u1Yb5lrRcLhrxn9b.png)
+    ![The Billing page shows an Add Payment Method card when no payment method is bound.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-billing-page-shows-an-add-payment-method-card-when-no-payment-method-is-bound.png "The Billing page shows an Add Payment Method card when no payment method is bound.")
+
+    ![The payment method dialog exposes the three Marketplace channels so each organization can bind its own subscription.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-payment-method-dialog-exposes-the-three-marketplace-channels-so-each-organization-can-bind-its-own-subscription.png "The payment method dialog exposes the three Marketplace channels so each organization can bind its own subscription.")
 
 1. You will be redirected to Microsoft Marketplace. Complete your purchase there.
 
