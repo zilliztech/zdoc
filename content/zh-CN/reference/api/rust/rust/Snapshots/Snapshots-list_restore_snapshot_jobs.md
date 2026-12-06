@@ -55,9 +55,21 @@ ListRestoreSnapshotJobsResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `jobs()` （*&[RestoreSnapshotJobInfo]*） -
 
     恢复作业。请参见 [RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo)。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `jobs()` (*&[RestoreSnapshotJobInfo]*)
+
+    恢复作业。请参见 [RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo)。
+
+</NextChannel>
 
 ## 示例\{#example}
 

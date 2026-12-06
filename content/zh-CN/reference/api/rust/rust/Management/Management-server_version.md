@@ -54,6 +54,8 @@ GetServerVersionResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `version()` (*&str*) -
 
     服务器版本字符串。
@@ -73,6 +75,32 @@ GetServerVersionResponse
 - `deploy_mode()` (*Option&lt;&str&gt;*) -
 
     服务器部署模式（如果已报告）。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `version()` (*&str*)
+
+    服务器版本字符串。
+
+- `build_time()` (*Option&lt;&str&gt;*)
+
+    服务器构建时间（如果已报告）。
+
+- `git_commit()` (*Option&lt;&str&gt;*)
+
+    服务器构建的 git commit（如果已报告）。
+
+- `go_version()` (*Option&lt;&str&gt;*)
+
+    用于构建服务器的 Go 版本（如果已报告）。
+
+- `deploy_mode()` (*Option&lt;&str&gt;*)
+
+    服务器部署模式（如果已报告）。
+
+</NextChannel>
 
 ## 示例\{#example}
 

@@ -34,9 +34,29 @@ pub struct OrderByField
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `new()` - 创建一个使用其 SDK 默认值初始化的值。
 - `field_name(value)` / `set_field_name(value)` / `get_field_name()` - 设置或返回字段名称。
 - `direction(value)` / `set_direction(value)` / `get_direction()` - 设置或返回排序方向。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    创建一个使用其 SDK 默认值初始化的值。
+
+- `field_name(value)` / `set_field_name(value)` / `get_field_name()`
+
+    设置或返回字段名称。
+
+- `direction(value)` / `set_direction(value)` / `get_direction()`
+
+    设置或返回排序方向。
+
+</NextChannel>
 
 ## 示例\{#example}
 

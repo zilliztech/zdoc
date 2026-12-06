@@ -57,6 +57,8 @@ ListAliasesResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `database_name()` （*&str*） -
 
     包含该带别名 Collection 的 Database。
@@ -68,6 +70,24 @@ ListAliasesResponse
 - `aliases()` （*&[String]*） -
 
     该 Collection 的别名。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `database_name()` (*&str*)
+
+    包含该带别名 Collection 的 Database。
+
+- `collection_name()` (*&str*)
+
+    别名所指向的 Collection。
+
+- `aliases()` (*&[String]*)
+
+    该 Collection 的别名。
+
+</NextChannel>
 
 ## 示例\{#example}
 

@@ -65,6 +65,8 @@ DescribeSnapshotResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `name()` （*&str*） -
 
     快照的名称。
@@ -88,6 +90,36 @@ DescribeSnapshotResponse
 - `s3_location()` （*&str*） -
 
     快照数据的 S3 位置。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `name()` (*&str*)
+
+    快照的名称。
+
+- `description()` (*&str*)
+
+    快照的描述。
+
+- `collection_name()` (*&str*)
+
+    该快照所来自的 Collection。
+
+- `partition_names()` (*&[String]*)
+
+    该快照涵盖的 Partition。
+
+- `create_ts()` (*i64*)
+
+    快照创建时的时间戳。
+
+- `s3_location()` (*&str*)
+
+    快照数据的 S3 位置。
+
+</NextChannel>
 
 ## 示例\{#example}
 

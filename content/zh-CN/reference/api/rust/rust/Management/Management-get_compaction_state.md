@@ -55,6 +55,8 @@ GetCompactionStateResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `state()` （*CompactionStateCode*） -
 
     Compaction 操作的状态。请参见 [CompactionStateCode](./Management-CompactionStateCode)。
@@ -74,6 +76,32 @@ GetCompactionStateResponse
 - `failed_plans()` （*i64*） -
 
     已失败的 Compaction 计划数。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `state()` (*CompactionStateCode*)
+
+    Compaction 操作的状态。请参见 [CompactionStateCode](./Management-CompactionStateCode)。
+
+- `executing_plans()` (*i64*)
+
+    仍在执行的 Compaction 计划数。
+
+- `timed_out_plans()` (*i64*)
+
+    已超时的 Compaction 计划数。
+
+- `completed_plans()` (*i64*)
+
+    已完成的 Compaction 计划数。
+
+- `failed_plans()` (*i64*)
+
+    已失败的 Compaction 计划数。
+
+</NextChannel>
 
 ## 示例\{#example}
 

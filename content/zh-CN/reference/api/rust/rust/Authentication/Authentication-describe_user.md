@@ -55,6 +55,8 @@ DescribeUserResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `users()` （*&[UserDescription]*） -
 
     用户描述，包括其角色和权限。
@@ -70,6 +72,28 @@ DescribeUserResponse
     - `get_roles()` （*&[String]*） -
 
         分配给用户的角色。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `users()` (*&[UserDescription]*)
+
+    用户描述，包括其角色和权限。
+
+    - `get_username()` (*&str*)
+
+        用户名称。
+
+    - `get_description()` (*&str*)
+
+        用户描述。
+
+    - `get_roles()` (*&[String]*)
+
+        分配给用户的角色。
+
+</NextChannel>
 
 ## 示例\{#example}
 

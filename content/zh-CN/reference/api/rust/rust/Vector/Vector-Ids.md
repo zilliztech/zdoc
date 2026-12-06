@@ -37,6 +37,8 @@ pub enum Ids {
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `len()` （*usize*） -
 
     返回 ID 的数量。
@@ -44,6 +46,20 @@ pub enum Ids {
 - `is_empty()` （*bool*） -
 
     表示是否没有 ID。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `len()` (*usize*)
+
+    返回 ID 的数量。
+
+- `is_empty()` (*bool*)
+
+    表示是否没有 ID。
+
+</NextChannel>
 
 ## 示例\{#example}
 

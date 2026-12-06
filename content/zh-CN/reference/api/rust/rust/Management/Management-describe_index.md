@@ -68,9 +68,21 @@ DescribeIndexResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `indexes()` (*&[IndexDesc]*) -
 
     索引描述。请参见 [IndexDesc](./Management-IndexDesc)。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `indexes()` (*&[IndexDesc]*)
+
+    索引描述。请参见 [IndexDesc](./Management-IndexDesc)。
+
+</NextChannel>
 
 ## 示例\{#example}
 

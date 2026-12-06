@@ -70,9 +70,21 @@ RefreshExternalCollectionResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `job_id()` (*i64*) -
 
     刷新作业的 ID。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `job_id()` (*i64*)
+
+    刷新作业的 ID。
+
+</NextChannel>
 
 ## 示例\{#example}
 

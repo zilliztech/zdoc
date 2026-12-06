@@ -117,6 +117,8 @@ pub struct IndexDesc
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `new()` - 创建一个使用其 SDK 默认值初始化的值。
 - `index_name(value)` / `set_index_name(value)` / `get_index_name()` - 设置或返回索引名称。
 - `index_id(value)` / `set_index_id(value)` / `get_index_id()` - 设置或返回索引 ID。
@@ -131,6 +133,68 @@ pub struct IndexDesc
 - `failure_reason(value)` / `set_failure_reason(value)` / `get_failure_reason()` - 设置或返回失败原因。
 - `min_version(value)` / `set_min_version(value)` / `get_min_version()` - 设置或返回最低版本。
 - `max_version(value)` / `set_max_version(value)` / `get_max_version()` - 设置或返回最高版本。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    创建一个使用其 SDK 默认值初始化的值。
+
+- `index_name(value)` / `set_index_name(value)` / `get_index_name()`
+
+    设置或返回索引名称。
+
+- `index_id(value)` / `set_index_id(value)` / `get_index_id()`
+
+    设置或返回索引 ID。
+
+- `field_name(value)` / `set_field_name(value)` / `get_field_name()`
+
+    设置或返回字段名称。
+
+- `index_type(value)` / `set_index_type(value)` / `get_index_type()`
+
+    设置或返回索引类型。
+
+- `metric_type(value)` / `set_metric_type(value)` / `get_metric_type()`
+
+    设置或返回度量类型。
+
+- `extra_params(value)` / `set_extra_params(value)` / `get_extra_params()`
+
+    设置或返回附加参数。
+
+- `indexed_rows(value)` / `set_indexed_rows(value)` / `get_indexed_rows()`
+
+    设置或返回已建立索引的行数。
+
+- `total_rows(value)` / `set_total_rows(value)` / `get_total_rows()`
+
+    设置或返回行总数。
+
+- `pending_rows(value)` / `set_pending_rows(value)` / `get_pending_rows()`
+
+    设置或返回等待建立索引的行数。
+
+- `state(value)` / `set_state(value)` / `get_state()`
+
+    设置或返回构建状态。
+
+- `failure_reason(value)` / `set_failure_reason(value)` / `get_failure_reason()`
+
+    设置或返回失败原因。
+
+- `min_version(value)` / `set_min_version(value)` / `get_min_version()`
+
+    设置或返回最低版本。
+
+- `max_version(value)` / `set_max_version(value)` / `get_max_version()`
+
+    设置或返回最高版本。
+
+</NextChannel>
 
 ## 示例\{#example}
 

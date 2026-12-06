@@ -81,6 +81,8 @@ pub struct EmbeddingList
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `new()` - 创建一个使用其 SDK 默认值初始化的值。
 - `vectors(value)` / `set_vectors(value)` / `get_vectors()` - 设置或返回浮点向量。
 - `add_vector(value)` - 向现有值中添加一个浮点向量。
@@ -88,6 +90,40 @@ pub struct EmbeddingList
 - `add_binary_vector(value)` - 向现有值中添加一个二进制向量。
 - `int8_vectors(value)` / `set_int8_vectors(value)` / `get_int8_vectors()` - 设置 Int8 向量或返回它们；当列表不是 Int8 类型时，`get_int8_vectors()` 返回 `None`。
 - `add_int8_vector(value)` - 向现有值中添加一个 Int8 向量。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    创建一个使用其 SDK 默认值初始化的值。
+
+- `vectors(value)` / `set_vectors(value)` / `get_vectors()`
+
+    设置或返回浮点向量。
+
+- `add_vector(value)`
+
+    向现有值中添加一个浮点向量。
+
+- `binary_vectors(value)` / `set_binary_vectors(value)` / `get_binary_vectors()`
+
+    设置二进制向量（打包字节）或返回它们；当列表不是二进制类型时，`get_binary_vectors()` 返回 `None`。
+
+- `add_binary_vector(value)`
+
+    向现有值中添加一个二进制向量。
+
+- `int8_vectors(value)` / `set_int8_vectors(value)` / `get_int8_vectors()`
+
+    设置 Int8 向量或返回它们；当列表不是 Int8 类型时，`get_int8_vectors()` 返回 `None`。
+
+- `add_int8_vector(value)`
+
+    向现有值中添加一个 Int8 向量。
+
+</NextChannel>
 
 ## EmbeddingListValues\{#embeddinglistvalues}
 

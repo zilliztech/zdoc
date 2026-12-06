@@ -62,6 +62,8 @@ let config = ConnectConfig::new()
 
 每个字段都有一个消耗型 setter、一个可变 setter 和一个 getter。
 
+<NextChannel action="exclude">
+
 - `uri(mut self, uri: impl Into<String>) -> Self` — 设置服务器 URI。还可使用 `set_uri(&mut self, uri)` 和 `get_uri() -> &str`。
 - `token(mut self, token: impl Into<String>) -> Self` — 设置访问令牌。还可使用 `set_token(&mut self, token)` 和 `get_token() -> &Option<String>`。
 - `username(mut self, username: impl Into<String>) -> Self` — 设置身份验证用户名。还可使用 `set_username(&mut self, username)` 和 `get_username() -> &Option<String>`。
@@ -81,6 +83,88 @@ let config = ConnectConfig::new()
 - `retry(mut self, retry: RetryConfig) -> Self` — 设置重试策略。还可使用 `set_retry(&mut self, retry)` 和 `get_retry() -> &RetryConfig`。
 - `telemetry(mut self, telemetry: TelemetryConfig) -> Self` — 设置遥测配置。还可使用 `set_telemetry(&mut self, telemetry)` 和 `get_telemetry() -> &TelemetryConfig`。
 - `username_password(self, username: &str, password: &str) -> Self` — 同时设置两项凭据，并在未显式调用 `token()` 时派生令牌。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `uri(mut self, uri: impl Into<String>) -> Self`
+
+    设置服务器 URI。还可使用 `set_uri(&mut self, uri)` 和 `get_uri() -> &str`。
+
+- `token(mut self, token: impl Into<String>) -> Self`
+
+    设置访问令牌。还可使用 `set_token(&mut self, token)` 和 `get_token() -> &Option<String>`。
+
+- `username(mut self, username: impl Into<String>) -> Self`
+
+    设置身份验证用户名。还可使用 `set_username(&mut self, username)` 和 `get_username() -> &Option<String>`。
+
+- `password(mut self, password: impl Into<String>) -> Self`
+
+    设置身份验证密码。还可使用 `set_password(&mut self, password)` 和 `get_password() -> &Option<String>`。
+
+- `tls_server_name(mut self, value: impl Into<String>) -> Self`
+
+    覆盖 TLS 证书验证名称。还可使用 `set_tls_server_name(&mut self, value)` 和 `get_tls_server_name() -> &Option<String>`。
+
+- `secure(mut self, secure: bool) -> Self`
+
+    即使 URI 方案为 `http://` 或省略 URI 方案，也启用 TLS。还可使用 `set_secure(&mut self, secure)` 和 `is_secure() -> bool`。
+
+- `ca_certificate(mut self, value: impl Into<String>) -> Self`
+
+    设置自定义 CA 证书文件路径。还可使用 `set_ca_certificate(&mut self, value)` 和 `get_ca_certificate() -> &Option<String>`。
+
+- `client_certificate(mut self, value: impl Into<String>) -> Self`
+
+    设置用于双向 TLS 的客户端证书文件路径。还可使用 `set_client_certificate(&mut self, value)` 和 `get_client_certificate() -> &Option<String>`。
+
+- `client_key(mut self, value: impl Into<String>) -> Self`
+
+    设置用于双向 TLS 的客户端私钥文件路径。还可使用 `set_client_key(&mut self, value)` 和 `get_client_key() -> &Option<String>`。
+
+- `connect_timeout(mut self, timeout: Duration) -> Self`
+
+    设置最长连接等待时间。还可使用 `set_connect_timeout(&mut self, timeout)` 和 `get_connect_timeout() -> Duration`。
+
+- `rpc_timeout(mut self, timeout: Duration) -> Self`
+
+    设置每次 RPC 的超时时间。还可使用 `set_rpc_timeout(&mut self, timeout)` 和 `get_rpc_timeout() -> Duration`。
+
+- `keepalive_time(mut self, value: Duration) -> Self`
+
+    设置保活探测间隔。还可使用 `set_keepalive_time(&mut self, value)` 和 `get_keepalive_time() -> Duration`。
+
+- `keepalive_timeout(mut self, value: Duration) -> Self`
+
+    设置保活探测超时时间。还可使用 `set_keepalive_timeout(&mut self, value)` 和 `get_keepalive_timeout() -> Duration`。
+
+- `keepalive_while_idle(mut self, value: bool) -> Self`
+
+    设置连接空闲时是否发送保活探测。还可使用 `set_keepalive_while_idle(&mut self, value)` 和 `get_keepalive_while_idle() -> bool`。
+
+- `zstd_compression(mut self, enabled: bool) -> Self`
+
+    启用或禁用传出和传入 gRPC 消息的 zstd 压缩，默认处于禁用状态。还可使用 `set_zstd_compression(&mut self, enabled)` 和 `get_zstd_compression() -> bool`。当客户端重建其通道时（包括在全球集群故障转移期间），该设置会保留。
+
+- `database(mut self, database: impl Into<String>) -> Self`
+
+    设置连接时选择的 Database。还可使用 `set_database(&mut self, database)` 和 `get_database() -> &str`。
+
+- `retry(mut self, retry: RetryConfig) -> Self`
+
+    设置重试策略。还可使用 `set_retry(&mut self, retry)` 和 `get_retry() -> &RetryConfig`。
+
+- `telemetry(mut self, telemetry: TelemetryConfig) -> Self`
+
+    设置遥测配置。还可使用 `set_telemetry(&mut self, telemetry)` 和 `get_telemetry() -> &TelemetryConfig`。
+
+- `username_password(self, username: &str, password: &str) -> Self`
+
+    同时设置两项凭据，并在未显式调用 `token()` 时派生令牌。
+
+</NextChannel>
 
 ## 示例\{#example}
 

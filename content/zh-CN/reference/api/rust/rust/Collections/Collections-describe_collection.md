@@ -55,9 +55,21 @@ DescribeCollectionResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `description()` （*&CollectionDesc*） -
 
     Collection 的描述，包括其 Schema、分片、Partition、别名、一致性级别和属性。请参见 [CollectionDesc](./Collections-CollectionDesc)。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `description()` (*&CollectionDesc*)
+
+    Collection 的描述，包括其 Schema、分片、Partition、别名、一致性级别和属性。请参见 [CollectionDesc](./Collections-CollectionDesc)。
+
+</NextChannel>
 
 ## 示例\{#example}
 

@@ -55,9 +55,21 @@ ListSnapshotsResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `snapshots()` （*&[String]*） -
 
     快照的名称。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `snapshots()` (*&[String]*)
+
+    快照的名称。
+
+</NextChannel>
 
 ## 示例\{#example}
 

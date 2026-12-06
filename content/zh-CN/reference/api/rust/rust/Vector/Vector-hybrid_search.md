@@ -182,6 +182,8 @@ SearchResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `results()` （*&SearchResults*） -
 
     排序后的命中结果，每个查询向量对应一组。
@@ -353,6 +355,184 @@ SearchResponse
 - `cache_hit_ratio()` （*f32*） -
 
     从缓存提供的已扫描字节数占比。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `results()` (*&SearchResults*)
+
+    排序后的命中结果，每个查询向量对应一组。
+
+    - `get_results()` (*&[SingleResult]*)
+
+        命中结果，每个查询向量对应一个。
+
+        - `get_ids()` (*&Ids*)
+
+            一个查询向量的命中结果 ID。请参见 [Ids](./Vector-Ids)。
+
+        - `get_scores()` (*&[f32]*)
+
+            命中结果的相似度分数。
+
+        - `get_element_indices()` (*Option&lt;&[i64]&gt;*)
+
+            命中结果的元素索引（如果存在）。
+
+        - `get_output_fields()` (*&[FieldData]*)
+
+            命中结果的输出字段值。请参见 [FieldData](./Vector-FieldData)。
+
+        - `get_output_field_names()` (*&[String]*)
+
+            输出字段的名称。
+
+        - `get_primary_field_name()` (*&str*)
+
+            主键字段的名称。
+
+        - `get_score_field_name()` (*&str*)
+
+            分数字段的名称。
+
+        - `get_highlight_results()` (*&[HashMap&lt;String, HighlightResult&gt;]*)
+
+            每个命中结果的文本高亮结果（当请求全文搜索高亮时）。
+
+            - `get_field_name()` (*&str*)
+
+                高亮字段的名称。
+
+            - `get_fragments()` (*&[String]*)
+
+                高亮的文本片段。
+
+            - `get_scores()` (*&[f32]*)
+
+                片段的相关性分数。
+
+        - `len()` (*usize*)
+
+            一个查询向量的命中数。
+
+        - `is_empty()` (*bool*)
+
+            该查询向量是否未返回任何命中结果。
+
+        - `get_output_field()` (*Option&lt;&FieldData&gt;*)
+
+            命中结果指定输出字段的值（如果存在）。请参见 [FieldData](./Vector-FieldData)。
+
+        - `get_output_rows()` (*Result&lt;Vec&lt;EntityRow&gt;&gt;*)
+
+            作为 Entity 行返回的命中结果。请参见 [EntityRow](./Vector-EntityRow)。
+
+        - `get_output_row()` (*Result&lt;EntityRow&gt;*)
+
+            给定索引处的命中结果，以 Entity 行的形式返回。请参见 [EntityRow](./Vector-EntityRow)。
+
+        - `rows()` (*Result&lt;ResultRowIter&gt;*)
+
+            返回匹配行的借用迭代器，直接从面向列的结果数据中读取值。请参见 [ResultRowIter](./Vector-ResultRowIter)。
+
+    - `get_recalls()` (*&[f32]*)
+
+        每个查询向量的召回率。
+
+    - `len()` (*usize*)
+
+        返回的命中组数。
+
+    - `is_empty()` (*bool*)
+
+        是否未返回任何命中结果。
+
+    - `iter()` (*std::slice::Iter&lt;SingleResult&gt;*)
+
+        遍历与每个查询向量关联的结果。
+
+    - `get_agg_buckets()` (*&[Vec&lt;AggregationBucket&gt;]*)
+
+        搜索生成的聚合桶。
+
+        - `get_key()` (*&[BucketKeyEntry]*)
+
+            桶键，每个分组字段对应一项。
+
+            - `get_field_id()` (*i64*)
+
+                该键所属字段的 ID。
+
+            - `get_field_name()` (*&str*)
+
+                该键所属字段的名称。
+
+            - `get_value()` (*&AggregationBucketValue*)
+
+                桶键的值。请参见 [AggregationBucketValue](./Vector-AggregationBucketValue)。
+
+        - `get_count()` (*i64*)
+
+            桶中的行数。
+
+        - `get_metrics()` (*&HashMap&lt;String, AggregationMetricValue&gt;*)
+
+            为桶计算的度量值。请参见 [AggregationMetricValue](./Vector-AggregationMetricValue)。
+
+        - `get_hits()` (*&[AggregationHit]*)
+
+            桶的代表性命中结果。
+
+            - `get_pk()` (*Option&lt;&AggregationHitPk&gt;*)
+
+                代表性命中结果的主键。
+
+            - `get_score()` (*f32*)
+
+                代表性命中结果的分数。
+
+            - `get_fields()` (*&[AggregationHitField]*)
+
+                代表性命中结果的字段值。
+
+                - `get_field_id()` (*i64*)
+
+                    字段的 ID。
+
+                - `get_field_name()` (*&str*)
+
+                    字段的名称。
+
+                - `get_value()` (*&AggregationHitFieldValue*)
+
+                    字段的值。请参见 [AggregationHitFieldValue](./Vector-AggregationHitFieldValue)。
+
+        - `get_sub_groups()` (*&[AggregationBucket]*)
+
+            桶的嵌套子桶。
+
+- `session_timestamp()` (*u64*)
+
+    搜索的会话时间戳。
+
+- `cost()` (*i64*)
+
+    服务器报告的执行成本。
+
+- `scanned_remote_bytes()` (*i64*)
+
+    从远程存储扫描的字节数。
+
+- `scanned_total_bytes()` (*i64*)
+
+    扫描的总字节数。
+
+- `cache_hit_ratio()` (*f32*)
+
+    从缓存提供的已扫描字节数占比。
+
+</NextChannel>
 
 ## 示例\{#example}
 

@@ -90,6 +90,8 @@ QueryResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `results()` （*&QueryResults*） -
 
     查询所匹配的行。
@@ -149,6 +151,72 @@ QueryResponse
 - `cache_hit_ratio()` （*f32*） -
 
     从缓存提供的已扫描字节所占比例。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `results()` (*&QueryResults*)
+
+    查询所匹配的行。
+
+    - `get_output_fields()` (*&[FieldData]*)
+
+        返回行的输出字段值。请参见 [FieldData](./Vector-FieldData)。
+
+    - `get_output_field_names()` (*&[String]*)
+
+        输出字段的名称。
+
+    - `get_output_field()` (*Option&lt;&FieldData&gt;*)
+
+        返回行的指定输出字段值（如果存在）。请参见 [FieldData](./Vector-FieldData)。
+
+    - `get_row_count()` (*u64*)
+
+        返回的行数。
+
+    - `get_element_indices()` (*&[Vec&lt;i64&gt;]*)
+
+        匹配行的元素索引。
+
+    - `is_empty()` (*bool*)
+
+        是否未返回任何行。
+
+    - `get_output_rows()` (*Result&lt;Vec&lt;EntityRow&gt;&gt;*)
+
+        以 Entity 值的形式返回的行。请参见 [EntityRow](./Vector-EntityRow)。
+
+    - `get_output_row()` (*Result&lt;EntityRow&gt;*)
+
+        指定索引处的行，以 Entity 值的形式表示。请参见 [EntityRow](./Vector-EntityRow)。
+
+    - `rows()` (*Result&lt;ResultRowIter&gt;*)
+
+        返回匹配行的借用迭代器，直接从面向列的结果数据中读取值。请参见 [ResultRowIter](./Vector-ResultRowIter)。
+
+- `session_timestamp()` (*u64*)
+
+    查询的会话时间戳。
+
+- `cost()` (*i64*)
+
+    服务器报告的执行成本。
+
+- `scanned_remote_bytes()` (*i64*)
+
+    远程扫描的字节数。
+
+- `scanned_total_bytes()` (*i64*)
+
+    扫描的总字节数。
+
+- `cache_hit_ratio()` (*f32*)
+
+    从缓存提供的已扫描字节所占比例。
+
+</NextChannel>
 
 ## 示例\{#example}
 

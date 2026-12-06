@@ -34,10 +34,34 @@ pub struct FunctionScore
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `new()` - 创建一个按其 SDK 默认值初始化的值。
 - `functions(value)` / `set_functions(value)` / `get_functions()` - 设置或返回函数。
 - `add_function(value)` - 向现有值中添加一个函数。
 - `params(value)` / `set_params(value)` / `get_params()` - 设置或返回参数。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    创建一个按其 SDK 默认值初始化的值。
+
+- `functions(value)` / `set_functions(value)` / `get_functions()`
+
+    设置或返回函数。
+
+- `add_function(value)`
+
+    向现有值中添加一个函数。
+
+- `params(value)` / `set_params(value)` / `get_params()`
+
+    设置或返回参数。
+
+</NextChannel>
 
 ## 示例\{#example}
 

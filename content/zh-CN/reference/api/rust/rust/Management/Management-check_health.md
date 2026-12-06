@@ -50,6 +50,8 @@ CheckHealthResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `is_healthy()` （*bool*） -
 
     服务器是否健康。
@@ -61,6 +63,24 @@ CheckHealthResponse
 - `quota_states()` （*&[String]*） -
 
     服务器报告的当前配额状态。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `is_healthy()` (*bool*)
+
+    服务器是否健康。
+
+- `reasons()` (*&[String]*)
+
+    健康检查原因，包括任何失败。
+
+- `quota_states()` (*&[String]*)
+
+    服务器报告的当前配额状态。
+
+</NextChannel>
 
 ## 示例\{#example}
 

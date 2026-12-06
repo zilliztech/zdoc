@@ -46,6 +46,8 @@ ListFileResourcesResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `resources()`（*&[FileResourceInfo]*）-
 
     已注册的文件资源。
@@ -57,6 +59,24 @@ ListFileResourcesResponse
     - `get_path()`（*&str*）-
 
         文件资源的存储路径。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `resources()` (*&[FileResourceInfo]*)
+
+    已注册的文件资源。
+
+    - `get_name()` (*&str*)
+
+        文件资源的名称。
+
+    - `get_path()` (*&str*)
+
+        文件资源的存储路径。
+
+</NextChannel>
 
 ## 示例\{#example}
 

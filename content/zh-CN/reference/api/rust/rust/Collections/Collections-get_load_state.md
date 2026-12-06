@@ -60,6 +60,8 @@ GetLoadStateResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `state()` (*LoadState*) -
 
     Collection 或 Partition 的加载状态。
@@ -101,6 +103,54 @@ GetLoadStateResponse
 - `progress()` (*i64*) -
 
     加载进度，以百分比表示。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `state()` (*LoadState*)
+
+    Collection 或 Partition 的加载状态。
+
+    此枚举表示 Collection 或 Partition 的加载状态，由 `GetLoadState()` 返回。
+
+    ```rust
+    pub enum LoadState {
+        NotExist,
+        NotLoad,
+        Loading,
+        Loaded,
+        Unknown,
+    }
+    ```
+
+    **常量：**
+
+    - **NotExist**
+
+        Collection 在服务器上不存在。这是默认值。
+
+    - **NotLoad**
+
+        Collection 存在，但其数据尚未加载。
+
+    - **Loading**
+
+        Collection 当前正在加载。
+
+    - **Loaded**
+
+        Collection 已完全加载，可用于查询。
+
+    - **Unknown**
+
+        无法确定加载状态。
+
+- `progress()` (*i64*)
+
+    加载进度，以百分比表示。
+
+</NextChannel>
 
 ## 示例\{#example}
 

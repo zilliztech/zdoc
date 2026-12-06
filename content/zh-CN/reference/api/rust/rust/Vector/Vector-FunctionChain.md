@@ -38,6 +38,8 @@ pub struct FunctionChain
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `new()` - 创建一个使用其 SDK 默认值初始化的值。
 - `name(value)` / `set_name(value)` / `get_name()` - 设置或返回链的名称。
 - `stage(value)` / `set_stage(value)` / `get_stage()` - 设置或返回执行阶段。
@@ -47,6 +49,48 @@ pub struct FunctionChain
 - `sort(by, desc, tie_break_col)` - 追加一个按列执行的 `sort` 操作，可选择使用平局决胜列。
 - `limit(limit, offset)` - 追加一个带可选偏移量的 `limit` 操作。
 - `validate()` - 验证该链是否可以附加到搜索请求。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    创建一个使用其 SDK 默认值初始化的值。
+
+- `name(value)` / `set_name(value)` / `get_name()`
+
+    设置或返回链的名称。
+
+- `stage(value)` / `set_stage(value)` / `get_stage()`
+
+    设置或返回执行阶段。
+
+- `ops(value)` / `set_ops(value)` / `get_ops()`
+
+    设置或返回有序操作。
+
+- `add_op(op)`
+
+    追加一个原始 `FunctionChainOp`，用于流式便捷方法未提供的操作，例如 `filter` 或 `merge`。
+
+- `map(output, expr)`
+
+    追加一个 `map` 操作，将表达式结果写入输出列。
+
+- `sort(by, desc, tie_break_col)`
+
+    追加一个按列执行的 `sort` 操作，可选择使用平局决胜列。
+
+- `limit(limit, offset)`
+
+    追加一个带可选偏移量的 `limit` 操作。
+
+- `validate()`
+
+    验证该链是否可以附加到搜索请求。
+
+</NextChannel>
 
 ## FunctionChainStage\{#functionchainstage}
 
@@ -189,11 +233,39 @@ pub struct FunctionChainExpr
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `new()` - 创建一个使用其 SDK 默认值初始化的值。
 - `name(value)` / `set_name(value)` - 设置表达式名称。
 - `args(value)` / `set_args(value)` / `add_arg(value)` - 设置、返回或追加表达式实参。
 - `params(value)` / `set_params(value)` / `add_param(key, value)` - 设置、返回或添加表达式参数。
 - `get_name()` / `get_args()` / `get_params()` - 返回已配置的值。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    创建一个使用其 SDK 默认值初始化的值。
+
+- `name(value)` / `set_name(value)`
+
+    设置表达式名称。
+
+- `args(value)` / `set_args(value)` / `add_arg(value)`
+
+    设置、返回或追加表达式实参。
+
+- `params(value)` / `set_params(value)` / `add_param(key, value)`
+
+    设置、返回或添加表达式参数。
+
+- `get_name()` / `get_args()` / `get_params()`
+
+    返回已配置的值。
+
+</NextChannel>
 
 ## FunctionChainOp\{#functionchainop}
 
@@ -227,12 +299,44 @@ pub struct FunctionChainOp
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `new()` - 创建一个使用其 SDK 默认值初始化的值。
 - `op(value)` / `set_op(value)` / `get_op()` - 设置或返回操作名称。
 - `expr(value)` / `set_expr(value)` / `get_expr()` - 设置或返回表达式。
 - `inputs(value)` / `set_inputs(value)` / `add_input(value)` - 设置、返回或追加输入列。
 - `outputs(value)` / `set_outputs(value)` / `add_output(value)` - 设置、返回或追加输出列。
 - `params(value)` / `set_params(value)` / `add_param(key, value)` - 设置、返回或添加操作参数。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    创建一个使用其 SDK 默认值初始化的值。
+
+- `op(value)` / `set_op(value)` / `get_op()`
+
+    设置或返回操作名称。
+
+- `expr(value)` / `set_expr(value)` / `get_expr()`
+
+    设置或返回表达式。
+
+- `inputs(value)` / `set_inputs(value)` / `add_input(value)`
+
+    设置、返回或追加输入列。
+
+- `outputs(value)` / `set_outputs(value)` / `add_output(value)`
+
+    设置、返回或追加输出列。
+
+- `params(value)` / `set_params(value)` / `add_param(key, value)`
+
+    设置、返回或添加操作参数。
+
+</NextChannel>
 
 ## 示例\{#example}
 

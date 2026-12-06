@@ -48,9 +48,21 @@ ListDatabasesResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `database_names()` (*&[String]*) -
 
     Database 的名称。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `database_names()` (*&[String]*)
+
+    Database 的名称。
+
+</NextChannel>
 
 ## 示例\{#example}
 

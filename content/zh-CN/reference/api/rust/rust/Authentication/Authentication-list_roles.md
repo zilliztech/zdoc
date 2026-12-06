@@ -48,9 +48,21 @@ ListRolesResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `role_names()` （*&[String]*） -
 
     角色的名称。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `role_names()` (*&[String]*)
+
+    角色的名称。
+
+</NextChannel>
 
 ## 示例\{#example}
 

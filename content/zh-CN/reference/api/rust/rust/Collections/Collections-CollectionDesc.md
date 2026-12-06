@@ -98,6 +98,8 @@ pub struct CollectionDesc
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `new()` - 创建一个使用其 SDK 默认值初始化的值。
 - `database_name(value)` / `set_database_name(value)` / `get_database_name()` - 设置或返回 Database 名称。
 - `collection_name(value)` / `set_collection_name(value)` / `get_collection_name()` - 设置或返回 Collection 名称。
@@ -123,6 +125,112 @@ pub struct CollectionDesc
 - `properties(value)` / `set_properties(value)` / `get_properties()` - 设置或返回属性。
 - `get_external_source()` - 返回底层 Schema 的外部源。
 - `get_external_spec()` - 返回底层 Schema 的外部规范。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    创建一个使用其 SDK 默认值初始化的值。
+
+- `database_name(value)` / `set_database_name(value)` / `get_database_name()`
+
+    设置或返回 Database 名称。
+
+- `collection_name(value)` / `set_collection_name(value)` / `get_collection_name()`
+
+    设置或返回 Collection 名称。
+
+- `description(value)` / `set_description(value)` / `get_description()`
+
+    设置或返回描述。
+
+- `num_partitions(value)` / `set_num_partitions(value)` / `get_num_partitions()`
+
+    设置或返回 Partition 数量。
+
+- `field_names(value)` / `set_field_names(value)` / `get_field_names()`
+
+    设置或返回字段名称。
+
+- `add_field_name(value)`
+
+    追加字段名称。
+
+- `vector_field_names(value)` / `set_vector_field_names(value)` / `get_vector_field_names()`
+
+    设置或返回向量字段名称。
+
+- `add_vector_field_name(value)`
+
+    追加向量字段名称。
+
+- `primary_field_name(value)` / `set_primary_field_name(value)` / `get_primary_field_name()`
+
+    设置或返回主键字段名称。
+
+- `enable_dynamic_field(value)` / `set_enable_dynamic_field(value)` / `is_dynamic_field_enabled()`
+
+    设置或返回是否启用动态字段。
+
+- `auto_id(value)` / `set_auto_id(value)` / `get_auto_id()`
+
+    设置或返回主键是否自动生成。
+
+- `num_shards(value)` / `set_num_shards(value)` / `get_num_shards()`
+
+    设置或返回分片数量。
+
+- `schema(value)` / `set_schema(value)` / `get_schema()`
+
+    设置或返回 Collection 的 Schema。
+
+- `collection_id(value)` / `set_collection_id(value)` / `get_collection_id()`
+
+    设置或返回 Collection ID。
+
+- `aliases(value)` / `set_aliases(value)` / `get_aliases()`
+
+    设置或返回别名。
+
+- `add_alias(value)`
+
+    追加别名。
+
+- `created_time(value)` / `set_created_time(value)` / `get_created_time()`
+
+    设置或返回创建时间戳。
+
+- `created_utc_time(value)` / `set_created_utc_time(value)` / `get_created_utc_time()`
+
+    设置或返回 UTC 创建时间戳。
+
+- `update_time(value)` / `set_update_time(value)` / `get_update_time()`
+
+    设置或返回更新时间戳。
+
+- `consistency_level(value)` / `set_consistency_level(value)` / `get_consistency_level()`
+
+    设置或返回一致性级别。
+
+- `consistency_level_name()`
+
+    以字符串形式返回一致性级别。
+
+- `properties(value)` / `set_properties(value)` / `get_properties()`
+
+    设置或返回属性。
+
+- `get_external_source()`
+
+    返回底层 Schema 的外部源。
+
+- `get_external_spec()`
+
+    返回底层 Schema 的外部规范。
+
+</NextChannel>
 
 ## 示例\{#example}
 

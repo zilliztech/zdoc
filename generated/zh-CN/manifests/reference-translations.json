@@ -10128,20 +10128,20 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "f935441c376d7618a27b35713741ec8f47db751e9942f056c0593368b7cee6ad",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "a03bbaacb15b6d6503d58035aa2f96f07d7668352cc849a08249ec85b1ba21a2",
       "sourcePath": "content/en/reference/api/rust/rust/Authentication/Authentication-describe_role.md",
       "status": "translated",
-      "targetHash": "36d858f4a7d3eb9f7cff031d6596759e7a570186d4bd9650d99b1a2dc6a28bb5",
+      "targetHash": "398fab84bbba375298e010b8f572b0ddc7b7e9166e02d76f7ceba2f87f098ba0",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Authentication/Authentication-describe_role.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "62b7dccb3cdf25325fb3c87a050671db5699dd64d8f5b6cc179e27ab80c08dc7",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "d7185d04f988c4fbad3e1996163c68ea8e0f4f3c5926214b3c1a2decc02c9866",
       "sourcePath": "content/en/reference/api/rust/rust/Authentication/Authentication-describe_user.md",
       "status": "translated",
-      "targetHash": "b46b217b6292cfae46250f887143d3ced0f8ac0b7263f12a9ec2f706958c4255",
+      "targetHash": "aed2c12022776d3ea5fb09147fba547df27321c3b5d9d42433c5d91490befa45",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Authentication/Authentication-describe_user.md"
     },
     {
@@ -10191,29 +10191,29 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "b397283f274d55c33f7c185ff2710da28a461f803d3171f33daa225901be8885",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "a833b4e764fc4340e797b3cbea6c1f99a3e557e858630c83cb9048de19e1e533",
       "sourcePath": "content/en/reference/api/rust/rust/Authentication/Authentication-list_privilege_groups.md",
       "status": "translated",
-      "targetHash": "e4ecb0d424c8cbe65cc15ae24e87cecc0ebcd3319a5edf6393eba48c9b31bf46",
+      "targetHash": "2e7270a63f798fb54f0d55aa6a3a3f34ea95d679506eaf8e1bad8c89e7b6b2ce",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Authentication/Authentication-list_privilege_groups.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "62efee554d12a4a7779690636fb0b135b4426ea5c27b1f399d1dae371a041e97",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "c9b90bf0a2664fc18d994fc44b6f28ce0197bff9a6aad2c12d5b63d7066dccc4",
       "sourcePath": "content/en/reference/api/rust/rust/Authentication/Authentication-list_roles.md",
       "status": "translated",
-      "targetHash": "e16da13877ee0178c3d3816ae48945ed640939d856b908b3ada0d0644e679e0c",
+      "targetHash": "74d620d2d121b357d6d0556551cc446734812f4e5305cce574605cda2fa0a6cb",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Authentication/Authentication-list_roles.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "8ccaf421e05d4a93181a3b6b6dca77bcc410238e43bce101b79311ad48b29556",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "1e555a16b084be1774d63b8c3789adbfdb37c0a1c7eee19001f58b01ec88f121",
       "sourcePath": "content/en/reference/api/rust/rust/Authentication/Authentication-list_users.md",
       "status": "translated",
-      "targetHash": "1e0538160a068d657435d2f2262f985ff52f9ad7abebc9d39ad6410423acc8ca",
+      "targetHash": "8eef58dd445c946955aed9550918bdd4ae9ccaa38ee0c7ed9af752bb368658a3",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Authentication/Authentication-list_users.md"
     },
     {
@@ -10272,11 +10272,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "99f1b0fe860b57710a7adb6dd4bb48d0785fb4a1",
-      "sourceHash": "8f381a18d4176339bd298c60fdfcb7f15c66e0e1d65a2a67d0a5b961aca93e4f",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "ac861580985dc0520ab337d60461e638481d212394ddff9f701b74940760c680",
       "sourcePath": "content/en/reference/api/rust/rust/Client/Client-ConnectConfig.md",
       "status": "translated",
-      "targetHash": "88615e412928ac25a959e0d91b1cbc1add2695a8ba97524f13ec33443a5bbdf2",
+      "targetHash": "70d9ce2cb62a25e714cb9a68c99ee36e5512efa484b3e26e3b2c2bdc9af94a8a",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Client/Client-ConnectConfig.md"
     },
     {
@@ -10290,38 +10290,38 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "77f74789d75fe90486b4cad33e1b8e9df60bc29c338213ae18a5528f61f5be83",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "c3250f1ac6722a3f6509e0d258e4088d598dc787ccda26854b04f45ec3a274bb",
       "sourcePath": "content/en/reference/api/rust/rust/Client/Client-RetryConfig.md",
       "status": "translated",
-      "targetHash": "0711227411f3aedeb94e9cadd864b8f0b613e86b9421fc8347683d40d8b459c2",
+      "targetHash": "312af13dcd1b92fe6c3fbd3fd96e0b0da7540dda29a6df9a2a1c47b4185193f2",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Client/Client-RetryConfig.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "d915aadb45118cde753b2345e04f55346fecb6f9f34d7efd4f3f536e95cd0219",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "3f2a10c7a07811b8d59120a9b54e6d08180237936449519dba95148e5c3a9002",
       "sourcePath": "content/en/reference/api/rust/rust/Client/Client-TelemetryConfig.md",
       "status": "translated",
-      "targetHash": "9daab56546e2001f70933a0ee9277d241b5da0199fa78f1bb5b4522d53e3ab16",
+      "targetHash": "a75b958eeb6b8d12c622b3d7cbaa3a9e21d26238a9f8866e8e109d6109db0615",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Client/Client-TelemetryConfig.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "ab6642f28c941f25920f77e6c2abfbc26186b8ba95a689fa7b7bc26802c6f1c3",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "3ae46ff013d9ce4fc8fd7bbc78b1cc4974cd1d71b6af0bb153ba7de36401f87d",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-CollectionDesc.md",
       "status": "translated",
-      "targetHash": "e80fa7afc3e5b7c9d80355fbaa8f6c32a213d8a4ae3b481de6080e6b772b7f2d",
+      "targetHash": "648a47747c5165f8f913b94fc2c804eaefd6dd00016fffc2cef4039d6441e22c",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-CollectionDesc.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "25b47e34b9fde9cae67208fdf74c403b25483826cbfe5f939dbb257e5c0f7408",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "6a229869709fd61e2bc475a0d2dd340957d7f73643a6cd827beb11e8d9e8a177",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-CollectionSchema.md",
       "status": "translated",
-      "targetHash": "7cd52c85a9978eaa70444fe8227efbd7c4d4daab54b3d764362efe6752827bed",
+      "targetHash": "5e427c7ecdb44d4d7f982db227e6f6317a67ef5a5fabc31dca7c8e8b1fe6fdba",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-CollectionSchema.md"
     },
     {
@@ -10344,11 +10344,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "b4f3d8b4b79bfc3a06ab197a8582eaa0d5a5be37d5bcae47dbd975bd11819855",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "517abb83724c6b506fdfc71d0b1aef767340ac21d5a2cfc4e9da1e942d4b260a",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-FieldSchema.md",
       "status": "translated",
-      "targetHash": "90832d066f3168a2e20d716854c5680e85dbf339c729cc834c06101b908c539e",
+      "targetHash": "96542d0f324e9bc9144fb888b0245c2c81c9f6e0458a3196629938e07c106fff",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-FieldSchema.md"
     },
     {
@@ -10362,20 +10362,20 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "a97c1e4d4fbaf75515bd9abc9cde04e2c4ec3a7704c60ebe61c7e87e70d4bc8f",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "c3e378625b312135a4ac88ab605c903c721292dd491fee9ba318064b16d5dff5",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-IndexParam.md",
       "status": "translated",
-      "targetHash": "bb95a1a09aebc608e0e53cf347a69b1f79d9ddc1b133277e4d60fef6539da7fa",
+      "targetHash": "b66aed7aa914b373684571d5ee587b67f31c090ba0cc15bdf6d2e97a862efe19",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-IndexParam.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "99f1b0fe860b57710a7adb6dd4bb48d0785fb4a1",
-      "sourceHash": "3e3ba9d5f6fb43dea10f5e858a45f18ff3b41e593cd5dbd6ec297c7d925484a7",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "ebaa689bcfa98c5127d17983ee257dd12191e72ec5fe122d83bf58b2b7d7b877",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-StructFieldSchema.md",
       "status": "translated",
-      "targetHash": "523e1362f70b456855a497a667c1753dfa3f77fdaafeffc6f0865dc3b070c525",
+      "targetHash": "31456be728aa613c771be417c3a8000826826fa74e5b63e3c1e6912b2e7333b1",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-StructFieldSchema.md"
     },
     {
@@ -10452,11 +10452,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "947c855336287272473b6b2d5516c5c43c0c58d15fdb93ba7bcc58c994b76bd4",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "dca8dd6f49ce6eb45380ad5a6c000a58ecd90d6c72e24741cf7548f1f0803614",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-batch_describe_collections.md",
       "status": "translated",
-      "targetHash": "c3e3f5e8cc7be93bcdd1d0bef0a7c5d07f558e4cb0fc9564742dfaa83aea97ba",
+      "targetHash": "3a36240c98ee1357c08d7a6d33984aaf92f74c3a6330cfa2d2debd5d51ee2660",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-batch_describe_collections.md"
     },
     {
@@ -10479,20 +10479,20 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "daf1d8dd2261fc2d1a8cf589f366a8b05b50e41593ae3fb11bef3f62215257c2",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "4fa058ecf3d5493de219fc46ffd4bb13a6f75d6f4ceb9bdd1a0a69bcde81658b",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-describe_alias.md",
       "status": "translated",
-      "targetHash": "63d1e3283461e6b3d0610299af5188be1a5fe4e61e4b73e7343ea759a6ae9fc0",
+      "targetHash": "a1b7710b184c20191e907b9df47edf0f69683f8bd2cf7aa914f3614b82586aba",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-describe_alias.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "c63d6611b335fc866fedee48ab6a679ecf2226f5408320ff351263189bbf7662",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "f8f884ca72ff99b4b04416829971e5a06ceff7095821ace678a071736d4ad293",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-describe_collection.md",
       "status": "translated",
-      "targetHash": "6ad513358704bc4fbcf04135389ef766de9f92c1cc69f0123022b5be30161d8b",
+      "targetHash": "00005270a42149a0347957fca4d84472afee0bc21c18e6c2081f4479caa60984",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-describe_collection.md"
     },
     {
@@ -10560,47 +10560,47 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "3dc0fb7d341e2b7559257969a9bb911f94dab0fed60e38ec8926ecbfce3fced0",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "6632e070a80df83d304e05d38131f4f9ad4f0e288d6e56cf777febd48032e8be",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-get_collection_stats.md",
       "status": "translated",
-      "targetHash": "9dd541d18b9bfb863478ba3523e95a10cb1f3009a4f6d1472df00fa85acac2cf",
+      "targetHash": "38e0b0d944203597f42107437ad7e0745279849123b2e6f78bb2311d507c54d6",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-get_collection_stats.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "8bfbdb109fbbb2ac6e8066463c05c18e34c1467ecf120598b8060c19fdfed157",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "c15d6ac848f744e66466021ca0c59dd87887ccae242a1c7f4cddacb48db454ac",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-get_load_state.md",
       "status": "translated",
-      "targetHash": "d0b59d7c6bdeb416ee0a2426c41ef2718e0c05d08bce2047eb210cd565ca3fb7",
+      "targetHash": "cd0f41e6677c8081261863b9834ed4be9dfa40ab300535353e74a985f73ec8cc",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-get_load_state.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "348acbc8093fc45a3777f598e7bd70cb1df6025c3dff2819acdb22f866fa84c0",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "a222e8c22cb4a905d6cc64371a6fa8471880a26d374b6f8e146bd810ab4ad614",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-has_collection.md",
       "status": "translated",
-      "targetHash": "5da8f4e798084b05f53cdc9866c8c62a2d40461712af8b8967ecf99b1772cdf2",
+      "targetHash": "36c17a7c27d1312377668962411eb68e2418fe0bc3ee84ce2f49e3ca2f7286b5",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-has_collection.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "85efb279e967fdd3dd272cd55ab5bad55adc2e52157dd87905a45449ce70472d",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "21a7a9e48246d3f8f463c4f9cb98298b5652f31c3cfbc95923802a397863ccd1",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-list_aliases.md",
       "status": "translated",
-      "targetHash": "05247575a7a7c3f2b13aefbb38547cf15f3ca54c768e135dcdd0b7d75f60aaf8",
+      "targetHash": "f42294bae729c19ab0ff6cb5df5a93bd7ff8e167e68f4c076326fa17130ab1d1",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-list_aliases.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "18ae701a4c8a26a8a7069254545ee4d29fc5400844e25723a44f5599a11d0aa9",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "4fad97b0db4b4ec53cee6fea65b4bfb3a91fc77d2b42ef1da906399f500360ca",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-list_collections.md",
       "status": "translated",
-      "targetHash": "f078112eb7d61fc055e1bc89b5aeef23ad780a42a362960c3c8359ed479b0766",
+      "targetHash": "81ae9aa5c94c73eead990e583dff3ac9b1be540f35ca86a36ef7e23fbd0d66ce",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-list_collections.md"
     },
     {
@@ -10650,56 +10650,56 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "a03e8ce001872fb4df67200e72c1669010f835d9",
-      "sourceHash": "b5c8a3ddd88d08c5187f7c72457c5f73f545d043f122668413f87a4eba167444",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "0702995ae7d8c8d8b649a310eab880fcb09caf0df170fc83290f36f79d57398b",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-BoostRerank.md",
       "status": "translated",
-      "targetHash": "3068c2e7ad6441155ca41566b92fe1276188c16477c79e301c058ed26732403d",
+      "targetHash": "2fa7457a4dd7f8a6983eb499eae522b80ec586b1ac7d0714995c0a798bedc4ee",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Function/Function-BoostRerank.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "a03e8ce001872fb4df67200e72c1669010f835d9",
-      "sourceHash": "af3b23293c199e06eabbe487f02099416b2886650830c9c99e4322b5bc411238",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "af4c1eeeb8417bec87ea3c03c6ab72924d41e894c26f22e1ea5ffd292ce7e952",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-DecayRerank.md",
       "status": "translated",
-      "targetHash": "d43be4eddb75d08804cbf9d2c569b1cb7d42efcfd8c703af28258c10ff55600f",
+      "targetHash": "0c733f336c5ce31427e7f63d06eaff30bd6c5e66d2239c522fddf46977d1ce50",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Function/Function-DecayRerank.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "a03e8ce001872fb4df67200e72c1669010f835d9",
-      "sourceHash": "ab5e11a63e2a2aafa87bb909e09ca6184dec61fdecbfbdb79494fc0c6c78b080",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "58dbc873dbf218a12cd411092c27b7a1b9449b72ea258b997f8de2b3af9abccc",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-Function.md",
       "status": "translated",
-      "targetHash": "228d12382b02cf232f77d486e291b11c2ea581a60b7426e9769e2c01f48a5708",
+      "targetHash": "bd8e54ab21e7b465655dcb612a0b2eca254a27d6436bf36a1a02b951bae7dc5e",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Function/Function-Function.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "a03e8ce001872fb4df67200e72c1669010f835d9",
-      "sourceHash": "31c7a7edd50981cde7f81fd97793083312ef6a158548b6b00f42ebb85bba98af",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "f55f6cb1372628c2ea5f72e58039ebad9ed155951c37919c93e8eef4640c8680",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-ModelRerank.md",
       "status": "translated",
-      "targetHash": "2ea336638bd73b88bc3536c6a123b6f6971c91148c7fcf28c9e8ff9b185c306d",
+      "targetHash": "972b38a44452836b49b98f2a7ecb110a048857264a2518ceae4403bbcee15778",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Function/Function-ModelRerank.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "a03e8ce001872fb4df67200e72c1669010f835d9",
-      "sourceHash": "5afa2bff9b829a00b2602031bdd3c33d2e0b229797c527db0793059a5cd26a1e",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "594e1691f12acf6ed7cef8a545fec9e4800829befa6ee98db1fdf313cc1f9bfe",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-RRFRerank.md",
       "status": "translated",
-      "targetHash": "4da46a9932a753e6283198c885adb7036d80cd155be7c2b39c510aa6a843e368",
+      "targetHash": "48a3e8881e6417bde4ba4fa29ab47b1171c8c6d81fb9135c21cf0abc0c6c75cc",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Function/Function-RRFRerank.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "a03e8ce001872fb4df67200e72c1669010f835d9",
-      "sourceHash": "6021df7c8e37069bc9911d394ad17ff7aff789790623df99ab7a4c90fa2aac25",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "75126f3de5289f95e225183318ab9a614ee525521476297865e61a8203f4c5a5",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Function/Function-WeightedRerank.md",
       "status": "translated",
-      "targetHash": "b1b552a536c4d1461a39bfc1d7a86669889b71aaa8aae87c79ec80568c1b9786",
+      "targetHash": "408e7e91bf81930233ad6da206476cc438a066ab1c0fcdfb48779fe982ac9ab5",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Function/Function-WeightedRerank.md"
     },
     {
@@ -10713,11 +10713,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "b716ea763b2eac574d237d999ef57e0dea9fbbeba0af6e17f5acf106c45e62d0",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "5c72ac8789342e1e7c08b1f5287f543510ae1610de3c742322bcbd7f84611b1a",
       "sourcePath": "content/en/reference/api/rust/rust/DataImport/DataImport-BulkImportResponse.md",
       "status": "translated",
-      "targetHash": "00de06831b4b1a81aac4c61fbe11ecf71799b751fc4030fef30aaab26e7e5765",
+      "targetHash": "115f64cddb3fc30bd0bf1cb7e837ee93c70d62ce3646ee8c94951874e3d8d2e1",
       "targetPath": "content/zh-CN/reference/api/rust/rust/DataImport/DataImport-BulkImportResponse.md"
     },
     {
@@ -10776,11 +10776,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "ca0d2c9ad0806c6114ecbf3f473a80aa8b56c9f3d5615731045b80b64d4b4d0e",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "f71767831a1b96f55c16c03a3afd69b3579e6cb80c7903d7b2771c82abd5143e",
       "sourcePath": "content/en/reference/api/rust/rust/Database/Database-describe_database.md",
       "status": "translated",
-      "targetHash": "d57ea37f569370e42dd9fabb747712d7caf040a6dd09fc919eba6f01c9d5a217",
+      "targetHash": "a40a75f16e67f8b2ca756435ff0dbba607dcff6a557e245bbf27fd6902f1c5b2",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Database/Database-describe_database.md"
     },
     {
@@ -10803,11 +10803,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "04c73d0b6ca1902c0c3f308d6b5830d04037639a3a1b54b20b161c0561f18bb5",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "b6f76e7e0b591b75c8734573eab91eb0c2b56c3c34e357e12f7dbb6487000079",
       "sourcePath": "content/en/reference/api/rust/rust/Database/Database-list_databases.md",
       "status": "translated",
-      "targetHash": "103058d821fa8536134aba3cd4e387a9189843716e0185ec4d53c19560016745",
+      "targetHash": "b8fc259ec3da21d311ea48114a7993fd1015ac46b365be5a61d3be60fa89015a",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Database/Database-list_databases.md"
     },
     {
@@ -10830,11 +10830,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "17193dca8c7f6cec455f9746bff11b435d74e861f7b45e7a12b15d410849f30c",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "57951d33a7ac98e310acad486ecb2d56613b55760b6f55583453beb8c6631198",
       "sourcePath": "content/en/reference/api/rust/rust/FileResources/FileResources-list_file_resources.md",
       "status": "translated",
-      "targetHash": "be8de5f0d069f9486ccca7511205214f859da35b231b1aa7b7dfcbc08215f58f",
+      "targetHash": "06cb0688cabc34b09b49591df47ab96ce11e5ad97c010fcac2536945054058aa",
       "targetPath": "content/zh-CN/reference/api/rust/rust/FileResources/FileResources-list_file_resources.md"
     },
     {
@@ -10848,11 +10848,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "d9608679fa5c881bcb3d055e1b747aebe061b5c9f0eb1d545ad9b8e3f45a86ee",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "66c19a9d796e6e7f7f8dd9aaa18889b211b1bb770e8471acbf4eb97c7c1cb1c9",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-CompactionMerge.md",
       "status": "translated",
-      "targetHash": "e4068ed4d3e982b1fd1a76335d59767fb7236e2f5f21709311c01be6d289fadc",
+      "targetHash": "73563314da1c68afe414e2ac04eac05cefb311b0f197207f16502f75cf15facd",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-CompactionMerge.md"
     },
     {
@@ -10866,11 +10866,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "c3508e93cd5656754f8e1ef8fc53149eb4bbf59e8ca5a1104c3e89f3b2ad6946",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "7559fa6ef6fa8ed3503dc09c08d67561f3a97a5741503a5b513f49b47ea56dd8",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-IndexDesc.md",
       "status": "translated",
-      "targetHash": "ae95e6120724b060389337a281806665126de5e0a49248c9140b5d1f3e4b4a7d",
+      "targetHash": "2143f5ce36d410073abc37605a8d206bd173954bc167968338059d7772037ba9",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-IndexDesc.md"
     },
     {
@@ -10893,11 +10893,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "185a1971f54f08ec7f4dda5db897b3f5cc0469ea2669a1396ab893e2f3248422",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "808c5bba6b3496749c0ea6891ef0d6cf216f5c275dc388af5d6791f7b393f22b",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-RefreshExternalCollectionJobInfo.md",
       "status": "translated",
-      "targetHash": "11ba2333471921696641779f2ce3c13fdef0c68a340221df907ac15d6eafd2a6",
+      "targetHash": "c41301d53091b213c4e0f1623df17244ced051783f9397a31e23017b4b828101",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-RefreshExternalCollectionJobInfo.md"
     },
     {
@@ -10920,20 +10920,20 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "304357c0f36fa3bf68d191e9614f71c943b68ab5bf481690eba004e0112292ca",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "29f76180c46aa9a7f44193f59bcf4e52e1a62fc0bc9a76a0da403103b32340e5",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-check_health.md",
       "status": "translated",
-      "targetHash": "9567cd205a098d83cebbd03c053d7df285d96c08e31a16097fb8998e1862690e",
+      "targetHash": "b98f20d7c98a6ef1f87e5ff4e30358dcd9fbd32d6f5dd11f7c152902793efebd",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-check_health.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "fd465d3b79d9f0d1a4ba2d0b345a69696e4ec67ae565b205964718a4037eedbb",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "f53d53d40328d19a401387a6a9a0e0a1aa4f790957750ee1bd9cee8f591712b4",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-compact.md",
       "status": "translated",
-      "targetHash": "2e2bd7d265f29d6dc2bdccdc4f0c25cd749d17270e8cc80f3f557b61fd669eed",
+      "targetHash": "de508982bc2fb05f1c2df0e5a6df5f1792b4641d338bde0c77116f56221ec5e1",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-compact.md"
     },
     {
@@ -10947,11 +10947,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "d211e100bc169bd6232f9eb92271e370b8b7628cd87a60037fe0c41ad48e8f10",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "b4c4b1e6d31f5452afbb323491c6d7defc3cedabeb4f497d33a3882ffb2b05a2",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-describe_index.md",
       "status": "translated",
-      "targetHash": "1103c1502ea204291c45b24386357e20399f4798cb1b35c39c777e5549fbc61c",
+      "targetHash": "4ca7449d43b6c1aae87332a23b5e930a054443b5e322b61a877cadb0e808c59f",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-describe_index.md"
     },
     {
@@ -10974,83 +10974,83 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "5a865c7a86abb799405e52eb59b3890b4c568f9768c06d6d5f3c5ee8d546a216",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "c4637e234cf3d4a5e26872051eebd1d5525fd45667c9e895cd6bd1f2b9100b43",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-flush.md",
       "status": "translated",
-      "targetHash": "88ab7244c8bbd77c3da55c6cf59db197c87c20fad3a587f3250da4dcec9868e3",
+      "targetHash": "8a400868299ff98255be191f375862e5e06be156816a81eb6d4b44f6234c643f",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-flush.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "2e0bd564094ca821bdf179c255e47c14a6fc799ba0e6a105c565875fc14175da",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "a00c761990194a041768a5969df1c93c192e410ae1b2aa205475cdc3f12fb951",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-flush_all.md",
       "status": "translated",
-      "targetHash": "b716364a5ee0bddd7f552fa42692f2c89f7d1a68c2099180c54cc22c82bfe10c",
+      "targetHash": "82d528cb0ac7bb377cda3b3b24d0933821f96540cf6fb2fb3f394bafb8262945",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-flush_all.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "734f291f0eefa35bcf2b09ad812e5943347066731cf2ea5c5ea15b14bf6cbf37",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "8d4542ac9b70eff1b127ecdba580024c21b8ade1aee289549365044f09568923",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-get_compaction_plans.md",
       "status": "translated",
-      "targetHash": "f89308dcb9c37168f1bc54098860e065382f7b7f1aaf9348e6b979c4959b4d0a",
+      "targetHash": "49563c56bcd29d864fc8a725af6a60575c94e278dcaf354258d8b1a1109438fc",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-get_compaction_plans.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "c55db755d3bdf35291f7f8ad30bd1b7a104b78a17926ef2662a3345b295c2d74",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "dc71a06c940e60751b140ce34ba1064aae3766c720b9b63c121ed40c5db81a66",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-get_compaction_state.md",
       "status": "translated",
-      "targetHash": "626cfb64d0819d519caed512e9f428f447308db5dd898a9d8b654b8410f8322b",
+      "targetHash": "4a379c90c187da88515e7897dee3d976794a4379db4269352647efbd59e9ca58",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-get_compaction_state.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "00b8851ed39b03fb4ed444b03e52078b94319e16fdba300a60305a44f1b06111",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "8deeef4853de9fa491a5042761bbd515eb73c164646256e206ced80304259888",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-get_flush_all_state.md",
       "status": "translated",
-      "targetHash": "021a52d2360c97b3bfa3c7e789e88be36d924ba1a43b421f2d702459f4dc4b7e",
+      "targetHash": "4c8a48baf6f2a1e7fedb676841598e965ddc696dbd7f9ae17eb50c980c59e759",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-get_flush_all_state.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "55e7c6175b557290116baac0d4d96d934a03873b0af92f57c30f73ee0b100ca5",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "08f6508dfe280d26a3c5b4eaeb283be3203a3739b51b878d5f37c15fd0e35065",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-get_refresh_external_collection_progress.md",
       "status": "translated",
-      "targetHash": "342032d14fa6a446b3539e2417169dd11c5f80e55fb6a179e4700b898a9175b6",
+      "targetHash": "16f0f3d6014c51b50b34caf5cd9e92f371cbd030ed1d04215c4945dd2f47904e",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-get_refresh_external_collection_progress.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "e20ec15f35235d69192053acf59a957fb5dfe404a00c93498236b662eb774a24",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "3b7ce5fd202ac07f24651def66d41e4b477afbe40e4f1b3bcb4e09b4575b11d5",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-list_indexes.md",
       "status": "translated",
-      "targetHash": "69acdf872e9cfcc31a6435b0c47943a788dbcdcc371471f924aa2e864e0973e6",
+      "targetHash": "cd7aedc45a4915335effa07371eef5608383cbffa9b2c318315aeb516387f5b1",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-list_indexes.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "69e375441679a2c2ea0c0d850d71d086c8e43a7e542be8699e894ead3c243be7",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "f8556fb4fcf15b3bc7eaa8bd4f3dba38adb022b11870258a46e1d8fe52524355",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-list_refresh_external_collection_jobs.md",
       "status": "translated",
-      "targetHash": "47380e59c9338d35a76c8ce5e5ff1965bed3f0594a6c431636175b6df2e66d98",
+      "targetHash": "d30fef2b4eb864b76828ecd935879a195e9457a9f05d7bf765341d457589899a",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-list_refresh_external_collection_jobs.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "43c9afce8b76e70174d1b5d3ea98370a1d6ebda2cecedc12fc392b1d2284d508",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "804ba8e9b70b3ee3299bdd15ad8eab2d464572d0e7f508ab8dd71d2131a9d398",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-refresh_external_collection.md",
       "status": "translated",
-      "targetHash": "114c371d39cfa235cf7c8d5ac5d46f33fef62b7111696603eb9cc77538197b60",
+      "targetHash": "9612053f984123456c729091f22848db795f551fb83690ace219b34f0a7f1fa4",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-refresh_external_collection.md"
     },
     {
@@ -11064,11 +11064,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "ce9801335c8b794a7fcdd75b3bd9f1714242f24d034aa4ab270aef3fd9f5facc",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "0dca29aeb9480cf153953f2004fff569f12efb95dfe305e621f2eeee48eaca9f",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-server_version.md",
       "status": "translated",
-      "targetHash": "5f5832faf1f36235cfdeec06f8b4588883e22095c4492e88e80c75d1e3c06117",
+      "targetHash": "732b9f3a356ce2302dafbebfeb4e5a8319f91da1f5bfb4ac80af291b3c2bb08f",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Management/Management-server_version.md"
     },
     {
@@ -11091,29 +11091,29 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "3761f01cf5828a9b7b0b4fed3ae45c7299dda64239677008bfc67f142ffed768",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "a5d7c7d2a1c9b7438cbd33569fbce52bc58279ad46a7d62ba6b5e14e31fb8ba1",
       "sourcePath": "content/en/reference/api/rust/rust/Partitions/Partitions-get_partition_stats.md",
       "status": "translated",
-      "targetHash": "5e934c8856b24c593a67924716114a2ca2f66b0bfa45727b577ee759b22f7db1",
+      "targetHash": "7975efb0df2670d136fefc793e0a0bb242de5c58a78a4967ed2ee316d46e0037",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Partitions/Partitions-get_partition_stats.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "75d7ac10ac80fd04754e985ac5d7c1f2042a05437bf0b76c636250da96eab63c",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "7889917b164ab6908af1aa609324ca9acf251d34507f407c725c9b4d82aa4433",
       "sourcePath": "content/en/reference/api/rust/rust/Partitions/Partitions-has_partition.md",
       "status": "translated",
-      "targetHash": "f438f96ffa1b817d6db20e1617bbfbd860b6ba2fffc3e0befb662642020d0845",
+      "targetHash": "4d88516661dedb6804be6f5ad2191e3efb0b11c227afaedaf9053afda4026d27",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Partitions/Partitions-has_partition.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "7a23139a324455949792a8321051e3d3b7a8d8d2dc791724bd725fb7ff84bf6e",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "03345a571d76b6df830d2a4fa0bbadcfb7e3710dc2c88751c329c805c25076e5",
       "sourcePath": "content/en/reference/api/rust/rust/Partitions/Partitions-list_partitions.md",
       "status": "translated",
-      "targetHash": "ff21bc33138d5e123342f637620ed827d0e9566794a1eea43986a69d15ed143c",
+      "targetHash": "60a9c9ed41b1446571805d533bc74f38f5293164a68dae5828895cbc8611aad9",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Partitions/Partitions-list_partitions.md"
     },
     {
@@ -11136,11 +11136,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "e5e5bce2f066eedd7c1d9547dd17bbd9b593614a81656bcb996c84fe6386338f",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "f44e2f80f53d8935a7b1f0fb10a11b30c045ce86fa5a786aaa981a9f251121a0",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
       "status": "translated",
-      "targetHash": "d59ee71209b7863b9ef0ec2e9154c683c63c8c740c94142dc59fd9172c144d79",
+      "targetHash": "105a5c8b64bab638cf85e1c212fb2b88f33b9805f78c765457c6d93d7b7eff29",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Snapshots/Snapshots-RestoreSnapshotJobInfo.md"
     },
     {
@@ -11163,11 +11163,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "5fb493b3e565c01df8c1e6608ce572482faa95220da3601326c9e8818cc37f5b",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "23cf51cc271fe167cee15b2433d596726804d06955187b7c168e6bd966f254fe",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-describe_snapshot.md",
       "status": "translated",
-      "targetHash": "795319ecaa12a66e7a926333a23882fc0bebc27aa69400acf4fbfd62376120b1",
+      "targetHash": "ceada47cab645617a9c3352f94f4c5c482cd34230e4513621eb3803573971c9b",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Snapshots/Snapshots-describe_snapshot.md"
     },
     {
@@ -11181,47 +11181,47 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "661e86dce1c6e71a042570c0248bd911dc502ac78395a27b7b2367bdeb9c03c1",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "89f63bead211bf7c273bb2d7b2c10737ca978ba2d1be822c0e9d1270379b3e31",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-get_restore_snapshot_state.md",
       "status": "translated",
-      "targetHash": "719b8633fd5ab81b8cc24d23d3c5ff46df0136c2fc77872ee41cc5b2c52f195f",
+      "targetHash": "1f886a2750cb810582be8a3e85eac89baaffea6339813d63f4530f4948924398",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Snapshots/Snapshots-get_restore_snapshot_state.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "5e3ed131d34197e4e482ed1f8cd74681d68f4c0c6c03c82475b9a6aadf9b1c0c",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "76810b109d736c287de69516da4a05ad68d644505483bda5a02323914b8a9e64",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-list_restore_snapshot_jobs.md",
       "status": "translated",
-      "targetHash": "65d91fbc72c7e4240da712bbc5f32b2f3abe36ea526abbd98dd91189d807e6f9",
+      "targetHash": "1643077bcb00d324b2b76cec62b78981ab4441fe2487277e9c05b16add268c0d",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Snapshots/Snapshots-list_restore_snapshot_jobs.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "c48eb6ba5f3d8a09c08b9ae33fd59cc31d14f3f999eca83d9fe6ccc47101fdc4",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "334f933875515a9ab6925dd961653b051cd76f9876c013465c2720d2fa65386c",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-list_snapshots.md",
       "status": "translated",
-      "targetHash": "16962577f7f3703da700272bccaba4fdf95cccc29f2f0bdb51fd663c48290662",
+      "targetHash": "6b2cd7c6ff3a59c69793b3cece71562c3f15381e53520d46877b78e223a78721",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Snapshots/Snapshots-list_snapshots.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "d5607e27f99fb6ea7f32f170c6fa56769c90e28e22a76f960c11a756cb1a6b5d",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "f1e53c37d2959484fe28f99ec13fedc2fe601da977c18541312189888ee70376",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-pin_snapshot_data.md",
       "status": "translated",
-      "targetHash": "03be945ccf32fd526e9db7183c7fc40239a5eba72e5a59b45d9e1154e938e480",
+      "targetHash": "a9d8491b0dc6720b7b649b6e95335647f617d0f54563b555bd96b20d9171a0fc",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Snapshots/Snapshots-pin_snapshot_data.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "f35dc18b0acb91adab91b047f26acfbfeb3bc6713aa23a3c813af74bcde11bba",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "22f953f97152586c3280ec75d556ef42c922fa12499a1fd60732ba344246e844",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-restore_snapshot.md",
       "status": "translated",
-      "targetHash": "9ebb0db395552670acd6e7026ec731b4abc356b92ad7c34975aeccdbdd0f45fd",
+      "targetHash": "41d8c9302679decde72447c0af2a9489e0c003149f939ab1659cb1c3559c9076",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Snapshots/Snapshots-restore_snapshot.md"
     },
     {
@@ -11271,11 +11271,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "43dbb1ba6ec3c19653ead39306212a7e5bbf3cf6df284da050c0eea19f1ee7f3",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "40af05835299d0b625c419b762358419ffa6dd56d3350f56b2a3ff9054770de1",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-FieldData.md",
       "status": "translated",
-      "targetHash": "780098e6f98a73741d12a00ab0946856cbd0b939ed579cb51a1eb5cbf7bb3fb8",
+      "targetHash": "a9113389feb94a7d8b64ceface0c06a33787074e179bcb7b672378a6218a872b",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-FieldData.md"
     },
     {
@@ -11289,38 +11289,38 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "f35ecc9bf36c2ae9f0bb121478c74bddeb268d66414574bc43e70fe962f8ac61",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "463b78b656a12026d4b8043c4331d0dbb7081679b77b005093409520a15f7b39",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-FunctionChain.md",
       "status": "translated",
-      "targetHash": "5b799cbc105bcdc23cb0d9ac6c95d02fd77d9bd7a909da4aa84422d8095e9602",
+      "targetHash": "41b216b2f1aa124dcf5c5b47983933516c47c56de23ad021d12d8b67e2765322",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-FunctionChain.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "514ababd356c6a3a4297647c44fb584847f84b41e916f280afdce0f0a9e8770c",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "8350a66cd26d3ac48e359ce0413144a6142b31fcc123c90c21d02fbfe36148ee",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-FunctionScore.md",
       "status": "translated",
-      "targetHash": "c155e6169b9b5286825dc6099458f02f0d1818dd4ecabf78ab50b684bd107cbc",
+      "targetHash": "30057bdcca053aeef5f6aca423bb60d4ef0ef9df4c8071232b839de8a7637b47",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-FunctionScore.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "7508362f87c692bd39c421ed8220f2fcc2fe1289b87cf19e4e15aed90dcd654b",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "40ce8bbd2096468f223af05ec71145831041d4065309fc18910adfdbf18d4883",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-Ids.md",
       "status": "translated",
-      "targetHash": "fff349cfd30eee813406b9b085e57e3a127f0ddd54a0b9c38fd3e7c61ec3ee17",
+      "targetHash": "df53e11614afb0453268c338f6fb1b838a94f100fc415aa7c264f5b7d7df17c5",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-Ids.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "a03e8ce001872fb4df67200e72c1669010f835d9",
-      "sourceHash": "2b5ca77f4f47742a1e8e6b36ed7dc4666edc950194be2250e3d5c34b8a9198b0",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "203cb3c461353e0b4f3737c13c4b8073f259f48d1336cdaab78d4a848263f950",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-OrderByField.md",
       "status": "translated",
-      "targetHash": "de400b5a7eaf0402eb7f2ecc8326762e50cdc805b830f645dd6f2ab64b31cd62",
+      "targetHash": "086c24fdc8e61801a4ce6cea2c2187fa02a59ef30ce5ad96ca6cc0a1abd4360b",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-OrderByField.md"
     },
     {
@@ -11334,101 +11334,101 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "ff8ad8aeb02495bda5cb2702db40ab79959234279298f86e97c4e80d9bf07706",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "b3ca4c8924f3b73ccb5f965d5f72ec332ef9e36719bd0ebeadc4050dcdb46bfa",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-SearchVectors.md",
       "status": "translated",
-      "targetHash": "6eedcce756bbd7e321091580cab71ae94a4e858c3b19b57d7d4880f81b04bb9f",
+      "targetHash": "5ff413a5807d27eda7ee37875998073df4d6d230d725ad849a46a41f792c31b0",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-SearchVectors.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "330307076c37034d388141cc2d68a43d09a40fde8305800cb8ffb1b746b83d00",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "e56f28cfb6377e9af215c51d4ac20418fb1048e56c5829ea896bfb2558a41c09",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-delete.md",
       "status": "translated",
-      "targetHash": "049f61ebfb1b2a897f3c1292cb2ea3069cd51a61bdd25e63d8293d5f29520573",
+      "targetHash": "9486e45847c7f1fe7090d323dcfa5825f51705ecf6534812d396f41388fadbfc",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-delete.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "99f1b0fe860b57710a7adb6dd4bb48d0785fb4a1",
-      "sourceHash": "c6f51d3ee1fb19dbb0d15be442adfad43b076db918690e6844b5f2a878b32fa9",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "680507b752cd2b246121d83e14c88da7a5eca8d0c4b9d999e76a4b69209bad1c",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-get.md",
       "status": "translated",
-      "targetHash": "95733a992c758a53227c0850723d3f9e657d57c4404cd35aab062439dbb68b8c",
+      "targetHash": "4ed2f7867c9b61667a595fdca3ddc29c385490ba029e71d43c9f1e132dbda846",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-get.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "99f1b0fe860b57710a7adb6dd4bb48d0785fb4a1",
-      "sourceHash": "91cfdc53c0078e83c6de2c857efce2c174891f663687eb18816b8698b5ddf666",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "f59d12c4a6341c65d35988ac24215d09742e20bf4c5f63fac35ee2e5e5d0b653",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-hybrid_search.md",
       "status": "translated",
-      "targetHash": "bd5c0379562bfe10ad9a134856f2e5350c28a5c2e8cd91bb1b78caace9981c33",
+      "targetHash": "448bc2461be893df568ea2ddfd83ac8c81bcfa8aa0cdac4ed1345118e117e016",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-hybrid_search.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "032ae1e1dfe2ca85d46165140108df3c9dcd25a739d45e8d1d3c9573480d9059",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "0159f6a57e07c38ff67eb188b6eed4c7a21f8f08834d88f117dc73878bb7719f",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-insert.md",
       "status": "translated",
-      "targetHash": "c51cc64ee2633dfcc7198788877bd98ae13f9765ecd9419fd31943d12b4bd8e9",
+      "targetHash": "693898591ddde18398ce235e95ba562f013dff3214c26001d1a852110c161427",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-insert.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "99f1b0fe860b57710a7adb6dd4bb48d0785fb4a1",
-      "sourceHash": "120d154c12ac54e2813ae55c8956bf39787aa8c49e9c1635f3494361fb909b72",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "888d5872153796993a10b7478ee7d9f5362346449e753094b7aa6133c2c58d50",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-query.md",
       "status": "translated",
-      "targetHash": "ba440f49f952376d8e02db6e00e4b8974f371e843e263168ed682759a6727c85",
+      "targetHash": "6e87f3631b128a2c263958c4d133fd3f43d89fe54aa5ad7da1ddb1b6203ef075",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-query.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "32beaa1185378c2dbd1fa7ccd40df17ddfdf5c1277106c93560727fce405b851",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "7be50e0f13cdbfba43eed214da4a593e1cd4573eef0eaf286a5a9bb6cb1c0516",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-query_iterator.md",
       "status": "translated",
-      "targetHash": "300f46d4e603bf3166addd12123a66acf0b95a4c6d7734245bec842828b8ac73",
+      "targetHash": "91508851c3d0d3f73666574e3b5923ec248a5c293e2617e73745634734c4f527",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-query_iterator.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "091b893beaa761672ea5d30690cc5e8746e6005c9d7af0035f700a79a12360e9",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "7f2e38183b3d444eb06cc3b5fb5700333ff9fc5368c59e517929cc3e301d9e40",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-run_analyzer.md",
       "status": "translated",
-      "targetHash": "417ac7491ce9dd3dfd825e59865db86cca9640e6fa041ea8995cde0c8caa520d",
+      "targetHash": "87c605b64f5832adc5b29fc750a4240bba27022773f1525c12b80e547a350f2e",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-run_analyzer.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "99f1b0fe860b57710a7adb6dd4bb48d0785fb4a1",
-      "sourceHash": "809c4e5133c7353d44fa465b81a662d1104ddf96635f3a09d87f7fcaa7d9067c",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "3921e289959dbc21b56998b51c4350dd450fbf5ecc30ac0a6a2250bf1c0af451",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-search.md",
       "status": "translated",
-      "targetHash": "19edf1b0b74057b08cbb284e1089c96c5f5aae4b26fde4932dd103e020316db1",
+      "targetHash": "86553048e82ab544dd4f741088849c14673b7dfd2d8d93572d1bd91674f91546",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-search.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "00c39af34c0092ba92b844ee16138ea4f028097c35f3f1dce6751f08c7673c53",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "0f0ea47e10f452aa6c11600a5e413456060ca21f369547ae9027a437b264f809",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-search_iterator.md",
       "status": "translated",
-      "targetHash": "5e9e86b597abf6d95c8340652fd04d95fffde73706bbb00278224f5d74d76b04",
+      "targetHash": "37831ba048df13c193c91f48502576121afae1a6150a592e23e82019fa555870",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-search_iterator.md"
     },
     {
       "manual": "rust",
-      "sourceCommit": "99f1b0fe860b57710a7adb6dd4bb48d0785fb4a1",
-      "sourceHash": "8d3ab20fa7995951e91a2092b8e8ccf2488cc82d53627635fb47c529eb751645",
+      "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
+      "sourceHash": "dfea1b4cae320db18a986ae9c3a4bc5a3bb7ee960f558fdcc0808bfb610b2f69",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-upsert.md",
       "status": "translated",
-      "targetHash": "9467863a0943cb452bb271619fa6d396a197f57dd3207a560469560a21cf418b",
+      "targetHash": "7bf9e4f382184fd03003301dff69e06cc741fc2b21a838b053056742244ebbc8",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Vector/Vector-upsert.md"
     },
     {

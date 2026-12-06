@@ -51,9 +51,21 @@ GetRestoreSnapshotStateResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `job_info()` （*&RestoreSnapshotJobInfo*） -
 
     恢复作业信息。请参见 [RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo)。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `job_info()` (*&RestoreSnapshotJobInfo*)
+
+    恢复作业信息。请参见 [RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo)。
+
+</NextChannel>
 
 ## 示例\{#example}
 

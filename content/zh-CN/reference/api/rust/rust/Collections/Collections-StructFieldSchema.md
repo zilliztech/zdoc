@@ -54,6 +54,8 @@ pub struct StructFieldSchema
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `new()` - 创建一个使用其 SDK 默认值初始化的值。
 - `name(value)` / `set_name(value)` / `get_name()` - 设置或返回结构体字段名称。
 - `description(value)` / `set_description(value)` / `get_description()` - 设置或返回说明。
@@ -64,6 +66,52 @@ pub struct StructFieldSchema
 - `type_params(value)` / `set_type_params(value)` / `get_type_params()` - 设置或返回类型参数。
 - `type_param(key, value)` - 设置一个类型参数。
 - `external_field(value)` / `set_external_field(value)` / `get_external_field()` - 设置或返回外部字段映射名称。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    创建一个使用其 SDK 默认值初始化的值。
+
+- `name(value)` / `set_name(value)` / `get_name()`
+
+    设置或返回结构体字段名称。
+
+- `description(value)` / `set_description(value)` / `get_description()`
+
+    设置或返回说明。
+
+- `max_capacity(value)` / `set_max_capacity(value)` / `get_max_capacity()`
+
+    设置或返回最大容量。
+
+- `fields(value)` / `set_fields(value)` / `get_fields()`
+
+    设置或返回子字段。
+
+- `add_field(field)`
+
+    向现有值中添加一个子字段。
+
+- `nullable(value)` / `set_nullable(value)` / `is_nullable()`
+
+    设置或返回结构体字段是否接受 null 值。
+
+- `type_params(value)` / `set_type_params(value)` / `get_type_params()`
+
+    设置或返回类型参数。
+
+- `type_param(key, value)`
+
+    设置一个类型参数。
+
+- `external_field(value)` / `set_external_field(value)` / `get_external_field()`
+
+    设置或返回外部字段映射名称。
+
+</NextChannel>
 
 ## 示例\{#example}
 

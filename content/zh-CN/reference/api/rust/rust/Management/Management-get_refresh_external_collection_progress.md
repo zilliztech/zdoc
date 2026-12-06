@@ -51,9 +51,21 @@ GetRefreshExternalCollectionProgressResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `job_info()` (*&RefreshExternalCollectionJobInfo*) -
 
     刷新作业信息。请参见 [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo)。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `job_info()` (*&RefreshExternalCollectionJobInfo*)
+
+    刷新作业信息。请参见 [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo)。
+
+</NextChannel>
 
 ## 示例\{#example}
 

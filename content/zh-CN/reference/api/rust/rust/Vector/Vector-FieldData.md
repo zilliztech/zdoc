@@ -164,6 +164,8 @@ pub enum FieldData {
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `name()` (*&str*) -
 
     返回与 Collection Schema 共享的字段名称。
@@ -192,7 +194,43 @@ pub enum FieldData {
 
     构造一个带有效性位图的 `Nullable` 字段，或转换为该字段。两者都返回 `Result<Self>`。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- `name()` (*&str*)
+
+    返回与 Collection Schema 共享的字段名称。
+
+- `len()` (*usize*)
+
+    返回该字段中值的数量。
+
+- `is_empty()` (*bool*)
+
+    该字段是否没有值。
+
+- `is_null(index: usize)` (*bool*)
+
+    根据 `Nullable` 有效性位图，判断给定索引处的值是否为 null。如果字段不是 `Nullable` 或索引越界，则返回 `false`。
+
+- `inner()` (*&FieldData*)
+
+    返回 `Nullable` 字段所包装的字段数据。
+
+- `valid_data()` (*Option&lt;&[bool]&gt;*)
+
+    返回 `Nullable` 字段的逐行有效性位图。
+
+- `nullable(data: FieldData, valid_data: Vec<bool>)` / `with_validity(valid_data: Vec<bool>)`
+
+    构造一个带有效性位图的 `Nullable` 字段，或转换为该字段。两者都返回 `Result<Self>`。
+
+</NextChannel>
+
 **类型化访问器：**
+
+<NextChannel action="exclude">
 
 - `as_bool()`, `as_int8()`, `as_int16()`, `as_int32()`, `as_int64()`, `as_float()`, `as_double()`, `as_varchar()`, `as_json()`, `as_geometry()`, `as_timestamptz()`, `as_struct()` -
 
@@ -205,6 +243,24 @@ pub enum FieldData {
 - `as_float_vectors()`, `as_binary_vectors()`, `as_float16_vectors()`, `as_bfloat16_vectors()`, `as_sparse_float_vectors()`, `as_int8_vectors()` -
 
     当字段与相应向量变体匹配时，每个访问器返回包含向量的 `Option<&[Vec<...>]>`，否则返回 `None`。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `as_bool()`, `as_int8()`, `as_int16()`, `as_int32()`, `as_int64()`, `as_float()`, `as_double()`, `as_varchar()`, `as_json()`, `as_geometry()`, `as_timestamptz()`, `as_struct()`
+
+    当字段与相应变体匹配时，每个访问器返回包含标量值的 `Option<&[...]>`，否则返回 `None`。
+
+- `as_array_bool()`, `as_array_int8()`, `as_array_int16()`, `as_array_int32()`, `as_array_int64()`, `as_array_float()`, `as_array_double()`, `as_array_varchar()`
+
+    当字段与相应数组变体匹配时，每个访问器返回包含数组值的 `Option<&[Vec<...>]>`，否则返回 `None`。
+
+- `as_float_vectors()`, `as_binary_vectors()`, `as_float16_vectors()`, `as_bfloat16_vectors()`, `as_sparse_float_vectors()`, `as_int8_vectors()`
+
+    当字段与相应向量变体匹配时，每个访问器返回包含向量的 `Option<&[Vec<...>]>`，否则返回 `None`。
+
+</NextChannel>
 
 ## 示例\{#example}
 

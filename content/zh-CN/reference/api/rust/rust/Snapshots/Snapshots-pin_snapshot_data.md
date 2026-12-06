@@ -67,9 +67,21 @@ PinSnapshotDataResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `pin_id()` （*i64*） -
 
     该 pin 的 ID。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `pin_id()` (*i64*)
+
+    该 pin 的 ID。
+
+</NextChannel>
 
 ## 示例\{#example}
 

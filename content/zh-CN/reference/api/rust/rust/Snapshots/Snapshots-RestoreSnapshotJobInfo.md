@@ -20,6 +20,8 @@ displayed_sidebar: rustSidebar
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `get_job_id()`（*i64*） -
 
     恢复作业的标识符。
@@ -55,6 +57,48 @@ displayed_sidebar: rustSidebar
 - `get_time_cost()`（*u64*） -
 
     恢复作业的耗时。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `get_job_id()` (*i64*)
+
+    恢复作业的标识符。
+
+- `get_snapshot_name()` (*&str*)
+
+    正在恢复的快照的名称。
+
+- `get_database_name()` (*&str*)
+
+    快照所属 Database 的名称。
+
+- `get_collection_name()` (*&str*)
+
+    正在恢复的 Collection 的名称。
+
+- `get_state()` (*RestoreSnapshotStateCode*)
+
+    恢复作业的当前状态。请参见 [RestoreSnapshotStateCode](./Snapshots-RestoreSnapshotStateCode)。
+
+- `get_progress()` (*i32*)
+
+    恢复进度，以百分比表示（0 到 100）。
+
+- `get_reason()` (*&str*)
+
+    恢复作业的失败原因，作业尚未失败时为空。
+
+- `get_start_time()` (*u64*)
+
+    恢复作业的开始时间戳。
+
+- `get_time_cost()` (*u64*)
+
+    恢复作业的耗时。
+
+</NextChannel>
 
 ## 示例\{#example}
 

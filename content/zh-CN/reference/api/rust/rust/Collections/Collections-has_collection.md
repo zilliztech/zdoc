@@ -55,9 +55,21 @@ HasCollectionResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `exists()`（*bool*）-
 
     Collection 是否存在。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `exists()` (*bool*)
+
+    Collection 是否存在。
+
+</NextChannel>
 
 ## 示例\{#example}
 

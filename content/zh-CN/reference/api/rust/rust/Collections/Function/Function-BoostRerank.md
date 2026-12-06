@@ -24,6 +24,8 @@ pub struct BoostRerank
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `new()` - 创建一个使用其 SDK 默认值初始化的值。
 - `name(value)` - 设置名称并返回更新后的值。
 - `filter(value)` - 设置提升后的匹配项必须满足的过滤表达式。
@@ -31,6 +33,40 @@ pub struct BoostRerank
 - `random_score_field(value)` - 设置用于随机分数的字段。
 - `random_score_seed(value)` - 设置随机分数的种子。
 - `function(value)` / `set_function(value)` / `get_function()` - 设置或返回底层函数。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    创建一个使用其 SDK 默认值初始化的值。
+
+- `name(value)`
+
+    设置名称并返回更新后的值。
+
+- `filter(value)`
+
+    设置提升后的匹配项必须满足的过滤表达式。
+
+- `weight(value)`
+
+    设置应用于匹配结果的提升权重。
+
+- `random_score_field(value)`
+
+    设置用于随机分数的字段。
+
+- `random_score_seed(value)`
+
+    设置随机分数的种子。
+
+- `function(value)` / `set_function(value)` / `get_function()`
+
+    设置或返回底层函数。
+
+</NextChannel>
 
 ## 示例\{#example}
 

@@ -59,6 +59,8 @@ ListPartitionsResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `partition_names()` (*&[String]*) -
 
     Partition 的名称。
@@ -90,6 +92,44 @@ ListPartitionsResponse
     - `is_loaded()` (*bool*) -
 
         Partition 是否已加载。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `partition_names()` (*&[String]*)
+
+    Partition 的名称。
+
+- `partitions()` (*&[PartitionInfo]*)
+
+    每个 Partition 的详细信息。
+
+    - `get_name()` (*&str*)
+
+        Partition 的名称。
+
+    - `get_id()` (*i64*)
+
+        Partition 的 ID。
+
+    - `get_created_timestamp()` (*u64*)
+
+        Partition 的创建时间戳。
+
+    - `get_created_utc_timestamp()` (*u64*)
+
+        Partition 的 UTC 创建时间戳。
+
+    - `get_in_memory_percentage()` (*i64*)
+
+        Partition 数据加载到内存中的百分比。
+
+    - `is_loaded()` (*bool*)
+
+        Partition 是否已加载。
+
+</NextChannel>
 
 ## 示例\{#example}
 

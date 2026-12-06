@@ -62,6 +62,8 @@ GetCompactionPlansResponse
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `compaction_id()` (*i64*) -
 
     从请求中回传的 Compaction ID。当按 Collection 名称选择保留任务时，该值为 `0`。
@@ -77,6 +79,28 @@ GetCompactionPlansResponse
 - `merges()` (*&[CompactionMerge]*) -
 
     该操作生成的 Compaction 任务或合并计划。请参见 [CompactionMerge](./Management-CompactionMerge)。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `compaction_id()` (*i64*)
+
+    从请求中回传的 Compaction ID。当按 Collection 名称选择保留任务时，该值为 `0`。
+
+- `collection_name()` (*&str*)
+
+    用于选择保留任务的 Collection 名称；当请求选择一个 Compaction ID 时，该值为空字符串。
+
+- `state()` (*CompactionStateCode*)
+
+    Compaction 操作的聚合状态。请参见 [CompactionStateCode](./Management-CompactionStateCode)。
+
+- `merges()` (*&[CompactionMerge]*)
+
+    该操作生成的 Compaction 任务或合并计划。请参见 [CompactionMerge](./Management-CompactionMerge)。
+
+</NextChannel>
 
 ## 示例\{#example}
 
