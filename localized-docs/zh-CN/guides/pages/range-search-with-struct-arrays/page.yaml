@@ -1,0 +1,6 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  shared_page: range-search-with-struct-arrays
+sync_policy: independent

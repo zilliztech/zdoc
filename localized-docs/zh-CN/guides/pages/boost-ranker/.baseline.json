@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "page_id": "boost-ranker",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "boost-ranker",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/function/reranking-functions/boost-ranker.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/boost-ranker.json",
+    "file_sha256": "7bc716209026fea616dd6da4272cd077d56e476d0b90dddf2b8c0851d824bca5",
+    "channels": {
+      "current_sha256": "473bd29e18f144970b5b792966189f259d0ed7804d170a6ed4a3da3a0e0c768c",
+      "next_sha256": "473bd29e18f144970b5b792966189f259d0ed7804d170a6ed4a3da3a0e0c768c"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "d357b077aedc17ac8a8e82a02d166ccad97c99cf800ce5b8aae466f2fb974cbd",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:44:06.317Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "beb978e80336146f2faeb44875bfdca36b39bb6beeb40faf938f5e0decdc0431",
+      "zh_sha256": "b02144b9f0eafb76eaffe7904bd3a21e79cfcec5e0571df7acfc962a8d265fd9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "when-to-use-boost-ranker",
+      "en_sha256": "df9ac3d2eed0772cd1c105855886feccc66fd4ea8d900572f7d2a62160eb5f60",
+      "zh_sha256": "2d3440532040f37695e748c8d912669d5991d29ae10f85d8d02912d27527cb8a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "mechanism-of-boost-ranker",
+      "en_sha256": "14bab6d3ac214b6a0efd348cb80eb791b98335612ecb1f0849b9979d20c7a036",
+      "zh_sha256": "ebd04292441f99f67c871068c832c937fc1edbc2d5021fa3a16f3372bc0e814a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "examples-of-boost-ranker",
+      "en_sha256": "3fb35e4ac3489f19902a503bd5d77bbf5599ccbf506c14c5e2247d3294c4c6a2",
+      "zh_sha256": "f161b157b9bf91ca3ac63596e47f8868c4bc9218538a9157d2f1fbc79baa0e69",
+      "code_blocks": []
+    },
+    {
+      "anchor": "usage-of-boost-ranker",
+      "en_sha256": "0f8371ec40b689acf895a20fe8c863d8bbd5bab5d05963a605c7e03df0653126",
+      "zh_sha256": "65bea5f7e0da1e614e177f01bfdd75f98fb65de045ed082c46ec90577fc8a5a2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-boost-ranker",
+      "en_sha256": "23983a439406ae28f787a0011c6d9e7af5d3f3b7520b496130f8dba48ef3f3c9",
+      "zh_sha256": "a170a7e10f3c8675d25bc09c42c956bf2027a56be902e34090d05510ac0e02b6",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "25a389562a63a7b339f6451e62594fe11456a1fb290ddc73fcfcc7e80a547481"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "c5919e6cd5b55b2aa9e595792f33f8460c71dff0f863ee13c897407b5f689991"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "26eda86a004c29cc5e7d7f106ac8b8fb540e97d3892c163407d78a9db8a3ee12"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": true,
+          "en_sha256": "ac6524581f3e179cfa2a542690f683e35559230aecd16729ba3d45ae9e1d2c3e"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "2101f65a8faee10374e57ed70102d2847a8a4cb022e79b61ff9be78a182cd3ff"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "263ad366786e827fa4af8dc0546aafb8e780eff8d165c176b34b3067e8fc80e3"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "ca46fa8b59fd745f950d9f849a36c5dbf0ff0f2c3605573c0835af34e10aac7d"
+        }
+      ]
+    },
+    {
+      "anchor": "search-with-a-single-boost-ranker",
+      "en_sha256": "b16b0801ae152b917dcb53a86768e32cf3a72e160f8bc71bf0b3820d3b34dff5",
+      "zh_sha256": "9fdcdec4440e0957961ad38747445cf8801d927a058604c1cf203624e353ca21",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "2f012889d95c51d8d6c933bd8ff1c0cf25c5e1baf829e9fd632a421e1ed36073"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "8f998a8971445730ed58d04075938a96db3272c2ea1f796aff7d01fa28a513ad"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "0b4544ad47aae2ddf90468b7d845789e6eaf99b0ecf7fa159b3c774a0bff9fe0"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": true,
+          "en_sha256": "7b9ef44d9976002fad889c05074fb734ba19707bd7dcf389e3680dcb70d8d085"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "dc967c353abbc03813ef4794fb2f0c60e3dc5ecce7659d76984d5dc2ac1d64f9"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "47c8f36a7dc2ecb6cbc5d56511f19af2838da6278c7c8b2217110e8f193c30fc"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "d15164bf00f6ebfd377e48a52c995f90920a8336d840b77d2677f4dd6dceac91"
+        }
+      ]
+    },
+    {
+      "anchor": "search-with-multiple-boost-rankers",
+      "en_sha256": "63b240413579ec707b801993b40a24bb6a6de9d6cb8dc193522a78dfbb51027d",
+      "zh_sha256": "c6784d0c9f8f94ec4bbd865df57e41d20dd493ddb402c2305c884bf22ce662d7",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "eedad6c32f2b089058c48fb99d03d40b902947a0e0497f31cb9034455dbef15a"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "4d479c6b535d5314d48e720654c65e5ca3b993c3b2d7809f0315f79a86f72766"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "3a5949b9f272b90e900ff362fd5a78ffafd4a544e7ee3006fc4cb8b7678d9533"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": true,
+          "en_sha256": "82c975af91d795c65b47e0516e1b57ccad1b40daed1b547616273865e266b02a"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "e651f2b241bed378629e18f2e24625c445270ecb17e40984d459bc934987c14a"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "db9559e715d646c65729068612945a05308380a3aa9c4e5806daf931b7d83dc2"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "88b2bc326422f1547c5567f233a03e1f3570208a2391686fef681989c67ff4b3"
+        }
+      ]
+    }
+  ]
+}
