@@ -7,7 +7,7 @@ const {
 } = require('./canonicalLinkAuditor')
 const { sourceFilesByToken, createGuidesNavigationState } = require('./sourceSnapshot')
 const { guidesCanonicalIsPublishable, guidesRecordPublishTargets } = require('./guidesBaseRecordSemantics')
-const { recordPageUrl } = require('./localizedPageRouting')
+const { isLocalizedRoutingContext, recordPageUrl } = require('./localizedPageRouting')
 
 const GUIDES_TARGETS = ['zilliz.paas', 'zilliz.saas']
 
@@ -309,9 +309,17 @@ function planIncrementalFetch({
   }
 
   const previousById = snapshotRecordsById(previousSnapshot)
+  const { deriveLocalizedPageUrls } = require('./localizedPageRouting')
+  const derivedPrevPageUrls = deriveLocalizedPageUrls(previousSnapshot.records || [], {
+    navigationRecords: previousSnapshot.navigation_records || null,
+  })
   const previousByPageUrl = new Map()
   for (const prev of previousSnapshot.records || []) {
-    const prevUrl = prev.localized_page?.page_url || prev.page_url || recordPageUrl(prev)
+    const prevUrl =
+      prev.localized_page?.page_url ||
+      prev.page_url ||
+      (prev.record_id && derivedPrevPageUrls.get(prev.record_id)) ||
+      recordPageUrl(prev)
     if (prevUrl) previousByPageUrl.set(prevUrl, prev)
   }
   const previousByToken = snapshotRecordsByToken(previousSnapshot)
@@ -379,16 +387,24 @@ function planIncrementalFetch({
   const removedTokens = removedRecords.map(record => record.doc_token).filter(Boolean).sort()
   const canonicalTokens = canonicalTokenSet(canonicalRecords, sourceByToken)
   const sharedAliases = new Set()
+  const isLocalized = isLocalizedRoutingContext(routingContext)
+  const recordAliasOwner = record => (isLocalized ? (record.localized_page?.page_url || recordPageUrl(record, routingContext)) : record.record_id)
+  const previousForRecord = record => {
+    const localizedUrl = record.source_kind === 'localized-page' ? (record.localized_page?.page_url || recordPageUrl(record, routingContext)) : null
+    return (localizedUrl && previousByPageUrl.get(localizedUrl)) || previousById.get(record.record_id)
+  }
   for (const record of canonicalRecords.filter(record => !record.doc_token)) {
-    const previous = previousById.get(record.record_id)
+    const previous = previousForRecord(record)
     for (const token of [previous?.doc_token, previous?.node_token, previous?.origin_node_token, previous?.obj_token].filter(Boolean)) sharedAliases.add(token)
-    for (const [token, owner] of routingContext?.aliasesByToken || []) if (owner === record.record_id) sharedAliases.add(token)
+    const ownerKey = recordAliasOwner(record)
+    for (const [token, owner] of routingContext?.aliasesByToken || []) if (ownerKey && owner === ownerKey) sharedAliases.add(token)
   }
   sharedAliases.forEach(token => canonicalTokens.add(token))
   const sharedSeeds = changedRecords.filter(record => !record.doc_token).flatMap(record => {
-    const previous = previousById.get(record.record_id)
+    const previous = previousForRecord(record)
+    const ownerKey = recordAliasOwner(record)
     return [...sharedAliases].filter(token => [previous?.doc_token, previous?.node_token, previous?.origin_node_token, previous?.obj_token].includes(token)
-      || routingContext?.aliasesByToken?.get(token) === record.record_id)
+      || (ownerKey && routingContext?.aliasesByToken?.get(token) === ownerKey))
   })
   const { outgoing, incoming } = mergeSnapshotReferenceGraphs({
     ...buildReferenceGraphs({ sourceByToken, canonicalTokens }),
@@ -496,7 +512,8 @@ function renderIncrementalFetchPlanMarkdown(plan) {
     lines.push('- None')
   } else {
     for (const record of plan.changed_records) {
-      lines.push(`- ${record.title || record.doc_token || record.record_id} (${record.doc_token || `shared:${record.record_id}`}): ${record.reasons.join('; ')}`)
+      const tokenLabel = record.doc_token || (record.source_kind === 'localized-page' ? `localized:${record.localized_page?.page_url || record.record_id}` : `shared:${record.record_id}`)
+      lines.push(`- ${record.title || record.doc_token || record.record_id} (${tokenLabel}): ${record.reasons.join('; ')}`)
     }
   }
 
@@ -515,7 +532,8 @@ function renderIncrementalFetchPlanMarkdown(plan) {
     lines.push('- None')
   } else {
     for (const record of plan.removed_records) {
-      lines.push(`- ${record.title || record.doc_token || record.record_id} (${record.doc_token || `shared:${record.record_id}`})`)
+      const tokenLabel = record.doc_token || (record.source_kind === 'localized-page' ? `localized:${record.localized_page?.page_url || record.record_id}` : `shared:${record.record_id}`)
+      lines.push(`- ${record.title || record.doc_token || record.record_id} (${tokenLabel})`)
     }
   }
 

@@ -231,3 +231,90 @@ test('single-page failure falls back by page_url without blocking sibling and su
   )
   assert.equal(workflow.validateLocalizedPublication({ workspace: fx.workspace }).activeCount, 2)
 })
+
+test('P0 & P1 #5: loadLocalizedBundle/validateLocalizedPayload reject traversal fallback outputs and generateLocalizedSources preserves Release Channel NEXT without Page URL column', async t => {
+  const fx = makeFixture(t)
+  const masterCommit = git(fx.master, 'rev-parse', 'HEAD')
+  const devCommit = git(fx.baseline, 'rev-parse', 'HEAD')
+
+  // 1. Raw Base record WITHOUT explicit Page URL column preserves Release Channel: NEXT, Labels, and derived path
+  const rawBaseRecords = [
+    {
+      record_id: 'rec-next-raw',
+      base_table_id: 'tbl-dev',
+      base_table_name: '开发指南',
+      base_record_index: 4,
+      fields: {
+        'Placement Type': 'canonical',
+        Labels: '标量索引概述',
+        Slug: 'alpha',
+        Progress: 'Published',
+        'Release Channel': 'NEXT',
+        Targets: ['Zilliz.SaaS'],
+        Docs: { link: 'https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/alpha' },
+      },
+    },
+  ]
+  const out = path.join(fx.workspace, workflow.LOCALIZED_BUNDLE_ROOT)
+  const bundle = await workflow.generateLocalizedSources({
+    records: rawBaseRecords,
+    repositoryRoot: fx.master,
+    baselineRoot: fx.baseline,
+    masterCommit,
+    devCommit,
+    out,
+    runId: '501',
+  })
+  assert.equal(bundle.outcomes.length, 1)
+  const outcome = bundle.outcomes[0]
+  assert.equal(outcome.status, 'success')
+  assert.equal(outcome.record_id, 'rec-next-raw')
+  assert.equal(outcome.page_url, 'tutorials/development/alpha')
+  assert.equal(outcome.output.path, 'content/zh-CN/guides/tutorials/development/alpha.md')
+  const receipt = JSON.parse(fs.readFileSync(path.join(out, outcome.receipt.file), 'utf8'))
+  assert.equal(receipt.channel, 'next')
+  const renderedMdx = fs.readFileSync(path.join(out, outcome.output.file), 'utf8')
+  assert.match(renderedMdx, /sidebar_label:\s*"?标量索引概述"?/)
+  assert.match(renderedMdx, /channel:\s*"?next"?/)
+
+  // 2. loadLocalizedBundle and validateLocalizedPayload reject path traversal in fallback output even when receipt is null
+  const badRoot = path.join(fx.root, 'bad-bundle')
+  fs.mkdirSync(path.join(badRoot, 'fallback/x'), { recursive: true })
+  const payloadBytes = Buffer.from('# bad\n', 'utf8')
+  const payloadSha = require('node:crypto').createHash('sha256').update(payloadBytes).digest('hex')
+  fs.writeFileSync(path.join(badRoot, 'fallback/x/output.md'), payloadBytes)
+  const badBundle = {
+    schema_version: 1,
+    locale: 'zh-CN',
+    group: 'guides',
+    master_commit: masterCommit,
+    dev_commit: devCommit,
+    run_id: '502',
+    cache_eligible: false,
+    baseline_active: null,
+    effective_active: { schema_version: 1, locale: 'zh-CN', group: 'guides', pages: [] },
+    outcomes: [{
+      status: 'fallback',
+      page: 'alpha',
+      page_url: 'tutorials/development/alpha',
+      record_id: 'rec-next-raw',
+      code: 'LOCALIZED_BUILD_FAILED',
+      message: 'err',
+      baseline: {
+        output: { path: 'content/zh-CN/guides/../../escape.md', file: 'fallback/x/output.md', sha256: payloadSha },
+        receipt: null,
+        active: null,
+      },
+    }],
+    errors: [],
+  }
+  const badBundleBytes = Buffer.from(JSON.stringify(badBundle, null, 2), 'utf8')
+  fs.writeFileSync(path.join(badRoot, 'bundle.json'), badBundleBytes)
+  assert.throws(() => workflow.loadLocalizedBundle(badRoot), /Unsafe localized fallback output path/)
+
+  const payloadMap = new Map([
+    [`${workflow.LOCALIZED_BUNDLE_ROOT}/bundle.json`, badBundleBytes],
+    [`${workflow.LOCALIZED_BUNDLE_ROOT}/fallback/x/output.md`, payloadBytes],
+  ])
+  assert.throws(() => workflow.validateLocalizedPayload(payloadMap), /Unsafe localized fallback output path/)
+})

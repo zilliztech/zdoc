@@ -396,14 +396,20 @@ async function assertSourceStageCompleteness({ site = 'en', workspace, snapshotC
   const localizedHandoff = site === 'zh-CN' && require('node:fs').existsSync(localizedBundlePath)
     ? localizedSources.loadLocalizedBundle(localizedBundlePath)
     : null
+  const localizedCompleteness = localizedHandoff
+    ? require('../../packages/docs-tooling/src/lark/localizedPageBundle').completenessInputsForSnapshot(localizedHandoff, snapshot)
+    : null
   assertSourceCompleteness({
     manual: 'guides',
     buildEnv: 'uat',
     rootToken,
     sourceDir: path.join(workspace, siteIdentity(site).sourceDir),
-    snapshot: handoff && !handoff.continuation ? require('../../packages/docs-tooling/src/lark/sharedPageFetch').pendingSourceSnapshot(snapshot, handoff.routing) : snapshot,
+    snapshot: handoff && !handoff.continuation
+      ? require('../../packages/docs-tooling/src/lark/sharedPageFetch').pendingSourceSnapshot(snapshot, handoff.routing)
+      : (localizedCompleteness ? localizedCompleteness.snapshot : snapshot),
     sharedReceiptsByRecordId: handoff?.receipts,
-    localizedReceiptsByPageUrl: localizedHandoff?.receiptsByPageUrl,
+    localizedReceiptsByPageUrl: localizedCompleteness?.localizedReceiptsByPageUrl,
+    authenticatedFallbackIds: localizedCompleteness?.authenticatedFallbackIds,
   })
 }
 
@@ -483,12 +489,14 @@ async function loadValidatedGuidesStageArtifact(directory, expected = {}) {
     requireManifestPath(relative, 'manifest deletion')
     if (!allowed(manifest.stage, relative, manifest.site) || seen.has(relative)) throw new Error(`Unauthorized deletion: ${relative}`)
   }
-  const sharedFiles = manifest.files.filter(file => file.path.startsWith(`${sharedBundle.ROOT}/`))
+  const isBundledHandoffFile = relative =>
+    relative.startsWith(`${sharedBundle.ROOT}/`) || relative.startsWith(`${localizedSources.LOCALIZED_BUNDLE_ROOT}/`)
+  const sharedFiles = manifest.files.filter(file => isBundledHandoffFile(file.path))
   if (sharedFiles.length > 8192 || sharedFiles.some(file => !Number.isSafeInteger(file.size) || file.size < 0 || file.size > sharedBundle.FILE_LIMIT)
     || sharedFiles.reduce((sum, file) => sum + file.size, 0) > sharedBundle.LIMIT) throw new Error('Shared bundle payload limit exceeded')
   const payloadRoot = await pinChildRoot(artifactRoot, 'payload', 'Guides artifact payload')
   for (const file of manifest.files) {
-    const bytes = await readExistingFileUnderRoot(payloadRoot, file.path, 'payload file', file.path.startsWith(`${sharedBundle.ROOT}/`) ? Math.min(file.size, sharedBundle.FILE_LIMIT) : Infinity)
+    const bytes = await readExistingFileUnderRoot(payloadRoot, file.path, 'payload file', isBundledHandoffFile(file.path) ? Math.min(file.size, sharedBundle.FILE_LIMIT) : Infinity)
     payloadBytes.set(file.path, bytes)
     if (bytes.length !== file.size) throw new Error(`Payload size mismatch: ${file.path}`)
     if (crypto.createHash('sha256').update(bytes).digest('hex') !== file.sha256) throw new Error(`Payload checksum mismatch: ${file.path}`)

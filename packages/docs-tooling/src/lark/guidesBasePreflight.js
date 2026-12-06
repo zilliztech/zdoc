@@ -110,7 +110,7 @@ function validateGuidesBasePreflight({site, tables, records, routingContext = nu
   const isLocalized = isLocalizedRoutingContext(routingContext)
   for (const [token, ownerKey] of routingContext.aliasesByToken) {
     const record = isLocalized
-      ? navigation.find(entry => entry.placement_type === 'canonical' && recordPageUrl(entry) === ownerKey)
+      ? navigation.find(entry => entry.placement_type === 'canonical' && recordPageUrl(entry, routingContext) === ownerKey)
       : navigation.find(entry => entry.record_id === ownerKey && entry.placement_type === 'canonical')
     if (!record) continue
     if (!canonicalByToken.has(token)) canonicalByToken.set(token, [])

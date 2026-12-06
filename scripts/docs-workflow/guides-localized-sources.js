@@ -5,6 +5,7 @@ const crypto = require('node:crypto')
 const fs = require('node:fs')
 const path = require('node:path')
 const localized = require('../../packages/docs-tooling/src/lark/localizedPageRouting')
+const localizedBundle = require('../../packages/docs-tooling/src/lark/localizedPageBundle')
 const { guidesRecordChannel } = require('../../packages/docs-tooling/src/lark/guidesBaseRecordSemantics')
 const { hashSnapshot } = require('../../packages/docs-tooling/src/lark/sourceCompleteness')
 const { promoteCandidateSnapshot, writeSnapshot } = require('../../packages/docs-tooling/src/lark/sourceSnapshot')
@@ -14,6 +15,7 @@ const LOCALIZED_MANIFEST_DIR = localized.LOCALIZED_GUIDES_MANIFEST_DIR
 const LOCALIZED_ACTIVE_PATH = localized.localizedActiveStatePath('zh-CN', 'guides')
 const LOCALIZED_EFFECTIVE_SNAPSHOT = 'packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-effective.json'
 const LOCALIZED_PUBLICATION_AUTHORITY = `${LOCALIZED_MANIFEST_DIR}/_publication.json`
+const ZH_CN_GUIDES_PUBLICATION_MANIFEST = 'generated/zh-CN/manifests/guides-source-publication.json'
 
 const BUNDLE_FILE_LIMIT = 16 * 1024 * 1024
 const BUNDLE_TOTAL_LIMIT = 128 * 1024 * 1024
@@ -57,8 +59,9 @@ function safeWriteAtomic(root, relativePath, bytes) {
   let current = resolvedRoot
   for (const segment of path.posix.dirname(relativePath).split('/').filter(segment => segment && segment !== '.')) {
     current = path.join(current, segment)
-    if (fs.existsSync(current)) {
-      const stat = fs.lstatSync(current)
+    let stat = null
+    try { stat = fs.lstatSync(current) } catch (error) { if (error.code !== 'ENOENT') throw error }
+    if (stat) {
       if (stat.isSymbolicLink() || !stat.isDirectory()) {
         throw new Error(`Localized write parent must be a real directory: ${current}`)
       }
@@ -66,7 +69,9 @@ function safeWriteAtomic(root, relativePath, bytes) {
       fs.mkdirSync(current)
     }
   }
-  if (fs.existsSync(target) && fs.lstatSync(target).isSymbolicLink()) {
+  let targetStat = null
+  try { targetStat = fs.lstatSync(target) } catch (error) { if (error.code !== 'ENOENT') throw error }
+  if (targetStat && (targetStat.isSymbolicLink() || !targetStat.isFile())) {
     throw new Error(`Localized write destination must not be a symlink: ${relativePath}`)
   }
   const temp = `${target}.tmp-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`
@@ -122,41 +127,7 @@ function safeSlugKey(pageUrl) {
 }
 
 function extractNavigationFromRecord(record, pageUrl) {
-  const fields = record?.fields || {}
-  const nav = {}
-  const labels = plain(fields.Labels)
-  const slugField = plain(fields.Slug)
-  const titleField = plain(fields.Title)
-  const descField = plain(fields.Description)
-  const beta = plain(fields.Beta)
-  const addedSince = plain(fields['Added Since'] ?? fields.added_since)
-  const lastModified = plain(fields['Last Modified'] ?? fields.last_modified)
-  const deprecateSince = plain(fields['Deprecate Since'] ?? fields.deprecate_since)
-  const notebookRaw = fields.Notebook ?? fields.notebook
-  const customEditUrl = plain(fields['Custom Edit URL'] ?? fields.custom_edit_url)
-  const orderRaw = plain(fields['Sidebar Order'] ?? fields['Nav Order'] ?? fields.Order)
-
-  if (labels) nav.sidebar_label = labels
-  if (slugField) {
-    nav.slug = slugField.startsWith('/') ? slugField : `/${slugField}`
-  } else {
-    const tail = pageUrl.split('/').at(-1)
-    if (tail) nav.slug = `/${tail}`
-  }
-  if (titleField) nav.title = titleField
-  if (descField) nav.description = descField
-  if (beta) nav.beta = beta
-  if (addedSince) nav.added_since = addedSince
-  if (lastModified) nav.last_modified = lastModified
-  if (deprecateSince) nav.deprecate_since = deprecateSince
-  if (typeof notebookRaw === 'boolean') nav.notebook = notebookRaw
-  if (customEditUrl) nav.custom_edit_url = customEditUrl
-  if (orderRaw !== '' && Number.isFinite(Number(orderRaw))) {
-    nav.sidebar_position = Number(orderRaw)
-  } else if (Number.isFinite(Number(record?.base_record_index))) {
-    nav.sidebar_position = Number(record.base_record_index) + 1
-  }
-  return nav
+  return localized.extractNavigationFromRecord(record, pageUrl)
 }
 
 function resolvePromoteForPage(options, pageUrl, page) {
@@ -204,18 +175,43 @@ function stageBaselineFallbackByPageUrl({ pageUrl, baselineRoot, baselineActive,
 
   // Pre-activation fallback: if a previous Feishu snapshot record existed for this page_url,
   // retain its output path from baseline if safely inside content/zh-CN/guides/.
-  const prevRecord = (previousSnapshot?.records || []).find(row => {
+  // Real origin/dev snapshots often carry output_paths: []; derive the canonical .md/.mdx
+  // path from pageUrl when explicit output_paths are absent.
+  const normalizedPrev = localized.normalizePreviousSnapshot(previousSnapshot)
+  const prevRecord = (normalizedPrev?.records || []).find(row => {
     const rowUrl = row.localized_page?.page_url || row.page_url || localized.recordPageUrl(row)
     return rowUrl === pageUrl
   })
-  const prevOutputPath = (prevRecord?.output_paths || []).find(p => localized.isAllowedLocalizedGuidesOutputPath(p))
-  if (prevOutputPath && fs.existsSync(path.join(baselineRoot, prevOutputPath))) {
-    const outputBytes = readRegularBytes(baselineRoot, prevOutputPath)
-    const stagedOutputFile = `fallback/${key}/output${path.posix.extname(prevOutputPath) || '.md'}`
+  const candidatePaths = [
+    ...(prevRecord?.output_paths || []).filter(p => localized.isAllowedLocalizedGuidesOutputPath(p)),
+    localized.resolveLocalizedGuidesOutputPath(pageUrl, '.md'),
+    localized.resolveLocalizedGuidesOutputPath(pageUrl, '.mdx'),
+  ]
+  const seenCandidates = new Set()
+  for (const candidatePath of candidatePaths) {
+    if (!candidatePath || seenCandidates.has(candidatePath)) continue
+    seenCandidates.add(candidatePath)
+    if (!localized.safeHandoffPath(candidatePath) || !localized.isAllowedLocalizedGuidesOutputPath(candidatePath)) continue
+    if (!fs.existsSync(path.join(baselineRoot, candidatePath))) continue
+    const outputBytes = readRegularBytes(baselineRoot, candidatePath)
+    const stagedOutputFile = `fallback/${key}/output${path.posix.extname(candidatePath) || '.md'}`
     safeWriteExclusive(out, stagedOutputFile, outputBytes)
-    output = { path: prevOutputPath, file: stagedOutputFile, sha256: sha256(outputBytes) }
+    output = { path: candidatePath, file: stagedOutputFile, sha256: sha256(outputBytes) }
+    break
   }
-  return { output, receipt, active: null }
+  const previousRecord = prevRecord
+    ? {
+        record_id: prevRecord.record_id ?? null,
+        doc_token: prevRecord.doc_token ?? null,
+        node_token: prevRecord.node_token ?? null,
+        origin_node_token: prevRecord.origin_node_token ?? null,
+        obj_token: prevRecord.obj_token ?? null,
+        obj_type: prevRecord.obj_type ?? null,
+        source_file: prevRecord.source_file ?? null,
+        source_hash: prevRecord.source_hash ?? null,
+      }
+    : null
+  return { output, receipt, active: null, ...(previousRecord ? { previous_record: previousRecord } : {}) }
 }
 
 function sourceFilesEqual(left, right) {
@@ -290,7 +286,7 @@ async function generateLocalizedSources(options) {
 
   const rawRecordsByPageUrl = new Map()
   for (const record of records) {
-    const url = localized.recordPageUrl(record)
+    const url = localized.recordPageUrl(record, routingContext)
     if (url && !rawRecordsByPageUrl.has(url)) {
       rawRecordsByPageUrl.set(url, record)
     }
@@ -545,10 +541,17 @@ async function generateLocalizedSources(options) {
 
   // Refresh candidate snapshot records with updated localized page identities
   if (candidate && Array.isArray(candidate.records)) {
+    const derivedCandidateUrls = localized.deriveLocalizedPageUrls(candidate.records, {
+      navigationRecords: candidate.navigation_records || null,
+    })
     for (const outcome of outcomes) {
       if (outcome.status !== 'success' && outcome.status !== 'reused') continue
       const match = candidate.records.find(row => {
-        const rowUrl = row.localized_page?.page_url || row.page_url || localized.recordPageUrl(row)
+        const rowUrl =
+          row.localized_page?.page_url ||
+          row.page_url ||
+          (row.record_id && derivedCandidateUrls.get(row.record_id)) ||
+          localized.recordPageUrl(row)
         return rowUrl === outcome.page_url
       })
       if (match) {
@@ -630,6 +633,10 @@ function loadLocalizedBundle(bundleRoot, expected = {}) {
 
   for (const outcome of bundle.outcomes || []) {
     if (outcome.status === 'success' || outcome.status === 'reused') {
+      if (!outcome.output || !outcome.receipt) {
+        throw new Error(`Localized bundle outcome "${outcome.page}" is missing output or receipt`)
+      }
+      localizedBundle.assertAllowedLocalizedOutputPath(outcome.output.path, 'output')
       loadRef(outcome.output, 'output')
       const receiptBytes = loadRef(outcome.receipt, 'receipt')
       const parsedReceipt = localized.validateLocalizedReceipt(JSON.parse(receiptBytes.toString('utf8')), {
@@ -644,6 +651,7 @@ function loadLocalizedBundle(bundleRoot, expected = {}) {
       receiptsByPageUrl.set(outcome.page_url, parsedReceipt)
     } else if (outcome.status === 'fallback') {
       if (outcome.baseline?.output) {
+        localizedBundle.assertAllowedLocalizedOutputPath(outcome.baseline.output.path, 'fallback output')
         loadRef(outcome.baseline.output, 'fallback output')
       }
       if (outcome.baseline?.receipt) {
@@ -654,6 +662,12 @@ function loadLocalizedBundle(bundleRoot, expected = {}) {
           page: outcome.baseline.active?.page ?? outcome.page,
           page_url: outcome.page_url,
         })
+        if (
+          outcome.baseline?.output
+          && (parsedReceipt.output.path !== outcome.baseline.output.path || parsedReceipt.output.sha256 !== outcome.baseline.output.sha256)
+        ) {
+          throw new Error(`Localized bundle fallback receipt/output mismatch for "${outcome.page}"`)
+        }
         receiptsByPageUrl.set(outcome.page_url, parsedReceipt)
       }
     } else {
@@ -684,6 +698,9 @@ function validateLocalizedPayload(payloadMap, expected = {}) {
 
   const checkPayloadRef = (ref, label) => {
     if (!ref) return
+    if (typeof ref.file !== 'string' || !localized.safeHandoffPath(ref.file)) {
+      throw new Error(`Unsafe localized payload ${label} file path: ${String(ref.file)}`)
+    }
     const key = `${LOCALIZED_BUNDLE_ROOT}/${ref.file}`
     const bytes = payloadMap.get(key)
     if (!bytes) throw new Error(`Missing localized payload ${label}: ${key}`)
@@ -692,14 +709,102 @@ function validateLocalizedPayload(payloadMap, expected = {}) {
 
   for (const outcome of bundle.outcomes || []) {
     if (outcome.status === 'success' || outcome.status === 'reused') {
+      if (!outcome.output || !outcome.receipt) {
+        throw new Error(`Localized payload outcome "${outcome.page}" is missing output or receipt`)
+      }
+      localizedBundle.assertAllowedLocalizedOutputPath(outcome.output.path, 'output')
       checkPayloadRef(outcome.output, 'output')
       checkPayloadRef(outcome.receipt, 'receipt')
     } else if (outcome.status === 'fallback') {
+      if (outcome.baseline?.output) {
+        localizedBundle.assertAllowedLocalizedOutputPath(outcome.baseline.output.path, 'fallback output')
+      }
       checkPayloadRef(outcome.baseline?.output, 'fallback output')
       checkPayloadRef(outcome.baseline?.receipt, 'fallback receipt')
+    } else {
+      throw new Error(`Unknown localized payload outcome status: ${String(outcome.status)}`)
     }
   }
   return bundle
+}
+
+function reconcileGuidesSourcePublicationManifest(resolvedWorkspace, finalizedOutputs) {
+  const manifestPath = path.join(resolvedWorkspace, ZH_CN_GUIDES_PUBLICATION_MANIFEST)
+  if (!fs.existsSync(manifestPath)) return false
+  const manifest = JSON.parse(readRegularBytes(resolvedWorkspace, ZH_CN_GUIDES_PUBLICATION_MANIFEST).toString('utf8'))
+  if (manifest.schemaVersion !== 1 || manifest.site !== 'zh-CN' || manifest.group !== 'guides' || !Array.isArray(manifest.files) || !Array.isArray(manifest.records)) {
+    throw new Error(`Invalid Chinese Guides source publication manifest: ${ZH_CN_GUIDES_PUBLICATION_MANIFEST}`)
+  }
+  const recordsByPath = new Map(manifest.records.map(record => [record.path, { ...record }]))
+  for (const item of finalizedOutputs) {
+    const existing = recordsByPath.get(item.path)
+    recordsByPath.set(item.path, {
+      path: item.path,
+      sha256: item.sha256,
+      docToken: existing?.docToken ?? item.docToken ?? null,
+      revisionId: existing?.revisionId ?? null,
+    })
+  }
+  const sortedPaths = [...recordsByPath.keys()].sort((left, right) => left.localeCompare(right, 'en'))
+  const updated = {
+    schemaVersion: 1,
+    site: 'zh-CN',
+    group: 'guides',
+    files: sortedPaths,
+    records: sortedPaths.map(filePath => recordsByPath.get(filePath)),
+  }
+  safeWriteAtomic(
+    resolvedWorkspace,
+    ZH_CN_GUIDES_PUBLICATION_MANIFEST,
+    Buffer.from(`${JSON.stringify(updated, null, 2)}\n`, 'utf8'),
+  )
+  return true
+}
+
+/**
+ * Stages fallback and deletion-protected localized outputs into the assembled
+ * `tmp/docs-tooling/zh-CN/guides/` (and matching BYOC) stage roots BEFORE
+ * `publish-group --stage validate / publish` so Aliyun OSS validation and
+ * atomic `guides-source-publication.json` publication include every retained page.
+ */
+function stageLocalizedFallbacksForAssembly({ workspace, bundleRoot, masterSha = null, devBaselineSha = null }) {
+  const resolvedWorkspace = path.resolve(workspace)
+  const resolvedBundleRoot = path.resolve(bundleRoot || path.join(resolvedWorkspace, LOCALIZED_BUNDLE_ROOT))
+  if (!fs.existsSync(resolvedBundleRoot)) return { staged: [] }
+
+  const loaded = loadLocalizedBundle(resolvedBundleRoot, { masterSha, devBaselineSha })
+  const { bundle, files } = loaded
+  const staged = []
+  const byocStageRoot = path.join(resolvedWorkspace, 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials')
+  const hasByocStage = fs.existsSync(byocStageRoot)
+
+  for (const outcome of bundle.outcomes) {
+    if (outcome.status !== 'fallback' || !outcome.baseline?.output) continue
+    const output = outcome.baseline.output
+    localizedBundle.assertAllowedLocalizedOutputPath(output.path, 'fallback output')
+    if (
+      output.path === 'content/zh-CN/guides/tutorials/home.md' ||
+      output.path === 'content/zh-CN/guides/tutorials/home.mdx'
+    ) {
+      throw new Error(`Refusing to overwrite externally owned Chinese Guides home: ${output.path}`)
+    }
+    const outputBytes = files.get(output.file)
+    const stagedSaas = `tmp/docs-tooling/zh-CN/guides/${output.path}`
+    localizedBundle.safeWriteUnderRoot(resolvedWorkspace, stagedSaas, outputBytes, 'staged fallback output')
+    staged.push(stagedSaas)
+
+    if (hasByocStage) {
+      const relInsideGuides = output.path.slice('content/zh-CN/guides/'.length)
+      const baselineByocPath = `content/zh-CN/byoc/${relInsideGuides}`
+      const stagedByoc = `tmp/docs-tooling/zh-CN/guides-byoc/${baselineByocPath}`
+      if (!fs.existsSync(path.join(resolvedWorkspace, stagedByoc)) && fs.existsSync(path.join(resolvedWorkspace, baselineByocPath))) {
+        const byocPayload = Buffer.from(localizedBundle.adaptFrontMatterSuffixForByoc(outputBytes.toString('utf8')), 'utf8')
+        localizedBundle.safeWriteUnderRoot(resolvedWorkspace, stagedByoc, byocPayload, 'staged BYOC fallback output')
+        staged.push(stagedByoc)
+      }
+    }
+  }
+  return { staged: [...new Set(staged)].sort() }
 }
 
 /**
@@ -707,6 +812,7 @@ function validateLocalizedPayload(payloadMap, expected = {}) {
  * - Writes succeeded/reused/fallback MDX strictly under `content/zh-CN/guides/...`
  * - Writes validated `<page>.json`, `active.json`, and `_publication.json` under
  *   `generated/zh-CN/manifests/localized-pages/guides/`
+ * - Reconciles `generated/zh-CN/manifests/guides-source-publication.json` when present
  * - Computes and writes `guides-source-snapshot-effective.json` when candidate is given.
  */
 function finalizeLocalizedPublication({ workspace, bundleRoot, candidate = null, masterSha = null, devBaselineSha = null }) {
@@ -719,6 +825,8 @@ function finalizeLocalizedPublication({ workspace, bundleRoot, candidate = null,
 
   const outputPaths = []
   const receiptPaths = []
+  const finalizedOutputs = []
+  const fallbacks = []
 
   const assertIsolatedOutputPath = targetPath => {
     if (!localized.isAllowedLocalizedGuidesOutputPath(targetPath)) {
@@ -741,12 +849,31 @@ function finalizeLocalizedPublication({ workspace, bundleRoot, candidate = null,
       safeWriteAtomic(resolvedWorkspace, outcome.receipt.path, receiptBytes)
       outputPaths.push(outcome.output.path)
       receiptPaths.push(outcome.receipt.path)
+      finalizedOutputs.push({
+        path: outcome.output.path,
+        sha256: outcome.output.sha256,
+        docToken: `zh-${outcome.page}`,
+      })
     } else if (outcome.status === 'fallback') {
       if (outcome.baseline?.output) {
         assertIsolatedOutputPath(outcome.baseline.output.path)
         const outputBytes = files.get(outcome.baseline.output.file)
         safeWriteAtomic(resolvedWorkspace, outcome.baseline.output.path, outputBytes)
         outputPaths.push(outcome.baseline.output.path)
+        finalizedOutputs.push({
+          path: outcome.baseline.output.path,
+          sha256: outcome.baseline.output.sha256,
+          docToken: outcome.baseline.active
+            ? `zh-${outcome.baseline.active.page}`
+            : outcome.baseline.previous_record?.doc_token ?? null,
+        })
+        fallbacks.push({
+          page: outcome.page,
+          page_url: outcome.page_url,
+          record_id: outcome.record_id ?? null,
+          output_path: outcome.baseline.output.path,
+          output_sha256: outcome.baseline.output.sha256,
+        })
       }
       if (outcome.baseline?.receipt) {
         const receiptBytes = files.get(outcome.baseline.receipt.file)
@@ -755,6 +882,8 @@ function finalizeLocalizedPublication({ workspace, bundleRoot, candidate = null,
       }
     }
   }
+
+  reconcileGuidesSourcePublicationManifest(resolvedWorkspace, finalizedOutputs)
 
   const activeBytes = Buffer.from(`${JSON.stringify(bundle.effective_active, null, 2)}\n`, 'utf8')
   safeWriteAtomic(resolvedWorkspace, LOCALIZED_ACTIVE_PATH, activeBytes)
@@ -781,6 +910,7 @@ function finalizeLocalizedPublication({ workspace, bundleRoot, candidate = null,
       receipt: localized.localizedReceiptPath('zh-CN', 'guides', entry.page),
       output_sha256: loaded.receiptsByPageUrl.get(entry.page_url)?.output?.sha256 ?? null,
     })),
+    ...(fallbacks.length > 0 ? { fallbacks } : {}),
   }
   safeWriteAtomic(
     resolvedWorkspace,
@@ -932,6 +1062,18 @@ async function main(argv = process.argv.slice(2)) {
     return
   }
 
+  if (operation === 'stage') {
+    const bundleRoot = args.bundle ? path.resolve(args.bundle) : path.join(workspace, LOCALIZED_BUNDLE_ROOT)
+    if (!fs.existsSync(bundleRoot)) return
+    stageLocalizedFallbacksForAssembly({
+      workspace,
+      bundleRoot,
+      masterSha: args['master-sha'] || null,
+      devBaselineSha: args['dev-baseline-sha'] || null,
+    })
+    return
+  }
+
   if (operation === 'finalize') {
     const bundleRoot = args.bundle ? path.resolve(args.bundle) : path.join(workspace, LOCALIZED_BUNDLE_ROOT)
     if (!fs.existsSync(bundleRoot)) return
@@ -974,6 +1116,7 @@ async function main(argv = process.argv.slice(2)) {
       const snapshotByRecordId = new Map(
         (candidate.records || []).filter(row => row?.record_id).map(row => [row.record_id, row]),
       )
+      const derivedPageUrls = localized.deriveLocalizedPageUrls(candidate.navigation_records)
       records = candidate.navigation_records.map(nav => {
         const snap = snapshotByRecordId.get(nav.record_id)
         const releaseChannel = snap?.release_channel
@@ -981,10 +1124,11 @@ async function main(argv = process.argv.slice(2)) {
           record_id: nav.record_id,
           base_table_id: nav.table_id,
           base_table_name: nav.table_name,
+          order: nav.order,
           base_record_index: nav.order,
           placement_type: nav.placement_type,
           ...(releaseChannel ? { base_channel: releaseChannel } : {}),
-          page_url: nav.localized_page?.page_url || snap?.page_url || nav.slug,
+          page_url: nav.localized_page?.page_url || snap?.page_url || derivedPageUrls.get(nav.record_id) || nav.slug,
           doc_link: nav.doc_link || '',
           fields: {
             'Placement Type': nav.placement_type,
@@ -1040,17 +1184,87 @@ if (require.main === module) {
 function effectiveLocalizedSnapshot(candidate, loaded) {
   const { bundle } = loaded
   const effectiveSnapshot = structuredClone(candidate)
+  const fallbackByUrl = new Map(
+    (bundle.outcomes || [])
+      .filter(item => item.status === 'fallback')
+      .map(item => [item.page_url, item]),
+  )
+  const derivedById = localized.deriveLocalizedPageUrls(effectiveSnapshot.records || [], {
+    navigationRecords: effectiveSnapshot.navigation_records || null,
+  })
+  const droppedRecordIds = new Set()
+  const restoredTokenByRecordId = new Map()
+
   if (Array.isArray(effectiveSnapshot.records)) {
-    const fallbackUrls = new Set(
-      bundle.outcomes.filter(item => item.status === 'fallback').map(item => item.page_url),
-    )
-    effectiveSnapshot.records = effectiveSnapshot.records.filter(row => {
-      const rowUrl = row.localized_page?.page_url || row.page_url || localized.recordPageUrl(row)
-      if (!fallbackUrls.has(rowUrl)) return true
-      // Keep active fallback pages (preserving their baseline active entry); drop failed brand-new pages
-      return bundle.effective_active.pages.some(entry => entry.page_url === rowUrl)
-    })
+    const nextRecords = []
+    for (const row of effectiveSnapshot.records) {
+      const rowUrl =
+        row.localized_page?.page_url ||
+        row.page_url ||
+        (row.record_id && derivedById.get(row.record_id)) ||
+        localized.recordPageUrl(row)
+      const fallback = rowUrl ? fallbackByUrl.get(rowUrl) : null
+      if (!fallback) {
+        nextRecords.push(row)
+        continue
+      }
+      // Post-activation fallback: keep active localized record (backed by baseline receipt).
+      if (bundle.effective_active.pages.some(entry => entry.page_url === rowUrl)) {
+        nextRecords.push(row)
+        continue
+      }
+      // Pre-activation fallback: restore baseline Feishu record projection when baseline output & metadata exist.
+      const prev = fallback.baseline?.previous_record
+      if (
+        fallback.baseline?.output
+        && prev?.doc_token
+        && prev?.source_file
+        && /^[0-9a-f]{64}$/.test(prev?.source_hash || '')
+      ) {
+        const restored = { ...row }
+        delete restored.source_kind
+        delete restored.localized_page
+        restored.doc_token = prev.doc_token
+        restored.node_token = prev.node_token ?? prev.doc_token
+        restored.origin_node_token = prev.origin_node_token ?? prev.node_token ?? prev.doc_token
+        restored.obj_token = prev.obj_token ?? null
+        restored.obj_type = prev.obj_type ?? null
+        restored.source_file = prev.source_file
+        restored.source_hash = prev.source_hash
+        restored.outgoing_tokens = []
+        restored.output_paths = [fallback.baseline.output.path]
+        nextRecords.push(restored)
+        if (row.record_id) restoredTokenByRecordId.set(row.record_id, prev.doc_token)
+        continue
+      }
+      // Brand-new page failure without a restorable baseline: drop from effective records and navigation.
+      if (row.record_id) droppedRecordIds.add(row.record_id)
+    }
+    effectiveSnapshot.records = nextRecords
   }
+
+  if (Array.isArray(effectiveSnapshot.navigation_records) && (droppedRecordIds.size > 0 || restoredTokenByRecordId.size > 0)) {
+    effectiveSnapshot.navigation_records = effectiveSnapshot.navigation_records
+      .filter(nav => !droppedRecordIds.has(nav.record_id))
+      .map(nav => {
+        if (!restoredTokenByRecordId.has(nav.record_id)) return nav
+        const updated = { ...nav, doc_token: restoredTokenByRecordId.get(nav.record_id) }
+        delete updated.source_kind
+        delete updated.localized_page
+        return updated
+      })
+    if (effectiveSnapshot.table_digests && typeof effectiveSnapshot.table_digests === 'object') {
+      effectiveSnapshot.table_digests = Object.fromEntries(
+        [...new Set(effectiveSnapshot.navigation_records.map(nav => nav.table_id))]
+          .sort()
+          .map(tableId => [
+            tableId,
+            sha256(JSON.stringify(effectiveSnapshot.navigation_records.filter(nav => nav.table_id === tableId))),
+          ]),
+      )
+    }
+  }
+
   return effectiveSnapshot
 }
 
@@ -1064,6 +1278,8 @@ module.exports = {
   loadLocalizedBundle,
   validateLocalizedPayload,
   effectiveLocalizedSnapshot,
+  stageLocalizedFallbacksForAssembly,
+  reconcileGuidesSourcePublicationManifest,
   finalizeLocalizedPublication,
   validateLocalizedPublication,
   promoteLocalizedSnapshot,
