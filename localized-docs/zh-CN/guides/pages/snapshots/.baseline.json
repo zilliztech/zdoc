@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "snapshots",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "snapshots",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/snapshots/snapshots.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/snapshots.json",
+    "file_sha256": "e063172ce51730dbcd6c7c5d134536b5f4bae67858e8575380696a6459df8cd2",
+    "channels": {
+      "current_sha256": "e8f9ab55d5e591ce34b7c7ab1fd468a42aab844ad5e950a0eb4737c9e6dd05f0",
+      "next_sha256": "e8f9ab55d5e591ce34b7c7ab1fd468a42aab844ad5e950a0eb4737c9e6dd05f0"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "81533a3a51de9b42a70f30aac55ce3e0e53aa2b2da013ebb1a49c6a89af77a12",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:49:01.517Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "b8b6977f529c5f1be424eb965ed4a8e405399c0030e0eca8cc96c83442e7bc6c",
+      "zh_sha256": "2b5e88f70b8b5e4dfd56dd8a7823fe7815a88abebf72bf84d446dbbd396da8f2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "snapshot-anatomy",
+      "en_sha256": "1c23eb41dc327ebd58be3af388b0a18b73e54cde09d797d6d6ec93876e777d97",
+      "zh_sha256": "9b79a39d577e36861ded0005b982fd79b9740583ade0c8e460de2c5c0aa32cc8",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "5970b59852645778479192a8fea999b7c4b2ef2a328de07573e01ccd30d6f801"
+        }
+      ]
+    },
+    {
+      "anchor": "storage-impacts-and-considerations",
+      "en_sha256": "e059cbe5e7d2931ecd82acaf53f90e760227ab71e7e153366f92e64a3136bf73",
+      "zh_sha256": "916275bad814fd4c3a7e84b948207f6f0af17143065f72bf584718a7dc609639",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limits-and-restrictions",
+      "en_sha256": "1783da820af864f7cbbf20b78f28a4943045d7f0d10c95dc5055a9db22e9c3ba",
+      "zh_sha256": "055c9068c33cf1ed9079e111d62f774f00a178076e155f31999e99b0f2e3985d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "further-readings",
+      "en_sha256": "f50316253dc35dec2ac23a454dbdcd0d2df9ce514092d0471cae45782ab02c69",
+      "zh_sha256": "406afc4e60ebd98f52a611400f56b280522a9d956ae079a3a6338a2e15e1ce92",
+      "code_blocks": []
+    }
+  ]
+}
