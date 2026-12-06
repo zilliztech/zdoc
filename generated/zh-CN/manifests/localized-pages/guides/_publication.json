@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "ccd11a374754b72fe8daf1bd681659e83d1029461201e4f0b2e5906f31b9a05d",
+  "effective_sha256": "9e43f1acd51651decc377fe36dc387ce357be6bff5f2f26a8752e809b530d75f",
   "pages": [
     {
       "page": "bitmap-index-type",
