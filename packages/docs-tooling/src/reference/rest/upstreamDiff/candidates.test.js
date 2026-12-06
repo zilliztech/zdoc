@@ -86,3 +86,18 @@ test('candidate serialization is one JSON object per line with a trailing newlin
     const text = serializeCandidateLines([{d: 'a|b', c: 'summary'}])
     assert.equal(text, '{"d":"a|b","c":"summary"}\n')
 })
+
+test('settled specs never reach the stance stage (fresh spec-divergence or ledger-external)', () => {
+    const records = buildCandidateRecords({source: 'zilliz-cloud-control-plane', entries: [
+        {id: 'zdoc-only|post /v2/x|01-things-v2.json|response||201|201|response-absent-upstream|',
+            category: 'zdoc-only', opKey: 'post /v2/x', fragment: '01-things-v2.json', scope: 'response', responseStatus: '201', field: '201',
+            change: {kind: 'response-absent-upstream'}, evidence: '', specDivergences: [{key: 'k', facts: ['HttpStatus.CREATED']}]},
+        {id: 'upstream-modified|post /v2/y|01-things-v2.json|requestBody|||dbName|schema|mirror',
+            category: 'upstream-modified', opKey: 'post /v2/y', fragment: '01-things-v2.json', scope: 'requestBody',
+            change: {kind: 'schema', key: 'mirror'}, ledgerClassification: 'external', evidence: ''},
+        {id: 'upstream-modified|post /v2/z|01-things-v2.json|operation||||deprecated|',
+            category: 'upstream-modified', opKey: 'post /v2/z', fragment: '01-things-v2.json', scope: 'operation',
+            change: {kind: 'deprecated', key: '', before: false, after: true}, evidence: ''},
+    ]})
+    assert.deepEqual(records.map(record => record.d), ['upstream-modified|post /v2/z|01-things-v2.json|operation||||deprecated|'])
+})

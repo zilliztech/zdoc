@@ -25,7 +25,7 @@ import { RealMd2md } from './md2md'
 import { createZdocContentReader } from './zdoc-content'
 import type { ZdocContentReader } from './zdoc-content'
 import { classifyPromotion, decidePromotion, promotionPageId, selectPromotionPages } from '../core/promotion'
-import type { JenkinsUatPreview, PromotionEdit, PromotionPage, PromotionPageCheck, PromotionPreview, PromotionResult, PromotionViewCheck, ReplayUatRelease, UatEvidencePreview, UatPromotionPage } from '../core/promotion'
+import type { JenkinsUatPreview, JenkinsUatPromotionResult, PromotionEdit, PromotionPage, PromotionPageCheck, PromotionPreview, PromotionResult, PromotionViewCheck, ReplayUatRelease, UatEvidencePreview, UatEvidencePromotionResult, UatPromotionPage } from '../core/promotion'
 import { canonicalBytes, compareUtf8, parseStrictJson } from '../core/updates/canonical'
 import { guidesSnapshotPath } from './guides-snapshot'
 import type { JenkinsEvidenceReader } from './jenkins-promotion-evidence'
@@ -689,15 +689,16 @@ function hasAllEnglishTargets(targets: readonly { manual: string }[]) {
   return targets.length === manuals.length && manuals.every(manual => targets.some(target => target.manual === manual.manual))
 }
 
+const evidenceHonesty = () => ({
+  imageLabels: { status: 'pending' as const },
+  operatorAcceptance: { status: 'pending' as const },
+  openUpdatePrs: { status: 'unobserved' as const },
+})
+
 function evidencePreview(input: { build: string; page?: string }) {
-  const honesty = {
-    imageLabels: { status: 'pending' as const },
-    operatorAcceptance: { status: 'pending' as const },
-    openUpdatePrs: { status: 'unobserved' as const },
-  }
   return input.page !== undefined
-    ? { schema_version: 1 as const, status: 'paused' as const, build: input.build, page: input.page, comparison: { status: 'not-run' as const }, ...honesty }
-    : { schema_version: 1 as const, status: 'paused' as const, build: input.build, pages: [] as UatPromotionPage[], ...honesty }
+    ? { schema_version: 1 as const, status: 'paused' as const, build: input.build, page: input.page, comparison: { status: 'not-run' as const }, ...evidenceHonesty() }
+    : { schema_version: 1 as const, status: 'paused' as const, build: input.build, pages: [] as UatPromotionPage[], ...evidenceHonesty() }
 }
 
 export type UatEvidenceEnvironment = {
@@ -751,6 +752,33 @@ export async function previewJenkinsUatEvidence(
   return report
 }
 
+async function evaluateMultiPageEvidence(input: PromotionRepositories, sourceSha: string, scratch: string) {
+  await requireUatHistory(input)
+  const { baseline, pages, pageReplays, track } = await collectPinnedPromotion(input, { record: { sourceSha } }, scratch)
+  const classified: UatPromotionPage[] = []
+  const toCompare: { page: PromotionPage; replay: PageReplay }[] = []
+  for (const page of pages) {
+    if (page.status === 'blocked') {
+      classified.push(page)
+    } else if (!hasAllEnglishTargets(page.targets)) {
+      classified.push({ ...page, status: 'blocked', reason: 'A UAT evidence preview requires both English Cloud and BYOC targets' })
+    } else if (page.status === 'unnecessary') {
+      classified.push(page)
+    } else {
+      classified.push(page)
+      toCompare.push({ page, replay: pageReplays.get(page.page)! })
+    }
+  }
+  const comparison = toCompare.length ? await compareUatPages(input, toCompare, baseline.dev, scratch) : undefined
+  const evaluatedPages: UatPromotionPage[] = classified.map(page => {
+    const outcome = comparison?.outcomes.get(page.page)
+    if (!outcome) return page
+    if ('reason' in outcome) return { ...page, status: 'blocked', reason: outcome.reason }
+    return { ...page, status: 'eligible', views: outcome.views }
+  })
+  return { baseline, track, pages: evaluatedPages, comparison }
+}
+
 async function compareEvidencePreview(
   input: PromotionRepositories,
   report: UatEvidencePreview | JenkinsUatPreview,
@@ -759,13 +787,12 @@ async function compareEvidencePreview(
   reobserve: () => Promise<void>,
 ) {
   let pinnedTrack: string | undefined
-  const selectedPage = 'page' in report ? report.page : undefined
   try {
-    await requireUatHistory(input)
-    const { baseline, pages, pageReplays, track } = await collectPinnedPromotion(input, { record: { sourceSha } }, scratch, selectedPage)
-    report.baseline = baseline
-    pinnedTrack = track
     if ('page' in report) {
+      await requireUatHistory(input)
+      const { baseline, pages, pageReplays, track } = await collectPinnedPromotion(input, { record: { sourceSha } }, scratch, report.page)
+      report.baseline = baseline
+      pinnedTrack = track
       const [page] = pages
       if (page.status === 'blocked') throw new Error(page.reason)
       if (!hasAllEnglishTargets(page.targets)) {
@@ -775,33 +802,16 @@ async function compareEvidencePreview(
         report.comparison = { status: 'unnecessary', lock: page.lock!, deployedNext: page.acceptedNext! }
       } else {
         const replay = pageReplays.get(report.page)!
-        const outcomes = await compareUatPages(input, [{ page, replay }], baseline.dev, scratch)
+        const { outcomes } = await compareUatPages(input, [{ page, replay }], baseline.dev, scratch)
         const outcome = outcomes.get(report.page)!
         if ('reason' in outcome) throw new Error(outcome.reason)
         report.comparison = { status: 'matched', lock: page.lock!, deployedNext: page.acceptedNext!, views: outcome.views }
       }
     } else {
-      const classified: UatPromotionPage[] = []
-      const toCompare: { page: PromotionPage; replay: PageReplay }[] = []
-      for (const page of pages) {
-        if (page.status === 'blocked') {
-          classified.push(page)
-        } else if (!hasAllEnglishTargets(page.targets)) {
-          classified.push({ ...page, status: 'blocked', reason: 'A UAT evidence preview requires both English Cloud and BYOC targets' })
-        } else if (page.status === 'unnecessary') {
-          classified.push(page)
-        } else {
-          classified.push(page)
-          toCompare.push({ page, replay: pageReplays.get(page.page)! })
-        }
-      }
-      const outcomes = toCompare.length ? await compareUatPages(input, toCompare, baseline.dev, scratch) : new Map()
-      report.pages = classified.map(page => {
-        const outcome = outcomes.get(page.page)
-        if (!outcome) return page
-        if ('reason' in outcome) return { ...page, status: 'blocked', reason: outcome.reason }
-        return { ...page, status: 'eligible', views: outcome.views }
-      })
+      const evaluated = await evaluateMultiPageEvidence(input, sourceSha, scratch)
+      report.baseline = evaluated.baseline
+      pinnedTrack = evaluated.track
+      report.pages = evaluated.pages
     }
   } catch (error) {
     if ('page' in report) {
@@ -871,7 +881,7 @@ async function compareUatPages(
   candidates: readonly { page: PromotionPage; replay: PageReplay }[],
   devSha: string,
   scratch: string,
-): Promise<Map<string, { views: PromotionViewCheck[] } | { reason: string }>> {
+) {
   const devRoot = join(scratch, 'dev')
   await exportTree(input.dev, devSha, site.content.map(source => source.sourcePath), devRoot)
   await Promise.all(manuals.map(manual => mkdir(join(devRoot, manual.root), { recursive: true })))
@@ -880,6 +890,7 @@ async function compareUatPages(
   const reader = createBuildReader(input.upstream)
   const checks = new Map<string, Awaited<ReturnType<typeof checkPage>>>()
   const outcomes = new Map<string, { views: PromotionViewCheck[] } | { reason: string }>()
+  let gatedRoutes = new Set<string>()
   try {
     for (const { page, replay } of candidates) {
       try {
@@ -893,12 +904,13 @@ async function compareUatPages(
       }
     }
     if (checks.size) {
-      const gatedRoutes = await gatedEnglishGuidesRoutes(devRoot, scratch, devReaders)
-      for (const [pageId, groupCheck] of checks) {
+      gatedRoutes = await gatedEnglishGuidesRoutes(devRoot, scratch, devReaders)
+      for (const [pageId, groupCheck] of [...checks]) {
         try {
           await checkDependencies(pageId, groupCheck.links, new Map([[pageId, groupCheck]]), devReaders, devRoot, gatedRoutes)
           outcomes.set(pageId, { views: groupCheck.check.views })
         } catch (error) {
+          checks.delete(pageId)
           outcomes.set(pageId, { reason: promotionError(error) })
         }
       }
@@ -906,7 +918,228 @@ async function compareUatPages(
   } finally {
     await reader.dispose()
   }
-  return outcomes
+  return { outcomes, checks, devRoot, devReaders, gatedRoutes }
+}
+
+export async function prepareUatEvidencePromotion(
+  input: PromotionRepositories & {
+    build: string
+    previewPath: string
+    selection: 'all-eligible' | readonly string[]
+    requestDirectories: string[]
+    uatEvidenceEnvironment: UatEvidenceEnvironment
+  },
+  scratch: string,
+): Promise<{ result: UatEvidencePromotionResult; patch?: string }> {
+  const result: UatEvidencePromotionResult = {
+    schema_version: 1,
+    observation: 'uat-evidence',
+    status: 'paused',
+    build: input.build,
+    deployment: { status: 'unavailable', reason: 'No verified release record' },
+    selected: [],
+    pages: [],
+    reasons: [],
+    ...evidenceHonesty(),
+  }
+  return prepareEvidencePromotion(input, result, '--uat-build', async () => {
+    const read = await openEnglishUatEvidence(input.build, input.requestDirectories, input.uatEvidenceEnvironment)
+    const record: ReplayUatRelease = await read()
+    const recordSha256 = sha256(canonicalBytes(record))
+    return {
+      deployment: { status: 'record-validated' as const, record, recordSha256 },
+      sourceSha: record.sourceSha,
+      reobserve: async () => {
+        if (sha256(canonicalBytes(await read())) !== recordSha256) throw new Error('Release record changed during UAT prepare')
+      },
+    }
+  }, scratch)
+}
+
+export async function prepareJenkinsUatPromotion(
+  input: PromotionRepositories & {
+    build: string
+    previewPath: string
+    selection: 'all-eligible' | readonly string[]
+  },
+  read: JenkinsEvidenceReader,
+  scratch: string,
+): Promise<{ result: JenkinsUatPromotionResult; patch?: string }> {
+  const result: JenkinsUatPromotionResult = {
+    schema_version: 1,
+    observation: 'jenkins-direct',
+    status: 'paused',
+    build: input.build,
+    deployment: { status: 'unavailable', reason: 'No verified Jenkins build' },
+    selected: [],
+    pages: [],
+    reasons: [],
+    ...evidenceHonesty(),
+  }
+  return prepareEvidencePromotion(input, result, '--jenkins-build', async () => {
+    const deployment = await read()
+    return {
+      deployment: { status: 'build-validated' as const, ...deployment },
+      sourceSha: deployment.sourceSha,
+      reobserve: async () => {
+        const current = await read()
+        if (current.buildMetadataSha256 !== deployment.buildMetadataSha256) throw new Error('Jenkins build metadata changed during UAT prepare')
+        if (current.stagesSha256 !== deployment.stagesSha256) throw new Error('Jenkins stage evidence changed during UAT prepare')
+        if (current.archiveSha256 !== deployment.archiveSha256) throw new Error('Jenkins output.json changed during UAT prepare')
+      },
+    }
+  }, scratch)
+}
+
+async function prepareEvidencePromotion<T extends UatEvidencePromotionResult | JenkinsUatPromotionResult>(
+  input: PromotionRepositories & { build: string; previewPath: string; selection: 'all-eligible' | readonly string[] },
+  result: T,
+  flag: '--uat-build' | '--jenkins-build',
+  observe: () => Promise<{ deployment: T['deployment']; sourceSha: string; reobserve: () => Promise<void> }>,
+  scratch: string,
+): Promise<{ result: T; patch?: string }> {
+  const rejectPreview = (reason: string) => {
+    result.deployment = { status: 'unavailable', reason: 'Deployment evidence was not read because the preview input was rejected' }
+    result.reasons.push(reason)
+    return { result }
+  }
+  let previewBytes: Buffer
+  let prior: unknown
+  try {
+    previewBytes = await readFile(input.previewPath)
+    result.previewSha256 = sha256(previewBytes)
+    prior = parseStrictJson(previewBytes)
+  } catch (error) {
+    return rejectPreview(promotionError(error))
+  }
+  if (!recordObject(prior) || prior.schema_version !== 1 || prior.observation !== result.observation) {
+    return rejectPreview(`Prepare with ${flag} requires a ${result.observation} preview.`)
+  }
+  if ('page' in prior || !Array.isArray(prior.pages)) {
+    return rejectPreview('Prepare requires a multi-page preview.')
+  }
+  if (prior.status !== 'preview') {
+    return rejectPreview('Preview is paused. Run preview again before preparing.')
+  }
+  if (prior.build !== input.build) {
+    return rejectPreview('Preview build does not match the requested build.')
+  }
+
+  let observed: { deployment: T['deployment']; sourceSha: string; reobserve: () => Promise<void> }
+  try {
+    observed = await observe()
+    result.deployment = observed.deployment
+  } catch (error) {
+    const reason = promotionError(error)
+    result.deployment = { status: 'unavailable', reason }
+    result.reasons.push(reason)
+    return { result }
+  }
+
+  let evaluated: Awaited<ReturnType<typeof evaluateMultiPageEvidence>>
+  try {
+    evaluated = await evaluateMultiPageEvidence(input, observed.sourceSha, scratch)
+  } catch (error) {
+    result.reasons.push(promotionError(error))
+    return { result }
+  }
+  result.baseline = evaluated.baseline
+  const freshPreview = {
+    schema_version: 1,
+    status: 'preview',
+    build: input.build,
+    pages: evaluated.pages,
+    ...evidenceHonesty(),
+    observation: result.observation,
+    deployment: observed.deployment,
+    baseline: evaluated.baseline,
+  }
+  if (!isDeepStrictEqual(prior, freshPreview)) {
+    result.reasons.push('Preview no longer matches the independently read release, baseline, and page evidence. Run preview again before preparing.')
+    return { result }
+  }
+
+  const selection = selectPromotionPages(freshPreview, input.selection)
+  result.selected = input.selection === 'all-eligible' ? selection.pages.map(page => page.page) : [...input.selection].sort(compareUtf8)
+  result.reasons = selection.reasons
+  if (selection.reasons.length) {
+    result.status = 'paused'
+    return { result }
+  }
+
+  let patch: string | undefined
+  if (selection.pages.length) {
+    const comparison = evaluated.comparison
+    const selectedChecks = new Map<string, Awaited<ReturnType<typeof checkPage>>>()
+    for (const page of selection.pages) {
+      const checked = comparison?.checks.get(page.page)
+      if (!checked) {
+        result.pages.push({ page: page.page, reason: 'Incomplete page verification check' })
+      } else {
+        selectedChecks.set(page.page, checked)
+        result.pages.push({ ...checked.check })
+      }
+    }
+    if (comparison && selectedChecks.size) {
+      for (const check of result.pages) {
+        const groupCheck = selectedChecks.get(check.page)
+        if (!groupCheck) continue
+        try {
+          await checkDependencies(check.page, groupCheck.links, selectedChecks, comparison.devReaders, comparison.devRoot, comparison.gatedRoutes)
+        } catch (error) {
+          check.reason = promotionError(error)
+        }
+      }
+    }
+    const decision = decidePromotion(result.pages, result.reasons)
+    if (decision !== 'prepared') {
+      result.status = decision
+      return { result }
+    }
+    try {
+      patch = await createPromotionPatch([...selectedChecks.values()].flatMap(check => check.edits), scratch,
+        { repository: input.master, commit: evaluated.baseline.master })
+    } catch (error) {
+      result.reasons.push(promotionError(error))
+      result.status = 'paused'
+      return { result }
+    }
+  }
+
+  try {
+    await observed.reobserve()
+  } catch (error) {
+    result.deployment = { status: 'changed', reason: promotionError(error) }
+    result.reasons.push('Deployment evidence changed during prepare')
+    result.status = 'paused'
+    return { result }
+  }
+  try {
+    const [master, dev, upstream, rereadPreview] = await Promise.all([
+      resolveCommit(input.master),
+      resolveCommit(input.dev),
+      new GitMilvusDocsReader(input.upstream).trackedHead(evaluated.track),
+      readFile(input.previewPath),
+    ])
+    await requireUatHistory(input)
+    if (!isDeepStrictEqual({ master, dev, upstream }, evaluated.baseline) || !previewBytes.equals(rereadPreview)) {
+      result.reasons.push('Pinned repositories or preview changed during prepare')
+      result.status = 'paused'
+      return { result }
+    }
+  } catch (error) {
+    result.reasons.push(promotionError(error))
+    result.status = 'paused'
+    return { result }
+  }
+
+  if (patch !== undefined) {
+    result.status = 'prepared'
+    result.patchSha256 = sha256(patch)
+    return { result, patch }
+  }
+  result.status = 'empty'
+  return { result }
 }
 
 export async function preparePromotion(input: PromotionInputs & { previewPath: string; selection: 'all-eligible' | readonly string[] }, scratch: string) {
@@ -914,9 +1147,9 @@ export async function preparePromotion(input: PromotionInputs & { previewPath: s
   const prior = parseStrictJson(bytes)
   if (recordObject(prior) && prior.observation !== 'replay') {
     const reason = prior.observation === 'jenkins-direct'
-      ? 'Prepare requires a replay preview. The Jenkins preview is read-only.'
+      ? 'Prepare requires a replay preview, not a jenkins-direct preview. Pass --jenkins-build instead.'
       : prior.observation === 'uat-evidence'
-        ? 'Prepare requires a replay preview. The UAT evidence preview is read-only.'
+        ? 'Prepare requires a replay preview, not a uat-evidence preview. Pass --uat-build instead.'
         : 'Prepare requires a replay preview.'
     const result: PromotionResult = { schema_version: 1, observation: 'replay', status: 'paused', previewSha256: sha256(bytes),
       selected: [], pages: [], reasons: [reason] }

@@ -23,18 +23,18 @@
   "19-extract-load-and-transform-v2.json": "22d968006116",
   "20-volume-operations-v2.json": "467142949b11",
   "21-project-operations-v2.json": "5fa186b3519b",
-  "22-cluster-operations-v2.json": "e39162195d58",
+  "22-cluster-operations-v2.json": "61556aadddc2",
   "23-cloud-migration-v2.json": "3b838a159f91",
-  "24-backup-and-restore-v2.json": "23458b364f70",
-  "25-metrics-and-alerts-v2.json": "8660bd661237",
-  "26-cloud-job-v2.json": "ced1a80f1f94",
+  "24-backup-and-restore-v2.json": "d43b22a2e1b9",
+  "25-metrics-and-alerts-v2.json": "da89449728e1",
+  "26-cloud-job-v2.json": "f51f5ae66f49",
   "27-invoices-v2.json": "d970a9473da2",
   "28-usage-v2.json": "846526bc2445",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
-  "30-global-clusters.json": "9cba0ce6ed90",
+  "30-global-clusters.json": "6fc8784943c1",
   "31-storage-integration-v2.json": "19edbb071c9f",
-  "32-spark-job-v2.json": "6328ca045f23",
-  "33-on-demand-cluster-operations-v2.json": "78389d95851a",
+  "32-spark-job-v2.json": "221044168af4",
+  "33-on-demand-cluster-operations-v2.json": "6b444657c8c7",
   "34-cloud-access-control-operations-v2.json": "fb6f03eed646",
   "35-cloud-api-key-operations-v2.json": "924f5feaeffb",
   "36-private-endpoint-operations-v2.json": "049729f6e45d",
@@ -31394,12 +31394,6 @@
      "schemaType": "string"
     },
     {
-     "name": "region",
-     "in": "query",
-     "required": false,
-     "schemaType": "string"
-    },
-    {
      "name": "Accept",
      "in": "header",
      "required": false,
@@ -31839,7 +31833,8 @@
        "name": "cuSize",
        "in": "body",
        "type": "integer",
-       "required": true
+       "required": false,
+       "format": "int64"
       },
       {
        "name": "labels",
@@ -32035,7 +32030,6 @@
      "required": [
       "clusterName",
       "projectId",
-      "cuSize",
       "cuType"
      ]
     }
@@ -36547,7 +36541,7 @@
        "name": "collectionStatus",
        "in": "body",
        "type": "string",
-       "required": true,
+       "required": false,
        "enum": [
         "KEEP",
         "RELEASE"
@@ -36601,8 +36595,7 @@
      "required": [
       "projectId",
       "clusterName",
-      "cuSize",
-      "collectionStatus"
+      "cuSize"
      ]
     }
    },
@@ -37235,7 +37228,7 @@
        "name": "ruleName",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "level",
@@ -37355,7 +37348,6 @@
      ],
      "required": [
       "projectId",
-      "ruleName",
       "level",
       "metricName",
       "enabled",
@@ -37754,12 +37746,6 @@
        "items": {
         "type": "string"
        }
-      },
-      {
-       "name": "metricUnit",
-       "in": "body",
-       "type": "string",
-       "required": false
       },
       {
        "name": "repeatIntervalSeconds",
@@ -38541,59 +38527,9 @@
        "type": "object",
        "fields": [
         {
-         "name": "jobId",
+         "name": "code",
          "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "type",
-         "in": "body",
-         "type": "string",
-         "required": false,
-         "enum": [
-          "IMPORT",
-          "MIGRATION",
-          "BACKUP",
-          "RESTORE",
-          "CLONE_COLLECTION"
-         ]
-        },
-        {
-         "name": "status",
-         "in": "body",
-         "type": "string",
-         "required": false,
-         "enum": [
-          "PENDING",
-          "IN_PROGRESS",
-          "SUCCESSFUL",
-          "FAILED",
-          "CANCELING"
-         ]
-        },
-        {
-         "name": "progress",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "startTime",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "endTime",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "reason",
-         "in": "body",
-         "type": "string",
+         "type": "integer",
          "required": false
         },
         {
@@ -38696,8 +38632,7 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false,
-         "format": "int32"
+         "required": false
         },
         {
          "name": "message",
@@ -38725,14 +38660,6 @@
         "endTime": "2024-07-30T17:30:50Z",
         "reason": ""
        }
-      }
-     },
-     {
-      "key": "2",
-      "summary": "failure",
-      "value": {
-       "code": 21119,
-       "message": "The apikey is illegal."
       }
      }
     ]
@@ -40012,18 +39939,6 @@
        "type": "object",
        "fields": [
         {
-         "name": "regionGroups",
-         "in": "body",
-         "type": "array",
-         "required": false,
-         "items": {
-          "type": "array",
-          "items": {
-           "type": "string"
-          }
-         }
-        },
-        {
          "name": "data",
          "in": "body",
          "type": "object",
@@ -40138,93 +40053,6 @@
       {
        "type": "object",
        "fields": [
-        {
-         "name": "count",
-         "in": "body",
-         "type": "integer",
-         "required": false
-        },
-        {
-         "name": "currentPage",
-         "in": "body",
-         "type": "integer",
-         "required": false
-        },
-        {
-         "name": "pageSize",
-         "in": "body",
-         "type": "integer",
-         "required": false
-        },
-        {
-         "name": "globalClusters",
-         "in": "body",
-         "type": "array",
-         "required": false,
-         "items": {
-          "type": "object",
-          "fields": [
-           {
-            "name": "globalClusterId",
-            "in": "body",
-            "type": "string",
-            "required": false
-           },
-           {
-            "name": "globalClusterName",
-            "in": "body",
-            "type": "string",
-            "required": false
-           },
-           {
-            "name": "projectId",
-            "in": "body",
-            "type": "string",
-            "required": false
-           },
-           {
-            "name": "regionIds",
-            "in": "body",
-            "type": "array",
-            "required": false,
-            "items": {
-             "type": "string"
-            }
-           },
-           {
-            "name": "cuType",
-            "in": "body",
-            "type": "string",
-            "required": false,
-            "enum": [
-             "Performance-optimized",
-             "Capacity-optimized",
-             "Tiered-storage"
-            ]
-           },
-           {
-            "name": "cuSize",
-            "in": "body",
-            "type": "integer",
-            "required": false
-           },
-           {
-            "name": "connectAddress",
-            "in": "body",
-            "type": "string",
-            "required": false
-           },
-           {
-            "name": "createTime",
-            "in": "body",
-            "type": "string",
-            "required": false,
-            "format": "date-time"
-           }
-          ],
-          "required": []
-         }
-        },
         {
          "name": "data",
          "in": "body",
@@ -40458,7 +40286,8 @@
        "name": "cuSize",
        "in": "body",
        "type": "integer",
-       "required": true
+       "required": false,
+       "format": "int64"
       },
       {
        "name": "primaryCluster",
@@ -40643,7 +40472,6 @@
       "globalClusterName",
       "projectId",
       "cuType",
-      "cuSize",
       "primaryCluster",
       "secondaryClusters"
      ]
@@ -40656,30 +40484,6 @@
       {
        "type": "object",
        "fields": [
-        {
-         "name": "globalClusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "username",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "password",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "jobId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
         {
          "name": "data",
          "in": "body",
@@ -40789,109 +40593,6 @@
       {
        "type": "object",
        "fields": [
-        {
-         "name": "globalClusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "globalClusterName",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "projectId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "regionIds",
-         "in": "body",
-         "type": "array",
-         "required": false,
-         "items": {
-          "type": "string"
-         }
-        },
-        {
-         "name": "cuType",
-         "in": "body",
-         "type": "string",
-         "required": false,
-         "enum": [
-          "Performance-optimized",
-          "Capacity-optimized",
-          "Tiered-storage"
-         ]
-        },
-        {
-         "name": "cuSize",
-         "in": "body",
-         "type": "integer",
-         "required": false
-        },
-        {
-         "name": "connectAddress",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "createTime",
-         "in": "body",
-         "type": "string",
-         "required": false,
-         "format": "date-time"
-        },
-        {
-         "name": "clusters",
-         "in": "body",
-         "type": "array",
-         "required": false,
-         "items": {
-          "type": "object",
-          "fields": [
-           {
-            "name": "clusterId",
-            "in": "body",
-            "type": "string",
-            "required": false
-           },
-           {
-            "name": "clusterName",
-            "in": "body",
-            "type": "string",
-            "required": false
-           },
-           {
-            "name": "regionId",
-            "in": "body",
-            "type": "string",
-            "required": false
-           },
-           {
-            "name": "role",
-            "in": "body",
-            "type": "string",
-            "required": false,
-            "enum": [
-             "PRIMARY",
-             "SECONDARY"
-            ]
-           },
-           {
-            "name": "status",
-            "in": "body",
-            "type": "string",
-            "required": false
-           }
-          ],
-          "required": []
-         }
-        },
         {
          "name": "data",
          "in": "body",
@@ -41247,54 +40948,6 @@
        "type": "object",
        "fields": [
         {
-         "name": "globalClusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "primaryClusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "primaryRegionId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "lags",
-         "in": "body",
-         "type": "array",
-         "required": false,
-         "items": {
-          "type": "object",
-          "fields": [
-           {
-            "name": "secondaryClusterId",
-            "in": "body",
-            "type": "string",
-            "required": false
-           },
-           {
-            "name": "secondaryRegionId",
-            "in": "body",
-            "type": "string",
-            "required": false
-           },
-           {
-            "name": "lagMs",
-            "in": "body",
-            "type": "integer",
-            "required": false
-           }
-          ],
-          "required": []
-         }
-        },
-        {
          "name": "data",
          "in": "body",
          "type": "object",
@@ -41472,12 +41125,6 @@
        "type": "object",
        "fields": [
         {
-         "name": "jobId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
          "name": "data",
          "in": "body",
          "type": "object",
@@ -41571,24 +41218,6 @@
       {
        "type": "object",
        "fields": [
-        {
-         "name": "globalClusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "clusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "prompt",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
         {
          "name": "data",
          "in": "body",
@@ -41707,30 +41336,6 @@
       {
        "type": "object",
        "fields": [
-        {
-         "name": "globalClusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "oldPrimaryClusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "newPrimaryClusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "jobId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
         {
          "name": "data",
          "in": "body",
@@ -41856,30 +41461,6 @@
       {
        "type": "object",
        "fields": [
-        {
-         "name": "globalClusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "oldPrimaryClusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "newPrimaryClusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "jobId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
         {
          "name": "data",
          "in": "body",
@@ -42069,12 +41650,6 @@
        "type": "object",
        "fields": [
         {
-         "name": "jobId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
          "name": "data",
          "in": "body",
          "type": "object",
@@ -42162,12 +41737,6 @@
       {
        "type": "object",
        "fields": [
-        {
-         "name": "oldGlobalClusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
         {
          "name": "data",
          "in": "body",
@@ -42301,18 +41870,6 @@
       {
        "type": "object",
        "fields": [
-        {
-         "name": "globalClusterId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "jobId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
         {
          "name": "data",
          "in": "body",
@@ -43943,19 +43500,7 @@
      "schemaType": "string"
     },
     {
-     "name": "Accept",
-     "in": "header",
-     "required": false,
-     "schemaType": "string"
-    },
-    {
      "name": "type",
-     "in": "query",
-     "required": false,
-     "schemaType": "string"
-    },
-    {
-     "name": "clusterId",
      "in": "query",
      "required": true,
      "schemaType": "string"
@@ -43965,12 +43510,6 @@
      "in": "query",
      "required": true,
      "schemaType": "string"
-    },
-    {
-     "name": "currentPage",
-     "in": "query",
-     "required": false,
-     "schemaType": "integer"
     },
     {
      "name": "pageSize",
@@ -44006,150 +43545,127 @@
    "requestBody": null,
    "response": {
     "shape": {
-     "type": "anyOf",
-     "branches": [
+     "type": "object",
+     "fields": [
       {
+       "name": "code",
+       "in": "body",
+       "type": "integer",
+       "required": false,
+       "format": "int32"
+      },
+      {
+       "name": "data",
+       "in": "body",
        "type": "object",
+       "required": [],
        "fields": [
         {
-         "name": "code",
+         "name": "total",
          "in": "body",
          "type": "integer",
          "required": false,
-         "format": "int32"
+         "format": "int64"
         },
         {
-         "name": "data",
+         "name": "items",
          "in": "body",
-         "type": "object",
-         "required": [],
-         "fields": [
-          {
-           "name": "total",
-           "in": "body",
-           "type": "integer",
-           "required": false,
-           "format": "int64"
-          },
-          {
-           "name": "items",
-           "in": "body",
-           "type": "array",
-           "required": false,
-           "items": {
-            "type": "object",
-            "fields": [
-             {
-              "name": "jobId",
-              "in": "body",
-              "type": "string",
-              "required": false
-             },
-             {
-              "name": "projectId",
-              "in": "body",
-              "type": "string",
-              "required": false
-             },
-             {
-              "name": "type",
-              "in": "body",
-              "type": "string",
-              "required": false
-             },
-             {
-              "name": "description",
-              "in": "body",
-              "type": "string",
-              "required": false
-             },
-             {
-              "name": "status",
-              "in": "body",
-              "type": "string",
-              "required": false,
-              "enum": [
-               "PENDING",
-               "PREPARING",
-               "RUNNING",
-               "SUCCEEDED",
-               "FAILED",
-               "TIMEOUT",
-               "CANCELED",
-               "CANCELLING"
-              ]
-             },
-             {
-              "name": "regionId",
-              "in": "body",
-              "type": "string",
-              "required": false
-             },
-             {
-              "name": "clusterId",
-              "in": "body",
-              "type": "string",
-              "required": false
-             },
-             {
-              "name": "createdAt",
-              "in": "body",
-              "type": "string",
-              "required": false
-             },
-             {
-              "name": "startedAt",
-              "in": "body",
-              "type": "string",
-              "required": false
-             },
-             {
-              "name": "finishedAt",
-              "in": "body",
-              "type": "string",
-              "required": false
-             },
-             {
-              "name": "durationSeconds",
-              "in": "body",
-              "type": "integer",
-              "required": false,
-              "format": "int64"
-             }
-            ],
-            "required": []
+         "type": "array",
+         "required": false,
+         "items": {
+          "type": "object",
+          "fields": [
+           {
+            "name": "jobId",
+            "in": "body",
+            "type": "string",
+            "required": false
+           },
+           {
+            "name": "projectId",
+            "in": "body",
+            "type": "string",
+            "required": false
+           },
+           {
+            "name": "type",
+            "in": "body",
+            "type": "string",
+            "required": false
+           },
+           {
+            "name": "description",
+            "in": "body",
+            "type": "string",
+            "required": false
+           },
+           {
+            "name": "status",
+            "in": "body",
+            "type": "string",
+            "required": false,
+            "enum": [
+             "PENDING",
+             "PREPARING",
+             "RUNNING",
+             "SUCCEEDED",
+             "FAILED",
+             "TIMEOUT",
+             "CANCELED",
+             "CANCELLING"
+            ]
+           },
+           {
+            "name": "regionId",
+            "in": "body",
+            "type": "string",
+            "required": false
+           },
+           {
+            "name": "clusterId",
+            "in": "body",
+            "type": "string",
+            "required": false
+           },
+           {
+            "name": "createdAt",
+            "in": "body",
+            "type": "string",
+            "required": false
+           },
+           {
+            "name": "startedAt",
+            "in": "body",
+            "type": "string",
+            "required": false
+           },
+           {
+            "name": "finishedAt",
+            "in": "body",
+            "type": "string",
+            "required": false
+           },
+           {
+            "name": "durationSeconds",
+            "in": "body",
+            "type": "integer",
+            "required": false,
+            "format": "int64"
            }
-          },
-          {
-           "name": "nextPageToken",
-           "in": "body",
-           "type": "string",
-           "required": false
-          }
-         ]
-        }
-       ],
-       "required": []
-      },
-      {
-       "type": "object",
-       "fields": [
-        {
-         "name": "code",
-         "in": "body",
-         "type": "integer",
-         "required": false
+          ],
+          "required": []
+         }
         },
         {
-         "name": "message",
+         "name": "nextPageToken",
          "in": "body",
          "type": "string",
          "required": false
         }
-       ],
-       "required": []
+       ]
       }
-     ]
+     ],
+     "required": []
     },
     "examples": [
      {
@@ -44175,14 +43691,6 @@
          }
         ]
        }
-      }
-     },
-     {
-      "key": "2",
-      "summary": "failure",
-      "value": {
-       "code": 21119,
-       "message": "The apikey is illegal."
       }
      }
     ]
@@ -44220,142 +43728,183 @@
    "requestBody": null,
    "response": {
     "shape": {
-     "type": "anyOf",
-     "branches": [
+     "type": "object",
+     "fields": [
       {
+       "name": "code",
+       "in": "body",
+       "type": "integer",
+       "required": false,
+       "format": "int32"
+      },
+      {
+       "name": "data",
+       "in": "body",
        "type": "object",
+       "required": [],
        "fields": [
         {
-         "name": "code",
-         "in": "body",
-         "type": "integer",
-         "required": false,
-         "format": "int32"
-        },
-        {
-         "name": "data",
+         "name": "result",
          "in": "body",
          "type": "object",
          "required": [],
          "fields": [
           {
-           "name": "result",
+           "name": "volumeName",
            "in": "body",
-           "type": "object",
-           "required": [],
-           "fields": [
-            {
-             "name": "volumeName",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "manifestPath",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "format",
-             "in": "body",
-             "type": "string",
-             "required": false,
-             "enum": [
-              "parquet"
-             ]
-            },
-            {
-             "name": "queryCount",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "hitCount",
-             "in": "body",
-             "type": "string",
-             "required": false
-            }
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "manifestPath",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "format",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "parquet"
            ]
           },
           {
-           "name": "progress",
+           "name": "queryCount",
            "in": "body",
-           "type": "object",
-           "required": [],
-           "fields": [
-            {
-             "name": "phase",
-             "in": "body",
-             "type": "string",
-             "required": false,
-             "enum": [
-              "DONE"
-             ]
-            },
-            {
-             "name": "queryCount",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "completedQueries",
-             "in": "body",
-             "type": "string",
-             "required": false
-            }
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "hitCount",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "progress",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "phase",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "DONE"
            ]
           },
           {
-           "name": "jobId",
+           "name": "queryCount",
            "in": "body",
            "type": "string",
            "required": false
           },
           {
-           "name": "projectId",
+           "name": "completedQueries",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "jobId",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "projectId",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "type",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "description",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "status",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "regionId",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "clusterId",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "artifact",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "volumeName",
            "in": "body",
            "type": "string",
            "required": false
           },
           {
-           "name": "type",
+           "name": "path",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "details",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "dbName",
            "in": "body",
            "type": "string",
            "required": false
           },
           {
-           "name": "description",
+           "name": "collectionName",
            "in": "body",
            "type": "string",
            "required": false
           },
           {
-           "name": "status",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "regionId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "clusterId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "artifact",
+           "name": "input",
            "in": "body",
            "type": "object",
            "required": [],
            "fields": [
+            {
+             "name": "type",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
             {
              "name": "volumeName",
              "in": "body",
@@ -44367,288 +43916,224 @@
              "in": "body",
              "type": "string",
              "required": false
+            },
+            {
+             "name": "format",
+             "in": "body",
+             "type": "string",
+             "required": false
             }
            ]
           },
           {
-           "name": "details",
+           "name": "fields",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "string"
+           }
+          },
+          {
+           "name": "columnMapping",
            "in": "body",
            "type": "object",
            "required": [],
-           "fields": [
-            {
-             "name": "dbName",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "collectionName",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "input",
-             "in": "body",
-             "type": "object",
-             "required": [],
-             "fields": [
-              {
-               "name": "type",
-               "in": "body",
-               "type": "string",
-               "required": false
-              },
-              {
-               "name": "volumeName",
-               "in": "body",
-               "type": "string",
-               "required": false
-              },
-              {
-               "name": "path",
-               "in": "body",
-               "type": "string",
-               "required": false
-              },
-              {
-               "name": "format",
-               "in": "body",
-               "type": "string",
-               "required": false
-              }
-             ]
-            },
-            {
-             "name": "fields",
-             "in": "body",
-             "type": "array",
-             "required": false,
-             "items": {
-              "type": "string"
-             }
-            },
-            {
-             "name": "columnMapping",
-             "in": "body",
-             "type": "object",
-             "required": [],
-             "fields": [],
-             "dynamic": true
-            },
-            {
-             "name": "mode",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "resourceSize",
-             "in": "body",
-             "type": "string",
-             "required": false
-            }
-           ]
+           "fields": [],
+           "dynamic": true
           },
           {
-           "name": "failureReason",
+           "name": "mode",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "resourceSize",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "failureReason",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "code",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "message",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "retryable",
+           "in": "body",
+           "type": "boolean",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "precheckReport",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "passed",
+           "in": "body",
+           "type": "boolean",
+           "required": false
+          },
+          {
+           "name": "dbName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "collectionName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "input",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "fields",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "string"
+           }
+          },
+          {
+           "name": "columnMapping",
            "in": "body",
            "type": "object",
            "required": [],
-           "fields": [
-            {
-             "name": "code",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "message",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "retryable",
-             "in": "body",
-             "type": "boolean",
-             "required": false
-            }
-           ]
+           "fields": [],
+           "dynamic": true
           },
           {
-           "name": "precheckReport",
+           "name": "requiredSourceColumns",
            "in": "body",
-           "type": "object",
-           "required": [],
-           "fields": [
-            {
-             "name": "passed",
-             "in": "body",
-             "type": "boolean",
-             "required": false
-            },
-            {
-             "name": "dbName",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "collectionName",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "input",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "fields",
-             "in": "body",
-             "type": "array",
-             "required": false,
-             "items": {
-              "type": "string"
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "string"
+           }
+          },
+          {
+           "name": "errors",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "code",
+              "in": "body",
+              "type": "string",
+              "required": false,
+              "enum": [
+               "SOURCE_COLUMN_MISSING",
+               "SOURCE_COLUMN_TYPE_MISMATCH"
+              ]
+             },
+             {
+              "name": "sourceColumn",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "targetField",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "expectedType",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "actualType",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "message",
+              "in": "body",
+              "type": "string",
+              "required": false
              }
-            },
-            {
-             "name": "columnMapping",
-             "in": "body",
-             "type": "object",
-             "required": [],
-             "fields": [],
-             "dynamic": true
-            },
-            {
-             "name": "requiredSourceColumns",
-             "in": "body",
-             "type": "array",
-             "required": false,
-             "items": {
-              "type": "string"
-             }
-            },
-            {
-             "name": "errors",
-             "in": "body",
-             "type": "array",
-             "required": false,
-             "items": {
-              "type": "object",
-              "fields": [
-               {
-                "name": "code",
-                "in": "body",
-                "type": "string",
-                "required": false,
-                "enum": [
-                 "SOURCE_COLUMN_MISSING",
-                 "SOURCE_COLUMN_TYPE_MISMATCH"
-                ]
-               },
-               {
-                "name": "sourceColumn",
-                "in": "body",
-                "type": "string",
-                "required": false
-               },
-               {
-                "name": "targetField",
-                "in": "body",
-                "type": "string",
-                "required": false
-               },
-               {
-                "name": "expectedType",
-                "in": "body",
-                "type": "string",
-                "required": false
-               },
-               {
-                "name": "actualType",
-                "in": "body",
-                "type": "string",
-                "required": false
-               },
-               {
-                "name": "message",
-                "in": "body",
-                "type": "string",
-                "required": false
-               }
-              ],
-              "required": []
-             }
-            },
-            {
-             "name": "checkedRows",
-             "in": "body",
-             "type": "integer",
-             "required": false,
-             "format": "int64"
-            }
-           ]
+            ],
+            "required": []
+           }
           },
           {
-           "name": "createdAt",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "submittedAt",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "startedAt",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "finishedAt",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "durationSeconds",
+           "name": "checkedRows",
            "in": "body",
            "type": "integer",
            "required": false,
            "format": "int64"
           }
          ]
-        }
-       ],
-       "required": []
-      },
-      {
-       "type": "object",
-       "fields": [
-        {
-         "name": "code",
-         "in": "body",
-         "type": "integer",
-         "required": false
         },
         {
-         "name": "message",
+         "name": "createdAt",
          "in": "body",
          "type": "string",
          "required": false
+        },
+        {
+         "name": "submittedAt",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "startedAt",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "finishedAt",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "durationSeconds",
+         "in": "body",
+         "type": "integer",
+         "required": false,
+         "format": "int64"
         }
-       ],
-       "required": []
+       ]
       }
-     ]
+     ],
+     "required": []
     },
     "examples": [
      {
@@ -44675,14 +44160,6 @@
         "submittedAt": "2026-05-20T10:00:30Z",
         "projectId": "proj-xxxxxxxxxxxxxxxxxxxx"
        }
-      }
-     },
-     {
-      "key": "2",
-      "summary": "failure",
-      "value": {
-       "code": 21119,
-       "message": "The apikey is illegal."
       }
      }
     ]
@@ -44780,7 +44257,10 @@
          "name": "type",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": true,
+         "enum": [
+          "volume"
+         ]
         },
         {
          "name": "volumeName",
@@ -44798,25 +44278,23 @@
          "name": "format",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "parquet",
+          "json",
+          "lance",
+          "csv"
+         ]
         },
         {
          "name": "writeMode",
          "in": "body",
          "type": "string",
-         "required": false
-        },
-        {
-         "name": "dbName",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "collectionName",
-         "in": "body",
-         "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "ERROR_IF_EXISTS",
+          "OVERWRITE"
+         ]
         }
        ]
       },
@@ -44834,7 +44312,10 @@
          "name": "type",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": true,
+         "enum": [
+          "volume"
+         ]
         },
         {
          "name": "volumeName",
@@ -44852,25 +44333,23 @@
          "name": "format",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "parquet",
+          "json",
+          "lance",
+          "csv"
+         ]
         },
         {
          "name": "writeMode",
          "in": "body",
          "type": "string",
-         "required": false
-        },
-        {
-         "name": "dbName",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "collectionName",
-         "in": "body",
-         "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "ERROR_IF_EXISTS",
+          "OVERWRITE"
+         ]
         }
        ]
       },
@@ -44994,7 +44473,7 @@
        "name": "regionId",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": true
       },
       {
        "name": "input",
@@ -45010,7 +44489,10 @@
          "name": "type",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": true,
+         "enum": [
+          "volume"
+         ]
         },
         {
          "name": "volumeName",
@@ -45028,25 +44510,23 @@
          "name": "format",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "parquet",
+          "json",
+          "lance",
+          "csv"
+         ]
         },
         {
          "name": "writeMode",
          "in": "body",
          "type": "string",
-         "required": false
-        },
-        {
-         "name": "dbName",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "collectionName",
-         "in": "body",
-         "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "ERROR_IF_EXISTS",
+          "OVERWRITE"
+         ]
         }
        ]
       },
@@ -45064,7 +44544,10 @@
          "name": "type",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": true,
+         "enum": [
+          "volume"
+         ]
         },
         {
          "name": "volumeName",
@@ -45082,25 +44565,23 @@
          "name": "format",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "parquet",
+          "json",
+          "lance",
+          "csv"
+         ]
         },
         {
          "name": "writeMode",
          "in": "body",
          "type": "string",
-         "required": false
-        },
-        {
-         "name": "dbName",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "collectionName",
-         "in": "body",
-         "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "ERROR_IF_EXISTS",
+          "OVERWRITE"
+         ]
         }
        ]
       },
@@ -45121,7 +44602,7 @@
        "name": "primaryKeyField",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": true
       },
       {
        "name": "keepBy",
@@ -45130,7 +44611,12 @@
        "required": false
       }
      ],
-     "required": []
+     "required": [
+      "regionId",
+      "input",
+      "output",
+      "primaryKeyField"
+     ]
     }
    },
    "response": null,
@@ -45179,7 +44665,7 @@
        "name": "regionId",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": true
       },
       {
        "name": "input",
@@ -45195,7 +44681,10 @@
          "name": "type",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": true,
+         "enum": [
+          "volume"
+         ]
         },
         {
          "name": "volumeName",
@@ -45213,25 +44702,23 @@
          "name": "format",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "parquet",
+          "json",
+          "lance",
+          "csv"
+         ]
         },
         {
          "name": "writeMode",
          "in": "body",
          "type": "string",
-         "required": false
-        },
-        {
-         "name": "dbName",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "collectionName",
-         "in": "body",
-         "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "ERROR_IF_EXISTS",
+          "OVERWRITE"
+         ]
         }
        ]
       },
@@ -45249,7 +44736,10 @@
          "name": "type",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": true,
+         "enum": [
+          "volume"
+         ]
         },
         {
          "name": "volumeName",
@@ -45267,25 +44757,23 @@
          "name": "format",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "parquet",
+          "json",
+          "lance",
+          "csv"
+         ]
         },
         {
          "name": "writeMode",
          "in": "body",
          "type": "string",
-         "required": false
-        },
-        {
-         "name": "dbName",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "collectionName",
-         "in": "body",
-         "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "ERROR_IF_EXISTS",
+          "OVERWRITE"
+         ]
         }
        ]
       },
@@ -45312,7 +44800,7 @@
        "name": "vectorField",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": true
       },
       {
        "name": "keepBy",
@@ -45324,7 +44812,11 @@
        "name": "metric",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": true,
+       "enum": [
+        "cosine",
+        "l2"
+       ]
       },
       {
        "name": "similarityThreshold",
@@ -45334,16 +44826,14 @@
        "format": "double"
       },
       {
-       "name": "numClusters",
-       "in": "body",
-       "type": "integer",
-       "required": false
-      },
-      {
        "name": "outputMode",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": false,
+       "enum": [
+        "map",
+        "deduped_rows"
+       ]
       },
       {
        "name": "targetDedupRate",
@@ -45353,7 +44843,13 @@
        "format": "double"
       }
      ],
-     "required": []
+     "required": [
+      "regionId",
+      "input",
+      "output",
+      "vectorField",
+      "metric"
+     ]
     }
    },
    "response": null,
@@ -45418,7 +44914,10 @@
          "name": "type",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": true,
+         "enum": [
+          "volume"
+         ]
         },
         {
          "name": "volumeName",
@@ -45436,25 +44935,23 @@
          "name": "format",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "parquet",
+          "json",
+          "lance",
+          "csv"
+         ]
         },
         {
          "name": "writeMode",
          "in": "body",
          "type": "string",
-         "required": false
-        },
-        {
-         "name": "dbName",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "collectionName",
-         "in": "body",
-         "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "ERROR_IF_EXISTS",
+          "OVERWRITE"
+         ]
         }
        ]
       },
@@ -45472,7 +44969,10 @@
          "name": "type",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": true,
+         "enum": [
+          "volume"
+         ]
         },
         {
          "name": "volumeName",
@@ -45490,25 +44990,23 @@
          "name": "format",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "parquet",
+          "json",
+          "lance",
+          "csv"
+         ]
         },
         {
          "name": "writeMode",
          "in": "body",
          "type": "string",
-         "required": false
-        },
-        {
-         "name": "dbName",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "collectionName",
-         "in": "body",
-         "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "ERROR_IF_EXISTS",
+          "OVERWRITE"
+         ]
         }
        ]
       },
@@ -45529,7 +45027,7 @@
        "name": "primaryKeyField",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": false
       },
       {
        "name": "vectorField",
@@ -45541,7 +45039,11 @@
        "name": "metric",
        "in": "body",
        "type": "string",
-       "required": true
+       "required": true,
+       "enum": [
+        "cosine",
+        "l2"
+       ]
       },
       {
        "name": "numClusters",
@@ -45553,7 +45055,8 @@
      ],
      "required": [
       "regionId",
-      "primaryKeyField",
+      "input",
+      "output",
       "vectorField",
       "numClusters",
       "metric"
@@ -45606,7 +45109,7 @@
        "name": "regionId",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": true
       },
       {
        "name": "input",
@@ -45622,7 +45125,10 @@
          "name": "type",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": true,
+         "enum": [
+          "volume"
+         ]
         },
         {
          "name": "volumeName",
@@ -45640,25 +45146,23 @@
          "name": "format",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "parquet",
+          "json",
+          "lance",
+          "csv"
+         ]
         },
         {
          "name": "writeMode",
          "in": "body",
          "type": "string",
-         "required": false
-        },
-        {
-         "name": "dbName",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "collectionName",
-         "in": "body",
-         "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "ERROR_IF_EXISTS",
+          "OVERWRITE"
+         ]
         }
        ]
       },
@@ -45676,7 +45180,10 @@
          "name": "type",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": true,
+         "enum": [
+          "volume"
+         ]
         },
         {
          "name": "volumeName",
@@ -45694,25 +45201,23 @@
          "name": "format",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "parquet",
+          "json",
+          "lance",
+          "csv"
+         ]
         },
         {
          "name": "writeMode",
          "in": "body",
          "type": "string",
-         "required": false
-        },
-        {
-         "name": "dbName",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "collectionName",
-         "in": "body",
-         "type": "string",
-         "required": false
+         "required": false,
+         "enum": [
+          "ERROR_IF_EXISTS",
+          "OVERWRITE"
+         ]
         }
        ]
       },
@@ -45739,7 +45244,7 @@
        "name": "vectorField",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": true
       },
       {
        "name": "outputWithFeatures",
@@ -45755,7 +45260,12 @@
        "format": "int32"
       }
      ],
-     "required": []
+     "required": [
+      "regionId",
+      "input",
+      "output",
+      "vectorField"
+     ]
     }
    },
    "response": null,
@@ -45798,7 +45308,7 @@
        "name": "clusterId",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": true
       },
       {
        "name": "dbName",
@@ -45857,7 +45367,9 @@
        "format": "int64"
       }
      ],
-     "required": []
+     "required": [
+      "clusterId"
+     ]
     }
    },
    "response": null,
@@ -45900,7 +45412,7 @@
        "name": "clusterId",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": true
       },
       {
        "name": "dbName",
@@ -45953,7 +45465,9 @@
        "format": "int64"
       }
      ],
-     "required": []
+     "required": [
+      "clusterId"
+     ]
     }
    },
    "response": null,
@@ -46014,7 +45528,7 @@
    "requestBody": null,
    "response": {
     "shape": {
-     "type": "oneOf",
+     "type": "anyOf",
      "branches": [
       {
        "type": "object",
@@ -46098,19 +45612,17 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "message",
          "in": "body",
          "type": "string",
-         "required": true
+         "required": false
         }
        ],
-       "required": [
-        "code",
-        "message"
-       ]
+       "required": []
       }
      ]
     },
@@ -46133,14 +45645,6 @@
         ],
         "truncated": false
        }
-      }
-     },
-     {
-      "key": "2",
-      "summary": "failure",
-      "value": {
-       "code": 1800,
-       "message": "User hasn't authenticated"
       }
      }
     ]
@@ -46430,133 +45934,7 @@
      ]
     }
    },
-   "response": {
-    "shape": {
-     "type": "oneOf",
-     "branches": [
-      {
-       "type": "object",
-       "fields": [
-        {
-         "name": "code",
-         "in": "body",
-         "type": "integer",
-         "required": false
-        },
-        {
-         "name": "data",
-         "in": "body",
-         "type": "object",
-         "required": [],
-         "fields": [
-          {
-           "name": "jobId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "projectId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "type",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "description",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "status",
-           "in": "body",
-           "type": "string",
-           "required": false,
-           "enum": [
-            "PENDING",
-            "PREPARING",
-            "RUNNING",
-            "SUCCEEDED",
-            "FAILED",
-            "TIMEOUT",
-            "CANCELED",
-            "CANCELLING"
-           ]
-          },
-          {
-           "name": "regionId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "clusterId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "createdAt",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "startedAt",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "finishedAt",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "durationSeconds",
-           "in": "body",
-           "type": "integer",
-           "required": false,
-           "format": "int64"
-          }
-         ]
-        }
-       ],
-       "required": []
-      },
-      {
-       "type": "object",
-       "fields": [
-        {
-         "name": "code",
-         "in": "body",
-         "type": "integer",
-         "required": true,
-         "format": "int32"
-        },
-        {
-         "name": "message",
-         "in": "body",
-         "type": "string",
-         "required": true
-        }
-       ],
-       "required": [
-        "code",
-        "message"
-       ]
-      }
-     ]
-    },
-    "examples": null
-   },
+   "response": null,
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
   {
@@ -46602,7 +45980,7 @@
        "name": "regionId",
        "in": "body",
        "type": "string",
-       "required": false
+       "required": true
       },
       {
        "name": "input",
@@ -46739,156 +46117,13 @@
        "dynamic": true
       }
      ],
-     "required": []
+     "required": [
+      "regionId",
+      "artifact"
+     ]
     }
    },
-   "response": {
-    "shape": {
-     "type": "oneOf",
-     "branches": [
-      {
-       "type": "object",
-       "fields": [
-        {
-         "name": "code",
-         "in": "body",
-         "type": "integer",
-         "required": false,
-         "format": "int32"
-        },
-        {
-         "name": "data",
-         "in": "body",
-         "type": "object",
-         "required": [],
-         "fields": [
-          {
-           "name": "jobId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "projectId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "type",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "description",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "status",
-           "in": "body",
-           "type": "string",
-           "required": false,
-           "enum": [
-            "PENDING",
-            "PREPARING",
-            "RUNNING",
-            "SUCCEEDED",
-            "FAILED",
-            "TIMEOUT",
-            "CANCELED",
-            "CANCELLING"
-           ]
-          },
-          {
-           "name": "regionId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "clusterId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "createdAt",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "startedAt",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "finishedAt",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "durationSeconds",
-           "in": "body",
-           "type": "integer",
-           "required": false,
-           "format": "int64"
-          }
-         ]
-        }
-       ],
-       "required": []
-      },
-      {
-       "type": "object",
-       "fields": [
-        {
-         "name": "code",
-         "in": "body",
-         "type": "integer",
-         "required": true
-        },
-        {
-         "name": "message",
-         "in": "body",
-         "type": "string",
-         "required": true
-        }
-       ],
-       "required": [
-        "code",
-        "message"
-       ]
-      }
-     ]
-    },
-    "examples": [
-     {
-      "key": "1",
-      "summary": "success",
-      "value": {
-       "code": 0,
-       "data": {
-        "jobId": "job-03e1eefbd82dmo2oeb8pe2",
-        "status": "PENDING"
-       }
-      }
-     },
-     {
-      "key": "2",
-      "summary": "failure",
-      "value": {
-       "code": 1800,
-       "message": "User hasn't authenticated"
-      }
-     }
-    ]
-   },
+   "response": null,
    "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
   },
   {
@@ -47793,12 +47028,6 @@
     },
     {
      "name": "Authorization",
-     "in": "header",
-     "required": true,
-     "schemaType": "string"
-    },
-    {
-     "name": "OrgId",
      "in": "header",
      "required": true,
      "schemaType": "string"

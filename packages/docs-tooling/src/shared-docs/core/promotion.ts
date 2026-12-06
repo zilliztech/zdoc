@@ -46,7 +46,10 @@ export function classifyPromotion(page: Omit<PromotionPage, 'status'>): Promotio
 
 export const promotionPageId = (value: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value !== 'active' && value !== 'all-eligible'
 
-export function selectPromotionPages(preview: PromotionPreview, selection: 'all-eligible' | readonly string[]) {
+export function selectPromotionPages<T extends PromotionPage>(
+  preview: { pages: readonly T[] },
+  selection: 'all-eligible' | readonly string[],
+): { pages: T[]; reasons: string[] } {
   const eligible = preview.pages.filter(page => page.status === 'eligible')
   if (selection === 'all-eligible') return { pages: eligible, reasons: [] }
   const requested = new Set(selection)
@@ -100,9 +103,13 @@ type UatGuidesPreview = UatGuidesSinglePagePreview | UatGuidesMultiPagePreview
 
 type UatEvidenceFailure = { status: 'unavailable' | 'changed'; reason: string }
 
+export type UatEvidenceDeployment =
+  | { status: 'record-validated'; record: ReplayUatRelease; recordSha256: string }
+  | UatEvidenceFailure
+
 export type UatEvidencePreview = UatGuidesPreview & {
   observation: 'uat-evidence'
-  deployment: { status: 'record-validated'; record: ReplayUatRelease; recordSha256: string } | UatEvidenceFailure
+  deployment: UatEvidenceDeployment
 }
 
 export interface JenkinsUatDeployment {
@@ -118,9 +125,13 @@ export interface JenkinsUatDeployment {
   finalDeployedDigest: string
 }
 
+export type JenkinsUatDeploymentResult =
+  | ({ status: 'build-validated' } & JenkinsUatDeployment)
+  | UatEvidenceFailure
+
 export type JenkinsUatPreview = UatGuidesPreview & {
   observation: 'jenkins-direct'
-  deployment: ({ status: 'build-validated' } & JenkinsUatDeployment) | UatEvidenceFailure
+  deployment: JenkinsUatDeploymentResult
 }
 
 export interface PromotionPageCheck {
@@ -143,6 +154,33 @@ export interface PromotionResult {
   reasons: string[]
   patchSha256?: string
 }
+
+interface UatGuidesPromotionResultBase {
+  schema_version: 1
+  status: 'prepared' | 'empty' | 'paused'
+  build: string
+  previewSha256?: string
+  baseline?: PromotionPreview['baseline']
+  selected: string[]
+  pages: PromotionPageCheck[]
+  reasons: string[]
+  patchSha256?: string
+  imageLabels: { status: 'pending' }
+  operatorAcceptance: { status: 'pending' }
+  openUpdatePrs: { status: 'unobserved' }
+}
+
+export interface UatEvidencePromotionResult extends UatGuidesPromotionResultBase {
+  observation: 'uat-evidence'
+  deployment: UatEvidenceDeployment
+}
+
+export interface JenkinsUatPromotionResult extends UatGuidesPromotionResultBase {
+  observation: 'jenkins-direct'
+  deployment: JenkinsUatDeploymentResult
+}
+
+export type GuidesPromotionResult = PromotionResult | UatEvidencePromotionResult | JenkinsUatPromotionResult
 
 export function decidePromotion(pages: readonly PromotionPageCheck[], reasons: readonly string[]) {
   if (reasons.length || pages.some(page => page.reason)) return 'paused'

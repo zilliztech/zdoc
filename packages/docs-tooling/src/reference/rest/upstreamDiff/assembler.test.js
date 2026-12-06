@@ -640,3 +640,37 @@ test('the citation gate stays inert without adjudications and never gates skips'
     const {reports} = assembleChangeSet({diffDocument: diffDocument(), decisions: [{diffEntryId: DB_NAME_CONSTRAINT_ID, action: 'skip', reason: 'human review requested'}], fragmentLoader: name => FRAGMENTS.get(name), adjudications: doc})
     assert.deepEqual(reports.adjudicationDeviations, [])
 })
+
+test('settled lanes report once instead of assembling, and reject stances', () => {
+    const diffDocument = {source: 'zilliz-cloud-control-plane', publicationTarget: 'zilliz', entries: [
+        {id: 'zdoc-only|post /v2/x|01-things-v2.json|response||201|201|response-absent-upstream|',
+            category: 'zdoc-only', opKey: 'post /v2/x', fragment: '01-things-v2.json', scope: 'response', responseStatus: '201', field: '201',
+            change: {kind: 'response-absent-upstream', before: null, after: null}, evidence: '', freshness: 'standing',
+            specDivergences: [{key: 'zilliz-cloud-control-plane|post /v2/x|response||201|201', facts: ['HttpStatus.CREATED'],
+                upstreamIssue: 'https://github.com/zilliztech/zilliz-cloud/issues/1', decidedAt: '2026-12-06', decidedBy: 'code-verification'}]},
+        {id: 'upstream-modified|post /v2/y|01-things-v2.json|requestBody|||dbName|schema|mirror',
+            category: 'upstream-modified', opKey: 'post /v2/y', fragment: '01-things-v2.json', scope: 'requestBody', field: 'dbName',
+            change: {kind: 'schema', key: 'mirror', before: null, after: {type: 'string'}}, evidence: '', freshness: 'new',
+            ledgerClassification: 'external'},
+    ]}
+    const fragmentLoader = () => ({openapi: '3.0.1', paths: {}})
+    const {changeSet, reports} = assembleChangeSet({diffDocument, decisions: [], fragmentLoader, ledger: {schemaVersion: '1.0', entries: [
+        {source: 'zilliz-cloud-control-plane', opKey: 'post /v2/y', classification: 'external', decidedAt: '2026-10-28', reason: 'bootstrap'},
+    ]}})
+    assert.equal(changeSet.entries.length, 0)
+    assert.equal(reports.specDivergences.length, 1)
+    assert.equal(reports.specDivergences[0].freshness, 'standing')
+    assert.equal(reports.specDivergences[0].divergences[0].upstreamIssue, 'https://github.com/zilliztech/zilliz-cloud/issues/1')
+    assert.equal(reports.externalOperations.length, 1)
+    assert.equal(reports.externalOperations[0].opKey, 'post /v2/y')
+    assert.equal(reports.externalOperations[0].entries, 1)
+    assert.equal(reports.externalOperations[0].fresh, 1)
+    assert.equal(reports.externalOperations[0].ledgerDecidedAt, '2026-10-28')
+    assert.equal(reports.pendingConfirmation.length, 0)
+    assert.equal(reports.deletions.length, 0)
+
+    assert.throws(
+        () => assembleChangeSet({diffDocument, decisions: [{diffEntryId: 'zdoc-only|post /v2/x|01-things-v2.json|response||201|201|response-absent-upstream|', action: 'skip', reason: 'local truth'}], fragmentLoader}),
+        /REST_UPSTREAM_ASSEMBLE_SETTLED_STANCE/,
+    )
+})

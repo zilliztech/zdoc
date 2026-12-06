@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "page_id": "insert-entities",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "insert-entities",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/insert-and-delete/insert-entities.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/insert-entities.json",
+    "file_sha256": "ba2d6b422b65abacc6e48b5b3fd8e8765bfbf921c747a37f0abd43c76a071920",
+    "channels": {
+      "current_sha256": "1c6fbe012aac9ad56554cfae0c5b823fb9317fe1a06f1ee30c5cbf499bf00288",
+      "next_sha256": "1c6fbe012aac9ad56554cfae0c5b823fb9317fe1a06f1ee30c5cbf499bf00288"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "42897f5ddd966c68e35aa72471f75126f8ee0d3334ed1bc464f14b81f203a363",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:44:04.349Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "57066f90c92327aa961f98b63deec2b58ecd389bdcfbf8069bbb47f3c6720d9c",
+      "zh_sha256": "b05f6f08cc86754cdf392d3b6a5b8a545d50ac00823dfd34af6d12e47759467f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "70518409588dfda929597941409c3b3e3b491c2e194f0a481b087c9e34ff548c",
+      "zh_sha256": "7c2daa7824157351d42f057fbb767bace00d7cd5e589df34d9135d8bb0ce4d14",
+      "code_blocks": []
+    },
+    {
+      "anchor": "insert-entities-into-a-collection",
+      "en_sha256": "4640946fb7f3666a7be5a912564902326c3e4308f07340b40e9198a14bdbe62a",
+      "zh_sha256": "ba7d718f76d5cc6f29070f72a2e2a9dd236a7b2a0a2f3eae161180addd12bc8d",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "185e6a908986f17dd598953a29ae0afe4e9e9d84de215cc170e4dc5b14c015d4"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "180be31a3f013de3f3cf8a70c80684ae7c10d5a9389fdeaddad38c5e32236544"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "31220cc4ba63f06c339f1f993d298a6b62282feed9cce41c36501c87555242a3"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "a6d0a13ab439b947abe031636daa9c1e762aaeac29f755df7c82c08cfc523c90"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": false,
+          "en_sha256": "9385e360b95e7a06f367c6c8dd084eb56bc280d757dc3d91e9ed7bc00a95cde7"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "345cdbd5e1ea1bbffd54d082471d0ecbe5cb666c425defdf0f564299bddb6b0f"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": true,
+          "en_sha256": "bf80bca754ac477b19a04ddd8ca19ac2aa25cdcd93fd48259c07830b8ac68327"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "07adf6797cab4f1d5eae52d478687f2f7aa00efbbabae84e2467c48c9d618b15"
+        }
+      ]
+    },
+    {
+      "anchor": "insert-entities-into-a-partition",
+      "en_sha256": "aeff18ad8de3492faf47c612be8beeafe236dd7750417567b0ac223a60ca6166",
+      "zh_sha256": "3273b9ee63ee9b02a8049de11148e824c99b8f75f4b39b463dbe85ad6ccc846c",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "651af64531dc1ecf2dd874cf6a9ec6893ee7c4001f7cf2d233033b6e4f43cae1"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "047b2055333b0b25f43b2026abdfba43f0a6f7664146ec65075e2388ac530c95"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "3c1d29bdc8c01ab460bbf238260d1cd85e83224b7b8a8a0362bd7538bcef92a7"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": true,
+          "en_sha256": "94d793a30b9755adbe444b4cba50ca8f3248523aaa8c4aa55075b9c846b53734"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "f0b4f162c9cf5bc4ffbb1184c23033cb0c7d667450b9ca216df0cd17c532735e"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "9169246e0f19baa72c1dc6c0d644b214cbb5333df52f2a30159a24d6d2493bb8"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": true,
+          "en_sha256": "6de508b6e758f09f43318cb7a5a04efcfab602bb38a4747b0f7ae1b4bb5ba4e1"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "25292895e58a457b44e136bf41927620dfe77ce826c8a6d33025350eeff1a86f"
+        }
+      ]
+    }
+  ]
+}
