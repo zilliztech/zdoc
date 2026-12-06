@@ -50,11 +50,12 @@ function stage(t, shardIndex = 2) {
   return {workspace, temp, shardRoot, env: {...validEnv, BATCH_SHARD_INDEX: String(shardIndex), GITHUB_WORKSPACE: workspace, RUNNER_TEMP: temp}}
 }
 
-test('binds shard context strictly to workflow_dispatch master prepare_batch_shard', () => {
+test('binds shard context strictly to schedule or workflow_dispatch master prepare_batch_shard', () => {
   assert.deepEqual(shardContext(validEnv), {master, run, shardIndex: 2, shardCount: 5, session, devSha, sourceSha})
+  assert.deepEqual(shardContext({...validEnv, GITHUB_EVENT_NAME: 'schedule'}), {master, run, shardIndex: 2, shardCount: 5, session, devSha, sourceSha})
   for (const [key, value] of Object.entries({
     GITHUB_JOB: 'prepare_batch',
-    GITHUB_EVENT_NAME: 'schedule',
+    GITHUB_EVENT_NAME: 'pull_request',
     GITHUB_RUN_ATTEMPT: '2',
     GITHUB_REF_PROTECTED: 'false',
     BATCH_SHARD_INDEX: '5',
