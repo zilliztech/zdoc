@@ -54,7 +54,6 @@ For more information, please refer to [Primary Field & AutoId](./primary-field-a
 
 ## Index\{#index}
 
-
 Creating indexes on specific fields improves search efficiency. You are advised to create indexes for all the fields your service relies on, among which indexes on vector fields are mandatory.
 
 On Zilliz Cloud, `AUTOINDEX` is the only applicable index type for the vector fields in collections. For more details, refer to [AUTOINDEX Explained](./autoindex-explained).
@@ -105,11 +104,23 @@ For more information about searches and queries, refer to the articles in the Se
 
 In addition, Zilliz Cloud also provides enhancements to improve search performance and efficiency. They are disabled by default, and you can enable and use them according to your service requirements. They are
 
+<NextChannel action="exclude">
+
 - [Use Partition Key](./use-partition-key)
 
 - [Use mmap](./use-mmap)
 
 - [Clustering Compaction](https://milvus.io/docs/clustering-compaction.md)
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- [Use Partition Key](./use-partition-key)
+
+- [Use mmap](./use-mmap)
+
+</NextChannel>
 
 ## Partition\{#partition}
 
@@ -138,7 +149,6 @@ You can set functions for Zilliz Cloud to derive fields upon collection creation
 ## Consistency Level\{#consistency-level}
 
 Distributed database systems usually use the consistency level to define the data sameness across data nodes and replicas. You can set separate consistency levels when you create a collection or conduct similarity searches within the collection. The applicable consistency levels are **Strong**, **Bounded Staleness**, **Session**, and **Eventually**.
-
 
 For details on these consistency levels, refer to [Consistency Level](./consistency-level).
 
