@@ -103,7 +103,7 @@ jobs:
 
       # Reproducibility gate: re-extract the pinned commit and require the
       # committed skeleton to match it exactly. A mismatch means the gap list
-      # was derived from a stale or hand-edited baseline. Runs after a drift
+      # was derived from a stale or hand-edited baseline. Runs after a scan
       # failure too, so the evidence covers the whole lane.
       - name: Verify skeleton and refresh the gap list
         if: ${{ always() }}

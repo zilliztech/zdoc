@@ -37,8 +37,8 @@ The watchdog uploads `cli-upstream-drift-<run_id>` (14 days) containing:
 
 The same `.md` files are appended to the run's step summary. Drift does **not**
 turn the job red (design/14 §3.3): read the report and the plan instead of the
-check mark. A red watchdog means the scan or the skeleton verification failed —
-that is the error signal.
+check mark. A red watchdog means the scan, the dispatch, or the skeleton
+verification failed — that is the error signal.
 
 ### Plan reasons
 

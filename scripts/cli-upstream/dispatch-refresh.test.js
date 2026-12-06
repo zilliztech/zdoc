@@ -123,7 +123,9 @@ test('a drifting release is dispatchable and the plan carries the v2 envelope', 
         assert.equal(source.dispatchable, true)
         assert.equal(source.reason, 'drift-with-no-open-refresh-pr')
         assert.match(summary, /1 dispatchable/)
-        assert.match(fs.readFileSync(path.join(dir, 'dispatch-plan.md'), 'utf8'), /^## CLI upstream auto-refresh dispatch — /m)
+        const markdown = fs.readFileSync(path.join(dir, 'dispatch-plan.md'), 'utf8')
+        assert.match(markdown, /^## CLI upstream auto-refresh dispatch — /m)
+        assert.match(markdown, /release `2\.0\.5` -> `2\.0\.6`/)
         assert.doesNotThrow(() => validatePlan(plan))
     } finally {
         fs.rmSync(dir, {recursive: true, force: true})
@@ -138,6 +140,7 @@ test('a current pin never dispatches', async () => {
         })
         assert.equal(plan.sources[0].dispatchable, false)
         assert.equal(plan.sources[0].reason, 'no-drift')
+        assert.match(fs.readFileSync(path.join(dir, 'dispatch-plan.md'), 'utf8'), /release `2\.0\.5` current/)
     } finally {
         fs.rmSync(dir, {recursive: true, force: true})
     }
@@ -254,7 +257,7 @@ test('malformed reports fail closed before any GitHub call', async () => {
         const cases = [
             {report: {...watchdogReport(), schemaVersion: '1.0'}, error: /schemaVersion must be 2\.0/},
             {report: watchdogReport([reportSource({id: 'zilliz-sdk'})]), error: /absent from the lock/},
-            {report: watchdogReport([reportSource({drift: {kind: 'new-release', from: '2.0.5'}})]), error: /no target release/},
+            {report: watchdogReport([reportSource({drift: {kind: 'new-release', from: '2.0.5'}})]), error: /no from\/to release pair/},
         ]
         for (const [index, {report, error}] of cases.entries()) {
             const reportPath = writeJson(dir, `bad-report-${index}.json`, report)

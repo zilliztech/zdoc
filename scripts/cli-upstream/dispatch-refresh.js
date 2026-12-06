@@ -42,8 +42,11 @@ const adapter = Object.freeze({
         for (const source of report.sources) {
             if (!lockSourceIds.has(source.id)) fail(`watchdog report source ${source.id} is absent from the lock`)
             if (typeof source.pin !== 'string' || source.pin.length === 0) fail(`watchdog report source ${source.id} carries no pin commit`)
-            if (source.status === 'drift' && (typeof source.drift?.to !== 'string' || source.drift.to.length === 0)) {
-                fail(`watchdog report source ${source.id} is drifting but carries no target release`)
+            if (source.status === 'drift') {
+                const {from, to} = source.drift ?? {}
+                if (typeof from !== 'string' || from.length === 0 || typeof to !== 'string' || to.length === 0) {
+                    fail(`watchdog report source ${source.id} is drifting but carries no from/to release pair`)
+                }
             }
         }
     },
@@ -60,9 +63,11 @@ const adapter = Object.freeze({
     planDetail: source => (source.drift
         ? {from: source.drift.from, to: source.drift.to}
         : {pinRelease: source.details?.pinRelease?.version}),
-    planDetailText: source => (source.drift
-        ? `release \`${source.drift.from}\` -> \`${source.drift.to}\``
-        : `release \`${source.details?.pinRelease?.version}\` current`),
+    // Renders plan rows, not report sources: the row carries `from`/`to` for a
+    // drifting release and `pinRelease` for a current one.
+    planDetailText: source => (typeof source.to === 'string'
+        ? `release \`${source.from}\` -> \`${source.to}\``
+        : `release \`${source.pinRelease}\` current`),
     planTitle: 'CLI upstream auto-refresh dispatch',
     assertDispatchable(source) {
         if (typeof source.to !== 'string' || source.to.length === 0) fail(`dispatch plan source ${source.id} is dispatchable without a target release`)
