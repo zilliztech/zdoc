@@ -54,6 +54,8 @@ DescribeDatabaseResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `database_name()` (*&str*) -
 
     The name of the database.
@@ -69,6 +71,28 @@ DescribeDatabaseResponse
 - `properties()` (*&HashMap&lt;String, String&gt;*) -
 
     The properties of the database.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `database_name()` (*&str*)
+
+    The name of the database.
+
+- `database_id()` (*i64*)
+
+    The ID of the database.
+
+- `created_timestamp()` (*u64*)
+
+    The timestamp when the database was created.
+
+- `properties()` (*&HashMap&lt;String, String&gt;*)
+
+    The properties of the database.
+
+</NextChannel>
 
 ## Example\{#example}
 

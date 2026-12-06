@@ -38,6 +38,8 @@ pub struct FunctionChain
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `new()` - Creates a value initialized with its SDK defaults.
 - `name(value)` / `set_name(value)` / `get_name()` - Sets or returns the chain name.
 - `stage(value)` / `set_stage(value)` / `get_stage()` - Sets or returns the execution stage.
@@ -47,6 +49,48 @@ pub struct FunctionChain
 - `sort(by, desc, tie_break_col)` - Appends a `sort` operation by a column, optionally with a tie-break column.
 - `limit(limit, offset)` - Appends a `limit` operation with an optional offset.
 - `validate()` - Validates that the chain can be attached to a search request.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `name(value)` / `set_name(value)` / `get_name()`
+
+    Sets or returns the chain name.
+
+- `stage(value)` / `set_stage(value)` / `get_stage()`
+
+    Sets or returns the execution stage.
+
+- `ops(value)` / `set_ops(value)` / `get_ops()`
+
+    Sets or returns the ordered operations.
+
+- `add_op(op)`
+
+    Appends a raw `FunctionChainOp`, for operations the fluent conveniences do not expose, such as `filter` or `merge`.
+
+- `map(output, expr)`
+
+    Appends a `map` operation that writes an expression result to an output column.
+
+- `sort(by, desc, tie_break_col)`
+
+    Appends a `sort` operation by a column, optionally with a tie-break column.
+
+- `limit(limit, offset)`
+
+    Appends a `limit` operation with an optional offset.
+
+- `validate()`
+
+    Validates that the chain can be attached to a search request.
+
+</NextChannel>
 
 ## FunctionChainStage\{#functionchainstage}
 
@@ -189,11 +233,39 @@ pub struct FunctionChainExpr
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `new()` - Creates a value initialized with its SDK defaults.
 - `name(value)` / `set_name(value)` - Sets the expression name.
 - `args(value)` / `set_args(value)` / `add_arg(value)` - Sets, returns, or appends expression arguments.
 - `params(value)` / `set_params(value)` / `add_param(key, value)` - Sets, returns, or adds expression parameters.
 - `get_name()` / `get_args()` / `get_params()` - Returns the configured values.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `name(value)` / `set_name(value)`
+
+    Sets the expression name.
+
+- `args(value)` / `set_args(value)` / `add_arg(value)`
+
+    Sets, returns, or appends expression arguments.
+
+- `params(value)` / `set_params(value)` / `add_param(key, value)`
+
+    Sets, returns, or adds expression parameters.
+
+- `get_name()` / `get_args()` / `get_params()`
+
+    Returns the configured values.
+
+</NextChannel>
 
 ## FunctionChainOp\{#functionchainop}
 
@@ -227,12 +299,44 @@ pub struct FunctionChainOp
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `new()` - Creates a value initialized with its SDK defaults.
 - `op(value)` / `set_op(value)` / `get_op()` - Sets or returns the operation name.
 - `expr(value)` / `set_expr(value)` / `get_expr()` - Sets or returns the expression.
 - `inputs(value)` / `set_inputs(value)` / `add_input(value)` - Sets, returns, or appends input columns.
 - `outputs(value)` / `set_outputs(value)` / `add_output(value)` - Sets, returns, or appends output columns.
 - `params(value)` / `set_params(value)` / `add_param(key, value)` - Sets, returns, or adds operation parameters.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `op(value)` / `set_op(value)` / `get_op()`
+
+    Sets or returns the operation name.
+
+- `expr(value)` / `set_expr(value)` / `get_expr()`
+
+    Sets or returns the expression.
+
+- `inputs(value)` / `set_inputs(value)` / `add_input(value)`
+
+    Sets, returns, or appends input columns.
+
+- `outputs(value)` / `set_outputs(value)` / `add_output(value)`
+
+    Sets, returns, or appends output columns.
+
+- `params(value)` / `set_params(value)` / `add_param(key, value)`
+
+    Sets, returns, or adds operation parameters.
+
+</NextChannel>
 
 ## Example\{#example}
 

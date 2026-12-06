@@ -46,6 +46,8 @@ ListFileResourcesResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `resources()` (*&[FileResourceInfo]*) -
 
     The registered file resources.
@@ -57,6 +59,24 @@ ListFileResourcesResponse
     - `get_path()` (*&str*) -
 
         The storage path of the file resource.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `resources()` (*&[FileResourceInfo]*)
+
+    The registered file resources.
+
+    - `get_name()` (*&str*)
+
+        The name of the file resource.
+
+    - `get_path()` (*&str*)
+
+        The storage path of the file resource.
+
+</NextChannel>
 
 ## Example\{#example}
 

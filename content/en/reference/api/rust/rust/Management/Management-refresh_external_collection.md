@@ -70,9 +70,21 @@ RefreshExternalCollectionResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `job_id()` (*i64*) -
 
     The ID of the refresh job.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `job_id()` (*i64*)
+
+    The ID of the refresh job.
+
+</NextChannel>
 
 ## Example\{#example}
 

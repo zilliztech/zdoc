@@ -75,6 +75,8 @@ SearchIterator
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `next()` (*Result&lt;Option&lt;response::dql::SearchResponse&gt;&gt;*) -
 
     Fetches the next batch of search results, or `None` when exhausted.
@@ -82,6 +84,20 @@ SearchIterator
 - `close()` (*Result&lt;()&gt;*) -
 
     Closes the iterator and releases server resources.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `next()` (*Result&lt;Option&lt;response::dql::SearchResponse&gt;&gt;*)
+
+    Fetches the next batch of search results, or `None` when exhausted.
+
+- `close()` (*Result&lt;()&gt;*)
+
+    Closes the iterator and releases server resources.
+
+</NextChannel>
 
 ## Example\{#example}
 

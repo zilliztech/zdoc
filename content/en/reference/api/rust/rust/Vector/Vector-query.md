@@ -124,6 +124,8 @@ QueryResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `results()` (*&QueryResults*) -
 
     The rows matched by the query.
@@ -187,6 +189,76 @@ QueryResponse
 - `cache_hit_ratio()` (*f32*) -
 
     The ratio of scanned bytes served from the cache.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `results()` (*&QueryResults*)
+
+    The rows matched by the query.
+
+    - `get_output_fields()` (*&[FieldData]*)
+
+        The output field values of the returned rows. See [FieldData](./Vector-FieldData).
+
+    - `get_output_field_names()` (*&[String]*)
+
+        The names of the output fields.
+
+    - `get_output_field()` (*Option&lt;&FieldData&gt;*)
+
+        The value of the named output field for the returned rows, when present. See [FieldData](./Vector-FieldData).
+
+    - `get_row_count()` (*u64*)
+
+        The number of rows returned. This counts the entity rows backing the columnar field data. When the result came from an `element_filter` query, the row materializers instead yield one row per matched element; use `get_element_row_count()` to count the matched elements those rows address.
+
+    - `get_element_row_count()` (*u64*)
+
+        The number of rows yielded by the row materializers. For `element_filter` results this is the number of matched elements (each entity may match several); otherwise it equals `get_row_count()`.
+
+    - `get_element_indices()` (*&[Vec&lt;i64&gt;]*)
+
+        The element indices of the matched rows, one inner list per entity when an `element_filter` iterator is used.
+
+    - `is_empty()` (*bool*)
+
+        Whether no rows were returned.
+
+    - `get_output_rows()` (*Result&lt;Vec&lt;EntityRow&gt;&gt;*)
+
+        The returned rows as entity values. See [EntityRow](./Vector-EntityRow).
+
+    - `get_output_row()` (*Result&lt;EntityRow&gt;*)
+
+        The row at the given index as an entity value. See [EntityRow](./Vector-EntityRow).
+
+    - `rows()` (*Result&lt;ResultRowIter&gt;*)
+
+        Returns a borrowing iterator over the matched rows, reading values directly from the column-oriented result data. See [ResultRowIter](./Vector-ResultRowIter).
+
+- `session_timestamp()` (*u64*)
+
+    The session timestamp of the query.
+
+- `cost()` (*i64*)
+
+    The execution cost reported by the server.
+
+- `scanned_remote_bytes()` (*i64*)
+
+    The number of bytes scanned remotely.
+
+- `scanned_total_bytes()` (*i64*)
+
+    The total number of bytes scanned.
+
+- `cache_hit_ratio()` (*f32*)
+
+    The ratio of scanned bytes served from the cache.
+
+</NextChannel>
 
 ## Example\{#example}
 

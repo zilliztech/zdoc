@@ -111,6 +111,8 @@ CompactResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `compaction_id()` (*i64*) -
 
     The ID of the compaction action.
@@ -118,6 +120,20 @@ CompactResponse
 - `plan_count()` (*i64*) -
 
     The number of compaction plans produced.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `compaction_id()` (*i64*)
+
+    The ID of the compaction action.
+
+- `plan_count()` (*i64*)
+
+    The number of compaction plans produced.
+
+</NextChannel>
 
 ## Example\{#example}
 

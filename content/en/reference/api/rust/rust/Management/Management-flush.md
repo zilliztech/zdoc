@@ -61,6 +61,8 @@ FlushResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `database_name()` (*&str*) -
 
     The database that holds the flushed collection.
@@ -72,6 +74,24 @@ FlushResponse
 - `flush_timestamps()` (*&HashMap&lt;String, u64&gt;*) -
 
     The flush timestamps per collection.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `database_name()` (*&str*)
+
+    The database that holds the flushed collection.
+
+- `segment_ids()` (*&HashMap&lt;String, Vec&lt;i64&gt;&gt;*)
+
+    The segment IDs produced for each flushed collection.
+
+- `flush_timestamps()` (*&HashMap&lt;String, u64&gt;*)
+
+    The flush timestamps per collection.
+
+</NextChannel>
 
 ## Example\{#example}
 

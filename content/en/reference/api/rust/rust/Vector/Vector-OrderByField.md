@@ -34,9 +34,29 @@ pub struct OrderByField
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `new()` - Creates a value initialized with its SDK defaults.
 - `field_name(value)` / `set_field_name(value)` / `get_field_name()` - Sets or returns the field name.
 - `direction(value)` / `set_direction(value)` / `get_direction()` - Sets or returns the sort direction.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `field_name(value)` / `set_field_name(value)` / `get_field_name()`
+
+    Sets or returns the field name.
+
+- `direction(value)` / `set_direction(value)` / `get_direction()`
+
+    Sets or returns the sort direction.
+
+</NextChannel>
 
 ## Example\{#example}
 

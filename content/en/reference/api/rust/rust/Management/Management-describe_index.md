@@ -68,9 +68,21 @@ DescribeIndexResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `indexes()` (*&[IndexDesc]*) -
 
     The index descriptions. See [IndexDesc](./Management-IndexDesc).
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `indexes()` (*&[IndexDesc]*)
+
+    The index descriptions. See [IndexDesc](./Management-IndexDesc).
+
+</NextChannel>
 
 ## Example\{#example}
 

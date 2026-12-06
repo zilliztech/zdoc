@@ -55,9 +55,21 @@ ListRefreshExternalCollectionJobsResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `jobs()` (*&[RefreshExternalCollectionJobInfo]*) -
 
     The refresh jobs. See [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo).
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `jobs()` (*&[RefreshExternalCollectionJobInfo]*)
+
+    The refresh jobs. See [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo).
+
+</NextChannel>
 
 ## Example\{#example}
 

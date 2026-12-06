@@ -24,6 +24,8 @@ pub struct BulkImportResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `code()` (*i64*) -
 
     The response status code.
@@ -55,6 +57,44 @@ pub struct BulkImportResponse
 - `reason()` (*Option&lt;&str&gt;*) -
 
     The failure reason reported by the endpoint, when present.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `code()` (*i64*)
+
+    The response status code.
+
+- `message()` (*&str*)
+
+    The response message.
+
+- `data()` (*&Value*)
+
+    The raw response data payload.
+
+- `get_data_field()` (*Option&lt;&Value&gt;*)
+
+    A named field from the response data, when present.
+
+- `job_id()` (*Option&lt;&str&gt;*)
+
+    The job ID reported by the endpoint, when present.
+
+- `state()` (*Option&lt;&str&gt;*)
+
+    The job state reported by the endpoint, when present.
+
+- `progress()` (*Option&lt;i64&gt;*)
+
+    The job progress reported by the endpoint, when present.
+
+- `reason()` (*Option&lt;&str&gt;*)
+
+    The failure reason reported by the endpoint, when present.
+
+</NextChannel>
 
 ## Example\{#example}
 

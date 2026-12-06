@@ -55,9 +55,21 @@ ListSnapshotsResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `snapshots()` (*&[String]*) -
 
     The names of the snapshots.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `snapshots()` (*&[String]*)
+
+    The names of the snapshots.
+
+</NextChannel>
 
 ## Example\{#example}
 

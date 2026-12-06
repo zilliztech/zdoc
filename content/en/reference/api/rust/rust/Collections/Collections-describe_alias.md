@@ -57,6 +57,8 @@ DescribeAliasResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `database_name()` (*&str*) -
 
     The database that holds the alias.
@@ -68,6 +70,24 @@ DescribeAliasResponse
 - `collection_name()` (*&str*) -
 
     The collection the alias points to.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `database_name()` (*&str*)
+
+    The database that holds the alias.
+
+- `alias()` (*&str*)
+
+    The alias name.
+
+- `collection_name()` (*&str*)
+
+    The collection the alias points to.
+
+</NextChannel>
 
 ## Example\{#example}
 

@@ -48,9 +48,21 @@ ListUsersResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `usernames()` (*&[String]*) -
 
     The names of the users.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `usernames()` (*&[String]*)
+
+    The names of the users.
+
+</NextChannel>
 
 ## Example\{#example}
 

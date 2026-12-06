@@ -51,9 +51,21 @@ GetRefreshExternalCollectionProgressResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `job_info()` (*&RefreshExternalCollectionJobInfo*) -
 
     The refresh job information. See [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo).
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `job_info()` (*&RefreshExternalCollectionJobInfo*)
+
+    The refresh job information. See [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo).
+
+</NextChannel>
 
 ## Example\{#example}
 

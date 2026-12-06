@@ -68,6 +68,8 @@ ListIndexesResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `index_names()` (*&[String]*) -
 
     The names of the indexes.
@@ -75,6 +77,20 @@ ListIndexesResponse
 - `indexes()` (*&[IndexDesc]*) -
 
     The index descriptions. See [IndexDesc](./Management-IndexDesc).
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `index_names()` (*&[String]*)
+
+    The names of the indexes.
+
+- `indexes()` (*&[IndexDesc]*)
+
+    The index descriptions. See [IndexDesc](./Management-IndexDesc).
+
+</NextChannel>
 
 ## Example\{#example}
 

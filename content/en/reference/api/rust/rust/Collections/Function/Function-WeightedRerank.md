@@ -24,9 +24,29 @@ pub struct WeightedRerank
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `new()` - Creates a value initialized with its SDK defaults (the weighted reranker with empty weights).
 - `weights(value)` - Sets the per-sub-request weights and returns the updated value.
 - `function(value)` / `set_function(value)` / `get_function()` - Sets or returns the underlying function.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    Creates a value initialized with its SDK defaults (the weighted reranker with empty weights).
+
+- `weights(value)`
+
+    Sets the per-sub-request weights and returns the updated value.
+
+- `function(value)` / `set_function(value)` / `get_function()`
+
+    Sets or returns the underlying function.
+
+</NextChannel>
 
 ## Example\{#example}
 

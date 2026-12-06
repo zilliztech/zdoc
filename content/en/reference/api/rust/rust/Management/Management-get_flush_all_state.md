@@ -59,9 +59,21 @@ GetFlushAllStateResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `is_flushed()` (*bool*) -
 
     Whether all data has been flushed.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `is_flushed()` (*bool*)
+
+    Whether all data has been flushed.
+
+</NextChannel>
 
 ## Example\{#example}
 

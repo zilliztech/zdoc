@@ -48,9 +48,21 @@ ListRolesResponse
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `role_names()` (*&[String]*) -
 
     The names of the roles.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `role_names()` (*&[String]*)
+
+    The names of the roles.
+
+</NextChannel>
 
 ## Example\{#example}
 
