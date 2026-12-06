@@ -542,18 +542,53 @@ function computePageTargetRef(pageId) {
   return 'shared-update/' + createHash('sha256').update(JSON.stringify({ kind: 'remote-unit', unitKey })).digest('hex')
 }
 
-async function readDevJson(read, commit, path, maxBytes, optional = false) {
-  try {
-    const bytes = await pinnedBlob(read, commit, path, maxBytes)
-    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
-  } catch (error) {
-    if (optional && error instanceof Error && /^GITHUB_READ_FAILED 404\b/.test(error.message)) return null
-    throw error
+const lifecycleMaxAgeMs = 36 * 60 * 60 * 1000
+const lifecycleFutureSkewMs = 5 * 60 * 1000
+
+async function readDevTreeBlob(read, commit, path, maxBytes, optional = false) {
+  const segments = path.split('/')
+  check(segments.length > 0 && segments.every(seg => seg.length > 0 && seg !== '.' && seg !== '..'), 'INVALID_DEV_BLOB_PATH')
+  const commitObj = await read(zdoc, `/git/commits/${commit}`)
+  check(sha(commitObj?.tree?.sha), 'INVALID_DEV_COMMIT')
+  let treeSha = commitObj.tree.sha
+  for (let i = 0; i < segments.length; i++) {
+    const segment = segments[i]
+    const isLeaf = i === segments.length - 1
+    const tree = await read(zdoc, `/git/trees/${treeSha}`)
+    check(tree && Array.isArray(tree.tree) && tree.truncated !== true, 'INVALID_DEV_TREE')
+    const matches = tree.tree.filter(entry => entry?.path === segment)
+    if (matches.length === 0) {
+      if (optional) return null
+      throw new Error('DEV_BLOB_MISSING')
+    }
+    check(matches.length === 1, 'INVALID_DEV_TREE')
+    const entry = matches[0]
+    if (!isLeaf) {
+      check(entry.type === 'tree' && sha(entry.sha), 'INVALID_DEV_TREE')
+      treeSha = entry.sha
+      continue
+    }
+    check(entry.type === 'blob' && entry.mode === '100644' && sha(entry.sha), 'INVALID_DEV_BLOB')
+    if (entry.size !== undefined) check(positive(entry.size) && entry.size <= maxBytes, 'INVALID_DEV_BLOB')
+    const blob = await read(zdoc, `/git/blobs/${entry.sha}`)
+    check(blob?.sha === entry.sha && blob.encoding === 'base64' && positive(blob.size) && blob.size <= maxBytes &&
+      typeof blob.content === 'string', 'INVALID_DEV_BLOB')
+    const bytes = Buffer.from(blob.content, 'base64')
+    const oid = createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
+    check(bytes.length === blob.size && blob.sha === oid, 'INVALID_DEV_BYTES')
+    return bytes
   }
+  throw new Error('INVALID_DEV_BLOB')
+}
+
+async function readDevJson(read, commit, path, maxBytes, optional = false) {
+  const bytes = await readDevTreeBlob(read, commit, path, maxBytes, optional)
+  if (bytes === null) return null
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
 }
 
 /** Read-only discovery of open writer-owned shared-update PRs whose pages are proven retired on dev. */
-export async function findRetiredOpenPulls({ token, read = githubReader(token), dev: expectedDev } = {}) {
+export async function findRetiredOpenPulls({ token, read = githubReader(token), dev: expectedDev, nowMs = Date.now() } = {}) {
   await assertRepositories(read)
   const dev = expectedDev ?? await branch(read, zdoc, 'dev')
   check(sha(dev), 'INVALID_BRANCH_REF')
@@ -562,17 +597,25 @@ export async function findRetiredOpenPulls({ token, read = githubReader(token), 
     readDevJson(read, dev, activeStatePath, 4 * 1024 * 1024, true),
     openPulls(read),
   ])
-  check(snapshot && typeof snapshot === 'object' && Array.isArray(snapshot.records), 'INVALID_DEV_SNAPSHOT')
+  check(snapshot && typeof snapshot === 'object' && !Array.isArray(snapshot) && Array.isArray(snapshot.records), 'INVALID_DEV_SNAPSHOT')
+  const generatedMs = typeof snapshot.generated_at === 'string' ? Date.parse(snapshot.generated_at) : Number.NaN
+  check(Number.isFinite(generatedMs), 'MISSING_OBSERVATION_TIME')
+  check(generatedMs <= nowMs + lifecycleFutureSkewMs, 'FUTURE_OBSERVATION')
+  check(nowMs - generatedMs <= lifecycleMaxAgeMs, 'STALE_OBSERVATION')
+  check(snapshot.retired_shared_pages === undefined || Array.isArray(snapshot.retired_shared_pages), 'INVALID_DEV_SNAPSHOT')
   const retiredSharedSet = new Set(
     Array.isArray(snapshot.retired_shared_pages)
       ? snapshot.retired_shared_pages.filter(id => typeof id === 'string' && pageIdPattern.test(id))
       : [],
   )
-  const activePageSet = new Set(
-    Array.isArray(activeState?.pages)
-      ? activeState.pages.map(entry => entry?.page).filter(id => typeof id === 'string' && pageIdPattern.test(id))
-      : [],
-  )
+  check(activeState === null || (typeof activeState === 'object' && !Array.isArray(activeState) && Array.isArray(activeState.pages)), 'INVALID_ACTIVE_STATE')
+  const activePageSet = new Set()
+  if (activeState !== null) {
+    for (const entry of activeState.pages) {
+      check(entry && typeof entry === 'object' && typeof entry.page === 'string' && pageIdPattern.test(entry.page), 'INVALID_ACTIVE_STATE')
+      activePageSet.add(entry.page)
+    }
+  }
   const candidatePulls = []
   const referencedPageIds = new Set()
   for (const pr of open) {
@@ -617,15 +660,30 @@ export async function findRetiredOpenPulls({ token, read = githubReader(token), 
   const pages = [...referencedPageIds].sort().map(pageId => {
     const matches = snapshot.records.filter(row => row?.slug === pageId || row?.shared_page?.page === pageId)
     if (matches.length === 1 && matches[0].release_channel === 'retire-in-next') {
-      const recordId = typeof matches[0].record_id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(matches[0].record_id)
-        ? matches[0].record_id
-        : undefined
+      const row = matches[0]
+      const validIdentity =
+        row.source_kind === 'shared-page' &&
+        row.placement_type === 'canonical' &&
+        row.slug === pageId &&
+        row.shared_page?.group === 'guides' &&
+        row.shared_page?.page === pageId &&
+        typeof row.table_id === 'string' && row.table_id.length > 0 && row.table_id.length <= 128 &&
+        typeof row.record_id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(row.record_id)
+      if (!validIdentity) {
+        return {
+          pageId,
+          lifecycle: {
+            state: 'unknown',
+            reasons: ['RECORD_IDENTITY_MISMATCH'],
+          },
+        }
+      }
       return {
         pageId,
         lifecycle: {
           state: 'retire',
           retireReason: 'retire-in-next',
-          ...(recordId ? { recordId } : {}),
+          recordId: row.record_id,
           retainedSource: 'shared-page',
           reasons: [],
         },

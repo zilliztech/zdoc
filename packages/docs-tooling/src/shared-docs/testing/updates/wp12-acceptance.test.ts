@@ -1260,6 +1260,62 @@ describe('WP12 upstream update acceptance suite', () => {
     })
     await expect(errStatusApi.getPull(101)).rejects.toThrow(/^RETIREMENT_API_HTTP_502$/)
     expect(cancelledErrorBody).toBe(true)
+
+    // [P1-1] Real classifyLifecycle output for an unactivated 'feishu' record is accepted by planRetiredPullClosures and held as LIFECYCLE_UNKNOWN.
+    const feishuLifecycle = classifyLifecycle(
+      {
+        reasons: [],
+        generatedAt: '2026-11-05T14:00:00Z',
+        observedPage: 'feishu-owned-page',
+        identity: {},
+        records: [{
+          record_id: 'rec_feishu_1',
+          table_id: 'tblGuides',
+          slug: 'feishu-owned-page',
+          placement_type: 'canonical',
+          release_channel: 'current',
+          source_kind: 'feishu',
+          output_paths: ['content/en/guides/feishu-owned-page.mdx'],
+        }],
+      },
+      'feishu-owned-page',
+      [{ manual: 'guides', path: 'feishu-owned-page' }],
+      Date.parse('2026-11-05T15:00:00Z'),
+    )
+    expect(feishuLifecycle.retainedSource).toBe('feishu')
+    expect(feishuLifecycle.state).toBe('unknown')
+    const feishuPlan = planRetiredPullClosures({
+      policy,
+      pages: [{ pageId: 'feishu-owned-page', lifecycle: feishuLifecycle }],
+      pulls: [basePr({ number: 199, headRef: `shared-update/${'f'.repeat(64)}`, subjects: [{ kind: 'guides-page', group: 'guides', pageId: 'feishu-owned-page' }] })],
+    })
+    expect(feishuPlan.close).toEqual([])
+    expect(feishuPlan.skipped).toEqual([{ prNumber: 199, reason: 'LIFECYCLE_UNKNOWN' }])
+
+    // [P0-2b] createRetiredPullCloseApi.deleteBranch deletes verified shared-update/<64hex> refs, tolerates 404/422, and rejects non-owned refs.
+    const deletedUrls: string[] = []
+    let deleteStatus = 204
+    const deleteApi = createRetiredPullCloseApi({
+      repositoryFullName: 'zilliztech/zdoc',
+      token: 'secret-token-must-not-leak',
+      fetchImpl: (async (url: URL | RequestInfo, init?: RequestInit) => {
+        deletedUrls.push(`${init?.method ?? 'GET'} ${String(url)}`)
+        return new Response(null, { status: deleteStatus })
+      }) as typeof fetch,
+    })
+    const ownedRef = `shared-update/${'e'.repeat(64)}`
+    await deleteApi.deleteBranch!(ownedRef)
+    deleteStatus = 404
+    await deleteApi.deleteBranch!(ownedRef)
+    deleteStatus = 422
+    await deleteApi.deleteBranch!(ownedRef)
+    expect(deletedUrls).toEqual([
+      `DELETE https://api.github.com/repos/zilliztech/zdoc/git/refs/heads/${ownedRef}`,
+      `DELETE https://api.github.com/repos/zilliztech/zdoc/git/refs/heads/${ownedRef}`,
+      `DELETE https://api.github.com/repos/zilliztech/zdoc/git/refs/heads/${ownedRef}`,
+    ])
+    await expect(deleteApi.deleteBranch!('master')).rejects.toThrow('INVALID_HEAD_REF')
+    await expect(deleteApi.deleteBranch!('shared-update/not-a-64-hex-sha')).rejects.toThrow('INVALID_HEAD_REF')
   })
 
   it('[10-3] discovers retired RETIRE-IN-NEXT and dev retired_shared_pages PRs, closes them via writer, and isolates retired siblings in local-runner', async () => {
@@ -1274,11 +1330,6 @@ describe('WP12 upstream update acceptance suite', () => {
     const unitRetiredDeleted = guidesUnitKey([{ kind: 'guides-page', group: 'guides', pageId: 'deleted-dev-page' }])
     const unitUnproven = guidesUnitKey([{ kind: 'guides-page', group: 'guides', pageId: 'unproven-missing-page' }])
     const refFor = (unitKey: string) => `shared-update/${rawSha256(canonicalBytes({ kind: 'remote-unit', unitKey }))}`
-    const blobResp = (path: string, value: unknown) => {
-      const bytes = Buffer.from(JSON.stringify(value))
-      const oid = execFileSync('git', ['hash-object', '--stdin'], { input: bytes }).toString().trim()
-      return { type: 'file', path, encoding: 'base64', size: bytes.length, sha: oid, content: bytes.toString('base64') }
-    }
     const devSnapshot = {
       schema_version: 1,
       generated_at: '2026-11-05T14:00:00Z',
@@ -1289,6 +1340,35 @@ describe('WP12 upstream update acceptance suite', () => {
       retired_shared_pages: ['deleted-dev-page'],
     }
     const devActive = { schema_version: 1, pages: [{ page: 'still-active-page', record: 'rec_wp14_active' }] }
+    const devFiles: Record<string, Buffer> = {
+      'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json': Buffer.from(JSON.stringify(devSnapshot), 'utf8'),
+      'generated/en/manifests/shared-pages/guides/active.json': Buffer.from(JSON.stringify(devActive), 'utf8'),
+    }
+    const gitBlobs = new Map<string, { sha: string; size: number; encoding: 'base64'; content: string }>()
+    const gitTrees = new Map<string, { sha: string; truncated: false; tree: { path: string; mode: string; type: string; sha: string; size?: number }[] }>()
+    const treeRoot: Record<string, any> = {}
+    for (const [relPath, bytes] of Object.entries(devFiles)) {
+      const oid = execFileSync('git', ['hash-object', '--stdin'], { input: bytes }).toString().trim()
+      gitBlobs.set(oid, { sha: oid, size: bytes.length, encoding: 'base64', content: bytes.toString('base64') })
+      const parts = relPath.split('/')
+      let cur = treeRoot
+      for (let i = 0; i < parts.length - 1; i++) {
+        cur[parts[i]] ??= {}
+        cur = cur[parts[i]]
+      }
+      cur[parts[parts.length - 1]] = { type: 'blob', mode: '100644', sha: oid, size: bytes.length }
+    }
+    const buildTree = (dir: Record<string, any>): string => {
+      const entries = Object.entries(dir).sort(([a], [b]) => a.localeCompare(b)).map(([name, val]) => {
+        if (val.type === 'blob') return { path: name, mode: val.mode, type: 'blob', sha: val.sha, size: val.size }
+        const subSha = buildTree(val)
+        return { path: name, mode: '040000', type: 'tree', sha: subSha }
+      })
+      const treeSha = rawSha256(canonicalBytes(entries)).slice(0, 40)
+      gitTrees.set(treeSha, { sha: treeSha, truncated: false, tree: entries })
+      return treeSha
+    }
+    const rootTreeSha = buildTree(treeRoot)
     const openPrs = [
       { number: 301, state: 'open', draft: true, user: { id: 41898282 }, base: { ref: 'master', sha: shaDev, repo: { id: 660446555, full_name: 'zilliztech/zdoc' } }, head: { ref: refFor(unitRetiredNext), sha: headRetiredNext, repo: { id: 660446555, full_name: 'zilliztech/zdoc' } }, changed_files: 1 },
       { number: 302, state: 'open', draft: true, user: { id: 41898282 }, base: { ref: 'master', sha: shaDev, repo: { id: 660446555, full_name: 'zilliztech/zdoc' } }, head: { ref: refFor(unitRetiredDeleted), sha: headRetiredDeleted, repo: { id: 660446555, full_name: 'zilliztech/zdoc' } }, changed_files: 1 },
@@ -1300,15 +1380,15 @@ describe('WP12 upstream update acceptance suite', () => {
       [303, [{ filename: 'shared-docs/guides/pages/unproven-missing-page/lock.yaml', status: 'modified' }]],
     ])
     const mockRead = async (repository: string, path: string) => {
+      if (path.startsWith('/contents/')) throw new Error('MUST_NOT_USE_CONTENTS_FOR_DEV_SNAPSHOT')
       if (repository === 'zilliztech/zdoc' && path === '') return { id: 660446555, full_name: 'zilliztech/zdoc', default_branch: 'master' }
       if (repository === 'milvus-io/milvus-docs' && path === '') return { id: 267273319, full_name: 'milvus-io/milvus-docs' }
       if (path === '/git/ref/heads/dev') return { ref: 'refs/heads/dev', object: { type: 'commit', sha: shaDev } }
-      if (path === `/contents/packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json?ref=${shaDev}`) {
-        return blobResp('packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json', devSnapshot)
-      }
-      if (path === `/contents/generated/en/manifests/shared-pages/guides/active.json?ref=${shaDev}`) {
-        return blobResp('generated/en/manifests/shared-pages/guides/active.json', devActive)
-      }
+      if (path === `/git/commits/${shaDev}`) return { sha: shaDev, tree: { sha: rootTreeSha } }
+      const treeMatch = /^\/git\/trees\/([0-9a-f]{40})$/.exec(path)
+      if (treeMatch) return gitTrees.get(treeMatch[1])
+      const blobMatch = /^\/git\/blobs\/([0-9a-f]{40})$/.exec(path)
+      if (blobMatch) return gitBlobs.get(blobMatch[1])
       if (path.startsWith('/pulls?state=open')) return openPrs
       const prMatch = /^\/pulls\/(\d+)$/.exec(path)
       if (prMatch) return openPrs.find(p => p.number === Number(prMatch[1]))
@@ -1317,7 +1397,7 @@ describe('WP12 upstream update acceptance suite', () => {
       throw new Error(`Unexpected read: ${repository} ${path}`)
     }
 
-    const discovered = await findRetiredOpenPulls({ read: mockRead })
+    const discovered = await findRetiredOpenPulls({ read: mockRead, nowMs: Date.parse('2026-11-05T15:00:00Z') })
     expect(discovered.hasRetiredPrs).toBe(true)
     expect(discovered.pages.find((p: any) => p.pageId === 'retire-next-page')?.lifecycle).toMatchObject({ state: 'retire', retireReason: 'retire-in-next' })
     expect(discovered.pages.find((p: any) => p.pageId === 'deleted-dev-page')?.lifecycle).toMatchObject({ state: 'retire', retireReason: 'record-deleted' })
@@ -1327,6 +1407,7 @@ describe('WP12 upstream update acceptance suite', () => {
     // Wire discovered retirement plans directly into closeRetiredDrafts + runWithJournal.
     const livePrs = new Map(openPrs.map(pr => [pr.number, { ...pr, merged: false }]))
     const posted: { prNumber: number; body: string }[] = []
+    const deletedRefs: string[] = []
     const journal: Record<string, unknown>[] = []
     const writerOutcome = await runWithJournal(
       j => closeRetiredDrafts({
@@ -1347,12 +1428,17 @@ describe('WP12 upstream update acceptance suite', () => {
             livePrs.set(n, next)
             return next as any
           },
+          async deleteBranch(headRef: string) { deletedRefs.push(headRef) },
         },
       }),
       entry => journal.push(entry),
     )
     expect(writerOutcome.status).toBe('retired-closed')
-    expect(writerOutcome.outcome.closed.map((c: any) => c.prNumber)).toEqual([301, 302])
+    expect(writerOutcome.outcome.closed.map((c: any) => ({ prNumber: c.prNumber, branchDeleted: c.branchDeleted }))).toEqual([
+      { prNumber: 301, branchDeleted: true },
+      { prNumber: 302, branchDeleted: true },
+    ])
+    expect(deletedRefs).toEqual([refFor(unitRetiredNext), refFor(unitRetiredDeleted)])
     expect(writerOutcome.decision.skipped).toEqual([{ prNumber: 303, reason: 'LIFECYCLE_UNKNOWN' }])
     expect(livePrs.get(301)?.state).toBe('closed')
     expect(livePrs.get(302)?.state).toBe('closed')
@@ -1362,6 +1448,8 @@ describe('WP12 upstream update acceptance suite', () => {
     expect(posted[1].body).toMatch(/deleted/i)
     expect(journal.some(e => e.state === 'requested' && e.step === 'comment' && e.prNumber === 301)).toBe(true)
     expect(journal.some(e => e.state === 'requested' && e.step === 'close' && e.prNumber === 302)).toBe(true)
+    expect(journal.some(e => e.state === 'requested' && e.step === 'delete-ref' && e.prNumber === 301)).toBe(true)
+    expect(journal.some(e => e.state === 'requested' && e.step === 'delete-ref' && e.prNumber === 302)).toBe(true)
 
     // Multi-page local-runner isolation [P0-3]: a retired sibling in the same request does NOT hold an active sibling!
     const isoRoot = tempRoot('wp12-10-3-local-iso-')

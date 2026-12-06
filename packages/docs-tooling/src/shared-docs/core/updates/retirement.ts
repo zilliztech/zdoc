@@ -19,7 +19,7 @@ export const LifecycleResultSchema = z.strictObject({
   state: z.enum(['active', 'retire', 'unknown']),
   channel: z.enum(['current', 'next']).optional(),
   recordId: recordIdSchema.optional(),
-  retainedSource: z.enum(['shared-page', 'lark-doc']).optional(),
+  retainedSource: z.enum(['shared-page', 'feishu']).optional(),
   retireReason: z.enum(['retire-in-next', 'record-deleted']).optional(),
   reasons: z.array(reasonCodeSchema).max(128),
 })

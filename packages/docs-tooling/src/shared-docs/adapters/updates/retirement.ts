@@ -62,6 +62,7 @@ export interface RetiredPullCloseApi {
   listComments?(prNumber: number): Promise<readonly PullCommentSnapshot[]>
   commentPull(prNumber: number, body: string): Promise<{ readonly id: number }>
   closePull(prNumber: number): Promise<LivePullSnapshot>
+  deleteBranch?(headRef: string): Promise<void>
 }
 
 export interface ClosedRetiredPull {
@@ -70,6 +71,7 @@ export interface ClosedRetiredPull {
   readonly head: string
   readonly commentId: number
   readonly commentReused?: boolean
+  readonly branchDeleted?: boolean
   readonly pages: readonly RetiredPullPageSummary[]
 }
 
@@ -79,11 +81,19 @@ export interface RetiredPullCloseOutcome {
   readonly held: readonly { readonly prNumber: number; readonly reason: string }[]
 }
 
-const CLOSED_ERROR_CODE = /^(?:ENDPOINT_INVALID|CREDENTIAL_UNAVAILABLE|INVALID_PR_NUMBER|INVALID_RETIREMENT_COMMENT|RESPONSE_LIMIT|RETIREMENT_API_HTTP_[1-5][0-9]{2}|RETIREMENT_TRANSPORT_ERROR|RETIREMENT_INVALID_JSON|RETIREMENT_COMMENTS_PAGINATED)$/
+const CLOSED_ERROR_CODE = /^(?:ENDPOINT_INVALID|CREDENTIAL_UNAVAILABLE|INVALID_PR_NUMBER|INVALID_HEAD_REF|INVALID_RETIREMENT_COMMENT|RESPONSE_LIMIT|RETIREMENT_API_HTTP_[1-5][0-9]{2}|RETIREMENT_TRANSPORT_ERROR|RETIREMENT_INVALID_JSON|RETIREMENT_COMMENTS_PAGINATED)$/
+const OWNED_HEAD_REF_PATTERN = /^shared-update\/[0-9a-f]{64}$/
 
 function assertPositiveInt(value: number, code: string): number {
   if (!Number.isSafeInteger(value) || value <= 0) throw new Error(code)
   return value
+}
+
+function assertOwnedHeadRef(headRef: string): string {
+  if (typeof headRef !== 'string' || !OWNED_HEAD_REF_PATTERN.test(headRef)) {
+    throw new Error('INVALID_HEAD_REF')
+  }
+  return headRef
 }
 
 async function readBoundedBytes(response: Response, limit: number): Promise<Uint8Array> {
@@ -109,11 +119,13 @@ async function readBoundedBytes(response: Response, limit: number): Promise<Uint
     if (error instanceof Error && error.message === 'RESPONSE_LIMIT') throw error
     await reader.cancel().catch(() => {})
     throw new Error('RETIREMENT_TRANSPORT_ERROR')
+  } finally {
+    reader.releaseLock()
   }
   return Buffer.concat(chunks, total)
 }
 
-/** Scoped GitHub REST client restricted to reading, commenting on, and closing pull requests in one repo. */
+/** Scoped GitHub REST client restricted to reading, commenting on, closing retired pull requests, and deleting their verified head ref in one repo. */
 export function createRetiredPullCloseApi(options: {
   readonly repositoryFullName: string
   readonly token?: string
@@ -127,12 +139,13 @@ export function createRetiredPullCloseApi(options: {
   const prefix = `/repos/${options.repositoryFullName}`
 
   async function call<T>(
-    method: 'GET' | 'POST' | 'PATCH',
+    method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
     suffix: string,
-    expectedStatus: number,
+    expectedStatus: number | readonly number[],
     payload?: unknown,
     query = '',
-  ): Promise<{ value: T; headers: Headers }> {
+    parseJson = true,
+  ): Promise<{ value: T; headers: Headers; status: number }> {
     if (!token) throw new Error('CREDENTIAL_UNAVAILABLE')
     const url = new URL(prefix + suffix + query, 'https://api.github.com')
     if (url.origin !== 'https://api.github.com' || url.pathname !== prefix + suffix) {
@@ -157,16 +170,21 @@ export function createRetiredPullCloseApi(options: {
       if (error instanceof Error && CLOSED_ERROR_CODE.test(error.message)) throw error
       throw new Error('RETIREMENT_TRANSPORT_ERROR')
     }
-    if (response.status !== expectedStatus) {
+    const allowed = Array.isArray(expectedStatus) ? expectedStatus : [expectedStatus]
+    if (!allowed.includes(response.status)) {
       await response.body?.cancel().catch(() => {})
       const status = Number.isSafeInteger(response.status) && response.status >= 100 && response.status <= 599
         ? response.status
         : 500
       throw new Error(`RETIREMENT_API_HTTP_${status}`)
     }
+    if (!parseJson || response.status === 204) {
+      await response.body?.cancel().catch(() => {})
+      return { value: undefined as T, headers: response.headers, status: response.status }
+    }
     const bytes = await readBoundedBytes(response, MAX_RESPONSE_BYTES)
     try {
-      return { value: parseStrictJson(bytes) as T, headers: response.headers }
+      return { value: parseStrictJson(bytes) as T, headers: response.headers, status: response.status }
     } catch {
       throw new Error('RETIREMENT_INVALID_JSON')
     }
@@ -207,15 +225,19 @@ export function createRetiredPullCloseApi(options: {
       if (!parsed.success) throw new Error('RETIREMENT_CLOSE_READBACK_MISMATCH')
       return parsed.data
     },
+    async deleteBranch(headRef) {
+      const ref = assertOwnedHeadRef(headRef)
+      await call<void>('DELETE', `/git/refs/heads/${ref}`, [204, 404, 422], undefined, '', false)
+    },
   }
 }
 
-/** Fail-closed executor: re-verifies every live PR invariant before commenting and closing. */
+/** Fail-closed executor: re-verifies every live PR invariant before commenting, closing, and deleting its owned head ref. */
 export async function closeRetiredUpdatePulls(input: {
   readonly policy: RetirementPolicy
   readonly plans: readonly RetiredPullClosePlan[]
   readonly api: RetiredPullCloseApi
-  readonly onBeforeMutation?: (kind: 'comment' | 'close', prNumber: number) => void
+  readonly onBeforeMutation?: (kind: 'comment' | 'close' | 'delete-ref', prNumber: number) => void
 }): Promise<RetiredPullCloseOutcome> {
   const policy = RetirementPolicySchema.parse(input.policy) as RetirementPolicy
   const seenPrNumbers = new Set<number>()
@@ -322,9 +344,21 @@ export async function closeRetiredUpdatePulls(input: {
     if (
       afterClose.number !== plan.prNumber ||
       afterClose.state !== 'closed' ||
-      afterClose.head.sha !== plan.head
+      afterClose.head.sha !== plan.head ||
+      afterClose.head.ref !== plan.headRef ||
+      afterClose.head.repo.id !== policy.repositoryId
     ) {
       throw new Error('RETIREMENT_CLOSE_READBACK_MISMATCH')
+    }
+    let branchDeleted = false
+    if (
+      typeof input.api.deleteBranch === 'function' &&
+      policy.allowedHeadPrefixes.some(prefix => plan.headRef.startsWith(prefix)) &&
+      OWNED_HEAD_REF_PATTERN.test(plan.headRef)
+    ) {
+      input.onBeforeMutation?.('delete-ref', plan.prNumber)
+      await input.api.deleteBranch(plan.headRef)
+      branchDeleted = true
     }
     closed.push({
       prNumber: plan.prNumber,
@@ -332,6 +366,7 @@ export async function closeRetiredUpdatePulls(input: {
       head: plan.head,
       commentId,
       ...(commentReused ? { commentReused: true } : {}),
+      ...(branchDeleted ? { branchDeleted: true } : {}),
       pages: plan.pages,
     })
   }

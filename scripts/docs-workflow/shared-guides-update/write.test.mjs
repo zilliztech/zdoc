@@ -622,7 +622,7 @@ test('authenticate the two native signature observations against the raw Git obj
   }
 })
 
-test('closeRetiredDrafts verifies viewer identity, journals requested mutations via runWithJournal, and closes verified retired PRs via the bundled writer contract', async () => {
+test('closeRetiredDrafts verifies viewer identity, journals requested mutations via runWithJournal, deletes owned head refs, and unblocks fresh candidate drafts', async () => {
   const root = mkdtempSync(join(tmpdir(),'shared-guides-retire-'))
   try {
     const bundle = join(root,'writer-contract.mjs')
@@ -631,23 +631,36 @@ test('closeRetiredDrafts verifies viewer identity, journals requested mutations 
     const contract = await import(pathToFileURL(bundle))
     const actions = []
     const journalEntries = []
+    const retiredHeadRef = 'shared-update/' + '9'.repeat(64)
+    const activeHeadRef = 'shared-update/' + '8'.repeat(64)
+    const branches = new Map([['master', master], ['dev', dev], [retiredHeadRef, s]])
     const live = new Map([
-      [401, {number:401,state:'open',merged:false,draft:true,base:{ref:'master',repo:{id:660446555}},head:{ref:'shared-update/retired-a',sha:s,repo:{id:660446555}},user:{id:41898282}}],
+      [401, {number:401,state:'open',merged:false,draft:true,base:{ref:'master',repo:{id:660446555}},head:{ref:retiredHeadRef,sha:s,repo:{id:660446555}},user:{id:41898282}}],
     ])
     const api = {
       async graph(query) {
         actions.push({method:'GRAPHQL',path:query})
         return {viewer:{databaseId:41898282,login:'github-actions[bot]'}}
       },
+      async restWithMeta(path, method = 'GET') {
+        actions.push({method,path})
+        if (method === 'GET' && path === '/issues/401/comments?per_page=100') {
+          return {body:[],headers:new Headers()}
+        }
+        throw new Error('Unexpected restWithMeta: ' + method + ' ' + path)
+      },
       async rest(path, method = 'GET', data) {
         actions.push({method,path,data})
         if (method === 'GET' && path === '/pulls/401') return live.get(401)
-        if (method === 'GET' && path === '/issues/401/comments?per_page=100') return []
         if (method === 'POST' && path === '/issues/401/comments') return {id:9901}
         if (method === 'PATCH' && path === '/pulls/401') {
           const next = {...live.get(401),state:'closed'}
           live.set(401,next)
           return next
+        }
+        if (method === 'DELETE' && path === '/git/refs/heads/' + retiredHeadRef) {
+          branches.delete(retiredHeadRef)
+          return null
         }
         throw new Error('Unexpected API call: ' + method + ' ' + path)
       },
@@ -663,29 +676,86 @@ test('closeRetiredDrafts verifies viewer identity, journals requested mutations 
         {pageId:'active-b',lifecycle:{state:'active',reasons:[],recordId:'rec_b',retainedSource:'shared-page'}},
       ],
       pulls: [
-        {number:401,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:660446555,baseRef:'master',headRef:'shared-update/retired-a',head:s,state:'open',draft:true,actorId:41898282,unitKey:unitA,subjects:[{kind:'guides-page',group:'guides',pageId:'retired-a'}]},
-        {number:402,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:999999,baseRef:'master',headRef:'shared-update/fork-a',head:s,state:'open',draft:true,actorId:41898282,unitKey:unitA,subjects:[{kind:'guides-page',group:'guides',pageId:'retired-a'}]},
-        {number:403,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:660446555,baseRef:'master',headRef:'shared-update/active-b',head:s,state:'open',draft:true,actorId:41898282,unitKey:unitB,subjects:[{kind:'guides-page',group:'guides',pageId:'active-b'}]},
+        {number:401,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:660446555,baseRef:'master',headRef:retiredHeadRef,head:s,state:'open',draft:true,actorId:41898282,unitKey:unitA,subjects:[{kind:'guides-page',group:'guides',pageId:'retired-a'}]},
+        {number:402,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:999999,baseRef:'master',headRef:'shared-update/' + '7'.repeat(64),head:s,state:'open',draft:true,actorId:41898282,unitKey:unitA,subjects:[{kind:'guides-page',group:'guides',pageId:'retired-a'}]},
+        {number:403,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:660446555,baseRef:'master',headRef:activeHeadRef,head:s,state:'open',draft:true,actorId:41898282,unitKey:unitB,subjects:[{kind:'guides-page',group:'guides',pageId:'active-b'}]},
       ],
     }), entry => journalEntries.push(entry))
     assert.equal(result.status, 'retired-closed')
     assert.deepEqual(result.decision.close.map(c => c.prNumber), [401])
     assert.deepEqual(result.decision.skipped, [{prNumber:402,reason:'PR_FOREIGN_OR_FORK_REPOSITORY'},{prNumber:403,reason:'PAGES_ACTIVE'}])
-    assert.deepEqual(result.outcome.closed.map(c => c.prNumber), [401])
+    assert.deepEqual(result.outcome.closed.map(c => ({prNumber:c.prNumber,branchDeleted:c.branchDeleted})), [{prNumber:401,branchDeleted:true}])
     assert.deepEqual(actions.map(a => a.method + ' ' + a.path), [
       'GRAPHQL query{viewer{databaseId login}}',
       'GET /pulls/401',
       'GET /issues/401/comments?per_page=100',
       'POST /issues/401/comments',
       'PATCH /pulls/401',
+      'DELETE /git/refs/heads/' + retiredHeadRef,
     ])
     assert.match(actions[3].data.body, /RETIRE-IN-NEXT/)
     assert.equal(live.get(401).state, 'closed')
-    // Verify mutation accounting: `requested` was journaled BEFORE both comment and close mutations.
+    assert.equal(branches.has(retiredHeadRef), false)
+    // Verify mutation accounting: `requested` was journaled BEFORE comment, close, and delete-ref mutations.
     assert.deepEqual(
       journalEntries.filter(e => e.state === 'requested').map(e => e.step),
-      ['comment', 'close'],
+      ['comment', 'close', 'delete-ref'],
     )
+    // Now verify that after retirement closes PR #401 and deletes its shared-update/* branch,
+    // a subsequent inspectBatchWriterScope check sees zero overlap (no daily deadlock!).
+    const { inspectBatchWriterScope } = await import('./discover.mjs')
+    const freshTarget = 'shared-update/' + '5'.repeat(64)
+    const freshStage = 'shared-update-staging/' + '6'.repeat(64)
+    const workflow = { id: 99, path: '.github/workflows/shared-guides-update.yml', state: 'active' }
+    const scopeCheck = await inspectBatchWriterScope({
+      expected: { master, dev, source: k },
+      writerMaster: master,
+      event: 'schedule',
+      pageIds: ['active-b'],
+      changedPageIds: ['active-b'],
+      target: freshTarget,
+      stage: freshStage,
+      runId: 1001,
+      runNumber: 1,
+      read: async (targetRepo, route) => {
+        if (targetRepo === 'zilliztech/zdoc' && route === '') return { id: 660446555, full_name: 'zilliztech/zdoc', default_branch: 'master' }
+        if (targetRepo === 'milvus-io/milvus-docs' && route === '') return { id: 267273319, full_name: 'milvus-io/milvus-docs' }
+        if (route === '/git/ref/heads/master') return { ref: 'refs/heads/master', object: { type: 'commit', sha: master } }
+        if (route === '/git/ref/heads/dev') return { ref: 'refs/heads/dev', object: { type: 'commit', sha: dev } }
+        if (route === '/git/ref/heads/v3.0.x') return { ref: 'refs/heads/v3.0.x', object: { type: 'commit', sha: k } }
+        if (route.startsWith('/pulls?state=open')) return [...live.values()].filter(pr => pr.state === 'open')
+        if (route.startsWith('/branches')) return [...branches.entries()].map(([name, sha]) => ({ name, commit: { sha } }))
+        if (route === '/actions/workflows/shared-guides-update.yml') return workflow
+        if (route.startsWith('/actions/workflows/shared-guides-update.yml/runs')) {
+          return {
+            total_count: 1,
+            workflow_runs: [{
+              id: 1001, run_number: 1, run_attempt: 1, workflow_id: 99, path: workflow.path,
+              repository: { id: 660446555, full_name: 'zilliztech/zdoc' }, head_repository: { id: 660446555 },
+              head_branch: 'master', head_sha: master, event: 'schedule', status: 'in_progress',
+            }],
+          }
+        }
+        throw new Error('Unexpected read: ' + targetRepo + ' ' + route)
+      },
+    })
+    assert.deepEqual(scopeCheck, { status: 'clear', historyVerified: true, reasons: [] })
+
+    // Verify fallback executorApi.listComments fails closed on Link: rel="next" pagination [P3-1].
+    await assert.rejects(() => closeRetiredDrafts({
+      api: {
+        graph: async () => ({viewer:{databaseId:41898282,login:'github-actions[bot]'}}),
+        restWithMeta: async () => ({body:[],headers:new Headers({link:'<https://api.github.com/next>; rel="next"'})}),
+        rest: async (path) => {
+          if (path === '/pulls/401') return {...live.get(401),state:'open'}
+          throw new Error('must not mutate')
+        },
+      },
+      contract,
+      pages: [{pageId:'retired-a',lifecycle:{state:'retire',reasons:[],retireReason:'retire-in-next',recordId:'rec_a',retainedSource:'shared-page'}}],
+      pulls: [{number:401,repositoryId:660446555,baseRepositoryId:660446555,headRepositoryId:660446555,baseRef:'master',headRef:retiredHeadRef,head:s,state:'open',draft:true,actorId:41898282,unitKey:unitA,subjects:[{kind:'guides-page',group:'guides',pageId:'retired-a'}]}],
+    }), /RETIREMENT_COMMENTS_PAGINATED/)
+
     // Verify viewer mismatch fails closed before any REST calls.
     await assert.rejects(() => closeRetiredDrafts({
       api: { graph: async () => ({viewer:{databaseId:999,login:'attacker'}}), rest: async () => { throw new Error('must not call rest') } },
@@ -694,4 +764,12 @@ test('closeRetiredDrafts verifies viewer identity, journals requested mutations 
   } finally {
     rmSync(root,{recursive:true,force:true})
   }
+})
+
+test('pilot context and createDraft support explicit non-default PILOT_PAGE and intermediate PILOT_SOURCE_SHA', () => {
+  const customCtx = context({...env, PILOT_PAGE:'custom-guide', PILOT_SOURCE_SHA:k})
+  assert.equal(customCtx.page, 'custom-guide')
+  assert.equal(customCtx.sourceSha, k)
+  assert.throws(() => context({...env, PILOT_PAGE:'../bad'}), /Invalid pilot page/)
+  assert.throws(() => context({...env, PILOT_SOURCE_SHA:'not-a-sha'}), /Invalid pilot source SHA/)
 })

@@ -6,6 +6,7 @@ import { isDeepStrictEqual as equal } from 'node:util'
 import * as z from 'zod'
 import { DigestSchema, GitShaSchema } from '../../core/updates/envelope'
 import { GitLinkInputReader } from '../links-input'
+import { MilvusDocsReaderError } from '../reader-errors'
 import { isFetchProducerContext, isMeasuredBatchContext, isMeasuredPageGrant, type MeasuredBatchContext, type PageGrant, type FetchProducerContext, type ProducerAuthentication } from './trusted-fetch-producer'
 import { gitRead, sha } from './git'
 import { batchSelectionArtifact, exactlyOne, isBatchFetchRun, latestGuidesRun, stepWindow, successfulJob } from './guides-run-metadata'
@@ -138,12 +139,26 @@ export function observedRecord(bundle: Row, snapshot: Row, page: string) {
 const publicationManifestPath = 'generated/en/manifests/shared-pages/guides/_publication.json'
 const activeStatePath = 'generated/en/manifests/shared-pages/guides/active.json'
 
-async function readOptionalGitJson(reader: GitLinkInputReader, commit: string, path: string): Promise<{ bytes: Uint8Array; json: Row } | null> {
+async function readOptionalGitJson(reader: GitLinkInputReader, commit: string, path: string): Promise<
+  | { status: 'ok'; bytes: Uint8Array; json: Row }
+  | { status: 'missing' }
+  | { status: 'invalid' }
+> {
+  let bytes: Uint8Array
   try {
-    const bytes = await reader.readBytes(commit, path)
-    return { bytes, json: parseStrictJson(bytes) as Row }
+    bytes = await reader.readBytes(commit, path)
+  } catch (error) {
+    if (error instanceof MilvusDocsReaderError && error.code === 'MISSING_FILE') {
+      return { status: 'missing' }
+    }
+    return { status: 'invalid' }
+  }
+  try {
+    const parsed = parseStrictJson(bytes)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { status: 'invalid' }
+    return { status: 'ok', bytes, json: parsed as Row }
   } catch {
-    return null
+    return { status: 'invalid' }
   }
 }
 
@@ -272,27 +287,54 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
     }
     const pubAtResult = await readOptionalGitJson(reader, unit.resultSha, publicationManifestPath)
     const pubAtDev = await readOptionalGitJson(reader, selected.dev, publicationManifestPath)
-    if ((pubAtResult === null) !== (pubAtDev === null) ||
-      (pubAtResult && pubAtDev && !Buffer.from(pubAtResult.bytes).equals(Buffer.from(pubAtDev.bytes)))) {
+    if (pubAtResult.status === 'invalid' || pubAtDev.status === 'invalid' ||
+      pubAtResult.status !== pubAtDev.status ||
+      (pubAtResult.status === 'ok' && pubAtDev.status === 'ok' && !Buffer.from(pubAtResult.bytes).equals(Buffer.from(pubAtDev.bytes)))) {
       return unknown('PUBLISHED_RECORD_MISMATCH')
     }
-    if (pubAtResult) {
-      const pubRetired = Array.isArray(pubAtResult.json.retired_pages) ? pubAtResult.json.retired_pages : []
-      if (pubRetired.length > 0 && !pubRetired.some((entry: Row) => entry?.page === selected.page) && !retiredList.includes(selected.page)) {
-        return unknown('PUBLISHED_RECORD_MISMATCH')
+    if (pubAtResult.status !== 'ok' || !Array.isArray(pubAtResult.json.retired_pages)) {
+      return unknown(retiredDeletionCandidate ? 'BASE_SCAN_RECORD_UNPROVEN' : 'PUBLISHED_RECORD_MISMATCH')
+    }
+    const pubRetired = pubAtResult.json.retired_pages as Row[]
+    const pubEntry = pubRetired.find((entry: Row) =>
+      entry && typeof entry === 'object' && entry.page === selected.page &&
+      (!retiredOutcome || !record || entry.record === record.record_id),
+    )
+    if (!pubEntry) {
+      return unknown('PUBLISHED_RECORD_MISMATCH')
+    }
+    const activeAtResult = await readOptionalGitJson(reader, unit.resultSha, activeStatePath)
+    const activeAtDev = await readOptionalGitJson(reader, selected.dev, activeStatePath)
+    if (activeAtResult.status === 'invalid' || activeAtDev.status === 'invalid') {
+      return unknown('PUBLISHED_RECORD_MISMATCH')
+    }
+    for (const activeState of [activeAtResult, activeAtDev]) {
+      if (activeState.status === 'ok') {
+        if (!Array.isArray(activeState.json.pages) ||
+          activeState.json.pages.some((entry: Row) => entry?.page === selected.page)) {
+          return unknown('PUBLISHED_RECORD_MISMATCH')
+        }
       }
     }
-    const activeAtDev = await readOptionalGitJson(reader, selected.dev, activeStatePath)
-    if (activeAtDev && Array.isArray(activeAtDev.json.pages) &&
-      activeAtDev.json.pages.some((entry: Row) => entry?.page === selected.page)) {
-      return unknown('PUBLISHED_RECORD_MISMATCH')
+    let retiredOutputPaths: string[] = []
+    if (retiredOutcome) {
+      const outcomeOutputs = Array.isArray(outcome.removed_outputs)
+        ? [...outcome.removed_outputs].filter((p: unknown): p is string => typeof p === 'string' && p.length > 0).sort()
+        : []
+      const pubOutputs = Array.isArray(pubEntry.removed_outputs)
+        ? [...pubEntry.removed_outputs].filter((p: unknown): p is string => typeof p === 'string' && p.length > 0).sort()
+        : []
+      if (!outcomeOutputs.length || (pubOutputs.length > 0 && !equal(outcomeOutputs, pubOutputs))) {
+        return unknown('PUBLISHED_RECORD_MISMATCH')
+      }
+      retiredOutputPaths = outcomeOutputs
     }
     if (!cached) {
       if (!await latestGuidesRun(api, run, scan.start)) return unknown('LATEST_OBSERVATION_UNPROVEN')
       if (!await verifyDevTipFresh(api, selected.dev)) return unknown('DEV_TIP_CHANGED')
     }
     return {
-      outputPaths: [] as string[],
+      outputPaths: retiredOutputPaths,
       recordId: record?.record_id,
       ...(retiredDeletionCandidate ? { retiredDeletion: true as const } : { retiredInNext: true as const }),
       observedAt: new Date(scan.start).toISOString(),

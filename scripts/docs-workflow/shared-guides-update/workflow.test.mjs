@@ -36,7 +36,7 @@ test('schedule uses the protected batch route and only opted-in dispatches can w
   assert.equal(expression(write.if), `!cancelled() && ${production} && ${firstAttempt} && ( ` +
     `(needs.prepare.result == 'success' && needs.prepare.outputs.status == 'prepared' && ${pilotDispatch} && inputs.create_draft) || ` +
     `(needs.prepare_batch.result == 'success' && needs.prepare_batch.outputs.status == 'prepared' && needs.history_checkpoint.result == 'success' && github.event_name == 'schedule' && github.ref_protected) || ` +
-    `(needs.preview_batch.result == 'success' && needs.prepare_batch.result == 'skipped' && needs.preview_batch.outputs.history_verified == 'true' && needs.history_checkpoint.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft && github.ref_protected) || ` +
+    `(needs.preview_batch.result == 'success' && needs.prepare_batch.result == 'skipped' && needs.preview_batch.outputs.history_verified == 'true' && needs.history_checkpoint.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft && inputs.accepted_run_id != '' && github.ref_protected) || ` +
     `(needs.history_checkpoint.result == 'success' && github.ref_protected && ( ` +
     `(needs.preview_batch.result == 'success' && needs.preview_batch.outputs.history_verified == 'true' && needs.preview_batch.outputs.has_retired_prs == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft))) || ` +
     `(needs.discover.result == 'success' && needs.discover.outputs.history_verified == 'true' && needs.discover.outputs.has_retired_prs == 'true' && ${pilotDispatch} && inputs.create_draft) )) )`)
@@ -70,6 +70,9 @@ test('only the writer can mutate and batch creation consumes a prior accepted re
   const writer = write.steps.find(s => s.run?.endsWith('/write.mjs'))
   assert.equal(writer.env.PREPARE_ARTIFACT_ID, '${{ needs.prepare.outputs.artifact_id }}')
   assert.equal(writer.env.PREPARE_ARTIFACT_DIGEST, '${{ needs.prepare.outputs.artifact_digest }}')
+  assert.equal(writer.env.PILOT_PAGE, '${{ inputs.page }}')
+  assert.equal(writer.env.PILOT_SOURCE_SHA, '${{ inputs.source_sha }}')
+  assert.equal(writer.env.HAS_RETIRED_PRS, "${{ needs.preview_batch.outputs.has_retired_prs == 'true' || needs.discover.outputs.has_retired_prs == 'true' }}")
   for (const job of [discover, prepare, preview, shard, batch, write]) {
     assert.ok(job.steps.filter(s => s.uses).every(s => /@[a-f\d]{40}$/.test(s.uses)))
     const checkout = job.steps.find(s => s.uses?.startsWith('actions/checkout@'))
@@ -208,7 +211,7 @@ test('manual-only target Check registration pins approved identities and origina
       producer,
       414826845,
       '.github/workflows/shared-guides-update.yml',
-      '5712c2a8242841720b333c92a38cbb69186996d2175cb22674dcb2fffa6ba5d8'
+      'f3aea0baa6e1d1f20eb1ed83fc94ef668abf599570efe9bb346f61cc20947434'
     ],
     [
       validator,

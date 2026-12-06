@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { discover, inspectBatchWriterHistory, inspectBatchWriterScope, targetRef, workflowRestrictsWritesToWriteJob } from './discover.mjs'
+import { discover, findRetiredOpenPulls, inspectBatchWriterHistory, inspectBatchWriterScope, targetRef, workflowRestrictsWritesToWriteJob } from './discover.mjs'
 
 const repo = 'zilliztech/zdoc'
 const source = 'milvus-io/milvus-docs'
@@ -509,4 +509,147 @@ test('workflowRestrictsWritesToWriteJob accepts current workflow and fails close
     assert.equal(checkYaml(bad), false, label)
   }
   assert.equal(workflowRestrictsWritesToWriteJob(Buffer.from([0xff, 0xfe])), false)
+})
+
+function buildGitTreeMock(commitSha, fileMap) {
+  const blobs = new Map()
+  const trees = new Map()
+  const root = {}
+  for (const [relPath, bytes] of Object.entries(fileMap)) {
+    const buf = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes, 'utf8')
+    const blobSha = createHash('sha1').update(`blob ${buf.length}\0`).update(buf).digest('hex')
+    blobs.set(blobSha, { sha: blobSha, size: buf.length, encoding: 'base64', content: buf.toString('base64') })
+    const parts = relPath.split('/')
+    let node = root
+    for (let i = 0; i < parts.length - 1; i++) {
+      node[parts[i]] ??= {}
+      node = node[parts[i]]
+    }
+    node[parts[parts.length - 1]] = { type: 'blob', mode: '100644', sha: blobSha, size: buf.length }
+  }
+  function materialize(dir) {
+    const entries = Object.entries(dir).sort(([a], [b]) => a.localeCompare(b)).map(([name, val]) => {
+      if (val.type === 'blob') return { path: name, mode: val.mode, type: 'blob', sha: val.sha, size: val.size }
+      const subSha = materialize(val)
+      return { path: name, mode: '040000', type: 'tree', sha: subSha }
+    })
+    const treeSha = createHash('sha1').update(`tree ${JSON.stringify(entries)}`).digest('hex')
+    trees.set(treeSha, { sha: treeSha, truncated: false, tree: entries })
+    return treeSha
+  }
+  const rootTreeSha = materialize(root)
+  return { commitSha, rootTreeSha, trees, blobs }
+}
+
+test('findRetiredOpenPulls reads > 1 MiB dev snapshots via Git Trees/Blobs API and enforces freshness and record identity', async () => {
+  const nowIso = '2026-11-05T15:00:00Z'
+  const nowMs = Date.parse(nowIso)
+  const snapshotPath = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
+  const activePath = 'generated/en/manifests/shared-pages/guides/active.json'
+  const headRefRetired = `shared-update/${'b'.repeat(64)}`
+  const headRefBadId = `shared-update/${'c'.repeat(64)}`
+  const headRefDeleted = `shared-update/${'d'.repeat(64)}`
+
+  // Construct a > 1.2 MiB guides-uat-last-success.json payload (exceeding GitHub /contents/ 1 MiB cap).
+  const paddingRecords = Array.from({ length: 1200 }, (_, i) => ({
+    record_id: `rec_pad_${i}`,
+    table_id: 'tblGuides',
+    slug: `pad-page-${i}`,
+    placement_type: 'canonical',
+    release_channel: 'current',
+    source_kind: 'shared-page',
+    shared_page: { group: 'guides', page: `pad-page-${i}`, record: `generated/en/manifests/shared-pages/guides/pad-page-${i}.json` },
+    output_paths: [`content/en/guides/pad-page-${i}.mdx`],
+    doc_link: `https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/pad-page-${i}`,
+    publish_targets: ['cloud', 'byoc'],
+    padding: 'x'.repeat(800),
+  }))
+  const baseSnapshot = {
+    schema_version: 1,
+    generated_at: '2026-11-05T14:00:00Z',
+    records: [
+      ...paddingRecords,
+      {
+        record_id: 'rec_retire_ok',
+        table_id: 'tblGuides',
+        slug: 'retire-ok',
+        placement_type: 'canonical',
+        release_channel: 'retire-in-next',
+        source_kind: 'shared-page',
+        shared_page: { group: 'guides', page: 'retire-ok' },
+      },
+      {
+        record_id: 'rec_bad_id',
+        table_id: '',
+        slug: 'bad-identity',
+        placement_type: 'canonical',
+        release_channel: 'retire-in-next',
+        source_kind: 'feishu',
+      },
+    ],
+    retired_shared_pages: ['deleted-page'],
+  }
+  const rawSnapshot = Buffer.from(JSON.stringify(baseSnapshot), 'utf8')
+  assert.ok(rawSnapshot.length > 1024 * 1024, `expected > 1 MiB snapshot, got ${rawSnapshot.length}`)
+
+  const openPrs = [
+    pull(501, [file('shared-docs/guides/pages/retire-ok/lock.yaml')], headRefRetired),
+    pull(502, [file('shared-docs/guides/pages/bad-identity/lock.yaml')], headRefBadId),
+    pull(503, [file('shared-docs/guides/pages/deleted-page/lock.yaml')], headRefDeleted),
+  ]
+
+  function makeReader(snapshotObj, activeObj = { schema_version: 1, pages: [{ page: 'pad-page-0' }] }) {
+    const files = { [snapshotPath]: JSON.stringify(snapshotObj) }
+    if (activeObj !== null) files[activePath] = JSON.stringify(activeObj)
+    const gitTree = buildGitTreeMock(dev, files)
+    const calls = []
+    const read = async (targetRepo, route) => {
+      calls.push([targetRepo, route])
+      if (route.startsWith('/contents/')) throw new Error('MUST_NOT_USE_CONTENTS_FOR_DEV_SNAPSHOT')
+      if (targetRepo === repo && route === '') return repository
+      if (targetRepo === source && route === '') return { full_name: source, id: 267273319 }
+      if (route === '/git/ref/heads/dev') return { ref: 'refs/heads/dev', object: { type: 'commit', sha: dev } }
+      if (route === `/git/commits/${dev}`) return { sha: dev, tree: { sha: gitTree.rootTreeSha } }
+      const treeMatch = /^\/git\/trees\/([0-9a-f]{40})$/.exec(route)
+      if (treeMatch) return gitTree.trees.get(treeMatch[1])
+      const blobMatch = /^\/git\/blobs\/([0-9a-f]{40})$/.exec(route)
+      if (blobMatch) return gitTree.blobs.get(blobMatch[1])
+      if (route.startsWith('/pulls?state=open')) return openPrs
+      const prMatch = /^\/pulls\/(\d+)$/.exec(route)
+      if (prMatch) return openPrs.find(p => p.number === Number(prMatch[1]))
+      const filesMatch = /^\/pulls\/(\d+)\/files/.exec(route)
+      if (filesMatch) return openPrs.find(p => p.number === Number(filesMatch[1])).files
+      throw new Error(`Unexpected read: ${targetRepo} ${route}`)
+    }
+    return { read, calls }
+  }
+
+  const ok = makeReader(baseSnapshot)
+  const found = await findRetiredOpenPulls({ read: ok.read, nowMs })
+  assert.equal(found.hasRetiredPrs, true)
+  assert.ok(ok.calls.every(([, route]) => !route.startsWith('/contents/')))
+  assert.deepEqual(found.pages.find(p => p.pageId === 'retire-ok')?.lifecycle, {
+    state: 'retire',
+    retireReason: 'retire-in-next',
+    recordId: 'rec_retire_ok',
+    retainedSource: 'shared-page',
+    reasons: [],
+  })
+  assert.deepEqual(found.pages.find(p => p.pageId === 'deleted-page')?.lifecycle, {
+    state: 'retire',
+    retireReason: 'record-deleted',
+    reasons: [],
+  })
+  // Malformed retire-in-next record fails closed to unknown (RECORD_IDENTITY_MISMATCH).
+  assert.deepEqual(found.pages.find(p => p.pageId === 'bad-identity')?.lifecycle, {
+    state: 'unknown',
+    reasons: ['RECORD_IDENTITY_MISMATCH'],
+  })
+
+  // Stale / missing / future generated_at fails closed.
+  await assert.rejects(() => findRetiredOpenPulls({ read: makeReader({ ...baseSnapshot, generated_at: '2026-11-01T00:00:00Z' }).read, nowMs }), /STALE_OBSERVATION/)
+  await assert.rejects(() => findRetiredOpenPulls({ read: makeReader({ ...baseSnapshot, generated_at: '2026-11-05T16:00:00Z' }).read, nowMs }), /FUTURE_OBSERVATION/)
+  await assert.rejects(() => findRetiredOpenPulls({ read: makeReader({ ...baseSnapshot, generated_at: undefined }).read, nowMs }), /MISSING_OBSERVATION_TIME/)
+  // Corrupt active.json fails closed (INVALID_ACTIVE_STATE).
+  await assert.rejects(() => findRetiredOpenPulls({ read: makeReader(baseSnapshot, { pages: 'not-an-array' }).read, nowMs }), /INVALID_ACTIVE_STATE/)
 })

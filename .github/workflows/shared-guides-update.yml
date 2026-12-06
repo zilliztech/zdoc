@@ -159,6 +159,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DISCOVERY_JSON: ${{ needs.discover.outputs.observation }}
+          PILOT_PAGE: ${{ inputs.page }}
+          PILOT_SOURCE_SHA: ${{ inputs.source_sha }}
           PROFILE_RECEIPT: ${{ steps.profile.outputs.evidence }}
           PROFILE_SHA256: ${{ steps.profile.outputs.sha256 }}
         run: python3 -B scripts/docs-workflow/shared-guides-update/prepare.py
@@ -224,7 +226,9 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$CREATE_DRAFT" == true ]]; then
-            [[ "$ACCEPTED_RUN_ID" =~ ^[1-9][0-9]*$ ]] || { echo 'Supply the successful read-only batch run ID.' >&2; exit 1; }
+            if [[ -n "$ACCEPTED_RUN_ID" ]]; then
+              [[ "$ACCEPTED_RUN_ID" =~ ^[1-9][0-9]*$ ]] || { echo 'Supply the successful read-only batch run ID.' >&2; exit 1; }
+            fi
           else
             [[ -z "$ACCEPTED_RUN_ID" ]] || { echo 'Leave the accepted run ID empty for qualification.' >&2; exit 1; }
           fi
@@ -244,6 +248,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/docs-workflow/shared-guides-update/discover.mjs --check-retired
+      - name: Require accepted run ID or retired PRs for batch write
+        if: github.event_name == 'workflow_dispatch' && inputs.create_draft && inputs.accepted_run_id == ''
+        env:
+          HAS_RETIRED_PRS: ${{ steps.retired.outputs.has_retired_prs }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$HAS_RETIRED_PRS" == true ]] || { echo 'Supply the successful read-only batch run ID.' >&2; exit 1; }
       - id: fetch
         if: (github.event_name == 'schedule' && steps.history.outputs.history_verified == 'true') || (github.event_name == 'workflow_dispatch' && !inputs.create_draft)
         env:
@@ -427,7 +439,7 @@ jobs:
           github.event_name == 'schedule' && github.ref_protected) ||
         (needs.preview_batch.result == 'success' && needs.prepare_batch.result == 'skipped' &&
           needs.preview_batch.outputs.history_verified == 'true' && needs.history_checkpoint.result == 'success' &&
-          github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft && github.ref_protected) ||
+          github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft && inputs.accepted_run_id != '' && github.ref_protected) ||
         (needs.history_checkpoint.result == 'success' && github.ref_protected && (
           (needs.preview_batch.result == 'success' && needs.preview_batch.outputs.history_verified == 'true' &&
             needs.preview_batch.outputs.has_retired_prs == 'true' &&
@@ -466,6 +478,9 @@ jobs:
         name: Recheck inputs and create the draft
         env:
           GH_TOKEN: ${{ github.token }}
+          PILOT_PAGE: ${{ inputs.page }}
+          PILOT_SOURCE_SHA: ${{ inputs.source_sha }}
+          HAS_RETIRED_PRS: ${{ needs.preview_batch.outputs.has_retired_prs == 'true' || needs.discover.outputs.has_retired_prs == 'true' }}
           REPORT_ARTIFACT_ID: ${{ needs.prepare.outputs.report_artifact_id }}
           PREPARE_ARTIFACT_ID: ${{ needs.prepare.outputs.artifact_id }}
           PREPARE_ARTIFACT_DIGEST: ${{ needs.prepare.outputs.artifact_digest }}
