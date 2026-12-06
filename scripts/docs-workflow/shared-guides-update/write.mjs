@@ -10,7 +10,10 @@ import { setTimeout as delay } from 'node:timers/promises'
 const repo = 'zilliztech/zdoc'
 const repoId = 660446555
 const page = 'json-field-overview'
-const lock = 'shared-docs/guides/pages/' + page + '/lock.yaml'
+const pageIdPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const validPage = value => typeof value === 'string' && value.length >= 1 && value.length <= 128 && pageIdPattern.test(value)
+const lockPathFor = id => 'shared-docs/guides/pages/' + id + '/lock.yaml'
+const lock = lockPathFor(page)
 const upstreamRepository = 'https://github.com/milvus-io/milvus-docs'
 const workflow = '.github/workflows/shared-guides-update.yml'
 const bot = 41898282
@@ -41,7 +44,12 @@ export function context(env) {
   need(job.event === 'workflow_dispatch', 'Pilot writer requires a manual run')
   const digest = env.PREPARE_ARTIFACT_DIGEST
   need(typeof digest === 'string' && /^[a-f0-9]{64}$/.test(digest) && digest.length === 64, 'Invalid prepare artifact digest')
-  return {...job,artifact:number(env.PREPARE_ARTIFACT_ID),reportArtifact:number(env.REPORT_ARTIFACT_ID),digest}
+  const targetPage = env.PILOT_PAGE ? env.PILOT_PAGE : page
+  need(validPage(targetPage), 'Invalid pilot page')
+  const sourceSha = env.PILOT_SOURCE_SHA ? env.PILOT_SOURCE_SHA : undefined
+  if (sourceSha !== undefined) need(oid(sourceSha), 'Invalid pilot source SHA')
+  return {...job,artifact:number(env.PREPARE_ARTIFACT_ID),reportArtifact:number(env.REPORT_ARTIFACT_ID),digest,
+    page:targetPage,...(sourceSha ? {sourceSha} : {})}
 }
 
 export function batchWriterContext(env) {
@@ -89,11 +97,11 @@ export function gitReader(workspace, scratch) {
       git(['fsck','--connectivity-only','--no-dangling',...ids])
     }},
     source:{read:(id,type) => read(isolated,id,type)},
-    reconstruct(master, candidate, tree, after, commit) {
+    reconstruct(master, candidate, tree, after, commit, targetLock = lock) {
       need([master,candidate,tree].every(oid), 'Invalid candidate identity')
       git(['read-tree',master], isolated)
       const blob = git(['hash-object','-w','--stdin'],isolated,after).toString().trim()
-      git(['update-index','--cacheinfo','100644,' + blob + ',' + lock],isolated)
+      git(['update-index','--cacheinfo','100644,' + blob + ',' + targetLock],isolated)
       need(git(['write-tree'],isolated).toString().trim() === tree &&
         git(['hash-object','-w','-t','commit','--stdin'],isolated,commit).toString().trim() === candidate, 'Candidate tree or OID changed')
     },
@@ -326,7 +334,11 @@ export async function material(contract, ctx, files, git) {
   const planned = json('plan.json'), result = json('prepare.json'), raw = files.get('candidate.commit')
   const planBytes = files.get('unit-plan.json'), proofBytes = files.get('proof.json'), patch = files.get('lock.next.patch')
   const planHash = contract.digest('plan',unit), proofHash = hash(proofBytes)
-  need(prep.runId === ctx.run && prep.runAttempt === ctx.attempt && prep.page === page &&
+  const targetPage = ctx.page ?? page
+  need(validPage(targetPage), 'Invalid pilot page')
+  const targetLock = lockPathFor(targetPage)
+  need(prep.runId === ctx.run && prep.runAttempt === ctx.attempt && prep.page === targetPage &&
+    (ctx.sourceSha ? prep.source === ctx.sourceSha : prep.source === prep.sourceTrackHead) &&
     prep.status === 'prepared' && prep.master === ctx.master && [prep.dev,prep.source,prep.sourceTrackHead].every(oid) &&
     [planned,result].every(r => r.kind === 'shared-update-local-result' && r.schemaVersion === 1 &&
       Array.isArray(r.operations) && r.operations.length === 0 && Array.isArray(r.reasons) && r.reasons.length === 0) &&
@@ -337,9 +349,9 @@ export async function material(contract, ctx, files, git) {
     prep.proofSha256 === proofHash && prep.patchSha256 === hash(patch) &&
     planBytes.equals(contract.canonicalBytes(unit)) && proofBytes.equals(contract.canonicalBytes(proof)), 'Prepare result or proof binding changed')
   need(unit.subjects.length === 1 && unit.subjects[0].kind === 'guides-page' && unit.subjects[0].group === 'guides' &&
-    unit.subjects[0].pageId === page && unit.nextEdits.length === 1 && unit.nextEdits[0].before.path === lock &&
-    unit.nextEdits[0].target === prep.source && git.baseFile(ctx.master,lock).equals(files.get('before.lock')), 'Candidate subject changed')
-  git.reconstruct(ctx.master,proof.candidate,proof.candidateTree,files.get('after.lock'),raw)
+    unit.subjects[0].pageId === targetPage && unit.nextEdits.length === 1 && unit.nextEdits[0].before.path === targetLock &&
+    unit.nextEdits[0].target === prep.source && git.baseFile(ctx.master,targetLock).equals(files.get('before.lock')), 'Candidate subject changed')
+  git.reconstruct(ctx.master,proof.candidate,proof.candidateTree,files.get('after.lock'),raw,targetLock)
   const abbrev = /^index ([a-f0-9]{4,40})\.\.[a-f0-9]{4,40} 100644$/m.exec(patch.toString())
   need(abbrev && git.patch(ctx.master,proof.candidate,abbrev[1].length).equals(patch), 'Full candidate patch differs')
   const delta = await contract.planNewGuidesObjectTransfer({master:ctx.master,dev:prep.dev,plan:unit,proof,
@@ -358,7 +370,7 @@ export async function material(contract, ctx, files, git) {
   const binding = {repositoryId:repoId,repositoryFullName:repo,master:ctx.master,dev:prep.dev,unitKey:unit.unitKey,
     planSha256:planHash,proofSha256:proofHash,preparedBase:ctx.master,candidate:proof.candidate,candidateTree:proof.candidateTree,
     previousSeal:null,preservedHumanHeads:[],targetRef,expectedHead:null,pulls:[],producerRunId:ctx.run,producerRunAttempt:1,
-    producerRequestId:page + '/produce/' + ctx.run + '/1',requestId:page + '/validate/' + ctx.run + '/1'}
+    producerRequestId:targetPage + '/produce/' + ctx.run + '/1',requestId:targetPage + '/validate/' + ctx.run + '/1'}
   const transactionId = hash(contract.canonicalBytes({kind:'remote-transaction',...binding}))
   const seal = {kind:'shared-update-seal',schemaVersion:1,repositoryId:repoId,transactionId,unitKey:unit.unitKey,
     planSha256:planHash,proofSha256:proofHash,master:ctx.master,dev:prep.dev,preparedBase:ctx.master,candidate:proof.candidate,
@@ -367,7 +379,7 @@ export async function material(contract, ctx, files, git) {
   need(clock, 'Unrepresentable deterministic candidate')
   const actor = {name:'Shared update local',email:'shared-update-local@localhost',
     date:new Date(Number(clock[1]) * 1000).toISOString().replace('.000Z','+00:00')}
-  return {prep,unit,proof,report,rawDiff:delta.rawDiff,reportArtifact:ctx.reportArtifact,seal,binding,targetRef,stage:'shared-update-staging/' + transactionId,
+  return {page:targetPage,lockPath:targetLock,prep,unit,proof,report,rawDiff:delta.rawDiff,reportArtifact:ctx.reportArtifact,seal,binding,targetRef,stage:'shared-update-staging/' + transactionId,
     baseTree:delta.baseTree,after:files.get('after.lock').toString('utf8'),
     commit:{tree:proof.candidateTree,parents:[ctx.master],author:actor,committer:actor,message:raw.subarray(raw.indexOf('\n\n') + 2).toString()}}
 }
@@ -404,12 +416,23 @@ const signMutation = 'mutation Sign($input:CreateCommitOnBranchInput!){createCom
 const signatureQuery = 'query Signature($oid:GitObjectID!){repository(owner:"zilliztech",name:"zdoc"){databaseId object(oid:$oid){... on Commit{oid tree{oid} parents(first:2){totalCount nodes{oid}} author{user{databaseId}} signature{isValid state wasSignedByGitHub signer{databaseId} payload signature}}}}}'
 
 function apiClient(token) {
-  async function call(path, method = 'GET', data, expected = 200) {
+  async function callWithMeta(path, method = 'GET', data, expected = 200, parseJson = true) {
     const res = await fetch('https://api.github.com' + path,{method,redirect:'error',signal:AbortSignal.timeout(30000),
       headers:{Accept:'application/vnd.github+json',Authorization:'Bearer ' + token,'X-GitHub-Api-Version':'2022-11-28',
         'Content-Type':'application/json'},...(data === undefined ? {} : {body:JSON.stringify(data)})})
-    if (res.status === 404 && expected === 'optional') return null
-    need(res.status === (expected === 'optional' ? 200 : expected), method + ' ' + path + ' returned ' + res.status)
+    if (res.status === 404 && expected === 'optional') {
+      await res.body?.cancel().catch(() => {})
+      return {body:null,headers:res.headers,status:res.status}
+    }
+    const allowed = Array.isArray(expected) ? expected : [expected === 'optional' ? 200 : expected]
+    if (!allowed.includes(res.status)) {
+      await res.body?.cancel().catch(() => {})
+      throw new Error(method + ' ' + path + ' returned ' + res.status)
+    }
+    if (!parseJson || res.status === 204) {
+      await res.body?.cancel().catch(() => {})
+      return {body:null,headers:res.headers,status:res.status}
+    }
     const chunks = []
     let bytes = 0
     for await (const chunk of res.body) {
@@ -417,15 +440,16 @@ function apiClient(token) {
       need(bytes <= 2 * 1024 * 1024, 'GitHub response exceeds limit')
       chunks.push(chunk)
     }
-    return JSON.parse(Buffer.concat(chunks).toString('utf8'))
+    return {body:JSON.parse(Buffer.concat(chunks).toString('utf8')),headers:res.headers,status:res.status}
   }
-  const rest = (path,...args) => call('/repos/' + repo + path,...args)
+  const restWithMeta = (path,...args) => callWithMeta('/repos/' + repo + path,...args)
+  const rest = async (path,...args) => (await restWithMeta(path,...args)).body
   const graph = async (query,variables = {}) => {
-    const body = await call('/graphql','POST',{query,variables})
+    const {body} = await callWithMeta('/graphql','POST',{query,variables})
     need(!body.errors && body.data, 'Unexpected GraphQL result')
     return body.data
   }
-  return {rest, graph}
+  return {rest, restWithMeta, graph}
 }
 
 // Reads may await visibility of an acknowledged mutation. Mutations are never retried.
@@ -548,13 +572,16 @@ export async function stageSignedCandidate({api, candidate, overlays, fresh, for
 
 export async function createDraft({api, candidate, fresh, form, verify, journal, provenance, waitRef = awaitRef}) {
   const {seal, prep, unit, targetRef, stage} = candidate
+  const targetPage = candidate.page ?? prep?.page ?? page
+  const targetLock = candidate.lockPath ?? lockPathFor(targetPage)
   const edit = unit.nextEdits[0]
-  const overlays = [{path:lock,bytes:Buffer.from(candidate.after,'utf8'),sha256:edit.afterBlob.sha256}]
+  const overlays = [{path:targetLock,bytes:Buffer.from(candidate.after,'utf8'),sha256:edit.afterBlob.sha256}]
   const {candidate:k,seal:s,signed,ownedStage} = await stageSignedCandidate({api,candidate,overlays,fresh,form,verify,journal,waitRef})
   provenance(s)
+  const guideLabel = targetPage === page ? 'JSON Field Overview guide' : '`' + targetPage + '` shared guide'
   const prNumber = await openSignedDraft({api,fresh,journal,waitRef,targetRef,stage,ownedStage,s,master:seal.master,changeCount:1,
-    title:'Update the json-field-overview next lock',
-    body:'Advance the Milvus source used by the next channel of the JSON Field Overview guide.\n\n' +
+    title:'Update the ' + targetPage + ' next lock',
+    body:'Advance the Milvus source used by the next channel of the ' + guideLabel + '.\n\n' +
       'Current stays at `' + edit.before.current + '`. Next advances from `' + edit.before.next + '` to `' + edit.target + '`.\n\n' +
       impactSummary(candidate) + '\n\n' +
       'Prepared from master `' + seal.master + '` and dev `' + prep.dev + '`. Signed head `' + s + '`. ' +
@@ -640,6 +667,61 @@ export async function createBatchDraft({api,candidate,fresh,form,verify,journal,
     candidate:k,seal:s,...signed,stage,targetRef,groupSha256:manifest.groupSha256}
 }
 
+export function retireWriterContext(env) {
+  const job = workflowContext(env)
+  need(env.GITHUB_REF_PROTECTED === 'true', 'Retirement writer requires protected master')
+  return {...job, runNumber: number(env.GITHUB_RUN_NUMBER)}
+}
+
+export async function closeRetiredDrafts({api,contract,pages,pulls,journal,closeApi}) {
+  const viewer = (await api.graph('query{viewer{databaseId login}}')).viewer
+  need(viewer?.databaseId === bot && viewer.login === 'github-actions[bot]', 'Writer identity mismatch')
+  const policy = {
+    repositoryId:repoId,
+    repositoryFullName:repo,
+    baseRef:'master',
+    writerActorId:bot,
+    allowedHeadPrefixes:['shared-update/'],
+  }
+  const decision = contract.planRetiredPullClosures({policy,pages,pulls})
+  const executorApi = closeApi ?? {
+    getPull: prNumber => api.rest('/pulls/' + number(prNumber)),
+    listComments: async prNumber => {
+      const path = '/issues/' + number(prNumber) + '/comments?per_page=100'
+      if (typeof api.restWithMeta === 'function') {
+        const {body, headers} = await api.restWithMeta(path)
+        need(!/rel="next"/.test(headers?.get?.('link') ?? ''), 'RETIREMENT_COMMENTS_PAGINATED')
+        return body
+      }
+      return api.rest(path)
+    },
+    commentPull: (prNumber,body) => api.rest('/issues/' + number(prNumber) + '/comments','POST',{body},201),
+    closePull: prNumber => api.rest('/pulls/' + number(prNumber),'PATCH',{state:'closed'},200),
+    deleteBranch: async headRef => {
+      need(typeof headRef === 'string' && /^shared-update\/[0-9a-f]{64}$/.test(headRef), 'INVALID_HEAD_REF')
+      await api.rest('/git/refs/heads/' + headRef,'DELETE',undefined,[204,404,422],false)
+    },
+  }
+  if (typeof journal === 'function') {
+    journal({operation:'close-retired-pulls',state:'planned',count:decision.close.length,skipped:decision.skipped.length})
+  }
+  const outcome = await contract.closeRetiredUpdatePulls({
+    policy,
+    plans:decision.close,
+    api:executorApi,
+    onBeforeMutation:(step,prNumber) => {
+      if (typeof journal === 'function') {
+        journal({operation:'close-retired-pulls',state:'requested',step,prNumber})
+      }
+    },
+  })
+  if (typeof journal === 'function') {
+    journal({operation:'close-retired-pulls',state:'completed',closed:outcome.closed.map(item => item.prNumber),
+      skipped:outcome.skipped.length,held:outcome.held.length})
+  }
+  return {status:outcome.closed.length ? 'retired-closed' : 'retired-noop',decision,outcome}
+}
+
 // A successful hold is possible only while every outbound operation was read-only.
 // Once a mutation request is recorded, even losing its response must fail the job.
 export async function runWithJournal(work, append) {
@@ -651,6 +733,15 @@ export async function runWithJournal(work, append) {
   journal({state:'started'})
   try {
     const result = await work(journal)
+    if (result.status === 'retired-noop' && !requested) {
+      journal({state:'completed',mutationRequested:false,status:'retired-noop'})
+      return result
+    }
+    if (result.status === 'retired-closed') {
+      need(requested, 'Missing confirmed retirement mutation')
+      journal({state:'retired-closed',closed:result.outcome?.closed?.map(item => item.prNumber) ?? []})
+      return result
+    }
     need(requested && result.status === 'created', 'Missing confirmed draft')
     journal({state:'created',prNumber:result.prNumber,seal:result.seal})
     return result
@@ -670,7 +761,7 @@ async function main() {
   const token = process.env.GH_TOKEN, workspace = process.env.GITHUB_WORKSPACE, temp = process.env.RUNNER_TEMP
   const dest = process.env.WRITER_OUTPUT
   const mode = process.env.SHARED_GUIDES_WRITER_MODE ?? 'pilot'
-  need(['pilot','batch'].includes(mode), 'Invalid writer mode')
+  need(['pilot','batch','retire'].includes(mode), 'Invalid writer mode')
   need(workspace === process.cwd() && resolve(temp) === temp && dest === join(temp,'shared-guides-writer'), 'Invalid job paths or token')
   mkdirSync(dest,{mode:0o700})
   const append = entry => appendFileSync(join(dest,'journal.ndjson'),JSON.stringify({run:process.env.GITHUB_RUN_ID,
@@ -679,12 +770,24 @@ async function main() {
     archiveSha256:mode === 'pilot' ? process.env.PREPARE_ARTIFACT_DIGEST : undefined,...entry}) + '\n',{mode:0o600})
   const write = (name,bytes) => writeFileSync(join(dest,name),bytes,{flag:'wx',mode:0o600})
   const result = await runWithJournal(async journal => {
-    const ctx = mode === 'batch' ? batchWriterContext(process.env) : context(process.env)
+    const ctx = mode === 'batch' ? batchWriterContext(process.env) : mode === 'retire' ? retireWriterContext(process.env) : context(process.env)
     need(typeof token === 'string' && token.length > 0, 'Job token unavailable')
     const contract = await import(pathToFileURL(join(temp,'writer-contract.mjs')))
-    const {discover,inspectBatchWriterScope} = await import('./discover.mjs')
+    const {discover,findRetiredOpenPulls,inspectBatchWriterHistory,inspectBatchWriterScope} = await import('./discover.mjs')
     const git = gitReader(workspace,mkdtempSync(join(temp,'shared-guides-objects-')))
     need(git.head === ctx.master, 'Writer checkout differs from workflow head')
+    const closeRetiredPhase = async api => {
+      const history = await inspectBatchWriterHistory({token,master:ctx.master,event:ctx.event,runId:ctx.run,runNumber:number(process.env.GITHUB_RUN_NUMBER)})
+      need(history.historyVerified, 'Retirement writer paused: ' + history.reasons.join(','))
+      const retired = await findRetiredOpenPulls({token})
+      const closeApi = contract.createRetiredPullCloseApi({repositoryFullName:repo,token})
+      const closed = await closeRetiredDrafts({api,contract,pages:retired.pages,pulls:retired.pulls,journal,closeApi})
+      write('retirement.json',contract.canonicalBytes({status:closed.status,dev:retired.dev,decision:closed.decision,outcome:closed.outcome}))
+      return closed
+    }
+    if (mode === 'retire') {
+      return closeRetiredPhase(apiClient(token))
+    }
     const transport = contract.createRemoteTransport({repositoryFullName:repo,token})
     if (mode === 'batch') {
       const {witness,artifact,digest,handoffDigest,acceptedMaster,acceptedRun,recheckAcceptance} = await inspectPreparedBatch(contract,transport,ctx,git)
@@ -713,6 +816,9 @@ async function main() {
         writeFileSync(join(output,'provenance.json'),contract.canonicalBytes(producer),{flag:'wx',mode:0o600})
       }
       const api = apiClient(token)
+      if (process.env.HAS_RETIRED_PRS === 'true') {
+        await closeRetiredPhase(api)
+      }
       const draft = await createBatchDraft({api,candidate,fresh,form:contract.formalValidation,
         verify:(metadata,s) => verifySignature(api,git,contract,metadata,s),journal,provenance,baseMaster:() => liveMaster})
       write('draft.json',contract.canonicalBytes({...draft,...acceptedEvidence}))
@@ -724,12 +830,15 @@ async function main() {
     const fresh = async owned => {
       execFileSync('/usr/bin/python3',['-B','scripts/docs-workflow/shared-guides-update/prepare.py','verify-fetch'],
         {input:files.get('preparation.json'),timeout:180000,maxBuffer:1024*1024,env:{PATH:'/usr/bin:/bin',GH_TOKEN:token}})
-      const live = await discover({token,...owned})
+      const live = await discover({token,page:prep.page,sourceSha:prep.source,...owned})
       need(live.status === 'candidate' && live.master === ctx.master && live.dev === prep.dev &&
-        live.page === page && live.sourceHead === prep.sourceTrackHead && live.sourceTarget === prep.source &&
+        live.page === prep.page && live.sourceHead === prep.sourceTrackHead && live.sourceTarget === prep.source &&
         live.current === edit.before.current && live.next === edit.before.next, 'Changed writer inputs: ' + live.reasons.join(','))
     }
     const api = apiClient(token)
+    if (process.env.HAS_RETIRED_PRS === 'true' && process.env.GITHUB_REF_PROTECTED === 'true') {
+      await closeRetiredPhase(api)
+    }
     const provenance = s => {
       const members = producerBundle(contract,candidate,files,s,git.baseFile(ctx.master,workflow))
       const output = join(temp,'shared-guides-producer')
@@ -747,6 +856,12 @@ async function main() {
     write('held.json',JSON.stringify(result) + '\n')
     console.log('Held before requesting any GitHub mutation: ' + result.reason)
     summary = 'Held before requesting any GitHub mutation. The retained writer journal contains the reason.'
+  } else if (result.status === 'retired-closed' || result.status === 'retired-noop') {
+    const closedNumbers = result.outcome?.closed?.map(item => '#' + item.prNumber) ?? []
+    console.log('Retirement closure finished: ' + result.status + (closedNumbers.length ? ' (' + closedNumbers.join(', ') + ')' : ''))
+    summary = closedNumbers.length
+      ? 'Closed retired upstream-update PRs: ' + closedNumbers.join(', ') + '.'
+      : 'No open upstream-update PRs required retirement closure.'
   } else {
     console.log('Created draft ' + result.url)
     summary = 'Created [Draft PR #' + result.prNumber + '](' + result.url + ') at `' + result.seal + '`.'

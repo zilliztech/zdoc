@@ -93,7 +93,11 @@ export async function readLifecycle(api: ReadonlyGitHub, runId: number, director
     if ('identity' in proof) {
       evidence.observedPage = selected.page
       evidence.generatedAt = proof.observedAt
-      evidence.records = evidence.records.map(row => row.record_id === proof.recordId ? {...row, output_paths: proof.outputPaths} : row)
+      if ('retiredDeletion' in proof && proof.retiredDeletion) {
+        evidence.completeCensus = true
+      } else if (proof.recordId) {
+        evidence.records = evidence.records.map(row => row.record_id === proof.recordId ? {...row, output_paths: proof.outputPaths} : row)
+      }
       Object.assign(evidence.identity, proof.identity, {snapshotGeneratedAt: snapshot.generated_at})
       return evidence
     }

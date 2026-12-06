@@ -63,7 +63,8 @@ const groupingSchema=z.strictObject({
 const snapshotSchema=z.strictObject({kind:z.literal('shared-update-local-snapshot'),schemaVersion:z.literal(1),request:LocalUpdateRequestSchema,
   trustedTools:GitShaSchema,toolset:ToolsetMaterialSchema,closure:BlobRefSchema,access:BlobRefSchema,prepared:preparedSchema,
   identities:z.strictObject({repository:inputIdentitySchema,dev:inputIdentitySchema,source:inputIdentitySchema}),
-  contexts:z.array(contextSchema),plans:z.array(UpdateUnitPlanSchema),grouping:groupingSchema,holds:z.array(z.string()),collectionEvidence:z.array(BlobRefSchema),dataPaths:z.array(RepoPathSchema)})
+  contexts:z.array(contextSchema),plans:z.array(UpdateUnitPlanSchema),grouping:groupingSchema,holds:z.array(z.string()),
+  retiredSubjects:z.array(SubjectSchema).optional(),collectionEvidence:z.array(BlobRefSchema),dataPaths:z.array(RepoPathSchema)})
 type Snapshot=z.infer<typeof snapshotSchema>
 const journalSchema=z.strictObject({kind:z.literal('shared-update-local-journal'),schemaVersion:z.literal(1),request:LocalUpdateRequestSchema,
   requestSha256:z.string().regex(/^[a-f0-9]{64}$/),planSha256:z.string().regex(/^[a-f0-9]{64}$/),unitKey:z.string(),
@@ -74,7 +75,7 @@ const journalSchema=z.strictObject({kind:z.literal('shared-update-local-journal'
 type Journal=z.infer<typeof journalSchema>
 export interface LocalRunResult {kind:'shared-update-local-result';schemaVersion:1;status:'planned'|'held'|'prepared'|'reused';unitKey:string|null;
   disposition:UpdateUnitPlan['disposition']|null;planSha256:string|null;candidate:string|null;reasons:string[];operations:[];validation:BlobRef|null;proof:BlobRef|null}
-export interface CollectedLocalUnits {contexts:readonly UnitMaterialContext[];grouping:PlanningGroups;holds:string[];collectionEvidence?:readonly BlobRef[]}
+export interface CollectedLocalUnits {contexts:readonly UnitMaterialContext[];grouping:PlanningGroups;holds:string[];retiredSubjects?:readonly Subject[];collectionEvidence?:readonly BlobRef[]}
 /** Ordinary internal fixture seam, never a request/CLI value or installable provider registry.
  * Production obtains all of these functions from the accepted toolset capability below. */
 export interface LocalUpdateRuntime {
@@ -139,11 +140,15 @@ export async function collectFixedGuidesUnits(capture:TrustedToolsetCapture,secr
       return {blob:await writeOwnedBlob(evidence,patch.bytes),text:patch.text}
     }})
   const result=await provider.collectAll()
+  const retiredHolds=result.collection.holds.filter(hold=>hold.subject!==null&&hold.diagnostics.length>0&&hold.diagnostics.every(diagnostic=>diagnostic.code==='AUTHORITY_RETIRED'))
+  const otherHolds=result.collection.holds.filter(hold=>!retiredHolds.includes(hold))
+  const retiredSubjects=retiredHolds.map(hold=>hold.subject!)
   const collectionEvidence=[await evidence.writeBlob(canonicalBytes({kind:'guides-local-collection-observation',schemaVersion:1,
     inventory:result.collection.inventory,holds:result.collection.holds,detailFiles:result.collection.detailFiles,grouping:result.collection.grouping})),
     ...result.collection.detailFiles.map(file=>file.blob)]
   return {contexts:result.contexts,grouping:result.collection.grouping,collectionEvidence,
-    holds:[...holds,...result.coordinatorDiagnostics,...result.collection.holds.flatMap(hold=>hold.diagnostics.map(diagnostic=>diagnostic.code))]}
+    ...(retiredSubjects.length?{retiredSubjects}:{}),
+    holds:[...holds,...result.coordinatorDiagnostics,...otherHolds.flatMap(hold=>hold.diagnostics.map(diagnostic=>diagnostic.code))]}
 }
 
 async function refForFile(store:EvidenceStore,path:string):Promise<BlobRef> {
@@ -302,9 +307,13 @@ export function createLocalRunnerWithRuntime(runtime:LocalUpdateRuntime,faults:L
     // Old dependencies or ambiguity observations must never overwrite today's facts.
     const groups=groupingSchema.parse(json({...collected.grouping,...grouping?.localJournalUnits?{localJournalUnits:grouping.localJournalUnits}:{}}))
     const plans=planUpdateBatch(contexts,groups)
-    const missing=request.subjects.filter(subject=>!contexts.some(context=>same(context.subject,subject)))
+    const retiredSubjects=(collected.retiredSubjects??[]).map(subject=>SubjectSchema.parse(json(subject)))
+      .sort((a,b)=>compareUtf8(JSON.stringify(subjectKey(a)),JSON.stringify(subjectKey(b))))
+    if(new Set(retiredSubjects.map(subject=>JSON.stringify(subjectKey(subject)))).size!==retiredSubjects.length)held('DUPLICATE_COLLECTED_SUBJECT')
+    if(retiredSubjects.some(subject=>!request.subjects.some(requested=>same(requested,subject))||contexts.some(context=>same(context.subject,subject))))held('COLLECTED_PINS_CHANGED')
+    const missing=request.subjects.filter(subject=>!contexts.some(context=>same(context.subject,subject))&&!retiredSubjects.some(retired=>same(retired,subject)))
     const holds=[...new Set([...collected.holds,...missing.length?['SUBJECT_OBSERVATION_UNAVAILABLE']:[]])].sort(compareUtf8)
-    return {access,contexts,grouping:groups,plans,holds,observations,collectionEvidence}
+    return {access,contexts,grouping:groups,plans,holds,retiredSubjects,observations,collectionEvidence}
   }
   async function makeBase(request:LocalUpdateRequest,transaction:ScratchTransaction,additionalLocks:string[]=[],budget?:()=>void,remote=false) {
     const heads=[request.master,...request.existing?[request.existing.head,...request.existing.donorHeads]:[]]
@@ -347,7 +356,8 @@ export function createLocalRunnerWithRuntime(runtime:LocalUpdateRuntime,faults:L
       toolsetSha256,executableClosure:snapshot.closure}
   }
   async function compareFresh(original:Snapshot,fresh:Awaited<ReturnType<typeof collect>>,transaction:ScratchTransaction,historicalInstalled=false) {
-    if(fresh.holds.length||original.holds.length||fresh.contexts.length!==original.contexts.length||!same(fresh.grouping,original.grouping))held('PLAN_CHANGED')
+    if(fresh.holds.length||original.holds.length||fresh.contexts.length!==original.contexts.length||!same(fresh.grouping,original.grouping)
+      ||!same(fresh.retiredSubjects??[],original.retiredSubjects??[]))held('PLAN_CHANGED')
     const headTransitions=[]
     for(const context of original.contexts) {
       const current=fresh.contexts.find(item=>same(item.subject,context.subject));if(!current)held('PLAN_CHANGED')
@@ -438,7 +448,8 @@ export function createLocalRunnerWithRuntime(runtime:LocalUpdateRuntime,faults:L
     const fresh=await collect(request,store,transaction,base,grouping)
     await verifyIdentities(transaction,request,identities);await recheckSources(transaction,request,fresh.observations)
     const value=snapshotSchema.parse(json({kind:'shared-update-local-snapshot',schemaVersion:1,request,trustedTools:runtime.trustedTools,toolset:runtime.toolset,
-      closure:closureRef,access:fresh.access,prepared:base,identities,contexts:fresh.contexts,plans:fresh.plans,grouping:fresh.grouping,holds:fresh.holds,collectionEvidence:fresh.collectionEvidence,dataPaths}))
+      closure:closureRef,access:fresh.access,prepared:base,identities,contexts:fresh.contexts,plans:fresh.plans,grouping:fresh.grouping,holds:fresh.holds,
+      ...(fresh.retiredSubjects.length?{retiredSubjects:fresh.retiredSubjects}:{}),collectionEvidence:fresh.collectionEvidence,dataPaths}))
     return {value,prior,records,observations:fresh.observations}
   }
   async function result(store:EvidenceStore,status:LocalRunResult['status'],options:Partial<LocalRunResult>={}) {
@@ -494,9 +505,11 @@ export function createLocalRunnerWithRuntime(runtime:LocalUpdateRuntime,faults:L
         const grouping:PlanningGroups={localJournalUnits:history?[first.contexts.filter(context=>history.subjects.some(subject=>same(subject,context.subject))).flatMap(context=>context.subject.kind==='guides-page'?context.members.map(member=>({pageId:context.subject.kind==='guides-page'?context.subject.pageId:'',manual:member.manualId,path:member.outputPath})):[])].filter(unit=>unit.length):[]}
         const fresh=await collect(request,store,transaction,base,grouping)
         const current=snapshotSchema.parse(json({kind:'shared-update-local-snapshot',schemaVersion:1,request,trustedTools:runtime.trustedTools,toolset:runtime.toolset,
-          closure:closureRef,access:fresh.access,prepared:base,identities,contexts:fresh.contexts,plans:fresh.plans,grouping:fresh.grouping,holds:fresh.holds,collectionEvidence:fresh.collectionEvidence,dataPaths}))
+          closure:closureRef,access:fresh.access,prepared:base,identities,contexts:fresh.contexts,plans:fresh.plans,grouping:fresh.grouping,holds:fresh.holds,
+          ...(fresh.retiredSubjects.length?{retiredSubjects:fresh.retiredSubjects}:{}),collectionEvidence:fresh.collectionEvidence,dataPaths}))
         await checkSnapshot(store,current)
-        const reasons=[...fresh.holds,...fresh.plans.filter(plan=>plan.disposition==='hold').flatMap(plan=>plan.holdReasons)]
+        const reasons=[...fresh.holds,...fresh.plans.filter(plan=>plan.disposition==='hold').flatMap(plan=>plan.holdReasons),
+          ...(!fresh.plans.length&&fresh.retiredSubjects.length?['AUTHORITY_RETIRED']:[])]
         if(reasons.length)return {status:'held',reasons,operations:[],evidence}
         if(fresh.plans.length!==1)held('REMOTE_UNIT_AMBIGUOUS')
         const plan=fresh.plans[0]
@@ -531,7 +544,8 @@ export function createLocalRunnerWithRuntime(runtime:LocalUpdateRuntime,faults:L
       const store=await openOutput(request,output),transaction=await createScratchTransaction({evidence:store,gitBinary:runtime.gitBinary})
       try {
         const current=await snapshot(request,store,transaction);await savePlan(store,current.value)
-        const reasons=[...new Set([...current.value.holds,...current.value.plans.filter(plan=>plan.disposition==='hold').flatMap(plan=>plan.holdReasons)])].sort(compareUtf8)
+        const reasons=[...new Set([...current.value.holds,...current.value.plans.filter(plan=>plan.disposition==='hold').flatMap(plan=>plan.holdReasons),
+          ...(!current.value.plans.length&&(current.value.retiredSubjects?.length??0)>0?['AUTHORITY_RETIRED']:[])])].sort(compareUtf8)
         return result(store,reasons.length?'held':'planned',{reasons})
       } catch(error){if(error instanceof LocalTransactionHold)return result(store,'held',{reasons:[error.message]});throw error}
     },
@@ -563,7 +577,7 @@ export function createLocalRunnerWithRuntime(runtime:LocalUpdateRuntime,faults:L
         if(original.holds.length||!['candidate','draft-failure'].includes(plan.disposition))return result(store,'held',{unitKey,disposition:plan.disposition,planSha256,reasons:[...original.holds,...plan.holdReasons,'UNIT_NOT_PREPARABLE']})
         const current=await snapshot(request,store,transaction)
         if(!same(current.value.prepared,original.prepared)||!same(current.value.identities,original.identities))held('PLAN_CHANGED')
-        const fresh={contexts:current.value.contexts as UnitMaterialContext[],plans:current.value.plans,holds:current.value.holds,access:current.value.access,
+        const fresh={contexts:current.value.contexts as UnitMaterialContext[],plans:current.value.plans,holds:current.value.holds,retiredSubjects:current.value.retiredSubjects??[],access:current.value.access,
           grouping:current.value.grouping,observations:current.observations,collectionEvidence:current.value.collectionEvidence}
         await compareFresh(original,fresh,transaction)
         const snapshotRef=await retainSnapshot(originalStore,store,original),planRef=await store.writeBlob(canonicalBytes(plan))
