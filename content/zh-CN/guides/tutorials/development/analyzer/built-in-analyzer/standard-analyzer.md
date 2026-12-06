@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Standard Analyzer 是 Zilliz Cloud 中的默认 Analyzer，如果未指定 Analyzer，它将自动应用于文本字段。它由 `standard` 分词器和 `lowercase` 过滤器组成。 | Cloud"
 type: origin
-token: ZdWIwmiQCiKcIlkAHAZc1tDSngs
-sidebar_position: 1
+token: zh-standard-analyzer
+sidebar_position: 152
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/standard-analyzer/source.md"
 displayed_sidebar: default
 
 ---

@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "随着 Collection 从开发阶段进入生产阶段，其 Schema 往往也会发生变化。您可能需要添加 `sourceuri` 或 `reviewstatus` 等标量字段，以用于过滤和应用逻辑；添加新的向量字段，以存储应用生成的 Embedding；添加 BM25 Function 及其生成的稀疏向量字段，以便对现有文本执行词法搜索；或者删除不再使用的字段和 Function。修改 Collection Schema 功能允许您就地完成受支持的字段和 Function 变更，无需重新创建 Collection。 | Cloud"
 type: origin
-token: JU6ZwfYLpilJ6vkncdzcLtFLnjf
-sidebar_position: 18
+token: zh-add-fields-to-an-existing-collection
+sidebar_position: 98
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/add-fields-to-an-existing-collection/source.md"
 displayed_sidebar: default
 
 ---

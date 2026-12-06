@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "stemmer-filter",
+  "page_url": "tutorials/development/analyzer/analyzer-filters/stemmer-filter",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/stemmer-filter/.baseline.json",
+        "sha256": "f87f9295ca923ba791f66bb926ccac77089cbd658c6050540430247f59e369f2"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/stemmer-filter/page.yaml",
+        "sha256": "afae91632beea669e4097db08697ad7701f890ad2a512314498817f810064062"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/stemmer-filter/source.md",
+        "sha256": "5c6040736fee0bfe4263a50bd2d9839bddb90d12d55ca2b8cdcd9a35a1c49801"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "af15c4864dd041f2ac5bbdda1a7f9c728acffb0d275cbd466310816a9980f22a",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/stemmer-filter.md",
+    "sha256": "7e5cad15d5d4b6a04182a081620787c056769fc3d7146f66308697a230c7d814"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzBWd2ihm5"
+}

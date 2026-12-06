@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "现代 AI 应用，尤其是在物联网（IoT）和自动驾驶领域，通常会对丰富的结构化事件进行推理：带有时间戳和向量嵌入的传感器读数、带有错误代码和音频片段的诊断日志，或带有位置、速度和场景上下文的行程片段。这些应用要求数据库原生支持嵌套数据的存储和搜索。 | Cloud"
 type: origin
-token: QvlTw4C2xiMaMMkrJeVcAq4hnae
-sidebar_position: 2
+token: zh-schema-design-with-structs
+sidebar_position: 102
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/schema-design-with-structs/source.md"
 displayed_sidebar: default
 
 ---

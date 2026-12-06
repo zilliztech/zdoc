@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "reranking-weighted-reranker",
+  "page_url": "tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-weighted-reranker",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/reranking-weighted-reranker/.baseline.json",
+        "sha256": "e93212d2d557b8e724a213c754aada891dd45bc3ea85aecda785523d8a17a46d"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/reranking-weighted-reranker/page.yaml",
+        "sha256": "225d714561db01872125d400f9ea4484833bb70c0f4617f033afcd3cd9e370e5"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/reranking-weighted-reranker/source.md",
+        "sha256": "23ee3fa2d55a3e337f3d3e69a84f5d30258eecb139166d552b436b06307bbce9"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "03922e88b0c116dae11e9ed77286a26e220ba2a05890c6974674dbb4a8f17cbb",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-weighted-reranker.md",
+    "sha256": "20318380f530e03a4bd29ad91b0c75fd7db2667764484a9867d3c48890a807d6"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzHlDIEcBu"
+}

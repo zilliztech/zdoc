@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "`cncharonly` 过滤器删除包含任何非汉字的词项。当您希望专注于中文文本时，该过滤器非常有用，可以过滤掉包含其他文字、数字或符号的词项。 | Cloud"
 type: origin
-token: U53cwHbmOiBCf5kyR7McxmE5nkd
-sidebar_position: 5
+token: zh-cncharonly-filter
+sidebar_position: 170
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cncharonly-filter/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

@@ -2,21 +2,21 @@
 title: "使用 StructArray 进行 Range Search | BYOC"
 slug: /range-search-with-struct-arrays
 sidebar_label: "使用 StructArray 进行 Range Search"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "本页介绍如何在 StructArray Vector 子字段上执行 Range Search。Range Search 会返回评分或距离落在指定边界内的向量命中。对于 StructArray Field，请将 Range Search 与 Element-level Vector Search 结合使用，此时每个 Struct 元素都会被独立搜索。 | BYOC"
 type: origin
-token: MI8Ewfb9NiYf7lkT5mscb6REnCd
-sidebar_position: 3
+token: zh-range-search-with-struct-arrays
+sidebar_position: 31
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/range-search-with-struct-arrays/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 使用 StructArray 进行 Range Search
 

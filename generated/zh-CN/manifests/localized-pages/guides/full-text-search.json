@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "full-text-search",
+  "page_url": "tutorials/development/search-and-query/full-text-search",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/full-text-search/.baseline.json",
+        "sha256": "981eccdffe1d10097b6abc829616a12afb1ae311f14b2ad032821b1523ef2201"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/full-text-search/page.yaml",
+        "sha256": "9ee6231512bfb324fbc9b389ae0adeca38efbc236c66ad4fbf9fba8b0a303e28"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/full-text-search/source.md",
+        "sha256": "b22072ab84895a9c03b19051be4c70c07e823e3556d990059caf8168887bf940"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "ef81220541e1fe8220c996117c485615e31f93b148ac1e529b87fbc2d03ea554",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/search-and-query/full-text-search.md",
+    "sha256": "9f0ce1042428c926460d9ef54151989305acde5432a1a194de8bd321c57ef1ed"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmB4zSZ1R51"
+}

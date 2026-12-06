@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "指数衰减会使搜索结果呈现出初始阶段急剧下降，随后是长尾的特征。就像突发新闻周期一样，相关性起初迅速减弱，但有些报道随着时间的推移仍保持重要性，指数衰减对刚刚超出理想范围的项目大举罚分，同时仍让距离较远的项目仍可以被发现。当你希望高度优先考虑接近程度或时效性，但又不想完全排除距离较远的选项时，这种方法是理想的选择。 | Cloud"
 type: origin
-token: T9XBwGwawiC5awkP210cc779nUb
-sidebar_position: 3
+token: zh-exponential-decay
+sidebar_position: 146
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/exponential-decay/source.md"
 displayed_sidebar: default
 
 ---
@@ -112,7 +113,7 @@ $$
 
 </Admonition>
 
-### 创建一个 Decay Ranker\{#use-exponential-decay}
+### 创建一个 Decay Ranker\{#create-a-decay-ranker}
 
 在您的 Collection 中设置了一个数字字段（在本示例中为`publish_time`）之后，创建一个指数衰减 Decay Ranker：
 

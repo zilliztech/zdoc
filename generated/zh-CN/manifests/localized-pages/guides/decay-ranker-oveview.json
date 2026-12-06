@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "decay-ranker-oveview",
+  "page_url": "tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/decay-ranker-oveview/.baseline.json",
+        "sha256": "bcb58e0aa8fb8e9e457a227cbce16f0a1a359864eb256b2a8f82dabffba62040"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/decay-ranker-oveview/page.yaml",
+        "sha256": "2a6f5e5f2f9cab54e5e31fa49da610fc00b174b8c23cb2f82b72d2b1090d32ff"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/decay-ranker-oveview/source.md",
+        "sha256": "135a2a3bea834866c0754d76b055692c07e7725699fbc2d03d2b4107969eb13d"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "54a6ed2486e0da126766ea1e5e60e76f91373d8e643e6b77da13b0766218c154",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview.md",
+    "sha256": "eb17772186d32c93ef830b456dda388983a1dc8e737faaa62bfd588df287b747"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzHAma2FeC"
+}

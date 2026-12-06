@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "中文 Analyzer 专门设计用于处理中文文本，提供有效的分段和分词。 | BYOC"
 type: origin
-token: UlMPwmPO5iJBn1kDTLzc5cJVnXO
-sidebar_position: 3
+token: zh-chinese-analyzer
+sidebar_position: 154
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/chinese-analyzer/source.md"
 displayed_sidebar: default
 
 ---

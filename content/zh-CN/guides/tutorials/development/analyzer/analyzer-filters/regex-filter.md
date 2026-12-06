@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "`regex` 过滤器是一种正则表达式过滤器：只有匹配你提供的表达式的 token 才会被保留，其余的都会被丢弃。 | Cloud"
 type: origin
-token: EcNmwuOtTi8VTDk6XtLcJsxznWx
-sidebar_position: 12
+token: zh-regex-filter
+sidebar_position: 177
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/regex-filter/source.md"
 displayed_sidebar: default
 
 ---

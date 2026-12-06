@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 提供了丰富的基本操作符，可帮助您高效过滤和查询数据。您可以使用这些操作符，根据标量字段、数值计算、逻辑条件等细化搜索条件。掌握这些操作符的用法，是构建精确查询并提升搜索效率的关键。 | Cloud"
 type: origin
-token: OEw6wSUvXiKQKpkOLIAcYk6unbc
-sidebar_position: 2
+token: zh-basic-filtering-operators
+sidebar_position: 15
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/basic-filtering-operators/source.md"
 displayed_sidebar: default
 
 ---
@@ -1154,7 +1155,7 @@ filter='(permissions ^ 7) == 2'
 
 逻辑操作符用于将多个条件组合成更复杂的过滤表达式，包括 `AND`、`OR` 和 `NOT`。
 
-### 支持的逻辑操作符\{#logical-operators}
+### 支持的逻辑操作符\{#supported-logical-operators}
 
 - `AND`：组合多个必须全部为真的条件。
 

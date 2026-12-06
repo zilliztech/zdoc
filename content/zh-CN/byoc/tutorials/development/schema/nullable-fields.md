@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 支持 `nullable` 属性。启用 `nullable` 属性后，字段值可以缺失，或显式设置为 `NULL`。该属性在 Schema 级别定义，并在数据写入、索引、搜索和查询操作中保持一致。 | BYOC"
 type: origin
-token: BdZswOSRyiVxWakbGbCceGminNC
-sidebar_position: 15
+token: zh-nullable-fields
+sidebar_position: 95
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/nullable-fields/source.md"
 displayed_sidebar: default
 
 ---

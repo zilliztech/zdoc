@@ -2,21 +2,21 @@
 title: "使用 StructArray 进行 Grouping Search | Cloud"
 slug: /grouping-search-with-struct-array
 sidebar_label: "使用 StructArray 进行 Grouping Search"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "本页介绍如何按父 Entity 对 StructArray Element-level Search 结果进行分组。当多个 Struct 元素匹配查询时，Element-level Search 可能从同一个 Entity 返回多个命中。Grouping 会折叠这些元素命中，使每个父 Entity 最多出现一次。 | Cloud"
 type: origin
-token: NJzrwqw57iDvnVkgTcUcwtu0nKg
-sidebar_position: 4
+token: zh-grouping-search-with-struct-array
+sidebar_position: 32
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/grouping-search-with-struct-array/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 使用 StructArray 进行 Grouping Search
 

@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud中的English Analyzer旨在处理英语文本，应用特定语言的规则进行分词和过滤。 | BYOC"
 type: origin
-token: OokXwlKt9i0gUrkv8YicGJ9Ynad
-sidebar_position: 2
+token: zh-english-analyzer
+sidebar_position: 153
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/english-analyzer/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

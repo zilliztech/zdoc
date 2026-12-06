@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "`whitespace` 分词器在五种 ASCII 空白字符处切分文本：水平制表符、换行符、换页符、回车符和空格。 | BYOC"
 type: origin
-token: DUzAwFTRNidwUlkgWSicIeDKndb
-sidebar_position: 2
+token: zh-whitespace-tokenizer
+sidebar_position: 159
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/whitespace-tokenizer/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

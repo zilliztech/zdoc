@@ -2,21 +2,21 @@
 title: "使用 EmbeddingList 搜索：ColBERT 和 ColPali | Cloud"
 slug: /tutorial-colbert-colpali
 sidebar_label: "使用 EmbeddingList 搜索：ColBERT 和 ColPali"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "本教程介绍如何在 Zilliz Cloud 中，基于 StructArray Vector 子字段上的 EmbeddingList Search 构建 ColBERT 风格和 ColPali 风格的检索系统。当查询和存储数据都表示为 Vector 列表，并且你希望使用 `MAXSIM` metric 进行 Entity-level late-interaction 检索时，可以参考本教程。 | Cloud"
 type: origin
-token: Pl4Qwn8oZiQGI1kwHPEcjOXynyh
-sidebar_position: 6
+token: zh-tutorial-colbert-colpali
+sidebar_position: 34
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/tutorial-colbert-colpali/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 使用 EmbeddingList 搜索：ColBERT 和 ColPali
 
@@ -261,7 +261,7 @@ for hit in results[0]:
 
 本节将使用 StructArray 搭建一个基于 ColPali 的文档检索系统。在开始前，请先部署一个 兼容 Milvus v2.6.x 的 Zilliz Cloud cluster。
 
-### Step 1: 安装依赖\{#step-1-install-the-dependencies}
+### Step 1: 安装依赖\{#step-1-install-the-dependencies-1}
 
 ```shell
 pip install --upgrade huggingface-hub transformers datasets pymilvus 'colpali-engine>=0.3.0,<0.4.0'

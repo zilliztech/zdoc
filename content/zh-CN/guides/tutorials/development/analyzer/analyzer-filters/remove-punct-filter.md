@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "`removepunct` 过滤器会从词项流中移除包含标点符号或空白字符的词项。当您希望进行更干净的文本处理、专注于有意义的内容词而非标点时，可以使用该过滤器。 | Cloud"
 type: origin
-token: RA2vwGhS9itlQpkgoeXcKHVenpe
-sidebar_position: 11
+token: zh-remove-punct-filter
+sidebar_position: 176
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/remove-punct-filter/source.md"
 displayed_sidebar: default
 
 ---

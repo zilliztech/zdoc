@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "`cnalphanumonly` 过滤器删除包含除汉字、英文字母或数字以外的任何字符的词项。 | BYOC"
 type: origin
-token: S20fwoua2ifNgPkAY9mcihIGnxc
-sidebar_position: 4
+token: zh-cnalphanumonly-filter
+sidebar_position: 169
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cnalphanumonly-filter/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

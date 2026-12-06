@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "`decompounder` 过滤器根据指定的字典将复合词拆分为单个组成部分，从而更容易搜索复合术语的部分。该过滤器对于经常使用复合词的语言（如德语）特别有用。 | BYOC"
 type: origin
-token: FI9Lw2JwTimpxikTjtpctKK1nbc
-sidebar_position: 9
+token: zh-decompounder-filter
+sidebar_position: 174
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/decompounder-filter/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

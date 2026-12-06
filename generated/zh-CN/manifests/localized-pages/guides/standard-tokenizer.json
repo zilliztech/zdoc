@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "standard-tokenizer",
+  "page_url": "tutorials/development/analyzer/analyzer-tokenizers/standard-tokenizer",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/standard-tokenizer/.baseline.json",
+        "sha256": "5291acf6dc9ff129a76d37cbe2c01ecf651240b1c9dcc955a345aa7607c9d29a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/standard-tokenizer/page.yaml",
+        "sha256": "2967bb20eccc83caddee9ce9ef4079d1ef3b6c97e616d657883cc45e84b85a4c"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/standard-tokenizer/source.md",
+        "sha256": "83fc08f1ecb98c52ee0f05a3e6951da3ca3c6fe0b4796d4863417e947bab599c"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "2efe29b20c2b9848819bf16c4681fcf665ed8e2864aad656a9192f4d74e33cc2",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-tokenizers/standard-tokenizer.md",
+    "sha256": "922b9db94b34fb1be17f906e1936280363ce75f8c60c426e043dc94e9cb78b4d"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzByQ9pcsk"
+}

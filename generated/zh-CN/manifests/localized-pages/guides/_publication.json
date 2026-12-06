@@ -3,13 +3,115 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "9e43f1acd51651decc377fe36dc387ce357be6bff5f2f26a8752e809b530d75f",
+  "effective_sha256": "a9a967cf6e414311808e8492eea190146b6962ab119cbc44792ec36e9aa1bae2",
   "pages": [
+    {
+      "page": "add-fields-to-an-existing-collection",
+      "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/add-fields-to-an-existing-collection.json",
+      "output_sha256": "6d78de4224a81ea003128ce694f3d29dfbb5cde810a44629d7d91ef378f72614"
+    },
+    {
+      "page": "alphanumonly-filter",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/alphanumonly-filter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/alphanumonly-filter.json",
+      "output_sha256": "7324b53336d37e594e7e22269fc1ca9761f7b7dd3cfccf9e3b6a47d58f2de8cb"
+    },
+    {
+      "page": "alter-collection-field",
+      "page_url": "tutorials/development/schema/alter-collection-field",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/alter-collection-field.json",
+      "output_sha256": "b428156ad196967f05348c5015b66abb4677eb6b4c91126d273a9f6b99fc4e4a"
+    },
+    {
+      "page": "alter-external-collection-schema",
+      "page_url": "tutorials/development/schema/alter-external-collection-schema",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/alter-external-collection-schema.json",
+      "output_sha256": "97591c106fa74823429f58ec1184fe4cbc66dc9e21f438f461703a17c97dbef5"
+    },
+    {
+      "page": "array-filtering-operators",
+      "page_url": "tutorials/development/search-and-query/filtering/array-filtering-operators",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/array-filtering-operators.json",
+      "output_sha256": "0ba8984f532fc5afd451c0f2c80ce406d618f5555fe5efbdc52651420dc7282c"
+    },
+    {
+      "page": "ascii-folding-filter",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/ascii-folding-filter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/ascii-folding-filter.json",
+      "output_sha256": "9542583e59f4be08237ea0022585f06bad88737b11375023e8f7802b5a3ac11f"
+    },
+    {
+      "page": "basic-filtering-operators",
+      "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json",
+      "output_sha256": "d052c79391383e1fd92524d6783094471c2f13cabfcf381b79942214511cb782"
+    },
     {
       "page": "bitmap-index-type",
       "page_url": "tutorials/development/index/scalar-index/bitmap-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/bitmap-index-type.json",
       "output_sha256": "71d8d5415a9a8a6e3ad6e4faa05098ac40e7cf9529ed5fd160aaacbc7ee1f609"
+    },
+    {
+      "page": "bm25-function",
+      "page_url": "tutorials/development/function/bm25-function",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/bm25-function.json",
+      "output_sha256": "d3c349a42afde09e534b914127f6c4905456b38e7133a4baf88d0599b7b014f5"
+    },
+    {
+      "page": "boost-ranker",
+      "page_url": "tutorials/development/function/reranking-functions/boost-ranker",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/boost-ranker.json",
+      "output_sha256": "7627ca3a85bd35f1ac3109404041900734083b945748be6648031e7a473f75d9"
+    },
+    {
+      "page": "chinese-analyzer",
+      "page_url": "tutorials/development/analyzer/built-in-analyzer/chinese-analyzer",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/chinese-analyzer.json",
+      "output_sha256": "5387586289653c3a8764ccb0ed67980c2fbb1ec344525f5d3cccf4b27099a86f"
+    },
+    {
+      "page": "cnalphanumonly-filter",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/cnalphanumonly-filter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/cnalphanumonly-filter.json",
+      "output_sha256": "54bd1cd0f2c04fba102b10b4759365a8049b3038ca0caa9fd4f3f33ad6bd9459"
+    },
+    {
+      "page": "cncharonly-filter",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/cncharonly-filter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/cncharonly-filter.json",
+      "output_sha256": "8c63c66061ae3d66f336a8b28bed8d20261ae84da3a60e59beed5fc39e693756"
+    },
+    {
+      "page": "create-struct-array",
+      "page_url": "tutorials/development/schema/struct-array/create-struct-array",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-struct-array.json",
+      "output_sha256": "b72dbf122d0745f2af8413de5e31b7b91625199df8247f483a6aa4fc066b7c0c"
+    },
+    {
+      "page": "database",
+      "page_url": "tutorials/development/database/database",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/database.json",
+      "output_sha256": "44d92a703cd174cad066fbe2c1ee60eb1d3d900a8d2093eb23285f52f2b03dcb"
+    },
+    {
+      "page": "decay-ranker-oveview",
+      "page_url": "tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/decay-ranker-oveview.json",
+      "output_sha256": "eb17772186d32c93ef830b456dda388983a1dc8e737faaa62bfd588df287b747"
+    },
+    {
+      "page": "decompounder-filter",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/decompounder-filter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/decompounder-filter.json",
+      "output_sha256": "c56fdb72a34ef1f9d441c8018c03778655de542556e884a9e3d3b7e9b2d65b17"
+    },
+    {
+      "page": "default-fields",
+      "page_url": "tutorials/development/schema/default-fields",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/default-fields.json",
+      "output_sha256": "75cb7c02fdf1e3edc2b0697e39948b8c1d8f75dbebf817717025234b2415be7c"
     },
     {
       "page": "delete-entities",
@@ -24,10 +126,100 @@
       "output_sha256": "f9d0c44889caf117557b1a64c81576a5d84fa2e4335b16acc84a1fbc1b26a5ba"
     },
     {
+      "page": "enable-dynamic-field",
+      "page_url": "tutorials/development/schema/enable-dynamic-field",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/enable-dynamic-field.json",
+      "output_sha256": "b5d9374fc6668bb8d1c5b29311bba83b5c3f30b70b3e047e30129c602db5ea61"
+    },
+    {
+      "page": "english-analyzer",
+      "page_url": "tutorials/development/analyzer/built-in-analyzer/english-analyzer",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/english-analyzer.json",
+      "output_sha256": "7a2be1903b1c7a038fe65b4f3e9a7d2f94740a1b671ea886793b8b18138ad797"
+    },
+    {
+      "page": "exponential-decay",
+      "page_url": "tutorials/development/function/reranking-functions/decay-rankers/exponential-decay",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/exponential-decay.json",
+      "output_sha256": "26d6e38f5413b8c1902e941c457fe02271fcdf467d91100954fdbf78d47d3d28"
+    },
+    {
       "page": "filtered-search",
       "page_url": "tutorials/development/search-and-query/filtered-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/filtered-search.json",
       "output_sha256": "32a2f0b26f2a874eb65ef83e19eebcacc8f7b0fef5999a52ba7848ec37625566"
+    },
+    {
+      "page": "filtered-search-with-struct-arrays",
+      "page_url": "tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/filtered-search-with-struct-arrays.json",
+      "output_sha256": "ce44d26e119c36f0d09a65070512cc5ec12c2d8d9d9ce8c09489c2d529c99fe8"
+    },
+    {
+      "page": "filtering-templating",
+      "page_url": "tutorials/development/search-and-query/filtering/filtering-templating",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/filtering-templating.json",
+      "output_sha256": "9271c2fe215d22dc665c4fc0224f2ad752caac1f309f60e9624edc947593fa81"
+    },
+    {
+      "page": "full-text-search",
+      "page_url": "tutorials/development/search-and-query/full-text-search",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/full-text-search.json",
+      "output_sha256": "9f0ce1042428c926460d9ef54151989305acde5432a1a194de8bd321c57ef1ed"
+    },
+    {
+      "page": "gaussian-decay",
+      "page_url": "tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/gaussian-decay.json",
+      "output_sha256": "f86aa933fdcb9daa6f4c1babe9d60ebbd0e2103574c0c66b18e690e6581a95d3"
+    },
+    {
+      "page": "get-and-scalar-query",
+      "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json",
+      "output_sha256": "1444e30cd40619e747c2710ace73192b293485a3c9ee950aacd1f66dadea4531"
+    },
+    {
+      "page": "grouping-search",
+      "page_url": "tutorials/development/search-and-query/grouping-search",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/grouping-search.json",
+      "output_sha256": "2bea990ba2bd4939f5b2b3dcb0df2be68f8133fe5f162b557003ffb2837fede7"
+    },
+    {
+      "page": "grouping-search-with-struct-array",
+      "page_url": "tutorials/development/search-and-query/struct-array-search/grouping-search-with-struct-array",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/grouping-search-with-struct-array.json",
+      "output_sha256": "3b6a601d6cb416e3cba8ee994e3944394bb91bd1da9709640d95d35e8bdbe97b"
+    },
+    {
+      "page": "hybrid-search-with-struct-array",
+      "page_url": "tutorials/development/search-and-query/struct-array-search/hybrid-search-with-struct-array",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search-with-struct-array.json",
+      "output_sha256": "60d86498198ecf0b548b4ba755ce143579ce8676820dd6ee76b58785fb0b1fc5"
+    },
+    {
+      "page": "icu-tokenizer",
+      "page_url": "tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/icu-tokenizer.json",
+      "output_sha256": "b9016f6321c11fd398fa3f91abf97fd5281bd3cc22f79c0df655cdecd966ee33"
+    },
+    {
+      "page": "index-struct-array",
+      "page_url": "tutorials/development/schema/struct-array/index-struct-array",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/index-struct-array.json",
+      "output_sha256": "40e8f2b62e4edca5fc89ee957f8ad4d4f6a20cea26fbd7613d105e7c1d19525a"
+    },
+    {
+      "page": "insert-entities",
+      "page_url": "tutorials/development/insert-and-delete/insert-entities",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/insert-entities.json",
+      "output_sha256": "4185de77e042b90ab1cde54f13f70d8ff3e35619fdfb55c59d548918e591be6f"
+    },
+    {
+      "page": "insert-struct-array",
+      "page_url": "tutorials/development/schema/struct-array/insert-struct-array",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/insert-struct-array.json",
+      "output_sha256": "72db03305571731cabb0d47eb58a1d4aa7f23d691e8db8040254064beddd033c"
     },
     {
       "page": "inverted-index-type",
@@ -36,16 +228,94 @@
       "output_sha256": "5efc15b668350b7687cec31efd3e129d8c72cbaa2c71f9161376ec23fb8b47f2"
     },
     {
+      "page": "jieba-tokenizer",
+      "page_url": "tutorials/development/analyzer/analyzer-tokenizers/jieba-tokenizer",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/jieba-tokenizer.json",
+      "output_sha256": "bc3dfed9eef4a86d6f02e2fbcd936172867ce945e67585683808346f92d13f45"
+    },
+    {
+      "page": "json-field-overview",
+      "page_url": "tutorials/development/schema/json-fields/json-field-overview",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/json-field-overview.json",
+      "output_sha256": "18d4d291622c85fad387f14f892edd23ad0695c52c1adfb2c8e234d068677b10"
+    },
+    {
+      "page": "json-filtering-operators",
+      "page_url": "tutorials/development/search-and-query/filtering/json-filtering-operators",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/json-filtering-operators.json",
+      "output_sha256": "d8af7e1c83aad668f15f924cc789a7b07a83643330bc50e964150f5613cf1429"
+    },
+    {
+      "page": "json-indexing",
+      "page_url": "tutorials/development/schema/json-fields/json-indexing",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/json-indexing.json",
+      "output_sha256": "c73b8dd1e6c489bfe2c7afdf239699f87cf3beeacfdc9b03d09f838d752ddb60"
+    },
+    {
+      "page": "json-shredding",
+      "page_url": "tutorials/development/schema/json-fields/json-shredding",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/json-shredding.json",
+      "output_sha256": "0242a6fb40cedd5f1837775ee619ff6ec9befb0e70d356a4dec6f15d590f38f4"
+    },
+    {
+      "page": "language-identifier-tokenizer",
+      "page_url": "tutorials/development/analyzer/analyzer-tokenizers/language-identifier-tokenizer",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/language-identifier-tokenizer.json",
+      "output_sha256": "e99088c8b14b1fbc46f524432327e01dff9fde3cafa7253d01c6e05be2a88e57"
+    },
+    {
+      "page": "length-filter",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/length-filter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/length-filter.json",
+      "output_sha256": "4d171474e31617a9fe3c159819bd2721b5788643a8ba885190e44af9e0252c50"
+    },
+    {
+      "page": "lindera-tokenizer",
+      "page_url": "tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/lindera-tokenizer.json",
+      "output_sha256": "39dd5f8e030a68ece83eabf9484f1a3f7f87cd466c2f890ba0efa0c54b353e9f"
+    },
+    {
+      "page": "linear-decay",
+      "page_url": "tutorials/development/function/reranking-functions/decay-rankers/linear-decay",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/linear-decay.json",
+      "output_sha256": "23d58b8fbf3379982f72488e1b157d94c2460f92ee01e22568492990dbc9506e"
+    },
+    {
       "page": "load-release-collections",
       "page_url": "tutorials/development/collection/load-release-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/load-release-collections.json",
       "output_sha256": "98337f06b805584fc40bbcd25ee1689905a22a4702a573ca76dc75698deb3802"
     },
     {
+      "page": "lowercase-filter",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/lowercase-filter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/lowercase-filter.json",
+      "output_sha256": "b6988f124aac7b9d935c0458816d1995b7ff41d18af73e0dde21655aaea2ff34"
+    },
+    {
+      "page": "manage-aliases",
+      "page_url": "tutorials/development/collection/manage-aliases",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-aliases.json",
+      "output_sha256": "d970455931ef67229f020d44716cddccdd6289d2bb87ae94be1dc7fd67796a9e"
+    },
+    {
       "page": "manage-collections",
       "page_url": "tutorials/development/collection/manage-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-collections.json",
       "output_sha256": "7194362b826c81273f95663a0f9338e545200cfa435e8191947b18f87e999976"
+    },
+    {
+      "page": "manage-collections-sdks",
+      "page_url": "tutorials/development/collection/manage-collections-sdks",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-collections-sdks.json",
+      "output_sha256": "dbd6ae70951f0d26d25a9a2bf58323aa497fe71509af01a04c45e98c7d5137c8"
+    },
+    {
+      "page": "manage-partitions",
+      "page_url": "tutorials/development/collection/manage-partitions",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-partitions.json",
+      "output_sha256": "7979bade5825321c7ded936040120457a41eb3b056eb15ed606b2088c5c1c766"
     },
     {
       "page": "modify-collections",
@@ -66,6 +336,72 @@
       "output_sha256": "6d2d34277469dffd9be198b5e180960dab1f5ddf76cba49e5b15f35d642ad410"
     },
     {
+      "page": "nullable-fields",
+      "page_url": "tutorials/development/schema/nullable-fields",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/nullable-fields.json",
+      "output_sha256": "1dab393bcf1e4866449027ff94e6920f019148ee767c89f2f105b6a089db407e"
+    },
+    {
+      "page": "pattern-match",
+      "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/pattern-match.json",
+      "output_sha256": "07ee5a03a99a22d25c86a4e6f5d61b212a3a2b70fedb789cac7fb43861cb9def"
+    },
+    {
+      "page": "pinyin-filter",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/pinyin-filter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/pinyin-filter.json",
+      "output_sha256": "4d258f3242146adf5dbe7fe7eb46130e631575c2a21cb8b6be0c5eeabea103f6"
+    },
+    {
+      "page": "primary-field-auto-id",
+      "page_url": "tutorials/development/schema/primary-field-auto-id",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/primary-field-auto-id.json",
+      "output_sha256": "512b7cc7178ec2cb8b714cbd99e75dd86be1758c7fc291b24eba3ee635a38b18"
+    },
+    {
+      "page": "ramdom-sampling",
+      "page_url": "tutorials/development/search-and-query/filtering/ramdom-sampling",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/ramdom-sampling.json",
+      "output_sha256": "206d76fd7893947f2af65be0247f9960c90eba7177cb3d94463b4754ae7ee7ac"
+    },
+    {
+      "page": "range-search",
+      "page_url": "tutorials/development/search-and-query/range-search",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/range-search.json",
+      "output_sha256": "b1b783165537a6abfe812a780b19930c7bf63fcb114d04ba1511e818c473386e"
+    },
+    {
+      "page": "range-search-with-struct-arrays",
+      "page_url": "tutorials/development/search-and-query/struct-array-search/range-search-with-struct-arrays",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/range-search-with-struct-arrays.json",
+      "output_sha256": "5c2c949dca22eb0d1454af242dd7b4b84befaca25a60b0479d09de16d6fb7efe"
+    },
+    {
+      "page": "regex-filter",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/regex-filter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/regex-filter.json",
+      "output_sha256": "3d7880d06fe9ace6c236e242a8c53749069473e595bf06f4f3ac90b8b10348c7"
+    },
+    {
+      "page": "remove-punct-filter",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/remove-punct-filter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/remove-punct-filter.json",
+      "output_sha256": "2188881246ea3cde5bbb62b223f95cc3456c5d8d5174673ebfe27af00d25201d"
+    },
+    {
+      "page": "reranking-rrf",
+      "page_url": "tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/reranking-rrf.json",
+      "output_sha256": "4de738c2b2d75fe485f3f61a3f9f60179902781b5f848356f035324124308f06"
+    },
+    {
+      "page": "reranking-weighted-reranker",
+      "page_url": "tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-weighted-reranker",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/reranking-weighted-reranker.json",
+      "output_sha256": "20318380f530e03a4bd29ad91b0c75fd7db2667764484a9867d3c48890a807d6"
+    },
+    {
       "page": "rtree-index-type",
       "page_url": "tutorials/development/index/scalar-index/rtree-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/rtree-index-type.json",
@@ -76,6 +412,24 @@
       "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json",
       "output_sha256": "aadafa6902fb3a2150b78821abf929a7cebf325b8f4005521dbf5d029097ced9"
+    },
+    {
+      "page": "schema-design-with-structs",
+      "page_url": "tutorials/development/schema/schema-best-practices/schema-design-with-structs",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/schema-design-with-structs.json",
+      "output_sha256": "0a6ba9a8bc2c7f255770fb18ed384d1562c4092dafbc46fb6cebbb76d7b7fc0f"
+    },
+    {
+      "page": "search-with-struct-array",
+      "page_url": "tutorials/development/search-and-query/struct-array-search/search-with-struct-array",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/search-with-struct-array.json",
+      "output_sha256": "75bc3dc0e1ef8faa22e66f9acd7f3378649142896f1811c6cff911989b4775ae"
+    },
+    {
+      "page": "set-collection-ttl",
+      "page_url": "tutorials/development/collection/set-collection-ttl",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/set-collection-ttl.json",
+      "output_sha256": "87115c9298b4ba29f7184287a02746a707795b34f27799426022cd1a7c93f728"
     },
     {
       "page": "single-vector-search",
@@ -90,10 +444,130 @@
       "output_sha256": "597b9c2699f68b05a52cf5b97ab7673506c7e19a02e5a2104760453702caea0b"
     },
     {
+      "page": "snapshots",
+      "page_url": "tutorials/development/snapshots/snapshots",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json",
+      "output_sha256": "950436aaee8a0e3050043ab54dccb209c2f6d7d1ecfabcff401a60aaa16367f8"
+    },
+    {
+      "page": "standard-analyzer",
+      "page_url": "tutorials/development/analyzer/built-in-analyzer/standard-analyzer",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/standard-analyzer.json",
+      "output_sha256": "efa898d17cfcdd21f0b1520378d5cb6ce789e7de0787be0dc993d53da2dff399"
+    },
+    {
+      "page": "standard-tokenizer",
+      "page_url": "tutorials/development/analyzer/analyzer-tokenizers/standard-tokenizer",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/standard-tokenizer.json",
+      "output_sha256": "922b9db94b34fb1be17f906e1936280363ce75f8c60c426e043dc94e9cb78b4d"
+    },
+    {
+      "page": "stemmer-filter",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/stemmer-filter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/stemmer-filter.json",
+      "output_sha256": "7e5cad15d5d4b6a04182a081620787c056769fc3d7146f66308697a230c7d814"
+    },
+    {
+      "page": "stop-filter",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/stop-filter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/stop-filter.json",
+      "output_sha256": "b8854b14c19239b402d56ae13623d8be0ba0360aafcbd593f085a54f459660fe"
+    },
+    {
+      "page": "struct-array-filtering",
+      "page_url": "tutorials/development/search-and-query/filtering/struct-array-filtering",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/struct-array-filtering.json",
+      "output_sha256": "cb29ed9057599cca7b3a59ebf97c896952989266b8ac92608c99f66befa3968d"
+    },
+    {
+      "page": "struct-array-limits",
+      "page_url": "tutorials/development/schema/struct-array/struct-array-limits",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/struct-array-limits.json",
+      "output_sha256": "2c47fe251defa56207bed669545fd617ee6a18b202751e5ce4d88f647f727c29"
+    },
+    {
+      "page": "text-match",
+      "page_url": "tutorials/development/search-and-query/text-match",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/text-match.json",
+      "output_sha256": "3e38b1c28f4cc62eb115e4f95c42ae559d5b54f284cfb0ed6dff4467539c7657"
+    },
+    {
+      "page": "tutorial-colbert-colpali",
+      "page_url": "tutorials/development/search-and-query/struct-array-search/tutorial-colbert-colpali",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/tutorial-colbert-colpali.json",
+      "output_sha256": "93d6ed5cd8a8b1b8f0b75a6e501494dc5cc8a87aa43724eddaf0dce462dfd735"
+    },
+    {
+      "page": "upsert-entities",
+      "page_url": "tutorials/development/insert-and-delete/upsert-entities",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/upsert-entities.json",
+      "output_sha256": "b6afca8d05eb8afac256afb23b4c14e9b32b60e7c7976ed04903ded832e373a8"
+    },
+    {
+      "page": "use-array-fields",
+      "page_url": "tutorials/development/schema/use-array-fields",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-array-fields.json",
+      "output_sha256": "1c8bbedd39151501b08dee124bc1eb91f5a108fecc87031903fff5dc79d6bd15"
+    },
+    {
+      "page": "use-array-of-structs",
+      "page_url": "tutorials/development/schema/struct-array/use-array-of-structs",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-array-of-structs.json",
+      "output_sha256": "1a8dc72d152f3a21cefcb3e059758ff044234c07266536dd4d0d1f2a5dbf707f"
+    },
+    {
+      "page": "use-binary-vector",
+      "page_url": "tutorials/development/schema/use-binary-vector",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-binary-vector.json",
+      "output_sha256": "a80a11c5666ad206385efcc963e222928c6933ed29937aa6387f0e66ca210de8"
+    },
+    {
+      "page": "use-dense-vector",
+      "page_url": "tutorials/development/schema/use-dense-vector",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-dense-vector.json",
+      "output_sha256": "442ad95e3a52d755e2cab47a4ddd9ab378a160d25516ed6b3e5f4c5496d70361"
+    },
+    {
+      "page": "use-number-field",
+      "page_url": "tutorials/development/schema/use-number-field",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-number-field.json",
+      "output_sha256": "62c036505d295edc94e1974e1c0933f58e69df7bbaba26ce389e9a8d59efd2ea"
+    },
+    {
+      "page": "use-partition-key",
+      "page_url": "tutorials/development/search-and-query/use-partition-key",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-partition-key.json",
+      "output_sha256": "49d55551363266ac7bb847f928d906f36214b45af89f2e041d77accdef3babae"
+    },
+    {
+      "page": "use-sparse-vector",
+      "page_url": "tutorials/development/schema/use-sparse-vector",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-sparse-vector.json",
+      "output_sha256": "834b6e18d01ea0fffd417b4cd4ebcaf32e1c761788ec5b9d1c30ab014e26a5a6"
+    },
+    {
+      "page": "use-string-field",
+      "page_url": "tutorials/development/schema/use-string-field",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-string-field.json",
+      "output_sha256": "288df1f41bebb70918d9d19551b5c304c0fe0bb8cb7231ac7525158235b9c313"
+    },
+    {
       "page": "view-collections",
       "page_url": "tutorials/development/collection/view-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/view-collections.json",
       "output_sha256": "c2220348268ad04a6a8a200b338b175f7ae078767c753d51c3f4d622bcd27353"
+    },
+    {
+      "page": "whitespace-tokenizer",
+      "page_url": "tutorials/development/analyzer/analyzer-tokenizers/whitespace-tokenizer",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/whitespace-tokenizer.json",
+      "output_sha256": "b0c6f0119e9b0100f19d4bd821814b859ba3713cf57df32e9fd1b36dee4b5a75"
+    },
+    {
+      "page": "with-iterators",
+      "page_url": "tutorials/development/search-and-query/with-iterators",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/with-iterators.json",
+      "output_sha256": "4dbb75fa48da02a537d50a3bf520828effa027aa5008d4871d865d520a86adea"
     }
   ]
 }

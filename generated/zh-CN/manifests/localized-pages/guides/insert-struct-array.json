@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "insert-struct-array",
+  "page_url": "tutorials/development/schema/struct-array/insert-struct-array",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/insert-struct-array/.baseline.json",
+        "sha256": "e38330fef520a59dad8bdf292de6b4fb31cd58b50aff55343df7a446a9859a77"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/insert-struct-array/page.yaml",
+        "sha256": "d8705e0ba30d65d57e856a4f74a4d6e618bcb167013319ea9858bd920e1f23ad"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/insert-struct-array/source.md",
+        "sha256": "15910ac285189230f8e78a8e9ee45a4fe181e07e6d91d1d0a2f16b23bab2eb8b"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "ceafea6a6f82dc4fbe88543ea4972db6b16e589516c4a60101b1d131a9375315",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/schema/struct-array/insert-struct-array.md",
+    "sha256": "72db03305571731cabb0d47eb58a1d4aa7f23d691e8db8040254064beddd033c"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzPfz92VWT"
+}

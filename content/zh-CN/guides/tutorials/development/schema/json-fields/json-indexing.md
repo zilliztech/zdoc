@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "JSON 字段可用于在 Zilliz Cloud 中存储灵活的结构化元数据。如果没有索引，对 JSON 字段执行查询时需要进行全量扫描；随着数据集增长，查询会变慢。JSON 索引会在 JSON 数据中的特定路径上创建索引，从而加速该路径上的等值、范围和其他过滤查询。 | Cloud"
 type: origin
-token: GKEewZ99aij5Twk7OecceHdsnMg
-sidebar_position: 2
+token: zh-json-indexing
+sidebar_position: 83
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/json-indexing/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

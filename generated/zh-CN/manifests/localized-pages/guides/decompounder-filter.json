@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "decompounder-filter",
+  "page_url": "tutorials/development/analyzer/analyzer-filters/decompounder-filter",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/decompounder-filter/.baseline.json",
+        "sha256": "1f0e0148c5ccf48ddbab15d6e163928e1440b9032dfce4f9e42e7caadcc7a1ca"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/decompounder-filter/page.yaml",
+        "sha256": "cf15e5633b0c90d0c787c0b7ffbcee5285f45c7d9aa5840cbc0f2ab43ae1fac0"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/decompounder-filter/source.md",
+        "sha256": "7e55c0ec450945dc814fd2c530dd9af53e3c63c5b110bc0f4685817303546caf"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "8e0d5af16014e121a42dd4abb7d3545eeff3a87ce3bed63e3410798e428227e6",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/decompounder-filter.md",
+    "sha256": "c56fdb72a34ef1f9d441c8018c03778655de542556e884a9e3d3b7e9b2d65b17"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzBUyAefe0"
+}

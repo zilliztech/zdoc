@@ -2,21 +2,22 @@
 title: "Snapshot | Cloud"
 slug: /snapshots
 sidebar_label: "Snapshot"
-beta: ON REQUEST
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "Snapshot 是 Zilliz Cloud Collection 在某一时间点的镜像。它会捕获 Collection 在指定时间戳的状态，并且只保存 metadata 和 manifest 文件，例如 Schema、Index 以及向量数据文件（binlogs），从而提升存储和恢复效率。 | Cloud"
 type: origin
-token: Km9nwfLWti2GZNkLtbnc8fcVnId
-sidebar_position: 14
+token: zh-snapshots
+sidebar_position: 183
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/snapshots/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Snapshot
 
@@ -89,7 +90,5 @@ snapshots/{collection_id}/
 - 在 Zilliz Cloud 上将快照用作 `milvus-table` 外部数据源时，`external_source` 用 `milvus://` 形式（`milvus://<instance_id>/<db_name>/<collection_name>`）直接指向源 Collection，详见 [创建 External Collection](./create-external-collection)；外表的快照不能用作数据源。
 
 ## 相关阅读 \{#further-readings}
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

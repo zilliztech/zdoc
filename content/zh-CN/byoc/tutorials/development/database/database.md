@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 在集群和 Collection 之间引入了一层 Database，可帮助您更高效地组织和管理数据，同时满足您的多租需求。 | BYOC"
 type: origin
-token: XIFowGwHFiNkgbkONbgcfhHTnbe
-sidebar_position: 2
+token: zh-database
+sidebar_position: 43
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/database/source.md"
 displayed_sidebar: default
 
 ---
@@ -18,7 +19,6 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Serving 集群中的 Database
@@ -31,7 +31,13 @@ Zilliz Cloud 在集群和 Collection 之间引入了一层 **Database**，可帮
 
 下图展示了 Zilliz Cloud 资源层级的架构。
 
-![NNgfwkD2BhGymtbwfzTc8asFn1d](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/NNgfwkD2BhGymtbwfzTc8asFn1d.png)
+![QxbhwODEShDTXobgNoYc8tlmnqc](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/QxbhwODEShDTXobgNoYc8tlmnqc.png)
+
+通过上图可以看到，仅 Dedicated 集群下有 Database 层。 Serverless 和 Free 集群下无 Database 层。
+
+## 前提条件\{#prerequisites}
+
+您需要具备**组织管理员**或**项目管理员**权限。
 
 ## 创建 Database\{#create-database}
 

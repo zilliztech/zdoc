@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "`length` 过滤器删除不符合指定长度要求的词项，使您能够控制在文本处理过程中保留的词项长度。 | Cloud"
 type: origin
-token: C1J1w3XqqiSMH9kTTcTcBjVZnOh
-sidebar_position: 7
+token: zh-length-filter
+sidebar_position: 172
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/length-filter/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

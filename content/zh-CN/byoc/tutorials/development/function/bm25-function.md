@@ -9,18 +9,16 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "BM25 Function 通过将原始文本转换为稀疏向量，并基于词法相关性对文档进行评分，从而实现全文检索。它采用基于词项的匹配机制和考虑词频的加权方式，高效检索与查询词高度匹配的文本内容。 | BYOC"
 type: origin
-token: K6J1wapTRipxweklQpNcdFCgnEr
-sidebar_position: 2
+token: zh-bm25-function
+sidebar_position: 132
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/bm25-function/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # BM25 Function

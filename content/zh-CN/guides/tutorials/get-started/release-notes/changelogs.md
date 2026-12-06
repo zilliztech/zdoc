@@ -84,7 +84,7 @@ import Grid from '@site/src/components/Grid';
 
             - 🗂️ **[搜索聚合](./search-aggregation#use-search-aggregation)**：按标量字段将候选结果分桶并返回代表性结果，单次请求最多支持四级聚合。
 
-            - 🔤 **[正则表达式过滤](./pattern-match#use-regex)**：使用 `=~` 和 `!~` 操作符（RE2 语法）过滤 `VARCHAR` 字段、JSON 字符串路径和数组元素。
+            - 🔤 **[正则表达式过滤](./pattern-match)**：使用 `=~` 和 `!~` 操作符（RE2 语法）过滤 `VARCHAR` 字段、JSON 字符串路径和数组元素。
 
             - 🎯 **[Membership Match](./membership-match) 过滤**：以紧凑二进制 blob 按集合过滤 Entity，`roaring` 精确匹配有符号整型（也可用于 `delete`），`bloom` 近似匹配。
 

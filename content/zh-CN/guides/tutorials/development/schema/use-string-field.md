@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 中，文本标量数据可以存储在 VARCHAR 和 TEXT 字段中。本页介绍 VARCHAR 字段，它适用于存储长度较短且有上限的字符串元数据，例如名称、标签、分类和外部 ID。 | Cloud"
 type: origin
-token: Z1kKwms8miXdCnkQEzWc9hNyn9f
-sidebar_position: 6
+token: zh-use-string-field
+sidebar_position: 78
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-string-field/source.md"
 displayed_sidebar: default
 
 ---

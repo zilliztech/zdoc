@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "upsert-entities",
+  "page_url": "tutorials/development/insert-and-delete/upsert-entities",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/upsert-entities/.baseline.json",
+        "sha256": "fd87948164336b022f07a47c2eaabd2e800dd2a17aae024fa08814f7c861548c"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/upsert-entities/page.yaml",
+        "sha256": "681f7b65695e67c8c8595ab6c471c2ab14f85a4704758b08bc4e7577f6a6fcde"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/upsert-entities/source.md",
+        "sha256": "4c3696fe6719ed5fd76e9d1629614ed5f7918674c11943aa854c4797ffa9b1b9"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "4923409652701d560602073db3f8698d1b614b2ac8aca7d0bd20f40460b76717",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/insert-and-delete/upsert-entities.md",
+    "sha256": "b6afca8d05eb8afac256afb23b4c14e9b32b60e7c7976ed04903ded832e373a8"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzKFiXsobA"
+}

@@ -2,15 +2,16 @@
 title: "创建 StructArray Field | BYOC"
 slug: /create-struct-array
 sidebar_label: "创建 StructArray Field"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "当一个 Entity 需要包含有序的结构化元素列表时，可以创建 StructArray Field。StructArray Field 是一个 element type 为 Struct 的 Array Field。每个 Struct 元素都遵循相同的 Schema，并且可以包含 Scalar subfield、Vector subfield，或二者同时包含。 | BYOC"
 type: origin
-token: KaxHwqbfaiszEUkk8CScBYPSnSt
-sidebar_position: 2
+token: zh-create-struct-array
+sidebar_position: 88
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/create-struct-array/source.md"
 displayed_sidebar: default
 
 ---
@@ -115,8 +116,8 @@ array 子字段遵循以下规则：
 from pymilvus import MilvusClient, DataType
 
 client = MilvusClient(
-    uri="{{var.example_endpoint}}",
-    token="{{var.example_token}}",
+    uri="YOUR_CLUSTER_ENDPOINT",
+    token="YOUR_CLUSTER_TOKEN",
 )
 
 schema = client.create_schema(
@@ -252,8 +253,8 @@ import (
 ctx := context.Background()
 
 cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: "{{var.example_endpoint}}",
-    APIKey:  "{{var.example_token}}",
+    Address: "YOUR_CLUSTER_ENDPOINT",
+    APIKey:  "YOUR_CLUSTER_TOKEN",
 })
 if err != nil {
     fmt.Println(err)
@@ -348,8 +349,8 @@ if err != nil {
 
 ```bash
 curl --request POST \
-  --url "{{var.example_endpoint}}/v2/vectordb/collections/create" \
-  --header "Authorization: Bearer {{var.example_token}}" \
+  --url "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/create" \
+  --header "Authorization: Bearer YOUR_CLUSTER_TOKEN" \
   --header "Content-Type: application/json" \
   --data-raw '{
     "collectionName": "tech_articles",

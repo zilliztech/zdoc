@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Array 类型的字段用于存放相同数据类型的一组元素。如下示例展示了如何使用 Array 类型的字段存放数据。 | Cloud"
 type: origin
-token: LKIuw8JSfice0ek9PvTc2GxXnZz
-sidebar_position: 10
+token: zh-use-array-fields
+sidebar_position: 85
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-array-fields/source.md"
 displayed_sidebar: default
 
 ---

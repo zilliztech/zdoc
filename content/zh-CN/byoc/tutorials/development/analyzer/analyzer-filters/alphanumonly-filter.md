@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "`alphanumonly` 过滤器删除包含非ASCII字符的词项，仅保留字母数字词项。该过滤器在处理仅与基本字母和数字相关的文本时非常有用，排除任何特殊字符或符号。 | BYOC"
 type: origin
-token: FnxIwZq7wi8N8Kk2GbqcTeHXnsb
-sidebar_position: 3
+token: zh-alphanumonly-filter
+sidebar_position: 168
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/alphanumonly-filter/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

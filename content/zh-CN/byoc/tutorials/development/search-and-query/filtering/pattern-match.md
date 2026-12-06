@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在智能体搜索应用中，向量搜索和 grep 风格的模式匹配通常相辅相成。向量搜索用于检索语义相关的实体，而模式匹配则根据精确的字符串结构进一步缩小结果范围，例如错误代码、日志前缀、电子邮件域名、URL 路径或标识符。 | BYOC"
 type: origin
-token: NqgAwwXOHi0Hm8kUNl1cfV9VnQ9
-sidebar_position: 3
+token: zh-pattern-match
+sidebar_position: 16
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/pattern-match/source.md"
 displayed_sidebar: default
 
 ---

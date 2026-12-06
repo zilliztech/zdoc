@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "使用 `upsert` 操作可以方便地在 Collection 中插入或更新 Entity。 | Cloud"
 type: origin
-token: PIvfwBrhRimh41kWjB1cFj21nqf
-sidebar_position: 2
+token: zh-upsert-entities
+sidebar_position: 105
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/upsert-entities/source.md"
 displayed_sidebar: default
 
 ---

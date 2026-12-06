@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "tutorial-colbert-colpali",
+  "page_url": "tutorials/development/search-and-query/struct-array-search/tutorial-colbert-colpali",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/tutorial-colbert-colpali/.baseline.json",
+        "sha256": "59f35d5a2c6d2326d295286b05b2cad463ba41e73cc30190c1c07d19489a034f"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/tutorial-colbert-colpali/page.yaml",
+        "sha256": "a79ffe3950b367cdc9144a3d585807bf6d6873c406e708d20afbafa876707e7e"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/tutorial-colbert-colpali/source.md",
+        "sha256": "2034054f8760cacf4495473eb247e9f82c9ff9f069ed2f8ad1580ffe287ed994"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "dd9027a8306e3eb32003164d0077b5dcc740e4e82eab0610ece2e7fb39e649d5",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/search-and-query/struct-array-search/tutorial-colbert-colpali.md",
+    "sha256": "93d6ed5cd8a8b1b8f0b75a6e501494dc5cc8a87aa43724eddaf0dce462dfd735"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmB4WDe8LyN"
+}

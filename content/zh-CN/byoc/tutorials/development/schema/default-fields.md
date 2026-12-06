@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 支持为标量字段（不包括主字段）设置默认值。字段配置默认值后，如果插入数据时未提供该字段的值，Zilliz Cloud 会自动使用配置的默认值。 | BYOC"
 type: origin
-token: PH1hwciixiXnF5kd0z2cVzxDnzh
-sidebar_position: 16
+token: zh-default-fields
+sidebar_position: 96
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/default-fields/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

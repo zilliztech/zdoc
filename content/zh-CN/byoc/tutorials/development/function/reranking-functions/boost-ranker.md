@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Boost Ranker 不单纯依赖基于向量距离计算的语义相似度，而是让你能够以有意义的方式影响搜索结果。它非常适合使用元数据过滤快速调整搜索结果的场景。 | BYOC"
 type: origin
-token: HUDPwedOIi1eqikLQUVcvACgnwg
-sidebar_position: 3
+token: zh-boost-ranker
+sidebar_position: 142
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/boost-ranker/source.md"
 displayed_sidebar: default
 
 ---

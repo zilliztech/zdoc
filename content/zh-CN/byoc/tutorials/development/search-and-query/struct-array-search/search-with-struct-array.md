@@ -2,21 +2,21 @@
 title: "使用 StructArray 进行 Basic Vector Search | BYOC"
 slug: /search-with-struct-array
 sidebar_label: "使用 StructArray 进行 Basic Vector Search"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "本页介绍如何在 StructArray Field 中的向量子字段上执行相似性搜索。StructArray 支持两种基础向量搜索模式：EmbeddingList Search （行级） 和 Element-level Search（元素级）。前者对每个 Entity 中存储的 EmbeddingList 进行评分，后者则独立搜索每个 Struct 元素。 | BYOC"
 type: origin
-token: HoYbwnuFJi606WkUnlkcQLRWnre
-sidebar_position: 1
+token: zh-search-with-struct-array
+sidebar_position: 29
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/search-with-struct-array/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 使用 StructArray 进行 Basic Vector Search
 

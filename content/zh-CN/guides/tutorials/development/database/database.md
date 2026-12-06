@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 在集群和 Collection 之间引入了一层 Database，可帮助您更高效地组织和管理数据，同时满足您的多租需求。 | Cloud"
 type: origin
-token: XIFowGwHFiNkgbkONbgcfhHTnbe
-sidebar_position: 2
+token: zh-database
+sidebar_position: 43
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/database/source.md"
 displayed_sidebar: default
 
 ---
@@ -18,7 +19,6 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Serving 集群中的 Database

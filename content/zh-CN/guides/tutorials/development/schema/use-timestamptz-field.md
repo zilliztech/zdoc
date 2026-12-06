@@ -1438,7 +1438,7 @@ curl --request POST \
 
 - [修改 Collection](./modify-collections)
 
-- [Query](./get-and-scalar-query#temporarily-set-a-timezone-for-a-query)
+- [Query](./get-and-scalar-query)
 
 - [基本 Vector Search](./single-vector-search)
 

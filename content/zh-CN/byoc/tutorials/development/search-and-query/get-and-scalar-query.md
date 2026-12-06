@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 除了支持 ANN Search 外，还提供基于标量的过滤查询功能。本节将介绍如何使用 Query、Get 和 QueryIterator 进行标量查询以及进行标量查询时的注意事项。 | BYOC"
 type: origin
-token: GMOpwnUH0iYRN1kbRidcET0cnKg
-sidebar_position: 10
+token: zh-get-and-scalar-query
+sidebar_position: 12
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/get-and-scalar-query/source.md"
 displayed_sidebar: default
 
 ---

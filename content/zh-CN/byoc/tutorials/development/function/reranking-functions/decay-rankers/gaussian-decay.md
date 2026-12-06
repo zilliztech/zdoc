@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "高斯衰减，也称为正态衰减，能对搜索结果进行最自然的调整。就像人类的视觉会随着距离逐渐模糊一样，高斯衰减会创建一条平滑的钟形曲线，随着项目远离理想点，逐渐降低其相关性。当你希望实现一种平衡的衰减，既不会对刚好超出首选范围的项目进行大举罚分，又能显著降低远距离项目的相关性时，这种方法是理想之选。 | BYOC"
 type: origin
-token: Legxw7ksGi1G0Skd085ckWIznJh
-sidebar_position: 2
+token: zh-gaussian-decay
+sidebar_position: 145
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/gaussian-decay/source.md"
 displayed_sidebar: default
 
 ---

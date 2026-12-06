@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "use-partition-key",
+  "page_url": "tutorials/development/search-and-query/use-partition-key",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-partition-key/.baseline.json",
+        "sha256": "cdc7d26be438eea798cc5012c0f7772d7b2f64d9be831396fbe6328ea723e9ec"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-partition-key/page.yaml",
+        "sha256": "fdb3242d34f8f38eb9d5360cbf702d0898bf66c19bf0966b80ca983c7dfa2c34"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-partition-key/source.md",
+        "sha256": "27f3e42ffafb7dc73c86d25248d30f05d2cc3baaf970c55956f5d56b0224a434"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "7086adab984c6a81edb5bf4cbddbeae21bf086b8e72656c58a2cc5e1bec5ca0e",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/search-and-query/use-partition-key.md",
+    "sha256": "49d55551363266ac7bb847f928d906f36214b45af89f2e041d77accdef3babae"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmB52L7L363"
+}

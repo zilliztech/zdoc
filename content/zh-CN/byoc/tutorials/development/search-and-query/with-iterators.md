@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "ANN Search 单次召回的 Entity 有最大数量限制，单纯使用基本 ANN Search 可能无法应对大规模召回的需求。对于 topK 大于 16,384 的 ANN Search 请求，可以考虑使用 Search Iterator。本节将介绍如何使用 Search Iterator 以及与相关的注意事项。 | BYOC"
 type: origin
-token: GsLqwoJK6iZgfZkyNMscbpzmn5l
-sidebar_position: 18
+token: zh-with-iterators
+sidebar_position: 36
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/with-iterators/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "`lindera` 分词器执行基于词典的形态素分析，专为日语和韩语设计——这两种语言的词汇之间没有空格分隔，且语法标记（助词）直接附着在词汇上。 | BYOC"
 type: origin
-token: IWMVwdnisijLNGkLUlAcCZCmnWc
-sidebar_position: 4
+token: zh-lindera-tokenizer
+sidebar_position: 161
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/lindera-tokenizer/source.md"
 displayed_sidebar: default
 
 ---

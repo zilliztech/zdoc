@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "exponential-decay",
+  "page_url": "tutorials/development/function/reranking-functions/decay-rankers/exponential-decay",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/exponential-decay/.baseline.json",
+        "sha256": "670dbc6007e4fb39f3afc7d04502a49241ab35a627a77a1ebd345ebc5b88bd90"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/exponential-decay/page.yaml",
+        "sha256": "0a6bb3678cedfd29601de466205bb29232ab32f26aea0ca6d7dbd1aeebe7ef41"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/exponential-decay/source.md",
+        "sha256": "ae76d803a4c73e0a8467b6afc0a55a802fe2dda094cf2d3fa58addf0a4203cbe"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "4c817034f2d923549c90bad0126b92f8d1713dfa48980bc72f2e9225de3a1afd",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/decay-rankers/exponential-decay.md",
+    "sha256": "26d6e38f5413b8c1902e941c457fe02271fcdf467d91100954fdbf78d47d3d28"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzHEDfNJPD"
+}

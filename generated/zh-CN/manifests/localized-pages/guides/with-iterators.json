@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "with-iterators",
+  "page_url": "tutorials/development/search-and-query/with-iterators",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/with-iterators/.baseline.json",
+        "sha256": "f0e03c163804b318f6f63e27453974dc00c92f89d0681ef66ab3a89fb8488527"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/with-iterators/page.yaml",
+        "sha256": "0977cc28a0fa83756558ee7d54bcaac1011da1948a87ad642ce3ce57c378be77"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/with-iterators/source.md",
+        "sha256": "6a72e05e842eb2b9bf243048f73aff231c6cd3f7db675bb5efb738f6cd3f428d"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "3551bdb4a781e4225307630d71ec75c066e0dcf2090258a9ddf1e63036a2bbb9",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/search-and-query/with-iterators.md",
+    "sha256": "4dbb75fa48da02a537d50a3bf520828effa027aa5008d4871d865d520a86adea"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmB52cv9zDq"
+}

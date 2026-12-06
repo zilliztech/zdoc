@@ -142,7 +142,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Entity TTL（行级 TTL）** —— 通过 `Timestamptz` TTL 字段按行过期。过期行自动回收，覆盖保留期合规、会话数据、对话历史等场景，无需应用侧清理。
 
-            详情请参见 [设置 Collection 生存时间](./set-collection-ttl#enable-entity-ttl-on-a-new-collection)。
+            详情请参见 [设置 Collection 生存时间](./set-collection-ttl)。
 
         - **Force Merge** —— 可在低峰窗口显式触发 segment compaction（同步或异步），降低分片碎片化带来的查询时延抖动和存储开销。
 

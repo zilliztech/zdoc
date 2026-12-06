@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "nullable-fields",
+  "page_url": "tutorials/development/schema/nullable-fields",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/nullable-fields/.baseline.json",
+        "sha256": "5727d7a252a0d93218481414506210271280e33f3325f80f20fced39c7027b6d"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/nullable-fields/page.yaml",
+        "sha256": "88e31a6dfd9b66879dea58ee92cad9eb6de3c8214a3ad6f4287cdcdb46ff1365"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/nullable-fields/source.md",
+        "sha256": "7779b0d2c3b8dea13b52f16d73f0423ee84161434394418c9bc220ef8676aeae"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "8a8eddd2099908ca14b503febe796e6af3f20081fe0b924dbaecffb30e717c13",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/schema/nullable-fields.md",
+    "sha256": "1dab393bcf1e4866449027ff94e6920f019148ee767c89f2f105b6a089db407e"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzOPkFaJSQ"
+}

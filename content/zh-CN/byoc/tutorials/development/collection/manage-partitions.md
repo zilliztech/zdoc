@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Partition 是 Collection 的子集。每个 Partition 都与其所在的 Collection 具有相同的数据结构，但只包含该 Collection 的一部分数据。本节将介绍如何管理 Partition 及相关注意事项。 | BYOC"
 type: origin
-token: T944whOEaiDKWbkhJVUcLxmNnRg
-sidebar_position: 8
+token: zh-manage-partitions
+sidebar_position: 53
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-partitions/source.md"
 displayed_sidebar: default
 
 ---

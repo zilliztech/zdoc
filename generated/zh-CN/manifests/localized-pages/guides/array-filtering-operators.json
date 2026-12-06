@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "array-filtering-operators",
+  "page_url": "tutorials/development/search-and-query/filtering/array-filtering-operators",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/array-filtering-operators/.baseline.json",
+        "sha256": "8a28e59f10c7a2f4c037116d2b75c6b61228341bf1fab3b7016e5a3717e0efec"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/array-filtering-operators/page.yaml",
+        "sha256": "00ef87f55728358c8b1fc5941c859679030c3657d72a0b1775752524e57e7274"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/array-filtering-operators/source.md",
+        "sha256": "be07eedf40baf812d738ebd47ccf945608e6c0724bc30f8cac932c6a8b0c19cb"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "e41c22f1c75ef983406fc0b2ecf5fc7206dddeec70e8e90e751299247961a359",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/array-filtering-operators.md",
+    "sha256": "0ba8984f532fc5afd451c0f2c80ce406d618f5555fe5efbdc52651420dc7282c"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmB4sEkiC8M"
+}

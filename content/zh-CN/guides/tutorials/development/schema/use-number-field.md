@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "布尔与数值类型的标量字段用于存放布尔值或标量数值。布尔值是指在两个可能的值中取一个，而标量数值则既可能是整数，也可能是小数。它们通常用来表示数量、度量值或其它需要进行逻辑或数学运算的数据。 | Cloud"
 type: origin
-token: Axmuw0uKmiIwdhk3pH9cGKThn5d
-sidebar_position: 8
+token: zh-use-number-field
+sidebar_position: 80
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-number-field/source.md"
 displayed_sidebar: default
 
 ---

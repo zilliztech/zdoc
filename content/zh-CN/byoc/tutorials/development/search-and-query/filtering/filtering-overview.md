@@ -36,7 +36,7 @@ Zilliz Cloud 支持使用多种基本操作符来过滤数据：
 
 - **逻辑操作符**：`AND`、`OR` 和 `NOT` 可将多个条件组合成复杂表达式。
 
-- **IS NULL 和 IS NOT NULL 操作符**：使用 `IS NULL` 筛选指定字段值为 NULL 的实体，或使用 `IS NOT NULL` 筛选指定字段值为非 NULL 的实体。这两个操作符支持标量字段。支持的类型、语法和示例，请参阅[IS NULL 和 IS NOT NULL 操作符](./basic-filtering-operators#is-null-and-is-not-null-operators)。
+- **IS NULL 和 IS NOT NULL 操作符**：使用 `IS NULL` 筛选指定字段值为 NULL 的实体，或使用 `IS NOT NULL` 筛选指定字段值为非 NULL 的实体。这两个操作符支持标量字段。支持的类型、语法和示例，请参阅[IS NULL 和 IS NOT NULL 操作符](./basic-filtering-operators)。
 
 ### 示例：按颜色过滤\{#example-filtering-by-color}
 

@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 为查询 ARRAY 字段提供了强大的操作符，使您可以根据 ARRAY 字段内容过滤和查询 Entity。 | BYOC"
 type: origin
-token: Cb49wcNhsimyyCkHPOwcg6dTn0b
-sidebar_position: 6
+token: zh-array-filtering-operators
+sidebar_position: 19
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/array-filtering-operators/source.md"
 displayed_sidebar: default
 
 ---

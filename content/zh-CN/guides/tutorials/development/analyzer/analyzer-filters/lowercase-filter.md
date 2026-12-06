@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Lowercase 过滤器将分词器生成的词项转换为小写，使搜索不区分大小写。例如，它可以将 `[\"High\", \"Performance\", \"Vector\", \"Database\"]` 转换为 `[\"high\", \"performance\", \"vector\", \"database\"]`。 | Cloud"
 type: origin
-token: AsVpwT9MYivO3zkzhVacewpAnPh
-sidebar_position: 1
+token: zh-lowercase-filter
+sidebar_position: 166
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/lowercase-filter/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

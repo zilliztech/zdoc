@@ -2,21 +2,19 @@
 title: "StructArray 操作符 | BYOC"
 slug: /struct-array-filtering
 sidebar_label: "StructArray 操作符"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "StructArray 操作符通过评估 StructArray Field 内标量子字段上的谓词来过滤 Entity。本页可作为 `elementfilter` 和 `MATCH` 操作符族的语法参考。 | BYOC"
 type: origin
-token: EjCRwxStKi4e0xkFoo6c82HynMd
-sidebar_position: 7
+token: zh-struct-array-filtering
+sidebar_position: 20
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/struct-array-filtering/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # StructArray 操作符
 

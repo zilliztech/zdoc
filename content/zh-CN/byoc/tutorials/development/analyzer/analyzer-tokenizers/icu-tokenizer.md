@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "ICU 分词器基于 Unicode 国际化组件（ICU）开源项目构建，该项目为软件国际化提供了关键工具。通过使用 ICU 的断词算法，分词器能够在世界上大多数语言中准确地将文本拆分为单词。 | BYOC"
 type: origin
-token: BkbswA37iiN3zpk8JLHcbPb0ndd
-sidebar_position: 5
+token: zh-icu-tokenizer
+sidebar_position: 162
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/icu-tokenizer/source.md"
 displayed_sidebar: default
 
 ---

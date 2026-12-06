@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "您可以更改 Collection 字段的属性以更改列约束或强制执行更严格的数据完整性规则。 | BYOC"
 type: origin
-token: ZcogwnZR6iN4fikl98QcjQgQnQe
-sidebar_position: 17
+token: zh-alter-collection-field
+sidebar_position: 97
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/alter-collection-field/source.md"
 displayed_sidebar: default
 
 ---

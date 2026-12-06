@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "boost-ranker",
+  "page_url": "tutorials/development/function/reranking-functions/boost-ranker",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/boost-ranker/.baseline.json",
+        "sha256": "83d7e0108c22be4e5042bb84147623a4650efeffd0cc840b79f53e04af751b4e"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/boost-ranker/page.yaml",
+        "sha256": "2e2e2de44ad93056eb6715ef6f48fb247d48e9cf9f82d1bb2d5ac8c8dc613c68"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/boost-ranker/source.md",
+        "sha256": "d357b077aedc17ac8a8e82a02d166ccad97c99cf800ce5b8aae466f2fb974cbd"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "e3b76e77babc8df8c6c85d46904274f78d505f1417c5a30ffc1a72cb8b10dcc6",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/boost-ranker.md",
+    "sha256": "7627ca3a85bd35f1ac3109404041900734083b945748be6648031e7a473f75d9"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzHrIhi2dz"
+}

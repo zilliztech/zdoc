@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "gaussian-decay",
+  "page_url": "tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/gaussian-decay/.baseline.json",
+        "sha256": "072b91f50f37c1a7247aaaf28e8df8ee78b246957192b85f06738b7d14049dbf"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/gaussian-decay/page.yaml",
+        "sha256": "7c9851e2feca5658728eb7579aa96f918282f4077ab441f9a8020351462d53c8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/gaussian-decay/source.md",
+        "sha256": "9ac5f48afe114baf7e3612cc6d371383006e25aab412ae52518fc7eb61aec4da"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "d694b7ec89e545802ef199c4bc55c19b18aa37d9d5bf26f54361676f7d310494",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay.md",
+    "sha256": "f86aa933fdcb9daa6f4c1babe9d60ebbd0e2103574c0c66b18e690e6581a95d3"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzHD0m1woB"
+}

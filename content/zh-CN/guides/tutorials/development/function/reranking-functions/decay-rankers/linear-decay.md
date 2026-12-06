@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "线性衰减会产生一条直线式的下降趋势，在搜索结果中终止于绝对零点。就像即将到来的活动倒计时，相关性会逐渐减弱，直到活动结束，线性衰减会随着项目偏离理想点而以可预测的、稳定的方式降低相关性，直到它们完全消失。当你希望有一个一致的衰减率和明确的截止点，确保超出一定边界的项目完全被排除在结果之外时，这种方法是理想的选择。 | Cloud"
 type: origin
-token: S745w3MiLialCBkd1sfcBnvLnHg
-sidebar_position: 4
+token: zh-linear-decay
+sidebar_position: 147
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/linear-decay/source.md"
 displayed_sidebar: default
 
 ---

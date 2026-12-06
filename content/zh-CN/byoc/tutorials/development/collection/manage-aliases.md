@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 为 Collection 提供了 Alias 管理能力。本节介绍如何创建、查看、删除 Alias。 | BYOC"
 type: origin
-token: Cwr5wh4WPix6M6kH1BycMgS2nEh
-sidebar_position: 9
+token: zh-manage-aliases
+sidebar_position: 54
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-aliases/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -49,7 +49,7 @@ Alias 的关键特性：
 
 您可以参考如下代码为您的 Collection 创建 Alias。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -81,12 +81,6 @@ client.create_alias(
 import io.milvus.v2.service.utility.request.CreateAliasReq;
 import io.milvus.v2.client.ConnectConfig;
 import io.milvus.v2.client.MilvusClientV2;
-import io.milvus.v2.service.utility.request.ListAliasesReq;
-import io.milvus.v2.service.utility.response.ListAliasResp;
-import io.milvus.v2.service.utility.request.DescribeAliasReq;
-import io.milvus.v2.service.utility.response.DescribeAliasResp;
-import io.milvus.v2.service.utility.request.AlterAliasReq;
-import io.milvus.v2.service.utility.request.DropAliasReq;
 
 String CLUSTER_ENDPOINT = "YOUR_CLUSTER_ENDPOINT";
 String TOKEN = "YOUR_CLUSTER_TOKEN";
@@ -127,9 +121,7 @@ import (
     "fmt"
 
     milvusclient "github.com/milvus-io/milvus/client/v3/milvusclient"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
-
 ctx, cancel := context.WithCancel(context.Background())
 defer cancel()
 
@@ -260,32 +252,6 @@ console.log(res.error_code)
 
 </TabItem>
 
-<TabItem value='csharp'>
-
-```csharp
-using Milvus.Client.V2;
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Dml;
-using Milvus.Client.V2.Requests.Dql;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-using Milvus.Client.V2.Requests.Aliases;
-
-var client = new MilvusClientV2(new ConnectConfig
-{
-    Uri = "YOUR_CLUSTER_ENDPOINT",
-    Username = "root",
-    Password = "Milvus"
-});
-
-// 9. Manage aliases
-// 9.1 Create alias
-await client.CreateAliasAsync(new CreateAliasReq { CollectionName = "my_collection_1", Alias = "bob" });
-await client.CreateAliasAsync(new CreateAliasReq { CollectionName = "my_collection_1", Alias = "alice" });
-```
-
-</TabItem>
-
 <TabItem value='bash'>
 
 ```bash
@@ -330,7 +296,7 @@ curl --request POST \
 
 你可以参考如下代码查看分配给指定 Collection 的所有 Alias。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -358,6 +324,9 @@ print(res)
 <TabItem value='java'>
 
 ```java
+import io.milvus.v2.service.utility.request.ListAliasesReq;
+import io.milvus.v2.service.utility.response.ListAliasResp;
+
 // 9.2 List aliases
 ListAliasesReq listAliasesReq = ListAliasesReq.builder()
     .collectionName("my_collection_1")
@@ -436,16 +405,6 @@ console.log(res.aliases)
 
 </TabItem>
 
-<TabItem value='csharp'>
-
-```csharp
-// 9.2 List aliases
-var res = await client.ListAliasesAsync(new ListAliasesReq { CollectionName = "my_collection_1" });
-Console.WriteLine(res);
-```
-
-</TabItem>
-
 <TabItem value='bash'>
 
 ```bash
@@ -477,7 +436,7 @@ curl --request POST \
 
 你可以参考如下代码查看指定 Alias 绑定的 Collection。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -502,6 +461,9 @@ print(res)
 <TabItem value='java'>
 
 ```java
+import io.milvus.v2.service.utility.request.DescribeAliasReq;
+import io.milvus.v2.service.utility.response.DescribeAliasResp;
+
 // 9.3 Describe alias
 DescribeAliasReq describeAliasReq = DescribeAliasReq.builder()
     .alias("bob")
@@ -591,16 +553,6 @@ console.log(res)
 
 </TabItem>
 
-<TabItem value='csharp'>
-
-```csharp
-// 9.3 Describe alias
-var describeResp = await client.DescribeAliasAsync(new DescribeAliasReq { Alias = "bob" });
-Console.WriteLine(describeResp);
-```
-
-</TabItem>
-
 <TabItem value='bash'>
 
 ```bash
@@ -633,7 +585,7 @@ curl --request POST \
 
 你可以参考如下代码将已经分配给某个 Collection 的 Alias 重新分配给另一个 Collection。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -681,6 +633,8 @@ print(res)
 <TabItem value='java'>
 
 ```java
+import io.milvus.v2.service.utility.request.AlterAliasReq;
+
 // 9.4 Reassign alias to other collections
 AlterAliasReq alterAliasReq = AlterAliasReq.builder()
         .collectionName("my_collection_2")
@@ -848,21 +802,6 @@ console.log(res.aliases)
 
 </TabItem>
 
-<TabItem value='csharp'>
-
-```csharp
-// 9.4 Reassign alias to other collections
-await client.AlterAliasAsync(new AlterAliasReq { CollectionName = "my_collection_2", Alias = "alice" });
-
-var res = await client.ListAliasesAsync(new ListAliasesReq { CollectionName = "my_collection_2" });
-Console.WriteLine(res);
-
-res = await client.ListAliasesAsync(new ListAliasesReq { CollectionName = "my_collection_1" });
-Console.WriteLine(res);
-```
-
-</TabItem>
-
 <TabItem value='bash'>
 
 ```bash
@@ -924,7 +863,7 @@ curl --request POST \
 
 你可以参考如下代码删除指定的 Alias。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -943,6 +882,8 @@ client.drop_alias(
 <TabItem value='java'>
 
 ```java
+import io.milvus.v2.service.utility.request.DropAliasReq;
+
 // 9.5 Drop alias
 DropAliasReq dropAliasReq = DropAliasReq.builder()
     .alias("bob")
@@ -1040,16 +981,6 @@ console.log(res.error_code)
 // 
 // Success
 // 
-```
-
-</TabItem>
-
-<TabItem value='csharp'>
-
-```csharp
-// 9.5 Drop alias
-await client.DropAliasAsync(new DropAliasReq { Alias = "bob" });
-await client.DropAliasAsync(new DropAliasReq { Alias = "alice" });
 ```
 
 </TabItem>

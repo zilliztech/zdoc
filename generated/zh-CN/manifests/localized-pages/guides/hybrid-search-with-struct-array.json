@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "hybrid-search-with-struct-array",
+  "page_url": "tutorials/development/search-and-query/struct-array-search/hybrid-search-with-struct-array",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/hybrid-search-with-struct-array/.baseline.json",
+        "sha256": "bf84a010f1ea448afcc60dd368521b4813686a938764671057da6a4480ad14bd"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/hybrid-search-with-struct-array/page.yaml",
+        "sha256": "e5d1d4a0f81271d8ca27d9c3e4fd78caa068b1395b36db4029a4e4542ab34462"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/hybrid-search-with-struct-array/source.md",
+        "sha256": "4dfba4f93a36a0347e4e5121bbfcf8776a7b11308709aec53df3f625c1488a8d"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "607764d502fe3cee4be45ca743e7aee53124b5bf8cb0b585a8e671f3d5723550",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/search-and-query/struct-array-search/hybrid-search-with-struct-array.md",
+    "sha256": "60d86498198ecf0b548b4ba755ce143579ce8676820dd6ee76b58785fb0b1fc5"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmB4USv672I"
+}

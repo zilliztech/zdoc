@@ -127,7 +127,7 @@ Zilliz Cloud允许您将内置 Function 定义为 Schema 的一部分，以自�
 
 | **字段** | **数据源** | **使用的搜索方法** | **主键** | **Partition Key** | **Analyzer** | **Function 输入/输出** |
 | --- | --- | --- | --- | --- | --- | --- |
-| article_id (`INT64`) | 自动生成，启用`自动编号` | [使用Get进行查询](./get-and-scalar-query#use-get) | Y | N | N | N |
+| article_id (`INT64`) | 自动生成，启用`自动编号` | [使用Get进行查询](./get-and-scalar-query) | Y | N | N | N |
 | 标题 (`VARCHAR`) | 文章标题 | [Text Match](./text-match) | N | N | Y | N |
 | 时间戳 (`INT32`) | 发布日期 | [使用 Partition Key](./use-partition-key) | N | Y | N | N |
 | 文本 (`VARCHAR`) | 文章的原始文本 | [Hybrid Search](./hybrid-search) | N | N | Y | 输入 |

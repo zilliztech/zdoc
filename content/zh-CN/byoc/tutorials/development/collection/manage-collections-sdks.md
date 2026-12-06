@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "您可以根据业务开发需要，确定 Collection Schema、索引参数、相似度类型、是否自动加载等设置。本节将介绍创建 Collection 的具体步骤及相关注意事项。 | BYOC"
 type: origin
-token: SQQowEMkwiwYvWkwETbczgj8nUh
-sidebar_position: 2
+token: zh-manage-collections-sdks
+sidebar_position: 47
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-collections-sdks/source.md"
 displayed_sidebar: default
 
 ---

@@ -2,21 +2,21 @@
 title: "使用 StructArray 进行 Filtered Search | BYOC"
 slug: /filtered-search-with-struct-arrays
 sidebar_label: "使用 StructArray 进行 Filtered Search"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "本页介绍如何为 StructArray Field 上的向量搜索添加标量过滤。StructArray 过滤分为两个层级：Row-level 过滤器用于选择父 Entity，Element-level 过滤器用于限制哪些 Struct 元素参与 Element-level Vector Search。 | BYOC"
 type: origin
-token: RJ94whCwCiBLfdk8o9mcigZ5n9f
-sidebar_position: 2
+token: zh-filtered-search-with-struct-arrays
+sidebar_position: 30
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/filtered-search-with-struct-arrays/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 使用 StructArray 进行 Filtered Search
 

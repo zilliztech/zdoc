@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "linear-decay",
+  "page_url": "tutorials/development/function/reranking-functions/decay-rankers/linear-decay",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/linear-decay/.baseline.json",
+        "sha256": "0a443d20b4e25e15122106aece5819f4319c8b5a93c65be3949fcfb67f2d584a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/linear-decay/page.yaml",
+        "sha256": "0f310c68f7a40f41b9f9d1818ad7a5b7402588814df44ebf290781d90cc93c41"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/linear-decay/source.md",
+        "sha256": "37426bc0b0e7db9321791fdbdca5d0784e900800476e05ed0c917abbfdf235a5"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "b38b7b642eb74561ee817a93c077b5c757b69b6fd673d324557d5460c56361d9",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/decay-rankers/linear-decay.md",
+    "sha256": "23d58b8fbf3379982f72488e1b157d94c2460f92ee01e22568492990dbc9506e"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzHG5pf5nA"
+}

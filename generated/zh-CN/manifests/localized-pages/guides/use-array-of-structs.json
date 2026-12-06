@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "use-array-of-structs",
+  "page_url": "tutorials/development/schema/struct-array/use-array-of-structs",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-array-of-structs/.baseline.json",
+        "sha256": "0e72d37ffb6d8d94ff79d23179b33e083d491658a9d4c5a37341c04e9eb1274e"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-array-of-structs/page.yaml",
+        "sha256": "cb2defc1887cf0d216f39cad9a194d1f065a218ca8c2de38f215404a8c00dfd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-array-of-structs/source.md",
+        "sha256": "8a72a44044df7bfa1ab755036e5ac0c5b8d0bbe983e267748192c22fc40e2c62"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "607c45dd6ba06c0fcfea9d83a2b33c03d3d7b568523ae2efc05077388e53debc",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/schema/struct-array/use-array-of-structs.md",
+    "sha256": "1a8dc72d152f3a21cefcb3e059758ff044234c07266536dd4d0d1f2a5dbf707f"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzPeEBgZqr"
+}

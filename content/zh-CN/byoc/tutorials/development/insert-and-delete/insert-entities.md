@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Collection 中的 Entity 是指共享相同字段集的数据记录。存储在每个字段中的一条数据组成一个 Entity。本节介绍如何向 Collection 中插入一条数据以及在插入 Entity 时的相关注意事项。 | BYOC"
 type: origin
-token: WzdvwWV9tiM4lRkhg3JcMPv3ngb
-sidebar_position: 1
+token: zh-insert-entities
+sidebar_position: 104
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/insert-entities/source.md"
 displayed_sidebar: default
 
 ---

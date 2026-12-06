@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "alter-external-collection-schema",
+  "page_url": "tutorials/development/schema/alter-external-collection-schema",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/alter-external-collection-schema/.baseline.json",
+        "sha256": "70c49897a0dbaf8c4f316c90eec0ca08f6f60b24bc123806296062ab6c5e4eee"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/alter-external-collection-schema/page.yaml",
+        "sha256": "3c394463553b84f3c63afaae1843695637d1ac53b1406216d76abe11c5bafeb1"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/alter-external-collection-schema/source.md",
+        "sha256": "0a0621550186e720075290352da8321eb2725acc0c33ef5f00e0ffaf62769326"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "06a5e0fcebd49a89e4fddff544856b8ccdc606871882fa9e7d77441e5154f008",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/schema/alter-external-collection-schema.md",
+    "sha256": "97591c106fa74823429f58ec1184fe4cbc66dc9e21f438f461703a17c97dbef5"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvruN5TXJJRs"
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "bm25-function",
+  "page_url": "tutorials/development/function/bm25-function",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/bm25-function/.baseline.json",
+        "sha256": "c959dbc1548266762aafec32fbb4b01cb3f99518852ab6e3f6fe128f6e244af0"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/bm25-function/page.yaml",
+        "sha256": "4f75dc8ab1bb0b1cf5f3bc7ea887ffa9ce36eda44cd26bd4198594a1e1724ce5"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/bm25-function/source.md",
+        "sha256": "e00fdd978bff3bbc17a63a83ca8fbcb6fe829915f795ecc347617f9c116091ba"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "01bb29cc53e7db5abceee94214b878de2d5a5dd388eedf3bb5abb6014b9797a6",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/function/bm25-function.md",
+    "sha256": "d3c349a42afde09e534b914127f6c4905456b38e7133a4baf88d0599b7b014f5"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzGCYROO4e"
+}

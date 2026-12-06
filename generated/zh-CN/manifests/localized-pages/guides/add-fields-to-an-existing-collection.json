@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "add-fields-to-an-existing-collection",
+  "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/add-fields-to-an-existing-collection/.baseline.json",
+        "sha256": "419caf1a39d68803d43e191e3d4e88ffa96f1c1c427321f8393927508a122898"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/add-fields-to-an-existing-collection/page.yaml",
+        "sha256": "49b077fe58ad7533fcb70df187ec225d6a25d942a1b312f05f3a4c1c1a1d4ced"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/add-fields-to-an-existing-collection/source.md",
+        "sha256": "c625d449f50015de5c2e0f71516c9869bed1c54a8c226d60d80102dafab0f8ee"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "3f771dd54b9ccea82fb2ca596d759265a92cd1a666e8041c19e02014d5cda776",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/schema/add-fields-to-an-existing-collection.md",
+    "sha256": "6d78de4224a81ea003128ce694f3d29dfbb5cde810a44629d7d91ef378f72614"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzOUWSRZkp"
+}

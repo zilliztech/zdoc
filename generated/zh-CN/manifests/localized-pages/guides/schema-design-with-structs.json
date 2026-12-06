@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "schema-design-with-structs",
+  "page_url": "tutorials/development/schema/schema-best-practices/schema-design-with-structs",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/schema-design-with-structs/.baseline.json",
+        "sha256": "bdb0a73105b9c9b22ac3d6290a9677190eaee840f857831aba2ee6780df62d02"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/schema-design-with-structs/page.yaml",
+        "sha256": "9db7b8e778cda6df8f6419b8dd57f74168c50febbf7d529377bd9800c64d4d78"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/schema-design-with-structs/source.md",
+        "sha256": "f3ed5efebbe0d89814c14a662484ddde6fb759d5d5c9b5f913ee75dffa2578a3"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "c65026036d6aedc1ffe497637915dd6d5462d0ae2b25e8591ed4bd0e876ceff2",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/schema/schema-best-practices/schema-design-with-structs.md",
+    "sha256": "0a6ba9a8bc2c7f255770fb18ed384d1562c4092dafbc46fb6cebbb76d7b7fc0f"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmzP4kxLyLf"
+}

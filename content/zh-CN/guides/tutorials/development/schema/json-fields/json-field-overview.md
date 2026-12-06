@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在构建产品目录、内容管理系统或用户偏好引擎等应用时，你通常需要在向量 Embedding 的同时存储灵活的元数据。产品属性会因品类而异，用户偏好会随时间变化，文档属性可能包含复杂的嵌套结构。 | Cloud"
 type: origin
-token: W1c9w47DGipPiAkMpr8cKviNnpb
-sidebar_position: 1
+token: zh-json-field-overview
+sidebar_position: 82
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/json-field-overview/source.md"
 displayed_sidebar: default
 
 ---

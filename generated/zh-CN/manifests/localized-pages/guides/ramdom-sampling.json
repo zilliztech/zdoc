@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "ramdom-sampling",
+  "page_url": "tutorials/development/search-and-query/filtering/ramdom-sampling",
+  "inputs": {
+    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
+    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/ramdom-sampling/.baseline.json",
+        "sha256": "a898aedd54fc20337541926e0094b24d3547aed8e9e34001bf2ae90020bedbc7"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/ramdom-sampling/page.yaml",
+        "sha256": "86482e472415856d3f38483ed23c2f7e7355053fc17ddcf08f0a0ab73438cc55"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/ramdom-sampling/source.md",
+        "sha256": "6e43a22cb198c6434af1a916ef518c01a4eb840545b51829d08186d02f4d82cf"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "f634294cc285f9785492e987a05754deb6edbb3096b0ca77804b88071b47688f",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/ramdom-sampling.md",
+    "sha256": "206d76fd7893947f2af65be0247f9960c90eba7177cb3d94463b4754ae7ee7ac"
+  },
+  "channel": null,
+  "fetch_run_id": "47654467139",
+  "reference_record_id": "recvmB4vP0Anok"
+}

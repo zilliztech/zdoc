@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "稀疏向量（Sparse Vector）是信息检索和自然语言处理中的一种重要数据表示方法。虽然稠密向量（Dense Vector）因其出色的语义理解能力而广受欢迎，但在需要精确匹配关键词或短语的应用中，稀疏向量往往能够提供更为准确的结果。 | Cloud"
 type: origin
-token: EoJuwLBJEiIeoUktXbRcDXlFnxi
-sidebar_position: 5
+token: zh-use-sparse-vector
+sidebar_position: 77
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-sparse-vector/source.md"
 displayed_sidebar: default
 
 ---

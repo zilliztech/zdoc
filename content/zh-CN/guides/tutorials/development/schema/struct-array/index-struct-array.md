@@ -2,21 +2,21 @@
 title: "为 StructArray Field 创建 Index | Cloud"
 slug: /index-struct-array
 sidebar_label: "为 StructArray Field 创建 Index"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "在运行 Vector Search 或加速 Scalar Filtering 前，请先在 StructArray subfield 上创建 Index。对于 StructArray Field，Index 目标是 `chunks[emblistvector]`、`chunks[emb]` 或 `chunks[section]` 等 subfield path。 | Cloud"
 type: origin
-token: RjibwxCbFiucxgkldyWcoAgknCc
-sidebar_position: 5
+token: zh-index-struct-array
+sidebar_position: 91
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/index-struct-array/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 为 StructArray Field 创建 Index
 
