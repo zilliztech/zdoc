@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "2225f1b3fd405c061cbbf70e055fa0546765dfcc",
+  "sourceCommit": "4d27a3e025247e1a358a2b01d5caac62091401f5",
   "records": [
     {
       "manual": "cli",
@@ -6405,7 +6405,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/backup-and-restore-v2/restore-cluster-backup-v2.mdx",
-      "sourceHash": "bcb1582362a40c1bb3bb040a7c915028c09e2f46d960d53ad2e76a1fd708b984"
+      "sourceHash": "4f0c55e211fb5a750ab82c0be3d996236099e6fbe9e1be5e40177f8ac19ba693"
     },
     {
       "manual": "rest",
@@ -6425,62 +6425,62 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/cancel-batch-job-v2.mdx",
-      "sourceHash": "c45b8999a6044a2e216ee1aa2500ffdccb31ced04a0c7aaf6c35613fe2332f7f"
+      "sourceHash": "2397d484da95d507caf67af3ca4008d5201fd774cdbf86cb32223b9fdc60cabc"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-anomaly-detection-job-v2.mdx",
-      "sourceHash": "a2ee2e5196ec2b869834ada33dd090344bbbd36fc69e377c28a11397c738ae1f"
+      "sourceHash": "6128b9c54b4151bc1e17d1ad812070b3d68054982bc76c9ead8287366b9b04e6"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-backfill-job-v2.mdx",
-      "sourceHash": "6d2a68ef0be8a6346e0f47ed59fdb8f965b265d7b2b8b481c5276fd8ba28f82a"
+      "sourceHash": "e5a0000733d3550c38d0d3d1841436be0bd7e54bce5e61875ed8385705f8c293"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-backfill-precheck-job-v2.mdx",
-      "sourceHash": "81cedfc89e6b325ae20a438af237cdb9cc0caa78a82926c185b96196fb5ad769"
+      "sourceHash": "719c18ffd540a942dfab8a17d26db3df35f5784be201378c21b01ce750c6a551"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-exact-search-job-v2.mdx",
-      "sourceHash": "c563334aca4fb2dbe31267050104f56b6d0ad94a93835b639ccb5dea78ce52a5"
+      "sourceHash": "c4b920d0e5b4a7e42c2db19f9a2e3595bebf39c51cddefcf67c51eb611fdd02e"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-k-means-job-v2.mdx",
-      "sourceHash": "39e3e67f836cd6a5cea465051e44057b2514dbe6a85f715af940289994c4c93d"
+      "sourceHash": "c729b20d0dd166be6c3d66dda104eaf8f0a48e0458ab06eed3c2ee6683dc56f8"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-pk-deduplication-job-v2.mdx",
-      "sourceHash": "3741c21697070a82dc8ea016c63606520ada193c350760b9ab451db2d258c3cc"
+      "sourceHash": "d0b520a37169e74bd4e45963e439c63b65b1a503ac63e3a0a93615b1dbc3ddd7"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-pyspark-job-v2.mdx",
-      "sourceHash": "bad9d196b6fd269b307c4dcee372bfd719c0224504fe3ac207dbbff3a77d9836"
+      "sourceHash": "5a94a745c5a2e32114c066a4c558ed68be87956e502b06d428df84e12ecade90"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-vector-deduplication-job-v2.mdx",
-      "sourceHash": "13bc7d8fae135d16eb0d09fd8c0e2fff8956745b33ebd314b68bffae5cdf8866"
+      "sourceHash": "4735b78dd3ae1505495643d6e29a6deb7bd3cf3f6d5b21d30e80e49ab583d892"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/describe-batch-job-v2.mdx",
-      "sourceHash": "ad56f8e89943310bd4edf414ffecfad774b8aabc7e6ca87f94ed7db0cee0f6aa"
+      "sourceHash": "ddac385c7f1e4dfc9ca68a410904432cbb0f292aadcabc82856188864523118f"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/get-spark-job-logs-v2.mdx",
-      "sourceHash": "d532c5b648860e7fbe70004cb6472f4ba096c7aa6ce1cbb490d3c87be570751a"
+      "sourceHash": "839487b9af8d9c60a221a544883a26d7ffc3ae8a2d30518590399890ec87c123"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/list-batch-jobs-v2.mdx",
-      "sourceHash": "9e2e59e5cfce1dfb9b1c514039bc9dcf22bcd4b63a3f21eab1e4af32a089ea30"
+      "sourceHash": "e3541a5cae499e35bd43e245bd9a62960c92e3210a6f767b2c475a7949ca133f"
     },
     {
       "manual": "rest",
@@ -6595,7 +6595,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-job-v2/describe-job-v2.mdx",
-      "sourceHash": "b98dbc8b2704809362f6a71c1b35a413ae4669a3f0bfa31f0fb90495a7643f67"
+      "sourceHash": "21ea7736d5cc68c214f54c20aad032fd70497011f07378b995a5a5b4f88447dc"
     },
     {
       "manual": "rest",
@@ -6640,7 +6640,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cluster-operations-v2/create-dedicated-cluster-v2.mdx",
-      "sourceHash": "3a80051913ffc768e64b98606c1783b5996565d979b3467e215686742696f00c"
+      "sourceHash": "f3bdde610bc21d90b1c5e382fd3080768bc7ca12f5f39bcc5757c06cdbf64bfe"
     },
     {
       "manual": "rest",
@@ -6675,7 +6675,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cluster-operations-v2/list-clusters-v2.mdx",
-      "sourceHash": "288635be19875ff20e8e95d08be60dd87c4ec2c63f96bf9b0d39224f55a1bea2"
+      "sourceHash": "d9fa89423bad129b384c01be09961ae0da3f43e78529393eaec4416eec156590"
     },
     {
       "manual": "rest",
@@ -6735,37 +6735,37 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/global-clusters-v2/add-secondary-clusters-v2.mdx",
-      "sourceHash": "2dd5c481488a905ca2c14a5904c10390acd7780f35819a8f80d94be0fd2f11cd"
+      "sourceHash": "ee83d710d9cae7279a87f0c61376f95814f738049495561a6ec588c788855d56"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/global-clusters-v2/convert-cluster-to-global-cluster-v2.mdx",
-      "sourceHash": "764183806af6a71178df77d2dc86ffcee963560ec66039967ae0e4735dbaab73"
+      "sourceHash": "cc2281dacb89ed15f17be5063bddd23709e6d9d6ece7858dedc5bc0d4c869cbd"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/global-clusters-v2/create-global-cluster-v2.mdx",
-      "sourceHash": "537338022d147fda46fdd021115131a4da7a2df76e232f9f6f0c8448dde06ef5"
+      "sourceHash": "74640f02674c97321a72ea4cee99a54485b88c48c7a2e081eec9dd3d1bc48070"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/global-clusters-v2/delete-global-member-cluster-v2.mdx",
-      "sourceHash": "f59d3f6be7d09f9548a35505bba3a0432e847dacfca21e4893a18d0d3577a7d2"
+      "sourceHash": "8d54045f62b5d52708c2933ca0c69daab48eeaf218964ee50fbcaef3b2769787"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/global-clusters-v2/describe-global-cluster-v2.mdx",
-      "sourceHash": "2f3c5e25e9ab28d19a3845e4b3d88bca757d107d5a6ba81631838b0905f9d82f"
+      "sourceHash": "734cecaaf75717d51f41d275eed25f0c481a158da2b6a83b843d2a4cf895fd4d"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/global-clusters-v2/failover-global-cluster-v2.mdx",
-      "sourceHash": "b8759ff87d9d73c2ef17b2efbd2e1c99566561a5acab925a0e9ce74f36ddf35f"
+      "sourceHash": "34ba2581ea08bf82c63e491623ee5db109745632751a4b8706aa6ffee19505e7"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/global-clusters-v2/get-global-cluster-replication-lag-v2.mdx",
-      "sourceHash": "9d1d5d7e487d7d52aa23ea93a047b16b21ec42fc2ea2cbc481a646eb6828af48"
+      "sourceHash": "112838c4a3e36b4c66299f77d9752f9f41ec6ade5942cb60d4d49f90d45038fe"
     },
     {
       "manual": "rest",
@@ -6775,27 +6775,27 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/global-clusters-v2/list-available-global-cluster-regions-v2.mdx",
-      "sourceHash": "f7bb88ac89bbc8237d905ca03b348f634e447bef6dd3f8cddd7b290fd091bfb1"
+      "sourceHash": "965d104182d62bdbbbe215a97ecba8f9792e1014c44d4e0a8497432c56673364"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/global-clusters-v2/list-global-clusters-v2.mdx",
-      "sourceHash": "0888ab92ef25018bc50714757d3953df6afd0d851afed7e943875b33c37c1c8f"
+      "sourceHash": "3f1db104bd1511827f3ce2bdc732ecd3217c29f684676a70a12d19e94943c566"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/global-clusters-v2/modify-global-cluster-cu-v2.mdx",
-      "sourceHash": "718387884442e154a84f3728fb09e4a0d78e08313c73da1095656fb9be80fbc6"
+      "sourceHash": "a47f3bb963f550a8d7c693aa7f8c9314ac90bf37d17935d3d1798ebfc46b37be"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/global-clusters-v2/remove-global-endpoint-v2.mdx",
-      "sourceHash": "3f01a7af9216fe880e23c0f8618cf18f258e695d4cbbd6d801bf6cc9a27a126c"
+      "sourceHash": "d1e816483e2032f8f99252422386943ae6cc98e008383b171f646ad226a0b5c1"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/global-clusters-v2/switchover-global-cluster-v2.mdx",
-      "sourceHash": "22c13b0ac27877fa6e1951496e623b74fe83c3582a6793626918c54be3cbf679"
+      "sourceHash": "fab516e314167c62ffc77608c46a4c2b2b09d8b745c2e8e0ab98eb4b39c33dd4"
     },
     {
       "manual": "rest",
@@ -6840,7 +6840,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/metrics-and-alerts-v2/create-alert-rule-v2.mdx",
-      "sourceHash": "0f678257c9b009bfb6d2d3b7450c09be81dd208dee262a21184388038f89df37"
+      "sourceHash": "1126bd633ef234c93a455be91706d6df4417fd0031b4fbac5b912d8d15fec027"
     },
     {
       "manual": "rest",
@@ -6870,7 +6870,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/metrics-and-alerts-v2/update-alert-rule-v2.mdx",
-      "sourceHash": "ccd5cdc1e840a66cf854fe3920b4d3a4310371c770d1d11f6c48db488179bf5e"
+      "sourceHash": "6ae216f73dafede5ed9dd4292a9151d30246b4c8815de4b1de2a9915d6d23171"
     },
     {
       "manual": "rest",
@@ -7540,7 +7540,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/lake-search-operations-v2/update-lake-search-cluster-v2.mdx",
-      "sourceHash": "a08c5951b521bbddc04275f5b6d9beae9ef27ecb5e6c47c82966736287c238be"
+      "sourceHash": "506fd47cc940cf9815da3ad43bc1aec171f7cfb24701c8bbb5e022b74006f6f3"
     },
     {
       "manual": "rest",
