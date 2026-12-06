@@ -326,7 +326,8 @@
     {
       "id": "agent-sandbox",
       "paths": [
-        "packages/docs-tooling/src/reference/common/**",
+        "packages/docs-tooling/src/reference/common/agentSandbox/**",
+        "packages/docs-tooling/src/reference/common/package.json",
         "packages/docs-tooling/src/reference/cli/agent/**"
       ],
       "focusedTests": [
@@ -343,6 +344,31 @@
         "git diff --check"
       ],
       "reason": "The shared agent sandbox enforces the D12 rules (allowlisted inputs, writes only under out/, declared outputs only, batched context); its manifest/preflight/collector and the CLI prose-patch adapter are fail-closed contracts. It now serves the CLI's JSON patch and the docs lanes' Markdown draft plus advisory flags.json: the manifest may declare one or more output channels, out/ must be a subset of them, and each present output is validated by its own hook. A change there must run the dedicated suite, including the draft channel's no-JSON-parse case and the flags contract."
+    },
+    {
+      "id": "common-upstream-reader",
+      "paths": [
+        "packages/docs-tooling/src/reference/common/upstream/**",
+        "packages/docs-tooling/src/reference/common/package.json"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/reference/common/upstream/github.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/semver.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/testing.test.js",
+        "node --test scripts/rest-upstream/drift-watchdog.test.js",
+        "node --test scripts/rest-upstream/dispatch-refresh.test.js",
+        "node --test scripts/docs-workflow/dispatch-pr-validation.test.js",
+        "node --test scripts/cli-upstream/drift-watchdog.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:cli-upstream",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The shared GitHub REST reader, strict semver parser and hermetic fetch doubles that the REST and CLI upstream lanes read through (design/13 §2.5, D14): Accept plus bearer token, an ok check naming the URL and status, and a bounded paginated list, with the lanes' differences carried as options (X-GitHub-Api-Version on the REST dispatch helpers only, GITHUB_API_FAILED versus CLI_UPSTREAM_GITHUB_API_FAILED, Link-header versus page-number pagination). Each caller's characterisation test pins its exact headers, URLs and error text, and those suites run here because a change to the shared module is invisible in its own unit tests and surfaces in the lanes; the common/package.json marker keeps both common subtrees require-able from ESM parents, so agent-sandbox lists it too. Drift reports, dispatch judgment and PR delivery are deliberately not shared."
     },
     {
       "id": "cli-upstream-pipeline",

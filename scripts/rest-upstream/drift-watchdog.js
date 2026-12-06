@@ -19,6 +19,9 @@ const {substantiveDriftEntries} = require(path.join(__dirname, '..', '..', 'pack
 const {diffDigestOf} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'upstreamDiff', 'changeSet'))
 const {serializeDocument} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'upstreamDiff', 'formatter'))
 const {compareReleaseTracks} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'releaseTrack'))
+// This watchdog sends no X-GitHub-Api-Version, so the shared reader's defaults
+// are exactly its previous behaviour (design/13 §2.5).
+const {githubJson} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'github'))
 
 const REST_UPSTREAM_ENTRY = path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'index.js')
 // Vendored single-file extractor (design §6.1); stdlib-only, runs without a module.
@@ -31,14 +34,6 @@ const PRIVATE_TOKEN_REPOSITORIES = Object.freeze(new Set(['zilliztech/zilliz-clo
 
 function fail(message) {
     throw new Error(message)
-}
-
-async function githubJson(fetchImpl, url, token) {
-    const headers = {Accept: 'application/vnd.github+json'}
-    if (token) headers.Authorization = `Bearer ${token}`
-    const response = await fetchImpl(url, {headers})
-    if (!response.ok) fail(`GITHUB_API_FAILED: ${url} -> ${response.status}`)
-    return response.json()
 }
 
 async function resolveHeadSha(fetchImpl, {repository, ref, token}) {
