@@ -673,6 +673,26 @@ function larkDocsPlugin(context, options) {
                             output: process.env.DOCS_TOOLING_SHARED_PREPARATION,
                         })
                     }
+                    let activeSharedState = null
+                    let activeSharedOutputPaths = []
+                    if (sharedLaneGroup) {
+                        const sharedRouting = require('./sharedPageRouting')
+                        const activeRoot = process.env.DOCS_TOOLING_SHARED_BASELINE || process.cwd()
+                        activeSharedState = sharedHandoff?.bundle?.effective_active
+                            || sharedHandoff?.bundle?.baseline_active
+                            || sharedRouting.readActiveState(activeRoot, sharedLaneGroup)
+                            || null
+                        if (activeSharedState?.pages?.length) {
+                            scraper.activeSharedState = activeSharedState
+                            const pathSet = new Set(sharedRouting.readActiveOutputPaths(activeRoot, activeSharedState, sharedLaneGroup))
+                            for (const outcome of sharedHandoff?.bundle?.outcomes || []) {
+                                for (const output of outcome.outputs || outcome.baseline?.outputs || []) {
+                                    if (output?.path) pathSet.add(output.path)
+                                }
+                            }
+                            activeSharedOutputPaths = [...pathSet].sort()
+                        }
+                    }
                     if (!localizedHandoff && isLocalizedGuidesLane
                         && process.env.DOCS_TOOLING_SHARED_BASELINE && process.env.DOCS_TOOLING_SHARED_MASTER_SHA) {
                         let postGenerateActive
@@ -1332,6 +1352,11 @@ function larkDocsPlugin(context, options) {
                             ? new docWriter(root, base, displayedSidebar, docSourceDir, null, opts.pubTarget ?? Object.keys(targets)[0], true, false, opts.linkShim, mediaResolver)
                             : new driveWriter(root, base, displayedSidebar, docSourceDir, null, opts.pubTarget ?? Object.keys(targets)[0], true, false, opts.manual)
                         if (sharedHandoff) { writer.sharedBundle = sharedHandoff; writer.sharedWorkspace = process.cwd() }
+                        if (sharedLaneGroup && !isLocalizedGuidesLane) {
+                            writer.sharedWorkspace = writer.sharedWorkspace || process.cwd()
+                            if (activeSharedState?.pages?.length) writer.activeSharedState = activeSharedState
+                            if (activeSharedOutputPaths.length) writer.activeSharedOutputPaths = activeSharedOutputPaths
+                        }
                         if (localizedHandoff) { writer.localizedBundle = localizedHandoff; writer.localizedWorkspace = process.cwd() }
                         console.log('Generating sidebar from existing sources...')
                         const sidebarItems = await writer.generate_sidebar(outputDir, contentRoot || outputDir.split('/')[0])
@@ -1422,6 +1447,11 @@ function larkDocsPlugin(context, options) {
                             new driveWriter(root, base, displayedSidebar, docSourceDir, imageDir, opts.pubTarget, opts.skipImageDown, opts.uploadToS3, opts.manual)
 
                         if (sharedHandoff) { writer.sharedBundle = sharedHandoff; writer.sharedWorkspace = process.cwd() }
+                        if (sharedLaneGroup && !isLocalizedGuidesLane) {
+                            writer.sharedWorkspace = writer.sharedWorkspace || process.cwd()
+                            if (activeSharedState?.pages?.length) writer.activeSharedState = activeSharedState
+                            if (activeSharedOutputPaths.length) writer.activeSharedOutputPaths = activeSharedOutputPaths
+                        }
                         if (localizedHandoff) { writer.localizedBundle = localizedHandoff; writer.localizedWorkspace = process.cwd() }
 
                         // Ensure S3 connections are always closed, even on error or Ctrl+C
@@ -1473,6 +1503,8 @@ function larkDocsPlugin(context, options) {
                                         targetOutputDir: outputDir,
                                         preservePlacementAncestry: sourceType === 'drive',
                                         determineFilePath: (token, targetDir) => utils.determine_file_path(token, targetDir),
+                                        activeSharedState: sharedLaneGroup ? activeSharedState : null,
+                                        activeOutputPaths: sharedLaneGroup ? activeSharedOutputPaths : [],
                                     })
                                 } else if (targetConfig.preserveOutput) {
                                     console.log(`Preserving existing output files in ${outputDir}`)

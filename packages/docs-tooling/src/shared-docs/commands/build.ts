@@ -497,10 +497,50 @@ export async function runBuild(options: BuildOptions, write: (text: string) => v
         ? { async getRecords() { return structuredClone(dependencies.fetchContext!.records) } }
         : { async getRecords() { return createGuidesSnapshot(dev).getRecords() } },
       fetchContext: dependencies.fetchContext, readAcceptedImage: dependencies.readAcceptedImage })
-    const pages: BuiltPage[] = [], plannedLocks: string[] = []
+    const pages: BuiltPage[] = [], plannedLocks: string[] = [], leftoverNotices: SharedDocsError[] = []
     let failed = false
+    let retiredPages = new Set<string>()
+    let knownGuidesSlugs: Set<string> | null = null
+    if (!dependencies.fetchContext && dev && group.name === 'guides') {
+      const readOptionalJson = async (rel: string): Promise<Record<string, unknown> | null> => {
+        try { return JSON.parse(await readFile(join(dev, rel), 'utf8')) as Record<string, unknown> }
+        catch (error) {
+          if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null
+          throw error
+        }
+      }
+      const snapshotJson = await readOptionalJson('packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')
+      const pubJson = await readOptionalJson(`generated/en/manifests/shared-pages/${group.name}/_publication.json`)
+      const retiredNames = [
+        ...(Array.isArray(snapshotJson?.retired_shared_pages) ? snapshotJson.retired_shared_pages : []),
+        ...(Array.isArray(pubJson?.retired_pages) ? pubJson.retired_pages.map((entry: any) => entry?.page) : []),
+      ].filter((value): value is string => typeof value === 'string' && value.length > 0)
+      if (retiredNames.length) {
+        retiredPages = new Set(retiredNames)
+        try {
+          knownGuidesSlugs = new Set(
+            (await runtime.records())
+              .filter(record => record.placement_type === 'canonical')
+              .map(record => record.slug),
+          )
+        } catch {
+          knownGuidesSlugs = new Set()
+        }
+      }
+    }
     try {
       for (const [pageId] of selected) {
+        if (!dependencies.fetchContext && retiredPages.has(pageId) && !knownGuidesSlugs?.has(pageId)) {
+          leftoverNotices.push({
+            code: 'RETIRE_DIR_LEFTOVER',
+            page: pageId,
+            file: group.file(`pages/${pageId}/page.yaml`),
+            line: 1,
+            channel: 'both',
+            message: `Base record for retired page "${pageId}" was deleted; delete leftover directory ${group.file(`pages/${pageId}`)}/`,
+          })
+          continue
+        }
         try {
           const result = await buildPage({ pageId, sharedDocs, reader, runtime, md2md: new RealMd2md() })
           if ('errors' in result) { failed = true; print(result.errors) }
@@ -513,8 +553,11 @@ export async function runBuild(options: BuildOptions, write: (text: string) => v
     const images = buildImageManifest(pages)
     await writeBuild(out, pages, images)
     await dependencies.onBuilt?.(pages)
+    for (const notice of leftoverNotices) {
+      write(`${notice.file ?? '<input>'}${notice.line ? `:${notice.line}` : ''} [${notice.page ?? '*'}/${notice.channel ?? 'both'}] ${notice.code}: ${notice.message}\n`)
+    }
     for (const page of pages) print(page.notices)
-    write(JSON.stringify({ pages: pages.map(page => ({ manual: page.manual, path: `${page.path}${page.extension ?? '.mdx'}`, notes: page.notes })), images: images.length, plannedLocks }, null, 2) + '\n')
+    write(JSON.stringify({ pages: pages.map(page => ({ manual: page.manual, path: `${page.path}${page.extension ?? '.mdx'}`, notes: page.notes })), images: images.length, plannedLocks, ...(leftoverNotices.length ? { notices: leftoverNotices } : {}) }, null, 2) + '\n')
     return 0
   } catch (error) { write(`Build failed: ${error instanceof Error ? error.message : String(error)}\n`); return 1 }
 }
