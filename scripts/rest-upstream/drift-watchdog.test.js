@@ -180,9 +180,8 @@ test('checkMilvusTrackCoverage flags upstream minor lines no fragment manages', 
     const coverage = await checkMilvusTrackCoverage(fetchStub([['/repos/milvus-io/milvus/tags', tags]]), {managedTracks: ['2.6.x', '3.0.x']})
     assert.deepEqual(coverage.newTracks, ['3.1.x'])
     assert.equal(coverage.upstreamTracks.find(entry => entry.track === '3.0.x').latestTag, 'v3.0.5')
-    const report = {sources: [{status: 'no-drift'}], releaseTrackCoverage: coverage}
-    assert.equal(watchdogCardStatus(report), 'fail')
-    assert.equal(watchdogCardStatus({sources: [{status: 'no-drift'}], releaseTrackCoverage: {...coverage, newTracks: []}}), 'success')
+    assert.equal(watchdogCardStatus({sources: [{status: 'no-drift'}], details: {attention: coverage.newTracks.length > 0}}), 'fail')
+    assert.equal(watchdogCardStatus({sources: [{status: 'no-drift'}], details: {attention: false}}), 'success')
 })
 
 // Characterisation of the GitHub access itself (2026-12-06), ahead of sharing
@@ -220,11 +219,9 @@ test('the release-track tag read is one page, however full that page is', async 
     assert.deepEqual(coverage.newTracks, [])
 })
 
-// Characterisation of the v1 report contract (2026-12-06), ahead of the
-// shared-loop migration (design/14): the envelope, the date-only generatedOn,
-// the top-level releaseTrackCoverage, and the markdown/card shape. These
-// assertions move to the v2 contract in the migration commit.
-test('the v1 report envelope: date-only generatedOn plus top-level releaseTrackCoverage', async () => {
+// The v2 report contract (design/14 §3.1): ISO generatedOn, the lane id and
+// lane data under details (releaseTrackCoverage + the attention flag).
+test('the v2 report envelope: ISO generatedOn, lane id and details.releaseTrackCoverage', async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rest-upstream-watchdog-v1-'))
     try {
         const lockPath = writeLock(dir, [lockSource({pin: {commit: 'a'.repeat(40), contentSha256: 'b'.repeat(64)}})])
@@ -239,11 +236,12 @@ test('the v1 report envelope: date-only generatedOn plus top-level releaseTrackC
             ]),
             date: '2026-10-28',
         })
-        assert.equal(report.schemaVersion, '1.0')
-        assert.equal(report.generatedOn, '2026-10-28')
-        assert.equal(report.lane, undefined)
-        assert.equal(report.details, undefined)
-        assert.ok(report.releaseTrackCoverage)
+        assert.equal(report.schemaVersion, '2.0')
+        assert.equal(report.lane, 'rest')
+        assert.equal(report.generatedOn, '2026-10-28T00:00:00.000Z')
+        assert.equal(report.releaseTrackCoverage, undefined)
+        assert.ok(report.details.releaseTrackCoverage)
+        assert.equal(report.details.attention, false)
         assert.deepEqual(report.sources.map(source => [source.id, source.status]), [['zilliz-cloud-control-plane', 'no-drift']])
         const markdown = fs.readFileSync(path.join(outDir, 'watchdog-report.md'), 'utf8')
         assert.match(markdown, /REST upstream drift watchdog — 2026-10-28/)

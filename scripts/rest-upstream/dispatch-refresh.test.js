@@ -15,7 +15,7 @@ function writeJson(dir, name, value) {
 }
 
 function watchdogReport(sources) {
-  return {schemaVersion: '1.0', generatedOn: '2026-11-09', sources}
+  return {schemaVersion: '2.0', lane: 'rest', generatedOn: '2026-11-09T04:20:00.000Z', sources}
 }
 
 function lockSource(id, pin) {
@@ -23,7 +23,7 @@ function lockSource(id, pin) {
 }
 
 function reportSource(id, overrides = {}) {
-  return {
+  const merged = {
     id,
     repository: 'zilliztech/zilliz-cloud',
     trackedRef: 'master',
@@ -34,6 +34,8 @@ function reportSource(id, overrides = {}) {
     diffDigest: 'sha256:' + 'c'.repeat(16),
     ...overrides,
   }
+  // The v2 contract requires a drift record exactly when the status is drift.
+  return {...merged, drift: merged.status === 'drift' ? (merged.drift ?? {kind: 'upstream-change'}) : null}
 }
 
 function routesFor({headRefs = [], failedRunUpdated_at = null, masterLock = null} = {}) {
@@ -220,10 +222,10 @@ test('--execute dispatches each dispatchable source through the refresh workflow
     const control = plan.sources.find(entry => entry.id === 'zilliz-cloud-control-plane')
     const data = plan.sources.find(entry => entry.id === 'milvus-data-plane')
     assert.equal(control.dispatchable, false)
-    assert.equal(control.reason, 'already-refreshed-at-head')
+    assert.equal(control.reason, 'already-refreshed-at-target')
     assert.equal(data.dispatchable, true)
     assert.equal(data.dispatched, true)
-    assert.deepEqual(dispatchCalls, [{repository: 'o/r', sourceId: 'milvus-data-plane'}])
+    assert.deepEqual(dispatchCalls.map(call => ({repository: call.repository, sourceId: call.sourceId, inputs: call.inputs})), [{repository: 'o/r', sourceId: 'milvus-data-plane', inputs: [['source', 'milvus-data-plane'], ['base_ref', 'master'], ['draft_pr', 'true']]}])
     assert.equal(dispatchedCount, 1)
     // The landed plan keeps its invariant after the execute-time skips.
     assert.doesNotThrow(() => require('./dispatch-refresh').validatePlan(plan))
@@ -271,7 +273,8 @@ test('a failing dispatcher fails the run but the plan lands with the partial evi
 
 test('an unknown skip reason fails plan validation', () => {
   const plan = {
-    schemaVersion: 1,
+    schemaVersion: 2,
+    lane: 'rest',
     generatedAt: new Date(NOW_MS).toISOString(),
     repository: 'o/r',
     verification: 'full',
@@ -315,7 +318,8 @@ test('--execute without a token is rejected and --out demands the .json suffix',
 
 test('the plan never marks a source dispatchable without full verification', async () => {
   const plan = {
-    schemaVersion: 1,
+    schemaVersion: 2,
+    lane: 'rest',
     generatedAt: new Date(NOW_MS).toISOString(),
     repository: 'o/r',
     verification: 'partial',
@@ -426,15 +430,14 @@ test('a failed GitHub request names the URL and status under GITHUB_API_FAILED',
   }
 })
 
-// Characterisation of the v1 plan contract (2026-12-06), ahead of the
-// shared-loop migration (design/14): numeric schemaVersion, no lane field,
+// The v2 plan contract (design/14 §3.2): schemaVersion 2, the lane id, the
 // ISO generatedAt, the fixed backoff window and the markdown title.
-test('the v1 dispatch plan envelope: numeric schemaVersion, no lane, ISO generatedAt', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dispatch-refresh-v1-'))
+test('the v2 dispatch plan envelope: schemaVersion 2, lane id, ISO generatedAt', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dispatch-refresh-v2-'))
   try {
     const {plan} = await writeInputsAndRun(dir)
-    assert.equal(plan.schemaVersion, 1)
-    assert.equal(plan.lane, undefined)
+    assert.equal(plan.schemaVersion, 2)
+    assert.equal(plan.lane, 'rest')
     assert.match(plan.generatedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/)
     assert.equal(plan.repository, 'o/r')
     assert.equal(plan.verification, 'full')
