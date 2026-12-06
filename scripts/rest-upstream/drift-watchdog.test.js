@@ -219,3 +219,36 @@ test('the release-track tag read is one page, however full that page is', async 
     assert.deepEqual(coverage.upstreamTracks, [{track: '2.4.x', latestTag: 'v2.4.0'}])
     assert.deepEqual(coverage.newTracks, [])
 })
+
+// Characterisation of the v1 report contract (2026-12-06), ahead of the
+// shared-loop migration (design/14): the envelope, the date-only generatedOn,
+// the top-level releaseTrackCoverage, and the markdown/card shape. These
+// assertions move to the v2 contract in the migration commit.
+test('the v1 report envelope: date-only generatedOn plus top-level releaseTrackCoverage', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rest-upstream-watchdog-v1-'))
+    try {
+        const lockPath = writeLock(dir, [lockSource({pin: {commit: 'a'.repeat(40), contentSha256: 'b'.repeat(64)}})])
+        const outDir = path.join(dir, 'out')
+        const report = await runWatchdog({
+            lockPath,
+            outDir,
+            tokens: {private: 'token', public: 'public-token'},
+            fetchImpl: fetchStub([
+                ['zilliztech/zilliz-cloud/commits', jsonResponse({sha: 'a'.repeat(40)})],
+                TAGS_ROUTE,
+            ]),
+            date: '2026-10-28',
+        })
+        assert.equal(report.schemaVersion, '1.0')
+        assert.equal(report.generatedOn, '2026-10-28')
+        assert.equal(report.lane, undefined)
+        assert.equal(report.details, undefined)
+        assert.ok(report.releaseTrackCoverage)
+        assert.deepEqual(report.sources.map(source => [source.id, source.status]), [['zilliz-cloud-control-plane', 'no-drift']])
+        const markdown = fs.readFileSync(path.join(outDir, 'watchdog-report.md'), 'utf8')
+        assert.match(markdown, /REST upstream drift watchdog — 2026-10-28/)
+        assert.match(markdown, /✅ no drift/)
+    } finally {
+        fs.rmSync(dir, {recursive: true, force: true})
+    }
+})

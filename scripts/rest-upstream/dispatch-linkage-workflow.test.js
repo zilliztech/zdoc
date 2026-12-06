@@ -86,3 +86,12 @@ test('the refresh workflow gates on one open refresh PR per source before any pa
   assert.doesNotMatch(refreshSource, /git push\s+-f|--force/)
   assert.match(refreshSource, /git push "https:\/\/x-access-token:\$\{REST_UPSTREAM_REFRESH_PAT\}@github\.com/)
 })
+
+// Characterisation of the v1 scan step (2026-12-06), ahead of design/14: the
+// card status is computed inline from drifting sources only, so an unmanaged
+// release track does not turn the card red (the shared reportStatus will).
+test('the v1 scan step computes the card status inline from drift only', () => {
+  const scan = stepNamed(watchdog.jobs.watchdog, 'Scan REST upstream drift')
+  assert.match(scan.run, /drifting\.length === 0 \? 'success' : 'fail'/)
+  assert.doesNotMatch(scan.run, /reportStatus/)
+})

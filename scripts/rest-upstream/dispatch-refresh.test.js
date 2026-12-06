@@ -425,3 +425,22 @@ test('a failed GitHub request names the URL and status under GITHUB_API_FAILED',
     fs.rmSync(dir, {recursive: true, force: true})
   }
 })
+
+// Characterisation of the v1 plan contract (2026-12-06), ahead of the
+// shared-loop migration (design/14): numeric schemaVersion, no lane field,
+// ISO generatedAt, the fixed backoff window and the markdown title.
+test('the v1 dispatch plan envelope: numeric schemaVersion, no lane, ISO generatedAt', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dispatch-refresh-v1-'))
+  try {
+    const {plan} = await writeInputsAndRun(dir)
+    assert.equal(plan.schemaVersion, 1)
+    assert.equal(plan.lane, undefined)
+    assert.match(plan.generatedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/)
+    assert.equal(plan.repository, 'o/r')
+    assert.equal(plan.verification, 'full')
+    assert.equal(plan.failureBackoffHours, 24)
+    assert.match(fs.readFileSync(path.join(dir, 'dispatch-plan.md'), 'utf8'), /^## REST upstream auto-refresh dispatch — /m)
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true})
+  }
+})
