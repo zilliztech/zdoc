@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "page_id": "hybrid-search-with-struct-array",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "hybrid-search-with-struct-array",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/search-and-query/struct-array-search/hybrid-search-with-struct-array.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/hybrid-search-with-struct-array.json",
+    "file_sha256": "3428892b4b310ea2be85412828933ff200588a165c775bbde6e7f4b1f7a1ac40",
+    "channels": {
+      "current_sha256": "fe915d4a407c186a7baca2f92da8b9cad5449d48043b3f3e9b3495a4029abca5",
+      "next_sha256": "fe915d4a407c186a7baca2f92da8b9cad5449d48043b3f3e9b3495a4029abca5"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "4dfba4f93a36a0347e4e5121bbfcf8776a7b11308709aec53df3f625c1488a8d",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:40:41.600Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "7079b0017e307b28f1e55527349c5ead355c898bfdc781d6a2b2327163f88ebc",
+      "zh_sha256": "7ad7c72b8dbaa6a805eb18b137d59af4fa001292d73e54029cb7094b92ccdad2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-hybrid-search-applies-to-structarray",
+      "en_sha256": "b386a5f58accc3a556042a6d62cda7bd36cece17543e1cfd6c696743d08946b3",
+      "zh_sha256": "8ea0318e63eead78140832a987cb0c2378a6aa50c71e549736d1e247262006bd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-begin",
+      "en_sha256": "35c00395b0f935e775952ce84166150be8e36323d91dc01565de2d6df8f06b52",
+      "zh_sha256": "08d57dca9f685354516eed2a015cf641722194b49e96e77efcc2a8aa42c52a84",
+      "code_blocks": []
+    },
+    {
+      "anchor": "run-hybrid-search-with-an-embeddinglist-request",
+      "en_sha256": "fe1a72d2969a716e7dbc84cb89203fc95a28cf5c596caac2895a0154fd024f21",
+      "zh_sha256": "3cf5fd4aefe0a54f4eb49ea7c7d67b7f0e32f1055a23a3345ee1cdccc4b661b9",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "38a0a4129ddb16301ac67530ffa7524402759019d477543bd0bb04fb4a52b84b"
+        }
+      ]
+    },
+    {
+      "anchor": "run-same-structarray-element-level-hybrid-search",
+      "en_sha256": "4c8ae66fbd48aa18d57756c5591c2940a001beb4b6eeb536094243cd176041dd",
+      "zh_sha256": "3b69c4a26e0fce85a80bb861b1499e9e565f55326af5a7a05e8fe46001fc5863",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "faf834ee001ed9e5bab31d04248572a782eb2aa87bd4dfab1ea8c0d07386e591"
+        }
+      ]
+    },
+    {
+      "anchor": "collapse-element-level-hits-for-entity-level-hybrid-search",
+      "en_sha256": "afc1719bd692193801bf1a87db1afcf84d91d1ccc89fcb5ba7653f9e0bb5ff13",
+      "zh_sha256": "c0de645fb3ad67689e03553d7018f7e6258c54556560557ff451d1bd37daee70",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "7951ad58ff4d591568537105235a0c593ab2309ac36027d0bd2eaa5ff147823f"
+        }
+      ]
+    },
+    {
+      "anchor": "choose-a-collapse-strategy",
+      "en_sha256": "dc5947a1138eb9a68f5a20c5701538f1e98d1f2f903941da38c8a894f6b1391a",
+      "zh_sha256": "d94ee1668d2a0e8062a2352a9a47fa3a72c2513a5c790237fd850878ffc74897",
+      "code_blocks": []
+    },
+    {
+      "anchor": "add-filters-range-search-and-grouping",
+      "en_sha256": "e9f5c0b6957139f36c3295c48ec69b26c9328dba6c0b694b978e5d55b639bea8",
+      "zh_sha256": "467748948f826ef694622576599223a81c46724f3bbd9d4de11bdf38f2fcdf4e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "interpret-hybrid-results",
+      "en_sha256": "d8e3ce3a858d12c1202e02e0a898ddef43f7078063ae495565d66d88fec659df",
+      "zh_sha256": "f763523992f5d1747d92db854f807c50b733c2a4074e50ed88b6951995826591",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limitations",
+      "en_sha256": "4650a9c062637d76b8dd4c484ebb8d04d56c6fabcdf42cc355c83d8a74396a78",
+      "zh_sha256": "001e70c172c1f8eb43820f32526ca52a0deff002695a2fdb77954140896c965f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "common-mistakes",
+      "en_sha256": "6b84d03b5fd79f90b69537f065b9011b22d3c4eaa90642bc5c626a0394c2401b",
+      "zh_sha256": "75237705eb9a1950614ec7f0078f716a26e5fe1bb1c06045efccb2ae03c84e40",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "a349f48d7bf3ae9c3a4a173a02857028dba083c29e975cf30daaebe8d9897d73",
+      "zh_sha256": "bc32afcd491d65fa8651ec89931b136a6b1e72993ce11168e7c7f531923f1318",
+      "code_blocks": []
+    }
+  ]
+}

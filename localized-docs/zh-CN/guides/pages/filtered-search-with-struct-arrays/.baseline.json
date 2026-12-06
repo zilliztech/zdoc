@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "page_id": "filtered-search-with-struct-arrays",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "filtered-search-with-struct-arrays",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/filtered-search-with-struct-arrays.json",
+    "file_sha256": "28c3df8930386cb6e13f89eae948e4787542b7e24d4878b26c422018d9982941",
+    "channels": {
+      "current_sha256": "e493f2081fb4e6c25463624b2e9e4e1fa399444b12094168bb71ccc68cbab779",
+      "next_sha256": "e493f2081fb4e6c25463624b2e9e4e1fa399444b12094168bb71ccc68cbab779"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "401f497acba986158b1a6b474926e9d2cf8fc69f6b978b06f07c2d9ecaa4dbc5",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:40:40.719Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "ee268d5ff31de91878a63be4b3b02db3e1f4fa077c365e9f19fd70c9efe854ea",
+      "zh_sha256": "e3c522978bfff90ec10604bf2b6f154a970918421d125f23c2dc3a55aabacb32",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choose-a-filter-type",
+      "en_sha256": "5b026d0d41d502c3e48116f4c59b380727c62dcb4a289a0e4f791f01330a970e",
+      "zh_sha256": "f4f52384a008f6ebb487c2abca24d589e5a0c3ea4409a044827a2833d9ddae8b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "filter-by-top-level-fields",
+      "en_sha256": "646c2296d93cc625a8a6a610a770b510cc85069fa0875a05ba0bf94b11e5cf57",
+      "zh_sha256": "8dc83ae0eedba76a16a9ff510c638a149958a5618fa3e3094338243c5a94d3eb",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "0c2341681602401a1cbba92f2539019887431428b78e5fdc8183e81d98a83e20"
+        }
+      ]
+    },
+    {
+      "anchor": "filter-element-level-vector-search",
+      "en_sha256": "6e0920cd20118ce7482fb5b3ef8ad7018278404da6c4834ee18f2ec65913a3be",
+      "zh_sha256": "55f910a7056e2c6bbbdbf00123f2ceb5d9ef4c8a5408c2a32e67d13173d55fad",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "6cbd411956b4712e4975cd898109dcb07fac76228b927bb3136b47af1f9b9d4e"
+        }
+      ]
+    },
+    {
+      "anchor": "filter-entities-with-match-operators",
+      "en_sha256": "41558a8bf8f2d248c5b00afa5389df9d4e2023ca9dbd53fc9feca3e63349a760",
+      "zh_sha256": "2a8ecf5da54ec3d0b87f202974f35a65c128ecb08cfbf8a553a7575603680991",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "a35780f3b3d5f9f713667f9eafcb346b0f16f6df50e0d897f9bd85018db5cd07"
+        }
+      ]
+    },
+    {
+      "anchor": "use-filters-in-hybrid-search",
+      "en_sha256": "b55a056851be5f39c7e58b29e9ed33b6bab12afde44464e42e9432f01d9a6fc7",
+      "zh_sha256": "186e49d5d25c30a937926c52f89efe1a5b9be6e5986a33fcf8b60e6386d25155",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "7de492772a687ba98c60f0985b91604b477214f37e01b0f42bad9cb579ab43d4"
+        }
+      ]
+    },
+    {
+      "anchor": "predicate-support-summary",
+      "en_sha256": "3e3e7d20513d9be47307d93f0be44900733ffd15c7e43f7c9f8a24635ab11236",
+      "zh_sha256": "7371110bc2d928da5062d46b73e38d36f374dc32c2a7dac84e1a1b09487c8e1e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "common-mistakes",
+      "en_sha256": "578bb7040919b75021dde01cda120229b96af4d4a0b111142eec6a2dd57f738c",
+      "zh_sha256": "940033b7b6eddc58b4d3c8f15185a5bb3283784c24c0c1e7aa8526843e690aa3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "53f3de3861069338343325702ee31710f895832a24b388f8c1abba4372cad89f",
+      "zh_sha256": "f43c71a753be1f5e1a21b27c7284586b8a8814833b53f5881f6e4b91ee93ba83",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "page_id": "search-with-struct-array",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "search-with-struct-array",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/search-and-query/struct-array-search/search-with-struct-array.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/search-with-struct-array.json",
+    "file_sha256": "c180ab051f7c1c7d452e6aa1173e355f6c316a63be76acddd2c7b34a64c426fa",
+    "channels": {
+      "current_sha256": "342df7f0baa7fff54093865b88d961e43f9261b9ad889958b45f5a4b23922051",
+      "next_sha256": "342df7f0baa7fff54093865b88d961e43f9261b9ad889958b45f5a4b23922051"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "893e232c84ab144c98e8dccf9dee9a13b925bcb1e843d65c311939a87b63fdc6",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:40:42.513Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "5076a3c3cd5798090cedd5832e56cb5fc79243ef902559a2352f0a2587524feb",
+      "zh_sha256": "1be2d133beb23aa55734517949ab8560622473ffb7c1f6316513bc9e0d6d8187",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-begin",
+      "en_sha256": "48e856e5f810e4e23ac743adbe2a5d13c6bce5167bdfaf5905da30577bc6ad5e",
+      "zh_sha256": "36598070a9c911fcc7f503b31ec0386d8cbe24a88c058ea601adcf9d8f2a5b59",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choose-a-search-mode",
+      "en_sha256": "b9ffcd20533b0e35903ddea0e58dd9de116aaec9b3df26b05cb8dca6e9dc5e0a",
+      "zh_sha256": "cb667d0e7b2bea3bdecb987f6d3c041be6208a2896ca31a41efe2347dede7dbc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "run-embeddinglist-search",
+      "en_sha256": "718fedab49743706346a6153dcf10af34316a50476aba031e92a4d9f63595b44",
+      "zh_sha256": "148c7186f0564851560ee681c8f956612cb758386bff2303c65cf785449a9e73",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "a1f05c172c00da4c26f7a2548ee334b0ef11bcc0bcdbe259558ad593a54ff991"
+        }
+      ]
+    },
+    {
+      "anchor": "run-element-level-search",
+      "en_sha256": "cb4b7e9eeeb5fb02a0ae596d058d5f669f4a0fa0020895b98d5b9ec461cf0e28",
+      "zh_sha256": "48131ad57e8ae151660b262f7a264c9930e036941f5305e1adb6593f15f21820",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "43ff946b803683195bea04e242eda001d3ad3a2ba5970721a219b48ae8e38b16"
+        }
+      ]
+    },
+    {
+      "anchor": "interpret-results",
+      "en_sha256": "5de98f4b16e74b76ae7699e7d171058634446e74c13ccc200e895dbd4d5dcd77",
+      "zh_sha256": "d30a4961c4c33bcaccf8e28168321a879bd3d8452e38443f82d571bd2dc8ab51",
+      "code_blocks": []
+    },
+    {
+      "anchor": "common-mistakes",
+      "en_sha256": "5af97891573ce3aa3009dc85d0e1015710ff0bd9eeb2465daf33e85927b95cbf",
+      "zh_sha256": "5f718e09c559e309c7ab97e525b339abf04dc519db4014e1d4d157627aca9837",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "4c99de06cc7d4b389d569c5d1d42df296b92ac09bcf5c9fcee444bf49661a18c",
+      "zh_sha256": "f4429f7a8f5bff5218ae4ead660af7b9da0d913ef4c82783ae8b718ad5ff55f1",
+      "code_blocks": []
+    }
+  ]
+}

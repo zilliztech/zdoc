@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "page_id": "pattern-match",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "pattern-match",
+    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "en_path": "content/en/guides/tutorials/development/search-and-query/filtering/pattern-match.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/pattern-match.json",
+    "file_sha256": "b7b0d21aabe18d8d2f4fd815ffcf3ed43ea998d0af0a6a30c3d16daf7fca33cc",
+    "channels": {
+      "current_sha256": "35253a1c0db551a7fc86b3f88d4a227ccad1e9dc806f51f2f454df10c718d53d",
+      "next_sha256": "07bfb3d08191a4cb0c6cea19ba2c7ddb4a648b6c842d0b6807728026d57abc82"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "d9776c5923b7df5eaebb01b9267ed463a1cde90e34d8ea3ca7db5ab884c01a72",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-06T07:40:39.320Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "423d214735607ed590676e55c2e43f040d8b2084d3d02a70827219f4b9934b64",
+      "zh_sha256": "4fd6c57ca2bd480b99fbff0cb15e9a45ae166e4d90f27eeceb0d99718ae2d2c1",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "814a175c04777d19b4699217a627642cf0139a675ffd5bdce1992587b8b9b95a"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "0a0c9ed00c779ade65960f950b300360ed8b0c3b651d132cc010de5acd0a10d5"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "dfde6e6bcbdc64840f11510e8eeac05d254562c859758cbd55b33f823cb40928"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "394ab445848786af29608ff3cac1bb9552b4f3973923d75da2dc7360cfa83164"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "5ac21f9e66b1632413d816cbf486873fb3756ed7157bb22becec149d910b4958"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "b122641de5f03218a227a3ce5993938033115c06d6daee7901f0aa71fe6866ba"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "ddaf34a1a6f6a2370fdf6807189d0eb2b676c31ca3a1099cba06d8dae1ff9d6e"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "ff2ebf87ed9b6d271df413249720a9d320aee15909ae5e77d5ddef119047a016"
+        },
+        {
+          "lang": "shell",
+          "customized_for_zh": false,
+          "en_sha256": "727438d33763534d890c9bc771c3128d8789994cf29dac47319cb7b82d100fcd"
+        }
+      ]
+    },
+    {
+      "anchor": "supported-field-types",
+      "en_sha256": "630c1e294d82e8204e70d81768450289211f9eeaf5e11d5cf338d2e4f0426242",
+      "zh_sha256": "6babfd5c753860d634d42d4210f33f30a395f82830120a0df0fc9e62a81bdfeb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choose-like-or-regex",
+      "en_sha256": "63b3ee8cb055a7264d3cc4dac1c383ab8799ddf9bb8c86af4d0e344456f6cbfd",
+      "zh_sha256": "69aed152d47cd695057c796a86d2839569477e88a3f95cf86534eaee3600ed32",
+      "code_blocks": []
+    },
+    {
+      "anchor": "use-like",
+      "en_sha256": "5ead5f8c2164a452cc7249d6408b9aa3055c57726e5b319ea82aa57d2f672223",
+      "zh_sha256": "bc7e8455bcff1d8d3f00e9c515c56511d643fa5705640b375f5e5c0c576ddee2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "common-like-patterns",
+      "en_sha256": "a3eaa6ca7055cfccc3f210dca97872b306d1d34b431c22f77306107b1f47bf0e",
+      "zh_sha256": "f491340ad281a373ca9894d7024659541464a161148569a4baeab31b964a1aa3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "like-matching-behavior",
+      "en_sha256": "6c6d6bcda93af74b0260dd38f67a01e5499525bb74ad6a8c11181e2aeef360e1",
+      "zh_sha256": "f28e72745e4e68709668a54cccc2ad91814d3952066120747a0e3d4bb46fa56e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "escaping-wildcards-in-a-like-pattern",
+      "en_sha256": "05010c7645791fcc4685782970f436dc006fd2809195c1cedda7bab15318f9c7",
+      "zh_sha256": "f46d4fa71e2fc804fa4216e4e039df7a1e45db8a40d3e81f6181d600b71b00bc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "use-regex",
+      "en_sha256": "77667441cac320a54126ca8967899ef52943059370dc841e9c7171d8d4242c10",
+      "zh_sha256": "b6c87d3ed6a94b8f8a82650dcf6dedb3389d6738c071ef5a05be364fb4c99a98",
+      "code_blocks": []
+    },
+    {
+      "anchor": "using-raw-string-literals",
+      "en_sha256": "4859f3f88fc3cbbb41d5d5a2257e10e3445c0bcec33ef55fa0740e1a0474649a",
+      "zh_sha256": "585098cfa8b499ecbf88dbb7c894487e289b5eeb90e490acc2b4a74704a401f7",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "4921fedabd0c0f391e8e152963477b63eb1beffcf9ee30c18d901883e9f73759"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "fc246caefa55c4f56242977017821a08eb53222ca24f05959932351d92039381"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "f1ffe768e6287c1f627902c26f53d41e89836fef7b571b181e6853e463792699"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": true,
+          "en_sha256": "069af3363c76adc9c3cc2dee6b132a91c340533e9eb753ff6f9cb7867cc63915"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "05bfa17e5916efd8ba2f8642b3614bf160d2678b9c75592bd303fadfa3967401"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "5cf3cd3d89cf74ba153227da3bd4747fbb859aebe9946ef18ac4139305a2cd23"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": true,
+          "en_sha256": "36a22c5d4ef5eb6dca2e109af3756a71046762cf88aef4c27576ee3a89187cc6"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "e921565dae2ad48bf84d4bbd515356b3a2ea02a1a68d83a5975027558cea2592"
+        },
+        {
+          "lang": "shell",
+          "customized_for_zh": true,
+          "en_sha256": "26f17b1282118dfae23e6e76094932f1d0d5e054a42736639750de3c41357b21"
+        }
+      ]
+    },
+    {
+      "anchor": "common-regex-patterns",
+      "en_sha256": "dc26da276efba4e576aa990fbe17bfa9f32e2cb47467d3d64c7b1fbf577b9c33",
+      "zh_sha256": "67fe45398379adf9bb9fd2249ba17c75b74f0b1d09826f9bf38c4842bea085b7",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "667a3c3c11c864dc3c655a74b42d2cd9b8ae49e1fbce3d2786f9c320b4d0c725"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "40d3c83cee5a0796986f65ecdaca15aa4479ccd5044a4e17af873a062505243d"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "2021c82dba1e3090ed2d2848b826cefcdcf3a079a71e735d7418276aaa632aba"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "8029d7ca6f3f4d6da312a9049ef8564090e4b0c654f61de322c808e5f233371a"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": false,
+          "en_sha256": "be92980c8c966af01d002d92114d92a9c28be6c89603f8fffa68a6a22d4c339c"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "e1c419c86e4cb39a7c3afdd0161a8013e43f85aba768c7bab248efbe0adf3cc0"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "646726a315e680a3f8dd659abc371ba10125b826207416ace67088f8b2c1fbfd"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "617a331c00791e2f6d0a2dbb243dddd58e942c10a6841dc651a8233e1e7ae4e8"
+        },
+        {
+          "lang": "shell",
+          "customized_for_zh": false,
+          "en_sha256": "05516e828a6a5ccc8485672309720e602c81ecd36ca1c713170fbfa95b63d38d"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "4bc9949df6f449b61693f2749f838e71edc1891cff9b6e29763c99872da76b25"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "ab457eff9b0a536072e648b88d3a8bddd96587e1073f32e3ab0482c9a3f3a4a1"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "b051c1cea1af227787d98dce55fa3e4c739f28e722be431d335f54f0ef6a6761"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "9a9b7c6d54a89531cd2b2a93332e0921a96d9275a116d414bcbe19e1491a0603"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "cc25d7c2ddd4fc9feaefd9407b959b2e2f5bb379ca6755a9bc085f6f37fc0447"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "97336fef996db94a3d5c3c88065dfabc52ceed49addefa1a228b172f43bea11e"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "f9855c300aa5682f27aaeb85c2ef8a8494e8675b93c4dc58fb6f0fb992975ba2"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "0210f6f61ae8ac244c2572ca3f751798f0247e8e740d91b0e87153ea417feae0"
+        },
+        {
+          "lang": "shell",
+          "customized_for_zh": false,
+          "en_sha256": "92f32afd17cca71718dcec8ea42247cb1ec09d2aa590ab2fa385bd4fcc4caae0"
+        }
+      ]
+    },
+    {
+      "anchor": "matching-behavior",
+      "en_sha256": "5a3ac79e1493a287e5293824e60d6d668393c3be01feb81955e972e90089b48d",
+      "zh_sha256": "ba084309a273a9d77441c024cab680bb5e481325c05348b18464ba3c1c595647",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "a82f3a78a7495c852fd133c544fabea80706b5d6359131b32b03d431c619541d"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "90b83c098ec124630f7884421ae54fc902855eff46aa1dbb4c43c4022cd2d043"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "ca96453174cf24b1709395f052a310615779a2995abfee2667accc77f9658d1e"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "5b4f1335e199b334dfdad2fa7d46e237640d2d789072c347e2b990fef00c2482"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": false,
+          "en_sha256": "abfeb90cd1464a0638da895be2b05224bd5c4ececb26c2f3c8215cedb806e909"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "9050153ca57bfcd7a4d205c65d11e9abede350e59b0a8a038aba2fe7afd363db"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "5c830392e6061db786974b4be3875ef351abbde37ad2db9df059c667297ffbb4"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "14b915960c761848ba74925d6cb95bb2b9c257dd7091999088350e0dd2165eba"
+        },
+        {
+          "lang": "shell",
+          "customized_for_zh": false,
+          "en_sha256": "727438d33763534d890c9bc771c3128d8789994cf29dac47319cb7b82d100fcd"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "be4d5a99246495e07a728b14aad69f741fa4cd888fae294a0efed8e88ba2f825"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "4f4a1995ec96e8a666268f9eea5b3b94facbe51fa0ec0fb8ba4776a2343bde0a"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "f0bba7bf6fd848cbdb67169b5bf197c0634a5e499a85bc00e78813e2c7a0cc4f"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "d9b485c75b513a99a4106c5d3ea89bceb7bfeb06b497c0b8931fee120342ae26"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "09692717d94f4a4444c75417c834520915e1e094a771bd779869cb91b61592e5"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "ddef2e9f7c6eaa009f2dab13b78d374c1c95d08071f65d55150f4b189ce072fb"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "cb90719f14b8fc8c77009f9079efaeed1b831e18e544b2709c0a50ebf3674d19"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "bee8cf0d47de59158afc3c39ed67b19f7b9e89e91ccc69fbba28419900006108"
+        },
+        {
+          "lang": "shell",
+          "customized_for_zh": false,
+          "en_sha256": "6ce5d7781a93247d7363e1d99a858fee074c0878173083f527c6780385528c51"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "e80c23001599f984f9064e4d21ea78fa5dd04c4b4728219f3bed39855292aaeb"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "746374e276095b1ce9a54fd26a53b01d62480bc003cf3e2d5fa87cd725209937"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "fd04598f08add7ac901215dec93b5da2024506bd1144d1a3bb81f9e05fb187c3"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "3c03917e7b2e232f4aa1204fc561e52584afa71d96112346beb0104907a4278f"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": false,
+          "en_sha256": "9b9b5170522d152befcf0bdb520b1400689945347bdebe71c8938c41f14649bf"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "5335821ae89a81a84ba4e4a6d080fcbccc34c31a28da738b4bfa1110e0a0e6de"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "0e96b4d99b95c9e9d383607bdc5410667b4ef6a546a4a4a2f5159d407caa0d45"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "a6d5011b73b551149a562c4a80774c5189c76c6f6860be65e715e4ee4e62435f"
+        },
+        {
+          "lang": "shell",
+          "customized_for_zh": false,
+          "en_sha256": "5842ad1ff0dd6b3e4f8105b909c8ecb61b10c213a3567e8d7a6384f87a55b4e4"
+        }
+      ]
+    },
+    {
+      "anchor": "accelerate-pattern-matching-with-indexes",
+      "en_sha256": "3f06c8370c90ffa6632726050f33058da46538f451b5f0e4c6d569cfb815a720",
+      "zh_sha256": "7fd07a7e65cb887522d80a4e28cbe091b172b623a549ebbff2eadefe2ac9fc55",
+      "code_blocks": []
+    }
+  ]
+}
