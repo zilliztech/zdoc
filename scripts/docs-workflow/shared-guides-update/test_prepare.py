@@ -1095,6 +1095,64 @@ class AuthorityMethodTest(unittest.TestCase):
                 os.close(root_fd)
                 os.close(blobs_fd)
 
+    def test_discovery_pins_supports_explicit_page_and_intermediate_source_sha(self):
+        intermediate = "9" * 40
+        d = dict(status="candidate", page="custom-guide", sourceTrack=p.TRACK, master=MASTER, dev=DEV,
+                 sourceHead=SOURCE, sourceTarget=intermediate, current=CURRENT, next=CURRENT)
+        pins = p.discovery_pins(d, expected_page="custom-guide", expected_source_sha=intermediate)
+        self.assertEqual(pins["page"], "custom-guide")
+        self.assertEqual(pins["source"], intermediate)
+        self.assertEqual(pins["sourceTrackHead"], SOURCE)
+        with self.assertRaises(p.Hold):
+            p.discovery_pins(d, expected_page="other-guide", expected_source_sha=intermediate)
+        with self.assertRaises(p.Hold):
+            p.discovery_pins(d, expected_page="custom-guide")
+
+    def test_held_diagnostic_codes_extracts_retired_snapshot_and_rejects_dangling_units_symlink(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            blobs = root / "blobs"
+            blobs.mkdir()
+            launcher_dir = root / "launcher-12345678-1234-1234-1234-123456789abc" / "guides-impact-v1"
+            launcher_dir.mkdir(parents=True)
+            impact = {
+                "offlineReplay": False,
+                "pages": [{
+                    "pageId": p.PAGE,
+                    "selected": True,
+                    "reasons": ["LIFECYCLE_RETIRE"],
+                    "lifecycle": {"state": "retire", "retireReason": "retire-in-next", "reasons": []},
+                }],
+            }
+            impact_raw = json.dumps(impact).encode()
+            impact_path = launcher_dir / "report.json"
+            impact_path.write_bytes(impact_raw)
+            impact_ref = {
+                "path": "launcher-12345678-1234-1234-1234-123456789abc/guides-impact-v1/report.json",
+                "sha256": p.sha256(impact_raw),
+                "bytes": len(impact_raw),
+            }
+            observation = {
+                "kind": "guides-local-collection-observation",
+                "holds": [{"subject": p.SUBJECT, "diagnostics": [{"code": "AUTHORITY_RETIRED"}]}],
+                "detailFiles": [{"path": "guides-impact-v1/report.json", "blob": impact_ref}],
+            }
+            obs_raw = json.dumps(observation).encode()
+            obs_sha = p.sha256(obs_raw)
+            (blobs / obs_sha).write_bytes(obs_raw)
+            snapshot = {
+                "retiredSubjects": [p.SUBJECT],
+                "collectionEvidence": [{"path": f"blobs/{obs_sha}", "sha256": obs_sha, "bytes": len(obs_raw)}],
+            }
+            (root / "snapshot.json").write_bytes(json.dumps(snapshot).encode())
+
+            codes = p.held_diagnostic_codes(root)
+            self.assertEqual(codes, ["AUTHORITY_RETIRED", "LIFECYCLE_RETIRE", "RETIRE_IN_NEXT"])
+
+            # Dangling units symlink must fail closed to B2_DIAGNOSTICS_UNAVAILABLE [P2-3].
+            (root / "units").symlink_to(root / "nonexistent-target")
+            self.assertEqual(p.held_diagnostic_codes(root), ["B2_DIAGNOSTICS_UNAVAILABLE"])
+
 
 if __name__ == "__main__":
     unittest.main()

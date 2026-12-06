@@ -21,7 +21,7 @@
       "actorId": 105278390,
       "workflowId": 414826845,
       "workflowPath": ".github/workflows/shared-guides-update.yml",
-      "workflowDefinitionSha256": "71bf9ccf961811b9870741d92ae7acd310b5a9588943a5c420dbc90012b4c492",
+      "workflowDefinitionSha256": "f3aea0baa6e1d1f20eb1ed83fc94ef668abf599570efe9bb346f61cc20947434",
       "event": "workflow_dispatch"
     },
     "validator": {

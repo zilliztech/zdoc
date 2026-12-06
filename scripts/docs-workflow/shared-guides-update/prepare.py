@@ -18,9 +18,22 @@ import io
 import time
 
 PAGE = "json-field-overview"
+PAGE_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 SUBJECT = {"kind": "guides-page", "group": "guides", "pageId": PAGE}
 LOCK = f"shared-docs/guides/pages/{PAGE}/lock.yaml"
 TRACK = "v3.0.x"
+
+
+def valid_page(value):
+    return isinstance(value, str) and 1 <= len(value) <= 128 and PAGE_ID.fullmatch(value) is not None
+
+
+def page_subject(page_id):
+    return {"kind": "guides-page", "group": "guides", "pageId": page_id}
+
+
+def page_lock(page_id):
+    return f"shared-docs/guides/pages/{page_id}/lock.yaml"
 REPO_ID = 660446555
 REPO = "zilliztech/zdoc"
 SHA = re.compile(r"[0-9a-f]{40}")
@@ -191,7 +204,7 @@ def verify_fetch(record, get, now):
             "BATCH_WRITER_INPUT_REJECTED")
     run = select_fetch(get)
     run_id, attempt = run["id"], run["run_attempt"]
-    require(record["page"] == PAGE and record["status"] == "prepared"
+    require(valid_page(record.get("page")) and record["status"] == "prepared"
             and (record["fetchRun"], record["fetchAttempt"], record["fetchProducer"]) == (run_id, attempt, run["head_sha"]),
             "FETCH_SUPERSEDED")
     job_id = record["sourceJob"]
@@ -216,35 +229,53 @@ def lock_bytes(current, next_sha):
     return f"schema_version: 1\ncurrent: {current}\nnext: {next_sha}\n".encode()
 
 
-def discovery_pins(discovery):
-    require(discovery["status"] == "candidate" and discovery["page"] == PAGE and discovery["sourceTrack"] == TRACK
+def discovery_pins(discovery, expected_page=None, expected_source_sha=None):
+    target_page = expected_page if expected_page else PAGE
+    require(valid_page(target_page), "DISCOVERY_INPUT_INVALID")
+    if expected_source_sha:
+        require(oid(expected_source_sha), "DISCOVERY_INPUT_INVALID")
+    target_matches = (
+        discovery.get("sourceTarget") == expected_source_sha
+        if expected_source_sha
+        else discovery.get("sourceTarget") == discovery.get("sourceHead")
+    )
+    require(discovery["status"] == "candidate" and discovery["page"] == target_page and discovery["sourceTrack"] == TRACK
             and all(oid(discovery[key]) for key in ("master", "dev", "sourceHead", "sourceTarget", "current", "next"))
-            and discovery["sourceTarget"] == discovery["sourceHead"] != discovery["next"],
+            and target_matches and discovery["sourceTarget"] != discovery["next"],
             "DISCOVERY_INPUT_INVALID")
-    return {"master": discovery["master"], "dev": discovery["dev"], "source": discovery["sourceTarget"],
+    return {"page": target_page, "master": discovery["master"], "dev": discovery["dev"], "source": discovery["sourceTarget"],
             "sourceTrackHead": discovery["sourceHead"], "current": discovery["current"], "next": discovery["next"]}
 
 
 def setup(root, tool, pins, fetch):
+    page_id = pins.get("page", PAGE)
+    require(valid_page(page_id), "DISCOVERY_INPUT_INVALID")
+    lock_path = page_lock(page_id)
+    subject = page_subject(page_id)
     require(pins["master"] == os.environ["GITHUB_SHA"] == rev(tool, "HEAD")
-            and git(tool, "show", pins["master"] + ":" + LOCK) == lock_bytes(pins["current"], pins["next"]),
+            and git(tool, "show", pins["master"] + ":" + lock_path) == lock_bytes(pins["current"], pins["next"]),
             "TOOLING_OR_LOCK_DRIFT")
     for name, url, branch, expected in [
         ("dev.git", "https://github.com/zilliztech/zdoc.git", "dev", pins["dev"]),
-        ("source.git", "https://github.com/milvus-io/milvus-docs.git", TRACK, pins["source"]),
+        ("source.git", "https://github.com/milvus-io/milvus-docs.git", TRACK, pins["sourceTrackHead"]),
     ]:
         git(root, "clone", "-q", "--bare", "--single-branch", "--no-tags", "--branch", branch, url, name)
         require(rev(root / name, "HEAD") == expected, "DISCOVERED_TIP_MOVED")
+    if pins["source"] != pins["sourceTrackHead"]:
+        try:
+            git(root / "source.git", "merge-base", "--is-ancestor", pins["source"], pins["sourceTrackHead"])
+        except RuntimeError:
+            raise Hold("SOURCE_HISTORY_NOT_FORWARD")
     # The B2 coordinator downloads and verifies both ZIPs and passes only
     # staged data plus its read-only metadata broker to the isolated worker.
     write(root / "request.json", {
         "kind": "shared-update-local-request", "schemaVersion": 1, "repository": str(tool),
         "devRepository": str(root / "dev.git"), "sourceRepository": str(root / "source.git"),
         "master": pins["master"], "dev": pins["dev"], "sourceTarget": pins["source"], "comparisonConfig": None,
-        "subjects": [SUBJECT], "existing": None, "lifecycle": {"runId": fetch["id"], "archive": None}})
+        "subjects": [subject], "existing": None, "lifecycle": {"runId": fetch["id"], "archive": None}})
 
 
-def run_b2(root, tool, node, phase, extra=()):
+def run_b2(root, tool, node, phase, extra=(), page_id=PAGE):
     proc = subprocess.run([node, "scripts/docs-tooling.js", "shared-docs", "update-" + phase,
                            "--request", str(root / "request.json"), "--out", str(root / phase), *extra],
                           cwd=tool, env={**CLEAN, "GH_TOKEN": os.environ["GH_TOKEN"]},
@@ -257,7 +288,7 @@ def run_b2(root, tool, node, phase, extra=()):
     require(result.get("operations") == [], "UNEXPECTED_B2_OPERATIONS")
     if result.get("status") != {"plan": "planned", "prepare": "prepared"}[phase]:
         reasons = reason_codes(result.get("reasons", []), closed=False)
-        diagnostics = held_diagnostic_codes(root / phase) if phase == "plan" else []
+        diagnostics = held_diagnostic_codes(root / phase, page_id=page_id) if phase == "plan" else []
         raise Hold(" / ".join(["B2_" + phase.upper() + "_HELD", *reasons]), [*reasons, *diagnostics])
     return result
 
@@ -274,8 +305,8 @@ def blob(directory, ref, maximum=None):
     return raw
 
 
-def unit_status(unit):
-    require(unit["subjects"] == [SUBJECT], "MULTI_PAGE_PLAN")
+def unit_status(unit, page_id=PAGE):
+    require(unit["subjects"] == [page_subject(page_id)], "MULTI_PAGE_PLAN")
     if unit["disposition"] in ("report-only", "noop") and unit["nextEdits"] == [] and not unit["holdReasons"]:
         return "unchanged"
     require(unit["disposition"] == "candidate" and len(unit["nextEdits"]) == 1 and not unit["holdReasons"],
@@ -283,13 +314,14 @@ def unit_status(unit):
     return "candidate"
 
 
-def report_material(directory, unit):
+def report_material(directory, unit, page_id=PAGE):
     # The canonical B2 envelope is also a remote producer member (1 MiB limit).
     # The larger B1 impact detail is review evidence in its own artifact.
+    subject = page_subject(page_id)
     require(len(unit["reports"]) == 1, "AMBIGUOUS_UNIT_REPORT")
     report_raw = blob(directory, unit["reports"][0], 1024**2)
     report = json.loads(report_raw)
-    require(report["subject"] == report["authority"]["subject"] == SUBJECT
+    require(report["subject"] == report["authority"]["subject"] == subject
             and report["detail"]["kind"] == "guides-impact-v1"
             and report["authority"]["provider"] == "guides-retained-source", "UNEXPECTED_REPORT_SUBJECT")
     detail = report["detail"]["file"]
@@ -300,7 +332,7 @@ def report_material(directory, unit):
     impact_raw = blob(directory, detail_refs[0], 16 * 1024**2)
     pins_raw = blob(directory, pin_refs[0], 1024**2)
     impact = json.loads(impact_raw)
-    require(impact["offlineReplay"] is False and any(row["pageId"] == PAGE and row["selected"] is True
+    require(impact["offlineReplay"] is False and any(row["pageId"] == page_id and row["selected"] is True
             for row in impact["pages"]), "MISSING_PAGE_IMPACT")
     return report_raw, impact_raw, pins_raw
 
@@ -322,7 +354,7 @@ CROSS_UNIT_DEPENDENCY_UNAVAILABLE GUIDES_INPUT_UNAVAILABLE GUIDES_ENVELOPE_UNAVA
 INPUT_UNAVAILABLE MATERIAL_UNAVAILABLE SOURCE_HISTORY_UNAVAILABLE NON_FORWARD_HISTORY
 PREPARED_NEXT_MATERIAL_REQUIRED CROSS_REPOSITORY_OR_EXECUTION_PINS EXISTING_UNIT_AUTHENTICATION_REQUIRED
 SUBJECT_OBSERVATION_UNAVAILABLE UPDATE_OBSERVATION_UNAVAILABLE
-CONFIGURATION_ONLY NO_FORWARD_RELEVANT_DELTA LIFECYCLE_UNKNOWN LIFECYCLE_RETIRE CONTENT_FAILURE_REQUIRES_REVIEW
+CONFIGURATION_ONLY NO_FORWARD_RELEVANT_DELTA LIFECYCLE_UNKNOWN LIFECYCLE_RETIRE RETIRE_IN_NEXT RECORD_DELETED CONTENT_FAILURE_REQUIRES_REVIEW
 STAGED_ARCHIVE_UNAVAILABLE METADATA_BROKER_FAILED SOURCE_ARCHIVE_EXTRACT_FAILED SOURCE_BUNDLE_INVALID
 LIFECYCLE_INFRA_DIAGNOSTIC_UNAVAILABLE
 """.split())
@@ -382,40 +414,103 @@ def infrastructure_codes(errors):
     return reason_codes(codes)
 
 
-def held_diagnostic_codes(directory):
+def _read_bounded_regular(path, limit):
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW), "rb") as handle:
+        info = os.fstat(handle.fileno())
+        require(stat.S_ISREG(info.st_mode) and 0 < info.st_size <= limit, "B2_DIAGNOSTICS_UNAVAILABLE")
+        raw = handle.read(limit + 1)
+    require(len(raw) == info.st_size, "B2_DIAGNOSTICS_UNAVAILABLE")
+    return raw
+
+
+def _read_detail_blob(directory, ref, maximum):
+    require(isinstance(ref, dict), "B2_DIAGNOSTICS_UNAVAILABLE")
+    digest, size, rel = ref.get("sha256"), ref.get("bytes"), ref.get("path", "")
+    require(isinstance(digest, str) and DIGEST.fullmatch(digest) and type(size) is int and 0 < size <= maximum, "B2_DIAGNOSTICS_UNAVAILABLE")
+    if rel == "blobs/" + digest:
+        return blob(directory, ref, maximum)
+    require(isinstance(rel, str) and re.fullmatch(
+        r"launcher-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/guides-impact-v1/report\.json", rel), "B2_DIAGNOSTICS_UNAVAILABLE")
+    parts = rel.split("/")
+    current = directory
+    for part in parts[:-1]:
+        current = current / part
+        require(not current.is_symlink() and current.resolve(strict=True) == current
+                and stat.S_ISDIR(current.lstat().st_mode), "B2_DIAGNOSTICS_UNAVAILABLE")
+    raw = _read_bounded_regular(directory / rel, maximum)
+    require(len(raw) == size and sha256(raw) == digest, "B2_DIAGNOSTICS_UNAVAILABLE")
+    return raw
+
+
+def _retired_diagnostic_codes(directory, page_id=PAGE):
+    subject = page_subject(page_id)
+    snapshot = json.loads(_read_bounded_regular(directory / "snapshot.json", 4 * 1024**2))
+    retired_subjects = snapshot.get("retiredSubjects", [])
+    require(isinstance(retired_subjects, list) and subject in retired_subjects, "B2_DIAGNOSTICS_UNAVAILABLE")
+    evidence = snapshot.get("collectionEvidence", [])
+    require(isinstance(evidence, list) and len(evidence) >= 1, "B2_DIAGNOSTICS_UNAVAILABLE")
+    observation = json.loads(blob(directory, evidence[0], 4 * 1024**2))
+    require(observation.get("kind") == "guides-local-collection-observation", "B2_DIAGNOSTICS_UNAVAILABLE")
+    groups = [["AUTHORITY_RETIRED"]]
+    for hold in observation.get("holds", []):
+        if isinstance(hold, dict) and hold.get("subject") == subject:
+            groups.append([d.get("code") for d in hold.get("diagnostics", []) if isinstance(d, dict)])
+    for detail in observation.get("detailFiles", []):
+        if not isinstance(detail, dict):
+            continue
+        if detail.get("path") == "guides-impact-v1/report.json":
+            impact = json.loads(_read_detail_blob(directory, detail.get("blob"), 16 * 1024**2))
+            pilots = [row for row in impact.get("pages", []) if isinstance(row, dict) and row.get("pageId") == page_id]
+            if len(pilots) == 1 and pilots[0].get("selected") is True:
+                groups.append(pilots[0].get("reasons", []))
+                lifecycle = pilots[0].get("lifecycle", {})
+                if isinstance(lifecycle, dict):
+                    groups.append(lifecycle.get("reasons", []))
+                    retire_reason = lifecycle.get("retireReason")
+                    if retire_reason == "retire-in-next":
+                        groups.append(["LIFECYCLE_RETIRE", "RETIRE_IN_NEXT"])
+                    elif retire_reason == "record-deleted":
+                        groups.append(["LIFECYCLE_RETIRE", "RECORD_DELETED"])
+    return sorted(set(code for values in groups for code in reason_codes(values)))[:128]
+
+
+def held_diagnostic_codes(directory, page_id=PAGE):
     """Best-effort measured reasons only. Missing diagnostics never alter the original hold."""
     try:
+        subject = page_subject(page_id)
         # Reject aliased ancestors as well as leaf symlinks before any retained reads.
-        for path in (directory, directory / "units", directory / "blobs"):
+        for path in (directory, directory / "blobs"):
             require(path.resolve(strict=True) == path and stat.S_ISDIR(path.lstat().st_mode), "B2_DIAGNOSTICS_UNAVAILABLE")
         units = directory / "units"
+        require(not units.is_symlink(), "B2_DIAGNOSTICS_UNAVAILABLE")
+        if not units.exists():
+            return _retired_diagnostic_codes(directory, page_id=page_id)
+        require(units.resolve(strict=True) == units and stat.S_ISDIR(units.lstat().st_mode), "B2_DIAGNOSTICS_UNAVAILABLE")
         paths = []
         with os.scandir(units) as entries:
             for entry in entries:
                 paths.append(units / entry.name)
                 require(len(paths) == 1, "B2_DIAGNOSTICS_UNAVAILABLE")
+        if len(paths) == 0:
+            return _retired_diagnostic_codes(directory, page_id=page_id)
         require(len(paths) == 1, "B2_DIAGNOSTICS_UNAVAILABLE")
-        with os.fdopen(os.open(paths[0], os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW), "rb") as handle:
-            info = os.fstat(handle.fileno())
-            require(stat.S_ISREG(info.st_mode) and 0 < info.st_size <= 1024**2, "B2_DIAGNOSTICS_UNAVAILABLE")
-            raw = handle.read(1024**2 + 1)
-        require(len(raw) == info.st_size, "B2_DIAGNOSTICS_UNAVAILABLE")
+        raw = _read_bounded_regular(paths[0], 1024**2)
         unit = json.loads(raw)
         canonical = lambda value: json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
-        key = "guides:" + sha256(canonical([SUBJECT]))
+        key = "guides:" + sha256(canonical([subject]))
         require(unit["kind"] == "shared-update-unit" and type(unit["schemaVersion"]) is int and unit["schemaVersion"] == 1
-                and unit["subjects"] == [SUBJECT] and unit["unitKey"] == key
+                and unit["subjects"] == [subject] and unit["unitKey"] == key
                 and paths[0].name == sha256(canonical(key)) + ".json", "B2_DIAGNOSTICS_UNAVAILABLE")
-        report_raw, impact_raw, pins_raw = report_material(directory, unit)
+        report_raw, impact_raw, pins_raw = report_material(directory, unit, page_id=page_id)
         report, impact, pins = (json.loads(raw) for raw in (report_raw, impact_raw, pins_raw))
         require(type(report["detail"]["file"]["bytes"]) is int and report["detail"]["file"]["bytes"] >= 0
                 and re.fullmatch(r"launcher-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/guides-impact-v1/report\.json",
                              report["detail"]["file"]["path"]), "B2_DIAGNOSTICS_UNAVAILABLE")
-        pilots = [row for row in impact["pages"] if row["pageId"] == PAGE]
+        pilots = [row for row in impact["pages"] if row["pageId"] == page_id]
         require(len(pilots) == 1 and pilots[0]["selected"] is True and pins["offlineReplay"] is False
                 and oid(pins["master"]) and oid(pins["dev"])
                 and pins["master"] == report["pins"]["configSnapshot"] and pins["dev"] == report["pins"]["dev"]
-                and pins["lifecycle"].get("observedPage", PAGE) == PAGE, "B2_DIAGNOSTICS_UNAVAILABLE")
+                and pins["lifecycle"].get("observedPage", page_id) == page_id, "B2_DIAGNOSTICS_UNAVAILABLE")
         groups = [unit["holdReasons"], report["authority"]["reasons"], pins["lifecycle"]["reasons"],
                   pilots[0].get("reasons", []), pilots[0]["lifecycle"]["reasons"],
                   infrastructure_codes(impact["infrastructureErrors"])]
@@ -427,10 +522,13 @@ def held_diagnostic_codes(directory):
 
 
 def authority(root, unit, pins, run):
-    report_raw, _, pins_raw = report_material(root / "plan", unit)
+    page_id = pins.get("page", PAGE)
+    subject = page_subject(page_id)
+    report_raw, _, pins_raw = report_material(root / "plan", unit, page_id=page_id)
     report = json.loads(report_raw)
     source = report["pins"]["source"]
-    require(report["subject"] == SUBJECT and source["track"] == TRACK and source["target"] == source["observedTrackHead"] == pins["source"]
+    require(report["subject"] == subject and source["track"] == TRACK
+            and source["target"] == pins["source"] and source["observedTrackHead"] == pins.get("sourceTrackHead", pins["source"])
             and source["current"] == pins["current"] and source["oldNext"] == pins["next"]
             and report["authority"]["updateState"] == "eligible-to-propose"
             and report["authority"]["reasons"] == []
@@ -444,7 +542,7 @@ def authority(root, unit, pins, run):
     row = observed["lifecycle"]
     require(row["runId"] == row["latestRunId"] == run["id"] and row["attempt"] == run["run_attempt"]
             and row["masterSha"] == run["head_sha"] and row["sampledDev"] == pins["dev"]
-            and row["observedPage"] == PAGE and row["reasons"] == [], "REVIEWED_FETCH_EVIDENCE_MISSING")
+            and row["observedPage"] == page_id and row["reasons"] == [], "REVIEWED_FETCH_EVIDENCE_MISSING")
     if "producerAuthentication" in row:
         method = row["producerAuthentication"]
         require(isinstance(method, dict) and set(method) == {"kind", "trustedTools", "producer", "profileSha256"}
@@ -470,6 +568,9 @@ def authority(root, unit, pins, run):
 
 
 def verify_candidate(root, tool, unit, pins, result):
+    page_id = pins.get("page", PAGE)
+    subject = page_subject(page_id)
+    lock_path = page_lock(page_id)
     directory = root / "prepare"
     evidence = root / "evidence"
     journal = read(directory / "journal.json")
@@ -492,20 +593,20 @@ def verify_candidate(root, tool, unit, pins, result):
     require(rev(repo, "refs/shared-update/local/" + result["planSha256"]) == candidate
             and git(repo, "show", "-s", "--format=%P", candidate).decode().strip() == master
             and rev(repo, candidate + "^{tree}") == proof["candidateTree"]
-            and git(repo, "diff", "--name-only", "-z", master, candidate) == LOCK.encode() + b"\0"
-            and git(repo, "show", master + ":" + LOCK) == before and git(repo, "show", candidate + ":" + LOCK) == after
-            and all(git(repo, "ls-tree", sha, "--", LOCK).startswith(b"100644 blob ") for sha in (master, candidate)),
+            and git(repo, "diff", "--name-only", "-z", master, candidate) == lock_path.encode() + b"\0"
+            and git(repo, "show", master + ":" + lock_path) == before and git(repo, "show", candidate + ":" + lock_path) == after
+            and all(git(repo, "ls-tree", sha, "--", lock_path).startswith(b"100644 blob ") for sha in (master, candidate)),
             "UNEXPECTED_CANDIDATE_TREE")
     edit = unit["nextEdits"][0]
     raw_patch = blob(directory, proof["patch"], 1024**2)
-    require(proof["nextEdits"] == [edit] and edit["subject"] == SUBJECT and edit["target"] == pins["source"]
-            and edit["before"] == {"current": pins["current"], "next": pins["next"], "path": LOCK, "sha256": sha256(before)}
+    require(proof["nextEdits"] == [edit] and edit["subject"] == subject and edit["target"] == pins["source"]
+            and edit["before"] == {"current": pins["current"], "next": pins["next"], "path": lock_path, "sha256": sha256(before)}
             and edit["afterBlob"]["sha256"] == sha256(after)
             and raw_patch == git(repo, "diff", "--raw", "--no-abbrev", "-z", master, candidate),
             "B2_PATCH_MISMATCH")
     patch = git(repo, "diff", "--no-ext-diff", master, candidate)
     git(tool, "apply", "--check", "-", data=patch)
-    report_raw, impact_raw, pins_raw = report_material(directory, unit)
+    report_raw, impact_raw, pins_raw = report_material(directory, unit, page_id=page_id)
     report_directory = root / "report-evidence"
     report_directory.mkdir(mode=0o700)
     (report_directory / "reports").mkdir()
@@ -523,7 +624,12 @@ def verify_candidate(root, tool, unit, pins, result):
 def prepare(root, tool, record):
     require(os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_REPOSITORY_ID"] == str(REPO_ID)
             and os.environ["GITHUB_REF"] == "refs/heads/master" and record["runAttempt"] == 1, "INVALID_WORKFLOW_ORIGIN")
-    pins = discovery_pins(json.loads(os.environ["DISCOVERY_JSON"]))
+    pins = discovery_pins(
+        json.loads(os.environ["DISCOVERY_JSON"]),
+        expected_page=os.environ.get("PILOT_PAGE") or None,
+        expected_source_sha=os.environ.get("PILOT_SOURCE_SHA") or None,
+    )
+    page_id = pins["page"]
     record.update(pins)
     node = shutil.which("node")
     require(node and subprocess.check_output([node, "-p", "process.version"], env=CLEAN, text=True).strip() == "v22.23.4",
@@ -532,7 +638,7 @@ def prepare(root, tool, record):
     run = select_fetch(metadata)
     record.update(fetchRun=run["id"], fetchAttempt=run["run_attempt"], fetchProducer=run["head_sha"])
     setup(root, tool, pins, run)
-    run_b2(root, tool, node, "plan")
+    run_b2(root, tool, node, "plan", page_id=page_id)
     units = list((root / "plan" / "units").glob("*.json"))
     require(len(units) == 1, "SINGLE_UNIT_UNAVAILABLE")
     unit = read(units[0])
@@ -541,11 +647,11 @@ def prepare(root, tool, record):
     for path in (root / "plan").glob("launcher-*/guides-impact-v1/pins.json"):
         reasons = read(path).get("lifecycle", {}).get("reasons", [])
         record["reasons"].extend(child_reason_codes(reasons))
-    if unit_status(unit) == "unchanged":
+    if unit_status(unit, page_id=page_id) == "unchanged":
         record["status"] = "unchanged"
         return
     record.update(authority(root, unit, pins, run))
-    result = run_b2(root, tool, node, "prepare", ["--plan", str(root / "plan"), "--unit", unit["unitKey"]])
+    result = run_b2(root, tool, node, "prepare", ["--plan", str(root / "plan"), "--unit", unit["unitKey"]], page_id=page_id)
     profile_receipt()
     verify_fetch({**record, "status": "prepared"}, metadata, datetime.now(timezone.utc))
     for repo, url, branch, expected in (
