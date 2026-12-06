@@ -46,6 +46,8 @@ test('version comparison and release parsing follow semantic versions, not tag o
     assert.ok(compareVersions([2, 0, 10], [2, 0, 9]) > 0)
     assert.deepEqual(parseVersion('2.0.5'), [2, 0, 5])
     assert.throws(() => parseVersion('2.0'), /CLI_UPSTREAM_VERSION_INVALID/)
+    // A pre-release is not a version to this parser; a lane that tracks stable releases only will need its own recognition.
+    assert.throws(() => parseVersion('2.0.5-rc1'), {message: 'CLI_UPSTREAM_VERSION_INVALID: not a semantic version: 2.0.5-rc1'})
 
     const latest = latestPublishedRelease([
         {name: 'zilliz-v2.0.9', commit: {sha: 'd'.repeat(40)}},
@@ -124,4 +126,41 @@ test('a published release makes the watchdog exit nonzero; info never does', asy
     const calm = await runWatchdog({lockPath: LOCK, fetchImpl: fakeFetch({tags: TAGS_CURRENT, headCommit: '9'.repeat(40)}), tokens: {private: 't'}})
     assert.equal(exitCodeFor(drift), 1)
     assert.equal(exitCodeFor(calm), 0)
+})
+
+// Characterisation of the GitHub access itself (2026-12-06), ahead of sharing
+// the plumbing with the REST lanes: the CLI lane sends Accept and the bearer
+// token only (no X-GitHub-Api-Version), reads anonymously where no token is
+// given, and fails under its own error code naming the URL or commit.
+test('the watchdog sends Accept and bearer only, and reads the public tags anonymously without a public token', async () => {
+    const requests = []
+    const inner = fakeFetch({tags: TAGS_CURRENT, headCommit: PIN})
+    const fetchImpl = async (url, init) => {
+        requests.push({url, headers: init.headers})
+        return inner(url)
+    }
+    await runWatchdog({lockPath: LOCK, fetchImpl, tokens: {private: 'private-token'}})
+    const accept = {Accept: 'application/vnd.github+json'}
+    const asPrivate = {...accept, Authorization: 'Bearer private-token'}
+    assert.deepEqual(requests, [
+        {url: 'https://api.github.com/repos/zilliztech/zilliz-cli/tags?per_page=100', headers: accept},
+        {url: `https://api.github.com/repos/zilliztech/zilliz-cloud/commits/${PIN}`, headers: asPrivate},
+        {url: 'https://api.github.com/repos/zilliztech/zilliz-cloud/commits?path=vdc%2Fzilliz-cli&per_page=1', headers: asPrivate},
+    ])
+})
+
+test('the tag listing follows the Link header for at most five pages', async () => {
+    const requested = []
+    const inner = fakeFetch({tagPages: [TAGS_CURRENT, [], [], [], [], [{name: 'zilliz-v9.9.9'}], []], headCommit: PIN})
+    const report = await runWatchdog({lockPath: LOCK, fetchImpl: async url => (requested.push(url), inner(url)), tokens: {private: 't'}})
+    assert.deepEqual(requested.filter(url => url.includes('/tags')), [1, 2, 3, 4, 5].map(page => (
+        page === 1 ? 'https://api.github.com/repos/zilliztech/zilliz-cli/tags?per_page=100' : `https://api.github.com/repos/zilliztech/zilliz-cli/tags?per_page=100&page=${page}`
+    )))
+    // Page six carries a newer release; the bounded walk never reads it.
+    assert.equal(report.latestRelease.version, '2.0.5')
+})
+
+test('a pin probe that fails for another reason than 404 is an API error naming the commit', async () => {
+    const fetchImpl = async url => (url.includes('/tags?') ? json(TAGS_CURRENT) : json({message: 'boom'}, 500))
+    await assert.rejects(() => runWatchdog({lockPath: LOCK, fetchImpl, tokens: {private: 't'}}), {message: `CLI_UPSTREAM_GITHUB_API_FAILED: commit ${PIN} -> 500`})
 })

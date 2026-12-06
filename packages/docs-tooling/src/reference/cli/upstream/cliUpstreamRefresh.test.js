@@ -349,3 +349,33 @@ test('the report markdown carries the counts and the review checklist', async ()
     assert.match(markdown, /new upstream commands: 1 visible/)
     assert.match(markdown, /Review checklist/)
 })
+
+// Characterisation of the GitHub access itself (2026-12-06), ahead of sharing
+// the plumbing with the REST lanes: the CLI lane sends Accept and the bearer
+// token only (no X-GitHub-Api-Version) and fails under its own error code.
+const COMMITS_URL = 'https://api.github.com/repos/zilliztech/zilliz-cloud/commits?path=vdc%2Fzilliz-cli%2Fpyproject.toml&per_page=100'
+const PYPROJECT_URL = sha => `https://api.github.com/repos/zilliztech/zilliz-cloud/contents/vdc/zilliz-cli/pyproject.toml?ref=${sha}`
+
+test('the GitHub reads send Accept and bearer only, and a page that is not a list or not ok fails under the lane code', async () => {
+    const requests = []
+    const inner = fakeFetch({versions: versionsFixture()})
+    await resolveVersionBumpCommit(async (url, init) => {
+        requests.push({url, headers: init.headers})
+        return inner(url)
+    }, {source: BASE_SOURCE, version: '2.0.6', token: 'secret'})
+    // One page without a Link header ends the walk; the next reads are the pyproject at each post-pin commit, oldest first.
+    assert.deepEqual(requests.map(request => request.url), [COMMITS_URL, PYPROJECT_URL(PREVIOUS), PYPROJECT_URL(BUMP)])
+    for (const request of requests) {
+        assert.deepEqual(request.headers, {Accept: 'application/vnd.github+json', Authorization: 'Bearer secret'})
+    }
+
+    const options = {source: BASE_SOURCE, version: '2.0.6', token: 'secret'}
+    await assert.rejects(
+        resolveVersionBumpCommit(fakeFetch({commits: {message: 'not a list'}}), options),
+        {message: `CLI_UPSTREAM_GITHUB_API_FAILED: ${COMMITS_URL} is not a list`},
+    )
+    await assert.rejects(
+        resolveVersionBumpCommit(async () => json({message: 'rate limited'}, 403), options),
+        {message: `CLI_UPSTREAM_GITHUB_API_FAILED: ${COMMITS_URL} -> 403`},
+    )
+})

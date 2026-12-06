@@ -273,3 +273,23 @@ test('safeOutputPath rejects absolute and escaping paths', () => {
   assert.throws(() => require('./dispatch-pr-validation').safeOutputPath('/etc/passwd'), /repository-relative/)
   assert.throws(() => require('./dispatch-pr-validation').safeOutputPath('../outside.json'), /inside the repository/)
 })
+
+// Characterisation of the GitHub access itself (2026-12-06), ahead of sharing
+// the plumbing with the CLI lane: this helper pins X-GitHub-Api-Version, which
+// the REST watchdog and the CLI lane do not send.
+test('the pull record is read with the pinned api-version header, and a failed request names the URL and status', async () => {
+  const options = {apiBase: 'https://api.github.com', repository: 'o/r', token: 'secret', prNumber: 7}
+  const requests = []
+  await fetchPull(async (url, init) => {
+    requests.push({url, headers: init.headers})
+    return jsonResponse(pullFixture())
+  }, options)
+  assert.deepEqual(requests, [{
+    url: 'https://api.github.com/repos/o/r/pulls/7',
+    headers: {Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', Authorization: 'Bearer secret'},
+  }])
+  await assert.rejects(
+    fetchPull(async () => ({ok: false, status: 500}), options),
+    {message: 'GITHUB_API_FAILED: https://api.github.com/repos/o/r/pulls/7 -> 500'},
+  )
+})
