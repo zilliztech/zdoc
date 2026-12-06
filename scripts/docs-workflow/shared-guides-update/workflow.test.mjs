@@ -8,8 +8,15 @@ import { batchCollectorTimeoutMs } from './batch-prepare.mjs'
 const config = yaml.load(readFileSync(new URL('../../../.github/workflows/shared-guides-update.yml', import.meta.url), 'utf8'))
 const { test: ci, discover, prepare, prepare_batch_shard: shard, prepare_batch: batch, preview_batch: preview, write } = config.jobs
 
-test('only master schedule or explicit master dispatch can reach the writer', () => {
+const pilotDispatch = "github.event_name == 'workflow_dispatch' && inputs.scope == 'pilot'"
+const batchEvent = "github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.scope == 'batch')"
+const production = "github.repository_id == '660446555' && github.repository == 'zilliztech/zdoc' && github.ref == 'refs/heads/master'"
+const firstAttempt = 'github.run_attempt == 1'
+const expression = value => value.replace(/\s+/g, ' ').trim()
+
+test('schedule uses the protected batch route and only opted-in dispatches can write', () => {
   assert.deepEqual(Object.keys(config.on).sort(), ['pull_request', 'schedule', 'workflow_dispatch'])
+  assert.deepEqual(config.on.schedule, [{cron: '37 14 * * *'}])
   assert.deepEqual(config.permissions, { contents: 'read' })
   assert.equal(config.on.workflow_dispatch.inputs.create_draft.default, false)
   assert.equal(config.on.workflow_dispatch.inputs.scope.default, 'pilot')
@@ -17,21 +24,17 @@ test('only master schedule or explicit master dispatch can reach the writer', ()
   assert.equal(ci.if, "github.event_name == 'pull_request'")
   assert.deepEqual(ci.permissions, { contents: 'read' })
   assert.deepEqual([prepare.needs, shard.needs, batch.needs, write.needs],
-    ['discover', 'preview_batch', ['preview_batch', 'prepare_batch_shard'], ['prepare','prepare_batch','preview_batch']])
+    ['discover', ['preview_batch', 'history_checkpoint'], ['preview_batch', 'prepare_batch_shard'],
+      ['prepare', 'prepare_batch', 'preview_batch', 'history_checkpoint']])
   assert.equal(prepare.if, "needs.discover.outputs.status == 'candidate'")
-  for (const job of [discover, write]) {
-    assert.match(job.if, /github\.ref == 'refs\/heads\/master'/)
-    assert.match(job.if, /github\.repository_id == '660446555'/)
-    assert.match(job.if, /github\.run_attempt == 1/)
-  }
-  assert.match(write.if, /needs\.prepare\.outputs\.status == 'prepared'/)
-  assert.ok(write.if.includes("github.event_name == 'schedule' ||"))
-  assert.ok(write.if.includes("github.event_name == 'workflow_dispatch' && inputs.scope == 'pilot' && inputs.create_draft"))
-  assert.ok(write.if.includes("github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft && github.ref_protected"))
-  assert.ok(write.if.includes("needs.preview_batch.result == 'success' && needs.prepare_batch.result == 'skipped'"))
-  assert.ok(write.if.includes('!cancelled()'))
+  assert.equal(expression(discover.if), `${pilotDispatch} && ${production} && ${firstAttempt}`)
+  assert.equal(expression(preview.if), `(${batchEvent}) && ${production} && github.ref_protected && ${firstAttempt}`)
+  assert.equal(expression(write.if), `!cancelled() && ${production} && ${firstAttempt} && ( ` +
+    `(needs.prepare.result == 'success' && needs.prepare.outputs.status == 'prepared' && ${pilotDispatch} && inputs.create_draft) || ` +
+    `(needs.prepare_batch.result == 'success' && needs.prepare_batch.outputs.status == 'prepared' && needs.history_checkpoint.result == 'success' && github.event_name == 'schedule' && github.ref_protected) || ` +
+    `(needs.preview_batch.result == 'success' && needs.prepare_batch.result == 'skipped' && needs.preview_batch.outputs.history_verified == 'true' && needs.history_checkpoint.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft && github.ref_protected) )`)
   assert.equal(config.concurrency['cancel-in-progress'], false)
-  assert.equal(config.concurrency.group.includes('docs-production-dev'), false)
+  assert.equal(config.concurrency.group, "shared-guides-update-${{ github.event.pull_request.number || 'json-field-overview' }}")
 })
 
 test('only the writer can mutate and batch creation consumes a prior accepted read-only run', () => {
@@ -43,7 +46,10 @@ test('only the writer can mutate and batch creation consumes a prior accepted re
   assert.deepEqual(write.permissions, { contents: 'write', 'pull-requests': 'write', actions: 'read' })
   assert.equal(shard['runs-on'], 'macos-15')
   assert.equal(shard['timeout-minutes'], 90)
-  assert.equal(shard.if, "needs.preview_batch.outputs.status == 'check'")
+  assert.equal(expression(shard.if),
+    "!cancelled() && needs.preview_batch.result == 'success' && needs.preview_batch.outputs.status == 'check' && ( " +
+    "(github.event_name == 'schedule' && needs.preview_batch.outputs.history_verified == 'true' && needs.history_checkpoint.result == 'success') || " +
+    "(github.event_name == 'workflow_dispatch' && !inputs.create_draft) )")
   assert.equal(shard.strategy['fail-fast'], true)
   assert.deepEqual(shard.strategy.matrix.shard, [0, 1, 2, 3, 4])
   assert.equal(shard.steps.some(s => s.env?.GH_TOKEN || s.env?.GITHUB_TOKEN), false)
@@ -66,18 +72,24 @@ test('only the writer can mutate and batch creation consumes a prior accepted re
   assert.equal(write.steps.filter(s => s.env?.GH_TOKEN).length, 1)
   assert.equal(writer.env.GH_TOKEN, '${{ github.token }}')
   assert.equal(writer.id, 'writer')
+  assert.equal(write.env.SHARED_GUIDES_WRITER_MODE, "${{ (" + batchEvent + ") && 'batch' || 'pilot' }}")
   const receipt = write.steps.find(s => s.with?.name === 'shared-guides-update-producer')
-  assert.equal(receipt.if, "success() && steps.writer.outputs.status == 'created' && (github.event_name == 'schedule' || inputs.scope == 'pilot')")
+  assert.equal(receipt.if, "success() && steps.writer.outputs.status == 'created' && env.SHARED_GUIDES_WRITER_MODE == 'pilot'")
   const batchReceipt = write.steps.find(s => s.with?.name === 'shared-guides-batch-producer-v2')
-  assert.equal(batchReceipt.if, "success() && steps.writer.outputs.status == 'created' && github.event_name == 'workflow_dispatch' && inputs.scope == 'batch'")
+  assert.equal(batchReceipt.if, "success() && steps.writer.outputs.status == 'created' && env.SHARED_GUIDES_WRITER_MODE == 'batch'")
   assert.equal(batch.steps.find(s => s.id === 'upload').name, 'Upload verified batch handoff')
   assert.equal(batch.steps.find(s => s.id === 'upload').with.path, '${{ steps.prepare.outputs.handoff_path }}')
+  assert.equal(batch.outputs.status, '${{ steps.prepare.outputs.status }}')
+  assert.equal(batch.outputs.handoff_digest, '${{ steps.prepare.outputs.handoff_sha256 }}')
+  assert.equal(writer.env.BATCH_HANDOFF_DIGEST, '${{ needs.prepare_batch.outputs.handoff_digest }}')
+  assert.equal(writer.env.BATCH_ARTIFACT_ID, '${{ needs.prepare_batch.outputs.artifact_id }}')
+  assert.equal(writer.env.BATCH_ARTIFACT_DIGEST, '${{ needs.prepare_batch.outputs.artifact_digest }}')
   const accepted = batch.steps.findIndex(step => step.name === 'Confirm read-only batch acceptance')
   assert.ok(accepted > batch.steps.findIndex(step => step.id === 'upload'))
-  assert.equal(batch.steps[accepted].if, "success() && !inputs.create_draft && steps.prepare.outputs.status == 'prepared' && steps.upload.outcome == 'success'")
-  assert.equal(preview.steps.find(step => step.id === 'fetch').if, '${{ !inputs.create_draft }}')
+  assert.equal(batch.steps[accepted].if,
+    "success() && github.event_name == 'workflow_dispatch' && !inputs.create_draft && steps.prepare.outputs.status == 'prepared' && steps.upload.outcome == 'success'")
+  assert.equal(preview.steps.find(step => step.name === 'Validate batch dispatch inputs').if, "github.event_name == 'workflow_dispatch'")
   assert.equal(writer.env.BATCH_ACCEPTED_RUN_ID, '${{ inputs.accepted_run_id }}')
-  assert.ok(preview.if.includes("github.event_name == 'workflow_dispatch' && inputs.scope == 'batch'"))
   assert.equal(batch.if, "needs.preview_batch.outputs.status == 'check'")
   assert.deepEqual(Object.values(config.jobs).filter(job => job.permissions.contents === 'write'),[write])
 })
@@ -102,12 +114,20 @@ test('batch qualification enforces strictly ordered bounded timeouts and refresh
   assert.ok(stage.run.includes('-c http.followRedirects=false -c fetch.writeCommitGraph=false'))
 })
 
-test('a history checkpoint requires a successful authenticated discovery and cannot write', () => {
+test('a history checkpoint requires a successful authenticated pilot or batch scan and cannot write', () => {
   const job = config.jobs.history_checkpoint
-  assert.equal(job.needs, 'discover')
-  assert.equal(job.if, "needs.discover.outputs.history_verified == 'true'")
+  assert.deepEqual(job.needs, ['discover', 'preview_batch'])
+  assert.equal(expression(job.if), "!cancelled() && ( (needs.discover.result == 'success' && needs.discover.outputs.history_verified == 'true') || " +
+    "(needs.preview_batch.result == 'success' && needs.preview_batch.outputs.history_verified == 'true') )")
   assert.equal(discover.outputs.history_verified, '${{ steps.discover.outputs.history_verified }}')
   assert.match(discover.steps.find(s => s.id === 'discover').run, /\.historyVerified/)
+  assert.equal(preview.outputs.history_verified, '${{ steps.history.outputs.history_verified }}')
+  const history = preview.steps.find(s => s.id === 'history')
+  assert.equal(history.name, 'Check earlier writer attempts')
+  assert.equal(history.if, "github.event_name == 'schedule' || inputs.create_draft")
+  assert.equal(history.run, 'node scripts/docs-workflow/shared-guides-update/discover.mjs --batch-history')
+  assert.equal(preview.steps.find(s => s.id === 'fetch').if,
+    "(github.event_name == 'schedule' && steps.history.outputs.history_verified == 'true') || (github.event_name == 'workflow_dispatch' && !inputs.create_draft)")
   assert.deepEqual(job.permissions, {})
   assert.deepEqual(job.steps.map(s => s.name), ['Record verified writer history'])
 })
@@ -180,7 +200,7 @@ test('manual-only target Check registration pins approved identities and origina
       producer,
       414826845,
       '.github/workflows/shared-guides-update.yml',
-      'b90df92c6330cfdb8150323a12d99a6d6d97dae7cd6156d1d124b20700e957ac'
+      '71bf9ccf961811b9870741d92ae7acd310b5a9588943a5c420dbc90012b4c492'
     ],
     [
       validator,

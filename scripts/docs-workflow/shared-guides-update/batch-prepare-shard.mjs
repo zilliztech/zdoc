@@ -39,7 +39,7 @@ export function shardContext(env) {
     env.GITHUB_REF_PROTECTED === 'true' && oid(env.GITHUB_SHA) && env.GITHUB_WORKFLOW_SHA === env.GITHUB_SHA &&
     env.GITHUB_WORKFLOW_REF === repository + '/' + workflow + '@refs/heads/master' &&
     env.GITHUB_JOB === 'prepare_batch_shard' && env.GITHUB_RUN_ATTEMPT === '1' &&
-    env.GITHUB_EVENT_NAME === 'workflow_dispatch' &&
+    ['schedule', 'workflow_dispatch'].includes(env.GITHUB_EVENT_NAME) &&
     positive(run) && String(run) === env.GITHUB_RUN_ID &&
     Number.isSafeInteger(shardCount) && shardCount >= 1 && shardCount <= 32 && String(shardCount) === env.BATCH_SHARD_COUNT &&
     Number.isSafeInteger(shardIndex) && shardIndex >= 0 && shardIndex < shardCount && String(shardIndex) === env.BATCH_SHARD_INDEX &&

@@ -276,8 +276,10 @@ against the preparation step and the terminal publication results.
 
 A newer unfinished or incompatible Fetch can hold the batch. Check the
 reported reason and the producer's retained selection, source, and publication
-artifacts before continuing. The daily single-page pilot uses scheduled Fetch
-evidence.
+artifacts before continuing. The daily schedule runs the same 5-shard batch
+qualification after verifying earlier writer attempts and can open a Draft in
+the same run when the complete batch is eligible. The manual `scope=pilot` path
+uses scheduled Fetch evidence for its one page.
 
 The selector keeps pages linked by the same upstream change or a proven
 dependency in one group. It first looks for a complete group with at least
@@ -315,11 +317,10 @@ approved run actor is `liyun95` (`105278390`) for all three workflows:
 Registration establishes trusted identities; it does not prove a hosted Check
 was accepted. A CLI invocation without the trusted Actions runtime still
 holds before credentialed acquisition or Check writes. Missing, unregistered
-and incomplete policies also remain held. The existing scheduled producer and
-historical read-only `reviewed-producer.json` policy are unchanged. A scheduled
-producer does not satisfy this dispatch-only Check policy; authenticating
-scheduled producers and automatically triggering the Check path require a
-separate reviewed change.
+and incomplete policies also remain held. The Check policy authenticates the
+manual pilot's exact producer workflow definition. Scheduled batch Drafts use
+the signed batch producer receipt and ordinary PR review. The historical
+read-only producer registry is `reviewed-producer.json`.
 
 At the 2026-11-16 activation review, old-next
 `ccc847315b9e0c8f7bfac0c6cb0e7725c2647425` and source target
