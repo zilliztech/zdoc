@@ -51,9 +51,21 @@ GetRestoreSnapshotStateResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `job_info()` (*&RestoreSnapshotJobInfo*) -
 
     復元ジョブの情報です。[RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo) を参照してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `job_info()` (*&RestoreSnapshotJobInfo*)
+
+    復元ジョブの情報です。[RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo) を参照してください。
+
+</NextChannel>
 
 ## 例\{#example}
 

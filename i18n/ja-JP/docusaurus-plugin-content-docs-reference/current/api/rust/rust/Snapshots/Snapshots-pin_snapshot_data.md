@@ -67,9 +67,21 @@ PinSnapshotDataResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `pin_id()` (*i64*) -
 
     ピンの ID です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `pin_id()` (*i64*)
+
+    ピンの ID です。
+
+</NextChannel>
 
 ## 例\{#example}
 

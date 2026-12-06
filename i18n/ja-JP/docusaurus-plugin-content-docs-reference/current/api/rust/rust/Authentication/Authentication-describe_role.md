@@ -56,6 +56,8 @@ DescribeRoleResponse
 
 **メソッド:**
 
+<NextChannel action="exclude">
+
 - `description()` (*&RoleDescription*) -
 
     権限付与を含むロールの説明です。
@@ -95,6 +97,52 @@ DescribeRoleResponse
         - `get_grantor_name()` (*&str*) -
 
             権限を付与したユーザーです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `description()` (*&RoleDescription*)
+
+    権限付与を含むロールの説明です。
+
+    - `get_role_name()` (*&str*)
+
+        ロールの名前です。
+
+    - `get_description()` (*&str*)
+
+        ロールの説明です。
+
+    - `get_grant_items()` (*&[GrantItem]*)
+
+        ロールに付与された権限です。
+
+        - `get_object_type()` (*&str*)
+
+            権限の適用対象となるオブジェクトの種類です。
+
+        - `get_object_name()` (*&str*)
+
+            権限の適用対象となるオブジェクトの名前です。
+
+        - `get_database_name()` (*&str*)
+
+            権限付与のデータベーススコープです。
+
+        - `get_role_name()` (*&str*)
+
+            権限付与の対象となるロールです。
+
+        - `get_privilege()` (*&str*)
+
+            付与された権限です。
+
+        - `get_grantor_name()` (*&str*)
+
+            権限を付与したユーザーです。
+
+</NextChannel>
 
 ## 例\{#example}
 

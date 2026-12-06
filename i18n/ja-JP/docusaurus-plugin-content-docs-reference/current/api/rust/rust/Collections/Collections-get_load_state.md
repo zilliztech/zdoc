@@ -60,6 +60,8 @@ GetLoadStateResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `state()` (*LoadState*) -
 
     コレクションまたはパーティションのロード状態です。
@@ -101,6 +103,54 @@ GetLoadStateResponse
 - `progress()` (*i64*) -
 
     ロードの進行状況をパーセンテージで表します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `state()` (*LoadState*)
+
+    コレクションまたはパーティションのロード状態です。
+
+    この列挙型は、`GetLoadState()` によって返されるコレクションまたはパーティションのロード状態を表します。
+
+    ```rust
+    pub enum LoadState {
+        NotExist,
+        NotLoad,
+        Loading,
+        Loaded,
+        Unknown,
+    }
+    ```
+
+    **定数：**
+
+    - **NotExist**
+
+        コレクションがサーバー上に存在しません。これがデフォルトです。
+
+    - **NotLoad**
+
+        コレクションは存在しますが、そのデータはロードされていません。
+
+    - **Loading**
+
+        コレクションは現在ロード中です。
+
+    - **Loaded**
+
+        コレクションは完全にロードされ、クエリに使用できます。
+
+    - **Unknown**
+
+        ロード状態を特定できませんでした。
+
+- `progress()` (*i64*)
+
+    ロードの進行状況をパーセンテージで表します。
+
+</NextChannel>
 
 ## 例\{#example}
 

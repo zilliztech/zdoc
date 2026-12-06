@@ -59,6 +59,8 @@ ListPartitionsResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `partition_names()` (*&[String]*) -
 
     パーティションの名前。
@@ -90,6 +92,44 @@ ListPartitionsResponse
     - `is_loaded()` (*bool*) -
 
         パーティションがロード済みかどうか。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `partition_names()` (*&[String]*)
+
+    パーティションの名前。
+
+- `partitions()` (*&[PartitionInfo]*)
+
+    各パーティションの詳細情報。
+
+    - `get_name()` (*&str*)
+
+        パーティションの名前。
+
+    - `get_id()` (*i64*)
+
+        パーティションの ID。
+
+    - `get_created_timestamp()` (*u64*)
+
+        パーティションの作成タイムスタンプ。
+
+    - `get_created_utc_timestamp()` (*u64*)
+
+        パーティションの UTC 作成タイムスタンプ。
+
+    - `get_in_memory_percentage()` (*i64*)
+
+        メモリにロードされているパーティションのデータの割合。
+
+    - `is_loaded()` (*bool*)
+
+        パーティションがロード済みかどうか。
+
+</NextChannel>
 
 ## 例\{#example}
 

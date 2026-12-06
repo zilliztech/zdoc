@@ -62,6 +62,8 @@ GetCompactionPlansResponse
 
 **メソッド:**
 
+<NextChannel action="exclude">
+
 - `compaction_id()` (*i64*) -
 
     リクエストからそのまま返される Compaction ID です。コレクション名で保持中のタスクを選択した場合は `0` です。
@@ -77,6 +79,28 @@ GetCompactionPlansResponse
 - `merges()` (*&[CompactionMerge]*) -
 
     アクションによって生成された Compaction タスクまたはマージプランです。詳細は、[CompactionMerge](./Management-CompactionMerge) を参照してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `compaction_id()` (*i64*)
+
+    リクエストからそのまま返される Compaction ID です。コレクション名で保持中のタスクを選択した場合は `0` です。
+
+- `collection_name()` (*&str*)
+
+    保持中のタスクを選択するために使用されたコレクション名です。リクエストで 1 つの Compaction ID を選択した場合は、空の文字列になります。
+
+- `state()` (*CompactionStateCode*)
+
+    Compaction アクションの集約状態です。詳細は、[CompactionStateCode](./Management-CompactionStateCode) を参照してください。
+
+- `merges()` (*&[CompactionMerge]*)
+
+    アクションによって生成された Compaction タスクまたはマージプランです。詳細は、[CompactionMerge](./Management-CompactionMerge) を参照してください。
+
+</NextChannel>
 
 ## 例\{#example}
 

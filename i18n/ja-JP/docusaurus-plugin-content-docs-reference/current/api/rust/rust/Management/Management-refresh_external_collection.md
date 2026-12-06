@@ -70,9 +70,21 @@ RefreshExternalCollectionResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `job_id()` (*i64*) -
 
     リフレッシュジョブの ID です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `job_id()` (*i64*)
+
+    リフレッシュジョブの ID です。
+
+</NextChannel>
 
 ## 例\{#example}
 

@@ -182,6 +182,8 @@ SearchResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `results()` (*&SearchResults*) -
 
     クエリベクトルごとに 1 グループとなる、ランク付けされたヒットです。
@@ -353,6 +355,184 @@ SearchResponse
 - `cache_hit_ratio()` (*f32*) -
 
     スキャンされたバイトのうち、キャッシュから提供された割合です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `results()` (*&SearchResults*)
+
+    クエリベクトルごとに 1 グループとなる、ランク付けされたヒットです。
+
+    - `get_results()` (*&[SingleResult]*)
+
+        各クエリベクトルに対応するヒットです。
+
+        - `get_ids()` (*&Ids*)
+
+            1つのクエリベクトルに対するヒットの ID です。詳細は、[Ids](./Vector-Ids) を参照してください。
+
+        - `get_scores()` (*&[f32]*)
+
+            ヒットの類似度スコアです。
+
+        - `get_element_indices()` (*Option&lt;&[i64]&gt;*)
+
+            ヒットの要素インデックスです（存在する場合）。
+
+        - `get_output_fields()` (*&[FieldData]*)
+
+            ヒットの出力フィールド値です。詳細は、[FieldData](./Vector-FieldData) を参照してください。
+
+        - `get_output_field_names()` (*&[String]*)
+
+            出力フィールドの名前です。
+
+        - `get_primary_field_name()` (*&str*)
+
+            主キーフィールドの名前です。
+
+        - `get_score_field_name()` (*&str*)
+
+            スコアフィールドの名前です。
+
+        - `get_highlight_results()` (*&[HashMap&lt;String, HighlightResult&gt;]*)
+
+            全文検索のハイライトが要求された場合の、ヒットごとのテキストハイライト結果です。
+
+            - `get_field_name()` (*&str*)
+
+                ハイライトされたフィールドの名前です。
+
+            - `get_fragments()` (*&[String]*)
+
+                ハイライトされたテキストのフラグメントです。
+
+            - `get_scores()` (*&[f32]*)
+
+                フラグメントの関連性スコアです。
+
+        - `len()` (*usize*)
+
+            1つのクエリベクトルに対するヒット数です。
+
+        - `is_empty()` (*bool*)
+
+            クエリベクトルに対してヒットが返されなかったかどうかです。
+
+        - `get_output_field()` (*Option&lt;&FieldData&gt;*)
+
+            存在する場合の、ヒットの指定された出力フィールドの値です。詳細は、[FieldData](./Vector-FieldData) を参照してください。
+
+        - `get_output_rows()` (*Result&lt;Vec&lt;EntityRow&gt;&gt;*)
+
+            エンティティ行としてのヒットです。詳細は、[EntityRow](./Vector-EntityRow) を参照してください。
+
+        - `get_output_row()` (*Result&lt;EntityRow&gt;*)
+
+            指定されたインデックスのヒットをエンティティ行として表したものです。詳細は、[EntityRow](./Vector-EntityRow) を参照してください。
+
+        - `rows()` (*Result&lt;ResultRowIter&gt;*)
+
+            一致した行に対する借用イテレーターを返し、列指向の結果データから値を直接読み取ります。詳細は、[ResultRowIter](./Vector-ResultRowIter) を参照してください。
+
+    - `get_recalls()` (*&[f32]*)
+
+        クエリベクトルごとの再現率です。
+
+    - `len()` (*usize*)
+
+        返されるヒットグループ数です。
+
+    - `is_empty()` (*bool*)
+
+        ヒットが返されなかったかどうかです。
+
+    - `iter()` (*std::slice::Iter&lt;SingleResult&gt;*)
+
+        各クエリベクトルに関連付けられた結果を反復処理します。
+
+    - `get_agg_buckets()` (*&[Vec&lt;AggregationBucket&gt;]*)
+
+        検索によって生成される集約バケットです。
+
+        - `get_key()` (*&[BucketKeyEntry]*)
+
+            グループ化されたフィールドごとに 1 エントリを持つバケットキーです。
+
+            - `get_field_id()` (*i64*)
+
+                キーが属するフィールドの ID です。
+
+            - `get_field_name()` (*&str*)
+
+                キーが属するフィールドの名前です。
+
+            - `get_value()` (*&AggregationBucketValue*)
+
+                バケットキーの値です。詳細は、[AggregationBucketValue](./Vector-AggregationBucketValue) を参照してください。
+
+        - `get_count()` (*i64*)
+
+            バケット内の行数です。
+
+        - `get_metrics()` (*&HashMap&lt;String, AggregationMetricValue&gt;*)
+
+            バケットに対して計算されたメトリック値です。詳細は、[AggregationMetricValue](./Vector-AggregationMetricValue) を参照してください。
+
+        - `get_hits()` (*&[AggregationHit]*)
+
+            バケットの代表ヒットです。
+
+            - `get_pk()` (*Option&lt;&AggregationHitPk&gt;*)
+
+                代表ヒットの主キーです。
+
+            - `get_score()` (*f32*)
+
+                代表ヒットのスコアです。
+
+            - `get_fields()` (*&[AggregationHitField]*)
+
+                代表ヒットのフィールド値です。
+
+                - `get_field_id()` (*i64*)
+
+                    フィールドの ID です。
+
+                - `get_field_name()` (*&str*)
+
+                    フィールドの名前です。
+
+                - `get_value()` (*&AggregationHitFieldValue*)
+
+                    フィールドの値です。詳細は、[AggregationHitFieldValue](./Vector-AggregationHitFieldValue) を参照してください。
+
+        - `get_sub_groups()` (*&[AggregationBucket]*)
+
+            バケットのネストされたサブバケットです。
+
+- `session_timestamp()` (*u64*)
+
+    検索のセッションタイムスタンプです。
+
+- `cost()` (*i64*)
+
+    サーバーによって報告される実行コストです。
+
+- `scanned_remote_bytes()` (*i64*)
+
+    リモートストレージからスキャンされたバイト数です。
+
+- `scanned_total_bytes()` (*i64*)
+
+    スキャンされた合計バイト数です。
+
+- `cache_hit_ratio()` (*f32*)
+
+    スキャンされたバイトのうち、キャッシュから提供された割合です。
+
+</NextChannel>
 
 ## 例\{#example}
 

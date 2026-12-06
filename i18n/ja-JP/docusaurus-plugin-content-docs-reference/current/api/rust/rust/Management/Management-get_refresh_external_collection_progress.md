@@ -51,9 +51,21 @@ GetRefreshExternalCollectionProgressResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `job_info()` (*&RefreshExternalCollectionJobInfo*) -
 
     リフレッシュジョブ情報です。詳細は、[RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo) を参照してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `job_info()` (*&RefreshExternalCollectionJobInfo*)
+
+    リフレッシュジョブ情報です。詳細は、[RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo) を参照してください。
+
+</NextChannel>
 
 ## 例\{#example}
 

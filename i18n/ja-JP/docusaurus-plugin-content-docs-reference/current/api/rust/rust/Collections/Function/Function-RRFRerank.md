@@ -24,9 +24,29 @@ pub struct RRFRerank
 
 **メソッド:**
 
+<NextChannel action="exclude">
+
 - `new()` - SDK のデフォルト値（`k = 60` の RRF リランカー）で初期化された値を作成します。
 - `k(value)` - `k` パラメーターを設定し、更新された値を返します。
 - `function(value)` / `set_function(value)` / `get_function()` - 基になる関数を設定または返します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    SDK のデフォルト値（`k = 60` の RRF リランカー）で初期化された値を作成します。
+
+- `k(value)`
+
+    `k` パラメーターを設定し、更新された値を返します。
+
+- `function(value)` / `set_function(value)` / `get_function()`
+
+    基になる関数を設定または返します。
+
+</NextChannel>
 
 ## 例\{#example}
 

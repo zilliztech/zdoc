@@ -90,6 +90,8 @@ QueryResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `results()` (*&QueryResults*) -
 
     クエリに一致した行です。
@@ -149,6 +151,72 @@ QueryResponse
 - `cache_hit_ratio()` (*f32*) -
 
     スキャンされたバイトのうち、キャッシュから提供された割合です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `results()` (*&QueryResults*)
+
+    クエリに一致した行です。
+
+    - `get_output_fields()` (*&[FieldData]*)
+
+        返された行の出力フィールド値です。詳細は [FieldData](./Vector-FieldData) を参照してください。
+
+    - `get_output_field_names()` (*&[String]*)
+
+        出力フィールドの名前です。
+
+    - `get_output_field()` (*Option&lt;&FieldData&gt;*)
+
+        返された行について、指定した出力フィールドの値です（存在する場合）。詳細は [FieldData](./Vector-FieldData) を参照してください。
+
+    - `get_row_count()` (*u64*)
+
+        返された行数です。
+
+    - `get_element_indices()` (*&[Vec&lt;i64&gt;]*)
+
+        一致した行の要素インデックスです。
+
+    - `is_empty()` (*bool*)
+
+        行が返されなかったかどうかです。
+
+    - `get_output_rows()` (*Result&lt;Vec&lt;EntityRow&gt;&gt;*)
+
+        返された行をエンティティ値として表したものです。詳細は [EntityRow](./Vector-EntityRow) を参照してください。
+
+    - `get_output_row()` (*Result&lt;EntityRow&gt;*)
+
+        指定したインデックスの行をエンティティ値として表したものです。詳細は [EntityRow](./Vector-EntityRow) を参照してください。
+
+    - `rows()` (*Result&lt;ResultRowIter&gt;*)
+
+        一致した行に対する借用イテレーターを返し、列指向の結果データから値を直接読み取ります。詳細は [ResultRowIter](./Vector-ResultRowIter) を参照してください。
+
+- `session_timestamp()` (*u64*)
+
+    クエリのセッションタイムスタンプです。
+
+- `cost()` (*i64*)
+
+    サーバーから報告される実行コストです。
+
+- `scanned_remote_bytes()` (*i64*)
+
+    リモートでスキャンされたバイト数です。
+
+- `scanned_total_bytes()` (*i64*)
+
+    スキャンされた合計バイト数です。
+
+- `cache_hit_ratio()` (*f32*)
+
+    スキャンされたバイトのうち、キャッシュから提供された割合です。
+
+</NextChannel>
 
 ## 例\{#example}
 

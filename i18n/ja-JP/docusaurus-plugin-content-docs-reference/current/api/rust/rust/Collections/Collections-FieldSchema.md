@@ -94,6 +94,8 @@ pub struct FieldSchema
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `new()` - SDK のデフォルト値で初期化された値を作成します。
 - `name(value)` / `set_name(value)` / `get_name()` - フィールド名を設定または返します。
 - `description(value)` / `set_description(value)` / `get_description()` - 説明を設定または返します。
@@ -121,6 +123,120 @@ pub struct FieldSchema
 - `multi_analyzer_params(value)` / `set_multi_analyzer_params(value)` / `get_multi_analyzer_params()` - マルチアナライザーパラメーターを設定または返します。
 - `type_param(key, value)` - 型パラメーターを1つ設定します。
 - `index_param(key, value)` - インデックスパラメーターを1つ設定します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    SDK のデフォルト値で初期化された値を作成します。
+
+- `name(value)` / `set_name(value)` / `get_name()`
+
+    フィールド名を設定または返します。
+
+- `description(value)` / `set_description(value)` / `get_description()`
+
+    説明を設定または返します。
+
+- `data_type(value)` / `set_data_type(value)` / `get_data_type()`
+
+    データ型を設定または返します。
+
+- `element_type(value)` / `set_element_type(value)` / `get_element_type()`
+
+    要素型を設定または返します。
+
+- `primary_key(value)` / `set_primary_key(value)` / `is_primary_key()`
+
+    フィールドがプライマリキーかどうかを設定または返します。
+
+- `auto_id(value)` / `set_auto_id(value)` / `is_auto_id()`
+
+    プライマリキーが自動生成されるかどうかを設定または返します。
+
+- `partition_key(value)` / `set_partition_key(value)` / `is_partition_key()`
+
+    フィールドがパーティションキーかどうかを設定または返します。
+
+- `clustering_key(value)` / `set_clustering_key(value)` / `is_clustering_key()`
+
+    フィールドがクラスタリングキーかどうかを設定または返します。
+
+- `nullable(value)` / `set_nullable(value)` / `is_nullable()`
+
+    フィールドが null 値を受け入れるかどうかを設定または返します。
+
+- `element_nullable(value)` / `set_element_nullable(value)` / `is_element_nullable()`
+
+    フィールドの要素が null 値を受け入れるかどうかを設定または返します。
+
+- `default_value(value)` / `set_default_value(value)` / `get_default_value()`
+
+    デフォルト値を設定または返します。
+
+- `type_params(value)` / `set_type_params(value)` / `get_type_params()`
+
+    型パラメーターを設定または返します。
+
+- `index_params(value)` / `set_index_params(value)` / `get_index_params()`
+
+    インデックスパラメーターを設定または返します。
+
+- `external_field(value)` / `set_external_field(value)` / `get_external_field()`
+
+    外部フィールド名を設定または返します。
+
+- `get_field_id()`
+
+    フィールド ID を返します。
+
+- `is_dynamic()`
+
+    フィールドが動的かどうかを返します。
+
+- `is_function_output()`
+
+    フィールドが関数の出力かどうかを返します。
+
+- `dimension(value)` / `set_dimension(value)` / `get_dimension()`
+
+    ベクトルの次元を設定または返します。
+
+- `max_length(value)` / `set_max_length(value)` / `get_max_length()`
+
+    `VarChar` フィールドの最大長を設定または返します。
+
+- `max_capacity(value)` / `set_max_capacity(value)` / `get_max_capacity()`
+
+    `Array` フィールドの最大容量を設定または返します。
+
+- `enable_analyzer(value)` / `set_enable_analyzer(value)` / `is_analyzer_enabled()`
+
+    アナライザーが有効かどうかを設定または返します。
+
+- `enable_match(value)` / `set_enable_match(value)` / `is_match_enabled()`
+
+    BM25 マッチが有効かどうかを設定または返します。
+
+- `analyzer_params(value)` / `set_analyzer_params(value)` / `get_analyzer_params()`
+
+    アナライザーパラメーターを設定または返します。
+
+- `multi_analyzer_params(value)` / `set_multi_analyzer_params(value)` / `get_multi_analyzer_params()`
+
+    マルチアナライザーパラメーターを設定または返します。
+
+- `type_param(key, value)`
+
+    型パラメーターを1つ設定します。
+
+- `index_param(key, value)`
+
+    インデックスパラメーターを1つ設定します。
+
+</NextChannel>
 
 ## 例\{#example}
 

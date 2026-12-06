@@ -63,9 +63,21 @@ HasPartitionResponse
 
 **メソッド:**
 
+<NextChannel action="exclude">
+
 - `exists()` (*bool*) -
 
     パーティションが存在するかどうか。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `exists()` (*bool*)
+
+    パーティションが存在するかどうか。
+
+</NextChannel>
 
 ## 例\{#example}
 

@@ -46,12 +46,44 @@ pub struct IndexParam
 
 **メソッド:**
 
+<NextChannel action="exclude">
+
 - `new()` - SDK のデフォルト値で初期化された値を作成します。
 - `field_name(value)` / `set_field_name(value)` / `get_field_name()` - フィールド名を設定または返します。
 - `index_name(value)` / `set_index_name(value)` / `get_index_name()` - インデックス名を設定または返します。
 - `index_type(value)` / `set_index_type(value)` / `get_index_type()` - インデックスタイプを設定または返します。
 - `metric_type(value)` / `set_metric_type(value)` / `get_metric_type()` - メトリクスタイプを設定または返します。
 - `extra_params(value)` / `set_extra_params(value)` / `get_extra_params()` - 追加パラメーターを設定または返します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    SDK のデフォルト値で初期化された値を作成します。
+
+- `field_name(value)` / `set_field_name(value)` / `get_field_name()`
+
+    フィールド名を設定または返します。
+
+- `index_name(value)` / `set_index_name(value)` / `get_index_name()`
+
+    インデックス名を設定または返します。
+
+- `index_type(value)` / `set_index_type(value)` / `get_index_type()`
+
+    インデックスタイプを設定または返します。
+
+- `metric_type(value)` / `set_metric_type(value)` / `get_metric_type()`
+
+    メトリクスタイプを設定または返します。
+
+- `extra_params(value)` / `set_extra_params(value)` / `get_extra_params()`
+
+    追加パラメーターを設定または返します。
+
+</NextChannel>
 
 ## 例\{#example}
 

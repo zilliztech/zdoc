@@ -55,9 +55,21 @@ ListRefreshExternalCollectionJobsResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `jobs()` (*&[RefreshExternalCollectionJobInfo]*) -
 
     リフレッシュジョブです。詳細は、[RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo) を参照してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `jobs()` (*&[RefreshExternalCollectionJobInfo]*)
+
+    リフレッシュジョブです。詳細は、[RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo) を参照してください。
+
+</NextChannel>
 
 ## 例\{#example}
 

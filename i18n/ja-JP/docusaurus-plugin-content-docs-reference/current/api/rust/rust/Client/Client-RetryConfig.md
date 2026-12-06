@@ -45,12 +45,44 @@ use milvus::v2::types::RetryConfig;
 
 各フィールドには、所有権を消費するセッター、可変セッター、ゲッターがあります。
 
+<NextChannel action="exclude">
+
 - `max_attempts(mut self, value: u32) -> Self` — 最大試行回数を設定します。`set_max_attempts(&mut self, value)` および `get_max_attempts() -> u32` も使用できます。
 - `max_retry_timeout(mut self, value: Duration) -> Self` — 再試行の最大実時間を設定します。`set_max_retry_timeout(&mut self, value)` および `get_max_retry_timeout() -> Duration` も使用できます。
 - `initial_backoff(mut self, value: Duration) -> Self` — 2 回目の試行までの待機時間を設定します。`set_initial_backoff(&mut self, value)` および `get_initial_backoff() -> Duration` も使用できます。
 - `max_backoff(mut self, value: Duration) -> Self` — 試行間の待機時間の上限を設定します。`set_max_backoff(&mut self, value)` および `get_max_backoff() -> Duration` も使用できます。
 - `backoff_multiplier(mut self, value: f64) -> Self` — 待機時間の乗数を設定します。`set_backoff_multiplier(&mut self, value)` および `get_backoff_multiplier() -> f64` も使用できます。
 - `retry_on_rate_limit(mut self, value: bool) -> Self` — レート制限応答を再試行するかどうかを設定します。`set_retry_on_rate_limit(&mut self, value)` および `get_retry_on_rate_limit() -> bool` も使用できます。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `max_attempts(mut self, value: u32) -> Self`
+
+    最大試行回数を設定します。`set_max_attempts(&mut self, value)` および `get_max_attempts() -> u32` も使用できます。
+
+- `max_retry_timeout(mut self, value: Duration) -> Self`
+
+    再試行の最大実時間を設定します。`set_max_retry_timeout(&mut self, value)` および `get_max_retry_timeout() -> Duration` も使用できます。
+
+- `initial_backoff(mut self, value: Duration) -> Self`
+
+    2 回目の試行までの待機時間を設定します。`set_initial_backoff(&mut self, value)` および `get_initial_backoff() -> Duration` も使用できます。
+
+- `max_backoff(mut self, value: Duration) -> Self`
+
+    試行間の待機時間の上限を設定します。`set_max_backoff(&mut self, value)` および `get_max_backoff() -> Duration` も使用できます。
+
+- `backoff_multiplier(mut self, value: f64) -> Self`
+
+    待機時間の乗数を設定します。`set_backoff_multiplier(&mut self, value)` および `get_backoff_multiplier() -> f64` も使用できます。
+
+- `retry_on_rate_limit(mut self, value: bool) -> Self`
+
+    レート制限応答を再試行するかどうかを設定します。`set_retry_on_rate_limit(&mut self, value)` および `get_retry_on_rate_limit() -> bool` も使用できます。
+
+</NextChannel>
 
 ## 例\{#example}
 

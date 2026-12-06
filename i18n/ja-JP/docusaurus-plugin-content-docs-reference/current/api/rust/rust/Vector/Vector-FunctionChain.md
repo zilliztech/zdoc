@@ -38,6 +38,8 @@ pub struct FunctionChain
 
 **メソッド:**
 
+<NextChannel action="exclude">
+
 - `new()` - SDK のデフォルト値で初期化された値を作成します。
 - `name(value)` / `set_name(value)` / `get_name()` - チェーン名を設定または返します。
 - `stage(value)` / `set_stage(value)` / `get_stage()` - 実行ステージを設定または返します。
@@ -47,6 +49,48 @@ pub struct FunctionChain
 - `sort(by, desc, tie_break_col)` - 列による `sort` 操作を追加します。タイブレーク列はオプションです。
 - `limit(limit, offset)` - オプションのオフセットを指定して `limit` 操作を追加します。
 - `validate()` - チェーンを検索リクエストに添付できることを検証します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    SDK のデフォルト値で初期化された値を作成します。
+
+- `name(value)` / `set_name(value)` / `get_name()`
+
+    チェーン名を設定または返します。
+
+- `stage(value)` / `set_stage(value)` / `get_stage()`
+
+    実行ステージを設定または返します。
+
+- `ops(value)` / `set_ops(value)` / `get_ops()`
+
+    順序付けられた操作を設定または返します。
+
+- `add_op(op)`
+
+    `filter` や `merge` など、流暢な便利メソッドでは公開されていない操作用に、生の `FunctionChainOp` を追加します。
+
+- `map(output, expr)`
+
+    式の結果を出力列に書き込む `map` 操作を追加します。
+
+- `sort(by, desc, tie_break_col)`
+
+    列による `sort` 操作を追加します。タイブレーク列はオプションです。
+
+- `limit(limit, offset)`
+
+    オプションのオフセットを指定して `limit` 操作を追加します。
+
+- `validate()`
+
+    チェーンを検索リクエストに添付できることを検証します。
+
+</NextChannel>
 
 ## FunctionChainStage\{#functionchainstage}
 
@@ -189,11 +233,39 @@ pub struct FunctionChainExpr
 
 **メソッド:**
 
+<NextChannel action="exclude">
+
 - `new()` - SDK のデフォルト値で初期化された値を作成します。
 - `name(value)` / `set_name(value)` - 式の名前を設定します。
 - `args(value)` / `set_args(value)` / `add_arg(value)` - 式の引数を設定、返却、または追加します。
 - `params(value)` / `set_params(value)` / `add_param(key, value)` - 式のパラメーターを設定、返却、または追加します。
 - `get_name()` / `get_args()` / `get_params()` - 設定された値を返します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    SDK のデフォルト値で初期化された値を作成します。
+
+- `name(value)` / `set_name(value)`
+
+    式の名前を設定します。
+
+- `args(value)` / `set_args(value)` / `add_arg(value)`
+
+    式の引数を設定、返却、または追加します。
+
+- `params(value)` / `set_params(value)` / `add_param(key, value)`
+
+    式のパラメーターを設定、返却、または追加します。
+
+- `get_name()` / `get_args()` / `get_params()`
+
+    設定された値を返します。
+
+</NextChannel>
 
 ## FunctionChainOp\{#functionchainop}
 
@@ -227,12 +299,44 @@ pub struct FunctionChainOp
 
 **メソッド:**
 
+<NextChannel action="exclude">
+
 - `new()` - SDK のデフォルト値で初期化された値を作成します。
 - `op(value)` / `set_op(value)` / `get_op()` - 操作名を設定または返します。
 - `expr(value)` / `set_expr(value)` / `get_expr()` - 式を設定または返します。
 - `inputs(value)` / `set_inputs(value)` / `add_input(value)` - 入力列を設定、返却、または追加します。
 - `outputs(value)` / `set_outputs(value)` / `add_output(value)` - 出力列を設定、返却、または追加します。
 - `params(value)` / `set_params(value)` / `add_param(key, value)` - 操作のパラメーターを設定、返却、または追加します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    SDK のデフォルト値で初期化された値を作成します。
+
+- `op(value)` / `set_op(value)` / `get_op()`
+
+    操作名を設定または返します。
+
+- `expr(value)` / `set_expr(value)` / `get_expr()`
+
+    式を設定または返します。
+
+- `inputs(value)` / `set_inputs(value)` / `add_input(value)`
+
+    入力列を設定、返却、または追加します。
+
+- `outputs(value)` / `set_outputs(value)` / `add_output(value)`
+
+    出力列を設定、返却、または追加します。
+
+- `params(value)` / `set_params(value)` / `add_param(key, value)`
+
+    操作のパラメーターを設定、返却、または追加します。
+
+</NextChannel>
 
 ## 例\{#example}
 

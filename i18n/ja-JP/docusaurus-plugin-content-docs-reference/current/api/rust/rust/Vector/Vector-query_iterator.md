@@ -78,6 +78,8 @@ QueryIterator
 
 **メソッド:**
 
+<NextChannel action="exclude">
+
 - `next()` (*Result&lt;Option&lt;response::dql::QueryResponse&gt;&gt;*) -
 
     クエリ結果の次のバッチを取得し、使い切った場合は `None` を返します。
@@ -105,6 +107,44 @@ QueryIterator
     - `get_last_element_offset()` (*Option&lt;i64&gt;*) -
 
         最後に返された要素のオフセット（存在する場合）です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `next()` (*Result&lt;Option&lt;response::dql::QueryResponse&gt;&gt;*)
+
+    クエリ結果の次のバッチを取得し、使い切った場合は `None` を返します。
+
+- `close()` (*Result&lt;()&gt;*)
+
+    イテレーターを閉じ、サーバーリソースを解放します。
+
+- `cursor()` (*Option&lt;QueryCursor&gt;*)
+
+    現在のカーソル位置（存在する場合）です。
+
+    - `get_session_ts()` (*u64*)
+
+        カーソルのセッションタイムスタンプです。
+
+    - `get_pk()` (*&QueryCursorPk*)
+
+        最後に返された行の主キーです。指定可能な値は次の通りです:
+
+        - **Int64(i64)**
+
+            主キーは Int64 値です。
+
+        - **VarChar(String)**
+
+            主キーは VarChar 文字列値です。
+
+    - `get_last_element_offset()` (*Option&lt;i64&gt;*)
+
+        最後に返された要素のオフセット（存在する場合）です。
+
+</NextChannel>
 
 ## 例\{#example}
 

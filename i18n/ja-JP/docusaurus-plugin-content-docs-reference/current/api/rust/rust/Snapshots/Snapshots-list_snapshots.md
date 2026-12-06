@@ -55,9 +55,21 @@ ListSnapshotsResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `snapshots()` (*&[String]*) -
 
     スナップショットの名前です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `snapshots()` (*&[String]*)
+
+    スナップショットの名前です。
+
+</NextChannel>
 
 ## 例\{#example}
 

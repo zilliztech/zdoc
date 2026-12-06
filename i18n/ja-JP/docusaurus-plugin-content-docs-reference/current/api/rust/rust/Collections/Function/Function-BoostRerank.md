@@ -24,6 +24,8 @@ pub struct BoostRerank
 
 **メソッド:**
 
+<NextChannel action="exclude">
+
 - `new()` - SDK のデフォルト値で初期化された値を作成します。
 - `name(value)` - 名前を設定し、更新された値を返します。
 - `filter(value)` - ブースト対象の一致が満たす必要があるフィルター式を設定します。
@@ -31,6 +33,40 @@ pub struct BoostRerank
 - `random_score_field(value)` - ランダム化されたスコアに使用するフィールドを設定します。
 - `random_score_seed(value)` - ランダム化されたスコアのシードを設定します。
 - `function(value)` / `set_function(value)` / `get_function()` - 基になる関数を設定または返します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    SDK のデフォルト値で初期化された値を作成します。
+
+- `name(value)`
+
+    名前を設定し、更新された値を返します。
+
+- `filter(value)`
+
+    ブースト対象の一致が満たす必要があるフィルター式を設定します。
+
+- `weight(value)`
+
+    一致するヒットに適用するブーストの重みを設定します。
+
+- `random_score_field(value)`
+
+    ランダム化されたスコアに使用するフィールドを設定します。
+
+- `random_score_seed(value)`
+
+    ランダム化されたスコアのシードを設定します。
+
+- `function(value)` / `set_function(value)` / `get_function()`
+
+    基になる関数を設定または返します。
+
+</NextChannel>
 
 ## 例\{#example}
 

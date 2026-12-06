@@ -111,6 +111,8 @@ CompactResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `compaction_id()` (*i64*) -
 
     Compaction アクションの ID です。
@@ -118,6 +120,20 @@ CompactResponse
 - `plan_count()` (*i64*) -
 
     生成された Compaction プランの数です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `compaction_id()` (*i64*)
+
+    Compaction アクションの ID です。
+
+- `plan_count()` (*i64*)
+
+    生成された Compaction プランの数です。
+
+</NextChannel>
 
 ## 例\{#example}
 

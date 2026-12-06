@@ -48,6 +48,8 @@ ListPrivilegeGroupsResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `groups()` (*&[PrivilegeGroupInfo]*) -
 
     クラスターで定義されている権限グループです。
@@ -59,6 +61,24 @@ ListPrivilegeGroupsResponse
     - `get_privileges()` (*&[String]*) -
 
         グループ内の権限です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `groups()` (*&[PrivilegeGroupInfo]*)
+
+    クラスターで定義されている権限グループです。
+
+    - `get_group_name()` (*&str*)
+
+        権限グループの名前です。
+
+    - `get_privileges()` (*&[String]*)
+
+        グループ内の権限です。
+
+</NextChannel>
 
 ## 例\{#example}
 

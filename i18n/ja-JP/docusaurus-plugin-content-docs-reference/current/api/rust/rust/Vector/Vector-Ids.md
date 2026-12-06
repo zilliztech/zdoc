@@ -37,6 +37,8 @@ pub enum Ids {
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `len()` (*usize*) -
 
     ID の数を返します。
@@ -44,6 +46,20 @@ pub enum Ids {
 - `is_empty()` (*bool*) -
 
     ID が存在しないかどうかを示します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `len()` (*usize*)
+
+    ID の数を返します。
+
+- `is_empty()` (*bool*)
+
+    ID が存在しないかどうかを示します。
+
+</NextChannel>
 
 ## 例\{#example}
 

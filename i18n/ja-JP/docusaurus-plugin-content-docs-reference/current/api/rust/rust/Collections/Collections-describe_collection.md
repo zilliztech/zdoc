@@ -55,9 +55,21 @@ DescribeCollectionResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `description()` (*&CollectionDesc*) -
 
     コレクションの説明です。スキーマ、シャード、パーティション、エイリアス、整合性レベル、プロパティが含まれます。詳細は [CollectionDesc](./Collections-CollectionDesc) を参照してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `description()` (*&CollectionDesc*)
+
+    コレクションの説明です。スキーマ、シャード、パーティション、エイリアス、整合性レベル、プロパティが含まれます。詳細は [CollectionDesc](./Collections-CollectionDesc) を参照してください。
+
+</NextChannel>
 
 ## 例\{#example}
 

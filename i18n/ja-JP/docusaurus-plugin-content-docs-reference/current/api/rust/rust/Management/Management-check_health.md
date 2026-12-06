@@ -50,6 +50,8 @@ CheckHealthResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `is_healthy()`（*bool*） -
 
     サーバーが正常かどうかを示します。
@@ -61,6 +63,24 @@ CheckHealthResponse
 - `quota_states()`（*&[String]*） -
 
     サーバーによって報告される現在のクォータ状態です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `is_healthy()` (*bool*)
+
+    サーバーが正常かどうかを示します。
+
+- `reasons()` (*&[String]*)
+
+    失敗がある場合も含めたヘルスチェックの理由です。
+
+- `quota_states()` (*&[String]*)
+
+    サーバーによって報告される現在のクォータ状態です。
+
+</NextChannel>
 
 ## 例\{#example}
 

@@ -48,9 +48,21 @@ ListDatabasesResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `database_names()` (*&[String]*) -
 
     データベースの名前です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `database_names()` (*&[String]*)
+
+    データベースの名前です。
+
+</NextChannel>
 
 ## 例\{#example}
 

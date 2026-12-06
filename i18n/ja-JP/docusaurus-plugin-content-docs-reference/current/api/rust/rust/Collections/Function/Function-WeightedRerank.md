@@ -24,9 +24,29 @@ pub struct WeightedRerank
 
 **メソッド:**
 
+<NextChannel action="exclude">
+
 - `new()` - SDK のデフォルト値で初期化された値（重みが空の重み付きリランカー）を作成します。
 - `weights(value)` - 各サブリクエストの重みを設定し、更新された値を返します。
 - `function(value)` / `set_function(value)` / `get_function()` - 基になる関数を設定または返します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `new()`
+
+    SDK のデフォルト値で初期化された値（重みが空の重み付きリランカー）を作成します。
+
+- `weights(value)`
+
+    各サブリクエストの重みを設定し、更新された値を返します。
+
+- `function(value)` / `set_function(value)` / `get_function()`
+
+    基になる関数を設定または返します。
+
+</NextChannel>
 
 ## 例\{#example}
 

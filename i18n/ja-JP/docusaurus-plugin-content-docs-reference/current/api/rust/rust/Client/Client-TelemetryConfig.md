@@ -44,11 +44,39 @@ use milvus::v2::types::TelemetryConfig;
 
 各フィールドには、所有権を消費するセッター、可変セッター、およびゲッターがあります。
 
+<NextChannel action="exclude">
+
 - `enabled(mut self, enabled: bool) -> Self` — 接続の開始時にテレメトリーを有効または無効にします。`set_enabled(&mut self, enabled)` と `is_enabled() -> bool` も使用できます。
 - `heartbeat_interval(mut self, interval: Duration) -> Self` — ハートビートの間隔を設定します。`set_heartbeat_interval(&mut self, interval)` と `get_heartbeat_interval() -> Duration` も使用できます。
 - `sampling_rate(mut self, rate: f64) -> Self` — 操作のサンプリングレートを設定し、`0.0..=1.0` にクランプします。`set_sampling_rate(&mut self, rate)` と `get_sampling_rate() -> f64` も使用できます。
 - `error_max_count(mut self, count: usize) -> Self` — 保持する直近のエラーの最大数を設定します。`set_error_max_count(&mut self, count)` と `get_error_max_count() -> usize` も使用できます。
 - `client_id(mut self, client_id: impl Into<String>) -> Self` — 安定したクライアント識別子を固定します。`set_client_id(&mut self, client_id)` と `get_client_id() -> &str` も使用できます。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `enabled(mut self, enabled: bool) -> Self`
+
+    接続の開始時にテレメトリーを有効または無効にします。`set_enabled(&mut self, enabled)` と `is_enabled() -> bool` も使用できます。
+
+- `heartbeat_interval(mut self, interval: Duration) -> Self`
+
+    ハートビートの間隔を設定します。`set_heartbeat_interval(&mut self, interval)` と `get_heartbeat_interval() -> Duration` も使用できます。
+
+- `sampling_rate(mut self, rate: f64) -> Self`
+
+    操作のサンプリングレートを設定し、`0.0..=1.0` にクランプします。`set_sampling_rate(&mut self, rate)` と `get_sampling_rate() -> f64` も使用できます。
+
+- `error_max_count(mut self, count: usize) -> Self`
+
+    保持する直近のエラーの最大数を設定します。`set_error_max_count(&mut self, count)` と `get_error_max_count() -> usize` も使用できます。
+
+- `client_id(mut self, client_id: impl Into<String>) -> Self`
+
+    安定したクライアント識別子を固定します。`set_client_id(&mut self, client_id)` と `get_client_id() -> &str` も使用できます。
+
+</NextChannel>
 
 ## 例\{#example}
 

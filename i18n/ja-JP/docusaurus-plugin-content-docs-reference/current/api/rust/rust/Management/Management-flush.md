@@ -61,6 +61,8 @@ FlushResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `database_name()` (*&str*) -
 
     フラッシュされたコレクションを保持するデータベースです。
@@ -72,6 +74,24 @@ FlushResponse
 - `flush_timestamps()` (*&HashMap&lt;String, u64&gt;*) -
 
     コレクションごとのフラッシュタイムスタンプです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `database_name()` (*&str*)
+
+    フラッシュされたコレクションを保持するデータベースです。
+
+- `segment_ids()` (*&HashMap&lt;String, Vec&lt;i64&gt;&gt;*)
+
+    フラッシュされた各コレクションで生成されたセグメント ID です。
+
+- `flush_timestamps()` (*&HashMap&lt;String, u64&gt;*)
+
+    コレクションごとのフラッシュタイムスタンプです。
+
+</NextChannel>
 
 ## 例\{#example}
 

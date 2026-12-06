@@ -57,6 +57,8 @@ GetCollectionStatsResponse
 
 **メソッド：**
 
+<NextChannel action="exclude">
+
 - `name()` (*&str*) -
 
     統計情報の対象となるコレクションの名前です。
@@ -68,6 +70,24 @@ GetCollectionStatsResponse
 - `statistics()` (*&HashMap&lt;String, String&gt;*) -
 
     完全なキーと値の統計情報マップです。存在する場合は、サーバーから報告された行数も含まれます。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `name()` (*&str*)
+
+    統計情報の対象となるコレクションの名前です。
+
+- `row_count()` (*Option&lt;i64&gt;*)
+
+    存在する場合は、サーバーから報告された行数です。
+
+- `statistics()` (*&HashMap&lt;String, String&gt;*)
+
+    完全なキーと値の統計情報マップです。存在する場合は、サーバーから報告された行数も含まれます。
+
+</NextChannel>
 
 ## 例\{#example}
 
