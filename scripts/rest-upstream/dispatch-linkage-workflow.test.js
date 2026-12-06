@@ -87,6 +87,27 @@ test('the refresh workflow gates on one open refresh PR per source before any pa
   assert.match(refreshSource, /git push "https:\/\/x-access-token:\$\{REST_UPSTREAM_REFRESH_PAT\}@github\.com/)
 })
 
+// Dispatch inputs are untrusted strings. A run block that substitutes them
+// with ${{ inputs.* }} lets a quote break out of the generated shell and run
+// before the commit/delivery steps, so every input must arrive through env.
+test('the refresh workflow passes dispatch inputs to the shell through env only', () => {
+  const refreshJob = refresh.jobs.refresh
+  const validate = stepNamed(refreshJob, 'Validate dispatch inputs')
+  assert.equal(validate.env.BASE_REF, '${{ inputs.base_ref }}')
+  assert.doesNotMatch(validate.run, /\$\{\{ inputs\./)
+  assert.match(validate.run, /test "\$BASE_REF" = 'master'/)
+
+  const staging = stepNamed(refreshJob, 'Prepare agent staging')
+  assert.equal(staging.env.SOURCE, '${{ inputs.source }}')
+  assert.doesNotMatch(staging.run, /\$\{\{ inputs\./)
+  assert.match(staging.run, /--source "\$SOURCE"/)
+
+  const delivery = stepNamed(refreshJob, 'Open the refresh pull request')
+  assert.equal(delivery.env.BASE_REF, '${{ inputs.base_ref }}')
+  assert.doesNotMatch(delivery.run, /\$\{\{ inputs\./)
+  assert.match(delivery.run, /--base "\$BASE_REF"/)
+})
+
 // The shared single status rule (design/14 §3.3): the scan step delegates the
 // card status to reportStatus, so an unmanaged release track also fails it.
 test('the scan step delegates the card status to the shared reportStatus rule', () => {
