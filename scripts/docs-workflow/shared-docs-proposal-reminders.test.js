@@ -114,8 +114,20 @@ test('ledgerReadFailure separates a missing file from every other read failure',
     assert.deepEqual(ledgerReadFailure({ status: 1, stderr: 'gh: API rate limit exceeded (HTTP 403)\n' }), {
         error: 'gh: API rate limit exceeded (HTTP 403)',
     })
+    // A real spawn failure carries `status: null`, not `undefined`.
+    assert.deepEqual(ledgerReadFailure({ status: null, code: 'ENOENT', message: 'spawnSync gh ENOENT' }), {
+        error: 'spawnSync gh ENOENT',
+    })
     assert.deepEqual(ledgerReadFailure({ code: 'ENOENT', message: 'spawnSync gh ENOENT' }), {
         error: 'spawnSync gh ENOENT',
+    })
+    // A 404 for the ref (deleted branch) is a read failure, not an absent ledger.
+    assert.deepEqual(ledgerReadFailure({ status: 1, stderr: 'gh: No commit found for the ref gone (HTTP 404)\n' }), {
+        error: 'gh: No commit found for the ref gone (HTTP 404)',
+    })
+    // Prose "not found" inside a 5xx body must not be read as an absent ledger.
+    assert.deepEqual(ledgerReadFailure({ status: 1, stderr: 'gh: resource not found (HTTP 502)\n' }), {
+        error: 'gh: resource not found (HTTP 502)',
     })
     assert.equal(Object.hasOwn(ledgerReadFailure({ status: 1, stderr: 'gh: Bad credentials (HTTP 401)\n' }), 'absent'), false)
 })

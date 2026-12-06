@@ -86,18 +86,24 @@ function classifyBranch(headRefName) {
 }
 
 /**
- * Map a failed `gh api` read to the reminder's vocabulary. A 404 means the branch has no
- * adjudication ledger yet — the lanes only commit one after the first accepted proposal — so the
- * PR has no recorded decision rather than an unreadable one; every other failure leaves the
- * ledger genuinely unreadable.
+ * Map a failed `gh api` read to the reminder's vocabulary. A 404 for the file itself means the
+ * branch has no adjudication ledger yet — the lanes only commit one after the first accepted
+ * proposal — so the PR has no recorded decision rather than an unreadable one. Every other
+ * failure, including a ref that no longer resolves, leaves the ledger genuinely unreadable.
  */
 function ledgerReadFailure(error) {
     const stderr = String(error?.stderr ?? '')
     const status = error?.status
-    if (status === 1 && /\bHTTP 404\b|Not Found/i.test(stderr)) return { absent: true }
     const detail = stderr.trim().split('\n').filter(Boolean).pop()
+    // `gh api` prints `(HTTP 404)` for every API 404 and exits 1. A missing ledger file is exactly
+    // that; a deleted head ref reports the same code with `No commit found for the ref`, which is
+    // a read failure. Do not match the prose "not found": a 5xx body may contain it.
+    if (status === 1 && /\(HTTP 404\)/.test(stderr) && !/No commit found for the ref/i.test(stderr)) {
+        return { absent: true }
+    }
+    // A spawn failure (no gh on PATH, timeout) has `status: null`, not `undefined`.
     return {
-        error: detail || (status === undefined ? String(error?.message ?? error) : `gh exited ${status}`),
+        error: detail || (status == null ? String(error?.message ?? error) : `gh exited ${status}`),
     }
 }
 
