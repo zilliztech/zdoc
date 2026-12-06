@@ -20,6 +20,14 @@ on:
         description: Successful read-only upstream update run to use for a batch Draft
         type: string
         required: false
+      page:
+        description: Optional shared Guides page ID for a manual pilot run (defaults to json-field-overview)
+        type: string
+        required: false
+      source_sha:
+        description: Optional 40-char milvus-docs commit SHA on the tracking branch to target
+        type: string
+        required: false
   pull_request:
     branches: [master]
     paths:
@@ -69,6 +77,7 @@ jobs:
       status: ${{ steps.discover.outputs.status }}
       observation: ${{ steps.discover.outputs.observation }}
       history_verified: ${{ steps.discover.outputs.history_verified }}
+      has_retired_prs: ${{ steps.retired.outputs.has_retired_prs }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -78,13 +87,27 @@ jobs:
         name: Check upstream pins and open updates
         env:
           GH_TOKEN: ${{ github.token }}
+          PILOT_PAGE: ${{ inputs.page }}
+          PILOT_SOURCE_SHA: ${{ inputs.source_sha }}
         run: |
           set -euo pipefail
+          if [[ -n "${PILOT_PAGE:-}" ]]; then
+            [[ "$PILOT_PAGE" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo 'Invalid page ID.' >&2; exit 1; }
+          fi
+          if [[ -n "${PILOT_SOURCE_SHA:-}" ]]; then
+            [[ "$PILOT_SOURCE_SHA" =~ ^[0-9a-f]{40}$ && ! "$PILOT_SOURCE_SHA" =~ ^0{40}$ ]] || { echo 'Invalid source commit SHA.' >&2; exit 1; }
+          fi
           node scripts/docs-workflow/shared-guides-update/discover.mjs > "$RUNNER_TEMP/discovery.json"
           jq -ec --arg sha "$GITHUB_SHA" '.master == $sha and (.status == "candidate" or .status == "held" or .status == "unchanged")' "$RUNNER_TEMP/discovery.json"
           jq -cr '"observation=" + tojson, "status=" + .status, "history_verified=" + (.historyVerified | tostring)' \
             "$RUNNER_TEMP/discovery.json" >> "$GITHUB_OUTPUT"
           jq -r '"Discovery: " + .status + " " + (.reasons | join(", "))' "$RUNNER_TEMP/discovery.json" >> "$GITHUB_STEP_SUMMARY"
+      - id: retired
+        name: Check retired pages with open upstream-update PRs
+        if: steps.discover.outputs.history_verified == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/docs-workflow/shared-guides-update/discover.mjs --check-retired
 
   history_checkpoint:
     needs: [discover, preview_batch]
@@ -136,6 +159,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DISCOVERY_JSON: ${{ needs.discover.outputs.observation }}
+          PILOT_PAGE: ${{ inputs.page }}
+          PILOT_SOURCE_SHA: ${{ inputs.source_sha }}
           PROFILE_RECEIPT: ${{ steps.profile.outputs.evidence }}
           PROFILE_SHA256: ${{ steps.profile.outputs.sha256 }}
         run: python3 -B scripts/docs-workflow/shared-guides-update/prepare.py
@@ -183,9 +208,11 @@ jobs:
     permissions:
       contents: read
       actions: read
+      pull-requests: read
     outputs:
       status: ${{ steps.fetch.outputs.status }}
       history_verified: ${{ steps.history.outputs.history_verified }}
+      has_retired_prs: ${{ steps.retired.outputs.has_retired_prs }}
       session: ${{ steps.fetch.outputs.session }}
       dev_sha: ${{ steps.fetch.outputs.dev_sha }}
       source_sha: ${{ steps.fetch.outputs.source_sha }}
@@ -199,7 +226,9 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$CREATE_DRAFT" == true ]]; then
-            [[ "$ACCEPTED_RUN_ID" =~ ^[1-9][0-9]*$ ]] || { echo 'Supply the successful read-only batch run ID.' >&2; exit 1; }
+            if [[ -n "$ACCEPTED_RUN_ID" ]]; then
+              [[ "$ACCEPTED_RUN_ID" =~ ^[1-9][0-9]*$ ]] || { echo 'Supply the successful read-only batch run ID.' >&2; exit 1; }
+            fi
           else
             [[ -z "$ACCEPTED_RUN_ID" ]] || { echo 'Leave the accepted run ID empty for qualification.' >&2; exit 1; }
           fi
@@ -213,6 +242,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/docs-workflow/shared-guides-update/discover.mjs --batch-history
+      - id: retired
+        name: Check retired pages with open upstream-update PRs
+        if: (github.event_name == 'schedule' || inputs.create_draft) && steps.history.outputs.history_verified == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/docs-workflow/shared-guides-update/discover.mjs --check-retired
+      - name: Require accepted run ID or retired PRs for batch write
+        if: github.event_name == 'workflow_dispatch' && inputs.create_draft && inputs.accepted_run_id == ''
+        env:
+          HAS_RETIRED_PRS: ${{ steps.retired.outputs.has_retired_prs }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$HAS_RETIRED_PRS" == true ]] || { echo 'Supply the successful read-only batch run ID.' >&2; exit 1; }
       - id: fetch
         if: (github.event_name == 'schedule' && steps.history.outputs.history_verified == 'true') || (github.event_name == 'workflow_dispatch' && !inputs.create_draft)
         env:
@@ -383,7 +426,7 @@ jobs:
         run: echo 'Read-only batch handoff uploaded.'
 
   write:
-    needs: [prepare, prepare_batch, preview_batch, history_checkpoint]
+    needs: [discover, prepare, prepare_batch, preview_batch, history_checkpoint]
     if: >-
       !cancelled() &&
       github.repository_id == '660446555' && github.repository == 'zilliztech/zdoc' &&
@@ -396,7 +439,15 @@ jobs:
           github.event_name == 'schedule' && github.ref_protected) ||
         (needs.preview_batch.result == 'success' && needs.prepare_batch.result == 'skipped' &&
           needs.preview_batch.outputs.history_verified == 'true' && needs.history_checkpoint.result == 'success' &&
-          github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft && github.ref_protected)
+          github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft && inputs.accepted_run_id != '' && github.ref_protected) ||
+        (needs.history_checkpoint.result == 'success' && github.ref_protected && (
+          (needs.preview_batch.result == 'success' && needs.preview_batch.outputs.history_verified == 'true' &&
+            needs.preview_batch.outputs.has_retired_prs == 'true' &&
+            (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft))) ||
+          (needs.discover.result == 'success' && needs.discover.outputs.history_verified == 'true' &&
+            needs.discover.outputs.has_retired_prs == 'true' &&
+            github.event_name == 'workflow_dispatch' && inputs.scope == 'pilot' && inputs.create_draft)
+        ))
       )
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -405,7 +456,7 @@ jobs:
       contents: write
       pull-requests: write
     env:
-      SHARED_GUIDES_WRITER_MODE: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.scope == 'batch')) && 'batch' || 'pilot' }}
+      SHARED_GUIDES_WRITER_MODE: ${{ (needs.prepare.result == 'success' && needs.prepare.outputs.status == 'prepared') && 'pilot' || ((needs.prepare_batch.result == 'success' && needs.prepare_batch.outputs.status == 'prepared') || (github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.accepted_run_id != '')) && 'batch' || 'retire' }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -427,6 +478,9 @@ jobs:
         name: Recheck inputs and create the draft
         env:
           GH_TOKEN: ${{ github.token }}
+          PILOT_PAGE: ${{ inputs.page }}
+          PILOT_SOURCE_SHA: ${{ inputs.source_sha }}
+          HAS_RETIRED_PRS: ${{ needs.preview_batch.outputs.has_retired_prs == 'true' || needs.discover.outputs.has_retired_prs == 'true' }}
           REPORT_ARTIFACT_ID: ${{ needs.prepare.outputs.report_artifact_id }}
           PREPARE_ARTIFACT_ID: ${{ needs.prepare.outputs.artifact_id }}
           PREPARE_ARTIFACT_DIGEST: ${{ needs.prepare.outputs.artifact_digest }}

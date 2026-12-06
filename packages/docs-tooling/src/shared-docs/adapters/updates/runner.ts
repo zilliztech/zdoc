@@ -20,7 +20,8 @@ import { GitHubReads, type ReadonlyGitHub } from './github'
 export interface UpdateOptions { sharedDocs: string; repo: string; dev: string; out: string; mode?: string; masterSha?: string; devSha?: string;
   sourceSha?: string; comparisonMasterSha?: string; pages?: string; lifecyclePage?: string; proveIndependentPage?: boolean; evidenceRun?: string; evidenceZip?: string }
 export interface UpdateDependencies { fetcher?: ImageFetcher; github?: ReadonlyGitHub;
-  fetchProducerContext?: FetchProducerContext; clock?: { kind: 'offline-replay'; now: number }; policy?: LifecyclePolicy }
+  fetchProducerContext?: FetchProducerContext; clock?: { kind: 'offline-replay'; now: number }; policy?: LifecyclePolicy;
+  lifecycleEvidence?: LifecycleEvidence }
 export class UpdateArgumentError extends Error {}
 class ConfigurationContentError extends Error {
   constructor(readonly diagnostics: SharedDocsError[]) { super('Invalid group configuration') }
@@ -93,12 +94,14 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
         }
       }
       catch (error) { errors.push({ message: `Lifecycle infrastructure: ${String(error)}` }); evidence = { reasons: ['EVIDENCE_INFRASTRUCTURE_FAILURE'], records: [], identity: {} } }
+    } else if (dependencies.lifecycleEvidence) {
+      evidence = dependencies.lifecycleEvidence
     }
     // The method is success-only evidence; final requested-page classification
     // still has to verify freshness and the configured output targets.
-    producerAuthentication = evidence.identity.producerAuthentication
-    delete evidence.identity.producerAuthentication
-    pins.lifecycle = { ...evidence.identity, reasons: evidence.reasons, generatedAt: evidence.generatedAt }
+    const { producerAuthentication: extractedAuth, ...lifecycleIdentity } = evidence.identity
+    producerAuthentication = extractedAuth
+    pins.lifecycle = { ...lifecycleIdentity, reasons: evidence.reasons, generatedAt: evidence.generatedAt }
     const first = options.proveIndependentPage && !options.pages ? inventory.find(item => item.pageId === options.lifecyclePage) : undefined
     const order = first ? [first, ...inventory.filter(item => item !== first)] : inventory
     const members = first ? [...configuration.sharedDocs.pages].flatMap(([pageId, item]) => item.config.publish.map(target => ({pageId, ...target}))) : []
@@ -110,6 +113,14 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
       if (!page) continue
       item.lifecycle = classifyLifecycle(evidence, item.pageId, page.config.publish, dependencies.clock?.now ?? Date.now(), pins.policy)
       if (!item.selected) { item.status = 'not-selected'; continue }
+      if (item.lifecycle.state === 'retire') {
+        item.status = 'retired'
+        item.proposedNext = null
+        item.futureEligible = false
+        item.reasons = ['LIFECYCLE_RETIRE', item.lifecycle.retireReason === 'record-deleted' ? 'RECORD_DELETED' : 'RETIRE_IN_NEXT']
+        if (item === first) scope = { independent: true, peers: new Set() }
+        continue
+      }
       try {
         const lock = parseLock(page.lockYaml)
         if ('errors' in lock) { item.status = 'content-failure'; item.errors = lock.errors; continue }
