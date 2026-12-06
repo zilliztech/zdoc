@@ -105,16 +105,21 @@ jobs:
       # The refresh flow only targets master-owned fragments today, and the
       # single source is read from the lock rather than trusted from the input:
       # a dispatch with a typo must fail here, not open a PR against a branch
-      # that cannot carry the bump.
+      # that cannot carry the bump. Inputs reach the shell through env, never
+      # interpolated into the script: an input containing a quote must not be
+      # able to break out and run before the commit/delivery steps.
       - name: Validate dispatch inputs
+        env:
+          BASE_REF: ${{ inputs.base_ref }}
+          SOURCE: ${{ inputs.source }}
         run: |
-          test '${{ inputs.base_ref }}' = 'master' || {
-            echo "base_ref must be 'master' (got '${{ inputs.base_ref }}')" >&2
+          test "$BASE_REF" = 'master' || {
+            echo "base_ref must be 'master' (got '$BASE_REF')" >&2
             exit 1
           }
           expected=$(node -p "require('./packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-lock.json').sources[0].id")
-          test '${{ inputs.source }}' = "$expected" || {
-            echo "source must be '$expected' (got '${{ inputs.source }}')" >&2
+          test "$SOURCE" = "$expected" || {
+            echo "source must be '$expected' (got '$SOURCE')" >&2
             exit 1
           }
 

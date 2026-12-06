@@ -82,9 +82,14 @@ test('the refresh workflow accepts the uniform dispatch inputs and validates the
   assert.equal(inputs.draft_pr.default, true)
 
   const validate = stepNamed(jobs.refresh, 'Validate dispatch inputs')
-  assert.match(validate.run, /test '\$\{\{ inputs\.base_ref \}\}' = 'master'/)
+  // Inputs reach the shell through env, never interpolated into the script: a
+  // quote in the input must not be able to run code before the delivery steps.
+  assert.equal(validate.env.BASE_REF, '${{ inputs.base_ref }}')
+  assert.equal(validate.env.SOURCE, '${{ inputs.source }}')
+  assert.doesNotMatch(validate.run, /\$\{\{ inputs\./)
+  assert.match(validate.run, /test "\$BASE_REF" = 'master'/)
   assert.match(validate.run, /sources\[0\]\.id/)
-  assert.match(validate.run, /test '\$\{\{ inputs\.source \}\}' = "\$expected"/)
+  assert.match(validate.run, /test "\$SOURCE" = "\$expected"/)
 })
 
 test('the refresh gate keys on the source slug and the delivery names the same branch', () => {
