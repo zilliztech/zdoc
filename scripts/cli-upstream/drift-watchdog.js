@@ -27,15 +27,16 @@ const {
 } = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'cli', 'upstream', 'cliUpstreamRelease'))
 
 const DEFAULT_LOCK = path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'cli', 'meta', 'upstream', 'cli-upstream-lock.json')
+// The probe reads a status as data (404 = the pin is gone), so it takes the
+// shared reader's unchecked request; the lane's headers and error code stay.
+const {githubFetch} = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'github'))
 
 function fail(code, message) {
     throw new Error(`${code}: ${message}`)
 }
 
 async function pinExists(fetchImpl, {repository, commit, token}) {
-    const headers = {Accept: 'application/vnd.github+json'}
-    if (token) headers.Authorization = `Bearer ${token}`
-    const response = await fetchImpl(`${GITHUB_API}/repos/${repository}/commits/${commit}`, {headers})
+    const response = await githubFetch(fetchImpl, `${GITHUB_API}/repos/${repository}/commits/${commit}`, token)
     if (response.status === 404) return false
     if (!response.ok) fail('CLI_UPSTREAM_GITHUB_API_FAILED', `commit ${commit} -> ${response.status}`)
     return true
