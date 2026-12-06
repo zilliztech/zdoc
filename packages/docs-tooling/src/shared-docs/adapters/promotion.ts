@@ -24,8 +24,8 @@ import { GitMilvusDocsReader } from './git-milvus-docs-reader'
 import { RealMd2md } from './md2md'
 import { createZdocContentReader } from './zdoc-content'
 import type { ZdocContentReader } from './zdoc-content'
-import { classifyPromotion, decidePromotion, promotionPageId, selectPromotionPages } from '../core/promotion'
-import type { JenkinsUatPreview, JenkinsUatPromotionResult, PromotionEdit, PromotionPage, PromotionPageCheck, PromotionPreview, PromotionResult, PromotionViewCheck, ReplayUatRelease, UatEvidencePreview, UatEvidencePromotionResult, UatPromotionPage } from '../core/promotion'
+import { classifyPromotion, decidePromotion, previewNotices, promotionPageId, selectPromotionPages } from '../core/promotion'
+import type { JenkinsUatPreview, JenkinsUatPromotionResult, PromotionEdit, PromotionNotice, PromotionPage, PromotionPageCheck, PromotionPreview, PromotionResult, PromotionViewCheck, ReplayUatRelease, UatEvidencePreview, UatEvidencePromotionResult, UatPromotionPage } from '../core/promotion'
 import { canonicalBytes, compareUtf8, parseStrictJson } from '../core/updates/canonical'
 import { guidesSnapshotPath } from './guides-snapshot'
 import type { JenkinsEvidenceReader } from './jenkins-promotion-evidence'
@@ -177,7 +177,15 @@ interface PageReplay {
 export async function collectPromotionPreview(input: PromotionInputs, scratch: string) {
   const uat = await readReplayRecord(input.record)
   const { baseline, pages, pageReplays, track } = await collectPinnedPromotion(input, uat, scratch)
-  const preview: PromotionPreview = { schema_version: 1, observation: 'replay', status: 'preview', uat, baseline, pages }
+  const preview: PromotionPreview = {
+    schema_version: 1,
+    observation: 'replay',
+    status: 'preview',
+    uat,
+    baseline,
+    pages,
+    notices: previewNotices(pages),
+  }
   return { preview, pageReplays, devSha: baseline.dev, track }
 }
 
@@ -697,8 +705,8 @@ const evidenceHonesty = () => ({
 
 function evidencePreview(input: { build: string; page?: string }) {
   return input.page !== undefined
-    ? { schema_version: 1 as const, status: 'paused' as const, build: input.build, page: input.page, comparison: { status: 'not-run' as const }, ...evidenceHonesty() }
-    : { schema_version: 1 as const, status: 'paused' as const, build: input.build, pages: [] as UatPromotionPage[], ...evidenceHonesty() }
+    ? { schema_version: 1 as const, status: 'paused' as const, build: input.build, page: input.page, comparison: { status: 'not-run' as const }, notices: [] as PromotionNotice[], ...evidenceHonesty() }
+    : { schema_version: 1 as const, status: 'paused' as const, build: input.build, pages: [] as UatPromotionPage[], notices: [] as PromotionNotice[], ...evidenceHonesty() }
 }
 
 export type UatEvidenceEnvironment = {
@@ -794,12 +802,18 @@ async function compareEvidencePreview(
       report.baseline = baseline
       pinnedTrack = track
       const [page] = pages
-      if (page.status === 'blocked') throw new Error(page.reason)
+      if (page.status === 'blocked') {
+        if (page.reason === 'Page must be active in UAT and at the current dev baseline' || page.reason === 'Current Guides configuration is missing') {
+          report.notices = [{ code: 'PROMOTE_PAGE_NOT_FOUND', page: report.page, message: `${report.page}: ${page.reason}` }]
+        }
+        throw new Error(page.reason)
+      }
       if (!hasAllEnglishTargets(page.targets)) {
         throw new Error('A UAT evidence preview requires both English Cloud and BYOC targets')
       }
       if (page.status === 'unnecessary') {
         report.comparison = { status: 'unnecessary', lock: page.lock!, deployedNext: page.acceptedNext! }
+        report.notices = [{ code: 'PROMOTE_NOTHING_TO_DO', page: report.page, message: `${report.page}: No promotion needed` }]
       } else {
         const replay = pageReplays.get(report.page)!
         const { outcomes } = await compareUatPages(input, [{ page, replay }], baseline.dev, scratch)
@@ -812,6 +826,7 @@ async function compareEvidencePreview(
       report.baseline = evaluated.baseline
       pinnedTrack = evaluated.track
       report.pages = evaluated.pages
+      report.notices = previewNotices(evaluated.pages)
     }
   } catch (error) {
     if ('page' in report) {
@@ -940,6 +955,7 @@ export async function prepareUatEvidencePromotion(
     selected: [],
     pages: [],
     reasons: [],
+    notices: [],
     ...evidenceHonesty(),
   }
   return prepareEvidencePromotion(input, result, '--uat-build', async () => {
@@ -974,6 +990,7 @@ export async function prepareJenkinsUatPromotion(
     selected: [],
     pages: [],
     reasons: [],
+    notices: [],
     ...evidenceHonesty(),
   }
   return prepareEvidencePromotion(input, result, '--jenkins-build', async () => {
@@ -1049,6 +1066,7 @@ async function prepareEvidencePromotion<T extends UatEvidencePromotionResult | J
     status: 'preview',
     build: input.build,
     pages: evaluated.pages,
+    notices: previewNotices(evaluated.pages),
     ...evidenceHonesty(),
     observation: result.observation,
     deployment: observed.deployment,
@@ -1062,6 +1080,7 @@ async function prepareEvidencePromotion<T extends UatEvidencePromotionResult | J
   const selection = selectPromotionPages(freshPreview, input.selection)
   result.selected = input.selection === 'all-eligible' ? selection.pages.map(page => page.page) : [...input.selection].sort(compareUtf8)
   result.reasons = selection.reasons
+  result.notices = selection.notices
   if (selection.reasons.length) {
     result.status = 'paused'
     return { result }
@@ -1152,12 +1171,12 @@ export async function preparePromotion(input: PromotionInputs & { previewPath: s
         ? 'Prepare requires a replay preview, not a uat-evidence preview. Pass --uat-build instead.'
         : 'Prepare requires a replay preview.'
     const result: PromotionResult = { schema_version: 1, observation: 'replay', status: 'paused', previewSha256: sha256(bytes),
-      selected: [], pages: [], reasons: [reason] }
+      selected: [], pages: [], reasons: [reason], notices: [] }
     return { result }
   }
   const { preview, pageReplays, devSha, track } = await collectPromotionPreview(input, scratch)
   const result: PromotionResult = { schema_version: 1, observation: 'replay', status: 'paused', previewSha256: sha256(bytes),
-    uat: preview.uat, baseline: preview.baseline, selected: [], pages: [], reasons: [] }
+    uat: preview.uat, baseline: preview.baseline, selected: [], pages: [], reasons: [], notices: [] }
   if (!isDeepStrictEqual(prior, preview)) {
     result.reasons.push('Preview no longer matches the independently read release, baseline, and page evidence. Run preview again before preparing.')
     return { result }
@@ -1165,6 +1184,7 @@ export async function preparePromotion(input: PromotionInputs & { previewPath: s
   const selection = selectPromotionPages(preview, input.selection)
   result.selected = input.selection === 'all-eligible' ? selection.pages.map(page => page.page) : [...input.selection].sort(compareUtf8)
   result.reasons = selection.reasons
+  result.notices = selection.notices
   if (selection.reasons.length || !selection.pages.length) {
     result.status = decidePromotion([], result.reasons)
     return { result }

@@ -1898,6 +1898,25 @@
       "reason": "Scheduled and manual batch updates and the manual single-page update share one writer and create at most one signed Draft PR per eligible run. Manual batch qualification independently verifies observed evidence using read-only permissions."
     },
     {
+      "id": "shared-guides-promote",
+      "paths": [
+        ".github/workflows/shared-docs-promote-guides.yml",
+        "scripts/docs-workflow/shared-guides-promote/**"
+      ],
+      "focusedTests": [
+        "node --test scripts/docs-workflow/shared-guides-promote/workflow.test.mjs",
+        "pnpm exec vitest run packages/docs-tooling/src/shared-docs/testing/promotion.test.ts packages/docs-tooling/src/shared-docs/testing/promotion-lifecycle.test.ts packages/docs-tooling/src/shared-docs/spec/coverage.test.ts"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm typecheck",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The Guides promotion workflow splits read-only preview/prepare from write-only single-PR handoff, enforces collaborator write permission, authenticates handoff artifacts by ID and SHA-256 digest, pauses on existing open promotion PRs or master drift, and surfaces PROMOTE_PAGE_NOT_FOUND and PROMOTE_NOTHING_TO_DO as non-error summary notices."
+    },
+    {
       "id": "shared-docs-pr-workflows",
       "paths": [
         "packages/docs-tooling/src/shared-docs/adapters/detect-groups.cjs",

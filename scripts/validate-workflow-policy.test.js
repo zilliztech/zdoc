@@ -4006,3 +4006,40 @@ test('setup-node jobs install pnpm before the package-manager cache probe', () =
     fs.rmSync(directory, {recursive: true, force: true})
   }
 })
+
+test('shared-docs-promote-guides policy rejects trigger, dry_run, privilege-split, pinning, and writer mutations', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'shared-guides-promote-policy-'))
+  const file = 'shared-docs-promote-guides.yml'
+  const original = fs.readFileSync(path.join('.github/workflows', file), 'utf8')
+  const mutateObject = mutate => source => {
+    const parsed = yaml.load(source)
+    mutate(parsed)
+    return yaml.dump(parsed, {lineWidth: -1, noRefs: true})
+  }
+  const cases = [
+    [mutateObject(w => { w.on.schedule = [{cron: '0 0 * * *'}] }), 'exclusively by workflow_dispatch'],
+    [mutateObject(w => { w.on.workflow_dispatch.inputs.dry_run.default = false }), 'dry_run defaulting to true'],
+    [mutateObject(w => { w.permissions.contents = 'write' }), 'top-level permissions read-only'],
+    [mutateObject(w => { w.concurrency['cancel-in-progress'] = true }), 'serialize dispatches'],
+    [mutateObject(w => { w.jobs.prepare_promotion.permissions.contents = 'write' }), 'prepare_promotion must hold contents: read only'],
+    [mutateObject(w => { w.jobs.prepare_promotion.steps[0].env.GH_TOKEN = '${{ github.token }}' }), 'must not receive GitHub tokens'],
+    [mutateObject(w => { w.jobs.open_promotion_pr.if = w.jobs.open_promotion_pr.if.replace('!inputs.dry_run', 'true') }), 'dry_run is false'],
+    [mutateObject(w => { w.jobs.open_promotion_pr.steps[0].uses = 'actions/checkout@v5' }), '40-character commit SHA'],
+    [mutateObject(w => { w.jobs.open_promotion_pr.steps[0].with['persist-credentials'] = true }), 'persist-credentials: false'],
+    [mutateObject(w => { w.jobs.open_promotion_pr.steps.push({name: 'Bad install', run: 'pnpm install'}) }), 'must not run pnpm install'],
+    [mutateObject(w => { w.jobs.open_promotion_pr.steps.find(s => s.id === 'open_pr').env.HANDOFF_SHA256 = 'deadbeef' }), 'authenticate the handoff artifact'],
+  ]
+  try {
+    fs.writeFileSync(path.join(directory, file), original)
+    assert.deepEqual(validateWorkflowPolicies(directory), [], 'unmodified shared-docs-promote-guides.yml must pass policy')
+    for (const [mutate, expected] of cases) {
+      const changed = mutate(original)
+      assert.notEqual(changed, original, `mutation for "${expected}" must modify workflow`)
+      fs.writeFileSync(path.join(directory, file), changed)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(errors.some(err => err.includes(file) && err.includes(expected)), `expected "${expected}"; got:\n${errors.join('\n')}`)
+    }
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
