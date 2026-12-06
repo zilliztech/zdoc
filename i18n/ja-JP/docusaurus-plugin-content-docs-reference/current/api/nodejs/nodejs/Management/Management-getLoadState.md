@@ -46,6 +46,8 @@ await milvusClient.getLoadState({
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     The name of the データベース that holds the target コレクション.
@@ -64,6 +66,30 @@ await milvusClient.getLoadState({
 
     この操作のタイムアウト時間。これを **None** に設定すると、いずれかのレスポンスが返されるかエラーが発生した時点で、この操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    The name of the データベース that holds the target コレクション.
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of a コレクション.
+
+- **partition_names** (*string[]*)
+
+    1 つ以上の partition の名前。
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト時間。これを **None** に設定すると、いずれかのレスポンスが返されるかエラーが発生した時点で、この操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise&lt;GetLoadStateResponse&gt;*
@@ -78,6 +104,8 @@ await milvusClient.getLoadState({
 ```
 
 **パラメーター:**
+
+<NextChannel action="exclude">
 
 - **state** (*LoadState*) -
 現在のロード状態。指定可能な値は **LoadStateNotExist**、**LoadStateNotLoad**、**LoadStateLoading**、および **LoadStateLoaded** です。
@@ -97,6 +125,29 @@ await milvusClient.getLoadState({
 
         報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **state** (*LoadState*)
+現在のロード状態。指定可能な値は **LoadStateNotExist**、**LoadStateNotLoad**、**LoadStateLoading**、および **LoadStateLoaded** です。
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

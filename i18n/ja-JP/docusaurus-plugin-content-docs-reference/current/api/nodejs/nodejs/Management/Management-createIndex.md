@@ -62,6 +62,8 @@ await milvusClient.createIndex([
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     The name of the データベース to which the target コレクション belongs.
@@ -104,6 +106,54 @@ await milvusClient.createIndex([
 
     この操作のタイムアウト時間です。これを **None** に設定すると、何らかのレスポンスが到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    The name of the データベース to which the target コレクション belongs.
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of an existing コレクション.
+
+- **field_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of the field in which to create an インデックス.
+
+- **index_name** (*string*)
+
+    The name of the インデックス to create.
+
+- **index_type** (*string*)
+
+    作成するインデックスの種類です。[IndexType](./Management-IndexType) を参照してください。
+
+- **metric_type** (*string*)
+
+    ベクトル間の距離を測定するために使用するメトリクスタイプです。指定可能な値は、`IP`、`L2`、`COSINE`、`HAMMING`、`JACCARD`、`BM25`（全文検索でのみ使用）です。[MetricType](./Management-MetricType) を参照してください。
+
+    This is available only when the specified field is a ベクトル field.
+
+- **params** (*keyValueObj*)
+
+    インデックス固有のその他のパラメータです。
+
+- **extra_params** (*CreateIndexParam*)
+
+    代替のインデックスパラメータです。`index_type` と `metric_type` を省略するリクエスト形式で使用します。このオブジェクトには、`index_type`、`metric_type`、および `params` が含まれます。[IndexType](./Management-IndexType) および [MetricType](./Management-MetricType) を参照してください。
+
+- **timeout** (number)
+
+    この操作のタイムアウト時間です。これを **None** に設定すると、何らかのレスポンスが到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise\<ResStatus\>*
@@ -120,6 +170,8 @@ await milvusClient.createIndex([
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコードです。この操作が成功した場合は **0** のままです。
@@ -132,6 +184,23 @@ await milvusClient.createIndex([
 
     報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

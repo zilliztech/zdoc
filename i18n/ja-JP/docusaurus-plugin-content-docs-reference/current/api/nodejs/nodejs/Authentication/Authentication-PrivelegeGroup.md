@@ -34,6 +34,8 @@ export type PrivelegeGroup = {
 
 **フィールド:**
 
+<NextChannel action="exclude">
+
 - **group_name**（*string*） -
 
     特権グループの名前です。
@@ -41,6 +43,20 @@ export type PrivelegeGroup = {
 - **privileges**（**[PrivilegeEntity](./Authentication-PrivilegeEntity)[]**） -
 
     グループに含まれる特権です。詳細については、[PrivilegeEntity](./Authentication-PrivilegeEntity) を参照してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **group_name** (*string*)
+
+    特権グループの名前です。
+
+- **privileges** (**[PrivilegeEntity](./Authentication-PrivilegeEntity)[]**)
+
+    グループに含まれる特権です。詳細については、[PrivilegeEntity](./Authentication-PrivilegeEntity) を参照してください。
+
+</NextChannel>
 
 ## 例\{#example}
 
@@ -56,4 +72,3 @@ const res = await milvusClient.listPrivilegeGroups();
 
 console.log(res.privilege_groups); // PrivelegeGroup[]
 ```
-

@@ -36,6 +36,8 @@ export type RerankerObj = {
 
 **フィールド：**
 
+<NextChannel action="exclude">
+
 - **strategy** (*RANKER_TYPE | string*) -
 
     再ランキング戦略です。
@@ -43,6 +45,20 @@ export type RerankerObj = {
 - **params** (*keyValueObj*) -
 
     再ランキングパラメーターです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **strategy** (*RANKER_TYPE | string*)
+
+    再ランキング戦略です。
+
+- **params** (*keyValueObj*)
+
+    再ランキングパラメーターです。
+
+</NextChannel>
 
 ## 例\{#example}
 

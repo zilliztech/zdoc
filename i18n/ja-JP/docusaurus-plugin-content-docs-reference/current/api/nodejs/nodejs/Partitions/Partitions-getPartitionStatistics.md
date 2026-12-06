@@ -46,6 +46,8 @@ await milvusClient.getPartitionStatistics({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     The name of the データベース that holds the target コレクション.
@@ -68,6 +70,34 @@ await milvusClient.getPartitionStatistics({
 
     これを **None** に設定すると、何らかの応答が到着した時点、または何らかのエラーが発生した時点でこの操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    The name of the データベース that holds the target コレクション.
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of an existing コレクション.
+
+- **partition_name** (*string*)
+
+    **[REQUIRED]**
+
+    既存の partition の名前。
+
+- **timeout** (*number*)  
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、何らかの応答が到着した時点、または何らかのエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise&lt;StatisticsResponse&gt;*
@@ -83,6 +113,8 @@ await milvusClient.getPartitionStatistics({
 ```
 
 **PARAMETERS:**
+
+<NextChannel action="exclude">
 
 - **stats** (*KeyValuePair[]*) -
 Milvus から返される生の統計情報リストです。各エントリには **key**（たとえば **row_count**）と、文字列としての **value** があります。
@@ -105,6 +137,32 @@ Milvus から返される生の統計情報リストです。各エントリに�
 
         報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **stats** (*KeyValuePair[]*)
+Milvus から返される生の統計情報リストです。各エントリには **key**（たとえば **row_count**）と、文字列としての **value** があります。
+
+- **data** (*Record&lt;string, any&gt;*)
+**stats** を利便性のためにフラット化し、キーでインデックス付けしたビューです。たとえば、`data.row_count` は partition の行数を文字列として返します。
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

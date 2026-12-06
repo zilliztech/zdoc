@@ -37,7 +37,6 @@ import Admonition from '@theme/Admonition';
 
 </Admonition>
 
-
 This operation gets the status of the specified インデックス.
 
 ```javascript
@@ -57,6 +56,8 @@ await milvusClient.getIndexState({
 ```
 
 **PARAMETERS:**
+
+<NextChannel action="exclude">
 
 - **db_name** (*string*) -
 
@@ -80,6 +81,34 @@ await milvusClient.getIndexState({
 
     この操作のタイムアウト期間。これを **None** に設定すると、レスポンスが到着した時点、またはエラーが発生した時点でこの操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    The name of the データベース that holds the target コレクション.
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of an existing コレクション.
+
+- **index_name** (*string*)
+
+    The name of the target インデックス. This parameter and `field_name` are mutually exclusive. 
+
+- **field_name** (*string*)
+
+    The name of the target field. This parameter and `index_name` are mutually exclusive. When you use this parameter, ensure that an インデックス has been built upon the specified field.
+
+- **timeout** (number)
+
+    この操作のタイムアウト期間。これを **None** に設定すると、レスポンスが到着した時点、またはエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise&lt;GetIndexStateResponse&gt;*
@@ -94,6 +123,8 @@ await milvusClient.getIndexState({
 ```
 
 **PARAMETERS:**
+
+<NextChannel action="exclude">
 
 - **state** (*IndexState*) -
 インデックスの現在の構築状態です。指定可能な値は **IndexStateNone**、**Unissued**、**InProgress**、**Finished**、および **Failed** です。
@@ -113,6 +144,29 @@ await milvusClient.getIndexState({
 
         報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **state** (*IndexState*)
+インデックスの現在の構築状態です。指定可能な値は **IndexStateNone**、**Unissued**、**InProgress**、**Finished**、および **Failed** です。
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

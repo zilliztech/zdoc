@@ -45,6 +45,8 @@ await milvusClient.createRole({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **roleName** (*string*) -
 
     **[必須]**
@@ -60,6 +62,28 @@ await milvusClient.createRole({
     この操作のタイムアウト時間です。 
 
     これを **None** に設定すると、何らかの応答が到着した時点、または何らかのエラーが発生した時点で、この操作はタイムアウトすることを示します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **roleName** (*string*)
+
+    **[必須]**
+
+    作成するロールの名前です。
+
+- **description** (*string*)
+
+    作成するロールの説明です。
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト時間です。 
+
+    これを **None** に設定すると、何らかの応答が到着した時点、または何らかのエラーが発生した時点で、この操作はタイムアウトすることを示します。
+
+</NextChannel>
 
 **RETURNS:**
 
@@ -77,6 +101,8 @@ await milvusClient.createRole({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコードです。この操作が成功した場合は **0** のままです。
@@ -89,6 +115,23 @@ await milvusClient.createRole({
 
     報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **EXCEPTIONS:**
 

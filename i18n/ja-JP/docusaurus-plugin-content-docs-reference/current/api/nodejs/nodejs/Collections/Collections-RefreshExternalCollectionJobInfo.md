@@ -80,35 +80,35 @@ export interface RefreshExternalCollectionJobInfo {
 
 <NextChannel action="include">
 
-- **job_id** (*string*) -
+- **job_id** (*string*)
 
     リフレッシュジョブの識別子です。
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     リフレッシュ対象の外部コレクションの名前です。
 
-- **state** (*RefreshExternalCollectionState | keyof typeof RefreshExternalCollectionState*) -
+- **state** (*RefreshExternalCollectionState | keyof typeof RefreshExternalCollectionState*)
 
     リフレッシュジョブの状態です。使用可能な値は **RefreshPending**、**RefreshInProgress**、**RefreshCompleted**、および **RefreshFailed** です。リフレッシュジョブは **RefreshInProgress** から **RefreshCompleted** または **RefreshFailed** に遷移します。
 
-- **progress** (*string*) -
+- **progress** (*string*)
 
     リフレッシュの進行状況です。
 
-- **reason** (*string*) -
+- **reason** (*string*)
 
     リフレッシュが失敗した場合の失敗理由です。
 
-- **external_source** (*string*) -
+- **external_source** (*string*)
 
     コレクションの外部データソースです。
 
-- **start_time** (*string*) -
+- **start_time** (*string*)
 
     リフレッシュジョブの開始時刻です。
 
-- **end_time** (*string*) -
+- **end_time** (*string*)
 
     リフレッシュジョブの終了時刻です。
 

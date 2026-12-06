@@ -44,15 +44,15 @@ export type OrderByFields = string | OrderByField[];
 
 <NextChannel action="include">
 
-- **OrderByField** (*OrderByField*) -
+- **OrderByField** (*OrderByField*)
 
     order-by フィールドのエントリを 1 つ表します。フィールド名の文字列、または次のメンバーを含むオブジェクトのいずれかです。
 
-    - **field** (*string*) -
+    - **field** (*string*)
 
         並べ替えの対象となるフィールドの名前です。
 
-    - **order** (*OrderByOrder*) -
+    - **order** (*OrderByOrder*)
 
         並べ替え順序です。指定できる値は `asc`、`desc`、`ascending`、`descending` です。
 

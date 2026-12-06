@@ -50,11 +50,13 @@ await milvusClient.loadCollectionAsync({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[必須]**
 
-    The name of the コレクション to load.
+    ロードするコレクションの名前。
 
 - **db_name** (*string*) -
 
@@ -83,6 +85,46 @@ await milvusClient.loadCollectionAsync({
 - **timeout** (*number*) -
 
     ミリ秒単位の RPC タイムアウト。オプションです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必須]**
+
+    ロードするコレクションの名前。
+
+- **db_name** (*string*)
+
+    データベースの名前。オプションです。
+
+- **replica_number** (*number*)
+
+    ロードするレプリカ数。オプションです。
+
+- **resource_groups** (*string[]*)
+
+    負荷分散のための resource group 名。オプションです。
+
+- **refresh** (*boolean*)
+
+    新しい field を含めるためにロードを更新するかどうか。オプションです。
+
+- **load_fields** (*string[]*)
+
+    ロードする特定の field 名。オプションです。
+
+- **skip_load_dynamic_field** (*boolean*)
+
+    dynamic field のロードをスキップするかどうか。オプションです。
+
+- **timeout** (*number*)
+
+    ミリ秒単位の RPC タイムアウト。オプションです。
+
+</NextChannel>
 
 **戻り値:**
 

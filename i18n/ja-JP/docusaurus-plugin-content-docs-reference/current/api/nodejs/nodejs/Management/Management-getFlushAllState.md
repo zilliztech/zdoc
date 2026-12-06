@@ -68,20 +68,20 @@ RPC に許可する時間をミリ秒単位で指定するオプションです�
 
 <NextChannel action="include">
 
-- **flush_all_ts** (*number*) -
+- **flush_all_ts** (*number*)
 flush-all のタイムスタンプです。省略可能で、非推奨です。
 
-- **flush_all_tss** (*Record&lt;string, number&gt;*) -
+- **flush_all_tss** (*Record&lt;string, number&gt;*)
 データベース名と flush-all のタイムスタンプを対応付けるマップです。任意です。
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 データベースの名前です。省略可能で、非推奨です。
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 RPC に許可する時間をミリ秒単位で指定するオプションです。undefined に設定した場合、クライアントはサーバーが応答するかエラーが発生するまで待機し続けます。デフォルトは undefined です。
 
-- **client_request_id** (*string*) -
-リクエストの追跡とログまたはトレースの相関付けに使用する、呼び出し元が指定する任意の ID です。SDK はこれを `client-request-id` gRPC メタデータヘッダーとして送信し、この ID を自動生成することはありません。リクエストごとに、UUID などの一意の値を使用してください。OpenTelemetry のトレース ID 形式（32 文字の小文字 16 進数）の値は、クライアントテレメトリでもトレース ID として使用されます。
+- **client_request_id** (*string*)
+リクエストの追跡と、ログまたはトレースとの関連付けに使用する、呼び出し元が指定する任意の ID です。SDK はこの ID を `client-request-id` gRPC メタデータヘッダーとして送信し、ID を生成することはありません。リクエストごとに、UUID などの一意の値を使用してください。OpenTelemetry のトレース ID 形式（小文字の 16 進数 32 文字）の値は、クライアントテレメトリーでもトレース ID として使用されます。
 
 </NextChannel>
 
@@ -100,6 +100,8 @@ RPC に許可する時間をミリ秒単位で指定するオプションです�
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **flushed** (*boolean*) -
 指定されたタイムスタンプで識別される flush-all 操作が完全に完了したかどうかを示します。すべてのチャネルが要求された flush タイムスタンプに到達した場合は **true**、それ以外の場合は **false** です。
 
@@ -117,6 +119,30 @@ RPC に許可する時間をミリ秒単位で指定するオプションです�
     - **reason** (*string*) -
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **flushed** (*boolean*)
+指定されたタイムスタンプで識別される flush-all 操作が完全に完了したかどうかを示します。すべてのチャネルが要求された flush タイムスタンプに到達した場合は **true**、それ以外の場合は **false** です。
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

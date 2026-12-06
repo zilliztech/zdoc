@@ -136,63 +136,63 @@ export type FieldType = {
 
 <NextChannel action="include">
 
-- **name** (*string*) -
+- **name** (*string*)
 
     フィールド名です。
 
-- **description** (*string*) -
+- **description** (*string*)
 
     フィールドの説明です。省略可能です。
 
-- **data_type** (*DataType | keyof typeof DataTypeMap*) -
+- **data_type** (*DataType | keyof typeof DataTypeMap*)
 
     フィールドのデータ型です。
 
-- **element_type** (*DataType | keyof typeof DataTypeMap*) -
+- **element_type** (*DataType | keyof typeof DataTypeMap*)
 
     配列フィールドの要素型です。
 
-- **is_primary_key** (*boolean*) -
+- **is_primary_key** (*boolean*)
 
     フィールドがプライマリキーであるかどうかを示します。
 
-- **is_partition_key** (*boolean*) -
+- **is_partition_key** (*boolean*)
 
     フィールドがパーティションキーであるかどうかを示します。
 
-- **is_function_output** (*boolean*) -
+- **is_function_output** (*boolean*)
 
     フィールドが関数（例: テキスト埋め込みの出力）によって値が設定されるかどうかを示します。
 
-- **is_clustering_key** (*boolean*) -
+- **is_clustering_key** (*boolean*)
 
     フィールドがクラスタリングキーであるかどうかを示します。
 
-- **type_params** (*Partial&lt;Record&lt;TypeParamKey, TypeParam&gt;&gt;*) -
+- **type_params** (*Partial&lt;Record&lt;TypeParamKey, TypeParam&gt;&gt;*)
 
     次元や最大長などの型パラメーターです。
 
-- **autoID** (*boolean*) -
+- **autoID** (*boolean*)
 
     プライマリキーの値が自動生成されるかどうかを示します。
 
-- **default_value** (*number | string | boolean*) -
+- **default_value** (*number | string | boolean*)
 
     フィールドのデフォルト値です。
 
-- **nullable** (*boolean*) -
+- **nullable** (*boolean*)
 
     フィールドが null 値を受け入れるかどうかを示します。
 
-- **element_nullable** (*boolean*) -
+- **element_nullable** (*boolean*)
 
     StructArray フィールドの Array サブフィールドの要素が null 値を受け入れるかどうかを示します。StructArray フィールドの Array サブフィールドにのみ適用されます。
 
-- **external_field** (*string*) -
+- **external_field** (*string*)
 
     外部フィールドのマッピング名です。
 
-- **fields** (*FieldType[]*) -
+- **fields** (*FieldType[]*)
 
     構造体フィールドのネストされたフィールドです。
 

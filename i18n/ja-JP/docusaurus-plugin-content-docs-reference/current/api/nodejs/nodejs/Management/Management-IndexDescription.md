@@ -41,6 +41,8 @@ export interface IndexDescription {
 
 **フィールド：**
 
+<NextChannel action="exclude">
+
 - **index_name** (*string*) -
 
     インデックス名です。
@@ -76,6 +78,48 @@ export interface IndexDescription {
 - **pending_index_rows** (*string*) -
 
     インデックス構築待ちの行数です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **index_name** (*string*)
+
+    インデックス名です。
+
+- **indexID** (*number*)
+
+    インデックス ID です。
+
+- **params** (*KeyValuePair[]*)
+
+    インデックスパラメーターをキーと値のペアで表します。
+
+- **field_name** (*string*)
+
+    インデックスの構築対象となるフィールドです。
+
+- **indexed_rows** (*string*)
+
+    これまでにインデックス化された行数です。
+
+- **total_rows** (*string*)
+
+    インデックス化する行の総数です。
+
+- **state** (*string*)
+
+    インデックスの構築状態です。
+
+- **index_state_fail_reason** (*string*)
+
+    インデックスの構築に失敗したときの失敗理由です。
+
+- **pending_index_rows** (*string*)
+
+    インデックス構築待ちの行数です。
+
+</NextChannel>
 
 ## 例\{#example}
 

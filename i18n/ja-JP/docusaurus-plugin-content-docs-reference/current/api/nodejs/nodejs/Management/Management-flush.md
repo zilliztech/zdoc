@@ -53,6 +53,8 @@ await milvusClient.flush({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     対象のコレクションが属する対象データベースの名前。
@@ -68,6 +70,28 @@ await milvusClient.flush({
     この操作のタイムアウト時間。 
 
     これを **None** に設定すると、何らかの応答が到着するかエラーが発生した時点で、この操作はタイムアウトします。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    対象のコレクションが属する対象データベースの名前。
+
+- **collection_names** (*string[]*)
+
+    **[必須]**
+
+    対象のコレクション名のリスト。
+
+- **timeout** (*number*)  
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、何らかの応答が到着するかエラーが発生した時点で、この操作はタイムアウトします。
+
+</NextChannel>
 
 **戻り値:**
 
@@ -124,24 +148,24 @@ await milvusClient.flush({
 
 <NextChannel action="include">
 
-- **coll_segIDs** (*Record&lt;string, \{ data: number[] }&gt;*) -
+- **coll_segIDs** (*Record&lt;string, \{ data: number[] }&gt;*)
 コレクション名から、この flush によってシールされたセグメント ID へのマッピングです。返された ID を `getFlushState()` とともに使用して、永続化を確認します。
 
-- **coll_flush_ts** (*Record&lt;string, string&gt;*) -
-任意です。コレクション名から、シールされたセグメントの flush タイムスタンプへのマッピングで、10 進数文字列として返されます。
+- **coll_flush_ts** (*Record&lt;string, string&gt;*)
+任意です。コレクション名から、シールされたセグメントの flush タイムスタンプへのマッピングです。値は 10 進数の文字列として返されます。
 
 - **ResStatus**
 **ResStatus** オブジェクト。
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         操作結果を示すコードです。この操作が成功した場合は **0** のままです。
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 

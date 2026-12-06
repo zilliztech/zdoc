@@ -65,18 +65,18 @@ RPC に許容される時間をミリ秒単位で指定します。省略可能�
 
 <NextChannel action="include">
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 **[必須]**
 コレクションの名前です。
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 データベースの名前です。省略可能です。
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 RPC に許容される時間をミリ秒単位で指定します。省略可能です。undefined に設定すると、サーバーが応答するかエラーが発生するまでクライアントは待機します。デフォルトは undefined です。
 
-- **client_request_id** (*string*) -
-リクエストの追跡とログまたはトレースの関連付けに使用する、呼び出し元が指定する省略可能な ID です。SDK はこれを `client-request-id` gRPC メタデータヘッダーとして送信し、この ID を自動生成することはありません。リクエストごとに、UUID など一意の値を使用してください。OpenTelemetry のトレース ID 形式（32 文字の小文字 16 進数）の値も、クライアントテレメトリでトレース ID として使用されます。
+- **client_request_id** (*string*)
+リクエストの追跡とログまたはトレースの関連付けに使用する、呼び出し元が指定する ID です。省略可能です。SDK はこの ID を `client-request-id` gRPC メタデータヘッダーとして送信し、ID を自動生成することはありません。リクエストごとに、UUID などの一意の値を使用してください。OpenTelemetry のトレース ID 形式（小文字 16 進数 32 文字）の値は、クライアントのテレメトリでもトレース ID として使用されます。
 
 </NextChannel>
 
@@ -135,40 +135,40 @@ RPC に許容される時間をミリ秒単位で指定します。省略可能�
 
 <NextChannel action="include">
 
-- **snapshots** (*string[]*) -
+- **snapshots** (*string[]*)
 要求されたコレクションに現在存在するスナップショット名のリストです。
 
-- **snapshot_summaries** (*SnapshotSummary[]*) -
-省略可能です。スナップショットの概要です。各エントリには、次のメンバーが含まれます。
+- **snapshot_summaries** (*SnapshotSummary[]*)
+省略可能です。スナップショットの概要です。各エントリには以下のメンバーがあります。
 
-    - **name** (*string*) -
+    - **name** (*string*)
 
         スナップショットの名前です。
 
-    - **create_ts** (*string*) -
+    - **create_ts** (*string*)
 
         スナップショットの作成タイムスタンプです。
 
-    - **description** (*string*) -
+    - **description** (*string*)
 
         スナップショットの説明です。
 
-    - **create_utc_ts** (*string*) -
+    - **create_utc_ts** (*string*)
 
         Unix ミリ秒単位のスナップショットの作成時刻です。
 
 - **ResStatus**
 **ResStatus** オブジェクトです。
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         操作結果を示すコードです。この操作が成功した場合は **0** のままです。
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 

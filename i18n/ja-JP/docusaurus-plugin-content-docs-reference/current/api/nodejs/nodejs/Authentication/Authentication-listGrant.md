@@ -90,6 +90,8 @@ await milvusClient.listGrant(data)
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **entities** (*[GrantEntity](./Authentication-GrantEntity)[]*) -
 
     権限付与エンティティのリストです。各エンティティの構造は次のとおりです。
@@ -110,6 +112,31 @@ await milvusClient.listGrant(data)
 
         報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **entities** (*[GrantEntity](./Authentication-GrantEntity)[]*)
+
+    権限付与エンティティのリストです。各エンティティの構造は次のとおりです。
+
+- **status** (*ResStatus*)
+
+    **ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。 
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 
@@ -126,4 +153,3 @@ await milvusClient.listGrant(data)
    objectName: '*'
  });
 ```
-

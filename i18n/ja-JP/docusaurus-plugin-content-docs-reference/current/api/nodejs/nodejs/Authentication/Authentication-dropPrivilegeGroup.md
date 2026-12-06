@@ -44,6 +44,8 @@ await milvusClient.dropPrivilegeGroup({
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **group_name** (*string*) -
 
     **[必須]**
@@ -55,6 +57,24 @@ await milvusClient.dropPrivilegeGroup({
     この操作のタイムアウト時間。 
 
     これを **None** に設定すると、レスポンスが返るかエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **group_name** (*string*)
+
+    **[必須]**
+
+    削除する特権グループの名前です。
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、レスポンスが返るかエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
 
 **戻り値:**
 
@@ -72,6 +92,8 @@ await milvusClient.dropPrivilegeGroup({
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコードです。この操作が成功した場合は **0** のままです。
@@ -84,6 +106,23 @@ await milvusClient.dropPrivilegeGroup({
 
     報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

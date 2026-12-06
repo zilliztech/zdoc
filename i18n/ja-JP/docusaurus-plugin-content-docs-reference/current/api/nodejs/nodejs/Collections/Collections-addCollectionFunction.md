@@ -56,6 +56,8 @@ await milvusClient.addCollectionFunction({
 
 **パラメーター：**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[必須]**
@@ -75,6 +77,32 @@ await milvusClient.addCollectionFunction({
 - **timeout** (*number*) -
 
     この操作のタイムアウト時間（ミリ秒）です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必須]**
+
+    関数を追加するコレクションの名前です。
+
+- **function** (*[FunctionObject](./Collections-FunctionObject)*)
+
+    **[必須]**
+
+    コレクションに追加する関数です。詳細は、[FunctionObject](./Collections-FunctionObject) を参照してください。
+
+- **db_name** (*string*)
+
+    コレクションが存在するデータベースの名前です。
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト時間（ミリ秒）です。
+
+</NextChannel>
 
 **戻り値：**
 
@@ -110,4 +138,3 @@ const resStatus = await milvusClient.addCollectionFunction({
     },
 });
 ```
-

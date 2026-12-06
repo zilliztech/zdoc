@@ -45,6 +45,8 @@ await milvusClient.grantRole({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **username** (*string*) -
 
     **[REQUIRED]**
@@ -63,6 +65,30 @@ await milvusClient.grantRole({
 
     これを **None** に設定すると、いずれかのレスポンスが到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **username** (*string*)
+
+    **[REQUIRED]**
+
+    既存のユーザー名。
+
+- **roleName** (*string*)
+
+    **[REQUIRED]**
+
+    割り当てるロールの名前。
+
+- **timeout** (number)  
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、いずれかのレスポンスが到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise\<ResStatus\>*
@@ -79,6 +105,8 @@ await milvusClient.grantRole({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコードです。この操作が成功した場合は **0** のままです。
@@ -91,6 +119,23 @@ await milvusClient.grantRole({
 
     報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

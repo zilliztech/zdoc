@@ -43,6 +43,8 @@ await milvusClient.addPrivilegesToGroup({
 
 **パラメーター：**
 
+<NextChannel action="exclude">
+
 - **group_name** (*string*) -
 
     **[必須]**
@@ -61,6 +63,30 @@ await milvusClient.addPrivilegesToGroup({
 
     **None** に設定すると、応答の受信時またはエラー発生時にこの操作がタイムアウトすることを示します。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **group_name** (*string*)
+
+    **[必須]**
+
+    権限グループの名前です。
+
+- **privileges** (*string[]*)
+
+    **[必須]**
+
+    上記のグループに追加する権限のリストです。
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト期間です。 
+
+    **None** に設定すると、応答の受信時またはエラー発生時にこの操作がタイムアウトすることを示します。
+
+</NextChannel>
+
 **戻り値：**
 
 *Promise\<ResStatus\>*
@@ -77,6 +103,8 @@ await milvusClient.addPrivilegesToGroup({
 
 **パラメーター：**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコードです。この操作が成功した場合は、**0** のままです。
@@ -89,6 +117,23 @@ await milvusClient.addPrivilegesToGroup({
 
     報告されたエラーの理由を示します。この操作が成功した場合は、空の文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコードです。この操作が成功した場合は、**0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコードです。この操作が成功した場合は、**Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示します。この操作が成功した場合は、空の文字列のままです。
+
+</NextChannel>
 
 **例外：**
 
@@ -104,4 +149,3 @@ await milvusClient.addPrivilegesToGroup({
     privileges: ['CreateCollection', 'DropCollection'],
 });
 ```
-

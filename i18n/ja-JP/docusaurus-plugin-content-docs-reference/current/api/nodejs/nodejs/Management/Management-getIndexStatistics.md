@@ -36,6 +36,8 @@ await milvusClient.getIndexStatistics({
 
 **パラメーター：**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     対象のコレクションを保持するデータベースの名前です。
@@ -58,6 +60,34 @@ await milvusClient.getIndexStatistics({
 
     この操作のタイムアウト時間です。**None** に設定すると、応答が到着した場合、またはエラーが発生した場合にこの操作がタイムアウトすることを示します。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    対象のコレクションを保持するデータベースの名前です。
+
+- **collection_name** (*string*)
+
+    **必須**
+
+    既存のコレクションの名前です。
+
+- **field_name** (*string*)
+
+    コレクション内の既存フィールドの名前です。
+
+- **index_name** (*string*)
+
+    統計情報を取得するインデックスの名前です。
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト時間です。**None** に設定すると、応答が到着した場合、またはエラーが発生した場合にこの操作がタイムアウトすることを示します。
+
+</NextChannel>
+
 **戻り値：**
 
 *Promise&lt;DescribeIndexResponse&gt;*
@@ -73,9 +103,21 @@ await milvusClient.getIndexStatistics({
 
 **パラメーター：**
 
+<NextChannel action="exclude">
+
 - **index_descriptions** (*[IndexDescription](./Management-IndexDescription)[]*) -
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **index_descriptions** (*[IndexDescription](./Management-IndexDescription)[]*)
+
+</NextChannel>
+
 要求されたインデックスのインデックス記述のリストです。各エントリには **indexed_rows** と **total_rows** が含まれます。
+
+<NextChannel action="exclude">
 
 - **ResStatus**
 A **ResStatus** オブジェクトです。
@@ -92,6 +134,26 @@ A **ResStatus** オブジェクトです。
 
         報告されたエラーの理由を示します。この操作が成功した場合、空の文字列のままになります。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **ResStatus**
+A **ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコードです。この操作が成功した場合、**0** のままになります。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコードです。この操作が成功した場合、**Success** のままになります。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示します。この操作が成功した場合、空の文字列のままになります。
+
+</NextChannel>
 
 **例外：**
 

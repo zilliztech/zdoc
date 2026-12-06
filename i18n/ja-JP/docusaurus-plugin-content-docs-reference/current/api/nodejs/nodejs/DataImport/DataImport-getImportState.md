@@ -44,6 +44,8 @@ await milvusClient.getImportState({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **task** (*number*) -
 
     **[必須]** `bulkInsert()` によって返されるインポートタスクの ID。
@@ -51,6 +53,20 @@ await milvusClient.getImportState({
 - **timeout** (*number*) -
 
     RPC に許可するオプションの時間（ミリ秒）。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **task** (*number*)
+
+    **[必須]** `bulkInsert()` によって返されるインポートタスクの ID。
+
+- **timeout** (*number*)
+
+    RPC に許可するオプションの時間（ミリ秒）。
+
+</NextChannel>
 
 **戻り値:**
 
@@ -73,6 +89,8 @@ await milvusClient.getImportState({
 ```
 
 **パラメータ:**
+
+<NextChannel action="exclude">
 
 - **state** (*[ImportState](./DataImport-ImportState)*) -
 
@@ -122,6 +140,59 @@ await milvusClient.getImportState({
 
     報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **state** (*[ImportState](./DataImport-ImportState)*)
+
+    インポートタスクの現在の状態。取り得る値には **ImportPending**、**ImportStarted**、**ImportPersisted**、**ImportCompleted**、**ImportFailed**、**ImportFailedAndCleaned** があります。
+
+- **row_count** (*number*)
+
+    インポートまたは解析された行数。
+
+- **id_list** (*number[]*)
+
+    主キーが autoID を使用している場合の自動生成 ID のリスト。
+
+- **infos** (*KeyValuePair[]*)
+
+    進行状況、ファイルパス、失敗理由など、インポートタスクに関する追加情報。
+
+- **id** (*number*)
+
+    インポートタスクの ID。
+
+- **collection_id** (*number*)
+
+    The コレクション ID associated with the import task.
+
+- **segment_ids** (*number[]*)
+
+    インポートタスクによって作成された segment ID。
+
+- **create_ts** (*number*)
+
+    インポートタスクが作成された時刻のタイムスタンプ。
+
+- **ResStatus**
+
+    **ResStatus** オブジェクト。
+
+    - **code** (*number*)
+
+    操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+    報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

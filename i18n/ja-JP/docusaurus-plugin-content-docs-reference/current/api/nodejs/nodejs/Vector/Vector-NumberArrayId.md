@@ -34,9 +34,21 @@ export interface NumberArrayId {
 
 **フィールド:**
 
+<NextChannel action="exclude">
+
 - **int_id** (*NumberArray*) -
 
     数値の主キー値です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **int_id** (*NumberArray*)
+
+    数値の主キー値です。
+
+</NextChannel>
 
 ## 例\{#example}
 

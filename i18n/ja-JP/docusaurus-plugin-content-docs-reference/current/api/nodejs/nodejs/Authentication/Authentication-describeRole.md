@@ -45,6 +45,8 @@ await milvusClient.describeRole({
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **roleName** (*string*) -
 
     **[REQUIRED]**
@@ -61,6 +63,28 @@ await milvusClient.describeRole({
 
     これを **None** に設定すると、レスポンスが到着するか、エラーが発生した時点でこの操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **roleName** (*string*)
+
+    **[REQUIRED]**
+
+    記述するロールの名前。
+
+- **includeUserInfo** (*boolean*)
+
+    ユーザー情報を含めるかどうかを示すブール値。
+
+- **timeout** (*number*)  
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、レスポンスが到着するか、エラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise&lt;SelectRoleResponse&gt;*
@@ -75,6 +99,8 @@ await milvusClient.describeRole({
 ```
 
 **パラメーター:**
+
+<NextChannel action="exclude">
 
 - **results** (*RoleResult[]*) -
 **RoleResult** オブジェクトのリスト。`describeRole()` の場合、このリストには、要求されたロールを記述する 1 つのエントリのみが含まれます。
@@ -106,6 +132,41 @@ await milvusClient.describeRole({
 
         報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **results** (*RoleResult[]*)
+**RoleResult** オブジェクトのリスト。`describeRole()` の場合、このリストには、要求されたロールを記述する 1 つのエントリのみが含まれます。
+
+    - **role** (*[RoleEntity](./Authentication-RoleEntity)*)
+
+        ロールを記述する **RoleEntity** オブジェクト。
+
+    - **users** (*[User](./Authentication-User)[]*)
+
+        このロールを保持するユーザーのリスト。
+
+    - **entities** (*[GrantEntity](./Authentication-GrantEntity)[]*)
+
+        このロールに付与された権限のリスト。各エントリには、付与された権限、対象オブジェクト、およびそれを付与したユーザーが含まれます。
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 
@@ -118,4 +179,3 @@ await milvusClient.describeRole({
 ```javascript
 milvusClient.describeRole({roleName: 'myrole'});
 ```
-

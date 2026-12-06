@@ -38,6 +38,8 @@ export type GrantEntity = {
 
 **フィールド:**
 
+<NextChannel action="exclude">
+
 - **role** (**[RoleEntity](./Authentication-RoleEntity)**) -
 
     権限の付与先となるロールです。[RoleEntity](./Authentication-RoleEntity) を参照してください。
@@ -69,6 +71,44 @@ export type GrantEntity = {
 - **db_name** (*string*) -
 
     オブジェクトが属するデータベースです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **role** (**[RoleEntity](./Authentication-RoleEntity)**)
+
+    権限の付与先となるロールです。[RoleEntity](./Authentication-RoleEntity) を参照してください。
+
+- **object** (*ObjectEntity*)
+
+    保護対象のオブジェクト型です。
+
+    - **name** (*RbacObjects*)
+
+        オブジェクト型です（`RbacObjects` の値。例: `Collection`、`Global`、`User`）。
+
+- **object_name** (*string*)
+
+    権限の適用対象となるオブジェクトの名前です。
+
+- **grantor** (*Grantor*)
+
+    権限を付与した主体です。
+
+    - **user** (**[User](./Authentication-User)**)
+
+        付与者です。[User](./Authentication-User) を参照してください。
+
+    - **privilege** (**[PrivilegeEntity](./Authentication-PrivilegeEntity)**)
+
+        付与された権限です。[PrivilegeEntity](./Authentication-PrivilegeEntity) を参照してください。
+
+- **db_name** (*string*)
+
+    オブジェクトが属するデータベースです。
+
+</NextChannel>
 
 ## 例\{#example}
 

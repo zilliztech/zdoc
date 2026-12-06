@@ -46,6 +46,8 @@ getPkFieldType({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[REQUIRED]**
@@ -64,12 +66,35 @@ getPkFieldType({
 
     ミリ秒単位の RPC タイムアウト。省略可能です。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    コレクションの名前。
+
+- **db_name** (*string*)
+
+    対象のコレクションが格納されているデータベースの名前。
+
+- **cache** (*boolean*)
+
+    コレクションのキャッシュされた説明を使用するかどうか。省略可能です。
+
+- **timeout** (*number*)
+
+    ミリ秒単位の RPC タイムアウト。省略可能です。
+
+</NextChannel>
+
 **RETURNS:**
 
 *Promise\<keyof typeof DataType\\>*
 
 主キーフィールドのデータ型（例：`"Int64"`、`"VarChar"`）。[DataType](./Collections-DataType) を参照してください。
-
 
 **例外:**
 

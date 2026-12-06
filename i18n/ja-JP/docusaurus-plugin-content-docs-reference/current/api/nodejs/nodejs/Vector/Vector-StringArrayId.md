@@ -34,9 +34,21 @@ export interface StringArrayId {
 
 **フィールド：**
 
+<NextChannel action="exclude">
+
 - **str_id**（*StringArray*）-
 
     文字列型の主キー値です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **str_id** (*StringArray*)
+
+    文字列型の主キー値です。
+
+</NextChannel>
 
 ## 例\{#example}
 

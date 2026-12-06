@@ -46,6 +46,8 @@ await milvusClient.createPartition({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     The name of the データベース that holds the target コレクション.
@@ -68,6 +70,34 @@ await milvusClient.createPartition({
 
     これを **None** に設定すると、何らかのレスポンスが返されるか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    The name of the データベース that holds the target コレクション.
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of an existing コレクション.
+
+- **partition_name** (*string*)
+
+    **[REQUIRED]**
+
+    作成する partition の名前。
+
+- **timeout** (*number*)  
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、何らかのレスポンスが返されるか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise\<ResStatus\>*
@@ -84,6 +114,8 @@ await milvusClient.createPartition({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコードです。この操作が成功した場合は **0** のままです。
@@ -96,6 +128,23 @@ await milvusClient.createPartition({
 
     報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

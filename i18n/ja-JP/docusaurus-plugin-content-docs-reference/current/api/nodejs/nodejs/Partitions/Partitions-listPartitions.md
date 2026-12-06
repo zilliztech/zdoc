@@ -46,15 +46,17 @@ await milvusClient.listPartitions({
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
-    The name of the データベース that holds the target コレクション.
+    対象のコレクションを含むデータベースの名前です。
 
 - **collection_name** (*string*) -
 
     **[必須]**
 
-    The name of an existing コレクション.
+    既存のコレクションの名前です。
 
 - **timeout** (*number*)  
 
@@ -62,15 +64,47 @@ await milvusClient.listPartitions({
 
 - **type** (*ShowPartitionsType*) - 
 
-    すべての partition を一覧表示するか、ロード済みのものだけを一覧表示するかを決定します。**ShowPartitionsType** には次の値があります。
+    すべてのパーティションを一覧表示するか、ロード済みのパーティションのみを一覧表示するかを決定します。**ShowPartitionsType** には次の値があります。
 
     - **All** = 0
 
-        すべての partition を一覧表示することを示します。
+        すべてのパーティションを一覧表示することを示します。
 
     - **Loaded** = 1
 
-        ロード済みの partition のみを一覧表示することを示します。
+        ロード済みのパーティションのみを一覧表示することを示します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    対象のコレクションを含むデータベースの名前です。
+
+- **collection_name** (*string*)
+
+    **[必須]**
+
+    既存のコレクションの名前です。
+
+- **timeout** (*number*)  
+
+    この操作のタイムアウト時間です。これを **None** に設定すると、何らかのレスポンスが到着した時点、または何らかのエラーが発生した時点でこの操作はタイムアウトします。
+
+- **type** (*ShowPartitionsType*)
+
+    すべてのパーティションを一覧表示するか、ロード済みのパーティションのみを一覧表示するかを決定します。**ShowPartitionsType** には次の値があります。
+
+    - **All** = 0
+
+        すべてのパーティションを一覧表示することを示します。
+
+    - **Loaded** = 1
+
+        ロード済みのパーティションのみを一覧表示することを示します。
+
+</NextChannel>
 
 **戻り値:**
 
@@ -91,6 +125,8 @@ await milvusClient.listPartitions({
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **partition_names** (*string[]*) -
 コレクションで定義されているパーティション名のリストです。
 
@@ -104,39 +140,90 @@ await milvusClient.listPartitions({
 各パーティションが作成された時点を示す UTC タイムスタンプのリストです。
 
 - **data** (*PartitionData[]*) -
-フラット化されたパーティションごとのビューで、名前、識別子、作成タイムスタンプ、およびロード済みの割合をまとめています。
+パーティションごとのフラット化ビューで、名前、識別子、作成タイムスタンプ、およびロード率をまとめています。
 
     - **name** (*string*) -
 
-        partition 名。
+        パーティション名です。
 
     - **id** (*string*) -
 
-        partition 識別子。
+        パーティション識別子です。
 
     - **timestamp** (*string*) -
 
-        partition の作成タイムスタンプ。
+        パーティションの作成タイムスタンプです。
 
     - **loadedPercentage** (*string*) -
 
-        現在メモリにロードされている partition の割合。
+        現在メモリにロードされているパーティションの割合です。
 
 - **ResStatus**
 **ResStatus** オブジェクトです。
 
     - **code** (*number*) -
 
-        操作結果を示すコード。この操作が成功した場合は **0** のままです。
+        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
 
     - **error_code** (*string* | *number*) -
 
-        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
+        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
 
     - **reason** (*string*) -
 
-        報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
+        報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **partition_names** (*string[]*)
+コレクションで定義されているパーティション名のリストです。
+
+- **partitionIDs** (*number[]*)
+パーティションの内部識別子です。**partition_names** と同じ順序になります。
+
+- **created_timestamps** (*string[]*)
+各パーティションが作成された時点を示すハイブリッドタイムスタンプのリストです。
+
+- **created_utc_timestamps** (*string[]*)
+各パーティションが作成された時点を示す UTC タイムスタンプのリストです。
+
+- **data** (*PartitionData[]*)
+パーティションごとのフラット化ビューで、名前、識別子、作成タイムスタンプ、およびロード率をまとめています。
+
+    - **name** (*string*)
+
+        パーティション名です。
+
+    - **id** (*string*)
+
+        パーティション識別子です。
+
+    - **timestamp** (*string*)
+
+        パーティションの作成タイムスタンプです。
+
+    - **loadedPercentage** (*string*)
+
+        現在メモリにロードされているパーティションの割合です。
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

@@ -64,17 +64,17 @@ RPC の実行を許可する時間をミリ秒単位で指定するオプショ�
 
 <NextChannel action="include">
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 対象のコレクション名でフィルターするためのオプションです。
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 データベース名でフィルターするためのオプションです。
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 RPC の実行を許可する時間をミリ秒単位で指定するオプションです。undefined に設定した場合、クライアントはサーバーが応答するかエラーが発生するまで待機し続けます。デフォルトは undefined です。
 
-- **client_request_id** (*string*) -
-リクエストの追跡と、ログまたはトレースとの関連付けに使用する、呼び出し元が指定するオプションの ID です。SDK はこれを gRPC メタデータヘッダー `client-request-id` として送信し、この ID を生成することはありません。リクエストごとに、UUID などの一意の値を使用してください。OpenTelemetry のトレース ID 形式（小文字の 16 進数 32 文字）の値は、クライアントテレメトリでもトレース ID として使用されます。
+- **client_request_id** (*string*)
+呼び出し元が指定するオプションの ID で、リクエストの追跡およびログまたはトレースの相関付けに使用します。SDK はこれを `client-request-id` gRPC メタデータヘッダーとして送信し、自動生成することはありません。リクエストごとに UUID などの一意の値を使用してください。OpenTelemetry のトレース ID 形式（32 文字の小文字の 16 進数）の値は、クライアントのテレメトリでもトレース ID として使用されます。
 
 </NextChannel>
 
@@ -93,9 +93,21 @@ RPC の実行を許可する時間をミリ秒単位で指定するオプショ�
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **jobs** (*[RestoreSnapshotJobInfo](./Snapshot-RestoreSnapshotJobInfo)[]*) -
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **jobs** (*[RestoreSnapshotJobInfo](./Snapshot-RestoreSnapshotJobInfo)[]*)
+
+</NextChannel>
+
 要求されたデータベースフィルターとコレクションフィルターに一致するリストアジョブの一覧です。[RestoreSnapshotJobInfo](./Snapshot-RestoreSnapshotJobInfo) の完全なフィールドリファレンスについては、`getRestoreSnapshotState()` のドキュメントを参照してください。
+
+<NextChannel action="exclude">
 
 - **ResStatus**
 **ResStatus** オブジェクトです。
@@ -111,6 +123,27 @@ RPC の実行を許可する時間をミリ秒単位で指定するオプショ�
     - **reason** (*string*) -
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空の文字列のままです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示す理由です。この操作が成功した場合は空の文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

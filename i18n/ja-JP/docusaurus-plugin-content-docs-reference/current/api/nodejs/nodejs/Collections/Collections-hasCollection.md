@@ -45,6 +45,8 @@ await milvusClient.hasCollection({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     対象のコレクションを保持するデータベースの名前。
@@ -61,6 +63,28 @@ await milvusClient.hasCollection({
 
     これを **None** に設定すると、何らかのレスポンスが返されるかエラーが発生した時点で、この操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    対象のコレクションを保持するデータベースの名前。
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    コレクションの名前。
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、何らかのレスポンスが返されるかエラーが発生した時点で、この操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise&lt;BoolResponse&gt;*
@@ -75,6 +99,8 @@ await milvusClient.hasCollection({
 ```
 
 **PARAMETERS:**
+
+<NextChannel action="exclude">
 
 - **value** (*boolean*) -
 要求されたコレクションが存在するかどうかを示すブール値です。コレクションが存在する場合は **true**、存在しない場合は **false** です。
@@ -94,6 +120,29 @@ await milvusClient.hasCollection({
 
         報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **value** (*boolean*)
+要求されたコレクションが存在するかどうかを示すブール値です。コレクションが存在する場合は **true**、存在しない場合は **false** です。
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

@@ -48,6 +48,8 @@ await milvusClient.loadPartitionsSync({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     対象のコレクションを保持するデータベースの名前。
@@ -76,6 +78,40 @@ await milvusClient.loadPartitionsSync({
 
     この操作のタイムアウト時間です。これを **None** に設定すると、何らかのレスポンスが到着するか、エラーが発生した時点でこの操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    対象のコレクションを保持するデータベースの名前。
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    既存のコレクションの名前。
+
+- **partition_names** (string[])
+
+    **[REQUIRED]**
+
+    読み込むパーティション名のリスト。
+
+- **replica_number** (*number*)
+
+    パーティションのレプリカ数。
+
+- **resource_groups** (*string[]*)
+
+    パーティション内のリソースグループのリスト。
+
+- **timeout** (*number*)  
+
+    この操作のタイムアウト時間です。これを **None** に設定すると、何らかのレスポンスが到着するか、エラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise\<ResStatus\>*
@@ -92,6 +128,8 @@ await milvusClient.loadPartitionsSync({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコード。この操作が成功した場合は **0** のままです。
@@ -104,6 +142,23 @@ await milvusClient.loadPartitionsSync({
 
     報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

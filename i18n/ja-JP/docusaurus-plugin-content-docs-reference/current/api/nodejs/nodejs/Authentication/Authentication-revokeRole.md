@@ -45,6 +45,8 @@ await milvusClient.revokeRole({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **username** (*string*) -
 
     **[必須]**
@@ -63,6 +65,30 @@ await milvusClient.revokeRole({
 
     これを **None** に設定すると、レスポンスが到着した時点またはエラーが発生した時点でこの操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **username** (*string*)
+
+    **[必須]**
+
+    既存のユーザー名。
+
+- **roleName** (*string*)
+
+    **[必須]**
+
+    取り消すロールの名前。
+
+- **timeout** (*number*)  
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、レスポンスが到着した時点またはエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise\<ResStatus\>*
@@ -79,6 +105,8 @@ await milvusClient.revokeRole({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコード。この操作が成功した場合は **0** のままです。
@@ -91,6 +119,23 @@ await milvusClient.revokeRole({
 
     報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

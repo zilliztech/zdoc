@@ -47,6 +47,8 @@ await milvusClient.revokePrivilegeV2({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **role** (*string*) -
 
     **[REQUIRED]**
@@ -79,6 +81,44 @@ await milvusClient.revokePrivilegeV2({
 
     これを **None** に設定すると、何らかのレスポンスが到着した時点、または何らかのエラーが発生した時点でこの操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **role** (*string*)
+
+    **[REQUIRED]**
+
+    指定された権限を取り消す対象のロール名。
+
+- **privilege** (*string*)
+
+    **[REQUIRED]**
+
+    割り当てる権限または権限グループの名前。 
+
+    詳細については、[Users and Roles](https://milvus.io/docs/users_and_roles.md) を参照してください。
+
+- **db_name** (*string*)
+
+    **[REQUIRED]**
+
+    この操作の対象データベース名。 
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    この操作の対象コレクション名。 
+
+- **timeout** (*float* | *None*)  
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、何らかのレスポンスが到着した時点、または何らかのエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise\<ResStatus\>*
@@ -95,6 +135,8 @@ await milvusClient.revokePrivilegeV2({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコード。この操作が成功した場合は **0** のままです。
@@ -107,6 +149,23 @@ await milvusClient.revokePrivilegeV2({
 
     報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

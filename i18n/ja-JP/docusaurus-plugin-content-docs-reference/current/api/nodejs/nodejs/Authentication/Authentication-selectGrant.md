@@ -36,6 +36,8 @@ await milvusClient.selectGrant({
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **roleName** (*string*) -
 
     **[必須]**
@@ -58,6 +60,34 @@ await milvusClient.selectGrant({
 
     RPC の実行に許容される時間をミリ秒単位で指定するオプションです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **roleName** (*string*)
+
+    **[必須]**
+
+    ロールの名前です。
+
+- **object** (*string*)
+
+    権限を付与する対象となるオブジェクトの種類です。指定可能な値は **Global**、**コレクション**、**User** です。
+
+- **objectName** (*string*)
+
+    ロールに指定した権限を付与する対象となるオブジェクトの名前です。
+
+- **db_name** (*string*)
+
+    オプションのデータベース名です。
+
+- **timeout** (*number*)
+
+    RPC の実行に許容される時間をミリ秒単位で指定するオプションです。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise&lt;SelectGrantResponse&gt;*
@@ -72,6 +102,8 @@ await milvusClient.selectGrant({
 ```
 
 **パラメーター:**
+
+<NextChannel action="exclude">
 
 - **entities** (**[GrantEntity](./Authentication-GrantEntity)[]**) -
 
@@ -93,6 +125,31 @@ await milvusClient.selectGrant({
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **entities** (**[GrantEntity](./Authentication-GrantEntity)[]**)
+
+    ロールに付与された権限を表す権限付与エンティティのリストです。
+
+- **ResStatus**
+
+    **ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

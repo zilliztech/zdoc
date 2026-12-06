@@ -48,6 +48,8 @@ await milvusClient.alterCollectionSchema({
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[必須]**
@@ -82,6 +84,46 @@ await milvusClient.alterCollectionSchema({
 
     この操作のタイムアウト時間（ミリ秒）です。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必須]**
+
+    変更するコレクションの名前です。
+
+- **field** (*[FieldType](./Collections-FieldType)*)
+
+    **[必須]**
+
+    追加する関数の出力フィールドのスキーマです。
+
+- **function** (*[FunctionObject](./Collections-FunctionObject)*)
+
+    **[必須]**
+
+    追加する関数のスキーマです。
+
+- **index_name** (*string*)
+
+    新しいフィールドのバインドインデックスの名前です。
+
+- **extra_params** (*Record&lt;string, any&gt;*)
+
+    追加のフィールドメタデータです。
+
+- **db_name** (*string*)
+
+    コレクションが存在するデータベースの名前です。
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト時間（ミリ秒）です。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise&lt;AlterCollectionSchemaResponse&gt;*
@@ -96,6 +138,8 @@ await milvusClient.alterCollectionSchema({
 ```
 
 **パラメーター:**
+
+<NextChannel action="exclude">
 
 - **alter_status** (*ResStatus*) -
 
@@ -116,6 +160,32 @@ await milvusClient.alterCollectionSchema({
 - **index_status** (*ResStatus*) -
 
     非推奨です。このメンバーは `AlterCollectionSchema` の通信レスポンスから削除されました。代わりに **alter_status** を使用してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **alter_status** (*ResStatus*)
+
+    スキーマの変更が成功したかどうかを報告する **ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコードです。この操作が成功した場合、**0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコードです。この操作が成功した場合、**Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示します。この操作が成功した場合、空文字列のままです。
+
+- **index_status** (*ResStatus*)
+
+    非推奨です。このメンバーは `AlterCollectionSchema` の通信レスポンスから削除されました。代わりに **alter_status** を使用してください。
+
+</NextChannel>
 
 **例外:**
 

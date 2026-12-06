@@ -7,7 +7,7 @@ added_since: v2.4.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation conducts a ベクトル similarity search iteratively and returns results in batches. Use this instead of a single search() call when you need to process large result sets incrementally or when the total result count exceeds what a single query can return. | Node.js"
+description: "この操作はベクトル類似検索を反復的に実行し、結果をバッチで返します。大規模な結果セットを段階的に処理する場合や、合計結果件数が 1 回の query() 呼び出しで返せる件数を超える場合は、1 回の search() 呼び出しの代わりにこれを使用してください。 | Node.js"
 type: docx
 token: YZ3GdmklAolLnux8LRhcw7hxnvd
 sidebar_position: 11
@@ -57,6 +57,8 @@ await milvusClient.queryIterator({
 ```
 
 **パラメーター:**
+
+<NextChannel action="exclude">
 
 - **collection_name** (*string*) -
 
@@ -120,11 +122,85 @@ await milvusClient.queryIterator({
 
 - **db_name** (*string*) -
 
-    The name of the データベース containing the コレクション.
+    コレクションを含むデータベースの名前です。
 
 - **timeout** (*number*) -
 
     この操作のタイムアウト時間（ミリ秒）です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必須]**
+
+    既存のコレクションの名前です。
+
+- **batchSize** (*number*)
+
+    **[必須]**
+
+    反復ごとに返すエンティティ数です。16,384 を超えることはできません。
+
+- **filter** (*string*)
+
+    一致するエンティティをフィルタリングするスカラー条件です。すべてのエンティティを返すには、空文字列に設定します。スカラー条件の作成方法については、Boolean Expression Rules を参照してください。
+
+- **expr** (*string*)
+
+    **filter** のエイリアスです。**filter** または **expr** のいずれかを指定し、両方は指定しないでください。
+
+- **exprValues** (*keyValueObj*)
+
+    フィルター式でプレースホルダーを使用する場合、これらのプレースホルダーの実際の値をキーと値のペアで指定できます。
+
+- **params** (*keyValueObj*)
+
+    キーと値のペアで指定する追加のクエリパラメーターです。
+
+- **group_by_fields** (*string[]*)
+
+    集計結果をグループ化するために使用するスカラーフィールドです。
+
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*)
+
+    クエリ結果を並べ替える基準となるフィールドです。
+
+- **order_by** (*[OrderByFields](./Vector-OrderByFields)*)
+
+    **order_by_fields** のエイリアスです。
+
+- **transformers** (*[OutputTransformers](./Vector-OutputTransformers)*)
+
+    特定のデータ型のデータを変換するカスタム関数です。
+
+- **limit** (*number*)
+
+    すべての反復を通じて返すエンティティの最大合計数です。デフォルトは、一致するエンティティの合計数です（制限なし）。
+
+- **output_fields** (*string[]*)
+
+    返される各エンティティに含めるフィールド名のリストです。デフォルトではすべてのフィールドが返されます。
+
+- **partition_names** (*string[]*)
+
+    クエリ対象のパーティションの名前です。
+
+- **consistency_level** (*ConsistencyLevelEnum*)
+
+    この操作の一貫性レベルです。オプションは、Strong（0）、Session（1）、Bounded（2）、Eventually（3）です。デフォルトは、コレクションの作成時に設定された一貫性レベルです。詳細については、[ConsistencyLevelEnum](./Collections-ConsistencyLevelEnum) を参照してください。
+
+- **db_name** (*string*)
+
+    コレクションを含むデータベースの名前です。
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト時間（ミリ秒）です。
+
+</NextChannel>
 
 **戻り値:**
 

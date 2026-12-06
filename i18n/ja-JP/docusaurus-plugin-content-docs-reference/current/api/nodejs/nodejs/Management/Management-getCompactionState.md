@@ -44,6 +44,8 @@ await milvusClient.getCompactionState({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **compactionID** (*string | number*) -
 
     **[必須]**
@@ -55,6 +57,24 @@ await milvusClient.getCompactionState({
     この操作のタイムアウト時間。 
 
     これを **None** に設定すると、いずれかのレスポンスが返されるかエラーが発生した時点で、この操作はタイムアウトします。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **compactionID** (*string | number*)
+
+    **[必須]**
+
+    The ID of a Compaction job that is returned by a call to [`compact()`](./Management-compact).
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、いずれかのレスポンスが返されるかエラーが発生した時点で、この操作はタイムアウトします。
+
+</NextChannel>
 
 **戻り値:**
 
@@ -75,9 +95,21 @@ await milvusClient.getCompactionState({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **state** (*[CompactionState](./Management-CompactionState)*) -
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **state** (*[CompactionState](./Management-CompactionState)*)
+
+</NextChannel>
+
 Compaction の集約状態です。指定できる値は **UndefiedState**、**Executing**、**Completed** です。
+
+<NextChannel action="exclude">
 
 - **executingPlanNo** (*string*) -
 実行が継続しているプランの数。
@@ -106,6 +138,38 @@ Compaction の集約状態です。指定できる値は **UndefiedState**、**E
 
         報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **executingPlanNo** (*string*)
+実行が継続しているプランの数。
+
+- **timeoutPlanNo** (*string*)
+タイムアウトしたプランの数。
+
+- **completedPlanNo** (*string*)
+正常に完了したプランの数。
+
+- **failedPlanNo** (*string*)
+失敗したプランの数。
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 
@@ -124,4 +188,3 @@ const resStatus = await milvusClient.getCompactionState({
     compactionID: 'your_compaction_id',
 });
 ```
-

@@ -31,9 +31,21 @@ export type PrivilegeEntity = { name: PrivilegesTypes };
 
 **フィールド:**
 
+<NextChannel action="exclude">
+
 - **name** (*string*) -
 
     特権名です（`PrivilegesTypes` の値。例: `Insert`、`Query`）。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **name** (*string*)
+
+    特権名です（`PrivilegesTypes` の値。例: `Insert`、`Query`）。
+
+</NextChannel>
 
 ## 例\{#example}
 

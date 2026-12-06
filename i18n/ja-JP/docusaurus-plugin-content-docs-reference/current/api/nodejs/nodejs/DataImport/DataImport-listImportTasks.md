@@ -46,6 +46,8 @@ await milvusClient.listImportTasks({
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[必須]**
@@ -64,6 +66,30 @@ await milvusClient.listImportTasks({
 
     ミリ秒単位の RPC タイムアウト。任意です。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必須]**
+
+    コレクションの名前。
+
+- **db_name** (*string*)
+
+    対象のコレクションが格納されているデータベースの名前。
+
+- **limit** (*number*)
+
+    返されるタスクの最大数。すべてのタスクを取得するには `0` に設定します。任意です。
+
+- **timeout** (*number*)
+
+    ミリ秒単位の RPC タイムアウト。任意です。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise&lt;ListImportTasksResponse&gt;*
@@ -78,6 +104,8 @@ await milvusClient.listImportTasks({
 ```
 
 **パラメーター:**
+
+<NextChannel action="exclude">
 
 - **tasks** (*GetImportStateResponse[]*) -
 インポートタスク記述子のリスト。各エントリには、タスクの状態、行数、セグメント ID、作成タイムスタンプが含まれます。
@@ -129,6 +157,61 @@ await milvusClient.listImportTasks({
 
         報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **tasks** (*GetImportStateResponse[]*)
+インポートタスク記述子のリスト。各エントリには、タスクの状態、行数、セグメント ID、作成タイムスタンプが含まれます。
+
+    - **state** (*[ImportState](./DataImport-ImportState)*)
+
+        タスクの状態。可能な値は **ImportPending**、**ImportFailed**、**ImportStarted**、**ImportPersisted**、**ImportCompleted**、および **ImportFailedAndCleaned** です。
+
+    - **row_count** (*number*)
+
+        タスクによってインポートされた行数。
+
+    - **id_list** (*number[]*)
+
+        利用可能な場合、インポートされた行に割り当てられた自動生成の主キー。
+
+    - **infos** (*KeyValuePair[]*)
+
+        診断用のキーと値のペア（例: **failed_reason**）。
+
+    - **id** (*number*)
+
+        タスク識別子。
+
+    - **collection_id** (*number*)
+
+        インポートを受け取ったコレクション。
+
+    - **segment_ids** (*number[]*)
+
+        タスクによって生成された segment ID。
+
+    - **create_ts** (*number*)
+
+        タスクの作成タイムスタンプ。
+
+- **ResStatus**
+**ResStatus** オブジェクト。
+
+    - **code** (*number*)
+
+        操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

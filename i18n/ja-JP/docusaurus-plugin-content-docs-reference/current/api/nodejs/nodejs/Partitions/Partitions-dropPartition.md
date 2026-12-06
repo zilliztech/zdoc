@@ -46,6 +46,8 @@ await milvusClient.dropPartition({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     The name of the データベース that holds the target コレクション.
@@ -68,6 +70,34 @@ await milvusClient.dropPartition({
 
     これを **None** に設定すると、何らかのレスポンスが到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    The name of the データベース that holds the target コレクション.
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of an existing コレクション.
+
+- **partition_name** (*string*)
+
+    **[REQUIRED]**
+
+    削除する partition の名前。
+
+- **timeout** (*number*)  
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、何らかのレスポンスが到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise\<ResStatus\>*
@@ -84,6 +114,8 @@ await milvusClient.dropPartition({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコード。この操作が成功した場合は **0** のままです。
@@ -96,6 +128,23 @@ await milvusClient.dropPartition({
 
     報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

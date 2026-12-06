@@ -79,29 +79,29 @@ RPC に許可する時間をミリ秒単位で指定するオプションです�
 
 <NextChannel action="include">
 
-- **snapshot_name** (*string*) -
+- **snapshot_name** (*string*)
 **[REQUIRED]**
 復元元のスナップショットの名前です。
 
-- **source_collection_name** (*string*) -
+- **source_collection_name** (*string*)
 **[REQUIRED]**
 ソースコレクションの名前です。
 
-- **target_collection_name** (*string*) -
+- **target_collection_name** (*string*)
 **[REQUIRED]**
 復元先のターゲットコレクションの名前です。
 
-- **source_db_name** (*string*) -
+- **source_db_name** (*string*)
 ソースデータベースの名前です。任意です。
 
-- **target_db_name** (*string*) -
+- **target_db_name** (*string*)
 ターゲットデータベースの名前です。任意です。
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 RPC に許可する時間をミリ秒単位で指定するオプションです。undefined に設定した場合、クライアントはサーバーが応答するかエラーが発生するまで待機し続けます。デフォルトは undefined です。
 
-- **client_request_id** (*string*) -
-リクエストの追跡とログまたはトレースの相関付けに使用する、呼び出し元が指定できる任意の ID です。SDK はこれを `client-request-id` gRPC メタデータヘッダーとして送信し、自動生成することはありません。リクエストごとに UUID などの一意の値を使用してください。OpenTelemetry のトレース ID 形式（小文字 16 進数 32 文字）の値は、クライアントテレメトリでもトレース ID として使用されます。
+- **client_request_id** (*string*)
+リクエストの追跡と、ログまたはトレースの相関付けに使用する、呼び出し元が指定するオプションの ID です。SDK はこれを `client-request-id` gRPC メタデータヘッダーとして送信し、この ID を自動生成することはありません。リクエストごとに、UUID などの一意の値を使用してください。OpenTelemetry の trace-ID 形式（32 桁の小文字の 16 進数文字）の値は、クライアントテレメトリでもトレース ID として使用されます。
 
 </NextChannel>
 
@@ -120,6 +120,8 @@ RPC に許可する時間をミリ秒単位で指定するオプションです�
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **job_id** (*string*) -
 非同期復元ジョブの識別子です。完了をポーリングするには、この値を `getRestoreSnapshotState()` に渡します。
 
@@ -137,6 +139,30 @@ RPC に許可する時間をミリ秒単位で指定するオプションです�
     - **reason** (*string*) -
 
         報告されたエラーの理由を示します。この操作が成功した場合、空の文字列のままです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **job_id** (*string*)
+非同期復元ジョブの識別子です。完了をポーリングするには、この値を `getRestoreSnapshotState()` に渡します。
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコードです。この操作が成功した場合、**0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコードです。この操作が成功した場合、**Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示します。この操作が成功した場合、空の文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

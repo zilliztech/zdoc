@@ -44,6 +44,8 @@ await milvusClient.dropDatabase({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     削除するデータベースの名前です。
@@ -55,6 +57,24 @@ await milvusClient.dropDatabase({
     この操作のタイムアウト時間です。 
 
     これを **None** に設定すると、レスポンスが返されるか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    削除するデータベースの名前です。
+
+    指定した名前のデータベースが存在している必要があります。そうでない場合は例外が発生します。
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト時間です。 
+
+    これを **None** に設定すると、レスポンスが返されるか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
 
 **戻り値：**
 
@@ -72,6 +92,8 @@ await milvusClient.dropDatabase({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコードです。この操作が成功した場合は **0** のままです。
@@ -84,6 +106,23 @@ await milvusClient.dropDatabase({
 
     報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外：**
 

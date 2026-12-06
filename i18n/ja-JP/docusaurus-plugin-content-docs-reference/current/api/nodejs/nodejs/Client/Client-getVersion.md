@@ -47,10 +47,21 @@ await milvusClient.getVersion()
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **version** (*string*) -
 
     Milvus server のセマンティックバージョン（例: **"v3.0.0"**）。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **version** (*string*)
+
+    Milvus server のセマンティックバージョン（例: **"v3.0.0"**）。
+
+</NextChannel>
 
 **例外:**
 

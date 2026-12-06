@@ -47,27 +47,57 @@ await milvusClient.dropIndex({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
-    The name of the データベース that holds the target コレクション.
+    対象のコレクションを保持するデータベースの名前です。
 
 - **collection_name** (*string*) -
 
     **[REQUIRED]**
 
-    The name of an existing コレクション.
+    既存のコレクションの名前です。
 
 - **field_name** (*string*) -
 
-    The name of an existing field in the コレクション.
+    コレクション内の既存のフィールドの名前です。
 
 - **index_name** (string) -
 
-    The name of the インデックス to drop.
+    削除するインデックスの名前です。
 
 - **timeout** (*number*) -
 
     この操作のタイムアウト時間です。これを **None** に設定すると、何らかのレスポンスが到着した時点、またはエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    対象のコレクションを保持するデータベースの名前です。
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    既存のコレクションの名前です。
+
+- **field_name** (*string*)
+
+    コレクション内の既存のフィールドの名前です。
+
+- **index_name** (string)
+
+    削除するインデックスの名前です。
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト時間です。これを **None** に設定すると、何らかのレスポンスが到着した時点、またはエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
 
 **戻り値:**
 
@@ -85,6 +115,8 @@ await milvusClient.dropIndex({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコード。この操作が成功した場合は **0** のままです。
@@ -97,6 +129,23 @@ await milvusClient.dropIndex({
 
     報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

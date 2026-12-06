@@ -47,15 +47,17 @@ await milvusClient.alterCollectionProperties({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
-    The name of the データベース that holds the target コレクション.
+    対象のコレクションを保持するデータベースの名前です。
 
 - **collection_name** (*string*) -
 
     **[REQUIRED]**
 
-    The name of the target コレクション to reassign an alias to.
+    エイリアスを再割り当てする対象コレクションの名前です。
 
 - **delete_keys** (*string[]*) -
 
@@ -69,7 +71,7 @@ await milvusClient.alterCollectionProperties({
 
     - **コレクション.ttl.seconds** (*number*) -
 
-        The time-to-live (TTL) of a コレクション in seconds.
+        コレクションの Time-to-live（TTL）を秒単位で指定します。
 
     - **mmap.enabled** (*boolean*) -
 
@@ -80,6 +82,46 @@ await milvusClient.alterCollectionProperties({
     この操作のタイムアウト時間。 
 
     これを **None** に設定すると、レスポンスが返るか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    対象のコレクションを保持するデータベースの名前です。
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    エイリアスを再割り当てする対象コレクションの名前です。
+
+- **delete_keys** (*string[]*)
+
+    削除するプロパティ。
+
+- **properties** (*Properties*)
+
+    **[REQUIRED]**
+
+    変更するプロパティとその期待値を、TypeScript の **Record** で指定します。指定可能な値は以下のとおりです。
+
+    - **コレクション.ttl.seconds** (*number*)
+
+        コレクションの Time-to-live（TTL）を秒単位で指定します。
+
+    - **mmap.enabled** (*boolean*)
+
+        コレクション内のすべてのフィールドの生データとインデックスに対して mmap を有効にするかどうかです。
+
+- **timeout** (*number*)  
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、レスポンスが返るか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
 
 **戻り値:**
 
@@ -97,6 +139,8 @@ await milvusClient.alterCollectionProperties({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコード。この操作が成功した場合は **0** のままです。
@@ -109,6 +153,23 @@ await milvusClient.alterCollectionProperties({
 
     報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

@@ -45,35 +45,35 @@ export class FunctionChain {
 
 **パラメーター:**
 
-- **stage** (*[FunctionChainStage](#functionchainstage)*) -
+- **stage** (*[FunctionChainStage](#functionchainstage)*)
 
     **[必須]**
 
     Milvus がチェーンを実行するステージです。
 
-- **options** (*\{ name?: string, outputColumns?: readonly string[] }*) -
+- **options** (*\{ name?: string, outputColumns?: readonly string[] }*)
 
     任意のチェーン名、および名前付き **QUERY_SCAN** チェーンの場合に返す出力カラムです。
 
 **メソッド:**
 
-- `map(output: string, expr: FunctionChainExpr): this` -
+- `map(output: string, expr: FunctionChainExpr): this`
 
     式の結果を一時カラムまたはシステムカラムに書き込みます。
 
-- `sort(by: string | ColumnRef, options?: { desc?: boolean, tieBreakCol?: string | ColumnRef }): this` -
+- `sort(by: string | ColumnRef, options?: { desc?: boolean, tieBreakCol?: string | ColumnRef }): this`
 
     カラムで並べ替えます。必要に応じて 2 番目のカラムを使用して同順位を解決します。デフォルトは降順です。
 
-- `limit(limit: number, offset?: number): this` -
+- `limit(limit: number, offset?: number): this`
 
     結果のページを保持します。`limit` は正の安全な整数、`offset` は負でない安全な整数である必要があります。
 
-- `merge(strategy: 'rrf' | 'weighted' | 'max' | 'sum' | 'avg', options?: { weights?: number[], normScore?: boolean, k?: number }): this` -
+- `merge(strategy: 'rrf' | 'weighted' | 'max' | 'sum' | 'avg', options?: { weights?: number[], normScore?: boolean, k?: number }): this`
 
     指定された融合戦略を使用して、ハイブリッド検索の候補リストをマージします。
 
-- `toProto(): FunctionChainSpec` -
+- `toProto(): FunctionChainSpec`
 
     関数チェーンの protobuf 形式のオブジェクトを返します。
 
@@ -89,23 +89,23 @@ col(name: string): ColumnRef
 
 `FunctionChain.map()` で使用する式ヘルパーです。
 
-- `numCombine(columns, options?): FunctionChainExpr` -
+- `numCombine(columns, options?): FunctionChainExpr`
 
     2 つ以上の数値カラムを結合します。オプションでは、`mode`（`multiply`、`sum`、`max`、`min`、`avg`、`weighted` のいずれか）と `weights` を指定できます。
 
-- `decay(column, options): FunctionChainExpr` -
+- `decay(column, options): FunctionChainExpr`
 
     `gauss`、`exp`、または `linear` 減衰関数を使用して、原点からの距離に基づくスコアを計算します。
 
-- `roundDecimal(column, { decimal }): FunctionChainExpr` -
+- `roundDecimal(column, { decimal }): FunctionChainExpr`
 
     数値カラムを固定精度に丸めます。`decimal` は `[0, 6]` の整数である必要があります。
 
-- `rerankModel(column, options): FunctionChainExpr` -
+- `rerankModel(column, options): FunctionChainExpr`
 
     設定済みのリランクプロバイダーを使用して、テキストカラムをスコアリングします。
 
-- `xgboost(features, { modelResource, output? }): FunctionChainExpr` -
+- `xgboost(features, { modelResource, output? }): FunctionChainExpr`
 
     登録済みの UBJ XGBoost モデルを使用して、数値特徴量をスコアリングします。`output` は `default` または `raw` です。
 
@@ -128,35 +128,35 @@ export enum FunctionChainStage {
 
 **定数:**
 
-- **UNSPECIFIED** (0) -
+- **UNSPECIFIED** (0)
 
     未指定のステージです。
 
-- **INGESTION** (1) -
+- **INGESTION** (1)
 
     インジェストステージです。
 
-- **PRE_PROCESS** (2) -
+- **PRE_PROCESS** (2)
 
     前処理ステージです。
 
-- **L0_RERANK** (3) -
+- **L0_RERANK** (3)
 
     L0 リランクステージです。
 
-- **L1_RERANK** (4) -
+- **L1_RERANK** (4)
 
     L1 リランクステージです。
 
-- **L2_RERANK** (5) -
+- **L2_RERANK** (5)
 
     L2 リランクステージです。
 
-- **POST_PROCESS** (6) -
+- **POST_PROCESS** (6)
 
     後処理ステージです。
 
-- **QUERY_SCAN** (7) -
+- **QUERY_SCAN** (7)
 
     `query()` で使用されるクエリスキャンステージです。
 

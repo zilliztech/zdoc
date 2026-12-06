@@ -186,45 +186,45 @@ await milvusClient.query(data)
 
 <NextChannel action="include">
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     対象のコレクションを保持するデータベースの名前です。
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     既存のコレクションの名前です。
 
-- **partition_names** (*string[]*) -
+- **partition_names** (*string[]*)
 
     クエリ対象のパーティションの名前です。
 
-- **output_fields** (*string[]*) -
+- **output_fields** (*string[]*)
 
     戻り値の各エンティティに含めるフィールド名のリストです。
 
     デフォルト値は **None** です。指定しない場合、すべてのフィールドが出力フィールドとして選択されます。
 
-- **ids** (*string[]* | *number[]*) - 
+- **ids** (*string[]* | *number[]*)
 
     クエリ対象のエンティティの ID です。
 
-- **filter** (*string*) -
+- **filter** (*string*)
 
     一致するエンティティを絞り込むためのスカラーフィルタリング条件です。 
 
     スカラーフィルタリングをスキップするには、このパラメータを空文字列に設定できます。スカラーフィルタリング条件を構築するには、[Boolean Expression Rules](https://milvus.io/docs/boolean.md) を参照してください。 
 
-- **expr** (*string*) -
+- **expr** (*string*)
 
     **filter** のエイリアスです。**filter** と **expr** のどちらか一方を指定し、両方は指定しないでください。
 
-- **exprValues** (*keyValueObj*) -
+- **exprValues** (*keyValueObj*)
 
     [Filtering Templating](https://milvus.io/docs/filtering-templating.md) の説明に従って `filter` でプレースホルダーを使用する場合は、これらのプレースホルダーの実際の値をキーと値のペアとしてこのパラメータの値に指定できます。
 
-- **offset** (*number*) -
+- **offset** (*number*)
 
     クエリ結果でスキップするレコード数です。 
 
@@ -232,7 +232,7 @@ await milvusClient.query(data)
 
     この値と `limit` の合計は、16,384 以下である必要があります。 
 
-- **limit** (*number*) -
+- **limit** (*number*)
 
     クエリ結果で返すレコード数です。
 
@@ -240,7 +240,7 @@ await milvusClient.query(data)
 
     この値と `offset` の合計は、16,384 以下である必要があります。 
 
-- **consistency_level** (*ConsistencyLevelEnum*) -
+- **consistency_level** (*ConsistencyLevelEnum*)
 
     対象のコレクションの整合性レベルです。詳細は、[ConsistencyLevelEnum](./Collections-ConsistencyLevelEnum) を参照してください。
 
@@ -256,31 +256,31 @@ await milvusClient.query(data)
 
     </Admonition>
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     この操作のタイムアウト時間です。これを **None** に設定すると、何らかのレスポンスが到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
 
-- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
+- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*)
 
     クエリ結果を並べ替える基準となるフィールドです。任意です。
 
-- **order_by** (*[OrderByFields](./Vector-OrderByFields)*) -
+- **order_by** (*[OrderByFields](./Vector-OrderByFields)*)
 
     order_by_fields のエイリアスです。任意です。
 
-- **group_by_fields** (*string[]*) -
+- **group_by_fields** (*string[]*)
 
     集計結果をグループ化するために使用するスカラーフィールドです。任意です。
 
-- **transformers** (*[OutputTransformers](./Vector-OutputTransformers)*) -
+- **transformers** (*[OutputTransformers](./Vector-OutputTransformers)*)
 
     特定のデータ型のデータを変換するカスタム関数です。任意です。
 
-- **params** (*keyValueObj*) -
+- **params** (*keyValueObj*)
 
     キーと値のペアで指定する追加のクエリパラメータです。任意です。
 
-- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](./Vector-FunctionChain)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*)
 
     クエリ結果に適用されるオプションのサーバー側 **QUERY_SCAN** チェーンです。サポートされるチェーンは 1 つだけであり、少なくとも 1 つの操作を含む必要があります。
 
@@ -301,6 +301,8 @@ await milvusClient.query(data)
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **data** (*Record&lt;string, any&gt;[]*) -
 一致した行です。各エントリはフィールド名をキーとし、要求された各 **output_fields** エントリの値とプライマリキーを保持します。コレクションで **enable_dynamic_field** が **true** の場合、動的フィールドの値は宣言済みフィールドと並んでインラインに含まれます。
 
@@ -318,6 +320,30 @@ await milvusClient.query(data)
     - **reason** (*string*) -
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **data** (*Record&lt;string, any&gt;[]*)
+一致した行です。各エントリはフィールド名をキーとし、要求された各 **output_fields** エントリの値とプライマリキーを保持します。コレクションで **enable_dynamic_field** が **true** の場合、動的フィールドの値は宣言済みフィールドと並んでインラインに含まれます。
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

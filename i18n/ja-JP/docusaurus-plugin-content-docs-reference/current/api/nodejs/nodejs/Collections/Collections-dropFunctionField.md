@@ -45,6 +45,8 @@ await milvusClient.dropFunctionField({
 
 **パラメーター：**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[必須]**
@@ -64,6 +66,32 @@ await milvusClient.dropFunctionField({
 - **timeout** (*number*) -
 
     この操作のタイムアウト時間（ミリ秒）です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必須]**
+
+    関数を含むコレクションの名前です。
+
+- **function_name** (*string*)
+
+    **[必須]**
+
+    削除する関数の名前です。
+
+- **db_name** (*string*)
+
+    コレクションが存在するデータベースの名前です。
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト時間（ミリ秒）です。
+
+</NextChannel>
 
 **戻り値：**
 

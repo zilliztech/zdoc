@@ -46,6 +46,8 @@ getPkFieldName({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*string*) -
 
     **[必須]**
@@ -64,12 +66,35 @@ getPkFieldName({
 
     ミリ秒単位の RPC タイムアウト。省略可能です。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*string*)
+
+    **[必須]**
+
+    コレクション名。
+
+- **db_name** (*string*)
+
+    対象コレクションが属するデータベースの名前です。
+
+- **cache** (*boolean*)
+
+    コレクションのキャッシュされた説明を使用するかどうか。省略可能です。
+
+- **timeout** (*number*)
+
+    ミリ秒単位の RPC タイムアウト。省略可能です。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise&lt;string&gt;*
 
 主キーフィールドの名前。
-
 
 **例外:**
 

@@ -47,6 +47,8 @@ await milvusClient.getIndexBuildProgress({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     The name of the データベース that holds the target コレクション.
@@ -69,6 +71,34 @@ await milvusClient.getIndexBuildProgress({
 
     この操作のタイムアウト時間です。これを **None** に設定すると、レスポンスが返るか何らかのエラーが発生した時点で、この操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    The name of the データベース that holds the target コレクション.
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    The name of an existing コレクション.
+
+- **index_name** (*string*)
+
+    対象インデックスの名前です。このパラメーターと `field_name` は同時に指定できません。どちらか一方のみを指定してください。
+
+- **field_name** (*string*)
+
+    対象フィールドの名前です。このパラメーターと `index_name` は同時に指定できません。どちらか一方のみを指定してください。このパラメーターを使用する場合は、指定したフィールドにインデックスが構築済みであることを確認してください。
+
+- **timeout** (number)
+
+    この操作のタイムアウト時間です。これを **None** に設定すると、レスポンスが返るか何らかのエラーが発生した時点で、この操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise&lt;GetIndexBuildProgressResponse&gt;*
@@ -84,6 +114,8 @@ await milvusClient.getIndexBuildProgress({
 ```
 
 **PARAMETERS:**
+
+<NextChannel action="exclude">
 
 - **indexed_rows** (*number*) -
 これまでにインデックス化された行数です。
@@ -106,6 +138,32 @@ await milvusClient.getIndexBuildProgress({
 
         報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **indexed_rows** (*number*)
+これまでにインデックス化された行数です。
+
+- **total_rows** (*number*)
+インデックスの対象となる行の総数です。**indexed_rows** が **total_rows** と等しくなると、構築が完了します。
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

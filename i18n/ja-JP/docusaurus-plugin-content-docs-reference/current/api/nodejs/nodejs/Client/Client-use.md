@@ -43,9 +43,21 @@ await milvusClient.use({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     使用するデータベースの名前。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    使用するデータベースの名前。
+
+</NextChannel>
 
 **RETURNS:**
 

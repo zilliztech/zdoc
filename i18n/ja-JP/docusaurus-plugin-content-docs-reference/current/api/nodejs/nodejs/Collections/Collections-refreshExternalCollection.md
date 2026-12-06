@@ -61,12 +61,12 @@ await milvusClient.refreshExternalCollection({
 
 <NextChannel action="include">
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 **[必須]**
 更新する外部コレクションの名前です。
 
-- **external_source** (*string*) -
-新しい外部ソースパスを指定するオプションです。指定した場合、コレクションはこの新しいソースからリフレッシュされます。`external_source` と `external_spec` は両方を指定するか、両方を省略してください。両方を省略した場合、リフレッシュは永続化されたソースと仕様を再利用します。
+- **external_source** (*string*)
+新しい外部ソースパスを指定するオプションです。指定した場合、コレクションはこの新しいソースからリフレッシュされます。`external_source` と `external_spec` は両方指定するか、両方省略してください。両方を省略した場合、リフレッシュは永続化されたソースと仕様を再利用します。
 
 </NextChannel>
 
@@ -81,8 +81,8 @@ Zilliz Cloud では、`external_source` は `volume://<volume_name>/<path>` と 
 
 <NextChannel action="include">
 
-- **external_spec** (*string*) -
-新しい外部仕様設定を指定するオプションです。指定した場合、コレクションはこの新しい仕様を使用します。`format` に指定できる値は `parquet`、`vortex`、`lance-table`、`iceberg-table`、`milvus-table` です。`milvus-table` の場合は、`external_source` に Milvus スナップショットメタデータの JSON パス（例: `s3://bucket/snapshots/{collection_id}/metadata/{snapshot_id}.json`）を設定してください。
+- **external_spec** (*string*)
+新しい外部仕様設定を指定するオプションです。指定した場合、コレクションはこの新しい仕様を使用します。`format` に指定できる値は `parquet`、`vortex`、`lance-table`、`iceberg-table`、`milvus-table` です。`milvus-table` の場合、`external_source` に Milvus スナップショットメタデータ JSON のパスを設定します。たとえば `s3://bucket/snapshots/{collection_id}/metadata/{snapshot_id}.json` です。
 
 </NextChannel>
 
@@ -103,14 +103,14 @@ RPC に許可する時間をミリ秒単位で指定するオプションです�
 
 <NextChannel action="include">
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 データベースの名前です。任意です。
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 RPC に許可する時間をミリ秒単位で指定するオプションです。undefined に設定した場合、クライアントはサーバーが応答するかエラーが発生するまで待機し続けます。デフォルトは undefined です。
 
-- **client_request_id** (*string*) -
-リクエストの追跡やログ・トレースとの関連付けのために呼び出し元が指定するオプションの ID です。SDK はこれを `client-request-id` gRPC メタデータヘッダーとして送信し、自動生成することはありません。リクエストごとに UUID などの一意の値を使用してください。OpenTelemetry のトレース ID 形式（32 文字の小文字 16 進数）の値は、クライアントテレメトリーでもトレース ID として使用されます。
+- **client_request_id** (*string*)
+リクエストの追跡とログまたはトレースの関連付けに使用する、呼び出し元指定のオプション ID です。SDK はこれを `client-request-id` gRPC メタデータヘッダーとして送信し、自動生成は行いません。UUID など、リクエストごとに一意の値を使用してください。OpenTelemetry のトレース ID 形式（32 桁の小文字 16 進文字）の値も、クライアントテレメトリでトレース ID として使用されます。
 
 </NextChannel>
 
@@ -129,6 +129,8 @@ RPC に許可する時間をミリ秒単位で指定するオプションです�
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **job_id** (*string*) -
 非同期リフレッシュジョブの識別子です。完了をポーリングするには、この値を `getRefreshExternalCollectionProgress()` に渡します。
 
@@ -146,6 +148,30 @@ RPC に許可する時間をミリ秒単位で指定するオプションです�
     - **reason** (*string*) -
 
         報告されたエラーの理由を示す値です。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **job_id** (*string*)
+非同期リフレッシュジョブの識別子です。完了をポーリングするには、この値を `getRefreshExternalCollectionProgress()` に渡します。
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示す値です。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

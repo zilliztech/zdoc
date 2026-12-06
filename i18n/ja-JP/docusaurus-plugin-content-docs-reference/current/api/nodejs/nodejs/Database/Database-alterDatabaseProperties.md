@@ -47,6 +47,8 @@ await milvusClient.alterDatabaseProperties({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     プロパティを変更するデータベースの名前。
@@ -119,6 +121,84 @@ await milvusClient.alterDatabaseProperties({
 
     これを **None** に設定すると、何らかのレスポンスが到着した時点、または何らかのエラーが発生した時点でこの操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    プロパティを変更するデータベースの名前。
+
+    指定された名前のデータベースが存在している必要があります。そうでない場合、例外が発生します。
+
+- **db_id** (*string*)
+
+    プロパティを変更するデータベースの ID です。任意です。
+
+- **delete_keys** (*string[]*)
+
+    削除するプロパティ名を配列で指定します。使用可能なデータベースプロパティは次のとおりです。
+
+    - **データベース.replica.number** (*number*)
+
+        データベースのレプリカ数。
+
+    - **データベース.resource_groups** (*string[]*)
+
+        データベース専用のリソースグループ。
+
+    - **データベース.diskQuota.mb** (*number*)
+
+        データベースに割り当てられるディスククォータ（メガバイト（**MB**）単位）。
+
+    - **データベース.max.コレクション** (*number*)
+
+        データベースで許可されるコレクションの最大数。
+
+    - **データベース.force.deny.writing** (*boolean*)
+
+        データベース内のすべての書き込み操作を拒否するかどうか。
+
+    - **データベース.force.deny.reading** (*boolean*)
+
+        データベース内のすべての読み取り操作を拒否するかどうか。
+
+- **properties** (*Record&lt;string, string | number | boolean&gt;*)
+
+    キーと値のペアで指定するプロパティとその値。
+
+    - **データベース.replica.number** (*number*)
+
+        データベースのレプリカ数。
+
+    - **データベース.resource_groups** (*string[]*)
+
+        データベース専用のリソースグループ。
+
+    - **データベース.diskQuota.mb** (*number*)
+
+        データベースに割り当てられるディスククォータ（メガバイト（**MB**）単位）。
+
+    - **データベース.max.コレクション** (*number*)
+
+        データベースで許可されるコレクションの最大数。
+
+    - **データベース.force.deny.writing** (*boolean*)
+
+        データベース内のすべての書き込み操作を拒否するかどうか。
+
+    - **データベース.force.deny.reading** (*boolean*)
+
+        データベース内のすべての読み取り操作を拒否するかどうか。
+
+- **timeout** (*number*)
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、何らかのレスポンスが到着した時点、または何らかのエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise\<ResStatus\>*
@@ -135,6 +215,8 @@ await milvusClient.alterDatabaseProperties({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコード。この操作が成功した場合は **0** のままです。
@@ -147,6 +229,23 @@ await milvusClient.alterDatabaseProperties({
 
     報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコード。この操作が成功した場合は **0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

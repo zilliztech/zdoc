@@ -35,6 +35,8 @@ await milvusClient.getImportJobProgress({
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **jobId** (*string*) -
 
     **[必須]**
@@ -53,6 +55,30 @@ await milvusClient.getImportJobProgress({
 
     Zilliz Cloud リージョンの ID。任意です。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **jobId** (*string*)
+
+    **[必須]**
+
+    `createImportJobs()` によって返されるインポートジョブ ID を指定します。
+
+- **dbName** (*string*)
+
+    データベース名を指定します。
+
+- **projectId** (*string*)
+
+    Zilliz Cloud プロジェクトの ID。任意です。
+
+- **regionId** (*string*)
+
+    Zilliz Cloud リージョンの ID。任意です。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise&lt;HttpImportProgressResponse&gt;*
@@ -60,6 +86,8 @@ await milvusClient.getImportJobProgress({
 このメソッドは、**HttpImportProgressResponse** オブジェクトに解決される promise を返します。
 
 **パラメーター:**
+
+<NextChannel action="exclude">
 
 - **code** (*number*) -
 
@@ -105,6 +133,55 @@ await milvusClient.getImportJobProgress({
 
     ジョブが失敗したときの失敗理由を指定します。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    HTTP API レスポンスコードを指定します。
+
+- **data.jobId** (*string*)
+
+    インポートジョブ ID を指定します。
+
+- **data.progress** (*number*)
+
+    ジョブの進行状況を指定します。
+
+- **data.state** (*string*)
+
+    現在のジョブ状態を指定します。
+
+- **data.totalRows** (*number*)
+
+    利用可能な場合、合計行数を指定します。
+
+- **data.importedRows** (*number*)
+
+    利用可能な場合、インポート済みの行数を指定します。
+
+- **data.fileSize** (*number*)
+
+    利用可能な場合、ファイルの合計サイズをバイト単位で指定します。
+
+- **data.completeTime** (*string*)
+
+    ジョブが完了したときの完了時刻を指定します。
+
+- **data.collectionName** (*string*)
+
+    対象のコレクション名を指定します。
+
+- **data.details** (*ImportJobDetailType[]*)
+
+    利用可能な場合、ファイルごとのインポート進行状況の詳細を一覧表示します。
+
+- **data.reason** (*string*)
+
+    ジョブが失敗したときの失敗理由を指定します。
+
+</NextChannel>
 
 **例外:**
 

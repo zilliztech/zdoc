@@ -31,6 +31,8 @@ export type RoleEntity = { name: string; description?: string };
 
 **フィールド:**
 
+<NextChannel action="exclude">
+
 - **name** (*string*) -
 
     ロールの名前です。
@@ -38,6 +40,20 @@ export type RoleEntity = { name: string; description?: string };
 - **description** (*string*) -
 
     ロールの省略可能な説明です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **name** (*string*)
+
+    ロールの名前です。
+
+- **description** (*string*)
+
+    ロールの省略可能な説明です。
+
+</NextChannel>
 
 ## 例\{#example}
 

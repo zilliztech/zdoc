@@ -44,6 +44,8 @@ await milvusClient.hasRole({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **roleName** (*string*) -
 
     **[必須]**
@@ -53,6 +55,22 @@ await milvusClient.hasRole({
 - **timeout** (*number*) -
 
     ミリ秒単位の RPC タイムアウトです。省略可能です。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **roleName** (*string*)
+
+    **[必須]**
+
+    確認するロールの名前です。
+
+- **timeout** (*number*)
+
+    ミリ秒単位の RPC タイムアウトです。省略可能です。
+
+</NextChannel>
 
 **戻り値:**
 
@@ -68,6 +86,8 @@ await milvusClient.hasRole({
 ```
 
 **パラメータ:**
+
+<NextChannel action="exclude">
 
 - **hasRole** (*boolean*) -
 要求されたロールが存在するかどうかを示すブール値です。ロールが存在する場合は **true**、存在しない場合は **false** です。
@@ -87,6 +107,29 @@ await milvusClient.hasRole({
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **hasRole** (*boolean*)
+要求されたロールが存在するかどうかを示すブール値です。ロールが存在する場合は **true**、存在しない場合は **false** です。
+
+- **ResStatus**
+**ResStatus** オブジェクトです。
+
+    - **code** (*number*)
+
+        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

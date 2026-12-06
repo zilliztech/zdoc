@@ -64,6 +64,8 @@ await milvusClient.createCollection({
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*) -
 
     対象のコレクションが属するデータベースの名前です。
@@ -141,6 +143,90 @@ await milvusClient.createCollection({
 - **timeout** (number) -
 
     この操作のタイムアウト期間です。**None** に設定すると、応答が返るかエラーが発生した時点でこの操作がタイムアウトすることを示します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    対象のコレクションが属するデータベースの名前です。
+
+- **collection_name** (*string*)
+
+    **[必須]**
+
+    作成するコレクションの名前です。
+
+- **dimension** (*number*)
+
+    **[必須]**
+
+    ベクトル埋め込みの次元数です。値は 1 より大きい整数にする必要があります。コレクションスキーマをカスタマイズする場合は、この項目をスキップしてください。
+
+- **auto_id** (*boolean*)
+
+    データをこのコレクションに挿入するときにプライマリフィールドを自動的にインクリメントするかどうか。
+
+    値は既定で **False** になります。これを **True** に設定すると、プライマリフィールドが自動的にインクリメントされます。この場合、エラーを避けるため、挿入するデータにプライマリフィールドを含めないでください。自動生成される ID は固定長であり、変更できません。
+
+    このパラメーターはコレクションをすばやくセットアップするためのものであり、**スキーマ** が **None** でない場合は無視されます。
+
+- **consistency_level** (*string*)
+
+    対象のコレクションの整合性レベルです。
+
+    値は既定で **Bounded** になり、**Strong**、**Bounded**、**Session**、**Eventually**、**Customized** を指定できます。
+
+    <Admonition type="info" icon="📘" title="Notes">
+    
+    分散データベースにおける整合性とは、特定の時点でデータの書き込みまたは読み取りを行う際に、すべてのノードまたはレプリカが同じデータビューを持つことを保証する特性を指します。
+    
+    Milvus は **Strong**、**Bounded Staleness**、**Session**、**Eventually** の 4 つの整合性レベルをサポートしています。Milvus の既定の整合性レベルは **Bounded Staleness** です。
+    
+    ベクトル類似性検索またはクエリを実行する際に整合性レベルを簡単に調整し、アプリケーションに最適な設定にできます。
+
+    </Admonition>
+
+- **description** (*string)*
+
+    作成するコレクションの説明です。
+
+- **enable_dynamic_field** (*boolean)*
+
+    未定義のフィールドとその値をキーと値のペアで格納するために、**&#36;meta** という名前の予約済み JSON フィールドを使用するかどうか。
+
+    値は既定で **True** になり、メタフィールドが使用されることを示します。
+
+- **enableDynamicField** (*boolean)*
+
+    **enable_dynamic_field** のエイリアスです。
+
+- **id_type** (*Int64* | *VarChar*)
+
+    プライマリフィールドのデータ型です。
+
+- **index_params** (*CreateIndexParam*)
+
+    作成するコレクションのインデックスパラメーターです。
+
+- **metric_type** (*string* | *MetricType*)
+
+    メトリックタイプは、ベクトル埋め込み間の類似性を測定する方法を決定します。
+
+- **primary_field_name** (*string*)
+
+    プライマリフィールドのカスタム名です。
+
+- **vector_field_name** (*string*)
+
+    ベクトルフィールドのカスタム名です。
+
+- **timeout** (number)
+
+    この操作のタイムアウト期間です。**None** に設定すると、応答が返るかエラーが発生した時点でこの操作がタイムアウトすることを示します。
+
+</NextChannel>
 
 ### CreateCollectionReq を使用する\{#with-createcollectionreq}
 
@@ -367,11 +453,11 @@ await milvusClient.createCollection({
 
 <NextChannel action="include">
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     対象のコレクションが属するデータベースの名前です。
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[必須]**
 
@@ -393,21 +479,21 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **description** (*string)* -
+- **description** (*string)*
 
     作成するコレクションの説明です。
 
-- **enable_dynamic_field** (*boolean)* -
+- **enable_dynamic_field** (*boolean)*
 
     未定義のフィールドとその値をキーと値のペアで格納するために、**&#36;meta** という名前の予約済み JSON フィールドを使用するかどうか。
 
     値は既定で **True** になり、メタフィールドが使用されることを示します。
 
-- **スキーマ** (*[FieldType](./Collections-FieldType)[]*) -
+- **スキーマ** (*[FieldType](./Collections-FieldType)[]*)
 
     フィールド定義のリストとしてのコレクションのスキーマです。
 
-- **fields** (*[FieldType](./Collections-FieldType)[]*) -
+- **fields** (*[FieldType](./Collections-FieldType)[]*)
 
     **スキーマ** の代替で、コレクションのフィールドをフィールド定義のリストとして指定します。
 
@@ -437,7 +523,7 @@ await milvusClient.createCollection({
 
         生成された埋め込みが格納されるフィールドの名前です。これは、コレクションスキーマで定義されたベクトルフィールドに対応している必要があります。`FunctionType.BM25` を使用する関数では、このパラメーターは 1 つのフィールド名のみを受け付けます。
 
-- **num_partitions** (*number)* -
+- **num_partitions** (*number)*
 
     コレクション内に作成するパーティションの数です。
 
@@ -447,7 +533,7 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **partition_key_field** (*string*) -
+- **partition_key_field** (*string*)
 
     パーティションキーとして機能するフィールドの名前です。
 
@@ -457,7 +543,7 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **clustering_key_field** (*string*) -
+- **clustering_key_field** (*string*)
 
     クラスタリングキーとして機能するフィールドの名前です。
 
@@ -467,7 +553,7 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **shards_num** (*number)* -
+- **shards_num** (*number)*
 
     このコレクションの作成とともに作成するシャードの数です。 
 
@@ -485,37 +571,37 @@ await milvusClient.createCollection({
 
     キーと値のペアで表されるコレクションの追加プロパティです。指定可能な値:
 
-    - **コレクション.ttl.seconds** (*number*) -
+    - **コレクション.ttl.seconds** (*number*)
 
         現在のコレクションの有効期間（秒単位）です。
 
-    - **mmap.enabled** (*boolean*) -
+    - **mmap.enabled** (*boolean*)
 
         コレクション全体で mmap を有効にするかどうか。
 
-    - **partitionkey.isolation** (*boolean*) -
+    - **partitionkey.isolation** (*boolean*)
 
         パーティションキーの分離を有効にするかどうか。
 
-    - **dynamicfield.enabled** (*boolean*) -
+    - **dynamicfield.enabled** (*boolean*)
 
         動的フィールドを有効にするかどうか。
 
-    - **allow_insert_auto_id** (*boolean*) -
+    - **allow_insert_auto_id** (*boolean*)
 
         autoID が有効な場合にプライマリキーの挿入を許可するかどうか。
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     この操作のタイムアウト期間です。**None** に設定すると、応答が返るかエラーが発生した時点でこの操作がタイムアウトすることを示します。
 
-- **external_source** (*string*) -
+- **external_source** (*string*)
 
     外部ソースパスです。これは外部コレクションの作成に適用されます。
 
     Zilliz Cloud では、`external_source` は `volume://<volume_name>/<path>` と `milvus://<instance_id>/<db_name>/<collection_name>` の 2 つのスキームを受け付けます。`milvus://` スキームは、同じプロジェクトおよびリージョン内にある Milvus v3.0.x と互換性のある別のクラスター上のコレクションを指します。スキームは小文字である必要があり、3 つのセグメントはすべて必須で、末尾のスラッシュは 1 つまで許容されます。外部コレクションを作成する場合に必要です。
 
-- **external_spec** (*string*) -
+- **external_spec** (*string*)
 
     外部仕様設定です。これは外部コレクションの作成に適用されます。
 
@@ -523,7 +609,7 @@ await milvusClient.createCollection({
 
     Zilliz Cloud では、外部コレクションの作成時に `external_spec` は省略可能です。`milvus://` ソースの場合は省略すると `format` が `milvus-table` に既定設定され、それ以外のソースの場合は一致する `format`（`parquet`、`vortex`、`lance-table`、`iceberg-table`）を指定した仕様を指定します。
 
-- **file_resource_ids** (*Array&lt;number | string&gt;*) -
+- **file_resource_ids** (*Array&lt;number | string&gt;*)
 
     外部ファイルのリソース ID です。これは外部コレクションの作成に適用されます。
 
@@ -782,11 +868,11 @@ await milvusClient.createCollection({
 
 <NextChannel action="include">
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     対象のコレクションが属するデータベースの名前です。
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[必須]**
 
@@ -808,21 +894,21 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **description** (*string)* -
+- **description** (*string)*
 
     作成するコレクションの説明です。
 
-- **enable_dynamic_field** (*boolean)* -
+- **enable_dynamic_field** (*boolean)*
 
     未定義のフィールドとその値をキーと値のペアで格納するために、**&#36;meta** という名前の予約済み JSON フィールドを使用するかどうか。
 
     値は既定で **True** になり、メタフィールドが使用されることを示します。
 
-- **スキーマ** (*[FieldType](./Collections-FieldType)[]*) -
+- **スキーマ** (*[FieldType](./Collections-FieldType)[]*)
 
     フィールド定義のリストとしてのコレクションのスキーマです。
 
-- **fields** (*[FieldType](./Collections-FieldType)[]*) -
+- **fields** (*[FieldType](./Collections-FieldType)[]*)
 
     **スキーマ** の代替で、コレクションのフィールドをフィールド定義のリストとして指定します。
 
@@ -852,7 +938,7 @@ await milvusClient.createCollection({
 
         生成された埋め込みが格納されるフィールドの名前です。これは、コレクションスキーマで定義されたベクトルフィールドに対応している必要があります。`FunctionType.BM25` を使用する関数では、このパラメーターは 1 つのフィールド名のみを受け付けます。
 
-- **num_partitions** (*number)* -
+- **num_partitions** (*number)*
 
     コレクション内に作成するパーティションの数です。
 
@@ -862,7 +948,7 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **partition_key_field** (*string*) -
+- **partition_key_field** (*string*)
 
     パーティションキーとして機能するフィールドの名前です。
 
@@ -872,7 +958,7 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **clustering_key_field** (*string*) -
+- **clustering_key_field** (*string*)
 
     クラスタリングキーとして機能するフィールドの名前です。
 
@@ -882,7 +968,7 @@ await milvusClient.createCollection({
 
     </Admonition>
 
-- **shards_num** (*number)* -
+- **shards_num** (*number)*
 
     このコレクションの作成とともに作成するシャードの数です。 
 
@@ -900,23 +986,23 @@ await milvusClient.createCollection({
 
     キーと値のペアで表されるコレクションの追加プロパティです。指定可能な値:
 
-    - **コレクション.ttl.seconds** (*number*) -
+    - **コレクション.ttl.seconds** (*number*)
 
         現在のコレクションの有効期間（秒単位）です。
 
-    - **mmap.enabled** (*boolean*) -
+    - **mmap.enabled** (*boolean*)
 
         コレクション全体で mmap を有効にするかどうか。
 
-    - **partitionkey.isolation** (*boolean*) -
+    - **partitionkey.isolation** (*boolean*)
 
         パーティションキーの分離を有効にするかどうか。
 
-    - **dynamicfield.enabled** (*boolean*) -
+    - **dynamicfield.enabled** (*boolean*)
 
         動的フィールドを有効にするかどうか。
 
-    - **allow_insert_auto_id** (*boolean*) -
+    - **allow_insert_auto_id** (*boolean*)
 
         autoID が有効な場合にプライマリキーの挿入を許可するかどうか。
 
@@ -924,37 +1010,37 @@ await milvusClient.createCollection({
 
     インデックスパラメーターです。
 
-    - **field_name** (*string*) -
+    - **field_name** (*string*)
 
         インデックスを作成するフィールドの名前です。
 
-    - **index_name** (*string*) -
+    - **index_name** (*string*)
 
         生成するインデックスファイルの名前です。
 
-    - **index_type** (*string*) -
+    - **index_type** (*string*)
 
         使用するインデックスアルゴリズムのタイプです。
 
-    - **metric_type** (*string*) -
+    - **metric_type** (*string*)
 
         ベクトル埋め込み間の類似性を測定するために使用するメトリックタイプです。
 
-    - **params** (*KeyValueObj*) -
+    - **params** (*KeyValueObj*)
 
         キーと値のペアで表される追加のインデックス関連パラメーターです。
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     この操作のタイムアウト期間です。**None** に設定すると、応答が返るかエラーが発生した時点でこの操作がタイムアウトすることを示します。
 
-- **external_source** (*string*) -
+- **external_source** (*string*)
 
     外部ソースパスです。これは外部コレクションの作成に適用されます。
 
     Zilliz Cloud では、`external_source` は `volume://<volume_name>/<path>` と `milvus://<instance_id>/<db_name>/<collection_name>` の 2 つのスキームを受け付けます。`milvus://` スキームは、同じプロジェクトおよびリージョン内にある Milvus v3.0.x と互換性のある別のクラスター上のコレクションを指します。スキームは小文字である必要があり、3 つのセグメントはすべて必須で、末尾のスラッシュは 1 つまで許容されます。外部コレクションを作成する場合に必要です。
 
-- **external_spec** (*string*) -
+- **external_spec** (*string*)
 
     外部仕様設定です。これは外部コレクションの作成に適用されます。
 
@@ -962,7 +1048,7 @@ await milvusClient.createCollection({
 
     Zilliz Cloud では、外部コレクションの作成時に `external_spec` は省略可能です。`milvus://` ソースの場合は省略すると `format` が `milvus-table` に既定設定され、それ以外のソースの場合は一致する `format`（`parquet`、`vortex`、`lance-table`、`iceberg-table`）を指定した仕様を指定します。
 
-- **file_resource_ids** (*Array&lt;number | string&gt;*) -
+- **file_resource_ids** (*Array&lt;number | string&gt;*)
 
     外部ファイルのリソース ID です。これは外部コレクションの作成に適用されます。
 
@@ -984,6 +1070,8 @@ await milvusClient.createCollection({
 
 **パラメーター:**
 
+<NextChannel action="exclude">
+
 - **code** (*number*) -
 
     操作結果を示すコードです。この操作が成功した場合、**0** のままです。
@@ -995,6 +1083,24 @@ await milvusClient.createCollection({
 - **reason** (*string*) - 
 
     報告されたエラーの理由を示す理由です。この操作が成功した場合、空の文字列のままです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **code** (*number*)
+
+    操作結果を示すコードです。この操作が成功した場合、**0** のままです。
+
+- **error_code** (*string* | *number*)
+
+    発生したエラーを示すエラーコードです。この操作が成功した場合、**Success** のままです。 
+
+- **reason** (*string*)
+
+    報告されたエラーの理由を示す理由です。この操作が成功した場合、空の文字列のままです。
+
+</NextChannel>
 
 **例外:**
 

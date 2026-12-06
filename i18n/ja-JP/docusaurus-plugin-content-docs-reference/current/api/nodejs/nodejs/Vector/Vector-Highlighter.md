@@ -56,37 +56,37 @@ export interface LexicalHighlighter {
 
 **フィールド：**
 
-- **type** (*HighlightType.Lexical*) -
+- **type** (*HighlightType.Lexical*)
 
     **[必須]**
 
     ハイライタータイプを **Lexical** に設定します。
 
-- **pre_tags** (*string[]*) -
+- **pre_tags** (*string[]*)
 
     出力内でハイライトされたトークンの前に付加するタグです。
 
-- **post_tags** (*string[]*) -
+- **post_tags** (*string[]*)
 
     出力内でハイライトされたトークンの後に付加するタグです。
 
-- **fragment_offset** (*number*) -
+- **fragment_offset** (*number*)
 
     返されるフラグメントのオフセットです。
 
-- **fragment_size** (*number*) -
+- **fragment_size** (*number*)
 
     返される各フラグメントのサイズです。
 
-- **num_of_fragments** (*number*) -
+- **num_of_fragments** (*number*)
 
     返されるフラグメントの数です。
 
-- **highlight_query** (*\{ type: string; field: string; text: string }[]*) -
+- **highlight_query** (*\{ type: string; field: string; text: string }[]*)
 
     用語も併せてハイライトするクエリです。
 
-- **highlight_search_text** (*boolean*) -
+- **highlight_search_text** (*boolean*)
 
     出力内の検索語をハイライトするかどうかです。
 
@@ -110,45 +110,45 @@ export interface SemanticHighlighter {
 
 **フィールド：**
 
-- **type** (*HighlightType.Semantic*) -
+- **type** (*HighlightType.Semantic*)
 
     **[必須]**
 
     ハイライタータイプを **Semantic** に設定します。
 
-- **queries** (*string[]*) -
+- **queries** (*string[]*)
 
     **[必須]**
 
     意味的に関連するパッセージを検索するために使用するクエリです。
 
-- **input_fields** (*string[]*) -
+- **input_fields** (*string[]*)
 
     **[必須]**
 
     セマンティックハイライトを実行する対象のテキストフィールドです。
 
-- **pre_tags** (*string[]*) -
+- **pre_tags** (*string[]*)
 
     出力内でハイライトされたパッセージの前に付加するタグです。
 
-- **post_tags** (*string[]*) -
+- **post_tags** (*string[]*)
 
     出力内でハイライトされたパッセージの後に付加するタグです。
 
-- **threshold** (*number*) -
+- **threshold** (*number*)
 
     パッセージがハイライトされるために満たす必要がある類似度しきい値です。
 
-- **highlight_only** (*boolean*) -
+- **highlight_only** (*boolean*)
 
     ハイライトされたパッセージのみを返すかどうかです。
 
-- **model_deployment_id** (*string*) -
+- **model_deployment_id** (*string*)
 
     セマンティックハイライトに使用する、デプロイ済み埋め込みモデルの ID です。
 
-- **max_client_batch_size** (*number*) -
+- **max_client_batch_size** (*number*)
 
     一度にモデルへ送信するクエリの最大数です。
 

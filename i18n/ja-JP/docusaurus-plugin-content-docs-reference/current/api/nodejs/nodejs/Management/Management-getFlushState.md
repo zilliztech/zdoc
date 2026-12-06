@@ -101,19 +101,19 @@ await milvusClient.getFlushState({
 
 <NextChannel action="include">
 
-- **segmentIDs** (*number[]*) -
+- **segmentIDs** (*number[]*)
 
     対象の segment ID のリスト。
 
-- **flush_ts** (*number* | *string*) -
+- **flush_ts** (*number* | *string*)
 
     照合する flush タイムスタンプ。int64 値は、完全な精度を保つため、10 進数文字列として渡してください。
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     対象のコレクションを含むデータベースの名前。
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     flush 状態を確認するコレクションの名前。**segmentIDs**、**flush_ts**、または **collection_name** のうち少なくとも 1つを指定してください。
 
@@ -140,6 +140,8 @@ await milvusClient.getFlushState({
 
 **パラメータ:**
 
+<NextChannel action="exclude">
+
 - **flushed** (*boolean*) -
 対象のすべての segment が永続ストレージにフラッシュされたかどうか。要求されたすべての segment ID がシールされて永続化されている場合は **true**、それ以外の場合は **false** です。
 
@@ -157,6 +159,30 @@ await milvusClient.getFlushState({
     - **reason** (*string*) -
 
         報告されたエラーの理由を示す理由。この操作が成功した場合は空の文字列のままです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **flushed** (*boolean*)
+対象のすべての segment が永続ストレージにフラッシュされたかどうか。要求されたすべての segment ID がシールされて永続化されている場合は **true**、それ以外の場合は **false** です。
+
+- **ResStatus**
+**ResStatus** オブジェクト。
+
+    - **code** (*number*)
+
+        この操作の結果を示すコード。この操作が成功した場合は **0** のままです。
+
+    - **error_code** (*string* | *number*)
+
+        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
+
+    - **reason** (*string*)
+
+        報告されたエラーの理由を示す理由。この操作が成功した場合は空の文字列のままです。
+
+</NextChannel>
 
 **例外:**
 
