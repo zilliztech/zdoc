@@ -3,29 +3,43 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { isEnglishUatBuildIdentity } from '../../../../../deploy/contracts/verify-image.mjs'
 import { isJenkinsBuildNumber, openJenkinsUatEvidence, type JenkinsEvidenceReader, type JenkinsPreviewEnvironment } from '../adapters/jenkins-promotion-evidence'
-import { collectPromotionPreview, preparePromotion, previewJenkinsUatEvidence, previewUatEvidence, promotionError, readUatGitDirectories, type UatEvidenceEnvironment } from '../adapters/promotion'
+import { collectPromotionPreview, prepareJenkinsUatPromotion, preparePromotion, prepareUatEvidencePromotion, previewJenkinsUatEvidence, previewUatEvidence, promotionError, readUatGitDirectories, type UatEvidenceEnvironment } from '../adapters/promotion'
 import { gitMetadataDirectories } from '../adapters/updates/git'
-import { promotionPageId, type PromotionPreview, type PromotionResult } from '../core/promotion'
+import { promotionPageId, type GuidesPromotionResult, type PromotionPreview } from '../core/promotion'
 import { checkOutput } from './update'
 
 const serialize = (value: unknown) => JSON.stringify(value, null, 2) + '\n'
 
 const usage = [
   'shared-docs promote-guides --mode preview --jenkins-build NUMBER [--page ID] --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
+  'shared-docs promote-guides --mode prepare --jenkins-build NUMBER --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY --preview FILE --pages ID,ID|all-eligible',
   'shared-docs promote-guides --mode preview --uat-build vdc-jenkins/english-uat/BUILD [--page ID] --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
+  'shared-docs promote-guides --mode prepare --uat-build vdc-jenkins/english-uat/BUILD --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY --preview FILE --pages ID,ID|all-eligible',
   'shared-docs promote-guides --mode preview --uat-record FILE --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
   'shared-docs promote-guides --mode prepare --uat-record FILE --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY --preview FILE --pages ID,ID|all-eligible',
   'Run from the candidate zdoc checkout. Committed HEADs supply the candidate and dev baselines.',
-  'The Jenkins build preview requires VDC_JENKINS_PREVIEW_ORIGIN, VDC_JENKINS_PREVIEW_JOB, VDC_JENKINS_PREVIEW_USER and VDC_JENKINS_PREVIEW_API_TOKEN from the trusted runner and writes only a report.',
-  'The UAT build preview validates a record from the trusted mount supplied by the release environment and writes only a report.',
+  'The Jenkins build modes require VDC_JENKINS_PREVIEW_ORIGIN, VDC_JENKINS_PREVIEW_JOB, VDC_JENKINS_PREVIEW_USER and VDC_JENKINS_PREVIEW_API_TOKEN from the trusted runner.',
+  'The UAT build modes validate a record from the trusted mount supplied by the release environment.',
+  'Preview writes only promotion-preview.json. Prepare writes promotion-result.json and, when prepared, promotion.patch without editing any repository.',
   'Pass a version-1 replay envelope with observation "replay", a nested English UAT release record, and openUpdatePages (an explicit list).',
   'Pass a fresh output directory. Replay artifacts describe local evidence only.',
 ].join('\n') + '\n'
 
 type Options = { upstream: string; dev: string; out: string } & (
-  { mode: 'preview'; record: string } | { mode: 'preview'; build: string; page?: string; source: 'mount' | 'jenkins' }
+  | { mode: 'preview'; record: string }
+  | { mode: 'preview'; build: string; page?: string; source: 'mount' | 'jenkins' }
   | { mode: 'prepare'; record: string; preview: string; selection: 'all-eligible' | string[] }
+  | { mode: 'prepare'; build: string; source: 'mount' | 'jenkins'; preview: string; selection: 'all-eligible' | string[] }
 )
+
+function parseSelection(input: string): 'all-eligible' | string[] {
+  if (input === 'all-eligible') return input
+  const selection = input === '' ? [] : input.split(',')
+  if (selection.some(page => !promotionPageId(page)) || new Set(selection).size !== selection.length) {
+    throw new Error('--pages must be a unique comma-separated list of Guides page IDs or all-eligible')
+  }
+  return selection
+}
 
 function argumentsFor(argv: string[], root: string): Options {
   const flags = new Set(['--mode', '--uat-record', '--uat-build', '--jenkins-build', '--page', '--repo', '--dev', '--out', '--preview', '--pages'])
@@ -43,20 +57,25 @@ function argumentsFor(argv: string[], root: string): Options {
     return values.get(flag)!
   }
   const mode = required('--mode')
+  if (mode !== 'preview' && mode !== 'prepare') throw new Error('--mode must be preview or prepare')
   const path = (flag: string) => resolve(root, required(flag))
   const requestPaths = () => ({ upstream: path('--repo'), dev: path('--dev'), out: path('--out') })
   if (values.has('--uat-build') && values.has('--jenkins-build')) throw new Error('--uat-build and --jenkins-build are mutually exclusive')
   const buildFlag = values.has('--jenkins-build') ? '--jenkins-build' : '--uat-build'
   if (values.has(buildFlag)) {
-    if (mode !== 'preview' || values.has('--preview') || values.has('--pages')) throw new Error(`${buildFlag} is preview only`)
     if (values.has('--uat-record')) throw new Error(`${buildFlag} and --uat-record are mutually exclusive`)
     const build = required(buildFlag)
-    const page = values.get('--page')
     const source = buildFlag === '--jenkins-build' ? 'jenkins' : 'mount'
     if (source === 'jenkins' && !isJenkinsBuildNumber(build)) throw new Error('--jenkins-build requires an exact positive build number')
     if (source === 'mount' && !isEnglishUatBuildIdentity(build)) throw new Error('--uat-build requires an exact English UAT build identity')
-    if (page !== undefined && !promotionPageId(page)) throw new Error('--page requires one Guides page ID')
-    return { mode, ...requestPaths(), build, ...(page !== undefined ? { page } : {}), source }
+    if (mode === 'preview') {
+      if (values.has('--preview') || values.has('--pages')) throw new Error('--preview and --pages are prepare options')
+      const page = values.get('--page')
+      if (page !== undefined && !promotionPageId(page)) throw new Error('--page requires one Guides page ID')
+      return { mode, ...requestPaths(), build, ...(page !== undefined ? { page } : {}), source }
+    }
+    if (values.has('--page')) throw new Error('--page is preview only')
+    return { mode, ...requestPaths(), build, source, preview: path('--preview'), selection: parseSelection(required('--pages')) }
   }
   if (values.has('--page')) throw new Error('--page requires --uat-build or --jenkins-build')
   const common = { record: path('--uat-record'), ...requestPaths() }
@@ -64,15 +83,7 @@ function argumentsFor(argv: string[], root: string): Options {
     if (values.has('--preview') || values.has('--pages')) throw new Error('--preview and --pages are prepare options')
     return { mode, ...common }
   }
-  if (mode !== 'prepare') throw new Error('--mode must be preview or prepare')
-  const input = required('--pages')
-  const preview = path('--preview')
-  if (input === 'all-eligible') return { mode, ...common, preview, selection: input }
-  const selection = input === '' ? [] : input.split(',')
-  if (selection.some(page => !promotionPageId(page)) || new Set(selection).size !== selection.length) {
-    throw new Error('--pages must be a unique comma-separated list of Guides page IDs or all-eligible')
-  }
-  return { mode, ...common, preview, selection }
+  return { mode, ...common, preview: path('--preview'), selection: parseSelection(required('--pages')) }
 }
 
 async function reserveOutput(options: Options, master: string, uatEvidenceEnvironment: UatEvidenceEnvironment) {
@@ -97,7 +108,7 @@ async function reserveOutput(options: Options, master: string, uatEvidenceEnviro
 }
 
 /** Publish the verified report last. A patch by itself carries no preparation outcome. */
-async function publishPrepared(out: string, report: PromotionResult, patch: string) {
+async function publishPrepared(out: string, report: GuidesPromotionResult, patch: string) {
   const staging = await mkdtemp(join(out, '.promotion-'))
   const patchPath = join(out, 'promotion.patch')
   let patchPublished = false
@@ -147,7 +158,7 @@ export async function runGuidesPromotion(
 
   const scratch = await mkdtemp(join(tmpdir(), 'shared-guides-promotion-'))
   try {
-    if ('build' in options) {
+    if ('build' in options && options.mode === 'preview') {
       const report = readJenkins
         ? await previewJenkinsUatEvidence({ ...options, master }, readJenkins, scratch)
         : await previewUatEvidence({ ...options, master, requestDirectories, uatEvidenceEnvironment }, scratch)
@@ -179,14 +190,39 @@ export async function runGuidesPromotion(
         : `Guides promotion replay preview written. ${count('eligible')} eligible, ${count('unnecessary')} unnecessary, ${count('blocked')} blocked.\n`)
       return report.status === 'paused' ? 1 : 0
     }
-    let report: PromotionResult
+    let report: GuidesPromotionResult
     let patch: string | undefined
-    try {
-      const prepared = await preparePromotion({ ...options, master, previewPath: options.preview }, scratch)
-      report = prepared.result
-      patch = prepared.patch
-    } catch (error) {
-      report = { schema_version: 1, observation: 'replay', status: 'paused', selected: [], pages: [], reasons: [promotionError(error)] }
+    if ('build' in options) {
+      try {
+        const prepared = readJenkins
+          ? await prepareJenkinsUatPromotion({ ...options, master, previewPath: options.preview }, readJenkins, scratch)
+          : await prepareUatEvidencePromotion({ ...options, master, previewPath: options.preview, requestDirectories, uatEvidenceEnvironment }, scratch)
+        report = prepared.result
+        patch = prepared.patch
+      } catch (error) {
+        const reason = promotionError(error)
+        report = {
+          schema_version: 1,
+          observation: options.source === 'jenkins' ? 'jenkins-direct' : 'uat-evidence',
+          status: 'paused',
+          build: options.build,
+          deployment: { status: 'unavailable', reason },
+          selected: [],
+          pages: [],
+          reasons: [reason],
+          imageLabels: { status: 'pending' },
+          operatorAcceptance: { status: 'pending' },
+          openUpdatePrs: { status: 'unobserved' },
+        }
+      }
+    } else {
+      try {
+        const prepared = await preparePromotion({ ...options, master, previewPath: options.preview }, scratch)
+        report = prepared.result
+        patch = prepared.patch
+      } catch (error) {
+        report = { schema_version: 1, observation: 'replay', status: 'paused', selected: [], pages: [], reasons: [promotionError(error)] }
+      }
     }
     const resultPath = join(options.out, 'promotion-result.json')
     if (patch === undefined) {
@@ -200,12 +236,24 @@ export async function runGuidesPromotion(
         await writeFile(resultPath, serialize(report), { flag: 'wx' })
       }
     }
+    if (report.observation === 'replay') {
+      if (report.status === 'paused') {
+        const reasons = [...report.reasons, ...report.pages.filter(page => page.reason).map(page => `${page.page}: ${page.reason}`)]
+        write(`Guides promotion paused: ${reasons.join('\n')}\n`)
+        return 1
+      }
+      write(report.status === 'empty' ? 'Guides promotion replay selected no pages.\n' : 'Guides promotion replay patch and report written.\n')
+      return 0
+    }
+    const source = report.observation === 'jenkins-direct' ? 'Jenkins UAT' : 'UAT'
     if (report.status === 'paused') {
       const reasons = [...report.reasons, ...report.pages.filter(page => page.reason).map(page => `${page.page}: ${page.reason}`)]
-      write(`Guides promotion paused: ${reasons.join('\n')}\n`)
+      write(`Guides ${source} promotion paused: ${reasons.join('\n')}\n`)
       return 1
     }
-    write(report.status === 'empty' ? 'Guides promotion replay selected no pages.\n' : 'Guides promotion replay patch and report written.\n')
+    write(report.status === 'empty'
+      ? `Guides ${source} promotion selected no pages. Image label verification and operator acceptance are pending. Open update PRs were not checked.\n`
+      : `Guides ${source} promotion patch and report written. Image label verification and operator acceptance are pending. Open update PRs were not checked.\n`)
     return 0
   } finally {
     await rm(scratch, { recursive: true, force: true })
