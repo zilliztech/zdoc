@@ -149,10 +149,10 @@
       "source": "milvus-data-plane",
       "firstSeenPin": "8e8036ce880fb2974aff35c3eab4c8580ebcb67c",
       "firstSeenAt": "2026-11-23",
-      "classification": "deferred",
-      "reason": "Recursive upstream subtree defer (2026-11-23 human adjudication of the milvus-data-plane refresh @ 8e8036ce, PR #1414): `outputField` (upstream-modified) has a self-referential upstream schema with no finite mirror value. Hand-authored fragment updates are deferred to the function-field documentation pass; the mirror lane writes nothing for this node until then, and each refresh keeps reporting it for visibility.",
+      "classification": "adopted",
+      "reason": "Resolved by the 2026-12-07 hand-authored function-field pass: `outputField` keeps the shared FieldSchema shape and the recursive-subtree comparison no longer reports a mirror.",
       "owner": "doc-team",
-      "decidedAt": "2026-11-23",
+      "decidedAt": "2026-12-07",
       "fragment": "05-collection-operations-v2.json"
     },
     {
@@ -160,10 +160,10 @@
       "source": "milvus-data-plane",
       "firstSeenPin": "6d833a672807e7c75c490c9383f68a42ed1142ea",
       "firstSeenAt": "2026-10-28",
-      "classification": "deferred",
-      "reason": "Bootstrap: upstream field(s) not covered by any scenario branch of a branched operation (milvus-data-plane spec at the pinned commit). Branch attribution is a human decision; this entry only records that the delta is known. Release-track attribution (2026-11-01): the operation itself is 2.6.x floor; the deferral is about scenario-branch field coverage, not version availability.",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Resolved by the 2026-12-07 hand-authored collection-schema pass: the custom branch reuses FieldSchema, StructArrayFieldSchema gains externalField, and the external branch keeps its externalSource requirement in prose; no scenario-branch or recursive mirror remains.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-07",
       "fragment": "05-collection-operations-v2.json"
     },
     {
@@ -171,10 +171,10 @@
       "source": "milvus-data-plane",
       "firstSeenPin": "8e8036ce880fb2974aff35c3eab4c8580ebcb67c",
       "firstSeenAt": "2026-11-23",
-      "classification": "deferred",
-      "reason": "Recursive upstream subtree defer (2026-11-23 human adjudication of the milvus-data-plane refresh @ 8e8036ce, PR #1414): `schema` (upstream-modified) has a self-referential upstream schema with no finite mirror value. Hand-authored fragment updates are deferred to the collection-schema documentation pass; the mirror lane writes nothing for this node until then, and each refresh keeps reporting it for visibility.",
+      "classification": "adopted",
+      "reason": "Resolved by the 2026-12-07 hand-authored collection-schema pass: `schema` keeps the shared FieldSchema shape and the recursive-subtree comparison no longer reports a mirror.",
       "owner": "doc-team",
-      "decidedAt": "2026-11-23",
+      "decidedAt": "2026-12-07",
       "fragment": "05-collection-operations-v2.json"
     },
     {
@@ -193,10 +193,10 @@
       "source": "milvus-data-plane",
       "firstSeenPin": "8e8036ce880fb2974aff35c3eab4c8580ebcb67c",
       "firstSeenAt": "2026-11-23",
-      "classification": "deferred",
-      "reason": "Recursive upstream subtree defer (2026-11-23 human adjudication of the milvus-data-plane refresh @ 8e8036ce, PR #1414): `schema` (upstream-modified) has a self-referential upstream schema with no finite mirror value. Hand-authored fragment updates are deferred to the struct-field documentation pass; the mirror lane writes nothing for this node until then, and each refresh keeps reporting it for visibility.",
+      "classification": "adopted",
+      "reason": "Resolved by the 2026-12-07 hand-authored struct-field pass: `schema` is documented as the upstream FieldSchema shape (the handler reuses CollectionFieldReqWithSchema) with struct-specific scalar constraints, and no recursive mirror remains.",
       "owner": "doc-team",
-      "decidedAt": "2026-11-23",
+      "decidedAt": "2026-12-07",
       "fragment": "05-collection-operations-v2.json"
     },
     {
