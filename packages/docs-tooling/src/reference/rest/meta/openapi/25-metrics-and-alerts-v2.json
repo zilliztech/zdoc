@@ -774,13 +774,13 @@
                   },
                   "ruleName": {
                     "type": "string",
-                    "description": "The name of the alert rule.",
+                    "description": "The name of the alert rule. Defaults to the metric display name when omitted.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "告警规则名称。"
+                        "description": "告警规则名称。省略时默认使用指标显示名称。"
                       },
                       "ja-JP": {
-                        "description": "アラートルールの名前。"
+                        "description": "アラートルールの名前。省略した場合はメトリクスの表示名が使用されます。"
                       }
                     }
                   },
@@ -984,13 +984,13 @@
                   "repeatIntervalSeconds": {
                     "type": "integer",
                     "format": "int32",
-                    "description": "The interval in seconds between repeated alert notifications.",
+                    "description": "The minimum interval in seconds between repeated alert notifications.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "重复告警通知的间隔时间（秒）。"
+                        "description": "重复告警通知之间的最小间隔时间（秒）。"
                       },
                       "ja-JP": {
-                        "description": "アラート通知を繰り返し送信する間隔（秒）。"
+                        "description": "繰り返し送信されるアラート通知の最小間隔（秒）。"
                       }
                     }
                   }
@@ -1788,13 +1788,13 @@
                 "properties": {
                   "ruleName": {
                     "type": "string",
-                    "description": "The name of the alert rule.",
+                    "description": "The name of the alert rule. Defaults to the metric display name when omitted.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "告警规则名称。"
+                        "description": "告警规则名称。省略时默认使用指标显示名称。"
                       },
                       "ja-JP": {
-                        "description": "アラートルールの名前。"
+                        "description": "アラートルールの名前。省略した場合はメトリクスの表示名が使用されます。"
                       }
                     }
                   },
@@ -1986,13 +1986,13 @@
                   "repeatIntervalSeconds": {
                     "type": "integer",
                     "format": "int32",
-                    "description": "The interval in seconds between repeated alert notifications.",
+                    "description": "The minimum interval in seconds between repeated alert notifications.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "重复告警通知的间隔时间（秒）。"
+                        "description": "重复告警通知之间的最小间隔时间（秒）。"
                       },
                       "ja-JP": {
-                        "description": "繰り返し送信されるアラート通知の間隔（秒）。"
+                        "description": "アラート通知を繰り返し送信する最小間隔（秒）。"
                       }
                     }
                   }

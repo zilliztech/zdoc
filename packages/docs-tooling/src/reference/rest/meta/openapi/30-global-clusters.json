@@ -763,13 +763,13 @@
                   },
                   "cuSize": {
                     "type": "integer",
-                    "description": "Compute unit (CU) size of the global cluster. Members of a global cluster share the same CU size. <br/>For members in a global cluster, the value can be `1` to `1,024`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024.<br/>For details on the increment rules for the CU size, refer to the `Deployment` section in [Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment).",
+                    "description": "Compute unit (CU) size of the global cluster. Members of a global cluster share the same CU size. <br/>For members in a global cluster, the value can be `1` to `1,024`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024.<br/>For details on the increment rules for the CU size, refer to the `Deployment` section in [Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment). Specify either `cuSize` or `autoscaling.cu`, but not both.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "全球集群的计算单元大小（CU）。<br/>对于全球集群中的成员集群，该值取值范围为 `1` 到 `1024`，可能的值为1、2、4、8、12、16、20、24、28、32、...、64、72、80、88、...、256、272、288、...、1024。<br/>关于 CU 大小的增量规则，请参阅 [详细计划对比](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) 中的 `Deployment` 部分。"
+                        "description": "全球集群的计算单元大小（CU）。<br/>对于全球集群中的成员集群，该值取值范围为 `1` 到 `1024`，可能的值为1、2、4、8、12、16、20、24、28、32、...、64、72、80、88、...、256、272、288、...、1024。<br/>关于 CU 大小的增量规则，请参阅 [详细计划对比](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) 中的 `Deployment` 部分。`cuSize` 与 `autoscaling.cu` 只能指定其中一个。"
                       },
                       "ja-JP": {
-                        "description": "global cluster の Compute unit (CU) size。global cluster のメンバーは同じ CU size を共有します。<br/>global cluster 内のメンバーでは、この値は `1` ～ `1,024` を指定でき、使用可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024 です。<br/>CU size の増分ルールの詳細については、[Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) の `Deployment` セクションを参照してください。"
+                        "description": "global cluster の Compute unit (CU) size。global cluster のメンバーは同じ CU size を共有します。<br/>global cluster 内のメンバーでは、この値は `1` ～ `1,024` を指定でき、使用可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024 です。<br/>CU size の増分ルールの詳細については、[Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) の `Deployment` セクションを参照してください。`cuSize` と `autoscaling.cu` のいずれか一方のみを指定してください。"
                       }
                     },
                     "example": 4,
