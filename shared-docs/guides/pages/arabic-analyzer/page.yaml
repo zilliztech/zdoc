@@ -1,0 +1,13 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/schema/analyzer/analyzer/arabic-analyzer.md
+
+metadata:
+  beta: FALSE
+
+publish:
+  - manual: guides
+    path: tutorials/development/analyzer/built-in-analyzer/arabic-analyzer
+  - manual: guides-byoc
+    path: tutorials/development/analyzer/built-in-analyzer/arabic-analyzer

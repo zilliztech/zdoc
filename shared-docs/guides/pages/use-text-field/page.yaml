@@ -1,0 +1,35 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/schema/text.md
+
+metadata:
+  beta: PUBLIC
+
+publish:
+  - manual: guides
+    path: tutorials/development/schema/use-text-field
+  - manual: guides-byoc
+    path: tutorials/development/schema/use-text-field
+
+transforms:
+  # Self-hosted Storage V3 configuration prerequisite does not apply to Cloud.
+  - operation: remove
+    target:
+      block: text-field-storage-v3-prereq
+  # Remove Milvus 3.0.0 version labels and align anchor for Cloud.
+  - operation: replace
+    target:
+      block: text-field-limits
+    content:
+      file: cloud-limits.md
+  # Remove internal anchor pointing to the omitted self-hosted storage internals section.
+  - operation: replace
+    target:
+      block: text-field-comparison-table
+    content:
+      file: cloud-comparison-table.md
+  # Self-hosted storage internals (milvus.yaml thresholds) are managed by Cloud.
+  - operation: remove
+    target:
+      block: text-field-storage-internals

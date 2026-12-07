@@ -1,0 +1,13 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/schema/analyzer/filter/arabic-normalization-filter.md
+
+metadata:
+  beta: FALSE
+
+publish:
+  - manual: guides
+    path: tutorials/development/analyzer/analyzer-filters/arabic-normalization
+  - manual: guides-byoc
+    path: tutorials/development/analyzer/analyzer-filters/arabic-normalization

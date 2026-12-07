@@ -1,0 +1,49 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/search-query-get/phrase-match.md
+
+publish:
+  - manual: guides
+    path: tutorials/development/search-and-query/phrase-match
+  - manual: guides-byoc
+    path: tutorials/development/search-and-query/phrase-match
+
+transforms:
+  # Cloud carries Zilliz CLI examples for schema setup, analyzer setup, and phrase queries.
+  - operation: add
+    target:
+      block: phrase-match-schema
+      language: shell
+    content:
+      file: cloud-cli-schema.md
+  - operation: add
+    target:
+      block: phrase-match-analyzer
+      language: shell
+    content:
+      file: cloud-cli-analyzer.md
+  - operation: add
+    target:
+      block: phrase-match-slop-0
+      language: shell
+    content:
+      file: cloud-cli-slop-0.md
+  - operation: add
+    target:
+      block: phrase-match-slop-1
+      language: shell
+    content:
+      file: cloud-cli-slop-1.md
+  - operation: add
+    target:
+      block: phrase-match-slop-2
+      language: shell
+    content:
+      file: cloud-cli-slop-2.md
+  - operation: add
+    target:
+      block: phrase-match-slop-3
+      language: shell
+    content:
+      file: cloud-cli-slop-3.md
