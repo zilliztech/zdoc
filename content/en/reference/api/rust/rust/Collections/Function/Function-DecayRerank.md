@@ -24,21 +24,6 @@ pub struct DecayRerank
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `new()` - Creates a value initialized with its SDK defaults.
-- `name(value)` - Sets the name and returns the updated value.
-- `decay_function(value)` - Sets the decay function and returns the updated value.
-- `origin(value)` - Sets the origin and returns the updated value.
-- `offset(value)` - Sets the offset and returns the updated value.
-- `scale(value)` - Sets the scale and returns the updated value.
-- `decay(value)` - Sets the decay factor and returns the updated value.
-- `function(value)` / `set_function(value)` / `get_function()` - Sets or returns the underlying function.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `new()`
 
     Creates a value initialized with its SDK defaults.
@@ -70,8 +55,6 @@ pub struct DecayRerank
 - `function(value)` / `set_function(value)` / `get_function()`
 
     Sets or returns the underlying function.
-
-</NextChannel>
 
 ## Example\{#example}
 

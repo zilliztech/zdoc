@@ -8,11 +8,11 @@
     "upstream": {
       "repository": "https://github.com/milvus-io/web-content",
       "dir": "API_Reference/milvus-sdk-rust/v3.0.x",
-      "current": "983c51fe247091f076cc0fa9c35bba260f453937",
+      "current": "2faadf15bc19c2b48fb88e73b70a52176be4f11c",
       "next": "2faadf15bc19c2b48fb88e73b70a52176be4f11c"
     },
     "tools": {
-      "zdoc": "bd6d319dddc1507dd74f4fd802fb00f1aa5c6770"
+      "zdoc": "ebead18fec029ad7559380af4c6c9b04fd877728"
     },
     "config": {
       "files": [
@@ -112,7 +112,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Authentication/Authentication-describe_role.md",
-        "sha256": "a03bbaacb15b6d6503d58035aa2f96f07d7668352cc849a08249ec85b1ba21a2"
+        "sha256": "9375f3562576175245d8f435197bd4cb458806240f853a5ef8bf3e6a5ca0d6af"
       }
     },
     {
@@ -125,7 +125,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Authentication/Authentication-describe_user.md",
-        "sha256": "d7185d04f988c4fbad3e1996163c68ea8e0f4f3c5926214b3c1a2decc02c9866"
+        "sha256": "d5984e8b53b6ce1f4ef1f6e1ba1d665ed7aa390ce20ef8e94299fda02a721891"
       }
     },
     {
@@ -203,7 +203,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Authentication/Authentication-list_privilege_groups.md",
-        "sha256": "a833b4e764fc4340e797b3cbea6c1f99a3e557e858630c83cb9048de19e1e533"
+        "sha256": "2fcc697209c51ae23a05a639fde0480b2d38292b9ebd7655eb34464cd614fe1a"
       }
     },
     {
@@ -216,7 +216,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Authentication/Authentication-list_roles.md",
-        "sha256": "c9b90bf0a2664fc18d994fc44b6f28ce0197bff9a6aad2c12d5b63d7066dccc4"
+        "sha256": "a44615437f60c0edc4ee668b558015dd777d278fd983b0d3277a1e4e1552dd7b"
       }
     },
     {
@@ -229,7 +229,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Authentication/Authentication-list_users.md",
-        "sha256": "1e555a16b084be1774d63b8c3789adbfdb37c0a1c7eee19001f58b01ec88f121"
+        "sha256": "e4f3b1c8eaacb2078172800304298e60f431111ed93fab3bbcd8b32e6a8bc7b0"
       }
     },
     {
@@ -320,7 +320,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Client/Client-ConnectConfig.md",
-        "sha256": "ac861580985dc0520ab337d60461e638481d212394ddff9f701b74940760c680"
+        "sha256": "061e067fe9c0a3099a6df948d64e5f1a68f15a7c3a850dbd36eacfb12666b0e5"
       }
     },
     {
@@ -346,7 +346,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Client/Client-RetryConfig.md",
-        "sha256": "c3250f1ac6722a3f6509e0d258e4088d598dc787ccda26854b04f45ec3a274bb"
+        "sha256": "47ee777ab64adc20229cb930312ca871ff832146c7907f1940bbe4e7b55b75dc"
       }
     },
     {
@@ -359,7 +359,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Client/Client-TelemetryConfig.md",
-        "sha256": "3f2a10c7a07811b8d59120a9b54e6d08180237936449519dba95148e5c3a9002"
+        "sha256": "d33d3e34b7af4ff5fa09e7fa3020b506f3fb78ee6dfc5891955c656433303d17"
       }
     },
     {
@@ -372,7 +372,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-CollectionDesc.md",
-        "sha256": "3ae46ff013d9ce4fc8fd7bbc78b1cc4974cd1d71b6af0bb153ba7de36401f87d"
+        "sha256": "2442742118c66654544177805be87614deae3fdce3f1a6567b9c41b3fff2135d"
       }
     },
     {
@@ -385,7 +385,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-CollectionSchema.md",
-        "sha256": "6a229869709fd61e2bc475a0d2dd340957d7f73643a6cd827beb11e8d9e8a177"
+        "sha256": "6e17dc79499d886da6f4c709a0d2d9b2bf64c029cbcb9d6f83730cbc4fe441f7"
       }
     },
     {
@@ -424,7 +424,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-FieldSchema.md",
-        "sha256": "517abb83724c6b506fdfc71d0b1aef767340ac21d5a2cfc4e9da1e942d4b260a"
+        "sha256": "99fda981efdc15568eb7e175555cb2523ce0fc24686b6fc479f2831377835a46"
       }
     },
     {
@@ -437,7 +437,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Function/Function-BoostRerank.md",
-        "sha256": "0702995ae7d8c8d8b649a310eab880fcb09caf0df170fc83290f36f79d57398b"
+        "sha256": "341f7eb2fa9c42c8012f7387d92c9d15c924ad7a0f570f3b8465e02edecc93b5"
       }
     },
     {
@@ -450,7 +450,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Function/Function-DecayRerank.md",
-        "sha256": "af4c1eeeb8417bec87ea3c03c6ab72924d41e894c26f22e1ea5ffd292ce7e952"
+        "sha256": "19f9391253e9725e67c5942c5ae33b9bf4fc99f9bc41c41f0d28a6ad91f87009"
       }
     },
     {
@@ -463,7 +463,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Function/Function-Function.md",
-        "sha256": "58dbc873dbf218a12cd411092c27b7a1b9449b72ea258b997f8de2b3af9abccc"
+        "sha256": "b6b8e6af0f1968ad0789d762315c1412bf343fa85b86909051fbe9da434f725b"
       }
     },
     {
@@ -476,7 +476,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Function/Function-ModelRerank.md",
-        "sha256": "f55f6cb1372628c2ea5f72e58039ebad9ed155951c37919c93e8eef4640c8680"
+        "sha256": "342760d3f1073f66ad3e856ba967cecec62138ce5fc5718f5c379022304e76de"
       }
     },
     {
@@ -489,7 +489,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Function/Function-RRFRerank.md",
-        "sha256": "594e1691f12acf6ed7cef8a545fec9e4800829befa6ee98db1fdf313cc1f9bfe"
+        "sha256": "8863597c19493fd45d8f896369b5c0c30b09508038e5e46ac123864682663a94"
       }
     },
     {
@@ -502,7 +502,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Function/Function-WeightedRerank.md",
-        "sha256": "75126f3de5289f95e225183318ab9a614ee525521476297865e61a8203f4c5a5"
+        "sha256": "4484b0ac3e23d1829009dc747b8aa36f666700aec634709ccc4204c7a0bb58b5"
       }
     },
     {
@@ -528,7 +528,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-IndexParam.md",
-        "sha256": "c3e378625b312135a4ac88ab605c903c721292dd491fee9ba318064b16d5dff5"
+        "sha256": "93078328e0eb718c25d3c19481272a15b28d1b412595013559b7da300423f0cf"
       }
     },
     {
@@ -541,7 +541,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-StructFieldSchema.md",
-        "sha256": "ebaa689bcfa98c5127d17983ee257dd12191e72ec5fe122d83bf58b2b7d7b877"
+        "sha256": "ab82ecfca56c24128b74fddb3179c82906c4d9bc64ff83b44c839c8c8918731b"
       }
     },
     {
@@ -658,7 +658,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-batch_describe_collections.md",
-        "sha256": "dca8dd6f49ce6eb45380ad5a6c000a58ecd90d6c72e24741cf7548f1f0803614"
+        "sha256": "b310af44ddad99515df5c9f536bfa6a12900ca8053db7b12d1935b1046b48dd8"
       }
     },
     {
@@ -697,7 +697,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-describe_alias.md",
-        "sha256": "4fa058ecf3d5493de219fc46ffd4bb13a6f75d6f4ceb9bdd1a0a69bcde81658b"
+        "sha256": "4419055e005b46709cb330bf7d517c786dba3bd08945b4e28fe0e0d7700036a3"
       }
     },
     {
@@ -710,7 +710,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-describe_collection.md",
-        "sha256": "f8f884ca72ff99b4b04416829971e5a06ceff7095821ace678a071736d4ad293"
+        "sha256": "0b0514ede15e39748df1f350d8e6abb3d5bc0c5ea44c97c1c4627c9d72ebb976"
       }
     },
     {
@@ -814,7 +814,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-get_collection_stats.md",
-        "sha256": "6632e070a80df83d304e05d38131f4f9ad4f0e288d6e56cf777febd48032e8be"
+        "sha256": "2a1846b6c00169b998fd14bd47f80557d44d96bb0863d6d6691304b3b1f97336"
       }
     },
     {
@@ -827,7 +827,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-get_load_state.md",
-        "sha256": "c15d6ac848f744e66466021ca0c59dd87887ccae242a1c7f4cddacb48db454ac"
+        "sha256": "c31dd5b844f349f1b9b6aaf08b296dc0478a6c38421de94831be84eeee7b6d1c"
       }
     },
     {
@@ -840,7 +840,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-has_collection.md",
-        "sha256": "a222e8c22cb4a905d6cc64371a6fa8471880a26d374b6f8e146bd810ab4ad614"
+        "sha256": "1678830d6f532a1706746ea6a408d86fc5ba77e5bc09bb604bf1f7fb8a217069"
       }
     },
     {
@@ -853,7 +853,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-list_aliases.md",
-        "sha256": "21a7a9e48246d3f8f463c4f9cb98298b5652f31c3cfbc95923802a397863ccd1"
+        "sha256": "6bcab8a12f586511517998b8832b3224b8455dc749e2cca1f5c96d2f71449d15"
       }
     },
     {
@@ -866,7 +866,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-list_collections.md",
-        "sha256": "4fad97b0db4b4ec53cee6fea65b4bfb3a91fc77d2b42ef1da906399f500360ca"
+        "sha256": "2de25e09fe235d041d47b82b98ef04a18dcc5242b353ef7eab1398085813ee2d"
       }
     },
     {
@@ -957,7 +957,7 @@
       "channel": "current",
       "output": {
         "path": "rust/DataImport/DataImport-BulkImportResponse.md",
-        "sha256": "5c72ac8789342e1e7c08b1f5287f543510ae1610de3c742322bcbd7f84611b1a"
+        "sha256": "f96ac2839c94216b3df140731ff5e6ea1fd9922e3455fba3f0384138b6b1df00"
       }
     },
     {
@@ -1048,7 +1048,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Database/Database-describe_database.md",
-        "sha256": "f71767831a1b96f55c16c03a3afd69b3579e6cb80c7903d7b2771c82abd5143e"
+        "sha256": "12ae2606596e7a77ee78f1a5e85039d40d8159fd6ea9ca965969463aef222df7"
       }
     },
     {
@@ -1087,7 +1087,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Database/Database-list_databases.md",
-        "sha256": "b6f76e7e0b591b75c8734573eab91eb0c2b56c3c34e357e12f7dbb6487000079"
+        "sha256": "247892f4160cb46871872e8a8b87788947cdeaf203eec9ff09e25a19991a0c4c"
       }
     },
     {
@@ -1126,7 +1126,7 @@
       "channel": "current",
       "output": {
         "path": "rust/FileResources/FileResources-list_file_resources.md",
-        "sha256": "57951d33a7ac98e310acad486ecb2d56613b55760b6f55583453beb8c6631198"
+        "sha256": "8f5bed4d966bca55fe373e10cba86bd8306c423f31d674fca58a613cdcfaad06"
       }
     },
     {
@@ -1152,7 +1152,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-CompactionMerge.md",
-        "sha256": "66c19a9d796e6e7f7f8dd9aaa18889b211b1bb770e8471acbf4eb97c7c1cb1c9"
+        "sha256": "504b74c9bb1bfa6048576c93ccba49c2de162d34420a0cd9d0fbb88f6eb5af4d"
       }
     },
     {
@@ -1178,7 +1178,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-IndexDesc.md",
-        "sha256": "7559fa6ef6fa8ed3503dc09c08d67561f3a97a5741503a5b513f49b47ea56dd8"
+        "sha256": "43f4b5d6bf646255baedfb31434c5f76d8159aa4434d9ad05e46a2b609a1b206"
       }
     },
     {
@@ -1217,7 +1217,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-RefreshExternalCollectionJobInfo.md",
-        "sha256": "808c5bba6b3496749c0ea6891ef0d6cf216f5c275dc388af5d6791f7b393f22b"
+        "sha256": "ca24a9adc67fc86997c9b70dd355dea003fe81713dc54b02436bbc197c5bfe77"
       }
     },
     {
@@ -1256,7 +1256,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-check_health.md",
-        "sha256": "29f76180c46aa9a7f44193f59bcf4e52e1a62fc0bc9a76a0da403103b32340e5"
+        "sha256": "0798aa7230168a204a286f35f6cbf652b00febe66d7ecac9433ef93d7b9a3431"
       }
     },
     {
@@ -1269,7 +1269,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-compact.md",
-        "sha256": "f53d53d40328d19a401387a6a9a0e0a1aa4f790957750ee1bd9cee8f591712b4"
+        "sha256": "2a361c85bd7bf013c9e2f010b277fa1ca851493d34ba61f45111713a4a0dd74c"
       }
     },
     {
@@ -1295,7 +1295,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-describe_index.md",
-        "sha256": "b4c4b1e6d31f5452afbb323491c6d7defc3cedabeb4f497d33a3882ffb2b05a2"
+        "sha256": "952a5d5d4718c9a7a24781da8cf4d3eb0e1bd09f5c94439d628a7ecec12a26eb"
       }
     },
     {
@@ -1334,7 +1334,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-flush.md",
-        "sha256": "c4637e234cf3d4a5e26872051eebd1d5525fd45667c9e895cd6bd1f2b9100b43"
+        "sha256": "5b4d141c9d29f3dbf1c9986d6bb879f45035ae47bbfd5add8466da49f2367c47"
       }
     },
     {
@@ -1347,7 +1347,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-flush_all.md",
-        "sha256": "a00c761990194a041768a5969df1c93c192e410ae1b2aa205475cdc3f12fb951"
+        "sha256": "77a64097fee46d1c609dc1802f1f1a3c73248aed20e975544262e34000c0532a"
       }
     },
     {
@@ -1360,7 +1360,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-get_compaction_plans.md",
-        "sha256": "8d4542ac9b70eff1b127ecdba580024c21b8ade1aee289549365044f09568923"
+        "sha256": "0cde4dbe7fece52a696e35c2c27a3e54f89b5f3c8191cd605db9029923b79874"
       }
     },
     {
@@ -1373,7 +1373,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-get_compaction_state.md",
-        "sha256": "dc71a06c940e60751b140ce34ba1064aae3766c720b9b63c121ed40c5db81a66"
+        "sha256": "53e57eb2e35c74ec2d75deb64f8afc225a2f769942933ac726ee7540fe4f4f21"
       }
     },
     {
@@ -1386,7 +1386,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-get_flush_all_state.md",
-        "sha256": "8deeef4853de9fa491a5042761bbd515eb73c164646256e206ced80304259888"
+        "sha256": "c3c89853a8e35d408fa2fed95d4f5200da85afe81dad1cb51188a3c3e55f4b61"
       }
     },
     {
@@ -1399,7 +1399,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-get_refresh_external_collection_progress.md",
-        "sha256": "08f6508dfe280d26a3c5b4eaeb283be3203a3739b51b878d5f37c15fd0e35065"
+        "sha256": "76bd083e9c9d1e4d7eb3bf92cd4c5cba958d13cc9babf4c4e8e035f0bd9bef81"
       }
     },
     {
@@ -1412,7 +1412,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-list_indexes.md",
-        "sha256": "3b7ce5fd202ac07f24651def66d41e4b477afbe40e4f1b3bcb4e09b4575b11d5"
+        "sha256": "4f8eb24b78c2e315cb124fe2a09ca4dec71912376ffd9d1f4ee98cf4b01c86c5"
       }
     },
     {
@@ -1425,7 +1425,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-list_refresh_external_collection_jobs.md",
-        "sha256": "f8556fb4fcf15b3bc7eaa8bd4f3dba38adb022b11870258a46e1d8fe52524355"
+        "sha256": "c49c0253f24aef761ee185cf1fe1e6bc0d815127f4e02c853c3524e9b150c728"
       }
     },
     {
@@ -1438,7 +1438,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-refresh_external_collection.md",
-        "sha256": "804ba8e9b70b3ee3299bdd15ad8eab2d464572d0e7f508ab8dd71d2131a9d398"
+        "sha256": "5db337faefcff4cc95ffa79a6d6b5141998db384dce704dd48bbf756cd813928"
       }
     },
     {
@@ -1464,7 +1464,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Management/Management-server_version.md",
-        "sha256": "0dca29aeb9480cf153953f2004fff569f12efb95dfe305e621f2eeee48eaca9f"
+        "sha256": "bc620694e61f7ac61eab5918769b34ffe643b0542e1bbc578a66682957c1d52f"
       }
     },
     {
@@ -1503,7 +1503,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Partitions/Partitions-get_partition_stats.md",
-        "sha256": "a5d7c7d2a1c9b7438cbd33569fbce52bc58279ad46a7d62ba6b5e14e31fb8ba1"
+        "sha256": "8bce261a3f6623b58ad993a4e68fd086e5d30f10acd44fa1f8b67fa2c101a81c"
       }
     },
     {
@@ -1516,7 +1516,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Partitions/Partitions-has_partition.md",
-        "sha256": "7889917b164ab6908af1aa609324ca9acf251d34507f407c725c9b4d82aa4433"
+        "sha256": "ed92c6f4c6068c22002d5c20865a8505dd377b20cb6312f56a6012c44c03b08c"
       }
     },
     {
@@ -1529,7 +1529,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Partitions/Partitions-list_partitions.md",
-        "sha256": "03345a571d76b6df830d2a4fa0bbadcfb7e3710dc2c88751c329c805c25076e5"
+        "sha256": "466671e54364c3403544b0620a39797a2e167ba5ad4176c8f8d113457402e4f0"
       }
     },
     {
@@ -1568,7 +1568,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
-        "sha256": "f44e2f80f53d8935a7b1f0fb10a11b30c045ce86fa5a786aaa981a9f251121a0"
+        "sha256": "3622399ded598a694c05b008d532f64ad7be07cf2da5b2bc10d8cfcc602299db"
       }
     },
     {
@@ -1607,7 +1607,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Snapshots/Snapshots-describe_snapshot.md",
-        "sha256": "23cf51cc271fe167cee15b2433d596726804d06955187b7c168e6bd966f254fe"
+        "sha256": "115074382f50f1fddd1d880b4d2b9cb81e2bc5ce55a7678f3514432206f17458"
       }
     },
     {
@@ -1633,7 +1633,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Snapshots/Snapshots-get_restore_snapshot_state.md",
-        "sha256": "89f63bead211bf7c273bb2d7b2c10737ca978ba2d1be822c0e9d1270379b3e31"
+        "sha256": "064a57c12bab76c99a8f9971575e120ffccf2cc01e8c12a4e3882b72b105302f"
       }
     },
     {
@@ -1646,7 +1646,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Snapshots/Snapshots-list_restore_snapshot_jobs.md",
-        "sha256": "76810b109d736c287de69516da4a05ad68d644505483bda5a02323914b8a9e64"
+        "sha256": "934c041cb11ac63b7ddea606817a13e333b89ca5b07e2d934416cfe4c76254c1"
       }
     },
     {
@@ -1659,7 +1659,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Snapshots/Snapshots-list_snapshots.md",
-        "sha256": "334f933875515a9ab6925dd961653b051cd76f9876c013465c2720d2fa65386c"
+        "sha256": "394847f3ddad7c9164b644c84624587678f2892c3faaf2f6c1e94a68b0767ccf"
       }
     },
     {
@@ -1672,7 +1672,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Snapshots/Snapshots-pin_snapshot_data.md",
-        "sha256": "f1e53c37d2959484fe28f99ec13fedc2fe601da977c18541312189888ee70376"
+        "sha256": "bc201cd8a9029e6757e8a5282d76bc8b2df32bffd491146b10091c63542499c4"
       }
     },
     {
@@ -1685,7 +1685,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Snapshots/Snapshots-restore_snapshot.md",
-        "sha256": "22f953f97152586c3280ec75d556ef42c922fa12499a1fd60732ba344246e844"
+        "sha256": "58e584610912261d088c1f8784c96c1f7abb58d945989d460e75406d25aa23b9"
       }
     },
     {
@@ -1763,7 +1763,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-FieldData.md",
-        "sha256": "40af05835299d0b625c419b762358419ffa6dd56d3350f56b2a3ff9054770de1"
+        "sha256": "1cd7e6b2afca6d3c81bf05e6934c38e3524be8ec9c5b22f58d897616518d0723"
       }
     },
     {
@@ -1789,7 +1789,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-FunctionChain.md",
-        "sha256": "463b78b656a12026d4b8043c4331d0dbb7081679b77b005093409520a15f7b39"
+        "sha256": "04d2697353bf445c428bed245b4a5e6c7fab9544cdffe22e33d696d7e5426fd1"
       }
     },
     {
@@ -1802,7 +1802,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-FunctionScore.md",
-        "sha256": "8350a66cd26d3ac48e359ce0413144a6142b31fcc123c90c21d02fbfe36148ee"
+        "sha256": "8b4fbcd5a3e9d40d9f7cc9527c84b91c561e8dfe5511d861631da01e9909dc53"
       }
     },
     {
@@ -1815,7 +1815,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-Ids.md",
-        "sha256": "40ce8bbd2096468f223af05ec71145831041d4065309fc18910adfdbf18d4883"
+        "sha256": "186a14e28616dc49da7797faa78b0f1ece80e355a5fff60c18024ca8f7991cc5"
       }
     },
     {
@@ -1828,7 +1828,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-OrderByField.md",
-        "sha256": "203cb3c461353e0b4f3737c13c4b8073f259f48d1336cdaab78d4a848263f950"
+        "sha256": "8721e5c24b593c67b6e4dc0927d4128d1194853bdb7190cac3df5ca70bcfcb4b"
       }
     },
     {
@@ -1854,7 +1854,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-SearchVectors.md",
-        "sha256": "b3ca4c8924f3b73ccb5f965d5f72ec332ef9e36719bd0ebeadc4050dcdb46bfa"
+        "sha256": "bff17a6b5682241840ce5102d065e31a5ef9979d84e73216fa6a3227c535f2a4"
       }
     },
     {
@@ -1867,7 +1867,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-delete.md",
-        "sha256": "e56f28cfb6377e9af215c51d4ac20418fb1048e56c5829ea896bfb2558a41c09"
+        "sha256": "33045b9bf4609dbc499865a5a4d847a7a411fca5f9bac56dd5e0fd96cc1f411e"
       }
     },
     {
@@ -1880,7 +1880,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-get.md",
-        "sha256": "680507b752cd2b246121d83e14c88da7a5eca8d0c4b9d999e76a4b69209bad1c"
+        "sha256": "cfb802f946016085455fe5581d1e8dd4125fc879342e233e909da3ebd1ae7be0"
       }
     },
     {
@@ -1893,7 +1893,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-hybrid_search.md",
-        "sha256": "f59d12c4a6341c65d35988ac24215d09742e20bf4c5f63fac35ee2e5e5d0b653"
+        "sha256": "b8697147f538c0d8ad8ffc3a0878ae0a7512dc0b205a37ebd2239b13c0486c5e"
       }
     },
     {
@@ -1906,7 +1906,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-insert.md",
-        "sha256": "0159f6a57e07c38ff67eb188b6eed4c7a21f8f08834d88f117dc73878bb7719f"
+        "sha256": "295d9b9f1f37865e8975f70384ec163b6c86b5905c8de76957729ec8210649eb"
       }
     },
     {
@@ -1919,7 +1919,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-query.md",
-        "sha256": "888d5872153796993a10b7478ee7d9f5362346449e753094b7aa6133c2c58d50"
+        "sha256": "d73cd6bd165c3b00c76b8b04b8ba064cbbf9a078e32d65dafdae7085b1c2318b"
       }
     },
     {
@@ -1932,7 +1932,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-query_iterator.md",
-        "sha256": "7be50e0f13cdbfba43eed214da4a593e1cd4573eef0eaf286a5a9bb6cb1c0516"
+        "sha256": "0a501658d4c02663b92a65438f643c1f435be9dd3af9df6f0df380814cba5a40"
       }
     },
     {
@@ -1945,7 +1945,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-run_analyzer.md",
-        "sha256": "7f2e38183b3d444eb06cc3b5fb5700333ff9fc5368c59e517929cc3e301d9e40"
+        "sha256": "98ac3d533452e579d5dd4c01dbc32e9da0b84390e691400856bc365c1d678034"
       }
     },
     {
@@ -1958,7 +1958,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-search.md",
-        "sha256": "3921e289959dbc21b56998b51c4350dd450fbf5ecc30ac0a6a2250bf1c0af451"
+        "sha256": "cb0ac587b9c60caa48220efeceb10fa0994ae38218232bb913ea00400a749ab2"
       }
     },
     {
@@ -1971,7 +1971,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-search_iterator.md",
-        "sha256": "0f0ea47e10f452aa6c11600a5e413456060ca21f369547ae9027a437b264f809"
+        "sha256": "2345d06bb9e3a832134ee42477965eab4d978013d4b60d928798f8bf903db1ad"
       }
     },
     {
@@ -1984,7 +1984,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-upsert.md",
-        "sha256": "dfea1b4cae320db18a986ae9c3a4bc5a3bb7ee960f558fdcc0808bfb610b2f69"
+        "sha256": "9734d8ac1491fbddab86d873ddac93ce26c0bca2ae4db3cf618feffd905cee8a"
       }
     }
   ],
@@ -2015,11 +2015,11 @@
     },
     {
       "path": "rust/Authentication/Authentication-describe_role.md",
-      "sha256": "a03bbaacb15b6d6503d58035aa2f96f07d7668352cc849a08249ec85b1ba21a2"
+      "sha256": "9375f3562576175245d8f435197bd4cb458806240f853a5ef8bf3e6a5ca0d6af"
     },
     {
       "path": "rust/Authentication/Authentication-describe_user.md",
-      "sha256": "d7185d04f988c4fbad3e1996163c68ea8e0f4f3c5926214b3c1a2decc02c9866"
+      "sha256": "d5984e8b53b6ce1f4ef1f6e1ba1d665ed7aa390ce20ef8e94299fda02a721891"
     },
     {
       "path": "rust/Authentication/Authentication-drop_privilege_group.md",
@@ -2043,15 +2043,15 @@
     },
     {
       "path": "rust/Authentication/Authentication-list_privilege_groups.md",
-      "sha256": "a833b4e764fc4340e797b3cbea6c1f99a3e557e858630c83cb9048de19e1e533"
+      "sha256": "2fcc697209c51ae23a05a639fde0480b2d38292b9ebd7655eb34464cd614fe1a"
     },
     {
       "path": "rust/Authentication/Authentication-list_roles.md",
-      "sha256": "c9b90bf0a2664fc18d994fc44b6f28ce0197bff9a6aad2c12d5b63d7066dccc4"
+      "sha256": "a44615437f60c0edc4ee668b558015dd777d278fd983b0d3277a1e4e1552dd7b"
     },
     {
       "path": "rust/Authentication/Authentication-list_users.md",
-      "sha256": "1e555a16b084be1774d63b8c3789adbfdb37c0a1c7eee19001f58b01ec88f121"
+      "sha256": "e4f3b1c8eaacb2078172800304298e60f431111ed93fab3bbcd8b32e6a8bc7b0"
     },
     {
       "path": "rust/Authentication/Authentication-remove_privileges_from_group.md",
@@ -2079,7 +2079,7 @@
     },
     {
       "path": "rust/Client/Client-ConnectConfig.md",
-      "sha256": "ac861580985dc0520ab337d60461e638481d212394ddff9f701b74940760c680"
+      "sha256": "061e067fe9c0a3099a6df948d64e5f1a68f15a7c3a850dbd36eacfb12666b0e5"
     },
     {
       "path": "rust/Client/Client-MilvusClientV2.md",
@@ -2087,19 +2087,19 @@
     },
     {
       "path": "rust/Client/Client-RetryConfig.md",
-      "sha256": "c3250f1ac6722a3f6509e0d258e4088d598dc787ccda26854b04f45ec3a274bb"
+      "sha256": "47ee777ab64adc20229cb930312ca871ff832146c7907f1940bbe4e7b55b75dc"
     },
     {
       "path": "rust/Client/Client-TelemetryConfig.md",
-      "sha256": "3f2a10c7a07811b8d59120a9b54e6d08180237936449519dba95148e5c3a9002"
+      "sha256": "d33d3e34b7af4ff5fa09e7fa3020b506f3fb78ee6dfc5891955c656433303d17"
     },
     {
       "path": "rust/Collections/Collections-CollectionDesc.md",
-      "sha256": "3ae46ff013d9ce4fc8fd7bbc78b1cc4974cd1d71b6af0bb153ba7de36401f87d"
+      "sha256": "2442742118c66654544177805be87614deae3fdce3f1a6567b9c41b3fff2135d"
     },
     {
       "path": "rust/Collections/Collections-CollectionSchema.md",
-      "sha256": "6a229869709fd61e2bc475a0d2dd340957d7f73643a6cd827beb11e8d9e8a177"
+      "sha256": "6e17dc79499d886da6f4c709a0d2d9b2bf64c029cbcb9d6f83730cbc4fe441f7"
     },
     {
       "path": "rust/Collections/Collections-ConsistencyLevel.md",
@@ -2111,7 +2111,7 @@
     },
     {
       "path": "rust/Collections/Collections-FieldSchema.md",
-      "sha256": "517abb83724c6b506fdfc71d0b1aef767340ac21d5a2cfc4e9da1e942d4b260a"
+      "sha256": "99fda981efdc15568eb7e175555cb2523ce0fc24686b6fc479f2831377835a46"
     },
     {
       "path": "rust/Collections/Collections-FunctionType.md",
@@ -2119,11 +2119,11 @@
     },
     {
       "path": "rust/Collections/Collections-IndexParam.md",
-      "sha256": "c3e378625b312135a4ac88ab605c903c721292dd491fee9ba318064b16d5dff5"
+      "sha256": "93078328e0eb718c25d3c19481272a15b28d1b412595013559b7da300423f0cf"
     },
     {
       "path": "rust/Collections/Collections-StructFieldSchema.md",
-      "sha256": "ebaa689bcfa98c5127d17983ee257dd12191e72ec5fe122d83bf58b2b7d7b877"
+      "sha256": "ab82ecfca56c24128b74fddb3179c82906c4d9bc64ff83b44c839c8c8918731b"
     },
     {
       "path": "rust/Collections/Collections-add_collection_field.md",
@@ -2159,7 +2159,7 @@
     },
     {
       "path": "rust/Collections/Collections-batch_describe_collections.md",
-      "sha256": "dca8dd6f49ce6eb45380ad5a6c000a58ecd90d6c72e24741cf7548f1f0803614"
+      "sha256": "b310af44ddad99515df5c9f536bfa6a12900ca8053db7b12d1935b1046b48dd8"
     },
     {
       "path": "rust/Collections/Collections-create_alias.md",
@@ -2171,11 +2171,11 @@
     },
     {
       "path": "rust/Collections/Collections-describe_alias.md",
-      "sha256": "4fa058ecf3d5493de219fc46ffd4bb13a6f75d6f4ceb9bdd1a0a69bcde81658b"
+      "sha256": "4419055e005b46709cb330bf7d517c786dba3bd08945b4e28fe0e0d7700036a3"
     },
     {
       "path": "rust/Collections/Collections-describe_collection.md",
-      "sha256": "f8f884ca72ff99b4b04416829971e5a06ceff7095821ace678a071736d4ad293"
+      "sha256": "0b0514ede15e39748df1f350d8e6abb3d5bc0c5ea44c97c1c4627c9d72ebb976"
     },
     {
       "path": "rust/Collections/Collections-drop_alias.md",
@@ -2207,23 +2207,23 @@
     },
     {
       "path": "rust/Collections/Collections-get_collection_stats.md",
-      "sha256": "6632e070a80df83d304e05d38131f4f9ad4f0e288d6e56cf777febd48032e8be"
+      "sha256": "2a1846b6c00169b998fd14bd47f80557d44d96bb0863d6d6691304b3b1f97336"
     },
     {
       "path": "rust/Collections/Collections-get_load_state.md",
-      "sha256": "c15d6ac848f744e66466021ca0c59dd87887ccae242a1c7f4cddacb48db454ac"
+      "sha256": "c31dd5b844f349f1b9b6aaf08b296dc0478a6c38421de94831be84eeee7b6d1c"
     },
     {
       "path": "rust/Collections/Collections-has_collection.md",
-      "sha256": "a222e8c22cb4a905d6cc64371a6fa8471880a26d374b6f8e146bd810ab4ad614"
+      "sha256": "1678830d6f532a1706746ea6a408d86fc5ba77e5bc09bb604bf1f7fb8a217069"
     },
     {
       "path": "rust/Collections/Collections-list_aliases.md",
-      "sha256": "21a7a9e48246d3f8f463c4f9cb98298b5652f31c3cfbc95923802a397863ccd1"
+      "sha256": "6bcab8a12f586511517998b8832b3224b8455dc749e2cca1f5c96d2f71449d15"
     },
     {
       "path": "rust/Collections/Collections-list_collections.md",
-      "sha256": "4fad97b0db4b4ec53cee6fea65b4bfb3a91fc77d2b42ef1da906399f500360ca"
+      "sha256": "2de25e09fe235d041d47b82b98ef04a18dcc5242b353ef7eab1398085813ee2d"
     },
     {
       "path": "rust/Collections/Collections-load_collection.md",
@@ -2247,27 +2247,27 @@
     },
     {
       "path": "rust/Collections/Function/Function-BoostRerank.md",
-      "sha256": "0702995ae7d8c8d8b649a310eab880fcb09caf0df170fc83290f36f79d57398b"
+      "sha256": "341f7eb2fa9c42c8012f7387d92c9d15c924ad7a0f570f3b8465e02edecc93b5"
     },
     {
       "path": "rust/Collections/Function/Function-DecayRerank.md",
-      "sha256": "af4c1eeeb8417bec87ea3c03c6ab72924d41e894c26f22e1ea5ffd292ce7e952"
+      "sha256": "19f9391253e9725e67c5942c5ae33b9bf4fc99f9bc41c41f0d28a6ad91f87009"
     },
     {
       "path": "rust/Collections/Function/Function-Function.md",
-      "sha256": "58dbc873dbf218a12cd411092c27b7a1b9449b72ea258b997f8de2b3af9abccc"
+      "sha256": "b6b8e6af0f1968ad0789d762315c1412bf343fa85b86909051fbe9da434f725b"
     },
     {
       "path": "rust/Collections/Function/Function-ModelRerank.md",
-      "sha256": "f55f6cb1372628c2ea5f72e58039ebad9ed155951c37919c93e8eef4640c8680"
+      "sha256": "342760d3f1073f66ad3e856ba967cecec62138ce5fc5718f5c379022304e76de"
     },
     {
       "path": "rust/Collections/Function/Function-RRFRerank.md",
-      "sha256": "594e1691f12acf6ed7cef8a545fec9e4800829befa6ee98db1fdf313cc1f9bfe"
+      "sha256": "8863597c19493fd45d8f896369b5c0c30b09508038e5e46ac123864682663a94"
     },
     {
       "path": "rust/Collections/Function/Function-WeightedRerank.md",
-      "sha256": "75126f3de5289f95e225183318ab9a614ee525521476297865e61a8203f4c5a5"
+      "sha256": "4484b0ac3e23d1829009dc747b8aa36f666700aec634709ccc4204c7a0bb58b5"
     },
     {
       "path": "rust/DataImport/DataImport-BulkImport.md",
@@ -2275,7 +2275,7 @@
     },
     {
       "path": "rust/DataImport/DataImport-BulkImportResponse.md",
-      "sha256": "5c72ac8789342e1e7c08b1f5287f543510ae1610de3c742322bcbd7f84611b1a"
+      "sha256": "f96ac2839c94216b3df140731ff5e6ea1fd9922e3455fba3f0384138b6b1df00"
     },
     {
       "path": "rust/DataImport/DataImport-abort_import.md",
@@ -2303,7 +2303,7 @@
     },
     {
       "path": "rust/Database/Database-describe_database.md",
-      "sha256": "f71767831a1b96f55c16c03a3afd69b3579e6cb80c7903d7b2771c82abd5143e"
+      "sha256": "12ae2606596e7a77ee78f1a5e85039d40d8159fd6ea9ca965969463aef222df7"
     },
     {
       "path": "rust/Database/Database-drop_database.md",
@@ -2315,7 +2315,7 @@
     },
     {
       "path": "rust/Database/Database-list_databases.md",
-      "sha256": "b6f76e7e0b591b75c8734573eab91eb0c2b56c3c34e357e12f7dbb6487000079"
+      "sha256": "247892f4160cb46871872e8a8b87788947cdeaf203eec9ff09e25a19991a0c4c"
     },
     {
       "path": "rust/Database/Database-use_database.md",
@@ -2327,7 +2327,7 @@
     },
     {
       "path": "rust/FileResources/FileResources-list_file_resources.md",
-      "sha256": "57951d33a7ac98e310acad486ecb2d56613b55760b6f55583453beb8c6631198"
+      "sha256": "8f5bed4d966bca55fe373e10cba86bd8306c423f31d674fca58a613cdcfaad06"
     },
     {
       "path": "rust/FileResources/FileResources-remove_file_resource.md",
@@ -2335,7 +2335,7 @@
     },
     {
       "path": "rust/Management/Management-CompactionMerge.md",
-      "sha256": "66c19a9d796e6e7f7f8dd9aaa18889b211b1bb770e8471acbf4eb97c7c1cb1c9"
+      "sha256": "504b74c9bb1bfa6048576c93ccba49c2de162d34420a0cd9d0fbb88f6eb5af4d"
     },
     {
       "path": "rust/Management/Management-CompactionStateCode.md",
@@ -2343,7 +2343,7 @@
     },
     {
       "path": "rust/Management/Management-IndexDesc.md",
-      "sha256": "7559fa6ef6fa8ed3503dc09c08d67561f3a97a5741503a5b513f49b47ea56dd8"
+      "sha256": "43f4b5d6bf646255baedfb31434c5f76d8159aa4434d9ad05e46a2b609a1b206"
     },
     {
       "path": "rust/Management/Management-IndexType.md",
@@ -2355,7 +2355,7 @@
     },
     {
       "path": "rust/Management/Management-RefreshExternalCollectionJobInfo.md",
-      "sha256": "808c5bba6b3496749c0ea6891ef0d6cf216f5c275dc388af5d6791f7b393f22b"
+      "sha256": "ca24a9adc67fc86997c9b70dd355dea003fe81713dc54b02436bbc197c5bfe77"
     },
     {
       "path": "rust/Management/Management-RefreshExternalCollectionStateCode.md",
@@ -2367,11 +2367,11 @@
     },
     {
       "path": "rust/Management/Management-check_health.md",
-      "sha256": "29f76180c46aa9a7f44193f59bcf4e52e1a62fc0bc9a76a0da403103b32340e5"
+      "sha256": "0798aa7230168a204a286f35f6cbf652b00febe66d7ecac9433ef93d7b9a3431"
     },
     {
       "path": "rust/Management/Management-compact.md",
-      "sha256": "f53d53d40328d19a401387a6a9a0e0a1aa4f790957750ee1bd9cee8f591712b4"
+      "sha256": "2a361c85bd7bf013c9e2f010b277fa1ca851493d34ba61f45111713a4a0dd74c"
     },
     {
       "path": "rust/Management/Management-create_index.md",
@@ -2379,7 +2379,7 @@
     },
     {
       "path": "rust/Management/Management-describe_index.md",
-      "sha256": "b4c4b1e6d31f5452afbb323491c6d7defc3cedabeb4f497d33a3882ffb2b05a2"
+      "sha256": "952a5d5d4718c9a7a24781da8cf4d3eb0e1bd09f5c94439d628a7ecec12a26eb"
     },
     {
       "path": "rust/Management/Management-drop_index.md",
@@ -2391,39 +2391,39 @@
     },
     {
       "path": "rust/Management/Management-flush.md",
-      "sha256": "c4637e234cf3d4a5e26872051eebd1d5525fd45667c9e895cd6bd1f2b9100b43"
+      "sha256": "5b4d141c9d29f3dbf1c9986d6bb879f45035ae47bbfd5add8466da49f2367c47"
     },
     {
       "path": "rust/Management/Management-flush_all.md",
-      "sha256": "a00c761990194a041768a5969df1c93c192e410ae1b2aa205475cdc3f12fb951"
+      "sha256": "77a64097fee46d1c609dc1802f1f1a3c73248aed20e975544262e34000c0532a"
     },
     {
       "path": "rust/Management/Management-get_compaction_plans.md",
-      "sha256": "8d4542ac9b70eff1b127ecdba580024c21b8ade1aee289549365044f09568923"
+      "sha256": "0cde4dbe7fece52a696e35c2c27a3e54f89b5f3c8191cd605db9029923b79874"
     },
     {
       "path": "rust/Management/Management-get_compaction_state.md",
-      "sha256": "dc71a06c940e60751b140ce34ba1064aae3766c720b9b63c121ed40c5db81a66"
+      "sha256": "53e57eb2e35c74ec2d75deb64f8afc225a2f769942933ac726ee7540fe4f4f21"
     },
     {
       "path": "rust/Management/Management-get_flush_all_state.md",
-      "sha256": "8deeef4853de9fa491a5042761bbd515eb73c164646256e206ced80304259888"
+      "sha256": "c3c89853a8e35d408fa2fed95d4f5200da85afe81dad1cb51188a3c3e55f4b61"
     },
     {
       "path": "rust/Management/Management-get_refresh_external_collection_progress.md",
-      "sha256": "08f6508dfe280d26a3c5b4eaeb283be3203a3739b51b878d5f37c15fd0e35065"
+      "sha256": "76bd083e9c9d1e4d7eb3bf92cd4c5cba958d13cc9babf4c4e8e035f0bd9bef81"
     },
     {
       "path": "rust/Management/Management-list_indexes.md",
-      "sha256": "3b7ce5fd202ac07f24651def66d41e4b477afbe40e4f1b3bcb4e09b4575b11d5"
+      "sha256": "4f8eb24b78c2e315cb124fe2a09ca4dec71912376ffd9d1f4ee98cf4b01c86c5"
     },
     {
       "path": "rust/Management/Management-list_refresh_external_collection_jobs.md",
-      "sha256": "f8556fb4fcf15b3bc7eaa8bd4f3dba38adb022b11870258a46e1d8fe52524355"
+      "sha256": "c49c0253f24aef761ee185cf1fe1e6bc0d815127f4e02c853c3524e9b150c728"
     },
     {
       "path": "rust/Management/Management-refresh_external_collection.md",
-      "sha256": "804ba8e9b70b3ee3299bdd15ad8eab2d464572d0e7f508ab8dd71d2131a9d398"
+      "sha256": "5db337faefcff4cc95ffa79a6d6b5141998db384dce704dd48bbf756cd813928"
     },
     {
       "path": "rust/Management/Management-sdk_version.md",
@@ -2431,7 +2431,7 @@
     },
     {
       "path": "rust/Management/Management-server_version.md",
-      "sha256": "0dca29aeb9480cf153953f2004fff569f12efb95dfe305e621f2eeee48eaca9f"
+      "sha256": "bc620694e61f7ac61eab5918769b34ffe643b0542e1bbc578a66682957c1d52f"
     },
     {
       "path": "rust/Partitions/Partitions-create_partition.md",
@@ -2443,15 +2443,15 @@
     },
     {
       "path": "rust/Partitions/Partitions-get_partition_stats.md",
-      "sha256": "a5d7c7d2a1c9b7438cbd33569fbce52bc58279ad46a7d62ba6b5e14e31fb8ba1"
+      "sha256": "8bce261a3f6623b58ad993a4e68fd086e5d30f10acd44fa1f8b67fa2c101a81c"
     },
     {
       "path": "rust/Partitions/Partitions-has_partition.md",
-      "sha256": "7889917b164ab6908af1aa609324ca9acf251d34507f407c725c9b4d82aa4433"
+      "sha256": "ed92c6f4c6068c22002d5c20865a8505dd377b20cb6312f56a6012c44c03b08c"
     },
     {
       "path": "rust/Partitions/Partitions-list_partitions.md",
-      "sha256": "03345a571d76b6df830d2a4fa0bbadcfb7e3710dc2c88751c329c805c25076e5"
+      "sha256": "466671e54364c3403544b0620a39797a2e167ba5ad4176c8f8d113457402e4f0"
     },
     {
       "path": "rust/Partitions/Partitions-load_partitions.md",
@@ -2463,7 +2463,7 @@
     },
     {
       "path": "rust/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
-      "sha256": "f44e2f80f53d8935a7b1f0fb10a11b30c045ce86fa5a786aaa981a9f251121a0"
+      "sha256": "3622399ded598a694c05b008d532f64ad7be07cf2da5b2bc10d8cfcc602299db"
     },
     {
       "path": "rust/Snapshots/Snapshots-RestoreSnapshotStateCode.md",
@@ -2475,7 +2475,7 @@
     },
     {
       "path": "rust/Snapshots/Snapshots-describe_snapshot.md",
-      "sha256": "23cf51cc271fe167cee15b2433d596726804d06955187b7c168e6bd966f254fe"
+      "sha256": "115074382f50f1fddd1d880b4d2b9cb81e2bc5ce55a7678f3514432206f17458"
     },
     {
       "path": "rust/Snapshots/Snapshots-drop_snapshot.md",
@@ -2483,23 +2483,23 @@
     },
     {
       "path": "rust/Snapshots/Snapshots-get_restore_snapshot_state.md",
-      "sha256": "89f63bead211bf7c273bb2d7b2c10737ca978ba2d1be822c0e9d1270379b3e31"
+      "sha256": "064a57c12bab76c99a8f9971575e120ffccf2cc01e8c12a4e3882b72b105302f"
     },
     {
       "path": "rust/Snapshots/Snapshots-list_restore_snapshot_jobs.md",
-      "sha256": "76810b109d736c287de69516da4a05ad68d644505483bda5a02323914b8a9e64"
+      "sha256": "934c041cb11ac63b7ddea606817a13e333b89ca5b07e2d934416cfe4c76254c1"
     },
     {
       "path": "rust/Snapshots/Snapshots-list_snapshots.md",
-      "sha256": "334f933875515a9ab6925dd961653b051cd76f9876c013465c2720d2fa65386c"
+      "sha256": "394847f3ddad7c9164b644c84624587678f2892c3faaf2f6c1e94a68b0767ccf"
     },
     {
       "path": "rust/Snapshots/Snapshots-pin_snapshot_data.md",
-      "sha256": "f1e53c37d2959484fe28f99ec13fedc2fe601da977c18541312189888ee70376"
+      "sha256": "bc201cd8a9029e6757e8a5282d76bc8b2df32bffd491146b10091c63542499c4"
     },
     {
       "path": "rust/Snapshots/Snapshots-restore_snapshot.md",
-      "sha256": "22f953f97152586c3280ec75d556ef42c922fa12499a1fd60732ba344246e844"
+      "sha256": "58e584610912261d088c1f8784c96c1f7abb58d945989d460e75406d25aa23b9"
     },
     {
       "path": "rust/Snapshots/Snapshots-unpin_snapshot_data.md",
@@ -2523,7 +2523,7 @@
     },
     {
       "path": "rust/Vector/Vector-FieldData.md",
-      "sha256": "40af05835299d0b625c419b762358419ffa6dd56d3350f56b2a3ff9054770de1"
+      "sha256": "1cd7e6b2afca6d3c81bf05e6934c38e3524be8ec9c5b22f58d897616518d0723"
     },
     {
       "path": "rust/Vector/Vector-FilterTemplateValue.md",
@@ -2531,19 +2531,19 @@
     },
     {
       "path": "rust/Vector/Vector-FunctionChain.md",
-      "sha256": "463b78b656a12026d4b8043c4331d0dbb7081679b77b005093409520a15f7b39"
+      "sha256": "04d2697353bf445c428bed245b4a5e6c7fab9544cdffe22e33d696d7e5426fd1"
     },
     {
       "path": "rust/Vector/Vector-FunctionScore.md",
-      "sha256": "8350a66cd26d3ac48e359ce0413144a6142b31fcc123c90c21d02fbfe36148ee"
+      "sha256": "8b4fbcd5a3e9d40d9f7cc9527c84b91c561e8dfe5511d861631da01e9909dc53"
     },
     {
       "path": "rust/Vector/Vector-Ids.md",
-      "sha256": "40ce8bbd2096468f223af05ec71145831041d4065309fc18910adfdbf18d4883"
+      "sha256": "186a14e28616dc49da7797faa78b0f1ece80e355a5fff60c18024ca8f7991cc5"
     },
     {
       "path": "rust/Vector/Vector-OrderByField.md",
-      "sha256": "203cb3c461353e0b4f3737c13c4b8073f259f48d1336cdaab78d4a848263f950"
+      "sha256": "8721e5c24b593c67b6e4dc0927d4128d1194853bdb7190cac3df5ca70bcfcb4b"
     },
     {
       "path": "rust/Vector/Vector-ResultRowIter.md",
@@ -2551,47 +2551,47 @@
     },
     {
       "path": "rust/Vector/Vector-SearchVectors.md",
-      "sha256": "b3ca4c8924f3b73ccb5f965d5f72ec332ef9e36719bd0ebeadc4050dcdb46bfa"
+      "sha256": "bff17a6b5682241840ce5102d065e31a5ef9979d84e73216fa6a3227c535f2a4"
     },
     {
       "path": "rust/Vector/Vector-delete.md",
-      "sha256": "e56f28cfb6377e9af215c51d4ac20418fb1048e56c5829ea896bfb2558a41c09"
+      "sha256": "33045b9bf4609dbc499865a5a4d847a7a411fca5f9bac56dd5e0fd96cc1f411e"
     },
     {
       "path": "rust/Vector/Vector-get.md",
-      "sha256": "680507b752cd2b246121d83e14c88da7a5eca8d0c4b9d999e76a4b69209bad1c"
+      "sha256": "cfb802f946016085455fe5581d1e8dd4125fc879342e233e909da3ebd1ae7be0"
     },
     {
       "path": "rust/Vector/Vector-hybrid_search.md",
-      "sha256": "f59d12c4a6341c65d35988ac24215d09742e20bf4c5f63fac35ee2e5e5d0b653"
+      "sha256": "b8697147f538c0d8ad8ffc3a0878ae0a7512dc0b205a37ebd2239b13c0486c5e"
     },
     {
       "path": "rust/Vector/Vector-insert.md",
-      "sha256": "0159f6a57e07c38ff67eb188b6eed4c7a21f8f08834d88f117dc73878bb7719f"
+      "sha256": "295d9b9f1f37865e8975f70384ec163b6c86b5905c8de76957729ec8210649eb"
     },
     {
       "path": "rust/Vector/Vector-query.md",
-      "sha256": "888d5872153796993a10b7478ee7d9f5362346449e753094b7aa6133c2c58d50"
+      "sha256": "d73cd6bd165c3b00c76b8b04b8ba064cbbf9a078e32d65dafdae7085b1c2318b"
     },
     {
       "path": "rust/Vector/Vector-query_iterator.md",
-      "sha256": "7be50e0f13cdbfba43eed214da4a593e1cd4573eef0eaf286a5a9bb6cb1c0516"
+      "sha256": "0a501658d4c02663b92a65438f643c1f435be9dd3af9df6f0df380814cba5a40"
     },
     {
       "path": "rust/Vector/Vector-run_analyzer.md",
-      "sha256": "7f2e38183b3d444eb06cc3b5fb5700333ff9fc5368c59e517929cc3e301d9e40"
+      "sha256": "98ac3d533452e579d5dd4c01dbc32e9da0b84390e691400856bc365c1d678034"
     },
     {
       "path": "rust/Vector/Vector-search.md",
-      "sha256": "3921e289959dbc21b56998b51c4350dd450fbf5ecc30ac0a6a2250bf1c0af451"
+      "sha256": "cb0ac587b9c60caa48220efeceb10fa0994ae38218232bb913ea00400a749ab2"
     },
     {
       "path": "rust/Vector/Vector-search_iterator.md",
-      "sha256": "0f0ea47e10f452aa6c11600a5e413456060ca21f369547ae9027a437b264f809"
+      "sha256": "2345d06bb9e3a832134ee42477965eab4d978013d4b60d928798f8bf903db1ad"
     },
     {
       "path": "rust/Vector/Vector-upsert.md",
-      "sha256": "dfea1b4cae320db18a986ae9c3a4bc5a3bb7ee960f558fdcc0808bfb610b2f69"
+      "sha256": "9734d8ac1491fbddab86d873ddac93ce26c0bca2ae4db3cf618feffd905cee8a"
     }
   ]
 }

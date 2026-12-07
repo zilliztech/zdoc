@@ -48,21 +48,9 @@ ListDatabasesResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `database_names()` (*&[String]*) -
-
-    The names of the databases.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `database_names()` (*&[String]*)
 
     The names of the databases.
-
-</NextChannel>
 
 ## Example\{#example}
 

@@ -55,28 +55,6 @@ DescribeUserResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `users()` (*&[UserDescription]*) -
-
-    The user descriptions, including their roles and privileges.
-
-    - `get_username()` (*&str*) -
-
-        The name of the user.
-
-    - `get_description()` (*&str*) -
-
-        The description of the user.
-
-    - `get_roles()` (*&[String]*) -
-
-        The roles assigned to the user.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `users()` (*&[UserDescription]*)
 
     The user descriptions, including their roles and privileges.
@@ -92,8 +70,6 @@ DescribeUserResponse
     - `get_roles()` (*&[String]*)
 
         The roles assigned to the user.
-
-</NextChannel>
 
 ## Example\{#example}
 

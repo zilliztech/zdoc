@@ -65,36 +65,6 @@ DescribeSnapshotResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `name()` (*&str*) -
-
-    The name of the snapshot.
-
-- `description()` (*&str*) -
-
-    The description of the snapshot.
-
-- `collection_name()` (*&str*) -
-
-    The collection the snapshot was taken from.
-
-- `partition_names()` (*&[String]*) -
-
-    The partitions covered by the snapshot.
-
-- `create_ts()` (*i64*) -
-
-    The timestamp when the snapshot was created.
-
-- `s3_location()` (*&str*) -
-
-    The S3 location of the snapshot data.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `name()` (*&str*)
 
     The name of the snapshot.
@@ -118,8 +88,6 @@ DescribeSnapshotResponse
 - `s3_location()` (*&str*)
 
     The S3 location of the snapshot data.
-
-</NextChannel>
 
 ## Example\{#example}
 

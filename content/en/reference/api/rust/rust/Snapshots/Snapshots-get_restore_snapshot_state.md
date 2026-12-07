@@ -51,21 +51,9 @@ GetRestoreSnapshotStateResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `job_info()` (*&RestoreSnapshotJobInfo*) -
-
-    The restore job information. See [RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo).
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `job_info()` (*&RestoreSnapshotJobInfo*)
 
     The restore job information. See [RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo).
-
-</NextChannel>
 
 ## Example\{#example}
 

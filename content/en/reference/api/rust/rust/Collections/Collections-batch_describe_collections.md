@@ -59,21 +59,9 @@ BatchDescribeCollectionsResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `descriptions()` (*&[CollectionDesc]*) -
-
-    The descriptions of the collections. See [CollectionDesc](./Collections-CollectionDesc).
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `descriptions()` (*&[CollectionDesc]*)
 
     The descriptions of the collections. See [CollectionDesc](./Collections-CollectionDesc).
-
-</NextChannel>
 
 ## Example\{#example}
 

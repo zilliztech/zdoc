@@ -37,20 +37,6 @@ pub enum Ids {
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `len()` (*usize*) -
-
-    Returns the number of IDs.
-
-- `is_empty()` (*bool*) -
-
-    Whether there are no IDs.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `len()` (*usize*)
 
     Returns the number of IDs.
@@ -58,8 +44,6 @@ pub enum Ids {
 - `is_empty()` (*bool*)
 
     Whether there are no IDs.
-
-</NextChannel>
 
 ## Example\{#example}
 

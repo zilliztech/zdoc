@@ -55,44 +55,6 @@ ListCollectionsResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `collection_names()` (*&[String]*) -
-
-    The names of the collections.
-
-- `collections()` (*&[CollectionInfo]*) -
-
-    Detailed information about each collection.
-
-    - `get_name()` (*&str*) -
-
-        The name of the collection.
-
-    - `get_id()` (*i64*) -
-
-        The ID of the collection.
-
-    - `get_created_timestamp()` (*u64*) -
-
-        The creation timestamp of the collection.
-
-    - `get_created_utc_timestamp()` (*u64*) -
-
-        The UTC creation timestamp of the collection.
-
-    - `get_query_service_available()` (*Option&lt;bool&gt;*) -
-
-        Whether the query service is available.
-
-    - `get_shard_count()` (*Option&lt;i32&gt;*) -
-
-        The number of shards in the collection.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `collection_names()` (*&[String]*)
 
     The names of the collections.
@@ -124,8 +86,6 @@ ListCollectionsResponse
     - `get_shard_count()` (*Option&lt;i32&gt;*)
 
         The number of shards in the collection.
-
-</NextChannel>
 
 ## Example\{#example}
 

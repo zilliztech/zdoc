@@ -67,21 +67,9 @@ PinSnapshotDataResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `pin_id()` (*i64*) -
-
-    The ID of the pin.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `pin_id()` (*i64*)
 
     The ID of the pin.
-
-</NextChannel>
 
 ## Example\{#example}
 

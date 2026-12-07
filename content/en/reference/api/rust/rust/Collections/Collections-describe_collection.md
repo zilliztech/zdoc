@@ -55,21 +55,9 @@ DescribeCollectionResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `description()` (*&CollectionDesc*) -
-
-    The collection description, including its schema, shards, partitions, aliases, consistency level, and properties. See [CollectionDesc](./Collections-CollectionDesc).
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `description()` (*&CollectionDesc*)
 
     The collection description, including its schema, shards, partitions, aliases, consistency level, and properties. See [CollectionDesc](./Collections-CollectionDesc).
-
-</NextChannel>
 
 ## Example\{#example}
 

@@ -55,32 +55,6 @@ GetCompactionStateResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `state()` (*CompactionStateCode*) -
-
-    The state of the compaction action. See [CompactionStateCode](./Management-CompactionStateCode).
-
-- `executing_plans()` (*i64*) -
-
-    The number of compaction plans still executing.
-
-- `timed_out_plans()` (*i64*) -
-
-    The number of compaction plans that timed out.
-
-- `completed_plans()` (*i64*) -
-
-    The number of compaction plans completed.
-
-- `failed_plans()` (*i64*) -
-
-    The number of compaction plans that failed.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `state()` (*CompactionStateCode*)
 
     The state of the compaction action. See [CompactionStateCode](./Management-CompactionStateCode).
@@ -100,8 +74,6 @@ GetCompactionStateResponse
 - `failed_plans()` (*i64*)
 
     The number of compaction plans that failed.
-
-</NextChannel>
 
 ## Example\{#example}
 

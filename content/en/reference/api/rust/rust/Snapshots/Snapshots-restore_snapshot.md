@@ -71,21 +71,9 @@ RestoreSnapshotResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `job_id()` (*i64*) -
-
-    The ID of the restore job.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `job_id()` (*i64*)
 
     The ID of the restore job.
-
-</NextChannel>
 
 ## Example\{#example}
 

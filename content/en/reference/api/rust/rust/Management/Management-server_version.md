@@ -54,32 +54,6 @@ GetServerVersionResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `version()` (*&str*) -
-
-    The server version string.
-
-- `build_time()` (*Option&lt;&str&gt;*) -
-
-    The server build time, when reported.
-
-- `git_commit()` (*Option&lt;&str&gt;*) -
-
-    The git commit of the server build, when reported.
-
-- `go_version()` (*Option&lt;&str&gt;*) -
-
-    The Go version used to build the server, when reported.
-
-- `deploy_mode()` (*Option&lt;&str&gt;*) -
-
-    The server deploy mode, when reported.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `version()` (*&str*)
 
     The server version string.
@@ -99,8 +73,6 @@ GetServerVersionResponse
 - `deploy_mode()` (*Option&lt;&str&gt;*)
 
     The server deploy mode, when reported.
-
-</NextChannel>
 
 ## Example\{#example}
 

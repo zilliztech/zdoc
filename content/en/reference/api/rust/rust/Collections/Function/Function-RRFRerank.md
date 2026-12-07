@@ -24,16 +24,6 @@ pub struct RRFRerank
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `new()` - Creates a value initialized with its SDK defaults (the RRF reranker with `k = 60`).
-- `k(value)` - Sets the `k` parameter and returns the updated value.
-- `function(value)` / `set_function(value)` / `get_function()` - Sets or returns the underlying function.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `new()`
 
     Creates a value initialized with its SDK defaults (the RRF reranker with `k = 60`).
@@ -45,8 +35,6 @@ pub struct RRFRerank
 - `function(value)` / `set_function(value)` / `get_function()`
 
     Sets or returns the underlying function.
-
-</NextChannel>
 
 ## Example\{#example}
 

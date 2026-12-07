@@ -93,48 +93,6 @@ DmlResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `ids()` (*&Ids*) -
-
-    The primary keys assigned to the mutated rows. See [Ids](./Vector-Ids).
-
-- `succeeded_indices()` (*&[u32]*) -
-
-    The row indices that succeeded.
-
-- `failed_indices()` (*&[u32]*) -
-
-    The row indices that failed.
-
-- `is_acknowledged()` (*bool*) -
-
-    Whether the mutation was acknowledged by the server.
-
-- `insert_count()` (*i64*) -
-
-    The number of rows inserted.
-
-- `delete_count()` (*i64*) -
-
-    The number of rows deleted.
-
-- `upsert_count()` (*i64*) -
-
-    The number of rows upserted.
-
-- `timestamp()` (*u64*) -
-
-    The mutation timestamp.
-
-- `cost()` (*i64*) -
-
-    The execution cost reported by the server.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `ids()` (*&Ids*)
 
     The primary keys assigned to the mutated rows. See [Ids](./Vector-Ids).
@@ -170,8 +128,6 @@ DmlResponse
 - `cost()` (*i64*)
 
     The execution cost reported by the server.
-
-</NextChannel>
 
 ## Example\{#example}
 

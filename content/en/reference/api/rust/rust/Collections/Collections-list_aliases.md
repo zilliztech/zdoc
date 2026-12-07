@@ -57,24 +57,6 @@ ListAliasesResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `database_name()` (*&str*) -
-
-    The database that holds the aliased collection.
-
-- `collection_name()` (*&str*) -
-
-    The collection the aliases refer to.
-
-- `aliases()` (*&[String]*) -
-
-    The aliases of the collection.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `database_name()` (*&str*)
 
     The database that holds the aliased collection.
@@ -86,8 +68,6 @@ ListAliasesResponse
 - `aliases()` (*&[String]*)
 
     The aliases of the collection.
-
-</NextChannel>
 
 ## Example\{#example}
 

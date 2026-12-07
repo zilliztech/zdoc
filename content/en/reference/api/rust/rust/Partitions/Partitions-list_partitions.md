@@ -59,44 +59,6 @@ ListPartitionsResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `partition_names()` (*&[String]*) -
-
-    The names of the partitions.
-
-- `partitions()` (*&[PartitionInfo]*) -
-
-    Detailed information about each partition.
-
-    - `get_name()` (*&str*) -
-
-        The name of the partition.
-
-    - `get_id()` (*i64*) -
-
-        The ID of the partition.
-
-    - `get_created_timestamp()` (*u64*) -
-
-        The creation timestamp of the partition.
-
-    - `get_created_utc_timestamp()` (*u64*) -
-
-        The UTC creation timestamp of the partition.
-
-    - `get_in_memory_percentage()` (*i64*) -
-
-        The percentage of partition data loaded in memory.
-
-    - `is_loaded()` (*bool*) -
-
-        Whether the partition is loaded.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `partition_names()` (*&[String]*)
 
     The names of the partitions.
@@ -128,8 +90,6 @@ ListPartitionsResponse
     - `is_loaded()` (*bool*)
 
         Whether the partition is loaded.
-
-</NextChannel>
 
 ## Example\{#example}
 

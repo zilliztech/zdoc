@@ -57,24 +57,6 @@ GetCollectionStatsResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `name()` (*&str*) -
-
-    The name of the collection the statistics describe.
-
-- `row_count()` (*Option&lt;i64&gt;*) -
-
-    The server-reported row count, when present.
-
-- `statistics()` (*&HashMap&lt;String, String&gt;*) -
-
-    The full key-value statistics map, including the server-reported row count when present.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `name()` (*&str*)
 
     The name of the collection the statistics describe.
@@ -86,8 +68,6 @@ GetCollectionStatsResponse
 - `statistics()` (*&HashMap&lt;String, String&gt;*)
 
     The full key-value statistics map, including the server-reported row count when present.
-
-</NextChannel>
 
 ## Example\{#example}
 

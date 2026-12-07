@@ -63,21 +63,9 @@ HasPartitionResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `exists()` (*bool*) -
-
-    Whether the partition exists.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `exists()` (*bool*)
 
     Whether the partition exists.
-
-</NextChannel>
 
 ## Example\{#example}
 

@@ -48,24 +48,6 @@ ListPrivilegeGroupsResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `groups()` (*&[PrivilegeGroupInfo]*) -
-
-    The privilege groups defined in the cluster.
-
-    - `get_group_name()` (*&str*) -
-
-        The name of the privilege group.
-
-    - `get_privileges()` (*&[String]*) -
-
-        The privileges in the group.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `groups()` (*&[PrivilegeGroupInfo]*)
 
     The privilege groups defined in the cluster.
@@ -77,8 +59,6 @@ ListPrivilegeGroupsResponse
     - `get_privileges()` (*&[String]*)
 
         The privileges in the group.
-
-</NextChannel>
 
 ## Example\{#example}
 

@@ -55,21 +55,9 @@ ListRestoreSnapshotJobsResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `jobs()` (*&[RestoreSnapshotJobInfo]*) -
-
-    The restore jobs. See [RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo).
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `jobs()` (*&[RestoreSnapshotJobInfo]*)
 
     The restore jobs. See [RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo).
-
-</NextChannel>
 
 ## Example\{#example}
 

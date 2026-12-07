@@ -60,54 +60,6 @@ GetLoadStateResponse
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `state()` (*LoadState*) -
-
-    The load state of the collection or partition.
-
-    This enum represents the load state of a collection or partition, as returned by `GetLoadState()`.
-
-    ```rust
-    pub enum LoadState {
-        NotExist,
-        NotLoad,
-        Loading,
-        Loaded,
-        Unknown,
-    }
-    ```
-
-    **Constants:**
-
-    - **NotExist**
-
-        The collection does not exist on the server. This is the default.
-
-    - **NotLoad**
-
-        The collection exists but its data is not loaded.
-
-    - **Loading**
-
-        The collection is currently being loaded.
-
-    - **Loaded**
-
-        The collection is fully loaded and available for queries.
-
-    - **Unknown**
-
-        The load state could not be determined.
-
-- `progress()` (*i64*) -
-
-    The loading progress as a percentage.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `state()` (*LoadState*)
 
     The load state of the collection or partition.
@@ -149,8 +101,6 @@ GetLoadStateResponse
 - `progress()` (*i64*)
 
     The loading progress as a percentage.
-
-</NextChannel>
 
 ## Example\{#example}
 
