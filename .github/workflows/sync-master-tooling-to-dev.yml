@@ -211,19 +211,58 @@ jobs:
             -f publish=false
           validation_run_id=''
           for _attempt in $(seq 1 30); do
-            validation_run_id=$(gh run list \
+            # The validation is already dispatched, so a transient API failure in
+            # the lookup says nothing about the candidate: keep asking instead of
+            # aborting the sync on a 5xx.
+            if validation_run_id=$(gh run list \
               --workflow "$VALIDATION_WORKFLOW" \
               --branch "$SYNC_BRANCH" \
               --event workflow_dispatch \
               --limit 20 \
               --json databaseId,headSha \
-              --jq 'map(select(.headSha == env.CANDIDATE_SHA)) | first | .databaseId // empty')
-            [[ -n "$validation_run_id" ]] && break
+              --jq 'map(select(.headSha == env.CANDIDATE_SHA)) | first | .databaseId // empty' 2>/dev/null); then
+              [[ -n "$validation_run_id" ]] && break
+            else
+              validation_run_id=''
+              echo "Retrying the dispatched run lookup after a transient GitHub API failure"
+            fi
             sleep 2
           done
           [[ "$validation_run_id" =~ ^[0-9]+$ ]]
           printf 'run_id=%s\n' "$validation_run_id" >> "$GITHUB_OUTPUT"
-          gh run watch "$validation_run_id" --exit-status
+          # `gh run watch` failed entire syncs on one transient API 5xx
+          # ("failed to get jobs: HTTP 502") even when the dispatched validation
+          # succeeded, leaving a validated PR unmerged. Poll the terminal state
+          # instead: transient read failures are retried, and only a completed
+          # run decides this step.
+          # 90 minutes matches the child lane's own slowest job budget, and still
+          # leaves 30 minutes of this job's 120-minute limit for the merge step.
+          wait_deadline=$((SECONDS + 5400))
+          poll_error=$(mktemp)
+          while :; do
+            if state=$(gh run view "$validation_run_id" --json status,conclusion \
+              --jq '"\(.status) \(.conclusion // "")"' 2>"$poll_error"); then
+              read -r validation_status validation_conclusion <<<"$state"
+              if [[ "$validation_status" == completed ]]; then
+                if [[ "$validation_conclusion" == success ]]; then break; fi
+                echo "::error::site validation run $validation_run_id concluded ${validation_conclusion:-unknown}"
+                gh run view "$validation_run_id" --json jobs \
+                  --jq '.jobs[] | select(.conclusion == "failure") | "failed job: \(.name)"' || true
+                exit 1
+              fi
+            else
+              # Keep the API's own line so a permanent failure (a deleted run, a
+              # bad token) is distinguishable from a 5xx that is worth retrying.
+              echo "Retrying the site validation status read after a transient GitHub API failure: $(tail -n 1 "$poll_error")"
+            fi
+            # The job has 120 minutes; stop waiting in time to leave room for the
+            # merge step instead of being killed mid-wait.
+            if (( SECONDS >= wait_deadline )); then
+              echo "::error::site validation run $validation_run_id did not finish inside the wait budget"
+              exit 1
+            fi
+            sleep 15
+          done
 
       - name: Recheck dev identity and merge the validated PR
         if: steps.inspect.outputs.needs_sync == 'true'
