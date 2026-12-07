@@ -111,8 +111,22 @@ merging. The logical path becomes the page identity, so a rename after merge is 
   page whose absence is unproven.
 - **Scan cap reached**: the report sets `truncated`; treat it as "not an all-clear", not as "no
   cloud surfaces".
-- **Missing `SHARED_DOCS_UPDATE_PAT`**: the report is retained, the delivery step fails loudly, and
-  nothing is pushed.
+- **A validation dispatch fails after the PR is opened**: the PR exists, but a bot-authored PR
+  gets no native `pull_request` runs. Re-run
+  `node scripts/docs-workflow/dispatch-pr-validation.js --pr <number> --repo <owner/repo> --execute`
+  and the `localized-docs-validate.yml` dispatch. Do not re-dispatch the discovery job: the
+  single-flight gate skips it, and a job re-run would attempt a second push.
+- **The delivery token cannot write**: the report is retained and the step fails loudly; nothing
+  is pushed.
+
+## Delivery identity
+
+The config PR is opened with the built-in `GITHUB_TOKEN`, so its author is
+`github-actions[bot]` — the same identity as the translation and REST refresh lanes. A
+bot-authored PR triggers no `pull_request` workflows, so the delivery step dispatches
+`site-validation`, `shared-docs-validate` and `localized-docs-validate` explicitly. This lane
+only reads public SDK repositories; a private SDK would need its own read-only credential (D9),
+never the delivery token.
 
 ## Boundaries
 

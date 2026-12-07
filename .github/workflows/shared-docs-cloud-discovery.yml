@@ -35,9 +35,15 @@ on:
         default: 'master'
         type: string
 
+# The delivery step opens its own branch and draft PR with the built-in GITHUB_TOKEN, so the
+# PR author is `github-actions[bot]` (the same identity as the translation and REST refresh
+# lanes). `contents`/`pull-requests`/`issues` cover branch + PR + label, and `actions` lets the
+# delivery step dispatch the validation workflows a bot-authored PR never triggers natively.
 permissions:
-  contents: read
-  pull-requests: read
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
 
 concurrency:
   group: shared-docs-cloud-discovery-${{ inputs.group || 'all' }}
@@ -216,7 +222,8 @@ jobs:
       - name: Deliver the config proposal as a draft PR
         if: inputs.open_pr != 'false' && steps.discover.outputs.proposed_config == 'true'
         env:
-          SHARED_DOCS_UPDATE_PAT: ${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           DISCOVERY_OUT: ${{ runner.temp }}/cloud-discovery/${{ matrix.group }}
         run: |
           set -euo pipefail
@@ -226,11 +233,7 @@ jobs:
             echo "::notice::shared-docs/$GROUP already declares cloud-source.yaml; no config proposal is delivered."
             exit 0
           fi
-          if [ -z "$SHARED_DOCS_UPDATE_PAT" ]; then
-            echo 'SHARED_DOCS_UPDATE_PAT is not configured; the discovery report is retained as the run artifact but no PR was opened.' >&2
-            exit 1
-          fi
-          open=$(GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].head.ref')
+          open=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].head.ref')
           if printf '%s\n' "$open" | grep -qE "^shared-docs-cloud-discovery/${GROUP}-[0-9a-f]{7,40}$"; then
             echo "::notice::An open discovery PR already exists for $GROUP; the next candidate opens after it merges."
             exit 0
@@ -250,9 +253,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -b "$branch"
           git commit -m "chore(shared-docs): propose cloud-source surface for $GROUP"
-          authorization=$(printf 'x-access-token:%s' "$SHARED_DOCS_UPDATE_PAT" | base64 | tr -d '\n')
-          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization" \
-            git push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$branch"
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$branch"
           {
             echo '## Proposed cloud-source surface'
             echo ''
@@ -264,10 +265,30 @@ jobs:
             echo ''
             cat "$DISCOVERY_OUT/cloud-discovery.md"
           } > "$RUNNER_TEMP/cloud-discovery-pr-body.md"
-          GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh label create shared-docs-cloud-discovery --color 0E8A16 --description 'Automated cloud-surface discovery config proposal' --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || true
-          GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr create \
+          gh label create shared-docs-cloud-discovery --color 0E8A16 --description 'Automated cloud-surface discovery config proposal' --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || true
+          gh pr create \
             --repo "$GITHUB_REPOSITORY" --base "$BASE_REF" --head "$branch" --draft \
             --title "shared-docs: propose cloud-source surface for $GROUP" \
             --body-file "$RUNNER_TEMP/cloud-discovery-pr-body.md" \
             --label 'shared-docs-cloud-discovery' | tee "$RUNNER_TEMP/cloud-discovery-pr-url"
           printf 'Pull request: %s\n' "$(cat "$RUNNER_TEMP/cloud-discovery-pr-url")" >> "$GITHUB_STEP_SUMMARY"
+
+          # A bot-authored PR triggers no pull_request workflows. Dispatch the shared-docs and
+          # site validations explicitly, plus the required localized-docs check the dispatcher
+          # does not cover (same contract as the REST refresh lane).
+          pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
+          test -n "$pr_number" || { echo "the discovery PR for ${branch} could not be queried back after creation" >&2; exit 1; }
+          node scripts/docs-workflow/dispatch-pr-validation.js \
+            --pr "$pr_number" \
+            --repo "$GITHUB_REPOSITORY" \
+            --out "$RUNNER_TEMP/cloud-discovery-dispatch.json" \
+            --execute
+          read -r head_sha base_sha < <(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
+          gh workflow run localized-docs-validate.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$branch" \
+            -f pr_number="$pr_number" \
+            -f source_sha="$head_sha" \
+            -f base_sha="$base_sha"
+          echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
+          printf 'Dispatched validations for #%s\n' "$pr_number" >> "$GITHUB_STEP_SUMMARY"

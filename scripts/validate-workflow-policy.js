@@ -71,6 +71,10 @@ const publishingWorkflows = new Set([
   'translate-codex.yml',
   'sync-master-tooling-to-dev.yml',
   'repair-fetch-dev.yml',
+  // Discovery opens its own branch and draft PR with the built-in GITHUB_TOKEN (author
+  // github-actions[bot]) and dispatches the validation workflows explicitly, so it carries a
+  // real contents: write ceiling like the REST refresh lane.
+  'shared-docs-cloud-discovery.yml',
 ])
 
 const minimumNode24ActionMajors = new Map([

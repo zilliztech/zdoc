@@ -236,7 +236,9 @@ exactly `cloud-source.yaml` + `cloud-source.lock.yaml`**; merging that PR is the
 (D4). The lock uses a bootstrap pin (the commit before the watched files were introduced) so the
 next layer-2 refresh sees the whole surface and can draft the page instead of waiting for an
 unrelated SDK change. Bootstrap watchers are path-only (`symbols` omitted) because the layer-2
-anchor gate probes at the pin; the first draft is attributed by `paths`. See
+anchor gate probes at the pin; the first draft is attributed by `paths`. The PR is delivered with
+the built-in `GITHUB_TOKEN` (author `github-actions[bot]`), and the validation workflows are
+dispatched explicitly because a bot-authored PR does not trigger them. See
 [runbook/shared-docs-cloud-discovery.md](../../../../runbook/shared-docs-cloud-discovery.md).
 
 **Layer 1 — required: a manual group.** Create `shared-docs/<sdk>/manual.yaml` as
