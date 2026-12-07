@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "714da617d120147f0b81864c456bbf96860e4ec4ddb1e72714aef9918843dd29",
+  "effective_sha256": "dfbaba457d7df4e43dfc6aaf0e180cc77a73a592f972b74b49a857ee68e5b420",
   "pages": [
     {
       "page": "add-fields-to-an-existing-collection",
@@ -411,7 +411,7 @@
       "page": "scalar-index-overview",
       "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json",
-      "output_sha256": "aadafa6902fb3a2150b78821abf929a7cebf325b8f4005521dbf5d029097ced9"
+      "output_sha256": "f58d2020c23015df9683f762dc870f4266c88193bd1ab27655cdfebdeb32783d"
     },
     {
       "page": "schema-design-with-structs",
@@ -495,7 +495,7 @@
       "page": "trie-index-type",
       "page_url": "tutorials/development/index/scalar-index/trie-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json",
-      "output_sha256": "c6bce8449e99f5d958c59b925cc35147edcc01801d26df3840153da305cf8eb2"
+      "output_sha256": "0581f35ed6a4b16f406bdd21a10c37d8d02bf8fa5a17ab1abacd2724d3257f3b"
     },
     {
       "page": "tutorial-colbert-colpali",

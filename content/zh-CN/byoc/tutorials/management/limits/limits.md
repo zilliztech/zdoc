@@ -39,33 +39,17 @@ import Admonition from '@theme/Admonition';
 | 集群用户 | 500 | 每个集群中最多可容纳 500 名集群用户。 |
 | 集群自定义角色 | 500 | 每个集群中最多可创建 500 个自定义角色。如需取消此限制，请[联系我们](http://support.zilliz.com.cn)。 |
 
-<NextChannel action="include">
-
 ## 服务账号\{#service-accounts}
 
 | 内容 | 最大数量 | 描述 |
 | --- | --- | --- |
 | 服务账号 | 1000 | 每个组织最多可创建 1000 个服务账号。 |
 
-</NextChannel>
-
 ## API 密钥\{#api-keys}
-
-<NextChannel action="exclude">
-
-| **内容** | **最大数量** | **描述** |
-| --- | --- | --- |
-| API 密钥 | 100 | 每个组织中可创建最多 100 个自定义 API 密钥。 |
-
-</NextChannel>
-
-<NextChannel action="include">
 
 | 内容 | 最大数量 | 描述 |
 | --- | --- | --- |
 | API 密钥 | 2,000 | 每个服务账号最多可创建 2,000 个 API 密钥。 |
-
-</NextChannel>
 
 ## 控制台 IP 白名单\{#console-ip-allowlist}
 

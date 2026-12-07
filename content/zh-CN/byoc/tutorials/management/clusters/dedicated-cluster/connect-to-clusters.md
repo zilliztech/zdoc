@@ -53,11 +53,7 @@ import TabItem from '@theme/TabItem';
 
 以下示例展示如何连接至集群。
 
-<NextChannel action="include">
-
-对于生产应用程序，请使用具有目标集群所需访问权限的[服务账号](./manage-service-accounts)及其 API 密钥。有关创建和保存密钥的步骤，请参阅 [API 密钥](./manage-api-keys-next)。在 BYOC 项目中，请使用 `username:password` 格式的集群凭证执行集群数据操作。
-
-</NextChannel>
+对于生产应用程序，请使用具有目标集群所需访问权限的[服务账号](./manage-service-accounts)及其 API 密钥。有关创建和保存密钥的步骤，请参阅 [API 密钥](./manage-api-keys)。在 BYOC 项目中，请使用 `username:password` 格式的集群凭证执行集群数据操作。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

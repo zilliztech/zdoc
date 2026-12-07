@@ -44,29 +44,9 @@ Zilliz Cloud 提供的恢复功能可用于在发生意外删除、数据损坏�
 
 - 设置恢复后新集群的 Milvus 版本：
 
-    <NextChannel action="include">
-
     - 可选版本取决于备份文件、源集群所在地域，以及备份和功能的兼容性。可选项可能包括稳定版（GA）、公测版，以及备份记录的原始版本。
 
     - 仅当备份处于支持的原版本恢复时间窗口内，且满足兼容性要求时，才支持恢复到原始版本。
-
-    </NextChannel>
-
-    <NextChannel action="exclude">
-
-    - 对于最近 30 天内创建的备份文件，如果原集群的 Milvus GA 版本早于当前可用的最新 GA 版本，您可以选择恢复后的新集群 Milvus 版本。默认情况下，Zilliz Cloud 会将集群恢复到最新 GA Milvus 版本。
-
-    - 对于 30 天前创建的备份文件，或已经使用最新 Milvus GA 版本的备份文件，目标 Milvus 版本不可更改。
-
-    例如，假设当前可用的最新 Milvus GA 版本为 2.6.x：
-
-    - 如果您使用最近 30 天内创建的 2.5.x 集群备份文件进行恢复，Zilliz Cloud 默认会将新集群恢复到 2.6.x，但您也可以选择恢复到 2.5.x。
-
-    - 如果您使用 30 天前创建的 2.5.x 备份文件进行恢复，Zilliz Cloud 默认会将新集群恢复到 2.6.x，且不能更改目标 Milvus 版本。
-
-    - 如果您使用 2.6.x 备份文件进行恢复，Zilliz Cloud 会将新集群恢复到 2.6.x，且不能更改目标 Milvus 版本。
-
-    </NextChannel>
 
 恢复完成后，系统会为默认用户 `db_admin` 生成一个**新密码**，您需使用新密码连接至新集群。
 
@@ -139,7 +119,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code>restoreVersionPolicy</code></p></td>
-     <td><p>恢复后集群兼容的 Milvus 版本。可选值包括：</p><ul><li><p><code>ORIGINAL</code>: 将集群恢复到原始的 Milvus 版本。</p></li><li><p><code>LATEST</code>: 将集群恢复到当前最新的 GA Milvus 版本。</p></li></ul> <NextChannel action="include"><p>与 <code>version</code> 互斥。如需指定 Milvus 版本，请参见<a href="./restore-from-backup-files#restore-with-a-specific-milvus-version">使用指定的 Milvus 版本恢复集群</a>。</p> </NextChannel></td>
+     <td><p>恢复后集群兼容的 Milvus 版本。可选值包括：</p><ul><li><p><code>ORIGINAL</code>: 将集群恢复到原始的 Milvus 版本。</p></li><li><p><code>LATEST</code>: 将集群恢复到当前最新的 GA Milvus 版本。</p></li></ul><p>与 <code>version</code> 互斥。如需指定 Milvus 版本，请参见<a href="./restore-from-backup-files#restore-with-a-specific-milvus-version">使用指定的 Milvus 版本恢复集群</a>。</p></td>
    </tr>
 </table>
 
@@ -157,8 +137,6 @@ curl --request POST \
 }
 ```
 
-<NextChannel action="include">
-
 #### 使用指定的 Milvus 版本恢复集群\{#restore-with-a-specific-milvus-version}
 
 如需使用指定的 Milvus 版本恢复集群，请先查询该备份可用的版本选项。
@@ -174,7 +152,7 @@ curl --request GET \
 
 ```json
 {
-  "majorVersion": "2.6",
+  "milvusVersion": "2.6.x",
   "channel": "ORIGIN"
 }
 ```
@@ -183,7 +161,7 @@ curl --request GET \
 
 ```bash
 "version": {
-  "majorVersion": "2.6",
+  "milvusVersion": "2.6.x",
   "channel": "ORIGIN"
 }
 ```
@@ -199,8 +177,6 @@ curl --request GET \
 - 请使用与恢复后集群的 Milvus 版本兼容的 SDK。具体兼容关系，请参见 [SDK 兼容性](/docs/install-sdks#sdk-compatibility)。
 
 </Admonition>
-
-</NextChannel>
 
 ## 恢复部分集群数据\{#restore-a-partial-cluster}
 
@@ -270,24 +246,5 @@ curl --request POST \
 
 **恢复备份后的集群是哪个 Milvus 版本？**
 
-<NextChannel action="include">
-
 恢复后集群的 Milvus 版本取决于恢复策略或您显式指定的版本。如需通过 API 指定版本，请先查询该备份的可用版本选项，再将所选版本传入恢复请求。具体操作，请参见[恢复整个集群](./restore-from-backup-files#restore-a-full-cluster)。
 
-</NextChannel>
-
-<NextChannel action="exclude">
-
-- 对于最近 30 天内创建的备份文件，如果原集群的 Milvus GA 版本早于当前可用的最新 GA 版本，您可以选择恢复后的新集群 Milvus 版本。默认情况下，Zilliz Cloud 会将集群恢复到最新 GA Milvus 版本。
-
-- 对于 30 天前创建的备份文件，或已经使用最新 Milvus GA 版本的备份文件，目标 Milvus 版本不可更改。
-
-例如，假设当前可用的最新 Milvus GA 版本为 2.6.x：
-
-- 如果您使用最近 30 天内创建的 2.5.x 集群备份文件进行恢复，Zilliz Cloud 默认会将新集群恢复到 2.6.x，但您也可以选择恢复到 2.5.x。
-
-- 如果您使用 30 天前创建的 2.5.x 备份文件进行恢复，Zilliz Cloud 默认会将新集群恢复到 2.6.x，且不能更改目标 Milvus 版本。
-
-- 如果您使用 2.6.x 备份文件进行恢复，Zilliz Cloud 会将新集群恢复到 2.6.x，且不能更改目标 Milvus 版本。
-
-</NextChannel>

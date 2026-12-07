@@ -75,21 +75,6 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 检查 SDK 版本\{#check-sdk-version}
 
-<NextChannel action="exclude">
-
-请确保已安装 SDK。连接全球集群前，请确认 SDK 满足以下最低版本要求。
-
-| **SDK** | **最低版本** |
-| --- | --- |
-| Python | 2.6.9 |
-| Node.js | 2.6.10 |
-| Java | 2.6.14 |
-| Go | 2.6.2 |
-
-</NextChannel>
-
-<NextChannel action="include">
-
 连接全球集群前，请安装与集群兼容的 Milvus 版本相对应的 SDK。
 
 对于兼容 Milvus 3.0.x 的全球集群，[SDK 兼容性表](./install-sdks)中列出的对应版本如下：
@@ -101,8 +86,6 @@ import Procedures from '@site/src/components/Procedures';
 | Java | `3.0.8` |
 | Go | `3.0.0-beta` |
 | C++ | `3.0.2` |
-
-</NextChannel>
 
 ## 通过全球 Endpoint 连接\{#connect-using-the-global-endpoint}
 

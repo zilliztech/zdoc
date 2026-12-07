@@ -1206,19 +1206,13 @@ module.exports = [
                 "type": "doc",
                 "id": "tutorials/development/index/scalar-index/scalar-index-overview",
                 "label": "概述",
-                "key": "doc:tutorials/development/index/scalar-index/scalar-index-overview",
-                "customProps": {
-                  "channel": "next"
-                }
+                "key": "doc:tutorials/development/index/scalar-index/scalar-index-overview"
               },
               {
                 "type": "doc",
                 "id": "tutorials/development/index/scalar-index/trie-index-type",
                 "label": "TRIE",
-                "key": "doc:tutorials/development/index/scalar-index/trie-index-type",
-                "customProps": {
-                  "channel": "next"
-                }
+                "key": "doc:tutorials/development/index/scalar-index/trie-index-type"
               }
             ]
           },
@@ -1280,6 +1274,12 @@ module.exports = [
         "label": "集群",
         "key": "category:tutorials/management/clusters",
         "items": [
+          {
+            "type": "doc",
+            "id": "tutorials/management/clusters/free-and-serverless-clusters",
+            "label": "Free 和 Serverless 集群",
+            "key": "doc:tutorials/management/clusters/free-and-serverless-clusters"
+          },
           {
             "type": "category",
             "label": "Dedicated 集群",
@@ -1364,7 +1364,26 @@ module.exports = [
             "type": "category",
             "label": "湖检索型",
             "key": "category:tutorials/management/clusters/on-demand-compute",
-            "items": []
+            "items": [
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters",
+                "label": "监控湖检索型集群",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
+                "label": "Lake-Search Metrics Reference",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
+                "label": "Understand Lake-Search Usage",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/understand-lake-search-usage"
+              }
+            ]
           },
           {
             "type": "category",
@@ -1549,10 +1568,7 @@ module.exports = [
             "type": "doc",
             "id": "tutorials/management/identity-management/manage-service-accounts",
             "label": "管理服务账号",
-            "key": "doc:tutorials/management/identity-management/manage-service-accounts",
-            "customProps": {
-              "channel": "next"
-            }
+            "key": "doc:tutorials/management/identity-management/manage-service-accounts"
           },
           {
             "type": "doc",
@@ -1728,19 +1744,7 @@ module.exports = [
             "type": "doc",
             "id": "tutorials/management/authentication/manage-api-keys",
             "label": "API 密钥",
-            "key": "doc:tutorials/management/authentication/manage-api-keys",
-            "customProps": {
-              "channel": "retire-in-next"
-            }
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/management/authentication/manage-api-keys-next",
-            "label": "API 密钥",
-            "key": "doc:tutorials/management/authentication/manage-api-keys-next",
-            "customProps": {
-              "channel": "next"
-            }
+            "key": "doc:tutorials/management/authentication/manage-api-keys"
           },
           {
             "type": "doc",

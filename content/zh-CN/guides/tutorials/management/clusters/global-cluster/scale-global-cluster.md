@@ -47,11 +47,7 @@ import Admonition from '@theme/Admonition';
 
 Query CU 扩缩容由主集群统一控制。当您更改主集群的 Query CU 数量时，Zilliz Cloud 会自动将新的 Query CU 数量应用到所有从集群。从集群的 Query CU 不可独立扩缩容，始终与主集群保持一致。
 
-<NextChannel action="include">
-
 Query CU 的自动扩缩容和定时扩缩容策略在全球集群维度配置。变更应用于主集群后，从集群自动跟随。通用配置方法请参见[自动扩缩容](./auto-scaling)和[定时扩缩容](./scheduled-scaling)。
-
-</NextChannel>
 
 主集群的 Query CU 扩缩容操作步骤与普通 Dedicated 集群相同。详情请参见
 
@@ -71,11 +67,7 @@ Query CU 的自动扩缩容和定时扩缩容策略在全球集群维度配置�
 
 Replica 扩缩容由各集群独立控制。全球集群中的每个集群（包括主集群和从集群）可以拥有不同的Replica 数量，以适应其所在区域的工作负载。这样您可以在高流量区域分配更多资源，而不必在其他区域过度配置。
 
-<NextChannel action="include">
-
 主集群和各从集群的 Replica 自动扩缩容和定时扩缩容策略分别独立配置。通用配置方法请参见[自动扩缩容](./auto-scaling)和[定时扩缩容](./scheduled-scaling)。
-
-</NextChannel>
 
 以下是为各集群配置Replica的示例。
 

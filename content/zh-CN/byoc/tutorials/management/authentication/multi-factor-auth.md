@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本教程将介绍如何在 Zilliz Cloud 账号设置中管理多重身份认证（MFA）。目前，Zilliz Cloud 仅支持通过邮箱进行多重身份认证。 | BYOC"
 type: origin
 token: EWAWwESijisVHFkoAEbcfhvPnZb
-sidebar_position: 5
+sidebar_position: 4
 displayed_sidebar: default
 
 ---

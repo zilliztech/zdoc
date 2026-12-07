@@ -128,25 +128,11 @@ import Procedures from '@site/src/components/Procedures';
 
 当用户不应再属于组织时，将其移除。移除组织用户会移除组织成员身份以及该组织中的直接角色分配。
 
-<NextChannel action="exclude">
-
-<Admonition type="info" title="说明">
-
-移除成员后，对应的个人 API Key 将立即被撤销，访问将被拒绝。为避免服务中断，请确保在移除之前替换环境中使用的任何个人 Key。此操作无法撤销。
-
-</Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
-
 <Admonition type="info" title="说明">
 
 移除成员后，该成员的个人 API 密钥将失效，使用该密钥的应用程序将无法通过身份验证。移除成员前，请将受影响的应用程序切换到其他有效凭证。对于生产应用程序和自动化工作负载，请使用[服务账号](./manage-service-accounts)及其 API 密钥。移除成员的操作无法撤销。
 
 </Admonition>
-
-</NextChannel>
 
 下图演示了如何移除组织用户。
 

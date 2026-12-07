@@ -26,17 +26,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 管理组织角色\{#manage-organization-roles}
 
-<NextChannel action="exclude">
-
-组织角色控制组织级访问权限。使用组织角色管理成员、组织设置、账单和订阅、安全设置、组织告警、平台审计日志可见性、API 密钥、项目管理以及回收站操作的权限。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 组织角色控制组织级访问权限。您可以将组织角色分配给用户或服务账号，授予其对组织级资源和操作的权限，例如管理成员、服务账号、组织设置、账单和订阅、安全设置、组织告警、平台审计日志、API 密钥、项目和回收站。
-
-</NextChannel>
 
 <Admonition type="info" title="说明">
 
@@ -50,25 +40,11 @@ import Procedures from '@site/src/components/Procedures';
 
 | 角色 | 描述 | 是否可编辑？ |
 | --- | --- | --- |
-| Organization Owner | <NextChannel action="exclude"><br/>完整的组织级管理权限，包括访问控制、设置、账单、安全、API 密钥和项目角色分配。<br/></NextChannel><br/><NextChannel action="include"><br/>完整的组织级管理权限，包括访问控制、设置、账单、安全、服务账号管理和项目角色分配。<br/></NextChannel> | 否 |
+| Organization Owner | 完整的组织级管理权限，包括访问控制、设置、账单、安全、服务账号管理和项目角色分配。 | 否 |
 | Billing Admin | 管理账单和订阅，并对相关组织和项目上下文具有只读访问权限。 | 否 |
 | Public | 自动授予每个组织成员的基础仅登录角色。 | 否 |
 
 ## 管理项目角色\{#manage-project-roles}
-
-<NextChannel action="exclude">
-
-项目角色控制特定项目内的访问权限。使用项目角色管理项目成员、集群生命周期操作、湖检索型访问、集成、备份、迁移、告警、Volume 以及项目作用域的数据访问。
-
-<Admonition type="info" title="说明">
-
-项目角色属于特定项目。分配项目角色时，该分配仅适用于所选项目。
-
-</Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
 
 项目角色控制特定项目内的访问权限。您可以将项目角色分配给用户或服务账号，授予其对项目资源和操作的权限，例如管理项目成员、集群生命周期操作、湖检索型访问、集成、备份、迁移、告警、Volume 以及项目范围内的数据访问。
 
@@ -77,8 +53,6 @@ import Procedures from '@site/src/components/Procedures';
 项目角色分配仅适用于所选项目。组织级服务账号可以被分配指定项目中的角色。项目级服务账号仅限于创建它的项目，无法分配给其他项目。
 
 </Admonition>
-
-</NextChannel>
 
 ### 预定义项目角色\{#predefined-project-roles}
 
@@ -125,17 +99,7 @@ import Procedures from '@site/src/components/Procedures';
 
 #### 编辑自定义项目角色\{#edit-a-custom-project-role}
 
-<NextChannel action="exclude">
-
-当权限集需要变更时，编辑自定义项目角色。变更会应用于所有被授予该角色的用户或自定义 API 密钥。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 当需要变更权限时，您可以编辑自定义项目角色。变更会应用于所有被分配该角色的用户和服务账号。对于服务账号，更新后的权限也会应用于其现有的有效 API 密钥。
-
-</NextChannel>
 
 <Procedures>
 
@@ -157,25 +121,11 @@ import Procedures from '@site/src/components/Procedures';
 
 #### 删除自定义项目角色\{#delete-a-custom-project-role}
 
-<NextChannel action="exclude">
-
-<Admonition type="info" title="说明">
-
-您不能删除仍分配给用户或 API 密钥的项目角色。请先移除现有分配，再删除角色。
-
-</Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
-
 <Admonition type="info" title="说明">
 
 如果项目角色仍被分配给用户或服务账号，则无法删除该角色。请先移除现有的角色分配，再删除角色。
 
 </Admonition>
-
-</NextChannel>
 
 ![HMhTwhaFMhPY9JbM3wKcr3OYn4c](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/HMhTwhaFMhPY9JbM3wKcr3OYn4c.png)
 

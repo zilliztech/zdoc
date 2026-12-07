@@ -89,15 +89,7 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
 
 - 没有正在进行的 Query CU 或副本[扩缩容](./scale-global-cluster)操作。
 
-<NextChannel action="exclude">
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - 如果数据导入或恢复任务正在进行，优雅切换将直接执行，相关任务会中断。
-
-</NextChannel>
 
 ### 操作步骤\{#procedures}
 
@@ -163,17 +155,7 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
 
 - 您可以在**全球拓扑图**中验证新的拓扑结构。所有集群应恢复到运行中（RUNNING）状态。
 
-<NextChannel action="exclude">
-
-- 请在新主集群上重新配置备份策略。备份策略不会自动转移到新主集群。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - 备份策略会自动迁移至新的主集群。
-
-</NextChannel>
 
 ## 执行强切\{#perform-a-failover}
 
@@ -254,17 +236,7 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
 
 - 全球 Endpoint 更新为将写入请求定向到新主集群。
 
-<NextChannel action="exclude">
-
-- 请在新主集群上重新配置备份策略。备份策略不会自动转移到新主集群。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - 备份策略会自动迁移至新的主集群。
-
-</NextChannel>
 
 ## 路由行为\{#routing-behavior}
 
@@ -279,18 +251,6 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
 
 下表总结了优雅切换和强切期间，进行中的任务如何处理。
 
-<NextChannel action="exclude">
-
-| **任务** | **优雅切换期间** | **强切期间** |
-| --- | --- | --- |
-| 备份 | 任务失败。优雅切换完成后在新主集群上自动重试。 | 任务失败。强切完成后在新主集群上自动重试。 |
-| Query CU 扩缩容 | 扩缩容进行中将阻止优雅切换。 | 任务失败。强切完成后自动重试。 |
-| 副本扩缩容 | 扩缩容进行中将阻止优雅切换。 | 任务失败。强切完成后自动重试。 |
-
-</NextChannel>
-
-<NextChannel action="include">
-
 | **任务** | **优雅切换期间** | **强切期间** |
 | --- | --- | --- |
 | 备份 | 任务失败。优雅切换完成后在新主集群上自动重试。 | 任务失败。强切完成后在新主集群上自动重试。 |
@@ -298,5 +258,3 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
 | 数据恢复 | 直接执行优雅切换，正在进行的数据恢复任务中断。 | 直接执行强切，正在进行的数据恢复任务中断。 |
 | Query CU 扩缩容 | 扩缩容进行中将阻止优雅切换。 | 任务失败。强切完成后自动重试。 |
 | 副本扩缩容 | 扩缩容进行中将阻止优雅切换。 | 任务失败。强切完成后自动重试。 |
-
-</NextChannel>

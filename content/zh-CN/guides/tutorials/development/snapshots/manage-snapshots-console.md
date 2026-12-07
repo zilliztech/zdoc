@@ -7,9 +7,6 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-channel: next
-sidebar_custom_props:
-  channel: next
 description: "除了使用 SDK 程序化地管理 Snapshot 之外，您还可以在 Zilliz Cloud 控制台上管理它们。您可以参考本文中的步骤，了解如何创建 Snapshot、将 Snapshot 恢复到新的 Collection 中、删除 Snapshot ，以及配置定时 Snapshot 策略，以便 Zilliz Cloud 定时为您的 Collection 创建 Snapshot。 | Cloud"
 type: origin
 token: Gs2AwtPbbi4hFTkMswhcrM3tnFc

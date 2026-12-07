@@ -7,12 +7,9 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-channel: retire-in-next
-sidebar_custom_props:
-  channel: retire-in-next
-description: "在用户或应用程序调用 API 或 SDK 访问 Zilliz Cloud 控制面和数据面资源时，需要使用API 密钥进行身份认证。API 密钥是一个由字母和数字组成的字符串。每个密钥有自己的属性，如名称和 ID。 | BYOC"
+description: "API 密钥用于验证向 Zilliz Cloud 发送请求的用户和应用程序的身份。本文介绍可用的密钥类型以及如何管理这些密钥。 | BYOC"
 type: origin
-token: UGzNwB4TmiqTozkJvarceRdenif
+token: Fjz9wIldqis3VPkrBJncZGmKnRc
 sidebar_position: 2
 displayed_sidebar: default
 
@@ -25,355 +22,188 @@ import Procedures from '@site/src/components/Procedures';
 
 # API 密钥
 
-在用户或应用程序调用 API 或 SDK 访问 Zilliz Cloud 控制面和数据面资源时，需要使用API 密钥进行身份认证。API 密钥是一个由字母和数字组成的字符串。每个密钥有自己的属性，如名称和 ID。
-
-## API 密钥概述\{#overview-of-api-keys}
-
-为应对不同需求场景，Zilliz Cloud 提供了两种主要的 API 密钥类型：
-
-- **个人 API 密钥**：每个用户注册 Zilliz Cloud 账号时会自动生成一个相关联的个人密钥。该密钥继承对应用户在所属组织和项目中的角色权限。如果账号用户离开组织，其关联的个人密钥将被自动删除。作为[组织管理员](./manage-platform-roles)或[项目管理员](./manage-platform-roles)，您可以在 Zilliz Cloud 控制台上看到两种类型的个人 API 密钥：
-
-    - **您的个人 API 密钥**：专属于您的个人密钥。您可以查看并复制此 API 密钥。
-
-    - **组员的个人 API 密钥**：组织或项目中其他成员所拥有的个人密钥列表。您只能查看这些密钥的名称和 ID，无法复制或查看密钥本身。
-
-- **自定义密钥**：由**组织管理员**和**项目管理员**手动创建，供应用程序或没有注册 Zilliz Cloud 账号的外部用户使用。自定义密钥适用于需要长期访问 Zilliz Cloud 资源的场景，确保即使 API 密钥的创建人离开组织，应用和外部用户也可以不间断地访问 Zilliz Cloud 资源。
-
-<Admonition type="info" title="说明">
-
-请避免将个人 API 密钥用于生产环境。生产环境中推荐使用自定义密钥。个人 API 密钥将随着用户账号删除同步失效。
-
-</Admonition>
-
-以下图表展示了 API 密钥的角色和资源访问权限。
-
-![YElywNKSghmTLabpy7ice4vdnFe](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/YElywNKSghmTLabpy7ice4vdnFe.png)
-
-下表展示了不同角色的用户所具备的 API 密钥权限范围。更多有关角色和权限信息，请参考[访问控制概览](./access-control-overview)。
-
-<table>
-   <tr>
-     <th colspan="2"><p><strong>API 密钥角色</strong></p></th>
-     <th><p><strong>权限范围</strong></p></th>
-   </tr>
-   <tr>
-     <td colspan="2"><p>组织管理员</p></td>
-     <td><p>具备组织内所有资源（包括组织内所有项目、集群和 Volume）的管理员权限。</p></td>
-   </tr>
-   <tr>
-     <td colspan="2"><p>组织账单管理员</p></td>
-     <td><p>仅具备组织账单的管理员权限。无权限访问组织内的项目、集群和 Volume。</p></td>
-   </tr>
-   <tr>
-     <td rowspan="3"><p>组织成员</p></td>
-     <td><p>项目管理员</p></td>
-     <td><p>默认情况下，具备指定项目和项目下所有集群和 Volume的管理员权限。</p></td>
-   </tr>
-   <tr>
-     <td><p>项目编辑者（Read-Write）</p></td>
-     <td><p>默认情况下，具备指定项目和项目下所有集群和 Volume的读写权限。</p></td>
-   </tr>
-   <tr>
-     <td><p>项目查看者（Read-Only）</p></td>
-     <td><p>默认情况下，具备指定项目和项目下所有集群和 Volume的只读权限。</p></td>
-   </tr>
-</table>
-
-## 使用限制\{#limits-and-restrictions}
-
-- 在执行数据操作时，请使用对应集群的访问令牌。一个合法的集群访问令牌应该为一个由冒号（:）连接的目标集群的用户名和密码，如 `username:password`。
-
-- 每个组织中可创建最多 100 个自定义 API 密钥。
-
-- API 密钥的管理权限由用户的组织和项目角色决定。具体权限如下：
-
-    <table>
-       <tr>
-         <th rowspan="2"></th>
-         <th rowspan="2"><p>组织管理员</p></th>
-         <th rowspan="2"><p>组织账单管理员</p></th>
-         <th colspan="3"><p>组织成员</p></th>
-       </tr>
-       <tr>
-         <td><p><strong>项目管理员</strong></p></td>
-         <td><p><strong>项目编辑者（Read-Write）</strong></p></td>
-         <td><p><strong>项目查看者（Read-Only）</strong></p></td>
-       </tr>
-       <tr>
-         <td colspan="6"><p><strong>您的个人 API 密钥</strong></p></td>
-       </tr>
-       <tr>
-         <td><p>创建</p></td>
-         <td><p>系统自动创建</p></td>
-         <td><p>系统自动创建</p></td>
-         <td><p>系统自动创建</p></td>
-         <td><p>系统自动创建</p></td>
-         <td><p>系统自动创建</p></td>
-       </tr>
-       <tr>
-         <td><p>查看并复制</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✔️</p></td>
-       </tr>
-       <tr>
-         <td><p>编辑</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-       </tr>
-       <tr>
-         <td><p>重置</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✔️</p></td>
-       </tr>
-       <tr>
-         <td><p>删除</p></td>
-         <td><p>在用户离开组织时由系统自动删除</p></td>
-         <td><p>在用户离开组织时由系统自动删除</p></td>
-         <td><p>在用户离开组织时由系统自动删除</p></td>
-         <td><p>在用户离开组织时由系统自动删除</p></td>
-         <td><p>在用户离开组织时由系统自动删除</p></td>
-       </tr>
-       <tr>
-         <td colspan="6"><p><strong>组员的个人 API 密钥</strong></p></td>
-       </tr>
-       <tr>
-         <td><p>创建</p></td>
-         <td><p>系统自动创建</p></td>
-         <td><p>系统自动创建</p></td>
-         <td><p>系统自动创建</p></td>
-         <td><p>系统自动创建</p></td>
-         <td><p>系统自动创建</p></td>
-       </tr>
-       <tr>
-         <td><p>查看名称和 ID</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✘</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-       </tr>
-       <tr>
-         <td><p>复制</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-       </tr>
-       <tr>
-         <td><p>编辑</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-       </tr>
-       <tr>
-         <td><p>重置</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-       </tr>
-       <tr>
-         <td><p>删除</p></td>
-         <td><p>在用户离开组织时由系统自动删除</p></td>
-         <td><p>在用户离开组织时由系统自动删除</p></td>
-         <td><p>在用户离开组织时由系统自动删除</p></td>
-         <td><p>在用户离开组织时由系统自动删除</p></td>
-         <td><p>在用户离开组织时由系统自动删除</p></td>
-       </tr>
-       <tr>
-         <td colspan="6"><p><strong>自定义 API 密钥</strong></p></td>
-       </tr>
-       <tr>
-         <td><p>创建</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✘</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-       </tr>
-       <tr>
-         <td><p>查看并复制</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✘</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-       </tr>
-       <tr>
-         <td><p>编辑</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✘</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-       </tr>
-       <tr>
-         <td><p>重置</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✘</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-       </tr>
-       <tr>
-         <td><p>删除</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✘</p></td>
-         <td><p>✔️</p></td>
-         <td><p>✘</p></td>
-         <td><p>✘</p></td>
-       </tr>
-    </table>
-
-## 创建 API 密钥\{#create-an-api-key}
-
-在 Zilliz Cloud 中，除了系统为每位组织用户自动生成的个人密钥外，您还可以手动创建自定义密钥。仅**组织管理员**和**项目管理员**有权限创建自定义 API 密钥。
-
-1. 前往组织 **API 密钥**页面。点击 **+ API 密钥**。
-
-    ![create-api-key-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/create-api-key-cn.png "create-api-key-cn")
-
-1. 输入 **API 密钥名称**并设置 **API 密钥权限**。
-
-    ![MtgFbs5n0oTKjsx1IvjcKU66nmd](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/mtgfbs5n0otkjsx1ivjcku66nmd.png "MtgFbs5n0oTKjsx1IvjcKU66nmd")
+API 密钥用于验证向 Zilliz Cloud 发送请求的用户和应用程序的身份。本文介绍可用的密钥类型以及如何管理这些密钥。
 
-    - **API 密钥名称**： 名称长度不可超过 64 个字符。
+## 概览\{#overview}
 
-    - **API 密钥描述（可选）**： 要创建的 API 密钥的描述。最多 255 个字符。
+个人 API 密钥代表某个用户，并继承该用户的访问权限。
 
-    - **API 密钥权限**：您可以通过指定用户角色或特定项目，来定义自定义 API 密钥的访问范围。为实现更精细化的访问控制，您还可以通过**将访问权限限制到指定集群和 Volume** 来限制密钥可访问的集群和 Volume 范围。
+服务账号 API 密钥用于以服务账号的身份验证应用程序。服务账号的角色决定其权限，该账号下的所有密钥共享这些权限。
 
-        <Admonition type="info" title="说明">
+对于应用程序和自动化工作负载，请使用服务账号 API 密钥。有关更多信息，请参阅 [管理服务账号](./manage-service-accounts)。
 
-        [项目管理员](./manage-platform-roles)授予自定义 API 密钥的权限受到其自身权限范围的限制。
+## 管理服务账号 API 密钥\{#manage-service-account-api-keys}
 
-        </Admonition>
+服务账号 API 密钥以其关联的服务账号身份进行身份验证。创建密钥之前，请先[创建服务账号](./manage-service-accounts#create-a-service-account)并授予所需的角色。
 
-## 查看 API 密钥\{#view-api-keys}
+### 创建 API 密钥\{#create-an-api-key}
 
-前往组织 **API 密钥**页面。根据您的[角色](./manage-api-keys#limits-and-restrictions)，您所看到的页面内容会所有不同。
+每个 API 密钥都属于一个服务账号。密钥显示时请及时保存；此后无法再次获取。
 
-- 如果您是**组织管理员**，您可以查看自己的个人 API 密钥、所有组员的个人 API 密钥和所有自定义 API 密钥。
+<Procedures>
 
-- 如果您是**项目管理员**，您可以查看自己的个人 API 密钥以及您权限范围内的组员个人密钥和自定义密钥。例如，如果用户1仅是项目A的项目管理员，而密钥1拥有项目A、B和C的管理员权限，那么由于其访问范围超出了用户1的权限，密钥1对用户1不可见。
+1. 登录 Zilliz Cloud 控制台，打开目标组织或项目。
 
-- 如果您是**组织账单管理员**、<strong>项目编辑者（Read-Write）</strong>或**项目查看者（Read-Only）**，您只能查看您自己的个人 API 密钥。
+1. 单击**访问控制**，切换至**服务账号**页签。
 
-下图展示了组织管理员所能看到的界面内容。
+1. 找到目标服务账号，单击 **API 密钥** 列中的数字。
 
-![ZU7ibC75zoqlp3xBXXrckXbvnyK](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/zu7ibc75zoqlp3xbxxrckxbvnyk.png "ZU7ibC75zoqlp3xBXXrckXbvnyK")
+    ![LapJwUVrwhrfuUbg2AJc5BXBnBc](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/LapJwUVrwhrfuUbg2AJc5BXBnBc.png)
 
-## 编辑 API 密钥\{#edit-an-api-key}
+1. 创建 API 密钥，并根据需要设置其名称和有效期。
 
-目前，您只能编辑自定义 API 密钥。个人 API 密钥无法编辑，因为它们与账户用户绑定。如需修改个人密钥的权限，请先调整用户的组织和项目角色。个人 API 密钥的权限将根据用户的新角色自动调整。
+    ![GKrRwrPr6haYtFb0s9CcuMwCnse](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/GKrRwrPr6haYtFb0s9CcuMwCnse.png)
 
-以下说明介绍了如何编辑自定义 API 密钥。
+1. 复制或下载 密钥，并将其安全保存。
 
-1. 前往组织 **API 密钥**页面。点击目标自定义 API 密钥右侧**操作**栏中的 **...**，点击**编辑**。
-
-    ![edit-api-key-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/edit-api-key-cn.png "edit-api-key-cn")
-
-1. 编辑 **API 密钥名称**和 **API 密钥权限**。
-
-    ![UWJXbPKX3o8GRwxNQarcONMLnVc](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/uwjxbpkx3o8grwxnqarconmlnvc.png "UWJXbPKX3o8GRwxNQarcONMLnVc")
-
-    - **API 密钥名称**： 名称长度不可超过 64 个字符。
-
-    - **API 密钥权限**：您可以通过指定用户角色或特定项目，来定义自定义 API 密钥的访问范围。为实现更精细化的访问控制，您还可以通过将访问权限限制到指定集群和 Volume 来限制密钥可访问的集群和 Volume 范围。
-
-        <Admonition type="info" title="说明">
-
-        [项目管理员](./manage-platform-roles)授予自定义 API 密钥的权限受到其自身权限范围的限制。
-
-        </Admonition>
-
-## 重置 API 密钥\{#reset-an-api-key}
-
-如果您的个人 API 密钥或自定义 API 密钥不慎被泄露，请立即重置密钥。
-
-<Admonition type="warning" title="警告">
-
-重置后，当前的 API 密钥将会失效。任何使用当前密钥的应用程序代码将停止运行，请务必及时更新代码中的 API 密钥信息。
-
-</Admonition>
-
-根据密钥的类型，操作流程有所不同：
-
-- **重置个人 API 密钥**：不论您是什么组织或项目角色，都可以重置您自己的个人 API 密钥。
-
-    ![reset-personal-api-keys-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/reset-personal-api-keys-cn.png "reset-personal-api-keys-cn")
-
-    <Procedures>  
-
-    1. 进入目标组织的 **API 密钥** 页面。
-
-    1. 在 **个人密钥** 卡片中，点击 **查看个人密钥**。
-
-    1. 在 **个人密钥** 对话框中，点击 **重置**。
-
-    </Procedures>  
-
-- **重置自定义 API 密钥**：仅**组织管理员**和**项目管理员**有权限重置自定义 API 密钥。
-
-    ![reset-customized-api-keys-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/reset-customized-api-keys-cn.png "reset-customized-api-keys-cn")
-
-    <Procedures>  
-
-    1. 进入目标组织的 **API 密钥** 页面。
-
-    1. 在 **自定义密钥** 列表中，找到目标密钥，点击其 **操作** 列中的 **...**，选择 **重置**。
-
-    1. 在 **重置 API 密钥** 对话框中，输入目标密钥的名称进行确认。
-
-    1. 点击 **重置**。
-
-    </Procedures>
-
-## 删除 API 密钥\{#delete-an-api-key}
-
-我们建议您及时删除不再使用的自定义 API 密钥。仅**组织管理员**和**项目管理员**有权限删除自定义 API 密钥。
-
-个人 API 密钥无法手动删除。但是，当 Zilliz Cloud 账号用户离开组织时，其关联的个人 API 密钥将被删除。
-
-下图展示了如何删除自定义 API 密钥。
-
-<Admonition type="warning" title="警告">
-
-该操作不可撤销。删除后， 任何使用该 API 密钥的应用将无法再访问 Zilliz Cloud 资源。
-
-</Admonition>
-
-![delete-customized-api-keys-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/delete-customized-api-keys-cn.png "delete-customized-api-keys-cn")
-
-<Procedures>  
-
-1. 进入目标组织的 **API 密钥** 页面。
-
-1. 在 **自定义密钥** 列表中，找到目标密钥，点击其 **操作** 列中的 **...**，选择 **删除**。
-
-1. 在 **删除 API 密钥** 对话框中，输入目标密钥的名称进行确认。
-
-1. 点击 **删除**。
+    ![QGYVbcd18oLIaHx7w8CcESPMnjb](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/qgyvbcd18oliahx7w8ccespmnjb.png "QGYVbcd18oLIaHx7w8CcESPMnjb")
 
 </Procedures>
 
+### 查看 API 密钥详情\{#view-api-key-details}
+
+![LEX3wVVIShUQSZbC8cucYZnmnyb](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/LEX3wVVIShUQSZbC8cucYZnmnyb.png)
+
+<Procedures>
+
+1. 在**服务账号**页签中找到目标服务账号。
+
+1. 单击 **API 密钥** 列中的数字，打开该账号的 API 密钥列表。
+
+1. 查看 密钥 的可用详情和状态。
+
+    ![P8nZbnaBdoHjcxxCKHGcB0XTnGU](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/p8nzbnabdohjcxxckhgcb0xtngu.png "P8nZbnaBdoHjcxxCKHGcB0XTnGU")
+
+</Procedures>
+
+<Admonition type="info" title="说明">
+
+密钥仅在创建时显示，无法从列表中再次获取。
+
+</Admonition>
+
+### 轮换 API 密钥\{#rotate-an-api-key}
+
+删除当前密钥之前，请先创建新密钥，以便应用程序在不中断服务的情况下完成切换。
+
+<Procedures>
+
+1. 在同一个服务账号下创建新的 API 密钥并保存。
+
+1. 更新使用当前密钥的应用程序，使其使用新密钥。
+
+1. 验证应用程序能够使用新密钥正常运行。
+
+1. 所有依赖的应用程序都完成切换后，删除旧密钥。
+
+</Procedures>
+
+两个密钥在有效期内均使用该服务账号的权限。删除旧密钥后，仍在使用它的应用程序将无法继续使用该密钥。
+
+### 删除 API 密钥\{#delete-an-api-key}
+
+删除密钥前，请确认没有应用程序仍在依赖该密钥。
+
+<Procedures>
+
+1. 打开服务账号的 API 密钥 列表。
+
+    ![JWcQwROLDhs87MbtlKecnI4Enbd](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/JWcQwROLDhs87MbtlKecnI4Enbd.png)
+
+1. 找到目标 密钥，选择**删除**操作。
+
+    ![KtGNbonr3oaA6ZxAjl7cLkUdn7f](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/ktgnbonr3oaa6zxajl7clkudn7f.png "KtGNbonr3oaA6ZxAjl7cLkUdn7f")
+
+1. 查看警告信息并确认删除。
+
+</Procedures>
+
+<Admonition type="warning" title="警告">
+
+使用已删除密钥的应用程序将无法再通过该密钥进行身份验证。
+
+</Admonition>
+
+## 管理个人 API 密钥\{#manage-your-personal-api-key}
+
+个人 API 密钥与您的用户账号绑定，并继承您的访问权限。
+
+新用户可以在需要时创建个人 API 密钥；系统不会自动创建。
+
+对于生产环境中的应用程序，请使用服务账号 API 密钥。
+
+### 创建个人 API 密钥\{#create-a-personal-api-key}
+
+![PLpwbdEUOoa0icxH9e6ceWz7nbc](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/plpwbdeuooa0icxh9e6cewz7nbc.png "PLpwbdEUOoa0icxH9e6ceWz7nbc")
+
+<Procedures>
+
+1. 登录 Zilliz Cloud 控制台，打开您的组织。
+
+1. 单击**访问控制**，选择**个人密钥**页签。
+
+1. 单击 **+ 创建我的个人密钥**。
+
+1. 复制您的密钥。
+
+</Procedures>
+
+### 查看个人 API 密钥详情\{#view-personal-api-key-details}
+
+打开个人密钥设置，查看可用的元数据。
+
+![XCQGb9tEDo69B7xO8MActMnQnab](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/xcqgb9tedo69b7xo8mactmnqnab.png "XCQGb9tEDo69B7xO8MActMnQnab")
+
+<Procedures>
+
+1. 登录 Zilliz Cloud 控制台，打开您的组织。
+
+1. 单击**访问控制**，选择**个人密钥**页签。
+
+1. 单击**操作**列中的 **...**。
+
+1. 单击**查看详情**。
+
+</Procedures>
+
+### 重置个人 API 密钥\{#reset-a-personal-api-key}
+
+如需替换个人密钥，请在个人密钥设置中使用重置操作，并更新使用旧密钥的工具或应用程序。
+
+<Procedures>
+
+1. 登录 Zilliz Cloud 控制台，打开您的组织。
+
+1. 单击**访问控制**，选择**个人密钥** 页签。
+
+1. 单击**操作**列中的 **...**。
+
+1. 单击**重置**。
+
+    ![AhDdb56yCoBm8AxOTU0cuuMHnCg](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/ahddb56ycobm8axotu0cuumhncg.png "AhDdb56yCoBm8AxOTU0cuuMHnCg")
+
+1. 在对话框中输入“reset”，然后单击**重置**。
+
+    ![QiDEbowgEoZWX9xGdDFcrQSqnLn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/qidebowgeozwx9xgddfcrqsqnln.png "QiDEbowgEoZWX9xGdDFcrQSqnLn")
+
+</Procedures>
+
+## 现有自定义 API 密钥\{#existing-customized-api-keys}
+
+现有自定义 API 密钥会迁移至服务账号。现有密钥继续以其关联的服务账号身份进行身份验证，并使用该服务账号相应的访问权限。
+
+某些历史组织角色与项目角色的组合可能无法在新界面中编辑。如果某个条目无法编辑，请检查其访问权限，并按照控制台提示创建替代服务账号。
+
 ## 常见问题\{#faq}
 
-**可以在生产环境中使用个人 API 密钥吗？**
+### 之后还能再次获取密钥吗？\{#can-i-retrieve-a-key-secret-later}
 
-请避免将个人 API 密钥用于生产环境。个人 API 密钥与用户账号绑定，当用户离开组织时会被自动删除。一旦密钥所有者的账号被移除，依赖该密钥的所有应用和服务将立即失去对 Zilliz Cloud 资源的访问权限。
+不能。请在密钥首次显示时将其保存。如果服务账号密钥丢失，请创建新密钥，更新依赖该密钥的应用程序，然后删除旧密钥。
 
-生产环境中请使用自定义 API 密钥。自定义密钥不绑定任何个人账号，即使团队成员离开组织，服务也不会受到影响。                 
+### 服务账号的角色发生变化时会怎样？\{#what-happens-when-a-service-accounts-roles-change}
+
+该账号下的有效密钥仍以同一账号的身份进行身份验证，并使用更新后的访问权限。更改权限前，请检查使用该账号的所有工作负载。
+
+### 可以在生产环境中使用个人 API 密钥吗？\{#can-i-use-my-personal-api-key-in-production}
+
+对于生产环境中的应用程序，请使用服务账号 API 密钥。个人密钥与个人绑定，当该用户离开组织时，可能会失去访问权限。

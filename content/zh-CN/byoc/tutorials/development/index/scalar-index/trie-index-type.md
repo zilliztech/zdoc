@@ -12,9 +12,6 @@ type: origin
 token: zh-trie-index-type
 sidebar_position: 197
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/trie-index-type/source.md"
-channel: next
-sidebar_custom_props:
-  channel: next
 displayed_sidebar: default
 
 ---

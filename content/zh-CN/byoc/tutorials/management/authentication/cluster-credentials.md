@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 通过集群身份凭证或 API 密钥认证您的身份。本文将介绍如何使用集群身份凭证完成身份认证。 | BYOC"
 type: origin
 token: VNWiwtYwGi9m0Okhj3Zce8wAnte
-sidebar_position: 4
+sidebar_position: 3
 displayed_sidebar: default
 
 ---

@@ -747,10 +747,7 @@ module.exports = [
                 "type": "doc",
                 "id": "tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source",
                 "label": "Collection 用作数据源",
-                "key": "doc:tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source",
-                "customProps": {
-                  "channel": "next"
-                }
+                "key": "doc:tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source"
               },
               {
                 "type": "doc",
@@ -1510,10 +1507,7 @@ module.exports = [
             "type": "doc",
             "id": "tutorials/development/snapshots/manage-snapshots-console",
             "label": "管理 Snapshot（控制台）",
-            "key": "doc:tutorials/development/snapshots/manage-snapshots-console",
-            "customProps": {
-              "channel": "next"
-            }
+            "key": "doc:tutorials/development/snapshots/manage-snapshots-console"
           }
         ]
       },
@@ -1580,19 +1574,13 @@ module.exports = [
                 "type": "doc",
                 "id": "tutorials/development/index/scalar-index/scalar-index-overview",
                 "label": "概述",
-                "key": "doc:tutorials/development/index/scalar-index/scalar-index-overview",
-                "customProps": {
-                  "channel": "next"
-                }
+                "key": "doc:tutorials/development/index/scalar-index/scalar-index-overview"
               },
               {
                 "type": "doc",
                 "id": "tutorials/development/index/scalar-index/trie-index-type",
                 "label": "TRIE",
-                "key": "doc:tutorials/development/index/scalar-index/trie-index-type",
-                "customProps": {
-                  "channel": "next"
-                }
+                "key": "doc:tutorials/development/index/scalar-index/trie-index-type"
               }
             ]
           },
@@ -1654,6 +1642,12 @@ module.exports = [
         "label": "集群",
         "key": "category:tutorials/management/clusters",
         "items": [
+          {
+            "type": "doc",
+            "id": "tutorials/management/clusters/free-and-serverless-clusters",
+            "label": "Free 和 Serverless 集群",
+            "key": "doc:tutorials/management/clusters/free-and-serverless-clusters"
+          },
           {
             "type": "category",
             "label": "Dedicated 集群",
@@ -1754,7 +1748,7 @@ module.exports = [
               {
                 "type": "link",
                 "href": "/docs/connect-for-lake-search",
-                "label": "连接 湖检索型",
+                "label": "连接湖检索型集群",
                 "key": "ref:tutorials/management/clusters/on-demand-compute/connect-for-lake-search"
               },
               {
@@ -1766,8 +1760,26 @@ module.exports = [
               {
                 "type": "link",
                 "href": "/docs/lake-search-database",
-                "label": "湖检索型中的 Database",
+                "label": "Database",
                 "key": "ref:tutorials/management/clusters/on-demand-compute/lake-search-database"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters",
+                "label": "监控湖检索型集群",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
+                "label": "Lake-Search Metrics Reference",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
+                "label": "Understand Lake-Search Usage",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/understand-lake-search-usage"
               }
             ]
           },
@@ -2076,10 +2088,7 @@ module.exports = [
             "type": "doc",
             "id": "tutorials/management/identity-management/manage-service-accounts",
             "label": "管理服务账号",
-            "key": "doc:tutorials/management/identity-management/manage-service-accounts",
-            "customProps": {
-              "channel": "next"
-            }
+            "key": "doc:tutorials/management/identity-management/manage-service-accounts"
           },
           {
             "type": "doc",
@@ -2255,19 +2264,7 @@ module.exports = [
             "type": "doc",
             "id": "tutorials/management/authentication/manage-api-keys",
             "label": "API 密钥",
-            "key": "doc:tutorials/management/authentication/manage-api-keys",
-            "customProps": {
-              "channel": "retire-in-next"
-            }
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/management/authentication/manage-api-keys-next",
-            "label": "API 密钥",
-            "key": "doc:tutorials/management/authentication/manage-api-keys-next",
-            "customProps": {
-              "channel": "next"
-            }
+            "key": "doc:tutorials/management/authentication/manage-api-keys"
           },
           {
             "type": "doc",

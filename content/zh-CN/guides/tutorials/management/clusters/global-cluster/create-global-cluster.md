@@ -34,21 +34,9 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 前提条件\{#before-you-start}
 
-<NextChannel action="exclude">
-
-- 请确保具备项目管理员权限。
-
-- 全球集群当前仅兼容 Milvus 2.6.x 版本。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - 请确保具备项目管理员权限。
 
 - 全球集群兼容 Milvus 3.0.x 版本。
-
-</NextChannel>
 
 ## 创建全球集群\{#create-a-global-cluster}
 

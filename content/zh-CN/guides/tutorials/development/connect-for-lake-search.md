@@ -18,7 +18,7 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 
 
-# 连接湖检索型
+# 连接湖检索型集群
 
 如果要通过湖检索型提供的计算资源运行湖检索或查询工作负载，请使用项目 endpoint。
 

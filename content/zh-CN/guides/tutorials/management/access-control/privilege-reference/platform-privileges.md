@@ -57,17 +57,7 @@ import Admonition from '@theme/Admonition';
 | `Read, Write` | 该角色可以读取和写入该资源的数据。 |
 | `-` | 该角色不包含该资源的权限。 |
 
-<NextChannel action="exclude">
-
-对于项目角色，权限仅适用于被分配的项目。某个项目中的 Project Admin 不会自动成为另一个项目中的 Project Admin。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 项目角色分配仅适用于所选项目，分配给服务账号的项目角色也是如此。组织级服务账号可以被分配指定项目中的角色。项目级服务账号仅限于创建它的项目。
-
-</NextChannel>
 
 ## 涵盖的预定义角色\{#predefined-roles-covered}
 
@@ -80,44 +70,17 @@ import Admonition from '@theme/Admonition';
 
 ## RBAC 资源\{#rbac-resources}
 
-<NextChannel action="exclude">
-
-IAM 资源控制 Zilliz Cloud 平台使用的身份、凭证和角色。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 IAM 资源用于管理 Zilliz Cloud 平台中的身份、凭证和角色，包括用户、服务账号、API 密钥和角色分配。
-
-</NextChannel>
 
 | 资源 | 展示分类 | 可选权限 | 对象级授予 | Org Owner | Billing Admin | Public | Project Admin | Data Admin | Data Operator | Data Viewer |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `org_member` | Identity | view, create, modify, delete | No | `*` | `view` | `-` | `-` | `-` | `-` | `-` |
 | `project_member` | Identity | view, create, modify, delete | No | `-` | `-` | `-` | `*` | `-` | `-` | `-` |
 | `group` | Identity | view, create, modify, delete | No | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
-| <NextChannel action="exclude">`custom_api_key`</NextChannel> | <NextChannel action="exclude">Credential</NextChannel> | <NextChannel action="exclude">view, create, modify, delete</NextChannel> | <NextChannel action="exclude">No</NextChannel> | <NextChannel action="exclude">`*`</NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> | <NextChannel action="exclude">`-`<br/></NextChannel> |
-| <NextChannel action="include">`service_account`<br/></NextChannel> | <NextChannel action="include">Credential<br/></NextChannel> | <NextChannel action="include">view, create, modify, delete<br/></NextChannel> | <NextChannel action="include">No<br/></NextChannel> | <NextChannel action="include">`*`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> |
+| `service_account` | Credential | view, create, modify, delete | No | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
 | `org_role` | Role | view, grant | No | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
 | `project_role` | Role | view, grant | No | `*` across all projects | `-` | `-` | `*` in the assigned project | `view` in the assigned project | `view` in the assigned project | `view` in the assigned project |
 | `project_custom_role` | Role | view, create, modify, delete, grant | No | `*` | `-` | `-` | `*` | `-` | `-` | `-` |
-
-<NextChannel action="exclude">
-
-<Admonition type="info" title="说明">
-
-- Personal API key 由个人用户拥有。每个用户都可以重置自己的 personal API key。Personal API key 权限不会通过资源权限模型独立管理。
-
-- 项目角色访问权限受项目作用域限制。例如，Project Admin 只能在分配了 Project Admin 角色的项目中管理项目角色。
-
-- Custom API key 在组织层级管理。
-
-</Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
 
 <Admonition type="info" title="说明">
 
@@ -133,8 +96,6 @@ IAM 资源用于管理 Zilliz Cloud 平台中的身份、凭证和角色，包�
 
 </Admonition>
 
-</NextChannel>
-
 ## 组织资源\{#organization-resources}
 
 组织资源控制组织范围的设置和能力。
@@ -148,17 +109,7 @@ IAM 资源用于管理 Zilliz Cloud 平台中的身份、凭证和角色，包�
 | Project | Project provisioning | create | No | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
 | All project | Organization-wide project visibility | view | No | `*` | `-` | `-` | `-` | `-` | `-` | `-` |
 
-<NextChannel action="exclude">
-
-组织资源不受项目作用域限制。仅向需要组织范围管理权限的用户授予这些权限。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 组织资源不受项目作用域限制。请仅向需要相应组织级访问权限的用户或服务账号授予这些权限。
-
-</NextChannel>
 
 ## 项目资源\{#project-resources}
 
@@ -177,7 +128,7 @@ IAM 资源用于管理 Zilliz Cloud 平台中的身份、凭证和角色，包�
 | Security | Project security configuration | view, manage | No | `-` | `-` | `-` | `*` | `view` | `view` | `view` |
 | Backup | Project backup configuration and backup access | view, manage | No | `-` | `-` | `-` | `*` | `view` | `view` | `view` |
 | Observability | Project monitoring, metrics, and observability access | view, manage | No | `-` | `-` | `-` | `*` | `*` | `view` | `view` |
-| <NextChannel action="include">Service account</NextChannel> | <NextChannel action="include">Project service account and API key access.</NextChannel> | <NextChannel action="include">view, manage<br/></NextChannel> | <NextChannel action="include">No<br/></NextChannel> | <NextChannel action="include">`*`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`*`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> | <NextChannel action="include">`-`<br/></NextChannel> |
+| Service account | Project service account and API key access. | view, manage | No | `*` | `-` | `-` | `*` | `-` | `-` | `-` |
 
 ### 资源供应\{#resource-provisioning}
 

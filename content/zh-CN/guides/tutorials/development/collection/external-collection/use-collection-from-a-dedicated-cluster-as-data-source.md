@@ -7,9 +7,6 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-channel: next
-sidebar_custom_props:
-  channel: next
 description: "您可以将另一 Zilliz Cloud Serving 集群上的 Collection 用作 External Collection 的数据源。 | Cloud"
 type: origin
 token: YVhZw2z0AiuNNnkruztcOAfMnmg

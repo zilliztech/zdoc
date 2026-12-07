@@ -12,9 +12,6 @@ type: origin
 token: zh-scalar-index-overview
 sidebar_position: 196
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/scalar-index-overview/source.md"
-channel: next
-sidebar_custom_props:
-  channel: next
 displayed_sidebar: default
 
 ---

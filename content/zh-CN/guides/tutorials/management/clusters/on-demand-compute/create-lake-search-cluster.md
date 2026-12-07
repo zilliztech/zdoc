@@ -42,7 +42,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - 每 8 个 Query CU 的湖检索型最多可查询 3 TB 原始数据。超过此限制的查询将报错。
 
-- <NextChannel action="include">湖检索型不支持在创建时选择 Milvus 版本。</NextChannel>
+- 湖检索型不支持在创建时选择 Milvus 版本。
 
 ## 创建湖检索型集群\{#create-a-lake-search-cluster}
 
