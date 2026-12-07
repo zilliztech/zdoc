@@ -1986,9 +1986,9 @@
       "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/inverted-index-type.md": {
-      "sourceHash": "8d04552897e0a67881848260f36f534582702ba2a64d8aa6ac235d6771d7cdae",
+      "sourceHash": "99142046c48385029a7ead1c2028202807bf79717abd526b193901a294801bdc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/inverted-index-type.md",
-      "translatedAt": "2026-12-07T11:51:23.131Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/ngram-index-type.md": {
       "sourceHash": "9d244255acfa83ebac1e2a12fce7263aef3b82db3f6743ea543fe0808b1cf161",
@@ -2001,9 +2001,9 @@
       "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/scalar-index-overview.mdx": {
-      "sourceHash": "529546eb2af34b8857dc5a4494af34822bb91d8e7a3eab6e0bf5f769a16ab202",
+      "sourceHash": "9f38bc7c7ada1e055d0737762d1bba1584032a046f9776f6477ffb022315cd20",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
-      "translatedAt": "2026-12-07T11:51:23.131Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md": {
       "sourceHash": "bc70be04c31dd7e086b687ace0dd5a0a687b72f8a42764cfc03823fa4cf9b412",
@@ -2016,9 +2016,9 @@
       "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/vector-index/minhash-lsh.md": {
-      "sourceHash": "1768ed8607ad51d015c756f0f872dcd3105cf84d948d3996c7a5e3c519fcc2bf",
+      "sourceHash": "fdc54e5552ac4bfd17b675624292d12e3515c3acc5bdf8eabf62f72981dd1e8c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/vector-index/minhash-lsh.md",
-      "translatedAt": "2026-11-30T15:52:48.484Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/index/vector-index/tune-index-build-level.md": {
       "sourceHash": "95c2371141805c6e6c0554aa13b5e6b89e4d6aa0b340fb101d75783c7436fd62",
@@ -2101,9 +2101,9 @@
       "translatedAt": "2026-08-04T05:07:59.067Z"
     },
     "content/en/guides/tutorials/development/schema/schema-best-practices/schema-design-hands-on.md": {
-      "sourceHash": "3a8d430dc3dd46f99f05fdc808e064b1d8956b66be47a06f28b6002f501dafce",
+      "sourceHash": "627a1910df2e85bb23342ce8e4d46a09a9907c626e577ccd6b91414ce8374fa2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/schema-best-practices/schema-design-hands-on.md",
-      "translatedAt": "2026-12-03T13:01:31.344Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/schema/schema-best-practices/schema-design-with-structs.md": {
       "sourceHash": "2925fbc7466783bc30edae4c013ca70e74957fb982751c64cb76241b792621bc",
@@ -2111,9 +2111,9 @@
       "translatedAt": "2026-11-16T11:45:56.248Z"
     },
     "content/en/guides/tutorials/development/schema/schema-explained.md": {
-      "sourceHash": "fbc29bf8895de7c423f9f51e05b9fa19815d697ba2e8038be838f747ef5c1fb9",
+      "sourceHash": "c2363c01f8a82b5ab7b3043b7b0e59638a34a1b6d537d4ccd24a637875f552d7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/schema-explained.md",
-      "translatedAt": "2026-11-30T16:56:56.817Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/create-struct-array.md": {
       "sourceHash": "04f248723ea653f733e9dd7231cd968861bc9e5fd53e6f6d603d451ca80a3466",
@@ -2131,9 +2131,9 @@
       "translatedAt": "2026-11-11T12:07:36.534Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/struct-array-limits.md": {
-      "sourceHash": "e061353771ef75fd9f4f0ede7ad9dc79fab86a3f48941ca87f0e317d36423654",
+      "sourceHash": "a49b5e3498426698f71ca5a78c765e8ed389145e776319180b4029671ef0114a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/struct-array/struct-array-limits.md",
-      "translatedAt": "2026-11-30T16:56:56.817Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/use-array-of-structs.md": {
       "sourceHash": "331d627cdb22a28720f661133593521fb3af0d264fe2e50d7801febac68d4dd2",
@@ -2141,29 +2141,29 @@
       "translatedAt": "2026-11-11T12:07:36.534Z"
     },
     "content/en/guides/tutorials/development/schema/use-array-fields.md": {
-      "sourceHash": "ee8219b9ded6a304852acff4c37630127c6380790a77c6330b2bbf2869cc2510",
+      "sourceHash": "69ad6148569df2f3868e000483ff2769996696550fe4cc7adb831b82fbec3d34",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/use-array-fields.md",
-      "translatedAt": "2026-11-18T19:44:39.793Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/schema/use-binary-vector.md": {
-      "sourceHash": "e246fd943bc7c1723f65e9336b314a710852d3d05587fb7c78f9586f919a9e93",
+      "sourceHash": "9d4f13b4f0233726f319cf222e59f0ab3953a52e796e3fe87ac0d32628ab40b7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/use-binary-vector.md",
-      "translatedAt": "2026-11-09T13:46:13.778Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/schema/use-dense-vector.md": {
-      "sourceHash": "d3d214367a90fae6baad2b6c01a09c531fba5390dc8cecf787383585b02bab2f",
+      "sourceHash": "cb4ff546d73bc38325807e655d0748b7311a4d0c44734170850334668ef06a6e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/use-dense-vector.md",
-      "translatedAt": "2026-11-09T13:47:51.369Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/schema/use-geometry-field.md": {
-      "sourceHash": "e0ba21e9c4046b47ff37ad50f7f0ec707cfdcbd707a6e77f2746637640f1db8b",
+      "sourceHash": "a047353e29f97f75c1fd4d3df36e3d8b4254e81a7fb8cf764b608a83936810e9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/use-geometry-field.md",
-      "translatedAt": "2026-11-23T03:50:36.587Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/schema/use-number-field.md": {
-      "sourceHash": "b6656c43a0c287d78fcd7cf6e754c153f381e569ecb56975c83a3d6999bf35b5",
+      "sourceHash": "4e08b5ed5cb5aad93ae48d232fc914a63655bc1f6881232a693e71db368fa4ef",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/use-number-field.md",
-      "translatedAt": "2026-11-09T13:47:51.369Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/schema/use-sparse-vector.md": {
       "sourceHash": "f65f4e70cd1e72632126c8b009936a35a88b92d83e9512e9e285ec259b0441b4",
@@ -2171,24 +2171,24 @@
       "translatedAt": "2026-11-09T13:47:51.369Z"
     },
     "content/en/guides/tutorials/development/schema/use-string-field.md": {
-      "sourceHash": "9a1a47319a960928dd9f9806ab323bf84cfab6223a2771fa1cfdf2b7343f694a",
+      "sourceHash": "53730c35fc9ab0237816c1e862bb605653492d24bf5d09ea5a52a6eea409bf15",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/use-string-field.md",
-      "translatedAt": "2026-11-09T13:47:51.369Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/schema/use-text-field.md": {
-      "sourceHash": "e77649a153fb122102ff0dcbbf5067e8e19f4dbd2d55e0a251a8ce6fac6c428d",
+      "sourceHash": "6569fe7ed8a39dd6411f63f70e7f6b2953d90134bef3ee67c1d4cbb764da03f4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/use-text-field.md",
-      "translatedAt": "2026-12-03T13:01:31.344Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/schema/use-timestamptz-field.md": {
-      "sourceHash": "a3aef1f7ae73e7916213786b29bd687f52f04d535ecb860d3bde8e51f0fc7b45",
+      "sourceHash": "11856a45b4fe67e01babe37285b972d465ce81af7d5bfa9deb242913780adcb2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/use-timestamptz-field.md",
-      "translatedAt": "2026-11-07T12:03:18.393Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/search-and-query/consistency-level.md": {
-      "sourceHash": "19094714a5b3875acc119d95160f659b43ae96aaa41d3e860730200c5807a020",
+      "sourceHash": "3e027ebc6cbdcd3f44d6da68cf4fff734a5ace2591806659b4566324d2b7e7b5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/consistency-level.md",
-      "translatedAt": "2026-11-10T13:19:53.736Z"
+      "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/search-and-query/dql-sessions-external-collection.md": {
       "sourceHash": "2226851a391d305738a955cc90a215995ababaa8a6de30a762969cb3c42d211d",

@@ -347,7 +347,7 @@ export schema="{
 
 インデックス作成は、検索とクエリのパフォーマンス向上に役立ちます。Zilliz Cloud では、インデックス作成はベクトルフィールドには必須ですが、スカラーフィールドには任意です。
 
-The following example creates インデックス on the ベクトル field `embedding` and the スカラー field `varchar_field1`, both using the `AUTOINDEX` インデックス type. With this type, Zilliz Cloud automatically selects the most suitable インデックス based on the data type. You can also customize the index type and params for each field. For details, refer to [Index Explained](./indexes).
+次の例では、ベクトルフィールド `embedding` とスカラーフィールド `varchar_field1` の両方に、`AUTOINDEX` インデックスタイプを使用してインデックスを作成します。このタイプを使用すると、Zilliz Cloud はデータ型に基づいて最適なインデックスを自動的に選択します。各フィールドのインデックスタイプとパラメーターもカスタマイズできます。詳細については、[Index Explained](./autoindex-explained) を参照してください。
 
 <Admonition type="info" icon="📘" title="Notes">
 

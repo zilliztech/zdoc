@@ -42,7 +42,7 @@ ARRAY フィールドによるデータの格納例を次に示します。
 
 - **配列の容量**: ARRAY フィールド内の要素数は、`max_capacity` で指定された、ARRAY の作成時に定義される最大容量以下である必要があります。値は 0 より大きく、デフォルト値が **4096** の `proxy.maxArrayCapacity` を超えてはなりません。
 
-- **テキストマッチ**: `TEXT_MATCH`、`TEXT_MATCH_FUZZY`、`PHRASE_MATCH` は `VARCHAR` および `TEXT` フィールドのみをサポートしています。これらを ARRAY フィールドに適用すると、エラーが返されます。`enable_analyzer` と `enable_match` は ARRAY フィールドには影響しません。テキストマッチの詳細については、[Text Match](https://milvus.io/docs/keyword-match.md) を参照してください。
+- **テキストマッチ**: `TEXT_MATCH`、`TEXT_MATCH_FUZZY`、`PHRASE_MATCH` は `VARCHAR` および `TEXT` フィールドのみをサポートしています。これらを ARRAY フィールドに適用すると、エラーが返されます。`enable_analyzer` と `enable_match` は ARRAY フィールドには影響しません。テキストマッチの詳細については、[Text Match](./text-match) を参照してください。
 
 - **文字列の処理**: Array フィールド内の文字列値は、意味的なエスケープや変換を行わずに、そのまま格納されます。たとえば、`'a"b'`、`"a'b"`、`'a\'b'`、`"a\"b"` は入力どおりに格納され、`'a'b'` と `"a"b"` は無効な値と見なされます。
 

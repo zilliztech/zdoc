@@ -1,17 +1,18 @@
 ---
 title: "MINHASH_LSH | Cloud"
 slug: /minhash-lsh
-sidebar_label: "MINHASH_LSH"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "大規模な機械学習データセット、特に大規模言語モデル（LLM）のトレーニングコーパスをクリーンアップするタスクでは、効率的な重複排除と類似検索が不可欠です。数百万または数十億のドキュメントを扱う場合、従来の完全一致は遅すぎてコストが高くなります。 | Cloud"
+description: "MinHash LSH インデックスを使用して、大規模なテキストデータセットでの近似重複検出と Jaccard 類似度検索を高速化します。 | Cloud"
 type: origin
-token: BYtDwHuOXiG7imkyIjHcWa6fnlb
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-minhash-lsh
+sidebar_label: "MINHASH_LSH"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/indexes/binary/minhash-lsh.md"
 
 ---
 
@@ -32,10 +33,6 @@ Zilliz Cloud の **MINHASH_LSH** インデックスは、2つの強力な技術�
 このガイドでは、Zilliz Cloud で MINHASH_LSH を使用するための概念、事前準備、セットアップ、ベストプラクティスについて説明します。
 
 ## 概要\{#overview}
-
-<details>
-
-<summary>展開して仕組みを確認する</summary>
 
 ### Jaccard 類似度\{#jaccard-similarity}
 
@@ -69,9 +66,9 @@ MinHash の処理は次のとおりです：
 
 プロセス全体を以下の図に示します：
 
-![CCzEwT7uchMqI6bsxRJcK1qenEh](https://zdoc-images.s3.us-west-2.amazonaws.com/CCzEwT7uchMqI6bsxRJcK1qenEh.png)
+![MinHash ワークフロー](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/d0c3d1f5fe6f8f44a4a3acc88269f842cb33e7c0fbbe6ffad3874c253b532a72.png)
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 使用するハッシュ関数の数により、MinHash シグネチャの次元が決まります。次元が高いほど近似精度は向上しますが、ストレージと計算のコストが増加します。
 
@@ -99,7 +96,7 @@ MinHash シグネチャはドキュメント間の正確な Jaccard 類似度を
 
     少なくとも 1つのバンドで衝突するペアが、類似候補として選択されます。
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 なぜ機能するのでしょうか。
 
@@ -117,17 +114,17 @@ MinHash シグネチャはドキュメント間の正確な Jaccard 類似度を
 
 128 次元の MinHash シグネチャを持つ 3つのドキュメントを考えます：
 
-![E1dewMnqshua0ib7aHmcL10lnIe](https://zdoc-images.s3.us-west-2.amazonaws.com/E1dewMnqshua0ib7aHmcL10lnIe.png)
+![LSH ワークフロー 1](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/4875071d651ef08b5c06188c92ee7a7e7c43e6a2aba5430d21867c140b44b4b8.png)
 
 まず、LSH は 128 次元のシグネチャを、それぞれ 4 個の連続した値を持つ 32 個のバンドに分割します：
 
-![PhSMwS74rh25oybv9Docmfionze](https://zdoc-images.s3.us-west-2.amazonaws.com/PhSMwS74rh25oybv9Docmfionze.png)
+![LSH ワークフロー 2](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/b4e9830ba4fd1111ef6dd18a996cf2a6c4794a7e3f46d28ae6db0b01fa908367.png)
 
 次に、各バンドはハッシュ関数を使用して異なるバケットにハッシュ化されます。バケットを共有するドキュメントペアは、類似候補として選択されます。以下の例では、ドキュメント A とドキュメント B のハッシュ結果が **Band 0** で衝突するため、この 2つが類似候補として選択されます：
 
-![RfmMwNkIvhlUFSb11alcP8fqnmf](https://zdoc-images.s3.us-west-2.amazonaws.com/RfmMwNkIvhlUFSb11alcP8fqnmf.png)
+![LSH ワークフロー 3](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/b254828dc054c879cd81c71db6cad050c6be8ec59c95283ddf9df2ee61593629.png)
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 バンド数は `mh_lsh_band` パラメーターで制御されます。詳細については、[インデックス構築パラメーター](./minhash-lsh#index-building-params) を参照してください。
 
@@ -155,7 +152,7 @@ Zilliz Cloud で MinHash を使用する場合：
 
 MinHash LSH を活用した重複排除プロセスにより、Zilliz Cloud は、テキストや構造化レコードをコレクションに挿入する前に、ほぼ重複するデータを効率的に特定して除外できます。
 
-![It9wwbCFwhfT0RbwosAcGltZneb](https://zdoc-images.s3.us-west-2.amazonaws.com/It9wwbCFwhfT0RbwosAcGltZneb.png)
+![It9wwbcfwhft0rbwosacgltzneb](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/9f6cccdbfdd517320d6d4746b59e4f71029f9038db47d9d2a5f9e2ae138e884a.png)
 
 1. **チャンク化と前処理**：受信したテキストデータまたは構造化データ（レコード、フィールドなど）をチャンクに分割し、テキストを正規化して（小文字化、句読点の削除）、必要に応じてストップワードを削除します。
 
@@ -163,19 +160,17 @@ MinHash LSH を活用した重複排除プロセスにより、Zilliz Cloud は�
 
 1. **MinHash シグネチャの生成**：各チャンクまたはレコードの MinHash シグネチャを計算します。
 
-1. **バイナリベクトルへの変換**：シグネチャを Milvus と互換性のあるバイナリベクトルに変換します。
+1. **バイナリベクトル変換**：シグネチャを Zilliz Cloud と互換性のあるバイナリベクトルに変換します。
 
 1. **挿入前の検索**：MinHash LSH インデックスを使用して、受信アイテムの近似重複をターゲットコレクションで検索します。
 
 1. **挿入と保存**：一意のアイテムのみをコレクションに挿入します。これらのアイテムは、今後の重複チェックで検索可能になります。
 
-</details>
-
 ## 事前準備\{#prerequisites}
 
 Zilliz Cloud で MinHash LSH を使用するには、まず **MinHash シグネチャ**を生成する必要があります。これらのコンパクトなバイナリシグネチャは集合間の Jaccard 類似度を近似し、Zilliz Cloud で `MHJACCARD` ベースの検索を行うために必要です。
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 `MINHASH_LSH` インデックス用の MinHash シグネチャは、次の 2つの方法で準備できます：
 
@@ -210,6 +205,9 @@ pip install pymilvus datasketch numpy
 256 次元の MinHash シグネチャを生成します。各ハッシュ値は 64 ビット整数で表されます。これは、`MINHASH_LSH` で想定されるベクトル形式と一致します。
 
 ```python
+from datasketch import MinHash
+import numpy as np
+
 MINHASH_DIM = 256
 HASH_BIT_WIDTH = 64
 
@@ -330,7 +328,7 @@ let client = ClientV2::new(&config).await?;
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 
@@ -383,6 +381,7 @@ export TOKEN="YOUR_CLUSTER_TOKEN"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### コレクションスキーマを定義する\{#define-collection-schema}
@@ -461,7 +460,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 const int VECTOR_DIM = 256 * 64;  // 256 × 64 = 16384 bits
 
 milvus::CollectionSchemaPtr schema = std::make_shared<milvus::CollectionSchema>();
@@ -524,6 +523,7 @@ SCHEMA='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### インデックスパラメーターを構築してコレクションを作成する\{#build-index-parameters-and-create-collection}
@@ -618,7 +618,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::IndexDesc index_vector("minhash_signature", "", milvus::IndexType::MINHASH_LSH, milvus::MetricType::MHJACCARD);
 index_vector.AddExtraParam("mh_element_bit_width", "64");
 index_vector.AddExtraParam("mh_lsh_band", "16");
@@ -698,6 +698,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 インデックスの構築パラメーターの詳細については、[インデックス構築パラメーター](./minhash-lsh#index-building-params) を参照してください。
@@ -838,7 +839,7 @@ for i in 0..documents.len() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // MinHash signatures (2048 bytes each) generated externally, e.g. via datasketch.
 // `signatures[i]` corresponds to `documents[i]`.
 std::vector<std::vector<uint8_t>> signatures = {signature0, signature1};
@@ -959,6 +960,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### 類似検索を実行する\{#perform-similarity-search}
@@ -1015,7 +1017,7 @@ let query_signature: Vec<u8> = query_signature_bytes;
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string query_text = "deep learning uses neural networks to model patterns";
 // MinHash signature of the query text, generated externally (e.g., via datasketch).
 std::vector<uint8_t> query_signature = query_signature_bytes;
@@ -1059,6 +1061,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 #### 5.2 近似検索（LSH のみ）\{#52-approximate-search-lsh-only}
@@ -1071,7 +1074,7 @@ curl --request POST \
 ```python
 # highlight-start
 search_params={
-    "metric_type": "MHJACCARD", 
+    "metric_type": "MHJACCARD",
     "params": {}
 }
 # highlight-end
@@ -1168,7 +1171,7 @@ for result in response.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Approximate search (LSH-only): uses only MinHash signatures and LSH.
 auto request = milvus::SearchRequest()
                     .WithCollectionName("minhash_demo")
@@ -1264,6 +1267,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 #### 5.3 絞り込み検索（精度重視の場合に推奨）\{#53-refined-search-recommended-for-accuracy}
@@ -1383,7 +1387,7 @@ for result in response.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Refined search: re-computes the exact Jaccard similarity on the candidates.
 auto request = milvus::SearchRequest()
                     .WithCollectionName("minhash_demo")
@@ -1489,6 +1493,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## インデックスパラメーター\{#index-params}
@@ -1499,20 +1504,72 @@ curl --request POST \
 
 次の表に、[インデックスを構築する](./minhash-lsh#build-index-parameters-and-create-collection) ときに `params` で設定できるパラメーターを示します。
 
-| パラメーター | 説明 | 値の範囲 | チューニングの推奨事項 |
-| --- | --- | --- | --- |
-| `mh_element_bit_width` | MinHash シグネチャ内の各ハッシュ値のビット幅です。8 で割り切れる必要があります。 | 8、16、32、64 | パフォーマンスと精度のバランスを取るには `32` を使用します。大規模なデータセットでより高い精度が必要な場合は `64` を使用します。許容できる精度低下と引き換えにメモリを節約する場合は `16` を使用します。 |
-| `mh_lsh_band` | LSH 用に MinHash シグネチャを分割するバンド数です。再現率とパフォーマンスのトレードオフを制御します。 | [1, *signature_length*] | 128 次元のシグネチャの場合、32 個のバンド (4 values/band). から開始します。再現率を高めるには 64 に増やし、パフォーマンスを向上させるには 16 に減らします。シグネチャの長さを均等に分割できる必要があります。 |
-| `mh_lsh_code_in_mem` | LSH ハッシュコードを匿名メモリ（`true`）に保存するか、メモリマッピング（`false`）を使用するかを指定します。 | true, false | 大規模データセット（100 万セット超）ではメモリ使用量を減らすために `false` を使用します。最大の検索速度が必要な小規模データセットでは `true` を使用します。 |
-| `with_raw_data` | 絞り込みのために、元の MinHash シグネチャを LSH コードと一緒に保存するかどうかを指定します。 | true, false | 高い精度が必要でストレージコストを許容できる場合は `true` を使用します。わずかな精度低下と引き換えにストレージのオーバーヘッドを最小限に抑える場合は `false` を使用します。 |
-| `mh_lsh_bloom_false_positive_prob` | LSH バケットの最適化に使用される Bloom フィルターの偽陽性確率です。 | [0.001, 0.1] | メモリ使用量と精度のバランスを取るには `0.01` を使用します。値を小さくすると（`0.001`）、偽陽性は減少しますがメモリが増加します。値を大きくすると（`0.05`）、メモリを節約できますが精度が低下する可能性があります。 |
+<table>
+   <tr>
+     <th><p>パラメーター</p></th>
+     <th><p>説明</p></th>
+     <th><p>値の範囲</p></th>
+     <th><p>チューニングの推奨事項</p></th>
+   </tr>
+   <tr>
+     <td><p><code>mh_element_bit_width</code></p></td>
+     <td><p>MinHash シグネチャ内の各ハッシュ値のビット幅です。8 で割り切れる必要があります。</p></td>
+     <td><p>8, 16, 32, 64</p></td>
+     <td><p>パフォーマンスと精度のバランスを取るには <code>32</code> を使用します。大規模なデータセットでより高い精度を得るには <code>64</code> を使用します。許容できる精度低下と引き換えにメモリを節約するには <code>16</code> を使用します。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_band</code></p></td>
+     <td><p>LSH 用に MinHash シグネチャを分割するバンド数です。再現率とパフォーマンスのトレードオフを制御します。</p></td>
+     <td><p>[1, <em>signature_length</em>]</p></td>
+     <td><p>128 次元のシグネチャの場合は、32 バンドから開始します (4 values/band). 再現率を高めるには 64 に増やし、パフォーマンスを向上させるには 16 に減らします。シグネチャ長を均等に分割できる必要があります。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_code_in_mem</code></p></td>
+     <td><p>LSH ハッシュコードを匿名メモリに格納するか（<code>true</code>）、メモリマッピングを使用するか（<code>false</code>）を指定します。</p></td>
+     <td><p>true, false</p></td>
+     <td><p>大規模なデータセット（100 万セット超）でメモリ使用量を削減するには <code>false</code> を使用します。最大の検索速度を必要とする小規模なデータセットには <code>true</code> を使用します。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>with_raw_data</code></p></td>
+     <td><p>絞り込み用に、元の MinHash シグネチャを LSH コードとともに格納するかどうかを指定します。</p></td>
+     <td><p>true, false</p></td>
+     <td><p>高い精度が必要で、ストレージコストを許容できる場合は <code>true</code> を使用します。わずかな精度低下を許容してストレージのオーバーヘッドを最小限に抑えるには <code>false</code> を使用します。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_bloom_false_positive_prob</code></p></td>
+     <td><p>LSH バケットの最適化で使用されるブルームフィルターの偽陽性確率です。</p></td>
+     <td><p>[0.001, 0.1]</p></td>
+     <td><p>メモリ使用量と精度のバランスを取るには <code>0.01</code> を使用します。値を小さくする（<code>0.001</code>）と偽陽性は減少しますが、メモリ使用量が増加します。値を大きくする（<code>0.05</code>）とメモリを節約できますが、精度が低下する可能性があります。</p></td>
+   </tr>
+</table>
 
 ### インデックス固有の検索パラメーター\{#index-specific-search-params}
 
 次の表に、[インデックスを検索する](./minhash-lsh#perform-similarity-search) ときに `search_params.params` で設定できるパラメーターを示します。
 
-| パラメーター | 説明 | 値の範囲 | チューニングの推奨事項 |
-| --- | --- | --- | --- |
-| `mh_search_with_jaccard` | 絞り込みのために候補結果に対して正確な Jaccard 類似度計算を実行するかどうかを指定します。 | true, false | 高い精度が必要なアプリケーション（重複排除など）では `true` を使用します。わずかな精度低下を許容できる場合は、より高速な近似検索を行うために `false` を使用します。 |
-| `refine_k` | Jaccard 絞り込みの前に取得する候補の数です。`mh_search_with_jaccard` が `true` の場合にのみ有効です。 | [*top_k*, *top_k &ast; 10*] | 再現率とパフォーマンスの適切なバランスを得るには、目的の *top_k* の 2～5 倍に設定します。値を大きくすると再現率は向上しますが、計算コストが増加します。 |
-| `mh_lsh_batch_search` | 複数の同時クエリに対するバッチ最適化を有効にするかどうかを指定します。 | true, false | スループットを向上させるために複数のクエリを同時に検索する場合は `true` を使用します。メモリのオーバーヘッドを減らすために単一クエリのシナリオでは `false` を使用します。 |
+<table>
+   <tr>
+     <th><p>パラメーター</p></th>
+     <th><p>説明</p></th>
+     <th><p>値の範囲</p></th>
+     <th><p>チューニングの推奨事項</p></th>
+   </tr>
+   <tr>
+     <td><p><code>mh_search_with_jaccard</code></p></td>
+     <td><p>絞り込みのために候補結果に対して正確な Jaccard 類似度計算を実行するかどうかを指定します。</p></td>
+     <td><p>true, false</p></td>
+     <td><p>高い精度を必要とするアプリケーション（重複排除など）には <code>true</code> を使用します。わずかな精度低下を許容できる場合は、より高速な近似検索のために <code>false</code> を使用します。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>refine_k</code></p></td>
+     <td><p>Jaccard 絞り込みの前に取得する候補の数です。<code>mh_search_with_jaccard</code> が <code>true</code> の場合にのみ有効です。</p></td>
+     <td><p>[<em>top_k</em>, <em>top_k &ast; 10</em>]</p></td>
+     <td><p>再現率とパフォーマンスのバランスを良好に保つには、目的の <em>top_k</em> の 2〜5 倍に設定します。値を大きくすると再現率は向上しますが、計算コストが増加します。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_batch_search</code></p></td>
+     <td><p>複数の同時クエリに対してバッチ最適化を有効にするかどうかを指定します。</p></td>
+     <td><p>true, false</p></td>
+     <td><p>複数のクエリを同時に検索してスループットを向上させる場合は <code>true</code> を使用します。単一クエリのシナリオでは、メモリのオーバーヘッドを削減するために <code>false</code> を使用します。</p></td>
+   </tr>
+</table>

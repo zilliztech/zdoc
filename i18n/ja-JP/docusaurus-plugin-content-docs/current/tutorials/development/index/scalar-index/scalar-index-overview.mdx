@@ -72,7 +72,7 @@ import Admonition from '@theme/Admonition';
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> コレクション for Lake-Search do not support dropping indexes. Check this restriction before creating an index. On serving クラスター, you can drop a スカラー index without releasing the コレクション. See the [drop index reference](https://docs.zilliz.com/reference/python/python/Management-drop_index) for operation requirements.
+> Lake-Search のコレクションでは、インデックスの削除はサポートされていません。インデックスを作成する前に、この制限を確認してください。サービングクラスターでは、コレクションを解放せずにスカラーインデックスを削除できます。操作要件については、[インデックス削除リファレンス](https://docs.zilliz.com/reference/python/python/Management-drop_index) を参照してください。
 
 </Admonition>
 
@@ -153,4 +153,4 @@ import Admonition from '@theme/Admonition';
 
 - **インデックスを作成する:** パラメーターと作成例については、[インデックスガイド](#index-types) を参照してください。
 - **リソースを計画する:** [STL_SORT](./slt-sort-index-type#memory-considerations)、[BITMAP](./bitmap-index-type#memory-considerations)、[INVERTED](./inverted-index-type#memory-considerations)、または [NGRAM](./ngram-index-type#memory-considerations) のメモリに関するガイダンスを参照してください。代表的なデータとフィルターを使用して、メモリ使用量、構築時間、クエリレイテンシを比較してください。
-- **テキスト検索を構成する:** [Text Match](https://milvus.io/docs/keyword-match.md) と [Full Text Search](./full-text-search) では、テキスト分析、BM25、`TEXT_MATCH`、`PHRASE_MATCH` について説明しています。スカラーの `INVERTED` インデックスでは、これらの仕組みは有効になりません。
+- **テキスト検索を構成する:** [テキストマッチ](./text-match) と [全文検索](./full-text-search) では、テキスト分析、BM25、`TEXT_MATCH`、`PHRASE_MATCH` について説明しています。スカラーの `INVERTED` インデックスでは、これらのメカニズムは有効になりません。

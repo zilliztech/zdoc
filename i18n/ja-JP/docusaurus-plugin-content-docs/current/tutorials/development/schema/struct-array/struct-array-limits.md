@@ -146,7 +146,7 @@ StructArray フィールドは、デフォルトが 256 のコレクションレ
 要素単位で NULL を許容するベクトルサブフィールドは、通常のベクトルメトリクスを使用する要素レベルの検索のみをサポートします。要素単位で NULL を許容するベクトルサブフィールドでは、`MAX_SIM*` メトリクス、EmbeddingList インデックス、EmbeddingList 検索は拒否され、`AUTOINDEX` はそれらに `MAX_SIM*` メトリクスを選択しません。NULL のベクトルは検索に参加しません。要素単位で NULL を許容するサブフィールドまたはスカラー `ARRAY` サブフィールドでは、スカラーインデックスはサポートされていません。
 
 
-サポートされるインデックスタイプとメトリクスタイプのマトリックスについては、[Index StructArray Fields](./index-struct-array) を参照してください。
+サポートされているインデックスタイプとメトリクスタイプのマトリックスについては、[Index StructArray Fields](./index-struct-array) を参照してください。
 
 ## 検索の制限\{#search-limits}
 
@@ -190,7 +190,7 @@ StructArray のスカラーフィルタリングは、`element_filter` や `MATC
 
 | 制限 | 詳細 |
 | --- | --- |
-| ソースファイル形式 | JSON、JSONL、CSV、Parquet ファイルでは StructArray フィールドを扱うことができます。NumPy ファイルはトップレベルのフィールドごとに 1 ファイルを保持するため、StructArray データを提供できません。StructArray フィールドを含むコレクションには JSON、CSV、または Parquet ファイルを使用してください。ファイル形式については、[Prepare Source Data](./import-data-via-sdks#structarray-fields-in-source-files) を参照してください。 |
+| ソースファイル形式 | JSON、JSONL、CSV、Parquet ファイルは StructArray フィールドを保持できます。NumPy ファイルはトップレベルのフィールドごとに 1 つのファイルを保持し、StructArray データを提供できません。StructArray フィールドを含むコレクションには JSON、CSV、または Parquet ファイルを使用してください。ファイルの形式については、[Prepare Source Data](./use-bulkwriter#structarray-fields-in-source-files) を参照してください。 |
 | バックアップとスナップショットのインポート | バックアップの復元などの Binlog インポートと、スナップショットソースのインポートは、要素単位で NULL を許容するサブフィールドまたはスカラー `ARRAY` サブフィールドを含むコレクションでは拒否されます。 |
 
 ## クラスタータイプ別の StructArray 機能\{#structarray-features-across-cluster-types}

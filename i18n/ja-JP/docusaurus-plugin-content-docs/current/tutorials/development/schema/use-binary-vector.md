@@ -426,7 +426,7 @@ export indexParams='[
 
 上記の例では、`AUTOINDEX` インデックスタイプを使用して、`binary_vector` フィールドに `binary_vector_index` という名前のインデックスが作成されます。`metric_type` は `HAMMING` に設定されており、類似度の測定にハミング距離が使用されることを示します。
 
-Zilliz Cloud provides various インデックス types for a better ベクトル search experience. AUTOINDEX is a special インデックス type designed to smooth the learning curve of vector search. There are a lot of index types available for you to choose from. For details, refer to [Index Explained](./indexes).
+Zilliz Cloud は、より優れたベクトル検索エクスペリエンスを実現するために、さまざまなインデックスタイプを提供しています。AUTOINDEX は、ベクトル検索をスムーズに習得できるように設計された特別なインデックスタイプです。選択可能なインデックスタイプは多数あります。詳細については、[Index Explained](./autoindex-explained) を参照してください。
 
 さらに、Zilliz Cloud はバイナリベクトル用の他の類似度メトリクスもサポートしています。詳細については、[Metric Types](./search-metrics-explained) を参照してください。
 
@@ -1020,4 +1020,3 @@ curl --request POST \
 </Tabs>
 
 類似検索パラメータの詳細については、[Basic ANN Search](./single-vector-search) を参照してください。
-

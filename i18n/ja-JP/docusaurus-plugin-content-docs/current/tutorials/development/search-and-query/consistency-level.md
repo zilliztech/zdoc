@@ -1,21 +1,21 @@
 ---
 title: "整合性レベル | Cloud"
 slug: /consistency-level
-sidebar_label: "整合性レベル"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "分散ベクトルデータベースとして、Zilliz Cloud は読み取りおよび書き込み操作中に各ノードまたはレプリカが同じデータにアクセスできるようにするため、複数の整合性レベルを提供します。現在、サポートされている整合性レベルには Strong、Bounded、Eventually、Session があり、デフォルトで使用される整合性レベルは Bounded です。 | Cloud"
+description: "分散ベクトルデータベースとして、Milvus は読み取りおよび書き込み操作中に各ノードまたはレプリカが同じデータにアクセスできるようにするため、複数の整合性レベルを提供します。現在、サポートされている整合性レベルには Strong、Bounded、Eventually、Session があり、デフォルトで使用される整合性レベルは Bounded です。 | Cloud"
 type: origin
-token: Xx9EwWtekinLZfkWKqic37dDnFb
-sidebar_position: 21
 displayed_sidebar: default
+token: shared-consistency-level
+sidebar_label: "整合性レベル"
+sidebar_position: 21
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/reference/tune_consistency.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -25,45 +25,41 @@ import TabItem from '@theme/TabItem';
 
 ## 概要\{#overview}
 
-Zilliz Cloud は、ストレージと計算を分離したシステムです。このシステムでは、**DataNodes** がデータの永続化を担い、最終的に MinIO/S3. などの分散オブジェクトストレージに保存します。**QueryNodes** は Search などの計算タスクを処理します。これらのタスクでは、**バッチデータ** と **ストリーミングデータ** の両方を処理します。簡単に言うと、バッチデータはオブジェクトストレージにすでに保存されているデータとして理解でき、ストリーミングデータはまだオブジェクトストレージに保存されていないデータを指します。ネットワーク遅延のため、QueryNodes は最新のストリーミングデータを保持していないことがよくあります。追加の保護対策がない場合、ストリーミングデータに対して Search を直接実行すると、未コミットのデータポイントが多数失われ、検索結果の精度に影響する可能性があります。
+Zilliz Cloud は、ストレージと計算を分離したシステムです。**ストリーミングノード**は、すべての書き込み操作を Write-Ahead Log（WAL）に追加し、**増加中のデータ**（WAL 内にまだ存在し、まだ永続化されていないデータ）を保持します。リカバリプロセスは、増加中のデータを **履歴データ**（MinIO/S3), などのオブジェクトストレージに永続化されたシール済みセグメント）に変換し、このデータは**クエリノード**によって提供されます。各検索またはクエリリクエストは、コレクションの WAL をホストするストリーミングノード上の**クエリデリゲーター**によって受信されます。デリゲーターはクエリプランを生成し、増加中のデータ部分をローカルで実行し、履歴データ部分を関連するクエリノードに転送し、結果をマージしてから返します。詳細は、[Streaming Service](https://milvus.io/docs/streaming_service.md) を参照してください。
 
-![UlOJwpWuKhj5LAbGSp9cwMFznEb](https://zdoc-images.s3.us-west-2.amazonaws.com/UlOJwpWuKhj5LAbGSp9cwMFznEb.png)
+整合性保証を提供するため、Zilliz Cloud は各メッセージに、WAL 内での順序を決定する Timestamp Oracle（TSO）タイムスタンプを割り当て、データメッセージとともに同期タイムスタンプを WAL に継続的に挿入します。同期タイムスタンプ（syncTs）を受信するたびに、それが ServiceTime として記録されます。これは、その ServiceTime より前のすべてのデータがクエリから参照可能であることを意味します。ServiceTime に基づいて、Zilliz Cloud は、整合性と可用性に関するさまざまなユーザー要件を満たす保証タイムスタンプ（GuaranteeTs）を提供します。ユーザーは、Search リクエストで GuaranteeTs を指定することにより、指定した時点より前のデータを検索範囲に含める必要があることをデリゲーターに通知できます。
 
-上図に示すように、QueryNodes は Search リクエストを受信すると、ストリーミングデータとバッチデータの両方を同時に受け取ることができます。ただし、ネットワーク遅延のため、QueryNodes が取得するストリーミングデータは不完全な場合があります。
+![ServiceTime と GuaranteeTs](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/236720f4074eaf7014e18f6e3120457d11f052306b226413be304b5347181ecb.png)
 
-この問題に対処するため、Zilliz Cloud はデータキュー内の各レコードにタイムスタンプを付与し、同期タイムスタンプをデータキューに継続的に挿入します。同期タイムスタンプ（syncTs）を受信するたびに、QueryNodes はそれを ServiceTime として設定します。これは、QueryNodes がその ServiceTime より前のすべてのデータを参照できることを意味します。ServiceTime に基づいて、Zilliz Cloud は、整合性と可用性に関するさまざまなユーザー要件を満たす保証タイムスタンプ（GuaranteeTs）を提供できます。ユーザーは、Search リクエストで GuaranteeTs を指定することにより、指定した時点より前のデータを検索範囲に含める必要があることを QueryNodes に伝えることができます。
-
-![Owddb7D3Fo8zyFxJgWWcZCxanIf](https://zdoc-images.s3.us-west-2.amazonaws.com/owddb7d3fo8zyfxjgwwczcxanif.png "Owddb7D3Fo8zyFxJgWWcZCxanIf")
-
-上図に示すように、GuaranteeTs が ServiceTime より小さい場合、指定した時点より前のすべてのデータがディスクに完全に書き込まれていることを意味し、QueryNodes は Search 操作をただちに実行できます。GuaranteeTs が ServiceTime より大きい場合、QueryNodes は ServiceTime が GuaranteeTs を超えるまで待機してから Search 操作を実行する必要があります。
+上図に示すように、GuaranteeTs が ServiceTime より小さい場合、指定した時点より前のすべてのデータがすでに参照可能であることを意味し、検索はすぐに実行できます。GuaranteeTs が ServiceTime より大きい場合、検索は、ServiceTime が GuaranteeTs を超えるまで待機してから実行する必要があります。
 
 ユーザーは、クエリの精度とクエリのレイテンシーの間でトレードオフを行う必要があります。整合性の要件が高く、クエリのレイテンシーに敏感でない場合は、GuaranteeTs をできるだけ大きな値に設定できます。検索結果をすばやく取得したい場合や、クエリの精度に対してより寛容な場合は、GuaranteeTs をより小さな値に設定できます。
 
-![Y9YabwvmjoWMXhxt9kRc8Atmnid](https://zdoc-images.s3.us-west-2.amazonaws.com/y9yabwvmjowmxhxt9krc8atmnid.png "Y9YabwvmjoWMXhxt9kRc8Atmnid")
+![Consistency Level Illustrated](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/49bc49b32d2a6055a69755786b91ef06d8b64ed5e0e4516496e9bea8d83be688.png)
 
 Zilliz Cloud は、GuaranteeTs が異なる 4 種類の整合性レベルを提供します。
 
 - **Strong**
 
-    最新のタイムスタンプを GuaranteeTs として使用し、QueryNodes は ServiceTime が GuaranteeTs を満たすまで待機してから Search リクエストを実行する必要があります。
+    最新のタイムスタンプが GuaranteeTs として使用され、検索は、ServiceTime が GuaranteeTs を満たすまで待機してから実行する必要があります。
 
 - **Eventual**
 
-    整合性チェックを回避するために、GuaranteeTs は 1 などの極めて小さな値に設定され、QueryNodes はすべてのバッチデータに対して Search リクエストをただちに実行できます。
+    GuaranteeTs は、1 などの極めて小さな値に設定され、整合性チェックを回避して、検索が現在参照可能なデータに対してすぐに実行されるようにします。
 
 - **Bounded Staleness**
 
-    GuaranteeTs は最新のタイムスタンプより前の時点に設定され、QueryNodes が一定のデータ損失を許容して検索を実行できるようにします。
+    GuaranteeTs は、最新のタイムスタンプより前の時点に設定されるため、検索は、最近の一部のデータがまだ参照可能でなくても許容して実行されます。
 
 - **Session**
 
-    クライアントがデータを挿入した最新の時点を GuaranteeTs として使用し、QueryNodes がクライアントによって挿入されたすべてのデータに対して検索を実行できるようにします。
+    クライアントがデータを挿入した最新の時点が GuaranteeTs として使用され、検索がクライアントによって挿入されたすべてのデータを対象にできるようにします。
 
 Zilliz Cloud は、デフォルトの整合性レベルとして Bounded Staleness を使用します。GuaranteeTs を指定しない場合、最新の ServiceTime が GuaranteeTs として使用されます。
 
 ## 整合性レベルの設定\{#set-consistency-level}
 
-コレクションを作成するとき、および検索やクエリを実行するときに、異なる整合性レベルを設定できます。検索またはクエリで整合性レベルを指定しない場合、コレクション作成時に指定した整合性レベルが適用されます。
+整合性レベルは、コレクションの作成時に設定するか、コレクションの作成後に変更するか、個々の検索およびクエリでオーバーライドできます。
 
 ### コレクション作成時に整合性レベルを設定する\{#set-consistency-level-upon-creating-collection}
 
@@ -272,7 +268,7 @@ client.create_collection(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include <iostream>
 #include "milvus/MilvusClientV2.h"
 
@@ -450,9 +446,72 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 `consistency_level` パラメーターに指定できる値は、`Strong`、`Bounded`、`Eventually`、`Session` です。
+
+### コレクションの整合性レベルを変更する\{#alter-the-collection-consistency-level}
+
+既存のコレクションの `consistency_level` プロパティを変更することで、そのコレクションの整合性レベルを変更できます。新しいレベルは、独自の整合性レベルを指定していない、そのコレクションに対する後続の検索およびクエリに適用されます。また、変更してもコレクションをリリースする必要はありません。以下のコード例では、整合性レベルを **Eventually** に変更しています。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+client.alter_collection_properties(
+    collection_name="my_collection",
+    # highlight-next-line
+    properties={"consistency_level": "Eventually"}
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+AlterCollectionPropertiesReq alterCollectionReq = AlterCollectionPropertiesReq.builder()
+        .collectionName("my_collection")
+        // highlight-next-line
+        .property("consistency_level", "Eventually")
+        .build();
+client.alterCollectionProperties(alterCollectionReq);
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+err = client.AlterCollectionProperties(ctx, milvusclient.NewAlterCollectionPropertiesOption("my_collection").WithProperty("consistency_level", "Eventually"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/alter_properties" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "my_collection",
+    "properties": {
+        "consistency_level": "Eventually"
+    }
+}'
+```
+
+</TabItem>
+
+</Tabs>
 
 ### Search で整合性レベルを設定する\{#set-consistency-level-in-search}
 
@@ -533,7 +592,7 @@ client.search(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<float> query_vector = {0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592};
 auto request = milvus::SearchRequest()
                            .WithCollectionName("my_collection")
@@ -604,6 +663,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 このパラメーターは、ハイブリッド検索および search iterator でも使用できます。`consistency_level` パラメーターに指定できる値は、`Strong`、`Bounded`、`Eventually`、`Session` です。
@@ -680,7 +740,7 @@ client.query(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::QueryRequest()
                        .WithCollectionName("my_collection")
                        .WithFilter(R"(color like "red%")")
@@ -746,6 +806,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 このパラメーターは query iterator でも使用できます。`consistency_level` パラメーターに指定できる値は、`Strong`、`Bounded`、`Eventually`、`Session` です。
