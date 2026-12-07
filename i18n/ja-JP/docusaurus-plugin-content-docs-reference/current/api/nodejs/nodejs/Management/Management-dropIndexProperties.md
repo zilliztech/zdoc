@@ -47,42 +47,6 @@ await milvusClient.dropIndexProperties({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    The name of the データベース that holds the target コレクション.
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of an existing コレクション.
-
-- **index_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the target インデックス.
-
-- **properties** (*string[]*) -
-
-    **[REQUIRED]**
-
-    The names of the インデックス properties to reset. Possible properties are as follows:
-
-    - **mmap.enabled** -
-
-        指定したインデックスに対して mmap を有効にするかどうかです。これを `True` に設定すると、指定したインデックスがディスクにオフロードされます。詳細は、[Mmap-enabled Data Storage](https://milvus.io/docs/mmap.md) を参照してください。
-
-- **timeout** (number) -
-
-    この操作のタイムアウト時間。これを **None** に設定すると、レスポンスが返るかエラーが発生した時点でこの操作はタイムアウトします。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     The name of the データベース that holds the target コレクション.
@@ -113,8 +77,6 @@ await milvusClient.dropIndexProperties({
 
     この操作のタイムアウト時間。これを **None** に設定すると、レスポンスが返るかエラーが発生した時点でこの操作はタイムアウトします。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise\<ResStatus\>*
@@ -131,24 +93,6 @@ await milvusClient.dropIndexProperties({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    操作結果を示すコード。この操作が成功した場合は **0** のままです。
-
-- **error_code** (*string* | *number*) -
-
-    発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。 
-
-- **reason** (*string*) - 
-
-    報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     操作結果を示すコード。この操作が成功した場合は **0** のままです。
@@ -161,7 +105,6 @@ await milvusClient.dropIndexProperties({
 
     報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 
@@ -181,3 +124,4 @@ const dropIndexPropertiesReq = {
 const res = await milvusClient.dropIndexProperties(dropIndexPropertiesReq);
 console.log(res);
 ```
+

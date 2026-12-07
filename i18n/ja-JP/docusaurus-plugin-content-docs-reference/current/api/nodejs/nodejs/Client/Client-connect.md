@@ -41,31 +41,18 @@ connect(sdkVersion: string)
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **sdkVersion** (*string*) -
-
-    **[必須]**
-
-    Node.js SDK のバージョン。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **sdkVersion** (*string*)
 
     **[必須]**
 
     Node.js SDK のバージョン。
 
-</NextChannel>
-
 **戻り値:**
 
 *void*
 
 このメソッドは何も返しません。
+
 
 **例外:**
 
@@ -78,3 +65,4 @@ connect(sdkVersion: string)
 ```javascript
 connect('2.3.5')
 ```
+

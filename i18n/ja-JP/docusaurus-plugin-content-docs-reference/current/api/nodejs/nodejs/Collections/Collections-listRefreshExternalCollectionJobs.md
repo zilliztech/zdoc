@@ -46,24 +46,6 @@ await milvusClient.listRefreshExternalCollectionJobs({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-コレクション名でフィルターするためのオプションです。
-
-- **db_name** (*string*) -
-データベース名でフィルターするためのオプションです。
-
-- **timeout** (*number*) -
-RPC の実行を許可する時間をミリ秒単位で指定するオプションです。undefined に設定した場合、クライアントはサーバーが応答するかエラーが発生するまで待機し続けます。デフォルトは undefined です。
-
-- **client_request_id** (*string*) -
-リクエスト追跡用のトレース ID です。任意です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 コレクション名でフィルターするためのオプションです。
 
@@ -75,8 +57,6 @@ RPC の実行を許可する時間をミリ秒単位で指定するオプショ�
 
 - **client_request_id** (*string*)
 リクエストの追跡と、ログまたはトレースの関連付けに使用する、呼び出し元が指定する任意の ID です。SDK はこれを `client-request-id` gRPC メタデータヘッダーとして送信し、自動生成することはありません。リクエストごとに UUID などの一意の値を使用してください。OpenTelemetry の trace-ID 形式（32 文字の小文字の 16 進数）の値は、クライアントのテレメトリーでもトレース ID として使用されます。
-
-</NextChannel>
 
 **戻り値:**
 
@@ -93,40 +73,9 @@ RPC の実行を許可する時間をミリ秒単位で指定するオプショ�
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **jobs** (*[RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo)[]*) -
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **jobs** (*[RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo)[]*)
 
-</NextChannel>
-
 要求されたデータベースとコレクションのフィルターに一致するリフレッシュジョブのリストです。[RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo) のフィールドリファレンス全体については、`getRefreshExternalCollectionProgress()` のドキュメントを参照してください。
-
-<NextChannel action="exclude">
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作の結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示します。この操作が成功した場合は空の文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **ResStatus**
 **ResStatus** オブジェクトです。
@@ -143,7 +92,6 @@ RPC の実行を許可する時間をミリ秒単位で指定するオプショ�
 
         報告されたエラーの理由を示します。この操作が成功した場合は空の文字列のままです。
 
-</NextChannel>
 
 **例外:**
 

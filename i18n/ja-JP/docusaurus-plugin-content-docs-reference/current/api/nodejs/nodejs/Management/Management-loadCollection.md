@@ -50,48 +50,6 @@ await milvusClient.loadCollection({
 
 **パラメータ:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    対象のコレクションを保持するデータベースの名前。
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    コレクションの名前。
-
-- **refresh** (*boolean*) -
-
-    すでにロードされたコレクションのロードステータスを更新するかどうか。
-
-- **replica_number** (*number*) -
-
-    ロードするコレクションのレプリカ数。
-
-- **resource_groups** (*string[]*) -
-
-    ロードされたコレクションを保持するリソースグループの名前。
-
-- **load_fields** (*string[]*) -
-
-    ロードするフィールド名の一覧。指定しない場合は、すべてのフィールドがロードされます。
-
-- **skip_load_dynamic_field** (*boolean*) -
-
-    動的フィールドのロードをスキップするかどうか。
-
-- **timeout** (*number*) -
-
-    この操作のタイムアウト時間。 
-
-    これを **None** に設定すると、いずれかのレスポンスが返るか、エラーが発生した時点でこの操作はタイムアウトします。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     対象のコレクションを保持するデータベースの名前。
@@ -128,8 +86,6 @@ await milvusClient.loadCollection({
 
     これを **None** に設定すると、いずれかのレスポンスが返るか、エラーが発生した時点でこの操作はタイムアウトします。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise\<ResStatus\>*
@@ -146,24 +102,6 @@ await milvusClient.loadCollection({
 
 **パラメータ:**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    操作結果を示すコード。この操作が成功した場合は **0** のままです。
-
-- **error_code** (*string* | *number*) -
-
-    発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。 
-
-- **reason** (*string*) - 
-
-    報告されたエラーの理由を示す内容。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     操作結果を示すコード。この操作が成功した場合は **0** のままです。
@@ -176,7 +114,6 @@ await milvusClient.loadCollection({
 
     報告されたエラーの理由を示す内容。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 
@@ -193,3 +130,4 @@ const milvusClient = new MilvusClient({
 });
  const resStatus = await milvusClient.loadCollection({ collection_name: 'my_collection' });
 ```
+

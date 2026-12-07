@@ -56,32 +56,6 @@ dropCollectionFunction({
 
 **パラメータ:**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the コレクション containing the function to remove.
-
-- **function_name** (*string*) -
-
-    **[REQUIRED]**
-
-    削除する関数の名前。
-
-- **db_name** (*string*) -
-
-    The name of the データベース where the コレクション resides. Optional.
-
-- **timeout** (*number*) -
-
-    この操作のタイムアウト時間（ミリ秒）。オプションです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[REQUIRED]**
@@ -101,8 +75,6 @@ dropCollectionFunction({
 - **timeout** (*number*)
 
     この操作のタイムアウト時間（ミリ秒）。オプションです。
-
-</NextChannel>
 
 **戻り値:**
 

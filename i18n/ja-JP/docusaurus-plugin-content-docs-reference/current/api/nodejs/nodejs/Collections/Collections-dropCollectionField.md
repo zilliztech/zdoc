@@ -45,34 +45,6 @@ await milvusClient.dropCollectionField({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    フィールドを保持するコレクションの名前です。
-
-- **field_name** (*string*) -
-
-    削除するフィールドの名前です。`field_name` または `field_id` のいずれか一方を指定してください。両方は指定できません。
-
-- **field_id** (*number* | *string*) -
-
-    削除するフィールドの ID です。`field_name` または `field_id` のいずれか一方を指定してください。両方は指定できません。
-
-- **db_name** (*string*) -
-
-    コレクションが存在するデータベースの名前です。
-
-- **timeout** (*number*) -
-
-    この操作のタイムアウト時間（ミリ秒）です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[REQUIRED]**
@@ -94,8 +66,6 @@ await milvusClient.dropCollectionField({
 - **timeout** (*number*)
 
     この操作のタイムアウト時間（ミリ秒）です。
-
-</NextChannel>
 
 **戻り値:**
 

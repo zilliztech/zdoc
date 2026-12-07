@@ -47,36 +47,6 @@ await milvusClient.alterDatabase({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    **[REQUIRED]**
-
-    データベースの名前。
-
-- **db_id** (*string*) -
-
-    変更するデータベースの ID。任意です。
-
-- **properties** (*object*) -
-
-    **[REQUIRED]**
-
-    設定するプロパティのオブジェクト（例: データベースの resource group を設定するには `{ "database.resource_groups": "rg1" }`）。
-
-- **delete_keys** (*string[]*) -
-
-    削除するプロパティキー。任意です。
-
-- **timeout** (*number*) -
-
-    ミリ秒単位の RPC タイムアウト。任意です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     **[REQUIRED]**
@@ -100,8 +70,6 @@ await milvusClient.alterDatabase({
 - **timeout** (*number*)
 
     ミリ秒単位の RPC タイムアウト。任意です。
-
-</NextChannel>
 
 **RETURNS:**
 

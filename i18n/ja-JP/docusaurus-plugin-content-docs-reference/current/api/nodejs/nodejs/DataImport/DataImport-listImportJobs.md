@@ -46,30 +46,6 @@ await milvusClient.listImportJobs({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **collectionName** (*string*) -
-
-    **[必須]**
-
-    対象のコレクション名を指定します。
-
-- **dbName** (*string*) -
-
-    データベース名を指定します。
-
-- **projectId** (*string*) -
-
-    Zilliz Cloud プロジェクトの ID です。任意です。
-
-- **regionId** (*string*) -
-
-    Zilliz Cloud リージョンの ID です。任意です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collectionName** (*string*)
 
     **[必須]**
@@ -88,8 +64,6 @@ await milvusClient.listImportJobs({
 
     Zilliz Cloud リージョンの ID です。任意です。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise&lt;HttpImportListResponse&gt;*
@@ -97,24 +71,6 @@ await milvusClient.listImportJobs({
 このメソッドは、**HttpImportListResponse** オブジェクトに解決される promise を返します。
 
 **パラメーター:**
-
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    HTTP API のレスポンスコードを指定します。
-
-- **data.records** (*ImportJobType[]*) -
-
-    コレクション名、ジョブ ID、進行状況、および状態を含むインポートジョブを一覧表示します。
-
-- **message** (*string*) -
-
-    レスポンスメッセージを指定します。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **code** (*number*)
 
@@ -128,7 +84,6 @@ await milvusClient.listImportJobs({
 
     レスポンスメッセージを指定します。
 
-</NextChannel>
 
 **例外:**
 

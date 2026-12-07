@@ -43,25 +43,11 @@ await milvusClient.useDatabase({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    使用するデータベースの名前。
-
-    指定した名前のデータベースが存在している必要があります。存在しない場合は、例外が発生します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     使用するデータベースの名前。
 
     指定した名前のデータベースが存在している必要があります。存在しない場合は、例外が発生します。
-
-</NextChannel>
 
 **戻り値:**
 
@@ -78,20 +64,6 @@ await milvusClient.useDatabase({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **error_code** (*string* | *number*) -
-
-    発生したエラーを示すエラーコードです。この操作が成功した場合、**Success** のままになります。 
-
-- **reason** (*string*) - 
-
-    報告されたエラーの理由を示します。この操作が成功した場合、空文字列のままになります。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **error_code** (*string* | *number*)
 
     発生したエラーを示すエラーコードです。この操作が成功した場合、**Success** のままになります。 
@@ -100,7 +72,6 @@ await milvusClient.useDatabase({
 
     報告されたエラーの理由を示します。この操作が成功した場合、空文字列のままになります。
 
-</NextChannel>
 
 **例外:**
 

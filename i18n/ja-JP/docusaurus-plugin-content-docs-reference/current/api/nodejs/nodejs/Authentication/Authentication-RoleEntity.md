@@ -31,20 +31,6 @@ export type RoleEntity = { name: string; description?: string };
 
 **フィールド:**
 
-<NextChannel action="exclude">
-
-- **name** (*string*) -
-
-    ロールの名前です。
-
-- **description** (*string*) -
-
-    ロールの省略可能な説明です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **name** (*string*)
 
     ロールの名前です。
@@ -52,8 +38,6 @@ export type RoleEntity = { name: string; description?: string };
 - **description** (*string*)
 
     ロールの省略可能な説明です。
-
-</NextChannel>
 
 ## 例\{#example}
 
@@ -71,3 +55,4 @@ const res = await milvusClient.listGrants({
 
 console.log(res.entities.map(entity => entity.role)); // RoleEntity[]
 ```
+

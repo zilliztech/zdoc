@@ -31,21 +31,9 @@ export type User = { name: string };
 
 **フィールド:**
 
-<NextChannel action="exclude">
-
-- **name** (*string*) -
-
-    ユーザー名です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **name** (*string*)
 
     ユーザー名です。
-
-</NextChannel>
 
 ## 例\{#example}
 
@@ -63,3 +51,4 @@ const res = await milvusClient.describeUser({
 
 console.log(res.results[0]?.user); // User
 ```
+

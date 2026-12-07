@@ -42,22 +42,6 @@ await milvusClient.getCompactionStateWithPlans({
 
 **パラメーター：**
 
-<NextChannel action="exclude">
-
-- **compactionID** (*number | string*) -
-
-    **[必須]**
-
-    `compact()` によって返される Compaction 操作の ID です。
-
-- **timeout** (*number*) -
-
-    RPC タイムアウト（ミリ秒単位）。省略可能です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **compactionID** (*number | string*)
 
     **[必須]**
@@ -67,8 +51,6 @@ await milvusClient.getCompactionStateWithPlans({
 - **timeout** (*number*)
 
     RPC タイムアウト（ミリ秒単位）。省略可能です。
-
-</NextChannel>
 
 **戻り値：**
 
@@ -86,51 +68,9 @@ await milvusClient.getCompactionStateWithPlans({
 
 **パラメーター：**
 
-<NextChannel action="exclude">
-
-- **state** (*[CompactionState](./Management-CompactionState)*) -
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **state** (*[CompactionState](./Management-CompactionState)*)
 
-</NextChannel>
-
 Compaction の集約状態です。指定できる値は **UndefiedState**、**Executing**、**Completed** です。
-
-<NextChannel action="exclude">
-
-- **mergeInfos** (*\{ sources: string[], target: string }[]*) -
-Compaction によって送信されるマージプランのリストです。
-
-    - **sources** (*string[]*) -
-
-        マージ対象のセグメント ID です。
-
-    - **target** (*string*) -
-
-        マージによって生成される新しいセグメント ID です。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコードです。この操作が成功した場合、この値は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合、この値は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示します。この操作が成功した場合、この値は空の文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **mergeInfos** (*\{ sources: string[], target: string }[]*)
 Compaction によって送信されるマージプランのリストです。
@@ -158,7 +98,6 @@ Compaction によって送信されるマージプランのリストです。
 
         報告されたエラーの理由を示します。この操作が成功した場合、この値は空の文字列のままです。
 
-</NextChannel>
 
 **例外：**
 

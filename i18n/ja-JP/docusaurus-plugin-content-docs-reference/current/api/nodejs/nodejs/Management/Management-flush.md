@@ -53,28 +53,6 @@ await milvusClient.flush({
 
 **パラメータ:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    対象のコレクションが属する対象データベースの名前。
-
-- **collection_names** (*string[]*) -
-
-    **[必須]**
-
-    対象のコレクション名のリスト。
-
-- **timeout** (*number*)  
-
-    この操作のタイムアウト時間。 
-
-    これを **None** に設定すると、何らかの応答が到着するかエラーが発生した時点で、この操作はタイムアウトします。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     対象のコレクションが属する対象データベースの名前。
@@ -91,26 +69,11 @@ await milvusClient.flush({
 
     これを **None** に設定すると、何らかの応答が到着するかエラーが発生した時点で、この操作はタイムアウトします。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise&lt;FlushResult&gt;*
 
 このメソッドは、**FlushResult** オブジェクトに解決される promise を返します。
-
-<NextChannel action="exclude">
-
-```javascript
-{
-    coll_segIDs: Record<string, { data: number[] }>,
-    status:  ResStatus
-}
-```
-
-</NextChannel>
-
-<NextChannel action="include">
 
 ```javascript
 {
@@ -120,33 +83,7 @@ await milvusClient.flush({
 }
 ```
 
-</NextChannel>
-
 **パラメータ:**
-
-<NextChannel action="exclude">
-
-- **coll_segIDs** (*Record&lt;string, \{ data: number[] }&gt;*) -
-コレクション名から、この flush によってシールされたセグメント ID へのマッピングです。返された ID を `getFlushState()` とともに使用して、永続化を確認します。
-
-- **ResStatus**
-**ResStatus** オブジェクト。
-
-    - **code** (*number*) -
-
-        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **coll_segIDs** (*Record&lt;string, \{ data: number[] }&gt;*)
 コレクション名から、この flush によってシールされたセグメント ID へのマッピングです。返された ID を `getFlushState()` とともに使用して、永続化を確認します。
@@ -169,7 +106,6 @@ await milvusClient.flush({
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 
@@ -188,3 +124,4 @@ const flushStatus = await milvusClient.flush({
     collection_names: ['my_collection'],
 });
 ```
+

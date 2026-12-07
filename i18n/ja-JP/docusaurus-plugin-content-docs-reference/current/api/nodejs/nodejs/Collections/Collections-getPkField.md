@@ -46,30 +46,6 @@ getPkField({
 
 **パラメータ:**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    コレクションの名前。
-
-- **db_name** (*string*) -
-
-    対象のコレクションを保持するデータベースの名前。
-
-- **cache** (*boolean*) -
-
-    キャッシュされたコレクションの説明を使用するかどうか。オプションです。
-
-- **timeout** (*number*) -
-
-    ミリ秒単位の RPC タイムアウト。オプションです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[REQUIRED]**
@@ -88,13 +64,12 @@ getPkField({
 
     ミリ秒単位の RPC タイムアウト。オプションです。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise&lt;FieldSchema&gt;*
 
 名前、データ型、フィールド ID、その他のプロパティを含む、主キー フィールドの完全なフィールド スキーマ オブジェクトです。
+
 
 **例外:**
 

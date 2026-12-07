@@ -34,16 +34,6 @@ export type OrderByFields = string | OrderByField[];
 
 **フィールド:**
 
-<NextChannel action="exclude">
-
-- **OrderByField** (*OrderByField*) -
-
-    order-by フィールドのエントリを 1 つ表します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **OrderByField** (*OrderByField*)
 
     order-by フィールドのエントリを 1 つ表します。フィールド名の文字列、または次のメンバーを含むオブジェクトのいずれかです。
@@ -55,8 +45,6 @@ export type OrderByFields = string | OrderByField[];
     - **order** (*OrderByOrder*)
 
         並べ替え順序です。指定できる値は `asc`、`desc`、`ascending`、`descending` です。
-
-</NextChannel>
 
 ## Example\{#example}
 
@@ -75,3 +63,4 @@ const res = await milvusClient.search({
     order_by_fields: [{ field: 'age', order: 'desc' }], // OrderByFields
 });
 ```
+

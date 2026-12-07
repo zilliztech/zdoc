@@ -47,28 +47,6 @@ listAliases({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    The name of the データベース that holds the target コレクション.
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of an existing コレクション.
-
-- **timeout** (*number*) -
-
-    この操作のタイムアウト時間。 
-
-    これを **None** に設定すると、レスポンスが返されるかエラーが発生した時点でこの操作はタイムアウトします。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     The name of the データベース that holds the target コレクション.
@@ -84,8 +62,6 @@ listAliases({
     この操作のタイムアウト時間。 
 
     これを **None** に設定すると、レスポンスが返されるかエラーが発生した時点でこの操作はタイムアウトします。
-
-</NextChannel>
 
 **戻り値:**
 
@@ -103,36 +79,6 @@ listAliases({
 ```
 
 **PARAMETERS:**
-
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-一覧表示されたエイリアスを所有するデータベースです。
-
-- **aliases** (*string[]*) -
-リクエストされたコレクションを指すすべてのエイリアスの一覧です。
-
-- **collection_name** (*string*) -
-一覧表示されたエイリアスが指すコレクション名です。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコード。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **db_name** (*string*)
 一覧表示されたエイリアスを所有するデータベースです。
@@ -158,7 +104,6 @@ listAliases({
 
         報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 
@@ -175,3 +120,4 @@ const milvusClient = new MilvusClient({
 });
 const res = await milvusClient.listAliases({ collection_name: 'my_collection' });
 ```
+

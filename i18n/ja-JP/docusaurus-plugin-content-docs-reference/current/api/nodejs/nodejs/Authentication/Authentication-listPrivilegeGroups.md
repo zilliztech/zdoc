@@ -64,48 +64,9 @@ await milvusClient.listPrivilegeGroups(data?)
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **privilege_groups** (*[PrivelegeGroup](./Authentication-PrivelegeGroup)[]*) -
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **privilege_groups** (*[PrivelegeGroup](./Authentication-PrivelegeGroup)[]*)
 
-</NextChannel>
-
 現在の Milvus インスタンスで定義されている特権グループのリストです。
-
-<NextChannel action="exclude">
-
-    - **group_name** (*string*) -
-
-        特権グループの名前です。
-
-    - **privileges** (*[PrivilegeEntity](./Authentication-PrivilegeEntity)[]*) -
-
-        グループに含まれる特権です。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコードです。この操作が成功した場合、**0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合、**Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示します。この操作が成功した場合、空の文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
     - **group_name** (*string*)
 
@@ -130,7 +91,6 @@ await milvusClient.listPrivilegeGroups(data?)
 
         報告されたエラーの理由を示します。この操作が成功した場合、空の文字列のままです。
 
-</NextChannel>
 
 **例外:**
 
@@ -143,3 +103,4 @@ await milvusClient.listPrivilegeGroups(data?)
 ```javascript
 await milvusClient.listPrivilegeGroups();
 ```
+

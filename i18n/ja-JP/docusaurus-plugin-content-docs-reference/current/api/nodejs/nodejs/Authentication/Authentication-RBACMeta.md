@@ -37,28 +37,6 @@ export type RBACMeta = {
 
 **フィールド:**
 
-<NextChannel action="exclude">
-
-- **users** (**[User](./Authentication-User)[]**) -
-
-    すべてのユーザーです。[User](./Authentication-User) を参照してください。
-
-- **roles** (**[RoleEntity](./Authentication-RoleEntity)[]**) -
-
-    すべてのロールです。[RoleEntity](./Authentication-RoleEntity) を参照してください。
-
-- **grants** (**[GrantEntity](./Authentication-GrantEntity)[]**) -
-
-    すべての権限付与です。[GrantEntity](./Authentication-GrantEntity) を参照してください。
-
-- **privilege_groups** (**[PrivelegeGroup](./Authentication-PrivelegeGroup)[]**) -
-
-    すべての権限グループです。[PrivelegeGroup](./Authentication-PrivelegeGroup) を参照してください。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **users** (**[User](./Authentication-User)[]**)
 
     すべてのユーザーです。[User](./Authentication-User) を参照してください。
@@ -74,8 +52,6 @@ export type RBACMeta = {
 - **privilege_groups** (**[PrivelegeGroup](./Authentication-PrivelegeGroup)[]**)
 
     すべての権限グループです。[PrivelegeGroup](./Authentication-PrivelegeGroup) を参照してください。
-
-</NextChannel>
 
 ## 例\{#example}
 
@@ -93,3 +69,4 @@ await milvusClient.restoreRBAC({
     RBAC_meta: res.RBAC_meta, // RBACMeta
 });
 ```
+

@@ -45,21 +45,6 @@ await milvusClient.flushAllSync({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-データベースの名前です。任意です。
-
-- **timeout** (*number*) -
-RPC の実行を許可する時間をミリ秒単位で指定するオプションです。undefined に設定した場合、クライアントはサーバーが応答するかエラーが発生するまで待機し続けます。デフォルトは undefined です。
-
-- **client_request_id** (*string*) -
-リクエスト追跡用のトレース ID です。任意です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 データベースの名前です。任意です。
 
@@ -68,8 +53,6 @@ RPC の実行を許可する時間をミリ秒単位で指定するオプショ�
 
 - **client_request_id** (*string*)
 リクエストの追跡やログまたはトレースの関連付けに使用する、呼び出し元が指定する任意の ID です。SDK はこれを `client-request-id` gRPC メタデータヘッダーとして送信し、自動生成することはありません。リクエストごとに UUID などの一意の値を使用してください。OpenTelemetry のトレース ID 形式（32 文字の小文字 16 進数）の値は、クライアントテレメトリーでもトレース ID として使用されます。
-
-</NextChannel>
 
 **戻り値:**
 
@@ -85,30 +68,6 @@ RPC の実行を許可する時間をミリ秒単位で指定するオプショ�
 ```
 
 **パラメーター:**
-
-<NextChannel action="exclude">
-
-- **flushed** (*boolean*) -
-flush-all 操作が完全に完了したかどうかを示します。`flushAllSync()` は完了するまでブロックするため、成功した場合、この値は **true** です。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **flushed** (*boolean*)
 flush-all 操作が完全に完了したかどうかを示します。`flushAllSync()` は完了するまでブロックするため、成功した場合、この値は **true** です。
@@ -128,7 +87,6 @@ flush-all 操作が完全に完了したかどうかを示します。`flushAllS
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 

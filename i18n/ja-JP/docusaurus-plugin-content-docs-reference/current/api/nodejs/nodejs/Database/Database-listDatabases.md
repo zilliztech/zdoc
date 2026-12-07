@@ -43,25 +43,11 @@ await milvusClient.listDatabases({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **timeout** (*number*) -
-
-    この操作のタイムアウト時間。 
-
-    これを **None** に設定すると、何らかのレスポンスが到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **timeout** (*number*)
 
     この操作のタイムアウト時間。 
 
     これを **None** に設定すると、何らかのレスポンスが到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
-
-</NextChannel>
 
 **戻り値:**
 
@@ -79,36 +65,6 @@ await milvusClient.listDatabases({
 ```
 
 **PARAMETERS:**
-
-<NextChannel action="exclude">
-
-- **db_names** (*string[]*) -
-現在の Milvus インスタンスで定義されているデータベース名のリストです。
-
-- **db_ids** (*string[]*) -
-**db_names** と同じ順序の、データベースの内部識別子です。
-
-- **created_timestamp** (*string[]*) -
-**db_names** と同じ順序の、データベースの作成タイムスタンプです。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコード。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **db_names** (*string[]*)
 現在の Milvus インスタンスで定義されているデータベース名のリストです。
@@ -134,7 +90,6 @@ await milvusClient.listDatabases({
 
         報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 

@@ -41,25 +41,11 @@ const session = milvusClient.session('cluster-a')
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **clusterId** (*string*) -
-
-    **[REQUIRED]**
-
-    Target クラスター ID used for routing DQL requests.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **clusterId** (*string*)
 
     **[REQUIRED]**
 
     Target クラスター ID used for routing DQL requests.
-
-</NextChannel>
 
 **RETURNS:**
 

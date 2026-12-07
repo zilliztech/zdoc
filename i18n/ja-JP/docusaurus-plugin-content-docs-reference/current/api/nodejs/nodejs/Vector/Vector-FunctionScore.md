@@ -36,20 +36,6 @@ export interface FunctionScore {
 
 **フィールド：**
 
-<NextChannel action="exclude">
-
-- **functions** (*FunctionObject[]*) -
-
-    検索結果に適用される関数です。[FunctionObject](./Collections-FunctionObject) を参照してください。
-
-- **params** (*keyValueObj*) -
-
-    関数スコア再ランキング用の追加パラメーターです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **functions** (*FunctionObject[]*)
 
     検索結果に適用される関数です。[FunctionObject](./Collections-FunctionObject) を参照してください。
@@ -57,8 +43,6 @@ export interface FunctionScore {
 - **params** (*keyValueObj*)
 
     関数スコア再ランキング用の追加パラメーターです。
-
-</NextChannel>
 
 ## 例\{#example}
 
@@ -88,3 +72,4 @@ const res = await milvusClient.search({
     },
 });
 ```
+

@@ -42,48 +42,6 @@ export interface RestoreSnapshotJobInfo {
 
 **フィールド：**
 
-<NextChannel action="exclude">
-
-- **job_id** (*string*) -
-
-    復元ジョブの識別子です。
-
-- **snapshot_name** (*string*) -
-
-    復元対象のスナップショットの名前です。
-
-- **db_name** (*string*) -
-
-    スナップショットが属するデータベースの名前です。
-
-- **collection_name** (*string*) -
-
-    復元対象のコレクションの名前です。
-
-- **state** (*RestoreSnapshotState | keyof typeof RestoreSnapshotState*) -
-
-    復元ジョブの状態です。
-
-- **progress** (*number*) -
-
-    復元の進行状況をパーセンテージで表したものです。
-
-- **reason** (*string*) -
-
-    復元に失敗した場合の失敗理由です。
-
-- **start_time** (*string*) -
-
-    復元ジョブの開始時刻です。
-
-- **time_cost** (*string*) -
-
-    復元ジョブの経過時間です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **job_id** (*string*)
 
     復元ジョブの識別子です。
@@ -120,8 +78,6 @@ export interface RestoreSnapshotJobInfo {
 
     復元ジョブの経過時間です。
 
-</NextChannel>
-
 ## 例\{#example}
 
 ```javascript
@@ -138,3 +94,4 @@ const res = await milvusClient.listRestoreSnapshotJobs({
 
 console.log(res.jobs); // RestoreSnapshotJobInfo[]
 ```
+

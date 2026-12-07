@@ -44,22 +44,6 @@ await milvusClient.describeDatabase({
 
 **パラメータ:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    **[必須]**
-
-    詳細を取得するデータベースの名前。
-
-- **timeout** (*number*) -
-
-    ミリ秒単位の RPC タイムアウト。任意。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     **[必須]**
@@ -69,8 +53,6 @@ await milvusClient.describeDatabase({
 - **timeout** (*number*)
 
     ミリ秒単位の RPC タイムアウト。任意。
-
-</NextChannel>
 
 **戻り値:**
 
@@ -89,39 +71,6 @@ await milvusClient.describeDatabase({
 ```
 
 **パラメータ:**
-
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-データベース名です。
-
-- **dbID** (*number*) -
-データベースの内部識別子です。
-
-- **created_timestamp** (*number*) -
-データベースの作成タイムスタンプ（ミリ秒単位）です。
-
-- **properties** (*KeyValuePair[]*) -
-作成時に宣言された、または `alterDatabaseProperties()` で設定されたデータベースレベルのプロパティです（例: **データベース.replica.number**、**データベース.resource_groups**）。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコード。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **db_name** (*string*)
 データベース名です。
@@ -150,7 +99,6 @@ await milvusClient.describeDatabase({
 
         報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 

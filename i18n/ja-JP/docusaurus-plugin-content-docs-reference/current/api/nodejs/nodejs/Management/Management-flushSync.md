@@ -53,28 +53,6 @@ await milvusClient.flushSync({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    対象のコレクションが属する対象データベースの名前です。
-
-- **collection_names** (*string[]*) -
-
-    **[REQUIRED]**
-
-    対象のコレクション名のリストです。
-
-- **timeout** (*number*)  
-
-    この操作のタイムアウト時間です。 
-
-    これを **None** に設定すると、何らかのレスポンスが到着するか、何らかのエラーが発生した時点で、この操作がタイムアウトすることを示します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     対象のコレクションが属する対象データベースの名前です。
@@ -91,8 +69,6 @@ await milvusClient.flushSync({
 
     これを **None** に設定すると、何らかのレスポンスが到着するか、何らかのエラーが発生した時点で、この操作がタイムアウトすることを示します。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise&lt;GetFlushStateResponse&gt;*
@@ -107,30 +83,6 @@ await milvusClient.flushSync({
 ```
 
 **パラメーター:**
-
-<NextChannel action="exclude">
-
-- **flushed** (*boolean*) -
-対象となるすべてのセグメントが永続ストレージにフラッシュされたかどうか。`flushSync()` はフラッシュが完了するまでブロックするため、成功時にはこの値が **true** になります。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **flushed** (*boolean*)
 対象となるすべてのセグメントが永続ストレージにフラッシュされたかどうか。`flushSync()` はフラッシュが完了するまでブロックするため、成功時にはこの値が **true** になります。
@@ -150,7 +102,6 @@ await milvusClient.flushSync({
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 
@@ -169,3 +120,4 @@ const flushSyncStatus = await milvusClient.flushSync({
     collection_names: ['my_collection'],
 });
 ```
+

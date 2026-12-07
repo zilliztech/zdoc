@@ -44,28 +44,6 @@ await milvusClient.alterRole({
 
 **パラメーター：**
 
-<NextChannel action="exclude">
-
-- **roleName**（*string*） -
-
-    **[必須]**
-
-    変更するロールの名前です。
-
-- **description**（*string*） -
-
-    **[必須]**
-
-    ロールの新しい説明です。
-
-- **timeout**（*number*） -
-
-    この操作のタイムアウト時間（ミリ秒）です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **roleName** (*string*)
 
     **[必須]**
@@ -81,8 +59,6 @@ await milvusClient.alterRole({
 - **timeout** (*number*)
 
     この操作のタイムアウト時間（ミリ秒）です。
-
-</NextChannel>
 
 **戻り値：**
 

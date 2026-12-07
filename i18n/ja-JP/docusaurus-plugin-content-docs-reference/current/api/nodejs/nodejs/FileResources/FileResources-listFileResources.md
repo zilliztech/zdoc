@@ -42,21 +42,9 @@ await milvusClient.listFileResources({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **timeout** (*number*) -
-
-    この操作のタイムアウト時間（ミリ秒）です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **timeout** (*number*)
 
     この操作のタイムアウト時間（ミリ秒）です。
-
-</NextChannel>
 
 **戻り値:**
 
@@ -72,44 +60,6 @@ await milvusClient.listFileResources({
 ```
 
 **パラメーター:**
-
-<NextChannel action="exclude">
-
-- **resources** (*FileResourceInfo[]*) -
-
-    Milvus メタデータに登録されているファイルリソースのリストです。
-
-    - **id** (*string*) -
-
-        ファイルリソースの内部 ID です。
-
-    - **name** (*string*) -
-
-        ファイルリソースの名前です。
-
-    - **path** (*string*) -
-
-        ファイルリソースのパスです。
-
-- **status** (*ResStatus*) -
-
-    **ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **resources** (*FileResourceInfo[]*)
 
@@ -142,8 +92,6 @@ await milvusClient.listFileResources({
     - **reason** (*string*)
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
 
 **例外:**
 

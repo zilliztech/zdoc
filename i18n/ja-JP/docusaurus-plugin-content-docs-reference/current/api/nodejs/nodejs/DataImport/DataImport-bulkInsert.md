@@ -49,44 +49,6 @@ await milvusClient.bulkInsert({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    The name of the データベース to which the target コレクション belongs.
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the target コレクション.
-
-- **partition_name** (*string*) -
-
-    対象 partition の名前。
-
-- **channel_names** (*string[]*) -
-
-    インポートに使用するメッセージチャネルです。任意です。
-
-- **files** (*string[]*) -
-
-    インポート元となるデータファイルのパスのリスト。
-
-- **timeout** (*number*) -
-
-    この操作のタイムアウト時間。 
-
-    これを **None** に設定すると、何らかの応答が到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
-
-- **options** (*KeyValuePair&lt;string, string | number&gt;[]*) -   
-
-    現在の操作に対する追加オプション（キーと値のペア）。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     The name of the データベース to which the target コレクション belongs.
@@ -119,8 +81,6 @@ await milvusClient.bulkInsert({
 
     現在の操作に対する追加オプション（キーと値のペア）。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise&lt;ImportResponse&gt;*
@@ -135,30 +95,6 @@ await milvusClient.bulkInsert({
 ```
 
 **PARAMETERS:**
-
-<NextChannel action="exclude">
-
-- **tasks** (*number[]*) -
-データノードにディスパッチされた非同期インポートタスクの識別子です。完了をポーリングするには、これらの値を `listImportTasks()` に渡します。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **tasks** (*number[]*)
 データノードにディスパッチされた非同期インポートタスクの識別子です。完了をポーリングするには、これらの値を `listImportTasks()` に渡します。
@@ -178,7 +114,6 @@ await milvusClient.bulkInsert({
 
         報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 

@@ -45,21 +45,6 @@ await milvusClient.flushAll({
 
 **パラメータ:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-データベースの名前です。任意です。
-
-- **timeout** (*number*) -
-RPC の実行を許可する時間をミリ秒単位で指定します。任意です。undefined に設定すると、サーバーが応答するかエラーが発生するまでクライアントは待機し続けます。デフォルトは undefined です。
-
-- **client_request_id** (*string*) -
-リクエストを追跡するためのトレース ID です。任意です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 データベースの名前です。任意です。
 
@@ -68,8 +53,6 @@ RPC の実行を許可する時間をミリ秒単位で指定します。任意�
 
 - **client_request_id** (*string*)
 リクエストの追跡とログまたはトレースの関連付けに使用する、呼び出し元が指定する任意の ID です。SDK はこれを `client-request-id` gRPC メタデータヘッダーとして送信し、ID を自動生成することはありません。リクエストごとに、UUID などの一意の値を使用してください。OpenTelemetry の trace-ID 形式（32 文字の小文字 16 進数）の値は、クライアントテレメトリーでもトレース ID として使用されます。
-
-</NextChannel>
 
 **戻り値:**
 
@@ -88,51 +71,6 @@ RPC の実行を許可する時間をミリ秒単位で指定します。任意�
 ```
 
 **パラメータ:**
-
-<NextChannel action="exclude">
-
-- **flush_all_ts** (*number*) -
-flush を識別する単一のハイブリッドタイムスタンプです。非推奨です。マルチクラスターデプロイメントでは **flush_all_tss** を優先してください。
-
-- **flush_all_tss** (*Record&lt;string, number&gt;*) -
-クラスター ID から、そのクラスターで flush が完了したハイブリッドタイムスタンプへのマッピングです。
-
-- **flush_all_msgs** (*Record&lt;string, any&gt;*) -
-物理チャネル名から、ストレージレイヤーで使用される flush メタデータへのマッピングです。
-
-- **cluster_info** (*FlushClusterInfo*) -
-flush に関与したクラスタートポロジーです。
-
-    - **cluster_id** (*string*) -
-
-        The クラスター identifier.
-
-    - **cchannel** (*string*) -
-
-        control channel 名です。
-
-    - **pchannels** (*string[]*) -
-
-        flush の対象となる physical channel です。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **flush_all_ts** (*number*)
 flush を識別する単一のハイブリッドタイムスタンプです。非推奨です。マルチクラスターデプロイメントでは **flush_all_tss** を優先してください。
@@ -173,7 +111,6 @@ flush に関与したクラスタートポロジーです。
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 

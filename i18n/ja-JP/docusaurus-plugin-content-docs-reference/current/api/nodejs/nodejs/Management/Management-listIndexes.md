@@ -47,34 +47,6 @@ await milvusClient.listIndexes({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    The name of the データベース that holds the target コレクション.
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of an existing コレクション.
-
-- **field_name** (*string*) -
-
-    The name of an existing field in the コレクション. 
-
-- **index_name** (*string*) -
-
-    The name of the インデックス to describe.
-
-- **timeout** (*number*)  
-
-    この操作のタイムアウト時間。これを **None** に設定すると、レスポンスが返されるか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     The name of the データベース that holds the target コレクション.
@@ -97,8 +69,6 @@ await milvusClient.listIndexes({
 
     この操作のタイムアウト時間。これを **None** に設定すると、レスポンスが返されるか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise&lt;ListIndexResponse&gt;*
@@ -113,30 +83,6 @@ await milvusClient.listIndexes({
 ```
 
 **PARAMETERS:**
-
-<NextChannel action="exclude">
-
-- **インデックス** (*string[]*) -
-要求されたコレクションで定義されているインデックス名のリスト。
-
-- **ResStatus**
-**ResStatus** オブジェクト。
-
-    - **code** (*number*) -
-
-        操作結果を示すコード。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す内容。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **インデックス** (*string[]*)
 要求されたコレクションで定義されているインデックス名のリスト。
@@ -155,8 +101,6 @@ await milvusClient.listIndexes({
     - **reason** (*string*)
 
         報告されたエラーの理由を示す内容。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
 
 **例外:**
 

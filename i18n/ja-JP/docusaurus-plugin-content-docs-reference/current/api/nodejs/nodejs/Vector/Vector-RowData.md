@@ -34,21 +34,9 @@ export interface RowData {
 
 **フィールド：**
 
-<NextChannel action="exclude">
-
-- **[field: string]** (*FieldData*) -
-
-    フィールド名をキーとするフィールド値です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **[field: string]** (*FieldData*)
 
     フィールド名をキーとするフィールド値です。
-
-</NextChannel>
 
 ## 例\{#example}
 
@@ -68,3 +56,4 @@ const res = await milvusClient.insert({
     ],
 });
 ```
+

@@ -44,20 +44,6 @@ await milvusClient.checkCompatibility({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **checker** (*Function*) -
-
-    現在の SDK に互換性がある場合に呼び出されるコールバック関数です。
-
-- **message** (*string*) -  
-
-    SDK に互換性がない場合にスローするエラーメッセージです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **checker** (*Function*)
 
     現在の SDK に互換性がある場合に呼び出されるコールバック関数です。
@@ -66,13 +52,12 @@ await milvusClient.checkCompatibility({
 
     SDK に互換性がない場合にスローするエラーメッセージです。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise&lt;any&gt;*
 
 指定された checker 関数の結果に解決される promise です。
+
 
 **例外:**
 

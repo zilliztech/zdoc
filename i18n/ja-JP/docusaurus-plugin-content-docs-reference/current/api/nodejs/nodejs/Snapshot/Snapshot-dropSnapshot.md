@@ -47,29 +47,6 @@ await milvusClient.dropSnapshot({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-**[必須]**
-スナップショットが属するコレクションの名前です。
-
-- **snapshot_name** (*string*) -
-**[必須]**
-削除するスナップショットの名前です。
-
-- **db_name** (*string*) -
-データベースの名前です。オプションです。
-
-- **timeout** (*number*) -
-RPC に許可する時間をミリ秒単位で指定するオプションです。undefined に設定した場合、クライアントはサーバーが応答するかエラーが発生するまで待機し続けます。デフォルトは undefined です。
-
-- **client_request_id** (*string*) -
-リクエスト追跡用のトレース ID です。オプションです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 **[必須]**
 スナップショットが属するコレクションの名前です。
@@ -86,8 +63,6 @@ RPC に許可する時間をミリ秒単位で指定するオプションです�
 
 - **client_request_id** (*string*)
 リクエストの追跡、およびログまたはトレースの相関に使用する、呼び出し元が指定するオプションの ID です。SDK はこれを `client-request-id` gRPC メタデータヘッダーとして送信し、自動生成することはありません。リクエストごとに、UUID などの一意の値を使用してください。OpenTelemetry の trace-ID 形式（32 桁の小文字 16 進数文字）の値は、クライアントテレメトリーでもトレース ID として使用されます。
-
-</NextChannel>
 
 **戻り値:**
 

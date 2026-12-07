@@ -44,28 +44,6 @@ await milvusClient.addFileResource({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **name** (*string*) -
-
-    **[必須]**
-
-    ファイルリソースの一意の名前です。
-
-- **path** (*string*) -
-
-    **[必須]**
-
-    サーバーから参照できるリソースのファイルパスです。
-
-- **timeout** (*number*) -
-
-    この操作のタイムアウト時間（ミリ秒）です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **name** (*string*)
 
     **[必須]**
@@ -81,8 +59,6 @@ await milvusClient.addFileResource({
 - **timeout** (*number*)
 
     この操作のタイムアウト時間（ミリ秒）です。
-
-</NextChannel>
 
 **戻り値:**
 
@@ -100,24 +76,6 @@ await milvusClient.addFileResource({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-- **error_code** (*string* | *number*) -
-
-    発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
-
-- **reason** (*string*) -
-
-    報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     操作結果を示すコードです。この操作が成功した場合は **0** のままです。
@@ -129,8 +87,6 @@ await milvusClient.addFileResource({
 - **reason** (*string*)
 
     報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
 
 **例外:**
 

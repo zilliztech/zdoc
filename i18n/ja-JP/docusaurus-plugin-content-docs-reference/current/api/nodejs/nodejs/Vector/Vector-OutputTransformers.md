@@ -37,28 +37,6 @@ export type OutputTransformers = {
 
 **フィールド：**
 
-<NextChannel action="exclude">
-
-- **[DataType.BFloat16Vector]** (*(bf16bytes: Uint8Array) => BFloat16Vector*) -
-
-    BFloat16 ベクトルのバイトを変換します。
-
-- **[DataType.Float16Vector]** (*(f16: Uint8Array) => Float16Vector*) -
-
-    Float16 ベクトルのバイトを変換します。
-
-- **[DataType.SparseFloatVector]** (*(sparse: SparseVectorDic) => SparseFloatVector*) -
-
-    スパースベクトル辞書を変換します。
-
-- **[DataType.Int8Vector]** (*(int8Vector: Int8Array) => Int8Vector*) -
-
-    Int8 ベクトル配列を変換します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **[DataType.BFloat16Vector]** (*(bf16bytes: Uint8Array) => BFloat16Vector*)
 
     BFloat16 ベクトルのバイトを変換します。
@@ -74,8 +52,6 @@ export type OutputTransformers = {
 - **[DataType.Int8Vector]** (*(int8Vector: Int8Array) => Int8Vector*)
 
     Int8 ベクトル配列を変換します。
-
-</NextChannel>
 
 ## 例\{#example}
 
@@ -96,3 +72,4 @@ const res = await milvusClient.search({
     },
 });
 ```
+

@@ -34,21 +34,9 @@ export interface NumberArrayId {
 
 **フィールド:**
 
-<NextChannel action="exclude">
-
-- **int_id** (*NumberArray*) -
-
-    数値の主キー値です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **int_id** (*NumberArray*)
 
     数値の主キー値です。
-
-</NextChannel>
 
 ## 例\{#example}
 
@@ -67,3 +55,4 @@ const res = await milvusClient.insert({
 
 console.log(res.IDs); // NumberArrayId, e.g. { int_id: { data: [1] } }
 ```
+

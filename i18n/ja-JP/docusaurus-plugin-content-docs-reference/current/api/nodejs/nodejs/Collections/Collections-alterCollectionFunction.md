@@ -47,38 +47,6 @@ await milvusClient.alterCollectionFunction({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[必須]**
-
-    変更する関数を含むコレクションの名前です。
-
-- **function_name** (*string*) -
-
-    **[必須]**
-
-    変更する関数の名前です。
-
-- **function** (*[FunctionObject](./Collections-FunctionObject)*) -
-
-    **[必須]**
-
-    更新された関数スキーマです。[FunctionObject](./Collections-FunctionObject) を参照してください。
-
-- **db_name** (*string*) -
-
-    コレクションが存在するデータベースの名前です。
-
-- **timeout** (*number*) -
-
-    この操作のタイムアウト時間（ミリ秒）です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[必須]**
@@ -104,8 +72,6 @@ await milvusClient.alterCollectionFunction({
 - **timeout** (*number*)
 
     この操作のタイムアウト時間（ミリ秒）です。
-
-</NextChannel>
 
 **戻り値:**
 

@@ -50,40 +50,6 @@ await milvusClient.createImportJobs({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **collectionName** (*string*) -
-
-    **[必須]**
-
-    対象のコレクション名を指定します。
-
-- **files** (*string[][]*) -
-
-    **[必須]**
-
-    インポートするファイルグループを指定します。各内部配列は、1 つのインポートグループに属するファイルを表します。
-
-- **dbName** (*string*) -
-
-    データベース名を指定します。
-
-- **projectId** (*string*) -
-
-    Zilliz Cloud プロジェクトの ID。任意です。
-
-- **regionId** (*string*) -
-
-    Zilliz Cloud リージョンの ID。任意です。
-
-- **options** (*object*) -
-
-    timeout などのインポートオプションを指定します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collectionName** (*string*)
 
     **[必須]**
@@ -112,8 +78,6 @@ await milvusClient.createImportJobs({
 
     timeout などのインポートオプションを指定します。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise&lt;HttpImportCreateResponse&gt;*
@@ -121,24 +85,6 @@ await milvusClient.createImportJobs({
 このメソッドは、**HttpImportCreateResponse** オブジェクトに解決される promise を返します。
 
 **パラメーター:**
-
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    HTTP API レスポンスコードを指定します。
-
-- **data.jobId** (*string*) -
-
-    作成されたインポートジョブ ID を指定します。
-
-- **message** (*string*) -
-
-    レスポンスメッセージを指定します。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **code** (*number*)
 
@@ -152,7 +98,6 @@ await milvusClient.createImportJobs({
 
     レスポンスメッセージを指定します。
 
-</NextChannel>
 
 **例外:**
 

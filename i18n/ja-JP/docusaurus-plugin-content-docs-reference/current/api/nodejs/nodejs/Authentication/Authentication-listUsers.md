@@ -62,30 +62,6 @@ milvusClient.listUsers()
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **usernames** (*string[]*) -
-現在の Milvus インスタンスに存在するユーザー名のリストです。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **usernames** (*string[]*)
 現在の Milvus インスタンスに存在するユーザー名のリストです。
 
@@ -104,7 +80,6 @@ milvusClient.listUsers()
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 
@@ -117,3 +92,4 @@ milvusClient.listUsers()
 ```javascript
 milvusClient.listUsers()
 ```
+

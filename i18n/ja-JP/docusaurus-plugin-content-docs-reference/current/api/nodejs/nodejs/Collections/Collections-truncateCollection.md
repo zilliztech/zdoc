@@ -59,26 +59,6 @@ truncateCollection({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    コレクションを含むデータベースの名前。
-
-- **collection_name** (*string*) -
-
-    **[必須]**
-
-    対象コレクションの名前。
-
-- **timeout** (*number*) -
-
-    ミリ秒単位の RPC タイムアウト。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     コレクションを含むデータベースの名前。
@@ -93,8 +73,6 @@ truncateCollection({
 
     ミリ秒単位の RPC タイムアウト。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise&lt;\{ status: ResStatus }&gt;*
@@ -108,28 +86,6 @@ truncateCollection({
 ```
 
 **パラメーター:**
-
-<NextChannel action="exclude">
-
-- **status** (*ResStatus*) -
-
-    **ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作の結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。 
-
-    - **reason** (*string*) - 
-
-        報告されたエラーの理由を示す理由です。この操作が成功した場合は空の文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **status** (*ResStatus*)
 
@@ -147,7 +103,6 @@ truncateCollection({
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空の文字列のままです。
 
-</NextChannel>
 
 **例外:**
 

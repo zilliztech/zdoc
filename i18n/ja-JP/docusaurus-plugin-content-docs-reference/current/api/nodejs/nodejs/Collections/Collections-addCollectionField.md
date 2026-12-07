@@ -54,28 +54,6 @@ await milvusClient.addCollectionField({
 
 **パラメーター：**
 
-<NextChannel action="exclude">
-
-- **collection_name**（*string*） -
-
-    対象コレクションの名前です。
-
-- **db_name**（*string*） -
-
-    対象データベースの名前です。
-
-- **field**（*[FieldType](./Collections-FieldType)*） -
-
-    追加するフィールドの設定です。これは、以下のフィールドを持つ **FieldType** オブジェクトです。
-
-- **timeout**（*number*） -  
-
-    この操作のタイムアウト期間です。**None** に設定すると、何らかの応答が到着したとき、またはエラーが発生したときに、この操作がタイムアウトすることを示します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     対象コレクションの名前です。
@@ -91,8 +69,6 @@ await milvusClient.addCollectionField({
 - **timeout** (*number*)
 
     この操作のタイムアウト期間です。**None** に設定すると、何らかの応答が到着したとき、またはエラーが発生したときに、この操作がタイムアウトすることを示します。
-
-</NextChannel>
 
 **戻り値：**
 
@@ -110,24 +86,6 @@ await milvusClient.addCollectionField({
 
 **パラメーター：**
 
-<NextChannel action="exclude">
-
-- **code**（*number*） -
-
-    操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-- **error_code**（*string* | *number*） -
-
-    発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。 
-
-- **reason**（*string*） - 
-
-    報告されたエラーの理由を示す理由です。この操作が成功した場合は空の文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     操作結果を示すコードです。この操作が成功した場合は **0** のままです。
@@ -140,7 +98,6 @@ await milvusClient.addCollectionField({
 
     報告されたエラーの理由を示す理由です。この操作が成功した場合は空の文字列のままです。
 
-</NextChannel>
 
 **例外：**
 

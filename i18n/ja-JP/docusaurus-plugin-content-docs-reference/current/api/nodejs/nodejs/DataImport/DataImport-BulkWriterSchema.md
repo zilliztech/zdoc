@@ -35,22 +35,6 @@ interface BulkWriterSchema
 
 **FIELDS:**
 
-<NextChannel action="exclude">
-
-- **fields** (*FieldType[]*) -
-
-    **[REQUIRED]**
-
-    コレクションフィールドを指定します。`autoID` または `is_function_output` としてマークされたフィールドは、生成されるインポートファイルから除外されます。
-
-- **enable_dynamic_field** (*boolean*) -
-
-    動的フィールドを `$meta` 列に収集するかどうかを指定します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **fields** (*FieldType[]*)
 
     **[REQUIRED]**
@@ -60,8 +44,6 @@ interface BulkWriterSchema
 - **enable_dynamic_field** (*boolean*)
 
     動的フィールドを `$meta` 列に収集するかどうかを指定します。
-
-</NextChannel>
 
 ## Example\{#example}
 

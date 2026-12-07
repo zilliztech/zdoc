@@ -44,22 +44,6 @@ await milvusClient.listRoles(
 
 **パラメータ:**
 
-<NextChannel action="exclude">
-
-- **includeUserInfo** (*boolean*) -
-
-    ユーザー情報を含めるかどうかを示すブール値です。
-
-- **timeout** (*number*)  
-
-    この操作のタイムアウト時間です。 
-
-    これを **None** に設定すると、何らかのレスポンスが到着した時点、または何らかのエラーが発生した時点でこの操作はタイムアウトします。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **includeUserInfo** (*boolean*)
 
     ユーザー情報を含めるかどうかを示すブール値です。
@@ -69,8 +53,6 @@ await milvusClient.listRoles(
     この操作のタイムアウト時間です。 
 
     これを **None** に設定すると、何らかのレスポンスが到着した時点、または何らかのエラーが発生した時点でこの操作はタイムアウトします。
-
-</NextChannel>
 
 **戻り値:**
 
@@ -86,30 +68,6 @@ await milvusClient.listRoles(
 ```
 
 **パラメータ:**
-
-<NextChannel action="exclude">
-
-- **results** (*RoleResult[]*) -
-現在の Milvus インスタンスで定義されているロールごとに 1 つずつ含まれる、**RoleResult** オブジェクトのリストです。**RoleResult** の完全なフィールドリファレンスについては、`describeRole()` のドキュメントを参照してください。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **results** (*RoleResult[]*)
 現在の Milvus インスタンスで定義されているロールごとに 1 つずつ含まれる、**RoleResult** オブジェクトのリストです。**RoleResult** の完全なフィールドリファレンスについては、`describeRole()` のドキュメントを参照してください。
@@ -129,7 +87,6 @@ await milvusClient.listRoles(
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 
@@ -149,3 +106,4 @@ const milvusClient = new MilvusClient({
 
 const res = await milvusClient.listRoles({ includeUserInfo: true });
 ```
+

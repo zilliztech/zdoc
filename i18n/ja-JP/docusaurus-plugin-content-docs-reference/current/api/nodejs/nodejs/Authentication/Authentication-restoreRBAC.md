@@ -42,24 +42,6 @@ await milvusClient.restoreRBAC({
 
 **パラメータ：**
 
-<NextChannel action="exclude">
-
-- **RBAC_meta** (*[RBACMeta](./Authentication-RBACMeta)*) -
-
-    **[必須]**
-
-    復元する RBAC メタデータ全体です。ユーザー、ロール、権限付与、および権限グループが含まれます。
-
-- **timeout** (*number*) -  
-
-    この操作のタイムアウト時間です。
-
-    これを **None** に設定すると、何らかの応答が到着した時点、または何らかのエラーが発生した時点で、この操作はタイムアウトします。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **RBAC_meta** (*[RBACMeta](./Authentication-RBACMeta)*)
 
     **[必須]**
@@ -71,8 +53,6 @@ await milvusClient.restoreRBAC({
     この操作のタイムアウト時間です。
 
     これを **None** に設定すると、何らかの応答が到着した時点、または何らかのエラーが発生した時点で、この操作はタイムアウトします。
-
-</NextChannel>
 
 **戻り値：**
 
@@ -90,24 +70,6 @@ await milvusClient.restoreRBAC({
 
 **パラメータ：**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-- **error_code** (*string* | *number*) -
-
-    発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
-
-- **reason** (*string*) - 
-
-    報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     操作結果を示すコードです。この操作が成功した場合は **0** のままです。
@@ -120,7 +82,6 @@ await milvusClient.restoreRBAC({
 
     報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外：**
 
@@ -142,3 +103,4 @@ await milvusClient.restoreRBAC({
   RBAC_meta: rbacMeta,
 });
 ```
+

@@ -54,20 +54,6 @@ milvusClient.checkHealth()
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **isHealthy** (*boolean*) -
-
-    Milvus デプロイメントのすべての重要なコンポーネントが正常であるかどうかを示す boolean 値です。
-
-- **reasons** (*string[]*) -
-
-    **isHealthy** が **false** の場合、どのコンポーネントが正常でないかを説明する、人が読める理由のリストです。**isHealthy** が **true** の場合、リストは空です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **isHealthy** (*boolean*)
 
     Milvus デプロイメントのすべての重要なコンポーネントが正常であるかどうかを示す boolean 値です。
@@ -76,7 +62,6 @@ milvusClient.checkHealth()
 
     **isHealthy** が **false** の場合、どのコンポーネントが正常でないかを説明する、人が読める理由のリストです。**isHealthy** が **true** の場合、リストは空です。
 
-</NextChannel>
 
 **例外:**
 

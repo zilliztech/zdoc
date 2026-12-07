@@ -44,26 +44,6 @@ await milvusClient.dropAlias({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **alias** (*string*) -
-
-    **[REQUIRED]**
-
-    コレクションのエイリアスです。 
-
-    この操作の前に、エイリアスが存在することを確認してください。そうしないと、例外が発生します。
-
-- **timeout** (*number*)  
-
-    この操作のタイムアウト時間です。 
-
-    これを **None** に設定すると、レスポンスが返されるかエラーが発生した時点で、この操作はタイムアウトします。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **alias** (*string*)
 
     **[REQUIRED]**
@@ -77,8 +57,6 @@ await milvusClient.dropAlias({
     この操作のタイムアウト時間です。 
 
     これを **None** に設定すると、レスポンスが返されるかエラーが発生した時点で、この操作はタイムアウトします。
-
-</NextChannel>
 
 **戻り値:**
 
@@ -96,24 +74,6 @@ await milvusClient.dropAlias({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-- **error_code** (*string* | *number*) -
-
-    発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。 
-
-- **reason** (*string*) - 
-
-    報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     操作結果を示すコードです。この操作が成功した場合は **0** のままです。
@@ -126,7 +86,6 @@ await milvusClient.dropAlias({
 
     報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 
@@ -145,3 +104,4 @@ const resStatus = await milvusClient.dropAlias({
    alias: 'my_collection_alias',
 });
 ```
+

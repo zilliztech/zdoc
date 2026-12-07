@@ -39,36 +39,6 @@ export type FunctionObject = {
 
 **フィールド:**
 
-<NextChannel action="exclude">
-
-- **name** (*string*) -
-
-    関数の名前です。
-
-- **description** (*string*) -
-
-    関数の説明（省略可能）です。
-
-- **type** (*FunctionType | FunctionTypeName*) -
-
-    関数の型です。
-
-- **input_field_names** (*string[]*) -
-
-    関数の入力フィールド名です。
-
-- **output_field_names** (*string[]*) -
-
-    関数の出力フィールド名です。
-
-- **params** (*Record&lt;string, any&gt;*) -
-
-    関数のパラメーターです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **name** (*string*)
 
     関数の名前です。
@@ -93,8 +63,6 @@ export type FunctionObject = {
 
     関数のパラメーターです。
 
-</NextChannel>
-
 ## 例\{#example}
 
 ```javascript
@@ -118,3 +86,4 @@ await milvusClient.createCollection({
     ],
 });
 ```
+

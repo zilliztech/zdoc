@@ -45,52 +45,6 @@ await milvusClient.dropDatabaseProperties({
 
 **パラメータ:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    プロパティを削除する対象のデータベースの名前です。
-
-    指定された名前のデータベースが存在している必要があります。存在しない場合、例外が発生します。
-
-- **properties** (*string[]*) -
-
-    削除するプロパティの名前を配列で指定します。使用可能なデータベースプロパティは次のとおりです。
-
-    - **データベース.replica.number** (*number*) -
-
-        データベースのレプリカ数です。
-
-    - **データベース.resource_groups** (*string[]*) -
-
-        データベース専用のリソースグループです。
-
-    - **データベース.diskQuota.mb** (*number*) -
-
-        データベースに割り当てられたディスククォータです（単位はメガバイト（**MB**））。
-
-    - **データベース.max.コレクション** (*number*) -
-
-        データベースで許可されるコレクションの最大数です。
-
-    - **データベース.force.deny.writing** (*boolean*) -
-
-        データベース内のすべての書き込み操作を拒否するかどうかです。
-
-    - **データベース.force.deny.reading** (*boolean*) -
-
-        データベース内のすべての読み取り操作を拒否するかどうかです。
-
-- **timeout** (*number*) -
-
-    この操作のタイムアウト時間です。 
-
-    これを **None** に設定すると、何らかのレスポンスが到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     プロパティを削除する対象のデータベースの名前です。
@@ -131,8 +85,6 @@ await milvusClient.dropDatabaseProperties({
 
     これを **None** に設定すると、何らかのレスポンスが到着するか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise\<ResStatus\>*
@@ -149,24 +101,6 @@ await milvusClient.dropDatabaseProperties({
 
 **パラメータ:**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    操作の結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-- **error_code** (*string* | *number*) -
-
-    発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。 
-
-- **reason** (*string*) - 
-
-    報告されたエラーの理由を示します。この操作が成功した場合は空の文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     操作の結果を示すコードです。この操作が成功した場合は **0** のままです。
@@ -179,7 +113,6 @@ await milvusClient.dropDatabaseProperties({
 
     報告されたエラーの理由を示します。この操作が成功した場合は空の文字列のままです。
 
-</NextChannel>
 
 **例外:**
 

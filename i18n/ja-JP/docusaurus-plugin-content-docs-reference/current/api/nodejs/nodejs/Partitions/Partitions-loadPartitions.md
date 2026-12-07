@@ -48,40 +48,6 @@ await milvusClient.loadPartitions({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    The name of the データベース that holds the target コレクション.
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of an existing コレクション.
-
-- **partition_names** (string[]) -
-
-    **[REQUIRED]**
-
-    ロードする partition の名前のリストです。
-
-- **replica_number** (*number*) -
-
-    partition のレプリカ数です。
-
-- **resource_groups** (*string[]*) -
-
-    partition 内の resource group のリストです。
-
-- **timeout** (*number*)  
-
-    この操作のタイムアウト時間です。これを **None** に設定すると、応答が到着するか、エラーが発生した時点でこの操作はタイムアウトします。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     The name of the データベース that holds the target コレクション.
@@ -110,8 +76,6 @@ await milvusClient.loadPartitions({
 
     この操作のタイムアウト時間です。これを **None** に設定すると、応答が到着するか、エラーが発生した時点でこの操作はタイムアウトします。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise\<ResStatus\>*
@@ -128,24 +92,6 @@ await milvusClient.loadPartitions({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-- **error_code** (*string* | *number*) -
-
-    発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。 
-
-- **reason** (*string*) - 
-
-    報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     操作結果を示すコードです。この操作が成功した場合は **0** のままです。
@@ -158,7 +104,6 @@ await milvusClient.loadPartitions({
 
     報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 
@@ -177,3 +122,4 @@ new MilvusClient({
     partition_names: ['my_partition'],
  });
 ```
+

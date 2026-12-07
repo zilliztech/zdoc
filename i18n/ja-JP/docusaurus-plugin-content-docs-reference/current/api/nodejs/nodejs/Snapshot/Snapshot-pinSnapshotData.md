@@ -48,32 +48,6 @@ await milvusClient.pinSnapshotData({
 
 **パラメータ:**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-**[REQUIRED]**
-スナップショットが属するコレクションの名前です。
-
-- **snapshot_name** (*string*) -
-**[REQUIRED]**
-固定するスナップショットの名前です。
-
-- **ttl_seconds** (*number | string*) -
-ピン TTL（秒単位）を指定するオプションです。指定しない場合、スナップショットは無期限に固定されます。
-
-- **db_name** (*string*) -
-データベースの名前です。省略可能です。
-
-- **timeout** (*number*) -
-RPC に許容される時間をミリ秒単位で指定します。省略可能です。undefined に設定すると、サーバーが応答するかエラーが発生するまでクライアントは待機します。デフォルトは undefined です。
-
-- **client_request_id** (*string*) -
-リクエスト追跡用のトレース ID です。省略可能です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 **[REQUIRED]**
 スナップショットが属するコレクションの名前です。
@@ -94,8 +68,6 @@ RPC に許容される時間をミリ秒単位で指定します。省略可能�
 - **client_request_id** (*string*)
 リクエストの追跡およびログまたはトレースの関連付けに使用する、呼び出し元が指定する省略可能な ID です。SDK はこれを `client-request-id` gRPC メタデータヘッダーとして送信し、自動生成することはありません。UUID など、リクエストごとに一意の値を使用してください。OpenTelemetry のトレース ID 形式（小文字の 16 進数 32 文字）の値は、クライアントテレメトリーによってトレース ID としても使用されます。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise&lt;PinSnapshotDataResponse&gt;*
@@ -110,30 +82,6 @@ RPC に許容される時間をミリ秒単位で指定します。省略可能�
 ```
 
 **パラメータ:**
-
-<NextChannel action="exclude">
-
-- **pin_id** (*string*) -
-ピンリースの識別子です。TTL の有効期限が切れる前にピンを解放するには、この値を `unpinSnapshotData()` に渡します。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **pin_id** (*string*)
 ピンリースの識別子です。TTL の有効期限が切れる前にピンを解放するには、この値を `unpinSnapshotData()` に渡します。
@@ -153,7 +101,6 @@ RPC に許容される時間をミリ秒単位で指定します。省略可能�
 
         報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 

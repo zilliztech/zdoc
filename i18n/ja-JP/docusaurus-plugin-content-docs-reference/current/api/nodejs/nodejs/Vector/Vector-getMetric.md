@@ -42,22 +42,6 @@ await milvusClient.getMetric({
 
 **パラメーター:**
 
-<NextChannel action="exclude">
-
-- **request** (*object*) -
-
-    **[必須]**
-
-    `"system_info"`、`"system_statistics"`、または `"system_log"` のいずれかを指定できる `metric_type` を含むオブジェクトです。
-
-- **timeout** (*number*) -
-
-    ミリ秒単位の RPC タイムアウトです。任意です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **request** (*object*)
 
     **[必須]**
@@ -67,8 +51,6 @@ await milvusClient.getMetric({
 - **timeout** (*number*)
 
     ミリ秒単位の RPC タイムアウトです。任意です。
-
-</NextChannel>
 
 **戻り値:**
 
@@ -85,33 +67,6 @@ await milvusClient.getMetric({
 ```
 
 **パラメーター:**
-
-<NextChannel action="exclude">
-
-- **response** (*any*) -
-対象コンポーネントによって返されるメトリクスペイロードです。形状は、要求された **metric_type** によって異なります（例: **system_info**、**system_statistics**、**system_log**）。この値は JSON として解析してください。
-
-- **component_name** (*string*) -
-メトリクスを生成したコンポーネントです（例: **rootcoord**、**querynode**、**datanode**）。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコードです。この操作が成功した場合、**0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合、**Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す理由です。この操作が成功した場合、空の文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **response** (*any*)
 対象コンポーネントによって返されるメトリクスペイロードです。形状は、要求された **metric_type** によって異なります（例: **system_info**、**system_statistics**、**system_log**）。この値は JSON として解析してください。
@@ -134,7 +89,6 @@ await milvusClient.getMetric({
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合、空の文字列のままです。
 
-</NextChannel>
 
 **例外:**
 

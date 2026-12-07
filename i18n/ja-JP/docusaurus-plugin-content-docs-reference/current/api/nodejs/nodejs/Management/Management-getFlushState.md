@@ -43,22 +43,6 @@ Milvus は一定間隔でデータを永続ストレージに自動的にフラ�
 
 ## Request Syntax\{#request-syntax}
 
-<NextChannel action="exclude">
-
-```javascript
-await milvusClient.getFlushState({
-    segmentIDs?: number[],
-    flush_ts?: number,
-    db_name?: string,
-    collection_name?: string,
-    timeout?: number
-})
-```
-
-</NextChannel>
-
-<NextChannel action="include">
-
 ```javascript
 await milvusClient.getFlushState({
     segmentIDs?: number[],
@@ -69,37 +53,7 @@ await milvusClient.getFlushState({
 })
 ```
 
-</NextChannel>
-
 **パラメータ:**
-
-<NextChannel action="exclude">
-
-- **segmentIDs** (*number[]*) -
-
-    対象の segment ID のリスト。
-
-- **flush_ts** (*number*) -
-
-    照合する flush タイムスタンプ。
-
-- **db_name** (*string*) -
-
-    対象のコレクションを含むデータベースの名前。
-
-- **collection_name** (*string*) -
-
-    flush 状態を確認するコレクションの名前。**segmentIDs**、**flush_ts**、または **collection_name** のうち少なくとも 1つを指定してください。
-
-- **timeout** (*number*)  
-
-    この操作のタイムアウト時間。 
-
-    これを **None** に設定すると、任意の応答が到着したとき、または任意のエラーが発生したときにこの操作はタイムアウトします。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **segmentIDs** (*number[]*)
 
@@ -123,8 +77,6 @@ await milvusClient.getFlushState({
 
     これを **None** に設定すると、任意の応答が到着したとき、または任意のエラーが発生したときにこの操作はタイムアウトします。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise&lt;GetFlushStateResponse&gt;*
@@ -139,30 +91,6 @@ await milvusClient.getFlushState({
 ```
 
 **パラメータ:**
-
-<NextChannel action="exclude">
-
-- **flushed** (*boolean*) -
-対象のすべての segment が永続ストレージにフラッシュされたかどうか。要求されたすべての segment ID がシールされて永続化されている場合は **true**、それ以外の場合は **false** です。
-
-- **ResStatus**
-**ResStatus** オブジェクト。
-
-    - **code** (*number*) -
-
-        この操作の結果を示すコード。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す理由。この操作が成功した場合は空の文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **flushed** (*boolean*)
 対象のすべての segment が永続ストレージにフラッシュされたかどうか。要求されたすべての segment ID がシールされて永続化されている場合は **true**、それ以外の場合は **false** です。
@@ -182,7 +110,6 @@ await milvusClient.getFlushState({
 
         報告されたエラーの理由を示す理由。この操作が成功した場合は空の文字列のままです。
 
-</NextChannel>
 
 **例外:**
 
@@ -201,3 +128,4 @@ const flushState = await milvusClient.getFlushState({
     segmentIDs: [1,2,3,4],
 });
 ```
+

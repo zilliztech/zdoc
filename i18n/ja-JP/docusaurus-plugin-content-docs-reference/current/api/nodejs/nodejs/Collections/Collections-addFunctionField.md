@@ -48,48 +48,6 @@ await milvusClient.addFunctionField({
 
 **パラメーター：**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[必須]**
-
-    関数によって生成されるフィールドを追加するコレクションの名前です。
-
-- **field** (*[FieldType](./Collections-FieldType)*) -
-
-    **[必須]**
-
-    関数出力フィールドのスキーマです。詳細は [FieldType](./Collections-FieldType) を参照してください。
-
-- **function** (*[FunctionObject](./Collections-FunctionObject)*) -
-
-    **[必須]**
-
-    関数のスキーマです。詳細は [FunctionObject](./Collections-FunctionObject) を参照してください。
-
-- **index_name** (*string*) -
-
-    新しいフィールドにバインドされるインデックスの名前です。
-
-- **extra_params** (*FunctionFieldIndexParams*) -
-
-    **[必須]**
-
-    バインドされたインデックスのメタデータです。明示的な `index_type` を指定する必要があります。`AUTOINDEX` はサポートされていません。
-
-- **db_name** (*string*) -
-
-    コレクションが存在するデータベースの名前です。
-
-- **timeout** (*number*) -
-
-    この操作のタイムアウト時間（ミリ秒）です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[必須]**
@@ -125,8 +83,6 @@ await milvusClient.addFunctionField({
 - **timeout** (*number*)
 
     この操作のタイムアウト時間（ミリ秒）です。
-
-</NextChannel>
 
 **戻り値：**
 

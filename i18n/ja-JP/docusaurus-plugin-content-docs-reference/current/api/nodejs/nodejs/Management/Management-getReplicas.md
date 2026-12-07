@@ -47,34 +47,6 @@ await milvusClient.getReplicas({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **collectionID** (*number | string*) -
-
-    **[REQUIRED]**
-
-    The ID of the コレクション.
-
-- **collection_name** (*string*) -
-
-    コレクションの名前。任意です。
-
-- **db_name** (*string*) -
-
-    対象のコレクションを保持するデータベースの名前。任意です。
-
-- **with_shard_nodes** (*boolean*) -
-
-    レスポンスに shard ノード情報を含めるかどうか。任意です。
-
-- **timeout** (*number*) -
-
-    ミリ秒単位の RPC タイムアウト。任意です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collectionID** (*number | string*)
 
     **[REQUIRED]**
@@ -97,8 +69,6 @@ await milvusClient.getReplicas({
 
     ミリ秒単位の RPC タイムアウト。任意です。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise&lt;ReplicasResponse&gt;*
@@ -113,74 +83,6 @@ await milvusClient.getReplicas({
 ```
 
 **PARAMETERS:**
-
-<NextChannel action="exclude">
-
-- **replicas** (*ReplicaInfo[]*) -
-現在、要求されたコレクションにサービスを提供しているレプリカの一覧。
-
-    - **replicaID** (*string*) -
-
-        replica 識別子。
-
-    - **collectionID** (*string*) -
-
-        The コレクション identifier.
-
-    - **partition_ids** (*string[]*) -
-
-        この replica が対象とする partition 識別子。
-
-    - **shard_replicas** (*ShardReplica[]*) -
-
-        shard ごとのリーダーおよびノード割り当て情報。
-
-        - **leaderID** (*string*) -
-
-        shard リーダーとして動作する query node の ID。
-
-        - **leader_addr** (*string*) -
-
-        リーダー query node のアドレス。
-
-        - **dm_channel_name** (*string*) -
-
-        この shard が処理する DML channel。
-
-        - **node_ids** (*string[]*) -
-
-        この shard のデータを保持する query node の ID。
-
-    - **node_ids** (*string[]*) -
-
-        この replica に参加している query node の ID。
-
-    - **resource_group_name** (*string*) -
-
-        この replica のノードを所有する resource group。
-
-    - **num_outbound_node** (*Record&lt;string, number&gt;*) -
-
-        resource group ごとの outbound ノード数で、リバランス時に使用されます。
-
-- **ResStatus**
-**ResStatus** オブジェクト。
-
-    - **code** (*number*) -
-
-        操作結果を示すコード。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコード。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **replicas** (*ReplicaInfo[]*)
 現在、要求されたコレクションにサービスを提供しているレプリカの一覧。
@@ -244,7 +146,6 @@ await milvusClient.getReplicas({
 
         報告されたエラーの理由を示す理由。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 

@@ -46,30 +46,6 @@ listCollections({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **collection_names** (*string[]*) -
-
-    フィルタリング対象とするコレクション名のリストです。指定しない場合は、すべてのコレクションが返されます。
-
-- **type** (*ShowCollectionsType*) 
-
-    この操作のスコープです。指定可能な値は **All** または **Loaded** です。
-
-- **db_name** (*string*) -
-
-    コレクションを一覧表示する対象のデータベースの名前です。
-
-- **timeout** (*number*) -
-
-    この操作のタイムアウト時間です。 
-
-    これを **None** に設定すると、いずれかのレスポンスが返されるかエラーが発生した時点でこの操作はタイムアウトします。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_names** (*string[]*)
 
     フィルタリング対象とするコレクション名のリストです。指定しない場合は、すべてのコレクションが返されます。
@@ -88,8 +64,6 @@ listCollections({
 
     これを **None** に設定すると、いずれかのレスポンスが返されるかエラーが発生した時点でこの操作はタイムアウトします。
 
-</NextChannel>
-
 **戻り値:**
 
 *Promise&lt;ShowCollectionsResponse&gt;*
@@ -106,36 +80,6 @@ listCollections({
 ```
 
 **PARAMETERS:**
-
-<NextChannel action="exclude">
-
-- **data** (*CollectionData[]*) -
-コレクションデータオブジェクトのリストです。各エントリには、コレクション名、ID、タイムスタンプ、読み込み済みの割合が含まれます。
-
-- **created_timestamps** (*string[]*) -
-各コレクションが作成された時点を示すハイブリッドタイムスタンプのリストです。
-
-- **created_utc_timestamps** (*string[]*) -
-各コレクションが作成された時点を示す UTC タイムスタンプのリストです。
-
-- **ResStatus**
-**ResStatus** オブジェクトです。
-
-    - **code** (*number*) -
-
-        操作結果を示すコードです。この操作が成功した場合は **0** のままです。
-
-    - **error_code** (*string* | *number*) -
-
-        発生したエラーを示すエラーコードです。この操作が成功した場合は **Success** のままです。
-
-    - **reason** (*string*) -
-
-        報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **data** (*CollectionData[]*)
 コレクションデータオブジェクトのリストです。各エントリには、コレクション名、ID、タイムスタンプ、読み込み済みの割合が含まれます。
@@ -161,7 +105,6 @@ listCollections({
 
         報告されたエラーの理由を示す理由です。この操作が成功した場合は空文字列のままです。
 
-</NextChannel>
 
 **例外:**
 
@@ -178,3 +121,4 @@ const milvusClient = new MilvusClient({
 });
 const res = await milvusClient.listCollections();
 ```
+
