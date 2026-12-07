@@ -10,7 +10,7 @@ notebook: FALSE
 description: "（プレースホルダー） | Cloud"
 type: origin
 token: NRF1wGr3AiWWC1kVfWucZD6Xneb
-sidebar_position: 7
+sidebar_position: 8
 displayed_sidebar: releasesSidebar
 
 ---
@@ -96,7 +96,7 @@ import Grid from '@site/src/components/Grid';
 
         既存のデータレイクのインデックス作成と高速化の方法については、[外部データレイク検索のクイックスタート](./quick-start-to-external-data-lake-search) を参照してください。
 
-        Lake-Search は、Zilliz Cloud コンソール、REST API、PyMilvus、Zilliz CLI から利用できます。コンピュート、ストレージ、ストレージリクエストにわたる使用量ベースの課金を導入しており、Query CU、Indexing CU、Project Database Storage、Storage Requests が含まれます。
+        Lake-Search is accessible through the Zilliz Cloud console, REST API, PyMilvus, and Zilliz CLI. It introduces usage-based billing across compute, storage, and storage requests — including Query CU, Indexing CU, Project Database Storage, and Storage Requests.
 
         ## Milvus 3.0 パブリックプレビュー\{#milvus-30-public-preview}
 

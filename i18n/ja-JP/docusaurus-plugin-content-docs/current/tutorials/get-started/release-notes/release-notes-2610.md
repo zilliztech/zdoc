@@ -10,7 +10,7 @@ notebook: FALSE
 description: "（プレースホルダー） | Cloud"
 type: origin
 token: A4jhweVMMigHOpkwDlLcKo0SnFe
-sidebar_position: 3
+sidebar_position: 4
 displayed_sidebar: releasesSidebar
 
 ---
@@ -149,3 +149,4 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
+
