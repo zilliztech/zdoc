@@ -388,6 +388,19 @@ function findUnnormalizedCodeTags(content) {
     return findings;
 }
 
+function fencedCodeStatePerLine(content) {
+    const lines = content.split('\n');
+    const fence = createFenceTracker();
+    const insideFence = [];
+    for (const line of lines) {
+        insideFence.push(fence.inCodeBlock);
+        // The shared tracker requires the closing fence to end the line; strip the
+        // CR so CRLF sources close their fences instead of masking the rest of the file.
+        fence.update(line.replace(/\r$/, ''));
+    }
+    return {lines, insideFence};
+}
+
 function proceduresBlockReasons(body) {
     const reasons = [];
     if (body.trim() === '') {
@@ -399,7 +412,7 @@ function proceduresBlockReasons(body) {
     // component without an <ol> child; verified against the Docusaurus MDX pipeline.
     if (!/^[ \t]*\r?\n/.test(body)) reasons.push('opening-tag-not-on-own-line');
     if (!/\r?\n[ \t]*$/.test(body)) reasons.push('closing-tag-not-on-own-line');
-    const lines = body.split('\n');
+    const {lines, insideFence} = fencedCodeStatePerLine(body);
     const firstContentIndex = lines.findIndex(line => line.trim() !== '');
     const firstContentLine = firstContentIndex === -1 ? '' : lines[firstContentIndex];
     if (!/^\s*1\.\s+/.test(firstContentLine)) {
@@ -407,34 +420,53 @@ function proceduresBlockReasons(body) {
         return reasons;
     }
     // The component renders `children` as a single <ol>; any top-level block after
-    // the list (prose, heading, bullet, blockquote, or a ')'-style marker that
-    // starts a second list) makes children an array and throws. Lazy continuations
-    // directly under a list item stay inside the <ol>, and a blank-line separated
-    // `1. ` marker just extends the same list, so neither is reported.
+    // the list (prose, heading, bullet, blockquote, a ')'-style marker that starts
+    // a second list, or a column-0 fence) makes children an array and throws.
+    // Lazy paragraph continuations stay inside the <ol>, and a blank-line separated
+    // `1. ` marker just extends the same list, so neither is reported. Block starts
+    // that can interrupt a paragraph (headings, quotes, bullets, `)` markers,
+    // fences) are reported even without a blank line.
     for (let index = firstContentIndex + 1; index < lines.length; index += 1) {
         const line = lines[index];
         if (line.trim() === '') continue;
-        if (index > 0 && lines[index - 1].trim() !== '') continue;
+        if (insideFence[index]) continue;
         if (!/^[^\s]/.test(line)) continue;
         if (/^\d+\.\s+/.test(line)) continue;
+        const previousBlank = lines[index - 1].trim() === '';
+        if (!previousBlank && !/^(?:#{1,6}[ \t]|>|[-*+][ \t]|\d+\)[ \t]|```|~~~)/.test(line)) continue;
         reasons.push('content-after-ordered-list');
         break;
     }
     return reasons;
 }
 
+function lineIndexAt(content, offset) {
+    let line = 0;
+    for (let index = 0; index < offset; index += 1) {
+        if (content[index] === '\n') line += 1;
+    }
+    return line;
+}
+
 function findMalformedProceduresBlocks(content) {
     const findings = [];
-
-    transformOutsideFencedCodeBlocks(content, segment => {
-        // Known limitation: fenced code is masked, but inline code spans and
-        // 4-space indented examples are not, so prose that shows the tag literally
-        // can be reported. The audit runs report-only until a clean cycle; mask
-        // inline spans before flipping it to fail-closed.
-        const blockPattern = /<Procedures(?:\s[^>]*?)?(?<!\/)>([\s\S]*?)<\/Procedures\s*>/g;
-        let match;
-        while ((match = blockPattern.exec(segment)) !== null) {
-            const body = match[1];
+    // Pair the tags before masking fenced code: a Procedures body may legitimately
+    // contain an indented fenced example, and masking the fences first would split
+    // the opening and closing tags into different segments so the block vanished
+    // from the audit entirely. Tags that sit inside a fence are still examples and
+    // stay skipped. Known limitation: inline code spans are not masked, so prose
+    // that shows the tag literally can still be paired; mask inline spans before
+    // the audit flips to fail-closed.
+    const {insideFence} = fencedCodeStatePerLine(content);
+    const tagPattern = /<Procedures(?:\s[^>]*?)?(?<!\/)>|<\/Procedures\s*>|<Procedures(?:\s[^>]*?)?\/>/g;
+    let pending = null;
+    let match;
+    while ((match = tagPattern.exec(content)) !== null) {
+        if (insideFence[lineIndexAt(content, match.index)]) continue;
+        const tag = match[0];
+        if (/^<\/Procedures/.test(tag)) {
+            if (!pending) continue;
+            const body = content.slice(pending.end, match.index);
             const reasons = proceduresBlockReasons(body);
             if (reasons.length > 0) {
                 findings.push({
@@ -442,20 +474,20 @@ function findMalformedProceduresBlocks(content) {
                     reason: reasons.join(','),
                 });
             }
+            pending = null;
+            continue;
         }
-
-        // A self-closing <Procedures /> has no children at all, so the component
-        // throws on `children.type` exactly like an empty block.
-        const selfClosingPattern = /<Procedures(?:\s[^>]*?)?\/>/g;
-        while ((match = selfClosingPattern.exec(segment)) !== null) {
+        if (/\/\s*>$/.test(tag)) {
+            // A self-closing <Procedures /> has no children at all, so the component
+            // throws on `children.type` exactly like an empty block.
             findings.push({
-                snippet: match[0].replace(/\s+/g, ' ').slice(0, 120),
+                snippet: tag.replace(/\s+/g, ' ').slice(0, 120),
                 reason: 'self-closing-block',
             });
+            continue;
         }
-
-        return segment;
-    });
+        pending = {end: match.index + tag.length};
+    }
 
     return findings;
 }

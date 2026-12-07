@@ -250,12 +250,19 @@ async function testValidationGuardFlagsMalformedProceduresBlocks() {
         { name: 'heading after the list', malformed: true, reason: 'content-after-ordered-list', content: ['<Procedures>', '', '1. Do the thing.', '', '# Heading', '', '</Procedures>'].join('\n') },
         // A `)`-style marker starts a second list instead of extending the first.
         { name: 'marker style change after a blank line', malformed: true, reason: 'content-after-ordered-list', content: ['<Procedures>', '', '1. Do the thing.', '', '1) Do the other thing.', '', '</Procedures>'].join('\n') },
+        // Block starts interrupt the item paragraph even without a blank line.
+        { name: 'heading glued to the list item', malformed: true, reason: 'content-after-ordered-list', content: ['<Procedures>', '', '1. Do the thing.', '# Heading', '', '</Procedures>'].join('\n') },
         // Legal shapes that must stay clean: lazy continuation stays inside the
         // item, indented content stays inside the item, and a blank-line separated
         // `1.` marker only extends the same loose list.
         { name: 'lazy continuation at column zero', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', 'continued text', '', '</Procedures>'].join('\n') },
         { name: 'indented continuation after a blank line', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', '', '   continued paragraph', '', '2. Do the next thing.', '', '</Procedures>'].join('\n') },
         { name: 'blank-line separated list items', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', '', '1. Do the next thing.', '', '</Procedures>'].join('\n') },
+        // A fenced example inside a step keeps the block in one piece; pairing the
+        // tags before masking fences is what lets the audit see these at all.
+        { name: 'indented fenced example inside a step', malformed: false, content: ['<Procedures>', '', '1. Install:', '', '   ```bash', '   npm install', '   ```', '', '2. Run it.', '', '</Procedures>'].join('\n') },
+        { name: 'prose-first block with an embedded fence', malformed: true, reason: 'missing-leading-ordered-list', content: ['<Procedures>', '', 'Intro.', '', '1. Install:', '', '   ```bash', '   npm install', '   ```', '', '</Procedures>'].join('\n') },
+        { name: 'CRLF body with a fenced example', malformed: false, content: ['<Procedures>', '', '1. Install:', '', '   ```bash', '   npm install', '   ```', '', '2. Run it.', '', '</Procedures>', ''].join('\r\n') },
     ];
 
     for (const testCase of cases) {
