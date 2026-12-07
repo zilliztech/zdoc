@@ -30,7 +30,7 @@ Zilliz Cloud のテキストマッチでは、特定の用語に基づいて正�
 
 </Admonition>
 
-Zilliz Cloud supports enabling text match programmatically or via the web console. This page focuses on how to enable text match programmatically. For details about operations on the web console, refer to [Manage Collections (Console)](https://docs.zilliz.com/docs/manage-collections-console#text-match).
+Zilliz Cloud では、プログラムまたは Web コンソールからテキストマッチを有効にできます。このページでは、プログラムからテキストマッチを有効にする方法について説明します。Web コンソールでの操作の詳細については、[コレクションの管理（コンソール）](https://docs.zilliz.com/docs/manage-collections-console#text-match) を参照してください。
 
 ## 概要\{#overview}
 
@@ -38,7 +38,7 @@ Zilliz Cloud は [Tantivy](https://github.com/quickwit-oss/tantivy) を統合し
 
 1. [アナライザー](./analyzer-overview)：アナライザーは、入力テキストを個々の単語（トークン）にトークン化し、必要に応じてフィルターを適用して処理します。これにより、Zilliz Cloud はこれらのトークンに基づいてインデックスを構築できます。
 
-1. [インデックス作成](./indexes)：テキスト分析後、Zilliz Cloud は各一意のトークンを、そのトークンを含むドキュメントにマッピングする転置インデックスを作成します。
+1. [インデックス作成](./autoindex-explained): テキスト分析の後、Zilliz Cloud は各一意のトークンを、そのトークンを含むドキュメントに対応付ける転置インデックスを作成します。
 
 ユーザーがテキストマッチを実行すると、転置インデックスを使用して、用語を含むすべてのドキュメントが迅速に取得されます。これは、各ドキュメントを個別にスキャンするよりもはるかに高速です。
 

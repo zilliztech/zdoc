@@ -1,21 +1,21 @@
 ---
 title: "アラビア語 | Cloud"
 slug: /arabic-analyzer
-sidebar_label: "アラビア語"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "`arabic` アナライザーは、アラビア語テキスト用の組み込みアナライザーです。Zilliz Cloud でアラビア文字の異形を正規化し、分音記号とタトウィールを削除し、アラビア・インド数字を変換し、アラビア語のステミングを適用し、アラビア語のストップワードを削除する必要がある場合に、このアナライザーを使用します。 | Cloud"
+description: "組み込みのアラビア語アナライザーは、文字の異形と数字を正規化し、用語をステミングし、アラビア語のストップワードを削除して、アラビア語テキストを処理します。 | Cloud"
 type: origin
-token: BgS6wjwgiiYARGkHlNccfdqznKF
-sidebar_position: 4
 displayed_sidebar: default
+token: shared-arabic-analyzer
+sidebar_label: "アラビア語"
+sidebar_position: 4
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/analyzer/analyzer/arabic-analyzer.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 
 ## 構成\{#configuration}
 
-組み込みアナライザーは、Milvus が提供するアナライザーテンプレートです。組み込みアナライザーを使用するには、`analyzer_params` の `type` に定義済みのアナライザー名を設定します。
+組み込みアナライザーは、Zilliz Cloud が提供するアナライザーテンプレートです。組み込みアナライザーを使用するには、`analyzer_params` で `type` に事前定義されたアナライザー名を設定します。
 
 組み込みのアラビア語アナライザーを使用するには、`type` に `arabic` を設定します。
 
@@ -69,7 +69,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"type", "arabic"},
 };
@@ -108,13 +108,25 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 `arabic` アナライザーは、次のオプションパラメーターを受け入れます。
 
-| **パラメーター** | **型** | **デフォルト** | **説明** |
-| --- | --- | --- | --- |
-| `stop_words` | `list[str]` | `_arabic_` | トークン化から削除する追加のストップワードのリストです。デフォルトでは、`arabic` アナライザーは組み込みの `_arabic_` 辞書を使用します。デフォルトの辞書を確認するには、[アラビア語のストップワードリスト](https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt) を参照してください。このリストは、Apache Lucene の[アラビア語ストップワードファイル](https://github.com/apache/lucene/blob/main/lucene/analysis/common/src/resources/org/apache/lucene/analysis/ar/stopwords.txt) を基にしています。 |
+<table>
+   <tr>
+     <th><p>パラメーター</p></th>
+     <th><p>型</p></th>
+     <th><p>デフォルト</p></th>
+     <th><p>説明</p></th>
+   </tr>
+   <tr>
+     <td><p><code>stop_words</code></p></td>
+     <td><p><code>list[str]</code></p></td>
+     <td><p><code>_arabic_</code></p></td>
+     <td><p>トークン化時に削除する追加のストップワードのリスト。デフォルトでは、<code>arabic</code> アナライザーは組み込みの <code>_arabic_</code> 辞書を使用します。デフォルトの辞書を確認するには、Zilliz Cloud の <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">アラビア語ストップワードリスト</a> を参照してください。このリストは、Apache Lucene の <a href="https://github.com/apache/lucene/blob/main/lucene/analysis/common/src/resources/org/apache/lucene/analysis/ar/stopwords.txt">アラビア語ストップワードファイル</a> を出典としています。</p></td>
+   </tr>
+</table>
 
 カスタムストップワードを追加するには、`stop_words` を含めます。
 
@@ -161,7 +173,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"type", "arabic"},
     {"stop_words", {"ميلفوس"}},
@@ -206,6 +218,7 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 Zilliz Cloud は、組み込みの `_arabic_` 辞書に加えてカスタムストップワードを適用します。
@@ -292,7 +305,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "standard"},
     {"filter", {"lowercase", "decimaldigit", "arabic_normalization",
@@ -364,18 +377,15 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 このアナライザーは、次の処理手順を適用します。
 
 - **トークン化**: `standard` トークナイザーを使用して、テキストをトークンに分割します。
-
 - **数字の正規化**: `decimaldigit` フィルターを使用して、アラビア・インド数字やその他の Unicode 10 進数字を ASCII 数字に変換します。
-
 - **アラビア語の正規化**: `arabic_normalization` フィルターを使用して、アレフの異形、ターマルブータ、アレフ・マクスーラを正規化し、ハラカートとタトウィールを削除します。
-
 - **ステミング**: `language` を `arabic` に設定して `stemmer` フィルターを使用します。
-
 - **ストップワードの削除**: 組み込みの `_arabic_` 辞書で `stop` フィルターを使用します。
 
 `analyzer_params` を定義した後、コレクションスキーマを定義する際に、アナライザーを `VARCHAR` フィールドに適用できます。詳細は、[使用例](./analyzer-overview#example-use) を参照してください。
@@ -426,7 +436,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"type", "arabic"},
 };
@@ -465,6 +475,7 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### `run_analyzer` を使用した検証\{#verification-using-runanalyzer}
@@ -581,7 +592,7 @@ println!("{:?}", result.results());
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <string>
@@ -669,10 +680,11 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### 期待される出力\{#expected-output}
 
-```plaintext
+```
 ['كتاب', 'عرب', '123']
 ```

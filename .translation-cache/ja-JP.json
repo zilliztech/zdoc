@@ -756,14 +756,14 @@
       "translatedAt": "2026-11-09T12:51:17.825Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtering/membership-match.md": {
-      "sourceHash": "9a8c8ea0ff844a06fb36733866b19ac2c721b260020d248e5ea7ab23eeb7ba09",
+      "sourceHash": "91ca5edaef68bd7921ce69d7c311bb06ed0637a3ab2ad1394f70fd6d9a6419f6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/filtering/membership-match.md",
-      "translatedAt": "2026-10-26T07:34:58.623Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtering/pattern-match.md": {
-      "sourceHash": "074f71545c663481274f308da1e2d963dd7f6d2c39a2273282928242bc0b0297",
+      "sourceHash": "52d22773ceef4bd30769355b00a90a3a5066d89a6ead70b218cf6f7a570355d0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/filtering/pattern-match.md",
-      "translatedAt": "2026-12-07T11:47:08.360Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtering/ramdom-sampling.md": {
       "sourceHash": "bccd328dd1bc1413293ed98807114d388bd3290530ef8f208875054998ae91ae",
@@ -791,19 +791,19 @@
       "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/hybrid-search.md": {
-      "sourceHash": "eddb9066861f5d03d2214e5359a77637a52d25b6ca35396ddf55b70ada037f66",
+      "sourceHash": "4f065a6ceac44bb1b822efa9c981c269d3c76884e4acc985c975bdb4b6bff356",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/hybrid-search.md",
-      "translatedAt": "2026-12-03T12:58:33.593Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/phrase-match.md": {
-      "sourceHash": "4429c79199bd0b591992928ae92ae9848d2fa82c2ac025e04ef6b5dc0600e6e2",
+      "sourceHash": "cd8648393c4a618cd70b1b535d1db0920f5b35bc258f4e74a7ddbeeef59913e0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/phrase-match.md",
-      "translatedAt": "2026-11-27T08:46:21.875Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/primary-key-search.md": {
-      "sourceHash": "a680dcd83ac255713f973004e16b4b16b3faa06e3746e94703c8b573f80836c1",
+      "sourceHash": "d82f6b072f2300d2b3d136054727d8256bd3ccebc63e70ca35d33f827adf0fac",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/primary-key-search.md",
-      "translatedAt": "2026-11-06T11:52:57.225Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/range-search.md": {
       "sourceHash": "044dae11e78f1a038e6b8f349914e55e052eaa6dc4a1edccda76bc3cf5cf97d9",
@@ -811,19 +811,19 @@
       "translatedAt": "2026-11-09T12:51:17.825Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/search-aggregation.md": {
-      "sourceHash": "4a1481de73d4e473823eacf029bfe7ef52ff322e3fc0227e39d080d75c51dc16",
+      "sourceHash": "d99afae7397ce95b4dfa43a1dc76af5a12054db4438d323678e8bc538a407c10",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/search-aggregation.md",
-      "translatedAt": "2026-11-25T19:42:36.553Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/search-metrics-explained.md": {
-      "sourceHash": "8437024f48bccf38b02ec72517d2bf340e6451b3bcf67d8bca767e308ebf779d",
+      "sourceHash": "acf5d5dfa49007b1553ea3998010fce77db289bdc67b1d38348d670a10b60551",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/search-metrics-explained.md",
-      "translatedAt": "2026-09-19T13:54:29.135Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/single-vector-search.md": {
-      "sourceHash": "25990124518592bcd8fb6320c520537d462b9c9517b3154fc32b1ebcadbb3b51",
+      "sourceHash": "2684efc99f8935b39befa38d47cbffd98306e4d85f4307d39d645ee577635d2e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/single-vector-search.md",
-      "translatedAt": "2026-12-07T11:51:23.131Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays.md": {
       "sourceHash": "eaaec7d2add9fafd173bcf128127f862b900ad1bff7ebcbd6e246e8f57a316b8",
@@ -856,14 +856,14 @@
       "translatedAt": "2026-10-30T19:44:10.283Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/text-highlighter.md": {
-      "sourceHash": "64ff18e974c832d4e639158ffe37f59328dd217961ada3a227a00a10d2eaafeb",
+      "sourceHash": "5020bfd87508dfc35ae69257077230ae08fd338591fe8c18ac496f578c237610",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/text-highlighter.md",
-      "translatedAt": "2026-12-03T12:58:33.593Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/text-match.md": {
-      "sourceHash": "98cdce9eb85d05c48b269a30e2c4041c494f868cd7f42d28acd7501f928368a7",
+      "sourceHash": "12369dad5c754eaa25de2e98cb288984e1573400a73c46e12610cdf2325e23c1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/text-match.md",
-      "translatedAt": "2026-11-09T12:54:24.094Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/tune-recall-rate.md": {
       "sourceHash": "6c4250e2bf3a6b88a5b73b4aae3cae9a242a923053af32900ef19fa36b3e83c0",
@@ -871,9 +871,9 @@
       "translatedAt": "2026-11-05T11:21:18.028Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/use-mmap.md": {
-      "sourceHash": "0311c3bb28f0daff1dc9dab200ecf1fd8c247c914012be5120f53e3758985c29",
+      "sourceHash": "d9c91657e2c30e7da33821d10f2eeb43abf85ec1a0287d39923098287f09551f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/use-mmap.md",
-      "translatedAt": "2026-11-09T12:54:24.094Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/use-partition-key.md": {
       "sourceHash": "8ea87e075eb403de8a339b039c229b526d9a80c4a198161dac18e4863f957940",
@@ -1551,9 +1551,9 @@
       "translatedAt": "2026-11-09T12:58:44.287Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-filters/arabic-normalization.md": {
-      "sourceHash": "c5d49b4f089730522b050faf81d4e489d593b19c71c1e2b81063f33c8a709dfa",
+      "sourceHash": "152d148eee6e95c14f7585a680d432331fa1e4f02476ee97f04a4b830fee9f68",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/analyzer-filters/arabic-normalization.md",
-      "translatedAt": "2026-11-06T11:52:57.225Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-filters/ascii-folding-filter.md": {
       "sourceHash": "2d6dc8905e8b3c9722bb5c242d3825a8f68e747d4d641bb6edbe21e5e5e1db0a",
@@ -1611,9 +1611,9 @@
       "translatedAt": "2026-11-09T12:58:44.287Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-overview.md": {
-      "sourceHash": "0484565df8ddf02af6d4da8be04c567bc399129e734b7780a661bc58ad305e88",
+      "sourceHash": "8b14b3895416866e5c36c78dc58131cd6c395d470a74747d77b03736f892aa57",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/analyzer-overview.md",
-      "translatedAt": "2026-11-30T15:22:54.453Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md": {
       "sourceHash": "6cbcae0ea1040842883772e042b2ce529426dd09d29d19d6bfe131993c828fdf",
@@ -1641,9 +1641,9 @@
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer.md": {
-      "sourceHash": "c9a71ab7e36ae569568b08a3c57570d43e8d916c71fab7dbda0ba3e4fdfff0fa",
+      "sourceHash": "c98f849b919fd58221ddcf1863efbb4582bbd97c5229abbb7cf9b26a6197d727",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer.md",
-      "translatedAt": "2026-11-06T11:52:57.225Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/whitespace-tokenizer.md": {
       "sourceHash": "bef0dfb182fa904b71bdc48f9be0ab9838a04e4040fff88993a20b0140db8ffa",
@@ -1651,9 +1651,9 @@
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
     "content/en/guides/tutorials/development/analyzer/built-in-analyzer/arabic-analyzer.md": {
-      "sourceHash": "a196f937a35f68d76280568df043a0180a96315624ac7aa8ded287ad78ec9ac6",
+      "sourceHash": "194aa9effe5df975b4ac088d62675a58b6e8acf1435bf66559b8ffc45e79c626",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/built-in-analyzer/arabic-analyzer.md",
-      "translatedAt": "2026-11-06T11:52:57.225Z"
+      "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/guides/tutorials/development/analyzer/built-in-analyzer/chinese-analyzer.md": {
       "sourceHash": "b6b69437de84d26bc5ce08ace2d703b5c9ccaefa6b86a6d11f3b164ffe8f7097",

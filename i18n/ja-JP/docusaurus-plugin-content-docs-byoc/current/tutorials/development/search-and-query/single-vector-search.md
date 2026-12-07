@@ -437,7 +437,7 @@ Zilliz Cloud は、検索結果をクエリベクトルとの類似度スコア�
    </tr>
    <tr>
      <td><p><code>HAMMING</code></p></td>
-     <td><p>A smaller value indicates a higher similarity.</p></td>
+    <td><p>値が小さいほど類似度が高くなります。</p></td>
      <td><p>[0, dim(vector)]</p></td>
    </tr>
 </table>
@@ -2633,7 +2633,7 @@ AUTOINDEX は ANN 検索の学習曲線を大幅に緩和します。ただし�
 
     Zilliz Cloud のキーワード一致により、特定の用語に基づく正確なドキュメント取得が可能になります。この機能は主に、特定の条件を満たすためのフィルタ検索に使用され、スカラーフィルタリングを組み込んでクエリ結果を絞り込み、スカラー条件を満たすベクトル内での類似検索を可能にします。
 
-    キーワード一致の詳細は、[キーワード一致](https://milvus.io/docs/keyword-match.md) を参照してください。
+    キーワード一致の詳細については、[Keyword Match](./text-match) を参照してください。
 
 - パーティションキーの使用
 

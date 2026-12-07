@@ -1,7 +1,6 @@
 ---
 title: "アナライザーの概要 | Cloud"
 slug: /analyzer-overview
-sidebar_label: "概要"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -9,27 +8,27 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "テキスト処理において、アナライザーは生のテキストを構造化された検索可能な形式に変換する重要なコンポーネントです。各アナライザーは通常、トークナイザーとフィルターという 2 つのコア要素で構成されます。これらが連携して入力テキストをトークンに変換し、トークンを調整して、効率的なインデックス作成と検索に備えます。 | Cloud"
 type: origin
-token: H8MVwnjdgihp0hkRHHKcjBe9n5e
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-analyzer-overview
+sidebar_label: "概要"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/analyzer/analyzer-overview.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # アナライザーの概要
 
 テキスト処理において、**アナライザー**は生のテキストを構造化された検索可能な形式に変換する重要なコンポーネントです。各アナライザーは通常、**トークナイザー**と**フィルター**という 2 つのコア要素で構成されます。これらが連携して入力テキストをトークンに変換し、トークンを調整して、効率的なインデックス作成と検索に備えます。
 
-Zilliz Cloud では、コレクションの作成時にコレクションのスキーマへ `VARCHAR` フィールドを追加する際に、アナライザーを設定します。アナライザーが生成したトークンは、キーワードマッチング用のインデックスの構築、または全文検索用のスパース埋め込みへの変換に使用できます。詳細については、[全文検索](./full-text-search) または [テキストマッチ](./text-match) を参照してください。
+Zilliz Cloud では、コレクション作成時に `VARCHAR` フィールドをコレクションスキーマに追加すると、アナライザーを構成します。アナライザーが生成したトークンは、キーワードマッチング用のインデックス構築に使用したり、全文検索用のスパース埋め込みに変換したりできます。詳細については、[全文検索](./full-text-search)、[フレーズマッチ](./phrase-match)、[テキストマッチ](./text-match) を参照してください。
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 アナライザーの使用は、パフォーマンスに影響する場合があります。
 
@@ -47,7 +46,7 @@ Zilliz Cloud のアナライザーは、正確に 1 つの**トークナイザ�
 
 - **フィルター**：フィルターをトークンに適用して、たとえば小文字への変換や一般的な単語の削除などにより、トークンをさらに調整できます。
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 トークナイザーは UTF-8 形式のみをサポートしています。他の形式のサポートは将来のリリースで追加される予定です。
 
@@ -55,7 +54,7 @@ Zilliz Cloud のアナライザーは、正確に 1 つの**トークナイザ�
 
 次のワークフローは、アナライザーがテキストを処理する方法を示しています。
 
-![Ke6jw8437hjR8hbZCvEcQtIIn1e](https://zdoc-images.s3.us-west-2.amazonaws.com/Ke6jw8437hjR8hbZCvEcQtIIn1e.png)
+![アナライザーの処理ワークフロー](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/c8eb3a48b76d097bd0a4aaba133e25174b2e8b348645ca6b5a334491c90dddca.png)
 
 ## アナライザーの種類\{#analyzer-types}
 
@@ -65,17 +64,16 @@ Zilliz Cloud は、さまざまなテキスト処理のニーズに対応する�
 
 - **カスタムアナライザー**：より高度な要件には、カスタムアナライザーを使用して、トークナイザーと 0 個以上のフィルターの両方を指定することで独自の構成を定義できます。このレベルのカスタマイズは、テキスト処理を正確に制御する必要がある専門的なユースケースに特に役立ちます。
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
-- コレクションの作成時にアナライザーの構成を省略した場合、Zilliz Cloud はデフォルトですべてのテキスト処理に `standard` アナライザーを使用します。詳細については、[Standard](./standard-analyzer) を参照してください。
-
-- 最適な検索とクエリのパフォーマンスを実現するには、テキストデータの言語に一致するアナライザーを選択してください。たとえば、`standard` アナライザーは汎用性がありますが、中国語、日本語、韓国語など、独自の文法構造を持つ言語には最適ではない場合があります。そのような場合は、[`chinese`](./chinese-analyzer) のような言語固有のアナライザー、または専用のトークナイザー（[`lindera`](./lindera-tokenizer)、[`icu`](./icu-tokenizer) など）とフィルターを備えたカスタムアナライザーを使用して、正確なトークン化とより良い検索結果を確保することを強くお勧めします。
+- コレクション作成時にアナライザーの構成を省略すると、Zilliz Cloud はデフォルトですべてのテキスト処理に `standard` アナライザーを使用します。詳細については、[標準アナライザー](./standard-analyzer) を参照してください。
+- 検索とクエリのパフォーマンスを最適化するには、テキストデータの言語に合ったアナライザーを選択してください。たとえば、`standard` アナライザーは汎用性がありますが、中国語、アラビア語、タイ語、日本語、韓国語など、独自の文法構造を持つ言語には最適な選択肢ではない場合があります。そのような場合は、[`chinese`](./chinese-analyzer)、[`arabic`](./arabic-analyzer)、[`thai`](./thai-analyzer) などの言語固有のアナライザー、または専用のトークナイザー（[`lindera`](./lindera-tokenizer)、[`icu`](./icu-tokenizer) など）とフィルターを備えたカスタムアナライザーを使用して、正確なトークン化とより優れた検索結果を実現することを強くお勧めします。
 
 </Admonition>
 
 ### 組み込みアナライザー\{#built-in-analyzer}
 
-Zilliz Cloud クラスターの組み込みアナライザーには、特定のトークナイザーとフィルターが事前に構成されているため、これらのコンポーネントを自分で定義することなくすぐに使用できます。各組み込みアナライザーは、プリセットのトークナイザーとフィルターを含むテンプレートとして機能し、カスタマイズ用のオプションパラメーターを備えています。
+Zilliz Cloud の組み込みアナライザーは、特定のトークナイザーとフィルターが事前に構成されているため、これらのコンポーネントを定義しなくてもすぐに使用できます。各組み込みアナライザーは、事前設定されたトークナイザーとフィルター、およびカスタマイズ用のオプションパラメーターを含むテンプレートとして機能します。
 
 たとえば、`standard` 組み込みアナライザーを使用するには、その名前 `standard` を `type` として指定し、必要に応じて `stop_words` など、このアナライザー種類に固有の追加構成を含めます。
 
@@ -122,7 +120,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"type", "standard"},
     {"stop_words",  {"a", "an", "for"}},
@@ -164,6 +162,7 @@ export analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 アナライザーの実行結果を確認するには、`run_analyzer` メソッドを使用します。
@@ -260,7 +259,7 @@ println!("{:?}", response);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 
 std::string text = "An efficient system relies on a robust analyzer to correctly process text for various applications.";
@@ -335,11 +334,12 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/common/run_analyzer" \
 ```
 
 </TabItem>
+
 </Tabs>
 
 出力は以下の通りです。
 
-```sql
+```plaintext
 ['efficient', 'system', 'relies', 'on', 'robust', 'analyzer', 'to', 'correctly', 'process', 'text', 'various', 'applications']
 ```
 
@@ -405,7 +405,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "standard"},
     {"filter", {"lowercase", {{"type", "stop"}, {"stop_words", {"a", "an", "for"}}}}},
@@ -467,6 +467,7 @@ export analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 Zilliz Cloud は、それぞれ特定のテキスト処理ニーズに合わせて設計された、以下の組み込みアナライザーを提供しています。
@@ -477,6 +478,10 @@ Zilliz Cloud は、それぞれ特定のテキスト処理ニーズに合わせ�
 
 - `chinese`：中国語のテキスト処理に特化しており、中国語の言語構造に適応したトークン化を含みます。
 
+- `arabic`：アラビア語のテキストに特化しており、アラビア語の正規化、10 進数字の正規化、アラビア語のステミング、アラビア語のストップワード除去を行います。
+
+- `thai`：タイ語のテキストに特化しており、タイ語の単語分割、10 進数字の正規化、タイ語のストップワード除去を行います。
+
 ### カスタムアナライザー\{#custom-analyzer}
 
 より高度なテキスト処理には、Zilliz Cloud のカスタムアナライザーを使用して、**トークナイザー**と**フィルター**の両方を指定することで、テキスト処理に合わせたパイプラインを構築できます。この設定は、正確な制御が必要な専門的なユースケースに適しています。
@@ -485,7 +490,7 @@ Zilliz Cloud は、それぞれ特定のテキスト処理ニーズに合わせ�
 
 **トークナイザー**はカスタムアナライザーの**必須**コンポーネントであり、入力テキストを個別の単位または**トークン**に分割することで、アナライザーのパイプラインを開始します。トークン化は、トークナイザーの種類に応じて、空白や句読点で分割するなど、特定のルールに従います。このプロセスにより、各単語またはフレーズをより正確かつ独立して処理できます。
 
-たとえば、トークナイザーはテキスト `"Serving Cluster Built for Scale"` を個別のトークンに変換します。
+たとえば、トークナイザーはテキスト `"Vector Database Built for Scale"` を個別のトークンに変換します。
 
 ```plaintext
 ["Vector", "Database", "Built", "for", "Scale"]
@@ -531,7 +536,7 @@ let analyzer_params = serde_json::json!({"tokenizer": "whitespace"});
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "whitespace"}
 };
@@ -569,6 +574,7 @@ export analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 #### フィルター\{#filter}
@@ -638,7 +644,7 @@ export analyzerParams='{
 
     <TabItem value='c++'>
 
-    ```c++
+    ```cpp
     nlohmann::json analyzer_params = {
         {"tokenizer", "standard"},
         {"filter", {"lowercase"}},
@@ -680,6 +686,7 @@ export analyzerParams='{
     ```
 
     </TabItem>
+
     </Tabs>
 
 - **カスタムフィルター**：カスタムフィルターでは、専門的な構成が可能です。有効なフィルタータイプ（`filter.type`）を選択し、フィルタータイプごとに固有の設定を追加することで、カスタムフィルターを定義できます。カスタマイズをサポートするフィルタータイプの例は次のとおりです。
@@ -748,7 +755,7 @@ export analyzerParams='{
 
     <TabItem value='c++'>
 
-    ```c++
+    ```cpp
     nlohmann::json analyzer_params = {
         {"tokenizer", "standard"},
         {"filter", {{{"type", "stop"}, {"stop_words", {"of", "to"}}}}},
@@ -807,6 +814,7 @@ export analyzerParams='{
     ```
 
     </TabItem>
+
     </Tabs>
 
 ## 使用例\{#example-use}
@@ -825,13 +833,15 @@ export analyzerParams='{
 
 ### ステップ 1: MilvusClient を初期化してスキーマを作成する\{#step-1-initialize-milvusclient-and-create-schema}
 
-まず、Milvus クライアントを設定し、新しいスキーマを作成します。
+まず、クライアントを設定し、新しいスキーマを作成します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
-# Set up a Milvus client
+from pymilvus import MilvusClient, DataType
+
+# Set up a client
 client = MilvusClient(
     uri="YOUR_CLUSTER_ENDPOINT",
     token="YOUR_CLUSTER_TOKEN"
@@ -846,7 +856,7 @@ schema = client.create_schema(auto_id=True, enable_dynamic_field=False)
 <TabItem value='java'>
 
 ```java
-// Set up a Milvus client
+// Set up a client
 ConnectConfig config = ConnectConfig.builder()
         .uri("YOUR_CLUSTER_ENDPOINT")
         .token("YOUR_CLUSTER_TOKEN")
@@ -895,7 +905,7 @@ let schema = CollectionSchema::new().enable_dynamic_field(false);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
@@ -913,7 +923,7 @@ schema->SetEnableDynamicField(false);
 <TabItem value='javascript'>
 
 ```javascript
-// Set up a Milvus client
+// Set up a client
 const client = new MilvusClient({
     address: "YOUR_CLUSTER_ENDPOINT",
     token: "YOUR_CLUSTER_TOKEN"
@@ -925,7 +935,7 @@ const client = new MilvusClient({
 <TabItem value='csharp'>
 
 ```csharp
-// Set up a Milvus client
+// Set up a client
 using var client = new MilvusClientV2(new ConnectConfig
 {
     Uri = "YOUR_CLUSTER_ENDPOINT",
@@ -960,6 +970,7 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### ステップ 2: アナライザーの構成を定義して検証する\{#step-2-define-and-verify-analyzer-configurations}
@@ -982,7 +993,7 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
     sample_text = "Milvus simplifies text analysis for search."
     result = client.run_analyzer(sample_text, analyzer_params_built_in)
     print("Built-in analyzer output:", result)
-    
+
     # Expected output:
     # Built-in analyzer output: ['milvus', 'simplifi', 'text', 'analysi', 'search']
     ```
@@ -994,10 +1005,10 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
     ```java
     Map<String, Object> analyzerParamsBuiltin = new HashMap<>();
     analyzerParamsBuiltin.put("type", "english");
-    
+
     List<String> texts = new ArrayList<>();
     texts.add("Milvus simplifies text analysis for search.");
-    
+
     RunAnalyzerResp resp = client.runAnalyzer(RunAnalyzerReq.builder()
             .texts(texts)
             .analyzerParams(analyzerParamsBuiltin)
@@ -1011,11 +1022,11 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
 
     ```go
     analyzerParamsBuiltin := map[string]any{"type": "english"}
-    
+
     texts := []string{"Milvus simplifies text analysis for search."}
     option := milvusclient.NewRunAnalyzerOption(texts...).
         WithAnalyzerParams(analyzerParamsBuiltin)
-    
+
     result, err := client.RunAnalyzer(ctx, option)
     if err != nil {
         fmt.Println(err.Error())
@@ -1045,16 +1056,16 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
 
     <TabItem value='c++'>
 
-    ```c++
+    ```cpp
     nlohmann::json analyzer_params_built_in = {
             {"type", "english"}
     };
-    
+
     std::string sample_text = "Milvus simplifies text analysis for search.";
     auto request = milvus::RunAnalyzerRequest()
                        .AddText(sample_text)
                        .WithAnalyzerParams(analyzer_params_built_in);
-    
+
     milvus::RunAnalyzerResponse response;
     auto status = client->RunAnalyzer(request, response);
     if (!status.IsOk()) {
@@ -1071,7 +1082,7 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
     const analyzer_params_built_in = {
       type: "english",
     };
-    
+
     const sample_text = "Milvus simplifies text analysis for search.";
     const result = await client.runAnalyzer({
         text: sample_text,
@@ -1089,7 +1100,7 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
     {
         ["type"] = "english"
     };
-    
+
     // Verify built-in analyzer configuration
     var sampleText = "Milvus simplifies text analysis for search.";
     var result = await client.RunAnalyzerAsync(new RunAnalyzerReq
@@ -1118,6 +1129,7 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
     ```
 
     </TabItem>
+
     </Tabs>
 
 1. **カスタムアナライザーを構成して検証する：**
@@ -1145,12 +1157,12 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
             }
         ]
     }
-    
+
     # Verify custom analyzer configuration
     sample_text = "Milvus provides flexible, customizable analyzers for robust text processing."
     result = client.run_analyzer(sample_text, analyzer_params_custom)
     print("Custom analyzer output:", result)
-    
+
     # Expected output:
     # Custom analyzer output: ['milvus', 'provides', 'flexible', 'customizable', 'analyzers', 'robust', 'text', 'processing']
     ```
@@ -1175,10 +1187,10 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
                     }}
             )
     );
-    
+
     List<String> texts = new ArrayList<>();
     texts.add("Milvus provides flexible, customizable analyzers for robust text processing.");
-    
+
     RunAnalyzerResp resp = client.runAnalyzer(RunAnalyzerReq.builder()
             .texts(texts)
             .analyzerParams(analyzerParamsCustom)
@@ -1201,11 +1213,11 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
                 "type":       "stop",
                 "stop_words": []string{"of", "for"},
             }}}
-    
+
     texts := []string{"Milvus provides flexible, customizable analyzers for robust text processing."}
     option := milvusclient.NewRunAnalyzerOption(texts...).
         WithAnalyzerParams(analyzerParamsCustom)
-    
+
     result, err := client.RunAnalyzer(ctx, option)
     if err != nil {
         fmt.Println(err.Error())
@@ -1238,7 +1250,7 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
 
     <TabItem value='c++'>
 
-    ```c++
+    ```cpp
     nlohmann::json analyzer_params_custom = {
         {"tokenizer", "standard"},
         {"filter", {
@@ -1247,15 +1259,15 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
             {{"type", "stop"}, {"stop_words", {"of", "for"}}}
         }},
     };
-    
+
     const std::vector<std::string> texts = {
             "Milvus provides flexible, customizable analyzers for robust text processing."
     };
-    
+
     auto request = milvus::RunAnalyzerRequest()
                            .WithTexts(texts)
                            .WithAnalyzerParams(analyzer_params_custom);
-    
+
     milvus::RunAnalyzerResponse response;
     auto status = client->RunAnalyzer(request, response);
     if (!status.IsOk()) {
@@ -1314,7 +1326,7 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
             }
         }
     };
-    
+
     // Verify custom analyzer configuration
     var sampleText = "Milvus provides flexible, customizable analyzers for robust text processing.";
     var result = await client.RunAnalyzerAsync(new RunAnalyzerReq
@@ -1333,7 +1345,7 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
     # curl
     export MILVUS_HOST="YOUR_CLUSTER_ENDPOINT"
     export SAMPLE_TEXT="Milvus provides flexible, customizable analyzers for robust text processing."
-    
+
     curl -X POST "http://${MILVUS_HOST}/v2/vectordb/common/run_analyzer" \
       -H "Content-Type: application/json" \
       -H "Request-Timeout: 10" \
@@ -1344,9 +1356,10 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
     ```
 
     </TabItem>
+
     </Tabs>
 
-### ステップ 3: アナライザーをスキーマフィールドに追加する\{#step-3-add-analyzer-to-schema-field}
+### ステップ 3: スキーマにフィールドを追加する\{#step-3-add-fields-to-the-schema}
 
 アナライザーの構成を検証したので、それをスキーマフィールドに追加します。
 
@@ -1466,7 +1479,7 @@ let schema = schema
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema->AddField({"id", milvus::DataType::INT64, "", true, false});
 schema->AddField(milvus::FieldSchema("title_en", milvus::DataType::VARCHAR).WithMaxLength(1000)
                     .EnableAnalyzer(true).EnableMatch(true).WithAnalyzerParams(analyzer_params_built_in));
@@ -1573,10 +1586,11 @@ export SCHEMA_CONFIG='{
       }
     }
   ]
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### ステップ 4: インデックスパラメーターを準備してコレクションを作成する\{#step-4-prepare-index-parameters-and-create-the-collection}
@@ -1661,7 +1675,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<milvus::IndexDesc> indexes = {
     milvus::IndexDesc("embedding", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE)
 };
@@ -1734,6 +1748,7 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/create" \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Zilliz Cloud コンソールでの使用例\{#example-use-on-the-zilliz-cloud-console}
@@ -1762,7 +1777,7 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/create" \
 
 </Procedures>
 
-<Admonition type="info" title="Note">
+<Admonition type="info" icon="📘" title="Notes">
 
 アナライザーの構成は、コレクションの作成後に変更できません。アナライザーの構成を変更するには、目的の設定で新しいコレクションを作成し、データを[移行](./migrate-between-clusters)します。
 
@@ -1770,12 +1785,10 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/create" \
 
 ## 次のステップ\{#whats-next}
 
-アナライザーを構成する際は、ユースケースに最適な構成を決定するために、以下のベストプラクティス記事を読むことをお勧めします。
-
-- [ユースケースに適したアナライザーを選択する](./choose-the-right-analyzer-for-your-use-case)
-
 アナライザーを構成した後は、Zilliz Cloud が提供するテキスト検索機能と統合できます。詳細については、次を参照してください。
 
 - [全文検索](./full-text-search)
 
 - [テキストマッチ](./text-match)
+
+- [フレーズマッチ](./phrase-match)

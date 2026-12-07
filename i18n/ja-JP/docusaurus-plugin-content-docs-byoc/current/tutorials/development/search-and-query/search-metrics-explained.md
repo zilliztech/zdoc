@@ -1,7 +1,6 @@
 ---
 title: "メトリクスタイプ | BYOC"
 slug: /search-metrics-explained
-sidebar_label: "メトリクスタイプ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -9,14 +8,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "類似度メトリクスは、ベクトル間の類似性を測定するために使用されます。適切な距離メトリクスを選択すると、分類とクラスタリングの性能を大幅に向上させるのに役立ちます。 | BYOC"
 type: origin
-token: EOxmwUDxMiy2cpkOfIsc1dYzn4c
-sidebar_position: 22
 displayed_sidebar: default
+token: shared-search-metrics-explained
+sidebar_label: "メトリクスタイプ"
+sidebar_position: 22
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/metric.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # メトリクスタイプ
 
@@ -26,16 +26,52 @@ import Admonition from '@theme/Admonition';
 
 以下の表は、さまざまなフィールドタイプと、それらに対応するメトリクスタイプとのマッピングをまとめたものです。
 
-| フィールドタイプ | 次元範囲 | サポートされるメトリクスタイプ | デフォルトのメトリクスタイプ |
-| --- | --- | --- | --- |
-| `FLOAT_VECTOR` | 2-32,768 | `COSINE`, `L2`, `IP` | `COSINE` |
-| `FLOAT16_VECTOR` | 2-32,768 | `COSINE`, `L2`, `IP` | `COSINE` |
-| `BFLOAT16_VECTOR` | 2-32,768 | `COSINE`, `L2`, `IP` | `COSINE` |
-| `INT8_VECTOR` | 2-32,768 | `COSINE`, `L2`, `IP` | `COSINE` |
-| `SPARSE\_FLOAT\_VECTOR` | 次元を指定する必要はありません。 | `IP`, `BM25`（全文検索でのみ使用） | `IP` |
-| `BINARY_VECTOR` | 8-32,768&ast;8 | `HAMMING`, `JACCARD`, `MHJACCARD` | `HAMMING` |
+<table>
+   <tr>
+     <th><p>フィールドタイプ</p></th>
+     <th><p>次元の範囲</p></th>
+     <th><p>サポートされているメトリクスタイプ</p></th>
+     <th><p>デフォルトのメトリクスタイプ</p></th>
+   </tr>
+   <tr>
+     <td><p><code>FLOAT_VECTOR</code></p></td>
+     <td><p>2-32,768</p></td>
+     <td><p><code>COSINE</code>, <code>L2</code>, <code>IP</code></p></td>
+     <td><p><code>COSINE</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>FLOAT16_VECTOR</code></p></td>
+     <td><p>2-32,768</p></td>
+     <td><p><code>COSINE</code>, <code>L2</code>, <code>IP</code></p></td>
+     <td><p><code>COSINE</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>BFLOAT16_VECTOR</code></p></td>
+     <td><p>2-32,768</p></td>
+     <td><p><code>COSINE</code>, <code>L2</code>, <code>IP</code></p></td>
+     <td><p><code>COSINE</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>INT8_VECTOR</code></p></td>
+     <td><p>2-32,768</p></td>
+     <td><p><code>COSINE</code>, <code>L2</code>, <code>IP</code></p></td>
+     <td><p><code>COSINE</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>SPARSE\_FLOAT\_VECTOR</code></p></td>
+     <td><p>次元を指定する必要はありません。</p></td>
+     <td><p><code>IP</code>、<code>BM25</code>（全文検索でのみ使用）</p></td>
+     <td><p><code>IP</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>BINARY_VECTOR</code></p></td>
+     <td><p>8-32,768*8</p></td>
+     <td><p><code>HAMMING</code>, <code>JACCARD</code>, <code>MHJACCARD</code></p></td>
+     <td><p><code>HAMMING</code></p></td>
+   </tr>
+</table>
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 - `SPARSE\_FLOAT\_VECTOR` タイプのベクトルフィールドでは、全文検索を実行する場合にのみ `BM25` メトリクスタイプを使用してください。詳細については、[全文検索](./full-text-search) を参照してください。
 
@@ -45,15 +81,58 @@ import Admonition from '@theme/Admonition';
 
 以下の表は、サポートされているすべてのメトリクスタイプの類似度距離値の特性と、その値の範囲をまとめたものです。
 
-| メトリクスタイプ | 類似度距離値の特性 | 類似度距離値の範囲 |
-| --- | --- | --- |
-| `L2` | 値が小さいほど類似度が高くなります。 | [0, ∞) |
-| `IP` | 値が大きいほど類似度が高くなります。 | [-1, 1] |
-| `COSINE` | 値が大きいほど類似度が高くなります。 | [-1, 1] |
-| `JACCARD` | 値が小さいほど類似度が高くなります。 | [0, 1] |
-| `MHJACCARD` | MinHash シグネチャのビットから Jaccard 類似度を推定します。距離が小さいほど類似しています。 | [0, 1] |
-| `HAMMING` | 値が小さいほど類似度が高くなります。 | [0, dim(ベクトル)] |
-| `BM25` | 用語頻度、逆文書頻度、および文書長の正規化に基づいて関連性をスコア化します。 | [0, ∞) |
+<table>
+   <tr>
+     <th><p>メトリクスタイプ</p></th>
+     <th><p>類似度距離値の特性</p></th>
+     <th><p>類似度距離値の範囲</p></th>
+   </tr>
+   <tr>
+     <td><p><code>L2</code></p></td>
+     <td><p>値が小さいほど類似度が高くなります。</p></td>
+     <td><p>[0, ∞)</p></td>
+   </tr>
+   <tr>
+     <td><p><code>IP</code></p></td>
+     <td><p>値が大きいほど類似度が高くなります。</p></td>
+     <td><p>[-1, 1]</p></td>
+   </tr>
+   <tr>
+     <td><p><code>COSINE</code></p></td>
+     <td><p>値が大きいほど類似度が高くなります。</p></td>
+     <td><p>[-1, 1]</p></td>
+   </tr>
+   <tr>
+     <td><p><code>JACCARD</code></p></td>
+     <td><p>値が小さいほど類似度が高くなります。</p></td>
+     <td><p>[0, 1]</p></td>
+   </tr>
+   <tr>
+     <td><p><code>MHJACCARD</code></p></td>
+     <td><p>MinHash シグネチャのビットから Jaccard 類似度を推定します。距離が小さいほど類似度が高くなります。</p></td>
+     <td><p>[0, 1]</p></td>
+   </tr>
+   <tr>
+     <td><p><code>HAMMING</code></p></td>
+     <td><p>値が小さいほど類似度が高くなります。</p></td>
+     <td><p>[0, dim(vector)]</p></td>
+   </tr>
+   <tr>
+     <td><p><code>BM25</code></p></td>
+     <td><p>用語頻度、逆文書頻度、および文書の正規化に基づいて関連性をスコアリングします。</p></td>
+     <td><p>[0, ∞)</p></td>
+   </tr>
+</table>
+
+<Admonition type="info" icon="📘" title="Notes">
+
+[Array of Structs](./use-array-of-structs) フィールド内のベクトルフィールドにインデックスを作成するには、それらのフィールドに格納されているベクトル埋め込みに基づいて、上記のメトリクスタイプのセットに `MAX_SIM` をプレフィックスとして付けます。例：
+
+- `FLOAT_VECTOR`、`FLOAT16_VECTOR`、`BFLOAT16_VECTOR`、または `INT8_VECTOR` タイプのベクトル埋め込みを格納するベクトルフィールドでは、メトリクスタイプとして `MAX_SIM_COSINE`、`MAX_SIM_IP`、または `MAX_SIM_L2` を使用できます。
+
+- `BINARY_VECTOR` タイプのベクトル埋め込みを格納するベクトルフィールドでは、メトリクスタイプとして `MAX_SIM_JACCARD` または `MAX_SIM_HAMMING` を使用できます。
+
+</Admonition>
 
 ## ユークリッド距離（L2）\{#euclidean-distance-l2}
 
@@ -61,13 +140,13 @@ import Admonition from '@theme/Admonition';
 
 ユークリッド距離の計算式は次のとおりです。
 
-![C8gHbw8dSozNslx9wXbcyt2hnLe](https://zdoc-images.s3.us-west-2.amazonaws.com/c8ghbw8dsoznslx9wxbcyt2hnle.png "C8gHbw8dSozNslx9wXbcyt2hnLe")
+![ユークリッドメトリクス](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/1a92dcf41a282828025d9e713f909266e24d9d1891d9c3de0e8e6973ef142cf3.png)
 
 ここで、**a = (a<sub>0</sub>, a<sub>1</sub>,..., a<sub>n-1</sub>)** と **b = (b<sub>0</sub>, b<sub>1</sub>,..., b<sub>n-1</sub>)** は、n 次元ユークリッド空間内の 2 点です。
 
 これは最も一般的に使用される距離メトリクスであり、データが連続値である場合に非常に役立ちます。
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 ユークリッド距離を距離メトリクスとして選択した場合、Zilliz Cloud は平方根を適用する前の値のみを計算します。
 
@@ -77,11 +156,11 @@ import Admonition from '@theme/Admonition';
 
 2 つの埋め込み間の IP 距離は、次のように定義されます。
 
-![Dqp4b8OP3oaQWgxZqoycL3ainwg](https://zdoc-images.s3.us-west-2.amazonaws.com/dqp4b8op3oaqwgxzqoycl3ainwg.png "Dqp4b8OP3oaQWgxZqoycL3ainwg")
+![IP の計算式](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/25d2db241ce61e097a26f54697c7589164947225442a1d97567e68002f64750e.png)
 
 IP は、正規化されていないデータを比較する必要がある場合や、大きさと角度を重視する場合により有用です。
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 IP を使用して埋め込み間の類似度を計算する場合は、埋め込みを正規化する必要があります。正規化後、内積はコサイン類似度と等しくなります。
 
@@ -89,11 +168,11 @@ IP を使用して埋め込み間の類似度を計算する場合は、埋め�
 
 埋め込み X を正規化したものを X' とします：
 
-![U23obWPTJoID9KxeGyjc1HAXn9d](https://zdoc-images.s3.us-west-2.amazonaws.com/u23obwptjoid9kxegyjc1haxn9d.png "U23obWPTJoID9KxeGyjc1HAXn9d")
+![正規化の計算式](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/374a0b6c70686c6d7875f40b3394cd46603c2c7d86458e2b95a19882ad1443f4.png)
 
 2 つの埋め込み間の相関は次のとおりです：
 
-![SHDAb6UUgo7qR6xLXb5cv4bKnke](https://zdoc-images.s3.us-west-2.amazonaws.com/shdab6uugo7qr6xlxb5cv4bknke.png "SHDAb6UUgo7qR6xLXb5cv4bKnke")
+![埋め込み間の相関](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/31059b485ded51778e3b8724e63cf58fcca6e5a6fdf1c4a6d4e56bf0dbce5aac.png)
 
 ## コサイン類似度\{#cosine-similarity}
 
@@ -101,7 +180,7 @@ IP を使用して埋め込み間の類似度を計算する場合は、埋め�
 
 2 組のベクトル **A = (a<sub>0</sub>, a<sub>1</sub>,..., a<sub>n-1</sub>)** と **B = (b<sub>0</sub>, b<sub>1</sub>,..., b<sub>n-1</sub>)** の間のコサイン類似度を計算するには、次の式を使用します：
 
-![R1iNbuEDDoz8RdxtA4RcM706nMc](https://zdoc-images.s3.us-west-2.amazonaws.com/r1inbueddoz8rdxta4rcm706nmc.png "R1iNbuEDDoz8RdxtA4RcM706nMc")
+![コサイン類似度](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/63b2adbc0c93435d883e57de7b4f87c9b2c7f198de23791dabf75d788fb82c25.png)
 
 コサイン類似度は常に **[-1, 1]** の範囲にあります。たとえば、比例する 2 つのベクトルのコサイン類似度は **1**、直交する 2 つのベクトルの類似度は **0**、反対方向を向く 2 つのベクトルの類似度は **-1** です。コサインが大きいほど 2 つのベクトル間の角度は小さくなり、これら 2 つのベクトルがより類似していることを示します。
 
@@ -111,11 +190,11 @@ IP を使用して埋め込み間の類似度を計算する場合は、埋め�
 
 JACCARD 距離係数は、2 つのサンプル集合間の類似度を測定し、定義された集合の積集合の基数を和集合の基数で割ったものとして定義されます。これは有限のサンプル集合にのみ適用できます。
 
-![Sl4dbmQRVoIf1yx55mRcibZ3nAg](https://zdoc-images.s3.us-west-2.amazonaws.com/sl4dbmqrvoif1yx55mrcibz3nag.png "Sl4dbmQRVoIf1yx55mRcibZ3nAg")
+![JACCARD 類似度係数の計算式](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/1768c55c28be23d42f533eb62152f714fdb35b8425af16c6ab8850df00d9e892.png)
 
 JACCARD 距離はデータ集合間の非類似度を測定し、1 から JACCARD 類似度係数を引くことで求められます。二値変数の場合、JACCARD 距離は Tanimoto 係数と等価です。
 
-![Kj2kbpNmHoTUUixjDC1ccTntnnV](https://zdoc-images.s3.us-west-2.amazonaws.com/kj2kbpnmhotuuixjdc1cctntnnv.png "Kj2kbpNmHoTUUixjDC1ccTntnnV")
+![JACCARD 距離の計算式](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/a6823da336095c3a97ebc0321b87a9fc82948a3bc3aa3015c59fc0c3a1aa9a4c.png)
 
 ## MHJACCARD\{#mhjaccard}
 
@@ -193,17 +272,17 @@ $$
 
 ## 最大類似度\{#maximum-similarity}
 
-**最大類似度**（**MAX_SIM** とも呼ばれます）は、通常のベクトル埋め込みではなく、ベクトル埋め込みのリスト間の類似度を測定します。基本的な考え方は、各文書をコンテキストチャンクまたはトークンに分割し、それぞれのベクトル埋め込みを作成して、文書ごとに埋め込みのリストとして格納することです。クエリを受信すると、クエリもトークンに分割され、それに応じて埋め込みリストが生成されます。
+**最大類似度**（**MAX_SIM** とも呼ばれます）は、単純なベクトル埋め込みではなく、ベクトル埋め込みリスト間の類似度を測定します。主な考え方は、各文書をコンテキストチャンクまたはトークンに分割し、それぞれのベクトル埋め込みを作成して、文書ごとに埋め込みのリストとして格納することです。クエリを受信すると、クエリもトークンに分割され、それに応じて埋め込みリストが生成されます。
 
 $$
-score(Q, D) = \sum_{i=1}^m\max_{j=1}^ncos(e_{q_i}, e_{d_j})
+score(Q, D) = \sum_{i=1}^m\max_{j=1}^n cos(e_{q_i}, e_{d_j})
 $$
 
 クエリと文書の間の距離または類似度スコアは、最大類似度（**MAX_SIM**）として知られる上記の式を使用して計算されます。式中の引数は次のとおりです：
 
-- $Q$： ユーザーが指定したクエリテキストで、$E_Q = [e_{q_1}, ..., e_{q_m} ]$ のようなベクトル埋め込みリストに分割されています。
+- $Q$： ユーザーが指定したクエリテキスト。$E_Q = [e_{q_1}, ..., e_{q_m}]$ のようにベクトル埋め込みリストに分割されています。
 
-- $D$： 評価対象の文書で、$E_D = [e_{d_1}, ... e_{d_n}]$ のようなベクトル埋め込みリストに分割されています。
+- $D$： 評価対象の文書。$E_D = [e_{d_1}, ..., e_{d_n}]$ のようにベクトル埋め込みリストに分割されています。
 
 - $e_{q_i}$： クエリ埋め込みリスト内の *i 番目* のベクトル埋め込み。
 
@@ -211,15 +290,14 @@ $$
 
 クエリと文書の間の類似度スコアを求めるには、各クエリトークンのベクトル埋め込みを文書内のベクトル埋め込みと比較して、類似度スコアのリストを取得します。次に、すべてのスコアリストから最も高いスコアを合計して、最終スコアを生成します。
 
-![BqBlwM4OOh6hM9bmNwbc2xUUnxc](https://zdoc-images.s3.us-west-2.amazonaws.com/BqBlwM4OOh6hM9bmNwbc2xUUnxc.png)
-
-Zilliz Cloud では、**MAX_SIM** を使用して、クエリと、構造体の配列に格納された文書との間の類似度を測定できます。
+Zilliz Cloud では、**MAX_SIM** を使用して、クエリと [Array of Structs](./use-array-of-structs) に格納された文書との間の類似度を測定できます。
 
 以下の表は、**MAX_SIM** シリーズで適用可能なメトリクスタイプを一覧にしたものです。
 
 | メトリクスタイプ | 説明 |
 | --- | --- |
-| MAX_SIM_L2 | 各クエリトークンと各文書トークンの間の距離を計算するために **L2** が使用され、複数のスコアリストが生成されます。一方、**MAX_SIM** は、すべてのスコアリストにわたる最高スコアを合計して最終スコアを決定します。 |
-| MAX_SIM_IP | 各クエリトークンと各文書トークンの間の距離を計算するために **IP** が使用され、複数のスコアリストが生成されます。一方、**MAX_SIM** は、すべてのスコアリストから最高スコアを合計して最終スコアを決定します。 |
-| MAX_SIM_COSINE | 各クエリトークンと各文書トークンの間の距離を計算するために **COSINE** が使用され、複数のスコアリストが生成されます。一方、**MAX_SIM** は、すべてのスコアリストから最高スコアを合計して最終スコアを決定します。 |
-
+| `MAX_SIM_L2` | 各クエリトークンと各文書トークンの間の距離を計算するために **L2** が使用され、複数のスコアリストが生成されます。一方、**MAX_SIM** は、すべてのスコアリストにわたる最高スコアを合計して最終スコアを決定します。 |
+| `MAX_SIM_IP` | 各クエリトークンと各文書トークンの間の距離を計算するために **IP** が使用され、複数のスコアリストが生成されます。一方、**MAX_SIM** は、すべてのスコアリストにわたる最高スコアを合計して最終スコアを決定します。 |
+| `MAX_SIM_COSINE` | 各クエリトークンと各文書トークンの間の距離を計算するために **COSINE** が使用され、複数のスコアリストが生成されます。一方、**MAX_SIM** は、すべてのスコアリストにわたる最高スコアを合計して最終スコアを決定します。 |
+| `MAX_SIM_JACCARD` | `BINARY_VECTOR` 埋め込みリストに **JACCARD** を使用してトークン間の Jaccard 類似度をペアごとに計算し、クエリトークンごとの最大値を合計します。 |
+| `MAX_SIM_HAMMING` | `BINARY_VECTOR` 埋め込みリストに **HAMMING** を使用してトークン間の Hamming 距離をペアごとに計算し、その後、クエリトークンごとに最大類似度で集計します。 |
