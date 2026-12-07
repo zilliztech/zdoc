@@ -205,7 +205,8 @@ class larkDocScraper {
         fs.writeFileSync(filename, JSON.stringify(node, null, 2))
     }
 
-    async fetch(recursive=false, page_token=null) {
+    async fetch(recursive=false, page_token=null, options={}) {
+        const { skipSyncedSweep = false } = options || {}
         if (!page_token) {
             page_token = this.root
         }
@@ -287,7 +288,12 @@ class larkDocScraper {
             throw new Error(`[fetch] ${incomplete.length} docx source file(s) are missing blocks. Re-run the fetch to retry:\n${incomplete.join('\n')}`)
         }
 
-        await this.__replace_reference_synced_blocks()
+        // The reference_synced sweep is manual-wide, not per document. Incremental
+        // batches run it once at the batch boundary (fetch_source_tokens) instead of
+        // rescanning and re-parsing the whole source directory once per token.
+        if (!skipSyncedSweep) {
+            await this.__replace_reference_synced_blocks()
+        }
     }
 
     async __replace_reference_synced_blocks() {
@@ -306,7 +312,14 @@ class larkDocScraper {
                         // The source docx of an activated shared record is frozen legacy state:
                         // routing never refetches it, so it cannot hydrate the replacement.
                         if (this.__is_shared_alias_source(node)) {
-                            console.warn(`[shared-alias] Skipped reference_synced replacement in ${json}: source document ${source_document_id} (record ${this.routingContext?.aliasesByToken.get(source_document_id) ?? 'unknown'}) is an activated shared-docs alias; its frozen legacy body is never refetched, so block ${source_block_id} stays unreplaced`)
+                            // A skipped block stays unreplaced forever, so every sweep re-detects it.
+                            // Warn once per handled block per process; the sweep itself is unchanged.
+                            const warningKey = `${json}\u0000${block.block_id}\u0000${source_document_id}\u0000${source_block_id}`
+                            if (!this.referenceSyncedAliasWarnings) this.referenceSyncedAliasWarnings = new Set()
+                            if (!this.referenceSyncedAliasWarnings.has(warningKey)) {
+                                this.referenceSyncedAliasWarnings.add(warningKey)
+                                console.warn(`[shared-alias] Skipped reference_synced replacement in ${json}: source document ${source_document_id} (record ${this.routingContext?.aliasesByToken.get(source_document_id) ?? 'unknown'}) is an activated shared-docs alias; its frozen legacy body is never refetched, so block ${source_block_id} stays unreplaced`)
+                            }
                             continue
                         }
                         await this.__fetch_blocks(node)
@@ -1456,10 +1469,13 @@ class larkDocScraper {
             }
         }
         for (const token of uniqueTokens) {
-            await this.fetch(false, token)
+            await this.fetch(false, token, { skipSyncedSweep: true })
         }
         if (this.use_all_base_tables) {
             await this.__apply_base_navigation({ partialTables: true })
+        }
+        if (uniqueTokens.length > 0) {
+            await this.__replace_reference_synced_blocks()
         }
     }
 
