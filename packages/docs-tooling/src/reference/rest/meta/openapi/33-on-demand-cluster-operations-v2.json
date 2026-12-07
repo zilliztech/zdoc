@@ -92,43 +92,43 @@
                   "cuSize": {
                     "type": "integer",
                     "format": "int32",
-                    "description": "The CU size to use for the cluster. The minimum CU size is 1.",
+                    "description": "The CU size to use for the cluster. Must be at least 8 and a multiple of 8.",
                     "minimum": 8,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "分配给待创建集群的 CU 大小。"
+                        "description": "分配给待创建集群的 CU 大小。必须不小于 8，且为 8 的倍数。"
                       },
                       "ja-JP": {
-                        "description": "クラスターに使用する CU サイズ。最小 CU サイズは 1 です。"
+                        "description": "クラスターに使用する CU サイズ。8 以上で、8 の倍数である必要があります。"
                       }
                     }
                   },
                   "clusterName": {
                     "type": "string",
-                    "description": "The name of the cluster to create.",
+                    "description": "The name of the cluster to create. At most 64 characters.",
                     "maxLength": 64,
                     "minLength": 0,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "待创建集群名称。"
+                        "description": "待创建集群名称。最多 64 个字符。"
                       },
                       "ja-JP": {
-                        "description": "作成するクラスターの名前。"
+                        "description": "作成するクラスターの名前。最大 64 文字です。"
                       }
                     }
                   },
                   "description": {
                     "type": "string",
-                    "description": "Description of the Lake-Search cluster.",
+                    "description": "Description of the Lake-Search cluster. At most 255 characters.",
                     "maxLength": 255,
                     "minLength": 0,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "集群描述。",
+                        "description": "集群描述。最多 255 个字符。",
                         "example": "Ad hoc analytics query cluster"
                       },
                       "ja-JP": {
-                        "description": "クラスタの説明。"
+                        "description": "クラスタの説明。最大 255 文字です。"
                       }
                     },
                     "example": "Ad hoc analytics query cluster"
@@ -136,15 +136,15 @@
                   "autoSuspend": {
                     "type": "string",
                     "default": "60s",
-                    "description": "Auto-suspend idle window. The cluster will be automatically suspended if there is no request within the specified period. The value should be an integer representing the number of seconds. For example, `300` means 5 minutes.",
+                    "description": "Auto-suspend idle window. The cluster will be automatically suspended if there is no request within the specified period. The value must be a duration string such as `60s`, `5m`, `1h`, or `10d`, and must be at least 60 seconds. Numeric JSON values are treated as seconds; for example, `300` means 5 minutes.",
                     "example": "60s",
                     "pattern": "^(?=\\d)(?:\\d+d)?(?:\\d+h)?(?:\\d+m)?(?:\\d+s)?$",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "自动挂起空闲时间。如果指定的时间段内无任何请求，集群将自动挂起。该值应为一个整数，表示秒数。例如，`300` 表示 5 分钟。"
+                        "description": "自动挂起空闲时间。如果指定的时间段内无任何请求，集群将自动挂起。该值必须为时长字符串，例如 `60s`、`5m`、`1h` 或 `10d`，且至少为 60 秒。JSON 数值按秒处理，例如 `300` 表示 5 分钟。"
                       },
                       "ja-JP": {
-                        "description": "自動一時停止のアイドルウィンドウ。指定した期間内にリクエストがない場合、クラスターは自動的に一時停止されます。値は秒数を表す整数を指定します。たとえば、`300` は 5 分を意味します。"
+                        "description": "自動一時停止のアイドルウィンドウ。指定した期間内にリクエストがない場合、クラスターは自動的に一時停止されます。値は `60s`、`5m`、`1h`、`10d` などの duration 文字列で指定し、60 秒以上である必要があります。数値の JSON 値は秒として扱われます。たとえば、`300` は 5 分を意味します。"
                       }
                     }
                   },
@@ -1874,30 +1874,30 @@
                   },
                   "description": {
                     "type": "string",
-                    "description": "The new description of the cluster. The value can be an empty string.",
+                    "description": "The new description of the cluster. The value can be an empty string. At most 255 characters.",
                     "maxLength": 255,
                     "minLength": 0,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "集群的新描述。值可以为空字符串。"
+                        "description": "集群的新描述。值可以为空字符串，最多 255 个字符。"
                       },
                       "ja-JP": {
-                        "description": "クラスターの新しい説明。空の文字列を指定できます。"
+                        "description": "クラスターの新しい説明。空の文字列を指定できます。最大 255 文字です。"
                       }
                     }
                   },
                   "autoSuspend": {
                     "type": "string",
-                    "description": "Auto-suspend idle window. The value must use the `<number><s|m|h>` format, such as `60s`, `5m`, or `1h`, and must be at least 60 seconds.",
+                    "description": "Auto-suspend idle window. The value must use the `<number><s|m|h|d>` format, such as `60s`, `5m`, `1h`, or `10d`, and must be at least 60 seconds.",
                     "example": "5m",
                     "pattern": "^(?=\\d)(?:\\d+d)?(?:\\d+h)?(?:\\d+m)?(?:\\d+s)?$",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "自动挂起空闲时间。该值必须使用 `<number><s|m|h>` 格式，例如 `60s`、`5m` 或 `1h`，且至少为 60 秒。",
+                        "description": "自动挂起空闲时间。该值必须使用 `<number><s|m|h|d>` 格式，例如 `60s`、`5m`、`1h` 或 `10d`，且至少为 60 秒。",
                         "example": "5m"
                       },
                       "ja-JP": {
-                        "description": "自動一時停止のアイドルウィンドウ。値は `<number><s|m|h>` 形式（`60s`、`5m`、`1h` など）を使用する必要があり、60 秒以上である必要があります。"
+                        "description": "自動一時停止のアイドルウィンドウ。値は `<number><s|m|h|d>` 形式（`60s`、`5m`、`1h`、`10d` など）を使用する必要があり、60 秒以上である必要があります。"
                       }
                     }
                   },
