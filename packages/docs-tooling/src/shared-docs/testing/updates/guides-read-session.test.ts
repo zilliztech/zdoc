@@ -227,9 +227,11 @@ it('evicts snapshot records and yields to pending immediates during fully warm t
   const before = observation.counts.inventory; expect(await session.inventory(root, oid(1), ['site/en'])).toEqual([])
   expect(observation.counts.inventory - before).toBe(1)
   await session.history(root, oid(200), [])
-  // The traversal yields with setImmediate every 16 nodes, so a pending
-  // immediate queued here runs before its continuation. A setTimeout(0) would
-  // be decided by the timers phase instead and made this case flake.
+  // The traversal yields with setImmediate every 16 counter increments, so a
+  // pending immediate queued here runs before its continuation; the 200-node
+  // walk crosses that boundary whatever phase the session counter starts in.
+  // A setTimeout(0) would be decided by the timers phase instead and made this
+  // case flake.
   let fired = false; const handle = setImmediate(() => {fired = true})
   try {await session.history(root, oid(200), []); expect(fired).toBe(true)} finally {clearImmediate(handle); session.dispose()}
 }, 30000)
