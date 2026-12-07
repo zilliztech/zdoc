@@ -93,6 +93,47 @@ test('every workflow that invokes docs-tooling uses its supported Node runtime',
   }
 })
 
+test('every dispatch-pr-validation caller writes a repository-relative plan', () => {
+  // dispatch-pr-validation.js refuses an absolute --out ("--out must be a safe
+  // repository-relative path"), because the plan (and its markdown twin) is a
+  // retained repository artifact. The shared-docs cloud discovery lane copied
+  // the REST refresh invocation but kept $RUNNER_TEMP: run 47765137170 opened
+  // draft PR #1865 for rust and then died before dispatching a single check,
+  // leaving a bot-authored PR with no runs and no way to get them. Pin the
+  // argument in every workflow that calls the dispatcher so the next lane that
+  // copies this recipe fails here instead of in production.
+  const workflowDirectory = path.join(process.cwd(), '.github/workflows')
+  const callers = fs.readdirSync(workflowDirectory)
+    .filter(file => file.endsWith('.yml'))
+    .sort()
+    .map(file => ({ file, source: fs.readFileSync(path.join(workflowDirectory, file), 'utf8') }))
+    .filter(entry => entry.source.includes('dispatch-pr-validation.js'))
+  assert.deepEqual(callers.map(entry => entry.file), [
+    'rest-upstream-refresh.yml',
+    'shared-docs-cloud-discovery.yml',
+  ])
+  for (const { file, source } of callers) {
+    const workflow = yaml.load(source)
+    const steps = Object.values(workflow.jobs || {})
+      .flatMap(job => job.steps || [])
+      .filter(step => (step.run || '').includes('dispatch-pr-validation.js'))
+    assert.equal(steps.length, 1, `${file} must invoke the dispatcher from exactly one step`)
+    // A shell continuation makes the invocation one logical line again, so the
+    // --out token cannot hide behind a newline the way a raw-line regex would.
+    // Match the command, not a comment that merely mentions the script.
+    const invocation = steps[0].run
+      .replace(/\\\r?\n\s*/g, ' ')
+      .split('\n')
+      .find(line => /^\s*node\s+\S*docs-workflow\/dispatch-pr-validation\.js\b/.test(line))
+    assert.ok(invocation, `${file} must invoke the dispatcher with node`)
+    const out = /--out\s+(\S+)/.exec(invocation)
+    assert.ok(out, `${file} must pass --out to the dispatcher`)
+    const outPath = out[1]
+    assert.doesNotMatch(outPath, /RUNNER_TEMP|runner\.temp|GITHUB_WORKSPACE|^\//, `${file} must not pass an absolute or runner-temp --out`)
+    assert.match(outPath, /^(?:[A-Za-z0-9_.-]+\/)+[A-Za-z0-9_.-]+\.json$/, `${file} must pass a repository-relative .json --out`)
+  }
+})
+
 test('root docs-tooling command uses the shared TypeScript launcher', () => {
   const rootPackage = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   assert.equal(rootPackage.scripts['docs-tooling'], 'node scripts/docs-tooling.js')

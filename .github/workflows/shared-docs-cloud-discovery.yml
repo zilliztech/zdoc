@@ -275,13 +275,15 @@ jobs:
 
           # A bot-authored PR triggers no pull_request workflows. Dispatch the shared-docs and
           # site validations explicitly, plus the required localized-docs check the dispatcher
-          # does not cover (same contract as the REST refresh lane).
+          # does not cover (same contract as the REST refresh lane). --out is repository-relative
+          # by contract (dispatch-pr-validation.js refuses absolute paths): run 47765137170 opened
+          # #1865 and then failed here with "$RUNNER_TEMP/..." before dispatching anything.
           pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
           test -n "$pr_number" || { echo "the discovery PR for ${branch} could not be queried back after creation" >&2; exit 1; }
           node scripts/docs-workflow/dispatch-pr-validation.js \
             --pr "$pr_number" \
             --repo "$GITHUB_REPOSITORY" \
-            --out "$RUNNER_TEMP/cloud-discovery-dispatch.json" \
+            --out tmp/cloud-discovery-dispatch.json \
             --execute
           read -r head_sha base_sha < <(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
           gh workflow run localized-docs-validate.yml \
