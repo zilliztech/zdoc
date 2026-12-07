@@ -1,21 +1,21 @@
 ---
 title: "Arabic | BYOC"
 slug: /arabic-analyzer
-sidebar_label: "Arabic"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "The `arabic` analyzer is a built-in analyzer for Arabic text. Use this analyzer when you need Zilliz Cloud to normalize Arabic letter variants, remove diacritics and Tatweel, convert Arabic-Indic digits, apply Arabic stemming, and remove Arabic stop words. | BYOC"
+description: "The built-in Arabic analyzer processes Arabic text by normalizing letter variants and digits, stemming terms, and removing Arabic stop words. | BYOC"
 type: origin
-token: BgS6wjwgiiYARGkHlNccfdqznKF
-sidebar_position: 4
 displayed_sidebar: default
+token: shared-arabic-analyzer
+sidebar_label: "Arabic"
+sidebar_position: 4
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/analyzer/analyzer/arabic-analyzer.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -25,7 +25,7 @@ The `arabic` analyzer is a built-in analyzer for Arabic text. Use this analyzer 
 
 ## Configuration\{#configuration}
 
-Built-in analyzers are Milvus-provided analyzer templates. To use a built-in analyzer, set `type` to a predefined analyzer name in `analyzer_params`.
+Built-in analyzers are Zilliz Cloud-provided analyzer templates. To use a built-in analyzer, set `type` to a predefined analyzer name in `analyzer_params`.
 
 To use the built-in Arabic analyzer, set `type` to `arabic`:
 
@@ -69,7 +69,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"type", "arabic"},
 };
@@ -108,13 +108,25 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 The `arabic` analyzer accepts the following optional parameter:
 
-| **Parameter** | **Type** | **Default** | **Description** |
-| --- | --- | --- | --- |
-| `stop_words` | `list[str]` | `_arabic_` | A list of additional stop words to remove from tokenization. By default, the `arabic` analyzer uses the built-in `_arabic_` dictionary. To inspect the default dictionary, refer to the [Arabic stop-word list](https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt). The list is sourced from the Apache Lucene [Arabic stopwords file](https://github.com/apache/lucene/blob/main/lucene/analysis/common/src/resources/org/apache/lucene/analysis/ar/stopwords.txt). |
+<table>
+   <tr>
+     <th><p>Parameter</p></th>
+     <th><p>Type</p></th>
+     <th><p>Default</p></th>
+     <th><p>Description</p></th>
+   </tr>
+   <tr>
+     <td><p><code>stop_words</code></p></td>
+     <td><p><code>list[str]</code></p></td>
+     <td><p><code>_arabic_</code></p></td>
+     <td><p>A list of additional stop words to remove from tokenization. By default, the <code>arabic</code> analyzer uses the built-in <code>_arabic_</code> dictionary. To inspect the default dictionary, refer to the Zilliz Cloud <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">Arabic stop-word list</a>. The list is sourced from the Apache Lucene <a href="https://github.com/apache/lucene/blob/main/lucene/analysis/common/src/resources/org/apache/lucene/analysis/ar/stopwords.txt">Arabic stopwords file</a>.</p></td>
+   </tr>
+</table>
 
 To add custom stop words, include `stop_words`:
 
@@ -161,7 +173,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"type", "arabic"},
     {"stop_words", {"ميلفوس"}},
@@ -206,6 +218,7 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 Zilliz Cloud applies custom stop words in addition to the built-in `_arabic_` dictionary.
@@ -292,7 +305,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "standard"},
     {"filter", {"lowercase", "decimaldigit", "arabic_normalization",
@@ -364,18 +377,15 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 This analyzer applies the following processing steps:
 
 - **Tokenization**: Uses the `standard` tokenizer to split text into tokens.
-
 - **Digit normalization**: Uses the `decimaldigit` filter to convert Arabic-Indic and other Unicode decimal digits to ASCII digits.
-
 - **Arabic normalization**: Uses the `arabic_normalization` filter to normalize Alef variants, Teh Marbuta, and Alef Maksura, and remove Harakat and Tatweel.
-
 - **Stemming**: Uses the `stemmer` filter with `language` set to `arabic`.
-
 - **Stop-word removal**: Uses the `stop` filter with the built-in `_arabic_` dictionary.
 
 After defining `analyzer_params`, you can apply the analyzer to a `VARCHAR` field when defining a collection schema. For details, refer to [Example use](./analyzer-overview#example-use).
@@ -426,7 +436,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"type", "arabic"},
 };
@@ -465,6 +475,7 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Verification using `run_analyzer`\{#verification-using-runanalyzer}
@@ -581,7 +592,7 @@ println!("{:?}", result.results());
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <string>
@@ -669,10 +680,11 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Expected output\{#expected-output}
 
-```plaintext
+```
 ['كتاب', 'عرب', '123']
 ```

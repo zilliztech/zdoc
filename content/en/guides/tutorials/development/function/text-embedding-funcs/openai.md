@@ -1,37 +1,58 @@
 ---
 title: "OpenAI | Cloud"
 slug: /openai
-sidebar_label: "OpenAI"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Use an OpenAI embedding model with Zilliz Cloud by choosing an embedding model and creating a collection with a text embedding function. | Cloud"
+description: "Use an OpenAI embedding model with Milvus by choosing a model and configuring Milvus with your OpenAI API key. | Cloud"
 type: origin
-token: IrQ2wm2oaiAWl4kqQhkc303Rnlg
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-openai
+sidebar_label: "OpenAI"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/embedding-function/openai.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # OpenAI
 
-Use an OpenAI embedding model with Zilliz Cloud by choosing an embedding model and creating a collection with a text embedding function.
+Use an OpenAI embedding model with Zilliz Cloud by choosing a model and configuring Zilliz Cloud with your OpenAI API key.
 
-## Model choices\{#model-choices}
+## Choose an embedding model\{#choose-an-embedding-model}
 
-Zilliz Cloud supports all embedding models provided by OpenAI. Below are the available OpenAI embedding models for quick reference:
+Zilliz Cloud supports all embedding models provided by OpenAI. Below are the currently available OpenAI embedding models for quick reference:
 
-| Model Name | Dimensions | Max Tokens | Description |
-| --- | --- | --- | --- |
-| text-embedding-3-small | Default: 1,536 (can be shortened to a dimension size below 1,536) | 8,191 | Ideal for cost-sensitive and scalable semantic search—offers strong performance at a lower price point. |
-| text-embedding-3-large | Default: 3,072 (can be shortened to a dimension size below 3,072) | 8,191 | Best for applications demanding enhanced retrieval accuracy and richer semantic representations. |
-| text-embedding-ada-002 | Fixed: 1,536 (cannot be shortened) | 8,191 | A previous-generation model suited for legacy pipelines or scenarios requiring backward compatibility. |
+<table>
+   <tr>
+     <th><p>Model Name</p></th>
+     <th><p>Dimensions</p></th>
+     <th><p>Max Tokens</p></th>
+     <th><p>Description</p></th>
+   </tr>
+   <tr>
+     <td><p>text-embedding-3-small</p></td>
+     <td><p>Default: 1,536 (can be shortened to a dimension size below 1,536)</p></td>
+     <td><p>8,191</p></td>
+     <td><p>Ideal for cost-sensitive and scalable semantic search—offers strong performance at a lower price point.</p></td>
+   </tr>
+   <tr>
+     <td><p>text-embedding-3-large</p></td>
+     <td><p>Default: 3,072 (can be shortened to a dimension size below 3,072)</p></td>
+     <td><p>8,191</p></td>
+     <td><p>Best for applications demanding enhanced retrieval accuracy and richer semantic representations.</p></td>
+   </tr>
+   <tr>
+     <td><p>text-embedding-ada-002</p></td>
+     <td><p>Fixed: 1,536 (cannot be shortened)</p></td>
+     <td><p>8,191</p></td>
+     <td><p>A previous-generation model suited for legacy pipelines or scenarios requiring backward compatibility.</p></td>
+   </tr>
+</table>
 
 The third generation embedding models (**text-embedding-3**) support reducing the size of the embedding via a `dim` parameter. Typically larger embeddings are more expensive from a compute, memory, and storage perspective. Being able to adjust the number of dimensions allows more control over overall cost and performance. For more details about each model, refer to [Embedding models](https://platform.openai.com/docs/guides/embeddings#embedding-models) and [OpenAI announcement blog post](https://openai.com/blog/new-embedding-models-and-api-updates).
 
@@ -41,7 +62,7 @@ Before using a text embedding function, make sure the following prerequisites ar
 
 - **Choose an embedding model**
 
-    Decide which embedding model to use, as this choice determines the embedding behavior and output format. See [Choose an embedding model](./openai#model-choices) for details.
+    Decide which embedding model to use, as this choice determines the embedding behavior and output format. See [Choose an embedding model](#choose-an-embedding-model) for details.
 
 - **Integrate with OpenAI and get your integration ID**
 
@@ -79,7 +100,7 @@ The following example defines a schema with one `VARCHAR` field `"document"` for
 ```python
 from pymilvus import MilvusClient, DataType, Function, FunctionType
 
-# Initialize Milvus client
+# Initialize client
 client = MilvusClient(
     uri="YOUR_CLUSTER_ENDPOINT",
     token="YOUR_CLUSTER_TOKEN"
@@ -184,7 +205,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 
@@ -236,7 +257,7 @@ using Milvus.Client.V2.Requests.Dql;
 using Milvus.Client.V2.Requests.Index;
 using Milvus.Client.V2.Types;
 
-// Initialize Milvus client
+// Initialize client
 var client = new MilvusClientV2(new ConnectConfig
 {
     Uri = "YOUR_CLUSTER_ENDPOINT",
@@ -269,10 +290,11 @@ SCHEMA='{
     { "fieldName": "document", "dataType": "VarChar", "elementTypeParams": { "max_length": "9000" } },
     { "fieldName": "dense", "dataType": "FloatVector", "elementTypeParams": { "dim": "1536" } }
   ]
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Define the text embedding function\{#define-the-text-embedding-function}
@@ -361,7 +383,7 @@ let schema = schema.add_function(function);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::FunctionPtr function = std::make_shared<milvus::Function>("openai_embedding", milvus::FunctionType::TEXTEMBEDDING);
 function->AddInputFieldName("document");
 function->AddOutputFieldName("dense");
@@ -428,10 +450,11 @@ FUNCTION='{
     "model_name": "text-embedding-3-small"
     ,"integration_id": "YOUR_INTEGRATION_ID"
   }
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Configure the index\{#configure-the-index}
@@ -449,7 +472,7 @@ index_params = client.prepare_index_params()
 index_params.add_index(
     field_name="dense",
     index_type="AUTOINDEX",
-    metric_type="COSINE" 
+    metric_type="COSINE"
 )
 ```
 
@@ -491,7 +514,7 @@ let index_params = vec![
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<milvus::IndexDesc> indexes = {
     milvus::IndexDesc("dense", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE)
 };
@@ -533,10 +556,11 @@ indexParams='{
   "indexName": "dense_index",
   "indexType": "AUTOINDEX",
   "metricType": "COSINE"
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Create the collection\{#create-the-collection}
@@ -549,8 +573,8 @@ Now create the collection using the schema and index parameters defined.
 ```python
 # Create collection named "demo"
 client.create_collection(
-    collection_name='demo', 
-    schema=schema, 
+    collection_name='demo',
+    schema=schema,
     index_params=index_params
 )
 ```
@@ -612,7 +636,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 status = client->CreateCollection(milvus::CreateCollectionRequest()
                                 .WithCollectionName("demo")
                                 .WithIndexes(std::move(indexes))
@@ -692,10 +716,11 @@ curl --request POST \
         "metricType": "COSINE"
       }
     ]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 2: Insert data\{#step-2-insert-data}
@@ -708,7 +733,7 @@ After setting up your collection and index, you're ready to insert your raw data
 ```python
 # Insert sample documents
 client.insert('demo', [
-    {'id': 1, 'document': 'Milvus simplifies semantic search through embeddings.'},
+    {'id': 1, 'document': 'Zilliz Cloud simplifies semantic search through embeddings.'},
     {'id': 2, 'document': 'Vector embeddings convert text into searchable numeric data.'},
     {'id': 3, 'document': 'Semantic search helps users find relevant information quickly.'},
 ])
@@ -721,7 +746,7 @@ client.insert('demo', [
 ```java
 Gson gson = new Gson();
 List<JsonObject> rows = Arrays.asList(
-        gson.fromJson("{\"id\": 1, \"document\": \"Milvus simplifies semantic search through embeddings.\"}", JsonObject.class),
+        gson.fromJson("{\"id\": 1, \"document\": \"Zilliz Cloud simplifies semantic search through embeddings.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 2, \"document\": \"Vector embeddings convert text into searchable numeric data.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 3, \"document\": \"Semantic search helps users find relevant information quickly.\"}", JsonObject.class)
 );
@@ -738,7 +763,7 @@ client.insert(InsertReq.builder()
 
 ```go
 _, err = client.Insert(ctx, milvusclient.NewRowBasedInsertOption("demo",
-    map[string]any{"id": int64(1), "document": "Milvus simplifies semantic search through embeddings."},
+    map[string]any{"id": int64(1), "document": "Zilliz Cloud simplifies semantic search through embeddings."},
     map[string]any{"id": int64(2), "document": "Vector embeddings convert text into searchable numeric data."},
     map[string]any{"id": int64(3), "document": "Semantic search helps users find relevant information quickly."},
 ))
@@ -753,7 +778,7 @@ if err != nil {
 
 ```rust
 let rows = vec![
-    json!({"id": 1, "document": "Milvus simplifies semantic search through embeddings."}),
+    json!({"id": 1, "document": "Zilliz Cloud simplifies semantic search through embeddings."}),
     json!({"id": 2, "document": "Vector embeddings convert text into searchable numeric data."}),
     json!({"id": 3, "document": "Semantic search helps users find relevant information quickly."}),
 ];
@@ -772,9 +797,9 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::EntityRows data = {
-    {{"id", 1}, {"document", "Milvus simplifies semantic search through embeddings."}},
+    {{"id", 1}, {"document", "Zilliz Cloud simplifies semantic search through embeddings."}},
     {{"id", 2}, {"document", "Vector embeddings convert text into searchable numeric data."}},
     {{"id", 3}, {"document", "Semantic search helps users find relevant information quickly."}}
 };
@@ -797,7 +822,7 @@ if (!status.IsOk()) {
 await client.insert({
   collection_name: 'demo',
   fields_data: [
-    { id: 1, document: 'Milvus simplifies semantic search through embeddings.' },
+    { id: 1, document: 'Zilliz Cloud simplifies semantic search through embeddings.' },
     { id: 2, document: 'Vector embeddings convert text into searchable numeric data.' },
     { id: 3, document: 'Semantic search helps users find relevant information quickly.' },
   ],
@@ -812,7 +837,7 @@ await client.insert({
 // Insert sample documents
 var rows = new List<IDictionary<string, object?>>
 {
-    new Dictionary<string, object?> { ["id"] = 1L, ["document"] = "Milvus simplifies semantic search through embeddings." },
+    new Dictionary<string, object?> { ["id"] = 1L, ["document"] = "Zilliz Cloud simplifies semantic search through embeddings." },
     new Dictionary<string, object?> { ["id"] = 2L, ["document"] = "Vector embeddings convert text into searchable numeric data." },
     new Dictionary<string, object?> { ["id"] = 3L, ["document"] = "Semantic search helps users find relevant information quickly." },
 };
@@ -836,19 +861,20 @@ curl --request POST \
   --data '{
     "collectionName": "demo",
     "data": [
-      { "id": 1, "document": "Milvus simplifies semantic search through embeddings." },
+      { "id": 1, "document": "Zilliz Cloud simplifies semantic search through embeddings." },
       { "id": 2, "document": "Vector embeddings convert text into searchable numeric data." },
       { "id": 3, "document": "Semantic search helps users find relevant information quickly." }
     ]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 3: Search with text\{#step-3-search-with-text}
 
-After data insertion, perform a semantic search using raw query text. Milvus automatically converts your query into an embedding vector, retrieves relevant documents based on similarity, and returns the top-matching results.
+After data insertion, perform a semantic search using raw query text. Zilliz Cloud automatically converts your query into an embedding vector, retrieves relevant documents based on similarity, and returns the top-matching results.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -856,8 +882,8 @@ After data insertion, perform a semantic search using raw query text. Milvus aut
 ```python
 # Perform semantic search
 results = client.search(
-    collection_name='demo', 
-    data=['How does Milvus handle semantic search?'], # Use text query rather than query vector
+    collection_name='demo',
+    data=['How does Zilliz Cloud handle semantic search?'], # Use text query rather than query vector
     anns_field='dense',   # Use the vector field that stores embeddings
     limit=1,
     output_fields=['document'],
@@ -873,7 +899,7 @@ print(results)
 ```java
 SearchResp searchResp = client.search(SearchReq.builder()
         .collectionName("demo")
-        .data(Collections.singletonList(new EmbeddedText("How does Milvus handle semantic search?")))
+        .data(Collections.singletonList(new EmbeddedText("How does Zilliz Cloud handle semantic search?")))
         .limit(1)
         .outputFields(Collections.singletonList("document"))
         .build());
@@ -893,7 +919,7 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 searchResults, err := client.Search(ctx, milvusclient.NewSearchOption(
     "demo",
     1,
-    []entity.Vector{entity.Text("How does Milvus handle semantic search?")},
+    []entity.Vector{entity.Text("How does Zilliz Cloud handle semantic search?")},
 ).
     WithANNSField("dense").
     WithOutputFields("document"))
@@ -915,7 +941,7 @@ let response = client
         SearchRequest::builder()
             .collection_name("demo")
             .vector_field("dense")
-            .vectors(SearchVectors::EmbeddedText(vec!["How does Milvus handle semantic search?".into()]))
+            .vectors(SearchVectors::EmbeddedText(vec!["How does Zilliz Cloud handle semantic search?".into()]))
             .limit(1)
             .output_fields(["document"])
             .build()?,
@@ -927,10 +953,10 @@ let response = client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::SearchRequest()
                .WithCollectionName("demo")
-               .AddEmbeddedText("How does Milvus handle semantic search?")
+               .AddEmbeddedText("How does Zilliz Cloud handle semantic search?")
                .WithLimit(1)
                .WithAnnsField("dense")
                .AddOutputField("document");
@@ -949,7 +975,7 @@ if (!status.IsOk()) {
 ```javascript
 const results = await client.search({
   collection_name: 'demo',
-  data: ['How does Milvus handle semantic search?'],
+  data: ['How does Zilliz Cloud handle semantic search?'],
   anns_field: 'dense',
   limit: 1,
   output_fields: ['document'],
@@ -967,7 +993,7 @@ var results = await client.SearchAsync(new SearchReq
 {
     CollectionName = "demo",
     VectorFieldName = "dense",
-    Texts = new[] { "How does Milvus handle semantic search?" }, // Use text query rather than query vector
+    Texts = new[] { "How does Zilliz Cloud handle semantic search?" }, // Use text query rather than query vector
     Limit = 1,
     Parameters = new SearchParameters { OutputFields = { "document" } }
 });
@@ -986,14 +1012,19 @@ curl --request POST \
   --header "Content-Type: application/json" \
   --data '{
     "collectionName": "demo",
-    "data": ["How does Milvus handle semantic search?"],
+    "data": ["How does Zilliz Cloud handle semantic search?"],
     "annsField": "dense",
     "limit": 1,
     "outputFields": ["document"]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
 For more information about search and query operations, refer to [Basic Vector Search](./single-vector-search) and [Query](./get-and-scalar-query).
+
+## Next steps\{#next-steps}
+
+After configuring the embedding function, refer to the [Function Overview](./function-and-model-inference-overview) for additional guidance on index configuration, data insertion examples, and semantic search operations.

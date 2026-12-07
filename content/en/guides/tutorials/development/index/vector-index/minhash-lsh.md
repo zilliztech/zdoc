@@ -1,17 +1,18 @@
 ---
 title: "MINHASH_LSH | Cloud"
 slug: /minhash-lsh
-sidebar_label: "MINHASH_LSH"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Efficient deduplication and similarity search are critical for large-scale machine learning datasets, especially for tasks like cleaning training corpora for Large Language Models (LLMs). When dealing with millions or billions of documents, traditional exact matching becomes too slow and costly. | Cloud"
+description: "Use MinHash LSH indexes to speed up near-duplicate detection and Jaccard similarity search on large text datasets. | Cloud"
 type: origin
-token: BYtDwHuOXiG7imkyIjHcWa6fnlb
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-minhash-lsh
+sidebar_label: "MINHASH_LSH"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/indexes/binary/minhash-lsh.md"
 
 ---
 
@@ -32,10 +33,6 @@ The **MINHASH_LSH** index in Zilliz Cloud enables fast, scalable, and accurate a
 This guide walks you through the concepts, prerequisites, setup, and best practices for using MINHASH_LSH in Zilliz Cloud.
 
 ## Overview\{#overview}
-
-<details>
-
-<summary>Expand to see how it works</summary>
 
 ### Jaccard similarity\{#jaccard-similarity}
 
@@ -69,9 +66,9 @@ The MinHash process involves:
 
 You can see the entire process illustrated below:
 
-![CCzEwT7uchMqI6bsxRJcK1qenEh](https://zdoc-images.s3.us-west-2.amazonaws.com/CCzEwT7uchMqI6bsxRJcK1qenEh.png)
+![Minhash Workflow](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/d0c3d1f5fe6f8f44a4a3acc88269f842cb33e7c0fbbe6ffad3874c253b532a72.png)
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 The number of hash functions used determines the dimensionality of the MinHash signature. Higher dimensions provide better approximation accuracy, at the cost of increased storage and computation.
 
@@ -99,7 +96,7 @@ The process involves:
 
     Pairs that collide in at least one band are selected as similarity candidates.
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 Why it works?
 
@@ -117,17 +114,17 @@ For details, refer to [Locality-sensitive hashing](https://en.wikipedia.org/wiki
 
 Consider three documents with 128-dimensional MinHash signatures:
 
-![E1dewMnqshua0ib7aHmcL10lnIe](https://zdoc-images.s3.us-west-2.amazonaws.com/E1dewMnqshua0ib7aHmcL10lnIe.png)
+![Lsh Workflow 1](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/4875071d651ef08b5c06188c92ee7a7e7c43e6a2aba5430d21867c140b44b4b8.png)
 
 First, LSH divides the 128-dimensional signature into 32 bands of 4 consecutive values each:
 
-![PhSMwS74rh25oybv9Docmfionze](https://zdoc-images.s3.us-west-2.amazonaws.com/PhSMwS74rh25oybv9Docmfionze.png)
+![Lsh Workflow 2](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/b4e9830ba4fd1111ef6dd18a996cf2a6c4794a7e3f46d28ae6db0b01fa908367.png)
 
 Then, each band is hashed into different buckets using a hash function. Document pairs sharing buckets are selected as similarity candidates. In the example below, Document A and Document B are selected as similarity candidates as their hash results collide in **Band 0**:
 
-![RfmMwNkIvhlUFSb11alcP8fqnmf](https://zdoc-images.s3.us-west-2.amazonaws.com/RfmMwNkIvhlUFSb11alcP8fqnmf.png)
+![Lsh Workflow 3](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/b254828dc054c879cd81c71db6cad050c6be8ec59c95283ddf9df2ee61593629.png)
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 The number of bands is controlled by the `mh_lsh_band` parameter. For more information, refer to [Index building params](./minhash-lsh#index-building-params).
 
@@ -155,7 +152,7 @@ For more information about this metric type, refer to [MHJACCARD](./search-metri
 
 The deduplication process powered by MinHash LSH allows Zilliz Cloud to efficiently identify and filter out near-duplicate text or structured records before inserting them into the collection.
 
-![It9wwbCFwhfT0RbwosAcGltZneb](https://zdoc-images.s3.us-west-2.amazonaws.com/It9wwbCFwhfT0RbwosAcGltZneb.png)
+![It9wwbcfwhft0rbwosacgltzneb](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/9f6cccdbfdd517320d6d4746b59e4f71029f9038db47d9d2a5f9e2ae138e884a.png)
 
 1. **Chunk & preprocess**: Split incoming text data or structured data (e.g., records, fields) into chunks; normalize text (lowercasing, punctuation removal), and remove stopwords as needed.
 
@@ -163,19 +160,17 @@ The deduplication process powered by MinHash LSH allows Zilliz Cloud to efficien
 
 1. **MinHash signature generation**: Compute MinHash signatures for each chunk or record.
 
-1. **Binary vector conversion**: Convert the signature to a binary vector compatible with Milvus.
+1. **Binary vector conversion**: Convert the signature to a binary vector compatible with Zilliz Cloud.
 
 1. **Search before insert**: Use the MinHash LSH index to search the target collection for near-duplicates of the incoming item.
 
 1. **Insert & store**: Insert only unique items into the collection. They become searchable for future dedup checks.
 
-</details>
-
 ## Prerequisites\{#prerequisites}
 
 Before using MinHash LSH in Zilliz Cloud, you must first generate **MinHash signatures**. These compact binary signatures approximate Jaccard similarity between sets and are required for `MHJACCARD`-based search in Zilliz Cloud.
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 You can prepare MinHash signatures for the `MINHASH_LSH` index in two ways:
 
@@ -210,6 +205,9 @@ pip install pymilvus datasketch numpy
 We'll generate 256-dimensional MinHash signatures, with each hash value represented as a 64-bit integer. This aligns with the expected vector format for `MINHASH_LSH`.
 
 ```python
+from datasketch import MinHash
+import numpy as np
+
 MINHASH_DIM = 256
 HASH_BIT_WIDTH = 64
 
@@ -330,7 +328,7 @@ let client = ClientV2::new(&config).await?;
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 
@@ -383,6 +381,7 @@ export TOKEN="YOUR_CLUSTER_TOKEN"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Define collection schema\{#define-collection-schema}
@@ -461,7 +460,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 const int VECTOR_DIM = 256 * 64;  // 256 × 64 = 16384 bits
 
 milvus::CollectionSchemaPtr schema = std::make_shared<milvus::CollectionSchema>();
@@ -524,6 +523,7 @@ SCHEMA='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Build index parameters and create collection\{#build-index-parameters-and-create-collection}
@@ -618,7 +618,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::IndexDesc index_vector("minhash_signature", "", milvus::IndexType::MINHASH_LSH, milvus::MetricType::MHJACCARD);
 index_vector.AddExtraParam("mh_element_bit_width", "64");
 index_vector.AddExtraParam("mh_lsh_band", "16");
@@ -698,6 +698,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 For more information on index building parameters, refer to [Index building params](./minhash-lsh#index-building-params).
@@ -838,7 +839,7 @@ for i in 0..documents.len() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // MinHash signatures (2048 bytes each) generated externally, e.g. via datasketch.
 // `signatures[i]` corresponds to `documents[i]`.
 std::vector<std::vector<uint8_t>> signatures = {signature0, signature1};
@@ -959,6 +960,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Perform similarity search\{#perform-similarity-search}
@@ -1015,7 +1017,7 @@ let query_signature: Vec<u8> = query_signature_bytes;
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string query_text = "deep learning uses neural networks to model patterns";
 // MinHash signature of the query text, generated externally (e.g., via datasketch).
 std::vector<uint8_t> query_signature = query_signature_bytes;
@@ -1059,6 +1061,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 #### 5.2 Approximate search (LSH-only)\{#52-approximate-search-lsh-only}
@@ -1071,7 +1074,7 @@ This is fast and scalable but may miss close matches or include false positives:
 ```python
 # highlight-start
 search_params={
-    "metric_type": "MHJACCARD", 
+    "metric_type": "MHJACCARD",
     "params": {}
 }
 # highlight-end
@@ -1168,7 +1171,7 @@ for result in response.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Approximate search (LSH-only): uses only MinHash signatures and LSH.
 auto request = milvus::SearchRequest()
                     .WithCollectionName("minhash_demo")
@@ -1264,6 +1267,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 #### 5.3 Refined search (recommended for accuracy):\{#53-refined-search-recommended-for-accuracy}
@@ -1383,7 +1387,7 @@ for result in response.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Refined search: re-computes the exact Jaccard similarity on the candidates.
 auto request = milvus::SearchRequest()
                     .WithCollectionName("minhash_demo")
@@ -1489,6 +1493,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Index params\{#index-params}
@@ -1499,20 +1504,72 @@ This section provides an overview of the parameters used for building an index a
 
 The following table lists the parameters that can be configured in `params` when [building an index](./minhash-lsh#build-index-parameters-and-create-collection).
 
-| Parameter | Description | Value Range | Tuning Suggestion |
-| --- | --- | --- | --- |
-| `mh_element_bit_width` | Bit width of each hash value in the MinHash signature. Must be divisible by 8. | 8, 16, 32, 64 | Use `32` for balanced performance and accuracy. Use `64` for higher precision with larger datasets. Use `16` to save memory with acceptable accuracy loss. |
-| `mh_lsh_band` | Number of bands to divide the MinHash signature for LSH. Controls the recall-performance tradeoff. | [1, *signature_length*] | For 128-dim signatures: start with 32 bands (4 values/band). Increase to 64 for higher recall, decrease to 16 for better performance. Must divide signature length evenly. |
-| `mh_lsh_code_in_mem` | Whether to store LSH hash codes in anonymous memory (`true`) or use memory mapping (`false`). | true, false | Use `false` for large datasets (>1M sets) to reduce memory usage. Use `true` for smaller datasets requiring maximum search speed. |
-| `with_raw_data` | Whether to store original MinHash signatures alongside LSH codes for refinement. | true, false | Use `true` when high precision is required and storage cost is acceptable. Use `false` to minimize storage overhead with slight accuracy reduction. |
-| `mh_lsh_bloom_false_positive_prob` | False positive probability for Bloom filter used in LSH bucket optimization. | [0.001, 0.1] | Use `0.01` for balanced memory usage and accuracy. Lower values (`0.001`) reduce false positives but increase memory. Higher values (`0.05`) save memory but may reduce precision. |
+<table>
+   <tr>
+     <th><p>Parameter</p></th>
+     <th><p>Description</p></th>
+     <th><p>Value Range</p></th>
+     <th><p>Tuning Suggestion</p></th>
+   </tr>
+   <tr>
+     <td><p><code>mh_element_bit_width</code></p></td>
+     <td><p>Bit width of each hash value in the MinHash signature. Must be divisible by 8.</p></td>
+     <td><p>8, 16, 32, 64</p></td>
+     <td><p>Use <code>32</code> for balanced performance and accuracy. Use <code>64</code> for higher precision with larger datasets. Use <code>16</code> to save memory with acceptable accuracy loss.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_band</code></p></td>
+     <td><p>Number of bands to divide the MinHash signature for LSH. Controls the recall-performance tradeoff.</p></td>
+     <td><p>[1, <em>signature_length</em>]</p></td>
+     <td><p>For 128-dim signatures: start with 32 bands (4 values/band). Increase to 64 for higher recall, decrease to 16 for better performance. Must divide signature length evenly.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_code_in_mem</code></p></td>
+     <td><p>Whether to store LSH hash codes in anonymous memory (<code>true</code>) or use memory mapping (<code>false</code>).</p></td>
+     <td><p>true, false</p></td>
+     <td><p>Use <code>false</code> for large datasets (&gt;1M sets) to reduce memory usage. Use <code>true</code> for smaller datasets requiring maximum search speed.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>with_raw_data</code></p></td>
+     <td><p>Whether to store original MinHash signatures alongside LSH codes for refinement.</p></td>
+     <td><p>true, false</p></td>
+     <td><p>Use <code>true</code> when high precision is required and storage cost is acceptable. Use <code>false</code> to minimize storage overhead with slight accuracy reduction.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_bloom_false_positive_prob</code></p></td>
+     <td><p>False positive probability for Bloom filter used in LSH bucket optimization.</p></td>
+     <td><p>[0.001, 0.1]</p></td>
+     <td><p>Use <code>0.01</code> for balanced memory usage and accuracy. Lower values (<code>0.001</code>) reduce false positives but increase memory. Higher values (<code>0.05</code>) save memory but may reduce precision.</p></td>
+   </tr>
+</table>
 
 ### Index-specific search params\{#index-specific-search-params}
 
 The following table lists the parameters that can be configured in `search_params.params` when [searching on the index](./minhash-lsh#perform-similarity-search).
 
-| Parameter | Description | Value Range | Tuning Suggestion |
-| --- | --- | --- | --- |
-| `mh_search_with_jaccard` | Whether to perform exact Jaccard similarity computation on candidate results for refinement. | true, false | Use `true` for applications requiring high precision (e.g., deduplication). Use `false` for faster approximate search when slight accuracy loss is acceptable. |
-| `refine_k` | Number of candidates to retrieve before Jaccard refinement. Only effective when `mh_search_with_jaccard` is `true`. | [*top_k*, *top_k &ast; 10*] | Set to 2-5x the desired *top_k* for good recall-performance balance. Higher values improve recall but increase computation cost. |
-| `mh_lsh_batch_search` | Whether to enable batch optimization for multiple simultaneous queries. | true, false | Use `true` when searching with multiple queries simultaneously for better throughput. Use `false` for single-query scenarios to reduce memory overhead. |
+<table>
+   <tr>
+     <th><p>Parameter</p></th>
+     <th><p>Description</p></th>
+     <th><p>Value Range</p></th>
+     <th><p>Tuning Suggestion</p></th>
+   </tr>
+   <tr>
+     <td><p><code>mh_search_with_jaccard</code></p></td>
+     <td><p>Whether to perform exact Jaccard similarity computation on candidate results for refinement.</p></td>
+     <td><p>true, false</p></td>
+     <td><p>Use <code>true</code> for applications requiring high precision (e.g., deduplication). Use <code>false</code> for faster approximate search when slight accuracy loss is acceptable.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>refine_k</code></p></td>
+     <td><p>Number of candidates to retrieve before Jaccard refinement. Only effective when <code>mh_search_with_jaccard</code> is <code>true</code>.</p></td>
+     <td><p>[<em>top_k</em>, <em>top_k &ast; 10</em>]</p></td>
+     <td><p>Set to 2-5x the desired <em>top_k</em> for good recall-performance balance. Higher values improve recall but increase computation cost.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_batch_search</code></p></td>
+     <td><p>Whether to enable batch optimization for multiple simultaneous queries.</p></td>
+     <td><p>true, false</p></td>
+     <td><p>Use <code>true</code> when searching with multiple queries simultaneously for better throughput. Use <code>false</code> for single-query scenarios to reduce memory overhead.</p></td>
+   </tr>
+</table>

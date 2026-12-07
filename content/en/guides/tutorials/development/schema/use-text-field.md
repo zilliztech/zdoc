@@ -1,17 +1,18 @@
 ---
 title: "Text Field | Cloud"
 slug: /use-text-field
-sidebar_label: "Text Field"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "In AI search applications, vector search helps you find semantically similar entities, but the application often also needs the original source text behind each match. An LLM or agent can use that text as context to read, cite, summarize, or include the result in a prompt. | Cloud"
+description: "TEXT is a scalar field type for storing document text, passages, and other long text content in Milvus. | Cloud"
 type: origin
-token: GBynwwkyBihIHukvJXfc76dMnth
-sidebar_position: 7
 displayed_sidebar: default
+token: shared-use-text-field
+sidebar_label: "Text Field"
+sidebar_position: 7
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/text.md"
 
 ---
 
@@ -25,9 +26,9 @@ In AI search applications, vector search helps you find semantically similar ent
 
 Zilliz Cloud provides the `TEXT` scalar field type for storing long source text directly with entities. Typical values include passages, long documents, article bodies, tickets, and logs. Unlike `VARCHAR`, which requires a fixed `max_length`, `TEXT` does not require you to set a maximum byte length in the collection schema.
 
-To define a `TEXT` field in a collection schema, set `datatype` to `DataType.TEXT`.
+To define a `TEXT` field, set `datatype` to `DataType.TEXT`.
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -96,7 +97,7 @@ schema = schema
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::FieldSchema id_field("id", milvus::DataType::INT64, "", true, false);
 milvus::FieldSchema content_field("content", milvus::DataType::TEXT);
 content_field.EnableAnalyzer(true);
@@ -151,52 +152,40 @@ export contentField='{
 
 </TabItem>
 
-<TabItem value='shell'>
-
-```shell
-# Zilliz CLI 
-```
-
-</TabItem>
 </Tabs>
 
-After the field is defined, each entity can include a string value in that field. You insert the value like other scalar fields and return it from query or search results by listing the field in `output_fields`.
+After the field is defined, each entity can include a string value in that field. You insert `TEXT` values like other scalar fields and return them from query or search results by listing the field in `output_fields`.
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
-TEXT fields support null values. To enable this feature, set nullable to True. For details, refer to [Nullable Fields](./nullable-fields).
-
-On clusters compatible with Milvus v3.0.x, `TEXT` fields support `TEXT_MATCH` and `PHRASE_MATCH` when both `enable_analyzer` and `enable_match` are set to `True`. For details, refer to [Phrase Match](./phrase-match).
+`TEXT` fields support null values. To enable this feature, set `nullable` to `True`. For details, refer to [Nullable Field](./nullable-fields).
 
 </Admonition>
 
 ## Limits\{#limits}
 
-- A `TEXT` field cannot be a primary field. Primary fields support `INT64` and `VARCHAR`.
-
+- A `TEXT` field cannot be a primary field, partition key, or clustering key.
+- `TEXT` cannot be used as the element type of an `ARRAY` field, including a scalar subfield in a `StructArray`.
 - `TEXT` fields do not support default values.
-
-- `TEXT` fields do not support scalar indexes.
-
-- `TEXT` is not intended for regular metadata filtering. If you need to filter on short string metadata and the field value fits within the `VARCHAR` length limit, use `VARCHAR`.
-
 - `TEXT` fields are not supported in external collections.
+- Users cannot create a scalar index on a `TEXT` field. When `enable_match=True`, Zilliz Cloud builds a system-managed text index for text matching. This internal index is not a user-created scalar index.
+- General scalar filter operators cannot be applied directly to a `TEXT` field. These include comparison operators such as `==` and `!=`, range operators such as `>`, `>=`, `<`, and `<=`, as well as `IN`, `LIKE`, regex operators (`=~` and `!~`), and `IS NULL` or `IS NOT NULL`. To filter by analyzed terms, define the field with `enable_analyzer=True` and `enable_match=True`, and use [`TEXT_MATCH` or `TEXT_MATCH_FUZZY`](./text-match). For relevance-ranked full-text retrieval, use BM25.
+- A BM25 or MinHash Function that uses a `TEXT` field as input must be defined when the collection is created. It cannot be added later through `add_function_field` or `AlterCollectionSchema`, even if the existing collection is empty, because Zilliz Cloud cannot backfill the Function output from stored `TEXT` values. To add such a Function to an existing collection, use a `VARCHAR` input field, or recreate the collection with the Function included in its schema. For details about adding a Function and its generated vector field, refer to [Alter Collection Schema](./add-fields-to-an-existing-collection#add-a-function-and-its-generated-vector-field-or-milvus-30x).
+- Text Embedding Functions also must be defined when the collection is created. Adding them at runtime is not supported.
 
 ## Choose TEXT or VARCHAR\{#choose-text-or-varchar}
 
 `TEXT` and `VARCHAR` both store string values, but they support different application needs. Use `VARCHAR` for short, bounded metadata that identifies, categorizes, or filters entities. Use `TEXT` for longer source content that gives an LLM or agent enough context to read, cite, summarize, or build a prompt.
 
-| **Aspect** | **`VARCHAR`** | **`TEXT`** |
-| --- | --- | --- |
-| Best for | Short metadata used to identify, categorize, or filter entities, such as `title`, `tag`, `category`, `external_id`. | Longer source content used by LLM or agent workflows, such as `content`, `passage`, `article_body`, `log_message`. |
-| Length setting | Requires `max_length`, which defines the maximum number of bytes the field can store. The maximum value is 65,535 bytes.  If a value may exceed this limit, use `TEXT`. | Does not require `max_length`, so the schema does not need a fixed byte limit for the text value. |
-| Storage behavior | Stores each value within the field's configured `max_length`. | Uses automatic storage selection for larger text values.. |
-| Primary field support | Can be used as a primary field. | Cannot be used as a primary field. |
-| Filtering | Use for short string metadata that needs to appear in filter expressions, such as `category == "news"` or `tag in ["ai", "database"]`. | Not intended for regular metadata filtering. |
+| Aspect                | `VARCHAR`                                                                                                                  | `TEXT`                                                                                                                                                 |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Best for              | Short metadata used to identify, categorize, or filter entities, such as `title`, `tag`, `category`, or `external_id`.     | Longer source content used by LLM or agent workflows, such as `content`, `passage`, `article_body`, or `log_message`.                                  |
+| Length setting        | Requires `max_length`, which defines the maximum number of bytes the field can store. The maximum value is `65,535` bytes. If a value may exceed this limit, use `TEXT`. | Does not require `max_length`, so the schema does not need a fixed byte limit for the text value. |
+| Storage behavior      | Stores each value within the field's configured `max_length`.                                                              | Uses automatic storage selection for larger text values.                                                                                               |
+| Primary field support | Can be used as a primary field.                                                                                            | Cannot be used as a primary field.                                                                                                                     |
+| Filtering             | Use for short string metadata that needs to appear in filter expressions, such as `category == "news"` or `tag in ["ai", "database"]`. | Does not support general scalar filter operators. Use match-enabled text operators for analyzed-term filtering, or BM25 for relevance-ranked full-text retrieval. |
 
-For details about `VARCHAR` fields, refer to [VARCHAR Field](https://milvus.io/docs/string.md).
-
-A common use of `TEXT` is Full Text Search with BM25. In this pattern, the `TEXT` field stores the original source content, and BM25 analyzes the text and generates sparse vectors for ranking keyword-based matches. Search results can then return the matched `TEXT` value as context for LLM or agent workflows. The following example shows how to use a `TEXT` field as the input field for BM25. To learn about Full Text Search concepts and query options, refer to [Full Text Search](./full-text-search).
+For details about `VARCHAR` fields, refer to [VarChar Field](./use-string-field).
 
 ## Step 1: Create a collection with a TEXT field\{#step-1-create-a-collection-with-a-text-field}
 
@@ -204,7 +193,7 @@ The following example creates a collection with a `TEXT` field for source conten
 
 For BM25 full text search, the input `TEXT` field must set `enable_analyzer=True`.
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -412,7 +401,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <memory>
@@ -547,20 +536,13 @@ export schema='{
 
 </TabItem>
 
-<TabItem value='shell'>
-
-```shell
-# Zilliz CLI 
-```
-
-</TabItem>
 </Tabs>
 
 ## Step 2: Create a sparse vector index\{#step-2-create-a-sparse-vector-index}
 
 Create an index on the sparse vector field generated by the BM25 function. The metric type must be set to `BM25`.
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -674,7 +656,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::IndexDesc sparse_index("sparse", "sparse_bm25_index", milvus::IndexType::SPARSE_INVERTED_INDEX, milvus::MetricType::BM25);
 sparse_index.AddExtraParam("inverted_index_algo", "DAAT_MAXSCORE");
 sparse_index.AddExtraParam("bm25_k1", "1.2");
@@ -777,27 +759,20 @@ curl --request POST \
 
 </TabItem>
 
-<TabItem value='shell'>
-
-```shell
-# Zilliz CLI 
-```
-
-</TabItem>
 </Tabs>
 
 ## Step 3: Insert TEXT data\{#step-3-insert-text-data}
 
-Insert text directly into the `TEXT` field. Do not provide values for the `sparse` field. Milvus generates the sparse vectors internally by applying the BM25 function to `content`.
+Insert text directly into the `TEXT` field. Do not provide values for the `sparse` field. Zilliz Cloud generates the sparse vectors internally by applying the BM25 function to `content`.
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
 data = [
     {
         "id": 1,
-        "content": "Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.",
+        "content": "Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.",
     },
     {
         "id": 2,
@@ -820,7 +795,7 @@ client.load_collection(collection_name=COLLECTION_NAME)
 ```java
 Gson gson = new Gson();
 List<JsonObject> rows = Arrays.asList(
-        gson.fromJson("{\"id\": 1, \"content\": \"Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.\"}", JsonObject.class),
+        gson.fromJson("{\"id\": 1, \"content\": \"Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 2, \"content\": \"Long documents are often split into passages before embedding. Store each passage in a TEXT field so search results can return the source text.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 3, \"content\": \"Operational logs and support tickets often contain long natural-language text. TEXT fields can store these values without a fixed max_length setting.\"}", JsonObject.class)
 );
@@ -843,7 +818,7 @@ client.loadCollection(LoadCollectionReq.builder()
 _, err = client.Insert(ctx, milvusclient.NewColumnBasedInsertOption("text_bm25_collection").
     WithInt64Column("id", []int64{1, 2, 3}).
     WithColumns(column.NewColumnText("content", []string{
-        "Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.",
+        "Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.",
         "Long documents are often split into passages before embedding. Store each passage in a TEXT field so search results can return the source text.",
         "Operational logs and support tickets often contain long natural-language text. TEXT fields can store these values without a fixed max_length setting.",
     })))
@@ -869,7 +844,7 @@ if err := loadTask.Await(ctx); err != nil {
 
 ```rust
 let rows = [
-    json!({"id": 1, "content": "Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications."}),
+    json!({"id": 1, "content": "Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications."}),
     json!({"id": 2, "content": "Long documents are often split into passages before embedding. Store each passage in a TEXT field so search results can return the source text."}),
     json!({"id": 3, "content": "Operational logs and support tickets often contain long natural-language text. TEXT fields can store these values without a fixed max_length setting."}),
 ];
@@ -896,10 +871,10 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::EntityRows rows = {
     {{"id", static_cast<int64_t>(1)},
-     {"content", "Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications."}},
+     {"content", "Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications."}},
     {{"id", static_cast<int64_t>(2)},
      {"content", "Long documents are often split into passages before embedding. Store each passage in a TEXT field so search results can return the source text."}},
     {{"id", static_cast<int64_t>(3)},
@@ -929,7 +904,7 @@ if (!status.IsOk()) {
 const data = [
     {
         id: 1,
-        content: "Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications."
+        content: "Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications."
     },
     {
         id: 2,
@@ -958,7 +933,7 @@ await client.loadCollection({ collection_name: "text_bm25_collection" });
 ```csharp
 var contents = new[]
 {
-    "Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.",
+    "Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.",
     "Long documents are often split into passages before embedding. Store each passage in a TEXT field so search results can return the source text.",
     "Operational logs and support tickets often contain long natural-language text. TEXT fields can store these values without a fixed max_length setting."
 };
@@ -990,7 +965,7 @@ curl --request POST \
     \"data\": [
         {
             \"id\": 1,
-            \"content\": \"Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.\"
+            \"content\": \"Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.\"
         },
         {
             \"id\": 2,
@@ -1006,27 +981,20 @@ curl --request POST \
 
 </TabItem>
 
-<TabItem value='shell'>
-
-```shell
-# Zilliz CLI 
-```
-
-</TabItem>
 </Tabs>
 
 ## Step 4: Perform BM25 full text search\{#step-4-perform-bm25-full-text-search}
 
-Use raw query text as the search data and search against the sparse vector field. Milvus converts the query text into a sparse vector, ranks matches with BM25, and returns the requested `TEXT` field in `output_fields`.
+Use raw query text as the search data and search against the sparse vector field. Zilliz Cloud converts the query text into a sparse vector, ranks matches with BM25, and returns the requested `TEXT` field in `output_fields`.
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
 results = client.search(
     collection_name=COLLECTION_NAME,
     # highlight-start
-    data=["how does Milvus store source text for retrieval"],
+    data=["how does Zilliz Cloud store source text for retrieval"],
     anns_field="sparse",
     limit=2,
     output_fields=["content"],
@@ -1041,7 +1009,7 @@ results = client.search(
 ```java
 SearchResp searchResp = client.search(SearchReq.builder()
         .collectionName("text_bm25_collection")
-        .data(Collections.singletonList(new EmbeddedText("how does Milvus store source text for retrieval")))
+        .data(Collections.singletonList(new EmbeddedText("how does Zilliz Cloud store source text for retrieval")))
         .annsField("sparse")
         .limit(2)
         .outputFields(Collections.singletonList("content"))
@@ -1056,7 +1024,7 @@ SearchResp searchResp = client.search(SearchReq.builder()
 resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
     "text_bm25_collection",
     2,
-    []entity.Vector{entity.Text("how does Milvus store source text for retrieval")},
+    []entity.Vector{entity.Text("how does Zilliz Cloud store source text for retrieval")},
 ).WithANNSField("sparse").
     WithOutputFields("content"))
 if err != nil {
@@ -1076,7 +1044,7 @@ let response = client
             .collection_name(collection_name)
             .vector_field("sparse")
             .vectors(SearchVectors::EmbeddedText(vec![
-                "how does Milvus store source text for retrieval".into(),
+                "how does Zilliz Cloud store source text for retrieval".into(),
             ]))
             .output_fields(["content"])
             .limit(2)
@@ -1089,8 +1057,8 @@ let response = client
 
 <TabItem value='c++'>
 
-```c++
-std::string query_text = "how does Milvus store source text for retrieval";
+```cpp
+std::string query_text = "how does Zilliz Cloud store source text for retrieval";
 auto request = milvus::SearchRequest()
                    .WithCollectionName("text_bm25_collection")
                    .WithAnnsField("sparse")
@@ -1112,7 +1080,7 @@ if (!status.IsOk()) {
 ```javascript
 const res = await client.search({
     collection_name: "text_bm25_collection",
-    data: ["how does Milvus store source text for retrieval"],
+    data: ["how does Zilliz Cloud store source text for retrieval"],
     anns_field: "sparse",
     limit: 2,
     output_fields: ["content"]
@@ -1129,7 +1097,7 @@ console.log(JSON.stringify(res.results, null, 2));
 SearchResp results = await client.SearchAsync(new SearchReq
 {
     CollectionName = COLLECTION_NAME,
-    Texts = ["how does Milvus store source text for retrieval"],
+    Texts = ["how does Zilliz Cloud store source text for retrieval"],
     VectorFieldName = "sparse",
     Limit = 2,
     Parameters = new SearchParameters
@@ -1151,7 +1119,7 @@ curl --request POST \
 --header "Request-Timeout: 30" \
 -d "{
     \"collectionName\": \"${COLLECTION_NAME}\",
-    \"data\": [\"how does Milvus store source text for retrieval\"],
+    \"data\": [\"how does Zilliz Cloud store source text for retrieval\"],
     \"annsField\": \"sparse\",
     \"limit\": 2,
     \"outputFields\": [\"content\"]
@@ -1160,20 +1128,13 @@ curl --request POST \
 
 </TabItem>
 
-<TabItem value='shell'>
-
-```shell
-# Zilliz CLI 
-```
-
-</TabItem>
 </Tabs>
 
 ## Step 5: Read the returned TEXT values\{#step-5-read-the-returned-text-values}
 
 Each search hit includes the BM25 score and the original `TEXT` value.
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -1227,7 +1188,7 @@ for result in response.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto search_results = search_response.Results();
 for (auto& result : search_results.Results()) {
     milvus::EntityRows output_rows;
@@ -1282,7 +1243,7 @@ curl --request POST \
 --header "Content-Type: application/json" \
 -d "{
     \"collectionName\": \"text_bm25_collection\",
-    \"data\": [\"how does Milvus store source text for retrieval\"],
+    \"data\": [\"how does Zilliz Cloud store source text for retrieval\"],
     \"annsField\": \"sparse\",
     \"limit\": 2,
     \"outputFields\": [\"content\"]
@@ -1291,13 +1252,6 @@ curl --request POST \
 
 </TabItem>
 
-<TabItem value='shell'>
-
-```shell
-# Zilliz CLI 
-```
-
-</TabItem>
 </Tabs>
 
 For more information about BM25 functions, sparse vector indexes, and query syntax for full text search, refer to [Full Text Search](./full-text-search).

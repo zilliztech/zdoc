@@ -1,7 +1,6 @@
 ---
 title: "Metric Types | BYOC"
 slug: /search-metrics-explained
-sidebar_label: "Metric Types"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -9,14 +8,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Similarity metrics are used to measure similarities among vectors. Choosing an appropriate distance metric helps improve classification and clustering performance significantly. | BYOC"
 type: origin
-token: EOxmwUDxMiy2cpkOfIsc1dYzn4c
-sidebar_position: 22
 displayed_sidebar: default
+token: shared-search-metrics-explained
+sidebar_label: "Metric Types"
+sidebar_position: 22
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/metric.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Metric Types
 
@@ -26,34 +26,113 @@ Currently, Zilliz Cloud supports these types of similarity Metrics: Euclidean di
 
 The table below summarizes the mapping between different field types and their corresponding metric types.
 
-| Field Type | Dimension Range | Supported Metric Types | Default Metric Type |
-| --- | --- | --- | --- |
-| `FLOAT_VECTOR` | 2-32,768 | `COSINE`, `L2`, `IP` | `COSINE` |
-| `FLOAT16_VECTOR` | 2-32,768 | `COSINE`, `L2`, `IP` | `COSINE` |
-| `BFLOAT16_VECTOR` | 2-32,768 | `COSINE`, `L2`, `IP` | `COSINE` |
-| `INT8_VECTOR` | 2-32,768 | `COSINE`, `L2`, `IP` | `COSINE` |
-| `SPARSE\_FLOAT\_VECTOR` | No need to specify the dimension. | `IP`, `BM25` (used only for full text search) | `IP` |
-| `BINARY_VECTOR` | 8-32,768&ast;8 | `HAMMING`, `JACCARD`, `MHJACCARD` | `HAMMING` |
+<table>
+   <tr>
+     <th><p>Field Type</p></th>
+     <th><p>Dimension Range</p></th>
+     <th><p>Supported Metric Types</p></th>
+     <th><p>Default Metric Type</p></th>
+   </tr>
+   <tr>
+     <td><p><code>FLOAT_VECTOR</code></p></td>
+     <td><p>2-32,768</p></td>
+     <td><p><code>COSINE</code>, <code>L2</code>, <code>IP</code></p></td>
+     <td><p><code>COSINE</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>FLOAT16_VECTOR</code></p></td>
+     <td><p>2-32,768</p></td>
+     <td><p><code>COSINE</code>, <code>L2</code>, <code>IP</code></p></td>
+     <td><p><code>COSINE</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>BFLOAT16_VECTOR</code></p></td>
+     <td><p>2-32,768</p></td>
+     <td><p><code>COSINE</code>, <code>L2</code>, <code>IP</code></p></td>
+     <td><p><code>COSINE</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>INT8_VECTOR</code></p></td>
+     <td><p>2-32,768</p></td>
+     <td><p><code>COSINE</code>, <code>L2</code>, <code>IP</code></p></td>
+     <td><p><code>COSINE</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>SPARSE\_FLOAT\_VECTOR</code></p></td>
+     <td><p>No need to specify the dimension.</p></td>
+     <td><p><code>IP</code>, <code>BM25</code> (used only for full text search)</p></td>
+     <td><p><code>IP</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>BINARY_VECTOR</code></p></td>
+     <td><p>8-32,768*8</p></td>
+     <td><p><code>HAMMING</code>, <code>JACCARD</code>, <code>MHJACCARD</code></p></td>
+     <td><p><code>HAMMING</code></p></td>
+   </tr>
+</table>
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 - For vector fields of the `SPARSE\_FLOAT\_VECTOR` type, use the `BM25` metric type only when performing full text search. For more information, refer to [Full Text Search](./full-text-search).
 
-- For vector fields of the `BINARY_VECTOR` type, the dimension value (`dim`) must be a multiple of 8. 
+- For vector fields of the `BINARY_VECTOR` type, the dimension value (`dim`) must be a multiple of 8.
 
 </Admonition>
 
 The table below summarizes the characteristics of the similarity distance values of all supported metric types and their value range.
 
-| Metric Type | Characteristics of the Similarity Distance Values | Similarity Distance Value Range |
-| --- | --- | --- |
-| `L2` | A smaller value indicates a greater similarity. | [0, ∞) |
-| `IP` | A greater value indicates a greater similarity. | [-1, 1] |
-| `COSINE` | A greater value indicates a greater similarity. | [-1, 1] |
-| `JACCARD` | A smaller value indicates a greater similarity. | [0, 1] |
-| `MHJACCARD` | Estimates Jaccard similarity from MinHash signature bits; smaller distance = more similar | [0, 1] |
-| `HAMMING` | A smaller value indicates a greater similarity. | [0, dim(vector)] |
-| `BM25` | Score the relevance based on the term frequency, inverted document frequency, and document normalization. | [0, ∞) |
+<table>
+   <tr>
+     <th><p>Metric Type</p></th>
+     <th><p>Characteristics of the Similarity Distance Values</p></th>
+     <th><p>Similarity Distance Value Range</p></th>
+   </tr>
+   <tr>
+     <td><p><code>L2</code></p></td>
+     <td><p>A smaller value indicates a greater similarity.</p></td>
+     <td><p>[0, ∞)</p></td>
+   </tr>
+   <tr>
+     <td><p><code>IP</code></p></td>
+     <td><p>A greater value indicates a greater similarity.</p></td>
+     <td><p>[-1, 1]</p></td>
+   </tr>
+   <tr>
+     <td><p><code>COSINE</code></p></td>
+     <td><p>A greater value indicates a greater similarity.</p></td>
+     <td><p>[-1, 1]</p></td>
+   </tr>
+   <tr>
+     <td><p><code>JACCARD</code></p></td>
+     <td><p>A smaller value indicates a greater similarity.</p></td>
+     <td><p>[0, 1]</p></td>
+   </tr>
+   <tr>
+     <td><p><code>MHJACCARD</code></p></td>
+     <td><p>Estimates Jaccard similarity from MinHash signature bits; smaller distance = more similar</p></td>
+     <td><p>[0, 1]</p></td>
+   </tr>
+   <tr>
+     <td><p><code>HAMMING</code></p></td>
+     <td><p>A smaller value indicates a greater similarity.</p></td>
+     <td><p>[0, dim(vector)]</p></td>
+   </tr>
+   <tr>
+     <td><p><code>BM25</code></p></td>
+     <td><p>Score the relevance based on the term frequency, inverted document frequency, and document normalization.</p></td>
+     <td><p>[0, ∞)</p></td>
+   </tr>
+</table>
+
+<Admonition type="info" icon="📘" title="Notes">
+
+To index vector fields in an [Array of Structs](./use-array-of-structs) field, you should prefix `MAX_SIM` to the set of metric types mentioned above, based on the vector embeddings stored in those fields. For example,
+
+- For a vector field that stores vector embeddings of the `FLOAT_VECTOR`, `FLOAT16_VECTOR`, `BFLOAT16_VECTOR`, or `INT8_VECTOR` type, you can use `MAX_SIM_COSINE`, `MAX_SIM_IP`, or `MAX_SIM_L2` as the metric type.
+
+- For a vector field that stores vector embeddings of the `BINARY_VECTOR` type, you can use `MAX_SIM_JACCARD` or `MAX_SIM_HAMMING` as the metric type.
+
+</Admonition>
 
 ## Euclidean distance (L2)\{#euclidean-distance-l2}
 
@@ -61,13 +140,13 @@ Essentially, Euclidean distance measures the length of a segment that connects 2
 
 The formula for Euclidean distance is as follows:
 
-![C8gHbw8dSozNslx9wXbcyt2hnLe](https://zdoc-images.s3.us-west-2.amazonaws.com/c8ghbw8dsoznslx9wxbcyt2hnle.png "C8gHbw8dSozNslx9wXbcyt2hnLe")
+![Euclidean Metric](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/1a92dcf41a282828025d9e713f909266e24d9d1891d9c3de0e8e6973ef142cf3.png)
 
 where **a = (a<sub>0</sub>, a<sub>1</sub>,..., a<sub>n-1</sub>)** and **b = (b<sub>0</sub>, b<sub>1</sub>,..., b<sub>n-1</sub>)** are two points in n-dimensional Euclidean space.
 
 It's the most commonly used distance metric and is very useful when the data are continuous.
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 Zilliz Cloud only calculates the value before applying the square root when Euclidean distance is chosen as the distance metric.
 
@@ -77,11 +156,11 @@ Zilliz Cloud only calculates the value before applying the square root when Eucl
 
 The IP distance between two embeddings is defined as follows:
 
-![Dqp4b8OP3oaQWgxZqoycL3ainwg](https://zdoc-images.s3.us-west-2.amazonaws.com/dqp4b8op3oaqwgxzqoycl3ainwg.png "Dqp4b8OP3oaQWgxZqoycL3ainwg")
+![IP Formula](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/25d2db241ce61e097a26f54697c7589164947225442a1d97567e68002f64750e.png)
 
 IP is more useful if you need to compare non-normalized data or when you care about magnitude and angle.
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 If you use IP to calculate similarities between embeddings, you must normalize your embeddings. After normalization, the inner product equals cosine similarity.
 
@@ -89,11 +168,11 @@ If you use IP to calculate similarities between embeddings, you must normalize y
 
 Suppose X' is normalized from embedding X:
 
-![U23obWPTJoID9KxeGyjc1HAXn9d](https://zdoc-images.s3.us-west-2.amazonaws.com/u23obwptjoid9kxegyjc1haxn9d.png "U23obWPTJoID9KxeGyjc1HAXn9d")
+![Normalize Formula](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/374a0b6c70686c6d7875f40b3394cd46603c2c7d86458e2b95a19882ad1443f4.png)
 
 The correlation between the two embeddings is as follows:
 
-![SHDAb6UUgo7qR6xLXb5cv4bKnke](https://zdoc-images.s3.us-west-2.amazonaws.com/shdab6uugo7qr6xlxb5cv4bknke.png "SHDAb6UUgo7qR6xLXb5cv4bKnke")
+![Correlation Between Embeddings](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/31059b485ded51778e3b8724e63cf58fcca6e5a6fdf1c4a6d4e56bf0dbce5aac.png)
 
 ## Cosine similarity\{#cosine-similarity}
 
@@ -101,7 +180,7 @@ Cosine similarity uses the cosine of the angle between two sets of vectors to me
 
 To calculate the cosine similarity between two sets of vectors **A = (a<sub>0</sub>, a<sub>1</sub>,..., a<sub>n-1</sub>)** and **B = (b<sub>0</sub>, b<sub>1</sub>,..., b<sub>n-1</sub>)**, use the following formula:
 
-![R1iNbuEDDoz8RdxtA4RcM706nMc](https://zdoc-images.s3.us-west-2.amazonaws.com/r1inbueddoz8rdxta4rcm706nmc.png "R1iNbuEDDoz8RdxtA4RcM706nMc")
+![Cosine Similarity](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/63b2adbc0c93435d883e57de7b4f87c9b2c7f198de23791dabf75d788fb82c25.png)
 
 The cosine similarity is always in the interval **[-1, 1]**. For example, two proportional vectors have a cosine similarity of **1**, two orthogonal vectors have a similarity of **0**, and two opposite vectors have a similarity of **-1**. The larger the cosine, the smaller the angle between the two vectors, indicating that these two vectors are more similar to each other.
 
@@ -111,11 +190,11 @@ By subtracting their cosine similarity from 1, you can get the cosine distance b
 
 JACCARD distance coefficient measures the similarity between two sample sets and is defined as the cardinality of the intersection of the defined sets divided by the cardinality of the union of them. It can only be applied to finite sample sets.
 
-![Sl4dbmQRVoIf1yx55mRcibZ3nAg](https://zdoc-images.s3.us-west-2.amazonaws.com/sl4dbmqrvoif1yx55mrcibz3nag.png "Sl4dbmQRVoIf1yx55mRcibZ3nAg")
+![JACCARD Similarity Coefficient Formula](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/1768c55c28be23d42f533eb62152f714fdb35b8425af16c6ab8850df00d9e892.png)
 
 JACCARD distance measures the dissimilarity between data sets and is obtained by subtracting the JACCARD similarity coefficient from 1. For binary variables, JACCARD distance is equivalent to the Tanimoto coefficient.
 
-![Kj2kbpNmHoTUUixjDC1ccTntnnV](https://zdoc-images.s3.us-west-2.amazonaws.com/kj2kbpnmhotuuixjdc1cctntnnv.png "Kj2kbpNmHoTUUixjDC1ccTntnnV")
+![JACCARD Distance Formula](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/a6823da336095c3a97ebc0321b87a9fc82948a3bc3aa3015c59fc0c3a1aa9a4c.png)
 
 ## MHJACCARD\{#mhjaccard}
 
@@ -173,7 +252,7 @@ Parameter description:
 
 - $D$: The document being evaluated.
 
-- $TF(q_i, D)$: Term frequency, representing how often term $q_i$appears in document $D$.
+- $TF(q_i, D)$: Term frequency, representing how often term $q_i$ appears in document $D$.
 
 - $IDF(q_i)$: Inverse document frequency, calculated as:
 
@@ -181,7 +260,7 @@ Parameter description:
     IDF(q_i)=\log({N-n(q_i)+0.5\over n(q_i)+0.5} + 1)
     $$
 
-    where $N$ is the total number of documents in the corpus, and$n(q_i)$ is the number of documents containing term $q_i$.
+    where $N$ is the total number of documents in the corpus, and $n(q_i)$ is the number of documents containing term $q_i$.
 
 - $|D|$: Length of document $D$ (total number of terms).
 
@@ -193,17 +272,17 @@ Parameter description:
 
 ## Maximum similarity\{#maximum-similarity}
 
-The **maximum similarity**, also known as **MAX_SIM**, measures the similarity between vector embedding lists instead of plain vector embeddings. The main idea is to split each document into contextual chunks or tokens, create vector embeddings for each of them, and store them as a list of embeddings per document. When a query is received, it is also divided into tokens, and an embedding list is generated accordingly. 
+The **maximum similarity**, also known as **MAX_SIM**, measures the similarity between vector embedding lists instead of plain vector embeddings. The main idea is to split each document into contextual chunks or tokens, create vector embeddings for each of them, and store them as a list of embeddings per document. When a query is received, it is also divided into tokens, and an embedding list is generated accordingly.
 
 $$
-score(Q, D) = \sum_{i=1}^m\max_{j=1}^ncos(e_{q_i}, e_{d_j})
+score(Q, D) = \sum_{i=1}^m\max_{j=1}^n cos(e_{q_i}, e_{d_j})
 $$
 
 The distance or similarity score between the query and the documents is calculated using the above formula, known as the maximum similarity (**MAX_SIM**). The arguments in the formula are as follows:
 
-- $Q$: The query text provided by the user, which has been split into a vector embedding list, like $E_Q = [e_{q_1}, ..., e_{q_m} ]$.
+- $Q$: The query text provided by the user, which has been split into a vector embedding list, like $E_Q = [e_{q_1}, ..., e_{q_m}]$.
 
-- $D$: A document being evaluated, which has been divided into a vector embedding list, like $E_D = [e_{d_1}, ... e_{d_n}]$.
+- $D$: A document being evaluated, which has been divided into a vector embedding list, like $E_D = [e_{d_1}, ..., e_{d_n}]$.
 
 - $e_{q_i}$: The *i-th* vector embedding in the query embedding list.
 
@@ -211,15 +290,14 @@ The distance or similarity score between the query and the documents is calculat
 
 To determine the similarity score between the query and a document, the vector embeddings of each query token are compared with those in the document to get a list of similarity scores. Then the highest scores from all score lists are summed to produce the final score.
 
-![BqBlwM4OOh6hM9bmNwbc2xUUnxc](https://zdoc-images.s3.us-west-2.amazonaws.com/BqBlwM4OOh6hM9bmNwbc2xUUnxc.png)
-
-In Zilliz Cloud, you can use **MAX_SIM** to measure the similarity between the query and the documents stored in arrays of structs. 
+In Zilliz Cloud, you can use **MAX_SIM** to measure the similarity between the query and the documents stored in [arrays of structs](./use-array-of-structs).
 
 The following table lists the applicable metric types in the **MAX_SIM** series:
 
 | Metric type | Description |
 | --- | --- |
-| MAX_SIM_L2 | **L2** is used to calculate the distance between each query token and each document token, generating multiple score lists, while **MAX_SIM** determines the final score by summing the highest scores across all score lists. |
-| MAX_SIM_IP | **IP** is used to calculate the distance between each query token and each document token, generating multiple score lists, while **MAX_SIM** determines the final score by summing the highest scores from all score lists. |
-| MAX_SIM_COSINE | **COSINE** is used to calculate the distance between each query token and each document token, generating multiple score lists, while **MAX_SIM** determines the final score by summing the highest scores from all score lists. |
-
+| `MAX_SIM_L2` | **L2** is used to calculate the distance between each query token and each document token, generating multiple score lists, while **MAX_SIM** determines the final score by summing the highest scores across all score lists. |
+| `MAX_SIM_IP` | **IP** is used to calculate the distance between each query token and each document token, generating multiple score lists, while **MAX_SIM** determines the final score by summing the highest scores across all score lists. |
+| `MAX_SIM_COSINE` | **COSINE** is used to calculate the distance between each query token and each document token, generating multiple score lists, while **MAX_SIM** determines the final score by summing the highest scores across all score lists. |
+| `MAX_SIM_JACCARD` | **JACCARD** is used for `BINARY_VECTOR` embedding lists to compute pairwise Jaccard similarities across tokens, then summed by maximum per query token. |
+| `MAX_SIM_HAMMING` | **HAMMING** is used for `BINARY_VECTOR` embedding lists to compute pairwise Hamming distances across tokens, then aggregated by maximum similarity per query token. |

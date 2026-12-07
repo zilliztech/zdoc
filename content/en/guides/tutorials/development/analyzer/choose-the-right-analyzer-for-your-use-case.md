@@ -1,140 +1,188 @@
 ---
 title: "Choose the Right Analyzer for Your Use Case | Cloud"
 slug: /choose-the-right-analyzer-for-your-use-case
-sidebar_label: "Best Practice"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "This guide helps you select and configure the most suitable analyzer for your text content in Zilliz Cloud. | Cloud"
+description: "Notes | Cloud"
 type: origin
-token: Pulhw06e5iXJTFkidFXcGbylnod
-sidebar_position: 6
 displayed_sidebar: default
+token: shared-choose-the-right-analyzer-for-your-use-case
+sidebar_label: "Best Practice"
+sidebar_position: 6
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/analyzer/choose-the-right-analyzer-for-your-use-case.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Choose the Right Analyzer for Your Use Case
 
-This guide helps you select and configure the most suitable **analyzer** for your text content in Zilliz Cloud.
+<Admonition type="info" icon="📘" title="Notes">
 
-It focuses on **practical decision-making**: what analyzer to use, when to customize one, and how to verify your configuration. For background on analyzer components and parameters, see [Analyzer Overview](./analyzer-overview).
+This guide focuses on practical decision-making for analyzer selection. For technical details about analyzer components and how to add analyzer parameters, refer to [Analyzer Overview](./analyzer-overview).
 
-## Quick concept: How analyzers work\{#quick-concept-how-analyzers-work}
+</Admonition>
 
-An analyzer processes textual data so that it becomes searchable for features like [full text search](./full-text-search) (BM25-based), [phrase match](./phrase-match), or [text match](./text-match). It transforms your raw text into discrete searchable tokens through a two-stage pipeline.
+## Understand analyzers in 2 minutes\{#understand-analyzers-in-2-minutes}
 
-![JwMZwIYUwhbSZ4bjhxcc1PfNnvx](https://zdoc-images.s3.us-west-2.amazonaws.com/JwMZwIYUwhbSZ4bjhxcc1PfNnvx.png)
+In Zilliz Cloud, an analyzer processes the text stored in this field to make it searchable for features like [full text search](./full-text-search) (BM25), [phrase match](./phrase-match), or [text match](./text-match). Think of it as a text processor that transforms your raw content into searchable tokens.
+
+An analyzer works in a simple, two-stage pipeline:
+
+![Analyzer Workflow](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/41710d020c90f9613273ac7934b40f938c00487224401e45d8efa6ff54596896.png)
 
 1. **Tokenization (required):** This initial stage applies a **tokenizer** to break a continuous string of text into discrete, meaningful units called tokens. The tokenization method can vary significantly depending on the language and content type.
 
 1. **Token filtering (optional):** After tokenization, **filters** are applied to modify, remove, or refine the tokens. These operations can include converting all tokens to lowercase, removing common meaningless words (such as stopwords), or reducing words to their root form (stemming).
 
-Example:
+**Example**:
 
 ```plaintext
-Input: "Hello World!" 
+Input: "Hello World!"
        1. Tokenization → ["Hello", "World", "!"]
        2. Lowercase & Punctuation Filtering → ["hello", "world"]
 ```
 
 ## Why the choice of analyzer matters\{#why-the-choice-of-analyzer-matters}
 
-The analyzer you choose directly affects **search quality and relevance**.
+Choosing the wrong analyzer can make relevant documents unsearchable or return irrelevant results.
 
-An inappropriate analyzer can cause either under- or over-tokenization, missing terms, or irrelevant results.
+The following table summarizes common problems caused by improper analyzer selection and provides actionable solutions for diagnosing search issues.
 
 <table>
    <tr>
      <th><p>Problem</p></th>
      <th><p>Symptom</p></th>
-     <th><p>Example (Input & Output)</p></th>
+     <th><p>Example (Input &amp; Output)</p></th>
      <th><p>Cause (Bad Analyzer)</p></th>
      <th><p>Solution (Good Analyzer)</p></th>
    </tr>
    <tr>
      <td><p>Over-tokenization</p></td>
-     <td><p>Technical terms, identifiers, or URLs split incorrectly</p></td>
-     <td><ul><li><p><code>&quot;user_id&quot;</code> → <code>['user', 'id']</code></p></li><li><p><code>&quot;C++&quot;</code> → <code>['c']</code></p></li></ul></td>
+     <td><p>Text queries for technical terms, identifiers, or URLs fail to find relevant documents.</p></td>
+     <td><ul><li><p><code>"user_id"</code> → <code>['user', 'id']</code></p></li><li><p><code>"C++"</code> → <code>['c']</code></p></li></ul></td>
      <td><p><a href="./standard-analyzer"><code>standard</code></a> analyzer</p></td>
      <td><p>Use a <a href="./whitespace-tokenizer"><code>whitespace</code></a> tokenizer; combine with an <a href="./alphanumonly-filter"><code>alphanumonly</code></a> filter.</p></td>
    </tr>
    <tr>
      <td><p>Under-tokenization</p></td>
-     <td><p>Multi-word phrases treated as single token</p></td>
-     <td><p><code>&quot;state-of-the-art&quot;</code> → <code>['state-of-the-art']</code></p></td>
+     <td><p>Search for a component of a multi-word phrase fails to return documents containing the full phrase.</p></td>
+     <td><p><code>"state-of-the-art"</code> → <code>['state-of-the-art']</code></p></td>
      <td><p>Analyzer with a <a href="./whitespace-tokenizer"><code>whitespace</code></a> tokenizer</p></td>
      <td><p>Use a <a href="./standard-tokenizer"><code>standard</code></a> tokenizer to split on punctuation and spaces; use a custom <a href="./regex-filter">regex</a> filter.</p></td>
    </tr>
    <tr>
      <td><p>Language Mismatches</p></td>
-     <td><p>Foreign-language results meaningless</p></td>
-     <td><p>Chinese text: <code>&quot;机器学习&quot;</code> → <code>['机器学习']</code> (one token)</p></td>
+     <td><p>Search results for a specific language are nonsensical or nonexistent.</p></td>
+     <td><p>Chinese text: <code>"机器学习"</code> → <code>['机器学习']</code> (one token)</p></td>
      <td><p><a href="./english-analyzer"><code>english</code></a> analyzer</p></td>
      <td><p>Use a language-specific analyzer, such as <a href="./chinese-analyzer"><code>chinese</code></a>.</p></td>
    </tr>
    <tr>
      <td><p>Input method mismatch</p></td>
      <td><p>Users type Pinyin, but the indexed text uses Chinese characters.</p></td>
-     <td><p>Chinese text: <code>&quot;足球&quot;</code>; query text: <code>&quot;zuqiu&quot;</code></p></td>
+     <td><p>Chinese text: <code>"足球"</code>; query text: <code>"zuqiu"</code></p></td>
      <td><p>Analyzer that emits only Chinese-character tokens</p></td>
      <td><p>Use a custom analyzer with the <a href="./jieba-tokenizer"><code>jieba</code></a> tokenizer and <a href="./pinyin-filter"><code>pinyin</code></a> filter.</p></td>
    </tr>
 </table>
 
-## Step 1: Do you need to choose an analyzer?\{#step-1-do-you-need-to-choose-an-analyzer}
+## First question: Do you need to choose an analyzer?\{#first-question-do-you-need-to-choose-an-analyzer}
 
-If you’re using text retrieval features (e.g., **full text search**, **phrase match**, or **text match**) but **don’t explicitly specify an analyzer**,
+For many use cases, you don't need to do anything special. Let's determine if you're one of them.
 
-Zilliz Cloud automatically applies the [standard analyzer](./standard-analyzer).
+### Default behavior: `standard` analyzer\{#default-behavior-standard-analyzer}
 
-**Standard analyzer behavior**:
+If you don't specify an analyzer when using text retrieval features like full text search, Zilliz Cloud automatically uses the [`standard`](./standard-analyzer) analyzer.
+
+The `standard` analyzer:
 
 - Splits text on spaces and punctuation
 
 - Converts all tokens to lowercase
 
+- Removes a built-in set of common English stop words and most punctuation
+
 **Example transformation**:
 
 ```plaintext
 Input:  "The Milvus vector database is built for scale!"
-Output: ['the', 'milvus', 'vector', 'database', 'is', 'built', 'for', 'scale']
+Output: ['the', 'milvus', 'vector', 'database', 'is', 'built', 'scale']
 ```
 
-## Step 2: Check if the standard analyzer meets your needs\{#step-2-check-if-the-standard-analyzer-meets-your-needs}
+### Decision criteria: A quick check\{#decision-criteria-a-quick-check}
 
-Use this table to quickly determine if the default [`standard`](./standard-analyzer)[ analyzer](./standard-analyzer) meets your needs. If it doesn't, you'll need to [choose a different path](./choose-the-right-analyzer-for-your-use-case#step-3-choose-your-path).
+Use this table to quickly determine if the default `standard` analyzer meets your needs. If it doesn't, you'll need to choose a different path.
 
-| Your Content | Standard Analyzer OK? | Why | What You Need |
-| --- | --- | --- | --- |
-| English blog posts | ✅ Yes | Default behavior is sufficient. | Use the default (no configuration needed). |
-| Chinese documents | ❌ No | Chinese words have no spaces and will be treated as one token. | Use a built-in [`chinese`](./chinese-analyzer) analyzer. |
-| Technical documentation | ❌ No | Punctuation is stripped from terms like `C++`. | Create a custom analyzer with a [`whitespace`](./whitespace-tokenizer) tokenizer and an [`alphanumonly`](./alphanumonly-filter) filter. |
-| Space-separated languages such as French/Spanish text | ⚠️ Maybe | Accented characters (`café` vs. `cafe`) may not match. | A custom analyzer with the [`asciifolding`](./ascii-folding-filter) is recommended for better results. |
-| Multilingual or unknown languages | ❌ No | The `standard` analyzer lacks the language-specific logic needed to handle different character sets and tokenization rules. | Use a custom analyzer with the [`icu`](./icu-tokenizer) tokenizer for unicode-aware tokenization.<br/>Alternatively, consider configuring [multi-language analyzers](./multi-language-analyzers) or a [language identifier](./language-identifier-tokenizer) for more precise handling of multilingual content. |
+<table>
+   <tr>
+     <th><p>Your Content</p></th>
+     <th><p>Standard Analyzer OK?</p></th>
+     <th><p>Why</p></th>
+     <th><p>What You Need</p></th>
+   </tr>
+   <tr>
+     <td><p>English blog posts</p></td>
+     <td><p>✅ Yes</p></td>
+     <td><p>Default behavior is sufficient.</p></td>
+     <td><p>Use the default (no configuration needed).</p></td>
+   </tr>
+   <tr>
+     <td><p>Chinese documents</p></td>
+     <td><p>❌ No</p></td>
+     <td><p>Chinese words have no spaces and will be treated as one token.</p></td>
+     <td><p>Use a built-in <a href="./chinese-analyzer"><code>chinese</code></a> analyzer.</p></td>
+   </tr>
+   <tr>
+     <td><p>Arabic documents</p></td>
+     <td><p>❌ No</p></td>
+     <td><p>Arabic text may include letter variants, diacritics, Tatweel, Arabic-Indic digits, and common Arabic stop words that need language-specific handling.</p></td>
+     <td><p>Use a built-in <a href="./arabic-analyzer"><code>arabic</code></a> analyzer.</p></td>
+   </tr>
+   <tr>
+     <td><p>Thai documents</p></td>
+     <td><p>❌ No</p></td>
+     <td><p>Thai text usually does not use spaces between words, so it needs language-specific word segmentation.</p></td>
+     <td><p>Use a built-in <a href="./thai-analyzer"><code>thai</code></a> analyzer.</p></td>
+   </tr>
+   <tr>
+     <td><p>Technical documentation</p></td>
+     <td><p>❌ No</p></td>
+     <td><p>Punctuation is stripped from terms like <code>C++</code>.</p></td>
+     <td><p>Create a custom analyzer with a <a href="./whitespace-tokenizer"><code>whitespace</code></a> tokenizer and an <a href="./alphanumonly-filter"><code>alphanumonly</code></a> filter.</p></td>
+   </tr>
+   <tr>
+     <td><p>Space-separated languages such as French/Spanish text</p></td>
+     <td><p>⚠️ Maybe</p></td>
+     <td><p>Accented characters (<code>café</code> vs. <code>cafe</code>) may not match.</p></td>
+     <td><p>A custom analyzer with the <a href="./ascii-folding-filter"><code>asciifolding</code></a> is recommended for better results.</p></td>
+   </tr>
+   <tr>
+     <td><p>Multilingual or unknown languages</p></td>
+     <td><p>❌ No</p></td>
+     <td><p>The <code>standard</code> analyzer lacks the language-specific logic needed to handle different character sets and tokenization rules.</p></td>
+     <td><p>Use a custom analyzer with the <a href="./icu-tokenizer"><code>icu</code></a> tokenizer for unicode-aware tokenization. </p><p>Alternatively, consider configuring <a href="./multi-language-analyzers">multi-language analyzers</a> or a <a href="./language-identifier-tokenizer">language identifier</a> for more precise handling of multilingual content.</p></td>
+   </tr>
+</table>
 
-## Step 3: Choose your path\{#step-3-choose-your-path}
+If the default `standard` analyzer cannot meet your requirements, you need to implement a different one. You have two paths:
 
-If the default [standard analyzer](./standard-analyzer) is insufficient, select one of two paths:
+- [Using a built-in analyzer](./choose-the-right-analyzer-for-your-use-case#path-a-use-built-in-analyzers) or
 
-- **Path A – Use a built-in analyzer** (ready-to-use, language-specific)
+- [Creating a custom one](./choose-the-right-analyzer-for-your-use-case#path-b-create-a-custom-analyzer)
 
-- **Path B – Create a custom analyzer** (manually define tokenizer + a set of filters)
-
-### Path A: Use built-in analyzers\{#path-a-use-built-in-analyzers}
+## Path A: Use built-in analyzers\{#path-a-use-built-in-analyzers}
 
 Built-in analyzers are pre-configured solutions for common languages. They are the easiest way to get started when the default standard analyzer isn't a perfect fit.
 
-#### Available built-in analyzers\{#available-built-in-analyzers}
+### Available built-in analyzers\{#available-built-in-analyzers}
 
 <table>
    <tr>
@@ -161,9 +209,21 @@ Built-in analyzers are pre-configured solutions for common languages. They are t
      <td><ul><li><p>Tokenizer: <code>jieba</code></p></li><li><p>Filters: <code>cnalphanumonly</code></p></li></ul></td>
      <td><p>Currently uses Simplified Chinese dictionary by default.</p></td>
    </tr>
+   <tr>
+     <td><p><a href="./arabic-analyzer"><code>arabic</code></a></p></td>
+     <td><p>Arabic</p></td>
+     <td><ul><li><p>Tokenizer: <code>standard</code></p></li><li><p>Filters: <code>lowercase</code>, <code>decimaldigit</code>, <code>arabic_normalization</code>, <code>stemmer</code>, <code>stop</code></p></li></ul></td>
+     <td><p>Recommended for Arabic text over <code>standard</code>.</p></td>
+   </tr>
+   <tr>
+     <td><p><a href="./thai-analyzer"><code>thai</code></a></p></td>
+     <td><p>Thai</p></td>
+     <td><ul><li><p>Tokenizer: <code>thai</code></p></li><li><p>Filters: <code>lowercase</code>, <code>decimaldigit</code>, <code>stop</code></p></li></ul></td>
+     <td><p>Recommended for Thai text over <code>standard</code> or whitespace-based tokenization.</p></td>
+   </tr>
 </table>
 
-#### Implementation example\{#implementation-example}
+### Implementation example\{#implementation-example}
 
 To use a built-in analyzer, simply specify its type in the `analyzer_params` when defining your field schema.
 
@@ -237,7 +297,7 @@ let schema = CollectionSchema::new().add_field(FieldSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {{"type", "english"}};
 schema->AddField(milvus::FieldSchema("text", milvus::DataType::VARCHAR)
                      .WithMaxLength(200)
@@ -295,23 +355,24 @@ export textField='{
 ```
 
 </TabItem>
+
 </Tabs>
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 For detailed usage, refer to [Full Text Search](./full-text-search), [Text Match](./text-match), or [Phrase Match](./phrase-match).
 
 </Admonition>
 
-### Path B: Create a custom analyzer\{#path-b-create-a-custom-analyzer}
+## Path B: Create a custom analyzer\{#path-b-create-a-custom-analyzer}
 
-When [built-in](./choose-the-right-analyzer-for-your-use-case#available-built-in-analyzers)[ options](./choose-the-right-analyzer-for-your-use-case#available-built-in-analyzers) don't meet your needs, you can create a custom analyzer by combining a tokenizer with a set of filters. This gives you full control over the text processing pipeline.
+When [built-in options](./choose-the-right-analyzer-for-your-use-case#available-built-in-analyzers) don't meet your needs, you can create a custom analyzer by combining a tokenizer with a set of filters. This gives you full control over the text processing pipeline.
 
-#### Step 1: Select the tokenizer based on language\{#step-1-select-the-tokenizer-based-on-language}
+### Step 1: Select the tokenizer based on language\{#step-1-select-the-tokenizer-based-on-language}
 
 Choose your tokenizer based on your content's primary language:
 
-##### Western languages\{#western-languages}
+#### Western languages\{#western-languages}
 
 For space-separated languages, you have these options:
 
@@ -326,21 +387,21 @@ For space-separated languages, you have these options:
      <td><p><a href="./standard-tokenizer"><code>standard</code></a></p></td>
      <td><p>Splits text based on spaces and punctuation marks</p></td>
      <td><p>General text, mixed punctuation</p></td>
-     <td><ul><li><p>Input: <code>&quot;Hello, world! Visit example.com&quot;</code></p></li><li><p>Output: <code>['Hello', 'world', 'Visit', 'example', 'com']</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>"Hello, world! Visit example.com"</code></p></li><li><p>Output: <code>['Hello', 'world', 'Visit', 'example', 'com']</code></p></li></ul></td>
    </tr>
    <tr>
      <td><p><a href="./whitespace-tokenizer"><code>whitespace</code></a></p></td>
      <td><p>Splits only on whitespace characters</p></td>
      <td><p>Pre-processed content, user-formatted text</p></td>
-     <td><ul><li><p>Input: <code>&quot;user_id = get_user_data()&quot;</code></p></li><li><p>Output: <code>['user_id', '=', 'get_user_data()']</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>"user_id = get_user_data()"</code></p></li><li><p>Output: <code>['user_id', '=', 'get_user_data()']</code></p></li></ul></td>
    </tr>
 </table>
 
-##### East Asian languages\{#east-asian-languages}
+#### East Asian languages\{#east-asian-languages}
 
-Dictionary-based languages require specialized tokenizers for proper word segmentation:
+Languages that do not use spaces consistently between words require specialized tokenizers for proper word segmentation:
 
-###### Chinese\{#chinese}
+##### Chinese\{#chinese}
 
 <table>
    <tr>
@@ -353,17 +414,36 @@ Dictionary-based languages require specialized tokenizers for proper word segmen
      <td><p><a href="./jieba-tokenizer"><code>jieba</code></a></p></td>
      <td><p>Chinese dictionary-based segmentation with intelligent algorithm</p></td>
      <td><p><strong>Recommended for Chinese content</strong> - combines dictionary with intelligent algorithms, specifically designed for Chinese</p></td>
-     <td><ul><li><p>Input: <code>&quot;机器学习是人工智能的一个分支&quot;</code></p></li><li><p>Output: <code>['机器', '学习', '是', '人工', '智能', '人工智能', '的', '一个', '分支']</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>"机器学习是人工智能的一个分支"</code></p></li><li><p>Output: <code>['机器', '学习', '是', '人工', '智能', '人工智能', '的', '一个', '分支']</code></p></li></ul></td>
    </tr>
    <tr>
      <td><p><a href="./lindera-tokenizer"><code>lindera</code></a></p></td>
      <td><p>Pure dictionary-based morphological analysis with Chinese dictionary (<a href="https://cc-cedict.org/wiki/">cc-cedict</a>)</p></td>
      <td><p>Compared to <code>jieba</code>, processes Chinese text in a more generic manner</p></td>
-     <td><ul><li><p>Input: <code>&quot;机器学习算法&quot;</code></p></li><li><p>Output: <code>[&quot;机器&quot;, &quot;学习&quot;, &quot;算法&quot;]</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>"机器学习算法"</code></p></li><li><p>Output: <code>["机器", "学习", "算法"]</code></p></li></ul></td>
    </tr>
 </table>
 
-###### Japanese and Korean\{#japanese-and-korean}
+##### Thai\{#thai}
+
+For most Thai text, use the built-in [`thai`](./thai-analyzer) analyzer. Use the standalone [`thai`](./thai-tokenizer) tokenizer only when you need to build a custom analyzer pipeline.
+
+<table>
+   <tr>
+     <th><p>Tokenizer</p></th>
+     <th><p>How It Works</p></th>
+     <th><p>Best For</p></th>
+     <th><p>Examples</p></th>
+   </tr>
+   <tr>
+     <td><p><a href="./thai-tokenizer"><code>thai</code></a></p></td>
+     <td><p>Segments Thai text into word tokens and filters out whitespace and punctuation-only segments</p></td>
+     <td><p>Custom analyzer pipelines for Thai or mixed Thai/English text</p></td>
+     <td><ul><li><p>Input: <code>"สวัสดี! ทดสอบ, ระบบ Milvus"</code></p></li><li><p>Output: <code>['สวัสดี', 'ทดสอบ', 'ระบบ', 'Zilliz Cloud']</code></p></li></ul></td>
+   </tr>
+</table>
+
+##### Japanese and Korean\{#japanese-and-korean}
 
 <table>
    <tr>
@@ -378,18 +458,18 @@ Dictionary-based languages require specialized tokenizers for proper word segmen
      <td><p><a href="./lindera-tokenizer"><code>lindera</code></a></p></td>
      <td><p><a href="https://taku910.github.io/mecab/">ipadic</a> (general-purpose), <a href="https://github.com/neologd/mecab-ipadic-neologd">ipadic-neologd</a> (modern terms), <a href="https://clrd.ninjal.ac.jp/unidic/">unidic</a> (academic)</p></td>
      <td><p>Morphological analysis with proper noun handling</p></td>
-     <td><ul><li><p>Input: <code>&quot;東京都渋谷区&quot;</code></p></li><li><p>Output: <code>[&quot;東京&quot;, &quot;都&quot;, &quot;渋谷&quot;, &quot;区&quot;]</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>"東京都渋谷区"</code></p></li><li><p>Output: <code>["東京", "都", "渋谷", "区"]</code></p></li></ul></td>
    </tr>
    <tr>
      <td><p>Korean</p></td>
      <td><p><a href="./lindera-tokenizer"><code>lindera</code></a></p></td>
      <td><p><a href="https://bitbucket.org/eunjeon/mecab-ko-dic/src/master/">ko-dic</a></p></td>
      <td><p>Korean morphological analysis</p></td>
-     <td><ul><li><p>Input: <code>&quot;안녕하세요&quot;</code></p></li><li><p>Output: <code>[&quot;안녕&quot;, &quot;하&quot;, &quot;세요&quot;]</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>"안녕하세요"</code></p></li><li><p>Output: <code>["안녕", "하", "세요"]</code></p></li></ul></td>
    </tr>
 </table>
 
-##### Multilingual or unknown languages\{#multilingual-or-unknown-languages}
+#### Multilingual or unknown languages\{#multilingual-or-unknown-languages}
 
 For content where languages are unpredictable or mixed within documents:
 
@@ -404,11 +484,11 @@ For content where languages are unpredictable or mixed within documents:
      <td><p><a href="./icu-tokenizer"><code>icu</code></a></p></td>
      <td><p>Unicode-aware tokenization (International Components for Unicode)</p></td>
      <td><p>Mixed scripts, unknown languages, or when simple tokenization is sufficient</p></td>
-     <td><ul><li><p>Input: <code>&quot;Hello 世界 مرحبا&quot;</code></p></li><li><p>Output: <code>['Hello', ' ', '世界', ' ', 'مرحبا']</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>"Hello 世界 مرحبا"</code></p></li><li><p>Output: <code>['Hello', ' ', '世界', ' ', 'مرحبا']</code></p></li></ul></td>
    </tr>
 </table>
 
-**When to use `icu`**:
+**When to use icu**:
 
 - Mixed languages where language identification is impractical.
 
@@ -418,11 +498,11 @@ For content where languages are unpredictable or mixed within documents:
 
 **Alternative approaches**: For more precise handling of multilingual content, consider using multi-language analyzers or the language identifier. For details, refer to [Multi-language Analyzers](./multi-language-analyzers) or [Language Identifier](./language-identifier-tokenizer).
 
-#### Step 2: Add filters for precision\{#step-2-add-filters-for-precision}
+### Step 2: Add filters for precision\{#step-2-add-filters-for-precision}
 
 After [selecting your tokenizer](./choose-the-right-analyzer-for-your-use-case#step-1-select-the-tokenizer-based-on-language), apply filters based on your specific search requirements and content characteristics.
 
-##### Commonly used filters\{#commonly-used-filters}
+#### Commonly used filters\{#commonly-used-filters}
 
 These filters are essential for most space-separated language configurations (English, French, German, Spanish, etc.) and significantly improve search quality:
 
@@ -437,29 +517,29 @@ These filters are essential for most space-separated language configurations (En
      <td><p><a href="./lowercase-filter"><code>lowercase</code></a></p></td>
      <td><p>Convert all tokens to lowercase</p></td>
      <td><p>Universal - applies to all languages with case distinctions</p></td>
-     <td><ul><li><p>Input: <code>[&quot;Apple&quot;, &quot;iPhone&quot;]</code></p></li><li><p>Output: <code>[['apple'], ['iphone']]</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>["Apple", "iPhone"]</code></p></li><li><p>Output: <code>[['apple'], ['iphone']]</code></p></li></ul></td>
    </tr>
    <tr>
      <td><p><a href="./stemmer-filter"><code>stemmer</code></a></p></td>
      <td><p>Reduce words to their root form</p></td>
      <td><p>Languages with word inflections (English, French, German, etc.)</p></td>
-     <td><p>For English:</p><ul><li><p>Input: <code>[&quot;running&quot;, &quot;runs&quot;, &quot;ran&quot;]</code></p></li><li><p>Output: <code>[['run'], ['run'], ['ran']]</code></p></li></ul></td>
+     <td><p>For English:</p><ul><li><p>Input: <code>["running", "runs", "ran"]</code></p></li><li><p>Output: <code>[['run'], ['run'], ['ran']]</code></p></li></ul></td>
    </tr>
    <tr>
      <td><p><a href="./stop-filter"><code>stop</code></a></p></td>
      <td><p>Remove common meaningless words</p></td>
      <td><p>Most languages - particularly effective for space-separated languages</p></td>
-     <td><ul><li><p>Input: <code>[&quot;the&quot;, &quot;quick&quot;, &quot;brown&quot;, &quot;fox&quot;]</code></p></li><li><p>Output: <code>[[], ['quick'], ['brown'], ['fox']]</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>["the", "quick", "brown", "fox"]</code></p></li><li><p>Output: <code>[[], ['quick'], ['brown'], ['fox']]</code></p></li></ul></td>
    </tr>
 </table>
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 For East Asian languages (Chinese, Japanese, Korean, etc.), focus on [language-specific filters](./choose-the-right-analyzer-for-your-use-case#language-specific-filters) instead. These languages typically use different approaches for text processing and may not benefit significantly from stemming.
 
 </Admonition>
 
-##### Text normalization filters\{#text-normalization-filters}
+#### Text normalization filters\{#text-normalization-filters}
 
 These filters standardize text variations to improve matching consistency:
 
@@ -474,11 +554,11 @@ These filters standardize text variations to improve matching consistency:
      <td><p><a href="./ascii-folding-filter"><code>asciifolding</code></a></p></td>
      <td><p>Convert accented characters to ASCII equivalents</p></td>
      <td><p>International content, user-generated content</p></td>
-     <td><ul><li><p>Input: <code>[&quot;café&quot;, &quot;naïve&quot;, &quot;résumé&quot;]</code></p></li><li><p>Output: <code>[['cafe'], ['naive'], ['resume']]</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>["café", "naïve", "résumé"]</code></p></li><li><p>Output: <code>[['cafe'], ['naive'], ['resume']]</code></p></li></ul></td>
    </tr>
 </table>
 
-##### Token filtering\{#token-filtering}
+#### Token filtering\{#token-filtering}
 
 Control which tokens are preserved based on character content or length:
 
@@ -491,31 +571,31 @@ Control which tokens are preserved based on character content or length:
    </tr>
    <tr>
      <td><p><a href="./remove-punct-filter"><code>removepunct</code></a></p></td>
-     <td><p>Remove standalone punctuation tokens</p></td>
-     <td><p>Clean output from <code>jieba</code>, <code>lindera</code>, <code>icu</code> tokenizers, which will return punctuations as single tokens</p></td>
-     <td><ul><li><p>Input: <code>[&quot;Hello&quot;, &quot;!&quot;, &quot;world&quot;]</code></p></li><li><p>Output: <code>[['Hello'], ['world']]</code></p></li></ul></td>
+     <td><p>Remove tokens that contain punctuation</p></td>
+     <td><p>Clean output from <code>jieba</code>, <code>lindera</code>, and <code>icu</code> tokenizers, which return punctuation as standalone tokens. Tokens with word-internal punctuation, such as <code>don't</code> or <code>3.5kg</code>, are removed entirely; use the <a href="./regex-filter"><code>regex</code></a> filter to keep them</p></td>
+     <td><ul><li><p>Input: <code>["Hello", "!", "world"]</code></p></li><li><p>Output: <code>[['Hello'], ['world']]</code></p></li><li><p>Input: <code>["don't", "buy"]</code></p></li><li><p>Output: <code>[['buy']]</code></p></li></ul></td>
    </tr>
    <tr>
      <td><p><a href="./alphanumonly-filter"><code>alphanumonly</code></a></p></td>
      <td><p>Keep only letters and numbers</p></td>
      <td><p>Technical content, clean text processing</p></td>
-     <td><ul><li><p>Input: <code>[&quot;user123&quot;, &quot;test@email.com&quot;]</code></p></li><li><p>Output: <code>[['user123'], ['test', 'email', 'com']]</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>["user123", "test@email.com"]</code></p></li><li><p>Output: <code>[['user123'], ['test', 'email', 'com']]</code></p></li></ul></td>
    </tr>
    <tr>
      <td><p><a href="./length-filter"><code>length</code></a></p></td>
      <td><p>Remove tokens outside specified length range</p></td>
      <td><p>Filter noise (exccessively long tokens)</p></td>
-     <td><ul><li><p>Input: <code>[&quot;a&quot;, &quot;very&quot;, &quot;extraordinarily&quot;]</code></p></li><li><p>Output: <code>[['a'], ['very'], []]</code> (if <strong>max=10</strong>)</p></li></ul></td>
+     <td><ul><li><p>Input: <code>["a", "very", "extraordinarily"]</code></p></li><li><p>Output: <code>[['a'], ['very'], []]</code> (if <strong>max=10</strong>)</p></li></ul></td>
    </tr>
    <tr>
      <td><p><a href="./regex-filter"><code>regex</code></a></p></td>
      <td><p>Custom pattern-based filtering</p></td>
      <td><p>Domain-specific token requirements</p></td>
-     <td><ul><li><p>Input: <code>[&quot;test123&quot;, &quot;prod456&quot;]</code></p></li><li><p>Output: <code>[[], ['prod456']]</code> (if <strong>expr=&quot;^prod&quot;</strong>)</p></li></ul></td>
+     <td><ul><li><p>Input: <code>["test123", "prod456"]</code></p></li><li><p>Output: <code>[[], ['prod456']]</code> (if <strong>expr="^prod"</strong>)</p></li></ul></td>
    </tr>
 </table>
 
-##### Language-specific filters\{#language-specific-filters}
+#### Language-specific filters\{#language-specific-filters}
 
 These filters handle specific language characteristics:
 
@@ -530,29 +610,29 @@ These filters handle specific language characteristics:
      <td><p><a href="./decompounder-filter"><code>decompounder</code></a></p></td>
      <td><p>German</p></td>
      <td><p>Splits compound words into searchable components</p></td>
-     <td><ul><li><p>Input: <code>[&quot;dampfschifffahrt&quot;]</code></p></li><li><p>Output: <code>[['dampf', 'schiff', 'fahrt']]</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>["dampfschifffahrt"]</code></p></li><li><p>Output: <code>[['dampf', 'schiff', 'fahrt']]</code></p></li></ul></td>
    </tr>
    <tr>
      <td><p><a href="./cnalphanumonly-filter">cnalphanumonly</a></p></td>
      <td><p>Chinese</p></td>
      <td><p>Keeps Chinese characters + alphanumeric</p></td>
-     <td><ul><li><p>Input: <code>[&quot;Hello&quot;, &quot;世界&quot;, &quot;123&quot;, &quot;!@#&quot;]</code></p></li><li><p>Output: <code>[['Hello'], ['世界'], ['123'], []]</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>["Hello", "世界", "123", "!@#"]</code></p></li><li><p>Output: <code>[['Hello'], ['世界'], ['123'], []]</code></p></li></ul></td>
    </tr>
    <tr>
      <td><p><a href="./cncharonly-filter"><code>cncharonly</code></a></p></td>
      <td><p>Chinese</p></td>
      <td><p>Keeps only Chinese characters</p></td>
-     <td><ul><li><p>Input: <code>[&quot;Hello&quot;, &quot;世界&quot;, &quot;123&quot;]</code></p></li><li><p>Output: <code>[[], ['世界'], []]</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>["Hello", "世界", "123"]</code></p></li><li><p>Output: <code>[[], ['世界'], []]</code></p></li></ul></td>
    </tr>
    <tr>
      <td><p><a href="./pinyin-filter"><code>pinyin</code></a></p></td>
      <td><p>Chinese</p></td>
      <td><p>Emits Pinyin token forms for Chinese tokens</p></td>
-     <td><ul><li><p>Input: <code>[&quot;中文&quot;]</code></p></li><li><p>Output: <code>[['中文', 'zhong', 'wen']]</code></p></li></ul></td>
+     <td><ul><li><p>Input: <code>["中文"]</code></p></li><li><p>Output: <code>[['中文', 'zhong', 'wen']]</code></p></li></ul></td>
    </tr>
 </table>
 
-#### Step 3: Combine and implement\{#step-3-combine-and-implement}
+### Step 3: Combine and implement\{#step-3-combine-and-implement}
 
 To create your custom analyzer, you define the tokenizer and a list of filters in the `analyzer_params` dictionary. The filters are applied in the order they are listed.
 
@@ -634,7 +714,7 @@ let schema = CollectionSchema::new().add_field(FieldSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "whitespace"},
     {"filter", {"lowercase", "alphanumonly"}}
@@ -699,9 +779,10 @@ export textField='{
 ```
 
 </TabItem>
+
 </Tabs>
 
-#### Final: Test with `run_analyzer`\{#final-test-with-runanalyzer}
+### Final: Test with `run_analyzer`\{#final-test-with-runanalyzer}
 
 Always validate your configuration before applying to a collection:
 
@@ -804,7 +885,7 @@ use serde_json::json;
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 
@@ -882,6 +963,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 Common issues to check:
@@ -894,20 +976,50 @@ Common issues to check:
 
 For detailed usage, refer to [run_analyzer](https://milvus.io/api-reference/pymilvus/v2.6.x/MilvusClient/CollectionSchema/run_analyzer.md).
 
-## Quick recipes by use case\{#quick-recipes-by-use-case}
+## Recommended configurations by use case\{#recommended-configurations-by-use-case}
 
 This section provides recommended tokenizer and filter configurations for common use cases when working with analyzers in Zilliz Cloud. Choose the combination that best matches your content type and search requirements.
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 Before applying an analyzer to your collection, we recommend you use [`run_analyzer`](https://milvus.io/api-reference/pymilvus/v2.6.x/MilvusClient/CollectionSchema/run_analyzer.md) to test and validate text analysis performance.
 
 </Admonition>
 
-### English\{#english}
+### Languages with accent marks (French, Spanish, German, etc.)\{#languages-with-accent-marks-french-spanish-german-etc}
 
-```json
-{
+Use a `standard` tokenizer with lowercase conversion, language-specific stemming, and stopword removal. This configuration also works for other European languages by modifying the `language` and `stop_words` parameters.
+
+```python
+# French example
+analyzer_params = {
+    "tokenizer": "standard",
+    "filter": [
+        "lowercase",
+        "asciifolding",  # Handle accent marks
+        {
+            "type": "stemmer",
+            "language": "french"
+        },
+        {
+            "type": "stop",
+            "stop_words": ["_french_"]
+        }
+    ]
+}
+
+# For other languages, modify the language parameter:
+# "language": "spanish" for Spanish
+# "language": "german" for German
+# "stop_words": ["_spanish_"] or ["_german_"] accordingly
+```
+
+### English content\{#english-content}
+
+For English text processing with comprehensive filtering. You can also use the built-in [`english`](./english-analyzer) analyzer:
+
+```python
+analyzer_params = {
     "tokenizer": "standard",
     "filter": [
         "lowercase",
@@ -917,234 +1029,87 @@ Before applying an analyzer to your collection, we recommend you use [`run_analy
         },
         {
             "type": "stop",
-            "stop_words": [
-                "_english_"
-            ]
+            "stop_words": ["_english_"]
         }
     ]
 }
+
+# Equivalent built-in shortcut:
+analyzer_params = {
+    "type": "english"
+}
 ```
 
-### Chinese\{#chinese}
+### Chinese content\{#chinese-content}
 
-```json
-{
+Use the `jieba` tokenizer and apply a character filter to retain only Chinese characters, Latin letters, and digits.
+
+```python
+analyzer_params = {
     "tokenizer": "jieba",
     "filter": ["cnalphanumonly"]
 }
-```
 
-### Arabic\{#arabic}
-
-```json
-{
-    "tokenizer": "standard",
-    "filter": [
-        "lowercase",
-        {
-            "type": "stemmer",
-            "language": "arabic"
-        }
-    ]
+# Equivalent built-in shortcut:
+analyzer_params = {
+    "type": "chinese"
 }
 ```
 
-### Bengali\{#bengali}
+<Admonition type="info" icon="📘" title="Notes">
 
-```json
-{
-    "tokenizer": "icu",
-    "filter": ["lowercase", {
-        "type": "stop",
-        "stop_words": []
-    }]
+For Simplified Chinese, `cnalphanumonly` removes all tokens except Chinese characters, alphanumeric text, and digits. This prevents punctuation from affecting search quality.
+
+</Admonition>
+
+If users may search Chinese text by typing Pinyin, use a custom analyzer with the `jieba` tokenizer and the [`pinyin`](./pinyin-filter) filter instead of the built-in `chinese` analyzer.
+
+```python
+analyzer_params = {
+    "tokenizer": "jieba",
+    "filter": ["pinyin"]
 }
 ```
 
-### French\{#french}
+### Japanese content\{#japanese-content}
 
-```json
-{
-    "tokenizer": "standard",
-    "filter": [
-        "lowercase",
-        {
-            "type": "stemmer",
-            "language": "french"
-        },
-        {
-            "type": "stop",
-            "stop_words": [
-                "_french_"
-            ]
-        }
-    ]
-}
-```
+Use the `lindera` tokenizer with Japanese dictionary and filters to clean punctuation and control token length:
 
-### German\{#german}
-
-```json
-{
-    "tokenizer": "standard",
-    "filter": [
-        "lowercase",
-        {
-            "type": "stemmer",
-            "language": "german"
-        },
-        {
-            "type": "stop",
-            "stop_words": [
-                "_german_"
-            ]
-        }
-    ]
-}
-```
-
-### Hindi\{#hindi}
-
-```json
-{
-    "tokenizer": "icu",
-    "filter": ["lowercase", {
-        "type": "stop",
-        "stop_words": []
-    }]
-}
-```
-
-### Korean\{#korean}
-
-```json
-{
+```python
+analyzer_params = {
     "tokenizer": {
         "type": "lindera",
-        "dict_kind": "ko-dic",
-        "filter": [
-            {
-                "kind": "korean_stop_tags",
-                "tags": ["SP", "SSC", "SSO", "SC", "SE", "SF", "JKS", "JKC", "JKG", "JKO", "JKB", "JKV", "JKQ", "JX", "JC", "UNK", "EP", "ETM"]
-            }
-        ]
-    }
-}
-```
-
-### Japanese\{#japanese}
-
-```json
-{
-    "tokenizer": {
-        "type": "lindera",
-        "dict_kind": "ipadic"
+        "dict": "ipadic"  # Options: ipadic, ipadic-neologd, unidic
     },
     "filter": [
-        "removepunct"
-    ]
-}
-```
-
-### Portuguese\{#portuguese}
-
-```json
-{
-    "tokenizer": "standard",
-    "filter": [
-        "lowercase",
+        "removepunct",  # Remove tokens containing punctuation
         {
-            "type": "stemmer",
-            "language": "portuguese"
-        },
-        {
-            "type": "stop",
-            "stop_words": [
-                "_portuguese_"
-            ]
+            "type": "length",
+            "min": 1,
+            "max": 20
         }
     ]
 }
 ```
 
-### Russian\{#russian}
+### Korean content\{#korean-content}
+
+Similar to Japanese, using `lindera` tokenizer with Korean dictionary:
 
 ```json
-{
-    "tokenizer": "standard",
+analyzer_params = {
+    "tokenizer": {
+        "type": "lindera",
+        "dict": "ko-dic"
+    },
     "filter": [
-        "lowercase",
+        "removepunct",
         {
-            "type": "stemmer",
-            "language": "russian"
-        },
-        {
-            "type": "stop",
-            "stop_words": [
-                "_russian_"
-            ]
+            "type": "length",
+            "min": 1,
+            "max": 20
         }
     ]
-}
-```
-
-### Spanish\{#spanish}
-
-```json
-{
-    "tokenizer": "standard",
-    "filter": [
-        "lowercase",
-        {
-            "type": "stemmer",
-            "language": "spanish"
-        },
-        {
-            "type": "stop",
-            "stop_words": [
-                "_spanish_"
-            ]
-        }
-    ]
-}
-```
-
-### Swahili\{#swahili}
-
-```json
-{
-    "tokenizer": "standard",
-    "filter": ["lowercase", {
-        "type": "stop",
-        "stop_words": []
-    }]
-}
-```
-
-### Turkish\{#turkish}
-
-```json
-{
-    "tokenizer": "standard",
-    "filter": [
-        "lowercase",
-        {
-            "type": "stemmer",
-            "language": "turkish"
-        }
-    ]
-}
-```
-
-### Urdu\{#urdu}
-
-```json
-{
-    "tokenizer": "icu",
-    "filter": ["lowercase", {
-        "type": "stop",
-        "stop_words": []
-    }]
 }
 ```
 
@@ -1200,7 +1165,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "icu"},
     {"filter", {"lowercase", "asciifolding"}}
@@ -1242,6 +1207,7 @@ export analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 **Advanced multilingual processing**:
@@ -1252,9 +1218,26 @@ For better control over token behavior across different languages:
 
 - Implement a **language identifier** on your content. For details, refer to [Language Identifier](./language-identifier-tokenizer).
 
+
+## Integrate with text retrieval features\{#integrate-with-text-retrieval-features}
+
+After selecting your analyzer, you can integrate it with text retrieval features provided by Zilliz Cloud.
+
+- **Full text search**
+
+    Analyzers directly impact BM25-based full text search through sparse vector generation. Use the same analyzer for both indexing and querying to ensure consistent tokenization. Language-specific analyzers generally provide better BM25 scoring than generic ones. For implementation details, refer to [Full Text Search](./full-text-search).
+
+- **Text match**
+
+    Text match operations perform exact token matching between queries and indexed content based on your analyzer output. For implementation details, refer to [Text Match](./text-match).
+
+- **Phrase match**
+
+    Phrase match requires consistent tokenization across multi-word expressions to maintain phrase boundaries and meaning. For implementation details, refer to [Phrase Match](./phrase-match).
+
 ## Configure and preview analyzers in Zilliz Cloud\{#configure-and-preview-analyzers-in-zilliz-cloud}
 
-In Zilliz Cloud, you can configure and test text analyzers directly from the [Zilliz Cloud](https://cloud.zilliz.com/) [console](https://cloud.zilliz.com/), without writing code.
+In Zilliz Cloud, you can configure and test text analyzers directly from the [Zilliz Cloud console](https://cloud.zilliz.com/), without writing code.
 
 <Supademo id="cmfxfue5c41ld10k86la66x1v" title=""  />
 
@@ -1277,4 +1260,3 @@ In Zilliz Cloud, you can configure and test text analyzers directly from the [Zi
 1. Click on **Save**.
 
 </Procedures>
-

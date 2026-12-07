@@ -1,29 +1,29 @@
 ---
-title: "Tutorial: Implement Time-based Ranking | BYOC"
+title: "Tutorial: Implement Time-based Ranking in Milvus | BYOC"
 slug: /tutorial-implement-time-based-ranking
-sidebar_label: "Tutorial: Implement Time-based Ranking"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "In many search applications, the freshness of content is just as important as its relevance. News articles, product listings, social media posts, and research papers all benefit from ranking systems that balance semantic relevance with recency. This tutorial demonstrates how to implement time-based ranking in Zilliz Cloud using decay rankers. | BYOC"
+description: "In many search applications, the freshness of content is just as important as its relevance. News articles, product listings, social media posts, and research papers all benefit from ranking systems that balance semantic relevance with recency. This tutorial demonstrates how to implement time-based ranking in Milvus using decay rankers. | BYOC"
 type: origin
-token: Dj2NwrlqTiYlmDkwfAbcJNWSntd
-sidebar_position: 5
 displayed_sidebar: default
+token: shared-tutorial-implement-time-based-ranking
+sidebar_label: "Tutorial: Implement Time-based Ranking"
+sidebar_position: 5
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/reranking/tutorial-implement-a-time-based-ranking-in-milvus.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Tutorial: Implement Time-based Ranking
+# Tutorial: Implement Time-based Ranking in Zilliz Cloud
 
 In many search applications, the freshness of content is just as important as its relevance. News articles, product listings, social media posts, and research papers all benefit from ranking systems that balance semantic relevance with recency. This tutorial demonstrates how to implement time-based ranking in Zilliz Cloud using decay rankers.
 
-## Understand decay rankers\{#understand-decay-rankers}
+## Understand decay rankers in Zilliz Cloud\{#understand-decay-rankers-in-zilliz-cloud}
 
 Decay rankers allow you to boost or penalize documents based on numeric values (like timestamps) relative to a reference point. For time-based ranking, this means newer documents can receive higher scores than older ones, even when their semantic relevance is similar.
 
@@ -56,7 +56,7 @@ from pymilvus import (
     AnnSearchRequest,
 )
 
-# Create connection to Milvus
+# Create connection to your cluster
 client = MilvusClient("YOUR_CLUSTER_ENDPOINT")
 
 # Define collection name
@@ -156,7 +156,7 @@ client.drop_collection(DropCollectionRequest::builder().collection_name(collecti
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <cmath>
 #include <ctime>
@@ -232,10 +232,11 @@ curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/drop" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
--d '{"collectionName": "news_articles_tutorial"}' 
+-d '{"collectionName": "news_articles_tutorial"}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 1: Design the schema\{#step-1-design-the-schema}
@@ -302,7 +303,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto schema = std::make_shared<milvus::CollectionSchema>();
 schema->AddField(milvus::FieldSchema("id", milvus::DataType::INT64).WithPrimaryKey(true).WithAutoID(true));
 schema->AddField(milvus::FieldSchema("headline", milvus::DataType::VARCHAR).WithMaxLength(200).EnableAnalyzer(true));
@@ -359,10 +360,11 @@ fields='[
   {"fieldName": "dense", "dataType": "FloatVector", "elementTypeParams": {"dim": 1024}},
   {"fieldName": "sparse_vector", "dataType": "SparseFloatVector"},
   {"fieldName": "publish_date", "dataType": "Int64"}
-]' 
+]'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 2: Set up embedding functions\{#step-2-set-up-embedding-functions}
@@ -474,7 +476,7 @@ let schema = schema.add_function(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto embedding_function = std::make_shared<milvus::Function>("siliconflow_embedding", milvus::FunctionType::TEXTEMBEDDING);
 embedding_function->AddInputFieldName("content");
 embedding_function->AddOutputFieldName("dense");
@@ -560,11 +562,14 @@ functions='[
     "inputFieldNames": ["content"],
     "outputFieldNames": ["sparse_vector"]
   }
-]' 
+]'
 ```
 
 </TabItem>
+
 </Tabs>
+
+For details on how to use Zilliz Cloud embedding functions, refer to [Embedding Function Overview](./function-and-model-inference-overview).
 
 ## Step 3: Configure index parameters\{#step-3-configure-index-parameters}
 
@@ -665,7 +670,7 @@ client.create_collection(CreateCollectionRequest::builder()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::IndexDesc dense_index("dense", "dense", milvus::IndexType::AUTOINDEX, milvus::MetricType::L2);
 milvus::IndexDesc sparse_index("sparse_vector", "sparse_inverted_index", milvus::IndexType::AUTOINDEX, milvus::MetricType::BM25);
 
@@ -764,10 +769,11 @@ curl --request POST \
         {"fieldName": "sparse_vector", "indexName": "sparse_inverted_index", "indexType": "AUTOINDEX", "metricType": "BM25"}
     ],
     "consistencyLevel": "Strong"
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 4: Prepare sample data\{#step-4-prepare-sample-data}
@@ -923,7 +929,7 @@ client.insert(insert_req).await?;
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto current_time = std::time(nullptr);
 
 milvus::EntityRows rows;
@@ -1013,10 +1019,11 @@ curl --request POST \
     "data": [
         {"headline": "AI Breakthrough Enables Medical Diagnosis Advancement", "content": "Researchers announced a major breakthrough in AI-based medical diagnostics, enabling faster and more accurate detection of rare diseases.", "publish_date": "<unix timestamp of ~120 days ago>"}
     ]
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 5: Configure different decay rankers\{#step-5-configure-different-decay-rankers}
@@ -1040,7 +1047,7 @@ gaussian_ranker = Function(
         "function": "gauss",           # Gaussian/bell curve decay
         "origin": current_time,        # Current time as reference point
         "offset": 7 * 24 * 60 * 60,    # One week (full relevance)
-        "decay": 0.5,                  # Articles from two weeks ago have half relevance 
+        "decay": 0.5,                  # Articles from two weeks ago have half relevance
         "scale": 14 * 24 * 60 * 60     # Two weeks scale parameter
     }
 )
@@ -1055,7 +1062,7 @@ exponential_ranker = Function(
         "function": "exp",             # Exponential decay
         "origin": current_time,        # Current time as reference point
         "offset": 3 * 24 * 60 * 60,    # Shorter offset (3 days vs 7 days)
-        "decay": 0.3,                  # Steeper decay (0.3 vs 0.5) 
+        "decay": 0.3,                  # Steeper decay (0.3 vs 0.5)
         "scale": 10 * 24 * 60 * 60     # Different scale (10 days vs 14 days)
     }
 )
@@ -1198,7 +1205,7 @@ let linear_ranker = Function::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto current_time = std::time(nullptr);
 
 auto gaussian_ranker = std::make_shared<milvus::DecayRerank>("time_decay_gaussian");
@@ -1311,10 +1318,11 @@ gaussian_ranker='{
   "type": "Rerank",
   "inputFieldNames": ["publish_date"],
   "params": {"reranker": "decay", "function": "gauss", "origin": "<current unix timestamp>", "offset": 604800, "decay": 0.5, "scale": 1209600}
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 In the preceding code:
@@ -1404,7 +1412,7 @@ for days in [0, 3, 7, 10, 14, 21, 30, 60, 90]:
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Note: This visualization step uses Python matplotlib and is not applicable to milvus-sdk-cpp.
 ```
 
@@ -1433,11 +1441,12 @@ for days in [0, 3, 7, 10, 14, 21, 30, 60, 90]:
 ```
 
 </TabItem>
+
 </Tabs>
 
 Expected output:
 
-```plaintext
+```python
 === TIME DECAY EFFECT VISUALIZATION ===
 Days ago | Gaussian | Exponential | Linear
 -----------------------------------------
@@ -1546,7 +1555,7 @@ fn print_search_results(results: &[SingleResult], title: &str) {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 void PrintSearchResults(const milvus::SearchResponse& resp, const std::string& title) {
     std::cout << "\n=== " << title << " ===\n";
     std::time_t current_time = std::time(nullptr);
@@ -1644,6 +1653,7 @@ print_search_results() {
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 8: Compare standard vs. decay-based search\{#step-8-compare-standard-vs-decay-based-search}
@@ -1843,7 +1853,7 @@ let linear = client.search(search_req(linear_ranker.clone())?).await?;
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string query = "artificial intelligence advancements";
 
 auto build_req = [&](const milvus::FunctionPtr& ranker) {
@@ -2011,11 +2021,12 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 Expected output:
 
-```plaintext
+```python
 === SEARCH RESULTS WITHOUT DECAY RANKING ===
 1. AI Development Updates Released Yesterday
    Published: 2025-05-14 (1 days ago)
@@ -2231,7 +2242,7 @@ println!("Expected final score = Original x Decay: {:.4}", expected_score);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 int64_t days_ago = (current_time - publish_date) / (24 * 60 * 60);
 double decay_factor = days_ago <= 7 ? 1.0 : std::pow(0.5, (days_ago - 7) / 14.0);
 double expected_score = original_score * decay_factor;
@@ -2291,11 +2302,12 @@ if (gaussSingle is not null)
 ```
 
 </TabItem>
+
 </Tabs>
 
 Expected output:
 
-```plaintext
+```python
 === SCORE CALCULATION BREAKDOWN (GAUSSIAN DECAY) ===
 Item: Latest Deep Learning Models Show Remarkable Progress
   Published: 2025-04-30 (15 days ago)
@@ -2476,7 +2488,7 @@ let hybrid_exp = client.hybrid_search(hybrid_exp_req).await?;
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto function_score = std::make_shared<milvus::FunctionScore>();
 function_score->AddFunction(gaussian_ranker);
 milvus::SearchResponse response;
@@ -2617,15 +2629,16 @@ curl --request POST \
             {"name": "time_decay_gaussian", "type": "Rerank", "inputFieldNames": ["publish_date"], "params": {"reranker": "decay", "function": "gauss", "origin": "<current unix timestamp>", "offset": 604800, "decay": 0.5, "scale": 1209600}}
         ]
     }
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 Expected output:
 
-```plaintext
+```python
 === HYBRID SEARCH RESULTS WITH GAUSSIAN DECAY RANKING ===
 1. New AI Research Results Released This Week
    Published: 2025-05-10 (5 days ago)
@@ -2814,7 +2827,7 @@ for scale_days in [7, 14, 30] {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 for (int scale_days : {7, 14, 30}) {
     auto scaled_ranker = std::make_shared<milvus::DecayRerank>("time_decay_gaussian_" + std::to_string(scale_days));
     scaled_ranker->AddInputFieldName("publish_date");
@@ -2909,11 +2922,12 @@ foreach (int scaleDays in new[] { 7, 14, 30 })
 ```
 
 </TabItem>
+
 </Tabs>
 
 Expected output:
 
-```plaintext
+```python
 === PARAMETER VARIATION EXPERIMENT: SCALE ===
 
 === SEARCH WITH GAUSSIAN DECAY (SCALE = 7 DAYS) ===
@@ -3092,7 +3106,7 @@ for test_query in ["machine learning", "neural networks", "ethics in AI"] {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 for (const std::string& test_query : {"machine learning", "neural networks", "ethics in AI"}) {
     auto fs = std::make_shared<milvus::FunctionScore>();
     fs->AddFunction(gaussian_ranker);
@@ -3170,11 +3184,12 @@ foreach (string testQuery in new[] { "machine learning", "neural networks", "eth
 ```
 
 </TabItem>
+
 </Tabs>
 
 Expected output:
 
-```plaintext
+```python
 === TESTING QUERY: 'machine learning' WITH GAUSSIAN DECAY ===
 
 === TOP 4 RESULTS FOR 'machine learning' ===
@@ -3235,7 +3250,7 @@ Expected output:
 
 ## Conclusion\{#conclusion}
 
-Time-based ranking using decay functions in Milvus provides a powerful way to balance semantic relevance with recency. By configuring the appropriate decay function and parameters, you can create search experiences that highlight fresh content while still respecting semantic relevance.
+Time-based ranking using decay functions in Zilliz Cloud provides a powerful way to balance semantic relevance with recency. By configuring the appropriate decay function and parameters, you can create search experiences that highlight fresh content while still respecting semantic relevance.
 
 This approach is particularly valuable for:
 

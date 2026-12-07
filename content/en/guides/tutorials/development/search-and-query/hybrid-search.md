@@ -1,17 +1,18 @@
 ---
 title: "Multi-Vector Hybrid Search | Cloud"
 slug: /hybrid-search
-sidebar_label: "Hybrid Search"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "In many applications, an object can be searched by a rich set of information such as title and description, or with multiple modalities such as text, images, and audio. For example, a tweet with a piece of text and an image shall be searched if either the text or the image matches the semantic of the search query. Hybrid search enhances search experience by combining searches across these diverse fields. Zilliz Cloud supports this by allowing search on multiple vector fields, conducting several Approximate Nearest Neighbor (ANN) searches simultaneously. Multi-vector hybrid search is particularly useful if you want to search both text and images, multiple text fields that describe the same object, or dense and sparse vectors to improve search quality. | Cloud"
+description: "In many applications, an object can be searched by a rich set of information such as title and description, or with multiple modalities such as text, images, and audio. For example, a tweet with a piece of text and an image shall be searched if either the text or the image matches the semantic of the search query. Hybrid search enhances search experience by combining searches across these diverse fields. Milvus supports this by allowing search on multiple vector fields, conducting several Approximate Nearest Neighbor (ANN) searches simultaneously. Multi-vector hybrid search is particularly useful if you want to search both text and images, multiple text fields that describe the same object, or dense and sparse vectors to improve search quality. | Cloud"
 type: origin
-token: WTsmwWdgOiKnwpkdZdScp093njh
-sidebar_position: 9
 displayed_sidebar: default
+token: shared-hybrid-search
+sidebar_label: "Hybrid Search"
+sidebar_position: 9
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/multi-vector-search.md"
 
 ---
 
@@ -21,13 +22,13 @@ import TabItem from '@theme/TabItem';
 
 # Multi-Vector Hybrid Search
 
-In many applications, an object can be searched by a rich set of information such as title and description, or with multiple modalities such as text, images, and audio. For example, a tweet with a piece of text and an image shall be searched if either the text or the image matches the semantic of the search query. Hybrid search enhances search experience by combining searches across these diverse fields. Zilliz Cloud supports this by allowing search on multiple vector fields, conducting several Approximate Nearest Neighbor (ANN) searches simultaneously. Multi-vector hybrid search is particularly useful if you want to search both text and images, multiple text fields that describe the same object, or dense and sparse vectors to improve search quality. 
+In many applications, an object can be searched by a rich set of information such as title and description, or with multiple modalities such as text, images, and audio. For example, a tweet with a piece of text and an image shall be searched if either the text or the image matches the semantic of the search query. Hybrid search enhances search experience by combining searches across these diverse fields. Zilliz Cloud supports this by allowing search on multiple vector fields, conducting several Approximate Nearest Neighbor (ANN) searches simultaneously. Multi-vector hybrid search is particularly useful if you want to search both text and images, multiple text fields that describe the same object, or dense and sparse vectors to improve search quality.
 
-![Qx7UwgI6jhrku8bAxZqcYxZMnSe](https://zdoc-images.s3.us-west-2.amazonaws.com/Qx7UwgI6jhrku8bAxZqcYxZMnSe.png)
+![Hybrid Search Workflow](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/f4fb93cb6340101eeff81fb2e9fdd25fa44865ba7c5f93521928dcfb115574ac.png)
 
 The multi-vector hybrid search integrates different search methods or spans embeddings from various modalities:
 
-- **Sparse-Dense Vector Search**: [Dense Vector](./use-dense-vector) are excellent for capturing semantic relationships, while [Sparse Vector](./use-sparse-vector) are highly effective for precise keyword matching. Hybrid search combines these approaches to provide both a broad conceptual understanding and exact term relevance, thus improving search results. By leveraging the strengths of each method, hybrid search overcomes the limitations of indiviual approaches, offering better performance for complex queries. Here is more detailed [guide](https://milvus.io/docs/full_text_search_with_milvus.md) on hybrid retrieval that combines semantic search with full-text search.
+- **Sparse-Dense Vector Search**: [Dense Vector](./use-dense-vector) are excellent for capturing semantic relationships, while [Sparse Vector](./use-sparse-vector) are highly effective for precise keyword matching. Hybrid search combines these approaches to provide both a broad conceptual understanding and exact term relevance, thus improving search results. By leveraging the strengths of each method, hybrid search overcomes the limitations of indiviual approaches, offering better performance for complex queries. Here is more detailed [guide](./full-text-search) on hybrid retrieval that combines semantic search with full-text search.
 
 - **Multimodal Vector Search**: Multimodal vector search is a powerful technique that allows you to search across various data types, including text, images, audio, and others. The main advantage of this approach is its ability to unify different modalities into a seamless and cohesive search experience. For instance, in product search, a user might input a text query to find products described with both text and images. By combining these modalities through a hybrid search method, you can enhance search accuracy or enrich the search results.
 
@@ -49,7 +50,7 @@ The process of creating a collection involves three key steps: defining the coll
 
 ### Define schema\{#define-schema}
 
-For multi-vector hybrid search, we should define multiple vector fields within a collection schema. For details about the limits on the number of vector fields allowed in a collection, see [Zilliz Cloud Limits](./limits#fields). 
+For multi-vector hybrid search, we should define multiple vector fields within a collection schema. For details about the limits on the number of vector fields allowed in a collection, see [Zilliz Cloud Limits](./limits).
 
 This example incorporates the following fields into the schema:
 
@@ -61,9 +62,10 @@ This example incorporates the following fields into the schema:
 
 - `text_sparse`: Used to store sparse vectors of the texts. This field is of the data type `SPARSE_FLOAT_VECTOR`.
 
-- `image_dense`: Used to store dense vectors of the product images. This field is of the data type `FLOAT_VETOR` with a vector dimension of 512.
+- `image_dense`: Used to store dense vectors of the product images. This field is of the data type `FLOAT_VECTOR` with a vector dimension of 512.
 
-Since we will use the built-in BM25 algorithm to perform a full-text search on the text field, it is necessary to add the Milvus `Function` to the schema. For further details, please refer to [Full Text Search](./full-text-search).
+Since we will use the built-in BM25 algorithm to perform a full-text search on the text field, it is necessary to add the Zilliz Cloud `Function` to the schema. For further details, please refer to [Full Text Search](./full-text-search).
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -295,7 +297,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <random>
@@ -460,7 +462,6 @@ export schema='{
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 # Prerequisite: run `zilliz login` and select your cluster with `zilliz context set`.
 # Save the schema to a file and use it in the next step:
 cat > schema.json << 'EOF'
@@ -487,7 +488,9 @@ EOF
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ### Create index\{#create-index}
 
@@ -498,6 +501,9 @@ After defining the collection schema, the next step is to configure the vector i
 - `text_sparse_index`: an index of type`SPARSE_INVERTED_INDEX`with `BM25` metric type is used for the text sparse vector field.
 
 - `image_dense_index`: an index of type `AUTOINDEX` with `IP` metric type is created for the image dense vector field.
+
+You can choose other index types as necessary to best suit your needs and data types. For further information on the supported index types, please refer to the documentation on [available index types](https://milvus.io/docs/index-vector-fields.md).
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -609,7 +615,7 @@ let index_params = vec![
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<milvus::IndexDesc> indexes = {
     milvus::IndexDesc("text_dense", "text_dense_index", milvus::IndexType::AUTOINDEX, milvus::MetricType::IP),
     milvus::IndexDesc("text_sparse", "text_sparse_index", milvus::IndexType::SPARSE_INVERTED_INDEX, milvus::MetricType::BM25),
@@ -689,7 +695,6 @@ export indexParams='[
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 cat > indexes.json << 'EOF'
 [
   {"fieldName": "text_dense", "indexName": "text_dense_index", "indexType": "AUTOINDEX", "metricType": "IP"},
@@ -700,11 +705,14 @@ EOF
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ### Create collection\{#create-collection}
 
 Create a collection named `demo` with the collection schema and indexes configured in the previous two steps.
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -763,7 +771,7 @@ client.create_collection(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto status = client->CreateCollection(milvus::CreateCollectionRequest()
                                         .WithCollectionName("my_collection")
                                         .WithCollectionSchema(schema)
@@ -824,7 +832,6 @@ curl --request POST \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 cat > collection.json << 'EOF'
 {
   "collectionName": "my_collection",
@@ -853,7 +860,9 @@ zilliz collection create --body file://collection.json
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ## Insert data\{#insert-data}
 
@@ -870,6 +879,7 @@ This section inserts data into the `my_collection` collection based on the schem
 You may use the same or different models to generate dense embeddings for each field. In this example, the two dense embeddings have different dimensions, suggesting they were generated by different models. When defining each search later, be sure to use the corresponding model to generate the appropriate query embedding.
 
 Since this example uses the built-in BM25 function to generate sparse embeddings from the text field, you do not need to supply sparse vectors manually. However, if you opt not to use BM25, you must precompute and provide the sparse embeddings yourself.
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1036,7 +1046,7 @@ let res = client.insert(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto GenerateFloatVector = [](int dimension) {
     std::random_device rd;
     std::mt19937 ran(rd());
@@ -1133,12 +1143,13 @@ curl --request POST \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 zilliz vector insert --collection my_collection --body file://insert.json
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ## Perform Hybrid Search\{#perform-hybrid-search}
 
@@ -1148,7 +1159,7 @@ Hybrid Search is implemented by creating multiple `AnnSearchRequest` in the `hyb
 
 In addition, by configuring the `expr` parameter in an `AnnSearchRequest`, you can set the filtering conditions for your hybrid search. Please refer to [Filtered Search](./filtered-search) and [Filtering Explained](./filtering-overview).
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 In Hybrid Search, each `AnnSearchRequest` supports only one query data.
 
@@ -1161,6 +1172,7 @@ To demonstrate the capabilities of various search vector fields, we will constru
 - `text_sparse`for full-text search or keyword matching, focusing on exact word or phrase matches within the text.
 
 - `image_dense`for multimodal text-to-image search, to retrieve relevant product images based on the semantic content of the query.
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1288,7 +1300,7 @@ let reqs = vec![request_1, request_2, request_3];
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto query_text = "white headphones, quiet and comfortable";
 auto query_dense_vector = GenerateFloatVector(768);
 auto query_multimodal_vector = GenerateFloatVector(512);
@@ -1319,20 +1331,20 @@ const query_vector = generateDenseVector(768)
 const query_multimodal_vector = generateDenseVector(512)
 
 const search_param_1 = {
-    "data": query_vector, 
-    "anns_field": "text_dense", 
+    "data": query_vector,
+    "anns_field": "text_dense",
     "limit": 2
 }
 
 const search_param_2 = {
-    "data": query_text, 
-    "anns_field": "text_sparse", 
+    "data": query_text,
+    "anns_field": "text_sparse",
     "limit": 2
 }
 
 const search_param_3 = {
-    "data": query_multimodal_vector, 
-    "anns_field": "image_dense", 
+    "data": query_multimodal_vector,
+    "anns_field": "image_dense",
     "limit": 2
 }
 ```
@@ -1400,7 +1412,6 @@ export req='[
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 # Each sub-request is a JSON object in the --search array. Save it to a file:
 cat > search_requests.json << 'EOF'
 [
@@ -1412,15 +1423,18 @@ EOF
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 Given that the parameter `limit` is set to 2, each `AnnSearchRequest` returns 2 search results. In this example, 3 `AnnSearchRequest` instances are created, resulting in a total of 6 search results.
 
 ### Step 2: Configure a reranking strategy\{#step-2-configure-a-reranking-strategy}
 
-To merge and rerank the sets of ANN search results, selecting an appropriate reranking strategy is essential. Zilliz Cloud offers several types of reranking strategies. For more details on these reranking mechanisms, please refer to [Weighted Ranker](./reranking-weighted-reranker) or [RRF Ranker](./reranking-rrf). 
+To merge and rerank the sets of ANN search results, selecting an appropriate reranking strategy is essential. Zilliz Cloud offers several types of reranking strategies. For more details on these reranking mechanisms, please refer to [Weighted Ranker](./reranking-weighted-reranker) or [RRF Ranker](./reranking-rrf).
 
 In this example, since there is no particular emphasis on specific search queries, we will proceed with the RRFRanker strategy.
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1431,7 +1445,7 @@ ranker = Function(
     input_field_names=[], # Must be an empty list
     function_type=FunctionType.RERANK,
     params={
-        "reranker": "rrf", 
+        "reranker": "rrf",
         "k": 100  # Optional
     }
 )
@@ -1470,7 +1484,7 @@ let ranker = RRFRerank::new().k(100);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto ranker = std::make_shared<milvus::RRFRerank>(100);
 ```
 
@@ -1485,7 +1499,7 @@ const ranker = {
   type: FunctionType.RERANK,
   input_field_names: [],
   params: {
-      "reranker": "rrf", 
+      "reranker": "rrf",
       "k": 100
   },
 };
@@ -1525,18 +1539,20 @@ export ranker='{
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 cat > rerank.json << 'EOF'
 {"strategy": "rrf", "params": {"k": 100}}
 EOF
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ### Step 3: Perform a Hybrid Search\{#step-3-perform-a-hybrid-search}
 
 Before initiating a Hybrid Search, ensure that the collection is loaded. If any vector fields within the collection lack an index or are not loaded into memory, an error will occur upon executing the Hybrid Search method.
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1632,7 +1648,7 @@ for result in res.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::HybridSearchRequest()
                 .WithCollectionName("my_collection")
                 .AddSubRequest(std::make_shared<milvus::SubSearchRequest>(std::move(sub_req1)))
@@ -1730,18 +1746,216 @@ curl --request POST \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 zilliz vector hybrid-search --collection my_collection --body file://hybrid.json
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 The following is the output:
 
-```plaintext
+```text
 ["['id: 1, distance: 0.006047376897186041, entity: {}', 'id: 2, distance: 0.006422005593776703, entity: {}']"]
 ```
 
 With the `limit=2` parameter specified for the Hybrid Search, Zilliz Cloud will rerank the six results obtained from the three searches. Ultimately, they will return only the top two most similar results.
+
+## Advanced usage\{#advanced-usage}
+
+### Temporarily set a timezone for a hybrid search\{#temporarily-set-a-timezone-for-a-hybrid-search}
+
+If your collection has a `TIMESTAMPTZ` field, you can temporarily override the database or collection default timezone for a single operation by setting the `timezone` parameter in the hybrid search call. This controls how `TIMESTAMPTZ` values are displayed and compared during the operation.
+
+The value of `timezone` must be a valid [IANA time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) (for example, **Asia/Shanghai**, **America/Chicago**, or **UTC**). For details on how to use a `TIMESTAMPTZ` field, refer to [TIMESTAMPTZ Field](./use-timestamptz-field).
+
+The example below shows how to temporarily set a timezone for a hybrid search operation:
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+res = client.hybrid_search(
+    collection_name="my_collection",
+    reqs=reqs,
+    ranker=ranker,
+    limit=2,
+    # highlight-next-line
+    timezone="America/Havana",
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+List<AnnSearchReq> tzRequests = new ArrayList<>();
+tzRequests.add(AnnSearchReq.builder()
+        .vectorFieldName("text_dense")
+        .vectors(queryDenseVectors)
+        .params("{\"nprobe\": 10}")
+        .topK(2)
+        // highlight-next-line
+        .timezone("America/Havana")
+        .build());
+tzRequests.add(AnnSearchReq.builder()
+        .vectorFieldName("text_sparse")
+        .vectors(queryTexts)
+        .topK(2)
+        // highlight-next-line
+        .timezone("America/Havana")
+        .build());
+tzRequests.add(AnnSearchReq.builder()
+        .vectorFieldName("image_dense")
+        .vectors(queryMultimodalVectors)
+        .params("{\"nprobe\": 10}")
+        .topK(2)
+        // highlight-next-line
+        .timezone("America/Havana")
+        .build());
+
+HybridSearchReq tzHybridSearchReq = HybridSearchReq.builder()
+        .collectionName("my_collection")
+        .searchRequests(tzRequests)
+        .ranker(ranker)
+        .topK(2)
+        .build();
+
+SearchResp tzSearchResp = client.hybridSearch(tzHybridSearchReq);
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+tzRequest1 := milvusclient.NewAnnRequest("text_dense", 2, entity.FloatVector(queryVector)).
+    WithAnnParam(index.NewIvfAnnParam(10)).
+    // highlight-next-line
+    WithSearchParam("timezone", "America/Havana")
+
+tzRequest2 := milvusclient.NewAnnRequest("text_sparse", 2, queryText).
+    WithAnnParam(annParam).
+    // highlight-next-line
+    WithSearchParam("timezone", "America/Havana")
+
+tzRequest3 := milvusclient.NewAnnRequest("image_dense", 2, entity.FloatVector(queryMultimodalVector)).
+    WithAnnParam(index.NewIvfAnnParam(10)).
+    // highlight-next-line
+    WithSearchParam("timezone", "America/Havana")
+
+resultSets, err = client.HybridSearch(ctx, milvusclient.NewHybridSearchOption(
+    "my_collection",
+    2,
+    tzRequest1,
+    tzRequest2,
+    tzRequest3,
+).WithReranker(reranker))
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto tz_req1 = milvus::SubSearchRequest()
+                   .AddFloatVector(query_dense_vector)
+                   .WithAnnsField("text_dense")
+                   // highlight-next-line
+                   .WithTimezone("America/Havana")
+                   .WithLimit(2);
+tz_req1.AddExtraParam("nprobe", "10");
+
+auto tz_req2 = milvus::SubSearchRequest()
+                   .AddEmbeddedText(query_text)
+                   .WithAnnsField("text_sparse")
+                   // highlight-next-line
+                   .WithTimezone("America/Havana")
+                   .WithLimit(2);
+
+auto tz_req3 = milvus::SubSearchRequest()
+                   .AddFloatVector(query_multimodal_vector)
+                   .WithAnnsField("image_dense")
+                   // highlight-next-line
+                   .WithTimezone("America/Havana")
+                   .WithLimit(2);
+tz_req3.AddExtraParam("nprobe", "10");
+
+auto tz_request = milvus::HybridSearchRequest()
+                      .WithCollectionName("my_collection")
+                      .AddSubRequest(std::make_shared<milvus::SubSearchRequest>(std::move(tz_req1)))
+                      .AddSubRequest(std::make_shared<milvus::SubSearchRequest>(std::move(tz_req2)))
+                      .AddSubRequest(std::make_shared<milvus::SubSearchRequest>(std::move(tz_req3)))
+                      .WithRerank(ranker)
+                      .WithLimit(2);
+
+milvus::SearchResponse tz_response;
+status = client->HybridSearch(tz_request, tz_response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+res = await client.search({
+  collection_name: "my_collection",
+  data: [
+    { ...search_param_1, params: { "nprobe": 10, timezone: "America/Havana" } },
+    { ...search_param_2, params: { timezone: "America/Havana" } },
+    { ...search_param_3, params: { "nprobe": 10, timezone: "America/Havana" } },
+  ],
+  limit: 2,
+  rerank: rerank
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/hybrid_search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "my_collection",
+    "search": [
+        {
+            "data": [[0.3580376395471989, -0.6023495712049978, 0.18414012509913835, ...]],
+            "annsField": "text_dense",
+            "params": {"nprobe": 10, "timezone": "America/Havana"},
+            "limit": 2
+        },
+        {
+            "data": ["white headphones, quiet and comfortable"],
+            "annsField": "text_sparse",
+            "params": {"timezone": "America/Havana"},
+            "limit": 2
+        },
+        {
+            "data": [[0.015829865178701663, 0.5264158340734488, ...]],
+            "annsField": "image_dense",
+            "params": {"nprobe": 10, "timezone": "America/Havana"},
+            "limit": 2
+        }
+    ],
+    "rerank": {
+        "strategy": "rrf",
+        "params": {"k": 100}
+    },
+    "limit": 2
+}'
+```
+
+</TabItem>
+
+</Tabs>
 

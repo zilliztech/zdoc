@@ -1,17 +1,18 @@
 ---
 title: "Create an External Collection | BYOC"
 slug: /create-external-collection
-sidebar_label: "Create an External Collection"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "An external collection is a type of data collection in Zilliz Cloud that accesses data from external storage systems or database tables such as AWS S3 and Iceberg without copying it into Zilliz Cloud. It acts as a query layer over data lakes while maintaining compatibility with Zilliz Cloud query interfaces. | BYOC"
+description: "An external collection is a type of data collection in Milvus that accesses data from external storage systems or database tables such as AWS S3 and Iceberg without copying it into Milvus. It acts as a query layer over data lakes while maintaining compatibility with Milvus query interfaces. | BYOC"
 type: origin
-token: RsGAwmgAYiE6fgkOiokcijsBnEg
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-create-external-collection
+sidebar_label: "Create an External Collection"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/collections/create-an-external-collection.md"
 
 ---
 
@@ -23,29 +24,28 @@ import TabItem from '@theme/TabItem';
 
 An external collection is a type of data collection in Zilliz Cloud that accesses data from external storage systems or database tables such as AWS S3 and Iceberg without copying it into Zilliz Cloud. It acts as a query layer over data lakes while maintaining compatibility with Zilliz Cloud query interfaces.
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
-You can create an external collection only in a Lake-Search database. Support for creating external collections in serving Dedicated clusters is coming soon.
+This feature requires Storage V3. For enablement instructions and compatibility considerations, see [Storage V3](https://milvus.io/docs/storage-v3.md).
 
 </Admonition>
 
+
 ## Overview\{#overview}
 
-In a typical AI data pipeline, users may already have stored their data in Parquet or other formats on their storage system, such as AWS S3. To make Zilliz Cloud consume this externally stored data, users usually need to import it into Zilliz Cloud's own storage using Extract-Transform-Load (ETL) pipelines. 
+In a typical AI data pipeline, users may already have stored their data in Parquet or other formats on their storage system, such as AWS S3. To make Zilliz Cloud consume this externally stored data, users usually need to import it into Zilliz Cloud' own storage using Extract-Transform-Load (ETL) pipelines.
 
 This bring-your-data-to-Zilliz Cloud workflow creates redundant data that is hard to synchronize and adds to the engineering maintenance burden to ensure data consistency.
 
-![YQXWwPQ3vheYa4b8398cWoPNnyN](https://zdoc-images.s3.us-west-2.amazonaws.com/YQXWwPQ3vheYa4b8398cWoPNnyN.png)
+![Bring data to compute workflow](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/7cc29fe0e24e7e4313f0f2e6b8d55154b90e5428eab22a3cab66921df045f361.png)
 
 To resolve these issues, Zilliz Cloud delivers external collections that let you access your externally stored data from Zilliz Cloud without worrying about data synchronization and ETL pipelines.
 
-![Q6F4wtcd2h3PnKbnMxncw3urn3f](https://zdoc-images.s3.us-west-2.amazonaws.com/Q6F4wtcd2h3PnKbnMxncw3urn3f.png)
+![Bring compute to data workflow](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/8d7e054b57e9071441af433351aeb032e3932f76d58f8f242d9d8a32945224dd.png)
 
-Once created, an external collection can access your data directly and keep it in the same place where you store it. In the background, Zilliz Cloud creates manifest files to record the mappings between the Zilliz Cloud metadata and the rows in external data files. After the manifest files are ready, you can create indexes in the external collection as you would in any managed collection. 
+Once created, an external collection can access your data directly and keep it in the same place where you store it. In the background, Zilliz Cloud creates manifest files to record the mappings between the Zilliz Cloud metadata and the rows in external data files. After the manifest files are ready, you can create indexes in the external collection as you would in any managed collection.
 
 When your data changes, manually triggering a sub-second refresh updates the metadata, keeping Zilliz Cloud always up to date.
-
-External collections are available in the databases for Lake-Search.
 
 ## Step 1: Create schema\{#step-1-create-schema}
 
@@ -53,7 +53,7 @@ As with creating a managed collection, you also need to create a schema before c
 
 ### Preparation\{#preparation}
 
-- You have obtained an **API key** with sufficient permissions . Username:password tokens are not accepted.
+- You have obtained an **API key** with sufficient permissions  (read/write on the target and read on the source for cross-cluster sources). Username:password tokens are not accepted.
 
     For details, refer to [API Keys](./manage-api-keys).
 
@@ -62,6 +62,10 @@ As with creating a managed collection, you also need to create a schema before c
     For details, refer to [AWS](./integrate-with-aws-s3), [GCP](./integrate-with-gcp), and [Azure](./integrate-with-azure-blob-storage) docs.
 
     For details, refer to [External Volumes](./external-volume).
+
+- For a collection from another dedicated cluster, the source is a regular collection (not another external collection) on **a dedicated cluster compatible with Milvus v3.0.x** in the **same project and region** as the target, and the target is a database for Search in Lake-Search accessed through the project endpoint with a query cluster.
+
+- Cross-cluster sources (`milvus://`) are available through SDKs and the RESTful API only in the current release — the console does not support this source type yet. Cloud providers: **AWS regions are supported.**
 
 ### Support data sources\{#support-data-sources}
 
@@ -90,11 +94,25 @@ Zilliz Cloud supports the following data sources, and you should provide the cor
     }
     ```
 
+- `milvus-table`
+
+    Set `external_source` to a `milvus://` URI. On Zilliz Cloud, `external_source` accepts two schemes: `volume://<volume_name>/<path>` and `milvus://<instance_id>/<db_name>/<collection_name>`. The `milvus://` scheme points to a collection on another dedicated cluster compatible with Milvus v3.0.x in the same project and region. The scheme must be lowercase, all three segments are required (including `default` as the database name), and a single trailing slash is tolerated.
+
+    For this source, `external_spec` is optional. If you omit it or its `format` field, the format defaults to `milvus-table`. For details, refer to [Use a Collection from a Serving Cluster as Data Source](./use-collection-from-a-dedicated-cluster-as-data-source).
+
 ### Set up schema\{#set-up-schema}
 
 Once you have an external volume containing the target data files, create the schema to map collection columns to Parquet files (`parquet`), a lance table (`lance-table`), an Iceberg table (`iceberg-table`), or Vortex files of the 0.56.0 format (`vortex`).
 
-<Admonition type="info" title="Notes">
+For a cross-cluster source, set `external_source` to a `milvus://` URI instead. The `external_spec` parameter is optional for such a source; if you omit it or its `format` field, the format defaults to `milvus-table`. The `snapshot_id` and `extfs` settings do not apply to `milvus://` sources.
+
+<NextChannel action="include">
+
+If the source collection has StructArray fields, the target external collection can project a subset of the source Struct subfields. This covers a NULL StructArray value in the source row, empty subfield arrays, null values in individual Struct elements (element-nullable subfields), and nested Array subfields inside the Struct.
+
+</NextChannel>
+
+<Admonition type="info" icon="📘" title="Notes">
 
 The external source should end with a forward slash (/) to indicate this is a folder.
 
@@ -149,7 +167,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::CollectionSchema schema;
 schema.SetEnableDynamicField(false);
 schema.SetExternalSource("volume://my_volume/path/to/a/folder/");
@@ -194,6 +212,7 @@ export fields='[
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 2: Add fields\{#step-2-add-fields}
@@ -310,7 +329,7 @@ let schema = schema
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema.AddField(milvus::FieldSchema("product_id", milvus::DataType::INT64, "").WithExternalField("id"));
 schema.AddField(milvus::FieldSchema("product_name", milvus::DataType::VARCHAR, "").WithMaxLength(512).WithExternalField("name"));
 schema.AddField(milvus::FieldSchema("embedding", milvus::DataType::FLOAT_VECTOR, "").WithDimension(768).WithExternalField("vector"));
@@ -341,17 +360,19 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
+
+<Admonition type="info" icon="📘" title="Notes">
+
+- In addition to top-level fields, an external collection can include StructArray fields whose elements are read from a Struct or list-of-Structs column in the external data source. For details, see [Use a StructArray field in an external collection](./create-struct-array#use-a-structarray-field-in-an-external-collection-or-milvus-307).
+- The dynamic field is available only in external collections that use the `milvus-table` format, where the hidden `$meta` column is supplied by the source snapshot. Enabling the dynamic field in an external collection with any other format fails. For details, see [Enable Dynamic Field](./enable-dynamic-field).
+
+</Admonition>
 
 ## Step 3: Create a collection\{#step-3-create-a-collection}
 
 After adding all the fields to the schema, you can create the external collection.
-
-<Admonition type="info" title="Notes">
-
-You can create external collections in a database at the project level, which is usually associated with a Lake-Search.
-
-</Admonition>
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -362,8 +383,8 @@ import time
 
 # connect the database
 client = MilvusClient(
-    uri="https://{project-id}.{region}.vectordb.zillizcloud.com",
-    token="YOUR_API_KEY"
+    uri="YOUR_CLUSTER_ENDPOINT",
+    token="YOUR_CLUSTER_TOKEN"
 )
 
 client.use_database(
@@ -398,8 +419,8 @@ import io.milvus.v2.service.utility.response.RefreshExternalCollectionResp;
 import java.util.concurrent.TimeUnit;
 
 ConnectConfig connectConfig = ConnectConfig.builder()
-        .uri("https://{project-id}.{region}.vectordb.zillizcloud.com")
-        .token("YOUR_API_KEY")
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .token("YOUR_CLUSTER_TOKEN")
         .build();
 MilvusClientV2 client = new MilvusClientV2(connectConfig);
 client.useDatabase("my_database");
@@ -427,8 +448,8 @@ import (
 
 ctx, cancel := context.WithCancel(context.Background())
 defer cancel()
-milvusAddr := "https://{project-id}.{region}.vectordb.zillizcloud.com"
-token := "YOUR_API_KEY"
+milvusAddr := "YOUR_CLUSTER_ENDPOINT"
+token := "YOUR_CLUSTER_TOKEN"
 client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
     Address: milvusAddr,
     APIKey: token,
@@ -460,8 +481,8 @@ use serde_json::json;
 
 let client = ClientV2::new(
     &ConnectConfig::new()
-        .uri("https://{project-id}.{region}.vectordb.zillizcloud.com")
-        .token("YOUR_API_KEY"),
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .token("YOUR_CLUSTER_TOKEN"),
 )
 .await?;
 
@@ -481,14 +502,14 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <thread>
 #include <chrono>
 
 auto client = milvus::MilvusClientV2::Create();
-auto status = client->Connect(milvus::ConnectParam("https://{project-id}.{region}.vectordb.zillizcloud.com", "YOUR_API_KEY"));
+auto status = client->Connect(milvus::ConnectParam("YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"));
 status = client->UseDatabase("my_database");
 status = client->CreateCollection(milvus::CreateCollectionRequest()
     .WithCollectionName("test_collection")
@@ -503,8 +524,8 @@ status = client->CreateCollection(milvus::CreateCollectionRequest()
 import { MilvusClient } from "@zilliz/milvus2-sdk-node";
 
 const client = new MilvusClient({
-    address: "https://{project-id}.{region}.vectordb.zillizcloud.com",
-    token: "YOUR_API_KEY",
+    address: "YOUR_CLUSTER_ENDPOINT",
+    token: "YOUR_CLUSTER_TOKEN",
 });
 
 await client.useDatabase({ db_name: "my_database" });
@@ -522,8 +543,8 @@ await client.createCollection({
 <TabItem value='bash'>
 
 ```bash
-export PROJECT_ENDPOINT='https://{project-id}.{region}.vectordb.zillizcloud.com'
-export TOKEN='YOUR_API_KEY'
+export PROJECT_ENDPOINT='YOUR_CLUSTER_ENDPOINT'
+export TOKEN='YOUR_CLUSTER_TOKEN'
 
 curl --request POST \
 --url "${PROJECT_ENDPOINT}/v2/vectordb/collections/create" \
@@ -537,11 +558,12 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 4: Create indexes\{#step-4-create-indexes}
 
-You can create indexes for external collection columns as you do in managed collections.
+You can create indexes for external collection fields as you do in managed collections.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -646,7 +668,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::CreateIndexRequest indexRequest;
 indexRequest.WithDatabaseName("my_database");
 indexRequest.WithCollectionName("test_collection");
@@ -706,6 +728,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 5: Refresh data\{#step-5-refresh-data}
@@ -836,7 +859,7 @@ loop {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::RefreshExternalCollectionRequest refreshRequest;
 refreshRequest.WithDatabaseName("my_database");
 refreshRequest.WithCollectionName("test_collection");
@@ -895,29 +918,37 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 The refresh operation is asynchronous, so you need to set up an iteration to monitor its progress.
 
-If you use the RESTful API, check the progress of a refresh job with [Describe External Collection Refresh Job](/reference/restful/describe-external-collection-refresh-job-v2), or list the refresh jobs with [List External Collection Refresh Jobs](/reference/restful/list-external-collection-refresh-jobs-v2).
-
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 - The refresh operation scans the metadata of the data files and generates the manifest files accordingly. It usually takes 150-250 ms.
 
-- The manifest files record the mapping between the metadata in Milvus and the rows in external files.
+- The manifest files record the mapping between the metadata in Zilliz Cloud and the rows in external files.
 
 - If there is an update to your source data, you need to manually call refresh again to keep Zilliz Cloud up to date.
 
 - A refresh that requires removing all active metadata without any insertions results in a denial.
 
-- For external collections in a database for Lake-Search, you do not need to load and release them manually.
-
 </Admonition>
+
+## Troubleshooting\{#troubleshooting}
+
+The following table lists the errors you may encounter when you create or refresh an external collection whose source is a collection on another dedicated cluster (`milvus://`), and how to resolve them.
+
+| Scenario | Error message | Resolution |
+| --- | --- | --- |
+| Malformed URI or missing segment | `invalid external_source: external_source must be milvus://<instance_id>/<db_name>/<collection_name>` | Correct the URI so that it includes all three segments. |
+| Source instance does not exist, or you lack read permission on it | `Source cluster <id> does not exist or you do not have permission to read it.` | Check the instance ID and the permissions of your API key. |
+| Source collection does not exist | `Source collection <name> on cluster <id> is unavailable: ... collection not found ...` | Check the database name and the collection name. |
+| Format conflict | `external_spec.format must be "milvus-table" (or omitted) for a milvus:// source, got "parquet"` | Omit `external_spec`, or set its `format` to `milvus-table`. |
+| Concurrent refresh | `Refresh job <id> is already in progress for collection <name>; wait for it to complete before refreshing again.` | Wait for the current refresh job to complete. |
 
 ## Follow-ups\{#follow-ups}
 
 Once you have refreshed the external collection, you can  perform similarity searches and queries in the external collection as you would in any managed collection, except that collections in a database for Lake-Search must be attached to a Lake-Search for searches and queries. For details, refer to [Create a Lake-Search Cluster](./create-lake-search-cluster) and its sibling pages.
 
 Before conducting DQL operations, such as search, query, get, and hybrid search, you need to create a session to attach the compute resources of a Lake-Search. For details, refer to [Lake-Search DQL Operations](./dql-sessions-external-collection).
-

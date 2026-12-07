@@ -1,27 +1,27 @@
 ---
 title: "Filtering Explained | BYOC"
 slug: /filtering-overview
-sidebar_label: "Overview"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud provides powerful filtering capabilities that enable precise querying of your data. Filter expressions allow you to select entities based on field values and refine search results with different conditions. This guide explains how to use filter expressions in Zilliz Cloud clusters, with examples focused on query operations. You can also apply these filters in search and delete requests. | BYOC"
+description: "Filter expressions select entities using conditions on supported fields. This guide introduces Milvus filter operators and links to their supported types, version requirements, and examples. | BYOC"
 type: origin
-token: AIb1wNAE3iiKVSk8MHAcVA4QnJb
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-filtering-overview
+sidebar_label: "Overview"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/boolean/boolean.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Filtering Explained
 
-Zilliz Cloud provides powerful filtering capabilities that enable precise querying of your data. Filter expressions allow you to select entities based on field values and refine search results with different conditions. This guide explains how to use filter expressions in Zilliz Cloud clusters, with examples focused on query operations. You can also apply these filters in search and delete requests.
+Filter expressions select entities using conditions on supported fields. This guide introduces filter expressions, with examples focused on query operations. For each operator's supported types, version requirements, and usage, follow the links below.
 
 ## Basic operators\{#basic-operators}
 
@@ -29,15 +29,15 @@ Zilliz Cloud supports several basic operators for filtering data:
 
 - **Comparison Operators**: `==`, `!=`, `>`, `<`, `>=`, and `<=` allow filtering based on numeric or text fields.
 
-- **Range and pattern filters**: `IN`, `LIKE`, `=~`, and `!~` match values, wildcard patterns, or regex patterns. For details about string patterns, refer to [Pattern Matching](https://milvus.io/docs/pattern-matching.md).
+- **Range and pattern filters**: `IN`, `LIKE`, `=~`, and `!~` match values, wildcard patterns, or regex patterns. For details about string patterns, refer to [Pattern Matching](./pattern-match).
 
 - **Arithmetic Operators**: `+`, `-`, `*`, `/`, `%`, and `**` are used for calculations involving numeric fields.
 
-- **Bitwise Operators**: In  and later, `&`, `|`, and `^` filter integer fields that encode multiple flags, such as permissions or status bits. For details, refer to [Basic Operators](https://milvus.io/docs/basic-operators.md#Bitwise-operators).
+- **Bitwise Operators**: In Zilliz Cloud 3.0.0 and later, `&`, `|`, and `^` filter integer fields that encode multiple flags, such as permissions or status bits. For details, refer to [Basic Operators](./basic-filtering-operators#bitwise-operators-or-milvus-300).
 
 - **Logical Operators**: `AND`, `OR`, and `NOT` combine multiple conditions into complex expressions.
 
-- **IS NULL and IS NOT NULL Operators**: Use `IS NULL` to select entities whose field value is NULL, or `IS NOT NULL` to select entities whose field value is non-NULL. These operators support scalar fields.  For supported types, syntax, and examples, refer to [IS NULL and IS NOT NULL operators](./basic-filtering-operators#is-null-and-is-not-null-operators).
+- **IS NULL and IS NOT NULL Operators**: Select entities based on whether a field is NULL or non-NULL. For scalar and vector field support, version requirements, and examples, refer to [Basic Operators](./basic-filtering-operators#is-null-and-is-not-null-operators).
 
 ### Example: Filtering by Color\{#example-filtering-by-color}
 
@@ -78,7 +78,7 @@ let filter = "color in [\"red\", \"green\", \"blue\"]";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string filter = "color in [\"red\", \"green\", \"blue\"]";
 ```
 
@@ -107,6 +107,7 @@ filter='color in ["red", "green", "blue"]'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Example: Filtering by Permission Bits\{#example-filtering-by-permission-bits}
@@ -148,7 +149,7 @@ let filter = "(permissions & 4) == 4";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string filter = "(permissions & 4) == 4";
 ```
 
@@ -177,6 +178,7 @@ filter='(permissions & 4) == 4'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Example: Filtering by Regex Pattern\{#example-filtering-by-regex-pattern}
@@ -218,7 +220,7 @@ let filter = "message =~ \"E[0-9]{4}\"";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string filter = "message =~ \"E[0-9]{4}\"";
 ```
 
@@ -247,9 +249,10 @@ filter='message =~ "E[0-9]{4}"'
 ```
 
 </TabItem>
+
 </Tabs>
 
-Regex filters use substring matching. To require the entire field value to match the pattern, add `^` and `$` anchors. For details, refer to [Pattern Matching](https://milvus.io/docs/pattern-matching.md).
+Regex filters use substring matching. To require the entire field value to match the pattern, add `^` and `$` anchors. For details, refer to [Pattern Matching](./pattern-match).
 
 ### Example: Filtering JSON Fields\{#example-filtering-json-fields}
 
@@ -290,7 +293,7 @@ let filter = "product[\"model\"] == \"JSN-087\" AND product[\"price\"] < 1850";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string filter = "product[\"model\"] == \"JSN-087\" AND product[\"price\"] < 1850";
 ```
 
@@ -319,6 +322,7 @@ filter='product["model"] == "JSN-087" AND product["price"] < 1850'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Example: Filtering Array Fields\{#example-filtering-array-fields}
@@ -360,7 +364,7 @@ let filter = "history_temperatures[10] > 23";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string filter = "history_temperatures[10] > 23";
 ```
 
@@ -389,9 +393,10 @@ filter='history_temperatures[10] > 23'
 ```
 
 </TabItem>
+
 </Tabs>
 
-For more information on these basic operators, refer to [Basic Operators](https://milvus.io/docs/basic-operators.md).
+For more information on these basic operators, refer to [Basic Operators](./basic-filtering-operators).
 
 ## Filter expression templates\{#filter-expression-templates}
 
@@ -399,7 +404,9 @@ When filtering using CJK characters, processing can be more complex due to their
 
 Zilliz Cloud introduces filter expression templating to optimize performance when working with CJK characters. By separating dynamic values from the filter expression, the query engine handles parameter insertion more efficiently.
 
-To find individuals over the age of `25` living in either `"北京"` (Beijing) or `"上海"` (Shanghai), use the following template expression:
+### Example\{#example}
+
+To find individuals over the age of 25 living in either "北京" (Beijing) or "上海" (Shanghai), use the following template expression:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -436,7 +443,7 @@ let filter = "age > 25 AND city IN ['北京', '上海']";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string filter = "age > 25 AND city IN ['北京', '上海']";
 ```
 
@@ -465,6 +472,7 @@ filter="age > 25 AND city IN ['北京', '上海']"
 ```
 
 </TabItem>
+
 </Tabs>
 
 To improve performance, use this variation with parameters:
@@ -521,7 +529,7 @@ let filter_templates: HashMap<String, FilterTemplateValue> = HashMap::from([
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string filter = "age > {age} AND city in {city}";
 std::unordered_map<std::string, nlohmann::json> filterTemplates = {
     {"age", 25},
@@ -563,6 +571,7 @@ filter_params='{"age": 25, "city": ["北京", "上海"]}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 This approach reduces parsing overhead and improves query speed. For more information, see [Filter Templating](./filtering-templating).
@@ -575,7 +584,7 @@ Zilliz Cloud provides advanced filtering operators for specific data types, such
 
 Zilliz Cloud offers advanced operators for querying JSON fields, enabling precise filtering within complex JSON structures:
 
-**`JSON_CONTAINS(identifier, jsonExpr)`**: Checks if a JSON expression exists in the field.
+`JSON_CONTAINS(identifier, jsonExpr)`: Checks if a JSON expression exists in the field.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -616,7 +625,7 @@ let filter = "json_contains(tags, \"sale\")";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // JSON data: {"tags": ["electronics", "sale", "new"]}
 std::string filter = "json_contains(tags, \"sale\")";
 ```
@@ -649,9 +658,10 @@ filter='json_contains(tags, "sale")'
 ```
 
 </TabItem>
+
 </Tabs>
 
-**`JSON_CONTAINS_ALL(identifier, jsonExpr)`**: Ensures all elements of the JSON expression are present.
+`JSON_CONTAINS_ALL(identifier, jsonExpr)`: Ensures all elements of the JSON expression are present.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -692,7 +702,7 @@ let filter = "json_contains_all(tags, [\"electronics\", \"sale\", \"new\"])";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // JSON data: {"tags": ["electronics", "sale", "new", "discount"]}
 std::string filter = "json_contains_all(tags, [\"electronics\", \"sale\", \"new\"])";
 ```
@@ -725,9 +735,10 @@ filter='json_contains_all(tags, ["electronics", "sale", "new"])'
 ```
 
 </TabItem>
+
 </Tabs>
 
-**`JSON_CONTAINS_ANY(identifier, jsonExpr)`**: Filters for entities where at least one element exists in the JSON expression.
+`JSON_CONTAINS_ANY(identifier, jsonExpr)`: Filters for entities where at least one element exists in the JSON expression.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -768,7 +779,7 @@ let filter = "json_contains_any(tags, [\"electronics\", \"new\", \"clearance\"])
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // JSON data: {"tags": ["electronics", "sale", "new"]}
 std::string filter = "json_contains_any(tags, [\"electronics\", \"new\", \"clearance\"])";
 ```
@@ -801,6 +812,7 @@ filter='json_contains_any(tags, ["electronics", "new", "clearance"])'
 ```
 
 </TabItem>
+
 </Tabs>
 
 For more details on JSON operators, refer to [JSON Operators](./json-filtering-operators).
@@ -809,7 +821,7 @@ For more details on JSON operators, refer to [JSON Operators](./json-filtering-o
 
 Zilliz Cloud provides advanced filtering operators for array fields, such as `ARRAY_CONTAINS`, `ARRAY_CONTAINS_ALL`, `ARRAY_CONTAINS_ANY`, and `ARRAY_LENGTH`, which allow fine-grained control over array data:
 
-**`ARRAY_CONTAINS`**: Filters entities containing a specific element.
+`ARRAY_CONTAINS`: Filters entities containing a specific element.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -846,7 +858,7 @@ let filter = "ARRAY_CONTAINS(history_temperatures, 23)";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string filter = "ARRAY_CONTAINS(history_temperatures, 23)";
 ```
 
@@ -875,9 +887,10 @@ filter='ARRAY_CONTAINS(history_temperatures, 23)'
 ```
 
 </TabItem>
+
 </Tabs>
 
-**`ARRAY_CONTAINS_ALL`**: Filters entities where all elements in a list are present.
+`ARRAY_CONTAINS_ALL`: Filters entities where all elements in a list are present.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -914,7 +927,7 @@ let filter = "ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string filter = "ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])";
 ```
 
@@ -943,9 +956,10 @@ filter='ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])'
 ```
 
 </TabItem>
+
 </Tabs>
 
-**`ARRAY_CONTAINS_ANY`**: Filters entities containing any element from the list.
+`ARRAY_CONTAINS_ANY`: Filters entities containing any element from the list.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -982,7 +996,7 @@ let filter = "ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string filter = "ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])";
 ```
 
@@ -1011,9 +1025,10 @@ filter='ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])'
 ```
 
 </TabItem>
+
 </Tabs>
 
-**`ARRAY_LENGTH`**: Filters based on the length of the array.
+`ARRAY_LENGTH`: Filters based on the length of the array.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1050,7 +1065,7 @@ let filter = "ARRAY_LENGTH(history_temperatures) < 10";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string filter = "ARRAY_LENGTH(history_temperatures) < 10";
 ```
 
@@ -1079,6 +1094,7 @@ filter='ARRAY_LENGTH(history_temperatures) < 10'
 ```
 
 </TabItem>
+
 </Tabs>
 
 For more details on array operators, see [ARRAY Operators](./array-filtering-operators).
@@ -1103,7 +1119,7 @@ Zilliz Cloud uses Tantivy to support inverted indexing and term-based text searc
 
 1. **Indexing**: Creates an inverted index mapping unique tokens to documents.
 
-For more details, refer to Text Match.
+For more details, refer to [Text Match](./text-match).
 
 #### `PHRASE_MATCH` operator\{#phrasematch-operator}
 

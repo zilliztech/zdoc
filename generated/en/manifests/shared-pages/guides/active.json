@@ -1075,6 +1075,414 @@
       "feishu_aliases": [],
       "anchors": {},
       "activated_in": "44283079178"
+    },
+    {
+      "page": "search-aggregation",
+      "record": "recvqUTMkZiY2l",
+      "feishu_token": "Fighwx5zFiwaoIkV4q5cAJ1enDg",
+      "feishu_aliases": [
+        "Fighwx5zFiwaoIkV4q5cAJ1enDg",
+        "VpBXd70zuoEq2Cx7KIJcJz7Zn7c"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "primary-key-search",
+      "record": "recvlPpckk8KSE",
+      "feishu_token": "U7OvwHP3AiUWlckzIEKclLQQnPr",
+      "feishu_aliases": [
+        "BaAKdUcdQoP31ExwJElcxebGn5W",
+        "U7OvwHP3AiUWlckzIEKclLQQnPr"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "hybrid-search",
+      "record": "recvlPpfgtNVit",
+      "feishu_token": "WTsmwWdgOiKnwpkdZdScp093njh",
+      "feishu_aliases": [
+        "KNoHdUgnPoTXm6xmvb3c0KF6ndc",
+        "WTsmwWdgOiKnwpkdZdScp093njh"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "filtering-overview",
+      "record": "recvlPplVKsYq2",
+      "feishu_token": "AIb1wNAE3iiKVSk8MHAcVA4QnJb",
+      "feishu_aliases": [
+        "AIb1wNAE3iiKVSk8MHAcVA4QnJb",
+        "JyDedHtZSoO8okxbPQMciWQbnWe"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "geometry-operators",
+      "record": "recvlPqcKatSkR",
+      "feishu_token": "SOgiwzPxpisy8MkhtuecZqFbnaf",
+      "feishu_aliases": [
+        "BbhPdw9szof0xvxRZSVc9wyPn2b",
+        "SOgiwzPxpisy8MkhtuecZqFbnaf"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "membership-match",
+      "record": "reczz28R4unn2WlF",
+      "feishu_token": "DgbMwHFLlif3mGksDKCcXf51nje",
+      "feishu_aliases": [
+        "DgbMwHFLlif3mGksDKCcXf51nje",
+        "DhyadkltWoVOafxFgsDcKBLbnph"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "text-highlighter",
+      "record": "recvlPqIyOuZZ4",
+      "feishu_token": "BJCjwpj8JizP0nkI11uci1pPndh",
+      "feishu_aliases": [
+        "BJCjwpj8JizP0nkI11uci1pPndh",
+        "HAr1d9yVroaasfx3TElctcEHnUc"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "phrase-match",
+      "record": "recvlPqMlqof4j",
+      "feishu_token": "O2YiwLai5iSjT1k1WEsc06E8nEe",
+      "feishu_aliases": [
+        "HnlDdJ3TJoIrUvxCiPwcc3aknLg",
+        "O2YiwLai5iSjT1k1WEsc06E8nEe"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "elasticsearch-queries-to-milvus",
+      "record": "recvlPqRV02Ocr",
+      "feishu_token": "OFl9wHXpriM8aEkoONScpU1lnIf",
+      "feishu_aliases": [
+        "OFl9wHXpriM8aEkoONScpU1lnIf",
+        "X5QUdj2puoAhyOx5Q98cgrJbnIc"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "use-mmap",
+      "record": "recvlPriYLnOoh",
+      "feishu_token": "P3wrwSMNNihy8Vkf9p6cTsWYnTb",
+      "feishu_aliases": [
+        "HWJGdNFCHo0LaZxPR37caMa5nBg",
+        "P3wrwSMNNihy8Vkf9p6cTsWYnTb"
+      ],
+      "anchors": {
+        "GqKTdMgL5omergxkMjEclm0UnSf": "global-mmap-strategy",
+        "VRXldDC3VoEnNwxmcAkcZcQSnhb": "collection-specific-mmap-settings"
+      },
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "consistency-level",
+      "record": "recvlPrnjnrwFM",
+      "feishu_token": "Xx9EwWtekinLZfkWKqic37dDnFb",
+      "feishu_aliases": [
+        "WOFEd8zMuo8DAhxAX4ecxiOgnNh",
+        "Xx9EwWtekinLZfkWKqic37dDnFb"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "search-metrics-explained",
+      "record": "recvlPrpvjFzu9",
+      "feishu_token": "EOxmwUDxMiy2cpkOfIsc1dYzn4c",
+      "feishu_aliases": [
+        "EOxmwUDxMiy2cpkOfIsc1dYzn4c",
+        "HHaZdtBvZopJB6x0zL5cYKMwnqf"
+      ],
+      "anchors": {
+        "Y4gMd7WHVo2HjnxaEzZcBvXynrO": "cosine-similarity",
+        "AUSadcpaLoacolxqFT1ciY9Onnh": "inner-product-ip",
+        "ZpVhdk5C4oaNJpxv6z7cmcdXnhh": "euclidean-distance-l2"
+      },
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "create-external-collection",
+      "record": "recvlPs65wqwyk",
+      "feishu_token": "RsGAwmgAYiE6fgkOiokcijsBnEg",
+      "feishu_aliases": [
+        "RsGAwmgAYiE6fgkOiokcijsBnEg",
+        "Z7JXd1gcWoosPgxs9jxc79denEg"
+      ],
+      "anchors": {
+        "Syh3dtrRHojDFexIkG1coq9inPg": "step-5-refresh-data",
+        "VR2IdJLLpoBWvYx8W5YcQdbAnIh": "support-data-sources"
+      },
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "schema-explained",
+      "record": "recvlPsV5bHaSt",
+      "feishu_token": "Vs4YwNnvzitoQ8kunlGcWMJInbf",
+      "feishu_aliases": [
+        "Fjuud4io6oifNZxpoJjclHT2nyb",
+        "Vs4YwNnvzitoQ8kunlGcWMJInbf"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "use-text-field",
+      "record": "recvlPt8LaurJX",
+      "feishu_token": "GBynwwkyBihIHukvJXfc76dMnth",
+      "feishu_aliases": [
+        "GBynwwkyBihIHukvJXfc76dMnth",
+        "VMAudsNdxozJ5NxqYZDcejlgnZf"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "use-geometry-field",
+      "record": "recvlPtlO4t2zh",
+      "feishu_token": "H2GHwE8umiuP6WkwjxPcQOfGn0e",
+      "feishu_aliases": [
+        "ArChdIZBKoRTe4xvSQRcPbq8nTc",
+        "H2GHwE8umiuP6WkwjxPcQOfGn0e"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "use-timestamptz-field",
+      "record": "recvlPtt4x1ZJc",
+      "feishu_token": "RxUiwJ77WiFKZGkC8rEcLeopnTf",
+      "feishu_aliases": [
+        "Kh2YdHyZJoNjA0xJa1ocrrMDncd",
+        "RxUiwJ77WiFKZGkC8rEcLeopnTf"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "schema-design-hands-on",
+      "record": "recvlPtJrRLSSF",
+      "feishu_token": "PV2bwNENViEjXWkOgzZcXoKHnce",
+      "feishu_aliases": [
+        "Ll7UdZu14oj2l0xrjigcA0onnOR",
+        "PV2bwNENViEjXWkOgzZcXoKHnce"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "minhash-lsh",
+      "record": "recvlPurEmtjkR",
+      "feishu_token": "BYtDwHuOXiG7imkyIjHcWa6fnlb",
+      "feishu_aliases": [
+        "BYtDwHuOXiG7imkyIjHcWa6fnlb",
+        "FLW5dEmIboer6QxxVZdcTwLYnrh"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "openai",
+      "record": "recvlUSVyvMKjY",
+      "feishu_token": "IrQ2wm2oaiAWl4kqQhkc303Rnlg",
+      "feishu_aliases": [
+        "IrQ2wm2oaiAWl4kqQhkc303Rnlg",
+        "KmrzdK8a8o1Kkbx5BGBcmBVNnhe"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "voyage-ai",
+      "record": "recvlUVGqvomFh",
+      "feishu_token": "P4KNwDdqaivEZFk7RpOcYeyhn2N",
+      "feishu_aliases": [
+        "P4KNwDdqaivEZFk7RpOcYeyhn2N",
+        "TUiydwT09oODGbxs0BVcdotRnBf"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "cohere",
+      "record": "recvlUVJExYqOB",
+      "feishu_token": "WVaVw8J7UiYZ52kaqVUcktqAnAf",
+      "feishu_aliases": [
+        "ExuHdkKpHoOyOIxO7MYcIJG6nmd",
+        "WVaVw8J7UiYZ52kaqVUcktqAnAf"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "hugging-face",
+      "record": "recvqVJtmQfHOO",
+      "feishu_token": "ETsNwO7T0iR5GDkvuMxcJG7JnIb",
+      "feishu_aliases": [
+        "ETsNwO7T0iR5GDkvuMxcJG7JnIb",
+        "URbDdx2xYo415WxmkVqcpytIndY"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "minhash-function",
+      "record": "recvlUIT3dkpc8",
+      "feishu_token": "EAwdw2ZbtiBKttk66FTctUebn7f",
+      "feishu_aliases": [
+        "EAwdw2ZbtiBKttk66FTctUebn7f",
+        "SIgjdKQY7oGrQBxrZG8cQzBtnlb"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "tutorial-implement-time-based-ranking",
+      "record": "recvlUWWIq0ItQ",
+      "feishu_token": "Dj2NwrlqTiYlmDkwfAbcJNWSntd",
+      "feishu_aliases": [
+        "Dj2NwrlqTiYlmDkwfAbcJNWSntd",
+        "PYmIdnRcpoFMzPx1q36cE6Pzn0b"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "cohere-model-ranker",
+      "record": "recvlWkwYldfOk",
+      "feishu_token": "Mtxfwvu2fiOLwXkcURCcJxDPnLd",
+      "feishu_aliases": [
+        "Mtxfwvu2fiOLwXkcURCcJxDPnLd",
+        "O4PSdPciQoJaGJxfpAtcfka0nPc"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "voyage-ai-model-ranker",
+      "record": "recvlWkA5iX53J",
+      "feishu_token": "PpGlwYU6PiSsfVkZ7doco50vnKg",
+      "feishu_aliases": [
+        "Oj2xd3Ofjo0v76xGuwkcvFNunjd",
+        "PpGlwYU6PiSsfVkZ7doco50vnKg"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "hugging-face-ranker",
+      "record": "recvqVJzjClRD8",
+      "feishu_token": "P4UywHFH2iDFJWk2kwwcs22SnRc",
+      "feishu_aliases": [
+        "NTH2d1EppoTxxExRvEicVYCRnfb",
+        "P4UywHFH2iDFJWk2kwwcs22SnRc"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "analyzer-overview",
+      "record": "recvlPuZpqn2Ng",
+      "feishu_token": "H8MVwnjdgihp0hkRHHKcjBe9n5e",
+      "feishu_aliases": [
+        "H8MVwnjdgihp0hkRHHKcjBe9n5e",
+        "KDneddnS2o2TuexBxBMcJYvxn8d"
+      ],
+      "anchors": {
+        "NBbvdcFzboGn3hxq2rbcX5lQnwf": "example-use-on-the-zilliz-cloud-console"
+      },
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "arabic-analyzer",
+      "record": "recvxDfoe6su81",
+      "feishu_token": "BgS6wjwgiiYARGkHlNccfdqznKF",
+      "feishu_aliases": [
+        "BgS6wjwgiiYARGkHlNccfdqznKF",
+        "WgxvdCnlVo2BTgxoln1cTFZ0nzc"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "thai-analyzer",
+      "record": "recvxDfA40NYKc",
+      "feishu_token": "FOmVwhh1XiHjLpkd4RAczZIEnHe",
+      "feishu_aliases": [
+        "FOmVwhh1XiHjLpkd4RAczZIEnHe",
+        "O5OudAC6ioYD91x5JH0cVlCHnde"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "thai-tokenizer",
+      "record": "recvxDgarHTGQ1",
+      "feishu_token": "KT4yw9ZWriYDilkhFR7cr00Znfb",
+      "feishu_aliases": [
+        "E6TqdUp9Mot00uxIVgJcAIRDnJc",
+        "KT4yw9ZWriYDilkhFR7cr00Znfb"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "arabic-normalization",
+      "record": "recvxDgrzjuTDu",
+      "feishu_token": "HNE5w9HfNidqWukjovgcrVT0n8e",
+      "feishu_aliases": [
+        "HNE5w9HfNidqWukjovgcrVT0n8e",
+        "SAVSdm4azoIviexGSuucFPmunVg"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "multi-language-analyzers",
+      "record": "recvlPv5VDWiEw",
+      "feishu_token": "BnYLwepruiGNpwkJfBHcdrrOnOh",
+      "feishu_aliases": [
+        "BnYLwepruiGNpwkJfBHcdrrOnOh",
+        "GLVKdDTWPoBx5HxQwDJccgLjnyb"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "choose-the-right-analyzer-for-your-use-case",
+      "record": "recvlPv7JxgQgd",
+      "feishu_token": "Pulhw06e5iXJTFkidFXcGbylnod",
+      "feishu_aliases": [
+        "Pulhw06e5iXJTFkidFXcGbylnod",
+        "XFIQdQUAqofWRBxu8xncTWhUnWb"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
+    },
+    {
+      "page": "manage-snapshots",
+      "record": "recvlVQlggRO2P",
+      "feishu_token": "J0jDwYQb8il1biknRo4cazHPn5d",
+      "feishu_aliases": [
+        "ANhxdaBS9o3weCxrvN1c7nXHnnc",
+        "J0jDwYQb8il1biknRo4cazHPn5d"
+      ],
+      "anchors": {},
+      "activated_in": "47797812848"
     }
   ]
 }

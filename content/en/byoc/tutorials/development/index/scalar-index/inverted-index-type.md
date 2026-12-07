@@ -60,7 +60,7 @@ The following table pairs supported `INVERTED` index targets with the filters th
 
 Simple suffix (`LIKE "%abc"`) and substring (`LIKE "%abc%"`) filters use a scan path, even though more complex LIKE patterns can use this index. Regex filters do not use direct INVERTED pattern lookup. These rules apply after [query-planning simplifications](./pattern-match#accelerate-pattern-matching-with-indexes).
 
-A scalar `INVERTED` index does not enable token-based `TEXT_MATCH` or `PHRASE_MATCH`; see [Text Match](https://milvus.io/docs/keyword-match.md).
+A scalar `INVERTED` index does not enable token-based `TEXT_MATCH` or `PHRASE_MATCH`; see [Text Match](./text-match).
 
 <Admonition type="info" icon="📘" title="Notes">
 

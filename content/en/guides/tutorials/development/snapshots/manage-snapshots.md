@@ -1,17 +1,18 @@
 ---
-title: "Manage Snapshots (SDK) | Cloud"
+title: "Manage Snapshots | Cloud"
 slug: /manage-snapshots
-sidebar_label: "Manage Snapshots (SDK)"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "In this guide, you will learn how to create and manage snapshots, including | Cloud"
+description: "Learn how to create, list, describe, pin, restore, and drop snapshots and monitor restoration jobs. | Cloud"
 type: origin
-token: J0jDwYQb8il1biknRo4cazHPn5d
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-manage-snapshots
+sidebar_label: "Manage Snapshots (SDK)"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/manage-snapshots.md"
 
 ---
 
@@ -19,39 +20,33 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Manage Snapshots (SDK)
+# Manage Snapshots
 
 In this guide, you will learn how to create and manage snapshots, including
 
-- [Create a snapshot](./manage-snapshots#create-snapshot),
+- [Create a snapshot](#create-snapshot),
+- [List snapshots](#list-snapshots),
+- [Describe a snapshot](#describe-snapshot),
+- [Pin/unpin snapshot data](#pinunpin-snapshot-data),
+- [Restore a snapshot](#restore-snapshot),
+- [Drop a snapshot](#drop-snapshot),
 
-- [List snapshots](./manage-snapshots#list-snapshots),
-
-- [Describe a snapshot](./manage-snapshots#describe-snapshot),
-
-- [Pin/unpin snapshot](./manage-snapshots#pinunpin-snapshot-data),
-
-- [Restore a snapshot](./manage-snapshots#restore-snapshot),
-
-- [Drop a snapshot](./manage-snapshots#drop-snapshot),
-
-- [List restoration jobs](./manage-snapshots#list-restoration-jobs), and
-
-- [Get restoration state](./manage-snapshots#get-restoration-state).
-
-<Admonition type="info" title="Note">
-
-This feature is available only for Dedicated clusters.
-
-</Admonition>
+- [List restoration jobs](#list-restoration-jobs), and
+- [Get restoration state](#get-restoration-state).
 
 ## Create snapshot\{#create-snapshot}
 
 Before creating a snapshot, you are advised to stop writing data to the target collection and call `flush()` to avoid possible data loss.
 
+<Admonition type="info" icon="📘" title="Notes">
+
 Calling `flush()` is not mandatory but highly recommended to avoid data loss. If you skip this, the snapshot contains only the data that has already been flushed.
 
+</Admonition>
+
 When naming a snapshot, use clear, descriptive names, such as `"daily_backup_20240101"` or `"v2.1_production_release"` and avoid generic terms, such as `"backup1"` and `"test"`. Use snapshot names wisely to distinguish snapshots across versions, environments, and stages.
+
+You can also pass an optional `compactionProtectionSeconds` value: for that many seconds after creation, the segments referenced by the snapshot are protected from compaction, so the files backing the snapshot are not merged away by background compaction (useful, for example, before exporting the snapshot). The default `0` disables the protection.
 
 The code examples below assume that you already have a collection named `my_collection`.
 
@@ -184,7 +179,7 @@ client.create_snapshot(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <memory>
@@ -294,11 +289,14 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## List snapshots\{#list-snapshots}
 
-You can list the names of existing snapshots.
+You can list the names of the snapshots of a collection.
+
+Snapshot names are unique within their collections, and multiple collections may use the same snapshot name, so the collection name is always required, both in SDK calls and RESTful API requests.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -353,7 +351,7 @@ println!("{:?}", snapshots);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // List snapshots for collection
 milvus::ListSnapshotsResponse snapshots;
 status = client->ListSnapshots(milvus::ListSnapshotsRequest()
@@ -409,7 +407,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
+
+In RESTful API responses, the list endpoint also returns a `snapshotSummaries` array alongside the snapshot names. Each summary carries the snapshot `name`, `description`, `createTs` (a hybrid timestamp), and `createUtcTs` (Unix milliseconds), ordered most recent first, so you can inspect snapshot metadata without describing each snapshot individually.
 
 ## Describe snapshot\{#describe-snapshot}
 
@@ -477,7 +478,7 @@ println!("{:?}", snapshot_info);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Describe a snapshot
 milvus::DescribeSnapshotResponse snapshot_info;
 status = client->DescribeSnapshot(milvus::DescribeSnapshotRequest()
@@ -537,7 +538,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
+
+The snapshot details include the partitions covered by the snapshot and, once the snapshot has been exported, the object-storage location of the snapshot metadata (returned as `s3Location` in the RESTful API response).
 
 ## Pin/unpin snapshot data\{#pinunpin-snapshot-data}
 
@@ -622,7 +626,7 @@ client.unpin_snapshot_data(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Pin snapshot data
 milvus::PinSnapshotDataResponse pin_resp;
 status = client->PinSnapshotData(milvus::PinSnapshotDataRequest()
@@ -706,6 +710,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Restore snapshot\{#restore-snapshot}
@@ -715,11 +720,8 @@ You can restore a snapshot to a new collection. This operation is asynchronous a
 The restoration uses a **copy-segment** mechanism instead of data import, which is more efficient because it
 
 - directly copies segment files (binlogs, deltalogs, index files) from snapshot storage
-
 - preserves field IDs and index IDs to ensure compatibility with existing data files
-
 - avoids data rewriting and index rebuilding, resulting in significantly faster restore times, and
-
 - ensures a 10- to 100-fold performance increase compared with traditional backup and restore methods
 
 To restore a snapshot, do as follows:
@@ -786,7 +788,7 @@ println!("job id: {}", job_id);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Restore snapshot to new collection
 milvus::RestoreSnapshotResponse restore_resp;
 status = client->RestoreSnapshot(milvus::RestoreSnapshotRequest()
@@ -846,9 +848,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-For details on monitoring the progress of a restoration job, refer to Monitor restoration progress.
+For details on monitoring the progress of a restoration job, refer to [Get restoration state](#get-restoration-state).
 
 ## Drop snapshot\{#drop-snapshot}
 
@@ -905,7 +908,7 @@ client.drop_snapshot(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 status = client->DropSnapshot(milvus::DropSnapshotRequest()
                                      .WithCollectionName("my_collection")
                                      .WithSnapshotName("backup_20240101"));
@@ -955,11 +958,12 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## List restoration jobs\{#list-restoration-jobs}
 
-You can use this API to get a list of snapshots already created for the target collection.
+You can use this API to get a list of snapshot restoration jobs, including both ordinary and external snapshot restores. When you pass a collection name, only jobs whose target is that collection are returned; otherwise all restoration jobs are listed.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1026,7 +1030,7 @@ for job in jobs.jobs() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // List all restore jobs
 milvus::ListRestoreSnapshotJobsResponse jobs;
 status = client->ListRestoreSnapshotJobs(milvus::ListRestoreSnapshotJobsRequest()
@@ -1083,6 +1087,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Get restoration state\{#get-restoration-state}
@@ -1157,7 +1162,7 @@ println!("Progress: {}%", state.job_info().get_progress());
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Get restoration state
 milvus::GetRestoreSnapshotStateResponse state;
 status = client->GetRestoreSnapshotState(milvus::GetRestoreSnapshotStateRequest()
@@ -1216,4 +1221,5 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>

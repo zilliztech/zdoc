@@ -1,17 +1,18 @@
 ---
 title: "TIMESTAMPTZ Field | BYOC"
 slug: /use-timestamptz-field
-sidebar_label: "TIMSTAMPTZ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Applications that track time across regions, such as e-commerce systems, collaboration tools, or distributed logging, need precise handling of timestamps with time zones. The `TIMESTAMPTZ` data type in Zilliz Cloud provides this capability by storing timestamps with their associated time zone. | BYOC"
+description: "Applications that track time across regions, such as e-commerce systems, collaboration tools, or distributed logging, need precise handling of timestamps with time zones. The TIMESTAMPTZ data type in Milvus provides this capability by storing timestamps with their associated time zone. | BYOC"
 type: origin
-token: RxUiwJ77WiFKZGkC8rEcLeopnTf
-sidebar_position: 13
 displayed_sidebar: default
+token: shared-use-timestamptz-field
+sidebar_label: "TIMSTAMPTZ"
+sidebar_position: 13
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/timestamptz-field.md"
 
 ---
 
@@ -27,31 +28,13 @@ Applications that track time across regions, such as e-commerce systems, collabo
 
 A `TIMESTAMPTZ` field is a schema-defined data type (`DataType.TIMESTAMPTZ`) in Zilliz Cloud that processes time zone-aware input and stores all time points internally as UTC absolute time:
 
-- **Accepted input format**: `TIMESTAMPTZ` fields accept [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)–compatible timestamp strings, including:
-
-    - `"2024-12-31 22:00:00"`
-
-    - `"2024-12-31T22:00:00"`
-
-    - `"2024-12-31T22:00:00+08:00"`
-
-    - `"2024-12-31T22:00:00Z"`
-
-- **Timestamp parsing rules**: How a timestamp is interpreted depends on whether the input string explicitly specifies a time zone:
-
-    - If the input includes a time-zone offset (for example, **+08:00** or **Z**), it is treated as an absolute point in time.
-
-    - If the input does not include a time-zone offset, it is interpreted using the collection’s configured timezone. For example, if the collection timezone is **Asia/Shanghai**:
-
-        - `"2024-12-31 22:00:00"` is interpreted as **2024-12-31T22:00:00+08:00**
-
-        - `"2024-12-31T22:00:00"` is interpreted as **2024-12-31T22:00:00Z**, which corresponds to **2025-01-01T06:00:00+08:00**
+- **Accepted input format**: [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) strings with a time-zone offset (for example, `"2025-05-01T23:59:59+08:00"` denotes 11:59:59 PM on May 1, 2025 (UTC+08:00)).
 
 - **Internal storage**: All `TIMESTAMPTZ` values are normalized and stored in [Coordinated Universal Time](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) (UTC).
 
-- **Comparison and filtering**: All comparison, filtering, and ordering operations on TIMESTAMPTZ fields are performed on the UTC-normalized value, ensuring consistent behavior across different time zones.
+- **Comparison and filtering**: All filtering and ordering operations are performed in UTC, ensuring consistent and predictable results across different time zones.
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 - You can set `nullable=True` for `TIMESTAMPTZ` fields to allow missing values.
 
@@ -138,7 +121,7 @@ String CLUSTER_ENDPOINT = "YOUR_CLUSTER_ENDPOINT";
 String TOKEN = "YOUR_CLUSTER_TOKEN";
 String collectionName = "timestamptz_test123";
 
-// 1. Connect to Milvus server
+// 1. Connect to your cluster
 ConnectConfig connectConfig = ConnectConfig.builder()
         .uri(CLUSTER_ENDPOINT)
         .token(TOKEN)
@@ -296,7 +279,7 @@ println!("Collection '{COLLECTION_NAME}' with a TimestampTz field created succes
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include <iostream>
 #include <string>
 #include <vector>
@@ -424,6 +407,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Step 2: Insert data\{#step-2-insert-data}
@@ -566,7 +550,7 @@ println!("Data inserted successfully.");
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 const std::string collection_name = "timestamptz_test123";
 
 auto pad = [](int num, int width) {
@@ -668,6 +652,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Step 3: Filtering operations\{#step-3-filtering-operations}
@@ -790,7 +775,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 const std::string collection_name = "timestamptz_test123";
 
 milvus::IndexDesc index_vector("vec", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE);
@@ -862,21 +847,14 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 </details>
 
 #### Query with timestamp filtering\{#query-with-timestamp-filtering}
 
-Use arithmetic operators like `==`, `!=`, `<`, `>`, `<=`, `>=`. For a full list of arithmetic operators available in Zilliz Cloud, refer to [Arithmetic Operators](./basic-filtering-operators#arithmetic-operators).
-
-<Admonition type="info" title="Notes">
-
-Chained range expressions (for example, `lower_bound < tsz < upper_bound`) are not supported.
-
-Use logical conjunction instead: `tsz > lower_bound AND tsz < upper_bound`.
-
-</Admonition>
+Use arithmetic operators like `==`, `!=`, `<`, `>`, `<=`, `>=`. For a full list of arithmetic operators available in Zilliz Cloud, refer to [Arithmetic operators](./basic-filtering-operators#arithmetic-operators).
 
 The example below filters entities with timestamps (`tsz`) that are not equal to **2025-01-03T00:00:00+08:00**:
 
@@ -978,7 +956,7 @@ for row in response.results().rows()? {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 const std::string collection_name = "timestamptz_test123";
 
 std::string filter = "tsz != ISO '2025-01-03T00:00:00+08:00'";
@@ -1039,6 +1017,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 In the example above,
@@ -1152,7 +1131,7 @@ for row in response.results().rows()? {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 const std::string collection_name = "timestamptz_test123";
 
 std::string filter = "tsz + INTERVAL 'P0D' != ISO '2025-01-03T00:00:00+08:00'";
@@ -1213,9 +1192,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 `INTERVAL` values follow the [ISO 8601 duration syntax](https://www.w3.org/TR/xmlschema-2/#duration). For example:
 
@@ -1343,7 +1323,7 @@ for result in response.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 const std::string collection_name = "timestamptz_test123";
 
 std::string filter = "tsz > ISO '2025-01-05T00:00:00+08:00'";
@@ -1411,9 +1391,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 If your collection has two or more vector fields, you can perform hybrid search operations with timestamp filtering. For details, refer to [Multi-Vector Hybrid Search](./hybrid-search).
 
@@ -1425,16 +1406,40 @@ For advanced usage, you can manage time zones at different levels (e.g. database
 
 ### Manage time zones at different levels\{#manage-time-zones-at-different-levels}
 
-You can control the time zone for `TIMESTAMPTZ` fields at the **collection** or **query/search** level.
+You can control the time zone for `TIMESTAMPTZ` fields at the **database**, **collection**, or **query/search** level.
 
-| Level | Parameter | Scope | Priority |
-| --- | --- | --- | --- |
-| Collection | `timezone` | Overrides the database default time zone setting for that collection | Medium |
-| Query/search/hybrid search | `timezone` | Temporary overrides for one specific operation | Highest |
+<table>
+   <tr>
+     <th><p>Level</p></th>
+     <th><p>Parameter</p></th>
+     <th><p>Scope</p></th>
+     <th><p>Priority</p></th>
+   </tr>
+   <tr>
+     <td><p>Database</p></td>
+     <td><p><code>timezone</code></p></td>
+     <td><p>Default for all collections in the database</p></td>
+     <td><p>Lowest</p></td>
+   </tr>
+   <tr>
+     <td><p>Collection</p></td>
+     <td><p><code>timezone</code></p></td>
+     <td><p>Overrides the database default time zone setting for that collection</p></td>
+     <td><p>Medium</p></td>
+   </tr>
+   <tr>
+     <td><p>Query/search/hybrid search</p></td>
+     <td><p><code>timezone</code></p></td>
+     <td><p>Temporary overrides for one specific operation</p></td>
+     <td><p>Highest</p></td>
+   </tr>
+</table>
 
 For step-by-step instructions and code samples, refer to the dedicated pages:
 
-- [Modify Collection](./modify-collections#example-7-set-collection-time-zone)
+- [Modify Collection](https://milvus.io/docs/modify-collection.md#Example-7-Set-collection-time-zone)
+
+- [Database](./database#manage-database-properties)
 
 - [Query](./get-and-scalar-query#temporarily-set-a-timezone-for-a-query)
 
@@ -1444,6 +1449,6 @@ For step-by-step instructions and code samples, refer to the dedicated pages:
 
 ### Accelerate queries\{#accelerate-queries}
 
-By default, queries on `TIMESTAMPTZ` fields without an index will perform a full scan of all rows, which can be slow on large datasets. To accelerate timestamp queries, create an AUTOINDEX index on your `TIMESTAMPTZ` field.
+By default, queries on `TIMESTAMPTZ` fields without an index will perform a full scan of all rows, which can be slow on large datasets. To accelerate timestamp queries, create an `STL_SORT` index on your `TIMESTAMPTZ` field.
 
 For details, refer to [STL_SORT](./slt-sort-index-type).

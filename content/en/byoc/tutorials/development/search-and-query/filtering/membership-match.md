@@ -1,21 +1,21 @@
 ---
 title: "Membership Match | BYOC"
 slug: /membership-match
-sidebar_label: "Membership Match"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "(placeholder) | BYOC"
+description: "Filter entities against large member sets using compact Bloom filters or exact Roaring bitmaps, with syntax, SDK request patterns, delete semantics, and operational limits. | BYOC"
 type: origin
-token: DgbMwHFLlif3mGksDKCcXf51nje
-sidebar_position: 10
 displayed_sidebar: default
+token: shared-membership-match
+sidebar_label: "Membership Match"
+sidebar_position: 10
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/boolean/membership-match.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -25,39 +25,32 @@ import TabItem from '@theme/TabItem';
 
 Membership-match filters entities by testing whether a scalar field value belongs to a caller-provided set. The client builds a compact binary membership-filter blob and passes it as an expression template value.
 
-It replaces large `IN [...]` lists. An `IN` filter serializes every member into the request, about 90 MB for 10 million int64 values, which can exceed the default proxy gRPC receive limit. With `membership_match`, the proxy validates the blob and embeds it into the query plan without rebuilding a member list.
+It replaces large `IN [...]` lists. An `IN` filter serializes every member into the request, so sufficiently large member sets can exceed the proxy gRPC receive limit. With `membership_match`, the proxy validates the blob and embeds it into the query plan without rebuilding a member list.
 
-![PUVJwjgrOhfiDxb5TLhcfaPRnkf](https://zdoc-images.s3.us-west-2.amazonaws.com/PUVJwjgrOhfiDxb5TLhcfaPRnkf.png)
+![Membership Match workflow: the client builds a reusable blob, the proxy validates it, and QueryNodes evaluate it.](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/5a9fedf816fa322ae154f07a5486825aa8661c6990848cbf7b86e81166d89806.jpg)
 
 The diagram shows the fixed division of labor. The client builds the blob once and reuses it across requests; the proxy validates the envelope and size limits and embeds the blob into the query plan verbatim; and QueryNodes evaluate the plan against raw data or an index.
 
 The operator has two encodings with different correctness guarantees:
 
 - **Bloom** (`type=bloom`): Approximate membership. False positives are possible; false negatives are not expected from a valid filter. Typical use: high-volume audience or exclusion filters where occasional false positives are acceptable.
-
 - **Roaring** (`type=roaring`): Exact membership for integer values. Typical use: ACLs, tenant visibility, compliance filters, and delete-by-ID-set operations.
 
-Do not use **Bloom** membership for authorization decisions or destructive deletes. A false positive can expose a row or delete a row that is not in the intended set.
+Do not use **Bloom** membership for authorization decisions or destructive deletes. A false positive can expose an entity or delete an entity that is not in the intended set.
 
 ### Operational checklist\{#operational-checklist}
 
 - Confirm the target field type and build the blob from that same value domain.
-
 - Select Bloom only when false positives are acceptable.
-
 - Select Roaring for ACL, compliance, tenant isolation, and delete operations.
-
 - Build large blobs once and reuse them; do not rebuild them inside every request.
-
 - Budget blob size in serialized bytes, not member count.
-
 - On a mixed-version cluster, finish the rolling upgrade, proxies first, before enabling `membership_match`.
-
 - Test the expression against a non-production collection before enabling a destructive workflow.
 
 ## Expression syntax\{#expression-syntax}
 
-```plaintext
+```text
 membership_match(<field>, {<template>}, type=bloom)
 membership_match(<field>, {<template>}, type=roaring)
 membership_match(<field>, {<template>})
@@ -77,7 +70,7 @@ Use Bloom when a false positive is acceptable. Bloom accepts signed integer fiel
 Use **Roaring** when every match must be exact. **Roaring** accepts signed integer fields only; members are sign-extended to **INT64** before serialization, so an INT8 -1 and an INT64 -1 are the same member. Do not use it for UUID or other string fields.
 
 | Dimension | Bloom (type=bloom) | Roaring (type=roaring) |
-| --- | --- | --- |
+|-|-|-|
 | Precision | Approximate; false positives possible; no false negatives | Exact; no false positives and no false negatives |
 | Fields | INT8/16/32/64, VARCHAR, JSON paths | Signed INT8/16/32/64 only |
 | Blob size | Member count and FPR; about 11 bits per member at FPR 0.005; power-of-two body | Value distribution; dense sets compress to far smaller sizes; random 64-bit values hit the 262,144 high-container cap |
@@ -90,15 +83,20 @@ For either encoding, build the member set from the same value domain as the targ
 
 For sets of a few thousand members or fewer, plain `IN` remains the simplest option. The server does not choose between **IN**, **Bloom**, and **Roaring**. Selecting the encoding is the caller's responsibility.
 
-![Opl7wav7vhn12ObRkJFc1UONnXe](https://zdoc-images.s3.us-west-2.amazonaws.com/Opl7wav7vhn12ObRkJFc1UONnXe.png)
+To choose an encoding:
 
-Read the diagram top-down. The first question is whether the workload tolerates false positives; when it does not, **Bloom** is never an option. The exact encoding, **Roaring**, requires a signed integer field. Dense or clustered values compress to the smallest blobs. Uniformly random 64-bit values may exceed the 262,144 high-container cap or the size limits. When they do, the remaining exact option is a traditional **IN** list. Non-integer fields have no exact membership encoding at all.
+1. Determine whether the workload tolerates false positives. If it does not, **Bloom** is never an option.
+2. For exact membership, use **Roaring** with a signed integer field. Dense or clustered values compress to the smallest blobs.
+3. Check the size limits. Uniformly random 64-bit values may exceed the 262,144 high-container cap or the size limits. If they do, use a traditional **IN** list that fits the request limits.
+4. For exact membership on non-integer fields, use **IN**. There is no exact membership encoding for these fields.
 
 Membership-match is not available over the RESTful HTTP API. HTTP expression template parameters accept only bool, number, string, and array values; there is no binary `bytes` type for the blob. Use a gRPC-based SDK to pass membership blobs.
 
 ## SDK request patterns\{#sdk-request-patterns}
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"}]}>
+The following snippets focus on building membership blobs and passing them as filter template parameters. They assume that the collections and fields already exist and are loaded, the SDK clients are connected, and query vectors, member lists, and other referenced variables are defined. Collection setup and complete application scaffolding are omitted.
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"NodeJS","value":"javascript"}]}>
 <TabItem value='python'>
 
 ```python
@@ -113,6 +111,18 @@ client.search(collection_name="posts", data=[query_vector], anns_field="embeddin
 roaring_blob = build_roaring_bitmap([1001, 1002, 1003])
 client.query(collection_name="docs", filter="membership_match(user_id, {members}, type=roaring)",
              filter_params={"members": roaring_blob}, output_fields=["user_id", "title"])
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+byte[] bloomBlob = BloomFilterUtils.buildBloomFilter(userIds, BloomFilterUtils.DEFAULT_FPR);
+QueryReq request = QueryReq.builder().collectionName("docs")
+    .filter("membership_match(user_id, {members}, type=bloom)")
+    .filterTemplateValues(Collections.singletonMap("members", bloomBlob)).build();
+byte[] roaringBlob = RoaringBitmapUtils.buildRoaringBitmap(userIds);
 ```
 
 </TabItem>
@@ -135,18 +145,6 @@ query := milvusclient.NewQueryOption("docs").
 
 </TabItem>
 
-<TabItem value='java'>
-
-```java
-byte[] bloomBlob = BloomFilterUtils.buildBloomFilter(userIds, BloomFilterUtils.DEFAULT_FPR);
-QueryReq request = QueryReq.builder().collectionName("docs")
-    .filter("membership_match(user_id, {members}, type=bloom)")
-    .filterTemplateValues(Collections.singletonMap("members", bloomBlob)).build();
-byte[] roaringBlob = RoaringBitmapUtils.buildRoaringBitmap(userIds);
-```
-
-</TabItem>
-
 <TabItem value='javascript'>
 
 ```javascript
@@ -158,19 +156,31 @@ const roaringBlob = buildRoaringBitmap(integerIds);
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Delete with Roaring\{#delete-with-roaring}
 
 Use an exact **Roaring** blob when deleting entities selected by an external integer-ID set. Review the member set and collection field type before issuing the delete. Do not use Bloom: approximate membership is not a safe delete predicate, and Bloom forms are rejected in Delete expressions at parse time.
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"NodeJS","value":"javascript"}]}>
 <TabItem value='python'>
 
 ```python
 roaring_blob = build_roaring_bitmap([1001, 1002, 1003])
 client.delete(collection_name="docs", filter="membership_match(id, {members}, type=roaring)",
               filter_params={"members": roaring_blob})
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+byte[] roaringBlob = RoaringBitmapUtils.buildRoaringBitmap(userIds);
+DeleteReq request = DeleteReq.builder().collectionName("docs")
+    .filter("membership_match(id, {members}, type=roaring)")
+    .filterTemplateValues(Collections.singletonMap("members", roaringBlob)).build();
 ```
 
 </TabItem>
@@ -187,17 +197,6 @@ _, err = client.Delete(ctx, milvusclient.NewDeleteOption("docs").
 
 </TabItem>
 
-<TabItem value='java'>
-
-```java
-byte[] roaringBlob = RoaringBitmapUtils.buildRoaringBitmap(userIds);
-DeleteReq request = DeleteReq.builder().collectionName("docs")
-    .filter("membership_match(id, {members}, type=roaring)")
-    .filterTemplateValues(Collections.singletonMap("members", roaringBlob)).build();
-```
-
-</TabItem>
-
 <TabItem value='javascript'>
 
 ```javascript
@@ -208,12 +207,13 @@ await client.delete({ collection_name: 'docs',
 ```
 
 </TabItem>
+
 </Tabs>
 
 Delete semantics follow exact, three-valued matching:
 
 | Field value | membership_match(...) | not membership_match(...) |
-| --- | --- | --- |
+|-|-|-|
 | NULL | no match (NULL) | no match (NULL) |
 | in member set | match | no match |
 | outside the set | no match | match |
@@ -221,10 +221,7 @@ Delete semantics follow exact, three-valued matching:
 The table reads row by row: a Delete with `membership_match` removes the in-set entities, a Delete with `not membership_match` removes the outside-set entities, and NULL entities survive both polarities.
 
 - Entities with a NULL field value are never deleted, under either polarity.
-
-- An empty bitmap deletes nothing. `not membership_match(<field>, {<empty>}, type=roaring)` deletes every row with a non-NULL field value, the exact complement, which may be a large set by design.
-
+- An empty bitmap deletes nothing. `not membership_match(<field>, {<empty>}, type=roaring)` deletes every entity with a non-NULL field value, the exact complement, which may be a large set by design.
 - `not membership_match` is the exact complement of the member set over non-NULL entities, not an approximation.
 
 On sealed segments loaded index-only, without raw scalar data, evaluation uses a bounded reverse lookup when the index supports it. When neither raw field data nor a qualifying index is available, the request fails with `FieldNotLoaded` instead of returning unfiltered entities.
-

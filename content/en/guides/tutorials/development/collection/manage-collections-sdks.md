@@ -337,7 +337,7 @@ Use a colon-separated username and password of the target cluster, like `usernam
 
 ## (Optional) Set Index Parameters\{#optional-set-index-parameters}
 
-The examples below prepare index definitions for the schema's fields. Choose a vector index and metric compatible with the vector field's data type; see [Index Explained](./indexes) and [Similarity Metrics](./search-metrics-explained).
+The examples below prepare index definitions for the schema's fields. Choose a vector index and metric compatible with the vector field's data type; see [Index Explained](./autoindex-explained) and [Similarity Metrics](./search-metrics-explained).
 
 Vector fields require indexes before loading. Scalar indexes are optional; see [Scalar Index](./scalar-index-overview) for field compatibility and explicit or automatic type selection.
 

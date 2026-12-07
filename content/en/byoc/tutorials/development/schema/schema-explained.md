@@ -1,7 +1,6 @@
 ---
 title: "Schema Explained | BYOC"
 slug: /schema-explained
-sidebar_label: "Overview"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -9,13 +8,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "A schema defines the data structure of a collection. Before creating a collection, you need to work out a design of its schema. This page helps you understand the collection schema and design an example schema on your own. | BYOC"
 type: origin
-token: Vs4YwNnvzitoQ8kunlGcWMJInbf
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-schema-explained
+sidebar_label: "Overview"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/schema.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -25,13 +25,13 @@ A schema defines the data structure of a collection. Before creating a collectio
 
 ## Overview\{#overview}
 
-On Zilliz Cloud, a collection schema assembles a table in a relational database, which defines how Zilliz Cloud organizes data in the collection. 
+In Zilliz Cloud, a collection schema assembles a table in a relational database, which defines how Zilliz Cloud organizes data in the collection.
 
 A well-designed schema is essential as it abstracts the data model and decides if you can achieve the business objectives through a search. Furthermore, since every row of data inserted into the collection must follow the schema, it helps maintain data consistency and long-term quality. From a technical perspective, a well-defined schema leads to well-organized column data storage and a cleaner index structure, boosting search performance.
 
-A collection schema has a primary key, at least one vector field, and several scalar fields. The following diagram illustrates how to map an article to a list of schema fields.
+A collection schema has a primary key, a maximum of four vector fields, and several scalar fields. The following diagram illustrates how to map an article to a list of schema fields.
 
-![RoJFbyTsuoY8mHxoBBicgBH9nTc](https://zdoc-images.s3.us-west-2.amazonaws.com/rojfbytsuoy8mhxobbicgbh9ntc.png "RoJFbyTsuoY8mHxoBBicgBH9nTc")
+![Schema design](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/2d662d2cfd4063498dd0ede20703996fdc24d22f68da99eddd8894c2edec0e9a.png)
 
 The data model design of a search system involves analyzing business needs and abstracting information into a schema-expressed data model. For instance, searching a piece of text must be "indexed" by converting the literal string into a vector through "embedding" and enabling vector search. Beyond this essential requirement, storing other properties such as publication timestamp and author may be necessary. This metadata allows for semantic searches to be refined through filtering, returning only texts published after a specific date or by a particular author. You can also retrieve these scalars with the main text to render the search result in the application. Each should be assigned a unique identifier to organize these text pieces, expressed as an integer or string. These elements are essential for achieving sophisticated search logic.
 
@@ -87,7 +87,7 @@ let mut schema = CollectionSchema::new();
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 
 milvus::CollectionSchemaPtr schema = std::make_shared<milvus::CollectionSchema>();
@@ -125,11 +125,12 @@ export schema='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Add Primary Field\{#add-primary-field}
 
-The primary field in a collection uniquely identifies an entity. It only accepts **Int64** or **VarChar** values. The following code snippets demonstrate how to add the primary field.
+The primary field in a collection uniquely identifies an entity. It only accepts **Int64** or **VARCHAR** values. The following code snippets demonstrate how to add the primary field.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -191,7 +192,7 @@ schema = schema.add_field(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema->AddField(milvus::FieldSchema("my_id", milvus::DataType::INT64, "", true, false));
 ```
 
@@ -238,23 +239,18 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
 
-When adding a field, you can explicitly clarify the field as the primary field by setting its `is_primary` property to `True`. A primary field accepts **Int64** values by default. In this case, the primary field value should be integers similar to `12345`. If you choose to use **VarChar** values in the primary field, the value should be strings similar to `my_entity_1234`.
+When adding a field, you can explicitly clarify the field as the primary field by setting its `is_primary` property to `True`. A primary field accepts **Int64** values by default. In this case, the primary field value should be integers similar to `12345`. If you choose to use **VARCHAR** values in the primary field, the value should be strings similar to `my_entity_1234`.
 
 You can also set the `autoId` properties to `True` to make Zilliz Cloud automatically allocate primary field values upon data insertions.
 
-<Admonition type="info" title="Notes">
-
-You are advised to rely on `autoId` in all cases unless manually setting primary keys is beneficial.
-
-</Admonition>
-
-For details, refer to [Primary Field & AutoId](./primary-field-auto-id).
+For details, refer to [Primary Field & AutoID](./primary-field-auto-id).
 
 ## Add Vector Fields\{#add-vector-fields}
 
-Vector fields accept various sparse and dense vector embeddings. On Zilliz Cloud, you can add four vector fields to a collection. The following code snippets demonstrate how to add a vector field.
+Vector fields accept various sparse and dense vector embeddings. In Zilliz Cloud, you can add four vector fields to a collection. The following code snippets demonstrate how to add a vector field.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -309,7 +305,7 @@ schema = schema.add_field(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema->AddField(milvus::FieldSchema("my_vector", milvus::DataType::FLOAT_VECTOR).WithDimension(5));
 ```
 
@@ -357,6 +353,7 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
 
 The `dim` paramter in the above code snippets indicates the dimensionality of the vector embeddings to be held in the vector field. The `FLOAT_VECTOR` value indicates that the vector field holds a list of 32-bit floating numbers, which are usually used to represent antilogarithms.In addition to that, Zilliz Cloud also supports the following types of vector embeddings:
@@ -369,10 +366,6 @@ The `dim` paramter in the above code snippets indicates the dimensionality of th
 
     A vector field of this type holds a list of 16-bit floating-point numbers that have reduced precision but the same exponent range as Float32. This type of data is commonly used in deep learning scenarios, as it reduces memory usage without significantly impacting accuracy.
 
-- `INT8_VECTOR`
-
-    A vector field of this type stores vectors composed of 8-bit signed integers (int8), with each component ranging from –128 to 127. Tailored for quantized deep learning architectures—such as ResNet and EfficientNet—it substantially shrinks model size and boosts inference speed, all while incurring only minimal precision loss. **Note**: This vector type is supported only for HNSW indexes.
-
 - `BINARY_VECTOR`
 
     A vector field of this type holds a list of 0s and 1s. They serve as compact features for representing data in image processing and information retrieval scenarios.
@@ -383,11 +376,11 @@ The `dim` paramter in the above code snippets indicates the dimensionality of th
 
 ## Add Scalar Fields\{#add-scalar-fields}
 
-In common cases, you can use scalar fields to store the metadata of the vector embeddings stored in Zilliz Cloud clusters, and conduct ANN searches with metadata filtering to improve the correctness of the search results. Zilliz Cloud supports multiple scalar field types, including **VarChar**, **TEXT**, **Boolean**, **Int**, **Float**, and **Double**.
+In common cases, you can use scalar fields to store the metadata of the vector embeddings stored in Zilliz Cloud, and conduct ANN searches with metadata filtering to improve the correctness of the search results. Zilliz Cloud supports multiple scalar field types, including **VARCHAR**, **TEXT**, **Boolean**, **Int**, Float, **Double**, **Array**, and JSON.
 
-### Add VarChar Fields\{#add-varchar-fields}
+### Add VARCHAR Fields\{#add-varchar-fields}
 
-In Zilliz Cloud clusters, you can use VarChar fields to store strings. For more on the VarChar field, refer to [String Field](./use-string-field).
+In Zilliz Cloud, you can use `VARCHAR` fields to store strings. For more on the `VARCHAR` field, refer to [VarChar Field](./use-string-field).
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -441,7 +434,7 @@ schema = schema.add_field(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema->AddField(milvus::FieldSchema("my_varchar", milvus::DataType::VARCHAR).WithMaxLength(512));
 ```
 
@@ -490,11 +483,12 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Add TEXT Fields\{#add-text-fields}
 
-In Milvus 3.0 and later, you can use `TEXT` fields to store document text, passages, logs, and other long text content. Unlike `VARCHAR`, a `TEXT` field does not require `max_length`. For more on the `TEXT` field, refer to [TEXT Field](./use-text-field).
+In Zilliz Cloud 3.0 and later, you can use `TEXT` fields to store document text, passages, logs, and other long text content. Unlike `VARCHAR`, a `TEXT` field does not require `max_length`. For more on the `TEXT` field, refer to [Text Field](./use-text-field).
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -542,7 +536,7 @@ schema = schema.add_field(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema->AddField(milvus::FieldSchema("my_text", milvus::DataType::TEXT));
 ```
 
@@ -587,6 +581,7 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Add Number Fields\{#add-number-fields}
@@ -639,7 +634,7 @@ schema = schema.add_field(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema->AddField(milvus::FieldSchema("my_int64", milvus::DataType::INT64));
 ```
 
@@ -685,6 +680,7 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Add Boolean Fields\{#add-boolean-fields}
@@ -737,7 +733,7 @@ schema = schema.add_field(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema->AddField(milvus::FieldSchema("my_bool", milvus::DataType::BOOL));
 ```
 
@@ -784,15 +780,12 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
-
-## Add Composite Fields\{#add-composite-fields}
-
-In Zilliz Cloud, a composite field is a field that can be divided into smaller sub-fields, such as the keys in a JSON field or the indices in an Array field.
 
 ### Add JSON fields\{#add-json-fields}
 
-A JSON field usually stores half-structured JSON data. For more on the JSON fields, refer to [JSON Field Overview](./json-field-overview).
+A JSON field usually stores half-structured JSON data. For more on the JSON fields, refer to [JSON Field](https://milvus.io/docs/use-json-fields.md).
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -840,7 +833,7 @@ schema = schema.add_field(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema->AddField(milvus::FieldSchema("my_json", milvus::DataType::JSON));
 ```
 
@@ -888,6 +881,7 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Add Array Fields\{#add-array-fields}
@@ -952,7 +946,7 @@ schema = schema.add_field(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema->AddField(milvus::FieldSchema("my_array", milvus::DataType::ARRAY)
                                     .WithElementType(milvus::DataType::VARCHAR)
                                     .WithMaxCapacity(5)
@@ -1017,4 +1011,5 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>

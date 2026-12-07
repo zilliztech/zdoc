@@ -1,21 +1,21 @@
 ---
 title: "Thai | Cloud"
 slug: /thai-analyzer
-sidebar_label: "Thai"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "The `thai` analyzer is a built-in analyzer for Thai text. Use this analyzer when you need Zilliz Cloud to segment Thai text into words, normalize Thai digits, lowercase mixed Latin text, and remove Thai stop words. | Cloud"
+description: "The built-in Thai analyzer segments Thai text into words, normalizes Unicode decimal digits, and removes Thai stop words. | Cloud"
 type: origin
-token: FOmVwhh1XiHjLpkd4RAczZIEnHe
-sidebar_position: 5
 displayed_sidebar: default
+token: shared-thai-analyzer
+sidebar_label: "Thai"
+sidebar_position: 5
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/analyzer/analyzer/thai-analyzer.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -25,7 +25,7 @@ The `thai` analyzer is a built-in analyzer for Thai text. Use this analyzer when
 
 ## Configuration\{#configuration}
 
-Built-in analyzers are Milvus-provided analyzer templates. To use a built-in analyzer, set `type` to a predefined analyzer name in `analyzer_params`.
+Built-in analyzers are Zilliz Cloud-provided analyzer templates. To use a built-in analyzer, set `type` to a predefined analyzer name in `analyzer_params`.
 
 To use the built-in Thai analyzer, set `type` to `thai`:
 
@@ -71,7 +71,7 @@ let analyzer_params = json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"type", "thai"}
 };
@@ -110,13 +110,25 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 The `thai` analyzer accepts the following optional parameter:
 
-| **Parameter** | **Type** | **Default** | **Description** |
-| --- | --- | --- | --- |
-| `stop_words` | `list[str]` | `_thai_` | A list of additional stop words to remove from tokenization. By default, the `thai` analyzer uses the built-in `_thai_` dictionary. To inspect the default dictionary, refer to the Zilliz Cloud [Thai stop-word list](https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt). The list is sourced from the Apache Lucene [Thai stopwords file](https://github.com/apache/lucene/blob/main/lucene/analysis/common/src/resources/org/apache/lucene/analysis/th/stopwords.txt). |
+<table>
+   <tr>
+     <th><p>Parameter</p></th>
+     <th><p>Type</p></th>
+     <th><p>Default</p></th>
+     <th><p>Description</p></th>
+   </tr>
+   <tr>
+     <td><p><code>stop_words</code></p></td>
+     <td><p><code>list[str]</code></p></td>
+     <td><p><code>_thai_</code></p></td>
+     <td><p>A list of additional stop words to remove from tokenization. By default, the <code>thai</code> analyzer uses the built-in <code>_thai_</code> dictionary. To inspect the default dictionary, refer to the Zilliz Cloud <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">Thai stop-word list</a>. The list is sourced from the Apache Lucene <a href="https://github.com/apache/lucene/blob/main/lucene/analysis/common/src/resources/org/apache/lucene/analysis/th/stopwords.txt">Thai stopwords file</a>.</p></td>
+   </tr>
+</table>
 
 To add custom stop words, include `stop_words`:
 
@@ -165,7 +177,7 @@ let analyzer_params = json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"type", "thai"},
     {"stop_words", {"มิลวัส"}}
@@ -208,6 +220,7 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 Zilliz Cloud applies custom stop words in addition to the built-in `_thai_` dictionary.
@@ -282,7 +295,7 @@ let analyzer_params = json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "thai"},
     {"filter", {
@@ -349,18 +362,15 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 This analyzer applies the following processing steps:
 
-- **Tokenization**: Uses the `thai` tokenizer to segment Thai text into word tokens without relying on whitespace. The tokenizer filters out whitespace and punctuation-only segments. For details, refer to [Thai tokenizer](./thai-tokenizer).
-
+- **Tokenization**: Uses the [`thai`](./thai-tokenizer) tokenizer to segment Thai text into word tokens without relying on whitespace. The tokenizer filters out whitespace and punctuation-only segments.
 - **Case normalization**: Uses the `lowercase` filter, which affects Latin letters in mixed Thai/English text.
-
 - **Digit normalization**: Uses the `decimaldigit` filter to convert Thai digits and other Unicode decimal digits to ASCII digits.
-
 - **Stop-word removal**: Uses the `stop` filter with the built-in `_thai_` dictionary.
-
 - **No stemming**: The built-in `thai` analyzer does not apply a `stemmer` filter.
 
 After defining `analyzer_params`, you can apply the analyzer to a `VARCHAR` field when defining a collection schema. For details, refer to [Example use](./analyzer-overview#example-use).
@@ -413,7 +423,7 @@ let analyzer_params = json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"type", "thai"}
 };
@@ -452,6 +462,7 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Verification using `run_analyzer`\{#verification-using-runanalyzer}
@@ -563,7 +574,7 @@ for result in response.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 
 auto client = milvus::MilvusClientV2::Create();
@@ -654,10 +665,11 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Expected output\{#expected-output}
 
-```plaintext
+```
 ['ฉัน', 'รัก', 'ค้นหา', 'ข้อความ', 'milvus', '123']
 ```

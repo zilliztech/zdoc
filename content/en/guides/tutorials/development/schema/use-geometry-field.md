@@ -1,17 +1,18 @@
 ---
 title: "Geometry Field | Cloud"
 slug: /use-geometry-field
-sidebar_label: "Geometry"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "When building applications like Geographic Information Systems (GIS), mapping tools, or location-based services, you often need to store and query geometric data. The `GEOMETRY` data type in Milvus solves this challenge by providing a native way to store and query flexible geometric data. | Cloud"
+description: "When building applications like Geographic Information Systems (GIS), mapping tools, or location-based services, you often need to store and query geometric data. The GEOMETRY data type in Milvus solves this challenge by providing a native way to store and query flexible geometric data. | Cloud"
 type: origin
-token: H2GHwE8umiuP6WkwjxPcQOfGn0e
-sidebar_position: 12
 displayed_sidebar: default
+token: shared-use-geometry-field
+sidebar_label: "Geometry"
+sidebar_position: 12
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/geometry-field.md"
 
 ---
 
@@ -21,7 +22,7 @@ import TabItem from '@theme/TabItem';
 
 # Geometry Field
 
-When building applications like Geographic Information Systems (GIS), mapping tools, or location-based services, you often need to store and query geometric data. The `GEOMETRY` data type in Milvus solves this challenge by providing a native way to store and query flexible geometric data.
+When building applications like Geographic Information Systems (GIS), mapping tools, or location-based services, you often need to store and query geometric data. The `GEOMETRY` data type in Zilliz Cloud solves this challenge by providing a native way to store and query flexible geometric data.
 
 Use a GEOMETRY field when you need to combine vector similarity with spatial constraints, for example:
 
@@ -31,7 +32,7 @@ Use a GEOMETRY field when you need to combine vector similarity with spatial con
 
 - Maps & logistics: "assets **inside** a region" or "routes **intersecting** a path"
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 To use the GEOMETRY field, upgrade your SDK to the latest version.
 
@@ -226,7 +227,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 
@@ -374,9 +375,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 In this example, the `GEOMETRY` field defined in the collection schema allows null values with `nullable=True`. For details, refer to [Nullable & Default](./nullable-fields).
 
@@ -541,7 +543,7 @@ for i in 0..6 {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 
 milvus::EntityRows data = {{{"id", 1}, {"name", "Shop A"}, {"embeddings", std::vector<float>{0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8}}, {"geo", "POINT(13.399710 52.518010)"}},
                            {{"id", 2}, {"name", "Shop B"}, {"embeddings", std::vector<float>{0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}}, {"geo", "POINT(13.403934 52.522877)"}},
@@ -691,6 +693,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Step 3: Filtering operations\{#step-3-filtering-operations}
@@ -793,7 +796,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 
 milvus::IndexDesc index_vector("embeddings", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::L2);
 
@@ -884,6 +887,7 @@ sleep 3
 ```
 
 </TabItem>
+
 </Tabs>
 
 </details>
@@ -900,7 +904,7 @@ To filter on a `GEOMETRY` field, use a geometry operator in an expression:
 
 Where:
 
-- `operator` is one of the supported geometry operators (e.g., `ST_CONTAINS`, `ST_INTERSECTS`). Operator names must be all uppercase or all lowercase. For a list of supported operators, refer to [Supported geometry operators](./geometry-operators).
+- `operator` is one of the supported geometry operators (e.g., `ST_CONTAINS`, `ST_INTERSECTS`). Operator names must be all uppercase or all lowercase. For a list of supported operators, refer to [Supported geometry operators](./geometry-operators#supported-geometry-operators).
 
 - `geo_field` is the name of your `GEOMETRY` field.
 
@@ -1016,7 +1020,7 @@ for row in response.results().rows()? {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 
 std::string filter = "st_within(geo, 'POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))')";
 auto request = milvus::QueryRequest()
@@ -1103,6 +1107,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 #### Example 2: Find entities within 1km of a central point\{#example-2-find-entities-within-1km-of-a-central-point}
@@ -1211,7 +1216,7 @@ for row in response.results().rows()? {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 
 std::string filter = "st_dwithin(geo, 'POINT(13.403683 52.520711)', 1000.0)";
 auto request = milvus::QueryRequest()
@@ -1296,6 +1301,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 #### Example 3: Combine vector similarity with a spatial filter\{#example-3-combine-vector-similarity-with-a-spatial-filter}
@@ -1411,7 +1417,7 @@ for result in response.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 
 std::vector<float> query_vector = {0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8};
 std::string filter = "st_within(geo, 'POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))')";
@@ -1517,11 +1523,12 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Next: Accelerate queries\{#next-accelerate-queries}
 
-By default, queries on `GEOMETRY` fields without an index will perform a full scan of all rows, which can be slow on large datasets. To accelerate geometric queries, create an `AUTOINDEX` index on your GEOMETRY field.
+By default, queries on `GEOMETRY` fields without an index will perform a full scan of all rows, which can be slow on large datasets. To accelerate geometric queries, create an `RTREE` index on your GEOMETRY field.
 
 For details, refer to [RTREE](./rtree-index-type).
 
@@ -1533,7 +1540,7 @@ No, geometry data cannot be inserted into a dynamic field. Before inserting geom
 
 ### Does the GEOMETRY field support the mmap feature?\{#does-the-geometry-field-support-the-mmap-feature}
 
-Yes, the `GEOMETRY` field supports mmap. For more information, refer to [Use mmap](./use-mmap).
+Yes, the `GEOMETRY` field supports mmap. For more information, refer to [Use mmap](https://zilliverse.feishu.cn/wiki/P3wrwSMNNihy8Vkf9p6cTsWYnTb).
 
 ### Can I define the GEOMETRY field as nullable or set a default value?\{#can-i-define-the-geometry-field-as-nullable-or-set-a-default-value}
 

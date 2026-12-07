@@ -26,7 +26,7 @@ Use `LIKE` for wildcard matching and `=~` or `!~` for [RE2](https://github.com/g
 
 <Admonition type="info" icon="📘" title="Notes">
 
-These filters match string values. They do not change analyzer tokens or enable token-based `TEXT_MATCH` and `PHRASE_MATCH`. See [Regex Analyzer Filter](./regex-filter) and [Text Match](https://milvus.io/docs/keyword-match.md) for those mechanisms.
+These filters match string values. They do not change analyzer tokens or enable token-based `TEXT_MATCH` and `PHRASE_MATCH`. See [Regex Analyzer Filter](./regex-filter) and [Text Match](./text-match) for those mechanisms.
 
 </Admonition>
 

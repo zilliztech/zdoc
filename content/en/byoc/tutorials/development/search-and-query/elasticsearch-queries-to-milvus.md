@@ -1,7 +1,6 @@
 ---
 title: "Elasticsearch Queries to Milvus | BYOC"
 slug: /elasticsearch-queries-to-milvus
-sidebar_label: "Elasticsearch Queries to Milvus"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -9,32 +8,33 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Elasticsearch, built on Apache Lucene, is a leading open-source search engine. However, it faces challenges in modern AI applications, including high update costs, poor real-time performance, inefficient shard management, a non-cloud-native design, and excessive resource demands. As a cloud-native vector database, Milvus overcomes these issues with decoupled storage and computing, efficient indexing for high-dimensional data, and seamless integration with modern infrastructures. It offers superior performance and scalability for AI workloads. | BYOC"
 type: origin
-token: OFl9wHXpriM8aEkoONScpU1lnIf
-sidebar_position: 17
 displayed_sidebar: default
+token: shared-elasticsearch-queries-to-milvus
+sidebar_label: "Elasticsearch Queries to Milvus"
+sidebar_position: 17
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/elasticsearch-queries-to-milvus.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Elasticsearch Queries to Milvus
 
-Elasticsearch, built on Apache Lucene, is a leading open-source search engine. However, it faces challenges in modern AI applications, including high update costs, poor real-time performance, inefficient shard management, a non-cloud-native design, and excessive resource demands. As a cloud-native vector database, Milvus overcomes these issues with decoupled storage and computing, efficient indexing for high-dimensional data, and seamless integration with modern infrastructures. It offers superior performance and scalability for AI workloads.
+Elasticsearch, built on Apache Lucene, is a leading open-source search engine. However, it faces challenges in modern AI applications, including high update costs, poor real-time performance, inefficient shard management, a non-cloud-native design, and excessive resource demands. As a cloud-native vector database, Zilliz Cloud overcomes these issues with decoupled storage and computing, efficient indexing for high-dimensional data, and seamless integration with modern infrastructures. It offers superior performance and scalability for AI workloads.
 
-This article aims to facilitate the migration of your code base from Elasticsearch to Milvus, providing various examples of converting queries in between.
+This article aims to facilitate the migration of your code base from Elasticsearch to Zilliz Cloud, providing various examples of converting queries in between.
 
 ## Overview\{#overview}
 
-In Elasticsearch, operations in the query context generate relevance scores, while those in the filter context do not. Similarly, Milvus searches produce similarity scores, whereas its filter-like queries do not. When migrating your code base from Elasticsearch to Milvus, the key principle is converting fields used in Elasticsearch's query context into vector fields to enable similarity score generation. 
+In Elasticsearch, operations in the query context generate relevance scores, while those in the filter context do not. Similarly, Zilliz Cloud searches produce similarity scores, whereas its filter-like queries do not. When migrating your code base from Elasticsearch to Zilliz Cloud, the key principle is converting fields used in Elasticsearch's query context into vector fields to enable similarity score generation.
 
-The table below outlines some Elasticsearch query patterns and their corresponding equivalents in Milvus.
+The table below outlines some Elasticsearch query patterns and their corresponding equivalents in Zilliz Cloud.
 
 <table>
    <tr>
      <th><p>Elasticsearch Queries</p></th>
-     <th><p>Milvus Equivalents</p></th>
+     <th><p>Zilliz Cloud Equivalents</p></th>
      <th><p>Remarks</p></th>
    </tr>
    <tr>
@@ -84,12 +84,12 @@ The table below outlines some Elasticsearch query patterns and their correspondi
    <tr>
      <td><p><a href="./elasticsearch-queries-to-milvus#knn-query">kNN query</a></p></td>
      <td><p>Search</p></td>
-     <td><p>Milvus provides more advanced vector search capabilities.</p></td>
+     <td><p>Zilliz Cloud provides more advanced vector search capabilities.</p></td>
    </tr>
    <tr>
      <td><p><a href="./elasticsearch-queries-to-milvus#reciprocal-rank-fusion">Reciprocal rank fusion</a></p></td>
      <td><p>Hybrid Search</p></td>
-     <td><p>Milvus supports multiple reranking strategies.</p></td>
+     <td><p>Zilliz Cloud supports multiple reranking strategies.</p></td>
    </tr>
 </table>
 
@@ -99,13 +99,11 @@ In Elasticsearch, the full text queries enable you to search analyzed text field
 
 ### Match query\{#match-query}
 
-In Elasticsearch, a match query returns documents that match a provided text, number, date, or boolean value. The provided text is analyzed before matching. 
+In Elasticsearch, a match query returns documents that match a provided text, number, date, or boolean value. The provided text is analyzed before matching.
 
 The following is an example Elasticsearch search request with a match query.
 
 ```python
-from pymilvus import AnnSearchRequest, RRFRanker
-
 resp = client.search(
     query={
         "match": {
@@ -115,9 +113,10 @@ resp = client.search(
         }
     },
 )
+
 ```
 
-Milvus provides the same capability through the full-text search feature. You can convert the above Elasticsearch query into Milvus as follows:
+Zilliz Cloud provides the same capability through the full-text search feature. You can convert the above Elasticsearch query into Zilliz Cloud as follows:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -200,7 +199,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::SearchRequest()
     .WithCollectionName("my_collection")
     .WithAnnsField("message_sparse")
@@ -267,15 +266,16 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-In the example above, `message_sparse` is a sparse vector field derived from a VarChar field named `message`. Milvus uses the BM25 embedding model to convert the values in the `message` field into sparse vector embeddings and stores them in the `message_sparse` field. Upon receiving the search request, Milvus embeds the plain text query payload using the same BM25 model and performs a sparse vector search and returns the `id` and `message` fields specified in the `output_fields` parameter along with the corresponding similarity scores.
+In the example above, `message_sparse` is a sparse vector field derived from a VarChar field named `message`. Zilliz Cloud uses the BM25 embedding model to convert the values in the `message` field into sparse vector embeddings and stores them in the `message_sparse` field. Upon receiving the search request, Zilliz Cloud embeds the plain text query payload using the same BM25 model and performs a sparse vector search and returns the `id` and `message` fields specified in the `output_fields` parameter along with the corresponding similarity scores.
 
-To use this functionality, you must enable the analyzer on the `message` field and define a function to derive the `message_sparse` field from it. For detailed instructions on enabling the analyzer and creating the derivative function in Milvus, refer to [Full Text Search](./full-text-search).
+To use this functionality, you must enable the analyzer on the `message` field and define a function to derive the `message_sparse` field from it. For detailed instructions on enabling the analyzer and creating the derivative function in Zilliz Cloud, refer to [Full Text Search](./full-text-search).
 
 ## Term-level queries\{#term-level-queries}
 
-In Elasticsearch, term-level queries are used to find documents based on exact values in structured data, such as date ranges, IP addresses, prices, or product IDs. This section outlines the possible equivalents of some Elasticsearch term-level queries in Milvus. All examples in this section are adapted to operate within the filter context to align with Milvus's capabilities.
+In Elasticsearch, term-level queries are used to find documents based on exact values in structured data, such as date ranges, IP addresses, prices, or product IDs. This section outlines the possible equivalents of some Elasticsearch term-level queries in Zilliz Cloud. All examples in this section are adapted to operate within the filter context to align with Zilliz Cloud's capabilities.
 
 ### IDs\{#ids}
 
@@ -292,14 +292,14 @@ resp = client.search(
                         "4",
                         "100"
                     ]
-                }            
+                }
             }
         }
     },
 )
 ```
 
-In Milvus, you can also find entities based on their IDs as follows:
+In Zilliz Cloud, you can also find entities based on their IDs as follows:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -390,7 +390,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Use the filter parameter
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
@@ -469,9 +469,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-ids-query.html). For details on query and get requests as well as the filter expressions in Milvus, refer to [Query](./get-and-scalar-query) and [Filtering Explained](./filtering-overview).
+You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-ids-query.html). For details on query and get requests as well as the filter expressions in Zilliz Cloud, refer to [Query](./get-and-scalar-query) and [Filtering](./filtering-overview).
 
 ### Prefix query\{#prefix-query}
 
@@ -486,14 +487,15 @@ resp = client.search(
                     "user": {
                         "value": "ki"
                     }
-                }           
+                }
             }
         }
     },
 )
+
 ```
 
-In Milvus, you can find the entities whose values start with the specified prefix as follows:
+In Zilliz Cloud, you can find the entities whose values start with the specified prefix as follows:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -549,7 +551,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
     .WithFilter("user like \"ki%\"")
@@ -602,9 +604,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-prefix-query.html). For details on the `like` operator in Milvus, refer to [Using ](./basic-filtering-operators#pattern-matching-operators)[`LIKE`](./basic-filtering-operators#pattern-matching-operators)[ for Pattern Matching](./basic-filtering-operators#pattern-matching-operators).
+You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-prefix-query.html). For details on the `like` operator in Zilliz Cloud, refer to [Using `LIKE` for Pattern Matching](./basic-filtering-operators#pattern-matching-operators).
 
 ### Range query\{#range-query}
 
@@ -620,14 +623,15 @@ resp = client.search(
                         "gte": 10,
                         "lte": 20
                     }
-                }           
+                }
             }
         }
     },
 )
+
 ```
 
-In Milvus, you can find the entities whose values in a specific field are within a provided range as follows:
+In Zilliz Cloud, you can find the entities whose values in a specific field are within a provided range as follows:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -683,7 +687,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
     .WithFilter("10 <= age <= 20")
@@ -737,9 +741,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-range-query.html). For details on comparison operators in Milvus, see [Comparison operators](./basic-filtering-operators#comparison-operators).
+You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-range-query.html). For details on comparison operators in Zilliz Cloud, see [Comparison operators](./basic-filtering-operators#comparison-operators).
 
 ### Term query\{#term-query}
 
@@ -754,14 +759,15 @@ resp = client.search(
                     "status": {
                         "value": "retired"
                     }
-                }            
+                }
             }
         }
     },
 )
+
 ```
 
-In Milvus, you can find the entities whose values in the specified field are exactly the specified term as follows:
+In Zilliz Cloud, you can find the entities whose values in the specified field are exactly the specified term as follows:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -852,7 +858,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // use ==
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
@@ -946,9 +952,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-term-query.html). For details on comparison operators in Milvus, see [Comparison operators](./basic-filtering-operators#comparison-operators).
+You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-term-query.html). For details on comparison operators in Zilliz Cloud, see [Comparison operators](./basic-filtering-operators#comparison-operators).
 
 ### Terms query\{#terms-query}
 
@@ -964,14 +971,15 @@ resp = client.search(
                         "graduate",
                         "post-graduate"
                     ]
-                }        
+                }
             }
         }
     }
 )
+
 ```
 
-Milvus does not have a complete equivalence of this one. However, you can find the entities whose values in the specified field are one of the specified terms as follows:
+Zilliz Cloud does not have a complete equivalence of this one. However, you can find the entities whose values in the specified field are one of the specified terms as follows:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1062,7 +1070,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // use in
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
@@ -1156,9 +1164,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-terms-query.html). For details on range operators in Milvus, refer to [Range operators](./basic-filtering-operators#range-operators).
+You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-terms-query.html). For details on range operators in Zilliz Cloud, refer to [Range operators](./basic-filtering-operators#range-operators).
 
 ### Wildcard query\{#wildcard-query}
 
@@ -1173,14 +1182,15 @@ resp = client.search(
                     "user": {
                         "value": "ki*y"
                     }
-                }          
+                }
             }
         }
     },
 )
+
 ```
 
-Milvus does not support wildcard in its filtering conditions. However, you can use the `like` operator to achieve the similar effect as follows:
+Zilliz Cloud does not support wildcard in its filtering conditions. However, you can use the `like` operator to achieve the similar effect as follows:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1236,7 +1246,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
     .WithFilter("user like \"ki%\" AND user like \"%y\"")
@@ -1289,13 +1299,14 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-wildcard-query.html). For details on the range operators in Milvus, refer to [Range operators](./basic-filtering-operators#range-operators). 
+You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-wildcard-query.html). For details on the range operators in Zilliz Cloud, refer to [Range operators](./basic-filtering-operators#range-operators).
 
 ## Boolean query\{#boolean-query}
 
-In Elasticsearch, a boolean query is a query that matches documents matching boolean combinations of other queries. 
+In Elasticsearch, a boolean query is a query that matches documents matching boolean combinations of other queries.
 
 The following example is adapted from an example in Elasticsearch documentation on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-bool-query.html). The query will return users with `kimchy` in their names with a `production` tag.
 
@@ -1316,9 +1327,10 @@ resp = client.search(
         }
     },
 )
+
 ```
 
-In Milvus, you can do the similar thing as follows:
+In Zilliz Cloud, you can do the similar thing as follows:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1374,7 +1386,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
     .WithFilter("user like \"%kimchy%\" AND ARRAY_CONTAINS(tags, \"production\")")
@@ -1429,6 +1441,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 The above example assumes that you have a `user` field of the **VarChar** type and a `tags` field of the **Array** type, in the target collection. The query will return users with `kimchy` in their names with a `production` tag.
@@ -1457,9 +1470,10 @@ resp = client.search(
         }
     },
 )
+
 ```
 
-Milvus, as a specialized vector database, uses index types to optimize vector searches. Typically, it prioritizes approximate nearest neighbor (ANN) search for high-dimensional vector data. While brute-force kNN search with the FLAT index type delivers precise results, it is both time-consuming and resource-intensive. In contrast, ANN search using AUTOINDEX or other index types balances speed and accuracy, offering significantly faster and more resource-efficient performance than kNN. For details on index types and AUTOINDEX, you can read [Indexes](./indexes) and [AUTOINDEX Explained](./autoindex-explained).
+Zilliz Cloud, as a specialized vector database, uses index types to optimize vector searches. Typically, it prioritizes approximate nearest neighbor (ANN) search for high-dimensional vector data. While brute-force kNN search with the FLAT index type delivers precise results, it is both time-consuming and resource-intensive. In contrast, ANN search using AUTOINDEX or other index types balances speed and accuracy, offering significantly faster and more resource-efficient performance than kNN.
 
 A similar equivalence to the above vector query in Mlivus goes like this:
 
@@ -1520,7 +1534,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::SearchRequest()
     .WithCollectionName("my_collection")
     .WithAnnsField("image_vector")
@@ -1576,9 +1590,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-knn-query.html). For details on ANN searches in Milvus, read [Basic ANN Search](./single-vector-search).
+You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-knn-query.html). For details on ANN searches in Zilliz Cloud, read [Basic ANN Search](./single-vector-search).
 
 ### Reciprocal Rank Fusion\{#reciprocal-rank-fusion}
 
@@ -1628,9 +1643,9 @@ In this example, RRF combines results from two retrievers:
 
 Each retriever contributes up to 50 top matches, which are reranked by RRF, and the final top 10 results are returned.
 
-In Milvus, you can achieve a similar hybrid search by combining searches across multiple vector fields, applying a reranking strategy, and retrieving the top-K results from the combined list. Milvus supports both RRF and weighted reranker strategies. For more details, refer to [Weighted Ranker](./reranking-weighted-reranker) and its sibling pages.
+In Zilliz Cloud, you can achieve a similar hybrid search by combining searches across multiple vector fields, applying a reranking strategy, and retrieving the top-K results from the combined list. Zilliz Cloud supports both RRF and weighted reranker strategies. For more details, refer to [Reranking](./reranking-weighted-reranker).
 
-The following is a non-strict equivalence of the above Elasticsearch example in Milvus.
+The following is a non-strict equivalence of the above Elasticsearch example in Zilliz Cloud.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1739,7 +1754,7 @@ let res = client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::HybridSearchResponse response;
 milvus::HybridSearchRequest request;
 request.WithCollectionName("my_collection");
@@ -1829,22 +1844,23 @@ curl --request POST \
       ],
       "rerank": { "strategy": "rrf" },
       "limit": 10
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
-This example demonstrates a hybrid search in Milvus that combines:
+This example demonstrates a hybrid search in Zilliz Cloud that combines:
 
-1. **Dense vector search**: Using the inner product (IP) metric for approximate nearest neighbor (ANN) search on the `vector` field.
+1. **Dense vector search**: Using the inner product (IP) metric with `nprobe` set to 10 for approximate nearest neighbor (ANN) search on the `vector` field.
 
 1. **Sparse vector search**: Using the BM25 similarity metric on the `text_sparse` field.
 
 The results from these searches are executed separately, combined, and reranked using the Reciprocal Rank Fusion (RRF) ranker. The hybrid search returns the top 10 entities from the reranked list.
 
-Unlike Elasticsearch's RRF ranking, which merges results from standard text-based queries and kNN searches, Milvus combines results from sparse and dense vector searches, providing a unique hybrid search capability optimized for multimodal data.
+Unlike Elasticsearch's RRF ranking, which merges results from standard text-based queries and kNN searches, Zilliz Cloud combines results from sparse and dense vector searches, providing a unique hybrid search capability optimized for multimodal data.
 
 ## Recap\{#recap}
 
-In this article, we covered the conversions of typical Elasticsearch queries to their Milvus equivalents, including term-level queries, boolean queries, full-text queries, and vector queries. If you have further questions about converting other Elasticsearch queries, feel free to reach out to us.
+In this article, we covered the conversions of typical Elasticsearch queries to their Zilliz Cloud equivalents, including term-level queries, boolean queries, full-text queries, and vector queries. If you have further questions about converting other Elasticsearch queries, feel free to reach out to us.

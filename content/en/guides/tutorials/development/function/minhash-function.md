@@ -1,21 +1,21 @@
 ---
 title: "MinHash Function | Cloud"
 slug: /minhash-function
-sidebar_label: "MinHash Function"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "The MinHash function converts raw text into binary vectors that approximate Jaccard similarity between documents. It applies text shingling and multiple hash functions to produce fixed-length signature vectors, enabling fast near-duplicate detection and document deduplication at scale. | Cloud"
+description: "Use MinHash to convert text into binary vectors for Jaccard-based similarity search and near-duplicate detection. | Cloud"
 type: origin
-token: EAwdw2ZbtiBKttk66FTctUebn7f
-sidebar_position: 4
 displayed_sidebar: default
+token: shared-minhash-function
+sidebar_label: "MinHash Function"
+sidebar_position: 4
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/embedding-function/minhash-function.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -43,7 +43,7 @@ As a built-in function, MinHash runs within Zilliz Cloud and does not require ex
 
 The overall workflow consists of a **shared text processing pipeline** used by both document ingestion and query processing, followed by phase-specific operations for storage and retrieval.
 
-![IaqkbFEh8oQgGSx6NsocFoSOnDo](https://zdoc-images.s3.us-west-2.amazonaws.com/iaqkbfeh8oqggsx6nsocfosondo.png "IaqkbFEh8oQgGSx6NsocFoSOnDo")
+![Iaqkbfeh8oqggsx6nsocfosondo](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/0077448ea7872f2578d5834a3be5598c0f1819dc1d5222d87975326106d9ea9c.png)
 
 ### Shared text processing pipeline\{#shared-text-processing-pipeline}
 
@@ -214,7 +214,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 
@@ -284,10 +284,11 @@ fields='[
   {"fieldName": "id", "dataType": "Int64", "isPrimary": true},
   {"fieldName": "document_content", "dataType": "VarChar", "elementTypeParams": {"max_length": 9000, "enable_analyzer": true}},
   {"fieldName": "binary_vector", "dataType": "BinaryVector", "elementTypeParams": {"dim": 8192}}
-]' 
+]'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Define the MinHash function\{#define-the-minhash-function}
@@ -365,7 +366,7 @@ let schema = schema.add_function(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto function = std::make_shared<milvus::Function>("minhash_function", milvus::FunctionType::MINHASH);
 function->AddInputFieldName("document_content");
 function->AddOutputFieldName("binary_vector");
@@ -422,10 +423,11 @@ function='{
   "inputFieldNames": ["document_content"],
   "outputFieldNames": ["binary_vector"],
   "params": {"num_hashes": 256, "shingle_size": 3}
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 **Configuration options**
@@ -454,14 +456,14 @@ The `params` dictionary of the MinHash function accepts the following parameters
    <tr>
      <td><p><code>hash_function</code></p></td>
      <td><p>str</p></td>
-     <td><p><code>&quot;xxhash&quot;</code></p></td>
-     <td><p>Hash function to use. Options:</p><ul><li><p><code>&quot;xxhash&quot;</code> (fast)</p></li><li><p><code>&quot;sha1&quot;</code> (slower, higher collision resistance).</p></li></ul></td>
+     <td><p><code>"xxhash"</code></p></td>
+     <td><p>Hash function to use. Options: </p><ul><li><p><code>"xxhash"</code> (fast)</p></li><li><p><code>"sha1"</code> (slower, higher collision resistance).</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code>token_level</code></p></td>
      <td><p>str</p></td>
-     <td><p><code>&quot;word&quot;</code></p></td>
-     <td><p>Tokenization level. Options:</p><ul><li><p><code>&quot;word&quot;</code>: uses the field's analyzer for tokenization, then applies n-gram shingling.</p></li><li><p><code>&quot;char&quot;</code> / <code>&quot;character&quot;</code>: applies n-gram shingling directly on raw characters (no analyzer).</p></li></ul><p>Word-level provides stronger semantics and higher efficiency but depends on language-specific tokenization. Character-level is language-agnostic but produces higher-dimensional shingles with weaker semantics.</p></td>
+     <td><p><code>"word"</code></p></td>
+     <td><p>Tokenization level. Options:</p><ul><li><p><code>"word"</code>: uses the field's analyzer for tokenization, then applies n-gram shingling.</p></li><li><p><code>"char"</code> / <code>"character"</code>: applies n-gram shingling directly on raw characters (no analyzer).</p><p>Word-level provides stronger semantics and higher efficiency but depends on language-specific tokenization. Character-level is language-agnostic but produces higher-dimensional shingles with weaker semantics.</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code>seed</code></p></td>
@@ -542,7 +544,7 @@ let index_param = IndexParam::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::IndexDesc index("binary_vector", "minhash_index", milvus::IndexType::MINHASH_LSH, milvus::MetricType::MHJACCARD);
 index.AddExtraParam("mh_lsh_band", "128");
 index.AddExtraParam("mh_element_bit_width", "32");
@@ -585,10 +587,11 @@ IndexParam indexParam = new("binary_vector", "minhash_index", IndexType.MinHashL
 ```bash
 indexParams='[
   {"fieldName": "binary_vector", "indexType": "MINHASH_LSH", "metricType": "MHJACCARD", "params": {"mh_lsh_band": 128, "mh_element_bit_width": 32, "with_raw_data": true}}
-]' 
+]'
 ```
 
 </TabItem>
+
 </Tabs>
 
 Set `with_raw_data` to `True` if searches will use Jaccard refinement. The raw MinHash signatures are required to calculate estimated Jaccard similarity for the candidates returned by the LSH lookup.
@@ -649,7 +652,7 @@ client.create_collection(CreateCollectionRequest::builder()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 status = client->CreateCollection(milvus::CreateCollectionRequest()
                                  .WithCollectionName("dedup_collection")
                                  .WithCollectionSchema(schema)
@@ -717,10 +720,11 @@ curl --request POST \
     "indexParams": [
         {"fieldName": "binary_vector", "indexType": "MINHASH_LSH", "metricType": "MHJACCARD", "params": {"mh_lsh_band": 128, "mh_element_bit_width": 32, "with_raw_data": true}}
     ]
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 2: Insert documents\{#step-2-insert-documents}
@@ -803,7 +807,7 @@ client.insert(insert_req).await?;
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::EntityRows rows;
 rows.emplace_back(milvus::EntityRow{{"document_content", "information retrieval is a field of study that helps users find relevant information in large datasets"}});
 rows.emplace_back(milvus::EntityRow{{"document_content", "information retrieval is a research field focused on helping users find relevant data in large collections"}});
@@ -870,10 +874,11 @@ curl --request POST \
         {"document_content": "information retrieval is a research field focused on helping users find relevant data in large collections"},
         {"document_content": "information retrieval is a field of research helping users search for relevant information in large datasets"}
     ]
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 3: Search with MinHash\{#step-3-search-with-minhash}
@@ -979,7 +984,7 @@ println!("{:?}", res.results());
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchResponse response;
 status = client->Search(milvus::SearchRequest()
                             .WithCollectionName("dedup_collection")
@@ -1044,10 +1049,11 @@ curl --request POST \
     "limit": 3,
     "outputFields": ["document_content"],
     "searchParams": {"metric_type": "MHJACCARD", "params": {"mh_search_with_jaccard": true, "refine_k": 3}}
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 Set `mh_search_with_jaccard` to `True` to enable Jaccard refinement. `refine_k` controls the candidate-pool capacity used for refinement. Zilliz Cloud uses `max(refine_k, limit)` as the capacity, but may refine fewer candidates if the LSH lookup returns fewer matches. Increasing `refine_k` can improve result quality at the cost of additional computation.
@@ -1059,4 +1065,3 @@ Set `mh_search_with_jaccard` to `True` to enable Jaccard refinement. `refine_k` 
 - [Analyzer Overview](./analyzer-overview): Configure custom analyzers for text tokenization.
 
 - [MINHASH_LSH Index](./minhash-lsh): Learn about tuning LSH parameters for recall and performance.
-

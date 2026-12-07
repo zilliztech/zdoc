@@ -1,17 +1,18 @@
 ---
 title: "Voyage AI Ranker | Cloud"
 slug: /voyage-ai-model-ranker
-sidebar_label: "Voyage AI Ranker"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "The Voyage AI Ranker leverages Voyage AI's and search applications. | Cloud"
+description: "The Voyage AI Ranker leverages Voyage AI's specialized rerankers to enhance search relevance through semantic reranking. It provides high-performance reranking capabilities optimized for retrieval-augmented generation (RAG) and search applications. | Cloud"
 type: origin
-token: PpGlwYU6PiSsfVkZ7doco50vnKg
-sidebar_position: 2
 displayed_sidebar: default
+token: shared-voyage-ai-model-ranker
+sidebar_label: "Voyage AI Ranker"
+sidebar_position: 2
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/reranking/voyage-ai-ranker.md"
 
 ---
 
@@ -321,7 +322,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include <iostream>
 #include <memory>
 #include <string>
@@ -492,6 +493,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 </details>
@@ -586,7 +588,7 @@ let voyage_ranker = Function::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::FunctionPtr voyage_ranker = std::make_shared<milvus::Function>(
     "voyage_semantic_ranker", milvus::FunctionType::RERANK);
 voyage_ranker->AddInputFieldName("document");
@@ -642,9 +644,10 @@ voyageRanker.Params["integration_id"] = "YOUR_INTEGRATION_ID";
 ```
 
 </TabItem>
+
 </Tabs>
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 The number of strings in `queries` must match the number of queries issued in the search request.
 
@@ -737,7 +740,7 @@ println!("{results:?}");
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<float> query_vector = {0.12f, 0.21f, 0.29f, 0.41f};
 
 milvus::SearchRequest search_request;
@@ -841,6 +844,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 During this search:

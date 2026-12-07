@@ -1,21 +1,21 @@
 ---
 title: "Geometry Operators | BYOC"
 slug: /geometry-operators
-sidebar_label: "Geometry"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud supports a set of operators for spatial filtering on `GEOMETRY` fields, which are essential for managing and analyzing geometric data. These operators allow you to retrieve entities based on the geometric relationships between objects. | BYOC"
+description: "Milvus supports a set of operators for spatial filtering on GEOMETRY fields, which are essential for managing and analyzing geometric data. These operators allow you to retrieve entities based on the geometric relationships between objects. | BYOC"
 type: origin
-token: SOgiwzPxpisy8MkhtuecZqFbnaf
-sidebar_position: 9
 displayed_sidebar: default
+token: shared-geometry-operators
+sidebar_label: "Geometry"
+sidebar_position: 9
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/boolean/geometry-operators.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -30,17 +30,13 @@ All geometry operators function by taking two geometric arguments: the name of t
 To filter on a `GEOMETRY` field, use a geometry operator in an expression:
 
 - General: `{operator}(geo_field, '{wkt}')`
-
 - Distance-based: `ST_DWITHIN(geo_field, '{wkt}', distance)`
 
 Where:
 
-- `operator` is one of the supported geometry operators (e.g., `ST_CONTAINS`, `ST_INTERSECTS`). Operator names must be all uppercase or all lowercase. For a list of supported operators, refer to [Supported geometry operators](./geometry-operators#supported-geometry-operators).
-
+- `operator` is one of the supported geometry operators (e.g., `ST_CONTAINS`, `ST_INTERSECTS`). Operator names must be all uppercase or all lowercase. For a list of supported operators, refer to [Supported geometry operators](#supported-geometry-operators).
 - `geo_field` is the name of your `GEOMETRY` field.
-
 - `'{wkt}'` is the WKT representation of the geometry to query.
-
 - `distance` is the threshold specifically for `ST_DWITHIN`.
 
 To learn more about `GEOMETRY` fields in Zilliz Cloud, refer to [Geometry Field](./use-geometry-field).
@@ -49,22 +45,21 @@ To learn more about `GEOMETRY` fields in Zilliz Cloud, refer to [Geometry Field]
 
 The following table lists the geometry operators available in Zilliz Cloud.
 
-<Admonition type="info" title="Notes">
-
+&lt;callout emoji="📘">
+Notes
 Operator names must be **all uppercase** or **all lowercase**. Do not mix cases within the same operator name.
-
-</Admonition>
+&lt;/callout&gt;
 
 | Operator | Description | Example |
-| --- | --- | --- |
+|-|-|-|
 | `ST_EQUALS(A, B)` / `st_equals(A, B)` | Returns TRUE if two geometries are spatially identical, meaning they have the same set of points and dimension. | Are two geometries (A and B) exactly the same in space? |
-| `ST_CONTAINS(A, B)` / `st_contains(A, B)` | Returns TRUE if geometry A completely contains geometry B, with their interiors having at least one point in common. | Is a city boundary (A) containing a specific park (B)? |
+| `ST_CONTAINS(A, B) `/ `st_contains(A, B)` | Returns TRUE if geometry A completely contains geometry B, with their interiors having at least one point in common. | Is a city boundary (A) containing a specific park (B)? |
 | `ST_CROSSES(A, B)` / `st_crosses(A, B)` | Returns TRUE if geometries A and B partially intersect but do not fully contain each other. | Do two roads (A and B) cross at an intersection? |
 | `ST_INTERSECTS(A, B)` / `st_intersects(A, B)` | Returns TRUE if geometries A and B have at least one common point. This is the most general and widely used spatial query. | Does a search area (A) intersect with any of the store locations (B)? |
 | `ST_OVERLAPS(A, B)` / `st_overlaps(A, B)` | Returns TRUE if geometries A and B are of the same dimension, partially overlap, and neither fully contains the other. | Do two land plots (A and B) overlap? |
 | `ST_TOUCHES(A, B)` / `st_touches(A, B)` | Returns TRUE if geometries A and B share a common boundary but their interiors do not intersect. | Do two neighboring properties (A and B) share a border? |
 | `ST_WITHIN(A, B)` / `st_within(A, B)` | Returns TRUE if geometry A is completely contained within geometry B, with their interiors having at least one point in common. It's the inverse of `ST_Contains(B, A)`. | Is a specific point of interest (A) within a defined search radius (B)? |
-| `ST_DWITHIN(A, B, distance)` / `st_dwithin(A, B, distance)` | Returns TRUE if the distance between geometry A and geometry B is less than or equal to the specified distance.<br/>**Note**: Geometry B currently only supports points. The distance unit is meters. | Find all points within 5000 meters of a specific point (B). |
+| `ST_DWITHIN(A, B, distance)` / `st_dwithin(A, B, distance)` | Returns TRUE if the distance between geometry A and geometry B is less than or equal to the specified distance.  <br/>**Note**: Geometry B currently only supports points. The distance unit is meters. | Find all points within 5000 meters of a specific point (B). |
 
 ## ST_EQUALS / st_equals\{#stequals-stequals}
 
@@ -113,7 +108,7 @@ let filter = "ST_EQUALS(geo_field, 'POINT(10 20)')";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to check if a geometry matches a specific point
 std::string filter = "ST_EQUALS(geo_field, 'POINT(10 20)')";
 ```
@@ -146,6 +141,7 @@ filter="ST_EQUALS(geo_field, 'POINT(10 20)')"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ST_CONTAINS / st_contains\{#stcontains-stcontains}
@@ -195,7 +191,7 @@ let filter = "ST_WITHIN(geo_field, 'POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0))')";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to find geometries completely within a specific polygon.
 std::string filter = "ST_WITHIN(geo_field, 'POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0))')";
 ```
@@ -228,6 +224,7 @@ filter="ST_WITHIN(geo_field, 'POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0))')"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ST_CROSSES / st_crosses\{#stcrosses-stcrosses}
@@ -277,7 +274,7 @@ let filter = "ST_CROSSES(geo_field, 'LINESTRING(5 0, 5 10)')";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to find geometries that cross a line string.
 std::string filter = "ST_CROSSES(geo_field, 'LINESTRING(5 0, 5 10)')";
 ```
@@ -310,6 +307,7 @@ filter="ST_CROSSES(geo_field, 'LINESTRING(5 0, 5 10)')"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ST_INTERSECTS / st_intersects\{#stintersects-stintersects}
@@ -359,7 +357,7 @@ let filter = "ST_INTERSECTS(geo_field, 'LINESTRING (1 1, 2 2)')";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to find geometries that intersect with a specific line string.
 std::string filter = "ST_INTERSECTS(geo_field, 'LINESTRING (1 1, 2 2)')";
 ```
@@ -392,6 +390,7 @@ filter="ST_INTERSECTS(geo_field, 'LINESTRING (1 1, 2 2)')"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ST_OVERLAPS / st_overlaps\{#stoverlaps-stoverlaps}
@@ -441,7 +440,7 @@ let filter = "ST_OVERLAPS(geo_field, 'POLYGON((0 0, 0 10, 10 10, 10 0, 0 0))')";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to find geometries that partially overlap with a polygon.
 std::string filter = "ST_OVERLAPS(geo_field, 'POLYGON((0 0, 0 10, 10 10, 10 0, 0 0))')";
 ```
@@ -474,6 +473,7 @@ filter="ST_OVERLAPS(geo_field, 'POLYGON((0 0, 0 10, 10 10, 10 0, 0 0))')"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ST_TOUCHES / st_touches\{#sttouches-sttouches}
@@ -523,7 +523,7 @@ let filter = "ST_TOUCHES(geo_field, 'LINESTRING(0 0, 1 1)')";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to find geometries that only touch a line string at their boundaries.
 std::string filter = "ST_TOUCHES(geo_field, 'LINESTRING(0 0, 1 1)')";
 ```
@@ -556,6 +556,7 @@ filter="ST_TOUCHES(geo_field, 'LINESTRING(0 0, 1 1)')"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ST_WITHIN / st_within\{#stwithin-stwithin}
@@ -605,7 +606,7 @@ let filter = "ST_WITHIN(geo_field, 'POLYGON((110 38, 115 38, 115 42, 110 42, 110
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to find geometries that are completely within a larger polygon.
 std::string filter = "ST_WITHIN(geo_field, 'POLYGON((110 38, 115 38, 115 42, 110 42, 110 38))')";
 ```
@@ -638,6 +639,7 @@ filter="ST_WITHIN(geo_field, 'POLYGON((110 38, 115 38, 115 42, 110 42, 110 38))'
 ```
 
 </TabItem>
+
 </Tabs>
 
 For more information on how to use a `GEOMETRY` field, refer to [Geometry Field](./use-geometry-field).
@@ -689,7 +691,7 @@ let filter = "ST_DWITHIN(geo_field, 'POINT(120 30)', 5000)";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Find all stores within 5000 meters of the point (120 30)
 std::string filter = "ST_DWITHIN(geo_field, 'POINT(120 30)', 5000)";
 ```
@@ -722,4 +724,5 @@ filter="ST_DWITHIN(geo_field, 'POINT(120 30)', 5000)"
 ```
 
 </TabItem>
+
 </Tabs>

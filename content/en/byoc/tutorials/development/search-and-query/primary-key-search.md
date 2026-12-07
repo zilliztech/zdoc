@@ -1,7 +1,6 @@
 ---
 title: "Primary-Key Search | BYOC"
 slug: /primary-key-search
-sidebar_label: "Primary-Key Search"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -9,9 +8,11 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "When conducting similarity searches, you are always asked to provide one or more query vectors, even if the query vectors are already present in the target collection. To avoid retrieving vectors before the search, you can use primary keys instead. | BYOC"
 type: origin
-token: U7OvwHP3AiUWlckzIEKclLQQnPr
-sidebar_position: 8
 displayed_sidebar: default
+token: shared-primary-key-search
+sidebar_label: "Primary-Key Search"
+sidebar_position: 8
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/primary-key-search.md"
 
 ---
 
@@ -27,11 +28,11 @@ When conducting similarity searches, you are always asked to provide one or more
 
 On e-commerce platforms, users can enter a keyword to retrieve products that match it. Once the user views a product detail page, the platform will also display a list of similar products at the bottom of the page for users who want to compare them.
 
-The recommendations are sorted by their similarity to the keyword or the current product. To achieve this, platform developers need to retrieve the vector representation of the keyword or the current product from Milvus before the actual similarity search, which increases the round-trip between the platform and Milvus and results in a large number of high-dimensional floats being transmitted across the network.
+The recommendations are sorted by their similarity to the keyword or the current product. To achieve this, platform developers need to retrieve the vector representation of the keyword or the current product from Zilliz Cloud before the actual similarity search, which increases the round-trip between the platform and Zilliz Cloud and results in a large number of high-dimensional floats being transmitted across the network.
 
-To simplify the interaction logic between your applications and Milvus, reduce the number of round-trips, and avoid transmitting large amounts of high-dimensional floating-point values across the network, consider using primary key searches.
+To simplify the interaction logic between your applications and Zilliz Cloud, reduce the number of round-trips, and avoid transmitting large amounts of high-dimensional floating-point values across the network, consider using primary key searches.
 
-In a primary key search, you do not need to provide any query vectors. Instead, you are asked to provide the primary keys (`ids`) of the entities that contain the query vectors. 
+In a primary key search, you do not need to provide any query vectors. Instead, you are asked to provide the primary keys (`ids`) of the entities that contain the query vectors.
 
 ## Limits & restrictions\{#limits-and-restrictions}
 
@@ -41,7 +42,9 @@ In a primary key search, you do not need to provide any query vectors. Instead, 
 
 - For similarity searches involving embedding lists, you still need to retrieve the query vectors, arrange them into embedding lists, and run the searches.
 
-- For any nonexistent primary keys or those in an incorrect format, Milvus will prompt errors.
+- You cannot use primary keys instead of query vectors in RESTful APIs.
+
+- For any nonexistent primary keys or those in an incorrect format, Zilliz Cloud will prompt errors.
 
 - Primary keys and query vectors are mutually exclusive. Providing both also results in errors.
 
@@ -49,7 +52,7 @@ In a primary key search, you do not need to provide any query vectors. Instead, 
 
 The following examples assume that all provided Int64 IDs are available in the target collection.
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 The primary keys are not used for filtering; they are used only for vector retrieval.
 
@@ -58,6 +61,7 @@ The primary keys are not used for filtering; they are used only for vector retri
 ### Example 1: Basic primary-key search\{#example-1-basic-primary-key-search}
 
 To conduct a basic primary-key search, simply replace the query vectors with primary keys.
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -193,7 +197,7 @@ for result in res.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <vector>
@@ -303,7 +307,6 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/search" \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 # Prerequisite: run zilliz login and select your cluster with zilliz context set.
 
 zilliz vector search \
@@ -318,11 +321,14 @@ zilliz vector search \
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ### Example 2: Filtered search using primary keys\{#example-2-filtered-search-using-primary-keys}
 
-The following example assumes that `color` and `likes` are two schema-defined fields in the target collection. 
+The following example assumes that color and likes are two schema-defined fields in the target collection.
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -416,7 +422,7 @@ for result in res.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto searchRequest = milvus::SearchRequest()
                          .WithCollectionName("my_collection")
                          // highlight-start
@@ -508,7 +514,6 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/search" \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 # Prerequisite: run zilliz login and select your cluster with zilliz context set.
 
 zilliz vector search \
@@ -525,9 +530,12 @@ zilliz vector search \
 ```
 
 </TabItem>
+
 </Tabs>
 
+
 ### Example 3: Range search using primary keys\{#example-3-range-search-using-primary-keys}
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -636,7 +644,7 @@ for result in res.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto searchRequest = milvus::SearchRequest()
                          .WithCollectionName("my_collection")
                          .WithAnnsField("vector")
@@ -732,7 +740,6 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/search" \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 # Prerequisite: run zilliz login and select your cluster with zilliz context set.
 
 zilliz vector search \
@@ -753,11 +760,14 @@ zilliz vector search \
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ### Example 4: Grouping search using primary keys\{#example-4-grouping-search-using-primary-keys}
 
 The following example assumes `docId` is a schema-defined fields in the target collection.
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -850,7 +860,7 @@ for result in res.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto searchRequest = milvus::SearchRequest()
                          .WithCollectionName("my_collection")
                          .WithAnnsField("vector")
@@ -941,7 +951,6 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/search" \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 # Prerequisite: run zilliz login and select your cluster with zilliz context set.
 
 zilliz vector search \
@@ -958,5 +967,7 @@ zilliz vector search \
 ```
 
 </TabItem>
+
 </Tabs>
+
 

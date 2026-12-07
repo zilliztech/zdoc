@@ -1,17 +1,18 @@
 ---
 title: "Hugging Face Ranker | Cloud"
 slug: /hugging-face-ranker
-sidebar_label: "Hugging Face Ranker"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Vector search orders results by vector distance, but the initial order may not reflect how well each candidate's text answers the query. With a Hugging Face model provider integration, Hugging Face Ranker uses scores from the Hugging Face sentence-similarity task to reorder the candidates returned by vector search. | Cloud"
+description: "This topic describes how to rerank Milvus search results with hosted Hugging Face sentence-similarity models. | Cloud"
 type: origin
-token: P4UywHFH2iDFJWk2kwwcs22SnRc
-sidebar_position: 3
 displayed_sidebar: default
+token: shared-hugging-face-ranker
+sidebar_label: "Hugging Face Ranker"
+sidebar_position: 3
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/reranking/hugging-face-ranker.md"
 
 ---
 
@@ -21,45 +22,43 @@ import TabItem from '@theme/TabItem';
 
 # Hugging Face Ranker
 
-Vector search orders results by vector distance, but the initial order may not reflect how well each candidate's text answers the query. With a [Hugging Face model provider integration](./integrate-with-model-providers), Hugging Face Ranker uses scores from the Hugging Face sentence-similarity task to reorder the candidates returned by vector search.
+Vector search orders results by vector distance, but the initial order may not reflect how well each candidate's text answers the query. Hugging Face Ranker sends query and candidate text to hosted [Hugging Face Inference Providers](https://huggingface.co/docs/inference-providers/index) and uses `sentence-similarity` scores to reorder the candidates returned by Zilliz Cloud.
+
+This integration uses the hosted Hugging Face router. To rerank with a separately deployed Text Embeddings Inference (TEI) service, see [TEI Ranker](https://milvus.io/docs/tei-ranker.md).
+
+## Limits\{#limits}
+
+- The Function must reference exactly one non-nullable `VARCHAR` field in `input_field_names`.
+- The number of strings in `queries` must equal the number of search queries (`nq`).
 
 ## How it works\{#how-it-works}
 
-Hugging Face Ranker reranks candidate entities after vector search. The following diagram shows the general workflow between your application, Zilliz Cloud, and Hugging Face.
+![Hugging Face Ranker workflow](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/66b3ce7f9ab4707d873fbd29e3f215a45be6ec2ef97272230013c8b30939eaf0.png)
 
-![KDOBw9YpBhRHkJbwjL3cmZfWnvf](https://zdoc-images.s3.us-west-2.amazonaws.com/KDOBw9YpBhRHkJbwjL3cmZfWnvf.png)
+Hugging Face Ranker runs after the initial vector search:
 
-The general workflow has four steps:
+1. **Retrieve candidate entities.** Zilliz Cloud searches the configured vector field and collects candidate entities.
+1. **Prepare text for reranking.** The Function reads query text from `params.queries` and candidate text from the `VARCHAR` field specified in `input_field_names`.
+1. **Request similarity scores.** Zilliz Cloud sends the query as `source_sentence` and the candidate texts as `sentences` through `hf-inference` to the Hugging Face `sentence-similarity` pipeline.
+1. **Rerank the candidates.** Hugging Face returns one score per candidate. Zilliz Cloud orders candidates from highest to lowest score and returns the reranked results.
 
-1. **Retrieve candidate entities.** Zilliz Cloud runs vector search against the configured vector field and returns candidate entities.
+**How similarity scores are calculated**
 
-1. **Prepare text for reranking.** The Ranker reads the query text from `params.queries` and the candidate text from the non-nullable `VARCHAR` field specified in `input_field_names`.
+![How Hugging Face Ranker calculates similarity scores](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/440aca263f8d55cf5dacddbd5a7ef474a888cd6899c6c95f7690e0dc18071c78.png)
 
-1. **Request reranking scores.** Zilliz Cloud sends the query and candidate text to Hugging Face and receives a newly calculated similarity score for each candidate.
+The Hugging Face model calculates the scores in three stages:
 
-1. **Rerank and return the results.** Zilliz Cloud maps the scores to the candidate entities, orders them from highest to lowest score, and returns the reranked results.
+1. **Prepare the text inputs.** The Ranker reads the query text from `params.queries` and candidate text from the configured `VARCHAR` field.
+1. **Create separate model representations.** Zilliz Cloud sends the query as `source_sentence` and candidate texts as `sentences`. The model internally encodes the query and each candidate separately.
+1. **Compare and return scores.** The model compares the query representation with each candidate representation and returns one similarity score per candidate.
 
-**How reranking scores are calculated**
-
-The general workflow above shows where reranking occurs. The following process explains how Hugging Face calculates a new similarity score for each candidate.
-
-![L1jQwyef6hP51bb9EYjc6pV6nTd](https://zdoc-images.s3.us-west-2.amazonaws.com/L1jQwyef6hP51bb9EYjc6pV6nTd.png)
-
-1. **Prepare the text inputs.** The Ranker reads the query text from `params.queries` and the non-empty candidate text from the `VARCHAR` field specified in `input_field_names`.
-
-1. **Create embeddings.** Zilliz Cloud sends the query text as `source_sentence` and the candidate texts as `sentences` to Hugging Face through `hf-inference` for the [Sentence Similarity](https://huggingface.co/docs/huggingface_hub/package_reference/inference_client#huggingface_hub.InferenceClient.sentence_similarity) task. The model conceptually creates a query embedding and separate embeddings for the candidate texts.
-
-1. **Calculate and return scores.** The model compares the query embedding with each candidate embedding and returns one similarity score per candidate.
-
-The embeddings shown in the diagram are intermediate model processing; the Hugging Face API returns only similarity scores. Vector retrieval and reranking use separate representations and scores. Hugging Face Ranker does not reuse the candidate vectors or retrieval scores. The embedding model used to create the search vectors and the Hugging Face model used for reranking are independent and can be different.
-
-If you insert precomputed vectors, also store the original candidate text in a `VARCHAR` field so that Hugging Face Ranker can read it during reranking.
+The embeddings or representations used by the Hugging Face model are intermediate model processing. Hugging Face returns scores, not vectors. Initial vector retrieval and model reranking therefore use separate representations and may use different models.
 
 ## Before you start\{#before-you-start}
 
 Before using Hugging Face Ranker:
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 Zilliz Cloud connects to Hugging Face through [`hf-inference`](https://huggingface.co/docs/inference-providers/providers/hf-inference) and uses the [`sentence-similarity`](https://huggingface.co/tasks/sentence-similarity) task for Hugging Face Ranker. Zilliz Cloud does not control whether a specific model is currently served by `hf-inference`, remains available, or meets your stability, latency, and output-quality requirements. Verify the selected model on Hugging Face and evaluate it for your workload before using it in production.
 
@@ -73,15 +72,11 @@ Zilliz Cloud connects to Hugging Face through [`hf-inference`](https://huggingfa
 
 ## Use Hugging Face Ranker\{#use-hugging-face-ranker}
 
-Hugging Face Ranker is defined and applied at search time. You can enable, disable, or change the ranker for each search request without changing the collection schema.
+Hugging Face Ranker is defined and applied at search time. You can change or omit the ranker for each search without changing the collection schema.
 
-### Preparations\{#preparations}
+### Step 1: Prepare a collection\{#step-1-prepare-a-collection}
 
-The following setup creates a collection with three fields: `id` as the primary key, `document` as the `VARCHAR` field that stores the candidate text used for reranking, and `dense` as the vector field used for the initial search. It also inserts sample data for the search and reranking examples.
-
-<details>
-
-<summary>**Prepare a collection with sample data**</summary>
+The following example creates a collection with a text field for reranking and a vector field for initial retrieval:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -315,7 +310,7 @@ client.insert(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <vector>
@@ -492,9 +487,8 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/entities/insert" \
 ```
 
 </TabItem>
-</Tabs>
 
-</details>
+</Tabs>
 
 ### Define the rerank function\{#define-the-rerank-function}
 
@@ -581,7 +575,7 @@ let hugging_face_ranker = Function::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto hugging_face_ranker = std::make_shared<milvus::ModelRerank>("hugging_face_semantic_ranker");
 hugging_face_ranker->AddInputFieldName("document");
 // Use the text stored in the "document" VARCHAR field for reranking.
@@ -651,6 +645,7 @@ export RANKER='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 The example uses `sentence-transformers/all-MiniLM-L6-v2` only to demonstrate the configuration. The model is not a Zilliz Cloud recommendation or certification.
@@ -747,7 +742,7 @@ let response = client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<float> query_vector = {0.12f, 0.21f, 0.29f, 0.41f};
 
 auto function_score = std::make_shared<milvus::FunctionScore>();
@@ -846,22 +841,27 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/entities/search" \
 ```
 
 </TabItem>
+
 </Tabs>
 
 The search first retrieves candidate entities from the `dense` vector field. Hugging Face Ranker then uses the query text in `queries` and the `document` text from each candidate to calculate similarity scores through the sentence-similarity task. Zilliz Cloud returns the candidates in descending score order.
 
 ## Troubleshooting\{#troubleshooting}
 
-### The model is unavailable for the sentence-similarity task\{#the-model-is-unavailable-for-the-sentence-similarity-task}
+### The model is unavailable for sentence similarity\{#the-model-is-unavailable-for-sentence-similarity}
 
-Open the model page on Hugging Face and check the **Inference Providers** section. Confirm that `hf-inference` currently serves the model and that the model supports `sentence-similarity`. If either requirement is not met, select another model and verify it on its model page. Zilliz Cloud does not maintain a supported-model catalog for Hugging Face models.
+Open the model page on Hugging Face and check the **Inference Providers** section. Confirm that `hf-inference` serves the model for `sentence-similarity`. If not, select another model that supports the task.
 
-### The number of query texts does not match the search request\{#the-number-of-query-texts-does-not-match-the-search-request}
+### The number of query strings does not match the search request\{#the-number-of-query-strings-does-not-match-the-search-request}
 
 The number of strings in `queries` must equal the number of search queries (`nq`). For a search with one query vector, provide exactly one query string.
 
+### Candidate text is missing or nullable\{#candidate-text-is-missing-or-nullable}
+
+Ensure that `input_field_names` contains exactly one non-nullable `VARCHAR` field and that every candidate entity contains text in that field.
+
 ## Next steps\{#next-steps}
 
-Hugging Face Ranker can also be used with hybrid search. Search and hybrid search apply the ranker in the same manner: pass the rerank function through the `ranker` parameter at search time.
-
-For details, see [Multi-Vector Hybrid Search](./hybrid-search).
+- For shared model-ranker behavior and limits, see [Model Ranker Overview](https://milvus.io/docs/model-ranker-overview.md).
+- To generate embeddings through hosted Hugging Face Inference Providers, see [Hugging Face](./hugging-face).
+- To apply the ranker to hybrid search, see [Multi-Vector Hybrid Search](./hybrid-search).

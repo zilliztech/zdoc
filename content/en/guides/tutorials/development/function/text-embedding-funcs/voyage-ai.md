@@ -1,7 +1,6 @@
 ---
 title: "Voyage AI | Cloud"
 slug: /voyage-ai
-sidebar_label: "Voyage AI"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -9,36 +8,75 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "This topic describes how to configure and use Voyage AI embedding functions in Milvus. | Cloud"
 type: origin
-token: P4KNwDdqaivEZFk7RpOcYeyhn2N
-sidebar_position: 2
 displayed_sidebar: default
+token: shared-voyage-ai
+sidebar_label: "Voyage AI"
+sidebar_position: 2
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/embedding-function/voyage-ai.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Voyage AI
 
-This topic describes how to configure and use Voyage AI embedding functions in Milvus.
+This topic describes how to configure and use Voyage AI embedding functions in Zilliz Cloud.
 
-## Model choices\{#model-choices}
+## Choose an embedding model\{#choose-an-embedding-model}
 
-Milvus supports embedding models provided by Voyage AI. Below are the currently available embedding models for quick reference:
+Zilliz Cloud supports embedding models provided by Voyage AI. Below are the currently available embedding models for quick reference:
 
-| Model Name | Dimensions | Max Tokens | Description |
-| --- | --- | --- | --- |
-| `voyage-4-large` | 1024 (default), 256, 512, 2048 | 32,000 | The best general-purpose and multilingual retrieval quality. All embeddings created with the 4 series are compatible with each other. See [blog post](https://blog.voyageai.com/2026/01/15/voyage-4/) for details. |
-| `voyage-4` | 1024 (default), 256, 512, 2048 | 32,000 | Optimized for general-purpose and multilingual retrieval quality. All embeddings created with the 4 series are compatible with each other. See [blog post](https://blog.voyageai.com/2026/01/15/voyage-4/) for details. |
-| `voyage-4-lite` | 1024 (default), 256, 512, 2048 | 32,000 | Optimized for latency and cost. All embeddings created with the 4 series are compatible with each other. See [blog post](https://blog.voyageai.com/2026/01/15/voyage-4/) for details. |
-| voyage-3-large | 1,024 (default), 256, 512, 2,048 | 32,000 | The best general-purpose and multilingual retrieval quality. |
-| voyage-3 | 1,024 | 32,000 | Optimized for general-purpose and multilingual retrieval quality. Refer to [blog post](https://blog.voyageai.com/2024/09/18/voyage-3/) for details. |
-| voyage-3-lite | 512 | 32,000 | Optimized for latency and cost. Refer to [blog post](https://blog.voyageai.com/2024/09/18/voyage-3/) for details. |
-| voyage-code-3 | 1,024 (default), 256, 512, 2,048 | 32,000 | Optimized for code retrieval. Refer to [blog post](https://blog.voyageai.com/2024/12/04/voyage-code-3/) for details. |
-| voyage-finance-2 | 1,024 | 32,000 | Optimized for finance retrieval and RAG. Refer to [blog post](https://blog.voyageai.com/2024/06/03/domain-specific-embeddings-finance-edition-voyage-finance-2/) for details. |
-| voyage-law-2 | 1,024 | 16,000 | Optimized for legal retrieval and RAG. Also improved performance across all domains. Refer to [blog post](https://blog.voyageai.com/2024/04/15/domain-specific-embeddings-and-retrieval-legal-edition-voyage-law-2/) for details. |
-| voyage-code-2 | 1,536 | 16,000 | Optimized for code retrieval (17% better than alternatives) / Previous generation of code embeddings. Refer to [blog post](https://blog.voyageai.com/2024/01/23/voyage-code-2-elevate-your-code-retrieval/) for details. |
+<table>
+   <tr>
+     <th><p>Model Name</p></th>
+     <th><p>Dimensions</p></th>
+     <th><p>Max Tokens</p></th>
+     <th><p>Description</p></th>
+   </tr>
+   <tr>
+     <td><p>voyage-3-large</p></td>
+     <td><p>1,024 (default), 256, 512, 2,048</p></td>
+     <td><p>32,000</p></td>
+     <td><p>The best general-purpose and multilingual retrieval quality.</p></td>
+   </tr>
+   <tr>
+     <td><p>voyage-3</p></td>
+     <td><p>1,024</p></td>
+     <td><p>32,000</p></td>
+     <td><p>Optimized for general-purpose and multilingual retrieval quality. Refer to <a href="https://blog.voyageai.com/2024/09/18/voyage-3/">blog post</a> for details.</p></td>
+   </tr>
+   <tr>
+     <td><p>voyage-3-lite</p></td>
+     <td><p>512</p></td>
+     <td><p>32,000</p></td>
+     <td><p>Optimized for latency and cost. Refer to <a href="https://blog.voyageai.com/2024/09/18/voyage-3/">blog post</a> for details.</p></td>
+   </tr>
+   <tr>
+     <td><p>voyage-code-3</p></td>
+     <td><p>1,024 (default), 256, 512, 2,048</p></td>
+     <td><p>32,000</p></td>
+     <td><p>Optimized for code retrieval. Refer to <a href="https://blog.voyageai.com/2024/12/04/voyage-code-3/">blog post</a> for details.</p></td>
+   </tr>
+   <tr>
+     <td><p>voyage-finance-2</p></td>
+     <td><p>1,024</p></td>
+     <td><p>32,000</p></td>
+     <td><p>Optimized for finance retrieval and RAG. Refer to <a href="https://blog.voyageai.com/2024/06/03/domain-specific-embeddings-finance-edition-voyage-finance-2/">blog post</a> for details.</p></td>
+   </tr>
+   <tr>
+     <td><p>voyage-law-2</p></td>
+     <td><p>1,024</p></td>
+     <td><p>16,000</p></td>
+     <td><p>Optimized for legal retrieval and RAG. Also improved performance across all domains. Refer to <a href="https://blog.voyageai.com/2024/04/15/domain-specific-embeddings-and-retrieval-legal-edition-voyage-law-2/">blog post</a> for details.</p></td>
+   </tr>
+   <tr>
+     <td><p>voyage-code-2</p></td>
+     <td><p>1,536</p></td>
+     <td><p>16,000</p></td>
+     <td><p>Optimized for code retrieval (17% better than alternatives) / Previous generation of code embeddings. Refer to <a href="https://blog.voyageai.com/2024/01/23/voyage-code-2-elevate-your-code-retrieval/">blog post</a> for details.</p></td>
+   </tr>
+</table>
 
 For details, refer to [Text embedding models](https://docs.voyageai.com/reference/embeddings-api).
 
@@ -48,7 +86,7 @@ Before using a text embedding function, make sure the following prerequisites ar
 
 - **Choose an embedding model**
 
-    Decide which embedding model to use, as this choice determines the embedding behavior and output format. See [Choose an embedding model](./voyage-ai#model-choices) for details.
+    Decide which embedding model to use, as this choice determines the embedding behavior and output format. See [Choose an embedding model](#choose-an-embedding-model) for details.
 
 - **Integrate with Voyage AI and get your integration ID**
 
@@ -86,7 +124,7 @@ The following example defines a schema with one `VARCHAR` field `"document"` for
 ```python
 from pymilvus import MilvusClient, DataType, Function, FunctionType
 
-# Initialize Milvus client
+# Initialize client
 client = MilvusClient(
     uri="YOUR_CLUSTER_ENDPOINT",
     token="YOUR_CLUSTER_TOKEN"
@@ -232,7 +270,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <memory>
@@ -293,7 +331,7 @@ const schema = [
 using Milvus.Client.V2;
 using Milvus.Client.V2.Types;
 
-// Initialize Milvus client
+// Initialize client
 MilvusClientV2 client = new(new ConnectConfig
 {
     Uri = "YOUR_CLUSTER_ENDPOINT",
@@ -350,6 +388,7 @@ export schema='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Define the text embedding function\{#define-the-text-embedding-function}
@@ -358,7 +397,7 @@ The text embedding function automatically converts raw data stored in a `VARCHAR
 
 The example below adds a Function module (`voya`) that converts the scalar field `"document"` into embeddings, storing the resulting vectors in the `"dense"` vector field defined earlier.
 
-Once you have defined your embedding function, add it to your collection schema. This instructs Milvus to use the specified embedding function to process and store embeddings from your text data.
+Once you have defined your embedding function, add it to your collection schema. This instructs Zilliz Cloud to use the specified embedding function to process and store embeddings from your text data.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -374,7 +413,6 @@ text_embedding_function = Function(
         "provider": "voyageai",                   # Must be set to "voyageai"
         "model_name": "voyage-3-large",                 # Specifies the embedding model to use
         # Zilliz Cloud only: "integration_id": "YOUR_INTEGRATION_ID"
-        # "credential": "apikey_dev",               # Optional: Credential label specified in milvus.yaml
         # "url": "https://api.voyageai.com/v1/embeddings",     # Defaults to the official endpoint if omitted
         # "dim": "1024",                           # Output dimension of the vector embeddings after truncation
         # "truncation": "true",                    # Whether to truncate the input texts to fit within the context length. Defaults to true.
@@ -442,7 +480,7 @@ let schema = schema.add_function(function);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::FunctionPtr function = std::make_shared<milvus::Function>("voya", milvus::FunctionType::TEXTEMBEDDING);
 function->AddInputFieldName("document");
 function->AddOutputFieldName("dense");
@@ -519,6 +557,7 @@ export functionSchema='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Configure the index\{#configure-the-index}
@@ -536,7 +575,7 @@ index_params = client.prepare_index_params()
 index_params.add_index(
     field_name="dense",
     index_type="AUTOINDEX",
-    metric_type="COSINE" 
+    metric_type="COSINE"
 )
 ```
 
@@ -578,7 +617,7 @@ let index_params = vec![
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<milvus::IndexDesc> indexes = {
     milvus::IndexDesc("dense", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE)
 };
@@ -620,10 +659,11 @@ indexParams='{
   "indexName": "dense_index",
   "indexType": "AUTOINDEX",
   "metricType": "COSINE"
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Create the collection\{#create-the-collection}
@@ -636,8 +676,8 @@ Now create the collection using the schema and index parameters defined.
 ```python
 # Create collection named "demo"
 client.create_collection(
-    collection_name='demo', 
-    schema=schema, 
+    collection_name='demo',
+    schema=schema,
     index_params=index_params
 )
 ```
@@ -699,7 +739,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 status = client->CreateCollection(milvus::CreateCollectionRequest()
                                 .WithCollectionName("demo")
                                 .WithIndexes(std::move(indexes))
@@ -779,10 +819,11 @@ curl --request POST \
         "metricType": "COSINE"
       }
     ]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 2: Insert data\{#step-2-insert-data}
@@ -795,7 +836,7 @@ After setting up your collection and index, you're ready to insert your raw data
 ```python
 # Insert sample documents
 client.insert('demo', [
-    {'id': 1, 'document': 'Milvus simplifies semantic search through embeddings.'},
+    {'id': 1, 'document': 'Zilliz Cloud simplifies semantic search through embeddings.'},
     {'id': 2, 'document': 'Vector embeddings convert text into searchable numeric data.'},
     {'id': 3, 'document': 'Semantic search helps users find relevant information quickly.'},
 ])
@@ -808,7 +849,7 @@ client.insert('demo', [
 ```java
 Gson gson = new Gson();
 List<JsonObject> rows = Arrays.asList(
-        gson.fromJson("{\"id\": 1, \"document\": \"Milvus simplifies semantic search through embeddings.\"}", JsonObject.class),
+        gson.fromJson("{\"id\": 1, \"document\": \"Zilliz Cloud simplifies semantic search through embeddings.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 2, \"document\": \"Vector embeddings convert text into searchable numeric data.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 3, \"document\": \"Semantic search helps users find relevant information quickly.\"}", JsonObject.class)
 );
@@ -825,7 +866,7 @@ client.insert(InsertReq.builder()
 
 ```go
 _, err = client.Insert(ctx, milvusclient.NewRowBasedInsertOption("demo",
-    map[string]any{"id": int64(1), "document": "Milvus simplifies semantic search through embeddings."},
+    map[string]any{"id": int64(1), "document": "Zilliz Cloud simplifies semantic search through embeddings."},
     map[string]any{"id": int64(2), "document": "Vector embeddings convert text into searchable numeric data."},
     map[string]any{"id": int64(3), "document": "Semantic search helps users find relevant information quickly."},
 ))
@@ -840,7 +881,7 @@ if err != nil {
 
 ```rust
 let rows = vec![
-    json!({"id": 1, "document": "Milvus simplifies semantic search through embeddings."}),
+    json!({"id": 1, "document": "Zilliz Cloud simplifies semantic search through embeddings."}),
     json!({"id": 2, "document": "Vector embeddings convert text into searchable numeric data."}),
     json!({"id": 3, "document": "Semantic search helps users find relevant information quickly."}),
 ];
@@ -859,9 +900,9 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::EntityRows data = {
-    {{"id", 1}, {"document", "Milvus simplifies semantic search through embeddings."}},
+    {{"id", 1}, {"document", "Zilliz Cloud simplifies semantic search through embeddings."}},
     {{"id", 2}, {"document", "Vector embeddings convert text into searchable numeric data."}},
     {{"id", 3}, {"document", "Semantic search helps users find relevant information quickly."}}
 };
@@ -884,7 +925,7 @@ if (!status.IsOk()) {
 await client.insert({
   collection_name: 'demo',
   fields_data: [
-    { id: 1, document: 'Milvus simplifies semantic search through embeddings.' },
+    { id: 1, document: 'Zilliz Cloud simplifies semantic search through embeddings.' },
     { id: 2, document: 'Vector embeddings convert text into searchable numeric data.' },
     { id: 3, document: 'Semantic search helps users find relevant information quickly.' },
   ],
@@ -899,7 +940,7 @@ await client.insert({
 // Insert sample documents
 var rows = new List<IDictionary<string, object?>>
 {
-    new Dictionary<string, object?> { ["id"] = 1L, ["document"] = "Milvus simplifies semantic search through embeddings." },
+    new Dictionary<string, object?> { ["id"] = 1L, ["document"] = "Zilliz Cloud simplifies semantic search through embeddings." },
     new Dictionary<string, object?> { ["id"] = 2L, ["document"] = "Vector embeddings convert text into searchable numeric data." },
     new Dictionary<string, object?> { ["id"] = 3L, ["document"] = "Semantic search helps users find relevant information quickly." },
 };
@@ -923,19 +964,20 @@ curl --request POST \
   --data '{
     "collectionName": "demo",
     "data": [
-      { "id": 1, "document": "Milvus simplifies semantic search through embeddings." },
+      { "id": 1, "document": "Zilliz Cloud simplifies semantic search through embeddings." },
       { "id": 2, "document": "Vector embeddings convert text into searchable numeric data." },
       { "id": 3, "document": "Semantic search helps users find relevant information quickly." }
     ]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## Step 3: Search with text\{#step-3-search-with-text}
 
-After data insertion, perform a semantic search using raw query text. Milvus automatically converts your query into an embedding vector, retrieves relevant documents based on similarity, and returns the top-matching results.
+After data insertion, perform a semantic search using raw query text. Zilliz Cloud automatically converts your query into an embedding vector, retrieves relevant documents based on similarity, and returns the top-matching results.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -943,8 +985,8 @@ After data insertion, perform a semantic search using raw query text. Milvus aut
 ```python
 # Perform semantic search
 results = client.search(
-    collection_name='demo', 
-    data=['How does Milvus handle semantic search?'], # Use text query rather than query vector
+    collection_name='demo',
+    data=['How does Zilliz Cloud handle semantic search?'], # Use text query rather than query vector
     anns_field='dense',   # Use the vector field that stores embeddings
     limit=1,
     output_fields=['document'],
@@ -960,7 +1002,7 @@ print(results)
 ```java
 SearchResp searchResp = client.search(SearchReq.builder()
         .collectionName("demo")
-        .data(Collections.singletonList(new EmbeddedText("How does Milvus handle semantic search?")))
+        .data(Collections.singletonList(new EmbeddedText("How does Zilliz Cloud handle semantic search?")))
         .limit(1)
         .outputFields(Collections.singletonList("document"))
         .build());
@@ -980,7 +1022,7 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 searchResults, err := client.Search(ctx, milvusclient.NewSearchOption(
     "demo",
     1,
-    []entity.Vector{entity.Text("How does Milvus handle semantic search?")},
+    []entity.Vector{entity.Text("How does Zilliz Cloud handle semantic search?")},
 ).
     WithANNSField("dense").
     WithOutputFields("document"))
@@ -1002,7 +1044,7 @@ let response = client
         SearchRequest::builder()
             .collection_name("demo")
             .vector_field("dense")
-            .vectors(SearchVectors::EmbeddedText(vec!["How does Milvus handle semantic search?".into()]))
+            .vectors(SearchVectors::EmbeddedText(vec!["How does Zilliz Cloud handle semantic search?".into()]))
             .limit(1)
             .output_fields(["document"])
             .build()?,
@@ -1014,10 +1056,10 @@ let response = client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::SearchRequest()
                .WithCollectionName("demo")
-               .AddEmbeddedText("How does Milvus handle semantic search?")
+               .AddEmbeddedText("How does Zilliz Cloud handle semantic search?")
                .WithLimit(1)
                .WithAnnsField("dense")
                .AddOutputField("document");
@@ -1036,7 +1078,7 @@ if (!status.IsOk()) {
 ```javascript
 const results = await client.search({
   collection_name: 'demo',
-  data: ['How does Milvus handle semantic search?'],
+  data: ['How does Zilliz Cloud handle semantic search?'],
   anns_field: 'dense',
   limit: 1,
   output_fields: ['document'],
@@ -1054,7 +1096,7 @@ var results = await client.SearchAsync(new SearchReq
 {
     CollectionName = "demo",
     VectorFieldName = "dense",
-    Texts = new[] { "How does Milvus handle semantic search?" }, // Use text query rather than query vector
+    Texts = new[] { "How does Zilliz Cloud handle semantic search?" }, // Use text query rather than query vector
     Limit = 1,
     Parameters = new SearchParameters { OutputFields = { "document" } }
 });
@@ -1073,12 +1115,17 @@ curl --request POST \
   --header "Content-Type: application/json" \
   --data '{
     "collectionName": "demo",
-    "data": ["How does Milvus handle semantic search?"],
+    "data": ["How does Zilliz Cloud handle semantic search?"],
     "annsField": "dense",
     "limit": 1,
     "outputFields": ["document"]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
+
+## Next steps\{#next-steps}
+
+After configuring the embedding function, refer to the [Function Overview](./function-and-model-inference-overview) for additional guidance on index configuration, data insertion examples, and semantic search operations.

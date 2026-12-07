@@ -101,7 +101,7 @@ For more information about searches and queries, refer to the articles in the Se
 
 - [Full Text Search](./full-text-search)
 
-- [Text Match](https://milvus.io/docs/keyword-match.md)
+- [Text Match](./text-match)
 
 In addition, Zilliz Cloud also provides enhancements to improve search performance and efficiency. They are disabled by default, and you can enable and use them according to your service requirements. They are
 

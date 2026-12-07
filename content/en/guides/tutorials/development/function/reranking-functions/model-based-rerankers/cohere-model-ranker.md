@@ -1,17 +1,18 @@
 ---
 title: "Cohere Ranker | Cloud"
 slug: /cohere-model-ranker
-sidebar_label: "Cohere Ranker"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "The Cohere Ranker leverages Cohere's rerank models to improve result ordering by applying semantic reranking to retrieved candidates. | Cloud"
+description: "The Cohere Ranker leverages Cohere's powerful rerank models to enhance search relevance through semantic reranking. It provides enterprise-grade reranking capabilities with robust API infrastructure and optimized performance for production environments. | Cloud"
 type: origin
-token: Mtxfwvu2fiOLwXkcURCcJxDPnLd
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-cohere-model-ranker
+sidebar_label: "Cohere Ranker"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/reranking/cohere-ranker.md"
 
 ---
 
@@ -21,17 +22,17 @@ import TabItem from '@theme/TabItem';
 
 # Cohere Ranker
 
-The Cohere Ranker leverages [Cohere's](https://cohere.com/) rerank models to improve result ordering by applying semantic reranking to retrieved candidates.
+The Cohere Ranker leverages [Cohere's](https://cohere.com/) powerful rerank models to enhance search relevance through semantic reranking. It provides enterprise-grade reranking capabilities with robust API infrastructure and optimized performance for production environments.
 
-Unlike retrieval or embedding functions, Cohere Ranker runs as a **post-retrieval step**. It evaluates the semantic relevance between the query and document text and reorders the candidate results accordingly.
+Cohere Ranker is particularly valuable for applications requiring:
 
-Cohere Ranker is particularly useful when:
+- High-quality semantic understanding with state-of-the-art rerank models
 
-- Retrieved results are relevant but not ideally ordered
+- Enterprise-grade reliability and scalability for production workloads
 
-- Semantic relevance matters more than vector distance alone
+- Multilingual reranking capabilities across diverse content types
 
-- You need multilingual or long-text reranking
+- Consistent API performance with built-in rate limiting and error handling
 
 ## Before you start\{#before-you-start}
 
@@ -76,7 +77,7 @@ client = MilvusClient(
 
 collection_name = "cohere_rerank_demo"
 
-# Define collection schema 
+# Define collection schema
 schema = client.create_schema()
 
 schema.add_field("id", DataType.INT64, is_primary=True, auto_id=False)
@@ -298,7 +299,7 @@ client.insert(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include <iostream>
 #include <string>
 #include <vector>
@@ -474,6 +475,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 </details>
@@ -564,7 +566,7 @@ let cohere_ranker = FunctionScore::new().add_function(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto cohere_ranker = std::make_shared<milvus::FunctionScore>();
 auto cohere_function = std::make_shared<milvus::Function>("cohere_semantic_ranker", milvus::FunctionType::RERANK);
 cohere_function->AddInputFieldName("document");
@@ -618,9 +620,10 @@ cohereRanker.Params["integration_id"] = "YOUR_INTEGRATION_ID";
 ```
 
 </TabItem>
+
 </Tabs>
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 The number of strings in `queries` must match the number of queries issued in the search request.
 
@@ -753,7 +756,7 @@ println!("{:?}", response);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string collection_name = "cohere_rerank_demo";
 
 auto cohere_ranker = std::make_shared<milvus::FunctionScore>();
@@ -884,6 +887,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 During this search:
@@ -903,4 +907,3 @@ Search and hybrid search apply the ranker in the same manner.
 In both cases, you pass the rerank function via the `ranker` parameter at search time.
 
 For details, see [Multi-Vector Hybrid Search](./hybrid-search).
-

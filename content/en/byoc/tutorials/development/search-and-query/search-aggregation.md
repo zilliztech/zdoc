@@ -1,21 +1,21 @@
 ---
 title: "Search Aggregation | BYOC"
 slug: /search-aggregation
-sidebar_label: "Search Aggregation"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "When a shopper searches for \"black running shoes for daily training,\" approximate nearest neighbor (ANN) search ranks products by vector similarity and returns a flat Top-K list. The results can be relevant but repetitive in the example below, four of the first six results are Brand A products, while Brand B and Brand C appear once each. | BYOC"
+description: "Group vector search results into buckets, compute per-bucket metrics, order buckets, and return representative hits. | BYOC"
 type: origin
-token: Fighwx5zFiwaoIkV4q5cAJ1enDg
-sidebar_position: 7
 displayed_sidebar: default
+token: shared-search-aggregation
+sidebar_label: "Search Aggregation"
+sidebar_position: 7
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/search-aggregation.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -27,19 +27,19 @@ A flat list cannot directly provide a bucket-oriented summary. An application ma
 
 Search Aggregation organizes retained ANN candidates into buckets based on selected scalar fields. In this example, each brand becomes a separate bucket. Zilliz Cloud can calculate statistics for each bucket, order the buckets, and attach representative products. The application consumes this bucket-first response through `result.agg_buckets`.
 
-![CPHkwKQTRhuEQKbsxdacRZuCnVe](https://zdoc-images.s3.us-west-2.amazonaws.com/CPHkwKQTRhuEQKbsxdacRZuCnVe.png)
+![A flat running-shoe search result becomes a set of comparable brand buckets](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/e061c5e4ebfc4224710bb4ffc87b86e84e4c32c4723d53c1528e993fed3869aa.png)
 
 Search Aggregation does not run an exact full-collection aggregation. Bucket existence, counts, metrics, ordering, and representative hits depend on the candidates retained by the ANN and grouping stages.
 
 ## How it works\{#how-it-works}
 
-![Edbbw7oulhszR2baU7BcsjiMntf](https://zdoc-images.s3.us-west-2.amazonaws.com/Edbbw7oulhszR2baU7BcsjiMntf.png)
+![ANN candidates grouped by bucket keys and returned with counts, metrics, and representative hits](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/ed25d82b1b44f836367b03076c70a59715e6c0f3b8920112802529698d25a235.png)
 
 1. **Retrieve candidates.** Zilliz Cloud runs ANN search to find entities closest to the query vector. The grouping stage then retains a bounded number of candidates for each full composite key. This per-key candidate budget is the largest `TopHits.size` anywhere in the aggregation tree, or `1` when no level configures `top_hits`.
 
-1. **Build buckets.** The `SearchAggregation.fields` parameter defines the bucket key. Each unique combination of field values creates a separate key. In the figure, `fields=["brand"]` creates `(Brand A)`, `(Brand B)`, and `(Brand C)` bucket keys. Retained candidates with the same key belong to the same bucket and contribute to its `count`. `SearchAggregation.size` limits how many buckets Zilliz Cloud returns.
+2. **Build buckets.** `SearchAggregation.fields` defines the bucket key. Each unique combination of field values creates a separate key. In the figure, `fields=["brand"]` creates `(Brand A)`, `(Brand B)`, and `(Brand C)` bucket keys. Retained candidates with the same key belong to the same bucket and contribute to its `count`. `SearchAggregation.size` limits how many buckets Zilliz Cloud returns.
 
-1. **Calculate and return results.** Each returned bucket contains its key and retained-candidate count. Zilliz Cloud can also calculate configured metrics, order the buckets, return representative entities, and build child buckets. Each `AggregationBucket` in `result.agg_buckets` exposes `key`, `count`, `metrics`, `hits`, and `sub_groups`. When Search Aggregation is enabled, the ordinary search-hit list is empty.
+3. **Calculate and return results.** Each returned bucket contains its key and retained-candidate count. Zilliz Cloud can also calculate configured metrics, order the buckets, return representative entities, and build child buckets. Each `AggregationBucket` in `result.agg_buckets` exposes `key`, `count`, `metrics`, `hits`, and `sub_groups`. When Search Aggregation is enabled, the ordinary search-hit list is empty.
 
 In the diagram, `TopHits.size=4` supplies a per-key candidate budget of four, so the four retained Brand A candidates produce `count: 4`. The completed Brand A card shows only two of the four returned representative hits to keep the figure compact.
 
@@ -51,11 +51,11 @@ Before using Search Aggregation, note the following limits:
 
 - **Nested aggregations:** A request can contain one root `SearchAggregation` and up to three nested `sub_aggregation` levels, for a maximum of four levels in total. Across all levels, at most 10 fields can be used to create bucket keys.
 
-- **Fields used to create bucket keys.** The `SearchAggregation.fields` parameter supports Boolean, integer, `VARCHAR`, and `TIMESTAMPTZ` fields. It does not support `FLOAT`, `DOUBLE`, `ARRAY`, `JSON`, `GEOMETRY`, `TEXT`, vector, or dynamic fields.
+- **Fields used to create bucket keys:** `SearchAggregation.fields` supports Boolean, integer, `VARCHAR`, and `TIMESTAMPTZ` fields. It does not support `FLOAT`, `DOUBLE`, `ARRAY`, `JSON`, `GEOMETRY`, `TEXT`, vector, or dynamic fields.
 
-- **Metric fields.** The `count` operation accepts `"*"` or any non-`JSON`, non-dynamic field and skips `NULL` values when a field is specified. `sum` and `avg` accept integer and floating-point fields. `min` and `max` additionally accept string and `TIMESTAMPTZ` fields.
+- **Metric fields:** `count` accepts `"*"` or any non-`JSON`, non-dynamic field and skips `NULL` values when a field is specified. `sum` and `avg` accept integer and floating-point fields. `min` and `max` additionally accept string and `TIMESTAMPTZ` fields.
 
-- **Top Hits sorting fields.** The `TopHits.sort` parameter accepts comparable Boolean, integer, floating-point, string, and `TIMESTAMPTZ` fields, plus `_score`. It does not support `ARRAY`, `JSON`, `GEOMETRY`, vector, or dynamic fields.
+- **Top Hits sorting fields:** `TopHits.sort` accepts comparable Boolean, integer, floating-point, string, and `TIMESTAMPTZ` fields, plus `_score`. It does not support `ARRAY`, `JSON`, `GEOMETRY`, vector, or dynamic fields.
 
 - **Candidate budget:** The largest `TopHits.size` anywhere in the aggregation tree is also the number of candidates retained per full composite key. If no level configures `top_hits`, Zilliz Cloud retains one candidate per key. Bucket `count` and metrics are calculated from these retained candidates, so changing `TopHits.size` can change them.
 
@@ -63,21 +63,27 @@ Before using Search Aggregation, note the following limits:
 
 - **Repeated fields:** The same field cannot appear in more than one `SearchAggregation.fields` list. For example, if the root aggregation uses `fields=["category"]`, a nested `sub_aggregation` cannot also use `fields=["category"]`.
 
-- **Unsupported combinations:** Search Aggregation cannot be combined with a non-zero `offset`, Search Iterators, Hybrid Search, a Highlighter, or Grouping Search. A top-level `offset` value of `0` is equivalent to omitting the parameter. At the REST v2 protocol level, `searchAggregation` and `ids` cannot be specified together.
+- **Unsupported combinations:** Search Aggregation cannot be combined with a non-zero `offset`, Search Iterators, Hybrid Search, a Highlighter, or Grouping Search. A top-level `offset` value of `0` is equivalent to omitting the parameter. In REST v2 search requests, `searchAggregation` and `ids` cannot be specified together.
 
-- **Returned entries.** Keep the calculated maximum number of result entries at or below 10,000. The server calculates this maximum as `number of query vectors × product of the effective search_size at every aggregation level × largest TopHits.size at any level`. 
+- **Returned entries:** By default, Zilliz Cloud rejects a Search Aggregation request when the request's calculated maximum number of result entries exceeds 10,000. This threshold is controlled by `proxy.maxSearchAggregationResultEntries`. Set the configuration value to `0` or a negative number to disable this check.
 
-    Use `1` for the last factor when no level configures `TopHits`. For example, one query vector, 10 root buckets, five child buckets per root bucket, and two hits per child bucket produce a calculated maximum of `1 × 10 × 5 × 2 = 100`.
+  Zilliz Cloud calculates this maximum as:
+
+  `number of query vectors × product of the effective search_size at every aggregation level × largest TopHits.size at any level`
+
+  For this server-side calculation, the effective `search_size` at a level is the explicitly configured `search_size`, or that level's `size` when `search_size` is omitted. The PyMilvus API used in this guide does not currently expose `search_size`, so PyMilvus requests use each level's `size` for this calculation. Use `1` for the last factor when no level configures `TopHits`. For example, one query vector, 10 root buckets, five child buckets per root bucket, and two hits per child bucket produce a calculated maximum of:
+
+  `1 × 10 × 5 × 2 = 100`
 
 ## Use Search Aggregation\{#use-search-aggregation}
 
 Choose an example based on what you want to accomplish:
 
 | Go to | Description | Key settings |
-| --- | --- | --- |
-| [Compare and sort buckets](./search-aggregation#compare-and-sort-buckets) | Calculate per-bucket statistics to compare buckets, then sort the returned buckets by metrics, counts, or keys. | `fields`, `size`, `metrics`, `order` |
-| [Show representative results from each bucket](./search-aggregation#show-representative-results-from-each-bucket) | Return a limited number of entities from each bucket and sort those entities independently by scalar fields or vector score. | `top_hits`, `TopHits.size`, `TopHits.sort` |
-| [Group results at multiple levels](./search-aggregation#group-results-at-multiple-levels) | Organize results into parent and child bucket levels to analyze multiple dimensions in sequence. | `sub_aggregation` |
+|---|---|---|
+| [Compare and sort buckets](#compare-and-sort-buckets) | Calculate per-bucket statistics to compare buckets, then sort the returned buckets by metrics, counts, or keys. | `fields`, `size`, `metrics`, `order` |
+| [Show representative results from each bucket](#show-representative-results-from-each-bucket) | Return a limited number of entities from each bucket and sort those entities independently by scalar fields or vector score. | `top_hits`, `TopHits.size`, `TopHits.sort` |
+| [Group results at multiple levels](#group-results-at-multiple-levels) | Organize results into parent and child bucket levels to analyze multiple dimensions in sequence. | `sub_aggregation` |
 
 The examples below use a product collection with brand, category, color, price, and rating fields. All brand names, product names, prices, ratings, and search results are synthetic example data. Expand the following section to create the collection and define the shared search variables.
 
@@ -529,7 +535,7 @@ client.load_collection(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <memory>
@@ -590,7 +596,7 @@ if (!status.IsOk()) {
 import { DataType, MilvusClient } from '@zilliz/milvus2-sdk-node';
 
 const client = new MilvusClient({
-  address: 'YOUR_CLUSTER_ENDPOINT', username: 'root', password: 'Milvus',
+  address: 'YOUR_CLUSTER_ENDPOINT', token: 'YOUR_CLUSTER_TOKEN',
 });
 const collectionName = 'product_search_aggregation';
 
@@ -720,6 +726,7 @@ curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/load" --h
 ```
 
 </TabItem>
+
 </Tabs>
 
 </details>
@@ -808,7 +815,7 @@ let aggregation = SearchAggregation::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchAggregationPtr aggregation = std::make_shared<milvus::SearchAggregation>();
 aggregation->WithFields({"brand"}).
     WithSize(3).
@@ -889,6 +896,7 @@ search "$payload"
 ```
 
 </TabItem>
+
 </Tabs>
 
 Pass the object to the `search_aggregation` parameter of `MilvusClient.search()`:
@@ -998,7 +1006,7 @@ println!("{:?}", result.results().get_agg_buckets());
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchResponse search_resp;
 status = client->Search(milvus::SearchRequest()
                             .WithCollectionName("product_search_aggregation")
@@ -1105,6 +1113,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 When `search_aggregation` is set, PyMilvus returns no ordinary entity hits in `result[0]`. Read the bucket response from `result.agg_buckets[0]` instead. The `output_fields` parameter controls which scalar fields appear in each returned `AggregationHit.fields` mapping; Zilliz Cloud can still use metric-source and sort fields that are not listed in `output_fields`.
@@ -1113,62 +1122,73 @@ When `search_aggregation` is set, PyMilvus returns no ordinary entity hits in `r
 
 <summary>View the example bucket output</summary>
 
-The following output was captured from the request above and serialized as JSON for readability. PyMilvus returns `AggregationBucket` objects rather than JSON. The `key` value is always an ordered list of key components, even when `fields` contains only one field. This preserves field order for composite keys.
+The following response was captured from the request above and serialized as JSON for readability. PyMilvus returns `AggregationBucket` objects rather than JSON, exposing each key component as a `field_name`/`field_id`/`value` dict. Either way, the `key` value is always an ordered list of key components, even when `fields` contains only one field. This preserves field order for composite keys.
 
 ```json
-[
-  {
-    "key": [
-      {
-        "field_id": 103,
-        "field_name": "brand",
-        "value": "Brand B"
-      }
-    ],
-    "count": 1,
-    "metrics": {
-      "product_count": 1,
-      "avg_price": 159.99,
-      "min_price": 159.99
-    },
-    "hits": [],
-    "sub_groups": []
-  },
-  {
-    "key": [
-      {
-        "field_id": 103,
-        "field_name": "brand",
-        "value": "Brand A"
-      }
-    ],
-    "count": 1,
-    "metrics": {
-      "product_count": 1,
-      "avg_price": 129.99,
-      "min_price": 129.99
-    },
-    "hits": [],
-    "sub_groups": []
-  },
-  {
-    "key": [
-      {
-        "field_id": 103,
-        "field_name": "brand",
-        "value": "Brand C"
-      }
-    ],
-    "count": 1,
-    "metrics": {
-      "product_count": 1,
-      "avg_price": 119.99,
-      "min_price": 119.99
-    },
-    "hits": [],
-    "sub_groups": []
-  }
-]
+{
+  "aggTopks": [
+    3
+  ],
+  "code": 0,
+  "cost": 0,
+  "data": [
+    {
+      "buckets": [
+        {
+          "count": 1,
+          "hits": [],
+          "key": [
+            {
+              "fieldId": 103,
+              "fieldName": "brand",
+              "value": "Brand B"
+            }
+          ],
+          "metrics": {
+            "avg_price": 159.99,
+            "min_price": 159.99,
+            "product_count": 1
+          },
+          "subGroups": []
+        },
+        {
+          "count": 1,
+          "hits": [],
+          "key": [
+            {
+              "fieldId": 103,
+              "fieldName": "brand",
+              "value": "Brand A"
+            }
+          ],
+          "metrics": {
+            "avg_price": 129.99,
+            "min_price": 129.99,
+            "product_count": 1
+          },
+          "subGroups": []
+        },
+        {
+          "count": 1,
+          "hits": [],
+          "key": [
+            {
+              "fieldId": 103,
+              "fieldName": "brand",
+              "value": "Brand C"
+            }
+          ],
+          "metrics": {
+            "avg_price": 119.99,
+            "min_price": 119.99,
+            "product_count": 1
+          },
+          "subGroups": []
+        }
+      ]
+    }
+  ]
+}
 ```
 
 </details>
@@ -1178,7 +1198,7 @@ For the single query vector in this guide, read the returned top-level buckets f
 Read the configuration as follows:
 
 | Setting | What it controls | In this example |
-| --- | --- | --- |
+|---|---|---|
 | `fields` | How Zilliz Cloud creates bucket keys | Creates one bucket for each distinct `brand` value. |
 | `size` | The maximum number of returned buckets | Returns up to three brand buckets. |
 | `metrics` | The statistics calculated for each bucket | Calculates product count, average price, and minimum price. |
@@ -1192,10 +1212,10 @@ With these settings, Zilliz Cloud returns the Brand B, Brand A, and Brand C buck
 
 <summary>Metric and ordering rules</summary>
 
-Each `SearchAggregation.metrics` entry maps a user-defined alias to an operation and its source:
+Each `SearchAggregation.metrics` entry maps a user-defined alias to `{operation: source}`:
 
 | Source | Supported operations | Behavior |
-| --- | --- | --- |
+|---|---|---|
 | Any non-`JSON`, non-dynamic field | `count` | Counts retained candidates whose source field is not `NULL`. |
 | Integer or floating-point field | `sum`, `avg`, `min`, `max` | Calculates over non-null retained values. |
 | String or `TIMESTAMPTZ` field | `min`, `max` | Selects the minimum or maximum non-null retained value. |
@@ -1205,7 +1225,7 @@ Each `SearchAggregation.metrics` entry maps a user-defined alias to an operation
 `SearchAggregation.order` accepts the following keys:
 
 | Order key | Meaning |
-| --- | --- |
+|---|---|
 | A metric alias | Sorts by a value calculated in `metrics` at the same aggregation level, such as `avg_price`. |
 | `_count` | Sorts by the number of retained candidates in each bucket. |
 | `_key` | Sorts by the bucket key rather than a collection field named `_key`. |
@@ -1265,7 +1285,7 @@ let aggregation = SearchAggregation::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchAggregationPtr aggregation = std::make_shared<milvus::SearchAggregation>();
 aggregation->WithFields({"brand"}).
     WithSize(3).
@@ -1318,6 +1338,7 @@ search "$payload"
 ```
 
 </TabItem>
+
 </Tabs>
 
 With `L2`, calculate the minimum `_score` value and sort the metric alias in ascending order so that buckets with the lowest distance come first.
@@ -1376,7 +1397,7 @@ let aggregation = SearchAggregation::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchAggregationPtr aggregation = std::make_shared<milvus::SearchAggregation>();
 aggregation->WithFields({"brand", "color"}).WithSize(6);
 ```
@@ -1420,13 +1441,14 @@ search "$payload"
 ```
 
 </TabItem>
+
 </Tabs>
 
 This configuration can produce keys such as `(Brand A, black)`, `(Brand A, blue)`, and `(Brand B, white)`. Two entities share a bucket only when both values match. Zilliz Cloud preserves the list order, so `brand` is the first key component and `color` is the second. When `_key` is used in `order`, Zilliz Cloud compares composite key components in the same order. Pass multiple strings in one flat list; nested lists are not supported.
 
-`size=6` is the maximum number of composite buckets returned at this aggregation level. The example data contains five distinct brand-color combinations, so all five can be returned. In the [returned-entry limit](./search-aggregation#limits), this request contributes `1 query vector × 6 buckets × 1 = 6` configured result entries.
+`size=6` is the maximum number of composite buckets returned at this aggregation level. The example data contains five distinct brand-color combinations, so all five can be returned. In the [returned-entry limit](#limits), this request contributes `1 query vector × 6 buckets × 1 = 6` configured result entries.
 
-Multiple fields in one `SearchAggregation.fields` list create a composite bucket key at that aggregation level. To create a parent-child bucket hierarchy, use a [nested aggregation](./search-aggregation#group-results-at-multiple-levels).
+Multiple fields in one `SearchAggregation.fields` list create a composite bucket key at that aggregation level. To create a parent-child bucket hierarchy, use a [nested aggregation](#group-results-at-multiple-levels).
 
 </details>
 
@@ -1501,7 +1523,7 @@ let aggregation = SearchAggregation::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::AggregationTopHitsPtr top_hits = std::make_shared<milvus::AggregationTopHits>();
 top_hits->WithSize(2).
     WithSorts({
@@ -1570,66 +1592,63 @@ search "$payload"
 ```
 
 </TabItem>
+
 </Tabs>
 
 <details>
 
 <summary>View a bucket with representative hits</summary>
 
-The following Brand A bucket was captured from the request above and serialized as JSON for readability.
+The following Brand A bucket was captured from the request above and serialized as JSON for readability. In the REST response, each hit carries the primary key under the primary-key field's name (`id` here), the similarity score as `distance`, and the requested output fields flattened onto the hit object.
 
 ```json
 {
+  "count": 2,
+  "hits": [
+    {
+      "brand": "Brand A",
+      "category": "running_shoes",
+      "color": "black",
+      "distance": 0.99976647,
+      "id": 1,
+      "in_stock": true,
+      "name": "Runner A1",
+      "price": 129.99,
+      "rating": 4.7
+    },
+    {
+      "brand": "Brand A",
+      "category": "running_shoes",
+      "color": "blue",
+      "distance": 0.99970484,
+      "id": 2,
+      "in_stock": true,
+      "name": "Trail A2",
+      "price": 139.99,
+      "rating": 4.6
+    }
+  ],
   "key": [
     {
-      "field_id": 103,
-      "field_name": "brand",
+      "fieldId": 103,
+      "fieldName": "brand",
       "value": "Brand A"
     }
   ],
-  "count": 2,
   "metrics": {},
-  "hits": [
-    {
-      "pk": 1,
-      "score": 0.99976646900177,
-      "fields": {
-        "brand": "Brand A",
-        "category": "running_shoes",
-        "color": "black",
-        "in_stock": true,
-        "name": "Runner A1",
-        "price": 129.99,
-        "rating": 4.7
-      }
-    },
-    {
-      "pk": 2,
-      "score": 0.9997048377990723,
-      "fields": {
-        "brand": "Brand A",
-        "category": "running_shoes",
-        "color": "blue",
-        "in_stock": true,
-        "name": "Trail A2",
-        "price": 139.99,
-        "rating": 4.6
-      }
-    }
-  ],
-  "sub_groups": []
+  "subGroups": []
 }
 ```
 
 </details>
 
 | Parameter | Purpose |
-| --- | --- |
+|---|---|
 | `top_hits` | Optional. Configures representative entities for this aggregation level. If omitted, `bucket.hits` is empty and the per-key candidate budget defaults to one. |
 | `TopHits.size` | Returns up to two representative entities from each selected bucket and sets the per-key candidate budget to two for the entire aggregation tree. |
 | `TopHits.sort` | Orders entities inside each bucket using the listed criteria. |
 
-Configure `top_hits` when the application needs representative entities or when counts and metrics need a wider per-key candidate window. A larger `TopHits.size` increases both the candidate budget and the maximum returned-entry calculation in [Limits](./search-aggregation#limits).
+Configure `top_hits` when the application needs representative entities or when counts and metrics need a wider per-key candidate window. A larger `TopHits.size` increases both the candidate budget and the maximum returned-entry calculation in [Limits](#limits).
 
 `SearchAggregation.order` sorts buckets, while `TopHits.sort` sorts the retained entities inside each bucket. The sort order does not change which candidates were retained for `count` and metrics. `TopHits.sort` accepts supported comparable scalar field names and the built-in `_score` field, which represents the ANN similarity or distance. Zilliz Cloud evaluates the `sort` entries from first to last. In this example, it orders products by `rating` from highest to lowest and uses `_score` only when two ratings are equal. Because the setup uses `COSINE`, descending `_score` places the more similar product first.
 
@@ -1645,7 +1664,7 @@ The child aggregation receives only the entities assigned to its parent bucket. 
 
 The configuration below creates a category bucket with the key `(running_shoes)`. Within that parent bucket, the child aggregation creates separate brand buckets with keys such as `(Brand A)`, `(Brand B)`, and `(Brand C)`.
 
-```plaintext
+```text
 Parent bucket key:
 (running_shoes)
 
@@ -1751,7 +1770,7 @@ let aggregation = SearchAggregation::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchAggregationPtr sub = std::make_shared<milvus::SearchAggregation>();
 sub->WithFields({"brand"}).
     WithSize(3).
@@ -1856,6 +1875,7 @@ search "$payload"
 ```
 
 </TabItem>
+
 </Tabs>
 
 <details>
@@ -1866,49 +1886,47 @@ The following serialized excerpt shows the `running_shoes` parent bucket and its
 
 ```json
 {
+  "count": 4,
+  "hits": [],
   "key": [
     {
-      "field_id": 104,
-      "field_name": "category",
+      "fieldId": 104,
+      "fieldName": "category",
       "value": "running_shoes"
     }
   ],
-  "count": 4,
   "metrics": {
     "avg_price": 137.49,
     "product_count": 4
   },
-  "hits": [],
-  "sub_groups": [
+  "subGroups": [
     {
+      "count": 1,
+      "hits": [
+        {
+          "brand": "Brand B",
+          "category": "running_shoes",
+          "color": "white",
+          "distance": 0.99945426,
+          "id": 3,
+          "in_stock": true,
+          "name": "Runner B1",
+          "price": 159.99,
+          "rating": 4.8
+        }
+      ],
       "key": [
         {
-          "field_id": 103,
-          "field_name": "brand",
+          "fieldId": 103,
+          "fieldName": "brand",
           "value": "Brand B"
         }
       ],
-      "count": 1,
       "metrics": {
         "avg_rating": 4.8,
         "brand_count": 1
       },
-      "hits": [
-        {
-          "pk": 3,
-          "score": 0.9994542598724365,
-          "fields": {
-            "brand": "Brand B",
-            "category": "running_shoes",
-            "color": "white",
-            "in_stock": true,
-            "name": "Runner B1",
-            "price": 159.99,
-            "rating": 4.8
-          }
-        }
-      ],
-      "sub_groups": []
+      "subGroups": []
     }
   ]
 }
@@ -1923,9 +1941,7 @@ Zilliz Cloud first selects up to two category buckets, ordered by `product_count
 In the output above:
 
 - The root `running_shoes` bucket contains four retained candidates across its child composite keys. Its `metrics` contain the root-level `avg_price` and `product_count` values.
-
 - The root bucket's `sub_groups` list contains the child brand buckets. The displayed Brand B bucket contains one retained candidate and its own `avg_rating` and `brand_count` values.
-
 - The root bucket's `hits` list is empty because the root aggregation does not configure `top_hits`. The Brand B child contains a representative hit because `top_hits` is configured in `sub_aggregation`.
 
 ## FAQ\{#faq}
@@ -1947,7 +1963,7 @@ If you need exact statistics over every matching entity, use an exact query aggr
 Choose based on the application's primary result shape:
 
 | Primary need | Prefer | Response to consume |
-| --- | --- | --- |
+|---|---|---|
 | Return a standard ranked entity list with fewer repeated values in a grouping field | [Grouping Search](./grouping-search) | Flat search hits for each query vector |
 | Inspect or compare groups as buckets, with keys, counts, metrics, ordering, representative hits, or child buckets | Search Aggregation | `AggregationBucket` objects in `result.agg_buckets` |
 

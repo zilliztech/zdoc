@@ -1,17 +1,18 @@
 ---
 title: "Thai | BYOC"
 slug: /thai-tokenizer
-sidebar_label: "Thai"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "The `thai` tokenizer segments Thai text into word tokens without relying on spaces. Use this tokenizer when you need to build a custom analyzer pipeline for Thai or mixed Thai/English text. | BYOC"
+description: "The thai tokenizer segments Thai text into word tokens and filters out whitespace and punctuation-only segments. | BYOC"
 type: origin
-token: KT4yw9ZWriYDilkhFR7cr00Znfb
-sidebar_position: 7
 displayed_sidebar: default
+token: shared-thai-tokenizer
+sidebar_label: "Thai"
+sidebar_position: 7
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/analyzer/tokenizer/thai-tokenizer.md"
 
 ---
 
@@ -25,9 +26,9 @@ The `thai` tokenizer segments Thai text into word tokens without relying on spac
 
 ## Configuration\{#configuration}
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
-For Thai text, use the built-in `thai` analyzer in most cases. The built-in analyzer includes this tokenizer together with lowercasing, decimal digit normalization, and Thai stop-word removal. Use the `thai` tokenizer directly only when you need to build a custom analyzer pipeline. For details, refer to [Thai analyzer](./thai-analyzer).
+For Thai text, use the built-in [`thai`](./thai-analyzer) analyzer in most cases. The built-in analyzer includes this tokenizer together with lowercasing, decimal digit normalization, and Thai stop-word removal. Use the `thai` tokenizer directly only when you need to build a custom analyzer pipeline.
 
 </Admonition>
 
@@ -73,7 +74,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "thai"},
 };
@@ -112,11 +113,12 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 The `thai` tokenizer has no configurable parameters.
 
-The tokenizer can work with one or more filters. For example, the following configuration uses the `thai` tokenizer with the `lowercase` and `decimaldigit` filters:
+The tokenizer can work with one or more filters. For example, the following configuration uses the `thai` tokenizer with the [`lowercase`](./lowercase-filter) and [`decimaldigit`](https://milvus.io/docs/decimaldigit-filter.md) filters:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -164,7 +166,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "thai"},
     {"filter", {"lowercase", "decimaldigit"}},
@@ -210,6 +212,7 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 This custom pipeline is not equivalent to the built-in `thai` analyzer because it does not include the built-in `_thai_` stop-word dictionary. For the complete predefined pipeline, use `{"type": "thai"}`.
@@ -217,13 +220,9 @@ This custom pipeline is not equivalent to the built-in `thai` analyzer because i
 The tokenizer applies the following behavior:
 
 - **Thai segmentation**: Segments Thai text into word tokens without relying on whitespace.
-
-- **Whitespace and punctuation filtering**: Filters out whitespace and punctuation-only segments. This differs from the `icu` tokenizer, which can preserve punctuation and spaces as tokens.
-
+- **Whitespace and punctuation filtering**: Filters out whitespace and punctuation-only segments. This differs from the [`icu`](./icu-tokenizer) tokenizer, which can preserve punctuation and spaces as tokens.
 - **Mixed-script text**: Emits Latin word tokens in mixed Thai/English text.
-
-- **Tokenizer only**: Does not lowercase tokens, normalize Unicode digits, or remove stop words. Add filters or use the built-in `thai` analyzer for those steps.
-
+- **Tokenizer only**: Does not lowercase tokens, normalize Unicode digits, or remove stop words. Add filters or use the built-in [`thai`](./thai-analyzer) analyzer for those steps.
 - **Position semantics**: Uses character-based token positions that include skipped whitespace and punctuation, which keeps phrase and proximity matching behavior consistent with other non-Latin tokenizers.
 
 After defining `analyzer_params`, you can apply the analyzer to a `VARCHAR` field when defining a collection schema. For details, refer to [Example use](./analyzer-overview#example-use).
@@ -274,7 +273,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "thai"},
 };
@@ -313,6 +312,7 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Verification using `run_analyzer`\{#verification-using-runanalyzer}
@@ -428,7 +428,7 @@ println!("{:?}", result.results());
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <string>
@@ -519,10 +519,11 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### Expected output\{#expected-output}
 
-```plaintext
+```
 ['สวัสดี', 'ทดสอบ', 'ระบบ', 'Milvus', '๑๒๓']
 ```

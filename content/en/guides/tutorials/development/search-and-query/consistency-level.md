@@ -1,21 +1,21 @@
 ---
 title: "Consistency Level | Cloud"
 slug: /consistency-level
-sidebar_label: "Consistency Level"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "As a distributed vector database, Zilliz Cloud offers multiple levels of consistency to ensure that each node or replica can access the same data during read and write operations. Currently, the supported levels of consistency include Strong, Bounded, Eventually, and Session, with Bounded being the default level of consistency used. | Cloud"
+description: "As a distributed vector database, Milvus offers multiple levels of consistency to ensure that each node or replica can access the same data during read and write operations. Currently, the supported levels of consistency include Strong, Bounded, Eventually, and Session, with Bounded being the default level of consistency used. | Cloud"
 type: origin
-token: Xx9EwWtekinLZfkWKqic37dDnFb
-sidebar_position: 21
 displayed_sidebar: default
+token: shared-consistency-level
+sidebar_label: "Consistency Level"
+sidebar_position: 21
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/reference/tune_consistency.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -25,45 +25,41 @@ As a distributed vector database, Zilliz Cloud offers multiple levels of consist
 
 ## Overview\{#overview}
 
-Zilliz Cloud is a system that separates storage and computation. In this system, **DataNodes** are responsible for the persistence of data and ultimately store it in distributed object storage such as MinIO/S3. **QueryNodes** handle computational tasks like Search. These tasks involve processing both **batch data** and **streaming data**. Simply put, batch data can be understood as data that has already been stored in object storage while streaming data refers to data that has not yet been stored in object storage. Due to network latency, QueryNodes often do not hold the most recent streaming data. Without additional safeguards, performing Search directly on streaming data may result in the loss of many uncommitted data points, affecting the accuracy of search results.
+Zilliz Cloud is a system that separates storage and computation. **Streaming Nodes** append all write operations to the Write-Ahead Log (WAL) and hold the **growing data** — data that is still in the WAL and not yet persisted. A recovery process converts growing data into **historical data** (sealed segments persisted in object storage such as MinIO/S3), which is served by **Query Nodes**. Each search or query request is received by a **Query Delegator** on the Streaming Node that hosts the collection's WAL: the delegator generates the query plan, executes the growing-data part locally, forwards the historical-data part to the relevant Query Nodes, and merges the results before returning them. For details, refer to [Streaming Service](https://milvus.io/docs/streaming_service.md).
 
-![UlOJwpWuKhj5LAbGSp9cwMFznEb](https://zdoc-images.s3.us-west-2.amazonaws.com/UlOJwpWuKhj5LAbGSp9cwMFznEb.png)
+To provide consistency guarantees, Zilliz Cloud assigns every message a Timestamp Oracle (TSO) timestamp that determines its order in the WAL, and continuously inserts synchronization timestamps into the WAL alongside the data messages. Whenever a synchronization timestamp (syncTs) is received, it is recorded as the ServiceTime, meaning that all data prior to that ServiceTime is visible to queries. Based on the ServiceTime, Zilliz Cloud provides guarantee timestamps (GuaranteeTs) to meet different user requirements for consistency and availability. Users can inform the delegator of the need to include data prior to a specified point in time in the search scope by specifying GuaranteeTs in their Search requests.
 
-As shown in the figure above, QueryNodes can receive both streaming data and batch data simultaneously after receiving a Search request. However, due to network latency, the streaming data obtained by QueryNodes may be incomplete.
+![Service Time And Guarantee Time](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/236720f4074eaf7014e18f6e3120457d11f052306b226413be304b5347181ecb.png)
 
-To address this issue, Zilliz Cloud timestamps each record in the data queue and continuously inserts synchronization timestamps into the data queue. Whenever a synchronization timestamp (syncTs) is received, QueryNodes sets it as the ServiceTime, meaning that QueryNodes can see all data prior to that Service Time. Based on the ServiceTime, Zilliz Cloud can provide guarantee timestamps (GuaranteeTs) to meet different user requirements for consistency and availability. Users can inform QueryNodes of the need to include data prior to a specified point in time in the search scope by specifying GuaranteeTs in their Search requests.
-
-![Owddb7D3Fo8zyFxJgWWcZCxanIf](https://zdoc-images.s3.us-west-2.amazonaws.com/owddb7d3fo8zyfxjgwwczcxanif.png "Owddb7D3Fo8zyFxJgWWcZCxanIf")
-
-As shown in the figure above, if GuaranteeTs is less than ServiceTime, it means that all data before the specified time point has been fully written to disk, allowing QueryNodes to immediately perform the Search operation. When GuaranteeTs is greater than ServiceTime, QueryNodes must wait until ServiceTime exceeds GuaranteeTs before they can execute the Search operation.
+As shown in the figure above, if GuaranteeTs is less than ServiceTime, it means that all data before the specified time point is already visible, allowing the search to execute immediately. When GuaranteeTs is greater than ServiceTime, the search must wait until ServiceTime exceeds GuaranteeTs before it can execute.
 
 Users need to make a trade-off between query accuracy and query latency. If users have high consistency requirements and are not sensitive to query latency, they can set GuaranteeTs to a value as large as possible; if users wish to receive search results quickly and are more tolerant of query accuracy, then GuaranteeTs can be set to a smaller value.
 
-![Y9YabwvmjoWMXhxt9kRc8Atmnid](https://zdoc-images.s3.us-west-2.amazonaws.com/y9yabwvmjowmxhxt9krc8atmnid.png "Y9YabwvmjoWMXhxt9kRc8Atmnid")
+![Consistency Level Illustrated](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/49bc49b32d2a6055a69755786b91ef06d8b64ed5e0e4516496e9bea8d83be688.png)
 
 Zilliz Cloud provides four types of consistency levels with different GuaranteeTs.
 
 - **Strong**
 
-    The latest timestamp is used as the GuaranteeTs, and QueryNodes have to wait until the ServiceTime meets the GuaranteeTs before executing Search requests.
+    The latest timestamp is used as the GuaranteeTs, and the search has to wait until the ServiceTime meets the GuaranteeTs before executing.
 
 - **Eventual**
 
-    The GuaranteeTs is set to an extremely small value, such as 1, to avoid consistency checks so that QueryNodes can immediately execute Search requests upon all batch data.
+    The GuaranteeTs is set to an extremely small value, such as 1, to avoid consistency checks so that the search executes immediately on the currently visible data.
 
 - **Bounded Staleness**
 
-    The GuranteeTs is set to a time point earlier than the latest timestamp to make QueryNodes to perform searches with a tolerance of certain data loss.
+    The GuaranteeTs is set to a time point earlier than the latest timestamp, so that the search executes with a tolerance of certain recent data not yet being visible.
 
 - **Session**
 
-    The latest time point at which the client inserts data is used as the GuaranteeTs so that QueryNodes can perform searches upon all the data inserted by the client.
+    The latest time point at which the client inserts data is used as the GuaranteeTs so that searches can cover all the data inserted by the client.
 
 Zilliz Cloud uses Bounded Staleness as the default consistency level. If the GuaranteeTs is left unspecified, the latest ServiceTime is used as the GuaranteeTs.
 
 ## Set Consistency Level\{#set-consistency-level}
 
-You can set different consistency levels when you create a collection as well as perform searches and queries. If the consistency level is left unspecified for a search or a query, the consistency level specified upon collection creation will apply.
+You can set the consistency level when you create a collection, alter it after the collection is created, or override it for individual searches and queries.
 
 ### Set Consistency Level upon Creating Collection\{#set-consistency-level-upon-creating-collection}
 
@@ -272,7 +268,7 @@ client.create_collection(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include <iostream>
 #include "milvus/MilvusClientV2.h"
 
@@ -450,9 +446,72 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 Possible values for the `consistency_level` parameter are `Strong`, `Bounded`, `Eventually`, and `Session`.
+
+### Alter the Collection Consistency Level\{#alter-the-collection-consistency-level}
+
+You can change the consistency level of an existing collection by altering its `consistency_level` property. The new level applies to subsequent searches and queries on the collection that do not specify a consistency level of their own, and changing it does not require releasing the collection. The following code example alters the consistency level to **Eventually**.
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+client.alter_collection_properties(
+    collection_name="my_collection",
+    # highlight-next-line
+    properties={"consistency_level": "Eventually"}
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+AlterCollectionPropertiesReq alterCollectionReq = AlterCollectionPropertiesReq.builder()
+        .collectionName("my_collection")
+        // highlight-next-line
+        .property("consistency_level", "Eventually")
+        .build();
+client.alterCollectionProperties(alterCollectionReq);
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+err = client.AlterCollectionProperties(ctx, milvusclient.NewAlterCollectionPropertiesOption("my_collection").WithProperty("consistency_level", "Eventually"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/alter_properties" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "my_collection",
+    "properties": {
+        "consistency_level": "Eventually"
+    }
+}'
+```
+
+</TabItem>
+
+</Tabs>
 
 ### Set Consistency Level in Search\{#set-consistency-level-in-search}
 
@@ -533,7 +592,7 @@ client.search(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<float> query_vector = {0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592};
 auto request = milvus::SearchRequest()
                            .WithCollectionName("my_collection")
@@ -604,6 +663,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 This parameter is also available in hybrid searches and the search iterator. Possible values for the `consistency_level` parameter are `Strong`, `Bounded`, `Eventually`, and `Session`.
@@ -680,7 +740,7 @@ client.query(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::QueryRequest()
                        .WithCollectionName("my_collection")
                        .WithFilter(R"(color like "red%")")
@@ -746,6 +806,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 This parameter is also available in the query iterator. Possible values for the `consistency_level` parameter are `Strong`, `Bounded`, `Eventually`, and `Session`.

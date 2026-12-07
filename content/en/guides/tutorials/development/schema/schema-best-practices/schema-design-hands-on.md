@@ -1,7 +1,6 @@
 ---
 title: "Data Model Design for Search | Cloud"
 slug: /schema-design-hands-on
-sidebar_label: "Data Model Design"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -9,13 +8,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Information Retrieval systems, also known as search engines, are essential for various AI applications such as Retrieval-augmented generation (RAG), visual search, and product recommendation. At the core of these systems is a carefully-designed data model to organize, index and retrieve the information. | Cloud"
 type: origin
-token: PV2bwNENViEjXWkOgzZcXoKHnce
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-schema-design-hands-on
+sidebar_label: "Data Model Design"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/getstarted/schema-hands-on.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -25,7 +25,7 @@ Information Retrieval systems, also known as search engines, are essential for v
 
 Zilliz Cloud allows you to specify the search data model through a collection schema, organizing unstructured data, their dense or sparse vector representations, and structured metadata. Whether you're working with text, images, or other data types, this hands-on guide will help you understand and apply key schema concepts to design a search data model in practice.
 
-![Kc3Cweq1AhAmMGbrVgRcTlTKnUf](https://zdoc-images.s3.us-west-2.amazonaws.com/Kc3Cweq1AhAmMGbrVgRcTlTKnUf.png)
+![Data Model Anatomy](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/50f6835e1a0ba034eae6d78a45a255cbc9dc65d2dff9df8306969ad6096c5fed.png)
 
 ## Data Model\{#data-model}
 
@@ -33,7 +33,7 @@ The data model design of a search system involves analyzing business needs and a
 
 ### Analyzing Business Needs\{#analyzing-business-needs}
 
-Effectively addressing business needs begins with analyzing the types of queries users will perform and determining the most suitable search methods. 
+Effectively addressing business needs begins with analyzing the types of queries users will perform and determining the most suitable search methods.
 
 - **User Queries:** Identify the types of queries users are expected to perform. This helps ensure your schema supports real-world use cases and optimizes search performance. These may include:
 
@@ -47,7 +47,7 @@ Effectively addressing business needs begins with analyzing the types of queries
 
     - Combining multiple criteria in hybrid queries (e.g., in visual search, considering semantic similarity of both images and their captions)
 
-- <strong>Search Methods:</strong> Choose the appropriate search techniques that align with the types of queries your users will perform. Different methods serve different purposes and can often be combined for more powerful results:
+- **Search Methods:** Choose the appropriate search techniques that align with the types of queries your users will perform. Different methods serve different purposes and can often be combined for more powerful results:
 
     - **Semantic search**: Uses dense vector similarity to find items with similar meaning, ideal for unstructured data like text or images.
 
@@ -85,13 +85,13 @@ Now, you can map your data model into a schema of fields, including vectors and 
 
 Vector fields store embeddings for unstructured data types such as text, images, and audio. These embeddings may be dense, sparse, or binary, depending on the data type and the retrieval method utilized. Typically, dense vectors are used for semantic search, while sparse vectors are better suited for full-text or lexical matching. Binary vectors are useful when storage and computational resources are limited. A collection may contain several vector fields to enable multi-modal or hybrid retrieval strategies. For a detailed guide on this topic, please refer to the [Multi-Vector Hybrid Search](./hybrid-search).
 
-Zilliz Cloud supports the vector data types: `FLOAT_VECTOR` for [Dense Vector](./use-dense-vector), `SPARSE_FLOAT_VECTOR` for [Sparse Vector](./use-sparse-vector), and `BINARY_VECTOR` for [Binary Vector](./use-binary-vector).
+Zilliz Cloud supports the vector data types: `FLOAT_VECTOR` for [Dense Vector](./use-dense-vector), `SPARSE_FLOAT_VECTOR` for [Sparse Vector](./use-sparse-vector), and `BINARY_VECTOR` for [Binary Vector](./use-binary-vector)
 
-### Scalar & Composite Fields\{#scalar-and-composite-fields}
+### Scalar Field\{#scalar-field}
 
 Scalar fields store primitive, structured values—commonly referred to as metadata—such as numbers, strings, or dates. These values can be returned alongside vector search results and are essential for filtering and sorting. They allow you to narrow search results based on specific attributes, like limiting documents to a particular category or a defined time range.
 
-Zilliz Cloud supports scalar types, such as `BOOL`, `INT8/16/32/64`, `FLOAT`, `DOUBLE`, and `VARCHAR`, as well as composite ones, such as `JSON` and `ARRAY`, for storing and filtering non-vector data. These types enhance the precision and customization of search operations.
+Zilliz Cloud supports scalar types such as `BOOL`, `INT8/16/32/64`, `FLOAT`, `DOUBLE`, `VARCHAR`, `JSON`, and `ARRAY` for storing and filtering non-vector data. These types enhance the precision and customization of search operations.
 
 ## Leverage Advanced Features in Schema Design\{#leverage-advanced-features-in-schema-design}
 
@@ -125,18 +125,75 @@ For further details, refer to [Full Text Search](./full-text-search).
 
 In this section, we will outline the schema design and code example for a multimedia document search application shown in above diagram. This schema is designed to manage a dataset containing articles with data mapping to the following fields:
 
-| **Field** | **Data Source** | **Used By Search Methods** | **Primary Key** | **Partition Key** | **Analyzer** | **Function Input/Output** |
-| --- | --- | --- | --- | --- | --- | --- |
-| article_id (`INT64`) | auto-generated with enabled `auto_id` | [Query using Get](./get-and-scalar-query) | Y | N | N | N |
-| title (`VARCHAR`) | article title | [Text Match](./text-match) | N | N | Y | N |
-| timestamp (`INT32`) | publish date | [Filter by Partition Key](./use-partition-key) | N | Y | N | N |
-| text (`VARCHAR`) | raw text of the article | [Multi-Vector Hybrid Search](./hybrid-search) | N | N | Y | input |
-| text_dense_vector (`FLOAT_VECTOR`) | dense vector generated by a text embedding model | [Basic Vector Search](./single-vector-search) | N | N | N | N |
-| text_sparse_vector (`SPARSE_FLOAT_VECTOR`) | sparse vector auto-generated by a built-in BM25 function | [Full Text Search](./full-text-search) | N | N | N | output |
+<table>
+   <tr>
+     <th><p><strong>Field</strong></p></th>
+     <th><p><strong>Data Source</strong></p></th>
+     <th><p><strong>Used By Search Methods</strong></p></th>
+     <th><p><strong>Primary Key</strong></p></th>
+     <th><p><strong>Partition Key</strong></p></th>
+     <th><p><strong>Analyzer</strong></p></th>
+     <th><p><strong>Function Input/Output</strong></p></th>
+   </tr>
+   <tr>
+     <td><p>article_id (<code>INT64</code>)</p></td>
+     <td><p>auto-generated with enabled <code>auto_id</code></p></td>
+     <td><p><a href="./get-and-scalar-query">Query using Get</a></p></td>
+     <td><p>Y</p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+   </tr>
+   <tr>
+     <td><p>title (<code>VARCHAR</code>)</p></td>
+     <td><p>article title</p></td>
+     <td><p><a href="./text-match">Text Match</a></p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>Y</p></td>
+     <td><p>N</p></td>
+   </tr>
+   <tr>
+     <td><p>timestamp (<code>INT32</code>)</p></td>
+     <td><p>publish date</p></td>
+     <td><p><a href="./use-partition-key">Filter by Partition Key</a></p></td>
+     <td><p>N</p></td>
+     <td><p>Y</p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+   </tr>
+   <tr>
+     <td><p>text (<code>VARCHAR</code>)</p></td>
+     <td><p>raw text of the article</p></td>
+     <td><p><a href="./hybrid-search">Multi-Vector Hybrid Search</a></p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>Y</p></td>
+     <td><p>input</p></td>
+   </tr>
+   <tr>
+     <td><p>text_dense_vector (<code>FLOAT_VECTOR</code>)</p></td>
+     <td><p>dense vector generated by a text embedding model</p></td>
+     <td><p><a href="./single-vector-search">Basic Vector Search</a></p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+   </tr>
+   <tr>
+     <td><p>text_sparse_vector (<code>SPARSE_FLOAT_VECTOR</code>)</p></td>
+     <td><p>sparse vector auto-generated by a built-in BM25 function</p></td>
+     <td><p><a href="./full-text-search">Full Text Search</a></p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>output</p></td>
+   </tr>
+</table>
 
 For more information on schemas and detailed guidance on adding various types of fields, please refer to [Schema Explained](./schema-explained).
 
-### Step 1: Initialize schema\{#step-1-initialize-schema}
+### Initialize schema\{#initialize-schema}
 
 To begin, we need to create an empty schema. This step establishes a foundational structure for defining the data model.
 
@@ -163,7 +220,7 @@ import io.milvus.common.clientenum.FunctionType;
 import io.milvus.v2.service.collection.request.CreateCollectionReq.Function;
 import java.util.*;
 
-// 1. Connect to Milvus server
+// 1. Connect to your cluster
 ConnectConfig connectConfig = ConnectConfig.builder()
         .uri("YOUR_CLUSTER_ENDPOINT")
         .token("YOUR_CLUSTER_TOKEN")
@@ -201,7 +258,7 @@ let schema = CollectionSchema::new();
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include <iostream>
 #include "milvus/MilvusClientV2.h"
 
@@ -245,9 +302,10 @@ CollectionSchema schema = new();
 ```
 
 </TabItem>
+
 </Tabs>
 
-### Step 2: Add fields\{#step-2-add-fields}
+### Add fields\{#add-fields}
 
 Once the schema is created, the next step is to specify the fields that will comprise your data. Each field is associated with their respective data types and attributes.
 
@@ -386,7 +444,7 @@ let schema = schema
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema->AddField({"article_id", milvus::DataType::INT64, "", true, true});
 schema->AddField(milvus::FieldSchema("title", milvus::DataType::VARCHAR)
                     .WithMaxLength(200).EnableAnalyzer(true).EnableMatch(true));
@@ -503,17 +561,18 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
 
 In this example, the following attributes are specified for fields:
 
 - Primary key: the `article_id` is used as the primary key enabling automatically allocation of primary keys for incoming entities.
 
-- Partition key: the `timestamp` is assigned as a partition key allowing filtering by partitions.
+- Partition key: the `timestamp` is assigned as a partition key allowing filtering by partitions. This might be
 
 - Text analyzer: text analyzer is applied to 2 string fields `title` and `text` to support text match and full-text search respectively.
 
-### Step 3: (Optional) Add functions\{#step-3-optional-add-functions}
+### (Optional) Add functions\{#optional-add-functions}
 
 To enhance data querying capabilities, functions can be incorporated into the schema. For instance, a function can be created to process related to specific fields.
 
@@ -575,7 +634,7 @@ let schema = schema.add_function(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::FunctionPtr function = std::make_shared<milvus::Function>("text_bm25", milvus::FunctionType::BM25);
 function->AddInputFieldName("text");
 function->AddOutputFieldName("text_sparse_vector");
@@ -635,6 +694,7 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
 
 This example adds a built-in BM25 function in schema, utilizing the `text` field as input and storing the resulting sparse vectors in the `text_sparse_vector` field.

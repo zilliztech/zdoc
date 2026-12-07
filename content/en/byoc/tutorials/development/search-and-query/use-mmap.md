@@ -1,17 +1,18 @@
 ---
 title: "Use mmap | BYOC"
 slug: /use-mmap
-sidebar_label: "Use mmap"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Memory mapping (Mmap) enables direct memory access to large files on disk, allowing Zilliz Cloud to store indexes and data in both memory and hard drives. This approach helps optimize data placement policy based on access frequency, expanding storage capacity for collections without impacting search performance. This page helps you understand how Zilliz Cloud uses mmap to enable fast and efficient data storage and retrieval. | BYOC"
+description: "Memory mapping (Mmap) enables direct memory access to large files on disk, allowing Milvus to store indexes and data in both memory and hard drives. This approach helps optimize data placement policy based on access frequency, expanding storage capacity for collections without significantly impacting search performance. This page helps you understand how Milvus uses mmap to enable fast and efficient data storage and retrieval. | BYOC"
 type: origin
-token: P3wrwSMNNihy8Vkf9p6cTsWYnTb
-sidebar_position: 20
 displayed_sidebar: default
+token: shared-use-mmap
+sidebar_label: "Use mmap"
+sidebar_position: 20
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/mmap.md"
 
 ---
 
@@ -21,64 +22,46 @@ import TabItem from '@theme/TabItem';
 
 # Use mmap
 
-Memory mapping (Mmap) enables direct memory access to large files on disk, allowing Zilliz Cloud to store indexes and data in both memory and hard drives. This approach helps optimize data placement policy based on access frequency, expanding storage capacity for collections without impacting search performance. This page helps you understand how Zilliz Cloud uses mmap to enable fast and efficient data storage and retrieval.
-
-<Admonition type="info" title="Notes">
-
-When migrating or restoring data between source and target clusters that have different plans, the mmap settings of the source collection will not be migrated to the target cluster. Please manually reconfigure the mmap settings on the target cluster.
-
-</Admonition>
-
-Zilliz Cloud supports configuring mmap settings programmatically or via the web console. This page focuses on how to set mmap programmatically. For details about operations on the web console, refer to [Manage Collections (Console)](./manage-collections-console#mmap).
+Memory mapping (Mmap) enables direct memory access to large files on disk, allowing Zilliz Cloud to store indexes and data in both memory and hard drives. This approach helps optimize data placement policy based on access frequency, expanding storage capacity for collections without significantly impacting search performance. This page helps you understand how Zilliz Cloud uses mmap to enable fast and efficient data storage and retrieval.
 
 ## Overview\{#overview}
 
-Zilliz Cloud uses collections to organize vector embeddings and their metadata, and each row in the collection represents an entity. As shown in the left figure below, the vector field stores vector embeddings, and the scalar fields store their metadata. When you have created indexes on certain fields and loaded the collection, Zilliz Cloud loads the created indexes and raw data from all fields into memory.
+Zilliz Cloud uses collections to organize vector embeddings and their metadata, and each row in the collection represents an entity. As shown in the left figure below, the vector field stores vector embeddings, and the scalar fields store their metadata. When you have created indexes on certain fields and loaded the collection, Zilliz Cloud loads the created indexes and field raw data into memory.
 
-![EPNvwAI7hhCppbbKmuxcW5VRnUh](https://zdoc-images.s3.us-west-2.amazonaws.com/EPNvwAI7hhCppbbKmuxcW5VRnUh.png)
+![Mmap Illustrated](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/297f0df281ee3551dece18f6bf4c28a1d27b4a76fd88f776f8b276f5473a0548.png)
 
-Zilliz Cloud clusters are memory-intensive database systems, and the memory size available determines the capacity of a collection. Loading fields containing a large volume of data into memory is impossible if the data size exceeds the memory capacity, which is the usual case for AI-driven applications. 
+Zilliz Cloud is a memory-intensive database system, and the memory size available determines the capacity of a collection. Loading fields containing a large volume of data into memory is impossible if the data size exceeds the memory capacity, which is the usual case for AI-driven applications.
 
-To resolve such issues, Zilliz Cloud introduces mmap to balance the loading of hot and cold data in collections. As shown in the right figure above, Zilliz Cloud loads only the vector indexes into memory and memory-maps the raw data of all fields and scalar indexes when you load a collection if you are using a Zilliz Cloud cluster with capacity-optimized CUs.
+To resolve such issues, Zilliz Cloud introduces mmap to balance the loading of hot and cold data in collections. As shown in the right figure above, you can configure Zilliz Cloud to memory-maps the raw data in certain fields instead of fully loading them into memory. This way, you can gain direct memory access to the fields without worrying about memory issues and extend the capacity of the collection.
 
 By comparing the data placement procedures in the left and right figures, you can figure out that the memory usage is much higher in the left figure than in the right one. With mmap enabled, the data that should have been loaded into memory is offloaded into the hard drive and cached in the page cache of the operating system, reducing memory footprint. However, cache hit failures may result in performance degradation. For details, refer to [this article](https://en.wikipedia.org/wiki/Mmap).
+
+When you configure mmap on Zilliz Cloud, there is always a principle for you to adhere to: Always keep the frequently accessed data and indexes fully loaded into memory and use mmap for those in the remaining fields.
 
 ## Global mmap strategy\{#global-mmap-strategy}
 
 The following table lists the global mmap strategy for clusters from different tiers.
 
-|  | Performance-optimized | Capacity-optimized | Tiered-storage |
-| --- | --- | --- | --- |
-| Scalar field raw data | Disabled & Changeable | Enabled & Changeable | Enabled & Unchangeable |
-| Scalar field index | Disabled & Changeable | Enabled & Changeable | Enabled & Unchangeable |
-| Vector field raw data | Enabled & Changeable | Enabled & Changeable | Enabled & Unchangeable |
-| Vector field index | Disabled & Unchangeable | Disabled & Unchangeable | Enabled & Unchangeable |
+| Mmap Target | Performance-optimized (Dedicated) | Capacity-optimized (Dedicated) | Tiered-storage (Dedicated) | Free / Serverless (SaaS only) |
+| --- | --- | --- | --- | --- |
+| Scalar field raw data | Disabled & Changeable | Enabled & Changeable | Enabled & Unchangeable | Enabled & Unchangeable |
+| Scalar field index | Disabled & Changeable | Enabled & Changeable | Enabled & Unchangeable | Enabled & Unchangeable |
+| Vector field raw data | Enabled & Changeable | Enabled & Changeable | Enabled & Unchangeable | Enabled & Unchangeable |
+| Vector field index | Disabled & Unchangeable | Disabled & Unchangeable | Enabled & Unchangeable | Enabled & Unchangeable |
 
-In clusters using the **Performance-optimized** CUs, Zilliz Cloud enables mmap only for the raw data in vector fields and loads the raw data in scalar fields and all field indexes into memory. You are advised to keep the global settings to ensure the performance of metadata filtering and retrieval during searches and queries. However, you can still enable mmap for those fields that are not involved in metadata filtering or used as output fields.
+<Admonition type="info" icon="📘" title="Notes">
 
-In clusters using the **Capacity-optimized** CUs, Zilliz Cloud disables mmap for the vector field indexes for the sake of auto-indexing and memory-maps the indexes of scalar fields and all field raw data, ensuring the maximum storage capacity. If the raw data of some fields used in metadata filtering conditions or listed in the output fields is too large and leaving them on the hard drive causes slow response or network jitters, you can consider disabling mmap for these fields to improve search performance. 
-
-In clusters and the dedicated clusters using **Extended-capacity CUs**, Zilliz Cloud enables mmap for the raw data and indexes of all fields to fully utilize the system cache, improve the performance of hot data, and reduce the cost of cold data.
-
-## Collection-specific mmap settings\{#collection-specific-mmap-settings}
-
-You need to release a collection to make changes to the mmap settings and load it again to make the changes to the mmap settings take effect. You can configure mmap for a specific field, a field index, or a collection.
-
-<Admonition type="info" title="Notes">
-
-Exercise with caution when changing mmap settings. Improper mmap settings may cause the following issues:
-
-- For performance-optimized dedicated clusters, the raw data of all scalar fields and the vector indexes are loaded into memory by default to ensure fast retrieval of scalar fields during searches and queries. Changing the default mmap settings may cause performance degradation.
-
-- For capacity-optimized dedicated clusters, only the vector indexes are loaded into memory by default to ensure maximum storage capacity. Changing the default mmap settings may cause load failures due to out-of-memory (OOM) issues.
+When migrating or restoring data between source and target clusters that have different plans, the mmap settings of the source collection will not be migrated to the target cluster. Reconfigure the mmap settings on the target cluster as needed.
 
 </Admonition>
 
-### Configure mmap for specific fields\{#configure-mmap-for-specific-fields}
+## Collection-specific mmap settings\{#collection-specific-mmap-settings}
 
-If you are using a dedicated cluster with small performance-optimized CUs and the raw data of a field in your dataset is large, consider adding the field to a collection with mmap enabled.
+### Field-specific mmap settings\{#field-specific-mmap-settings}
 
-The following example assumes connecting to a performance-optimized dedicated cluster and demonstrates how to enable mmap on a VarChar field named **doc_chunk** while adding the field.
+To configure field-specific mmap, you need to include the `mmap_enabled` parameter when you add a field. You can enable mmap on this specific field by setting this parameter to `True`.
+
+The following example demonstrates how to configure field-specific mmap when you add a field.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -295,7 +278,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include <iostream>
 #include <memory>
 #include <string>
@@ -487,19 +470,26 @@ curl --request POST \
     "fieldParams":{
         "mmap.enabled": true
     }
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
-When loading the collection created using the above schema, Zilliz Cloud memory-maps the raw data of the **doc_chunk** field. Note that you need to release the collection to make changes to the mmap settings of a field and load the collection again after the change.
+<Admonition type="info" icon="📘" title="Notes">
 
-### Configure mmap for scalar indexes\{#configure-mmap-for-scalar-indexes}
+Consider enabling mmap for the fields that store large-volume data. Both scalar fields and vector fields are supported.
 
-For scalar fields involved in metadata filtering or used as output fields, consider loading them into memory while keeping other scalar fields on the hard drive. 
+</Admonition>
 
-The following example assumes connecting to a capacity-optimized dedicated cluster and demonstrates how to disable mmap on the index of a VarChar field named **title** for quick retrieval. 
+Then, you can create a collection using the above-created schema. Upon receiving a request to load the collection, Zilliz Cloud uses memory-maps the raw data of the **doc_chunk** field into memory.
+
+### Index-specific mmap settings\{#index-specific-mmap-settings}
+
+To configure index-specific mmap, you need to include the `mmap.enable` property in the index parameters when you add the index. You can enable mmap on this specific index by setting the property to `true`.
+
+The following example demonstrates how to configure index-specific mmap when you add an index.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -509,7 +499,7 @@ The following example assumes connecting to a capacity-optimized dedicated clust
 schema.add_field(
     field_name="title",
     datatype=DataType.VARCHAR,
-    max_length=512   
+    max_length=512
 )
 
 index_params = MilvusClient.prepare_index_params()
@@ -632,7 +622,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema->AddField(milvus::FieldSchema("title", milvus::DataType::VARCHAR).WithMaxLength(512));
 
 milvus::IndexDesc index("title", "", milvus::IndexType::AUTOINDEX);
@@ -735,19 +725,26 @@ curl --request POST \
     "properties": {
         "mmap.enabled": true
     }
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
-When loading the collection created using the above index parameters, Zilliz Cloud loads the index of the **title** field into memory. Note that you need to release the collection to make changes to the mmap settings of a field and load the collection again after the change.
+<Admonition type="info" icon="📘" title="Notes">
 
-### Configure mmap in collection\{#configure-mmap-in-collection}
+This applies to the indexes of both vector and scalar fields.
 
-You can disable mmap settings in a collection so that Zilliz Cloud fully loads the raw data of all fields into memory. 
+</Admonition>
 
-The following example assumes connecting to a performance-optimized dedicated cluster and demonstrates how to disable mmap when you create a collection.
+Then you can reference the index parameters in a collection. Upon receiving a request to load the collection, Zilliz Cloud memory-maps the index of the **title** field into memory.
+
+### Collection-specific mmap settings\{#collection-specific-mmap-settings-1}
+
+To configure a collection-wide mmap strategy, you need to include the `mmap.enabled` property in the request to create a collection. You can enable mmap for a collection by setting this property to `true`.
+
+The following example demonstrates how to enable mmap in a collection named **my_collection** upon its creation. Upon receiving a request to load the collection, Zilliz Cloud memory-maps the raw data of all fields into memory.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -808,7 +805,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 status = client->CreateCollection(milvus::CreateCollectionRequest()
                                           .WithCollectionName("my_collection")
                                           .WithCollectionSchema(schema)
@@ -864,9 +861,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-You can also change the mmap settings of an existing collection as follows. 
+You can also change the mmap settings of an existing collection.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -875,7 +873,7 @@ You can also change the mmap settings of an existing collection as follows.
 # Release collection before change mmap settings
 client.release_collection("my_collection")
 
-# Ensure that the collection has already been released 
+# Ensure that the collection has already been released
 # and run the following
 client.alter_collection_properties(
     collection_name="my_collection",
@@ -955,7 +953,7 @@ client.load_collection(LoadCollectionRequest::builder().collection_name("my_coll
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 status = client->ReleaseCollection(milvus::ReleaseCollectionRequest()
                                             .WithCollectionName("my_collection"));
 if (!status.IsOk()) {
@@ -986,7 +984,7 @@ await client.releaseCollection({
     collection_name: "my_collection"
 });
 
-// Ensure that the collection has already been released 
+// Ensure that the collection has already been released
 // and run the following
 await client.alterCollectionProperties({
     collection_name: "my_collection",
@@ -1064,10 +1062,11 @@ curl --request POST \
 --header "Request-Timeout: 10" \
 -d '{
     "collectionName": "my_collection"
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 You need to release the collection to make changes to its properties and reload the collection to make the changes take effect.
