@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "b60c5f6b1538c10faa171e4ec48d3825b33e318c09b566eee9a4bfbae7291207",
+  "effective_sha256": "714da617d120147f0b81864c456bbf96860e4ec4ddb1e72714aef9918843dd29",
   "pages": [
     {
       "page": "add-fields-to-an-existing-collection",
@@ -303,7 +303,7 @@
       "page": "manage-collections",
       "page_url": "tutorials/development/collection/manage-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-collections.json",
-      "output_sha256": "7194362b826c81273f95663a0f9338e545200cfa435e8191947b18f87e999976"
+      "output_sha256": "205c3d71709e00101ef1d174e1f87448ac449be05896e5cea9281137d98fe8e9"
     },
     {
       "page": "manage-collections-sdks",
@@ -435,7 +435,7 @@
       "page": "single-vector-search",
       "page_url": "tutorials/development/search-and-query/single-vector-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json",
-      "output_sha256": "f69177691a83a74812cf283714a5ddb1112b34f273514eda4bffeea50d926d98"
+      "output_sha256": "a82c022aef45646e8ac0d24089c85a7c35ef378651e9832309b83528d78aa5f8"
     },
     {
       "page": "slt-sort-index-type",
@@ -490,6 +490,12 @@
       "page_url": "tutorials/development/search-and-query/text-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/text-match.json",
       "output_sha256": "3e38b1c28f4cc62eb115e4f95c42ae559d5b54f284cfb0ed6dff4467539c7657"
+    },
+    {
+      "page": "trie-index-type",
+      "page_url": "tutorials/development/index/scalar-index/trie-index-type",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json",
+      "output_sha256": "c6bce8449e99f5d958c59b925cc35147edcc01801d26df3840153da305cf8eb2"
     },
     {
       "page": "tutorial-colbert-colpali",

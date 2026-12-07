@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-06T18:21:19.777Z",
+  "generated_at": "2026-12-07T03:13:22.924Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
@@ -429,7 +429,7 @@
       "doc_token": "BErdww1kOirndzkHrKoc2ibynlb",
       "doc_link": "https://zilliverse.feishu.cn/wiki/BErdww1kOirndzkHrKoc2ibynlb",
       "source_file": "BErdww1kOirndzkHrKoc2ibynlb.json",
-      "source_hash": "3ecae905db3a4c668989278f06ccc4984e9404841b0bf94adb4ffe98a36da985",
+      "source_hash": "5c1842d53779c5c3570cbf479ca0897245955f29aa1fe78b7077cfef3e4d6e33",
       "node_metadata": {
         "requested_token": "BErdww1kOirndzkHrKoc2ibynlb",
         "requested_node_token": "BErdww1kOirndzkHrKoc2ibynlb",
@@ -443,21 +443,23 @@
         "parent_node_token": "EruqwJUYliwbOgkLjsAcqRwYn0b",
         "node_create_time": "1687248645",
         "obj_create_time": "1687248645",
-        "obj_edit_time": "1796036071",
-        "revision_id": "551"
+        "obj_edit_time": "1796610595",
+        "revision_id": "553"
       },
       "node_token": "BErdww1kOirndzkHrKoc2ibynlb",
       "origin_node_token": "BErdww1kOirndzkHrKoc2ibynlb",
       "obj_token": "CIs5dpC04o4KyExCxIacgMAknFf",
       "obj_type": "docx",
-      "obj_edit_time": "1796036071",
-      "revision_id": "551",
+      "obj_edit_time": "1796610595",
+      "revision_id": "553",
       "publish_targets": [
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [],
+      "outgoing_tokens": [
+        "MwLkwFEC3ioojzkBVygc5lGNnuh"
+      ],
       "output_paths": []
     },
     {
@@ -2357,7 +2359,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "1f04ba9252bc5b738a4e76b6daee44097e9404e38032acc22b765736e376dc0c",
+        "inputs_sha256": "ba0502ca57dfb5bfb472ab5bd70570dced9fec454796ae24640dce3230a3e043",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       },
       "source_file": null,
@@ -3948,7 +3950,7 @@
         "group": "guides",
         "page": "manage-collections",
         "page_url": "tutorials/development/collection/manage-collections",
-        "inputs_sha256": "8b28e22a20cb00476073c5097f43c73f10e37c2041153cf53c6f8fb9e743558c",
+        "inputs_sha256": "e026de3302bf54f0a6a2e52cd2506cdcdfbbd59ef5307c4ad8148b5d344c9c64",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-collections.json"
       },
       "source_file": null,
@@ -9146,6 +9148,44 @@
       ]
     },
     {
+      "record_id": "reczz28iTfg19q8x",
+      "table_id": "tblYpqCgevikMomb",
+      "table_name": "开发指南",
+      "placement_type": "canonical",
+      "title": "TRIE",
+      "labels": "TRIE",
+      "slug": "trie-index-type",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/trie-index-type",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "trie-index-type",
+        "page_url": "tutorials/development/index/scalar-index/trie-index-type",
+        "inputs_sha256": "093669d78067ab7ec6b58b4084b0e365e9bf705dfbd76ba5b86ae52de3d31f97",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json"
+      },
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/index/scalar-index/trie-index-type",
+      "parent_record_ids": [
+        "recvmzyCwTP6No"
+      ],
+      "order": 197,
+      "publish_targets": [
+        "Zilliz.PaaS",
+        "Zilliz.SaaS"
+      ],
+      "publish_status": "Draft",
+      "release_channel": "next",
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/index/scalar-index/trie-index-type.md"
+      ]
+    },
+    {
       "record_id": "recvmzKXUfEXso",
       "table_id": "tblYpqCgevikMomb",
       "table_name": "开发指南",
@@ -9155,7 +9195,7 @@
       "doc_token": "YUETwzDssiTUs9kCSn4cgUYLnrd",
       "doc_link": "https://zilliverse.feishu.cn/wiki/YUETwzDssiTUs9kCSn4cgUYLnrd",
       "source_file": "YUETwzDssiTUs9kCSn4cgUYLnrd.json",
-      "source_hash": "0c686b35f97e66ff752903f92a90ae70f26de3b08c986681229f8b3c47da014c",
+      "source_hash": "7b69a6bc6fd8348364e1781a0a5bd9fe11658924aa58d152d4f45b760baded53",
       "node_metadata": {
         "requested_token": "YUETwzDssiTUs9kCSn4cgUYLnrd",
         "requested_node_token": "YUETwzDssiTUs9kCSn4cgUYLnrd",
@@ -20523,7 +20563,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "1f04ba9252bc5b738a4e76b6daee44097e9404e38032acc22b765736e376dc0c",
+        "inputs_sha256": "ba0502ca57dfb5bfb472ab5bd70570dced9fec454796ae24640dce3230a3e043",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       }
     },
@@ -21701,7 +21741,7 @@
         "group": "guides",
         "page": "manage-collections",
         "page_url": "tutorials/development/collection/manage-collections",
-        "inputs_sha256": "8b28e22a20cb00476073c5097f43c73f10e37c2041153cf53c6f8fb9e743558c",
+        "inputs_sha256": "e026de3302bf54f0a6a2e52cd2506cdcdfbbd59ef5307c4ad8148b5d344c9c64",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-collections.json"
       }
     },
@@ -25662,6 +25702,38 @@
       }
     },
     {
+      "record_id": "reczz28iTfg19q8x",
+      "table_id": "tblYpqCgevikMomb",
+      "table_name": "开发指南",
+      "placement_type": "canonical",
+      "parent_record_ids": [
+        "recvmzyCwTP6No"
+      ],
+      "order": 197,
+      "title": "TRIE",
+      "labels": "TRIE",
+      "slug": "trie-index-type",
+      "targets": [
+        "zilliz.paas",
+        "zilliz.saas"
+      ],
+      "progress": "Draft",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/trie-index-type",
+      "ref_target": null,
+      "ref_target_token": null,
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "trie-index-type",
+        "page_url": "tutorials/development/index/scalar-index/trie-index-type",
+        "inputs_sha256": "093669d78067ab7ec6b58b4084b0e365e9bf705dfbd76ba5b86ae52de3d31f97",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json"
+      }
+    },
+    {
       "record_id": "recvmzKXUfEXso",
       "table_id": "tblYpqCgevikMomb",
       "table_name": "开发指南",
@@ -25669,7 +25741,7 @@
       "parent_record_ids": [
         "reczz28fgvEfEOAn"
       ],
-      "order": 197,
+      "order": 198,
       "title": "AUTOINDEX",
       "labels": "AUTOINDEX",
       "slug": "autoindex-explained",
@@ -25830,7 +25902,7 @@
     "tblr7Zec2ReTfRmw": "12f28bf5a8d3d26dfa5c696b65e1dd8ddac6747a321225cf3ed13464122f1939",
     "tblRaa3JnIhllHb9": "39e4ff2388f265b0445a2dc41871b7ffb386e86013148e447dc0adecfe1b80c7",
     "tblsw6S3J0ekcgNB": "a115c76bac63febdd493711fbf28260fc5dd823e70341e8e33e327886a5512ba",
-    "tblYpqCgevikMomb": "cd6298c3c1c2c42f2d00db15e3cb82640a6edb6abff9e0996b890c7313e8d4ae",
+    "tblYpqCgevikMomb": "3cbf71bd46f40b6852137515877b5d294435afc8dcdc0c4d0a6b56e5d2932b60",
     "tblzcM4ERJ00Wjjx": "692f29609282559b842f26f76ecc85b99d95231614d56b5b8dbaf49b89f20b96"
   }
 }

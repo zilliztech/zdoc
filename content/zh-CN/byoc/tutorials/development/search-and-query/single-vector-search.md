@@ -778,6 +778,501 @@ zilliz vector search \
 </TabItem>
 </Tabs>
 
+## 主键搜索\{#primary-key-search}
+
+如果目标 Collection 中已存在查询向量，您可以直接使用主键，而无需设置查询向量。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+
+<TabItem value='python'>
+
+```python
+res = client.search(
+    collection_name="quick_setup",
+    anns_field="vector",
+    # highlight-start
+    ids=[551, 296, 43],
+    # highlight-end
+    limit=3,
+    search_params={"metric_type": "IP"}
+)
+
+for hits in res:
+    for hit in hits:
+        print(hit)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.common.IndexParam;
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.Arrays;
+
+SearchReq searchReq = SearchReq.builder()
+        .collectionName("quick_setup")
+        .annsField("vector")
+        // highlight-start
+        .ids(Arrays.<Object>asList(551L, 296L, 43L))
+        // highlight-end
+        .limit(3)
+        .metricType(IndexParam.MetricType.IP)
+        .build();
+
+SearchResp searchResp = client.search(searchReq);
+System.out.println(searchResp.getSearchResults());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/column"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+queryIDs := column.NewColumnInt64("id", []int64{551, 296, 43})
+resultSets, err := client.Search(ctx, milvusclient.NewSearchByIDsOption(
+    "quick_setup", // collectionName
+    3,             // limit
+    queryIDs,
+).WithANNSField("vector").
+    WithSearchParam("metric_type", "IP"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+for _, resultSet := range resultSets {
+    fmt.Println("IDs: ", resultSet.IDs.FieldData().GetScalars())
+    fmt.Println("Scores: ", resultSet.Scores)
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+let response = client
+    .search(
+        SearchRequest::builder()
+            .collection_name("quick_setup")
+            .vector_field("vector")
+            .ids(Ids::Int64(vec![551, 296, 43]))
+            .limit(3)
+            .build()?,
+    )
+    .await?;
+
+for result in response.results() {
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto searchRequest = milvus::SearchRequest()
+                         .WithCollectionName("quick_setup")
+                         .WithAnnsField("vector")
+                         // highlight-start
+                         .WithIDs({551, 296, 43})
+                         // highlight-end
+                         .WithLimit(3)
+                         .WithMetricType(milvus::MetricType::IP);
+
+milvus::SearchResponse searchResponse;
+auto status = client->Search(searchRequest, searchResponse);
+if (!status.IsOk()) {
+    std::cerr << "Search failed: " << status.Message() << std::endl;
+    return;
+}
+
+for (const auto& result : searchResponse.Results().Results()) {
+    const auto ids = result.Ids().IntIDArray();
+    for (size_t i = 0; i < result.Scores().size(); ++i) {
+        std::cout << "id=" << ids[i] << ", score=" << result.Scores()[i] << std::endl;
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const res = await client.search({
+    collection_name: "quick_setup",
+    anns_field: "vector",
+    // highlight-start
+    ids: [551, 296, 43],
+    // highlight-end
+    limit: 3,
+    metric_type: "IP",
+})
+
+console.log(res.results)
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Types;
+
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "quick_setup",
+    VectorFieldName = "vector",
+    Ids = new object[] { 551L, 296L, 43L },
+    Limit = 3,
+    MetricType = MetricType.Ip
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/search" \
+  -H "Content-Type: application/json" \
+  -H "Request-Timeout: 10" \
+  -H "Authorization: Bearer YOUR_CLUSTER_TOKEN" \
+  -d '{
+    "collectionName": "quick_setup",
+    "annsField": "vector",
+    "ids": [551, 296, 43],
+    "limit": 3,
+    "searchParams": {
+      "metric_type": "IP"
+    }
+  }'
+```
+
+</TabItem>
+
+<TabItem value='shell'>
+
+```shell
+zilliz vector search \
+  --collection quick_setup \
+  --data '[]' \
+  --body '{
+  "ids": [
+    1,
+    2,
+    3
+  ],
+  "annsField": "vector",
+  "limit": 3
+}' \
+  --output json
+```
+
+</TabItem>
+
+</Tabs>
+
+## 在 Partition 中进行 ANN 搜索\{#ann-search-in-partition}
+
+假设您已在某个 Collection 中创建了多个 Partition，并且可以将搜索范围缩小到特定数量的 Partition。此时，您可以在搜索请求中加入目标 Partition 名称，以将搜索范围限制在指定 Partition 内。减少参与搜索的 Partition 数量可以提升搜索性能。
+
+以下代码示例假设您的 Collection 中有一个名为 **PartitionA** 的 Partition。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+
+<TabItem value='python'>
+
+```python
+# 4. Single vector search
+query_vector = [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592]
+res = client.search(
+    collection_name="quick_setup",
+    # highlight-next-line
+    partition_names=["partitionA"],
+    data=[query_vector],
+    limit=3,
+)
+
+for hits in res:
+    print("TopK results:")
+    for hit in hits:
+        print(hit)
+
+# [
+#     [
+#         {
+#             "id": 551,
+#             "distance": 0.08821295201778412,
+#             "entity": {}
+#         },
+#         {
+#             "id": 296,
+#             "distance": 0.0800950899720192,
+#             "entity": {}
+#         },
+#         {
+#             "id": 43,
+#             "distance": 0.07794742286205292,
+#             "entity": {}
+#         }
+#     ]
+# ]
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.data.FloatVec;
+import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.Collections;
+import java.util.List;
+
+FloatVec queryVector = new FloatVec(new float[]{0.3580376395471989f, -0.6023495712049978f, 0.18414012509913835f, -0.26286205330961354f, 0.9029438446296592f});
+SearchReq searchReq = SearchReq.builder()
+        .collectionName("quick_setup")
+        .partitionNames(Collections.singletonList("partitionA"))
+        .data(Collections.singletonList(queryVector))
+        .topK(3)
+        .build();
+
+SearchResp searchResp = client.search(searchReq);
+
+List<List<SearchResp.SearchResult>> searchResults = searchResp.getSearchResults();
+for (List<SearchResp.SearchResult> results : searchResults) {
+    System.out.println("TopK results:");
+    for (SearchResp.SearchResult result : results) {
+        System.out.println(result);
+    }
+}
+
+// Output
+// TopK results:
+// SearchResp.SearchResult(entity={}, score=0.6395302, id=13)
+// SearchResp.SearchResult(entity={}, score=0.5408028, id=12)
+// SearchResp.SearchResult(entity={}, score=0.49696884, id=17)
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+queryVector := []float32{0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592}
+
+resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
+    "quick_setup", // collectionName
+    3,               // limit
+    []entity.Vector{entity.FloatVector(queryVector)},
+).WithConsistencyLevel(entity.ClStrong).
+    WithPartitions("partitionA").
+    WithANNSField("vector"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+for _, resultSet := range resultSets {
+    fmt.Println("IDs: ", resultSet.IDs.FieldData().GetScalars())
+    fmt.Println("Scores: ", resultSet.Scores)
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+// 4. Single vector search
+let query_vector = vec![0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592];
+let response = client
+    .search(
+        SearchRequest::builder()
+            .collection_name("quick_setup")
+            .vector_field("vector")
+            .vectors(SearchVectors::Float(vec![query_vector]))
+            .partition_names(["partitionA"])
+            .limit(3)
+            .build()?,
+    )
+    .await?;
+
+for result in response.results() {
+    println!("TopK results:");
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto searchRequest = milvus::SearchRequest()
+                         .WithCollectionName("quick_setup")
+                         .WithAnnsField("vector")
+                         // highlight-next-line
+                         .AddPartitionName("partitionA")
+                         .WithLimit(3)
+                         .AddFloatVector(queryVector);
+
+milvus::SearchResponse searchResponse;
+auto status = client->Search(searchRequest, searchResponse);
+if (!status.IsOk()) {
+    std::cerr << "Search failed: " << status.Message() << std::endl;
+    return;
+}
+
+for (const auto& result : searchResponse.Results().Results()) {
+    const auto ids = result.Ids().IntIDArray();
+    for (size_t i = 0; i < result.Scores().size(); ++i) {
+        std::cout << "id=" << ids[i] << ", score=" << result.Scores()[i] << std::endl;
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+// 4. Single vector search
+var query_vector = [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592],
+
+res = await client.search({
+    collection_name: "quick_setup",
+    // highlight-next-line
+    partition_names: ["partitionA"],
+    data: query_vector,
+    limit: 3, // The number of results to return
+})
+
+console.log(res.results)
+
+// [
+//   { score: 0.08821295201778412, id: '551' },
+//   { score: 0.0800950899720192, id: '296' },
+//   { score: 0.07794742286205292, id: '43' }
+// ]
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Types;
+
+var queryVector = new[] { new ReadOnlyMemory<float>(new[] { 0.3580376395471989f, -0.6023495712049978f, 0.18414012509913835f, -0.26286205330961354f, 0.9029438446296592f }) };
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "quick_setup",
+    VectorFieldName = "vector",
+    Vectors = queryVector,
+    Limit = 3,
+    Parameters = new SearchParameters { PartitionNames = { "partitionA" } }
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "quick_setup",
+    "partitionNames": ["partitionA"],
+    "data": [
+        [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592]
+    ],
+    "annsField": "vector",
+    "limit": 3
+}'
+
+# {
+#     "code": 0,
+#     "data": [
+#         {
+#             "distance": 0.08821295201778412,
+#             "id": 551
+#         },
+#         {
+#             "distance": 0.0800950899720192,
+#             "id": 296
+#         },
+#         {
+#             "distance": 0.07794742286205292,
+#             "id": 43
+#         }
+#     ],
+#     "topks":[3]
+# }
+```
+
+</TabItem>
+
+<TabItem value='shell'>
+
+```shell
+zilliz vector search \
+  --collection quick_setup \
+  --body '{
+  "data": [
+    [
+      0.3580376395471989,
+      -0.6023495712049978,
+      0.18414012509913835,
+      -0.26286205330961354,
+      0.9029438446296592
+    ]
+  ],
+  "annsField": "vector",
+  "partitionNames": [
+    "partitionA"
+  ],
+  "limit": 3
+}' \
+  --output json
+```
+
+</TabItem>
+
+</Tabs>
+
 ## 主键搜索\{#Primary-Key Search}
 
 除了可以在搜索请求中设置查询向量外，您还可以使用 Collection 中在指定字段上包含了查询向量的 Entity 的主键来进行查询。
@@ -1702,6 +2197,1275 @@ zilliz vector search \
 ```
 
 </TabItem>
+</Tabs>
+
+## 按标量字段对搜索结果排序 | PUBLIC\{#sort-search-results-by-scalar-fields-or-public}
+
+默认情况下，Zilliz Cloud 会按照与查询向量的相似度分数对搜索结果进行排序。如果您希望返回的 Entity 按标量字段排序，请在搜索请求中添加 `order_by_fields`。
+
+`order_by_fields` 中的每一项都指定一个标量字段和一个排序方向。使用 `"asc"` 表示升序，使用 `"desc"` 表示降序。如果省略 `order`，Zilliz Cloud 将按升序对该字段排序。
+
+以下示例按 `price` 从低到高对搜索结果进行排序。如需在响应中查看该字段的值，请将排序字段添加到 `output_fields` 中。
+
+<NextChannel action="exclude">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+
+<TabItem value='python'>
+
+```python
+res = client.search(
+    collection_name="product_catalog",
+    data=query_vectors,
+    anns_field="embedding",
+    limit=20,
+    output_fields=["id", "price", "rating", "category"],
+    # highlight-start
+    order_by_fields=[
+        {"field": "price", "order": "asc"}
+    ],
+    # highlight-end
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.aggregation.AggDirection;
+import io.milvus.v2.service.vector.request.aggregation.OrderByField;
+import io.milvus.v2.service.vector.request.data.FloatVec;
+import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.Arrays;
+import java.util.Collections;
+
+FloatVec queryVector = new FloatVec(new float[]{0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f});
+SearchReq searchReq = SearchReq.builder()
+        .collectionName("product_catalog")
+        .data(Collections.singletonList(queryVector))
+        .annsField("embedding")
+        .limit(20)
+        .outputFields(Arrays.asList("id", "price", "rating", "category"))
+        // highlight-start
+        .orderByFields(Collections.singletonList(
+                OrderByField.builder()
+                        .fieldName("price")
+                        .direction(AggDirection.ASC)
+                        .build()
+        ))
+        // highlight-end
+        .build();
+
+SearchResp searchResp = client.search(searchReq);
+System.out.println(searchResp.getSearchResults());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+queryVector := []float32{0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385}
+resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
+    "product_catalog", // collectionName
+    20,                // limit
+    []entity.Vector{entity.FloatVector(queryVector)},
+).WithANNSField("embedding").
+    WithOutputFields("id", "price", "rating", "category").
+    WithSearchParam("order_by_fields", "price:asc"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+for _, resultSet := range resultSets {
+    fmt.Println("IDs: ", resultSet.IDs.FieldData().GetScalars())
+    fmt.Println("Prices: ", resultSet.GetColumn("price").FieldData().GetScalars())
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+let query_vector = vec![0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385];
+let response = client
+    .search(
+        SearchRequest::builder()
+            .collection_name("product_catalog")
+            .vector_field("embedding")
+            .vectors(SearchVectors::Float(vec![query_vector]))
+            .limit(20)
+            .output_fields(["id", "price", "rating", "category"])
+            .order_by_fields(vec![OrderByField::new().field_name("price").direction(AggDirection::Asc)])
+            .build()?,
+    )
+    .await?;
+
+for result in response.results() {
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto searchRequest = milvus::SearchRequest()
+                         .WithCollectionName("product_catalog")
+                         .WithAnnsField("embedding")
+                         .WithLimit(20)
+                         .WithOutputFields({"id", "price", "rating", "category"})
+                         // highlight-start
+                         .AddOrderByField(milvus::OrderByField(
+                             "price", milvus::AggregationDirection::ASC))
+                         // highlight-end
+                         .AddFloatVector(queryVector);
+
+milvus::SearchResponse searchResponse;
+auto status = client->Search(searchRequest, searchResponse);
+if (!status.IsOk()) {
+    std::cerr << "Search failed: " << status.Message() << std::endl;
+    return;
+}
+
+for (const auto& result : searchResponse.Results().Results()) {
+    const auto ids = result.Ids().IntIDArray();
+    const auto prices = result.OutputField<milvus::Int64FieldData>("price");
+    for (size_t i = 0; i < result.GetRowCount(); ++i) {
+        std::cout << "id=" << ids[i] << ", price=" << prices->Data()[i] << std::endl;
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const res = await client.search({
+    collection_name: "product_catalog",
+    data: query_vector,
+    anns_field: "embedding",
+    limit: 20,
+    output_fields: ["id", "price", "rating", "category"],
+    // highlight-start
+    order_by_fields: [
+        { field: "price", order: "asc" }
+    ],
+    // highlight-end
+})
+
+console.log(res.results)
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Types;
+
+var queryVector = new[] { new ReadOnlyMemory<float>(new[] { 0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f }) };
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "product_catalog",
+    VectorFieldName = "embedding",
+    Vectors = queryVector,
+    Limit = 20,
+    Parameters = new SearchParameters
+    {
+        OutputFields = { "id", "price", "rating", "category" },
+        ExtraParameters = { ["order_by_fields"] = "price:asc" }
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+```
+
+</TabItem>
+
+<TabItem value='shell'>
+
+```shell
+zilliz vector search \
+  --collection quick_setup \
+  --body '{
+  "data": [
+    [
+      0.3580376395471989,
+      -0.6023495712049978,
+      0.18414012509913835,
+      -0.26286205330961354,
+      0.9029438446296592
+    ]
+  ],
+  "annsField": "vector",
+  "outputFields": [
+    "price"
+  ],
+  "orderByFields": [
+    "price:asc"
+  ],
+  "limit": 3
+}' \
+  --output json
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+
+<TabItem value='python'>
+
+```python
+res = client.search(
+    collection_name="product_catalog",
+    data=query_vectors,
+    anns_field="embedding",
+    limit=20,
+    output_fields=["id", "price", "rating", "category"],
+    # highlight-start
+    order_by_fields=[
+        {"field": "price", "order": "asc"}
+    ],
+    # highlight-end
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.aggregation.AggDirection;
+import io.milvus.v2.service.vector.request.aggregation.OrderByField;
+import io.milvus.v2.service.vector.request.data.FloatVec;
+import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.Arrays;
+import java.util.Collections;
+
+FloatVec queryVector = new FloatVec(new float[]{0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f});
+SearchReq searchReq = SearchReq.builder()
+        .collectionName("product_catalog")
+        .data(Collections.singletonList(queryVector))
+        .annsField("embedding")
+        .limit(20)
+        .outputFields(Arrays.asList("id", "price", "rating", "category"))
+        // highlight-start
+        .orderByFields(Collections.singletonList(
+                OrderByField.builder()
+                        .fieldName("price")
+                        .direction(AggDirection.ASC)
+                        .build()
+        ))
+        // highlight-end
+        .build();
+
+SearchResp searchResp = client.search(searchReq);
+System.out.println(searchResp.getSearchResults());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+queryVector := []float32{0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385}
+resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
+    "product_catalog", // collectionName
+    20,                // limit
+    []entity.Vector{entity.FloatVector(queryVector)},
+).WithANNSField("embedding").
+    WithOutputFields("id", "price", "rating", "category").
+    WithSearchParam("order_by_fields", "price:asc"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+for _, resultSet := range resultSets {
+    fmt.Println("IDs: ", resultSet.IDs.FieldData().GetScalars())
+    fmt.Println("Prices: ", resultSet.GetColumn("price").FieldData().GetScalars())
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+let query_vector = vec![0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385];
+let response = client
+    .search(
+        SearchRequest::builder()
+            .collection_name("product_catalog")
+            .vector_field("embedding")
+            .vectors(SearchVectors::Float(vec![query_vector]))
+            .limit(20)
+            .output_fields(["id", "price", "rating", "category"])
+            .order_by_fields(vec![OrderByField::new().field_name("price").direction(AggDirection::Asc)])
+            .build()?,
+    )
+    .await?;
+
+for result in response.results() {
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto searchRequest = milvus::SearchRequest()
+                         .WithCollectionName("product_catalog")
+                         .WithAnnsField("embedding")
+                         .WithLimit(20)
+                         .WithOutputFields({"id", "price", "rating", "category"})
+                         // highlight-start
+                         .AddOrderByField(milvus::OrderByField(
+                             "price", milvus::AggregationDirection::ASC))
+                         // highlight-end
+                         .AddFloatVector(queryVector);
+
+milvus::SearchResponse searchResponse;
+auto status = client->Search(searchRequest, searchResponse);
+if (!status.IsOk()) {
+    std::cerr << "Search failed: " << status.Message() << std::endl;
+    return;
+}
+
+for (const auto& result : searchResponse.Results().Results()) {
+    const auto ids = result.Ids().IntIDArray();
+    const auto prices = result.OutputField<milvus::Int64FieldData>("price");
+    for (size_t i = 0; i < result.GetRowCount(); ++i) {
+        std::cout << "id=" << ids[i] << ", price=" << prices->Data()[i] << std::endl;
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const res = await client.search({
+    collection_name: "product_catalog",
+    data: query_vector,
+    anns_field: "embedding",
+    limit: 20,
+    output_fields: ["id", "price", "rating", "category"],
+    // highlight-start
+    order_by_fields: [
+        { field: "price", order: "asc" }
+    ],
+    // highlight-end
+})
+
+console.log(res.results)
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Types;
+
+var queryVector = new[] { new ReadOnlyMemory<float>(new[] { 0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f }) };
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "product_catalog",
+    VectorFieldName = "embedding",
+    Vectors = queryVector,
+    Limit = 20,
+    Parameters = new SearchParameters
+    {
+        OutputFields = { "id", "price", "rating", "category" },
+        ExtraParameters = { ["order_by_fields"] = "price:asc" }
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "product_catalog",
+    "data": [[0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592]],
+    "annsField": "embedding",
+    "limit": 20,
+    "outputFields": ["id", "price", "rating", "category"],
+    "orderByFields": ["price:asc"]
+}'
+```
+
+</TabItem>
+
+<TabItem value='shell'>
+
+```shell
+zilliz vector search \
+  --collection quick_setup \
+  --body '{
+  "data": [
+    [
+      0.3580376395471989,
+      -0.6023495712049978,
+      0.18414012509913835,
+      -0.26286205330961354,
+      0.9029438446296592
+    ]
+  ],
+  "annsField": "vector",
+  "outputFields": [
+    "price"
+  ],
+  "orderByFields": [
+    "price:asc"
+  ],
+  "limit": 3
+}' \
+  --output json
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
+
+您也可以按多个标量字段排序。Zilliz Cloud 会按照您指定的顺序应用这些字段。在以下示例中，Zilliz Cloud 先按 `price` 升序对结果排序。对于 `price` 相同的 Entity，Zilliz Cloud 随后按 `rating` 降序排序。
+
+<NextChannel action="exclude">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+
+<TabItem value='python'>
+
+```python
+res = client.search(
+    collection_name="product_catalog",
+    data=query_vectors,
+    anns_field="embedding",
+    limit=20,
+    output_fields=["id", "price", "rating", "category"],
+    # highlight-start
+    order_by_fields=[
+        {"field": "price", "order": "asc"},
+        {"field": "rating", "order": "desc"},
+    ],
+    # highlight-end
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.aggregation.AggDirection;
+import io.milvus.v2.service.vector.request.aggregation.OrderByField;
+import io.milvus.v2.service.vector.request.data.FloatVec;
+import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.Arrays;
+import java.util.Collections;
+
+FloatVec queryVector = new FloatVec(new float[]{0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f});
+SearchReq searchReq = SearchReq.builder()
+        .collectionName("product_catalog")
+        .data(Collections.singletonList(queryVector))
+        .annsField("embedding")
+        .limit(20)
+        .outputFields(Arrays.asList("id", "price", "rating", "category"))
+        // highlight-start
+        .orderByFields(Arrays.asList(
+                OrderByField.builder()
+                        .fieldName("price")
+                        .direction(AggDirection.ASC)
+                        .build(),
+                OrderByField.builder()
+                        .fieldName("rating")
+                        .direction(AggDirection.DESC)
+                        .build()
+        ))
+        // highlight-end
+        .build();
+
+SearchResp searchResp = client.search(searchReq);
+System.out.println(searchResp.getSearchResults());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+queryVector := []float32{0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385}
+resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
+    "product_catalog", // collectionName
+    20,                // limit
+    []entity.Vector{entity.FloatVector(queryVector)},
+).WithANNSField("embedding").
+    WithOutputFields("id", "price", "rating", "category").
+    WithSearchParam("order_by_fields", "price:asc,rating:desc"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+for _, resultSet := range resultSets {
+    fmt.Println("IDs: ", resultSet.IDs.FieldData().GetScalars())
+    fmt.Println("Prices: ", resultSet.GetColumn("price").FieldData().GetScalars())
+    fmt.Println("Ratings: ", resultSet.GetColumn("rating").FieldData().GetScalars())
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+let query_vector = vec![0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385];
+let response = client
+    .search(
+        SearchRequest::builder()
+            .collection_name("product_catalog")
+            .vector_field("embedding")
+            .vectors(SearchVectors::Float(vec![query_vector]))
+            .limit(20)
+            .output_fields(["id", "price", "rating", "category"])
+            .order_by_fields(vec![
+                OrderByField::new().field_name("price").direction(AggDirection::Asc),
+                OrderByField::new().field_name("rating").direction(AggDirection::Desc),
+            ])
+            .build()?,
+    )
+    .await?;
+
+for result in response.results() {
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto searchRequest = milvus::SearchRequest()
+                         .WithCollectionName("product_catalog")
+                         .WithAnnsField("embedding")
+                         .WithLimit(20)
+                         .WithOutputFields({"id", "price", "rating", "category"})
+                         // highlight-start
+                         .WithOrderByFields({
+                             milvus::OrderByField("price", milvus::AggregationDirection::ASC),
+                             milvus::OrderByField("rating", milvus::AggregationDirection::DESC),
+                         })
+                         // highlight-end
+                         .AddFloatVector(queryVector);
+
+milvus::SearchResponse searchResponse;
+auto status = client->Search(searchRequest, searchResponse);
+if (!status.IsOk()) {
+    std::cerr << "Search failed: " << status.Message() << std::endl;
+    return;
+}
+
+for (const auto& result : searchResponse.Results().Results()) {
+    const auto ids = result.Ids().IntIDArray();
+    const auto prices = result.OutputField<milvus::Int64FieldData>("price");
+    const auto ratings = result.OutputField<milvus::DoubleFieldData>("rating");
+    for (size_t i = 0; i < result.GetRowCount(); ++i) {
+        std::cout << "id=" << ids[i] << ", price=" << prices->Data()[i]
+                  << ", rating=" << ratings->Data()[i] << std::endl;
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const res = await client.search({
+    collection_name: "product_catalog",
+    data: query_vector,
+    anns_field: "embedding",
+    limit: 20,
+    output_fields: ["id", "price", "rating", "category"],
+    // highlight-start
+    order_by_fields: [
+        { field: "price", order: "asc" },
+        { field: "rating", order: "desc" },
+    ],
+    // highlight-end
+})
+
+console.log(res.results)
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Types;
+
+var queryVector = new[] { new ReadOnlyMemory<float>(new[] { 0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f }) };
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "product_catalog",
+    VectorFieldName = "embedding",
+    Vectors = queryVector,
+    Limit = 20,
+    Parameters = new SearchParameters
+    {
+        OutputFields = { "id", "price", "rating", "category" },
+        ExtraParameters = { ["order_by_fields"] = "price:asc,rating:desc" }
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+```
+
+</TabItem>
+
+<TabItem value='shell'>
+
+```shell
+zilliz vector search \
+  --collection quick_setup \
+  --body '{
+  "data": [
+    [
+      0.3580376395471989,
+      -0.6023495712049978,
+      0.18414012509913835,
+      -0.26286205330961354,
+      0.9029438446296592
+    ]
+  ],
+  "annsField": "vector",
+  "outputFields": [
+    "price",
+    "rating"
+  ],
+  "orderByFields": [
+    "price:asc",
+    "rating:desc"
+  ],
+  "limit": 3
+}' \
+  --output json
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+
+<TabItem value='python'>
+
+```python
+res = client.search(
+    collection_name="product_catalog",
+    data=query_vectors,
+    anns_field="embedding",
+    limit=20,
+    output_fields=["id", "price", "rating", "category"],
+    # highlight-start
+    order_by_fields=[
+        {"field": "price", "order": "asc"},
+        {"field": "rating", "order": "desc"},
+    ],
+    # highlight-end
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.aggregation.AggDirection;
+import io.milvus.v2.service.vector.request.aggregation.OrderByField;
+import io.milvus.v2.service.vector.request.data.FloatVec;
+import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.Arrays;
+import java.util.Collections;
+
+FloatVec queryVector = new FloatVec(new float[]{0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f});
+SearchReq searchReq = SearchReq.builder()
+        .collectionName("product_catalog")
+        .data(Collections.singletonList(queryVector))
+        .annsField("embedding")
+        .limit(20)
+        .outputFields(Arrays.asList("id", "price", "rating", "category"))
+        // highlight-start
+        .orderByFields(Arrays.asList(
+                OrderByField.builder()
+                        .fieldName("price")
+                        .direction(AggDirection.ASC)
+                        .build(),
+                OrderByField.builder()
+                        .fieldName("rating")
+                        .direction(AggDirection.DESC)
+                        .build()
+        ))
+        // highlight-end
+        .build();
+
+SearchResp searchResp = client.search(searchReq);
+System.out.println(searchResp.getSearchResults());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+queryVector := []float32{0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385}
+resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
+    "product_catalog", // collectionName
+    20,                // limit
+    []entity.Vector{entity.FloatVector(queryVector)},
+).WithANNSField("embedding").
+    WithOutputFields("id", "price", "rating", "category").
+    WithSearchParam("order_by_fields", "price:asc,rating:desc"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+for _, resultSet := range resultSets {
+    fmt.Println("IDs: ", resultSet.IDs.FieldData().GetScalars())
+    fmt.Println("Prices: ", resultSet.GetColumn("price").FieldData().GetScalars())
+    fmt.Println("Ratings: ", resultSet.GetColumn("rating").FieldData().GetScalars())
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+let query_vector = vec![0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385];
+let response = client
+    .search(
+        SearchRequest::builder()
+            .collection_name("product_catalog")
+            .vector_field("embedding")
+            .vectors(SearchVectors::Float(vec![query_vector]))
+            .limit(20)
+            .output_fields(["id", "price", "rating", "category"])
+            .order_by_fields(vec![
+                OrderByField::new().field_name("price").direction(AggDirection::Asc),
+                OrderByField::new().field_name("rating").direction(AggDirection::Desc),
+            ])
+            .build()?,
+    )
+    .await?;
+
+for result in response.results() {
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto searchRequest = milvus::SearchRequest()
+                         .WithCollectionName("product_catalog")
+                         .WithAnnsField("embedding")
+                         .WithLimit(20)
+                         .WithOutputFields({"id", "price", "rating", "category"})
+                         // highlight-start
+                         .WithOrderByFields({
+                             milvus::OrderByField("price", milvus::AggregationDirection::ASC),
+                             milvus::OrderByField("rating", milvus::AggregationDirection::DESC),
+                         })
+                         // highlight-end
+                         .AddFloatVector(queryVector);
+
+milvus::SearchResponse searchResponse;
+auto status = client->Search(searchRequest, searchResponse);
+if (!status.IsOk()) {
+    std::cerr << "Search failed: " << status.Message() << std::endl;
+    return;
+}
+
+for (const auto& result : searchResponse.Results().Results()) {
+    const auto ids = result.Ids().IntIDArray();
+    const auto prices = result.OutputField<milvus::Int64FieldData>("price");
+    const auto ratings = result.OutputField<milvus::DoubleFieldData>("rating");
+    for (size_t i = 0; i < result.GetRowCount(); ++i) {
+        std::cout << "id=" << ids[i] << ", price=" << prices->Data()[i]
+                  << ", rating=" << ratings->Data()[i] << std::endl;
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const res = await client.search({
+    collection_name: "product_catalog",
+    data: query_vector,
+    anns_field: "embedding",
+    limit: 20,
+    output_fields: ["id", "price", "rating", "category"],
+    // highlight-start
+    order_by_fields: [
+        { field: "price", order: "asc" },
+        { field: "rating", order: "desc" },
+    ],
+    // highlight-end
+})
+
+console.log(res.results)
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Types;
+
+var queryVector = new[] { new ReadOnlyMemory<float>(new[] { 0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f }) };
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "product_catalog",
+    VectorFieldName = "embedding",
+    Vectors = queryVector,
+    Limit = 20,
+    Parameters = new SearchParameters
+    {
+        OutputFields = { "id", "price", "rating", "category" },
+        ExtraParameters = { ["order_by_fields"] = "price:asc,rating:desc" }
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "product_catalog",
+    "data": [[0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592]],
+    "annsField": "embedding",
+    "limit": 20,
+    "outputFields": ["id", "price", "rating", "category"],
+    "orderByFields": ["price:asc", "rating:desc"]
+}'
+```
+
+</TabItem>
+
+<TabItem value='shell'>
+
+```shell
+zilliz vector search \
+  --collection quick_setup \
+  --body '{
+  "data": [
+    [
+      0.3580376395471989,
+      -0.6023495712049978,
+      0.18414012509913835,
+      -0.26286205330961354,
+      0.9029438446296592
+    ]
+  ],
+  "annsField": "vector",
+  "outputFields": [
+    "price",
+    "rating"
+  ],
+  "orderByFields": [
+    "price:asc",
+    "rating:desc"
+  ],
+  "limit": 3
+}' \
+  --output json
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
+
+对于在所有指定排序字段中取值相同的 Entity，Zilliz Cloud 会保持原始的相似度得分顺序。
+
+## 使用 Limit 和 Offset\{#use-limit-and-offset}
+
+您可能会注意到，搜索请求中携带的 `limit` 参数决定了要包含在搜索结果中的 Entity 数量。该参数指定单次搜索返回的最大 Entity 数量，通常称为 **top-K**。
+
+如果您希望执行分页查询，可以使用循环发送多个 Search 请求，并在每个查询请求中携带 **Limit** 和 **Offset** 参数。具体而言，您可以将 **Limit** 参数设置为希望在当前查询结果中返回的 Entity 数量，并将 **Offset** 设置为已经返回的 Entity 总数。
+
+下表展示了在每次返回 100 个 Entity 时，如何为分页查询设置 **Limit** 和 **Offset** 参数。
+
+<table>
+   <tr>
+     <th><p>查询</p></th>
+     <th><p>每次查询返回的 Entity 数量</p></th>
+     <th><p>累计已返回的 Entity 总数</p></th>
+   </tr>
+   <tr>
+     <td><p>第 <strong>1</strong> 次查询</p></td>
+     <td><p>100</p></td>
+     <td><p>0</p></td>
+   </tr>
+   <tr>
+     <td><p>第 <strong>2</strong> 次查询</p></td>
+     <td><p>100</p></td>
+     <td><p>100</p></td>
+   </tr>
+   <tr>
+     <td><p>第 <strong>3</strong> 次查询</p></td>
+     <td><p>100</p></td>
+     <td><p>200</p></td>
+   </tr>
+   <tr>
+     <td><p>第 <strong>n</strong> 次查询</p></td>
+     <td><p>100</p></td>
+     <td><p>100 x (n-1)</p></td>
+   </tr>
+</table>
+
+请注意，单次 ANN Search 中 `limit` 与 `offset` 的总和应小于 16,384。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+
+<TabItem value='python'>
+
+```python
+# 4. Single vector search
+query_vector = [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592],
+
+res = client.search(
+    collection_name="quick_setup",
+    data=[query_vector],
+    limit=3, # The number of results to return
+    search_params={
+        "metric_type": "IP",
+        # highlight-next-line
+        "offset": 10 # The records to skip
+    }
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.data.FloatVec;
+import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.Collections;
+import java.util.List;
+
+FloatVec queryVector = new FloatVec(new float[]{0.3580376395471989f, -0.6023495712049978f, 0.18414012509913835f, -0.26286205330961354f, 0.9029438446296592f});
+SearchReq searchReq = SearchReq.builder()
+        .collectionName("quick_setup")
+        .data(Collections.singletonList(queryVector))
+        .topK(3)
+        .offset(10)
+        .build();
+
+SearchResp searchResp = client.search(searchReq);
+
+List<List<SearchResp.SearchResult>> searchResults = searchResp.getSearchResults();
+for (List<SearchResp.SearchResult> results : searchResults) {
+    System.out.println("TopK results:");
+    for (SearchResp.SearchResult result : results) {
+        System.out.println(result);
+    }
+}
+
+// Output
+// TopK results:
+// SearchResp.SearchResult(entity={}, score=0.24120237, id=16)
+// SearchResp.SearchResult(entity={}, score=0.22559784, id=9)
+// SearchResp.SearchResult(entity={}, score=-0.09906838, id=2)
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+queryVector := []float32{0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592}
+
+resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
+    "quick_setup", // collectionName
+    3,               // limit
+    []entity.Vector{entity.FloatVector(queryVector)},
+).WithConsistencyLevel(entity.ClStrong).
+    WithANNSField("vector").
+    WithOffset(10))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+for _, resultSet := range resultSets {
+    fmt.Println("IDs: ", resultSet.IDs.FieldData().GetScalars())
+    fmt.Println("Scores: ", resultSet.Scores)
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+// 4. Single vector search
+let query_vector = vec![0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592];
+let response = client
+    .search(
+        SearchRequest::builder()
+            .collection_name("quick_setup")
+            .vector_field("vector")
+            .vectors(SearchVectors::Float(vec![query_vector]))
+            .limit(3)
+            .offset(10)
+            .build()?,
+    )
+    .await?;
+
+for result in response.results() {
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto searchRequest = milvus::SearchRequest()
+                         .WithCollectionName("quick_setup")
+                         .WithAnnsField("vector")
+                         .WithLimit(3)
+                         // highlight-next-line
+                         .WithOffset(10)
+                         .AddFloatVector(queryVector);
+
+milvus::SearchResponse searchResponse;
+auto status = client->Search(searchRequest, searchResponse);
+if (!status.IsOk()) {
+    std::cerr << "Search failed: " << status.Message() << std::endl;
+    return;
+}
+
+for (const auto& result : searchResponse.Results().Results()) {
+    const auto ids = result.Ids().IntIDArray();
+    for (size_t i = 0; i < result.Scores().size(); ++i) {
+        std::cout << "id=" << ids[i] << ", score=" << result.Scores()[i] << std::endl;
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+// 4. Single vector search
+var query_vector = [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592],
+
+res = await client.search({
+    collection_name: "quick_setup",
+    data: query_vector,
+    limit: 3, // The number of results to return,
+    // highlight-next-line
+    offset: 10 // The record to skip.
+})
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Types;
+
+var queryVector = new[] { new ReadOnlyMemory<float>(new[] { 0.3580376395471989f, -0.6023495712049978f, 0.18414012509913835f, -0.26286205330961354f, 0.9029438446296592f }) };
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "quick_setup",
+    VectorFieldName = "vector",
+    Vectors = queryVector,
+    Limit = 3,
+    Parameters = new SearchParameters { Offset = 10 }
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "quick_setup",
+    "data": [
+        [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592]
+    ],
+    "annsField": "vector",
+    "limit": 3,
+    "offset": 10
+}'
+```
+
+</TabItem>
+
+<TabItem value='shell'>
+
+```shell
+zilliz vector search \
+  --collection quick_setup \
+  --body '{
+  "data": [
+    [
+      0.3580376395471989,
+      -0.6023495712049978,
+      0.18414012509913835,
+      -0.26286205330961354,
+      0.9029438446296592
+    ]
+  ],
+  "annsField": "vector",
+  "limit": 3,
+  "offset": 3
+}' \
+  --output json
+```
+
+</TabItem>
+
 </Tabs>
 
 ## 通过标量字段对搜索结果进行排序 | PUBLIC \{#sort-search-results-by-scalar-fields}
@@ -3350,6 +5114,411 @@ zilliz vector search \
 </TabItem>
 </Tabs>
 
+## 为 Search 临时设置一个时区\{#temporarily-set-a-timezone-for-a-search}
+
+如果你的 Collection 包含 `TIMESTAMPTZ` 字段，你可以在一次操作中通过在 search 调用中设置 `timezone` 参数，临时覆盖 Database 或 Collection 的默认时区。这会控制在该次操作中 `TIMESTAMPTZ` 值的显示和比较方式。
+
+以下示例展示了如何为 search 操作设置临时时区：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<TabItem value='python'>
+
+```python
+res = client.search(
+    collection_name="quick_setup",
+    anns_field="vector",
+    data=[query_vector],
+    limit=3,
+    # highlight-next-line
+    timezone="America/Havana",
+)
+
+print(res)
+
+# [
+#     [
+#         {
+#             "id": 0,
+#             "distance": 1.4093276262283325,
+#             "entity": {}
+#         },
+#     [
+#         {
+#             "id": 10,
+#             "distance": 1.4093276262283325,
+#             "entity": {}
+#         },
+#     [
+#         {
+#             "id": 4,
+#             "distance": 0.9902134537696838,
+#             "entity": {}
+#         }
+#     ]
+# ]
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+FloatVec queryVector = new FloatVec(new float[]{0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f});
+SearchReq searchReq = SearchReq.builder()
+        .collectionName("quick_setup")
+        .annsField("vector")
+        .data(Collections.singletonList(queryVector))
+        .limit(3)
+        .metricType(IndexParam.MetricType.IP)
+        // highlight-next-line
+        .timezone("America/Havana")
+        .build();
+
+SearchResp searchResp = client.search(searchReq);
+System.out.println(searchResp.getSearchResults());
+
+// Output
+// TopK results:
+// SearchResp.SearchResult(entity={}, score=1.4093276262283325, id=0)
+// SearchResp.SearchResult(entity={}, score=1.4093276262283325, id=10)
+// SearchResp.SearchResult(entity={}, score=0.9902134537696838, id=4)
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+queryVector := []float32{0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385}
+resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
+    "quick_setup", // collectionName
+    3,             // limit
+    []entity.Vector{entity.FloatVector(queryVector)},
+).WithANNSField("vector").
+    WithSearchParam("metric_type", "IP").
+    WithOutputFields("event_time").
+    WithSearchParam("timezone", "America/Havana"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+for _, resultSet := range resultSets {
+    fmt.Println("IDs: ", resultSet.IDs.FieldData().GetScalars())
+    fmt.Println("Event times: ", resultSet.GetColumn("event_time").FieldData().GetScalars())
+}
+
+// Output
+// IDs:  [0, 10, 4]
+// Scores: [1.4093276262283325, 1.4093276262283325, 0.9902134537696838]
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+let query_vector = vec![0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385];
+let response = client
+    .search(
+        SearchRequest::builder()
+            .collection_name("quick_setup")
+            .vector_field("vector")
+            .vectors(SearchVectors::Float(vec![query_vector]))
+            .limit(3)
+            .timezone("America/Havana")
+            .build()?,
+    )
+    .await?;
+
+for result in response.results() {
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
+    }
+}
+
+// Output
+// EntityRow { id: 0, ... }, EntityRow { id: 10, ... }, EntityRow { id: 4, ... }
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```c++
+auto searchRequest = milvus::SearchRequest()
+                         .WithCollectionName("quick_setup")
+                         .WithAnnsField("vector")
+                         .WithLimit(3)
+                         .WithMetricType(milvus::MetricType::IP)
+                         .AddOutputField("event_time")
+                         // highlight-next-line
+                         .WithTimezone("America/Havana")
+                         .AddFloatVector(queryVector);
+
+milvus::SearchResponse searchResponse;
+auto status = client->Search(searchRequest, searchResponse);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+for (auto& result : searchResponse.Results().Results()) {
+    auto ids = result.Ids().IntIDArray();
+    auto scores = result.Scores();
+    for (size_t i = 0; i < ids.size(); ++i) {
+        std::cout << "id: " << ids[i] << ", score: " << scores[i] << std::endl;
+    }
+}
+
+// Output
+// TopK: (id=0, distance=1.4093276262283325), (id=10, distance=1.4093276262283325), (id=4, distance=0.9902133941650391)
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+res = await client.search({
+    collection_name: "quick_setup",
+    anns_field: "vector",
+    data: query_vector,
+    limit: 3,
+    metric_type: "IP",
+    // highlight-next-line
+    params: { timezone: "America/Havana" },
+})
+
+console.log(res.results)
+
+// [
+//   { score: 1.4093276262283325, id: '0' },
+//   { score: 1.4093276262283325, id: '10' },
+//   { score: 0.9902134537696838, id: '4' }
+// ]
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+var queryVector = new[] { new ReadOnlyMemory<float>(new[] { 0.3580376395471989f, -0.6023495712049978f, 0.18414012509913835f, -0.26286205330961354f, 0.9029438446296592f }) };
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "quick_setup",
+    VectorFieldName = "vector",
+    Vectors = queryVector,
+    Limit = 3,
+    Parameters = new SearchParameters { Timezone = "America/Havana" }
+});
+
+Console.WriteLine("IDs: " + string.Join(", ", res.Ids.LongIds));
+Console.WriteLine("Scores: " + string.Join(", ", res.Scores));
+
+// Output
+// {Id=0, Distance=1.4093276262283325}, {Id=10, Distance=1.4093276262283325}, {Id=4, Distance=0.9902134537696838}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+export QUERY_VECTOR='[0.1, 0.2, 0.3, 0.4]'                                                                                                                                                                                                              
+
+curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/search" \                                                                                                                                                                                     
+-H "Content-Type: application/json" \  
+-H "Request-Timeout: 10" \                                                                                                                                                                                                               
+-d '{                                                                                                                                                                                                                                                 
+  "collectionName": "quick_setup",                                                                                                                                                                                                                    
+  "annsField": "vector",                                                                                                                                                                                                                              
+  "data": ['"$QUERY_VECTOR"'],                                                                                                                                                                                                                        
+  "limit": 3,                                                                                                                                                                                                                                         
+  "searchParams": {                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+    "timezone": "America/Havana"                                                                                                                                                                                                                      
+  }                                                                                                                                                                                                                                                   
+}'
+
+# {
+#     "code": 0,
+#     "data": [
+#         {
+#             "distance": 1.4093276262283325,
+#             "id": 0
+#         },
+#         {
+#             "distance": 1.4093276262283325,
+#             "id": 10
+#         },
+#         {
+#             "distance": 0.9902134537696838,
+#             "id": 4
+#         },
+#     ],
+#     "topks":[3]
+# }
+```
+
+</TabItem>
+
+<TabItem value='shell'>
+
+```shell
+zilliz vector search \
+  --collection quick_setup \
+  --body '{
+  "data": [
+    [
+      0.3580376395471989,
+      -0.6023495712049978,
+      0.18414012509913835,
+      -0.26286205330961354,
+      0.9029438446296592
+    ]
+  ],
+  "annsField": "vector",
+  "outputFields": [
+    "event_time"
+  ],
+  "timezone": "America/Havana",
+  "limit": 3
+}' \
+  --output json
+```
+
+</TabItem>
+</Tabs>
+
+参数 `timezone` 的值必须是有效的 [IANA 时区标识符](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)，例如 **Asia/Shanghai**、**America/Chicago** 或 **UTC**。关于如何使用 `TIMESTAMPTZ` 字段的详细信息，请参见[TIMESTAMPTZ 类型](./use-timestamptz-field)。
+
+## ANN Search 能力增强\{#enhancing-ann-search}
+
+Zilliz Cloud 提供的 AUTOINDEX 已经极大地降低了执行 ANN Search 的门槛，但在大规模召回的情况下依旧很难避免遇到类似返回与查询向量不相关的 Entity 等各种问题。按照缩小搜索范围、提升召回质量和提升召回结果多样性的思路，Milvus 提供了如下几种能力：
+
+- Filtered Search
+
+    ANN Search 支持在请求中携带过滤条件表达式，并在执行向量搜索前根据过滤条件表达式过滤出与之匹配的 Entity。通过这种方式，向量搜索的范围由整个 Collection 中的所有 Entity 缩小到与过滤条件表达式匹配的所有 Entity 了。
+
+    关于标量过滤和过滤条件表达式的更多内容，可查看[Filtered Search](./filtered-search)和[过滤表达式概览](./filtering-overview)。
+
+- Range Search
+
+    Range Search 是通过指定相似度得分范围的方式提升 ANN Search 的召回质量。在执行 Range Search 时，Zilliz Cloud 会以 ANN Search 召回结果中与查询向量最相似的向量为圆心，以 Search 请求中指定的 radius 值为外圆半径，以 range_filter 为内圆半径画两个同心圆。所有相似度得分落在由这两个同心圆构成的圆环上的向量会被返回。 
+
+    关于 Range Search 的更多内容，可查看 [Range Search](./range-search)。
+
+- Grouping Search
+
+    如果召回结果中所有 Entity 在某个标量字段上的取值都相同时，召回结果可能并不能真实反映与查询向量相似的所有向量在向量空间中的分布情况。为了提升召回结果的多样性，可以考虑使用 Grouping Search。
+
+    关于 Grouping Search 的更多内容，可查看[Grouping Search](./grouping-search)。
+
+- Hybrid Search
+
+    Zilliz Cloud 支持在创建 Collection 时设置多个向量字段，用于存放使用不同的 Embedding 模型生成的向量数据。在此基础上，您可以使用 Hybrid Search 功能混合不同向量字段的多路召回结果并对它们进行混合排序，尝试得到更为精准的召回结果。
+
+    关于 Hybrid Search 的更多内容，可查看[Hybrid Search](./hybrid-search)。
+
+    如需了解 Collection 中向量字段的数量限制，请参考[使用限制](./limits#fields)。
+
+- Search Iterator
+
+    ANN Search 单次召回有最大数量限制。对于 topK 大于 16,384 的 ANN Search 请求，可以考虑使用 Search Iterator。
+
+    关于 Search Iterator 的更多内容，可查看[Search Iterator](./with-iterators)。
+
+- Full-Text Search
+
+    Full-Text Search 是一项能在文本数据集中检索包含特定术语或短语的文档，然后根据相关性对结果进行排序的功能。该功能克服了语义搜索的局限性，语义搜索可能会忽略精确的术语，而全文搜索可确保你获得最准确且与上下文相关的结果。此外，它通过接受原始文本输入简化了向量搜索，能自动将你的文本数据转换为稀疏嵌入，无需手动生成向量嵌入。
+
+    关于 Full-Text Search 的更多内容，可查看[Full Text Search](./full-text-search)。
+
+- Text Match
+
+    Zilliz Cloud 中的 Text Match 功能可基于特定术语实现精确的文档检索。此功能主要用于过滤式搜索，以满足特定条件，并且可以结合标量过滤来优化查询结果，从而在符合标量条件的向量中进行相似性搜索。
+
+    关于 Text Match 的更多内容，可查看[Text Match](./text-match)。
+
+- 使用 Partition Key
+
+    如果参与过滤的标量字段过多、过滤条件表达式过于复杂，都可能会对召回效率带来负面影响。Zilliz Cloud 提出了 Partition Key 这个概念。通过将 Collection 中某一标量字段指定为 Partition Key，并在 Search 请求中使用仅包含 Partition Key 的过滤条件表达式，可以快速将搜索范围缩小到指定 Partition Key 值对应的若干 Partition。
+
+    关于 Partition Key 的更多内容，可查看[使用 Partition Key](./use-partition-key)。
+
+- 使用 mmap
+
+    关于 mmap 设置的相关内容，可以查看[使用 mmap](./use-mmap)。
+
+- 使用搜索重排
+
+    关于如何使用 Ranker 重排搜索结果，可以查看 [Boost Ranker](./boost-ranker)、[Decay Ranker 概述](./decay-ranker-oveview) 等相关文档。
+
+<NextChannel action="exclude">
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- Filtered Search
+
+    您可以在搜索请求中包含过滤条件，使 Zilliz Cloud 在执行 ANN Search 之前先进行标量过滤，从而将搜索范围从整个 Collection 缩小到仅包含符合指定过滤条件表达式的 Entity。
+
+    关于标量过滤和过滤条件表达式的更多内容，请参阅 [Filtered Search](./filtered-search)、[过滤表达式概览](./filtering-overview) 和相关主题。
+
+- Range Search
+
+    您可以通过将返回 Entity 的距离或得分限制在特定范围内来提高搜索结果的相关性。在 Zilliz Cloud 中，Range Search 会以与查询向量最相似的向量 embedding 为圆心绘制两个同心圆。搜索请求会指定两个圆的半径，Zilliz Cloud 将返回所有落在外圆范围内但不在内圆范围内的向量 embedding。
+
+    关于 Range Search 的更多信息，请参阅 [Range Search](./range-search)。
+
+- Grouping Search
+
+    如果返回的 Entity 在某个字段中具有相同的值，搜索结果可能无法代表向量空间中所有向量 embedding 的分布。为了使搜索结果更加多样化，请考虑使用 Grouping Search。
+
+    关于 Grouping Search 的更多信息，请参阅 [Grouping Search](./grouping-search)。
+
+- Hybrid Search
+
+    一个 Collection 可以包含多个向量字段，以保存使用不同 embedding 模型生成的向量 embedding。这样，您可以使用 Hybrid Search 对这些向量字段的搜索结果进行重排序，从而提高召回率。
+
+    关于 Hybrid Search 的更多信息，请参阅 [Hybrid Search](./hybrid-search)。
+
+- Search Iterator
+
+    单次 ANN Search 最多返回 16,384 个 Entity。如果您需要在单次搜索中返回更多 Entity，请考虑使用搜索迭代器（Search Iterator）。
+
+    关于搜索迭代器的详细信息，请参阅 [Search Iterator](./with-iterators)。
+
+- Full-Text Search
+
+    Full-Text Search 是一种在文本数据集中检索包含特定词条或短语的文档，并根据相关性对结果进行排序的功能。该功能克服了语义搜索可能忽略精确词条的局限性，确保您获得最准确且与上下文相关的结果。此外，它通过直接接收原始文本输入简化了向量搜索，自动将您的文本数据转换为稀疏向量 embedding，而无需手动生成向量 embedding。
+
+    关于 Full-Text Search 的详细信息，请参阅 [Full Text Search](./full-text-search)。
+
+- Text Match
+
+    Zilliz Cloud 中的 Keyword Match 支持根据特定词条进行精确的文档检索。该功能主要用于 Filtered Search 以满足特定条件，并可结合标量过滤来细化查询结果，从而支持在满足标量条件的向量中进行相似性搜索。
+
+    关于 Keyword Match 的详细信息，请参阅 [Keyword Match](https://milvus.io/docs/keyword-match.md)。
+
+- Use Partition Key
+
+    在标量过滤中使用多个标量字段并采用较为复杂的过滤条件可能会影响搜索效率。将某个标量字段设置为 Partition Key，并在搜索请求中使用包含该 Partition Key 的过滤条件，有助于将搜索范围限制在与指定 Partition Key 值对应的 Partition 内。
+
+    关于 Partition Key 的详细信息，请参阅 [Use Partition Key](./use-partition-key)。
+
+- Use mmap
+
+    关于 mmap 设置的详细信息，请参阅 [Use mmap](./use-mmap)。
+
+- Use reranking
+
+    关于使用 ranker 提高搜索结果相关性的详细信息，请参阅 [Decay Ranker Overview](./decay-ranker-oveview) 和 [Model Ranker Overview](https://milvus.io/docs/model-ranker-overview.md)。
+
+</NextChannel>
+
 ## 使用 Level 参数\{#use-level}
 
 检索调优要求根据不同的索引类型调整不同的参数。Zilliz Cloud 使用了一个统一的检索精度控制参数 `level`，简化了检索参数调优的过程。
@@ -3916,345 +6085,4 @@ curl --request POST \
 
 </TabItem>
 </Tabs>
-
-## 为 Search 临时设置一个时区\{#temporarily-set-a-timezone-for-a-search}
-
-如果你的 Collection 包含 `TIMESTAMPTZ` 字段，你可以在一次操作中通过在 search 调用中设置 `timezone` 参数，临时覆盖 Database 或 Collection 的默认时区。这会控制在该次操作中 `TIMESTAMPTZ` 值的显示和比较方式。
-
-以下示例展示了如何为 search 操作设置临时时区：
-
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
-<TabItem value='python'>
-
-```python
-res = client.search(
-    collection_name="quick_setup",
-    anns_field="vector",
-    data=[query_vector],
-    limit=3,
-    # highlight-next-line
-    timezone="America/Havana",
-)
-
-print(res)
-
-# [
-#     [
-#         {
-#             "id": 0,
-#             "distance": 1.4093276262283325,
-#             "entity": {}
-#         },
-#     [
-#         {
-#             "id": 10,
-#             "distance": 1.4093276262283325,
-#             "entity": {}
-#         },
-#     [
-#         {
-#             "id": 4,
-#             "distance": 0.9902134537696838,
-#             "entity": {}
-#         }
-#     ]
-# ]
-```
-
-</TabItem>
-
-<TabItem value='java'>
-
-```java
-FloatVec queryVector = new FloatVec(new float[]{0.35803764f, -0.6023496f, 0.18414013f, -0.26286206f, 0.90294385f});
-SearchReq searchReq = SearchReq.builder()
-        .collectionName("quick_setup")
-        .annsField("vector")
-        .data(Collections.singletonList(queryVector))
-        .limit(3)
-        .metricType(IndexParam.MetricType.IP)
-        // highlight-next-line
-        .timezone("America/Havana")
-        .build();
-
-SearchResp searchResp = client.search(searchReq);
-System.out.println(searchResp.getSearchResults());
-
-// Output
-// TopK results:
-// SearchResp.SearchResult(entity={}, score=1.4093276262283325, id=0)
-// SearchResp.SearchResult(entity={}, score=1.4093276262283325, id=10)
-// SearchResp.SearchResult(entity={}, score=0.9902134537696838, id=4)
-```
-
-</TabItem>
-
-<TabItem value='go'>
-
-```go
-queryVector := []float32{0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385}
-resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
-    "quick_setup", // collectionName
-    3,             // limit
-    []entity.Vector{entity.FloatVector(queryVector)},
-).WithANNSField("vector").
-    WithSearchParam("metric_type", "IP").
-    WithOutputFields("event_time").
-    WithSearchParam("timezone", "America/Havana"))
-if err != nil {
-    fmt.Println(err.Error())
-    // handle error
-}
-
-for _, resultSet := range resultSets {
-    fmt.Println("IDs: ", resultSet.IDs.FieldData().GetScalars())
-    fmt.Println("Event times: ", resultSet.GetColumn("event_time").FieldData().GetScalars())
-}
-
-// Output
-// IDs:  [0, 10, 4]
-// Scores: [1.4093276262283325, 1.4093276262283325, 0.9902134537696838]
-```
-
-</TabItem>
-
-<TabItem value='rust'>
-
-```rust
-let query_vector = vec![0.35803764, -0.6023496, 0.18414013, -0.26286206, 0.90294385];
-let response = client
-    .search(
-        SearchRequest::builder()
-            .collection_name("quick_setup")
-            .vector_field("vector")
-            .vectors(SearchVectors::Float(vec![query_vector]))
-            .limit(3)
-            .timezone("America/Havana")
-            .build()?,
-    )
-    .await?;
-
-for result in response.results() {
-    for row in result.rows()? {
-        println!("{:?}", row.to_entity_row()?);
-    }
-}
-
-// Output
-// EntityRow { id: 0, ... }, EntityRow { id: 10, ... }, EntityRow { id: 4, ... }
-```
-
-</TabItem>
-
-<TabItem value='c++'>
-
-```c++
-auto searchRequest = milvus::SearchRequest()
-                         .WithCollectionName("quick_setup")
-                         .WithAnnsField("vector")
-                         .WithLimit(3)
-                         .WithMetricType(milvus::MetricType::IP)
-                         .AddOutputField("event_time")
-                         // highlight-next-line
-                         .WithTimezone("America/Havana")
-                         .AddFloatVector(queryVector);
-
-milvus::SearchResponse searchResponse;
-auto status = client->Search(searchRequest, searchResponse);
-if (!status.IsOk()) {
-    std::cout << status.Message() << std::endl;
-}
-
-for (auto& result : searchResponse.Results().Results()) {
-    auto ids = result.Ids().IntIDArray();
-    auto scores = result.Scores();
-    for (size_t i = 0; i < ids.size(); ++i) {
-        std::cout << "id: " << ids[i] << ", score: " << scores[i] << std::endl;
-    }
-}
-
-// Output
-// TopK: (id=0, distance=1.4093276262283325), (id=10, distance=1.4093276262283325), (id=4, distance=0.9902133941650391)
-```
-
-</TabItem>
-
-<TabItem value='javascript'>
-
-```javascript
-res = await client.search({
-    collection_name: "quick_setup",
-    anns_field: "vector",
-    data: query_vector,
-    limit: 3,
-    metric_type: "IP",
-    // highlight-next-line
-    params: { timezone: "America/Havana" },
-})
-
-console.log(res.results)
-
-// [
-//   { score: 1.4093276262283325, id: '0' },
-//   { score: 1.4093276262283325, id: '10' },
-//   { score: 0.9902134537696838, id: '4' }
-// ]
-```
-
-</TabItem>
-
-<TabItem value='csharp'>
-
-```csharp
-var queryVector = new[] { new ReadOnlyMemory<float>(new[] { 0.3580376395471989f, -0.6023495712049978f, 0.18414012509913835f, -0.26286205330961354f, 0.9029438446296592f }) };
-var res = await client.SearchAsync(new SearchReq
-{
-    CollectionName = "quick_setup",
-    VectorFieldName = "vector",
-    Vectors = queryVector,
-    Limit = 3,
-    Parameters = new SearchParameters { Timezone = "America/Havana" }
-});
-
-Console.WriteLine("IDs: " + string.Join(", ", res.Ids.LongIds));
-Console.WriteLine("Scores: " + string.Join(", ", res.Scores));
-
-// Output
-// {Id=0, Distance=1.4093276262283325}, {Id=10, Distance=1.4093276262283325}, {Id=4, Distance=0.9902134537696838}
-```
-
-</TabItem>
-
-<TabItem value='bash'>
-
-```bash
-# restful
-export QUERY_VECTOR='[0.1, 0.2, 0.3, 0.4]'                                                                                                                                                                                                              
-
-curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/search" \                                                                                                                                                                                     
--H "Content-Type: application/json" \  
--H "Request-Timeout: 10" \                                                                                                                                                                                                               
--d '{                                                                                                                                                                                                                                                 
-  "collectionName": "quick_setup",                                                                                                                                                                                                                    
-  "annsField": "vector",                                                                                                                                                                                                                              
-  "data": ['"$QUERY_VECTOR"'],                                                                                                                                                                                                                        
-  "limit": 3,                                                                                                                                                                                                                                         
-  "searchParams": {                                                                                                                                                                                                                                                                                                                                                                                                                                                                
-    "timezone": "America/Havana"                                                                                                                                                                                                                      
-  }                                                                                                                                                                                                                                                   
-}'
-
-# {
-#     "code": 0,
-#     "data": [
-#         {
-#             "distance": 1.4093276262283325,
-#             "id": 0
-#         },
-#         {
-#             "distance": 1.4093276262283325,
-#             "id": 10
-#         },
-#         {
-#             "distance": 0.9902134537696838,
-#             "id": 4
-#         },
-#     ],
-#     "topks":[3]
-# }
-```
-
-</TabItem>
-
-<TabItem value='shell'>
-
-```shell
-zilliz vector search \
-  --collection quick_setup \
-  --body '{
-  "data": [
-    [
-      0.3580376395471989,
-      -0.6023495712049978,
-      0.18414012509913835,
-      -0.26286205330961354,
-      0.9029438446296592
-    ]
-  ],
-  "annsField": "vector",
-  "outputFields": [
-    "event_time"
-  ],
-  "timezone": "America/Havana",
-  "limit": 3
-}' \
-  --output json
-```
-
-</TabItem>
-</Tabs>
-
-参数 `timezone` 的值必须是有效的 [IANA 时区标识符](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)，例如 **Asia/Shanghai**、**America/Chicago** 或 **UTC**。关于如何使用 `TIMESTAMPTZ` 字段的详细信息，请参见[TIMESTAMPTZ 类型](./use-timestamptz-field)。
-
-## ANN Search 能力增强\{#enhancing-ann-search}
-
-Zilliz Cloud 提供的 AUTOINDEX 已经极大地降低了执行 ANN Search 的门槛，但在大规模召回的情况下依旧很难避免遇到类似返回与查询向量不相关的 Entity 等各种问题。按照缩小搜索范围、提升召回质量和提升召回结果多样性的思路，Milvus 提供了如下几种能力：
-
-- Filtered Search
-
-    ANN Search 支持在请求中携带过滤条件表达式，并在执行向量搜索前根据过滤条件表达式过滤出与之匹配的 Entity。通过这种方式，向量搜索的范围由整个 Collection 中的所有 Entity 缩小到与过滤条件表达式匹配的所有 Entity 了。
-
-    关于标量过滤和过滤条件表达式的更多内容，可查看[Filtered Search](./filtered-search)和[过滤表达式概览](./filtering-overview)。
-
-- Range Search
-
-    Range Search 是通过指定相似度得分范围的方式提升 ANN Search 的召回质量。在执行 Range Search 时，Zilliz Cloud 会以 ANN Search 召回结果中与查询向量最相似的向量为圆心，以 Search 请求中指定的 radius 值为外圆半径，以 range_filter 为内圆半径画两个同心圆。所有相似度得分落在由这两个同心圆构成的圆环上的向量会被返回。 
-
-    关于 Range Search 的更多内容，可查看 [Range Search](./range-search)。
-
-- Grouping Search
-
-    如果召回结果中所有 Entity 在某个标量字段上的取值都相同时，召回结果可能并不能真实反映与查询向量相似的所有向量在向量空间中的分布情况。为了提升召回结果的多样性，可以考虑使用 Grouping Search。
-
-    关于 Grouping Search 的更多内容，可查看[Grouping Search](./grouping-search)。
-
-- Hybrid Search
-
-    Zilliz Cloud 支持在创建 Collection 时设置多个向量字段，用于存放使用不同的 Embedding 模型生成的向量数据。在此基础上，您可以使用 Hybrid Search 功能混合不同向量字段的多路召回结果并对它们进行混合排序，尝试得到更为精准的召回结果。
-
-    关于 Hybrid Search 的更多内容，可查看[Hybrid Search](./hybrid-search)。
-
-    如需了解 Collection 中向量字段的数量限制，请参考[使用限制](./limits#fields)。
-
-- Search Iterator
-
-    ANN Search 单次召回有最大数量限制。对于 topK 大于 16,384 的 ANN Search 请求，可以考虑使用 Search Iterator。
-
-    关于 Search Iterator 的更多内容，可查看[Search Iterator](./with-iterators)。
-
-- Full-Text Search
-
-    Full-Text Search 是一项能在文本数据集中检索包含特定术语或短语的文档，然后根据相关性对结果进行排序的功能。该功能克服了语义搜索的局限性，语义搜索可能会忽略精确的术语，而全文搜索可确保你获得最准确且与上下文相关的结果。此外，它通过接受原始文本输入简化了向量搜索，能自动将你的文本数据转换为稀疏嵌入，无需手动生成向量嵌入。
-
-    关于 Full-Text Search 的更多内容，可查看[Full Text Search](./full-text-search)。
-
-- Text Match
-
-    Zilliz Cloud 中的 Text Match 功能可基于特定术语实现精确的文档检索。此功能主要用于过滤式搜索，以满足特定条件，并且可以结合标量过滤来优化查询结果，从而在符合标量条件的向量中进行相似性搜索。
-
-    关于 Text Match 的更多内容，可查看[Text Match](./text-match)。
-
-- 使用 Partition Key
-
-    如果参与过滤的标量字段过多、过滤条件表达式过于复杂，都可能会对召回效率带来负面影响。Zilliz Cloud 提出了 Partition Key 这个概念。通过将 Collection 中某一标量字段指定为 Partition Key，并在 Search 请求中使用仅包含 Partition Key 的过滤条件表达式，可以快速将搜索范围缩小到指定 Partition Key 值对应的若干 Partition。
-
-    关于 Partition Key 的更多内容，可查看[使用 Partition Key](./use-partition-key)。
-
-- 使用 mmap
-
-    关于 mmap 设置的相关内容，可以查看[使用 mmap](./use-mmap)。
-
-- 使用搜索重排
-
-    关于如何使用 Ranker 重排搜索结果，可以查看 [Boost Ranker](./boost-ranker)、[Decay Ranker 概述](./decay-ranker-oveview) 等相关文档。
 

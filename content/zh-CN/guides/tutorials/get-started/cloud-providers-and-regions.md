@@ -46,7 +46,7 @@ Zilliz Cloud 支持阿里云、腾讯云、亚马逊云科技上的多个云服�
 
 </Admonition>
 
-下表按云服务商列出支持的地域，并分别展示 Zilliz 托管云（SaaS）的 [Serving 集群](/docs/create-cluster)（分为 Free 和 Serverless、Dedicated）、[湖检索型](/docs/on-demand-cluster)及 BYOC 的可用性。✅ 表示支持。
+下表按云服务商列出支持的地域，并分别展示 Zilliz 托管云（SaaS）的 [Serving 集群](/docs/create-cluster)（分为 Free 和 Serverless、Dedicated）、[湖检索型](./create-lake-search-cluster)及 BYOC 的可用性。✅ 表示支持。
 
 ### 阿里云\{#alibaba-cloud}
 

@@ -1584,6 +1584,15 @@ module.exports = [
                 "customProps": {
                   "channel": "next"
                 }
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/index/scalar-index/trie-index-type",
+                "label": "TRIE",
+                "key": "doc:tutorials/development/index/scalar-index/trie-index-type",
+                "customProps": {
+                  "channel": "next"
+                }
               }
             ]
           },
