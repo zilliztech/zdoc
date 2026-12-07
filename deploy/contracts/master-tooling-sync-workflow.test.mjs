@@ -76,7 +76,16 @@ test('master tooling sync validates exact ownership, both sites, and dev identit
   assert.equal(dispatch.env.CANDIDATE_SHA, '${{ steps.candidate.outputs.candidate_sha }}');
   assert.equal(dispatch.env.DEV_SHA, '${{ steps.refs.outputs.dev_sha }}');
   assert.match(dispatch.run, /gh workflow run "\$VALIDATION_WORKFLOW"[\s\S]*-f site=all[\s\S]*-f source_ref="\$CANDIDATE_SHA"[\s\S]*-f base_sha="\$DEV_SHA"/);
-  assert.match(source, /gh run watch "\$validation_run_id" --exit-status/);
+  // A dispatched validation is polled to its terminal state. One transient
+  // GitHub API 5xx must not fail a sync whose validation succeeded (observed as
+  // `failed to get jobs: HTTP 502` from `gh run watch`), while a completed run
+  // and the wait budget still decide the step.
+  assert.doesNotMatch(dispatch.run, /^\s*gh run watch/m);
+  assert.match(dispatch.run, /Retrying the dispatched run lookup after a transient GitHub API failure/);
+  assert.match(dispatch.run, /Retrying the site validation status read after a transient GitHub API failure/);
+  assert.match(dispatch.run, /while :; do[\s\S]*gh run view "\$validation_run_id" --json status,conclusion[\s\S]*sleep 15[\s\S]*done/);
+  assert.match(dispatch.run, /concluded \$\{validation_conclusion:-unknown\}[\s\S]*exit 1/);
+  assert.match(dispatch.run, /did not finish inside the wait budget[\s\S]*exit 1/);
   assert.equal((source.match(/test "\$\(git rev-parse origin\/dev\)" = "\$DEV_SHA"/g) || []).length, 2);
   assert.equal(merge.env.CANDIDATE_SHA, '${{ steps.candidate.outputs.candidate_sha }}');
   assert.match(merge.run, /headRefOid[\s\S]*= "\$CANDIDATE_SHA"[\s\S]*gh pr merge "\$PR_URL" --merge --delete-branch --match-head-commit "\$CANDIDATE_SHA"/);
