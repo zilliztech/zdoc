@@ -134,7 +134,6 @@
                 "description": "ジョブ作成時刻の下限を指定する省略可能な ISO-8601 UTC 値。"
               }
             },
-            "x-next-channel": "include",
             "x-include-target": [
               "zilliz"
             ]
@@ -157,7 +156,6 @@
                 "description": "ジョブ作成時刻のオプションの ISO-8601 UTC 上限。"
               }
             },
-            "x-next-channel": "include",
             "x-include-target": [
               "zilliz"
             ]
@@ -178,7 +176,6 @@
                 "description": "前のページが返す不透明なカーソル。最初のページでは省略します。"
               }
             },
-            "x-next-channel": "include",
             "x-include-target": [
               "zilliz"
             ]
@@ -200,7 +197,6 @@
                 "description": "オプションの Spark バッチジョブステータスフィルター。"
               }
             },
-            "x-next-channel": "include",
             "x-include-target": [
               "zilliz"
             ]
@@ -513,7 +509,8 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-beta": "ON REQUEST"
       }
     },
     "/v2/projects/{projectId}/jobs/{jobId}": {
@@ -1472,7 +1469,8 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-beta": "ON REQUEST"
       }
     },
     "/v2/projects/{projectId}/jobs/{jobId}/cancel": {
@@ -1720,7 +1718,8 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-beta": "ON REQUEST"
       }
     },
     "/v2/projects/{projectId}/jobs/jar": {
@@ -2146,7 +2145,8 @@
               }
             }
           }
-        }
+        },
+        "x-beta": "ON REQUEST"
       }
     },
     "/v2/projects/{projectId}/jobs/dedup/vector": {
@@ -2357,7 +2357,8 @@
               }
             }
           }
-        }
+        },
+        "x-beta": "ON REQUEST"
       }
     },
     "/v2/projects/{projectId}/jobs/kmeans": {
@@ -2565,7 +2566,8 @@
               }
             }
           }
-        }
+        },
+        "x-beta": "ON REQUEST"
       }
     },
     "/v2/projects/{projectId}/jobs/anomaly-detection": {
@@ -2773,7 +2775,8 @@
               }
             }
           }
-        }
+        },
+        "x-beta": "ON REQUEST"
       }
     },
     "/v2/projects/{projectId}/jobs/backfill": {
@@ -3466,7 +3469,7 @@
             "description": "プロジェクトスコープの Spark バッチジョブについて、範囲指定されたドライバーおよびエグゼキューターの Pod ログを照会します。"
           }
         },
-        "x-next-channel": "include"
+        "x-beta": "ON REQUEST"
       }
     },
     "/v2/projects/{projectId}/jobs/exactSearch": {
@@ -3763,7 +3766,6 @@
             "description": "Collection スナップショットまたは Volume ファイルから正確な Top-K ground truth を生成します。他の Spark ジョブ作成 API と同様に、プロジェクトレベルの observability:manage 権限が必要です。すべてのリソースはこのプロジェクトとリージョンに属している必要があります。クエリファイルは Parquet と JSON Lines に対応しています。ジョブは未使用の出力ディレクトリに Parquet 結果とマニフェストを書き込みます。Collection の権限とスナップショットの準備は Backfill を再利用し、Volume 入力には読み取りアクセス、出力には書き込みアクセスが必要です。ジョブの照会とキャンセルには既存の Jobs API を使用してください。"
           }
         },
-        "x-next-channel": "include",
         "requestBody": {
           "description": "Exact search inputs, output and search settings.",
           "content": {
@@ -4246,7 +4248,8 @@
               "description": "完全検索の入力、出力、検索設定。"
             }
           }
-        }
+        },
+        "x-beta": "ON REQUEST"
       }
     },
     "/v2/projects/{projectId}/jobs/pyspark": {
@@ -4568,7 +4571,6 @@
             "description": "Volume 内に保存された Python (.py) スクリプトを参照する PySpark バッチジョブを送信します。"
           }
         },
-        "x-next-channel": "include",
         "requestBody": {
           "description": "PySpark job specification.",
           "content": {
@@ -4882,7 +4884,8 @@
               "description": "PySpark ジョブの仕様。"
             }
           }
-        }
+        },
+        "x-beta": "ON REQUEST"
       }
     }
   },

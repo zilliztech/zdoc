@@ -2109,8 +2109,7 @@
             "summary": "Volume ファイルの一覧表示",
             "description": "実行中の Volume 内の、オプションのプレフィックス配下にあるファイルとディレクトリプレフィックスを一覧表示します。"
           }
-        },
-        "x-next-channel": "include"
+        }
       },
       "delete": {
         "summary": "Delete Volume Files",
@@ -2399,8 +2398,7 @@
             "summary": "Volume ファイルの削除",
             "description": "マネージド Volume 内のファイルまたはディレクトリプレフィックスを削除します。外部 Volume は読み取り専用で、削除には対応していません。"
           }
-        },
-        "x-next-channel": "include"
+        }
       }
     },
     "/v2/volumes/apply": {
@@ -2784,7 +2782,6 @@
             "description": "マネージド Volume への直接アップロード用の一時認証情報を要求します。Volume データ書き込み権限が必要です。外部 Volume はアップロードに対応していません。"
           }
         },
-        "x-next-channel": "include",
         "requestBody": {
           "description": "Specify an existing volume by name or use projectId and regionId for a temporary volume.",
           "content": {
@@ -3130,7 +3127,6 @@
             "description": "実行中の Volume 内の既存ファイルの署名付き URL を取得します。Volume データ読み取り権限が必要です。HTTP GET でオブジェクトストレージから直接ダウンロードします。"
           }
         },
-        "x-next-channel": "include",
         "requestBody": {
           "description": "Specify a volume name and a relative file path. The optional lifetime is 1 to 43200 seconds (default 3600).",
           "content": {

@@ -1250,7 +1250,6 @@
                         "description": "新規の空の専用クラスター向けのバージョン選択。ORIGIN はサポートされません。"
                       }
                     },
-                    "x-next-channel": "include",
                     "x-include-target": [
                       "zilliz"
                     ]
@@ -5321,8 +5320,7 @@
             "summary": "クラスターラベルの取得",
             "description": "専用クラスターに付与されたすべてのキーと値のラベルを取得します。"
           }
-        },
-        "x-next-channel": "include"
+        }
       },
       "put": {
         "summary": "Replace Cluster Labels",
@@ -5512,7 +5510,6 @@
             "description": "専用クラスターに付与されたすべてのキーと値のラベルを置き換えます。"
           }
         },
-        "x-next-channel": "include",
         "requestBody": {
           "description": "Complete replacement set of cluster labels.",
           "content": {
@@ -5767,7 +5764,6 @@
             "description": "現在のプロジェクト内の専用クラスターの名前または説明を更新します。"
           }
         },
-        "x-next-channel": "include",
         "requestBody": {
           "description": "Updated cluster name or description.",
           "content": {
@@ -6045,7 +6041,6 @@
             "description": "現在のプロジェクト内のオンデマンドクラスターの名前または説明を更新します。"
           }
         },
-        "x-next-channel": "include",
         "requestBody": {
           "description": "The details of the on-demand cluster to update, such as the cluster name or description.",
           "content": {
@@ -6447,7 +6442,6 @@
             "description": "認証された組織に対して選択可能な Milvus メジャーバージョンとチャネルを一覧表示します。\n\n**クエリ方法。** 新規専用クラスターの場合は `regionId` を指定し `backupId` は省略します。リストアの場合は `backupId` を指定してソースクラスターとリージョンを解決します。オプションの `regionId` で結果をフィルタリングでき、ソースリージョンと異なる場合は空のリストを返します。\n\n**結果の形式。** リクエストごとに 1 つのリージョンのみを照会し、最大 1 つのリージョングループ、チャネルごとに最大 1 つのオプションを返します。通常のバックアップでは各バージョンシリーズに最大 1 つの互換オプションがあり、優先順位は GA、Public Preview、Origin の順です。コールドバックアップでは Origin のみ返されます。\n\n**備考。** `projectId` は不要です。利用不可能またはアクセス不可のバックアップはエラーを返し、作成用オプションは返しません。オプションは送信時に再検証されます。空のリストは選択可能なバージョンがないことを意味し、並び順はデフォルトを示しません。"
           }
         },
-        "x-next-channel": "include",
         "x-request-examples": [
           {
             "summary": "New cluster (regionId)",
